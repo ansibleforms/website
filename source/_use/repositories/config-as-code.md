@@ -74,7 +74,8 @@ These three keep the format of `config.yaml`, now each under its own key, in a u
 
 Each is read from the files of its repository that give its key at the top level, any name and any folder; one file may give
 all three. Each may be spread over several files, each role, category or constant given once: the Designer shows the
-categories' and the constants' files beside their editors, where you add a file, delete one or drag an entry to another. When no file gives it, the repository's `config.yaml` is still read, with its plain `roles:`, `categories:` and
+categories' and the constants' files beside their editors, where you add a folder or a file and delete one. Without a
+repository, their files go to the local forms folder. When no file gives it, the repository's `config.yaml` is still read, with its plain `roles:`, `categories:` and
 `constants:` keys: this is deprecated since 7.8.0 and no longer read in 8.0, and the server log, the pull output and the
 repository's page say so. Move each key to a file of its own, `roles.yaml` holding `controller_roles:` for instance.
 
