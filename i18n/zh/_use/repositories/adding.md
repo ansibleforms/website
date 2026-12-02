@@ -3,7 +3,7 @@ layout: default
 title: 添加仓库
 parent: Git 仓库
 nav_order: 1
-translated_from: ffad4c8a8f7b14de9a734eb5a735e751ca495f8a
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # 添加仓库

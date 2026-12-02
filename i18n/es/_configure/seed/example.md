@@ -3,7 +3,7 @@ layout: default
 title: Ejemplo
 parent: Semilla de configuración
 nav_order: 1
-translated_from: 816e168de8b67e2cef71f394d75b25b0dbbdd6dc
+translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
 ---
 
 # Ejemplo
