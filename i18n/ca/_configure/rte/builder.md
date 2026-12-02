@@ -3,7 +3,7 @@ layout: default
 title: El builder de l'RTE
 parent: RTE
 nav_order: 6
-translated_from: 8ba44c9191e33cdb780e95897704e07be3173f8d
+translated_from: 27445559c75fb7a1d78274482495e78a7280c470
 ---
 
 # El builder de l'RTE
