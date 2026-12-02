@@ -66,7 +66,7 @@ del pull**), i AnsibleForms comença el clonatge en segon pla tan bon punt deses
 |---|---|---|
 | **Nom** | sí | El nom de la carpeta dins de `REPO_PATH`; lletres, dígits, guió, guió baix i punt |
 | **Branca** | sí | La branca que es clona, de la qual es fa pull i a la qual es fa push, per exemple `main`; obligatòria a partir de la 7.3.0. Només un repositori del config seed la pot ometre, per clonar la branca per defecte del remot |
-| **Carpeta** | no | A partir de la 7.11.0, una carpeta del repositori llegida com la seva arrel, per exemple `prod`; buida, tot el repositori. Vegeu [Una carpeta com a arrel](#one-folder-as-the-root) |
+| **Carpeta** | no | A partir de la 7.10.0, per exemple `prod`. Tot es llegeix des d’aquesta carpeta cap avall. Buida: tot el repositori. Vegeu [Una carpeta com a arrel](#one-folder-as-the-root) |
 | **Credencial** | no | Una credencial de [Connexions > Credencials](../credentials.html) amb la contrasenya o el token que fa servir git, l'usuari opcional; **Afegeix una credencial** en crea una |
 | **URI** | sí | El remot, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Activa el pull programat** | no | Fa pull del repositori segons una programació |
@@ -83,7 +83,7 @@ de la 7 que encara té el seu propi usuari ho indica a la seva pestanya **Creden
 
 ## Una carpeta com a arrel
 
-A partir de la 7.11.0 un repositori pot llegir una de les seves carpetes com si fos tot el repositori: el seu camp **Carpeta** (`path` al seed).
+A partir de la 7.10.0 un repositori pot llegir una de les seves carpetes com si fos tot el repositori: el seu camp **Carpeta** (`path` al seed).
 
 Així diverses instàncies comparteixen un repositori de configuració i una branca, i cadascuna llegeix la seva carpeta. Per exemple una
 instància de dev i una de prod, cadascuna amb el seu runner, les seves credencials, el seu proveïdor SSO, la seva etiqueta i les seves programacions:
@@ -120,6 +120,8 @@ request que copia un canvi de `dev/` a `prod/`, sense una branca per entorn. Amb
 La carpeta és relativa al repositori: `dev` o `envs/prod`, lletres, xifres, punts, guions i guions baixos, sense `/` inicial, `..`, `//`
 ni carpetes ocultes. Una `/` final es treu. Com l'**URI** i la **Branca**, només un admin la canvia.
 
+La carpeta ja ha d'existir a la branca: l'app no la crea, així que primer feu-ne commit a git.
+
 ---
 
 ## Desactivar un repositori
@@ -145,7 +147,7 @@ fins que s'activa.
 El contingut d'un repositori es converteix en el que AnsibleForms carrega i executa, així que a partir de la 7.3.0 un usuari sense el rol `admin` ja no pot:
 
 - afegir o suprimir un repositori;
-- canviar-ne l'**URI**, la **Branca** o, a partir de la 7.11.0, la **Carpeta**;
+- canviar-ne l'**URI**, la **Branca** o, a partir de la 7.10.0, la **Carpeta**;
 - marcar o desmarcar cap dels seus tipus d'ús.
 
 Encara en pot canviar la descripció, la programació del pull i la credencial, i en pot fer pull, push o restablir-lo. Una credencial que fa servir un runner,
@@ -178,7 +180,7 @@ l'aplicació**) i `cron` (la programació del pull); `user` i `password` encara 
 repositori del seed és de només lectura a la interfície, i es torna a clonar en arrencar quan falta la seva còpia de treball; vegeu
 [Objectes gestionats](../seed/managed-objects.html).
 
-A partir de la 7.11.0 `path` és la **Carpeta**. Amb una carpeta, el seed és tot el que una instància guarda fora del repositori. La
+A partir de la 7.10.0 `path` és la **Carpeta**. Amb una carpeta, el seed és tot el que una instància guarda fora del repositori. La
 instància de prod de l'exemple de dalt declara:
 
 ```yaml

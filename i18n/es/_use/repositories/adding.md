@@ -66,7 +66,7 @@ Haz clic en **Añadir repositorio**: un asistente pide los campos en cuatro paso
 |---|---|---|
 | **Nombre** | sí | El nombre de la carpeta bajo `REPO_PATH`; letras, dígitos, guion, guion bajo y punto |
 | **Rama** | sí | La rama que se clona, de la que se hace pull y a la que se hace push, por ejemplo `main`; obligatoria desde 7.3.0. Solo un repositorio del config seed puede omitirla, para clonar la rama predeterminada del remoto |
-| **Carpeta** | no | Desde 7.11.0, una carpeta del repositorio leída como su raíz, por ejemplo `prod`; vacía, todo el repositorio. Ver [Una carpeta como raíz](#one-folder-as-the-root) |
+| **Carpeta** | no | Desde 7.10.0, por ejemplo `prod`. Todo se lee desde esta carpeta hacia abajo. Vacía: todo el repositorio. Ver [Una carpeta como raíz](#one-folder-as-the-root) |
 | **Credencial** | no | Una credencial de [Conexiones > Credenciales](../credentials.html) con la contraseña o el token que usa git, con el usuario opcional; **Añadir credencial** crea una |
 | **Uri** | sí | El remoto, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Activar el pull programado** | no | Hacer pull del repositorio según una programación |
@@ -83,7 +83,7 @@ antes de la 7 que aún tiene su propio usuario lo indica en su pestaña **Creden
 
 ## Una carpeta como raíz
 
-Desde 7.11.0 un repositorio puede leer una de sus carpetas como si fuera el repositorio entero: su campo **Carpeta** (`path` en el seed).
+Desde 7.10.0 un repositorio puede leer una de sus carpetas como si fuera el repositorio entero: su campo **Carpeta** (`path` en el seed).
 
 Así varias instancias comparten un repositorio de configuración y una rama, y cada una lee su propia carpeta. Por ejemplo una instancia
 de dev y otra de prod, cada una con su runner, sus credenciales, su proveedor SSO, su etiqueta y sus programaciones:
@@ -120,6 +120,8 @@ pull request que copia un cambio de `dev/` a `prod/`, sin una rama por entorno. 
 La carpeta es relativa al repositorio: `dev` o `envs/prod`, letras, dígitos, puntos, guiones y guiones bajos, sin `/` inicial, `..`,
 `//` ni carpetas ocultas. Una `/` final se quita. Como la **Uri** y la **Rama**, solo un admin la cambia.
 
+La carpeta ya debe existir en la rama: la app no la crea, así que haga primero su commit en git.
+
 ---
 
 ## Desactivar un repositorio
@@ -145,7 +147,7 @@ hasta que se activa.
 El contenido de un repositorio pasa a ser lo que AnsibleForms carga y ejecuta, así que desde 7.3.0 un usuario sin el rol `admin` ya no puede:
 
 - añadir ni eliminar un repositorio;
-- cambiar su **Uri**, su **Rama** ni, desde 7.11.0, su **Carpeta**;
+- cambiar su **Uri**, su **Rama** ni, desde 7.10.0, su **Carpeta**;
 - marcar ni desmarcar ninguno de sus tipos de uso.
 
 Sí puede cambiar su descripción, su programación de pull y su credencial, y hacer pull, push o reset. No puede elegir una credencial
@@ -178,7 +180,7 @@ iniciar la aplicación**) y `cron` (la programación del pull); `user` y `passwo
 repositorio del seed es de solo lectura en la interfaz, y se vuelve a clonar al iniciar cuando falta su árbol de trabajo; consulta
 [Objetos gestionados](../seed/managed-objects.html).
 
-Desde 7.11.0 `path` es la **Carpeta**. Con una carpeta, el seed es todo lo que una instancia guarda fuera del repositorio. La instancia
+Desde 7.10.0 `path` es la **Carpeta**. Con una carpeta, el seed es todo lo que una instancia guarda fuera del repositorio. La instancia
 de prod del ejemplo de arriba declara:
 
 ```yaml

@@ -66,7 +66,7 @@ en AnsibleForms start de clone op de achtergrond zodra je opslaat.
 |---|---|---|
 | **Naam** | ja | De mapnaam onder `REPO_PATH`; letters, cijfers, streepje, underscore en punt |
 | **Branch** | ja | De branch om te klonen, te pullen en te pushen, bijvoorbeeld `main`; verplicht vanaf 7.3.0. Alleen een repository uit de config seed mag hem weglaten, om de standaardbranch van de remote te klonen |
-| **Map** | nee | Vanaf 7.11.0 een map van de repository die als haar root wordt gelezen, bijvoorbeeld `prod`; leeg: de hele repository. Zie [Eén map als root](#one-folder-as-the-root) |
+| **Map** | nee | Vanaf 7.10.0, bijvoorbeeld `prod`. Alles wordt vanaf deze map gelezen. Leeg: de hele repository. Zie [Eén map als root](#one-folder-as-the-root) |
 | **Referentie** | nee | Een referentie uit [Verbindingen > Inloggegevens](../credentials.html) met het wachtwoord of token dat git gebruikt, de gebruiker optioneel; **Referentie toevoegen** maakt er een aan |
 | **Uri** | ja | De remote, `https://...` of SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Geplande pull inschakelen** | nee | De repository volgens een schema pullen |
@@ -83,7 +83,7 @@ vóór 7 die nog een eigen gebruiker heeft, meldt dat op het tabblad **Referenti
 
 ## Eén map als root
 
-Vanaf 7.11.0 kan een repository een van haar mappen lezen alsof die de hele repository is: haar veld **Map** (`path` in de seed).
+Vanaf 7.10.0 kan een repository een van haar mappen lezen alsof die de hele repository is: haar veld **Map** (`path` in de seed).
 
 Zo delen meerdere instanties één configuratierepository en één branch, en leest elk haar eigen map. Bijvoorbeeld een dev- en een
 prod-instantie, elk met een eigen runner, eigen referenties, een eigen SSO-provider, een eigen label en eigen schema's:
@@ -120,6 +120,8 @@ die een wijziging van `dev/` naar `prod/` kopieert, zonder een branch per omgevi
 De map is relatief aan de repository: `dev` of `envs/prod`, letters, cijfers, punten, streepjes en underscores, zonder `/` vooraan, `..`,
 `//` of een verborgen map. Een `/` op het einde vervalt. Net als de **Uri** en de **Branch** wijzigt alleen een admin hem.
 
+De map moet al in de branch bestaan: de app maakt hem niet aan, commit hem dus eerst in git.
+
 ---
 
 ## Een repository uitschakelen
@@ -145,7 +147,7 @@ tot ze wordt ingeschakeld.
 De inhoud van een repository wordt wat AnsibleForms laadt en uitvoert, dus vanaf 7.3.0 kan een gebruiker zonder de rol `admin` niet langer:
 
 - een repository toevoegen of verwijderen;
-- de **Uri**, de **Branch** of, vanaf 7.11.0, de **Map** ervan wijzigen;
+- de **Uri**, de **Branch** of, vanaf 7.10.0, de **Map** ervan wijzigen;
 - een van de gebruikstypen aan- of uitvinken.
 
 Hij kan nog wel de beschrijving, het pull-schema en de referentie wijzigen, en de repository pullen, pushen of resetten. Een referentie die een runner,
@@ -178,7 +180,7 @@ van de app**) en `cron` (het pull-schema); `user` en `password` worden nog geacc
 repository uit de seed is in de interface alleen-lezen, en wordt bij het starten opnieuw gekloond als de working tree ontbreekt; zie
 [Beheerde objecten](../seed/managed-objects.html).
 
-Vanaf 7.11.0 is `path` de **Map**. Met een map is de seed alles wat een instantie buiten de repository houdt. De prod-instantie van het
+Vanaf 7.10.0 is `path` de **Map**. Met een map is de seed alles wat een instantie buiten de repository houdt. De prod-instantie van het
 voorbeeld hierboven declareert:
 
 ```yaml

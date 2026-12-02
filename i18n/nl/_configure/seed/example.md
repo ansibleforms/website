@@ -115,7 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
-      path: prod                 # from 7.11.0: the folder read as its root; none: the whole repository
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -341,7 +341,7 @@ slechts één provider van elke soort mag `enable: true` hebben.
 Een repositoryitem heeft een `name`, een `uri`, een optionele `branch` (de standaardbranch van de remote als die wordt weggelaten), een `credential`,
 `rebase_on_start`, het pull-schema `cron`, en één `use_for_*`-vlag per gebruikstype: wat de app eruit leest.
 
-Vanaf 7.11.0 leest een optioneel `path` één map van de repository als haar root, bijvoorbeeld `prod` of `envs/prod`: meerdere instanties
+Vanaf 7.10.0 leest een optioneel `path` één map van de repository als haar root, bijvoorbeeld `prod` of `envs/prod`: meerdere instanties
 delen dan één repository en één branch, en elk leest haar eigen map. Het is relatief, zonder `..`, `//` of `/` vooraan, en een seed met
 een ander wordt geweigerd. Zie [Eén map als root](../repositories/adding.html#one-folder-as-the-root).
 

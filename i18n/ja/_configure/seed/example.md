@@ -115,7 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
-      path: prod                 # from 7.11.0: the folder read as its root; none: the whole repository
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -342,7 +342,7 @@ RTE で設定された同じ変数より優先され、データベースモー�
 リポジトリの項目には、 `name` 、 `uri` 、任意の `branch` （省略するとリモートの既定のブランチ）、 `credential` 、 `rebase_on_start` 、
 プルのスケジュール `cron` 、そして用途の種類ごとに一つの `use_for_*` フラグがあります。フラグは、アプリがそこから読み込むものです。
 
-7.11.0 以降、省略可能な `path` はリポジトリの一つのフォルダーをルートとして読みます ( `prod` や `envs/prod` など)。複数のインスタンスが
+7.10.0 以降、省略可能な `path` はリポジトリの一つのフォルダーをルートとして読みます ( `prod` や `envs/prod` など)。複数のインスタンスが
 一つのリポジトリと一つのブランチを共有し、それぞれが自分のフォルダーを読めます。相対パスで、 `..` 、 `//` 、先頭の `/` は使えず、それ以外の
 値を持つシードは拒否されます。 [一つのフォルダーをルートにする](../repositories/adding.html#one-folder-as-the-root) を参照してください。
 

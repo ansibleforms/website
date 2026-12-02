@@ -115,7 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
-      path: prod                 # from 7.11.0: the folder read as its root; none: the whole repository
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -342,7 +342,7 @@ fournisseur est `oidc`, et un seul fournisseur de chaque type peut avoir `enable
 Un élément de dépôt a un `name`, un `uri`, une `branch` facultative (celle par défaut du distant quand elle est omise), un `credential`,
 `rebase_on_start`, la planification de pull `cron`, et un indicateur `use_for_*` par type d'usage : ce que l'application y lit.
 
-Depuis la 7.11.0, un `path` facultatif lit un dossier du dépôt comme sa racine, par exemple `prod` ou `envs/prod` : plusieurs instances
+Depuis la 7.10.0, un `path` facultatif lit un dossier du dépôt comme sa racine, par exemple `prod` ou `envs/prod` : plusieurs instances
 partagent alors un dépôt et une branche, chacune lisant son propre dossier. Il est relatif, sans `..`, `//` ni `/` au début, et un seed
 qui en donne un autre est refusé. Voir [Un dossier comme racine](../repositories/adding.html#one-folder-as-the-root).
 

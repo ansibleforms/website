@@ -66,7 +66,7 @@ do pull**), e o AnsibleForms inicia o clone em segundo plano assim que guardar.
 |---|---|---|
 | **Nome** | sim | O nome da pasta em `REPO_PATH`; letras, dígitos, hífen, underscore e ponto |
 | **Ramo** | sim | O ramo a clonar, a puxar e a enviar, por exemplo `main`; obrigatório a partir da 7.3.0. Só um repositório do config seed o pode omitir, para clonar o ramo predefinido do remoto |
-| **Pasta** | não | A partir da 7.11.0, uma pasta do repositório lida como a sua raiz, por exemplo `prod`; vazia, o repositório inteiro. Ver [Uma pasta como raiz](#one-folder-as-the-root) |
+| **Pasta** | não | A partir da 7.10.0, por exemplo `prod`. Tudo é lido a partir desta pasta. Vazia: o repositório inteiro. Ver [Uma pasta como raiz](#one-folder-as-the-root) |
 | **Credencial** | não | Uma credencial de [Ligações > Credenciais](../credentials.html) com a palavra-passe ou o token que o git usa, com utilizador opcional; **Adicionar credencial** cria uma |
 | **Uri** | sim | O remoto, `https://...` ou SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Ativar o pull agendado** | não | Fazer pull do repositório segundo um agendamento |
@@ -83,7 +83,7 @@ antes da 7 que ainda tenha o seu próprio utilizador indica-o no seu separador *
 
 ## Uma pasta como raiz
 
-A partir da 7.11.0 um repositório pode ler uma das suas pastas como se fosse o repositório inteiro: o seu campo **Pasta** (`path` no seed).
+A partir da 7.10.0 um repositório pode ler uma das suas pastas como se fosse o repositório inteiro: o seu campo **Pasta** (`path` no seed).
 
 Assim várias instâncias partilham um repositório de configuração e um ramo, cada uma a ler a sua própria pasta. Por exemplo uma
 instância de dev e uma de prod, cada uma com o seu runner, as suas credenciais, o seu fornecedor SSO, a sua etiqueta e os seus agendamentos:
@@ -120,6 +120,8 @@ copia uma alteração de `dev/` para `prod/`, sem um ramo por ambiente. Com uma 
 A pasta é relativa ao repositório: `dev` ou `envs/prod`, letras, algarismos, pontos, hífenes e sublinhados, sem `/` inicial, `..`, `//`
 nem pastas ocultas. Uma `/` final é retirada. Tal como o **Uri** e o **Ramo**, só um admin a altera.
 
+A pasta já tem de existir no ramo: a app não a cria, por isso faça primeiro o seu commit no git.
+
 ---
 
 ## Desativar um repositório
@@ -145,7 +147,7 @@ até ser ligado.
 O conteúdo de um repositório passa a ser o que o AnsibleForms carrega e executa, por isso a partir da 7.3.0 um utilizador sem a função `admin` já não pode:
 
 - adicionar ou eliminar um repositório;
-- alterar o seu **Uri**, o seu **Ramo** ou, a partir da 7.11.0, a sua **Pasta**;
+- alterar o seu **Uri**, o seu **Ramo** ou, a partir da 7.10.0, a sua **Pasta**;
 - marcar ou desmarcar qualquer um dos seus tipos de utilização.
 
 Pode ainda alterar a sua descrição, o agendamento do pull e a credencial, e fazer pull, push ou repô-lo. Não pode escolher uma credencial que um runner,
@@ -178,7 +180,7 @@ a aplicação**) e `cron` (o agendamento do pull); `user` e `password` continuam
 repositório do seed é só de leitura na interface, e é clonado de novo no arranque quando falta a sua cópia de trabalho; ver
 [Objetos geridos](../seed/managed-objects.html).
 
-A partir da 7.11.0 `path` é a **Pasta**. Com uma pasta, o seed é tudo o que uma instância guarda fora do repositório. A instância de
+A partir da 7.10.0 `path` é a **Pasta**. Com uma pasta, o seed é tudo o que uma instância guarda fora do repositório. A instância de
 prod do exemplo acima declara:
 
 ```yaml

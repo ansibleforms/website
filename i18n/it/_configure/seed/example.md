@@ -115,7 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
-      path: prod                 # from 7.11.0: the folder read as its root; none: the whole repository
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -342,7 +342,7 @@ solo un provider di ogni tipo può avere `enable: true`.
 Un elemento repository ha un `name`, un `uri`, un `branch` facoltativo (quello predefinito del remoto quando è omesso), una `credential`,
 `rebase_on_start`, la pianificazione del pull `cron`, e un flag `use_for_*` per ogni tipo di utilizzo: cosa l'app legge da esso.
 
-Dalla 7.11.0 un `path` facoltativo legge una cartella del repository come sua radice, per esempio `prod` o `envs/prod`: più istanze
+Dalla 7.10.0 un `path` facoltativo legge una cartella del repository come sua radice, per esempio `prod` o `envs/prod`: più istanze
 condividono allora un repository e un branch, ognuna leggendo la propria cartella. È relativo, senza `..`, `//` né `/` iniziale, e un
 seed con un altro viene rifiutato. Vedi [Una cartella come radice](../repositories/adding.html#one-folder-as-the-root).
 

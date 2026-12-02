@@ -66,7 +66,7 @@ pull**), a AnsibleForms rozpoczyna klonowanie w tle, gdy tylko zapiszesz.
 |---|---|---|
 | **Nazwa** | tak | Nazwa folderu w `REPO_PATH`; litery, cyfry, myślnik, podkreślenie i kropka |
 | **Gałąź** | tak | Gałąź do klonowania, pull i push, na przykład `main`; wymagana od wersji 7.3.0. Tylko repozytorium z config seed może ją pominąć, aby sklonować domyślną gałąź repozytorium zdalnego |
-| **Folder** | nie | Od wersji 7.11.0 folder repozytorium czytany jako jego katalog główny, np. `prod`; pusty: całe repozytorium. Zobacz [Jeden folder jako katalog główny](#one-folder-as-the-root) |
+| **Folder** | nie | Od wersji 7.10.0, np. `prod`. Wszystko jest czytane od tego folderu w dół. Pusty: całe repozytorium. Zobacz [Jeden folder jako katalog główny](#one-folder-as-the-root) |
 | **Poświadczenie** | nie | Poświadczenie z [Połączenia > Poświadczenia](../credentials.html) z hasłem lub tokenem, którego używa git, użytkownik opcjonalny; **Dodaj poświadczenie** tworzy nowe |
 | **Uri** | tak | Repozytorium zdalne, `https://...` lub SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Włącz zaplanowany pull** | nie | Wykonuje pull repozytorium według harmonogramu |
@@ -83,7 +83,7 @@ wersji 7, które nadal ma własnego użytkownika, informuje o tym na swojej karc
 
 ## Jeden folder jako katalog główny
 
-Od wersji 7.11.0 repozytorium może czytać jeden ze swoich folderów tak, jakby był całym repozytorium: jego pole **Folder** (`path` w seedzie).
+Od wersji 7.10.0 repozytorium może czytać jeden ze swoich folderów tak, jakby był całym repozytorium: jego pole **Folder** (`path` w seedzie).
 
 Dzięki temu kilka instancji współdzieli jedno repozytorium konfiguracji i jedną gałąź, a każda czyta swój folder. Na przykład instancja
 dev i prod, każda z własnym runnerem, poświadczeniami, dostawcą SSO, etykietą i harmonogramami:
@@ -120,6 +120,8 @@ zmianę z `dev/` do `prod/`, bez gałęzi dla każdego środowiska. Z ustawionym
 Folder jest względny wobec repozytorium: `dev` lub `envs/prod`, litery, cyfry, kropki, myślniki i podkreślenia, bez `/` na początku,
 `..`, `//` ani ukrytych folderów. Końcowy `/` jest usuwany. Tak jak **Uri** i **Gałąź**, zmienia go tylko admin.
 
+Folder musi już istnieć w gałęzi: aplikacja go nie tworzy, więc najpierw zrób jego commit w git.
+
 ---
 
 ## Wyłączanie repozytorium
@@ -145,7 +147,7 @@ dopóki go nie włączysz.
 Zawartość repozytorium staje się tym, co AnsibleForms ładuje i uruchamia, więc od wersji 7.3.0 użytkownik bez roli `admin` nie może już:
 
 - dodawać ani usuwać repozytorium;
-- zmieniać jego **Uri**, **Gałąź** ani, od wersji 7.11.0, **Folder**;
+- zmieniać jego **Uri**, **Gałąź** ani, od wersji 7.10.0, **Folder**;
 - zaznaczać ani odznaczać żadnego z jego typów zastosowania.
 
 Nadal może zmieniać jego opis, harmonogram pull i poświadczenie oraz wykonywać jego pull, push lub reset. Poświadczenia używanego przez runner,
@@ -178,7 +180,7 @@ aplikacji**) i `cron` (harmonogram pull); `user` i `password` są nadal akceptow
 Repozytorium z seed jest w interfejsie tylko do odczytu i jest ponownie klonowane przy starcie, gdy brakuje jego kopii roboczej; zobacz
 [Obiekty zarządzane](../seed/managed-objects.html).
 
-Od wersji 7.11.0 `path` to **Folder**. Z folderem seed jest wszystkim, co instancja trzyma poza repozytorium. Instancja prod z przykładu
+Od wersji 7.10.0 `path` to **Folder**. Z folderem seed jest wszystkim, co instancja trzyma poza repozytorium. Instancja prod z przykładu
 powyżej deklaruje:
 
 ```yaml

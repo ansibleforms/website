@@ -66,7 +66,7 @@ und AnsibleForms startet den Clone im Hintergrund, sobald Sie speichern.
 |---|---|---|
 | **Name** | ja | Der Ordnername unter `REPO_PATH`; Buchstaben, Ziffern, Bindestrich, Unterstrich und Punkt |
 | **Branch** | ja | Der Branch, der geklont, gepullt und gepusht wird, zum Beispiel `main`; ab 7.3.0 erforderlich. Nur ein Repository aus dem Config-Seed darf ihn weglassen, um den Standard-Branch des Remotes zu klonen |
-| **Ordner** | nein | Ab 7.11.0 ein Ordner des Repositorys, der als sein Stamm gelesen wird, etwa `prod`; leer: das ganze Repository. Siehe [Ein Ordner als Stamm](#one-folder-as-the-root) |
+| **Ordner** | nein | Ab 7.10.0, etwa `prod`. Alles wird ab diesem Ordner abwärts gelesen. Leer: das ganze Repository. Siehe [Ein Ordner als Stamm](#one-folder-as-the-root) |
 | **Anmeldedaten** | nein | Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html) mit dem Passwort oder Token, das git verwendet, der Benutzer optional; **Anmeldedaten hinzufügen** erstellt welche |
 | **URI** | ja | Das Remote, `https://...` oder SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Geplanten Pull aktivieren** | nein | Das Repository nach Zeitplan pullen |
@@ -83,7 +83,7 @@ vor 7, das noch einen eigenen Benutzer hat, sagt das auf seinem Tab **Anmeldedat
 
 ## Ein Ordner als Stamm
 
-Ab 7.11.0 kann ein Repository einen seiner Ordner lesen, als wäre er das ganze Repository: sein Feld **Ordner** (`path` im Seed).
+Ab 7.10.0 kann ein Repository einen seiner Ordner lesen, als wäre er das ganze Repository: sein Feld **Ordner** (`path` im Seed).
 
 So teilen sich mehrere Instanzen ein Konfigurations-Repository und einen Branch, und jede liest ihren eigenen Ordner. Etwa eine
 Dev- und eine Prod-Instanz, jede mit eigenem Runner, eigenen Anmeldedaten, eigenem SSO-Anbieter, eigenem Label und eigenen Zeitplänen:
@@ -120,6 +120,8 @@ der eine Änderung von `dev/` nach `prod/` kopiert, ohne einen Branch pro Umgebu
 Der Ordner ist relativ zum Repository: `dev` oder `envs/prod`, Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche, ohne
 führendes `/`, `..`, `//` und ohne versteckten Ordner. Ein abschließendes `/` entfällt. Wie **URI** und **Branch** ändert ihn nur ein Admin.
 
+Der Ordner muss im Branch schon existieren: Die App legt ihn nicht an, also zuerst in git committen.
+
 ---
 
 ## Ein Repository ausschalten
@@ -145,7 +147,7 @@ bis es eingeschaltet wird.
 Der Inhalt eines Repositorys wird zu dem, was AnsibleForms lädt und ausführt, daher kann ab 7.3.0 ein Benutzer ohne die Rolle `admin` nicht mehr:
 
 - ein Repository hinzufügen oder löschen;
-- seine **URI**, seinen **Branch** oder ab 7.11.0 seinen **Ordner** ändern;
+- seine **URI**, seinen **Branch** oder ab 7.10.0 seinen **Ordner** ändern;
 - einen seiner Verwendungstypen an- oder abhaken.
 
 Er kann weiterhin Beschreibung, Pull-Zeitplan und Anmeldedaten ändern sowie es pullen, pushen oder zurücksetzen. Anmeldedaten, die ein Runner,
@@ -178,7 +180,7 @@ pullen**) und `cron` (der Pull-Zeitplan); `user` und `password` werden statt Anm
 per Seed angelegtes Repository ist in der Oberfläche schreibgeschützt und wird beim Start neu geklont, wenn seine Arbeitskopie fehlt; siehe
 [Verwaltete Objekte](../seed/managed-objects.html).
 
-Ab 7.11.0 ist `path` der **Ordner**. Mit einem Ordner ist der Seed alles, was eine Instanz außerhalb des Repositorys behält. Die
+Ab 7.10.0 ist `path` der **Ordner**. Mit einem Ordner ist der Seed alles, was eine Instanz außerhalb des Repositorys behält. Die
 Prod-Instanz des Beispiels oben deklariert:
 
 ```yaml

@@ -115,7 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
-      path: prod                 # from 7.11.0: the folder read as its root; none: the whole repository
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -342,7 +342,7 @@ proveedor de cada tipo puede tener `enable: true`.
 Un elemento de repositorio tiene un `name`, una `uri`, una `branch` opcional (la predeterminada del remoto si se omite), una `credential`,
 `rebase_on_start`, la programación de pull `cron`, y un indicador `use_for_*` por cada tipo de uso: lo que la aplicación lee de él.
 
-Desde 7.11.0 un `path` opcional lee una carpeta del repositorio como su raíz, por ejemplo `prod` o `envs/prod`: varias instancias
+Desde 7.10.0 un `path` opcional lee una carpeta del repositorio como su raíz, por ejemplo `prod` o `envs/prod`: varias instancias
 comparten entonces un repositorio y una rama, cada una leyendo su propia carpeta. Es relativo, sin `..`, `//` ni `/` inicial, y un seed
 con otro se rechaza. Ver [Una carpeta como raíz](../repositories/adding.html#one-folder-as-the-root).
 

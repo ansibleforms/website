@@ -66,7 +66,7 @@ du pull**), et AnsibleForms lance le clonage en arrière-plan dès que vous enre
 |---|---|---|
 | **Nom** | oui | Le nom du dossier sous `REPO_PATH` ; lettres, chiffres, tiret, tiret bas et point |
 | **Branche** | oui | La branche à cloner, à puller et à pousser, par exemple `main` ; obligatoire depuis la 7.3.0. Seul un dépôt du config seed peut l'omettre, pour cloner la branche par défaut du dépôt distant |
-| **Dossier** | non | Depuis la 7.11.0, un dossier du dépôt lu comme sa racine, par exemple `prod` ; vide, tout le dépôt. Voir [Un dossier comme racine](#one-folder-as-the-root) |
+| **Dossier** | non | Depuis la 7.10.0, par exemple `prod`. Tout est lu à partir de ce dossier. Vide : tout le dépôt. Voir [Un dossier comme racine](#one-folder-as-the-root) |
 | **Identifiant** | non | Un identifiant de [Connexions > Identifiants](../credentials.html) avec le mot de passe ou le jeton qu'utilise git, l'utilisateur étant facultatif ; **Ajouter un identifiant** en crée un |
 | **URI** | oui | Le dépôt distant, `https://...` ou SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Activer le pull planifié** | non | Faire un pull du dépôt selon une planification |
@@ -83,7 +83,7 @@ la 7 qui a encore son propre utilisateur l'indique dans son onglet **Identifiant
 
 ## Un dossier comme racine
 
-Depuis la 7.11.0, un dépôt peut lire l'un de ses dossiers comme s'il était le dépôt entier : son champ **Dossier** (`path` dans le seed).
+Depuis la 7.10.0, un dépôt peut lire l'un de ses dossiers comme s'il était le dépôt entier : son champ **Dossier** (`path` dans le seed).
 
 Plusieurs instances partagent ainsi un dépôt de configuration et une branche, chacune lisant son propre dossier. Par exemple une
 instance de dev et une de prod, chacune avec son runner, ses identifiants, son fournisseur SSO, son libellé et ses planifications :
@@ -120,6 +120,8 @@ qui copie une modification de `dev/` vers `prod/`, sans branche par environnemen
 Le dossier est relatif au dépôt : `dev` ou `envs/prod`, lettres, chiffres, points, tirets et soulignés, sans `/` au début, ni `..`,
 ni `//`, ni dossier caché. Un `/` final est retiré. Comme l'**URI** et la **Branche**, seul un admin le change.
 
+Le dossier doit déjà exister dans la branche : l'app ne le crée pas, commitez-le donc d'abord dans git.
+
 ---
 
 ## Désactiver un dépôt
@@ -145,7 +147,7 @@ tant qu'il n'est pas activé.
 Le contenu d'un dépôt devient ce qu'AnsibleForms charge et exécute : depuis la 7.3.0, un utilisateur sans le rôle `admin` ne peut donc plus :
 
 - ajouter ou supprimer un dépôt ;
-- changer son **URI**, sa **Branche** ou, depuis la 7.11.0, son **Dossier** ;
+- changer son **URI**, sa **Branche** ou, depuis la 7.10.0, son **Dossier** ;
 - cocher ou décocher l'un de ses types d'usage.
 
 Il peut toujours changer sa description, sa planification de pull et son identifiant, et faire un pull, un push ou une réinitialisation. Un identifiant qu'utilise un runner,
@@ -178,7 +180,7 @@ l'application**) et `cron` (la planification du pull) compris ; `user` et `passw
 dépôt issu du seed est en lecture seule dans l'interface, et il est cloné de nouveau au démarrage quand son arbre de travail est absent ; voir
 [Objets gérés](../seed/managed-objects.html).
 
-Depuis la 7.11.0, `path` est le **Dossier**. Avec un dossier, le seed est tout ce qu'une instance garde hors du dépôt. L'instance de
+Depuis la 7.10.0, `path` est le **Dossier**. Avec un dossier, le seed est tout ce qu'une instance garde hors du dépôt. L'instance de
 prod de l'exemple ci-dessus déclare :
 
 ```yaml

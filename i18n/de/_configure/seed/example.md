@@ -115,7 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
-      path: prod                 # from 7.11.0: the folder read as its root; none: the whole repository
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -342,7 +342,7 @@ Anbieter jeder Art darf `enable: true` haben.
 Ein Repository-Element hat einen `name`, eine `uri`, einen optionalen `branch` (ohne ihn der Standard-Branch des Remotes), `credential`,
 `rebase_on_start`, den Pull-Zeitplan `cron` und je ein Flag `use_for_*` pro Verwendungstyp: was die App daraus liest.
 
-Ab 7.11.0 liest ein optionales `path` einen Ordner des Repositorys als seinen Stamm, etwa `prod` oder `envs/prod`: Mehrere Instanzen
+Ab 7.10.0 liest ein optionales `path` einen Ordner des Repositorys als seinen Stamm, etwa `prod` oder `envs/prod`: Mehrere Instanzen
 teilen sich dann ein Repository und einen Branch, jede liest ihren eigenen Ordner. Er ist relativ, ohne `..`, `//` und führendes `/`,
 ein Seed mit einem anderen wird abgelehnt. Siehe [Ein Ordner als Stamm](../repositories/adding.html#one-folder-as-the-root).
 

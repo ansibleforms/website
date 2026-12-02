@@ -66,7 +66,7 @@ del pull**), e AnsibleForms avvia il clone in background appena salvi.
 |---|---|---|
 | **Nome** | sì | Il nome della cartella sotto `REPO_PATH`; lettere, cifre, trattino, trattino basso e punto |
 | **Branch** | sì | Il branch da clonare, da cui fare il pull e su cui fare il push, per esempio `main`; obbligatorio dalla 7.3.0. Solo un repository del config seed può ometterlo, per clonare il branch predefinito del remoto |
-| **Cartella** | no | Dalla 7.11.0, una cartella del repository letta come sua radice, per esempio `prod`; vuota, tutto il repository. Vedi [Una cartella come radice](#one-folder-as-the-root) |
+| **Cartella** | no | Dalla 7.10.0, per esempio `prod`. Tutto viene letto da questa cartella in giù. Vuota: tutto il repository. Vedi [Una cartella come radice](#one-folder-as-the-root) |
 | **Credenziale** | no | Una credenziale di [Connessioni > Credenziali](../credentials.html) con la password o il token che usa git, l'utente facoltativo; **Aggiungi credenziale** ne crea una |
 | **URI** | sì | Il remoto, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Attiva il pull pianificato** | no | Fa il pull del repository secondo una pianificazione |
@@ -83,7 +83,7 @@ prima della 7 che ha ancora un proprio utente lo segnala nella sua scheda **Cred
 
 ## Una cartella come radice
 
-Dalla 7.11.0 un repository può leggere una delle sue cartelle come se fosse l'intero repository: il suo campo **Cartella** (`path` nel seed).
+Dalla 7.10.0 un repository può leggere una delle sue cartelle come se fosse l'intero repository: il suo campo **Cartella** (`path` nel seed).
 
 Così più istanze condividono un repository di configurazione e un branch, ognuna leggendo la propria cartella. Per esempio un'istanza
 di dev e una di prod, ognuna con il proprio runner, le proprie credenziali, il proprio provider SSO, la propria etichetta e le proprie pianificazioni:
@@ -120,6 +120,8 @@ request che copia una modifica da `dev/` a `prod/`, senza un branch per ambiente
 La cartella è relativa al repository: `dev` o `envs/prod`, lettere, cifre, punti, trattini e trattini bassi, senza `/` iniziale, `..`,
 `//` né cartelle nascoste. Un `/` finale viene tolto. Come l'**URI** e il **Branch**, la cambia solo un admin.
 
+La cartella deve già esistere nel branch: l'app non la crea, quindi fatene prima il commit in git.
+
 ---
 
 ## Disattivare un repository
@@ -145,7 +147,7 @@ finché non viene attivato.
 Il contenuto di un repository diventa ciò che AnsibleForms carica ed esegue, quindi dalla 7.3.0 un utente senza il ruolo `admin` non può più:
 
 - aggiungere o eliminare un repository;
-- cambiarne l'**URI**, il **Branch** o, dalla 7.11.0, la **Cartella**;
+- cambiarne l'**URI**, il **Branch** o, dalla 7.10.0, la **Cartella**;
 - spuntare o togliere la spunta a uno qualsiasi dei suoi tipi di utilizzo.
 
 Può comunque cambiarne la descrizione, la pianificazione del pull e la credenziale, e farne il pull, il push o il reset. Una credenziale usata da un runner,
@@ -178,7 +180,7 @@ dell'app**) e `cron` (la pianificazione del pull); `user` e `password` sono anco
 repository del seed è in sola lettura nell'interfaccia, e viene clonato di nuovo all'avvio quando manca la sua copia di lavoro; vedi
 [Oggetti gestiti](../seed/managed-objects.html).
 
-Dalla 7.11.0 `path` è la **Cartella**. Con una cartella, il seed è tutto ciò che un'istanza tiene fuori dal repository. L'istanza di
+Dalla 7.10.0 `path` è la **Cartella**. Con una cartella, il seed è tutto ciò che un'istanza tiene fuori dal repository. L'istanza di
 prod dell'esempio sopra dichiara:
 
 ```yaml

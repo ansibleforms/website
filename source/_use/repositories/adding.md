@@ -65,7 +65,7 @@ schedule**), and AnsibleForms starts the clone in the background as soon as you 
 |---|---|---|
 | **Name** | yes | The folder name under `REPO_PATH`; letters, digits, dash, underscore and dot |
 | **Branch** | yes | The branch to clone, pull and push, for example `main`; required from 7.3.0. Only a repository of the config seed may leave it out, to clone the remote's default branch |
-| **Folder** | no | From 7.11.0, a folder of the repository read as its root, such as `prod`; empty, the whole repository. See [One folder as the root](#one-folder-as-the-root) |
+| **Folder** | no | From 7.10.0, such as `prod`. Everything is read from this folder down. Empty: the whole repository. See [One folder as the root](#one-folder-as-the-root) |
 | **Credential** | no | A credential of [Connections > Credentials](../credentials.html) with the password or token git uses, its user optional; **Add credential** creates one |
 | **Uri** | yes | The remote, `https://...` or SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Enable scheduled pull** | no | Pull the repository on a schedule |
@@ -82,7 +82,7 @@ before 7 that still has its own user says so on its **Credentials** tab: pick a 
 
 ## One folder as the root
 
-From 7.11.0 a repository can read one of its folders as if it were the whole repository: its **Folder** (`path` in the seed).
+From 7.10.0 a repository can read one of its folders as if it were the whole repository: its **Folder** (`path` in the seed).
 
 This lets several instances share one configuration repository and one branch, each reading its own folder. A dev and a prod
 instance, for example, each with its own runner, credentials, SSO provider, label and schedules:
@@ -119,6 +119,8 @@ copies a change from `dev/` to `prod/`, without a branch per environment. With a
 The folder is relative to the repository: `dev` or `envs/prod`, letters, digits, dots, dashes and underscores, without a
 leading `/`, `..`, `//` nor a hidden folder. A trailing `/` is dropped. Like the **Uri** and the **Branch**, it is an admin's to change.
 
+The folder must already exist in the branch: the app does not create it, so commit it to git first.
+
 ---
 
 ## Turning a repository off
@@ -144,7 +146,7 @@ until it is turned on.
 A repository's content becomes what AnsibleForms loads and runs, so from 7.3.0 a user without the `admin` role can no longer:
 
 - add or delete a repository;
-- change its **Uri**, its **Branch** or, from 7.11.0, its **Folder**;
+- change its **Uri**, its **Branch** or, from 7.10.0, its **Folder**;
 - tick or untick any of its usage types.
 
 They can still change its description, pull schedule and credential, and pull, push or reset it. A credential that a runner,
@@ -172,7 +174,7 @@ repositories:
       cron: "*/15 * * * *"
 ```
 
-The fields are those of the page: `credential` (a credential of the seed or of the app), `path` (the **Folder**, from 7.11.0),
+The fields are those of the page: `credential` (a credential of the seed or of the app), `path` (the **Folder**, from 7.10.0),
 `rebase_on_start` (**Pull on app start**) and `cron` (the pull schedule) included; `user` and `password` are still accepted in
 place of a credential. A seeded repository is read-only in the interface, and is cloned again at start when its working tree is
 missing; see [Managed objects](../seed/managed-objects.html).
