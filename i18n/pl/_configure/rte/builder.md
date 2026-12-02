@@ -55,7 +55,7 @@ Kontroler wpuszcza builder na jeden z trzech sposobów, tak jak [Runner](../runn
 
 | Sposób | Jak |
 |---|---|
-| Najpierw dodany | Otwórz **Ustawienia > Połączenia > Buildery** i kliknij **Nowy**: nadaj mu nazwę i poświadczenie tokenu RTE (**Nowe poświadczenie** pod listą tworzy je, z tokenem o co najmniej 16 znakach). Uruchom builder z tą nazwą jako `RTE_NAME` i tokenem poświadczenia jako `RTE_TOKEN`: łączy się od razu |
+| Najpierw dodany | Otwórz **Ustawienia > Połączenia > Buildery** i kliknij **Nowy**: nadaj mu nazwę i poświadczenie tokenu RTE (**Dodaj poświadczenie** pod listą tworzy je, z tokenem o co najmniej 16 znakach). Uruchom builder z tą nazwą jako `RTE_NAME` i tokenem poświadczenia jako `RTE_TOKEN`: łączy się od razu |
 | Zatwierdzony przez admina | Uruchomiony z nazwą i własnym tokenem builder prosi o dołączenie i czeka. Admin zatwierdza go w powiadomieniu nad listą w **Buildery**, po sprawdzeniu, że pokazany odcisk jest tym, który wypisał instalator |
 | Tokenem dołączenia | [Token dołączenia](../runners/registration.html#join-tokens), utworzony przez `POST /api/v2/runner/jointoken` (`maxUses: 1` dla jednego buildera), podany jako `RTE_JOIN_TOKEN`: zatwierdza builder za pierwszym razem. Potem loguje się on własnym `RTE_TOKEN` |
 
