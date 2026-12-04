@@ -2,7 +2,7 @@
 layout: default
 title: Il tuo primo modulo
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
 ---
 
 # Il tuo primo modulo
@@ -22,9 +22,7 @@ Questo tutorial parte da un'installazione nuova, vedi [Installazione](installati
 
 ## 1. Accedi
 
-Apri AnsibleForms in un browser e accedi come amministratore.
-
-L'account predefinito è `admin` / `AnsibleForms!123` (o i tuoi valori [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); si apre la pagina **Moduli**:
+Apri AnsibleForms in un browser e accedi come amministratore. L'account predefinito è `admin` / `AnsibleForms!123` (o i tuoi valori [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); si apre la pagina **Moduli**:
 
 ![La pagina Moduli, con moduli di esempio](assets/screenshots/dashboard.jpg)
 
@@ -48,8 +46,7 @@ Un modulo `ansible` esegue un playbook dalla cartella dei playbook, quindi il pl
 
 Il playbook legge quattro variabili. Il modulo che crei subito dopo le invia come extravars, una per campo.
 
-Metti il file nella cartella `playbooks` della cartella persistente
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crea la cartella se non esiste ancora:
+Metti il file nella cartella `playbooks` della cartella persistente ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crea la cartella se non esiste ancora:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -171,8 +168,7 @@ Il modulo usa quattro tipi di campo:
 
 `vm_size` mostra entrambe le colonne, `size` e `cpus`, e invia `size`, la prima; `valueColumn` ne sceglie un'altra.
 
-`roles: [default]` permette a ogni utente che ha effettuato l'accesso di eseguire il modulo, e `categories: [Default]` lo mette nella categoria definita dal
-`config.yaml` predefinito.
+`roles: [default]` permette a ogni utente che ha effettuato l'accesso di eseguire il modulo, e `categories: [Default]` lo mette nella [categoria `Default`](repositories/categories.html#category-fields), che c'è sempre.
 
 {: .note }
 > Puoi anche copiare `hello-world.yaml` in [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) e [validarlo in VS Code](faq.html#vs-code-validation-for-form-files).
@@ -181,10 +177,7 @@ Il modulo usa quattro tipi di campo:
 
 ## 4. Avvialo
 
-Apri il modulo dalla pagina **Moduli**: fai clic su **Moduli** nel menu in alto e scegli **Hello world** nella categoria **Default**.
-
-Inserisci il tuo nome e cambia gli altri campi se vuoi. Fai clic su **Mostra variabili extra** per vedere cosa riceverà il playbook,
-poi fai clic su **Invia**:
+Apri il modulo dalla pagina **Moduli**: fai clic su **Moduli** nel menu in alto e scegli **Hello world** nella categoria **Default**. Inserisci il tuo nome e cambia gli altri campi se vuoi. Fai clic su **Mostra variabili extra** per vedere cosa riceverà il playbook, poi fai clic su **Invia**:
 
 ![Un modulo](assets/screenshots/form.jpg)
 
@@ -206,8 +199,7 @@ L'avviso sul localhost implicito è normale senza un inventario; un modulo reale
 
 Ogni avvio viene conservato come job. Fai clic su **Job** nel menu in alto: il nuovo job è in cima a **Tutti i job**.
 
-Fai clic sul job per rivederne l'output, e su **Mostra variabili extra** per vedere cosa è stato inviato. Le icone davanti a ogni job
-lo rilanciano o lo eliminano:
+Fai clic sul job per rivederne l'output, e su **Mostra variabili extra** per vedere cosa è stato inviato. Le icone davanti a ogni job lo rilanciano o lo eliminano:
 
 ![La cronologia dei job](assets/screenshots/job-output.jpg)
 
@@ -220,5 +212,5 @@ Amplia questo modulo con le pagine di riferimento:
 * **[Moduli](forms/)** : ogni proprietà di un modulo, template sui runner, moduli workflow, punti di approvazione e notifiche
 * **[Campi del modulo](formfields/)** : tutti i tipi di campo, con validazione, dipendenze e layout
 * **[Espressioni](expressions/)** : riempi i campi da API REST, database e file
-* **[Ruoli](config/roles.html)** e **[categorie](config/categories.html)** in `config.yaml` : decidi chi vede quale modulo
+* **[Ruoli](repositories/roles.html)** e **[categorie](repositories/categories.html)** : decidi chi vede quale modulo, e dove
 * **[Come funziona](how-it-works.html)** : cosa succede dietro un avvio, e dove viene salvato tutto

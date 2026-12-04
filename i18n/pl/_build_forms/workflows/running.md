@@ -3,7 +3,7 @@ layout: default
 title: Uruchamianie workflow
 parent: Workflowy
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # Uruchamianie workflow
@@ -59,7 +59,7 @@ Zadanie workflow działa na serwerze AnsibleForms, a każdy węzeł playbooka dz
 - **Pokaż extravars** i **Pokaż artefakty**, w nagłówku każdego węzła w wyniku i w oknie dialogowym otwieranym z grafu,
   pokazują własne extravars i artefakty tego węzła (`{}`, gdy ich nie ma), jako JSON lub YAML, z przyciskiem Kopiuj.
 
-Extravars węzła zawierają to, co przekazały mu wcześniejsze węzły, a jego artefakty to, co jego playbook zebrał przez `set_stats`. Oba przyciski zależą od [opcji ról](../config/roles.html#role-options) `showExtravars` i `showArtifacts`. Te same dane zwraca `GET /api/v2/job/{id}/node/{nodeId}`, dla każdego, kto może widzieć zadanie.
+Extravars węzła zawierają to, co przekazały mu wcześniejsze węzły, a jego artefakty to, co jego playbook zebrał przez `set_stats`. Oba przyciski zależą od [opcji ról](../repositories/roles.html#role-options) `showExtravars` i `showArtifacts`. Te same dane zwraca `GET /api/v2/job/{id}/node/{nodeId}`, dla każdego, kto może widzieć zadanie.
 
 Zadanie kończy się błędem, gdy węzeł zakończył się błędem i nic go nie obsłużyło, zgodnie z zasadą AWX; w przeciwnym razie kończy się sukcesem.
 

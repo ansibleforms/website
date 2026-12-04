@@ -3,7 +3,7 @@ layout: default
 title: セットアップ
 parent: MCP サーバー
 nav_order: 1
-translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
+translated_from: dd9061daa4a06493006c5fad8536d58f0f49c57e
 ---
 
 # セットアップ
@@ -19,9 +19,7 @@ translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
 
 ## 有効にする
 
-[`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) を `1` に設定するか、 **設定 > 接続 > MCP** で有効にします
-（ [MCP ページ](#the-mcp-page) を参照）。設定ページで変更すると、再起動なしですぐに反映されます。オフの間は、
-エンドポイントは `404` を返します。エンドポイントは次のとおりです。
+[`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) を `1` に設定するか、 **設定 > 接続 > MCP** で有効にします（ [MCP ページ](#the-mcp-page) を参照）。設定ページで変更すると、再起動なしですぐに反映されます。オフの間は、エンドポイントは `404` を返します。エンドポイントは次のとおりです。
 
 ```
 POST <your url>/api/v2/mcp
@@ -68,12 +66,9 @@ POST <your url>/api/v2/mcp
 Authorization: Bearer <token>
 ```
 
-通常の方法（ `POST /api/v2/auth/login` 、または OIDC / Entra ID のフロー）で取得し、
-`POST /api/v2/token` で更新します。 **ログイン用のツールは意図的に用意していません。** ツールの引数として渡したパスワードは、
-言語モデルのコンテキストとチャット履歴に残ってしまうためです。
+通常の方法（ `POST /api/v2/auth/login` 、または OIDC / Entra ID のフロー）で取得し、 `POST /api/v2/token` で更新します。 **ログイン用のツールは意図的に用意していません。** ツールの引数として渡したパスワードは、言語モデルのコンテキストとチャット履歴に残ってしまうためです。
 
-ユーザーのロールでも、 `allowMcp` [ロールのオプション](../config/roles.html) で MCP サーバーが許可されている必要があります。ユーザーのどのロールにも
-これが設定されていない場合は、既定でオンの `allowChat` に従います。許可されていないユーザーは、すべてのリクエストで `403` を受け取ります。
+ユーザーのロールでも、 `allowMcp` [ロールのオプション](../repositories/roles.html#role-options) で MCP サーバーが許可されている必要があります。ユーザーのどのロールにもこれが設定されていない場合は、既定でオンの `allowChat` に従います。許可されていないユーザーは、すべてのリクエストで `403` を受け取ります。
 
 - **チャットのバックエンド** は自分でユーザーをログインさせ、リフレッシュトークンを保持し、すべての MCP 呼び出しでアクセス
   トークンを渡します。

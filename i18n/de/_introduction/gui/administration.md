@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Administration
@@ -35,7 +35,7 @@ Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff, Verbindunge
 | `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog**; Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
 | `showAuditLog` | Das **Audit-Protokoll** |
 
-Siehe [Rollen](../config/roles.html#role-options) für die Rollenoptionen.
+Siehe [Rollen](../repositories/roles.html#role-options) für die Rollenoptionen.
 
 ---
 
@@ -106,7 +106,7 @@ Wer sich anmelden darf und was er danach tun darf.
 | **Haftungsausschluss** | Bedingungen, die jeder Benutzer einmal akzeptiert, und wer welche Version akzeptiert hat. Siehe [Haftungsausschluss](../disclaimer.html). |
 | **Benutzer** | Die lokalen Benutzer sowie die aus LDAP und Single Sign-On. Siehe [Benutzer und Gruppen](../users-and-groups.html). |
 | **Gruppen** | Die lokalen Gruppen sowie die aus LDAP und Single Sign-On. Siehe [Benutzer und Gruppen](../users-and-groups/local-group.html). |
-| **Rollen** | Die Rollen der config.yaml: wer sie hat und was sie erlauben. Siehe [Rollen](../config/roles.html). |
+| **Rollen** | Die Rollen: wer sie hat und was sie erlauben. Siehe [Rollen](../repositories/roles.html). |
 | **LDAP** | Anmeldung mit einem LDAP-Verzeichnis oder Active Directory. Siehe [LDAP](../authentication/ldap.html). |
 | **SSO** | Single Sign-On mit Entra ID oder OpenID-Connect-Anbietern. Siehe [Authentifizierung](../authentication/). |
 

@@ -5,7 +5,7 @@ parent: 安全
 nav_order: 1
 redirect_from:
   - /production/hardening.html
-translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
+translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 ---
 
 # 加固
@@ -21,8 +21,7 @@ translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
 
 ## 管理员账户
 
-本地管理员账户在首次启动时根据 [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME)
-和 [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD) 创建，后者的默认值为 `AnsibleForms!123`。
+本地管理员账户在首次启动时根据 [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) 和 [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD) 创建，后者的默认值为 `AnsibleForms!123`。
 
 * 使用公开的默认密码 `AnsibleForms!123` 登录后必须先修改密码：在此之前，服务器对除修改密码之外的
   所有请求都返回 `403`（代码 `password_change_required`），浏览器会显示一个
@@ -37,8 +36,7 @@ translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
 
 ## 登录限制与密码
 
-有三项限制可以减缓密码猜测。失败次数记录在数据库中，因此每个应用节点看到的
-尝试次数都相同，并且每项限制都无需重启即可生效：
+有三项限制可以减缓密码猜测。失败次数记录在数据库中，因此每个应用节点看到的尝试次数都相同，并且每项限制都无需重启即可生效：
 
 | 变量 | 默认值 | 作用 |
 |----------|---------|--------------|
@@ -47,17 +45,11 @@ translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | 账户保持锁定的时长，也是统计失败次数的时间窗口。 |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | 每个应用节点上，来自同一地址对登录、退出登录、令牌刷新和单点登录回调的每分钟请求数。 |
 
-被锁定的账户或被暂停的地址会在检查任何密码之前收到带有 `Retry-After` 头的 `429`，
-无论该账户是否存在；超过 `AUTH_RATE_LIMIT` 时同样返回 `429`。成功登录会清除
-该账户的计数，管理员设置该用户的密码也会清除。`0` 关闭某项限制；`LOGIN_LOCKOUT_MINUTES=0`
-会同时关闭锁定和按地址的限制。
+被锁定的账户或被暂停的地址会在检查任何密码之前收到带有 `Retry-After` 头的 `429`，无论该账户是否存在；超过 `AUTH_RATE_LIMIT` 时同样返回 `429`。成功登录会清除该账户的计数，管理员设置该用户的密码也会清除。`0` 关闭某项限制；`LOGIN_LOCKOUT_MINUTES=0` 会同时关闭锁定和按地址的限制。
 
-`LOGIN_MAX_FAILURES_PER_IP` 和 `AUTH_RATE_LIMIT` 按客户端地址计数：在反向代理之后，请设置 `TRUST_PROXY`，
-使地址为客户端的而不是代理的，参见 [客户端地址](../production/reverse-proxy.html#client-addresses)。
+`LOGIN_MAX_FAILURES_PER_IP` 和 `AUTH_RATE_LIMIT` 按客户端地址计数：在反向代理之后，请设置 `TRUST_PROXY`，使地址为客户端的而不是代理的，参见 [客户端地址](../production/reverse-proxy.html#client-addresses)。
 
-通过应用设置的本地密码，无论是为新用户、由管理员设置，还是用户修改自己的密码，都必须至少有
-[`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) 个字符（默认为 `8`，
-`0` 表示不检查长度）。密码不能是用户名或公开的默认密码。`ADMIN_PASSWORD` 不受检查。
+通过应用设置的本地密码，无论是为新用户、由管理员设置，还是用户修改自己的密码，都必须至少有 [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) 个字符（默认为 `8`， `0` 表示不检查长度）。密码不能是用户名或公开的默认密码。`ADMIN_PASSWORD` 不受检查。
 
 ---
 
@@ -98,9 +90,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 
 这两个列表只覆盖 AnsibleForms 自身的 REST 辅助函数；playbook 在它们之外运行，不受过滤。
 
-从 7.3.0 起，REST 辅助函数会像其他所有连接一样检查端点的证书。
-[`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` 会关闭检查：仅用于
-使用自签名证书的端点。
+从 7.3.0 起，REST 辅助函数会像其他所有连接一样检查端点的证书。 [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` 会关闭检查：仅用于使用自签名证书的端点。
 
 ---
 
@@ -126,10 +116,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 * 它允许应用所需的内容：在浏览器中计算的本地表单表达式（`'unsafe-eval'`）、内联
   样式、来自任意 URL 的图片（表单和类别图片），以及代码编辑器的 worker。
 
-[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) 默认为 `1`，并应
-保持不变。设为 `0` 时，策略以 `Content-Security-Policy-Report-Only` 发送：浏览器控制台会列出它本会
-阻止的内容，但不会阻止任何内容。仅在暂时无法配合该策略工作的部署中使用 `0`，例如会注入自己脚本的
-反向代理。在设置页面上的修改无需重启即可生效。
+[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) 默认为 `1`，并应保持不变。设为 `0` 时，策略以 `Content-Security-Policy-Report-Only` 发送：浏览器控制台会列出它本会阻止的内容，但不会阻止任何内容。仅在暂时无法配合该策略工作的部署中使用 `0`，例如会注入自己脚本的反向代理。在设置页面上的修改无需重启即可生效。
 
 ---
 
@@ -152,15 +139,13 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 * [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT)：[聊天助手](../chat/)。表单定义
   以及正在填写的值会被发送到配置的模型提供商。
 
-[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) 的作用方向正好相反：它默认为 `enforce`，
-因此服务器会拒绝值违反表单规则的启动，包括通过 REST API 的启动。
-请保持该设置：`log` 只记录本会被拒绝的内容，`off` 什么都不检查，参见 [启动验证](../launch-validation/)。
+[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) 的作用方向正好相反：它默认为 `enforce`，因此服务器会拒绝值违反表单规则的启动，包括通过 REST API 的启动。请保持该设置：`log` 只记录本会被拒绝的内容，`off` 什么都不检查，参见 [启动验证](../launch-validation/)。
 
 ---
 
 ## 角色选项
 
-[config.yaml](../config/roles.html) 中的一些角色选项所赋予的权限比其名称所暗示的更多。请谨慎授予：
+一些[角色选项](../repositories/roles.html#role-options)所赋予的权限比其名称所暗示的更多。请谨慎授予：
 
 | 选项 | 为什么重要 |
 |--------|----------------|
@@ -176,10 +161,6 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 | `allowFileUploads` | 允许用户通过表单的文件字段上传文件。除非某个角色将其关闭，否则对所有用户都是打开的。 |
 | `allowChat`、`allowMcp` | 在聊天助手和 MCP 服务器打开时，允许用户使用它们。除非某个角色将其关闭，否则 `allowChat` 对所有用户都是打开的；除非某个角色设置了 `allowMcp`，否则它跟随 `allowChat`。 |
 
-没有 `admin` 角色的用户不会获得上述任何管理员级别的选项，除非某个角色授予了它们。当 `admin` 角色
-没有设置任何选项时，其用户会获得 `showSettings`、`showDesigner`、`showLogs`、`showAuditLog`、`allowBackupOps`、
-`allowJobRelaunch`、`showAllJobLogs`、`manageAllJobs` 和 `allowScheduledJobs`。`allowApiTokens` 和
-`extendedTokenExpiration` 即使对 `admin` 角色也保持关闭：请在需要它们的角色上设置。
+没有 `admin` 角色的用户不会获得上述任何管理员级别的选项，除非某个角色授予了它们。当 `admin` 角色没有设置任何选项时，其用户会获得 `showSettings`、`showDesigner`、`showLogs`、`showAuditLog`、`allowBackupOps`、 `allowJobRelaunch`、`showAllJobLogs`、`manageAllJobs` 和 `allowScheduledJobs`。`allowApiTokens` 和 `extendedTokenExpiration` 即使对 `admin` 角色也保持关闭：请在需要它们的角色上设置。
 
-当用户的多个角色设置了同一选项时，`false` 优先。`default` 角色的选项只补充用户自己的角色
-都没有设置的选项；它们永远不会推翻这些角色的设置。
+当用户的多个角色设置了同一选项时，`false` 优先。`default` 角色的选项只补充用户自己的角色都没有设置的选项；它们永远不会推翻这些角色的设置。

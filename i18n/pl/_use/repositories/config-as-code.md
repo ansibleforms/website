@@ -3,7 +3,9 @@ layout: default
 title: Konfiguracja w git
 parent: Repozytoria git
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # Konfiguracja w git
@@ -49,18 +51,21 @@ Repozytorium przechowuje typ w dowolnym pliku YAML, o dowolnej nazwie, w dowolny
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | jedną mapę, dla tego, co aplikacja ma w jednym egzemplarzu; podaje ją najwyżej jeden plik |
 | `controller_users:` | listę użytkowników, każdy rozpoznawany po swoim `type` (lokalny, gdy pominięty) i swoim `username` |
 | `controller_disclaimer:` | listę wersji, każda rozpoznawana po swoim `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | role, kategorie i stałe, w ich zwykłym formacie |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | role i kategorie jako listy, stałe jako jedną mapę: zobacz [Role](roles.html), [Kategorie](categories.html), [Stałe](constants.html) |
 | każdy inny klucz `controller_` | listę wpisów, każdy rozpoznawany po swoim `name` |
 
 Obiekt jest rozpoznawany po nazwie w obrębie swojego typu, nigdy po pliku: wpis przeniesiony do innego pliku zachowuje swój obiekt. Zwykły klucz (`credentials:`, `roles:` pliku wymagań Galaxy, `labels:` pliku zmiennych) nie należy do żadnego typu, a aplikacja nigdy go nie odczytuje ani nie zapisuje. Formularz nigdy nie jest plikiem typu, a klucz typu, do którego repozytorium nie jest używane, pozostaje nietknięty, z uwagą w wyniku pull.
 
 ### Role, kategorie i stałe
 
-Te trzy zachowują format `config.yaml`, teraz każde pod własnym kluczem, we własnym typie zastosowania (po jednym repozytorium).
+Każde z tych trzech to osobny typ zastosowania, przypisany najwyżej jednemu repozytorium, i ma własną stronę: [Role](roles.html), [Kategorie](categories.html) i [Stałe](constants.html).
 
-Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze; jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Bez repozytorium ich pliki trafiają do lokalnego folderu formularzy. Gdy żaden plik go nie podaje, nadal odczytywany jest `config.yaml` repozytorium, z jego zwykłymi kluczami `roles:`, `categories:` i `constants:`: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`.
+Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze; jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Klucz, którego nie zawiera żadne repozytorium, pozostaje lokalny: role w konfiguracji bazowej, w jej kopii w bazie danych lub w pliku z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), a kategorie i stałe w plikach swoich lokalnych folderów, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Klucz, którego nie zawiera żadne repozytorium, pochodzi z konfiguracji bazowej, jak dotąd: z jej kopii w bazie danych lub z pliku z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). Dawnego przełącznika **Używać do konfiguracji?** już nie ma: zaktualizowana instancja nadaje **Role**, **Kategorie** i **Stałe** repozytorium, które go miało. Config seed, wpisy `controller_repositories:` repozytorium i API nadal przyjmują `use_for_config` jako przestarzały alias tych trzech, z ostrzeżeniem.
+{: .note }
+> Istniejący `config.yaml` jest nadal odczytywany w 7.x. `config.yaml` repozytorium, z jego zwykłymi kluczami `roles:`, `categories:` i `constants:`, jest odczytywany dla klucza, którego nie podaje żaden plik: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`. Od wersji 7.9.0 lokalny `config.yaml` przy starcie oddaje swoje kategorie i stałe ich lokalnym folderom i zachowuje role, których nie zawiera żadne repozytorium.
+
+Dawnego przełącznika **Używać do konfiguracji?** już nie ma: zaktualizowana instancja nadaje **Role**, **Kategorie** i **Stałe** repozytorium, które go miało. Config seed, wpisy `controller_repositories:` repozytorium i API nadal przyjmują `use_for_config` jako przestarzały alias tych trzech, z ostrzeżeniem.
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Każda rola jest sprawdzana osobno: niepoprawna jest odrzucana sama, a pozostałe są udostępniane. Role mogą być rozłożone na kilka plików i są udostępniane w kolejności swoich plików. Zobacz [Role](../config/roles.html).
+Każda rola jest sprawdzana osobno: niepoprawna jest odrzucana sama, a pozostałe są udostępniane. Role mogą być rozłożone na kilka plików i są udostępniane w kolejności swoich plików. Ich pola opisują strony [Role](roles.html), [Kategorie](categories.html) i [Stałe](constants.html).
 
 ### Harmonogramy
 

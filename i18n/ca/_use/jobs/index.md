@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # Tasques
@@ -38,7 +38,7 @@ Les mateixes tasques es poden llançar, seguir i gestionar a través de l'[API R
 
 ## La pàgina Tasques
 
-L'enllaç **Tasques** de la capçalera obre la llista de totes les tasques, de la més recent a la més antiga (`/jobs/all`). La pàgina i el seu enllaç es mostren als usuaris el rol dels quals defineix l'[opció de rol](../config/roles.html#role-options) `showJobs`.
+L'enllaç **Tasques** de la capçalera obre la llista de totes les tasques, de la més recent a la més antiga (`/jobs/all`). La pàgina i el seu enllaç es mostren als usuaris el rol dels quals defineix l'[opció de rol](../repositories/roles.html#role-options) `showJobs`.
 
 ![La llista de tasques](../assets/screenshots/job-log.jpg)
 

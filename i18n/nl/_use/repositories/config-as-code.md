@@ -3,7 +3,9 @@ layout: default
 title: Configuratie in git
 parent: Git-repositories
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # Configuratie in git
@@ -49,18 +51,21 @@ Een repository bewaart een type in elk YAML-bestand, met elke naam en in elke ma
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | één map, voor wat de app maar één keer heeft; hoogstens één bestand geeft hem |
 | `controller_users:` | een lijst van gebruikers, elk herkend aan zijn `type` (lokaal als het ontbreekt) en zijn `username` |
 | `controller_disclaimer:` | een lijst van versies, elk herkend aan zijn `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | de rollen, de categorieën en de constanten, in hun gebruikelijke formaat |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | de rollen en de categorieën als lijsten, de constanten als één map: zie [Rollen](roles.html), [Categorieën](categories.html), [Constanten](constants.html) |
 | elke andere `controller_`-sleutel | een lijst van items, elk herkend aan zijn `name` |
 
 Een object wordt herkend aan zijn naam binnen zijn type, nooit aan zijn bestand: een item dat naar een ander bestand verhuist, houdt zijn object. Een gewone sleutel (`credentials:`, de `roles:` van een Galaxy-requirementsbestand, de `labels:` van een variabelenbestand) hoort bij geen enkel type, en de app leest of schrijft hem nooit. Een formulier is nooit het bestand van een type, en een sleutel van een type waarvoor de repository niet wordt gebruikt, blijft ongemoeid, met een hint in de pull-uitvoer.
 
 ### Rollen, categorieën en constanten
 
-Deze drie houden het formaat van `config.yaml`, nu elk onder een eigen sleutel, in een eigen gebruikstype (elk één repository).
+Elk van de drie is een eigen gebruikstype, dat hoogstens één repository bevat, en heeft een eigen pagina: [Rollen](roles.html), [Categorieën](categories.html) en [Constanten](constants.html).
 
-Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Zonder repository gaan hun bestanden naar de lokale formulierenmap. Geeft geen enkel bestand hem, dan wordt de `config.yaml` van de repository nog gelezen, met zijn gewone sleutels `roles:`, `categories:` en `constants:`: dit is verouderd sinds 7.8.0 en wordt vanaf 8.0 niet meer gelezen, en de serverlog, de pull-uitvoer en de pagina van de repository melden dat. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`.
+Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Een sleutel die geen repository bevat, blijft lokaal: de rollen in de basisconfiguratie, haar kopie in de database of het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), en de categorieën en de constanten in bestanden van hun lokale mappen, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Een sleutel die geen enkele repository bevat, komt zoals vroeger uit de basisconfiguratie: haar kopie in de database, of het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). De vroegere schakelaar **Gebruiken voor configuratie** bestaat niet meer: een bijgewerkte instantie geeft **Rollen**, **Categorieën** en **Constanten** aan de repository die hem had. De config seed, de items `controller_repositories:` van een repository en de API aanvaarden `use_for_config` nog als verouderde alias van de drie, met een waarschuwing.
+{: .note }
+> Een bestaande `config.yaml` wordt in 7.x nog gelezen. Die van een repository, met zijn gewone sleutels `roles:`, `categories:` en `constants:`, wordt gelezen voor een sleutel die geen bestand geeft: verouderd sinds 7.8.0 en vanaf 8.0 niet meer gelezen, zoals de serverlog, de pull-uitvoer en de pagina van de repository melden. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. Vanaf 7.9.0 geeft de lokale `config.yaml` bij de start zijn categorieën en constanten aan hun lokale mappen, en houdt hij de rollen die geen repository bevat.
+
+De vroegere schakelaar **Gebruiken voor configuratie** bestaat niet meer: een bijgewerkte instantie geeft **Rollen**, **Categorieën** en **Constanten** aan de repository die hem had. De config seed, de items `controller_repositories:` van een repository en de API aanvaarden `use_for_config` nog als verouderde alias van de drie, met een waarschuwing.
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Elke rol wordt apart gecontroleerd: een ongeldige wordt apart geweigerd, en de andere worden gebruikt. De rollen kunnen over meerdere bestanden verspreid zijn, en worden gebruikt in de volgorde van hun bestanden. Zie [Rollen](../config/roles.html).
+Elke rol wordt apart gecontroleerd: een ongeldige wordt apart geweigerd, en de andere worden gebruikt. De rollen kunnen over meerdere bestanden verspreid zijn, en worden gebruikt in de volgorde van hun bestanden. Zie [Rollen](roles.html), [Categorieën](categories.html) en [Constanten](constants.html) voor hun velden.
 
 ### Planners
 

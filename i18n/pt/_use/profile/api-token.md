@@ -3,7 +3,7 @@ layout: default
 title: Token de API
 parent: O seu perfil
 nav_order: 5
-translated_from: d3889d55e63b57c6b78525515638d33617daa750
+translated_from: 74648941f5564781ca4b3f09e1ef0d836540e01b
 ---
 
 # Token de API
@@ -22,7 +22,7 @@ Criar um token para scripts e agentes de IA
 Um token de longa duração permite que os scripts chamem a API sem a sua palavra-passe. A partir da 7.3.0 precisa da opção de função `allowApiTokens`:
 
 ```yaml
-roles:
+controller_roles:
   - name: automation
     groups:
       - local/automation
@@ -31,8 +31,7 @@ roles:
       extendedTokenExpiration: true   # also tokens that never expire
 ```
 
-Até à 7.2.0, a opção era só `extendedTokenExpiration`. Uma função de antes da 7.3.0 que defina só essa opção recebe
-`allowApiTokens`, para manter os seus tokens; com ambas, também se pode criar um token que nunca expira. Ver [Opções de função](../config/roles.html#role-options).
+Até à 7.2.0, a opção era só `extendedTokenExpiration`. Uma função de antes da 7.3.0 que defina só essa opção recebe `allowApiTokens`, para manter os seus tokens; com ambas, também se pode criar um token que nunca expira. Ver [Opções de função](../repositories/roles.html#role-options).
 
 ---
 
@@ -54,21 +53,17 @@ Envie o token no cabeçalho `Authorization` de cada chamada à API:
 curl -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/job
 ```
 
-Um token de API não pode criar outro. O token de uma conta SSO leva as funções do seu último início de sessão: uma mudança de grupo no
-fornecedor de identidade só lhe chega quando iniciar sessão de novo e criar um novo token.
+Um token de API não pode criar outro. O token de uma conta SSO leva as funções do seu último início de sessão: uma mudança de grupo no fornecedor de identidade só lhe chega quando iniciar sessão de novo e criar um novo token.
 
 ---
 
 ## Os seus tokens
 
-Os tokens que criou são listados com o seu nome e quando cada um foi criado, expira e foi usado pela última vez; **Revogar** no menu de uma linha termina-o.
-Um administrador também os vê e revoga na sua página em **Definições > Utilizadores**. Um token termina na sua data de expiração, ou antes:
+Os tokens que criou são listados com o seu nome e quando cada um foi criado, expira e foi usado pela última vez; **Revogar** no menu de uma linha termina-o. Um administrador também os vê e revoga na sua página em **Definições > Utilizadores**. Um token termina na sua data de expiração, ou antes:
 
 - **uma revogação**, a partir da lista;
 - **um fim de sessão com o token** (`POST /api/v2/auth/logout` com o token no cabeçalho `Authorization`), que o termina juntamente com
   a sessão em que foi criado;
 - **uma alteração da palavra-passe**, que termina todos os tokens e sessões da sua conta criados antes dela, e um bloqueio da sua conta.
 
-Um token que nunca expira também termina nestes casos. Um script também pode pedir ele próprio um token através da API de início de sessão e do
-seu parâmetro `expiryDays` (`POST /api/v2/auth/login?expiryDays=90`, ou `expiryDays=never`); um `expiryDays` mais longo é reduzido
-a `API_TOKEN_MAX_DAYS`.
+Um token que nunca expira também termina nestes casos. Um script também pode pedir ele próprio um token através da API de início de sessão e do seu parâmetro `expiryDays` (`POST /api/v2/auth/login?expiryDays=90`, ou `expiryDays=never`); um `expiryDays` mais longo é reduzido a `API_TOKEN_MAX_DAYS`.

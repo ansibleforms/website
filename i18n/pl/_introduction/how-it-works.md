@@ -2,7 +2,7 @@
 layout: default
 title: Jak to działa
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # Jak to działa
@@ -25,18 +25,7 @@ AnsibleForms to serwer Node.js, który udostępnia aplikację webową i API REST
 <title id="afd-title">Architektura AnsibleForms</title>
 <desc id="afd-desc">Przeglądarka i opcjonalny klient MCP komunikują się z serwerem AnsibleForms. Serwer przechowuje dane w MySQL i w folderze trwałym oraz łączy się ze źródłami danych, magazynami sekretów, repozytoriami git, dostawcami logowania, kanałami powiadomień, serwerami syslog i opcjonalnym dostawcą modelu. Jego runnery przekazują każdy playbook do jednego z jednego lub kilku runnerów AnsibleForms, każdy przez własny WebSocket; runnery uruchamiają ansible-playbook w kontenerze na zadanie i odsyłają wynik do serwera, a każdy szablon lub job trafia do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins.</desc>
 <style>
-.afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
-.afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
-.afd-solid{fill:var(--body-background-color)}
-.afd-back{stroke-opacity:.45}
-.afd-inner{fill:var(--body-background-color);stroke:currentColor;stroke-opacity:.35;stroke-width:1}
-.afd-run{fill:var(--af-accent-soft);stroke:var(--link-color);stroke-width:1.4}
-.afd-opt{stroke-dasharray:5 4}
-.afd-t{fill:currentColor;font-size:13px;font-weight:600}
-.afd-s{fill:var(--af-muted);font-size:11px}
-.afd-h{fill:var(--link-color);font-size:14px;font-weight:700}
-.afd-line{stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;fill:none}
-.afd-go{stroke:var(--link-color);stroke-opacity:.85;stroke-width:1.5;fill:none}
+.afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2} .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8} .afd-solid{fill:var(--body-background-color)} .afd-back{stroke-opacity:.45} .afd-inner{fill:var(--body-background-color);stroke:currentColor;stroke-opacity:.35;stroke-width:1} .afd-run{fill:var(--af-accent-soft);stroke:var(--link-color);stroke-width:1.4} .afd-opt{stroke-dasharray:5 4} .afd-t{fill:currentColor;font-size:13px;font-weight:600} .afd-s{fill:var(--af-muted);font-size:11px} .afd-h{fill:var(--link-color);font-size:14px;font-weight:700} .afd-line{stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;fill:none} .afd-go{stroke:var(--link-color);stroke-opacity:.85;stroke-width:1.5;fill:none}
 </style>
 <defs>
 <marker id="afd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" fill-opacity=".7"/></marker>
@@ -154,7 +143,7 @@ Serwer i interfejs webowy są zbudowane z tych komponentów:
 
 Uruchomienie przechodzi przez te same kroki, niezależnie od tego, czy pochodzi z przeglądarki, czy z [API REST](api/jobs.html):
 
-1. **Wczytanie** : serwer wysyła tylko formularze, na które pozwalają [role](config/roles.html) użytkownika, i oblicza wyrażenia serwerowe
+1. **Wczytanie** : serwer wysyła tylko formularze, na które pozwalają [role](repositories/roles.html) użytkownika, i oblicza wyrażenia serwerowe
 2. **Wysłanie** : przeglądarka zamienia wartości pól na extravars i wysyła je do `POST /api/v2/job`
 3. **Sprawdzenie** : serwer ponownie wczytuje formularz dla ról użytkownika i, gdy włączona jest [walidacja przy uruchomieniu](launch-validation/), sprawdza wartości
 4. **Zapis** : zadanie jest zapisywane ze stanem `running`, a to, co AnsibleForms przekazuje playbookowi o zadaniu (jego id, formularz, użytkownik, wersja), jest dodawane do extravars jako `__ansibleforms__`
@@ -194,7 +183,8 @@ To `/app/dist/persistent` w obrazie i `server/persistent` przy instalacji ze źr
 
 | Ścieżka domyślna | Zmienna | Zawartość |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Kategorie, role i stałe |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Role, których nie zawiera żadne repozytorium (zobacz [Role](repositories/roles.html)) |
+| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Kategorie i stałe, których nie zawiera żadne repozytorium, od wersji 7.9.0 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Pliki formularzy, `.yaml` lub `.yml`, w razie potrzeby w podfolderach |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | Playbooki formularzy `ansible` i ich katalog roboczy |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Klony repozytoriów git |

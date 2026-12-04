@@ -3,7 +3,7 @@ layout: default
 title: Atualizar para a v7
 parent: Atualizar
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # Atualizar para a v7
@@ -268,6 +268,7 @@ Estes ainda funcionam na 7, mas cada um regista um aviso quando é usado. Passe 
 | Um runner do config seed com o seu próprio `token`, ou `username` e `password`, desde a 7.3.0 | Uma credencial do tipo do runner na secção `credentials`, com o seu servidor em `url`, que o runner indica com `credential:`. Entretanto, o seed cria uma com o nome do runner. |
 | As chaves de email do `settings:` do config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), desde a 7.6.0 | Um canal de email em `notification_channels:`, com uma credencial smtp da secção `credentials`, ou o seu próprio `server`, `port` e `secure` para um relay. Entretanto, o seed transforma-as no canal de email `default`. Consulte [Email](notification-channels/mail.html). |
 | `forms_yaml` em `GET` e `PUT /api/v2/settings/config`, desde a 7.6.0 | `config_yaml`. Um `PUT` com `forms_yaml` continua a funcionar e regista um aviso. |
+| O `config.yaml` de um repositório com `roles:`, `categories:` ou `constants:`, desde a 7.8.0 | Cada chave num ficheiro próprio, por exemplo `roles.yaml` com `controller_roles:`. A 7.x continua a lê-lo para uma chave que nenhum ficheiro dê, com um aviso; a 8.0 deixa de o fazer. Consulte [Funções](repositories/roles.html), [Categorias](repositories/categories.html) e [Constantes](repositories/constants.html). |
 
 `ENABLE_SSO` e `SSO_AUTO_LOGIN` deixaram de ser lidas desde a 7.3.0. O primeiro arranque da 7.3 transporta-as uma vez: `ENABLE_SSO=0` desativa todos os fornecedores de SSO, e `SSO_AUTO_LOGIN=1` marca **Saltar a página de início de sessão** no único fornecedor ativado. Depois são ignoradas: cada arranque regista um aviso enquanto estiverem definidas, e cada fornecedor tem **Ativado** e **Saltar a página de início de sessão** em **Acesso → SSO**.
 

@@ -3,7 +3,7 @@ layout: default
 title: Executar um workflow
 parent: Workflows
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # Executar um workflow
@@ -59,7 +59,7 @@ Uma tarefa de workflow corre no servidor do AnsibleForms, e cada nó de playbook
 - **Mostrar extravars** e **Mostrar artefactos**, no cabeçalho de cada nó no resultado e no diálogo aberto a partir do grafo,
   mostram as extravars e os artefactos próprios desse nó (`{}` quando não tem nenhum), em JSON ou YAML, com um botão Copiar.
 
-As extravars de um nó contêm o que os nós anteriores lhe passaram, e os seus artefactos o que o seu playbook recolheu com `set_stats`. Os dois botões seguem as [opções de função](../config/roles.html#role-options) `showExtravars` e `showArtifacts`. Os mesmos dados vêm de `GET /api/v2/job/{id}/node/{nodeId}`, para quem possa ver a tarefa.
+As extravars de um nó contêm o que os nós anteriores lhe passaram, e os seus artefactos o que o seu playbook recolheu com `set_stats`. Os dois botões seguem as [opções de função](../repositories/roles.html#role-options) `showExtravars` e `showArtifacts`. Os mesmos dados vêm de `GET /api/v2/job/{id}/node/{nodeId}`, para quem possa ver a tarefa.
 
 A tarefa falha quando um nó falhou e nada tratou essa falha, segundo a regra do AWX; caso contrário, tem sucesso.
 

@@ -3,7 +3,7 @@ layout: default
 title: Een job volgen
 parent: Jobs
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Een job volgen
@@ -55,7 +55,7 @@ De werkbalk van de uitvoer heeft:
 
 Links in de werkbalk klapt de knop **Alles samenvouwen** elke sectie van de uitvoer in (elke play en taak) en wordt dan **Alles uitvouwen**, waarmee je ze weer uitklapt.
 
-**Toon extravars** vereist de roloptie `showExtravars` en **Toon artifacts** de roloptie `showArtifacts` (zie [rolopties](../config/roles.html#role-options)). Waarden van wachtwoordvelden en sleutels die overeenkomen met [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX), worden gemaskeerd.
+**Toon extravars** vereist de roloptie `showExtravars` en **Toon artifacts** de roloptie `showArtifacts` (zie [rolopties](../repositories/roles.html#role-options)). Waarden van wachtwoordvelden en sleutels die overeenkomen met [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX), worden gemaskeerd.
 
 Het filter wordt ingesteld met [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), standaard `\[low\]`. Zet `[low]` in de naam van een taak die veel ruis geeft, en **Filter toepassen** verbergt die taak en haar regels.
 

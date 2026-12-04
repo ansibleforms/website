@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # Domande frequenti
@@ -888,7 +888,7 @@ constants:
 
 ### Come limito ciò che gli utenti possono fare (opzioni di ruolo)?
 
-Oltre a limitare quali moduli un ruolo può vedere, le `options` di un ruolo attivano o disattivano funzioni dell'interfaccia per i suoi membri. Vedi [Opzioni di ruolo](config/roles.html#role-options) per ogni opzione, il suo valore predefinito e come si combinano le opzioni tra i ruoli.
+Oltre a limitare quali moduli un ruolo può vedere, le `options` di un ruolo attivano o disattivano funzioni dell'interfaccia per i suoi membri. Vedi [Opzioni di ruolo](repositories/roles.html#role-options) per ogni opzione, il suo valore predefinito e come si combinano le opzioni tra i ruoli.
 
 ### Come implemento una logica RBAC personalizzata nei miei playbook o moduli?
 

@@ -2,7 +2,7 @@
 layout: default
 title: Mesures de sécurité
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Mesures de sécurité
@@ -59,7 +59,7 @@ Chaque page et chaque appel d'API qui lit ou modifie des données exige un utili
 
 Ce qu'un utilisateur peut faire découle des rôles de ses groupes, vérifiés par le serveur à chaque requête :
 
-* Les rôles sont définis dans [config.yaml](../config/roles.html) : quels formulaires un utilisateur voit, et de quelles options il dispose,
+* Les [rôles](../repositories/roles.html) sont définis dans git ou dans **Paramètres > Accès > Rôles** : quels formulaires un utilisateur voit, et de quelles options il dispose,
   comme le concepteur, les pages de paramètres ou les jobs des autres utilisateurs.
 * Le serveur vérifie chaque lancement au regard des règles du formulaire (ses champs, leurs valeurs et l'accès de l'utilisateur), y compris
   les lancements via l'API REST, voir [Validation au lancement](../launch-validation/).

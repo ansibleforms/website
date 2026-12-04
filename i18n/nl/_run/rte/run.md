@@ -3,7 +3,7 @@ layout: default
 title: De Node-runner
 parent: AnsibleForms-runner
 nav_order: 7
-translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
+translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 ---
 
 # De Node-runner
@@ -172,7 +172,7 @@ De runner kloont niets: een repository bereikt hem in de bestanden van een job, 
 8. **Volgen** : de browser praat nooit met de runner: de formulierpagina leest de job elke 2 seconden opnieuw via de controller, en de pagina Jobs
    volgt hem live terwijl de controller elk item opslaat
 
-**Een verbroken socket.** Het playbook gaat door. De runner belt opnieuw (uitgaand), of een controller-node belt hem opnieuw (inkomend), en stuurt opnieuw wat de controller nog niet had bevestigd: de controller slaat over wat hij al had opgeslagen, zodat geen regel verloren gaat of twee keer wordt opgeslagen. Dat geldt zolang de socket binnen twee minuten terug is: de controller schrijft de heartbeat van de runner alleen zolang zijn socket open is, en zodra die heartbeat twee minuten oud is, beëindigt de worker de lopende jobs van de runner als verlaten, ook als hun playbooks nog draaien. Houd de spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) op een volume, zodat een herstarte runner nog verstuurt wat hij had bewaard. Een playbook dat draaide toen zijn runner herstartte, kan niet doorgaan: de controller beëindigt zijn job als verlaten wanneer de runner zonder hem terugkomt.
+**Een verbroken socket.** Het playbook gaat door. De runner belt opnieuw (uitgaand), of een controller-node belt hem opnieuw (inkomend), en stuurt opnieuw wat de controller nog niet had bevestigd: de controller slaat over wat hij al had opgeslagen, zodat geen regel verloren gaat of twee keer wordt opgeslagen. Dat geldt zolang de socket binnen [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) terug is, standaard 60: de controller schrijft de heartbeat van de runner alleen zolang zijn socket open is, en zodra die heartbeat ouder is dan dat, beëindigt de worker de lopende jobs van de runner als verlaten, ook als hun playbooks nog draaien, en pauzeert hij die welke [checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) bijhielden. Houd de spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) op een volume, zodat een herstarte runner nog verstuurt wat hij had bewaard. Een playbook dat draaide toen zijn runner herstartte, kan niet doorgaan: de controller beëindigt zijn job als verlaten wanneer de runner zonder hem terugkomt.
 
 **Afbreken.** Een afbreking zet de afbreekvlag van de job, en de controller-node die de socket van de runner vasthoudt, stuurt binnen twee seconden `cancel`. De runner stuurt `SIGTERM` naar de procesgroep van het playbook, zodat `ansible-playbook` en elke fork die het startte samen stoppen, en de job eindigt als `aborted`. Een cancel die vóór zijn job aankomt, wordt een minuut bewaard, en de job start dan afgebroken.
 

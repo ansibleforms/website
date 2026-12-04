@@ -2,7 +2,7 @@
 layout: default
 title: Medidas de segurança
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Medidas de segurança
@@ -59,7 +59,7 @@ Todas as páginas e chamadas à API que leem ou alteram dados precisam de um uti
 
 O que um utilizador pode fazer vem das funções dos seus grupos, verificadas pelo servidor em cada pedido:
 
-* As funções são definidas no [config.yaml](../config/roles.html): que formulários um utilizador vê e que opções tem,
+* As [funções](../repositories/roles.html) são definidas em git ou em **Definições > Acesso > Funções**: que formulários um utilizador vê e que opções tem,
   como o designer, as páginas de definições ou as tarefas de outros utilizadores.
 * O servidor verifica cada lançamento com as regras do formulário (os seus campos, os seus valores e o acesso do utilizador), incluindo
   os lançamentos através da API REST, ver [Validação no lançamento](../launch-validation/).

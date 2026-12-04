@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: 身份验证
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
 4. 用户名是 `preferred_username` 声明；`groups` 声明中每个通过 **组筛选** 的值
    都会成为一个组 `oidc/<value>`。
 
-AnsibleForms 请求的作用域为 `openid profile email`；作用域不可配置。从 AnsibleForms 退出登录时，
-如果提供商公布了结束会话端点，浏览器也会被发送到该端点。
+AnsibleForms 请求的作用域为 `openid profile email`；作用域不可配置。从 AnsibleForms 退出登录时，如果提供商公布了结束会话端点，浏览器也会被发送到该端点。
 
 {: .note }
 > OIDC 已在 Keycloak 上测试过。其他提供商只要满足下面的要求即可使用。
@@ -53,8 +52,7 @@ AnsibleForms 请求的作用域为 `openid profile email`；作用域不可配�
 
 ## Keycloak 示例
 
-此示例使用 `https://keycloak.example.com` 上的 realm `example`；此时颁发者为
-`https://keycloak.example.com/realms/example`。在该 realm 中：
+此示例使用 `https://keycloak.example.com` 上的 realm `example`；此时颁发者为 `https://keycloak.example.com/realms/example`。在该 realm 中：
 
 1. 在 **Clients** 下创建一个客户端 ID 为 `ansibleforms` 的 OpenID Connect 客户端。打开 **Client authentication**，
    保留 **Standard flow**，并将 **Valid redirect URIs** 设为 `https://af.example.com/api/v2/auth/oidc/callback`。
@@ -86,26 +84,20 @@ AnsibleForms 请求的作用域为 `openid profile email`；作用域不可配�
 | 客户端密钥 | 客户端密钥，加密保存或从 [密钥库](../secret-stores/) 读取 |
 | 重定向 URI | 与注册时一致，例如 `https://af.example.com/api/v2/auth/oidc/callback`。留空：使用应用的 URL 加回调路径 |
 
-在 7.2.0 及更早版本中，颁发者、客户端 ID、密钥和重定向 URL 是提供商的字段。升级到 7.3.0 时，它们会被移入一个
-名为 `<provider>-sso` 的凭据，参见 [凭据中的地址](../credentials/types.html#addresses-in-credentials)。
-请为每个新提供商选择一个凭据：服务器仍接受 7.3.0 之前自带客户端 ID 和密钥的提供商，
-在选择凭据之前，它会继续使用这些值登录。
+在 7.2.0 及更早版本中，颁发者、客户端 ID、密钥和重定向 URL 是提供商的字段。升级到 7.3.0 时，它们会被移入一个名为 `<provider>-sso` 的凭据，参见 [凭据中的地址](../credentials/types.html#addresses-in-credentials)。请为每个新提供商选择一个凭据：服务器仍接受 7.3.0 之前自带客户端 ID 和密钥的提供商，在选择凭据之前，它会继续使用这些值登录。
 
-同一时间只启用一个 OIDC 提供商，即 OpenID 按钮登录时使用的那个。在另一个提供商的行菜单中点击 **启用**，
-或打开其 **已启用** 开关，会关闭同类型的其他提供商；列表的 **已启用** 列显示正在使用的是哪一个。
-提供商还可以跳过登录页面，参见 [切换单点登录](./#switching-single-sign-on)。
+同一时间只启用一个 OIDC 提供商，即 OpenID 按钮登录时使用的那个。在另一个提供商的行菜单中点击 **启用**，或打开其 **已启用** 开关，会关闭同类型的其他提供商；列表的 **已启用** 列显示正在使用的是哪一个。提供商还可以跳过登录页面，参见 [切换单点登录](./#switching-single-sign-on)。
 
-保存提供商后立即生效。当颁发者无法访问时，服务器会记录
-`Failed to initialize OIDC strategy`，在再次保存提供商或重启服务器之前，OIDC 登录都会失败。
+保存提供商后立即生效。当颁发者无法访问时，服务器会记录 `Failed to initialize OIDC strategy`，在再次保存提供商或重启服务器之前，OIDC 登录都会失败。
 
 ---
 
 ## 映射到角色
 
-在 config.yaml 中，OIDC 组写作 `oidc/<group>`，用户写作 `oidc/<preferred_username>`：
+在[角色](../repositories/roles.html)中，OIDC 组写作 `oidc/<group>`，用户写作 `oidc/<preferred_username>`：
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-这些值按精确匹配进行比较，包括大小写。角色选项参见 [角色](../config/roles.html)。
+这些值按精确匹配进行比较，包括大小写。角色选项参见 [角色](../repositories/roles.html)。
 
 ---
 

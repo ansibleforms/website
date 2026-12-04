@@ -3,7 +3,7 @@ layout: default
 title: Akcje na zadaniach
 parent: Zadania
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Akcje na zadaniach
@@ -29,7 +29,7 @@ Zadanie pojawia się też na stronie **Zadania**, gdzie możesz je później śl
 
 ### Kto może uruchomić formularz
 
-Formularz jest wyświetlany i można go uruchomić dla użytkowników, którzy mają jedną z [ról](../config/roles.html) z jego listy `roles`. Rola `default`, którą ma każdy użytkownik, udostępnia formularz każdemu, kto może się zalogować.
+Formularz jest wyświetlany i można go uruchomić dla użytkowników, którzy mają jedną z [ról](../repositories/roles.html) z jego listy `roles`. Rola `default`, którą ma każdy użytkownik, udostępnia formularz każdemu, kto może się zalogować.
 
 ### Przed wysłaniem
 

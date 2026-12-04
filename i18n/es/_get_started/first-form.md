@@ -2,7 +2,7 @@
 layout: default
 title: Tu primer formulario
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
 ---
 
 # Tu primer formulario
@@ -48,8 +48,7 @@ Un formulario `ansible` ejecuta un playbook de la carpeta de playbooks, así que
 
 El playbook lee cuatro variables. El formulario que crearás a continuación se las envía como extravars, una por campo.
 
-Pon el archivo en la carpeta `playbooks` de la carpeta persistente
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crea la carpeta si todavía no existe:
+Pon el archivo en la carpeta `playbooks` de la carpeta persistente ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crea la carpeta si todavía no existe:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -171,8 +170,7 @@ El formulario usa cuatro tipos de campo:
 
 `vm_size` muestra las dos columnas, `size` y `cpus`, y envía `size`, la primera; `valueColumn` elige otra.
 
-`roles: [default]` permite a cualquier usuario con sesión iniciada ejecutar el formulario, y `categories: [Default]` lo coloca en la categoría que define el
-`config.yaml` predeterminado.
+`roles: [default]` permite a cualquier usuario con sesión iniciada ejecutar el formulario, y `categories: [Default]` lo coloca en la [categoría `Default`](repositories/categories.html#category-fields), que siempre existe.
 
 {: .note }
 > También puedes copiar `hello-world.yaml` en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) y [validarlo en VS Code](faq.html#vs-code-validation-for-form-files).
@@ -183,8 +181,7 @@ El formulario usa cuatro tipos de campo:
 
 Abre el formulario desde la página **Formularios**: haz clic en **Formularios** en el menú superior y elige **Hello world** en la categoría **Default**.
 
-Escribe tu nombre y cambia los otros campos si quieres. Haz clic en **Mostrar variables extra** para ver lo que recibirá
-el playbook y después haz clic en **Enviar**:
+Escribe tu nombre y cambia los otros campos si quieres. Haz clic en **Mostrar variables extra** para ver lo que recibirá el playbook y después haz clic en **Enviar**:
 
 ![Un formulario](assets/screenshots/form.jpg)
 
@@ -206,8 +203,7 @@ El aviso del localhost implícito es normal sin un inventory; un formulario real
 
 Cada lanzamiento se guarda como un trabajo. Haz clic en **Trabajos** en el menú superior: el trabajo nuevo está arriba del todo en **Todos los jobs**.
 
-Haz clic en el trabajo para volver a ver su salida, y en **Mostrar variables extra** para ver lo que se envió. Los iconos delante de cada trabajo
-lo relanzan o lo eliminan:
+Haz clic en el trabajo para volver a ver su salida, y en **Mostrar variables extra** para ver lo que se envió. Los iconos delante de cada trabajo lo relanzan o lo eliminan:
 
 ![El historial de trabajos](assets/screenshots/job-output.jpg)
 
@@ -220,5 +216,5 @@ Amplía este formulario con las páginas de referencia:
 * **[Formularios](forms/)** : todas las propiedades de un formulario, plantillas en runners, formularios de workflow, puntos de aprobación y notificaciones
 * **[Campos de formulario](formfields/)** : todos los tipos de campo, con validación, dependencias y disposición
 * **[Expresiones](expressions/)** : rellena campos desde APIs REST, bases de datos y archivos
-* **[Roles](config/roles.html)** y **[categorías](config/categories.html)** en `config.yaml` : decide quién ve cada formulario
+* **[Roles](repositories/roles.html)** y **[categorías](repositories/categories.html)** : decide quién ve cada formulario, y dónde
 * **[Cómo funciona](how-it-works.html)** : qué pasa detrás de un lanzamiento y dónde se guarda todo

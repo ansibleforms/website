@@ -3,7 +3,7 @@ layout: default
 title: Accions sobre les tasques
 parent: Tasques
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Accions sobre les tasques
@@ -29,7 +29,7 @@ La tasca també apareix a la pàgina **Tasques**, on la pots seguir més tard.
 
 ### Qui pot llançar un formulari
 
-Un formulari es mostra, i es pot llançar, als usuaris que tenen un dels [rols](../config/roles.html) de la seva llista `roles`. El rol `default`, que tenen tots els usuaris, fa que un formulari estigui disponible per a tothom qui pot iniciar la sessió.
+Un formulari es mostra, i es pot llançar, als usuaris que tenen un dels [rols](../repositories/roles.html) de la seva llista `roles`. El rol `default`, que tenen tots els usuaris, fa que un formulari estigui disponible per a tothom qui pot iniciar la sessió.
 
 ### Abans d'enviar
 

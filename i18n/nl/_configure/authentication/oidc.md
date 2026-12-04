@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Authenticatie
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ Met een ingeschakelde OIDC-provider toont de aanmeldpagina een OpenID-knop onder
 4. De gebruikersnaam is de claim `preferred_username`, en elke waarde van de claim `groups` die door het
    **Groepfilter** komt, wordt een groep `oidc/<value>`.
 
-AnsibleForms vraagt de scopes `openid profile email` aan; de scopes zijn niet configureerbaar. Afmelden bij AnsibleForms
-stuurt de browser ook naar het end-session-endpoint van de provider, als de provider er een publiceert.
+AnsibleForms vraagt de scopes `openid profile email` aan; de scopes zijn niet configureerbaar. Afmelden bij AnsibleForms stuurt de browser ook naar het end-session-endpoint van de provider, als de provider er een publiceert.
 
 {: .note }
 > OIDC is getest met Keycloak. Andere providers werken als ze aan de onderstaande vereisten voldoen.
@@ -53,8 +52,7 @@ De provider moet OpenID Connect discovery bieden, en een vertrouwelijke client v
 
 ## Voorbeeld voor Keycloak
 
-Dit voorbeeld gebruikt een realm `example` op `https://keycloak.example.com`; de issuer is dan
-`https://keycloak.example.com/realms/example`. In die realm:
+Dit voorbeeld gebruikt een realm `example` op `https://keycloak.example.com`; de issuer is dan `https://keycloak.example.com/realms/example`. In die realm:
 
 1. Maak onder **Clients** een OpenID Connect-client aan met client ID `ansibleforms`. Zet **Client authentication** aan,
    laat **Standard flow** aan, en stel **Valid redirect URIs** in op `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -86,26 +84,20 @@ De referentie bevat de client, dus alleen een admin kan haar toevoegen of wijzig
 | Client secret | Het client secret, versleuteld opgeslagen of gelezen uit een [secret store](../secret-stores/) |
 | Omleidings-URI | Zoals geregistreerd, bijv. `https://af.example.com/api/v2/auth/oidc/callback`. Leeg: de URL van de app en het callbackpad |
 
-Tot en met 7.2.0 waren de issuer, de client ID, het secret en de redirect URL velden van de provider. De upgrade naar 7.3.0 verplaatst ze naar een
-referentie met de naam `<provider>-sso`, zie [Adressen in referenties](../credentials/types.html#addresses-in-credentials).
-Kies voor elke nieuwe provider een referentie: de server accepteert nog steeds een provider met een eigen client ID en secret van
-vóór 7.3.0, die zich daarmee aanmeldt totdat er een referentie is gekozen.
+Tot en met 7.2.0 waren de issuer, de client ID, het secret en de redirect URL velden van de provider. De upgrade naar 7.3.0 verplaatst ze naar een referentie met de naam `<provider>-sso`, zie [Adressen in referenties](../credentials/types.html#addresses-in-credentials). Kies voor elke nieuwe provider een referentie: de server accepteert nog steeds een provider met een eigen client ID en secret van vóór 7.3.0, die zich daarmee aanmeldt totdat er een referentie is gekozen.
 
-Er is steeds één OIDC-provider ingeschakeld, degene waarmee de OpenID-knop aanmeldt. **Inschakelen** in het rijmenu van een andere,
-of zijn schakelaar **Ingeschakeld**, schakelt de andere van hetzelfde type uit; de kolom **Ingeschakeld** van de lijst toont welke in gebruik is.
-Een provider kan ook de aanmeldpagina overslaan, zie [Single sign-on omschakelen](./#switching-single-sign-on).
+Er is steeds één OIDC-provider ingeschakeld, degene waarmee de OpenID-knop aanmeldt. **Inschakelen** in het rijmenu van een andere, of zijn schakelaar **Ingeschakeld**, schakelt de andere van hetzelfde type uit; de kolom **Ingeschakeld** van de lijst toont welke in gebruik is. Een provider kan ook de aanmeldpagina overslaan, zie [Single sign-on omschakelen](./#switching-single-sign-on).
 
-Het opslaan van de provider past hem meteen toe. Als de issuer niet bereikbaar is, logt de server
-`Failed to initialize OIDC strategy` en mislukken OIDC-aanmeldingen totdat de provider opnieuw wordt opgeslagen of de server herstart.
+Het opslaan van de provider past hem meteen toe. Als de issuer niet bereikbaar is, logt de server `Failed to initialize OIDC strategy` en mislukken OIDC-aanmeldingen totdat de provider opnieuw wordt opgeslagen of de server herstart.
 
 ---
 
 ## Koppelen aan rollen
 
-In config.yaml is een OIDC-groep `oidc/<group>` en een gebruiker `oidc/<preferred_username>`:
+In een [rol](../repositories/roles.html) is een OIDC-groep `oidc/<group>` en een gebruiker `oidc/<preferred_username>`:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-De waarden worden exact vergeleken, hoofdletters inbegrepen. Zie [Rollen](../config/roles.html) voor de rolinstellingen.
+De waarden worden exact vergeleken, hoofdletters inbegrepen. Zie [Rollen](../repositories/roles.html) voor de rolinstellingen.
 
 ---
 

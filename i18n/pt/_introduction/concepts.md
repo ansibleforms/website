@@ -2,7 +2,7 @@
 layout: default
 title: Conceitos
 nav_order: 4
-translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
+translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
 ---
 
 # Conceitos
@@ -21,8 +21,8 @@ Os termos usados ao longo desta documentação:
 |---|---|
 | **[Formulário](forms/)** | Uma definição YAML que recolhe dados e executa um playbook, um template ou um workflow |
 | **[Campo de formulário](formfields/)** | Uma entrada de um formulário, como `text`, `enum` ou `checkbox`; o seu valor torna-se uma extravar |
-| **[Categoria](config/categories.html)** | Um grupo na árvore de formulários mostrada na página Formulários, definido em `config.yaml` |
-| **[Função](config/roles.html)** | Um conjunto de utilizadores e grupos; um formulário lista as funções que o podem ver e executar, `default` para toda a gente |
+| **[Categoria](repositories/categories.html)** | Um grupo na árvore de formulários mostrada na página Formulários, guardado em `controller_categories:` |
+| **[Função](repositories/roles.html)** | Um conjunto de utilizadores e grupos; um formulário lista as funções que o podem ver e executar, `default` para toda a gente |
 | **[Expressão](expressions/)** | JavaScript que calcula o valor de um campo, no navegador (`runLocal: true`) ou no servidor |
 | **[Extravars](formfields/)** | As variáveis enviadas ao playbook ou ao template, construídas a partir dos valores dos campos |
 | **[Credencial](expressions/credentials.html)** | Um início de sessão guardado, cifrado com `ENCRYPTION_SECRET`: um utilizador e uma palavra-passe (e host, porta, base de dados), ou desde a 7.3.0 o endereço e os segredos de um diretório LDAP, de um fornecedor de SSO, de um runner ou de um HashiCorp Vault |
@@ -38,6 +38,7 @@ Os termos usados ao longo desta documentação:
 | **[Canal de notificação](notification-channels.html)** | Um servidor de email, um webhook do Slack ou do Teams, um chat do Telegram ou um webhook para onde vão as notificações e os pedidos de aprovação |
 | **[Designer](designer/)** | O editor no navegador para formulários, playbooks, inventários e workflows, usado por uma pessoa de cada vez |
 | **[Subform](forms/subform.html)** | Um conjunto reutilizável de campos que descreve as linhas de um campo `list` ou o objeto de um campo `yaml` |
-| **[config.yaml](config/)** | O ficheiro com as categorias, as funções e as constantes; os formulários vivem nos seus próprios ficheiros |
+| **[Constante](repositories/constants.html)** | Um valor que qualquer formulário pode indicar num placeholder, `$(NAME)`, guardado em `controller_constants:` |
+| **[Configuração em git](repositories/config-as-code.html)** | As definições, as funções, as categorias e as constantes guardadas num repositório git, lidas e escritas nos dois sentidos |
 | **[Config seed](seed/)** | Um ficheiro YAML (`CONFIG_SEED_PATH`) que declara os objetos de administração, como runners e credenciais |
 | **[Pasta persistente](customization/paths.html)** | A pasta que contém os ficheiros que o AnsibleForms tem de manter entre reinícios e atualizações |

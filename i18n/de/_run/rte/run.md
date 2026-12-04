@@ -3,7 +3,7 @@ layout: default
 title: Der Node-Runner
 parent: AnsibleForms-Runner
 nav_order: 7
-translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
+translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 ---
 
 # Der Node-Runner
@@ -172,7 +172,7 @@ Der Runner klont nichts: Ein Repository erreicht ihn in den Dateien eines Jobs o
 8. **Verfolgen** : Der Browser spricht nie mit dem Runner: Die Formularseite liest den Job alle 2 Sekunden über den Controller neu, und die Seite Jobs
    verfolgt ihn live, während der Controller jedes Element speichert
 
-**Ein abgerissener Socket.** Das Playbook läuft weiter. Der Runner wählt sich erneut ein (ausgehend), oder ein Controller-Knoten wählt sich erneut bei ihm ein (eingehend), und er sendet erneut, was der Controller noch nicht bestätigt hatte: Der Controller überspringt, was er bereits gespeichert hat, sodass keine Zeile verloren geht oder doppelt gespeichert wird. Das gilt, solange der Socket innerhalb von zwei Minuten zurück ist: Der Controller schreibt den Heartbeat des Runners nur, solange sein Socket offen ist, und sobald dieser Heartbeat zwei Minuten alt ist, beendet der Worker die laufenden Jobs des Runners als verwaist, auch wenn ihre Playbooks noch laufen. Halten Sie den Spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) auf einem Volume, damit ein neu gestarteter Runner noch sendet, was er aufbewahrt hatte. Ein Playbook, das lief, als sein Runner neu startete, kann nicht weiterlaufen: Der Controller beendet seinen Job als verwaist, wenn der Runner ohne ihn zurückkommt.
+**Ein abgerissener Socket.** Das Playbook läuft weiter. Der Runner wählt sich erneut ein (ausgehend), oder ein Controller-Knoten wählt sich erneut bei ihm ein (eingehend), und er sendet erneut, was der Controller noch nicht bestätigt hatte: Der Controller überspringt, was er bereits gespeichert hat, sodass keine Zeile verloren geht oder doppelt gespeichert wird. Das gilt, solange der Socket innerhalb von [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) zurück ist, standardmäßig 60: Der Controller schreibt den Heartbeat des Runners nur, solange sein Socket offen ist, und sobald dieser Heartbeat älter als diese Zeit ist, beendet der Worker die laufenden Jobs des Runners als verwaist, auch wenn ihre Playbooks noch laufen, und pausiert die, die [Checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) aufbewahrt haben. Halten Sie den Spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) auf einem Volume, damit ein neu gestarteter Runner noch sendet, was er aufbewahrt hatte. Ein Playbook, das lief, als sein Runner neu startete, kann nicht weiterlaufen: Der Controller beendet seinen Job als verwaist, wenn der Runner ohne ihn zurückkommt.
 
 **Abbruch.** Ein Abbruch setzt das Abbruch-Flag des Jobs, und der Controller-Knoten, der den Socket des Runners hält, sendet innerhalb von zwei Sekunden `cancel`. Der Runner sendet `SIGTERM` an die Prozessgruppe des Playbooks, sodass `ansible-playbook` und jeder von ihm gestartete Fork gemeinsam anhalten, und der Job endet `aborted`. Ein Abbruch, der vor seinem Job eintrifft, wird eine Minute aufbewahrt, und der Job startet dann abgebrochen.
 

@@ -2,7 +2,7 @@
 layout: default
 title: Concetti
 nav_order: 4
-translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
+translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
 ---
 
 # Concetti
@@ -21,8 +21,8 @@ I termini usati in questa documentazione:
 |---|---|
 | **[Modulo](forms/)** | Una definizione YAML che raccoglie input ed esegue un playbook, un template o un workflow |
 | **[Campo del modulo](formfields/)** | Un input di un modulo, come `text`, `enum` o `checkbox`; il suo valore diventa un'extravar |
-| **[Categoria](config/categories.html)** | Un gruppo nell'albero dei moduli mostrato nella pagina Moduli, definito in `config.yaml` |
-| **[Ruolo](config/roles.html)** | Un insieme di utenti e gruppi; un modulo elenca i ruoli che possono vederlo ed eseguirlo, `default` per tutti |
+| **[Categoria](repositories/categories.html)** | Un gruppo nell'albero dei moduli mostrato nella pagina Moduli, tenuto sotto `controller_categories:` |
+| **[Ruolo](repositories/roles.html)** | Un insieme di utenti e gruppi; un modulo elenca i ruoli che possono vederlo ed eseguirlo, `default` per tutti |
 | **[Espressione](expressions/)** | JavaScript che calcola il valore di un campo, nel browser (`runLocal: true`) o sul server |
 | **[Extravars](formfields/)** | Le variabili inviate al playbook o al template, costruite dai valori dei campi |
 | **[Credenziale](expressions/credentials.html)** | Un login salvato, cifrato con `ENCRYPTION_SECRET`: un utente e una password (e host, porta, database), o dalla 7.3.0 l'indirizzo e i segreti di una directory LDAP, di un provider SSO, di un runner o di un HashiCorp Vault |
@@ -38,6 +38,7 @@ I termini usati in questa documentazione:
 | **[Canale di notifica](notification-channels.html)** | Un server di posta, un webhook di Slack o Teams, una chat Telegram o un webhook a cui vanno le notifiche e le richieste di approvazione |
 | **[Designer](designer/)** | L'editor nel browser per moduli, playbook, inventari e workflow, usato da una persona alla volta |
 | **[Subform](forms/subform.html)** | Un insieme riutilizzabile di campi che descrive le righe di un campo `list` o l'oggetto di un campo `yaml` |
-| **[config.yaml](config/)** | Il file con le categorie, i ruoli e le costanti; i moduli stanno nei loro file |
+| **[Costante](repositories/constants.html)** | Un valore che ogni modulo può indicare in un segnaposto, `$(NAME)`, tenuto sotto `controller_constants:` |
+| **[Configurazione come codice](repositories/config-as-code.html)** | Le impostazioni, i ruoli, le categorie e le costanti tenuti in un repository git, letti e scritti in entrambi i sensi |
 | **[Config seed](seed/)** | Un file YAML (`CONFIG_SEED_PATH`) che dichiara gli oggetti di amministrazione, come runner e credenziali |
 | **[Cartella persistente](customization/paths.html)** | La cartella che contiene i file che AnsibleForms deve conservare tra riavvii e aggiornamenti |

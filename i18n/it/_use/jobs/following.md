@@ -3,7 +3,7 @@ layout: default
 title: Seguire un job
 parent: Job
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Seguire un job
@@ -55,7 +55,7 @@ La barra degli strumenti dell'output contiene:
 
 A sinistra della barra degli strumenti, il pulsante **Comprimi tutto** richiude ogni sezione dell'output (ogni play e task) e diventa **Espandi tutto**, che le riapre.
 
-**Mostra variabili extra** richiede l'opzione di ruolo `showExtravars` e **Mostra artefatti** l'opzione di ruolo `showArtifacts` (vedi [opzioni di ruolo](../config/roles.html#role-options)). I valori dei campi password e delle chiavi che corrispondono a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) vengono mascherati.
+**Mostra variabili extra** richiede l'opzione di ruolo `showExtravars` e **Mostra artefatti** l'opzione di ruolo `showArtifacts` (vedi [opzioni di ruolo](../repositories/roles.html#role-options)). I valori dei campi password e delle chiavi che corrispondono a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) vengono mascherati.
 
 Il filtro si imposta con [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` per impostazione predefinita. Metti `[low]` nel nome di un task rumoroso, e **Applica filtro** nasconde quel task e le sue righe.
 

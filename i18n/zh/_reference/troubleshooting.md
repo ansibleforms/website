@@ -2,7 +2,7 @@
 layout: default
 title: 故障排查
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # 故障排查
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **原因**
 
-基础配置（`config.yaml`）无法读取或无效。`<reason>` 说明了是哪种情况：
+基础配置（角色、类别和常量）无法读取或无效。`<reason>` 说明了是哪种情况：
 
 | 原因 | 起因 |
 |--------|-------|
@@ -187,7 +187,7 @@ Failed to get forms list
 
 **解决方法**
 
-修正 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 所指的文件，或具有 **角色**、**类别** 或 **常量**用途类型的仓库中给出该键的文件。如果缺少文件，请让 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 和 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 指向一个可写的持久化位置。结构参见 [config.yaml](config/)。
+修正具有 **角色**、**类别** 或 **常量** 用途类型的仓库中给出该键的文件，没有仓库保存该键时则修正 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 所指的文件。如果缺少文件，请让 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 和 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 指向一个可写的持久化位置。结构参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。
 
 ---
 
@@ -215,7 +215,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **原因**
 
-只有当表单的某个 `roles` 是用户的角色之一时，用户才能看到该表单；管理员可以看到所有表单。每个用户都有 `default` 角色，因此 `roles: [default]` 的表单对所有人可见。用户的角色来自 `config.yaml` 中 `roles` 下列出的组和用户。没有 `categories` 的表单显示在 **Default** 下，因此在其他类别中看不到它，但它仍列在 **所有表单** 下。最后，验证失败的表单会被跳过。此时仪表板会显示一个 **此配置有警告或错误** 按钮，点击后会显示如下消息：
+只有当表单的某个 `roles` 是用户的角色之一时，用户才能看到该表单；管理员可以看到所有表单。每个用户都有 `default` 角色，因此 `roles: [default]` 的表单对所有人可见。用户的角色来自每个[角色](repositories/roles.html)所列出的组和用户。没有 `categories` 的表单显示在 **Default** 下，因此在其他类别中看不到它，但它仍列在 **所有表单** 下。最后，验证失败的表单会被跳过。此时仪表板会显示一个 **此配置有警告或错误** 按钮，点击后会显示如下消息：
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **解决方法**
 
-打开警告面板，修正其中列出的问题。在个人资料的 [权限](profile/permissions.html) 下检查用户的角色，并检查表单的 `roles` 和 `categories`。参见 [角色](config/roles.html) 和 [类别](config/categories.html)。如果两个文件定义了同一个表单名称，先加载的那个生效。
+打开警告面板，修正其中列出的问题。在个人资料的 [权限](profile/permissions.html) 下检查用户的角色，并检查表单的 `roles` 和 `categories`。参见 [角色](repositories/roles.html) 和 [类别](repositories/categories.html)。如果两个文件定义了同一个表单名称，先加载的那个生效。
 
 ---
 
@@ -377,7 +377,7 @@ Not authenticated, login is not enabled for this user.
 
 **解决方法**
 
-从该角色中删除 `allowLogin: false`，或者把该用户移出该角色。参见 [角色](config/roles.html)。
+从该角色中删除 `allowLogin: false`，或者把该用户移出该角色。参见 [角色](repositories/roles.html)。
 
 ---
 

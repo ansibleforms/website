@@ -3,7 +3,7 @@ layout: default
 title: Vários runners
 parent: Runner AnsibleForms
 nav_order: 5
-translated_from: 3197a9a00c12050d4c30b95095e2b47b95e5a60d
+translated_from: 51e236b181cf621df2f837350327fa1b3a163206
 ---
 
 # Vários runners
@@ -43,7 +43,7 @@ Cada runner em modo base de dados escreve um heartbeat na base de dados a cada 1
 
 ## Quando um runner para ou morre
 
-**Quando um runner para.** Com `SIGTERM` (`docker stop`, uma atualização gradual, uma redução de escala) o runner deixa de aceitar tarefas: `/ready` responde `503`, e uma tarefa nova é recusada por estar ocupado (`503` em modo base de dados), por isso o controlador espera, ou em modo base de dados o endereço envia-a para outra réplica. Os playbooks em execução têm [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) para terminar, 25 por predefinição, e depois o runner sai. **Quando um runner morre.** Um runner Node morto (sem memória, um nó perdido, o fim do tempo de paragem) leva consigo os seus playbooks: nada os passa para outro runner, e nada os volta a correr. As suas tarefas terminam como `abandoned`, pelo próprio runner ou pelo controlador quando ele volta com o mesmo id, que um contentor reiniciado mantém (`rte-<hostname>-<port>`), ou pelo worker, quando o heartbeat do runner tem dois minutos. Verifique nos hosts geridos o que o playbook fez antes de o lançar de novo.
+**Quando um runner para.** Com `SIGTERM` (`docker stop`, uma atualização gradual, uma redução de escala) o runner deixa de aceitar tarefas: `/ready` responde `503`, e uma tarefa nova é recusada por estar ocupado (`503` em modo base de dados), por isso o controlador espera, ou em modo base de dados o endereço envia-a para outra réplica. Os playbooks em execução têm [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) para terminar, 25 por predefinição, e depois o runner sai. **Quando um runner morre.** Um runner Node morto (sem memória, um nó perdido, o fim do tempo de paragem) leva consigo os seus playbooks: nada os passa para outro runner, e nada os volta a correr. As suas tarefas terminam como `abandoned`, pelo próprio runner ou pelo controlador quando ele volta com o mesmo id, que um contentor reiniciado mantém (`rte-<hostname>-<port>`), ou pelo worker, quando o heartbeat do runner tem dois minutos em modo base de dados, ou [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) em modo socket (60 por predefinição). Um playbook que guardou [pontos de controlo](../jobs/pausing.html#resuming-after-a-runner-restart) é pausado em vez disso. Verifique nos hosts geridos o que o playbook fez antes de o lançar de novo.
 
 Um [Runner](runner/) em Go corre as suas tarefas em contentores próprios, que continuam sem ele: reiniciado, encontra-os e continua a ler onde parou. O contentor de uma tarefa que é morto termina a sua tarefa como `abandoned` da mesma forma.
 

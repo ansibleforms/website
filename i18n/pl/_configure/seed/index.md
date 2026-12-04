@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 994e0431b10edbda600ac54ea0215419911de15d
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # Config seed
@@ -58,7 +58,7 @@ Ustaw `CONFIG_SEED_PATH` na plik YAML, a AnsibleForms zastosuje go przy starcie.
 
 Seed napisany przed wersją 7 nadal działa: każdy element jego sekcji `awx` jest stosowany jako runner typu `awx`, a dziennik ostrzega przy każdym zastosowaniu. Przed aktualizacją do 8 przenieś te elementy do `runners` z `type: awx`.
 
-Seed to **nie** to samo co `config.yaml` (`CONFIG_PATH`), konfiguracja bazowa kategorii, ról i stałych. Zamiast niej może je przechowywać repozytorium, a to repozytorium jest jednym z obiektów deklarowanych przez seed, więc seed nie może znajdować się w nim.
+Seed **nie** zawiera ról, kategorii ani stałych: przechowuje je repozytorium jako [konfigurację jako kod](../repositories/config-as-code.html), a w przeciwnym razie konfiguracja bazowa (`CONFIG_PATH`) i jej lokalne foldery. To repozytorium jest jednym z obiektów deklarowanych przez seed, więc seed nie może znajdować się w nim.
 
 Pierwszy admin nadal pochodzi z `ADMIN_USERNAME` / `ADMIN_PASSWORD`, a użytkownicy LDAP lub SSO z ich katalogu przy logowaniu. Od wersji 7.8.0 sekcje `users` i `groups` mogą dodawać lokalnych użytkowników i grupy oraz blokować użytkownika katalogu, zanim się zaloguje.
 

@@ -3,7 +3,7 @@ layout: default
 title: Auf v7 aktualisieren
 parent: Aktualisieren
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # Auf v7 aktualisieren
@@ -268,6 +268,7 @@ Diese funktionieren in 7 noch, aber jede protokolliert bei Verwendung eine Warnu
 | Ein Runner des Konfigurations-Seeds mit eigenem `token` oder `username` und `password`, seit 7.3.0 | Anmeldedaten von der Art des Runners im Abschnitt `credentials`, mit dem Server in `url`, die der Runner mit `credential:` nennt. Der Seed legt so lange welche an, die nach dem Runner benannt sind. |
 | Die Mail-Schlüssel unter `settings:` des Konfigurations-Seeds (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), seit 7.6.0 | Ein Mail-Kanal unter `notification_channels:`, mit smtp-Anmeldedaten aus dem Abschnitt `credentials` oder für ein Relay mit eigenem `server`, `port` und `secure`. Der Seed macht daraus so lange den Mail-Kanal `default`. Siehe [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` und `PUT /api/v2/settings/config`, seit 7.6.0 | `config_yaml`. Ein `PUT` mit `forms_yaml` funktioniert weiterhin und protokolliert eine Warnung. |
+| Die `config.yaml` eines Repositorys mit `roles:`, `categories:` oder `constants:`, seit 7.8.0 | Jeden Schlüssel in einer eigenen Datei, zum Beispiel `roles.yaml` mit `controller_roles:`. 7.x liest sie noch für einen Schlüssel, den keine Datei liefert, mit einer Warnung; 8.0 nicht mehr. Siehe [Rollen](repositories/roles.html), [Kategorien](repositories/categories.html) und [Konstanten](repositories/constants.html). |
 
 `ENABLE_SSO` und `SSO_AUTO_LOGIN` werden seit 7.3.0 nicht mehr gelesen. Der erste Start von 7.3 übernimmt sie einmalig: `ENABLE_SSO=0` deaktiviert jeden SSO-Anbieter, und `SSO_AUTO_LOGIN=1` setzt **Anmeldeseite überspringen** beim einzigen aktivierten Anbieter. Danach werden sie ignoriert: jeder Start protokolliert eine Warnung, solange sie gesetzt sind, und jeder Anbieter hat **Aktiviert** und **Anmeldeseite überspringen** unter **Zugriff → SSO**.
 

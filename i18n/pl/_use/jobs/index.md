@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # Zadania
@@ -38,7 +38,7 @@ Tymi samymi zadaniami można uruchamiać, śledzić i zarządzać przez [REST AP
 
 ## Strona Zadania
 
-Link **Zadania** w nagłówku otwiera listę wszystkich zadań, od najnowszych (`/jobs/all`). Strona i jej link są widoczne dla użytkowników, których rola ustawia [opcję roli](../config/roles.html#role-options) `showJobs`.
+Link **Zadania** w nagłówku otwiera listę wszystkich zadań, od najnowszych (`/jobs/all`). Strona i jej link są widoczne dla użytkowników, których rola ustawia [opcję roli](../repositories/roles.html#role-options) `showJobs`.
 
 ![Lista zadań](../assets/screenshots/job-log.jpg)
 

@@ -3,7 +3,7 @@ layout: default
 title: Meerdere runners
 parent: AnsibleForms-runner
 nav_order: 5
-translated_from: 3197a9a00c12050d4c30b95095e2b47b95e5a60d
+translated_from: 51e236b181cf621df2f837350327fa1b3a163206
 ---
 
 # Meerdere runners
@@ -43,7 +43,7 @@ Elke runner in databasemodus schrijft elke 10 seconden een heartbeat in de datab
 
 ## Als een runner stopt of uitvalt
 
-**Als een runner stopt.** Bij `SIGTERM` (`docker stop`, een rolling update, een scale down) neemt de runner geen jobs meer aan: `/ready` antwoordt `503`, en een nieuwe job wordt geweigerd als bezet (`503` in databasemodus), dus de controller wacht, of in databasemodus stuurt het adres hem naar een andere replica. De lopende playbooks krijgen [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) om af te ronden, standaard 25, daarna sluit de runner af. **Als een runner uitvalt.** Een afgeschoten Node-runner (geheugen vol, een verloren node, het einde van de stoptime-out) neemt zijn playbooks mee: niets verplaatst ze naar een andere runner, en niets draait ze opnieuw. Hun jobs worden beëindigd als `abandoned`, door de runner zelf of door de controller wanneer hij terugkomt onder hetzelfde id, dat een herstarte container behoudt (`rte-<hostname>-<port>`), of door de worker, zodra de heartbeat van de runner twee minuten oud is. Controleer op de beheerde hosts wat het playbook deed voordat je het opnieuw start.
+**Als een runner stopt.** Bij `SIGTERM` (`docker stop`, een rolling update, een scale down) neemt de runner geen jobs meer aan: `/ready` antwoordt `503`, en een nieuwe job wordt geweigerd als bezet (`503` in databasemodus), dus de controller wacht, of in databasemodus stuurt het adres hem naar een andere replica. De lopende playbooks krijgen [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) om af te ronden, standaard 25, daarna sluit de runner af. **Als een runner uitvalt.** Een afgeschoten Node-runner (geheugen vol, een verloren node, het einde van de stoptime-out) neemt zijn playbooks mee: niets verplaatst ze naar een andere runner, en niets draait ze opnieuw. Hun jobs worden beëindigd als `abandoned`, door de runner zelf of door de controller wanneer hij terugkomt onder hetzelfde id, dat een herstarte container behoudt (`rte-<hostname>-<port>`), of door de worker, zodra de heartbeat van de runner twee minuten oud is in databasemodus, of [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) oud in een socketmodus (standaard 60). Een playbook dat [checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) bijhield, wordt in plaats daarvan gepauzeerd. Controleer op de beheerde hosts wat het playbook deed voordat je het opnieuw start.
 
 Een [Runner](runner/) in Go draait zijn jobs in eigen containers, die zonder hem doorgaan: na een herstart vindt hij ze terug en leest hij verder waar hij stopte. Een container van een job die wordt afgeschoten, beëindigt zijn job op dezelfde manier als `abandoned`.
 

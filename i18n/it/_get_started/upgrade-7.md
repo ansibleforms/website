@@ -3,7 +3,7 @@ layout: default
 title: Aggiornare alla v7
 parent: Aggiornamento
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # Aggiornare alla v7
@@ -268,6 +268,7 @@ Questi funzionano ancora nella 7, ma ognuno registra un avviso quando viene usat
 | Un runner del config seed con un proprio `token`, o `username` e `password`, dalla 7.3.0 | Una credenziale del tipo del runner nella sezione `credentials`, con il suo server in `url`, che il runner nomina con `credential:`. Nel frattempo il seed ne crea una con il nome del runner. |
 | Le chiavi mail delle `settings:` del config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), dalla 7.6.0 | Un canale mail sotto `notification_channels:`, con una credenziale smtp della sezione `credentials`, o con i propri `server`, `port` e `secure` per un relay. Nel frattempo il seed ne fa il canale mail `default`. Vedi [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` e `PUT /api/v2/settings/config`, dalla 7.6.0 | `config_yaml`. Un `PUT` con `forms_yaml` funziona ancora e registra un avviso. |
+| Il `config.yaml` di un repository con `roles:`, `categories:` o `constants:`, dalla 7.8.0 | Ogni chiave in un file a sé, ad esempio `roles.yaml` con `controller_roles:`. La 7.x lo legge ancora per una chiave che nessun file dà, con un avviso; la 8.0 non più. Vedi [Ruoli](repositories/roles.html), [Categorie](repositories/categories.html) e [Costanti](repositories/constants.html). |
 
 `ENABLE_SSO` e `SSO_AUTO_LOGIN` non vengono più letti dalla 7.3.0. Il primo avvio della 7.3 li trasferisce una volta: `ENABLE_SSO=0` disattiva ogni provider SSO, e `SSO_AUTO_LOGIN=1` spunta **Salta la pagina di accesso** sull'unico provider abilitato. Poi vengono ignorati: ogni avvio registra un avviso finché sono impostati, e ogni provider ha **Abilitato** e **Salta la pagina di accesso** in **Accesso → SSO**.
 

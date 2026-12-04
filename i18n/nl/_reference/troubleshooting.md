@@ -2,7 +2,7 @@
 layout: default
 title: Probleemoplossing
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Probleemoplossing
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Waarom dit gebeurt**
 
-De basisconfiguratie (`config.yaml`) kon niet worden gelezen of is niet geldig. De `<reason>` zegt welke van de twee:
+De basisconfiguratie (de rollen, categorieën en constanten) kon niet worden gelezen of is niet geldig. De `<reason>` zegt welke van de twee:
 
 | Reden | Oorzaak |
 |--------|-------|
@@ -187,7 +187,7 @@ De basisconfiguratie (`config.yaml`) kon niet worden gelezen of is niet geldig. 
 
 **Hoe je het oplost**
 
-Corrigeer het bestand dat [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) noemt, of het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**. Als er bestanden ontbreken, laat je [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) naar een beschrijfbare, persistente locatie wijzen. Zie [config.yaml](config/) voor de structuur.
+Corrigeer het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**, of het bestand dat [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) noemt als geen repository de sleutel bevat. Als er bestanden ontbreken, laat je [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) naar een beschrijfbare, persistente locatie wijzen. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html) voor de structuur.
 
 ---
 
@@ -215,7 +215,7 @@ Een formulierbestand bestaat, maar een gebruiker ziet het formulier niet op het 
 
 **Waarom dit gebeurt**
 
-Een gebruiker ziet een formulier alleen als een van de `roles` van het formulier een van zijn rollen is; beheerders zien elk formulier. Elke gebruiker heeft de rol `default`, dus een formulier met `roles: [default]` is voor iedereen zichtbaar. De rollen van een gebruiker komen uit de groepen en gebruikers die onder `roles` in `config.yaml` staan. Een formulier zonder `categories` verschijnt onder **Default**, en ontbreekt dus in de andere categorieën, al staat het nog wel onder **Alle formulieren**. Tot slot wordt een formulier dat niet door de validatie komt, overgeslagen. Het dashboard toont dan een knop **Deze configuratie heeft Waarschuwingen of fouten**, die meldingen opent zoals:
+Een gebruiker ziet een formulier alleen als een van de `roles` van het formulier een van zijn rollen is; beheerders zien elk formulier. Elke gebruiker heeft de rol `default`, dus een formulier met `roles: [default]` is voor iedereen zichtbaar. De rollen van een gebruiker komen uit de groepen en gebruikers die elke [rol](repositories/roles.html) opsomt. Een formulier zonder `categories` verschijnt onder **Default**, en ontbreekt dus in de andere categorieën, al staat het nog wel onder **Alle formulieren**. Tot slot wordt een formulier dat niet door de validatie komt, overgeslagen. Het dashboard toont dan een knop **Deze configuratie heeft Waarschuwingen of fouten**, die meldingen opent zoals:
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Hoe je het oplost**
 
-Open het waarschuwingspaneel en corrigeer wat het opsomt. Controleer de rollen van de gebruiker onder [Rechten](profile/permissions.html) in het profiel, en de `roles` en `categories` van het formulier. Zie [Rollen](config/roles.html) en [Categorieën](config/categories.html). Als twee bestanden dezelfde formuliernaam definiëren, wint het bestand dat als eerste wordt geladen.
+Open het waarschuwingspaneel en corrigeer wat het opsomt. Controleer de rollen van de gebruiker onder [Rechten](profile/permissions.html) in het profiel, en de `roles` en `categories` van het formulier. Zie [Rollen](repositories/roles.html) en [Categorieën](repositories/categories.html). Als twee bestanden dezelfde formuliernaam definiëren, wint het bestand dat als eerste wordt geladen.
 
 ---
 
@@ -377,7 +377,7 @@ Een van de rollen van de gebruiker zet de rol-optie `allowLogin` op `false`. Het
 
 **Hoe je het oplost**
 
-Verwijder `allowLogin: false` uit de rol, of haal de gebruiker uit die rol. Zie [Rollen](config/roles.html).
+Verwijder `allowLogin: false` uit de rol, of haal de gebruiker uit die rol. Zie [Rollen](repositories/roles.html).
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: 报告漏洞
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # 报告漏洞
@@ -36,7 +36,7 @@ AnsibleForms 保管着凭据和 vault 令牌，因此切勿在公开 issue 中�
 * 攻击者能获得什么：其他用户的数据、本无权运行的 playbook、主机，或管理员权限。
 * 版本，以及部署方式：Docker、Kubernetes 或原生安装。
 * 复现步骤，或者触发问题的请求。
-* 是否需要已登录的用户，以及需要哪些[角色选项](../config/roles.html)。
+* 是否需要已登录的用户，以及需要哪些[角色选项](../repositories/roles.html)。
 
 ---
 

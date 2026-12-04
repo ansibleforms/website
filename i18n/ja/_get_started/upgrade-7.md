@@ -3,7 +3,7 @@ layout: default
 title: v7 へのアップグレード
 parent: アップグレード
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # v7 へのアップグレード
@@ -268,6 +268,7 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 | 7.3.0 以降、独自の `token` 、または `username` と `password` を持つ設定シードのランナー | `credentials` セクションにある、ランナーの種類に合った認証情報。サーバーは `url` に指定し、ランナーは `credential:` でそれを指定します。それまでの間、シードはランナー名を付けた認証情報を 1 つ作成します。 |
 | 7.6.0 以降、設定シードの `settings:` にあるメールのキー（ `mail_server` 、 `mail_port` 、 `mail_secure` 、 `mail_username` 、 `mail_password` 、 `mail_from` ） | `notification_channels:` の下のメールチャネル。 `credentials` セクションの smtp 認証情報を使うか、リレーの場合は独自の `server` 、 `port` 、 `secure` を持ちます。それまでの間、シードはこれらをメールチャネル `default` にします。 [メール](notification-channels/mail.html) を参照してください。 |
 | 7.6.0 以降、 `GET` と `PUT /api/v2/settings/config` の `forms_yaml` | `config_yaml` 。 `forms_yaml` を使った `PUT` も引き続き動作し、警告をログに記録します。 |
+| 7.8.0 以降、 `roles:` 、 `categories:` 、 `constants:` を持つリポジトリの `config.yaml` | キーごとに専用のファイル。たとえば `controller_roles:` を持つ `roles.yaml` 。7.x では、どのファイルも提供しないキーについて警告付きで引き続き読み取られますが、8.0 では読み取られなくなります。 [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。 |
 
 `ENABLE_SSO` と `SSO_AUTO_LOGIN` は 7.3.0 以降読み取られなくなりました。7.3 の初回起動時に一度だけ引き継がれます。 `ENABLE_SSO=0` はすべての SSO プロバイダーを無効にし、 `SSO_AUTO_LOGIN=1` は唯一有効なプロバイダーの **ログインページをスキップ** にチェックを入れます。その後は無視されます。設定されている間は起動のたびに警告がログに記録され、各プロバイダーの **有効** と **ログインページをスキップ** は **アクセス → SSO** にあります。
 

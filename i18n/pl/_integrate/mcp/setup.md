@@ -3,7 +3,7 @@ layout: default
 title: Konfiguracja
 parent: Serwer MCP
 nav_order: 1
-translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
+translated_from: dd9061daa4a06493006c5fad8536d58f0f49c57e
 ---
 
 # Konfiguracja
@@ -19,9 +19,7 @@ Włączenie serwera i uwierzytelnienie klienta
 
 ## Włączanie
 
-Ustaw [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) na `1` albo włącz go w **Ustawienia > Połączenia > MCP**
-(zobacz [Strona MCP](#the-mcp-page)). Przełącznik zmieniony na stronie ustawień obowiązuje od razu, bez restartu. Dopóki jest
-wyłączony, endpoint odpowiada `404`. Endpoint to:
+Ustaw [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) na `1` albo włącz go w **Ustawienia > Połączenia > MCP** (zobacz [Strona MCP](#the-mcp-page)). Przełącznik zmieniony na stronie ustawień obowiązuje od razu, bez restartu. Dopóki jest wyłączony, endpoint odpowiada `404`. Endpoint to:
 
 ```
 POST <your url>/api/v2/mcp
@@ -68,12 +66,9 @@ Każde żądanie wymaga tokenu dostępu AnsibleForms:
 Authorization: Bearer <token>
 ```
 
-Uzyskaj go w zwykły sposób (`POST /api/v2/auth/login` lub przepływy OIDC / Entra ID) i
-odświeżaj przez `POST /api/v2/token`. Celowo **nie ma narzędzia logowania**: hasło przekazane jako
-argument narzędzia trafiłoby do kontekstu modelu językowego i do historii czatu.
+Uzyskaj go w zwykły sposób (`POST /api/v2/auth/login` lub przepływy OIDC / Entra ID) i odświeżaj przez `POST /api/v2/token`. Celowo **nie ma narzędzia logowania**: hasło przekazane jako argument narzędzia trafiłoby do kontekstu modelu językowego i do historii czatu.
 
-Role użytkownika muszą też zezwalać na serwer MCP, przez [opcję roli](../config/roles.html) `allowMcp`. Gdy żadna rola
-użytkownika jej nie ustawia, przyjmuje wartość `allowChat`, która jest domyślnie włączona. Użytkownik, któremu odmówiono dostępu, dostaje `403` na każde żądanie.
+Role użytkownika muszą też zezwalać na serwer MCP, przez [opcję roli](../repositories/roles.html#role-options) `allowMcp`. Gdy żadna rola użytkownika jej nie ustawia, przyjmuje wartość `allowChat`, która jest domyślnie włączona. Użytkownik, któremu odmówiono dostępu, dostaje `403` na każde żądanie.
 
 - **Backend czatu** sam loguje użytkownika, przechowuje token odświeżania i przekazuje token
   dostępu przy każdym wywołaniu MCP.

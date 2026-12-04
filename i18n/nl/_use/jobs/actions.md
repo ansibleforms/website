@@ -3,7 +3,7 @@ layout: default
 title: Jobacties
 parent: Jobs
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Jobacties
@@ -29,7 +29,7 @@ De job verschijnt ook op de pagina **Jobs**, waar je hem later kunt volgen.
 
 ### Wie een formulier kan starten
 
-Een formulier wordt getoond, en kan worden gestart, voor gebruikers die een van de [rollen](../config/roles.html) uit zijn lijst `roles` hebben. De rol `default`, die elke gebruiker heeft, maakt een formulier beschikbaar voor iedereen die kan aanmelden.
+Een formulier wordt getoond, en kan worden gestart, voor gebruikers die een van de [rollen](../repositories/roles.html) uit zijn lijst `roles` hebben. De rol `default`, die elke gebruiker heeft, maakt een formulier beschikbaar voor iedereen die kan aanmelden.
 
 ### Voordat je verzendt
 

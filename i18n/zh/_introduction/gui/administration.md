@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # 管理
@@ -35,7 +35,7 @@ translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 | `showConnectionsSettings` | **连接** 页面，**Syslog** 除外；仓库、密钥库和受保护的凭据仍只能由管理员修改 |
 | `showAuditLog` | **审计日志** |
 
-关于角色选项，参见 [角色](../config/roles.html#role-options)。
+关于角色选项，参见 [角色](../repositories/roles.html#role-options)。
 
 ---
 
@@ -106,7 +106,7 @@ translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 | **免责声明** | 每个用户需接受一次的条款，以及谁接受了哪个版本。参见 [免责声明](../disclaimer.html)。 |
 | **用户** | 本地用户，以及 LDAP 和单点登录用户。参见 [用户和组](../users-and-groups.html)。 |
 | **组** | 本地组，以及 LDAP 和单点登录组。参见 [用户和组](../users-and-groups/local-group.html)。 |
-| **角色** | config.yaml 中的角色：谁拥有它们以及它们允许做什么。参见 [角色](../config/roles.html)。 |
+| **角色** | 角色：谁拥有它们以及它们允许做什么。参见 [角色](../repositories/roles.html)。 |
 | **LDAP** | 使用 LDAP 目录或 Active Directory 登录。参见 [LDAP](../authentication/ldap.html)。 |
 | **SSO** | 使用 Entra ID 或 OpenID Connect 提供方进行单点登录。参见 [身份验证](../authentication/)。 |
 

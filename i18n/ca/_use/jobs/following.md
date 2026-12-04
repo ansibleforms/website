@@ -3,7 +3,7 @@ layout: default
 title: Seguir una tasca
 parent: Tasques
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Seguir una tasca
@@ -55,7 +55,7 @@ La barra d'eines de la sortida té:
 
 A l'esquerra de la barra d'eines, el botó **Replega-ho tot** plega totes les seccions de la sortida (cada play i cada tasca) i es converteix en **Desplega-ho tot**, que les torna a desplegar.
 
-**Mostra les extravars** requereix l'opció de rol `showExtravars`, i **Mostra els artefactes**, l'opció de rol `showArtifacts` (vegeu [opcions de rol](../config/roles.html#role-options)). Els valors dels camps de contrasenya i de les claus que coincideixen amb [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) s'emmascaren.
+**Mostra les extravars** requereix l'opció de rol `showExtravars`, i **Mostra els artefactes**, l'opció de rol `showArtifacts` (vegeu [opcions de rol](../repositories/roles.html#role-options)). Els valors dels camps de contrasenya i de les claus que coincideixen amb [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) s'emmascaren.
 
 El filtre el defineix [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` per defecte. Posa `[low]` al nom d'una tasca sorollosa, i **Aplica el filtre** amaga aquesta tasca i les seves línies.
 

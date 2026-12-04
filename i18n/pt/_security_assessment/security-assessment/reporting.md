@@ -2,7 +2,7 @@
 layout: default
 title: Reportar uma vulnerabilidade
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # Reportar uma vulnerabilidade
@@ -36,7 +36,7 @@ Quanto mais disto um relatório trouxer, mais depressa é corrigido:
 * O que um atacante ganha: os dados de outro utilizador, um playbook que não pode executar, o host ou direitos de administrador.
 * A versão, e como está implementado: Docker, Kubernetes ou instalado de forma nativa.
 * Uma forma de reproduzir, ou o pedido que o provoca.
-* Se precisa de um utilizador com sessão iniciada, e com que [opções de função](../config/roles.html).
+* Se precisa de um utilizador com sessão iniciada, e com que [opções de função](../repositories/roles.html).
 
 ---
 

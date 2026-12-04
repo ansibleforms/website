@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # Moduli
@@ -97,7 +97,7 @@ Il tipo di un modulo decide il tipo di [runner](../runners.html) su cui gira il 
 - `runner: <name>` sul modulo sceglie per nome un runner di quel tipo; senza, il job gira sul runner predefinito del tipo.
 - Un runner disattivato in **Connessioni > Runner** fa fallire il job, che il modulo lo nomini o che sia quello predefinito. Il job
   non ripiega mai su un altro runner.
-- Quando uno dei ruoli dell'utente elenca `runners` in `config.yaml`, il job può girare solo su un runner elencato da un ruolo del genere, altrimenti viene
+- Quando uno dei [ruoli](../repositories/roles.html#role-fields) dell'utente elenca `runners`, il job può girare solo su un runner elencato da un ruolo del genere, altrimenti viene
   rifiutato. I ruoli senza l'elenco non lo limitano, e un amministratore non è mai limitato.
 
 ---

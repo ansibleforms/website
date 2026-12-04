@@ -5,7 +5,7 @@ parent: Seguridad
 nav_order: 1
 redirect_from:
   - /production/hardening.html
-translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
+translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 ---
 
 # Bastionado
@@ -21,8 +21,7 @@ La cuenta admin, los límites de inicio de sesión, la base de datos, las expres
 
 ## La cuenta admin
 
-La cuenta admin local se crea en el primer arranque a partir de [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME)
-y [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), cuyo valor predeterminado es `AnsibleForms!123`.
+La cuenta admin local se crea en el primer arranque a partir de [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) y [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), cuyo valor predeterminado es `AnsibleForms!123`.
 
 * Un inicio de sesión con la contraseña predeterminada pública `AnsibleForms!123` debe cambiarla primero: hasta entonces el servidor responde
   a toda petición salvo el cambio de contraseña con `403` (código `password_change_required`), y el navegador muestra una
@@ -37,8 +36,7 @@ y [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), cuyo valo
 
 ## Límites de inicio de sesión y contraseñas
 
-Tres límites frenan los intentos de adivinar contraseñas. Los fallos se cuentan en la base de datos, así que todos los nodos de la aplicación ven los
-mismos intentos, y todos los límites se aplican sin reiniciar:
+Tres límites frenan los intentos de adivinar contraseñas. Los fallos se cuentan en la base de datos, así que todos los nodos de la aplicación ven los mismos intentos, y todos los límites se aplican sin reiniciar:
 
 | Variable | Predeterminado | Qué hace |
 |----------|---------|--------------|
@@ -47,17 +45,11 @@ mismos intentos, y todos los límites se aplican sin reiniciar:
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Cuánto tiempo sigue bloqueada una cuenta, y la ventana en la que se cuentan los fallos. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticiones por minuto desde una dirección, por nodo de la aplicación, en el inicio de sesión, el cierre de sesión, la renovación del token y los callbacks de inicio de sesión único. |
 
-Una cuenta bloqueada o una dirección retenida recibe `429` con una cabecera `Retry-After`, antes de comprobar ninguna contraseña y
-exista o no la cuenta; por encima de `AUTH_RATE_LIMIT` la respuesta también es `429`. Un inicio de sesión correcto pone a cero el
-contador de la cuenta, y también lo hace un admin que define la contraseña del usuario. `0` desactiva un límite; `LOGIN_LOCKOUT_MINUTES=0`
-desactiva tanto el bloqueo como el límite por dirección.
+Una cuenta bloqueada o una dirección retenida recibe `429` con una cabecera `Retry-After`, antes de comprobar ninguna contraseña y exista o no la cuenta; por encima de `AUTH_RATE_LIMIT` la respuesta también es `429`. Un inicio de sesión correcto pone a cero el contador de la cuenta, y también lo hace un admin que define la contraseña del usuario. `0` desactiva un límite; `LOGIN_LOCKOUT_MINUTES=0` desactiva tanto el bloqueo como el límite por dirección.
 
-`LOGIN_MAX_FAILURES_PER_IP` y `AUTH_RATE_LIMIT` cuentan por dirección de cliente: tras un proxy inverso, define `TRUST_PROXY`
-para que la dirección sea la del cliente y no la del proxy, consulta [Direcciones de cliente](../production/reverse-proxy.html#client-addresses).
+`LOGIN_MAX_FAILURES_PER_IP` y `AUTH_RATE_LIMIT` cuentan por dirección de cliente: tras un proxy inverso, define `TRUST_PROXY` para que la dirección sea la del cliente y no la del proxy, consulta [Direcciones de cliente](../production/reverse-proxy.html#client-addresses).
 
-Una contraseña local definida a través de la aplicación, para un usuario nuevo, por un admin o por los usuarios al cambiar la suya, debe tener
-al menos [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) caracteres (`8` por defecto,
-`0` no comprueba la longitud). No puede ser el nombre de usuario ni la contraseña predeterminada pública. `ADMIN_PASSWORD` no se comprueba.
+Una contraseña local definida a través de la aplicación, para un usuario nuevo, por un admin o por los usuarios al cambiar la suya, debe tener al menos [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) caracteres (`8` por defecto, `0` no comprueba la longitud). No puede ser el nombre de usuario ni la contraseña predeterminada pública. `ADMIN_PASSWORD` no se comprueba.
 
 ---
 
@@ -98,9 +90,7 @@ Las expresiones de servidor se ejecutan en el servidor para cualquier usuario co
 
 Ambas listas solo cubren las funciones auxiliares REST del propio AnsibleForms; los playbooks se ejecutan fuera de ellas y no se filtran.
 
-Desde 7.3.0 las funciones auxiliares REST comprueban el certificado del endpoint, como hace cualquier otra conexión.
-[`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` desactiva la comprobación: úsalo solo para
-endpoints con un certificado autofirmado.
+Desde 7.3.0 las funciones auxiliares REST comprueban el certificado del endpoint, como hace cualquier otra conexión. [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` desactiva la comprobación: úsalo solo para endpoints con un certificado autofirmado.
 
 ---
 
@@ -126,10 +116,7 @@ La interfaz se sirve con una cabecera Content-Security-Policy, que limita lo que
 * Permite lo que necesita la aplicación: las expresiones locales de los formularios evaluadas en el navegador (`'unsafe-eval'`), los
   estilos en línea, las imágenes desde cualquier URL (imágenes de formularios y de categorías), y los workers del editor de código.
 
-[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) vale `1` por defecto y debería
-seguir así. Con `0` la política se envía como `Content-Security-Policy-Report-Only`: la consola del navegador lista lo que
-bloquearía, y no se bloquea nada. Usa `0` solo para una instalación que aún no puede funcionar con la política, como un proxy inverso
-que inyecta un script propio. Un cambio en la página de ajustes se aplica sin reiniciar.
+[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) vale `1` por defecto y debería seguir así. Con `0` la política se envía como `Content-Security-Policy-Report-Only`: la consola del navegador lista lo que bloquearía, y no se bloquea nada. Usa `0` solo para una instalación que aún no puede funcionar con la política, como un proxy inverso que inyecta un script propio. Un cambio en la página de ajustes se aplica sin reiniciar.
 
 ---
 
@@ -152,15 +139,13 @@ Estas funciones están desactivadas por defecto. Actívalas solo cuando las uses
 * [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : el [asistente de chat](../chat/). Las definiciones de los formularios
   y los valores que se están rellenando se envían al proveedor de modelos configurado.
 
-[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funciona al revés: vale `enforce`
-por defecto, así que el servidor rechaza un lanzamiento cuyos valores incumplen las reglas del formulario, incluidos los lanzamientos por la API REST.
-Mantenlo así: `log` solo registra lo que se rechazaría y `off` no comprueba nada, consulta [Validación del lanzamiento](../launch-validation/).
+[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funciona al revés: vale `enforce` por defecto, así que el servidor rechaza un lanzamiento cuyos valores incumplen las reglas del formulario, incluidos los lanzamientos por la API REST. Mantenlo así: `log` solo registra lo que se rechazaría y `off` no comprueba nada, consulta [Validación del lanzamiento](../launch-validation/).
 
 ---
 
 ## Opciones de rol
 
-Algunas opciones de rol de [config.yaml](../config/roles.html) dan más de lo que sugiere su nombre. Concédelas con cuidado:
+Algunas [opciones de rol](../repositories/roles.html#role-options) dan más de lo que sugiere su nombre. Concédelas con cuidado:
 
 | Opción | Por qué importa |
 |--------|----------------|
@@ -176,10 +161,6 @@ Algunas opciones de rol de [config.yaml](../config/roles.html) dan más de lo qu
 | `allowFileUploads` | Permite al usuario subir archivos a través de los campos de archivo de un formulario. Activado para todos los usuarios salvo que un rol lo desactive. |
 | `allowChat`, `allowMcp` | Permiten al usuario usar el asistente de chat y el servidor MCP, cuando están activados. `allowChat` está activado para todos los usuarios salvo que un rol lo desactive, y `allowMcp` sigue a `allowChat` salvo que un rol lo defina. |
 
-Un usuario sin el rol `admin` no recibe ninguna de las opciones de nivel admin anteriores salvo que un rol se las dé. Cuando el rol `admin`
-no define ninguna opción, sus usuarios reciben `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`,
-`allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` y `allowScheduledJobs`. `allowApiTokens` y
-`extendedTokenExpiration` siguen desactivadas incluso para el rol `admin`: actívalas en los roles que las necesiten.
+Un usuario sin el rol `admin` no recibe ninguna de las opciones de nivel admin anteriores salvo que un rol se las dé. Cuando el rol `admin` no define ninguna opción, sus usuarios reciben `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` y `allowScheduledJobs`. `allowApiTokens` y `extendedTokenExpiration` siguen desactivadas incluso para el rol `admin`: actívalas en los roles que las necesiten.
 
-Cuando varios roles de un usuario definen la misma opción, gana `false`. Las opciones del rol `default` solo rellenan las opciones
-que ninguno de los roles propios del usuario define; nunca las anulan.
+Cuando varios roles de un usuario definen la misma opción, gana `false`. Las opciones del rol `default` solo rellenan las opciones que ninguno de los roles propios del usuario define; nunca las anulan.

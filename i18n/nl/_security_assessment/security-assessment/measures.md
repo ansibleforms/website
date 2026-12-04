@@ -2,7 +2,7 @@
 layout: default
 title: Beveiligingsmaatregelen
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Beveiligingsmaatregelen
@@ -59,7 +59,7 @@ Elke pagina en API-aanroep die gegevens leest of wijzigt, vereist een aangemelde
 
 Wat een gebruiker mag doen, volgt uit de rollen van zijn groepen, bij elk verzoek door de server gecontroleerd:
 
-* Rollen worden gedefinieerd in [config.yaml](../config/roles.html): welke formulieren een gebruiker ziet en welke opties hij heeft,
+* [Rollen](../repositories/roles.html) worden gedefinieerd in git of onder **Instellingen > Toegang > Rollen**: welke formulieren een gebruiker ziet en welke opties hij heeft,
   zoals de ontwerper, de instellingenpagina's of de jobs van andere gebruikers.
 * De server controleert elke start tegen de regels van het formulier (de velden, hun waarden en de toegang van de gebruiker), ook
   starts via de REST API, zie [Launch-validatie](../launch-validation/).

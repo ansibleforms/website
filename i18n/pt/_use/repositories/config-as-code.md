@@ -3,7 +3,9 @@ layout: default
 title: Configuração em git
 parent: Repositórios git
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # Configuração em git
@@ -49,18 +51,21 @@ Um repositório guarda um tipo em qualquer ficheiro YAML, com qualquer nome, em 
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | um mapa, para aquilo de que a aplicação tem um só; dá-o um ficheiro no máximo |
 | `controller_users:` | uma lista de utilizadores, cada um identificado pelo seu `type` (local quando omitido) e pelo seu `username` |
 | `controller_disclaimer:` | uma lista de versões, cada uma identificada pela sua `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | as funções, as categorias e as constantes, no seu formato habitual |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | as funções e as categorias como listas, as constantes como um mapa: ver [Funções](roles.html), [Categorias](categories.html), [Constantes](constants.html) |
 | qualquer outra chave `controller_` | uma lista de entradas, cada uma identificada pelo seu `name` |
 
 Um objeto é identificado pelo seu nome dentro do seu tipo, nunca pelo seu ficheiro: uma entrada movida para outro ficheiro mantém o seu objeto. Uma chave simples (`credentials:`, o `roles:` de um ficheiro de requisitos do Galaxy, o `labels:` de um ficheiro de variáveis) não é de nenhum tipo, e a aplicação nunca a lê nem a escreve. Um formulário nunca é o ficheiro de um tipo, e a chave de um tipo para o qual o repositório não é usado fica intocada, com uma indicação na saída do pull.
 
 ### Funções, categorias e constantes
 
-Estas três mantêm o formato do `config.yaml`, agora cada uma sob a sua própria chave, num tipo de utilização próprio (um repositório cada).
+Cada uma das três é um tipo de utilização próprio, contido no máximo num repositório, e tem uma página própria: [Funções](roles.html), [Categorias](categories.html) e [Constantes](constants.html).
 
-Cada uma é lida dos ficheiros do seu repositório que dão a sua chave no nível de topo, com qualquer nome e em qualquer pasta; um ficheiro pode dar as três. Cada uma pode estar repartida por vários ficheiros, cada função, categoria ou constante dada uma só vez: o Designer mostra os ficheiros das categorias e das constantes ao lado dos seus editores, onde se adiciona uma pasta ou um ficheiro e se elimina um. Sem um repositório, os seus ficheiros vão para a pasta local de formulários. Quando nenhum ficheiro a dá, o `config.yaml` do repositório continua a ser lido, com as suas chaves simples `roles:`, `categories:` e `constants:`: isto é obsoleto desde a 7.8.0 e já não é lido na 8.0, e o registo do servidor, a saída do pull e a página do repositório indicam-no. Mova cada chave para um ficheiro próprio, por exemplo `roles.yaml` com `controller_roles:`.
+Cada uma é lida dos ficheiros do seu repositório que dão a sua chave no nível de topo, com qualquer nome e em qualquer pasta; um ficheiro pode dar as três. Cada uma pode estar repartida por vários ficheiros, cada função, categoria ou constante dada uma só vez: o Designer mostra os ficheiros das categorias e das constantes ao lado dos seus editores, onde se adiciona uma pasta ou um ficheiro e se elimina um. Uma chave que nenhum repositório contém fica local: as funções na configuração de base, a sua cópia na base de dados ou o ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), e as categorias e as constantes em ficheiros das suas pastas locais, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Uma chave que nenhum repositório contém vem da configuração de base, como antes: a sua cópia na base de dados, ou o ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). O interruptor **Usar para a configuração** de antes desapareceu: uma instância atualizada dá **Funções**, **Categorias** e **Constantes** ao repositório que o tinha. O config seed, as entradas `controller_repositories:` de um repositório e a API continuam a aceitar `use_for_config` como alias obsoleto dos três, com um aviso.
+{: .note }
+> Um `config.yaml` existente continua a ser lido na 7.x. O de um repositório, com as suas chaves simples `roles:`, `categories:` e `constants:`, é lido para uma chave que nenhum ficheiro dê: obsoleto desde a 7.8.0 e já não lido na 8.0, como indicam o registo do servidor, a saída do pull e a página do repositório. Mova cada chave para um ficheiro próprio, por exemplo `roles.yaml` com `controller_roles:`. A partir da 7.9.0, o `config.yaml` local passa as suas categorias e constantes para as suas pastas locais no arranque, e mantém as funções que nenhum repositório contém.
+
+O interruptor **Usar para a configuração** de antes desapareceu: uma instância atualizada dá **Funções**, **Categorias** e **Constantes** ao repositório que o tinha. O config seed, as entradas `controller_repositories:` de um repositório e a API continuam a aceitar `use_for_config` como alias obsoleto dos três, com um aviso.
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Cada função é verificada por si: uma que não é válida é recusada sozinha, e as outras são servidas. As funções podem estar repartidas por vários ficheiros, servidas pela ordem dos seus ficheiros. Ver [Funções](../config/roles.html).
+Cada função é verificada por si: uma que não é válida é recusada sozinha, e as outras são servidas. As funções podem estar repartidas por vários ficheiros, servidas pela ordem dos seus ficheiros. Ver [Funções](roles.html), [Categorias](categories.html) e [Constantes](constants.html) para os seus campos.
 
 ### Agendamentos
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # Formulieren
@@ -97,7 +97,7 @@ Het type van een formulier bepaalt op wat voor [runner](../runners.html) zijn jo
 - `runner: <name>` op het formulier kiest op naam een runner van dat type; zonder die sleutel draait de job op de standaardrunner van het type.
 - Een runner die onder **Verbindingen > Runners** is uitgeschakeld, laat de job mislukken, of het formulier hem nu noemt of hij de standaard is. De job
   valt nooit terug op een andere runner.
-- Wanneer een van de rollen van de gebruiker `runners` opsomt in `config.yaml`, mag de job alleen draaien op een runner die zo'n rol opsomt; anders wordt hij
+- Wanneer een van de [rollen](../repositories/roles.html#role-fields) van de gebruiker `runners` opsomt, mag de job alleen draaien op een runner die zo'n rol opsomt; anders wordt hij
   geweigerd. Rollen zonder die lijst beperken het niet, en een admin wordt nooit beperkt.
 
 ---

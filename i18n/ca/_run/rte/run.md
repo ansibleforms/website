@@ -3,7 +3,7 @@ layout: default
 title: El runner de Node
 parent: Runner d'AnsibleForms
 nav_order: 7
-translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
+translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 ---
 
 # El runner de Node
@@ -172,7 +172,7 @@ El runner no clona res: un repositori li arriba als fitxers d'una tasca, o al vo
 8. **Seguiment** : el navegador mai no parla amb el runner: la pàgina del formulari torna a llegir la tasca a través del controlador cada 2 segons, i la pàgina Tasques
    la segueix en directe a mesura que el controlador desa cada element
 
-**Un sòcol que cau.** El playbook continua. El runner torna a trucar (sortint), o un node del controlador hi torna a trucar (entrant), i torna a enviar el que el controlador no havia confirmat: el controlador salta el que ja havia desat, de manera que no es perd ni es desa dues vegades cap línia. Això val mentre el sòcol torni en menys de dos minuts: el controlador escriu el heartbeat del runner només mentre el seu sòcol està obert, i quan aquest heartbeat té dos minuts el worker acaba les tasques en execució del runner com a abandonades, encara que els seus playbooks continuïn funcionant. Mantén l'spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) en un volum, perquè un runner reiniciat encara enviï el que havia conservat. Un playbook que s'estava executant quan el seu runner s'ha reiniciat no pot continuar: el controlador n'acaba la tasca com a abandonada quan el runner torna sense ell.
+**Un sòcol que cau.** El playbook continua. El runner torna a trucar (sortint), o un node del controlador hi torna a trucar (entrant), i torna a enviar el que el controlador no havia confirmat: el controlador salta el que ja havia desat, de manera que no es perd ni es desa dues vegades cap línia. Això val mentre el sòcol torni dins de [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 per defecte: el controlador escriu el heartbeat del runner només mentre el seu sòcol està obert, i quan aquest heartbeat és més antic que això el worker acaba les tasques en execució del runner com a abandonades, encara que els seus playbooks continuïn funcionant, i posa en pausa les que han desat [punts de control](../jobs/pausing.html#resuming-after-a-runner-restart). Mantén l'spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) en un volum, perquè un runner reiniciat encara enviï el que havia conservat. Un playbook que s'estava executant quan el seu runner s'ha reiniciat no pot continuar: el controlador n'acaba la tasca com a abandonada quan el runner torna sense ell.
 
 **Avortament.** Un avortament activa l'indicador d'avortament de la tasca, i el node del controlador que té el sòcol del runner envia `cancel` en menys de dos segons. El runner envia `SIGTERM` al grup de processos del playbook, de manera que `ansible-playbook` i tots els forks que ha iniciat s'aturen alhora, i la tasca acaba `aborted`. Una cancel·lació que arriba abans que la seva tasca es conserva durant un minut, i llavors la tasca comença avortada.
 

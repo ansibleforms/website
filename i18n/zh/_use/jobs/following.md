@@ -3,7 +3,7 @@ layout: default
 title: 跟踪作业
 parent: 作业
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # 跟踪作业
@@ -55,7 +55,7 @@ translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
 
 在工具栏左侧，**全部折叠**按钮会折叠输出的每个部分（每个 play 和任务），并变为 **全部展开**，点击后会重新展开它们。
 
-**显示 Extravars** 需要 `showExtravars` 角色选项，**显示工件**需要 `showArtifacts` 角色选项（参见 [角色选项](../config/roles.html#role-options)）。密码字段的值以及与 [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) 匹配的键的值都会被掩码。
+**显示 Extravars** 需要 `showExtravars` 角色选项，**显示工件**需要 `showArtifacts` 角色选项（参见 [角色选项](../repositories/roles.html#role-options)）。密码字段的值以及与 [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) 匹配的键的值都会被掩码。
 
 筛选条件由 [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) 设置，默认为 `\[low\]` 。在输出很多的任务名称中加上 `[low]` ，**应用筛选**就会隐藏该任务及其输出行。
 

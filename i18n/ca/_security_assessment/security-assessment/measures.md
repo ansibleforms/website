@@ -2,7 +2,7 @@
 layout: default
 title: Mesures de seguretat
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Mesures de seguretat
@@ -59,7 +59,7 @@ Cada pàgina i cada crida a l'API que llegeix o canvia dades necessita un usuari
 
 El que pot fer un usuari surt dels rols dels seus grups, i el servidor ho comprova a cada petició:
 
-* Els rols es defineixen a [config.yaml](../config/roles.html): quins formularis veu un usuari i quines opcions té,
+* Els [rols](../repositories/roles.html) es defineixen a git o a **Configuració > Accés > Rols**: quins formularis veu un usuari i quines opcions té,
   com ara el dissenyador, les pàgines de configuració o les tasques d'altres usuaris.
 * El servidor comprova cada llançament amb les regles del formulari (els seus camps, els seus valors i l'accés de l'usuari), inclosos
   els llançaments a través de l'API REST, vegeu [Validació del llançament](../launch-validation/).

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Amministrazione
@@ -35,7 +35,7 @@ Il menu Impostazioni: il sistema, il suo aspetto, l'accesso, le connessioni e i 
 | `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog**; repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
 | `showAuditLog` | Il **Registro di audit** |
 
-Vedi [Ruoli](../config/roles.html#role-options) per le opzioni di ruolo.
+Vedi [Ruoli](../repositories/roles.html#role-options) per le opzioni di ruolo.
 
 ---
 
@@ -106,7 +106,7 @@ Chi può accedere, e cosa può fare una volta entrato.
 | **Disclaimer** | Termini che ogni utente accetta una volta, e chi ha accettato quale versione. Vedi [Disclaimer](../disclaimer.html). |
 | **Utenti** | Gli utenti locali, e quelli LDAP e single sign-on. Vedi [Utenti e gruppi](../users-and-groups.html). |
 | **Gruppi** | I gruppi locali, e quelli LDAP e single sign-on. Vedi [Utenti e gruppi](../users-and-groups/local-group.html). |
-| **Ruoli** | I ruoli di config.yaml: chi li ha e cosa consentono. Vedi [Ruoli](../config/roles.html). |
+| **Ruoli** | I ruoli: chi li ha e cosa consentono. Vedi [Ruoli](../repositories/roles.html). |
 | **LDAP** | Accesso con una directory LDAP o Active Directory. Vedi [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on con provider Entra ID o OpenID Connect. Vedi [Autenticazione](../authentication/). |
 

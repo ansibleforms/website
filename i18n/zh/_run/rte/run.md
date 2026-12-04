@@ -3,7 +3,7 @@ layout: default
 title: Node 运行器
 parent: AnsibleForms 运行器
 nav_order: 7
-translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
+translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 ---
 
 # Node 运行器
@@ -172,7 +172,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 8. **跟踪**：浏览器从不与运行器通信：表单页面每 2 秒通过控制器重新读取作业，作业页面
    则在控制器保存每一项时实时跟踪
 
-**套接字断开。** playbook 继续运行。运行器重新连接（出站），或某个控制器节点再次连接它（入站），并重新发送控制器尚未确认的内容：控制器会跳过已经保存的内容，因此不会丢失任何一行，也不会重复保存。前提是套接字在两分钟内恢复：控制器只在套接字打开时写入运行器的心跳，一旦该心跳已过去两分钟，worker 就会将该运行器正在运行的作业作为已放弃作业结束，即使其 playbook 仍在运行。请将 spool（[`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)）放在卷上，这样重启后的运行器仍能发送它保留的内容。其运行器重启时正在运行的 playbook 无法继续：当运行器回来时没有它，控制器会将其作业作为已放弃作业结束。
+**套接字断开。** playbook 继续运行。运行器重新连接（出站），或某个控制器节点再次连接它（入站），并重新发送控制器尚未确认的内容：控制器会跳过已经保存的内容，因此不会丢失任何一行，也不会重复保存。前提是套接字在 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)（默认 60）内恢复：控制器只在套接字打开时写入运行器的心跳，一旦该心跳超过这个时间，worker 就会将该运行器正在运行的作业作为已放弃作业结束，即使其 playbook 仍在运行，而保留了[检查点](../jobs/pausing.html#resuming-after-a-runner-restart)的作业则会被暂停。请将 spool（[`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)）放在卷上，这样重启后的运行器仍能发送它保留的内容。其运行器重启时正在运行的 playbook 无法继续：当运行器回来时没有它，控制器会将其作业作为已放弃作业结束。
 
 **中止。** 中止会设置作业的中止标志，持有该运行器套接字的控制器节点会在两秒内发送 `cancel`。运行器向 playbook 的进程组发送 `SIGTERM`，因此 `ansible-playbook` 及其启动的每个分支进程会一起停止，作业以 `aborted` 结束。早于作业到达的取消请求会保留一分钟，作业随后以中止状态开始。
 

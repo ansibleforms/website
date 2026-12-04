@@ -2,7 +2,7 @@
 layout: default
 title: Com funciona
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # Com funciona
@@ -154,7 +154,7 @@ El servidor i la interfície web es basen en aquests components:
 
 Un llançament passa pels mateixos passos tant si ve del navegador com de l'[API REST](api/jobs.html):
 
-1. **Càrrega** : el servidor envia només els formularis que permeten els [rols](config/roles.html) de l'usuari, i avalua les expressions del servidor
+1. **Càrrega** : el servidor envia només els formularis que permeten els [rols](repositories/roles.html) de l'usuari, i avalua les expressions del servidor
 2. **Enviament** : el navegador converteix els valors dels camps en extravars i els envia amb `POST /api/v2/job`
 3. **Comprovació** : el servidor torna a carregar el formulari per als rols de l'usuari i, amb la [validació del llançament](launch-validation/) activada, comprova els valors
 4. **Registre** : la tasca es desa amb l'estat `running`, i el que AnsibleForms diu al playbook sobre la tasca (el seu id, el formulari, l'usuari, la versió) s'afegeix a les extravars com a `__ansibleforms__`
@@ -194,7 +194,8 @@ La base de dades, `AnsibleForms`, es crea en el primer inici (tret que `ALLOW_SC
 
 | Ruta predeterminada | Variable | Contingut |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Les categories, els rols i les constants |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Els rols que cap repositori no conté (vegeu [Rols](repositories/roles.html)) |
+| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Les categories i les constants que cap repositori no conté, des de la 7.9.0 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Els fitxers de formularis, `.yaml` o `.yml`, en subcarpetes si vols |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | Els playbooks dels formularis `ansible`, i el seu directori de treball |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Els clons dels repositoris git |

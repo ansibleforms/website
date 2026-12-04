@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # Job
@@ -38,7 +38,7 @@ Gli stessi job si possono avviare, seguire e gestire tramite la [REST API](../ap
 
 ## La pagina Job
 
-Il link **Job** nell'intestazione apre l'elenco di tutti i job, dal più recente (`/jobs/all`). La pagina e il suo link sono visibili agli utenti il cui ruolo imposta l'[opzione di ruolo](../config/roles.html#role-options) `showJobs`.
+Il link **Job** nell'intestazione apre l'elenco di tutti i job, dal più recente (`/jobs/all`). La pagina e il suo link sono visibili agli utenti il cui ruolo imposta l'[opzione di ruolo](../repositories/roles.html#role-options) `showJobs`.
 
 ![L'elenco dei job](../assets/screenshots/job-log.jpg)
 

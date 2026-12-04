@@ -2,7 +2,7 @@
 layout: default
 title: Risoluzione dei problemi
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Risoluzione dei problemi
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Perché succede**
 
-La configurazione di base (`config.yaml`) non si è potuta leggere o non è valida. Il `<reason>` dice quale dei due:
+La configurazione di base (i ruoli, le categorie e le costanti) non si è potuta leggere o non è valida. Il `<reason>` dice quale dei due:
 
 | Motivo | Causa |
 |--------|-------|
@@ -187,7 +187,7 @@ La configurazione di base (`config.yaml`) non si è potuta leggere o non è vali
 
 **Come risolverlo**
 
-Correggi il file indicato da [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), o il file che dà la chiave nel repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti**. Quando mancano dei file, fai puntare [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) a una posizione scrivibile e persistente. Vedi [config.yaml](config/) per la struttura.
+Correggi il file che dà la chiave nel repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti**, o il file indicato da [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quando nessun repository la contiene. Quando mancano dei file, fai puntare [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) a una posizione scrivibile e persistente. Vedi [Ruoli](repositories/roles.html), [Categorie](repositories/categories.html) e [Costanti](repositories/constants.html) per la struttura.
 
 ---
 
@@ -215,7 +215,7 @@ Un file di modulo esiste, ma un utente non vede il modulo nella dashboard.
 
 **Perché succede**
 
-Un utente vede un modulo solo quando uno dei `roles` del modulo è uno dei ruoli dell'utente; gli admin vedono tutti i moduli. Ogni utente ha il ruolo `default`, quindi un modulo con `roles: [default]` è visibile a tutti. I ruoli di un utente vengono dai gruppi e dagli utenti elencati sotto `roles` in `config.yaml`. Un modulo senza `categories` compare sotto **Default**, quindi manca dalle altre categorie, pur essendo elencato sotto **Tutti i moduli**. Infine, un modulo che non supera la validazione viene saltato. La dashboard mostra allora un pulsante **Questa configurazione ha Avvisi o errori**, che apre messaggi come:
+Un utente vede un modulo solo quando uno dei `roles` del modulo è uno dei ruoli dell'utente; gli admin vedono tutti i moduli. Ogni utente ha il ruolo `default`, quindi un modulo con `roles: [default]` è visibile a tutti. I ruoli di un utente vengono dai gruppi e dagli utenti che ogni [ruolo](repositories/roles.html) elenca. Un modulo senza `categories` compare sotto **Default**, quindi manca dalle altre categorie, pur essendo elencato sotto **Tutti i moduli**. Infine, un modulo che non supera la validazione viene saltato. La dashboard mostra allora un pulsante **Questa configurazione ha Avvisi o errori**, che apre messaggi come:
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Come risolverlo**
 
-Apri il pannello degli avvisi e correggi ciò che elenca. Controlla i ruoli dell'utente in [Permessi](profile/permissions.html) nel profilo, e i `roles` e le `categories` del modulo. Vedi [Ruoli](config/roles.html) e [Categorie](config/categories.html). Quando due file definiscono lo stesso nome di modulo, vince il primo caricato.
+Apri il pannello degli avvisi e correggi ciò che elenca. Controlla i ruoli dell'utente in [Permessi](profile/permissions.html) nel profilo, e i `roles` e le `categories` del modulo. Vedi [Ruoli](repositories/roles.html) e [Categorie](repositories/categories.html). Quando due file definiscono lo stesso nome di modulo, vince il primo caricato.
 
 ---
 
@@ -377,7 +377,7 @@ Uno dei ruoli dell'utente imposta l'opzione di ruolo `allowLogin` su `false`. Il
 
 **Come risolverlo**
 
-Rimuovi `allowLogin: false` dal ruolo, o togli l'utente da quel ruolo. Vedi [Ruoli](config/roles.html).
+Rimuovi `allowLogin: false` dal ruolo, o togli l'utente da quel ruolo. Vedi [Ruoli](repositories/roles.html).
 
 ---
 

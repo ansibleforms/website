@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # Formularios
@@ -97,7 +97,7 @@ El tipo de un formulario decide en qué clase de [runner](../runners.html) se ej
 - `runner: <name>` en el formulario elige por nombre un runner de ese tipo; sin él, el trabajo se ejecuta en el runner predeterminado del tipo.
 - Un runner desactivado en **Conexiones > Runners** hace fallar el trabajo, tanto si el formulario lo nombra como si es el predeterminado. El trabajo
   nunca recurre a otro runner.
-- Cuando uno de los roles del usuario enumera `runners` en `config.yaml`, el trabajo solo puede ejecutarse en un runner que enumere uno de esos roles, o se
+- Cuando uno de los [roles](../repositories/roles.html#role-fields) del usuario enumera `runners`, el trabajo solo puede ejecutarse en un runner que enumere uno de esos roles, o se
   rechaza. Los roles sin esa lista no lo limitan, y un administrador nunca está limitado.
 
 ---

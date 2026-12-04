@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Authentification
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ Avec un fournisseur OIDC activé, la page de connexion affiche un bouton OpenID 
 4. Le nom d'utilisateur est le claim `preferred_username`, et chaque valeur du claim `groups` qui passe le
    **Filtre de groupe** devient un groupe `oidc/<value>`.
 
-AnsibleForms demande les scopes `openid profile email` ; les scopes ne sont pas configurables. Se déconnecter d'AnsibleForms
-envoie aussi le navigateur vers l'endpoint de fin de session du fournisseur, quand celui-ci en publie un.
+AnsibleForms demande les scopes `openid profile email` ; les scopes ne sont pas configurables. Se déconnecter d'AnsibleForms envoie aussi le navigateur vers l'endpoint de fin de session du fournisseur, quand celui-ci en publie un.
 
 {: .note }
 > OIDC a été testé avec Keycloak. Les autres fournisseurs fonctionnent s'ils remplissent les exigences ci-dessous.
@@ -53,8 +52,7 @@ Le fournisseur doit proposer la découverte OpenID Connect, et un client confide
 
 ## Exemple Keycloak
 
-Cet exemple utilise un realm `example` sur `https://keycloak.example.com` ; l'issuer est alors
-`https://keycloak.example.com/realms/example`. Dans ce realm :
+Cet exemple utilise un realm `example` sur `https://keycloak.example.com` ; l'issuer est alors `https://keycloak.example.com/realms/example`. Dans ce realm :
 
 1. Dans **Clients**, créez un client OpenID Connect avec le client ID `ansibleforms`. Activez **Client authentication**,
    gardez **Standard flow**, et mettez **Valid redirect URIs** à `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -86,26 +84,20 @@ L'identifiant contient le client, donc seul un admin peut l'ajouter ou le modifi
 | Secret client | Le secret client, stocké chiffré ou lu depuis un [coffre de secrets](../secret-stores/) |
 | URI de redirection | Telle qu'inscrite, par ex. `https://af.example.com/api/v2/auth/oidc/callback`. Vide : l'URL de l'application et le chemin de callback |
 
-Jusqu'à la 7.2.0, l'issuer, l'ID client, le secret et l'URL de redirection étaient des champs du fournisseur. La mise à jour vers la 7.3.0 les déplace dans un
-identifiant nommé `<provider>-sso`, voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials).
-Choisissez un identifiant pour chaque nouveau fournisseur : le serveur accepte toujours un fournisseur d'avant la 7.3.0 avec son propre ID client et son propre secret,
-qui se connecte avec eux jusqu'à ce qu'un identifiant soit choisi.
+Jusqu'à la 7.2.0, l'issuer, l'ID client, le secret et l'URL de redirection étaient des champs du fournisseur. La mise à jour vers la 7.3.0 les déplace dans un identifiant nommé `<provider>-sso`, voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials). Choisissez un identifiant pour chaque nouveau fournisseur : le serveur accepte toujours un fournisseur d'avant la 7.3.0 avec son propre ID client et son propre secret, qui se connecte avec eux jusqu'à ce qu'un identifiant soit choisi.
 
-Un seul fournisseur OIDC est activé à la fois, celui avec lequel le bouton OpenID connecte. **Activer** dans le menu de ligne d'un autre,
-ou son interrupteur **Activé**, désactive les autres du même type ; la colonne **Activé** de la liste montre lequel est utilisé.
-Un fournisseur peut aussi passer la page de connexion, voir [Basculer l'authentification unique](./#switching-single-sign-on).
+Un seul fournisseur OIDC est activé à la fois, celui avec lequel le bouton OpenID connecte. **Activer** dans le menu de ligne d'un autre, ou son interrupteur **Activé**, désactive les autres du même type ; la colonne **Activé** de la liste montre lequel est utilisé. Un fournisseur peut aussi passer la page de connexion, voir [Basculer l'authentification unique](./#switching-single-sign-on).
 
-L'enregistrement du fournisseur l'applique immédiatement. Quand l'issuer est injoignable, le serveur journalise
-`Failed to initialize OIDC strategy` et les connexions OIDC échouent jusqu'à ce que le fournisseur soit enregistré à nouveau ou que le serveur redémarre.
+L'enregistrement du fournisseur l'applique immédiatement. Quand l'issuer est injoignable, le serveur journalise `Failed to initialize OIDC strategy` et les connexions OIDC échouent jusqu'à ce que le fournisseur soit enregistré à nouveau ou que le serveur redémarre.
 
 ---
 
 ## Correspondance avec les rôles
 
-Dans config.yaml, un groupe OIDC est `oidc/<group>` et un utilisateur est `oidc/<preferred_username>` :
+Dans un [rôle](../repositories/roles.html), un groupe OIDC est `oidc/<group>` et un utilisateur est `oidc/<preferred_username>` :
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-Les valeurs sont comparées exactement, casse comprise. Voir [Rôles](../config/roles.html) pour les options de rôle.
+Les valeurs sont comparées exactement, casse comprise. Voir [Rôles](../repositories/roles.html) pour les options de rôle.
 
 ---
 

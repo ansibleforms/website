@@ -2,7 +2,7 @@
 layout: default
 title: 您的第一个表单
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
 ---
 
 # 您的第一个表单
@@ -22,9 +22,7 @@ translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
 
 ## 1. 登录
 
-在浏览器中打开 AnsibleForms，并以管理员身份登录。
-
-默认账户为 `admin` / `AnsibleForms!123`（或您设置的 [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) 值）；随后会打开 **表单** 页面：
+在浏览器中打开 AnsibleForms，并以管理员身份登录。默认账户为 `admin` / `AnsibleForms!123`（或您设置的 [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) 值）；随后会打开 **表单** 页面：
 
 ![表单页面，带有示例表单](assets/screenshots/dashboard.jpg)
 
@@ -48,8 +46,7 @@ translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
 
 这个 playbook 读取四个变量。接下来创建的表单会把它们作为 extravars 发送，每个字段一个。
 
-把文件放到持久化文件夹（[`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)）的 `playbooks` 文件夹中；
-如果该文件夹还不存在，请先创建：
+把文件放到持久化文件夹（[`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)）的 `playbooks` 文件夹中；如果该文件夹还不存在，请先创建：
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -171,8 +168,7 @@ fields:
 
 `vm_size` 会显示 `size` 和 `cpus` 两列，并发送第一列 `size`；用 `valueColumn` 可以选择其他列。
 
-`roles: [default]` 让每个已登录的用户都能运行此表单，`categories: [Default]` 则把它放进默认
-`config.yaml` 所定义的类别中。
+`roles: [default]` 让每个已登录的用户都能运行此表单，`categories: [Default]` 则把它放进始终存在的 [`Default` 类别](repositories/categories.html#category-fields)中。
 
 {: .note }
 > 您也可以把 `hello-world.yaml` 复制到 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH)，并 [在 VS Code 中验证它](faq.html#vs-code-validation-for-form-files)。
@@ -181,10 +177,7 @@ fields:
 
 ## 4. 启动表单
 
-从 **表单** 页面打开表单：点击顶部菜单中的 **表单**，在 **Default** 类别中选择 **Hello world**。
-
-填写您的名字，按需修改其他字段。点击 **显示 Extravars** 查看 playbook 将会
-收到的内容，然后点击 **提交**：
+从 **表单** 页面打开表单：点击顶部菜单中的 **表单**，在 **Default** 类别中选择 **Hello world**。填写您的名字，按需修改其他字段。点击 **显示 Extravars** 查看 playbook 将会收到的内容，然后点击 **提交**：
 
 ![一个表单](assets/screenshots/form.jpg)
 
@@ -206,8 +199,7 @@ debug 任务会打印您填写的值，例如 `Hello Alice: a small machine in d
 
 每次启动都会保存为一个作业。点击顶部菜单中的 **作业**：新作业位于 **所有作业** 的最上方。
 
-点击该作业可再次查看其输出，点击 **显示 Extravars** 可查看发送了什么。每个作业前面的图标
-用于重新运行或删除它：
+点击该作业可再次查看其输出，点击 **显示 Extravars** 可查看发送了什么。每个作业前面的图标用于重新运行或删除它：
 
 ![作业历史](assets/screenshots/job-output.jpg)
 
@@ -220,5 +212,5 @@ debug 任务会打印您填写的值，例如 `Hello Alice: a small machine in d
 * **[表单](forms/)**：所有表单属性、运行器上的模板、工作流表单、审批点和通知
 * **[表单字段](formfields/)**：所有字段类型，包括验证、依赖和布局
 * **[表达式](expressions/)**：从 REST API、数据库和文件填充字段
-* `config.yaml` 中的 **[角色](config/roles.html)** 和 **[类别](config/categories.html)**：决定谁能看到哪个表单
+* **[角色](repositories/roles.html)** 和 **[类别](repositories/categories.html)**：决定谁能看到哪个表单，以及它显示在哪里
 * **[工作原理](how-it-works.html)**：启动背后发生了什么，以及所有内容存储在哪里

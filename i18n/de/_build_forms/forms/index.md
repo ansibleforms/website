@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # Formulare
@@ -97,7 +97,7 @@ Der Typ eines Formulars bestimmt die Art von [Runner](../runners.html), auf dem 
 - `runner: <name>` am Formular wählt einen Runner dieses Typs nach Namen; ohne diese Angabe läuft der Job auf dem Standard-Runner des Typs.
 - Ein unter **Verbindungen > Runner** deaktivierter Runner lässt den Job fehlschlagen, egal ob das Formular ihn nennt oder er der Standard ist. Der Job
   weicht nie auf einen anderen Runner aus.
-- Wenn eine der Rollen des Benutzers in `config.yaml` die Liste `runners` enthält, darf der Job nur auf einem Runner laufen, den eine solche Rolle aufführt, sonst wird er
+- Wenn eine der [Rollen](../repositories/roles.html#role-fields) des Benutzers die Liste `runners` enthält, darf der Job nur auf einem Runner laufen, den eine solche Rolle aufführt, sonst wird er
   abgelehnt. Rollen ohne diese Liste begrenzen nichts, und ein Admin wird nie begrenzt.
 
 ---

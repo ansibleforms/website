@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # Tarefas
@@ -38,7 +38,7 @@ As mesmas tarefas podem ser lançadas, acompanhadas e geridas através da [API R
 
 ## A página Tarefas
 
-A ligação **Tarefas** no cabeçalho abre a lista de todas as tarefas, das mais recentes para as mais antigas (`/jobs/all`). A página e a sua ligação são mostradas aos utilizadores cuja função define a [opção de função](../config/roles.html#role-options) `showJobs`.
+A ligação **Tarefas** no cabeçalho abre a lista de todas as tarefas, das mais recentes para as mais antigas (`/jobs/all`). A página e a sua ligação são mostradas aos utilizadores cuja função define a [opção de função](../repositories/roles.html#role-options) `showJobs`.
 
 ![A lista de tarefas](../assets/screenshots/job-log.jpg)
 

@@ -3,7 +3,7 @@ layout: default
 title: Ações sobre tarefas
 parent: Tarefas
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Ações sobre tarefas
@@ -29,7 +29,7 @@ A tarefa aparece também na página **Tarefas**, onde a pode acompanhar mais tar
 
 ### Quem pode lançar um formulário
 
-Um formulário é listado, e pode ser lançado, para os utilizadores que têm uma das [funções](../config/roles.html) da sua lista `roles`. A função `default`, que todos os utilizadores têm, torna um formulário disponível para todos os que podem iniciar sessão.
+Um formulário é listado, e pode ser lançado, para os utilizadores que têm uma das [funções](../repositories/roles.html) da sua lista `roles`. A função `default`, que todos os utilizadores têm, torna um formulário disponível para todos os que podem iniciar sessão.
 
 ### Antes de submeter
 

@@ -3,7 +3,7 @@ layout: default
 title: Compte
 parent: Votre profil
 nav_order: 1
-translated_from: 35964a289ed9b27e456ace0ed3fb2f930c55f533
+translated_from: 5d6eec4948ae904ef35759751d52688f05ac08ad
 ---
 
 # Compte
@@ -18,5 +18,5 @@ La vue Compte montre avec quel compte vous êtes connecté et ce qui détermine 
 
 - **Nom d'utilisateur** et **Type de connexion** : un compte local, LDAP, Microsoft Entra ID ou OpenID Connect.
 - **Groupes** : les groupes fournis avec votre connexion, comme `local/admins` ou `ldap/Domain Admins`.
-- **Rôles** : les rôles de `config.yaml` qui correspondent à ces groupes et à votre utilisateur. Ils déterminent
+- **Rôles** : les [rôles](../repositories/roles.html) qui correspondent à ces groupes et à votre utilisateur. Ils déterminent
   quels formulaires vous voyez et de quelles options vous disposez.

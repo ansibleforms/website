@@ -3,7 +3,7 @@ layout: default
 title: Instellen
 parent: MCP-server
 nav_order: 1
-translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
+translated_from: dd9061daa4a06493006c5fad8536d58f0f49c57e
 ---
 
 # Instellen
@@ -19,9 +19,7 @@ Schakel de server in en authenticeer de client
 
 ## Inschakelen
 
-Zet [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) op `1`, of schakel hem in onder **Instellingen > Verbindingen > MCP**
-(zie [De MCP-pagina](#the-mcp-page)). Gewijzigd op de instellingenpagina geldt de schakelaar meteen, zonder herstart. Zolang hij
-uit staat, antwoordt het endpoint `404`. Het endpoint is:
+Zet [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) op `1`, of schakel hem in onder **Instellingen > Verbindingen > MCP** (zie [De MCP-pagina](#the-mcp-page)). Gewijzigd op de instellingenpagina geldt de schakelaar meteen, zonder herstart. Zolang hij uit staat, antwoordt het endpoint `404`. Het endpoint is:
 
 ```
 POST <your url>/api/v2/mcp
@@ -68,12 +66,9 @@ Elk verzoek heeft een access token van AnsibleForms nodig:
 Authorization: Bearer <token>
 ```
 
-Haal er een op de gebruikelijke manier op (`POST /api/v2/auth/login`, of de flows van OIDC / Entra ID) en
-vernieuw het met `POST /api/v2/token`. Er is bewust **geen login-tool**: een wachtwoord dat als
-tool-argument wordt meegegeven, zou in de context en de chatgeschiedenis van het taalmodel belanden.
+Haal er een op de gebruikelijke manier op (`POST /api/v2/auth/login`, of de flows van OIDC / Entra ID) en vernieuw het met `POST /api/v2/token`. Er is bewust **geen login-tool**: een wachtwoord dat als tool-argument wordt meegegeven, zou in de context en de chatgeschiedenis van het taalmodel belanden.
 
-De rollen van de gebruiker moeten de MCP-server ook toestaan, via de [rol-optie](../config/roles.html) `allowMcp`. Als geen enkele rol
-van de gebruiker die instelt, volgt hij `allowChat`, dat standaard aan staat. Een gebruiker aan wie hij wordt geweigerd, krijgt `403` op elk verzoek.
+De rollen van de gebruiker moeten de MCP-server ook toestaan, via de [rol-optie](../repositories/roles.html#role-options) `allowMcp`. Als geen enkele rol van de gebruiker die instelt, volgt hij `allowChat`, dat standaard aan staat. Een gebruiker aan wie hij wordt geweigerd, krijgt `403` op elk verzoek.
 
 - **Een chatbackend** meldt de gebruiker zelf aan, bewaart het refresh token en geeft het access
   token mee bij elke MCP-aanroep.

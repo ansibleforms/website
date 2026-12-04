@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Administration
@@ -35,7 +35,7 @@ Le menu Paramètres : le système, son apparence, les accès, les connexions et 
 | `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
 | `showAuditLog` | Le **Journal d'audit** |
 
-Voir [Rôles](../config/roles.html#role-options) pour les options de rôle.
+Voir [Rôles](../repositories/roles.html#role-options) pour les options de rôle.
 
 ---
 
@@ -106,7 +106,7 @@ Qui peut se connecter, et ce qu'il peut faire une fois connecté.
 | **Avertissement** | Des conditions que chaque utilisateur accepte une fois, et qui a accepté quelle version. Voir [Avertissement](../disclaimer.html). |
 | **Utilisateurs** | Les utilisateurs locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups.html). |
 | **Groupes** | Les groupes locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups/local-group.html). |
-| **Rôles** | Les rôles de config.yaml : qui les a et ce qu'ils permettent. Voir [Rôles](../config/roles.html). |
+| **Rôles** | Les rôles : qui les a et ce qu'ils permettent. Voir [Rôles](../repositories/roles.html). |
 | **LDAP** | La connexion avec un annuaire LDAP ou Active Directory. Voir [LDAP](../authentication/ldap.html). |
 | **SSO** | L'authentification unique avec des fournisseurs Entra ID ou OpenID Connect. Voir [Authentification](../authentication/). |
 

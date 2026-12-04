@@ -2,7 +2,7 @@
 layout: default
 title: 仕組み
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # 仕組み
@@ -152,7 +152,7 @@ AnsibleForms は、MySQL データベースを使って Web アプリケーシ�
 
 起動は、ブラウザーからでも [REST API](api/jobs.html) からでも、同じステップを通ります。
 
-1. **読み込み** : サーバーはユーザーの [ロール](config/roles.html) が許可するフォームだけを送り、サーバー側の式を評価します
+1. **読み込み** : サーバーはユーザーの [ロール](repositories/roles.html) が許可するフォームだけを送り、サーバー側の式を評価します
 2. **送信** : ブラウザーはフィールドの値を extravars に変換し、 `POST /api/v2/job` に送ります
 3. **チェック** : サーバーはユーザーのロールでフォームを読み込み直し、 [起動時の検証](launch-validation/) が有効なら値をチェックします
 4. **記録** : ジョブがステータス `running` で保存され、AnsibleForms がジョブについて playbook に伝える内容 (ID、フォーム、ユーザー、バージョン) が `__ansibleforms__` として extravars に追加されます
@@ -192,7 +192,8 @@ AnsibleForms は状態を 2 か所に保存します。MySQL データベース�
 
 | 既定のパス | 変数 | 内容 |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | カテゴリ、ロール、定数 |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | どのリポジトリも保持しないロール（ [ロール](repositories/roles.html) を参照） |
+| `categories/` 、 `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) 、 [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | どのリポジトリも保持しないカテゴリと定数（7.9.0 以降） |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | フォームファイル（ `.yaml` または `.yml` ）。必要ならサブフォルダーに分けられます |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | `ansible` フォームのプレイブックと、その作業ディレクトリ |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Git リポジトリのクローン |

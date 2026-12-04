@@ -3,7 +3,7 @@ layout: default
 title: Token API
 parent: Twój profil
 nav_order: 5
-translated_from: d3889d55e63b57c6b78525515638d33617daa750
+translated_from: 74648941f5564781ca4b3f09e1ef0d836540e01b
 ---
 
 # Token API
@@ -22,7 +22,7 @@ Tworzenie tokenu dla skryptów i agentów AI
 Długotrwały token pozwala skryptom wywoływać API bez twojego hasła. Od wersji 7.3.0 wymaga opcji roli `allowApiTokens`:
 
 ```yaml
-roles:
+controller_roles:
   - name: automation
     groups:
       - local/automation
@@ -31,8 +31,7 @@ roles:
       extendedTokenExpiration: true   # also tokens that never expire
 ```
 
-Do wersji 7.2.0 wystarczała sama opcja `extendedTokenExpiration`. Rola sprzed wersji 7.3.0, która ustawia tylko tę opcję, otrzymuje
-`allowApiTokens`, więc zachowuje swoje tokeny; z obiema można też utworzyć token, który nigdy nie wygasa. Zobacz [Opcje ról](../config/roles.html#role-options).
+Do wersji 7.2.0 wystarczała sama opcja `extendedTokenExpiration`. Rola sprzed wersji 7.3.0, która ustawia tylko tę opcję, otrzymuje `allowApiTokens`, więc zachowuje swoje tokeny; z obiema można też utworzyć token, który nigdy nie wygasa. Zobacz [Opcje ról](../repositories/roles.html#role-options).
 
 ---
 
@@ -54,21 +53,17 @@ Wysyłaj token w nagłówku `Authorization` każdego wywołania API:
 curl -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/job
 ```
 
-Tokenem API nie można utworzyć kolejnego tokenu. Token konta SSO niesie role z jego ostatniego logowania: zmiana grupy u
-dostawcy tożsamości dociera do niego dopiero wtedy, gdy zalogujesz się ponownie i utworzysz nowy token.
+Tokenem API nie można utworzyć kolejnego tokenu. Token konta SSO niesie role z jego ostatniego logowania: zmiana grupy u dostawcy tożsamości dociera do niego dopiero wtedy, gdy zalogujesz się ponownie i utworzysz nowy token.
 
 ---
 
 ## Twoje tokeny
 
-Utworzone przez ciebie tokeny są wyświetlane z nazwą oraz datą utworzenia, wygaśnięcia i ostatniego użycia; **Unieważnij** w menu wiersza kończy token.
-Administrator widzi je i unieważnia także na twojej stronie w **Ustawienia > Użytkownicy**. Token kończy się po wygaśnięciu lub wcześniej:
+Utworzone przez ciebie tokeny są wyświetlane z nazwą oraz datą utworzenia, wygaśnięcia i ostatniego użycia; **Unieważnij** w menu wiersza kończy token. Administrator widzi je i unieważnia także na twojej stronie w **Ustawienia > Użytkownicy**. Token kończy się po wygaśnięciu lub wcześniej:
 
 - **po unieważnieniu**, z listy;
 - **po wylogowaniu tym tokenem** (`POST /api/v2/auth/logout` z tokenem w nagłówku `Authorization`), co kończy go razem
   z sesją, w której został utworzony;
 - **po zmianie hasła**, co kończy wszystkie tokeny i sesje twojego konta utworzone przed nią, oraz po zablokowaniu twojego konta.
 
-Token, który nigdy nie wygasa, również kończy się w tych przypadkach. Skrypt może też sam zażądać tokenu przez API logowania i
-jego parametr `expiryDays` (`POST /api/v2/auth/login?expiryDays=90` lub `expiryDays=never`); dłuższe `expiryDays` jest skracane
-do `API_TOKEN_MAX_DAYS`.
+Token, który nigdy nie wygasa, również kończy się w tych przypadkach. Skrypt może też sam zażądać tokenu przez API logowania i jego parametr `expiryDays` (`POST /api/v2/auth/login?expiryDays=90` lub `expiryDays=never`); dłuższe `expiryDays` jest skracane do `API_TOKEN_MAX_DAYS`.

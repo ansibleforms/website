@@ -2,7 +2,7 @@
 layout: default
 title: Rozwiązywanie problemów
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Rozwiązywanie problemów
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Dlaczego tak się dzieje**
 
-Konfiguracji bazowej (`config.yaml`) nie dało się odczytać lub jest nieprawidłowa. `<reason>` mówi, co jest nie tak:
+Konfiguracji bazowej (ról, kategorii i stałych) nie dało się odczytać lub jest nieprawidłowa. `<reason>` mówi, co jest nie tak:
 
 | Przyczyna | Źródło problemu |
 |--------|-------|
@@ -187,7 +187,7 @@ Konfiguracji bazowej (`config.yaml`) nie dało się odczytać lub jest nieprawid
 
 **Jak to naprawić**
 
-Popraw plik wskazany przez [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) lub plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe**. Gdy brakuje plików, skieruj [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) na zapisywalne, trwałe miejsce. Strukturę opisuje [config.yaml](config/).
+Popraw plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** albo plik wskazany przez [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), gdy żadne repozytorium go nie zawiera. Gdy brakuje plików, skieruj [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) na zapisywalne, trwałe miejsce. Strukturę opisują strony [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html).
 
 ---
 
@@ -215,7 +215,7 @@ Plik formularza istnieje, ale użytkownik nie widzi formularza na pulpicie.
 
 **Dlaczego tak się dzieje**
 
-Użytkownik widzi formularz tylko wtedy, gdy jedna z `roles` formularza jest jedną z ról użytkownika; administratorzy widzą wszystkie formularze. Każdy użytkownik ma rolę `default`, więc formularz z `roles: [default]` jest widoczny dla wszystkich. Role użytkownika pochodzą z grup i użytkowników wymienionych pod `roles` w `config.yaml`. Formularz bez `categories` pojawia się w kategorii **Default**, więc brakuje go w pozostałych kategoriach, choć nadal jest wymieniony w **Wszystkie formularze**. Wreszcie formularz, który nie przechodzi walidacji, jest pomijany. Pulpit pokazuje wtedy przycisk **Ta konfiguracja zawiera ostrzeżenia lub błędy**, który otwiera komunikaty takie jak:
+Użytkownik widzi formularz tylko wtedy, gdy jedna z `roles` formularza jest jedną z ról użytkownika; administratorzy widzą wszystkie formularze. Każdy użytkownik ma rolę `default`, więc formularz z `roles: [default]` jest widoczny dla wszystkich. Role użytkownika pochodzą z grup i użytkowników, których wymienia każda [rola](repositories/roles.html). Formularz bez `categories` pojawia się w kategorii **Default**, więc brakuje go w pozostałych kategoriach, choć nadal jest wymieniony w **Wszystkie formularze**. Wreszcie formularz, który nie przechodzi walidacji, jest pomijany. Pulpit pokazuje wtedy przycisk **Ta konfiguracja zawiera ostrzeżenia lub błędy**, który otwiera komunikaty takie jak:
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Jak to naprawić**
 
-Otwórz panel ostrzeżeń i popraw to, co wymienia. Sprawdź role użytkownika w [Uprawnieniach](profile/permissions.html) w profilu oraz `roles` i `categories` formularza. Zobacz [Role](config/roles.html) i [Kategorie](config/categories.html). Gdy dwa pliki definiują tę samą nazwę formularza, wygrywa ten wczytany jako pierwszy.
+Otwórz panel ostrzeżeń i popraw to, co wymienia. Sprawdź role użytkownika w [Uprawnieniach](profile/permissions.html) w profilu oraz `roles` i `categories` formularza. Zobacz [Role](repositories/roles.html) i [Kategorie](repositories/categories.html). Gdy dwa pliki definiują tę samą nazwę formularza, wygrywa ten wczytany jako pierwszy.
 
 ---
 
@@ -377,7 +377,7 @@ Jedna z ról użytkownika ustawia opcję roli `allowLogin` na `false`. Dziennik 
 
 **Jak to naprawić**
 
-Usuń `allowLogin: false` z roli lub usuń użytkownika z tej roli. Zobacz [Role](config/roles.html).
+Usuń `allowLogin: false` z roli lub usuń użytkownika z tej roli. Zobacz [Role](repositories/roles.html).
 
 ---
 

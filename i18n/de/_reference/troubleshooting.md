@@ -2,7 +2,7 @@
 layout: default
 title: Fehlerbehebung
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Fehlerbehebung
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Warum das passiert**
 
-Die Basiskonfiguration (`config.yaml`) ließ sich nicht lesen oder ist nicht gültig. `<reason>` sagt, was davon:
+Die Basiskonfiguration (die Rollen, Kategorien und Konstanten) ließ sich nicht lesen oder ist nicht gültig. `<reason>` sagt, was davon:
 
 | Grund | Ursache |
 |--------|-------|
@@ -187,7 +187,7 @@ Die Basiskonfiguration (`config.yaml`) ließ sich nicht lesen oder ist nicht gü
 
 **Wie Sie es beheben**
 
-Korrigieren Sie die Datei, die [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) nennt, oder die Datei mit dem Schlüssel im Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten**. Wenn Dateien fehlen, lassen Sie [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) und [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) auf einen beschreibbaren, persistenten Ort zeigen. Siehe [config.yaml](config/) für die Struktur.
+Korrigieren Sie die Datei mit dem Schlüssel im Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten**, oder die Datei, die [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) nennt, wenn kein Repository ihn hält. Wenn Dateien fehlen, lassen Sie [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) und [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) auf einen beschreibbaren, persistenten Ort zeigen. Siehe [Rollen](repositories/roles.html), [Kategorien](repositories/categories.html) und [Konstanten](repositories/constants.html) für die Struktur.
 
 ---
 
@@ -215,7 +215,7 @@ Eine Formulardatei existiert, aber ein Benutzer sieht das Formular nicht im Dash
 
 **Warum das passiert**
 
-Ein Benutzer sieht ein Formular nur, wenn eine der `roles` des Formulars eine seiner Rollen ist; Admins sehen jedes Formular. Jeder Benutzer hat die Rolle `default`, daher ist ein Formular mit `roles: [default]` für alle sichtbar. Die Rollen eines Benutzers kommen aus den Gruppen und Benutzern, die unter `roles` in `config.yaml` aufgeführt sind. Ein Formular ohne `categories` erscheint unter **Default**, fehlt also in den anderen Kategorien, ist aber weiterhin unter **Alle Formulare** aufgeführt. Schließlich wird ein Formular, das die Validierung nicht besteht, übersprungen. Das Dashboard zeigt dann eine Schaltfläche **Diese Konfiguration hat Warnungen oder Fehler**, die Meldungen wie diese öffnet:
+Ein Benutzer sieht ein Formular nur, wenn eine der `roles` des Formulars eine seiner Rollen ist; Admins sehen jedes Formular. Jeder Benutzer hat die Rolle `default`, daher ist ein Formular mit `roles: [default]` für alle sichtbar. Die Rollen eines Benutzers kommen aus den Gruppen und Benutzern, die jede [Rolle](repositories/roles.html) aufführt. Ein Formular ohne `categories` erscheint unter **Default**, fehlt also in den anderen Kategorien, ist aber weiterhin unter **Alle Formulare** aufgeführt. Schließlich wird ein Formular, das die Validierung nicht besteht, übersprungen. Das Dashboard zeigt dann eine Schaltfläche **Diese Konfiguration hat Warnungen oder Fehler**, die Meldungen wie diese öffnet:
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Wie Sie es beheben**
 
-Öffnen Sie den Warnungsbereich und korrigieren Sie, was er auflistet. Prüfen Sie die Rollen des Benutzers unter [Berechtigungen](profile/permissions.html) im Profil sowie die `roles` und `categories` des Formulars. Siehe [Rollen](config/roles.html) und [Kategorien](config/categories.html). Wenn zwei Dateien denselben Formularnamen definieren, gewinnt die zuerst geladene.
+Öffnen Sie den Warnungsbereich und korrigieren Sie, was er auflistet. Prüfen Sie die Rollen des Benutzers unter [Berechtigungen](profile/permissions.html) im Profil sowie die `roles` und `categories` des Formulars. Siehe [Rollen](repositories/roles.html) und [Kategorien](repositories/categories.html). Wenn zwei Dateien denselben Formularnamen definieren, gewinnt die zuerst geladene.
 
 ---
 
@@ -377,7 +377,7 @@ Eine der Rollen des Benutzers setzt die Rollenoption `allowLogin` auf `false`. D
 
 **Wie Sie es beheben**
 
-Entfernen Sie `allowLogin: false` aus der Rolle oder nehmen Sie den Benutzer aus dieser Rolle heraus. Siehe [Rollen](config/roles.html).
+Entfernen Sie `allowLogin: false` aus der Rolle oder nehmen Sie den Benutzer aus dieser Rolle heraus. Siehe [Rollen](repositories/roles.html).
 
 ---
 

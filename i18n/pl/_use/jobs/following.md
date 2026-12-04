@@ -3,7 +3,7 @@ layout: default
 title: Śledzenie zadania
 parent: Zadania
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Śledzenie zadania
@@ -55,7 +55,7 @@ Pasek narzędzi wyniku zawiera:
 
 Po lewej stronie paska narzędzi przycisk **Zwiń wszystko** zwija każdą sekcję wyniku (każdy play i każde zadanie) i zmienia się w **Rozwiń wszystko**, który ponownie je rozwija.
 
-**Pokaż extravars** wymaga opcji roli `showExtravars`, a **Pokaż artefakty** opcji roli `showArtifacts` (zobacz [opcje ról](../config/roles.html#role-options)). Wartości pól haseł i kluczy pasujących do [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) są maskowane.
+**Pokaż extravars** wymaga opcji roli `showExtravars`, a **Pokaż artefakty** opcji roli `showArtifacts` (zobacz [opcje ról](../repositories/roles.html#role-options)). Wartości pól haseł i kluczy pasujących do [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) są maskowane.
 
 Filtr ustawia [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), domyślnie `\[low\]`. Dodaj `[low]` do nazwy hałaśliwego zadania, a **Zastosuj filtr** ukryje to zadanie i jego wiersze.
 

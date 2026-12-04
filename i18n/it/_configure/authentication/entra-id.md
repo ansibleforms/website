@@ -3,7 +3,7 @@ layout: default
 title: Entra ID
 parent: Autenticazione
 nav_order: 3
-translated_from: c5dad595f7df36cfd31a902ad0a44c7b5bb02f4e
+translated_from: 35447b06936a95d9fe4bc14f5b0959b6751b2a74
 ---
 
 # Entra ID
@@ -28,8 +28,7 @@ Con un provider Entra ID abilitato, la pagina di accesso mostra un pulsante Entr
 4. I gruppi vengono filtrati con il **Filtro gruppi** sul loro nome visualizzato, e ogni gruppo tenuto viene salvato due volte,
    come `azuread/<object id>` e come `azuread/<display name>`.
 
-Il nome utente è la claim `upn` del token, es. `jdoe@example.com`, oppure la claim `preferred_username` quando il token
-non ha `upn`; per un account aziendale entrambe contengono lo stesso valore.
+Il nome utente è la claim `upn` del token, es. `jdoe@example.com`, oppure la claim `preferred_username` quando il token non ha `upn`; per un account aziendale entrambe contengono lo stesso valore.
 
 ---
 
@@ -44,16 +43,11 @@ AnsibleForms ha bisogno di una registrazione dell'app nell'Entra admin center, i
    e concedi per essi il consenso dell'amministratore.
 4. Nella pagina **Overview**, annota l'**Application (client) ID** e il **Directory (tenant) ID**.
 
-L'URI di reindirizzamento è l'indirizzo con cui gli utenti raggiungono AnsibleForms, seguito da `/api/v2/auth/entraid/callback`.
-Con [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, diventa
-`https://af.example.com/forms/api/v2/auth/entraid/callback`. Deve corrispondere esattamente all'**URI di reindirizzamento** della
-credenziale del provider.
+L'URI di reindirizzamento è l'indirizzo con cui gli utenti raggiungono AnsibleForms, seguito da `/api/v2/auth/entraid/callback`. Con [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, diventa `https://af.example.com/forms/api/v2/auth/entraid/callback`. Deve corrispondere esattamente all'**URI di reindirizzamento** della credenziale del provider.
 
-Fino alla 7.2.0 il percorso era `/api/v2/auth/azureadoauth2/callback`. Funziona ancora dalla 7.3.0, quindi una registrazione esistente
-non va modificata; una credenziale con l'**URI di reindirizzamento** vuoto usa il nuovo percorso, quindi in quel caso aggiungilo alla registrazione.
+Fino alla 7.2.0 il percorso era `/api/v2/auth/azureadoauth2/callback`. Funziona ancora dalla 7.3.0, quindi una registrazione esistente non va modificata; una credenziale con l'**URI di reindirizzamento** vuoto usa il nuovo percorso, quindi in quel caso aggiungilo alla registrazione.
 
-AnsibleForms legge i gruppi da Graph e non usa una claim dei gruppi nel token, quindi non serve configurare nessuna claim di gruppo
-nella registrazione.
+AnsibleForms legge i gruppi da Graph e non usa una claim dei gruppi nel token, quindi non serve configurare nessuna claim di gruppo nella registrazione.
 
 ---
 
@@ -77,30 +71,20 @@ La credenziale contiene la registrazione dell'app, quindi solo un admin può agg
 | Client secret | Il valore del client secret, salvato cifrato o letto da un [archivio di segreti](../secret-stores/) |
 | URI di reindirizzamento | Come registrato, es. `https://af.example.com/api/v2/auth/entraid/callback`. Vuoto: l'URL dell'app e il percorso di callback |
 
-Una credenziale con il tenant ID vuoto viene rifiutata al salvataggio. Gli endpoint multi-tenant `common`, `organizations`
-e `consumers` vengono rifiutati quando si salva il provider che indica la credenziale, perché permetterebbero di accedere agli utenti di qualsiasi
-tenant Microsoft. All'accesso, il server verifica anche che il token provenga dal tenant configurato. Un provider
-salvato in passato senza tenant ID non fa accedere nessuno: finché il tenant ID non viene compilato, il server registra
-`Could not enable Microsoft Entra ID: set the tenant id to your tenant ('' would let any Microsoft tenant log in)`.
+Una credenziale con il tenant ID vuoto viene rifiutata al salvataggio. Gli endpoint multi-tenant `common`, `organizations` e `consumers` vengono rifiutati quando si salva il provider che indica la credenziale, perché permetterebbero di accedere agli utenti di qualsiasi tenant Microsoft. All'accesso, il server verifica anche che il token provenga dal tenant configurato. Un provider salvato in passato senza tenant ID non fa accedere nessuno: finché il tenant ID non viene compilato, il server registra `Could not enable Microsoft Entra ID: set the tenant id to your tenant ('' would let any Microsoft tenant log in)`.
 
-Fino alla 7.2.0 il tenant, il client ID, il secret e l'URL di reindirizzamento erano campi del provider. L'aggiornamento alla 7.3.0 li sposta in una
-credenziale chiamata `<provider>-sso`, vedi [Indirizzi nelle credenziali](../credentials/types.html#addresses-in-credentials).
-Scegli una credenziale per ogni nuovo provider: il server accetta ancora un provider con un proprio client ID e secret di
-prima della 7.3.0, che accede con quelli finché non si sceglie una credenziale.
+Fino alla 7.2.0 il tenant, il client ID, il secret e l'URL di reindirizzamento erano campi del provider. L'aggiornamento alla 7.3.0 li sposta in una credenziale chiamata `<provider>-sso`, vedi [Indirizzi nelle credenziali](../credentials/types.html#addresses-in-credentials). Scegli una credenziale per ogni nuovo provider: il server accetta ancora un provider con un proprio client ID e secret di prima della 7.3.0, che accede con quelli finché non si sceglie una credenziale.
 
-Si abilita un solo provider Entra ID alla volta, quello con cui accede il pulsante Entra ID. **Abilita** nel menu di riga di un altro,
-o il suo interruttore **Abilitato**, disattiva gli altri del suo tipo; la colonna **Abilitato** della lista mostra quale è in uso. Un provider
-può anche saltare la pagina di accesso, vedi [Attivare il single sign-on](./#switching-single-sign-on). Il salvataggio lo applica subito, senza riavvio.
+Si abilita un solo provider Entra ID alla volta, quello con cui accede il pulsante Entra ID. **Abilita** nel menu di riga di un altro, o il suo interruttore **Abilitato**, disattiva gli altri del suo tipo; la colonna **Abilitato** della lista mostra quale è in uso. Un provider può anche saltare la pagina di accesso, vedi [Attivare il single sign-on](./#switching-single-sign-on). Il salvataggio lo applica subito, senza riavvio.
 
 ---
 
 ## Corrispondenza con i ruoli
 
-In config.yaml, un gruppo Entra ID è `entraid/<object id>` o `entraid/<display name>`, e un utente è `entraid/<upn>`.
-L'object id è unico nel tenant, quindi è la scelta più sicura; un nome visualizzato è più facile da leggere:
+In un [ruolo](../repositories/roles.html), un gruppo Entra ID è `entraid/<object id>` o `entraid/<display name>`, e un utente è `entraid/<upn>`. L'object id è unico nel tenant, quindi è la scelta più sicura; un nome visualizzato è più facile da leggere:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -112,14 +96,7 @@ roles:
       - entraid/jdoe@example.com
 ```
 
-Fino alla 7.2.0 il prefisso era `azuread/`. In un ruolo corrisponde ancora agli stessi membri dalla 7.3.0 e verrà rimosso nella 8.0; l'editor
-dei ruoli scrive `entraid/`. Solo i ruoli accettano `entraid/`: i gruppi dell'utente sono salvati come `azuread/<object id>` e
-`azuread/<display name>`, e la pagina del profilo e la extravar `ansibleforms_user` li mostrano così. Un **Filtro gruppi** come `^AF-` tiene solo i gruppi usati dai tuoi ruoli; vedi [Ruoli](../config/roles.html). Dalla 7.1.0
-il token di accesso non contiene più i gruppi, quindi la sua dimensione non cresce più con essi. Il filtro conta ancora per
-gli utenti con molti gruppi: a ogni accesso si confrontano meno gruppi con i ruoli, e il
-[record della directory](../users-and-groups/directory.html) dell'utente elenca solo i gruppi che contano. Prima della 7.1.0,
-un utente con cento gruppi o più ne ha bisogno per vedere qualsiasi modulo, vedi
-[Moduli e job vuoti dopo un single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
+Fino alla 7.2.0 il prefisso era `azuread/`. In un ruolo corrisponde ancora agli stessi membri dalla 7.3.0 e verrà rimosso nella 8.0; l'editor dei ruoli scrive `entraid/`. Solo i ruoli accettano `entraid/`: i gruppi dell'utente sono salvati come `azuread/<object id>` e `azuread/<display name>`, e la pagina del profilo e la extravar `ansibleforms_user` li mostrano così. Un **Filtro gruppi** come `^AF-` tiene solo i gruppi usati dai tuoi ruoli; vedi [Ruoli](../repositories/roles.html). Dalla 7.1.0 il token di accesso non contiene più i gruppi, quindi la sua dimensione non cresce più con essi. Il filtro conta ancora per gli utenti con molti gruppi: a ogni accesso si confrontano meno gruppi con i ruoli, e il [record della directory](../users-and-groups/directory.html) dell'utente elenca solo i gruppi che contano. Prima della 7.1.0, un utente con cento gruppi o più ne ha bisogno per vedere qualsiasi modulo, vedi [Moduli e job vuoti dopo un single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
 
 ---
 
@@ -132,8 +109,7 @@ Il server fa accedere gli utenti su `https://login.microsoftonline.com` e chiama
 | [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) | L'authority di accesso, per un cloud nazionale come `https://login.microsoftonline.us` |
 | [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) | L'endpoint Graph da cui si leggono i gruppi, come `https://graph.microsoft.us` |
 
-Entrambe accettano un URI di base senza slash finale, e sono nuove nella 7.3.0. `AZURE_AUTHORITY_URI` e `AZURE_GRAPH_URI` vengono ancora lette
-quando quelle non sono impostate, con un avviso nel log, e verranno rimosse nella 8.0. Il server deve raggiungere Graph: un accesso non riesce quando i gruppi non si possono leggere.
+Entrambe accettano un URI di base senza slash finale, e sono nuove nella 7.3.0. `AZURE_AUTHORITY_URI` e `AZURE_GRAPH_URI` vengono ancora lette quando quelle non sono impostate, con un avviso nel log, e verranno rimosse nella 8.0. Il server deve raggiungere Graph: un accesso non riesce quando i gruppi non si possono leggere.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Comunicar una vulnerabilitat
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # Comunicar una vulnerabilitat
@@ -36,7 +36,7 @@ Com més d'aquesta informació doni un informe, més aviat es corregeix:
 * Què hi guanya un atacant: les dades d'un altre usuari, un playbook que no pot executar, l'amfitrió o drets d'administrador.
 * La versió, i com està desplegada: Docker, Kubernetes o instal·lada de manera nativa.
 * Una manera de reproduir-lo, o la petició que el provoca.
-* Si necessita un usuari amb la sessió iniciada, i amb quines [opcions de rol](../config/roles.html).
+* Si necessita un usuari amb la sessió iniciada, i amb quines [opcions de rol](../repositories/roles.html).
 
 ---
 

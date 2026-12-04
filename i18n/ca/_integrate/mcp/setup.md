@@ -3,7 +3,7 @@ layout: default
 title: Configuració
 parent: Servidor MCP
 nav_order: 1
-translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
+translated_from: dd9061daa4a06493006c5fad8536d58f0f49c57e
 ---
 
 # Configuració
@@ -19,9 +19,7 @@ Activar el servidor i autenticar el client
 
 ## Activar-lo
 
-Posa [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) a `1`, o activa'l a **Configuració > Connexions > MCP**
-(consulta [La pàgina MCP](#the-mcp-page)). Si es canvia a la pàgina de configuració, l'interruptor s'aplica a l'instant, sense reiniciar. Mentre està
-desactivat, l'endpoint respon `404`. L'endpoint és:
+Posa [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) a `1`, o activa'l a **Configuració > Connexions > MCP** (consulta [La pàgina MCP](#the-mcp-page)). Si es canvia a la pàgina de configuració, l'interruptor s'aplica a l'instant, sense reiniciar. Mentre està desactivat, l'endpoint respon `404`. L'endpoint és:
 
 ```
 POST <your url>/api/v2/mcp
@@ -68,12 +66,9 @@ Cada petició necessita un token d'accés d'AnsibleForms:
 Authorization: Bearer <token>
 ```
 
-Obtén-ne un de la manera habitual (`POST /api/v2/auth/login`, o els fluxos d'OIDC / Entra ID) i
-renova'l amb `POST /api/v2/token`. Expressament **no hi ha cap eina d'inici de sessió**: una contrasenya passada com a
-argument d'una eina acabaria al context del model de llenguatge i al seu historial de xat.
+Obtén-ne un de la manera habitual (`POST /api/v2/auth/login`, o els fluxos d'OIDC / Entra ID) i renova'l amb `POST /api/v2/token`. Expressament **no hi ha cap eina d'inici de sessió**: una contrasenya passada com a argument d'una eina acabaria al context del model de llenguatge i al seu historial de xat.
 
-Els rols de l'usuari també han de permetre el servidor MCP, mitjançant l'[opció de rol](../config/roles.html) `allowMcp`. Quan cap rol
-de l'usuari no la defineix, segueix `allowChat`, que està activada per defecte. Un usuari a qui es denega rep `403` a cada petició.
+Els rols de l'usuari també han de permetre el servidor MCP, mitjançant l'[opció de rol](../repositories/roles.html) `allowMcp`. Quan cap rol de l'usuari no la defineix, segueix `allowChat`, que està activada per defecte. Un usuari a qui es denega rep `403` a cada petició.
 
 - **El backend d'un xat** inicia ell mateix la sessió de l'usuari, guarda el token de renovació i passa el token
   d'accés a cada crida MCP.

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # Formularze
@@ -97,7 +97,7 @@ Typ formularza decyduje o rodzaju [runnera](../runners.html), na którym działa
 - `runner: <name>` w formularzu wybiera runner tego typu po nazwie; bez tego zadanie działa na domyślnym runnerze danego typu.
 - Runner wyłączony w **Połączenia > Runnery** powoduje błąd zadania, niezależnie od tego, czy formularz go wskazuje, czy jest on domyślny. Zadanie
   nigdy nie przechodzi na inny runner.
-- Gdy jedna z ról użytkownika ma listę `runners` w `config.yaml`, zadanie może działać tylko na runnerze wymienionym przez taką rolę, w przeciwnym razie
+- Gdy jedna z [ról](../repositories/roles.html#role-fields) użytkownika ma listę `runners`, zadanie może działać tylko na runnerze wymienionym przez taką rolę, w przeciwnym razie
   zostaje odrzucone. Role bez tej listy go nie ograniczają, a administrator nigdy nie jest ograniczony.
 
 ---

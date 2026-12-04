@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # Najczęściej zadawane pytania
@@ -833,8 +833,7 @@ Więcej informacji o ytt znajdziesz na https://carvel.dev/ytt/.
 > Ta funkcja nie została gruntownie przetestowana i od czasu dodania jej jako usprawnienia nie otrzymano żadnych opinii.  
 > Używając ytt, musisz wyłączyć projektanta: projektant konwertuje pliki YAML do pośredniego JSON i usuwa składnię ytt (która składa się z komentarzy YAML).
 
-W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt.
-Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:  
+W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt. Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -888,7 +887,7 @@ constants:
 
 ### Jak ograniczyć, co mogą robić użytkownicy (opcje ról)?
 
-Poza ograniczaniem tego, które formularze widzi rola, `options` roli włączają lub wyłączają funkcje interfejsu dla jej członków. Wszystkie opcje, ich wartości domyślne i sposób łączenia opcji z różnych ról opisuje [Opcje ról](config/roles.html#role-options).
+Poza ograniczaniem tego, które formularze widzi rola, `options` roli włączają lub wyłączają funkcje interfejsu dla jej członków. Wszystkie opcje, ich wartości domyślne i sposób łączenia opcji z różnych ról opisuje [Opcje ról](repositories/roles.html#role-options).
 
 ### Jak zaimplementować własną logikę RBAC w playbookach lub formularzach?
 

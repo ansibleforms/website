@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # 作业
@@ -38,7 +38,7 @@ translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
 
 ## 作业页面
 
-标题栏中的**作业**链接会打开所有作业的列表，最新的排在最前（ `/jobs/all` ）。只有角色设置了 `showJobs` [角色选项](../config/roles.html#role-options)的用户才能看到该页面及其链接。
+标题栏中的**作业**链接会打开所有作业的列表，最新的排在最前（ `/jobs/all` ）。只有角色设置了 `showJobs` [角色选项](../repositories/roles.html#role-options)的用户才能看到该页面及其链接。
 
 ![作业列表](../assets/screenshots/job-log.jpg)
 

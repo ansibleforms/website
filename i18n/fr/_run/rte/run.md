@@ -3,7 +3,7 @@ layout: default
 title: Le runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
+translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 ---
 
 # Le runner Node
@@ -172,7 +172,7 @@ Le runner ne clone rien : un dépôt lui parvient dans les fichiers d'un job, ou
 8. **Suivi** : le navigateur ne parle jamais au runner : la page du formulaire relit le job via le contrôleur toutes les 2 secondes, et la page Jobs
    le suit en direct à mesure que le contrôleur enregistre chaque élément
 
-**Un socket coupé.** Le playbook continue. Le runner rappelle (sortant), ou un nœud du contrôleur le recontacte (entrant), et renvoie ce que le contrôleur n'avait pas acquitté : le contrôleur ignore ce qu'il a déjà enregistré, si bien qu'aucune ligne n'est perdue ni enregistrée deux fois. Cela tient tant que le socket revient dans les deux minutes : le contrôleur n'écrit le heartbeat du runner que tant que son socket est ouvert, et une fois que ce heartbeat a deux minutes, le worker termine les jobs en cours du runner comme abandonnés, même si leurs playbooks tournent encore. Gardez le spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) sur un volume, afin qu'un runner redémarré envoie encore ce qu'il avait conservé. Un playbook qui tournait quand son runner a redémarré ne peut pas continuer : le contrôleur termine son job comme abandonné quand le runner revient sans lui.
+**Un socket coupé.** Le playbook continue. Le runner rappelle (sortant), ou un nœud du contrôleur le recontacte (entrant), et renvoie ce que le contrôleur n'avait pas acquitté : le contrôleur ignore ce qu'il a déjà enregistré, si bien qu'aucune ligne n'est perdue ni enregistrée deux fois. Cela tient tant que le socket revient dans le délai de [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 par défaut : le contrôleur n'écrit le heartbeat du runner que tant que son socket est ouvert, et une fois que ce heartbeat est plus ancien que ce délai, le worker termine les jobs en cours du runner comme abandonnés, même si leurs playbooks tournent encore, et met en pause ceux qui ont gardé des [points de reprise](../jobs/pausing.html#resuming-after-a-runner-restart). Gardez le spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) sur un volume, afin qu'un runner redémarré envoie encore ce qu'il avait conservé. Un playbook qui tournait quand son runner a redémarré ne peut pas continuer : le contrôleur termine son job comme abandonné quand le runner revient sans lui.
 
 **Interruption.** Une interruption positionne l'indicateur d'interruption du job, et le nœud du contrôleur qui détient le socket du runner envoie `cancel` en moins de deux secondes. Le runner envoie `SIGTERM` au groupe de processus du playbook, si bien que `ansible-playbook` et chaque fork qu'il a lancé s'arrêtent ensemble, et le job se termine `aborted`. Un cancel qui arrive avant son job est conservé une minute, et le job démarre alors interrompu.
 

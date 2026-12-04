@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # Formularis
@@ -97,7 +97,7 @@ El tipus d'un formulari decideix el tipus de [runner](../runners.html) on s'exec
 - `runner: <name>` al formulari tria pel nom un runner d'aquest tipus; sense això, la tasca s'executa al runner per defecte del tipus.
 - Un runner desactivat a **Connexions > Runners** fa fallar la tasca, tant si el formulari l'anomena com si és el per defecte. La tasca
   no recorre mai a un altre runner.
-- Quan un dels rols de l'usuari inclou `runners` a `config.yaml`, la tasca només es pot executar en un runner que aquest rol inclogui, o es
+- Quan un dels [rols](../repositories/roles.html#role-fields) de l'usuari inclou `runners`, la tasca només es pot executar en un runner que aquest rol inclogui, o es
   rebutja. Els rols sense la llista no la limiten, i un administrador no està mai limitat.
 
 ---

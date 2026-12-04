@@ -3,7 +3,7 @@ layout: default
 title: Suivre un job
 parent: Jobs
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Suivre un job
@@ -55,7 +55,7 @@ La barre d'outils de la sortie contient :
 
 À gauche de la barre d'outils, le bouton **Tout réduire** replie chaque section de la sortie (chaque play et chaque tâche) et devient **Tout développer**, qui les déplie de nouveau.
 
-**Afficher les variables supplémentaires** nécessite l'option de rôle `showExtravars` et **Afficher les artefacts** l'option de rôle `showArtifacts` (voir les [options de rôle](../config/roles.html#role-options)). Les valeurs des champs mot de passe et des clés qui correspondent à [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) sont masquées.
+**Afficher les variables supplémentaires** nécessite l'option de rôle `showExtravars` et **Afficher les artefacts** l'option de rôle `showArtifacts` (voir les [options de rôle](../repositories/roles.html#role-options)). Les valeurs des champs mot de passe et des clés qui correspondent à [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) sont masquées.
 
 Le filtre est défini par [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` par défaut. Mettez `[low]` dans le nom d'une tâche bavarde, et **Appliquer le filtre** masque cette tâche et ses lignes.
 

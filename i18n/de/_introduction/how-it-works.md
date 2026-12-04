@@ -2,7 +2,7 @@
 layout: default
 title: Wie es funktioniert
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # Wie es funktioniert
@@ -154,7 +154,7 @@ Server und Weboberfläche bauen auf diesen Komponenten auf:
 
 Ein Start durchläuft dieselben Schritte, ob er aus dem Browser oder über die [REST-API](api/jobs.html) kommt:
 
-1. **Laden** : der Server sendet nur die Formulare, die die [Rollen](config/roles.html) des Benutzers erlauben, und wertet Server-Ausdrücke aus
+1. **Laden** : der Server sendet nur die Formulare, die die [Rollen](repositories/roles.html) des Benutzers erlauben, und wertet Server-Ausdrücke aus
 2. **Übermitteln** : der Browser macht aus den Feldwerten Extravars und sendet sie an `POST /api/v2/job`
 3. **Prüfen** : der Server lädt das Formular für die Rollen des Benutzers neu und prüft, bei eingeschalteter [Startvalidierung](launch-validation/), die Werte
 4. **Aufzeichnen** : der Job wird mit dem Status `running` gespeichert, und was AnsibleForms dem Playbook über den Job mitteilt (seine ID, das Formular, der Benutzer, die Version), wird den Extravars als `__ansibleforms__` hinzugefügt
@@ -194,7 +194,8 @@ Er ist `/app/dist/persistent` im Image und `server/persistent` aus dem Quellcode
 
 | Standardpfad | Variable | Inhalt |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Die Kategorien, die Rollen und die Konstanten |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Die Rollen, die kein Repository hält (siehe [Rollen](repositories/roles.html)) |
+| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Die Kategorien und die Konstanten, die kein Repository hält, ab 7.9.0 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Die Formulardateien, `.yaml` oder `.yml`, nach Belieben in Unterordnern |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | Die Playbooks der `ansible`-Formulare und ihr Arbeitsverzeichnis |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Die Klone der Git-Repositories |

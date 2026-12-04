@@ -3,7 +3,7 @@ layout: default
 title: Actions sur les jobs
 parent: Jobs
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Actions sur les jobs
@@ -29,7 +29,7 @@ Le job apparaît aussi sur la page **Jobs**, où vous pouvez le suivre plus tard
 
 ### Qui peut lancer un formulaire
 
-Un formulaire est listé, et peut être lancé, pour les utilisateurs qui ont l'un des [rôles](../config/roles.html) de sa liste `roles`. Le rôle `default`, que tout utilisateur possède, rend un formulaire accessible à tous ceux qui peuvent se connecter.
+Un formulaire est listé, et peut être lancé, pour les utilisateurs qui ont l'un des [rôles](../repositories/roles.html) de sa liste `roles`. Le rôle `default`, que tout utilisateur possède, rend un formulaire accessible à tous ceux qui peuvent se connecter.
 
 ### Avant de soumettre
 

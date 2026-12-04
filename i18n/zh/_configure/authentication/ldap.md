@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: 身份验证
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 03f3d5542c3bd1ae38c818707f60baded2fde04a
 ---
 
 # LDAP
@@ -19,8 +19,7 @@ translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
 
 ## 工作原理
 
-AnsibleForms 使用绑定账户连接到目录，搜索该用户，然后以该用户身份绑定以验证
-密码：
+AnsibleForms 使用绑定账户连接到目录，搜索该用户，然后以该用户身份绑定以验证密码：
 
 1. 用户使用用户名和密码登录。当没有同名的 **本地** 用户时，会尝试 LDAP。
 2. AnsibleForms 使用目录凭据中的绑定账户进行绑定，并在 **搜索基准** 中搜索
@@ -28,8 +27,7 @@ AnsibleForms 使用绑定账户连接到目录，搜索该用户，然后以该�
 3. 它使用输入的密码，以找到的条目身份进行绑定。
 4. 从该条目（或通过组搜索）读取组，进行筛选，并加上 `ldap/` 前缀。
 
-UPN 形式的用户名（`jdoe@example.com`）如果找不到用户，会使用 `@` 之前的部分重试一次，因此即使用户名属性
-保存的是短名称，用户也可以使用任一形式登录。密码错误时永远不会重试。
+UPN 形式的用户名（`jdoe@example.com`）如果找不到用户，会使用 `@` 之前的部分重试一次，因此即使用户名属性保存的是短名称，用户也可以使用任一形式登录。密码错误时永远不会重试。
 
 同一套设置适用于 Active Directory、OpenLDAP 等目录；从 7.3.0 起可以有 [多个目录](#several-directories)。
 
@@ -80,9 +78,7 @@ UPN 形式的用户名（`jdoe@example.com`）如果找不到用户，会使用 
 | 绑定用户 DN | 用于搜索目录的服务账户的 DN |
 | 绑定用户密码 | 其密码，加密保存或从 [密钥库](../secret-stores/) 读取 |
 
-只有管理员可以添加或修改 `ldap` 凭据，参见 [谁可以修改凭据](../credentials.html#who-may-change-a-credential)。
-在 7.2.0 及更早版本中，服务器、TLS 和绑定账户是 LDAP 设置中的字段。升级到 7.3.0 时会把它们移入凭据，
-参见 [凭据中的地址](../credentials/types.html#addresses-in-credentials)：
+只有管理员可以添加或修改 `ldap` 凭据，参见 [谁可以修改凭据](../credentials.html#who-may-change-a-credential)。在 7.2.0 及更早版本中，服务器、TLS 和绑定账户是 LDAP 设置中的字段。升级到 7.3.0 时会把它们移入凭据，参见 [凭据中的地址](../credentials/types.html#addresses-in-credentials)：
 
 | 升级前的目录 | 其服务器的去向 |
 |---|---|
@@ -108,8 +104,7 @@ UPN 形式的用户名（`jdoe@example.com`）如果找不到用户，会使用 
 {: .note }
 > 当 **组属性** 为 `memberOf` 时，已配置的组搜索仍会执行，但其结果不会用于角色。
 
-每个组都是一个 DN，AnsibleForms 保留其第一个 CN：`CN=AF-Admins,OU=Groups,DC=example,DC=com` 变为 `AF-Admins`。
-然后对该名称应用 **组筛选**，剩下的组加上 `ldap/` 前缀：`ldap/AF-Admins`。
+每个组都是一个 DN，AnsibleForms 保留其第一个 CN：`CN=AF-Admins,OU=Groups,DC=example,DC=com` 变为 `AF-Admins`。然后对该名称应用 **组筛选**，剩下的组加上 `ldap/` 前缀：`ldap/AF-Admins`。
 
 在大型目录中，筛选可以让令牌和作业保持精简；无效的正则表达式会保留所有组，并记录到日志中。
 
@@ -117,10 +112,10 @@ UPN 形式的用户名（`jdoe@example.com`）如果找不到用户，会使用 
 
 ## 映射到角色
 
-在 config.yaml 中，LDAP 组写作 `ldap/<group CN>`，LDAP 用户写作 `ldap/<username>`，两者都区分大小写：
+在[角色](../repositories/roles.html)中，LDAP 组写作 `ldap/<group CN>`，LDAP 用户写作 `ldap/<username>`，两者都区分大小写：
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +127,7 @@ roles:
       - ldap/jdoe
 ```
 
-用户名是目录返回的 **用户名属性** 的值，而不是用户输入的值。
-角色选项参见 [角色](../config/roles.html)。
+用户名是目录返回的 **用户名属性** 的值，而不是用户输入的值。角色选项参见 [角色](../repositories/roles.html)。
 
 ---
 
@@ -146,26 +140,19 @@ roles:
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`、`ldap/AF-Admins` |
 | 其他任意目录，例如 `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`、`ldap/corp/AF-Admins` |
 
-用户在登录时以 `corp\jdoe` 或 `corp/jdoe` 的形式指定目录，或者使用该目录所拥有域的地址登录。
-不带前缀的用户名会按顺序在每个已启用的目录中尝试；当没有名为 `other` 的目录时，像 `other\jdoe` 这样的名称也是如此：
-此时会按输入的原样查找。
+用户在登录时以 `corp\jdoe` 或 `corp/jdoe` 的形式指定目录，或者使用该目录所拥有域的地址登录。不带前缀的用户名会按顺序在每个已启用的目录中尝试；当没有名为 `other` 的目录时，像 `other\jdoe` 这样的名称也是如此：此时会按输入的原样查找。
 
-第一个认识该用户的目录说了算：在那里密码错误就是最终结果，不会再尝试下一个目录，
-因为下一个目录中可能有另一个同名的人。无法访问的目录会被跳过。
+第一个认识该用户的目录说了算：在那里密码错误就是最终结果，不会再尝试下一个目录，因为下一个目录中可能有另一个同名的人。无法访问的目录会被跳过。
 
-7.2.0 及更早版本中名为 `default` 的目录从 7.3.0 起改名为 `main`：升级会将其重命名，新安装的实例一开始
-就有 `main`。其成员保留短名称，因此引用他们的角色无需修改。`main` 目录不能
-重命名，目录名称只能包含字母、数字、`-` 和 `_`。
+7.2.0 及更早版本中名为 `default` 的目录从 7.3.0 起改名为 `main`：升级会将其重命名，新安装的实例一开始就有 `main`。其成员保留短名称，因此引用他们的角色无需修改。`main` 目录不能重命名，目录名称只能包含字母、数字、`-` 和 `_`。
 
 ---
 
 ## 测试连接
 
-**测试连接** 会要求输入测试用户名和密码，并使用屏幕上的设置（无论是否已保存）尝试登录。
-成功时会显示该用户的目录条目，从中可以看到应使用的确切属性名称和组 DN。
+**测试连接** 会要求输入测试用户名和密码，并使用屏幕上的设置（无论是否已保存）尝试登录。成功时会显示该用户的目录条目，从中可以看到应使用的确切属性名称和组 DN。
 
-即使测试用户不存在，也会报告成功：连接和绑定账户都正常，只是找不到该用户。
-常见错误：
+即使测试用户不存在，也会报告成功：连接和绑定账户都正常，只是找不到该用户。常见错误：
 
 | 消息 | 原因 |
 |---|---|
@@ -216,8 +203,7 @@ roles:
 | 组成员属性 | `member` |
 | 组成员用户属性 | `dn` |
 
-列在 `cn=af-admins,ou=groups,dc=example,dc=com` 中的用户会获得组 `ldap/af-admins`。对于 `posixGroup` 组，
-请使用 **组成员属性** `memberUid` 和 **组成员用户属性** `uid`。
+列在 `cn=af-admins,ou=groups,dc=example,dc=com` 中的用户会获得组 `ldap/af-admins`。对于 `posixGroup` 组，请使用 **组成员属性** `memberUid` 和 **组成员用户属性** `uid`。
 
 使用 `memberof` overlay 时，请将组搜索字段留空，并将 **组属性** 设为 `memberOf`。
 
@@ -236,5 +222,4 @@ roles:
 - **设置无法保存。** 当目录来自 [配置种子](../seed/managed-objects.html) 时，其页面
   为只读：请改为修改种子文件。
 
-登录失败时显示通用消息。原因由服务器记录在日志中并保存在审计日志里；对于 Active
-Directory，原因会从目录的代码转换而来，例如 `Wrong password`、`Account locked` 或 `Password expired`。
+登录失败时显示通用消息。原因由服务器记录在日志中并保存在审计日志里；对于 Active Directory，原因会从目录的代码转换而来，例如 `Wrong password`、`Account locked` 或 `Password expired`。

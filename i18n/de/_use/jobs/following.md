@@ -3,7 +3,7 @@ layout: default
 title: Einen Job verfolgen
 parent: Jobs
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Einen Job verfolgen
@@ -55,7 +55,7 @@ Die Werkzeugleiste der Ausgabe enthält:
 
 Links in der Werkzeugleiste klappt die Schaltfläche **Alle einklappen** jeden Abschnitt der Ausgabe (jedes Play und jeden Task) ein und wird zu **Alle ausklappen**, das sie wieder aufklappt.
 
-**Extra-Variablen anzeigen** setzt die Rollenoption `showExtravars` voraus und **Artefakte anzeigen** die Rollenoption `showArtifacts` (siehe [Rollenoptionen](../config/roles.html#role-options)). Werte von Passwortfeldern und von Schlüsseln, die auf [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) passen, werden maskiert.
+**Extra-Variablen anzeigen** setzt die Rollenoption `showExtravars` voraus und **Artefakte anzeigen** die Rollenoption `showArtifacts` (siehe [Rollenoptionen](../repositories/roles.html#role-options)). Werte von Passwortfeldern und von Schlüsseln, die auf [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) passen, werden maskiert.
 
 Der Filter wird über [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) gesetzt, standardmäßig `\[low\]`. Setzen Sie `[low]` in den Namen eines geschwätzigen Tasks, und **Filter anwenden** blendet diesen Task und seine Zeilen aus.
 

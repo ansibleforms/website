@@ -5,7 +5,7 @@ parent: Bezpieczeństwo
 nav_order: 1
 redirect_from:
   - /production/hardening.html
-translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
+translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 ---
 
 # Utwardzanie
@@ -21,8 +21,7 @@ Konto admina, limity logowania, baza danych, wyrażenia, dane zadań, polityka p
 
 ## Konto admina
 
-Lokalne konto admina jest tworzone przy pierwszym uruchomieniu z [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME)
-i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), którego wartość domyślna to `AnsibleForms!123`.
+Lokalne konto admina jest tworzone przy pierwszym uruchomieniu z [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), którego wartość domyślna to `AnsibleForms!123`.
 
 * Logowanie publicznym hasłem domyślnym `AnsibleForms!123` wymusza najpierw jego zmianę: do tego czasu serwer odpowiada
   na każde żądanie poza zmianą hasła kodem `403` (kod `password_change_required`), a przeglądarka pokazuje
@@ -37,8 +36,7 @@ i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), którego 
 
 ## Limity logowania i hasła
 
-Odgadywanie haseł spowalniają trzy limity. Niepowodzenia są liczone w bazie danych, więc każdy węzeł aplikacji widzi te
-same próby, a każdy limit działa bez restartu:
+Odgadywanie haseł spowalniają trzy limity. Niepowodzenia są liczone w bazie danych, więc każdy węzeł aplikacji widzi te same próby, a każdy limit działa bez restartu:
 
 | Zmienna | Domyślnie | Co robi |
 |----------|---------|--------------|
@@ -47,17 +45,11 @@ same próby, a każdy limit działa bez restartu:
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Jak długo konto pozostaje zablokowane i okno, w którym liczone są niepowodzenia. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Żądania na minutę z jednego adresu, na węzeł aplikacji, do logowania, wylogowania, odświeżania tokenu i wywołań zwrotnych logowania jednokrotnego. |
 
-Zablokowane konto lub wstrzymany adres dostaje `429` z nagłówkiem `Retry-After`, zanim jakiekolwiek hasło zostanie sprawdzone, i
-niezależnie od tego, czy konto istnieje; powyżej `AUTH_RATE_LIMIT` odpowiedzią też jest `429`. Udane logowanie zeruje
-licznik konta, podobnie jak ustawienie hasła użytkownika przez admina. `0` wyłącza limit; `LOGIN_LOCKOUT_MINUTES=0`
-wyłącza zarówno blokadę, jak i limit na adres.
+Zablokowane konto lub wstrzymany adres dostaje `429` z nagłówkiem `Retry-After`, zanim jakiekolwiek hasło zostanie sprawdzone, i niezależnie od tego, czy konto istnieje; powyżej `AUTH_RATE_LIMIT` odpowiedzią też jest `429`. Udane logowanie zeruje licznik konta, podobnie jak ustawienie hasła użytkownika przez admina. `0` wyłącza limit; `LOGIN_LOCKOUT_MINUTES=0` wyłącza zarówno blokadę, jak i limit na adres.
 
-`LOGIN_MAX_FAILURES_PER_IP` i `AUTH_RATE_LIMIT` liczą na adres klienta: za reverse proxy ustaw `TRUST_PROXY`,
-żeby adres był adresem klienta, a nie proxy, zobacz [Adresy klientów](../production/reverse-proxy.html#client-addresses).
+`LOGIN_MAX_FAILURES_PER_IP` i `AUTH_RATE_LIMIT` liczą na adres klienta: za reverse proxy ustaw `TRUST_PROXY`, żeby adres był adresem klienta, a nie proxy, zobacz [Adresy klientów](../production/reverse-proxy.html#client-addresses).
 
-Lokalne hasło ustawiane przez aplikację, dla nowego użytkownika, przez admina lub przez użytkowników zmieniających własne, musi mieć
-co najmniej [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) znaków (domyślnie `8`,
-`0` nie sprawdza długości). Nie może być nazwą użytkownika ani publicznym hasłem domyślnym. `ADMIN_PASSWORD` nie jest sprawdzane.
+Lokalne hasło ustawiane przez aplikację, dla nowego użytkownika, przez admina lub przez użytkowników zmieniających własne, musi mieć co najmniej [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) znaków (domyślnie `8`, `0` nie sprawdza długości). Nie może być nazwą użytkownika ani publicznym hasłem domyślnym. `ADMIN_PASSWORD` nie jest sprawdzane.
 
 ---
 
@@ -98,9 +90,7 @@ Wyrażenia serwerowe działają na serwerze dla każdego zalogowanego użytkowni
 
 Obie listy obejmują tylko funkcje pomocnicze REST samego AnsibleForms; playbooki działają poza nimi i nie są filtrowane.
 
-Od wersji 7.3.0 funkcje pomocnicze REST sprawdzają certyfikat endpointu, jak każde inne połączenie.
-[`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` wyłącza sprawdzanie: używaj tego tylko dla
-endpointów z certyfikatem samopodpisanym.
+Od wersji 7.3.0 funkcje pomocnicze REST sprawdzają certyfikat endpointu, jak każde inne połączenie. [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` wyłącza sprawdzanie: używaj tego tylko dla endpointów z certyfikatem samopodpisanym.
 
 ---
 
@@ -126,10 +116,7 @@ Interfejs jest udostępniany z nagłówkiem Content-Security-Policy, który ogra
 * Pozwala na to, czego potrzebuje aplikacja: lokalne wyrażenia formularzy obliczane w przeglądarce (`'unsafe-eval'`), style
   inline, obrazy z dowolnego URL (obrazy formularzy i kategorii) oraz workery edytora kodu.
 
-[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) domyślnie ma wartość `1` i tak powinno
-zostać. Przy `0` polityka jest wysyłana jako `Content-Security-Policy-Report-Only`: konsola przeglądarki wyświetla, co by
-zablokowała, i nic nie jest blokowane. Używaj `0` tylko dla konfiguracji, która jeszcze nie działa z polityką, np. reverse proxy,
-które wstrzykuje własny skrypt. Zmiana na stronie ustawień działa bez restartu.
+[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) domyślnie ma wartość `1` i tak powinno zostać. Przy `0` polityka jest wysyłana jako `Content-Security-Policy-Report-Only`: konsola przeglądarki wyświetla, co by zablokowała, i nic nie jest blokowane. Używaj `0` tylko dla konfiguracji, która jeszcze nie działa z polityką, np. reverse proxy, które wstrzykuje własny skrypt. Zmiana na stronie ustawień działa bez restartu.
 
 ---
 
@@ -152,15 +139,13 @@ Te funkcje są domyślnie wyłączone. Włączaj je tylko wtedy, gdy z nich korz
 * [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : [asystent czatu](../chat/). Definicje formularzy
   i wypełniane wartości są wysyłane do skonfigurowanego dostawcy modelu.
 
-[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) działa odwrotnie: domyślnie ma wartość `enforce`,
-więc serwer odrzuca uruchomienie, którego wartości łamią reguły formularza, także uruchomienia przez REST API.
-Zostaw tak: `log` tylko zapisuje w dzienniku to, co zostałoby odrzucone, a `off` niczego nie sprawdza, zobacz [Walidacja uruchomień](../launch-validation/).
+[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) działa odwrotnie: domyślnie ma wartość `enforce`, więc serwer odrzuca uruchomienie, którego wartości łamią reguły formularza, także uruchomienia przez REST API. Zostaw tak: `log` tylko zapisuje w dzienniku to, co zostałoby odrzucone, a `off` niczego nie sprawdza, zobacz [Walidacja uruchomień](../launch-validation/).
 
 ---
 
 ## Opcje ról
 
-Niektóre opcje ról w [config.yaml](../config/roles.html) dają więcej, niż sugeruje ich nazwa. Nadawaj je ostrożnie:
+Niektóre [opcje ról](../repositories/roles.html#role-options) dają więcej, niż sugeruje ich nazwa. Nadawaj je ostrożnie:
 
 | Opcja | Dlaczego ma znaczenie |
 |--------|----------------|
@@ -176,10 +161,6 @@ Niektóre opcje ról w [config.yaml](../config/roles.html) dają więcej, niż s
 | `allowFileUploads` | Pozwala użytkownikowi przesyłać pliki przez pola plików formularza. Włączona dla każdego użytkownika, chyba że rola ją wyłącza. |
 | `allowChat`, `allowMcp` | Pozwalają użytkownikowi korzystać z asystenta czatu i serwera MCP, gdy są włączone. `allowChat` jest włączona dla każdego użytkownika, chyba że rola ją wyłącza, a `allowMcp` podąża za `allowChat`, chyba że rola ją ustawia. |
 
-Użytkownik bez roli `admin` nie dostaje żadnej z powyższych opcji na poziomie admina, chyba że da mu ją rola. Gdy rola `admin`
-nie ustawia żadnych opcji, jej użytkownicy dostają `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`,
-`allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` i `allowScheduledJobs`. `allowApiTokens` i
-`extendedTokenExpiration` pozostają wyłączone nawet dla roli `admin`: ustaw je w rolach, które ich potrzebują.
+Użytkownik bez roli `admin` nie dostaje żadnej z powyższych opcji na poziomie admina, chyba że da mu ją rola. Gdy rola `admin` nie ustawia żadnych opcji, jej użytkownicy dostają `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` i `allowScheduledJobs`. `allowApiTokens` i `extendedTokenExpiration` pozostają wyłączone nawet dla roli `admin`: ustaw je w rolach, które ich potrzebują.
 
-Gdy kilka ról użytkownika ustawia tę samą opcję, wygrywa `false`. Opcje roli `default` uzupełniają tylko opcje,
-których nie ustawia żadna z własnych ról użytkownika; nigdy ich nie unieważniają.
+Gdy kilka ról użytkownika ustawia tę samą opcję, wygrywa `false`. Opcje roli `default` uzupełniają tylko opcje, których nie ustawia żadna z własnych ról użytkownika; nigdy ich nie unieważniają.

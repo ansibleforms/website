@@ -3,7 +3,7 @@ layout: default
 title: 设置
 parent: MCP 服务器
 nav_order: 1
-translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
+translated_from: dd9061daa4a06493006c5fad8536d58f0f49c57e
 ---
 
 # 设置
@@ -19,9 +19,7 @@ translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
 
 ## 启用
 
-把 [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) 设为 `1`，或在 **设置 > 连接 > MCP** 下开启它
-（参见 [MCP 页面](#the-mcp-page)）。在设置页面上修改后，开关立即生效，无需重启。关闭时，
-该端点返回 `404`。端点为：
+把 [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) 设为 `1`，或在 **设置 > 连接 > MCP** 下开启它（参见 [MCP 页面](#the-mcp-page)）。在设置页面上修改后，开关立即生效，无需重启。关闭时，该端点返回 `404`。端点为：
 
 ```
 POST <your url>/api/v2/mcp
@@ -68,12 +66,9 @@ POST <your url>/api/v2/mcp
 Authorization: Bearer <token>
 ```
 
-按通常的方式获取令牌（`POST /api/v2/auth/login`，或 OIDC / Entra ID 流程），并
-用 `POST /api/v2/token` 刷新它。这里特意 **没有登录工具**：作为工具参数传入的密码
-会进入语言模型的上下文及其聊天记录中。
+按通常的方式获取令牌（`POST /api/v2/auth/login`，或 OIDC / Entra ID 流程），并用 `POST /api/v2/token` 刷新它。这里特意 **没有登录工具**：作为工具参数传入的密码会进入语言模型的上下文及其聊天记录中。
 
-用户的角色还必须通过 `allowMcp` [角色选项](../config/roles.html) 允许使用 MCP 服务器。当用户的任何角色
-都没有设置它时，它跟随 `allowChat`，后者默认开启。被拒绝的用户在每个请求上都会收到 `403`。
+用户的角色还必须通过 `allowMcp` [角色选项](../repositories/roles.html#role-options) 允许使用 MCP 服务器。当用户的任何角色都没有设置它时，它跟随 `allowChat`，后者默认开启。被拒绝的用户在每个请求上都会收到 `403`。
 
 - **聊天后端** 自行为用户登录，保存刷新令牌，并在每次 MCP 调用时传递访问
   令牌。

@@ -2,7 +2,7 @@
 layout: default
 title: Resolución de problemas
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Resolución de problemas
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Por qué ocurre**
 
-La configuración base (`config.yaml`) no se pudo leer o no es válida. El `<reason>` dice cuál es el caso:
+La configuración base (los roles, las categorías y las constantes) no se pudo leer o no es válida. El `<reason>` dice cuál es el caso:
 
 | Motivo | Causa |
 |--------|-------|
@@ -187,7 +187,7 @@ La configuración base (`config.yaml`) no se pudo leer o no es válida. El `<rea
 
 **Cómo corregirlo**
 
-Corrige el archivo que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), o el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**. Cuando faltan archivos, haz que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) y [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apunten a una ubicación persistente y con permiso de escritura. Consulta [config.yaml](config/) para ver la estructura.
+Corrige el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**, o el archivo que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) cuando ningún repositorio la contiene. Cuando faltan archivos, haz que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) y [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apunten a una ubicación persistente y con permiso de escritura. Consulta [Roles](repositories/roles.html), [Categorías](repositories/categories.html) y [Constantes](repositories/constants.html) para ver la estructura.
 
 ---
 
@@ -215,7 +215,7 @@ Existe un archivo de formulario, pero un usuario no ve el formulario en el panel
 
 **Por qué ocurre**
 
-Un usuario ve un formulario solo cuando uno de los `roles` del formulario es uno de sus roles; los administradores ven todos los formularios. Todos los usuarios tienen el rol `default`, así que un formulario con `roles: [default]` es visible para todos. Los roles de un usuario vienen de los grupos y usuarios listados bajo `roles` en `config.yaml`. Un formulario sin `categories` aparece bajo **Default**, así que falta en las demás categorías, aunque sigue listado bajo **Todos los formularios**. Por último, un formulario que no supera la validación se omite. El panel muestra entonces un botón **Esta configuración tiene** advertencias o errores, que abre mensajes como:
+Un usuario ve un formulario solo cuando uno de los `roles` del formulario es uno de sus roles; los administradores ven todos los formularios. Todos los usuarios tienen el rol `default`, así que un formulario con `roles: [default]` es visible para todos. Los roles de un usuario vienen de los grupos y usuarios que lista cada [rol](repositories/roles.html). Un formulario sin `categories` aparece bajo **Default**, así que falta en las demás categorías, aunque sigue listado bajo **Todos los formularios**. Por último, un formulario que no supera la validación se omite. El panel muestra entonces un botón **Esta configuración tiene** advertencias o errores, que abre mensajes como:
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Cómo corregirlo**
 
-Abre el panel de advertencias y corrige lo que indica. Revisa los roles del usuario en [Permisos](profile/permissions.html), en el perfil, y los `roles` y `categories` del formulario. Consulta [Roles](config/roles.html) y [Categorías](config/categories.html). Cuando dos archivos definen el mismo nombre de formulario, gana el primero que se carga.
+Abre el panel de advertencias y corrige lo que indica. Revisa los roles del usuario en [Permisos](profile/permissions.html), en el perfil, y los `roles` y `categories` del formulario. Consulta [Roles](repositories/roles.html) y [Categorías](repositories/categories.html). Cuando dos archivos definen el mismo nombre de formulario, gana el primero que se carga.
 
 ---
 
@@ -377,7 +377,7 @@ Uno de los roles del usuario pone la opción de rol `allowLogin` a `false`. El r
 
 **Cómo corregirlo**
 
-Quita `allowLogin: false` del rol, o saca al usuario de ese rol. Consulta [Roles](config/roles.html).
+Quita `allowLogin: false` del rol, o saca al usuario de ese rol. Consulta [Roles](repositories/roles.html).
 
 ---
 

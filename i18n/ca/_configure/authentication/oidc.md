@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Autenticació
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ Amb un proveïdor OIDC activat, la pàgina d'inici de sessió mostra un botó d'
 4. El nom d'usuari és el claim `preferred_username`, i cada valor del claim `groups` que passa el
    **Filtre de grups** es converteix en un grup `oidc/<value>`.
 
-AnsibleForms demana els scopes `openid profile email`; els scopes no són configurables. Tancar la sessió d'AnsibleForms
-també envia el navegador a l'endpoint de final de sessió del proveïdor, quan el proveïdor en publica un.
+AnsibleForms demana els scopes `openid profile email`; els scopes no són configurables. Tancar la sessió d'AnsibleForms també envia el navegador a l'endpoint de final de sessió del proveïdor, quan el proveïdor en publica un.
 
 {: .note }
 > OIDC s'ha provat amb Keycloak. Altres proveïdors funcionen quan compleixen els requisits següents.
@@ -53,8 +52,7 @@ El proveïdor ha d'oferir el descobriment d'OpenID Connect i un client confidenc
 
 ## Exemple amb Keycloak
 
-Aquest exemple utilitza un realm `example` a `https://keycloak.example.com`; l'emissor és llavors
-`https://keycloak.example.com/realms/example`. En aquest realm:
+Aquest exemple utilitza un realm `example` a `https://keycloak.example.com`; l'emissor és llavors `https://keycloak.example.com/realms/example`. En aquest realm:
 
 1. A **Clients**, crea un client OpenID Connect amb el client ID `ansibleforms`. Activa **Client authentication**,
    mantén **Standard flow** i posa a **Valid redirect URIs** `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -86,26 +84,20 @@ La credencial conté el client, així que només un admin la pot afegir o canvia
 | Secret del client | El secret de client, desat xifrat o llegit d'un [magatzem de secrets](../secret-stores/) |
 | URI de redirecció | Tal com està registrat, p. ex. `https://af.example.com/api/v2/auth/oidc/callback`. Buit: la URL de l'aplicació i el camí de retorn |
 
-Fins a la 7.2.0 l'emissor, l'ID del client, el secret i la URL de redirecció eren camps del proveïdor. L'actualització a la 7.3.0 els trasllada a una
-credencial anomenada `<provider>-sso`, vegeu [Adreces a les credencials](../credentials/types.html#addresses-in-credentials).
-Tria una credencial per a cada proveïdor nou: el servidor encara accepta un proveïdor amb el seu propi ID de client i secret d'abans
-de la 7.3.0, que hi inicia sessió fins que es tria una credencial.
+Fins a la 7.2.0 l'emissor, l'ID del client, el secret i la URL de redirecció eren camps del proveïdor. L'actualització a la 7.3.0 els trasllada a una credencial anomenada `<provider>-sso`, vegeu [Adreces a les credencials](../credentials/types.html#addresses-in-credentials). Tria una credencial per a cada proveïdor nou: el servidor encara accepta un proveïdor amb el seu propi ID de client i secret d'abans de la 7.3.0, que hi inicia sessió fins que es tria una credencial.
 
-Només hi ha un proveïdor OIDC activat alhora, aquell amb què inicia sessió el botó d'OpenID. **Activa** al menú de fila d'un altre,
-o el seu interruptor **Activat**, desactiva els altres del seu tipus; la columna **Activat** de la llista mostra quin s'està fent servir.
-Un proveïdor també es pot saltar la pàgina d'inici de sessió, vegeu [Activar i desactivar l'inici de sessió únic](./#switching-single-sign-on).
+Només hi ha un proveïdor OIDC activat alhora, aquell amb què inicia sessió el botó d'OpenID. **Activa** al menú de fila d'un altre, o el seu interruptor **Activat**, desactiva els altres del seu tipus; la columna **Activat** de la llista mostra quin s'està fent servir. Un proveïdor també es pot saltar la pàgina d'inici de sessió, vegeu [Activar i desactivar l'inici de sessió únic](./#switching-single-sign-on).
 
-Desar el proveïdor l'aplica immediatament. Quan no es pot arribar a l'emissor, el servidor registra
-`Failed to initialize OIDC strategy` i els inicis de sessió OIDC fallen fins que es torna a desar el proveïdor o es reinicia el servidor.
+Desar el proveïdor l'aplica immediatament. Quan no es pot arribar a l'emissor, el servidor registra `Failed to initialize OIDC strategy` i els inicis de sessió OIDC fallen fins que es torna a desar el proveïdor o es reinicia el servidor.
 
 ---
 
 ## Assignació a rols
 
-A config.yaml, un grup OIDC és `oidc/<group>` i un usuari és `oidc/<preferred_username>`:
+En un [rol](../repositories/roles.html), un grup OIDC és `oidc/<group>` i un usuari és `oidc/<preferred_username>`:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-Els valors es comparen exactament, majúscules i minúscules incloses. Vegeu [Rols](../config/roles.html) per a les opcions dels rols.
+Els valors es comparen exactament, majúscules i minúscules incloses. Vegeu [Rols](../repositories/roles.html) per a les opcions dels rols.
 
 ---
 

@@ -5,7 +5,7 @@ parent: セキュリティ
 nav_order: 1
 redirect_from:
   - /production/hardening.html
-translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
+translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 ---
 
 # 強化
@@ -21,8 +21,7 @@ translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
 
 ## 管理者アカウント
 
-ローカルの管理者アカウントは、初回起動時に [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME)
-と [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD) から作成されます。後者の既定値は `AnsibleForms!123` です。
+ローカルの管理者アカウントは、初回起動時に [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) と [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD) から作成されます。後者の既定値は `AnsibleForms!123` です。
 
 * 公開されている既定のパスワード `AnsibleForms!123` でサインインした場合は、まずそれを変更する必要があります。変更するまで、サーバーは
   パスワードの変更以外のすべてのリクエストに `403` （コード `password_change_required` ）を返し、ブラウザーには閉じられない
@@ -37,8 +36,7 @@ translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
 
 ## サインインの制限とパスワード
 
-パスワードの推測は、三つの制限で遅らせられます。失敗はデータベースで数えられるので、すべてのアプリノードが同じ試行を把握し、
-どの制限も再起動なしで反映されます。
+パスワードの推測は、三つの制限で遅らせられます。失敗はデータベースで数えられるので、すべてのアプリノードが同じ試行を把握し、どの制限も再起動なしで反映されます。
 
 | 変数 | 既定値 | 動作 |
 |----------|---------|--------------|
@@ -47,16 +45,11 @@ translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | アカウントがロックされる時間と、失敗を数える期間。 |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | ログイン、サインアウト、トークンの更新、シングルサインオンのコールバックについて、アプリノードごとに一つのアドレスから受け付ける 1 分あたりのリクエスト数。 |
 
-ロックされたアカウントや止められたアドレスには、パスワードを確認する前に、アカウントが存在するかどうかにかかわらず、 `Retry-After` ヘッダー付きの `429` が返されます。
-`AUTH_RATE_LIMIT` を超えた場合も `429` が返されます。ログインに成功するとアカウントのカウントは消去され、管理者がユーザーのパスワードを
-設定した場合も同様です。 `0` で制限をオフにします。 `LOGIN_LOCKOUT_MINUTES=0` では、ロックアウトとアドレスごとの制限の両方がオフになります。
+ロックされたアカウントや止められたアドレスには、パスワードを確認する前に、アカウントが存在するかどうかにかかわらず、 `Retry-After` ヘッダー付きの `429` が返されます。 `AUTH_RATE_LIMIT` を超えた場合も `429` が返されます。ログインに成功するとアカウントのカウントは消去され、管理者がユーザーのパスワードを設定した場合も同様です。 `0` で制限をオフにします。 `LOGIN_LOCKOUT_MINUTES=0` では、ロックアウトとアドレスごとの制限の両方がオフになります。
 
-`LOGIN_MAX_FAILURES_PER_IP` と `AUTH_RATE_LIMIT` はクライアントのアドレスごとに数えます。リバースプロキシの背後では、アドレスがプロキシのものではなく
-クライアントのものになるよう `TRUST_PROXY` を設定してください。 [クライアントのアドレス](../production/reverse-proxy.html#client-addresses) を参照してください。
+`LOGIN_MAX_FAILURES_PER_IP` と `AUTH_RATE_LIMIT` はクライアントのアドレスごとに数えます。リバースプロキシの背後では、アドレスがプロキシのものではなくクライアントのものになるよう `TRUST_PROXY` を設定してください。 [クライアントのアドレス](../production/reverse-proxy.html#client-addresses) を参照してください。
 
-新しいユーザー向けに、管理者が、またはユーザー自身が変更するなど、アプリケーションを通じて設定するローカルのパスワードは、
-少なくとも [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) 文字（既定は `8` 、
-`0` で長さを確認しません）である必要があります。ユーザー名や公開されている既定のパスワードは使えません。 `ADMIN_PASSWORD` は確認されません。
+新しいユーザー向けに、管理者が、またはユーザー自身が変更するなど、アプリケーションを通じて設定するローカルのパスワードは、少なくとも [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) 文字（既定は `8` 、 `0` で長さを確認しません）である必要があります。ユーザー名や公開されている既定のパスワードは使えません。 `ADMIN_PASSWORD` は確認されません。
 
 ---
 
@@ -96,9 +89,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 
 どちらのリストも AnsibleForms 自身の REST ヘルパー関数だけを対象とします。プレイブックはその外で実行され、フィルターされません。
 
-7.3.0 からは、REST ヘルパー関数は、ほかのすべての接続と同じくエンドポイントの証明書を検証します。
-[`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` で検証をオフにします。自己署名証明書を持つ
-エンドポイントにだけ使ってください。
+7.3.0 からは、REST ヘルパー関数は、ほかのすべての接続と同じくエンドポイントの証明書を検証します。 [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` で検証をオフにします。自己署名証明書を持つエンドポイントにだけ使ってください。
 
 ---
 
@@ -124,10 +115,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 * アプリケーションに必要なものは許可されます。ブラウザーで評価されるフォームのローカル式（ `'unsafe-eval'` ）、インライン
   スタイル、任意の URL の画像（フォームとカテゴリの画像）、コードエディターのワーカーです。
 
-[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) の既定は `1` で、そのままにしておくべきです。
-`0` にすると、ポリシーは `Content-Security-Policy-Report-Only` として送られます。ブラウザーのコンソールにはブロックされるはずのものが表示され、
-何もブロックされません。独自のスクリプトを注入するリバースプロキシなど、まだポリシーとともに動作できない構成にだけ `0` を使ってください。
-設定ページでの変更は再起動なしで反映されます。
+[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) の既定は `1` で、そのままにしておくべきです。 `0` にすると、ポリシーは `Content-Security-Policy-Report-Only` として送られます。ブラウザーのコンソールにはブロックされるはずのものが表示され、何もブロックされません。独自のスクリプトを注入するリバースプロキシなど、まだポリシーとともに動作できない構成にだけ `0` を使ってください。設定ページでの変更は再起動なしで反映されます。
 
 ---
 
@@ -150,15 +138,13 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 * [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) ： [チャットアシスタント](../chat/) 。フォームの定義と
   入力中の値が、設定したモデルプロバイダーに送られます。
 
-[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) は逆に、既定で `enforce` です。そのため、REST API を通じた起動も含め、
-値がフォームのルールに反する起動をサーバーは拒否します。
-そのままにしてください。 `log` は拒否されるはずのものをログに記録するだけで、 `off` は何も確認しません。 [起動時の検証](../launch-validation/) を参照してください。
+[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) は逆に、既定で `enforce` です。そのため、REST API を通じた起動も含め、値がフォームのルールに反する起動をサーバーは拒否します。そのままにしてください。 `log` は拒否されるはずのものをログに記録するだけで、 `off` は何も確認しません。 [起動時の検証](../launch-validation/) を参照してください。
 
 ---
 
 ## ロールオプション
 
-[config.yaml](../config/roles.html) のロールオプションには、名前から想像される以上の権限を与えるものがあります。慎重に付与してください。
+一部の [ロールオプション](../repositories/roles.html#role-options) には、名前から想像される以上の権限を与えるものがあります。慎重に付与してください。
 
 | オプション | 重要な理由 |
 |--------|----------------|
@@ -174,10 +160,6 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 | `allowFileUploads` | フォームのファイルフィールドからファイルをアップロードできるようにします。ロールでオフにしない限り、すべてのユーザーでオンです。 |
 | `allowChat` 、 `allowMcp` | オンになっている場合に、チャットアシスタントと MCP サーバーを使えるようにします。 `allowChat` はロールでオフにしない限りすべてのユーザーでオンで、 `allowMcp` はロールで設定しない限り `allowChat` に従います。 |
 
-`admin` ロールのないユーザーは、ロールで与えられない限り、上記の管理者レベルのオプションを何も得ません。 `admin` ロールが
-オプションを設定していない場合、そのユーザーには `showSettings` 、 `showDesigner` 、 `showLogs` 、 `showAuditLog` 、 `allowBackupOps` 、
-`allowJobRelaunch` 、 `showAllJobLogs` 、 `manageAllJobs` 、 `allowScheduledJobs` が付与されます。 `allowApiTokens` と
-`extendedTokenExpiration` は `admin` ロールでもオフのままです。必要なロールで設定してください。
+`admin` ロールのないユーザーは、ロールで与えられない限り、上記の管理者レベルのオプションを何も得ません。 `admin` ロールがオプションを設定していない場合、そのユーザーには `showSettings` 、 `showDesigner` 、 `showLogs` 、 `showAuditLog` 、 `allowBackupOps` 、 `allowJobRelaunch` 、 `showAllJobLogs` 、 `manageAllJobs` 、 `allowScheduledJobs` が付与されます。 `allowApiTokens` と `extendedTokenExpiration` は `admin` ロールでもオフのままです。必要なロールで設定してください。
 
-ユーザーの複数のロールが同じオプションを設定している場合は、 `false` が優先されます。 `default` ロールのオプションは、ユーザー自身の
-ロールがどれも設定していないオプションを補うだけで、それらを覆すことはありません。
+ユーザーの複数のロールが同じオプションを設定している場合は、 `false` が優先されます。 `default` ロールのオプションは、ユーザー自身のロールがどれも設定していないオプションを補うだけで、それらを覆すことはありません。

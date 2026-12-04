@@ -3,7 +3,7 @@ layout: default
 title: Actualitzar a la v7
 parent: Actualització
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # Actualitzar a la v7
@@ -268,6 +268,7 @@ Això encara funciona a la 7, però cada element registra un avís quan es fa se
 | Un runner del config seed amb el seu propi `token`, o `username` i `password`, des de la 7.3.0 | Una credencial del tipus del runner a la secció `credentials`, amb el seu servidor a `url`, que el runner anomena amb `credential:`. Mentrestant, el seed en crea una amb el nom del runner. |
 | Les claus de correu de `settings:` del config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), des de la 7.6.0 | Un canal de correu a `notification_channels:`, amb una credencial smtp de la secció `credentials`, o amb els seus propis `server`, `port` i `secure` per a un relay. Mentrestant, el seed les converteix en el canal de correu `default`. Consulta [Correu](notification-channels/mail.html). |
 | `forms_yaml` a `GET` i `PUT /api/v2/settings/config`, des de la 7.6.0 | `config_yaml`. Un `PUT` amb `forms_yaml` encara funciona i registra un avís. |
+| El `config.yaml` d'un repositori amb `roles:`, `categories:` o `constants:`, des de la 7.8.0 | Cada clau en un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. La 7.x encara el llegeix per a una clau que cap fitxer no dona, amb un avís; la 8.0 ja no. Vegeu [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html). |
 
 `ENABLE_SSO` i `SSO_AUTO_LOGIN` ja no es llegeixen des de la 7.3.0. El primer inici de la 7.3 els trasllada una vegada: `ENABLE_SSO=0` desactiva tots els proveïdors d'SSO, i `SSO_AUTO_LOGIN=1` marca **Salta la pàgina d'inici de sessió** a l'únic proveïdor activat. Després s'ignoren: cada inici registra un avís mentre estan definits, i cada proveïdor té **Activat** i **Salta la pàgina d'inici de sessió** a **Accés → SSO**.
 

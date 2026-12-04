@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # Jobs
@@ -38,7 +38,7 @@ Dezelfde jobs kun je ook starten, volgen en beheren via de [REST API](../api/job
 
 ## De pagina Jobs
 
-De link **Jobs** in de kopbalk opent de lijst van alle jobs, de nieuwste eerst (`/jobs/all`). De pagina en de link worden getoond aan gebruikers van wie de rol de [roloptie](../config/roles.html#role-options) `showJobs` instelt.
+De link **Jobs** in de kopbalk opent de lijst van alle jobs, de nieuwste eerst (`/jobs/all`). De pagina en de link worden getoond aan gebruikers van wie de rol de [roloptie](../repositories/roles.html#role-options) `showJobs` instelt.
 
 ![De lijst met jobs](../assets/screenshots/job-log.jpg)
 

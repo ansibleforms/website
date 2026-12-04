@@ -2,7 +2,7 @@
 layout: default
 title: Come funziona
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # Come funziona
@@ -153,7 +153,7 @@ Il server e l'interfaccia web sono costruiti su questi componenti:
 
 Un avvio passa per gli stessi passi sia che arrivi dal browser sia dall'[API REST](api/jobs.html):
 
-1. **Caricamento** : il server invia solo i moduli consentiti dai [ruoli](config/roles.html) dell'utente, e valuta le espressioni lato server
+1. **Caricamento** : il server invia solo i moduli consentiti dai [ruoli](repositories/roles.html) dell'utente, e valuta le espressioni lato server
 2. **Invio** : il browser trasforma i valori dei campi in extravars e le invia a `POST /api/v2/job`
 3. **Controllo** : il server ricarica il modulo per i ruoli dell'utente e, con la [validazione all'avvio](launch-validation/) attiva, controlla i valori
 4. **Registrazione** : il job viene salvato con stato `running`, e ciò che AnsibleForms dice al playbook sul job (il suo id, il form, l'utente, la versione) viene aggiunto alle extravars come `__ansibleforms__`
@@ -193,7 +193,8 @@ Il database, `AnsibleForms`, viene creato al primo avvio (a meno che `ALLOW_SCHE
 
 | Percorso predefinito | Variabile | Contenuto |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Le categorie, i ruoli e le costanti |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | I ruoli che nessun repository contiene (vedi [Ruoli](repositories/roles.html)) |
+| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Le categorie e le costanti che nessun repository contiene, dalla 7.9.0 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | I file dei moduli, `.yaml` o `.yml`, in sottocartelle se vuoi |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | I playbook dei moduli `ansible`, e la loro directory di lavoro |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | I cloni dei repository git |

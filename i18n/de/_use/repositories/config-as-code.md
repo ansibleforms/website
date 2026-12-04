@@ -3,7 +3,9 @@ layout: default
 title: Konfiguration in git
 parent: Git-Repositories
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # Konfiguration in git
@@ -49,18 +51,21 @@ Ein Repository hält einen Typ in einer beliebigen YAML-Datei, mit beliebigem Na
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | eine Map, für das, wovon die App eines hat; höchstens eine Datei liefert sie |
 | `controller_users:` | eine Liste von Benutzern, jeder an seinem `type` (lokal, wenn weggelassen) und seinem `username` erkannt |
 | `controller_disclaimer:` | eine Liste von Versionen, jede an ihrer `version` erkannt |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | die Rollen, die Kategorien und die Konstanten, in ihrem üblichen Format |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | die Rollen und die Kategorien als Listen, die Konstanten als eine Map: siehe [Rollen](roles.html), [Kategorien](categories.html), [Konstanten](constants.html) |
 | jeder andere `controller_`-Schlüssel | eine Liste von Einträgen, jeder an seinem `name` erkannt |
 
 Ein Objekt wird an seinem Namen innerhalb seines Typs erkannt, nie an seiner Datei: Ein in eine andere Datei verschobener Eintrag behält sein Objekt. Ein einfacher Schlüssel (`credentials:`, das `roles:` einer Galaxy-Requirements-Datei, das `labels:` einer Variablendatei) gehört keinem Typ, und die App liest oder schreibt ihn nie. Ein Formular ist nie die Datei eines Typs, und der Schlüssel eines Typs, für den das Repository nicht verwendet wird, bleibt unberührt, mit einem Hinweis in der Pull-Ausgabe.
 
 ### Rollen, Kategorien und Konstanten
 
-Diese drei behalten das Format von `config.yaml`, jetzt jeweils unter einem eigenen Schlüssel, in einem eigenen Verwendungstyp (je ein Repository).
+Jeder der drei ist ein eigener Verwendungstyp, den höchstens ein Repository hält, und hat eine eigene Seite: [Rollen](roles.html), [Kategorien](categories.html) und [Konstanten](constants.html).
 
-Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner; eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ohne Repository gehen ihre Dateien in den lokalen Formularordner. Liefert keine Datei ihn, wird die `config.yaml` des Repositorys noch gelesen, mit ihren einfachen Schlüsseln `roles:`, `categories:` und `constants:`: Das ist seit 7.8.0 veraltet und wird ab 8.0 nicht mehr gelesen, und das Serverprotokoll, die Pull-Ausgabe und die Seite des Repositorys weisen darauf hin. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`.
+Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner; eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ein Schlüssel, den kein Repository hält, bleibt lokal: die Rollen in der Basiskonfiguration, ihrer Kopie in der Datenbank oder der Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), und die Kategorien und die Konstanten in Dateien ihrer lokalen Ordner, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Ein Schlüssel, den kein Repository hält, kommt wie bisher aus der Basiskonfiguration: ihrer Kopie in der Datenbank oder der Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). Den früheren Schalter **Für Konfiguration verwenden** gibt es nicht mehr: Eine aktualisierte Instanz gibt **Rollen**, **Kategorien** und **Konstanten** dem Repository, das ihn hatte. Der Config-Seed, die Einträge `controller_repositories:` eines Repositorys und die API nehmen `use_for_config` noch als veralteten Alias der drei an, mit einer Warnung.
+{: .note }
+> Eine vorhandene `config.yaml` wird in 7.x noch gelesen. Die eines Repositorys wird mit ihren einfachen Schlüsseln `roles:`, `categories:` und `constants:` für einen Schlüssel gelesen, den keine Datei liefert: seit 7.8.0 veraltet und ab 8.0 nicht mehr gelesen, wie das Serverprotokoll, die Pull-Ausgabe und die Seite des Repositorys sagen. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`. Ab 7.9.0 gibt die lokale `config.yaml` ihre Kategorien und Konstanten beim Start an ihre lokalen Ordner ab und behält die Rollen, die kein Repository hält.
+
+Den früheren Schalter **Für Konfiguration verwenden** gibt es nicht mehr: Eine aktualisierte Instanz gibt **Rollen**, **Kategorien** und **Konstanten** dem Repository, das ihn hatte. Der Config-Seed, die Einträge `controller_repositories:` eines Repositorys und die API nehmen `use_for_config` noch als veralteten Alias der drei an, mit einer Warnung.
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Jede Rolle wird für sich geprüft: Eine ungültige wird allein abgelehnt, und die anderen werden bereitgestellt. Die Rollen können über mehrere Dateien verteilt sein und werden in der Reihenfolge ihrer Dateien bereitgestellt. Siehe [Rollen](../config/roles.html).
+Jede Rolle wird für sich geprüft: Eine ungültige wird allein abgelehnt, und die anderen werden bereitgestellt. Die Rollen können über mehrere Dateien verteilt sein und werden in der Reihenfolge ihrer Dateien bereitgestellt. Siehe [Rollen](roles.html), [Kategorien](categories.html) und [Konstanten](constants.html) für ihre Felder.
 
 ### Zeitpläne
 

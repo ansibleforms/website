@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # Jobs
@@ -38,7 +38,7 @@ Dieselben Jobs lassen sich über die [REST-API](../api/jobs.html) starten, verfo
 
 ## Die Seite Jobs
 
-Der Link **Jobs** im Kopfbereich öffnet die Liste aller Jobs, die neuesten zuerst (`/jobs/all`). Die Seite und ihr Link werden Benutzern angezeigt, deren Rolle die [Rollenoption](../config/roles.html#role-options) `showJobs` setzt.
+Der Link **Jobs** im Kopfbereich öffnet die Liste aller Jobs, die neuesten zuerst (`/jobs/all`). Die Seite und ihr Link werden Benutzern angezeigt, deren Rolle die [Rollenoption](../repositories/roles.html#role-options) `showJobs` setzt.
 
 ![Die Jobliste](../assets/screenshots/job-log.jpg)
 

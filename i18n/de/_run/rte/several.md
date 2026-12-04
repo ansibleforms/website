@@ -3,7 +3,7 @@ layout: default
 title: Mehrere Runner
 parent: AnsibleForms-Runner
 nav_order: 5
-translated_from: 3197a9a00c12050d4c30b95095e2b47b95e5a60d
+translated_from: 51e236b181cf621df2f837350327fa1b3a163206
 ---
 
 # Mehrere Runner
@@ -43,7 +43,7 @@ Jeder Runner im Datenbankmodus schreibt alle 10 Sekunden einen Heartbeat in die 
 
 ## Wenn ein Runner anhält oder ausfällt
 
-**Wenn ein Runner anhält.** Bei `SIGTERM` (`docker stop`, ein Rolling Update, ein Herunterskalieren) nimmt der Runner keine Jobs mehr an: `/ready` antwortet mit `503`, und ein neuer Job wird als ausgelastet abgewiesen (`503` im Datenbankmodus), sodass der Controller wartet oder im Datenbankmodus die Adresse ihn an ein anderes Replikat sendet. Die laufenden Playbooks erhalten [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS), um fertig zu werden, standardmäßig 25, dann beendet sich der Runner. **Wenn ein Runner ausfällt.** Ein beendeter Node-Runner (Speicher erschöpft, ein verlorener Knoten, das Ende des Stop-Timeouts) nimmt seine Playbooks mit: Nichts verschiebt sie auf einen anderen Runner, und nichts führt sie erneut aus. Ihre Jobs werden als `abandoned` beendet, vom Runner selbst oder vom Controller, wenn er unter derselben ID zurückkommt, die ein neu gestarteter Container behält (`rte-<hostname>-<port>`), oder vom Worker, sobald der Heartbeat des Runners zwei Minuten alt ist. Prüfen Sie auf den verwalteten Hosts, was das Playbook getan hat, bevor Sie es erneut starten.
+**Wenn ein Runner anhält.** Bei `SIGTERM` (`docker stop`, ein Rolling Update, ein Herunterskalieren) nimmt der Runner keine Jobs mehr an: `/ready` antwortet mit `503`, und ein neuer Job wird als ausgelastet abgewiesen (`503` im Datenbankmodus), sodass der Controller wartet oder im Datenbankmodus die Adresse ihn an ein anderes Replikat sendet. Die laufenden Playbooks erhalten [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS), um fertig zu werden, standardmäßig 25, dann beendet sich der Runner. **Wenn ein Runner ausfällt.** Ein beendeter Node-Runner (Speicher erschöpft, ein verlorener Knoten, das Ende des Stop-Timeouts) nimmt seine Playbooks mit: Nichts verschiebt sie auf einen anderen Runner, und nichts führt sie erneut aus. Ihre Jobs werden als `abandoned` beendet, vom Runner selbst oder vom Controller, wenn er unter derselben ID zurückkommt, die ein neu gestarteter Container behält (`rte-<hostname>-<port>`), oder vom Worker, sobald der Heartbeat des Runners im Datenbankmodus zwei Minuten alt ist, oder in einem Socket-Modus [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) alt (standardmäßig 60). Ein Playbook, das [Checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) aufbewahrt hat, wird stattdessen pausiert. Prüfen Sie auf den verwalteten Hosts, was das Playbook getan hat, bevor Sie es erneut starten.
 
 Ein [Runner](runner/) in Go führt seine Jobs in eigenen Containern aus, die ohne ihn weiterlaufen: Neu gestartet findet er sie und liest dort weiter, wo er aufgehört hat. Ein Container eines Jobs, der beendet wird, beendet seinen Job auf dieselbe Weise als `abandoned`.
 

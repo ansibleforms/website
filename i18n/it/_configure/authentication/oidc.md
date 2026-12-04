@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Autenticazione
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ Con un provider OIDC abilitato, la pagina di accesso mostra un pulsante OpenID s
 4. Il nome utente è la claim `preferred_username`, e ogni valore della claim `groups` che supera il
    **Filtro gruppi** diventa un gruppo `oidc/<value>`.
 
-AnsibleForms richiede gli scope `openid profile email`; gli scope non sono configurabili. Disconnettersi da AnsibleForms
-manda anche il browser all'endpoint di fine sessione del provider, quando il provider ne pubblica uno.
+AnsibleForms richiede gli scope `openid profile email`; gli scope non sono configurabili. Disconnettersi da AnsibleForms manda anche il browser all'endpoint di fine sessione del provider, quando il provider ne pubblica uno.
 
 {: .note }
 > OIDC è stato testato con Keycloak. Gli altri provider funzionano quando soddisfano i requisiti qui sotto.
@@ -53,8 +52,7 @@ Il provider deve offrire la discovery di OpenID Connect, e un client confidenzia
 
 ## Esempio con Keycloak
 
-Questo esempio usa un realm `example` su `https://keycloak.example.com`; l'issuer è quindi
-`https://keycloak.example.com/realms/example`. In quel realm:
+Questo esempio usa un realm `example` su `https://keycloak.example.com`; l'issuer è quindi `https://keycloak.example.com/realms/example`. In quel realm:
 
 1. In **Clients**, crea un client OpenID Connect con client ID `ansibleforms`. Attiva **Client authentication**,
    lascia **Standard flow**, e imposta **Valid redirect URIs** a `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -86,26 +84,20 @@ La credenziale contiene il client, quindi solo un admin può aggiungerla o modif
 | Client secret | Il client secret, salvato cifrato o letto da un [archivio di segreti](../secret-stores/) |
 | URI di reindirizzamento | Come registrato, es. `https://af.example.com/api/v2/auth/oidc/callback`. Vuoto: l'URL dell'app e il percorso di callback |
 
-Fino alla 7.2.0 l'issuer, il client ID, il secret e l'URL di reindirizzamento erano campi del provider. L'aggiornamento alla 7.3.0 li sposta in una
-credenziale chiamata `<provider>-sso`, vedi [Indirizzi nelle credenziali](../credentials/types.html#addresses-in-credentials).
-Scegli una credenziale per ogni nuovo provider: il server accetta ancora un provider con un proprio client ID e secret di
-prima della 7.3.0, che accede con quelli finché non si sceglie una credenziale.
+Fino alla 7.2.0 l'issuer, il client ID, il secret e l'URL di reindirizzamento erano campi del provider. L'aggiornamento alla 7.3.0 li sposta in una credenziale chiamata `<provider>-sso`, vedi [Indirizzi nelle credenziali](../credentials/types.html#addresses-in-credentials). Scegli una credenziale per ogni nuovo provider: il server accetta ancora un provider con un proprio client ID e secret di prima della 7.3.0, che accede con quelli finché non si sceglie una credenziale.
 
-Si abilita un solo provider OIDC alla volta, quello con cui accede il pulsante OpenID. **Abilita** nel menu di riga di un altro,
-o il suo interruttore **Abilitato**, disattiva gli altri del suo tipo; la colonna **Abilitato** della lista mostra quale è in uso.
-Un provider può anche saltare la pagina di accesso, vedi [Attivare il single sign-on](./#switching-single-sign-on).
+Si abilita un solo provider OIDC alla volta, quello con cui accede il pulsante OpenID. **Abilita** nel menu di riga di un altro, o il suo interruttore **Abilitato**, disattiva gli altri del suo tipo; la colonna **Abilitato** della lista mostra quale è in uso. Un provider può anche saltare la pagina di accesso, vedi [Attivare il single sign-on](./#switching-single-sign-on).
 
-Salvare il provider lo applica immediatamente. Quando l'issuer non è raggiungibile, il server registra
-`Failed to initialize OIDC strategy` e gli accessi OIDC non riescono finché il provider non viene salvato di nuovo o il server non si riavvia.
+Salvare il provider lo applica immediatamente. Quando l'issuer non è raggiungibile, il server registra `Failed to initialize OIDC strategy` e gli accessi OIDC non riescono finché il provider non viene salvato di nuovo o il server non si riavvia.
 
 ---
 
 ## Corrispondenza con i ruoli
 
-In config.yaml, un gruppo OIDC è `oidc/<group>` e un utente è `oidc/<preferred_username>`:
+In un [ruolo](../repositories/roles.html), un gruppo OIDC è `oidc/<group>` e un utente è `oidc/<preferred_username>`:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-I valori si confrontano esattamente, maiuscole e minuscole comprese. Vedi [Ruoli](../config/roles.html) per le opzioni dei ruoli.
+I valori si confrontano esattamente, maiuscole e minuscole comprese. Vedi [Ruoli](../repositories/roles.html) per le opzioni dei ruoli.
 
 ---
 

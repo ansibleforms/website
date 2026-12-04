@@ -3,7 +3,7 @@ layout: default
 title: ワークフローの実行
 parent: ワークフロー
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # ワークフローの実行
@@ -59,7 +59,7 @@ translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
 - 出力内の各ノードのヘッダーと、グラフから開いたダイアログにある **Extravars を表示** と **Artifacts を表示** で、
   そのノード自身の extravars とアーティファクト (ない場合は `{}` ) を JSON または YAML で、コピーボタン付きで表示します。
 
-ノードの extravars には、それより前のノードが引き渡したものが入っており、アーティファクトには、その playbook が `set_stats` で収集したものが入っています。2 つのボタンは [ロールオプション](../config/roles.html#role-options) の `showExtravars` と `showArtifacts` に従います。同じデータは、ジョブを見られるユーザーであれば `GET /api/v2/job/{id}/node/{nodeId}` からも取得できます。
+ノードの extravars には、それより前のノードが引き渡したものが入っており、アーティファクトには、その playbook が `set_stats` で収集したものが入っています。2 つのボタンは [ロールオプション](../repositories/roles.html#role-options) の `showExtravars` と `showArtifacts` に従います。同じデータは、ジョブを見られるユーザーであれば `GET /api/v2/job/{id}/node/{nodeId}` からも取得できます。
 
 AWX のルールに従い、ノードが失敗し、それを処理するものがなかった場合、ジョブは失敗します。それ以外の場合は成功します。
 

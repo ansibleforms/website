@@ -3,7 +3,7 @@ layout: default
 title: Passer à la v7
 parent: Mise à niveau
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # Passer à la v7
@@ -268,6 +268,7 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 | Un runner du seed de configuration avec son propre `token`, ou `username` et `password`, depuis la 7.3.0 | Un identifiant du type du runner dans la section `credentials`, avec son serveur dans `url`, que le runner nomme avec `credential:`. En attendant, le seed en crée un nommé d'après le runner. |
 | Les clés mail des `settings:` du seed de configuration (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), depuis la 7.6.0 | Un canal mail sous `notification_channels:`, avec un identifiant smtp de la section `credentials`, ou ses propres `server`, `port` et `secure` pour un relais. En attendant, le seed en fait le canal mail `default`. Voir [Mail](notification-channels/mail.html). |
 | `forms_yaml` dans `GET` et `PUT /api/v2/settings/config`, depuis la 7.6.0 | `config_yaml`. Un `PUT` avec `forms_yaml` fonctionne toujours et journalise un avertissement. |
+| Le `config.yaml` d'un dépôt avec `roles:`, `categories:` ou `constants:`, depuis la 7.8.0 | Chaque clé dans un fichier à part, `roles.yaml` contenant `controller_roles:` par exemple. La 7.x le lit encore pour une clé qu'aucun fichier ne donne, avec un avertissement ; la 8.0 ne le lit plus. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html). |
 
 `ENABLE_SSO` et `SSO_AUTO_LOGIN` ne sont plus lus depuis la 7.3.0. Le premier démarrage en 7.3 les reprend une fois : `ENABLE_SSO=0` désactive tous les fournisseurs SSO, et `SSO_AUTO_LOGIN=1` coche **Passer la page de connexion** sur le seul fournisseur activé. Ils sont ensuite ignorés : chaque démarrage écrit un avertissement tant qu'ils sont définis, et chaque fournisseur a **Activé** et **Passer la page de connexion** sous **Accès → SSO**.
 

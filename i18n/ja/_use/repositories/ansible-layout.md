@@ -2,8 +2,8 @@
 layout: default
 title: Ansible 標準のレイアウト
 parent: Git リポジトリ
-nav_order: 6
-translated_from: 5c3b534a02767b8497936585fe32f523582d17f6
+nav_order: 9
+translated_from: da571986d88d592a7ed7f06adbb17cabf14cc99e
 ---
 
 # Ansible 標準のレイアウトのリポジトリ

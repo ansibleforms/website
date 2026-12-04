@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Uwierzytelnianie
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ Gdy dostawca OIDC jest włączony, strona logowania pokazuje przycisk OpenID pod
 4. Nazwa użytkownika to claim `preferred_username`, a każda wartość claimu `groups`, która przejdzie przez
    **Filtr grup**, staje się grupą `oidc/<value>`.
 
-AnsibleForms żąda zakresów `openid profile email`; zakresów nie można konfigurować. Wylogowanie z AnsibleForms
-wysyła też przeglądarkę do punktu końcowego zakończenia sesji u dostawcy, jeśli dostawca go publikuje.
+AnsibleForms żąda zakresów `openid profile email`; zakresów nie można konfigurować. Wylogowanie z AnsibleForms wysyła też przeglądarkę do punktu końcowego zakończenia sesji u dostawcy, jeśli dostawca go publikuje.
 
 {: .note }
 > OIDC zostało przetestowane z Keycloak. Inni dostawcy działają, jeśli spełniają poniższe wymagania.
@@ -53,8 +52,7 @@ Dostawca musi oferować OpenID Connect discovery i klienta poufnego dla AnsibleF
 
 ## Przykład Keycloak
 
-Ten przykład używa realmu `example` na `https://keycloak.example.com`; wystawca to wtedy
-`https://keycloak.example.com/realms/example`. W tym realmie:
+Ten przykład używa realmu `example` na `https://keycloak.example.com`; wystawca to wtedy `https://keycloak.example.com/realms/example`. W tym realmie:
 
 1. W **Clients** utwórz klienta OpenID Connect z client ID `ansibleforms`. Włącz **Client authentication**,
    zostaw **Standard flow** i ustaw **Valid redirect URIs** na `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -86,26 +84,20 @@ Poświadczenie przechowuje klienta, więc tylko admin może je dodać lub zmieni
 | Client secret | Client secret, przechowywany w postaci zaszyfrowanej lub odczytywany z [magazynu sekretów](../secret-stores/) |
 | Identyfikator URI przekierowania | Tak jak zarejestrowano, np. `https://af.example.com/api/v2/auth/oidc/callback`. Puste: adres URL aplikacji i ścieżka zwrotna |
 
-Do wersji 7.2.0 wystawca, client ID, secret i redirect URL były polami dostawcy. Aktualizacja do 7.3.0 przenosi je do
-poświadczenia o nazwie `<provider>-sso`, zobacz [Adresy w poświadczeniach](../credentials/types.html#addresses-in-credentials).
-Wybierz poświadczenie dla każdego nowego dostawcy: serwer nadal akceptuje dostawcę z własnym client ID i secret sprzed
-7.3.0, który loguje nimi, dopóki nie zostanie wybrane poświadczenie.
+Do wersji 7.2.0 wystawca, client ID, secret i redirect URL były polami dostawcy. Aktualizacja do 7.3.0 przenosi je do poświadczenia o nazwie `<provider>-sso`, zobacz [Adresy w poświadczeniach](../credentials/types.html#addresses-in-credentials). Wybierz poświadczenie dla każdego nowego dostawcy: serwer nadal akceptuje dostawcę z własnym client ID i secret sprzed 7.3.0, który loguje nimi, dopóki nie zostanie wybrane poświadczenie.
 
-Naraz włączony jest jeden dostawca OIDC, ten, przez którego loguje przycisk OpenID. **Włącz** w menu wiersza innego dostawcy
-albo jego przełącznik **Włączony** wyłącza pozostałych tego typu; kolumna **Włączony** na liście pokazuje, który jest używany.
-Dostawca może też pomijać stronę logowania, zobacz [Przełączanie logowania jednokrotnego](./#switching-single-sign-on).
+Naraz włączony jest jeden dostawca OIDC, ten, przez którego loguje przycisk OpenID. **Włącz** w menu wiersza innego dostawcy albo jego przełącznik **Włączony** wyłącza pozostałych tego typu; kolumna **Włączony** na liście pokazuje, który jest używany. Dostawca może też pomijać stronę logowania, zobacz [Przełączanie logowania jednokrotnego](./#switching-single-sign-on).
 
-Zapisanie dostawcy stosuje go natychmiast. Gdy wystawca jest nieosiągalny, serwer zapisuje w dzienniku
-`Failed to initialize OIDC strategy`, a logowania OIDC się nie udają, dopóki dostawca nie zostanie ponownie zapisany lub serwer nie zostanie uruchomiony ponownie.
+Zapisanie dostawcy stosuje go natychmiast. Gdy wystawca jest nieosiągalny, serwer zapisuje w dzienniku `Failed to initialize OIDC strategy`, a logowania OIDC się nie udają, dopóki dostawca nie zostanie ponownie zapisany lub serwer nie zostanie uruchomiony ponownie.
 
 ---
 
 ## Mapowanie na role
 
-W config.yaml grupa OIDC to `oidc/<group>`, a użytkownik to `oidc/<preferred_username>`:
+W [roli](../repositories/roles.html) grupa OIDC to `oidc/<group>`, a użytkownik to `oidc/<preferred_username>`:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-Wartości są dopasowywane dokładnie, z uwzględnieniem wielkości liter. Opcje ról opisuje strona [Role](../config/roles.html).
+Wartości są dopasowywane dokładnie, z uwzględnieniem wielkości liter. Opcje ról opisuje strona [Role](../repositories/roles.html).
 
 ---
 

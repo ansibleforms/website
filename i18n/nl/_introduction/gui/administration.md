@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Beheer
@@ -35,7 +35,7 @@ Het menu Instellingen: het systeem, het uiterlijk, toegang, verbindingen en logs
 | `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog**; repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
 | `showAuditLog` | Het **Auditlogboek** |
 
-Zie [Rollen](../config/roles.html#role-options) voor de rol-opties.
+Zie [Rollen](../repositories/roles.html#role-options) voor de rol-opties.
 
 ---
 
@@ -106,7 +106,7 @@ Wie zich mag aanmelden, en wat hij daarna mag doen.
 | **Disclaimer** | Voorwaarden die elke gebruiker één keer accepteert, en wie welke versie heeft geaccepteerd. Zie [Disclaimer](../disclaimer.html). |
 | **Gebruikers** | De lokale gebruikers, en die van LDAP en single sign-on. Zie [Gebruikers en groepen](../users-and-groups.html). |
 | **Groepen** | De lokale groepen, en die van LDAP en single sign-on. Zie [Gebruikers en groepen](../users-and-groups/local-group.html). |
-| **Rollen** | De rollen van config.yaml: wie ze heeft en wat ze toestaan. Zie [Rollen](../config/roles.html). |
+| **Rollen** | De rollen: wie ze heeft en wat ze toestaan. Zie [Rollen](../repositories/roles.html). |
 | **LDAP** | Aanmelden met een LDAP-directory of Active Directory. Zie [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on met Entra ID of OpenID Connect-providers. Zie [Authenticatie](../authentication/). |
 

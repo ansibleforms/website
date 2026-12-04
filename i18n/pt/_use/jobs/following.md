@@ -3,7 +3,7 @@ layout: default
 title: Acompanhar uma tarefa
 parent: Tarefas
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Acompanhar uma tarefa
@@ -55,7 +55,7 @@ A barra de ferramentas do resultado tem:
 
 À esquerda da barra de ferramentas, o botão **Recolher tudo** recolhe todas as secções do resultado (cada play e cada tarefa) e passa a **Expandir tudo**, que as volta a expandir.
 
-**Mostrar extravars** exige a opção de função `showExtravars` e **Mostrar artefactos** a opção de função `showArtifacts` (ver [opções de função](../config/roles.html#role-options)). Os valores dos campos de palavra-passe e das chaves que correspondem a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) são ocultados.
+**Mostrar extravars** exige a opção de função `showExtravars` e **Mostrar artefactos** a opção de função `showArtifacts` (ver [opções de função](../repositories/roles.html#role-options)). Os valores dos campos de palavra-passe e das chaves que correspondem a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) são ocultados.
 
 O filtro é definido por [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` por predefinição. Ponha `[low]` no nome de uma tarefa ruidosa, e **Aplicar filtro** oculta essa tarefa e as suas linhas.
 

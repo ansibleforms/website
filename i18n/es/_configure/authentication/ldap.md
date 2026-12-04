@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Autenticación
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 03f3d5542c3bd1ae38c818707f60baded2fde04a
 ---
 
 # LDAP
@@ -19,8 +19,7 @@ Deja que los usuarios del directorio inicien sesión con su propia contraseña y
 
 ## Cómo funciona
 
-AnsibleForms se conecta al directorio con una cuenta de vinculación, busca al usuario y después se vincula como ese usuario para comprobar
-la contraseña:
+AnsibleForms se conecta al directorio con una cuenta de vinculación, busca al usuario y después se vincula como ese usuario para comprobar la contraseña:
 
 1. El usuario inicia sesión con nombre de usuario y contraseña. Cuando ningún usuario **local** tiene ese nombre, se prueba LDAP.
 2. AnsibleForms se vincula con la cuenta de vinculación de la credencial del directorio y busca en la **Base de búsqueda** una entrada cuyo
@@ -28,8 +27,7 @@ la contraseña:
 3. Se vincula como la entrada encontrada, con la contraseña que se ha escrito.
 4. Los grupos se leen de la entrada (o de una búsqueda de grupos), se filtran y se les añade el prefijo `ldap/`.
 
-Un nombre de usuario en formato UPN (`jdoe@example.com`) que no encuentra ningún usuario se reintenta una vez con la parte anterior a la `@`, así que los usuarios
-pueden iniciar sesión con cualquiera de las dos formas aunque el Atributo de nombre de usuario contenga el nombre corto. Una contraseña incorrecta nunca se reintenta.
+Un nombre de usuario en formato UPN (`jdoe@example.com`) que no encuentra ningún usuario se reintenta una vez con la parte anterior a la `@`, así que los usuarios pueden iniciar sesión con cualquiera de las dos formas aunque el Atributo de nombre de usuario contenga el nombre corto. Una contraseña incorrecta nunca se reintenta.
 
 Una misma configuración sirve para Active Directory, OpenLDAP y otros; desde la 7.3.0 puede haber [varios directorios](#several-directories).
 
@@ -80,9 +78,7 @@ La credencial `ldap` contiene cómo se llega al directorio y con qué cuenta se 
 | DN de usuario de vinculación | El DN de la cuenta de servicio que busca en el directorio |
 | Contraseña de usuario de vinculación | Su contraseña, guardada cifrada o leída de un [almacén de secretos](../secret-stores/) |
 
-Solo un admin puede añadir o cambiar una credencial `ldap`, consulta [Quién puede cambiar una credencial](../credentials.html#who-may-change-a-credential).
-Hasta la 7.2.0 los servidores, TLS y la cuenta de vinculación eran campos de la configuración LDAP. La actualización a la 7.3.0 los traslada a una credencial,
-consulta [Direcciones en las credenciales](../credentials/types.html#addresses-in-credentials):
+Solo un admin puede añadir o cambiar una credencial `ldap`, consulta [Quién puede cambiar una credencial](../credentials.html#who-may-change-a-credential). Hasta la 7.2.0 los servidores, TLS y la cuenta de vinculación eran campos de la configuración LDAP. La actualización a la 7.3.0 los traslada a una credencial, consulta [Direcciones en las credenciales](../credentials/types.html#addresses-in-credentials):
 
 | El directorio antes de la actualización | Adónde van sus servidores |
 |---|---|
@@ -108,8 +104,7 @@ Los grupos vienen de uno de dos sitios, y el **Atributo de grupos** decide cuál
 {: .note }
 > Con **Atributo de grupos** `memberOf`, una búsqueda de grupos configurada se ejecuta pero su resultado no se usa para los roles.
 
-Cada grupo es un DN, y AnsibleForms conserva su primer CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` pasa a ser `AF-Admins`.
-Después se aplica el **Filtro de grupo** a ese nombre, y los grupos que quedan reciben el prefijo `ldap/`: `ldap/AF-Admins`.
+Cada grupo es un DN, y AnsibleForms conserva su primer CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` pasa a ser `AF-Admins`. Después se aplica el **Filtro de grupo** a ese nombre, y los grupos que quedan reciben el prefijo `ldap/`: `ldap/AF-Admins`.
 
 En directorios grandes el filtro mantiene pequeños los tokens y los trabajos; una expresión regular no válida conserva todos los grupos y se registra en el log.
 
@@ -117,10 +112,10 @@ En directorios grandes el filtro mantiene pequeños los tokens y los trabajos; u
 
 ## Asignación a roles
 
-En config.yaml, un grupo LDAP es `ldap/<group CN>` y un usuario LDAP es `ldap/<username>`, ambos distinguen mayúsculas y minúsculas:
+En un [rol](../repositories/roles.html), un grupo LDAP es `ldap/<group CN>` y un usuario LDAP es `ldap/<username>`, ambos distinguen mayúsculas y minúsculas:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +127,7 @@ roles:
       - ldap/jdoe
 ```
 
-El nombre de usuario es el valor del **Atributo de nombre de usuario** tal como lo devuelve el directorio, no como lo escribió el usuario.
-Consulta [Roles](../config/roles.html) para las opciones de los roles.
+El nombre de usuario es el valor del **Atributo de nombre de usuario** tal como lo devuelve el directorio, no como lo escribió el usuario. Consulta [Roles](../repositories/roles.html) para las opciones de los roles.
 
 ---
 
@@ -146,26 +140,19 @@ Desde la 7.3.0 puede haber varios directorios, cada uno con sus propios servidor
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Cualquier otro, como `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-Un usuario nombra el directorio al iniciar sesión como `corp\jdoe` o `corp/jdoe`, o inicia sesión con una dirección de un dominio que el directorio
-posee. Un nombre de usuario sin directorio se prueba en cada directorio habilitado, en su orden, y lo mismo un nombre como `other\jdoe` cuando ningún
-directorio se llama `other`: entonces se busca tal como se escribió.
+Un usuario nombra el directorio al iniciar sesión como `corp\jdoe` o `corp/jdoe`, o inicia sesión con una dirección de un dominio que el directorio posee. Un nombre de usuario sin directorio se prueba en cada directorio habilitado, en su orden, y lo mismo un nombre como `other\jdoe` cuando ningún directorio se llama `other`: entonces se busca tal como se escribió.
 
-Decide el primer directorio que conoce al usuario: una contraseña incorrecta allí es la respuesta, y no se prueba el siguiente
-directorio, ya que podría contener a otra persona con ese nombre. Un directorio al que no se puede llegar se omite.
+Decide el primer directorio que conoce al usuario: una contraseña incorrecta allí es la respuesta, y no se prueba el siguiente directorio, ya que podría contener a otra persona con ese nombre. Un directorio al que no se puede llegar se omite.
 
-El directorio llamado `default` hasta la 7.2.0 se llama `main` desde la 7.3.0: la actualización lo renombra, y una instalación nueva empieza
-con `main`. Sus miembros conservan sus nombres cortos, así que los roles que los nombran no necesitan cambios. El directorio `main` no se puede
-renombrar, y el nombre de un directorio solo contiene letras, dígitos, `-` y `_`.
+El directorio llamado `default` hasta la 7.2.0 se llama `main` desde la 7.3.0: la actualización lo renombra, y una instalación nueva empieza con `main`. Sus miembros conservan sus nombres cortos, así que los roles que los nombran no necesitan cambios. El directorio `main` no se puede renombrar, y el nombre de un directorio solo contiene letras, dígitos, `-` y `_`.
 
 ---
 
 ## Probar la conexión
 
-**Probar conexión** pide un usuario y una contraseña de prueba, e intenta un inicio de sesión con la configuración de la pantalla, guardada o no.
-Si sale bien, muestra la entrada del usuario en el directorio, que te indica los nombres exactos de los atributos y los DN de los grupos que debes usar.
+**Probar conexión** pide un usuario y una contraseña de prueba, e intenta un inicio de sesión con la configuración de la pantalla, guardada o no. Si sale bien, muestra la entrada del usuario en el directorio, que te indica los nombres exactos de los atributos y los DN de los grupos que debes usar.
 
-Un usuario de prueba que no existe también informa de éxito: la conexión y la cuenta de vinculación funcionan, solo que el usuario no se
-encuentra. Errores habituales:
+Un usuario de prueba que no existe también informa de éxito: la conexión y la cuenta de vinculación funcionan, solo que el usuario no se encuentra. Errores habituales:
 
 | Mensaje | Causa |
 |---|---|
@@ -216,8 +203,7 @@ Este ejemplo usa una búsqueda de grupos sobre entradas `groupOfNames`, así que
 | Atributo de miembro de grupo | `member` |
 | Atributo de Usuario de Miembro de Grupo | `dn` |
 
-Un usuario listado en `cn=af-admins,ou=groups,dc=example,dc=com` recibe el grupo `ldap/af-admins`. Para grupos `posixGroup`,
-usa **Atributo de miembro de grupo** `memberUid` y **Atributo de Usuario de Miembro de Grupo** `uid`.
+Un usuario listado en `cn=af-admins,ou=groups,dc=example,dc=com` recibe el grupo `ldap/af-admins`. Para grupos `posixGroup`, usa **Atributo de miembro de grupo** `memberUid` y **Atributo de Usuario de Miembro de Grupo** `uid`.
 
 Con el overlay `memberof`, deja vacíos los campos de búsqueda de grupos y pon **Atributo de grupos** a `memberOf`.
 
@@ -236,5 +222,4 @@ La mayoría de los problemas con LDAP se reducen a uno de estos:
 - **Una configuración que no se puede guardar.** Cuando un directorio viene de la [semilla de configuración](../seed/managed-objects.html), su página
   es de solo lectura: cambia el archivo de la semilla.
 
-Un inicio de sesión fallido muestra un mensaje genérico. El servidor registra el motivo y lo guarda en el registro de auditoría, y para Active
-Directory se traduce a partir del código del directorio, p. ej. `Wrong password`, `Account locked` o `Password expired`.
+Un inicio de sesión fallido muestra un mensaje genérico. El servidor registra el motivo y lo guarda en el registro de auditoría, y para Active Directory se traduce a partir del código del directorio, p. ej. `Wrong password`, `Account locked` o `Password expired`.

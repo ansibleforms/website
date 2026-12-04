@@ -3,7 +3,9 @@ layout: default
 title: git 中的配置
 parent: Git 仓库
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # git 中的配置
@@ -49,18 +51,21 @@ translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
 | `controller_general:`、`controller_mcp:`、`controller_ssh:`、`controller_chat_assistant:`、`controller_defaults:`、`controller_logo:`、`controller_icon:`、`controller_name:`、`controller_links:` | 一个映射，用于应用只有一份的内容；最多只有一个文件给出它 |
 | `controller_users:` | 用户列表，每个用户由其 `type`（省略时为本地）和 `username` 确定 |
 | `controller_disclaimer:` | 版本列表，每个版本由其 `version` 确定 |
-| `controller_roles:`、`controller_categories:`、`controller_constants:` | 角色、类别和常量，采用其常用格式 |
+| `controller_roles:`、`controller_categories:`、`controller_constants:` | 角色和类别为列表，常量为一个映射：参见 [角色](roles.html)、[类别](categories.html)、[常量](constants.html) |
 | 其他所有 `controller_` 键 | 条目列表，每个条目由其 `name` 确定 |
 
 对象在其类型内由名称确定，从不由文件确定：移到另一个文件的条目仍是原来的对象。普通键（`credentials:`、Galaxy requirements 文件的 `roles:`、变量文件的 `labels:`）不属于任何类型，应用从不读取也不写入它。表单从不是类型的文件；仓库未用于的类型的键保持不变，并在拉取输出中给出提示。
 
 ### 角色、类别和常量
 
-这三项保留 `config.yaml` 的格式，现在各自位于自己的键下，各自成为一种用途类型（每种一个仓库）。
+这三项各自是一种用途类型，最多由一个仓库保存，并各有自己的页面：[角色](roles.html)、[类别](categories.html) 和 [常量](constants.html)。
 
-每一项都从其仓库中在顶层给出其键的多个文件中读取，名称和文件夹任意；一个文件可以给出全部三项。每一项都可以分布在多个文件中，每个角色、类别或常量只给出一次：设计器会把类别和常量的文件显示在其编辑器旁，您可以在那里添加文件夹或文件，也可以删除文件。没有仓库时，它们的文件放在本地表单文件夹中。没有文件给出它时，仍会读取仓库的 `config.yaml` 及其普通的 `roles:`、`categories:` 和 `constants:` 键：这自 7.8.0 起已弃用，8.0 中将不再读取；服务器日志、拉取输出和仓库页面都会说明这一点。请把每个键移到单独的文件中，例如由 `roles.yaml` 包含 `controller_roles:`。
+每一项都从其仓库中在顶层给出其键的多个文件中读取，名称和文件夹任意；一个文件可以给出全部三项。每一项都可以分布在多个文件中，每个角色、类别或常量只给出一次：设计器会把类别和常量的文件显示在其编辑器旁，您可以在那里添加文件夹或文件，也可以删除文件。没有任何仓库保存的键保留在本地：角色在基础配置中，即数据库中的副本或 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件；类别和常量在其本地文件夹 [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 和 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 的文件中。
 
-没有任何仓库包含的键仍像以前一样来自基础配置：数据库中的副本，或 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件。以前的**用于配置？**开关已不复存在：升级后的实例会把**角色**、**类别**和**常量**交给原先启用它的仓库。配置种子、仓库的 `controller_repositories:` 条目和 API 仍接受 `use_for_config` 作为这三项的已弃用别名，并给出警告。
+{: .note }
+> 现有的 `config.yaml` 在 7.x 中仍会被读取。仓库的 `config.yaml` 及其普通的 `roles:`、`categories:` 和 `constants:` 键，会针对没有文件给出的键被读取：这自 7.8.0 起已弃用，8.0 中将不再读取，服务器日志、拉取输出和仓库页面都会说明这一点。请把每个键移到单独的文件中，例如由 `roles.yaml` 包含 `controller_roles:`。从 7.9.0 起，本地 `config.yaml` 在启动时把其类别和常量交给各自的本地文件夹，并保留没有仓库保存的角色。
+
+以前的**用于配置？**开关已不复存在：升级后的实例会把**角色**、**类别**和**常量**交给原先启用它的仓库。配置种子、仓库的 `controller_repositories:` 条目和 API 仍接受 `use_for_config` 作为这三项的已弃用别名，并给出警告。
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-每个角色单独检查：无效的角色会被单独拒绝，其他角色照常提供。角色可以分散在多个文件中，按文件的顺序提供。参见[角色](../config/roles.html)。
+每个角色单独检查：无效的角色会被单独拒绝，其他角色照常提供。角色可以分散在多个文件中，按文件的顺序提供。其字段参见[角色](roles.html)、[类别](categories.html)和[常量](constants.html)。
 
 ### 调度
 

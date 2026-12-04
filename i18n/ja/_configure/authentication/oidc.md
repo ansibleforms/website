@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: 認証
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ OIDC プロバイダーが有効な場合、ログインページの **サイン
 4. ユーザー名は `preferred_username` クレームで、 `groups` クレームの値のうち **グループフィルター** を
    通過したものがそれぞれ `oidc/<value>` グループになります。
 
-AnsibleForms はスコープ `openid profile email` を要求します。スコープは設定できません。AnsibleForms からサインアウトすると、
-プロバイダーが公開している場合は、ブラウザーがプロバイダーのセッション終了エンドポイントにも送られます。
+AnsibleForms はスコープ `openid profile email` を要求します。スコープは設定できません。AnsibleForms からサインアウトすると、プロバイダーが公開している場合は、ブラウザーがプロバイダーのセッション終了エンドポイントにも送られます。
 
 {: .note }
 > OIDC は Keycloak でテストされています。ほかのプロバイダーも、以下の要件を満たせば動作します。
@@ -53,8 +52,7 @@ AnsibleForms はスコープ `openid profile email` を要求します。スコ�
 
 ## Keycloak の例
 
-この例では、 `https://keycloak.example.com` 上のレルム `example` を使います。発行者は
-`https://keycloak.example.com/realms/example` になります。そのレルムで次の操作を行います。
+この例では、 `https://keycloak.example.com` 上のレルム `example` を使います。発行者は `https://keycloak.example.com/realms/example` になります。そのレルムで次の操作を行います。
 
 1. **Clients** で、クライアント ID `ansibleforms` の OpenID Connect クライアントを作成します。 **Client authentication** をオンにし、
    **Standard flow** はそのままにして、 **Valid redirect URIs** を `https://af.example.com/api/v2/auth/oidc/callback` に設定します。
@@ -86,26 +84,20 @@ AnsibleForms はスコープ `openid profile email` を要求します。スコ�
 | クライアントシークレット | クライアントシークレット。暗号化して保存するか、 [シークレットストア](../secret-stores/) から読み込みます |
 | リダイレクト URI | 登録したとおりの値。例： `https://af.example.com/api/v2/auth/oidc/callback` 。空の場合はアプリの URL とコールバックのパス |
 
-7.2.0 までは、発行者、クライアント ID、シークレット、リダイレクト URL はプロバイダーのフィールドでした。7.3.0 へのアップグレードでこれらは
-`<provider>-sso` という名前の認証情報に移されます。 [認証情報内のアドレス](../credentials/types.html#addresses-in-credentials) を参照してください。
-新しいプロバイダーには必ず認証情報を選んでください。サーバーは 7.3.0 より前の、独自のクライアント ID とシークレットを持つプロバイダーも
-引き続き受け付け、認証情報が選ばれるまではそれらでサインインします。
+7.2.0 までは、発行者、クライアント ID、シークレット、リダイレクト URL はプロバイダーのフィールドでした。7.3.0 へのアップグレードでこれらは `<provider>-sso` という名前の認証情報に移されます。 [認証情報内のアドレス](../credentials/types.html#addresses-in-credentials) を参照してください。新しいプロバイダーには必ず認証情報を選んでください。サーバーは 7.3.0 より前の、独自のクライアント ID とシークレットを持つプロバイダーも引き続き受け付け、認証情報が選ばれるまではそれらでサインインします。
 
-同時に有効にできる OIDC プロバイダーは一つだけで、OpenID のボタンはそのプロバイダーでサインインします。別のプロバイダーの行メニューの **有効にする** 、
-またはその **有効** スイッチを使うと、同じ種類のほかのプロバイダーはオフになります。リストの **有効** 列で、どれが使われているかがわかります。
-プロバイダーはログインページをスキップすることもできます。 [シングルサインオンの切り替え](./#switching-single-sign-on) を参照してください。
+同時に有効にできる OIDC プロバイダーは一つだけで、OpenID のボタンはそのプロバイダーでサインインします。別のプロバイダーの行メニューの **有効にする** 、またはその **有効** スイッチを使うと、同じ種類のほかのプロバイダーはオフになります。リストの **有効** 列で、どれが使われているかがわかります。プロバイダーはログインページをスキップすることもできます。 [シングルサインオンの切り替え](./#switching-single-sign-on) を参照してください。
 
-プロバイダーを保存するとすぐに反映されます。発行者に到達できない場合、サーバーは
-`Failed to initialize OIDC strategy` をログに記録し、プロバイダーを再度保存するかサーバーを再起動するまで OIDC ログインは失敗します。
+プロバイダーを保存するとすぐに反映されます。発行者に到達できない場合、サーバーは `Failed to initialize OIDC strategy` をログに記録し、プロバイダーを再度保存するかサーバーを再起動するまで OIDC ログインは失敗します。
 
 ---
 
 ## ロールへの対応付け
 
-config.yaml では、OIDC のグループは `oidc/<group>` 、ユーザーは `oidc/<preferred_username>` と書きます。
+[ロール](../repositories/roles.html) では、OIDC のグループは `oidc/<group>` 、ユーザーは `oidc/<preferred_username>` と書きます。
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-値は大文字と小文字も含めて完全一致で照合されます。ロールオプションについては [ロール](../config/roles.html) を参照してください。
+値は大文字と小文字も含めて完全一致で照合されます。ロールオプションについては [ロール](../repositories/roles.html) を参照してください。
 
 ---
 

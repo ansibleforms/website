@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # 表单
@@ -97,7 +97,7 @@ Designer 会显示每个副本,名称旁标出其范围。不适用于当前运�
 - 在表单上设置 `runner: <name>` ，可按名称选择该类型的某个运行器；不设置时，作业在该类型的默认运行器上运行。
 - 如果运行器在**连接 > 运行器**中被禁用，作业就会失败，无论是表单指定了它，还是它是默认运行器。作业
   永远不会退回到其他运行器。
-- 当用户的某个角色在 `config.yaml` 中列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被
+- 当用户的某个[角色](../repositories/roles.html#role-fields)列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被
   拒绝。没有该列表的角色不做限制，管理员也从不受限。
 
 ---

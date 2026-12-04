@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
+translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
 # Formulários
@@ -97,7 +97,7 @@ O tipo de um formulário decide o tipo de [runner](../runners.html) em que a sua
 - `runner: <name>` no formulário escolhe um runner desse tipo pelo nome; sem ele, a tarefa é executada no runner predefinido do tipo.
 - Um runner desativado em **Ligações > Runners** faz falhar a tarefa, quer o formulário o indique, quer seja o predefinido. A tarefa
   nunca recorre a outro runner.
-- Quando uma das funções do utilizador enumera `runners` no `config.yaml`, a tarefa só pode ser executada num runner que essa função enumere, caso contrário é
+- Quando uma das [funções](../repositories/roles.html#role-fields) do utilizador enumera `runners`, a tarefa só pode ser executada num runner que essa função enumere, caso contrário é
   recusada. As funções sem essa lista não a limitam, e um administrador nunca é limitado.
 
 ---

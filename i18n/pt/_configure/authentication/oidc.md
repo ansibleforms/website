@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Autenticação
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ Com um fornecedor OIDC ativado, a página de início de sessão mostra um botão
 4. O nome de utilizador é a claim `preferred_username`, e cada valor da claim `groups` que passa o
    **Filtro de grupos** torna-se um grupo `oidc/<value>`.
 
-O AnsibleForms pede os âmbitos `openid profile email`; os âmbitos não são configuráveis. Terminar sessão no AnsibleForms
-envia também o navegador para o endpoint de fim de sessão do fornecedor, quando o fornecedor publica um.
+O AnsibleForms pede os âmbitos `openid profile email`; os âmbitos não são configuráveis. Terminar sessão no AnsibleForms envia também o navegador para o endpoint de fim de sessão do fornecedor, quando o fornecedor publica um.
 
 {: .note }
 > O OIDC foi testado com o Keycloak. Outros fornecedores funcionam quando cumprem os requisitos abaixo.
@@ -53,8 +52,7 @@ O fornecedor tem de oferecer OpenID Connect discovery, e um cliente confidencial
 
 ## Exemplo com Keycloak
 
-Este exemplo usa um realm `example` em `https://keycloak.example.com`; o emissor é então
-`https://keycloak.example.com/realms/example`. Nesse realm:
+Este exemplo usa um realm `example` em `https://keycloak.example.com`; o emissor é então `https://keycloak.example.com/realms/example`. Nesse realm:
 
 1. Em **Clients**, crie um cliente OpenID Connect com o client ID `ansibleforms`. Ligue **Client authentication**,
    mantenha **Standard flow**, e defina **Valid redirect URIs** como `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -86,26 +84,20 @@ A credencial contém o cliente, por isso só um admin a pode adicionar ou altera
 | Client secret | O client secret, guardado cifrado ou lido de um [cofre de segredos](../secret-stores/) |
 | URI de redirecionamento | Tal como registado, ex. `https://af.example.com/api/v2/auth/oidc/callback`. Vazio: o URL da aplicação e o caminho de callback |
 
-Até à 7.2.0, o emissor, o client ID, o secret e o URL de redirecionamento eram campos do fornecedor. A atualização para a 7.3.0 move-os para uma
-credencial chamada `<provider>-sso`, consulte [Endereços nas credenciais](../credentials/types.html#addresses-in-credentials).
-Escolha uma credencial para cada fornecedor novo: o servidor continua a aceitar um fornecedor com o seu próprio client ID e secret de
-antes da 7.3.0, que inicia sessão com eles até ser escolhida uma credencial.
+Até à 7.2.0, o emissor, o client ID, o secret e o URL de redirecionamento eram campos do fornecedor. A atualização para a 7.3.0 move-os para uma credencial chamada `<provider>-sso`, consulte [Endereços nas credenciais](../credentials/types.html#addresses-in-credentials). Escolha uma credencial para cada fornecedor novo: o servidor continua a aceitar um fornecedor com o seu próprio client ID e secret de antes da 7.3.0, que inicia sessão com eles até ser escolhida uma credencial.
 
-Só um fornecedor OIDC está ativado de cada vez, aquele com que o botão OpenID inicia sessão. **Ativar** no menu da linha de outro,
-ou o seu interruptor **Ativado**, desativa os outros do mesmo tipo; a coluna **Ativado** da lista mostra qual está em uso.
-Um fornecedor pode também saltar a página de início de sessão, consulte [Alternar o início de sessão único](./#switching-single-sign-on).
+Só um fornecedor OIDC está ativado de cada vez, aquele com que o botão OpenID inicia sessão. **Ativar** no menu da linha de outro, ou o seu interruptor **Ativado**, desativa os outros do mesmo tipo; a coluna **Ativado** da lista mostra qual está em uso. Um fornecedor pode também saltar a página de início de sessão, consulte [Alternar o início de sessão único](./#switching-single-sign-on).
 
-Guardar o fornecedor aplica-o de imediato. Quando o emissor não está acessível, o servidor regista
-`Failed to initialize OIDC strategy` e os inícios de sessão OIDC falham até o fornecedor ser guardado de novo ou o servidor reiniciar.
+Guardar o fornecedor aplica-o de imediato. Quando o emissor não está acessível, o servidor regista `Failed to initialize OIDC strategy` e os inícios de sessão OIDC falham até o fornecedor ser guardado de novo ou o servidor reiniciar.
 
 ---
 
 ## Mapeamento para funções
 
-No config.yaml, um grupo OIDC é `oidc/<group>` e um utilizador é `oidc/<preferred_username>`:
+Numa [função](../repositories/roles.html), um grupo OIDC é `oidc/<group>` e um utilizador é `oidc/<preferred_username>`:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-Os valores correspondem exatamente, incluindo maiúsculas e minúsculas. Consulte [Funções](../config/roles.html) para as opções de função.
+Os valores correspondem exatamente, incluindo maiúsculas e minúsculas. Consulte [Funções](../repositories/roles.html) para as opções de função.
 
 ---
 

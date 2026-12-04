@@ -3,7 +3,7 @@ layout: default
 title: 账户
 parent: 个人资料
 nav_order: 1
-translated_from: 35964a289ed9b27e456ace0ed3fb2f930c55f533
+translated_from: 5d6eec4948ae904ef35759751d52688f05ac08ad
 ---
 
 # 账户
@@ -18,5 +18,5 @@ translated_from: 35964a289ed9b27e456ace0ed3fb2f930c55f533
 
 - **用户名**和**登录类型**：本地账户、LDAP、Microsoft Entra ID 或 OpenID Connect。
 - **组**：随您的登录而来的组，例如 `local/admins` 或 `ldap/Domain Admins` 。
-- **角色**： `config.yaml` 中与这些组和您的用户匹配的角色。它们决定了
+- **角色**：与这些组和您的用户匹配的[角色](../repositories/roles.html)。它们决定了
   您能看到哪些表单以及拥有哪些选项。

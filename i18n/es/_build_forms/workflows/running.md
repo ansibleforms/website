@@ -3,7 +3,7 @@ layout: default
 title: Ejecutar un workflow
 parent: Workflows
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # Ejecutar un workflow
@@ -59,7 +59,7 @@ Un trabajo de workflow se ejecuta en el servidor de AnsibleForms, y cada nodo de
 - **Mostrar variables extra** y **Mostrar artefactos**, en el encabezado de cada nodo en la salida y en el diálogo que se abre desde el grafo,
   muestran las extravars y los artefactos propios de ese nodo (`{}` si no tiene), en JSON o YAML, con un botón Copiar.
 
-Las extravars de un nodo contienen lo que le transmitieron los nodos anteriores, y sus artefactos lo que su playbook recogió con `set_stats`. Los dos botones siguen las [opciones de rol](../config/roles.html#role-options) `showExtravars` y `showArtifacts`. Los mismos datos se obtienen con `GET /api/v2/job/{id}/node/{nodeId}`, para cualquiera que pueda ver el trabajo.
+Las extravars de un nodo contienen lo que le transmitieron los nodos anteriores, y sus artefactos lo que su playbook recogió con `set_stats`. Los dos botones siguen las [opciones de rol](../repositories/roles.html#role-options) `showExtravars` y `showArtifacts`. Los mismos datos se obtienen con `GET /api/v2/job/{id}/node/{nodeId}`, para cualquiera que pueda ver el trabajo.
 
 El trabajo falla cuando un nodo ha fallado y nada lo ha gestionado, según la regla de AWX; si no, tiene éxito.
 

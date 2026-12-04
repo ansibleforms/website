@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # 工作原理
@@ -152,7 +152,7 @@ AnsibleForms 是一个 Node.js 服务器，提供 Web 应用和 REST API，后�
 
 无论来自浏览器还是来自 [REST API](api/jobs.html)，一次启动都会经过相同的步骤：
 
-1. **加载**：服务器只发送用户的 [角色](config/roles.html) 所允许的表单，并对服务器端表达式求值
+1. **加载**：服务器只发送用户的 [角色](repositories/roles.html) 所允许的表单，并对服务器端表达式求值
 2. **提交**：浏览器把字段值转换为 extravars，并发送到 `POST /api/v2/job`
 3. **检查**：服务器按用户的角色重新加载表单，在开启 [运行验证](launch-validation/) 时检查这些值
 4. **记录**：作业以 `running` 状态存储，AnsibleForms 告诉 playbook 的作业信息（其 ID、表单、用户、版本）以 `__ansibleforms__` 添加到 extravars 中
@@ -192,7 +192,8 @@ AnsibleForms 把其状态保存在两个地方：MySQL 数据库和持久化文�
 
 | 默认路径 | 变量 | 内容 |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | 类别、角色和常量 |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | 没有仓库保存的角色（参见 [角色](repositories/roles.html)） |
+| `categories/`、`constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH)、[`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | 没有仓库保存的类别和常量，从 7.9.0 起 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | 表单文件，`.yaml` 或 `.yml`，可以放在子文件夹中 |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | `ansible` 表单的 playbook 及其工作目录 |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | git 仓库的克隆 |

@@ -2,7 +2,7 @@
 layout: default
 title: Hoe het werkt
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # Hoe het werkt
@@ -154,7 +154,7 @@ De server en de webinterface zijn gebouwd op deze onderdelen:
 
 Een start doorloopt dezelfde stappen, of hij nu uit de browser komt of uit de [REST API](api/jobs.html):
 
-1. **Laden** : de server stuurt alleen de formulieren die de [rollen](config/roles.html) van de gebruiker toestaan, en evalueert de serverexpressies
+1. **Laden** : de server stuurt alleen de formulieren die de [rollen](repositories/roles.html) van de gebruiker toestaan, en evalueert de serverexpressies
 2. **Verzenden** : de browser zet de veldwaarden om in extravars en post ze naar `POST /api/v2/job`
 3. **Controleren** : de server laadt het formulier opnieuw voor de rollen van de gebruiker en controleert, met [startvalidatie](launch-validation/) aan, de waarden
 4. **Vastleggen** : de job wordt opgeslagen met status `running`, en wat AnsibleForms het playbook over de job vertelt (het id, het formulier, de gebruiker, de versie) wordt aan de extravars toegevoegd als `__ansibleforms__`
@@ -194,7 +194,8 @@ Dat is `/app/dist/persistent` in de image en `server/persistent` vanuit de bronc
 
 | Standaardpad | Variabele | Inhoud |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | De categorieën, de rollen en de constanten |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | De rollen die geen repository bevat (zie [Rollen](repositories/roles.html)) |
+| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | De categorieën en de constanten die geen repository bevat, vanaf 7.9.0 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | De formulierbestanden, `.yaml` of `.yml`, desgewenst in submappen |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | De playbooks van `ansible`-formulieren, en hun werkmap |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | De clones van de git-repositories |

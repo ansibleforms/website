@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Administración
@@ -35,7 +35,7 @@ El menú Configuración: el sistema, su apariencia, el acceso, las conexiones y 
 | `showConnectionsSettings` | Las páginas de **Conexiones**, salvo **Syslog**; los repositorios, los almacenes de secretos y las credenciales protegidas solo los puede cambiar un administrador |
 | `showAuditLog` | El **Registro de auditoría** |
 
-Consulta [Roles](../config/roles.html#role-options) para ver las opciones de rol.
+Consulta [Roles](../repositories/roles.html#role-options) para ver las opciones de rol.
 
 ---
 
@@ -106,7 +106,7 @@ Quién puede iniciar sesión y qué puede hacer una vez dentro.
 | **Aviso legal** | Condiciones que cada usuario acepta una vez, y quién aceptó qué versión. Consulta [Aviso legal](../disclaimer.html). |
 | **Usuarios** | Los usuarios locales, y los de LDAP y de inicio de sesión único. Consulta [Usuarios y grupos](../users-and-groups.html). |
 | **Grupos** | Los grupos locales, y los de LDAP y de inicio de sesión único. Consulta [Usuarios y grupos](../users-and-groups/local-group.html). |
-| **Roles** | Los roles de config.yaml: quién los tiene y qué permiten. Consulta [Roles](../config/roles.html). |
+| **Roles** | Los roles: quién los tiene y qué permiten. Consulta [Roles](../repositories/roles.html). |
 | **LDAP** | Inicio de sesión con un directorio LDAP o Active Directory. Consulta [LDAP](../authentication/ldap.html). |
 | **SSO** | Inicio de sesión único con proveedores de Entra ID u OpenID Connect. Consulta [Autenticación](../authentication/). |
 

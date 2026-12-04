@@ -3,7 +3,7 @@ layout: default
 title: Einen Workflow ausführen
 parent: Workflows
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # Einen Workflow ausführen
@@ -59,7 +59,7 @@ Ein Workflow-Job läuft auf dem AnsibleForms-Server, und jeder Playbook-Knoten l
 - **Extra-Variablen anzeigen** und **Artefakte anzeigen**, im Kopf jedes Knotens in der Ausgabe und im Dialog, der aus dem Graph geöffnet wird,
   zeigen die eigenen Extravars und Artefakte dieses Knotens (`{}`, wenn er keine hat), als JSON oder YAML, mit einer Schaltfläche Kopieren.
 
-Die Extravars eines Knotens enthalten, was die Knoten vor ihm weitergegeben haben, und seine Artefakte, was sein Playbook mit `set_stats` gesammelt hat. Die beiden Schaltflächen folgen den [Rollenoptionen](../config/roles.html#role-options) `showExtravars` und `showArtifacts`. Dieselben Daten liefert `GET /api/v2/job/{id}/node/{nodeId}`, für jeden, der den Job sehen darf.
+Die Extravars eines Knotens enthalten, was die Knoten vor ihm weitergegeben haben, und seine Artefakte, was sein Playbook mit `set_stats` gesammelt hat. Die beiden Schaltflächen folgen den [Rollenoptionen](../repositories/roles.html#role-options) `showExtravars` und `showArtifacts`. Dieselben Daten liefert `GET /api/v2/job/{id}/node/{nodeId}`, für jeden, der den Job sehen darf.
 
 Der Job schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behandelt hat, nach der Regel von AWX; andernfalls ist er erfolgreich.
 

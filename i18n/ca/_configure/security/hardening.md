@@ -5,7 +5,7 @@ parent: Seguretat
 nav_order: 1
 redirect_from:
   - /production/hardening.html
-translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
+translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 ---
 
 # Enduriment
@@ -21,8 +21,7 @@ El compte d'admin, els límits d'inici de sessió, la base de dades, les express
 
 ## El compte d'admin
 
-El compte d'admin local es crea a la primera arrencada a partir d'[`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME)
-i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), el valor predeterminat del qual és `AnsibleForms!123`.
+El compte d'admin local es crea a la primera arrencada a partir d'[`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), el valor predeterminat del qual és `AnsibleForms!123`.
 
 * Un inici de sessió amb la contrasenya predeterminada pública `AnsibleForms!123` l'ha de canviar primer: fins aleshores el servidor respon
   a qualsevol petició excepte el canvi de contrasenya amb `403` (codi `password_change_required`), i el navegador mostra una
@@ -37,8 +36,7 @@ i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), el valor 
 
 ## Límits d'inici de sessió i contrasenyes
 
-L'endevinament de contrasenyes es frena amb tres límits. Els errors es compten a la base de dades, de manera que tots els nodes d'aplicació veuen
-els mateixos intents, i tots els límits s'apliquen sense reiniciar:
+L'endevinament de contrasenyes es frena amb tres límits. Els errors es compten a la base de dades, de manera que tots els nodes d'aplicació veuen els mateixos intents, i tots els límits s'apliquen sense reiniciar:
 
 | Variable | Predeterminat | Què fa |
 |----------|---------|--------------|
@@ -47,17 +45,11 @@ els mateixos intents, i tots els límits s'apliquen sense reiniciar:
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Quant de temps es manté bloquejat un compte, i la finestra en què es compten els errors. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticions per minut des d'una adreça, per node d'aplicació, a l'inici de sessió, el tancament de sessió, la renovació del token i els retorns de l'inici de sessió únic. |
 
-Un compte bloquejat o una adreça retinguda reben `429` amb una capçalera `Retry-After`, abans que es comprovi cap contrasenya i
-tant si el compte existeix com si no; per sobre d'`AUTH_RATE_LIMIT` la resposta també és `429`. Un inici de sessió correcte esborra el
-recompte del compte, i també ho fa un admin que posa la contrasenya de l'usuari. `0` desactiva un límit; `LOGIN_LOCKOUT_MINUTES=0`
-desactiva tant el bloqueig com el límit per adreça.
+Un compte bloquejat o una adreça retinguda reben `429` amb una capçalera `Retry-After`, abans que es comprovi cap contrasenya i tant si el compte existeix com si no; per sobre d'`AUTH_RATE_LIMIT` la resposta també és `429`. Un inici de sessió correcte esborra el recompte del compte, i també ho fa un admin que posa la contrasenya de l'usuari. `0` desactiva un límit; `LOGIN_LOCKOUT_MINUTES=0` desactiva tant el bloqueig com el límit per adreça.
 
-`LOGIN_MAX_FAILURES_PER_IP` i `AUTH_RATE_LIMIT` compten per adreça de client: darrere d'un proxy invers, defineix `TRUST_PROXY`
-perquè l'adreça sigui la del client i no la del proxy, vegeu [Adreces dels clients](../production/reverse-proxy.html#client-addresses).
+`LOGIN_MAX_FAILURES_PER_IP` i `AUTH_RATE_LIMIT` compten per adreça de client: darrere d'un proxy invers, defineix `TRUST_PROXY` perquè l'adreça sigui la del client i no la del proxy, vegeu [Adreces dels clients](../production/reverse-proxy.html#client-addresses).
 
-Una contrasenya local definida a través de l'aplicació, per a un usuari nou, per un admin o pels usuaris que canvien la seva, ha de tenir
-almenys [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) caràcters (`8` per defecte,
-`0` no comprova cap longitud). No pot ser el nom d'usuari ni la contrasenya predeterminada pública. `ADMIN_PASSWORD` no es comprova.
+Una contrasenya local definida a través de l'aplicació, per a un usuari nou, per un admin o pels usuaris que canvien la seva, ha de tenir almenys [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) caràcters (`8` per defecte, `0` no comprova cap longitud). No pot ser el nom d'usuari ni la contrasenya predeterminada pública. `ADMIN_PASSWORD` no es comprova.
 
 ---
 
@@ -98,9 +90,7 @@ Les expressions del servidor s'executen al servidor per a qualsevol usuari que h
 
 Totes dues llistes només cobreixen les funcions auxiliars REST del mateix AnsibleForms; els playbooks s'executen fora i no es filtren.
 
-Des de la 7.3.0 les funcions auxiliars REST comproven el certificat de l'endpoint, com fan totes les altres connexions.
-[`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` desactiva la comprovació: fes-lo servir només per a
-endpoints amb un certificat autosignat.
+Des de la 7.3.0 les funcions auxiliars REST comproven el certificat de l'endpoint, com fan totes les altres connexions. [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` desactiva la comprovació: fes-lo servir només per a endpoints amb un certificat autosignat.
 
 ---
 
@@ -126,10 +116,7 @@ La interfície se serveix amb una capçalera Content-Security-Policy, que limita
 * Permet el que necessita l'aplicació: les expressions locals dels formularis avaluades al navegador (`'unsafe-eval'`), els estils
   en línia, imatges de qualsevol URL (imatges de formularis i de categories), i els workers de l'editor de codi.
 
-[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) és `1` per defecte i s'hi hauria de
-quedar. Amb `0` la política s'envia com a `Content-Security-Policy-Report-Only`: la consola del navegador llista el que
-bloquejaria, i no es bloqueja res. Fes servir `0` només per a una configuració que encara no pot funcionar amb la política, com ara un proxy invers
-que injecta un script propi. Un canvi a la pàgina de configuració s'aplica sense reiniciar.
+[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) és `1` per defecte i s'hi hauria de quedar. Amb `0` la política s'envia com a `Content-Security-Policy-Report-Only`: la consola del navegador llista el que bloquejaria, i no es bloqueja res. Fes servir `0` només per a una configuració que encara no pot funcionar amb la política, com ara un proxy invers que injecta un script propi. Un canvi a la pàgina de configuració s'aplica sense reiniciar.
 
 ---
 
@@ -152,15 +139,13 @@ Aquestes funcions estan desactivades per defecte. Activa-les només quan les fac
 * [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : l'[assistent de xat](../chat/). Les definicions dels formularis
   i els valors que s'estan omplint s'envien al proveïdor de models configurat.
 
-[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funciona al revés: és `enforce`
-per defecte, de manera que el servidor rebutja un llançament els valors del qual incompleixen les regles del formulari, inclosos els llançaments per l'API REST.
-Deixa-la així: `log` només registra el que es rebutjaria i `off` no comprova res, vegeu [Validació del llançament](../launch-validation/).
+[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funciona al revés: és `enforce` per defecte, de manera que el servidor rebutja un llançament els valors del qual incompleixen les regles del formulari, inclosos els llançaments per l'API REST. Deixa-la així: `log` només registra el que es rebutjaria i `off` no comprova res, vegeu [Validació del llançament](../launch-validation/).
 
 ---
 
 ## Opcions de rol
 
-Algunes opcions de rol de [config.yaml](../config/roles.html) donen més del que suggereix el seu nom. Concedeix-les amb cura:
+Algunes [opcions de rol](../repositories/roles.html#role-options) donen més del que suggereix el seu nom. Concedeix-les amb cura:
 
 | Opció | Per què importa |
 |--------|----------------|
@@ -176,10 +161,6 @@ Algunes opcions de rol de [config.yaml](../config/roles.html) donen més del que
 | `allowFileUploads` | Permet a l'usuari pujar fitxers mitjançant els camps de fitxer d'un formulari. Activada per a tots els usuaris tret que un rol la desactivi. |
 | `allowChat`, `allowMcp` | Permeten a l'usuari fer servir l'assistent de xat i el servidor MCP, quan estan activats. `allowChat` està activada per a tots els usuaris tret que un rol la desactivi, i `allowMcp` segueix `allowChat` tret que un rol la defineixi. |
 
-Un usuari sense el rol `admin` no rep cap de les opcions de nivell d'admin de més amunt tret que un rol les hi doni. Quan el rol `admin`
-no defineix cap opció, els seus usuaris reben `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`,
-`allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` i `allowScheduledJobs`. `allowApiTokens` i
-`extendedTokenExpiration` continuen desactivades fins i tot per al rol `admin`: defineix-les als rols que les necessiten.
+Un usuari sense el rol `admin` no rep cap de les opcions de nivell d'admin de més amunt tret que un rol les hi doni. Quan el rol `admin` no defineix cap opció, els seus usuaris reben `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` i `allowScheduledJobs`. `allowApiTokens` i `extendedTokenExpiration` continuen desactivades fins i tot per al rol `admin`: defineix-les als rols que les necessiten.
 
-Quan diversos rols d'un usuari defineixen la mateixa opció, guanya `false`. Les opcions del rol `default` només completen les opcions
-que no defineix cap dels rols propis de l'usuari; mai no les anul·len.
+Quan diversos rols d'un usuari defineixen la mateixa opció, guanya `false`. Les opcions del rol `default` només completen les opcions que no defineix cap dels rols propis de l'usuari; mai no les anul·len.

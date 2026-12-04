@@ -3,7 +3,7 @@ layout: default
 title: Entra ID
 parent: Authentification
 nav_order: 3
-translated_from: c5dad595f7df36cfd31a902ad0a44c7b5bb02f4e
+translated_from: 35447b06936a95d9fe4bc14f5b0959b6751b2a74
 ---
 
 # Entra ID
@@ -28,8 +28,7 @@ Avec un fournisseur Entra ID activé, la page de connexion affiche un bouton Ent
 4. Les groupes sont filtrés avec le **Filtre de groupe** sur leur nom d'affichage, et chaque groupe conservé est stocké deux fois,
    comme `azuread/<object id>` et comme `azuread/<display name>`.
 
-Le nom d'utilisateur est le claim `upn` du token, par ex. `jdoe@example.com`, ou le claim `preferred_username` quand le token
-n'a pas de `upn` ; pour un compte professionnel, les deux contiennent la même valeur.
+Le nom d'utilisateur est le claim `upn` du token, par ex. `jdoe@example.com`, ou le claim `preferred_username` quand le token n'a pas de `upn` ; pour un compte professionnel, les deux contiennent la même valeur.
 
 ---
 
@@ -44,16 +43,11 @@ AnsibleForms a besoin d'une inscription d'application dans le Entra admin center
    et accordez-leur le consentement administrateur.
 4. Sur la page **Overview**, notez l'**Application (client) ID** et le **Directory (tenant) ID**.
 
-L'URI de redirection est l'adresse à laquelle les utilisateurs accèdent à AnsibleForms, suivie de `/api/v2/auth/entraid/callback`.
-Avec [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, il devient
-`https://af.example.com/forms/api/v2/auth/entraid/callback`. Il doit correspondre exactement à l'**URI de redirection** de l'identifiant
-du fournisseur.
+L'URI de redirection est l'adresse à laquelle les utilisateurs accèdent à AnsibleForms, suivie de `/api/v2/auth/entraid/callback`. Avec [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, il devient `https://af.example.com/forms/api/v2/auth/entraid/callback`. Il doit correspondre exactement à l'**URI de redirection** de l'identifiant du fournisseur.
 
-Jusqu'à la 7.2.0, le chemin était `/api/v2/auth/azureadoauth2/callback`. Il fonctionne toujours depuis la 7.3.0, si bien qu'une inscription existante
-n'a pas besoin d'être modifiée ; un identifiant avec une **URI de redirection** vide utilise le nouveau chemin, ajoutez-le donc alors à l'inscription.
+Jusqu'à la 7.2.0, le chemin était `/api/v2/auth/azureadoauth2/callback`. Il fonctionne toujours depuis la 7.3.0, si bien qu'une inscription existante n'a pas besoin d'être modifiée ; un identifiant avec une **URI de redirection** vide utilise le nouveau chemin, ajoutez-le donc alors à l'inscription.
 
-AnsibleForms lit les groupes depuis Graph et n'utilise pas de claim de groupes dans le token, donc aucun claim de groupe n'a besoin
-d'être configuré sur l'inscription.
+AnsibleForms lit les groupes depuis Graph et n'utilise pas de claim de groupes dans le token, donc aucun claim de groupe n'a besoin d'être configuré sur l'inscription.
 
 ---
 
@@ -77,30 +71,20 @@ L'identifiant contient l'inscription d'application, donc seul un admin peut l'aj
 | Secret client | La valeur du secret client, stockée chiffrée ou lue depuis un [coffre de secrets](../secret-stores/) |
 | URI de redirection | Telle qu'inscrite, par ex. `https://af.example.com/api/v2/auth/entraid/callback`. Vide : l'URL de l'application et le chemin de callback |
 
-Un identifiant avec un ID de tenant vide est refusé à l'enregistrement. Les endpoints multi-tenant `common`, `organizations`
-et `consumers` sont refusés à l'enregistrement du fournisseur qui référence l'identifiant, car ils laisseraient se connecter les utilisateurs de n'importe quel
-tenant Microsoft. À la connexion, le serveur vérifie aussi que le token provient du tenant configuré. Un fournisseur
-enregistré auparavant sans ID de tenant ne connecte personne : tant que l'ID de tenant n'est pas renseigné, le serveur journalise
-`Could not enable Microsoft Entra ID: set the tenant id to your tenant ('' would let any Microsoft tenant log in)`.
+Un identifiant avec un ID de tenant vide est refusé à l'enregistrement. Les endpoints multi-tenant `common`, `organizations` et `consumers` sont refusés à l'enregistrement du fournisseur qui référence l'identifiant, car ils laisseraient se connecter les utilisateurs de n'importe quel tenant Microsoft. À la connexion, le serveur vérifie aussi que le token provient du tenant configuré. Un fournisseur enregistré auparavant sans ID de tenant ne connecte personne : tant que l'ID de tenant n'est pas renseigné, le serveur journalise `Could not enable Microsoft Entra ID: set the tenant id to your tenant ('' would let any Microsoft tenant log in)`.
 
-Jusqu'à la 7.2.0, le tenant, l'ID client, le secret et l'URL de redirection étaient des champs du fournisseur. La mise à jour vers la 7.3.0 les déplace dans un
-identifiant nommé `<provider>-sso`, voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials).
-Choisissez un identifiant pour chaque nouveau fournisseur : le serveur accepte toujours un fournisseur d'avant la 7.3.0 avec son propre ID client et son propre secret,
-qui se connecte avec eux jusqu'à ce qu'un identifiant soit choisi.
+Jusqu'à la 7.2.0, le tenant, l'ID client, le secret et l'URL de redirection étaient des champs du fournisseur. La mise à jour vers la 7.3.0 les déplace dans un identifiant nommé `<provider>-sso`, voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials). Choisissez un identifiant pour chaque nouveau fournisseur : le serveur accepte toujours un fournisseur d'avant la 7.3.0 avec son propre ID client et son propre secret, qui se connecte avec eux jusqu'à ce qu'un identifiant soit choisi.
 
-Un seul fournisseur Entra ID est activé à la fois, celui avec lequel le bouton Entra ID connecte. **Activer** dans le menu de ligne d'un autre,
-ou son interrupteur **Activé**, désactive les autres du même type ; la colonne **Activé** de la liste montre lequel est utilisé. Un fournisseur
-peut aussi passer la page de connexion, voir [Basculer l'authentification unique](./#switching-single-sign-on). L'enregistrement l'applique immédiatement, sans redémarrage.
+Un seul fournisseur Entra ID est activé à la fois, celui avec lequel le bouton Entra ID connecte. **Activer** dans le menu de ligne d'un autre, ou son interrupteur **Activé**, désactive les autres du même type ; la colonne **Activé** de la liste montre lequel est utilisé. Un fournisseur peut aussi passer la page de connexion, voir [Basculer l'authentification unique](./#switching-single-sign-on). L'enregistrement l'applique immédiatement, sans redémarrage.
 
 ---
 
 ## Correspondance avec les rôles
 
-Dans config.yaml, un groupe Entra ID est `entraid/<object id>` ou `entraid/<display name>`, et un utilisateur est `entraid/<upn>`.
-L'object id est unique dans le tenant, c'est donc le choix le plus sûr ; un nom d'affichage est plus lisible :
+Dans un [rôle](../repositories/roles.html), un groupe Entra ID est `entraid/<object id>` ou `entraid/<display name>`, et un utilisateur est `entraid/<upn>`. L'object id est unique dans le tenant, c'est donc le choix le plus sûr ; un nom d'affichage est plus lisible :
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -112,14 +96,7 @@ roles:
       - entraid/jdoe@example.com
 ```
 
-Jusqu'à la 7.2.0, le préfixe était `azuread/`. Dans un rôle, il correspond toujours aux mêmes membres depuis la 7.3.0 et sera supprimé dans la 8.0 ; l'éditeur
-de rôles écrit `entraid/`. Seuls les rôles acceptent `entraid/` : les groupes de l'utilisateur sont stockés comme `azuread/<object id>` et
-`azuread/<display name>`, et la page de profil et l'extravar `ansibleforms_user` les affichent ainsi. Un **Filtre de groupe** comme `^AF-` ne garde que les groupes qu'utilisent vos rôles ; voir [Rôles](../config/roles.html). Depuis la 7.1.0,
-le jeton de connexion ne transporte plus les groupes, sa taille n'augmente donc plus avec eux. Le filtre reste utile pour
-les utilisateurs membres de nombreux groupes : moins de groupes sont comparés aux rôles à chaque connexion, et la
-[fiche d'annuaire](../users-and-groups/directory.html) de l'utilisateur ne liste que les groupes qui comptent. Avant la 7.1.0,
-un utilisateur membre d'une centaine de groupes ou plus en a besoin pour voir le moindre formulaire, voir
-[Formulaires et jobs vides après une authentification unique](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
+Jusqu'à la 7.2.0, le préfixe était `azuread/`. Dans un rôle, il correspond toujours aux mêmes membres depuis la 7.3.0 et sera supprimé dans la 8.0 ; l'éditeur de rôles écrit `entraid/`. Seuls les rôles acceptent `entraid/` : les groupes de l'utilisateur sont stockés comme `azuread/<object id>` et `azuread/<display name>`, et la page de profil et l'extravar `ansibleforms_user` les affichent ainsi. Un **Filtre de groupe** comme `^AF-` ne garde que les groupes qu'utilisent vos rôles ; voir [Rôles](../repositories/roles.html). Depuis la 7.1.0, le jeton de connexion ne transporte plus les groupes, sa taille n'augmente donc plus avec eux. Le filtre reste utile pour les utilisateurs membres de nombreux groupes : moins de groupes sont comparés aux rôles à chaque connexion, et la [fiche d'annuaire](../users-and-groups/directory.html) de l'utilisateur ne liste que les groupes qui comptent. Avant la 7.1.0, un utilisateur membre d'une centaine de groupes ou plus en a besoin pour voir le moindre formulaire, voir [Formulaires et jobs vides après une authentification unique](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
 
 ---
 
@@ -132,8 +109,7 @@ Le serveur connecte les utilisateurs sur `https://login.microsoftonline.com` et 
 | [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) | L'autorité de connexion, pour un cloud national comme `https://login.microsoftonline.us` |
 | [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) | L'endpoint Graph depuis lequel les groupes sont lus, comme `https://graph.microsoft.us` |
 
-Les deux prennent une URI de base sans barre oblique finale, et sont nouvelles dans la 7.3.0. `AZURE_AUTHORITY_URI` et `AZURE_GRAPH_URI` sont toujours lues
-lorsqu'elles ne sont pas définies, avec un avertissement dans le journal, et seront supprimées dans la 8.0. Le serveur doit pouvoir joindre Graph : une connexion échoue quand les groupes ne peuvent pas être lus.
+Les deux prennent une URI de base sans barre oblique finale, et sont nouvelles dans la 7.3.0. `AZURE_AUTHORITY_URI` et `AZURE_GRAPH_URI` sont toujours lues lorsqu'elles ne sont pas définies, avec un avertissement dans le journal, et seront supprimées dans la 8.0. Le serveur doit pouvoir joindre Graph : une connexion échoue quand les groupes ne peuvent pas être lus.
 
 ---
 

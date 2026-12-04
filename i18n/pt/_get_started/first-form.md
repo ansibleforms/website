@@ -2,7 +2,7 @@
 layout: default
 title: O seu primeiro formulário
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
 ---
 
 # O seu primeiro formulário
@@ -22,9 +22,7 @@ Este tutorial parte de uma instalação nova, consulte [Instalação](installati
 
 ## 1. Inicie sessão
 
-Abra o AnsibleForms num navegador e inicie sessão como administrador.
-
-A conta predefinida é `admin` / `AnsibleForms!123` (ou os seus valores de [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); abre-se a página **Formulários**:
+Abra o AnsibleForms num navegador e inicie sessão como administrador. A conta predefinida é `admin` / `AnsibleForms!123` (ou os seus valores de [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); abre-se a página **Formulários**:
 
 ![A página Formulários, com formulários de exemplo](assets/screenshots/dashboard.jpg)
 
@@ -48,8 +46,7 @@ Um formulário `ansible` executa um playbook da pasta de playbooks, por isso o p
 
 O playbook lê quatro variáveis. O formulário que vai criar a seguir envia-lhas como extravars, uma por campo.
 
-Coloque o ficheiro na pasta `playbooks` da pasta persistente
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crie a pasta se ainda não existir:
+Coloque o ficheiro na pasta `playbooks` da pasta persistente ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crie a pasta se ainda não existir:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -171,8 +168,7 @@ O formulário usa quatro tipos de campo:
 
 `vm_size` mostra as duas colunas, `size` e `cpus`, e envia `size`, a primeira; `valueColumn` escolhe outra.
 
-`roles: [default]` permite que qualquer utilizador com sessão iniciada execute o formulário, e `categories: [Default]` coloca-o na categoria que o
-`config.yaml` predefinido define.
+`roles: [default]` permite que qualquer utilizador com sessão iniciada execute o formulário, e `categories: [Default]` coloca-o na [categoria `Default`](repositories/categories.html#category-fields), que existe sempre.
 
 {: .note }
 > Também pode copiar `hello-world.yaml` para [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) e [validá-lo no VS Code](faq.html#vs-code-validation-for-form-files).
@@ -181,10 +177,7 @@ O formulário usa quatro tipos de campo:
 
 ## 4. Lance-o
 
-Abra o formulário a partir da página **Formulários**: clique em **Formulários** no menu superior e escolha **Hello world** na categoria **Default**.
-
-Preencha o seu nome e altere os outros campos, se quiser. Clique em **Mostrar extravars** para ver o que o playbook vai
-receber e depois clique em **Submeter**:
+Abra o formulário a partir da página **Formulários**: clique em **Formulários** no menu superior e escolha **Hello world** na categoria **Default**. Preencha o seu nome e altere os outros campos, se quiser. Clique em **Mostrar extravars** para ver o que o playbook vai receber e depois clique em **Submeter**:
 
 ![Um formulário](assets/screenshots/form.jpg)
 
@@ -206,8 +199,7 @@ O aviso sobre o localhost implícito é normal sem um inventário; um formulári
 
 Cada lançamento é guardado como uma tarefa. Clique em **Tarefas** no menu superior: a nova tarefa está no topo de **Todas as tarefas**.
 
-Clique na tarefa para voltar a ver a sua saída, e em **Mostrar extravars** para ver o que foi enviado. Os ícones à frente de cada tarefa
-relançam-na ou eliminam-na:
+Clique na tarefa para voltar a ver a sua saída, e em **Mostrar extravars** para ver o que foi enviado. Os ícones à frente de cada tarefa relançam-na ou eliminam-na:
 
 ![O histórico de tarefas](assets/screenshots/job-output.jpg)
 
@@ -220,5 +212,5 @@ Desenvolva este formulário com as páginas de referência:
 * **[Formulários](forms/)** : todas as propriedades de um formulário, templates em runners, formulários de workflow, pontos de aprovação e notificações
 * **[Campos de formulário](formfields/)** : todos os tipos de campo, com validação, dependências e disposição
 * **[Expressões](expressions/)** : preencha campos a partir de APIs REST, bases de dados e ficheiros
-* **[Funções](config/roles.html)** e **[categorias](config/categories.html)** em `config.yaml` : decida quem vê cada formulário
+* **[Funções](repositories/roles.html)** e **[categorias](repositories/categories.html)** : decida quem vê cada formulário, e onde
 * **[Como funciona](how-it-works.html)** : o que acontece por trás de um lançamento e onde tudo fica guardado

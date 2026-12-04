@@ -2,7 +2,7 @@
 layout: default
 title: Resolução de problemas
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Resolução de problemas
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Porque acontece**
 
-A configuração base (`config.yaml`) não pôde ser lida ou não é válida. O `<reason>` diz qual o caso:
+A configuração base (as funções, as categorias e as constantes) não pôde ser lida ou não é válida. O `<reason>` diz qual o caso:
 
 | Motivo | Causa |
 |--------|-------|
@@ -187,7 +187,7 @@ A configuração base (`config.yaml`) não pôde ser lida ou não é válida. O 
 
 **Como corrigir**
 
-Corrija o ficheiro indicado por [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), ou o ficheiro que dá a chave no repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes**. Quando faltam ficheiros, faça com que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apontem para um local persistente com permissão de escrita. Consulte [config.yaml](config/) para a estrutura.
+Corrija o ficheiro que dá a chave no repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes**, ou o ficheiro indicado por [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quando nenhum repositório a contém. Quando faltam ficheiros, faça com que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apontem para um local persistente com permissão de escrita. Consulte [Funções](repositories/roles.html), [Categorias](repositories/categories.html) e [Constantes](repositories/constants.html) para a estrutura.
 
 ---
 
@@ -215,7 +215,7 @@ Existe um ficheiro de formulário, mas um utilizador não vê o formulário no p
 
 **Porque acontece**
 
-Um utilizador só vê um formulário quando uma das `roles` do formulário é uma das funções do utilizador; os administradores veem todos os formulários. Todos os utilizadores têm a função `default`, por isso um formulário com `roles: [default]` é visível para todos. As funções de um utilizador vêm dos grupos e dos utilizadores listados em `roles` no `config.yaml`. Um formulário sem `categories` aparece em **Default**, por isso falta nas outras categorias, embora continue listado em **Todos os formulários**. Por fim, um formulário que falha a validação é ignorado. O painel mostra então um botão **This config has Warnings or Errors**, que abre mensagens como:
+Um utilizador só vê um formulário quando uma das `roles` do formulário é uma das funções do utilizador; os administradores veem todos os formulários. Todos os utilizadores têm a função `default`, por isso um formulário com `roles: [default]` é visível para todos. As funções de um utilizador vêm dos grupos e dos utilizadores que cada [função](repositories/roles.html) lista. Um formulário sem `categories` aparece em **Default**, por isso falta nas outras categorias, embora continue listado em **Todos os formulários**. Por fim, um formulário que falha a validação é ignorado. O painel mostra então um botão **This config has Warnings or Errors**, que abre mensagens como:
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Como corrigir**
 
-Abra o painel de avisos e corrija o que lá está listado. Verifique as funções do utilizador em [Permissões](profile/permissions.html) no perfil, e as `roles` e `categories` do formulário. Consulte [Funções](config/roles.html) e [Categorias](config/categories.html). Quando dois ficheiros definem o mesmo nome de formulário, ganha o primeiro que for carregado.
+Abra o painel de avisos e corrija o que lá está listado. Verifique as funções do utilizador em [Permissões](profile/permissions.html) no perfil, e as `roles` e `categories` do formulário. Consulte [Funções](repositories/roles.html) e [Categorias](repositories/categories.html). Quando dois ficheiros definem o mesmo nome de formulário, ganha o primeiro que for carregado.
 
 ---
 
@@ -377,7 +377,7 @@ Uma das funções do utilizador define a opção de função `allowLogin` como `
 
 **Como corrigir**
 
-Remova `allowLogin: false` da função, ou retire o utilizador dessa função. Consulte [Funções](config/roles.html).
+Remova `allowLogin: false` da função, ou retire o utilizador dessa função. Consulte [Funções](repositories/roles.html).
 
 ---
 

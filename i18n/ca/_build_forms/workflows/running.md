@@ -3,7 +3,7 @@ layout: default
 title: Executar un workflow
 parent: Workflows
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # Executar un workflow
@@ -59,7 +59,7 @@ Una tasca de workflow s'executa al servidor d'AnsibleForms, i cada node de playb
 - **Mostra les extravars** i **Mostra els artefactes**, a la capçalera de cada node a la sortida i al diàleg que s'obre des del graf,
   mostren les extravars i els artefactes propis d'aquest node (`{}` si no en té), en JSON o YAML, amb un botó Copia.
 
-Les extravars d'un node contenen el que li han passat els nodes anteriors, i els seus artefactes, el que el seu playbook ha recollit amb `set_stats`. Els dos botons segueixen les [opcions de rol](../config/roles.html#role-options) `showExtravars` i `showArtifacts`. Les mateixes dades s'obtenen de `GET /api/v2/job/{id}/node/{nodeId}`, per a qualsevol que pugui veure la tasca.
+Les extravars d'un node contenen el que li han passat els nodes anteriors, i els seus artefactes, el que el seu playbook ha recollit amb `set_stats`. Els dos botons segueixen les [opcions de rol](../repositories/roles.html#role-options) `showExtravars` i `showArtifacts`. Les mateixes dades s'obtenen de `GET /api/v2/job/{id}/node/{nodeId}`, per a qualsevol que pugui veure la tasca.
 
 La tasca falla quan un node ha fallat i res no ho ha gestionat, segons la regla d'AWX; si no, té èxit.
 

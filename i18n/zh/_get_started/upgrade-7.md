@@ -3,7 +3,7 @@ layout: default
 title: 升级到 v7
 parent: 升级
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # 升级到 v7
@@ -268,6 +268,7 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 | 配置种子中带有自己的 `token`，或 `username` 和 `password` 的运行器（自 7.3.0 起） | `credentials` 部分中与运行器种类相同的凭据，其服务器写在 `url` 中，由运行器用 `credential:` 引用。在此期间，种子会创建一个以该运行器命名的凭据。 |
 | 配置种子 `settings:` 中的邮件键（`mail_server`、`mail_port`、`mail_secure`、`mail_username`、`mail_password`、`mail_from`）（自 7.6.0 起） | `notification_channels:` 下的邮件通道，带有 `credentials` 部分中的 smtp 凭据，中继时则使用其自身的 `server`、`port` 和 `secure`。在此期间，种子会将它们转换为邮件通道 `default`。参见 [邮件](notification-channels/mail.html)。 |
 | `GET` 和 `PUT /api/v2/settings/config` 中的 `forms_yaml`（自 7.6.0 起） | `config_yaml`。带 `forms_yaml` 的 `PUT` 仍然有效，并会记录一条警告。 |
+| 仓库中带 `roles:`、`categories:` 或 `constants:` 的 `config.yaml`（自 7.8.0 起） | 每个键放在单独的文件中，例如 `roles.yaml` 保存 `controller_roles:`。7.x 对没有文件给出的键仍会读取它，并记录警告；8.0 不再读取。参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。 |
 
 自 7.3.0 起不再读取 `ENABLE_SSO` 和 `SSO_AUTO_LOGIN`。7.3 首次启动时会把它们迁移一次：`ENABLE_SSO=0` 会禁用所有 SSO 提供方，`SSO_AUTO_LOGIN=1` 会在唯一启用的提供方上勾选 **跳过登录页**。之后它们会被忽略：只要它们仍被设置，每次启动都会记录一条警告，每个提供方在 **访问 → SSO** 下都有 **已启用** 和 **跳过登录页**。
 

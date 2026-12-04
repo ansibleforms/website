@@ -3,7 +3,7 @@ layout: default
 title: ジョブの追跡
 parent: ジョブ
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # ジョブの追跡
@@ -55,7 +55,7 @@ AWX、AAP、Ascender、Jenkins、Semaphore、Rundeck で実行されたジョブ
 
 ツールバーの左端にある **すべて折りたたむ** ボタンは、出力のすべてのセクション (各プレイとタスク) を折りたたみ、**すべて展開** に変わります。 **すべて展開** で再び展開されます。
 
-**Extravars を表示** には `showExtravars` ロールオプションが、 **Artifacts を表示** には `showArtifacts` ロールオプションが必要です ( [ロールオプション](../config/roles.html#role-options) を参照)。パスワードフィールドの値と、[`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) に一致するキーの値はマスクされます。
+**Extravars を表示** には `showExtravars` ロールオプションが、 **Artifacts を表示** には `showArtifacts` ロールオプションが必要です ( [ロールオプション](../repositories/roles.html#role-options) を参照)。パスワードフィールドの値と、[`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) に一致するキーの値はマスクされます。
 
 フィルターは [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) で設定し、既定値は `\[low\]` です。出力の多いタスクの名前に `[low]` を入れておくと、 **フィルターを適用** でそのタスクとその行が非表示になります。
 

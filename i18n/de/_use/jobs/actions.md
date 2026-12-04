@@ -3,7 +3,7 @@ layout: default
 title: Job-Aktionen
 parent: Jobs
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Job-Aktionen
@@ -29,7 +29,7 @@ Der Job erscheint auch auf der Seite **Jobs**, wo Sie ihn später verfolgen kön
 
 ### Wer ein Formular starten kann
 
-Ein Formular wird für Benutzer aufgelistet und kann von ihnen gestartet werden, die eine der [Rollen](../config/roles.html) in seiner Liste `roles` haben. Die Rolle `default`, die jeder Benutzer hat, macht ein Formular für alle verfügbar, die sich anmelden können.
+Ein Formular wird für Benutzer aufgelistet und kann von ihnen gestartet werden, die eine der [Rollen](../repositories/roles.html) in seiner Liste `roles` haben. Die Rolle `default`, die jeder Benutzer hat, macht ein Formular für alle verfügbar, die sich anmelden können.
 
 ### Vor dem Senden
 

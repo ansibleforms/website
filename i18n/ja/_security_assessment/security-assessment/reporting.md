@@ -2,7 +2,7 @@
 layout: default
 title: 脆弱性の報告
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # 脆弱性の報告
@@ -36,7 +36,7 @@ AnsibleForms は認証情報や Vault のトークンを保持しているため
 * 攻撃者が得られるもの: ほかのユーザーのデータ、実行を許可されていない playbook、ホスト、または管理者権限。
 * バージョンとデプロイ方法: Docker、Kubernetes、またはネイティブインストール。
 * 再現手順、またはそれを引き起こすリクエスト。
-* サインインしたユーザーが必要かどうか、必要な場合はどの [ロールオプション](../config/roles.html) か。
+* サインインしたユーザーが必要かどうか、必要な場合はどの [ロールオプション](../repositories/roles.html) か。
 
 ---
 

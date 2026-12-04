@@ -3,7 +3,7 @@ layout: default
 title: Acciones de trabajo
 parent: Trabajos
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Acciones de trabajo
@@ -29,7 +29,7 @@ El trabajo aparece también en la página **Trabajos**, donde puedes seguirlo m�
 
 ### Quién puede lanzar un formulario
 
-Un formulario se lista, y se puede lanzar, para los usuarios que tienen uno de los [roles](../config/roles.html) de su lista `roles`. El rol `default`, que tienen todos los usuarios, pone un formulario a disposición de todo el que pueda iniciar sesión.
+Un formulario se lista, y se puede lanzar, para los usuarios que tienen uno de los [roles](../repositories/roles.html) de su lista `roles`. El rol `default`, que tienen todos los usuarios, pone un formulario a disposición de todo el que pueda iniciar sesión.
 
 ### Antes de enviar
 

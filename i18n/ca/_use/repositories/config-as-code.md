@@ -3,7 +3,9 @@ layout: default
 title: Configuració a git
 parent: Repositoris Git
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # Configuració a git
@@ -49,18 +51,21 @@ Un repositori conté un tipus en qualsevol fitxer YAML, amb qualsevol nom i a qu
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | un mapa, per al que l'aplicació només en té un; el dona un fitxer com a màxim |
 | `controller_users:` | una llista d'usuaris, cadascun identificat pel seu `type` (local si s'omet) i el seu `username` |
 | `controller_disclaimer:` | una llista de versions, cadascuna identificada per la seva `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | els rols, les categories i les constants, en el seu format habitual |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | els rols i les categories com a llistes, les constants com un sol mapa: vegeu [Rols](roles.html), [Categories](categories.html), [Constants](constants.html) |
 | qualsevol altra clau `controller_` | una llista d'entrades, cadascuna identificada pel seu `name` |
 
 Un objecte s'identifica pel seu nom dins del seu tipus, mai pel seu fitxer: una entrada moguda a un altre fitxer conserva el seu objecte. Una clau simple (`credentials:`, el `roles:` d'un fitxer de requisits de Galaxy, el `labels:` d'un fitxer de variables) no és de cap tipus, i l'aplicació mai no la llegeix ni l'escriu. Un formulari mai no és el fitxer d'un tipus, i una clau d'un tipus per al qual no es fa servir el repositori es deixa tal com és, amb una indicació a la sortida del pull.
 
 ### Rols, categories i constants
 
-Aquests tres mantenen el format de `config.yaml`, ara cadascun sota la seva pròpia clau, en un tipus d'ús propi (un repositori cadascun).
+Cadascun dels tres és un tipus d'ús propi, que té com a màxim un repositori, i té la seva pròpia pàgina: [Rols](roles.html), [Categories](categories.html) i [Constants](constants.html).
 
-Cadascun es llegeix dels fitxers del seu repositori que donen la seva clau al nivell superior, amb qualsevol nom i a qualsevol carpeta; un fitxer pot donar-ne tots tres. Cadascun pot repartir-se en diversos fitxers, amb cada rol, categoria o constant donat una sola vegada: el Dissenyador mostra els fitxers de les categories i de les constants al costat dels seus editors, on pots afegir una carpeta o un fitxer i suprimir-ne un. Sense repositori, els seus fitxers van a la carpeta local de formularis. Quan cap fitxer no la dona, encara es llegeix el `config.yaml` del repositori, amb les seves claus simples `roles:`, `categories:` i `constants:`: això és obsolet des de la 7.8.0 i ja no es llegeix a la 8.0, i el log del servidor, la sortida del pull i la pàgina del repositori ho indiquen. Mou cada clau a un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`.
+Cadascun es llegeix dels fitxers del seu repositori que donen la seva clau al nivell superior, amb qualsevol nom i a qualsevol carpeta; un fitxer pot donar-ne tots tres. Cadascun pot repartir-se en diversos fitxers, amb cada rol, categoria o constant donat una sola vegada: el Dissenyador mostra els fitxers de les categories i de les constants al costat dels seus editors, on pots afegir una carpeta o un fitxer i suprimir-ne un. Una clau que no conté cap repositori es queda en local: els rols a la configuració base, la seva còpia a la base de dades o el fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), i les categories i les constants en fitxers de les seves carpetes locals, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Una clau que no conté cap repositori ve de la configuració base, com abans: la seva còpia a la base de dades, o el fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). L'interruptor **Utilitzar per a la configuració ?** d'abans ha desaparegut: una instància actualitzada dona **Rols**, **Categories** i **Constants** al repositori que el tenia. El config seed, les entrades `controller_repositories:` d'un repositori i l'API encara accepten `use_for_config` com a àlies obsolet dels tres, amb un avís.
+{: .note }
+> Un `config.yaml` existent encara es llegeix a la 7.x. El d'un repositori, amb les seves claus simples `roles:`, `categories:` i `constants:`, es llegeix per a una clau que cap fitxer no dona: obsolet des de la 7.8.0 i ja no es llegeix a la 8.0, com indiquen el log del servidor, la sortida del pull i la pàgina del repositori. Mou cada clau a un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. Des de la 7.9.0 el `config.yaml` local passa les seves categories i constants a les seves carpetes locals en arrencar, i conserva els rols que cap repositori no conté.
+
+L'interruptor **Utilitzar per a la configuració ?** d'abans ha desaparegut: una instància actualitzada dona **Rols**, **Categories** i **Constants** al repositori que el tenia. El config seed, les entrades `controller_repositories:` d'un repositori i l'API encara accepten `use_for_config` com a àlies obsolet dels tres, amb un avís.
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Cada rol es comprova per separat: un que no és vàlid es rebutja sol, i els altres se serveixen. Els rols es poden repartir en diversos fitxers, i se serveixen en l'ordre dels seus fitxers. Vegeu [Rols](../config/roles.html).
+Cada rol es comprova per separat: un que no és vàlid es rebutja sol, i els altres se serveixen. Els rols es poden repartir en diversos fitxers, i se serveixen en l'ordre dels seus fitxers. Vegeu [Rols](roles.html), [Categories](categories.html) i [Constants](constants.html) per als seus camps.
 
 ### Programacions
 

@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Authentifizierung
 nav_order: 4
-translated_from: 5451df911884021544dea5ffbaa7228a7a4435ef
+translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
 ---
 
 # OIDC
@@ -28,8 +28,7 @@ Ist ein OIDC-Anbieter aktiviert, zeigt die Anmeldeseite unter **Anmelden** eine 
 4. Der Benutzername ist der Claim `preferred_username`, und jeder Wert des Claims `groups`, der den
    **Gruppenfilter** passiert, wird zu einer Gruppe `oidc/<value>`.
 
-AnsibleForms fordert die Scopes `openid profile email` an; die Scopes sind nicht konfigurierbar. Das Abmelden von AnsibleForms
-schickt den Browser außerdem zum End-Session-Endpunkt des Anbieters, sofern der Anbieter einen veröffentlicht.
+AnsibleForms fordert die Scopes `openid profile email` an; die Scopes sind nicht konfigurierbar. Das Abmelden von AnsibleForms schickt den Browser außerdem zum End-Session-Endpunkt des Anbieters, sofern der Anbieter einen veröffentlicht.
 
 {: .note }
 > OIDC wurde mit Keycloak getestet. Andere Anbieter funktionieren, wenn sie die folgenden Anforderungen erfüllen.
@@ -53,8 +52,7 @@ Der Anbieter muss OpenID Connect Discovery und einen vertraulichen Client für A
 
 ## Beispiel für Keycloak
 
-Dieses Beispiel verwendet ein Realm `example` auf `https://keycloak.example.com`; der Issuer ist dann
-`https://keycloak.example.com/realms/example`. In diesem Realm:
+Dieses Beispiel verwendet ein Realm `example` auf `https://keycloak.example.com`; der Issuer ist dann `https://keycloak.example.com/realms/example`. In diesem Realm:
 
 1. Erstellen Sie unter **Clients** einen OpenID Connect-Client mit der Client-ID `ansibleforms`. Schalten Sie **Client authentication** ein,
    behalten Sie **Standard flow** bei und setzen Sie **Valid redirect URIs** auf `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -86,26 +84,20 @@ Die Anmeldedaten enthalten den Client, daher kann nur ein Admin sie hinzufügen 
 | Client-Secret | Das Client-Secret, verschlüsselt gespeichert oder aus einem [Secret Store](../secret-stores/) gelesen |
 | Umleitungs-URI | Wie registriert, z. B. `https://af.example.com/api/v2/auth/oidc/callback`. Leer: die URL der App und der Callback-Pfad |
 
-Bis 7.2.0 waren Issuer, Client-ID, Secret und Umleitungs-URL Felder des Anbieters. Das Upgrade auf 7.3.0 verschiebt sie in
-Anmeldedaten namens `<provider>-sso`, siehe [Adressen in Anmeldedaten](../credentials/types.html#addresses-in-credentials).
-Wählen Sie für jeden neuen Anbieter Anmeldedaten: Der Server akzeptiert weiterhin einen Anbieter mit eigener Client-ID und eigenem Secret aus der Zeit
-vor 7.3.0, der sich damit anmeldet, bis Anmeldedaten gewählt sind.
+Bis 7.2.0 waren Issuer, Client-ID, Secret und Umleitungs-URL Felder des Anbieters. Das Upgrade auf 7.3.0 verschiebt sie in Anmeldedaten namens `<provider>-sso`, siehe [Adressen in Anmeldedaten](../credentials/types.html#addresses-in-credentials). Wählen Sie für jeden neuen Anbieter Anmeldedaten: Der Server akzeptiert weiterhin einen Anbieter mit eigener Client-ID und eigenem Secret aus der Zeit vor 7.3.0, der sich damit anmeldet, bis Anmeldedaten gewählt sind.
 
-Es ist jeweils ein OIDC-Anbieter aktiviert, der, mit dem sich die OpenID-Schaltfläche anmeldet. **Aktivieren** im Menü der Zeile eines anderen
-oder sein Schalter **Aktiviert** schaltet die anderen seines Typs aus; die Spalte **Aktiviert** der Liste zeigt, welcher verwendet wird.
-Ein Anbieter kann auch die Anmeldeseite überspringen, siehe [Single Sign-on umschalten](./#switching-single-sign-on).
+Es ist jeweils ein OIDC-Anbieter aktiviert, der, mit dem sich die OpenID-Schaltfläche anmeldet. **Aktivieren** im Menü der Zeile eines anderen oder sein Schalter **Aktiviert** schaltet die anderen seines Typs aus; die Spalte **Aktiviert** der Liste zeigt, welcher verwendet wird. Ein Anbieter kann auch die Anmeldeseite überspringen, siehe [Single Sign-on umschalten](./#switching-single-sign-on).
 
-Das Speichern des Anbieters wendet ihn sofort an. Ist der Issuer nicht erreichbar, protokolliert der Server
-`Failed to initialize OIDC strategy`, und OIDC-Anmeldungen schlagen fehl, bis der Anbieter erneut gespeichert oder der Server neu gestartet wird.
+Das Speichern des Anbieters wendet ihn sofort an. Ist der Issuer nicht erreichbar, protokolliert der Server `Failed to initialize OIDC strategy`, und OIDC-Anmeldungen schlagen fehl, bis der Anbieter erneut gespeichert oder der Server neu gestartet wird.
 
 ---
 
 ## Zuordnung zu Rollen
 
-In config.yaml ist eine OIDC-Gruppe `oidc/<group>` und ein Benutzer `oidc/<preferred_username>`:
+In einer [Rolle](../repositories/roles.html) ist eine OIDC-Gruppe `oidc/<group>` und ein Benutzer `oidc/<preferred_username>`:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -117,7 +109,7 @@ roles:
       - oidc/jdoe
 ```
 
-Die Werte werden exakt abgeglichen, einschließlich der Groß- und Kleinschreibung. Siehe [Rollen](../config/roles.html) für die Rollenoptionen.
+Die Werte werden exakt abgeglichen, einschließlich der Groß- und Kleinschreibung. Siehe [Rollen](../repositories/roles.html) für die Rollenoptionen.
 
 ---
 

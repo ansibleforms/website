@@ -2,7 +2,7 @@
 layout: default
 title: Misure di sicurezza
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Misure di sicurezza
@@ -59,7 +59,7 @@ Ogni pagina e chiamata API che legge o modifica dati richiede un utente autentic
 
 Ciò che un utente può fare deriva dai ruoli dei suoi gruppi, controllati dal server a ogni richiesta:
 
-* I ruoli si definiscono in [config.yaml](../config/roles.html): quali moduli vede un utente, e quali opzioni ha,
+* I [ruoli](../repositories/roles.html) si definiscono in git o in **Impostazioni > Accesso > Ruoli**: quali moduli vede un utente, e quali opzioni ha,
   come il designer, le pagine delle impostazioni o i job degli altri utenti.
 * Il server controlla ogni avvio rispetto alle regole del modulo (i suoi campi, i loro valori e l'accesso dell'utente), compresi
   gli avvii tramite la REST API, vedi [Validazione all'avvio](../launch-validation/).

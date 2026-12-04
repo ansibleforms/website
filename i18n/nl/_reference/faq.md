@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # Veelgestelde vragen
@@ -888,7 +888,7 @@ constants:
 
 ### Hoe beperk ik wat gebruikers kunnen doen (rol-opties)?
 
-Naast het beperken van welke formulieren een rol kan zien, schakelen de `options` van een rol UI-functies aan of uit voor de leden ervan. Zie [Rol-opties](config/roles.html#role-options) voor elke optie, de standaardwaarde en hoe opties over rollen heen worden gecombineerd.
+Naast het beperken van welke formulieren een rol kan zien, schakelen de `options` van een rol UI-functies aan of uit voor de leden ervan. Zie [Rol-opties](repositories/roles.html#role-options) voor elke optie, de standaardwaarde en hoe opties over rollen heen worden gecombineerd.
 
 ### Hoe bouw ik eigen RBAC-logica in mijn playbooks of formulieren?
 

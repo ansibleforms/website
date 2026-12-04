@@ -2,7 +2,7 @@
 layout: default
 title: Dépannage
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Dépannage
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Pourquoi cela se produit**
 
-La configuration de base (`config.yaml`) n'a pas pu être lue ou n'est pas valide. Le `<reason>` dit pourquoi :
+La configuration de base (les rôles, les catégories et les constantes) n'a pas pu être lue ou n'est pas valide. Le `<reason>` dit pourquoi :
 
 | Raison | Cause |
 |--------|-------|
@@ -187,7 +187,7 @@ La configuration de base (`config.yaml`) n'a pas pu être lue ou n'est pas valid
 
 **Comment le corriger**
 
-Corrigez le fichier nommé par [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), ou le fichier qui donne la clé dans le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes**. Quand des fichiers manquent, faites pointer [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) et [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) vers un emplacement persistant et accessible en écriture. Voir [config.yaml](config/) pour la structure.
+Corrigez le fichier qui donne la clé dans le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes**, ou le fichier nommé par [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quand aucun dépôt ne la contient. Quand des fichiers manquent, faites pointer [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) et [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) vers un emplacement persistant et accessible en écriture. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html) pour la structure.
 
 ---
 
@@ -215,7 +215,7 @@ Un fichier de formulaire existe, mais un utilisateur ne voit pas le formulaire d
 
 **Pourquoi cela se produit**
 
-Un utilisateur ne voit un formulaire que si l'un des `roles` du formulaire fait partie des rôles de l'utilisateur ; les admins voient tous les formulaires. Chaque utilisateur a le rôle `default`, un formulaire avec `roles: [default]` est donc visible par tous. Les rôles d'un utilisateur viennent des groupes et des utilisateurs listés sous `roles` dans `config.yaml`. Un formulaire sans `categories` apparaît sous **Default**, il est donc absent des autres catégories, tout en restant listé sous **Tous les formulaires**. Enfin, un formulaire qui échoue à la validation est ignoré. Le tableau de bord affiche alors un bouton **Cette configuration contient Avertissements ou erreurs**, qui ouvre des messages comme :
+Un utilisateur ne voit un formulaire que si l'un des `roles` du formulaire fait partie des rôles de l'utilisateur ; les admins voient tous les formulaires. Chaque utilisateur a le rôle `default`, un formulaire avec `roles: [default]` est donc visible par tous. Les rôles d'un utilisateur viennent des groupes et des utilisateurs que liste chaque [rôle](repositories/roles.html). Un formulaire sans `categories` apparaît sous **Default**, il est donc absent des autres catégories, tout en restant listé sous **Tous les formulaires**. Enfin, un formulaire qui échoue à la validation est ignoré. Le tableau de bord affiche alors un bouton **Cette configuration contient Avertissements ou erreurs**, qui ouvre des messages comme :
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Comment le corriger**
 
-Ouvrez le panneau des avertissements et corrigez ce qu'il liste. Vérifiez les rôles de l'utilisateur sous [Permissions](profile/permissions.html) dans le profil, ainsi que les `roles` et les `categories` du formulaire. Voir [Rôles](config/roles.html) et [Catégories](config/categories.html). Quand deux fichiers définissent le même nom de formulaire, le premier chargé l'emporte.
+Ouvrez le panneau des avertissements et corrigez ce qu'il liste. Vérifiez les rôles de l'utilisateur sous [Permissions](profile/permissions.html) dans le profil, ainsi que les `roles` et les `categories` du formulaire. Voir [Rôles](repositories/roles.html) et [Catégories](repositories/categories.html). Quand deux fichiers définissent le même nom de formulaire, le premier chargé l'emporte.
 
 ---
 
@@ -377,7 +377,7 @@ L'un des rôles de l'utilisateur met l'option de rôle `allowLogin` à `false`. 
 
 **Comment le corriger**
 
-Retirez `allowLogin: false` du rôle, ou sortez l'utilisateur de ce rôle. Voir [Rôles](config/roles.html).
+Retirez `allowLogin: false` du rôle, ou sortez l'utilisateur de ce rôle. Voir [Rôles](repositories/roles.html).
 
 ---
 

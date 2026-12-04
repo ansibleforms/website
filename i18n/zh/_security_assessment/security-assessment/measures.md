@@ -2,7 +2,7 @@
 layout: default
 title: 安全措施
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # 安全措施
@@ -59,7 +59,7 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 
 用户能做什么取决于其所在组的角色，服务器会在每个请求上检查：
 
-* 角色在 [config.yaml](../config/roles.html) 中定义：用户能看到哪些表单，以及拥有哪些选项，
+* [角色](../repositories/roles.html)在 git 中或 **设置 > 访问 > 角色** 下定义：用户能看到哪些表单，以及拥有哪些选项，
   例如设计器、设置页面或其他用户的作业。
 * 服务器会根据表单的规则（其字段、字段的值以及用户的访问权限）检查每次运行，包括
   通过 REST API 的运行，参见[运行验证](../launch-validation/)。

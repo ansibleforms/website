@@ -3,7 +3,7 @@ layout: default
 title: Upgraden naar v7
 parent: Upgraden
 nav_order: 0.5
-translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
+translated_from: b25a0b46bf550207a550982877600f5005bb8732
 ---
 
 # Upgraden naar v7
@@ -268,6 +268,7 @@ Deze werken nog in 7, maar elk logt een waarschuwing als het wordt gebruikt. Sta
 | Een runner van de config seed met een eigen `token`, of `username` en `password`, sinds 7.3.0 | Een referentie van het soort van de runner in de sectie `credentials`, met de server in `url`, die de runner noemt met `credential:`. De seed maakt intussen een referentie met de naam van de runner. |
 | De mailsleutels van `settings:` van de config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), sinds 7.6.0 | Een mailkanaal onder `notification_channels:`, met een smtp-referentie uit de sectie `credentials`, of met een eigen `server`, `port` en `secure` voor een relay. De seed maakt er intussen het mailkanaal `default` van. Zie [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` en `PUT /api/v2/settings/config`, sinds 7.6.0 | `config_yaml`. Een `PUT` met `forms_yaml` werkt nog en logt een waarschuwing. |
+| De `config.yaml` van een repository met `roles:`, `categories:` of `constants:`, sinds 7.8.0 | Elke sleutel in een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. 7.x leest hem nog voor een sleutel die geen bestand geeft, met een waarschuwing; 8.0 niet meer. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html). |
 
 `ENABLE_SSO` en `SSO_AUTO_LOGIN` worden sinds 7.3.0 niet meer gelezen. De eerste start van 7.3 neemt ze één keer over: `ENABLE_SSO=0` schakelt elke SSO-provider uit, en `SSO_AUTO_LOGIN=1` vinkt **Aanmeldpagina overslaan** aan bij de enige ingeschakelde provider. Daarna worden ze genegeerd: elke start logt een waarschuwing zolang ze zijn ingesteld, en elke provider heeft **Ingeschakeld** en **Aanmeldpagina overslaan** onder **Toegang → SSO**.
 

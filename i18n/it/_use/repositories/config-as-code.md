@@ -3,7 +3,9 @@ layout: default
 title: Configurazione in git
 parent: Repository Git
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # Configurazione in git
@@ -49,18 +51,21 @@ Un repository contiene un tipo in qualsiasi file YAML, con qualsiasi nome, in qu
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | una mappa, per ciò di cui l'app ha un solo esemplare; al massimo un file la dà |
 | `controller_users:` | un elenco di utenti, ciascuno trovato dal suo `type` (locale quando omesso) e dal suo `username` |
 | `controller_disclaimer:` | un elenco di versioni, ciascuna trovata dalla sua `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | i ruoli, le categorie e le costanti, nel loro formato abituale |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | i ruoli e le categorie come liste, le costanti come un'unica mappa: vedi [Ruoli](roles.html), [Categorie](categories.html), [Costanti](constants.html) |
 | ogni altra chiave `controller_` | un elenco di voci, ciascuna trovata dal suo `name` |
 
 Un oggetto viene trovato dal suo nome all'interno del suo tipo, mai dal suo file: una voce spostata in un altro file mantiene il suo oggetto. Una chiave semplice (`credentials:`, il `roles:` di un file di requirements Galaxy, il `labels:` di un file di variabili) non appartiene a nessun tipo, e l'app non la legge né la scrive mai. Un modulo non è mai il file di un tipo, e una chiave di un tipo per cui il repository non è usato viene lasciata com'è, con un'indicazione nell'output del pull.
 
 ### Ruoli, categorie e costanti
 
-Questi tre mantengono il formato di `config.yaml`, ora ciascuno sotto la propria chiave, in un tipo di utilizzo a sé (un repository ciascuno).
+Ciascuno dei tre è un tipo di utilizzo a sé, tenuto da un repository al massimo, e ha una pagina propria: [Ruoli](roles.html), [Categorie](categories.html) e [Costanti](constants.html).
 
-Ciascuno viene letto dai file del suo repository che danno la sua chiave al primo livello, con qualsiasi nome e in qualsiasi cartella; un solo file può dare tutti e tre. Ciascuno può essere distribuito su più file, con ogni ruolo, categoria o costante data una sola volta: il Designer mostra i file delle categorie e delle costanti accanto ai loro editor, dove aggiungi una cartella o un file e ne elimini uno. Senza un repository, i loro file vanno nella cartella locale dei moduli. Quando nessun file la dà, il `config.yaml` del repository viene ancora letto, con le sue chiavi semplici `roles:`, `categories:` e `constants:`: è deprecato dalla 7.8.0 e non più letto nella 8.0, e il log del server, l'output del pull e la pagina del repository lo segnalano. Sposta ogni chiave in un file a sé, per esempio `roles.yaml` con `controller_roles:`.
+Ciascuno viene letto dai file del suo repository che danno la sua chiave al primo livello, con qualsiasi nome e in qualsiasi cartella; un solo file può dare tutti e tre. Ciascuno può essere distribuito su più file, con ogni ruolo, categoria o costante data una sola volta: il Designer mostra i file delle categorie e delle costanti accanto ai loro editor, dove aggiungi una cartella o un file e ne elimini uno. Una chiave che nessun repository contiene resta locale: i ruoli nella configurazione di base, la sua copia nel database o il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), e le categorie e le costanti nei file delle loro cartelle locali, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Una chiave che nessun repository contiene proviene dalla configurazione di base, come prima: la sua copia nel database, o il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). L'interruttore **Usare per configurazione** di prima non esiste più: un'istanza aggiornata dà **Ruoli**, **Categorie** e **Costanti** al repository che lo aveva. Il config seed, le voci `controller_repositories:` di un repository e l'API accettano ancora `use_for_config` come alias deprecato dei tre, con un avviso.
+{: .note }
+> Un `config.yaml` esistente viene ancora letto nella 7.x. Quello di un repository, con le sue chiavi semplici `roles:`, `categories:` e `constants:`, viene letto per una chiave che nessun file dà: deprecato dalla 7.8.0 e non più letto nella 8.0, come segnalano il log del server, l'output del pull e la pagina del repository. Sposta ogni chiave in un file a sé, per esempio `roles.yaml` con `controller_roles:`. Dalla 7.9.0 il `config.yaml` locale cede all'avvio le sue categorie e costanti alle loro cartelle locali, e mantiene i ruoli che nessun repository contiene.
+
+L'interruttore **Usare per configurazione** di prima non esiste più: un'istanza aggiornata dà **Ruoli**, **Categorie** e **Costanti** al repository che lo aveva. Il config seed, le voci `controller_repositories:` di un repository e l'API accettano ancora `use_for_config` come alias deprecato dei tre, con un avviso.
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Ogni ruolo viene controllato per conto suo: uno non valido viene rifiutato da solo, e gli altri vengono serviti. I ruoli possono essere distribuiti su più file, serviti nell'ordine dei loro file. Vedi [Ruoli](../config/roles.html).
+Ogni ruolo viene controllato per conto suo: uno non valido viene rifiutato da solo, e gli altri vengono serviti. I ruoli possono essere distribuiti su più file, serviti nell'ordine dei loro file. Vedi [Ruoli](roles.html), [Categorie](categories.html) e [Costanti](constants.html) per i loro campi.
 
 ### Pianificazioni
 

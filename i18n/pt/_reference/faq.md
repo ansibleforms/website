@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # Perguntas frequentes
@@ -888,7 +888,7 @@ constants:
 
 ### Como restrinjo o que os utilizadores podem fazer (opções de função)?
 
-Para além de restringir que formulários uma função pode ver, as `options` de uma função ativam ou desativam funcionalidades da interface para os seus membros. Consulte [Opções de função](config/roles.html#role-options) para conhecer cada opção, a sua predefinição e a forma como as opções se combinam entre funções.
+Para além de restringir que formulários uma função pode ver, as `options` de uma função ativam ou desativam funcionalidades da interface para os seus membros. Consulte [Opções de função](repositories/roles.html#role-options) para conhecer cada opção, a sua predefinição e a forma como as opções se combinam entre funções.
 
 ### Como implemento uma lógica RBAC própria nos meus playbooks ou formulários?
 

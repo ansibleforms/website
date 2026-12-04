@@ -2,7 +2,7 @@
 layout: default
 title: Zgłaszanie podatności
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # Zgłaszanie podatności
@@ -36,7 +36,7 @@ Im więcej z tych informacji zawiera zgłoszenie, tym szybciej problem zostanie 
 * Co zyskuje atakujący: dane innego użytkownika, playbook, którego nie może uruchamiać, hosta lub uprawnienia administratora.
 * Wersję i sposób wdrożenia: Docker, Kubernetes lub instalacja natywna.
 * Sposób odtworzenia lub żądanie, które wywołuje problem.
-* Czy wymaga zalogowanego użytkownika i z jakimi [opcjami ról](../config/roles.html).
+* Czy wymaga zalogowanego użytkownika i z jakimi [opcjami ról](../repositories/roles.html).
 
 ---
 

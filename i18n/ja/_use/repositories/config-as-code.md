@@ -3,7 +3,9 @@ layout: default
 title: git での設定
 parent: Git リポジトリ
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # git での設定
@@ -49,18 +51,21 @@ translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
 | `controller_general:`、 `controller_mcp:`、 `controller_ssh:`、 `controller_chat_assistant:`、 `controller_defaults:`、 `controller_logo:`、 `controller_icon:`、 `controller_name:`、 `controller_links:` | 1 つのマップ。アプリに 1 つしかないもの用で、これを持つファイルは最大 1 つです |
 | `controller_users:` | ユーザーの一覧。各ユーザーは `type` (省略時はローカル) と `username` で識別されます |
 | `controller_disclaimer:` | バージョンの一覧。各バージョンは `version` で識別されます |
-| `controller_roles:`、 `controller_categories:`、 `controller_constants:` | ロール、カテゴリ、定数。いつもの形式です |
+| `controller_roles:`、 `controller_categories:`、 `controller_constants:` | ロールとカテゴリはリストで、定数は 1 つのマップで: [ロール](roles.html)、 [カテゴリ](categories.html)、 [定数](constants.html) を参照 |
 | そのほかの `controller_` キー | 項目の一覧。各項目は `name` で識別されます |
 
 オブジェクトは種類の中で名前によって識別され、ファイルによって識別されることはありません。別のファイルに移した項目も同じオブジェクトのままです。通常のキー ( `credentials:`、Galaxy の requirements ファイルの `roles:`、変数ファイルの `labels:` ) はどの種類のものでもなく、アプリはそれを読むことも書くこともありません。フォームが種類のファイルになることはなく、リポジトリが使われていない種類のキーはそのまま残され、プルの出力にヒントが表示されます。
 
 ### ロール、カテゴリ、定数
 
-この 3 つは `config.yaml` の形式を保ったまま、それぞれ独自のキーの下で、独自の用途の種類 (それぞれ 1 つのリポジトリ) になります。
+3 つはそれぞれ独自の用途の種類で、保持できるリポジトリは 1 つまでです。それぞれに専用のページがあります: [ロール](roles.html)、 [カテゴリ](categories.html)、 [定数](constants.html)。
 
-それぞれ、リポジトリ内でそのキーを最上位に持つファイルから読み取られます。名前もフォルダーも任意で、1 つのファイルに 3 つすべてを入れることもできます。それぞれ複数のファイルに分けることもでき、各ロール、カテゴリ、定数は一度だけ記述します。デザイナーはカテゴリと定数のファイルをエディターの横に表示し、フォルダーやファイルの追加と削除ができます。リポジトリがない場合、それらのファイルはローカルのフォームフォルダーに入ります。それを持つファイルがない場合は、リポジトリの `config.yaml` の通常のキー `roles:`、`categories:`、 `constants:` が引き続き読み取られます。これは 7.8.0 で非推奨となり、8.0 では読み取られなくなります。サーバーのログ、プルの出力、リポジトリのページにその旨が表示されます。各キーはそれぞれ専用のファイルに移してください (たとえば `controller_roles:` を持つ `roles.yaml` )。
+それぞれ、リポジトリ内でそのキーを最上位に持つファイルから読み取られます。名前もフォルダーも任意で、1 つのファイルに 3 つすべてを入れることもできます。それぞれ複数のファイルに分けることもでき、各ロール、カテゴリ、定数は一度だけ記述します。デザイナーはカテゴリと定数のファイルをエディターの横に表示し、フォルダーやファイルの追加と削除ができます。どのリポジトリも保持していないキーはローカルに残ります: ロールは基本設定 (データベース内のコピー、または [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイル) に、カテゴリと定数はそれぞれのローカルフォルダー [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) と [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) のファイルにあります。
 
-どのリポジトリも保持していないキーは、これまでどおり基本設定から取得されます: データベース内のコピー、または [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイルです。以前の **設定に使用しますか?** スイッチは廃止されました。アップグレードしたインスタンスでは、それを持っていたリポジトリに **ロール**、 **カテゴリ**、 **定数** が与えられます。設定シード、リポジトリの `controller_repositories:` の項目、API では、 `use_for_config` が 3 つの非推奨の別名として警告付きで引き続き使えます。
+{: .note }
+> 既存の `config.yaml` は 7.x では引き続き読み取られます。リポジトリの `config.yaml` は、どのファイルも持たないキーについて、通常のキー `roles:`、 `categories:`、 `constants:` が読み取られます。これは 7.8.0 で非推奨となり、8.0 では読み取られなくなります。サーバーのログ、プルの出力、リポジトリのページにその旨が表示されます。各キーはそれぞれ専用のファイルに移してください (たとえば `controller_roles:` を持つ `roles.yaml` )。7.9.0 からは、ローカルの `config.yaml` は起動時にカテゴリと定数をそれぞれのローカルフォルダーに渡し、どのリポジトリも保持していないロールを保持します。
+
+以前の **設定に使用しますか?** スイッチは廃止されました。アップグレードしたインスタンスでは、それを持っていたリポジトリに **ロール**、 **カテゴリ**、 **定数** が与えられます。設定シード、リポジトリの `controller_repositories:` の項目、API では、 `use_for_config` が 3 つの非推奨の別名として警告付きで引き続き使えます。
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-各ロールは個別に検証されます。有効でないロールはそれだけが拒否され、ほかのロールは使われます。ロールは複数のファイルに分けることができ、ファイルの順に使われます。 [ロール](../config/roles.html) を参照してください。
+各ロールは個別に検証されます。有効でないロールはそれだけが拒否され、ほかのロールは使われます。ロールは複数のファイルに分けることができ、ファイルの順に使われます。各フィールドについては [ロール](roles.html)、 [カテゴリ](categories.html)、 [定数](constants.html) を参照してください。
 
 ### スケジュール
 

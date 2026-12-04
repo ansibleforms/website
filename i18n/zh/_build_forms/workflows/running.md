@@ -3,7 +3,7 @@ layout: default
 title: 运行工作流
 parent: 工作流
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # 运行工作流
@@ -59,7 +59,7 @@ translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
 - 输出中每个节点的标题上，以及从图中打开的对话框中，都有**显示 Extravars** 和**显示工件**，
   用于以 JSON 或 YAML 显示该节点自己的 extravars 和工件（没有时显示 `{}` ），并带有“复制”按钮。
 
-节点的 extravars 包含其之前的节点传下来的内容，其工件则是其 playbook 用 `set_stats` 收集的内容。这两个按钮遵循[角色选项](../config/roles.html#role-options) `showExtravars` 和 `showArtifacts` 。同样的数据也可以通过 `GET /api/v2/job/{id}/node/{nodeId}` 获取，任何有权查看该作业的人都可以。
+节点的 extravars 包含其之前的节点传下来的内容，其工件则是其 playbook 用 `set_stats` 收集的内容。这两个按钮遵循[角色选项](../repositories/roles.html#role-options) `showExtravars` 和 `showArtifacts` 。同样的数据也可以通过 `GET /api/v2/job/{id}/node/{nodeId}` 获取，任何有权查看该作业的人都可以。
 
 按照 AWX 的规则，当某个节点失败且没有任何处理时，作业失败；否则作业成功。
 

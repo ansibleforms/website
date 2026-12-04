@@ -2,7 +2,7 @@
 layout: default
 title: PMF
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # Preguntes més freqüents
@@ -888,7 +888,7 @@ constants:
 
 ### Com restringeixo el que poden fer els usuaris (opcions de rol)?
 
-A més de restringir quins formularis pot veure un rol, les `options` d'un rol activen o desactiven funcions de la interfície per als seus membres. Consulta [Opcions de rol](config/roles.html#role-options) per a cada opció, el seu valor predeterminat i com es combinen les opcions entre rols.
+A més de restringir quins formularis pot veure un rol, les `options` d'un rol activen o desactiven funcions de la interfície per als seus membres. Consulta [Opcions de rol](repositories/roles.html#role-options) per a cada opció, el seu valor predeterminat i com es combinen les opcions entre rols.
 
 ### Com implemento una lògica RBAC pròpia als meus playbooks o formularis?
 

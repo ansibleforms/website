@@ -2,7 +2,7 @@
 layout: default
 title: El teu primer formulari
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
 ---
 
 # El teu primer formulari
@@ -22,9 +22,7 @@ Aquest tutorial parteix d'una instal·lació nova, consulta [Instal·lació](ins
 
 ## 1. Inicia sessió
 
-Obre AnsibleForms en un navegador i inicia sessió com a administrador.
-
-El compte predeterminat és `admin` / `AnsibleForms!123` (o els teus valors d'[`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); s'obre la pàgina **Formularis**:
+Obre AnsibleForms en un navegador i inicia sessió com a administrador. El compte predeterminat és `admin` / `AnsibleForms!123` (o els teus valors d'[`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); s'obre la pàgina **Formularis**:
 
 ![La pàgina Formularis, amb formularis d'exemple](assets/screenshots/dashboard.jpg)
 
@@ -48,8 +46,7 @@ Un formulari `ansible` executa un playbook de la carpeta de playbooks, així que
 
 El playbook llegeix quatre variables. El formulari que crearàs a continuació les envia com a extravars, una per camp.
 
-Posa el fitxer a la carpeta `playbooks` de la carpeta persistent
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crea la carpeta si encara no existeix:
+Posa el fitxer a la carpeta `playbooks` de la carpeta persistent ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); crea la carpeta si encara no existeix:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -171,8 +168,7 @@ El formulari fa servir quatre tipus de camp:
 
 `vm_size` mostra les dues columnes, `size` i `cpus`, i envia `size`, la primera; `valueColumn` en tria una altra.
 
-`roles: [default]` permet que qualsevol usuari que hagi iniciat sessió executi el formulari, i `categories: [Default]` el posa a la categoria que defineix el
-`config.yaml` predeterminat.
+`roles: [default]` permet que qualsevol usuari que hagi iniciat sessió executi el formulari, i `categories: [Default]` el posa a la [categoria `Default`](repositories/categories.html#category-fields), que sempre hi és.
 
 {: .note }
 > També pots copiar `hello-world.yaml` a [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH), i [validar-lo a VS Code](faq.html#vs-code-validation-for-form-files).
@@ -181,10 +177,7 @@ El formulari fa servir quatre tipus de camp:
 
 ## 4. Llança'l
 
-Obre el formulari des de la pàgina **Formularis**: fes clic a **Formularis** al menú superior i tria **Hello world** a la categoria **Default**.
-
-Emplena el teu nom i canvia els altres camps si vols. Fes clic a **Mostra les extravars** per veure què rebrà el playbook,
-i després fes clic a **Envia**:
+Obre el formulari des de la pàgina **Formularis**: fes clic a **Formularis** al menú superior i tria **Hello world** a la categoria **Default**. Emplena el teu nom i canvia els altres camps si vols. Fes clic a **Mostra les extravars** per veure què rebrà el playbook, i després fes clic a **Envia**:
 
 ![Un formulari](assets/screenshots/form.jpg)
 
@@ -206,8 +199,7 @@ L'avís sobre el localhost implícit és normal sense inventari; un formulari re
 
 Cada llançament es conserva com una tasca. Fes clic a **Tasques** al menú superior: la tasca nova és a dalt de tot de **Totes les tasques**.
 
-Fes clic a la tasca per tornar a veure'n la sortida, i a **Mostra les extravars** per veure què s'ha enviat. Les icones davant de cada tasca
-la rellancen o la suprimeixen:
+Fes clic a la tasca per tornar a veure'n la sortida, i a **Mostra les extravars** per veure què s'ha enviat. Les icones davant de cada tasca la rellancen o la suprimeixen:
 
 ![L'historial de tasques](assets/screenshots/job-output.jpg)
 
@@ -220,5 +212,5 @@ Amplia aquest formulari amb les pàgines de referència:
 * **[Formularis](forms/)** : totes les propietats d'un formulari, plantilles en runners, formularis de workflow, punts d'aprovació i notificacions
 * **[Camps de formulari](formfields/)** : tots els tipus de camp, amb validació, dependències i disposició
 * **[Expressions](expressions/)** : emplena camps des d'API REST, bases de dades i fitxers
-* **[Rols](config/roles.html)** i **[categories](config/categories.html)** a `config.yaml` : decideix qui veu cada formulari
+* **[Rols](repositories/roles.html)** i **[categories](repositories/categories.html)** : decideix qui veu cada formulari, i on
 * **[Com funciona](how-it-works.html)** : què passa darrere d'un llançament, i on es desa tot

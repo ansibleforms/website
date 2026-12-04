@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # 管理
@@ -35,7 +35,7 @@ translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 | `showConnectionsSettings` | **Syslog** を除く **接続** のページ。リポジトリ、シークレットストア、保護された認証情報の変更は引き続き管理者だけが行えます |
 | `showAuditLog` | **監査ログ** |
 
-ロールのオプションについては [ロール](../config/roles.html#role-options) を参照してください。
+ロールのオプションについては [ロール](../repositories/roles.html#role-options) を参照してください。
 
 ---
 
@@ -106,7 +106,7 @@ translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 | **免責事項** | すべてのユーザーが一度同意する条項と、誰がどのバージョンに同意したか。 [免責事項](../disclaimer.html) を参照してください。 |
 | **ユーザー** | ローカルユーザー、LDAP とシングルサインオンのユーザー。 [ユーザーとグループ](../users-and-groups.html) を参照してください。 |
 | **グループ** | ローカルグループ、LDAP とシングルサインオンのグループ。 [ユーザーとグループ](../users-and-groups/local-group.html) を参照してください。 |
-| **ロール** | config.yaml のロール。誰が持っていて、何を許可するか。 [ロール](../config/roles.html) を参照してください。 |
+| **ロール** | ロール。誰が持っていて、何を許可するか。 [ロール](../repositories/roles.html) を参照してください。 |
 | **LDAP** | LDAP ディレクトリまたは Active Directory でのサインイン。 [LDAP](../authentication/ldap.html) を参照してください。 |
 | **SSO** | Entra ID または OpenID Connect プロバイダーでのシングルサインオン。 [認証](../authentication/) を参照してください。 |
 

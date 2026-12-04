@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Administració
@@ -35,7 +35,7 @@ El menú Configuració: el sistema, la seva aparença, l'accés, les connexions 
 | `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog**; els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
 | `showAuditLog` | El **Registre d'auditoria** |
 
-Consulta [Rols](../config/roles.html#role-options) per veure les opcions de rol.
+Consulta [Rols](../repositories/roles.html#role-options) per veure les opcions de rol.
 
 ---
 
@@ -106,7 +106,7 @@ Qui pot iniciar sessió, i què pot fer un cop dins.
 | **Avís legal** | Condicions que cada usuari accepta una vegada, i qui ha acceptat quina versió. Consulta [Avís legal](../disclaimer.html). |
 | **Usuaris** | Els usuaris locals, i els de LDAP i d'inici de sessió únic. Consulta [Usuaris i grups](../users-and-groups.html). |
 | **Grups** | Els grups locals, i els de LDAP i d'inici de sessió únic. Consulta [Usuaris i grups](../users-and-groups/local-group.html). |
-| **Rols** | Els rols de config.yaml: qui els té i què permeten. Consulta [Rols](../config/roles.html). |
+| **Rols** | Els rols: qui els té i què permeten. Consulta [Rols](../repositories/roles.html). |
 | **LDAP** | Inici de sessió amb un directori LDAP o Active Directory. Consulta [LDAP](../authentication/ldap.html). |
 | **SSO** | Inici de sessió únic amb proveïdors d'Entra ID o OpenID Connect. Consulta [Autenticació](../authentication/). |
 

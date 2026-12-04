@@ -3,7 +3,7 @@ layout: default
 title: Exécuter un workflow
 parent: Workflows
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # Exécuter un workflow
@@ -59,7 +59,7 @@ Un job de workflow s'exécute sur le serveur AnsibleForms, et chaque nœud playb
 - **Afficher les variables supplémentaires** et **Afficher les artefacts**, sur l'en-tête de chaque nœud dans la sortie et dans la boîte de dialogue ouverte depuis le graphe,
   montrent les extravars et les artefacts propres à ce nœud (`{}` quand il n'en a pas), en JSON ou en YAML, avec un bouton Copier.
 
-Les extravars d'un nœud contiennent ce que les nœuds précédents lui ont transmis, et ses artefacts ce que son playbook a rassemblé avec `set_stats`. Les deux boutons suivent les [options de rôle](../config/roles.html#role-options) `showExtravars` et `showArtifacts`. Les mêmes données sont disponibles via `GET /api/v2/job/{id}/node/{nodeId}`, pour quiconque peut voir le job.
+Les extravars d'un nœud contiennent ce que les nœuds précédents lui ont transmis, et ses artefacts ce que son playbook a rassemblé avec `set_stats`. Les deux boutons suivent les [options de rôle](../repositories/roles.html#role-options) `showExtravars` et `showArtifacts`. Les mêmes données sont disponibles via `GET /api/v2/job/{id}/node/{nodeId}`, pour quiconque peut voir le job.
 
 Le job échoue quand un nœud a échoué et que rien ne l'a pris en charge, selon la règle d'AWX ; sinon il réussit.
 

@@ -2,7 +2,7 @@
 layout: default
 title: トラブルシューティング
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # トラブルシューティング
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **原因**
 
-ベース設定（ `config.yaml` ）を読み取れないか、有効ではありません。どちらかは `<reason>` でわかります。
+ベース設定（ロール、カテゴリ、定数）を読み取れないか、有効ではありません。どちらかは `<reason>` でわかります。
 
 | 理由 | 原因 |
 |--------|-------|
@@ -187,7 +187,7 @@ Failed to get forms list
 
 **解決方法**
 
-[`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) が指すファイル、または用途の種類 **ロール** 、 **カテゴリ** 、**定数** を持つリポジトリでそのキーを持つファイルを修正します。ファイルがない場合は、 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) と [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) が書き込み可能な永続的な場所を指すようにします。構造については [config.yaml](config/) を参照してください。
+用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリでそのキーを持つファイルを修正するか、どのリポジトリもそのキーを保持しない場合は [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) が指すファイルを修正します。ファイルがない場合は、 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) と [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) が書き込み可能な永続的な場所を指すようにします。構造については [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。
 
 ---
 
@@ -215,7 +215,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **原因**
 
-ユーザーにフォームが表示されるのは、フォームの `roles` のいずれかがユーザーのロールのいずれかと一致する場合だけです。管理者にはすべてのフォームが表示されます。すべてのユーザーは `default` ロールを持つため、 `roles: [default]` のフォームは全員に表示されます。ユーザーのロールは、 `config.yaml` の `roles` に記載されたグループとユーザーから決まります。 `categories` のないフォームは **Default** に表示されるため、ほかのカテゴリには表示されませんが、 **すべてのフォーム** には表示されます。最後に、検証に失敗したフォームはスキップされます。その場合ダッシュボードには **この設定の警告またはエラー** ボタンが表示され、次のようなメッセージが開きます。
+ユーザーにフォームが表示されるのは、フォームの `roles` のいずれかがユーザーのロールのいずれかと一致する場合だけです。管理者にはすべてのフォームが表示されます。すべてのユーザーは `default` ロールを持つため、 `roles: [default]` のフォームは全員に表示されます。ユーザーのロールは、各 [ロール](repositories/roles.html) が列挙するグループとユーザーから決まります。 `categories` のないフォームは **Default** に表示されるため、ほかのカテゴリには表示されませんが、 **すべてのフォーム** には表示されます。最後に、検証に失敗したフォームはスキップされます。その場合ダッシュボードには **この設定の警告またはエラー** ボタンが表示され、次のようなメッセージが開きます。
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **解決方法**
 
-警告パネルを開き、そこに列挙されたものを修正します。プロフィールの [権限](profile/permissions.html) でユーザーのロールを確認し、フォームの `roles` と `categories` も確認します。 [ロール](config/roles.html) と [カテゴリ](config/categories.html) を参照してください。2 つのファイルで同じフォーム名を定義している場合は、最初に読み込まれたものが優先されます。
+警告パネルを開き、そこに列挙されたものを修正します。プロフィールの [権限](profile/permissions.html) でユーザーのロールを確認し、フォームの `roles` と `categories` も確認します。 [ロール](repositories/roles.html) と [カテゴリ](repositories/categories.html) を参照してください。2 つのファイルで同じフォーム名を定義している場合は、最初に読み込まれたものが優先されます。
 
 ---
 
@@ -377,7 +377,7 @@ Not authenticated, login is not enabled for this user.
 
 **解決方法**
 
-ロールから `allowLogin: false` を削除するか、ユーザーをそのロールから外します。 [ロール](config/roles.html) を参照してください。
+ロールから `allowLogin: false` を削除するか、ユーザーをそのロールから外します。 [ロール](repositories/roles.html) を参照してください。
 
 ---
 

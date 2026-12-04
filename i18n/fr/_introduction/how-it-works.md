@@ -2,7 +2,7 @@
 layout: default
 title: Comment ça marche
 nav_order: 2
-translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
+translated_from: 38b3eff17ed1188248fbba227ce03b194da0fff9
 ---
 
 # Comment ça marche
@@ -154,7 +154,7 @@ Le serveur et l'interface web reposent sur ces composants :
 
 Un lancement passe par les mêmes étapes, qu'il vienne du navigateur ou de l'[API REST](api/jobs.html) :
 
-1. **Chargement** : le serveur n'envoie que les formulaires que les [rôles](config/roles.html) de l'utilisateur autorisent, et évalue les expressions côté serveur
+1. **Chargement** : le serveur n'envoie que les formulaires que les [rôles](repositories/roles.html) de l'utilisateur autorisent, et évalue les expressions côté serveur
 2. **Envoi** : le navigateur transforme les valeurs des champs en extravars et les poste sur `POST /api/v2/job`
 3. **Vérification** : le serveur recharge le formulaire pour les rôles de l'utilisateur et, avec la [validation au lancement](launch-validation/) activée, vérifie les valeurs
 4. **Enregistrement** : le job est stocké avec le statut `running`, et ce qu'AnsibleForms dit au playbook sur le job (son id, le formulaire, l'utilisateur, la version) est ajouté aux extravars sous `__ansibleforms__`
@@ -194,7 +194,8 @@ C'est `/app/dist/persistent` dans l'image et `server/persistent` depuis les sour
 
 | Chemin par défaut | Variable | Contenu |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Les catégories, les rôles et les constantes |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Les rôles qu'aucun dépôt ne contient (voir [Rôles](repositories/roles.html)) |
+| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Les catégories et les constantes qu'aucun dépôt ne contient, depuis la 7.9.0 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Les fichiers de formulaires, `.yaml` ou `.yml`, dans des sous-dossiers si vous le souhaitez |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | Les playbooks des formulaires `ansible`, et leur répertoire de travail |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Les clones des dépôts git |

@@ -3,7 +3,7 @@ layout: default
 title: Seguir un trabajo
 parent: Trabajos
 nav_order: 2
-translated_from: 09317a47117f2c4ca4980d713d69dbca4f446399
+translated_from: 0975084ad52e095d60ba510309e4531d075e4072
 ---
 
 # Seguir un trabajo
@@ -55,7 +55,7 @@ La barra de herramientas de la salida tiene:
 
 A la izquierda de la barra de herramientas, el botón **Contraer todo** pliega cada sección de la salida (cada play y cada tarea) y cambia a **Expandir todo**, que las vuelve a desplegar.
 
-**Mostrar variables extra** requiere la opción de rol `showExtravars` y **Mostrar artefactos** la opción de rol `showArtifacts` (consulta las [opciones de rol](../config/roles.html#role-options)). Los valores de los campos de contraseña y de las claves que coinciden con [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) se enmascaran.
+**Mostrar variables extra** requiere la opción de rol `showExtravars` y **Mostrar artefactos** la opción de rol `showArtifacts` (consulta las [opciones de rol](../repositories/roles.html#role-options)). Los valores de los campos de contraseña y de las claves que coinciden con [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) se enmascaran.
 
 El filtro lo define [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` por defecto. Pon `[low]` en el nombre de una tarea ruidosa, y **Aplicar filtro** oculta esa tarea y sus líneas.
 

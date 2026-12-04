@@ -3,7 +3,7 @@ layout: default
 title: 設定
 parent: 環境変数
 nav_order: 5
-translated_from: c15df1be69f79cf42094233023cb5766d2f56452
+translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
 ---
 
 # 設定
@@ -23,7 +23,7 @@ translated_from: c15df1be69f79cf42094233023cb5766d2f56452
 
 ## 例
 
-マウントした構成シードを適用して 5 分ごとに確認し、 `config.yaml` をデータベースに保持します。 `docker-compose.yml` では次のようにします。
+マウントした構成シードを適用して 5 分ごとに確認し、基本設定をデータベースに保持します。 `docker-compose.yml` では次のようにします。
 
 ```yaml
     environment:
@@ -39,9 +39,9 @@ translated_from: c15df1be69f79cf42094233023cb5766d2f56452
 
 ---
 
-## config.yaml の読み込み元
+## 基本設定の読み込み元
 
-カテゴリ、ロール、定数は、ディスク上の `config.yaml` またはデータベース内のそのコピーから取得され、次の順で決まります。
+どのリポジトリも保持しないロールは、基本設定、つまりディスク上の `config.yaml` またはデータベース内のそのコピーから取得され、次の順で決まります。
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE) が環境または設定ページの **設定** タブで
    設定されている場合はそれに従います。 `1` はデータベースを、 `0` はファイルを読み込みます。
@@ -49,15 +49,11 @@ translated_from: c15df1be69f79cf42094233023cb5766d2f56452
    設定ページで選んだものです。
 3. そうでない場合は、 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) にあるファイルです。
 
-7.8.0 以降、リポジトリが保持するキーはこの基本設定の上に重ねられます。用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つ
-リポジトリが、 `controller_roles:` 、 `controller_categories:` 、 `controller_constants:` を持つファイルからそのキーを提供し、
-なければその `config.yaml` （非推奨）から提供します。 [git での設定](../repositories/config-as-code.html#roles-categories-and-constants) を参照してください。
+7.8.0 以降、リポジトリが保持するキーはこの基本設定の上に重ねられます。用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリが、 `controller_roles:` 、 `controller_categories:` 、 `controller_constants:` を持つファイルからそのキーを提供し、なければその `config.yaml` （非推奨）から提供します。7.9.0 からは、どのリポジトリも保持しないカテゴリと定数は [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) と [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH) のファイルになり、基本設定のものは起動時にそこへ移されます。 [git での設定](../repositories/config-as-code.html#roles-categories-and-constants) 、 [ロール](../repositories/roles.html) 、 [カテゴリ](../repositories/categories.html) 、 [定数](../repositories/constants.html) を参照してください。
 
-明示的に設定された `ENABLE_CONFIG_IN_DATABASE` は常に優先され、保存されている `database` よりも `0` が優先されます。設定を
-読み込むたびに読まれるので、変更は再起動なしで反映されます。 **ステータス** ページの **情報** タブに、使われている取得元が表示されます。
+明示的に設定された `ENABLE_CONFIG_IN_DATABASE` は常に優先され、保存されている `database` よりも `0` が優先されます。設定を読み込むたびに読まれるので、変更は再起動なしで反映されます。 **ステータス** ページの **情報** タブに、使われている取得元が表示されます。
 
-データベース内のコピーは `settings` テーブルの `config_yaml` 列で、7.6.0 より前は `forms_yaml` という名前でした。アップグレードで名前が
-変わり、内容はそのまま残ります。 `GET /api/v2/settings/config` はこれを `config_yaml` として返し、非推奨の `forms_yaml` としても返します。
+データベース内のコピーは `settings` テーブルの `config_yaml` 列で、7.6.0 より前は `forms_yaml` という名前でした。アップグレードで名前が変わり、内容はそのまま残ります。 `GET /api/v2/settings/config` はこれを `config_yaml` として返し、非推奨の `forms_yaml` としても返します。
 
 ---
 

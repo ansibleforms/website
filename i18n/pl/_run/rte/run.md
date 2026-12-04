@@ -3,7 +3,7 @@ layout: default
 title: Runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
+translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 ---
 
 # Runner Node
@@ -36,22 +36,7 @@ Runner Node to kontener, który uruchamiasz sam, obok kontrolera lub w innej sie
 <title id="afr-title">Jak runner Node uruchamia playbook</title>
 <desc id="afr-desc">Na hoście kontenerów lub w klastrze Kubernetes, oba zarządzane przez operatora, kontener kontrolera i jeden lub więcej kontenerów runnera Node utrzymują każdy po jednym WebSockecie między sobą, otwieranym przez kontroler (przychodzący) lub przez runner (wychodzący). Tylko kontroler rozmawia z bazą danych. 1: przeglądarka uruchamia formularz w kontrolerze. 2: kontroler zapisuje zadanie w bazie danych, wybiera runner i pieczętuje dla niego sekrety zadania. 3: kontroler wysyła zadanie przez gniazdo. 4: runner je przejmuje i pobiera pliki zadania, ze swojej pamięci podręcznej lub z kontrolera. 5: runner uruchamia ansible-playbook jako proces potomny, jeden na zadanie, do RTE_MAX_JOBS. 6: playbook łączy się z zarządzanymi hostami. 7: runner zapisuje wynik, zdarzenia i zakończenie w swoim spoolu i wysyła je przez gniazdo; kontroler zapisuje je w bazie danych i potwierdza odbiór. 8: przeglądarka śledzi zadanie przez kontroler. Wolumen kontrolera jest montowany w runnerze tylko przy RTE_FILES=local.</desc>
 <style>
-.afr-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
-.afr-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
-.afr-solid{fill:var(--body-background-color)}
-.afr-back{stroke-opacity:.45}
-.afr-zone{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.3;stroke-dasharray:7 5}
-.afr-inner{fill:var(--body-background-color);stroke:currentColor;stroke-opacity:.35;stroke-width:1}
-.afr-proc{fill:var(--af-accent-soft);stroke:var(--link-color);stroke-opacity:.6;stroke-width:1}
-.afr-opt{stroke-dasharray:5 4}
-.afr-t{fill:currentColor;font-size:13px;font-weight:600}
-.afr-p{fill:currentColor;font-size:12px;font-weight:600}
-.afr-s{fill:var(--af-muted);font-size:11px}
-.afr-h{fill:var(--link-color);font-size:14px;font-weight:700}
-.afr-line{stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;fill:none}
-.afr-ws{stroke:var(--link-color);stroke-width:2;fill:none}
-.afr-n{fill:var(--link-color)}
-.afr-nt{fill:var(--body-background-color);font-size:11px;font-weight:700}
+.afr-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2} .afr-main{fill:none;stroke:var(--link-color);stroke-width:1.8} .afr-solid{fill:var(--body-background-color)} .afr-back{stroke-opacity:.45} .afr-zone{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.3;stroke-dasharray:7 5} .afr-inner{fill:var(--body-background-color);stroke:currentColor;stroke-opacity:.35;stroke-width:1} .afr-proc{fill:var(--af-accent-soft);stroke:var(--link-color);stroke-opacity:.6;stroke-width:1} .afr-opt{stroke-dasharray:5 4} .afr-t{fill:currentColor;font-size:13px;font-weight:600} .afr-p{fill:currentColor;font-size:12px;font-weight:600} .afr-s{fill:var(--af-muted);font-size:11px} .afr-h{fill:var(--link-color);font-size:14px;font-weight:700} .afr-line{stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;fill:none} .afr-ws{stroke:var(--link-color);stroke-width:2;fill:none} .afr-n{fill:var(--link-color)} .afr-nt{fill:var(--body-background-color);font-size:11px;font-weight:700}
 </style>
 <defs>
 <marker id="afr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" fill-opacity=".7"/></marker>
@@ -172,7 +157,7 @@ Runner niczego nie klonuje: repozytorium dociera do niego w plikach zadania lub 
 8. **Śledzenie** : przeglądarka nigdy nie komunikuje się z runnerem: strona formularza co 2 sekundy ponownie odczytuje zadanie przez kontroler, a strona Zadania
    śledzi je na żywo, w miarę jak kontroler zapisuje kolejne elementy
 
-**Zerwane gniazdo.** Playbook działa dalej. Runner łączy się ponownie (tryb wychodzący) albo węzeł kontrolera łączy się z nim ponownie (tryb przychodzący) i wysyła ponownie to, czego kontroler nie potwierdził: kontroler pomija to, co już zapisał, więc żaden wiersz nie ginie ani nie jest zapisany dwukrotnie. Działa to, dopóki gniazdo wróci w ciągu dwóch minut: kontroler zapisuje sygnał życia runnera tylko wtedy, gdy jego gniazdo jest otwarte, a gdy ten sygnał ma dwie minuty, worker kończy działające zadania runnera jako porzucone, nawet jeśli ich playbooki nadal działają. Trzymaj spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) na wolumenie, żeby zrestartowany runner nadal wysłał to, co zachowało. Playbook, który działał, gdy jego runner się zrestartował, nie może kontynuować: kontroler kończy jego zadanie jako porzucone, gdy runner wraca bez niego.
+**Zerwane gniazdo.** Playbook działa dalej. Runner łączy się ponownie (tryb wychodzący) albo węzeł kontrolera łączy się z nim ponownie (tryb przychodzący) i wysyła ponownie to, czego kontroler nie potwierdził: kontroler pomija to, co już zapisał, więc żaden wiersz nie ginie ani nie jest zapisany dwukrotnie. Działa to, dopóki gniazdo wróci w ciągu [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), domyślnie 60: kontroler zapisuje sygnał życia runnera tylko wtedy, gdy jego gniazdo jest otwarte, a gdy ten sygnał jest starszy, worker kończy działające zadania runnera jako porzucone, nawet jeśli ich playbooki nadal działają, i wstrzymuje te, które zachowały [punkty kontrolne](../jobs/pausing.html#resuming-after-a-runner-restart). Trzymaj spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) na wolumenie, żeby zrestartowany runner nadal wysłał to, co zachowało. Playbook, który działał, gdy jego runner się zrestartował, nie może kontynuować: kontroler kończy jego zadanie jako porzucone, gdy runner wraca bez niego.
 
 **Przerwanie.** Przerwanie ustawia flagę przerwania zadania, a węzeł kontrolera, który trzyma gniazdo runnera, w ciągu dwóch sekund wysyła `cancel`. Runner wysyła `SIGTERM` do grupy procesów playbooka, więc `ansible-playbook` i każdy fork, który uruchomił, zatrzymują się razem, a zadanie kończy się jako `aborted`. Anulowanie, które dotrze przed swoim zadaniem, jest przechowywane przez minutę, a zadanie startuje wtedy już przerwane.
 

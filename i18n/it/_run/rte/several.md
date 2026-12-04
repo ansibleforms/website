@@ -3,7 +3,7 @@ layout: default
 title: Più runner
 parent: Runner AnsibleForms
 nav_order: 5
-translated_from: 3197a9a00c12050d4c30b95095e2b47b95e5a60d
+translated_from: 51e236b181cf621df2f837350327fa1b3a163206
 ---
 
 # Più runner
@@ -43,7 +43,7 @@ Ogni runner in modalità database scrive un heartbeat nel database ogni 10 secon
 
 ## Quando un runner si ferma o muore
 
-**Quando un runner si ferma.** Con `SIGTERM` (`docker stop`, un rolling update, uno scale down) il runner smette di accettare job: `/ready` risponde `503`, e un nuovo job viene rifiutato perché occupato (`503` in modalità database), quindi il controller attende, oppure in modalità database l'indirizzo lo manda a un'altra replica. I playbook in esecuzione hanno [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) per finire, 25 per impostazione predefinita, poi il runner esce. **Quando un runner muore.** Un runner Node ucciso (memoria esaurita, un nodo perso, la fine del timeout di arresto) si porta via i suoi playbook: niente li sposta su un altro runner, e niente li riesegue. I loro job vengono terminati come `abandoned`, dal runner stesso o dal controller quando torna con lo stesso id, che un container riavviato mantiene (`rte-<hostname>-<port>`), o dal worker, quando l'heartbeat del runner ha due minuti. Verifica sugli host gestiti cosa ha fatto il playbook prima di avviarlo di nuovo.
+**Quando un runner si ferma.** Con `SIGTERM` (`docker stop`, un rolling update, uno scale down) il runner smette di accettare job: `/ready` risponde `503`, e un nuovo job viene rifiutato perché occupato (`503` in modalità database), quindi il controller attende, oppure in modalità database l'indirizzo lo manda a un'altra replica. I playbook in esecuzione hanno [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) per finire, 25 per impostazione predefinita, poi il runner esce. **Quando un runner muore.** Un runner Node ucciso (memoria esaurita, un nodo perso, la fine del timeout di arresto) si porta via i suoi playbook: niente li sposta su un altro runner, e niente li riesegue. I loro job vengono terminati come `abandoned`, dal runner stesso o dal controller quando torna con lo stesso id, che un container riavviato mantiene (`rte-<hostname>-<port>`), o dal worker, quando l'heartbeat del runner ha due minuti in modalità database, o [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) in una modalità socket (60 per impostazione predefinita). Un playbook che ha salvato dei [checkpoint](../jobs/pausing.html#resuming-after-a-runner-restart) viene invece messo in pausa. Verifica sugli host gestiti cosa ha fatto il playbook prima di avviarlo di nuovo.
 
 Un [Runner](runner/) in Go esegue i suoi job in container propri, che proseguono senza di lui: riavviato, li ritrova e riprende a leggere da dove si era fermato. Un container di un job che viene ucciso termina il suo job come `abandoned` allo stesso modo.
 

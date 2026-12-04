@@ -3,7 +3,7 @@ layout: default
 title: 作业操作
 parent: 作业
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # 作业操作
@@ -29,7 +29,7 @@ translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
 
 ### 谁可以运行表单
 
-如果用户拥有表单 `roles` 列表中的某个[角色](../config/roles.html)，就能看到并运行该表单。每个用户都拥有 `default` 角色，因此带有该角色的表单对所有能登录的人都可用。
+如果用户拥有表单 `roles` 列表中的某个[角色](../repositories/roles.html)，就能看到并运行该表单。每个用户都拥有 `default` 角色，因此带有该角色的表单对所有能登录的人都可用。
 
 ### 提交之前
 

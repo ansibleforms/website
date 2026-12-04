@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Administracja
@@ -35,7 +35,7 @@ Menu Ustawienia: system, wygląd, dostęp, połączenia i dzienniki
 | `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog**; repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
 | `showAuditLog` | **Dziennik audytu** |
 
-Opcje ról opisuje strona [Role](../config/roles.html#role-options).
+Opcje ról opisuje strona [Role](../repositories/roles.html#role-options).
 
 ---
 
@@ -106,7 +106,7 @@ Kto może się zalogować i co może robić po zalogowaniu.
 | **Zastrzeżenie** | Warunki, które każdy użytkownik akceptuje raz, i kto zaakceptował którą wersję. Zobacz [Zastrzeżenie](../disclaimer.html). |
 | **Użytkownicy** | Użytkownicy lokalni oraz z LDAP i jednokrotnego logowania. Zobacz [Użytkownicy i grupy](../users-and-groups.html). |
 | **Grupy** | Grupy lokalne oraz z LDAP i jednokrotnego logowania. Zobacz [Użytkownicy i grupy](../users-and-groups/local-group.html). |
-| **Role** | Role z config.yaml: kto je ma i na co pozwalają. Zobacz [Role](../config/roles.html). |
+| **Role** | Role: kto je ma i na co pozwalają. Zobacz [Role](../repositories/roles.html). |
 | **LDAP** | Logowanie przez katalog LDAP lub Active Directory. Zobacz [LDAP](../authentication/ldap.html). |
 | **SSO** | Jednokrotne logowanie przez dostawców Entra ID lub OpenID Connect. Zobacz [Uwierzytelnianie](../authentication/). |
 

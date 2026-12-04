@@ -2,7 +2,7 @@
 layout: default
 title: Conceptes
 nav_order: 4
-translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
+translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
 ---
 
 # Conceptes
@@ -21,8 +21,8 @@ Els termes que es fan servir en aquesta documentació:
 |---|---|
 | **[Formulari](forms/)** | Una definició YAML que recull dades i executa un playbook, una plantilla o un workflow |
 | **[Camp de formulari](formfields/)** | Una entrada d'un formulari, com ara `text`, `enum` o `checkbox`; el seu valor es converteix en una extravar |
-| **[Categoria](config/categories.html)** | Un grup de l'arbre de formularis que es mostra a la pàgina Formularis, definit a `config.yaml` |
-| **[Rol](config/roles.html)** | Un conjunt d'usuaris i grups; un formulari llista els rols que el poden veure i executar, `default` per a tothom |
+| **[Categoria](repositories/categories.html)** | Un grup de l'arbre de formularis que es mostra a la pàgina Formularis, desat sota `controller_categories:` |
+| **[Rol](repositories/roles.html)** | Un conjunt d'usuaris i grups; un formulari llista els rols que el poden veure i executar, `default` per a tothom |
 | **[Expressió](expressions/)** | JavaScript que calcula el valor d'un camp, al navegador (`runLocal: true`) o al servidor |
 | **[Extravars](formfields/)** | Les variables que s'envien al playbook o a la plantilla, construïdes a partir dels valors dels camps |
 | **[Credencial](expressions/credentials.html)** | Un inici de sessió desat, xifrat amb `ENCRYPTION_SECRET`: un usuari i una contrasenya (i host, port, base de dades) o, des de la 7.3.0, l'adreça i els secrets d'un directori LDAP, un proveïdor d'SSO, un runner o un HashiCorp Vault |
@@ -38,6 +38,7 @@ Els termes que es fan servir en aquesta documentació:
 | **[Canal de notificació](notification-channels.html)** | Un servidor de correu, un webhook de Slack o Teams, un xat de Telegram o un webhook on van les notificacions i les sol·licituds d'aprovació |
 | **[Dissenyador](designer/)** | L'editor del navegador per a formularis, playbooks, inventaris i workflows, que fa servir una sola persona alhora |
 | **[Subform](forms/subform.html)** | Un conjunt reutilitzable de camps que descriu les files d'un camp `list` o l'objecte d'un camp `yaml` |
-| **[config.yaml](config/)** | El fitxer amb les categories, els rols i les constants; els formularis són als seus propis fitxers |
+| **[Constant](repositories/constants.html)** | Un valor que tots els formularis poden nomenar en un marcador, `$(NAME)`, desat sota `controller_constants:` |
+| **[Configuració com a codi](repositories/config-as-code.html)** | Els ajustos, els rols, les categories i les constants desats en un repositori git, llegits i escrits en tots dos sentits |
 | **[Config seed](seed/)** | Un fitxer YAML (`CONFIG_SEED_PATH`) que declara els objectes d'administració, com ara runners i credencials |
 | **[Carpeta persistent](customization/paths.html)** | La carpeta que conté els fitxers que AnsibleForms ha de conservar entre reinicis i actualitzacions |

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # ジョブ
@@ -38,7 +38,7 @@ translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
 
 ## ジョブページ
 
-ヘッダーの **ジョブ** リンクをクリックすると、すべてのジョブの一覧が新しい順に開きます ( `/jobs/all` )。このページとリンクは、ロールで `showJobs` [ロールオプション](../config/roles.html#role-options) が設定されているユーザーに表示されます。
+ヘッダーの **ジョブ** リンクをクリックすると、すべてのジョブの一覧が新しい順に開きます ( `/jobs/all` )。このページとリンクは、ロールで `showJobs` [ロールオプション](../repositories/roles.html#role-options) が設定されているユーザーに表示されます。
 
 ![ジョブ一覧](../assets/screenshots/job-log.jpg)
 

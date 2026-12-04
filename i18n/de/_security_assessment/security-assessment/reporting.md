@@ -2,7 +2,7 @@
 layout: default
 title: Eine Schwachstelle melden
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # Eine Schwachstelle melden
@@ -36,7 +36,7 @@ Je mehr davon eine Meldung enthält, desto schneller wird das Problem behoben:
 * Was ein Angreifer gewinnt: die Daten eines anderen Benutzers, ein Playbook, das er nicht ausführen darf, den Host oder Admin-Rechte.
 * Die Version und wie sie bereitgestellt ist: Docker, Kubernetes oder nativ installiert.
 * Ein Reproduktionsbeispiel oder die Anfrage, die das Problem auslöst.
-* Ob ein angemeldeter Benutzer nötig ist, und mit welchen [Rollenoptionen](../config/roles.html).
+* Ob ein angemeldeter Benutzer nötig ist, und mit welchen [Rollenoptionen](../repositories/roles.html).
 
 ---
 

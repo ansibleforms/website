@@ -2,7 +2,7 @@
 layout: default
 title: Sicherheitsmaßnahmen
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Sicherheitsmaßnahmen
@@ -59,7 +59,7 @@ Jede Seite und jeder API-Aufruf, der Daten liest oder ändert, braucht einen ang
 
 Was ein Benutzer tun darf, ergibt sich aus den Rollen seiner Gruppen und wird vom Server bei jeder Anfrage geprüft:
 
-* Rollen werden in [config.yaml](../config/roles.html) definiert: welche Formulare ein Benutzer sieht und welche Optionen er hat,
+* [Rollen](../repositories/roles.html) werden in git oder unter **Einstellungen > Zugriff > Rollen** definiert: welche Formulare ein Benutzer sieht und welche Optionen er hat,
   etwa den Designer, die Einstellungsseiten oder die Jobs anderer Benutzer.
 * Der Server prüft jeden Start gegen die Regeln des Formulars (seine Felder, ihre Werte und den Zugriff des Benutzers), einschließlich
   Starts über die REST-API, siehe [Start-Validierung](../launch-validation/).

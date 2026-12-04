@@ -2,7 +2,7 @@
 layout: default
 title: Signaler une vulnérabilité
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # Signaler une vulnérabilité
@@ -36,7 +36,7 @@ Plus un signalement fournit d'éléments, plus vite le problème est corrigé :
 * Ce qu'un attaquant y gagne : les données d'un autre utilisateur, un playbook qu'il n'a pas le droit d'exécuter, l'hôte, ou des droits admin.
 * La version, et la façon dont elle est déployée : Docker, Kubernetes, ou installation native.
 * Une reproduction, ou la requête qui le déclenche.
-* S'il faut un utilisateur connecté, et avec quelles [options de rôle](../config/roles.html).
+* S'il faut un utilisateur connecté, et avec quelles [options de rôle](../repositories/roles.html).
 
 ---
 

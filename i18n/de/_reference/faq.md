@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # Häufig gestellte Fragen
@@ -888,7 +888,7 @@ constants:
 
 ### Wie schränke ich ein, was Benutzer tun können (Rollenoptionen)?
 
-Über die Einschränkung hinaus, welche Formulare eine Rolle sehen kann, schalten die `options` einer Rolle Funktionen der Oberfläche für ihre Mitglieder ein oder aus. Siehe [Rollenoptionen](config/roles.html#role-options) für jede Option, ihren Standard und wie sich Optionen über Rollen hinweg kombinieren.
+Über die Einschränkung hinaus, welche Formulare eine Rolle sehen kann, schalten die `options` einer Rolle Funktionen der Oberfläche für ihre Mitglieder ein oder aus. Siehe [Rollenoptionen](repositories/roles.html#role-options) für jede Option, ihren Standard und wie sich Optionen über Rollen hinweg kombinieren.
 
 ### Wie setze ich eigene RBAC-Logik in meinen Playbooks oder Formularen um?
 

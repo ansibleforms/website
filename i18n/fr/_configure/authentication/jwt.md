@@ -3,7 +3,7 @@ layout: default
 title: Authentification JWT
 parent: Authentification
 nav_order: 5
-translated_from: dce8c56fddda2973c6e3fc170e2c4b519a03ad45
+translated_from: a70fb6783ba434d0c1b5c42455a0fe17fc634d75
 ---
 
 # Authentification JWT
@@ -19,17 +19,9 @@ Faites accepter à l'API les tokens OpenID Connect de vos utilisateurs
 
 ## Quand l'utiliser
 
-Depuis la 7.10.0, une intégration qui connecte ses utilisateurs via un fournisseur OpenID Connect peut appeler l'API au
-nom de chacun d'eux.
+Depuis la 7.10.0, une intégration qui connecte ses utilisateurs via un fournisseur OpenID Connect peut appeler l'API au nom de chacun d'eux. Un [serveur MCP](../mcp/setup.html), un portail ou un pipeline détient souvent déjà le token d'accès de son utilisateur : un JWT signé par le fournisseur. Avec un fournisseur **Authentification JWT**, l'intégration envoie ce token tel quel, dans un en-tête `Authorization: Bearer <token>`, et chaque lancement, planification ou lecture de job appartient à l'utilisateur lui-même : audité sous son nom et limité par ses rôles. Il n'y a ni compte de service partagé, ni [jeton d'API](../profile/api-token.html) à créer pour chaque utilisateur.
 
-Un [serveur MCP](../mcp/setup.html), un portail ou un pipeline détient souvent déjà le token d'accès de son utilisateur :
-un JWT signé par le fournisseur. Avec un fournisseur **Authentification JWT**, l'intégration envoie ce token tel quel,
-dans un en-tête `Authorization: Bearer <token>`, et chaque lancement, planification ou lecture de job appartient à
-l'utilisateur lui-même : audité sous son nom et limité par ses rôles. Il n'y a ni compte de service partagé, ni
-[jeton d'API](../profile/api-token.html) à créer pour chaque utilisateur.
-
-Un fournisseur Authentification JWT ne connecte personne sur la page de connexion : il n'a ni bouton, ni redirection, ni
-secret client. Pour la connexion dans le navigateur via le même fournisseur, ajoutez aussi un fournisseur [OIDC](oidc.html).
+Un fournisseur Authentification JWT ne connecte personne sur la page de connexion : il n'a ni bouton, ni redirection, ni secret client. Pour la connexion dans le navigateur via le même fournisseur, ajoutez aussi un fournisseur [OIDC](oidc.html).
 
 ---
 
@@ -49,8 +41,7 @@ Chaque requête d'API essaie d'abord le token propre à AnsibleForms, puis les f
 5. La signature, l'émetteur, l'audience (`aud` doit contenir l'**Audience** du fournisseur) et l'expiration sont
    vérifiés, avec 30 secondes de tolérance pour les horloges décalées.
 
-Un token qu'aucun fournisseur n'accepte reçoit `401 Unauthorized`, comme une requête sans token. Le serveur journalise la
-raison au niveau debug, avec le nom du fournisseur et jamais le token.
+Un token qu'aucun fournisseur n'accepte reçoit `401 Unauthorized`, comme une requête sans token. Le serveur journalise la raison au niveau debug, avec le nom du fournisseur et jamais le token.
 
 ---
 
@@ -68,43 +59,31 @@ Ajoutez le fournisseur dans **Accès > SSO**, avec **Authentification JWT** à l
 | Identifiants | Claim des groupes | Le claim qui liste les groupes de l'utilisateur, par ex. `groups` ou `realm_access.roles`. Vide : aucun groupe |
 | Groupes | Filtre de groupe | Expression régulière ; seuls les groupes qui correspondent sont conservés. Vide, tous les groupes sont conservés |
 
-Un nom de claim avec des points lit dans un claim objet : `realm_access.roles` est la liste `roles` du claim
-`realm_access`. L'URL de l'émetteur doit utiliser HTTPS ; le HTTP simple n'est accepté que pour `localhost`. Elle ne doit
-contenir ni utilisateur, ni mot de passe, ni query, ni fragment, et le `jwks_uri` de son document de découverte suit la
-même règle.
+Un nom de claim avec des points lit dans un claim objet : `realm_access.roles` est la liste `roles` du claim `realm_access`. L'URL de l'émetteur doit utiliser HTTPS ; le HTTP simple n'est accepté que pour `localhost`. Elle ne doit contenir ni utilisateur, ni mot de passe, ni query, ni fragment, et le `jwks_uri` de son document de découverte suit la même règle.
 
-Plusieurs fournisseurs Authentification JWT peuvent être activés à la fois, un par émetteur, ou plusieurs pour un même
-émetteur avec des audiences différentes : un token est accepté par le premier pour lequel il est valide. L'interrupteur
-**Activé** d'un fournisseur active ou désactive ses tokens. L'enregistrement d'un fournisseur l'applique immédiatement sur
-ce serveur ; les autres serveurs d'un cluster le lisent en moins d'une minute.
+Plusieurs fournisseurs Authentification JWT peuvent être activés à la fois, un par émetteur, ou plusieurs pour un même émetteur avec des audiences différentes : un token est accepté par le premier pour lequel il est valide. L'interrupteur **Activé** d'un fournisseur active ou désactive ses tokens. L'enregistrement d'un fournisseur l'applique immédiatement sur ce serveur ; les autres serveurs d'un cluster le lisent en moins d'une minute.
 
 ---
 
 ## L'utilisateur
 
-L'utilisateur d'un token est résolu comme pour une connexion [OIDC](oidc.html), donc les mêmes rôles et blocages
-s'appliquent :
+L'utilisateur d'un token est résolu comme pour une connexion [OIDC](oidc.html), donc les mêmes rôles et blocages s'appliquent :
 
 - Le type de l'utilisateur est `oidc`, et le nom d'utilisateur est la valeur du **Claim du nom d'utilisateur** : un token
   sans ce claim est refusé.
 - Chaque valeur du **Claim des groupes** qui passe le **Filtre de groupe** devient un groupe `oidc/<value>`.
-- Les [rôles](../config/roles.html) de config.yaml font correspondre ces groupes et `oidc/<username>`, comme pour une
-  connexion OIDC.
+- Les [rôles](../repositories/roles.html) font correspondre ces groupes et `oidc/<username>`, comme pour une connexion OIDC.
 - Un utilisateur dont les rôles mettent `allowLogin` à `false`, ou qu'un admin a bloqué dans **Accès > Utilisateurs**,
   est refusé.
 - L'utilisateur apparaît dans **Accès > Utilisateurs** après sa première requête, avec les groupes et les rôles de son token.
 
-Les rôles de l'utilisateur d'un token sont résolus à nouveau toutes les 30 secondes au plus, si bien qu'un changement de
-rôle ou un blocage atteint l'intégration dans ce délai. Chaque entrée d'audit d'une telle requête nomme l'utilisateur,
-avec `via: jwt` et le nom du fournisseur dans son détail. Comme un jeton d'API, un token d'un fournisseur passe
-l'[avertissement](../disclaimer.html), et il ne peut pas créer de jeton d'API AnsibleForms.
+Les rôles de l'utilisateur d'un token sont résolus à nouveau toutes les 30 secondes au plus, si bien qu'un changement de rôle ou un blocage atteint l'intégration dans ce délai. Chaque entrée d'audit d'une telle requête nomme l'utilisateur, avec `via: jwt` et le nom du fournisseur dans son détail. Comme un jeton d'API, un token d'un fournisseur passe l'[avertissement](../disclaimer.html), et il ne peut pas créer de jeton d'API AnsibleForms.
 
 ---
 
 ## Exemple Keycloak
 
-Cet exemple accepte les tokens du realm `example` sur `https://keycloak.example.com`, émis pour le client
-`ansibleforms-api` :
+Cet exemple accepte les tokens du realm `example` sur `https://keycloak.example.com`, émis pour le client `ansibleforms-api` :
 
 1. Dans Keycloak, ajoutez un mapper **Audience** au client scope du client de l'intégration, avec **Included Client
    Audience** `ansibleforms-api` et **Add to access token** activé.
@@ -120,6 +99,4 @@ L'intégration appelle alors l'API avec le token d'accès de l'utilisateur :
 curl -H "Authorization: Bearer $ACCESS_TOKEN" https://af.example.com/api/v2/job
 ```
 
-Un rôle accorde le groupe Keycloak `af-operators` sous la forme `oidc/af-operators`. Avec le claim du nom d'utilisateur
-`preferred_username`, un utilisateur a le même nom d'utilisateur via l'API que via la connexion OIDC, et le même
-enregistrement dans **Accès > Utilisateurs**.
+Un rôle accorde le groupe Keycloak `af-operators` sous la forme `oidc/af-operators`. Avec le claim du nom d'utilisateur `preferred_username`, un utilisateur a le même nom d'utilisateur via l'API que via la connexion OIDC, et le même enregistrement dans **Accès > Utilisateurs**.

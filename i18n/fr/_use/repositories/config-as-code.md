@@ -3,7 +3,9 @@ layout: default
 title: Configuration dans git
 parent: Dépôts git
 nav_order: 5
-translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
+redirect_from:
+  - /config/
+translated_from: 2387138255018fa4a587937a8934af9422e6f713
 ---
 
 # Configuration dans git
@@ -49,18 +51,21 @@ Un dépôt contient un type dans n'importe quel fichier YAML, de n'importe quel 
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | une map, pour ce dont l'application n'a qu'un exemplaire ; un seul fichier au plus la donne |
 | `controller_users:` | une liste d'utilisateurs, chacun retrouvé par son `type` (local quand il est omis) et son `username` |
 | `controller_disclaimer:` | une liste de versions, chacune retrouvée par sa `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | les rôles, les catégories et les constantes, dans leur format habituel |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | les rôles et les catégories sous forme de listes, les constantes sous forme d'une map : voir [Rôles](roles.html), [Catégories](categories.html), [Constantes](constants.html) |
 | toute autre clé `controller_` | une liste d'entrées, chacune retrouvée par son `name` |
 
 Un objet est retrouvé par son nom au sein de son type, jamais par son fichier : une entrée déplacée vers un autre fichier garde son objet. Une clé simple (`credentials:`, le `roles:` d'un fichier de requirements Galaxy, le `labels:` d'un fichier de variables) n'appartient à aucun type, et l'application ne la lit ni ne l'écrit jamais. Un formulaire n'est jamais le fichier d'un type, et une clé d'un type pour lequel le dépôt n'est pas utilisé est laissée telle quelle, avec une indication dans la sortie du pull.
 
 ### Rôles, catégories et constantes
 
-Ces trois-là gardent le format de `config.yaml`, désormais chacun sous sa propre clé, dans un type d'usage à part (un dépôt chacun).
+Chacun des trois est un type d'usage à part, porté par un dépôt au plus, et a sa propre page : [Rôles](roles.html), [Catégories](categories.html) et [Constantes](constants.html).
 
-Chacun est lu depuis les fichiers de son dépôt qui donnent sa clé au premier niveau, de n'importe quel nom et dans n'importe quel dossier ; un seul fichier peut donner les trois. Chacun peut être réparti sur plusieurs fichiers, chaque rôle, catégorie ou constante n'étant donné qu'une fois : le concepteur montre les fichiers des catégories et des constantes à côté de leurs éditeurs, où l'on ajoute un dossier ou un fichier et où l'on en supprime un. Sans dépôt, leurs fichiers vont dans le dossier local des formulaires. Quand aucun fichier ne la donne, le `config.yaml` du dépôt est encore lu, avec ses clés simples `roles:`, `categories:` et `constants:` : c'est déprécié depuis la 7.8.0 et plus lu dans la 8.0, et le journal du serveur, la sortie du pull et la page du dépôt le signalent. Déplacez chaque clé dans un fichier à part, par exemple `roles.yaml` contenant `controller_roles:`.
+Chacun est lu depuis les fichiers de son dépôt qui donnent sa clé au premier niveau, de n'importe quel nom et dans n'importe quel dossier ; un seul fichier peut donner les trois. Chacun peut être réparti sur plusieurs fichiers, chaque rôle, catégorie ou constante n'étant donné qu'une fois : le concepteur montre les fichiers des catégories et des constantes à côté de leurs éditeurs, où l'on ajoute un dossier ou un fichier et où l'on en supprime un. Une clé qu'aucun dépôt ne contient reste locale : les rôles dans la configuration de base, sa copie dans la base de données ou le fichier de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), et les catégories et les constantes dans des fichiers de leurs dossiers locaux, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) et [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Une clé qu'aucun dépôt ne contient vient de la configuration de base, comme avant : sa copie dans la base de données, ou le fichier de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). L'interrupteur **Utiliser pour la configuration** d'avant n'existe plus : une instance mise à jour donne **Rôles**, **Catégories** et **Constantes** au dépôt qui l'avait. Le config seed, les entrées `controller_repositories:` d'un dépôt et l'API acceptent encore `use_for_config` comme alias déprécié des trois, avec un avertissement.
+{: .note }
+> Un `config.yaml` existant est encore lu en 7.x. Celui d'un dépôt, avec ses clés simples `roles:`, `categories:` et `constants:`, est lu pour une clé qu'aucun fichier ne donne : c'est déprécié depuis la 7.8.0 et plus lu dans la 8.0, comme le signalent le journal du serveur, la sortie du pull et la page du dépôt. Déplacez chaque clé dans un fichier à part, par exemple `roles.yaml` contenant `controller_roles:`. Depuis la 7.9.0, le `config.yaml` local donne au démarrage ses catégories et ses constantes à leurs dossiers locaux, et garde les rôles qu'aucun dépôt ne contient.
+
+L'interrupteur **Utiliser pour la configuration** d'avant n'existe plus : une instance mise à jour donne **Rôles**, **Catégories** et **Constantes** au dépôt qui l'avait. Le config seed, les entrées `controller_repositories:` d'un dépôt et l'API acceptent encore `use_for_config` comme alias déprécié des trois, avec un avertissement.
 
 ---
 
@@ -148,7 +153,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Chaque rôle est vérifié séparément : un rôle non valide est refusé seul, et les autres sont servis. Les rôles peuvent être répartis sur plusieurs fichiers, servis dans l'ordre de leurs fichiers. Voir [Rôles](../config/roles.html).
+Chaque rôle est vérifié séparément : un rôle non valide est refusé seul, et les autres sont servis. Les rôles peuvent être répartis sur plusieurs fichiers, servis dans l'ordre de leurs fichiers. Voir [Rôles](roles.html), [Catégories](categories.html) et [Constantes](constants.html) pour leurs champs.
 
 ### Planifications
 

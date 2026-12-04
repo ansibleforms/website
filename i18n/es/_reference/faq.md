@@ -2,7 +2,7 @@
 layout: default
 title: Preguntas frecuentes
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # Preguntas frecuentes
@@ -888,7 +888,7 @@ constants:
 
 ### ¿Cómo restrinjo lo que pueden hacer los usuarios (opciones de rol)?
 
-Además de limitar qué formularios puede ver un rol, las `options` de un rol activan o desactivan funciones de la interfaz para sus miembros. Consulta [Opciones de rol](config/roles.html#role-options) para ver cada opción, su valor predeterminado y cómo se combinan las opciones entre roles.
+Además de limitar qué formularios puede ver un rol, las `options` de un rol activan o desactivan funciones de la interfaz para sus miembros. Consulta [Opciones de rol](repositories/roles.html#role-options) para ver cada opción, su valor predeterminado y cómo se combinan las opciones entre roles.
 
 ### ¿Cómo implemento una lógica RBAC propia en mis playbooks o formularios?
 

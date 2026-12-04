@@ -3,7 +3,7 @@ layout: default
 title: Configurazione
 parent: Server MCP
 nav_order: 1
-translated_from: 700a4267f3326788b8c7e4dcd9ce0b2544b0b17f
+translated_from: dd9061daa4a06493006c5fad8536d58f0f49c57e
 ---
 
 # Configurazione
@@ -19,9 +19,7 @@ Attiva il server e autentica il client
 
 ## Abilitarlo
 
-Imposta [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) su `1`, o attivalo in **Impostazioni > Connessioni > MCP**
-(vedi [La pagina MCP](#the-mcp-page)). Modificato nella pagina delle impostazioni, l'interruttore si applica subito, senza riavvio. Finché è
-disattivato, l'endpoint risponde `404`. L'endpoint è:
+Imposta [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) su `1`, o attivalo in **Impostazioni > Connessioni > MCP** (vedi [La pagina MCP](#the-mcp-page)). Modificato nella pagina delle impostazioni, l'interruttore si applica subito, senza riavvio. Finché è disattivato, l'endpoint risponde `404`. L'endpoint è:
 
 ```
 POST <your url>/api/v2/mcp
@@ -68,12 +66,9 @@ Ogni richiesta ha bisogno di un access token di AnsibleForms:
 Authorization: Bearer <token>
 ```
 
-Ottienine uno nel modo abituale (`POST /api/v2/auth/login`, o i flussi OIDC / Entra ID) e
-rinnovalo con `POST /api/v2/token`. Non c'è di proposito **nessuno strumento di login**: una password passata come
-argomento di uno strumento finirebbe nel contesto del modello linguistico e nella sua cronologia di chat.
+Ottienine uno nel modo abituale (`POST /api/v2/auth/login`, o i flussi OIDC / Entra ID) e rinnovalo con `POST /api/v2/token`. Non c'è di proposito **nessuno strumento di login**: una password passata come argomento di uno strumento finirebbe nel contesto del modello linguistico e nella sua cronologia di chat.
 
-Anche i ruoli dell'utente devono consentire il server MCP, tramite l'[opzione di ruolo](../config/roles.html) `allowMcp`. Quando nessun ruolo
-dell'utente la imposta, segue `allowChat`, che è attiva per impostazione predefinita. Un utente a cui è negato riceve `403` su ogni richiesta.
+Anche i ruoli dell'utente devono consentire il server MCP, tramite l'[opzione di ruolo](../repositories/roles.html#role-options) `allowMcp`. Quando nessun ruolo dell'utente la imposta, segue `allowChat`, che è attiva per impostazione predefinita. Un utente a cui è negato riceve `403` su ogni richiesta.
 
 - **Un backend di chat** fa accedere l'utente da sé, conserva il refresh token e passa l'access
   token a ogni chiamata MCP.

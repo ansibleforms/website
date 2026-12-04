@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Autenticació
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 03f3d5542c3bd1ae38c818707f60baded2fde04a
 ---
 
 # LDAP
@@ -19,8 +19,7 @@ Deixa que els usuaris del directori iniciïn sessió amb la seva pròpia contras
 
 ## Com funciona
 
-AnsibleForms es connecta al directori amb un compte de bind, cerca l'usuari i després fa bind com a aquest usuari per comprovar
-la contrasenya:
+AnsibleForms es connecta al directori amb un compte de bind, cerca l'usuari i després fa bind com a aquest usuari per comprovar la contrasenya:
 
 1. L'usuari inicia sessió amb nom d'usuari i contrasenya. Quan cap usuari **local** no té aquest nom, es prova LDAP.
 2. AnsibleForms fa bind amb el compte de bind de la credencial del directori, i cerca a la **Base de cerca** una entrada l'**Atribut del
@@ -28,8 +27,7 @@ la contrasenya:
 3. Fa bind com a l'entrada trobada, amb la contrasenya que s'ha escrit.
 4. Els grups es llegeixen de l'entrada (o d'una cerca de grups), es filtren i se'ls afegeix el prefix `ldap/`.
 
-Un nom d'usuari en format UPN (`jdoe@example.com`) que no troba cap usuari es torna a provar una vegada amb la part anterior a l'`@`, de manera que els usuaris
-poden iniciar sessió amb qualsevol de les dues formes encara que l'Atribut del nom d'usuari contingui el nom curt. Una contrasenya incorrecta no es torna a provar mai.
+Un nom d'usuari en format UPN (`jdoe@example.com`) que no troba cap usuari es torna a provar una vegada amb la part anterior a l'`@`, de manera que els usuaris poden iniciar sessió amb qualsevol de les dues formes encara que l'Atribut del nom d'usuari contingui el nom curt. Una contrasenya incorrecta no es torna a provar mai.
 
 Una mateixa configuració serveix per a Active Directory, OpenLDAP i d'altres; des de la 7.3.0 hi pot haver [diversos directoris](#several-directories).
 
@@ -80,9 +78,7 @@ La credencial `ldap` conté com s'arriba al directori i amb quin compte s'hi cer
 | DN de l'usuari de bind | El DN del compte de servei que cerca al directori |
 | Contrasenya de l'usuari de bind | La seva contrasenya, desada xifrada o llegida d'un [magatzem de secrets](../secret-stores/) |
 
-Només un admin pot afegir o canviar una credencial `ldap`, vegeu [Qui pot canviar una credencial](../credentials.html#who-may-change-a-credential).
-Fins a la 7.2.0 els servidors, el TLS i el compte de bind eren camps de la configuració LDAP. L'actualització a la 7.3.0 els trasllada a una credencial,
-vegeu [Adreces a les credencials](../credentials/types.html#addresses-in-credentials):
+Només un admin pot afegir o canviar una credencial `ldap`, vegeu [Qui pot canviar una credencial](../credentials.html#who-may-change-a-credential). Fins a la 7.2.0 els servidors, el TLS i el compte de bind eren camps de la configuració LDAP. L'actualització a la 7.3.0 els trasllada a una credencial, vegeu [Adreces a les credencials](../credentials/types.html#addresses-in-credentials):
 
 | El directori abans de l'actualització | On van els seus servidors |
 |---|---|
@@ -108,8 +104,7 @@ Els grups vénen d'un de dos llocs, i l'**Atribut de grups** decideix quin es fa
 {: .note }
 > Amb **Atribut de grups** `memberOf`, una cerca de grups configurada s'executa però el seu resultat no s'utilitza per als rols.
 
-Cada grup és un DN, i AnsibleForms en conserva el primer CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` passa a ser `AF-Admins`.
-Després s'aplica el **Filtre de grups** a aquest nom, i els grups que queden reben el prefix `ldap/`: `ldap/AF-Admins`.
+Cada grup és un DN, i AnsibleForms en conserva el primer CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` passa a ser `AF-Admins`. Després s'aplica el **Filtre de grups** a aquest nom, i els grups que queden reben el prefix `ldap/`: `ldap/AF-Admins`.
 
 En directoris grans el filtre manté petits els tokens i les tasques; una expressió regular no vàlida conserva tots els grups i es registra.
 
@@ -117,10 +112,10 @@ En directoris grans el filtre manté petits els tokens i les tasques; una expres
 
 ## Assignació a rols
 
-A config.yaml, un grup LDAP és `ldap/<group CN>` i un usuari LDAP és `ldap/<username>`, tots dos distingeixen majúscules i minúscules:
+En un [rol](../repositories/roles.html), un grup LDAP és `ldap/<group CN>` i un usuari LDAP és `ldap/<username>`, tots dos distingeixen majúscules i minúscules:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +127,7 @@ roles:
       - ldap/jdoe
 ```
 
-El nom d'usuari és el valor de l'**Atribut del nom d'usuari** tal com el retorna el directori, no tal com l'ha escrit l'usuari.
-Vegeu [Rols](../config/roles.html) per a les opcions dels rols.
+El nom d'usuari és el valor de l'**Atribut del nom d'usuari** tal com el retorna el directori, no tal com l'ha escrit l'usuari. Vegeu [Rols](../repositories/roles.html) per a les opcions dels rols.
 
 ---
 
@@ -146,26 +140,19 @@ Des de la 7.3.0 hi pot haver diversos directoris, cadascun amb els seus propis s
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Qualsevol altre, com ara `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-Un usuari nomena el directori en iniciar sessió com a `corp\jdoe` o `corp/jdoe`, o inicia sessió amb una adreça d'un domini que és
-del directori. Un nom d'usuari sense directori es prova a cada directori activat, en el seu ordre, i també un nom com ara `other\jdoe` quan cap
-directori no es diu `other`: llavors es cerca tal com s'ha escrit.
+Un usuari nomena el directori en iniciar sessió com a `corp\jdoe` o `corp/jdoe`, o inicia sessió amb una adreça d'un domini que és del directori. Un nom d'usuari sense directori es prova a cada directori activat, en el seu ordre, i també un nom com ara `other\jdoe` quan cap directori no es diu `other`: llavors es cerca tal com s'ha escrit.
 
-Decideix el primer directori que coneix l'usuari: una contrasenya incorrecta en aquest és la resposta, i el directori següent no es
-prova, ja que podria contenir una altra persona amb aquest nom. Un directori al qual no es pot arribar s'omet.
+Decideix el primer directori que coneix l'usuari: una contrasenya incorrecta en aquest és la resposta, i el directori següent no es prova, ja que podria contenir una altra persona amb aquest nom. Un directori al qual no es pot arribar s'omet.
 
-El directori anomenat `default` fins a la 7.2.0 es diu `main` des de la 7.3.0: l'actualització el reanomena, i una instal·lació nova comença
-amb `main`. Els seus membres conserven els seus noms curts, així que els rols que els nomenen no necessiten cap canvi. El directori `main` no es pot
-reanomenar, i el nom d'un directori només conté lletres, xifres, `-` i `_`.
+El directori anomenat `default` fins a la 7.2.0 es diu `main` des de la 7.3.0: l'actualització el reanomena, i una instal·lació nova comença amb `main`. Els seus membres conserven els seus noms curts, així que els rols que els nomenen no necessiten cap canvi. El directori `main` no es pot reanomenar, i el nom d'un directori només conté lletres, xifres, `-` i `_`.
 
 ---
 
 ## Provar la connexió
 
-**Prova la connexió** demana un nom d'usuari i una contrasenya de prova, i intenta un inici de sessió amb la configuració de la pantalla, desada o no.
-Si funciona, mostra l'entrada de l'usuari al directori, que t'indica els noms exactes dels atributs i els DN dels grups que has de fer servir.
+**Prova la connexió** demana un nom d'usuari i una contrasenya de prova, i intenta un inici de sessió amb la configuració de la pantalla, desada o no. Si funciona, mostra l'entrada de l'usuari al directori, que t'indica els noms exactes dels atributs i els DN dels grups que has de fer servir.
 
-Un usuari de prova que no existeix també informa d'èxit: la connexió i el compte de bind funcionen, només que l'usuari no es
-troba. Errors habituals:
+Un usuari de prova que no existeix també informa d'èxit: la connexió i el compte de bind funcionen, només que l'usuari no es troba. Errors habituals:
 
 | Missatge | Causa |
 |---|---|
@@ -216,8 +203,7 @@ Aquest exemple fa servir una cerca de grups sobre entrades `groupOfNames`, així
 | Atribut de membre del grup | `member` |
 | Atribut d'usuari del membre del grup | `dn` |
 
-Un usuari llistat a `cn=af-admins,ou=groups,dc=example,dc=com` rep el grup `ldap/af-admins`. Per a grups `posixGroup`,
-fes servir **Atribut de membre del grup** `memberUid` i **Atribut d'usuari del membre del grup** `uid`.
+Un usuari llistat a `cn=af-admins,ou=groups,dc=example,dc=com` rep el grup `ldap/af-admins`. Per a grups `posixGroup`, fes servir **Atribut de membre del grup** `memberUid` i **Atribut d'usuari del membre del grup** `uid`.
 
 Amb l'overlay `memberof`, deixa buits els camps de cerca de grups i posa **Atribut de grups** a `memberOf`.
 
@@ -236,5 +222,4 @@ La majoria dels problemes amb LDAP es redueixen a un d'aquests:
 - **Una configuració que no es pot desar.** Quan un directori ve de la [llavor de configuració](../seed/managed-objects.html), la seva pàgina
   és només de lectura: canvia el fitxer de la llavor.
 
-Un inici de sessió fallit mostra un missatge genèric. El servidor en registra el motiu i el conserva al registre d'auditoria, i per a Active
-Directory es tradueix a partir del codi del directori, p. ex. `Wrong password`, `Account locked` o `Password expired`.
+Un inici de sessió fallit mostra un missatge genèric. El servidor en registra el motiu i el conserva al registre d'auditoria, i per a Active Directory es tradueix a partir del codi del directori, p. ex. `Wrong password`, `Account locked` o `Password expired`.

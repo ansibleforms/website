@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 994e0431b10edbda600ac54ea0215419911de15d
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # Seed de configuration
@@ -58,7 +58,7 @@ L'[Exemple](example.html) montre chaque section, et [Objets gérés](managed-obj
 
 Un seed écrit avant la 7 continue de fonctionner : chaque élément de sa section `awx` est appliqué comme un runner de type `awx`, et le journal avertit à chaque application. Déplacez ces éléments sous `runners` avec `type: awx` avant de passer à la 8.
 
-Le seed n'est **pas** la même chose que `config.yaml` (`CONFIG_PATH`), la configuration de base des catégories, des rôles et des constantes. Un dépôt peut les contenir à sa place, et ce dépôt fait partie des objets que déclare le seed, qui ne peut donc pas s'y trouver.
+Le seed ne contient **pas** les rôles, les catégories ni les constantes : un dépôt les contient en [configuration dans git](../repositories/config-as-code.html), sinon la configuration de base (`CONFIG_PATH`) et ses dossiers locaux. Ce dépôt fait partie des objets que déclare le seed, qui ne peut donc pas s'y trouver.
 
 Le premier admin vient toujours de `ADMIN_USERNAME` / `ADMIN_PASSWORD`, et les utilisateurs LDAP ou SSO de leur annuaire à la connexion. Depuis la 7.8.0, les sections `users` et `groups` peuvent ajouter des utilisateurs et des groupes locaux, et bloquer un utilisateur d'annuaire avant sa connexion.
 

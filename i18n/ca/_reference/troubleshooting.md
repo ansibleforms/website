@@ -2,7 +2,7 @@
 layout: default
 title: Resolució de problemes
 nav_order: 4
-translated_from: d2742878b8b5c3d69cb0638f0107c322a67e4d01
+translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
 ---
 
 # Resolució de problemes
@@ -174,7 +174,7 @@ Failed to get forms list
 
 **Per què passa**
 
-La configuració base (`config.yaml`) no s'ha pogut llegir o no és vàlida. El `<reason>` diu quin és el cas:
+La configuració base (els rols, les categories i les constants) no s'ha pogut llegir o no és vàlida. El `<reason>` diu quin és el cas:
 
 | Motiu | Causa |
 |--------|-------|
@@ -187,7 +187,7 @@ La configuració base (`config.yaml`) no s'ha pogut llegir o no és vàlida. El 
 
 **Com corregir-ho**
 
-Corregeix el fitxer que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), o el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**. Quan falten fitxers, fes que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apuntin a una ubicació persistent amb permisos d'escriptura. Consulta [config.yaml](config/) per a l'estructura.
+Corregeix el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**, o el fitxer que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quan cap repositori no la conté. Quan falten fitxers, fes que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apuntin a una ubicació persistent amb permisos d'escriptura. Consulta [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html) per a l'estructura.
 
 ---
 
@@ -215,7 +215,7 @@ Existeix un fitxer de formulari, però un usuari no veu el formulari al tauler.
 
 **Per què passa**
 
-Un usuari només veu un formulari quan un dels `roles` del formulari és un dels rols de l'usuari; els administradors veuen tots els formularis. Tots els usuaris tenen el rol `default`, així que un formulari amb `roles: [default]` és visible per a tothom. Els rols d'un usuari vénen dels grups i els usuaris llistats a `roles` a `config.yaml`. Un formulari sense `categories` apareix a **Default**, així que no surt a les altres categories, tot i que continua llistat a **Tots els formularis**. Finalment, un formulari que no supera la validació s'omet. Aleshores el tauler mostra un botó **Aquesta configuració té Avisos o errors**, que obre missatges com ara:
+Un usuari només veu un formulari quan un dels `roles` del formulari és un dels rols de l'usuari; els administradors veuen tots els formularis. Tots els usuaris tenen el rol `default`, així que un formulari amb `roles: [default]` és visible per a tothom. Els rols d'un usuari vénen dels grups i els usuaris que llista cada [rol](repositories/roles.html). Un formulari sense `categories` apareix a **Default**, així que no surt a les altres categories, tot i que continua llistat a **Tots els formularis**. Finalment, un formulari que no supera la validació s'omet. Aleshores el tauler mostra un botó **Aquesta configuració té Avisos o errors**, que obre missatges com ara:
 
 ```
 Failed to validate form '<name>'.
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Com corregir-ho**
 
-Obre el panell d'avisos i corregeix el que hi llista. Comprova els rols de l'usuari a [Permisos](profile/permissions.html) al perfil, i els `roles` i les `categories` del formulari. Consulta [Rols](config/roles.html) i [Categories](config/categories.html). Quan dos fitxers defineixen el mateix nom de formulari, guanya el primer que es carrega.
+Obre el panell d'avisos i corregeix el que hi llista. Comprova els rols de l'usuari a [Permisos](profile/permissions.html) al perfil, i els `roles` i les `categories` del formulari. Consulta [Rols](repositories/roles.html) i [Categories](repositories/categories.html). Quan dos fitxers defineixen el mateix nom de formulari, guanya el primer que es carrega.
 
 ---
 
@@ -377,7 +377,7 @@ Un dels rols de l'usuari defineix l'opció de rol `allowLogin` com a `false`. El
 
 **Com corregir-ho**
 
-Treu `allowLogin: false` del rol, o treu l'usuari d'aquest rol. Consulta [Rols](config/roles.html).
+Treu `allowLogin: false` del rol, o treu l'usuari d'aquest rol. Consulta [Rols](repositories/roles.html).
 
 ---
 

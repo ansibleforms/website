@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
+translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 ---
 
 # Administração
@@ -35,7 +35,7 @@ O menu Definições: o sistema, a sua aparência, o acesso, as ligações e os r
 | `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog**; os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
 | `showAuditLog` | O **Registo de auditoria** |
 
-Consulte [Funções](../config/roles.html#role-options) para as opções de função.
+Consulte [Funções](../repositories/roles.html#role-options) para as opções de função.
 
 ---
 
@@ -106,7 +106,7 @@ Quem pode iniciar sessão, e o que pode fazer depois de entrar.
 | **Aviso legal** | Termos que cada utilizador aceita uma vez, e quem aceitou que versão. Consulte [Aviso legal](../disclaimer.html). |
 | **Utilizadores** | Os utilizadores locais, e os de LDAP e de início de sessão único. Consulte [Utilizadores e grupos](../users-and-groups.html). |
 | **Grupos** | Os grupos locais, e os de LDAP e de início de sessão único. Consulte [Utilizadores e grupos](../users-and-groups/local-group.html). |
-| **Funções** | As funções do config.yaml: quem as tem e o que permitem. Consulte [Funções](../config/roles.html). |
+| **Funções** | As funções: quem as tem e o que permitem. Consulte [Funções](../repositories/roles.html). |
 | **LDAP** | Início de sessão com um diretório LDAP ou Active Directory. Consulte [LDAP](../authentication/ldap.html). |
 | **SSO** | Início de sessão único com fornecedores Entra ID ou OpenID Connect. Consulte [Autenticação](../authentication/). |
 

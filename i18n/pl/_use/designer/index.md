@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 56f8c5f939cdc17b120d897edacb82a8ad793e96
+translated_from: c23c7db7cb8e0150d476ed1bfcbac03d463ef265
 ---
 
 # Projektant
@@ -21,14 +21,7 @@ Edycja formularzy, playbooków, inwentarzy i workflowów w przeglądarce
 
 Dla autorów formularzy: sekcje projektanta i to, co pokazuje każda z ich kart.
 
-Projektant wymaga [opcji roli](../config/roles.html#role-options) `showDesigner`. Edytuje jeden element naraz,
-formularz, playbook lub plik workflow, a jego sekcje są w lewym menu. Każdy rodzaj pliku wymaga też własnej opcji, wszystkie
-domyślnie włączone: `allowPlaybookDesign` dla **Playbooki**, `allowWorkflowDesign` dla **Przepływy pracy**,
-`allowInventoryDesign` dla **Inwentarze** i `allowVarsFileDesign` dla **Pliki zmiennych**. Bez niej sekcja jest
-tylko do odczytu, a serwer odmawia zapisywania, tworzenia, usuwania i wypychania jej plików; formularze i workflowy nadal mogą je wybierać.
-**Formularze**, **Kategorie** i **Stałe** w ten sam sposób wymagają `allowFormDesign`: bez niej są tylko do odczytu, a serwer
-odmawia ich zapisywania, pobierania (pull) i wypychania (push). Edytować może tylko jedna osoba naraz: zobacz [Blokada projektanta](lock.html).
-Rola może też ukryć formularze, playbooki i workflowy innych zespołów: zobacz [Ograniczeni projektanci](#limited-designers).
+Projektant wymaga [opcji roli](../repositories/roles.html#role-options) `showDesigner`. Edytuje jeden element naraz, formularz, playbook lub plik workflow, a jego sekcje są w lewym menu. Każdy rodzaj pliku wymaga też własnej opcji, wszystkie domyślnie włączone: `allowPlaybookDesign` dla **Playbooki**, `allowWorkflowDesign` dla **Przepływy pracy**, `allowInventoryDesign` dla **Inwentarze** i `allowVarsFileDesign` dla **Pliki zmiennych**. Bez niej sekcja jest tylko do odczytu, a serwer odmawia zapisywania, tworzenia, usuwania i wypychania jej plików; formularze i workflowy nadal mogą je wybierać. **Formularze**, **Kategorie** i **Stałe** w ten sam sposób wymagają `allowFormDesign`: bez niej są tylko do odczytu, a serwer odmawia ich zapisywania, pobierania (pull) i wypychania (push). Edytować może tylko jedna osoba naraz: zobacz [Blokada projektanta](lock.html). Rola może też ukryć formularze, playbooki i workflowy innych zespołów: zobacz [Ograniczeni projektanci](#limited-designers).
 
 ---
 
@@ -62,12 +55,9 @@ Od wersji 7.9.0 eksplorator plików każdej sekcji działa tak samo, z tymi samy
 | **Szukaj** | Lupa otwiera pole, które filtruje pliki po nazwie |
 | **Nowy folder**, **Nowy plik** | Folder lub plik pod wpisaną ścieżką. W sekcjach Formularze, Kategorie, Stałe, Playbooki, Pliki zmiennych i Przepływy pracy |
 
-Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w
-nim plik. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska uruchomieniowe każdą definicję, z
-przyciskiem **Nowe środowisko uruchomieniowe** w nagłówku.
+Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska uruchomieniowe każdą definicję, z przyciskiem **Nowe środowisko uruchomieniowe** w nagłówku.
 
-Pole wyszukiwania w wierszu tytułu znajduje tekst w otwartym YAML: zaznacza każde miejsce, w którym się pojawia. Działa na
-karcie **YAML**, gdy blokada projektanta należy do ciebie.
+Pole wyszukiwania w wierszu tytułu znajduje tekst w otwartym YAML: zaznacza każde miejsce, w którym się pojawia. Działa na karcie **YAML**, gdy blokada projektanta należy do ciebie.
 
 ---
 
@@ -113,8 +103,7 @@ Przycisk, który sekcja ma, jest zawsze widoczny i wyszarzony, gdy nie może dzi
 | **Wczytaj ponownie** | Jeden w każdej sekcji. Formularze, Kategorie i Stałe najpierw wykonują pull swoich repozytoriów, gdy są (**Wczytaj (repozytorium)**), w przeciwnym razie czytają się od nowa; pozostałe sekcje czytają swoje pliki od nowa |
 | **Przywróć ostatni zapisany stan** | Z powrotem do pliku, jaki był przy ostatnim zapisie |
 
-Karta YAML dodaje we wszystkich sekcjach, także w Środowiskach uruchomieniowych, przyciski edytora tekstu: cofnij, ponów, wytnij, kopiuj,
-wklej, formatuj, znajdź i zamień, zmiany od ostatniego zapisu oraz **Pobierz YAML**.
+Karta YAML dodaje we wszystkich sekcjach, także w Środowiskach uruchomieniowych, przyciski edytora tekstu: cofnij, ponów, wytnij, kopiuj, wklej, formatuj, znajdź i zamień, zmiany od ostatniego zapisu oraz **Pobierz YAML**.
 
 ---
 
@@ -141,10 +130,7 @@ Od wersji 7.9.0 każda sekcja może w jednym oknie przywrócić wcześniejszą w
 | **Środowiska uruchomieniowe** | Historia git pliku z definicją, każda wersja pokazuje wpis tej definicji |
 | **Formularze**, **Kategorie**, **Stałe** | Kopie zapasowe konfiguracji, jak dawniej (tylko bez repozytorium formularzy lub z konfiguracją w bazie danych) |
 
-**Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod
-**Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku
-środowiska uruchomieniowego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Migawki lokalne są trzymane w
-ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod **Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku środowiska uruchomieniowego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Migawki lokalne są trzymane w ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -152,21 +138,15 @@ ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BAC
 
 Od wersji 7.9.0 **Nowy inwentarz** tworzy inwentarz najpierw w lokalnym folderze inwentarzy, więc do rozpoczęcia nie trzeba repozytorium.
 
-Najpierw pyta o nazwę inwentarza, sprawdzaną w trakcie pisania: litery, cyfry, kropki, myślniki i podkreślenia oraz brak inwentarza o tej
-nazwie. Inwentarz jest wtedy folderem w [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) z jego
-`inventory.yaml` i `group_vars/all.yaml`, a formularz wskazuje go przez `inventory:` jak każdy inny.
+Najpierw pyta o nazwę inwentarza, sprawdzaną w trakcie pisania: litery, cyfry, kropki, myślniki i podkreślenia oraz brak inwentarza o tej nazwie. Inwentarz jest wtedy folderem w [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) z jego `inventory.yaml` i `group_vars/all.yaml`, a formularz wskazuje go przez `inventory:` jak każdy inny.
 
-Jego **Push**, pomarańczowy po zapisie, zapisuje go w git: każde repozytorium inwentarzy to jeden inwentarz, więc zawsze trafia do nowego
-repozytorium. Otwiera się okno **Nowe** repozytoriów, nazwane jak inwentarz i z zaznaczonym zastosowaniem **Inwentarze**; po sklonowaniu
-repozytorium inwentarz przechodzi do niego i jest wypychany. Wymaga to `allowInventoryDesign` i dostępu do
-**Ustawienia > Repozytoria**.
+Jego **Push**, pomarańczowy po zapisie, zapisuje go w git: każde repozytorium inwentarzy to jeden inwentarz, więc zawsze trafia do nowego repozytorium. Otwiera się okno **Nowe** repozytoriów, nazwane jak inwentarz i z zaznaczonym zastosowaniem **Inwentarze**; po sklonowaniu repozytorium inwentarz przechodzi do niego i jest wypychany. Wymaga to `allowInventoryDesign` i dostępu do **Ustawienia > Repozytoria**.
 
 ---
 
 ## Ograniczeni projektanci
 
-Od 7.5.0 trzy opcje roli ograniczają, które formularze, playbooki i workflowy pokazuje projektant, tak aby każdy zespół projektował własne.
-Wszystkie trzy są domyślnie włączone i zawsze włączone dla adminów:
+Od 7.5.0 trzy opcje roli ograniczają, które formularze, playbooki i workflowy pokazuje projektant, tak aby każdy zespół projektował własne. Wszystkie trzy są domyślnie włączone i zawsze włączone dla adminów:
 
 | Opcja | Gdy jest wyłączona, projektant pokazuje tylko |
 |---|---|
@@ -174,10 +154,7 @@ Wszystkie trzy są domyślnie włączone i zawsze włączone dla adminów:
 | `designAllPlaybooks` (**Edytować Wszystkie Playbooki**) | Playbooki uruchamiane przez formularze użytkownika oraz te, których nie używa jeszcze żaden formularz |
 | `designAllWorkflows` (**Edytować Wszystkie Przepływy pracy**) | Pliki workflow uruchamiane przez formularze użytkownika, łącznie z zagnieżdżonymi, oraz te, których nie używa jeszcze żaden formularz |
 
-Formularz uruchamia playbook przez swój `playbook`, swoje kroki ansible i workflowy, które uruchamia, liczony razem z
-repozytorium, które wskazuje (`playbookRepository`, od 7.8.0, przy czym `__self__` to repozytorium, w którym jest formularz): `playbooks/site.yml` jednego repozytorium to nie `site.yml`
-innego. Zobacz [Repozytorium we własnym układzie Ansible](../repositories/ansible-layout.html). Czego ograniczony projektant
-nie może zrobić:
+Formularz uruchamia playbook przez swój `playbook`, swoje kroki ansible i workflowy, które uruchamia, liczony razem z repozytorium, które wskazuje (`playbookRepository`, od 7.8.0, przy czym `__self__` to repozytorium, w którym jest formularz): `playbooks/site.yml` jednego repozytorium to nie `site.yml` innego. Zobacz [Repozytorium we własnym układzie Ansible](../repositories/ansible-layout.html). Czego ograniczony projektant nie może zrobić:
 
 - **Zobaczyć ukrytego pliku.** Nigdy nie jest wyświetlany na liście ani wymieniany: otwarcie go odpowiada jak brakujący plik, a nowy plik o jego
   nazwie jak plik, który już istnieje.
@@ -191,6 +168,4 @@ nie może zrobić:
   formularza jeszcze niezapisanego nie uruchamia żadnego własnego wyrażenia.
 - **Czytać nazw plików w wyjściu git.** Wyjście pull lub push pomija wiersze, które wymieniają pliki.
 
-`allowFormDesign`, `allowPlaybookDesign` i `allowWorkflowDesign` nadal decydują, czy pokazane pliki można zmieniać.
-Inwentarze, pliki zmiennych, kategorie i stałe pozostają widoczne dla każdego projektanta. Użytkownik z tylko częścią ustawień widzi tylko
-własne formularze i pliki workflow na kartach **Formularze** stron ustawień i na karcie **Używane przez** poświadczenia.
+`allowFormDesign`, `allowPlaybookDesign` i `allowWorkflowDesign` nadal decydują, czy pokazane pliki można zmieniać. Inwentarze, pliki zmiennych, kategorie i stałe pozostają widoczne dla każdego projektanta. Użytkownik z tylko częścią ustawień widzi tylko własne formularze i pliki workflow na kartach **Formularze** stron ustawień i na karcie **Używane przez** poświadczenia.

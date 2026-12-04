@@ -3,7 +3,7 @@ layout: default
 title: Azioni sui job
 parent: Job
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # Azioni sui job
@@ -29,7 +29,7 @@ Il job compare anche nella pagina **Job**, dove puoi seguirlo in seguito.
 
 ### Chi può avviare un modulo
 
-Un modulo è elencato, e si può avviare, per gli utenti che hanno uno dei [ruoli](../config/roles.html) della sua lista `roles`. Il ruolo `default`, che ogni utente ha, rende un modulo disponibile a chiunque possa accedere.
+Un modulo è elencato, e si può avviare, per gli utenti che hanno uno dei [ruoli](../repositories/roles.html) della sua lista `roles`. Il ruolo `default`, che ogni utente ha, rende un modulo disponibile a chiunque possa accedere.
 
 ### Prima di inviare
 

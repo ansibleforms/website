@@ -3,7 +3,7 @@ layout: default
 title: Een workflow uitvoeren
 parent: Workflows
 nav_order: 3
-translated_from: e1e686d48789382a33a0b33072e0851cdd0b04eb
+translated_from: 6c9cfdd27f3eb2d83b58c5fbacab76c923d6af0f
 ---
 
 # Een workflow uitvoeren
@@ -59,7 +59,7 @@ Een workflowjob draait op de AnsibleForms-server, en elk playbookknooppunt draai
 - **Toon extravars** en **Toon artifacts**, in de kop van elk knooppunt in de uitvoer en in de dialoog die je vanuit de graaf opent,
   tonen de eigen extravars en artifacts van dat knooppunt (`{}` als er geen zijn), als JSON of YAML, met een knop Kopiëren.
 
-De extravars van een knooppunt bevatten wat de knooppunten ervoor doorgaven, en zijn artifacts wat zijn playbook met `set_stats` verzamelde. De twee knoppen volgen de [rolopties](../config/roles.html#role-options) `showExtravars` en `showArtifacts`. Dezelfde gegevens komen uit `GET /api/v2/job/{id}/node/{nodeId}`, voor iedereen die de job mag zien.
+De extravars van een knooppunt bevatten wat de knooppunten ervoor doorgaven, en zijn artifacts wat zijn playbook met `set_stats` verzamelde. De twee knoppen volgen de [rolopties](../repositories/roles.html#role-options) `showExtravars` en `showArtifacts`. Dezelfde gegevens komen uit `GET /api/v2/job/{id}/node/{nodeId}`, voor iedereen die de job mag zien.
 
 De job mislukt wanneer een knooppunt mislukte en niets dat opving, volgens de regel van AWX; anders slaagt hij.
 

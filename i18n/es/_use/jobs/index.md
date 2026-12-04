@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
+translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
 ---
 
 # Trabajos
@@ -38,7 +38,7 @@ Los mismos trabajos se pueden lanzar, seguir y gestionar a través de la [API RE
 
 ## La página Trabajos
 
-El enlace **Trabajos** de la cabecera abre la lista de todos los trabajos, los más recientes primero (`/jobs/all`). La página y su enlace se muestran a los usuarios cuyo rol activa la [opción de rol](../config/roles.html#role-options) `showJobs`.
+El enlace **Trabajos** de la cabecera abre la lista de todos los trabajos, los más recientes primero (`/jobs/all`). La página y su enlace se muestran a los usuarios cuyo rol activa la [opción de rol](../repositories/roles.html#role-options) `showJobs`.
 
 ![La lista de trabajos](../assets/screenshots/job-log.jpg)
 

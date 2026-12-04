@@ -5,7 +5,7 @@ parent: Beveiliging
 nav_order: 1
 redirect_from:
   - /production/hardening.html
-translated_from: be22a8ac091b17a67815ab392de93cd0ff519dd9
+translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 ---
 
 # Hardening
@@ -21,8 +21,7 @@ Het adminaccount, aanmeldlimieten, de database, expressies, jobgegevens, het bro
 
 ## Het adminaccount
 
-Het lokale adminaccount wordt bij de eerste start aangemaakt op basis van [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME)
-en [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), waarvan de standaardwaarde `AnsibleForms!123` is.
+Het lokale adminaccount wordt bij de eerste start aangemaakt op basis van [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) en [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), waarvan de standaardwaarde `AnsibleForms!123` is.
 
 * Wie zich aanmeldt met het openbare standaardwachtwoord `AnsibleForms!123`, moet het eerst wijzigen: tot dan beantwoordt de server
   elk verzoek behalve de wachtwoordwijziging met `403` (code `password_change_required`), en toont de browser een
@@ -37,8 +36,7 @@ en [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), waarvan 
 
 ## Aanmeldlimieten en wachtwoorden
 
-Het raden van wachtwoorden wordt door drie limieten afgeremd. De mislukte pogingen worden in de database geteld, zodat elke app-node dezelfde
-pogingen ziet, en elke limiet geldt zonder herstart:
+Het raden van wachtwoorden wordt door drie limieten afgeremd. De mislukte pogingen worden in de database geteld, zodat elke app-node dezelfde pogingen ziet, en elke limiet geldt zonder herstart:
 
 | Variabele | Standaard | Wat ze doet |
 |----------|---------|--------------|
@@ -47,17 +45,11 @@ pogingen ziet, en elke limiet geldt zonder herstart:
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Hoe lang een account geblokkeerd blijft, en het venster waarin mislukte pogingen worden geteld. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Verzoeken per minuut van één adres, per app-node, op de callbacks voor aanmelden, afmelden, tokenvernieuwing en single sign-on. |
 
-Een geblokkeerd account of een tegengehouden adres krijgt `429` met een header `Retry-After`, voordat er een wachtwoord wordt gecontroleerd en
-ongeacht of het account bestaat; boven `AUTH_RATE_LIMIT` is het antwoord ook `429`. Een geslaagde aanmelding wist de
-telling van het account, en dat doet ook een admin die het wachtwoord van de gebruiker instelt. `0` schakelt een limiet uit; `LOGIN_LOCKOUT_MINUTES=0`
-schakelt zowel de blokkering als de limiet per adres uit.
+Een geblokkeerd account of een tegengehouden adres krijgt `429` met een header `Retry-After`, voordat er een wachtwoord wordt gecontroleerd en ongeacht of het account bestaat; boven `AUTH_RATE_LIMIT` is het antwoord ook `429`. Een geslaagde aanmelding wist de telling van het account, en dat doet ook een admin die het wachtwoord van de gebruiker instelt. `0` schakelt een limiet uit; `LOGIN_LOCKOUT_MINUTES=0` schakelt zowel de blokkering als de limiet per adres uit.
 
-`LOGIN_MAX_FAILURES_PER_IP` en `AUTH_RATE_LIMIT` tellen per clientadres: stel achter een reverse proxy `TRUST_PROXY` in,
-zodat het adres dat van de client is en niet dat van de proxy, zie [Clientadressen](../production/reverse-proxy.html#client-addresses).
+`LOGIN_MAX_FAILURES_PER_IP` en `AUTH_RATE_LIMIT` tellen per clientadres: stel achter een reverse proxy `TRUST_PROXY` in, zodat het adres dat van de client is en niet dat van de proxy, zie [Clientadressen](../production/reverse-proxy.html#client-addresses).
 
-Een lokaal wachtwoord dat via de applicatie wordt ingesteld, voor een nieuwe gebruiker, door een admin of door gebruikers die hun eigen wachtwoord wijzigen, moet
-minstens [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) tekens hebben (standaard `8`,
-`0` controleert geen lengte). Het mag niet de gebruikersnaam of het openbare standaardwachtwoord zijn. `ADMIN_PASSWORD` wordt niet gecontroleerd.
+Een lokaal wachtwoord dat via de applicatie wordt ingesteld, voor een nieuwe gebruiker, door een admin of door gebruikers die hun eigen wachtwoord wijzigen, moet minstens [`PASSWORD_MIN_LENGTH`](../customization/security.html#env_PASSWORD_MIN_LENGTH) tekens hebben (standaard `8`, `0` controleert geen lengte). Het mag niet de gebruikersnaam of het openbare standaardwachtwoord zijn. `ADMIN_PASSWORD` wordt niet gecontroleerd.
 
 ---
 
@@ -98,9 +90,7 @@ Serverexpressies draaien op de server voor elke aangemelde gebruiker, dus de san
 
 Beide lijsten dekken alleen de REST-hulpfuncties van AnsibleForms zelf; playbooks draaien daarbuiten en worden niet gefilterd.
 
-Vanaf 7.3.0 controleren de REST-hulpfuncties het certificaat van het endpoint, zoals elke andere verbinding.
-[`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` schakelt de controle uit: gebruik het alleen voor
-endpoints met een zelfondertekend certificaat.
+Vanaf 7.3.0 controleren de REST-hulpfuncties het certificaat van het endpoint, zoals elke andere verbinding. [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS)`=1` schakelt de controle uit: gebruik het alleen voor endpoints met een zelfondertekend certificaat.
 
 ---
 
@@ -126,10 +116,7 @@ De interface wordt geleverd met een header Content-Security-Policy, die beperkt 
 * Ze staat toe wat de applicatie nodig heeft: lokale formulierexpressies die in de browser worden geëvalueerd (`'unsafe-eval'`), inline
   stijlen, afbeeldingen van elke URL (afbeeldingen van formulieren en categorieën), en de workers van de code-editor.
 
-[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) is standaard `1` en hoort dat te
-blijven. Met `0` wordt het beleid verstuurd als `Content-Security-Policy-Report-Only`: de browserconsole toont wat het zou
-blokkeren, en er wordt niets geblokkeerd. Gebruik `0` alleen voor een opzet die nog niet met het beleid kan werken, zoals een reverse proxy
-die een eigen script injecteert. Een wijziging op de instellingenpagina geldt zonder herstart.
+[`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) is standaard `1` en hoort dat te blijven. Met `0` wordt het beleid verstuurd als `Content-Security-Policy-Report-Only`: de browserconsole toont wat het zou blokkeren, en er wordt niets geblokkeerd. Gebruik `0` alleen voor een opzet die nog niet met het beleid kan werken, zoals een reverse proxy die een eigen script injecteert. Een wijziging op de instellingenpagina geldt zonder herstart.
 
 ---
 
@@ -152,15 +139,13 @@ Deze functies staan standaard uit. Schakel ze alleen in als je ze gebruikt; een 
 * [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : de [chat-assistent](../chat/). Formulierdefinities
   en de waarden die worden ingevuld, worden naar de geconfigureerde modelprovider gestuurd.
 
-[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) werkt andersom: die staat standaard op `enforce`,
-zodat de server een start weigert waarvan de waarden de regels van het formulier overtreden, ook starts via de REST API.
-Laat hem zo staan: `log` logt alleen wat zou worden geweigerd en `off` controleert niets, zie [Validatie bij het starten](../launch-validation/).
+[`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) werkt andersom: die staat standaard op `enforce`, zodat de server een start weigert waarvan de waarden de regels van het formulier overtreden, ook starts via de REST API. Laat hem zo staan: `log` logt alleen wat zou worden geweigerd en `off` controleert niets, zie [Validatie bij het starten](../launch-validation/).
 
 ---
 
 ## Rolinstellingen
 
-Sommige rolinstellingen in [config.yaml](../config/roles.html) geven meer dan hun naam doet vermoeden. Geef ze met zorg:
+Sommige [rolinstellingen](../repositories/roles.html#role-options) geven meer dan hun naam doet vermoeden. Geef ze met zorg:
 
 | Instelling | Waarom het ertoe doet |
 |--------|----------------|
@@ -176,10 +161,6 @@ Sommige rolinstellingen in [config.yaml](../config/roles.html) geven meer dan hu
 | `allowFileUploads` | Laat de gebruiker bestanden uploaden via de bestandsvelden van een formulier. Aan voor elke gebruiker, tenzij een rol het uitzet. |
 | `allowChat`, `allowMcp` | Laten de gebruiker de chat-assistent en de MCP-server gebruiken, als die zijn ingeschakeld. `allowChat` staat aan voor elke gebruiker, tenzij een rol het uitzet, en `allowMcp` volgt `allowChat`, tenzij een rol het instelt. |
 
-Een gebruiker zonder de rol `admin` krijgt geen van de instellingen op adminniveau hierboven, tenzij een rol ze geeft. Als de rol `admin`
-geen instellingen instelt, krijgen zijn gebruikers `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`,
-`allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` en `allowScheduledJobs`. `allowApiTokens` en
-`extendedTokenExpiration` blijven zelfs voor de rol `admin` uit: stel ze in op de rollen die ze nodig hebben.
+Een gebruiker zonder de rol `admin` krijgt geen van de instellingen op adminniveau hierboven, tenzij een rol ze geeft. Als de rol `admin` geen instellingen instelt, krijgen zijn gebruikers `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs` en `allowScheduledJobs`. `allowApiTokens` en `extendedTokenExpiration` blijven zelfs voor de rol `admin` uit: stel ze in op de rollen die ze nodig hebben.
 
-Als meerdere rollen van een gebruiker dezelfde instelling instellen, wint `false`. De instellingen van de rol `default` vullen alleen de instellingen aan
-die geen van de eigen rollen van de gebruiker instelt; ze gaan er nooit boven.
+Als meerdere rollen van een gebruiker dezelfde instelling instellen, wint `false`. De instellingen van de rol `default` vullen alleen de instellingen aan die geen van de eigen rollen van de gebruiker instelt; ze gaan er nooit boven.

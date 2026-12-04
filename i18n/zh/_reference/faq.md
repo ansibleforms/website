@@ -2,7 +2,7 @@
 layout: default
 title: 常见问题
 nav_order: 2
-translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
+translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
 ---
 
 # 常见问题
@@ -888,7 +888,7 @@ constants:
 
 ### 如何限制用户能做的事（角色选项）？
 
-除了限制角色可以看到哪些表单之外，角色的 `options` 还可以为其成员开启或关闭界面功能。所有选项、其默认值以及选项在多个角色之间如何组合，请参见 [角色选项](config/roles.html#role-options)。
+除了限制角色可以看到哪些表单之外，角色的 `options` 还可以为其成员开启或关闭界面功能。所有选项、其默认值以及选项在多个角色之间如何组合，请参见 [角色选项](repositories/roles.html#role-options)。
 
 ### 如何在 playbook 或表单中实现自定义 RBAC 逻辑？
 

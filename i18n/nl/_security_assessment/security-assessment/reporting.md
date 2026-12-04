@@ -2,7 +2,7 @@
 layout: default
 title: Een kwetsbaarheid melden
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 ---
 
 # Een kwetsbaarheid melden
@@ -36,7 +36,7 @@ Hoe meer hiervan een melding bevat, hoe sneller het wordt opgelost:
 * Wat een aanvaller wint: de gegevens van een andere gebruiker, een playbook dat hij niet mag uitvoeren, de host, of adminrechten.
 * De versie, en hoe die is uitgerold: Docker, Kubernetes, of native geïnstalleerd.
 * Een reproductie, of het verzoek dat het probleem veroorzaakt.
-* Of er een aangemelde gebruiker voor nodig is, en met welke [rolopties](../config/roles.html).
+* Of er een aangemelde gebruiker voor nodig is, en met welke [rolopties](../repositories/roles.html).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: O runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
+translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 ---
 
 # O runner Node
@@ -172,7 +172,7 @@ O runner não clona nada: um repositório chega-lhe nos ficheiros de uma tarefa,
 8. **Acompanhamento** : o navegador nunca fala com o runner: a página do formulário volta a ler a tarefa através do controlador a cada 2 segundos, e a página Tarefas
    acompanha-a em direto à medida que o controlador guarda cada item
 
-**Um socket que cai.** O playbook continua. O runner volta a ligar-se (saída), ou um nó do controlador liga-se de novo a ele (entrada), e reenvia o que o controlador ainda não tinha confirmado: o controlador salta o que já guardou, por isso nenhuma linha se perde nem é guardada duas vezes. Isto vale enquanto o socket voltar em dois minutos: o controlador só escreve o heartbeat do runner enquanto o seu socket está aberto, e quando esse heartbeat tem dois minutos o worker termina as tarefas em execução do runner como abandonadas, mesmo que os seus playbooks continuem a correr. Mantenha o spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) num volume, para que um runner reiniciado continue a enviar o que tinha guardado. Um playbook que estava a correr quando o seu runner reiniciou não pode continuar: o controlador termina a sua tarefa como abandonada quando o runner volta sem ela.
+**Um socket que cai.** O playbook continua. O runner volta a ligar-se (saída), ou um nó do controlador liga-se de novo a ele (entrada), e reenvia o que o controlador ainda não tinha confirmado: o controlador salta o que já guardou, por isso nenhuma linha se perde nem é guardada duas vezes. Isto vale enquanto o socket voltar dentro de [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 por predefinição: o controlador só escreve o heartbeat do runner enquanto o seu socket está aberto, e quando esse heartbeat é mais antigo do que isso o worker termina as tarefas em execução do runner como abandonadas, mesmo que os seus playbooks continuem a correr, e pausa as que guardaram [pontos de controlo](../jobs/pausing.html#resuming-after-a-runner-restart). Mantenha o spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) num volume, para que um runner reiniciado continue a enviar o que tinha guardado. Um playbook que estava a correr quando o seu runner reiniciou não pode continuar: o controlador termina a sua tarefa como abandonada quando o runner volta sem ela.
 
 **Abortar.** Abortar marca a tarefa como abortada, e o nó do controlador que tem o socket do runner envia `cancel` em dois segundos. O runner envia `SIGTERM` ao grupo de processos do playbook, por isso o `ansible-playbook` e todos os forks que arrancou param juntos, e a tarefa termina `aborted`. Um cancel que chega antes da sua tarefa é guardado durante um minuto, e a tarefa arranca então já abortada.
 

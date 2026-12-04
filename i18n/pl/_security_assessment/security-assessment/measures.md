@@ -2,7 +2,7 @@
 layout: default
 title: Zabezpieczenia
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Zabezpieczenia
@@ -59,7 +59,7 @@ Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga
 
 To, co użytkownik może robić, wynika z ról jego grup i jest sprawdzane przez serwer przy każdym żądaniu:
 
-* Role definiuje się w [config.yaml](../config/roles.html): które formularze widzi użytkownik i jakie ma opcje,
+* [Role](../repositories/roles.html) definiuje się w git lub w **Ustawienia > Dostęp > Role**: które formularze widzi użytkownik i jakie ma opcje,
   takie jak projektant, strony ustawień czy zadania innych użytkowników.
 * Serwer sprawdza każde uruchomienie względem reguł formularza (jego pól, ich wartości i dostępu użytkownika), także
   uruchomienia przez REST API, zobacz [Weryfikacja uruchomienia](../launch-validation/).

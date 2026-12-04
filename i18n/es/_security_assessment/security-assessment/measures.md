@@ -2,7 +2,7 @@
 layout: default
 title: Medidas de seguridad
 nav_order: 2
-translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
+translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
 ---
 
 # Medidas de seguridad
@@ -59,7 +59,7 @@ Toda página y llamada a la API que lee o cambia datos necesita un usuario con s
 
 Lo que puede hacer un usuario viene de los roles de sus grupos, y el servidor lo comprueba en cada petición:
 
-* Los roles se definen en [config.yaml](../config/roles.html): qué formularios ve un usuario y qué opciones tiene,
+* Los [roles](../repositories/roles.html) se definen en git o en **Configuración > Acceso > Roles**: qué formularios ve un usuario y qué opciones tiene,
   como el diseñador, las páginas de ajustes o los trabajos de otros usuarios.
 * El servidor comprueba cada lanzamiento contra las reglas del formulario (sus campos, sus valores y el acceso del usuario),
   incluidos los lanzamientos por la API REST, consulta [Validación del lanzamiento](../launch-validation/).

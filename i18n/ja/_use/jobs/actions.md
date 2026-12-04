@@ -3,7 +3,7 @@ layout: default
 title: ジョブの操作
 parent: ジョブ
 nav_order: 3
-translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
+translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
 ---
 
 # ジョブの操作
@@ -29,7 +29,7 @@ translated_from: 420cbb2b9bd30073f89dc5d901a5ebffa418af76
 
 ### フォームを起動できるユーザー
 
-フォームは、その `roles` リストにある [ロール](../config/roles.html) のいずれかを持つユーザーに一覧表示され、起動できます。すべてのユーザーが持つ `default` ロールを指定すると、サインインできる全員がフォームを使えるようになります。
+フォームは、その `roles` リストにある [ロール](../repositories/roles.html) のいずれかを持つユーザーに一覧表示され、起動できます。すべてのユーザーが持つ `default` ロールを指定すると、サインインできる全員がフォームを使えるようになります。
 
 ### 送信する前に
 
