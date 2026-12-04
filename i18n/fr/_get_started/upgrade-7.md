@@ -3,7 +3,7 @@ layout: default
 title: Passer à la v7
 parent: Mise à niveau
 nav_order: 0.5
-translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
+translated_from: da7fb1cbc1d988dec970f51bdd4993683a6452b3
 ---
 
 # Passer à la v7
@@ -40,9 +40,7 @@ Les formulaires ne se trouvent que dans le dossier des formulaires (`FORMS_FOLDE
 
 ### Le champ `table`
 
-La version 7 rejette les champs `table`, et leurs propriétés (`tableFields`, `insertColumns`, `readonlyColumns`,
-`tableTitleAdd`, `tableTitleEdit`) disparaissent avec eux : utilisez un champ `list` avec un `subform`, et transformez le `from` de chaque colonne en expression
-sur `__parent__` (voir la [FAQ](faq#how-do-i-migrate-from-table--tablefields-to-list--subform)).
+La version 7 rejette les champs `table`, et leurs propriétés (`tableFields`, `insertColumns`, `readonlyColumns`, `tableTitleAdd`, `tableTitleEdit`) disparaissent avec eux : utilisez un champ `list` avec un `subform`, et transformez le `from` de chaque colonne en expression sur `__parent__` (voir la [FAQ](faq#how-do-i-migrate-from-table--tablefields-to-list--subform)).
 
 Depuis la 7.6.0, un champ `list` accepte de nouveau `readonlyColumns`, pour les lignes qu'il contient déjà (voir [Liste](formfields/list.html)).
 
@@ -58,8 +56,7 @@ Chaque propriété supprimée a un remplacement direct :
 
 ### Sources de données et schémas de données
 
-Les imports de sources de données et leurs pages d'administration ont été supprimés, de même que
-la collection Galaxy d'AnsibleForms, dont les modules ne servaient qu'à eux.
+Les imports de sources de données et leurs pages d'administration ont été supprimés, de même que la collection Galaxy d'AnsibleForms, dont les modules ne servaient qu'à eux.
 
 - Les imports planifiés s'arrêtent et les tables des sources de données sont supprimées : notez d'abord ce dont vous avez besoin.
 - Les schémas de données qu'un import remplissait sont des bases de données à part et restent en place. Un formulaire qui
@@ -69,8 +66,7 @@ la collection Galaxy d'AnsibleForms, dont les modules ne servaient qu'à eux.
 
 ### API v1
 
-`/api/v1/*` a été supprimé ; utilisez `/api/v2/*` (documentation interactive sur `/api/v2/docs`). Les appels
-qu'utilisent habituellement les scripts sont :
+`/api/v1/*` a été supprimé ; utilisez `/api/v2/*` (documentation interactive sur `/api/v2/docs`). Les appels qu'utilisent habituellement les scripts sont :
 
 | v1 | v2 |
 |---|---|
@@ -78,13 +74,9 @@ qu'utilisent habituellement les scripts sont :
 | `POST /api/v1/token` | `POST /api/v2/token` |
 | `POST /api/v1/job` | `POST /api/v2/job` |
 
-La v2 répond avec des codes de statut HTTP (`400`, `403`, `404`, `422`) et un corps JSON simple, et non avec l'enveloppe
-`{ status, message, data }` de la v1.
+La v2 répond avec des codes de statut HTTP (`400`, `403`, `404`, `422`) et un corps JSON simple, et non avec l'enveloppe `{ status, message, data }` de la v1.
 
-**Les callbacks de l'authentification unique aussi.** Une URL de redirection avec `/api/v1/` ne répond plus : la connexion revient à
-la page de connexion sans connecter l'utilisateur. Remplacez-la par `/api/v2/` à deux endroits, sur le fournisseur SSO dans
-AnsibleForms et dans le fournisseur d'identité (les URI de redirection de l'inscription d'application Entra ID, les URI de redirection valides
-du client OIDC) :
+**Les callbacks de l'authentification unique aussi.** Une URL de redirection avec `/api/v1/` ne répond plus : la connexion revient à la page de connexion sans connecter l'utilisateur. Remplacez-la par `/api/v2/` à deux endroits, sur le fournisseur SSO dans AnsibleForms et dans le fournisseur d'identité (les URI de redirection de l'inscription d'application Entra ID, les URI de redirection valides du client OIDC) :
 
 - Entra ID : `https://<your host>/api/v2/auth/azureadoauth2/callback`, ou `/api/v2/auth/entraid/callback` depuis la 7.3.0
 - OIDC : `https://<your host>/api/v2/auth/oidc/callback`
@@ -95,29 +87,33 @@ du client OIDC) :
 
 La version 7 change la façon dont les playbooks s'exécutent et resserre plusieurs valeurs par défaut. Vérifiez chacun des points ci-dessous quand vous quittez la 6.5.
 
-### Les playbooks s'exécutent sur un RTE
+### Les playbooks s'exécutent sur un runner
 
-La version 7 n'exécute plus `ansible-playbook` dans le conteneur AnsibleForms. Les playbooks s'exécutent sur un environnement d'exécution (RTE),
-un conteneur à part, et l'image de l'application ne contient plus ni ansible ni python. Démarrez un RTE à côté de l'application, à partir de
-l'image `ghcr.io/ansibleforms/ansibleforms-rte-full:7`. Depuis la 7.3.0, l'application appelle le RTE et garde un WebSocket ouvert (voir
-[Modes](rte/modes.html)) : le RTE ne reçoit aucun paramètre de base de données ni d'`ENCRYPTION_SECRET`. Ses paramètres :
+La version 7 n'exécute plus `ansible-playbook` dans le conteneur AnsibleForms, et l'image de l'application ne contient plus ni ansible ni python. Le job d'un formulaire de playbook part vers un [runner](runners.html) de type AnsibleForms, qui l'exécute dans un environnement d'exécution, une image avec python, ansible-core et les collections (voir [Comment s'exécute un job](run/)). La façon dont vous installez AnsibleForms décide du runner qui tourne à côté de l'application :
+
+| Comment vous faites tourner AnsibleForms | Son runner |
+|---|---|
+| [Docker Compose](installation/docker-compose.html) | Le service `rte`, le [Runner](rte/runner/) en Go : chaque job dans un conteneur à part, via le socket du moteur |
+| [Chart Helm](installation/kubernetes.html) | Le conteneur `rte` du pod du serveur, le Runner par défaut : chaque job dans un pod à part |
+| [Docker](installation/docker.html) | Le conteneur `rte`, le Runner, comme avec Docker Compose |
+| [Depuis les sources](installation/from-source.html), [sans conteneurs](installation/native.html) | Le [runner Node](rte/run.html), déprécié : le serveur AnsibleForms avec `AF_ROLE=rte`, chaque playbook un processus enfant de celui-ci |
+
+Depuis la 7.3.0, l'application appelle le runner et garde un WebSocket ouvert (voir [Modes](rte/modes.html)) : le runner ne reçoit aucun paramètre de base de données ni d'`ENCRYPTION_SECRET`. Ses paramètres :
 
 | Paramètre | Valeur |
 |---|---|
-| `AF_ROLE` | `rte`. Les images RTE le définissent déjà. |
-| `RTE_MODE` | `inbound` : l'application appelle le RTE. Un Runner dans un autre réseau utilise `outbound` (voir [Modes](rte/modes.html)). |
-| `RTE_TOKEN` | Un jeton d'au moins 16 caractères. L'application s'authentifie avec auprès du socket du RTE, et le RTE refuse de démarrer sans. |
-| `RTE_FILES` | `local` quand le RTE monte le même dossier persistant que l'application, comme lorsqu'il est à côté d'elle. |
+| `RTE_MODE` | `inbound` : l'application appelle le runner. Un runner dans un autre réseau utilise `outbound` (voir [Modes](rte/modes.html)). |
+| `RTE_TOKEN` | Un jeton d'au moins 16 caractères. L'application s'authentifie avec auprès du socket du runner, et le runner refuse de démarrer sans. |
+| `RTE_FILES` | `local` quand le runner monte le même dossier persistant que l'application, comme lorsqu'il est à côté d'elle, pour qu'il trouve les playbooks et les dépôts. |
+| `AF_ROLE` | Le runner Node uniquement : `rte`. Les images des environnements d'exécution le définissent déjà. |
 
-Déplacez ensuite les montages ansible du conteneur de l'application vers le RTE :
+Donnez ensuite aux jobs ce que le conteneur de l'application 6.5 montait pour ansible : `ansible.cfg` sur `/etc/ansible/ansible.cfg`, vos rôles sur `/etc/ansible/roles`, vos collections sur `/etc/ansible/collections` et le dossier ssh sur `/home/node/.ssh` :
 
-- `ansible.cfg` sur `/etc/ansible/ansible.cfg`, vos rôles sur `/etc/ansible/roles` et vos collections sur
-  `/etc/ansible/collections`.
-- Montez aussi sur le RTE le même dossier persistant que l'application, pour qu'il trouve les playbooks et les dépôts.
+- **Le Runner** : listez-les dans [`RTE_JOB_MOUNTS`](rte/runner/docker.html#host-folders-in-the-jobs), comme le fait le projet Docker Compose
+- **Le Runner du chart Helm** : listez-les dans `containers.rte.podPerJob.mounts`
+- **Le runner Node** : montez-les sur son propre conteneur, où s'exécutent ses playbooks
 
-Déclarez ensuite le RTE comme runner, dans le [seed de configuration](seed/) comme le fait le projet Docker Compose, ou sous **Connexions → Runners** :
-un identifiant RTE avec l'adresse du RTE (par exemple `http://rte:8000`) et le même jeton, et un runner de type RTE, en mode entrant,
-qui le nomme :
+Déclarez ensuite le runner, dans le [seed de configuration](seed/) comme le font le projet Docker Compose et le chart Helm, ou sous **Connexions → Runners** : un identifiant AnsibleForms avec l'adresse du runner (par exemple `http://rte:8000`) et le même jeton, et un runner de type AnsibleForms, en mode entrant, qui le nomme :
 
 ```yaml
 credentials:
@@ -138,34 +134,34 @@ runners:
 Le seed lit `RTE_TOKEN` dans l'environnement de l'application. Voir [Runners](runners.html) et [Runner AnsibleForms](rte/runner/).
 
 {: .warning }
-> **Le même contrat pour l'application et le RTE** L'application résout les identifiants d'un job et les remet au RTE scellés pour
-> ce RTE (contrat RTE 2, nouveau en 7.0.0). Un RTE d'un autre contrat refuse les jobs de l'application : utilisez l'image RTE de la même
-> version que l'application, et mettez les deux à niveau ensemble. Les versions 7 ultérieures continuent de fonctionner avec un RTE 7 plus ancien tant que le contrat
-> reste le même (voir [Mise à l'échelle](../rte/images.html#build-your-own-rte)).
+> **Le même contrat pour l'application et le runner** L'application résout les identifiants d'un job et les remet au runner scellés pour
+> ce runner, et les deux doivent parler le même contrat : le 3 depuis la 7.3.0, dans les modes socket. Un runner d'un autre contrat est refusé :
+> gardez le runner sur la version de l'application, et mettez les deux à niveau ensemble. Un runner d'une version 7 plus ancienne continue de fonctionner tant que le
+> contrat reste le même (voir [Le contrat](rte/images.html#the-contract)).
 
 
 ### Ce que contient l'image RTE
 
-Le RTE existe en trois couches, chacune construite sur la précédente. Choisissez celle qui convient à vos playbooks :
+Les images des environnements d'exécution existent en trois couches, chacune construite sur la précédente : le Runner exécute chaque job dans l'une d'elles (`RTE_IMAGE`), et le runner Node tourne lui-même dans l'une d'elles. Choisissez celle qui convient à vos playbooks :
 
 | Image | Contenu |
 |---|---|
-| `ansibleforms-rte-full` | Celle par défaut. Ansible 14 avec ansible-core 2.21, et les collections et bibliothèques python qu'avait l'image 6.5. |
+| `ansibleforms-rte-full` | Celle par défaut du projet Docker Compose et du chart Helm. Ansible 14 avec ansible-core 2.21, et les collections et bibliothèques python qu'avait l'image 6.5. |
 | `ansibleforms-rte-core` | Python 3.14, ansible-core et quelques bibliothèques courantes, sans collections. Ajoutez les vôtres dans une image construite dessus. |
-| `ansibleforms-rte-base` | Le serveur seul, sans python ni ansible, pour construire un RTE avec vos propres versions. |
+| `ansibleforms-rte-base` | Node.js et le serveur AnsibleForms (le runner Node) seuls, sans python ni ansible, pour construire une image avec vos propres versions. |
 
 Passer de la 6.5 (ansible 12 avec ansible-core 2.19) change aussi ceci pour vos playbooks :
 
 - **ansible-core 2.21 :** lisez les [guides de portage](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
   de la 2.20 et de la 2.21.
-- **Python 3.14 :** les couches RTE tournent sur python 3.14.
+- **Python 3.14 :** les images des environnements d'exécution tournent avec python 3.14.
 - **Plus de `boto` :** l'ancienne bibliothèque `boto` 2 a disparu. La collection `amazon.aws` utilise `boto3`, qui est inclus.
 
-Deux variables d'environnement appartiennent désormais au RTE et ne sont plus lues par l'application, définissez-les donc dans le conteneur RTE :
+Deux variables d'environnement appartiennent désormais au runner et ne sont plus lues par l'application, définissez-les donc sur le runner :
 
 | Variable | Changement |
 |---|---|
-| `ANSIBLE_PATH` | Le dossier des playbooks, sur le RTE. |
+| `ANSIBLE_PATH` | Le dossier des playbooks, sur le runner. |
 | `PROCESS_MAX_BUFFER` | Désormais 50 MB par défaut. Au-delà, la sortie du job n'est plus stockée (le job l'indique), mais le playbook continue au lieu d'être arrêté. |
 
 
@@ -183,9 +179,7 @@ Les images de l'application et du RTE tournent sous l'utilisateur `node` (uid 10
 
 ### La validation au lancement est activée
 
-[`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) vaut désormais `enforce` par défaut (6.5 : `off`). Chaque
-lancement, depuis le navigateur ou depuis `POST /api/v2/job`, est vérifié selon les règles du formulaire, et le job utilise les extravars et
-les identifiants que le serveur construit à partir des valeurs vérifiées.
+[`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) vaut désormais `enforce` par défaut (6.5 : `off`). Chaque lancement, depuis le navigateur ou depuis `POST /api/v2/job`, est vérifié selon les règles du formulaire, et le job utilise les extravars et les identifiants que le serveur construit à partir des valeurs vérifiées.
 
 - **Les appelants REST doivent envoyer `rawFormData`**, les valeurs brutes des champs telles que le navigateur les envoie. Un lancement avec seulement
   des `extravars` est refusé, car ses valeurs ne peuvent pas être vérifiées.
@@ -197,12 +191,9 @@ Voir [Validation au lancement](launch-validation/) pour les détails.
 
 ### Les playbooks ne voient plus les paramètres de l'application
 
-Un playbook n'hérite plus des variables d'environnement qu'AnsibleForms lit lui-même : `ENCRYPTION_SECRET`, les paramètres `DB_*`,
-`ACCESS_TOKEN_SECRET`, `RTE_TOKEN`, les paramètres `VAULT_*`, toutes les autres variables documentées et toutes les variables `MYSQL_*`.
-Le reste de l'environnement du RTE, comme `PATH`, les proxys, les paramètres `ANSIBLE_*` et les identifiants cloud, est transmis comme avant.
+Un playbook n'hérite plus des variables d'environnement qu'AnsibleForms lit lui-même : `ENCRYPTION_SECRET`, les paramètres `DB_*`, `ACCESS_TOKEN_SECRET`, `RTE_TOKEN`, les paramètres `VAULT_*`, toutes les autres variables documentées et toutes les variables `MYSQL_*`. Sur le runner Node, le reste de son environnement, comme `PATH`, les proxys, les paramètres `ANSIBLE_*` et les identifiants cloud, est transmis comme avant. Sur le Runner, le conteneur d'un job a l'environnement de son image, et de celui du Runner seulement `PYTHONPATH` et `TZ` : définissez les autres dans l'image.
 
-Un playbook qui lisait l'une de ces variables avec `lookup('env', ...)` doit obtenir la valeur autrement : passez-la comme extravar ou comme
-identifiant, ou définissez-la sur le RTE sous un autre nom.
+Un playbook qui lisait l'une de ces variables avec `lookup('env', ...)` doit obtenir la valeur autrement : passez-la comme extravar ou comme identifiant, ou définissez-la sous un autre nom dans l'image, ou sur le runner Node.
 
 ### Seul le rôle admin gère les runners et les admins
 
@@ -218,24 +209,19 @@ Donnez le rôle admin à la personne qui gère les runners, les admins et les r�
 
 ### Le mot de passe par défaut doit être changé
 
-Un utilisateur qui se connecte avec le mot de passe par défaut public `AnsibleForms!123` doit d'abord le changer. D'ici là, tous les autres appels
-d'API répondent `403` avec le code `password_change_required`, et le navigateur affiche la page de changement de mot de passe.
+Un utilisateur qui se connecte avec le mot de passe par défaut public `AnsibleForms!123` doit d'abord le changer. D'ici là, tous les autres appels d'API répondent `403` avec le code `password_change_required`, et le navigateur affiche la page de changement de mot de passe.
 
-Connectez-vous une fois et choisissez un nouveau mot de passe, ou définissez [`ADMIN_PASSWORD`](customization/server.html#env_ADMIN_PASSWORD) avant le
-premier démarrage. Les scripts qui se connectent avec le mot de passe par défaut doivent en utiliser un autre.
+Connectez-vous une fois et choisissez un nouveau mot de passe, ou définissez [`ADMIN_PASSWORD`](customization/server.html#env_ADMIN_PASSWORD) avant le premier démarrage. Les scripts qui se connectent avec le mot de passe par défaut doivent en utiliser un autre.
 
 ### Les jetons prennent fin à la déconnexion et au changement de mot de passe
 
-Une déconnexion met désormais fin aux jetons de cette session, et un changement de mot de passe met fin à toutes les sessions de cet utilisateur : reconnectez-vous donc après
-avoir changé un mot de passe.
+Une déconnexion met désormais fin aux jetons de cette session, et un changement de mot de passe met fin à toutes les sessions de cet utilisateur : reconnectez-vous donc après avoir changé un mot de passe.
 
-Un jeton d'API demandé avec `?expiryDays=` vit au plus [`API_TOKEN_MAX_DAYS`](customization/security.html#env_API_TOKEN_MAX_DAYS) jours
-(90 par défaut). Les scripts qui utilisent des jetons d'API de longue durée doivent en demander un nouveau avant son expiration.
+Un jeton d'API demandé avec `?expiryDays=` vit au plus [`API_TOKEN_MAX_DAYS`](customization/security.html#env_API_TOKEN_MAX_DAYS) jours (90 par défaut). Les scripts qui utilisent des jetons d'API de longue durée doivent en demander un nouveau avant son expiration.
 
 ### Entra ID a besoin de votre tenant
 
-La connexion Entra ID (Azure AD) utilise désormais OpenID Connect sur votre propre tenant uniquement, et un utilisateur d'un autre tenant ne peut pas se
-connecter. Un fournisseur sans tenant id, ou avec `common`, `organizations` ou `consumers`, est refusé.
+La connexion Entra ID (Azure AD) utilise désormais OpenID Connect sur votre propre tenant uniquement, et un utilisateur d'un autre tenant ne peut pas se connecter. Un fournisseur sans tenant id, ou avec `common`, `organizations` ou `consumers`, est refusé.
 
 - **Définissez le tenant id** sur le fournisseur SSO : le Directory (tenant) ID, un GUID, ou le domaine du tenant.
 - **Accordez les permissions Graph :** la connexion demande `openid profile email User.Read GroupMember.Read.All`. Donnez à l'inscription
@@ -246,15 +232,11 @@ Voir [Entra ID](authentication/entra-id.html) pour la configuration.
 
 ### Les mots de passe ont une longueur minimale
 
-Un mot de passe local défini via l'application doit compter au moins
-[`PASSWORD_MIN_LENGTH`](customization/security.html#env_PASSWORD_MIN_LENGTH) caractères (8 par défaut), et ne peut pas être le nom d'utilisateur ni le
-mot de passe par défaut. `PASSWORD_MIN_LENGTH=0` désactive la vérification de longueur. Les mots de passe existants continuent de fonctionner.
+Un mot de passe local défini via l'application doit compter au moins [`PASSWORD_MIN_LENGTH`](customization/security.html#env_PASSWORD_MIN_LENGTH) caractères (8 par défaut), et ne peut pas être le nom d'utilisateur ni le mot de passe par défaut. `PASSWORD_MIN_LENGTH=0` désactive la vérification de longueur. Les mots de passe existants continuent de fonctionner.
 
 ### Lancez les conteneurs avec une politique de redémarrage
 
-Une exception non interceptée termine désormais le processus, journalisée au niveau `crit`, au lieu de le laisser tourner dans un état inconnu. Lancez
-les conteneurs avec une politique de redémarrage, comme `--restart unless-stopped` avec Docker (le projet docker-compose la définit).
-Kubernetes redémarre les pods de lui-même.
+Une exception non interceptée termine désormais le processus, journalisée au niveau `crit`, au lieu de le laisser tourner dans un état inconnu. Lancez les conteneurs avec une politique de redémarrage, comme `--restart unless-stopped` avec Docker (le projet docker-compose la définit). Kubernetes redémarre les pods de lui-même.
 
 ### Les connexions AWX et le lien d'accueil
 
@@ -280,27 +262,23 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 | `type: multistep` sur un formulaire, avec ses `steps` | `type: workflow`, avec des nœuds qui nomment un `runner`. Voir [Formulaires workflow](forms/workflow.html). |
 | La section `awx:` du seed de configuration | Des éléments `runners:` avec `type: awx` |
 | `LOCK_PATH` | Rien : n'est plus lu, le verrou du concepteur est conservé dans la base de données. |
-| Un RTE en mode base de données, depuis la 7.3.0 : `RTE_MODE=database` ou pas de `RTE_MODE`, avec les `DB_*` de la base de données et `ENCRYPTION_SECRET` sur le RTE | `RTE_MODE=outbound` ou `RTE_MODE=inbound`, sans `DB_*`. Le RTE rejoint une fois avec un jeton d'adhésion (`RTE_JOIN_TOKEN`), ou son runner est passé dans ce mode sous **Connexions → Runners** ou dans le seed de configuration (`rte_mode`). Voir [Modes](rte/modes.html). |
-| `RTE_REGISTER`, depuis la 7.3.0 (mode base de données uniquement) | Un jeton d'adhésion (`RTE_JOIN_TOKEN`) : le RTE s'ajoute lui-même comme runner qui s'authentifie avec un identifiant RTE. |
+| Un runner Node en mode base de données, depuis la 7.3.0 : `RTE_MODE=database` ou pas de `RTE_MODE`, avec les `DB_*` de la base de données et `ENCRYPTION_SECRET` sur le runner | `RTE_MODE=outbound` ou `RTE_MODE=inbound`, sans `DB_*`. Le runner rejoint une fois avec un jeton d'adhésion (`RTE_JOIN_TOKEN`), ou son runner est passé dans ce mode sous **Connexions → Runners** ou dans le seed de configuration (`rte_mode`). Voir [Modes](rte/modes.html). |
+| `RTE_REGISTER`, depuis la 7.3.0 (mode base de données uniquement) | Un jeton d'adhésion (`RTE_JOIN_TOKEN`) : le runner s'ajoute lui-même, et s'authentifie avec un identifiant AnsibleForms. |
 | Un identifiant `api` ou `userpass` sur un runner du seed de configuration, depuis la 7.3.0 | Un identifiant du type du runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` ou `jenkins`), avec son serveur dans `url`. |
 | Un runner du seed de configuration avec son propre `token`, ou `username` et `password`, depuis la 7.3.0 | Un identifiant du type du runner dans la section `credentials`, avec son serveur dans `url`, que le runner nomme avec `credential:`. En attendant, le seed en crée un nommé d'après le runner. |
 | Les clés mail des `settings:` du seed de configuration (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), depuis la 7.6.0 | Un canal mail sous `notification_channels:`, avec un identifiant smtp de la section `credentials`, ou ses propres `server`, `port` et `secure` pour un relais. En attendant, le seed en fait le canal mail `default`. Voir [Mail](notification-channels/mail.html). |
 | `forms_yaml` dans `GET` et `PUT /api/v2/settings/config`, depuis la 7.6.0 | `config_yaml`. Un `PUT` avec `forms_yaml` fonctionne toujours et journalise un avertissement. |
 
-`ENABLE_SSO` et `SSO_AUTO_LOGIN` ne sont plus lus depuis la 7.3.0. Le premier démarrage en 7.3 les reprend une fois : `ENABLE_SSO=0` désactive
-tous les fournisseurs SSO, et `SSO_AUTO_LOGIN=1` coche **Passer la page de connexion** sur le seul fournisseur activé. Ils sont ensuite ignorés : chaque démarrage
-écrit un avertissement tant qu'ils sont définis, et chaque fournisseur a **Activé** et **Passer la page de connexion** sous **Accès → SSO**.
+`ENABLE_SSO` et `SSO_AUTO_LOGIN` ne sont plus lus depuis la 7.3.0. Le premier démarrage en 7.3 les reprend une fois : `ENABLE_SSO=0` désactive tous les fournisseurs SSO, et `SSO_AUTO_LOGIN=1` coche **Passer la page de connexion** sur le seul fournisseur activé. Ils sont ensuite ignorés : chaque démarrage écrit un avertissement tant qu'ils sont définis, et chaque fournisseur a **Activé** et **Passer la page de connexion** sous **Accès → SSO**.
 
 ---
 
 ## Tags d'image
 
-`latest` passe à la 7 avec la 7.0.0. Pour rester en 6, utilisez le tag `6` (ou `6.5`) au lieu de `latest`.
-Tous les tags sont listés sous [Tags d'image](installation/#image-tags).
+`latest` passe à la 7 avec la 7.0.0. Pour rester en 6, utilisez le tag `6` (ou `6.5`) au lieu de `latest`. Tous les tags sont listés sous [Tags d'image](installation/#image-tags).
 
 ---
 
 ## Revenir en arrière
 
-Faites une sauvegarde avant la mise à niveau (**Paramètres → Sauvegardes**). La 6.5 tourne sur une base de données mise à niveau en 7, mais seule
-la sauvegarde restaure les définitions de sources de données supprimées.
+Faites une sauvegarde avant la mise à niveau (**Paramètres → Sauvegardes**). La 6.5 tourne sur une base de données mise à niveau en 7, mais seule la sauvegarde restaure les définitions de sources de données supprimées.
