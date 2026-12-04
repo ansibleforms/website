@@ -3,7 +3,7 @@ layout: default
 title: 工作流文件
 parent: 工作流
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # 工作流文件
@@ -26,9 +26,7 @@ translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
 - 开启了**用于工作流?** 的**仓库**会被整体读取，因此其工作流文件可以放在任意文件夹中。
   设计器会把它们保存回该仓库，**推送**则把它们发送到远程仓库。
 
-每个包含 `workflow_job_templates` 的 YAML 文件都会被读取，最深可达六层文件夹，并且一个文件可以包含多个
-工作流。表单通过 `name` 引用工作流，因此请保持名称唯一：当两个工作流同名时，运行它的作业
-会失败，并提示您重命名其中一个。
+每个包含 `workflow_job_templates` 的 YAML 文件都会被读取，最深可达六层文件夹，并且一个文件可以包含多个工作流。表单通过 `name` 引用工作流，因此请保持名称唯一：当两个工作流同名时，运行它的作业会失败，并提示您重命名其中一个。
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-`awx.awx` 集合的格式同样可以读取：直接位于工作流之下的 `workflow_nodes` ，以及以普通字符串
-（ `inventory: staging` ）而不是映射（ `inventory: {name: staging}` ）书写的名称。
+`awx.awx` 集合的格式同样可以读取：直接位于工作流之下的 `workflow_nodes` ，以及以普通字符串（ `inventory: staging` ）而不是映射（ `inventory: {name: staging}` ）书写的名称。
 
 ### 工作流
 
@@ -117,14 +114,12 @@ workflow_job_templates:
 
 | 类型 | 节点运行的内容 |
 |---|---|
-| `job_template` | 设计器中的某个 playbook，作为 RTE 上的独立作业运行；或者在带有 `runner:` 时，运行该运行器的模板或作业 |
+| `job_template` | 设计器中的某个 playbook，作为 AnsibleForms 运行器上的独立作业运行；或者在带有 `runner:` 时，运行该运行器的模板或作业 |
 | `workflow_job_template` | 另一个工作流，作为子工作流作业运行；工作流最多可嵌套五层 |
 | `workflow_approval_template` | 审批：工作流作业会等待，直到有人批准或拒绝 |
 | `project` | 拉取它所指定的仓库（即 AWX 的项目更新） |
 
-审批节点的 `unified_job_template.timeout` 以秒为单位。超时仍无人回应时，节点失败； `0` 或不设
-超时则无论多久都会等待回应。被拒绝的审批会使节点失败，工作流随后沿着其
-连接继续执行。
+审批节点的 `unified_job_template.timeout` 以秒为单位。超时仍无人回应时，节点失败； `0` 或不设超时则无论多久都会等待回应。被拒绝的审批会使节点失败，工作流随后沿着其连接继续执行。
 
 ---
 
@@ -144,8 +139,7 @@ workflow_job_templates:
 | `job_type` | `check` ：试运行（ `--check` ）； `run` 或不设置：真实运行 |
 | `extra_data` | 该节点收到的变量，优先级低于工作流的 `extra_vars` 和表单的值 |
 
-节点的作业会把表单的值作为 extra vars 收到。表单的值优先于工作流的 `extra_vars` ，而后者又优先于
-节点的 `extra_data` ，就像 AWX 中调查问卷的回答一样。
+节点的作业会把表单的值作为 extra vars 收到。表单的值优先于工作流的 `extra_vars` ，而后者又优先于节点的 `extra_data` ，就像 AWX 中调查问卷的回答一样。
 
 ---
 
@@ -155,12 +149,9 @@ workflow_job_templates:
 
 | 键 | 作用 |
 |---|---|
-| `runner` | 在 `job_template` 节点上，运行该运行器的模板或作业，而不是设计器中的 playbook：AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。RTE 运行器则在该处运行节点的 playbook。一个工作流可以混用它们。 |
+| `runner` | 在 `job_template` 节点上，运行该运行器的模板或作业，而不是设计器中的 playbook：AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。AnsibleForms 运行器则在该处运行节点的 playbook。一个工作流可以混用它们。 |
 | `playbook_repository` | 在 playbook 节点上，运行其 playbook 的仓库（从其根目录），与表单的 `playbookRepository` 相同（自 7.8.0 起）：节点的 playbook 随后从该根目录命名（`playbooks/site.yml`）。`__self__` 是工作流文件所在的仓库。参见[采用 Ansible 自己布局的仓库](../repositories/ansible-layout.html) |
 | `if_extra_var` | 只有当此 extra var 为 `true` 时节点才运行，与多步骤表单步骤的 `ifExtraVar` 相同。条件不满足时，节点被跳过，其后的内容按成功后的情况运行。不适用于审批节点，审批节点始终运行。 |
 | `extra_vars_key` | 节点只收到 extra vars 中的这个键，并复制进用户信息，与多步骤表单步骤的 `key` 相同 |
 
-在模板运行器上， `unified_job_template.name` 是要运行的模板或作业，节点的 `limit` 、 `job_tags` 、检查
-模式和差异模式会像该运行器类型的表单那样传递。大于 `0` 的 `verbosity` 会开启表单的
-`verbose` ，而 `skip_tags` 不会传递。只有 AWX 运行器（AWX、AAP 或 Ascender）会收到节点的清单，并把
-凭据作为其 AWX 凭据；Semaphore、Rundeck 和 Jenkins 则把凭据作为表单的 `credentials` 收到。
+在模板运行器上， `unified_job_template.name` 是要运行的模板或作业，节点的 `limit` 、 `job_tags` 、检查模式和差异模式会像该运行器类型的表单那样传递。大于 `0` 的 `verbosity` 会开启表单的 `verbose` ，而 `skip_tags` 不会传递。只有 AWX 运行器（AWX、AAP 或 Ascender）会收到节点的清单，并把凭据作为其 AWX 凭据；Semaphore、Rundeck 和 Jenkins 则把凭据作为表单的 `credentials` 收到。

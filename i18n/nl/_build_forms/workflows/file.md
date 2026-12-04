@@ -3,7 +3,7 @@ layout: default
 title: Het workflowbestand
 parent: Workflows
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # Het workflowbestand
@@ -26,9 +26,7 @@ Workflowbestanden zijn YAML-bestanden in de lokale map voor workflows en in elke
 - **Een repository** met **Gebruiken voor workflows?** aan wordt in zijn geheel gelezen, dus de workflowbestanden kunnen in elke map staan. De
   ontwerper slaat ze terug op in de repository, en **Push** stuurt ze naar de remote.
 
-Elk YAML-bestand met `workflow_job_templates` wordt gelezen, tot zes mappen diep, en één bestand kan meerdere
-workflows bevatten. Een formulier verwijst naar een workflow via zijn `name`, dus houd de namen uniek: delen twee workflows een naam, dan mislukt een job die
-hem uitvoert, met de melding dat je er een moet hernoemen.
+Elk YAML-bestand met `workflow_job_templates` wordt gelezen, tot zes mappen diep, en één bestand kan meerdere workflows bevatten. Een formulier verwijst naar een workflow via zijn `name`, dus houd de namen uniek: delen twee workflows een naam, dan mislukt een job die hem uitvoert, met de melding dat je er een moet hernoemen.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-De vorm van de collectie `awx.awx` wordt ook gelezen: `workflow_nodes` direct onder de workflow, en namen geschreven als
-gewone strings (`inventory: staging`) in plaats van maps (`inventory: {name: staging}`).
+De vorm van de collectie `awx.awx` wordt ook gelezen: `workflow_nodes` direct onder de workflow, en namen geschreven als gewone strings (`inventory: staging`) in plaats van maps (`inventory: {name: staging}`).
 
 ### De workflow
 
@@ -117,14 +114,12 @@ Een knooppunt voert een van vier dingen uit, genoemd zoals AWX ze noemt:
 
 | Type | Wat het knooppunt uitvoert |
 |---|---|
-| `job_template` | Een van de playbooks uit de ontwerper, als eigen job op de RTE; of, met `runner:`, de template of job van die runner |
+| `job_template` | Een van de playbooks uit de ontwerper, als eigen job op een AnsibleForms-runner; of, met `runner:`, de template of job van die runner |
 | `workflow_job_template` | Een andere workflow, als onderliggende workflowjob; workflows nesten tot vijf niveaus diep |
 | `workflow_approval_template` | Een goedkeuring: de workflowjob wacht tot iemand die goedkeurt of afwijst |
 | `project` | Een pull van de repository die het noemt (de project update van AWX) |
 
-De `unified_job_template.timeout` van een goedkeuringsknooppunt is in seconden. Verstrijkt die zonder antwoord, dan mislukt het knooppunt; `0` of geen
-timeout wacht op een antwoord, hoe lang dat ook duurt. Een afgewezen goedkeuring laat het knooppunt mislukken, en de workflow gaat verder langs zijn
-koppelingen.
+De `unified_job_template.timeout` van een goedkeuringsknooppunt is in seconden. Verstrijkt die zonder antwoord, dan mislukt het knooppunt; `0` of geen timeout wacht op een antwoord, hoe lang dat ook duurt. Een afgewezen goedkeuring laat het knooppunt mislukken, en de workflow gaat verder langs zijn koppelingen.
 
 ---
 
@@ -144,8 +139,7 @@ Een `job_template`-knooppunt neemt de instellingen van een AWX-knooppunt, op het
 | `job_type` | `check`: een proefrun (`--check`); `run` of niets: een echte run |
 | `extra_data` | Variabelen die dit knooppunt krijgt, onder de `extra_vars` van de workflow en de waarden van het formulier |
 
-De job van het knooppunt krijgt de waarden van het formulier als extra vars. De waarden van het formulier winnen van de `extra_vars` van de workflow, die op hun beurt winnen
-van de `extra_data` van het knooppunt, zoals de antwoorden op een survey dat in AWX doen.
+De job van het knooppunt krijgt de waarden van het formulier als extra vars. De waarden van het formulier winnen van de `extra_vars` van de workflow, die op hun beurt winnen van de `extra_data` van het knooppunt, zoals de antwoorden op een survey dat in AWX doen.
 
 ---
 
@@ -155,12 +149,9 @@ Vier sleutels van een knooppunt zijn eigen aan AnsibleForms, en AWX negeert ze, 
 
 | Sleutel | Wat het doet |
 |---|---|
-| `runner` | Op een `job_template`-knooppunt: voert de template of job van die runner uit in plaats van een playbook uit de ontwerper: AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins. Een RTE-runner voert daar het playbook van het knooppunt uit. Eén workflow kan ze combineren. |
+| `runner` | Op een `job_template`-knooppunt: voert de template of job van die runner uit in plaats van een playbook uit de ontwerper: AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins. Een AnsibleForms-runner voert daar het playbook van het knooppunt uit. Eén workflow kan ze combineren. |
 | `playbook_repository` | Op een playbookknooppunt de repository waaruit zijn playbook draait, vanaf de root, zoals `playbookRepository` van een formulier (sinds 7.8.0): het playbook van het knooppunt wordt dan vanaf die root benoemd (`playbooks/site.yml`). `__self__` is de repository waarin het workflowbestand staat. Zie [Een repository in de eigen indeling van Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | Het knooppunt draait alleen wanneer deze extra var `true` is, zoals `ifExtraVar` van een multistep-stap. Wordt er niet aan voldaan, dan wordt het knooppunt overgeslagen en draait wat erna komt als na een succes. Niet op een goedkeuringsknooppunt, dat altijd draait. |
 | `extra_vars_key` | Het knooppunt krijgt alleen deze sleutel van de extra vars, met de gebruiker erin gekopieerd, zoals `key` van een multistep-stap |
 
-Op een template-runner is `unified_job_template.name` de template of job die wordt uitgevoerd, en de `limit`, `job_tags`, check-modus
-en diff-modus van het knooppunt worden doorgegeven zoals een formulier van het type van die runner ze zou doorgeven. Een `verbosity` boven `0` zet
-`verbose` van het formulier aan, en `skip_tags` wordt niet doorgegeven. Alleen een AWX-runner (AWX, AAP of Ascender) krijgt de inventaris van het knooppunt, en de
-inloggegevens als zijn AWX-credentials; Semaphore, Rundeck en Jenkins krijgen de inloggegevens als de `credentials` van een formulier.
+Op een template-runner is `unified_job_template.name` de template of job die wordt uitgevoerd, en de `limit`, `job_tags`, check-modus en diff-modus van het knooppunt worden doorgegeven zoals een formulier van het type van die runner ze zou doorgeven. Een `verbosity` boven `0` zet `verbose` van het formulier aan, en `skip_tags` wordt niet doorgegeven. Alleen een AWX-runner (AWX, AAP of Ascender) krijgt de inventaris van het knooppunt, en de inloggegevens als zijn AWX-credentials; Semaphore, Rundeck en Jenkins krijgen de inloggegevens als de `credentials` van een formulier.

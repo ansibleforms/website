@@ -3,7 +3,7 @@ layout: default
 title: Il file di workflow
 parent: Workflow
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # Il file di workflow
@@ -26,9 +26,7 @@ I file di workflow sono file YAML nella cartella locale dei workflow e in ogni r
 - **Un repository** con **Usare per i workflow?** attivo viene letto per intero, quindi i suoi file di workflow possono stare in qualsiasi cartella. Il
   designer li salva di nuovo nel repository, e **Push** li invia al remoto.
 
-Viene letto ogni file YAML che contiene `workflow_job_templates`, fino a sei livelli di cartelle, e un file può contenere più
-workflow. Un modulo indica un workflow con il suo `name`, quindi mantieni i nomi univoci: quando due workflow hanno lo stesso nome, un job che
-lo esegue fallisce e chiede di rinominarne uno.
+Viene letto ogni file YAML che contiene `workflow_job_templates`, fino a sei livelli di cartelle, e un file può contenere più workflow. Un modulo indica un workflow con il suo `name`, quindi mantieni i nomi univoci: quando due workflow hanno lo stesso nome, un job che lo esegue fallisce e chiede di rinominarne uno.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-Viene letta anche la struttura della collection `awx.awx`: `workflow_nodes` direttamente sotto il workflow, e nomi scritti come
-semplici stringhe (`inventory: staging`) invece che come mappe (`inventory: {name: staging}`).
+Viene letta anche la struttura della collection `awx.awx`: `workflow_nodes` direttamente sotto il workflow, e nomi scritti come semplici stringhe (`inventory: staging`) invece che come mappe (`inventory: {name: staging}`).
 
 ### Il workflow
 
@@ -117,14 +114,12 @@ Un nodo esegue una di quattro cose, con i nomi che usa AWX:
 
 | Tipo | Cosa esegue il nodo |
 |---|---|
-| `job_template` | Uno dei playbook del designer, come job a sé sull'RTE; oppure, con `runner:`, il template o job di quel runner |
+| `job_template` | Uno dei playbook del designer, come job a sé su un runner AnsibleForms; oppure, con `runner:`, il template o job di quel runner |
 | `workflow_job_template` | Un altro workflow, come job di workflow figlio; i workflow si annidano fino a cinque livelli |
 | `workflow_approval_template` | Un'approvazione: il job di workflow attende finché qualcuno la approva o la rifiuta |
 | `project` | Un pull del repository indicato (l'aggiornamento di progetto di AWX) |
 
-Il `unified_job_template.timeout` di un nodo di approvazione è in secondi. Quando scade senza risposta, il nodo fallisce; `0` o nessun
-timeout attende una risposta per tutto il tempo necessario. Un'approvazione rifiutata fa fallire il nodo, e il workflow prosegue lungo i suoi
-collegamenti.
+Il `unified_job_template.timeout` di un nodo di approvazione è in secondi. Quando scade senza risposta, il nodo fallisce; `0` o nessun timeout attende una risposta per tutto il tempo necessario. Un'approvazione rifiutata fa fallire il nodo, e il workflow prosegue lungo i suoi collegamenti.
 
 ---
 
@@ -144,8 +139,7 @@ Un nodo `job_template` accetta le impostazioni di un nodo AWX, sul nodo stesso:
 | `job_type` | `check`: una prova a vuoto (`--check`); `run` o niente: un'esecuzione reale |
 | `extra_data` | Variabili che riceve questo nodo, sotto le `extra_vars` del workflow e i valori del modulo |
 
-Il job del nodo riceve i valori del modulo come extra vars. I valori del modulo prevalgono sulle `extra_vars` del workflow, che prevalgono
-sull'`extra_data` del nodo, come fanno in AWX le risposte di un survey.
+Il job del nodo riceve i valori del modulo come extra vars. I valori del modulo prevalgono sulle `extra_vars` del workflow, che prevalgono sull'`extra_data` del nodo, come fanno in AWX le risposte di un survey.
 
 ---
 
@@ -155,12 +149,9 @@ Quattro chiavi di un nodo sono proprie di AnsibleForms, e AWX le ignora, così u
 
 | Chiave | Cosa fa |
 |---|---|
-| `runner` | Su un nodo `job_template`, esegue il template o job di quel runner invece di un playbook del designer: AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un runner RTE esegue lì il playbook del nodo. Un workflow può mescolarli. |
+| `runner` | Su un nodo `job_template`, esegue il template o job di quel runner invece di un playbook del designer: AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un runner AnsibleForms esegue lì il playbook del nodo. Un workflow può mescolarli. |
 | `playbook_repository` | Su un nodo playbook, il repository da cui gira il suo playbook, dalla sua radice, come il `playbookRepository` di un modulo (dalla 7.8.0): il playbook del nodo si indica allora da quella radice (`playbooks/site.yml`). `__self__` è il repository in cui si trova il file del workflow. Vedi [Un repository nella struttura propria di Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | Il nodo gira solo quando questa extra var è `true`, come l'`ifExtraVar` di un passo multistep. Se non è soddisfatta, il nodo viene saltato, e ciò che lo segue gira come dopo un successo. Non su un nodo di approvazione, che gira sempre. |
 | `extra_vars_key` | Il nodo riceve solo questa chiave delle extra vars, con l'utente copiato dentro, come la `key` di un passo multistep |
 
-Su un runner di template, `unified_job_template.name` è il template o job da eseguire, e `limit`, `job_tags`, modalità check
-e modalità diff del nodo vengono passati come li passerebbe un modulo del tipo di quel runner. Una `verbosity` sopra `0` attiva il
-`verbose` del modulo, e `skip_tags` non viene passato. Solo un runner AWX (AWX, AAP o Ascender) riceve l'inventario del nodo, e le
-credenziali come sue credenziali AWX; Semaphore, Rundeck e Jenkins ricevono le credenziali come le `credentials` di un modulo.
+Su un runner di template, `unified_job_template.name` è il template o job da eseguire, e `limit`, `job_tags`, modalità check e modalità diff del nodo vengono passati come li passerebbe un modulo del tipo di quel runner. Una `verbosity` sopra `0` attiva il `verbose` del modulo, e `skip_tags` non viene passato. Solo un runner AWX (AWX, AAP o Ascender) riceve l'inventario del nodo, e le credenziali come sue credenziali AWX; Semaphore, Rundeck e Jenkins ricevono le credenziali come le `credentials` di un modulo.

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # Formulários
@@ -18,9 +18,7 @@ Definir os formulários que os seus utilizadores preenchem
 
 Para autores de formulários: como se escrevem os formulários em YAML, de onde são carregados e as propriedades de cada tipo de formulário.
 
-Os formulários são o núcleo do AnsibleForms. Cada formulário é uma interface web que recolhe dados do utilizador e, com esses dados, executa um
-playbook de Ansible, um template de AWX, AAP ou Ascender, um template de Semaphore, um job de Rundeck ou Jenkins, ou um
-[workflow](../workflows/).
+Os formulários são o núcleo do AnsibleForms. Cada formulário é uma interface web que recolhe dados do utilizador e, com esses dados, executa um playbook de Ansible, um template de AWX, AAP ou Ascender, um template de Semaphore, um job de Rundeck ou Jenkins, ou um [workflow](../workflows/).
 
 Os formulários são definidos em ficheiros YAML na pasta de formulários. Cada ficheiro YAML contém um único formulário ou uma lista de formulários, e podem usar-se subpastas para os organizar.
 
@@ -94,8 +92,7 @@ O Designer mostra cada cópia, com o seu intervalo junto ao nome. Uma cópia que
 
 ## Onde um formulário é executado
 
-O tipo de um formulário decide o tipo de [runner](../runners.html) em que a sua tarefa é executada: um RTE para `ansible`, um runner AWX para `awx`,
-`aap` e `ascender`, e um runner do seu próprio tipo para `semaphore`, `rundeck` e `jenkins`.
+O tipo de um formulário decide o tipo de [runner](../runners.html) em que a sua tarefa é executada: um runner AnsibleForms para `ansible`, um runner AWX para `awx`, `aap` e `ascender`, e um runner do seu próprio tipo para `semaphore`, `rundeck` e `jenkins`.
 
 - `runner: <name>` no formulário escolhe um runner desse tipo pelo nome; sem ele, a tarefa é executada no runner predefinido do tipo.
 - Um runner desativado em **Ligações > Runners** faz falhar a tarefa, quer o formulário o indique, quer seja o predefinido. A tarefa

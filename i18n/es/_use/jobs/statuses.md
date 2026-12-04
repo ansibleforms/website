@@ -3,7 +3,7 @@ layout: default
 title: Estados y tipos
 parent: Trabajos
 nav_order: 1
-translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
+translated_from: f3727bd8dd5d57cc4af7cfa7770832c8d815db65
 ---
 
 # Estados y tipos
@@ -33,22 +33,17 @@ AnsibleForms asigna los siguientes estados a un trabajo. La lista muestra cada e
 | `rejected` | Un aprobador rechazó el trabajo; nunca se ejecutó | Ver la salida, relanzar, eliminar |
 | `abandoned` | AnsibleForms dejó de seguir el trabajo (consulta [Trabajos abandonados](cleanup.html#abandoned-jobs)) | Revisar los hosts gestionados, relanzar, eliminar |
 
-`running` es azul, `success` es verde y se lee **Correcto**, y `failed` es rojo. `approve` se lee **Esperando aprobación**, y `paused` **En pausa**;
-los dos son naranjas, para que un trabajo que espera a una persona se distinga de los detenidos; `warning` se lee **Requiere atención**, y tanto él como `aborted` y `rejected` son ámbar. `abandoned` es
-gris: nadie lo detuvo, lo que lo ejecutaba ya no está.
+`running` es azul, `success` es verde y se lee **Correcto**, y `failed` es rojo. `approve` se lee **Esperando aprobación**, y `paused` **En pausa**; los dos son naranjas, para que un trabajo que espera a una persona se distinga de los detenidos; `warning` se lee **Requiere atención**, y tanto él como `aborted` y `rejected` son ámbar. `abandoned` es gris: nadie lo detuvo, lo que lo ejecutaba ya no está.
 
 ---
 
 ## Un trabajo que requiere atención
 
-Desde la 7.8.0, un playbook que terminó según lo previsto, pero deja trabajo para un operador (una aprobación en otro lugar, un
-paso manual, una aplicación parcial), puede terminar su trabajo como **Requiere atención** (`warning`) con un mensaje, en lugar de un
-`failed` que parece una automatización rota o un `success` que oculta lo que queda pendiente. El playbook lo indica de una de dos
-formas:
+Desde la 7.8.0, un playbook que terminó según lo previsto, pero deja trabajo para un operador (una aprobación en otro lugar, un paso manual, una aplicación parcial), puede terminar su trabajo como **Requiere atención** (`warning`) con un mensaje, en lugar de un `failed` que parece una automatización rota o un `success` que oculta lo que queda pendiente. El playbook lo indica de una de dos formas:
 
-* un **archivo de estado** junto al playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un RTE. El RTE lo
-  lee en cuanto termina el playbook y luego lo elimina
-* **`set_stats`** con la clave `af_job_status`, en un RTE y en AWX, AAP o Ascender
+* un **archivo de estado** junto al playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un runner de AnsibleForms,
+  que lo lee en cuanto termina el playbook y luego lo elimina
+* **`set_stats`** con la clave `af_job_status`, en un runner de AnsibleForms y en AWX, AAP o Ascender
 
 {% raw %}
 ```yaml
@@ -72,8 +67,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms pasa el id del trabajo en las extravars (`__ansibleforms__.job.id`), para que el playbook pueda construir la ruta del archivo. El archivo gana cuando
-un playbook hace ambas cosas.
+AnsibleForms pasa el id del trabajo en las extravars (`__ansibleforms__.job.id`), para que el playbook pueda construir la ruta del archivo. El archivo gana cuando un playbook hace ambas cosas.
 
 * Solo un playbook que **terminó correctamente** puede terminar como Requiere atención: un trabajo fallido sigue `failed` y uno
   abortado `aborted`, diga lo que diga el archivo
@@ -97,15 +91,13 @@ El tipo de trabajo sigue el `type` del formulario que inició el trabajo, tal co
 
 | Tipo mostrado | Qué se ejecuta |
 |---|---|
-| `ansible` | Un playbook de Ansible, ejecutado en un RTE |
+| `ansible` | Un playbook de Ansible, ejecutado en un runner de AnsibleForms |
 | `awx`, `aap`, `ascender` | Una plantilla de job o de workflow en AWX, AAP o Ascender |
 | `semaphore` | Una plantilla en Semaphore UI |
 | `rundeck`, `jenkins` | Un job en Rundeck o Jenkins |
 | `workflow` | Un [workflow](../workflows/), cuyos nodos de playbook se ejecutan como trabajos propios bajo él |
 | `multistep` | Obsoleto, usa `workflow`: una secuencia de pasos, cada uno registrado como un trabajo propio bajo el trabajo principal |
 
-Un trabajo de plantilla se guarda como trabajo `awx` (también en la API REST) y se muestra con el tipo de runner en el que se ejecutó, sea cual sea el
-nombre que le dio el formulario: un formulario de tipo `awx` que se ejecuta en un runner AAP muestra `aap`.
+Un trabajo de plantilla se guarda como trabajo `awx` (también en la API REST) y se muestra con el tipo de runner en el que se ejecutó, sea cual sea el nombre que le dio el formulario: un formulario de tipo `awx` que se ejecuta en un runner AAP muestra `aap`.
 
-Consulta [Formularios de Ansible](../forms/ansible.html), [Formularios de AWX](../forms/awx.html), [Formularios de workflow](../forms/workflow.html) y
-[Formularios de varios pasos](../forms/multistep.html) para la parte del formulario.
+Consulta [Formularios de Ansible](../forms/ansible.html), [Formularios de AWX](../forms/awx.html), [Formularios de workflow](../forms/workflow.html) y [Formularios de varios pasos](../forms/multistep.html) para la parte del formulario.

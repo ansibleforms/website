@@ -3,7 +3,7 @@ layout: default
 title: Stany i typy
 parent: Zadania
 nav_order: 1
-translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
+translated_from: f3727bd8dd5d57cc4af7cfa7770832c8d815db65
 ---
 
 # Stany i typy
@@ -33,22 +33,17 @@ AnsibleForms ustawia na zadaniu następujące stany. Lista pokazuje każdy stan 
 | `rejected` | Zatwierdzający odrzucił zadanie; nigdy się nie uruchomiło | Wyświetlić wynik, uruchomić ponownie, usunąć |
 | `abandoned` | AnsibleForms przestał śledzić zadanie (zobacz [Porzucone zadania](cleanup.html#abandoned-jobs)) | Sprawdzić zarządzane hosty, uruchomić ponownie, usunąć |
 
-`running` jest niebieski, `success` zielony i brzmi **Zakończone powodzeniem**, a `failed` czerwony. `approve` brzmi **Oczekuje na zatwierdzenie**, a `paused`
-**Wstrzymane**, i oba są pomarańczowe, więc zadanie czekające na człowieka odróżnia się od zatrzymanych; `warning` brzmi **Wymaga uwagi** i, podobnie jak `aborted` i `rejected`, jest bursztynowy. `abandoned` jest
-szary: nikt go nie zatrzymał, ale to, co je uruchamiało, zniknęło.
+`running` jest niebieski, `success` zielony i brzmi **Zakończone powodzeniem**, a `failed` czerwony. `approve` brzmi **Oczekuje na zatwierdzenie**, a `paused` **Wstrzymane**, i oba są pomarańczowe, więc zadanie czekające na człowieka odróżnia się od zatrzymanych; `warning` brzmi **Wymaga uwagi** i, podobnie jak `aborted` i `rejected`, jest bursztynowy. `abandoned` jest szary: nikt go nie zatrzymał, ale to, co je uruchamiało, zniknęło.
 
 ---
 
 ## Zadanie wymagające uwagi
 
-Od wersji 7.8.0 playbook, który zakończył się zgodnie z założeniem, ale zostawia pracę operatorowi (zatwierdzenie gdzie indziej,
-krok ręczny, częściowe zastosowanie zmian), może zakończyć swoje zadanie jako **Wymaga uwagi** (`warning`) z komunikatem, zamiast jako
-`failed`, które wygląda na zepsutą automatyzację, lub `success`, które ukrywa to, co zostało do zrobienia. Playbook sygnalizuje to na
-jeden z dwóch sposobów:
+Od wersji 7.8.0 playbook, który zakończył się zgodnie z założeniem, ale zostawia pracę operatorowi (zatwierdzenie gdzie indziej, krok ręczny, częściowe zastosowanie zmian), może zakończyć swoje zadanie jako **Wymaga uwagi** (`warning`) z komunikatem, zamiast jako `failed`, które wygląda na zepsutą automatyzację, lub `success`, które ukrywa to, co zostało do zrobienia. Playbook sygnalizuje to na jeden z dwóch sposobów:
 
-* **plik stanu** obok playbooka, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (lub `.yaml`), na RTE. RTE odczytuje go, gdy
-  playbook się zakończy, a następnie go usuwa
-* **`set_stats`** z kluczem `af_job_status`, na RTE oraz na AWX, AAP lub Ascender
+* **plik stanu** obok playbooka, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (lub `.yaml`), na runnerze AnsibleForms,
+  który odczytuje go, gdy playbook się zakończy, a następnie go usuwa
+* **`set_stats`** z kluczem `af_job_status`, na runnerze AnsibleForms oraz na AWX, AAP lub Ascender
 
 {% raw %}
 ```yaml
@@ -72,8 +67,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms przekazuje id zadania w extravars (`__ansibleforms__.job.id`), więc playbook może zbudować ścieżkę pliku. Gdy playbook robi jedno i drugie,
-wygrywa plik.
+AnsibleForms przekazuje id zadania w extravars (`__ansibleforms__.job.id`), więc playbook może zbudować ścieżkę pliku. Gdy playbook robi jedno i drugie, wygrywa plik.
 
 * Tylko playbook, który **zakończył się powodzeniem**, może zakończyć się jako Wymaga uwagi: nieudane zadanie pozostaje `failed`,
   a przerwane `aborted`, niezależnie od zawartości pliku
@@ -96,15 +90,13 @@ Typ zadania wynika z `type` formularza, który uruchomił zadanie, tak jak pokaz
 
 | Wyświetlany typ | Co działa |
 |---|---|
-| `ansible` | Playbook Ansible uruchamiany na RTE |
+| `ansible` | Playbook Ansible uruchamiany na runnerze AnsibleForms |
 | `awx`, `aap`, `ascender` | Szablon zadania lub szablon workflow na AWX, AAP lub Ascender |
 | `semaphore` | Szablon na Semaphore UI |
 | `rundeck`, `jenkins` | Zadanie na Rundeck lub Jenkins |
 | `workflow` | [Workflow](../workflows/), którego węzły playbooków działają pod nim jako osobne zadania |
 | `multistep` | Przestarzały, używaj `workflow`: sekwencja kroków, z których każdy jest rejestrowany jako osobne zadanie pod zadaniem głównym |
 
-Zadanie szablonu jest zapisywane jako zadanie `awx` (także w REST API) i wyświetlane z rodzajem runnera, na którym działało, niezależnie od tego,
-jak nazwał je formularz: formularz typu `awx`, który działa na runnerze AAP, pokazuje `aap`.
+Zadanie szablonu jest zapisywane jako zadanie `awx` (także w REST API) i wyświetlane z rodzajem runnera, na którym działało, niezależnie od tego, jak nazwał je formularz: formularz typu `awx`, który działa na runnerze AAP, pokazuje `aap`.
 
-Stronę formularzy opisują [Formularze Ansible](../forms/ansible.html), [Formularze AWX](../forms/awx.html), [Formularze workflow](../forms/workflow.html) i
-[Formularze wieloetapowe](../forms/multistep.html).
+Stronę formularzy opisują [Formularze Ansible](../forms/ansible.html), [Formularze AWX](../forms/awx.html), [Formularze workflow](../forms/workflow.html) i [Formularze wieloetapowe](../forms/multistep.html).

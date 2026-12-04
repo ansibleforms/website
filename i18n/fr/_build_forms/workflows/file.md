@@ -3,7 +3,7 @@ layout: default
 title: Le fichier de workflow
 parent: Workflows
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # Le fichier de workflow
@@ -26,9 +26,7 @@ Les fichiers de workflow sont des fichiers YAML du dossier local des workflows e
 - **Un dépôt** avec **Utiliser pour les workflows ?** activé est lu en entier : ses fichiers de workflow peuvent donc se trouver dans n'importe quel dossier. Le
   concepteur les enregistre dans le dépôt, et **Push** les envoie au dépôt distant.
 
-Chaque fichier YAML qui contient `workflow_job_templates` est lu, jusqu'à six niveaux de dossiers, et un fichier peut contenir plusieurs
-workflows. Un formulaire désigne un workflow par son `name` : gardez donc des noms uniques. Quand deux workflows partagent un nom, un job qui
-l'exécute échoue et demande de renommer l'un d'eux.
+Chaque fichier YAML qui contient `workflow_job_templates` est lu, jusqu'à six niveaux de dossiers, et un fichier peut contenir plusieurs workflows. Un formulaire désigne un workflow par son `name` : gardez donc des noms uniques. Quand deux workflows partagent un nom, un job qui l'exécute échoue et demande de renommer l'un d'eux.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-La forme de la collection `awx.awx` est lue aussi : `workflow_nodes` directement sous le workflow, et des noms écrits comme
-de simples chaînes (`inventory: staging`) plutôt que comme des maps (`inventory: {name: staging}`).
+La forme de la collection `awx.awx` est lue aussi : `workflow_nodes` directement sous le workflow, et des noms écrits comme de simples chaînes (`inventory: staging`) plutôt que comme des maps (`inventory: {name: staging}`).
 
 ### Le workflow
 
@@ -117,14 +114,12 @@ Un nœud exécute l'une de quatre choses, nommées comme AWX les nomme :
 
 | Type | Ce que le nœud exécute |
 |---|---|
-| `job_template` | L'un des playbooks du concepteur, comme un job à part entière sur le RTE ; ou, avec `runner:`, le template ou le job de ce runner |
+| `job_template` | L'un des playbooks du concepteur, comme un job à part entière sur un runner AnsibleForms ; ou, avec `runner:`, le template ou le job de ce runner |
 | `workflow_job_template` | Un autre workflow, comme job de workflow enfant ; les workflows s'imbriquent jusqu'à cinq niveaux |
 | `workflow_approval_template` | Une approbation : le job de workflow attend que quelqu'un l'approuve ou la rejette |
 | `project` | Un pull du dépôt qu'il nomme (la mise à jour de projet d'AWX) |
 
-Le `unified_job_template.timeout` d'un nœud d'approbation est en secondes. Quand il s'écoule sans réponse, le nœud échoue ; `0` ou l'absence
-de délai attend une réponse aussi longtemps qu'il le faut. Une approbation rejetée fait échouer le nœud, et le workflow continue le long de ses
-liens.
+Le `unified_job_template.timeout` d'un nœud d'approbation est en secondes. Quand il s'écoule sans réponse, le nœud échoue ; `0` ou l'absence de délai attend une réponse aussi longtemps qu'il le faut. Une approbation rejetée fait échouer le nœud, et le workflow continue le long de ses liens.
 
 ---
 
@@ -144,8 +139,7 @@ Un nœud `job_template` prend les réglages d'un nœud AWX, sur le nœud lui-mê
 | `job_type` | `check` : une exécution à blanc (`--check`) ; `run` ou rien : une exécution réelle |
 | `extra_data` | Des variables que reçoit ce nœud, en dessous des `extra_vars` du workflow et des valeurs du formulaire |
 
-Le job du nœud reçoit les valeurs du formulaire comme extra vars. Les valeurs du formulaire l'emportent sur les `extra_vars` du workflow, qui l'emportent
-sur l'`extra_data` du nœud, comme les réponses d'un survey dans AWX.
+Le job du nœud reçoit les valeurs du formulaire comme extra vars. Les valeurs du formulaire l'emportent sur les `extra_vars` du workflow, qui l'emportent sur l'`extra_data` du nœud, comme les réponses d'un survey dans AWX.
 
 ---
 
@@ -155,12 +149,9 @@ Quatre clés d'un nœud sont propres à AnsibleForms, et AWX les ignore : un wor
 
 | Clé | Ce qu'elle fait |
 |---|---|
-| `runner` | Sur un nœud `job_template`, exécute le template ou le job de ce runner au lieu d'un playbook du concepteur : AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Un runner RTE y exécute le playbook du nœud. Un même workflow peut les mélanger. |
+| `runner` | Sur un nœud `job_template`, exécute le template ou le job de ce runner au lieu d'un playbook du concepteur : AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Un runner AnsibleForms y exécute le playbook du nœud. Un même workflow peut les mélanger. |
 | `playbook_repository` | Sur un nœud playbook, le dépôt depuis lequel son playbook s'exécute, à sa racine, comme le `playbookRepository` d'un formulaire (depuis 7.8.0) : le playbook du nœud se nomme alors depuis cette racine (`playbooks/site.yml`). `__self__` est le dépôt où se trouve le fichier du workflow. Voir [Un dépôt dans la structure propre à Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | Le nœud ne s'exécute que si cette extra var vaut `true`, comme l'`ifExtraVar` d'une étape multistep. Si la condition n'est pas remplie, le nœud est ignoré, et ce qui le suit s'exécute comme après un succès. Pas sur un nœud d'approbation, qui s'exécute toujours. |
 | `extra_vars_key` | Le nœud ne reçoit que cette clé des extra vars, avec l'utilisateur recopié, comme la `key` d'une étape multistep |
 
-Sur un runner de templates, `unified_job_template.name` est le template ou le job à exécuter, et les `limit`, `job_tags`, mode check
-et mode diff du nœud sont transmis comme le ferait un formulaire du type de ce runner. Une `verbosity` supérieure à `0` active le
-`verbose` du formulaire, et `skip_tags` n'est pas transmis. Seul un runner AWX (AWX, AAP ou Ascender) reçoit l'inventaire du nœud, et les
-identifiants comme ses identifiants AWX ; Semaphore, Rundeck et Jenkins reçoivent les identifiants comme les `credentials` d'un formulaire.
+Sur un runner de templates, `unified_job_template.name` est le template ou le job à exécuter, et les `limit`, `job_tags`, mode check et mode diff du nœud sont transmis comme le ferait un formulaire du type de ce runner. Une `verbosity` supérieure à `0` active le `verbose` du formulaire, et `skip_tags` n'est pas transmis. Seul un runner AWX (AWX, AAP ou Ascender) reçoit l'inventaire du nœud, et les identifiants comme ses identifiants AWX ; Semaphore, Rundeck et Jenkins reçoivent les identifiants comme les `credentials` d'un formulaire.

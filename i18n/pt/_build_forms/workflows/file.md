@@ -3,7 +3,7 @@ layout: default
 title: O ficheiro do workflow
 parent: Workflows
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # O ficheiro do workflow
@@ -26,9 +26,7 @@ Os ficheiros de workflow são ficheiros YAML na pasta local de workflows e em to
 - **Um repositório** com **Usar para workflows?** ligado é lido por inteiro, pelo que os seus ficheiros de workflow podem estar em qualquer pasta. O
   designer guarda-os de volta no repositório, e **Push** envia-os para o remoto.
 
-É lido todo o ficheiro YAML que contenha `workflow_job_templates`, até seis pastas de profundidade, e um ficheiro pode conter vários
-workflows. Um formulário indica um workflow pelo seu `name`, por isso mantenha os nomes únicos: quando dois workflows partilham um nome, uma tarefa que
-o execute falha e pede para mudar o nome de um deles.
+É lido todo o ficheiro YAML que contenha `workflow_job_templates`, até seis pastas de profundidade, e um ficheiro pode conter vários workflows. Um formulário indica um workflow pelo seu `name`, por isso mantenha os nomes únicos: quando dois workflows partilham um nome, uma tarefa que o execute falha e pede para mudar o nome de um deles.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-A forma da coleção `awx.awx` também é lida: `workflow_nodes` diretamente sob o workflow, e nomes escritos como
-strings simples (`inventory: staging`) em vez de mapas (`inventory: {name: staging}`).
+A forma da coleção `awx.awx` também é lida: `workflow_nodes` diretamente sob o workflow, e nomes escritos como strings simples (`inventory: staging`) em vez de mapas (`inventory: {name: staging}`).
 
 ### O workflow
 
@@ -117,14 +114,12 @@ Um nó executa uma de quatro coisas, com os nomes que o AWX lhes dá:
 
 | Tipo | O que o nó executa |
 |---|---|
-| `job_template` | Um dos playbooks do designer, como tarefa própria no RTE; ou, com `runner:`, o modelo ou job desse runner |
+| `job_template` | Um dos playbooks do designer, como tarefa própria num runner AnsibleForms; ou, com `runner:`, o modelo ou job desse runner |
 | `workflow_job_template` | Outro workflow, como tarefa de workflow filha; os workflows aninham-se até cinco níveis |
 | `workflow_approval_template` | Uma aprovação: a tarefa do workflow espera até alguém a aprovar ou rejeitar |
 | `project` | Um pull do repositório que indica (a atualização de projeto do AWX) |
 
-O `unified_job_template.timeout` de um nó de aprovação é em segundos. Quando passa sem resposta, o nó falha; `0` ou sem
-tempo limite, espera por uma resposta o tempo que for preciso. Uma aprovação rejeitada faz falhar o nó, e o workflow continua pelas suas
-ligações.
+O `unified_job_template.timeout` de um nó de aprovação é em segundos. Quando passa sem resposta, o nó falha; `0` ou sem tempo limite, espera por uma resposta o tempo que for preciso. Uma aprovação rejeitada faz falhar o nó, e o workflow continua pelas suas ligações.
 
 ---
 
@@ -144,8 +139,7 @@ Um nó `job_template` aceita as definições de um nó do AWX, no próprio nó:
 | `job_type` | `check`: um ensaio (`--check`); `run` ou nenhum: uma execução real |
 | `extra_data` | Variáveis que este nó recebe, abaixo das `extra_vars` do workflow e dos valores do formulário |
 
-A tarefa do nó recebe os valores do formulário como extra vars. Os valores do formulário prevalecem sobre as `extra_vars` do workflow, que prevalecem
-sobre o `extra_data` do nó, tal como fazem as respostas de um survey no AWX.
+A tarefa do nó recebe os valores do formulário como extra vars. Os valores do formulário prevalecem sobre as `extra_vars` do workflow, que prevalecem sobre o `extra_data` do nó, tal como fazem as respostas de um survey no AWX.
 
 ---
 
@@ -155,12 +149,9 @@ Quatro chaves de um nó são próprias do AnsibleForms, e o AWX ignora-as, para 
 
 | Chave | O que faz |
 |---|---|
-| `runner` | Num nó `job_template`, executa o modelo ou job desse runner em vez de um playbook do designer: AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Um runner RTE executa aí o playbook do nó. Um mesmo workflow pode misturá-los. |
+| `runner` | Num nó `job_template`, executa o modelo ou job desse runner em vez de um playbook do designer: AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Um runner AnsibleForms executa aí o playbook do nó. Um mesmo workflow pode misturá-los. |
 | `playbook_repository` | Num nó de playbook, o repositório a partir do qual corre o seu playbook, na sua raiz, como o `playbookRepository` de um formulário (desde 7.8.0): o playbook do nó indica-se então a partir dessa raiz (`playbooks/site.yml`). `__self__` é o repositório em que está o ficheiro do workflow. Ver [Um repositório na estrutura própria do Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | O nó só corre quando esta extra var é `true`, como o `ifExtraVar` de um passo multistep. Se não se cumprir, o nó é saltado, e o que vem a seguir corre como depois de um sucesso. Não se aplica a um nó de aprovação, que corre sempre. |
 | `extra_vars_key` | O nó recebe só esta chave das extra vars, com o utilizador copiado, como a `key` de um passo multistep |
 
-Num runner de modelos, `unified_job_template.name` é o modelo ou job a executar, e o `limit`, os `job_tags`, o modo check
-e o modo diff do nó são passados como os passaria um formulário do tipo desse runner. Uma `verbosity` acima de `0` ativa o
-`verbose` do formulário, e `skip_tags` não é passado. Só um runner AWX (AWX, AAP ou Ascender) recebe o inventário do nó, e as
-credenciais como as suas credenciais AWX; Semaphore, Rundeck e Jenkins recebem as credenciais como as `credentials` de um formulário.
+Num runner de modelos, `unified_job_template.name` é o modelo ou job a executar, e o `limit`, os `job_tags`, o modo check e o modo diff do nó são passados como os passaria um formulário do tipo desse runner. Uma `verbosity` acima de `0` ativa o `verbose` do formulário, e `skip_tags` não é passado. Só um runner AWX (AWX, AAP ou Ascender) recebe o inventário do nó, e as credenciais como as suas credenciais AWX; Semaphore, Rundeck e Jenkins recebem as credenciais como as `credentials` de um formulário.

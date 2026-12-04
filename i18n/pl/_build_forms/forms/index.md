@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # Formularze
@@ -18,9 +18,7 @@ Definiowanie formularzy, które wypełniają twoi użytkownicy
 
 Dla autorów formularzy: jak formularze zapisuje się w YAML, skąd są ładowane i jakie właściwości ma każdy typ formularza.
 
-Formularze są sercem AnsibleForms. Każdy formularz to interfejs webowy, który zbiera dane od użytkownika i na ich podstawie uruchamia
-playbook Ansible, szablon AWX, AAP lub Ascender, szablon Semaphore, zadanie Rundeck lub Jenkins albo
-[workflow](../workflows/).
+Formularze są sercem AnsibleForms. Każdy formularz to interfejs webowy, który zbiera dane od użytkownika i na ich podstawie uruchamia playbook Ansible, szablon AWX, AAP lub Ascender, szablon Semaphore, zadanie Rundeck lub Jenkins albo [workflow](../workflows/).
 
 Formularze definiuje się w plikach YAML w folderze formularzy. Każdy plik YAML zawiera jeden formularz lub listę formularzy, a do ich porządkowania można używać podfolderów.
 
@@ -94,8 +92,7 @@ Designer pokazuje każdą kopię z jej zakresem obok nazwy. Kopia, która nie je
 
 ## Gdzie działa formularz
 
-Typ formularza decyduje o rodzaju [runnera](../runners.html), na którym działa jego zadanie: RTE dla `ansible`, runner AWX dla `awx`,
-`aap` i `ascender` oraz runner własnego typu dla `semaphore`, `rundeck` i `jenkins`.
+Typ formularza decyduje o rodzaju [runnera](../runners.html), na którym działa jego zadanie: runner AnsibleForms dla `ansible`, runner AWX dla `awx`, `aap` i `ascender` oraz runner własnego typu dla `semaphore`, `rundeck` i `jenkins`.
 
 - `runner: <name>` w formularzu wybiera runner tego typu po nazwie; bez tego zadanie działa na domyślnym runnerze danego typu.
 - Runner wyłączony w **Połączenia > Runnery** powoduje błąd zadania, niezależnie od tego, czy formularz go wskazuje, czy jest on domyślny. Zadanie

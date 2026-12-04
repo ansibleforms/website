@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # Formulaires
@@ -18,9 +18,7 @@ Définir les formulaires que remplissent vos utilisateurs
 
 Pour les auteurs de formulaires : comment les formulaires s'écrivent en YAML, d'où ils sont chargés, et les propriétés de chaque type de formulaire.
 
-Les formulaires sont au cœur d'AnsibleForms. Chaque formulaire est une interface web qui recueille les saisies de l'utilisateur et, avec ces données, exécute
-un playbook Ansible, un template AWX, AAP ou Ascender, un template Semaphore, un job Rundeck ou Jenkins, ou un
-[workflow](../workflows/).
+Les formulaires sont au cœur d'AnsibleForms. Chaque formulaire est une interface web qui recueille les saisies de l'utilisateur et, avec ces données, exécute un playbook Ansible, un template AWX, AAP ou Ascender, un template Semaphore, un job Rundeck ou Jenkins, ou un [workflow](../workflows/).
 
 Les formulaires sont définis dans des fichiers YAML du dossier des formulaires. Chaque fichier YAML contient soit un seul formulaire, soit une liste de formulaires, et des sous-dossiers peuvent servir à les organiser.
 
@@ -94,8 +92,7 @@ Le Designer affiche chaque copie, sa plage à côté de son nom. Une copie qui n
 
 ## Où un formulaire s'exécute
 
-Le type d'un formulaire décide du genre de [runner](../runners.html) sur lequel son job s'exécute : un RTE pour `ansible`, un runner AWX pour `awx`,
-`aap` et `ascender`, et un runner de son propre type pour `semaphore`, `rundeck` et `jenkins`.
+Le type d'un formulaire décide du genre de [runner](../runners.html) sur lequel son job s'exécute : un runner AnsibleForms pour `ansible`, un runner AWX pour `awx`, `aap` et `ascender`, et un runner de son propre type pour `semaphore`, `rundeck` et `jenkins`.
 
 - `runner: <name>` sur le formulaire choisit un runner de ce type par son nom ; sans cela, le job s'exécute sur le runner par défaut du type.
 - Un runner désactivé dans **Connexions > Runners** fait échouer le job, que le formulaire le nomme ou qu'il soit celui par défaut. Le job

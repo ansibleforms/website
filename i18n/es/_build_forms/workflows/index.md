@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # Workflows
@@ -21,12 +21,9 @@ Encadena playbooks, aprobaciones y otros workflows, como hace AWX
 
 Para autores de formularios: qué es un workflow, cómo se ejecutan sus nodos y dónde seguir leyendo.
 
-Un workflow es un grafo de nodos. Cada nodo ejecuta algo: uno de los playbooks del diseñador, otro workflow, una aprobación
-o un pull de repositorio. Los enlaces entre los nodos indican qué se ejecuta después: si tiene éxito, si falla o siempre. Un formulario de
-[tipo `workflow`](../forms/workflow.html) lo lanza, y la página de trabajos lo dibuja en directo mientras se ejecuta.
+Un workflow es un grafo de nodos. Cada nodo ejecuta algo: uno de los playbooks del diseñador, otro workflow, una aprobación o un pull de repositorio. Los enlaces entre los nodos indican qué se ejecuta después: si tiene éxito, si falla o siempre. Un formulario de [tipo `workflow`](../forms/workflow.html) lo lanza, y la página de trabajos lo dibuja en directo mientras se ejecuta.
 
-Los workflows siguen la sintaxis y las reglas de AWX, así que un workflow exportado de AWX se lee igual en AnsibleForms. Se ejecutan en
-el RTE, sin AWX: un nodo de playbook es un trabajo propio, con el inventario, las credenciales, el limit y los tags del nodo.
+Los workflows siguen la sintaxis y las reglas de AWX, así que un workflow exportado de AWX se lee igual en AnsibleForms. Se ejecutan en un runner de AnsibleForms, sin AWX: un nodo de playbook es un trabajo propio, con el inventario, las credenciales, el limit y los tags del nodo.
 
 ---
 
@@ -43,16 +40,13 @@ Los nodos se ejecutan según las reglas de AWX, y las ramas que no dependen unas
 - **El workflow falla cuando un nodo ha fallado y nada lo gestiona**: ese nodo no tiene ningún enlace *si falla* ni *siempre*.
   Un fallo que gestiona un enlace no hace fallar el workflow.
 
-Un nodo con una condición (`if_extra_var`) que no se cumple se omite. Lo que va después se ejecuta como tras un éxito. Un nodo de
-aprobación no admite condición: siempre espera una respuesta.
+Un nodo con una condición (`if_extra_var`) que no se cumple se omite. Lo que va después se ejecuta como tras un éxito. Un nodo de aprobación no admite condición: siempre espera una respuesta.
 
 ---
 
 ## Pasar datos entre nodos
 
-Lo que el playbook de un nodo recoge con `set_stats` llega a los nodos posteriores como extra vars, igual que AWX transmite los
-artefactos de un trabajo. Un nodo recibe los datos de cada padre cuyo enlace hacia él se disparó, combinados en el orden en que están
-escritos los padres, y transmite lo que recibió más los datos de su propio trabajo; los suyos ganan si ambos definen la misma clave.
+Lo que el playbook de un nodo recoge con `set_stats` llega a los nodos posteriores como extra vars, igual que AWX transmite los artefactos de un trabajo. Un nodo recibe los datos de cada padre cuyo enlace hacia él se disparó, combinados en el orden en que están escritos los padres, y transmite lo que recibió más los datos de su propio trabajo; los suyos ganan si ambos definen la misma clave.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ escritos los padres, y transmite lo que recibió más los datos de su propio tra
 
 Un nodo posterior lee entonces {% raw %}`{{ version }}` y `{{ build_id }}`{% endraw %} como cualquier otra extra var.
 
-Las extra vars de un nodo vienen de cuatro sitios. Uno de ellos, `extra_data`, son las variables propias del nodo: el nombre que les da AWX,
-definidas en el nodo en el [archivo del workflow](file.html#run-settings). Cuando dos definen la misma clave, el orden de precedencia es
-el de AWX, de menor a mayor:
+Las extra vars de un nodo vienen de cuatro sitios. Uno de ellos, `extra_data`, son las variables propias del nodo: el nombre que les da AWX, definidas en el nodo en el [archivo del workflow](file.html#run-settings). Cuando dos definen la misma clave, el orden de precedencia es el de AWX, de menor a mayor:
 
 | Origen | Gana sobre |
 |---|---|

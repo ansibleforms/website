@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # 表单
@@ -18,9 +18,7 @@ translated_from: 71885f8772747576d2d338065109301ee3a94e75
 
 面向表单作者：表单如何用 YAML 编写、从哪里加载，以及每种表单类型的属性。
 
-表单是 AnsibleForms 的核心。每个表单都是一个网页界面，用于收集用户输入，并利用这些数据运行
-Ansible playbook、AWX、AAP 或 Ascender 模板、Semaphore 模板、Rundeck 或 Jenkins 作业，或者一个
-[工作流](../workflows/)。
+表单是 AnsibleForms 的核心。每个表单都是一个网页界面，用于收集用户输入，并利用这些数据运行 Ansible playbook、AWX、AAP 或 Ascender 模板、Semaphore 模板、Rundeck 或 Jenkins 作业，或者一个 [工作流](../workflows/)。
 
 表单定义在 forms 文件夹中的 YAML 文件里。每个 YAML 文件包含一个表单或一个表单列表，并且可以用子文件夹来组织它们。
 
@@ -94,8 +92,7 @@ Designer 会显示每个副本,名称旁标出其范围。不适用于当前运�
 
 ## 表单在哪里运行
 
-表单的类型决定了其作业在哪类[运行器](../runners.html)上运行： `ansible` 使用 RTE， `awx` 、
-`aap` 和 `ascender` 使用 AWX 运行器， `semaphore` 、 `rundeck` 和 `jenkins` 则使用各自类型的运行器。
+表单的类型决定了其作业在哪类[运行器](../runners.html)上运行： `ansible` 使用 AnsibleForms 运行器， `awx` 、 `aap` 和 `ascender` 使用 AWX 运行器， `semaphore` 、 `rundeck` 和 `jenkins` 则使用各自类型的运行器。
 
 - 在表单上设置 `runner: <name>` ，可按名称选择该类型的某个运行器；不设置时，作业在该类型的默认运行器上运行。
 - 如果运行器在**连接 > 运行器**中被禁用，作业就会失败，无论是表单指定了它，还是它是默认运行器。作业

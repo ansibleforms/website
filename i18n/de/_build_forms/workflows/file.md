@@ -3,7 +3,7 @@ layout: default
 title: Die Workflow-Datei
 parent: Workflows
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # Die Workflow-Datei
@@ -26,9 +26,7 @@ Workflow-Dateien sind YAML-Dateien im lokalen Workflow-Ordner und in jedem Repos
 - **Ein Repository**, bei dem **Für Workflows verwenden?** eingeschaltet ist, wird als Ganzes gelesen, sodass seine Workflow-Dateien in jedem Ordner liegen können. Der
   Designer speichert sie zurück ins Repository, und **Push** sendet sie an das Remote.
 
-Jede YAML-Datei, die `workflow_job_templates` enthält, wird gelesen, bis zu sechs Ordnerebenen tief, und eine Datei kann mehrere
-Workflows enthalten. Ein Formular nennt einen Workflow über seinen `name`, halten Sie die Namen also eindeutig: Wenn zwei Workflows denselben Namen haben, schlägt ein Job, der
-ihn ausführt, fehl und fordert auf, einen davon umzubenennen.
+Jede YAML-Datei, die `workflow_job_templates` enthält, wird gelesen, bis zu sechs Ordnerebenen tief, und eine Datei kann mehrere Workflows enthalten. Ein Formular nennt einen Workflow über seinen `name`, halten Sie die Namen also eindeutig: Wenn zwei Workflows denselben Namen haben, schlägt ein Job, der ihn ausführt, fehl und fordert auf, einen davon umzubenennen.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-Die Struktur der Collection `awx.awx` wird ebenfalls gelesen: `workflow_nodes` direkt unter dem Workflow, und Namen als
-einfache Zeichenketten (`inventory: staging`) statt als Maps (`inventory: {name: staging}`).
+Die Struktur der Collection `awx.awx` wird ebenfalls gelesen: `workflow_nodes` direkt unter dem Workflow, und Namen als einfache Zeichenketten (`inventory: staging`) statt als Maps (`inventory: {name: staging}`).
 
 ### Der Workflow
 
@@ -117,14 +114,12 @@ Ein Knoten führt eines von vier Dingen aus, benannt wie in AWX:
 
 | Typ | Was der Knoten ausführt |
 |---|---|
-| `job_template` | Eines der Playbooks des Designers, als eigenen Job auf dem RTE; oder, mit `runner:`, die Vorlage oder den Job dieses Runners |
+| `job_template` | Eines der Playbooks des Designers, als eigenen Job auf einem AnsibleForms-Runner; oder, mit `runner:`, die Vorlage oder den Job dieses Runners |
 | `workflow_job_template` | Einen anderen Workflow, als untergeordneten Workflow-Job; Workflows lassen sich bis zu fünf Ebenen tief verschachteln |
 | `workflow_approval_template` | Eine Genehmigung: Der Workflow-Job wartet, bis jemand genehmigt oder ablehnt |
 | `project` | Einen Pull des genannten Repositorys (das Projekt-Update von AWX) |
 
-Das `unified_job_template.timeout` eines Genehmigungsknotens ist in Sekunden angegeben. Läuft es ohne Antwort ab, schlägt der Knoten fehl; `0` oder kein
-Zeitlimit wartet beliebig lange auf eine Antwort. Eine abgelehnte Genehmigung lässt den Knoten fehlschlagen, und der Workflow geht entlang seiner
-Verbindungen weiter.
+Das `unified_job_template.timeout` eines Genehmigungsknotens ist in Sekunden angegeben. Läuft es ohne Antwort ab, schlägt der Knoten fehl; `0` oder kein Zeitlimit wartet beliebig lange auf eine Antwort. Eine abgelehnte Genehmigung lässt den Knoten fehlschlagen, und der Workflow geht entlang seiner Verbindungen weiter.
 
 ---
 
@@ -144,8 +139,7 @@ Ein `job_template`-Knoten übernimmt die Einstellungen eines AWX-Knotens, direkt
 | `job_type` | `check`: ein Probelauf (`--check`); `run` oder nichts: ein echter Lauf |
 | `extra_data` | Variablen, die dieser Knoten erhält, unter den `extra_vars` des Workflows und den Werten des Formulars |
 
-Der Job des Knotens erhält die Werte des Formulars als Extra-Vars. Die Werte des Formulars haben Vorrang vor den `extra_vars` des Workflows, die wiederum Vorrang
-vor dem `extra_data` des Knotens haben, so wie die Antworten eines Surveys in AWX.
+Der Job des Knotens erhält die Werte des Formulars als Extra-Vars. Die Werte des Formulars haben Vorrang vor den `extra_vars` des Workflows, die wiederum Vorrang vor dem `extra_data` des Knotens haben, so wie die Antworten eines Surveys in AWX.
 
 ---
 
@@ -155,12 +149,9 @@ Vier Schlüssel eines Knotens gehören AnsibleForms selbst, und AWX ignoriert si
 
 | Schlüssel | Was er bewirkt |
 |---|---|
-| `runner` | Führt auf einem `job_template`-Knoten die Vorlage oder den Job dieses Runners statt eines Playbooks des Designers aus: AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins. Ein RTE-Runner führt das Playbook des Knotens dort aus. Ein Workflow kann sie mischen. |
+| `runner` | Führt auf einem `job_template`-Knoten die Vorlage oder den Job dieses Runners statt eines Playbooks des Designers aus: AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins. Ein AnsibleForms-Runner führt das Playbook des Knotens dort aus. Ein Workflow kann sie mischen. |
 | `playbook_repository` | Auf einem Playbook-Knoten das Repository, aus dessen Stammverzeichnis sein Playbook läuft, wie `playbookRepository` eines Formulars (seit 7.8.0): das Playbook des Knotens wird dann ab diesem Stammverzeichnis benannt (`playbooks/site.yml`). `__self__` ist das Repository, in dem die Workflow-Datei liegt. Siehe [Ein Repository im Aufbau von Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | Der Knoten läuft nur, wenn diese Extra-Var `true` ist, wie `ifExtraVar` eines Multistep-Schritts. Ist sie nicht erfüllt, wird der Knoten übersprungen, und was ihm folgt, läuft wie nach einem Erfolg. Nicht auf einem Genehmigungsknoten, der immer läuft. |
 | `extra_vars_key` | Der Knoten erhält nur diesen Schlüssel der Extra-Vars, mit dem Benutzer hineinkopiert, wie der `key` eines Multistep-Schritts |
 
-Auf einem Vorlagen-Runner ist `unified_job_template.name` die auszuführende Vorlage bzw. der Job, und `limit`, `job_tags`, Check-Modus
-und Diff-Modus des Knotens werden so übergeben, wie ein Formular vom Typ dieses Runners sie übergeben würde. Eine `verbosity` über `0` schaltet das
-`verbose` des Formulars ein, und `skip_tags` wird nicht übergeben. Nur ein AWX-Runner (AWX, AAP oder Ascender) erhält das Inventar des Knotens und die
-Zugangsdaten als seine AWX-Zugangsdaten; Semaphore, Rundeck und Jenkins erhalten die Zugangsdaten als `credentials` eines Formulars.
+Auf einem Vorlagen-Runner ist `unified_job_template.name` die auszuführende Vorlage bzw. der Job, und `limit`, `job_tags`, Check-Modus und Diff-Modus des Knotens werden so übergeben, wie ein Formular vom Typ dieses Runners sie übergeben würde. Eine `verbosity` über `0` schaltet das `verbose` des Formulars ein, und `skip_tags` wird nicht übergeben. Nur ein AWX-Runner (AWX, AAP oder Ascender) erhält das Inventar des Knotens und die Zugangsdaten als seine AWX-Zugangsdaten; Semaphore, Rundeck und Jenkins erhalten die Zugangsdaten als `credentials` eines Formulars.

@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # 工作流
@@ -21,12 +21,9 @@ translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
 
 面向表单作者：什么是工作流、其节点如何运行，以及接下来该读什么。
 
-工作流是由节点组成的图。每个节点运行某样东西：设计器中的某个 playbook、另一个工作流、一个审批，
-或者一次仓库拉取。节点之间的连接说明接下来运行什么：成功时、失败时或始终。由
-[类型为 `workflow`](../forms/workflow.html) 的表单运行它，作业页面会在运行期间实时绘制它。
+工作流是由节点组成的图。每个节点运行某样东西：设计器中的某个 playbook、另一个工作流、一个审批，或者一次仓库拉取。节点之间的连接说明接下来运行什么：成功时、失败时或始终。由 [类型为 `workflow`](../forms/workflow.html) 的表单运行它，作业页面会在运行期间实时绘制它。
 
-工作流遵循 AWX 的语法和 AWX 的规则，因此从 AWX 导出的工作流在 AnsibleForms 中读起来完全一样。它们在
-RTE 上运行，不需要 AWX：playbook 节点是一个独立的作业，使用节点的清单、凭据、限制和标签。
+工作流遵循 AWX 的语法和 AWX 的规则，因此从 AWX 导出的工作流在 AnsibleForms 中读起来完全一样。它们在 AnsibleForms 运行器上运行，不需要 AWX：playbook 节点是一个独立的作业，使用节点的清单、凭据、限制和标签。
 
 ---
 
@@ -43,16 +40,13 @@ RTE 上运行，不需要 AWX：playbook 节点是一个独立的作业，使用
 - **当某个节点失败且没有任何处理时，工作流失败**：即该节点既没有*失败时*连接，也没有*始终*连接。
   被连接处理了的失败不会使工作流失败。
 
-带有条件（ `if_extra_var` ）且条件不满足的节点会被跳过。其后的内容按成功后的情况运行。审批
-节点不接受条件：它总是等待回应。
+带有条件（ `if_extra_var` ）且条件不满足的节点会被跳过。其后的内容按成功后的情况运行。审批节点不接受条件：它总是等待回应。
 
 ---
 
 ## 在节点之间传递数据
 
-节点的 playbook 用 `set_stats` 收集的内容，会作为 extra vars 传给它之后的节点，就像 AWX 传递作业的
-工件一样。节点会获得每个指向它且已触发的父节点的数据，按父节点书写的顺序合并，
-并把收到的数据连同其自身作业的数据一起往下传，二者都设置了同一个键时以其自身的为准。
+节点的 playbook 用 `set_stats` 收集的内容，会作为 extra vars 传给它之后的节点，就像 AWX 传递作业的工件一样。节点会获得每个指向它且已触发的父节点的数据，按父节点书写的顺序合并，并把收到的数据连同其自身作业的数据一起往下传，二者都设置了同一个键时以其自身的为准。
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ RTE 上运行，不需要 AWX：playbook 节点是一个独立的作业，使用
 
 之后的节点就可以像读取其他 extra var 一样读取 {% raw %}`{{ version }}` 和 `{{ build_id }}`{% endraw %} 。
 
-节点的 extra vars 来自四个地方。其中之一 `extra_data` 是节点自己的变量：这是 AWX 对它们的叫法，
-在[工作流文件](file.html#run-settings)中设置在节点上。当两个来源设置了同一个键时，优先级顺序与
-AWX 相同，从低到高：
+节点的 extra vars 来自四个地方。其中之一 `extra_data` 是节点自己的变量：这是 AWX 对它们的叫法，在[工作流文件](file.html#run-settings)中设置在节点上。当两个来源设置了同一个键时，优先级顺序与 AWX 相同，从低到高：
 
 | 来源 | 优先于 |
 |---|---|

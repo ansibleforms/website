@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # Workflows
@@ -21,12 +21,9 @@ Encadena playbooks, aprovacions i altres workflows, com fa AWX
 
 Per als autors de formularis: què és un workflow, com s'executen els seus nodes i on continuar llegint.
 
-Un workflow és un graf de nodes. Cada node executa alguna cosa: un dels playbooks del dissenyador, un altre workflow, una aprovació
-o un pull d'un repositori. Els enllaços entre els nodes indiquen què s'executa després: si té èxit, si falla o sempre. Un formulari de
-[tipus `workflow`](../forms/workflow.html) el llança, i la pàgina de tasques el dibuixa en directe mentre s'executa.
+Un workflow és un graf de nodes. Cada node executa alguna cosa: un dels playbooks del dissenyador, un altre workflow, una aprovació o un pull d'un repositori. Els enllaços entre els nodes indiquen què s'executa després: si té èxit, si falla o sempre. Un formulari de [tipus `workflow`](../forms/workflow.html) el llança, i la pàgina de tasques el dibuixa en directe mentre s'executa.
 
-Els workflows segueixen la sintaxi i les regles d'AWX, de manera que un workflow exportat d'AWX es llegeix igual a AnsibleForms. S'executen a
-l'RTE, sense AWX: un node de playbook és una tasca pròpia, amb l'inventari, les credencials, el límit i les etiquetes del node.
+Els workflows segueixen la sintaxi i les regles d'AWX, de manera que un workflow exportat d'AWX es llegeix igual a AnsibleForms. S'executen en un runner d'AnsibleForms, sense AWX: un node de playbook és una tasca pròpia, amb l'inventari, les credencials, el límit i les etiquetes del node.
 
 ---
 
@@ -43,16 +40,13 @@ Els nodes s'executen segons les regles d'AWX, i les branques que no depenen l'un
 - **El workflow falla quan un node ha fallat i res no ho gestiona**: aquest node no té cap enllaç *si falla* ni cap enllaç *sempre*.
   Una fallada que gestiona un enllaç no fa fallar el workflow.
 
-Un node amb una condició (`if_extra_var`) que no es compleix s'omet. El que el segueix s'executa com després d'un èxit. Un node
-d'aprovació no admet condició: sempre espera una resposta.
+Un node amb una condició (`if_extra_var`) que no es compleix s'omet. El que el segueix s'executa com després d'un èxit. Un node d'aprovació no admet condició: sempre espera una resposta.
 
 ---
 
 ## Passar dades entre nodes
 
-El que el playbook d'un node recull amb `set_stats` arriba als nodes posteriors com a extra vars, de la mateixa manera que AWX passa els
-artefactes d'una tasca. Un node rep les dades de tots els pares l'enllaç dels quals cap a ell s'ha activat, fusionades en l'ordre en què estan
-escrits els pares, i passa endavant el que ha rebut més les dades de la seva pròpia tasca; si tots dos defineixen una clau, guanya la seva.
+El que el playbook d'un node recull amb `set_stats` arriba als nodes posteriors com a extra vars, de la mateixa manera que AWX passa els artefactes d'una tasca. Un node rep les dades de tots els pares l'enllaç dels quals cap a ell s'ha activat, fusionades en l'ordre en què estan escrits els pares, i passa endavant el que ha rebut més les dades de la seva pròpia tasca; si tots dos defineixen una clau, guanya la seva.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ escrits els pares, i passa endavant el que ha rebut més les dades de la seva pr
 
 Un node posterior llegeix llavors {% raw %}`{{ version }}` i `{{ build_id }}`{% endraw %} com qualsevol altra extra var.
 
-Les extra vars d'un node provenen de quatre llocs. Un d'ells, `extra_data`, són les variables pròpies del node: el nom que els dona AWX,
-definides al node al [fitxer de workflow](file.html#run-settings). Quan dos llocs defineixen la mateixa clau, l'ordre de precedència és
-el d'AWX, de menor a major:
+Les extra vars d'un node provenen de quatre llocs. Un d'ells, `extra_data`, són les variables pròpies del node: el nom que els dona AWX, definides al node al [fitxer de workflow](file.html#run-settings). Quan dos llocs defineixen la mateixa clau, l'ordre de precedència és el d'AWX, de menor a major:
 
 | Origen | Guanya a |
 |---|---|

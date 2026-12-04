@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # Formulieren
@@ -18,9 +18,7 @@ Definieer de formulieren die je gebruikers invullen
 
 Voor formulierauteurs: hoe formulieren in YAML worden geschreven, waar ze vandaan worden geladen en de eigenschappen van elk formuliertype.
 
-Formulieren vormen de kern van AnsibleForms. Elk formulier is een webinterface die invoer van de gebruiker verzamelt en met die gegevens een
-Ansible-playbook uitvoert, een sjabloon van AWX, AAP of Ascender, een sjabloon van Semaphore, een job van Rundeck of Jenkins, of een
-[workflow](../workflows/).
+Formulieren vormen de kern van AnsibleForms. Elk formulier is een webinterface die invoer van de gebruiker verzamelt en met die gegevens een Ansible-playbook uitvoert, een sjabloon van AWX, AAP of Ascender, een sjabloon van Semaphore, een job van Rundeck of Jenkins, of een [workflow](../workflows/).
 
 Formulieren worden gedefinieerd in YAML-bestanden in de formulierenmap. Elk YAML-bestand bevat één formulier of een lijst met formulieren, en je kunt submappen gebruiken om ze te ordenen.
 
@@ -94,8 +92,7 @@ De Designer toont elke kopie, met haar bereik naast haar naam. Een kopie die nie
 
 ## Waar een formulier draait
 
-Het type van een formulier bepaalt op wat voor [runner](../runners.html) zijn job draait: een RTE voor `ansible`, een AWX-runner voor `awx`,
-`aap` en `ascender`, en een runner van het eigen type voor `semaphore`, `rundeck` en `jenkins`.
+Het type van een formulier bepaalt op wat voor [runner](../runners.html) zijn job draait: een AnsibleForms-runner voor `ansible`, een AWX-runner voor `awx`, `aap` en `ascender`, en een runner van het eigen type voor `semaphore`, `rundeck` en `jenkins`.
 
 - `runner: <name>` op het formulier kiest op naam een runner van dat type; zonder die sleutel draait de job op de standaardrunner van het type.
 - Een runner die onder **Verbindingen > Runners** is uitgeschakeld, laat de job mislukken, of het formulier hem nu noemt of hij de standaard is. De job

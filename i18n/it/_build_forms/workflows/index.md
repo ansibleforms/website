@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # Workflow
@@ -21,12 +21,9 @@ Concatenare playbook, approvazioni e altri workflow, come fa AWX
 
 Per chi scrive i moduli: che cos'è un workflow, come girano i suoi nodi, e dove approfondire.
 
-Un workflow è un grafo di nodi. Ogni nodo esegue qualcosa: uno dei playbook del designer, un altro workflow, un'approvazione,
-o un pull di repository. I collegamenti tra i nodi dicono cosa viene eseguito dopo, in caso di successo, in caso di errore o sempre. Un modulo di
-[tipo `workflow`](../forms/workflow.html) lo avvia, e la pagina dei job lo disegna in diretta mentre gira.
+Un workflow è un grafo di nodi. Ogni nodo esegue qualcosa: uno dei playbook del designer, un altro workflow, un'approvazione, o un pull di repository. I collegamenti tra i nodi dicono cosa viene eseguito dopo, in caso di successo, in caso di errore o sempre. Un modulo di [tipo `workflow`](../forms/workflow.html) lo avvia, e la pagina dei job lo disegna in diretta mentre gira.
 
-I workflow seguono la sintassi e le regole di AWX, quindi un workflow esportato da AWX si legge allo stesso modo in AnsibleForms. Girano
-sull'RTE, senza AWX: un nodo playbook è un job a sé, con l'inventario, le credenziali, il limite e i tag del nodo.
+I workflow seguono la sintassi e le regole di AWX, quindi un workflow esportato da AWX si legge allo stesso modo in AnsibleForms. Girano su un runner AnsibleForms, senza AWX: un nodo playbook è un job a sé, con l'inventario, le credenziali, il limite e i tag del nodo.
 
 ---
 
@@ -43,16 +40,13 @@ I nodi girano secondo le regole di AWX, e i rami che non dipendono l'uno dall'al
 - **Il workflow fallisce quando un nodo è fallito e nulla gestisce l'errore**: quel nodo non ha né un collegamento *in caso di errore* né uno *sempre*.
   Un errore gestito da un collegamento non fa fallire il workflow.
 
-Un nodo con una condizione (`if_extra_var`) non soddisfatta viene saltato. Ciò che lo segue gira come dopo un successo. Un nodo
-di approvazione non accetta condizioni: attende sempre una risposta.
+Un nodo con una condizione (`if_extra_var`) non soddisfatta viene saltato. Ciò che lo segue gira come dopo un successo. Un nodo di approvazione non accetta condizioni: attende sempre una risposta.
 
 ---
 
 ## Passare dati tra i nodi
 
-Ciò che il playbook di un nodo raccoglie con `set_stats` arriva ai nodi successivi come extra vars, nello stesso modo in cui AWX passa gli
-artifact di un job. Un nodo riceve i dati da ogni genitore il cui collegamento verso di esso è scattato, uniti nell'ordine in cui i genitori sono
-scritti, e passa avanti ciò che ha ricevuto più i dati del proprio job, con i propri che prevalgono su una chiave impostata da entrambi.
+Ciò che il playbook di un nodo raccoglie con `set_stats` arriva ai nodi successivi come extra vars, nello stesso modo in cui AWX passa gli artifact di un job. Un nodo riceve i dati da ogni genitore il cui collegamento verso di esso è scattato, uniti nell'ordine in cui i genitori sono scritti, e passa avanti ciò che ha ricevuto più i dati del proprio job, con i propri che prevalgono su una chiave impostata da entrambi.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ scritti, e passa avanti ciò che ha ricevuto più i dati del proprio job, con i 
 
 Un nodo successivo legge poi {% raw %}`{{ version }}` e `{{ build_id }}`{% endraw %} come qualsiasi altra extra var.
 
-Le extra vars di un nodo provengono da quattro fonti. Una di queste, `extra_data`, sono le variabili proprie del nodo: il nome che usa AWX,
-impostate sul nodo nel [file di workflow](file.html#run-settings). Quando due fonti impostano la stessa chiave, l'ordine di precedenza è
-quello di AWX, dalla più bassa:
+Le extra vars di un nodo provengono da quattro fonti. Una di queste, `extra_data`, sono le variabili proprie del nodo: il nome che usa AWX, impostate sul nodo nel [file di workflow](file.html#run-settings). Quando due fonti impostano la stessa chiave, l'ordine di precedenza è quello di AWX, dalla più bassa:
 
 | Fonte | Prevale su |
 |---|---|

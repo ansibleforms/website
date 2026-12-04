@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # Formularis
@@ -18,9 +18,7 @@ Defineix els formularis que omplen els teus usuaris
 
 Per als autors de formularis: com s'escriuen els formularis en YAML, d'on es carreguen i les propietats de cada tipus de formulari.
 
-Els formularis són el nucli d'AnsibleForms. Cada formulari és una interfície web que recull les dades de l'usuari i, amb aquestes dades, executa un
-playbook d'Ansible, una plantilla d'AWX, AAP o Ascender, una plantilla de Semaphore, un job de Rundeck o de Jenkins, o un
-[workflow](../workflows/).
+Els formularis són el nucli d'AnsibleForms. Cada formulari és una interfície web que recull les dades de l'usuari i, amb aquestes dades, executa un playbook d'Ansible, una plantilla d'AWX, AAP o Ascender, una plantilla de Semaphore, un job de Rundeck o de Jenkins, o un [workflow](../workflows/).
 
 Els formularis es defineixen en fitxers YAML a la carpeta de formularis. Cada fitxer YAML conté un sol formulari o una llista de formularis, i es poden fer servir subcarpetes per organitzar-los.
 
@@ -94,8 +92,7 @@ El Designer mostra cada còpia, amb el seu interval al costat del nom. Una còpi
 
 ## On s'executa un formulari
 
-El tipus d'un formulari decideix el tipus de [runner](../runners.html) on s'executa la seva tasca: un RTE per a `ansible`, un runner d'AWX per a `awx`,
-`aap` i `ascender`, i un runner del seu mateix tipus per a `semaphore`, `rundeck` i `jenkins`.
+El tipus d'un formulari decideix el tipus de [runner](../runners.html) on s'executa la seva tasca: un runner d'AnsibleForms per a `ansible`, un runner d'AWX per a `awx`, `aap` i `ascender`, i un runner del seu mateix tipus per a `semaphore`, `rundeck` i `jenkins`.
 
 - `runner: <name>` al formulari tria pel nom un runner d'aquest tipus; sense això, la tasca s'executa al runner per defecte del tipus.
 - Un runner desactivat a **Connexions > Runners** fa fallar la tasca, tant si el formulari l'anomena com si és el per defecte. La tasca

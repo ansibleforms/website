@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # Workflowy
@@ -21,12 +21,9 @@ translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
 
 Dla autorów formularzy: czym jest workflow, jak działają jego węzły i gdzie czytać dalej.
 
-Workflow to graf węzłów. Każdy węzeł coś uruchamia: jeden z playbooków projektanta, inny workflow, zatwierdzenie
-lub pull repozytorium. Połączenia między węzłami mówią, co uruchamia się potem: przy sukcesie, przy błędzie lub zawsze. Uruchamia go formularz
-[typu `workflow`](../forms/workflow.html), a strona zadań rysuje go na żywo w trakcie działania.
+Workflow to graf węzłów. Każdy węzeł coś uruchamia: jeden z playbooków projektanta, inny workflow, zatwierdzenie lub pull repozytorium. Połączenia między węzłami mówią, co uruchamia się potem: przy sukcesie, przy błędzie lub zawsze. Uruchamia go formularz [typu `workflow`](../forms/workflow.html), a strona zadań rysuje go na żywo w trakcie działania.
 
-Workflowy stosują składnię i zasady AWX, więc workflow wyeksportowany z AWX czyta się w AnsibleForms tak samo. Działają
-na RTE, bez AWX: węzeł playbooka to osobne zadanie, z inwentarzem, poświadczeniami, limitem i tagami węzła.
+Workflowy stosują składnię i zasady AWX, więc workflow wyeksportowany z AWX czyta się w AnsibleForms tak samo. Działają na runnerze AnsibleForms, bez AWX: węzeł playbooka to osobne zadanie, z inwentarzem, poświadczeniami, limitem i tagami węzła.
 
 ---
 
@@ -43,16 +40,13 @@ Węzły działają według zasad AWX, a gałęzie, które od siebie nie zależą
 - **Workflow kończy się błędem, gdy węzeł zakończył się błędem i nic go nie obsługuje**: ten węzeł nie ma połączenia *przy błędzie* ani *zawsze*.
   Błąd obsłużony przez połączenie nie powoduje błędu workflow.
 
-Węzeł z niespełnionym warunkiem (`if_extra_var`) jest pomijany. To, co następuje po nim, działa jak po sukcesie. Węzeł
-zatwierdzenia nie przyjmuje warunku: zawsze czeka na odpowiedź.
+Węzeł z niespełnionym warunkiem (`if_extra_var`) jest pomijany. To, co następuje po nim, działa jak po sukcesie. Węzeł zatwierdzenia nie przyjmuje warunku: zawsze czeka na odpowiedź.
 
 ---
 
 ## Przekazywanie danych między węzłami
 
-To, co playbook węzła zbierze przez `set_stats`, trafia do kolejnych węzłów jako extra vars, tak jak AWX przekazuje dalej
-artefakty zadania. Węzeł otrzymuje dane od każdego rodzica, którego połączenie do niego zadziałało, scalone w kolejności zapisania
-rodziców, i przekazuje dalej to, co dostał, plus dane własnego zadania; przy kluczu ustawionym przez oba wygrywają jego własne.
+To, co playbook węzła zbierze przez `set_stats`, trafia do kolejnych węzłów jako extra vars, tak jak AWX przekazuje dalej artefakty zadania. Węzeł otrzymuje dane od każdego rodzica, którego połączenie do niego zadziałało, scalone w kolejności zapisania rodziców, i przekazuje dalej to, co dostał, plus dane własnego zadania; przy kluczu ustawionym przez oba wygrywają jego własne.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ rodziców, i przekazuje dalej to, co dostał, plus dane własnego zadania; przy 
 
 Węzeł po nim odczytuje wtedy {% raw %}`{{ version }}` i `{{ build_id }}`{% endraw %} jak każdą inną extra var.
 
-Extra vars węzła pochodzą z czterech miejsc. Jedno z nich, `extra_data`, to własne zmienne węzła: tak nazywa je AWX,
-ustawiane na węźle w [pliku workflow](file.html#run-settings). Gdy dwa z nich ustawiają ten sam klucz, kolejność pierwszeństwa jest
-taka jak w AWX, od najniższego:
+Extra vars węzła pochodzą z czterech miejsc. Jedno z nich, `extra_data`, to własne zmienne węzła: tak nazywa je AWX, ustawiane na węźle w [pliku workflow](file.html#run-settings). Gdy dwa z nich ustawiają ten sam klucz, kolejność pierwszeństwa jest taka jak w AWX, od najniższego:
 
 | Źródło | Wygrywa z |
 |---|---|

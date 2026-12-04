@@ -3,7 +3,7 @@ layout: default
 title: Editar en el diseñador
 parent: Workflows
 nav_order: 2
-translated_from: 9e5b095f10ab00565d1fad77141e14ceb8e7c151
+translated_from: 58493e9b7d36bdb54a9986dc834fb03f2d960f1f
 ---
 
 # Editar en el diseñador
@@ -19,8 +19,7 @@ Dibuja un workflow y pruébalo sin ejecutar nada
 
 ## La sección Workflows
 
-**Diseñador > Workflows** muestra los archivos de workflow en un explorador de archivos, con las pestañas YAML, Visual y Vista previa de todas
-las secciones del [diseñador](../designer/).
+**Diseñador > Workflows** muestra los archivos de workflow en un explorador de archivos, con las pestañas YAML, Visual y Vista previa de todas las secciones del [diseñador](../designer/).
 
 - **El botón `+`** de la barra de herramientas crea un archivo de workflow, con un workflow vacío para empezar.
 - **YAML** muestra el archivo tal como está escrito. Las demás pestañas también conservan los comentarios y el orden de las claves.
@@ -28,16 +27,13 @@ las secciones del [diseñador](../designer/).
   muestra ambos, uno debajo del otro.
 - **Vista previa** es una simulación del workflow: consulta [Probarlo](#trying-it-out).
 
-Los problemas se listan encima del grafo, cada uno con un enlace que abre el YAML en su línea: un enlace a un nodo que no
-existe, un bucle, un playbook, inventario, credencial, runner o repositorio que el diseñador no conoce.
+Los problemas se listan encima del grafo, cada uno con un enlace que abre el YAML en su línea: un enlace a un nodo que no existe, un bucle, un playbook, inventario, credencial, runner o repositorio que el diseñador no conoce.
 
 ---
 
 ## El grafo
 
-El grafo se lee de izquierda a derecha, de **START** a los últimos nodos. Cada nodo muestra su identificador y, debajo, lo que
-ejecuta; los enlaces se colorean según lo que los dispara, como indica la leyenda dentro del grafo: si tiene éxito, si falla,
-siempre.
+El grafo se lee de izquierda a derecha, de **START** a los últimos nodos. Cada nodo muestra su identificador y, debajo, lo que ejecuta; los enlaces se colorean según lo que los dispara, como indica la leyenda dentro del grafo: si tiene éxito, si falla, siempre.
 
 - **Haz clic en START** para añadir un primer nodo: un nodo sin padre, que se ejecuta en cuanto arranca el workflow.
 - **Haz clic en un nodo** para editarlo.
@@ -47,8 +43,7 @@ siempre.
 
 ## Añadir un nodo
 
-Un nodo nuevo se añade con un asistente: **Nodo nuevo si tiene éxito**, **Nodo nuevo si falla** o **Nodo nuevo siempre** en un nodo
-existente, o START para el primero.
+Un nodo nuevo se añade con un asistente: **Nodo nuevo si tiene éxito**, **Nodo nuevo si falla** o **Nodo nuevo siempre** en un nodo existente, o START para el primero.
 
 1. **Qué ejecuta**: el identificador del nodo, **Ejecuta** (qué clase de nodo es y, para un nodo de playbook, dónde se ejecuta)
    y lo que ejecuta: un playbook o una plantilla o job, un workflow, el nombre y el tiempo de espera de una aprobación, o un repositorio. Consulta
@@ -64,23 +59,21 @@ existente, o START para el primero.
 
 ## Dónde se ejecuta un nodo
 
-**Ejecuta** indica qué ejecuta un nodo y dónde, en una sola lista: **Playbook en el RTE**, **Plantilla en AWX**, **Plantilla en
-Semaphore**, **Job en Rundeck**, **Job en Jenkins** y, después, **Workflow**, **Aprobación** y **Pull de repositorio**.
+**Ejecuta** indica qué ejecuta un nodo y dónde, en una sola lista: **Playbook en un runner AnsibleForms**, **Plantilla en AWX**, **Plantilla en Semaphore**, **Job en Rundeck**, **Job en Jenkins** y, después, **Workflow**, **Aprobación** y **Pull de repositorio**.
 
 | Ejecuta | El campo de debajo | Runner |
 |---|---|---|
-| **Playbook en el RTE** | **Playbook**: un playbook del diseñador | **El RTE predeterminado**, o un runner RTE por nombre |
+| **Playbook en un runner AnsibleForms** | **Playbook**: un playbook del diseñador | **El runner predeterminado**, o un runner de AnsibleForms por nombre |
 | **Plantilla en AWX** (incluidos AAP y Ascender) | **Plantilla**: el nombre de la plantilla, escrito a mano | los runners de AWX, cada uno con su variante |
 | **Plantilla en Semaphore** | **Plantilla**: el nombre de la plantilla, escrito a mano | los runners de Semaphore |
 | **Job en Rundeck** o **Job en Jenkins** | **Job**: el nombre del job, escrito a mano | los runners de Rundeck o Jenkins |
 
-- **Playbook en el RTE** siempre se ofrece; los demás solo cuando la instancia tiene un [runner](../runners.html) de ese tipo.
+- **Playbook en un runner AnsibleForms** siempre se ofrece; los demás solo cuando la instancia tiene un [runner](../runners.html) de ese tipo.
 - **Runner** solo lista los runners de ese tipo, con el predeterminado marcado y preseleccionado (o el primero por nombre).
 - Elegir otro sitio borra lo que ejecuta el nodo, para que se vuelva a elegir.
 - Un nodo cuyo runner no conoce el diseñador muestra **Plantilla o job en** ese runner.
 
-El archivo del workflow no cambia: un nodo así es un nodo `job_template` con un `runner:` (consulta
-[el archivo del workflow](file.html#run-settings)).
+El archivo del workflow no cambia: un nodo así es un nodo `job_template` con un `runner:` (consulta [el archivo del workflow](file.html#run-settings)).
 
 ---
 
@@ -95,14 +88,10 @@ Al hacer clic en un nodo se abre su diálogo, con cuatro pestañas:
 | **Se ejecuta después de** | Los enlaces que llegan al nodo, y **Todos los padres deben converger** |
 | **Ejecuta después** | Los enlaces que salen de él, con **Enlazar a un nodo existente:** y **Enlazar a un nodo nuevo:** |
 
-**Ver en YAML** abre el YAML en el nodo, y **Quitar nodo** lo elimina junto con sus enlaces. Cada cambio se escribe en el
-YAML al instante; **Guardar** guarda el archivo.
+**Ver en YAML** abre el YAML en el nodo, y **Quitar nodo** lo elimina junto con sus enlaces. Cada cambio se escribe en el YAML al instante; **Guardar** guarda el archivo.
 
 ---
 
 ## Probarlo
 
-La pestaña **Vista previa** recorre el workflow sin lanzar nada, según las reglas de AWX.
-
-Todos los nodos empiezan como éxito. Haz clic en un nodo para que falle, y vuelve a hacer clic para que tenga éxito; el grafo muestra entonces
-qué nodos se ejecutarían, cuáles no se ejecutarían y si el workflow fallaría. **Restablecer** vuelve a poner todos los nodos en éxito.
+La pestaña **Vista previa** recorre el workflow sin lanzar nada, según las reglas de AWX. Todos los nodos empiezan como éxito. Haz clic en un nodo para que falle, y vuelve a hacer clic para que tenga éxito; el grafo muestra entonces qué nodos se ejecutarían, cuáles no se ejecutarían y si el workflow fallaría. **Restablecer** vuelve a poner todos los nodos en éxito.

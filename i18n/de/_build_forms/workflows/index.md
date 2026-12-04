@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # Workflows
@@ -21,12 +21,9 @@ Playbooks, Genehmigungen und andere Workflows verketten, wie AWX es tut
 
 Für Formularautoren: was ein Workflow ist, wie seine Knoten laufen und wo Sie weiterlesen.
 
-Ein Workflow ist ein Graph aus Knoten. Jeder Knoten führt etwas aus: eines der Playbooks des Designers, einen anderen Workflow, eine Genehmigung
-oder einen Repository-Pull. Verbindungen zwischen den Knoten sagen, was als Nächstes läuft, bei Erfolg, bei Fehler oder immer. Ein Formular vom
-[Typ `workflow`](../forms/workflow.html) startet ihn, und die Jobs-Seite zeichnet ihn live, während er läuft.
+Ein Workflow ist ein Graph aus Knoten. Jeder Knoten führt etwas aus: eines der Playbooks des Designers, einen anderen Workflow, eine Genehmigung oder einen Repository-Pull. Verbindungen zwischen den Knoten sagen, was als Nächstes läuft, bei Erfolg, bei Fehler oder immer. Ein Formular vom [Typ `workflow`](../forms/workflow.html) startet ihn, und die Jobs-Seite zeichnet ihn live, während er läuft.
 
-Workflows folgen der Syntax und den Regeln von AWX, sodass ein aus AWX exportierter Workflow in AnsibleForms gleich gelesen wird. Sie laufen auf
-dem RTE, ohne AWX: Ein Playbook-Knoten ist ein eigener Job, mit Inventar, Zugangsdaten, Limit und Tags des Knotens.
+Workflows folgen der Syntax und den Regeln von AWX, sodass ein aus AWX exportierter Workflow in AnsibleForms gleich gelesen wird. Sie laufen auf einem AnsibleForms-Runner, ohne AWX: Ein Playbook-Knoten ist ein eigener Job, mit Inventar, Zugangsdaten, Limit und Tags des Knotens.
 
 ---
 
@@ -43,16 +40,13 @@ Die Knoten laufen nach den Regeln von AWX, und Zweige, die nicht voneinander abh
 - **Der Workflow schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behandelt**: Dieser Knoten hat keine Verbindung *bei Fehler* und keine *immer*.
   Ein Fehler, den eine Verbindung behandelt, lässt den Workflow nicht fehlschlagen.
 
-Ein Knoten mit einer nicht erfüllten Bedingung (`if_extra_var`) wird übersprungen. Was ihm folgt, läuft wie nach einem Erfolg. Ein Genehmigungsknoten
-nimmt keine Bedingung: Er wartet immer auf eine Antwort.
+Ein Knoten mit einer nicht erfüllten Bedingung (`if_extra_var`) wird übersprungen. Was ihm folgt, läuft wie nach einem Erfolg. Ein Genehmigungsknoten nimmt keine Bedingung: Er wartet immer auf eine Antwort.
 
 ---
 
 ## Daten zwischen Knoten weitergeben
 
-Was das Playbook eines Knotens mit `set_stats` sammelt, erreicht die nachfolgenden Knoten als Extra-Vars, so wie AWX die Artefakte eines Jobs
-weitergibt. Ein Knoten erhält die Daten jedes Elternknotens, dessen Verbindung in ihn hinein ausgelöst hat, zusammengeführt in der Reihenfolge, in der die Eltern
-geschrieben sind, und gibt weiter, was er erhalten hat, plus die Daten seines eigenen Jobs, wobei seine eigenen bei einem Schlüssel gewinnen, den beide setzen.
+Was das Playbook eines Knotens mit `set_stats` sammelt, erreicht die nachfolgenden Knoten als Extra-Vars, so wie AWX die Artefakte eines Jobs weitergibt. Ein Knoten erhält die Daten jedes Elternknotens, dessen Verbindung in ihn hinein ausgelöst hat, zusammengeführt in der Reihenfolge, in der die Eltern geschrieben sind, und gibt weiter, was er erhalten hat, plus die Daten seines eigenen Jobs, wobei seine eigenen bei einem Schlüssel gewinnen, den beide setzen.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ geschrieben sind, und gibt weiter, was er erhalten hat, plus die Daten seines ei
 
 Ein nachfolgender Knoten liest dann {% raw %}`{{ version }}` und `{{ build_id }}`{% endraw %} wie jede andere Extra-Var.
 
-Die Extra-Vars eines Knotens kommen aus vier Quellen. Eine davon, `extra_data`, sind die eigenen Variablen des Knotens: der Name, den AWX dafür verwendet,
-am Knoten in der [Workflow-Datei](file.html#run-settings) gesetzt. Wenn zwei denselben Schlüssel setzen, gilt die Rangfolge
-von AWX, die niedrigste zuerst:
+Die Extra-Vars eines Knotens kommen aus vier Quellen. Eine davon, `extra_data`, sind die eigenen Variablen des Knotens: der Name, den AWX dafür verwendet, am Knoten in der [Workflow-Datei](file.html#run-settings) gesetzt. Wenn zwei denselben Schlüssel setzen, gilt die Rangfolge von AWX, die niedrigste zuerst:
 
 | Quelle | Gewinnt gegen |
 |---|---|

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: ac942b81da3f936d72ceffb0ebebacb6983e5831
+translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
 ---
 
 # Jobs
@@ -24,9 +24,7 @@ Voor iedereen die formulieren start: wat een job is, waar je hem vindt en wie he
 
 ## Wat een job is
 
-Een job is één uitvoering van een formulier: AnsibleForms legt hem vast met zijn status, extravars en uitvoer zodra het formulier wordt verzonden.
-
-Elke job bewaart:
+Een job is één uitvoering van een formulier: AnsibleForms legt hem vast met zijn status, extravars en uitvoer zodra het formulier wordt verzonden. Elke job bewaart:
 
 * het **formulier** dat hij uitvoerde en de **gebruiker** die hem startte (met het type gebruiker, zoals `local` of `ldap`);
 * zijn **jobtype** en **status**, en zijn **starttijd** en **eindtijd**;
@@ -40,8 +38,7 @@ Dezelfde jobs kun je ook starten, volgen en beheren via de [REST API](../api/job
 
 ## De pagina Jobs
 
-De link **Jobs** in de kopbalk opent de lijst van alle jobs, de nieuwste eerst (`/jobs/all`). De pagina en de link worden getoond aan gebruikers
-van wie de rol de [roloptie](../config/roles.html#role-options) `showJobs` instelt.
+De link **Jobs** in de kopbalk opent de lijst van alle jobs, de nieuwste eerst (`/jobs/all`). De pagina en de link worden getoond aan gebruikers van wie de rol de [roloptie](../config/roles.html#role-options) `showJobs` instelt.
 
 ![De lijst met jobs](../assets/screenshots/job-log.jpg)
 
@@ -72,16 +69,11 @@ Boven de tabel, op de titelregel:
   de duur van een lopende job telt op;
 * **Vernieuwen** laadt de lijst opnieuw.
 
-De lijst laadt de nieuwste jobs, zoveel als de instelling [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) aangeeft
-(**Instellingen > Systeem > Algemeen**, tabblad **Jobs**, standaard `1000`); de pagina's, het zoeken en de filters gelden voor die jobs.
+De lijst laadt de nieuwste jobs, zoveel als de instelling [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) aangeeft (**Instellingen > Systeem > Algemeen**, tabblad **Jobs**, standaard `1000`); de pagina's, het zoeken en de filters gelden voor die jobs.
 
-Elke kolom is sorteerbaar en heeft een eigen filterveld. Een multistep-job heeft vlak voor zijn `form` een pijltje dat
-de stappen uitklapt; een klik op de rest van een rij opent de job.
+Elke kolom is sorteerbaar en heeft een eigen filterveld. Een multistep-job heeft vlak voor zijn `form` een pijltje dat de stappen uitklapt; een klik op de rest van een rij opent de job.
 
-De bel in de kopbalk telt de jobs die op jouw goedkeuring wachten en opent de lijst op **Wacht op goedkeuring**. Voor gebruikers die
-de runners kunnen zien, telt hij ook de [runners die op goedkeuring wachten](../runners/list.html#approving-a-runner), RTE's die vroegen om toe te treden,
-en opent hij **Verbindingen > Runners** wanneer alleen runners wachten. Wachten er beide, dan opent hij een menu, **Jobs die wachten op goedkeuring** en
-**Runners die wachten op goedkeuring**, elk met het aantal.
+De bel in de kopbalk telt de jobs die op jouw goedkeuring wachten en opent de lijst op **Wacht op goedkeuring**. Voor gebruikers die de runners kunnen zien, telt hij ook de [runners die op goedkeuring wachten](../runners/list.html#approving-a-runner), runners die vroegen om toe te treden, en opent hij **Verbindingen > Runners** wanneer alleen runners wachten. Wachten er beide, dan opent hij een menu, **Jobs die wachten op goedkeuring** en **Runners die wachten op goedkeuring**, elk met het aantal.
 
 ---
 
@@ -96,9 +88,7 @@ Welke jobs een gebruiker ziet, hangt af van zijn rollen:
 | Roloptie `manageAllJobs` (vanaf 7.3.0) | Elke job, en mag hem afbreken, verwijderen en herstarten |
 | Elke andere gebruiker | Zijn eigen jobs, en de jobs die wachten op een goedkeuring die een van zijn rollen noemt |
 
-Tot en met 7.2 kon elke gebruiker elke job openen die op goedkeuring wachtte, extravars en uitvoer inbegrepen; vanaf 7.3.0 kunnen alleen de eigenaar en de
-goedkeurders dat. Een job zien geeft niet elke actie erop: de job van een andere gebruiker afbreken, verwijderen en herstarten vereist een admin of
-`manageAllJobs`, en `showAllJobLogs` toont de jobs alleen. Verwijderen vereist daarnaast `allowJobDeletion` en herstarten `allowJobRelaunch`.
+Tot en met 7.2 kon elke gebruiker elke job openen die op goedkeuring wachtte, extravars en uitvoer inbegrepen; vanaf 7.3.0 kunnen alleen de eigenaar en de goedkeurders dat. Een job zien geeft niet elke actie erop: de job van een andere gebruiker afbreken, verwijderen en herstarten vereist een admin of `manageAllJobs`, en `showAllJobLogs` toont de jobs alleen. Verwijderen vereist daarnaast `allowJobDeletion` en herstarten `allowJobRelaunch`.
 
 ---
 

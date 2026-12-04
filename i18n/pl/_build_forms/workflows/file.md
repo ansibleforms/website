@@ -3,7 +3,7 @@ layout: default
 title: Plik workflow
 parent: Workflowy
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # Plik workflow
@@ -26,9 +26,7 @@ Pliki workflow to pliki YAML w lokalnym folderze workflow i w każdym repozytori
 - **Repozytorium** z włączonym **Używać do workflowów?** jest odczytywane w całości, więc jego pliki workflow mogą leżeć w dowolnym folderze.
   Projektant zapisuje je z powrotem do repozytorium, a **Push** wysyła je do repozytorium zdalnego.
 
-Odczytywany jest każdy plik YAML zawierający `workflow_job_templates`, do sześciu poziomów folderów w głąb, a jeden plik może zawierać kilka
-workflowów. Formularz wskazuje workflow po jego `name`, więc nazwy muszą być unikalne: gdy dwa workflowy mają tę samą nazwę, zadanie,
-które go uruchamia, kończy się błędem z informacją, by zmienić nazwę jednego z nich.
+Odczytywany jest każdy plik YAML zawierający `workflow_job_templates`, do sześciu poziomów folderów w głąb, a jeden plik może zawierać kilka workflowów. Formularz wskazuje workflow po jego `name`, więc nazwy muszą być unikalne: gdy dwa workflowy mają tę samą nazwę, zadanie, które go uruchamia, kończy się błędem z informacją, by zmienić nazwę jednego z nich.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-Odczytywany jest też kształt z kolekcji `awx.awx`: `workflow_nodes` bezpośrednio pod workflow i nazwy zapisane jako
-zwykłe ciągi (`inventory: staging`), a nie mapy (`inventory: {name: staging}`).
+Odczytywany jest też kształt z kolekcji `awx.awx`: `workflow_nodes` bezpośrednio pod workflow i nazwy zapisane jako zwykłe ciągi (`inventory: staging`), a nie mapy (`inventory: {name: staging}`).
 
 ### Workflow
 
@@ -117,14 +114,12 @@ Węzeł uruchamia jedną z czterech rzeczy, nazwanych tak jak w AWX:
 
 | Typ | Co uruchamia węzeł |
 |---|---|
-| `job_template` | Jeden z playbooków projektanta, jako osobne zadanie na RTE; albo, z `runner:`, szablon lub zadanie tego runnera |
+| `job_template` | Jeden z playbooków projektanta, jako osobne zadanie na runnerze AnsibleForms; albo, z `runner:`, szablon lub zadanie tego runnera |
 | `workflow_job_template` | Inny workflow, jako podrzędne zadanie workflow; workflowy można zagnieżdżać do pięciu poziomów |
 | `workflow_approval_template` | Zatwierdzenie: zadanie workflow czeka, aż ktoś je zatwierdzi lub odrzuci |
 | `project` | Pull wskazanego repozytorium (aktualizacja projektu w AWX) |
 
-`unified_job_template.timeout` węzła zatwierdzenia podaje się w sekundach. Gdy upłynie bez odpowiedzi, węzeł kończy się błędem; `0` lub brak
-limitu czasu oznacza czekanie na odpowiedź bez względu na to, jak długo to potrwa. Odrzucone zatwierdzenie kończy węzeł błędem, a workflow idzie dalej swoimi
-połączeniami.
+`unified_job_template.timeout` węzła zatwierdzenia podaje się w sekundach. Gdy upłynie bez odpowiedzi, węzeł kończy się błędem; `0` lub brak limitu czasu oznacza czekanie na odpowiedź bez względu na to, jak długo to potrwa. Odrzucone zatwierdzenie kończy węzeł błędem, a workflow idzie dalej swoimi połączeniami.
 
 ---
 
@@ -144,8 +139,7 @@ Węzeł `job_template` przyjmuje ustawienia węzła AWX, na samym węźle:
 | `job_type` | `check`: uruchomienie próbne (`--check`); `run` lub brak: rzeczywiste uruchomienie |
 | `extra_data` | Zmienne, które otrzymuje ten węzeł, poniżej `extra_vars` workflow i wartości formularza |
 
-Zadanie węzła otrzymuje wartości formularza jako extra vars. Wartości formularza mają pierwszeństwo przed `extra_vars` workflow, które mają pierwszeństwo
-przed `extra_data` węzła, tak jak odpowiedzi ankiety w AWX.
+Zadanie węzła otrzymuje wartości formularza jako extra vars. Wartości formularza mają pierwszeństwo przed `extra_vars` workflow, które mają pierwszeństwo przed `extra_data` węzła, tak jak odpowiedzi ankiety w AWX.
 
 ---
 
@@ -155,12 +149,9 @@ Cztery klucze węzła należą do AnsibleForms, a AWX je ignoruje, dzięki czemu
 
 | Klucz | Co robi |
 |---|---|
-| `runner` | W węźle `job_template` uruchamia szablon lub zadanie tego runnera zamiast playbooka projektanta: AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins. Runner RTE uruchamia tam playbook węzła. Jeden workflow może je łączyć. |
+| `runner` | W węźle `job_template` uruchamia szablon lub zadanie tego runnera zamiast playbooka projektanta: AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins. Runner AnsibleForms uruchamia tam playbook węzła. Jeden workflow może je łączyć. |
 | `playbook_repository` | W węźle playbooka repozytorium, z którego działa jego playbook, z katalogu głównego, jak `playbookRepository` formularza (od 7.8.0): playbook węzła podaje się wtedy od tego katalogu głównego (`playbooks/site.yml`). `__self__` to repozytorium, w którym jest plik workflowu. Zobacz [Repozytorium we własnym układzie Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | Węzeł uruchamia się tylko wtedy, gdy ta extra var ma wartość `true`, jak `ifExtraVar` kroku formularza wieloetapowego. Gdy warunek nie jest spełniony, węzeł jest pomijany, a to, co następuje po nim, działa jak po sukcesie. Nie dotyczy węzła zatwierdzenia, który zawsze działa. |
 | `extra_vars_key` | Węzeł otrzymuje tylko ten klucz extra vars, ze skopiowanym użytkownikiem, jak `key` kroku formularza wieloetapowego |
 
-Na runnerze szablonów `unified_job_template.name` to szablon lub zadanie do uruchomienia, a `limit`, `job_tags`, tryb check
-i tryb diff węzła są przekazywane tak, jak przekazałby je formularz typu tego runnera. `verbosity` powyżej `0` włącza
-`verbose` formularza, a `skip_tags` nie jest przekazywany. Tylko runner AWX (AWX, AAP lub Ascender) otrzymuje inwentarz węzła, a
-poświadczenia jako swoje poświadczenia AWX; Semaphore, Rundeck i Jenkins otrzymują poświadczenia jako `credentials` formularza.
+Na runnerze szablonów `unified_job_template.name` to szablon lub zadanie do uruchomienia, a `limit`, `job_tags`, tryb check i tryb diff węzła są przekazywane tak, jak przekazałby je formularz typu tego runnera. `verbosity` powyżej `0` włącza `verbose` formularza, a `skip_tags` nie jest przekazywany. Tylko runner AWX (AWX, AAP lub Ascender) otrzymuje inwentarz węzła, a poświadczenia jako swoje poświadczenia AWX; Semaphore, Rundeck i Jenkins otrzymują poświadczenia jako `credentials` formularza.

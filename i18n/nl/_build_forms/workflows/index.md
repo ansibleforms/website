@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # Workflows
@@ -21,12 +21,9 @@ Koppel playbooks, goedkeuringen en andere workflows aan elkaar, zoals AWX dat do
 
 Voor formulierauteurs: wat een workflow is, hoe de knooppunten draaien en waar je verder kunt lezen.
 
-Een workflow is een graaf van knooppunten. Elk knooppunt voert iets uit: een van de playbooks uit de ontwerper, een andere workflow, een goedkeuring
-of een pull van een repository. Koppelingen tussen de knooppunten bepalen wat daarna draait, bij succes, bij fout of altijd. Een formulier van
-[type `workflow`](../forms/workflow.html) start de workflow, en de jobspagina tekent hem live terwijl hij draait.
+Een workflow is een graaf van knooppunten. Elk knooppunt voert iets uit: een van de playbooks uit de ontwerper, een andere workflow, een goedkeuring of een pull van een repository. Koppelingen tussen de knooppunten bepalen wat daarna draait, bij succes, bij fout of altijd. Een formulier van [type `workflow`](../forms/workflow.html) start de workflow, en de jobspagina tekent hem live terwijl hij draait.
 
-Workflows volgen de syntax en de regels van AWX, dus een workflow die je uit AWX exporteert, leest in AnsibleForms precies hetzelfde. Ze draaien op
-de RTE, zonder AWX: een playbookknooppunt is een eigen job, met de inventaris, inloggegevens, limit en tags van dat knooppunt.
+Workflows volgen de syntax en de regels van AWX, dus een workflow die je uit AWX exporteert, leest in AnsibleForms precies hetzelfde. Ze draaien op een AnsibleForms-runner, zonder AWX: een playbookknooppunt is een eigen job, met de inventaris, inloggegevens, limit en tags van dat knooppunt.
 
 ---
 
@@ -43,16 +40,13 @@ De knooppunten draaien volgens de regels van AWX, en takken die niet van elkaar 
 - **De workflow mislukt wanneer een knooppunt mislukte en niets dat opvangt**: dat knooppunt heeft geen *bij fout*- en geen *altijd*-koppeling.
   Een fout die door een koppeling wordt opgevangen, laat de workflow niet mislukken.
 
-Een knooppunt met een voorwaarde (`if_extra_var`) waaraan niet wordt voldaan, wordt overgeslagen. Wat erna komt draait als na een succes. Een
-goedkeuringsknooppunt neemt geen voorwaarde: het wacht altijd op een antwoord.
+Een knooppunt met een voorwaarde (`if_extra_var`) waaraan niet wordt voldaan, wordt overgeslagen. Wat erna komt draait als na een succes. Een goedkeuringsknooppunt neemt geen voorwaarde: het wacht altijd op een antwoord.
 
 ---
 
 ## Gegevens doorgeven tussen knooppunten
 
-Wat het playbook van een knooppunt met `set_stats` verzamelt, komt bij de knooppunten erna aan als extra vars, zoals AWX de artifacts van een
-job doorgeeft. Een knooppunt krijgt de gegevens van elke ouder waarvan de koppeling ernaartoe afging, samengevoegd in de volgorde waarin de ouders
-staan, en geeft door wat het kreeg plus de gegevens van zijn eigen job, waarbij die van hemzelf winnen als beide dezelfde sleutel zetten.
+Wat het playbook van een knooppunt met `set_stats` verzamelt, komt bij de knooppunten erna aan als extra vars, zoals AWX de artifacts van een job doorgeeft. Een knooppunt krijgt de gegevens van elke ouder waarvan de koppeling ernaartoe afging, samengevoegd in de volgorde waarin de ouders staan, en geeft door wat het kreeg plus de gegevens van zijn eigen job, waarbij die van hemzelf winnen als beide dezelfde sleutel zetten.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ staan, en geeft door wat het kreeg plus de gegevens van zijn eigen job, waarbij 
 
 Een knooppunt erna leest dan {% raw %}`{{ version }}` en `{{ build_id }}`{% endraw %} zoals elke andere extra var.
 
-De extra vars van een knooppunt komen van vier plekken. Een daarvan, `extra_data`, zijn de eigen variabelen van het knooppunt: de naam die AWX ervoor gebruikt,
-ingesteld op het knooppunt in het [workflowbestand](file.html#run-settings). Zetten twee bronnen dezelfde sleutel, dan geldt de voorrangsvolgorde
-van AWX, laagste eerst:
+De extra vars van een knooppunt komen van vier plekken. Een daarvan, `extra_data`, zijn de eigen variabelen van het knooppunt: de naam die AWX ervoor gebruikt, ingesteld op het knooppunt in het [workflowbestand](file.html#run-settings). Zetten twee bronnen dezelfde sleutel, dan geldt de voorrangsvolgorde van AWX, laagste eerst:
 
 | Bron | Wint van |
 |---|---|

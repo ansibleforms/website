@@ -3,7 +3,7 @@ layout: default
 title: El archivo del workflow
 parent: Workflows
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # El archivo del workflow
@@ -26,9 +26,7 @@ Los archivos de workflow son archivos YAML en la carpeta local de workflows y en
 - **Un repositorio** con **¿Usar para workflows?** activado se lee entero, así que sus archivos de workflow pueden estar en cualquier carpeta. El
   diseñador los guarda de vuelta en el repositorio, y **Push** los envía al remoto.
 
-Se lee cada archivo YAML que contiene `workflow_job_templates`, hasta seis carpetas de profundidad, y un archivo puede contener varios
-workflows. Un formulario indica un workflow por su `name`, así que mantén los nombres únicos: cuando dos workflows comparten nombre, un trabajo que
-lo ejecuta falla y pide que renombres uno de ellos.
+Se lee cada archivo YAML que contiene `workflow_job_templates`, hasta seis carpetas de profundidad, y un archivo puede contener varios workflows. Un formulario indica un workflow por su `name`, así que mantén los nombres únicos: cuando dos workflows comparten nombre, un trabajo que lo ejecuta falla y pide que renombres uno de ellos.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-También se lee la forma de la colección `awx.awx`: `workflow_nodes` directamente bajo el workflow, y nombres escritos como
-cadenas simples (`inventory: staging`) en lugar de mapas (`inventory: {name: staging}`).
+También se lee la forma de la colección `awx.awx`: `workflow_nodes` directamente bajo el workflow, y nombres escritos como cadenas simples (`inventory: staging`) en lugar de mapas (`inventory: {name: staging}`).
 
 ### El workflow
 
@@ -117,14 +114,12 @@ Un nodo ejecuta una de cuatro cosas, con los nombres que les da AWX:
 
 | Tipo | Lo que ejecuta el nodo |
 |---|---|
-| `job_template` | Uno de los playbooks del diseñador, como trabajo propio en el RTE; o, con `runner:`, la plantilla o el job de ese runner |
+| `job_template` | Uno de los playbooks del diseñador, como trabajo propio en un runner de AnsibleForms; o, con `runner:`, la plantilla o el job de ese runner |
 | `workflow_job_template` | Otro workflow, como trabajo de workflow hijo; los workflows se anidan hasta cinco niveles |
 | `workflow_approval_template` | Una aprobación: el trabajo del workflow espera hasta que alguien la aprueba o la rechaza |
 | `project` | Un pull del repositorio que indica (la actualización de proyecto de AWX) |
 
-El `unified_job_template.timeout` de un nodo de aprobación se expresa en segundos. Cuando vence sin respuesta, el nodo falla; `0` o sin
-tiempo de espera, espera una respuesta el tiempo que haga falta. Una aprobación rechazada hace fallar el nodo, y el workflow continúa por sus
-enlaces.
+El `unified_job_template.timeout` de un nodo de aprobación se expresa en segundos. Cuando vence sin respuesta, el nodo falla; `0` o sin tiempo de espera, espera una respuesta el tiempo que haga falta. Una aprobación rechazada hace fallar el nodo, y el workflow continúa por sus enlaces.
 
 ---
 
@@ -144,8 +139,7 @@ Un nodo `job_template` admite los ajustes de un nodo de AWX, en el propio nodo:
 | `job_type` | `check`: una simulación (`--check`); `run` o nada: una ejecución real |
 | `extra_data` | Variables que recibe este nodo, por debajo de las `extra_vars` del workflow y de los valores del formulario |
 
-El trabajo del nodo recibe los valores del formulario como extra vars. Los valores del formulario ganan sobre las `extra_vars` del workflow, que ganan
-sobre el `extra_data` del nodo, igual que las respuestas de un survey en AWX.
+El trabajo del nodo recibe los valores del formulario como extra vars. Los valores del formulario ganan sobre las `extra_vars` del workflow, que ganan sobre el `extra_data` del nodo, igual que las respuestas de un survey en AWX.
 
 ---
 
@@ -155,12 +149,9 @@ Cuatro claves de un nodo son propias de AnsibleForms, y AWX las ignora, de modo 
 
 | Clave | Qué hace |
 |---|---|
-| `runner` | En un nodo `job_template`, ejecuta la plantilla o el job de ese runner en lugar de un playbook del diseñador: AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un runner RTE ejecuta allí el playbook del nodo. Un mismo workflow puede combinarlos. |
+| `runner` | En un nodo `job_template`, ejecuta la plantilla o el job de ese runner en lugar de un playbook del diseñador: AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un runner de AnsibleForms ejecuta allí el playbook del nodo. Un mismo workflow puede combinarlos. |
 | `playbook_repository` | En un nodo de playbook, el repositorio desde cuya raíz se ejecuta su playbook, como el `playbookRepository` de un formulario (desde 7.8.0): el playbook del nodo se nombra entonces desde esa raíz (`playbooks/site.yml`). `__self__` es el repositorio en el que está el archivo del workflow. Consulta [Un repositorio con la estructura propia de Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | El nodo solo se ejecuta cuando esta extra var es `true`, como el `ifExtraVar` de un paso de multistep. Si no se cumple, el nodo se omite, y lo que va después se ejecuta como tras un éxito. No en un nodo de aprobación, que siempre se ejecuta. |
 | `extra_vars_key` | El nodo recibe solo esta clave de las extra vars, con el usuario copiado dentro, como la `key` de un paso de multistep |
 
-En un runner de plantillas, `unified_job_template.name` es la plantilla o el job que se ejecuta, y el `limit`, los `job_tags`, el modo check
-y el modo diff del nodo se pasan igual que los pasaría un formulario del tipo de ese runner. Una `verbosity` mayor que `0` activa el
-`verbose` del formulario, y `skip_tags` no se pasa. Solo un runner de AWX (AWX, AAP o Ascender) recibe el inventario del nodo, y las
-credenciales como sus credenciales de AWX; Semaphore, Rundeck y Jenkins reciben las credenciales como las `credentials` de un formulario.
+En un runner de plantillas, `unified_job_template.name` es la plantilla o el job que se ejecuta, y el `limit`, los `job_tags`, el modo check y el modo diff del nodo se pasan igual que los pasaría un formulario del tipo de ese runner. Una `verbosity` mayor que `0` activa el `verbose` del formulario, y `skip_tags` no se pasa. Solo un runner de AWX (AWX, AAP o Ascender) recibe el inventario del nodo, y las credenciales como sus credenciales de AWX; Semaphore, Rundeck y Jenkins reciben las credenciales como las `credentials` de un formulario.

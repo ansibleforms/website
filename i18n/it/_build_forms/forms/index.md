@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # Moduli
@@ -18,9 +18,7 @@ Definire i moduli che i tuoi utenti compilano
 
 Per chi scrive i moduli: come si scrivono i moduli in YAML, da dove vengono caricati, e le proprietà di ogni tipo di modulo.
 
-I moduli sono il cuore di AnsibleForms. Ogni modulo è un'interfaccia web che raccoglie l'input dell'utente e, con quei dati, esegue un
-playbook Ansible, un template di AWX, AAP o Ascender, un template di Semaphore, un job Rundeck o Jenkins, oppure un
-[workflow](../workflows/).
+I moduli sono il cuore di AnsibleForms. Ogni modulo è un'interfaccia web che raccoglie l'input dell'utente e, con quei dati, esegue un playbook Ansible, un template di AWX, AAP o Ascender, un template di Semaphore, un job Rundeck o Jenkins, oppure un [workflow](../workflows/).
 
 I moduli sono definiti in file YAML nella cartella dei moduli. Ogni file YAML contiene un solo modulo o una lista di moduli, e si possono usare sottocartelle per organizzarli.
 
@@ -94,8 +92,7 @@ Il Designer mostra ogni copia, con il suo intervallo accanto al nome. Una copia 
 
 ## Dove gira un modulo
 
-Il tipo di un modulo decide il tipo di [runner](../runners.html) su cui gira il suo job: un RTE per `ansible`, un runner AWX per `awx`,
-`aap` e `ascender`, e un runner del tipo corrispondente per `semaphore`, `rundeck` e `jenkins`.
+Il tipo di un modulo decide il tipo di [runner](../runners.html) su cui gira il suo job: un runner AnsibleForms per `ansible`, un runner AWX per `awx`, `aap` e `ascender`, e un runner del tipo corrispondente per `semaphore`, `rundeck` e `jenkins`.
 
 - `runner: <name>` sul modulo sceglie per nome un runner di quel tipo; senza, il job gira sul runner predefinito del tipo.
 - Un runner disattivato in **Connessioni > Runner** fa fallire il job, che il modulo lo nomini o che sia quello predefinito. Il job

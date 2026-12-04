@@ -3,7 +3,7 @@ layout: default
 title: ワークフローファイル
 parent: ワークフロー
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # ワークフローファイル
@@ -26,9 +26,7 @@ translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
 - **ワークフローに使用しますか?** がオンの **リポジトリ** は全体が読み込まれるため、ワークフローファイルはどのフォルダーに置いてもかまいません。
   デザイナーはファイルをリポジトリに保存し、 **プッシュ** でリモートに送信します。
 
-`workflow_job_templates` を含む YAML ファイルは、6 階層の深さまですべて読み込まれ、1 つのファイルに複数の
-ワークフローを含めることができます。フォームはワークフローを `name` で指定するため、名前は一意にしてください。2 つのワークフローが同じ名前を持つ場合、
-それを実行するジョブは失敗し、どちらかの名前を変更するよう表示されます。
+`workflow_job_templates` を含む YAML ファイルは、6 階層の深さまですべて読み込まれ、1 つのファイルに複数のワークフローを含めることができます。フォームはワークフローを `name` で指定するため、名前は一意にしてください。2 つのワークフローが同じ名前を持つ場合、それを実行するジョブは失敗し、どちらかの名前を変更するよう表示されます。
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-`awx.awx` コレクションの形式も読み込めます。ワークフローの直下に `workflow_nodes` を置き、名前をマップ ( `inventory: {name: staging}` ) ではなく
-単純な文字列 ( `inventory: staging` ) で記述する形式です。
+`awx.awx` コレクションの形式も読み込めます。ワークフローの直下に `workflow_nodes` を置き、名前をマップ ( `inventory: {name: staging}` ) ではなく単純な文字列 ( `inventory: staging` ) で記述する形式です。
 
 ### ワークフロー
 
@@ -117,14 +114,12 @@ workflow_job_templates:
 
 | 種類 | ノードが実行するもの |
 |---|---|
-| `job_template` | デザイナーの playbook の 1 つを、RTE 上の個別のジョブとして実行します。 `runner:` がある場合は、そのランナーのテンプレートまたはジョブです |
+| `job_template` | デザイナーの playbook の 1 つを、AnsibleForms ランナー上の個別のジョブとして実行します。 `runner:` がある場合は、そのランナーのテンプレートまたはジョブです |
 | `workflow_job_template` | 別のワークフローを、子のワークフロージョブとして実行します。ワークフローは 5 階層までネストできます |
 | `workflow_approval_template` | 承認です。誰かが承認または却下するまで、ワークフロージョブは待機します |
 | `project` | 指定したリポジトリのプルです (AWX のプロジェクトの更新) |
 
-承認ノードの `unified_job_template.timeout` は秒単位です。応答がないままその時間が過ぎると、ノードは失敗します。 `0` またはタイムアウトなしの場合は、
-どれだけ時間がかかっても応答を待ちます。承認が却下されるとノードは失敗し、ワークフローはそのリンクに沿って
-続行します。
+承認ノードの `unified_job_template.timeout` は秒単位です。応答がないままその時間が過ぎると、ノードは失敗します。 `0` またはタイムアウトなしの場合は、どれだけ時間がかかっても応答を待ちます。承認が却下されるとノードは失敗し、ワークフローはそのリンクに沿って続行します。
 
 ---
 
@@ -144,8 +139,7 @@ workflow_job_templates:
 | `job_type` | `check`: ドライラン ( `--check` )。 `run` または指定なし: 実際の実行 |
 | `extra_data` | このノードが受け取る変数。ワークフローの `extra_vars` とフォームの値より優先度は低くなります |
 
-ノードのジョブは、フォームの値を extra vars として受け取ります。AWX のサーベイの回答と同じように、フォームの値はワークフローの `extra_vars` より優先され、
-ワークフローの `extra_vars` はノードの `extra_data` より優先されます。
+ノードのジョブは、フォームの値を extra vars として受け取ります。AWX のサーベイの回答と同じように、フォームの値はワークフローの `extra_vars` より優先され、ワークフローの `extra_vars` はノードの `extra_data` より優先されます。
 
 ---
 
@@ -155,12 +149,9 @@ workflow_job_templates:
 
 | キー | 内容 |
 |---|---|
-| `runner` | `job_template` ノードで、デザイナーの playbook の代わりに、そのランナーのテンプレートまたはジョブを実行します: AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins。RTE ランナーの場合は、ノードの playbook をそこで実行します。1 つのワークフローでこれらを混在させられます。 |
+| `runner` | `job_template` ノードで、デザイナーの playbook の代わりに、そのランナーのテンプレートまたはジョブを実行します: AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins。AnsibleForms ランナーの場合は、ノードの playbook をそこで実行します。1 つのワークフローでこれらを混在させられます。 |
 | `playbook_repository` | playbook ノードで、playbook を実行するリポジトリ (そのルートから)。フォームの `playbookRepository` と同じです (7.8.0 以降)。ノードの playbook はそのルートからの名前で指定します (`playbooks/site.yml`)。 `__self__` はワークフローファイルがあるリポジトリです。 [Ansible 標準のレイアウトのリポジトリ](../repositories/ansible-layout.html) を参照してください |
 | `if_extra_var` | マルチステップのステップの `ifExtraVar` と同じく、この extra var が `true` の場合にだけノードを実行します。満たされない場合、ノードはスキップされ、その後に続くものは成功の後と同じように実行されます。常に実行される承認ノードには使えません。 |
 | `extra_vars_key` | マルチステップのステップの `key` と同じく、ノードは extra vars のこのキーだけを、ユーザー情報をコピーした状態で受け取ります |
 
-テンプレートのランナーでは、 `unified_job_template.name` が実行するテンプレートまたはジョブで、ノードの `limit`、 `job_tags`、チェック
-モード、差分モードは、そのランナーの種類のフォームと同じように渡されます。 `verbosity` が `0` より大きい場合はフォームの
-`verbose` がオンになり、 `skip_tags` は渡されません。ノードのインベントリを受け取るのは AWX ランナー (AWX、AAP、Ascender) だけで、
-認証情報も AWX の認証情報として受け取ります。Semaphore、Rundeck、Jenkins は、認証情報をフォームの `credentials` として受け取ります。
+テンプレートのランナーでは、 `unified_job_template.name` が実行するテンプレートまたはジョブで、ノードの `limit`、 `job_tags`、チェックモード、差分モードは、そのランナーの種類のフォームと同じように渡されます。 `verbosity` が `0` より大きい場合はフォームの `verbose` がオンになり、 `skip_tags` は渡されません。ノードのインベントリを受け取るのは AWX ランナー (AWX、AAP、Ascender) だけで、認証情報も AWX の認証情報として受け取ります。Semaphore、Rundeck、Jenkins は、認証情報をフォームの `credentials` として受け取ります。

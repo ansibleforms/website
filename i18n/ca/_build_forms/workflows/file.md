@@ -3,7 +3,7 @@ layout: default
 title: El fitxer de workflow
 parent: Workflows
 nav_order: 1
-translated_from: 14a187c33f8b249455a43e7d27e16e484e7d8547
+translated_from: 985ef5fb555650b71dc0dcf0b5fd9ccd674221c5
 ---
 
 # El fitxer de workflow
@@ -26,9 +26,7 @@ Els fitxers de workflow són fitxers YAML a la carpeta local de workflows i a ca
 - **Un repositori** amb **Fer servir per a workflows?** activat es llegeix sencer, de manera que els seus fitxers de workflow poden estar a qualsevol carpeta. El
   dissenyador els torna a desar al repositori, i **Push** els envia al remot.
 
-Es llegeix cada fitxer YAML que conté `workflow_job_templates`, fins a sis carpetes de profunditat, i un fitxer pot contenir diversos
-workflows. Un formulari anomena un workflow pel seu `name`, així que mantén els noms únics: quan dos workflows comparteixen nom, una tasca que
-l'executa falla i demana que en reanomenis un.
+Es llegeix cada fitxer YAML que conté `workflow_job_templates`, fins a sis carpetes de profunditat, i un fitxer pot contenir diversos workflows. Un formulari anomena un workflow pel seu `name`, així que mantén els noms únics: quan dos workflows comparteixen nom, una tasca que l'executa falla i demana que en reanomenis un.
 
 ---
 
@@ -79,8 +77,7 @@ workflow_job_templates:
             type: job_template
 ```
 
-També es llegeix la forma de la col·lecció `awx.awx`: `workflow_nodes` directament sota el workflow, i noms escrits com a
-cadenes simples (`inventory: staging`) en lloc de mapes (`inventory: {name: staging}`).
+També es llegeix la forma de la col·lecció `awx.awx`: `workflow_nodes` directament sota el workflow, i noms escrits com a cadenes simples (`inventory: staging`) en lloc de mapes (`inventory: {name: staging}`).
 
 ### El workflow
 
@@ -117,14 +114,12 @@ Un node executa una de quatre coses, anomenades com les anomena AWX:
 
 | Tipus | Què executa el node |
 |---|---|
-| `job_template` | Un dels playbooks del dissenyador, com a tasca pròpia a l'RTE; o, amb `runner:`, la plantilla o el job d'aquest runner |
+| `job_template` | Un dels playbooks del dissenyador, com a tasca pròpia en un runner d'AnsibleForms; o, amb `runner:`, la plantilla o el job d'aquest runner |
 | `workflow_job_template` | Un altre workflow, com a tasca de workflow filla; els workflows es poden niar fins a cinc nivells |
 | `workflow_approval_template` | Una aprovació: la tasca del workflow espera fins que algú l'aprova o la rebutja |
 | `project` | Un pull del repositori que indica (l'actualització de projecte d'AWX) |
 
-El `unified_job_template.timeout` d'un node d'aprovació s'expressa en segons. Quan passa sense resposta, el node falla; amb `0` o sense
-temps límit, espera una resposta el temps que calgui. Una aprovació rebutjada fa fallar el node, i el workflow continua pels seus
-enllaços.
+El `unified_job_template.timeout` d'un node d'aprovació s'expressa en segons. Quan passa sense resposta, el node falla; amb `0` o sense temps límit, espera una resposta el temps que calgui. Una aprovació rebutjada fa fallar el node, i el workflow continua pels seus enllaços.
 
 ---
 
@@ -144,8 +139,7 @@ Un node `job_template` admet les opcions d'un node d'AWX, al mateix node:
 | `job_type` | `check`: una simulació (`--check`); `run` o res: una execució real |
 | `extra_data` | Variables que rep aquest node, per sota de les `extra_vars` del workflow i dels valors del formulari |
 
-La tasca del node rep els valors del formulari com a extra vars. Els valors del formulari tenen prioritat sobre les `extra_vars` del workflow, que tenen prioritat
-sobre l'`extra_data` del node, com passa amb les respostes d'un survey a AWX.
+La tasca del node rep els valors del formulari com a extra vars. Els valors del formulari tenen prioritat sobre les `extra_vars` del workflow, que tenen prioritat sobre l'`extra_data` del node, com passa amb les respostes d'un survey a AWX.
 
 ---
 
@@ -155,12 +149,9 @@ Quatre claus d'un node són pròpies d'AnsibleForms, i AWX les ignora, de manera
 
 | Clau | Què fa |
 |---|---|
-| `runner` | En un node `job_template`, executa la plantilla o el job d'aquest runner en lloc d'un playbook del dissenyador: AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un runner RTE hi executa el playbook del node. Un mateix workflow els pot combinar. |
+| `runner` | En un node `job_template`, executa la plantilla o el job d'aquest runner en lloc d'un playbook del dissenyador: AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un runner d'AnsibleForms hi executa el playbook del node. Un mateix workflow els pot combinar. |
 | `playbook_repository` | En un node de playbook, el repositori des de l'arrel del qual s'executa el seu playbook, com el `playbookRepository` d'un formulari (des de la 7.8.0): el playbook del node s'indica llavors des d'aquesta arrel (`playbooks/site.yml`). `__self__` és el repositori on és el fitxer del workflow. Vegeu [Un repositori amb l'estructura pròpia d'Ansible](../repositories/ansible-layout.html) |
 | `if_extra_var` | El node només s'executa quan aquesta extra var és `true`, com l'`ifExtraVar` d'un pas multistep. Si no es compleix, el node s'omet, i el que el segueix s'executa com després d'un èxit. No en un node d'aprovació, que sempre s'executa. |
 | `extra_vars_key` | El node només rep aquesta clau de les extra vars, amb l'usuari copiat a dins, com la `key` d'un pas multistep |
 
-En un runner de plantilles, `unified_job_template.name` és la plantilla o el job que cal executar, i el `limit`, els `job_tags`, el mode check
-i el mode diff del node es passen tal com els passaria un formulari del tipus d'aquest runner. Una `verbosity` superior a `0` activa el
-`verbose` del formulari, i `skip_tags` no es passa. Només un runner d'AWX (AWX, AAP o Ascender) rep l'inventari del node, i les
-credencials com a credencials d'AWX; Semaphore, Rundeck i Jenkins reben les credencials com els `credentials` d'un formulari.
+En un runner de plantilles, `unified_job_template.name` és la plantilla o el job que cal executar, i el `limit`, els `job_tags`, el mode check i el mode diff del node es passen tal com els passaria un formulari del tipus d'aquest runner. Una `verbosity` superior a `0` activa el `verbose` del formulari, i `skip_tags` no es passa. Només un runner d'AWX (AWX, AAP o Ascender) rep l'inventari del node, i les credencials com a credencials d'AWX; Semaphore, Rundeck i Jenkins reben les credencials com els `credentials` d'un formulari.

@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /workflows/
-translated_from: e6133a683d5bc1d0ba822dd52b4fed99028ea63c
+translated_from: 0472674e19666a03b9a0faa97589b8e8e2a6ad74
 ---
 
 # Workflows
@@ -21,12 +21,9 @@ Encadear playbooks, aprovações e outros workflows, como faz o AWX
 
 Para autores de formulários: o que é um workflow, como correm os seus nós e onde continuar a ler.
 
-Um workflow é um grafo de nós. Cada nó executa algo: um dos playbooks do designer, outro workflow, uma aprovação
-ou um pull de repositório. As ligações entre os nós dizem o que corre a seguir, em caso de sucesso, em caso de falha ou sempre. Um formulário
-do [tipo `workflow`](../forms/workflow.html) lança-o, e a página de tarefas desenha-o em direto enquanto corre.
+Um workflow é um grafo de nós. Cada nó executa algo: um dos playbooks do designer, outro workflow, uma aprovação ou um pull de repositório. As ligações entre os nós dizem o que corre a seguir, em caso de sucesso, em caso de falha ou sempre. Um formulário do [tipo `workflow`](../forms/workflow.html) lança-o, e a página de tarefas desenha-o em direto enquanto corre.
 
-Os workflows seguem a sintaxe e as regras do AWX, pelo que um workflow exportado do AWX lê-se da mesma forma no AnsibleForms. Correm
-no RTE, sem AWX: um nó de playbook é uma tarefa própria, com o inventário, as credenciais, o limite e as etiquetas do nó.
+Os workflows seguem a sintaxe e as regras do AWX, pelo que um workflow exportado do AWX lê-se da mesma forma no AnsibleForms. Correm num runner AnsibleForms, sem AWX: um nó de playbook é uma tarefa própria, com o inventário, as credenciais, o limite e as etiquetas do nó.
 
 ---
 
@@ -43,16 +40,13 @@ Os nós correm segundo as regras do AWX, e os ramos que não dependem uns dos ou
 - **O workflow falha quando um nó falhou e nada trata dessa falha**: esse nó não tem nenhuma ligação *em caso de falha* nem *sempre*.
   Uma falha que uma ligação trata não faz falhar o workflow.
 
-Um nó com uma condição (`if_extra_var`) que não se cumpre é saltado. O que vem a seguir corre como depois de um sucesso. Um nó de
-aprovação não aceita condição: espera sempre por uma resposta.
+Um nó com uma condição (`if_extra_var`) que não se cumpre é saltado. O que vem a seguir corre como depois de um sucesso. Um nó de aprovação não aceita condição: espera sempre por uma resposta.
 
 ---
 
 ## Passar dados entre nós
 
-O que o playbook de um nó recolhe com `set_stats` chega aos nós seguintes como extra vars, da mesma forma que o AWX passa os
-artefactos de uma tarefa. Um nó recebe os dados de cada pai cuja ligação para ele disparou, juntados pela ordem em que os pais estão
-escritos, e passa adiante o que recebeu mais os dados da sua própria tarefa, ganhando os seus quando ambos definem a mesma chave.
+O que o playbook de um nó recolhe com `set_stats` chega aos nós seguintes como extra vars, da mesma forma que o AWX passa os artefactos de uma tarefa. Um nó recebe os dados de cada pai cuja ligação para ele disparou, juntados pela ordem em que os pais estão escritos, e passa adiante o que recebeu mais os dados da sua própria tarefa, ganhando os seus quando ambos definem a mesma chave.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -69,9 +63,7 @@ escritos, e passa adiante o que recebeu mais os dados da sua própria tarefa, ga
 
 Um nó seguinte lê então {% raw %}`{{ version }}` e `{{ build_id }}`{% endraw %} como qualquer outra extra var.
 
-As extra vars de um nó vêm de quatro sítios. Um deles, `extra_data`, são as variáveis próprias do nó: o nome que o AWX lhes dá,
-definidas no nó no [ficheiro do workflow](file.html#run-settings). Quando dois definem a mesma chave, a ordem de precedência é
-a do AWX, da mais baixa para a mais alta:
+As extra vars de um nó vêm de quatro sítios. Um deles, `extra_data`, são as variáveis próprias do nó: o nome que o AWX lhes dá, definidas no nó no [ficheiro do workflow](file.html#run-settings). Quando dois definem a mesma chave, a ordem de precedência é a do AWX, da mais baixa para a mais alta:
 
 | Origem | Prevalece sobre |
 |---|---|

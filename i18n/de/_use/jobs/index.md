@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: ac942b81da3f936d72ceffb0ebebacb6983e5831
+translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
 ---
 
 # Jobs
@@ -24,9 +24,7 @@ Für alle, die Formulare starten: was ein Job ist, wo Sie ihn finden und wer ihn
 
 ## Was ein Job ist
 
-Ein Job ist ein Lauf eines Formulars: AnsibleForms zeichnet ihn mit Status, Extravars und Ausgabe auf, sobald das Formular abgesendet wird.
-
-Jeder Job enthält:
+Ein Job ist ein Lauf eines Formulars: AnsibleForms zeichnet ihn mit Status, Extravars und Ausgabe auf, sobald das Formular abgesendet wird. Jeder Job enthält:
 
 * das **Formular**, das er ausgeführt hat, und den **Benutzer**, der ihn gestartet hat (mit dem Benutzertyp, etwa `local` oder `ldap`);
 * seinen **Job-Typ** und **Status** sowie seine **Startzeit** und **Endzeit**;
@@ -40,8 +38,7 @@ Dieselben Jobs lassen sich über die [REST-API](../api/jobs.html) starten, verfo
 
 ## Die Seite Jobs
 
-Der Link **Jobs** im Kopfbereich öffnet die Liste aller Jobs, die neuesten zuerst (`/jobs/all`). Die Seite und ihr Link werden Benutzern angezeigt,
-deren Rolle die [Rollenoption](../config/roles.html#role-options) `showJobs` setzt.
+Der Link **Jobs** im Kopfbereich öffnet die Liste aller Jobs, die neuesten zuerst (`/jobs/all`). Die Seite und ihr Link werden Benutzern angezeigt, deren Rolle die [Rollenoption](../config/roles.html#role-options) `showJobs` setzt.
 
 ![Die Jobliste](../assets/screenshots/job-log.jpg)
 
@@ -72,16 +69,11 @@ Das Menü hat keinen Eintrag für alle Jobs: Der Link **Jobs** im Kopfbereich ze
   die Dauer eines laufenden Jobs zählt hoch;
 * **Aktualisieren** lädt die Liste neu.
 
-Die Liste lädt die neuesten Jobs, so viele, wie die Einstellung [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) angibt
-(**Einstellungen > System > Allgemein**, Tab **Jobs**, standardmäßig `1000`); ihre Seiten, Suche und Filter beziehen sich auf diese Jobs.
+Die Liste lädt die neuesten Jobs, so viele, wie die Einstellung [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) angibt (**Einstellungen > System > Allgemein**, Tab **Jobs**, standardmäßig `1000`); ihre Seiten, Suche und Filter beziehen sich auf diese Jobs.
 
-Jede Spalte lässt sich sortieren und hat ein eigenes Filterfeld. Ein Multistep-Job hat direkt vor seinem `form` einen Pfeil, der
-seine Schritte aufklappt; ein Klick auf den Rest einer Zeile öffnet den Job.
+Jede Spalte lässt sich sortieren und hat ein eigenes Filterfeld. Ein Multistep-Job hat direkt vor seinem `form` einen Pfeil, der seine Schritte aufklappt; ein Klick auf den Rest einer Zeile öffnet den Job.
 
-Die Glocke im Kopfbereich zählt die Jobs, die auf Ihre Genehmigung warten, und öffnet die Liste bei **Wartet auf Genehmigung**. Für die Benutzer, die
-die Runner sehen können, zählt sie auch die [Runner, die auf Freigabe warten](../runners/list.html#approving-a-runner), also RTEs, die beitreten wollen,
-und öffnet **Verbindungen > Runner**, wenn nur Runner warten. Warten beide, öffnet sie ein Menü, **Jobs warten auf Freigabe** und
-**Runner warten auf Freigabe**, jeweils mit ihrer Anzahl.
+Die Glocke im Kopfbereich zählt die Jobs, die auf Ihre Genehmigung warten, und öffnet die Liste bei **Wartet auf Genehmigung**. Für die Benutzer, die die Runner sehen können, zählt sie auch die [Runner, die auf Freigabe warten](../runners/list.html#approving-a-runner), also Runner, die beitreten wollen, und öffnet **Verbindungen > Runner**, wenn nur Runner warten. Warten beide, öffnet sie ein Menü, **Jobs warten auf Freigabe** und **Runner warten auf Freigabe**, jeweils mit ihrer Anzahl.
 
 ---
 
@@ -96,9 +88,7 @@ Welche Jobs ein Benutzer sieht, hängt von seinen Rollen ab:
 | Rollenoption `manageAllJobs` (ab 7.3.0) | Jeden Job, und darf ihn abbrechen, löschen und neu starten |
 | Jeder andere Benutzer | Seine eigenen Jobs und die Jobs, die auf eine Genehmigung warten, die eine seiner Rollen nennt |
 
-Bis 7.2 konnte jeder Benutzer jeden Job öffnen, der auf eine Genehmigung wartete, einschließlich Extravars und Ausgabe; ab 7.3.0 können das nur sein Besitzer und seine
-Genehmiger. Einen Job zu sehen, erlaubt nicht jede Aktion darauf: Den Job eines anderen Benutzers abzubrechen, zu löschen und neu zu starten, erfordert einen Admin oder
-`manageAllJobs`, und `showAllJobLogs` zeigt die Jobs nur an. Löschen braucht außerdem `allowJobDeletion` und Neustarten `allowJobRelaunch`.
+Bis 7.2 konnte jeder Benutzer jeden Job öffnen, der auf eine Genehmigung wartete, einschließlich Extravars und Ausgabe; ab 7.3.0 können das nur sein Besitzer und seine Genehmiger. Einen Job zu sehen, erlaubt nicht jede Aktion darauf: Den Job eines anderen Benutzers abzubrechen, zu löschen und neu zu starten, erfordert einen Admin oder `manageAllJobs`, und `showAllJobLogs` zeigt die Jobs nur an. Löschen braucht außerdem `allowJobDeletion` und Neustarten `allowJobRelaunch`.
 
 ---
 

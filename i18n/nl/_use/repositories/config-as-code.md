@@ -3,7 +3,7 @@ layout: default
 title: Configuratie in git
 parent: Git-repositories
 nav_order: 5
-translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
+translated_from: 6e09d884d7cb0bc23279b039d90eab2e1a59dc63
 ---
 
 # Configuratie in git
@@ -23,11 +23,7 @@ Voor beheerders die de instellingen, de gebruikers en de verbindingen van Ansibl
 
 ## De gebruikstypen
 
-De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik** van haar pagina, zegt wat de app eruit haalt.
-
-De typen zijn gegroepeerd onder zes kopjes, elk met het aantal typen dat het bevat, bijvoorbeeld **Ontwerper (7)**. Elk type heeft een eigen
-selectievakje en een korte regel die zegt wat de repository ervoor bevat; het vakje van een kopje vinkt elk type van dat kopje aan of uit dat
-aangevinkt kan worden.
+De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik** van haar pagina, zegt wat de app eruit haalt. De typen zijn gegroepeerd onder zes kopjes, elk met het aantal typen dat het bevat, bijvoorbeeld **Ontwerper (7)**. Elk type heeft een eigen selectievakje en een korte regel die zegt wat de repository ervoor bevat; het vakje van een kopje vinkt elk type van dat kopje aan of uit dat aangevinkt kan worden.
 
 | Kopje | Gebruikstypen (vlag) |
 |---|---|
@@ -38,23 +34,15 @@ aangevinkt kan worden.
 | **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindingen** | **Repositories** (`use_for_repositories`), **Inloggegevens** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, vanaf 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Meldingen** (`use_for_notifications`), **Chat-assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
-**Formulieren**, **Inventarissen**, **Playbooks** en **Workflows** mogen op meerdere repositories aangevinkt zijn. Een formulier voert
-de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elk ander type hoort bij hoogstens één repository, en een tweede
-wordt geweigerd door de API en door de config seed. Een type dat een andere repository heeft, staat grijs aangevinkt en uitgeschakeld, met een
-tooltip die die repository noemt: `Al beheerd door de repository "platform"`.
+**Formulieren**, **Inventarissen**, **Playbooks** en **Workflows** mogen op meerdere repositories aangevinkt zijn. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elk ander type hoort bij hoogstens één repository, en een tweede wordt geweigerd door de API en door de config seed. Een type dat een andere repository heeft, staat grijs aangevinkt en uitgeschakeld, met een tooltip die die repository noemt: `Al beheerd door de repository "platform"`.
 
-Een gebruikstype aan- of uitzetten is alleen een wijziging voor beheerders, net als de **Uri** en de **Branch** (zie
-[Wie een repository mag wijzigen](adding.html#who-may-change-a-repository)).
+Een gebruikstype aan- of uitzetten is alleen een wijziging voor beheerders, net als de **Uri** en de **Branch** (zie [Wie een repository mag wijzigen](adding.html#who-may-change-a-repository)).
 
 ---
 
 ## Waar een repository ze bewaart
 
-Een repository bewaart een type in elk YAML-bestand, met elke naam en in elke map: de sleutel op het hoogste niveau zegt welk type het bevat.
-
-Die sleutel is altijd `controller_` plus de sleutel van het type: `controller_credentials:`, `controller_roles:`, `controller_defaults:`.
-Elk `.yaml`- of `.yml`-bestand van de repository wordt bekeken, op elke diepte, verborgen bestanden en mappen uitgezonderd. Een bestand kan
-meerdere typen bevatten, en een type kan over veel bestanden verspreid zijn.
+Een repository bewaart een type in elk YAML-bestand, met elke naam en in elke map: de sleutel op het hoogste niveau zegt welk type het bevat. Die sleutel is altijd `controller_` plus de sleutel van het type: `controller_credentials:`, `controller_roles:`, `controller_defaults:`. Elk `.yaml`- of `.yml`-bestand van de repository wordt bekeken, op elke diepte, verborgen bestanden en mappen uitgezonderd. Een bestand kan meerdere typen bevatten, en een type kan over veel bestanden verspreid zijn.
 
 | Sleutel | Bevat |
 |---|---|
@@ -64,26 +52,15 @@ meerdere typen bevatten, en een type kan over veel bestanden verspreid zijn.
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | de rollen, de categorieën en de constanten, in hun gebruikelijke formaat |
 | elke andere `controller_`-sleutel | een lijst van items, elk herkend aan zijn `name` |
 
-Een object wordt herkend aan zijn naam binnen zijn type, nooit aan zijn bestand: een item dat naar een ander bestand verhuist, houdt zijn object.
-Een gewone sleutel (`credentials:`, de `roles:` van een Galaxy-requirementsbestand, de `labels:` van een variabelenbestand) hoort bij geen enkel
-type, en de app leest of schrijft hem nooit. Een formulier is nooit het bestand van een type, en een sleutel van een type waarvoor de repository
-niet wordt gebruikt, blijft ongemoeid, met een hint in de pull-uitvoer.
+Een object wordt herkend aan zijn naam binnen zijn type, nooit aan zijn bestand: een item dat naar een ander bestand verhuist, houdt zijn object. Een gewone sleutel (`credentials:`, de `roles:` van een Galaxy-requirementsbestand, de `labels:` van een variabelenbestand) hoort bij geen enkel type, en de app leest of schrijft hem nooit. Een formulier is nooit het bestand van een type, en een sleutel van een type waarvoor de repository niet wordt gebruikt, blijft ongemoeid, met een hint in de pull-uitvoer.
 
 ### Rollen, categorieën en constanten
 
 Deze drie houden het formaat van `config.yaml`, nu elk onder een eigen sleutel, in een eigen gebruikstype (elk één repository).
 
-Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan
-alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de
-bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Zonder
-repository gaan hun bestanden naar de lokale formulierenmap. Geeft geen enkel bestand hem, dan wordt de `config.yaml` van de repository nog gelezen, met zijn gewone sleutels `roles:`,
-`categories:` en `constants:`: dit is verouderd sinds 7.8.0 en wordt vanaf 8.0 niet meer gelezen, en de serverlog, de pull-uitvoer en de pagina
-van de repository melden dat. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`.
+Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Zonder repository gaan hun bestanden naar de lokale formulierenmap. Geeft geen enkel bestand hem, dan wordt de `config.yaml` van de repository nog gelezen, met zijn gewone sleutels `roles:`, `categories:` en `constants:`: dit is verouderd sinds 7.8.0 en wordt vanaf 8.0 niet meer gelezen, en de serverlog, de pull-uitvoer en de pagina van de repository melden dat. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`.
 
-Een sleutel die geen enkele repository bevat, komt zoals vroeger uit de basisconfiguratie: haar kopie in de database, of het bestand op
-[`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). De vroegere schakelaar **Gebruiken voor configuratie** bestaat niet meer: een
-bijgewerkte instantie geeft **Rollen**, **Categorieën** en **Constanten** aan de repository die hem had. De config seed, de items
-`controller_repositories:` van een repository en de API aanvaarden `use_for_config` nog als verouderde alias van de drie, met een waarschuwing.
+Een sleutel die geen enkele repository bevat, komt zoals vroeger uit de basisconfiguratie: haar kopie in de database, of het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). De vroegere schakelaar **Gebruiken voor configuratie** bestaat niet meer: een bijgewerkte instantie geeft **Rollen**, **Categorieën** en **Constanten** aan de repository die hem had. De config seed, de items `controller_repositories:` van een repository en de API aanvaarden `use_for_config` nog als verouderde alias van de drie, met een waarschuwing.
 
 ---
 
@@ -96,9 +73,7 @@ Een repository die voor een type wordt gebruikt, blijft in beide richtingen geli
 | Van git naar de app | Na elke pull, clone of reset van de repository, en bij het starten van de server, worden de bestanden ingelezen: een nieuwe naam maakt een object, een gewijzigd item wijzigt het, een verwijderd item verwijdert het |
 | Van de app naar git | Opslaan in de app schrijft terug in het bestand van het item: alleen de gewijzigde velden, met behoud van de commentaren, andere sleutels en andere items van het bestand. Een nieuw object komt aan het einde van het eerste bestand met de sleutel van het type, anders in een nieuw `<key>.yaml` in de root (`credentials.yaml`); verwijderen haalt zijn item weg. Het wacht op de **Push** van de repository |
 
-Een ongeldig item wordt apart geweigerd, met zijn plaats en de reden, en het object met die naam blijft zoals het was. Een item dat een object noemt
-dat er nog niet is (een runner en zijn inloggegevens), wacht en wordt opnieuw gelezen wanneer dat type de volgende keer gepulld wordt. Een
-hernoeming in git wordt gevolgd wanneer één naam een bestand verlaat en één nieuwe naam erin verschijnt, terwijl de rest gelijk blijft.
+Een ongeldig item wordt apart geweigerd, met zijn plaats en de reden, en het object met die naam blijft zoals het was. Een item dat een object noemt dat er nog niet is (een runner en zijn inloggegevens), wacht en wordt opnieuw gelezen wanneer dat type de volgende keer gepulld wordt. Een hernoeming in git wordt gevolgd wanneer één naam een bestand verlaat en één nieuwe naam erin verschijnt, terwijl de rest gelijk blijft.
 
 ### Een gebruik in- of uitschakelen
 
@@ -110,9 +85,7 @@ Een repository opslaan met een type in- of uitgeschakeld vraagt eerst wat er moe
 | Uit | **Inloggegevens uitschakelen**: `platform niet meer gebruiken voor Inloggegevens?` | De repository wordt nog één keer gepulld, daarna worden haar objecten losgekoppeld: ze blijven ongewijzigd in de app, en de bestanden in git blijven zoals ze zijn |
 | Meerdere | **Gebruik wijzigen**: `Wijzigen waarvoor platform gebruikt wordt?` | Eén vraag, een sectie per type, bevestigd met **Gebruik opslaan** |
 
-De vraag noemt ook wat in de app blijft: de objecten van de config seed, runners die een RTE zelf registreerde, en die welke op goedkeuring
-wachten. Een melding zegt daarna wat elk type overnam, bijvoorbeeld
-`Inloggegevens: 2 uit de bestanden gelezen, 3 naar de repository geschreven (wachtend op Push), 1 vervangen door git, 0 behouden in deze app.`
+De vraag noemt ook wat in de app blijft: de objecten van de config seed, runners die zichzelf in databasemodus [registreerden](../runners/list.html#registration-in-database-mode), en die welke op goedkeuring wachten. Een melding zegt daarna wat elk type overnam, bijvoorbeeld `Inloggegevens: 2 uit de bestanden gelezen, 3 naar de repository geschreven (wachtend op Push), 1 vervangen door git, 0 behouden in deze app.`
 
 ### Wat de pull-uitvoer zegt
 
@@ -125,39 +98,27 @@ Renamed prod-db to main-db (its secrets kept)
 Not in git, their secrets kept from the database: smtp-login
 ```
 
-Een object dat in een repository bewaard wordt, toont **Repository: platform** op zijn pagina (de naam van zijn repository), met het bestand van zijn
-item in de tooltip. Opslaan schrijft dat bestand, en de **Push** van de repository stuurt het naar git.
+Een object dat in een repository bewaard wordt, toont **Repository: platform** op zijn pagina (de naam van zijn repository), met het bestand van zijn item in de tooltip. Opslaan schrijft dat bestand, en de **Push** van de repository stuurt het naar git.
 
 ---
 
 ## Geheimen
 
-Git bevat nooit een geheim in klare tekst: een geheim veld van een item is alleen een `${ENV}`-verwijzing, opgelost uit de omgeving.
+Git bevat nooit een geheim in klare tekst: een geheim veld van een item is alleen een `${ENV}`-verwijzing, opgelost uit de omgeving. Wachtwoorden, tokens, client secrets en sleutels worden geschreven als `${SEED_RTE_TOKEN}`, zoals in de [config seed](../seed/). Een item met een geheim in klare tekst, of dat een variabele noemt die niet is ingesteld, wordt geweigerd en genoemd in de pull-uitvoer; dat geldt ook voor een variabele van de server zelf (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` ...). Een geheim dat in een item ontbreekt, houdt het geheim uit de database van de app, en de app schrijft haar eigen objecten naar git zonder hun geheimen.
 
-Wachtwoorden, tokens, client secrets en sleutels worden geschreven als `${SEED_RTE_TOKEN}`, zoals in de [config seed](../seed/). Een item met een
-geheim in klare tekst, of dat een variabele noemt die niet is ingesteld, wordt geweigerd en genoemd in de pull-uitvoer; dat geldt ook voor een
-variabele van de server zelf (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` ...). Een geheim dat in een item ontbreekt, houdt het geheim uit
-de database van de app, en de app schrijft haar eigen objecten naar git zonder hun geheimen.
-
-Een geheim dat in de app wordt ingetypt voor een object waarvan het item het als `${ENV}`-verwijzing geeft, wordt geweigerd: wijzig de variabele, of
-het item in git.
+Een geheim dat in de app wordt ingetypt voor een object waarvan het item het als `${ENV}`-verwijzing geeft, wordt geweigerd: wijzig de variabele, of het item in git.
 
 ---
 
 ## De ontwerper en deze bestanden
 
-De ontwerper blijft weg van de bestanden die bij de gebruikstypen horen, zodat een formulierwijziging nooit een instelling verandert.
-
-Hij toont, leest, schrijft of verwijdert nooit een bestand dat de sleutel geeft van een type dat zijn repository bevat, noch de afbeeldingen die zo'n
-bestand noemt. Hij weigert ook een bestand te schrijven waarvan de inhoud de sleutel van een type zou geven, en het laden van formulieren leest zo'n bestand nooit als formulier.
+De ontwerper blijft weg van de bestanden die bij de gebruikstypen horen, zodat een formulierwijziging nooit een instelling verandert. Hij toont, leest, schrijft of verwijdert nooit een bestand dat de sleutel geeft van een type dat zijn repository bevat, noch de afbeeldingen die zo'n bestand noemt. Hij weigert ook een bestand te schrijven waarvan de inhoud de sleutel van een type zou geven, en het laden van formulieren leest zo'n bestand nooit als formulier.
 
 ---
 
 ## Elk type, met een voorbeeld
 
-De items van elk type hebben het formaat van de config seed, zodat een seed-item en een repository-item uitwisselbaar zijn.
-
-De bestandsnamen hieronder zijn voorbeelden: elke naam en elke map zou net zo goed werken.
+De items van elk type hebben het formaat van de config seed, zodat een seed-item en een repository-item uitwisselbaar zijn. De bestandsnamen hieronder zijn voorbeelden: elke naam en elke map zou net zo goed werken.
 
 ### Categorieën, constanten en rollen
 
@@ -187,13 +148,11 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Elke rol wordt apart gecontroleerd: een ongeldige wordt apart geweigerd, en de andere worden gebruikt. De rollen kunnen over meerdere bestanden
-verspreid zijn, en worden gebruikt in de volgorde van hun bestanden. Zie [Rollen](../config/roles.html).
+Elke rol wordt apart gecontroleerd: een ongeldige wordt apart geweigerd, en de andere worden gebruikt. De rollen kunnen over meerdere bestanden verspreid zijn, en worden gebruikt in de volgorde van hun bestanden. Zie [Rollen](../config/roles.html).
 
 ### Planners
 
-De planners zijn een lijst `controller_schedules:`, waarbij elk item het formulier noemt dat het uitvoert en getimed wordt door precies één van
-`cron`, `rrule` of `one_time_run`.
+De planners zijn een lijst `controller_schedules:`, waarbij elk item het formulier noemt dat het uitvoert en getimed wordt door precies één van `cron`, `rrule` of `one_time_run`.
 
 ```yaml
 controller_schedules:
@@ -220,8 +179,7 @@ controller_general:
   metrics_token: ${METRICS_TOKEN}
 ```
 
-Alleen de variabelen die de pagina Algemeen wijzigt, worden overgenomen; een sleutel in hoofdletters, of een variabele die in de echte omgeving is
-ingesteld, wordt geweigerd. Een variabele waarvan de naam eindigt op `_PASSWORD`, `_SECRET` of `_TOKEN` is alleen een `${ENV}`-verwijzing.
+Alleen de variabelen die de pagina Algemeen wijzigt, worden overgenomen; een sleutel in hoofdletters, of een variabele die in de echte omgeving is ingesteld, wordt geweigerd. Een variabele waarvan de naam eindigt op `_PASSWORD`, `_SECRET` of `_TOKEN` is alleen een `${ENV}`-verwijzing.
 
 ### Standaardwaarden, logo, pictogram, naam en links
 
@@ -252,8 +210,7 @@ controller_links:
       newTab: true
 ```
 
-Het logo en het pictogram zijn afbeeldingen van de repository, genoemd ten opzichte van het bestand dat ze noemt. Een veld dat de config seed
-declareert, blijft dat van de seed.
+Het logo en het pictogram zijn afbeeldingen van de repository, genoemd ten opzichte van het bestand dat ze noemt. Een veld dat de config seed declareert, blijft dat van de seed.
 
 ### Labels en aankondigingen
 
@@ -314,8 +271,7 @@ controller_users:
     description: Left on 2026-10-31
 ```
 
-Het `password` van een lokale gebruiker is alleen een `${ENV}`-verwijzing, gehasht bij het lezen. Een gebruiker van een directory (`ldap`,
-`entraid`, `oidc`) geeft alleen zijn `description` en `blocked`. De ingebouwde admin wordt nooit uit git gelezen of naar git geschreven.
+Het `password` van een lokale gebruiker is alleen een `${ENV}`-verwijzing, gehasht bij het lezen. Een gebruiker van een directory (`ldap`, `entraid`, `oidc`) geeft alleen zijn `description` en `blocked`. De ingebouwde admin wordt nooit uit git gelezen of naar git geschreven.
 
 ### LDAP en SSO
 
@@ -350,8 +306,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-De repository die ze bevat, staat nooit in haar eigen bestanden, een item zet nooit `use_for_repositories`, en een gebruiker of een token in de
-`uri` wordt geweigerd: noem in plaats daarvan inloggegevens. Een verwijderd item verwijdert zijn repository, tenzij die nog niet gepushte wijzigingen heeft.
+De repository die ze bevat, staat nooit in haar eigen bestanden, een item zet nooit `use_for_repositories`, en een gebruiker of een token in de `uri` wordt geweigerd: noem in plaats daarvan inloggegevens. Een verwijderd item verwijdert zijn repository, tenzij die nog niet gepushte wijzigingen heeft.
 
 ### Inloggegevens, secret stores en databases
 
@@ -397,8 +352,7 @@ controller_registries:
     tls_verify: false
 ```
 
-De `url` van een registry is haar host, met haar poort en pad als die er zijn. Haar `credential` blijft weg voor een publieke registry, en `tls_verify`
-staat aan tenzij anders gezegd. Een item dat nog door een runtime-omgeving wordt genoemd (`registry: { name: ghcr }`) kan niet worden verwijderd.
+De `url` van een registry is haar host, met haar poort en pad als die er zijn. Haar `credential` blijft weg voor een publieke registry, en `tls_verify` staat aan tenzij anders gezegd. Een item dat nog door een runtime-omgeving wordt genoemd (`registry: { name: ghcr }`) kan niet worden verwijderd.
 
 ### Runners
 
@@ -415,14 +369,13 @@ controller_runners:
     enabled: true
 ```
 
-Een runner die een RTE zelf registreerde, of een die op goedkeuring wacht, blijft in de app.
+Een runner die zichzelf in databasemodus [registreerde](../runners/list.html#registration-in-database-mode), of een die op goedkeuring wacht, blijft in de app.
 
 ### Uitgeschakeld
 
 Vanaf 7.9.0 zegt het item van een repository, een referentie, een secret store, een database of een registry die uit staat `enabled: false`.
 
-De app schrijft het alleen voor een item dat uit staat, en een item zonder staat aan. Zie
-[Een repository uitschakelen](adding.html#turning-a-repository-off) en [Een referentie uitschakelen](../credentials.html#turning-a-credential-off).
+De app schrijft het alleen voor een item dat uit staat, en een item zonder staat aan. Zie [Een repository uitschakelen](adding.html#turning-a-repository-off) en [Een referentie uitschakelen](../credentials.html#turning-a-credential-off).
 
 ### SSH
 
@@ -435,8 +388,7 @@ controller_ssh:
     - git.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 ```
 
-`private_key` is alleen een `${ENV}`-verwijzing en wordt nooit naar git geschreven: ontbreekt hij, dan houdt de app haar eigen sleutel. `known_hosts`
-bevat één known_hosts-regel per server, en een lege lijst wist ze.
+`private_key` is alleen een `${ENV}`-verwijzing en wordt nooit naar git geschreven: ontbreekt hij, dan houdt de app haar eigen sleutel. `known_hosts` bevat één known_hosts-regel per server, en een lege lijst wist ze.
 
 ### Meldingen en syslog
 
@@ -477,5 +429,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` en de MCP-sleutels zijn namen van omgevingsvariabelen in kleine letters. Een variabele die in de echte omgeving is ingesteld, wordt nooit
-geschreven, en een map die haar geeft, wordt geweigerd. `api_key` is alleen een `${ENV}`-verwijzing, of ontbreekt.
+`enable_chat` en de MCP-sleutels zijn namen van omgevingsvariabelen in kleine letters. Een variabele die in de echte omgeving is ingesteld, wordt nooit geschreven, en een map die haar geeft, wordt geweigerd. `api_key` is alleen een `${ENV}`-verwijzing, of ontbreekt.

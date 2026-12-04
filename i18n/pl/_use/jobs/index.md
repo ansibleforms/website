@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: ac942b81da3f936d72ceffb0ebebacb6983e5831
+translated_from: 04ed6e4d5ca7dd32547bc4a7d67572881c8a5e2c
 ---
 
 # Zadania
@@ -24,9 +24,7 @@ Dla każdego, kto uruchamia formularze: czym jest zadanie, gdzie je znaleźć i 
 
 ## Czym jest zadanie
 
-Zadanie to jedno uruchomienie formularza: AnsibleForms rejestruje je wraz ze stanem, extravars i wynikiem, gdy tylko formularz zostanie wysłany.
-
-Każde zadanie przechowuje:
+Zadanie to jedno uruchomienie formularza: AnsibleForms rejestruje je wraz ze stanem, extravars i wynikiem, gdy tylko formularz zostanie wysłany. Każde zadanie przechowuje:
 
 * **formularz**, który uruchomiło, i **użytkownika**, który je uruchomił (z typem użytkownika, np. `local` lub `ldap`);
 * swój **typ zadania** i **stan** oraz **czas rozpoczęcia** i **czas zakończenia**;
@@ -40,8 +38,7 @@ Tymi samymi zadaniami można uruchamiać, śledzić i zarządzać przez [REST AP
 
 ## Strona Zadania
 
-Link **Zadania** w nagłówku otwiera listę wszystkich zadań, od najnowszych (`/jobs/all`). Strona i jej link są widoczne dla użytkowników,
-których rola ustawia [opcję roli](../config/roles.html#role-options) `showJobs`.
+Link **Zadania** w nagłówku otwiera listę wszystkich zadań, od najnowszych (`/jobs/all`). Strona i jej link są widoczne dla użytkowników, których rola ustawia [opcję roli](../config/roles.html#role-options) `showJobs`.
 
 ![Lista zadań](../assets/screenshots/job-log.jpg)
 
@@ -72,16 +69,11 @@ Nad tabelą, w wierszu tytułu:
   czas trwania działającego zadania odlicza się na bieżąco;
 * **Odśwież** przeładowuje listę.
 
-Lista ładuje najnowsze zadania, tyle, ile określa ustawienie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE)
-(**Ustawienia > System > Ogólne**, karta **Zadania**, domyślnie `1000`); jej strony, wyszukiwanie i filtry obejmują te zadania.
+Lista ładuje najnowsze zadania, tyle, ile określa ustawienie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Ustawienia > System > Ogólne**, karta **Zadania**, domyślnie `1000`); jej strony, wyszukiwanie i filtry obejmują te zadania.
 
-Każdą kolumnę można sortować i każda ma własne pole filtra. Zadanie wieloetapowe ma strzałkę tuż przed swoim `form`, która rozwija
-jego kroki; kliknięcie w pozostałą część wiersza otwiera zadanie.
+Każdą kolumnę można sortować i każda ma własne pole filtra. Zadanie wieloetapowe ma strzałkę tuż przed swoim `form`, która rozwija jego kroki; kliknięcie w pozostałą część wiersza otwiera zadanie.
 
-Dzwonek w nagłówku liczy zadania czekające na twoje zatwierdzenie i otwiera listę na **Oczekuje na zatwierdzenie**. Dla użytkowników, którzy widzą
-runnery, liczy także [runnery czekające na zatwierdzenie](../runners/list.html#approving-a-runner), czyli RTE, które poprosiły o dołączenie,
-i otwiera **Połączenia > Runnery**, gdy czekają tylko runnery. Gdy czekają jedne i drugie, otwiera menu z pozycjami **Zadania czekające na zatwierdzenie** i
-**Runnery czekające na zatwierdzenie**, każda z licznikiem.
+Dzwonek w nagłówku liczy zadania czekające na twoje zatwierdzenie i otwiera listę na **Oczekuje na zatwierdzenie**. Dla użytkowników, którzy widzą runnery, liczy także [runnery czekające na zatwierdzenie](../runners/list.html#approving-a-runner), czyli runnery, które poprosiły o dołączenie, i otwiera **Połączenia > Runnery**, gdy czekają tylko runnery. Gdy czekają jedne i drugie, otwiera menu z pozycjami **Zadania czekające na zatwierdzenie** i **Runnery czekające na zatwierdzenie**, każda z licznikiem.
 
 ---
 
@@ -96,9 +88,7 @@ Zadania widoczne dla użytkownika zależą od jego ról:
 | Opcja roli `manageAllJobs` (od 7.3.0) | Każde zadanie i może je przerwać, usunąć i uruchomić ponownie |
 | Każdy inny użytkownik | Własne zadania oraz zadania czekające na zatwierdzenie, które wskazuje jedną z jego ról |
 
-Do wersji 7.2 każdy użytkownik mógł otworzyć dowolne zadanie czekające na zatwierdzenie, łącznie z jego extravars i wynikiem; od wersji 7.3.0 mogą to tylko jego właściciel i
-zatwierdzający. Widzenie zadania nie daje prawa do każdej akcji na nim: przerwanie, usunięcie i ponowne uruchomienie zadania innego użytkownika wymaga administratora lub
-`manageAllJobs`, a `showAllJobLogs` tylko pokazuje zadania. Usuwanie wymaga też `allowJobDeletion`, a ponowne uruchamianie `allowJobRelaunch`.
+Do wersji 7.2 każdy użytkownik mógł otworzyć dowolne zadanie czekające na zatwierdzenie, łącznie z jego extravars i wynikiem; od wersji 7.3.0 mogą to tylko jego właściciel i zatwierdzający. Widzenie zadania nie daje prawa do każdej akcji na nim: przerwanie, usunięcie i ponowne uruchomienie zadania innego użytkownika wymaga administratora lub `manageAllJobs`, a `showAllJobLogs` tylko pokazuje zadania. Usuwanie wymaga też `allowJobDeletion`, a ponowne uruchamianie `allowJobRelaunch`.
 
 ---
 

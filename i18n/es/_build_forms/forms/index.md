@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: c15bc54c122cb62b02501ca9ae4a48de4728751f
 ---
 
 # Formularios
@@ -18,9 +18,7 @@ Define los formularios que rellenan tus usuarios
 
 Para autores de formularios: cómo se escriben los formularios en YAML, desde dónde se cargan y las propiedades de cada tipo de formulario.
 
-Los formularios son el núcleo de AnsibleForms. Cada formulario es una interfaz web que recoge datos del usuario y, con ellos, ejecuta un
-playbook de Ansible, una plantilla de AWX, AAP o Ascender, una plantilla de Semaphore, un job de Rundeck o Jenkins, o un
-[workflow](../workflows/).
+Los formularios son el núcleo de AnsibleForms. Cada formulario es una interfaz web que recoge datos del usuario y, con ellos, ejecuta un playbook de Ansible, una plantilla de AWX, AAP o Ascender, una plantilla de Semaphore, un job de Rundeck o Jenkins, o un [workflow](../workflows/).
 
 Los formularios se definen en archivos YAML dentro de la carpeta de formularios. Cada archivo YAML contiene un solo formulario o una lista de formularios, y puedes usar subcarpetas para organizarlos.
 
@@ -94,8 +92,7 @@ El Designer muestra cada copia, con su rango junto a su nombre. Una copia que no
 
 ## Dónde se ejecuta un formulario
 
-El tipo de un formulario decide en qué clase de [runner](../runners.html) se ejecuta su trabajo: un RTE para `ansible`, un runner de AWX para `awx`,
-`aap` y `ascender`, y un runner de su propio tipo para `semaphore`, `rundeck` y `jenkins`.
+El tipo de un formulario decide en qué clase de [runner](../runners.html) se ejecuta su trabajo: un runner de AnsibleForms para `ansible`, un runner de AWX para `awx`, `aap` y `ascender`, y un runner de su propio tipo para `semaphore`, `rundeck` y `jenkins`.
 
 - `runner: <name>` en el formulario elige por nombre un runner de ese tipo; sin él, el trabajo se ejecuta en el runner predeterminado del tipo.
 - Un runner desactivado en **Conexiones > Runners** hace fallar el trabajo, tanto si el formulario lo nombra como si es el predeterminado. El trabajo
