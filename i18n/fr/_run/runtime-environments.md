@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
+translated_from: 354ee79a0dee885108798c20af3037bb81f6530c
 ---
 
 # Environnements d'exécution
@@ -31,7 +31,7 @@ Chaque page couvre une partie de la vie d'un environnement d'exécution, de son 
 |---|---|
 | [Ce qu'il contient](rte/images.html) | Les trois images publiées, la création de la vôtre, et le contrat que suit un runner |
 | [Dans le concepteur](rte/designer.html) | Définir un environnement d'exécution dans le concepteur, conservé dans git, et le construire |
-| [Le builder](rte/builder.html) | Le builder qui construit, pousse et signe les environnements d'exécution du concepteur |
+| [Builder](rte/builder.html) | Le builder qui construit, pousse et signe les environnements d'exécution du concepteur |
 | [Registres](registries.html) | Les registres de conteneurs vers lesquels les images sont poussées et depuis lesquels elles sont tirées |
 | [Une image par job](rte/job-image.html) | L'image dans laquelle s'exécute un job, les images qu'un runner autorise, et les images privées |
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: O builder
+title: Builder
 parent: Ambientes de execução
 nav_order: 3
-translated_from: 443cb3222b1bc1086d584baf85beb7f47c87573b
+translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
 ---
 
 # O builder RTE

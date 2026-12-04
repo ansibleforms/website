@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
+translated_from: 354ee79a0dee885108798c20af3037bb81f6530c
 ---
 
 # Runtime-omgevingen
@@ -31,7 +31,7 @@ Elke pagina behandelt een deel van het leven van een runtime-omgeving, van wat e
 |---|---|
 | [Wat erin zit](rte/images.html) | De drie gepubliceerde images, er zelf een bouwen, en het contract dat een runner spreekt |
 | [In de Designer](rte/designer.html) | Een runtime-omgeving definiëren in de Designer, bewaard in git, en hem bouwen |
-| [De builder](rte/builder.html) | De builder die de runtime-omgevingen van de Designer bouwt, pusht en ondertekent |
+| [Builder](rte/builder.html) | De builder die de runtime-omgevingen van de Designer bouwt, pusht en ondertekent |
 | [Registries](registries.html) | De containerregistries waarnaar de images worden gepusht en waarvandaan ze worden gepulld |
 | [Een image per job](rte/job-image.html) | In welk image een job draait, de images die een runner toestaat, en privé-images |
 

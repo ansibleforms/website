@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
+translated_from: 354ee79a0dee885108798c20af3037bb81f6530c
 ---
 
 # 运行时环境

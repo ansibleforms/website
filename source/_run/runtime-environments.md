@@ -30,7 +30,7 @@ Each page covers one part of a runtime environment's life, from what is in it to
 |---|---|
 | [What's in one](rte/images.html) | The three published images, building one of your own, and the contract a runner speaks |
 | [In the Designer](rte/designer.html) | Defining a runtime environment in the Designer, kept in git, and building it |
-| [The builder](rte/builder.html) | The builder that builds, pushes and signs the Designer's runtime environments |
+| [Builder](rte/builder.html) | The builder that builds, pushes and signs the Designer's runtime environments |
 | [Registries](registries.html) | The container registries the images are pushed to and pulled from |
 | [An image per job](rte/job-image.html) | Which image a job runs in, the images a runner allows, and private images |
 

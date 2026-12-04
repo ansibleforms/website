@@ -1,6 +1,6 @@
 ---
 layout: default
-title: The builder
+title: Builder
 parent: Runtime environments
 nav_order: 3
 ---

@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
+translated_from: 354ee79a0dee885108798c20af3037bb81f6530c
 ---
 
 # Entornos de ejecución
@@ -31,7 +31,7 @@ Cada página cubre una parte de la vida de un entorno de ejecución, desde lo qu
 |---|---|
 | [Qué contiene](rte/images.html) | Las tres imágenes publicadas, construir una propia, y el contrato que habla un runner |
 | [En el Diseñador](rte/designer.html) | Definir un entorno de ejecución en el Diseñador, guardado en git, y construirlo |
-| [El builder](rte/builder.html) | El builder que construye, sube y firma los entornos de ejecución del Diseñador |
+| [Builder](rte/builder.html) | El builder que construye, sube y firma los entornos de ejecución del Diseñador |
 | [Registros](registries.html) | Los registros de contenedores a los que se suben las imágenes y de los que se descargan |
 | [Una imagen por trabajo](rte/job-image.html) | En qué imagen se ejecuta un trabajo, las imágenes que permite un runner, e imágenes privadas |
 

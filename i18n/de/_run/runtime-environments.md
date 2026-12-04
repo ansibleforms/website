@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
+translated_from: 354ee79a0dee885108798c20af3037bb81f6530c
 ---
 
 # Laufzeitumgebungen
@@ -31,7 +31,7 @@ Jede Seite behandelt einen Teil des Lebens einer Laufzeitumgebung, von ihrem Inh
 |---|---|
 | [Was darin steckt](rte/images.html) | Die drei veröffentlichten Images, der Bau eines eigenen und der Vertrag, den ein Runner spricht |
 | [Im Designer](rte/designer.html) | Eine Laufzeitumgebung im Designer definieren, in git aufbewahrt, und sie bauen |
-| [Der Builder](rte/builder.html) | Der Builder, der die Laufzeitumgebungen des Designers baut, pusht und signiert |
+| [Builder](rte/builder.html) | Der Builder, der die Laufzeitumgebungen des Designers baut, pusht und signiert |
 | [Registries](registries.html) | Die Container-Registries, in die die Images gepusht und aus denen sie gezogen werden |
 | [Ein Image pro Job](rte/job-image.html) | In welchem Image ein Job läuft, die Images, die ein Runner erlaubt, und private Images |
 

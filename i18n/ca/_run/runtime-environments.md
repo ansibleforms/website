@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
+translated_from: 354ee79a0dee885108798c20af3037bb81f6530c
 ---
 
 # Entorns d'execució
@@ -31,7 +31,7 @@ Cada pàgina cobreix una part de la vida d'un entorn d'execució, des del que co
 |---|---|
 | [Què hi ha dins](rte/images.html) | Les tres imatges publicades, construir-ne una de pròpia, i el contracte que parla un runner |
 | [Al Dissenyador](rte/designer.html) | Definir un entorn d'execució al Dissenyador, desat a git, i compilar-lo |
-| [El builder](rte/builder.html) | El builder que construeix, puja i signa els entorns d'execució del Dissenyador |
+| [Builder](rte/builder.html) | El builder que construeix, puja i signa els entorns d'execució del Dissenyador |
 | [Registres](registries.html) | Els registres de contenidors on es pugen les imatges i d'on es baixen |
 | [Una imatge per tasca](rte/job-image.html) | En quina imatge s'executa una tasca, les imatges que permet un runner, i les imatges privades |
 
