@@ -5,7 +5,7 @@ nav_order: 9
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 8717ce3c1c2a1c083fe12a9d6c415dd7e7babb06
+translated_from: 71e43658efadd139359a85ea5e655c7b54700809
 ---
 
 # Variables d'entorn
@@ -34,30 +34,17 @@ El servidor llegeix cada variable de la primera d'aquestes fonts que la defineix
    `FORCE_DOTENV=1`), a la pràctica quan s'executa [des del codi font](../installation/from-source.html) en mode de desenvolupament.
 4. **El valor predeterminat integrat**, que apareix a les taules de cada grup.
 
-Les pàgines de configuració, a **Configuració > General**, mostren el valor vigent i desen els canvis a `persistent/.env`. Moltes variables
-s'apliquen tan bon punt es desen; les altres es desen però necessiten un reinici, i la pàgina les llista després de desar. Una variable definida a
-l'entorn del procés no s'hi pot canviar: la pàgina la mostra com a *Definit a l'entorn, així que no es pot canviar aquí.*
-Algunes variables, com ara `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, no es poden canviar mai des de la pàgina.
+Les pàgines de configuració, a **Configuració > General**, mostren el valor vigent i desen els canvis a `persistent/.env`. Moltes variables s'apliquen tan bon punt es desen; les altres es desen però necessiten un reinici, i la pàgina les llista després de desar. Una variable definida a l'entorn del procés no s'hi pot canviar: la pàgina la mostra com a *Definit a l'entorn, així que no es pot canviar aquí.* Algunes variables, com ara `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, no es poden canviar mai des de la pàgina.
 
-Les variables que llegeix un RTE, com ara `AF_ROLE`, `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, no són a les pàgines de configuració: el controlador
-no les utilitza, així que defineix-les a l'entorn on s'executa l'RTE. Les variables `RTE_*` que llegeix el mateix controlador,
-`RTE_QUEUE_MINUTES` i `RTE_FILES_MAX_MB`, són l'excepció i continuen a les pàgines. Quatre variables de l'RTE, `RTE_MAX_JOBS`,
-`RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, es poden definir per a cada RTE a la seva pàgina de runner, on un valor guanya a la
-variable (vegeu [La pestanya Configuració](../runners/runner-page.html#the-settings-tab)).
+Les variables que llegeix un [runner](../rte/runner/settings.html), com ara `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, i `AF_ROLE` per al runner de Node, no són a les pàgines de configuració: el controlador no les utilitza, així que defineix-les a l'entorn on s'executa el runner. Les variables `RTE_*` que llegeix el mateix controlador, `RTE_QUEUE_MINUTES` i `RTE_FILES_MAX_MB`, són l'excepció i continuen a les pàgines. Quatre variables del runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, es poden definir per a cada runner a la seva pàgina, on un valor guanya a la variable (vegeu [La pestanya Configuració](../runners/runner-page.html#the-settings-tab)).
 
-Amb [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` les pàgines només mostren els valors i el desament es rebutja. Fes-lo servir
-quan l'entorn es declara en un manifest, tal com es descriu a [Edició i auditoria](../seed/environment-and-audit.html).
+Amb [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` les pàgines només mostren els valors i el desament es rebutja. Fes-lo servir quan l'entorn es declara en un manifest, tal com es descriu a [Edició i auditoria](../seed/environment-and-audit.html).
 
-La [llavor de configuració](../seed/) no defineix cap variable d'entorn. Declara objectes que es desen a la base de dades, i les
-referències `${ENV_VAR}` que conté es resolen a partir de l'entorn del servidor en execució.
+La [llavor de configuració](../seed/) no defineix cap variable d'entorn. Declara objectes que es desen a la base de dades, i les referències `${ENV_VAR}` que conté es resolen a partir de l'entorn del servidor en execució.
 
-Algunes variables només es llegeixen de l'entorn i no són a les taules: `MANAGED_ENV_PATH` i `FORCE_DOTENV`, descrites
-més amunt, i les variables de proxy del sistema `HTTPS_PROXY` i `NO_PROXY` (també es llegeixen en minúscules). Un RTE sortint truca a l'aplicació a través de
-`HTTPS_PROXY`, i un RTE entrant hi envia la seva crida de registre, tret que el host de l'aplicació sigui a `NO_PROXY` (noms de host,
-sufixos `.domain`, o `*` per a tots els hosts).
+Algunes variables només es llegeixen de l'entorn i no són a les taules: `MANAGED_ENV_PATH` i `FORCE_DOTENV`, descrites més amunt, i les variables de proxy del sistema `HTTPS_PROXY` i `NO_PROXY` (també es llegeixen en minúscules). Un runner sortint truca al controlador a través de `HTTPS_PROXY`, i un runner entrant hi envia la seva crida de registre, tret que el host del controlador sigui a `NO_PROXY` (noms de host, sufixos `.domain`, o `*` per a tots els hosts).
 
-Les variables marcades amb <span class="af-badge af-badge-secret">Secret</span> contenen una contrasenya, un token o una clau: mantén-les fora del control
-de versions, per exemple en un Secret de Kubernetes o en un fitxer `.env` que no es faci commit.
+Les variables marcades amb <span class="af-badge af-badge-secret">Secret</span> contenen una contrasenya, un token o una clau: mantén-les fora del control de versions, per exemple en un Secret de Kubernetes o en un fitxer `.env` que no es faci commit.
 
 ---
 

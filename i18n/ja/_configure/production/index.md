@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
+translated_from: d923db975c9b3889befd2d3386dc7cd95042c1ac
 ---
 
 # 本番環境での運用
@@ -21,9 +21,7 @@ translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
 
 ## 本番稼働の前に
 
-既定値を使えばインスタンスをすぐに動かせますが、その中には最初に試すためだけのものもいくつかあります。AnsibleForms は
-`ENCRYPTION_SECRET` または `ACCESS_TOKEN_SECRET` が設定されていないと起動時に `[SECURITY]` の警告をログに記録し、
-**ステータス** ページではバックアップ、保持期間の設定、式のサニタイザーについて報告します。
+既定値を使えばインスタンスをすぐに動かせますが、その中には最初に試すためだけのものもいくつかあります。AnsibleForms は `ENCRYPTION_SECRET` または `ACCESS_TOKEN_SECRET` が設定されていないと起動時に `[SECURITY]` の警告をログに記録し、**ステータス** ページではバックアップ、保持期間の設定、式のサニタイザーについて報告します。
 
 ---
 
@@ -55,5 +53,5 @@ translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
 | [リバースプロキシ](reverse-proxy.html) | Nginx、Traefik、Apache の背後で、ルートまたはサブパスの下に AnsibleForms を公開します |
 | [バックアップ](backups.html) | 夜間バックアップ、その内容、リストア、ほかに保持すべきもの |
 | [ログ](logs.html) | ログファイル、syslog、監査証跡、ジョブと監査エントリの保持期間 |
-| [スケーリング](scaling.html) | ワーカーを伴う複数のアプリノード。RTE には専用のセクション [AnsibleForms ランナー](../rte/runner/) があります |
+| [スケーリング](scaling.html) | ワーカーを伴う複数のアプリノード。ランナーには専用のセクション [AnsibleForms ランナー](../rte/runner/) があります |
 | [監視](monitoring.html) | ヘルスプローブ、Prometheus メトリクス、ステータスページ |

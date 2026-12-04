@@ -5,7 +5,7 @@ nav_order: 9
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 8717ce3c1c2a1c083fe12a9d6c415dd7e7babb06
+translated_from: 71e43658efadd139359a85ea5e655c7b54700809
 ---
 
 # Variables de entorno
@@ -34,30 +34,17 @@ El servidor lee cada variable de la primera de estas fuentes que la define, así
    `FORCE_DOTENV=1`), en la práctica al ejecutar [desde el código fuente](../installation/from-source.html) en modo de desarrollo.
 4. **El valor predeterminado integrado**, que aparece en las tablas de cada grupo.
 
-Las páginas de configuración, en **Configuración > General**, muestran el valor vigente y guardan los cambios en `persistent/.env`. Muchas variables
-se aplican en cuanto se guardan; las demás se guardan pero necesitan un reinicio, y la página las lista tras guardar. Una variable definida en
-el entorno del proceso no se puede cambiar ahí: la página la muestra como *Definida en el entorno, no se puede cambiar aquí.*
-Algunas variables, como `ENCRYPTION_SECRET` y `ACCESS_TOKEN_SECRET`, no se pueden cambiar nunca desde la página.
+Las páginas de configuración, en **Configuración > General**, muestran el valor vigente y guardan los cambios en `persistent/.env`. Muchas variables se aplican en cuanto se guardan; las demás se guardan pero necesitan un reinicio, y la página las lista tras guardar. Una variable definida en el entorno del proceso no se puede cambiar ahí: la página la muestra como *Definida en el entorno, no se puede cambiar aquí.* Algunas variables, como `ENCRYPTION_SECRET` y `ACCESS_TOKEN_SECRET`, no se pueden cambiar nunca desde la página.
 
-Las variables que lee un RTE, como `AF_ROLE`, `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, no están en las páginas de configuración: el
-controlador no las usa, así que defínelas en el entorno donde se ejecuta el RTE. Las variables `RTE_*` que lee el propio controlador,
-`RTE_QUEUE_MINUTES` y `RTE_FILES_MAX_MB`, son la excepción y siguen en las páginas. Cuatro variables del RTE, `RTE_MAX_JOBS`,
-`RTE_CACHE_MB`, `RTE_FILES` y `RTE_DRAIN_SECONDS`, se pueden definir por RTE en su página de runner, donde un valor gana a la
-variable (consulta [La pestaña Configuración](../runners/runner-page.html#the-settings-tab)).
+Las variables que lee un [runner](../rte/runner/settings.html), como `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, y `AF_ROLE` para el runner de Node, no están en las páginas de configuración: el controlador no las usa, así que defínelas en el entorno donde se ejecuta el runner. Las variables `RTE_*` que lee el propio controlador, `RTE_QUEUE_MINUTES` y `RTE_FILES_MAX_MB`, son la excepción y siguen en las páginas. Cuatro variables del runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` y `RTE_DRAIN_SECONDS`, se pueden definir por runner en su página, donde un valor gana a la variable (consulta [La pestaña Configuración](../runners/runner-page.html#the-settings-tab)).
 
-Con [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` las páginas solo muestran los valores y se rechaza el guardado. Úsalo
-cuando el entorno se declara en un manifiesto, como se describe en [Edición y auditoría](../seed/environment-and-audit.html).
+Con [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` las páginas solo muestran los valores y se rechaza el guardado. Úsalo cuando el entorno se declara en un manifiesto, como se describe en [Edición y auditoría](../seed/environment-and-audit.html).
 
-La [semilla de configuración](../seed/) no define variables de entorno. Declara objetos que se guardan en la base de datos, y las
-referencias `${ENV_VAR}` que contiene se resuelven a partir del entorno del servidor en ejecución.
+La [semilla de configuración](../seed/) no define variables de entorno. Declara objetos que se guardan en la base de datos, y las referencias `${ENV_VAR}` que contiene se resuelven a partir del entorno del servidor en ejecución.
 
-Algunas variables solo se leen del entorno y no están en las tablas: `MANAGED_ENV_PATH` y `FORCE_DOTENV`, descritas
-arriba, y las variables de proxy del sistema `HTTPS_PROXY` y `NO_PROXY` (también se leen en minúsculas). Un RTE outbound llama a la aplicación a través de
-`HTTPS_PROXY`, y un RTE inbound envía su llamada de registro a través de él, salvo que el host de la aplicación esté en `NO_PROXY` (nombres de host,
-sufijos `.domain`, o `*` para todos los hosts).
+Algunas variables solo se leen del entorno y no están en las tablas: `MANAGED_ENV_PATH` y `FORCE_DOTENV`, descritas arriba, y las variables de proxy del sistema `HTTPS_PROXY` y `NO_PROXY` (también se leen en minúsculas). Un runner saliente llama al controlador a través de `HTTPS_PROXY`, y un runner entrante envía su llamada de registro a través de él, salvo que el host del controlador esté en `NO_PROXY` (nombres de host, sufijos `.domain`, o `*` para todos los hosts).
 
-Las variables marcadas como <span class="af-badge af-badge-secret">Secreto</span> contienen una contraseña, un token o una clave: mantenlas fuera del control
-de versiones, por ejemplo en un Secret de Kubernetes o en un archivo `.env` que no se haga commit.
+Las variables marcadas como <span class="af-badge af-badge-secret">Secreto</span> contienen una contraseña, un token o una clave: mantenlas fuera del control de versiones, por ejemplo en un Secret de Kubernetes o en un archivo `.env` que no se haga commit.
 
 ---
 
