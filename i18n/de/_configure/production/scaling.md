@@ -38,7 +38,7 @@ Bis 7.7 hieß die Rolle `controller` `app`. Ab 7.8.0 ist `AF_ROLE=app` veraltet 
 
 ## Die RTE
 
-Die RTE, die Laufzeitumgebung, die die Playbooks ausführt, hat einen eigenen Abschnitt: [Laufzeitumgebungen](../rte/). Er behandelt, wie eine RTE
+Die RTE, die Laufzeitumgebung, die die Playbooks ausführt, hat einen eigenen Abschnitt: [Laufzeitumgebungen](../rte/runner/). Er behandelt, wie eine RTE
 einen Job ausführt, [ihre Images](../rte/images.html), [wie man eine betreibt](../rte/run.html), [mehrere RTEs](../rte/several.html) als Runner oder
 Replikate und [eine RTE in einem anderen Rechenzentrum](../rte/another-datacenter.html).
 

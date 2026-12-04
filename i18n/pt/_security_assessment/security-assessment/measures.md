@@ -33,7 +33,7 @@ As partes e o que cada uma contém:
 | Ambiente de execução (RTE) | Executa os playbooks, no seu próprio contentor | Os ficheiros das tarefas que executa, e os segredos de uma tarefa só enquanto essa tarefa corre |
 | Pasta persistente | A configuração, os formulários, os playbooks e os ficheiros carregados | Os ficheiros que os formulários e os playbooks usam |
 
-Consulte [Como funciona](../how-it-works.html) para ter a visão completa, e [RTE](../rte/) para o ambiente de execução.
+Consulte [Como funciona](../how-it-works.html) para ter a visão completa, e [RTE](../rte/runner/) para o ambiente de execução.
 
 ---
 

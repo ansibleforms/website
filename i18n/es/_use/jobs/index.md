@@ -79,7 +79,7 @@ Cada columna se puede ordenar y tiene su propio campo de filtro. Un trabajo mult
 sus pasos; un clic en el resto de la fila abre el trabajo.
 
 La campana de la cabecera cuenta los trabajos que esperan tu aprobación y abre la lista en **Esperando aprobación**. Para los usuarios que pueden ver
-los runners, cuenta también los [runners pendientes de aprobación](../runners/registration.html#approving-an-rte), RTE que pidieron unirse,
+los runners, cuenta también los [runners pendientes de aprobación](../runners/list.html#approving-a-runner), RTE que pidieron unirse,
 y abre **Conexiones > Runners** cuando solo esperan runners. Si esperan ambos, abre un menú, **Trabajos pendientes de aprobación** y
 **Runners pendientes de aprobación**, cada uno con su contador.
 

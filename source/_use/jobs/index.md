@@ -78,7 +78,7 @@ Each column can be sorted and has its own filter field. A multistep job has an a
 its steps; a click on the rest of a row opens the job.
 
 The bell in the header counts the jobs waiting for your approval and opens the list on **Waiting for approval**. For the users who can see
-the runners, it also counts the [runners waiting for approval](../runners/registration.html#approving-an-rte), RTEs that asked to join,
+the runners, it also counts the [runners waiting for approval](../runners/list.html#approving-a-runner), RTEs that asked to join,
 and opens **Connections > Runners** when only runners wait. With both waiting, it opens a menu, **Jobs waiting for approval** and
 **Runners waiting for approval**, each with its count.
 

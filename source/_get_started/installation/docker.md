@@ -231,7 +231,7 @@ podman ps
 
 The app listens on port `8000`, over HTTP unless you set `HTTPS=1`. The RTE is not published on the host: only the app dials it, inside
 the network. `--stop-timeout 30` gives the RTE time to let its running playbooks end on a stop (see
-[Run an RTE](../rte/run.html) for the RTE settings and for building an RTE of your own).
+[The Node runner](../rte/run.html) for the RTE settings and for building an RTE of your own).
 
 ---
 

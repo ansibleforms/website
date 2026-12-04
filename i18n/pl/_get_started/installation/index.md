@@ -45,7 +45,7 @@ Aby przenieść istniejącą instalację na nowsze wydanie, zobacz [Aktualizacja
 
 Każda metoda uruchamia jedno RTE obok aplikacji, czyli kontener (lub usługę), który uruchamia playbooki. Aby dodać kolejne, na innym hoście lub w innym
 centrum danych, zainstaluj Runner [instalatorem](installer.html#a-runner): łączy się on z AnsibleForms przez jeden WebSocket (wychodzący, zobacz
-[Tryby](../rte/modes.html)) i nie przechowuje poświadczeń do bazy danych. Zobacz też [Środowiska uruchomieniowe](../rte/) i ich runbook
+[Tryby](../rte/modes.html)) i nie przechowuje poświadczeń do bazy danych. Zobacz też [Środowiska uruchomieniowe](../rte/runner/) i ich runbook
 [RTE w innym centrum danych](../rte/another-datacenter.html).
 
 ---

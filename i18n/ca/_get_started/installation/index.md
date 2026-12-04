@@ -45,7 +45,7 @@ Per passar una instal·lació existent a una versió més nova, consulta [Actual
 
 Cada mètode executa un RTE al costat de l'aplicació, el contenidor (o servei) que executa els playbooks. Per afegir-ne un altre, en un altre host o en un altre
 centre de dades, instal·la un Runner amb l'[instal·lador](installer.html#a-runner): truca a AnsibleForms a través d'un WebSocket (outbound, consulta
-[Modes](../rte/modes.html)) i no té credencials de la base de dades. Consulta també [Entorns d'execució](../rte/) i el seu runbook
+[Modes](../rte/modes.html)) i no té credencials de la base de dades. Consulta també [Entorns d'execució](../rte/runner/) i el seu runbook
 [Un RTE en un altre centre de dades](../rte/another-datacenter.html).
 
 ---

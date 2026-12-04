@@ -55,6 +55,6 @@ Cada tema té la seva pròpia pàgina; la protecció de la instància es tracta 
 | [Proxy invers](reverse-proxy.html) | Publicar AnsibleForms darrere de Nginx, Traefik o Apache, a l'arrel o sota un subcamí |
 | [Còpies de seguretat](backups.html) | Còpies nocturnes, què contenen, restauracions, i què més cal conservar |
 | [Registres](logs.html) | Fitxers de registre, syslog, el rastre d'auditoria, i la retenció de tasques i entrades d'auditoria |
-| [Escalat](scaling.html) | Diversos nodes d'aplicació amb un worker; l'RTE té la seva pròpia secció, [Entorns d'execució](../rte/) |
+| [Escalat](scaling.html) | Diversos nodes d'aplicació amb un worker; l'RTE té la seva pròpia secció, [Entorns d'execució](../rte/runner/) |
 | [Supervisió](monitoring.html) | Sondes de salut, mètriques de Prometheus i la pàgina Estat |
 

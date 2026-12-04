@@ -323,7 +323,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Installs only the Runner: no app, no MySQL, no Service, no Ingress |
 | `runner.appUrl` | The app's address as people open it, with its `BASE_URL` if any. Required |
 | `runner.name` | The runner name it joins as (`RTE_NAME`). Empty: the release name |
-| `runner.joinToken` | A [join token](../runners/registration.html#join-tokens) made with the app's API, read on the first start to approve the Runner at once |
+| `runner.joinToken` | A [join token](../runners/list.html#join-tokens) made with the app's API, read on the first start to approve the Runner at once |
 | `runner.appTlsVerify` | `false` accepts the app's self-signed certificate (`APP_TLS_VERIFY=0`), inside one trusted network only |
 | `containers.rte.podPerJob.enabled` | `true` (the default) runs the [RTE Runner](../rte/runner/) in Go, a pod per job; `false` the Node RTE |
 
@@ -361,7 +361,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | Installs only the builder: no app, no MySQL, no RTE, no Service, no Ingress |
 | `builder.appUrl` | The app's address as people open it, with its `BASE_URL` if any (`CONTROLLER_URL`). Required |
 | `builder.name` | The builder name it joins as (`RTE_NAME`). Empty: the release name |
-| `builder.joinToken` | A [join token](../runners/registration.html#join-tokens) made with the app's API, read on the first start to approve the builder at once |
+| `builder.joinToken` | A [join token](../runners/list.html#join-tokens) made with the app's API, read on the first start to approve the builder at once |
 | `builder.appTlsVerify` | `false` accepts the app's self-signed certificate (`CONTROLLER_TLS_VERIFY=0`), inside one trusted network only |
 | `builder.token`, `builder.existingTokenSecret` | Its own token, 16 characters or more, or a Secret that holds it. Empty: generated once and kept in `<release>-keys` |
 | `builder.buildkitHost` | Another BuildKit to build with (`BUILDKIT_HOST`). Empty: its own rootless buildkitd |

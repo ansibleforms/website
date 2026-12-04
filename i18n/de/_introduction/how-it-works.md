@@ -126,7 +126,7 @@ Die Komponenten im Diagramm haben jeweils eine eigene Rolle:
 | **Browser** | Die Vue-Webanwendung: die Formulare, der [Designer](gui/designer-and-git.html), die Job-Historie und die Einstellungen |
 | **AnsibleForms-Server** | Wertet die Formulare aus, zeichnet die Jobs auf, führt die Workflows und die Zeitpläne aus, übergibt jeden Job an seinen Runner und verfolgt ihn, und stellt die [REST-API](api/) bereit |
 | **Runner** | Wo Jobs laufen, hinzugefügt unter **Verbindungen > Runner**: ein Formular nennt einen mit `runner: <name>` oder verwendet den Standard-Runner seines Typs (siehe [Runner](runners.html)) |
-| **RTE-Container** | Ein oder mehrere Container mit Laufzeitumgebung, derselbe Server mit `AF_ROLE=rte` gestartet: jeder führt `ansible-playbook` für [Ansible-Formulare](forms/ansible.html) aus, mit den Python-Bibliotheken und Collections seines Images, und sendet die Ausgabe und den Endstatus über einen WebSocket an den Server zurück, ohne Datenbank-Anmeldedaten (siehe [Wie die RTE läuft](rte/#how-the-rte-runs)) |
+| **RTE-Container** | Ein oder mehrere Container mit Laufzeitumgebung, derselbe Server mit `AF_ROLE=rte` gestartet: jeder führt `ansible-playbook` für [Ansible-Formulare](forms/ansible.html) aus, mit den Python-Bibliotheken und Collections seines Images, und sendet die Ausgabe und den Endstatus über einen WebSocket an den Server zurück, ohne Datenbank-Anmeldedaten (siehe [Wie die RTE läuft](rte/run.html#how-it-runs-a-job)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runner für Vorlagen und Jobs: [AWX-Formulare](forms/awx.html) starten eine Job- oder Workflow-Vorlage, Formulare für [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) und [Jenkins](forms/jenkins.html) starten einen ihrer Jobs, und der Server verfolgt seine Ausgabe |
 | **MySQL / MariaDB** | Enthält die Jobs und ihre Ausgabe, die Benutzer, die Anmeldedaten und die Verbindungen; nur der Server liest und schreibt sie |
 | **Persistenter Ordner** | Enthält `config.yaml`, die Formulardateien, die Playbooks, die Protokolle und die Backups |
@@ -164,7 +164,7 @@ Ein Start durchläuft dieselben Schritte, ob er aus dem Browser oder über die [
 5. **Genehmigen** : ein Formular mit einem [`approval`](forms/approval.html)-Punkt wartet, bis ein Genehmiger den Job annimmt
 6. **Anmeldedaten** : für ein Playbook liest die App (nie die RTE) die Anmeldedaten des Formulars aus der Datenbank oder einem [Secret Store](secret-stores/)
 7. **Ausführen** : der Job geht an seinen Runner, den, den das Formular mit `runner:` nennt, oder den Standard seines Typs. Für ein Playbook sendet die App den Job über den
-   WebSocket der RTE an ihre RTE, mit den für sie versiegelten Anmeldedaten, und die RTE führt `ansible-playbook` aus (siehe [Wie die RTE läuft](rte/#how-the-rte-runs)),
+   WebSocket der RTE an ihre RTE, mit den für sie versiegelten Anmeldedaten, und die RTE führt `ansible-playbook` aus (siehe [Wie die RTE läuft](rte/run.html#how-it-runs-a-job)),
    und AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins führt eine Vorlage oder einen Job aus. Ein [Workflow](workflows/) führt seine Knoten aus, jeden als
    eigenen Job auf seinem eigenen Runner
 8. **Verfolgen** : der Server speichert die Ausgabe in der Datenbank, sobald sie ankommt, bei einem Playbook von der RTE über ihren Socket gesendet, oder von den

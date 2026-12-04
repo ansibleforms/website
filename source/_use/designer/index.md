@@ -44,7 +44,7 @@ Each section edits one kind of file, kept locally or in a [repository](../reposi
 | **Playbooks** | The playbooks that forms and workflows run: the first playbooks repository's, then each other one in a folder named after it |
 | **Inventories** | The inventories: `inventory.yaml`, `group_vars` and `host_vars` |
 | **Workflows** | The [workflow](../workflows/) files |
-| **Runtime environments** | The [runtime environments](../rte/images.html#build-it-in-the-designer) a builder builds, from 7.9.0 |
+| **Runtime environments** | The [runtime environments](../rte/designer.html#build-it-in-the-designer) a builder builds, from 7.9.0 |
 
 Every section lists its files in a file explorer beside its editor and opens the first one; a section with no files yet says so.
 

@@ -126,7 +126,7 @@ De onderdelen in het diagram hebben elk een eigen rol:
 | **Browser** | De Vue-webapplicatie: de formulieren, de [Designer](gui/designer-and-git.html), de jobgeschiedenis en de instellingen |
 | **AnsibleForms-server** | Evalueert de formulieren, legt de jobs vast, voert de workflows en de planningen uit, geeft elke job aan zijn runner en volgt hem, en biedt de [REST API](api/) aan |
 | **Runners** | Waar jobs draaien, toegevoegd onder **Verbindingen > Runners**: een formulier noemt er een met `runner: <name>`, of gebruikt de standaardrunner van zijn type (zie [Runners](runners.html)) |
-| **RTE-containers** | Een of meer containers met een runtime-omgeving, dezelfde server gestart met `AF_ROLE=rte`: elk voert `ansible-playbook` uit voor [ansible-formulieren](forms/ansible.html), met de python-bibliotheken en collections van zijn image, en stuurt de uitvoer en de eindstatus terug naar de server over één WebSocket, zonder database-inloggegevens (zie [Hoe de RTE draait](rte/#how-the-rte-runs)) |
+| **RTE-containers** | Een of meer containers met een runtime-omgeving, dezelfde server gestart met `AF_ROLE=rte`: elk voert `ansible-playbook` uit voor [ansible-formulieren](forms/ansible.html), met de python-bibliotheken en collections van zijn image, en stuurt de uitvoer en de eindstatus terug naar de server over één WebSocket, zonder database-inloggegevens (zie [Hoe de RTE draait](rte/run.html#how-it-runs-a-job)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners voor templates en jobs: [AWX-formulieren](forms/awx.html) starten een job- of workflowtemplate, formulieren voor [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) en [Jenkins](forms/jenkins.html) starten een van hun jobs, en de server volgt de uitvoer |
 | **MySQL / MariaDB** | Bevat de jobs en hun uitvoer, de gebruikers, de referenties en de verbindingen; alleen de server leest en schrijft erin |
 | **Persistente map** | Bevat `config.yaml`, de formulierbestanden, de playbooks, de logs en de back-ups |
@@ -164,7 +164,7 @@ Een start doorloopt dezelfde stappen, of hij nu uit de browser komt of uit de [R
 5. **Goedkeuren** : een formulier met een [`approval`](forms/approval.html)-punt wacht tot een goedkeurder de job accepteert
 6. **Referenties** : voor een playbook leest de app (nooit de RTE) de referenties van het formulier uit de database of een [secret store](secret-stores/)
 7. **Uitvoeren** : de job gaat naar zijn runner, de runner die het formulier met `runner:` noemt of de standaard van zijn type. Voor een playbook stuurt de app de job naar zijn
-   RTE over de WebSocket van de RTE, met de referenties voor die RTE verzegeld, en de RTE voert `ansible-playbook` uit (zie [Hoe de RTE draait](rte/#how-the-rte-runs)),
+   RTE over de WebSocket van de RTE, met de referenties voor die RTE verzegeld, en de RTE voert `ansible-playbook` uit (zie [Hoe de RTE draait](rte/run.html#how-it-runs-a-job)),
    en AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins voert een template of een job uit. Een [workflow](workflows/) voert zijn nodes uit, elk als een
    eigen job op een eigen runner
 8. **Volgen** : de server slaat de uitvoer in de database op zodra die binnenkomt, voor een playbook door de RTE over zijn socket gestuurd, of gelezen van de

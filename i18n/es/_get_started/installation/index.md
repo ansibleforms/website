@@ -45,7 +45,7 @@ Para pasar una instalación existente a una versión más reciente, consulta [Ac
 
 Todos los métodos ejecutan un RTE junto a la aplicación, el contenedor (o servicio) que ejecuta los playbooks. Para añadir otro, en otro host o en otro
 centro de datos, instala un Runner con el [instalador](installer.html#a-runner): se conecta a AnsibleForms por un único WebSocket (saliente, consulta
-[Modos](../rte/modes.html)) y no guarda credenciales de base de datos. Consulta también [Entornos de ejecución](../rte/) y su guía
+[Modos](../rte/modes.html)) y no guarda credenciales de base de datos. Consulta también [Entornos de ejecución](../rte/runner/) y su guía
 [Un RTE en otro centro de datos](../rte/another-datacenter.html).
 
 ---

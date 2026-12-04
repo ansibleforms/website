@@ -29,7 +29,7 @@ Els termes que es fan servir en aquesta documentació:
 | **[Magatzem de secrets](secret-stores/)** | Una connexió a HashiCorp Vault o CyberArk que proporciona l'usuari i la contrasenya d'una credencial |
 | **[Tasca](gui/forms-and-jobs.html)** | Una execució d'un formulari, amb el seu estat, les seves extravars i la seva sortida, que es conserva a l'historial de tasques |
 | **[Runner](runners.html)** | On s'executa una tasca, afegit a **Connexions > Runners**: `rte` per a playbooks, `awx` (AWX, o la variant `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` per a plantilles i jobs. Un formulari en tria un amb `runner:`, o s'executa al runner `rte` (playbooks) o `awx` (plantilles) predeterminat |
-| **[RTE](rte/)** | Un entorn d'execució (runtime environment): el servidor d'AnsibleForms iniciat amb `AF_ROLE=rte` al seu propi contenidor, al costat de python i ansible, que executa els playbooks d'un runner de tipus `rte` |
+| **[RTE](rte/runner/)** | Un entorn d'execució (runtime environment): el servidor d'AnsibleForms iniciat amb `AF_ROLE=rte` al seu propi contenidor, al costat de python i ansible, que executa els playbooks d'un runner de tipus `rte` |
 | **[Punt d'aprovació](forms/approval.html)** | Una pausa en una tasca fins que un usuari amb un rol d'aprovació l'aprova o la rebutja |
 | **[Workflow](workflows/)** | Un graf de playbooks, aprovacions i altres workflows enllaçats en cas d'èxit, en cas d'error o sempre, amb la sintaxi d'AWX |
 | **[Formulari de diversos passos](forms/multistep.html)** | Obsolet des de la 7: un formulari que executa diversos playbooks o plantilles en seqüència; el substitueix un workflow |

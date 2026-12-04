@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-O seed lê `RTE_TOKEN` do ambiente da aplicação. Consulte [Runners](runners.html) e [Ambientes de execução](rte/).
+O seed lê `RTE_TOKEN` do ambiente da aplicação. Consulte [Runners](runners.html) e [Ambientes de execução](rte/runner/).
 
 {: .warning }
 > **O mesmo contrato para a aplicação e para o RTE** A aplicação resolve as credenciais de uma tarefa e entrega-as ao RTE seladas para

@@ -33,7 +33,7 @@ Les parts i què conté cadascuna:
 | Entorn d'execució (RTE) | Executa els playbooks, en el seu propi contenidor | Els fitxers de les tasques que executa, i els secrets d'una tasca només mentre aquesta s'executa |
 | Carpeta persistent | La configuració, els formularis, els playbooks i les pujades | Els fitxers que fan servir els formularis i els playbooks |
 
-Consulta [Com funciona](../how-it-works.html) per veure el conjunt, i [RTE](../rte/) per a l'entorn d'execució.
+Consulta [Com funciona](../how-it-works.html) per veure el conjunt, i [RTE](../rte/runner/) per a l'entorn d'execució.
 
 ---
 

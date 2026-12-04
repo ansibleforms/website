@@ -134,7 +134,7 @@ runners:
       is_default: true
 ```
 
-シードは `RTE_TOKEN` をアプリの環境から読み取ります。 [ランナー](runners.html) と [ランタイム環境](rte/) を参照してください。
+シードは `RTE_TOKEN` をアプリの環境から読み取ります。 [ランナー](runners.html) と [ランタイム環境](rte/runner/) を参照してください。
 
 {: .warning }
 > **アプリと RTE は同じコントラクト** アプリはジョブの認証情報を解決し、その RTE 用に封をして RTE に渡します

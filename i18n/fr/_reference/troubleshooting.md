@@ -658,7 +658,7 @@ Un RTE en mode socket communique avec le contrôleur via un WebSocket : en sorta
 
 * **Un jeton refusé** : donnez au RTE le jeton de l'identifiant RTE de son runner (**Connexions > Identifiants**), ou l'inverse
 * **En attente d'approbation** : approuvez-le sous **Connexions > Runners**, après avoir vérifié que l'empreinte qui y est affichée est celle de son
-  journal (voir [Approuver un RTE](runners/registration.html#approving-an-rte))
+  journal (voir [Approuver un RTE](runners/list.html#approving-a-runner))
 * **Géré par le seed de configuration en mode base de données** : définissez `rte_mode` sur le runner dans le seed, avec un identifiant RTE (en entrant, son
   adresse), puis redémarrez le RTE
 * **Entrant sans `RTE_URL`** : mettez dans `RTE_URL` l'adresse par laquelle le contrôleur atteint le RTE, ou omettez `CONTROLLER_URL` et déclarez le

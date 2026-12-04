@@ -38,7 +38,7 @@ translated_from: d18732c9af35c09cfbe63654540f98a730463f43
 
 ## RTE
 
-プレイブックを実行するランタイム環境である RTE には、専用のセクション [ランタイム環境](../rte/) があります。そこでは、RTE が
+プレイブックを実行するランタイム環境である RTE には、専用のセクション [ランタイム環境](../rte/runner/) があります。そこでは、RTE が
 ジョブを実行する仕組み、 [そのイメージ](../rte/images.html) 、 [実行方法](../rte/run.html) 、ランナーまたはレプリカとしての [複数の RTE](../rte/several.html) 、
 そして [別のデータセンターの RTE](../rte/another-datacenter.html) を扱います。
 

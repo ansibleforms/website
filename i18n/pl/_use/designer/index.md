@@ -45,7 +45,7 @@ Każda sekcja edytuje jeden rodzaj pliku, przechowywany lokalnie lub w [repozyto
 | **Playbooki** | Playbooki uruchamiane przez formularze i workflowy: te z pierwszego repozytorium playbooków, a potem każde inne w folderze nazwanym jak ono |
 | **Inwentarze** | Inwentarze: `inventory.yaml`, `group_vars` i `host_vars` |
 | **Przepływy pracy** | Pliki [workflow](../workflows/) |
-| **Środowiska uruchomieniowe** | [Środowiska uruchomieniowe](../rte/images.html#build-it-in-the-designer), które buduje builder, od 7.9.0 |
+| **Środowiska uruchomieniowe** | [Środowiska uruchomieniowe](../rte/designer.html#build-it-in-the-designer), które buduje builder, od 7.9.0 |
 
 Każda sekcja wyświetla swoje pliki w eksploratorze plików obok edytora i otwiera pierwszy z nich; sekcja, która nie ma jeszcze plików, informuje o tym.
 

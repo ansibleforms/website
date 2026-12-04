@@ -33,7 +33,7 @@ Le componenti e cosa contiene ciascuna:
 | Ambiente di esecuzione (RTE) | Esegue i playbook, nel proprio container | I file dei job che esegue, e i segreti di un job solo mentre quel job gira |
 | Cartella persistente | La configurazione, i moduli, i playbook e i file caricati | I file usati dai moduli e dai playbook |
 
-Vedi [Come funziona](../how-it-works.html) per il quadro completo, e [RTE](../rte/) per l'ambiente di esecuzione.
+Vedi [Come funziona](../how-it-works.html) per il quadro completo, e [RTE](../rte/runner/) per l'ambiente di esecuzione.
 
 ---
 

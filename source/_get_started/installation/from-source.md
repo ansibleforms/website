@@ -217,7 +217,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-The RTE settings are described on the [Run an RTE](../rte/run.html) page. Check that PM2 lists both processes:
+The RTE settings are described on the [The Node runner](../rte/run.html) page. Check that PM2 lists both processes:
 
 ```bash
 pm2 status

@@ -38,7 +38,7 @@ Tot en met 7.7 heette de rol `controller` nog `app`. Sinds 7.8.0 is `AF_ROLE=app
 
 ## De RTE
 
-De RTE, de runtime-omgeving die de playbooks draait, heeft een eigen sectie: [Runtime-omgevingen](../rte/). Daar staat hoe een RTE
+De RTE, de runtime-omgeving die de playbooks draait, heeft een eigen sectie: [Runtime-omgevingen](../rte/runner/). Daar staat hoe een RTE
 een job draait, [de images](../rte/images.html), [hoe je er een draait](../rte/run.html), [meerdere RTE's](../rte/several.html) als runners of
 replica's, en [een RTE in een ander datacenter](../rte/another-datacenter.html).
 

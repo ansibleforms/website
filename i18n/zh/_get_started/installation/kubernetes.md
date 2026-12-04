@@ -321,7 +321,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | 只安装运行器：没有应用、MySQL、Service 和 Ingress |
 | `runner.appUrl` | 用户打开应用时的地址，如有 `BASE_URL` 也要包含。必填 |
 | `runner.name` | 它加入时使用的运行器名称（`RTE_NAME`）。为空时使用 release 名称 |
-| `runner.joinToken` | 通过应用的 API 生成的 [加入令牌](../runners/registration.html#join-tokens)，首次启动时读取，用于立即批准运行器 |
+| `runner.joinToken` | 通过应用的 API 生成的 [加入令牌](../runners/list.html#join-tokens)，首次启动时读取，用于立即批准运行器 |
 | `runner.appTlsVerify` | `false` 表示接受应用的自签名证书（`APP_TLS_VERIFY=0`），仅限在可信网络内使用 |
 | `containers.rte.podPerJob.enabled` | `true`（默认）运行用 Go 编写的 [RTE Runner](../rte/runner/)，每个作业一个 pod；`false` 运行 Node 的 RTE |
 
@@ -358,7 +358,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | 只安装构建器：没有应用、MySQL、RTE、Service 和 Ingress |
 | `builder.appUrl` | 用户打开应用时的地址，如有 `BASE_URL` 也要包含（`CONTROLLER_URL`）。必填 |
 | `builder.name` | 它加入时使用的构建器名称（`RTE_NAME`）。为空时使用 release 名称 |
-| `builder.joinToken` | 通过应用的 API 生成的 [加入令牌](../runners/registration.html#join-tokens)，首次启动时读取，用于立即批准构建器 |
+| `builder.joinToken` | 通过应用的 API 生成的 [加入令牌](../runners/list.html#join-tokens)，首次启动时读取，用于立即批准构建器 |
 | `builder.appTlsVerify` | `false` 表示接受应用的自签名证书（`CONTROLLER_TLS_VERIFY=0`），仅限在可信网络内使用 |
 | `builder.token`、`builder.existingTokenSecret` | 它自己的令牌，至少 16 个字符，或保存该令牌的 Secret。为空时生成一次并保存在 `<release>-keys` 中 |
 | `builder.buildkitHost` | 用于构建的另一个 BuildKit（`BUILDKIT_HOST`）。为空时使用它自己的 rootless buildkitd |

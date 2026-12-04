@@ -141,7 +141,7 @@ seinem Pfad: ein Formular, das `playbooks/site.yml` von `infra` ausführt, verwe
 
 ## Auf einem RTE-Runner
 
-Ein [RTE](../rte/) erhält das Repository, das der Job nennt, in beiden seiner [Dateimodi](../rte/modes.html).
+Ein [RTE](../rte/runner/) erhält das Repository, das der Job nennt, in beiden seiner [Dateimodi](../rte/modes.html).
 
 - Mit `RTE_FILES=transfer`, dem Standard, sendet die App das ganze Repository, das das Formular nennt, gepackt, statt des
   Ordners `playbooks` des ersten Repositorys.

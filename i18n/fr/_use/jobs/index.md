@@ -79,7 +79,7 @@ Chaque colonne peut être triée et a son propre champ de filtre. Un job multist
 ses étapes ; un clic sur le reste d'une ligne ouvre le job.
 
 La cloche de l'en-tête compte les jobs qui attendent votre approbation et ouvre la liste sur **En attente d'approbation**. Pour les utilisateurs qui peuvent voir
-les runners, elle compte aussi les [runners en attente d'approbation](../runners/registration.html#approving-an-rte), des RTE qui ont demandé à rejoindre l'instance,
+les runners, elle compte aussi les [runners en attente d'approbation](../runners/list.html#approving-a-runner), des RTE qui ont demandé à rejoindre l'instance,
 et ouvre **Connexions > Runners** quand seuls des runners attendent. Quand les deux attendent, elle ouvre un menu, **Jobs en attente d'approbation** et
 **Runners en attente d'approbation**, chacun avec son compteur.
 

@@ -55,5 +55,5 @@ Każdy temat ma własną stronę; zabezpieczanie instancji opisuje sekcja [Bezpi
 | [Reverse proxy](reverse-proxy.html) | Publikowanie AnsibleForms za Nginx, Traefik lub Apache, w katalogu głównym lub pod podścieżką |
 | [Kopie zapasowe](backups.html) | Nocne kopie zapasowe, ich zawartość, przywracanie i co jeszcze warto zachować |
 | [Dzienniki](logs.html) | Pliki dziennika, syslog, ślad audytu oraz retencja zadań i wpisów audytu |
-| [Skalowanie](scaling.html) | Kilka węzłów aplikacji z workerem; RTE ma własną sekcję, [Środowiska uruchomieniowe](../rte/) |
+| [Skalowanie](scaling.html) | Kilka węzłów aplikacji z workerem; RTE ma własną sekcję, [Środowiska uruchomieniowe](../rte/runner/) |
 | [Monitorowanie](monitoring.html) | Sondy stanu, metryki Prometheus i strona Stan |

@@ -45,7 +45,7 @@ Cada secció edita un tipus de fitxer, desat localment o en un [repositori](../r
 | **Playbooks** | Els playbooks que executen els formularis i els workflows: els del primer repositori de playbooks, i després cada altre en una carpeta amb el seu nom |
 | **Inventaris** | Els inventaris: `inventory.yaml`, `group_vars` i `host_vars` |
 | **Fluxos de treball** | Els fitxers de [workflow](../workflows/) |
-| **Entorns d'execució** | Els [entorns d'execució](../rte/images.html#build-it-in-the-designer) que construeix un builder, des de la 7.9.0 |
+| **Entorns d'execució** | Els [entorns d'execució](../rte/designer.html#build-it-in-the-designer) que construeix un builder, des de la 7.9.0 |
 
 Cada secció mostra els seus fitxers en un explorador de fitxers al costat del seu editor i obre el primer; una secció que encara no té fitxers ho indica.
 

@@ -33,7 +33,7 @@ Die Bestandteile und was jeder enthält:
 | Laufzeitumgebung (RTE) | Führt die Playbooks aus, in einem eigenen Container | Die Dateien der Jobs, die sie ausführt, und die Secrets eines Jobs nur, solange dieser Job läuft |
 | Persistenter Ordner | Die Konfiguration, Formulare, Playbooks und Uploads | Die Dateien, die die Formulare und Playbooks verwenden |
 
-Siehe [Wie es funktioniert](../how-it-works.html) für das Gesamtbild und [RTE](../rte/) für die Laufzeitumgebung.
+Siehe [Wie es funktioniert](../how-it-works.html) für das Gesamtbild und [RTE](../rte/runner/) für die Laufzeitumgebung.
 
 ---
 

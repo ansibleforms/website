@@ -657,7 +657,7 @@ socket 模式的 RTE 通过一条 WebSocket 与控制器通信：出站时由它
 
 * **令牌被拒绝**：把运行器 RTE 凭据（**连接 > 凭据**）中的令牌交给 RTE，或者反过来
 * **等待批准**：在 **连接 > 运行器** 下批准它，批准前先确认那里显示的指纹与其日志中的一致
-  （参见 [批准 RTE](runners/registration.html#approving-an-rte)）
+  （参见 [批准 RTE](runners/list.html#approving-a-runner)）
 * **由数据库模式的配置种子管理**：在种子中为该运行器设置 `rte_mode`，并配上一个 RTE 凭据（入站时还要有其
   地址），然后重启 RTE
 * **入站但没有 `RTE_URL`**：把 `RTE_URL` 设为控制器访问 RTE 所用的地址，或者去掉 `CONTROLLER_URL`，在

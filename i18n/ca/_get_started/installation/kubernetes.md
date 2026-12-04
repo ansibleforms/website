@@ -324,7 +324,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Instal·la només el Runner: sense aplicació, sense MySQL, sense Service, sense Ingress |
 | `runner.appUrl` | L'adreça de l'aplicació tal com l'obre la gent, amb el seu `BASE_URL` si n'hi ha. Obligatori |
 | `runner.name` | El nom de runner amb què s'uneix (`RTE_NAME`). Buit: el nom de la release |
-| `runner.joinToken` | Un [token d'unió](../runners/registration.html#join-tokens) creat amb l'API de l'aplicació, que es llegeix en el primer inici per aprovar el Runner a l'instant |
+| `runner.joinToken` | Un [token d'unió](../runners/list.html#join-tokens) creat amb l'API de l'aplicació, que es llegeix en el primer inici per aprovar el Runner a l'instant |
 | `runner.appTlsVerify` | `false` accepta el certificat autosignat de l'aplicació (`APP_TLS_VERIFY=0`), només dins d'una xarxa de confiança |
 | `containers.rte.podPerJob.enabled` | `true` (el predeterminat) executa l'[RTE Runner](../rte/runner/) en Go, un pod per tasca; `false`, l'RTE de Node |
 
@@ -363,7 +363,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | Instal·la només el builder: sense aplicació, sense MySQL, sense RTE, sense Service, sense Ingress |
 | `builder.appUrl` | L'adreça de l'aplicació tal com l'obre la gent, amb el seu `BASE_URL` si n'hi ha (`CONTROLLER_URL`). Obligatori |
 | `builder.name` | El nom de builder amb què s'uneix (`RTE_NAME`). Buit: el nom de la release |
-| `builder.joinToken` | Un [token d'unió](../runners/registration.html#join-tokens) creat amb l'API de l'aplicació, que es llegeix en el primer inici per aprovar el builder a l'instant |
+| `builder.joinToken` | Un [token d'unió](../runners/list.html#join-tokens) creat amb l'API de l'aplicació, que es llegeix en el primer inici per aprovar el builder a l'instant |
 | `builder.appTlsVerify` | `false` accepta el certificat autosignat de l'aplicació (`CONTROLLER_TLS_VERIFY=0`), només dins d'una xarxa de confiança |
 | `builder.token`, `builder.existingTokenSecret` | El seu propi token, de 16 caràcters o més, o un Secret que el conté. Buit: generat una vegada i desat a `<release>-keys` |
 | `builder.buildkitHost` | Un altre BuildKit amb què construir (`BUILDKIT_HOST`). Buit: el seu propi buildkitd rootless |

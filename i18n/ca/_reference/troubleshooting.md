@@ -658,7 +658,7 @@ Un RTE en un mode de socket parla amb el controlador a través d'un WebSocket: e
 
 * **Un token rebutjat** : dona a l'RTE el token de la credencial d'RTE del seu runner (**Connexions > Credencials**), o a l'inrevés
 * **Esperant aprovació** : aprova'l a **Connexions > Runners**, després de comprovar que l'empremta que s'hi mostra és la del seu
-  registre (consulta [Aprovar un RTE](runners/registration.html#approving-an-rte))
+  registre (consulta [Aprovar un RTE](runners/list.html#approving-a-runner))
 * **Gestionat pel config seed en mode database** : defineix `rte_mode` al runner al seed, amb una credencial d'RTE (per a inbound, la seva
   adreça), i després reinicia l'RTE
 * **Inbound sense `RTE_URL`** : defineix `RTE_URL` amb l'adreça per on el controlador arriba a l'RTE, o deixa fora `CONTROLLER_URL` i declara el

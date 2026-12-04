@@ -136,6 +136,9 @@ collections:
   configure:
     permalink: "/:path:output_ext"
     output: true
+  run:
+    permalink: "/:path:output_ext"
+    output: true
   build_forms:
     permalink: "/:path:output_ext"
     output: true
@@ -165,6 +168,10 @@ just_the_docs:
     configure:
       name: Configure
       icon: sliders
+      nav_fold: true
+    run:
+      name: Run
+      icon: play
       nav_fold: true
     build_forms:
       name: Build forms

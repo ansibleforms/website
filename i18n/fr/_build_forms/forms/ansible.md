@@ -77,7 +77,7 @@ tâche dans sa propre image : une tâche qui y nomme une image échoue, en le di
 `Runner <name> runs every job in its own image: name a runner written in Go.` Un nom qui n'est pas une image où une tâche peut s'exécuter, comme un
 environnement d'exécution jamais construit, fait aussi échouer la tâche.
 
-Sans lui, la tâche s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet RTE de [sa page](../runners/runner-page.html#an-rtes-settings),
+Sans lui, la tâche s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet RTE de [sa page](../runners/runner-page.html#the-settings-tab),
 sinon dans le `RTE_IMAGE` du Runner lui-même. La page de la tâche affiche l'image dans laquelle elle s'est exécutée, comme **Image**. Un champ nommé
 `__executionEnvironment__` la définit au lancement, et une étape ansible d'un [formulaire multi-étapes](multistep.html) peut nommer la sienne.
 

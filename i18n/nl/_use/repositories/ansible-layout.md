@@ -141,7 +141,7 @@ pad: een formulier dat `playbooks/site.yml` van `infra` uitvoert, gebruikt dat b
 
 ## Op een RTE-runner
 
-Een [RTE](../rte/) ontvangt de repository die de job noemt, in beide [bestandsmodi](../rte/modes.html).
+Een [RTE](../rte/runner/) ontvangt de repository die de job noemt, in beide [bestandsmodi](../rte/modes.html).
 
 - Met `RTE_FILES=transfer`, de standaard, stuurt de app de hele repository die het formulier noemt, ingepakt, in plaats van
   de map `playbooks` van de eerste repository.

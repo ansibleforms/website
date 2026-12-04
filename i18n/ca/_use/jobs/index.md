@@ -79,7 +79,7 @@ Cada columna es pot ordenar i té el seu propi camp de filtre. Una tasca multipa
 els seus passos; un clic a la resta d'una fila obre la tasca.
 
 La campaneta de la capçalera compta les tasques que esperen la teva aprovació i obre la llista a **Esperant aprovació**. Per als usuaris que poden veure
-els runners, també compta els [runners pendents d'aprovació](../runners/registration.html#approving-an-rte), RTE que han demanat unir-se,
+els runners, també compta els [runners pendents d'aprovació](../runners/list.html#approving-a-runner), RTE que han demanat unir-se,
 i obre **Connexions > Runners** quan només esperen runners. Si n'hi ha de tots dos tipus, obre un menú, **Feines pendents d'aprovació** i
 **Runners pendents d'aprovació**, cadascun amb el seu comptador.
 

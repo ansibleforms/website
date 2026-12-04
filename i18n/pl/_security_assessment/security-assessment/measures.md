@@ -33,7 +33,7 @@ Elementy i to, co każdy z nich przechowuje:
 | Środowisko uruchomieniowe (RTE) | Uruchamia playbooki, we własnym kontenerze | Pliki uruchamianych zadań, a sekrety zadania tylko w czasie jego działania |
 | Folder trwały | Konfiguracja, formularze, playbooki i przesłane pliki | Pliki używane przez formularze i playbooki |
 
-Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis środowiska uruchomieniowego w [RTE](../rte/).
+Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis środowiska uruchomieniowego w [RTE](../rte/runner/).
 
 ---
 

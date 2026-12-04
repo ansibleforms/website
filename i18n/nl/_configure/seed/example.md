@@ -305,7 +305,7 @@ Een runneritem neemt naast `name`, `type`, `description`, `credential`, `is_defa
 | `project` | Het project-id van een Semaphore-runner, de projectnaam van een Rundeck-runner, de map van een Jenkins-runner |
 | `uri`, `ignore_certs`, `ca_bundle` | Het eigen adres en de TLS van de runner, van vóór 7.3.0: alleen gebruikt zolang zijn referentie geen `url` bevat |
 
-De vier `rte_*`-instellingen zijn die van het tabblad RTE van de runnerpagina (zie [De instellingen van een RTE](../runners/runner-page.html#an-rtes-settings)):
+De vier `rte_*`-instellingen zijn die van het tabblad RTE van de runnerpagina (zie [De instellingen van een RTE](../runners/runner-page.html#the-settings-tab)):
 ze winnen van dezelfde variabelen die op de RTE zijn ingesteld, en een RTE in databasemodus negeert ze. Een waarde buiten het bereik laat de
 validatie van de seed mislukken.
 

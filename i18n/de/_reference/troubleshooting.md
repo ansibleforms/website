@@ -658,7 +658,7 @@ Eine RTE in einem Socket-Modus spricht über einen WebSocket mit dem Controller:
 
 * **Ein abgelehntes Token** : geben Sie der RTE das Token der RTE-Anmeldedaten ihres Runners (**Verbindungen > Anmeldedaten**), oder umgekehrt
 * **Wartet auf Freigabe** : geben Sie sie unter **Verbindungen > Runner** frei, nachdem Sie geprüft haben, dass der dort angezeigte Fingerabdruck der in ihrem
-  Protokoll ist (siehe [Eine RTE freigeben](runners/registration.html#approving-an-rte))
+  Protokoll ist (siehe [Eine RTE freigeben](runners/list.html#approving-a-runner))
 * **Vom Konfigurations-Seed im Datenbankmodus verwaltet** : setzen Sie `rte_mode` beim Runner im Seed, mit RTE-Anmeldedaten (bei eingehend mit ihrer
   Adresse), und starten Sie dann die RTE neu
 * **Eingehend ohne `RTE_URL`** : setzen Sie `RTE_URL` auf die Adresse, unter der der Controller die RTE erreicht, oder lassen Sie `CONTROLLER_URL` weg und deklarieren Sie den

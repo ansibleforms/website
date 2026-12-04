@@ -126,7 +126,7 @@ Każdy z elementów na diagramie ma własną rolę:
 | **Przeglądarka** | Aplikacja webowa w Vue: formularze, [Projektant](gui/designer-and-git.html), historia zadań i ustawienia |
 | **Serwer AnsibleForms** | Przetwarza formularze, zapisuje zadania, uruchamia workflow i harmonogramy, przekazuje każde zadanie jego runnerowi i śledzi je, a także udostępnia [API REST](api/) |
 | **Runnery** | Miejsca, w których działają zadania, dodawane w **Połączenia > Runnery**: formularz wskazuje jeden przez `runner: <name>` albo używa domyślnego runnera swojego typu (zobacz [Runnery](runners.html)) |
-| **Kontenery RTE** | Jeden lub kilka kontenerów środowiska uruchomieniowego, czyli ten sam serwer uruchomiony z `AF_ROLE=rte`: każdy uruchamia `ansible-playbook` dla [formularzy ansible](forms/ansible.html), z bibliotekami pythona i kolekcjami ze swojego obrazu, i odsyła wynik oraz stan końcowy do serwera przez jeden WebSocket, bez poświadczeń do bazy danych (zobacz [Jak działa RTE](rte/#how-the-rte-runs)) |
+| **Kontenery RTE** | Jeden lub kilka kontenerów środowiska uruchomieniowego, czyli ten sam serwer uruchomiony z `AF_ROLE=rte`: każdy uruchamia `ansible-playbook` dla [formularzy ansible](forms/ansible.html), z bibliotekami pythona i kolekcjami ze swojego obrazu, i odsyła wynik oraz stan końcowy do serwera przez jeden WebSocket, bez poświadczeń do bazy danych (zobacz [Jak działa RTE](rte/run.html#how-it-runs-a-job)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runnery dla szablonów i jobów: [formularze AWX](forms/awx.html) uruchamiają szablon joba lub workflow, formularze [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) i [Jenkins](forms/jenkins.html) uruchamiają jeden z ich jobów, a serwer śledzi jego wynik |
 | **MySQL / MariaDB** | Przechowuje zadania i ich wyniki, użytkowników, poświadczenia i połączenia; odczytuje ją i zapisuje tylko serwer |
 | **Folder trwały** | Przechowuje `config.yaml`, pliki formularzy, playbooki, dzienniki i kopie zapasowe |
@@ -164,7 +164,7 @@ Uruchomienie przechodzi przez te same kroki, niezależnie od tego, czy pochodzi 
 5. **Zatwierdzenie** : formularz z punktem [`approval`](forms/approval.html) czeka, aż osoba zatwierdzająca zaakceptuje zadanie
 6. **Poświadczenia** : w przypadku playbooka aplikacja (nigdy RTE) odczytuje poświadczenia formularza z bazy danych lub z [magazynu sekretów](secret-stores/)
 7. **Uruchomienie** : zadanie trafia do swojego runnera, tego, którego formularz wskazuje przez `runner:`, lub domyślnego dla swojego typu. W przypadku playbooka aplikacja wysyła zadanie do
-   jego RTE przez WebSocket tego RTE, z poświadczeniami zaszyfrowanymi dla niego, a RTE uruchamia `ansible-playbook` (zobacz [Jak działa RTE](rte/#how-the-rte-runs)),
+   jego RTE przez WebSocket tego RTE, z poświadczeniami zaszyfrowanymi dla niego, a RTE uruchamia `ansible-playbook` (zobacz [Jak działa RTE](rte/run.html#how-it-runs-a-job)),
    natomiast AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins uruchamia szablon lub job. [Workflow](workflows/) uruchamia swoje węzły, każdy jako
    osobne zadanie na własnym runnerze
 8. **Śledzenie** : serwer zapisuje wynik w bazie danych w miarę jego napływania, wysyłany przez RTE przez gniazdo w przypadku playbooka lub odczytywany z

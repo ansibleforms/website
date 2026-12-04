@@ -45,7 +45,7 @@ Chaque section modifie un type de fichier, conservé localement ou dans un [dép
 | **Playbooks** | Les playbooks qu'exécutent les formulaires et les workflows : ceux du premier dépôt de playbooks, puis chaque autre dans un dossier à son nom |
 | **Inventaires** | Les inventaires : `inventory.yaml`, `group_vars` et `host_vars` |
 | **Workflows** | Les fichiers de [workflow](../workflows/) |
-| **Environnements d'exécution** | Les [environnements d'exécution](../rte/images.html#build-it-in-the-designer) qu'un builder construit, depuis la 7.9.0 |
+| **Environnements d'exécution** | Les [environnements d'exécution](../rte/designer.html#build-it-in-the-designer) qu'un builder construit, depuis la 7.9.0 |
 
 Chaque section liste ses fichiers dans un explorateur de fichiers à côté de son éditeur et ouvre le premier ; une section qui n'a pas encore de fichiers l'indique.
 

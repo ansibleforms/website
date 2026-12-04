@@ -134,7 +134,7 @@ runners:
       is_default: true
 ```
 
-种子从应用的环境中读取 `RTE_TOKEN`。参见 [运行器](runners.html) 和 [运行环境](rte/)。
+种子从应用的环境中读取 `RTE_TOKEN`。参见 [运行器](runners.html) 和 [运行环境](rte/runner/)。
 
 {: .warning }
 > **应用和 RTE 使用相同的契约** 应用解析作业的凭据，并以只有该 RTE 能打开的密封形式交给它

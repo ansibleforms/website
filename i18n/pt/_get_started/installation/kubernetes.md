@@ -324,7 +324,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Instala apenas o Runner: sem aplicação, sem MySQL, sem Service, sem Ingress |
 | `runner.appUrl` | O endereço da aplicação tal como as pessoas o abrem, com o seu `BASE_URL`, se existir. Obrigatório |
 | `runner.name` | O nome de runner com que adere (`RTE_NAME`). Vazio: o nome da release |
-| `runner.joinToken` | Um [token de adesão](../runners/registration.html#join-tokens) criado com a API da aplicação, lido no primeiro arranque para aprovar o Runner de imediato |
+| `runner.joinToken` | Um [token de adesão](../runners/list.html#join-tokens) criado com a API da aplicação, lido no primeiro arranque para aprovar o Runner de imediato |
 | `runner.appTlsVerify` | `false` aceita o certificado autoassinado da aplicação (`APP_TLS_VERIFY=0`), apenas dentro de uma rede de confiança |
 | `containers.rte.podPerJob.enabled` | `true` (a predefinição) executa o [RTE Runner](../rte/runner/) em Go, um pod por tarefa; `false` o RTE em Node |
 
@@ -363,7 +363,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | Instala apenas o builder: sem aplicação, sem MySQL, sem RTE, sem Service, sem Ingress |
 | `builder.appUrl` | O endereço da aplicação tal como as pessoas o abrem, com o seu `BASE_URL`, se existir (`CONTROLLER_URL`). Obrigatório |
 | `builder.name` | O nome de builder com que adere (`RTE_NAME`). Vazio: o nome da release |
-| `builder.joinToken` | Um [token de adesão](../runners/registration.html#join-tokens) criado com a API da aplicação, lido no primeiro arranque para aprovar o builder de imediato |
+| `builder.joinToken` | Um [token de adesão](../runners/list.html#join-tokens) criado com a API da aplicação, lido no primeiro arranque para aprovar o builder de imediato |
 | `builder.appTlsVerify` | `false` aceita o certificado autoassinado da aplicação (`CONTROLLER_TLS_VERIFY=0`), apenas dentro de uma rede de confiança |
 | `builder.token`, `builder.existingTokenSecret` | O seu próprio token, com 16 caracteres ou mais, ou um Secret que o contém. Vazio: gerado uma vez e guardado em `<release>-keys` |
 | `builder.buildkitHost` | Outro BuildKit com o qual construir (`BUILDKIT_HOST`). Vazio: o seu próprio buildkitd rootless |

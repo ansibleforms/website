@@ -45,7 +45,7 @@ translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
 | **Playbook** | フォームとワークフローが実行する playbook: 最初の playbook リポジトリのもの、続いてほかの各リポジトリをその名前のフォルダーに |
 | **インベントリ** | インベントリ: `inventory.yaml`、 `group_vars`、 `host_vars` |
 | **ワークフロー** | [ワークフロー](../workflows/) ファイル |
-| **ランタイム環境** | ビルダーがビルドする [ランタイム環境](../rte/images.html#build-it-in-the-designer) （7.9.0 から） |
+| **ランタイム環境** | ビルダーがビルドする [ランタイム環境](../rte/designer.html#build-it-in-the-designer) （7.9.0 から） |
 
 どのセクションも、エディターの横のファイルエクスプローラーにファイルを一覧表示し、最初のファイルを開きます。まだファイルがないセクションにはその旨が表示されます。
 

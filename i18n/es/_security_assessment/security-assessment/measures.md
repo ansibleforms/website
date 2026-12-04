@@ -33,7 +33,7 @@ Las partes y lo que guarda cada una:
 | Entorno de ejecución (RTE) | Ejecuta los playbooks, en su propio contenedor | Los archivos de los trabajos que ejecuta, y los secretos de un trabajo solo mientras se ejecuta |
 | Carpeta persistente | La configuración, los formularios, los playbooks y los archivos subidos | Los archivos que usan los formularios y los playbooks |
 
-Consulta [Cómo funciona](../how-it-works.html) para ver el conjunto, y [RTE](../rte/) para el entorno de ejecución.
+Consulta [Cómo funciona](../how-it-works.html) para ver el conjunto, y [RTE](../rte/runner/) para el entorno de ejecución.
 
 ---
 

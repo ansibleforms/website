@@ -32,7 +32,7 @@ The parts and what each one holds:
 | Runtime environment (RTE) | Runs the playbooks, in its own container | The files of the jobs it runs, and a job's secrets only while that job runs |
 | Persistent folder | The configuration, forms, playbooks and uploads | The files the forms and playbooks use |
 
-See [How it works](../how-it-works.html) for the full picture, and [RTE](../rte/) for the runtime environment.
+See [How it works](../how-it-works.html) for the full picture, and [RTE](../rte/runner/) for the runtime environment.
 
 ---
 

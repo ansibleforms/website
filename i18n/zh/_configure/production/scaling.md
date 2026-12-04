@@ -38,7 +38,7 @@ translated_from: d18732c9af35c09cfbe63654540f98a730463f43
 
 ## RTE
 
-RTE，即运行 playbook 的运行时环境，有单独的章节：[运行时环境](../rte/)。其中介绍了 RTE
+RTE，即运行 playbook 的运行时环境，有单独的章节：[运行时环境](../rte/runner/)。其中介绍了 RTE
 如何运行作业、[其镜像](../rte/images.html)、[如何运行 RTE](../rte/run.html)、作为运行器或
 副本的 [多个 RTE](../rte/several.html)，以及 [位于另一个数据中心的 RTE](../rte/another-datacenter.html)。
 

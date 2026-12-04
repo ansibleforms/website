@@ -29,7 +29,7 @@ Los términos que se usan en esta documentación:
 | **[Almacén de secretos](secret-stores/)** | Una conexión a HashiCorp Vault o CyberArk que proporciona el usuario y la contraseña de una credencial |
 | **[Trabajo](gui/forms-and-jobs.html)** | Una ejecución de un formulario, con su estado, sus extravars y su salida, que se conserva en el historial de trabajos |
 | **[Runner](runners.html)** | Dónde se ejecuta un trabajo, añadido en **Conexiones > Runners**: `rte` para playbooks, `awx` (AWX, o la variante `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` para plantillas y jobs. Un formulario elige uno con `runner:`, o se ejecuta en el runner `rte` (playbooks) o `awx` (plantillas) predeterminado |
-| **[RTE](rte/)** | Un entorno de ejecución (runtime environment): el servidor de AnsibleForms arrancado con `AF_ROLE=rte` en su propio contenedor, junto a python y ansible, que ejecuta los playbooks de un runner de tipo `rte` |
+| **[RTE](rte/runner/)** | Un entorno de ejecución (runtime environment): el servidor de AnsibleForms arrancado con `AF_ROLE=rte` en su propio contenedor, junto a python y ansible, que ejecuta los playbooks de un runner de tipo `rte` |
 | **[Punto de aprobación](forms/approval.html)** | Una pausa en un trabajo hasta que un usuario con un rol de aprobación lo aprueba o lo rechaza |
 | **[Workflow](workflows/)** | Un grafo de playbooks, aprobaciones y otros workflows enlazados en caso de éxito, de fallo o siempre, con la sintaxis de AWX |
 | **[Formulario de varios pasos](forms/multistep.html)** | Obsoleto desde la 7: un formulario que ejecuta varios playbooks o plantillas en secuencia; lo sustituye un workflow |

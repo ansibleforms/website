@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-Il seed legge `RTE_TOKEN` dall'ambiente dell'app. Vedi [Runner](runners.html) e [Ambienti di runtime](rte/).
+Il seed legge `RTE_TOKEN` dall'ambiente dell'app. Vedi [Runner](runners.html) e [Ambienti di runtime](rte/runner/).
 
 {: .warning }
 > **Lo stesso contratto per l'app e l'RTE** L'app risolve le credenziali di un job e le passa all'RTE sigillate per

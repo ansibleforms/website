@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 De vingerafdruk bestaat uit de eerste 8 hexadecimale cijfers van de SHA-256 van het token van de Runner, `RTE_TOKEN`, dat in het `.env`-bestand
-van de map wordt bewaard (`rte.env` bij een [native installatie](native.html)). Zie [Een RTE goedkeuren](../runners/registration.html#approving-an-rte). Met `--join` is de Runner meteen goedgekeurd:
+van de map wordt bewaard (`rte.env` bij een [native installatie](native.html)). Zie [Een RTE goedkeuren](../runners/list.html#approving-a-runner). Met `--join` is de Runner meteen goedgekeurd:
 hij heeft zichzelf geregistreerd, en staat als verbonden onder **Verbindingen > Runners**.
 
 Een inkomende Runner serveert zijn socket over HTTPS. Het installatieprogramma maakt een zelfondertekend certificaat voor het adres waarop AnsibleForms
@@ -358,7 +358,7 @@ Elke flag beantwoordt een vraag, die de wizard dan overslaat. `ansibleforms-inst
 | `--tls <choice>` | `self`, `own` of `off` (een compose-controller) |
 | `--cert <file>`, `--key <file>` | De certificaat- en sleutelbestanden, met `--tls own` |
 | `--admin-password <password>` | Het wachtwoord van de eerste beheerder; standaard gegenereerd |
-| `--join <token>` | Een jointoken (`afj_...`), gemaakt via de API, dat de Runner of de Builder meteen goedkeurt (zonder toezicht; zie [Jointokens](../runners/registration.html#join-tokens)) |
+| `--join <token>` | Een jointoken (`afj_...`), gemaakt via de API, dat de Runner of de Builder meteen goedkeurt (zonder toezicht; zie [Jointokens](../runners/list.html#join-tokens)) |
 | `--app-url <address>` | Het adres van de app, bijvoorbeeld `https://forms.example.com` (een Runner of een Builder) |
 | `--runner-mode <mode>` | `outbound` (de RTE belt de app aan) of `inbound` (de app belt de RTE aan) (een Runner) |
 | `--host <address>` | Het adres van deze server, dat de app aanbelt (een inkomende Runner) |
@@ -496,7 +496,7 @@ Als het installatieprogramma geen token uit de oude RTE kan lezen, kies je hoe d
 | Keuze | Wat er volgt |
 |---|---|
 | Het token van de runner typen | Het wachtwoord van de RTE-referentie van de runner onder **Verbindingen > Inloggegevens**. De runner behoudt zijn naam en jobs |
-| Als nieuwe runner aansluiten met een jointoken | Een [jointoken](../runners/registration.html#join-tokens) voegt een nieuwe runner toe onder een andere naam. Zet de oude runner met de hand buiten gebruik |
+| Als nieuwe runner aansluiten met een jointoken | Een [jointoken](../runners/list.html#join-tokens) voegt een nieuwe runner toe onder een andere naam. Zet de oude runner met de hand buiten gebruik |
 
 Als de nieuwe RTE geen verbinding maakt, biedt het installatieprogramma aan de oude bestanden terug te zetten en de oude container opnieuw te starten; als AnsibleForms
 de runner al had overgezet, zet je de modus terug op database onder **Verbindingen > Runners**. Zodra de nieuwe RTE verbonden is, is er

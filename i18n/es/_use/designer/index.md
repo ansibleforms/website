@@ -45,7 +45,7 @@ Cada sección edita un tipo de archivo, guardado en local o en un [repositorio](
 | **Playbooks** | Los playbooks que ejecutan los formularios y los workflows: los del primer repositorio de playbooks, y luego cada otro en una carpeta con su nombre |
 | **Inventarios** | Los inventarios: `inventory.yaml`, `group_vars` y `host_vars` |
 | **Flujos de trabajo** | Los archivos de [workflow](../workflows/) |
-| **Entornos de ejecución** | Los [entornos de ejecución](../rte/images.html#build-it-in-the-designer) que compila un builder, desde la 7.9.0 |
+| **Entornos de ejecución** | Los [entornos de ejecución](../rte/designer.html#build-it-in-the-designer) que compila un builder, desde la 7.9.0 |
 
 Cada sección lista sus archivos en un explorador de archivos junto a su editor y abre el primero; una sección que aún no tiene archivos lo indica.
 

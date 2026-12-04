@@ -30,7 +30,7 @@ AnsibleForms runs as a container, as systemd services on the server itself or, f
 
 The app image, `ghcr.io/ansibleforms/ansibleforms`, holds Node.js and the tools the server calls (git, ssh, the mariadb client and
 ytt), but no Python and no Ansible. Playbooks run on an RTE (runtime environment), a second container from
-`ghcr.io/ansibleforms/ansibleforms-rte-full`, or from an image you build on `ansibleforms-rte-core` (see [Scaling](rte/)).
+`ghcr.io/ansibleforms/ansibleforms-rte-full`, or from an image you build on `ansibleforms-rte-core` (see [Scaling](rte/runner/)).
 Forms that only launch templates on AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins need no RTE.
 
 ---
@@ -124,4 +124,4 @@ By default one AnsibleForms container runs the controller's web interface and th
 To serve more users, run several controller nodes behind a load balancer (`AF_ROLE=controller`, `app` before 7.8.0) next to a worker (`AF_ROLE=worker`), which runs the
 schedules, the backups and the other background work; only one worker works at a time, and a second one waits to take over. They share
 the database, the persistent folder, `ACCESS_TOKEN_SECRET` and `ENCRYPTION_SECRET`. See [Scaling](production/scaling.html). Run more
-RTEs to run more playbooks at once: see [Several RTEs](rte/several.html).
+RTEs to run more playbooks at once: see [Several runners](rte/several.html).

@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-La semilla lee `RTE_TOKEN` del entorno de la aplicación. Consulta [Runners](runners.html) y [Entornos de ejecución](rte/).
+La semilla lee `RTE_TOKEN` del entorno de la aplicación. Consulta [Runners](runners.html) y [Entornos de ejecución](rte/runner/).
 
 {: .warning }
 > **El mismo contrato para la aplicación y el RTE** La aplicación resuelve las credenciales de un trabajo y se las entrega al RTE selladas para

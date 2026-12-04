@@ -79,7 +79,7 @@ Elke kolom is sorteerbaar en heeft een eigen filterveld. Een multistep-job heeft
 de stappen uitklapt; een klik op de rest van een rij opent de job.
 
 De bel in de kopbalk telt de jobs die op jouw goedkeuring wachten en opent de lijst op **Wacht op goedkeuring**. Voor gebruikers die
-de runners kunnen zien, telt hij ook de [runners die op goedkeuring wachten](../runners/registration.html#approving-an-rte), RTE's die vroegen om toe te treden,
+de runners kunnen zien, telt hij ook de [runners die op goedkeuring wachten](../runners/list.html#approving-a-runner), RTE's die vroegen om toe te treden,
 en opent hij **Verbindingen > Runners** wanneer alleen runners wachten. Wachten er beide, dan opent hij een menu, **Jobs die wachten op goedkeuring** en
 **Runners die wachten op goedkeuring**, elk met het aantal.
 

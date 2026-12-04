@@ -38,7 +38,7 @@ Jusqu'à la 7.7, le rôle `controller` s'appelait `app`. Depuis la 7.8.0, `AF_RO
 
 ## Le RTE
 
-Le RTE, l'environnement d'exécution qui exécute les playbooks, a sa propre section : [Environnements d'exécution](../rte/). Elle explique comment un RTE
+Le RTE, l'environnement d'exécution qui exécute les playbooks, a sa propre section : [Environnements d'exécution](../rte/runner/). Elle explique comment un RTE
 exécute un job, [ses images](../rte/images.html), [comment en exécuter un](../rte/run.html), [plusieurs RTE](../rte/several.html) comme runners ou
 répliques, et [un RTE dans un autre datacenter](../rte/another-datacenter.html).
 

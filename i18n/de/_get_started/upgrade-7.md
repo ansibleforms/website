@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-Der Seed liest `RTE_TOKEN` aus der Umgebung der App. Siehe [Runner](runners.html) und [Laufzeitumgebungen](rte/).
+Der Seed liest `RTE_TOKEN` aus der Umgebung der App. Siehe [Runner](runners.html) und [Laufzeitumgebungen](rte/runner/).
 
 {: .warning }
 > **Derselbe Vertrag für App und RTE** Die App löst die Anmeldedaten eines Jobs auf und übergibt sie der RTE, versiegelt für

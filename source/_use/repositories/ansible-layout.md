@@ -138,7 +138,7 @@ form that runs `playbooks/site.yml` of `infra` uses that file, not a `site.yml` 
 
 ## On an RTE runner
 
-An [RTE](../rte/) receives the repository the job names, in either of its [files modes](../rte/modes.html).
+An [RTE](../rte/runner/) receives the repository the job names, in either of its [files modes](../rte/modes.html).
 
 - With `RTE_FILES=transfer`, the default, the app sends the whole repository the form names, packed, instead of the first
   repository's `playbooks` folder.

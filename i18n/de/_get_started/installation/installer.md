@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 Der Fingerabdruck sind die ersten 8 Hexadezimalziffern des SHA-256 des Tokens des Runners, `RTE_TOKEN`, das in der `.env`-Datei des Ordners
-aufbewahrt wird (`rte.env` bei einer [nativen Installation](native.html)). Siehe [Eine RTE freigeben](../runners/registration.html#approving-an-rte). Mit `--join` wird der Runner sofort freigegeben:
+aufbewahrt wird (`rte.env` bei einer [nativen Installation](native.html)). Siehe [Eine RTE freigeben](../runners/list.html#approving-a-runner). Mit `--join` wird der Runner sofort freigegeben:
 er hat sich selbst registriert und erscheint unter **Verbindungen > Runner** als verbunden.
 
 Ein eingehender Runner stellt seinen Socket über HTTPS bereit. Der Installer erstellt ein selbstsigniertes Zertifikat für die Adresse, unter der AnsibleForms
@@ -359,7 +359,7 @@ Jedes Flag beantwortet eine Frage, die der Assistent dann überspringt. `ansible
 | `--tls <choice>` | `self`, `own` oder `off` (ein Compose-Controller) |
 | `--cert <file>`, `--key <file>` | Die Zertifikats- und Schlüsseldateien, mit `--tls own` |
 | `--admin-password <password>` | Das Passwort des ersten Admins; standardmäßig erzeugt |
-| `--join <token>` | Ein über die API erstelltes Beitritts-Token (`afj_...`), das den Runner oder den Builder sofort freigibt (unbeaufsichtigt; siehe [Beitritts-Tokens](../runners/registration.html#join-tokens)) |
+| `--join <token>` | Ein über die API erstelltes Beitritts-Token (`afj_...`), das den Runner oder den Builder sofort freigibt (unbeaufsichtigt; siehe [Beitritts-Tokens](../runners/list.html#join-tokens)) |
 | `--app-url <address>` | Die Adresse der App, etwa `https://forms.example.com` (ein Runner oder ein Builder) |
 | `--runner-mode <mode>` | `outbound` (die RTE verbindet sich mit der App) oder `inbound` (die App verbindet sich mit der RTE) (ein Runner) |
 | `--host <address>` | Die Adresse dieses Servers, mit der sich die App verbindet (ein eingehender Runner) |
@@ -497,7 +497,7 @@ Wenn der Installer kein Token aus der alten RTE lesen kann, wählen Sie, wie sic
 | Auswahl | Was folgt |
 |---|---|
 | Token des Runners eingeben | Das Passwort der RTE-Anmeldedaten des Runners unter **Verbindungen > Anmeldedaten**. Der Runner behält seinen Namen und seine Jobs |
-| Als neuer Runner mit einem Beitritts-Token beitreten | Ein [Beitritts-Token](../runners/registration.html#join-tokens) fügt einen neuen Runner unter einem anderen Namen hinzu. Nehmen Sie den alten Runner von Hand außer Betrieb |
+| Als neuer Runner mit einem Beitritts-Token beitreten | Ein [Beitritts-Token](../runners/list.html#join-tokens) fügt einen neuen Runner unter einem anderen Namen hinzu. Nehmen Sie den alten Runner von Hand außer Betrieb |
 
 Verbindet sich die neue RTE nicht, bietet der Installer an, die alten Dateien zurückzulegen und den alten Container wieder zu starten; hatte AnsibleForms
 den Runner bereits umgestellt, setzen Sie seinen Modus unter **Verbindungen > Runner** wieder auf Datenbank. Sobald die neue RTE verbunden ist, gibt es

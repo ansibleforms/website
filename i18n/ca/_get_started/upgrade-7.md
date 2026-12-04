@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-El seed llegeix `RTE_TOKEN` de l'entorn de l'aplicació. Consulta [Runners](runners.html) i [Entorns d'execució](rte/).
+El seed llegeix `RTE_TOKEN` de l'entorn de l'aplicació. Consulta [Runners](runners.html) i [Entorns d'execució](rte/runner/).
 
 {: .warning }
 > **El mateix contracte per a l'aplicació i l'RTE** L'aplicació resol les credencials d'una tasca i les lliura a l'RTE segellades per a

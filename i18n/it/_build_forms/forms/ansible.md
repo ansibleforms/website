@@ -77,7 +77,7 @@ job nella propria immagine: un job che indica un'immagine lì fallisce, dicendol
 `Runner <name> runs every job in its own image: name a runner written in Go.` Anche un nome che non è un'immagine in cui un job può girare, come un
 ambiente di esecuzione mai costruito, fa fallire il job.
 
-Senza, il job gira nell'**Immagine predefinita** del runner, impostata nella scheda RTE della [sua pagina](../runners/runner-page.html#an-rtes-settings),
+Senza, il job gira nell'**Immagine predefinita** del runner, impostata nella scheda RTE della [sua pagina](../runners/runner-page.html#the-settings-tab),
 altrimenti nell'`RTE_IMAGE` del Runner stesso. La pagina del job mostra l'immagine in cui è girato, come **Immagine**. Un campo chiamato
 `__executionEnvironment__` la imposta all'avvio, e un passo ansible di un [modulo a più passi](multistep.html) può indicare la propria.
 

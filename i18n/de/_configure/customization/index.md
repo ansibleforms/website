@@ -43,7 +43,7 @@ Die Variablen, die eine RTE liest, etwa `AF_ROLE`, `RTE_MODE`, `CONTROLLER_URL` 
 Controller verwendet sie nicht, setzen Sie sie daher in der Umgebung, in der die RTE läuft. Die `RTE_*`-Variablen, die der Controller selbst liest,
 `RTE_QUEUE_MINUTES` und `RTE_FILES_MAX_MB`, sind die Ausnahme und bleiben auf den Seiten. Vier RTE-Variablen, `RTE_MAX_JOBS`,
 `RTE_CACHE_MB`, `RTE_FILES` und `RTE_DRAIN_SECONDS`, lassen sich stattdessen pro RTE auf ihrer Runner-Seite setzen, wo ein Wert die
-Variable übertrifft (siehe [Die Einstellungen einer RTE](../runners/runner-page.html#an-rtes-settings)).
+Variable übertrifft (siehe [Die Einstellungen einer RTE](../runners/runner-page.html#the-settings-tab)).
 
 Mit [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` zeigen die Seiten die Werte nur an, und das Speichern wird abgewiesen. Verwenden Sie das,
 wenn die Umgebung in einem Manifest deklariert ist, wie unter [Bearbeitung und Audit](../seed/environment-and-audit.html) beschrieben.

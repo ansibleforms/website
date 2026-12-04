@@ -141,7 +141,7 @@ ruta: un formulari que executa `playbooks/site.yml` d'`infra` utilitza aquest fi
 
 ## En un runner RTE
 
-Un [RTE](../rte/) rep el repositori que indica el job, en qualsevol dels seus [modes de fitxers](../rte/modes.html).
+Un [RTE](../rte/runner/) rep el repositori que indica el job, en qualsevol dels seus [modes de fitxers](../rte/modes.html).
 
 - Amb `RTE_FILES=transfer`, el predeterminat, l'aplicació envia sencer, empaquetat, el repositori que indica el formulari, en
   lloc de la carpeta `playbooks` del primer repositori.

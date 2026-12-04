@@ -77,7 +77,7 @@ trabajo en su propia imagen: un trabajo que nombra una imagen allí falla, y lo 
 `Runner <name> runs every job in its own image: name a runner written in Go.` Un nombre que no es una imagen en la que pueda ejecutarse un trabajo, como un
 entorno de ejecución nunca compilado, también hace fallar el trabajo.
 
-Sin él, el trabajo se ejecuta en la **Imagen predeterminada** del runner, fijada en la pestaña RTE de [su página](../runners/runner-page.html#an-rtes-settings),
+Sin él, el trabajo se ejecuta en la **Imagen predeterminada** del runner, fijada en la pestaña RTE de [su página](../runners/runner-page.html#the-settings-tab),
 o si no en el `RTE_IMAGE` del propio Runner. La página del trabajo muestra la imagen en la que se ejecutó, como **Imagen**. Un campo llamado
 `__executionEnvironment__` la fija al lanzar, y un paso ansible de un [formulario de varios pasos](multistep.html) puede nombrar la suya.
 

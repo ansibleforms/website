@@ -29,7 +29,7 @@ Les termes utilisés dans cette documentation :
 | **[Coffre de secrets](secret-stores/)** | Une connexion à HashiCorp Vault ou CyberArk qui fournit l'utilisateur et le mot de passe d'un identifiant |
 | **[Job](gui/forms-and-jobs.html)** | Une exécution d'un formulaire, avec son statut, ses extravars et sa sortie, conservée dans l'historique des jobs |
 | **[Runner](runners.html)** | L'endroit où un job s'exécute, ajouté sous **Connexions > Runners** : `rte` pour les playbooks, `awx` (AWX, ou la variante `aap` ou `ascender`), `semaphore`, `rundeck` ou `jenkins` pour les modèles et les jobs. Un formulaire en choisit un avec `runner:`, ou s'exécute sur le runner par défaut `rte` (playbooks) ou `awx` (modèles) |
-| **[RTE](rte/)** | Un environnement d'exécution (runtime environment) : le serveur AnsibleForms démarré avec `AF_ROLE=rte` dans son propre conteneur, à côté de python et d'ansible, qui exécute les playbooks d'un runner de type `rte` |
+| **[RTE](rte/runner/)** | Un environnement d'exécution (runtime environment) : le serveur AnsibleForms démarré avec `AF_ROLE=rte` dans son propre conteneur, à côté de python et d'ansible, qui exécute les playbooks d'un runner de type `rte` |
 | **[Point d'approbation](forms/approval.html)** | Une pause dans un job jusqu'à ce qu'un utilisateur ayant un rôle d'approbation l'approuve ou le rejette |
 | **[Workflow](workflows/)** | Un graphe de playbooks, d'approbations et d'autres workflows liés en cas de succès, en cas d'échec ou toujours, dans la syntaxe d'AWX |
 | **[Formulaire multi-étapes](forms/multistep.html)** | Obsolète depuis la 7 : un formulaire qui exécute plusieurs playbooks ou modèles à la suite ; un workflow le remplace |

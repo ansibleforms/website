@@ -38,7 +38,7 @@ Hasta la 7.7, el rol `controller` se llamaba `app`. Desde la 7.8.0 `AF_ROLE=app`
 
 ## El RTE
 
-El RTE, el entorno de ejecución que ejecuta los playbooks, tiene su propia sección: [Entornos de ejecución](../rte/). Trata cómo un RTE
+El RTE, el entorno de ejecución que ejecuta los playbooks, tiene su propia sección: [Entornos de ejecución](../rte/runner/). Trata cómo un RTE
 ejecuta un trabajo, [sus imágenes](../rte/images.html), [cómo ejecutar uno](../rte/run.html), [varios RTE](../rte/several.html) como runners o
 réplicas, y [un RTE en otro centro de datos](../rte/another-datacenter.html).
 

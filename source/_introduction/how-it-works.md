@@ -123,7 +123,7 @@ The components in the diagram each have a role of their own:
 | **Browser** | The Vue web application: the forms, the [Designer](gui/designer-and-git.html), the job history and the settings |
 | **AnsibleForms server** | Evaluates the forms, records the jobs, runs the workflows and the schedules, hands each job to its runner and follows it, and serves the [REST API](api/) |
 | **Runners** | Where jobs run, added under **Connections > Runners**: a form names one with `runner: <name>`, or uses the default runner of its type (see [Runners](runners.html)) |
-| **RTE containers** | One or more runtime environment containers, the same server started with `AF_ROLE=rte`: each runs `ansible-playbook` for [ansible forms](forms/ansible.html), with the python libraries and collections of its image, and sends the output and the final status back to the server over one WebSocket, without database credentials (see [How the RTE runs](rte/#how-the-rte-runs)) |
+| **RTE containers** | One or more runtime environment containers, the same server started with `AF_ROLE=rte`: each runs `ansible-playbook` for [ansible forms](forms/ansible.html), with the python libraries and collections of its image, and sends the output and the final status back to the server over one WebSocket, without database credentials (see [How the Node runner runs a job](rte/run.html#how-it-runs-a-job)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners for templates and jobs: [AWX forms](forms/awx.html) launch a job or workflow template, [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) and [Jenkins](forms/jenkins.html) forms launch one of their jobs, and the server follows its output |
 | **MySQL / MariaDB** | Holds the jobs and their output, the users, the credentials and the connections; only the server reads and writes it |
 | **Persistent folder** | Holds `config.yaml`, the form files, the playbooks, the logs and the backups |
@@ -161,7 +161,7 @@ A launch goes through the same steps whether it comes from the browser or from t
 5. **Approve** : a form with an [`approval`](forms/approval.html) point waits until an approver accepts the job
 6. **Credentials** : for a playbook, the app (never the RTE) reads the form's credentials from the database or a [secret store](secret-stores/)
 7. **Run** : the job goes to its runner, the one the form names with `runner:` or the default of its type. For a playbook, the app sends the job to its
-   RTE over the RTE's WebSocket, with its credentials sealed for it, and the RTE runs `ansible-playbook` (see [How the RTE runs](rte/#how-the-rte-runs)),
+   RTE over the RTE's WebSocket, with its credentials sealed for it, and the RTE runs `ansible-playbook` (see [How the Node runner runs a job](rte/run.html#how-it-runs-a-job)),
    and AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins runs a template or a job. A [workflow](workflows/) runs its nodes, each as a
    job of its own on its own runner
 8. **Follow** : the server saves the output in the database as it arrives, sent by the RTE over its socket for a playbook, or read from the

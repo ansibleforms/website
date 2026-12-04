@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-Seed odczytuje `RTE_TOKEN` ze środowiska aplikacji. Zobacz [Runnery](runners.html) i [Środowiska uruchomieniowe](rte/).
+Seed odczytuje `RTE_TOKEN` ze środowiska aplikacji. Zobacz [Runnery](runners.html) i [Środowiska uruchomieniowe](rte/runner/).
 
 {: .warning }
 > **Ten sam kontrakt dla aplikacji i RTE** Aplikacja rozwiązuje poświadczenia zadania i przekazuje je do RTE zaszyfrowane dla

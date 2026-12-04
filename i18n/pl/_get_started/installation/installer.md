@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 Odcisk to pierwsze 8 cyfr szesnastkowych SHA-256 tokenu Runnera, `RTE_TOKEN`, który jest przechowywany w pliku
-`.env` folderu (`rte.env` dla [instalacji natywnej](native.html)). Zobacz [Zatwierdzanie RTE](../runners/registration.html#approving-an-rte). Z `--join` Runner jest zatwierdzany od razu:
+`.env` folderu (`rte.env` dla [instalacji natywnej](native.html)). Zobacz [Zatwierdzanie RTE](../runners/list.html#approving-a-runner). Z `--join` Runner jest zatwierdzany od razu:
 zarejestrował się sam i jest widoczny jako połączony w **Połączenia > Runnery**.
 
 Przychodzący Runner udostępnia swoje gniazdo przez HTTPS. Instalator tworzy certyfikat samopodpisany dla adresu, pod którym sięga do niego AnsibleForms,
@@ -358,7 +358,7 @@ Każda flaga odpowiada na pytanie, które kreator wtedy pomija. `ansibleforms-in
 | `--tls <choice>` | `self`, `own` lub `off` (kontroler compose) |
 | `--cert <file>`, `--key <file>` | Pliki certyfikatu i klucza, z `--tls own` |
 | `--admin-password <password>` | Hasło pierwszego administratora; domyślnie generowane |
-| `--join <token>` | Token dołączenia (`afj_...`), utworzony przez API, który od razu zatwierdza Runner lub Builder (bez nadzoru; zobacz [Tokeny dołączenia](../runners/registration.html#join-tokens)) |
+| `--join <token>` | Token dołączenia (`afj_...`), utworzony przez API, który od razu zatwierdza Runner lub Builder (bez nadzoru; zobacz [Tokeny dołączenia](../runners/list.html#join-tokens)) |
 | `--app-url <address>` | Adres aplikacji, na przykład `https://forms.example.com` (Runner lub Builder) |
 | `--runner-mode <mode>` | `outbound` (RTE łączy się z aplikacją) lub `inbound` (aplikacja łączy się z RTE) (Runner) |
 | `--host <address>` | Adres tego serwera, z którym łączy się aplikacja (przychodzący Runner) |
@@ -496,7 +496,7 @@ Gdy instalator nie może odczytać tokenu ze starego RTE, wybierasz, jak nowe RT
 | Wybór | Co dalej |
 |---|---|
 | Wpisz token runnera | Hasło poświadczenia RTE runnera w **Połączenia > Poświadczenia**. Runner zachowuje nazwę i zadania |
-| Dołącz jako nowy runner z tokenem dołączenia | [Token dołączenia](../runners/registration.html#join-tokens) dodaje nowy runner pod inną nazwą. Stary runner wycofaj ręcznie |
+| Dołącz jako nowy runner z tokenem dołączenia | [Token dołączenia](../runners/list.html#join-tokens) dodaje nowy runner pod inną nazwą. Stary runner wycofaj ręcznie |
 
 Gdy nowe RTE się nie łączy, instalator proponuje przywrócenie starych plików i ponowne uruchomienie starego kontenera; jeśli AnsibleForms
 zdążyło już przenieść runner, ustaw z powrotem jego tryb na bazę danych w **Połączenia > Runnery**. Gdy nowe RTE jest połączone, nie ma

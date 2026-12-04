@@ -45,7 +45,7 @@ translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
 | **Playbook** | 表单和工作流运行的 playbook：第一个 playbook 仓库的，然后是其他每个仓库，位于以其命名的文件夹中 |
 | **清单** | 清单： `inventory.yaml` 、 `group_vars` 和 `host_vars` |
 | **工作流** | [工作流](../workflows/)文件 |
-| **运行时环境** | 构建器构建的[运行时环境](../rte/images.html#build-it-in-the-designer)，自 7.9.0 起 |
+| **运行时环境** | 构建器构建的[运行时环境](../rte/designer.html#build-it-in-the-designer)，自 7.9.0 起 |
 
 每个部分都在编辑器旁的文件浏览器中列出其文件，并打开第一个文件；还没有文件的部分会给出提示。
 

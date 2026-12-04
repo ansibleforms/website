@@ -142,7 +142,7 @@ repositório.
 
 ## Num runner RTE
 
-Um [RTE](../rte/) recebe o repositório que a tarefa indica, em qualquer um dos seus [modos de ficheiros](../rte/modes.html).
+Um [RTE](../rte/runner/) recebe o repositório que a tarefa indica, em qualquer um dos seus [modos de ficheiros](../rte/modes.html).
 
 - Com `RTE_FILES=transfer`, o predefinido, a aplicação envia o repositório inteiro que o formulário indica, empacotado, em vez
   da pasta `playbooks` do primeiro repositório.

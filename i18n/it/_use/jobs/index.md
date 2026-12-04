@@ -79,7 +79,7 @@ Ogni colonna si può ordinare e ha un proprio campo di filtro. Un job multistep 
 i suoi passi; un clic sul resto di una riga apre il job.
 
 La campanella nell'intestazione conta i job in attesa della tua approvazione e apre l'elenco su **In attesa di approvazione**. Per gli utenti che possono vedere
-i runner, conta anche i [runner in attesa di approvazione](../runners/registration.html#approving-an-rte), gli RTE che hanno chiesto di unirsi,
+i runner, conta anche i [runner in attesa di approvazione](../runners/list.html#approving-a-runner), gli RTE che hanno chiesto di unirsi,
 e apre **Connessioni > Runner** quando sono in attesa solo dei runner. Se sono in attesa entrambi, apre un menu, **Job in attesa di approvazione** e
 **Runner in attesa di approvazione**, ognuno con il suo contatore.
 

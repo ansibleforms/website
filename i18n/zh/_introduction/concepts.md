@@ -29,7 +29,7 @@ translated_from: d62ee1e491a725a384186e3909ae1f9cee654bde
 | **[密钥库](secret-stores/)** | 与 HashiCorp Vault 或 CyberArk 的连接，为凭据提供用户名和密码 |
 | **[作业](gui/forms-and-jobs.html)** | 表单的一次运行，带有其状态、extravars 和输出，保存在作业历史中 |
 | **[运行器](runners.html)** | 作业运行的地方，在 **连接 > 运行器** 下添加：`rte` 用于 playbook，`awx`（AWX，或其变体 `aap` 或 `ascender`）、`semaphore`、`rundeck` 或 `jenkins` 用于模板和作业。表单用 `runner:` 选择一个运行器，否则在默认的 `rte`（playbook）或 `awx`（模板）运行器上运行 |
-| **[RTE](rte/)** | 运行环境：以 `AF_ROLE=rte` 在自己的容器中启动的 AnsibleForms 服务器，与 python 和 ansible 一起，运行 `rte` 类型运行器的 playbook |
+| **[RTE](rte/runner/)** | 运行环境：以 `AF_ROLE=rte` 在自己的容器中启动的 AnsibleForms 服务器，与 python 和 ansible 一起，运行 `rte` 类型运行器的 playbook |
 | **[审批点](forms/approval.html)** | 作业中的一次暂停，直到拥有审批角色的用户批准或拒绝它 |
 | **[工作流](workflows/)** | 由 playbook、审批和其他工作流组成的图，按成功、失败或始终相连，采用 AWX 的语法 |
 | **[多步骤表单](forms/multistep.html)** | 自 7 起已弃用：按顺序运行多个 playbook 或模板的表单；由工作流取代 |

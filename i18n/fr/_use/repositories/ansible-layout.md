@@ -142,7 +142,7 @@ chemin : un formulaire qui exécute `playbooks/site.yml` de `infra` utilise ce f
 
 ## Sur un runner RTE
 
-Un [RTE](../rte/) reçoit le dépôt que nomme le job, dans l'un ou l'autre de ses [modes de fichiers](../rte/modes.html).
+Un [RTE](../rte/runner/) reçoit le dépôt que nomme le job, dans l'un ou l'autre de ses [modes de fichiers](../rte/modes.html).
 
 - Avec `RTE_FILES=transfer`, le mode par défaut, l'application envoie le dépôt entier que nomme le formulaire, empaqueté, au
   lieu du dossier `playbooks` du premier dépôt.

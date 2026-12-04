@@ -305,7 +305,7 @@ A runner item takes these keys besides `name`, `type`, `description`, `credentia
 | `project` | A Semaphore runner's project id, a Rundeck runner's project name, a Jenkins runner's folder |
 | `uri`, `ignore_certs`, `ca_bundle` | The runner's own address and TLS, from before 7.3.0: used only while its credential holds no `url` |
 
-The four `rte_*` settings are those of the runner page's RTE tab (see [An RTE's settings](../runners/runner-page.html#an-rtes-settings)):
+The four `rte_*` settings are those of the runner page's RTE tab (see [The Settings tab](../runners/runner-page.html#the-settings-tab)):
 they win over the same variables set on the RTE, and an RTE in database mode ignores them. A value out of its range fails the seed's
 validation.
 

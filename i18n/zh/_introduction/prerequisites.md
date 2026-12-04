@@ -31,7 +31,7 @@ AnsibleForms 以容器形式运行，或作为服务器本身上的 systemd 服�
 
 应用镜像 `ghcr.io/ansibleforms/ansibleforms` 包含 Node.js 以及服务器调用的工具（git、ssh、mariadb 客户端和
 ytt），但不包含 Python 和 Ansible。playbook 在 RTE（运行环境）上运行，RTE 是第二个容器，使用
-`ghcr.io/ansibleforms/ansibleforms-rte-full`，或使用您基于 `ansibleforms-rte-core` 构建的镜像（参见 [扩展](rte/)）。
+`ghcr.io/ansibleforms/ansibleforms-rte-full`，或使用您基于 `ansibleforms-rte-core` 构建的镜像（参见 [扩展](rte/runner/)）。
 只在 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 上启动模板的表单不需要 RTE。
 
 ---

@@ -77,7 +77,7 @@ tarefa na sua própria imagem: uma tarefa que indique uma imagem aí falha, dize
 `Runner <name> runs every job in its own image: name a runner written in Go.` Um nome que não é uma imagem em que uma tarefa possa correr, como um
 ambiente de execução nunca compilado, também faz a tarefa falhar.
 
-Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador RTE da [sua página](../runners/runner-page.html#an-rtes-settings),
+Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador RTE da [sua página](../runners/runner-page.html#the-settings-tab),
 senão no `RTE_IMAGE` do próprio Runner. A página da tarefa mostra a imagem em que correu, como **Imagem**. Um campo chamado
 `__executionEnvironment__` define-a no lançamento, e um passo ansible de um [formulário multistep](multistep.html) pode indicar o seu.
 

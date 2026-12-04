@@ -79,7 +79,7 @@ Cada coluna pode ser ordenada e tem o seu próprio campo de filtro. Uma tarefa m
 os seus passos; um clique no resto de uma linha abre a tarefa.
 
 O sino do cabeçalho conta as tarefas que aguardam a sua aprovação e abre a lista em **À espera de aprovação**. Para os utilizadores que podem ver
-os runners, conta também os [runners a aguardar aprovação](../runners/registration.html#approving-an-rte), RTE que pediram para se juntar,
+os runners, conta também os [runners a aguardar aprovação](../runners/list.html#approving-a-runner), RTE que pediram para se juntar,
 e abre **Ligações > Runners** quando só há runners à espera. Com ambos à espera, abre um menu, **Trabalhos a aguardar aprovação** e
 **Runners a aguardar aprovação**, cada um com a sua contagem.
 

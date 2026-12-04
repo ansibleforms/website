@@ -45,7 +45,7 @@ Om een bestaande installatie naar een nieuwere release te brengen, zie [Upgraden
 
 Elke methode draait één RTE naast de app, de container (of service) die de playbooks uitvoert. Wil je er nog een toevoegen, op een andere host of in een ander
 datacenter, installeer dan een Runner met het [installatieprogramma](installer.html#a-runner): die belt AnsibleForms aan over één WebSocket (uitgaand, zie
-[Modi](../rte/modes.html)) en bevat geen database-inloggegevens. Zie ook [Runtime-omgevingen](../rte/) en het bijbehorende runbook
+[Modi](../rte/modes.html)) en bevat geen database-inloggegevens. Zie ook [Runtime-omgevingen](../rte/runner/) en het bijbehorende runbook
 [Een RTE in een ander datacenter](../rte/another-datacenter.html).
 
 ---

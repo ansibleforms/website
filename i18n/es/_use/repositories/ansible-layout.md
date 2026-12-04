@@ -141,7 +141,7 @@ un formulario que ejecuta `playbooks/site.yml` de `infra` usa ese archivo, no un
 
 ## En un runner RTE
 
-Un [RTE](../rte/) recibe el repositorio que nombra el job, en cualquiera de sus [modos de archivos](../rte/modes.html).
+Un [RTE](../rte/runner/) recibe el repositorio que nombra el job, en cualquiera de sus [modos de archivos](../rte/modes.html).
 
 - Con `RTE_FILES=transfer`, el predeterminado, la aplicación envía entero, empaquetado, el repositorio que nombra el formulario,
   en lugar de la carpeta `playbooks` del primer repositorio.

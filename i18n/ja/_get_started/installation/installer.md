@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 フィンガープリントは、ランナーのトークン `RTE_TOKEN` の SHA-256 の先頭 16 進数 8 桁です。トークンはフォルダーの
-`.env` ファイル（ [ネイティブインストール](native.html) では `rte.env` ）に保存されています。 [RTE の承認](../runners/registration.html#approving-an-rte) を参照してください。 `--join` を使うと、ランナーはすぐに承認されます。
+`.env` ファイル（ [ネイティブインストール](native.html) では `rte.env` ）に保存されています。 [RTE の承認](../runners/list.html#approving-a-runner) を参照してください。 `--join` を使うと、ランナーはすぐに承認されます。
 ランナーは自分自身を登録し、 **接続 > ランナー** で接続済みとして表示されます。
 
 インバウンドのランナーは HTTPS でソケットを提供します。インストーラーは AnsibleForms から到達するアドレスに対する自己署名証明書を作成し
@@ -357,7 +357,7 @@ sudo /usr/local/bin/ansibleforms-installer upgrade
 | `--tls <choice>` | `self` 、 `own` 、 `off` のいずれか（compose のコントローラー） |
 | `--cert <file>`, `--key <file>` | 証明書と鍵のファイル。 `--tls own` と一緒に使います |
 | `--admin-password <password>` | 最初の管理者のパスワード。既定では生成されます |
-| `--join <token>` | API で作成した参加トークン（ `afj_...` ）。ランナーまたはビルダーをすぐに承認します（無人実行。 [参加トークン](../runners/registration.html#join-tokens) を参照） |
+| `--join <token>` | API で作成した参加トークン（ `afj_...` ）。ランナーまたはビルダーをすぐに承認します（無人実行。 [参加トークン](../runners/list.html#join-tokens) を参照） |
 | `--app-url <address>` | アプリのアドレス。例 `https://forms.example.com` （ランナーまたはビルダー） |
 | `--runner-mode <mode>` | `outbound` （RTE がアプリに接続）または `inbound` （アプリが RTE に接続）（ランナー） |
 | `--host <address>` | アプリが接続するこのサーバーのアドレス（インバウンドのランナー） |
@@ -495,7 +495,7 @@ Docker または Podman では、コントローラーのアップグレード�
 | 選択肢 | その後の流れ |
 |---|---|
 | ランナーのトークンを入力する | **接続 > 認証情報** にあるランナーの RTE 認証情報のパスワードです。ランナーの名前とジョブはそのまま残ります |
-| 参加トークンで新しいランナーとして参加する | [参加トークン](../runners/registration.html#join-tokens) で別の名前の新しいランナーを追加します。古いランナーは手動で廃止してください |
+| 参加トークンで新しいランナーとして参加する | [参加トークン](../runners/list.html#join-tokens) で別の名前の新しいランナーを追加します。古いランナーは手動で廃止してください |
 
 新しい RTE が接続しない場合、インストーラーは古いファイルを戻して古いコンテナーを再起動することを提案します。AnsibleForms がすでに
 ランナーを移行していた場合は、 **接続 > ランナー** でモードをデータベースに戻してください。新しい RTE が接続した後は

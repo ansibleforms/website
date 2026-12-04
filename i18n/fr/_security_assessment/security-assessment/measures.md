@@ -33,7 +33,7 @@ Les composants et ce que chacun contient :
 | Environnement d'exécution (RTE) | Exécute les playbooks, dans son propre conteneur | Les fichiers des jobs qu'il exécute, et les secrets d'un job uniquement pendant l'exécution de ce job |
 | Dossier persistant | La configuration, les formulaires, les playbooks et les fichiers envoyés | Les fichiers qu'utilisent les formulaires et les playbooks |
 
-Voir [Fonctionnement](../how-it-works.html) pour la vue d'ensemble, et [RTE](../rte/) pour l'environnement d'exécution.
+Voir [Fonctionnement](../how-it-works.html) pour la vue d'ensemble, et [RTE](../rte/runner/) pour l'environnement d'exécution.
 
 ---
 

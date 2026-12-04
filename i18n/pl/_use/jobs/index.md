@@ -79,7 +79,7 @@ Każdą kolumnę można sortować i każda ma własne pole filtra. Zadanie wielo
 jego kroki; kliknięcie w pozostałą część wiersza otwiera zadanie.
 
 Dzwonek w nagłówku liczy zadania czekające na twoje zatwierdzenie i otwiera listę na **Oczekuje na zatwierdzenie**. Dla użytkowników, którzy widzą
-runnery, liczy także [runnery czekające na zatwierdzenie](../runners/registration.html#approving-an-rte), czyli RTE, które poprosiły o dołączenie,
+runnery, liczy także [runnery czekające na zatwierdzenie](../runners/list.html#approving-a-runner), czyli RTE, które poprosiły o dołączenie,
 i otwiera **Połączenia > Runnery**, gdy czekają tylko runnery. Gdy czekają jedne i drugie, otwiera menu z pozycjami **Zadania czekające na zatwierdzenie** i
 **Runnery czekające na zatwierdzenie**, każda z licznikiem.
 

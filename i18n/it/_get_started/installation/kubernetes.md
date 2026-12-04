@@ -324,7 +324,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Installa solo il Runner: niente app, niente MySQL, niente Service, niente Ingress |
 | `runner.appUrl` | L'indirizzo dell'app come lo aprono le persone, con il suo `BASE_URL` se presente. Obbligatorio |
 | `runner.name` | Il nome di runner con cui si unisce (`RTE_NAME`). Vuoto: il nome della release |
-| `runner.joinToken` | Un [token di adesione](../runners/registration.html#join-tokens) creato con l'API dell'app, letto al primo avvio per approvare subito il Runner |
+| `runner.joinToken` | Un [token di adesione](../runners/list.html#join-tokens) creato con l'API dell'app, letto al primo avvio per approvare subito il Runner |
 | `runner.appTlsVerify` | `false` accetta il certificato autofirmato dell'app (`APP_TLS_VERIFY=0`), solo all'interno di una rete fidata |
 | `containers.rte.podPerJob.enabled` | `true` (il predefinito) esegue l'[RTE Runner](../rte/runner/) in Go, un pod per job; `false` l'RTE Node |
 
@@ -363,7 +363,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | Installa solo il builder: niente app, niente MySQL, niente RTE, niente Service, niente Ingress |
 | `builder.appUrl` | L'indirizzo dell'app come lo aprono le persone, con il suo `BASE_URL` se presente (`CONTROLLER_URL`). Obbligatorio |
 | `builder.name` | Il nome di builder con cui si unisce (`RTE_NAME`). Vuoto: il nome della release |
-| `builder.joinToken` | Un [token di adesione](../runners/registration.html#join-tokens) creato con l'API dell'app, letto al primo avvio per approvare subito il builder |
+| `builder.joinToken` | Un [token di adesione](../runners/list.html#join-tokens) creato con l'API dell'app, letto al primo avvio per approvare subito il builder |
 | `builder.appTlsVerify` | `false` accetta il certificato autofirmato dell'app (`CONTROLLER_TLS_VERIFY=0`), solo all'interno di una rete fidata |
 | `builder.token`, `builder.existingTokenSecret` | Il suo token, di 16 caratteri o più, o un Secret che lo contiene. Vuoto: generato una volta e conservato in `<release>-keys` |
 | `builder.buildkitHost` | Un altro BuildKit con cui costruire (`BUILDKIT_HOST`). Vuoto: il suo buildkitd rootless |

@@ -79,7 +79,7 @@ Jede Spalte lässt sich sortieren und hat ein eigenes Filterfeld. Ein Multistep-
 seine Schritte aufklappt; ein Klick auf den Rest einer Zeile öffnet den Job.
 
 Die Glocke im Kopfbereich zählt die Jobs, die auf Ihre Genehmigung warten, und öffnet die Liste bei **Wartet auf Genehmigung**. Für die Benutzer, die
-die Runner sehen können, zählt sie auch die [Runner, die auf Freigabe warten](../runners/registration.html#approving-an-rte), also RTEs, die beitreten wollen,
+die Runner sehen können, zählt sie auch die [Runner, die auf Freigabe warten](../runners/list.html#approving-a-runner), also RTEs, die beitreten wollen,
 und öffnet **Verbindungen > Runner**, wenn nur Runner warten. Warten beide, öffnet sie ein Menü, **Jobs warten auf Freigabe** und
 **Runner warten auf Freigabe**, jeweils mit ihrer Anzahl.
 

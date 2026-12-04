@@ -77,7 +77,7 @@ job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, e
 `Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een
 runtime-omgeving die nooit is gebouwd, laat de job ook mislukken.
 
-Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het RTE-tabblad van [zijn pagina](../runners/runner-page.html#an-rtes-settings),
+Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het RTE-tabblad van [zijn pagina](../runners/runner-page.html#the-settings-tab),
 anders in de eigen `RTE_IMAGE` van de Runner. De pagina van de job toont het image waarin hij draaide, als **Image**. Een veld met de naam
 `__executionEnvironment__` stelt het in bij het starten, en een ansible-stap van een [multistep-formulier](multistep.html) mag zijn eigen noemen.
 

@@ -77,7 +77,7 @@ zadanie we własnym obrazie: zadanie, które tam wskazuje obraz, kończy się b�
 `Runner <name> runs every job in its own image: name a runner written in Go.` Nazwa, która nie jest obrazem, w którym zadanie może działać, np.
 środowisko uruchomieniowe, którego nigdy nie zbudowano, też kończy zadanie błędem.
 
-Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie RTE [jego strony](../runners/runner-page.html#an-rtes-settings),
+Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie RTE [jego strony](../runners/runner-page.html#the-settings-tab),
 a w przeciwnym razie we własnym `RTE_IMAGE` Runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie
 `__executionEnvironment__` ustawia go przy uruchomieniu, a krok ansible [formularza wieloetapowego](multistep.html) może wskazać własny.
 

@@ -21,6 +21,8 @@ just_the_docs:
       name: "Aan de slag"
     configure:
       name: "Configureren"
+    run:
+      name: "Uitvoeren"
     build_forms:
       name: "Formulieren bouwen"
     use:

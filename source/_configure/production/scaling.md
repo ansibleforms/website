@@ -37,7 +37,7 @@ Up to 7.7, the `controller` role was called `app`. Since 7.8.0 `AF_ROLE=app` is 
 
 ## The RTE
 
-The RTE, the runtime environment that runs the playbooks, has its own section: [Runtime environments](../rte/). It covers how an RTE
+The RTE, the runtime environment that runs the playbooks, has its own section: [AnsibleForms runner](../rte/runner/). It covers how an RTE
 runs a job, [its images](../rte/images.html), [how to run one](../rte/run.html), [several RTEs](../rte/several.html) as runners or
 replicas, and [an RTE in another datacenter](../rte/another-datacenter.html).
 

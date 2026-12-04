@@ -43,7 +43,7 @@ Zmiennych odczytywanych przez RTE, takich jak `AF_ROLE`, `RTE_MODE`, `CONTROLLER
 kontroler ich nie używa, więc ustaw je w środowisku, w którym działa RTE. Wyjątkiem są zmienne `RTE_*` odczytywane przez sam kontroler,
 `RTE_QUEUE_MINUTES` i `RTE_FILES_MAX_MB`, które zostają na stronach. Cztery zmienne RTE, `RTE_MAX_JOBS`,
 `RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, można zamiast tego ustawić dla każdego RTE na jego stronie runnera, gdzie wartość wygrywa ze
-zmienną (zobacz [Ustawienia RTE](../runners/runner-page.html#an-rtes-settings)).
+zmienną (zobacz [Ustawienia RTE](../runners/runner-page.html#the-settings-tab)).
 
 Przy [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` strony tylko pokazują wartości, a zapis jest odrzucany. Używaj tego,
 gdy środowisko jest zadeklarowane w manifeście, jak opisano w [Edycja i audyt](../seed/environment-and-audit.html).

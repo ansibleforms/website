@@ -139,7 +139,7 @@ inventory: inventories/production/hosts.yaml
 
 ## RTE ランナーでは
 
-[RTE](../rte/) は、どちらの [ファイルモード](../rte/modes.html) でも、ジョブが指定したリポジトリを受け取ります。
+[RTE](../rte/runner/) は、どちらの [ファイルモード](../rte/modes.html) でも、ジョブが指定したリポジトリを受け取ります。
 
 - `RTE_FILES=transfer` (既定) では、アプリは最初のリポジトリの `playbooks` フォルダーではなく、フォームが指定したリポジトリ全体を
   パックして送ります。

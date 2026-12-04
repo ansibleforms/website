@@ -29,7 +29,7 @@ Terminy używane w tej dokumentacji:
 | **[Magazyn sekretów](secret-stores/)** | Połączenie z HashiCorp Vault lub CyberArk, które dostarcza użytkownika i hasło poświadczenia |
 | **[Zadanie](gui/forms-and-jobs.html)** | Jedno uruchomienie formularza, z jego stanem, extravars i wynikiem, przechowywane w historii zadań |
 | **[Runner](runners.html)** | Miejsce, w którym działa zadanie, dodawane w **Połączenia > Runnery**: `rte` dla playbooków, `awx` (AWX lub odmiana `aap` albo `ascender`), `semaphore`, `rundeck` lub `jenkins` dla szablonów i jobów. Formularz wybiera go przez `runner:` albo działa na domyślnym runnerze `rte` (playbooki) lub `awx` (szablony) |
-| **[RTE](rte/)** | Środowisko uruchomieniowe (runtime environment): serwer AnsibleForms uruchomiony z `AF_ROLE=rte` we własnym kontenerze, obok pythona i ansible, który uruchamia playbooki runnera typu `rte` |
+| **[RTE](rte/runner/)** | Środowisko uruchomieniowe (runtime environment): serwer AnsibleForms uruchomiony z `AF_ROLE=rte` we własnym kontenerze, obok pythona i ansible, który uruchamia playbooki runnera typu `rte` |
 | **[Punkt zatwierdzenia](forms/approval.html)** | Wstrzymanie zadania do chwili, gdy użytkownik z rolą zatwierdzającą je zatwierdzi lub odrzuci |
 | **[Workflow](workflows/)** | Graf playbooków, zatwierdzeń i innych workflow połączonych przy sukcesie, przy błędzie lub zawsze, w składni AWX |
 | **[Formularz wieloetapowy](forms/multistep.html)** | Przestarzały od wersji 7: formularz, który uruchamia kolejno kilka playbooków lub szablonów; zastępuje go workflow |

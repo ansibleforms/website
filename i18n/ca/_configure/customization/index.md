@@ -43,7 +43,7 @@ Les variables que llegeix un RTE, com ara `AF_ROLE`, `RTE_MODE`, `CONTROLLER_URL
 no les utilitza, així que defineix-les a l'entorn on s'executa l'RTE. Les variables `RTE_*` que llegeix el mateix controlador,
 `RTE_QUEUE_MINUTES` i `RTE_FILES_MAX_MB`, són l'excepció i continuen a les pàgines. Quatre variables de l'RTE, `RTE_MAX_JOBS`,
 `RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, es poden definir per a cada RTE a la seva pàgina de runner, on un valor guanya a la
-variable (vegeu [La configuració d'un RTE](../runners/runner-page.html#an-rtes-settings)).
+variable (vegeu [La configuració d'un RTE](../runners/runner-page.html#the-settings-tab)).
 
 Amb [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` les pàgines només mostren els valors i el desament es rebutja. Fes-lo servir
 quan l'entorn es declara en un manifest, tal com es descriu a [Edició i auditoria](../seed/environment-and-audit.html).

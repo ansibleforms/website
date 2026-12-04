@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-Le seed lit `RTE_TOKEN` dans l'environnement de l'application. Voir [Runners](runners.html) et [Environnements d'exécution](rte/).
+Le seed lit `RTE_TOKEN` dans l'environnement de l'application. Voir [Runners](runners.html) et [Environnements d'exécution](rte/runner/).
 
 {: .warning }
 > **Le même contrat pour l'application et le RTE** L'application résout les identifiants d'un job et les remet au RTE scellés pour

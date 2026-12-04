@@ -77,7 +77,7 @@ Job in ihrem eigenen Image aus: Ein Job, der dort ein Image nennt, schlägt fehl
 `Runner <name> runs every job in its own image: name a runner written in Go.` Ein Name, der kein Image ist, in dem ein Job laufen darf, etwa eine
 nie gebaute Laufzeitumgebung, lässt den Job ebenfalls fehlschlagen.
 
-Ohne ihn läuft der Job im **Standard-Image** des Runners, eingestellt im Tab RTE [seiner Seite](../runners/runner-page.html#an-rtes-settings),
+Ohne ihn läuft der Job im **Standard-Image** des Runners, eingestellt im Tab RTE [seiner Seite](../runners/runner-page.html#the-settings-tab),
 sonst in der eigenen `RTE_IMAGE` des Runners. Die Seite des Jobs zeigt das Image, in dem er lief, als **Image**. Ein Feld namens
 `__executionEnvironment__` setzt es beim Start, und ein Ansible-Schritt eines [mehrstufigen Formulars](multistep.html) kann ein eigenes nennen.
 

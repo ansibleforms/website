@@ -31,7 +31,7 @@ AnsibleForms działa jako kontener, jako usługi systemd bezpośrednio na serwer
 
 Obraz aplikacji, `ghcr.io/ansibleforms/ansibleforms`, zawiera Node.js i narzędzia wywoływane przez serwer (git, ssh, klienta mariadb i
 ytt), ale nie zawiera Pythona ani Ansible. Playbooki działają na RTE (runtime environment), drugim kontenerze z
-`ghcr.io/ansibleforms/ansibleforms-rte-full` lub z obrazu, który budujesz na bazie `ansibleforms-rte-core` (zobacz [Skalowanie](rte/)).
+`ghcr.io/ansibleforms/ansibleforms-rte-full` lub z obrazu, który budujesz na bazie `ansibleforms-rte-core` (zobacz [Skalowanie](rte/runner/)).
 Formularze, które tylko uruchamiają szablony w AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins, nie potrzebują RTE.
 
 ---

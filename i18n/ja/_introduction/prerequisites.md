@@ -31,7 +31,7 @@ AnsibleForms は、コンテナーとして、サーバー自体の systemd サ�
 
 アプリのイメージ `ghcr.io/ansibleforms/ansibleforms` には、Node.js とサーバーが呼び出すツール（git、ssh、mariadb クライアント、
 ytt）が含まれていますが、Python と Ansible は含まれていません。プレイブックは RTE（ランタイム環境）で実行されます。これは
-`ghcr.io/ansibleforms/ansibleforms-rte-full` 、または `ansibleforms-rte-core` をベースに自分でビルドしたイメージから起動する 2 つ目のコンテナーです（ [スケーリング](rte/) を参照）。
+`ghcr.io/ansibleforms/ansibleforms-rte-full` 、または `ansibleforms-rte-core` をベースに自分でビルドしたイメージから起動する 2 つ目のコンテナーです（ [スケーリング](rte/runner/) を参照）。
 AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のテンプレートを起動するだけのフォームには RTE は不要です。
 
 ---

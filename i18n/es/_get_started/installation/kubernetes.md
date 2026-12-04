@@ -326,7 +326,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Instala solo el Runner: sin aplicación, sin MySQL, sin Service, sin Ingress |
 | `runner.appUrl` | La dirección de la aplicación tal como la abren los usuarios, con su `BASE_URL` si lo hay. Obligatorio |
 | `runner.name` | El nombre de runner con el que se une (`RTE_NAME`). Vacío: el nombre de la release |
-| `runner.joinToken` | Un [token de unión](../runners/registration.html#join-tokens) creado con la API de la aplicación, que se lee en el primer arranque para aprobar el Runner al momento |
+| `runner.joinToken` | Un [token de unión](../runners/list.html#join-tokens) creado con la API de la aplicación, que se lee en el primer arranque para aprobar el Runner al momento |
 | `runner.appTlsVerify` | `false` acepta el certificado autofirmado de la aplicación (`APP_TLS_VERIFY=0`), solo dentro de una red de confianza |
 | `containers.rte.podPerJob.enabled` | `true` (el predeterminado) ejecuta el [RTE Runner](../rte/runner/) en Go, un pod por trabajo; `false`, el RTE de Node |
 
@@ -365,7 +365,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | Instala solo el builder: sin aplicación, sin MySQL, sin RTE, sin Service, sin Ingress |
 | `builder.appUrl` | La dirección de la aplicación tal como la abren los usuarios, con su `BASE_URL` si lo hay (`CONTROLLER_URL`). Obligatorio |
 | `builder.name` | El nombre de builder con el que se une (`RTE_NAME`). Vacío: el nombre de la release |
-| `builder.joinToken` | Un [token de unión](../runners/registration.html#join-tokens) creado con la API de la aplicación, que se lee en el primer arranque para aprobar el builder al momento |
+| `builder.joinToken` | Un [token de unión](../runners/list.html#join-tokens) creado con la API de la aplicación, que se lee en el primer arranque para aprobar el builder al momento |
 | `builder.appTlsVerify` | `false` acepta el certificado autofirmado de la aplicación (`CONTROLLER_TLS_VERIFY=0`), solo dentro de una red de confianza |
 | `builder.token`, `builder.existingTokenSecret` | Su propio token, de 16 caracteres o más, o un Secret que lo contiene. Vacío: se genera una vez y se guarda en `<release>-keys` |
 | `builder.buildkitHost` | Otro BuildKit con el que construir (`BUILDKIT_HOST`). Vacío: su propio buildkitd rootless |

@@ -38,7 +38,7 @@ jako `controller`, z ostrzeżeniem w dzienniku przy starcie, a węzeł zachowuje
 
 ## RTE
 
-RTE, środowisko uruchomieniowe, które uruchamia playbooki, ma własną sekcję: [Środowiska uruchomieniowe](../rte/). Opisuje, jak RTE
+RTE, środowisko uruchomieniowe, które uruchamia playbooki, ma własną sekcję: [Środowiska uruchomieniowe](../rte/runner/). Opisuje, jak RTE
 uruchamia zadanie, [jego obrazy](../rte/images.html), [jak je uruchomić](../rte/run.html), [kilka RTE](../rte/several.html) jako runnery lub
 repliki oraz [RTE w innym centrum danych](../rte/another-datacenter.html).
 

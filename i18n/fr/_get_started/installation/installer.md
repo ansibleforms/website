@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 L'empreinte correspond aux 8 premiers chiffres hexadécimaux du SHA-256 du jeton du Runner, `RTE_TOKEN`, qui est conservé dans le fichier
-`.env` du dossier (`rte.env` pour une [installation native](native.html)). Voir [Approuver un RTE](../runners/registration.html#approving-an-rte). Avec `--join`, le Runner est approuvé tout de suite :
+`.env` du dossier (`rte.env` pour une [installation native](native.html)). Voir [Approuver un RTE](../runners/list.html#approving-a-runner). Avec `--join`, le Runner est approuvé tout de suite :
 il s'est inscrit lui-même, et apparaît comme connecté sous **Connexions > Runners**.
 
 Un Runner entrant sert son socket en HTTPS. L'installateur crée un certificat autosigné pour l'adresse par laquelle AnsibleForms
@@ -359,7 +359,7 @@ Chaque option répond à une question, que l'assistant saute alors. `ansibleform
 | `--tls <choice>` | `self`, `own` ou `off` (un contrôleur compose) |
 | `--cert <file>`, `--key <file>` | Les fichiers du certificat et de la clé, avec `--tls own` |
 | `--admin-password <password>` | Le mot de passe du premier admin ; généré par défaut |
-| `--join <token>` | Un jeton d'adhésion (`afj_...`), créé via l'API, qui approuve le Runner ou le Builder tout de suite (sans surveillance ; voir [Jetons d'adhésion](../runners/registration.html#join-tokens)) |
+| `--join <token>` | Un jeton d'adhésion (`afj_...`), créé via l'API, qui approuve le Runner ou le Builder tout de suite (sans surveillance ; voir [Jetons d'adhésion](../runners/list.html#join-tokens)) |
 | `--app-url <address>` | L'adresse de l'application, par exemple `https://forms.example.com` (un Runner ou un Builder) |
 | `--runner-mode <mode>` | `outbound` (le RTE appelle l'application) ou `inbound` (l'application appelle le RTE) (un Runner) |
 | `--host <address>` | L'adresse de ce serveur, que l'application appelle (un Runner entrant) |
@@ -497,7 +497,7 @@ Quand l'installateur ne parvient pas à lire un jeton dans l'ancien RTE, vous ch
 | Choix | Ce qui suit |
 |---|---|
 | Saisir le jeton du runner | Le mot de passe de l'identifiant RTE du runner sous **Connexions > Identifiants**. Le runner garde son nom et ses jobs |
-| Rejoindre comme nouveau runner avec un jeton d'adhésion | Un [jeton d'adhésion](../runners/registration.html#join-tokens) ajoute un nouveau runner sous un autre nom. Retirez l'ancien runner à la main |
+| Rejoindre comme nouveau runner avec un jeton d'adhésion | Un [jeton d'adhésion](../runners/list.html#join-tokens) ajoute un nouveau runner sous un autre nom. Retirez l'ancien runner à la main |
 
 Quand le nouveau RTE ne se connecte pas, l'installateur propose de remettre les anciens fichiers et de redémarrer l'ancien conteneur ; si AnsibleForms
 avait déjà fait passer le runner au nouveau mode, remettez son mode à base de données sous **Connexions > Runners**. Une fois le nouveau RTE connecté, il n'y a

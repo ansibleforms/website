@@ -324,7 +324,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Instaluje tylko Runner: bez aplikacji, MySQL, Service i Ingress |
 | `runner.appUrl` | Adres aplikacji, pod którym otwierają ją ludzie, z jej `BASE_URL`, jeśli jest. Wymagane |
 | `runner.name` | Nazwa runnera, pod którą dołącza (`RTE_NAME`). Puste: nazwa wydania |
-| `runner.joinToken` | [Token dołączenia](../runners/registration.html#join-tokens) utworzony przez API aplikacji, odczytywany przy pierwszym uruchomieniu, aby od razu zatwierdzić Runner |
+| `runner.joinToken` | [Token dołączenia](../runners/list.html#join-tokens) utworzony przez API aplikacji, odczytywany przy pierwszym uruchomieniu, aby od razu zatwierdzić Runner |
 | `runner.appTlsVerify` | `false` akceptuje certyfikat samopodpisany aplikacji (`APP_TLS_VERIFY=0`), tylko wewnątrz jednej zaufanej sieci |
 | `containers.rte.podPerJob.enabled` | `true` (domyślnie) uruchamia [RTE Runner](../rte/runner/) w Go, pod na zadanie; `false` RTE w Node |
 
@@ -363,7 +363,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | Instaluje tylko builder: bez aplikacji, MySQL, RTE, Service i Ingress |
 | `builder.appUrl` | Adres aplikacji, pod którym otwierają ją ludzie, z jej `BASE_URL`, jeśli jest (`CONTROLLER_URL`). Wymagane |
 | `builder.name` | Nazwa buildera, pod którą dołącza (`RTE_NAME`). Puste: nazwa wydania |
-| `builder.joinToken` | [Token dołączenia](../runners/registration.html#join-tokens) utworzony przez API aplikacji, odczytywany przy pierwszym uruchomieniu, aby od razu zatwierdzić builder |
+| `builder.joinToken` | [Token dołączenia](../runners/list.html#join-tokens) utworzony przez API aplikacji, odczytywany przy pierwszym uruchomieniu, aby od razu zatwierdzić builder |
 | `builder.appTlsVerify` | `false` akceptuje certyfikat samopodpisany aplikacji (`CONTROLLER_TLS_VERIFY=0`), tylko wewnątrz jednej zaufanej sieci |
 | `builder.token`, `builder.existingTokenSecret` | Jego własny token, co najmniej 16 znaków, lub Secret, który go zawiera. Puste: generowany raz i przechowywany w `<release>-keys` |
 | `builder.buildkitHost` | Inny BuildKit do budowania (`BUILDKIT_HOST`). Puste: własny buildkitd bez roota |

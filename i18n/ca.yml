@@ -21,6 +21,8 @@ just_the_docs:
       name: "Primers passos"
     configure:
       name: "Configuració"
+    run:
+      name: "Execució"
     build_forms:
       name: "Creació de formularis"
     use:

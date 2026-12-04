@@ -658,7 +658,7 @@ RTE w trybie gniazda komunikuje się z kontrolerem przez jeden WebSocket: w tryb
 
 * **Odrzucony token** : daj RTE token poświadczenia RTE jego runnera (**Połączenia > Poświadczenia**) lub odwrotnie
 * **Oczekiwanie na zatwierdzenie** : zatwierdź je w **Połączenia > Runnery** po sprawdzeniu, że widoczny tam odcisk jest tym z jego
-  dziennika (zobacz [Zatwierdzanie RTE](runners/registration.html#approving-an-rte))
+  dziennika (zobacz [Zatwierdzanie RTE](runners/list.html#approving-a-runner))
 * **Zarządzane przez config seed w trybie bazy danych** : ustaw `rte_mode` dla runnera w seedzie, z poświadczeniem RTE (dla przychodzącego z jego
   adresem), a potem uruchom ponownie RTE
 * **Przychodzące bez `RTE_URL`** : ustaw `RTE_URL` na adres, pod którym kontroler sięga do RTE, albo pomiń `CONTROLLER_URL` i zadeklaruj

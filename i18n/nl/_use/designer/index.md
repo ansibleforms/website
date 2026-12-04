@@ -45,7 +45,7 @@ Elke sectie bewerkt één soort bestand, lokaal bewaard of in een [repository](.
 | **Playbooks** | De playbooks die formulieren en workflows uitvoeren: die van de eerste playbookrepository, daarna elke andere in een map met haar naam |
 | **Inventarissen** | De inventarissen: `inventory.yaml`, `group_vars` en `host_vars` |
 | **Workflows** | De [workflow](../workflows/)bestanden |
-| **Runtime-omgevingen** | De [runtime-omgevingen](../rte/images.html#build-it-in-the-designer) die een builder bouwt, vanaf 7.9.0 |
+| **Runtime-omgevingen** | De [runtime-omgevingen](../rte/designer.html#build-it-in-the-designer) die een builder bouwt, vanaf 7.9.0 |
 
 Elke sectie toont haar bestanden in een bestandsverkenner naast haar editor en opent het eerste; een sectie die nog geen bestanden heeft, zegt dat.
 

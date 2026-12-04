@@ -142,7 +142,7 @@ il suo percorso: un modulo che esegue `playbooks/site.yml` di `infra` usa quel f
 
 ## Su un runner RTE
 
-Un [RTE](../rte/) riceve il repository che il job indica, in entrambe le sue [modalità dei file](../rte/modes.html).
+Un [RTE](../rte/runner/) riceve il repository che il job indica, in entrambe le sue [modalità dei file](../rte/modes.html).
 
 - Con `RTE_FILES=transfer`, il valore predefinito, l'app invia l'intero repository che il modulo indica, impacchettato,
   invece della cartella `playbooks` del primo repository.

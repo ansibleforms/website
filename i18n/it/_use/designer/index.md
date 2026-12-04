@@ -45,7 +45,7 @@ Ogni sezione modifica un tipo di file, conservato in locale o in un [repository]
 | **Playbook** | I playbook eseguiti da moduli e workflow: quelli del primo repository di playbook, poi ogni altro in una cartella con il suo nome |
 | **Inventari** | Gli inventari: `inventory.yaml`, `group_vars` e `host_vars` |
 | **Workflow** | I file di [workflow](../workflows/) |
-| **Ambienti di esecuzione** | Gli [ambienti di esecuzione](../rte/images.html#build-it-in-the-designer) che costruisce un builder, dalla 7.9.0 |
+| **Ambienti di esecuzione** | Gli [ambienti di esecuzione](../rte/designer.html#build-it-in-the-designer) che costruisce un builder, dalla 7.9.0 |
 
 Ogni sezione elenca i suoi file in un esploratore dei file accanto al suo editor e apre il primo; una sezione che non ha ancora file lo dice.
 

@@ -657,7 +657,7 @@ An RTE in a socket mode talks to the controller over one WebSocket: outbound it 
 
 * **A token refused** : give the RTE the token of its runner's RTE credential (**Connections > Credentials**), or the other way round
 * **Waiting for approval** : approve it under **Connections > Runners**, after checking that the fingerprint shown there is the one in its
-  log (see [Approving an RTE](runners/registration.html#approving-an-rte))
+  log (see [Approving a runner](runners/list.html#approving-a-runner))
 * **Managed by the config seed in database mode** : set `rte_mode` on the runner in the seed, with an RTE credential (for inbound, its
   address), then restart the RTE
 * **Inbound without `RTE_URL`** : set `RTE_URL` to the address the controller reaches the RTE on, or leave `CONTROLLER_URL` out and declare the

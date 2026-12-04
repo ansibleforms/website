@@ -306,7 +306,7 @@ Ein Runner-Element nimmt neben `name`, `type`, `description`, `credential`, `is_
 | `project` | Die Projekt-ID eines Semaphore-Runners, den Projektnamen eines Rundeck-Runners, den Ordner eines Jenkins-Runners |
 | `uri`, `ignore_certs`, `ca_bundle` | Die eigene Adresse und das TLS des Runners aus der Zeit vor 7.3.0: nur verwendet, solange seine Anmeldedaten keine `url` enthalten |
 
-Die vier `rte_*`-Einstellungen sind die des Tabs RTE der Runner-Seite (siehe [Die Einstellungen einer RTE](../runners/runner-page.html#an-rtes-settings)):
+Die vier `rte_*`-Einstellungen sind die des Tabs RTE der Runner-Seite (siehe [Die Einstellungen einer RTE](../runners/runner-page.html#the-settings-tab)):
 Sie gewinnen über dieselben auf der RTE gesetzten Variablen, und eine RTE im Datenbankmodus ignoriert sie. Ein Wert außerhalb seines Bereichs lässt die
 Validierung des Seeds fehlschlagen.
 

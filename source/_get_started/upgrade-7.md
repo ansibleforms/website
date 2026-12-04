@@ -134,7 +134,7 @@ runners:
       is_default: true
 ```
 
-The seed reads `RTE_TOKEN` from the app's environment. See [Runners](runners.html) and [Runtime environments](rte/).
+The seed reads `RTE_TOKEN` from the app's environment. See [Runners](runners.html) and [AnsibleForms runner](rte/runner/).
 
 {: .warning }
 > **The same contract for the app and the RTE** The app resolves a job's credentials and hands them to the RTE sealed for

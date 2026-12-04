@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-De seed leest `RTE_TOKEN` uit de omgeving van de app. Zie [Runners](runners.html) en [Runtime-omgevingen](rte/).
+De seed leest `RTE_TOKEN` uit de omgeving van de app. Zie [Runners](runners.html) en [Runtime-omgevingen](rte/runner/).
 
 {: .warning }
 > **Hetzelfde contract voor de app en de RTE** De app lost de referenties van een job op en geeft ze aan de RTE, verzegeld voor

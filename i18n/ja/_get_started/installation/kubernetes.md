@@ -324,7 +324,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | ランナーだけをインストールします。アプリ、MySQL、Service、Ingress はありません |
 | `runner.appUrl` | 利用者が開くアプリのアドレス。 `BASE_URL` があればそれも含めます。必須です |
 | `runner.name` | 参加するときのランナー名（ `RTE_NAME` ）。空の場合はリリース名 |
-| `runner.joinToken` | アプリの API で作成した [参加トークン](../runners/registration.html#join-tokens) 。初回起動時に読み取られ、ランナーをすぐに承認します |
+| `runner.joinToken` | アプリの API で作成した [参加トークン](../runners/list.html#join-tokens) 。初回起動時に読み取られ、ランナーをすぐに承認します |
 | `runner.appTlsVerify` | `false` にするとアプリの自己署名証明書を受け入れます（ `APP_TLS_VERIFY=0` ）。信頼できる 1 つのネットワーク内でのみ使ってください |
 | `containers.rte.podPerJob.enabled` | `true` （既定）では Go で書かれた [RTE Runner](../rte/runner/) をジョブごとの Pod で実行します。 `false` では Node の RTE |
 
@@ -362,7 +362,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | ビルダーだけをインストールします。アプリ、MySQL、RTE、Service、Ingress はありません |
 | `builder.appUrl` | 利用者が開くアプリのアドレス。 `BASE_URL` があればそれも含めます（ `CONTROLLER_URL` ）。必須です |
 | `builder.name` | 参加するときのビルダー名（ `RTE_NAME` ）。空の場合はリリース名 |
-| `builder.joinToken` | アプリの API で作成した [参加トークン](../runners/registration.html#join-tokens) 。初回起動時に読み取られ、ビルダーをすぐに承認します |
+| `builder.joinToken` | アプリの API で作成した [参加トークン](../runners/list.html#join-tokens) 。初回起動時に読み取られ、ビルダーをすぐに承認します |
 | `builder.appTlsVerify` | `false` にするとアプリの自己署名証明書を受け入れます（ `CONTROLLER_TLS_VERIFY=0` ）。信頼できる 1 つのネットワーク内でのみ使ってください |
 | `builder.token` 、 `builder.existingTokenSecret` | 16 文字以上の専用のトークン、またはそれを保持する Secret。空の場合は一度だけ生成され、 `<release>-keys` に保存されます |
 | `builder.buildkitHost` | ビルドに使う別の BuildKit（ `BUILDKIT_HOST` ）。空の場合は専用の rootless buildkitd |

@@ -45,7 +45,7 @@ Um eine bestehende Installation auf eine neuere Version zu bringen, siehe [Aktua
 
 Jede Methode betreibt neben der App eine RTE, den Container (oder Dienst), der die Playbooks ausführt. Um eine weitere hinzuzufügen, auf einem anderen Host oder in einem anderen
 Rechenzentrum, installieren Sie einen Runner mit dem [Installer](installer.html#a-runner): er verbindet sich über einen WebSocket mit AnsibleForms (ausgehend, siehe
-[Modi](../rte/modes.html)) und hält keine Datenbank-Anmeldedaten. Siehe auch [Laufzeitumgebungen](../rte/) und das Runbook
+[Modi](../rte/modes.html)) und hält keine Datenbank-Anmeldedaten. Siehe auch [Laufzeitumgebungen](../rte/runner/) und das Runbook
 [Eine RTE in einem anderen Rechenzentrum](../rte/another-datacenter.html).
 
 ---

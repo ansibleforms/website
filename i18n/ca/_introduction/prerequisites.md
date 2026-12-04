@@ -31,7 +31,7 @@ AnsibleForms s'executa com a contenidor, com a serveis de systemd al mateix serv
 
 La imatge de l'aplicació, `ghcr.io/ansibleforms/ansibleforms`, conté Node.js i les eines que crida el servidor (git, ssh, el client de mariadb i
 ytt), però ni Python ni Ansible. Els playbooks s'executen en un RTE (runtime environment, entorn d'execució), un segon contenidor de
-`ghcr.io/ansibleforms/ansibleforms-rte-full`, o d'una imatge que construeixes sobre `ansibleforms-rte-core` (consulta [Escalat](rte/)).
+`ghcr.io/ansibleforms/ansibleforms-rte-full`, o d'una imatge que construeixes sobre `ansibleforms-rte-core` (consulta [Escalat](rte/runner/)).
 Els formularis que només llancen plantilles a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins no necessiten cap RTE.
 
 ---

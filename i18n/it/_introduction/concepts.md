@@ -29,7 +29,7 @@ I termini usati in questa documentazione:
 | **[Archivio di segreti](secret-stores/)** | Una connessione a HashiCorp Vault o CyberArk che fornisce l'utente e la password di una credenziale |
 | **[Job](gui/forms-and-jobs.html)** | Un'esecuzione di un modulo, con il suo stato, le extravars e l'output, conservata nella cronologia dei job |
 | **[Runner](runners.html)** | Dove gira un job, aggiunto in **Connessioni > Runner**: `rte` per i playbook, `awx` (AWX, o la variante `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` per template e job. Un modulo ne sceglie uno con `runner:`, o gira sul runner predefinito `rte` (playbook) o `awx` (template) |
-| **[RTE](rte/)** | Un ambiente di runtime: il server AnsibleForms avviato con `AF_ROLE=rte` nel suo container, accanto a python e ansible, che esegue i playbook di un runner di tipo `rte` |
+| **[RTE](rte/runner/)** | Un ambiente di runtime: il server AnsibleForms avviato con `AF_ROLE=rte` nel suo container, accanto a python e ansible, che esegue i playbook di un runner di tipo `rte` |
 | **[Punto di approvazione](forms/approval.html)** | Una pausa in un job finché un utente con un ruolo di approvazione non lo approva o lo rifiuta |
 | **[Workflow](workflows/)** | Un grafo di playbook, approvazioni e altri workflow collegati in caso di successo, di fallimento o sempre, con la sintassi di AWX |
 | **[Modulo multistep](forms/multistep.html)** | Deprecato dalla 7: un modulo che esegue più playbook o template in sequenza; lo sostituisce un workflow |

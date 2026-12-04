@@ -43,7 +43,7 @@ RTE 读取的变量，例如 `AF_ROLE`、`RTE_MODE`、`CONTROLLER_URL` 或 `RTE_
 控制器不使用它们，因此请在 RTE 运行的环境中设置。控制器本身读取的 `RTE_*` 变量，
 即 `RTE_QUEUE_MINUTES` 和 `RTE_FILES_MAX_MB`，是例外，仍保留在页面上。`RTE_MAX_JOBS`、
 `RTE_CACHE_MB`、`RTE_FILES` 和 `RTE_DRAIN_SECONDS` 这四个 RTE 变量也可以改为在每个 RTE 的运行器页面上设置，那里的值优先于
-变量（参见 [RTE 的设置](../runners/runner-page.html#an-rtes-settings)）。
+变量（参见 [RTE 的设置](../runners/runner-page.html#the-settings-tab)）。
 
 当 [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` 时，页面只显示值，保存会被拒绝。当
 环境在清单中声明时请使用它，详见 [编辑与审计](../seed/environment-and-audit.html)。

@@ -55,5 +55,5 @@ Ogni argomento ha una pagina propria; la messa in sicurezza dell'istanza è trat
 | [Reverse proxy](reverse-proxy.html) | Pubblicare AnsibleForms dietro Nginx, Traefik o Apache, alla radice o sotto un sottopercorso |
 | [Backup](backups.html) | Backup notturni, cosa contengono, ripristini, e cos'altro conservare |
 | [Log](logs.html) | File di log, syslog, la traccia di audit, e la conservazione dei job e delle voci di audit |
-| [Scalabilità](scaling.html) | Più nodi dell'app con un worker; l'RTE ha una sezione propria, [Ambienti di esecuzione](../rte/) |
+| [Scalabilità](scaling.html) | Più nodi dell'app con un worker; l'RTE ha una sezione propria, [Ambienti di esecuzione](../rte/runner/) |
 | [Monitoraggio](monitoring.html) | Probe di salute, metriche Prometheus e la pagina Stato |

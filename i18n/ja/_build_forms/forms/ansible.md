@@ -76,7 +76,7 @@ executionEnvironment: rte-netapp
 `Runner <name> runs every job in its own image: name a runner written in Go.` と警告します。ビルドされていないランタイム環境のように、
 ジョブが実行できるイメージではない名前を指定した場合も、ジョブは失敗します。
 
-指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#an-rtes-settings) の RTE タブで設定）で実行され、
+指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#the-settings-tab) の RTE タブで設定）で実行され、
 それもなければ Runner 自身の `RTE_IMAGE` で実行されます。ジョブのページには、実行したイメージが **イメージ** として表示されます。
 `__executionEnvironment__` という名前のフィールドで起動時に指定でき、 [マルチステップフォーム](multistep.html) の ansible ステップはそれぞれ独自に指定できます。
 

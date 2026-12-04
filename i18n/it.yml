@@ -21,6 +21,8 @@ just_the_docs:
       name: "Primi passi"
     configure:
       name: "Configurare"
+    run:
+      name: "Eseguire"
     build_forms:
       name: "Creare moduli"
     use:

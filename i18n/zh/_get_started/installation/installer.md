@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 指纹是运行器令牌 `RTE_TOKEN` 的 SHA-256 的前 8 个十六进制数字，该令牌保存在文件夹的
-`.env` 文件中（[原生安装](native.html) 时为 `rte.env`）。参见 [批准 RTE](../runners/registration.html#approving-an-rte)。使用 `--join` 时，运行器会立即获得批准：
+`.env` 文件中（[原生安装](native.html) 时为 `rte.env`）。参见 [批准 RTE](../runners/list.html#approving-a-runner)。使用 `--join` 时，运行器会立即获得批准：
 它已自行注册，并在 **连接 > 运行器** 下显示为已连接。
 
 入站运行器通过 HTTPS 提供其 socket。安装程序会为 AnsibleForms 访问它所用的地址创建一个自签名证书，
@@ -351,7 +351,7 @@ release）；否则它只删除容器、pod 或服务，并保留数据。
 | `--tls <choice>` | `self`、`own` 或 `off`（compose 控制器） |
 | `--cert <file>`, `--key <file>` | 证书和密钥文件，配合 `--tls own` 使用 |
 | `--admin-password <password>` | 第一个管理员的密码；默认自动生成 |
-| `--join <token>` | 通过 API 生成的加入令牌（`afj_...`），可立即批准运行器或构建器（无人值守；参见 [加入令牌](../runners/registration.html#join-tokens)） |
+| `--join <token>` | 通过 API 生成的加入令牌（`afj_...`），可立即批准运行器或构建器（无人值守；参见 [加入令牌](../runners/list.html#join-tokens)） |
 | `--app-url <address>` | 应用的地址，例如 `https://forms.example.com`（运行器或构建器） |
 | `--runner-mode <mode>` | `outbound`（RTE 连接应用）或 `inbound`（应用连接 RTE）（运行器） |
 | `--host <address>` | 此服务器的地址，由应用来连接（入站运行器） |
@@ -489,7 +489,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 | 选项 | 后续情况 |
 |---|---|
 | 输入运行器的令牌 | 即 **连接 > 凭据** 下该运行器的 RTE 凭据的密码。运行器保留其名称和作业 |
-| 使用加入令牌作为新运行器加入 | [加入令牌](../runners/registration.html#join-tokens) 会以另一个名称添加一个新运行器。请手动停用旧运行器 |
+| 使用加入令牌作为新运行器加入 | [加入令牌](../runners/list.html#join-tokens) 会以另一个名称添加一个新运行器。请手动停用旧运行器 |
 
 如果新 RTE 没有连接上，安装程序会提议恢复旧文件并重新启动旧容器；如果 AnsibleForms
 已经迁移了该运行器，请在 **连接 > 运行器** 下把它的模式改回数据库模式。新 RTE 连接后就

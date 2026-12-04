@@ -72,7 +72,7 @@ executionEnvironment: rte-netapp
 在那里指定镜像的作业会失败并说明原因，设计器也会在字段下方警告
 `Runner <name> runs every job in its own image: name a runner written in Go.` 指定的名称不是作业可以运行的镜像（例如从未构建过的运行时环境）时，作业同样会失败。
 
-不指定时，作业在运行器的**默认镜像**中运行（在[其页面](../runners/runner-page.html#an-rtes-settings)的 RTE 选项卡上设置），
+不指定时，作业在运行器的**默认镜像**中运行（在[其页面](../runners/runner-page.html#the-settings-tab)的 RTE 选项卡上设置），
 否则在 Runner 自己的 `RTE_IMAGE` 中运行。作业页面会把它运行所用的镜像显示为**镜像**。名为
 `__executionEnvironment__` 的字段会在启动时设置它，[多步骤表单](multistep.html)的 ansible 步骤也可以指定自己的。
 

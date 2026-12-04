@@ -138,7 +138,7 @@ inventory: inventories/production/hosts.yaml
 
 ## 在 RTE 运行器上
 
-[RTE](../rte/) 在其任一[文件模式](../rte/modes.html)下都会收到作业指定的仓库。
+[RTE](../rte/runner/) 在其任一[文件模式](../rte/modes.html)下都会收到作业指定的仓库。
 
 - 在 `RTE_FILES=transfer`（默认）下，应用发送表单指定的整个仓库（打包），而不是第一个仓库的 `playbooks` 文件夹。
 - 在 `RTE_FILES=local` 下，RTE 从它自己在 `REPO_PATH` 下的该仓库克隆运行。

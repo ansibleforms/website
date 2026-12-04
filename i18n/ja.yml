@@ -21,6 +21,8 @@ just_the_docs:
       name: "クイックスタート"
     configure:
       name: "設定"
+    run:
+      name: "実行"
     build_forms:
       name: "フォームの作成"
     use:

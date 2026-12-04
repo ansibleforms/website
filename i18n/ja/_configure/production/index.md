@@ -55,5 +55,5 @@ translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
 | [リバースプロキシ](reverse-proxy.html) | Nginx、Traefik、Apache の背後で、ルートまたはサブパスの下に AnsibleForms を公開します |
 | [バックアップ](backups.html) | 夜間バックアップ、その内容、リストア、ほかに保持すべきもの |
 | [ログ](logs.html) | ログファイル、syslog、監査証跡、ジョブと監査エントリの保持期間 |
-| [スケーリング](scaling.html) | ワーカーを伴う複数のアプリノード。RTE には専用のセクション [ランタイム環境](../rte/) があります |
+| [スケーリング](scaling.html) | ワーカーを伴う複数のアプリノード。RTE には専用のセクション [ランタイム環境](../rte/runner/) があります |
 | [監視](monitoring.html) | ヘルスプローブ、Prometheus メトリクス、ステータスページ |

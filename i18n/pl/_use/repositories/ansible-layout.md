@@ -141,7 +141,7 @@ formularz uruchamiający `playbooks/site.yml` z `infra` używa tego pliku, a nie
 
 ## Na runnerze RTE
 
-[RTE](../rte/) otrzymuje repozytorium wskazane przez zadanie, w każdym ze swoich [trybów plików](../rte/modes.html).
+[RTE](../rte/runner/) otrzymuje repozytorium wskazane przez zadanie, w każdym ze swoich [trybów plików](../rte/modes.html).
 
 - Przy `RTE_FILES=transfer`, domyślnym, aplikacja wysyła całe repozytorium wskazane przez formularz, spakowane, zamiast
   folderu `playbooks` pierwszego repozytorium.

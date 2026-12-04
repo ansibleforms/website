@@ -324,7 +324,7 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Installeert alleen de Runner: geen app, geen MySQL, geen Service, geen Ingress |
 | `runner.appUrl` | Het adres van de app zoals mensen het openen, met de eventuele `BASE_URL`. Verplicht |
 | `runner.name` | De runnernaam waarmee hij aansluit (`RTE_NAME`). Leeg: de naam van de release |
-| `runner.joinToken` | Een [jointoken](../runners/registration.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de Runner meteen goed te keuren |
+| `runner.joinToken` | Een [jointoken](../runners/list.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de Runner meteen goed te keuren |
 | `runner.appTlsVerify` | `false` accepteert het zelfondertekende certificaat van de app (`APP_TLS_VERIFY=0`), alleen binnen één vertrouwd netwerk |
 | `containers.rte.podPerJob.enabled` | `true` (de standaard) voert de [RTE Runner](../rte/runner/) in Go uit, een pod per job; `false` de Node-RTE |
 
@@ -363,7 +363,7 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.enabled` | Installeert alleen de builder: geen app, geen MySQL, geen RTE, geen Service, geen Ingress |
 | `builder.appUrl` | Het adres van de app zoals mensen het openen, met de eventuele `BASE_URL` (`CONTROLLER_URL`). Verplicht |
 | `builder.name` | De buildernaam waarmee hij aansluit (`RTE_NAME`). Leeg: de naam van de release |
-| `builder.joinToken` | Een [jointoken](../runners/registration.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de builder meteen goed te keuren |
+| `builder.joinToken` | Een [jointoken](../runners/list.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de builder meteen goed te keuren |
 | `builder.appTlsVerify` | `false` accepteert het zelfondertekende certificaat van de app (`CONTROLLER_TLS_VERIFY=0`), alleen binnen één vertrouwd netwerk |
 | `builder.token`, `builder.existingTokenSecret` | Zijn eigen token, 16 tekens of meer, of een Secret die het bevat. Leeg: één keer gegenereerd en bewaard in `<release>-keys` |
 | `builder.buildkitHost` | Een andere BuildKit om mee te bouwen (`BUILDKIT_HOST`). Leeg: zijn eigen rootless buildkitd |

@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 L'empremta són els primers 8 dígits hexadecimals del SHA-256 del token del Runner, `RTE_TOKEN`, que es guarda al fitxer
-`.env` de la carpeta (`rte.env` per a una [instal·lació nativa](native.html)). Consulta [Aprovar un RTE](../runners/registration.html#approving-an-rte). Amb `--join`, el Runner s'aprova a l'instant:
+`.env` de la carpeta (`rte.env` per a una [instal·lació nativa](native.html)). Consulta [Aprovar un RTE](../runners/list.html#approving-a-runner). Amb `--join`, el Runner s'aprova a l'instant:
 s'ha registrat ell mateix, i apareix com a connectat a **Connexions > Runners**.
 
 Un Runner entrant serveix el seu socket per HTTPS. L'instal·lador crea un certificat autosignat per a l'adreça per on hi arriba AnsibleForms,
@@ -359,7 +359,7 @@ Cada opció respon una pregunta, que l'assistent aleshores se salta. `ansiblefor
 | `--tls <choice>` | `self`, `own` o `off` (un controlador compose) |
 | `--cert <file>`, `--key <file>` | Els fitxers del certificat i de la clau, amb `--tls own` |
 | `--admin-password <password>` | La contrasenya del primer administrador; generada per defecte |
-| `--join <token>` | Un token d'unió (`afj_...`), creat a través de l'API, que aprova el Runner o el Builder a l'instant (desatès; consulta [Tokens d'unió](../runners/registration.html#join-tokens)) |
+| `--join <token>` | Un token d'unió (`afj_...`), creat a través de l'API, que aprova el Runner o el Builder a l'instant (desatès; consulta [Tokens d'unió](../runners/list.html#join-tokens)) |
 | `--app-url <address>` | L'adreça de l'aplicació, com ara `https://forms.example.com` (un Runner o un Builder) |
 | `--runner-mode <mode>` | `outbound` (l'RTE truca a l'aplicació) o `inbound` (l'aplicació truca a l'RTE) (un Runner) |
 | `--host <address>` | L'adreça d'aquest servidor, a la qual truca l'aplicació (un Runner entrant) |
@@ -497,7 +497,7 @@ Quan l'instal·lador no pot llegir cap token de l'RTE antic, tries com s'autenti
 | Opció | Què passa després |
 |---|---|
 | Escriure el testimoni del runner | La contrasenya de la credencial d'RTE del runner a **Connexions > Credencials**. El runner conserva el nom i les tasques |
-| Unir-se com a runner nou amb un testimoni d'unió | Un [token d'unió](../runners/registration.html#join-tokens) afegeix un runner nou amb un altre nom. Retira el runner antic a mà |
+| Unir-se com a runner nou amb un testimoni d'unió | Un [token d'unió](../runners/list.html#join-tokens) afegeix un runner nou amb un altre nom. Retira el runner antic a mà |
 
 Quan l'RTE nou no es connecta, l'instal·lador ofereix tornar a posar els fitxers antics i tornar a iniciar el contenidor antic; si AnsibleForms
 ja havia passat el runner al mode nou, torna a posar-ne el mode a database a **Connexions > Runners**. Un cop l'RTE nou està connectat, ja no

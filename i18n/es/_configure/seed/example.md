@@ -306,7 +306,7 @@ Un elemento de runner acepta estas claves además de `name`, `type`, `descriptio
 | `project` | El id de proyecto de un runner de Semaphore, el nombre de proyecto de un runner de Rundeck, la carpeta de un runner de Jenkins |
 | `uri`, `ignore_certs`, `ca_bundle` | La dirección y el TLS propios del runner, de antes de la 7.3.0: solo se usan mientras su credencial no tenga `url` |
 
-Los cuatro ajustes `rte_*` son los de la pestaña RTE de la página del runner (consulta [Los ajustes de un RTE](../runners/runner-page.html#an-rtes-settings)):
+Los cuatro ajustes `rte_*` son los de la pestaña RTE de la página del runner (consulta [Los ajustes de un RTE](../runners/runner-page.html#the-settings-tab)):
 prevalecen sobre las mismas variables definidas en el RTE, y un RTE en modo base de datos los ignora. Un valor fuera de su rango hace fallar la
 validación de la semilla.
 

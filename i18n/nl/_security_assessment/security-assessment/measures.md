@@ -33,7 +33,7 @@ De onderdelen en wat elk ervan bevat:
 | Runtime-omgeving (RTE) | Voert de playbooks uit, in een eigen container | De bestanden van de jobs die ze uitvoert, en de geheimen van een job alleen zolang die job draait |
 | Persistente map | De configuratie, formulieren, playbooks en uploads | De bestanden die de formulieren en playbooks gebruiken |
 
-Zie [Hoe het werkt](../how-it-works.html) voor het volledige plaatje, en [RTE](../rte/) voor de runtime-omgeving.
+Zie [Hoe het werkt](../how-it-works.html) voor het volledige plaatje, en [RTE](../rte/runner/) voor de runtime-omgeving.
 
 ---
 

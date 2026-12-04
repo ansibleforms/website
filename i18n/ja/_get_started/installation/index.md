@@ -45,7 +45,7 @@ curl -fsSL https://ansibleforms.com/install | sh
 
 どの方法でも、アプリの隣で 1 つの RTE が動きます。RTE はプレイブックを実行するコンテナー（またはサービス）です。別のホストや別の
 データセンターにもう 1 つ追加するには、 [インストーラー](installer.html#a-runner) でランナーをインストールします。ランナーは 1 本の WebSocket で AnsibleForms に接続し（アウトバウンド、
-[モード](../rte/modes.html) を参照）、データベースの認証情報は持ちません。 [ランタイム環境](../rte/) と、そのランブック
+[モード](../rte/modes.html) を参照）、データベースの認証情報は持ちません。 [ランタイム環境](../rte/runner/) と、そのランブック
 [別のデータセンターにある RTE](../rte/another-datacenter.html) も参照してください。
 
 ---
