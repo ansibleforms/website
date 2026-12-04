@@ -3,6 +3,8 @@ layout: default
 title: Categories
 parent: Git repositories
 nav_order: 7
+redirect_from:
+  - /config/categories.html
 ---
 
 # Categories

@@ -3,6 +3,8 @@ layout: default
 title: Configuration in git
 parent: Git repositories
 nav_order: 5
+redirect_from:
+  - /config/
 ---
 
 # Configuration in git

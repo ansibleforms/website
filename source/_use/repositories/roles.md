@@ -3,6 +3,8 @@ layout: default
 title: Roles
 parent: Git repositories
 nav_order: 6
+redirect_from:
+  - /config/roles.html
 ---
 
 # Roles

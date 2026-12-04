@@ -3,6 +3,8 @@ layout: default
 title: Constants
 parent: Git repositories
 nav_order: 8
+redirect_from:
+  - /config/constants.html
 ---
 
 # Constants
