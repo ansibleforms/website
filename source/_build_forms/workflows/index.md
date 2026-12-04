@@ -20,12 +20,9 @@ Chain playbooks, approvals and other workflows, as AWX does
 
 For form authors: what a workflow is, how its nodes run, and where to read on.
 
-A workflow is a graph of nodes. Each node runs something: one of the designer's playbooks, another workflow, an approval,
-or a repository pull. Links between the nodes say what runs next, on success, on failure or always. A form of
-[type `workflow`](../forms/workflow.html) launches it, and the jobs page draws it live while it runs.
+A workflow is a graph of nodes. Each node runs something: one of the designer's playbooks, another workflow, an approval, or a repository pull. Links between the nodes say what runs next, on success, on failure or always. A form of [type `workflow`](../forms/workflow.html) launches it, and the jobs page draws it live while it runs.
 
-Workflows follow AWX's syntax and AWX's rules, so a workflow exported from AWX reads the same in AnsibleForms. They run on
-the RTE, without AWX: a playbook node is a job of its own, with the node's inventory, credentials, limit and tags.
+Workflows follow AWX's syntax and AWX's rules, so a workflow exported from AWX reads the same in AnsibleForms. They run on an AnsibleForms runner, without AWX: a playbook node is a job of its own, with the node's inventory, credentials, limit and tags.
 
 ---
 
@@ -42,16 +39,13 @@ The nodes run by AWX's rules, and branches that do not depend on each other run 
 - **The workflow fails when a node failed and nothing handles it**: that node has no *on failure* and no *always* link.
   A failure that a link handles does not fail the workflow.
 
-A node with a condition (`if_extra_var`) that is not met is skipped. What follows it runs as after a success. An approval
-node takes no condition: it always waits for an answer.
+A node with a condition (`if_extra_var`) that is not met is skipped. What follows it runs as after a success. An approval node takes no condition: it always waits for an answer.
 
 ---
 
 ## Passing data between nodes
 
-What a node's playbook gathers with `set_stats` reaches the nodes after it as extra vars, the way AWX passes a job's
-artifacts on. A node gets the data from every parent whose link into it fired, merged in the order the parents are
-written, and passes on what it got plus its own job's data, its own winning a key both set.
+What a node's playbook gathers with `set_stats` reaches the nodes after it as extra vars, the way AWX passes a job's artifacts on. A node gets the data from every parent whose link into it fired, merged in the order the parents are written, and passes on what it got plus its own job's data, its own winning a key both set.
 
 ```yaml
 # build.yaml, the first node : its version and build id go to the nodes after it
@@ -68,9 +62,7 @@ written, and passes on what it got plus its own job's data, its own winning a ke
 
 A node after it then reads {% raw %}`{{ version }}` and `{{ build_id }}`{% endraw %} like any other extra var.
 
-A node's extra vars come from four places. One of them, `extra_data`, is the node's own variables: AWX's name for them,
-set on the node in the [workflow file](file.html#run-settings). When two set the same key, the order of precedence is
-AWX's, lowest first:
+A node's extra vars come from four places. One of them, `extra_data`, is the node's own variables: AWX's name for them, set on the node in the [workflow file](file.html#run-settings). When two set the same key, the order of precedence is AWX's, lowest first:
 
 | Source | Wins over |
 |---|---|
