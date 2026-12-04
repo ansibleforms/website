@@ -2,7 +2,7 @@
 layout: default
 title: Zabezpieczenia
 nav_order: 2
-translated_from: b5f34ffcd7e9a10632937bbe42377d7b178d3229
+translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
 ---
 
 # Zabezpieczenia
@@ -30,18 +30,16 @@ Elementy i to, co każdy z nich przechowuje:
 |---|---|---|
 | Aplikacja | Interfejs webowy, REST API, harmonogram | Żadnych własnych danych: wszystko jest w bazie danych |
 | MySQL lub MariaDB | Baza danych aplikacji | Użytkowników, grupy, poświadczenia (zaszyfrowane), zadania z ich extravars i wynikiem, dziennik audytu |
-| Środowisko uruchomieniowe (RTE) | Uruchamia playbooki, we własnym kontenerze | Pliki uruchamianych zadań, a sekrety zadania tylko w czasie jego działania |
+| Runner AnsibleForms | Uruchamia każdy playbook w osobnym kontenerze, z obrazu środowiska uruchomieniowego | Pliki uruchamianych zadań, sekrety zadania tylko w czasie jego działania oraz dostęp do gniazda lub API silnika kontenerów |
 | Folder trwały | Konfiguracja, formularze, playbooki i przesłane pliki | Pliki używane przez formularze i playbooki |
 
-Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis środowiska uruchomieniowego w [RTE](../rte/runner/).
+Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis runnera w [Granica bezpieczeństwa](../rte/runner/#the-security-boundary).
 
 ---
 
 ## Logowanie
 
-Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga zalogowanego użytkownika. Nieliczne punkty końcowe dostępne bez logowania obsługują
-samo logowanie, wersję, nazwę i logo instancji, dokumentację API oraz konfigurację bazy danych przy pierwszym starcie,
-którą wyłącza [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0`:
+Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga zalogowanego użytkownika. Nieliczne punkty końcowe dostępne bez logowania obsługują samo logowanie, wersję, nazwę i logo instancji, dokumentację API oraz konfigurację bazy danych przy pierwszym starcie, którą wyłącza [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0`:
 
 | Metoda | Jak działa |
 |---|---|
@@ -79,11 +77,10 @@ Hasła, tokeny i klucze są szyfrowane przed zapisaniem do bazy danych:
   ustawionego przez ciebie [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets).
 * Żadne wywołanie API ani strona ustawień nie pokazuje przechowywanego sekretu, a kopie zapasowe pomijają sekrety główne.
 * Sekrety mogą zostać w twoim vaulcie: [HashiCorp Vault i CyberArk](../secret-stores/) są odczytywane wtedy, gdy zadanie ich potrzebuje.
-* Sekrety zadania docierają do środowiska uruchomieniowego zapieczętowane AES-256-GCM, kluczem wyprowadzonym z jego tokenu.
+* Sekrety zadania docierają do runnera zapieczętowane AES-256-GCM, kluczem wyprowadzonym z jego tokenu.
 * Extravars, których nazwa wygląda na sekret, są maskowane w widoku zadania, a pola haseł zawsze, zobacz [Dane zadań](../security/hardening.html#job-data).
 
-Reszta bazy danych, czyli zadania, ich extravars i wyniki, jest przechowywana bez zmian: chroń ją szyfrowaniem w spoczynku i kontrolą dostępu
-samej bazy danych, zobacz [Baza danych](../security/hardening.html#the-database).
+Reszta bazy danych, czyli zadania, ich extravars i wyniki, jest przechowywana bez zmian: chroń ją szyfrowaniem w spoczynku i kontrolą dostępu samej bazy danych, zobacz [Baza danych](../security/hardening.html#the-database).
 
 ---
 
@@ -124,8 +121,8 @@ Kod obsługujący dane od użytkownika unika klasycznych wstrzyknięć:
 Ruch do i z AnsibleForms może być szyfrowany od końca do końca:
 
 * Aplikacja sama serwuje [HTTPS](../security/https.html) lub działa za twoim reverse proxy.
-* Środowisko uruchomieniowe komunikuje się z aplikacją przez WebSocket, `wss://` przy adresie HTTPS, a aplikacja
-  przypina certyfikat środowiska przychodzącego, zobacz [Tryby RTE](../rte/modes.html).
+* Runner komunikuje się z aplikacją przez WebSocket, `wss://` przy adresie HTTPS, a aplikacja
+  przypina certyfikat przychodzącego, zobacz [Tryby](../rte/modes.html).
 * LDAP, single sign-on, runnery, git, magazyny sekretów i wywołania REST wyrażeń sprawdzają certyfikat
   serwera, z którym się łączą, chyba że administrator wyłączy to sprawdzanie dla serwera z certyfikatem samopodpisanym.
 
@@ -150,8 +147,8 @@ AnsibleForms łączy się tylko z tym, co skonfiguruje administrator:
 
 Obrazy są budowane tak, aby działały z jak najmniejszymi uprawnieniami:
 
-* Aplikacja i środowisko uruchomieniowe działają jako nieuprzywilejowany użytkownik `node`, a nie jako root.
-* Są zbudowane na odchudzonych obrazach Debiana przypiętych przez digest, zobacz [Bezpieczne wytwarzanie](development.html#code-analysis-and-dependencies).
+* Aplikacja, runner i kontenery zadań działają jako nieuprzywilejowany użytkownik `node`, a nie jako root.
+* Są zbudowane na odchudzonych obrazach Debiana lub Alpine przypiętych przez digest, zobacz [Bezpieczne wytwarzanie](development.html#code-analysis-and-dependencies).
 * Aplikacja nasłuchuje na jednym porcie, 8000.
 
 Kroki zabezpieczania nowej instancji opisuje [Utwardzanie](../security/hardening.html).

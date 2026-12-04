@@ -2,7 +2,7 @@
 layout: default
 title: Concepts
 nav_order: 4
-translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
+translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
 ---
 
 # Concepts
@@ -28,8 +28,10 @@ Les termes utilisés dans cette documentation :
 | **[Identifiant](expressions/credentials.html)** | Un accès enregistré, chiffré avec `ENCRYPTION_SECRET` : un utilisateur et un mot de passe (plus hôte, port, base de données), ou depuis la 7.3.0 l'adresse et les secrets d'un annuaire LDAP, d'un fournisseur SSO, d'un runner ou d'un HashiCorp Vault |
 | **[Coffre de secrets](secret-stores/)** | Une connexion à HashiCorp Vault ou CyberArk qui fournit l'utilisateur et le mot de passe d'un identifiant |
 | **[Job](gui/forms-and-jobs.html)** | Une exécution d'un formulaire, avec son statut, ses extravars et sa sortie, conservée dans l'historique des jobs |
-| **[Runner](runners.html)** | L'endroit où un job s'exécute, ajouté sous **Connexions > Runners** : `rte` pour les playbooks, `awx` (AWX, ou la variante `aap` ou `ascender`), `semaphore`, `rundeck` ou `jenkins` pour les modèles et les jobs. Un formulaire en choisit un avec `runner:`, ou s'exécute sur le runner par défaut `rte` (playbooks) ou `awx` (modèles) |
-| **[RTE](rte/runner/)** | Un environnement d'exécution (runtime environment) : le serveur AnsibleForms démarré avec `AF_ROLE=rte` dans son propre conteneur, à côté de python et d'ansible, qui exécute les playbooks d'un runner de type `rte` |
+| **[Runner](runners.html)** | L'endroit où un job s'exécute, ajouté sous **Connexions > Runners** : un runner AnsibleForms (type `rte`) pour les playbooks, `awx` (AWX, ou la variante `aap` ou `ascender`), `semaphore`, `rundeck` ou `jenkins` pour les modèles et les jobs. Un formulaire en choisit un avec `runner:`, ou s'exécute sur le runner par défaut de son type |
+| **[Runner AnsibleForms](rte/runner/)** | Le runner propre à AnsibleForms, de type `rte` (**AnsibleForms** dans l'application) : le Runner, un programme en Go qui exécute chaque job dans un conteneur ou un pod à part |
+| **[Runner Node](rte/run.html)** | Le premier runner d'AnsibleForms, le serveur démarré avec `AF_ROLE=rte`, qui exécute chaque playbook dans son propre conteneur ; déprécié, supprimé dans la 8.0 |
+| **[Environnement d'exécution](runtime-environments.html)** | RTE en abrégé : l'image dans laquelle s'exécute un job, avec python, ansible-core et les collections (`ansibleforms-rte-full` ou une des vôtres) |
 | **[Point d'approbation](forms/approval.html)** | Une pause dans un job jusqu'à ce qu'un utilisateur ayant un rôle d'approbation l'approuve ou le rejette |
 | **[Workflow](workflows/)** | Un graphe de playbooks, d'approbations et d'autres workflows liés en cas de succès, en cas d'échec ou toujours, dans la syntaxe d'AWX |
 | **[Formulaire multi-étapes](forms/multistep.html)** | Obsolète depuis la 7 : un formulaire qui exécute plusieurs playbooks ou modèles à la suite ; un workflow le remplace |

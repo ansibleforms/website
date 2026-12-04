@@ -2,7 +2,7 @@
 layout: default
 title: Pojęcia
 nav_order: 4
-translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
+translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
 ---
 
 # Pojęcia
@@ -28,8 +28,10 @@ Terminy używane w tej dokumentacji:
 | **[Poświadczenie](expressions/credentials.html)** | Zapisane dane logowania, zaszyfrowane kluczem `ENCRYPTION_SECRET`: użytkownik i hasło (oraz host, port, baza danych), a od wersji 7.3.0 także adres i sekrety katalogu LDAP, dostawcy SSO, runnera lub HashiCorp Vault |
 | **[Magazyn sekretów](secret-stores/)** | Połączenie z HashiCorp Vault lub CyberArk, które dostarcza użytkownika i hasło poświadczenia |
 | **[Zadanie](gui/forms-and-jobs.html)** | Jedno uruchomienie formularza, z jego stanem, extravars i wynikiem, przechowywane w historii zadań |
-| **[Runner](runners.html)** | Miejsce, w którym działa zadanie, dodawane w **Połączenia > Runnery**: `rte` dla playbooków, `awx` (AWX lub odmiana `aap` albo `ascender`), `semaphore`, `rundeck` lub `jenkins` dla szablonów i jobów. Formularz wybiera go przez `runner:` albo działa na domyślnym runnerze `rte` (playbooki) lub `awx` (szablony) |
-| **[RTE](rte/runner/)** | Środowisko uruchomieniowe (runtime environment): serwer AnsibleForms uruchomiony z `AF_ROLE=rte` we własnym kontenerze, obok pythona i ansible, który uruchamia playbooki runnera typu `rte` |
+| **[Runner](runners.html)** | Miejsce, w którym działa zadanie, dodawane w **Połączenia > Runnery**: runner AnsibleForms (typ `rte`) dla playbooków, `awx` (AWX lub odmiana `aap` albo `ascender`), `semaphore`, `rundeck` lub `jenkins` dla szablonów i jobów. Formularz wybiera go przez `runner:` albo działa na domyślnym runnerze swojego typu |
+| **[Runner AnsibleForms](rte/runner/)** | Własny runner AnsibleForms, typu `rte` (w aplikacji **AnsibleForms**): Runner, program w Go, który uruchamia każde zadanie we własnym kontenerze lub podzie |
+| **[Runner Node](rte/run.html)** | Pierwszy runner AnsibleForms, serwer uruchomiony z `AF_ROLE=rte`, który uruchamia każdy playbook wewnątrz własnego kontenera; przestarzały, usunięty w 8.0 |
+| **[Środowisko uruchomieniowe](runtime-environments.html)** | W skrócie RTE: obraz, w którym działa zadanie, z pythonem, ansible-core i kolekcjami (`ansibleforms-rte-full` lub własny) |
 | **[Punkt zatwierdzenia](forms/approval.html)** | Wstrzymanie zadania do chwili, gdy użytkownik z rolą zatwierdzającą je zatwierdzi lub odrzuci |
 | **[Workflow](workflows/)** | Graf playbooków, zatwierdzeń i innych workflow połączonych przy sukcesie, przy błędzie lub zawsze, w składni AWX |
 | **[Formularz wieloetapowy](forms/multistep.html)** | Przestarzały od wersji 7: formularz, który uruchamia kolejno kilka playbooków lub szablonów; zastępuje go workflow |

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 ---
 
 # Administração
@@ -27,10 +27,7 @@ O menu Definições: o sistema, a sua aparência, o acesso, as ligações e os r
 
 ## O menu Definições
 
-**Definições** no cabeçalho abre as páginas de administração, agrupadas no menu da esquerda em **Sistema**, **Aparência**,
-**Acesso**, **Ligações** e **Registos**. Cada entrada só aparece a um utilizador com a opção de função de que a sua página precisa:
-`allowBackupOps` para **Cópias de segurança**, `showLogs` para **Registo do servidor** e `showSettings` para todas as outras páginas.
-A partir da 7.3.0, três opções abrem uma parte delas sem o resto:
+**Definições** no cabeçalho abre as páginas de administração, agrupadas no menu da esquerda em **Sistema**, **Aparência**, **Acesso**, **Ligações** e **Registos**. Cada entrada só aparece a um utilizador com a opção de função de que a sua página precisa: `allowBackupOps` para **Cópias de segurança**, `showLogs` para **Registo do servidor** e `showSettings` para todas as outras páginas. A partir da 7.3.0, três opções abrem uma parte delas sem o resto:
 
 | Opção de função | Abre |
 |---|---|
@@ -54,9 +51,7 @@ A partir da 7.3.0, as listas das definições e as páginas de registo partilham
 | Caixas de verificação | As linhas só as têm quando há algo a fazer com as linhas marcadas, e o menu da linha (⋮) oferece a mesma ação |
 | Menu da linha | Etiquetas curtas, como **Editar** e **Eliminar**. Uma lista com uma coluna **Ativado** tem-na em primeiro lugar, e oferece **Ativar** ou **Desativar** no menu de cada linha, consoante o caso |
 
-As listas com uma coluna **Ativado** são os fornecedores de SSO, os diretórios LDAP, os runners, os agendamentos, os canais de
-notificação, os servidores syslog, os anúncios, as etiquetas e as versões do aviso legal, e a partir da 7.9.0 os repositórios, os
-registos, as credenciais, os cofres de segredos e as bases de dados.
+As listas com uma coluna **Ativado** são os fornecedores de SSO, os diretórios LDAP, os runners, os agendamentos, os canais de notificação, os servidores syslog, os anúncios, as etiquetas e as versões do aviso legal, e a partir da 7.9.0 os repositórios, os registos, as credenciais, os cofres de segredos e as bases de dados.
 
 ---
 
@@ -130,7 +125,7 @@ Os sistemas a que o AnsibleForms chega, e com o que inicia sessão neles.
 | **Credenciais** | As contas e os segredos que os formulários, os playbooks e as ligações usam. Consulte [Credenciais](../credentials.html). |
 | **Cofres de segredos** | HashiCorp Vault e CyberArk, de onde as credenciais podem ser lidas. Consulte [Cofres de segredos](../secret-stores/). |
 | **Bases de dados** | As bases de dados que os formulários consultam, cada uma com a sua credencial. Consulte [Bases de dados](../databases.html). |
-| **Runners** | Onde as tarefas são executadas: contentores RTE para playbooks, e AWX e afins para templates. Consulte [Runners](../runners.html). |
+| **Runners** | Onde as tarefas são executadas: runners AnsibleForms para playbooks, e AWX e afins para templates. Consulte [Runners](../runners.html). |
 | **Builders** | Os builders que compilam as imagens dos ambientes de execução, a partir da 7.9.0. Consulte [O builder RTE](../rte/builder.html). |
 | **SSH** | O par de chaves com que a aplicação se liga ao git, e os hosts conhecidos. Consulte [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificações** | Servidores SMTP, Slack, Microsoft Teams, Telegram e webhooks. Consulte [Canais de notificação](../notification-channels.html). |
@@ -153,8 +148,7 @@ O que aconteceu na instância.
 
 ### Registo do servidor
 
-As últimas linhas do registo, as mais recentes em baixo, acompanhadas à medida que são escritas. A caixa de pesquisa filtra-as (uma expressão
-regular), **Limpar** esvazia a vista, não o registo, e **Transferir** guarda o registo completo.
+As últimas linhas do registo, as mais recentes em baixo, acompanhadas à medida que são escritas. A caixa de pesquisa filtra-as (uma expressão regular), **Limpar** esvazia a vista, não o registo, e **Transferir** guarda o registo completo.
 
 ![Registos > Registo do servidor](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ regular), **Limpar** esvazia a vista, não o registo, e **Transferir** guarda o 
 
 ## Documentação da API
 
-**Documentação da API** no menu de ajuda (o ponto de interrogação no cabeçalho) liga ao Swagger UI da API REST em `/api/v2/docs`.
-Consulte [API](../api/).
+**Documentação da API** no menu de ajuda (o ponto de interrogação no cabeçalho) liga ao Swagger UI da API REST em `/api/v2/docs`. Consulte [API](../api/).
 
 ![Interface Swagger](../assets/screenshots/swagger.jpg)

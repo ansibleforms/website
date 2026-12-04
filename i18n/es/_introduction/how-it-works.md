@@ -2,7 +2,7 @@
 layout: default
 title: Cómo funciona
 nav_order: 2
-translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
+translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
 ---
 
 # Cómo funciona
@@ -18,14 +18,12 @@ Las partes de una instalación, qué ocurre en un lanzamiento y dónde se guarda
 
 ## Arquitectura
 
-AnsibleForms es un servidor Node.js que sirve la aplicación web y una API REST, respaldado por una base de datos MySQL. Lee los formularios
-de archivos YAML y no ejecuta nada por sí mismo: entrega cada trabajo a un [runner](runners.html). Un playbook va a uno de tus contenedores RTE
-(runtime environment, entorno de ejecución), que ejecuta `ansible-playbook`, y una plantilla o un job va a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins:
+AnsibleForms es un servidor Node.js que sirve la aplicación web y una API REST, respaldado por una base de datos MySQL. Lee los formularios de archivos YAML y no ejecuta nada por sí mismo: entrega cada trabajo a un [runner](runners.html). Un playbook va a un [runner de AnsibleForms](rte/runner/), que ejecuta `ansible-playbook` en un contenedor propio para cada trabajo, a partir de la imagen de un [entorno de ejecución](runtime-environments.html), y una plantilla o un job va a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Arquitectura de AnsibleForms</title>
-<desc id="afd-desc">El navegador y un cliente MCP opcional se comunican con el servidor de AnsibleForms. El servidor guarda sus datos en MySQL y en la carpeta persistente, y se conecta a fuentes de datos, almacenes de secretos, repositorios git, proveedores de inicio de sesión, canales de notificación, servidores syslog y un proveedor de modelos opcional. Sus runners entregan cada playbook a uno de uno o varios contenedores RTE, cada uno a través de un WebSocket, que ejecutan ansible-playbook y devuelven la salida al servidor, y cada plantilla o job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins.</desc>
+<desc id="afd-desc">El navegador y un cliente MCP opcional se comunican con el servidor de AnsibleForms. El servidor guarda sus datos en MySQL y en la carpeta persistente, y se conecta a fuentes de datos, almacenes de secretos, repositorios git, proveedores de inicio de sesión, canales de notificación, servidores syslog y un proveedor de modelos opcional. Sus runners entregan cada playbook a uno de uno o varios runners de AnsibleForms, cada uno a través de un WebSocket, que ejecutan ansible-playbook en un contenedor por trabajo y devuelven la salida al servidor, y cada plantilla o job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -106,8 +104,8 @@ de archivos YAML y no ejecuta nada por sí mismo: entrega cada trabajo a un [run
 <rect class="afd-main afd-solid afd-back" x="412" y="408" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid afd-back" x="406" y="414" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid" x="400" y="420" width="150" height="60" rx="10"/>
-<text class="afd-t" x="475" y="445" text-anchor="middle">Contenedores RTE</text>
-<text class="afd-s" x="475" y="463" text-anchor="middle">ejecutan ansible-playbook</text>
+<text class="afd-t" x="475" y="445" text-anchor="middle">Runner AnsibleForms</text>
+<text class="afd-s" x="475" y="463" text-anchor="middle">un contenedor por trabajo</text>
 <rect class="afd-box" x="570" y="420" width="182" height="60" rx="10"/>
 <text class="afd-t" x="661" y="445" text-anchor="middle">AWX / AAP / Ascender</text>
 <text class="afd-s" x="661" y="463" text-anchor="middle">Semaphore, Rundeck, Jenkins</text>
@@ -126,7 +124,7 @@ Cada componente del diagrama tiene su propio papel:
 | **Navegador** | La aplicación web Vue: los formularios, el [Diseñador](gui/designer-and-git.html), el historial de trabajos y la configuración |
 | **Servidor de AnsibleForms** | Evalúa los formularios, registra los trabajos, ejecuta los workflows y las programaciones, entrega cada trabajo a su runner y lo sigue, y sirve la [API REST](api/) |
 | **Runners** | Dónde se ejecutan los trabajos, añadidos en **Conexiones > Runners**: un formulario nombra uno con `runner: <name>`, o usa el runner predeterminado de su tipo (consulta [Runners](runners.html)) |
-| **Contenedores RTE** | Uno o varios contenedores de entorno de ejecución, el mismo servidor arrancado con `AF_ROLE=rte`: cada uno ejecuta `ansible-playbook` para los [formularios de Ansible](forms/ansible.html), con las librerías de python y las colecciones de su imagen, y envía la salida y el estado final al servidor a través de un WebSocket, sin credenciales de base de datos (consulta [Cómo ejecuta un trabajo el runner de Node](rte/run.html#how-it-runs-a-job)) |
+| **Runner AnsibleForms** | Uno o varios [runners de AnsibleForms](rte/runner/): cada uno ejecuta los [formularios de Ansible](forms/ansible.html) en un contenedor por trabajo, a partir de la imagen de un [entorno de ejecución](runtime-environments.html) con sus librerías de python y sus colecciones, y envía la salida y el estado final al servidor a través de un WebSocket, sin credenciales de base de datos (consulta [Cómo se ejecuta un trabajo](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners para plantillas y jobs: los [formularios de AWX](forms/awx.html) lanzan una plantilla de job o de workflow, los formularios de [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) y [Jenkins](forms/jenkins.html) lanzan uno de sus jobs, y el servidor sigue su salida |
 | **MySQL / MariaDB** | Contiene los trabajos y su salida, los usuarios, las credenciales y las conexiones; solo el servidor lee y escribe en ella |
 | **Carpeta persistente** | Contiene `config.yaml`, los archivos de formularios, los playbooks, los logs y las copias de seguridad |
@@ -138,8 +136,7 @@ Cada componente del diagrama tiene su propio papel:
 | **Servidores syslog** | Reciben el log y la pista de auditoría a medida que se escriben, consulta [Syslog](production/logs.html#syslog) |
 | **Cliente MCP, chat** | Opcionales, ambos desactivados por defecto: el [servidor MCP](mcp/) y el [asistente de chat](chat/), que necesita un proveedor de modelos |
 
-Por defecto, un contenedor ejecuta a la vez el servidor, la aplicación web y el trabajo en segundo plano, junto a un RTE. Para varios nodos de aplicación detrás de un
-balanceador de carga, un worker que ejecuta el trabajo en segundo plano y más RTE, consulta [Escalado](production/scaling.html).
+Por defecto, un contenedor ejecuta a la vez el servidor, la aplicación web y el trabajo en segundo plano, junto a un runner de AnsibleForms. Para varios nodos de aplicación detrás de un balanceador de carga y un worker que ejecuta el trabajo en segundo plano, consulta [Escalado](production/scaling.html), y para más runners, [Varios runners](rte/several.html).
 
 ### Construido con
 
@@ -162,12 +159,12 @@ Un lanzamiento pasa por los mismos pasos tanto si viene del navegador como de la
 3. **Comprobación** : el servidor vuelve a cargar el formulario para los roles del usuario y, con la [validación del lanzamiento](launch-validation/) activada, comprueba los valores
 4. **Registro** : el trabajo se guarda con el estado `running`, y lo que AnsibleForms le dice al playbook sobre el trabajo (su id, el formulario, el usuario, la versión) se añade a las extravars como `__ansibleforms__`
 5. **Aprobación** : un formulario con un punto de [`approval`](forms/approval.html) espera hasta que un aprobador acepta el trabajo
-6. **Credenciales** : para un playbook, la aplicación (nunca el RTE) lee las credenciales del formulario de la base de datos o de un [almacén de secretos](secret-stores/)
+6. **Credenciales** : para un playbook, la aplicación (nunca el runner) lee las credenciales del formulario de la base de datos o de un [almacén de secretos](secret-stores/)
 7. **Ejecución** : el trabajo va a su runner, el que el formulario nombra con `runner:` o el predeterminado de su tipo. Para un playbook, la aplicación envía el trabajo a su
-   RTE por el WebSocket del RTE, con sus credenciales selladas para él, y el RTE ejecuta `ansible-playbook` (consulta [Cómo ejecuta un trabajo el runner de Node](rte/run.html#how-it-runs-a-job)),
+   runner de AnsibleForms por el WebSocket del runner, con sus credenciales selladas para él, y el runner ejecuta `ansible-playbook` en un contenedor nuevo (consulta [Cómo se ejecuta un trabajo](run/)),
    y AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins ejecuta una plantilla o un job. Un [workflow](workflows/) ejecuta sus nodos, cada uno como un
    trabajo propio en su propio runner
-8. **Seguimiento** : el servidor guarda la salida en la base de datos a medida que llega, enviada por el RTE a través de su socket en el caso de un playbook, o leída de los
+8. **Seguimiento** : el servidor guarda la salida en la base de datos a medida que llega, enviada por el runner a través de su socket en el caso de un playbook, o leída de los
    demás runners. La página del formulario vuelve a leer el trabajo cada dos segundos, y la página Trabajos lo sigue en directo a medida que el servidor
    anuncia cada cambio
 9. **Fin** : el trabajo recibe su estado final, y sus [`notifications`](forms/notifications.html) se envían por correo y a sus

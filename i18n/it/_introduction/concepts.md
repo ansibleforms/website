@@ -2,7 +2,7 @@
 layout: default
 title: Concetti
 nav_order: 4
-translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
+translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
 ---
 
 # Concetti
@@ -28,8 +28,10 @@ I termini usati in questa documentazione:
 | **[Credenziale](expressions/credentials.html)** | Un login salvato, cifrato con `ENCRYPTION_SECRET`: un utente e una password (e host, porta, database), o dalla 7.3.0 l'indirizzo e i segreti di una directory LDAP, di un provider SSO, di un runner o di un HashiCorp Vault |
 | **[Archivio di segreti](secret-stores/)** | Una connessione a HashiCorp Vault o CyberArk che fornisce l'utente e la password di una credenziale |
 | **[Job](gui/forms-and-jobs.html)** | Un'esecuzione di un modulo, con il suo stato, le extravars e l'output, conservata nella cronologia dei job |
-| **[Runner](runners.html)** | Dove gira un job, aggiunto in **Connessioni > Runner**: `rte` per i playbook, `awx` (AWX, o la variante `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` per template e job. Un modulo ne sceglie uno con `runner:`, o gira sul runner predefinito `rte` (playbook) o `awx` (template) |
-| **[RTE](rte/runner/)** | Un ambiente di runtime: il server AnsibleForms avviato con `AF_ROLE=rte` nel suo container, accanto a python e ansible, che esegue i playbook di un runner di tipo `rte` |
+| **[Runner](runners.html)** | Dove gira un job, aggiunto in **Connessioni > Runner**: un runner AnsibleForms (tipo `rte`) per i playbook, `awx` (AWX, o la variante `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` per template e job. Un modulo ne sceglie uno con `runner:`, o gira sul runner predefinito del suo tipo |
+| **[Runner AnsibleForms](rte/runner/)** | Il runner proprio di AnsibleForms, di tipo `rte` (**AnsibleForms** nell'app): il Runner, un programma Go che esegue ogni job in un container o pod proprio |
+| **[Runner Node](rte/run.html)** | Il primo runner di AnsibleForms, il server avviato con `AF_ROLE=rte`, che esegue ogni playbook nel proprio container; deprecato, rimosso nella 8.0 |
+| **[Ambiente di esecuzione](runtime-environments.html)** | In breve RTE: l'immagine in cui gira un job, con python, ansible-core e le collection (`ansibleforms-rte-full` o una tua) |
 | **[Punto di approvazione](forms/approval.html)** | Una pausa in un job finché un utente con un ruolo di approvazione non lo approva o lo rifiuta |
 | **[Workflow](workflows/)** | Un grafo di playbook, approvazioni e altri workflow collegati in caso di successo, di fallimento o sempre, con la sintassi di AWX |
 | **[Modulo multistep](forms/multistep.html)** | Deprecato dalla 7: un modulo che esegue più playbook o template in sequenza; lo sostituisce un workflow |

@@ -2,7 +2,7 @@
 layout: default
 title: 概念
 nav_order: 4
-translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
+translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
 ---
 
 # 概念
@@ -28,8 +28,10 @@ translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
 | **[認証情報](expressions/credentials.html)** | `ENCRYPTION_SECRET` で暗号化して保存されたログイン情報。ユーザーとパスワード（およびホスト、ポート、データベース）、または 7.3.0 以降は LDAP ディレクトリ、SSO プロバイダー、ランナー、HashiCorp Vault のアドレスとシークレット |
 | **[シークレットストア](secret-stores/)** | 認証情報のユーザーとパスワードを提供する、HashiCorp Vault または CyberArk への接続 |
 | **[ジョブ](gui/forms-and-jobs.html)** | フォームの 1 回の実行。ステータス、extravars、出力を持ち、ジョブ履歴に残ります |
-| **[ランナー](runners.html)** | ジョブの実行場所。 **接続 > ランナー** で追加します。プレイブックには `rte` 、テンプレートやジョブには `awx` （AWX、または派生の `aap` や `ascender` ）、 `semaphore` 、 `rundeck` 、 `jenkins` を使います。フォームは `runner:` で 1 つを選ぶか、既定の `rte` （プレイブック）または `awx` （テンプレート）のランナーで実行されます |
-| **[RTE](rte/runner/)** | ランタイム環境。 `AF_ROLE=rte` で起動した AnsibleForms サーバーで、python と ansible とともに専用のコンテナーで動き、種類 `rte` のランナーのプレイブックを実行します |
+| **[ランナー](runners.html)** | ジョブの実行場所。 **接続 > ランナー** で追加します。プレイブックには AnsibleForms ランナー（種類 `rte` ）、テンプレートやジョブには `awx` （AWX、または派生の `aap` や `ascender` ）、 `semaphore` 、 `rundeck` 、 `jenkins` を使います。フォームは `runner:` で 1 つを選ぶか、その種類の既定のランナーで実行されます |
+| **[AnsibleForms ランナー](rte/runner/)** | AnsibleForms 独自のランナーで、種類は `rte` （アプリでは **AnsibleForms** ）。各ジョブを専用のコンテナーまたは Pod で実行する Go のプログラム、Runner です |
+| **[Node ランナー](rte/run.html)** | 最初の AnsibleForms ランナー。 `AF_ROLE=rte` で起動したサーバーで、すべてのプレイブックを自身のコンテナー内で実行します。非推奨で、8.0 で削除されます |
+| **[ランタイム環境](runtime-environments.html)** | 略して RTE。ジョブが実行されるイメージで、python、ansible-core、コレクションを備えます（ `ansibleforms-rte-full` または独自のもの） |
 | **[承認ポイント](forms/approval.html)** | 承認ロールを持つユーザーが承認または拒否するまで、ジョブを一時停止する箇所 |
 | **[ワークフロー](workflows/)** | 成功時、失敗時、または常にでつながれたプレイブック、承認、その他のワークフローのグラフ。AWX の構文で記述します |
 | **[マルチステップフォーム](forms/multistep.html)** | 7 以降は非推奨。複数のプレイブックやテンプレートを順に実行するフォームで、ワークフローが置き換えます |

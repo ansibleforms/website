@@ -2,7 +2,7 @@
 layout: default
 title: Come funziona
 nav_order: 2
-translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
+translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
 ---
 
 # Come funziona
@@ -18,14 +18,12 @@ Le parti di un'installazione, cosa succede a un avvio, e dove vengono conservati
 
 ## Architettura
 
-AnsibleForms è un server Node.js che serve l'applicazione web e un'API REST, appoggiandosi a un database MySQL. Legge i moduli
-da file YAML e non esegue nulla da sé: passa ogni job a un [runner](runners.html). Un playbook va a uno dei tuoi container RTE
-(ambiente di runtime), che esegue `ansible-playbook`, e un template o un job va ad AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins:
+AnsibleForms è un server Node.js che serve l'applicazione web e un'API REST, appoggiandosi a un database MySQL. Legge i moduli da file YAML e non esegue nulla da sé: passa ogni job a un [runner](runners.html). Un playbook va a un [runner AnsibleForms](rte/runner/), che esegue `ansible-playbook` in un container proprio per ogni job, dall'immagine di un [ambiente di esecuzione](runtime-environments.html), e un template o un job va ad AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architettura di AnsibleForms</title>
-<desc id="afd-desc">Il browser e un client MCP facoltativo comunicano con il server di AnsibleForms. Il server salva i suoi dati in MySQL e nella cartella persistente, e si collega a origini dati, archivi di segreti, repository git, provider di accesso, canali di notifica, server syslog e un fornitore di modelli facoltativo. I suoi runner passano ogni playbook a uno di uno o più container RTE, ciascuno tramite un WebSocket, che eseguono ansible-playbook e rimandano l'output al server, e ogni template o job ad AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins.</desc>
+<desc id="afd-desc">Il browser e un client MCP facoltativo comunicano con il server di AnsibleForms. Il server salva i suoi dati in MySQL e nella cartella persistente, e si collega a origini dati, archivi di segreti, repository git, provider di accesso, canali di notifica, server syslog e un fornitore di modelli facoltativo. I suoi runner passano ogni playbook a uno di uno o più runner AnsibleForms, ciascuno tramite un WebSocket, che eseguono ansible-playbook in un container per job e rimandano l'output al server, e ogni template o job ad AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -105,8 +103,8 @@ da file YAML e non esegue nulla da sé: passa ogni job a un [runner](runners.htm
 <rect class="afd-main afd-solid afd-back" x="412" y="408" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid afd-back" x="406" y="414" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid" x="400" y="420" width="150" height="60" rx="10"/>
-<text class="afd-t" x="475" y="445" text-anchor="middle">Container RTE</text>
-<text class="afd-s" x="475" y="463" text-anchor="middle">eseguono ansible-playbook</text>
+<text class="afd-t" x="475" y="445" text-anchor="middle">Runner AnsibleForms</text>
+<text class="afd-s" x="475" y="463" text-anchor="middle">un container per job</text>
 <rect class="afd-box" x="570" y="420" width="182" height="60" rx="10"/>
 <text class="afd-t" x="661" y="445" text-anchor="middle">AWX / AAP / Ascender</text>
 <text class="afd-s" x="661" y="463" text-anchor="middle">Semaphore, Rundeck, Jenkins</text>
@@ -117,6 +115,7 @@ da file YAML e non esegue nulla da sé: passa ogni job a un [runner](runners.htm
 <text class="afd-s" x="566" y="388" text-anchor="middle">template, job</text>
 </svg>
 </div>
+
 I componenti del diagramma hanno ognuno un ruolo proprio:
 
 | Componente | Ruolo |
@@ -124,7 +123,7 @@ I componenti del diagramma hanno ognuno un ruolo proprio:
 | **Browser** | L'applicazione web Vue: i moduli, il [Designer](gui/designer-and-git.html), la cronologia dei job e le impostazioni |
 | **Server di AnsibleForms** | Valuta i moduli, registra i job, esegue i workflow e le pianificazioni, passa ogni job al suo runner e lo segue, e serve l'[API REST](api/) |
 | **Runner** | Dove girano i job, aggiunti in **Connessioni > Runner**: un modulo ne nomina uno con `runner: <name>`, o usa il runner predefinito del suo tipo (vedi [Runner](runners.html)) |
-| **Container RTE** | Uno o più container dell'ambiente di runtime, lo stesso server avviato con `AF_ROLE=rte`: ognuno esegue `ansible-playbook` per i [moduli ansible](forms/ansible.html), con le librerie python e le collection della sua immagine, e rimanda l'output e lo stato finale al server tramite un WebSocket, senza credenziali del database (vedi [Come il runner Node esegue un job](rte/run.html#how-it-runs-a-job)) |
+| **Runner AnsibleForms** | Uno o più [runner AnsibleForms](rte/runner/): ognuno esegue i [moduli ansible](forms/ansible.html) in un container per job, dall'immagine di un [ambiente di esecuzione](runtime-environments.html) con le sue librerie python e collection, e rimanda l'output e lo stato finale al server tramite un WebSocket, senza credenziali del database (vedi [Come gira un job](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runner per template e job: i [moduli AWX](forms/awx.html) avviano un job template o un workflow template, i moduli [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) e [Jenkins](forms/jenkins.html) avviano uno dei loro job, e il server ne segue l'output |
 | **MySQL / MariaDB** | Contiene i job e il loro output, gli utenti, le credenziali e le connessioni; solo il server lo legge e lo scrive |
 | **Cartella persistente** | Contiene `config.yaml`, i file dei moduli, i playbook, i log e i backup |
@@ -136,8 +135,7 @@ I componenti del diagramma hanno ognuno un ruolo proprio:
 | **Server syslog** | Ricevono il log e la traccia di audit man mano che vengono scritti, vedi [Syslog](production/logs.html#syslog) |
 | **Client MCP, chat** | Facoltativi, entrambi disattivati per impostazione predefinita: il [server MCP](mcp/) e l'[assistente chat](chat/), che ha bisogno di un fornitore di modelli |
 
-Per impostazione predefinita un solo container esegue insieme il server, l'app web e il lavoro in background, accanto a un RTE. Per più nodi dell'app dietro un
-load balancer, un worker che esegue il lavoro in background, e più RTE, vedi [Scalabilità](production/scaling.html).
+Per impostazione predefinita un solo container esegue insieme il server, l'app web e il lavoro in background, accanto a un runner AnsibleForms. Per più nodi dell'app dietro un load balancer e un worker che esegue il lavoro in background, vedi [Scalabilità](production/scaling.html), e per più runner [Più runner](rte/several.html).
 
 ### Costruito con
 
@@ -160,12 +158,12 @@ Un avvio passa per gli stessi passi sia che arrivi dal browser sia dall'[API RES
 3. **Controllo** : il server ricarica il modulo per i ruoli dell'utente e, con la [validazione all'avvio](launch-validation/) attiva, controlla i valori
 4. **Registrazione** : il job viene salvato con stato `running`, e ciò che AnsibleForms dice al playbook sul job (il suo id, il form, l'utente, la versione) viene aggiunto alle extravars come `__ansibleforms__`
 5. **Approvazione** : un modulo con un punto di [`approval`](forms/approval.html) aspetta finché un approvatore non accetta il job
-6. **Credenziali** : per un playbook, l'app (mai l'RTE) legge le credenziali del modulo dal database o da un [archivio di segreti](secret-stores/)
+6. **Credenziali** : per un playbook, l'app (mai il runner) legge le credenziali del modulo dal database o da un [archivio di segreti](secret-stores/)
 7. **Esecuzione** : il job va al suo runner, quello che il modulo nomina con `runner:` o il predefinito del suo tipo. Per un playbook, l'app invia il job al suo
-   RTE tramite il WebSocket dell'RTE, con le credenziali sigillate per esso, e l'RTE esegue `ansible-playbook` (vedi [Come il runner Node esegue un job](rte/run.html#how-it-runs-a-job)),
+   runner AnsibleForms tramite il WebSocket del runner, con le credenziali sigillate per esso, e il runner esegue `ansible-playbook` in un nuovo container (vedi [Come gira un job](run/)),
    e AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins esegue un template o un job. Un [workflow](workflows/) esegue i suoi nodi, ognuno come
    job a sé sul proprio runner
-8. **Monitoraggio** : il server salva l'output nel database man mano che arriva, inviato dall'RTE tramite il suo socket per un playbook, o letto dagli
+8. **Monitoraggio** : il server salva l'output nel database man mano che arriva, inviato dal runner tramite il suo socket per un playbook, o letto dagli
    altri runner. La pagina del modulo rilegge il job ogni due secondi, e la pagina Job lo segue in tempo reale man mano che il server
    annuncia ogni cambiamento
 9. **Fine** : il job riceve il suo stato finale, e le sue [`notifications`](forms/notifications.html) partono via mail e verso i suoi

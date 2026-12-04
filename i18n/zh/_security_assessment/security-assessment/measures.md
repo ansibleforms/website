@@ -2,7 +2,7 @@
 layout: default
 title: 安全措施
 nav_order: 2
-translated_from: b5f34ffcd7e9a10632937bbe42377d7b178d3229
+translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
 ---
 
 # 安全措施
@@ -30,18 +30,16 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 |---|---|---|
 | 应用程序 | 网页界面、REST API、调度器 | 本身不保存数据：一切都在数据库中 |
 | MySQL 或 MariaDB | 应用程序的数据库 | 用户、组、凭据（已加密）、作业及其 extravars 和输出、审计日志 |
-| 运行时环境（RTE） | 在其自己的容器中运行 playbook | 它运行的作业的文件，以及仅在作业运行期间存在的该作业的机密 |
+| AnsibleForms 运行器 | 在各自的容器中运行每个 playbook，容器使用某个运行时环境的镜像 | 它运行的作业的文件、仅在作业运行期间存在的该作业的机密，以及对容器引擎套接字或 API 的访问 |
 | 持久化文件夹 | 配置、表单、playbook 和上传的文件 | 表单和 playbook 使用的文件 |
 
-完整的介绍请参阅[工作原理](../how-it-works.html)，运行时环境请参阅 [RTE](../rte/runner/)。
+完整的介绍请参阅[工作原理](../how-it-works.html)，运行器请参阅[安全边界](../rte/runner/#the-security-boundary)。
 
 ---
 
 ## 登录
 
-每个读取或修改数据的页面和 API 调用都需要已登录的用户。少数无需登录即可访问的端点用于
-登录本身、版本、实例的名称和徽标、API 文档以及首次启动时的数据库设置，
-最后一项可以用 [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` 关闭：
+每个读取或修改数据的页面和 API 调用都需要已登录的用户。少数无需登录即可访问的端点用于登录本身、版本、实例的名称和徽标、API 文档以及首次启动时的数据库设置，最后一项可以用 [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` 关闭：
 
 | 方式 | 工作原理 |
 |---|---|
@@ -79,11 +77,10 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
   您设置的 [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) 。
 * 任何 API 调用或设置页面都不会显示存储的机密，备份也不包含主密钥。
 * 机密可以留在您的 vault 中：作业需要时会读取 [HashiCorp Vault 和 CyberArk](../secret-stores/)。
-* 作业的机密以 AES-256-GCM 加密封装后传给运行时环境，密钥由其令牌派生。
+* 作业的机密以 AES-256-GCM 加密封装后传给运行器，密钥由其令牌派生。
 * 名称看起来像机密的 extravars 会在作业视图中被掩码，密码字段则始终被掩码，参见[作业数据](../security/hardening.html#job-data)。
 
-数据库的其余部分，即作业、其 extravars 和输出，按原样存储：请用数据库自身的
-静态加密和访问控制来保护它，参见[数据库](../security/hardening.html#the-database)。
+数据库的其余部分，即作业、其 extravars 和输出，按原样存储：请用数据库自身的静态加密和访问控制来保护它，参见[数据库](../security/hardening.html#the-database)。
 
 ---
 
@@ -124,8 +121,8 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 进出 AnsibleForms 的流量可以端到端加密：
 
 * 应用程序可以自己提供 [HTTPS](../security/https.html)，也可以位于您的反向代理之后。
-* 运行时环境通过 WebSocket 与应用程序通信，使用 HTTPS 地址时为 `wss://` ，应用程序
-  还会固定入站运行时环境的证书，参见 [RTE 模式](../rte/modes.html)。
+* 运行器通过 WebSocket 与应用程序通信，使用 HTTPS 地址时为 `wss://` ，应用程序
+  还会固定入站运行器的证书，参见[模式](../rte/modes.html)。
 * LDAP、单点登录、运行器、git、密钥库以及表达式的 REST 调用都会检查其所连接
   服务器的证书，除非管理员为使用自签名证书的服务器关闭了该检查。
 
@@ -150,8 +147,8 @@ AnsibleForms 只连接管理员配置的对象：
 
 镜像在构建时尽可能以最少的权限运行：
 
-* 应用程序和运行时环境以非特权用户 `node` 运行，而不是 root。
-* 它们基于通过摘要固定的精简 Debian 镜像构建，参见[安全开发](development.html#code-analysis-and-dependencies)。
+* 应用程序、运行器和作业的容器以非特权用户 `node` 运行，而不是 root。
+* 它们基于通过摘要固定的精简 Debian 或 Alpine 镜像构建，参见[安全开发](development.html#code-analysis-and-dependencies)。
 * 应用程序只监听一个端口：8000。
 
 关于保护新实例的步骤，请按照[加固](../security/hardening.html)操作。

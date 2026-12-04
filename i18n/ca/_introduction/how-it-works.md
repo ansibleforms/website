@@ -2,7 +2,7 @@
 layout: default
 title: Com funciona
 nav_order: 2
-translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
+translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
 ---
 
 # Com funciona
@@ -18,14 +18,12 @@ Les parts d'una instal·lació, què passa en un llançament i on es desen les d
 
 ## Arquitectura
 
-AnsibleForms és un servidor Node.js que serveix l'aplicació web i una API REST, amb una base de dades MySQL al darrere. Llegeix els formularis
-de fitxers YAML i no executa res per si mateix: lliura cada tasca a un [runner](runners.html). Un playbook va a un dels teus contenidors RTE
-(runtime environment, entorn d'execució), que executa `ansible-playbook`, i una plantilla o un job va a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins:
+AnsibleForms és un servidor Node.js que serveix l'aplicació web i una API REST, amb una base de dades MySQL al darrere. Llegeix els formularis de fitxers YAML i no executa res per si mateix: lliura cada tasca a un [runner](runners.html). Un playbook va a un [runner d'AnsibleForms](rte/runner/), que executa `ansible-playbook` en un contenidor propi per a cada tasca, a partir de la imatge d'un [entorn d'execució](runtime-environments.html), i una plantilla o un job va a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Arquitectura d'AnsibleForms</title>
-<desc id="afd-desc">El navegador i un client MCP opcional es comuniquen amb el servidor d'AnsibleForms. El servidor desa les seves dades a MySQL i a la carpeta persistent, i es connecta a fonts de dades, magatzems de secrets, repositoris git, proveïdors d'inici de sessió, canals de notificació, servidors syslog i un proveïdor de models opcional. Els seus runners lliuren cada playbook a un d'un o diversos contenidors RTE, cadascun a través d'un WebSocket, que executen ansible-playbook i retornen la sortida al servidor, i cada plantilla o job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins.</desc>
+<desc id="afd-desc">El navegador i un client MCP opcional es comuniquen amb el servidor d'AnsibleForms. El servidor desa les seves dades a MySQL i a la carpeta persistent, i es connecta a fonts de dades, magatzems de secrets, repositoris git, proveïdors d'inici de sessió, canals de notificació, servidors syslog i un proveïdor de models opcional. Els seus runners lliuren cada playbook a un d'un o diversos runners d'AnsibleForms, cadascun a través d'un WebSocket, que executen ansible-playbook en un contenidor per tasca i retornen la sortida al servidor, i cada plantilla o job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -106,8 +104,8 @@ de fitxers YAML i no executa res per si mateix: lliura cada tasca a un [runner](
 <rect class="afd-main afd-solid afd-back" x="412" y="408" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid afd-back" x="406" y="414" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid" x="400" y="420" width="150" height="60" rx="10"/>
-<text class="afd-t" x="475" y="445" text-anchor="middle">Contenidors RTE</text>
-<text class="afd-s" x="475" y="463" text-anchor="middle">executen ansible-playbook</text>
+<text class="afd-t" x="475" y="445" text-anchor="middle" style="font-size:12px">Runner d'AnsibleForms</text>
+<text class="afd-s" x="475" y="463" text-anchor="middle">un contenidor per tasca</text>
 <rect class="afd-box" x="570" y="420" width="182" height="60" rx="10"/>
 <text class="afd-t" x="661" y="445" text-anchor="middle">AWX / AAP / Ascender</text>
 <text class="afd-s" x="661" y="463" text-anchor="middle">Semaphore, Rundeck, Jenkins</text>
@@ -126,7 +124,7 @@ Cada component del diagrama té el seu propi paper:
 | **Navegador** | L'aplicació web Vue: els formularis, el [Dissenyador](gui/designer-and-git.html), l'historial de tasques i la configuració |
 | **Servidor d'AnsibleForms** | Avalua els formularis, registra les tasques, executa els workflows i les programacions, lliura cada tasca al seu runner i en fa el seguiment, i serveix l'[API REST](api/) |
 | **Runners** | On s'executen les tasques, afegits a **Connexions > Runners**: un formulari n'anomena un amb `runner: <name>`, o fa servir el runner predeterminat del seu tipus (consulta [Runners](runners.html)) |
-| **Contenidors RTE** | Un o diversos contenidors d'entorn d'execució, el mateix servidor iniciat amb `AF_ROLE=rte`: cadascun executa `ansible-playbook` per als [formularis d'Ansible](forms/ansible.html), amb les biblioteques de python i les col·leccions de la seva imatge, i envia la sortida i l'estat final al servidor a través d'un WebSocket, sense credencials de la base de dades (consulta [Com executa una tasca el runner de Node](rte/run.html#how-it-runs-a-job)) |
+| **Runner d'AnsibleForms** | Un o diversos [runners d'AnsibleForms](rte/runner/): cadascun executa els [formularis d'Ansible](forms/ansible.html) en un contenidor per tasca, a partir de la imatge d'un [entorn d'execució](runtime-environments.html) amb les seves biblioteques de python i les seves col·leccions, i envia la sortida i l'estat final al servidor a través d'un WebSocket, sense credencials de la base de dades (consulta [Com s'executa una tasca](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners per a plantilles i jobs: els [formularis d'AWX](forms/awx.html) llancen una plantilla de job o de workflow, els formularis de [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) i [Jenkins](forms/jenkins.html) llancen un dels seus jobs, i el servidor en segueix la sortida |
 | **MySQL / MariaDB** | Conté les tasques i la seva sortida, els usuaris, les credencials i les connexions; només el servidor hi llegeix i hi escriu |
 | **Carpeta persistent** | Conté `config.yaml`, els fitxers de formularis, els playbooks, els registres i les còpies de seguretat |
@@ -138,8 +136,7 @@ Cada component del diagrama té el seu propi paper:
 | **Servidors syslog** | Reben el registre i la traça d'auditoria a mesura que s'escriuen, consulta [Syslog](production/logs.html#syslog) |
 | **Client MCP, xat** | Opcionals, tots dos desactivats per defecte: el [servidor MCP](mcp/) i l'[assistent de xat](chat/), que necessita un proveïdor de models |
 
-Per defecte, un contenidor executa alhora el servidor, l'aplicació web i la feina en segon pla, al costat d'un RTE. Per a diversos nodes d'aplicació darrere d'un
-balancejador de càrrega, un worker que executa la feina en segon pla i més RTE, consulta [Escalat](production/scaling.html).
+Per defecte, un contenidor executa alhora el servidor, l'aplicació web i la feina en segon pla, al costat d'un runner d'AnsibleForms. Per a diversos nodes d'aplicació darrere d'un balancejador de càrrega i un worker que executa la feina en segon pla, consulta [Escalat](production/scaling.html), i per a més runners [Diversos runners](rte/several.html).
 
 ### Construït amb
 
@@ -162,12 +159,12 @@ Un llançament passa pels mateixos passos tant si ve del navegador com de l'[API
 3. **Comprovació** : el servidor torna a carregar el formulari per als rols de l'usuari i, amb la [validació del llançament](launch-validation/) activada, comprova els valors
 4. **Registre** : la tasca es desa amb l'estat `running`, i el que AnsibleForms diu al playbook sobre la tasca (el seu id, el formulari, l'usuari, la versió) s'afegeix a les extravars com a `__ansibleforms__`
 5. **Aprovació** : un formulari amb un punt d'[`approval`](forms/approval.html) espera fins que un aprovador accepta la tasca
-6. **Credencials** : per a un playbook, l'aplicació (mai l'RTE) llegeix les credencials del formulari de la base de dades o d'un [magatzem de secrets](secret-stores/)
+6. **Credencials** : per a un playbook, l'aplicació (mai el runner) llegeix les credencials del formulari de la base de dades o d'un [magatzem de secrets](secret-stores/)
 7. **Execució** : la tasca va al seu runner, el que el formulari anomena amb `runner:` o el predeterminat del seu tipus. Per a un playbook, l'aplicació envia la tasca al seu
-   RTE pel WebSocket de l'RTE, amb les credencials segellades per a ell, i l'RTE executa `ansible-playbook` (consulta [Com executa una tasca el runner de Node](rte/run.html#how-it-runs-a-job)),
+   runner d'AnsibleForms pel WebSocket del runner, amb les credencials segellades per a ell, i el runner executa `ansible-playbook` en un contenidor nou (consulta [Com s'executa una tasca](run/)),
    i AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins executa una plantilla o un job. Un [workflow](workflows/) executa els seus nodes, cadascun com una
    tasca pròpia al seu propi runner
-8. **Seguiment** : el servidor desa la sortida a la base de dades a mesura que arriba, enviada per l'RTE a través del seu socket en el cas d'un playbook, o llegida dels
+8. **Seguiment** : el servidor desa la sortida a la base de dades a mesura que arriba, enviada pel runner a través del seu socket en el cas d'un playbook, o llegida dels
    altres runners. La pàgina del formulari torna a llegir la tasca cada dos segons, i la pàgina Tasques la segueix en directe a mesura que el servidor
    anuncia cada canvi
 9. **Final** : la tasca rep el seu estat final, i les seves [`notifications`](forms/notifications.html) s'envien per correu i als seus

@@ -2,7 +2,7 @@
 layout: default
 title: Medidas de segurança
 nav_order: 2
-translated_from: b5f34ffcd7e9a10632937bbe42377d7b178d3229
+translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
 ---
 
 # Medidas de segurança
@@ -30,18 +30,16 @@ As partes e o que cada uma contém:
 |---|---|---|
 | Aplicação | A interface web, a API REST, o agendador | Nenhum dado próprio: está tudo na base de dados |
 | MySQL ou MariaDB | A base de dados da aplicação | Utilizadores, grupos, credenciais (cifradas), tarefas com as suas extravars e resultado, o registo de auditoria |
-| Ambiente de execução (RTE) | Executa os playbooks, no seu próprio contentor | Os ficheiros das tarefas que executa, e os segredos de uma tarefa só enquanto essa tarefa corre |
+| Runner AnsibleForms | Executa cada playbook num contentor próprio, a partir da imagem de um ambiente de execução | Os ficheiros das tarefas que executa, os segredos de uma tarefa só enquanto essa tarefa corre, e o acesso ao socket ou à API do motor de contentores |
 | Pasta persistente | A configuração, os formulários, os playbooks e os ficheiros carregados | Os ficheiros que os formulários e os playbooks usam |
 
-Consulte [Como funciona](../how-it-works.html) para ter a visão completa, e [RTE](../rte/runner/) para o ambiente de execução.
+Consulte [Como funciona](../how-it-works.html) para ter a visão completa, e [A fronteira de segurança](../rte/runner/#the-security-boundary) para o runner.
 
 ---
 
 ## Início de sessão
 
-Todas as páginas e chamadas à API que leem ou alteram dados precisam de um utilizador com sessão iniciada. Os poucos endpoints abertos sem sessão servem o
-próprio início de sessão, a versão, o nome e o logótipo da instância, a documentação da API e a configuração da base de dados de um primeiro arranque,
-que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` fecha:
+Todas as páginas e chamadas à API que leem ou alteram dados precisam de um utilizador com sessão iniciada. Os poucos endpoints abertos sem sessão servem o próprio início de sessão, a versão, o nome e o logótipo da instância, a documentação da API e a configuração da base de dados de um primeiro arranque, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` fecha:
 
 | Método | Como funciona |
 |---|---|
@@ -79,11 +77,10 @@ As palavras-passe, os tokens e as chaves são cifrados antes de serem escritos n
   [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que definir.
 * Nenhuma chamada à API nem página de definições mostra um segredo guardado, e as cópias de segurança omitem os segredos mestres.
 * Os segredos podem ficar no seu cofre: o [HashiCorp Vault e o CyberArk](../secret-stores/) são lidos quando uma tarefa precisa deles.
-* Os segredos de uma tarefa chegam ao ambiente de execução selados com AES-256-GCM, sob uma chave derivada do seu token.
+* Os segredos de uma tarefa chegam ao runner selados com AES-256-GCM, sob uma chave derivada do seu token.
 * As extravars cujo nome se parece com um segredo são ocultadas na vista da tarefa, e os campos de palavra-passe são-no sempre, ver [Dados das tarefas](../security/hardening.html#job-data).
 
-O resto da base de dados, as tarefas, as suas extravars e o seu resultado, é guardado tal como é: proteja-o com a cifragem em repouso e o controlo de acesso
-da própria base de dados, ver [A base de dados](../security/hardening.html#the-database).
+O resto da base de dados, as tarefas, as suas extravars e o seu resultado, é guardado tal como é: proteja-o com a cifragem em repouso e o controlo de acesso da própria base de dados, ver [A base de dados](../security/hardening.html#the-database).
 
 ---
 
@@ -124,8 +121,8 @@ O código que trata os dados introduzidos pelo utilizador evita as injeções cl
 O tráfego de e para o AnsibleForms pode ser cifrado de ponta a ponta:
 
 * A aplicação serve ela própria [HTTPS](../security/https.html), ou fica por trás do seu proxy inverso.
-* Um ambiente de execução fala com a aplicação através de um WebSocket, `wss://` com um endereço HTTPS, e a aplicação
-  fixa o certificado de um que chegue de fora, ver [Modos do RTE](../rte/modes.html).
+* Um runner fala com a aplicação através de um WebSocket, `wss://` com um endereço HTTPS, e a aplicação
+  fixa o certificado de um que chegue de fora, ver [Modos](../rte/modes.html).
 * O LDAP, o início de sessão único, os runners, o git, os cofres de segredos e as chamadas REST das expressões verificam o certificado do
   servidor a que se ligam, a menos que um administrador desligue a verificação para um servidor com um certificado autoassinado.
 
@@ -150,8 +147,8 @@ O AnsibleForms só se liga ao que um administrador configura:
 
 As imagens são construídas para correr com o mínimo de privilégios possível:
 
-* A aplicação e o ambiente de execução correm como o utilizador sem privilégios `node`, não como root.
-* São construídas sobre imagens Debian slim fixadas por digest, ver [Desenvolvimento seguro](development.html#code-analysis-and-dependencies).
+* A aplicação, o runner e os contentores das tarefas correm como o utilizador sem privilégios `node`, não como root.
+* São construídas sobre imagens Debian slim ou Alpine fixadas por digest, ver [Desenvolvimento seguro](development.html#code-analysis-and-dependencies).
 * A aplicação escuta numa única porta, a 8000.
 
 Para os passos que protegem uma instância nova, siga [Reforço da segurança](../security/hardening.html).

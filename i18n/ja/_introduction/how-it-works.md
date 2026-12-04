@@ -2,7 +2,7 @@
 layout: default
 title: 仕組み
 nav_order: 2
-translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
+translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
 ---
 
 # 仕組み
@@ -18,14 +18,12 @@ translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
 
 ## アーキテクチャ
 
-AnsibleForms は、MySQL データベースを使って Web アプリケーションと REST API を提供する Node.js サーバーです。フォームは
-YAML ファイルから読み取り、自分では何も実行しません。各ジョブを [ランナー](runners.html) に渡します。プレイブックは RTE
-（ランタイム環境）コンテナーのいずれかに渡されて `ansible-playbook` が実行され、テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡されます。
+AnsibleForms は、MySQL データベースを使って Web アプリケーションと REST API を提供する Node.js サーバーです。フォームは YAML ファイルから読み取り、自分では何も実行しません。各ジョブを [ランナー](runners.html) に渡します。プレイブックは [AnsibleForms ランナー](rte/runner/) に渡され、ランナーはジョブごとに [ランタイム環境](runtime-environments.html) のイメージから専用のコンテナーで `ansible-playbook` を実行します。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡されます。
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms のアーキテクチャ</title>
-<desc id="afd-desc">ブラウザーと任意の MCP クライアントが AnsibleForms サーバーと通信します。サーバーはデータを MySQL と永続フォルダーに保存し、データソース、シークレットストア、Git リポジトリ、ログインプロバイダー、通知チャネル、Syslog サーバー、任意のモデルプロバイダーに接続します。そのランナーは、各プレイブックを 1 つ以上ある RTE コンテナーのいずれかにそれぞれ 1 本の WebSocket で渡し、RTE は ansible-playbook を実行して出力をサーバーに返します。各テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡します。</desc>
+<desc id="afd-desc">ブラウザーと任意の MCP クライアントが AnsibleForms サーバーと通信します。サーバーはデータを MySQL と永続フォルダーに保存し、データソース、シークレットストア、Git リポジトリ、ログインプロバイダー、通知チャネル、Syslog サーバー、任意のモデルプロバイダーに接続します。そのランナーは、各プレイブックを 1 つ以上ある AnsibleForms ランナーのいずれかにそれぞれ 1 本の WebSocket で渡し、ランナーはジョブごとのコンテナーで ansible-playbook を実行して出力をサーバーに返します。各テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡します。</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -104,8 +102,8 @@ YAML ファイルから読み取り、自分では何も実行しません。各
 <rect class="afd-main afd-solid afd-back" x="412" y="408" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid afd-back" x="406" y="414" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid" x="400" y="420" width="150" height="60" rx="10"/>
-<text class="afd-t" x="475" y="445" text-anchor="middle">RTE コンテナー</text>
-<text class="afd-s" x="475" y="463" text-anchor="middle">ansible-playbook を実行</text>
+<text class="afd-t" x="475" y="445" text-anchor="middle" style="font-size:12px">AnsibleForms ランナー</text>
+<text class="afd-s" x="475" y="463" text-anchor="middle">ジョブごとのコンテナー</text>
 <rect class="afd-box" x="570" y="420" width="182" height="60" rx="10"/>
 <text class="afd-t" x="661" y="445" text-anchor="middle">AWX / AAP / Ascender</text>
 <text class="afd-s" x="661" y="463" text-anchor="middle">Semaphore, Rundeck, Jenkins</text>
@@ -124,7 +122,7 @@ YAML ファイルから読み取り、自分では何も実行しません。各
 | **ブラウザー** | Vue の Web アプリケーション。フォーム、 [デザイナー](gui/designer-and-git.html) 、ジョブ履歴、設定 |
 | **AnsibleForms サーバー** | フォームを評価し、ジョブを記録し、ワークフローとスケジュールを実行し、各ジョブをそのランナーに渡して追跡し、 [REST API](api/) を提供します |
 | **ランナー** | ジョブの実行場所で、 **接続 > ランナー** で追加します。フォームは `runner: <name>` で 1 つを指定するか、その種類の既定のランナーを使います（ [ランナー](runners.html) を参照） |
-| **RTE コンテナー** | 1 つ以上のランタイム環境コンテナーで、 `AF_ROLE=rte` で起動した同じサーバーです。それぞれが [ansible フォーム](forms/ansible.html) のために、イメージの python ライブラリとコレクションを使って `ansible-playbook` を実行し、出力と最終的なステータスを 1 本の WebSocket でサーバーに返します。データベースの認証情報は持ちません（ [Node ランナーのジョブの実行方法](rte/run.html#how-it-runs-a-job) を参照） |
+| **AnsibleForms ランナー** | 1 つ以上の [AnsibleForms ランナー](rte/runner/) です。それぞれが [ansible フォーム](forms/ansible.html) を、 [ランタイム環境](runtime-environments.html) のイメージから、その python ライブラリとコレクションとともにジョブごとのコンテナーで実行し、出力と最終的なステータスを 1 本の WebSocket でサーバーに返します。データベースの認証情報は持ちません（ [ジョブの実行の流れ](run/) を参照） |
 | **AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins** | テンプレートとジョブ用のランナーです。 [AWX フォーム](forms/awx.html) はジョブテンプレートまたはワークフローテンプレートを起動し、 [Semaphore](forms/semaphore.html) 、 [Rundeck](forms/rundeck.html) 、 [Jenkins](forms/jenkins.html) のフォームはそれぞれのジョブを起動して、サーバーがその出力を追跡します |
 | **MySQL / MariaDB** | ジョブとその出力、ユーザー、認証情報、接続を保持します。読み書きするのはサーバーだけです |
 | **永続フォルダー** | `config.yaml` 、フォームファイル、プレイブック、ログ、バックアップを保持します |
@@ -136,8 +134,7 @@ YAML ファイルから読み取り、自分では何も実行しません。各
 | **Syslog サーバー** | ログと監査証跡を書き込まれるそばから受け取ります。 [Syslog](production/logs.html#syslog) を参照してください |
 | **MCP クライアント、チャット** | 任意で、どちらも既定ではオフです。 [MCP サーバー](mcp/) と [チャットアシスタント](chat/) で、チャットアシスタントにはモデルプロバイダーが必要です |
 
-既定では、1 つのコンテナーがサーバー、Web アプリ、バックグラウンド処理をまとめて実行し、その隣で 1 つの RTE が動きます。ロードバランサーの背後に複数のアプリノードを置く構成、
-バックグラウンド処理を実行するワーカー、RTE の追加については、 [スケーリング](production/scaling.html) を参照してください。
+既定では、1 つのコンテナーがサーバー、Web アプリ、バックグラウンド処理をまとめて実行し、その隣で 1 つの AnsibleForms ランナーが動きます。ロードバランサーの背後に複数のアプリノードを置く構成とバックグラウンド処理を実行するワーカーについては [スケーリング](production/scaling.html) を、ランナーの追加については [複数のランナー](rte/several.html) を参照してください。
 
 ### 使用している技術
 
@@ -160,12 +157,12 @@ YAML ファイルから読み取り、自分では何も実行しません。各
 3. **チェック** : サーバーはユーザーのロールでフォームを読み込み直し、 [起動時の検証](launch-validation/) が有効なら値をチェックします
 4. **記録** : ジョブがステータス `running` で保存され、AnsibleForms がジョブについて playbook に伝える内容 (ID、フォーム、ユーザー、バージョン) が `__ansibleforms__` として extravars に追加されます
 5. **承認** : [`approval`](forms/approval.html) ポイントを持つフォームは、承認者がジョブを受け入れるまで待ちます
-6. **認証情報** : プレイブックの場合、アプリ（RTE ではありません）がフォームの認証情報をデータベースまたは [シークレットストア](secret-stores/) から読み取ります
+6. **認証情報** : プレイブックの場合、アプリ（ランナーではありません）がフォームの認証情報をデータベースまたは [シークレットストア](secret-stores/) から読み取ります
 7. **実行** : ジョブはそのランナー、つまりフォームが `runner:` で指定したもの、またはその種類の既定のランナーに渡されます。プレイブックの場合、アプリは
-   その RTE 用に封をした認証情報とともに、RTE の WebSocket 経由でジョブを送り、RTE が `ansible-playbook` を実行します（ [Node ランナーのジョブの実行方法](rte/run.html#how-it-runs-a-job) を参照）。
+   その AnsibleForms ランナー用に封をした認証情報とともに、ランナーの WebSocket 経由でジョブを送り、ランナーが新しいコンテナーで `ansible-playbook` を実行します（ [ジョブの実行の流れ](run/) を参照）。
    テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins が実行します。 [ワークフロー](workflows/) はそのノードを、それぞれ
    専用のランナー上の個別のジョブとして実行します
-8. **追跡** : サーバーは届いた出力をデータベースに保存します。プレイブックの場合は RTE がソケット経由で送り、それ以外は
+8. **追跡** : サーバーは届いた出力をデータベースに保存します。プレイブックの場合はランナーがソケット経由で送り、それ以外は
    ほかのランナーから読み取ります。フォームのページは 2 秒ごとにジョブを読み直し、「ジョブ」ページはサーバーが
    変更を通知するたびにライブで追従します
 9. **終了** : ジョブは最終的なステータスになり、フォームが求めていれば、その [`notifications`](forms/notifications.html) がメールと

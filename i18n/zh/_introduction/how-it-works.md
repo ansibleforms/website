@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
+translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
 ---
 
 # 工作原理
@@ -18,14 +18,12 @@ translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
 
 ## 架构
 
-AnsibleForms 是一个 Node.js 服务器，提供 Web 应用和 REST API，后端为 MySQL 数据库。它从
-YAML 文件读取表单，自身不运行任何东西：它把每个作业交给一个 [运行器](runners.html)。playbook 会交给您的某个 RTE
-（运行环境）容器，由它运行 `ansible-playbook`；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins：
+AnsibleForms 是一个 Node.js 服务器，提供 Web 应用和 REST API，后端为 MySQL 数据库。它从 YAML 文件读取表单，自身不运行任何东西：它把每个作业交给一个 [运行器](runners.html)。playbook 会交给一个 [AnsibleForms 运行器](rte/runner/)，它为每个作业在各自的容器中，从某个[运行时环境](runtime-environments.html)的镜像运行 `ansible-playbook`；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins：
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms 架构</title>
-<desc id="afd-desc">浏览器和可选的 MCP 客户端与 AnsibleForms 服务器通信。服务器把数据存储在 MySQL 和持久化文件夹中，并连接数据源、密钥库、git 仓库、登录提供方、通知通道、syslog 服务器以及可选的模型提供方。它的运行器把每个 playbook 交给一个或多个 RTE 容器之一，每个容器各通过一条 WebSocket 连接，RTE 运行 ansible-playbook 并把输出发回服务器；每个模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。</desc>
+<desc id="afd-desc">浏览器和可选的 MCP 客户端与 AnsibleForms 服务器通信。服务器把数据存储在 MySQL 和持久化文件夹中，并连接数据源、密钥库、git 仓库、登录提供方、通知通道、syslog 服务器以及可选的模型提供方。它的运行器把每个 playbook 交给一个或多个 AnsibleForms 运行器之一，每个运行器各通过一条 WebSocket 连接，运行器在每个作业一个的容器中运行 ansible-playbook 并把输出发回服务器；每个模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -104,8 +102,8 @@ YAML 文件读取表单，自身不运行任何东西：它把每个作业交给
 <rect class="afd-main afd-solid afd-back" x="412" y="408" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid afd-back" x="406" y="414" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid" x="400" y="420" width="150" height="60" rx="10"/>
-<text class="afd-t" x="475" y="445" text-anchor="middle">RTE 容器</text>
-<text class="afd-s" x="475" y="463" text-anchor="middle">运行 ansible-playbook</text>
+<text class="afd-t" x="475" y="445" text-anchor="middle">AnsibleForms 运行器</text>
+<text class="afd-s" x="475" y="463" text-anchor="middle">每个作业一个容器</text>
 <rect class="afd-box" x="570" y="420" width="182" height="60" rx="10"/>
 <text class="afd-t" x="661" y="445" text-anchor="middle">AWX / AAP / Ascender</text>
 <text class="afd-s" x="661" y="463" text-anchor="middle">Semaphore, Rundeck, Jenkins</text>
@@ -124,7 +122,7 @@ YAML 文件读取表单，自身不运行任何东西：它把每个作业交给
 | **浏览器** | Vue Web 应用：表单、[设计器](gui/designer-and-git.html)、作业历史和设置 |
 | **AnsibleForms 服务器** | 对表单求值、记录作业、运行工作流和调度、把每个作业交给其运行器并跟踪它，并提供 [REST API](api/) |
 | **运行器** | 作业运行的地方，在 **连接 > 运行器** 下添加：表单用 `runner: <name>` 指定一个，或使用其类型的默认运行器（参见 [运行器](runners.html)） |
-| **RTE 容器** | 一个或多个运行环境容器，即以 `AF_ROLE=rte` 启动的同一个服务器：每个容器为 [ansible 表单](forms/ansible.html) 运行 `ansible-playbook`，使用其镜像中的 python 库和 collection，并通过一条 WebSocket 把输出和最终状态发回服务器，不持有数据库凭据（参见 [Node 运行器如何运行作业](rte/run.html#how-it-runs-a-job)） |
+| **AnsibleForms 运行器** | 一个或多个 [AnsibleForms 运行器](rte/runner/)：每个运行器在每个作业一个的容器中运行 [ansible 表单](forms/ansible.html)，容器使用某个[运行时环境](runtime-environments.html)的镜像及其 python 库和 collection，并通过一条 WebSocket 把输出和最终状态发回服务器，不持有数据库凭据（参见[作业如何运行](run/)） |
 | **AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins** | 用于模板和作业的运行器：[AWX 表单](forms/awx.html) 启动作业模板或工作流模板，[Semaphore](forms/semaphore.html)、[Rundeck](forms/rundeck.html) 和 [Jenkins](forms/jenkins.html) 表单启动它们的某个作业，服务器跟踪其输出 |
 | **MySQL / MariaDB** | 保存作业及其输出、用户、凭据和连接；只有服务器读写它 |
 | **持久化文件夹** | 保存 `config.yaml`、表单文件、playbook、日志和备份 |
@@ -136,8 +134,7 @@ YAML 文件读取表单，自身不运行任何东西：它把每个作业交给
 | **Syslog 服务器** | 在日志和审计记录写入时接收它们，参见 [Syslog](production/logs.html#syslog) |
 | **MCP 客户端、聊天** | 可选，默认都关闭：[MCP 服务器](mcp/) 和 [聊天助手](chat/)，后者需要模型提供方 |
 
-默认情况下，一个容器同时运行服务器、Web 应用和后台任务，旁边是一个 RTE。如需在
-负载均衡器后面运行多个应用节点、由一个 worker 运行后台任务，以及运行更多 RTE，请参见 [扩展](production/scaling.html)。
+默认情况下，一个容器同时运行服务器、Web 应用和后台任务，旁边是一个 AnsibleForms 运行器。如需在负载均衡器后面运行多个应用节点并由一个 worker 运行后台任务，请参见[扩展](production/scaling.html)；如需更多运行器，请参见[多个运行器](rte/several.html)。
 
 ### 构建技术
 
@@ -160,12 +157,12 @@ YAML 文件读取表单，自身不运行任何东西：它把每个作业交给
 3. **检查**：服务器按用户的角色重新加载表单，在开启 [运行验证](launch-validation/) 时检查这些值
 4. **记录**：作业以 `running` 状态存储，AnsibleForms 告诉 playbook 的作业信息（其 ID、表单、用户、版本）以 `__ansibleforms__` 添加到 extravars 中
 5. **审批**：带有 [`approval`](forms/approval.html) 点的表单会等待审批人接受该作业
-6. **凭据**：对于 playbook，由应用（而不是 RTE）从数据库或 [密钥库](secret-stores/) 读取表单的凭据
-7. **运行**：作业交给其运行器，即表单用 `runner:` 指定的运行器或其类型的默认运行器。对于 playbook，应用通过 RTE 的 WebSocket
-   把作业发送给其 RTE，凭据以只有该 RTE 能打开的方式密封，由 RTE 运行 `ansible-playbook`（参见 [Node 运行器如何运行作业](rte/run.html#how-it-runs-a-job)）；
+6. **凭据**：对于 playbook，由应用（而不是运行器）从数据库或 [密钥库](secret-stores/) 读取表单的凭据
+7. **运行**：作业交给其运行器，即表单用 `runner:` 指定的运行器或其类型的默认运行器。对于 playbook，应用通过运行器的 WebSocket
+   把作业发送给其 AnsibleForms 运行器，凭据以只有该运行器能打开的方式密封，由运行器在一个新容器中运行 `ansible-playbook`（参见[作业如何运行](run/)）；
    模板或作业则由 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 运行。[工作流](workflows/) 会运行其节点，每个节点都作为
    一个独立的作业在其自己的运行器上运行
-8. **跟踪**：服务器在输出到达时把它保存到数据库中，对于 playbook 由 RTE 通过其 socket 发送，对于
+8. **跟踪**：服务器在输出到达时把它保存到数据库中，对于 playbook 由运行器通过其 socket 发送，对于
    其他运行器则从它们那里读取。表单页面每两秒重新读取一次作业，作业页面则在服务器
    通知每次变化时实时跟踪
 9. **结束**：作业获得最终状态，如果表单有要求，其 [`notifications`](forms/notifications.html) 会通过邮件以及

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 ---
 
 # Beheer
@@ -27,10 +27,7 @@ Het menu Instellingen: het systeem, het uiterlijk, toegang, verbindingen en logs
 
 ## Het menu Instellingen
 
-**Instellingen** in de kopbalk opent de beheerpagina's, in het linkermenu gegroepeerd onder **Systeem**, **Uiterlijk**,
-**Toegang**, **Verbindingen** en **Logboeken**. Elk item verschijnt alleen voor een gebruiker met de rol-optie die de pagina nodig heeft:
-`allowBackupOps` voor **Back-ups**, `showLogs` voor **Serverlog**, en `showSettings` voor elke andere pagina.
-Vanaf 7.3.0 openen drie opties een deel ervan zonder de rest:
+**Instellingen** in de kopbalk opent de beheerpagina's, in het linkermenu gegroepeerd onder **Systeem**, **Uiterlijk**, **Toegang**, **Verbindingen** en **Logboeken**. Elk item verschijnt alleen voor een gebruiker met de rol-optie die de pagina nodig heeft: `allowBackupOps` voor **Back-ups**, `showLogs` voor **Serverlog**, en `showSettings` voor elke andere pagina. Vanaf 7.3.0 openen drie opties een deel ervan zonder de rest:
 
 | Rol-optie | Opent |
 |---|---|
@@ -54,9 +51,7 @@ Vanaf 7.3.0 delen de lijsten en recordpagina's van de instellingen één indelin
 | Selectievakjes | Rijen hebben ze alleen waar er iets te doen valt met de aangevinkte rijen, en het rijmenu (⋮) biedt dezelfde actie |
 | Rijmenu | Korte labels, zoals **Bewerken** en **Verwijderen**. Een lijst met een kolom **Ingeschakeld** heeft die als eerste, en biedt in elk rijmenu **Inschakelen** of **Uitschakelen**, al naar gelang wat van toepassing is |
 
-De lijsten met een kolom **Ingeschakeld** zijn de SSO-providers, de LDAP-directory's, de runners, de planningen, de meldingskanalen,
-de syslogservers, de aankondigingen, de labels en de versies van de disclaimer, en vanaf 7.9.0 de repositories, de
-registries, de referenties, de secret stores en de databases.
+De lijsten met een kolom **Ingeschakeld** zijn de SSO-providers, de LDAP-directory's, de runners, de planningen, de meldingskanalen, de syslogservers, de aankondigingen, de labels en de versies van de disclaimer, en vanaf 7.9.0 de repositories, de registries, de referenties, de secret stores en de databases.
 
 ---
 
@@ -130,7 +125,7 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 | **Inloggegevens** | De accounts en secrets die formulieren, playbooks en verbindingen gebruiken. Zie [Referenties](../credentials.html). |
 | **Secret stores** | HashiCorp Vault en CyberArk, waaruit referenties kunnen worden gelezen. Zie [Secret stores](../secret-stores/). |
 | **Databases** | De databases die formulieren bevragen, elk met zijn referentie. Zie [Databases](../databases.html). |
-| **Runners** | Waar jobs draaien: RTE-containers voor playbooks, en AWX en dergelijke voor templates. Zie [Runners](../runners.html). |
+| **Runners** | Waar jobs draaien: AnsibleForms-runners voor playbooks, en AWX en dergelijke voor templates. Zie [Runners](../runners.html). |
 | **Builders** | De builders die de images van de runtime-omgevingen bouwen, vanaf 7.9.0. Zie [De RTE-builder](../rte/builder.html). |
 | **SSH** | Het sleutelpaar waarmee de app verbinding maakt met git, en de known hosts. Zie [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Meldingen** | SMTP-servers, Slack, Microsoft Teams, Telegram en webhooks. Zie [Meldingskanalen](../notification-channels.html). |
@@ -153,8 +148,7 @@ Wat er op de instantie is gebeurd.
 
 ### Serverlog
 
-De laatste regels van het log, de nieuwste onderaan, gevolgd terwijl ze worden geschreven. Het zoekvak filtert ze (een reguliere
-expressie), **Wissen** maakt de weergave leeg, niet het log, en **Downloaden** slaat het hele log op.
+De laatste regels van het log, de nieuwste onderaan, gevolgd terwijl ze worden geschreven. Het zoekvak filtert ze (een reguliere expressie), **Wissen** maakt de weergave leeg, niet het log, en **Downloaden** slaat het hele log op.
 
 ![Logboeken > Serverlog](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ expressie), **Wissen** maakt de weergave leeg, niet het log, en **Downloaden** s
 
 ## API-documentatie
 
-**API-documentatie** in het helpmenu (het vraagteken in de kopbalk) linkt naar de Swagger UI van de REST API op `/api/v2/docs`.
-Zie [API](../api/).
+**API-documentatie** in het helpmenu (het vraagteken in de kopbalk) linkt naar de Swagger UI van de REST API op `/api/v2/docs`. Zie [API](../api/).
 
 ![Swagger-interface](../assets/screenshots/swagger.jpg)

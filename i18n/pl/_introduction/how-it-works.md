@@ -2,7 +2,7 @@
 layout: default
 title: Jak to działa
 nav_order: 2
-translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
+translated_from: fd802e993dde36f317a125fbb0c99d5bd88e352e
 ---
 
 # Jak to działa
@@ -18,14 +18,12 @@ Elementy instalacji, co dzieje się przy uruchomieniu i gdzie przechowywane są 
 
 ## Architektura
 
-AnsibleForms to serwer Node.js, który udostępnia aplikację webową i API REST, z bazą danych MySQL. Odczytuje formularze
-z plików YAML i sam niczego nie uruchamia: każde zadanie przekazuje do [runnera](runners.html). Playbook trafia do jednego z Twoich kontenerów RTE
-(runtime environment), który uruchamia `ansible-playbook`, a szablon lub job trafia do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins:
+AnsibleForms to serwer Node.js, który udostępnia aplikację webową i API REST, z bazą danych MySQL. Odczytuje formularze z plików YAML i sam niczego nie uruchamia: każde zadanie przekazuje do [runnera](runners.html). Playbook trafia do [runnera AnsibleForms](rte/runner/), który uruchamia `ansible-playbook` w osobnym kontenerze dla każdego zadania, z obrazu [środowiska uruchomieniowego](runtime-environments.html), a szablon lub job trafia do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architektura AnsibleForms</title>
-<desc id="afd-desc">Przeglądarka i opcjonalny klient MCP komunikują się z serwerem AnsibleForms. Serwer przechowuje dane w MySQL i w folderze trwałym oraz łączy się ze źródłami danych, magazynami sekretów, repozytoriami git, dostawcami logowania, kanałami powiadomień, serwerami syslog i opcjonalnym dostawcą modelu. Jego runnery przekazują każdy playbook do jednego z jednego lub kilku kontenerów RTE, każdy przez własny WebSocket; kontenery uruchamiają ansible-playbook i odsyłają wynik do serwera, a każdy szablon lub job trafia do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins.</desc>
+<desc id="afd-desc">Przeglądarka i opcjonalny klient MCP komunikują się z serwerem AnsibleForms. Serwer przechowuje dane w MySQL i w folderze trwałym oraz łączy się ze źródłami danych, magazynami sekretów, repozytoriami git, dostawcami logowania, kanałami powiadomień, serwerami syslog i opcjonalnym dostawcą modelu. Jego runnery przekazują każdy playbook do jednego z jednego lub kilku runnerów AnsibleForms, każdy przez własny WebSocket; runnery uruchamiają ansible-playbook w kontenerze na zadanie i odsyłają wynik do serwera, a każdy szablon lub job trafia do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -106,8 +104,8 @@ z plików YAML i sam niczego nie uruchamia: każde zadanie przekazuje do [runner
 <rect class="afd-main afd-solid afd-back" x="412" y="408" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid afd-back" x="406" y="414" width="150" height="60" rx="10"/>
 <rect class="afd-main afd-solid" x="400" y="420" width="150" height="60" rx="10"/>
-<text class="afd-t" x="475" y="445" text-anchor="middle">Kontenery RTE</text>
-<text class="afd-s" x="475" y="463" text-anchor="middle">uruchamiają ansible-playbook</text>
+<text class="afd-t" x="475" y="445" text-anchor="middle">Runner AnsibleForms</text>
+<text class="afd-s" x="475" y="463" text-anchor="middle">kontener na zadanie</text>
 <rect class="afd-box" x="570" y="420" width="182" height="60" rx="10"/>
 <text class="afd-t" x="661" y="445" text-anchor="middle">AWX / AAP / Ascender</text>
 <text class="afd-s" x="661" y="463" text-anchor="middle">Semaphore, Rundeck, Jenkins</text>
@@ -126,7 +124,7 @@ Każdy z elementów na diagramie ma własną rolę:
 | **Przeglądarka** | Aplikacja webowa w Vue: formularze, [Projektant](gui/designer-and-git.html), historia zadań i ustawienia |
 | **Serwer AnsibleForms** | Przetwarza formularze, zapisuje zadania, uruchamia workflow i harmonogramy, przekazuje każde zadanie jego runnerowi i śledzi je, a także udostępnia [API REST](api/) |
 | **Runnery** | Miejsca, w których działają zadania, dodawane w **Połączenia > Runnery**: formularz wskazuje jeden przez `runner: <name>` albo używa domyślnego runnera swojego typu (zobacz [Runnery](runners.html)) |
-| **Kontenery RTE** | Jeden lub kilka kontenerów środowiska uruchomieniowego, czyli ten sam serwer uruchomiony z `AF_ROLE=rte`: każdy uruchamia `ansible-playbook` dla [formularzy ansible](forms/ansible.html), z bibliotekami pythona i kolekcjami ze swojego obrazu, i odsyła wynik oraz stan końcowy do serwera przez jeden WebSocket, bez poświadczeń do bazy danych (zobacz [Jak runner Node uruchamia zadanie](rte/run.html#how-it-runs-a-job)) |
+| **Runner AnsibleForms** | Jeden lub kilka [runnerów AnsibleForms](rte/runner/): każdy uruchamia [formularze ansible](forms/ansible.html) w kontenerze na zadanie, z obrazu [środowiska uruchomieniowego](runtime-environments.html) z jego bibliotekami pythona i kolekcjami, i odsyła wynik oraz stan końcowy do serwera przez jeden WebSocket, bez poświadczeń do bazy danych (zobacz [Jak przebiega zadanie](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runnery dla szablonów i jobów: [formularze AWX](forms/awx.html) uruchamiają szablon joba lub workflow, formularze [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) i [Jenkins](forms/jenkins.html) uruchamiają jeden z ich jobów, a serwer śledzi jego wynik |
 | **MySQL / MariaDB** | Przechowuje zadania i ich wyniki, użytkowników, poświadczenia i połączenia; odczytuje ją i zapisuje tylko serwer |
 | **Folder trwały** | Przechowuje `config.yaml`, pliki formularzy, playbooki, dzienniki i kopie zapasowe |
@@ -138,8 +136,7 @@ Każdy z elementów na diagramie ma własną rolę:
 | **Serwery syslog** | Odbierają dziennik i ślad audytu na bieżąco, w miarę zapisywania, zobacz [Syslog](production/logs.html#syslog) |
 | **Klient MCP, czat** | Opcjonalne, oba domyślnie wyłączone: [serwer MCP](mcp/) i [asystent czatu](chat/), który wymaga dostawcy modelu |
 
-Domyślnie jeden kontener uruchamia razem serwer, aplikację webową i pracę w tle, obok jednego RTE. Jeśli chcesz mieć kilka węzłów aplikacji za
-load balancerem, workera wykonującego pracę w tle i więcej RTE, zobacz [Skalowanie](production/scaling.html).
+Domyślnie jeden kontener uruchamia razem serwer, aplikację webową i pracę w tle, obok jednego runnera AnsibleForms. Kilka węzłów aplikacji za load balancerem i workera wykonującego pracę w tle opisuje [Skalowanie](production/scaling.html), a więcej runnerów [Kilka runnerów](rte/several.html).
 
 ### Z czego jest zbudowany
 
@@ -162,12 +159,12 @@ Uruchomienie przechodzi przez te same kroki, niezależnie od tego, czy pochodzi 
 3. **Sprawdzenie** : serwer ponownie wczytuje formularz dla ról użytkownika i, gdy włączona jest [walidacja przy uruchomieniu](launch-validation/), sprawdza wartości
 4. **Zapis** : zadanie jest zapisywane ze stanem `running`, a to, co AnsibleForms przekazuje playbookowi o zadaniu (jego id, formularz, użytkownik, wersja), jest dodawane do extravars jako `__ansibleforms__`
 5. **Zatwierdzenie** : formularz z punktem [`approval`](forms/approval.html) czeka, aż osoba zatwierdzająca zaakceptuje zadanie
-6. **Poświadczenia** : w przypadku playbooka aplikacja (nigdy RTE) odczytuje poświadczenia formularza z bazy danych lub z [magazynu sekretów](secret-stores/)
+6. **Poświadczenia** : w przypadku playbooka aplikacja (nigdy runner) odczytuje poświadczenia formularza z bazy danych lub z [magazynu sekretów](secret-stores/)
 7. **Uruchomienie** : zadanie trafia do swojego runnera, tego, którego formularz wskazuje przez `runner:`, lub domyślnego dla swojego typu. W przypadku playbooka aplikacja wysyła zadanie do
-   jego RTE przez WebSocket tego RTE, z poświadczeniami zaszyfrowanymi dla niego, a RTE uruchamia `ansible-playbook` (zobacz [Jak runner Node uruchamia zadanie](rte/run.html#how-it-runs-a-job)),
+   jego runnera AnsibleForms przez WebSocket tego runnera, z poświadczeniami zaszyfrowanymi dla niego, a runner uruchamia `ansible-playbook` w nowym kontenerze (zobacz [Jak przebiega zadanie](run/)),
    natomiast AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins uruchamia szablon lub job. [Workflow](workflows/) uruchamia swoje węzły, każdy jako
    osobne zadanie na własnym runnerze
-8. **Śledzenie** : serwer zapisuje wynik w bazie danych w miarę jego napływania, wysyłany przez RTE przez gniazdo w przypadku playbooka lub odczytywany z
+8. **Śledzenie** : serwer zapisuje wynik w bazie danych w miarę jego napływania, wysyłany przez runner przez gniazdo w przypadku playbooka lub odczytywany z
    pozostałych runnerów. Strona formularza odczytuje zadanie co dwie sekundy, a strona Zadania śledzi je na żywo, gdy serwer
    ogłasza każdą zmianę
 9. **Zakończenie** : zadanie otrzymuje stan końcowy, a jego [`notifications`](forms/notifications.html) są wysyłane pocztą i do jego

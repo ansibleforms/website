@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 ---
 
 # Administración
@@ -27,10 +27,7 @@ El menú Configuración: el sistema, su apariencia, el acceso, las conexiones y 
 
 ## El menú Configuración
 
-**Configuración** en la cabecera abre las páginas de administración, agrupadas en el menú de la izquierda en **Sistema**, **Apariencia**,
-**Acceso**, **Conexiones** y **Registros**. Cada entrada solo se muestra a un usuario con la opción de rol que necesita su página:
-`allowBackupOps` para **Copias de seguridad**, `showLogs` para **Registro del servidor** y `showSettings` para todas las demás páginas.
-Desde la 7.3.0, tres opciones abren una parte de ellas sin el resto:
+**Configuración** en la cabecera abre las páginas de administración, agrupadas en el menú de la izquierda en **Sistema**, **Apariencia**, **Acceso**, **Conexiones** y **Registros**. Cada entrada solo se muestra a un usuario con la opción de rol que necesita su página: `allowBackupOps` para **Copias de seguridad**, `showLogs` para **Registro del servidor** y `showSettings` para todas las demás páginas. Desde la 7.3.0, tres opciones abren una parte de ellas sin el resto:
 
 | Opción de rol | Abre |
 |---|---|
@@ -54,9 +51,7 @@ Desde la 7.3.0, las listas de configuración y las páginas de cada registro com
 | Casillas | Las filas solo las tienen donde se puede hacer algo con las filas marcadas, y el menú de la fila (⋮) ofrece la misma acción |
 | Menú de la fila | Etiquetas cortas, como **Editar** y **Eliminar**. Una lista con una columna **Activado** la tiene en primer lugar, y ofrece **Activar** o **Desactivar** en el menú de cada fila, según corresponda |
 
-Las listas con una columna **Activado** son los proveedores de SSO, los directorios LDAP, los runners, las programaciones, los canales de notificación,
-los servidores syslog, los anuncios, las etiquetas y las versiones del aviso legal, y desde la 7.9.0 los repositorios, los
-registros, las credenciales, los almacenes de secretos y las bases de datos.
+Las listas con una columna **Activado** son los proveedores de SSO, los directorios LDAP, los runners, las programaciones, los canales de notificación, los servidores syslog, los anuncios, las etiquetas y las versiones del aviso legal, y desde la 7.9.0 los repositorios, los registros, las credenciales, los almacenes de secretos y las bases de datos.
 
 ---
 
@@ -130,7 +125,7 @@ Los sistemas a los que accede AnsibleForms, y con qué inicia sesión en ellos.
 | **Credenciales** | Las cuentas y los secretos que usan los formularios, los playbooks y las conexiones. Consulta [Credenciales](../credentials.html). |
 | **Almacenes de secretos** | HashiCorp Vault y CyberArk, de donde se pueden leer las credenciales. Consulta [Almacenes de secretos](../secret-stores/). |
 | **Bases de datos** | Las bases de datos que consultan los formularios, cada una con su credencial. Consulta [Bases de datos](../databases.html). |
-| **Runners** | Dónde se ejecutan los trabajos: contenedores RTE para los playbooks, y AWX y similares para las plantillas. Consulta [Runners](../runners.html). |
+| **Runners** | Dónde se ejecutan los trabajos: runners de AnsibleForms para los playbooks, y AWX y similares para las plantillas. Consulta [Runners](../runners.html). |
 | **Builders** | Los builders que compilan las imágenes de los entornos de ejecución, desde la 7.9.0. Consulta [El builder RTE](../rte/builder.html). |
 | **SSH** | El par de claves con el que la aplicación se conecta a git, y los hosts conocidos. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificaciones** | Servidores SMTP, Slack, Microsoft Teams, Telegram y webhooks. Consulta [Canales de notificación](../notification-channels.html). |
@@ -153,8 +148,7 @@ Lo que ha ocurrido en la instancia.
 
 ### Registro del servidor
 
-Las últimas líneas del registro, las más recientes abajo, que se siguen a medida que se escriben. El cuadro de búsqueda las filtra (una expresión
-regular), **Limpiar** vacía la vista, no el registro, y **Descargar** guarda el registro completo.
+Las últimas líneas del registro, las más recientes abajo, que se siguen a medida que se escriben. El cuadro de búsqueda las filtra (una expresión regular), **Limpiar** vacía la vista, no el registro, y **Descargar** guarda el registro completo.
 
 ![Registros > Registro del servidor](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ regular), **Limpiar** vacía la vista, no el registro, y **Descargar** guarda el
 
 ## Documentación de la API
 
-**Documentación de API** en el menú de ayuda (el signo de interrogación de la cabecera) enlaza a la interfaz Swagger de la API REST en `/api/v2/docs`.
-Consulta [API](../api/).
+**Documentación de API** en el menú de ayuda (el signo de interrogación de la cabecera) enlaza a la interfaz Swagger de la API REST en `/api/v2/docs`. Consulta [API](../api/).
 
 ![Interfaz Swagger](../assets/screenshots/swagger.jpg)

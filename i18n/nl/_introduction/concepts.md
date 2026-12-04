@@ -2,7 +2,7 @@
 layout: default
 title: Begrippen
 nav_order: 4
-translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
+translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
 ---
 
 # Begrippen
@@ -28,8 +28,10 @@ De termen die in deze documentatie worden gebruikt:
 | **[Referentie](expressions/credentials.html)** | Een opgeslagen login, versleuteld met `ENCRYPTION_SECRET`: een gebruiker en wachtwoord (en host, poort, database), of sinds 7.3.0 het adres en de secrets van een LDAP-directory, een SSO-provider, een runner of een HashiCorp Vault |
 | **[Secret store](secret-stores/)** | Een verbinding met HashiCorp Vault of CyberArk die de gebruiker en het wachtwoord van een referentie levert |
 | **[Job](gui/forms-and-jobs.html)** | Eén run van een formulier, met zijn status, extravars en uitvoer, bewaard in de jobgeschiedenis |
-| **[Runner](runners.html)** | Waar een job draait, toegevoegd onder **Verbindingen > Runners**: `rte` voor playbooks, `awx` (AWX, of de varianten `aap` of `ascender`), `semaphore`, `rundeck` of `jenkins` voor templates en jobs. Een formulier kiest er een met `runner:`, of draait op de standaardrunner `rte` (playbooks) of `awx` (templates) |
-| **[RTE](rte/runner/)** | Een runtime-omgeving: de AnsibleForms-server gestart met `AF_ROLE=rte` in een eigen container, naast python en ansible, die de playbooks uitvoert van een runner van het type `rte` |
+| **[Runner](runners.html)** | Waar een job draait, toegevoegd onder **Verbindingen > Runners**: een AnsibleForms-runner (type `rte`) voor playbooks, `awx` (AWX, of de varianten `aap` of `ascender`), `semaphore`, `rundeck` of `jenkins` voor templates en jobs. Een formulier kiest er een met `runner:`, of draait op de standaardrunner van zijn type |
+| **[AnsibleForms-runner](rte/runner/)** | De eigen runner van AnsibleForms, van het type `rte` (**AnsibleForms** in de app): de Runner, een Go-programma dat elke job in een eigen container of pod draait |
+| **[Node-runner](rte/run.html)** | De eerste AnsibleForms-runner, de server gestart met `AF_ROLE=rte`, die elk playbook in zijn eigen container draait; verouderd, verwijderd in 8.0 |
+| **[Runtime-omgeving](runtime-environments.html)** | Kortweg RTE: het image waarin een job draait, met python, ansible-core en de collecties (`ansibleforms-rte-full` of een eigen image) |
 | **[Goedkeuringspunt](forms/approval.html)** | Een pauze in een job tot een gebruiker met een goedkeuringsrol hem goedkeurt of afwijst |
 | **[Workflow](workflows/)** | Een graaf van playbooks, goedkeuringen en andere workflows, gekoppeld bij succes, bij fout of altijd, in de syntaxis van AWX |
 | **[Multistep-formulier](forms/multistep.html)** | Verouderd sinds 7: een formulier dat meerdere playbooks of templates na elkaar uitvoert; een workflow vervangt het |

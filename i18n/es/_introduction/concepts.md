@@ -2,7 +2,7 @@
 layout: default
 title: Conceptos
 nav_order: 4
-translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
+translated_from: a6af0a24b42628148b6a54c0dff457d18b261399
 ---
 
 # Conceptos
@@ -28,8 +28,10 @@ Los términos que se usan en esta documentación:
 | **[Credencial](expressions/credentials.html)** | Un login guardado, cifrado con `ENCRYPTION_SECRET`: un usuario y una contraseña (y host, puerto, base de datos) o, desde la 7.3.0, la dirección y los secretos de un directorio LDAP, un proveedor de SSO, un runner o un HashiCorp Vault |
 | **[Almacén de secretos](secret-stores/)** | Una conexión a HashiCorp Vault o CyberArk que proporciona el usuario y la contraseña de una credencial |
 | **[Trabajo](gui/forms-and-jobs.html)** | Una ejecución de un formulario, con su estado, sus extravars y su salida, que se conserva en el historial de trabajos |
-| **[Runner](runners.html)** | Dónde se ejecuta un trabajo, añadido en **Conexiones > Runners**: `rte` para playbooks, `awx` (AWX, o la variante `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` para plantillas y jobs. Un formulario elige uno con `runner:`, o se ejecuta en el runner `rte` (playbooks) o `awx` (plantillas) predeterminado |
-| **[RTE](rte/runner/)** | Un entorno de ejecución (runtime environment): el servidor de AnsibleForms arrancado con `AF_ROLE=rte` en su propio contenedor, junto a python y ansible, que ejecuta los playbooks de un runner de tipo `rte` |
+| **[Runner](runners.html)** | Dónde se ejecuta un trabajo, añadido en **Conexiones > Runners**: un runner de AnsibleForms (tipo `rte`) para playbooks, `awx` (AWX, o la variante `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` para plantillas y jobs. Un formulario elige uno con `runner:`, o se ejecuta en el runner predeterminado de su tipo |
+| **[Runner de AnsibleForms](rte/runner/)** | El runner propio de AnsibleForms, de tipo `rte` (**AnsibleForms** en la aplicación): el Runner, un programa en Go que ejecuta cada trabajo en un contenedor o pod propio |
+| **[Runner de Node](rte/run.html)** | El primer runner de AnsibleForms, el servidor arrancado con `AF_ROLE=rte`, que ejecuta cada playbook dentro de su propio contenedor; obsoleto, se elimina en la 8.0 |
+| **[Entorno de ejecución](runtime-environments.html)** | RTE, para abreviar: la imagen en la que se ejecuta un trabajo, con python, ansible-core y las colecciones (`ansibleforms-rte-full` o una propia) |
 | **[Punto de aprobación](forms/approval.html)** | Una pausa en un trabajo hasta que un usuario con un rol de aprobación lo aprueba o lo rechaza |
 | **[Workflow](workflows/)** | Un grafo de playbooks, aprobaciones y otros workflows enlazados en caso de éxito, de fallo o siempre, con la sintaxis de AWX |
 | **[Formulario de varios pasos](forms/multistep.html)** | Obsoleto desde la 7: un formulario que ejecuta varios playbooks o plantillas en secuencia; lo sustituye un workflow |

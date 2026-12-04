@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 ---
 
 # Amministrazione
@@ -27,10 +27,7 @@ Il menu Impostazioni: il sistema, il suo aspetto, l'accesso, le connessioni e i 
 
 ## Il menu Impostazioni
 
-**Impostazioni** nell'intestazione apre le pagine di amministrazione, raggruppate nel menu a sinistra sotto **Sistema**, **Aspetto**,
-**Accesso**, **Connessioni** e **Log**. Ogni voce compare solo a un utente con l'opzione di ruolo che la sua pagina richiede:
-`allowBackupOps` per **Backup**, `showLogs` per **Log del server**, e `showSettings` per ogni altra pagina.
-Dalla 7.3.0 tre opzioni ne aprono una parte senza il resto:
+**Impostazioni** nell'intestazione apre le pagine di amministrazione, raggruppate nel menu a sinistra sotto **Sistema**, **Aspetto**, **Accesso**, **Connessioni** e **Log**. Ogni voce compare solo a un utente con l'opzione di ruolo che la sua pagina richiede: `allowBackupOps` per **Backup**, `showLogs` per **Log del server**, e `showSettings` per ogni altra pagina. Dalla 7.3.0 tre opzioni ne aprono una parte senza il resto:
 
 | Opzione di ruolo | Apre |
 |---|---|
@@ -54,9 +51,7 @@ Dalla 7.3.0 gli elenchi delle impostazioni e le pagine dei record condividono un
 | Caselle di controllo | Le righe le hanno solo dove si può fare qualcosa con le righe spuntate, e il menu della riga (⋮) offre la stessa azione |
 | Menu della riga | Etichette brevi, come **Modifica** ed **Elimina**. Un elenco con una colonna **Abilitato** la mette per prima, e offre **Attiva** o **Disattiva** nel menu di ogni riga, a seconda dei casi |
 
-Gli elenchi con una colonna **Abilitato** sono i provider SSO, le directory LDAP, i runner, le pianificazioni, i canali di
-notifica, i server syslog, gli annunci, le etichette e le versioni del disclaimer, e dalla 7.9.0 i repository, i
-registri, le credenziali, gli archivi di segreti e i database.
+Gli elenchi con una colonna **Abilitato** sono i provider SSO, le directory LDAP, i runner, le pianificazioni, i canali di notifica, i server syslog, gli annunci, le etichette e le versioni del disclaimer, e dalla 7.9.0 i repository, i registri, le credenziali, gli archivi di segreti e i database.
 
 ---
 
@@ -130,7 +125,7 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 | **Credenziali** | Gli account e i segreti usati da moduli, playbook e connessioni. Vedi [Credenziali](../credentials.html). |
 | **Archivi di segreti** | HashiCorp Vault e CyberArk, da cui si possono leggere le credenziali. Vedi [Archivi di segreti](../secret-stores/). |
 | **Database** | I database che i moduli interrogano, ognuno con la sua credenziale. Vedi [Database](../databases.html). |
-| **Runner** | Dove girano i job: container RTE per i playbook, e AWX e simili per i template. Vedi [Runner](../runners.html). |
+| **Runner** | Dove girano i job: runner AnsibleForms per i playbook, e AWX e simili per i template. Vedi [Runner](../runners.html). |
 | **Builder** | I builder che costruiscono le immagini degli ambienti di esecuzione, dalla 7.9.0. Vedi [Il builder RTE](../rte/builder.html). |
 | **SSH** | La coppia di chiavi con cui l'app si collega a git, e gli host conosciuti. Vedi [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifiche** | Server SMTP, Slack, Microsoft Teams, Telegram e webhook. Vedi [Canali di notifica](../notification-channels.html). |
@@ -153,8 +148,7 @@ Cosa è successo sull'istanza.
 
 ### Log del server
 
-Le ultime righe del log, le più recenti in fondo, seguite man mano che vengono scritte. La casella di ricerca le filtra (un'espressione
-regolare), **Cancella** svuota la vista, non il log, e **Scarica** salva l'intero log.
+Le ultime righe del log, le più recenti in fondo, seguite man mano che vengono scritte. La casella di ricerca le filtra (un'espressione regolare), **Cancella** svuota la vista, non il log, e **Scarica** salva l'intero log.
 
 ![Log > Log del server](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ regolare), **Cancella** svuota la vista, non il log, e **Scarica** salva l'inter
 
 ## Documentazione API
 
-**Documentazione API** nel menu di aiuto (il punto interrogativo nell'intestazione) porta alla Swagger UI dell'API REST su `/api/v2/docs`.
-Vedi [API](../api/).
+**Documentazione API** nel menu di aiuto (il punto interrogativo nell'intestazione) porta alla Swagger UI dell'API REST su `/api/v2/docs`. Vedi [API](../api/).
 
 ![Interfaccia Swagger](../assets/screenshots/swagger.jpg)

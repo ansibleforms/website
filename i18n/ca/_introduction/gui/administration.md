@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 ---
 
 # Administració
@@ -27,10 +27,7 @@ El menú Configuració: el sistema, la seva aparença, l'accés, les connexions 
 
 ## El menú Configuració
 
-**Configuració** a la capçalera obre les pàgines d'administració, agrupades al menú de l'esquerra a **Sistema**, **Aparença**,
-**Accés**, **Connexions** i **Registres**. Cada entrada només es mostra a un usuari amb l'opció de rol que necessita la seva pàgina:
-`allowBackupOps` per a **Còpies de seguretat**, `showLogs` per a **Registre del servidor** i `showSettings` per a totes les altres pàgines.
-Des de la 7.3.0, tres opcions n'obren una part sense la resta:
+**Configuració** a la capçalera obre les pàgines d'administració, agrupades al menú de l'esquerra a **Sistema**, **Aparença**, **Accés**, **Connexions** i **Registres**. Cada entrada només es mostra a un usuari amb l'opció de rol que necessita la seva pàgina: `allowBackupOps` per a **Còpies de seguretat**, `showLogs` per a **Registre del servidor** i `showSettings` per a totes les altres pàgines. Des de la 7.3.0, tres opcions n'obren una part sense la resta:
 
 | Opció de rol | Obre |
 |---|---|
@@ -54,8 +51,7 @@ Des de la 7.3.0, les llistes de configuració i les pàgines de cada registre co
 | Caselles | Les files només en tenen on es pot fer alguna cosa amb les files marcades, i el menú de la fila (⋮) ofereix la mateixa acció |
 | Menú de la fila | Etiquetes curtes, com ara **Edita** i **Suprimeix**. Una llista amb una columna **Activat** la té en primer lloc, i ofereix **Activa** o **Desactiva** al menú de cada fila, segons correspongui |
 
-Les llistes amb una columna **Activat** són els proveïdors d'SSO, els directoris LDAP, els runners, les programacions, els canals de
-notificació, els servidors syslog, els anuncis, les etiquetes i les versions de l'avís legal, i des de la 7.9.0 els repositoris, els registres, les credencials, els magatzems de secrets i les bases de dades.
+Les llistes amb una columna **Activat** són els proveïdors d'SSO, els directoris LDAP, els runners, les programacions, els canals de notificació, els servidors syslog, els anuncis, les etiquetes i les versions de l'avís legal, i des de la 7.9.0 els repositoris, els registres, les credencials, els magatzems de secrets i les bases de dades.
 
 ---
 
@@ -129,7 +125,7 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 | **Credencials** | Els comptes i els secrets que fan servir els formularis, els playbooks i les connexions. Consulta [Credencials](../credentials.html). |
 | **Magatzems de secrets** | HashiCorp Vault i CyberArk, d'on es poden llegir les credencials. Consulta [Magatzems de secrets](../secret-stores/). |
 | **Bases de dades** | Les bases de dades que consulten els formularis, cadascuna amb la seva credencial. Consulta [Bases de dades](../databases.html). |
-| **Runners** | On s'executen les tasques: contenidors RTE per als playbooks, i AWX i similars per a les plantilles. Consulta [Runners](../runners.html). |
+| **Runners** | On s'executen les tasques: runners d'AnsibleForms per als playbooks, i AWX i similars per a les plantilles. Consulta [Runners](../runners.html). |
 | **Builders** | Els builders que construeixen les imatges dels entorns d'execució, des de la 7.9.0. Consulta [El builder RTE](../rte/builder.html). |
 | **SSH** | El parell de claus amb què l'aplicació es connecta a git, i els amfitrions coneguts. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificacions** | Servidors SMTP, Slack, Microsoft Teams, Telegram i webhooks. Consulta [Canals de notificació](../notification-channels.html). |
@@ -152,8 +148,7 @@ El que ha passat a la instància.
 
 ### Registre del servidor
 
-Les darreres línies del registre, les més noves a baix, que se segueixen a mesura que s'escriuen. El quadre de cerca les filtra (una expressió
-regular), **Neteja** buida la vista, no el registre, i **Baixa** desa el registre complet.
+Les darreres línies del registre, les més noves a baix, que se segueixen a mesura que s'escriuen. El quadre de cerca les filtra (una expressió regular), **Neteja** buida la vista, no el registre, i **Baixa** desa el registre complet.
 
 ![Registres > Registre del servidor](../assets/screenshots/logs.jpg)
 
@@ -161,7 +156,6 @@ regular), **Neteja** buida la vista, no el registre, i **Baixa** desa el registr
 
 ## Documentació de l'API
 
-**Documentació de l'API** al menú d'ajuda (el signe d'interrogació de la capçalera) enllaça a la interfície Swagger de l'API REST a `/api/v2/docs`.
-Consulta [API](../api/).
+**Documentació de l'API** al menú d'ajuda (el signe d'interrogació de la capçalera) enllaça a la interfície Swagger de l'API REST a `/api/v2/docs`. Consulta [API](../api/).
 
 ![Interfície Swagger](../assets/screenshots/swagger.jpg)

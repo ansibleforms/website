@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: c747ab10e69181ddb1e253df585c3032529fc13c
 ---
 
 # Administration
@@ -27,10 +27,7 @@ Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff, Verbindunge
 
 ## Das Menü Einstellungen
 
-**Einstellungen** in der Kopfzeile öffnet die Administrationsseiten, im linken Menü gruppiert unter **System**, **Erscheinungsbild**,
-**Zugriff**, **Verbindungen** und **Protokolle**. Jeder Eintrag erscheint nur für einen Benutzer mit der Rollenoption, die seine Seite braucht:
-`allowBackupOps` für **Backups**, `showLogs` für **Serverprotokoll** und `showSettings` für jede andere Seite.
-Ab 7.3.0 öffnen drei Optionen einen Teil davon ohne den Rest:
+**Einstellungen** in der Kopfzeile öffnet die Administrationsseiten, im linken Menü gruppiert unter **System**, **Erscheinungsbild**, **Zugriff**, **Verbindungen** und **Protokolle**. Jeder Eintrag erscheint nur für einen Benutzer mit der Rollenoption, die seine Seite braucht: `allowBackupOps` für **Backups**, `showLogs` für **Serverprotokoll** und `showSettings` für jede andere Seite. Ab 7.3.0 öffnen drei Optionen einen Teil davon ohne den Rest:
 
 | Rollenoption | Öffnet |
 |---|---|
@@ -54,9 +51,7 @@ Ab 7.3.0 teilen sich die Einstellungslisten und Datensatzseiten ein Layout, mit 
 | Kontrollkästchen | Zeilen haben sie nur dort, wo sich mit den angehakten Zeilen etwas tun lässt, und das Zeilenmenü (⋮) bietet dieselbe Aktion an |
 | Zeilenmenü | Kurze Beschriftungen, etwa **Bearbeiten** und **Löschen**. Eine Liste mit einer Spalte **Aktiviert** hat sie an erster Stelle und bietet in jedem Zeilenmenü **Aktivieren** oder **Deaktivieren** an, je nachdem, was zutrifft |
 
-Die Listen mit einer Spalte **Aktiviert** sind die SSO-Anbieter, die LDAP-Verzeichnisse, die Runner, die Zeitpläne, die Benachrichtigungskanäle,
-die Syslog-Server, die Ankündigungen, die Labels und die Versionen des Haftungsausschlusses und ab 7.9.0 die Repositories, die
-Registries, die Anmeldedaten, die Secret Stores und die Datenbanken.
+Die Listen mit einer Spalte **Aktiviert** sind die SSO-Anbieter, die LDAP-Verzeichnisse, die Runner, die Zeitpläne, die Benachrichtigungskanäle, die Syslog-Server, die Ankündigungen, die Labels und die Versionen des Haftungsausschlusses und ab 7.9.0 die Repositories, die Registries, die Anmeldedaten, die Secret Stores und die Datenbanken.
 
 ---
 
@@ -130,7 +125,7 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | **Anmeldedaten** | Die Konten und Secrets, die Formulare, Playbooks und Verbindungen verwenden. Siehe [Anmeldedaten](../credentials.html). |
 | **Secret Stores** | HashiCorp Vault und CyberArk, aus denen sich Anmeldedaten lesen lassen. Siehe [Secret Stores](../secret-stores/). |
 | **Datenbanken** | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten. Siehe [Datenbanken](../databases.html). |
-| **Runner** | Wo Jobs laufen: RTE-Container für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
+| **Runner** | Wo Jobs laufen: AnsibleForms-Runner für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
 | **Builder** | Die Builder, die die Images der Laufzeitumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). |
 | **SSH** | Das Schlüsselpaar, mit dem sich die App mit Git verbindet, und die bekannten Hosts. Siehe [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Benachrichtigungen** | SMTP-Server, Slack, Microsoft Teams, Telegram und Webhooks. Siehe [Benachrichtigungskanäle](../notification-channels.html). |
@@ -153,8 +148,7 @@ Was auf der Instanz passiert ist.
 
 ### Serverprotokoll
 
-Die letzten Zeilen des Protokolls, die neueste unten, laufend verfolgt, während sie geschrieben werden. Das Suchfeld filtert sie (ein regulärer
-Ausdruck), **Leeren** leert die Ansicht, nicht das Protokoll, und **Herunterladen** speichert das ganze Protokoll.
+Die letzten Zeilen des Protokolls, die neueste unten, laufend verfolgt, während sie geschrieben werden. Das Suchfeld filtert sie (ein regulärer Ausdruck), **Leeren** leert die Ansicht, nicht das Protokoll, und **Herunterladen** speichert das ganze Protokoll.
 
 ![Protokolle > Serverprotokoll](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ Ausdruck), **Leeren** leert die Ansicht, nicht das Protokoll, und **Herunterlade
 
 ## API-Dokumentation
 
-**API-Dokumentation** im Hilfemenü (das Fragezeichen in der Kopfzeile) verlinkt auf die Swagger UI der REST-API unter `/api/v2/docs`.
-Siehe [API](../api/).
+**API-Dokumentation** im Hilfemenü (das Fragezeichen in der Kopfzeile) verlinkt auf die Swagger UI der REST-API unter `/api/v2/docs`. Siehe [API](../api/).
 
 ![Swagger-Oberfläche](../assets/screenshots/swagger.jpg)

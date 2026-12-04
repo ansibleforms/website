@@ -2,7 +2,7 @@
 layout: default
 title: Mesures de sécurité
 nav_order: 2
-translated_from: b5f34ffcd7e9a10632937bbe42377d7b178d3229
+translated_from: aa172906b6eb0a4bce6f4a33242f6a0f9f70935f
 ---
 
 # Mesures de sécurité
@@ -30,18 +30,16 @@ Les composants et ce que chacun contient :
 |---|---|---|
 | Application | L'interface web, l'API REST, le planificateur | Aucune donnée propre : tout est dans la base de données |
 | MySQL ou MariaDB | La base de données de l'application | Les utilisateurs, les groupes, les identifiants (chiffrés), les jobs avec leurs extravars et leur sortie, le journal d'audit |
-| Environnement d'exécution (RTE) | Exécute les playbooks, dans son propre conteneur | Les fichiers des jobs qu'il exécute, et les secrets d'un job uniquement pendant l'exécution de ce job |
+| Runner AnsibleForms | Exécute chaque playbook dans un conteneur à part, depuis l'image d'un environnement d'exécution | Les fichiers des jobs qu'il exécute, les secrets d'un job uniquement pendant l'exécution de ce job, et l'accès au socket ou à l'API du moteur de conteneurs |
 | Dossier persistant | La configuration, les formulaires, les playbooks et les fichiers envoyés | Les fichiers qu'utilisent les formulaires et les playbooks |
 
-Voir [Fonctionnement](../how-it-works.html) pour la vue d'ensemble, et [RTE](../rte/runner/) pour l'environnement d'exécution.
+Voir [Fonctionnement](../how-it-works.html) pour la vue d'ensemble, et [La frontière de sécurité](../rte/runner/#the-security-boundary) pour le runner.
 
 ---
 
 ## Connexion
 
-Chaque page et chaque appel d'API qui lit ou modifie des données exige un utilisateur connecté. Les quelques points de terminaison ouverts sans connexion servent
-la connexion elle-même, la version, le nom et le logo de l'instance, la documentation de l'API, et la mise en place de la base de données lors d'un premier démarrage,
-que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` ferme :
+Chaque page et chaque appel d'API qui lit ou modifie des données exige un utilisateur connecté. Les quelques points de terminaison ouverts sans connexion servent la connexion elle-même, la version, le nom et le logo de l'instance, la documentation de l'API, et la mise en place de la base de données lors d'un premier démarrage, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` ferme :
 
 | Méthode | Fonctionnement |
 |---|---|
@@ -79,11 +77,10 @@ Les mots de passe, jetons et clés sont chiffrés avant d'être écrits dans la 
   [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que vous définissez.
 * Aucun appel d'API ni aucune page de paramètres n'affiche un secret stocké, et les sauvegardes omettent les secrets maîtres.
 * Les secrets peuvent rester dans votre coffre : [HashiCorp Vault et CyberArk](../secret-stores/) sont lus quand un job en a besoin.
-* Les secrets d'un job parviennent à l'environnement d'exécution scellés en AES-256-GCM, sous une clé dérivée de son jeton.
+* Les secrets d'un job parviennent au runner scellés en AES-256-GCM, sous une clé dérivée de son jeton.
 * Les extravars dont le nom ressemble à un secret sont masquées dans la vue du job, et les champs mot de passe le sont toujours, voir [Données des jobs](../security/hardening.html#job-data).
 
-Le reste de la base de données (les jobs, leurs extravars et leur sortie) est stocké tel quel : protégez-le avec le chiffrement au repos
-et le contrôle d'accès propres à la base de données, voir [La base de données](../security/hardening.html#the-database).
+Le reste de la base de données (les jobs, leurs extravars et leur sortie) est stocké tel quel : protégez-le avec le chiffrement au repos et le contrôle d'accès propres à la base de données, voir [La base de données](../security/hardening.html#the-database).
 
 ---
 
@@ -124,8 +121,8 @@ Le code qui traite les saisies des utilisateurs évite les injections classiques
 Le trafic vers et depuis AnsibleForms peut être chiffré de bout en bout :
 
 * L'application sert elle-même le [HTTPS](../security/https.html), ou se place derrière votre reverse proxy.
-* Un environnement d'exécution communique avec l'application via un WebSocket, `wss://` avec une adresse HTTPS, et l'application
-  épingle le certificat d'un environnement entrant, voir [Modes du RTE](../rte/modes.html).
+* Un runner communique avec l'application via un WebSocket, `wss://` avec une adresse HTTPS, et l'application
+  épingle le certificat d'un runner entrant, voir [Modes](../rte/modes.html).
 * LDAP, l'authentification unique, les runners, git, les coffres de secrets et les appels REST des expressions vérifient le certificat du
   serveur qu'ils atteignent, sauf si un administrateur désactive la vérification pour un serveur au certificat auto-signé.
 
@@ -150,8 +147,8 @@ AnsibleForms ne se connecte qu'à ce qu'un administrateur configure :
 
 Les images sont construites pour s'exécuter avec le moins de privilèges possible :
 
-* L'application et l'environnement d'exécution s'exécutent avec l'utilisateur non privilégié `node`, pas en root.
-* Elles sont construites sur des images Debian slim épinglées par digest, voir [Développement sécurisé](development.html#code-analysis-and-dependencies).
+* L'application, le runner et les conteneurs des jobs s'exécutent avec l'utilisateur non privilégié `node`, pas en root.
+* Elles sont construites sur des images Debian slim ou Alpine épinglées par digest, voir [Développement sécurisé](development.html#code-analysis-and-dependencies).
 * L'application écoute sur un seul port, 8000.
 
 Pour les étapes qui sécurisent une nouvelle instance, suivez [Durcissement](../security/hardening.html).
