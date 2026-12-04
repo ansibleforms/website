@@ -3,7 +3,7 @@ layout: default
 title: Instellingen
 parent: AnsibleForms-runner
 nav_order: 2
-translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
+translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
 ---
 
 # De instellingen van de runner
@@ -31,8 +31,7 @@ Deze bepalen hoe de Runner de controller ontmoet; alleen `RTE_TOKEN` is altijd v
 | `RTE_NAME` | Zijn naam bij de runners van de controller (standaard `rte-<hostname>-<port>`) |
 | `RTE_URL` | Inkomend: zijn eigen adres, het adres dat de controller belt |
 
-Een uitgaande Runner heeft `CONTROLLER_URL` nodig. Een inkomende met `CONTROLLER_URL` vraagt om lid te worden en heeft ook `RTE_URL` nodig;
-zonder `CONTROLLER_URL` wacht hij tot de controller hem belt.
+Een uitgaande Runner heeft `CONTROLLER_URL` nodig. Een inkomende met `CONTROLLER_URL` vraagt om lid te worden en heeft ook `RTE_URL` nodig; zonder `CONTROLLER_URL` wacht hij tot de controller hem belt.
 
 ---
 
@@ -53,8 +52,7 @@ Deze bepalen waar en hoe zijn jobs draaien.
 | `RTE_JOB_MOUNTS` | Mappen of bestanden die de container van elke job krijgt, `source:container[:ro\|rw]` gescheiden door komma's, alleen-lezen tenzij `rw`. De bron is het eigen pad van de Runner: zie [Hostmappen in de jobs](docker.html#host-folders-in-the-jobs), en op Kubernetes [De volumes van de Runner in de jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Gezet op de Runner bereikt het ook elke job: voor python-bibliotheken die met `RTE_JOB_MOUNTS` gekoppeld zijn |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` en `RTE_DRAIN_SECONDS` kunnen ook op de runnerpagina ingesteld worden, op het tabblad Instellingen, zoals
-voor de Node-runner: een waarde daar wint van de variabele (zie [Het tabblad Instellingen](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` en `RTE_DRAIN_SECONDS` kunnen ook op de runnerpagina ingesteld worden, op het tabblad Instellingen, zoals voor de Node-runner: een waarde daar wint van de variabele (zie [Het tabblad Instellingen](../../runners/runner-page.html#the-settings-tab)).
 
 ---
 

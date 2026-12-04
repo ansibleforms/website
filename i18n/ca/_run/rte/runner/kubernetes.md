@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner d'AnsibleForms
 nav_order: 4
-translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
+translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
 ---
 
 # El runner a Kubernetes
@@ -19,17 +19,11 @@ Executa el Runner en un clúster, cada tasca en un pod propi
 
 ## Com s'executa
 
-A Kubernetes cada tasca és un pod a l'espai de noms del Runner, o al que nomena `RTE_NAMESPACE`.
+A Kubernetes cada tasca és un pod a l'espai de noms del Runner, o al que nomena `RTE_NAMESPACE`. El Runner crea el pod de la tasca a través de l'API de Kubernetes, escriu la tasca a l'stdin del pod, i llegeix les línies de la tasca del seu log. Un init container copia el binari del Runner de la seva pròpia imatge (`RTE_RUNNER_IMAGE`, per defecte la imatge del Runner de la seva mateixa versió), i el contenidor de la tasca, de `RTE_IMAGE`, l'executa. En un pod el Runner tria el motor `kubernetes` sense `RTE_ENGINE`.
 
-El Runner crea el pod de la tasca a través de l'API de Kubernetes, escriu la tasca a l'stdin del pod, i llegeix les línies de la tasca del seu log.
-Un init container copia el binari del Runner de la seva pròpia imatge (`RTE_RUNNER_IMAGE`, per defecte la imatge del Runner de la seva mateixa versió),
-i el contenidor de la tasca, de `RTE_IMAGE`, l'executa. En un pod el Runner tria el motor `kubernetes` sense `RTE_ENGINE`.
+A partir del Runner 7.10.0, una pausa o un reprendre també passa per l'stdin del pod, que el pod manté obert; no cal cap permís nou. Una tasca iniciada per un Runner anterior va tancar l'stdin del seu pod, així que no es pot pausar després de l'actualització: continua, i la pausa queda al log.
 
-A partir del Runner 7.10.0, una pausa o un reprendre també passa per l'stdin del pod, que el pod manté obert; no cal cap permís nou.
-Una tasca iniciada per un Runner anterior va tancar l'stdin del seu pod, així que no es pot pausar després de l'actualització: continua, i la pausa queda al log.
-
-A partir del Runner 7.9.0, els pods de les tasques compleixen el Pod Security Standard restricted: s'executen com a uid i gid 1000, no com a root, amb el
-perfil seccomp `RuntimeDefault`, sense escalada de privilegis i amb totes les capacitats eliminades. Un espai de noms que l'imposa els accepta.
+A partir del Runner 7.9.0, els pods de les tasques compleixen el Pod Security Standard restricted: s'executen com a uid i gid 1000, no com a root, amb el perfil seccomp `RuntimeDefault`, sense escalada de privilegis i amb totes les capacitats eliminades. Un espai de noms que l'imposa els accepta.
 
 ---
 
@@ -73,17 +67,11 @@ containers:
           mountPath: /home/node/.ssh         # in each job's pod
 ```
 
-El chart afegeix un ServiceAccount, `<release>-rte`, tret que `containers.server.serviceAccountName` en nomeni un, amb [el Role](#the-role)
-de més avall i el seu RoleBinding. Al pod del servidor només el contenidor del Runner rep el token del compte de servei, mai l'aplicació. Els pods
-de les tasques prenen els `imagePullSecrets` de la release. El [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) del chart té la resta.
+El chart afegeix un ServiceAccount, `<release>-rte`, tret que `containers.server.serviceAccountName` en nomeni un, amb [el Role](#the-role) de més avall i el seu RoleBinding. Al pod del servidor només el contenidor del Runner rep el token del compte de servei, mai l'aplicació. Els pods de les tasques prenen els `imagePullSecrets` de la release. El [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) del chart té la resta.
 
-**Què aporta.** Cada tasca comença des d'un contenidor net, i des de la 7.9.0 un formulari pot nomenar la imatge on s'executen les seves tasques
-(`executionEnvironment`). El pod d'una tasca no munta cap volum tret que `mounts` n'hi llisti un: el seu playbook veu els fitxers que porta la tasca i el que
-conté la seva imatge. La clau SSH o els fitxers de vars d'un volum hi arriben a través de `mounts`, o viuen a la imatge o a les credencials del formulari.
+**Què aporta.** Cada tasca comença des d'un contenidor net, i des de la 7.9.0 un formulari pot nomenar la imatge on s'executen les seves tasques (`executionEnvironment`). El pod d'una tasca no munta cap volum tret que `mounts` n'hi llisti un: el seu playbook veu els fitxers que porta la tasca i el que conté la seva imatge. La clau SSH o els fitxers de vars d'un volum hi arriben a través de `mounts`, o viuen a la imatge o a les credencials del formulari.
 
-**Actualitzar des del runner de Node.** Un chart fins a la 7.8.0 executava el runner de Node, cada tasca al seu contenidor, al volum de l'aplicació. Un playbook que
-llegia fitxers d'aquell volum fora del seu repositori els necessita al seu repositori o a la imatge, o llistats a `mounts`. Defineix
-`containers.rte.podPerJob.enabled: false` abans d'actualitzar per conservar el runner de Node.
+**Actualitzar des del runner de Node.** Un chart fins a la 7.8.0 executava el runner de Node, cada tasca al seu contenidor, al volum de l'aplicació. Un playbook que llegia fitxers d'aquell volum fora del seu repositori els necessita al seu repositori o a la imatge, o llistats a `mounts`. Defineix `containers.rte.podPerJob.enabled: false` abans d'actualitzar per conservar el runner de Node.
 
 ---
 
@@ -98,8 +86,7 @@ Sense Helm, aplica tu mateix el Role: el compte de servei del Runner el necessit
 | `pods/attach` | create, get | Escriure la tasca, i les seves pauses i represes, a l'stdin del pod |
 | `persistentvolumeclaims` | get | Llegir els modes d'accés d'un claim, per a `RTE_JOB_MOUNTS` (el seu propi pod es llegeix amb `pods` get) |
 
-[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) crea el compte de
-servei `af-runner`, aquest Role i el seu binding. Aplica'l a l'espai de noms del Runner i dels pods de les seves tasques:
+[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) crea el compte de servei `af-runner`, aquest Role i el seu binding. Aplica'l a l'espai de noms del Runner i dels pods de les seves tasques:
 
 ```bash
 kubectl apply -n <namespace> \
@@ -148,17 +135,13 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-El claim `af-runner` l'has de crear tu. El volum conté el seu spool i la memòria cau de fitxers, perquè un Runner reiniciat trobi els pods de les seves tasques i continuï llegint on s'havia aturat.
-Les imatges privades prenen `RTE_IMAGE_PULL_SECRETS`, els noms dels image pull secrets de les tasques separats per comes.
+El claim `af-runner` l'has de crear tu. El volum conté el seu spool i la memòria cau de fitxers, perquè un Runner reiniciat trobi els pods de les seves tasques i continuï llegint on s'havia aturat. Les imatges privades prenen `RTE_IMAGE_PULL_SECRETS`, els noms dels image pull secrets de les tasques separats per comes.
 
 ---
 
 ## Els volums del Runner a les tasques
 
-Des de la 7.9.0, `RTE_JOB_MOUNTS` dona al pod de cada tasca camins dels volums del Runner mateix, com dona carpetes de l'amfitrió a [Docker](docker.html#host-folders-in-the-jobs).
-
-Pren les mateixes entrades `runner:job[:ro|rw]`, el primer camí en un dels volums del pod del Runner. El pod de cada tasca munta aquell volum al
-segon camí, amb un subPath per a una carpeta sota el muntatge del Runner, de només lectura tret de `rw`. Dona també al Runner el nom del seu pod:
+Des de la 7.9.0, `RTE_JOB_MOUNTS` dona al pod de cada tasca camins dels volums del Runner mateix, com dona carpetes de l'amfitrió a [Docker](docker.html#host-folders-in-the-jobs). Pren les mateixes entrades `runner:job[:ro|rw]`, el primer camí en un dels volums del pod del Runner. El pod de cada tasca munta aquell volum al segon camí, amb un subPath per a una carpeta sota el muntatge del Runner, de només lectura tret de `rw`. Dona també al Runner el nom del seu pod:
 
 ```yaml
 env:
@@ -168,8 +151,7 @@ env:
     valueFrom: { fieldRef: { fieldPath: metadata.name } }
 ```
 
-El Runner llegeix el seu propi pod (`POD_NAME`, si no el seu nom d'amfitrió) i els claims dels seus volums una vegada, a la primera tasca. El volum pot ser
-un persistentVolumeClaim, un secret o un configMap, i el que rep el pod de cada tasca en depèn:
+El Runner llegeix el seu propi pod (`POD_NAME`, si no el seu nom d'amfitrió) i els claims dels seus volums una vegada, a la primera tasca. El volum pot ser un persistentVolumeClaim, un secret o un configMap, i el que rep el pod de cada tasca en depèn:
 
 | Volum | Què rep el pod de la tasca |
 |---|---|
@@ -177,7 +159,6 @@ un persistentVolumeClaim, un secret o un configMap, i el que rep el pod de cada 
 | Un claim `ReadWriteMany` o `ReadOnlyMany` | El claim, a qualsevol node |
 | Un secret o un configMap | El mateix secret o configMap, tal com el té el pod del Runner |
 
-L'`fsGroup` del Runner passa als pods de les tasques amb ells, perquè els seus fitxers es llegeixin com per al Runner. Un pod només munta volums del
-seu propi espai de noms, així que amb `RTE_JOB_MOUNTS` els pods de les tasques es queden al del Runner: un Runner el `RTE_NAMESPACE` del qual en nomena un altre no arrenca.
+L'`fsGroup` del Runner passa als pods de les tasques amb ells, perquè els seus fitxers es llegeixin com per al Runner. Un pod només munta volums del seu propi espai de noms, així que amb `RTE_JOB_MOUNTS` els pods de les tasques es queden al del Runner: un Runner el `RTE_NAMESPACE` del qual en nomena un altre no arrenca.
 
 Un claim `ReadWriteOncePod`, un emptyDir, un hostPath o un muntatge amb un subPathExpr no es poden compartir, i la tasca falla, dient per què.

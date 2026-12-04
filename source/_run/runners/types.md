@@ -11,8 +11,7 @@ nav_order: 1
 The products a runner can be, their address and login
 {: .fs-6 .fw-300 }
 
-The **Type** step offers one choice per product, each with a hint; AnsibleForms' reads *AnsibleForms' own runner, for playbooks and
-workflows*. AAP and Ascender are stored as a runner of type `awx` with a flavour (`aap` or `ascender`), which the config seed uses too:
+The **Type** step offers one choice per product, each with a hint; AnsibleForms' reads *AnsibleForms' own runner, for playbooks and workflows*. AAP and Ascender are stored as a runner of type `awx` with a flavour (`aap` or `ascender`), which the config seed uses too:
 
 | Type | Uri example | Project | Authentication |
 |---|---|---|---|
@@ -24,6 +23,4 @@ workflows*. AAP and Ascender are stored as a runner of type `awx` with a flavour
 | Rundeck | `https://rundeck.example.com` | The project name | A user's API token |
 | Semaphore | `https://semaphore.example.com` | The project id, the number in `/project/<id>` | A user's API token |
 
-An AWX, AAP or Ascender address carries its API path: `/api/v2`, or `/api/controller/v2` for AAP 2.5 and later.
-An AnsibleForms runner, stored as type `rte`, is AnsibleForms' own: the [Runner](../rte/runner/), written in Go, which runs each job
-in a container of its own, or the deprecated [Node runner](../rte/run.html), the AnsibleForms image started with `AF_ROLE=rte`.
+An AWX, AAP or Ascender address carries its API path: `/api/v2`, or `/api/controller/v2` for AAP 2.5 and later. An AnsibleForms runner, stored as type `rte`, is AnsibleForms' own: the [Runner](../rte/runner/), written in Go, which runs each job in a container of its own, or the deprecated [Node runner](../rte/run.html), the AnsibleForms image started with `AF_ROLE=rte`.

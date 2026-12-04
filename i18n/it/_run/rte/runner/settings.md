@@ -3,7 +3,7 @@ layout: default
 title: Impostazioni
 parent: Runner AnsibleForms
 nav_order: 2
-translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
+translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
 ---
 
 # Le impostazioni del runner
@@ -31,8 +31,7 @@ Queste dicono come il Runner incontra il controller; solo `RTE_TOKEN` è sempre 
 | `RTE_NAME` | Il suo nome tra i runner del controller (predefinito `rte-<hostname>-<port>`) |
 | `RTE_URL` | Inbound: il suo indirizzo, quello che il controller chiama |
 
-Un Runner outbound ha bisogno di `CONTROLLER_URL`. Uno inbound con `CONTROLLER_URL` chiede di unirsi e ha bisogno anche di `RTE_URL`;
-senza `CONTROLLER_URL` attende che il controller lo chiami.
+Un Runner outbound ha bisogno di `CONTROLLER_URL`. Uno inbound con `CONTROLLER_URL` chiede di unirsi e ha bisogno anche di `RTE_URL`; senza `CONTROLLER_URL` attende che il controller lo chiami.
 
 ---
 
@@ -53,8 +52,7 @@ Queste dicono dove e come girano i suoi job.
 | `RTE_JOB_MOUNTS` | Cartelle o file che riceve il container di ogni job, `source:container[:ro\|rw]` separati da virgole, in sola lettura salvo `rw`. La sorgente è il percorso del Runner stesso: vedi [Cartelle dell'host nei job](docker.html#host-folders-in-the-jobs), e su Kubernetes [I volumi del Runner nei job](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Impostata sul Runner, raggiunge anche ogni job: per le librerie python montate con `RTE_JOB_MOUNTS` |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` si possono impostare anche nella pagina del runner, nella scheda Impostazioni,
-come per il runner Node: un valore lì ha la precedenza sulla variabile (vedi [La scheda Impostazioni](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` si possono impostare anche nella pagina del runner, nella scheda Impostazioni, come per il runner Node: un valore lì ha la precedenza sulla variabile (vedi [La scheda Impostazioni](../../runners/runner-page.html#the-settings-tab)).
 
 ---
 

@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 568d3f3c935a3953cd97585e0c6fa7a3118c840a
+translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
 ---
 
 # AnsibleForms 运行器
@@ -37,16 +37,9 @@ AnsibleForms 自带的运行器，用 Go 编写：每个作业在自己的容器
 
 ## 它是什么
 
-AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或工作流的作业会交给类型为 AnsibleForms 的
-[运行器](../../runners.html)。
+AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或工作流的作业会交给类型为 AnsibleForms 的 [运行器](../../runners.html)。这个运行器就是 Runner，一个独立的产品 [ansibleforms/runner](https://github.com/ansibleforms/runner)，用 Go 编写。它加入控制器，并运行控制器交给它的 playbook 和工作流，每个作业都在 Docker、Podman 或 Kubernetes 上一个全新的专属容器中运行，作业结束后即被删除。该容器运行某个 [运行时环境](../../runtime-environments.html) 的镜像。
 
-这个运行器就是 Runner，一个独立的产品 [ansibleforms/runner](https://github.com/ansibleforms/runner)，用 Go 编写。它
-加入控制器，并运行控制器交给它的 playbook 和工作流，每个作业都在 Docker、Podman 或 Kubernetes 上一个全新的专属容器中运行，
-作业结束后即被删除。该容器运行某个 [运行时环境](../../runtime-environments.html) 的镜像。
-
-它通过一个 WebSocket 与控制器通信，不持有任何数据库凭据（[`RTE_MODE`](settings.html#the-controller)
-为 `outbound` 或 `inbound`，参见 [模式](../modes.html)）。已弃用的数据库模式在 8.0 之前仍保留在 [Node 运行器](../run.html) 上：
-仍处于数据库模式的运行器需先迁移到套接字模式，如 [数据库（已弃用）](../modes.html#database-deprecated) 所示。
+它通过一个 WebSocket 与控制器通信，不持有任何数据库凭据（[`RTE_MODE`](settings.html#the-controller) 为 `outbound` 或 `inbound`，参见 [模式](../modes.html)）。已弃用的数据库模式在 8.0 之前仍保留在 [Node 运行器](../run.html) 上：仍处于数据库模式的运行器需先迁移到套接字模式，如 [数据库（已弃用）](../modes.html#database-deprecated) 所示。
 
 ---
 
@@ -61,8 +54,7 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
 | [安装程序](../../installation/installer.html) | 如上所述的 Docker Compose 或 Helm chart，或服务器上一个独立的运行器，它会请求加入并等待管理员批准 |
 | `docker run` 或 `podman run` | 您自己，如 [Docker 和 Podman](docker.html) 所示，在任何能访问控制器或控制器能访问的主机上运行 |
 
-容器引擎由您负责：主机上的 Docker 或 Podman，或您的 Kubernetes 集群，由您安装并保持更新。
-控制器从不与它通信：只有运行器会通过引擎的套接字或 Kubernetes API 与它通信，以启动其作业的容器。
+容器引擎由您负责：主机上的 Docker 或 Podman，或您的 Kubernetes 集群，由您安装并保持更新。控制器从不与它通信：只有运行器会通过引擎的套接字或 Kubernetes API 与它通信，以启动其作业的容器。
 
 ---
 
@@ -78,17 +70,13 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
    屏蔽其中的密钥后发送给控制器
 4. **结束**：作业结束后删除容器。中止作业会停止容器
 
-运行器与它的作业之间不在网络或磁盘上共享任何内容。重启后的运行器会找到其作业的容器，从停止处
-继续读取，控制器尚未保存的内容会在重新连接后再次发送。
+运行器与它的作业之间不在网络或磁盘上共享任何内容。重启后的运行器会找到其作业的容器，从停止处继续读取，控制器尚未保存的内容会在重新连接后再次发送。
 
 ---
 
 ## 暂停和恢复
 
-从 Runner 7.10.0 起，playbook 作业可以在 Docker、Podman 和 Kubernetes 上暂停和恢复，与 Node 运行器相同。
-
-暂停会让 playbook 完成正在运行的任务，并在下一个任务之前将其挂起，进程保持存活，直到恢复后继续。
-运行器在重启后保留其暂停状态，容器因重启而丢失的 playbook 会从其第一个未完成的任务处恢复。
+从 Runner 7.10.0 起，playbook 作业可以在 Docker、Podman 和 Kubernetes 上暂停和恢复，与 Node 运行器相同。暂停会让 playbook 完成正在运行的任务，并在下一个任务之前将其挂起，进程保持存活，直到恢复后继续。运行器在重启后保留其暂停状态，容器因重启而丢失的 playbook 会从其第一个未完成的任务处恢复。
 
 暂停并非对每个作业都有效：
 
@@ -116,18 +104,13 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
 
 未设置 `RTE_ENGINE` 时，它在 pod 中运行则选择 `kubernetes`，否则选择 `docker`。
 
-运行器请求加入并等待管理员批准，或由 [加入令牌](../../runners/list.html#join-tokens) 立即批准
-（参见 [请求加入](../../runners/list.html#asking-to-join)）。
+运行器请求加入并等待管理员批准，或由 [加入令牌](../../runners/list.html#join-tokens) 立即批准（参见 [请求加入](../../runners/list.html#asking-to-join)）。
 
 ---
 
 ## 每个作业的镜像
 
-作业在某个运行时环境的镜像中运行，即 `RTE_IMAGE`，除非其表单或运行器页面指定了另一个镜像。
-
-镜像提供 python、ansible-core 和集合；运行器本身只是一个小巧的二进制文件，没有 Node.js 或 Python。
-[每个作业的镜像](../job-image.html) 介绍如何选择镜像、`RTE_IMAGES_ALLOWED` 如何限制运行器接受的镜像，
-以及如何拉取私有镜像。
+作业在某个运行时环境的镜像中运行，即 `RTE_IMAGE`，除非其表单或运行器页面指定了另一个镜像。镜像提供 python、ansible-core 和集合；运行器本身只是一个小巧的二进制文件，没有 Node.js 或 Python。 [每个作业的镜像](../job-image.html) 介绍如何选择镜像、`RTE_IMAGES_ALLOWED` 如何限制运行器接受的镜像，以及如何拉取私有镜像。
 
 ---
 
@@ -171,10 +154,6 @@ Node 运行器已弃用，并将与数据库模式一起在 8.0 中移除：在�
 
 ## 版本发布
 
-运行器的版本跟随 AnsibleForms：从 7.8.0 起，应用的每个版本都有一个相同版本号的运行器。
-
-每个版本都会在 ansibleforms/runner 的 [releases](https://github.com/ansibleforms/runner/releases) 上发布适用于 amd64 和 arm64 的
-镜像 `ghcr.io/ansibleforms/ansibleforms-rte-runner`，以及适用于 amd64 和 arm64 的 Linux 静态二进制文件及其 `SHA256SUMS`。
-其变更记录在它的 [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md) 中。
+运行器的版本跟随 AnsibleForms：从 7.8.0 起，应用的每个版本都有一个相同版本号的运行器。每个版本都会在 ansibleforms/runner 的 [releases](https://github.com/ansibleforms/runner/releases) 上发布适用于 amd64 和 arm64 的镜像 `ghcr.io/ansibleforms/ansibleforms-rte-runner`，以及适用于 amd64 和 arm64 的 Linux 静态二进制文件及其 `SHA256SUMS`。其变更记录在它的 [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md) 中。
 
 运行器可与任何使用相同套接字约定的控制器配合使用，无论其版本如何。

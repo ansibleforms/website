@@ -3,7 +3,7 @@ layout: default
 title: 作业如何运行
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # 作业如何运行
@@ -29,8 +29,7 @@ translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
 2. **运行器**：用于 playbook 和工作流的 AnsibleForms 自带运行器，或 AWX、AAP、Ascender、Jenkins、Rundeck 或 Semaphore
 3. **容器**：AnsibleForms 的运行器为作业启动一个使用某个运行时环境镜像的容器，作业结束时删除
 
-控制器本身不运行任何 playbook。已弃用的 Node 运行器则在它自己的容器中运行每个 playbook，其镜像此时就是
-运行时环境；其他产品的运行器则按该产品的方式运行其模板和作业。
+控制器本身不运行任何 playbook。已弃用的 Node 运行器则在它自己的容器中运行每个 playbook，其镜像此时就是运行时环境；其他产品的运行器则按该产品的方式运行其模板和作业。
 
 ---
 

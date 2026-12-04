@@ -18,16 +18,9 @@ Run the builder that builds the Designer's runtime environments
 
 ## What it is
 
-The RTE builder is a small product of its own, [ansibleforms/builder](https://github.com/ansibleforms/builder), released with every AnsibleForms release at the same version.
+The RTE builder is a small product of its own, [ansibleforms/builder](https://github.com/ansibleforms/builder), released with every AnsibleForms release at the same version. It is added as a runner is, under **Settings > Connections > Builders**, and dials the controller with its name and token. When someone builds a runtime environment, the controller writes its Dockerfile and hands the build to a builder that is online, with the registry login and the signing key sealed for that builder. The builder builds its image with BuildKit, pushes it, signs it when asked, and streams the build's log back as a job on the **Jobs** page.
 
-It is added as a runner is, under **Settings > Connections > Builders**, and dials the controller with its name and token.
-When someone builds a runtime environment, the controller writes its Dockerfile and hands the build to a builder that is online,
-with the registry login and the signing key sealed for that builder. The builder builds its image with BuildKit, pushes it, signs it when asked,
-and streams the build's log back as a job on the **Jobs** page.
-
-It pushes to the registry the runtime environment names, one of [Connections > Registries](../registries.html), with that
-registry's address and its credential's login. With the registry's **TLS check** off, it pushes and signs without checking the
-registry's certificate, for a self-signed one.
+It pushes to the registry the runtime environment names, one of [Connections > Registries](../registries.html), with that registry's address and its credential's login. With the registry's **TLS check** off, it pushes and signs without checking the registry's certificate, for a self-signed one.
 
 A builder needs a controller with runtime environments, AnsibleForms 7.9.0 or later. It never reads the controller's database nor its repositories, and runs no playbook.
 
@@ -43,8 +36,7 @@ A builder dials the controller and the registries it pushes to; nothing needs to
 | The Helm chart | [A Builder on Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes): the chart's builder mode, `builder.enabled` |
 | By hand | [Docker](#docker), [Docker Compose](#docker-compose) or [Podman](#podman) below |
 
-The installer and the chart give the builder a token of their own and let it ask to join, or join with a join token: see
-[Joining the controller](#joining-the-controller).
+The installer and the chart give the builder a token of their own and let it ask to join, or join with a join token: see [Joining the controller](#joining-the-controller).
 
 ---
 
@@ -75,8 +67,7 @@ docker run -d --name af-builder --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-For a builder that asks to join, give it a token of its own of at least 16 characters as `RTE_TOKEN`, and `RTE_JOIN_TOKEN` to be
-approved at once. The builder's [README](https://github.com/ansibleforms/builder#readme) holds the same command.
+For a builder that asks to join, give it a token of its own of at least 16 characters as `RTE_TOKEN`, and `RTE_JOIN_TOKEN` to be approved at once. The builder's [README](https://github.com/ansibleforms/builder#readme) holds the same command.
 
 ---
 
@@ -104,9 +95,7 @@ volumes:
 
 ## Podman
 
-Podman as root runs the builder with the same command as Docker, `podman run` in place of `docker run`.
-
-Rootless Podman needs two more options: `--user 0` and `--privileged`.
+Podman as root runs the builder with the same command as Docker, `podman run` in place of `docker run`. Rootless Podman needs two more options: `--user 0` and `--privileged`.
 
 ```bash
 podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
@@ -117,38 +106,25 @@ podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-A rootless container already lives in a user namespace, where rootlesskit cannot map the image's subordinate ids again. So the builder
-runs as the container's root and starts its buildkitd directly. That root is the host user's own unprivileged id, and `--privileged`
-grants capabilities only inside that user's namespace: the container gets no more on the host than the user who runs it already has.
-Its buildkitd then uses the `overlayfs` snapshotter on the work volume; `BUILDKIT_SNAPSHOTTER` names another one (`native` works
-anywhere but is slow, `fuse-overlayfs` needs `--device /dev/fuse`). The [installer](../installation/installer.html#a-builder) writes
-these options itself under rootless Podman.
+A rootless container already lives in a user namespace, where rootlesskit cannot map the image's subordinate ids again. So the builder runs as the container's root and starts its buildkitd directly. That root is the host user's own unprivileged id, and `--privileged` grants capabilities only inside that user's namespace: the container gets no more on the host than the user who runs it already has. Its buildkitd then uses the `overlayfs` snapshotter on the work volume; `BUILDKIT_SNAPSHOTTER` names another one (`native` works anywhere but is slow, `fuse-overlayfs` needs `--device /dev/fuse`). The [installer](../installation/installer.html#a-builder) writes these options itself under rootless Podman.
 
 ---
 
 ## amd64 and arm64
 
-A runtime environment's `arch` says what it is built for: `all` (the default) makes one image for amd64 and arm64.
-The builder builds its host's own architecture natively; the other one is emulated with QEMU, which the host needs registered once:
+A runtime environment's `arch` says what it is built for: `all` (the default) makes one image for amd64 and arm64. The builder builds its host's own architecture natively; the other one is emulated with QEMU, which the host needs registered once:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Run it again after the host restarts, or start it with the host. Emulated builds are slower, often several times, when pip compiles
-a package that has no wheel for that architecture. Without QEMU, a build that needs it stops and says so: set the runtime environment's
-`arch` to the host's own, or register QEMU. On Kubernetes, register it on the nodes the builder runs on. A
-[native Builder](../installation/installer.html#a-native-builder) needs none of it: its BuildKit brings its own QEMU emulators.
+Run it again after the host restarts, or start it with the host. Emulated builds are slower, often several times, when pip compiles a package that has no wheel for that architecture. Without QEMU, a build that needs it stops and says so: set the runtime environment's `arch` to the host's own, or register QEMU. On Kubernetes, register it on the nodes the builder runs on. A [native Builder](../installation/installer.html#a-native-builder) needs none of it: its BuildKit brings its own QEMU emulators.
 
 ---
 
 ## Kubernetes
 
-The Helm chart's builder mode runs one builder per release: see [A Builder on Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes).
-
-Its pod needs a namespace at the **privileged** Pod Security level, for its user namespaces. Where that is not allowed, run BuildKit
-as its own service (the BuildKit project's Helm chart or manifests) and point the builder at it with `BUILDKIT_HOST=tcp://buildkitd:1234`
-(`builder.buildkitHost`): the builder then needs no special option, and its pod runs as the **restricted** level asks.
+The Helm chart's builder mode runs one builder per release: see [A Builder on Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes). Its pod needs a namespace at the **privileged** Pod Security level, for its user namespaces. Where that is not allowed, run BuildKit as its own service (the BuildKit project's Helm chart or manifests) and point the builder at it with `BUILDKIT_HOST=tcp://buildkitd:1234` (`builder.buildkitHost`): the builder then needs no special option, and its pod runs as the **restricted** level asks.
 
 ---
 

@@ -28,8 +28,7 @@ A launched form becomes a job, and the job takes three steps from the controller
 2. **The runner** : AnsibleForms' own runner for playbooks and workflows, or AWX, AAP, Ascender, Jenkins, Rundeck or Semaphore
 3. **The container** : AnsibleForms' runner starts a container of a runtime environment's image for the job, removed at its end
 
-The controller runs no playbook itself. The Node runner, deprecated, runs every playbook in its own container instead, whose image
-is then the runtime environment, and a runner of another product runs its templates and jobs as that product does.
+The controller runs no playbook itself. The Node runner, deprecated, runs every playbook in its own container instead, whose image is then the runtime environment, and a runner of another product runs its templates and jobs as that product does.
 
 ---
 

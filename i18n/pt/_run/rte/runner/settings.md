@@ -3,7 +3,7 @@ layout: default
 title: Definições
 parent: Runner AnsibleForms
 nav_order: 2
-translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
+translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
 ---
 
 # As definições do runner
@@ -31,8 +31,7 @@ Estas dizem como o Runner se encontra com o controlador; só `RTE_TOKEN` é semp
 | `RTE_NAME` | O seu nome nos runners do controlador (predefinição `rte-<hostname>-<port>`) |
 | `RTE_URL` | Entrada: o seu próprio endereço, aquele a que o controlador se liga |
 
-Um Runner de saída precisa de `CONTROLLER_URL`. Um de entrada com `CONTROLLER_URL` pede para aderir e também precisa de `RTE_URL`;
-sem `CONTROLLER_URL` espera que o controlador se ligue a ele.
+Um Runner de saída precisa de `CONTROLLER_URL`. Um de entrada com `CONTROLLER_URL` pede para aderir e também precisa de `RTE_URL`; sem `CONTROLLER_URL` espera que o controlador se ligue a ele.
 
 ---
 
@@ -53,8 +52,7 @@ Estas dizem onde e como correm as suas tarefas.
 | `RTE_JOB_MOUNTS` | Pastas ou ficheiros que o contentor de cada tarefa recebe, `source:container[:ro\|rw]` separados por vírgulas, só de leitura salvo `rw`. A origem é o caminho do próprio Runner: consulte [Pastas do host nas tarefas](docker.html#host-folders-in-the-jobs), e em Kubernetes [Os volumes do Runner nas tarefas](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Definida no Runner, também chega a cada tarefa: para bibliotecas python montadas com `RTE_JOB_MOUNTS` |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` também podem ser definidas na página do runner, no separador Definições, como
-para o runner Node: um valor aí prevalece sobre a variável (consulte [O separador Definições](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` também podem ser definidas na página do runner, no separador Definições, como para o runner Node: um valor aí prevalece sobre a variável (consulte [O separador Definições](../../runners/runner-page.html#the-settings-tab)).
 
 ---
 

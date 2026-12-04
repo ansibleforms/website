@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 568d3f3c935a3953cd97585e0c6fa7a3118c840a
+translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
 ---
 
 # De AnsibleForms-runner
@@ -37,16 +37,9 @@ Voor beheerders: wat de eigen runner van AnsibleForms is, waar hij draait, en wa
 
 ## Wat het is
 
-AnsibleForms draait geen playbook in de controller-container: de job van een `ansible`-formulier of een workflow gaat naar een
-[runner](../../runners.html) van het type AnsibleForms.
+AnsibleForms draait geen playbook in de controller-container: de job van een `ansible`-formulier of een workflow gaat naar een [runner](../../runners.html) van het type AnsibleForms. Die runner is de Runner, een product op zich, [ansibleforms/runner](https://github.com/ansibleforms/runner), geschreven in Go. Hij wordt lid van de controller en draait de playbooks en workflows die de controller hem geeft, elk in een nieuwe, eigen container, op Docker, Podman of Kubernetes, die wordt verwijderd zodra de job eindigt. De container draait het image van een [runtime-omgeving](../../runtime-environments.html).
 
-Die runner is de Runner, een product op zich, [ansibleforms/runner](https://github.com/ansibleforms/runner), geschreven in Go. Hij
-wordt lid van de controller en draait de playbooks en workflows die de controller hem geeft, elk in een nieuwe, eigen container, op Docker,
-Podman of Kubernetes, die wordt verwijderd zodra de job eindigt. De container draait het image van een [runtime-omgeving](../../runtime-environments.html).
-
-Hij praat met de controller over één WebSocket en bevat geen databasereferenties ([`RTE_MODE`](settings.html#the-controller)
-`outbound` of `inbound`, zie [Modi](../modes.html)). De verouderde databasemodus blijft tot 8.0 op de [Node-runner](../run.html): een
-runner die nog in databasemodus draait, gaat eerst naar een socketmodus, zoals [Database (verouderd)](../modes.html#database-deprecated) laat zien.
+Hij praat met de controller over één WebSocket en bevat geen databasereferenties ([`RTE_MODE`](settings.html#the-controller) `outbound` of `inbound`, zie [Modi](../modes.html)). De verouderde databasemodus blijft tot 8.0 op de [Node-runner](../run.html): een runner die nog in databasemodus draait, gaat eerst naar een socketmodus, zoals [Database (verouderd)](../modes.html#database-deprecated) laat zien.
 
 ---
 
@@ -61,8 +54,7 @@ De runner is een langdraaiende container of service die je zelf draait, naast de
 | [Het installatieprogramma](../../installation/installer.html) | Docker Compose of de Helm-chart zoals hierboven, of een eigen runner op een server, die vraagt om lid te worden en wacht op de goedkeuring van een admin |
 | `docker run` of `podman run` | Jij, zoals [Docker en Podman](docker.html) laat zien, op elke host die de controller bereikt, of die de controller bereikt |
 
-De container-engine is van jou: Docker of Podman op de host, of je Kubernetes-cluster, door jou geïnstalleerd en bijgehouden. De
-controller praat er nooit mee: alleen de runner doet dat, via de socket van de engine of de Kubernetes-API, om de containers van zijn jobs te starten.
+De container-engine is van jou: Docker of Podman op de host, of je Kubernetes-cluster, door jou geïnstalleerd en bijgehouden. De controller praat er nooit mee: alleen de runner doet dat, via de socket van de engine of de Kubernetes-API, om de containers van zijn jobs te starten.
 
 ---
 
@@ -78,18 +70,13 @@ De controller geeft elke job aan een van zijn runners, met de bestanden van het 
    container en naar de controller stuurt, met zijn geheimen gemaskeerd
 4. **Het einde** : de container wordt verwijderd zodra de job eindigt. Een afbreking stopt de container
 
-Niets wordt gedeeld op het netwerk of op een schijf tussen de runner en zijn jobs. Een herstarte runner vindt de containers van zijn jobs terug
-en leest verder waar hij stopte, en wat de controller nog niet had opgeslagen, wordt na een herverbinding opnieuw gestuurd.
+Niets wordt gedeeld op het netwerk of op een schijf tussen de runner en zijn jobs. Een herstarte runner vindt de containers van zijn jobs terug en leest verder waar hij stopte, en wat de controller nog niet had opgeslagen, wordt na een herverbinding opnieuw gestuurd.
 
 ---
 
 ## Pauzeren en hervatten
 
-Vanaf Runner 7.10.0 kan een playbookjob gepauzeerd en hervat worden op Docker, Podman en Kubernetes, zoals op de Node-runner.
-
-Een pauze laat het playbook de taak afmaken die het draait en houdt het vast voor de volgende, met zijn proces in leven, tot een hervatting
-het laat doorgaan. De runner bewaart zijn pauzes over een herstart heen, en een playbook waarvan een herstart de container verloor, hervat bij
-zijn eerste onafgemaakte taak.
+Vanaf Runner 7.10.0 kan een playbookjob gepauzeerd en hervat worden op Docker, Podman en Kubernetes, zoals op de Node-runner. Een pauze laat het playbook de taak afmaken die het draait en houdt het vast voor de volgende, met zijn proces in leven, tot een hervatting het laat doorgaan. De runner bewaart zijn pauzes over een herstart heen, en een playbook waarvan een herstart de container verloor, hervat bij zijn eerste onafgemaakte taak.
 
 Een pauze bereikt niet elke job:
 
@@ -117,18 +104,13 @@ Twee instellingen bepalen een runner: hoe hij de controller ontmoet, en wat de c
 
 Zonder `RTE_ENGINE` kiest hij `kubernetes` als hij in een pod draait, anders `docker`.
 
-Een runner vraagt om lid te worden en wacht op de goedkeuring van een admin, of een [jointoken](../../runners/list.html#join-tokens) keurt hem meteen goed
-(zie [Vragen om lid te worden](../../runners/list.html#asking-to-join)).
+Een runner vraagt om lid te worden en wacht op de goedkeuring van een admin, of een [jointoken](../../runners/list.html#join-tokens) keurt hem meteen goed (zie [Vragen om lid te worden](../../runners/list.html#asking-to-join)).
 
 ---
 
 ## Een image per job
 
-Een job draait in het image van een runtime-omgeving, `RTE_IMAGE` tenzij zijn formulier of de pagina van de runner een ander noemt.
-
-Het image brengt python, ansible-core en de collecties mee; de runner zelf is één kleine binary, zonder Node.js of Python.
-[Een image per job](../job-image.html) beschrijft hoe het image wordt gekozen, hoe `RTE_IMAGES_ALLOWED` de images beperkt die een runner aanneemt,
-en hoe een privé-image wordt opgehaald.
+Een job draait in het image van een runtime-omgeving, `RTE_IMAGE` tenzij zijn formulier of de pagina van de runner een ander noemt. Het image brengt python, ansible-core en de collecties mee; de runner zelf is één kleine binary, zonder Node.js of Python. [Een image per job](../job-image.html) beschrijft hoe het image wordt gekozen, hoe `RTE_IMAGES_ALLOWED` de images beperkt die een runner aanneemt, en hoe een privé-image wordt opgehaald.
 
 ---
 
@@ -172,10 +154,6 @@ De Node-runner is verouderd, en wordt in 8.0 samen met de databasemodus verwijde
 
 ## Releases
 
-De versie van de runner volgt die van AnsibleForms: elke release van de app heeft een runner van dezelfde versie, vanaf 7.8.0.
-
-Elke release publiceert het image `ghcr.io/ansibleforms/ansibleforms-rte-runner` voor amd64 en arm64, en statische Linux-binary's voor
-amd64 en arm64 met hun `SHA256SUMS`, op de [releases](https://github.com/ansibleforms/runner/releases) van ansibleforms/runner.
-De wijzigingen staan in zijn [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
+De versie van de runner volgt die van AnsibleForms: elke release van de app heeft een runner van dezelfde versie, vanaf 7.8.0. Elke release publiceert het image `ghcr.io/ansibleforms/ansibleforms-rte-runner` voor amd64 en arm64, en statische Linux-binary's voor amd64 en arm64 met hun `SHA256SUMS`, op de [releases](https://github.com/ansibleforms/runner/releases) van ansibleforms/runner. De wijzigingen staan in zijn [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
 
 Een runner werkt met elke controller met hetzelfde socketcontract, welke release die ook heeft.

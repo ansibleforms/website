@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
+translated_from: 4a56980b3c0e7e8b4e7cf33c1a7946f16b582735
 ---
 
 # Runners
@@ -35,8 +35,7 @@ Para administradores: añade los runners en los que se ejecutan tus trabajos, el
 
 ## Cómo funciona
 
-Desde la versión 7 la aplicación no ejecuta nada por sí misma: cada trabajo se ejecuta en un **runner**, añadido en **Conexiones > Runners**.
-El tipo de un formulario decide qué tipo de runner necesita:
+Desde la versión 7 la aplicación no ejecuta nada por sí misma: cada trabajo se ejecuta en un **runner**, añadido en **Conexiones > Runners**. El tipo de un formulario decide qué tipo de runner necesita:
 
 | Tipo de formulario | Se ejecuta en un runner de tipo | Qué se ejecuta |
 |---|---|---|
@@ -46,10 +45,7 @@ El tipo de un formulario decide qué tipo de runner necesita:
 | `rundeck` | Rundeck | Un job de Rundeck |
 | `jenkins` | Jenkins | Un job de Jenkins |
 
-Un formulario `workflow` o `subform` no tiene runner propio: cada nodo de un [workflow](workflows/) elige el suyo. Un nodo
-con `runner:` se ejecuta en ese runner (el de AnsibleForms, o una plantilla o un job en AWX, Semaphore, Rundeck o Jenkins), y cualquier
-otro en el runner de AnsibleForms predeterminado, así que los nodos de un mismo trabajo pueden ejecutarse en runners distintos. El formulario `multistep`, obsoleto desde la 7 y
-sustituido por los workflows, funciona igual: cada uno de sus pasos se ejecuta en el runner que necesita su propio tipo.
+Un formulario `workflow` o `subform` no tiene runner propio: cada nodo de un [workflow](workflows/) elige el suyo. Un nodo con `runner:` se ejecuta en ese runner (el de AnsibleForms, o una plantilla o un job en AWX, Semaphore, Rundeck o Jenkins), y cualquier otro en el runner de AnsibleForms predeterminado, así que los nodos de un mismo trabajo pueden ejecutarse en runners distintos. El formulario `multistep`, obsoleto desde la 7 y sustituido por los workflows, funciona igual: cada uno de sus pasos se ejecuta en el runner que necesita su propio tipo.
 
 Un formulario elige su runner de una de estas dos formas:
 
@@ -59,6 +55,5 @@ Un formulario elige su runner de una de estas dos formas:
 - **Como predeterminado**: un formulario que no nombra ningún runner se ejecuta en el runner predeterminado de su tipo. Si no lo hay, el trabajo falla
   con un mensaje que indica qué tipo de runner añadir.
 
-Un runner desactivado en **Conexiones > Runners** no recibe ningún trabajo, ni por nombre ni como predeterminado: el trabajo falla e indica que se active
-o que se nombre otro runner (consulta [Predeterminado y Activado](runners/list.html#default-and-enabled)).
+Un runner desactivado en **Conexiones > Runners** no recibe ningún trabajo, ni por nombre ni como predeterminado: el trabajo falla e indica que se active o que se nombre otro runner (consulta [Predeterminado y Activado](runners/list.html#default-and-enabled)).
 

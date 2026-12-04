@@ -3,7 +3,7 @@ layout: default
 title: Al Dissenyador
 parent: Entorns d'execució
 nav_order: 2
-translated_from: 7702e80c79412cf04087331d1d6bb4737b59598b
+translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
 ---
 
 # Entorns d'execució al Dissenyador
@@ -29,11 +29,9 @@ Des de 7.9.0 descrius un entorn d'execució al Dissenyador; un [builder](builder
 2. Obre **Entorns d'execució** al Dissenyador, fes clic a **Nou entorn d'execució**, i omple'l a **Visual** o a **YAML**.
 3. **Desa**, després **Push** per fer-ne commit al repositori, i **Compila**: la compilació és una tasca a la pàgina **Tasques**, amb el seu log en directe.
 
-Cada entorn d'execució es construeix a partir de `ansibleforms-rte-base` de la versió de l'app, de manera que un amb l'etiqueta `app` la imatge
-del qual es va construir per a una versió anterior es mostra així a la pàgina **Entorns d'execució**, amb **Recompila-los**.
+Cada entorn d'execució es construeix a partir de `ansibleforms-rte-base` de la versió de l'app, de manera que un amb l'etiqueta `app` la imatge del qual es va construir per a una versió anterior es mostra així a la pàgina **Entorns d'execució**, amb **Recompila-los**.
 
-Un formulari executa les seves tasques en un entorn d'execució amb una compilació correcta indicant-lo, `executionEnvironment: rte-netapp`, en un runner
-que executa cada tasca en un contenidor propi (vegeu [El seu entorn d'execució](../forms/ansible.html#its-runtime-environment)).
+Un formulari executa les seves tasques en un entorn d'execució amb una compilació correcta indicant-lo, `executionEnvironment: rte-netapp`, en un runner que executa cada tasca en un contenidor propi (vegeu [El seu entorn d'execució](../forms/ansible.html#its-runtime-environment)).
 
 ---
 
@@ -86,15 +84,10 @@ Totes les claus excepte el nom es poden ometre; la barra d'eines de la pestanya 
 | `sbom` | `true` adjunta a la imatge una llista de materials de programari (SBOM) |
 | `sign` | `credential`: una credencial de **Clau de signatura**, amb què el builder signa la imatge amb cosign 3; comprova-la amb `cosign verify --key <public key>` de cosign 3 (cosign 2 no llegeix les seves signatures) |
 
-El Dockerfile, `ansible.cfg` i els fitxers de requisits es tornen a escriure a cada compilació, a partir de la definició i de la versió
-de l'app, de manera que mai no queden desfasats al repositori. La pestanya **Fitxers** els mostra tal com els rep el builder.
+El Dockerfile, `ansible.cfg` i els fitxers de requisits es tornen a escriure a cada compilació, a partir de la definició i de la versió de l'app, de manera que mai no queden desfasats al repositori. La pestanya **Fitxers** els mostra tal com els rep el builder.
 
 ---
 
 ## La secció Entorns d'execució
 
-La secció té l'explorador de fitxers i l'editor del Dissenyador, com les altres.
-
-L'explorador llista cada definició, amb **Nou entorn d'execució** a la seva capçalera. La pestanya **Visual** mostra la **Imatge base** sobre la
-qual es construeix l'entorn d'execució, la pestanya **YAML** té els botons de l'editor de text, i **Valida** comprova el YAML obert. L'historial
-d'un entorn d'execució és l'historial de git del seu fitxer, i cada versió mostra la seva entrada (vegeu [El Dissenyador](../designer/)).
+La secció té l'explorador de fitxers i l'editor del Dissenyador, com les altres. L'explorador llista cada definició, amb **Nou entorn d'execució** a la seva capçalera. La pestanya **Visual** mostra la **Imatge base** sobre la qual es construeix l'entorn d'execució, la pestanya **YAML** té els botons de l'editor de text, i **Valida** comprova el YAML obert. L'historial d'un entorn d'execució és l'historial de git del seu fitxer, i cada versió mostra la seva entrada (vegeu [El Dissenyador](../designer/)).

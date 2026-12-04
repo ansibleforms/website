@@ -3,7 +3,7 @@ layout: default
 title: No Designer
 parent: Ambientes de execução
 nav_order: 2
-translated_from: 7702e80c79412cf04087331d1d6bb4737b59598b
+translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
 ---
 
 # Ambientes de execução no Designer
@@ -29,11 +29,9 @@ A partir de 7.9.0 descreve um ambiente de execução no Designer; um [builder](b
 2. Abra **Ambientes de execução** no Designer, clique em **Novo ambiente de execução**, e preencha-o em **Visual** ou **YAML**.
 3. **Guardar**, depois **Push** para fazer commit no repositório, e **Compilar**: a compilação é uma tarefa na página **Tarefas**, com o seu log em direto.
 
-Cada ambiente de execução é construído a partir de `ansibleforms-rte-base` da versão da app, por isso um com a etiqueta `app` cuja imagem foi
-construída para uma versão anterior aparece como tal na página **Ambientes de execução**, com **Recompilá-los**.
+Cada ambiente de execução é construído a partir de `ansibleforms-rte-base` da versão da app, por isso um com a etiqueta `app` cuja imagem foi construída para uma versão anterior aparece como tal na página **Ambientes de execução**, com **Recompilá-los**.
 
-Um formulário executa as suas tarefas num ambiente de execução com uma compilação bem-sucedida ao nomeá-lo, `executionEnvironment: rte-netapp`, num runner
-que executa cada tarefa num contentor próprio (consulte [O seu ambiente de execução](../forms/ansible.html#its-runtime-environment)).
+Um formulário executa as suas tarefas num ambiente de execução com uma compilação bem-sucedida ao nomeá-lo, `executionEnvironment: rte-netapp`, num runner que executa cada tarefa num contentor próprio (consulte [O seu ambiente de execução](../forms/ansible.html#its-runtime-environment)).
 
 ---
 
@@ -86,15 +84,10 @@ Todas as chaves exceto o nome podem ser omitidas; a barra de ferramentas do sepa
 | `sbom` | `true` anexa à imagem uma lista de materiais de software (SBOM) |
 | `sign` | `credential`: uma credencial de **Chave de assinatura**, com a qual o builder assina a imagem com o cosign 3; verifique-a com `cosign verify --key <chave pública>` do cosign 3 (o cosign 2 não lê as suas assinaturas) |
 
-O Dockerfile, `ansible.cfg` e os ficheiros de requisitos são escritos de novo em cada compilação, a partir da definição e da versão da app,
-por isso nunca ficam desatualizados no repositório. O separador **Ficheiros** mostra-os tal como o builder os recebe.
+O Dockerfile, `ansible.cfg` e os ficheiros de requisitos são escritos de novo em cada compilação, a partir da definição e da versão da app, por isso nunca ficam desatualizados no repositório. O separador **Ficheiros** mostra-os tal como o builder os recebe.
 
 ---
 
 ## A secção Ambientes de execução
 
-A secção tem o explorador de ficheiros e o editor do Designer, como as outras.
-
-O explorador lista cada definição, com **Novo ambiente de execução** no seu cabeçalho. O separador **Visual** mostra a **Imagem base** sobre
-a qual o ambiente de execução é construído, o separador **YAML** tem os botões do editor de texto, e **Validar** verifica o YAML aberto. O
-histórico de um ambiente de execução é o histórico git do seu ficheiro, cada versão mostrando a sua entrada (consulte [O Designer](../designer/)).
+A secção tem o explorador de ficheiros e o editor do Designer, como as outras. O explorador lista cada definição, com **Novo ambiente de execução** no seu cabeçalho. O separador **Visual** mostra a **Imagem base** sobre a qual o ambiente de execução é construído, o separador **YAML** tem os botões do editor de texto, e **Validar** verifica o YAML aberto. O histórico de um ambiente de execução é o histórico git do seu ficheiro, cada versão mostrando a sua entrada (consulte [O Designer](../designer/)).

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner AnsibleForms
 nav_order: 4
-translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
+translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
 ---
 
 # Runner na Kubernetesie
@@ -19,17 +19,11 @@ Uruchom Runnera w klastrze, każde zadanie we własnym podzie
 
 ## Jak działa
 
-Na Kubernetesie każde zadanie jest podem w przestrzeni nazw Runnera albo w tej, którą wskazuje `RTE_NAMESPACE`.
+Na Kubernetesie każde zadanie jest podem w przestrzeni nazw Runnera albo w tej, którą wskazuje `RTE_NAMESPACE`. Runner tworzy pod zadania przez API Kubernetesa, zapisuje zadanie na stdin poda i czyta linie zadania z jego logu. Kontener init kopiuje binarkę Runnera z jego własnego obrazu (`RTE_RUNNER_IMAGE`, domyślnie obraz Runnera w jego własnej wersji), a kontener zadania, z `RTE_IMAGE`, ją uruchamia. W podzie Runner wybiera silnik `kubernetes` bez `RTE_ENGINE`.
 
-Runner tworzy pod zadania przez API Kubernetesa, zapisuje zadanie na stdin poda i czyta linie zadania z jego logu.
-Kontener init kopiuje binarkę Runnera z jego własnego obrazu (`RTE_RUNNER_IMAGE`, domyślnie obraz Runnera w jego własnej wersji),
-a kontener zadania, z `RTE_IMAGE`, ją uruchamia. W podzie Runner wybiera silnik `kubernetes` bez `RTE_ENGINE`.
+Od Runnera 7.10.0 wstrzymanie lub wznowienie też trafia na stdin poda, który pod trzyma otwarty; nie potrzeba żadnego nowego uprawnienia. Zadanie uruchomione przez wcześniejszego Runnera zamknęło stdin swojego poda, więc po aktualizacji nie można go wstrzymać: działa dalej, a wstrzymanie trafia do logu.
 
-Od Runnera 7.10.0 wstrzymanie lub wznowienie też trafia na stdin poda, który pod trzyma otwarty; nie potrzeba żadnego nowego uprawnienia.
-Zadanie uruchomione przez wcześniejszego Runnera zamknęło stdin swojego poda, więc po aktualizacji nie można go wstrzymać: działa dalej, a wstrzymanie trafia do logu.
-
-Od Runnera 7.9.0 pody zadań spełniają standard Pod Security restricted: działają jako uid i gid 1000, nie jako root, z profilem seccomp
-`RuntimeDefault`, bez eskalacji uprawnień i z odrzuconymi wszystkimi capabilities. Przestrzeń nazw, która go wymusza, je przyjmuje.
+Od Runnera 7.9.0 pody zadań spełniają standard Pod Security restricted: działają jako uid i gid 1000, nie jako root, z profilem seccomp `RuntimeDefault`, bez eskalacji uprawnień i z odrzuconymi wszystkimi capabilities. Przestrzeń nazw, która go wymusza, je przyjmuje.
 
 ---
 
@@ -73,17 +67,11 @@ containers:
           mountPath: /home/node/.ssh         # in each job's pod
 ```
 
-Chart dodaje ServiceAccount, `<release>-rte`, chyba że `containers.server.serviceAccountName` wskazuje jakiś, z [Role](#the-role)
-poniżej i jej RoleBinding. W podzie serwera token konta usługi dostaje tylko kontener Runnera, nigdy aplikacja. Pody
-zadań biorą `imagePullSecrets` wydania. [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) chartu zawiera resztę.
+Chart dodaje ServiceAccount, `<release>-rte`, chyba że `containers.server.serviceAccountName` wskazuje jakiś, z [Role](#the-role) poniżej i jej RoleBinding. W podzie serwera token konta usługi dostaje tylko kontener Runnera, nigdy aplikacja. Pody zadań biorą `imagePullSecrets` wydania. [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) chartu zawiera resztę.
 
-**Co to daje.** Każde zadanie startuje z czystego kontenera, a od 7.9.0 formularz może wskazać obraz, w którym działają jego zadania
-(`executionEnvironment`). Pod zadania nie montuje żadnego wolumenu, chyba że wymienia go `mounts`: jego playbook widzi pliki, które przynosi
-zadanie, i to, co zawiera jego obraz. Klucz SSH lub pliki vars z wolumenu docierają do niego przez `mounts` albo są w obrazie lub poświadczeniach formularza.
+**Co to daje.** Każde zadanie startuje z czystego kontenera, a od 7.9.0 formularz może wskazać obraz, w którym działają jego zadania (`executionEnvironment`). Pod zadania nie montuje żadnego wolumenu, chyba że wymienia go `mounts`: jego playbook widzi pliki, które przynosi zadanie, i to, co zawiera jego obraz. Klucz SSH lub pliki vars z wolumenu docierają do niego przez `mounts` albo są w obrazie lub poświadczeniach formularza.
 
-**Aktualizacja z runnera Node.** Chart do 7.8.0 uruchamiał runner Node, każde zadanie w jego kontenerze na wolumenie aplikacji. Playbook, który
-czytał pliki z tego wolumenu spoza swojego repozytorium, potrzebuje ich w swoim repozytorium lub obrazie albo wymienionych w `mounts`. Ustaw
-`containers.rte.podPerJob.enabled: false` przed aktualizacją, aby zachować runner Node.
+**Aktualizacja z runnera Node.** Chart do 7.8.0 uruchamiał runner Node, każde zadanie w jego kontenerze na wolumenie aplikacji. Playbook, który czytał pliki z tego wolumenu spoza swojego repozytorium, potrzebuje ich w swoim repozytorium lub obrazie albo wymienionych w `mounts`. Ustaw `containers.rte.podPerJob.enabled: false` przed aktualizacją, aby zachować runner Node.
 
 ---
 
@@ -98,8 +86,7 @@ Bez Helma zastosuj Role samodzielnie: konto usługi Runnera potrzebuje jej na po
 | `pods/attach` | create, get | Zapisywać zadanie oraz jego wstrzymania i wznowienia na stdin poda |
 | `persistentvolumeclaims` | get | Czytać tryby dostępu claimu, dla `RTE_JOB_MOUNTS` (własny pod czyta przez `pods` get) |
 
-[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) tworzy konto usługi
-`af-runner`, tę Role i jej powiązanie. Zastosuj go w przestrzeni nazw Runnera i podów jego zadań:
+[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) tworzy konto usługi `af-runner`, tę Role i jej powiązanie. Zastosuj go w przestrzeni nazw Runnera i podów jego zadań:
 
 ```bash
 kubectl apply -n <namespace> \
@@ -148,17 +135,13 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-Claim `af-runner` tworzysz sam. Wolumen przechowuje spool i pamięć podręczną plików, więc zrestartowany Runner odnajduje pody swoich zadań i czyta dalej.
-Prywatne obrazy biorą `RTE_IMAGE_PULL_SECRETS`, nazwy sekretów pobierania obrazów zadań oddzielone przecinkami.
+Claim `af-runner` tworzysz sam. Wolumen przechowuje spool i pamięć podręczną plików, więc zrestartowany Runner odnajduje pody swoich zadań i czyta dalej. Prywatne obrazy biorą `RTE_IMAGE_PULL_SECRETS`, nazwy sekretów pobierania obrazów zadań oddzielone przecinkami.
 
 ---
 
 ## Wolumeny Runnera w zadaniach
 
-Od 7.9.0 `RTE_JOB_MOUNTS` daje podowi każdego zadania ścieżki własnych wolumenów Runnera, tak jak daje foldery hosta na [Dockerze](docker.html#host-folders-in-the-jobs).
-
-Przyjmuje te same wpisy `runner:job[:ro|rw]`, z pierwszą ścieżką na jednym z wolumenów poda Runnera. Pod każdego zadania montuje ten wolumen pod
-drugą ścieżką, z subPath dla folderu poniżej montowania Runnera, tylko do odczytu, chyba że `rw`. Podaj Runnerowi też nazwę jego poda:
+Od 7.9.0 `RTE_JOB_MOUNTS` daje podowi każdego zadania ścieżki własnych wolumenów Runnera, tak jak daje foldery hosta na [Dockerze](docker.html#host-folders-in-the-jobs). Przyjmuje te same wpisy `runner:job[:ro|rw]`, z pierwszą ścieżką na jednym z wolumenów poda Runnera. Pod każdego zadania montuje ten wolumen pod drugą ścieżką, z subPath dla folderu poniżej montowania Runnera, tylko do odczytu, chyba że `rw`. Podaj Runnerowi też nazwę jego poda:
 
 ```yaml
 env:
@@ -168,8 +151,7 @@ env:
     valueFrom: { fieldRef: { fieldPath: metadata.name } }
 ```
 
-Runner czyta swój pod (`POD_NAME`, w przeciwnym razie nazwę hosta) i claimy swoich wolumenów raz, przy pierwszym zadaniu. Wolumen może być
-persistentVolumeClaim, sekretem lub configMapą, a od niego zależy, co dostaje pod każdego zadania:
+Runner czyta swój pod (`POD_NAME`, w przeciwnym razie nazwę hosta) i claimy swoich wolumenów raz, przy pierwszym zadaniu. Wolumen może być persistentVolumeClaim, sekretem lub configMapą, a od niego zależy, co dostaje pod każdego zadania:
 
 | Wolumen | Co dostaje pod zadania |
 |---|---|
@@ -177,7 +159,6 @@ persistentVolumeClaim, sekretem lub configMapą, a od niego zależy, co dostaje 
 | Claim `ReadWriteMany` lub `ReadOnlyMany` | Claim, na dowolnym węźle |
 | Sekret lub configMapa | Ten sam sekret lub configMapę, tak jak ma je pod Runnera |
 
-`fsGroup` Runnera trafia razem z nimi do podów zadań, więc ich pliki czytają się tak jak dla Runnera. Pod montuje tylko wolumeny swojej
-przestrzeni nazw, więc z `RTE_JOB_MOUNTS` pody zadań zostają w przestrzeni Runnera: Runner, którego `RTE_NAMESPACE` wskazuje inną, nie startuje.
+`fsGroup` Runnera trafia razem z nimi do podów zadań, więc ich pliki czytają się tak jak dla Runnera. Pod montuje tylko wolumeny swojej przestrzeni nazw, więc z `RTE_JOB_MOUNTS` pody zadań zostają w przestrzeni Runnera: Runner, którego `RTE_NAMESPACE` wskazuje inną, nie startuje.
 
 Claimu `ReadWriteOncePod`, emptyDir, hostPath ani montowania z subPathExpr nie można współdzielić, a zadanie kończy się błędem i mówi dlaczego.

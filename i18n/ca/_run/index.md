@@ -3,7 +3,7 @@ layout: default
 title: Com s'executa una tasca
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Com s'executa una tasca
@@ -29,8 +29,7 @@ Un formulari llançat es converteix en una tasca, i la tasca fa tres passos des 
 2. **El runner** : el runner propi d'AnsibleForms per a playbooks i workflows, o AWX, AAP, Ascender, Jenkins, Rundeck o Semaphore
 3. **El contenidor** : el runner d'AnsibleForms inicia per a la tasca un contenidor de la imatge d'un entorn d'execució, que s'elimina en acabar
 
-El controlador no executa cap playbook ell mateix. El runner de Node, obsolet, executa en canvi cada playbook al seu propi contenidor,
-la imatge del qual és llavors l'entorn d'execució, i un runner d'un altre producte executa les seves plantilles i tasques com ho fa aquell producte.
+El controlador no executa cap playbook ell mateix. El runner de Node, obsolet, executa en canvi cada playbook al seu propi contenidor, la imatge del qual és llavors l'entorn d'execució, i un runner d'un altre producte executa les seves plantilles i tasques com ho fa aquell producte.
 
 ---
 

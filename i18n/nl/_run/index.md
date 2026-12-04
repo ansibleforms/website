@@ -3,7 +3,7 @@ layout: default
 title: Hoe een job draait
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Hoe een job draait
@@ -29,8 +29,7 @@ Een gestart formulier wordt een job, en de job zet drie stappen van de controlle
 2. **De runner** : de eigen runner van AnsibleForms voor playbooks en workflows, of AWX, AAP, Ascender, Jenkins, Rundeck of Semaphore
 3. **De container** : de runner van AnsibleForms start voor de job een container met het image van een runtime-omgeving, verwijderd aan het einde
 
-De controller draait zelf geen playbook. De Node-runner, verouderd, draait in plaats daarvan elk playbook in zijn eigen container, waarvan het image
-dan de runtime-omgeving is, en een runner van een ander product draait zijn templates en jobs zoals dat product dat doet.
+De controller draait zelf geen playbook. De Node-runner, verouderd, draait in plaats daarvan elk playbook in zijn eigen container, waarvan het image dan de runtime-omgeving is, en een runner van een ander product draait zijn templates en jobs zoals dat product dat doet.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Ustawienia
 parent: Runner AnsibleForms
 nav_order: 2
-translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
+translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
 ---
 
 # Ustawienia runnera
@@ -31,8 +31,7 @@ Te zmienne mówią, jak Runner spotyka się z kontrolerem; zawsze wymagany jest 
 | `RTE_NAME` | Jego nazwa wśród runnerów kontrolera (domyślnie `rte-<hostname>-<port>`) |
 | `RTE_URL` | Przychodzący: jego własny adres, ten, z którym łączy się kontroler |
 
-Runner wychodzący potrzebuje `CONTROLLER_URL`. Przychodzący z `CONTROLLER_URL` prosi o dołączenie i potrzebuje też `RTE_URL`; bez
-`CONTROLLER_URL` czeka, aż kontroler się z nim połączy.
+Runner wychodzący potrzebuje `CONTROLLER_URL`. Przychodzący z `CONTROLLER_URL` prosi o dołączenie i potrzebuje też `RTE_URL`; bez `CONTROLLER_URL` czeka, aż kontroler się z nim połączy.
 
 ---
 
@@ -53,8 +52,7 @@ Te zmienne mówią, gdzie i jak działają jego zadania.
 | `RTE_JOB_MOUNTS` | Foldery lub pliki, które dostaje kontener każdego zadania, `source:container[:ro\|rw]` oddzielone przecinkami, tylko do odczytu, chyba że `rw`. Źródło to własna ścieżka Runnera: zobacz [Foldery hosta w zadaniach](docker.html#host-folders-in-the-jobs), a na Kubernetesie [Wolumeny Runnera w zadaniach](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Ustawiony na Runnerze, dociera też do każdego zadania: dla bibliotek pythona zamontowanych przez `RTE_JOB_MOUNTS` |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` i `RTE_DRAIN_SECONDS` można też ustawić na stronie runnera, na karcie Ustawienia, tak jak dla
-runnera Node: wartość tam wygrywa ze zmienną (zobacz [Karta Ustawienia](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` i `RTE_DRAIN_SECONDS` można też ustawić na stronie runnera, na karcie Ustawienia, tak jak dla runnera Node: wartość tam wygrywa ze zmienną (zobacz [Karta Ustawienia](../../runners/runner-page.html#the-settings-tab)).
 
 ---
 

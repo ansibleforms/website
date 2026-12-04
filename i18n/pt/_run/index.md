@@ -3,7 +3,7 @@ layout: default
 title: Como corre uma tarefa
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Como corre uma tarefa
@@ -29,8 +29,7 @@ Um formulário lançado torna-se uma tarefa, e a tarefa percorre três passos do
 2. **O runner** : o runner próprio do AnsibleForms para playbooks e workflows, ou AWX, AAP, Ascender, Jenkins, Rundeck ou Semaphore
 3. **O contentor** : o runner do AnsibleForms inicia para a tarefa um contentor da imagem de um ambiente de execução, removido no fim
 
-O controlador não corre nenhum playbook ele próprio. O runner Node, obsoleto, corre cada playbook no seu próprio contentor, cuja
-imagem é então o ambiente de execução, e um runner de outro produto corre os seus templates e jobs como esse produto o faz.
+O controlador não corre nenhum playbook ele próprio. O runner Node, obsoleto, corre cada playbook no seu próprio contentor, cuja imagem é então o ambiente de execução, e um runner de outro produto corre os seus templates e jobs como esse produto o faz.
 
 ---
 

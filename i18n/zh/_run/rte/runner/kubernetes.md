@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: AnsibleForms 运行器
 nav_order: 4
-translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
+translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
 ---
 
 # Kubernetes 上的运行器
@@ -19,17 +19,11 @@ translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
 
 ## 它如何运行
 
-在 Kubernetes 上，每个作业都是 Runner 所在 namespace（或 `RTE_NAMESPACE` 指定的 namespace）中的一个 pod。
+在 Kubernetes 上，每个作业都是 Runner 所在 namespace（或 `RTE_NAMESPACE` 指定的 namespace）中的一个 pod。Runner 通过 Kubernetes API 创建作业的 pod，把作业写入 pod 的 stdin，并从其日志中读取作业的行。一个 init 容器从 Runner 自己的镜像（`RTE_RUNNER_IMAGE`，默认为 Runner 自身版本的镜像）复制 Runner 的二进制文件，由作业的 `RTE_IMAGE` 容器运行它。在 pod 中，Runner 在没有 `RTE_ENGINE` 时选择 `kubernetes` 引擎。
 
-Runner 通过 Kubernetes API 创建作业的 pod，把作业写入 pod 的 stdin，并从其日志中读取作业的行。
-一个 init 容器从 Runner 自己的镜像（`RTE_RUNNER_IMAGE`，默认为 Runner 自身版本的镜像）复制 Runner 的二进制文件，
-由作业的 `RTE_IMAGE` 容器运行它。在 pod 中，Runner 在没有 `RTE_ENGINE` 时选择 `kubernetes` 引擎。
+从 Runner 7.10.0 起，暂停或恢复也通过 pod 的 stdin 传递，pod 会保持其打开；不需要新的权限。由更早版本的 Runner 启动的作业已关闭其 pod 的 stdin，因此升级后无法暂停：它继续运行，暂停会被记录到日志。
 
-从 Runner 7.10.0 起，暂停或恢复也通过 pod 的 stdin 传递，pod 会保持其打开；不需要新的权限。
-由更早版本的 Runner 启动的作业已关闭其 pod 的 stdin，因此升级后无法暂停：它继续运行，暂停会被记录到日志。
-
-从 Runner 7.9.0 起，作业的 pod 符合 restricted Pod Security Standard：它们以 uid 和 gid 1000、非 root 身份运行，使用
-`RuntimeDefault` seccomp 配置文件，禁止权限提升并丢弃所有能力。强制执行该标准的 namespace 会接受它们。
+从 Runner 7.9.0 起，作业的 pod 符合 restricted Pod Security Standard：它们以 uid 和 gid 1000、非 root 身份运行，使用 `RuntimeDefault` seccomp 配置文件，禁止权限提升并丢弃所有能力。强制执行该标准的 namespace 会接受它们。
 
 ---
 
@@ -73,17 +67,11 @@ containers:
           mountPath: /home/node/.ssh         # in each job's pod
 ```
 
-除非 `containers.server.serviceAccountName` 指定了一个，chart 会添加 ServiceAccount `<release>-rte`，以及下文的
-[Role](#the-role) 及其 RoleBinding。在服务器 pod 中，只有 Runner 的容器获得服务账号的令牌，应用从不获得。作业的
-pod 使用 release 的 `imagePullSecrets`。chart 的 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) 中有其余内容。
+除非 `containers.server.serviceAccountName` 指定了一个，chart 会添加 ServiceAccount `<release>-rte`，以及下文的 [Role](#the-role) 及其 RoleBinding。在服务器 pod 中，只有 Runner 的容器获得服务账号的令牌，应用从不获得。作业的pod 使用 release 的 `imagePullSecrets`。chart 的 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) 中有其余内容。
 
-**它带来什么。** 每个作业都从一个干净的容器开始，从 7.9.0 起，表单可以指定其作业运行的镜像
-（`executionEnvironment`）。除非 `mounts` 列出了卷，否则作业的 pod 不挂载任何卷：其 playbook 只能看到作业带来的文件和
-其镜像中的内容。卷中的 SSH 密钥或变量文件通过 `mounts` 提供给它，或放在镜像或表单的凭据中。
+**它带来什么。** 每个作业都从一个干净的容器开始，从 7.9.0 起，表单可以指定其作业运行的镜像（`executionEnvironment`）。除非 `mounts` 列出了卷，否则作业的 pod 不挂载任何卷：其 playbook 只能看到作业带来的文件和其镜像中的内容。卷中的 SSH 密钥或变量文件通过 `mounts` 提供给它，或放在镜像或表单的凭据中。
 
-**从 Node 运行器升级。** 7.8.0 及以前的 chart 运行 Node 运行器，每个作业都在其容器中、在应用的卷上运行。在其仓库之外
-从该卷读取文件的 playbook，需要把这些文件放进其仓库或镜像，或在 `mounts` 中列出。升级前设置
-`containers.rte.podPerJob.enabled: false` 可保留 Node 运行器。
+**从 Node 运行器升级。** 7.8.0 及以前的 chart 运行 Node 运行器，每个作业都在其容器中、在应用的卷上运行。在其仓库之外从该卷读取文件的 playbook，需要把这些文件放进其仓库或镜像，或在 `mounts` 中列出。升级前设置 `containers.rte.podPerJob.enabled: false` 可保留 Node 运行器。
 
 ---
 
@@ -98,8 +86,7 @@ pod 使用 release 的 `imagePullSecrets`。chart 的 [README](https://github.co
 | `pods/attach` | create, get | 把作业及其暂停和恢复写入 pod 的 stdin |
 | `persistentvolumeclaims` | get | 为 `RTE_JOB_MOUNTS` 读取 claim 的访问模式（它自己的 pod 通过 `pods` get 读取） |
 
-[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) 创建服务账号
-`af-runner`、该 Role 及其绑定。请在 Runner 及其作业 pod 所在的 namespace 中应用它：
+[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) 创建服务账号 `af-runner`、该 Role 及其绑定。请在 Runner 及其作业 pod 所在的 namespace 中应用它：
 
 ```bash
 kubectl apply -n <namespace> \
@@ -148,17 +135,13 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-claim `af-runner` 需由您创建。该卷保存 spool 和文件缓存，因此重启后的 Runner 能找到其作业的 pod 并从停止处继续读取。
-私有镜像使用 `RTE_IMAGE_PULL_SECRETS`，即作业的镜像拉取 secret 的名称，以逗号分隔。
+claim `af-runner` 需由您创建。该卷保存 spool 和文件缓存，因此重启后的 Runner 能找到其作业的 pod 并从停止处继续读取。私有镜像使用 `RTE_IMAGE_PULL_SECRETS`，即作业的镜像拉取 secret 的名称，以逗号分隔。
 
 ---
 
 ## 作业中的 Runner 卷
 
-从 7.9.0 起，`RTE_JOB_MOUNTS` 为每个作业的 pod 提供 Runner 自己的卷中的路径，就像在 [Docker](docker.html#host-folders-in-the-jobs) 上提供主机目录一样。
-
-它接受相同的 `runner:job[:ro|rw]` 条目，第一个路径位于 Runner 的 pod 的某个卷上。每个作业的 pod 在第二个路径
-挂载该卷，对于 Runner 挂载点之下的目录使用 subPath，除非为 `rw` 否则只读。还要把 Runner 自己的 pod 名称告诉它：
+从 7.9.0 起，`RTE_JOB_MOUNTS` 为每个作业的 pod 提供 Runner 自己的卷中的路径，就像在 [Docker](docker.html#host-folders-in-the-jobs) 上提供主机目录一样。它接受相同的 `runner:job[:ro|rw]` 条目，第一个路径位于 Runner 的 pod 的某个卷上。每个作业的 pod 在第二个路径挂载该卷，对于 Runner 挂载点之下的目录使用 subPath，除非为 `rw` 否则只读。还要把 Runner 自己的 pod 名称告诉它：
 
 ```yaml
 env:
@@ -168,8 +151,7 @@ env:
     valueFrom: { fieldRef: { fieldPath: metadata.name } }
 ```
 
-Runner 在第一个作业时读取一次自己的 pod（`POD_NAME`，否则为其主机名）及其卷的 claim。卷可以是
-persistentVolumeClaim、secret 或 configMap，每个作业的 pod 得到什么取决于卷的类型：
+Runner 在第一个作业时读取一次自己的 pod（`POD_NAME`，否则为其主机名）及其卷的 claim。卷可以是persistentVolumeClaim、secret 或 configMap，每个作业的 pod 得到什么取决于卷的类型：
 
 | 卷 | 作业的 pod 得到什么 |
 |---|---|
@@ -177,7 +159,6 @@ persistentVolumeClaim、secret 或 configMap，每个作业的 pod 得到什么�
 | `ReadWriteMany` 或 `ReadOnlyMany` 的 claim | 该 claim，可在任意节点上 |
 | secret 或 configMap | 与 Runner 的 pod 相同的 secret 或 configMap |
 
-Runner 的 `fsGroup` 会随卷一起传给作业的 pod，使其文件的读取方式与 Runner 相同。pod 只能挂载其自身 namespace 中的卷，
-因此使用 `RTE_JOB_MOUNTS` 时，作业的 pod 留在 Runner 的 namespace 中：`RTE_NAMESPACE` 指定了其他 namespace 的 Runner 不会启动。
+Runner 的 `fsGroup` 会随卷一起传给作业的 pod，使其文件的读取方式与 Runner 相同。pod 只能挂载其自身 namespace 中的卷，因此使用 `RTE_JOB_MOUNTS` 时，作业的 pod 留在 Runner 的 namespace 中：`RTE_NAMESPACE` 指定了其他 namespace 的 Runner 不会启动。
 
 `ReadWriteOncePod` claim、emptyDir、hostPath 或带有 subPathExpr 的挂载无法共享，作业会失败并说明原因。

@@ -3,7 +3,7 @@ layout: default
 title: ビルダー
 parent: ランタイム環境
 nav_order: 3
-translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
+translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
 ---
 
 # RTE ビルダー
@@ -19,15 +19,9 @@ translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
 
 ## ビルダーとは
 
-RTE ビルダーは独立した小さな製品 [ansibleforms/builder](https://github.com/ansibleforms/builder) で、AnsibleForms の各リリースと同じバージョンでリリースされます。
+RTE ビルダーは独立した小さな製品 [ansibleforms/builder](https://github.com/ansibleforms/builder) で、AnsibleForms の各リリースと同じバージョンでリリースされます。ランナーと同じく **設定 > 接続 > ビルダー** で追加し、自分の名前とトークンでコントローラーに接続します。誰かがランタイム環境をビルドすると、コントローラーはその Dockerfile を書き、オンラインのビルダーにビルドを渡します。レジストリのログイン情報と署名鍵は、そのビルダー向けに封印されます。ビルダーは BuildKit でイメージをビルドしてプッシュし、求められれば署名して、ビルドのログを **ジョブ** ページのジョブとして送り返します。
 
-ランナーと同じく **設定 > 接続 > ビルダー** で追加し、自分の名前とトークンでコントローラーに接続します。
-誰かがランタイム環境をビルドすると、コントローラーはその Dockerfile を書き、オンラインのビルダーにビルドを渡します。
-レジストリのログイン情報と署名鍵は、そのビルダー向けに封印されます。ビルダーは BuildKit でイメージをビルドしてプッシュし、求められれば署名して、
-ビルドのログを **ジョブ** ページのジョブとして送り返します。
-
-プッシュ先は、ランタイム環境が指定するレジストリ（ [接続 > レジストリ](../registries.html) のいずれか）で、そのレジストリのアドレスと
-認証情報のログインを使います。レジストリの **TLS チェック** がオフの場合は、自己署名証明書のために、証明書を確認せずにプッシュと署名を行います。
+プッシュ先は、ランタイム環境が指定するレジストリ（ [接続 > レジストリ](../registries.html) のいずれか）で、そのレジストリのアドレスと認証情報のログインを使います。レジストリの **TLS チェック** がオフの場合は、自己署名証明書のために、証明書を確認せずにプッシュと署名を行います。
 
 ビルダーには、ランタイム環境を持つコントローラー（AnsibleForms 7.9.0 以降）が必要です。コントローラーのデータベースもリポジトリも読まず、プレイブックも実行しません。
 
@@ -43,8 +37,7 @@ RTE ビルダーは独立した小さな製品 [ansibleforms/builder](https://gi
 | Helm チャート | [Kubernetes 上のビルダー](../installation/kubernetes.html#a-builder-on-kubernetes) ：チャートのビルダーモード、 `builder.enabled` |
 | 手動 | 下記の [Docker](#docker) 、 [Docker Compose](#docker-compose) 、 [Podman](#podman) |
 
-インストーラーとチャートはビルダーに専用のトークンを与え、参加を申請させるか、参加トークンで参加させます。
-[コントローラーへの参加](#joining-the-controller) を参照してください。
+インストーラーとチャートはビルダーに専用のトークンを与え、参加を申請させるか、参加トークンで参加させます。 [コントローラーへの参加](#joining-the-controller) を参照してください。
 
 ---
 
@@ -75,8 +68,7 @@ docker run -d --name af-builder --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-参加を申請するビルダーには、16 文字以上の専用トークンを `RTE_TOKEN` に指定し、すぐに承認させるには `RTE_JOIN_TOKEN` も指定します。
-ビルダーの [README](https://github.com/ansibleforms/builder#readme) にも同じコマンドがあります。
+参加を申請するビルダーには、16 文字以上の専用トークンを `RTE_TOKEN` に指定し、すぐに承認させるには `RTE_JOIN_TOKEN` も指定します。ビルダーの [README](https://github.com/ansibleforms/builder#readme) にも同じコマンドがあります。
 
 ---
 
@@ -104,9 +96,7 @@ volumes:
 
 ## Podman
 
-root の Podman では、Docker と同じコマンドの `docker run` を `podman run` に置き換えてビルダーを実行します。
-
-rootless の Podman では、さらに二つのオプション `--user 0` と `--privileged` が必要です。
+root の Podman では、Docker と同じコマンドの `docker run` を `podman run` に置き換えてビルダーを実行します。rootless の Podman では、さらに二つのオプション `--user 0` と `--privileged` が必要です。
 
 ```bash
 podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
@@ -117,38 +107,25 @@ podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-rootless のコンテナーはすでにユーザー名前空間の中で動いており、そこでは rootlesskit がイメージの従属 ID を再びマッピングできません。そのため
-ビルダーはコンテナーの root として動き、buildkitd を直接起動します。この root はホストのユーザー自身の特権のない ID で、 `--privileged` は
-そのユーザーの名前空間の中でだけケーパビリティを与えます。コンテナーは、実行するユーザーがホスト上ですでに持っている以上のものを得ません。
-buildkitd は作業ボリューム上で `overlayfs` スナップショッターを使います。 `BUILDKIT_SNAPSHOTTER` で別のものを指定できます（ `native` は
-どこでも動きますが低速で、 `fuse-overlayfs` には `--device /dev/fuse` が必要です）。rootless の Podman では、
-[インストーラー](../installation/installer.html#a-builder) がこれらのオプションを自動で書き込みます。
+rootless のコンテナーはすでにユーザー名前空間の中で動いており、そこでは rootlesskit がイメージの従属 ID を再びマッピングできません。そのためビルダーはコンテナーの root として動き、buildkitd を直接起動します。この root はホストのユーザー自身の特権のない ID で、 `--privileged` はそのユーザーの名前空間の中でだけケーパビリティを与えます。コンテナーは、実行するユーザーがホスト上ですでに持っている以上のものを得ません。buildkitd は作業ボリューム上で `overlayfs` スナップショッターを使います。 `BUILDKIT_SNAPSHOTTER` で別のものを指定できます（ `native` はどこでも動きますが低速で、 `fuse-overlayfs` には `--device /dev/fuse` が必要です）。rootless の Podman では、 [インストーラー](../installation/installer.html#a-builder) がこれらのオプションを自動で書き込みます。
 
 ---
 
 ## amd64 と arm64
 
-ランタイム環境の `arch` は、ビルドの対象を示します。 `all` （既定）は amd64 と arm64 の両方に対応するイメージを一つ作ります。
-ビルダーはホスト自身のアーキテクチャをネイティブにビルドし、もう一方は QEMU でエミュレートします。ホストに一度登録しておく必要があります。
+ランタイム環境の `arch` は、ビルドの対象を示します。 `all` （既定）は amd64 と arm64 の両方に対応するイメージを一つ作ります。ビルダーはホスト自身のアーキテクチャをネイティブにビルドし、もう一方は QEMU でエミュレートします。ホストに一度登録しておく必要があります。
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-ホストの再起動後に再度実行するか、ホストとともに起動するようにしてください。そのアーキテクチャ用の wheel がないパッケージを pip がコンパイルする場合、
-エミュレートしたビルドは数倍遅くなることがよくあります。QEMU がない場合、それを必要とするビルドはその旨を伝えて停止します。ランタイム環境の
-`arch` をホスト自身のものにするか、QEMU を登録してください。Kubernetes では、ビルダーが動くノードに登録します。
-[ネイティブのビルダー](../installation/installer.html#a-native-builder) にはどれも不要です。その BuildKit が専用の QEMU エミュレーターを備えています。
+ホストの再起動後に再度実行するか、ホストとともに起動するようにしてください。そのアーキテクチャ用の wheel がないパッケージを pip がコンパイルする場合、エミュレートしたビルドは数倍遅くなることがよくあります。QEMU がない場合、それを必要とするビルドはその旨を伝えて停止します。ランタイム環境の `arch` をホスト自身のものにするか、QEMU を登録してください。Kubernetes では、ビルダーが動くノードに登録します。 [ネイティブのビルダー](../installation/installer.html#a-native-builder) にはどれも不要です。その BuildKit が専用の QEMU エミュレーターを備えています。
 
 ---
 
 ## Kubernetes
 
-Helm チャートのビルダーモードは、リリースごとにビルダーを一つ実行します。 [Kubernetes 上のビルダー](../installation/kubernetes.html#a-builder-on-kubernetes) を参照してください。
-
-ユーザー名前空間のため、その Pod には Pod Security レベルが **privileged** の名前空間が必要です。それが許されない場合は、BuildKit を
-独立したサービス（BuildKit プロジェクトの Helm チャートまたはマニフェスト）として実行し、 `BUILDKIT_HOST=tcp://buildkitd:1234`
-（ `builder.buildkitHost` ）でビルダーをそこに向けます。するとビルダーに特別なオプションは不要になり、その Pod は **restricted** レベルの要求どおりに動きます。
+Helm チャートのビルダーモードは、リリースごとにビルダーを一つ実行します。 [Kubernetes 上のビルダー](../installation/kubernetes.html#a-builder-on-kubernetes) を参照してください。ユーザー名前空間のため、その Pod には Pod Security レベルが **privileged** の名前空間が必要です。それが許されない場合は、BuildKit を独立したサービス（BuildKit プロジェクトの Helm チャートまたはマニフェスト）として実行し、 `BUILDKIT_HOST=tcp://buildkitd:1234` （ `builder.buildkitHost` ）でビルダーをそこに向けます。するとビルダーに特別なオプションは不要になり、その Pod は **restricted** レベルの要求どおりに動きます。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Come gira un job
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Come gira un job
@@ -29,8 +29,7 @@ Un modulo avviato diventa un job, e il job compie tre passi dal controller al pl
 2. **Il runner** : il runner proprio di AnsibleForms per playbook e workflow, oppure AWX, AAP, Ascender, Jenkins, Rundeck o Semaphore
 3. **Il container** : il runner di AnsibleForms avvia per il job un container dell'immagine di un ambiente di esecuzione, rimosso alla fine
 
-Il controller non esegue da solo nessun playbook. Il runner Node, deprecato, esegue invece ogni playbook nel proprio container, la cui
-immagine è allora l'ambiente di esecuzione, e un runner di un altro prodotto esegue i suoi template e job come fa quel prodotto.
+Il controller non esegue da solo nessun playbook. Il runner Node, deprecato, esegue invece ogni playbook nel proprio container, la cui immagine è allora l'ambiente di esecuzione, e un runner di un altro prodotto esegue i suoi template e job come fa quel prodotto.
 
 ---
 

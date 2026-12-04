@@ -3,7 +3,7 @@ layout: default
 title: Im Designer
 parent: Laufzeitumgebungen
 nav_order: 2
-translated_from: 7702e80c79412cf04087331d1d6bb4737b59598b
+translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
 ---
 
 # Laufzeitumgebungen im Designer
@@ -29,11 +29,9 @@ Ab 7.9.0 beschreiben Sie eine Laufzeitumgebung im Designer; ein [Builder](builde
 2. Öffnen Sie im Designer **Laufzeitumgebungen**, klicken Sie auf **Neue Laufzeitumgebung** und füllen Sie sie unter **Visuell** oder **YAML** aus.
 3. **Speichern**, dann **Push**, um sie ins Repository zu committen, und **Bauen**: der Build ist ein Job auf der Seite **Jobs**, mit Live-Log.
 
-Jede Laufzeitumgebung wird aus `ansibleforms-rte-base` des Releases der App gebaut. Eine mit dem Tag `app`, deren Image für ein älteres Release
-gebaut wurde, wird daher auf der Seite **Laufzeitumgebungen** als solche angezeigt, mit **Neu bauen**.
+Jede Laufzeitumgebung wird aus `ansibleforms-rte-base` des Releases der App gebaut. Eine mit dem Tag `app`, deren Image für ein älteres Release gebaut wurde, wird daher auf der Seite **Laufzeitumgebungen** als solche angezeigt, mit **Neu bauen**.
 
-Ein Formular lässt seine Jobs in einer Laufzeitumgebung mit erfolgreichem Build laufen, indem es sie nennt, `executionEnvironment: rte-netapp`, auf einem Runner,
-der jeden Job in einem eigenen Container ausführt (siehe [Seine Laufzeitumgebung](../forms/ansible.html#its-runtime-environment)).
+Ein Formular lässt seine Jobs in einer Laufzeitumgebung mit erfolgreichem Build laufen, indem es sie nennt, `executionEnvironment: rte-netapp`, auf einem Runner, der jeden Job in einem eigenen Container ausführt (siehe [Seine Laufzeitumgebung](../forms/ansible.html#its-runtime-environment)).
 
 ---
 
@@ -86,15 +84,10 @@ Jeder Schlüssel außer dem Namen kann entfallen; die Werkzeugleiste des Tabs **
 | `sbom` | `true` hängt dem Image eine Software-Stückliste (SBOM) an |
 | `sign` | `credential`: Anmeldedaten vom Typ **Signaturschlüssel**, mit denen der Builder das Image mit cosign 3 signiert; prüfen Sie es mit `cosign verify --key <public key>` von cosign 3 (cosign 2 liest seine Signaturen nicht) |
 
-Das Dockerfile, `ansible.cfg` und die Requirements-Dateien werden bei jedem Build neu geschrieben, aus der Definition und dem Release der App,
-und veralten im Repository daher nie. Der Tab **Dateien** zeigt sie so, wie der Builder sie erhält.
+Das Dockerfile, `ansible.cfg` und die Requirements-Dateien werden bei jedem Build neu geschrieben, aus der Definition und dem Release der App, und veralten im Repository daher nie. Der Tab **Dateien** zeigt sie so, wie der Builder sie erhält.
 
 ---
 
 ## Der Abschnitt Laufzeitumgebungen
 
-Der Abschnitt hat den Datei-Explorer und den Editor des Designers, wie die anderen.
-
-Der Explorer listet jede Definition auf, mit **Neue Laufzeitumgebung** in seiner Kopfzeile. Der Tab **Visuell** zeigt das **Basis-Image**, auf dem die
-Laufzeitumgebung gebaut wird, der Tab **YAML** hat die Schaltflächen des Texteditors, und **Validieren** prüft das geöffnete YAML. Die
-Historie einer Laufzeitumgebung ist die git-Historie ihrer Datei, jede Version mit ihrem Eintrag (siehe [Der Designer](../designer/)).
+Der Abschnitt hat den Datei-Explorer und den Editor des Designers, wie die anderen. Der Explorer listet jede Definition auf, mit **Neue Laufzeitumgebung** in seiner Kopfzeile. Der Tab **Visuell** zeigt das **Basis-Image**, auf dem die Laufzeitumgebung gebaut wird, der Tab **YAML** hat die Schaltflächen des Texteditors, und **Validieren** prüft das geöffnete YAML. Die Historie einer Laufzeitumgebung ist die git-Historie ihrer Datei, jede Version mit ihrem Eintrag (siehe [Der Designer](../designer/)).

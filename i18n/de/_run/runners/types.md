@@ -3,7 +3,7 @@ layout: default
 title: Runner-Typen
 parent: Runner
 nav_order: 1
-translated_from: c92c1e4038b729f5fb23c5fb33a6cfff1edd03de
+translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
 ---
 
 # Runner-Typen
@@ -12,8 +12,7 @@ translated_from: c92c1e4038b729f5fb23c5fb33a6cfff1edd03de
 Die Produkte, die ein Runner sein kann, ihre Adresse und Anmeldung
 {: .fs-6 .fw-300 }
 
-Der Schritt **Typ** bietet eine Auswahl pro Produkt, jede mit einem Hinweis; der von AnsibleForms lautet *Der eigene Runner von AnsibleForms,
-für Playbooks und Workflows*. AAP und Ascender werden als Runner vom Typ `awx` mit einer Variante (`aap` oder `ascender`) gespeichert, was auch der Config-Seed verwendet:
+Der Schritt **Typ** bietet eine Auswahl pro Produkt, jede mit einem Hinweis; der von AnsibleForms lautet *Der eigene Runner von AnsibleForms, für Playbooks und Workflows*. AAP und Ascender werden als Runner vom Typ `awx` mit einer Variante (`aap` oder `ascender`) gespeichert, was auch der Config-Seed verwendet:
 
 | Typ | Beispiel für die URI | Projekt | Authentifizierung |
 |---|---|---|---|
@@ -25,6 +24,4 @@ für Playbooks und Workflows*. AAP und Ascender werden als Runner vom Typ `awx` 
 | Rundeck | `https://rundeck.example.com` | Der Projektname | Das API-Token eines Benutzers |
 | Semaphore | `https://semaphore.example.com` | Die Projekt-ID, die Zahl in `/project/<id>` | Das API-Token eines Benutzers |
 
-Eine Adresse von AWX, AAP oder Ascender trägt ihren API-Pfad: `/api/v2` oder `/api/controller/v2` für AAP 2.5 und neuer.
-Ein AnsibleForms-Runner, als Typ `rte` gespeichert, ist der eigene von AnsibleForms: der [Runner](../rte/runner/), in Go geschrieben, der jeden Job
-in einem eigenen Container ausführt, oder der veraltete [Node-Runner](../rte/run.html), das AnsibleForms-Image, gestartet mit `AF_ROLE=rte`.
+Eine Adresse von AWX, AAP oder Ascender trägt ihren API-Pfad: `/api/v2` oder `/api/controller/v2` für AAP 2.5 und neuer. Ein AnsibleForms-Runner, als Typ `rte` gespeichert, ist der eigene von AnsibleForms: der [Runner](../rte/runner/), in Go geschrieben, der jeden Job in einem eigenen Container ausführt, oder der veraltete [Node-Runner](../rte/run.html), das AnsibleForms-Image, gestartet mit `AF_ROLE=rte`.

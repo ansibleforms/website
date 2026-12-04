@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
+translated_from: f8bf225eaa93fda3e1690b13b81d269ab51fddc3
 ---
 
 # Registri
@@ -27,8 +27,7 @@ Per gli amministratori: dai un nome ai registri di container in cui gli ambienti
 
 ## Come funziona
 
-Dalla 7.9.0 un **registro** è una connessione a sé, aggiunta in **Connessioni > Registri**, subito sotto **Repository**.
-Ha questi campi:
+Dalla 7.9.0 un **registro** è una connessione a sé, aggiunta in **Connessioni > Registri**, subito sotto **Repository**. Ha questi campi:
 
 | Campo | Cos'è |
 |---|---|
@@ -39,12 +38,9 @@ Ha questi campi:
 | Credenziale | Facoltativa: una credenziale di [Connessioni > Credenziali](credentials.html), di tipo **Registro di container**. Nessuna per un registro pubblico |
 | Abilitato | Attivo per impostazione predefinita. Disattivato, nulla viene costruito verso di esso né scaricato da esso, vedi [Disattivare un registro](#turning-a-registry-off) |
 
-Un registro si raggiunge sempre in https. Un indirizzo scritto con `https://` viene conservato senza, e ogni altro schema, `http://`
-compreso, viene rifiutato. Con **Verifica TLS** disattivata, un [builder](rte/builder.html) invia l'immagine e la firma senza verificare il
-certificato del registro, e nemmeno **Testa connessione** lo verifica.
+Un registro si raggiunge sempre in https. Un indirizzo scritto con `https://` viene conservato senza, e ogni altro schema, `http://` compreso, viene rifiutato. Con **Verifica TLS** disattivata, un [builder](rte/builder.html) invia l'immagine e la firma senza verificare il certificato del registro, e nemmeno **Testa connessione** lo verifica.
 
-Una credenziale **Registro di container** è solo un accesso: un utente e la sua password o il suo token, senza indirizzo. Il registro conserva
-l'indirizzo, così un solo accesso può servire più registri dello stesso servizio. Un registro non ha alcun segreto proprio.
+Una credenziale **Registro di container** è solo un accesso: un utente e la sua password o il suo token, senza indirizzo. Il registro conserva l'indirizzo, così un solo accesso può servire più registri dello stesso servizio. Un registro non ha alcun segreto proprio.
 
 Un [ambiente di esecuzione](rte/designer.html) indica il suo registro per nome, con il percorso dell'immagine al suo interno e il suo tag:
 
@@ -57,8 +53,7 @@ runner_rte:
       tag: app                 # the app's release, or a tag of your own
 ```
 
-Una build invia l'immagine all'indirizzo del registro con l'accesso della sua credenziale, e passa la sua verifica TLS al builder. Un job di un
-modulo che indica quell'ambiente di esecuzione (`executionEnvironment`) scarica l'immagine dallo stesso registro, con lo stesso accesso.
+Una build invia l'immagine all'indirizzo del registro con l'accesso della sua credenziale, e passa la sua verifica TLS al builder. Un job di un modulo che indica quell'ambiente di esecuzione (`executionEnvironment`) scarica l'immagine dallo stesso registro, con lo stesso accesso.
 
 ---
 
@@ -73,8 +68,7 @@ La pagina in **Connessioni > Registri** elenca ogni registro con queste colonne:
 | Indirizzo | Il suo host, con la porta e il percorso se ne ha |
 | Descrizione | A cosa serve |
 
-**Colonne** aggiunge **Usato da**, disattivata per impostazione predefinita: quanti ambienti di esecuzione lo indicano (vedi [Usato da](#used-by)).
-Nessuna colonna mostra un utente o una password: l'accesso è quello della sua credenziale, in **Connessioni > Credenziali**.
+**Colonne** aggiunge **Usato da**, disattivata per impostazione predefinita: quanti ambienti di esecuzione lo indicano (vedi [Usato da](#used-by)). Nessuna colonna mostra un utente o una password: l'accesso è quello della sua credenziale, in **Connessioni > Credenziali**.
 
 ---
 
@@ -88,9 +82,7 @@ Nessuna colonna mostra un utente o una password: l'accesso è quello della sua c
 | Connessione | **Indirizzo**, obbligatorio: `registry.example.com`, `ghcr.io/myorg`. **Verifica TLS**, attiva: disattivala per un certificato autofirmato |
 | Credenziali | **Credenziale**, facoltativa: una credenziale di tipo **Registro di container**. Vengono proposte solo queste; nessuna per un registro pubblico |
 
-Nel passaggio **Credenziali**, **Aggiungi credenziale** apre la finestra di dialogo di una nuova credenziale di tipo **Registro di container** (vedi
-[La pagina delle credenziali](credentials/list.html)) e la sceglie una volta salvata, così un registro e il suo accesso si possono aggiungere in una volta.
-Quella credenziale chiede un utente e la sua **Password o token**, e nessun indirizzo.
+Nel passaggio **Credenziali**, **Aggiungi credenziale** apre la finestra di dialogo di una nuova credenziale di tipo **Registro di container** (vedi [La pagina delle credenziali](credentials/list.html)) e la sceglie una volta salvata, così un registro e il suo accesso si possono aggiungere in una volta. Quella credenziale chiede un utente e la sua **Password o token**, e nessun indirizzo.
 
 ---
 
@@ -117,55 +109,35 @@ La pagina di un registro mostra i passaggi della sua finestra di dialogo come sc
 | Credenziali | La **Credenziale** con cui accede, una credenziale di Connessioni > Credenziali di tipo **Registro di container**, o nessuna per un registro pubblico |
 | Usato da | Gli ambienti di esecuzione inviati a esso, con il conteggio sulla scheda, vedi [Usato da](#used-by) |
 
-Ogni scheda ha il suo indirizzo, come `/settings/registries/<id>/used-by`, così un collegamento o un segnalibro la apre. La ricerca della riga del
-titolo filtra tutte le schede insieme. Un registro conservato in un [repository git](repositories/config-as-code.html) mostra quel repository
-in cima alla sua scheda **Dettagli**.
+Ogni scheda ha il suo indirizzo, come `/settings/registries/<id>/used-by`, così un collegamento o un segnalibro la apre. La ricerca della riga del titolo filtra tutte le schede insieme. Un registro conservato in un [repository git](repositories/config-as-code.html) mostra quel repository in cima alla sua scheda **Dettagli**.
 
-**Abilitato** e **Verifica TLS** sono campi come gli altri: segnano la pagina come modificata e vengono scritti da **Salva**. Nella scheda
-**Credenziali**, **Aggiungi credenziale** crea una nuova credenziale di tipo **Registro di container** e la sceglie. Una password o un token,
-una volta salvati, non vengono più mostrati: cambiali sulla credenziale.
+**Abilitato** e **Verifica TLS** sono campi come gli altri: segnano la pagina come modificata e vengono scritti da **Salva**. Nella scheda **Credenziali**, **Aggiungi credenziale** crea una nuova credenziale di tipo **Registro di container** e la sceglie. Una password o un token, una volta salvati, non vengono più mostrati: cambiali sulla credenziale.
 
 ---
 
 ## Usato da
 
-La scheda **Usato da** elenca gli ambienti di esecuzione del Designer il cui `registry` indica questo registro.
-
-Una riga apre quell'ambiente di esecuzione nel Designer. Quando non ce n'è nessuno, la scheda dice
-**Nessun ambiente di esecuzione è inviato a questo registro**. Finché ne elenca uno, il registro non si può eliminare.
+La scheda **Usato da** elenca gli ambienti di esecuzione del Designer il cui `registry` indica questo registro. Una riga apre quell'ambiente di esecuzione nel Designer. Quando non ce n'è nessuno, la scheda dice **Nessun ambiente di esecuzione è inviato a questo registro**. Finché ne elenca uno, il registro non si può eliminare.
 
 ---
 
 ## Testa connessione ed Elimina
 
-I pulsanti in alto a destra agiscono sul registro così come è salvato.
+I pulsanti in alto a destra agiscono sul registro così come è salvato. **Testa connessione** invia una richiesta all'API v2 del registro, `https://<host>/v2/`, con l'utente e la password o il token della sua credenziale. A un registro che chiede un token, questo viene prima chiesto con quell'accesso. Senza credenziale, basta un registro che risponda alla sua API. Il messaggio dice **Connessione &lt;name&gt; OK**, o perché non è riuscito: `the registry refused the login`, o `the registry needs a login: choose its credential`. Con **Verifica TLS** disattivata, il certificato non viene verificato.
 
-**Testa connessione** invia una richiesta all'API v2 del registro, `https://<host>/v2/`, con l'utente e la password o il token della sua credenziale.
-A un registro che chiede un token, questo viene prima chiesto con quell'accesso. Senza credenziale, basta un registro che
-risponda alla sua API. Il messaggio dice **Connessione &lt;name&gt; OK**, o perché non è riuscito: `the registry refused the login`, o
-`the registry needs a login: choose its credential`. Con **Verifica TLS** disattivata, il certificato non viene verificato.
-
-**Elimina** chiede prima, poi elimina il registro e torna alla lista. Viene rifiutato finché un ambiente di esecuzione lo indica,
-e li nomina uno per uno. La sua credenziale resta in **Connessioni > Credenziali**. Accanto a questi, **Salva** salva le schede Dettagli e Credenziali.
+**Elimina** chiede prima, poi elimina il registro e torna alla lista. Viene rifiutato finché un ambiente di esecuzione lo indica, e li nomina uno per uno. La sua credenziale resta in **Connessioni > Credenziali**. Accanto a questi, **Salva** salva le schede Dettagli e Credenziali.
 
 ---
 
 ## Disattivare un registro
 
-Un registro disattivato resta com'è, ma nulla lo usa finché non viene riattivato.
-
-Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da
-**Salva**. Finché è disattivato, la build di un ambiente di esecuzione che lo indica, un job la cui immagine viene scaricata da esso e il suo
-**Testa connessione** vengono rifiutati, ognuno con `The registry '<name>' is disabled`. Nessun altro registro prende mai il suo posto.
+Un registro disattivato resta com'è, ma nulla lo usa finché non viene riattivato. Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da **Salva**. Finché è disattivato, la build di un ambiente di esecuzione che lo indica, un job la cui immagine viene scaricata da esso e il suo **Testa connessione** vengono rifiutati, ognuno con `The registry '<name>' is disabled`. Nessun altro registro prende mai il suo posto.
 
 ---
 
 ## Credenziali in uso
 
-Una credenziale con cui accede un registro è in uso, come quella con cui si connette un database.
-
-Non si può eliminare né rinominare finché un registro la indica, e la scheda **Usato da** della sua pagina elenca i registri (vedi
-[Credenziali in uso](credentials.html#credentials-in-use)). Eliminare un registro lascia la sua credenziale com'è.
+Una credenziale con cui accede un registro è in uso, come quella con cui si connette un database. Non si può eliminare né rinominare finché un registro la indica, e la scheda **Usato da** della sua pagina elenca i registri (vedi [Credenziali in uso](credentials.html#credentials-in-use)). Eliminare un registro lascia la sua credenziale com'è.
 
 Un registro stesso non si può eliminare finché un ambiente di esecuzione lo indica: il rifiuto li nomina uno per uno. Indica prima lì un altro registro.
 
@@ -173,13 +145,7 @@ Un registro stesso non si può eliminare finché un ambiente di esecuzione lo in
 
 ## Chi gestisce i registri
 
-I registri seguono le opzioni di ruolo delle altre connessioni.
-
-La lista, la pagina di un registro e la sua API richiedono l'opzione di ruolo `showSettings` o `showConnectionsSettings`. Una credenziale
-**Registro di container** spetta a un admin modificarla e indicarla, come quella di un runner (vedi
-[Chi può modificare una credenziale](credentials.html#who-may-change-a-credential)): solo un admin può far accedere un registro con una di esse,
-o cambiare l'indirizzo di un registro che ne indica una, perché il suo accesso andrebbe allora a quell'indirizzo. Un altro utente può salvare di
-nuovo un registro con la credenziale che indica già.
+I registri seguono le opzioni di ruolo delle altre connessioni. La lista, la pagina di un registro e la sua API richiedono l'opzione di ruolo `showSettings` o `showConnectionsSettings`. Una credenziale **Registro di container** spetta a un admin modificarla e indicarla, come quella di un runner (vedi [Chi può modificare una credenziale](credentials.html#who-may-change-a-credential)): solo un admin può far accedere un registro con una di esse, o cambiare l'indirizzo di un registro che ne indica una, perché il suo accesso andrebbe allora a quell'indirizzo. Un altro utente può salvare di nuovo un registro con la credenziale che indica già.
 
 Un registro dichiarato nel [config seed](seed/) è in sola lettura nella sua pagina: modificalo invece nel file del seed.
 
@@ -187,10 +153,7 @@ Un registro dichiarato nel [config seed](seed/) è in sola lettura nella sua pag
 
 ## Il config seed
 
-Un seed dichiara i suoi registri in una sezione `registries:`, applicata dopo le credenziali che indicano.
-
-Ogni elemento ha un `name` e un `url` e, facoltativamente, una `description`, una `credential` di tipo registry, `tls_verify` (attivo se non
-indicato) ed `enabled` (`false` lo disattiva). La credenziale può venire dalla sezione `credentials` dello stesso seed o essere una creata nell'app:
+Un seed dichiara i suoi registri in una sezione `registries:`, applicata dopo le credenziali che indicano. Ogni elemento ha un `name` e un `url` e, facoltativamente, una `description`, una `credential` di tipo registry, `tls_verify` (attivo se non indicato) ed `enabled` (`false` lo disattiva). La credenziale può venire dalla sezione `credentials` dello stesso seed o essere una creata nell'app:
 
 ```yaml
 credentials:
@@ -217,11 +180,7 @@ Vedi l'[esempio](seed/example.html) completo e [Oggetti gestiti](seed/managed-ob
 
 ## In un repository git
 
-Un repository con l'uso **Registri** (`use_for_registries`) contiene i registri, come le altre connessioni che può contenere.
-
-Ogni voce di una lista `controller_registries:`, in qualsiasi file YAML di quel repository, è un elemento della sezione `registries:` del seed.
-Una voce la cui credenziale non c'è ancora resta in attesa, e viene riletta al prossimo pull delle credenziali. Una voce ancora indicata da un
-ambiente di esecuzione non può essere rimossa. Vedi [Configurazione in git](repositories/config-as-code.html#registries).
+Un repository con l'uso **Registri** (`use_for_registries`) contiene i registri, come le altre connessioni che può contenere. Ogni voce di una lista `controller_registries:`, in qualsiasi file YAML di quel repository, è un elemento della sezione `registries:` del seed. Una voce la cui credenziale non c'è ancora resta in attesa, e viene riletta al prossimo pull delle credenziali. Una voce ancora indicata da un ambiente di esecuzione non può essere rimossa. Vedi [Configurazione in git](repositories/config-as-code.html#registries).
 
 ---
 

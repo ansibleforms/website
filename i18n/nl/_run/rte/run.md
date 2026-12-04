@@ -3,7 +3,7 @@ layout: default
 title: De Node-runner
 parent: AnsibleForms-runner
 nav_order: 7
-translated_from: d172963057e8844518bb93c1fa8ff21de702666b
+translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
 ---
 
 # De Node-runner
@@ -23,19 +23,13 @@ Voor beheerders: de Node-runner draait door heel 7.x, maar een nieuwe runner is 
 
 ## Wat het is
 
-De Node-runner is de AnsibleForms-server gestart met `AF_ROLE=rte`, naast python en ansible, zonder webinterface.
-
-Hij is de eerste runner van AnsibleForms 7, en de enige die de verouderde databasemodus spreekt. Zijn image is de runtime-omgeving
-zelf: een van de [gepubliceerde images](images.html), `ansibleforms-rte-base`, `-core` of `-full`, of een die erop is gebouwd,
-en elk playbook draait in zijn container als kindproces. Hij is verouderd, en wordt in 8.0 samen met de databasemodus verwijderd.
+De Node-runner is de AnsibleForms-server gestart met `AF_ROLE=rte`, naast python en ansible, zonder webinterface. Hij is de eerste runner van AnsibleForms 7, en de enige die de verouderde databasemodus spreekt. Zijn image is de runtime-omgeving zelf: een van de [gepubliceerde images](images.html), `ansibleforms-rte-base`, `-core` of `-full`, of een die erop is gebouwd, en elk playbook draait in zijn container als kindproces. Hij is verouderd, en wordt in 8.0 samen met de databasemodus verwijderd.
 
 ---
 
 ## Hoe hij een job draait
 
-De Node-runner is een container die je zelf draait, naast de controller of in een ander netwerk: AnsibleForms maakt er nooit een aan. Hieronder
-zie je wat hij met de controller deelt, en wat er binnenin gebeurt vanaf het moment dat een formulier wordt gestart tot het proces van het
-playbook verdwenen is:
+De Node-runner is een container die je zelf draait, naast de controller of in een ander netwerk: AnsibleForms maakt er nooit een aan. Hieronder zie je wat hij met de controller deelt, en wat er binnenin gebeurt vanaf het moment dat een formulier wordt gestart tot het proces van het playbook verdwenen is:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afr-title afr-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -128,8 +122,7 @@ playbook verdwenen is:
 </svg>
 </div>
 
-Het diagram toont één socket per runner, welke kant hem ook opende: de controller belt een inkomende runner, een uitgaande runner belt de
-controller (zie [Modi](modes.html)). Zodra hij open is, gaan dezelfde berichten beide kanten op, en alleen de controller leest en schrijft de database.
+Het diagram toont één socket per runner, welke kant hem ook opende: de controller belt een inkomende runner, een uitgaande runner belt de controller (zie [Modi](modes.html)). Zodra hij open is, gaan dezelfde berichten beide kanten op, en alleen de controller leest en schrijft de database.
 
 **Wat erin zit.** Eén container, met wat nodig is om een playbook te draaien en niets meer:
 
@@ -140,8 +133,7 @@ controller (zie [Modi](modes.html)). Zodra hij open is, gaan dezelfde berichten 
 * **Python en ansible** : meegebracht door de imagelaag die je kiest (zie [De RTE-images](images.html#the-rte-images))
 * **De gebruiker** : de server en elk playbook draaien als `node` (uid 1000), nooit als root
 
-**Wat hij met de controller deelt.** Zijn token, en met `RTE_FILES=local` de bestanden van de controller. Met `RTE_FILES=transfer`, de standaard, komen de
-playbooks en inventories met elke job mee, en heeft de runner geen gedeelde schijf nodig:
+**Wat hij met de controller deelt.** Zijn token, en met `RTE_FILES=local` de bestanden van de controller. Met `RTE_FILES=transfer`, de standaard, komen de playbooks en inventories met elke job mee, en heeft de runner geen gedeelde schijf nodig:
 
 | Gedeeld met de controller | Wat de runner ermee doet |
 |---|---|
@@ -149,9 +141,7 @@ playbooks en inventories met elke job mee, en heeft de runner geen gedeelde schi
 | Het persistente volume, `/app/dist/persistent`, alleen met `RTE_FILES=local` | De playbookmap ([`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH)), of de playbookrepository die de worker onder [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) heeft gekloond, de inventories ([`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) en de inventoryrepositories) en de uploads. De runner schrijft de extravars-bestanden van de job in de playbookmap, dus koppel die met lees- en schrijfrechten |
 | De ssh-map, `/home/node/.ssh` | De privésleutel en de `known_hosts` die de ssh-verbindingen van het playbook gebruiken: koppel die van de controller, beheerd op de instellingenpagina's, of geef de runner een eigen |
 
-De runner kloont niets: een repository bereikt hem in de bestanden van een job, of op het volume dat hij met de controller deelt. Collecties, rollen en
-`ansible.cfg` komen uit de image, uit de mappen `/etc/ansible/collections`, `/etc/ansible/roles` en `/etc/ansible/ansible.cfg` als
-je ze daar koppelt (het Docker Compose-project doet dat), of uit een `ansible.cfg` naast de playbooks.
+De runner kloont niets: een repository bereikt hem in de bestanden van een job, of op het volume dat hij met de controller deelt. Collecties, rollen en `ansible.cfg` komen uit de image, uit de mappen `/etc/ansible/collections`, `/etc/ansible/roles` en `/etc/ansible/ansible.cfg` als je ze daar koppelt (het Docker Compose-project doet dat), of uit een `ansible.cfg` naast de playbooks.
 
 **Het leven van een job.** De nummers hieronder zijn de nummers in het diagram, voor een playbookformulier dat vanuit de browser of de API wordt gestart:
 
@@ -182,26 +172,13 @@ je ze daar koppelt (het Docker Compose-project doet dat), of uit een `ansible.cf
 8. **Volgen** : de browser praat nooit met de runner: de formulierpagina leest de job elke 2 seconden opnieuw via de controller, en de pagina Jobs
    volgt hem live terwijl de controller elk item opslaat
 
-**Een verbroken socket.** Het playbook gaat door. De runner belt opnieuw (uitgaand), of een controller-node belt hem opnieuw (inkomend), en stuurt opnieuw wat
-de controller nog niet had bevestigd: de controller slaat over wat hij al had opgeslagen, zodat geen regel verloren gaat of twee keer wordt opgeslagen. Dat geldt zolang de socket
-binnen twee minuten terug is: de controller schrijft de heartbeat van de runner alleen zolang zijn socket open is, en zodra die heartbeat twee minuten
-oud is, beëindigt de worker de lopende jobs van de runner als verlaten, ook als hun playbooks nog draaien. Houd de spool
-([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) op een volume, zodat een herstarte runner nog verstuurt wat hij had bewaard. Een
-playbook dat draaide toen zijn runner herstartte, kan niet doorgaan: de controller beëindigt zijn job als verlaten wanneer de runner zonder hem terugkomt.
+**Een verbroken socket.** Het playbook gaat door. De runner belt opnieuw (uitgaand), of een controller-node belt hem opnieuw (inkomend), en stuurt opnieuw wat de controller nog niet had bevestigd: de controller slaat over wat hij al had opgeslagen, zodat geen regel verloren gaat of twee keer wordt opgeslagen. Dat geldt zolang de socket binnen twee minuten terug is: de controller schrijft de heartbeat van de runner alleen zolang zijn socket open is, en zodra die heartbeat twee minuten oud is, beëindigt de worker de lopende jobs van de runner als verlaten, ook als hun playbooks nog draaien. Houd de spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) op een volume, zodat een herstarte runner nog verstuurt wat hij had bewaard. Een playbook dat draaide toen zijn runner herstartte, kan niet doorgaan: de controller beëindigt zijn job als verlaten wanneer de runner zonder hem terugkomt.
 
-**Afbreken.** Een afbreking zet de afbreekvlag van de job, en de controller-node die de socket van de runner vasthoudt, stuurt binnen twee seconden `cancel`. De runner
-stuurt `SIGTERM` naar de procesgroep van het playbook, zodat `ansible-playbook` en elke fork die het startte samen stoppen, en de job eindigt
-als `aborted`. Een cancel die vóór zijn job aankomt, wordt een minuut bewaard, en de job start dan afgebroken.
+**Afbreken.** Een afbreking zet de afbreekvlag van de job, en de controller-node die de socket van de runner vasthoudt, stuurt binnen twee seconden `cancel`. De runner stuurt `SIGTERM` naar de procesgroep van het playbook, zodat `ansible-playbook` en elke fork die het startte samen stoppen, en de job eindigt als `aborted`. Een cancel die vóór zijn job aankomt, wordt een minuut bewaard, en de job start dan afgebroken.
 
-**Opruimen.** Zodra het proces eindigt, wat de uitkomst ook is, verwijdert de runner beide extravars-bestanden (een formulier met `keepExtravars`
-houdt het zichtbare, nooit het verborgen), het artifactsbestand in `/tmp`, het joblogbestand en de eigen map met bestanden van de job. Het
-einde wordt één keer opgeslagen: een tweede schrijver, zoals de controller die een job laat mislukken die de runner al had beëindigd, verandert niets.
+**Opruimen.** Zodra het proces eindigt, wat de uitkomst ook is, verwijdert de runner beide extravars-bestanden (een formulier met `keepExtravars` houdt het zichtbare, nooit het verborgen), het artifactsbestand in `/tmp`, het joblogbestand en de eigen map met bestanden van de job. Het einde wordt één keer opgeslagen: een tweede schrijver, zoals de controller die een job laat mislukken die de runner al had beëindigd, verandert niets.
 
-**Eén proces per job, niet één container per job.** AWX en AAP starten voor elke job een nieuwe pod of container vanuit een execution environment-image.
-De Node-runner start niets: zijn container draait al, en elke job is een kindproces daarin. Een job start
-zonder een image te pullen of een pod te schedulen, en AnsibleForms heeft geen rechten op je container-engine of cluster nodig. Daar staat tegenover dat de
-playbooks die op één Node-runner draaien zijn CPU, geheugen, `/tmp`, thuismap en python delen: geef de container genoeg resources voor
-`RTE_MAX_JOBS` playbooks met hun forks. Wijzig de image om te veranderen wat een playbook kan gebruiken, niet de job.
+**Eén proces per job, niet één container per job.** AWX en AAP starten voor elke job een nieuwe pod of container vanuit een execution environment-image. De Node-runner start niets: zijn container draait al, en elke job is een kindproces daarin. Een job start zonder een image te pullen of een pod te schedulen, en AnsibleForms heeft geen rechten op je container-engine of cluster nodig. Daar staat tegenover dat de playbooks die op één Node-runner draaien zijn CPU, geheugen, `/tmp`, thuismap en python delen: geef de container genoeg resources voor `RTE_MAX_JOBS` playbooks met hun forks. Wijzig de image om te veranderen wat een playbook kan gebruiken, niet de job.
 
 ---
 
@@ -234,14 +211,9 @@ Een runner in een socketmodus, `outbound` of `inbound`, leest ook deze, en geen 
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Met `transfer`: hoeveel ruimte die mappen mogen innemen, standaard `1024`; de mappen die het langst geleden zijn gebruikt gaan eerst, en `0` bewaart er geen |
 | [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | Gelezen door de controller, niet door de runner: de grootste map die hij met `transfer` verstuurt, standaard `512` |
 
-`CONTROLLER_URL` en `CONTROLLER_TLS_VERIFY` zijn nieuw in 7.8.0: een runner van een oudere release leest `APP_URL` en `APP_TLS_VERIFY`.
-De oude namen zijn verouderd sinds 7.8.0 en verdwijnen in 8.0. Een runner leest er nog een als de nieuwe naam niet is ingesteld, met een
-waarschuwing bij het starten, en de nieuwe naam wint als beide zijn ingesteld.
+`CONTROLLER_URL` en `CONTROLLER_TLS_VERIFY` zijn nieuw in 7.8.0: een runner van een oudere release leest `APP_URL` en `APP_TLS_VERIFY`. De oude namen zijn verouderd sinds 7.8.0 en verdwijnen in 8.0. Een runner leest er nog een als de nieuwe naam niet is ingesteld, met een waarschuwing bij het starten, en de nieuwe naam wint als beide zijn ingesteld.
 
-Op een runner in een socketmodus kunnen `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `RTE_FILES` en `RTE_CACHE_MB` ook op zijn runnerpagina worden ingesteld,
-onder het tabblad Instellingen: een waarde daar wint van de variabele, die dan alleen een leeg gelaten veld invult (zie
-[Het tabblad Instellingen](../runners/runner-page.html#the-settings-tab)). Een waarde buiten het bereik wordt op haar grens gebracht, en de runner meldt dat
-bij het starten.
+Op een runner in een socketmodus kunnen `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `RTE_FILES` en `RTE_CACHE_MB` ook op zijn runnerpagina worden ingesteld, onder het tabblad Instellingen: een waarde daar wint van de variabele, die dan alleen een leeg gelaten veld invult (zie [Het tabblad Instellingen](../runners/runner-page.html#the-settings-tab)). Een waarde buiten het bereik wordt op haar grens gebracht, en de runner meldt dat bij het starten.
 
 Een runner in databasemodus (verouderd) leest in plaats daarvan de database-instellingen, en registreert zichzelf:
 
@@ -252,16 +224,13 @@ Een runner in databasemodus (verouderd) leest in plaats daarvan de database-inst
 | [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) | Verouderd in 7.3.0, samen met de databasemodus: een runner in socketmodus wordt in plaats daarvan lid met een jointoken. `1` (standaard): de runner voegt zichzelf bij het starten toe onder **Verbindingen > Runners**, en de eerste wordt de standaardrunner. `0`: voeg hem daar zelf toe, of in de [configuratie-seed](../seed/) |
 | [`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) | De eigen waarde van de controller, alleen nodig om zichzelf te registreren (het token van de runner wordt versleuteld opgeslagen); laat het weg met `RTE_REGISTER=0` |
 
-In databasemodus registreert de runner zonder `RTE_URL` zijn IP-adres en poort onder de naam `rte-<hostname>-<port>`, die veranderen wanneer
-de container opnieuw wordt aangemaakt: stel `RTE_URL` in productie in. De worker verwijdert een runner die hij zelf heeft geregistreerd 10 minuten na zijn
-laatste heartbeat.
+In databasemodus registreert de runner zonder `RTE_URL` zijn IP-adres en poort onder de naam `rte-<hostname>-<port>`, die veranderen wanneer de container opnieuw wordt aangemaakt: stel `RTE_URL` in productie in. De worker verwijdert een runner die hij zelf heeft geregistreerd 10 minuten na zijn laatste heartbeat.
 
 ---
 
 ## Hem starten
 
-De runner draait de playbooks, dus hij heeft zijn ssh-map nodig, met de privésleutel en de `known_hosts` die de playbooks gebruiken, en een persistente
-map voor zijn spool en de bestanden die de controller stuurt. Kies de modus:
+De runner draait de playbooks, dus hij heeft zijn ssh-map nodig, met de privésleutel en de `known_hosts` die de playbooks gebruiken, en een persistente map voor zijn spool en de bestanden die de controller stuurt. Kies de modus:
 
 <div class="af-tabs" data-tab-group="rtemode">
 <div class="af-tab-list" role="tablist">
@@ -282,11 +251,7 @@ docker run -d --name rte-dmz --restart unless-stopped --stop-timeout 40 \
   ghcr.io/ansibleforms/ansibleforms-rte-full:7
 ```
 
-Hij belt de controller en vraagt om lid te worden: **Verbindingen > Runners** toont de runner `rte-dmz` als wachtend op goedkeuring, en zijn log toont
-de vingerafdruk van zijn token. Controleer dat de beoordeling dezelfde vingerafdruk toont, en klik dan op **Goedkeuren** (zie
-[Een runner goedkeuren](../runners/list.html#approving-a-runner)): vanaf dan krijgt hij jobs, en meldt hij zich aan met zijn eigen `RTE_TOKEN`.
-Voeg voor een onbeheerde start `-e RTE_JOIN_TOKEN=<a join token, afj_...>` toe, dat hem meteen goedkeurt. Niets hoeft deze
-host te bereiken: publiceer geen poort. Alleen `/live`, `/ready` en `/metrics` luisteren op zijn `PORT`, voor de probes.
+Hij belt de controller en vraagt om lid te worden: **Verbindingen > Runners** toont de runner `rte-dmz` als wachtend op goedkeuring, en zijn log toont de vingerafdruk van zijn token. Controleer dat de beoordeling dezelfde vingerafdruk toont, en klik dan op **Goedkeuren** (zie [Een runner goedkeuren](../runners/list.html#approving-a-runner)): vanaf dan krijgt hij jobs, en meldt hij zich aan met zijn eigen `RTE_TOKEN`. Voeg voor een onbeheerde start `-e RTE_JOIN_TOKEN=<a join token, afj_...>` toe, dat hem meteen goedkeurt. Niets hoeft deze host te bereiken: publiceer geen poort. Alleen `/live`, `/ready` en `/metrics` luisteren op zijn `PORT`, voor de probes.
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="inbound" markdown="1" hidden>
@@ -321,16 +286,12 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Of voeg dezelfde twee met de hand toe: de referentie onder **Verbindingen > Inloggegevens**, type AnsibleForms, en de runner onder
-**Verbindingen > Runners**, type AnsibleForms, modus **Inkomend**, met die referentie. Om de runner in plaats daarvan te laten vragen om lid te worden, start je hem met
-`CONTROLLER_URL` en `RTE_URL`, en keur je hem goed onder **Verbindingen > Runners** (zie [Inkomend](modes.html#inbound)).
+Of voeg dezelfde twee met de hand toe: de referentie onder **Verbindingen > Inloggegevens**, type AnsibleForms, en de runner onder **Verbindingen > Runners**, type AnsibleForms, modus **Inkomend**, met die referentie. Om de runner in plaats daarvan te laten vragen om lid te worden, start je hem met `CONTROLLER_URL` en `RTE_URL`, en keur je hem goed onder **Verbindingen > Runners** (zie [Inkomend](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>
 
-Verouderd sinds 7.3.0 en verwijderd in 8.0.0. De runner draait de playbooks vanaf zijn eigen schijf, dus koppel ook het persistente volume van de controller
-(playbooks, repositories, uploads) en zijn ssh-map erop. Een Docker-voorbeeld, met de controller bereikbaar als `ansibleforms` op
-hetzelfde netwerk:
+Verouderd sinds 7.3.0 en verwijderd in 8.0.0. De runner draait de playbooks vanaf zijn eigen schijf, dus koppel ook het persistente volume van de controller (playbooks, repositories, uploads) en zijn ssh-map erop. Een Docker-voorbeeld, met de controller bereikbaar als `ansibleforms` op hetzelfde netwerk:
 
 ```bash
 docker run -d --name rte --network ansibleforms \
@@ -345,13 +306,9 @@ docker run -d --name rte --network ansibleforms \
 </div>
 </div>
 
-Houd een inkomende runner buiten het openbare netwerk: zijn socket antwoordt iedereen die het token heeft. `docker stop` wacht maar 10 seconden voordat
-het een container afschiet, dus geef de runner een langere stoptime-out (`--stop-timeout`, of `stop_grace_period` in compose) of verlaag
-`RTE_DRAIN_SECONDS`. Kubernetes wacht standaard 30 seconden.
+Houd een inkomende runner buiten het openbare netwerk: zijn socket antwoordt iedereen die het token heeft. `docker stop` wacht maar 10 seconden voordat het een container afschiet, dus geef de runner een langere stoptime-out (`--stop-timeout`, of `stop_grace_period` in compose) of verlaag `RTE_DRAIN_SECONDS`. Kubernetes wacht standaard 30 seconden.
 
-Het [installatieprogramma](../installation/installer.html) zet een runner op een eigen server op, de [Runner](runner/) met Docker of Podman,
-of een Node-runner [zonder containers](../installation/native.html), en drukt de vingerafdruk af waarmee je hem goedkeurt. Volg
-[Een ander datacenter](another-datacenter.html) om een runner met de hand in een ander datacenter op te zetten.
+Het [installatieprogramma](../installation/installer.html) zet een runner op een eigen server op, de [Runner](runner/) met Docker of Podman, of een Node-runner [zonder containers](../installation/native.html), en drukt de vingerafdruk af waarmee je hem goedkeurt. Volg [Een ander datacenter](another-datacenter.html) om een runner met de hand in een ander datacenter op te zetten.
 
 ---
 
@@ -367,5 +324,4 @@ De Node-runner van 7.0 tot en met 7.2, zonder `RTE_MODE`, draait door heel 7.x e
   die hij elke 2 seconden leest, en een aanroep `/cancel`
 * **Hij leest de bestanden van het volume van de controller** : hij heeft dezelfde schijf nodig als de controller, zoals bij `RTE_FILES=local`
 
-Zijn pagina heeft geen van de velden van het [tabblad Instellingen](../runners/runner-page.html#the-settings-tab): hij leest zijn eigen variabelen. Zie
-[Modi](modes.html#database-deprecated) om hem naar een socketmodus te verplaatsen.
+Zijn pagina heeft geen van de velden van het [tabblad Instellingen](../runners/runner-page.html#the-settings-tab): hij leest zijn eigen variabelen. Zie [Modi](modes.html#database-deprecated) om hem naar een socketmodus te verplaatsen.

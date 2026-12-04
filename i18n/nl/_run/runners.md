@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
+translated_from: 4a56980b3c0e7e8b4e7cf33c1a7946f16b582735
 ---
 
 # Runners
@@ -35,8 +35,7 @@ Voor beheerders: voeg de runners toe waarop je jobs draaien, kies de standaard v
 
 ## Hoe het werkt
 
-Sinds versie 7 draait de app zelf niets: elke job draait op een **runner**, toegevoegd onder **Verbindingen > Runners**.
-Het type van een formulier bepaalt welk type runner het nodig heeft:
+Sinds versie 7 draait de app zelf niets: elke job draait op een **runner**, toegevoegd onder **Verbindingen > Runners**. Het type van een formulier bepaalt welk type runner het nodig heeft:
 
 | Formuliertype | Draait op een runner van het type | Wat er draait |
 |---|---|---|
@@ -46,10 +45,7 @@ Het type van een formulier bepaalt welk type runner het nodig heeft:
 | `rundeck` | Rundeck | Een Rundeck-job |
 | `jenkins` | Jenkins | Een Jenkins-job |
 
-Een formulier van het type `workflow` of `subform` heeft geen eigen runner: elke node van een [workflow](workflows/) kiest zijn eigen runner. Een node
-met een `runner:` draait op die runner (die van AnsibleForms, of een template of job op AWX, Semaphore, Rundeck of Jenkins), elke andere op
-de standaardrunner van AnsibleForms, zodat de nodes van één job op verschillende runners kunnen draaien. Het formulier `multistep`, verouderd sinds 7 en
-vervangen door workflows, werkt op dezelfde manier: elk van zijn stappen draait op de runner die het eigen type nodig heeft.
+Een formulier van het type `workflow` of `subform` heeft geen eigen runner: elke node van een [workflow](workflows/) kiest zijn eigen runner. Een node met een `runner:` draait op die runner (die van AnsibleForms, of een template of job op AWX, Semaphore, Rundeck of Jenkins), elke andere op de standaardrunner van AnsibleForms, zodat de nodes van één job op verschillende runners kunnen draaien. Het formulier `multistep`, verouderd sinds 7 en vervangen door workflows, werkt op dezelfde manier: elk van zijn stappen draait op de runner die het eigen type nodig heeft.
 
 Een formulier kiest zijn runner op een van twee manieren:
 
@@ -59,6 +55,5 @@ Een formulier kiest zijn runner op een van twee manieren:
 - **Als standaard**: een formulier dat geen runner noemt, draait op de standaardrunner van zijn type. Zonder standaardrunner mislukt de job
   met een bericht dat zegt welk type runner je moet toevoegen.
 
-Een runner die onder **Verbindingen > Runners** is uitgeschakeld, krijgt geen job, niet op naam en niet als standaard: de job mislukt en zegt dat je hem moet inschakelen
-of een andere runner moet noemen (zie [Standaard en Ingeschakeld](runners/list.html#default-and-enabled)).
+Een runner die onder **Verbindingen > Runners** is uitgeschakeld, krijgt geen job, niet op naam en niet als standaard: de job mislukt en zegt dat je hem moet inschakelen of een andere runner moet noemen (zie [Standaard en Ingeschakeld](runners/list.html#default-and-enabled)).
 

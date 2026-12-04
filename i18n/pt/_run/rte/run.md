@@ -3,7 +3,7 @@ layout: default
 title: O runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: d172963057e8844518bb93c1fa8ff21de702666b
+translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
 ---
 
 # O runner Node
@@ -23,19 +23,13 @@ Para administradores: o runner Node corre durante toda a 7.x, mas um runner novo
 
 ## O que é
 
-O runner Node é o servidor do AnsibleForms arrancado com `AF_ROLE=rte`, ao lado de python e ansible, sem interface web.
-
-É o primeiro runner do AnsibleForms 7, e o único que fala o modo base de dados obsoleto. A sua imagem é o próprio ambiente de
-execução: uma das [imagens publicadas](images.html), `ansibleforms-rte-base`, `-core` ou `-full`, ou uma construída sobre elas,
-e cada playbook corre dentro do seu contentor como processo filho. Está obsoleto, e é removido na 8.0 juntamente com o modo base de dados.
+O runner Node é o servidor do AnsibleForms arrancado com `AF_ROLE=rte`, ao lado de python e ansible, sem interface web. É o primeiro runner do AnsibleForms 7, e o único que fala o modo base de dados obsoleto. A sua imagem é o próprio ambiente de execução: uma das [imagens publicadas](images.html), `ansibleforms-rte-base`, `-core` ou `-full`, ou uma construída sobre elas, e cada playbook corre dentro do seu contentor como processo filho. Está obsoleto, e é removido na 8.0 juntamente com o modo base de dados.
 
 ---
 
 ## Como corre uma tarefa
 
-O runner Node é um contentor que corre você mesmo, ao lado do controlador ou noutra rede: o AnsibleForms nunca cria nenhum. Isto
-percorre o que partilha com o controlador, e o que acontece dentro dele desde o momento em que um formulário é lançado até o processo
-do playbook desaparecer:
+O runner Node é um contentor que corre você mesmo, ao lado do controlador ou noutra rede: o AnsibleForms nunca cria nenhum. Isto percorre o que partilha com o controlador, e o que acontece dentro dele desde o momento em que um formulário é lançado até o processo do playbook desaparecer:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afr-title afr-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -128,8 +122,7 @@ do playbook desaparecer:
 </svg>
 </div>
 
-O diagrama mostra um socket por runner, seja qual for o lado que o abriu: o controlador liga-se a um runner de entrada, um runner de saída liga-se ao controlador (consulte
-[Modos](modes.html)). As mesmas mensagens circulam nos dois sentidos depois de aberto, e só o controlador lê e escreve na base de dados.
+O diagrama mostra um socket por runner, seja qual for o lado que o abriu: o controlador liga-se a um runner de entrada, um runner de saída liga-se ao controlador (consulte [Modos](modes.html)). As mesmas mensagens circulam nos dois sentidos depois de aberto, e só o controlador lê e escreve na base de dados.
 
 **O que tem dentro.** Um contentor, com o necessário para correr um playbook e nada mais:
 
@@ -140,8 +133,7 @@ O diagrama mostra um socket por runner, seja qual for o lado que o abriu: o cont
 * **Python e ansible** : trazidos pela camada de imagem que escolher (consulte [As imagens RTE](images.html#the-rte-images))
 * **O utilizador** : o servidor e todos os playbooks correm como `node` (uid 1000), nunca como root
 
-**O que partilha com o controlador.** O seu token, e com `RTE_FILES=local` os ficheiros do controlador. Com `RTE_FILES=transfer`, a predefinição, os
-playbooks e os inventários chegam com cada tarefa, e o runner não precisa de disco partilhado:
+**O que partilha com o controlador.** O seu token, e com `RTE_FILES=local` os ficheiros do controlador. Com `RTE_FILES=transfer`, a predefinição, os playbooks e os inventários chegam com cada tarefa, e o runner não precisa de disco partilhado:
 
 | Partilhado com o controlador | O que o runner faz com isso |
 |---|---|
@@ -149,9 +141,7 @@ playbooks e os inventários chegam com cada tarefa, e o runner não precisa de d
 | O volume persistente, `/app/dist/persistent`, só com `RTE_FILES=local` | A pasta dos playbooks ([`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH)), ou o repositório de playbooks que o worker clonou em [`REPO_PATH`](../customization/paths.html#env_REPO_PATH), os inventários ([`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) e os repositórios de inventário) e os ficheiros carregados. O runner escreve os ficheiros de extravars da tarefa na pasta do playbook, por isso monte-a em leitura e escrita |
 | A pasta ssh, `/home/node/.ssh` | A chave privada e o `known_hosts` que as ligações ssh do playbook usam: monte a do controlador, gerida nas suas páginas de definições, ou dê ao runner a sua própria |
 
-O runner não clona nada: um repositório chega-lhe nos ficheiros de uma tarefa, ou no volume que partilha com o controlador. As collections, os roles e o
-`ansible.cfg` vêm da imagem, das pastas `/etc/ansible/collections`, `/etc/ansible/roles` e `/etc/ansible/ansible.cfg` quando
-os monta aí (o projeto Docker Compose fá-lo), ou de um `ansible.cfg` ao lado dos playbooks.
+O runner não clona nada: um repositório chega-lhe nos ficheiros de uma tarefa, ou no volume que partilha com o controlador. As collections, os roles e o `ansible.cfg` vêm da imagem, das pastas `/etc/ansible/collections`, `/etc/ansible/roles` e `/etc/ansible/ansible.cfg` quando os monta aí (o projeto Docker Compose fá-lo), ou de um `ansible.cfg` ao lado dos playbooks.
 
 **A vida de uma tarefa.** Os números abaixo são os números do diagrama, para um formulário de playbook lançado a partir do navegador ou da API:
 
@@ -182,26 +172,13 @@ os monta aí (o projeto Docker Compose fá-lo), ou de um `ansible.cfg` ao lado d
 8. **Acompanhamento** : o navegador nunca fala com o runner: a página do formulário volta a ler a tarefa através do controlador a cada 2 segundos, e a página Tarefas
    acompanha-a em direto à medida que o controlador guarda cada item
 
-**Um socket que cai.** O playbook continua. O runner volta a ligar-se (saída), ou um nó do controlador liga-se de novo a ele (entrada), e reenvia o que
-o controlador ainda não tinha confirmado: o controlador salta o que já guardou, por isso nenhuma linha se perde nem é guardada duas vezes. Isto vale enquanto o socket
-voltar em dois minutos: o controlador só escreve o heartbeat do runner enquanto o seu socket está aberto, e quando esse heartbeat tem dois minutos
-o worker termina as tarefas em execução do runner como abandonadas, mesmo que os seus playbooks continuem a correr. Mantenha o spool
-([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) num volume, para que um runner reiniciado continue a enviar o que tinha guardado. Um
-playbook que estava a correr quando o seu runner reiniciou não pode continuar: o controlador termina a sua tarefa como abandonada quando o runner volta sem ela.
+**Um socket que cai.** O playbook continua. O runner volta a ligar-se (saída), ou um nó do controlador liga-se de novo a ele (entrada), e reenvia o que o controlador ainda não tinha confirmado: o controlador salta o que já guardou, por isso nenhuma linha se perde nem é guardada duas vezes. Isto vale enquanto o socket voltar em dois minutos: o controlador só escreve o heartbeat do runner enquanto o seu socket está aberto, e quando esse heartbeat tem dois minutos o worker termina as tarefas em execução do runner como abandonadas, mesmo que os seus playbooks continuem a correr. Mantenha o spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) num volume, para que um runner reiniciado continue a enviar o que tinha guardado. Um playbook que estava a correr quando o seu runner reiniciou não pode continuar: o controlador termina a sua tarefa como abandonada quando o runner volta sem ela.
 
-**Abortar.** Abortar marca a tarefa como abortada, e o nó do controlador que tem o socket do runner envia `cancel` em dois segundos. O runner
-envia `SIGTERM` ao grupo de processos do playbook, por isso o `ansible-playbook` e todos os forks que arrancou param juntos, e a tarefa termina
-`aborted`. Um cancel que chega antes da sua tarefa é guardado durante um minuto, e a tarefa arranca então já abortada.
+**Abortar.** Abortar marca a tarefa como abortada, e o nó do controlador que tem o socket do runner envia `cancel` em dois segundos. O runner envia `SIGTERM` ao grupo de processos do playbook, por isso o `ansible-playbook` e todos os forks que arrancou param juntos, e a tarefa termina `aborted`. Um cancel que chega antes da sua tarefa é guardado durante um minuto, e a tarefa arranca então já abortada.
 
-**Limpeza.** Assim que o processo termina, seja qual for o resultado, o runner remove os dois ficheiros de extravars (um formulário com `keepExtravars`
-mantém o visível, nunca o oculto), o ficheiro de artefactos em `/tmp`, o ficheiro de registo da tarefa e a pasta de ficheiros da própria tarefa. O
-fim é guardado uma vez: um segundo escritor, como o controlador a falhar uma tarefa que o runner já terminou, não altera nada.
+**Limpeza.** Assim que o processo termina, seja qual for o resultado, o runner remove os dois ficheiros de extravars (um formulário com `keepExtravars` mantém o visível, nunca o oculto), o ficheiro de artefactos em `/tmp`, o ficheiro de registo da tarefa e a pasta de ficheiros da própria tarefa. O fim é guardado uma vez: um segundo escritor, como o controlador a falhar uma tarefa que o runner já terminou, não altera nada.
 
-**Um processo por tarefa, não um contentor por tarefa.** O AWX e o AAP arrancam um pod ou contentor novo a partir de uma imagem de execution environment para
-cada tarefa. O runner Node não arranca nada: o seu contentor já está a correr, e cada tarefa é um processo filho dentro dele. Uma tarefa arranca
-sem descarregar uma imagem nem agendar um pod, e o AnsibleForms não precisa de direitos no seu motor de contentores nem no seu cluster. Em troca, os
-playbooks que correm num runner Node partilham o seu CPU, a sua memória, `/tmp`, a pasta pessoal e o python: dê ao contentor recursos suficientes para
-`RTE_MAX_JOBS` playbooks com os seus forks. Para mudar o que um playbook pode usar, mude a imagem, não a tarefa.
+**Um processo por tarefa, não um contentor por tarefa.** O AWX e o AAP arrancam um pod ou contentor novo a partir de uma imagem de execution environment para cada tarefa. O runner Node não arranca nada: o seu contentor já está a correr, e cada tarefa é um processo filho dentro dele. Uma tarefa arranca sem descarregar uma imagem nem agendar um pod, e o AnsibleForms não precisa de direitos no seu motor de contentores nem no seu cluster. Em troca, os playbooks que correm num runner Node partilham o seu CPU, a sua memória, `/tmp`, a pasta pessoal e o python: dê ao contentor recursos suficientes para `RTE_MAX_JOBS` playbooks com os seus forks. Para mudar o que um playbook pode usar, mude a imagem, não a tarefa.
 
 ---
 
@@ -234,14 +211,9 @@ Um runner num modo socket, `outbound` ou `inbound`, lê também estas, e nenhuma
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Com `transfer`: quanto podem ocupar essas pastas, `1024` por predefinição; as usadas há mais tempo saem primeiro, e `0` não guarda nenhuma |
 | [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | Lida pelo controlador, não pelo runner: a maior pasta que envia com `transfer`, `512` por predefinição |
 
-`CONTROLLER_URL` e `CONTROLLER_TLS_VERIFY` são novas na 7.8.0: um runner de uma versão anterior lê `APP_URL` e `APP_TLS_VERIFY`.
-Os nomes antigos estão obsoletos desde a 7.8.0 e são removidos na 8.0. Um runner ainda lê um deles quando o seu nome novo não está definido,
-com um aviso no arranque, e o nome novo prevalece quando ambos estão definidos.
+`CONTROLLER_URL` e `CONTROLLER_TLS_VERIFY` são novas na 7.8.0: um runner de uma versão anterior lê `APP_URL` e `APP_TLS_VERIFY`. Os nomes antigos estão obsoletos desde a 7.8.0 e são removidos na 8.0. Um runner ainda lê um deles quando o seu nome novo não está definido, com um aviso no arranque, e o nome novo prevalece quando ambos estão definidos.
 
-Num runner em modo socket, `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `RTE_FILES` e `RTE_CACHE_MB` também podem ser definidas na sua página de runner,
-no separador Definições: um valor aí prevalece sobre a variável, que então só preenche um campo deixado vazio (consulte
-[O separador Definições](../runners/runner-page.html#the-settings-tab)). Um valor fora do intervalo é levado ao seu limite, e o runner indica-o
-quando arranca.
+Num runner em modo socket, `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `RTE_FILES` e `RTE_CACHE_MB` também podem ser definidas na sua página de runner, no separador Definições: um valor aí prevalece sobre a variável, que então só preenche um campo deixado vazio (consulte [O separador Definições](../runners/runner-page.html#the-settings-tab)). Um valor fora do intervalo é levado ao seu limite, e o runner indica-o quando arranca.
 
 Um runner em modo base de dados (obsoleto) lê em vez disso as definições da base de dados, e regista-se a si próprio:
 
@@ -252,16 +224,13 @@ Um runner em modo base de dados (obsoleto) lê em vez disso as definições da b
 | [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) | Obsoleta na 7.3.0, com o modo base de dados: um runner em modo socket adere com um join token em vez disso. `1` (predefinição): o runner adiciona-se a si próprio em **Ligações > Runners** no seu arranque, e o primeiro torna-se o runner predefinido. `0`: adicione-o lá você mesmo, ou no [config seed](../seed/) |
 | [`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) | O próprio valor do controlador, necessário só para se registar (o token do runner é guardado cifrado); deixe-a de fora com `RTE_REGISTER=0` |
 
-Em modo base de dados, sem `RTE_URL` o runner regista o seu endereço IP e a sua porta com o nome `rte-<hostname>-<port>`, que mudam quando
-o contentor é recriado: defina `RTE_URL` em produção. O worker remove um runner que se registou a si próprio 10 minutos depois do seu
-último heartbeat.
+Em modo base de dados, sem `RTE_URL` o runner regista o seu endereço IP e a sua porta com o nome `rte-<hostname>-<port>`, que mudam quando o contentor é recriado: defina `RTE_URL` em produção. O worker remove um runner que se registou a si próprio 10 minutos depois do seu último heartbeat.
 
 ---
 
 ## Arrancá-lo
 
-O runner corre os playbooks, por isso precisa da sua pasta ssh, com a chave privada e o `known_hosts` que os playbooks usam, e de uma pasta persistente
-para o seu spool e para os ficheiros que o controlador envia. Escolha o modo:
+O runner corre os playbooks, por isso precisa da sua pasta ssh, com a chave privada e o `known_hosts` que os playbooks usam, e de uma pasta persistente para o seu spool e para os ficheiros que o controlador envia. Escolha o modo:
 
 <div class="af-tabs" data-tab-group="rtemode">
 <div class="af-tab-list" role="tablist">
@@ -282,11 +251,7 @@ docker run -d --name rte-dmz --restart unless-stopped --stop-timeout 40 \
   ghcr.io/ansibleforms/ansibleforms-rte-full:7
 ```
 
-Liga-se ao controlador e pede para aderir: **Ligações > Runners** mostra o runner `rte-dmz` como a aguardar aprovação, e o seu registo mostra
-a impressão digital do seu token. Verifique que a sua revisão mostra a mesma impressão digital, e depois clique em **Aprovar** (consulte
-[Aprovar um runner](../runners/list.html#approving-a-runner)): passa a receber tarefas, iniciando sessão com o seu próprio `RTE_TOKEN`.
-Para um arranque sem intervenção, adicione `-e RTE_JOIN_TOKEN=<a join token, afj_...>`, que o aprova de imediato. Nada precisa de chegar a este
-host: não publique nenhuma porta. Só `/live`, `/ready` e `/metrics` escutam na sua `PORT`, para as sondas.
+Liga-se ao controlador e pede para aderir: **Ligações > Runners** mostra o runner `rte-dmz` como a aguardar aprovação, e o seu registo mostra a impressão digital do seu token. Verifique que a sua revisão mostra a mesma impressão digital, e depois clique em **Aprovar** (consulte [Aprovar um runner](../runners/list.html#approving-a-runner)): passa a receber tarefas, iniciando sessão com o seu próprio `RTE_TOKEN`. Para um arranque sem intervenção, adicione `-e RTE_JOIN_TOKEN=<a join token, afj_...>`, que o aprova de imediato. Nada precisa de chegar a este host: não publique nenhuma porta. Só `/live`, `/ready` e `/metrics` escutam na sua `PORT`, para as sondas.
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="inbound" markdown="1" hidden>
@@ -321,16 +286,12 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Ou adicione os mesmos dois à mão: a credencial em **Ligações > Credenciais**, tipo AnsibleForms, e o runner em
-**Ligações > Runners**, tipo AnsibleForms, modo **Entrada**, com essa credencial. Para deixar antes o runner pedir para aderir, arranque-o com
-`CONTROLLER_URL` e `RTE_URL`, e aprove-o em **Ligações > Runners** (consulte [Entrada](modes.html#inbound)).
+Ou adicione os mesmos dois à mão: a credencial em **Ligações > Credenciais**, tipo AnsibleForms, e o runner em **Ligações > Runners**, tipo AnsibleForms, modo **Entrada**, com essa credencial. Para deixar antes o runner pedir para aderir, arranque-o com `CONTROLLER_URL` e `RTE_URL`, e aprove-o em **Ligações > Runners** (consulte [Entrada](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>
 
-Obsoleto desde a 7.3.0 e removido na 8.0.0. O runner corre os playbooks a partir do seu próprio disco, por isso monte nele também o volume persistente do controlador
-(playbooks, repositórios, ficheiros carregados) e a sua pasta ssh. Um exemplo Docker, com o controlador acessível como `ansibleforms` na
-mesma rede:
+Obsoleto desde a 7.3.0 e removido na 8.0.0. O runner corre os playbooks a partir do seu próprio disco, por isso monte nele também o volume persistente do controlador (playbooks, repositórios, ficheiros carregados) e a sua pasta ssh. Um exemplo Docker, com o controlador acessível como `ansibleforms` na mesma rede:
 
 ```bash
 docker run -d --name rte --network ansibleforms \
@@ -345,13 +306,9 @@ docker run -d --name rte --network ansibleforms \
 </div>
 </div>
 
-Mantenha um runner de entrada fora da rede pública: o seu socket responde a qualquer chamador que tenha o token. `docker stop` só espera 10 segundos antes de
-matar um contentor, por isso dê ao runner um tempo de paragem mais longo (`--stop-timeout`, ou `stop_grace_period` no compose) ou baixe
-`RTE_DRAIN_SECONDS`. O Kubernetes espera 30 segundos por predefinição.
+Mantenha um runner de entrada fora da rede pública: o seu socket responde a qualquer chamador que tenha o token. `docker stop` só espera 10 segundos antes de matar um contentor, por isso dê ao runner um tempo de paragem mais longo (`--stop-timeout`, ou `stop_grace_period` no compose) ou baixe `RTE_DRAIN_SECONDS`. O Kubernetes espera 30 segundos por predefinição.
 
-O [instalador](../installation/installer.html) configura um runner num servidor próprio, o [Runner](runner/) com Docker ou Podman,
-ou um runner Node [sem contentores](../installation/native.html), e mostra a impressão digital para o aprovar. Para configurar um runner
-noutro centro de dados à mão, siga [Outro centro de dados](another-datacenter.html).
+O [instalador](../installation/installer.html) configura um runner num servidor próprio, o [Runner](runner/) com Docker ou Podman, ou um runner Node [sem contentores](../installation/native.html), e mostra a impressão digital para o aprovar. Para configurar um runner noutro centro de dados à mão, siga [Outro centro de dados](another-datacenter.html).
 
 ---
 
@@ -367,5 +324,4 @@ O runner Node da 7.0 à 7.2, sem `RTE_MODE`, corre durante toda a 7.x e é remov
   que lê a cada 2 segundos, e por uma chamada `/cancel`
 * **Lê os ficheiros do volume do controlador** : precisa do mesmo disco que o controlador, como com `RTE_FILES=local`
 
-A sua página não tem nenhum dos campos do [separador Definições](../runners/runner-page.html#the-settings-tab): lê as suas próprias variáveis. Para o passar
-para um modo socket, consulte [Modos](modes.html#database-deprecated).
+A sua página não tem nenhum dos campos do [separador Definições](../runners/runner-page.html#the-settings-tab): lê as suas próprias variáveis. Para o passar para um modo socket, consulte [Modos](modes.html#database-deprecated).

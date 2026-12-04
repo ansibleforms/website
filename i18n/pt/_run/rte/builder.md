@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Ambientes de execução
 nav_order: 3
-translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
+translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
 ---
 
 # O builder RTE
@@ -19,16 +19,9 @@ Executar o builder que constrói os ambientes de execução do Designer
 
 ## O que é
 
-O builder RTE é um pequeno produto próprio, [ansibleforms/builder](https://github.com/ansibleforms/builder), lançado com cada release do AnsibleForms na mesma versão.
+O builder RTE é um pequeno produto próprio, [ansibleforms/builder](https://github.com/ansibleforms/builder), lançado com cada release do AnsibleForms na mesma versão. Adiciona-se como um runner, em **Definições > Ligações > Builders**, e liga-se ao controlador com o seu nome e o seu token. Quando alguém constrói um ambiente de execução, o controlador escreve o seu Dockerfile e entrega a construção a um builder ligado, com o acesso ao registo e a chave de assinatura selados para esse builder. O builder constrói a imagem com o BuildKit, envia-a, assina-a se lho pedirem, e devolve o log da construção como uma tarefa na página **Tarefas**.
 
-Adiciona-se como um runner, em **Definições > Ligações > Builders**, e liga-se ao controlador com o seu nome e o seu token.
-Quando alguém constrói um ambiente de execução, o controlador escreve o seu Dockerfile e entrega a construção a um builder ligado,
-com o acesso ao registo e a chave de assinatura selados para esse builder. O builder constrói a imagem com o BuildKit, envia-a, assina-a se lho pedirem,
-e devolve o log da construção como uma tarefa na página **Tarefas**.
-
-Envia a imagem para o registo que o ambiente de execução indica, um dos de [Ligações > Registos](../registries.html), com o
-endereço desse registo e o acesso da sua credencial. Com a **Verificação TLS** do registo desligada, envia e assina sem verificar o
-certificado do registo, para um certificado autoassinado.
+Envia a imagem para o registo que o ambiente de execução indica, um dos de [Ligações > Registos](../registries.html), com o endereço desse registo e o acesso da sua credencial. Com a **Verificação TLS** do registo desligada, envia e assina sem verificar o certificado do registo, para um certificado autoassinado.
 
 Um builder precisa de um controlador com ambientes de execução, AnsibleForms 7.9.0 ou posterior. Nunca lê a base de dados do controlador nem os seus repositórios, e não executa nenhum playbook.
 
@@ -44,8 +37,7 @@ Um builder liga-se ao controlador e aos registos para onde envia; nada precisa d
 | O chart de Helm | [Um Builder em Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes): o modo builder do chart, `builder.enabled` |
 | À mão | [Docker](#docker), [Docker Compose](#docker-compose) ou [Podman](#podman) abaixo |
 
-O instalador e o chart dão ao builder um token próprio e deixam-no pedir para aderir, ou aderir com um join token: consulte
-[Aderir ao controlador](#joining-the-controller).
+O instalador e o chart dão ao builder um token próprio e deixam-no pedir para aderir, ou aderir com um join token: consulte [Aderir ao controlador](#joining-the-controller).
 
 ---
 
@@ -76,8 +68,7 @@ docker run -d --name af-builder --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-Para um builder que pede para aderir, dê-lhe um token próprio de pelo menos 16 caracteres como `RTE_TOKEN`, e `RTE_JOIN_TOKEN` para ser
-aprovado de imediato. O [README](https://github.com/ansibleforms/builder#readme) do builder tem o mesmo comando.
+Para um builder que pede para aderir, dê-lhe um token próprio de pelo menos 16 caracteres como `RTE_TOKEN`, e `RTE_JOIN_TOKEN` para ser aprovado de imediato. O [README](https://github.com/ansibleforms/builder#readme) do builder tem o mesmo comando.
 
 ---
 
@@ -105,9 +96,7 @@ volumes:
 
 ## Podman
 
-O Podman como root corre o builder com o mesmo comando que o Docker, `podman run` em vez de `docker run`.
-
-O Podman sem root precisa de mais duas opções: `--user 0` e `--privileged`.
+O Podman como root corre o builder com o mesmo comando que o Docker, `podman run` em vez de `docker run`. O Podman sem root precisa de mais duas opções: `--user 0` e `--privileged`.
 
 ```bash
 podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
@@ -118,38 +107,25 @@ podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-Um contentor sem root já vive num user namespace, onde o rootlesskit não consegue voltar a mapear os ids subordinados da imagem. Por isso o
-builder corre como o root do contentor e arranca o seu buildkitd diretamente. Esse root é o id sem privilégios do próprio utilizador do host,
-e `--privileged` só concede capacidades dentro do namespace desse utilizador: o contentor não recebe no host mais do que o utilizador que o
-corre já tem. O seu buildkitd usa então o snapshotter `overlayfs` no volume de trabalho; `BUILDKIT_SNAPSHOTTER` indica outro (`native`
-funciona em qualquer lado mas é lento, `fuse-overlayfs` precisa de `--device /dev/fuse`). O [instalador](../installation/installer.html#a-builder)
-escreve estas opções por si com o Podman sem root.
+Um contentor sem root já vive num user namespace, onde o rootlesskit não consegue voltar a mapear os ids subordinados da imagem. Por isso o builder corre como o root do contentor e arranca o seu buildkitd diretamente. Esse root é o id sem privilégios do próprio utilizador do host, e `--privileged` só concede capacidades dentro do namespace desse utilizador: o contentor não recebe no host mais do que o utilizador que o corre já tem. O seu buildkitd usa então o snapshotter `overlayfs` no volume de trabalho; `BUILDKIT_SNAPSHOTTER` indica outro (`native` funciona em qualquer lado mas é lento, `fuse-overlayfs` precisa de `--device /dev/fuse`). O [instalador](../installation/installer.html#a-builder) escreve estas opções por si com o Podman sem root.
 
 ---
 
 ## amd64 e arm64
 
-O `arch` de um ambiente de execução diz para que é construído: `all` (a predefinição) cria uma imagem para amd64 e arm64.
-O builder constrói nativamente a arquitetura do seu host; a outra é emulada com QEMU, que o host precisa de registar uma vez:
+O `arch` de um ambiente de execução diz para que é construído: `all` (a predefinição) cria uma imagem para amd64 e arm64. O builder constrói nativamente a arquitetura do seu host; a outra é emulada com QEMU, que o host precisa de registar uma vez:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Execute-o de novo depois de o host reiniciar, ou arranque-o com o host. As construções emuladas são mais lentas, muitas vezes várias vezes, quando o pip
-compila um pacote sem wheel para essa arquitetura. Sem QEMU, uma construção que precisa dele para e indica-o: defina o `arch` do ambiente
-de execução para a do host, ou registe o QEMU. Em Kubernetes, registe-o nos nós onde o builder corre. Um
-[Builder nativo](../installation/installer.html#a-native-builder) não precisa de nada disto: o seu BuildKit traz os seus próprios emuladores QEMU.
+Execute-o de novo depois de o host reiniciar, ou arranque-o com o host. As construções emuladas são mais lentas, muitas vezes várias vezes, quando o pip compila um pacote sem wheel para essa arquitetura. Sem QEMU, uma construção que precisa dele para e indica-o: defina o `arch` do ambiente de execução para a do host, ou registe o QEMU. Em Kubernetes, registe-o nos nós onde o builder corre. Um [Builder nativo](../installation/installer.html#a-native-builder) não precisa de nada disto: o seu BuildKit traz os seus próprios emuladores QEMU.
 
 ---
 
 ## Kubernetes
 
-O modo builder do chart de Helm corre um builder por release: consulte [Um Builder em Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes).
-
-O seu pod precisa de um namespace no nível **privileged** do Pod Security, para os seus user namespaces. Onde isso não é permitido, corra o BuildKit
-como serviço próprio (o chart de Helm ou os manifestos do projeto BuildKit) e aponte o builder para ele com `BUILDKIT_HOST=tcp://buildkitd:1234`
-(`builder.buildkitHost`): o builder deixa então de precisar de qualquer opção especial, e o seu pod corre como o nível **restricted** exige.
+O modo builder do chart de Helm corre um builder por release: consulte [Um Builder em Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes). O seu pod precisa de um namespace no nível **privileged** do Pod Security, para os seus user namespaces. Onde isso não é permitido, corra o BuildKit como serviço próprio (o chart de Helm ou os manifestos do projeto BuildKit) e aponte o builder para ele com `BUILDKIT_HOST=tcp://buildkitd:1234` (`builder.buildkitHost`): o builder deixa então de precisar de qualquer opção especial, e o seu pod corre como o nível **restricted** exige.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Laufzeitumgebungen
 nav_order: 3
-translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
+translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
 ---
 
 # Der RTE-Builder
@@ -19,19 +19,11 @@ Den Builder betreiben, der die Laufzeitumgebungen des Designers baut
 
 ## Was er ist
 
-Der RTE-Builder ist ein kleines eigenes Produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), mit jedem AnsibleForms-Release in derselben Version veröffentlicht.
+Der RTE-Builder ist ein kleines eigenes Produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), mit jedem AnsibleForms-Release in derselben Version veröffentlicht. Er wird wie ein Runner unter **Einstellungen > Verbindungen > Builder** hinzugefügt und verbindet sich mit Name und Token zum Controller. Wenn jemand eine Laufzeitumgebung baut, schreibt der Controller ihr Dockerfile und übergibt den Build einem Builder, der online ist, mit dem Registry-Login und dem Signaturschlüssel für diesen Builder versiegelt. Der Builder baut sein Image mit BuildKit, pusht es, signiert es auf Wunsch und streamt das Log des Builds als Job auf die Seite **Jobs** zurück.
 
-Er wird wie ein Runner unter **Einstellungen > Verbindungen > Builder** hinzugefügt und verbindet sich mit Name und Token zum Controller.
-Wenn jemand eine Laufzeitumgebung baut, schreibt der Controller ihr Dockerfile und übergibt den Build einem Builder, der online ist,
-mit dem Registry-Login und dem Signaturschlüssel für diesen Builder versiegelt. Der Builder baut sein Image mit BuildKit, pusht es, signiert es
-auf Wunsch und streamt das Log des Builds als Job auf die Seite **Jobs** zurück.
+Er pusht in die Registry, die die Laufzeitumgebung nennt, eine aus [Verbindungen > Registries](../registries.html), mit der Adresse dieser Registry und dem Login ihrer Anmeldedaten. Mit ausgeschalteter **TLS-Prüfung** der Registry pusht und signiert er, ohne das Zertifikat der Registry zu prüfen, für ein selbstsigniertes.
 
-Er pusht in die Registry, die die Laufzeitumgebung nennt, eine aus [Verbindungen > Registries](../registries.html), mit der Adresse dieser
-Registry und dem Login ihrer Anmeldedaten. Mit ausgeschalteter **TLS-Prüfung** der Registry pusht und signiert er, ohne das Zertifikat
-der Registry zu prüfen, für ein selbstsigniertes.
-
-Ein Builder braucht einen Controller mit Laufzeitumgebungen, AnsibleForms 7.9.0 oder neuer. Er liest weder die Datenbank noch die Repositories
-des Controllers und führt kein Playbook aus.
+Ein Builder braucht einen Controller mit Laufzeitumgebungen, AnsibleForms 7.9.0 oder neuer. Er liest weder die Datenbank noch die Repositories des Controllers und führt kein Playbook aus.
 
 ---
 
@@ -45,8 +37,7 @@ Ein Builder verbindet sich zum Controller und zu den Registries, in die er pusht
 | Das Helm-Chart | [Ein Builder auf Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes): der Builder-Modus des Charts, `builder.enabled` |
 | Von Hand | [Docker](#docker), [Docker Compose](#docker-compose) oder [Podman](#podman) unten |
 
-Das Installationsprogramm und das Chart geben dem Builder ein eigenes Token und lassen ihn um Beitritt bitten oder mit einem Beitrittstoken
-beitreten: siehe [Dem Controller beitreten](#joining-the-controller).
+Das Installationsprogramm und das Chart geben dem Builder ein eigenes Token und lassen ihn um Beitritt bitten oder mit einem Beitrittstoken beitreten: siehe [Dem Controller beitreten](#joining-the-controller).
 
 ---
 
@@ -77,8 +68,7 @@ docker run -d --name af-builder --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-Einem Builder, der um Beitritt bittet, geben Sie ein eigenes Token von mindestens 16 Zeichen als `RTE_TOKEN`, und `RTE_JOIN_TOKEN`, um ihn
-sofort freizugeben. Das [README](https://github.com/ansibleforms/builder#readme) des Builders enthält denselben Befehl.
+Einem Builder, der um Beitritt bittet, geben Sie ein eigenes Token von mindestens 16 Zeichen als `RTE_TOKEN`, und `RTE_JOIN_TOKEN`, um ihn sofort freizugeben. Das [README](https://github.com/ansibleforms/builder#readme) des Builders enthält denselben Befehl.
 
 ---
 
@@ -106,9 +96,7 @@ volumes:
 
 ## Podman
 
-Podman als root startet den Builder mit demselben Befehl wie Docker, `podman run` statt `docker run`.
-
-Rootless Podman braucht zwei weitere Optionen: `--user 0` und `--privileged`.
+Podman als root startet den Builder mit demselben Befehl wie Docker, `podman run` statt `docker run`. Rootless Podman braucht zwei weitere Optionen: `--user 0` und `--privileged`.
 
 ```bash
 podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
@@ -119,38 +107,25 @@ podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-Ein rootless Container lebt bereits in einem User-Namespace, in dem rootlesskit die untergeordneten IDs des Images nicht erneut abbilden kann.
-Deshalb läuft der Builder als root des Containers und startet sein buildkitd direkt. Dieser root ist die eigene, unprivilegierte ID des
-Host-Benutzers, und `--privileged` gewährt Capabilities nur im Namespace dieses Benutzers: Der Container erhält auf dem Host nicht mehr, als
-der Benutzer, der ihn startet, ohnehin hat. Sein buildkitd nutzt dann den Snapshotter `overlayfs` auf dem Arbeits-Volume; `BUILDKIT_SNAPSHOTTER`
-nennt einen anderen (`native` funktioniert überall, ist aber langsam, `fuse-overlayfs` braucht `--device /dev/fuse`). Das
-[Installationsprogramm](../installation/installer.html#a-builder) schreibt diese Optionen unter rootless Podman selbst.
+Ein rootless Container lebt bereits in einem User-Namespace, in dem rootlesskit die untergeordneten IDs des Images nicht erneut abbilden kann. Deshalb läuft der Builder als root des Containers und startet sein buildkitd direkt. Dieser root ist die eigene, unprivilegierte ID des Host-Benutzers, und `--privileged` gewährt Capabilities nur im Namespace dieses Benutzers: Der Container erhält auf dem Host nicht mehr, als der Benutzer, der ihn startet, ohnehin hat. Sein buildkitd nutzt dann den Snapshotter `overlayfs` auf dem Arbeits-Volume; `BUILDKIT_SNAPSHOTTER` nennt einen anderen (`native` funktioniert überall, ist aber langsam, `fuse-overlayfs` braucht `--device /dev/fuse`). Das [Installationsprogramm](../installation/installer.html#a-builder) schreibt diese Optionen unter rootless Podman selbst.
 
 ---
 
 ## amd64 und arm64
 
-Das `arch` einer Laufzeitumgebung sagt, wofür sie gebaut wird: `all` (der Standard) erzeugt ein Image für amd64 und arm64.
-Der Builder baut die Architektur seines Hosts nativ; die andere wird mit QEMU emuliert, das auf dem Host einmal registriert sein muss:
+Das `arch` einer Laufzeitumgebung sagt, wofür sie gebaut wird: `all` (der Standard) erzeugt ein Image für amd64 und arm64. Der Builder baut die Architektur seines Hosts nativ; die andere wird mit QEMU emuliert, das auf dem Host einmal registriert sein muss:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Führen Sie es nach einem Neustart des Hosts erneut aus, oder starten Sie es mit dem Host. Emulierte Builds sind langsamer, oft um ein Vielfaches,
-wenn pip ein Paket kompiliert, das für diese Architektur kein Wheel hat. Ohne QEMU hält ein Build, der es braucht, an und sagt es: Setzen Sie
-das `arch` der Laufzeitumgebung auf das des Hosts, oder registrieren Sie QEMU. Auf Kubernetes registrieren Sie es auf den Nodes, auf denen der
-Builder läuft. Ein [nativer Builder](../installation/installer.html#a-native-builder) braucht nichts davon: Sein BuildKit bringt eigene QEMU-Emulatoren mit.
+Führen Sie es nach einem Neustart des Hosts erneut aus, oder starten Sie es mit dem Host. Emulierte Builds sind langsamer, oft um ein Vielfaches, wenn pip ein Paket kompiliert, das für diese Architektur kein Wheel hat. Ohne QEMU hält ein Build, der es braucht, an und sagt es: Setzen Sie das `arch` der Laufzeitumgebung auf das des Hosts, oder registrieren Sie QEMU. Auf Kubernetes registrieren Sie es auf den Nodes, auf denen der Builder läuft. Ein [nativer Builder](../installation/installer.html#a-native-builder) braucht nichts davon: Sein BuildKit bringt eigene QEMU-Emulatoren mit.
 
 ---
 
 ## Kubernetes
 
-Der Builder-Modus des Helm-Charts betreibt einen Builder pro Release: siehe [Ein Builder auf Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes).
-
-Sein Pod braucht für seine User-Namespaces einen Namespace auf der Pod-Security-Stufe **privileged**. Wo das nicht erlaubt ist, betreiben Sie
-BuildKit als eigenen Dienst (mit dem Helm-Chart oder den Manifesten des BuildKit-Projekts) und verweisen den Builder mit `BUILDKIT_HOST=tcp://buildkitd:1234`
-(`builder.buildkitHost`) darauf: Der Builder braucht dann keine besondere Option, und sein Pod läuft so, wie es die Stufe **restricted** verlangt.
+Der Builder-Modus des Helm-Charts betreibt einen Builder pro Release: siehe [Ein Builder auf Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes). Sein Pod braucht für seine User-Namespaces einen Namespace auf der Pod-Security-Stufe **privileged**. Wo das nicht erlaubt ist, betreiben Sie BuildKit als eigenen Dienst (mit dem Helm-Chart oder den Manifesten des BuildKit-Projekts) und verweisen den Builder mit `BUILDKIT_HOST=tcp://buildkitd:1234` (`builder.buildkitHost`) darauf: Der Builder braucht dann keine besondere Option, und sein Pod läuft so, wie es die Stufe **restricted** verlangt.
 
 ---
 

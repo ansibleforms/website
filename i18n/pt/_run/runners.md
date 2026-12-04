@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
+translated_from: 4a56980b3c0e7e8b4e7cf33c1a7946f16b582735
 ---
 
 # Runners
@@ -35,8 +35,7 @@ Para administradores: adicione os runners onde as suas tarefas correm, escolha o
 
 ## Como funciona
 
-Desde a versão 7, a aplicação não corre nada ela própria: cada tarefa corre num **runner**, adicionado em **Ligações > Runners**.
-O tipo de um formulário decide de que tipo de runner precisa:
+Desde a versão 7, a aplicação não corre nada ela própria: cada tarefa corre num **runner**, adicionado em **Ligações > Runners**. O tipo de um formulário decide de que tipo de runner precisa:
 
 | Tipo de formulário | Corre num runner do tipo | O que corre |
 |---|---|---|
@@ -46,10 +45,7 @@ O tipo de um formulário decide de que tipo de runner precisa:
 | `rundeck` | Rundeck | Um job do Rundeck |
 | `jenkins` | Jenkins | Um job do Jenkins |
 
-Um formulário `workflow` ou `subform` não tem runner próprio: cada nó de um [workflow](workflows/) escolhe o seu. Um nó
-com um `runner:` corre nesse runner (o do AnsibleForms, ou um template ou job no AWX, Semaphore, Rundeck ou Jenkins), qualquer outro
-no runner AnsibleForms predefinido, por isso os nós de uma tarefa podem correr em runners diferentes. O formulário `multistep`, obsoleto desde a 7 e
-substituído pelos workflows, funciona da mesma forma: cada um dos seus passos corre no runner de que o seu próprio tipo precisa.
+Um formulário `workflow` ou `subform` não tem runner próprio: cada nó de um [workflow](workflows/) escolhe o seu. Um nó com um `runner:` corre nesse runner (o do AnsibleForms, ou um template ou job no AWX, Semaphore, Rundeck ou Jenkins), qualquer outro no runner AnsibleForms predefinido, por isso os nós de uma tarefa podem correr em runners diferentes. O formulário `multistep`, obsoleto desde a 7 e substituído pelos workflows, funciona da mesma forma: cada um dos seus passos corre no runner de que o seu próprio tipo precisa.
 
 Um formulário escolhe o seu runner de uma de duas formas:
 
@@ -59,6 +55,5 @@ Um formulário escolhe o seu runner de uma de duas formas:
 - **Como predefinido**: um formulário que não nomeia nenhum runner corre no runner predefinido do seu tipo. Sem nenhum, a tarefa falha
   com uma mensagem que diz que tipo de runner adicionar.
 
-Um runner desativado em **Ligações > Runners** não recebe nenhuma tarefa, nem pelo nome nem como predefinido: a tarefa falha e diz para o ativar
-ou para nomear outro runner (consulte [Predefinido e Ativado](runners/list.html#default-and-enabled)).
+Um runner desativado em **Ligações > Runners** não recebe nenhuma tarefa, nem pelo nome nem como predefinido: a tarefa falha e diz para o ativar ou para nomear outro runner (consulte [Predefinido e Ativado](runners/list.html#default-and-enabled)).
 

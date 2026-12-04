@@ -3,7 +3,7 @@ layout: default
 title: Dans le concepteur
 parent: Environnements d'exécution
 nav_order: 2
-translated_from: 7702e80c79412cf04087331d1d6bb4737b59598b
+translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
 ---
 
 # Les environnements d'exécution dans le concepteur
@@ -29,11 +29,9 @@ Depuis la 7.9.0, vous décrivez un environnement d'exécution dans le concepteur
 2. Ouvrez **Environnements d'exécution** dans le concepteur, cliquez sur **Nouvel environnement d'exécution**, et remplissez-le dans **Visuel** ou **YAML**.
 3. **Enregistrer**, puis **Push** pour le committer dans le dépôt, et **Construire** : la construction est un job de la page **Jobs**, avec son log en direct.
 
-Chaque environnement d'exécution est construit à partir de `ansibleforms-rte-base` de la version de l'app : un environnement au tag `app` dont
-l'image a été construite pour une version plus ancienne est signalé comme tel sur la page **Environnements d'exécution**, avec **Les reconstruire**.
+Chaque environnement d'exécution est construit à partir de `ansibleforms-rte-base` de la version de l'app : un environnement au tag `app` dont l'image a été construite pour une version plus ancienne est signalé comme tel sur la page **Environnements d'exécution**, avec **Les reconstruire**.
 
-Un formulaire exécute ses jobs dans un environnement d'exécution dont la construction a réussi en le nommant, `executionEnvironment: rte-netapp`, sur un runner
-qui exécute chaque job dans un conteneur à part (voir [Son environnement d'exécution](../forms/ansible.html#its-runtime-environment)).
+Un formulaire exécute ses jobs dans un environnement d'exécution dont la construction a réussi en le nommant, `executionEnvironment: rte-netapp`, sur un runner qui exécute chaque job dans un conteneur à part (voir [Son environnement d'exécution](../forms/ansible.html#its-runtime-environment)).
 
 ---
 
@@ -86,15 +84,10 @@ Toutes les clés sauf le nom peuvent être omises ; la barre d'outils de l'ongle
 | `sbom` | `true` joint à l'image une nomenclature logicielle (SBOM) |
 | `sign` | `credential` : un identifiant **Clé de signature**, avec lequel le builder signe l'image avec cosign 3 ; vérifiez-la avec `cosign verify --key <clé publique>` de cosign 3 (cosign 2 ne lit pas ses signatures) |
 
-Le Dockerfile, `ansible.cfg` et les fichiers de dépendances sont réécrits à chaque construction, à partir de la définition et de la version
-de l'app : ils ne sont donc jamais périmés dans le dépôt. L'onglet **Fichiers** les montre tels que le builder les reçoit.
+Le Dockerfile, `ansible.cfg` et les fichiers de dépendances sont réécrits à chaque construction, à partir de la définition et de la version de l'app : ils ne sont donc jamais périmés dans le dépôt. L'onglet **Fichiers** les montre tels que le builder les reçoit.
 
 ---
 
 ## La section Environnements d'exécution
 
-La section a l'explorateur de fichiers et l'éditeur du concepteur, comme les autres.
-
-L'explorateur liste chaque définition, avec **Nouvel environnement d'exécution** dans son en-tête. L'onglet **Visuel** montre l'**Image de base** sur laquelle
-l'environnement est construit, l'onglet **YAML** a les boutons de l'éditeur de texte, et **Valider** vérifie le YAML ouvert. L'historique d'un
-environnement d'exécution est l'historique git de son fichier, chaque version montrant son entrée (voir [Le concepteur](../designer/)).
+La section a l'explorateur de fichiers et l'éditeur du concepteur, comme les autres. L'explorateur liste chaque définition, avec **Nouvel environnement d'exécution** dans son en-tête. L'onglet **Visuel** montre l'**Image de base** sur laquelle l'environnement est construit, l'onglet **YAML** a les boutons de l'éditeur de texte, et **Valider** vérifie le YAML ouvert. L'historique d'un environnement d'exécution est l'historique git de son fichier, chaque version montrant son entrée (voir [Le concepteur](../designer/)).

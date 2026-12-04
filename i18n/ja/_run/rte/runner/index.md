@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 568d3f3c935a3953cd97585e0c6fa7a3118c840a
+translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
 ---
 
 # AnsibleForms ランナー
@@ -37,16 +37,9 @@ Go で書かれた AnsibleForms 独自のランナー：各ジョブを専用の
 
 ## ランナーとは
 
-AnsibleForms は、コントローラーのコンテナーではプレイブックを実行しません。 `ansible` フォームやワークフローのジョブは、種類が AnsibleForms の
-[ランナー](../../runners.html) に渡されます。
+AnsibleForms は、コントローラーのコンテナーではプレイブックを実行しません。 `ansible` フォームやワークフローのジョブは、種類が AnsibleForms の [ランナー](../../runners.html) に渡されます。そのランナーが、Go で書かれた独立した製品 [ansibleforms/runner](https://github.com/ansibleforms/runner) であるランナーです。コントローラーに参加し、コントローラーが渡すプレイブックとワークフローを、Docker、Podman、Kubernetes 上の新しい専用コンテナーでそれぞれ実行し、ジョブが終わるとそのコンテナーは削除されます。コンテナーは [ランタイム環境](../../runtime-environments.html) のイメージを実行します。
 
-そのランナーが、Go で書かれた独立した製品 [ansibleforms/runner](https://github.com/ansibleforms/runner) であるランナーです。
-コントローラーに参加し、コントローラーが渡すプレイブックとワークフローを、Docker、Podman、Kubernetes 上の新しい専用コンテナーでそれぞれ実行し、
-ジョブが終わるとそのコンテナーは削除されます。コンテナーは [ランタイム環境](../../runtime-environments.html) のイメージを実行します。
-
-コントローラーとは一本の WebSocket で通信し、データベースの認証情報は持ちません（ [`RTE_MODE`](settings.html#the-controller) が
-`outbound` または `inbound` 。 [モード](../modes.html) を参照）。非推奨のデータベースモードは 8.0 まで [Node ランナー](../run.html) に残ります。
-データベースモードのままのランナーは、 [データベース（非推奨）](../modes.html#database-deprecated) のとおり、先にソケットモードに移行します。
+コントローラーとは一本の WebSocket で通信し、データベースの認証情報は持ちません（ [`RTE_MODE`](settings.html#the-controller) が `outbound` または `inbound` 。 [モード](../modes.html) を参照）。非推奨のデータベースモードは 8.0 まで [Node ランナー](../run.html) に残ります。データベースモードのままのランナーは、 [データベース（非推奨）](../modes.html#database-deprecated) のとおり、先にソケットモードに移行します。
 
 ---
 
@@ -61,8 +54,7 @@ AnsibleForms は、コントローラーのコンテナーではプレイブッ�
 | [インストーラー](../../installation/installer.html) | 上記の Docker Compose または Helm チャート、あるいはサーバー上の独自のランナー。参加を申請して管理者の承認を待ちます |
 | `docker run` または `podman run` | 自分で起動します。 [Docker と Podman](docker.html) のとおり、コントローラーに到達できる、またはコントローラーから到達できる任意のホストで実行します |
 
-コンテナーエンジンは利用者のものです。ホスト上の Docker や Podman、または Kubernetes クラスターで、インストールと更新は利用者が行います。
-コントローラーがそれと通信することはありません。通信するのはランナーだけで、エンジンのソケットまたは Kubernetes API を通じてジョブのコンテナーを起動します。
+コンテナーエンジンは利用者のものです。ホスト上の Docker や Podman、または Kubernetes クラスターで、インストールと更新は利用者が行います。コントローラーがそれと通信することはありません。通信するのはランナーだけで、エンジンのソケットまたは Kubernetes API を通じてジョブのコンテナーを起動します。
 
 ---
 
@@ -78,17 +70,13 @@ AnsibleForms は、コントローラーのコンテナーではプレイブッ�
    マスクしてコントローラーに送ります
 4. **終了** ：ジョブが終わるとコンテナーは削除されます。中止するとコンテナーが停止します
 
-ランナーとジョブの間では、ネットワーク上でもディスク上でも何も共有しません。再起動したランナーはジョブのコンテナーを見つけて中断した所から
-読み続け、コントローラーがまだ保存していないものは再接続後に再び送られます。
+ランナーとジョブの間では、ネットワーク上でもディスク上でも何も共有しません。再起動したランナーはジョブのコンテナーを見つけて中断した所から読み続け、コントローラーがまだ保存していないものは再接続後に再び送られます。
 
 ---
 
 ## 一時停止と再開
 
-Runner 7.10.0 から、Node ランナーと同じく、Docker、Podman、Kubernetes でプレイブックのジョブを一時停止して再開できます。
-
-一時停止すると、プレイブックは実行中のタスクを終えてから、プロセスを生かしたまま次のタスクの前で止まり、再開すると続行します。
-ランナーは再起動をまたいで一時停止を保持し、再起動でコンテナーを失ったプレイブックは、最初の未完了のタスクから再開します。
+Runner 7.10.0 から、Node ランナーと同じく、Docker、Podman、Kubernetes でプレイブックのジョブを一時停止して再開できます。一時停止すると、プレイブックは実行中のタスクを終えてから、プロセスを生かしたまま次のタスクの前で止まり、再開すると続行します。ランナーは再起動をまたいで一時停止を保持し、再起動でコンテナーを失ったプレイブックは、最初の未完了のタスクから再開します。
 
 一時停止がすべてのジョブに届くわけではありません。
 
@@ -116,18 +104,13 @@ Runner 7.10.0 から、Node ランナーと同じく、Docker、Podman、Kuberne
 
 `RTE_ENGINE` がない場合、Pod の中で動いていれば `kubernetes` を、それ以外では `docker` を選びます。
 
-ランナーは参加を申請して管理者の承認を待つか、 [参加トークン](../../runners/list.html#join-tokens) ですぐに承認されます
-（ [参加の申請](../../runners/list.html#asking-to-join) を参照）。
+ランナーは参加を申請して管理者の承認を待つか、 [参加トークン](../../runners/list.html#join-tokens) ですぐに承認されます（ [参加の申請](../../runners/list.html#asking-to-join) を参照）。
 
 ---
 
 ## ジョブごとのイメージ
 
-ジョブはランタイム環境のイメージで動きます。フォームまたはランナーのページが別のイメージを指定しない限り、 `RTE_IMAGE` です。
-
-イメージは python、ansible-core、コレクションを備えています。ランナー自身は Node.js も Python もない小さなバイナリ一つです。
-[ジョブごとのイメージ](../job-image.html) では、イメージの選ばれ方、 `RTE_IMAGES_ALLOWED` によるランナーが受け入れるイメージの制限、
-プライベートイメージのプルを説明しています。
+ジョブはランタイム環境のイメージで動きます。フォームまたはランナーのページが別のイメージを指定しない限り、 `RTE_IMAGE` です。イメージは python、ansible-core、コレクションを備えています。ランナー自身は Node.js も Python もない小さなバイナリ一つです。 [ジョブごとのイメージ](../job-image.html) では、イメージの選ばれ方、 `RTE_IMAGES_ALLOWED` によるランナーが受け入れるイメージの制限、プライベートイメージのプルを説明しています。
 
 ---
 
@@ -171,10 +154,6 @@ Node ランナーは非推奨で、8.0 でデータベースモードととも�
 
 ## リリース
 
-ランナーのバージョンは AnsibleForms のバージョンに従います。7.8.0 以降、アプリの各リリースに同じバージョンのランナーがあります。
-
-各リリースは、amd64 と arm64 用のイメージ `ghcr.io/ansibleforms/ansibleforms-rte-runner` と、amd64 と arm64 用の Linux 静的バイナリを
-その `SHA256SUMS` とともに、ansibleforms/runner の [リリース](https://github.com/ansibleforms/runner/releases) に公開します。
-変更点は [変更履歴](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md) にあります。
+ランナーのバージョンは AnsibleForms のバージョンに従います。7.8.0 以降、アプリの各リリースに同じバージョンのランナーがあります。各リリースは、amd64 と arm64 用のイメージ `ghcr.io/ansibleforms/ansibleforms-rte-runner` と、amd64 と arm64 用の Linux 静的バイナリをその `SHA256SUMS` とともに、ansibleforms/runner の [リリース](https://github.com/ansibleforms/runner/releases) に公開します。変更点は [変更履歴](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md) にあります。
 
 ランナーは、リリースにかかわらず、同じソケット契約のどのコントローラーとも動作します。

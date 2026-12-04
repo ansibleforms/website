@@ -18,17 +18,11 @@ Run the Runner in a cluster, each job in a pod of its own
 
 ## How it runs
 
-On Kubernetes each job is a pod in the Runner's namespace, or in the one `RTE_NAMESPACE` names.
+On Kubernetes each job is a pod in the Runner's namespace, or in the one `RTE_NAMESPACE` names. The Runner makes the job's pod through the Kubernetes API, writes the job on the pod's stdin, and reads the job's lines from its log. An init container copies the Runner's binary from its own image (`RTE_RUNNER_IMAGE`, by default the Runner's image of its own version), and the job's container, of `RTE_IMAGE`, runs it. In a pod the Runner picks the `kubernetes` engine without `RTE_ENGINE`.
 
-The Runner makes the job's pod through the Kubernetes API, writes the job on the pod's stdin, and reads the job's lines from its log.
-An init container copies the Runner's binary from its own image (`RTE_RUNNER_IMAGE`, by default the Runner's image of its own version),
-and the job's container, of `RTE_IMAGE`, runs it. In a pod the Runner picks the `kubernetes` engine without `RTE_ENGINE`.
+From Runner 7.10.0 on, a pause or a resume goes on the pod's stdin too, which the pod keeps open; no new permission is needed. A job started by an earlier Runner closed its pod's stdin, so it cannot be paused after the upgrade: it runs on, the pause logged.
 
-From Runner 7.10.0 on, a pause or a resume goes on the pod's stdin too, which the pod keeps open; no new permission is needed.
-A job started by an earlier Runner closed its pod's stdin, so it cannot be paused after the upgrade: it runs on, the pause logged.
-
-From Runner 7.9.0 on, the jobs' pods meet the restricted Pod Security Standard: they run as uid and gid 1000, as non-root, with the
-`RuntimeDefault` seccomp profile, no privilege escalation and every capability dropped. A namespace that enforces it takes them.
+From Runner 7.9.0 on, the jobs' pods meet the restricted Pod Security Standard: they run as uid and gid 1000, as non-root, with the `RuntimeDefault` seccomp profile, no privilege escalation and every capability dropped. A namespace that enforces it takes them.
 
 ---
 
@@ -72,17 +66,11 @@ containers:
           mountPath: /home/node/.ssh         # in each job's pod
 ```
 
-The chart adds a ServiceAccount, `<release>-rte`, unless `containers.server.serviceAccountName` names one, with [the Role](#the-role)
-below and its RoleBinding. In the server pod only the Runner's container gets the service account's token, never the app. The jobs'
-pods take the release's `imagePullSecrets`. The chart's [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) has the rest.
+The chart adds a ServiceAccount, `<release>-rte`, unless `containers.server.serviceAccountName` names one, with [the Role](#the-role) below and its RoleBinding. In the server pod only the Runner's container gets the service account's token, never the app. The jobs' pods take the release's `imagePullSecrets`. The chart's [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) has the rest.
 
-**What it gives.** Every job starts from a clean container, and from 7.9.0 a form can name the image its jobs run in
-(`executionEnvironment`). A job's pod mounts no volume unless `mounts` lists one: its playbook sees the files the job brings and what
-its image holds. A volume's SSH key or vars files reach it through `mounts`, or live in the image or the form's credentials.
+**What it gives.** Every job starts from a clean container, and from 7.9.0 a form can name the image its jobs run in (`executionEnvironment`). A job's pod mounts no volume unless `mounts` lists one: its playbook sees the files the job brings and what its image holds. A volume's SSH key or vars files reach it through `mounts`, or live in the image or the form's credentials.
 
-**Upgrading from the Node runner.** A chart up to 7.8.0 ran the Node runner, every job in its container on the app's volume. A playbook that
-read files from that volume outside its repository needs them in its repository or image, or listed in `mounts`. Set
-`containers.rte.podPerJob.enabled: false` before upgrading to keep the Node runner.
+**Upgrading from the Node runner.** A chart up to 7.8.0 ran the Node runner, every job in its container on the app's volume. A playbook that read files from that volume outside its repository needs them in its repository or image, or listed in `mounts`. Set `containers.rte.podPerJob.enabled: false` before upgrading to keep the Node runner.
 
 ---
 
@@ -97,8 +85,7 @@ Without Helm, apply the Role yourself: the Runner's service account needs it on 
 | `pods/attach` | create, get | Write the job, and its pauses and resumes, on the pod's stdin |
 | `persistentvolumeclaims` | get | Read a claim's access modes, for `RTE_JOB_MOUNTS` (its own pod is read with `pods` get) |
 
-[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) makes the service
-account `af-runner`, that Role and its binding. Apply it in the namespace of the Runner and its jobs' pods:
+[deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) makes the service account `af-runner`, that Role and its binding. Apply it in the namespace of the Runner and its jobs' pods:
 
 ```bash
 kubectl apply -n <namespace> \
@@ -147,17 +134,13 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-The claim `af-runner` is yours to make. The volume holds its spool and its files cache, so a restarted Runner finds its jobs' pods and reads on where it stopped.
-Private images take `RTE_IMAGE_PULL_SECRETS`, the names of the jobs' image pull secrets separated by commas.
+The claim `af-runner` is yours to make. The volume holds its spool and its files cache, so a restarted Runner finds its jobs' pods and reads on where it stopped. Private images take `RTE_IMAGE_PULL_SECRETS`, the names of the jobs' image pull secrets separated by commas.
 
 ---
 
 ## The Runner's volumes in the jobs
 
-From 7.9.0, `RTE_JOB_MOUNTS` gives every job's pod paths of the Runner's own volumes, as it gives host folders on [Docker](docker.html#host-folders-in-the-jobs).
-
-It takes the same `runner:job[:ro|rw]` entries, the first path on one of the Runner pod's volumes. Each job's pod mounts that volume at
-the second path, with a subPath for a folder below the Runner's mount, read-only unless `rw`. Give the Runner its own pod's name too:
+From 7.9.0, `RTE_JOB_MOUNTS` gives every job's pod paths of the Runner's own volumes, as it gives host folders on [Docker](docker.html#host-folders-in-the-jobs). It takes the same `runner:job[:ro|rw]` entries, the first path on one of the Runner pod's volumes. Each job's pod mounts that volume at the second path, with a subPath for a folder below the Runner's mount, read-only unless `rw`. Give the Runner its own pod's name too:
 
 ```yaml
 env:
@@ -167,8 +150,7 @@ env:
     valueFrom: { fieldRef: { fieldPath: metadata.name } }
 ```
 
-The Runner reads its own pod (`POD_NAME`, else its host name) and the claims of its volumes once, on the first job. The volume may be
-a persistentVolumeClaim, a secret or a configMap, and what each job's pod gets depends on it:
+The Runner reads its own pod (`POD_NAME`, else its host name) and the claims of its volumes once, on the first job. The volume may be a persistentVolumeClaim, a secret or a configMap, and what each job's pod gets depends on it:
 
 | Volume | What the job's pod gets |
 |---|---|
@@ -176,7 +158,6 @@ a persistentVolumeClaim, a secret or a configMap, and what each job's pod gets d
 | A claim `ReadWriteMany` or `ReadOnlyMany` | The claim, on any node |
 | A secret or a configMap | The same secret or configMap, as the Runner's pod has it |
 
-The Runner's `fsGroup` goes to the jobs' pods with them, so their files read as they do for the Runner. A pod mounts only volumes of
-its own namespace, so with `RTE_JOB_MOUNTS` the jobs' pods stay in the Runner's: a Runner whose `RTE_NAMESPACE` names another does not start.
+The Runner's `fsGroup` goes to the jobs' pods with them, so their files read as they do for the Runner. A pod mounts only volumes of its own namespace, so with `RTE_JOB_MOUNTS` the jobs' pods stay in the Runner's: a Runner whose `RTE_NAMESPACE` names another does not start.
 
 A `ReadWriteOncePod` claim, an emptyDir, a hostPath or a mount with a subPathExpr cannot be shared, and the job fails, saying why.

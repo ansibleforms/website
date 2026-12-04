@@ -3,7 +3,7 @@ layout: default
 title: Comment s'exécute un job
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Comment s'exécute un job
@@ -29,8 +29,7 @@ Un formulaire lancé devient un job, et le job passe par trois étapes du contr�
 2. **Le runner** : le runner propre à AnsibleForms pour les playbooks et workflows, ou AWX, AAP, Ascender, Jenkins, Rundeck ou Semaphore
 3. **Le conteneur** : le runner d'AnsibleForms démarre pour le job un conteneur de l'image d'un environnement d'exécution, supprimé à sa fin
 
-Le contrôleur n'exécute lui-même aucun playbook. Le runner Node, déprécié, exécute plutôt chaque playbook dans son propre conteneur,
-dont l'image est alors l'environnement d'exécution, et un runner d'un autre produit exécute ses modèles et jobs comme le fait ce produit.
+Le contrôleur n'exécute lui-même aucun playbook. Le runner Node, déprécié, exécute plutôt chaque playbook dans son propre conteneur, dont l'image est alors l'environnement d'exécution, et un runner d'un autre produit exécute ses modèles et jobs comme le fait ce produit.
 
 ---
 

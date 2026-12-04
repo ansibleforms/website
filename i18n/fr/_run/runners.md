@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
+translated_from: 4a56980b3c0e7e8b4e7cf33c1a7946f16b582735
 ---
 
 # Runners
@@ -35,8 +35,7 @@ Pour les administrateurs : ajoutez les runners sur lesquels s'exécutent vos job
 
 ## Fonctionnement
 
-Depuis la version 7, l'application n'exécute rien elle-même : chaque job s'exécute sur un **runner**, ajouté dans **Connexions > Runners**.
-Le type d'un formulaire décide du type de runner dont il a besoin :
+Depuis la version 7, l'application n'exécute rien elle-même : chaque job s'exécute sur un **runner**, ajouté dans **Connexions > Runners**. Le type d'un formulaire décide du type de runner dont il a besoin :
 
 | Type de formulaire | S'exécute sur un runner de type | Ce qui s'exécute |
 |---|---|---|
@@ -46,10 +45,7 @@ Le type d'un formulaire décide du type de runner dont il a besoin :
 | `rundeck` | Rundeck | Un job Rundeck |
 | `jenkins` | Jenkins | Un job Jenkins |
 
-Un formulaire `workflow` ou `subform` n'a pas de runner propre : chaque nœud d'un [workflow](workflows/) choisit le sien. Un nœud
-avec un `runner:` s'exécute sur ce runner (celui d'AnsibleForms, ou un modèle ou un job sur AWX, Semaphore, Rundeck ou Jenkins), tout autre
-sur le runner AnsibleForms par défaut, si bien que les nœuds d'un même job peuvent s'exécuter sur des runners différents. Le formulaire `multistep`, déprécié depuis la 7 et
-remplacé par les workflows, fonctionne de la même façon : chacune de ses étapes s'exécute sur le runner dont son propre type a besoin.
+Un formulaire `workflow` ou `subform` n'a pas de runner propre : chaque nœud d'un [workflow](workflows/) choisit le sien. Un nœud avec un `runner:` s'exécute sur ce runner (celui d'AnsibleForms, ou un modèle ou un job sur AWX, Semaphore, Rundeck ou Jenkins), tout autre sur le runner AnsibleForms par défaut, si bien que les nœuds d'un même job peuvent s'exécuter sur des runners différents. Le formulaire `multistep`, déprécié depuis la 7 et remplacé par les workflows, fonctionne de la même façon : chacune de ses étapes s'exécute sur le runner dont son propre type a besoin.
 
 Un formulaire choisit son runner de l'une de deux façons :
 
@@ -59,6 +55,5 @@ Un formulaire choisit son runner de l'une de deux façons :
 - **Par défaut** : un formulaire qui ne nomme aucun runner s'exécute sur le runner par défaut de son type. Sans lui, le job échoue
   avec un message qui indique quel type de runner ajouter.
 
-Un runner désactivé dans **Connexions > Runners** ne reçoit aucun job, ni par son nom ni par défaut : le job échoue et indique de l'activer
-ou de nommer un autre runner (voir [Par défaut et Activé](runners/list.html#default-and-enabled)).
+Un runner désactivé dans **Connexions > Runners** ne reçoit aucun job, ni par son nom ni par défaut : le job échoue et indique de l'activer ou de nommer un autre runner (voir [Par défaut et Activé](runners/list.html#default-and-enabled)).
 

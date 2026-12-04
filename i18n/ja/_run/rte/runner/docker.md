@@ -3,7 +3,7 @@ layout: default
 title: Docker と Podman
 parent: AnsibleForms ランナー
 nav_order: 3
-translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
+translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 ---
 
 # Docker と Podman 上のランナー
@@ -27,8 +27,7 @@ Runner はエンジンの API を通じてジョブごとにコンテナーを�
    [ランナーの承認](../../runners/list.html#approving-a-runner) を参照）。
 3. `RTE_NAME` で名前を付けます。ない場合の名前は `rte-<hostname>-<port>` で、コンテナーとともに変わります。
 
-各ジョブのコンテナーは、 `RTE_IMAGE` が指定するイメージ（既定は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` ）で動きます。ホストに
-なければホストがプルします。
+各ジョブのコンテナーは、 `RTE_IMAGE` が指定するイメージ（既定は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` ）で動きます。ホストになければホストがプルします。
 
 ---
 
@@ -46,8 +45,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-`/app/dist/persistent` のボリュームにはスプールとファイルのキャッシュが入ります。再起動した Runner が中断した所から読み続けられるよう、残してください。
-アウトバウンドの Runner には外部から到達するものがないので、ポートは公開しません。
+`/app/dist/persistent` のボリュームにはスプールとファイルのキャッシュが入ります。再起動した Runner が中断した所から読み続けられるよう、残してください。アウトバウンドの Runner には外部から到達するものがないので、ポートは公開しません。
 
 ---
 
@@ -90,8 +88,7 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Runner は uid 1000 で動くので、そのユーザーがソケットを開ける必要があります。rootless の Podman のソケットは
-`$XDG_RUNTIME_DIR/podman/podman.sock` にあるので、代わりにそれをマウントします。別の場所にマウントしたソケットは `RTE_ENGINE_SOCKET` で指定します。
+Runner は uid 1000 で動くので、そのユーザーがソケットを開ける必要があります。rootless の Podman のソケットは `$XDG_RUNTIME_DIR/podman/podman.sock` にあるので、代わりにそれをマウントします。別の場所にマウントしたソケットは `RTE_ENGINE_SOCKET` で指定します。
 
 ---
 
@@ -109,28 +106,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-`CONTROLLER_URL` があると参加を申請し、 `RTE_URL` はコントローラーが接続するアドレスです。 `CONTROLLER_URL` がない場合は何も呼び出しません。
-[インバウンド](../modes.html#inbound) のとおり、 **接続 > ランナー** で種類 AnsibleForms、モード **インバウンド** のランナーを追加してください。
+`CONTROLLER_URL` があると参加を申請し、 `RTE_URL` はコントローラーが接続するアドレスです。 `CONTROLLER_URL` がない場合は何も呼び出しません。 [インバウンド](../modes.html#inbound) のとおり、 **接続 > ランナー** で種類 AnsibleForms、モード **インバウンド** のランナーを追加してください。
 
 ---
 
 ## ジョブ内のホストのフォルダー
 
-7.9.0 から、AWX の「Paths to expose to isolated jobs」のように、 `RTE_JOB_MOUNTS` で各ジョブのコンテナーにホストのフォルダーやファイルを渡せます。
-
-これはカンマ区切りの `host:container[:ro|rw]` の一覧で、どちらのパスも絶対パスです。 `rw` でない限り読み取り専用で、ホストに置いた
-`ansible.cfg` 、ロール、コレクション、python パッケージに使います。誤ったエントリがある Runner は起動せず、どのエントリかを示します。
+7.9.0 から、AWX の「Paths to expose to isolated jobs」のように、 `RTE_JOB_MOUNTS` で各ジョブのコンテナーにホストのフォルダーやファイルを渡せます。これはカンマ区切りの `host:container[:ro|rw]` の一覧で、どちらのパスも絶対パスです。 `rw` でない限り読み取り専用で、ホストに置いた `ansible.cfg` 、ロール、コレクション、python パッケージに使います。誤ったエントリがある Runner は起動せず、どのエントリかを示します。
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-最初のパスは Runner 自身のパスです。同じエンジンのコンテナー内では、Runner は最初のジョブで自分のマウントを調べ、そのパスを含むマウントの背後にある
-ホストのフォルダーをジョブに渡します。上の例では `af-runner` ボリュームのフォルダーです。 [バイナリ](#the-binary) のようにホスト上で直接動く場合は、
-Runner のパスがそのままホストのパスです。
+最初のパスは Runner 自身のパスです。同じエンジンのコンテナー内では、Runner は最初のジョブで自分のマウントを調べ、そのパスを含むマウントの背後にあるホストのフォルダーをジョブに渡します。上の例では `af-runner` ボリュームのフォルダーです。 [バイナリ](#the-binary) のようにホスト上で直接動く場合は、Runner のパスがそのままホストのパスです。
 
-Runner に `PYTHONPATH` が設定されていれば、それも各ジョブに届きます。この方法でマウントした python パッケージのためです。Kubernetes では、
-同じ設定が代わりに Runner の Pod のボリュームをマウントします（ [ジョブ内の Runner のボリューム](kubernetes.html#the-runners-volumes-in-the-jobs) を参照）。
+Runner に `PYTHONPATH` が設定されていれば、それも各ジョブに届きます。この方法でマウントした python パッケージのためです。Kubernetes では、同じ設定が代わりに Runner の Pod のボリュームをマウントします（ [ジョブ内の Runner のボリューム](kubernetes.html#the-runners-volumes-in-the-jobs) を参照）。
 
 ---
 
@@ -145,9 +135,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 install -m 0755 ansibleforms-rte-runner_linux_amd64 /usr/local/bin/ansibleforms-rte-runner
 ```
 
-バイナリは同じ [設定](settings.html) を環境から読み込み、各ジョブをやはりコンテナーで実行するので、ホストには Docker か Podman が必要で、
-バイナリのユーザーにはソケットへのアクセスが必要です。バイナリは自分自身を各ジョブのコンテナーにコピーします。スプールとファイルのキャッシュは
-既定で `/app/dist/persistent` の下のフォルダーです。ホスト上では `RTE_SPOOL_PATH` と `RTE_CACHE_PATH` を自分のフォルダーに向けてください。
+バイナリは同じ [設定](settings.html) を環境から読み込み、各ジョブをやはりコンテナーで実行するので、ホストには Docker か Podman が必要で、バイナリのユーザーにはソケットへのアクセスが必要です。バイナリは自分自身を各ジョブのコンテナーにコピーします。スプールとファイルのキャッシュは既定で `/app/dist/persistent` の下のフォルダーです。ホスト上では `RTE_SPOOL_PATH` と `RTE_CACHE_PATH` を自分のフォルダーに向けてください。
 
 ```bash
 CONTROLLER_URL=https://forms.example.com \

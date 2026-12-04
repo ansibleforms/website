@@ -3,7 +3,7 @@ layout: default
 title: Docker i Podman
 parent: Runner d'AnsibleForms
 nav_order: 3
-translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
+translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 ---
 
 # El runner a Docker i Podman
@@ -27,8 +27,7 @@ El Runner inicia un contenidor per tasca a través de l'API del motor, així que
    [Aprovar un runner](../../runners/list.html#approving-a-runner)).
 3. Dona-li un nom amb `RTE_NAME`: sense, es diu `rte-<hostname>-<port>`, que canvia amb el contenidor.
 
-El contenidor de cada tasca executa la imatge que nomena `RTE_IMAGE`, per defecte `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: l'amfitrió
-la baixa quan no la té.
+El contenidor de cada tasca executa la imatge que nomena `RTE_IMAGE`, per defecte `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: l'amfitrió la baixa quan no la té.
 
 ---
 
@@ -46,8 +45,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-El volum a `/app/dist/persistent` conté el seu spool i la seva memòria cau de fitxers: conserva'l, perquè un Runner reiniciat continuï llegint on s'havia aturat.
-Res no ha d'arribar a un Runner sortint: no publiquis cap port.
+El volum a `/app/dist/persistent` conté el seu spool i la seva memòria cau de fitxers: conserva'l, perquè un Runner reiniciat continuï llegint on s'havia aturat. Res no ha d'arribar a un Runner sortint: no publiquis cap port.
 
 ---
 
@@ -90,8 +88,7 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-El Runner s'executa com a uid 1000, així que aquest usuari ha de poder obrir el sòcol. El sòcol d'un Podman sense root és a
-`$XDG_RUNTIME_DIR/podman/podman.sock`: munta aquest en lloc de l'altre. Un sòcol muntat en un altre lloc s'indica amb `RTE_ENGINE_SOCKET`.
+El Runner s'executa com a uid 1000, així que aquest usuari ha de poder obrir el sòcol. El sòcol d'un Podman sense root és a `$XDG_RUNTIME_DIR/podman/podman.sock`: munta aquest en lloc de l'altre. Un sòcol muntat en un altre lloc s'indica amb `RTE_ENGINE_SOCKET`.
 
 ---
 
@@ -109,28 +106,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Amb `CONTROLLER_URL` demana unir-se, i `RTE_URL` és l'adreça a la qual truca el controlador. Sense `CONTROLLER_URL` no fa cap trucada:
-afegeix el seu runner a **Connexions > Runners**, tipus AnsibleForms, mode **Entrant**, com mostra [Entrant](../modes.html#inbound).
+Amb `CONTROLLER_URL` demana unir-se, i `RTE_URL` és l'adreça a la qual truca el controlador. Sense `CONTROLLER_URL` no fa cap trucada: afegeix el seu runner a **Connexions > Runners**, tipus AnsibleForms, mode **Entrant**, com mostra [Entrant](../modes.html#inbound).
 
 ---
 
 ## Carpetes de l'amfitrió a les tasques
 
-Des de la 7.9.0, com els "Paths to expose to isolated jobs" d'AWX, `RTE_JOB_MOUNTS` dona al contenidor de cada tasca carpetes o fitxers de l'amfitrió.
-
-És una llista separada per comes de `host:container[:ro|rw]`, tots dos camins absoluts i de només lectura tret de `rw`, per a un `ansible.cfg`, rols,
-col·leccions o paquets de python guardats a l'amfitrió. Un Runner amb una entrada incorrecta no arrenca, i diu quina és:
+Des de la 7.9.0, com els "Paths to expose to isolated jobs" d'AWX, `RTE_JOB_MOUNTS` dona al contenidor de cada tasca carpetes o fitxers de l'amfitrió. És una llista separada per comes de `host:container[:ro|rw]`, tots dos camins absoluts i de només lectura tret de `rw`, per a un `ansible.cfg`, rols, col·leccions o paquets de python guardats a l'amfitrió. Un Runner amb una entrada incorrecta no arrenca, i diu quina és:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-El primer camí és el del Runner mateix. En un contenidor del mateix motor, troba els seus propis muntatges a la primera tasca i dona a la tasca la
-carpeta de l'amfitrió que hi ha darrere del muntatge sota el qual és aquell camí: aquí, les carpetes del volum `af-runner`. Executat directament en un amfitrió,
-com [el binari](#the-binary), els camins del Runner són els de l'amfitrió.
+El primer camí és el del Runner mateix. En un contenidor del mateix motor, troba els seus propis muntatges a la primera tasca i dona a la tasca la carpeta de l'amfitrió que hi ha darrere del muntatge sota el qual és aquell camí: aquí, les carpetes del volum `af-runner`. Executat directament en un amfitrió, com [el binari](#the-binary), els camins del Runner són els de l'amfitrió.
 
-`PYTHONPATH`, quan està definit al Runner, també arriba a cada tasca, per a paquets de python muntats d'aquesta manera. A Kubernetes el mateix ajust
-munta volums del pod del Runner (vegeu [Els volums del Runner a les tasques](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH`, quan està definit al Runner, també arriba a cada tasca, per a paquets de python muntats d'aquesta manera. A Kubernetes el mateix ajust munta volums del pod del Runner (vegeu [Els volums del Runner a les tasques](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 
@@ -145,9 +135,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 install -m 0755 ansibleforms-rte-runner_linux_amd64 /usr/local/bin/ansibleforms-rte-runner
 ```
 
-Llegeix la mateixa [configuració](settings.html) del seu entorn i continua executant cada tasca en un contenidor, així que l'amfitrió necessita Docker
-o Podman, i l'usuari del binari necessita accés al sòcol. Es copia ell mateix al contenidor de cada tasca. El seu spool i la memòria cau de fitxers
-són per defecte carpetes sota `/app/dist/persistent`: en un amfitrió, apunta `RTE_SPOOL_PATH` i `RTE_CACHE_PATH` a carpetes teves.
+Llegeix la mateixa [configuració](settings.html) del seu entorn i continua executant cada tasca en un contenidor, així que l'amfitrió necessita Docker o Podman, i l'usuari del binari necessita accés al sòcol. Es copia ell mateix al contenidor de cada tasca. El seu spool i la memòria cau de fitxers són per defecte carpetes sota `/app/dist/persistent`: en un amfitrió, apunta `RTE_SPOOL_PATH` i `RTE_CACHE_PATH` a carpetes teves.
 
 ```bash
 CONTROLLER_URL=https://forms.example.com \

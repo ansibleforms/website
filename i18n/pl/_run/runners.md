@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
+translated_from: 4a56980b3c0e7e8b4e7cf33c1a7946f16b582735
 ---
 
 # Runnery
@@ -35,8 +35,7 @@ Dla administratorów: dodaj runnery, na których działają Twoje zadania, wybie
 
 ## Jak to działa
 
-Od wersji 7 aplikacja sama niczego nie uruchamia: każde zadanie działa na **runnerze**, dodawanym w **Połączenia > Runnery**.
-Typ formularza decyduje, jakiego typu runnera potrzebuje:
+Od wersji 7 aplikacja sama niczego nie uruchamia: każde zadanie działa na **runnerze**, dodawanym w **Połączenia > Runnery**. Typ formularza decyduje, jakiego typu runnera potrzebuje:
 
 | Typ formularza | Działa na runnerze typu | Co jest uruchamiane |
 |---|---|---|
@@ -46,10 +45,7 @@ Typ formularza decyduje, jakiego typu runnera potrzebuje:
 | `rundeck` | Rundeck | Zadanie Rundeck |
 | `jenkins` | Jenkins | Zadanie Jenkins |
 
-Formularz `workflow` lub `subform` nie ma własnego runnera: każdy węzeł [workflow](workflows/) wybiera własny. Węzeł
-z `runner:` działa na tym runnerze (runnerze AnsibleForms albo szablon lub zadanie na AWX, Semaphore, Rundeck lub Jenkins), każdy inny
-na domyślnym runnerze AnsibleForms, więc węzły jednego zadania mogą działać na różnych runnerach. Formularz `multistep`, przestarzały od wersji 7 i
-zastąpiony przez workflowy, działa tak samo: każdy jego krok działa na runnerze, którego potrzebuje jego własny typ.
+Formularz `workflow` lub `subform` nie ma własnego runnera: każdy węzeł [workflow](workflows/) wybiera własny. Węzeł z `runner:` działa na tym runnerze (runnerze AnsibleForms albo szablon lub zadanie na AWX, Semaphore, Rundeck lub Jenkins), każdy inny na domyślnym runnerze AnsibleForms, więc węzły jednego zadania mogą działać na różnych runnerach. Formularz `multistep`, przestarzały od wersji 7 i zastąpiony przez workflowy, działa tak samo: każdy jego krok działa na runnerze, którego potrzebuje jego własny typ.
 
 Formularz wybiera runner na jeden z dwóch sposobów:
 
@@ -59,6 +55,5 @@ Formularz wybiera runner na jeden z dwóch sposobów:
 - **Jako domyślny**: formularz, który nie wskazuje runnera, działa na domyślnym runnerze swojego typu. Bez niego zadanie kończy się błędem
   z komunikatem, który mówi, jakiego typu runner trzeba dodać.
 
-Runner wyłączony w **Połączenia > Runnery** nie dostaje żadnych zadań, ani po nazwie, ani jako domyślny: zadanie kończy się błędem z prośbą o jego włączenie
-lub wskazanie innego runnera (zobacz [Domyślny i Włączony](runners/list.html#default-and-enabled)).
+Runner wyłączony w **Połączenia > Runnery** nie dostaje żadnych zadań, ani po nazwie, ani jako domyślny: zadanie kończy się błędem z prośbą o jego włączenie lub wskazanie innego runnera (zobacz [Domyślny i Włączony](runners/list.html#default-and-enabled)).
 

@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Środowiska uruchomieniowe
 nav_order: 3
-translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
+translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
 ---
 
 # Builder RTE
@@ -19,16 +19,9 @@ Uruchom builder, który buduje środowiska uruchomieniowe Projektanta
 
 ## Czym jest
 
-Builder RTE to mały, osobny produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), wydawany z każdym wydaniem AnsibleForms w tej samej wersji.
+Builder RTE to mały, osobny produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), wydawany z każdym wydaniem AnsibleForms w tej samej wersji. Dodaje się go tak jak runner, w **Ustawienia > Połączenia > Buildery**, a on łączy się z kontrolerem swoją nazwą i tokenem. Gdy ktoś buduje środowisko uruchomieniowe, kontroler zapisuje jego Dockerfile i przekazuje budowanie builderowi, który jest online, z loginem rejestru i kluczem podpisu zapieczętowanymi dla tego buildera. Builder buduje obraz za pomocą BuildKit, wypycha go, podpisuje, gdy o to poproszono, i przesyła log budowania jako zadanie na stronie **Zadania**.
 
-Dodaje się go tak jak runner, w **Ustawienia > Połączenia > Buildery**, a on łączy się z kontrolerem swoją nazwą i tokenem.
-Gdy ktoś buduje środowisko uruchomieniowe, kontroler zapisuje jego Dockerfile i przekazuje budowanie builderowi, który jest online,
-z loginem rejestru i kluczem podpisu zapieczętowanymi dla tego buildera. Builder buduje obraz za pomocą BuildKit, wypycha go, podpisuje,
-gdy o to poproszono, i przesyła log budowania jako zadanie na stronie **Zadania**.
-
-Wypycha do rejestru, który wskazuje środowisko uruchomieniowe, jednego z [Połączenia > Rejestry](../registries.html), pod adres tego
-rejestru i loginem jego poświadczenia. Gdy **Kontrola TLS** rejestru jest wyłączona, wypycha i podpisuje bez sprawdzania certyfikatu
-rejestru, dla certyfikatu z podpisem własnym.
+Wypycha do rejestru, który wskazuje środowisko uruchomieniowe, jednego z [Połączenia > Rejestry](../registries.html), pod adres tego rejestru i loginem jego poświadczenia. Gdy **Kontrola TLS** rejestru jest wyłączona, wypycha i podpisuje bez sprawdzania certyfikatu rejestru, dla certyfikatu z podpisem własnym.
 
 Builder potrzebuje kontrolera ze środowiskami uruchomieniowymi, AnsibleForms 7.9.0 lub nowszego. Nigdy nie czyta bazy danych kontrolera ani jego repozytoriów i nie uruchamia żadnego playbooka.
 
@@ -44,8 +37,7 @@ Builder łączy się z kontrolerem i z rejestrami, do których wypycha; nic nie 
 | Chart Helm | [Builder na Kubernetesie](../installation/kubernetes.html#a-builder-on-kubernetes): tryb builder chartu, `builder.enabled` |
 | Ręcznie | [Docker](#docker), [Docker Compose](#docker-compose) lub [Podman](#podman) poniżej |
 
-Instalator i chart dają builderowi własny token i pozwalają mu poprosić o dołączenie albo dołączyć tokenem dołączenia: zobacz
-[Dołączanie do kontrolera](#joining-the-controller).
+Instalator i chart dają builderowi własny token i pozwalają mu poprosić o dołączenie albo dołączyć tokenem dołączenia: zobacz [Dołączanie do kontrolera](#joining-the-controller).
 
 ---
 
@@ -76,8 +68,7 @@ docker run -d --name af-builder --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-Builderowi, który prosi o dołączenie, daj własny token o co najmniej 16 znakach jako `RTE_TOKEN`, a `RTE_JOIN_TOKEN`, aby został
-zatwierdzony od razu. [README](https://github.com/ansibleforms/builder#readme) buildera zawiera to samo polecenie.
+Builderowi, który prosi o dołączenie, daj własny token o co najmniej 16 znakach jako `RTE_TOKEN`, a `RTE_JOIN_TOKEN`, aby został zatwierdzony od razu. [README](https://github.com/ansibleforms/builder#readme) buildera zawiera to samo polecenie.
 
 ---
 
@@ -105,9 +96,7 @@ volumes:
 
 ## Podman
 
-Podman jako root uruchamia builder tym samym poleceniem co Docker, z `podman run` zamiast `docker run`.
-
-Podman bez roota potrzebuje jeszcze dwóch opcji: `--user 0` i `--privileged`.
+Podman jako root uruchamia builder tym samym poleceniem co Docker, z `podman run` zamiast `docker run`. Podman bez roota potrzebuje jeszcze dwóch opcji: `--user 0` i `--privileged`.
 
 ```bash
 podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
@@ -118,38 +107,25 @@ podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-Kontener bez roota działa już w przestrzeni nazw użytkownika, w której rootlesskit nie może ponownie zmapować podrzędnych id obrazu. Dlatego
-builder działa jako root kontenera i uruchamia swój buildkitd bezpośrednio. Ten root to własne nieuprzywilejowane id użytkownika hosta, a `--privileged`
-daje uprawnienia tylko w przestrzeni nazw tego użytkownika: kontener nie dostaje na hoście więcej, niż ma już użytkownik, który go uruchamia.
-Jego buildkitd używa wtedy snapshottera `overlayfs` na wolumenie roboczym; `BUILDKIT_SNAPSHOTTER` wskazuje inny (`native` działa
-wszędzie, ale wolno, `fuse-overlayfs` wymaga `--device /dev/fuse`). [Instalator](../installation/installer.html#a-builder) sam zapisuje
-te opcje pod Podmanem bez roota.
+Kontener bez roota działa już w przestrzeni nazw użytkownika, w której rootlesskit nie może ponownie zmapować podrzędnych id obrazu. Dlatego builder działa jako root kontenera i uruchamia swój buildkitd bezpośrednio. Ten root to własne nieuprzywilejowane id użytkownika hosta, a `--privileged` daje uprawnienia tylko w przestrzeni nazw tego użytkownika: kontener nie dostaje na hoście więcej, niż ma już użytkownik, który go uruchamia. Jego buildkitd używa wtedy snapshottera `overlayfs` na wolumenie roboczym; `BUILDKIT_SNAPSHOTTER` wskazuje inny (`native` działa wszędzie, ale wolno, `fuse-overlayfs` wymaga `--device /dev/fuse`). [Instalator](../installation/installer.html#a-builder) sam zapisuje te opcje pod Podmanem bez roota.
 
 ---
 
 ## amd64 i arm64
 
-`arch` środowiska uruchomieniowego mówi, dla czego jest budowane: `all` (domyślnie) tworzy jeden obraz dla amd64 i arm64.
-Builder buduje architekturę swojego hosta natywnie; drugą emuluje przez QEMU, które host musi raz zarejestrować:
+`arch` środowiska uruchomieniowego mówi, dla czego jest budowane: `all` (domyślnie) tworzy jeden obraz dla amd64 i arm64. Builder buduje architekturę swojego hosta natywnie; drugą emuluje przez QEMU, które host musi raz zarejestrować:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Uruchom to ponownie po restarcie hosta albo uruchamiaj razem z hostem. Emulowane budowanie jest wolniejsze, często kilkakrotnie, gdy pip kompiluje
-pakiet, który nie ma wheela dla tej architektury. Bez QEMU budowanie, które go potrzebuje, zatrzymuje się i to mówi: ustaw `arch`
-środowiska uruchomieniowego na architekturę hosta albo zarejestruj QEMU. Na Kubernetesie zarejestruj je na węzłach, na których działa builder.
-[Natywny Builder](../installation/installer.html#a-native-builder) nie potrzebuje niczego z tego: jego BuildKit ma własne emulatory QEMU.
+Uruchom to ponownie po restarcie hosta albo uruchamiaj razem z hostem. Emulowane budowanie jest wolniejsze, często kilkakrotnie, gdy pip kompiluje pakiet, który nie ma wheela dla tej architektury. Bez QEMU budowanie, które go potrzebuje, zatrzymuje się i to mówi: ustaw `arch` środowiska uruchomieniowego na architekturę hosta albo zarejestruj QEMU. Na Kubernetesie zarejestruj je na węzłach, na których działa builder. [Natywny Builder](../installation/installer.html#a-native-builder) nie potrzebuje niczego z tego: jego BuildKit ma własne emulatory QEMU.
 
 ---
 
 ## Kubernetes
 
-Tryb builder chartu Helm uruchamia jeden builder na wydanie: zobacz [Builder na Kubernetesie](../installation/kubernetes.html#a-builder-on-kubernetes).
-
-Jego pod potrzebuje przestrzeni nazw na poziomie Pod Security **privileged**, dla swoich przestrzeni nazw użytkownika. Gdzie to niedozwolone, uruchom BuildKit
-jako osobną usługę (chart Helm lub manifesty projektu BuildKit) i wskaż go builderowi przez `BUILDKIT_HOST=tcp://buildkitd:1234`
-(`builder.buildkitHost`): builder nie potrzebuje wtedy żadnej specjalnej opcji, a jego pod działa tak, jak wymaga poziom **restricted**.
+Tryb builder chartu Helm uruchamia jeden builder na wydanie: zobacz [Builder na Kubernetesie](../installation/kubernetes.html#a-builder-on-kubernetes). Jego pod potrzebuje przestrzeni nazw na poziomie Pod Security **privileged**, dla swoich przestrzeni nazw użytkownika. Gdzie to niedozwolone, uruchom BuildKit jako osobną usługę (chart Helm lub manifesty projektu BuildKit) i wskaż go builderowi przez `BUILDKIT_HOST=tcp://buildkitd:1234` (`builder.buildkitHost`): builder nie potrzebuje wtedy żadnej specjalnej opcji, a jego pod działa tak, jak wymaga poziom **restricted**.
 
 ---
 

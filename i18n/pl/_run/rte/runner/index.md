@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 568d3f3c935a3953cd97585e0c6fa7a3118c840a
+translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
 ---
 
 # Runner AnsibleForms
@@ -37,16 +37,9 @@ Dla administratorów: czym jest własny runner AnsibleForms, gdzie działa i cze
 
 ## Czym jest
 
-AnsibleForms nie uruchamia żadnego playbooka w kontenerze kontrolera: zadanie formularza `ansible` lub workflow trafia do
-[runnera](../../runners.html) typu AnsibleForms.
+AnsibleForms nie uruchamia żadnego playbooka w kontenerze kontrolera: zadanie formularza `ansible` lub workflow trafia do [runnera](../../runners.html) typu AnsibleForms. Tym runnerem jest Runner, osobny produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), napisany w Go. Dołącza do kontrolera i uruchamia playbooki i workflowy, które przekazuje mu kontroler, każde w nowym, własnym kontenerze, na Dockerze, Podmanie lub Kubernetesie, usuwanym po zakończeniu zadania. Kontener uruchamia obraz [środowiska uruchomieniowego](../../runtime-environments.html).
 
-Tym runnerem jest Runner, osobny produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), napisany w Go. Dołącza
-do kontrolera i uruchamia playbooki i workflowy, które przekazuje mu kontroler, każde w nowym, własnym kontenerze, na Dockerze,
-Podmanie lub Kubernetesie, usuwanym po zakończeniu zadania. Kontener uruchamia obraz [środowiska uruchomieniowego](../../runtime-environments.html).
-
-Komunikuje się z kontrolerem przez jeden WebSocket i nie ma żadnych poświadczeń do bazy danych ([`RTE_MODE`](settings.html#the-controller)
-`outbound` lub `inbound`, zobacz [Tryby](../modes.html)). Przestarzały tryb bazy danych zostaje na [runnerze Node](../run.html) do
-8.0: runner wciąż w trybie bazy danych najpierw przechodzi na tryb gniazda, jak pokazuje [Baza danych (przestarzały)](../modes.html#database-deprecated).
+Komunikuje się z kontrolerem przez jeden WebSocket i nie ma żadnych poświadczeń do bazy danych ([`RTE_MODE`](settings.html#the-controller) `outbound` lub `inbound`, zobacz [Tryby](../modes.html)). Przestarzały tryb bazy danych zostaje na [runnerze Node](../run.html) do 8.0: runner wciąż w trybie bazy danych najpierw przechodzi na tryb gniazda, jak pokazuje [Baza danych (przestarzały)](../modes.html#database-deprecated).
 
 ---
 
@@ -61,8 +54,7 @@ Runner to długo działający kontener lub usługa, którą uruchamiasz sam, obo
 | [Instalator](../../installation/installer.html) | Docker Compose lub chart Helm jak wyżej albo własny runner na serwerze, który prosi o dołączenie i czeka na zatwierdzenie przez admina |
 | `docker run` lub `podman run` | Ty, jak pokazuje [Docker i Podman](docker.html), na dowolnym hoście, który dociera do kontrolera albo do którego dociera kontroler |
 
-Silnik kontenerów należy do Ciebie: Docker lub Podman na hoście albo Twój klaster Kubernetes, instalowane i aktualizowane przez Ciebie.
-Kontroler nigdy się z nim nie komunikuje: robi to tylko runner, przez gniazdo silnika lub API Kubernetes, aby uruchamiać kontenery swoich zadań.
+Silnik kontenerów należy do Ciebie: Docker lub Podman na hoście albo Twój klaster Kubernetes, instalowane i aktualizowane przez Ciebie. Kontroler nigdy się z nim nie komunikuje: robi to tylko runner, przez gniazdo silnika lub API Kubernetes, aby uruchamiać kontenery swoich zadań.
 
 ---
 
@@ -78,17 +70,13 @@ Kontroler przekazuje każde zadanie jednemu ze swoich runnerów, z plikami playb
    wysyła do kontrolera, z zamaskowanymi sekretami
 4. **Koniec** : kontener jest usuwany po zakończeniu zadania. Przerwanie zatrzymuje kontener
 
-Runner i jego zadania nie współdzielą niczego w sieci ani na dysku. Zrestartowany runner odnajduje kontenery swoich zadań i czyta
-dalej od miejsca, w którym przerwał, a to, czego kontroler jeszcze nie zapisał, jest wysyłane ponownie po ponownym połączeniu.
+Runner i jego zadania nie współdzielą niczego w sieci ani na dysku. Zrestartowany runner odnajduje kontenery swoich zadań i czyta dalej od miejsca, w którym przerwał, a to, czego kontroler jeszcze nie zapisał, jest wysyłane ponownie po ponownym połączeniu.
 
 ---
 
 ## Wstrzymanie i wznowienie
 
-Od Runnera 7.10.0 zadanie playbooka można wstrzymać i wznowić na Dockerze, Podmanie i Kubernetesie, tak jak na runnerze Node.
-
-Wstrzymanie pozwala playbookowi dokończyć bieżący task i zatrzymuje go przed następnym, z żywym procesem, aż wznowienie pozwoli mu działać dalej.
-Runner zachowuje wstrzymania przez restart, a playbook, którego kontener restart utracił, wznawia się od pierwszego niedokończonego taska.
+Od Runnera 7.10.0 zadanie playbooka można wstrzymać i wznowić na Dockerze, Podmanie i Kubernetesie, tak jak na runnerze Node. Wstrzymanie pozwala playbookowi dokończyć bieżący task i zatrzymuje go przed następnym, z żywym procesem, aż wznowienie pozwoli mu działać dalej. Runner zachowuje wstrzymania przez restart, a playbook, którego kontener restart utracił, wznawia się od pierwszego niedokończonego taska.
 
 Wstrzymanie nie dociera do każdego zadania:
 
@@ -116,18 +104,13 @@ Dwa ustawienia kształtują runner: jak spotyka się z kontrolerem i co uruchami
 
 Bez `RTE_ENGINE` wybiera `kubernetes`, gdy działa w podzie, a w przeciwnym razie `docker`.
 
-Runner prosi o dołączenie i czeka na zatwierdzenie przez admina albo [token dołączenia](../../runners/list.html#join-tokens) zatwierdza
-go od razu (zobacz [Prośba o dołączenie](../../runners/list.html#asking-to-join)).
+Runner prosi o dołączenie i czeka na zatwierdzenie przez admina albo [token dołączenia](../../runners/list.html#join-tokens) zatwierdza go od razu (zobacz [Prośba o dołączenie](../../runners/list.html#asking-to-join)).
 
 ---
 
 ## Obraz dla zadania
 
-Zadanie działa w obrazie środowiska uruchomieniowego, `RTE_IMAGE`, chyba że jego formularz lub strona runnera wskazuje inny.
-
-Obraz zawiera pythona, ansible-core i kolekcje; sam runner to jedna mała binarka, bez Node.js i Pythona.
-[Obraz dla zadania](../job-image.html) opisuje, jak wybierany jest obraz, jak `RTE_IMAGES_ALLOWED` ogranicza obrazy, które przyjmuje
-runner, i jak pobierany jest obraz prywatny.
+Zadanie działa w obrazie środowiska uruchomieniowego, `RTE_IMAGE`, chyba że jego formularz lub strona runnera wskazuje inny. Obraz zawiera pythona, ansible-core i kolekcje; sam runner to jedna mała binarka, bez Node.js i Pythona. [Obraz dla zadania](../job-image.html) opisuje, jak wybierany jest obraz, jak `RTE_IMAGES_ALLOWED` ogranicza obrazy, które przyjmuje runner, i jak pobierany jest obraz prywatny.
 
 ---
 
@@ -171,10 +154,6 @@ Runner Node jest przestarzały i zostanie usunięty w 8.0 razem z trybem bazy da
 
 ## Wydania
 
-Wersja runnera podąża za wersją AnsibleForms: od 7.8.0 każde wydanie aplikacji ma runner w tej samej wersji.
-
-Każde wydanie publikuje obraz `ghcr.io/ansibleforms/ansibleforms-rte-runner` dla amd64 i arm64 oraz statyczne binarki Linuksa dla
-amd64 i arm64 z ich `SHA256SUMS`, w [wydaniach](https://github.com/ansibleforms/runner/releases) ansibleforms/runner.
-Jego zmiany są w jego [changelogu](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
+Wersja runnera podąża za wersją AnsibleForms: od 7.8.0 każde wydanie aplikacji ma runner w tej samej wersji. Każde wydanie publikuje obraz `ghcr.io/ansibleforms/ansibleforms-rte-runner` dla amd64 i arm64 oraz statyczne binarki Linuksa dla amd64 i arm64 z ich `SHA256SUMS`, w [wydaniach](https://github.com/ansibleforms/runner/releases) ansibleforms/runner. Jego zmiany są w jego [changelogu](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
 
 Runner działa z każdym kontrolerem o tym samym kontrakcie gniazda, niezależnie od jego wydania.

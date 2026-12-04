@@ -3,7 +3,7 @@ layout: default
 title: 设置
 parent: AnsibleForms 运行器
 nav_order: 2
-translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
+translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
 ---
 
 # 运行器的设置
@@ -31,8 +31,7 @@ Runner 读取的每个环境变量及其默认值
 | `RTE_NAME` | 它在控制器的运行器中的名称（默认 `rte-<hostname>-<port>`） |
 | `RTE_URL` | 入站：它自己的地址，即控制器主动连接的地址 |
 
-出站 Runner 需要 `CONTROLLER_URL`。设置了 `CONTROLLER_URL` 的入站 Runner 会请求加入，并且还需要 `RTE_URL`；没有
-`CONTROLLER_URL` 时，它等待控制器主动连接它。
+出站 Runner 需要 `CONTROLLER_URL`。设置了 `CONTROLLER_URL` 的入站 Runner 会请求加入，并且还需要 `RTE_URL`；没有 `CONTROLLER_URL` 时，它等待控制器主动连接它。
 
 ---
 
@@ -53,8 +52,7 @@ Runner 读取的每个环境变量及其默认值
 | `RTE_JOB_MOUNTS` | 每个作业的容器获得的目录或文件，以逗号分隔的 `source:container[:ro\|rw]`，除非为 `rw` 否则只读。源路径是 Runner 自己的路径：参见 [作业中的主机目录](docker.html#host-folders-in-the-jobs)，在 Kubernetes 上参见 [作业中的 Runner 卷](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | 在 Runner 上设置后，它也会传给每个作业：用于通过 `RTE_JOB_MOUNTS` 挂载的 python 库 |
 
-`RTE_MAX_JOBS`、`RTE_FILES`、`RTE_CACHE_MB` 和 `RTE_DRAIN_SECONDS` 也可以在运行器页面的设置选项卡上设置，与
-Node 运行器相同：那里的值优先于变量（参见 [设置选项卡](../../runners/runner-page.html#the-settings-tab)）。
+`RTE_MAX_JOBS`、`RTE_FILES`、`RTE_CACHE_MB` 和 `RTE_DRAIN_SECONDS` 也可以在运行器页面的设置选项卡上设置，与Node 运行器相同：那里的值优先于变量（参见 [设置选项卡](../../runners/runner-page.html#the-settings-tab)）。
 
 ---
 

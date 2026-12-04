@@ -3,7 +3,7 @@ layout: default
 title: 构建器
 parent: 运行时环境
 nav_order: 3
-translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
+translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
 ---
 
 # RTE 构建器
@@ -19,15 +19,9 @@ translated_from: fd7f0243d21c3c7e789b0ba97ee238e0c0abfe54
 
 ## 它是什么
 
-RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.com/ansibleforms/builder)，随 AnsibleForms 的每个版本以相同版本号发布。
+RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.com/ansibleforms/builder)，随 AnsibleForms 的每个版本以相同版本号发布。它像运行器一样在 **设置 > 连接 > 构建器** 下添加，并以其名称和令牌主动连接控制器。有人构建运行时环境时，控制器写出它的 Dockerfile，把构建交给一个在线的构建器，并附上为该构建器密封的镜像仓库登录信息和签名密钥。构建器用 BuildKit 构建镜像、推送镜像，需要时为其签名，并把构建日志作为一个作业流式发回 **作业** 页面。
 
-它像运行器一样在 **设置 > 连接 > 构建器** 下添加，并以其名称和令牌主动连接控制器。
-有人构建运行时环境时，控制器写出它的 Dockerfile，把构建交给一个在线的构建器，
-并附上为该构建器密封的镜像仓库登录信息和签名密钥。构建器用 BuildKit 构建镜像、推送镜像，需要时为其签名，
-并把构建日志作为一个作业流式发回 **作业** 页面。
-
-它推送到运行时环境指定的镜像仓库，即 [连接 > 镜像仓库](../registries.html) 中的一个，使用该镜像仓库的地址和其凭据的
-登录信息。镜像仓库的 **TLS 检查** 关闭时，它推送和签名时不检查镜像仓库的证书，适用于自签名证书。
+它推送到运行时环境指定的镜像仓库，即 [连接 > 镜像仓库](../registries.html) 中的一个，使用该镜像仓库的地址和其凭据的登录信息。镜像仓库的 **TLS 检查** 关闭时，它推送和签名时不检查镜像仓库的证书，适用于自签名证书。
 
 构建器需要支持运行时环境的控制器，即 AnsibleForms 7.9.0 或更高版本。它从不读取控制器的数据库和仓库，也不运行任何 playbook。
 
@@ -43,8 +37,7 @@ RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.c
 | Helm chart | [Kubernetes 上的构建器](../installation/kubernetes.html#a-builder-on-kubernetes)：chart 的构建器模式，`builder.enabled` |
 | 手动 | 下文的 [Docker](#docker)、[Docker Compose](#docker-compose) 或 [Podman](#podman) |
 
-安装程序和 chart 会给构建器一个自己的令牌，让它请求加入，或用加入令牌加入：参见
-[加入控制器](#joining-the-controller)。
+安装程序和 chart 会给构建器一个自己的令牌，让它请求加入，或用加入令牌加入：参见 [加入控制器](#joining-the-controller)。
 
 ---
 
@@ -75,8 +68,7 @@ docker run -d --name af-builder --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-对于请求加入的构建器，给它一个至少 16 个字符的自己的令牌作为 `RTE_TOKEN`，并提供 `RTE_JOIN_TOKEN` 以便立即
-获得批准。构建器的 [README](https://github.com/ansibleforms/builder#readme) 中有相同的命令。
+对于请求加入的构建器，给它一个至少 16 个字符的自己的令牌作为 `RTE_TOKEN`，并提供 `RTE_JOIN_TOKEN` 以便立即获得批准。构建器的 [README](https://github.com/ansibleforms/builder#readme) 中有相同的命令。
 
 ---
 
@@ -104,9 +96,7 @@ volumes:
 
 ## Podman
 
-以 root 运行的 Podman 使用与 Docker 相同的命令运行构建器，只需用 `podman run` 代替 `docker run`。
-
-rootless Podman 还需要两个选项：`--user 0` 和 `--privileged`。
+以 root 运行的 Podman 使用与 Docker 相同的命令运行构建器，只需用 `podman run` 代替 `docker run`。rootless Podman 还需要两个选项：`--user 0` 和 `--privileged`。
 
 ```bash
 podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
@@ -117,38 +107,25 @@ podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
 
-rootless 容器本身已位于一个用户命名空间中，rootlesskit 无法在其中再次映射镜像的从属 ID。因此构建器
-以容器的 root 运行，并直接启动它的 buildkitd。这个 root 就是主机用户自己的非特权 ID，`--privileged`
-只在该用户的命名空间内授予能力：容器在主机上获得的权限不会超过运行它的用户已有的权限。
-随后它的 buildkitd 在工作卷上使用 `overlayfs` 快照器；`BUILDKIT_SNAPSHOTTER` 可指定另一个（`native` 到处可用
-但较慢，`fuse-overlayfs` 需要 `--device /dev/fuse`）。在 rootless Podman 下，[安装程序](../installation/installer.html#a-builder)
-会自行写入这些选项。
+rootless 容器本身已位于一个用户命名空间中，rootlesskit 无法在其中再次映射镜像的从属 ID。因此构建器以容器的 root 运行，并直接启动它的 buildkitd。这个 root 就是主机用户自己的非特权 ID，`--privileged` 只在该用户的命名空间内授予能力：容器在主机上获得的权限不会超过运行它的用户已有的权限。随后它的 buildkitd 在工作卷上使用 `overlayfs` 快照器；`BUILDKIT_SNAPSHOTTER` 可指定另一个（`native` 到处可用但较慢，`fuse-overlayfs` 需要 `--device /dev/fuse`）。在 rootless Podman 下，[安装程序](../installation/installer.html#a-builder) 会自行写入这些选项。
 
 ---
 
 ## amd64 和 arm64
 
-运行时环境的 `arch` 说明它为哪种架构构建：`all`（默认）为 amd64 和 arm64 构建一个镜像。
-构建器以原生方式构建其主机自身的架构；另一种架构通过 QEMU 模拟，主机需要注册一次：
+运行时环境的 `arch` 说明它为哪种架构构建：`all`（默认）为 amd64 和 arm64 构建一个镜像。构建器以原生方式构建其主机自身的架构；另一种架构通过 QEMU 模拟，主机需要注册一次：
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-主机重启后请再次运行它，或让它随主机启动。当 pip 编译一个没有该架构 wheel 的包时，模拟构建会更慢，常常慢好几倍。
-没有 QEMU 时，需要它的构建会停止并说明原因：请把运行时环境的 `arch` 设为主机自身的架构，或注册 QEMU。
-在 Kubernetes 上，请在构建器运行的节点上注册它。[原生构建器](../installation/installer.html#a-native-builder)
-完全不需要这些：它的 BuildKit 自带 QEMU 模拟器。
+主机重启后请再次运行它，或让它随主机启动。当 pip 编译一个没有该架构 wheel 的包时，模拟构建会更慢，常常慢好几倍。没有 QEMU 时，需要它的构建会停止并说明原因：请把运行时环境的 `arch` 设为主机自身的架构，或注册 QEMU。在 Kubernetes 上，请在构建器运行的节点上注册它。[原生构建器](../installation/installer.html#a-native-builder) 完全不需要这些：它的 BuildKit 自带 QEMU 模拟器。
 
 ---
 
 ## Kubernetes
 
-Helm chart 的构建器模式为每个 release 运行一个构建器：参见 [Kubernetes 上的构建器](../installation/kubernetes.html#a-builder-on-kubernetes)。
-
-它的 pod 需要一个处于 **privileged** Pod Security 级别的 namespace，以使用用户命名空间。不允许这样做时，请将 BuildKit
-作为独立服务运行（BuildKit 项目的 Helm chart 或清单），并用 `BUILDKIT_HOST=tcp://buildkitd:1234`（`builder.buildkitHost`）
-让构建器指向它：这样构建器不需要任何特殊选项，它的 pod 按 **restricted** 级别的要求运行。
+Helm chart 的构建器模式为每个 release 运行一个构建器：参见 [Kubernetes 上的构建器](../installation/kubernetes.html#a-builder-on-kubernetes)。它的 pod 需要一个处于 **privileged** Pod Security 级别的 namespace，以使用用户命名空间。不允许这样做时，请将 BuildKit作为独立服务运行（BuildKit 项目的 Helm chart 或清单），并用 `BUILDKIT_HOST=tcp://buildkitd:1234`（`builder.buildkitHost`）让构建器指向它：这样构建器不需要任何特殊选项，它的 pod 按 **restricted** 级别的要求运行。
 
 ---
 

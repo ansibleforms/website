@@ -3,7 +3,7 @@ layout: default
 title: Cómo se ejecuta un trabajo
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Cómo se ejecuta un trabajo
@@ -29,8 +29,7 @@ Un formulario lanzado se convierte en un trabajo, y el trabajo da tres pasos des
 2. **El runner** : el runner propio de AnsibleForms para playbooks y workflows, o AWX, AAP, Ascender, Jenkins, Rundeck o Semaphore
 3. **El contenedor** : el runner de AnsibleForms arranca para el trabajo un contenedor de la imagen de un entorno de ejecución, que se elimina al terminar
 
-El controlador no ejecuta ningún playbook por sí mismo. El runner de Node, obsoleto, ejecuta en cambio cada playbook en su propio contenedor, cuya
-imagen es entonces el entorno de ejecución, y un runner de otro producto ejecuta sus plantillas y sus jobs como lo hace ese producto.
+El controlador no ejecuta ningún playbook por sí mismo. El runner de Node, obsoleto, ejecuta en cambio cada playbook en su propio contenedor, cuya imagen es entonces el entorno de ejecución, y un runner de otro producto ejecuta sus plantillas y sus jobs como lo hace ese producto.
 
 ---
 

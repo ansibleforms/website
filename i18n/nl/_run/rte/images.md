@@ -3,7 +3,7 @@ layout: default
 title: Wat erin zit
 parent: Runtime-omgevingen
 nav_order: 1
-translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
+translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
 ---
 
 # Wat er in een runtime-omgeving zit
@@ -19,9 +19,7 @@ De drie gepubliceerde images, je eigen, en het contract van een runner
 
 ## De RTE-images
 
-Een runtime-omgeving is het image waarin een job draait: python, ansible-core, en de collecties en bibliotheken die de playbooks gebruiken.
-Er worden er drie in lagen gepubliceerd, elk gebouwd op de vorige, met dezelfde tags als de controller (zie
-[Image-tags](../installation/#image-tags)):
+Een runtime-omgeving is het image waarin een job draait: python, ansible-core, en de collecties en bibliotheken die de playbooks gebruiken. Er worden er drie in lagen gepubliceerd, elk gebouwd op de vorige, met dezelfde tags als de controller (zie [Image-tags](../installation/#image-tags)):
 
 | Image | Wat erin zit | Gebruik het |
 |---|---|---|
@@ -29,12 +27,9 @@ Er worden er drie in lagen gepubliceerd, elk gebouwd op de vorige, met dezelfde 
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | De base, plus python 3.14, ansible-core en een paar gangbare bibliotheken (`jmespath`, `netaddr`, `requests`, `paramiko`). Geen collecties | Om een kleiner image te bouwen met alleen de collecties en bibliotheken die je playbooks gebruiken |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | De core, plus het pakket `ansible` op dezelfde ansible-core, en wat de image van AnsibleForms 6.5 had: de collecties van NetApp, AWS en community, `pandas`, `pyvmomi`, `boto3`, de mariadb-client, ytt en een paar os-tools | Draai het zoals het is: playbooks van 6.5 vinden wat ze gebruikten |
 
-De [Runner](runner/) draait elke job in een container van een ervan, `rte-core` tenzij anders ingesteld, en de Node-runner draait zelf in een
-ervan. Elke laag draait als de gebruiker `node` (uid 1000), en de playbooks draaien ook als die gebruiker.
+De [Runner](runner/) draait elke job in een container van een ervan, `rte-core` tenzij anders ingesteld, en de Node-runner draait zelf in een ervan. Elke laag draait als de gebruiker `node` (uid 1000), en de playbooks draaien ook als die gebruiker.
 
-Vanaf 7.6.0 wordt elke laag onder dezelfde tag gepubliceerd voor `linux/amd64` en `linux/arm64`. Een image dat je zelf bouwt, is gebouwd voor de
-architectuur van de machine die het bouwt: voor arm64-hosts bouw je het dus op zo'n arm64-host zelf, of op een andere machine
-met `docker buildx build --platform linux/arm64`.
+Vanaf 7.6.0 wordt elke laag onder dezelfde tag gepubliceerd voor `linux/amd64` en `linux/arm64`. Een image dat je zelf bouwt, is gebouwd voor de architectuur van de machine die het bouwt: voor arm64-hosts bouw je het dus op zo'n arm64-host zelf, of op een andere machine met `docker buildx build --platform linux/arm64`.
 
 ---
 
@@ -48,13 +43,9 @@ RUN ansible-galaxy collection install netapp.ontap -p /usr/share/ansible/collect
  && pip install --no-cache-dir netapp-lib netapp-ontap
 ```
 
-De python-omgeving en de map met collecties zijn van `node`, dus deze installaties hebben geen root nodig. Een laag die os-pakketten
-installeert, schakelt daarvoor over naar `USER root` en aan het einde terug naar `USER node`. Bouw op
-`ansibleforms-rte-base`, dat geen van beide heeft, om je eigen python en ansible mee te brengen.
+De python-omgeving en de map met collecties zijn van `node`, dus deze installaties hebben geen root nodig. Een laag die os-pakketten installeert, schakelt daarvoor over naar `USER root` en aan het einde terug naar `USER node`. Bouw op `ansibleforms-rte-base`, dat geen van beide heeft, om je eigen python en ansible mee te brengen.
 
-Houd de image op de release van de controller: `:7` volgt de `:7` van de controller. Collecties en rollen kunnen ook worden gekoppeld in plaats van ingebakken, op
-`/etc/ansible/collections` en `/etc/ansible/roles`. Dan is er per wijziging geen nieuwe build nodig, maar hangt wat er draait af van dat volume;
-python-bibliotheken gaan altijd in de image. Alles inbakken is reproduceerbaar en start snel, en is daarom de manier voor productie.
+Houd de image op de release van de controller: `:7` volgt de `:7` van de controller. Collecties en rollen kunnen ook worden gekoppeld in plaats van ingebakken, op `/etc/ansible/collections` en `/etc/ansible/roles`. Dan is er per wijziging geen nieuwe build nodig, maar hangt wat er draait af van dat volume; python-bibliotheken gaan altijd in de image. Alles inbakken is reproduceerbaar en start snel, en is daarom de manier voor productie.
 
 De Designer kan zo'n image ook definiëren en voor je bouwen: zie [In de Designer](designer.html).
 
@@ -62,14 +53,11 @@ De Designer kan zo'n image ook definiëren en voor je bouwen: zie [In de Designe
 
 ## Het contract
 
-Wat de controller en een AnsibleForms-runner moeten delen, is hun contract, een nummer dat beide melden. Een runner van een oudere release blijft
-werken met een nieuwere controller zolang beide hetzelfde contract spreken; als een release het wijzigt, zeggen de release notes dat de
-runners moeten worden bijgewerkt. Elke modus heeft een eigen contract:
+Wat de controller en een AnsibleForms-runner moeten delen, is hun contract, een nummer dat beide melden. Een runner van een oudere release blijft werken met een nieuwere controller zolang beide hetzelfde contract spreken; als een release het wijzigt, zeggen de release notes dat de runners moeten worden bijgewerkt. Elke modus heeft een eigen contract:
 
 | Modus | Contract | Bij een verschil |
 |---|---|---|
 | Uitgaand, Inkomend | 3, nieuw in 7.3.0 | De controller sluit de socket van de runner met de code `4409` en logt *Runner '&lt;name&gt;' speaks contract &lt;n&gt;, this app (&lt;release&gt;) contract 3: refused*. Een uitgaande runner logt *the controller speaks another contract (an upgrade in progress?): dialing again in 60 seconds*. Een job die met een ander contract wordt gestuurd, wordt geweigerd |
 | Database (verouderd) | 2, sinds 7.0.0 | De runner weigert de jobs van de controller |
 
-**Verbinding testen** op de runner zegt welk contract hij spreekt en welk de controller nodig heeft (zie
-[Verbinding testen](../runners/runner-page.html#test-connection)), en de rij **Runners** van de pagina **Status** voert dezelfde controle uit.
+**Verbinding testen** op de runner zegt welk contract hij spreekt en welk de controller nodig heeft (zie [Verbinding testen](../runners/runner-page.html#test-connection)), en de rij **Runners** van de pagina **Status** voert dezelfde controle uit.

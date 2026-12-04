@@ -36,16 +36,9 @@ For administrators: what AnsibleForms' own runner is, where it runs, and what it
 
 ## What it is
 
-AnsibleForms runs no playbook in the controller container: the job of an `ansible` form or a workflow goes to a
-[runner](../../runners.html) of type AnsibleForms.
+AnsibleForms runs no playbook in the controller container: the job of an `ansible` form or a workflow goes to a [runner](../../runners.html) of type AnsibleForms. That runner is the Runner, a product of its own, [ansibleforms/runner](https://github.com/ansibleforms/runner), written in Go. It joins the controller and runs the playbooks and workflows the controller hands it, each in a fresh container of its own, on Docker, Podman or Kubernetes, removed once the job ends. The container runs the image of a [runtime environment](../../runtime-environments.html).
 
-That runner is the Runner, a product of its own, [ansibleforms/runner](https://github.com/ansibleforms/runner), written in Go. It
-joins the controller and runs the playbooks and workflows the controller hands it, each in a fresh container of its own, on Docker,
-Podman or Kubernetes, removed once the job ends. The container runs the image of a [runtime environment](../../runtime-environments.html).
-
-It talks to the controller over one WebSocket and holds no database credentials ([`RTE_MODE`](settings.html#the-controller)
-`outbound` or `inbound`, see [Modes](../modes.html)). The deprecated database mode stays on the [Node runner](../run.html) until
-8.0: a runner still in database mode moves to a socket mode first, as [Database (deprecated)](../modes.html#database-deprecated) shows.
+It talks to the controller over one WebSocket and holds no database credentials ([`RTE_MODE`](settings.html#the-controller) `outbound` or `inbound`, see [Modes](../modes.html)). The deprecated database mode stays on the [Node runner](../run.html) until 8.0: a runner still in database mode moves to a socket mode first, as [Database (deprecated)](../modes.html#database-deprecated) shows.
 
 ---
 
@@ -60,8 +53,7 @@ The runner is a long-running container or service you run yourself, next to the 
 | [The installer](../../installation/installer.html) | Docker Compose or the Helm chart as above, or a runner of its own on a server, which asks to join and waits for an admin's approval |
 | `docker run` or `podman run` | You, as [Docker and Podman](docker.html) shows, on any host that reaches the controller, or that the controller reaches |
 
-The container engine is yours: Docker or Podman on the host, or your Kubernetes cluster, installed and kept up to date by you. The
-controller never talks to it: only the runner does, through the engine's socket or the Kubernetes API, to start its jobs' containers.
+The container engine is yours: Docker or Podman on the host, or your Kubernetes cluster, installed and kept up to date by you. The controller never talks to it: only the runner does, through the engine's socket or the Kubernetes API, to start its jobs' containers.
 
 ---
 
@@ -77,17 +69,13 @@ The controller hands each job to one of its runners, with the playbook's files a
    sends to the controller, its secrets masked
 4. **The end** : the container is removed once the job ends. An abort stops the container
 
-Nothing is shared on the network or on a disk between the runner and its jobs. A restarted runner finds its jobs' containers and reads
-on where it stopped, and what the controller did not store yet is sent again after a reconnect.
+Nothing is shared on the network or on a disk between the runner and its jobs. A restarted runner finds its jobs' containers and reads on where it stopped, and what the controller did not store yet is sent again after a reconnect.
 
 ---
 
 ## Pause and resume
 
-From Runner 7.10.0 a playbook job can be paused and resumed on Docker, Podman and Kubernetes, as on the Node runner.
-
-A pause lets the playbook finish the task it runs and holds it before its next one, its process alive, until a resume lets it go on.
-The runner keeps its pauses over a restart, and a playbook whose container a restart lost resumes at its first unfinished task.
+From Runner 7.10.0 a playbook job can be paused and resumed on Docker, Podman and Kubernetes, as on the Node runner. A pause lets the playbook finish the task it runs and holds it before its next one, its process alive, until a resume lets it go on. The runner keeps its pauses over a restart, and a playbook whose container a restart lost resumes at its first unfinished task.
 
 A pause does not reach every job:
 
@@ -115,18 +103,13 @@ Two settings shape a runner: how it meets the controller, and what runs its jobs
 
 Without `RTE_ENGINE` it picks `kubernetes` when it runs in a pod, else `docker`.
 
-A runner asks to join and waits for an admin's approval, or a [join token](../../runners/list.html#join-tokens) approves it at once
-(see [Asking to join](../../runners/list.html#asking-to-join)).
+A runner asks to join and waits for an admin's approval, or a [join token](../../runners/list.html#join-tokens) approves it at once (see [Asking to join](../../runners/list.html#asking-to-join)).
 
 ---
 
 ## An image per job
 
-A job runs in the image of a runtime environment, `RTE_IMAGE` unless its form or the runner's page names another.
-
-The image brings python, ansible-core and the collections; the runner itself is one small binary, without Node.js or Python.
-[An image per job](../job-image.html) describes how the image is chosen, how `RTE_IMAGES_ALLOWED` limits the images a runner takes,
-and how a private one is pulled.
+A job runs in the image of a runtime environment, `RTE_IMAGE` unless its form or the runner's page names another. The image brings python, ansible-core and the collections; the runner itself is one small binary, without Node.js or Python. [An image per job](../job-image.html) describes how the image is chosen, how `RTE_IMAGES_ALLOWED` limits the images a runner takes, and how a private one is pulled.
 
 ---
 
@@ -170,10 +153,6 @@ The Node runner is deprecated, and removed in 8.0 with database mode: [The Node 
 
 ## Releases
 
-The runner's version follows AnsibleForms': each release of the app has a runner of the same version, from 7.8.0 on.
-
-Each release publishes the image `ghcr.io/ansibleforms/ansibleforms-rte-runner` for amd64 and arm64, and static Linux binaries for
-amd64 and arm64 with their `SHA256SUMS`, on the [releases](https://github.com/ansibleforms/runner/releases) of ansibleforms/runner.
-Its changes are in its [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
+The runner's version follows AnsibleForms': each release of the app has a runner of the same version, from 7.8.0 on. Each release publishes the image `ghcr.io/ansibleforms/ansibleforms-rte-runner` for amd64 and arm64, and static Linux binaries for amd64 and arm64 with their `SHA256SUMS`, on the [releases](https://github.com/ansibleforms/runner/releases) of ansibleforms/runner. Its changes are in its [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
 
 A runner works with any controller of the same socket contract, whatever its release.

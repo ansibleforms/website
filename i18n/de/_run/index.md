@@ -3,7 +3,7 @@ layout: default
 title: Wie ein Job läuft
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Wie ein Job läuft
@@ -29,8 +29,7 @@ Ein gestartetes Formular wird zu einem Job, und der Job geht drei Schritte vom C
 2. **Der Runner** : der eigene Runner von AnsibleForms für Playbooks und Workflows, oder AWX, AAP, Ascender, Jenkins, Rundeck oder Semaphore
 3. **Der Container** : Der Runner von AnsibleForms startet für den Job einen Container mit dem Image einer Laufzeitumgebung, an seinem Ende entfernt
 
-Der Controller führt selbst kein Playbook aus. Der veraltete Node-Runner führt stattdessen jedes Playbook in seinem eigenen Container aus,
-dessen Image dann die Laufzeitumgebung ist, und ein Runner eines anderen Produkts führt seine Templates und Jobs so aus, wie dieses Produkt es tut.
+Der Controller führt selbst kein Playbook aus. Der veraltete Node-Runner führt stattdessen jedes Playbook in seinem eigenen Container aus, dessen Image dann die Laufzeitumgebung ist, und ein Runner eines anderen Produkts führt seine Templates und Jobs so aus, wie dieses Produkt es tut.
 
 ---
 

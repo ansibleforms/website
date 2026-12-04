@@ -3,7 +3,7 @@ layout: default
 title: 設定
 parent: AnsibleForms ランナー
 nav_order: 2
-translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
+translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
 ---
 
 # ランナーの設定
@@ -31,8 +31,7 @@ Runner とコントローラーの接続方法を決める設定です。常に�
 | `RTE_NAME` | コントローラーのランナーでの名前（既定は `rte-<hostname>-<port>` ） |
 | `RTE_URL` | インバウンド：自分のアドレス。コントローラーの接続先です |
 
-アウトバウンドの Runner には `CONTROLLER_URL` が必要です。インバウンドの Runner は、 `CONTROLLER_URL` があれば参加を申請し、 `RTE_URL` も必要です。
-`CONTROLLER_URL` がなければ、コントローラーが接続してくるのを待ちます。
+アウトバウンドの Runner には `CONTROLLER_URL` が必要です。インバウンドの Runner は、 `CONTROLLER_URL` があれば参加を申請し、 `RTE_URL` も必要です。 `CONTROLLER_URL` がなければ、コントローラーが接続してくるのを待ちます。
 
 ---
 
@@ -53,8 +52,7 @@ Runner とコントローラーの接続方法を決める設定です。常に�
 | `RTE_JOB_MOUNTS` | 各ジョブのコンテナーが得るフォルダーやファイル。カンマ区切りの `source:container[:ro\|rw]` で、 `rw` でない限り読み取り専用。source は Runner 自身のパスです。 [ジョブ内のホストのフォルダー](docker.html#host-folders-in-the-jobs) と、Kubernetes では [ジョブ内の Runner のボリューム](kubernetes.html#the-runners-volumes-in-the-jobs) を参照 |
 | `PYTHONPATH` | Runner に設定すると各ジョブにも届きます。 `RTE_JOB_MOUNTS` でマウントした python ライブラリのためです |
 
-`RTE_MAX_JOBS` 、 `RTE_FILES` 、 `RTE_CACHE_MB` 、 `RTE_DRAIN_SECONDS` は、Node ランナーと同じくランナーのページの設定タブでも設定できます。
-そこでの値が変数より優先されます（ [設定タブ](../../runners/runner-page.html#the-settings-tab) を参照）。
+`RTE_MAX_JOBS` 、 `RTE_FILES` 、 `RTE_CACHE_MB` 、 `RTE_DRAIN_SECONDS` は、Node ランナーと同じくランナーのページの設定タブでも設定できます。そこでの値が変数より優先されます（ [設定タブ](../../runners/runner-page.html#the-settings-tab) を参照）。
 
 ---
 

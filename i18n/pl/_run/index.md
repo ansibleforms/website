@@ -3,7 +3,7 @@ layout: default
 title: Jak przebiega zadanie
 nav_order: 1
 permalink: /run/
-translated_from: 1619f9a7b13c5f9946a96591cb25fc6a6dd4f51f
+translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 ---
 
 # Jak przebiega zadanie
@@ -29,8 +29,7 @@ Uruchomiony formularz staje się zadaniem, a zadanie przechodzi trzy kroki od ko
 2. **Runner** : własny runner AnsibleForms dla playbooków i workflowów albo AWX, AAP, Ascender, Jenkins, Rundeck lub Semaphore
 3. **Kontener** : runner AnsibleForms uruchamia dla zadania kontener z obrazu środowiska uruchomieniowego, usuwany po jego zakończeniu
 
-Kontroler sam nie uruchamia żadnego playbooka. Przestarzały runner Node uruchamia zamiast tego każdy playbook we własnym kontenerze, którego
-obraz jest wtedy środowiskiem uruchomieniowym, a runner innego produktu uruchamia swoje szablony i zadania tak, jak robi to ten produkt.
+Kontroler sam nie uruchamia żadnego playbooka. Przestarzały runner Node uruchamia zamiast tego każdy playbook we własnym kontenerze, którego obraz jest wtedy środowiskiem uruchomieniowym, a runner innego produktu uruchamia swoje szablony i zadania tak, jak robi to ten produkt.
 
 ---
 

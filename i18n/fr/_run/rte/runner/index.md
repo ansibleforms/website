@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 568d3f3c935a3953cd97585e0c6fa7a3118c840a
+translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
 ---
 
 # Le runner AnsibleForms
@@ -37,16 +37,9 @@ Pour les administrateurs : ce qu'est le runner propre à AnsibleForms, où il to
 
 ## Ce qu'il est
 
-AnsibleForms n'exécute aucun playbook dans le conteneur du contrôleur : le job d'un formulaire `ansible` ou d'un workflow est confié à un
-[runner](../../runners.html) de type AnsibleForms.
+AnsibleForms n'exécute aucun playbook dans le conteneur du contrôleur : le job d'un formulaire `ansible` ou d'un workflow est confié à un [runner](../../runners.html) de type AnsibleForms. Ce runner est le Runner, un produit à part, [ansibleforms/runner](https://github.com/ansibleforms/runner), écrit en Go. Il rejoint le contrôleur et exécute les playbooks et les workflows que le contrôleur lui confie, chacun dans un nouveau conteneur à lui, sur Docker, Podman ou Kubernetes, supprimé une fois le job terminé. Le conteneur exécute l'image d'un [environnement d'exécution](../../runtime-environments.html).
 
-Ce runner est le Runner, un produit à part, [ansibleforms/runner](https://github.com/ansibleforms/runner), écrit en Go. Il rejoint le
-contrôleur et exécute les playbooks et les workflows que le contrôleur lui confie, chacun dans un nouveau conteneur à lui, sur Docker,
-Podman ou Kubernetes, supprimé une fois le job terminé. Le conteneur exécute l'image d'un [environnement d'exécution](../../runtime-environments.html).
-
-Il parle au contrôleur via un seul WebSocket et ne détient aucun identifiant de base de données ([`RTE_MODE`](settings.html#the-controller)
-`outbound` ou `inbound`, voir [Modes](../modes.html)). Le mode base de données, obsolète, reste sur le [runner Node](../run.html) jusqu'à la
-8.0 : un runner encore en mode base de données passe d'abord à un mode socket, comme le montre [Base de données (obsolète)](../modes.html#database-deprecated).
+Il parle au contrôleur via un seul WebSocket et ne détient aucun identifiant de base de données ([`RTE_MODE`](settings.html#the-controller) `outbound` ou `inbound`, voir [Modes](../modes.html)). Le mode base de données, obsolète, reste sur le [runner Node](../run.html) jusqu'à la 8.0 : un runner encore en mode base de données passe d'abord à un mode socket, comme le montre [Base de données (obsolète)](../modes.html#database-deprecated).
 
 ---
 
@@ -61,8 +54,7 @@ Le runner est un conteneur ou un service de longue durée que vous exécutez vou
 | [L'installateur](../../installation/installer.html) | Docker Compose ou le chart Helm comme ci-dessus, ou un runner à part sur un serveur, qui demande à rejoindre et attend l'approbation d'un admin |
 | `docker run` ou `podman run` | Vous, comme le montre [Docker et Podman](docker.html), sur n'importe quel hôte qui joint le contrôleur, ou que le contrôleur joint |
 
-Le moteur de conteneurs est le vôtre : Docker ou Podman sur l'hôte, ou votre cluster Kubernetes, installé et tenu à jour par vous. Le
-contrôleur ne lui parle jamais : seul le runner le fait, via le socket du moteur ou l'API Kubernetes, pour démarrer les conteneurs de ses jobs.
+Le moteur de conteneurs est le vôtre : Docker ou Podman sur l'hôte, ou votre cluster Kubernetes, installé et tenu à jour par vous. Le contrôleur ne lui parle jamais : seul le runner le fait, via le socket du moteur ou l'API Kubernetes, pour démarrer les conteneurs de ses jobs.
 
 ---
 
@@ -78,18 +70,13 @@ Le contrôleur confie chaque job à l'un de ses runners, avec les fichiers du pl
    les logs du conteneur et envoie au contrôleur, ses secrets masqués
 4. **La fin** : le conteneur est supprimé une fois le job terminé. Un abandon arrête le conteneur
 
-Rien n'est partagé sur le réseau ni sur un disque entre le runner et ses jobs. Un runner redémarré retrouve les conteneurs de ses jobs et
-reprend la lecture là où il s'était arrêté, et ce que le contrôleur n'avait pas encore enregistré est renvoyé après une reconnexion.
+Rien n'est partagé sur le réseau ni sur un disque entre le runner et ses jobs. Un runner redémarré retrouve les conteneurs de ses jobs et reprend la lecture là où il s'était arrêté, et ce que le contrôleur n'avait pas encore enregistré est renvoyé après une reconnexion.
 
 ---
 
 ## Pause et reprise
 
-Depuis le Runner 7.10.0, un job de playbook peut être mis en pause et repris sur Docker, Podman et Kubernetes, comme sur le runner Node.
-
-Une pause laisse le playbook finir la tâche en cours et le retient avant la suivante, son processus vivant, jusqu'à ce qu'une reprise
-le laisse continuer. Le runner garde ses pauses après un redémarrage, et un playbook dont un redémarrage a perdu le conteneur reprend à
-sa première tâche non terminée.
+Depuis le Runner 7.10.0, un job de playbook peut être mis en pause et repris sur Docker, Podman et Kubernetes, comme sur le runner Node. Une pause laisse le playbook finir la tâche en cours et le retient avant la suivante, son processus vivant, jusqu'à ce qu'une reprise le laisse continuer. Le runner garde ses pauses après un redémarrage, et un playbook dont un redémarrage a perdu le conteneur reprend à sa première tâche non terminée.
 
 Une pause n'atteint pas tous les jobs :
 
@@ -117,18 +104,13 @@ Deux paramètres façonnent un runner : la façon dont il rejoint le contrôleur
 
 Sans `RTE_ENGINE`, il choisit `kubernetes` quand il tourne dans un pod, sinon `docker`.
 
-Un runner demande à rejoindre et attend l'approbation d'un admin, ou un [jeton d'adhésion](../../runners/list.html#join-tokens) l'approuve
-aussitôt (voir [Demander à rejoindre](../../runners/list.html#asking-to-join)).
+Un runner demande à rejoindre et attend l'approbation d'un admin, ou un [jeton d'adhésion](../../runners/list.html#join-tokens) l'approuve aussitôt (voir [Demander à rejoindre](../../runners/list.html#asking-to-join)).
 
 ---
 
 ## Une image par job
 
-Un job tourne dans l'image d'un environnement d'exécution, `RTE_IMAGE` sauf si son formulaire ou la page du runner en nomme une autre.
-
-L'image apporte python, ansible-core et les collections ; le runner lui-même est un petit binaire, sans Node.js ni Python.
-[Une image par job](../job-image.html) décrit comment l'image est choisie, comment `RTE_IMAGES_ALLOWED` limite les images qu'accepte un
-runner, et comment une image privée est tirée.
+Un job tourne dans l'image d'un environnement d'exécution, `RTE_IMAGE` sauf si son formulaire ou la page du runner en nomme une autre. L'image apporte python, ansible-core et les collections ; le runner lui-même est un petit binaire, sans Node.js ni Python. [Une image par job](../job-image.html) décrit comment l'image est choisie, comment `RTE_IMAGES_ALLOWED` limite les images qu'accepte un runner, et comment une image privée est tirée.
 
 ---
 
@@ -173,10 +155,6 @@ Le runner Node est obsolète, et supprimé dans la 8.0 avec le mode base de donn
 
 ## Versions
 
-La version du runner suit celle d'AnsibleForms : chaque version de l'application a un runner du même numéro, depuis la 7.8.0.
-
-Chaque version publie l'image `ghcr.io/ansibleforms/ansibleforms-rte-runner` pour amd64 et arm64, et des binaires Linux statiques pour
-amd64 et arm64 avec leurs `SHA256SUMS`, dans les [releases](https://github.com/ansibleforms/runner/releases) d'ansibleforms/runner.
-Ses changements sont dans son [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
+La version du runner suit celle d'AnsibleForms : chaque version de l'application a un runner du même numéro, depuis la 7.8.0. Chaque version publie l'image `ghcr.io/ansibleforms/ansibleforms-rte-runner` pour amd64 et arm64, et des binaires Linux statiques pour amd64 et arm64 avec leurs `SHA256SUMS`, dans les [releases](https://github.com/ansibleforms/runner/releases) d'ansibleforms/runner. Ses changements sont dans son [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
 
 Un runner fonctionne avec tout contrôleur du même contrat de socket, quelle que soit sa version.

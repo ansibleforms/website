@@ -30,8 +30,7 @@ These say how the Runner meets the controller; only `RTE_TOKEN` is always requir
 | `RTE_NAME` | Its name in the controller's runners (default `rte-<hostname>-<port>`) |
 | `RTE_URL` | Inbound: its own address, the one the controller dials |
 
-An outbound Runner needs `CONTROLLER_URL`. An inbound one with `CONTROLLER_URL` asks to join and needs `RTE_URL` too; without
-`CONTROLLER_URL` it waits for the controller to dial it.
+An outbound Runner needs `CONTROLLER_URL`. An inbound one with `CONTROLLER_URL` asks to join and needs `RTE_URL` too; without `CONTROLLER_URL` it waits for the controller to dial it.
 
 ---
 
@@ -52,8 +51,7 @@ These say where and how its jobs run.
 | `RTE_JOB_MOUNTS` | Folders or files every job's container gets, `source:container[:ro\|rw]` separated by commas, read-only unless `rw`. The source is the Runner's own path: see [Host folders in the jobs](docker.html#host-folders-in-the-jobs), and on Kubernetes [The Runner's volumes in the jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Set on the Runner, it reaches every job too: for python libraries mounted with `RTE_JOB_MOUNTS` |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` and `RTE_DRAIN_SECONDS` can also be set on the runner's page, under the Settings tab, as for
-the Node runner: a value there wins over the variable (see [The Settings tab](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` and `RTE_DRAIN_SECONDS` can also be set on the runner's page, under the Settings tab, as for the Node runner: a value there wins over the variable (see [The Settings tab](../../runners/runner-page.html#the-settings-tab)).
 
 ---
 

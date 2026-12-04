@@ -3,7 +3,7 @@ layout: default
 title: Node 运行器
 parent: AnsibleForms 运行器
 nav_order: 7
-translated_from: d172963057e8844518bb93c1fa8ff21de702666b
+translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
 ---
 
 # Node 运行器
@@ -23,19 +23,13 @@ translated_from: d172963057e8844518bb93c1fa8ff21de702666b
 
 ## 它是什么
 
-Node 运行器是以 `AF_ROLE=rte` 启动的 AnsibleForms 服务器，搭配 python 和 ansible，没有 Web 界面。
-
-它是 AnsibleForms 7 的第一个运行器，也是唯一支持已弃用的数据库模式的运行器。它的镜像就是运行时环境本身：
-[已发布的镜像](images.html) 之一，即 `ansibleforms-rte-base`、`-core` 或 `-full`，或基于它们构建的镜像，
-每个 playbook 都作为子进程在其容器内运行。它已弃用，并将与数据库模式一起在 8.0 中移除。
+Node 运行器是以 `AF_ROLE=rte` 启动的 AnsibleForms 服务器，搭配 python 和 ansible，没有 Web 界面。它是 AnsibleForms 7 的第一个运行器，也是唯一支持已弃用的数据库模式的运行器。它的镜像就是运行时环境本身： [已发布的镜像](images.html) 之一，即 `ansibleforms-rte-base`、`-core` 或 `-full`，或基于它们构建的镜像，每个 playbook 都作为子进程在其容器内运行。它已弃用，并将与数据库模式一起在 8.0 中移除。
 
 ---
 
 ## 它如何运行作业
 
-Node 运行器是您自己运行的容器，可以位于控制器旁边，也可以位于另一个网络中：AnsibleForms 从不创建它。下面依次介绍
-它与控制器共享什么，以及从表单启动到 playbook 进程结束的整个过程中，
-其内部发生了什么：
+Node 运行器是您自己运行的容器，可以位于控制器旁边，也可以位于另一个网络中：AnsibleForms 从不创建它。下面依次介绍它与控制器共享什么，以及从表单启动到 playbook 进程结束的整个过程中，其内部发生了什么：
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afr-title afr-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -128,8 +122,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 </svg>
 </div>
 
-无论哪一方打开连接，图中每个运行器都只有一个套接字：控制器主动连接入站运行器，出站运行器主动连接控制器（参见
-[模式](modes.html)）。连接打开后，相同的消息在两个方向上传递，并且只有控制器读写数据库。
+无论哪一方打开连接，图中每个运行器都只有一个套接字：控制器主动连接入站运行器，出站运行器主动连接控制器（参见 [模式](modes.html)）。连接打开后，相同的消息在两个方向上传递，并且只有控制器读写数据库。
 
 **里面有什么。** 一个容器，只包含运行 playbook 所需的内容：
 
@@ -140,8 +133,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 * **Python 和 ansible**：由您选择的镜像层提供（参见 [RTE 镜像](images.html#the-rte-images)）
 * **用户**：服务器和每个 playbook 都以 `node`（uid 1000）运行，从不以 root 运行
 
-**与控制器共享什么。** 它的令牌；使用 `RTE_FILES=local` 时还有控制器的文件。使用默认的 `RTE_FILES=transfer` 时，
-playbook 和清单随每个作业一起传送，运行器不需要共享磁盘：
+**与控制器共享什么。** 它的令牌；使用 `RTE_FILES=local` 时还有控制器的文件。使用默认的 `RTE_FILES=transfer` 时，playbook 和清单随每个作业一起传送，运行器不需要共享磁盘：
 
 | 与控制器共享 | 运行器用它做什么 |
 |---|---|
@@ -149,9 +141,7 @@ playbook 和清单随每个作业一起传送，运行器不需要共享磁盘�
 | 持久化卷 `/app/dist/persistent`，仅在 `RTE_FILES=local` 时 | playbook 文件夹（[`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH)），或 worker 克隆到 [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) 下的 playbook 仓库、清单（[`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) 和清单仓库）以及上传文件。运行器会将作业的 extravars 文件写入 playbook 文件夹，因此请以读写方式挂载 |
 | ssh 文件夹 `/home/node/.ssh` | playbook 的 ssh 连接所用的私钥和 `known_hosts`：挂载控制器的（在其设置页面上管理），或为运行器提供它自己的 |
 
-运行器不克隆任何内容：仓库通过作业的文件到达它，或位于它与控制器共享的卷上。集合、角色和
-`ansible.cfg` 来自镜像，或者来自您挂载到 `/etc/ansible/collections`、`/etc/ansible/roles` 和 `/etc/ansible/ansible.cfg`
-的文件夹（Docker Compose 项目就是这样做的），或者来自 playbook 旁边的 `ansible.cfg`。
+运行器不克隆任何内容：仓库通过作业的文件到达它，或位于它与控制器共享的卷上。集合、角色和 `ansible.cfg` 来自镜像，或者来自您挂载到 `/etc/ansible/collections`、`/etc/ansible/roles` 和 `/etc/ansible/ansible.cfg` 的文件夹（Docker Compose 项目就是这样做的），或者来自 playbook 旁边的 `ansible.cfg`。
 
 **作业的生命周期。** 下面的编号与图中的编号对应，适用于从浏览器或 API 启动的 playbook 表单：
 
@@ -182,26 +172,13 @@ playbook 和清单随每个作业一起传送，运行器不需要共享磁盘�
 8. **跟踪**：浏览器从不与运行器通信：表单页面每 2 秒通过控制器重新读取作业，作业页面
    则在控制器保存每一项时实时跟踪
 
-**套接字断开。** playbook 继续运行。运行器重新连接（出站），或某个控制器节点再次连接它（入站），并重新发送
-控制器尚未确认的内容：控制器会跳过已经保存的内容，因此不会丢失任何一行，也不会重复保存。前提是套接字
-在两分钟内恢复：控制器只在套接字打开时写入运行器的心跳，一旦该心跳已过去两分钟，
-worker 就会将该运行器正在运行的作业作为已放弃作业结束，即使其 playbook 仍在运行。请将 spool
-（[`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)）放在卷上，这样重启后的运行器仍能发送它保留的内容。
-其运行器重启时正在运行的 playbook 无法继续：当运行器回来时没有它，控制器会将其作业作为已放弃作业结束。
+**套接字断开。** playbook 继续运行。运行器重新连接（出站），或某个控制器节点再次连接它（入站），并重新发送控制器尚未确认的内容：控制器会跳过已经保存的内容，因此不会丢失任何一行，也不会重复保存。前提是套接字在两分钟内恢复：控制器只在套接字打开时写入运行器的心跳，一旦该心跳已过去两分钟，worker 就会将该运行器正在运行的作业作为已放弃作业结束，即使其 playbook 仍在运行。请将 spool（[`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)）放在卷上，这样重启后的运行器仍能发送它保留的内容。其运行器重启时正在运行的 playbook 无法继续：当运行器回来时没有它，控制器会将其作业作为已放弃作业结束。
 
-**中止。** 中止会设置作业的中止标志，持有该运行器套接字的控制器节点会在两秒内发送 `cancel`。运行器
-向 playbook 的进程组发送 `SIGTERM`，因此 `ansible-playbook` 及其启动的每个分支进程会一起停止，作业以
-`aborted` 结束。早于作业到达的取消请求会保留一分钟，作业随后以中止状态开始。
+**中止。** 中止会设置作业的中止标志，持有该运行器套接字的控制器节点会在两秒内发送 `cancel`。运行器向 playbook 的进程组发送 `SIGTERM`，因此 `ansible-playbook` 及其启动的每个分支进程会一起停止，作业以 `aborted` 结束。早于作业到达的取消请求会保留一分钟，作业随后以中止状态开始。
 
-**清理。** 进程一旦退出，无论结果如何，运行器都会删除两个 extravars 文件（设置了 `keepExtravars` 的表单
-会保留可见的那个，但从不保留隐藏的那个）、`/tmp` 中的工件文件、作业日志文件以及作业专属的文件文件夹。
-结束状态只保存一次：第二个写入者（例如控制器让运行器已经结束的作业失败）不会改变任何内容。
+**清理。** 进程一旦退出，无论结果如何，运行器都会删除两个 extravars 文件（设置了 `keepExtravars` 的表单会保留可见的那个，但从不保留隐藏的那个）、`/tmp` 中的工件文件、作业日志文件以及作业专属的文件文件夹。结束状态只保存一次：第二个写入者（例如控制器让运行器已经结束的作业失败）不会改变任何内容。
 
-**每个作业一个进程，而不是每个作业一个容器。** AWX 和 AAP 会为每个作业从执行环境镜像启动一个新的 pod 或容器。
-Node 运行器不启动任何东西：它的容器已经在运行，每个作业都是其中的一个子进程。作业启动时
-无需拉取镜像或调度 pod，AnsibleForms 也不需要您的容器引擎或集群的任何权限。相应地，
-在同一个 Node 运行器上运行的 playbook 共享其 CPU、内存、`/tmp`、主目录和 python：请为容器分配足够的资源，以运行
-`RTE_MAX_JOBS` 个 playbook 及其分支进程。要改变 playbook 可以使用的内容，请修改镜像，而不是作业。
+**每个作业一个进程，而不是每个作业一个容器。** AWX 和 AAP 会为每个作业从执行环境镜像启动一个新的 pod 或容器。Node 运行器不启动任何东西：它的容器已经在运行，每个作业都是其中的一个子进程。作业启动时无需拉取镜像或调度 pod，AnsibleForms 也不需要您的容器引擎或集群的任何权限。相应地，在同一个 Node 运行器上运行的 playbook 共享其 CPU、内存、`/tmp`、主目录和 python：请为容器分配足够的资源，以运行 `RTE_MAX_JOBS` 个 playbook 及其分支进程。要改变 playbook 可以使用的内容，请修改镜像，而不是作业。
 
 ---
 
@@ -234,13 +211,9 @@ Node 运行器不启动任何东西：它的容器已经在运行，每个作业
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | 使用 `transfer` 时：这些文件夹可以占用的空间，默认为 `1024`；最久未使用的先被清除，`0` 表示不保留 |
 | [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | 由控制器读取，而不是运行器：使用 `transfer` 时它发送的最大文件夹，默认为 `512` |
 
-`CONTROLLER_URL` 和 `CONTROLLER_TLS_VERIFY` 是 7.8.0 新增的：更早版本的运行器读取的是 `APP_URL` 和 `APP_TLS_VERIFY`。
-旧名称自 7.8.0 起已弃用，并将在 8.0 中移除。未设置新名称时，运行器仍会读取旧名称，并在启动时给出警告；两者都设置时，以新名称为准。
+`CONTROLLER_URL` 和 `CONTROLLER_TLS_VERIFY` 是 7.8.0 新增的：更早版本的运行器读取的是 `APP_URL` 和 `APP_TLS_VERIFY`。旧名称自 7.8.0 起已弃用，并将在 8.0 中移除。未设置新名称时，运行器仍会读取旧名称，并在启动时给出警告；两者都设置时，以新名称为准。
 
-对于套接字模式的运行器，`RTE_MAX_JOBS`、`RTE_DRAIN_SECONDS`、`RTE_FILES` 和 `RTE_CACHE_MB` 也可以在其运行器页面的
-设置选项卡下设置：那里的值优先于变量，变量只用于填充留空的字段（参见
-[设置选项卡](../runners/runner-page.html#the-settings-tab)）。超出范围的值会被调整到其上限或下限，运行器会在启动时
-说明这一点。
+对于套接字模式的运行器，`RTE_MAX_JOBS`、`RTE_DRAIN_SECONDS`、`RTE_FILES` 和 `RTE_CACHE_MB` 也可以在其运行器页面的设置选项卡下设置：那里的值优先于变量，变量只用于填充留空的字段（参见 [设置选项卡](../runners/runner-page.html#the-settings-tab)）。超出范围的值会被调整到其上限或下限，运行器会在启动时说明这一点。
 
 数据库模式（已弃用）的运行器则读取数据库设置，并自行注册：
 
@@ -251,16 +224,13 @@ Node 运行器不启动任何东西：它的容器已经在运行，每个作业
 | [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) | 在 7.3.0 中随数据库模式一起弃用：套接字模式的运行器改用加入令牌加入。`1`（默认）：运行器在启动时将自己添加到 **连接 > 运行器** 下，第一个会成为默认运行器。`0`：请自己在那里添加，或在 [配置种子](../seed/) 中添加 |
 | [`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) | 控制器自己的值，仅在自行注册时需要（运行器的令牌以加密形式保存）；使用 `RTE_REGISTER=0` 时不要设置 |
 
-在数据库模式下，没有 `RTE_URL` 时，运行器会以名称 `rte-<hostname>-<port>` 注册其 IP 地址和端口，它们会在
-容器重新创建时改变：在生产环境中请设置 `RTE_URL`。对于它自行注册的运行器，worker 会在其
-最后一次心跳 10 分钟后将其删除。
+在数据库模式下，没有 `RTE_URL` 时，运行器会以名称 `rte-<hostname>-<port>` 注册其 IP 地址和端口，它们会在容器重新创建时改变：在生产环境中请设置 `RTE_URL`。对于它自行注册的运行器，worker 会在其最后一次心跳 10 分钟后将其删除。
 
 ---
 
 ## 启动
 
-运行器运行 playbook，因此它需要 ssh 文件夹（包含 playbook 所用的私钥和 `known_hosts`），以及一个持久化
-文件夹，用于存放其 spool 和控制器发来的文件。选择模式：
+运行器运行 playbook，因此它需要 ssh 文件夹（包含 playbook 所用的私钥和 `known_hosts`），以及一个持久化文件夹，用于存放其 spool 和控制器发来的文件。选择模式：
 
 <div class="af-tabs" data-tab-group="rtemode">
 <div class="af-tab-list" role="tablist">
@@ -281,11 +251,7 @@ docker run -d --name rte-dmz --restart unless-stopped --stop-timeout 40 \
   ghcr.io/ansibleforms/ansibleforms-rte-full:7
 ```
 
-它会连接控制器并请求加入：**连接 > 运行器** 会显示运行器 `rte-dmz` 正在等待批准，其日志会显示
-其令牌的指纹。核对审核界面中显示的是同一个指纹，然后 **批准** 它（参见
-[批准运行器](../runners/list.html#approving-a-runner)）：从此它开始接收作业，并使用自己的 `RTE_TOKEN` 登录。
-如需无人值守启动，请添加 `-e RTE_JOIN_TOKEN=<a join token, afj_...>`，它会立即批准该运行器。不需要有任何东西访问这台
-主机：不要发布任何端口。其 `PORT` 上只有用于探针的 `/live`、`/ready` 和 `/metrics` 在监听。
+它会连接控制器并请求加入：**连接 > 运行器** 会显示运行器 `rte-dmz` 正在等待批准，其日志会显示其令牌的指纹。核对审核界面中显示的是同一个指纹，然后 **批准** 它（参见 [批准运行器](../runners/list.html#approving-a-runner)）：从此它开始接收作业，并使用自己的 `RTE_TOKEN` 登录。如需无人值守启动，请添加 `-e RTE_JOIN_TOKEN=<a join token, afj_...>`，它会立即批准该运行器。不需要有任何东西访问这台主机：不要发布任何端口。其 `PORT` 上只有用于探针的 `/live`、`/ready` 和 `/metrics` 在监听。
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="inbound" markdown="1" hidden>
@@ -320,16 +286,12 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-也可以手动添加这两项：在 **连接 > 凭据** 下添加类型为 AnsibleForms 的凭据，在
-**连接 > 运行器** 下添加类型为 AnsibleForms、模式为 **入站** 并使用该凭据的运行器。如果想让运行器自己请求加入，请使用
-`CONTROLLER_URL` 和 `RTE_URL` 启动它，并在 **连接 > 运行器** 下批准它（参见 [入站](modes.html#inbound)）。
+也可以手动添加这两项：在 **连接 > 凭据** 下添加类型为 AnsibleForms 的凭据，在 **连接 > 运行器** 下添加类型为 AnsibleForms、模式为 **入站** 并使用该凭据的运行器。如果想让运行器自己请求加入，请使用 `CONTROLLER_URL` 和 `RTE_URL` 启动它，并在 **连接 > 运行器** 下批准它（参见 [入站](modes.html#inbound)）。
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>
 
-自 7.3.0 起已弃用，并将在 8.0.0 中移除。运行器从自己的磁盘运行 playbook，因此还要在其上挂载控制器的持久化卷
-（playbook、仓库、上传文件）和 ssh 文件夹。一个 Docker 示例，控制器在同一网络中可通过
-`ansibleforms` 访问：
+自 7.3.0 起已弃用，并将在 8.0.0 中移除。运行器从自己的磁盘运行 playbook，因此还要在其上挂载控制器的持久化卷（playbook、仓库、上传文件）和 ssh 文件夹。一个 Docker 示例，控制器在同一网络中可通过 `ansibleforms` 访问：
 
 ```bash
 docker run -d --name rte --network ansibleforms \
@@ -344,13 +306,9 @@ docker run -d --name rte --network ansibleforms \
 </div>
 </div>
 
-请让入站运行器远离公共网络：任何持有令牌的调用方都能得到其套接字的应答。`docker stop` 在杀死容器之前只等待 10 秒，
-因此请为运行器设置更长的停止超时（`--stop-timeout`，或 compose 中的 `stop_grace_period`），或者降低
-`RTE_DRAIN_SECONDS`。Kubernetes 默认等待 30 秒。
+请让入站运行器远离公共网络：任何持有令牌的调用方都能得到其套接字的应答。`docker stop` 在杀死容器之前只等待 10 秒，因此请为运行器设置更长的停止超时（`--stop-timeout`，或 compose 中的 `stop_grace_period`），或者降低 `RTE_DRAIN_SECONDS`。Kubernetes 默认等待 30 秒。
 
-[安装程序](../installation/installer.html) 可以在单独的服务器上设置运行器：使用 Docker 或 Podman 的 [Runner](runner/)，
-或 [不使用容器](../installation/native.html) 的 Node 运行器，并打印用于批准它的指纹。要手动在另一个数据中心
-设置运行器，请按照 [另一个数据中心](another-datacenter.html) 操作。
+[安装程序](../installation/installer.html) 可以在单独的服务器上设置运行器：使用 Docker 或 Podman 的 [Runner](runner/)，或 [不使用容器](../installation/native.html) 的 Node 运行器，并打印用于批准它的指纹。要手动在另一个数据中心设置运行器，请按照 [另一个数据中心](another-datacenter.html) 操作。
 
 ---
 
@@ -366,5 +324,4 @@ docker run -d --name rte --network ansibleforms \
   它每 2 秒读取一次该标志，另外还有 `/cancel` 调用
 * **它从控制器的卷读取文件**：它需要与控制器相同的磁盘，与 `RTE_FILES=local` 相同
 
-其页面上没有任何 [设置选项卡](../runners/runner-page.html#the-settings-tab) 的字段：它读取自己的变量。要将其迁移到
-套接字模式，参见 [模式](modes.html#database-deprecated)。
+其页面上没有任何 [设置选项卡](../runners/runner-page.html#the-settings-tab) 的字段：它读取自己的变量。要将其迁移到套接字模式，参见 [模式](modes.html#database-deprecated)。

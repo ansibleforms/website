@@ -3,7 +3,7 @@ layout: default
 title: Le runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: d172963057e8844518bb93c1fa8ff21de702666b
+translated_from: b2a6b495798f8a1015b0e7455c755662f90791aa
 ---
 
 # Le runner Node
@@ -23,19 +23,13 @@ Pour les administrateurs : le runner Node tourne pendant toute la 7.x, mais un n
 
 ## Ce qu'il est
 
-Le runner Node est le serveur AnsibleForms démarré avec `AF_ROLE=rte`, à côté de python et d'ansible, sans interface web.
-
-C'est le premier runner d'AnsibleForms 7, et le seul qui parle le mode base de données, obsolète. Son image est l'environnement
-d'exécution lui-même : l'une des [images publiées](images.html), `ansibleforms-rte-base`, `-core` ou `-full`, ou une image construite
-dessus, et chaque playbook tourne dans son conteneur comme processus enfant. Il est obsolète, et supprimé dans la 8.0 avec le mode base de données.
+Le runner Node est le serveur AnsibleForms démarré avec `AF_ROLE=rte`, à côté de python et d'ansible, sans interface web. C'est le premier runner d'AnsibleForms 7, et le seul qui parle le mode base de données, obsolète. Son image est l'environnement d'exécution lui-même : l'une des [images publiées](images.html), `ansibleforms-rte-base`, `-core` ou `-full`, ou une image construite dessus, et chaque playbook tourne dans son conteneur comme processus enfant. Il est obsolète, et supprimé dans la 8.0 avec le mode base de données.
 
 ---
 
 ## Comment il exécute un job
 
-Le runner Node est un conteneur que vous exécutez vous-même, à côté du contrôleur ou dans un autre réseau : AnsibleForms n'en crée jamais.
-Voici ce qu'il partage avec le contrôleur, et ce qui se passe à l'intérieur depuis le moment où un formulaire est lancé jusqu'à la
-disparition du processus du playbook :
+Le runner Node est un conteneur que vous exécutez vous-même, à côté du contrôleur ou dans un autre réseau : AnsibleForms n'en crée jamais. Voici ce qu'il partage avec le contrôleur, et ce qui se passe à l'intérieur depuis le moment où un formulaire est lancé jusqu'à la disparition du processus du playbook :
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 500" role="img" aria-labelledby="afr-title afr-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -128,8 +122,7 @@ disparition du processus du playbook :
 </svg>
 </div>
 
-Le schéma montre un socket par runner, quel que soit le côté qui l'a ouvert : le contrôleur contacte un runner entrant, un runner sortant
-contacte le contrôleur (voir [Modes](modes.html)). Une fois ouvert, les mêmes messages circulent dans les deux sens, et seul le contrôleur lit et écrit la base de données.
+Le schéma montre un socket par runner, quel que soit le côté qui l'a ouvert : le contrôleur contacte un runner entrant, un runner sortant contacte le contrôleur (voir [Modes](modes.html)). Une fois ouvert, les mêmes messages circulent dans les deux sens, et seul le contrôleur lit et écrit la base de données.
 
 **Ce qu'il contient.** Un conteneur, avec ce qu'il faut pour exécuter un playbook et rien de plus :
 
@@ -140,8 +133,7 @@ contacte le contrôleur (voir [Modes](modes.html)). Une fois ouvert, les mêmes 
 * **Python et ansible** : apportés par la couche d'image que vous choisissez (voir [Les images RTE](images.html#the-rte-images))
 * **L'utilisateur** : le serveur et chaque playbook tournent en tant que `node` (uid 1000), jamais en root
 
-**Ce qu'il partage avec le contrôleur.** Son jeton, et avec `RTE_FILES=local` les fichiers du contrôleur. Avec `RTE_FILES=transfer`, la valeur par défaut, les
-playbooks et les inventaires arrivent avec chaque job, et le runner n'a besoin d'aucun disque partagé :
+**Ce qu'il partage avec le contrôleur.** Son jeton, et avec `RTE_FILES=local` les fichiers du contrôleur. Avec `RTE_FILES=transfer`, la valeur par défaut, les playbooks et les inventaires arrivent avec chaque job, et le runner n'a besoin d'aucun disque partagé :
 
 | Partagé avec le contrôleur | Ce qu'en fait le runner |
 |---|---|
@@ -149,9 +141,7 @@ playbooks et les inventaires arrivent avec chaque job, et le runner n'a besoin d
 | Le volume persistant, `/app/dist/persistent`, avec `RTE_FILES=local` uniquement | Le dossier des playbooks ([`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH)), ou le dépôt de playbooks que le worker a cloné sous [`REPO_PATH`](../customization/paths.html#env_REPO_PATH), les inventaires ([`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) et les dépôts d'inventaires) et les fichiers téléversés. Le runner écrit les fichiers d'extravars du job dans le dossier du playbook, montez-le donc en lecture-écriture |
 | Le dossier ssh, `/home/node/.ssh` | La clé privée et le `known_hosts` qu'utilisent les connexions ssh du playbook : montez ceux du contrôleur, gérés sur ses pages de paramètres, ou donnez au runner les siens |
 
-Le runner ne clone rien : un dépôt lui parvient dans les fichiers d'un job, ou sur le volume qu'il partage avec le contrôleur. Les collections, les rôles et
-`ansible.cfg` proviennent de l'image, des dossiers `/etc/ansible/collections`, `/etc/ansible/roles` et `/etc/ansible/ansible.cfg` quand
-vous les y montez (le projet Docker Compose le fait), ou d'un `ansible.cfg` à côté des playbooks.
+Le runner ne clone rien : un dépôt lui parvient dans les fichiers d'un job, ou sur le volume qu'il partage avec le contrôleur. Les collections, les rôles et `ansible.cfg` proviennent de l'image, des dossiers `/etc/ansible/collections`, `/etc/ansible/roles` et `/etc/ansible/ansible.cfg` quand vous les y montez (le projet Docker Compose le fait), ou d'un `ansible.cfg` à côté des playbooks.
 
 **La vie d'un job.** Les numéros ci-dessous sont ceux du schéma, pour un formulaire de playbook lancé depuis le navigateur ou l'API :
 
@@ -182,26 +172,13 @@ vous les y montez (le projet Docker Compose le fait), ou d'un `ansible.cfg` à c
 8. **Suivi** : le navigateur ne parle jamais au runner : la page du formulaire relit le job via le contrôleur toutes les 2 secondes, et la page Jobs
    le suit en direct à mesure que le contrôleur enregistre chaque élément
 
-**Un socket coupé.** Le playbook continue. Le runner rappelle (sortant), ou un nœud du contrôleur le recontacte (entrant), et renvoie ce que
-le contrôleur n'avait pas acquitté : le contrôleur ignore ce qu'il a déjà enregistré, si bien qu'aucune ligne n'est perdue ni enregistrée deux fois. Cela tient tant que le socket
-revient dans les deux minutes : le contrôleur n'écrit le heartbeat du runner que tant que son socket est ouvert, et une fois que ce heartbeat a deux minutes,
-le worker termine les jobs en cours du runner comme abandonnés, même si leurs playbooks tournent encore. Gardez le spool
-([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) sur un volume, afin qu'un runner redémarré envoie encore ce qu'il avait conservé. Un
-playbook qui tournait quand son runner a redémarré ne peut pas continuer : le contrôleur termine son job comme abandonné quand le runner revient sans lui.
+**Un socket coupé.** Le playbook continue. Le runner rappelle (sortant), ou un nœud du contrôleur le recontacte (entrant), et renvoie ce que le contrôleur n'avait pas acquitté : le contrôleur ignore ce qu'il a déjà enregistré, si bien qu'aucune ligne n'est perdue ni enregistrée deux fois. Cela tient tant que le socket revient dans les deux minutes : le contrôleur n'écrit le heartbeat du runner que tant que son socket est ouvert, et une fois que ce heartbeat a deux minutes, le worker termine les jobs en cours du runner comme abandonnés, même si leurs playbooks tournent encore. Gardez le spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) sur un volume, afin qu'un runner redémarré envoie encore ce qu'il avait conservé. Un playbook qui tournait quand son runner a redémarré ne peut pas continuer : le contrôleur termine son job comme abandonné quand le runner revient sans lui.
 
-**Interruption.** Une interruption positionne l'indicateur d'interruption du job, et le nœud du contrôleur qui détient le socket du runner envoie `cancel` en moins de deux secondes. Le runner
-envoie `SIGTERM` au groupe de processus du playbook, si bien que `ansible-playbook` et chaque fork qu'il a lancé s'arrêtent ensemble, et le job se termine
-`aborted`. Un cancel qui arrive avant son job est conservé une minute, et le job démarre alors interrompu.
+**Interruption.** Une interruption positionne l'indicateur d'interruption du job, et le nœud du contrôleur qui détient le socket du runner envoie `cancel` en moins de deux secondes. Le runner envoie `SIGTERM` au groupe de processus du playbook, si bien que `ansible-playbook` et chaque fork qu'il a lancé s'arrêtent ensemble, et le job se termine `aborted`. Un cancel qui arrive avant son job est conservé une minute, et le job démarre alors interrompu.
 
-**Nettoyage.** Dès que le processus se termine, quelle qu'en soit l'issue, le runner supprime les deux fichiers d'extravars (un formulaire avec `keepExtravars`
-garde le fichier visible, jamais le caché), le fichier d'artefacts dans `/tmp`, le fichier de journal du job et le dossier de fichiers propre au job. La
-fin est enregistrée une seule fois : un second écrivain, comme le contrôleur qui fait échouer un job que le runner a déjà terminé, ne change rien.
+**Nettoyage.** Dès que le processus se termine, quelle qu'en soit l'issue, le runner supprime les deux fichiers d'extravars (un formulaire avec `keepExtravars` garde le fichier visible, jamais le caché), le fichier d'artefacts dans `/tmp`, le fichier de journal du job et le dossier de fichiers propre au job. La fin est enregistrée une seule fois : un second écrivain, comme le contrôleur qui fait échouer un job que le runner a déjà terminé, ne change rien.
 
-**Un processus par job, pas un conteneur par job.** AWX et AAP démarrent un nouveau pod ou conteneur depuis une image d'execution environment pour
-chaque job. Le runner Node ne démarre rien : son conteneur tourne déjà, et chaque job est un processus enfant à l'intérieur. Un job démarre
-sans tirer d'image ni planifier de pod, et AnsibleForms n'a besoin d'aucun droit sur votre moteur de conteneurs ou votre cluster. En contrepartie, les
-playbooks qui tournent sur un même runner Node partagent son CPU, sa mémoire, `/tmp`, son dossier personnel et son python : donnez au conteneur assez de ressources pour
-`RTE_MAX_JOBS` playbooks avec leurs forks. Pour changer ce qu'un playbook peut utiliser, changez l'image, pas le job.
+**Un processus par job, pas un conteneur par job.** AWX et AAP démarrent un nouveau pod ou conteneur depuis une image d'execution environment pour chaque job. Le runner Node ne démarre rien : son conteneur tourne déjà, et chaque job est un processus enfant à l'intérieur. Un job démarre sans tirer d'image ni planifier de pod, et AnsibleForms n'a besoin d'aucun droit sur votre moteur de conteneurs ou votre cluster. En contrepartie, les playbooks qui tournent sur un même runner Node partagent son CPU, sa mémoire, `/tmp`, son dossier personnel et son python : donnez au conteneur assez de ressources pour `RTE_MAX_JOBS` playbooks avec leurs forks. Pour changer ce qu'un playbook peut utiliser, changez l'image, pas le job.
 
 ---
 
@@ -234,14 +211,9 @@ Un runner en mode socket, `outbound` ou `inbound`, lit aussi celles-ci, et aucun
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Avec `transfer` : combien de place ces dossiers peuvent prendre, `1024` par défaut ; ceux utilisés il y a le plus longtemps partent en premier, et `0` n'en garde aucun |
 | [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | Lue par le contrôleur, pas par le runner : le plus gros dossier qu'il envoie avec `transfer`, `512` par défaut |
 
-`CONTROLLER_URL` et `CONTROLLER_TLS_VERIFY` sont nouvelles dans la 7.8.0 : un runner d'une version plus ancienne lit `APP_URL` et `APP_TLS_VERIFY`.
-Les anciens noms sont dépréciés depuis la 7.8.0 et supprimés dans la 8.0. Un runner en lit encore un quand son nouveau nom n'est pas défini, avec un avertissement
-à son démarrage, et le nouveau nom l'emporte quand les deux sont définis.
+`CONTROLLER_URL` et `CONTROLLER_TLS_VERIFY` sont nouvelles dans la 7.8.0 : un runner d'une version plus ancienne lit `APP_URL` et `APP_TLS_VERIFY`. Les anciens noms sont dépréciés depuis la 7.8.0 et supprimés dans la 8.0. Un runner en lit encore un quand son nouveau nom n'est pas défini, avec un avertissement à son démarrage, et le nouveau nom l'emporte quand les deux sont définis.
 
-Sur un runner en mode socket, `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `RTE_FILES` et `RTE_CACHE_MB` peuvent aussi être définies sur sa page de runner,
-dans l'onglet Paramètres : une valeur saisie là l'emporte sur la variable, qui ne remplit alors qu'un champ laissé vide (voir
-[L'onglet Paramètres](../runners/runner-page.html#the-settings-tab)). Une valeur hors limites est ramenée à sa limite, et le runner l'indique
-à son démarrage.
+Sur un runner en mode socket, `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `RTE_FILES` et `RTE_CACHE_MB` peuvent aussi être définies sur sa page de runner, dans l'onglet Paramètres : une valeur saisie là l'emporte sur la variable, qui ne remplit alors qu'un champ laissé vide (voir [L'onglet Paramètres](../runners/runner-page.html#the-settings-tab)). Une valeur hors limites est ramenée à sa limite, et le runner l'indique à son démarrage.
 
 Un runner en mode base de données (obsolète) lit à la place les paramètres de la base de données, et s'enregistre lui-même :
 
@@ -252,16 +224,13 @@ Un runner en mode base de données (obsolète) lit à la place les paramètres d
 | [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) | Dépréciée dans la 7.3.0, avec le mode base de données : un runner en mode socket rejoint plutôt avec un jeton d'adhésion. `1` (par défaut) : le runner s'ajoute lui-même dans **Connexions > Runners** à son démarrage, et le premier devient le runner par défaut. `0` : ajoutez-le vous-même là, ou dans le [seed de configuration](../seed/) |
 | [`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) | La valeur propre au contrôleur, nécessaire uniquement pour s'enregistrer lui-même (le jeton du runner est stocké chiffré) ; omettez-la avec `RTE_REGISTER=0` |
 
-En mode base de données, sans `RTE_URL`, le runner enregistre son adresse IP et son port sous le nom `rte-<hostname>-<port>`, qui changent quand
-le conteneur est recréé : définissez `RTE_URL` en production. Le worker supprime un runner qu'il a enregistré lui-même 10 minutes après son dernier
-heartbeat.
+En mode base de données, sans `RTE_URL`, le runner enregistre son adresse IP et son port sous le nom `rte-<hostname>-<port>`, qui changent quand le conteneur est recréé : définissez `RTE_URL` en production. Le worker supprime un runner qu'il a enregistré lui-même 10 minutes après son dernier heartbeat.
 
 ---
 
 ## Le démarrer
 
-Le runner exécute les playbooks, il a donc besoin de son dossier ssh, avec la clé privée et le `known_hosts` qu'utilisent les playbooks, et d'un dossier
-persistant pour son spool et les fichiers qu'envoie le contrôleur. Choisissez le mode :
+Le runner exécute les playbooks, il a donc besoin de son dossier ssh, avec la clé privée et le `known_hosts` qu'utilisent les playbooks, et d'un dossier persistant pour son spool et les fichiers qu'envoie le contrôleur. Choisissez le mode :
 
 <div class="af-tabs" data-tab-group="rtemode">
 <div class="af-tab-list" role="tablist">
@@ -282,11 +251,7 @@ docker run -d --name rte-dmz --restart unless-stopped --stop-timeout 40 \
   ghcr.io/ansibleforms/ansibleforms-rte-full:7
 ```
 
-Il contacte le contrôleur et demande à rejoindre : **Connexions > Runners** montre le runner `rte-dmz` en attente d'approbation, et son journal montre
-l'empreinte de son jeton. Vérifiez que son examen montre la même empreinte, puis **Approuvez**-le (voir
-[Approuver un runner](../runners/list.html#approving-a-runner)) : il reçoit des jobs à partir de là, en se connectant avec son propre `RTE_TOKEN`.
-Pour un démarrage sans intervention, ajoutez `-e RTE_JOIN_TOKEN=<a join token, afj_...>`, qui l'approuve immédiatement. Rien n'a besoin de joindre cet
-hôte : ne publiez aucun port. Seuls `/live`, `/ready` et `/metrics` écoutent sur son `PORT`, pour les sondes.
+Il contacte le contrôleur et demande à rejoindre : **Connexions > Runners** montre le runner `rte-dmz` en attente d'approbation, et son journal montre l'empreinte de son jeton. Vérifiez que son examen montre la même empreinte, puis **Approuvez**-le (voir [Approuver un runner](../runners/list.html#approving-a-runner)) : il reçoit des jobs à partir de là, en se connectant avec son propre `RTE_TOKEN`. Pour un démarrage sans intervention, ajoutez `-e RTE_JOIN_TOKEN=<a join token, afj_...>`, qui l'approuve immédiatement. Rien n'a besoin de joindre cet hôte : ne publiez aucun port. Seuls `/live`, `/ready` et `/metrics` écoutent sur son `PORT`, pour les sondes.
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="inbound" markdown="1" hidden>
@@ -321,16 +286,12 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Ou ajoutez les deux à la main : l'identifiant dans **Connexions > Identifiants**, type AnsibleForms, et le runner dans
-**Connexions > Runners**, type AnsibleForms, mode **Entrant**, avec cet identifiant. Pour laisser plutôt le runner demander à rejoindre, démarrez-le avec
-`CONTROLLER_URL` et `RTE_URL`, et approuvez-le dans **Connexions > Runners** (voir [Entrant](modes.html#inbound)).
+Ou ajoutez les deux à la main : l'identifiant dans **Connexions > Identifiants**, type AnsibleForms, et le runner dans **Connexions > Runners**, type AnsibleForms, mode **Entrant**, avec cet identifiant. Pour laisser plutôt le runner demander à rejoindre, démarrez-le avec `CONTROLLER_URL` et `RTE_URL`, et approuvez-le dans **Connexions > Runners** (voir [Entrant](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>
 
-Déprécié depuis la 7.3.0 et supprimé dans la 8.0.0. Le runner exécute les playbooks depuis son propre disque, montez donc aussi le volume persistant du contrôleur
-(playbooks, dépôts, fichiers téléversés) et son dossier ssh sur lui. Un exemple Docker, avec le contrôleur joignable sous le nom `ansibleforms` sur le
-même réseau :
+Déprécié depuis la 7.3.0 et supprimé dans la 8.0.0. Le runner exécute les playbooks depuis son propre disque, montez donc aussi le volume persistant du contrôleur (playbooks, dépôts, fichiers téléversés) et son dossier ssh sur lui. Un exemple Docker, avec le contrôleur joignable sous le nom `ansibleforms` sur le même réseau :
 
 ```bash
 docker run -d --name rte --network ansibleforms \
@@ -345,13 +306,9 @@ docker run -d --name rte --network ansibleforms \
 </div>
 </div>
 
-Gardez un runner entrant hors du réseau public : son socket répond à tout appelant qui a le jeton. `docker stop` n'attend que 10 secondes avant
-de tuer un conteneur, donnez donc au runner un délai d'arrêt plus long (`--stop-timeout`, ou `stop_grace_period` dans compose) ou diminuez
-`RTE_DRAIN_SECONDS`. Kubernetes attend 30 secondes par défaut.
+Gardez un runner entrant hors du réseau public : son socket répond à tout appelant qui a le jeton. `docker stop` n'attend que 10 secondes avant de tuer un conteneur, donnez donc au runner un délai d'arrêt plus long (`--stop-timeout`, ou `stop_grace_period` dans compose) ou diminuez `RTE_DRAIN_SECONDS`. Kubernetes attend 30 secondes par défaut.
 
-L'[installateur](../installation/installer.html) met en place un runner sur un serveur dédié, le [Runner](runner/) avec Docker ou Podman,
-ou un runner Node [sans conteneurs](../installation/native.html), et affiche l'empreinte avec laquelle l'approuver. Pour mettre en place
-à la main un runner dans un autre datacenter, suivez [Un autre datacenter](another-datacenter.html).
+L'[installateur](../installation/installer.html) met en place un runner sur un serveur dédié, le [Runner](runner/) avec Docker ou Podman, ou un runner Node [sans conteneurs](../installation/native.html), et affiche l'empreinte avec laquelle l'approuver. Pour mettre en place à la main un runner dans un autre datacenter, suivez [Un autre datacenter](another-datacenter.html).
 
 ---
 
@@ -367,5 +324,4 @@ Le runner Node de la 7.0 à la 7.2, sans `RTE_MODE`, tourne pendant toute la 7.x
   qu'il lit toutes les 2 secondes, et un appel `/cancel`
 * **Il lit les fichiers depuis le volume du contrôleur** : il a besoin du même disque que le contrôleur, comme avec `RTE_FILES=local`
 
-Sa page n'a aucun des champs de l'[onglet Paramètres](../runners/runner-page.html#the-settings-tab) : il lit ses propres variables. Pour le passer à un
-mode socket, voir [Modes](modes.html#database-deprecated).
+Sa page n'a aucun des champs de l'[onglet Paramètres](../runners/runner-page.html#the-settings-tab) : il lit ses propres variables. Pour le passer à un mode socket, voir [Modes](modes.html#database-deprecated).

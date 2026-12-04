@@ -3,7 +3,7 @@ layout: default
 title: In de Designer
 parent: Runtime-omgevingen
 nav_order: 2
-translated_from: 7702e80c79412cf04087331d1d6bb4737b59598b
+translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
 ---
 
 # Runtime-omgevingen in de Designer
@@ -29,11 +29,9 @@ Vanaf 7.9.0 beschrijf je een runtime-omgeving in de Designer; een [builder](buil
 2. Open in de Designer **Runtime-omgevingen**, klik op **Nieuwe runtime-omgeving**, en vul het in op **Visueel** of **YAML**.
 3. **Opslaan**, dan **Push** om het in de repository te committen, en **Bouwen**: de build is een job op de pagina **Jobs**, met zijn log live.
 
-Elke runtime-omgeving wordt gebouwd op `ansibleforms-rte-base` van de release van de app, dus een met de tag `app` waarvan het image voor een oudere
-release is gebouwd, wordt als zodanig getoond op de pagina **Runtime-omgevingen**, met **Opnieuw bouwen**.
+Elke runtime-omgeving wordt gebouwd op `ansibleforms-rte-base` van de release van de app, dus een met de tag `app` waarvan het image voor een oudere release is gebouwd, wordt als zodanig getoond op de pagina **Runtime-omgevingen**, met **Opnieuw bouwen**.
 
-Een formulier draait zijn jobs in een runtime-omgeving met een geslaagde build door haar te noemen, `executionEnvironment: rte-netapp`, op een runner
-die elke job in een eigen container draait (zie [Zijn runtime-omgeving](../forms/ansible.html#its-runtime-environment)).
+Een formulier draait zijn jobs in een runtime-omgeving met een geslaagde build door haar te noemen, `executionEnvironment: rte-netapp`, op een runner die elke job in een eigen container draait (zie [Zijn runtime-omgeving](../forms/ansible.html#its-runtime-environment)).
 
 ---
 
@@ -86,15 +84,10 @@ Elke sleutel behalve de naam mag ontbreken; de werkbalk van het tabblad **YAML**
 | `sbom` | `true` voegt een software-stuklijst (SBOM) aan het image toe |
 | `sign` | `credential`: een referentie van het type **Ondertekeningssleutel**, waarmee de builder het image ondertekent met cosign 3; controleer het met `cosign verify --key <publieke sleutel>` van cosign 3 (cosign 2 leest zijn handtekeningen niet) |
 
-Het Dockerfile, `ansible.cfg` en de requirements-bestanden worden bij elke build opnieuw geschreven, uit de definitie en de release van de app,
-dus ze raken in de repository nooit verouderd. Het tabblad **Bestanden** toont ze zoals de builder ze krijgt.
+Het Dockerfile, `ansible.cfg` en de requirements-bestanden worden bij elke build opnieuw geschreven, uit de definitie en de release van de app, dus ze raken in de repository nooit verouderd. Het tabblad **Bestanden** toont ze zoals de builder ze krijgt.
 
 ---
 
 ## De sectie Runtime-omgevingen
 
-De sectie heeft de bestandsverkenner en de editor van de Designer, zoals de andere secties.
-
-De verkenner toont elke definitie, met **Nieuwe runtime-omgeving** in de kop. Het tabblad **Visueel** toont het **Basis-image** waarop de
-runtime-omgeving wordt gebouwd, het tabblad **YAML** heeft de knoppen van de teksteditor, en **Valideren** controleert de geopende YAML. De
-geschiedenis van een runtime-omgeving is de git-geschiedenis van haar bestand, waarbij elke versie haar item toont (zie [De Designer](../designer/)).
+De sectie heeft de bestandsverkenner en de editor van de Designer, zoals de andere secties. De verkenner toont elke definitie, met **Nieuwe runtime-omgeving** in de kop. Het tabblad **Visueel** toont het **Basis-image** waarop de runtime-omgeving wordt gebouwd, het tabblad **YAML** heeft de knoppen van de teksteditor, en **Valideren** controleert de geopende YAML. De geschiedenis van een runtime-omgeving is de git-geschiedenis van haar bestand, waarbij elke versie haar item toont (zie [De Designer](../designer/)).

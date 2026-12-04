@@ -3,7 +3,7 @@ layout: default
 title: Docker und Podman
 parent: AnsibleForms-Runner
 nav_order: 3
-translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
+translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 ---
 
 # Der Runner auf Docker und Podman
@@ -27,8 +27,7 @@ Der Runner startet über die API der Engine einen Container pro Job, daher brauc
    [Einen Runner freigeben](../../runners/list.html#approving-a-runner)).
 3. Geben Sie ihm mit `RTE_NAME` einen Namen: Ohne heißt er `rte-<hostname>-<port>`, was sich mit dem Container ändert.
 
-Der Container jedes Jobs führt das Image aus, das `RTE_IMAGE` nennt, standardmäßig `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: Der Host
-zieht es, wenn er es nicht hat.
+Der Container jedes Jobs führt das Image aus, das `RTE_IMAGE` nennt, standardmäßig `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: Der Host zieht es, wenn er es nicht hat.
 
 ---
 
@@ -46,8 +45,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Das Volume auf `/app/dist/persistent` enthält seinen Spool und seinen Datei-Cache: Behalten Sie es, damit ein neu gestarteter Runner dort
-weiterliest, wo er aufgehört hat. Einen ausgehenden Runner muss nichts erreichen: Veröffentlichen Sie keinen Port.
+Das Volume auf `/app/dist/persistent` enthält seinen Spool und seinen Datei-Cache: Behalten Sie es, damit ein neu gestarteter Runner dort weiterliest, wo er aufgehört hat. Einen ausgehenden Runner muss nichts erreichen: Veröffentlichen Sie keinen Port.
 
 ---
 
@@ -90,8 +88,7 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Der Runner läuft als uid 1000, daher muss dieser Benutzer den Socket öffnen können. Der Socket eines rootless Podman liegt unter
-`$XDG_RUNTIME_DIR/podman/podman.sock`: Hängen Sie stattdessen diesen ein. Einen anderswo eingehängten Socket nennt `RTE_ENGINE_SOCKET`.
+Der Runner läuft als uid 1000, daher muss dieser Benutzer den Socket öffnen können. Der Socket eines rootless Podman liegt unter `$XDG_RUNTIME_DIR/podman/podman.sock`: Hängen Sie stattdessen diesen ein. Einen anderswo eingehängten Socket nennt `RTE_ENGINE_SOCKET`.
 
 ---
 
@@ -109,28 +106,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Mit `CONTROLLER_URL` bittet er um Beitritt, und `RTE_URL` ist die Adresse, zu der sich der Controller verbindet. Ohne `CONTROLLER_URL` ruft er
-nichts auf: Fügen Sie seinen Runner unter **Verbindungen > Runner** hinzu, Typ AnsibleForms, Modus **Eingehend**, wie [Eingehend](../modes.html#inbound) zeigt.
+Mit `CONTROLLER_URL` bittet er um Beitritt, und `RTE_URL` ist die Adresse, zu der sich der Controller verbindet. Ohne `CONTROLLER_URL` ruft er nichts auf: Fügen Sie seinen Runner unter **Verbindungen > Runner** hinzu, Typ AnsibleForms, Modus **Eingehend**, wie [Eingehend](../modes.html#inbound) zeigt.
 
 ---
 
 ## Host-Ordner in den Jobs
 
-Ab 7.9.0 gibt `RTE_JOB_MOUNTS`, wie „Paths to expose to isolated jobs“ in AWX, dem Container jedes Jobs Ordner oder Dateien des Hosts.
-
-Es ist eine durch Kommas getrennte Liste von `host:container[:ro|rw]`, beide Pfade absolut und schreibgeschützt außer mit `rw`, für eine `ansible.cfg`,
-Rollen, Collections oder Python-Pakete, die auf dem Host liegen. Ein Runner mit einem falschen Eintrag startet nicht und sagt, welcher es ist:
+Ab 7.9.0 gibt `RTE_JOB_MOUNTS`, wie „Paths to expose to isolated jobs“ in AWX, dem Container jedes Jobs Ordner oder Dateien des Hosts. Es ist eine durch Kommas getrennte Liste von `host:container[:ro|rw]`, beide Pfade absolut und schreibgeschützt außer mit `rw`, für eine `ansible.cfg`, Rollen, Collections oder Python-Pakete, die auf dem Host liegen. Ein Runner mit einem falschen Eintrag startet nicht und sagt, welcher es ist:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-Der erste Pfad ist der des Runners. In einem Container derselben Engine findet er beim ersten Job seine eigenen Mounts und gibt dem Job den
-Host-Ordner hinter dem Mount, unter dem dieser Pfad liegt: oben die Ordner des Volumes `af-runner`. Direkt auf einem Host betrieben, wie
-[die Binärdatei](#the-binary), sind die Pfade des Runners die des Hosts.
+Der erste Pfad ist der des Runners. In einem Container derselben Engine findet er beim ersten Job seine eigenen Mounts und gibt dem Job den Host-Ordner hinter dem Mount, unter dem dieser Pfad liegt: oben die Ordner des Volumes `af-runner`. Direkt auf einem Host betrieben, wie [die Binärdatei](#the-binary), sind die Pfade des Runners die des Hosts.
 
-`PYTHONPATH` erreicht, wenn es auf dem Runner gesetzt ist, ebenfalls jeden Job, für so eingehängte Python-Pakete. Auf Kubernetes hängt dieselbe
-Einstellung stattdessen Volumes des Runner-Pods ein (siehe [Die Volumes des Runners in den Jobs](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH` erreicht, wenn es auf dem Runner gesetzt ist, ebenfalls jeden Job, für so eingehängte Python-Pakete. Auf Kubernetes hängt dieselbe Einstellung stattdessen Volumes des Runner-Pods ein (siehe [Die Volumes des Runners in den Jobs](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 
@@ -145,9 +135,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 install -m 0755 ansibleforms-rte-runner_linux_amd64 /usr/local/bin/ansibleforms-rte-runner
 ```
 
-Sie liest dieselben [Einstellungen](settings.html) aus ihrer Umgebung und führt jeden Job weiterhin in einem Container aus, daher braucht der Host
-Docker oder Podman, und der Benutzer der Binärdatei braucht Zugriff auf den Socket. Sie kopiert sich selbst in den Container jedes Jobs. Ihr Spool
-und ihr Datei-Cache liegen standardmäßig unter `/app/dist/persistent`: Auf einem Host richten Sie `RTE_SPOOL_PATH` und `RTE_CACHE_PATH` auf eigene Ordner.
+Sie liest dieselben [Einstellungen](settings.html) aus ihrer Umgebung und führt jeden Job weiterhin in einem Container aus, daher braucht der Host Docker oder Podman, und der Benutzer der Binärdatei braucht Zugriff auf den Socket. Sie kopiert sich selbst in den Container jedes Jobs. Ihr Spool und ihr Datei-Cache liegen standardmäßig unter `/app/dist/persistent`: Auf einem Host richten Sie `RTE_SPOOL_PATH` und `RTE_CACHE_PATH` auf eigene Ordner.
 
 ```bash
 CONTROLLER_URL=https://forms.example.com \

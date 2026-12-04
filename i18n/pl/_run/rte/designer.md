@@ -3,7 +3,7 @@ layout: default
 title: W Projektancie
 parent: Środowiska uruchomieniowe
 nav_order: 2
-translated_from: 7702e80c79412cf04087331d1d6bb4737b59598b
+translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
 ---
 
 # Środowiska uruchomieniowe w Projektancie
@@ -29,11 +29,9 @@ Od 7.9.0 opisujesz środowisko uruchomieniowe w Projektancie; [builder](builder.
 2. Otwórz **Środowiska uruchomieniowe** Projektanta, kliknij **Nowe środowisko uruchomieniowe** i wypełnij je na karcie **Wizualny** lub **YAML**.
 3. **Zapisz**, potem **Push**, aby zatwierdzić je w repozytorium, i **Zbuduj**: budowanie jest zadaniem na stronie **Zadania**, z logiem na żywo.
 
-Każde środowisko uruchomieniowe jest budowane z `ansibleforms-rte-base` wydania aplikacji, więc takie z tagiem `app`, którego obraz zbudowano
-dla starszego wydania, jest oznaczone na stronie **Środowiska uruchomieniowe**, z przyciskiem **Przebuduj je**.
+Każde środowisko uruchomieniowe jest budowane z `ansibleforms-rte-base` wydania aplikacji, więc takie z tagiem `app`, którego obraz zbudowano dla starszego wydania, jest oznaczone na stronie **Środowiska uruchomieniowe**, z przyciskiem **Przebuduj je**.
 
-Formularz uruchamia swoje zadania w środowisku uruchomieniowym z udanym buildem, wskazując je przez `executionEnvironment: rte-netapp`, na runnerze,
-który uruchamia każde zadanie w osobnym kontenerze (zobacz [Jego środowisko uruchomieniowe](../forms/ansible.html#its-runtime-environment)).
+Formularz uruchamia swoje zadania w środowisku uruchomieniowym z udanym buildem, wskazując je przez `executionEnvironment: rte-netapp`, na runnerze, który uruchamia każde zadanie w osobnym kontenerze (zobacz [Jego środowisko uruchomieniowe](../forms/ansible.html#its-runtime-environment)).
 
 ---
 
@@ -86,15 +84,10 @@ Każdy klucz poza nazwą można pominąć; pasek narzędzi karty **YAML** ustawi
 | `sbom` | `true` dołącza do obrazu wykaz składników oprogramowania (SBOM) |
 | `sign` | `credential`: poświadczenie typu **Klucz podpisu**, którym builder podpisuje obraz za pomocą cosign 3; sprawdź go poleceniem `cosign verify --key <klucz publiczny>` z cosign 3 (cosign 2 nie czyta jego podpisów) |
 
-Dockerfile, `ansible.cfg` i pliki wymagań są zapisywane od nowa przy każdym budowaniu, z definicji i wydania aplikacji, więc nigdy
-nie dezaktualizują się w repozytorium. Karta **Pliki** pokazuje je tak, jak otrzymuje je builder.
+Dockerfile, `ansible.cfg` i pliki wymagań są zapisywane od nowa przy każdym budowaniu, z definicji i wydania aplikacji, więc nigdy nie dezaktualizują się w repozytorium. Karta **Pliki** pokazuje je tak, jak otrzymuje je builder.
 
 ---
 
 ## Sekcja Środowiska uruchomieniowe
 
-Sekcja ma eksplorator plików i edytor Projektanta, tak jak pozostałe.
-
-Eksplorator wyświetla każdą definicję, z **Nowe środowisko uruchomieniowe** w nagłówku. Karta **Wizualny** pokazuje **Obraz bazowy**, na którym
-jest budowane środowisko uruchomieniowe, karta **YAML** ma przyciski edytora tekstu, a **Weryfikuj** sprawdza otwarty YAML. Historia
-środowiska uruchomieniowego to historia git jego pliku, a każda wersja pokazuje swój wpis (zobacz [Projektant](../designer/)).
+Sekcja ma eksplorator plików i edytor Projektanta, tak jak pozostałe. Eksplorator wyświetla każdą definicję, z **Nowe środowisko uruchomieniowe** w nagłówku. Karta **Wizualny** pokazuje **Obraz bazowy**, na którym jest budowane środowisko uruchomieniowe, karta **YAML** ma przyciski edytora tekstu, a **Weryfikuj** sprawdza otwarty YAML. Historia środowiska uruchomieniowego to historia git jego pliku, a każda wersja pokazuje swój wpis (zobacz [Projektant](../designer/)).

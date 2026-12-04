@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
+translated_from: 4a56980b3c0e7e8b4e7cf33c1a7946f16b582735
 ---
 
 # Runner
@@ -35,8 +35,7 @@ Für Administratoren: Fügen Sie die Runner hinzu, auf denen Ihre Jobs laufen, w
 
 ## Funktionsweise
 
-Seit Version 7 führt die App selbst nichts aus: Jeder Job läuft auf einem **Runner**, angelegt unter **Verbindungen > Runner**.
-Der Typ eines Formulars bestimmt, welchen Runner-Typ es braucht:
+Seit Version 7 führt die App selbst nichts aus: Jeder Job läuft auf einem **Runner**, angelegt unter **Verbindungen > Runner**. Der Typ eines Formulars bestimmt, welchen Runner-Typ es braucht:
 
 | Formulartyp | Läuft auf einem Runner vom Typ | Was läuft |
 |---|---|---|
@@ -46,10 +45,7 @@ Der Typ eines Formulars bestimmt, welchen Runner-Typ es braucht:
 | `rundeck` | Rundeck | Ein Rundeck-Job |
 | `jenkins` | Jenkins | Ein Jenkins-Job |
 
-Ein Formular vom Typ `workflow` oder `subform` hat keinen eigenen Runner: Jeder Knoten eines [Workflows](workflows/) wählt seinen eigenen. Ein Knoten
-mit `runner:` läuft auf diesem Runner (dem von AnsibleForms oder einem Template oder Job auf AWX, Semaphore, Rundeck oder Jenkins), jeder andere
-auf dem Standard-Runner vom Typ AnsibleForms, sodass die Knoten eines Jobs auf verschiedenen Runnern laufen können. Das Formular `multistep`, seit 7 veraltet und
-durch Workflows ersetzt, funktioniert genauso: Jeder seiner Schritte läuft auf dem Runner, den sein eigener Typ braucht.
+Ein Formular vom Typ `workflow` oder `subform` hat keinen eigenen Runner: Jeder Knoten eines [Workflows](workflows/) wählt seinen eigenen. Ein Knoten mit `runner:` läuft auf diesem Runner (dem von AnsibleForms oder einem Template oder Job auf AWX, Semaphore, Rundeck oder Jenkins), jeder andere auf dem Standard-Runner vom Typ AnsibleForms, sodass die Knoten eines Jobs auf verschiedenen Runnern laufen können. Das Formular `multistep`, seit 7 veraltet und durch Workflows ersetzt, funktioniert genauso: Jeder seiner Schritte läuft auf dem Runner, den sein eigener Typ braucht.
 
 Ein Formular wählt seinen Runner auf eine von zwei Arten:
 
@@ -59,6 +55,5 @@ Ein Formular wählt seinen Runner auf eine von zwei Arten:
 - **Als Standard**: Ein Formular, das keinen Runner nennt, läuft auf dem Standard-Runner seines Typs. Gibt es keinen, schlägt der Job fehl,
   mit einer Meldung, die sagt, welcher Runner-Typ hinzuzufügen ist.
 
-Ein unter **Verbindungen > Runner** ausgeschalteter Runner erhält keinen Job, weder nach Namen noch als Standard: Der Job schlägt fehl und sagt, man solle ihn aktivieren
-oder einen anderen Runner nennen (siehe [Standard und Aktiviert](runners/list.html#default-and-enabled)).
+Ein unter **Verbindungen > Runner** ausgeschalteter Runner erhält keinen Job, weder nach Namen noch als Standard: Der Job schlägt fehl und sagt, man solle ihn aktivieren oder einen anderen Runner nennen (siehe [Standard und Aktiviert](runners/list.html#default-and-enabled)).
 

@@ -28,11 +28,9 @@ From 7.9.0 you describe a runtime environment in the Designer; a [builder](build
 2. Open the Designer's **Runtime environments**, click **New runtime environment**, and fill it in on **Visual** or **YAML**.
 3. **Save**, then **Push** to commit it to the repository, and **Build**: the build is a job on the **Jobs** page, its log live.
 
-Every runtime environment is built from `ansibleforms-rte-base` of the app's release, so one tagged `app` whose image was built
-for an older release is shown as such on the **Runtime environments** page, with **Rebuild them**.
+Every runtime environment is built from `ansibleforms-rte-base` of the app's release, so one tagged `app` whose image was built for an older release is shown as such on the **Runtime environments** page, with **Rebuild them**.
 
-A form runs its jobs in a runtime environment with a successful build by naming it, `executionEnvironment: rte-netapp`, on a runner
-that runs each job in a container of its own (see [Its runtime environment](../forms/ansible.html#its-runtime-environment)).
+A form runs its jobs in a runtime environment with a successful build by naming it, `executionEnvironment: rte-netapp`, on a runner that runs each job in a container of its own (see [Its runtime environment](../forms/ansible.html#its-runtime-environment)).
 
 ---
 
@@ -85,15 +83,10 @@ Every key but the name can be left out; the **YAML** tab's toolbar sets each par
 | `sbom` | `true` attaches a software bill of materials to the image |
 | `sign` | `credential`: a **Signing key** credential, with which the builder signs the image with cosign 3; check it with cosign 3's `cosign verify --key <public key>` (cosign 2 does not read its signatures) |
 
-The Dockerfile, `ansible.cfg` and the requirements files are written again for every build, from the definition and the app's
-release, so they never go stale in the repository. The **Files** tab shows them as the builder gets them.
+The Dockerfile, `ansible.cfg` and the requirements files are written again for every build, from the definition and the app's release, so they never go stale in the repository. The **Files** tab shows them as the builder gets them.
 
 ---
 
 ## The Runtime environments section
 
-The section has the Designer's file explorer and editor, as the others have.
-
-The explorer lists each definition, with **New runtime environment** in its header. The **Visual** tab shows the **Base image** the
-runtime environment is built on, the **YAML** tab has the text editor's buttons, and **Validate** checks the YAML that is open. The
-history of a runtime environment is the git history of its file, each version showing its entry (see [The Designer](../designer/)).
+The section has the Designer's file explorer and editor, as the others have. The explorer lists each definition, with **New runtime environment** in its header. The **Visual** tab shows the **Base image** the runtime environment is built on, the **YAML** tab has the text editor's buttons, and **Validate** checks the YAML that is open. The history of a runtime environment is the git history of its file, each version showing its entry (see [The Designer](../designer/)).

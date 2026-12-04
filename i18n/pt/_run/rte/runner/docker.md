@@ -3,7 +3,7 @@ layout: default
 title: Docker e Podman
 parent: Runner AnsibleForms
 nav_order: 3
-translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
+translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 ---
 
 # O runner em Docker e Podman
@@ -27,8 +27,7 @@ O Runner arranca um contentor por tarefa através da API do motor, por isso prec
    [Aprovar um runner](../../runners/list.html#approving-a-runner)).
 3. Dê-lhe um nome com `RTE_NAME`: sem ele chama-se `rte-<hostname>-<port>`, que muda com o contentor.
 
-O contentor de cada tarefa corre a imagem que `RTE_IMAGE` indica, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por predefinição: o host
-obtém-na quando não a tem.
+O contentor de cada tarefa corre a imagem que `RTE_IMAGE` indica, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por predefinição: o host obtém-na quando não a tem.
 
 ---
 
@@ -46,8 +45,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-O volume em `/app/dist/persistent` guarda o seu spool e a sua cache de ficheiros: mantenha-o, para que um Runner reiniciado continue onde parou.
-Nada precisa de chegar a um Runner de saída: não publique nenhuma porta.
+O volume em `/app/dist/persistent` guarda o seu spool e a sua cache de ficheiros: mantenha-o, para que um Runner reiniciado continue onde parou. Nada precisa de chegar a um Runner de saída: não publique nenhuma porta.
 
 ---
 
@@ -90,8 +88,7 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-O Runner corre como uid 1000, por isso esse utilizador tem de conseguir abrir o socket. O socket de um Podman sem root está em
-`$XDG_RUNTIME_DIR/podman/podman.sock`: monte esse em vez do outro. Um socket montado noutro sítio indica-se com `RTE_ENGINE_SOCKET`.
+O Runner corre como uid 1000, por isso esse utilizador tem de conseguir abrir o socket. O socket de um Podman sem root está em `$XDG_RUNTIME_DIR/podman/podman.sock`: monte esse em vez do outro. Um socket montado noutro sítio indica-se com `RTE_ENGINE_SOCKET`.
 
 ---
 
@@ -109,28 +106,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Com `CONTROLLER_URL` pede para aderir, e `RTE_URL` é o endereço a que o controlador se liga. Sem `CONTROLLER_URL` não faz nenhuma chamada:
-adicione o seu runner em **Ligações > Runners**, tipo AnsibleForms, modo **Entrada**, como mostra [Entrada](../modes.html#inbound).
+Com `CONTROLLER_URL` pede para aderir, e `RTE_URL` é o endereço a que o controlador se liga. Sem `CONTROLLER_URL` não faz nenhuma chamada: adicione o seu runner em **Ligações > Runners**, tipo AnsibleForms, modo **Entrada**, como mostra [Entrada](../modes.html#inbound).
 
 ---
 
 ## Pastas do host nas tarefas
 
-A partir da 7.9.0, como os "Paths to expose to isolated jobs" do AWX, `RTE_JOB_MOUNTS` dá ao contentor de cada tarefa pastas ou ficheiros do host.
-
-É uma lista separada por vírgulas de `host:container[:ro|rw]`, com ambos os caminhos absolutos e só de leitura salvo `rw`, para um `ansible.cfg`,
-roles, coleções ou pacotes python guardados no host. Um Runner com uma entrada errada não arranca, e indica qual:
+A partir da 7.9.0, como os "Paths to expose to isolated jobs" do AWX, `RTE_JOB_MOUNTS` dá ao contentor de cada tarefa pastas ou ficheiros do host. É uma lista separada por vírgulas de `host:container[:ro|rw]`, com ambos os caminhos absolutos e só de leitura salvo `rw`, para um `ansible.cfg`, roles, coleções ou pacotes python guardados no host. Um Runner com uma entrada errada não arranca, e indica qual:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-O primeiro caminho é o do próprio Runner. Num contentor do mesmo motor, encontra as suas próprias montagens na primeira tarefa e dá à tarefa a
-pasta do host por trás da montagem em que esse caminho está: acima, as pastas do volume `af-runner`. Executado diretamente num host, como
-[o binário](#the-binary), os caminhos do Runner são os do host.
+O primeiro caminho é o do próprio Runner. Num contentor do mesmo motor, encontra as suas próprias montagens na primeira tarefa e dá à tarefa a pasta do host por trás da montagem em que esse caminho está: acima, as pastas do volume `af-runner`. Executado diretamente num host, como [o binário](#the-binary), os caminhos do Runner são os do host.
 
-`PYTHONPATH`, quando está definida no Runner, também chega a cada tarefa, para pacotes python montados desta forma. Em Kubernetes a mesma
-definição monta antes volumes do pod do Runner (consulte [Os volumes do Runner nas tarefas](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH`, quando está definida no Runner, também chega a cada tarefa, para pacotes python montados desta forma. Em Kubernetes a mesma definição monta antes volumes do pod do Runner (consulte [Os volumes do Runner nas tarefas](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 
@@ -145,9 +135,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 install -m 0755 ansibleforms-rte-runner_linux_amd64 /usr/local/bin/ansibleforms-rte-runner
 ```
 
-Lê as mesmas [definições](settings.html) do seu ambiente e continua a executar cada tarefa num contentor, por isso o host precisa de Docker
-ou Podman, e o utilizador do binário precisa de acesso ao socket. Copia-se a si próprio para o contentor de cada tarefa. O seu spool e a sua
-cache de ficheiros ficam por predefinição em pastas sob `/app/dist/persistent`: num host, aponte `RTE_SPOOL_PATH` e `RTE_CACHE_PATH` para pastas suas.
+Lê as mesmas [definições](settings.html) do seu ambiente e continua a executar cada tarefa num contentor, por isso o host precisa de Docker ou Podman, e o utilizador do binário precisa de acesso ao socket. Copia-se a si próprio para o contentor de cada tarefa. O seu spool e a sua cache de ficheiros ficam por predefinição em pastas sob `/app/dist/persistent`: num host, aponte `RTE_SPOOL_PATH` e `RTE_CACHE_PATH` para pastas suas.
 
 ```bash
 CONTROLLER_URL=https://forms.example.com \

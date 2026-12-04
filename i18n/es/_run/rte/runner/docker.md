@@ -3,7 +3,7 @@ layout: default
 title: Docker y Podman
 parent: Runner de AnsibleForms
 nav_order: 3
-translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
+translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 ---
 
 # El runner en Docker y Podman
@@ -27,8 +27,7 @@ El Runner arranca un contenedor por trabajo a través de la API del motor, así 
    [Aprobar un runner](../../runners/list.html#approving-a-runner)).
 3. Dale un nombre con `RTE_NAME`: sin uno se llama `rte-<hostname>-<port>`, que cambia con el contenedor.
 
-El contenedor de cada trabajo ejecuta la imagen que nombra `RTE_IMAGE`, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por defecto:
-el host la descarga cuando no la tiene.
+El contenedor de cada trabajo ejecuta la imagen que nombra `RTE_IMAGE`, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por defecto: el host la descarga cuando no la tiene.
 
 ---
 
@@ -46,8 +45,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-El volumen en `/app/dist/persistent` guarda su spool y su caché de archivos: consérvalo, para que un Runner reiniciado siga leyendo donde se
-detuvo. Nada necesita llegar a un Runner saliente: no publiques ningún puerto.
+El volumen en `/app/dist/persistent` guarda su spool y su caché de archivos: consérvalo, para que un Runner reiniciado siga leyendo donde se detuvo. Nada necesita llegar a un Runner saliente: no publiques ningún puerto.
 
 ---
 
@@ -90,8 +88,7 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-El Runner se ejecuta como uid 1000, así que ese usuario debe poder abrir el socket. El socket de un Podman rootless está en
-`$XDG_RUNTIME_DIR/podman/podman.sock`: monta ese en su lugar. Un socket montado en otro sitio se nombra con `RTE_ENGINE_SOCKET`.
+El Runner se ejecuta como uid 1000, así que ese usuario debe poder abrir el socket. El socket de un Podman rootless está en `$XDG_RUNTIME_DIR/podman/podman.sock`: monta ese en su lugar. Un socket montado en otro sitio se nombra con `RTE_ENGINE_SOCKET`.
 
 ---
 
@@ -109,28 +106,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Con `CONTROLLER_URL` pide unirse, y `RTE_URL` es la dirección a la que llama el controlador. Sin `CONTROLLER_URL` no hace ninguna
-llamada: añade su runner en **Conexiones > Runners**, tipo AnsibleForms, modo **Entrante**, como muestra [Entrante](../modes.html#inbound).
+Con `CONTROLLER_URL` pide unirse, y `RTE_URL` es la dirección a la que llama el controlador. Sin `CONTROLLER_URL` no hace ninguna llamada: añade su runner en **Conexiones > Runners**, tipo AnsibleForms, modo **Entrante**, como muestra [Entrante](../modes.html#inbound).
 
 ---
 
 ## Carpetas del host en los trabajos
 
-Desde la 7.9.0, como los "Paths to expose to isolated jobs" de AWX, `RTE_JOB_MOUNTS` da al contenedor de cada trabajo carpetas o archivos del host.
-
-Es una lista separada por comas de `host:container[:ro|rw]`, ambas rutas absolutas y de solo lectura salvo `rw`, para un `ansible.cfg`,
-roles, colecciones o paquetes de python guardados en el host. Un Runner con una entrada errónea no arranca, y dice cuál es:
+Desde la 7.9.0, como los "Paths to expose to isolated jobs" de AWX, `RTE_JOB_MOUNTS` da al contenedor de cada trabajo carpetas o archivos del host. Es una lista separada por comas de `host:container[:ro|rw]`, ambas rutas absolutas y de solo lectura salvo `rw`, para un `ansible.cfg`, roles, colecciones o paquetes de python guardados en el host. Un Runner con una entrada errónea no arranca, y dice cuál es:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-La primera ruta es la del propio Runner. En un contenedor del mismo motor, encuentra sus propios montajes en el primer trabajo y da al
-trabajo la carpeta del host que hay tras el montaje bajo el que está esa ruta: arriba, las carpetas del volumen `af-runner`. Ejecutado
-directamente en un host, como [el binario](#the-binary), las rutas del Runner son las del host.
+La primera ruta es la del propio Runner. En un contenedor del mismo motor, encuentra sus propios montajes en el primer trabajo y da al trabajo la carpeta del host que hay tras el montaje bajo el que está esa ruta: arriba, las carpetas del volumen `af-runner`. Ejecutado directamente en un host, como [el binario](#the-binary), las rutas del Runner son las del host.
 
-`PYTHONPATH`, cuando está definido en el Runner, también llega a cada trabajo, para paquetes de python montados así. En Kubernetes el
-mismo ajuste monta en su lugar volúmenes del pod del Runner (consulta [Los volúmenes del Runner en los trabajos](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH`, cuando está definido en el Runner, también llega a cada trabajo, para paquetes de python montados así. En Kubernetes el mismo ajuste monta en su lugar volúmenes del pod del Runner (consulta [Los volúmenes del Runner en los trabajos](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 
@@ -145,9 +135,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 install -m 0755 ansibleforms-rte-runner_linux_amd64 /usr/local/bin/ansibleforms-rte-runner
 ```
 
-Lee los mismos [ajustes](settings.html) de su entorno y sigue ejecutando cada trabajo en un contenedor, así que el host necesita Docker
-o Podman, y el usuario del binario necesita acceso al socket. Se copia a sí mismo en el contenedor de cada trabajo. Su spool y su caché
-de archivos usan por defecto carpetas bajo `/app/dist/persistent`: en un host, apunta `RTE_SPOOL_PATH` y `RTE_CACHE_PATH` a carpetas tuyas.
+Lee los mismos [ajustes](settings.html) de su entorno y sigue ejecutando cada trabajo en un contenedor, así que el host necesita Docker o Podman, y el usuario del binario necesita acceso al socket. Se copia a sí mismo en el contenedor de cada trabajo. Su spool y su caché de archivos usan por defecto carpetas bajo `/app/dist/persistent`: en un host, apunta `RTE_SPOOL_PATH` y `RTE_CACHE_PATH` a carpetas tuyas.
 
 ```bash
 CONTROLLER_URL=https://forms.example.com \

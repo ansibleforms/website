@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
+translated_from: 4a56980b3c0e7e8b4e7cf33c1a7946f16b582735
 ---
 
 # Runner
@@ -35,8 +35,7 @@ Per gli amministratori: aggiungi i runner su cui girano i tuoi job, scegli il pr
 
 ## Come funziona
 
-Dalla versione 7 l'app non esegue nulla da sola: ogni job gira su un **runner**, aggiunto in **Connessioni > Runner**.
-Il tipo di un modulo decide di quale tipo di runner ha bisogno:
+Dalla versione 7 l'app non esegue nulla da sola: ogni job gira su un **runner**, aggiunto in **Connessioni > Runner**. Il tipo di un modulo decide di quale tipo di runner ha bisogno:
 
 | Tipo di modulo | Gira su un runner di tipo | Cosa gira |
 |---|---|---|
@@ -46,10 +45,7 @@ Il tipo di un modulo decide di quale tipo di runner ha bisogno:
 | `rundeck` | Rundeck | Un job di Rundeck |
 | `jenkins` | Jenkins | Un job di Jenkins |
 
-Un modulo `workflow` o `subform` non ha un runner proprio: ogni nodo di un [workflow](workflows/) sceglie il suo. Un nodo
-con un `runner:` gira su quel runner (quello di AnsibleForms, o un template o un job su AWX, Semaphore, Rundeck o Jenkins), ogni altro
-sul runner AnsibleForms predefinito, quindi i nodi di uno stesso job possono girare su runner diversi. Il modulo `multistep`, deprecato dalla 7 e
-sostituito dai workflow, funziona allo stesso modo: ognuno dei suoi passaggi gira sul runner richiesto dal proprio tipo.
+Un modulo `workflow` o `subform` non ha un runner proprio: ogni nodo di un [workflow](workflows/) sceglie il suo. Un nodo con un `runner:` gira su quel runner (quello di AnsibleForms, o un template o un job su AWX, Semaphore, Rundeck o Jenkins), ogni altro sul runner AnsibleForms predefinito, quindi i nodi di uno stesso job possono girare su runner diversi. Il modulo `multistep`, deprecato dalla 7 e sostituito dai workflow, funziona allo stesso modo: ognuno dei suoi passaggi gira sul runner richiesto dal proprio tipo.
 
 Un modulo sceglie il suo runner in uno di due modi:
 
@@ -59,5 +55,4 @@ Un modulo sceglie il suo runner in uno di due modi:
 - **Come predefinito**: un modulo che non indica nessun runner gira sul runner predefinito del suo tipo. Senza, il job fallisce
   con un messaggio che dice quale tipo di runner aggiungere.
 
-Un runner disattivato in **Connessioni > Runner** non riceve nessun job, né per nome né come predefinito: il job fallisce e dice di attivarlo
-o di indicare un altro runner (vedi [Predefinito e Abilitato](runners/list.html#default-and-enabled)).
+Un runner disattivato in **Connessioni > Runner** non riceve nessun job, né per nome né come predefinito: il job fallisce e dice di attivarlo o di indicare un altro runner (vedi [Predefinito e Abilitato](runners/list.html#default-and-enabled)).

@@ -3,7 +3,7 @@ layout: default
 title: Docker en Podman
 parent: AnsibleForms-runner
 nav_order: 3
-translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
+translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 ---
 
 # De runner op Docker en Podman
@@ -27,8 +27,7 @@ De Runner start een container per job via de API van de engine, dus hij heeft de
    [Een runner goedkeuren](../../runners/list.html#approving-a-runner)).
 3. Geef hem een naam met `RTE_NAME`: zonder naam heet hij `rte-<hostname>-<port>`, wat met de container verandert.
 
-De container van elke job draait het image dat `RTE_IMAGE` noemt, standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: de host haalt
-het op als hij het nog niet heeft.
+De container van elke job draait het image dat `RTE_IMAGE` noemt, standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: de host haalt het op als hij het nog niet heeft.
 
 ---
 
@@ -46,8 +45,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Het volume op `/app/dist/persistent` bevat zijn spool en zijn bestandscache: bewaar het, zodat een herstarte Runner verder leest waar hij
-stopte. Niets hoeft een uitgaande Runner te bereiken: publiceer geen poort.
+Het volume op `/app/dist/persistent` bevat zijn spool en zijn bestandscache: bewaar het, zodat een herstarte Runner verder leest waar hij stopte. Niets hoeft een uitgaande Runner te bereiken: publiceer geen poort.
 
 ---
 
@@ -90,8 +88,7 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-De Runner draait als uid 1000, dus die gebruiker moet de socket kunnen openen. De socket van een rootless Podman staat onder
-`$XDG_RUNTIME_DIR/podman/podman.sock`: koppel die in de plaats. Een socket die elders gekoppeld is, noem je met `RTE_ENGINE_SOCKET`.
+De Runner draait als uid 1000, dus die gebruiker moet de socket kunnen openen. De socket van een rootless Podman staat onder `$XDG_RUNTIME_DIR/podman/podman.sock`: koppel die in de plaats. Een socket die elders gekoppeld is, noem je met `RTE_ENGINE_SOCKET`.
 
 ---
 
@@ -109,28 +106,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Met `CONTROLLER_URL` vraagt hij om lid te worden, en `RTE_URL` is het adres dat de controller belt. Zonder `CONTROLLER_URL` doet hij geen
-aanroep: voeg zijn runner toe onder **Verbindingen > Runners**, type AnsibleForms, modus **Inkomend**, zoals [Inkomend](../modes.html#inbound) laat zien.
+Met `CONTROLLER_URL` vraagt hij om lid te worden, en `RTE_URL` is het adres dat de controller belt. Zonder `CONTROLLER_URL` doet hij geen aanroep: voeg zijn runner toe onder **Verbindingen > Runners**, type AnsibleForms, modus **Inkomend**, zoals [Inkomend](../modes.html#inbound) laat zien.
 
 ---
 
 ## Hostmappen in de jobs
 
-Vanaf 7.9.0 geeft `RTE_JOB_MOUNTS`, zoals "Paths to expose to isolated jobs" van AWX, de container van elke job mappen of bestanden van de host.
-
-Het is een lijst `host:container[:ro|rw]` gescheiden door komma's, beide paden absoluut en alleen-lezen tenzij `rw`, voor een `ansible.cfg`,
-rollen, collecties of python-packages die op de host bewaard worden. Een Runner met een foute invoer start niet, en zegt welke:
+Vanaf 7.9.0 geeft `RTE_JOB_MOUNTS`, zoals "Paths to expose to isolated jobs" van AWX, de container van elke job mappen of bestanden van de host. Het is een lijst `host:container[:ro|rw]` gescheiden door komma's, beide paden absoluut en alleen-lezen tenzij `rw`, voor een `ansible.cfg`, rollen, collecties of python-packages die op de host bewaard worden. Een Runner met een foute invoer start niet, en zegt welke:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-Het eerste pad is dat van de Runner zelf. In een container van dezelfde engine vindt hij bij de eerste job zijn eigen koppelingen en geeft hij
-de job de hostmap achter de koppeling waaronder dat pad valt: hierboven de mappen van het volume `af-runner`. Direct op een host gedraaid,
-zoals [de binary](#the-binary), zijn de paden van de Runner die van de host.
+Het eerste pad is dat van de Runner zelf. In een container van dezelfde engine vindt hij bij de eerste job zijn eigen koppelingen en geeft hij de job de hostmap achter de koppeling waaronder dat pad valt: hierboven de mappen van het volume `af-runner`. Direct op een host gedraaid, zoals [de binary](#the-binary), zijn de paden van de Runner die van de host.
 
-`PYTHONPATH` bereikt, als het op de Runner gezet is, ook elke job, voor python-packages die zo gekoppeld zijn. Op Kubernetes koppelt dezelfde
-instelling in plaats daarvan volumes van de pod van de Runner (zie [De volumes van de Runner in de jobs](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH` bereikt, als het op de Runner gezet is, ook elke job, voor python-packages die zo gekoppeld zijn. Op Kubernetes koppelt dezelfde instelling in plaats daarvan volumes van de pod van de Runner (zie [De volumes van de Runner in de jobs](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 
@@ -145,9 +135,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 install -m 0755 ansibleforms-rte-runner_linux_amd64 /usr/local/bin/ansibleforms-rte-runner
 ```
 
-Hij leest dezelfde [instellingen](settings.html) uit zijn omgeving en draait elke job nog steeds in een container, dus de host heeft Docker of
-Podman nodig, en de gebruiker van de binary heeft toegang tot de socket nodig. Hij kopieert zichzelf in de container van elke job. Zijn spool
-en bestandscache staan standaard in mappen onder `/app/dist/persistent`: wijs op een host `RTE_SPOOL_PATH` en `RTE_CACHE_PATH` naar eigen mappen.
+Hij leest dezelfde [instellingen](settings.html) uit zijn omgeving en draait elke job nog steeds in een container, dus de host heeft Docker of Podman nodig, en de gebruiker van de binary heeft toegang tot de socket nodig. Hij kopieert zichzelf in de container van elke job. Zijn spool en bestandscache staan standaard in mappen onder `/app/dist/persistent`: wijs op een host `RTE_SPOOL_PATH` en `RTE_CACHE_PATH` naar eigen mappen.
 
 ```bash
 CONTROLLER_URL=https://forms.example.com \
