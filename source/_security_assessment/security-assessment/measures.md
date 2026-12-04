@@ -58,7 +58,7 @@ Every page and API call that reads or changes data needs a signed-in user. The f
 
 What a user may do comes from the roles of their groups, checked by the server on every request:
 
-* Roles are defined in [config.yaml](../config/roles.html): which forms a user sees, and which options they have,
+* [Roles](../repositories/roles.html) are defined in git or under **Settings > Access > Roles**: which forms a user sees, and which options they have,
   such as the designer, the settings pages or the jobs of other users.
 * The server checks every launch against the form's rules (its fields, their values and the user's access), including
   launches through the REST API, see [Launch validation](../launch-validation/).

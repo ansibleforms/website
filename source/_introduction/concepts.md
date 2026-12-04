@@ -20,8 +20,8 @@ The terms used across this documentation:
 |---|---|
 | **[Form](forms/)** | A YAML definition that collects input and runs a playbook, a template or a workflow |
 | **[Form field](formfields/)** | One input of a form, such as `text`, `enum` or `checkbox`; its value becomes an extravar |
-| **[Category](config/categories.html)** | A group in the tree of forms shown on the Forms page, defined in `config.yaml` |
-| **[Role](config/roles.html)** | A set of users and groups; a form lists the roles that may see and run it, `default` for everyone |
+| **[Category](repositories/categories.html)** | A group in the tree of forms shown on the Forms page, kept under `controller_categories:` |
+| **[Role](repositories/roles.html)** | A set of users and groups; a form lists the roles that may see and run it, `default` for everyone |
 | **[Expression](expressions/)** | JavaScript that computes a field value, in the browser (`runLocal: true`) or on the server |
 | **[Extravars](formfields/)** | The variables sent to the playbook or template, built from the field values |
 | **[Credential](expressions/credentials.html)** | A stored login, encrypted with `ENCRYPTION_SECRET`: a user and password (and host, port, database), or since 7.3.0 the address and secrets of an LDAP directory, an SSO provider, a runner or a HashiCorp Vault |
@@ -37,6 +37,7 @@ The terms used across this documentation:
 | **[Notification channel](notification-channels.html)** | A mail server, a Slack or Teams webhook, a Telegram chat or a webhook that notifications and approval requests go to |
 | **[Designer](designer/)** | The browser editor for forms, playbooks, inventories and workflows, which one person uses at a time |
 | **[Subform](forms/subform.html)** | A reusable set of fields that describes the rows of a `list` field or the object of a `yaml` field |
-| **[config.yaml](config/)** | The file with the categories, the roles and the constants; the forms live in their own files |
+| **[Constant](repositories/constants.html)** | A value every form can name in a placeholder, `$(NAME)`, kept under `controller_constants:` |
+| **[Config as code](repositories/config-as-code.html)** | The settings, the roles, the categories and the constants kept in a git repository, read and written both ways |
 | **[Config seed](seed/)** | A YAML file (`CONFIG_SEED_PATH`) that declares the admin objects, such as runners and credentials |
 | **[Persistent folder](customization/paths.html)** | The folder that holds the files AnsibleForms must keep across restarts and upgrades |

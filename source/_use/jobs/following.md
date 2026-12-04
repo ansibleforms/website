@@ -54,7 +54,7 @@ The output toolbar has:
 
 At the left of the toolbar, the **Collapse all** button folds every section of the output (each play and task) and turns to **Expand all**, which unfolds them again.
 
-**Show extravars** requires the `showExtravars` role option and **Show artifacts** the `showArtifacts` role option (see [role options](../config/roles.html#role-options)). Values of password fields and keys matching [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) are masked.
+**Show extravars** requires the `showExtravars` role option and **Show artifacts** the `showArtifacts` role option (see [role options](../repositories/roles.html#role-options)). Values of password fields and keys matching [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) are masked.
 
 The filter is set by [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` by default. Put `[low]` in the name of a noisy task, and **Apply filter** hides that task and its lines.
 

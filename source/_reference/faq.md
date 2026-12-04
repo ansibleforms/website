@@ -887,7 +887,7 @@ constants:
 
 ### How do I restrict what users can do (role options)?
 
-Beyond restricting which forms a role can see, the `options` of a role switch UI features on or off for its members. See [Role options](config/roles.html#role-options) for every option, its default and how options combine across roles.
+Beyond restricting which forms a role can see, the `options` of a role switch UI features on or off for its members. See [Role options](repositories/roles.html#role-options) for every option, its default and how options combine across roles.
 
 ### How do I implement custom RBAC logic in my playbooks or forms?
 

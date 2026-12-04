@@ -18,8 +18,7 @@ Let directory users sign in with their own password, and give them roles through
 
 ## How it works
 
-AnsibleForms connects to the directory with a bind account, searches the user, and then binds as that user to check
-the password:
+AnsibleForms connects to the directory with a bind account, searches the user, and then binds as that user to check the password:
 
 1. The user signs in with username and password. When no **local** user has that name, LDAP is tried.
 2. AnsibleForms binds with the bind account of the directory's credential, and searches **Search Base** for an entry whose
@@ -27,8 +26,7 @@ the password:
 3. It binds as the entry that was found, with the password that was typed.
 4. The groups are read from the entry (or from a group search), filtered, and prefixed with `ldap/`.
 
-A username in UPN form (`jdoe@example.com`) that finds no user is retried once with the part before the `@`, so users
-can sign in with either form even when the Username Attribute holds the short name. A wrong password is never retried.
+A username in UPN form (`jdoe@example.com`) that finds no user is retried once with the part before the `@`, so users can sign in with either form even when the Username Attribute holds the short name. A wrong password is never retried.
 
 One set of settings serves Active Directory, OpenLDAP and others; from 7.3.0 there can be [several directories](#several-directories).
 
@@ -79,9 +77,7 @@ The `ldap` credential holds how the directory is reached and as whom it searches
 | Bind user DN | The DN of the service account that searches the directory |
 | Bind user password | Its password, stored encrypted or read from a [secret store](../secret-stores/) |
 
-Only an admin can add or change an `ldap` credential, see [Who may change a credential](../credentials.html#who-may-change-a-credential).
-Up to 7.2.0 the servers, TLS and bind account were fields of the LDAP settings. The upgrade to 7.3.0 moves them into a credential,
-see [Addresses in credentials](../credentials/types.html#addresses-in-credentials):
+Only an admin can add or change an `ldap` credential, see [Who may change a credential](../credentials.html#who-may-change-a-credential). Up to 7.2.0 the servers, TLS and bind account were fields of the LDAP settings. The upgrade to 7.3.0 moves them into a credential, see [Addresses in credentials](../credentials/types.html#addresses-in-credentials):
 
 | The directory before the upgrade | Where its servers go |
 |---|---|
@@ -107,8 +103,7 @@ The groups come from one of two places, and the **Groups Attribute** decides whi
 {: .note }
 > With **Groups Attribute** `memberOf`, a configured group search runs but its result is not used for the roles.
 
-Each group is a DN, and AnsibleForms keeps its first CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` becomes `AF-Admins`.
-The **Group Filter** is then applied to that name, and the remaining groups get the `ldap/` prefix: `ldap/AF-Admins`.
+Each group is a DN, and AnsibleForms keeps its first CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` becomes `AF-Admins`. The **Group Filter** is then applied to that name, and the remaining groups get the `ldap/` prefix: `ldap/AF-Admins`.
 
 In large directories the filter keeps tokens and jobs small; an invalid regular expression keeps all groups and is logged.
 
@@ -116,10 +111,10 @@ In large directories the filter keeps tokens and jobs small; an invalid regular 
 
 ## Mapping to roles
 
-In config.yaml, an LDAP group is `ldap/<group CN>` and an LDAP user is `ldap/<username>`, both case sensitive:
+In a [role](../repositories/roles.html), an LDAP group is `ldap/<group CN>` and an LDAP user is `ldap/<username>`, both case sensitive:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -131,8 +126,7 @@ roles:
       - ldap/jdoe
 ```
 
-The username is the value of the **Username Attribute** as the directory returns it, not as the user typed it.
-See [Roles](../config/roles.html) for the role options.
+The username is the value of the **Username Attribute** as the directory returns it, not as the user typed it. See [Roles](../repositories/roles.html) for the role options.
 
 ---
 
@@ -145,26 +139,19 @@ From 7.3.0 there can be several directories, each with its own servers, users an
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Any other, such as `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-A user names the directory at sign-in as `corp\jdoe` or `corp/jdoe`, or signs in with an address of a domain the directory
-owns. A bare username is tried in every enabled directory, in their order, and so is a name such as `other\jdoe` when no
-directory is named `other`: it is then looked up as typed.
+A user names the directory at sign-in as `corp\jdoe` or `corp/jdoe`, or signs in with an address of a domain the directory owns. A bare username is tried in every enabled directory, in their order, and so is a name such as `other\jdoe` when no directory is named `other`: it is then looked up as typed.
 
-The first directory that knows the user decides: a wrong password there is the answer, and the next directory is not
-tried, since it might hold someone else of that name. A directory that cannot be reached is skipped.
+The first directory that knows the user decides: a wrong password there is the answer, and the next directory is not tried, since it might hold someone else of that name. A directory that cannot be reached is skipped.
 
-The directory named `default` up to 7.2.0 is named `main` from 7.3.0: the upgrade renames it, and a new installation starts
-with `main`. Its members keep their short names, so the roles that name them need no change. The `main` directory cannot be
-renamed, and a directory name holds only letters, digits, `-` and `_`.
+The directory named `default` up to 7.2.0 is named `main` from 7.3.0: the upgrade renames it, and a new installation starts with `main`. Its members keep their short names, so the roles that name them need no change. The `main` directory cannot be renamed, and a directory name holds only letters, digits, `-` and `_`.
 
 ---
 
 ## Testing the connection
 
-**Test connection** asks for a test username and password, and tries a login with the settings on the screen, saved or not.
-On success it shows the user's directory entry, which tells you the exact attribute names and group DNs to use.
+**Test connection** asks for a test username and password, and tries a login with the settings on the screen, saved or not. On success it shows the user's directory entry, which tells you the exact attribute names and group DNs to use.
 
-A test user that does not exist still reports success: the connection and the bind account work, only the user is not
-found. Typical errors:
+A test user that does not exist still reports success: the connection and the bind account work, only the user is not found. Typical errors:
 
 | Message | Cause |
 |---|---|
@@ -215,8 +202,7 @@ This example uses a group search on `groupOfNames` entries, so it works without 
 | Group Member Attribute | `member` |
 | Group Member User Attribute | `dn` |
 
-A user listed in `cn=af-admins,ou=groups,dc=example,dc=com` gets the group `ldap/af-admins`. For `posixGroup` groups,
-use **Group Member Attribute** `memberUid` and **Group Member User Attribute** `uid`.
+A user listed in `cn=af-admins,ou=groups,dc=example,dc=com` gets the group `ldap/af-admins`. For `posixGroup` groups, use **Group Member Attribute** `memberUid` and **Group Member User Attribute** `uid`.
 
 With the `memberof` overlay, leave the group search fields empty and set **Groups Attribute** to `memberOf`.
 
@@ -235,5 +221,4 @@ Most LDAP problems come down to one of these:
 - **Settings that cannot be saved.** When a directory comes from the [config seed](../seed/managed-objects.html), its page
   is read-only: change the seed file instead.
 
-A failed login shows a generic message. The reason is logged by the server and kept in the audit log, and for Active
-Directory it is translated from the directory's code, e.g. `Wrong password`, `Account locked` or `Password expired`.
+A failed login shows a generic message. The reason is logged by the server and kept in the audit log, and for Active Directory it is translated from the directory's code, e.g. `Wrong password`, `Account locked` or `Password expired`.

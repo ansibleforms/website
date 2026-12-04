@@ -35,7 +35,7 @@ The more of this a report gives, the faster it is fixed:
 * What an attacker gains: another user's data, a playbook they may not run, the host, or admin rights.
 * The version, and how it is deployed: Docker, Kubernetes, or installed natively.
 * A reproducer, or the request that triggers it.
-* Whether it needs a signed-in user, and with which [role options](../config/roles.html).
+* Whether it needs a signed-in user, and with which [role options](../repositories/roles.html).
 
 ---
 

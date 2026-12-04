@@ -37,7 +37,7 @@ The same jobs can be launched, followed and managed through the [REST API](../ap
 
 ## The Jobs page
 
-The **Jobs** link in the header opens the list of every job, newest first (`/jobs/all`). The page and its link are shown to users whose role sets the `showJobs` [role option](../config/roles.html#role-options).
+The **Jobs** link in the header opens the list of every job, newest first (`/jobs/all`). The page and its link are shown to users whose role sets the `showJobs` [role option](../repositories/roles.html#role-options).
 
 ![The jobs list](../assets/screenshots/job-log.jpg)
 

@@ -21,9 +21,7 @@ This tutorial starts from a fresh installation, see [Installation](installation/
 
 ## 1. Log in
 
-Open AnsibleForms in a browser and log in as the administrator.
-
-The default account is `admin` / `AnsibleForms!123` (or your [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) values); the **Forms** page opens:
+Open AnsibleForms in a browser and log in as the administrator. The default account is `admin` / `AnsibleForms!123` (or your [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) values); the **Forms** page opens:
 
 ![The Forms page, with sample forms](assets/screenshots/dashboard.jpg)
 
@@ -47,8 +45,7 @@ An `ansible` form runs a playbook from the playbooks folder, so the playbook com
 
 The playbook reads four variables. The form you build next sends them as extravars, one per field.
 
-Put the file in the `playbooks` folder of the persistent folder
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); create the folder if it does not exist yet:
+Put the file in the `playbooks` folder of the persistent folder ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); create the folder if it does not exist yet:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -170,8 +167,7 @@ The form uses four field types:
 
 `vm_size` shows both columns, `size` and `cpus`, and sends `size`, the first; `valueColumn` picks another.
 
-`roles: [default]` lets every logged-in user run the form, and `categories: [Default]` puts it in the category that the default
-`config.yaml` defines.
+`roles: [default]` lets every logged-in user run the form, and `categories: [Default]` puts it in the [`Default` category](repositories/categories.html#category-fields), which is always there.
 
 {: .note }
 > You can also copy `hello-world.yaml` into [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH), and [validate it in VS Code](faq.html#vs-code-validation-for-form-files).
@@ -180,10 +176,7 @@ The form uses four field types:
 
 ## 4. Launch it
 
-Open the form from the **Forms** page: click **Forms** in the top menu and pick **Hello world** in the **Default** category.
-
-Fill in your name and change the other fields if you like. Click **Show Extravars** to see what the playbook will
-receive, then click **Submit**:
+Open the form from the **Forms** page: click **Forms** in the top menu and pick **Hello world** in the **Default** category. Fill in your name and change the other fields if you like. Click **Show Extravars** to see what the playbook will receive, then click **Submit**:
 
 ![A form](assets/screenshots/form.jpg)
 
@@ -205,8 +198,7 @@ The implicit localhost warning is expected without an inventory; a real form set
 
 Every launch is kept as a job. Click **Jobs** in the top menu: the new job is at the top of **All jobs**.
 
-Click the job to see its output again, and **Show Extravars** to see what was sent. The icons in front of each job
-relaunch or delete it:
+Click the job to see its output again, and **Show Extravars** to see what was sent. The icons in front of each job relaunch or delete it:
 
 ![The job history](assets/screenshots/job-output.jpg)
 
@@ -219,5 +211,5 @@ Build on this form with the reference pages:
 * **[Forms](forms/)** : every form property, templates on runners, workflow forms, approval points and notifications
 * **[Formfields](formfields/)** : all field types, with validation, dependencies and layout
 * **[Expressions](expressions/)** : fill fields from REST APIs, databases and files
-* **[Roles](config/roles.html)** and **[categories](config/categories.html)** in `config.yaml` : decide who sees which form
+* **[Roles](repositories/roles.html)** and **[categories](repositories/categories.html)** : decide who sees which form, and where
 * **[How it works](how-it-works.html)** : what happens behind a launch, and where everything is stored

@@ -173,7 +173,7 @@ Failed to get forms list
 
 **Why this happens**
 
-The base configuration (`config.yaml`) could not be read or is not valid. The `<reason>` says which:
+The base configuration (the roles, categories and constants) could not be read or is not valid. The `<reason>` says which:
 
 | Reason | Cause |
 |--------|-------|
@@ -186,7 +186,7 @@ The base configuration (`config.yaml`) could not be read or is not valid. The `<
 
 **How to fix it**
 
-Correct the file named by [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), or the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type. When files are missing, make [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) and [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) point at a writable, persistent location. See [config.yaml](config/) for the structure.
+Correct the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type, or the file named by [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) when no repository holds it. When files are missing, make [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) and [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) point at a writable, persistent location. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html) for the structure.
 
 ---
 
@@ -214,7 +214,7 @@ A form file exists, but a user does not see the form on the dashboard.
 
 **Why this happens**
 
-A user sees a form only when one of the form's `roles` is one of the user's roles; admins see every form. Every user has the `default` role, so a form with `roles: [default]` is visible to all. A user's roles come from the groups and users listed under `roles` in `config.yaml`. A form without `categories` appears under **Default**, so it is missing from the other categories, though still listed under **All Forms**. Finally, a form that fails validation is skipped. The dashboard then shows a **This config has Warnings or Errors** button, which opens messages such as:
+A user sees a form only when one of the form's `roles` is one of the user's roles; admins see every form. Every user has the `default` role, so a form with `roles: [default]` is visible to all. A user's roles come from the groups and users each [role](repositories/roles.html) lists. A form without `categories` appears under **Default**, so it is missing from the other categories, though still listed under **All Forms**. Finally, a form that fails validation is skipped. The dashboard then shows a **This config has Warnings or Errors** button, which opens messages such as:
 
 ```
 Failed to validate form '<name>'.
@@ -224,7 +224,7 @@ Form found with no name.
 
 **How to fix it**
 
-Open the warnings panel and correct what it lists. Check the user's roles under [Permissions](profile/permissions.html) in the profile, and the form's `roles` and `categories`. See [Roles](config/roles.html) and [Categories](config/categories.html). When two files define the same form name, the first one loaded wins.
+Open the warnings panel and correct what it lists. Check the user's roles under [Permissions](profile/permissions.html) in the profile, and the form's `roles` and `categories`. See [Roles](repositories/roles.html) and [Categories](repositories/categories.html). When two files define the same form name, the first one loaded wins.
 
 ---
 
@@ -376,7 +376,7 @@ One of the user's roles sets the role option `allowLogin` to `false`. The log sa
 
 **How to fix it**
 
-Remove `allowLogin: false` from the role, or take the user out of that role. See [Roles](config/roles.html).
+Remove `allowLogin: false` from the role, or take the user out of that role. See [Roles](repositories/roles.html).
 
 ---
 

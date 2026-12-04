@@ -34,7 +34,7 @@ The Settings menu: the system, its appearance, access, connections and logs
 | `showConnectionsSettings` | The **Connections** pages, except **Syslog**; repositories, secret stores and guarded credentials stay an admin's to change |
 | `showAuditLog` | The **Audit log** |
 
-See [Roles](../config/roles.html#role-options) for the role options.
+See [Roles](../repositories/roles.html#role-options) for the role options.
 
 ---
 
@@ -105,7 +105,7 @@ Who may sign in, and what they may do once in.
 | **Disclaimer** | Terms every user accepts once, and who accepted which version. See [Disclaimer](../disclaimer.html). |
 | **Users** | The local users, and the LDAP and single sign-on ones. See [Users and groups](../users-and-groups.html). |
 | **Groups** | The local groups, and the LDAP and single sign-on ones. See [Users and groups](../users-and-groups/local-group.html). |
-| **Roles** | The roles of config.yaml: who has them and what they allow. See [Roles](../config/roles.html). |
+| **Roles** | The roles: who has them and what they allow. See [Roles](../repositories/roles.html). |
 | **LDAP** | Sign-in with an LDAP directory or Active Directory. See [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on with Entra ID or OpenID Connect providers. See [Authentication](../authentication/). |
 

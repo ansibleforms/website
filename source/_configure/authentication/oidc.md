@@ -27,8 +27,7 @@ With an OIDC provider enabled, the login page shows an OpenID button below **Sig
 4. The username is the `preferred_username` claim, and every value of the `groups` claim that passes the
    **Group Filter** becomes a group `oidc/<value>`.
 
-AnsibleForms requests the scopes `openid profile email`; the scopes are not configurable. Signing out of AnsibleForms
-also sends the browser to the provider's end-session endpoint, when the provider publishes one.
+AnsibleForms requests the scopes `openid profile email`; the scopes are not configurable. Signing out of AnsibleForms also sends the browser to the provider's end-session endpoint, when the provider publishes one.
 
 {: .note }
 > OIDC has been tested with Keycloak. Other providers work when they meet the requirements below.
@@ -52,8 +51,7 @@ The provider must offer OpenID Connect discovery, and a confidential client for 
 
 ## Keycloak example
 
-This example uses a realm `example` on `https://keycloak.example.com`; the issuer is then
-`https://keycloak.example.com/realms/example`. In that realm:
+This example uses a realm `example` on `https://keycloak.example.com`; the issuer is then `https://keycloak.example.com/realms/example`. In that realm:
 
 1. Under **Clients**, create an OpenID Connect client with client ID `ansibleforms`. Turn on **Client authentication**,
    keep **Standard flow**, and set **Valid redirect URIs** to `https://af.example.com/api/v2/auth/oidc/callback`.
@@ -85,26 +83,20 @@ The credential holds the client, so only an admin can add or change it:
 | Client secret | The client secret, stored encrypted or read from a [secret store](../secret-stores/) |
 | Redirect URI | As registered, e.g. `https://af.example.com/api/v2/auth/oidc/callback`. Empty: the app's URL and the callback path |
 
-Up to 7.2.0 the issuer, client ID, secret and redirect URL were fields of the provider. The upgrade to 7.3.0 moves them into a
-credential named `<provider>-sso`, see [Addresses in credentials](../credentials/types.html#addresses-in-credentials).
-Choose a credential for every new provider: the server still accepts a provider with its own client ID and secret from
-before 7.3.0, which signs in with them until a credential is chosen.
+Up to 7.2.0 the issuer, client ID, secret and redirect URL were fields of the provider. The upgrade to 7.3.0 moves them into a credential named `<provider>-sso`, see [Addresses in credentials](../credentials/types.html#addresses-in-credentials). Choose a credential for every new provider: the server still accepts a provider with its own client ID and secret from before 7.3.0, which signs in with them until a credential is chosen.
 
-One OIDC provider is enabled at a time, the one the OpenID button signs in with. **Enable** in the row menu of another one,
-or its **Enabled** switch, turns the others of its type off; the **Enabled** column of the list shows which one is in use.
-A provider can also skip the login page, see [Switching single sign-on](./#switching-single-sign-on).
+One OIDC provider is enabled at a time, the one the OpenID button signs in with. **Enable** in the row menu of another one, or its **Enabled** switch, turns the others of its type off; the **Enabled** column of the list shows which one is in use. A provider can also skip the login page, see [Switching single sign-on](./#switching-single-sign-on).
 
-Saving the provider applies it immediately. When the issuer cannot be reached, the server logs
-`Failed to initialize OIDC strategy` and OIDC logins fail until the provider is saved again or the server restarts.
+Saving the provider applies it immediately. When the issuer cannot be reached, the server logs `Failed to initialize OIDC strategy` and OIDC logins fail until the provider is saved again or the server restarts.
 
 ---
 
 ## Mapping to roles
 
-In config.yaml, an OIDC group is `oidc/<group>` and a user is `oidc/<preferred_username>`:
+In a [role](../repositories/roles.html), an OIDC group is `oidc/<group>` and a user is `oidc/<preferred_username>`:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -116,7 +108,7 @@ roles:
       - oidc/jdoe
 ```
 
-The values are matched exactly, case included. See [Roles](../config/roles.html) for the role options.
+The values are matched exactly, case included. See [Roles](../repositories/roles.html) for the role options.
 
 ---
 

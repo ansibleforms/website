@@ -18,9 +18,7 @@ Switch the server on and authenticate the client
 
 ## Enabling it
 
-Set [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) to `1`, or switch it on under **Settings > Connections > MCP**
-(see [The MCP page](#the-mcp-page)). Changed on the settings page, the switch applies at once, without a restart. While it is
-off, the endpoint answers `404`. The endpoint is:
+Set [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) to `1`, or switch it on under **Settings > Connections > MCP** (see [The MCP page](#the-mcp-page)). Changed on the settings page, the switch applies at once, without a restart. While it is off, the endpoint answers `404`. The endpoint is:
 
 ```
 POST <your url>/api/v2/mcp
@@ -67,12 +65,9 @@ Every request needs an AnsibleForms access token:
 Authorization: Bearer <token>
 ```
 
-Obtain one in the usual way (`POST /api/v2/auth/login`, or the OIDC / Entra ID flows) and
-refresh it with `POST /api/v2/token`. There is deliberately **no login tool**: a password passed as a
-tool argument would end up in the language model's context and its chat history.
+Obtain one in the usual way (`POST /api/v2/auth/login`, or the OIDC / Entra ID flows) and refresh it with `POST /api/v2/token`. There is deliberately **no login tool**: a password passed as a tool argument would end up in the language model's context and its chat history.
 
-The user's roles must also allow the MCP server, through the `allowMcp` [role option](../config/roles.html). When no role
-of the user sets it, it follows `allowChat`, which is on by default. A user it is denied to gets `403` on every request.
+The user's roles must also allow the MCP server, through the `allowMcp` [role option](../repositories/roles.html#role-options). When no role of the user sets it, it follows `allowChat`, which is on by default. A user it is denied to gets `403` on every request.
 
 - **A chat backend** logs the user in itself, keeps the refresh token and passes the access
   token on every MCP call.

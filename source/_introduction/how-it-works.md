@@ -151,7 +151,7 @@ The server and the web interface are built on these components:
 
 A launch goes through the same steps whether it comes from the browser or from the [REST API](api/jobs.html):
 
-1. **Load** : the server sends only the forms the user's [roles](config/roles.html) allow, and evaluates server expressions
+1. **Load** : the server sends only the forms the user's [roles](repositories/roles.html) allow, and evaluates server expressions
 2. **Submit** : the browser turns the field values into extravars and posts them to `POST /api/v2/job`
 3. **Check** : the server reloads the form for the user's roles and, with [launch validation](launch-validation/) on, checks the values
 4. **Record** : the job is stored with status `running`, and what AnsibleForms tells the playbook about the job (its id, the form, the user, the version) is added to the extravars as `__ansibleforms__`
@@ -191,7 +191,8 @@ It is `/app/dist/persistent` in the image and `server/persistent` from source; e
 
 | Default path | Variable | Contents |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | The categories, the roles and the constants |
+| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | The roles no repository holds (see [Roles](repositories/roles.html)) |
+| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | The categories and the constants no repository holds, from 7.9.0 |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | The form files, `.yaml` or `.yml`, in subfolders if you like |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | The playbooks of `ansible` forms, and their working directory |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | The clones of the git repositories |
