@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
+translated_from: 7567875a733a95d9a8a4f891e581327d7b6c5b73
 ---
 
 # Perguntas frequentes
@@ -20,32 +20,24 @@ Perguntas e respostas comuns sobre o AnsibleForms
 
 ### Topologia da implementação: um contentor ou vários nós
 
-Por predefinição, um contentor AnsibleForms executa a aplicação web e o trabalho em segundo plano num único processo, ao lado de um contentor RTE que
-executa os playbooks. Execute-o com uma política de reinício (por exemplo `restart: unless-stopped` no Docker), e faça cópias de segurança tanto da base de dados como
-do volume persistente.
+Por predefinição, um contentor AnsibleForms executa a aplicação web e o trabalho em segundo plano num único processo, ao lado de um [runner AnsibleForms](rte/runner/) que executa cada playbook num contentor próprio. Execute-o com uma política de reinício (por exemplo `restart: unless-stopped` no Docker), e faça cópias de segurança tanto da base de dados como do volume persistente.
 
 Para executar várias réplicas por trás de um balanceador de carga, divida o processo com `AF_ROLE`:
 
 - os nós `controller` (`app` antes da 7.8.0, ainda lido até à 8.0) servem a interface web e a API: execute quantos quiser, cada um com o mesmo `ACCESS_TOKEN_SECRET`
 - um `worker` executa o trabalho em segundo plano: o esquema e as suas atualizações, o config seed, os agendamentos, a cópia de segurança noturna, as sincronizações
   dos repositórios e as limpezas. Trabalha um worker de cada vez, que detém um bloqueio na base de dados; um segundo espera e assume quando o primeiro para
-- os contentores `rte` executam os playbooks: execute mais para executar mais playbooks em simultâneo
+- `rte` arranca o [runner Node](rte/run.html) obsoleto; o [runner AnsibleForms](rte/runner/) é uma imagem própria
 
-Os nós do controlador e o worker partilham a base de dados, o volume persistente e o `ENCRYPTION_SECRET`. Um RTE num modo socket (outbound ou
-inbound, consulte [Modos](rte/modes.html)) não precisa nem da base de dados nem do `ENCRYPTION_SECRET`. O assistente de chat precisa de sessões persistentes (sticky sessions), e
-cada nó mantém o seu próprio registo. Consulte [Escalar](production/scaling.html) e a configuração
-[scale](https://github.com/ansibleforms/docker/tree/main/scale).
+Os nós do controlador e o worker partilham a base de dados, o volume persistente e o `ENCRYPTION_SECRET`. Um runner num modo socket (outbound ou inbound, consulte [Modos](rte/modes.html)) não precisa nem da base de dados nem do `ENCRYPTION_SECRET`. O assistente de chat precisa de sessões persistentes (sticky sessions), e cada nó mantém o seu próprio registo. Consulte [Escalar](production/scaling.html) e a configuração [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
 ### Gestão de formulários em vários repositórios
 
-Os formulários de todos os repositórios Git com o tipo de utilização **Formulários** são juntados automaticamente; em caso de nomes de formulários duplicados, o primeiro
-ganha e é registado um aviso. As funções, as categorias e as constantes vêm cada uma de um só repositório, o que tem esse
-tipo de utilização. Consulte [Repositórios git](repositories/).
+Os formulários de todos os repositórios Git com o tipo de utilização **Formulários** são juntados automaticamente; em caso de nomes de formulários duplicados, o primeiro ganha e é registado um aviso. As funções, as categorias e as constantes vêm cada uma de um só repositório, o que tem esse tipo de utilização. Consulte [Repositórios git](repositories/).
 
 ### Sobre os repositórios
 
-O AnsibleForms clona e atualiza repositórios Git no caminho dos repositórios (`REPO_PATH`), geridos em **Definições > Repositórios**.
-Os seus tipos de utilização definem o que ele contém: formulários, playbooks, funções, credenciais e todas as outras definições guardadas em git. Consulte [Repositórios git](repositories/).
+O AnsibleForms clona e atualiza repositórios Git no caminho dos repositórios (`REPO_PATH`), geridos em **Definições > Repositórios**. Os seus tipos de utilização definem o que ele contém: formulários, playbooks, funções, credenciais e todas as outras definições guardadas em git. Consulte [Repositórios git](repositories/).
 
 ### Validação no VS Code para ficheiros de formulários
 
@@ -79,8 +71,7 @@ O VS Code realça as propriedades desconhecidas, os campos obrigatórios em falt
 
 ### Relançar uma tarefa com os dados preenchidos
 
-O botão de relançar abre o formulário preenchido com os valores da tarefa anterior; os campos de palavra-passe nunca são guardados.
-Exige a opção de função `allowJobRelaunch`, e um formulário pode desativá-lo com `allowRelaunch: false`. Consulte [Relançar uma tarefa](jobs/actions.html#relaunch-a-job).
+O botão de relançar abre o formulário preenchido com os valores da tarefa anterior; os campos de palavra-passe nunca são guardados. Exige a opção de função `allowJobRelaunch`, e um formulário pode desativá-lo com `allowRelaunch: false`. Consulte [Relançar uma tarefa](jobs/actions.html#relaunch-a-job).
 
 ### Ficheiro de registo da tarefa
 
@@ -89,12 +80,12 @@ Acompanhe o progresso através de um ficheiro de registo específico da tarefa (
 O AnsibleForms pode mostrar um **ficheiro de registo específico da tarefa** ao lado da saída do Ansible. Isto permite acompanhar o progresso de módulos personalizados de longa duração que, de outra forma, não dariam nenhum retorno visível durante a execução.
 
 {: .note }
-> Esta funcionalidade só funciona para playbooks executados num RTE. Os templates e jobs no AWX, AAP, Ascender, Semaphore, Rundeck ou
+> Esta funcionalidade só funciona para playbooks executados num runner AnsibleForms. Os templates e jobs no AWX, AAP, Ascender, Semaphore, Rundeck ou
 > Jenkins não têm ficheiro de registo.
 
 **Como funciona:**
-- Durante a execução de uma tarefa, o RTE vigia um ficheiro de registo num caminho conhecido dentro da pasta do playbook
-- A cada dois segundos, quando o ficheiro mudou, o RTE copia o seu conteúdo para a tarefa, e uma vez mais quando o playbook termina
+- Durante a execução de uma tarefa, o runner vigia um ficheiro de registo num caminho conhecido dentro da pasta do playbook
+- A cada dois segundos, quando o ficheiro mudou, o runner copia o seu conteúdo para a tarefa, e uma vez mais quando o playbook termina
 - O ficheiro de registo é mostrado numa secção **Arquivo de log** da saída da tarefa, numerado como as linhas da saída: a data e hora e o nível de uma linha do registo (ERROR, WARNING, INFO, DEBUG) são lidos e coloridos como na saída, e as cores ANSI são suportadas
 
 **Convenção do caminho do ficheiro de registo:**
@@ -119,7 +110,7 @@ Passe esta variável a qualquer role ou módulo personalizado que deva escrever 
 - **Criar** o ficheiro de registo (e o seu diretório `.joblogs/`) no início da operação
 - **Escrever** mensagens de progresso com significado à medida que a operação avança
 
-O RTE elimina o ficheiro assim que o playbook termina e o último conteúdo fica guardado na tarefa.
+O runner elimina o ficheiro assim que o playbook termina e o último conteúdo fica guardado na tarefa.
 
 **A codificação de cores ANSI é suportada.**  
 Os códigos de escape ANSI padrão (por exemplo, `\033[92m` para verde e `\033[91m` para vermelho) nas suas mensagens de registo são apresentados como cores na interface, para que os estados de sucesso, aviso e erro se distingam num relance.
@@ -131,8 +122,7 @@ Um módulo Ansible personalizado em Python que executa uma longa sequência de c
 
 O que o AnsibleForms diz ao playbook sobre a tarefa.
 
-Desde 7.9.0 cada tarefa recebe `__ansibleforms__` nas suas extravars; não é necessária nenhuma configuração. O servidor constrói-o
-sempre ele próprio: um valor com esse nome no formulário, no pedido ou nas extra vars de um agendamento é substituído.
+Desde 7.9.0 cada tarefa recebe `__ansibleforms__` nas suas extravars; não é necessária nenhuma configuração. O servidor constrói-o sempre ele próprio: um valor com esse nome no formulário, no pedido ou nas extra vars de um agendamento é substituído.
 
 {% raw %}
 ```yaml
@@ -157,9 +147,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` indica como a tarefa foi iniciada: `form` (lançada a partir do formulário), `stored` (a partir de uma tarefa guardada), `schedule`,
-`relaunch`, `mcp` (por um assistente de IA através do servidor MCP) ou `step` (um passo de um multistep ou de um workflow, que recebe
-o formulário e o utilizador da tarefa-mãe).
+`job.launch` indica como a tarefa foi iniciada: `form` (lançada a partir do formulário), `stored` (a partir de uma tarefa guardada), `schedule`, `relaunch`, `mcp` (por um assistente de IA através do servidor MCP) ou `step` (um passo de um multistep ou de um workflow, que recebe o formulário e o utilizador da tarefa-mãe).
 
 ### Jobid
 
@@ -174,15 +162,12 @@ O AnsibleForms envia automaticamente o ID da tarefa atual nas extravars como `__
 
 Passe o utilizador atual.
 
-O AnsibleForms envia automaticamente a informação do utilizador nas extravars como `__ansibleforms__.user`; não é necessária nenhuma configuração.
-Um relançamento mantém o utilizador que submeteu a tarefa.
+O AnsibleForms envia automaticamente a informação do utilizador nas extravars como `__ansibleforms__.user`; não é necessária nenhuma configuração. Um relançamento mantém o utilizador que submeteu a tarefa.
 
 {: .note }
 > `ansibleforms_user` continua a ser enviado e está obsoleto: leia `__ansibleforms__.user`.
 
-Pode escolher quanta informação é enviada. `EXTRAVARS_USER_FIELDS` aceita uma lista de chaves de nível superior separadas por vírgulas
-(`username,email,type`), ou `none` para não enviar nada; um formulário pode substituí-la com a sua própria propriedade `userExtravars`.
-A predefinição é o objeto completo, como antes. O `__user__` do lado do formulário, descrito abaixo, vem do token de início de sessão e nunca é afetado.
+Pode escolher quanta informação é enviada. `EXTRAVARS_USER_FIELDS` aceita uma lista de chaves de nível superior separadas por vírgulas (`username,email,type`), ou `none` para não enviar nada; um formulário pode substituí-la com a sua própria propriedade `userExtravars`. A predefinição é o objeto completo, como antes. O `__user__` do lado do formulário, descrito abaixo, vem do token de início de sessão e nunca é afetado.
 
 ### Informação do utilizador no formulário
 
@@ -441,8 +426,7 @@ Um **wizard** e um **workflow** funcionam ambos por passos, mas atuam em camadas
 #### Só workflow
 {: .no_toc }
 
-Um formulário `type: workflow` executa um dos workflows do designer. O utilizador preenche uma única página de campos e carrega em Submeter,
-e o workflow executa os seus nós, cada um com os valores do formulário como extra vars:
+Um formulário `type: workflow` executa um dos workflows do designer. O utilizador preenche uma única página de campos e carrega em Submeter, e o workflow executa os seus nós, cada um com os valores do formulário como extra vars:
 
 ```yaml
 - name: Provision host
@@ -492,9 +476,7 @@ Uma página de revisão só de leitura é acrescentada automaticamente como últ
 #### Combinados (wizard sobre um workflow)
 {: .no_toc }
 
-Um wizard pode ser colocado por cima de um formulário de workflow. O utilizador preenche as páginas do wizard e carrega em Submeter, e **só então** o
-workflow começa. Fazendo corresponder o `defaultModel` de um passo do wizard com o
-[`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) de um nó, pode encaminhar **uma página do wizard para um nó**:
+Um wizard pode ser colocado por cima de um formulário de workflow. O utilizador preenche as páginas do wizard e carrega em Submeter, e **só então** o workflow começa. Fazendo corresponder o `defaultModel` de um passo do wizard com o [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) de um nó, pode encaminhar **uma página do wizard para um nó**:
 
 ```yaml
 - name: Provision and verify host
@@ -733,21 +715,15 @@ REST_DENIED_HOSTS=169.254.169.254,127.0.0.0/8,internal-admin.example
 ```
 
 {: .warning }
-> **Esta proteção só protege o processo Node.js do AnsibleForms.** Assim que um playbook é executado, o próprio Ansible pode chegar a qualquer coisa a partir do host, fora do controlo do AnsibleForms. Use estas listas para impedir que quem escreve formulários transforme as expressões num proxy para serviços de metadados ou interfaces internas; não conte com elas como firewall de rede.
+> **Esta proteção só protege o processo Node.js do AnsibleForms.** Assim que um playbook é executado, o próprio Ansible pode chegar a qualquer coisa que o contentor da sua tarefa alcance, fora do controlo do AnsibleForms. Use estas listas para impedir que quem escreve formulários transforme as expressões num proxy para serviços de metadados ou interfaces internas; não conte com elas como firewall de rede.
 
-Desde a 7.3.0 os auxiliares REST verificam o certificado TLS do endpoint, tal como todas as outras ligações, e desistem ao fim de
-[`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (`60` por predefinição). Confie numa CA privada com
-`NODE_EXTRA_CA_CERTS`, ou defina [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) como `1` apenas para endpoints com um
-certificado autoassinado.
+Desde a 7.3.0 os auxiliares REST verificam o certificado TLS do endpoint, tal como todas as outras ligações, e desistem ao fim de [`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (`60` por predefinição). Confie numa CA privada com `NODE_EXTRA_CA_CERTS`, ou defina [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) como `1` apenas para endpoints com um certificado autoassinado.
 
 ### Integração com o HashiCorp Vault
 
-As credenciais podem ler o seu utilizador e a sua palavra-passe a partir do HashiCorp Vault, configurado como
-**cofre de segredos**. Consulte [Cofres de segredos](secret-stores). As variáveis de ambiente `VAULT_*`
-das versões anteriores são importadas uma vez como o cofre `vault` no primeiro arranque da 7.x.
+As credenciais podem ler o seu utilizador e a sua palavra-passe a partir do HashiCorp Vault, configurado como **cofre de segredos**. Consulte [Cofres de segredos](secret-stores). As variáveis de ambiente `VAULT_*` das versões anteriores são importadas uma vez como o cofre `vault` no primeiro arranque da 7.x.
 
-Para segredos usados apenas dentro de um playbook, também pode usar o plugin de lookup `community.hashi_vault`,
-que lê diretamente do Vault e contorna o AnsibleForms.
+Para segredos usados apenas dentro de um playbook, também pode usar o plugin de lookup `community.hashi_vault`, que lê diretamente do Vault e contorna o AnsibleForms.
 
 ---
 
@@ -757,9 +733,7 @@ que lê diretamente do Vault e contorna o AnsibleForms.
 
 Consulte informação do AWX ou do Ansible Automation Platform.
 
-Para preencher listas pendentes com dados do AWX ou do Tower, use `fn.fnRestBasic` ou `fn.fnRestJwtSecure`. Desde a 7.3.0 estes auxiliares verificam
-o certificado do endereço do AWX: com um autoassinado, confie na sua CA com `NODE_EXTRA_CA_CERTS`, ou defina
-[`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) como `1`.
+Para preencher listas pendentes com dados do AWX ou do Tower, use `fn.fnRestBasic` ou `fn.fnRestJwtSecure`. Desde a 7.3.0 estes auxiliares verificam o certificado do endereço do AWX: com um autoassinado, confie na sua CA com `NODE_EXTRA_CA_CERTS`, ou defina [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) como `1`.
 
 ```yaml
 name: Query awx
@@ -914,8 +888,7 @@ constants:
 
 ### Como restrinjo o que os utilizadores podem fazer (opções de função)?
 
-Para além de restringir que formulários uma função pode ver, as `options` de uma função ativam ou desativam funcionalidades da interface para os seus membros.
-Consulte [Opções de função](config/roles.html#role-options) para conhecer cada opção, a sua predefinição e a forma como as opções se combinam entre funções.
+Para além de restringir que formulários uma função pode ver, as `options` de uma função ativam ou desativam funcionalidades da interface para os seus membros. Consulte [Opções de função](config/roles.html#role-options) para conhecer cada opção, a sua predefinição e a forma como as opções se combinam entre funções.
 
 ### Como implemento uma lógica RBAC própria nos meus playbooks ou formulários?
 
@@ -984,8 +957,7 @@ A identidade do utilizador suporta padrões como os seguintes:
 
 ### Como agendo um formulário para ser executado automaticamente?
 
-Abra a lista pendente ao lado de **Submeter** e escolha **Agendar (recorrente)** ou **Executar mais tarde (única)**; exigem as opções de função
-`allowScheduledJobs` (nível de administrador) e `allowPlannedJobs`. Consulte [Agendamentos](jobs/schedules.html).
+Abra a lista pendente ao lado de **Submeter** e escolha **Agendar (recorrente)** ou **Executar mais tarde (única)**; exigem as opções de função `allowScheduledJobs` (nível de administrador) e `allowPlannedJobs`. Consulte [Agendamentos](jobs/schedules.html).
 
 ### Que expressões cron posso usar?
 
@@ -1004,11 +976,9 @@ Um agendamento recorrente aceita uma expressão cron padrão de 5 campos (minuto
 | `0 6 * * 1#1` | Às 06:00 da primeira segunda-feira de cada mês |
 | `*/30 * * * * *` | A cada 30 segundos (um sexto campo opcional à frente corresponde aos segundos) |
 
-Quando tanto o dia do mês como o dia da semana estão definidos, o agendamento é executado quando qualquer um deles corresponde: `0 0 13 * 5` é executado
-no dia 13 e em todas as sextas-feiras. O servidor recusa uma expressão que não consegue executar, ou uma que nunca pode ocorrer (`0 0 30 2 *`).
+Quando tanto o dia do mês como o dia da semana estão definidos, o agendamento é executado quando qualquer um deles corresponde: `0 0 13 * 5` é executado no dia 13 e em todas as sextas-feiras. O servidor recusa uma expressão que não consegue executar, ou uma que nunca pode ocorrer (`0 0 30 2 *`).
 
-Na página **Agendamentos**, o editor de cron descreve a expressão e pré-visualiza as suas próximas execuções. Não aceita alcunhas
-como `@daily`, o caráter universal `?` nem o modificador `W` (dia útil mais próximo), por isso mantenha-se nas formas da tabela.
+Na página **Agendamentos**, o editor de cron descreve a expressão e pré-visualiza as suas próximas execuções. Não aceita alcunhas como `@daily`, o caráter universal `?` nem o modificador `W` (dia útil mais próximo), por isso mantenha-se nas formas da tabela.
 
 {: .note }
 > **Fuso horário** Os agendamentos cron são executados no fuso horário do servidor, definido com [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
@@ -1022,8 +992,7 @@ como `@daily`, o caráter universal `?` nem o modificador `W` (dia útil mais pr
 
 ### Como guardo e volto a carregar os dados de um formulário sem executar uma tarefa?
 
-Selecione **Guardar** na lista pendente ao lado de **Submeter** para guardar os valores dos campos, e depois **Carregar dos guardados** para os restaurar mais tarde.
-Os campos de palavra-passe nunca são guardados. Exige a opção de função `allowStoredJobs`. Consulte [Tarefas guardadas](jobs/stored-jobs.html).
+Selecione **Guardar** na lista pendente ao lado de **Submeter** para guardar os valores dos campos, e depois **Carregar dos guardados** para os restaurar mais tarde. Os campos de palavra-passe nunca são guardados. Exige a opção de função `allowStoredJobs`. Consulte [Tarefas guardadas](jobs/stored-jobs.html).
 
 ---
 
