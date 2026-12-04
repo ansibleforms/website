@@ -2,7 +2,7 @@
 layout: default
 title: Ansible's own layout
 parent: Git repositories
-nav_order: 6
+nav_order: 9
 ---
 
 # A repository in Ansible's own layout

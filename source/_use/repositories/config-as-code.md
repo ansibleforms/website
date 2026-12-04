@@ -48,18 +48,21 @@ A repository holds a type in any YAML file, of any name, in any folder: the file
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | one map, for what the app has one of; one file at most gives it |
 | `controller_users:` | a list of users, each found by its `type` (local when left out) and its `username` |
 | `controller_disclaimer:` | a list of versions, each found by its `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | the roles, the categories and the constants, in their usual format |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | the roles and the categories as lists, the constants as one map: see [Roles](roles.html), [Categories](categories.html), [Constants](constants.html) |
 | every other `controller_` key | a list of entries, each found by its `name` |
 
 An object is found by its name within its type, never by its file: an entry moved to another file keeps its object. A plain key (`credentials:`, a Galaxy requirements file's `roles:`, a vars file's `labels:`) is no type's, and the app never reads nor writes it. A form is never a type's file, and a key of a type the repository is not used for is left alone, with a hint in the pull output.
 
 ### Roles, categories and constants
 
-These three keep the format of `config.yaml`, now each under its own key, in a usage type of its own (one repository each).
+Each of the three is a usage type of its own, held by one repository at most, and has a page of its own: [Roles](roles.html), [Categories](categories.html) and [Constants](constants.html).
 
-Each is read from the files of its repository that give its key at the top level, any name and any folder; one file may give all three. Each may be spread over several files, each role, category or constant given once: the Designer shows the categories' and the constants' files beside their editors, where you add a folder or a file and delete one. Without a repository, their files go to the local forms folder. When no file gives it, the repository's `config.yaml` is still read, with its plain `roles:`, `categories:` and `constants:` keys: this is deprecated since 7.8.0 and no longer read in 8.0, and the server log, the pull output and the repository's page say so. Move each key to a file of its own, `roles.yaml` holding `controller_roles:` for instance.
+Each is read from the files of its repository that give its key at the top level, any name and any folder; one file may give all three. Each may be spread over several files, each role, category or constant given once: the Designer shows the categories' and the constants' files beside their editors, where you add a folder or a file and delete one. A key no repository holds stays local: the roles in the base configuration, its copy in the database or the file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), and the categories and the constants in files of their local folders, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) and [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-A key no repository holds comes from the base configuration, as before: its copy in the database, or the file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). The **Use for config** switch of before is gone: an upgraded instance gives **Roles**, **Categories** and **Constants** to the repository that had it. The config seed, a repository's `controller_repositories:` entries and the API still take `use_for_config` as a deprecated alias of the three, with a warning.
+{: .note }
+> An existing `config.yaml` is still read in 7.x. A repository's, with its plain `roles:`, `categories:` and `constants:` keys, is read for a key no file gives: deprecated since 7.8.0 and no longer read in 8.0, as the server log, the pull output and the repository's page say. Move each key to a file of its own, `roles.yaml` holding `controller_roles:` for instance. From 7.9.0 the local `config.yaml` gives its categories and constants to their local folders at the start, and keeps the roles no repository holds.
+
+The **Use for config** switch of before is gone: an upgraded instance gives **Roles**, **Categories** and **Constants** to the repository that had it. The config seed, a repository's `controller_repositories:` entries and the API still take `use_for_config` as a deprecated alias of the three, with a warning.
 
 ---
 
@@ -147,7 +150,7 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Each role is checked on its own: one that is not valid is refused alone, and the others are served. The roles may be spread over several files, served in the order of their files. See [Roles](../config/roles.html).
+Each role is checked on its own: one that is not valid is refused alone, and the others are served. The roles may be spread over several files, served in the order of their files. See [Roles](roles.html), [Categories](categories.html) and [Constants](constants.html) for their fields.
 
 ### Schedules
 
