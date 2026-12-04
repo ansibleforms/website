@@ -29,18 +29,16 @@ The parts and what each one holds:
 |---|---|---|
 | Application | The web interface, the REST API, the scheduler | No data of its own: everything is in the database |
 | MySQL or MariaDB | The application's database | Users, groups, credentials (encrypted), jobs with their extravars and output, the audit log |
-| Runtime environment (RTE) | Runs the playbooks, in its own container | The files of the jobs it runs, and a job's secrets only while that job runs |
+| AnsibleForms runner | Runs each playbook in a container of its own, from a runtime environment's image | The files of the jobs it runs, a job's secrets only while that job runs, and the container engine's socket or API access |
 | Persistent folder | The configuration, forms, playbooks and uploads | The files the forms and playbooks use |
 
-See [How it works](../how-it-works.html) for the full picture, and [RTE](../rte/runner/) for the runtime environment.
+See [How it works](../how-it-works.html) for the full picture, and [The security boundary](../rte/runner/#the-security-boundary) for the runner.
 
 ---
 
 ## Signing in
 
-Every page and API call that reads or changes data needs a signed-in user. The few endpoints open without one serve the
-sign-in itself, the version, the name and logo of the instance, the API documentation, and the database setup of a first start,
-which [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` closes:
+Every page and API call that reads or changes data needs a signed-in user. The few endpoints open without one serve the sign-in itself, the version, the name and logo of the instance, the API documentation, and the database setup of a first start, which [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` closes:
 
 | Method | How it works |
 |---|---|
@@ -78,11 +76,10 @@ Passwords, tokens and keys are encrypted before they are written to the database
   [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) you set.
 * No API call or settings page shows a stored secret, and backups omit the master secrets.
 * Secrets can stay in your vault: [HashiCorp Vault and CyberArk](../secret-stores/) are read when a job needs them.
-* A job's secrets reach the runtime environment sealed with AES-256-GCM, under a key derived from its token.
+* A job's secrets reach the runner sealed with AES-256-GCM, under a key derived from its token.
 * Extravars whose name looks like a secret are masked in the job view, and password fields always are, see [Job data](../security/hardening.html#job-data).
 
-The rest of the database, jobs, their extravars and their output, is stored as it is: protect it with the database's own
-encryption at rest and access control, see [The database](../security/hardening.html#the-database).
+The rest of the database, jobs, their extravars and their output, is stored as it is: protect it with the database's own encryption at rest and access control, see [The database](../security/hardening.html#the-database).
 
 ---
 
@@ -123,8 +120,8 @@ The code that handles user input avoids the classic injections:
 Traffic to and from AnsibleForms can be encrypted end to end:
 
 * The application serves [HTTPS](../security/https.html) itself, or sits behind your reverse proxy.
-* A runtime environment talks to the application over a WebSocket, `wss://` with an HTTPS address, and the application
-  pins the certificate of an inbound one, see [RTE modes](../rte/modes.html).
+* A runner talks to the application over a WebSocket, `wss://` with an HTTPS address, and the application
+  pins the certificate of an inbound one, see [Modes](../rte/modes.html).
 * LDAP, single sign-on, the runners, git, the secret stores and the REST calls of expressions check the certificate of the
   server they reach, unless an administrator turns the check off for a server with a self-signed certificate.
 
@@ -149,8 +146,8 @@ AnsibleForms connects only to what an administrator configures:
 
 The images are built to run with as little privilege as possible:
 
-* The application and the runtime environment run as the unprivileged `node` user, not as root.
-* They are built on slim Debian images pinned by digest, see [Secure development](development.html#code-analysis-and-dependencies).
+* The application, the runner and the jobs' containers run as the unprivileged `node` user, not as root.
+* They are built on slim Debian or Alpine images pinned by digest, see [Secure development](development.html#code-analysis-and-dependencies).
 * The application listens on one port, 8000.
 
 For the steps that secure a new instance, follow [Hardening](../security/hardening.html).

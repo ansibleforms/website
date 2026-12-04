@@ -27,8 +27,10 @@ The terms used across this documentation:
 | **[Credential](expressions/credentials.html)** | A stored login, encrypted with `ENCRYPTION_SECRET`: a user and password (and host, port, database), or since 7.3.0 the address and secrets of an LDAP directory, an SSO provider, a runner or a HashiCorp Vault |
 | **[Secret store](secret-stores/)** | A connection to HashiCorp Vault or CyberArk that supplies a credential's user and password |
 | **[Job](gui/forms-and-jobs.html)** | One run of a form, with its status, extravars and output, kept in the job history |
-| **[Runner](runners.html)** | Where a job runs, added under **Connections > Runners**: `rte` for playbooks, `awx` (AWX, or the flavour `aap` or `ascender`), `semaphore`, `rundeck` or `jenkins` for templates and jobs. A form picks one with `runner:`, or runs on the default `rte` (playbooks) or `awx` (templates) runner |
-| **[RTE](rte/runner/)** | A runtime environment: the AnsibleForms server started with `AF_ROLE=rte` in its own container, next to python and ansible, that runs the playbooks of a runner of type `rte` |
+| **[Runner](runners.html)** | Where a job runs, added under **Connections > Runners**: an AnsibleForms runner (type `rte`) for playbooks, `awx` (AWX, or the flavour `aap` or `ascender`), `semaphore`, `rundeck` or `jenkins` for templates and jobs. A form picks one with `runner:`, or runs on the default runner of its type |
+| **[AnsibleForms runner](rte/runner/)** | AnsibleForms' own runner, of type `rte` (**AnsibleForms** in the app): the Runner, a Go program that runs each job in a container or pod of its own |
+| **[Node runner](rte/run.html)** | The first AnsibleForms runner, the server started with `AF_ROLE=rte`, which runs every playbook inside its own container; deprecated, removed in 8.0 |
+| **[Runtime environment](runtime-environments.html)** | RTE for short: the image a job runs in, with python, ansible-core and the collections (`ansibleforms-rte-full` or one of your own) |
 | **[Approval point](forms/approval.html)** | A pause in a job until a user with an approval role approves or rejects it |
 | **[Workflow](workflows/)** | A graph of playbooks, approvals and other workflows linked on success, on failure or always, in AWX's syntax |
 | **[Multistep form](forms/multistep.html)** | Deprecated since 7: a form that runs several playbooks or templates in sequence; a workflow replaces it |
