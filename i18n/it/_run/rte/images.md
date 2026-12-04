@@ -3,7 +3,7 @@ layout: default
 title: Cosa contiene
 parent: Ambienti di esecuzione
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # Cosa contiene un ambiente di esecuzione
@@ -56,8 +56,6 @@ Tieni l'immagine allineata alla versione del controller: `:7` segue il `:7` del 
 le librerie python vanno sempre nell'immagine. Integrare tutto è riproducibile e parte in fretta, ed è quindi la strada per la produzione.
 
 Il Designer può anche definire un'immagine così e costruirla per te: vedi [Nel Designer](designer.html).
-
----
 
 ---
 

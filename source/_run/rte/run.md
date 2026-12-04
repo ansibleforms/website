@@ -68,7 +68,7 @@ process is gone:
 <text class="afr-t" x="71" y="133" text-anchor="middle">Browser</text>
 <text class="afr-s" x="71" y="151" text-anchor="middle">forms, job page</text>
 <rect class="afr-main" x="190" y="90" width="140" height="262" rx="12"/>
-<text class="afr-h" x="260" y="114" text-anchor="middle">App container</text>
+<text class="afr-h" x="260" y="114" text-anchor="middle">Controller</text>
 <text class="afr-s" x="260" y="131" text-anchor="middle">web app, API, worker</text>
 <rect class="afr-inner" x="202" y="142" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="161" text-anchor="middle">Runners</text>

@@ -3,7 +3,7 @@ layout: default
 title: O que contém
 parent: Ambientes de execução
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # O que contém um ambiente de execução
@@ -56,8 +56,6 @@ Mantenha a imagem na versão do controlador: `:7` acompanha o `:7` do controlado
 as bibliotecas python vão sempre para a imagem. Incluir tudo na imagem é reprodutível e arranca depressa, o que faz disso o caminho para produção.
 
 O Designer também pode definir uma imagem assim e construí-la por si: consulte [No Designer](designer.html).
-
----
 
 ---
 

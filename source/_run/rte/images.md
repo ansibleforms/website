@@ -58,8 +58,6 @@ The Designer can also define such an image and build it for you: see [In the Des
 
 ---
 
----
-
 ## The contract
 
 What the controller and an AnsibleForms runner must share is their contract, a number both report. A runner of an older release keeps

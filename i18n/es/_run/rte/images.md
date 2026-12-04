@@ -3,7 +3,7 @@ layout: default
 title: Qué contiene
 parent: Entornos de ejecución
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # Qué contiene un entorno de ejecución
@@ -56,8 +56,6 @@ Mantén la imagen en la versión del controlador: `:7` sigue al `:7` del control
 las librerías de python van siempre en la imagen. Incluirlo todo en la imagen es reproducible y arranca rápido, por eso es la opción para producción.
 
 El Diseñador también puede definir una imagen así y construirla por ti: consulta [En el Diseñador](designer.html).
-
----
 
 ---
 

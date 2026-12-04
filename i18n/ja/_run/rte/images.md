@@ -3,7 +3,7 @@ layout: default
 title: イメージの中身
 parent: ランタイム環境
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # ランタイム環境の中身

@@ -3,7 +3,7 @@ layout: default
 title: Der Node-Runner
 parent: AnsibleForms-Runner
 nav_order: 7
-translated_from: ea0866be10913bde658d80d55511bf60b7dae7f9
+translated_from: d172963057e8844518bb93c1fa8ff21de702666b
 ---
 
 # Der Node-Runner
@@ -64,16 +64,16 @@ beendet ist:
 </defs>
 <rect class="afr-zone" x="165" y="20" width="425" height="380" rx="14"/>
 <text class="afr-h" x="181" y="44">Container-Host oder Kubernetes-Cluster</text>
-<text class="afr-s" x="181" y="61">von Ihnen betrieben; ein ausgehender Runner kann in einem anderen Netz liegen</text>
+<text class="afr-s" x="181" y="61">von Ihnen betrieben; ein ausgehender Runner auch in anderem Netz</text>
 <rect class="afr-box" x="12" y="106" width="118" height="64" rx="10"/>
 <text class="afr-t" x="71" y="133" text-anchor="middle">Browser</text>
 <text class="afr-s" x="71" y="151" text-anchor="middle">Formulare, Jobseite</text>
 <rect class="afr-main" x="190" y="90" width="140" height="262" rx="12"/>
-<text class="afr-h" x="260" y="114" text-anchor="middle">App-Container</text>
+<text class="afr-h" x="260" y="114" text-anchor="middle">Controller</text>
 <text class="afr-s" x="260" y="131" text-anchor="middle">Web-App, API, Worker</text>
 <rect class="afr-inner" x="202" y="142" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="161" text-anchor="middle">Runners</text>
-<text class="afr-s" x="260" y="177" text-anchor="middle">versiegeln Geheimnisse</text>
+<text class="afr-s" x="260" y="177" text-anchor="middle">siegeln Geheimnisse</text>
 <rect class="afr-inner" x="202" y="296" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="315" text-anchor="middle">Runner-Hub</text>
 <text class="afr-s" x="260" y="331" text-anchor="middle">speichert, bestätigt</text>

@@ -3,7 +3,7 @@ layout: default
 title: Què hi ha dins
 parent: Entorns d'execució
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # Què hi ha dins d'un entorn d'execució
@@ -57,8 +57,6 @@ Mantén la imatge a la versió del controlador: `:7` segueix el `:7` del control
 les biblioteques de python sempre van a la imatge. Incloure-ho tot a la imatge és reproduïble i arrenca de pressa, i per això és la manera de fer-ho en producció.
 
 El Dissenyador també pot definir una imatge així i construir-la per tu: vegeu [Al Dissenyador](designer.html).
-
----
 
 ---
 

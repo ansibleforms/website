@@ -3,7 +3,7 @@ layout: default
 title: Co jest w środku
 parent: Środowiska uruchomieniowe
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # Co zawiera środowisko uruchomieniowe
@@ -56,8 +56,6 @@ Trzymaj obraz na wydaniu kontrolera: `:7` podąża za `:7` kontrolera. Kolekcje 
 biblioteki pythona zawsze trafiają do obrazu. Wbudowanie wszystkiego jest powtarzalne i szybko startuje, dlatego to właściwa droga dla produkcji.
 
 Projektant też może zdefiniować taki obraz i zbudować go za Ciebie: zobacz [W Projektancie](designer.html).
-
----
 
 ---
 

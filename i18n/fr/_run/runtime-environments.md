@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: 0f980a3f4ef88c68a7f7fe075d1bce3a19686959
+translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
 ---
 
 # Environnements d'exécution
@@ -24,6 +24,8 @@ Pour les administrateurs et les auteurs de formulaires : ce que contient l'image
 ---
 
 ## Dans cette section
+
+Chaque page couvre une partie de la vie d'un environnement d'exécution, de son contenu au job qui s'y exécute :
 
 | Page | Ce qu'elle couvre |
 |---|---|

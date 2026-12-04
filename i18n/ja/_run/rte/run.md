@@ -3,7 +3,7 @@ layout: default
 title: Node ランナー
 parent: AnsibleForms ランナー
 nav_order: 7
-translated_from: ea0866be10913bde658d80d55511bf60b7dae7f9
+translated_from: d172963057e8844518bb93c1fa8ff21de702666b
 ---
 
 # Node ランナー
@@ -66,10 +66,10 @@ Node ランナーは、コントローラーの隣または別のネットワー
 <text class="afr-s" x="181" y="61">管理は利用者。アウトバウンドのランナーは別のネットワークでも可</text>
 <rect class="afr-box" x="12" y="106" width="118" height="64" rx="10"/>
 <text class="afr-t" x="71" y="133" text-anchor="middle">ブラウザー</text>
-<text class="afr-s" x="71" y="151" text-anchor="middle">フォーム、ジョブページ</text>
+<text class="afr-s" x="71" y="151" text-anchor="middle">フォーム、ジョブ</text>
 <rect class="afr-main" x="190" y="90" width="140" height="262" rx="12"/>
-<text class="afr-h" x="260" y="114" text-anchor="middle">アプリのコンテナー</text>
-<text class="afr-s" x="260" y="131" text-anchor="middle">Web アプリ、API、ワーカー</text>
+<text class="afr-h" x="260" y="114" text-anchor="middle">コントローラー</text>
+<text class="afr-s" x="260" y="131" text-anchor="middle">Web、API、ワーカー</text>
 <rect class="afr-inner" x="202" y="142" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="161" text-anchor="middle">ランナー</text>
 <text class="afr-s" x="260" y="177" text-anchor="middle">シークレットを封印</text>
@@ -101,7 +101,7 @@ Node ランナーは、コントローラーの隣または別のネットワー
 <text class="afr-s" x="684" y="233" text-anchor="middle">ssh, WinRM, APIs</text>
 <rect class="afr-box afr-opt" x="616" y="276" width="136" height="74" rx="10"/>
 <text class="afr-t" x="684" y="300" text-anchor="middle">アプリのボリューム</text>
-<text class="afr-s" x="684" y="318" text-anchor="middle">プレイブック、インベントリ</text>
+<text class="afr-s" x="684" y="318" text-anchor="middle">Playbook、インベントリ</text>
 <text class="afr-s" x="684" y="334" text-anchor="middle">RTE_FILES=local のみ</text>
 <rect class="afr-box" x="190" y="430" width="140" height="60" rx="10"/>
 <text class="afr-t" x="260" y="455" text-anchor="middle">MySQL / MariaDB</text>

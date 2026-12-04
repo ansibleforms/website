@@ -3,7 +3,7 @@ layout: default
 title: Was darin steckt
 parent: Laufzeitumgebungen
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # Was in einer Laufzeitumgebung steckt
@@ -56,8 +56,6 @@ Halten Sie das Image auf dem Release des Controllers: `:7` folgt `:7` des Contro
 Python-Bibliotheken gehören immer ins Image. Alles einzubacken ist reproduzierbar und startet schnell, daher ist es der Weg für die Produktion.
 
 Der Designer kann ein solches Image auch definieren und für Sie bauen: siehe [Im Designer](designer.html).
-
----
 
 ---
 

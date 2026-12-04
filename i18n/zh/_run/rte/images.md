@@ -3,7 +3,7 @@ layout: default
 title: 其中包含什么
 parent: 运行时环境
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # 运行时环境包含什么
@@ -56,8 +56,6 @@ python 环境和集合文件夹归 `node` 所有，因此这些安装不需要 r
 python 库则始终要放进镜像。将所有内容打包进镜像可以复现且启动快，因此是生产环境的做法。
 
 设计器也可以定义并为您构建这样的镜像：请参阅 [在设计器中](designer.html)。
-
----
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: 0f980a3f4ef88c68a7f7fe075d1bce3a19686959
+translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
 ---
 
 # Środowiska uruchomieniowe
@@ -24,6 +24,8 @@ Dla administratorów i autorów formularzy: co zawiera obraz zadania, jak zrobi�
 ---
 
 ## W tej sekcji
+
+Każda strona omawia jedną część życia środowiska uruchomieniowego, od jego zawartości po zadanie, które w nim działa:
 
 | Strona | Czego dotyczy |
 |---|---|

@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: 0f980a3f4ef88c68a7f7fe075d1bce3a19686959
+translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
 ---
 
 # Ambientes de execução
@@ -24,6 +24,8 @@ Para administradores e autores de formulários: o que contém a imagem de uma ta
 ---
 
 ## Nesta secção
+
+Cada página cobre uma parte da vida de um ambiente de execução, do que contém à tarefa que corre nele:
 
 | Página | O que abrange |
 |---|---|

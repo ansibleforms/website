@@ -3,7 +3,7 @@ layout: default
 title: Wat erin zit
 parent: Runtime-omgevingen
 nav_order: 1
-translated_from: d252fa28d7953981b06b64fe82c23b70af8c4895
+translated_from: d3b46ebf461f945b1cb638caa73daa9aee85ef8e
 ---
 
 # Wat er in een runtime-omgeving zit
@@ -57,8 +57,6 @@ Houd de image op de release van de controller: `:7` volgt de `:7` van de control
 python-bibliotheken gaan altijd in de image. Alles inbakken is reproduceerbaar en start snel, en is daarom de manier voor productie.
 
 De Designer kan zo'n image ook definiëren en voor je bouwen: zie [In de Designer](designer.html).
-
----
 
 ---
 

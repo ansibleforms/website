@@ -24,6 +24,8 @@ For administrators and form authors: what a job's image holds, how to make one o
 
 ## In this section
 
+Each page covers one part of a runtime environment's life, from what is in it to the job that runs in it:
+
 | Page | What it covers |
 |---|---|
 | [What's in one](rte/images.html) | The three published images, building one of your own, and the contract a runner speaks |

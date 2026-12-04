@@ -3,7 +3,7 @@ layout: default
 title: Node 运行器
 parent: AnsibleForms 运行器
 nav_order: 7
-translated_from: ea0866be10913bde658d80d55511bf60b7dae7f9
+translated_from: d172963057e8844518bb93c1fa8ff21de702666b
 ---
 
 # Node 运行器
@@ -69,7 +69,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 <text class="afr-t" x="71" y="133" text-anchor="middle">浏览器</text>
 <text class="afr-s" x="71" y="151" text-anchor="middle">表单、作业页面</text>
 <rect class="afr-main" x="190" y="90" width="140" height="262" rx="12"/>
-<text class="afr-h" x="260" y="114" text-anchor="middle">应用容器</text>
+<text class="afr-h" x="260" y="114" text-anchor="middle">控制器</text>
 <text class="afr-s" x="260" y="131" text-anchor="middle">Web 应用、API、worker</text>
 <rect class="afr-inner" x="202" y="142" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="161" text-anchor="middle">运行器</text>

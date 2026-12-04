@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /runtime-environments.html
-translated_from: 0f980a3f4ef88c68a7f7fe075d1bce3a19686959
+translated_from: c2b224545c19bf39da6aaeb3aa7bc4071b294b28
 ---
 
 # Entorns d'execució
@@ -24,6 +24,8 @@ Per a administradors i autors de formularis: què conté la imatge d'una tasca, 
 ---
 
 ## En aquesta secció
+
+Cada pàgina cobreix una part de la vida d'un entorn d'execució, des del que conté fins a la tasca que s'hi executa:
 
 | Pàgina | Què hi trobaràs |
 |---|---|

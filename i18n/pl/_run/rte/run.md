@@ -3,7 +3,7 @@ layout: default
 title: Runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: ea0866be10913bde658d80d55511bf60b7dae7f9
+translated_from: d172963057e8844518bb93c1fa8ff21de702666b
 ---
 
 # Runner Node
@@ -68,7 +68,7 @@ co współdzieli z kontrolerem i co dzieje się w nim od chwili uruchomienia for
 <text class="afr-t" x="71" y="133" text-anchor="middle">Przeglądarka</text>
 <text class="afr-s" x="71" y="151" text-anchor="middle">formularze, zadanie</text>
 <rect class="afr-main" x="190" y="90" width="140" height="262" rx="12"/>
-<text class="afr-h" x="260" y="114" text-anchor="middle">Kontener app</text>
+<text class="afr-h" x="260" y="114" text-anchor="middle">Kontroler</text>
 <text class="afr-s" x="260" y="131" text-anchor="middle">WWW, API, worker</text>
 <rect class="afr-inner" x="202" y="142" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="161" text-anchor="middle">Runnery</text>

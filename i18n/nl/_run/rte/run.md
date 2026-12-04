@@ -3,7 +3,7 @@ layout: default
 title: De Node-runner
 parent: AnsibleForms-runner
 nav_order: 7
-translated_from: ea0866be10913bde658d80d55511bf60b7dae7f9
+translated_from: d172963057e8844518bb93c1fa8ff21de702666b
 ---
 
 # De Node-runner
@@ -67,16 +67,16 @@ playbook verdwenen is:
 <text class="afr-s" x="181" y="61">door jou beheerd; een uitgaande runner kan in een ander netwerk staan</text>
 <rect class="afr-box" x="12" y="106" width="118" height="64" rx="10"/>
 <text class="afr-t" x="71" y="133" text-anchor="middle">Browser</text>
-<text class="afr-s" x="71" y="151" text-anchor="middle">formulieren, jobpagina</text>
+<text class="afr-s" x="71" y="151" text-anchor="middle">formulieren, jobs</text>
 <rect class="afr-main" x="190" y="90" width="140" height="262" rx="12"/>
-<text class="afr-h" x="260" y="114" text-anchor="middle">App-container</text>
+<text class="afr-h" x="260" y="114" text-anchor="middle">Controller</text>
 <text class="afr-s" x="260" y="131" text-anchor="middle">webapp, API, worker</text>
 <rect class="afr-inner" x="202" y="142" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="161" text-anchor="middle">Runners</text>
-<text class="afr-s" x="260" y="177" text-anchor="middle">verzegelen de geheimen</text>
+<text class="afr-s" x="260" y="177" text-anchor="middle">verzegelen geheimen</text>
 <rect class="afr-inner" x="202" y="296" width="116" height="44" rx="8"/>
 <text class="afr-t" x="260" y="315" text-anchor="middle">Runner-hub</text>
-<text class="afr-s" x="260" y="331" text-anchor="middle">slaat op, bevestigt dan</text>
+<text class="afr-s" x="260" y="331" text-anchor="middle">slaat op, bevestigt</text>
 <rect class="afr-main afr-solid afr-back" x="411" y="74" width="165" height="278" rx="12"/>
 <rect class="afr-main afr-solid afr-back" x="403" y="82" width="165" height="278" rx="12"/>
 <rect class="afr-main afr-solid" x="395" y="90" width="165" height="278" rx="12"/>
