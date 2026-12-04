@@ -2,7 +2,7 @@
 layout: default
 title: トラブルシューティング
 nav_order: 4
-translated_from: e7fbae523c36f8927860982174a794155aafc228
+translated_from: d8caf8a1352ecbbbb37f14b9e40f91aa9d8b14f5
 ---
 
 # トラブルシューティング
@@ -657,7 +657,7 @@ the RTE '<name>' (inbound) is not connected: no controller node could dial it at
 
 * **トークンが拒否される** : RTE に、そのランナーの RTE 認証情報（ **接続 > 認証情報** ）のトークンを与えます。またはその逆を行います
 * **承認待ち** : **接続 > ランナー** で、そこに表示されるフィンガープリントがログのものと同じであることを確認してから承認します
-  （ [RTE の承認](runners/list.html#approving-a-runner) を参照）
+  （ [ランナーの承認](runners/list.html#approving-a-runner) を参照）
 * **データベースモードの設定シードで管理されている** : シードのランナーに、RTE の認証情報（インバウンドの場合はそのアドレス付き）とともに
   `rte_mode` を設定し、RTE を再起動します
 * **`RTE_URL` のないインバウンド** : `RTE_URL` にコントローラーが RTE に到達するアドレスを設定するか、 `CONTROLLER_URL` を外して、ランナーを

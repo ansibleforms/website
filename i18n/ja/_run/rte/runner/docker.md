@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Docker と Podman
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 1
-translated_from: adefbdd29f7fd364ef24321136ac32d8fd3b4873
+parent: AnsibleForms ランナー
+nav_order: 3
+translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
 ---
 
-# Docker と Podman 上の RTE Runner
+# Docker と Podman 上のランナー
 {: .no_toc }
 
 コンテナーホスト上で Runner を実行し、そのジョブを隣のコンテナーで動かします
@@ -25,7 +24,7 @@ Runner はエンジンの API を通じてジョブごとにコンテナーを�
 1. 16 文字以上のトークンを選び、 `RTE_TOKEN` にします。参加すると、コントローラーがそれを Runner のために保存します。
 2. 任意で、 [参加トークン](../../runners/list.html#join-tokens) （ `afj_...` ）を `RTE_JOIN_TOKEN` に指定します。初回に
    Runner がすぐに承認されます。ない場合は、管理者が **接続 > ランナー** で承認します（
-   [RTE の承認](../../runners/list.html#approving-a-runner) を参照）。
+   [ランナーの承認](../../runners/list.html#approving-a-runner) を参照）。
 3. `RTE_NAME` で名前を付けます。ない場合の名前は `rte-<hostname>-<port>` で、コンテナーとともに変わります。
 
 各ジョブのコンテナーは、 `RTE_IMAGE` が指定するイメージ（既定は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` ）で動きます。ホストに
@@ -111,7 +110,7 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 ```
 
 `CONTROLLER_URL` があると参加を申請し、 `RTE_URL` はコントローラーが接続するアドレスです。 `CONTROLLER_URL` がない場合は何も呼び出しません。
-[インバウンド](../modes.html#inbound) のとおり、 **接続 > ランナー** で種類 RTE、モード **インバウンド** のランナーを追加してください。
+[インバウンド](../modes.html#inbound) のとおり、 **接続 > ランナー** で種類 AnsibleForms、モード **インバウンド** のランナーを追加してください。
 
 ---
 

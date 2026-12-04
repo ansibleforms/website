@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Docker 和 Podman
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 1
-translated_from: adefbdd29f7fd364ef24321136ac32d8fd3b4873
+parent: AnsibleForms 运行器
+nav_order: 3
+translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
 ---
 
-# Docker 和 Podman 上的 RTE Runner
+# Docker 和 Podman 上的运行器
 {: .no_toc }
 
 在容器主机上运行 Runner，其作业在它旁边的容器中运行
@@ -25,7 +24,7 @@ Runner 通过引擎的 API 为每个作业启动一个容器，因此它只需�
 1. 为它选一个至少 16 个字符的令牌作为 `RTE_TOKEN`：它加入后，控制器会为它保存该令牌。
 2. 可选：准备一个 [加入令牌](../../runners/list.html#join-tokens)（`afj_...`）作为 `RTE_JOIN_TOKEN`：它在第一次时
    立即批准 Runner。没有加入令牌时，由管理员在 **连接 > 运行器** 下批准它（参见
-   [批准 RTE](../../runners/list.html#approving-a-runner)）。
+   [批准运行器](../../runners/list.html#approving-a-runner)）。
 3. 用 `RTE_NAME` 为它命名：没有名称时，它叫作 `rte-<hostname>-<port>`，会随容器而变化。
 
 每个作业的容器运行 `RTE_IMAGE` 指定的镜像，默认为 `ghcr.io/ansibleforms/ansibleforms-rte-core:7`：主机没有该镜像时
@@ -111,7 +110,7 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 ```
 
 设置了 `CONTROLLER_URL` 时，它会请求加入，`RTE_URL` 是控制器主动连接的地址。没有 `CONTROLLER_URL` 时，它不发起任何调用：
-请在 **连接 > 运行器** 下添加它的运行器，类型为 RTE，模式为 **入站**，如 [入站](../modes.html#inbound) 所示。
+请在 **连接 > 运行器** 下添加它的运行器，类型为 AnsibleForms，模式为 **入站**，如 [入站](../modes.html#inbound) 所示。
 
 ---
 

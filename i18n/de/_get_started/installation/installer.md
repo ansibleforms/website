@@ -3,7 +3,7 @@ layout: default
 title: Installer
 parent: Installation
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # Der Installer
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 Der Fingerabdruck sind die ersten 8 Hexadezimalziffern des SHA-256 des Tokens des Runners, `RTE_TOKEN`, das in der `.env`-Datei des Ordners
-aufbewahrt wird (`rte.env` bei einer [nativen Installation](native.html)). Siehe [Eine RTE freigeben](../runners/list.html#approving-a-runner). Mit `--join` wird der Runner sofort freigegeben:
+aufbewahrt wird (`rte.env` bei einer [nativen Installation](native.html)). Siehe [Einen Runner freigeben](../runners/list.html#approving-a-runner). Mit `--join` wird der Runner sofort freigegeben:
 er hat sich selbst registriert und erscheint unter **Verbindungen > Runner** als verbunden.
 
 Ein eingehender Runner stellt seinen Socket über HTTPS bereit. Der Installer erstellt ein selbstsigniertes Zertifikat für die Adresse, unter der AnsibleForms

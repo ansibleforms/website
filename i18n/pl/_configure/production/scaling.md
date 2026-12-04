@@ -3,7 +3,7 @@ layout: default
 title: Skalowanie
 parent: Środowisko produkcyjne
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # Skalowanie
@@ -38,7 +38,7 @@ jako `controller`, z ostrzeżeniem w dzienniku przy starcie, a węzeł zachowuje
 
 ## RTE
 
-RTE, środowisko uruchomieniowe, które uruchamia playbooki, ma własną sekcję: [Środowiska uruchomieniowe](../rte/runner/). Opisuje, jak RTE
+RTE, środowisko uruchomieniowe, które uruchamia playbooki, ma własną sekcję: [Runner AnsibleForms](../rte/runner/). Opisuje, jak RTE
 uruchamia zadanie, [jego obrazy](../rte/images.html), [jak je uruchomić](../rte/run.html), [kilka RTE](../rte/several.html) jako runnery lub
 repliki oraz [RTE w innym centrum danych](../rte/another-datacenter.html).
 

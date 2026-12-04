@@ -2,7 +2,7 @@
 layout: default
 title: Prerequisiti
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # Prerequisiti
@@ -125,4 +125,4 @@ Per impostazione predefinita un solo container di AnsibleForms esegue insieme l'
 Per servire più utenti, esegui più nodi del controller dietro un load balancer (`AF_ROLE=controller`, `app` prima della 7.8.0) accanto a un worker (`AF_ROLE=worker`), che esegue le
 pianificazioni, i backup e l'altro lavoro in background; lavora un solo worker alla volta, e un secondo aspetta di subentrare. Condividono
 il database, la cartella persistente, `ACCESS_TOKEN_SECRET` e `ENCRYPTION_SECRET`. Vedi [Scalabilità](production/scaling.html). Esegui più
-RTE per eseguire più playbook contemporaneamente: vedi [Più RTE](rte/several.html).
+RTE per eseguire più playbook contemporaneamente: vedi [Più runner](rte/several.html).

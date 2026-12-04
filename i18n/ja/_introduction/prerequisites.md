@@ -2,7 +2,7 @@
 layout: default
 title: 前提条件
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # 前提条件
@@ -125,4 +125,4 @@ Web アプリケーションは最新のブラウザー向けに作られてい�
 より多くのユーザーに対応するには、ロードバランサーの背後で複数のコントローラーノード（ `AF_ROLE=controller` 、7.8.0 より前は `app` ）を、ワーカー（ `AF_ROLE=worker` ）と並べて動かします。ワーカーは
 スケジュール、バックアップ、その他のバックグラウンド処理を実行します。同時に動くワーカーは 1 つだけで、2 つ目は引き継ぎに備えて待機します。これらは
 データベース、永続フォルダー、 `ACCESS_TOKEN_SECRET` 、 `ENCRYPTION_SECRET` を共有します。 [スケーリング](production/scaling.html) を参照してください。より多くのプレイブックを同時に実行するには、
-RTE を増やします。 [複数の RTE](rte/several.html) を参照してください。
+RTE を増やします。 [複数のランナー](rte/several.html) を参照してください。

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instal·lació
 nav_order: 6
-translated_from: c1635af268214af44e944fb964664e52d40d60d8
+translated_from: 01fec0b65958dfca9630c5a692cc189afe374cb7
 ---
 
 # Kubernetes

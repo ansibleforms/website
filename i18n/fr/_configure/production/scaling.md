@@ -3,7 +3,7 @@ layout: default
 title: Mise à l'échelle
 parent: Exploitation en production
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # Mise à l'échelle
@@ -38,7 +38,7 @@ Jusqu'à la 7.7, le rôle `controller` s'appelait `app`. Depuis la 7.8.0, `AF_RO
 
 ## Le RTE
 
-Le RTE, l'environnement d'exécution qui exécute les playbooks, a sa propre section : [Environnements d'exécution](../rte/runner/). Elle explique comment un RTE
+Le RTE, l'environnement d'exécution qui exécute les playbooks, a sa propre section : [Runner AnsibleForms](../rte/runner/). Elle explique comment un RTE
 exécute un job, [ses images](../rte/images.html), [comment en exécuter un](../rte/run.html), [plusieurs RTE](../rte/several.html) comme runners ou
 répliques, et [un RTE dans un autre datacenter](../rte/another-datacenter.html).
 

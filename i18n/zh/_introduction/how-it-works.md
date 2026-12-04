@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: b3bbd7bf7c18bbf253511be409e703858911619e
+translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
 ---
 
 # 工作原理
@@ -124,7 +124,7 @@ YAML 文件读取表单，自身不运行任何东西：它把每个作业交给
 | **浏览器** | Vue Web 应用：表单、[设计器](gui/designer-and-git.html)、作业历史和设置 |
 | **AnsibleForms 服务器** | 对表单求值、记录作业、运行工作流和调度、把每个作业交给其运行器并跟踪它，并提供 [REST API](api/) |
 | **运行器** | 作业运行的地方，在 **连接 > 运行器** 下添加：表单用 `runner: <name>` 指定一个，或使用其类型的默认运行器（参见 [运行器](runners.html)） |
-| **RTE 容器** | 一个或多个运行环境容器，即以 `AF_ROLE=rte` 启动的同一个服务器：每个容器为 [ansible 表单](forms/ansible.html) 运行 `ansible-playbook`，使用其镜像中的 python 库和 collection，并通过一条 WebSocket 把输出和最终状态发回服务器，不持有数据库凭据（参见 [RTE 如何运行](rte/run.html#how-it-runs-a-job)） |
+| **RTE 容器** | 一个或多个运行环境容器，即以 `AF_ROLE=rte` 启动的同一个服务器：每个容器为 [ansible 表单](forms/ansible.html) 运行 `ansible-playbook`，使用其镜像中的 python 库和 collection，并通过一条 WebSocket 把输出和最终状态发回服务器，不持有数据库凭据（参见 [Node 运行器如何运行作业](rte/run.html#how-it-runs-a-job)） |
 | **AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins** | 用于模板和作业的运行器：[AWX 表单](forms/awx.html) 启动作业模板或工作流模板，[Semaphore](forms/semaphore.html)、[Rundeck](forms/rundeck.html) 和 [Jenkins](forms/jenkins.html) 表单启动它们的某个作业，服务器跟踪其输出 |
 | **MySQL / MariaDB** | 保存作业及其输出、用户、凭据和连接；只有服务器读写它 |
 | **持久化文件夹** | 保存 `config.yaml`、表单文件、playbook、日志和备份 |
@@ -162,7 +162,7 @@ YAML 文件读取表单，自身不运行任何东西：它把每个作业交给
 5. **审批**：带有 [`approval`](forms/approval.html) 点的表单会等待审批人接受该作业
 6. **凭据**：对于 playbook，由应用（而不是 RTE）从数据库或 [密钥库](secret-stores/) 读取表单的凭据
 7. **运行**：作业交给其运行器，即表单用 `runner:` 指定的运行器或其类型的默认运行器。对于 playbook，应用通过 RTE 的 WebSocket
-   把作业发送给其 RTE，凭据以只有该 RTE 能打开的方式密封，由 RTE 运行 `ansible-playbook`（参见 [RTE 如何运行](rte/run.html#how-it-runs-a-job)）；
+   把作业发送给其 RTE，凭据以只有该 RTE 能打开的方式密封，由 RTE 运行 `ansible-playbook`（参见 [Node 运行器如何运行作业](rte/run.html#how-it-runs-a-job)）；
    模板或作业则由 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 运行。[工作流](workflows/) 会运行其节点，每个节点都作为
    一个独立的作业在其自己的运行器上运行
 8. **跟踪**：服务器在输出到达时把它保存到数据库中，对于 playbook 由 RTE 通过其 socket 发送，对于

@@ -1,17 +1,17 @@
 ---
 layout: default
 title: Runners
-nav_order: 12
+nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
+translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
 ---
 
 # Runners
 {: .no_toc }
 
-Où les jobs s'exécutent : des conteneurs d'environnement d'exécution pour les playbooks, et AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins pour les modèles
+Où tournent les jobs : le runner d'AnsibleForms, AWX, AAP, Ascender, etc.
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ Où les jobs s'exécutent : des conteneurs d'environnement d'exécution pour les
 
 ---
 
-Pour les administrateurs : ajoutez les runners sur lesquels s'exécutent vos jobs, choisissez celui par défaut de chaque type, approuvez les RTE qui demandent à rejoindre, testez-les.
+Pour les administrateurs : ajoutez les runners sur lesquels s'exécutent vos jobs, choisissez celui par défaut de chaque type, approuvez les runners qui demandent à rejoindre, testez-les.
 
 ---
 
@@ -27,12 +27,9 @@ Pour les administrateurs : ajoutez les runners sur lesquels s'exécutent vos job
 
 | Page | Ce qu'elle couvre |
 |---|---|
-| [La page des runners](runners/list.html) | La liste des runners, l'ajout d'un runner, son activation ou sa désactivation, et le runner par défaut de chaque type |
 | [Types de runners](runners/types.html) | Les produits que peut être un runner, leur adresse et leur accès |
-| [Enregistrement](runners/list.html#asking-to-join) | Comment un RTE demande à rejoindre et est approuvé, les jetons d'adhésion pour les installations sans intervention, et le mode base de données |
-| [La page d'un runner](runners/runner-page.html) | Les onglets d'un runner, le mode et la connexion d'un RTE, et Tester la connexion |
-| [Qui gère les runners](runners/list.html#who-may-add-one) | Qui peut ajouter, modifier et tester des runners |
-
+| [Ajouter un runner](runners/list.html) | Qui peut en ajouter un, la liste, le runner par défaut de chaque type, et l'approbation d'un runner qui demande à rejoindre |
+| [Paramètres d'un runner](runners/runner-page.html) | Les onglets d'un runner, les paramètres du runner d'AnsibleForms, et Tester la connexion |
 
 ---
 
@@ -43,15 +40,15 @@ Le type d'un formulaire décide du type de runner dont il a besoin :
 
 | Type de formulaire | S'exécute sur un runner de type | Ce qui s'exécute |
 |---|---|---|
-| `ansible` | RTE | Un playbook, dans un conteneur d'environnement d'exécution |
+| `ansible` | AnsibleForms | Un playbook, dans un conteneur d'un environnement d'exécution |
 | `awx`, `aap`, `ascender` | AWX (les variantes AWX, AAP et Ascender) | Un modèle de job ou de workflow |
 | `semaphore` | Semaphore | Un modèle Semaphore UI |
 | `rundeck` | Rundeck | Un job Rundeck |
 | `jenkins` | Jenkins | Un job Jenkins |
 
 Un formulaire `workflow` ou `subform` n'a pas de runner propre : chaque nœud d'un [workflow](workflows/) choisit le sien. Un nœud
-avec un `runner:` s'exécute sur ce runner (un RTE, ou un modèle ou un job sur AWX, Semaphore, Rundeck ou Jenkins), tout autre sur
-le RTE par défaut, si bien que les nœuds d'un même job peuvent s'exécuter sur des runners différents. Le formulaire `multistep`, déprécié depuis la 7 et
+avec un `runner:` s'exécute sur ce runner (celui d'AnsibleForms, ou un modèle ou un job sur AWX, Semaphore, Rundeck ou Jenkins), tout autre
+sur le runner AnsibleForms par défaut, si bien que les nœuds d'un même job peuvent s'exécuter sur des runners différents. Le formulaire `multistep`, déprécié depuis la 7 et
 remplacé par les workflows, fonctionne de la même façon : chacune de ses étapes s'exécute sur le runner dont son propre type a besoin.
 
 Un formulaire choisit son runner de l'une de deux façons :

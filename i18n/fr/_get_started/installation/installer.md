@@ -3,7 +3,7 @@ layout: default
 title: Installateur
 parent: Installation
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # L'installateur
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 L'empreinte correspond aux 8 premiers chiffres hexadécimaux du SHA-256 du jeton du Runner, `RTE_TOKEN`, qui est conservé dans le fichier
-`.env` du dossier (`rte.env` pour une [installation native](native.html)). Voir [Approuver un RTE](../runners/list.html#approving-a-runner). Avec `--join`, le Runner est approuvé tout de suite :
+`.env` du dossier (`rte.env` pour une [installation native](native.html)). Voir [Approuver un runner](../runners/list.html#approving-a-runner). Avec `--join`, le Runner est approuvé tout de suite :
 il s'est inscrit lui-même, et apparaît comme connecté sous **Connexions > Runners**.
 
 Un Runner entrant sert son socket en HTTPS. L'installateur crée un certificat autosigné pour l'adresse par laquelle AnsibleForms

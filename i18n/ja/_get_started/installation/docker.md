@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: インストール
 nav_order: 3
-translated_from: d178cc481311c66fba52c62ac7bf5841b5f83316
+translated_from: 2ad2c0777b65ec393de809bd19b18a0ce4a47d04
 ---
 
 # Docker
@@ -232,7 +232,7 @@ podman ps
 
 アプリはポート `8000` で待ち受けます。 `HTTPS=1` を設定しない限り HTTP です。RTE はホストに公開されず、ネットワーク内でアプリだけが
 RTE に接続します。 `--stop-timeout 30` は、停止時に RTE が実行中のプレイブックを終わらせる時間を与えます（RTE の設定と独自の RTE のビルドについては
-[RTE を実行する](../rte/run.html) を参照）。
+[Node ランナー](../rte/run.html) を参照）。
 
 ---
 

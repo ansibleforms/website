@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Docker und Podman
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 1
-translated_from: adefbdd29f7fd364ef24321136ac32d8fd3b4873
+parent: AnsibleForms-Runner
+nav_order: 3
+translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
 ---
 
-# Der RTE Runner auf Docker und Podman
+# Der Runner auf Docker und Podman
 {: .no_toc }
 
 Den Runner auf einem Container-Host betreiben, seine Jobs in Containern daneben
@@ -25,7 +24,7 @@ Der Runner startet über die API der Engine einen Container pro Job, daher brauc
 1. Wählen Sie ein Token für ihn, mindestens 16 Zeichen, als `RTE_TOKEN`: Der Controller bewahrt es für ihn auf, sobald er beitritt.
 2. Optional halten Sie ein [Beitrittstoken](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN` bereit: Es gibt den
    Runner beim ersten Mal sofort frei. Ohne eines gibt ihn ein Admin unter **Verbindungen > Runner** frei (siehe
-   [Eine RTE freigeben](../../runners/list.html#approving-a-runner)).
+   [Einen Runner freigeben](../../runners/list.html#approving-a-runner)).
 3. Geben Sie ihm mit `RTE_NAME` einen Namen: Ohne heißt er `rte-<hostname>-<port>`, was sich mit dem Container ändert.
 
 Der Container jedes Jobs führt das Image aus, das `RTE_IMAGE` nennt, standardmäßig `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: Der Host
@@ -111,7 +110,7 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 ```
 
 Mit `CONTROLLER_URL` bittet er um Beitritt, und `RTE_URL` ist die Adresse, zu der sich der Controller verbindet. Ohne `CONTROLLER_URL` ruft er
-nichts auf: Fügen Sie seinen Runner unter **Verbindungen > Runner** hinzu, Typ RTE, Modus **Eingehend**, wie [Eingehend](../modes.html#inbound) zeigt.
+nichts auf: Fügen Sie seinen Runner unter **Verbindungen > Runner** hinzu, Typ AnsibleForms, Modus **Eingehend**, wie [Eingehend](../modes.html#inbound) zeigt.
 
 ---
 

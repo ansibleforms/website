@@ -2,7 +2,7 @@
 layout: default
 title: Come funziona
 nav_order: 2
-translated_from: b3bbd7bf7c18bbf253511be409e703858911619e
+translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
 ---
 
 # Come funziona
@@ -124,7 +124,7 @@ I componenti del diagramma hanno ognuno un ruolo proprio:
 | **Browser** | L'applicazione web Vue: i moduli, il [Designer](gui/designer-and-git.html), la cronologia dei job e le impostazioni |
 | **Server di AnsibleForms** | Valuta i moduli, registra i job, esegue i workflow e le pianificazioni, passa ogni job al suo runner e lo segue, e serve l'[API REST](api/) |
 | **Runner** | Dove girano i job, aggiunti in **Connessioni > Runner**: un modulo ne nomina uno con `runner: <name>`, o usa il runner predefinito del suo tipo (vedi [Runner](runners.html)) |
-| **Container RTE** | Uno o più container dell'ambiente di runtime, lo stesso server avviato con `AF_ROLE=rte`: ognuno esegue `ansible-playbook` per i [moduli ansible](forms/ansible.html), con le librerie python e le collection della sua immagine, e rimanda l'output e lo stato finale al server tramite un WebSocket, senza credenziali del database (vedi [Come gira l'RTE](rte/run.html#how-it-runs-a-job)) |
+| **Container RTE** | Uno o più container dell'ambiente di runtime, lo stesso server avviato con `AF_ROLE=rte`: ognuno esegue `ansible-playbook` per i [moduli ansible](forms/ansible.html), con le librerie python e le collection della sua immagine, e rimanda l'output e lo stato finale al server tramite un WebSocket, senza credenziali del database (vedi [Come il runner Node esegue un job](rte/run.html#how-it-runs-a-job)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runner per template e job: i [moduli AWX](forms/awx.html) avviano un job template o un workflow template, i moduli [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) e [Jenkins](forms/jenkins.html) avviano uno dei loro job, e il server ne segue l'output |
 | **MySQL / MariaDB** | Contiene i job e il loro output, gli utenti, le credenziali e le connessioni; solo il server lo legge e lo scrive |
 | **Cartella persistente** | Contiene `config.yaml`, i file dei moduli, i playbook, i log e i backup |
@@ -162,7 +162,7 @@ Un avvio passa per gli stessi passi sia che arrivi dal browser sia dall'[API RES
 5. **Approvazione** : un modulo con un punto di [`approval`](forms/approval.html) aspetta finché un approvatore non accetta il job
 6. **Credenziali** : per un playbook, l'app (mai l'RTE) legge le credenziali del modulo dal database o da un [archivio di segreti](secret-stores/)
 7. **Esecuzione** : il job va al suo runner, quello che il modulo nomina con `runner:` o il predefinito del suo tipo. Per un playbook, l'app invia il job al suo
-   RTE tramite il WebSocket dell'RTE, con le credenziali sigillate per esso, e l'RTE esegue `ansible-playbook` (vedi [Come gira l'RTE](rte/run.html#how-it-runs-a-job)),
+   RTE tramite il WebSocket dell'RTE, con le credenziali sigillate per esso, e l'RTE esegue `ansible-playbook` (vedi [Come il runner Node esegue un job](rte/run.html#how-it-runs-a-job)),
    e AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins esegue un template o un job. Un [workflow](workflows/) esegue i suoi nodi, ognuno come
    job a sé sul proprio runner
 8. **Monitoraggio** : il server salva l'output nel database man mano che arriva, inviato dall'RTE tramite il suo socket per un playbook, o letto dagli

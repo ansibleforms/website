@@ -2,8 +2,8 @@
 layout: default
 title: Typen runners
 parent: Runners
-nav_order: 2
-translated_from: 9625a6d6250be6754dfa05650b11fde2508bc521
+nav_order: 1
+translated_from: c92c1e4038b729f5fb23c5fb33a6cfff1edd03de
 ---
 
 # Typen runners
@@ -12,12 +12,12 @@ translated_from: 9625a6d6250be6754dfa05650b11fde2508bc521
 De producten die een runner kan zijn, hun adres en aanmelding
 {: .fs-6 .fw-300 }
 
-De stap **Type** biedt één keuze per product, elk met een hint; die van de RTE schrijft de naam voluit, *Runtime-omgeving*. AAP en
-Ascender worden opgeslagen als een runner van het type `awx` met een variant (`aap` of `ascender`), wat ook de configuratie-seed gebruikt:
+De stap **Type** biedt één keuze per product, elk met een hint; die van AnsibleForms luidt *De eigen runner van AnsibleForms, voor playbooks
+en workflows*. AAP en Ascender worden opgeslagen als een runner van het type `awx` met een variant (`aap` of `ascender`), wat ook de configuratie-seed gebruikt:
 
 | Type | Voorbeeld-uri | Project | Authenticatie |
 |---|---|---|---|
-| RTE | `https://rte-vmware:8000` | | Het `RTE_TOKEN` van de RTE |
+| AnsibleForms | `https://rte-vmware:8000` | | Het `RTE_TOKEN` van de runner |
 | AAP | `https://aap.example.com/api/controller/v2` | | Een API-token, of een gebruiker en wachtwoord |
 | Ascender | `https://ascender.example.com/api/v2` | | Een API-token, of een gebruiker en wachtwoord |
 | AWX | `https://awx.example.com/api/v2` | | Een API-token, of een gebruiker en wachtwoord |
@@ -26,7 +26,5 @@ Ascender worden opgeslagen als een runner van het type `awx` met een variant (`a
 | Semaphore | `https://semaphore.example.com` | Het project-id, het getal in `/project/<id>` | Het API-token van een gebruiker |
 
 Een adres van AWX, AAP of Ascender bevat het API-pad: `/api/v2`, of `/api/controller/v2` voor AAP 2.5 en later.
-Een RTE is de AnsibleForms-image gestart met `AF_ROLE=rte`; hoe je er een draait, staat beschreven in
-[Runtime-omgevingen](../rte/runner/).
-
-De [RTE Runner](../rte/runner/), geschreven in Go, is ook een RTE: hij voert elke job uit in een eigen container.
+Een AnsibleForms-runner, opgeslagen als type `rte`, is de eigen runner van AnsibleForms: de [Runner](../rte/runner/), geschreven in Go, die elke job
+in een eigen container draait, of de verouderde [Node-runner](../rte/run.html), de AnsibleForms-image gestart met `AF_ROLE=rte`.

@@ -2,7 +2,7 @@
 layout: default
 title: Prérequis
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # Prérequis
@@ -125,4 +125,4 @@ Par défaut, un seul conteneur AnsibleForms fait tourner ensemble l'interface we
 Pour servir plus d'utilisateurs, faites tourner plusieurs nœuds du contrôleur derrière un répartiteur de charge (`AF_ROLE=controller`, `app` avant la 7.8.0) à côté d'un worker (`AF_ROLE=worker`), qui exécute
 les planifications, les sauvegardes et le reste du travail en arrière-plan ; un seul worker travaille à la fois, et un second attend pour prendre le relais. Ils partagent
 la base de données, le dossier persistant, `ACCESS_TOKEN_SECRET` et `ENCRYPTION_SECRET`. Voir [Mise à l'échelle](production/scaling.html). Ajoutez des
-RTE pour exécuter plus de playbooks à la fois : voir [Plusieurs RTE](rte/several.html).
+RTE pour exécuter plus de playbooks à la fois : voir [Plusieurs runners](rte/several.html).

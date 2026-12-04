@@ -3,7 +3,7 @@ layout: default
 title: Escalabilidade
 parent: Em produção
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # Escalabilidade
@@ -38,7 +38,7 @@ Até à 7.7, a função `controller` chamava-se `app`. Desde a 7.8.0, `AF_ROLE=a
 
 ## O RTE
 
-O RTE, o ambiente de execução que corre os playbooks, tem a sua própria secção: [Ambientes de execução](../rte/runner/). Abrange como um RTE
+O RTE, o ambiente de execução que corre os playbooks, tem a sua própria secção: [Runner AnsibleForms](../rte/runner/). Abrange como um RTE
 corre uma tarefa, [as suas imagens](../rte/images.html), [como correr um](../rte/run.html), [vários RTE](../rte/several.html) como runners ou
 réplicas, e [um RTE noutro centro de dados](../rte/another-datacenter.html).
 

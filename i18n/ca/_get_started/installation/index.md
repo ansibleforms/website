@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 2f29dfbe28566b05acf7706ee6ce39d3e2f75dab
+translated_from: 06adf500be0c8ba99836ffe8ef1e5dd8397dc73c
 ---
 
 # Instal·lació
@@ -45,7 +45,7 @@ Per passar una instal·lació existent a una versió més nova, consulta [Actual
 
 Cada mètode executa un RTE al costat de l'aplicació, el contenidor (o servei) que executa els playbooks. Per afegir-ne un altre, en un altre host o en un altre
 centre de dades, instal·la un Runner amb l'[instal·lador](installer.html#a-runner): truca a AnsibleForms a través d'un WebSocket (outbound, consulta
-[Modes](../rte/modes.html)) i no té credencials de la base de dades. Consulta també [Entorns d'execució](../rte/runner/) i el seu runbook
+[Modes](../rte/modes.html)) i no té credencials de la base de dades. Consulta també [Runner d'AnsibleForms](../rte/runner/) i el seu runbook
 [Un RTE en un altre centre de dades](../rte/another-datacenter.html).
 
 ---

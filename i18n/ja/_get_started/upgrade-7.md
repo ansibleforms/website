@@ -3,7 +3,7 @@ layout: default
 title: v7 へのアップグレード
 parent: アップグレード
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # v7 へのアップグレード
@@ -134,7 +134,7 @@ runners:
       is_default: true
 ```
 
-シードは `RTE_TOKEN` をアプリの環境から読み取ります。 [ランナー](runners.html) と [ランタイム環境](rte/runner/) を参照してください。
+シードは `RTE_TOKEN` をアプリの環境から読み取ります。 [ランナー](runners.html) と [AnsibleForms ランナー](rte/runner/) を参照してください。
 
 {: .warning }
 > **アプリと RTE は同じコントラクト** アプリはジョブの認証情報を解決し、その RTE 用に封をして RTE に渡します

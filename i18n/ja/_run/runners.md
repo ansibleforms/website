@@ -1,17 +1,17 @@
 ---
 layout: default
 title: ランナー
-nav_order: 12
+nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
+translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
 ---
 
 # ランナー
 {: .no_toc }
 
-ジョブの実行場所：プレイブック用のランタイム環境コンテナーと、テンプレート用の AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins
+ジョブの実行場所：AnsibleForms 独自のランナー、AWX、AAP、Ascender など
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
 
 ---
 
-管理者向けです。ジョブを実行するランナーを追加し、種類ごとの既定を選び、参加を申請した RTE を承認し、テストします。
+管理者向けです。ジョブを実行するランナーを追加し、種類ごとの既定を選び、参加を申請したランナーを承認し、テストします。
 
 ---
 
@@ -27,12 +27,9 @@ translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
 
 | ページ | 内容 |
 |---|---|
-| [ランナーページ](runners/list.html) | ランナーのリスト、追加、オン／オフ、種類ごとの既定 |
 | [ランナーの種類](runners/types.html) | ランナーになれる製品、そのアドレスとログイン |
-| [登録](runners/list.html#asking-to-join) | RTE が参加を申請して承認される仕組み、無人インストール用の参加トークン、データベースモード |
-| [ランナーのページ](runners/runner-page.html) | ランナーのタブ、RTE のモードと接続、接続テスト |
-| [ランナーを管理できるユーザー](runners/list.html#who-may-add-one) | ランナーを追加、変更、テストできるユーザー |
-
+| [ランナーの追加](runners/list.html) | 追加できるユーザー、リスト、種類ごとの既定、参加を申請したランナーの承認 |
+| [ランナーの設定](runners/runner-page.html) | ランナーのタブ、AnsibleForms のランナーの設定、接続テスト |
 
 ---
 
@@ -43,15 +40,15 @@ translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
 
 | フォームの種類 | 実行するランナーの種類 | 実行されるもの |
 |---|---|---|
-| `ansible` | RTE | ランタイム環境のコンテナー内のプレイブック |
+| `ansible` | AnsibleForms | ランタイム環境のイメージのコンテナー内のプレイブック |
 | `awx` 、 `aap` 、 `ascender` | AWX（AWX、AAP、Ascender の各フレーバー） | ジョブテンプレートまたはワークフローテンプレート |
 | `semaphore` | Semaphore | Semaphore UI のテンプレート |
 | `rundeck` | Rundeck | Rundeck のジョブ |
 | `jenkins` | Jenkins | Jenkins のジョブ |
 
 `workflow` または `subform` のフォームには独自のランナーがありません。 [ワークフロー](workflows/) の各ノードがそれぞれ選びます。
-`runner:` のあるノードはそのランナー（RTE、または AWX、Semaphore、Rundeck、Jenkins のテンプレートやジョブ）で、それ以外のノードは
-既定の RTE で実行されるので、一つのジョブのノードが異なるランナーで実行されることもあります。バージョン 7 から非推奨でワークフローに置き換えられた
+`runner:` のあるノードはそのランナー（AnsibleForms のランナー、または AWX、Semaphore、Rundeck、Jenkins のテンプレートやジョブ）で、それ以外のノードは
+既定の AnsibleForms ランナーで実行されるので、一つのジョブのノードが異なるランナーで実行されることもあります。バージョン 7 から非推奨でワークフローに置き換えられた
 `multistep` フォームも同じように動作し、各ステップはその種類が必要とするランナーで実行されます。
 
 フォームは次の二つの方法のいずれかでランナーを選びます。

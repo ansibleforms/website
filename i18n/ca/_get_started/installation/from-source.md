@@ -3,7 +3,7 @@ layout: default
 title: Des del codi font
 parent: Instal·lació
 nav_order: 5
-translated_from: 5a30cd6f93473aa6d47bf91aabbe13af37d97127
+translated_from: f8d7c3d162cb292f8bd38038171c2c4c4c17f608
 ---
 
 # Des del codi font
@@ -218,7 +218,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-La configuració de l'RTE es descriu a la pàgina [Executar un RTE](../rte/run.html). Comprova que PM2 llista tots dos processos:
+La configuració de l'RTE es descriu a la pàgina [El runner de Node](../rte/run.html). Comprova que PM2 llista tots dos processos:
 
 ```bash
 pm2 status

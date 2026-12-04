@@ -3,7 +3,7 @@ layout: default
 title: Instal·lador
 parent: Instal·lació
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # L'instal·lador
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 L'empremta són els primers 8 dígits hexadecimals del SHA-256 del token del Runner, `RTE_TOKEN`, que es guarda al fitxer
-`.env` de la carpeta (`rte.env` per a una [instal·lació nativa](native.html)). Consulta [Aprovar un RTE](../runners/list.html#approving-a-runner). Amb `--join`, el Runner s'aprova a l'instant:
+`.env` de la carpeta (`rte.env` per a una [instal·lació nativa](native.html)). Consulta [Aprovar un runner](../runners/list.html#approving-a-runner). Amb `--join`, el Runner s'aprova a l'instant:
 s'ha registrat ell mateix, i apareix com a connectat a **Connexions > Runners**.
 
 Un Runner entrant serveix el seu socket per HTTPS. L'instal·lador crea un certificat autosignat per a l'adreça per on hi arriba AnsibleForms,

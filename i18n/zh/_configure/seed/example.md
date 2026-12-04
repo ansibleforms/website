@@ -3,7 +3,7 @@ layout: default
 title: 示例
 parent: 配置种子
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: bdc1b82107fdcca2cf9514445efd1e0ebe681782
 ---
 
 # 示例
@@ -306,7 +306,7 @@ ssh:
 | `project` | Semaphore 运行器的项目 ID、Rundeck 运行器的项目名称、Jenkins 运行器的文件夹 |
 | `uri`、`ignore_certs`、`ca_bundle` | 7.3.0 之前运行器自己的地址和 TLS：仅在其凭据中没有 `url` 时使用 |
 
-这四项 `rte_*` 设置就是运行器页面 RTE 选项卡上的设置（参见 [RTE 的设置](../runners/runner-page.html#the-settings-tab)）：
+这四项 `rte_*` 设置就是运行器页面 RTE 选项卡上的设置（参见 [设置选项卡](../runners/runner-page.html#the-settings-tab)）：
 它们优先于 RTE 上设置的同名变量，数据库模式的 RTE 会忽略它们。超出范围的值会导致种子
 验证失败。
 

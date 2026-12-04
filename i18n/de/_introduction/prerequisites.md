@@ -2,7 +2,7 @@
 layout: default
 title: Voraussetzungen
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # Voraussetzungen
@@ -125,4 +125,4 @@ Standardmäßig betreibt ein AnsibleForms-Container die Weboberfläche des Contr
 Um mehr Benutzer zu bedienen, betreiben Sie mehrere Controller-Knoten hinter einem Load Balancer (`AF_ROLE=controller`, vor 7.8.0 `app`) neben einem Worker (`AF_ROLE=worker`), der die
 Zeitpläne, die Backups und die andere Hintergrundarbeit ausführt; nur ein Worker arbeitet gleichzeitig, und ein zweiter wartet darauf, zu übernehmen. Sie teilen
 die Datenbank, den persistenten Ordner, `ACCESS_TOKEN_SECRET` und `ENCRYPTION_SECRET`. Siehe [Skalierung](production/scaling.html). Betreiben Sie mehr
-RTEs, um mehr Playbooks gleichzeitig auszuführen: siehe [Mehrere RTEs](rte/several.html).
+RTEs, um mehr Playbooks gleichzeitig auszuführen: siehe [Mehrere Runner](rte/several.html).

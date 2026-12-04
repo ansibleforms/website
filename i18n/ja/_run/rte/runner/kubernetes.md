@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Kubernetes
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 2
-translated_from: 46714cc51511fd7feeb17f2890608fc3215b9342
+parent: AnsibleForms ランナー
+nav_order: 4
+translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
 ---
 
-# Kubernetes 上の RTE Runner
+# Kubernetes 上のランナー
 {: .no_toc }
 
 クラスター内で Runner を実行し、各ジョブを専用の Pod で動かします
@@ -36,11 +35,11 @@ Runner 7.9.0 から、ジョブの Pod は Pod Security Standard の restricted 
 
 ## Helm を使う
 
-AnsibleForms のチャートは既定で Runner を実行します。サーバー Pod の RTE としても、 [ランナーモード](../../installation/kubernetes.html#a-runner-on-kubernetes) でも同じです。
+AnsibleForms のチャートは既定で Runner を実行します。サーバー Pod のランナーとしても、 [ランナーモード](../../installation/kubernetes.html#a-runner-on-kubernetes) でも同じです。
 
 | 値 | 動作 |
 |---|---|
-| `containers.rte.podPerJob.enabled` | `true` （既定）は RTE Runner を実行し、各ジョブを専用の Pod で動かします。 `false` は Node RTE |
+| `containers.rte.podPerJob.enabled` | `true` （既定）は Runner を実行し、各ジョブを専用の Pod で動かします。 `false` は Node ランナー |
 | `containers.rte.podPerJob.image` | Runner のイメージ `ghcr.io/ansibleforms/ansibleforms-rte-runner` 。アプリのバージョン |
 | `containers.rte.podPerJob.mounts` | 各ジョブの Pod に渡す Runner のボリュームのパス： `path` 、 `mountPath` 、 `readWrite` （ `RTE_JOB_MOUNTS` ） |
 | `containers.rte.image` | ジョブの Pod が動かすイメージ。Runner の `RTE_IMAGE` |
@@ -82,9 +81,9 @@ containers:
 （ `executionEnvironment` ）。ジョブの Pod は `mounts` に挙げたものしかボリュームをマウントせず、プレイブックに見えるのはジョブが持ち込むファイルと
 イメージの中身です。ボリュームの SSH 鍵や vars ファイルは `mounts` で渡すか、イメージまたはフォームの認証情報に置きます。
 
-**Node RTE からのアップグレード。** 7.8.0 までのチャートは Node RTE を実行し、すべてのジョブがアプリのボリューム上のそのコンテナーで動いていました。
+**Node ランナーからのアップグレード。** 7.8.0 までのチャートは Node ランナーを実行し、すべてのジョブがアプリのボリューム上のそのコンテナーで動いていました。
 リポジトリの外にあるそのボリュームのファイルを読んでいたプレイブックは、それらをリポジトリかイメージに入れるか、 `mounts` に挙げる必要があります。
-Node RTE を使い続けるには、アップグレードの前に `containers.rte.podPerJob.enabled: false` を設定してください。
+Node ランナーを使い続けるには、アップグレードの前に `containers.rte.podPerJob.enabled: false` を設定してください。
 
 ---
 

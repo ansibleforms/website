@@ -2,7 +2,7 @@
 layout: default
 title: 前提条件
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # 前提条件
@@ -125,4 +125,4 @@ Web 应用面向当前的浏览器构建：Chrome 或 Edge 111、Firefox 114、S
 要服务更多用户，请在负载均衡器后面运行多个控制器节点（`AF_ROLE=controller`，7.8.0 之前为 `app`），并配一个 worker（`AF_ROLE=worker`），由它运行
 调度、备份和其他后台任务；同一时间只有一个 worker 在工作，第二个 worker 会等待接管。它们共享
 数据库、持久化文件夹、`ACCESS_TOKEN_SECRET` 和 `ENCRYPTION_SECRET`。参见 [扩展](production/scaling.html)。要同时运行更多 playbook，
-请运行更多 RTE：参见 [多个 RTE](rte/several.html)。
+请运行更多 RTE：参见 [多个运行器](rte/several.html)。

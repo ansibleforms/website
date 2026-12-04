@@ -3,7 +3,7 @@ layout: default
 title: Ejemplo
 parent: Semilla de configuración
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: bdc1b82107fdcca2cf9514445efd1e0ebe681782
 ---
 
 # Ejemplo
@@ -306,7 +306,7 @@ Un elemento de runner acepta estas claves además de `name`, `type`, `descriptio
 | `project` | El id de proyecto de un runner de Semaphore, el nombre de proyecto de un runner de Rundeck, la carpeta de un runner de Jenkins |
 | `uri`, `ignore_certs`, `ca_bundle` | La dirección y el TLS propios del runner, de antes de la 7.3.0: solo se usan mientras su credencial no tenga `url` |
 
-Los cuatro ajustes `rte_*` son los de la pestaña RTE de la página del runner (consulta [Los ajustes de un RTE](../runners/runner-page.html#the-settings-tab)):
+Los cuatro ajustes `rte_*` son los de la pestaña RTE de la página del runner (consulta [La pestaña Configuración](../runners/runner-page.html#the-settings-tab)):
 prevalecen sobre las mismas variables definidas en el RTE, y un RTE en modo base de datos los ignora. Un valor fuera de su rango hace fallar la
 validación de la semilla.
 

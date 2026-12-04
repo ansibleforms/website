@@ -3,7 +3,7 @@ layout: default
 title: Atualizar para a v7
 parent: Atualizar
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # Atualizar para a v7
@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-O seed lê `RTE_TOKEN` do ambiente da aplicação. Consulte [Runners](runners.html) e [Ambientes de execução](rte/runner/).
+O seed lê `RTE_TOKEN` do ambiente da aplicação. Consulte [Runners](runners.html) e [Runner AnsibleForms](rte/runner/).
 
 {: .warning }
 > **O mesmo contrato para a aplicação e para o RTE** A aplicação resolve as credenciais de uma tarefa e entrega-as ao RTE seladas para

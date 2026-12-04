@@ -2,7 +2,7 @@
 layout: default
 title: 仕組み
 nav_order: 2
-translated_from: b3bbd7bf7c18bbf253511be409e703858911619e
+translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
 ---
 
 # 仕組み
@@ -124,7 +124,7 @@ YAML ファイルから読み取り、自分では何も実行しません。各
 | **ブラウザー** | Vue の Web アプリケーション。フォーム、 [デザイナー](gui/designer-and-git.html) 、ジョブ履歴、設定 |
 | **AnsibleForms サーバー** | フォームを評価し、ジョブを記録し、ワークフローとスケジュールを実行し、各ジョブをそのランナーに渡して追跡し、 [REST API](api/) を提供します |
 | **ランナー** | ジョブの実行場所で、 **接続 > ランナー** で追加します。フォームは `runner: <name>` で 1 つを指定するか、その種類の既定のランナーを使います（ [ランナー](runners.html) を参照） |
-| **RTE コンテナー** | 1 つ以上のランタイム環境コンテナーで、 `AF_ROLE=rte` で起動した同じサーバーです。それぞれが [ansible フォーム](forms/ansible.html) のために、イメージの python ライブラリとコレクションを使って `ansible-playbook` を実行し、出力と最終的なステータスを 1 本の WebSocket でサーバーに返します。データベースの認証情報は持ちません（ [RTE の動作](rte/run.html#how-it-runs-a-job) を参照） |
+| **RTE コンテナー** | 1 つ以上のランタイム環境コンテナーで、 `AF_ROLE=rte` で起動した同じサーバーです。それぞれが [ansible フォーム](forms/ansible.html) のために、イメージの python ライブラリとコレクションを使って `ansible-playbook` を実行し、出力と最終的なステータスを 1 本の WebSocket でサーバーに返します。データベースの認証情報は持ちません（ [Node ランナーのジョブの実行方法](rte/run.html#how-it-runs-a-job) を参照） |
 | **AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins** | テンプレートとジョブ用のランナーです。 [AWX フォーム](forms/awx.html) はジョブテンプレートまたはワークフローテンプレートを起動し、 [Semaphore](forms/semaphore.html) 、 [Rundeck](forms/rundeck.html) 、 [Jenkins](forms/jenkins.html) のフォームはそれぞれのジョブを起動して、サーバーがその出力を追跡します |
 | **MySQL / MariaDB** | ジョブとその出力、ユーザー、認証情報、接続を保持します。読み書きするのはサーバーだけです |
 | **永続フォルダー** | `config.yaml` 、フォームファイル、プレイブック、ログ、バックアップを保持します |
@@ -162,7 +162,7 @@ YAML ファイルから読み取り、自分では何も実行しません。各
 5. **承認** : [`approval`](forms/approval.html) ポイントを持つフォームは、承認者がジョブを受け入れるまで待ちます
 6. **認証情報** : プレイブックの場合、アプリ（RTE ではありません）がフォームの認証情報をデータベースまたは [シークレットストア](secret-stores/) から読み取ります
 7. **実行** : ジョブはそのランナー、つまりフォームが `runner:` で指定したもの、またはその種類の既定のランナーに渡されます。プレイブックの場合、アプリは
-   その RTE 用に封をした認証情報とともに、RTE の WebSocket 経由でジョブを送り、RTE が `ansible-playbook` を実行します（ [RTE の動作](rte/run.html#how-it-runs-a-job) を参照）。
+   その RTE 用に封をした認証情報とともに、RTE の WebSocket 経由でジョブを送り、RTE が `ansible-playbook` を実行します（ [Node ランナーのジョブの実行方法](rte/run.html#how-it-runs-a-job) を参照）。
    テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins が実行します。 [ワークフロー](workflows/) はそのノードを、それぞれ
    専用のランナー上の個別のジョブとして実行します
 8. **追跡** : サーバーは届いた出力をデータベースに保存します。プレイブックの場合は RTE がソケット経由で送り、それ以外は

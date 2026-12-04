@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Instalacja
 nav_order: 3
-translated_from: d178cc481311c66fba52c62ac7bf5841b5f83316
+translated_from: 2ad2c0777b65ec393de809bd19b18a0ce4a47d04
 ---
 
 # Docker
@@ -232,7 +232,7 @@ podman ps
 
 Aplikacja nasłuchuje na porcie `8000`, przez HTTP, chyba że ustawisz `HTTPS=1`. RTE nie jest publikowane na hoście: łączy się z nim tylko aplikacja, wewnątrz
 sieci. `--stop-timeout 30` daje RTE czas, aby przy zatrzymaniu pozwolić działającym playbookom się zakończyć (zobacz
-[Uruchamianie RTE](../rte/run.html), gdzie opisano ustawienia RTE i budowanie własnego RTE).
+[Runner Node](../rte/run.html), gdzie opisano ustawienia RTE i budowanie własnego RTE).
 
 ---
 

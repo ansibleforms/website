@@ -2,7 +2,7 @@
 layout: default
 title: Requisitos previos
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # Requisitos previos
@@ -125,4 +125,4 @@ Por defecto, un contenedor de AnsibleForms ejecuta a la vez la interfaz web del 
 Para atender a más usuarios, ejecuta varios nodos del controlador detrás de un balanceador de carga (`AF_ROLE=controller`, `app` antes de la 7.8.0) junto a un worker (`AF_ROLE=worker`), que ejecuta las
 programaciones, las copias de seguridad y el resto del trabajo en segundo plano; solo trabaja un worker a la vez, y un segundo espera para tomar el relevo. Comparten
 la base de datos, la carpeta persistente, `ACCESS_TOKEN_SECRET` y `ENCRYPTION_SECRET`. Consulta [Escalado](production/scaling.html). Ejecuta más
-RTE para ejecutar más playbooks a la vez: consulta [Varios RTE](rte/several.html).
+RTE para ejecutar más playbooks a la vez: consulta [Varios runners](rte/several.html).

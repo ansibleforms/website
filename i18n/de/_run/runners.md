@@ -1,17 +1,17 @@
 ---
 layout: default
 title: Runner
-nav_order: 12
+nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
+translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
 ---
 
 # Runner
 {: .no_toc }
 
-Wo Jobs laufen: Laufzeitumgebungs-Container für Playbooks sowie AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins für Templates
+Wo Jobs laufen: der Runner von AnsibleForms, AWX, AAP, Ascender und andere
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ Wo Jobs laufen: Laufzeitumgebungs-Container für Playbooks sowie AWX, AAP, Ascen
 
 ---
 
-Für Administratoren: Fügen Sie die Runner hinzu, auf denen Ihre Jobs laufen, wählen Sie den Standard jedes Typs, geben Sie die RTEs frei, die um Beitritt bitten, und testen Sie sie.
+Für Administratoren: Fügen Sie die Runner hinzu, auf denen Ihre Jobs laufen, wählen Sie den Standard jedes Typs, geben Sie die Runner frei, die um Beitritt bitten, und testen Sie sie.
 
 ---
 
@@ -27,12 +27,9 @@ Für Administratoren: Fügen Sie die Runner hinzu, auf denen Ihre Jobs laufen, w
 
 | Seite | Inhalt |
 |---|---|
-| [Die Seite Runner](runners/list.html) | Die Liste der Runner, einen hinzufügen, einen ein- oder ausschalten, und der Standard jedes Typs |
 | [Runner-Typen](runners/types.html) | Die Produkte, die ein Runner sein kann, ihre Adresse und Anmeldung |
-| [Registrierung](runners/list.html#asking-to-join) | Wie eine RTE um Beitritt bittet und freigegeben wird, Beitrittstoken für unbeaufsichtigte Installationen und der Datenbankmodus |
-| [Die Seite eines Runners](runners/runner-page.html) | Die Tabs eines Runners, Modus und Verbindung einer RTE und Verbindung testen |
-| [Wer Runner verwaltet](runners/list.html#who-may-add-one) | Wer Runner hinzufügen, ändern und testen darf |
-
+| [Einen Runner hinzufügen](runners/list.html) | Wer einen hinzufügen darf, die Liste, der Standard jedes Typs und die Freigabe eines Runners, der beitreten will |
+| [Runner-Einstellungen](runners/runner-page.html) | Die Tabs eines Runners, die Einstellungen des AnsibleForms-Runners und Verbindung testen |
 
 ---
 
@@ -43,15 +40,15 @@ Der Typ eines Formulars bestimmt, welchen Runner-Typ es braucht:
 
 | Formulartyp | Läuft auf einem Runner vom Typ | Was läuft |
 |---|---|---|
-| `ansible` | RTE | Ein Playbook, in einem Laufzeitumgebungs-Container |
+| `ansible` | AnsibleForms | Ein Playbook, in einem Container einer Laufzeitumgebung |
 | `awx`, `aap`, `ascender` | AWX (die Varianten AWX, AAP und Ascender) | Ein Job- oder Workflow-Template |
 | `semaphore` | Semaphore | Ein Semaphore UI-Template |
 | `rundeck` | Rundeck | Ein Rundeck-Job |
 | `jenkins` | Jenkins | Ein Jenkins-Job |
 
 Ein Formular vom Typ `workflow` oder `subform` hat keinen eigenen Runner: Jeder Knoten eines [Workflows](workflows/) wählt seinen eigenen. Ein Knoten
-mit `runner:` läuft auf diesem Runner (einer RTE oder einem Template oder Job auf AWX, Semaphore, Rundeck oder Jenkins), jeder andere auf
-der Standard-RTE, sodass die Knoten eines Jobs auf verschiedenen Runnern laufen können. Das Formular `multistep`, seit 7 veraltet und
+mit `runner:` läuft auf diesem Runner (dem von AnsibleForms oder einem Template oder Job auf AWX, Semaphore, Rundeck oder Jenkins), jeder andere
+auf dem Standard-Runner vom Typ AnsibleForms, sodass die Knoten eines Jobs auf verschiedenen Runnern laufen können. Das Formular `multistep`, seit 7 veraltet und
 durch Workflows ersetzt, funktioniert genauso: Jeder seiner Schritte läuft auf dem Runner, den sein eigener Typ braucht.
 
 Ein Formular wählt seinen Runner auf eine von zwei Arten:

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
+translated_from: 56f8c5f939cdc17b120d897edacb82a8ad793e96
 ---
 
 # Projektant

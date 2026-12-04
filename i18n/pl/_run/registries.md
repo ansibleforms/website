@@ -1,17 +1,19 @@
 ---
 layout: default
 title: Rejestry
-nav_order: 10.5
-has_children: true
-has_toc: false
+parent: Środowiska uruchomieniowe
+nav_order: 4
 permalink: /registries.html
-translated_from: 70b8bd5400fa60da18f7533caf5fff5635ea1e60
+redirect_from:
+  - /registries/list.html
+  - /registries/registry-page.html
+translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
 ---
 
 # Rejestry
 {: .no_toc }
 
-Rejestry kontenerów, do których wypychane są środowiska uruchomieniowe
+Gdzie obrazy środowisk uruchomieniowych są wypychane i skąd są pobierane
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,15 +22,6 @@ Rejestry kontenerów, do których wypychane są środowiska uruchomieniowe
 ---
 
 Dla administratorów: od 7.9.0 nazwij rejestry kontenerów, do których środowiska uruchomieniowe Projektanta są wypychane i z których są pobierane.
-
----
-
-## W tej sekcji
-
-| Strona | Czego dotyczy |
-|---|---|
-| [Strona rejestrów](registries.html#the-list) | Lista rejestrów, jej kolumny i okno, które dodaje nowy |
-| [Strona rejestru](registries.html#a-registrys-page) | Karty rejestru, środowiska uruchomieniowe, które go wskazują, Testuj połączenie i Usuń |
 
 ---
 
@@ -53,7 +46,7 @@ rejestru, a **Testuj połączenie** również go nie sprawdza.
 Poświadczenie **Rejestr kontenerów** to wyłącznie login: użytkownik i jego hasło lub token, bez adresu. Adres przechowuje rejestr,
 więc jeden login może obsługiwać kilka rejestrów tej samej usługi. Rejestr nie ma własnego sekretu.
 
-[Środowisko uruchomieniowe](rte/designer.html#build-it-in-the-designer) wskazuje swój rejestr po nazwie, ze ścieżką obrazu w nim i jego tagiem:
+[Środowisko uruchomieniowe](rte/designer.html) wskazuje swój rejestr po nazwie, ze ścieżką obrazu w nim i jego tagiem:
 
 ```yaml
 runner_rte:
@@ -66,6 +59,94 @@ runner_rte:
 
 Budowanie wypycha obraz pod adres rejestru loginem jego poświadczenia i przekazuje builderowi jego kontrolę TLS. Zadanie formularza,
 który wskazuje to środowisko uruchomieniowe (`executionEnvironment`), pobiera obraz z tego samego rejestru, tym samym loginem.
+
+---
+
+## Lista
+
+Strona w **Połączenia > Rejestry** wyświetla każdy rejestr z tymi kolumnami:
+
+| Kolumna | Znaczenie |
+|---|---|
+| Włączone | Czy budowania i zadania mogą go używać, zobacz [Wyłączanie rejestru](#turning-a-registry-off) |
+| Nazwa | Jak odwołuje się do niego środowisko uruchomieniowe, przez `registry: { name: <name> }` |
+| Adres | Jego host, z portem i ścieżką, jeśli je ma |
+| Opis | Do czego służy |
+
+**Kolumny** dodaje **Używane przez**, domyślnie wyłączoną: ile środowisk uruchomieniowych go wskazuje (zobacz [Używane przez](#used-by)).
+Żadna kolumna nie pokazuje użytkownika ani hasła: login należy do jego poświadczenia, w **Połączenia > Poświadczenia**.
+
+---
+
+## Dodawanie rejestru
+
+**Dodaj rejestr** otwiera okno w trzech krokach, tak jak okno runnera.
+
+| Krok | Pola |
+|---|---|
+| Rejestr | **Nazwa** i **Opis**. Nazwa jest wymagana i unikalna |
+| Połączenie | **Adres**, wymagany: `registry.example.com`, `ghcr.io/myorg`. **Kontrola TLS**, włączona: wyłącz ją dla certyfikatu samopodpisanego |
+| Poświadczenia | **Poświadczenie**, opcjonalne: poświadczenie typu **Rejestr kontenerów**. Tylko takie są proponowane; brak dla rejestru publicznego |
+
+W kroku **Poświadczenia** **Dodaj poświadczenie** otwiera okno nowego poświadczenia typu **Rejestr kontenerów** (zobacz
+[Strona poświadczeń](credentials/list.html)) i wybiera je po zapisaniu, więc rejestr i jego login można dodać za jednym razem.
+To poświadczenie prosi o użytkownika i jego **Hasło lub token**, bez adresu.
+
+---
+
+## Menu wiersza
+
+Wiersz otwiera własną stronę rejestru, a jego menu oferuje:
+
+| Akcja | Co robi |
+|---|---|
+| Edytuj | Otwiera jego stronę |
+| Testuj połączenie | Loguje się do API v2 rejestru loginem jego poświadczenia i mówi, czy się udało |
+| Włącz lub Wyłącz | Włącza go lub wyłącza od razu, zależnie od stanu |
+| Usuń | Usuwa rejestr po potwierdzeniu. Odrzucane, dopóki wskazuje go środowisko uruchomieniowe; jego poświadczenie zostaje |
+
+---
+
+## Strona rejestru
+
+Strona rejestru pokazuje kroki jego okna jako karty, a do tego środowiska uruchomieniowe, które go wskazują:
+
+| Karta | Co zawiera |
+|---|---|
+| Szczegóły | **Nazwę**, tę, którą podaje `registry` środowiska uruchomieniowego, **Opis**, **Adres** i **Kontrolę TLS**, a potem **Włączone** |
+| Poświadczenia | **Poświadczenie**, którym się loguje, czyli poświadczenie z Połączenia > Poświadczenia typu **Rejestr kontenerów**, albo brak dla rejestru publicznego |
+| Używane przez | Środowiska uruchomieniowe do niego wypychane, z liczbą na karcie, zobacz [Używane przez](#used-by) |
+
+Każda karta ma własny adres, np. `/settings/registries/<id>/used-by`, więc link lub zakładka ją otwiera. Wyszukiwanie w wierszu tytułu
+zawęża wszystkie karty naraz. Rejestr przechowywany w [repozytorium git](repositories/config-as-code.html) pokazuje to repozytorium
+na górze karty **Szczegóły**.
+
+**Włączone** i **Kontrola TLS** są polami jak pozostałe: oznaczają stronę jako zmienioną i są zapisywane przez **Zapisz**. Na karcie
+**Poświadczenia** **Dodaj poświadczenie** tworzy nowe poświadczenie typu **Rejestr kontenerów** i je wybiera. Hasło lub token po zapisaniu
+nigdy nie jest już pokazywane: zmień je na poświadczeniu.
+
+---
+
+## Używane przez
+
+Karta **Używane przez** wymienia środowiska uruchomieniowe Projektanta, których `registry` wskazuje ten rejestr.
+
+Wiersz otwiera to środowisko uruchomieniowe w Projektancie. Gdy nie ma żadnego, karta mówi
+**Żadne środowisko uruchomieniowe nie jest wypychane do tego rejestru**. Dopóki wymienia choć jedno, rejestru nie można usunąć.
+
+---
+
+## Testuj połączenie i Usuń
+
+Przyciski w prawym górnym rogu działają na rejestrze w zapisanej postaci.
+
+**Testuj połączenie** wysyła żądanie do API v2 rejestru, `https://<host>/v2/`, z użytkownikiem i hasłem lub tokenem jego poświadczenia.
+Od rejestru, który prosi o token, najpierw pobierany jest token tym loginem. Bez poświadczenia wystarczy, że rejestr
+odpowiada na swoim API. Komunikat mówi **&lt;name&gt;: połączenie działa poprawnie** albo podaje, dlaczego się nie udało: `the registry refused the login`
+lub `the registry needs a login: choose its credential`. Gdy **Kontrola TLS** jest wyłączona, certyfikat nie jest sprawdzany.
+
+**Usuń** najpierw pyta, potem usuwa rejestr i wraca do listy. Jest odrzucane, dopóki wskazuje go środowisko uruchomieniowe, i wymienia
+każde z nich. Jego poświadczenie zostaje w **Połączenia > Poświadczenia**. Obok nich **Zapisz** zapisuje karty Szczegóły i Poświadczenia.
 
 ---
 

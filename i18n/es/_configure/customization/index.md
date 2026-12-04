@@ -5,7 +5,7 @@ nav_order: 9
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 5b17f8a7d6426c911d68d3b832f3dd2368f49aa8
+translated_from: 8717ce3c1c2a1c083fe12a9d6c415dd7e7babb06
 ---
 
 # Variables de entorno
@@ -43,7 +43,7 @@ Las variables que lee un RTE, como `AF_ROLE`, `RTE_MODE`, `CONTROLLER_URL` o `RT
 controlador no las usa, así que defínelas en el entorno donde se ejecuta el RTE. Las variables `RTE_*` que lee el propio controlador,
 `RTE_QUEUE_MINUTES` y `RTE_FILES_MAX_MB`, son la excepción y siguen en las páginas. Cuatro variables del RTE, `RTE_MAX_JOBS`,
 `RTE_CACHE_MB`, `RTE_FILES` y `RTE_DRAIN_SECONDS`, se pueden definir por RTE en su página de runner, donde un valor gana a la
-variable (consulta [La configuración de un RTE](../runners/runner-page.html#the-settings-tab)).
+variable (consulta [La pestaña Configuración](../runners/runner-page.html#the-settings-tab)).
 
 Con [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` las páginas solo muestran los valores y se rechaza el guardado. Úsalo
 cuando el entorno se declara en un manifiesto, como se describe en [Edición y auditoría](../seed/environment-and-audit.html).

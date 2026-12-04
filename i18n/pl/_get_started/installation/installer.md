@@ -3,7 +3,7 @@ layout: default
 title: Instalator
 parent: Instalacja
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # Instalator
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 Odcisk to pierwsze 8 cyfr szesnastkowych SHA-256 tokenu Runnera, `RTE_TOKEN`, który jest przechowywany w pliku
-`.env` folderu (`rte.env` dla [instalacji natywnej](native.html)). Zobacz [Zatwierdzanie RTE](../runners/list.html#approving-a-runner). Z `--join` Runner jest zatwierdzany od razu:
+`.env` folderu (`rte.env` dla [instalacji natywnej](native.html)). Zobacz [Zatwierdzanie runnera](../runners/list.html#approving-a-runner). Z `--join` Runner jest zatwierdzany od razu:
 zarejestrował się sam i jest widoczny jako połączony w **Połączenia > Runnery**.
 
 Przychodzący Runner udostępnia swoje gniazdo przez HTTPS. Instalator tworzy certyfikat samopodpisany dla adresu, pod którym sięga do niego AnsibleForms,

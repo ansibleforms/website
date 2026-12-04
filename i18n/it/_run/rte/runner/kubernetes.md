@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Kubernetes
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 2
-translated_from: 46714cc51511fd7feeb17f2890608fc3215b9342
+parent: Runner AnsibleForms
+nav_order: 4
+translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
 ---
 
-# L'RTE Runner su Kubernetes
+# Il runner su Kubernetes
 {: .no_toc }
 
 Esegui il Runner in un cluster, ogni job in un pod proprio
@@ -38,11 +37,11 @@ profilo seccomp `RuntimeDefault`, nessuna escalation dei privilegi e tutte le ca
 
 ## Con Helm
 
-Il chart di AnsibleForms esegue il Runner per impostazione predefinita, come RTE del pod del server e nella sua [modalità runner](../../installation/kubernetes.html#a-runner-on-kubernetes).
+Il chart di AnsibleForms esegue il Runner per impostazione predefinita, come runner del pod del server e nella sua [modalità runner](../../installation/kubernetes.html#a-runner-on-kubernetes).
 
 | Valore | Cosa fa |
 |---|---|
-| `containers.rte.podPerJob.enabled` | `true` (il valore predefinito) esegue l'RTE Runner, ogni job in un pod proprio; `false` l'RTE Node |
+| `containers.rte.podPerJob.enabled` | `true` (il valore predefinito) esegue il Runner, ogni job in un pod proprio; `false` il runner Node |
 | `containers.rte.podPerJob.image` | L'immagine del Runner, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, alla versione dell'app |
 | `containers.rte.podPerJob.mounts` | Percorsi dei volumi del Runner nel pod di ogni job: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.image` | L'immagine che eseguono i pod dei job, l'`RTE_IMAGE` del Runner |
@@ -85,9 +84,9 @@ dei job prendono gli `imagePullSecrets` della release. Il [README](https://githu
 il job porta e ciò che contiene la sua immagine. La chiave SSH o i file di vars di un volume lo raggiungono tramite `mounts`, oppure
 stanno nell'immagine o nelle credenziali del modulo.
 
-**Aggiornare dall'RTE Node.** Un chart fino alla 7.8.0 eseguiva l'RTE Node, ogni job nel suo container sul volume dell'app. Un playbook
+**Aggiornare dal runner Node.** Un chart fino alla 7.8.0 eseguiva il runner Node, ogni job nel suo container sul volume dell'app. Un playbook
 che leggeva file da quel volume fuori dal suo repository ne ha bisogno nel suo repository o nella sua immagine, o elencati in `mounts`.
-Imposta `containers.rte.podPerJob.enabled: false` prima dell'aggiornamento per tenere l'RTE Node.
+Imposta `containers.rte.podPerJob.enabled: false` prima dell'aggiornamento per tenere il runner Node.
 
 ---
 

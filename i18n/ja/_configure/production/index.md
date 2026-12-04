@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
 ---
 
 # 本番環境での運用
@@ -55,5 +55,5 @@ translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
 | [リバースプロキシ](reverse-proxy.html) | Nginx、Traefik、Apache の背後で、ルートまたはサブパスの下に AnsibleForms を公開します |
 | [バックアップ](backups.html) | 夜間バックアップ、その内容、リストア、ほかに保持すべきもの |
 | [ログ](logs.html) | ログファイル、syslog、監査証跡、ジョブと監査エントリの保持期間 |
-| [スケーリング](scaling.html) | ワーカーを伴う複数のアプリノード。RTE には専用のセクション [ランタイム環境](../rte/runner/) があります |
+| [スケーリング](scaling.html) | ワーカーを伴う複数のアプリノード。RTE には専用のセクション [AnsibleForms ランナー](../rte/runner/) があります |
 | [監視](monitoring.html) | ヘルスプローブ、Prometheus メトリクス、ステータスページ |

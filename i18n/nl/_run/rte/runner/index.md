@@ -1,18 +1,19 @@
 ---
 layout: default
-title: RTE Runner
-parent: RTE
-nav_order: 7
+title: AnsibleForms-runner
+nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
-translated_from: 7352f5bbafd12ad47ca9a215ba06cc5fe77b7bc3
+redirect_from:
+  - /rte/
+translated_from: 568d3f3c935a3953cd97585e0c6fa7a3118c840a
 ---
 
-# De RTE Runner in Go
+# De AnsibleForms-runner
 {: .no_toc }
 
-Een Runner in Go die elke job in een eigen container draait
+De eigen runner van AnsibleForms, in Go: elke job in een eigen container
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,71 +21,95 @@ Een Runner in Go die elke job in een eigen container draait
 
 ---
 
-Voor beheerders: wat de RTE Runner is, hoe hij verschilt van de Node-RTE, en waar je hem draait.
+Voor beheerders: wat de eigen runner van AnsibleForms is, waar hij draait, en waar hij aan mag komen.
 
 | Pagina | Wat er aan bod komt |
 |---|---|
+| [Modi](../modes.html) | Uitgaand, inkomend of database: wie de verbinding opent, de spool, de bestanden van de job |
+| [Instellingen](settings.html) | Elke omgevingsvariabele die hij leest, en haar standaardwaarde |
 | [Docker en Podman](docker.html) | Hem draaien op een containerhost, vanuit zijn image of als statische binary |
 | [Kubernetes](kubernetes.html) | Hem draaien in een cluster, elke job in een eigen pod, en de Role die hij nodig heeft |
-| [Instellingen](settings.html) | Elke omgevingsvariabele die hij leest, en haar standaardwaarde |
+| [Meerdere runners](../several.html) | Capaciteit, meerdere runners, en wat er gebeurt als er een stopt of uitvalt |
+| [Een ander datacenter](../another-datacenter.html) | Een runbook: een runner toevoegen in een tweede datacenter, van een kale host tot de eerste job |
+| [De Node-runner](../run.html) | De eerste runner, geschreven in Node.js: verouderd, en verwijderd in 8.0 |
 
 ---
 
 ## Wat het is
 
-De RTE Runner is een product op zich, [ansibleforms/runner](https://github.com/ansibleforms/runner): de RTE overgezet naar Go.
+AnsibleForms draait geen playbook in de controller-container: de job van een `ansible`-formulier of een workflow gaat naar een
+[runner](../../runners.html) van het type AnsibleForms.
 
-Hij wordt lid van de controller zoals een RTE dat doet en draait de playbooks en workflows die de controller hem geeft. Anders dan de Node-RTE
-draait hij geen playbook in zijn eigen container: elke job draait in een nieuwe, eigen container, op Docker, Podman of Kubernetes, die wordt
-verwijderd zodra de job eindigt.
+Die runner is de Runner, een product op zich, [ansibleforms/runner](https://github.com/ansibleforms/runner), geschreven in Go. Hij
+wordt lid van de controller en draait de playbooks en workflows die de controller hem geeft, elk in een nieuwe, eigen container, op Docker,
+Podman of Kubernetes, die wordt verwijderd zodra de job eindigt. De container draait het image van een [runtime-omgeving](../../runtime-environments.html).
 
-Hij spreekt alleen de socketmodi: `outbound` en `inbound` (zie [Modi](../modes.html)). De verouderde databasemodus blijft tot 8.0 op de
-Node-RTE. Een RTE die nog in databasemodus draait, gaat eerst naar een socketmodus, zoals [Database (verouderd)](../modes.html#database-deprecated) laat zien.
+Hij praat met de controller over één WebSocket en bevat geen databasereferenties ([`RTE_MODE`](settings.html#the-controller)
+`outbound` of `inbound`, zie [Modi](../modes.html)). De verouderde databasemodus blijft tot 8.0 op de [Node-runner](../run.html): een
+runner die nog in databasemodus draait, gaat eerst naar een socketmodus, zoals [Database (verouderd)](../modes.html#database-deprecated) laat zien.
+
+---
+
+## Wie hem start
+
+De runner is een langdraaiende container of service die je zelf draait, naast de controller of in een ander netwerk.
+
+| Hoe je AnsibleForms draait | Wie de runner start |
+|---|---|
+| [Docker Compose](../../installation/docker-compose.html) | De service `rte` van `docker-compose.yml`, naast `app` en `mysqldb`. De configuratie-seed declareert hem als de standaardrunner `rte`, inkomend, op `http://rte:8000` |
+| [Helm-chart](../../installation/kubernetes.html) | Kubernetes, in de pod van de controller (`containers.rte`). De controller belt hem op `127.0.0.1`, inkomend, en de seed van de chart declareert hem als de standaardrunner (zie [Kubernetes](kubernetes.html#with-helm)) |
+| [Het installatieprogramma](../../installation/installer.html) | Docker Compose of de Helm-chart zoals hierboven, of een eigen runner op een server, die vraagt om lid te worden en wacht op de goedkeuring van een admin |
+| `docker run` of `podman run` | Jij, zoals [Docker en Podman](docker.html) laat zien, op elke host die de controller bereikt, of die de controller bereikt |
+
+De container-engine is van jou: Docker of Podman op de host, of je Kubernetes-cluster, door jou geïnstalleerd en bijgehouden. De
+controller praat er nooit mee: alleen de runner doet dat, via de socket van de engine of de Kubernetes-API, om de containers van zijn jobs te starten.
 
 ---
 
 ## Hoe het werkt
 
-De controller geeft elke job aan een van zijn Runners, met de bestanden van het playbook en de referenties van de job voor hem verzegeld.
+De controller geeft elke job aan een van zijn runners, met de bestanden van het playbook en de referenties van de job voor hem verzegeld.
 
-1. **De container van de job** : de Runner start een container van [`RTE_IMAGE`](settings.html) voor de job, en schrijft de job op
-   zijn stdin: zijn bestanden, extra vars en geheimen
-2. **De run** : in die container draait de eigen binary van de Runner het playbook met de ansible-core van het image, met zijn inventaris,
+1. **De container van de job** : de runner start een container van het image van de job (zie [Een image per job](#an-image-per-job)), en
+   schrijft de job op zijn stdin: zijn bestanden, extra vars en geheimen
+2. **De run** : in die container draait de eigen binary van de runner het playbook met de ansible-core van het image, met zijn inventaris,
    referenties, limit en extra vars
-3. **De uitvoer** : de uitvoer, de events en het einde van de job komen terug als genummerde regels, die de Runner leest als de logs van de
+3. **De uitvoer** : de uitvoer, de events en het einde van de job komen terug als genummerde regels, die de runner leest als de logs van de
    container en naar de controller stuurt, met zijn geheimen gemaskeerd
 4. **Het einde** : de container wordt verwijderd zodra de job eindigt. Een afbreking stopt de container
 
-Niets wordt gedeeld op het netwerk of op een schijf tussen de Runner en zijn jobs. Een herstarte Runner vindt de containers van zijn jobs terug
+Niets wordt gedeeld op het netwerk of op een schijf tussen de runner en zijn jobs. Een herstarte runner vindt de containers van zijn jobs terug
 en leest verder waar hij stopte, en wat de controller nog niet had opgeslagen, wordt na een herverbinding opnieuw gestuurd.
 
 ---
 
 ## Pauzeren en hervatten
 
-Vanaf Runner 7.10.0 kan een playbookjob gepauzeerd en hervat worden op Docker, Podman en Kubernetes, zoals op de Node-RTE.
+Vanaf Runner 7.10.0 kan een playbookjob gepauzeerd en hervat worden op Docker, Podman en Kubernetes, zoals op de Node-runner.
 
 Een pauze laat het playbook de taak afmaken die het draait en houdt het vast voor de volgende, met zijn proces in leven, tot een hervatting
-het laat doorgaan. De Runner bewaart zijn pauzes over een herstart heen, en een playbook waarvan een herstart de container verloor, hervat bij
+het laat doorgaan. De runner bewaart zijn pauzes over een herstart heen, en een playbook waarvan een herstart de container verloor, hervat bij
 zijn eerste onafgemaakte taak.
 
 Een pauze bereikt niet elke job:
 
-- Op Kubernetes kan een job die vóór de upgrade van de Runner naar 7.10.0 startte, niet gepauzeerd worden
-- Een pauze die een job niet kan bereiken, wordt door de Runner gelogd, en de job draait door
+- Op Kubernetes kan een job die vóór de upgrade van de runner naar 7.10.0 startte, niet gepauzeerd worden
+- Een pauze die een job niet kan bereiken, wordt door de runner gelogd, en de job draait door
+
+Wie een job mag pauzeren, en wat een pauze met een workflow doet, staat beschreven in [Jobs pauzeren](../../jobs/pausing.html).
 
 ---
 
 ## Modi en engines
 
-Twee instellingen bepalen een Runner: hoe hij de controller ontmoet, en wat de containers van zijn jobs draait.
+Twee instellingen bepalen een runner: hoe hij de controller ontmoet, en wat de containers van zijn jobs draait.
 
 | `RTE_MODE` | Hoe hij lid wordt |
 |---|---|
-| `outbound` (standaard) | Hij belt de controller en houdt één socket open: geen poort te openen aan de kant van de Runner |
-| `inbound` | De controller belt hem: voor een Runner die de controller kan bereiken, maar niet andersom |
+| `outbound` (standaard) | Hij belt de controller en houdt één socket open: geen poort te openen aan de kant van de runner |
+| `inbound` | De controller belt hem: voor een runner die de controller kan bereiken, maar niet andersom |
 
-| `RTE_ENGINE` | Wat de Runner nodig heeft |
+| `RTE_ENGINE` | Wat de runner nodig heeft |
 |---|---|
 | `docker` | De Docker-socket gekoppeld (`RTE_ENGINE_SOCKET` of `DOCKER_HOST` als hij elders staat) |
 | `podman` | De Podman-socket gekoppeld (`RTE_ENGINE_SOCKET` of `CONTAINER_HOST` als hij elders staat) |
@@ -92,67 +117,65 @@ Twee instellingen bepalen een Runner: hoe hij de controller ontmoet, en wat de c
 
 Zonder `RTE_ENGINE` kiest hij `kubernetes` als hij in een pod draait, anders `docker`.
 
-Een Runner wordt lid zoals een RTE: hij vraagt om lid te worden en wacht op de goedkeuring van een admin, of een [jointoken](../../runners/list.html#join-tokens)
-keurt hem meteen goed (zie [Registratie](../../runners/list.html#asking-to-join)).
-
----
-
-## Het image van de jobs
-
-Een job draait in het image dat `RTE_IMAGE` noemt, standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, tenzij zijn formulier een ander noemt.
-
-Het image brengt python en ansible-core mee, en de collecties en bibliotheken die de playbooks gebruiken. De Runner zelf brengt geen van beide:
-hij is één kleine binary, zonder Node.js of Python. Een ander van de [RTE-images](../images.html), of een eigen image met python en
-ansible-core, werkt ook: bouw het zoals [Je eigen RTE bouwen](../images.html#build-your-own-rte) laat zien.
+Een runner vraagt om lid te worden en wacht op de goedkeuring van een admin, of een [jointoken](../../runners/list.html#join-tokens) keurt hem meteen goed
+(zie [Vragen om lid te worden](../../runners/list.html#asking-to-join)).
 
 ---
 
 ## Een image per job
 
-Vanaf 7.9.0 mag een job in een ander image draaien, dat de controller met de job meestuurt en dat de Runner ophaalt voordat hij de job start.
+Een job draait in het image van een runtime-omgeving, `RTE_IMAGE` tenzij zijn formulier of de pagina van de runner een ander noemt.
 
-Het image is het image dat zijn formulier noemt met `executionEnvironment`, anders het **Standaardimage** van de runner op
-[zijn pagina](../../runners/runner-page.html#the-settings-tab), anders `RTE_IMAGE`. De controller biedt alleen zijn toegestane images aan: een
-formulier noemt `rte-full`, `rte-core` of een runtime-omgeving van de Designer met een geslaagde build (zie
-[Zijn runtime-omgeving](../../forms/ansible.html#its-runtime-environment)).
-
-Twee instellingen van de Runner kiezen en beperken de images waarin zijn jobs draaien:
-
-| Variabele | Wat ze doet |
-|---|---|
-| `RTE_IMAGE` | Het image van een job die er geen noemt (het **Standaardimage** van de runnerpagina wint ervan) |
-| `RTE_IMAGES_ALLOWED` | Patronen van de images die een job mag noemen, gescheiden door komma's, `*` voor elke tekst (`ghcr.io/myteam/*`); leeg: alle |
-
-De Runner vertrouwt de controller met de playbooks die hij draait, dus standaard neemt hij elk image dat de controller stuurt. `RTE_IMAGES_ALLOWED`
-voegt een controle toe aan de kant van de Runner, voor een controller die gedeeld of minder vertrouwd is: een patroon moet het hele image
-dekken, slashes inbegrepen, en de Runner weigert een job waarvan geen patroon het image dekt, met de naam van het image.
-
-Een privé-image wordt opgehaald met de aanmelding van zijn [registry](../../registries.html), verzegeld meegestuurd met de job, gebruikt voor
-die ene pull en nooit aan de job gegeven. Op Kubernetes halen de pods van de jobs het op met de secrets die `RTE_IMAGE_PULL_SECRETS` noemt.
+Het image brengt python, ansible-core en de collecties mee; de runner zelf is één kleine binary, zonder Node.js of Python.
+[Een image per job](../job-image.html) beschrijft hoe het image wordt gekozen, hoe `RTE_IMAGES_ALLOWED` de images beperkt die een runner aanneemt,
+en hoe een privé-image wordt opgehaald.
 
 ---
 
-## Naast de Node-RTE
+## De beveiligingsgrens
 
-Voor de controller zijn het allebei runners van het type RTE, en een controller kan van elk enkele hebben.
+De runner draait code die formulierauteurs hebben geschreven, dus hij is gebouwd om zo weinig mogelijk te bevatten:
 
-| | Node-RTE | RTE Runner |
+* **Alleen zijn token** : de runner bevat geen databasereferenties en geen `ENCRYPTION_SECRET`. Hij neemt geen aanroep aan behalve de socket van
+  de controller, met zijn token, en heeft geen gebruikers, geen aanmelding en geen webpagina's. Over de socket kan hij alleen de jobs draaien die de controller hem stuurt,
+  erover rapporteren en om hun bestanden vragen: hij kan geen job aanmaken, geen andere job lezen en geen referenties uitdelen
+* **Verzegelde geheimen** : de runner leest nooit de tabel met referenties of een secret store. Hij krijgt de geheimen van de jobs die hij draait,
+  verzegeld voor alleen zijn token en dat job-id, zodat een bundel die voor een andere runner of een andere job bedoeld is niet opengaat, en een gewijzigde byte
+  wordt geweigerd
+* **Een gecontroleerde verbinding** : bij uitgaand controleert de runner het certificaat van de controller. Bij inkomend via HTTPS pint de controller het
+  eigen certificaat van de runner wanneer die lid wordt, en belt hem alleen als hij dat certificaat presenteert (zie [Modi](../modes.html#inbound)). Een inkomende
+  runner via gewone HTTP hoort op een privénetwerk, zoals dat van het Docker Compose-project
+* **Geen templates van gebruikers** : {% raw %}een formulierwaarde die `{{`, `{%` of `{#` bevat, bereikt het playbook als een unsafe string{% endraw %}
+  die ansible nooit templatet, tenzij het formulier `allowJinjaInExtravars` instelt, en geen enkele shell draait ooit de opdrachtregel
+* **Niet root** : de runner en zijn jobs draaien als uid 1000, dus een playbook kan doen wat die gebruiker in zijn container kan, en niets meer
+
+Behandel zijn container, de engine-socket die hij vasthoudt, zijn images en zijn omgeving met dezelfde zorg als die van de controller.
+
+---
+
+## Naast de Node-runner
+
+Voor de controller zijn het allebei runners van het type AnsibleForms, en een controller kan van elk enkele hebben.
+
+| | Node-runner | Runner |
 |---|---|---|
 | Geschreven in | Node.js, de AnsibleForms-server met `AF_ROLE=rte` | Go, één statische binary |
 | Modi | `outbound`, `inbound` en `database` (verouderd) | `outbound` en `inbound` |
-| Waar een playbook draait | In de eigen container van de RTE, als kindproces | In een nieuwe container per job, van `RTE_IMAGE` |
+| Waar een playbook draait | In de eigen container van de runner, als kindproces | In een nieuwe container per job, van het image van de job |
 | Wat hij nodig heeft | python en ansible in zijn eigen image | Een Docker- of Podman-socket, of een Role op Kubernetes |
 | Pauzeren en hervatten | Ja | Ja, vanaf 7.10.0, op Docker, Podman en Kubernetes |
 | Image | `ansibleforms-rte-base`, `-core` of `-full` | `ghcr.io/ansibleforms/ansibleforms-rte-runner` |
+
+De Node-runner is verouderd, en wordt in 8.0 samen met de databasemodus verwijderd: [De Node-runner](../run.html) beschrijft hem tot dan.
 
 ---
 
 ## Releases
 
-De versie van de Runner volgt die van AnsibleForms: elke release van de app heeft een Runner van dezelfde versie, vanaf 7.8.0.
+De versie van de runner volgt die van AnsibleForms: elke release van de app heeft een runner van dezelfde versie, vanaf 7.8.0.
 
 Elke release publiceert het image `ghcr.io/ansibleforms/ansibleforms-rte-runner` voor amd64 en arm64, en statische Linux-binary's voor
 amd64 en arm64 met hun `SHA256SUMS`, op de [releases](https://github.com/ansibleforms/runner/releases) van ansibleforms/runner.
 De wijzigingen staan in zijn [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
 
-Een Runner werkt met elke controller met hetzelfde socketcontract, welke release die ook heeft.
+Een runner werkt met elke controller met hetzelfde socketcontract, welke release die ook heeft.

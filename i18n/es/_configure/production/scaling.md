@@ -3,7 +3,7 @@ layout: default
 title: Escalado
 parent: En producción
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # Escalado
@@ -38,7 +38,7 @@ Hasta la 7.7, el rol `controller` se llamaba `app`. Desde la 7.8.0 `AF_ROLE=app`
 
 ## El RTE
 
-El RTE, el entorno de ejecución que ejecuta los playbooks, tiene su propia sección: [Entornos de ejecución](../rte/runner/). Trata cómo un RTE
+El RTE, el entorno de ejecución que ejecuta los playbooks, tiene su propia sección: [Runner de AnsibleForms](../rte/runner/). Trata cómo un RTE
 ejecuta un trabajo, [sus imágenes](../rte/images.html), [cómo ejecutar uno](../rte/run.html), [varios RTE](../rte/several.html) como runners o
 réplicas, y [un RTE en otro centro de datos](../rte/another-datacenter.html).
 

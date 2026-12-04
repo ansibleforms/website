@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Llavor de configuració
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: bdc1b82107fdcca2cf9514445efd1e0ebe681782
 ---
 
 # Exemple
@@ -305,7 +305,7 @@ Un element de runner accepta aquestes claus a més de `name`, `type`, `descripti
 | `project` | L'id de projecte d'un runner Semaphore, el nom de projecte d'un runner Rundeck, la carpeta d'un runner Jenkins |
 | `uri`, `ignore_certs`, `ca_bundle` | L'adreça i el TLS propis del runner, d'abans de la 7.3.0: només es fan servir mentre la seva credencial no conté cap `url` |
 
-Els quatre ajustos `rte_*` són els de la pestanya RTE de la pàgina del runner (vegeu [La configuració d'un RTE](../runners/runner-page.html#the-settings-tab)):
+Els quatre ajustos `rte_*` són els de la pestanya RTE de la pàgina del runner (vegeu [La pestanya Configuració](../runners/runner-page.html#the-settings-tab)):
 guanyen a les mateixes variables definides a l'RTE, i un RTE en mode base de dades els ignora. Un valor fora del seu rang fa fallar la
 validació de la llavor.
 

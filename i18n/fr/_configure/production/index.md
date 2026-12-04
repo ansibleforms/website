@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
 ---
 
 # Exploitation en production
@@ -55,5 +55,5 @@ Chaque thème a sa propre page ; la sécurisation de l'instance est traitée dan
 | [Reverse proxy](reverse-proxy.html) | Publier AnsibleForms derrière Nginx, Traefik ou Apache, à la racine ou sous un sous-chemin |
 | [Sauvegardes](backups.html) | Les sauvegardes nocturnes, leur contenu, les restaurations, et ce qu'il faut conserver d'autre |
 | [Journaux](logs.html) | Les fichiers de journaux, syslog, la piste d'audit, et la conservation des jobs et des entrées d'audit |
-| [Mise à l'échelle](scaling.html) | Plusieurs nœuds d'application avec un worker ; le RTE a sa propre section, [Environnements d'exécution](../rte/runner/) |
+| [Mise à l'échelle](scaling.html) | Plusieurs nœuds d'application avec un worker ; le RTE a sa propre section, [Runner AnsibleForms](../rte/runner/) |
 | [Supervision](monitoring.html) | Les sondes de santé, les métriques Prometheus et la page Statut |

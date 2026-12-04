@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: 安装
 nav_order: 3
-translated_from: d178cc481311c66fba52c62ac7bf5841b5f83316
+translated_from: 2ad2c0777b65ec393de809bd19b18a0ce4a47d04
 ---
 
 # Docker
@@ -232,7 +232,7 @@ podman ps
 
 应用监听端口 `8000`，除非设置 `HTTPS=1`，否则使用 HTTP。RTE 不会发布到主机上：只有应用在
 网络内部连接它。`--stop-timeout 30` 让 RTE 在停止时有时间等待正在运行的 playbook 结束（RTE 的设置以及如何构建
-您自己的 RTE，参见 [运行 RTE](../rte/run.html)）。
+您自己的 RTE，参见 [Node 运行器](../rte/run.html)）。
 
 ---
 

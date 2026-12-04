@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Docker i Podman
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 1
-translated_from: adefbdd29f7fd364ef24321136ac32d8fd3b4873
+parent: Runner AnsibleForms
+nav_order: 3
+translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
 ---
 
-# RTE Runner na Dockerze i Podmanie
+# Runner na Dockerze i Podmanie
 {: .no_toc }
 
 Uruchom Runnera na hoście kontenerów, a jego zadania w kontenerach obok niego
@@ -25,7 +24,7 @@ Runner uruchamia kontener na zadanie przez API silnika, więc potrzebuje gniazda
 1. Wybierz dla niego token o co najmniej 16 znakach jako `RTE_TOKEN`: kontroler przechowa go dla niego, gdy dołączy.
 2. Opcjonalnie przygotuj [token dołączenia](../../runners/list.html#join-tokens) (`afj_...`) jako `RTE_JOIN_TOKEN`: zatwierdza on
    Runnera od razu, za pierwszym razem. Bez niego zatwierdza go admin w **Połączenia > Runnery** (zobacz
-   [Zatwierdzanie RTE](../../runners/list.html#approving-a-runner)).
+   [Zatwierdzanie runnera](../../runners/list.html#approving-a-runner)).
 3. Nadaj mu nazwę przez `RTE_NAME`: bez niej nazywa się `rte-<hostname>-<port>`, co zmienia się z kontenerem.
 
 Kontener każdego zadania uruchamia obraz wskazany przez `RTE_IMAGE`, domyślnie `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: host pobiera go,
@@ -111,7 +110,7 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 ```
 
 Z `CONTROLLER_URL` prosi o dołączenie, a `RTE_URL` to adres, z którym łączy się kontroler. Bez `CONTROLLER_URL` nie wykonuje żadnego wywołania:
-dodaj jego runner w **Połączenia > Runnery**, typ RTE, tryb **Przychodzący**, jak pokazuje [Przychodzący](../modes.html#inbound).
+dodaj jego runner w **Połączenia > Runnery**, typ AnsibleForms, tryb **Przychodzący**, jak pokazuje [Przychodzący](../modes.html#inbound).
 
 ---
 

@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Docker en Podman
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 1
-translated_from: adefbdd29f7fd364ef24321136ac32d8fd3b4873
+parent: AnsibleForms-runner
+nav_order: 3
+translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
 ---
 
-# De RTE Runner op Docker en Podman
+# De runner op Docker en Podman
 {: .no_toc }
 
 Draai de Runner op een containerhost, zijn jobs in containers ernaast
@@ -25,7 +24,7 @@ De Runner start een container per job via de API van de engine, dus hij heeft de
 1. Kies een token voor hem, minstens 16 tekens, als `RTE_TOKEN`: de controller bewaart het voor hem zodra hij lid is.
 2. Heb eventueel een [jointoken](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN`: het keurt de Runner
    de eerste keer meteen goed. Zonder jointoken keurt een admin hem goed onder **Verbindingen > Runners** (zie
-   [Een RTE goedkeuren](../../runners/list.html#approving-a-runner)).
+   [Een runner goedkeuren](../../runners/list.html#approving-a-runner)).
 3. Geef hem een naam met `RTE_NAME`: zonder naam heet hij `rte-<hostname>-<port>`, wat met de container verandert.
 
 De container van elke job draait het image dat `RTE_IMAGE` noemt, standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: de host haalt
@@ -111,7 +110,7 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 ```
 
 Met `CONTROLLER_URL` vraagt hij om lid te worden, en `RTE_URL` is het adres dat de controller belt. Zonder `CONTROLLER_URL` doet hij geen
-aanroep: voeg zijn runner toe onder **Verbindingen > Runners**, type RTE, modus **Inkomend**, zoals [Inkomend](../modes.html#inbound) laat zien.
+aanroep: voeg zijn runner toe onder **Verbindingen > Runners**, type AnsibleForms, modus **Inkomend**, zoals [Inkomend](../modes.html#inbound) laat zien.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Dai sorgenti
 parent: Installazione
 nav_order: 5
-translated_from: 5a30cd6f93473aa6d47bf91aabbe13af37d97127
+translated_from: f8d7c3d162cb292f8bd38038171c2c4c4c17f608
 ---
 
 # Dai sorgenti
@@ -218,7 +218,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-Le impostazioni dell'RTE sono descritte nella pagina [Eseguire un RTE](../rte/run.html). Controlla che PM2 elenchi entrambi i processi:
+Le impostazioni dell'RTE sono descritte nella pagina [Il runner Node](../rte/run.html). Controlla che PM2 elenchi entrambi i processi:
 
 ```bash
 pm2 status

@@ -3,7 +3,7 @@ layout: default
 title: Przykład
 parent: Config seed
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: bdc1b82107fdcca2cf9514445efd1e0ebe681782
 ---
 
 # Przykład
@@ -305,7 +305,7 @@ Element runnera przyjmuje te klucze oprócz `name`, `type`, `description`, `cred
 | `project` | Id projektu runnera Semaphore, nazwa projektu runnera Rundeck, folder runnera Jenkins |
 | `uri`, `ignore_certs`, `ca_bundle` | Własny adres i TLS runnera sprzed wersji 7.3.0: używane tylko, dopóki jego poświadczenie nie zawiera `url` |
 
-Cztery ustawienia `rte_*` to ustawienia karty RTE na stronie runnera (zobacz [Ustawienia RTE](../runners/runner-page.html#the-settings-tab)):
+Cztery ustawienia `rte_*` to ustawienia karty RTE na stronie runnera (zobacz [Karta Ustawienia](../runners/runner-page.html#the-settings-tab)):
 wygrywają z tymi samymi zmiennymi ustawionymi na RTE, a RTE w trybie bazy danych je ignoruje. Wartość spoza zakresu powoduje niepowodzenie
 walidacji seeda.
 

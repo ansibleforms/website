@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
 ---
 
 # Środowisko produkcyjne
@@ -55,5 +55,5 @@ Każdy temat ma własną stronę; zabezpieczanie instancji opisuje sekcja [Bezpi
 | [Reverse proxy](reverse-proxy.html) | Publikowanie AnsibleForms za Nginx, Traefik lub Apache, w katalogu głównym lub pod podścieżką |
 | [Kopie zapasowe](backups.html) | Nocne kopie zapasowe, ich zawartość, przywracanie i co jeszcze warto zachować |
 | [Dzienniki](logs.html) | Pliki dziennika, syslog, ślad audytu oraz retencja zadań i wpisów audytu |
-| [Skalowanie](scaling.html) | Kilka węzłów aplikacji z workerem; RTE ma własną sekcję, [Środowiska uruchomieniowe](../rte/runner/) |
+| [Skalowanie](scaling.html) | Kilka węzłów aplikacji z workerem; RTE ma własną sekcję, [Runner AnsibleForms](../rte/runner/) |
 | [Monitorowanie](monitoring.html) | Sondy stanu, metryki Prometheus i strona Stan |

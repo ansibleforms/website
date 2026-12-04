@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Configuració
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 3
-translated_from: 2f5a2474c9e805ae865952acadf0d721a56200a2
+parent: Runner d'AnsibleForms
+nav_order: 2
+translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
 ---
 
-# La configuració de l'RTE Runner
+# La configuració del runner
 {: .no_toc }
 
 Cada variable d'entorn que llegeix el Runner, i el seu valor per defecte
@@ -50,12 +49,12 @@ Aquestes indiquen on i com s'executen les seves tasques.
 | `RTE_IMAGE` | La imatge que executa el contenidor de cada tasca, amb python i ansible-core (per defecte `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` o `kubernetes`: què executa els contenidors de les tasques (per defecte `kubernetes` en un pod, si no `docker`) |
 | `RTE_ENGINE_SOCKET` | El sòcol del motor (per defecte `DOCKER_HOST` o `CONTAINER_HOST`, si no `/var/run/docker.sock` o `/run/podman/podman.sock`) |
-| `RTE_IMAGES_ALLOWED` | Les imatges que una tasca pot nomenar, patrons separats per comes, `*` per a qualsevol text (buit: qualsevol que enviï el controlador; vegeu [Una imatge per tasca](./#an-image-per-job)) |
+| `RTE_IMAGES_ALLOWED` | Les imatges que una tasca pot nomenar, patrons separats per comes, `*` per a qualsevol text (buit: qualsevol que enviï el controlador; vegeu [Una imatge per tasca](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Carpetes o fitxers que rep el contenidor de cada tasca, `source:container[:ro\|rw]` separats per comes, de només lectura tret de `rw`. L'origen és el camí del Runner mateix: vegeu [Carpetes de l'amfitrió a les tasques](docker.html#host-folders-in-the-jobs), i a Kubernetes [Els volums del Runner a les tasques](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Definit al Runner, també arriba a cada tasca: per a biblioteques de python muntades amb `RTE_JOB_MOUNTS` |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` i `RTE_DRAIN_SECONDS` també es poden definir a la pàgina del runner, a la pestanya RTE, com per a
-l'RTE de Node: un valor d'allà té preferència sobre la variable (vegeu [La configuració d'un RTE](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` i `RTE_DRAIN_SECONDS` també es poden definir a la pàgina del runner, a la pestanya Configuració, com per al
+runner de Node: un valor d'allà té preferència sobre la variable (vegeu [La pestanya Configuració](../../runners/runner-page.html#the-settings-tab)).
 
 ---
 

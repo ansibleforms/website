@@ -1,13 +1,12 @@
 ---
 layout: default
 title: 設定
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 3
-translated_from: 2f5a2474c9e805ae865952acadf0d721a56200a2
+parent: AnsibleForms ランナー
+nav_order: 2
+translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
 ---
 
-# RTE Runner の設定
+# ランナーの設定
 {: .no_toc }
 
 Runner が読み込むすべての環境変数とその既定値
@@ -50,12 +49,12 @@ Runner とコントローラーの接続方法を決める設定です。常に�
 | `RTE_IMAGE` | 各ジョブのコンテナーが動かすイメージ。python と ansible-core を含みます（既定は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` ） |
 | `RTE_ENGINE` | `docker` 、 `podman` または `kubernetes` ：ジョブのコンテナーを動かすもの（既定は Pod の中なら `kubernetes` 、それ以外は `docker` ） |
 | `RTE_ENGINE_SOCKET` | エンジンのソケット（既定は `DOCKER_HOST` または `CONTAINER_HOST` 、なければ `/var/run/docker.sock` または `/run/podman/podman.sock` ） |
-| `RTE_IMAGES_ALLOWED` | ジョブが指定できるイメージ。カンマ区切りのパターンで、 `*` は任意の文字列（空：コントローラーが送るすべて。 [ジョブごとのイメージ](./#an-image-per-job) を参照） |
+| `RTE_IMAGES_ALLOWED` | ジョブが指定できるイメージ。カンマ区切りのパターンで、 `*` は任意の文字列（空：コントローラーが送るすべて。 [ジョブごとのイメージ](../job-image.html) を参照） |
 | `RTE_JOB_MOUNTS` | 各ジョブのコンテナーが得るフォルダーやファイル。カンマ区切りの `source:container[:ro\|rw]` で、 `rw` でない限り読み取り専用。source は Runner 自身のパスです。 [ジョブ内のホストのフォルダー](docker.html#host-folders-in-the-jobs) と、Kubernetes では [ジョブ内の Runner のボリューム](kubernetes.html#the-runners-volumes-in-the-jobs) を参照 |
 | `PYTHONPATH` | Runner に設定すると各ジョブにも届きます。 `RTE_JOB_MOUNTS` でマウントした python ライブラリのためです |
 
-`RTE_MAX_JOBS` 、 `RTE_FILES` 、 `RTE_CACHE_MB` 、 `RTE_DRAIN_SECONDS` は、Node RTE と同じくランナーのページの RTE タブでも設定できます。
-そこでの値が変数より優先されます（ [RTE の設定](../../runners/runner-page.html#the-settings-tab) を参照）。
+`RTE_MAX_JOBS` 、 `RTE_FILES` 、 `RTE_CACHE_MB` 、 `RTE_DRAIN_SECONDS` は、Node ランナーと同じくランナーのページの設定タブでも設定できます。
+そこでの値が変数より優先されます（ [設定タブ](../../runners/runner-page.html#the-settings-tab) を参照）。
 
 ---
 

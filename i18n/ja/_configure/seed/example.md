@@ -3,7 +3,7 @@ layout: default
 title: 例
 parent: 構成シード
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: bdc1b82107fdcca2cf9514445efd1e0ebe681782
 ---
 
 # 例
@@ -306,7 +306,7 @@ ssh:
 | `project` | Semaphore ランナーのプロジェクト ID、Rundeck ランナーのプロジェクト名、Jenkins ランナーのフォルダー |
 | `uri` 、 `ignore_certs` 、 `ca_bundle` | 7.3.0 より前の、ランナー自身のアドレスと TLS。その認証情報が `url` を持たない間だけ使われます |
 
-四つの `rte_*` 設定は、ランナーのページの RTE タブにある設定です（ [RTE の設定](../runners/runner-page.html#the-settings-tab) を参照）。
+四つの `rte_*` 設定は、ランナーのページの RTE タブにある設定です（ [設定タブ](../runners/runner-page.html#the-settings-tab) を参照）。
 RTE で設定された同じ変数より優先され、データベースモードの RTE はこれらを無視します。範囲外の値はシードの
 検証で失敗します。
 

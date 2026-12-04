@@ -3,7 +3,7 @@ layout: default
 title: Aggiornare alla v7
 parent: Aggiornamento
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # Aggiornare alla v7
@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-Il seed legge `RTE_TOKEN` dall'ambiente dell'app. Vedi [Runner](runners.html) e [Ambienti di runtime](rte/runner/).
+Il seed legge `RTE_TOKEN` dall'ambiente dell'app. Vedi [Runner](runners.html) e [Runner AnsibleForms](rte/runner/).
 
 {: .warning }
 > **Lo stesso contratto per l'app e l'RTE** L'app risolve le credenziali di un job e le passa all'RTE sigillate per

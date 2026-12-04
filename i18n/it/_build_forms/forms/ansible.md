@@ -3,7 +3,7 @@ layout: default
 title: Moduli Ansible
 parent: Moduli
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 4c9f34df93bceefb65a82bf2f0c35a5e7dbea172
 ---
 
 # Moduli Ansible

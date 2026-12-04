@@ -3,7 +3,7 @@ layout: default
 title: 从源码安装
 parent: 安装
 nav_order: 5
-translated_from: 5a30cd6f93473aa6d47bf91aabbe13af37d97127
+translated_from: f8d7c3d162cb292f8bd38038171c2c4c4c17f608
 ---
 
 # 从源码安装
@@ -218,7 +218,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-RTE 的设置在 [运行 RTE](../rte/run.html) 页面中说明。检查 PM2 是否列出了这两个进程：
+RTE 的设置在 [Node 运行器](../rte/run.html) 页面中说明。检查 PM2 是否列出了这两个进程：
 
 ```bash
 pm2 status

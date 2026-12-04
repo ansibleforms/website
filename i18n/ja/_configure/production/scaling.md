@@ -3,7 +3,7 @@ layout: default
 title: スケーリング
 parent: 本番環境での運用
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # スケーリング
@@ -38,7 +38,7 @@ translated_from: d18732c9af35c09cfbe63654540f98a730463f43
 
 ## RTE
 
-プレイブックを実行するランタイム環境である RTE には、専用のセクション [ランタイム環境](../rte/runner/) があります。そこでは、RTE が
+プレイブックを実行するランタイム環境である RTE には、専用のセクション [AnsibleForms ランナー](../rte/runner/) があります。そこでは、RTE が
 ジョブを実行する仕組み、 [そのイメージ](../rte/images.html) 、 [実行方法](../rte/run.html) 、ランナーまたはレプリカとしての [複数の RTE](../rte/several.html) 、
 そして [別のデータセンターの RTE](../rte/another-datacenter.html) を扱います。
 

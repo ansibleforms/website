@@ -2,7 +2,7 @@
 layout: default
 title: Resolución de problemas
 nav_order: 4
-translated_from: e7fbae523c36f8927860982174a794155aafc228
+translated_from: d8caf8a1352ecbbbb37f14b9e40f91aa9d8b14f5
 ---
 
 # Resolución de problemas
@@ -658,7 +658,7 @@ Un RTE en un modo de socket habla con el controlador por un único WebSocket: en
 
 * **Un token rechazado** : da al RTE el token de la credencial RTE de su runner (**Conexiones > Credenciales**), o al revés
 * **Pendiente de aprobación** : apruébalo en **Conexiones > Runners**, tras comprobar que la huella que se muestra allí es la de su
-  registro (consulta [Aprobar un RTE](runners/list.html#approving-a-runner))
+  registro (consulta [Aprobar un runner](runners/list.html#approving-a-runner))
 * **Gestionado por el config seed en modo database** : define `rte_mode` en el runner en el seed, con una credencial RTE (para inbound, su
   dirección), y luego reinicia el RTE
 * **Inbound sin `RTE_URL`** : define `RTE_URL` con la dirección en la que el controlador llega al RTE, o deja fuera `CONTROLLER_URL` y declara el

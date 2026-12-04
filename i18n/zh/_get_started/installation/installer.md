@@ -3,7 +3,7 @@ layout: default
 title: 安装程序
 parent: 安装
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # 安装程序
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 指纹是运行器令牌 `RTE_TOKEN` 的 SHA-256 的前 8 个十六进制数字，该令牌保存在文件夹的
-`.env` 文件中（[原生安装](native.html) 时为 `rte.env`）。参见 [批准 RTE](../runners/list.html#approving-a-runner)。使用 `--join` 时，运行器会立即获得批准：
+`.env` 文件中（[原生安装](native.html) 时为 `rte.env`）。参见 [批准运行器](../runners/list.html#approving-a-runner)。使用 `--join` 时，运行器会立即获得批准：
 它已自行注册，并在 **连接 > 运行器** 下显示为已连接。
 
 入站运行器通过 HTTPS 提供其 socket。安装程序会为 AnsibleForms 访问它所用的地址创建一个自签名证书，

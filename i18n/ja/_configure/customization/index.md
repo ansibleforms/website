@@ -5,7 +5,7 @@ nav_order: 9
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 5b17f8a7d6426c911d68d3b832f3dd2368f49aa8
+translated_from: 8717ce3c1c2a1c083fe12a9d6c415dd7e7babb06
 ---
 
 # 環境変数
@@ -43,7 +43,7 @@ AnsibleForms は、Docker Compose、Kubernetes、ソースのいずれで実行�
 コントローラーはそれらを使わないので、RTE を実行する環境で設定してください。コントローラー自身が読み込む `RTE_*` 変数、
 `RTE_QUEUE_MINUTES` と `RTE_FILES_MAX_MB` は例外で、ページに残っています。RTE の四つの変数 `RTE_MAX_JOBS` 、
 `RTE_CACHE_MB` 、 `RTE_FILES` 、 `RTE_DRAIN_SECONDS` は、代わりに RTE ごとにランナーのページで設定することもでき、そこでの値が
-変数より優先されます（ [RTE の設定](../runners/runner-page.html#the-settings-tab) を参照）。
+変数より優先されます（ [設定タブ](../runners/runner-page.html#the-settings-tab) を参照）。
 
 [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` の場合、ページには値が表示されるだけで、保存は拒否されます。
 [編集と監査](../seed/environment-and-audit.html) で説明しているように、環境をマニフェストで宣言している場合に使います。

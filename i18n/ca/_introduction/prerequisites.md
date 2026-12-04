@@ -2,7 +2,7 @@
 layout: default
 title: Requisits previs
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # Requisits previs
@@ -125,4 +125,4 @@ Per defecte, un contenidor d'AnsibleForms executa alhora la interfície web del 
 Per atendre més usuaris, executa diversos nodes del controlador darrere d'un balancejador de càrrega (`AF_ROLE=controller`, `app` abans de la 7.8.0) al costat d'un worker (`AF_ROLE=worker`), que executa les
 programacions, les còpies de seguretat i la resta de la feina en segon pla; només treballa un worker alhora, i un segon espera per prendre-li el relleu. Comparteixen
 la base de dades, la carpeta persistent, `ACCESS_TOKEN_SECRET` i `ENCRYPTION_SECRET`. Consulta [Escalat](production/scaling.html). Executa més
-RTE per executar més playbooks alhora: consulta [Diversos RTE](rte/several.html).
+RTE per executar més playbooks alhora: consulta [Diversos runners](rte/several.html).

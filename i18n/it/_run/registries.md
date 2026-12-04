@@ -1,17 +1,19 @@
 ---
 layout: default
 title: Registri
-nav_order: 10.5
-has_children: true
-has_toc: false
+parent: Ambienti di esecuzione
+nav_order: 4
 permalink: /registries.html
-translated_from: 70b8bd5400fa60da18f7533caf5fff5635ea1e60
+redirect_from:
+  - /registries/list.html
+  - /registries/registry-page.html
+translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
 ---
 
 # Registri
 {: .no_toc }
 
-I registri di container in cui sono inviati gli ambienti di esecuzione
+Dove le immagini degli ambienti di esecuzione vengono inviate e scaricate
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,15 +22,6 @@ I registri di container in cui sono inviati gli ambienti di esecuzione
 ---
 
 Per gli amministratori: dai un nome ai registri di container in cui gli ambienti di esecuzione del Designer sono inviati e da cui sono scaricati, dalla 7.9.0.
-
----
-
-## In questa sezione
-
-| Pagina | Cosa tratta |
-|---|---|
-| [La pagina dei registri](registries.html#the-list) | La lista dei registri, le sue colonne, e la finestra di dialogo che ne aggiunge uno |
-| [La pagina di un registro](registries.html#a-registrys-page) | Le schede di un registro, gli ambienti di esecuzione che lo indicano, Testa connessione ed Elimina |
 
 ---
 
@@ -53,7 +46,7 @@ certificato del registro, e nemmeno **Testa connessione** lo verifica.
 Una credenziale **Registro di container** è solo un accesso: un utente e la sua password o il suo token, senza indirizzo. Il registro conserva
 l'indirizzo, così un solo accesso può servire più registri dello stesso servizio. Un registro non ha alcun segreto proprio.
 
-Un [ambiente di esecuzione](rte/designer.html#build-it-in-the-designer) indica il suo registro per nome, con il percorso dell'immagine al suo interno e il suo tag:
+Un [ambiente di esecuzione](rte/designer.html) indica il suo registro per nome, con il percorso dell'immagine al suo interno e il suo tag:
 
 ```yaml
 runner_rte:
@@ -66,6 +59,94 @@ runner_rte:
 
 Una build invia l'immagine all'indirizzo del registro con l'accesso della sua credenziale, e passa la sua verifica TLS al builder. Un job di un
 modulo che indica quell'ambiente di esecuzione (`executionEnvironment`) scarica l'immagine dallo stesso registro, con lo stesso accesso.
+
+---
+
+## La lista
+
+La pagina in **Connessioni > Registri** elenca ogni registro con queste colonne:
+
+| Colonna | Significato |
+|---|---|
+| Abilitato | Se build e job possono usarlo, vedi [Disattivare un registro](#turning-a-registry-off) |
+| Nome | Come lo indica un ambiente di esecuzione, con `registry: { name: <name> }` |
+| Indirizzo | Il suo host, con la porta e il percorso se ne ha |
+| Descrizione | A cosa serve |
+
+**Colonne** aggiunge **Usato da**, disattivata per impostazione predefinita: quanti ambienti di esecuzione lo indicano (vedi [Usato da](#used-by)).
+Nessuna colonna mostra un utente o una password: l'accesso è quello della sua credenziale, in **Connessioni > Credenziali**.
+
+---
+
+## Aggiungere un registro
+
+**Aggiungi registro** apre una finestra di dialogo in tre passaggi, come quella di un runner.
+
+| Passaggio | Campi |
+|---|---|
+| Registro | **Nome** e **Descrizione**. Il nome è obbligatorio, e unico |
+| Connessione | **Indirizzo**, obbligatorio: `registry.example.com`, `ghcr.io/myorg`. **Verifica TLS**, attiva: disattivala per un certificato autofirmato |
+| Credenziali | **Credenziale**, facoltativa: una credenziale di tipo **Registro di container**. Vengono proposte solo queste; nessuna per un registro pubblico |
+
+Nel passaggio **Credenziali**, **Aggiungi credenziale** apre la finestra di dialogo di una nuova credenziale di tipo **Registro di container** (vedi
+[La pagina delle credenziali](credentials/list.html)) e la sceglie una volta salvata, così un registro e il suo accesso si possono aggiungere in una volta.
+Quella credenziale chiede un utente e la sua **Password o token**, e nessun indirizzo.
+
+---
+
+## Il menu della riga
+
+Una riga apre la pagina del registro, e il suo menu offre:
+
+| Azione | Cosa fa |
+|---|---|
+| Modifica | Apre la sua pagina |
+| Testa connessione | Accede all'API v2 del registro con l'accesso della sua credenziale, e dice se ha funzionato |
+| Attiva o Disattiva | Lo attiva o lo disattiva subito, a seconda di com'è |
+| Elimina | Elimina il registro, dopo una conferma. Rifiutato finché un ambiente di esecuzione lo indica; la sua credenziale resta |
+
+---
+
+## La pagina di un registro
+
+La pagina di un registro mostra i passaggi della sua finestra di dialogo come schede, più gli ambienti di esecuzione che lo indicano:
+
+| Scheda | Cosa contiene |
+|---|---|
+| Dettagli | Il **Nome**, quello che indica il `registry` di un ambiente di esecuzione, la **Descrizione**, l'**Indirizzo** e la **Verifica TLS**, poi **Abilitato** |
+| Credenziali | La **Credenziale** con cui accede, una credenziale di Connessioni > Credenziali di tipo **Registro di container**, o nessuna per un registro pubblico |
+| Usato da | Gli ambienti di esecuzione inviati a esso, con il conteggio sulla scheda, vedi [Usato da](#used-by) |
+
+Ogni scheda ha il suo indirizzo, come `/settings/registries/<id>/used-by`, così un collegamento o un segnalibro la apre. La ricerca della riga del
+titolo filtra tutte le schede insieme. Un registro conservato in un [repository git](repositories/config-as-code.html) mostra quel repository
+in cima alla sua scheda **Dettagli**.
+
+**Abilitato** e **Verifica TLS** sono campi come gli altri: segnano la pagina come modificata e vengono scritti da **Salva**. Nella scheda
+**Credenziali**, **Aggiungi credenziale** crea una nuova credenziale di tipo **Registro di container** e la sceglie. Una password o un token,
+una volta salvati, non vengono più mostrati: cambiali sulla credenziale.
+
+---
+
+## Usato da
+
+La scheda **Usato da** elenca gli ambienti di esecuzione del Designer il cui `registry` indica questo registro.
+
+Una riga apre quell'ambiente di esecuzione nel Designer. Quando non ce n'è nessuno, la scheda dice
+**Nessun ambiente di esecuzione è inviato a questo registro**. Finché ne elenca uno, il registro non si può eliminare.
+
+---
+
+## Testa connessione ed Elimina
+
+I pulsanti in alto a destra agiscono sul registro così come è salvato.
+
+**Testa connessione** invia una richiesta all'API v2 del registro, `https://<host>/v2/`, con l'utente e la password o il token della sua credenziale.
+A un registro che chiede un token, questo viene prima chiesto con quell'accesso. Senza credenziale, basta un registro che
+risponda alla sua API. Il messaggio dice **Connessione &lt;name&gt; OK**, o perché non è riuscito: `the registry refused the login`, o
+`the registry needs a login: choose its credential`. Con **Verifica TLS** disattivata, il certificato non viene verificato.
+
+**Elimina** chiede prima, poi elimina il registro e torna alla lista. Viene rifiutato finché un ambiente di esecuzione lo indica,
+e li nomina uno per uno. La sua credenziale resta in **Connessioni > Credenziali**. Accanto a questi, **Salva** salva le schede Dettagli e Credenziali.
 
 ---
 

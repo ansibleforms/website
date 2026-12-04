@@ -3,7 +3,7 @@ layout: default
 title: Instalador
 parent: Instalación
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # El instalador
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 La huella son los 8 primeros dígitos hexadecimales del SHA-256 del token del Runner, `RTE_TOKEN`, que se guarda en el archivo
-`.env` de la carpeta (`rte.env` en una [instalación nativa](native.html)). Consulta [Aprobar un RTE](../runners/list.html#approving-a-runner). Con `--join`, el Runner se aprueba al instante:
+`.env` de la carpeta (`rte.env` en una [instalación nativa](native.html)). Consulta [Aprobar un runner](../runners/list.html#approving-a-runner). Con `--join`, el Runner se aprueba al instante:
 se registró por sí mismo y aparece como conectado en **Conexiones > Runners**.
 
 Un Runner entrante sirve su socket por HTTPS. El instalador crea un certificado autofirmado para la dirección con la que AnsibleForms

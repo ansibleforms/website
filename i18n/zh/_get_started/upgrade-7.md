@@ -3,7 +3,7 @@ layout: default
 title: 升级到 v7
 parent: 升级
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # 升级到 v7
@@ -134,7 +134,7 @@ runners:
       is_default: true
 ```
 
-种子从应用的环境中读取 `RTE_TOKEN`。参见 [运行器](runners.html) 和 [运行环境](rte/runner/)。
+种子从应用的环境中读取 `RTE_TOKEN`。参见 [运行器](runners.html) 和 [AnsibleForms 运行器](rte/runner/)。
 
 {: .warning }
 > **应用和 RTE 使用相同的契约** 应用解析作业的凭据，并以只有该 RTE 能打开的密封形式交给它

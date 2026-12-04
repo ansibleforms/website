@@ -2,7 +2,7 @@
 layout: default
 title: Probleemoplossing
 nav_order: 4
-translated_from: e7fbae523c36f8927860982174a794155aafc228
+translated_from: d8caf8a1352ecbbbb37f14b9e40f91aa9d8b14f5
 ---
 
 # Probleemoplossing
@@ -658,7 +658,7 @@ Een RTE in een socketmodus praat met de controller over één WebSocket: uitgaan
 
 * **Een geweigerd token** : geef de RTE het token van de RTE-referentie van zijn runner (**Verbindingen > Inloggegevens**), of andersom
 * **Wacht op goedkeuring** : keur hem goed onder **Verbindingen > Runners**, nadat je hebt gecontroleerd dat de vingerafdruk die daar staat dezelfde is als die in zijn
-  log (zie [Een RTE goedkeuren](runners/list.html#approving-a-runner))
+  log (zie [Een runner goedkeuren](runners/list.html#approving-a-runner))
 * **Beheerd door de config seed in databasemodus** : zet `rte_mode` op de runner in de seed, met een RTE-referentie (voor inkomend met het
   adres ervan), en herstart daarna de RTE
 * **Inkomend zonder `RTE_URL`** : zet `RTE_URL` op het adres waarop de controller de RTE bereikt, of laat `CONTROLLER_URL` weg en declareer de

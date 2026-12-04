@@ -3,7 +3,7 @@ layout: default
 title: ソースから
 parent: インストール
 nav_order: 5
-translated_from: 5a30cd6f93473aa6d47bf91aabbe13af37d97127
+translated_from: f8d7c3d162cb292f8bd38038171c2c4c4c17f608
 ---
 
 # ソースから
@@ -218,7 +218,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-RTE の設定は [RTE を実行する](../rte/run.html) ページで説明しています。PM2 に両方のプロセスが表示されることを確認します。
+RTE の設定は [Node ランナー](../rte/run.html) ページで説明しています。PM2 に両方のプロセスが表示されることを確認します。
 
 ```bash
 pm2 status

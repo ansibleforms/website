@@ -2,7 +2,7 @@
 layout: default
 title: Cómo funciona
 nav_order: 2
-translated_from: b3bbd7bf7c18bbf253511be409e703858911619e
+translated_from: 7e02dfe3aa2c5c92ff7d896e4ef362b4ace1627d
 ---
 
 # Cómo funciona
@@ -126,7 +126,7 @@ Cada componente del diagrama tiene su propio papel:
 | **Navegador** | La aplicación web Vue: los formularios, el [Diseñador](gui/designer-and-git.html), el historial de trabajos y la configuración |
 | **Servidor de AnsibleForms** | Evalúa los formularios, registra los trabajos, ejecuta los workflows y las programaciones, entrega cada trabajo a su runner y lo sigue, y sirve la [API REST](api/) |
 | **Runners** | Dónde se ejecutan los trabajos, añadidos en **Conexiones > Runners**: un formulario nombra uno con `runner: <name>`, o usa el runner predeterminado de su tipo (consulta [Runners](runners.html)) |
-| **Contenedores RTE** | Uno o varios contenedores de entorno de ejecución, el mismo servidor arrancado con `AF_ROLE=rte`: cada uno ejecuta `ansible-playbook` para los [formularios de Ansible](forms/ansible.html), con las librerías de python y las colecciones de su imagen, y envía la salida y el estado final al servidor a través de un WebSocket, sin credenciales de base de datos (consulta [Cómo se ejecuta el RTE](rte/run.html#how-it-runs-a-job)) |
+| **Contenedores RTE** | Uno o varios contenedores de entorno de ejecución, el mismo servidor arrancado con `AF_ROLE=rte`: cada uno ejecuta `ansible-playbook` para los [formularios de Ansible](forms/ansible.html), con las librerías de python y las colecciones de su imagen, y envía la salida y el estado final al servidor a través de un WebSocket, sin credenciales de base de datos (consulta [Cómo ejecuta un trabajo el runner de Node](rte/run.html#how-it-runs-a-job)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners para plantillas y jobs: los [formularios de AWX](forms/awx.html) lanzan una plantilla de job o de workflow, los formularios de [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) y [Jenkins](forms/jenkins.html) lanzan uno de sus jobs, y el servidor sigue su salida |
 | **MySQL / MariaDB** | Contiene los trabajos y su salida, los usuarios, las credenciales y las conexiones; solo el servidor lee y escribe en ella |
 | **Carpeta persistente** | Contiene `config.yaml`, los archivos de formularios, los playbooks, los logs y las copias de seguridad |
@@ -164,7 +164,7 @@ Un lanzamiento pasa por los mismos pasos tanto si viene del navegador como de la
 5. **Aprobación** : un formulario con un punto de [`approval`](forms/approval.html) espera hasta que un aprobador acepta el trabajo
 6. **Credenciales** : para un playbook, la aplicación (nunca el RTE) lee las credenciales del formulario de la base de datos o de un [almacén de secretos](secret-stores/)
 7. **Ejecución** : el trabajo va a su runner, el que el formulario nombra con `runner:` o el predeterminado de su tipo. Para un playbook, la aplicación envía el trabajo a su
-   RTE por el WebSocket del RTE, con sus credenciales selladas para él, y el RTE ejecuta `ansible-playbook` (consulta [Cómo se ejecuta el RTE](rte/run.html#how-it-runs-a-job)),
+   RTE por el WebSocket del RTE, con sus credenciales selladas para él, y el RTE ejecuta `ansible-playbook` (consulta [Cómo ejecuta un trabajo el runner de Node](rte/run.html#how-it-runs-a-job)),
    y AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins ejecuta una plantilla o un job. Un [workflow](workflows/) ejecuta sus nodos, cada uno como un
    trabajo propio en su propio runner
 8. **Seguimiento** : el servidor guarda la salida en la base de datos a medida que llega, enviada por el RTE a través de su socket en el caso de un playbook, o leída de los

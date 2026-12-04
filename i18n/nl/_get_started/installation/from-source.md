@@ -3,7 +3,7 @@ layout: default
 title: Vanuit de broncode
 parent: Installatie
 nav_order: 5
-translated_from: 5a30cd6f93473aa6d47bf91aabbe13af37d97127
+translated_from: f8d7c3d162cb292f8bd38038171c2c4c4c17f608
 ---
 
 # Vanuit de broncode
@@ -218,7 +218,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-De RTE-instellingen worden beschreven op de pagina [Een RTE draaien](../rte/run.html). Controleer dat PM2 beide processen toont:
+De RTE-instellingen worden beschreven op de pagina [De Node-runner](../rte/run.html). Controleer dat PM2 beide processen toont:
 
 ```bash
 pm2 status

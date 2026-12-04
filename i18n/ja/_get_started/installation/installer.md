@@ -3,7 +3,7 @@ layout: default
 title: インストーラー
 parent: インストール
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # インストーラー
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 フィンガープリントは、ランナーのトークン `RTE_TOKEN` の SHA-256 の先頭 16 進数 8 桁です。トークンはフォルダーの
-`.env` ファイル（ [ネイティブインストール](native.html) では `rte.env` ）に保存されています。 [RTE の承認](../runners/list.html#approving-a-runner) を参照してください。 `--join` を使うと、ランナーはすぐに承認されます。
+`.env` ファイル（ [ネイティブインストール](native.html) では `rte.env` ）に保存されています。 [ランナーの承認](../runners/list.html#approving-a-runner) を参照してください。 `--join` を使うと、ランナーはすぐに承認されます。
 ランナーは自分自身を登録し、 **接続 > ランナー** で接続済みとして表示されます。
 
 インバウンドのランナーは HTTPS でソケットを提供します。インストーラーは AnsibleForms から到達するアドレスに対する自己署名証明書を作成し

@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Kubernetes
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 2
-translated_from: 46714cc51511fd7feeb17f2890608fc3215b9342
+parent: Runner AnsibleForms
+nav_order: 4
+translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
 ---
 
-# RTE Runner na Kubernetesie
+# Runner na Kubernetesie
 {: .no_toc }
 
 Uruchom Runnera w klastrze, każde zadanie we własnym podzie
@@ -36,11 +35,11 @@ Od Runnera 7.9.0 pody zadań spełniają standard Pod Security restricted: dzia�
 
 ## Z Helmem
 
-Chart AnsibleForms domyślnie uruchamia Runnera, jako RTE poda serwera i w swoim [trybie runner](../../installation/kubernetes.html#a-runner-on-kubernetes).
+Chart AnsibleForms domyślnie uruchamia Runnera, jako runner poda serwera i w swoim [trybie runner](../../installation/kubernetes.html#a-runner-on-kubernetes).
 
 | Wartość | Co robi |
 |---|---|
-| `containers.rte.podPerJob.enabled` | `true` (domyślnie) uruchamia RTE Runnera, każde zadanie we własnym podzie; `false` Node RTE |
+| `containers.rte.podPerJob.enabled` | `true` (domyślnie) uruchamia Runnera, każde zadanie we własnym podzie; `false` runner Node |
 | `containers.rte.podPerJob.image` | Obraz Runnera, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, w wersji aplikacji |
 | `containers.rte.podPerJob.mounts` | Ścieżki wolumenów Runnera w podzie każdego zadania: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.image` | Obraz, który uruchamiają pody zadań, `RTE_IMAGE` Runnera |
@@ -82,9 +81,9 @@ zadań biorą `imagePullSecrets` wydania. [README](https://github.com/ansiblefor
 (`executionEnvironment`). Pod zadania nie montuje żadnego wolumenu, chyba że wymienia go `mounts`: jego playbook widzi pliki, które przynosi
 zadanie, i to, co zawiera jego obraz. Klucz SSH lub pliki vars z wolumenu docierają do niego przez `mounts` albo są w obrazie lub poświadczeniach formularza.
 
-**Aktualizacja z Node RTE.** Chart do 7.8.0 uruchamiał Node RTE, każde zadanie w jego kontenerze na wolumenie aplikacji. Playbook, który
+**Aktualizacja z runnera Node.** Chart do 7.8.0 uruchamiał runner Node, każde zadanie w jego kontenerze na wolumenie aplikacji. Playbook, który
 czytał pliki z tego wolumenu spoza swojego repozytorium, potrzebuje ich w swoim repozytorium lub obrazie albo wymienionych w `mounts`. Ustaw
-`containers.rte.podPerJob.enabled: false` przed aktualizacją, aby zachować Node RTE.
+`containers.rte.podPerJob.enabled: false` przed aktualizacją, aby zachować runner Node.
 
 ---
 

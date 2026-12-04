@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Kubernetes
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 2
-translated_from: 46714cc51511fd7feeb17f2890608fc3215b9342
+parent: AnsibleForms 运行器
+nav_order: 4
+translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
 ---
 
-# Kubernetes 上的 RTE Runner
+# Kubernetes 上的运行器
 {: .no_toc }
 
 在集群中运行 Runner，每个作业在自己的 pod 中
@@ -36,11 +35,11 @@ Runner 通过 Kubernetes API 创建作业的 pod，把作业写入 pod 的 stdin
 
 ## 使用 Helm
 
-AnsibleForms chart 默认运行 Runner，作为服务器 pod 的 RTE，也在其 [运行器模式](../../installation/kubernetes.html#a-runner-on-kubernetes) 中运行。
+AnsibleForms chart 默认运行 Runner，作为服务器 pod 的运行器，也在其 [运行器模式](../../installation/kubernetes.html#a-runner-on-kubernetes) 中运行。
 
 | 值 | 作用 |
 |---|---|
-| `containers.rte.podPerJob.enabled` | `true`（默认）运行 RTE Runner，每个作业在自己的 pod 中；`false` 运行 Node RTE |
+| `containers.rte.podPerJob.enabled` | `true`（默认）运行 Runner，每个作业在自己的 pod 中；`false` 运行 Node 运行器 |
 | `containers.rte.podPerJob.image` | Runner 的镜像 `ghcr.io/ansibleforms/ansibleforms-rte-runner`，版本与应用相同 |
 | `containers.rte.podPerJob.mounts` | Runner 的卷在每个作业 pod 中的路径：`path`、`mountPath`、`readWrite`（`RTE_JOB_MOUNTS`） |
 | `containers.rte.image` | 作业的 pod 运行的镜像，即 Runner 的 `RTE_IMAGE` |
@@ -82,9 +81,9 @@ pod 使用 release 的 `imagePullSecrets`。chart 的 [README](https://github.co
 （`executionEnvironment`）。除非 `mounts` 列出了卷，否则作业的 pod 不挂载任何卷：其 playbook 只能看到作业带来的文件和
 其镜像中的内容。卷中的 SSH 密钥或变量文件通过 `mounts` 提供给它，或放在镜像或表单的凭据中。
 
-**从 Node RTE 升级。** 7.8.0 及以前的 chart 运行 Node RTE，每个作业都在其容器中、在应用的卷上运行。在其仓库之外
+**从 Node 运行器升级。** 7.8.0 及以前的 chart 运行 Node 运行器，每个作业都在其容器中、在应用的卷上运行。在其仓库之外
 从该卷读取文件的 playbook，需要把这些文件放进其仓库或镜像，或在 `mounts` 中列出。升级前设置
-`containers.rte.podPerJob.enabled: false` 可保留 Node RTE。
+`containers.rte.podPerJob.enabled: false` 可保留 Node 运行器。
 
 ---
 

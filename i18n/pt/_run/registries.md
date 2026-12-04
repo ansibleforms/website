@@ -1,17 +1,19 @@
 ---
 layout: default
 title: Registos
-nav_order: 10.5
-has_children: true
-has_toc: false
+parent: Ambientes de execução
+nav_order: 4
 permalink: /registries.html
-translated_from: 70b8bd5400fa60da18f7533caf5fff5635ea1e60
+redirect_from:
+  - /registries/list.html
+  - /registries/registry-page.html
+translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
 ---
 
 # Registos
 {: .no_toc }
 
-Os registos de contentores onde são enviados os ambientes de execução
+Para onde se enviam as imagens dos ambientes de execução, e de onde vêm
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,15 +22,6 @@ Os registos de contentores onde são enviados os ambientes de execução
 ---
 
 Para administradores: a partir da 7.9.0, dê nome aos registos de contentores para onde os ambientes de execução do Designer são enviados e de onde são obtidos.
-
----
-
-## Nesta secção
-
-| Página | O que abrange |
-|---|---|
-| [A página de registos](registries.html#the-list) | A lista de registos, as suas colunas, e a caixa de diálogo que adiciona um |
-| [A página de um registo](registries.html#a-registrys-page) | Os separadores de um registo, os ambientes de execução que o nomeiam, Testar ligação e Eliminar |
 
 ---
 
@@ -53,7 +46,7 @@ do registo, e o **Testar ligação** também não o verifica.
 Uma credencial **Registo de contentores** é apenas um acesso: um utilizador e a sua palavra-passe ou token, sem endereço. O registo guarda o
 endereço, por isso um mesmo acesso pode servir vários registos do mesmo serviço. Um registo não guarda nenhum segredo próprio.
 
-Um [ambiente de execução](rte/designer.html#build-it-in-the-designer) nomeia o seu registo pelo nome, com o caminho da imagem nele e a sua tag:
+Um [ambiente de execução](rte/designer.html) nomeia o seu registo pelo nome, com o caminho da imagem nele e a sua tag:
 
 ```yaml
 runner_rte:
@@ -66,6 +59,94 @@ runner_rte:
 
 Uma construção envia a imagem para o endereço do registo com o acesso da sua credencial, e passa a sua verificação TLS ao builder. Uma tarefa de um
 formulário que nomeia esse ambiente de execução (`executionEnvironment`) obtém a imagem do mesmo registo, com o mesmo acesso.
+
+---
+
+## A lista
+
+A página em **Ligações > Registos** lista todos os registos com estas colunas:
+
+| Coluna | Significado |
+|---|---|
+| Ativado | Se as construções e as tarefas o podem usar, consulte [Desativar um registo](#turning-a-registry-off) |
+| Nome | Como um ambiente de execução se refere a ele, com `registry: { name: <name> }` |
+| Endereço | O seu host, com a sua porta e caminho, se os tiver |
+| Descrição | Para que serve |
+
+**Colunas** acrescenta **Usado por**, desligada por predefinição: quantos ambientes de execução o nomeiam (consulte [Usado por](#used-by)).
+Nenhuma coluna mostra um utilizador nem uma palavra-passe: o acesso é o da sua credencial, em **Ligações > Credenciais**.
+
+---
+
+## Adicionar um registo
+
+**Adicionar registo** abre uma caixa de diálogo em três passos, como a de um runner.
+
+| Passo | Campos |
+|---|---|
+| Registo | **Nome** e **Descrição**. O nome é obrigatório, e único |
+| Ligação | **Endereço**, obrigatório: `registry.example.com`, `ghcr.io/myorg`. **Verificação TLS**, ligada: desligue-a para um certificado autoassinado |
+| Credenciais | **Credencial**, opcional: uma credencial do tipo **Registo de contentores**. Só essas são propostas; nenhuma para um registo público |
+
+No passo **Credenciais**, **Adicionar credencial** abre a caixa de diálogo de uma nova credencial do tipo **Registo de contentores** (consulte
+[A página de credenciais](credentials/list.html)) e escolhe-a depois de guardada, para que um registo e o seu acesso possam ser adicionados de uma vez.
+Essa credencial pede um utilizador e a sua **Palavra-passe ou token**, sem endereço.
+
+---
+
+## O menu da linha
+
+Uma linha abre a página própria do registo, e o seu menu oferece:
+
+| Ação | O que faz |
+|---|---|
+| Editar | Abre a sua página |
+| Testar ligação | Inicia sessão na API v2 do registo com o acesso da sua credencial, e diz se funcionou |
+| Ativar ou Desativar | Liga-o ou desliga-o de imediato, conforme o caso |
+| Eliminar | Elimina o registo, depois de uma confirmação. Recusado enquanto um ambiente de execução o nomear; a sua credencial mantém-se |
+
+---
+
+## A página de um registo
+
+A página de um registo mostra os passos da sua caixa de diálogo como separadores, mais os ambientes de execução que o nomeiam:
+
+| Separador | O que contém |
+|---|---|
+| Detalhes | O **Nome**, o que o `registry` de um ambiente de execução indica, a **Descrição**, o **Endereço** e a **Verificação TLS**, depois **Ativado** |
+| Credenciais | A **Credencial** com que inicia sessão, uma credencial de Ligações > Credenciais do tipo **Registo de contentores**, ou nenhuma para um registo público |
+| Usado por | Os ambientes de execução enviados para ele, com a contagem no separador, consulte [Usado por](#used-by) |
+
+Cada separador tem o seu próprio endereço, como `/settings/registries/<id>/used-by`, por isso uma ligação ou um marcador abre-o. A pesquisa da linha
+do título filtra todos os separadores de uma vez. Um registo guardado num [repositório git](repositories/config-as-code.html) mostra esse
+repositório no topo do seu separador **Detalhes**.
+
+**Ativado** e **Verificação TLS** são campos como os outros: marcam a página como alterada e são escritos por **Guardar**. No separador
+**Credenciais**, **Adicionar credencial** cria uma nova credencial do tipo **Registo de contentores** e escolhe-a. Uma palavra-passe ou token
+nunca volta a ser mostrado depois de guardado: altere-o na credencial.
+
+---
+
+## Usado por
+
+O separador **Usado por** lista os ambientes de execução do Designer cujo `registry` nomeia este registo.
+
+Uma linha abre esse ambiente de execução no Designer. Quando não há nenhum, o separador diz
+**Nenhum ambiente de execução é enviado para este registo**. Enquanto lista algum, o registo não pode ser eliminado.
+
+---
+
+## Testar ligação e Eliminar
+
+Os botões no canto superior direito atuam sobre o registo tal como está guardado.
+
+**Testar ligação** envia um pedido à API v2 do registo, `https://<host>/v2/`, com o utilizador e a palavra-passe ou token da sua credencial.
+A um registo que pede um token, é pedido primeiro um com esse acesso. Sem credencial, basta um registo que
+responda à sua API. A mensagem diz **Ligação &lt;name&gt; correta**, ou porque falhou: `the registry refused the login`, ou
+`the registry needs a login: choose its credential`. Com a **Verificação TLS** desligada, o certificado não é verificado.
+
+**Eliminar** pergunta primeiro, depois elimina o registo e volta à lista. É recusado enquanto um ambiente de execução o nomear,
+nomeando cada um. A sua credencial mantém-se em **Ligações > Credenciais**. Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.
 
 ---
 

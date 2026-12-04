@@ -1,17 +1,19 @@
 ---
 layout: default
 title: Registries
-nav_order: 10.5
-has_children: true
-has_toc: false
+parent: Runtime-omgevingen
+nav_order: 4
 permalink: /registries.html
-translated_from: 70b8bd5400fa60da18f7533caf5fff5635ea1e60
+redirect_from:
+  - /registries/list.html
+  - /registries/registry-page.html
+translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
 ---
 
 # Registries
 {: .no_toc }
 
-De container-registries waarnaar runtime-omgevingen gepusht worden
+Waar de images van runtime-omgevingen heen gepusht en vandaan gepulld worden
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,15 +22,6 @@ De container-registries waarnaar runtime-omgevingen gepusht worden
 ---
 
 Voor beheerders: geef de container-registries een naam waar de runtime-omgevingen van de Designer naartoe gepusht en vandaan gepulld worden, vanaf 7.9.0.
-
----
-
-## In deze sectie
-
-| Pagina | Wat er aan bod komt |
-|---|---|
-| [De pagina Registries](registries.html#the-list) | De lijst met registries, de kolommen ervan, en het dialoogvenster waarmee je er een toevoegt |
-| [De pagina van een registry](registries.html#a-registrys-page) | De tabbladen van een registry, de runtime-omgevingen die haar noemen, Verbinding testen en Verwijderen |
 
 ---
 
@@ -53,7 +46,7 @@ registry te controleren, en ook **Verbinding testen** controleert het niet.
 Een referentie van het type **Container-registry** is alleen een aanmelding: een gebruiker en zijn wachtwoord of token, zonder adres. De registry
 bewaart het adres, zodat één aanmelding meerdere registries van dezelfde dienst kan bedienen. Een registry heeft zelf geen geheim.
 
-Een [runtime-omgeving](rte/designer.html#build-it-in-the-designer) noemt haar registry bij naam, met het pad van het image daarin en zijn tag:
+Een [runtime-omgeving](rte/designer.html) noemt haar registry bij naam, met het pad van het image daarin en zijn tag:
 
 ```yaml
 runner_rte:
@@ -66,6 +59,94 @@ runner_rte:
 
 Een build pusht het image naar het adres van de registry met de aanmelding van haar referentie, en geeft haar TLS-controle door aan de builder. Een
 job van een formulier dat die runtime-omgeving noemt (`executionEnvironment`), pullt het image uit dezelfde registry, met dezelfde aanmelding.
+
+---
+
+## De lijst
+
+De pagina onder **Verbindingen > Registries** toont elke registry met deze kolommen:
+
+| Kolom | Betekenis |
+|---|---|
+| Ingeschakeld | Of builds en jobs haar mogen gebruiken, zie [Een registry uitschakelen](#turning-a-registry-off) |
+| Naam | Hoe een runtime-omgeving ernaar verwijst, met `registry: { name: <name> }` |
+| Adres | Haar host, met haar poort en pad als die er zijn |
+| Beschrijving | Waarvoor ze dient |
+
+**Kolommen** voegt **Gebruikt door** toe, standaard uit: hoeveel runtime-omgevingen haar noemen (zie [Gebruikt door](#used-by)).
+Geen enkele kolom toont een gebruiker of een wachtwoord: de aanmelding is die van haar referentie, onder **Verbindingen > Inloggegevens**.
+
+---
+
+## Een registry toevoegen
+
+**Registry toevoegen** opent een dialoogvenster in drie stappen, zoals dat van een runner.
+
+| Stap | Velden |
+|---|---|
+| Registry | **Naam** en **Beschrijving**. De naam is verplicht, en uniek |
+| Verbinding | **Adres**, verplicht: `registry.example.com`, `ghcr.io/myorg`. **TLS-controle**, aan: zet haar uit voor een zelfondertekend certificaat |
+| Referenties | **Inloggegevens**, optioneel: een referentie van het type **Container-registry**. Alleen die worden aangeboden; geen voor een openbare registry |
+
+In de stap **Referenties** opent **Referentie toevoegen** het dialoogvenster van een nieuwe referentie van het type **Container-registry** (zie
+[De pagina met inloggegevens](credentials/list.html)) en kiest die zodra ze is opgeslagen, zodat een registry en haar aanmelding in één keer kunnen worden toegevoegd.
+Die referentie vraagt een gebruiker en zijn **Wachtwoord of token**, en geen adres.
+
+---
+
+## Het rijmenu
+
+Een rij opent de eigen pagina van de registry, en het menu biedt:
+
+| Actie | Wat het doet |
+|---|---|
+| Bewerken | Opent haar pagina |
+| Verbinding testen | Meldt zich aan bij de v2 API van de registry met de aanmelding van haar referentie, en zegt of het lukte |
+| Inschakelen of Uitschakelen | Zet haar meteen aan of uit, wat van toepassing is |
+| Verwijderen | Verwijdert de registry, na een bevestiging. Geweigerd zolang een runtime-omgeving haar noemt; haar referentie blijft |
+
+---
+
+## De pagina van een registry
+
+De pagina van een registry toont de stappen van haar dialoogvenster als tabbladen, plus de runtime-omgevingen die haar noemen:
+
+| Tabblad | Wat het bevat |
+|---|---|
+| Details | De **Naam**, die de `registry` van een runtime-omgeving opgeeft, de **Beschrijving**, het **Adres** en **TLS-controle**, dan **Ingeschakeld** |
+| Referenties | De **Inloggegevens** waarmee ze zich aanmeldt, een referentie uit Verbindingen > Inloggegevens van het type **Container-registry**, of geen voor een openbare registry |
+| Gebruikt door | De runtime-omgevingen die ernaartoe gepusht worden, met het aantal op het tabblad, zie [Gebruikt door](#used-by) |
+
+Elk tabblad heeft een eigen adres, zoals `/settings/registries/<id>/used-by`, zodat een link of een bladwijzer het opent. De zoekfunctie van de
+titelregel filtert alle tabbladen tegelijk. Een registry die in een [git-repository](repositories/config-as-code.html) wordt bewaard, toont die
+repository bovenaan haar tabblad **Details**.
+
+**Ingeschakeld** en **TLS-controle** zijn velden zoals de andere: ze markeren de pagina als gewijzigd en worden door **Opslaan** weggeschreven. Op
+het tabblad **Referenties** maakt **Referentie toevoegen** een nieuwe referentie van het type **Container-registry** en kiest die. Een wachtwoord of
+token wordt na het opslaan nooit meer getoond: wijzig het op de referentie.
+
+---
+
+## Gebruikt door
+
+Het tabblad **Gebruikt door** toont de runtime-omgevingen van de Designer waarvan de `registry` deze registry noemt.
+
+Een rij opent die runtime-omgeving in de Designer. Als er geen is, zegt het tabblad
+**Geen runtime-omgeving wordt naar deze registry gepusht**. Zolang het er een toont, kan de registry niet worden verwijderd.
+
+---
+
+## Verbinding testen en Verwijderen
+
+De knoppen rechtsboven werken op de registry zoals ze is opgeslagen.
+
+**Verbinding testen** stuurt een verzoek naar de v2 API van de registry, `https://<host>/v2/`, met de gebruiker en het wachtwoord of token van haar referentie.
+Aan een registry die om een token vraagt, wordt dat eerst met die aanmelding gevraagd. Zonder referentie volstaat een registry die
+op haar API antwoordt. Het bericht zegt **&lt;name&gt; verbinding ok**, of waarom het mislukte: `the registry refused the login`, of
+`the registry needs a login: choose its credential`. Met **TLS-controle** uit wordt het certificaat niet gecontroleerd.
+
+**Verwijderen** vraagt eerst, verwijdert dan de registry en gaat terug naar de lijst. Het wordt geweigerd zolang een runtime-omgeving haar noemt,
+en noemt elk ervan. Haar referentie blijft onder **Verbindingen > Inloggegevens**. Ernaast slaat **Opslaan** de tabbladen Details en Referenties op.
 
 ---
 

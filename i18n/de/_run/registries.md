@@ -1,17 +1,19 @@
 ---
 layout: default
 title: Registries
-nav_order: 10.5
-has_children: true
-has_toc: false
+parent: Laufzeitumgebungen
+nav_order: 4
 permalink: /registries.html
-translated_from: 70b8bd5400fa60da18f7533caf5fff5635ea1e60
+redirect_from:
+  - /registries/list.html
+  - /registries/registry-page.html
+translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
 ---
 
 # Registries
 {: .no_toc }
 
-Die Container-Registries, in die Laufzeitumgebungen gepusht werden
+Wohin die Images der Laufzeitumgebungen gepusht und woher sie gezogen werden
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,15 +22,6 @@ Die Container-Registries, in die Laufzeitumgebungen gepusht werden
 ---
 
 Für Administratoren: Benennen Sie ab 7.9.0 die Container-Registries, in die die Laufzeitumgebungen des Designers gepusht und aus denen sie gezogen werden.
-
----
-
-## In diesem Abschnitt
-
-| Seite | Inhalt |
-|---|---|
-| [Die Seite Registries](registries.html#the-list) | Die Liste der Registries, ihre Spalten und der Dialog, der eine hinzufügt |
-| [Die Seite einer Registry](registries.html#a-registrys-page) | Die Tabs einer Registry, die Laufzeitumgebungen, die sie nennen, Verbindung testen und Löschen |
 
 ---
 
@@ -53,7 +46,7 @@ Registry zu prüfen, und auch **Verbindung testen** prüft es nicht.
 Anmeldedaten vom Typ **Container-Registry** sind nur ein Login: ein Benutzer und sein Passwort oder Token, ohne Adresse. Die Registry hält die
 Adresse, sodass ein Login mehreren Registries desselben Dienstes dienen kann. Eine Registry hat kein eigenes Geheimnis.
 
-Eine [Laufzeitumgebung](rte/designer.html#build-it-in-the-designer) nennt ihre Registry beim Namen, mit dem Pfad des Images darin und seinem Tag:
+Eine [Laufzeitumgebung](rte/designer.html) nennt ihre Registry beim Namen, mit dem Pfad des Images darin und seinem Tag:
 
 ```yaml
 runner_rte:
@@ -66,6 +59,94 @@ runner_rte:
 
 Ein Build pusht das Image an die Adresse der Registry mit dem Login ihrer Anmeldedaten und gibt ihre TLS-Prüfung an den Builder weiter. Ein Job eines
 Formulars, das diese Laufzeitumgebung nennt (`executionEnvironment`), zieht das Image aus derselben Registry, mit demselben Login.
+
+---
+
+## Die Liste
+
+Die Seite unter **Verbindungen > Registries** listet jede Registry mit diesen Spalten auf:
+
+| Spalte | Bedeutung |
+|---|---|
+| Aktiviert | Ob Builds und Jobs sie verwenden dürfen, siehe [Eine Registry ausschalten](#turning-a-registry-off) |
+| Name | Wie eine Laufzeitumgebung auf sie verweist, mit `registry: { name: <name> }` |
+| Adresse | Ihr Host, mit Port und Pfad, falls vorhanden |
+| Beschreibung | Wofür sie ist |
+
+**Spalten** fügt **Verwendet von** hinzu, standardmäßig aus: wie viele Laufzeitumgebungen sie nennen (siehe [Verwendet von](#used-by)).
+Keine Spalte zeigt einen Benutzer oder ein Passwort: Der Login gehört zu ihren Anmeldedaten, unter **Verbindungen > Anmeldedaten**.
+
+---
+
+## Eine Registry hinzufügen
+
+**Registry hinzufügen** öffnet einen Dialog in drei Schritten, wie der eines Runners.
+
+| Schritt | Felder |
+|---|---|
+| Registry | **Name** und **Beschreibung**. Der Name ist erforderlich und eindeutig |
+| Verbindung | **Adresse**, erforderlich: `registry.example.com`, `ghcr.io/myorg`. **TLS-Prüfung**, an: Schalten Sie sie für ein selbstsigniertes Zertifikat aus |
+| Anmeldedaten | **Anmeldedaten**, optional: Anmeldedaten vom Typ **Container-Registry**. Nur diese werden angeboten; keine für eine öffentliche Registry |
+
+Im Schritt **Anmeldedaten** öffnet **Anmeldedaten hinzufügen** den Dialog für neue Anmeldedaten vom Typ **Container-Registry** (siehe
+[Die Seite Anmeldedaten](credentials/list.html)) und wählt sie nach dem Speichern aus, sodass eine Registry und ihr Login in einem Zug angelegt werden.
+Diese Anmeldedaten fragen nach einem Benutzer und seinem **Passwort oder Token**, aber nach keiner Adresse.
+
+---
+
+## Das Zeilenmenü
+
+Eine Zeile öffnet die eigene Seite der Registry, und ihr Menü bietet:
+
+| Aktion | Was sie tut |
+|---|---|
+| Bearbeiten | Öffnet ihre Seite |
+| Verbindung testen | Meldet sich mit dem Login ihrer Anmeldedaten an der v2-API der Registry an und meldet, ob es funktioniert hat |
+| Aktivieren oder Deaktivieren | Schaltet sie sofort ein oder aus, je nachdem, was zutrifft |
+| Löschen | Löscht die Registry nach einer Bestätigung. Abgewiesen, solange eine Laufzeitumgebung sie nennt; ihre Anmeldedaten bleiben |
+
+---
+
+## Die Seite einer Registry
+
+Die Seite einer Registry zeigt die Schritte ihres Dialogs als Tabs, dazu die Laufzeitumgebungen, die sie nennen:
+
+| Tab | Was er enthält |
+|---|---|
+| Details | Den **Namen**, den die `registry` einer Laufzeitumgebung angibt, die **Beschreibung**, die **Adresse** und die **TLS-Prüfung**, dann **Aktiviert** |
+| Anmeldedaten | Die **Anmeldedaten**, mit denen sie sich anmeldet, Anmeldedaten aus Verbindungen > Anmeldedaten vom Typ **Container-Registry**, oder keine für eine öffentliche Registry |
+| Verwendet von | Die Laufzeitumgebungen, die in sie gepusht werden, mit der Anzahl auf dem Tab, siehe [Verwendet von](#used-by) |
+
+Jeder Tab hat eine eigene Adresse, etwa `/settings/registries/<id>/used-by`, sodass ein Link oder ein Lesezeichen ihn öffnet. Die Suche in der
+Titelzeile filtert alle Tabs gleichzeitig. Eine in einem [Git-Repository](repositories/config-as-code.html) gehaltene Registry zeigt dieses
+Repository oben in ihrem Tab **Details**.
+
+**Aktiviert** und **TLS-Prüfung** sind Felder wie die anderen: Sie markieren die Seite als geändert und werden mit **Speichern** geschrieben. Im Tab
+**Anmeldedaten** legt **Anmeldedaten hinzufügen** neue Anmeldedaten vom Typ **Container-Registry** an und wählt sie aus. Ein Passwort oder Token
+wird nach dem Speichern nie wieder angezeigt: Ändern Sie es in den Anmeldedaten.
+
+---
+
+## Verwendet von
+
+Der Tab **Verwendet von** listet die Laufzeitumgebungen des Designers auf, deren `registry` diese Registry nennt.
+
+Eine Zeile öffnet diese Laufzeitumgebung im Designer. Gibt es keine, zeigt der Tab
+**Keine Laufzeitumgebung wird in diese Registry gepusht**. Solange er eine auflistet, kann die Registry nicht gelöscht werden.
+
+---
+
+## Verbindung testen und Löschen
+
+Die Schaltflächen oben rechts wirken auf die Registry, wie sie gespeichert ist.
+
+**Verbindung testen** sendet eine Anfrage an die v2-API der Registry, `https://<host>/v2/`, mit Benutzer und Passwort oder Token ihrer Anmeldedaten.
+Eine Registry, die ein Token verlangt, wird zuerst mit diesem Login nach einem gefragt. Ohne Anmeldedaten genügt eine Registry, die auf ihrer API
+antwortet. Die Meldung sagt **&lt;name&gt;-Verbindung OK** oder warum es fehlschlug: `the registry refused the login` oder
+`the registry needs a login: choose its credential`. Mit ausgeschalteter **TLS-Prüfung** wird das Zertifikat nicht geprüft.
+
+**Löschen** fragt zuerst nach, löscht dann die Registry und kehrt zur Liste zurück. Es wird abgewiesen, solange eine Laufzeitumgebung sie nennt,
+und nennt jede. Ihre Anmeldedaten bleiben unter **Verbindungen > Anmeldedaten**. Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Pré-requisitos
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # Pré-requisitos
@@ -125,4 +125,4 @@ Por predefinição, um contentor AnsibleForms executa a interface web do control
 Para servir mais utilizadores, execute vários nós do controlador por trás de um balanceador de carga (`AF_ROLE=controller`, `app` antes da 7.8.0) ao lado de um worker (`AF_ROLE=worker`), que executa os
 agendamentos, as cópias de segurança e o restante trabalho em segundo plano; só um worker trabalha de cada vez, e um segundo espera para assumir. Partilham
 a base de dados, a pasta persistente, `ACCESS_TOKEN_SECRET` e `ENCRYPTION_SECRET`. Consulte [Escalar](production/scaling.html). Execute mais
-RTEs para executar mais playbooks em simultâneo: consulte [Vários RTEs](rte/several.html).
+RTEs para executar mais playbooks em simultâneo: consulte [Vários runners](rte/several.html).

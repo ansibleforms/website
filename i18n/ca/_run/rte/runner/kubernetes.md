@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Kubernetes
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 2
-translated_from: 46714cc51511fd7feeb17f2890608fc3215b9342
+parent: Runner d'AnsibleForms
+nav_order: 4
+translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
 ---
 
-# L'RTE Runner a Kubernetes
+# El runner a Kubernetes
 {: .no_toc }
 
 Executa el Runner en un clúster, cada tasca en un pod propi
@@ -36,11 +35,11 @@ perfil seccomp `RuntimeDefault`, sense escalada de privilegis i amb totes les ca
 
 ## Amb Helm
 
-El chart d'AnsibleForms executa el Runner per defecte, com a RTE del pod del servidor i en el seu [mode runner](../../installation/kubernetes.html#a-runner-on-kubernetes).
+El chart d'AnsibleForms executa el Runner per defecte, com a runner del pod del servidor i en el seu [mode runner](../../installation/kubernetes.html#a-runner-on-kubernetes).
 
 | Valor | Què fa |
 |---|---|
-| `containers.rte.podPerJob.enabled` | `true` (per defecte) executa l'RTE Runner, cada tasca en un pod propi; `false` l'RTE de Node |
+| `containers.rte.podPerJob.enabled` | `true` (per defecte) executa el Runner, cada tasca en un pod propi; `false` el runner de Node |
 | `containers.rte.podPerJob.image` | La imatge del Runner, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, a la versió de l'aplicació |
 | `containers.rte.podPerJob.mounts` | Camins dels volums del Runner al pod de cada tasca: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.image` | La imatge que executen els pods de les tasques, l'`RTE_IMAGE` del Runner |
@@ -82,9 +81,9 @@ de les tasques prenen els `imagePullSecrets` de la release. El [README](https://
 (`executionEnvironment`). El pod d'una tasca no munta cap volum tret que `mounts` n'hi llisti un: el seu playbook veu els fitxers que porta la tasca i el que
 conté la seva imatge. La clau SSH o els fitxers de vars d'un volum hi arriben a través de `mounts`, o viuen a la imatge o a les credencials del formulari.
 
-**Actualitzar des de l'RTE de Node.** Un chart fins a la 7.8.0 executava l'RTE de Node, cada tasca al seu contenidor, al volum de l'aplicació. Un playbook que
+**Actualitzar des del runner de Node.** Un chart fins a la 7.8.0 executava el runner de Node, cada tasca al seu contenidor, al volum de l'aplicació. Un playbook que
 llegia fitxers d'aquell volum fora del seu repositori els necessita al seu repositori o a la imatge, o llistats a `mounts`. Defineix
-`containers.rte.podPerJob.enabled: false` abans d'actualitzar per conservar l'RTE de Node.
+`containers.rte.podPerJob.enabled: false` abans d'actualitzar per conservar el runner de Node.
 
 ---
 

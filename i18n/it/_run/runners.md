@@ -1,17 +1,17 @@
 ---
 layout: default
 title: Runner
-nav_order: 12
+nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
+translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
 ---
 
 # Runner
 {: .no_toc }
 
-Dove girano i job: container di ambienti di esecuzione per i playbook, e AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins per i template
+Dove girano i job: il runner di AnsibleForms, AWX, AAP, Ascender e altri
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ Dove girano i job: container di ambienti di esecuzione per i playbook, e AWX, AA
 
 ---
 
-Per gli amministratori: aggiungi i runner su cui girano i tuoi job, scegli il predefinito di ogni tipo, approva gli RTE che chiedono di unirsi, provali.
+Per gli amministratori: aggiungi i runner su cui girano i tuoi job, scegli il predefinito di ogni tipo, approva i runner che chiedono di unirsi, provali.
 
 ---
 
@@ -27,12 +27,9 @@ Per gli amministratori: aggiungi i runner su cui girano i tuoi job, scegli il pr
 
 | Pagina | Cosa tratta |
 |---|---|
-| [La pagina dei runner](runners/list.html) | La lista dei runner, come aggiungerne uno, attivarlo o disattivarlo, e il predefinito di ogni tipo |
 | [Tipi di runner](runners/types.html) | I prodotti che un runner può essere, il loro indirizzo e il loro accesso |
-| [Registrazione](runners/list.html#asking-to-join) | Come un RTE chiede di unirsi e viene approvato, i join token per le installazioni non presidiate, e la modalità database |
-| [La pagina di un runner](runners/runner-page.html) | Le schede di un runner, la modalità e la connessione di un RTE, e Testa connessione |
-| [Chi gestisce i runner](runners/list.html#who-may-add-one) | Chi può aggiungere, modificare e provare i runner |
-
+| [Aggiungere un runner](runners/list.html) | Chi può aggiungerne uno, la lista, il predefinito di ogni tipo, e approvare un runner che chiede di unirsi |
+| [Impostazioni di un runner](runners/runner-page.html) | Le schede di un runner, le impostazioni del runner di AnsibleForms, e Testa connessione |
 
 ---
 
@@ -43,15 +40,15 @@ Il tipo di un modulo decide di quale tipo di runner ha bisogno:
 
 | Tipo di modulo | Gira su un runner di tipo | Cosa gira |
 |---|---|---|
-| `ansible` | RTE | Un playbook, in un container di ambiente di esecuzione |
+| `ansible` | AnsibleForms | Un playbook, in un container di un ambiente di esecuzione |
 | `awx`, `aap`, `ascender` | AWX (le varianti AWX, AAP e Ascender) | Un job template o un workflow template |
 | `semaphore` | Semaphore | Un template di Semaphore UI |
 | `rundeck` | Rundeck | Un job di Rundeck |
 | `jenkins` | Jenkins | Un job di Jenkins |
 
 Un modulo `workflow` o `subform` non ha un runner proprio: ogni nodo di un [workflow](workflows/) sceglie il suo. Un nodo
-con un `runner:` gira su quel runner (un RTE, o un template o un job su AWX, Semaphore, Rundeck o Jenkins), ogni altro
-sull'RTE predefinito, quindi i nodi di uno stesso job possono girare su runner diversi. Il modulo `multistep`, deprecato dalla 7 e
+con un `runner:` gira su quel runner (quello di AnsibleForms, o un template o un job su AWX, Semaphore, Rundeck o Jenkins), ogni altro
+sul runner AnsibleForms predefinito, quindi i nodi di uno stesso job possono girare su runner diversi. Il modulo `multistep`, deprecato dalla 7 e
 sostituito dai workflow, funziona allo stesso modo: ognuno dei suoi passaggi gira sul runner richiesto dal proprio tipo.
 
 Un modulo sceglie il suo runner in uno di due modi:

@@ -3,7 +3,7 @@ layout: default
 title: Scalabilità
 parent: In produzione
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # Scalabilità
@@ -38,7 +38,7 @@ Fino alla 7.7, il ruolo `controller` si chiamava `app`. Dalla 7.8.0 `AF_ROLE=app
 
 ## L'RTE
 
-L'RTE, l'ambiente di esecuzione che esegue i playbook, ha una sezione propria: [Ambienti di esecuzione](../rte/runner/). Tratta come un RTE
+L'RTE, l'ambiente di esecuzione che esegue i playbook, ha una sezione propria: [Runner AnsibleForms](../rte/runner/). Tratta come un RTE
 esegue un job, [le sue immagini](../rte/images.html), [come eseguirne uno](../rte/run.html), [più RTE](../rte/several.html) come runner o
 repliche, e [un RTE in un altro datacenter](../rte/another-datacenter.html).
 

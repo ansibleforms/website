@@ -3,7 +3,7 @@ layout: default
 title: Skalierung
 parent: Betrieb in Produktion
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # Skalierung
@@ -38,7 +38,7 @@ Bis 7.7 hieß die Rolle `controller` `app`. Ab 7.8.0 ist `AF_ROLE=app` veraltet 
 
 ## Die RTE
 
-Die RTE, die Laufzeitumgebung, die die Playbooks ausführt, hat einen eigenen Abschnitt: [Laufzeitumgebungen](../rte/runner/). Er behandelt, wie eine RTE
+Die RTE, die Laufzeitumgebung, die die Playbooks ausführt, hat einen eigenen Abschnitt: [AnsibleForms-Runner](../rte/runner/). Er behandelt, wie eine RTE
 einen Job ausführt, [ihre Images](../rte/images.html), [wie man eine betreibt](../rte/run.html), [mehrere RTEs](../rte/several.html) als Runner oder
 Replikate und [eine RTE in einem anderen Rechenzentrum](../rte/another-datacenter.html).
 

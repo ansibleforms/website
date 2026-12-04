@@ -1,17 +1,17 @@
 ---
 layout: default
 title: Runners
-nav_order: 12
+nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
+translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
 ---
 
 # Runners
 {: .no_toc }
 
-Onde as tarefas correm: contentores de ambiente de execução para playbooks, e AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins para templates
+Onde correm as tarefas: o runner AnsibleForms, AWX, AAP, Ascender e outros
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ Onde as tarefas correm: contentores de ambiente de execução para playbooks, e 
 
 ---
 
-Para administradores: adicione os runners onde as suas tarefas correm, escolha o predefinido de cada tipo, aprove os RTE que pedem para aderir, e teste-os.
+Para administradores: adicione os runners onde as suas tarefas correm, escolha o predefinido de cada tipo, aprove os runners que pedem para aderir, e teste-os.
 
 ---
 
@@ -27,12 +27,9 @@ Para administradores: adicione os runners onde as suas tarefas correm, escolha o
 
 | Página | O que abrange |
 |---|---|
-| [A página de runners](runners/list.html) | A lista de runners, adicionar um, ativar ou desativar um, e o predefinido de cada tipo |
 | [Tipos de runner](runners/types.html) | Os produtos que um runner pode ser, o seu endereço e o seu acesso |
-| [Registo](runners/list.html#asking-to-join) | Como um RTE pede para aderir e é aprovado, join tokens para instalações sem intervenção, e o modo base de dados |
-| [A página de um runner](runners/runner-page.html) | Os separadores de um runner, o modo e a ligação de um RTE, e Testar ligação |
-| [Quem gere os runners](runners/list.html#who-may-add-one) | Quem pode adicionar, alterar e testar runners |
-
+| [Adicionar um runner](runners/list.html) | Quem pode adicionar um, a lista, o predefinido de cada tipo, e aprovar um runner que pede para aderir |
+| [Definições de um runner](runners/runner-page.html) | Os separadores de um runner, as definições do runner do AnsibleForms, e Testar ligação |
 
 ---
 
@@ -43,15 +40,15 @@ O tipo de um formulário decide de que tipo de runner precisa:
 
 | Tipo de formulário | Corre num runner do tipo | O que corre |
 |---|---|---|
-| `ansible` | RTE | Um playbook, num contentor de ambiente de execução |
+| `ansible` | AnsibleForms | Um playbook, num contentor de um ambiente de execução |
 | `awx`, `aap`, `ascender` | AWX (as variantes AWX, AAP e Ascender) | Um job template ou workflow template |
 | `semaphore` | Semaphore | Um template do Semaphore UI |
 | `rundeck` | Rundeck | Um job do Rundeck |
 | `jenkins` | Jenkins | Um job do Jenkins |
 
 Um formulário `workflow` ou `subform` não tem runner próprio: cada nó de um [workflow](workflows/) escolhe o seu. Um nó
-com um `runner:` corre nesse runner (um RTE, ou um template ou job no AWX, Semaphore, Rundeck ou Jenkins), qualquer outro no
-RTE predefinido, por isso os nós de uma tarefa podem correr em runners diferentes. O formulário `multistep`, obsoleto desde a 7 e
+com um `runner:` corre nesse runner (o do AnsibleForms, ou um template ou job no AWX, Semaphore, Rundeck ou Jenkins), qualquer outro
+no runner AnsibleForms predefinido, por isso os nós de uma tarefa podem correr em runners diferentes. O formulário `multistep`, obsoleto desde a 7 e
 substituído pelos workflows, funciona da mesma forma: cada um dos seus passos corre no runner de que o seu próprio tipo precisa.
 
 Um formulário escolhe o seu runner de uma de duas formas:

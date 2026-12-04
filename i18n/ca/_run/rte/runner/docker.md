@@ -1,16 +1,15 @@
 ---
 layout: default
 title: Docker i Podman
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 1
-translated_from: adefbdd29f7fd364ef24321136ac32d8fd3b4873
+parent: Runner d'AnsibleForms
+nav_order: 3
+translated_from: 5a4b7aa2e487e5f9797794c20adf56ea5121d57e
 ---
 
-# L'RTE Runner a Docker i Podman
+# El runner a Docker i Podman
 {: .no_toc }
 
-Executa el Runner en un amfitrió de contenidors, amb les seves tasques en contenidors al costat
+El Runner en un amfitrió de contenidors, i les seves tasques al costat
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -25,7 +24,7 @@ El Runner inicia un contenidor per tasca a través de l'API del motor, així que
 1. Tria-li un token, d'almenys 16 caràcters, com a `RTE_TOKEN`: el controlador l'hi guarda quan s'uneix.
 2. Opcionalment, tingues un [token d'unió](../../runners/list.html#join-tokens) (`afj_...`) com a `RTE_JOIN_TOKEN`: aprova el
    Runner a l'instant, la primera vegada. Sense, un admin l'aprova a **Connexions > Runners** (vegeu
-   [Aprovar un RTE](../../runners/list.html#approving-a-runner)).
+   [Aprovar un runner](../../runners/list.html#approving-a-runner)).
 3. Dona-li un nom amb `RTE_NAME`: sense, es diu `rte-<hostname>-<port>`, que canvia amb el contenidor.
 
 El contenidor de cada tasca executa la imatge que nomena `RTE_IMAGE`, per defecte `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: l'amfitrió
@@ -111,7 +110,7 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 ```
 
 Amb `CONTROLLER_URL` demana unir-se, i `RTE_URL` és l'adreça a la qual truca el controlador. Sense `CONTROLLER_URL` no fa cap trucada:
-afegeix el seu runner a **Connexions > Runners**, tipus RTE, mode **Entrant**, com mostra [Entrant](../modes.html#inbound).
+afegeix el seu runner a **Connexions > Runners**, tipus AnsibleForms, mode **Entrant**, com mostra [Entrant](../modes.html#inbound).
 
 ---
 

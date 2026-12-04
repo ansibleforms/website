@@ -1,17 +1,17 @@
 ---
 layout: default
 title: Runners
-nav_order: 12
+nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
+translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
 ---
 
 # Runners
 {: .no_toc }
 
-On s'executen les tasques: contenidors d'entorn d'execució per als playbooks, i AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins per a les plantilles
+On s'executen les tasques: el runner d'AnsibleForms, AWX, AAP, Ascender i altres
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ On s'executen les tasques: contenidors d'entorn d'execució per als playbooks, i
 
 ---
 
-Per a administradors: afegeix els runners on s'executen les teves tasques, tria el predeterminat de cada tipus, aprova els RTE que demanen unir-se i prova'ls.
+Per a administradors: afegeix els runners on s'executen les teves tasques, tria el predeterminat de cada tipus, aprova els runners que demanen unir-se i prova'ls.
 
 ---
 
@@ -27,12 +27,9 @@ Per a administradors: afegeix els runners on s'executen les teves tasques, tria 
 
 | Pàgina | Què hi trobaràs |
 |---|---|
-| [La pàgina de runners](runners/list.html) | La llista de runners, com afegir-ne un, com activar-lo o desactivar-lo, i el predeterminat de cada tipus |
 | [Tipus de runner](runners/types.html) | Els productes que pot ser un runner, la seva adreça i el seu accés |
-| [Registre](runners/list.html#asking-to-join) | Com un RTE demana unir-se i s'aprova, els tokens d'unió per a instal·lacions desateses, i el mode base de dades |
-| [La pàgina d'un runner](runners/runner-page.html) | Les pestanyes d'un runner, el mode i la connexió d'un RTE, i Prova la connexió |
-| [Qui gestiona els runners](runners/list.html#who-may-add-one) | Qui pot afegir, canviar i provar runners |
-
+| [Afegir un runner](runners/list.html) | Qui en pot afegir un, la llista, el predeterminat de cada tipus, i aprovar un runner que demana unir-se |
+| [Configuració d'un runner](runners/runner-page.html) | Les pestanyes d'un runner, la configuració del runner d'AnsibleForms, i Prova la connexió |
 
 ---
 
@@ -43,15 +40,15 @@ El tipus d'un formulari decideix quin tipus de runner necessita:
 
 | Tipus de formulari | S'executa en un runner de tipus | Què s'executa |
 |---|---|---|
-| `ansible` | RTE | Un playbook, en un contenidor d'entorn d'execució |
+| `ansible` | AnsibleForms | Un playbook, en un contenidor d'un entorn d'execució |
 | `awx`, `aap`, `ascender` | AWX (les variants AWX, AAP i Ascender) | Una plantilla de tasca o de workflow |
 | `semaphore` | Semaphore | Una plantilla de Semaphore UI |
 | `rundeck` | Rundeck | Una tasca de Rundeck |
 | `jenkins` | Jenkins | Una tasca de Jenkins |
 
 Un formulari `workflow` o `subform` no té runner propi: cada node d'un [workflow](workflows/) tria el seu. Un node
-amb un `runner:` s'executa en aquell runner (un RTE, o una plantilla o una tasca a AWX, Semaphore, Rundeck o Jenkins), i qualsevol altre a
-l'RTE predeterminat, de manera que els nodes d'una mateixa tasca es poden executar en runners diferents. El formulari `multistep`, obsolet des de la 7 i
+amb un `runner:` s'executa en aquell runner (el d'AnsibleForms, o una plantilla o una tasca a AWX, Semaphore, Rundeck o Jenkins), i qualsevol altre
+al runner d'AnsibleForms predeterminat, de manera que els nodes d'una mateixa tasca es poden executar en runners diferents. El formulari `multistep`, obsolet des de la 7 i
 substituït pels workflows, funciona igual: cadascun dels seus passos s'executa al runner que necessita el seu propi tipus.
 
 Un formulari tria el seu runner d'una de dues maneres:

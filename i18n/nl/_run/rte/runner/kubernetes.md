@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Kubernetes
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 2
-translated_from: 46714cc51511fd7feeb17f2890608fc3215b9342
+parent: AnsibleForms-runner
+nav_order: 4
+translated_from: f7a428b9939aabfbe91e8864dae483b23582fa97
 ---
 
-# De RTE Runner op Kubernetes
+# De runner op Kubernetes
 {: .no_toc }
 
 Draai de Runner in een cluster, elke job in een eigen pod
@@ -36,11 +35,11 @@ seccomp-profiel `RuntimeDefault`, zonder privilege-escalatie en met elke capabil
 
 ## Met Helm
 
-De AnsibleForms-chart draait standaard de Runner, als de RTE van de serverpod en in zijn [runnermodus](../../installation/kubernetes.html#a-runner-on-kubernetes).
+De AnsibleForms-chart draait standaard de Runner, als de runner van de serverpod en in zijn [runnermodus](../../installation/kubernetes.html#a-runner-on-kubernetes).
 
 | Waarde | Wat ze doet |
 |---|---|
-| `containers.rte.podPerJob.enabled` | `true` (de standaard) draait de RTE Runner, elke job in een eigen pod; `false` de Node-RTE |
+| `containers.rte.podPerJob.enabled` | `true` (de standaard) draait de Runner, elke job in een eigen pod; `false` de Node-runner |
 | `containers.rte.podPerJob.image` | Het image van de Runner, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, in de versie van de app |
 | `containers.rte.podPerJob.mounts` | Paden van de volumes van de Runner in de pod van elke job: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.image` | Het image dat de pods van de jobs draaien, de `RTE_IMAGE` van de Runner |
@@ -83,9 +82,9 @@ van de jobs nemen de `imagePullSecrets` van de release. De [README](https://gith
 meebrengt en wat zijn image bevat. De SSH-sleutel of vars-bestanden van een volume bereiken hem via `mounts`, of staan in het image of in de
 referenties van het formulier.
 
-**Upgraden vanaf de Node-RTE.** Een chart tot en met 7.8.0 draaide de Node-RTE, elke job in zijn container op het volume van de app. Een
+**Upgraden vanaf de Node-runner.** Een chart tot en met 7.8.0 draaide de Node-runner, elke job in zijn container op het volume van de app. Een
 playbook dat bestanden van dat volume buiten zijn repository las, heeft ze nodig in zijn repository of image, of opgesomd in `mounts`. Zet
-`containers.rte.podPerJob.enabled: false` voor de upgrade om de Node-RTE te houden.
+`containers.rte.podPerJob.enabled: false` voor de upgrade om de Node-runner te houden.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Passer à la v7
 parent: Mise à niveau
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # Passer à la v7
@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-Le seed lit `RTE_TOKEN` dans l'environnement de l'application. Voir [Runners](runners.html) et [Environnements d'exécution](rte/runner/).
+Le seed lit `RTE_TOKEN` dans l'environnement de l'application. Voir [Runners](runners.html) et [Runner AnsibleForms](rte/runner/).
 
 {: .warning }
 > **Le même contrat pour l'application et le RTE** L'application résout les identifiants d'un job et les remet au RTE scellés pour

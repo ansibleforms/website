@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
 ---
 
 # Em produção
@@ -55,5 +55,5 @@ Cada tema tem uma página própria; a proteção da instância é tratada em [Se
 | [Reverse proxy](reverse-proxy.html) | Publicar o AnsibleForms atrás de Nginx, Traefik ou Apache, na raiz ou num subcaminho |
 | [Cópias de segurança](backups.html) | Cópias de segurança noturnas, o que contêm, restauros, e o que mais guardar |
 | [Registos](logs.html) | Ficheiros de registo, syslog, o registo de auditoria, e a retenção de tarefas e entradas de auditoria |
-| [Escalabilidade](scaling.html) | Vários nós da aplicação com um worker; o RTE tem a sua própria secção, [Ambientes de execução](../rte/runner/) |
+| [Escalabilidade](scaling.html) | Vários nós da aplicação com um worker; o RTE tem a sua própria secção, [Runner AnsibleForms](../rte/runner/) |
 | [Monitorização](monitoring.html) | Sondas de saúde, métricas do Prometheus e a página Estado |

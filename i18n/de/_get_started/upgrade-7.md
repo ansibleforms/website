@@ -3,7 +3,7 @@ layout: default
 title: Auf v7 aktualisieren
 parent: Aktualisieren
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # Auf v7 aktualisieren
@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-Der Seed liest `RTE_TOKEN` aus der Umgebung der App. Siehe [Runner](runners.html) und [Laufzeitumgebungen](rte/runner/).
+Der Seed liest `RTE_TOKEN` aus der Umgebung der App. Siehe [Runner](runners.html) und [AnsibleForms-Runner](rte/runner/).
 
 {: .warning }
 > **Derselbe Vertrag für App und RTE** Die App löst die Anmeldedaten eines Jobs auf und übergibt sie der RTE, versiegelt für

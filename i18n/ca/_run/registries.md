@@ -1,17 +1,19 @@
 ---
 layout: default
 title: Registres
-nav_order: 10.5
-has_children: true
-has_toc: false
+parent: Entorns d'execució
+nav_order: 4
 permalink: /registries.html
-translated_from: 70b8bd5400fa60da18f7533caf5fff5635ea1e60
+redirect_from:
+  - /registries/list.html
+  - /registries/registry-page.html
+translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
 ---
 
 # Registres
 {: .no_toc }
 
-Els registres de contenidors on es pugen els entorns d'execució
+On es pugen i d'on es baixen les imatges dels entorns d'execució
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,15 +22,6 @@ Els registres de contenidors on es pugen els entorns d'execució
 ---
 
 Per a administradors: anomena els registres de contenidors on es pugen i d'on es baixen els entorns d'execució del Dissenyador, des de la 7.9.0.
-
----
-
-## En aquesta secció
-
-| Pàgina | Què hi trobaràs |
-|---|---|
-| [La pàgina de registres](registries.html#the-list) | La llista de registres, les seves columnes i el diàleg que n'afegeix un |
-| [La pàgina d'un registre](registries.html#a-registrys-page) | Les pestanyes d'un registre, els entorns d'execució que el nomenen, Prova la connexió i Suprimeix |
 
 ---
 
@@ -53,7 +46,7 @@ certificat del registre, i **Prova la connexió** tampoc no el comprova.
 Una credencial **Registre de contenidors** només és un accés: un usuari i la seva contrasenya o token, sense adreça. El registre conserva
 l'adreça, de manera que un mateix accés pot servir diversos registres del mateix servei. Un registre no té cap secret propi.
 
-Un [entorn d'execució](rte/designer.html#build-it-in-the-designer) nomena el seu registre pel nom, amb el camí de la imatge i la seva etiqueta:
+Un [entorn d'execució](rte/designer.html) nomena el seu registre pel nom, amb el camí de la imatge i la seva etiqueta:
 
 ```yaml
 runner_rte:
@@ -66,6 +59,94 @@ runner_rte:
 
 Una compilació puja la imatge a l'adreça del registre amb l'accés de la seva credencial, i envia la seva comprovació TLS al builder. Una tasca
 d'un formulari que nomena aquest entorn d'execució (`executionEnvironment`) baixa la imatge del mateix registre, amb el mateix accés.
+
+---
+
+## La llista
+
+La pàgina de **Connexions > Registres** llista tots els registres amb aquestes columnes:
+
+| Columna | Significat |
+|---|---|
+| Activat | Si les compilacions i les tasques el poden utilitzar, vegeu [Desactivar un registre](#turning-a-registry-off) |
+| Nom | Com hi fa referència un entorn d'execució, amb `registry: { name: <name> }` |
+| Adreça | El seu host, amb el port i el camí si en té |
+| Descripció | Per a què serveix |
+
+**Columnes** hi afegeix **Usat per**, desactivada per defecte: quants entorns d'execució el nomenen (vegeu [Usat per](#used-by)).
+Cap columna no mostra un usuari ni una contrasenya: l'accés és el de la seva credencial, a **Connexions > Credencials**.
+
+---
+
+## Afegir un registre
+
+**Afegeix un registre** obre un diàleg en tres passos, com el d'un runner.
+
+| Pas | Camps |
+|---|---|
+| Registre | **Nom** i **Descripció**. El nom és obligatori i únic |
+| Connexió | **Adreça**, obligatòria: `registry.example.com`, `ghcr.io/myorg`. **Comprovació TLS**, activada: desactiva-la per a un certificat autosignat |
+| Credencials | **Credencial**, opcional: una credencial de tipus **Registre de contenidors**. Només s'ofereixen aquestes; cap per a un registre públic |
+
+Al pas **Credencials**, **Afegeix una credencial** obre el diàleg d'una credencial nova de tipus **Registre de contenidors** (vegeu
+[La pàgina de credencials](credentials/list.html)) i la tria un cop desada, de manera que un registre i el seu accés es poden afegir d'una vegada.
+Aquesta credencial demana un usuari i la seva **Contrasenya o token**, i cap adreça.
+
+---
+
+## El menú de la fila
+
+Una fila obre la pàgina pròpia del registre, i el seu menú ofereix:
+
+| Acció | Què fa |
+|---|---|
+| Edita | Obre la seva pàgina |
+| Prova la connexió | Inicia sessió a l'API v2 del registre amb l'accés de la seva credencial, i diu si ha funcionat |
+| Activa o Desactiva | L'activa o el desactiva a l'instant, segons el cas |
+| Suprimeix | Suprimeix el registre, després d'una confirmació. Es rebutja mentre un entorn d'execució el nomena; la seva credencial es queda |
+
+---
+
+## La pàgina d'un registre
+
+La pàgina d'un registre mostra els passos del seu diàleg com a pestanyes, més els entorns d'execució que el nomenen:
+
+| Pestanya | Què conté |
+|---|---|
+| Detalls | El **Nom**, el que dona el `registry` d'un entorn d'execució, la **Descripció**, l'**Adreça** i la **Comprovació TLS**, després **Activat** |
+| Credencials | La **Credencial** amb què inicia sessió, una credencial de Connexions > Credencials de tipus **Registre de contenidors**, o cap per a un registre públic |
+| Usat per | Els entorns d'execució que s'hi pugen, amb el recompte a la pestanya, vegeu [Usat per](#used-by) |
+
+Cada pestanya té la seva pròpia adreça, com ara `/settings/registries/<id>/used-by`, de manera que un enllaç o una adreça d'interès l'obre. La cerca
+de la línia del títol filtra totes les pestanyes alhora. Un registre desat en un [repositori git](repositories/config-as-code.html) mostra aquest
+repositori a dalt de la seva pestanya **Detalls**.
+
+**Activat** i **Comprovació TLS** són camps com els altres: marquen la pàgina com a canviada i s'escriuen amb **Desa**. A la pestanya
+**Credencials**, **Afegeix una credencial** crea una credencial nova de tipus **Registre de contenidors** i la tria. Una contrasenya o un token
+no es torna a mostrar mai un cop desat: canvia'l a la credencial.
+
+---
+
+## Usat per
+
+La pestanya **Usat per** llista els entorns d'execució del Dissenyador el `registry` dels quals nomena aquest registre.
+
+Una fila obre aquest entorn d'execució al Dissenyador. Quan no n'hi ha cap, la pestanya diu
+**Cap entorn d'execució es puja a aquest registre**. Mentre en llista un, el registre no es pot suprimir.
+
+---
+
+## Prova la connexió i Suprimeix
+
+Els botons de dalt a la dreta actuen sobre el registre tal com està desat.
+
+**Prova la connexió** envia una petició a l'API v2 del registre, `https://<host>/v2/`, amb l'usuari i la contrasenya o el token de la seva credencial.
+A un registre que demana un token primer se li demana amb aquest accés. Sense credencial, n'hi ha prou que el registre respongui a la seva API.
+El missatge diu **Connexió &lt;name&gt; correcta**, o per què ha fallat: `the registry refused the login`, o
+`the registry needs a login: choose its credential`. Amb la **Comprovació TLS** desactivada, el certificat no es comprova.
+
+**Suprimeix** demana confirmació, després suprimeix el registre i torna a la llista. Es rebutja mentre un entorn d'execució el nomena,
+i els nomena cadascun. La seva credencial es queda a **Connexions > Credencials**. Al seu costat, **Desa** desa les pestanyes Detalls i Credencials.
 
 ---
 

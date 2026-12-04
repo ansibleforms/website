@@ -2,7 +2,7 @@
 layout: default
 title: Resolução de problemas
 nav_order: 4
-translated_from: e7fbae523c36f8927860982174a794155aafc228
+translated_from: d8caf8a1352ecbbbb37f14b9e40f91aa9d8b14f5
 ---
 
 # Resolução de problemas
@@ -658,7 +658,7 @@ Um RTE num modo socket comunica com o controlador através de um WebSocket: em s
 
 * **Um token recusado** : dê ao RTE o token da credencial de RTE do seu runner (**Ligações > Credenciais**), ou o contrário
 * **À espera de aprovação** : aprove-o em **Ligações > Runners**, depois de verificar que a impressão digital mostrada aí é a que está no seu
-  registo (consulte [Aprovar um RTE](runners/list.html#approving-a-runner))
+  registo (consulte [Aprovar um runner](runners/list.html#approving-a-runner))
 * **Gerido pelo config seed em modo base de dados** : defina `rte_mode` no runner no seed, com uma credencial de RTE (para entrada, o seu
   endereço), e depois reinicie o RTE
 * **Entrada sem `RTE_URL`** : defina `RTE_URL` com o endereço em que o controlador chega ao RTE, ou omita `CONTROLLER_URL` e declare o

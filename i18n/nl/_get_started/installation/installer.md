@@ -3,7 +3,7 @@ layout: default
 title: Installatieprogramma
 parent: Installatie
 nav_order: 1
-translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
+translated_from: d7e6dd62271f4f433f33470a46f3498bddeeb889
 ---
 
 # Het installatieprogramma
@@ -171,7 +171,7 @@ Fingerprint: abcd-ef12
 ```
 
 De vingerafdruk bestaat uit de eerste 8 hexadecimale cijfers van de SHA-256 van het token van de Runner, `RTE_TOKEN`, dat in het `.env`-bestand
-van de map wordt bewaard (`rte.env` bij een [native installatie](native.html)). Zie [Een RTE goedkeuren](../runners/list.html#approving-a-runner). Met `--join` is de Runner meteen goedgekeurd:
+van de map wordt bewaard (`rte.env` bij een [native installatie](native.html)). Zie [Een runner goedkeuren](../runners/list.html#approving-a-runner). Met `--join` is de Runner meteen goedgekeurd:
 hij heeft zichzelf geregistreerd, en staat als verbonden onder **Verbindingen > Runners**.
 
 Een inkomende Runner serveert zijn socket over HTTPS. Het installatieprogramma maakt een zelfondertekend certificaat voor het adres waarop AnsibleForms

@@ -3,7 +3,7 @@ layout: default
 title: De eigen indeling van Ansible
 parent: Git-repositories
 nav_order: 6
-translated_from: ea915eac819df2b716a2a5bdb21e4884d44c6ca4
+translated_from: da5d424ec39750c98044b0a80d5bcf6583d55303
 ---
 
 # Een repository in de eigen indeling van Ansible

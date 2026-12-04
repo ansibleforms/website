@@ -3,7 +3,7 @@ layout: default
 title: Actualizar a la v7
 parent: Actualizar
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # Actualizar a la v7
@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-La semilla lee `RTE_TOKEN` del entorno de la aplicación. Consulta [Runners](runners.html) y [Entornos de ejecución](rte/runner/).
+La semilla lee `RTE_TOKEN` del entorno de la aplicación. Consulta [Runners](runners.html) y [Runner de AnsibleForms](rte/runner/).
 
 {: .warning }
 > **El mismo contrato para la aplicación y el RTE** La aplicación resuelve las credenciales de un trabajo y se las entrega al RTE selladas para

@@ -3,7 +3,7 @@ layout: default
 title: Upgraden naar v7
 parent: Upgraden
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # Upgraden naar v7
@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-De seed leest `RTE_TOKEN` uit de omgeving van de app. Zie [Runners](runners.html) en [Runtime-omgevingen](rte/runner/).
+De seed leest `RTE_TOKEN` uit de omgeving van de app. Zie [Runners](runners.html) en [AnsibleForms-runner](rte/runner/).
 
 {: .warning }
 > **Hetzelfde contract voor de app en de RTE** De app lost de referenties van een job op en geeft ze aan de RTE, verzegeld voor

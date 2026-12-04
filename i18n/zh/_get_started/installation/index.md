@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 2f29dfbe28566b05acf7706ee6ce39d3e2f75dab
+translated_from: 06adf500be0c8ba99836ffe8ef1e5dd8397dc73c
 ---
 
 # 安装
@@ -45,7 +45,7 @@ curl -fsSL https://ansibleforms.com/install | sh
 
 每种方式都会在应用旁运行一个 RTE，即运行 playbook 的容器（或服务）。要在另一台主机或另一个
 数据中心再添加一个，请用 [安装程序](installer.html#a-runner) 安装一个运行器：它通过一条 WebSocket 连接 AnsibleForms（出站，参见
-[模式](../rte/modes.html)），且不持有任何数据库凭据。另请参见 [运行环境](../rte/runner/) 及其操作手册
+[模式](../rte/modes.html)），且不持有任何数据库凭据。另请参见 [AnsibleForms 运行器](../rte/runner/) 及其操作手册
 [另一个数据中心中的 RTE](../rte/another-datacenter.html)。
 
 ---

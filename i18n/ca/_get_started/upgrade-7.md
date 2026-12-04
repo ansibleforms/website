@@ -3,7 +3,7 @@ layout: default
 title: Actualitzar a la v7
 parent: Actualització
 nav_order: 0.5
-translated_from: df3f9d84a5b18017feb77c693c98e1bf8bf21af1
+translated_from: 05b4a96e747ef2f6fb5a7dbca19818ad4a33e2b3
 ---
 
 # Actualitzar a la v7
@@ -135,7 +135,7 @@ runners:
       is_default: true
 ```
 
-El seed llegeix `RTE_TOKEN` de l'entorn de l'aplicació. Consulta [Runners](runners.html) i [Entorns d'execució](rte/runner/).
+El seed llegeix `RTE_TOKEN` de l'entorn de l'aplicació. Consulta [Runners](runners.html) i [Runner d'AnsibleForms](rte/runner/).
 
 {: .warning }
 > **El mateix contracte per a l'aplicació i l'RTE** L'aplicació resol les credencials d'una tasca i les lliura a l'RTE segellades per a

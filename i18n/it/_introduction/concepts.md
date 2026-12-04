@@ -2,7 +2,7 @@
 layout: default
 title: Concetti
 nav_order: 4
-translated_from: d62ee1e491a725a384186e3909ae1f9cee654bde
+translated_from: 8b5e0c8485408879cacbd8bcc5f7fd1c672ae3f0
 ---
 
 # Concetti

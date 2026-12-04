@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: 9d2bb30397151d373f388f8514c62d9d8eedec7a
 ---
 
 # Draaien in productie
@@ -55,5 +55,5 @@ Elk onderwerp heeft een eigen pagina; het beveiligen van de instantie wordt beha
 | [Reverse proxy](reverse-proxy.html) | AnsibleForms publiceren achter Nginx, Traefik of Apache, op de root of onder een subpad |
 | [Back-ups](backups.html) | Nachtelijke back-ups, wat ze bevatten, terugzetten, en wat je verder moet bewaren |
 | [Logs](logs.html) | Logbestanden, syslog, het audittrail, en de bewaartermijn van jobs en auditregels |
-| [Schalen](scaling.html) | Meerdere app-nodes met een worker; de RTE heeft een eigen sectie, [Runtime-omgevingen](../rte/runner/) |
+| [Schalen](scaling.html) | Meerdere app-nodes met een worker; de RTE heeft een eigen sectie, [AnsibleForms-runner](../rte/runner/) |
 | [Monitoring](monitoring.html) | Health probes, Prometheus-metrics en de pagina Status |

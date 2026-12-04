@@ -1,17 +1,19 @@
 ---
 layout: default
 title: Registros
-nav_order: 10.5
-has_children: true
-has_toc: false
+parent: Entornos de ejecución
+nav_order: 4
 permalink: /registries.html
-translated_from: 70b8bd5400fa60da18f7533caf5fff5635ea1e60
+redirect_from:
+  - /registries/list.html
+  - /registries/registry-page.html
+translated_from: 9f93bf889a707faab6ad1e8b8342249988a8a773
 ---
 
 # Registros
 {: .no_toc }
 
-Los registros de contenedores donde se suben los entornos de ejecución
+Dónde se suben y se descargan las imágenes de los entornos de ejecución
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,15 +22,6 @@ Los registros de contenedores donde se suben los entornos de ejecución
 ---
 
 Para administradores: nombra los registros de contenedores a los que se suben y de los que se descargan los entornos de ejecución del Diseñador, desde la 7.9.0.
-
----
-
-## En esta sección
-
-| Página | Qué trata |
-|---|---|
-| [La página de registros](registries.html#the-list) | La lista de registros, sus columnas y el diálogo que añade uno |
-| [La página de un registro](registries.html#a-registrys-page) | Las pestañas de un registro, los entornos de ejecución que lo nombran, Probar conexión y Eliminar |
 
 ---
 
@@ -53,7 +46,7 @@ el certificado del registro, y **Probar conexión** tampoco lo comprueba.
 Una credencial de **Registro de contenedores** es solo un acceso: un usuario y su contraseña o token, sin dirección. El registro guarda la
 dirección, así que un mismo acceso puede servir a varios registros del mismo servicio. Un registro no tiene ningún secreto propio.
 
-Un [entorno de ejecución](rte/designer.html#build-it-in-the-designer) nombra su registro por su nombre, con la ruta de la imagen en él y su etiqueta:
+Un [entorno de ejecución](rte/designer.html) nombra su registro por su nombre, con la ruta de la imagen en él y su etiqueta:
 
 ```yaml
 runner_rte:
@@ -66,6 +59,94 @@ runner_rte:
 
 Una compilación sube la imagen a la dirección del registro con el acceso de su credencial, y envía su comprobación TLS al builder. Un trabajo
 de un formulario que nombra ese entorno de ejecución (`executionEnvironment`) descarga la imagen del mismo registro, con el mismo acceso.
+
+---
+
+## La lista
+
+La página de **Conexiones > Registros** lista todos los registros con estas columnas:
+
+| Columna | Significado |
+|---|---|
+| Habilitado | Si las compilaciones y los trabajos pueden usarlo, consulta [Desactivar un registro](#turning-a-registry-off) |
+| Nombre | Cómo lo nombra un entorno de ejecución, con `registry: { name: <name> }` |
+| Dirección | Su host, con su puerto y su ruta si los tiene |
+| Descripción | Para qué sirve |
+
+**Columnas** añade **Usado por**, oculta por defecto: cuántos entornos de ejecución lo nombran (consulta [Usado por](#used-by)).
+Ninguna columna muestra un usuario ni una contraseña: el acceso es el de su credencial, en **Conexiones > Credenciales**.
+
+---
+
+## Añadir un registro
+
+**Añadir registro** abre un diálogo en tres pasos, como el de un runner.
+
+| Paso | Campos |
+|---|---|
+| Registro | **Nombre** y **Descripción**. El nombre es obligatorio y único |
+| Conexión | **Dirección**, obligatoria: `registry.example.com`, `ghcr.io/myorg`. **Comprobación TLS**, activada: desactívala para un certificado autofirmado |
+| Credenciales | **Credencial**, opcional: una credencial de tipo **Registro de contenedores**. Solo se ofrecen esas; ninguna para un registro público |
+
+En el paso **Credenciales**, **Añadir credencial** abre el diálogo de una credencial nueva de tipo **Registro de contenedores** (consulta
+[La página de credenciales](credentials/list.html)) y la elige una vez guardada, así que un registro y su acceso se pueden añadir de una vez.
+Esa credencial pide un usuario y su **Contraseña o token**, y ninguna dirección.
+
+---
+
+## El menú de la fila
+
+Una fila abre la página propia del registro, y su menú ofrece:
+
+| Acción | Qué hace |
+|---|---|
+| Editar | Abre su página |
+| Probar conexión | Inicia sesión en la API v2 del registro con el acceso de su credencial, y dice si ha funcionado |
+| Activar o Desactivar | Lo activa o lo desactiva al instante, según corresponda |
+| Eliminar | Elimina el registro, tras una confirmación. Se rechaza mientras un entorno de ejecución lo nombre; su credencial se queda |
+
+---
+
+## La página de un registro
+
+La página de un registro muestra los pasos de su diálogo como pestañas, más los entornos de ejecución que lo nombran:
+
+| Pestaña | Qué contiene |
+|---|---|
+| Detalles | El **Nombre**, el que da el `registry` de un entorno de ejecución, la **Descripción**, la **Dirección** y la **Comprobación TLS**, y luego **Habilitado** |
+| Credenciales | La **Credencial** con la que inicia sesión, una credencial de Conexiones > Credenciales de tipo **Registro de contenedores**, o ninguna para un registro público |
+| Usado por | Los entornos de ejecución que se suben a él, con el recuento en la pestaña, consulta [Usado por](#used-by) |
+
+Cada pestaña tiene su propia dirección, como `/settings/registries/<id>/used-by`, así que un enlace o un marcador la abre. La búsqueda de
+la línea del título filtra todas las pestañas a la vez. Un registro guardado en un [repositorio git](repositories/config-as-code.html)
+muestra ese repositorio arriba de su pestaña **Detalles**.
+
+**Habilitado** y **Comprobación TLS** son campos como los demás: marcan la página como cambiada y los escribe **Guardar**. En la pestaña
+**Credenciales**, **Añadir credencial** crea una credencial nueva de tipo **Registro de contenedores** y la elige. Una contraseña o un token
+no se vuelve a mostrar una vez guardado: cámbialo en la credencial.
+
+---
+
+## Usado por
+
+La pestaña **Usado por** lista los entornos de ejecución del Diseñador cuyo `registry` nombra este registro.
+
+Una fila abre ese entorno de ejecución en el Diseñador. Cuando no hay ninguno, la pestaña dice
+**Ningún entorno de ejecución se sube a este registro**. Mientras liste alguno, el registro no se puede eliminar.
+
+---
+
+## Probar conexión y Eliminar
+
+Los botones de arriba a la derecha actúan sobre el registro tal como está guardado.
+
+**Probar conexión** envía una petición a la API v2 del registro, `https://<host>/v2/`, con el usuario y la contraseña o el token de su credencial.
+A un registro que pide un token se le pide uno antes con ese acceso. Sin credencial, basta con un registro que responda en su API.
+El mensaje dice **Conexión &lt;name&gt; correcta**, o por qué ha fallado: `the registry refused the login`, o
+`the registry needs a login: choose its credential`. Con la **Comprobación TLS** desactivada, el certificado no se comprueba.
+
+**Eliminar** pregunta primero, y después elimina el registro y vuelve a la lista. Se rechaza mientras un entorno de ejecución lo nombre, y el
+rechazo nombra cada uno. Su credencial se queda en **Conexiones > Credenciales**. Junto a ellos, **Guardar** guarda las pestañas Detalles y Credenciales.
 
 ---
 

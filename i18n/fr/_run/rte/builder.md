@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Le builder RTE
-parent: RTE
-nav_order: 6
-translated_from: 27445559c75fb7a1d78274482495e78a7280c470
+title: Le builder
+parent: Environnements d'exécution
+nav_order: 3
+translated_from: 443cb3222b1bc1086d584baf85beb7f47c87573b
 ---
 
 # Le builder RTE
 {: .no_toc }
 
-Exécuter le builder qui construit les environnements d'exécution du Designer
+Exécuter le builder qui construit les environnements d'exécution du concepteur
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -41,11 +41,11 @@ Un builder appelle le contrôleur et les registres vers lesquels il pousse ; rie
 
 | Comment | Où c'est décrit |
 |---|---|
-| L'installeur | [Un Builder](../installation/installer.html#a-builder) : `--role builder`, sur Docker, Podman, Kubernetes ou directement sur le serveur, avec BuildKit comme service root |
+| L'installateur | [Un Builder](../installation/installer.html#a-builder) : `--role builder`, sur Docker, Podman, Kubernetes ou directement sur le serveur, avec BuildKit comme service root |
 | Le chart Helm | [Un Builder sur Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes) : le mode builder du chart, `builder.enabled` |
 | À la main | [Docker](#docker), [Docker Compose](#docker-compose) ou [Podman](#podman) ci-dessous |
 
-L'installeur et le chart donnent au builder un jeton à lui et le laissent demander à rejoindre, ou rejoindre avec un jeton d'adhésion : voir
+L'installateur et le chart donnent au builder un jeton à lui et le laissent demander à rejoindre, ou rejoindre avec un jeton d'adhésion : voir
 [Rejoindre le contrôleur](#joining-the-controller).
 
 ---
@@ -57,7 +57,7 @@ Le contrôleur admet un builder de l'une de trois façons, comme il le fait pour
 | Façon | Comment |
 |---|---|
 | Ajouté d'abord | Ouvrez **Paramètres > Connexions > Builders** et cliquez sur **Nouveau** : donnez-lui un nom et un identifiant de jeton RTE (**Ajouter un identifiant** sous la liste en crée un, avec un jeton d'au moins 16 caractères). Démarrez le builder avec ce nom comme `RTE_NAME` et le jeton de l'identifiant comme `RTE_TOKEN` : il se connecte aussitôt |
-| Approuvé par un admin | Démarré avec un nom et un jeton à lui, le builder demande à rejoindre et attend. Un admin l'approuve dans l'avis au-dessus de la liste sous **Builders**, après avoir vérifié que l'empreinte affichée est celle qu'a imprimée l'installeur |
+| Approuvé par un admin | Démarré avec un nom et un jeton à lui, le builder demande à rejoindre et attend. Un admin l'approuve dans l'avis au-dessus de la liste sous **Builders**, après avoir vérifié que l'empreinte affichée est celle qu'a imprimée l'installateur |
 | Avec un jeton d'adhésion | Un [jeton d'adhésion](../runners/list.html#join-tokens), créé avec `POST /api/v2/runner/jointoken` (`maxUses: 1` pour un seul builder), passé comme `RTE_JOIN_TOKEN` : il approuve le builder la première fois. Ensuite, celui-ci se connecte avec son propre `RTE_TOKEN` |
 
 Une fois approuvé, le builder se connecte avec son propre `RTE_TOKEN`, que le contrôleur garde dans son identifiant : gardez ce jeton avec le builder.
@@ -124,7 +124,7 @@ l'image. Le builder s'exécute donc en tant que root du conteneur et démarre di
 l'utilisateur de l'hôte, et `--privileged` n'accorde des capacités que dans l'espace de noms de cet utilisateur : le conteneur n'obtient
 rien de plus sur l'hôte que ce dont dispose déjà l'utilisateur qui l'exécute. Son buildkitd utilise alors le snapshotter `overlayfs` sur
 le volume de travail ; `BUILDKIT_SNAPSHOTTER` en nomme un autre (`native` fonctionne partout mais est lent, `fuse-overlayfs` demande
-`--device /dev/fuse`). L'[installeur](../installation/installer.html#a-builder) écrit lui-même ces options sous Podman rootless.
+`--device /dev/fuse`). L'[installateur](../installation/installer.html#a-builder) écrit lui-même ces options sous Podman rootless.
 
 ---
 

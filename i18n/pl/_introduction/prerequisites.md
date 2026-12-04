@@ -2,7 +2,7 @@
 layout: default
 title: Wymagania wstępne
 nav_order: 5
-translated_from: 0cbf4810f2b3d378df0d48b2bc30e88f99f84ebc
+translated_from: 2da2c0d5aac3919dc94d8aafd84e9a0e7b92d3ca
 ---
 
 # Wymagania wstępne
@@ -125,4 +125,4 @@ Domyślnie jeden kontener AnsibleForms uruchamia razem interfejs webowy kontrole
 Aby obsłużyć więcej użytkowników, uruchom kilka węzłów kontrolera za load balancerem (`AF_ROLE=controller`, `app` przed wersją 7.8.0) obok workera (`AF_ROLE=worker`), który uruchamia
 harmonogramy, kopie zapasowe i pozostałą pracę w tle; naraz pracuje tylko jeden worker, a drugi czeka, aby przejąć jego rolę. Współdzielą one
 bazę danych, folder trwały, `ACCESS_TOKEN_SECRET` i `ENCRYPTION_SECRET`. Zobacz [Skalowanie](production/scaling.html). Uruchom więcej
-RTE, aby uruchamiać więcej playbooków jednocześnie: zobacz [Kilka RTE](rte/several.html).
+RTE, aby uruchamiać więcej playbooków jednocześnie: zobacz [Kilka runnerów](rte/several.html).

@@ -3,7 +3,7 @@ layout: default
 title: Exemplo
 parent: Config seed
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: bdc1b82107fdcca2cf9514445efd1e0ebe681782
 ---
 
 # Exemplo
@@ -305,7 +305,7 @@ Um item de runner aceita estas chaves além de `name`, `type`, `description`, `c
 | `project` | O id do projeto de um runner Semaphore, o nome do projeto de um runner Rundeck, a pasta de um runner Jenkins |
 | `uri`, `ignore_certs`, `ca_bundle` | O endereço e o TLS próprios do runner, de antes da 7.3.0: usados só enquanto a sua credencial não tiver `url` |
 
-As quatro definições `rte_*` são as do separador RTE da página do runner (consulte [As definições de um RTE](../runners/runner-page.html#the-settings-tab)):
+As quatro definições `rte_*` são as do separador RTE da página do runner (consulte [O separador Definições](../runners/runner-page.html#the-settings-tab)):
 prevalecem sobre as mesmas variáveis definidas no RTE, e um RTE em modo base de dados ignora-as. Um valor fora do seu intervalo faz falhar a
 validação do seed.
 

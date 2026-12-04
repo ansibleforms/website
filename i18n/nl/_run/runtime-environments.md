@@ -1,0 +1,49 @@
+---
+layout: default
+title: Runtime-omgevingen
+nav_order: 4
+has_children: true
+has_toc: false
+permalink: /runtime-environments.html
+translated_from: 0f980a3f4ef88c68a7f7fe075d1bce3a19686959
+---
+
+# Runtime-omgevingen
+{: .no_toc }
+
+De images waarin jobs draaien: python, ansible-core en je collecties
+{: .fs-6 .fw-300 }
+
+1. TOC
+{:toc}
+
+---
+
+Voor beheerders en formulierauteurs: wat het image van een job bevat, hoe je er zelf een maakt, en waar het wordt bewaard.
+
+---
+
+## In deze sectie
+
+| Pagina | Wat er aan bod komt |
+|---|---|
+| [Wat erin zit](rte/images.html) | De drie gepubliceerde images, er zelf een bouwen, en het contract dat een runner spreekt |
+| [In de Designer](rte/designer.html) | Een runtime-omgeving definiëren in de Designer, bewaard in git, en hem bouwen |
+| [De builder](rte/builder.html) | De builder die de runtime-omgevingen van de Designer bouwt, pusht en ondertekent |
+| [Registries](registries.html) | De containerregistries waarnaar de images worden gepusht en waarvandaan ze worden gepulld |
+| [Een image per job](rte/job-image.html) | In welk image een job draait, de images die een runner toestaat, en privé-images |
+
+---
+
+## Hoe het werkt
+
+Een runtime-omgeving is alleen wat er in het image zit waarin een job draait, nooit de runner die hem draait.
+
+| Stap | Wat er gebeurt |
+|---|---|
+| Gedefinieerd | Gepubliceerd door AnsibleForms (`rte-base`, `rte-core`, `rte-full`), door jou gebouwd, of beschreven in de Designer |
+| Gebouwd | Een [builder](rte/builder.html) bouwt de runtime-omgeving van de Designer, pusht hem naar een [registry](registries.html) en ondertekent hem |
+| Genoemd | Een formulier noemt er een met `executionEnvironment`, of het **Standaardimage** of `RTE_IMAGE` van zijn runner geldt |
+| Gepulld | De [Runner](rte/runner/) pullt het image voor de job en draait de job in een container ervan, die aan het einde wordt verwijderd |
+
+De Node-runner, verouderd, heeft geen image per job: zijn eigen image is de runtime-omgeving van elke job die hij draait.

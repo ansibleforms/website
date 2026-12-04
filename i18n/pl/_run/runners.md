@@ -1,17 +1,17 @@
 ---
 layout: default
 title: Runnery
-nav_order: 12
+nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: e6663cf2e7dc14a1559383c7f49fd968a4cbf635
+translated_from: 35420fbf84544a3ef63f02fca052cf458d100c1f
 ---
 
 # Runnery
 {: .no_toc }
 
-Gdzie działają zadania: kontenery środowiska uruchomieniowego dla playbooków oraz AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins dla szablonów
+Gdzie działają zadania: runner AnsibleForms, AWX, AAP, Ascender i inne
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ Gdzie działają zadania: kontenery środowiska uruchomieniowego dla playbooków
 
 ---
 
-Dla administratorów: dodaj runnery, na których działają Twoje zadania, wybierz domyślny dla każdego typu, zatwierdzaj RTE, które proszą o dołączenie, i testuj je.
+Dla administratorów: dodaj runnery, na których działają Twoje zadania, wybierz domyślny dla każdego typu, zatwierdzaj runnery, które proszą o dołączenie, i testuj je.
 
 ---
 
@@ -27,12 +27,9 @@ Dla administratorów: dodaj runnery, na których działają Twoje zadania, wybie
 
 | Strona | Czego dotyczy |
 |---|---|
-| [Strona runnerów](runners/list.html) | Lista runnerów, dodawanie runnera, włączanie i wyłączanie go oraz domyślny runner każdego typu |
 | [Typy runnerów](runners/types.html) | Produkty, którymi może być runner, ich adres i logowanie |
-| [Rejestracja](runners/list.html#asking-to-join) | Jak RTE prosi o dołączenie i jest zatwierdzane, tokeny dołączenia dla instalacji bez nadzoru oraz tryb bazy danych |
-| [Strona runnera](runners/runner-page.html) | Karty runnera, tryb i połączenie RTE oraz Testuj połączenie |
-| [Kto zarządza runnerami](runners/list.html#who-may-add-one) | Kto może dodawać, zmieniać i testować runnery |
-
+| [Dodawanie runnera](runners/list.html) | Kto może go dodać, lista, domyślny runner każdego typu i zatwierdzanie runnera, który prosi o dołączenie |
+| [Ustawienia runnera](runners/runner-page.html) | Karty runnera, ustawienia runnera AnsibleForms oraz Testuj połączenie |
 
 ---
 
@@ -43,15 +40,15 @@ Typ formularza decyduje, jakiego typu runnera potrzebuje:
 
 | Typ formularza | Działa na runnerze typu | Co jest uruchamiane |
 |---|---|---|
-| `ansible` | RTE | Playbook, w kontenerze środowiska uruchomieniowego |
+| `ansible` | AnsibleForms | Playbook, w kontenerze środowiska uruchomieniowego |
 | `awx`, `aap`, `ascender` | AWX (odmiany AWX, AAP i Ascender) | Szablon zadania lub workflow |
 | `semaphore` | Semaphore | Szablon Semaphore UI |
 | `rundeck` | Rundeck | Zadanie Rundeck |
 | `jenkins` | Jenkins | Zadanie Jenkins |
 
 Formularz `workflow` lub `subform` nie ma własnego runnera: każdy węzeł [workflow](workflows/) wybiera własny. Węzeł
-z `runner:` działa na tym runnerze (RTE albo szablon lub zadanie na AWX, Semaphore, Rundeck lub Jenkins), każdy inny na
-domyślnym RTE, więc węzły jednego zadania mogą działać na różnych runnerach. Formularz `multistep`, przestarzały od wersji 7 i
+z `runner:` działa na tym runnerze (runnerze AnsibleForms albo szablon lub zadanie na AWX, Semaphore, Rundeck lub Jenkins), każdy inny
+na domyślnym runnerze AnsibleForms, więc węzły jednego zadania mogą działać na różnych runnerach. Formularz `multistep`, przestarzały od wersji 7 i
 zastąpiony przez workflowy, działa tak samo: każdy jego krok działa na runnerze, którego potrzebuje jego własny typ.
 
 Formularz wybiera runner na jeden z dwóch sposobów:

@@ -5,7 +5,7 @@ nav_order: 9
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 5b17f8a7d6426c911d68d3b832f3dd2368f49aa8
+translated_from: 8717ce3c1c2a1c083fe12a9d6c415dd7e7babb06
 ---
 
 # Zmienne środowiskowe
@@ -43,7 +43,7 @@ Zmiennych odczytywanych przez RTE, takich jak `AF_ROLE`, `RTE_MODE`, `CONTROLLER
 kontroler ich nie używa, więc ustaw je w środowisku, w którym działa RTE. Wyjątkiem są zmienne `RTE_*` odczytywane przez sam kontroler,
 `RTE_QUEUE_MINUTES` i `RTE_FILES_MAX_MB`, które zostają na stronach. Cztery zmienne RTE, `RTE_MAX_JOBS`,
 `RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, można zamiast tego ustawić dla każdego RTE na jego stronie runnera, gdzie wartość wygrywa ze
-zmienną (zobacz [Ustawienia RTE](../runners/runner-page.html#the-settings-tab)).
+zmienną (zobacz [Karta Ustawienia](../runners/runner-page.html#the-settings-tab)).
 
 Przy [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` strony tylko pokazują wartości, a zapis jest odrzucany. Używaj tego,
 gdy środowisko jest zadeklarowane w manifeście, jak opisano w [Edycja i audyt](../seed/environment-and-audit.html).

@@ -1,13 +1,12 @@
 ---
 layout: default
 title: Instellingen
-parent: RTE Runner
-grand_parent: RTE
-nav_order: 3
-translated_from: 2f5a2474c9e805ae865952acadf0d721a56200a2
+parent: AnsibleForms-runner
+nav_order: 2
+translated_from: 10436f3b19eff38c4552100c5e695d57c13d12f5
 ---
 
-# De instellingen van de RTE Runner
+# De instellingen van de runner
 {: .no_toc }
 
 Elke omgevingsvariabele die de Runner leest, en haar standaardwaarde
@@ -50,12 +49,12 @@ Deze bepalen waar en hoe zijn jobs draaien.
 | `RTE_IMAGE` | Het image dat de container van elke job draait, met python en ansible-core erin (standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` of `kubernetes`: wat de containers van de jobs draait (standaard `kubernetes` in een pod, anders `docker`) |
 | `RTE_ENGINE_SOCKET` | De socket van de engine (standaard `DOCKER_HOST` of `CONTAINER_HOST`, anders `/var/run/docker.sock` of `/run/podman/podman.sock`) |
-| `RTE_IMAGES_ALLOWED` | De images die een job mag noemen, patronen gescheiden door komma's, `*` voor elke tekst (leeg: elk image dat de controller stuurt; zie [Een image per job](./#an-image-per-job)) |
+| `RTE_IMAGES_ALLOWED` | De images die een job mag noemen, patronen gescheiden door komma's, `*` voor elke tekst (leeg: elk image dat de controller stuurt; zie [Een image per job](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Mappen of bestanden die de container van elke job krijgt, `source:container[:ro\|rw]` gescheiden door komma's, alleen-lezen tenzij `rw`. De bron is het eigen pad van de Runner: zie [Hostmappen in de jobs](docker.html#host-folders-in-the-jobs), en op Kubernetes [De volumes van de Runner in de jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Gezet op de Runner bereikt het ook elke job: voor python-bibliotheken die met `RTE_JOB_MOUNTS` gekoppeld zijn |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` en `RTE_DRAIN_SECONDS` kunnen ook op de runnerpagina ingesteld worden, op het tabblad RTE, zoals
-voor de Node-RTE: een waarde daar wint van de variabele (zie [De instellingen van een RTE](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` en `RTE_DRAIN_SECONDS` kunnen ook op de runnerpagina ingesteld worden, op het tabblad Instellingen, zoals
+voor de Node-runner: een waarde daar wint van de variabele (zie [Het tabblad Instellingen](../../runners/runner-page.html#the-settings-tab)).
 
 ---
 

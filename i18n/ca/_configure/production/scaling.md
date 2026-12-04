@@ -3,7 +3,7 @@ layout: default
 title: Escalat
 parent: En producció
 nav_order: 4
-translated_from: d18732c9af35c09cfbe63654540f98a730463f43
+translated_from: 8b5a87f6b00ea10b1c3198513d6dac14050c0905
 ---
 
 # Escalat
@@ -38,7 +38,7 @@ Fins a la 7.7, el rol `controller` es deia `app`. Des de la 7.8.0 `AF_ROLE=app` 
 
 ## L'RTE
 
-L'RTE, l'entorn d'execució que executa els playbooks, té la seva pròpia secció: [Entorns d'execució](../rte/runner/). Hi trobaràs com un RTE
+L'RTE, l'entorn d'execució que executa els playbooks, té la seva pròpia secció: [Runner d'AnsibleForms](../rte/runner/). Hi trobaràs com un RTE
 executa una tasca, [les seves imatges](../rte/images.html), [com executar-ne un](../rte/run.html), [diversos RTE](../rte/several.html) com a runners o
 rèpliques, i [un RTE en un altre centre de dades](../rte/another-datacenter.html).
 
