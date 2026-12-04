@@ -3,7 +3,7 @@ layout: default
 title: Inne centrum danych
 parent: Runner AnsibleForms
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # Runner w innym centrum danych
@@ -20,7 +20,13 @@ Runbook: od pustego hosta w drugim centrum danych do jego pierwszego zadania
 Dla administratorów: gdy do zarządzanych hostów drugiego centrum danych trzeba docierać z runnera w tym centrum danych, a nie z pierwszego.
 
 {: .note }
-> **Prosta droga.** [Instalator](../installation/installer.html#a-runner) wykonuje wszystkie poniższe kroki na hoście runnera jednym poleceniem: `curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`, z `--join afj_...`, żeby od razu go zatwierdzić. Ten runbook robi to samo ręcznie z Docker lub Podman, żeby można było zobaczyć każdą część i dostosować ją do swojego centrum danych.
+> **Prosta droga.** [Instalator](../installation/installer.html#a-runner) wykonuje wszystkie poniższe kroki na hoście runnera jednym poleceniem:
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> Dodaj `--join afj_...`, żeby od razu go zatwierdzić. Ten runbook robi to samo ręcznie z Docker lub Podman, żeby można było zobaczyć każdą część i dostosować ją do swojego centrum danych.
 
 ---
 

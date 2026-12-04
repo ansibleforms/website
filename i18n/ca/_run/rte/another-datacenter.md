@@ -3,7 +3,7 @@ layout: default
 title: Un altre centre de dades
 parent: Runner d'AnsibleForms
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # Un runner en un altre centre de dades
@@ -20,7 +20,13 @@ Un runbook: d'un host buit d'un segon centre de dades a la primera tasca
 Per a administradors: quan els hosts gestionats d'un segon centre de dades s'han de gestionar des d'un runner d'aquell centre de dades, no des del primer.
 
 {: .note }
-> **El camí fàcil.** L'[instal·lador](../installation/installer.html#a-runner) fa tots els passos de més avall a l'host del runner amb una sola ordre: `curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`, amb `--join afj_...` perquè s'aprovi a l'instant. Aquest runbook fa el mateix a mà amb Docker o Podman, perquè puguis veure cada part i adaptar-la al teu centre de dades.
+> **El camí fàcil.** L'[instal·lador](../installation/installer.html#a-runner) fa tots els passos de més avall a l'host del runner amb una sola ordre:
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> Afegeix `--join afj_...` perquè s'aprovi a l'instant. Aquest runbook fa el mateix a mà amb Docker o Podman, perquè puguis veure cada part i adaptar-la al teu centre de dades.
 
 ---
 

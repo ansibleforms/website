@@ -3,7 +3,7 @@ layout: default
 title: Anderes Rechenzentrum
 parent: AnsibleForms-Runner
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # Ein Runner in einem anderen Rechenzentrum
@@ -20,7 +20,13 @@ Ein Runbook: vom leeren Host im zweiten Rechenzentrum zum ersten Job
 Für Administratoren: wenn die verwalteten Hosts eines zweiten Rechenzentrums von einem Runner in diesem Rechenzentrum aus erreicht werden sollen, nicht vom ersten aus.
 
 {: .note }
-> **Der einfache Weg.** Das [Installationsprogramm](../installation/installer.html#a-runner) erledigt jeden der folgenden Schritte auf dem Runner-Host mit einem Befehl: `curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`, mit `--join afj_...`, um ihn sofort freigeben zu lassen. Dieses Runbook macht dasselbe von Hand mit Docker oder Podman, damit Sie jeden Teil davon sehen und an Ihr Rechenzentrum anpassen können.
+> **Der einfache Weg.** Das [Installationsprogramm](../installation/installer.html#a-runner) erledigt jeden der folgenden Schritte auf dem Runner-Host mit einem Befehl:
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> Mit `--join afj_...` wird er sofort freigegeben. Dieses Runbook macht dasselbe von Hand mit Docker oder Podman, damit Sie jeden Teil davon sehen und an Ihr Rechenzentrum anpassen können.
 
 ---
 

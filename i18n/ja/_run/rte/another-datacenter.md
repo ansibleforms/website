@@ -3,7 +3,7 @@ layout: default
 title: 別のデータセンター
 parent: AnsibleForms ランナー
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # 別のデータセンターのランナー
@@ -20,7 +20,13 @@ translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
 管理者向けです。2 つ目のデータセンターの管理対象ホストに、1 つ目のデータセンターからではなく、そのデータセンターのランナーから接続したい場合に使います。
 
 {: .note }
-> **簡単な方法。** [インストーラー](../installation/installer.html#a-runner) は、以下のすべての手順をランナーのホスト上で一つのコマンドで行います。`curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner` です。すぐに承認させるには `--join afj_...` を付けます。この手順書は同じことを Docker または Podman で手動で行うので、各部分を確認し、ご自分のデータセンターに合わせて調整できます。
+> **簡単な方法。** [インストーラー](../installation/installer.html#a-runner) は、以下のすべての手順をランナーのホスト上で一つのコマンドで行います。
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> すぐに承認させるには `--join afj_...` を付けます。この手順書は同じことを Docker または Podman で手動で行うので、各部分を確認し、ご自分のデータセンターに合わせて調整できます。
 
 ---
 

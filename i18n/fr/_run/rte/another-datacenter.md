@@ -3,7 +3,7 @@ layout: default
 title: Un autre datacenter
 parent: Runner AnsibleForms
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # Un runner dans un autre datacenter
@@ -20,7 +20,13 @@ Un runbook : d'un hôte nu dans un second datacenter à son premier job
 Pour les administrateurs : quand les hôtes gérés d'un second datacenter doivent être joints depuis un runner de ce datacenter, et non depuis le premier.
 
 {: .note }
-> **La voie facile.** L'[installateur](../installation/installer.html#a-runner) réalise toutes les étapes ci-dessous sur l'hôte du runner en une seule commande : `curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`, avec `--join afj_...` pour le faire approuver immédiatement. Ce runbook fait la même chose à la main avec Docker ou Podman, pour que vous puissiez en voir chaque partie et l'adapter à votre datacenter.
+> **La voie facile.** L'[installateur](../installation/installer.html#a-runner) réalise toutes les étapes ci-dessous sur l'hôte du runner en une seule commande :
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> Ajoutez `--join afj_...` pour le faire approuver immédiatement. Ce runbook fait la même chose à la main avec Docker ou Podman, pour que vous puissiez en voir chaque partie et l'adapter à votre datacenter.
 
 ---
 

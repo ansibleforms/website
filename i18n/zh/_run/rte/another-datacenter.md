@@ -3,7 +3,7 @@ layout: default
 title: 另一个数据中心
 parent: AnsibleForms 运行器
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # 位于另一个数据中心的运行器
@@ -20,7 +20,13 @@ translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
 面向管理员：当第二个数据中心的受管主机应由该数据中心内的运行器访问，而不是由第一个数据中心访问时。
 
 {: .note }
-> **简便的方法。** [安装程序](../installation/installer.html#a-runner) 只需在运行器主机上运行一条命令，就能完成下面的所有步骤：`curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`，加上 `--join afj_...` 即可立即获得批准。本操作手册借助 Docker 或 Podman 手动完成同样的工作，便于您了解每个部分，并根据您的数据中心进行调整。
+> **简便的方法。** [安装程序](../installation/installer.html#a-runner) 只需在运行器主机上运行一条命令，就能完成下面的所有步骤：
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> 加上 `--join afj_...` 即可立即获得批准。本操作手册借助 Docker 或 Podman 手动完成同样的工作，便于您了解每个部分，并根据您的数据中心进行调整。
 
 ---
 

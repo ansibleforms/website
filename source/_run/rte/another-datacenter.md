@@ -19,7 +19,13 @@ A runbook: from a bare host in a second datacenter to its first job
 For administrators: when the managed hosts of a second datacenter should be reached from a runner there, not from the first one.
 
 {: .note }
-> **The easy path.** The [installer](../installation/installer.html#a-runner) does every step below on the runner host in one command: `curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`, with `--join afj_...` to have it approved at once. This runbook does the same by hand with Docker or Podman, so that you can see each part of it and adapt it to your datacenter.
+> **The easy path.** The [installer](../installation/installer.html#a-runner) does every step below on the runner host in one command:
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> Add `--join afj_...` to have it approved at once. This runbook does the same by hand with Docker or Podman, so that you can see each part of it and adapt it to your datacenter.
 
 ---
 

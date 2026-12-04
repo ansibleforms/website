@@ -3,7 +3,7 @@ layout: default
 title: Een ander datacenter
 parent: AnsibleForms-runner
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # Een runner in een ander datacenter
@@ -20,7 +20,13 @@ Een runbook: van een kale host in een tweede datacenter tot de eerste job
 Voor beheerders: wanneer de beheerde hosts van een tweede datacenter vanuit een runner in dat datacenter moeten worden bereikt, niet vanuit het eerste.
 
 {: .note }
-> **De makkelijke weg.** Het [installatieprogramma](../installation/installer.html#a-runner) voert elke stap hieronder met één opdracht uit op de runnerhost: `curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`, met `--join afj_...` om hem meteen te laten goedkeuren. Dit runbook doet hetzelfde met de hand met Docker of Podman, zodat je elk onderdeel kunt zien en aan je datacenter kunt aanpassen.
+> **De makkelijke weg.** Het [installatieprogramma](../installation/installer.html#a-runner) voert elke stap hieronder met één opdracht uit op de runnerhost:
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> Voeg `--join afj_...` toe om hem meteen te laten goedkeuren. Dit runbook doet hetzelfde met de hand met Docker of Podman, zodat je elk onderdeel kunt zien en aan je datacenter kunt aanpassen.
 
 ---
 

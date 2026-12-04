@@ -3,7 +3,7 @@ layout: default
 title: Otro centro de datos
 parent: Runner de AnsibleForms
 nav_order: 6
-translated_from: 81a9b5abfd01997ef1d8cd91ef33515db05be20f
+translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 ---
 
 # Un runner en otro centro de datos
@@ -20,7 +20,13 @@ Una guía: de un host vacío en otro centro de datos a su primer trabajo
 Para administradores: cuando a los hosts gestionados de un segundo centro de datos se debe llegar desde un runner de ese centro de datos, no desde el primero.
 
 {: .note }
-> **El camino fácil.** El [instalador](../installation/installer.html#a-runner) hace todos los pasos de abajo en el host del runner con un solo comando: `curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner`, con `--join afj_...` para que se apruebe al momento. Esta guía hace lo mismo a mano con Docker o Podman, para que puedas ver cada parte y adaptarla a tu centro de datos.
+> **El camino fácil.** El [instalador](../installation/installer.html#a-runner) hace todos los pasos de abajo en el host del runner con un solo comando:
+>
+> ```bash
+> curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
+> ```
+>
+> Añade `--join afj_...` para que se apruebe al momento. Esta guía hace lo mismo a mano con Docker o Podman, para que puedas ver cada parte y adaptarla a tu centro de datos.
 
 ---
 
