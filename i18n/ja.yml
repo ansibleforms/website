@@ -25,6 +25,8 @@ just_the_docs:
       name: "実行"
     build_forms:
       name: "フォームの作成"
+    workflows:
+      name: "ワークフロー"
     use:
       name: "ユーザーガイド"
     integrate:

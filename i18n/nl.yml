@@ -25,6 +25,8 @@ just_the_docs:
       name: "Uitvoeren"
     build_forms:
       name: "Formulieren bouwen"
+    workflows:
+      name: "Workflows"
     use:
       name: "Gebruikershandleiding"
     integrate:

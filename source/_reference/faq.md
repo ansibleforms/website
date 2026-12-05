@@ -495,7 +495,7 @@ A wizard can be layered on top of a workflow form. The user fills in the wizard 
 And the workflow `provision-host`, in a workflow file of the designer:
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:

@@ -142,6 +142,9 @@ collections:
   build_forms:
     permalink: "/:path:output_ext"
     output: true
+  workflows:
+    permalink: "/:path:output_ext"
+    output: true
   use:
     permalink: "/:path:output_ext"
     output: true
@@ -176,6 +179,10 @@ just_the_docs:
     build_forms:
       name: Build forms
       icon: wand-magic-sparkles
+      nav_fold: true
+    workflows:
+      name: Workflows
+      icon: diagram-project
       nav_fold: true
     use:
       name: User guide

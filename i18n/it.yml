@@ -25,6 +25,8 @@ just_the_docs:
       name: "Eseguire"
     build_forms:
       name: "Creare moduli"
+    workflows:
+      name: "Workflow"
     use:
       name: "Guida utente"
     integrate:

@@ -25,6 +25,8 @@ just_the_docs:
       name: "运行"
     build_forms:
       name: "构建表单"
+    workflows:
+      name: "工作流"
     use:
       name: "用户指南"
     integrate:

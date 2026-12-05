@@ -2,7 +2,7 @@
 layout: default
 title: 常见问题
 nav_order: 2
-translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
+translated_from: 5a07f51c548f0355c4a59f5646387de53dded43f
 ---
 
 # 常见问题
@@ -496,7 +496,7 @@ Enum 默认值。
 以及设计器中某个工作流文件里的工作流 `provision-host`：
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:

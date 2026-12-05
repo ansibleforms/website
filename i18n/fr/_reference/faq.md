@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: a97fa2465d791a2ed621c6884169d140b5327a04
+translated_from: 5a07f51c548f0355c4a59f5646387de53dded43f
 ---
 
 # Questions fréquentes
@@ -496,7 +496,7 @@ Un assistant peut se superposer à un formulaire workflow. L'utilisateur remplit
 Et le workflow `provision-host`, dans un fichier de workflow du concepteur :
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:
