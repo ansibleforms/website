@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
+translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
 ---
 
 # Assistant de chat
@@ -30,7 +30,7 @@ Un bouton de chat sur chaque page ouvre un assistant qui trouve le bon formulair
 L'assistant communique avec le modèle d'IA via le serveur, qui répond aux demandes du modèle avec le même moteur de formulaires que le navigateur :
 
 ```text
-the user types           -> AnsibleForms server -> the AI model (Anthropic, OpenAI, ...)
+the user types           ->     controller      -> the AI model (Anthropic, OpenAI, ...)
                                    |                  asks for a tool
                                    v
                          catalog | resolve | relaunch preview | job status

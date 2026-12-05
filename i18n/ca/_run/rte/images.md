@@ -3,7 +3,7 @@ layout: default
 title: Què hi ha dins
 parent: Entorns d'execució
 nav_order: 1
-translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
+translated_from: e97e3358714823dd97ac7e547031469986014fe8
 ---
 
 # Què hi ha dins d'un entorn d'execució
@@ -23,7 +23,7 @@ Un entorn d'execució és la imatge en què s'executa una tasca: python, ansible
 
 | Imatge | Què conté | Fes-la servir |
 |---|---|---|
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js i el servidor d'AnsibleForms (el [runner de Node](run.html)), git, ssh i sshpass. Sense python ni ansible, així que tota sola no executa cap playbook | Per construir una imatge amb les teves pròpies versions de python i ansible |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js i el controlador (el [runner de Node](run.html)), git, ssh i sshpass. Sense python ni ansible, així que tota sola no executa cap playbook | Per construir una imatge amb les teves pròpies versions de python i ansible |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | La base, més python 3.14, ansible-core i unes quantes biblioteques habituals (`jmespath`, `netaddr`, `requests`, `paramiko`). Sense col·leccions | Per construir una imatge més petita només amb les col·leccions i les biblioteques que fan servir els teus playbooks |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | La core, més el paquet `ansible` sobre el mateix ansible-core, i el que tenia la imatge d'AnsibleForms 6.5: les col·leccions de NetApp, AWS i community, `pandas`, `pyvmomi`, `boto3`, el client de mariadb, ytt i unes quantes eines del sistema | Executa-la tal com és: els playbooks de la 6.5 hi troben el que feien servir |
 

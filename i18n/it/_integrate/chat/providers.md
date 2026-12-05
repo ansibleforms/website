@@ -3,7 +3,7 @@ layout: default
 title: Fornitori
 parent: Assistente chat
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # Fornitori
@@ -64,6 +64,6 @@ Un proxy o un gateway davanti al modello può aver bisogno di queste impostazion
 
 ## In un container, dietro un proxy
 
-La chat usa semplice HTTPS in uscita dal container del server AnsibleForms. Dietro un proxy di uscita aziendale, imposta `HTTPS_PROXY` **e** `NODE_USE_ENV_PROXY=1`; senza il secondo, il client HTTP integrato di Node ignora `HTTPS_PROXY`. Un fornitore con un certificato di una CA interna richiede che Node consideri attendibile quella CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Con `NODE_USE_ENV_PROXY=1`, un modello o un proxy dentro la rete deve essere elencato in `NO_PROXY`, altrimenti la chiamata va al proxy di uscita, che non può raggiungerlo.
+La chat usa semplice HTTPS in uscita dal container del controller. Dietro un proxy di uscita aziendale, imposta `HTTPS_PROXY` **e** `NODE_USE_ENV_PROXY=1`; senza il secondo, il client HTTP integrato di Node ignora `HTTPS_PROXY`. Un fornitore con un certificato di una CA interna richiede che Node consideri attendibile quella CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Con `NODE_USE_ENV_PROXY=1`, un modello o un proxy dentro la rete deve essere elencato in `NO_PROXY`, altrimenti la chiamata va al proxy di uscita, che non può raggiungerlo.
 
 Un test di connessione fallito indica l'host e il motivo (DNS, connessione rifiutata o certificato non attendibile).

@@ -3,7 +3,7 @@ layout: default
 title: 提供方
 parent: 聊天助手
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # 提供方
@@ -64,6 +64,6 @@ translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
 
 ## 在容器中、位于代理之后
 
-聊天功能从 AnsibleForms 服务器容器发起普通的出站 HTTPS 连接。如果位于企业出口代理之后，请设置 `HTTPS_PROXY` **以及** `NODE_USE_ENV_PROXY=1`；缺少后者时，Node 内置的 HTTP 客户端会忽略 `HTTPS_PROXY`。如果提供方使用由内部 CA 签发的证书，则需要让 Node 信任该 CA（`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`）。设置 `NODE_USE_ENV_PROXY=1` 后，位于网络内部的模型或代理必须列在 `NO_PROXY` 中，否则调用会发往出口代理，而出口代理无法访问它。
+聊天功能从 控制器容器发起普通的出站 HTTPS 连接。如果位于企业出口代理之后，请设置 `HTTPS_PROXY` **以及** `NODE_USE_ENV_PROXY=1`；缺少后者时，Node 内置的 HTTP 客户端会忽略 `HTTPS_PROXY`。如果提供方使用由内部 CA 签发的证书，则需要让 Node 信任该 CA（`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`）。设置 `NODE_USE_ENV_PROXY=1` 后，位于网络内部的模型或代理必须列在 `NO_PROXY` 中，否则调用会发往出口代理，而出口代理无法访问它。
 
 连接测试失败时会给出主机名和原因（DNS、连接被拒绝或证书不受信任）。

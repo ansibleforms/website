@@ -3,7 +3,7 @@ layout: default
 title: Fournisseurs
 parent: Assistant de chat
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # Fournisseurs
@@ -64,6 +64,6 @@ Un proxy ou une passerelle devant le modèle peut avoir besoin de ces paramètre
 
 ## Dans un conteneur, derrière un proxy
 
-Le chat utilise du HTTPS sortant simple depuis le conteneur du serveur AnsibleForms. Derrière un proxy de sortie d'entreprise, définissez `HTTPS_PROXY` **et** `NODE_USE_ENV_PROXY=1` ; sans le second, le client HTTP intégré de Node ignore `HTTPS_PROXY`. Un fournisseur avec un certificat émis par une CA interne exige que Node fasse confiance à cette CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Avec `NODE_USE_ENV_PROXY=1`, un modèle ou un proxy à l'intérieur du réseau doit être listé dans `NO_PROXY`, sinon l'appel part vers le proxy de sortie, qui ne peut pas l'atteindre.
+Le chat utilise du HTTPS sortant simple depuis le conteneur du contrôleur. Derrière un proxy de sortie d'entreprise, définissez `HTTPS_PROXY` **et** `NODE_USE_ENV_PROXY=1` ; sans le second, le client HTTP intégré de Node ignore `HTTPS_PROXY`. Un fournisseur avec un certificat émis par une CA interne exige que Node fasse confiance à cette CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Avec `NODE_USE_ENV_PROXY=1`, un modèle ou un proxy à l'intérieur du réseau doit être listé dans `NO_PROXY`, sinon l'appel part vers le proxy de sortie, qui ne peut pas l'atteindre.
 
 Un test de connexion qui échoue nomme l'hôte et la raison (DNS, connexion refusée ou certificat non approuvé).

@@ -2,7 +2,7 @@
 layout: default
 title: Exécuter un workflow
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Exécuter un workflow
@@ -50,7 +50,7 @@ Un nom de fichier seul est trouvé aussi dans un sous-dossier, quand un seul fic
 
 ## Le job
 
-Un job de workflow s'exécute sur le serveur AnsibleForms, et chaque nœud playbook s'exécute comme un job à part entière, enfant du job de workflow comme le sont les étapes d'un formulaire multistep : un playbook du concepteur sur un runner AnsibleForms ou, pour un nœud avec un `runner:`, le template ou le job de ce runner sur AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins (voir [Où un nœud s'exécute](designer.html#where-a-node-runs)). La page du job dessine le workflow en direct : chaque nœud coloré selon son statut, les liens qui se sont déclenchés, et les nœuds qui ne s'exécuteront pas. Les informations en haut nomment le workflow à la place d'un playbook.
+Un job de workflow s'exécute sur le contrôleur, et chaque nœud playbook s'exécute comme un job à part entière, enfant du job de workflow comme le sont les étapes d'un formulaire multistep : un playbook du concepteur sur un runner AnsibleForms ou, pour un nœud avec un `runner:`, le template ou le job de ce runner sur AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins (voir [Où un nœud s'exécute](designer.html#where-a-node-runs)). La page du job dessine le workflow en direct : chaque nœud coloré selon son statut, les liens qui se sont déclenchés, et les nœuds qui ne s'exécuteront pas. Les informations en haut nomment le workflow à la place d'un playbook.
 
 - **Cliquez sur un nœud** terminé pour ouvrir sa sortie dans une boîte de dialogue.
 - **La sortie** contient la sortie de chaque nœud sous une bannière `WORKFLOW NODE [identifier] (status)`, dans l'ordre où les nœuds se sont terminés.

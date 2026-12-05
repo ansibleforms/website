@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: 身份验证
 nav_order: 4
-translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
+translated_from: 33c4b3fbff45a5ae91a79091db653e82e73a3284
 ---
 
 # OIDC
@@ -37,7 +37,7 @@ AnsibleForms 请求的作用域为 `openid profile email`；作用域不可配�
 
 提供商必须支持 OpenID Connect 发现，并为 AnsibleForms 提供一个机密客户端：
 
-- **发现**：AnsibleForms 读取 `<issuer>/.well-known/openid-configuration`，因此 AnsibleForms 服务器必须能通过 HTTPS 访问颁发者。
+- **发现**：AnsibleForms 读取 `<issuer>/.well-known/openid-configuration`，因此 控制器必须能通过 HTTPS 访问颁发者。
 - **一个机密客户端**，使用授权码流程，并有客户端 ID 和客户端密钥。
 - **重定向 URI** `https://af.example.com/api/v2/auth/oidc/callback`，即用户访问AnsibleForms 的地址后接 `/api/v2/auth/oidc/callback`。当 [`BASE_URL`](../customization/server.html#env_BASE_URL) 为 `/forms` 时，它变为 `https://af.example.com/forms/api/v2/auth/oidc/callback`。
 - **ID 令牌中的 `groups` 声明**，包含一个组名列表。没有它，用户就不会获得任何 OIDC 组。

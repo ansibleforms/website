@@ -2,7 +2,7 @@
 layout: default
 title: Einen Workflow ausführen
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Einen Workflow ausführen
@@ -50,7 +50,7 @@ Ein bloßer Dateiname wird auch in einem Unterordner gefunden, wenn nur eine Dat
 
 ## Der Job
 
-Ein Workflow-Job läuft auf dem AnsibleForms-Server, und jeder Playbook-Knoten läuft als eigener Job, ein Kind des Workflow-Jobs, so wie die Schritte eines mehrstufigen Formulars: ein Playbook des Designers auf einem AnsibleForms-Runner oder, bei einem Knoten mit `runner:`, die Vorlage oder der Job dieses Runners auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins (siehe [Wo ein Knoten läuft](designer.html#where-a-node-runs)). Die Seite des Jobs zeichnet den Workflow live: jeden Knoten nach seinem Status eingefärbt, die Verbindungen, die ausgelöst haben, und die Knoten, die nicht laufen werden. Die Angaben oben nennen den Workflow anstelle eines Playbooks.
+Ein Workflow-Job läuft auf dem Controller, und jeder Playbook-Knoten läuft als eigener Job, ein Kind des Workflow-Jobs, so wie die Schritte eines mehrstufigen Formulars: ein Playbook des Designers auf einem AnsibleForms-Runner oder, bei einem Knoten mit `runner:`, die Vorlage oder der Job dieses Runners auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins (siehe [Wo ein Knoten läuft](designer.html#where-a-node-runs)). Die Seite des Jobs zeichnet den Workflow live: jeden Knoten nach seinem Status eingefärbt, die Verbindungen, die ausgelöst haben, und die Knoten, die nicht laufen werden. Die Angaben oben nennen den Workflow anstelle eines Playbooks.
 
 - **Klicken Sie auf einen beendeten Knoten**, um seine Ausgabe in einem Dialog zu öffnen.
 - **Die Ausgabe** enthält die Ausgabe jedes Knotens unter einem Banner `WORKFLOW NODE [identifier] (status)`, in der Reihenfolge, in der die Knoten beendet wurden.

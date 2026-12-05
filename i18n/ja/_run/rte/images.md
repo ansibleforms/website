@@ -3,7 +3,7 @@ layout: default
 title: イメージの中身
 parent: ランタイム環境
 nav_order: 1
-translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
+translated_from: e97e3358714823dd97ac7e547031469986014fe8
 ---
 
 # ランタイム環境の中身
@@ -23,7 +23,7 @@ translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
 
 | イメージ | 中身 | 用途 |
 |---|---|---|
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js と AnsibleForms サーバー（ [Node ランナー](run.html) ）、git、ssh、sshpass。python も ansible もないので、単体ではプレイブックを実行しません | 独自の python と ansible のバージョンでイメージをビルドする場合 |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js と コントローラー（ [Node ランナー](run.html) ）、git、ssh、sshpass。python も ansible もないので、単体ではプレイブックを実行しません | 独自の python と ansible のバージョンでイメージをビルドする場合 |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | base に、python 3.14、ansible-core、いくつかの一般的なライブラリ（ `jmespath` 、 `netaddr` 、 `requests` 、 `paramiko` ）を加えたもの。コレクションはありません | プレイブックが使うコレクションとライブラリだけを含む、より小さなイメージをビルドする場合 |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | core に、同じ ansible-core 上の `ansible` パッケージと、AnsibleForms 6.5 のイメージにあったもの（NetApp、AWS、community のコレクション、 `pandas` 、 `pyvmomi` 、 `boto3` 、mariadb クライアント、ytt、いくつかの OS ツール）を加えたもの | そのまま実行します。6.5 のプレイブックは使っていたものを見つけられます |
 

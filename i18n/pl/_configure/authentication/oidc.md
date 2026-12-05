@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Uwierzytelnianie
 nav_order: 4
-translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
+translated_from: 33c4b3fbff45a5ae91a79091db653e82e73a3284
 ---
 
 # OIDC
@@ -37,7 +37,7 @@ AnsibleForms żąda zakresów `openid profile email`; zakresów nie można konfi
 
 Dostawca musi oferować OpenID Connect discovery i klienta poufnego dla AnsibleForms:
 
-- **Discovery**: AnsibleForms odczytuje `<issuer>/.well-known/openid-configuration`, więc wystawca musi być osiągalny z serwera AnsibleForms, przez HTTPS.
+- **Discovery**: AnsibleForms odczytuje `<issuer>/.well-known/openid-configuration`, więc wystawca musi być osiągalny z kontrolera, przez HTTPS.
 - **Klient poufny** z przepływem kodu autoryzacji, client ID i client secret.
 - **Identyfikator URI przekierowania** `https://af.example.com/api/v2/auth/oidc/callback`, czyli adres, pod którym użytkownicy otwierają AnsibleForms, z dopisanym `/api/v2/auth/oidc/callback`. Przy [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms` staje się on `https://af.example.com/forms/api/v2/auth/oidc/callback`.
 - **Claim `groups` w tokenie ID**, zawierający listę nazw grup. Bez niego użytkownik nie dostaje żadnych grup OIDC.

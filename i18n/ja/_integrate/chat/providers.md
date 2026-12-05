@@ -3,7 +3,7 @@ layout: default
 title: プロバイダー
 parent: チャットアシスタント
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # プロバイダー
@@ -64,6 +64,6 @@ translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
 
 ## コンテナー内でプロキシの背後にある場合
 
-チャットは、AnsibleForms サーバーのコンテナーからの通常のアウトバウンド HTTPS を使います。社内の送信プロキシの背後では、 `HTTPS_PROXY` **と** `NODE_USE_ENV_PROXY=1` を設定してください。2 つ目がないと、Node の組み込み HTTP クライアントは `HTTPS_PROXY` を無視します。社内 CA の証明書を使うプロバイダーでは、Node にその CA を信頼させる必要があります（ `NODE_EXTRA_CA_CERTS=/path/to/ca.pem` ）。 `NODE_USE_ENV_PROXY=1` を使う場合、ネットワーク内にあるモデルやプロキシは `NO_PROXY` に記載する必要があります。記載しないと、呼び出しは到達できない送信プロキシに向かってしまいます。
+チャットは、コントローラーのコンテナーからの通常のアウトバウンド HTTPS を使います。社内の送信プロキシの背後では、 `HTTPS_PROXY` **と** `NODE_USE_ENV_PROXY=1` を設定してください。2 つ目がないと、Node の組み込み HTTP クライアントは `HTTPS_PROXY` を無視します。社内 CA の証明書を使うプロバイダーでは、Node にその CA を信頼させる必要があります（ `NODE_EXTRA_CA_CERTS=/path/to/ca.pem` ）。 `NODE_USE_ENV_PROXY=1` を使う場合、ネットワーク内にあるモデルやプロキシは `NO_PROXY` に記載する必要があります。記載しないと、呼び出しは到達できない送信プロキシに向かってしまいます。
 
 接続テストに失敗すると、ホストとその理由（DNS、接続の拒否、信頼されていない証明書）が表示されます。

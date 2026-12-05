@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: 認証
 nav_order: 4
-translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
+translated_from: 33c4b3fbff45a5ae91a79091db653e82e73a3284
 ---
 
 # OIDC
@@ -37,7 +37,7 @@ AnsibleForms はスコープ `openid profile email` を要求します。スコ�
 
 プロバイダーは OpenID Connect ディスカバリーと、AnsibleForms 用のコンフィデンシャルクライアントを提供する必要があります。
 
-- **ディスカバリー** ：AnsibleForms は `<issuer>/.well-known/openid-configuration` を読み込むので、発行者にはAnsibleForms サーバーから HTTPS で到達できる必要があります。
+- **ディスカバリー** ：AnsibleForms は `<issuer>/.well-known/openid-configuration` を読み込むので、発行者には コントローラーから HTTPS で到達できる必要があります。
 - 認可コードフロー、クライアント ID、クライアントシークレットを持つ **コンフィデンシャルクライアント** 。
 - **リダイレクト URI** `https://af.example.com/api/v2/auth/oidc/callback` 。つまり、ユーザーが AnsibleForms にアクセスするアドレスの後に `/api/v2/auth/oidc/callback` を付けたものです。 [`BASE_URL`](../customization/server.html#env_BASE_URL) が `/forms` の場合は `https://af.example.com/forms/api/v2/auth/oidc/callback` になります。
 - グループ名のリストを保持する **ID トークンの `groups` クレーム** 。これがないと、ユーザーには OIDC グループが付与されません。

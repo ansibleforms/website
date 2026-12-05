@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /api/
-translated_from: e14092fbd301073c7ed9be6839530efae43d4c6b
+translated_from: e3735bc18ac6fab735496c8c19218e749c300267
 ---
 
 # API REST
@@ -24,7 +24,7 @@ Tutto ciò che fa l'interfaccia web passa dall'API REST, quindi script e altri s
 
 ## Panoramica
 
-L'API è servita sotto `/api/v2` sul server di AnsibleForms:
+L'API è servita sotto `/api/v2` sul controller:
 
 * **Riferimento completo** : queste pagine trattano ciò che gli script usano di più. Ogni endpoint è descritto, e si può provare, nella pagina Swagger integrata del server, `https://<your server>/api/v2/docs`.
 * **Permessi** : una chiamata viene eseguita come l'utente di cui porta il token, con i ruoli di quell'utente, come nel browser.

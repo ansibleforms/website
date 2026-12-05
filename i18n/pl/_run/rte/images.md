@@ -3,7 +3,7 @@ layout: default
 title: Co jest w środku
 parent: Środowiska uruchomieniowe
 nav_order: 1
-translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
+translated_from: e97e3358714823dd97ac7e547031469986014fe8
 ---
 
 # Co zawiera środowisko uruchomieniowe
@@ -23,7 +23,7 @@ Trzy publikowane obrazy, Twój własny i kontrakt, którym mówi runner
 
 | Obraz | Co zawiera | Kiedy go używać |
 |---|---|---|
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js i serwer AnsibleForms ([runner Node](run.html)), git, ssh i sshpass. Bez pythona i ansible, więc sam nie uruchamia żadnego playbooka | Do zbudowania obrazu z własnymi wersjami pythona i ansible |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js i kontroler ([runner Node](run.html)), git, ssh i sshpass. Bez pythona i ansible, więc sam nie uruchamia żadnego playbooka | Do zbudowania obrazu z własnymi wersjami pythona i ansible |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | Warstwa bazowa plus python 3.14, ansible-core i kilka popularnych bibliotek (`jmespath`, `netaddr`, `requests`, `paramiko`). Bez kolekcji | Do zbudowania mniejszego obrazu tylko z kolekcjami i bibliotekami, których używają Twoje playbooki |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | Warstwa core plus pakiet `ansible` na tym samym ansible-core i to, co miał obraz AnsibleForms 6.5: kolekcje NetApp, AWS i community, `pandas`, `pyvmomi`, `boto3`, klient mariadb, ytt i kilka narzędzi systemowych | Uruchamiaj go bez zmian: playbooki z 6.5 znajdą to, czego używały |
 

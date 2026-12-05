@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
+translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
 ---
 
 # AnsibleForms 运行器
@@ -131,7 +131,7 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
 
 | | Node 运行器 | Runner |
 |---|---|---|
-| 编写语言 | Node.js，即以 `AF_ROLE=rte` 运行的 AnsibleForms 服务器 | Go，一个静态二进制文件 |
+| 编写语言 | Node.js，即以 `AF_ROLE=rte` 运行的 控制器 | Go，一个静态二进制文件 |
 | 模式 | `outbound`、`inbound` 和 `database`（已弃用） | `outbound` 和 `inbound` |
 | playbook 在哪里运行 | 在运行器自己的容器中，作为子进程 | 每个作业在一个全新的容器中，使用作业的镜像 |
 | 它需要什么 | 在自己的镜像中有 python 和 ansible | Docker 或 Podman 套接字，或 Kubernetes 上的 Role |

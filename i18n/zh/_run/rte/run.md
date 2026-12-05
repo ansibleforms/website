@@ -3,7 +3,7 @@ layout: default
 title: Node 运行器
 parent: AnsibleForms 运行器
 nav_order: 7
-translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
+translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
 ---
 
 # Node 运行器
@@ -23,7 +23,7 @@ translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
 
 ## 它是什么
 
-Node 运行器是以 `AF_ROLE=rte` 启动的 AnsibleForms 服务器，搭配 python 和 ansible，没有 Web 界面。它是 AnsibleForms 7 的第一个运行器，也是唯一支持已弃用的数据库模式的运行器。它的镜像就是运行时环境本身： [已发布的镜像](images.html) 之一，即 `ansibleforms-rte-base`、`-core` 或 `-full`，或基于它们构建的镜像，每个 playbook 都作为子进程在其容器内运行。它已弃用，并将与数据库模式一起在 8.0 中移除。
+Node 运行器是以 `AF_ROLE=rte` 启动的 控制器，搭配 python 和 ansible，没有 Web 界面。它是 AnsibleForms 7 的第一个运行器，也是唯一支持已弃用的数据库模式的运行器。它的镜像就是运行时环境本身： [已发布的镜像](images.html) 之一，即 `ansibleforms-rte-base`、`-core` 或 `-full`，或基于它们构建的镜像，每个 playbook 都作为子进程在其容器内运行。它已弃用，并将与数据库模式一起在 8.0 中移除。
 
 ---
 

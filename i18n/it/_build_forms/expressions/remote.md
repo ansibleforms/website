@@ -3,7 +3,7 @@ layout: default
 title: Espressioni remote
 parent: Espressioni
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Espressioni remote
@@ -92,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Elencare i file di una directory
 
-Elenca i file di una directory sul server AnsibleForms, facoltativamente in modo ricorsivo e filtrato:
+Elenca i file di una directory sul controller, facoltativamente in modo ricorsivo e filtrato:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })

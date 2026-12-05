@@ -3,7 +3,7 @@ layout: default
 title: Upgraden naar v7
 parent: Upgraden
 nav_order: 0.5
-translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
+translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
 ---
 
 # Upgraden naar v7
@@ -92,7 +92,7 @@ Versie 7 draait `ansible-playbook` niet meer in de AnsibleForms-container, en de
 | [Docker Compose](installation/docker-compose.html) | De service `rte`, de [Runner](rte/runner/) in Go: elke job in een eigen container, via de socket van de engine |
 | [Helm-chart](installation/kubernetes.html) | De container `rte` van de serverpod, standaard de Runner: elke job in een eigen pod |
 | [Docker](installation/docker.html) | De container `rte`, de Runner, zoals bij Docker Compose |
-| [Vanuit de broncode](installation/from-source.html), [zonder containers](installation/native.html) | De [Node-runner](rte/run.html), verouderd: de AnsibleForms-server met `AF_ROLE=rte`, elk playbook een childproces ervan |
+| [Vanuit de broncode](installation/from-source.html), [zonder containers](installation/native.html) | De [Node-runner](rte/run.html), verouderd: de controller met `AF_ROLE=rte`, elk playbook een childproces ervan |
 
 Sinds 7.3.0 belt de app de runner aan en houdt één WebSocket open (zie [Modi](rte/modes.html)): de runner krijgt geen database-instellingen en geen `ENCRYPTION_SECRET`. De instellingen ervan:
 
@@ -141,7 +141,7 @@ De images van de runtime-omgeving komen in drie lagen, elk gebouwd op de vorige:
 |---|---|
 | `ansibleforms-rte-full` | De standaard van het Docker Compose-project en de Helm-chart. Ansible 14 met ansible-core 2.21, en de collections en python-bibliotheken die de 6.5-image had. |
 | `ansibleforms-rte-core` | Python 3.14, ansible-core en een paar gangbare bibliotheken, zonder collections. Voeg je eigen toe in een image die erop is gebouwd. |
-| `ansibleforms-rte-base` | Alleen Node.js en de AnsibleForms-server (de Node-runner), zonder python of ansible, om een image met je eigen versies te bouwen. |
+| `ansibleforms-rte-base` | Alleen Node.js en de controller (de Node-runner), zonder python of ansible, om een image met je eigen versies te bouwen. |
 
 De overstap van 6.5 (ansible 12 met ansible-core 2.19) verandert voor je playbooks ook het volgende:
 

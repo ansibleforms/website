@@ -2,7 +2,7 @@
 layout: default
 title: 运行工作流
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # 运行工作流
@@ -50,7 +50,7 @@ translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
 
 ## 作业
 
-工作流作业在 AnsibleForms 服务器上运行，每个 playbook 节点作为一个独立的作业运行，是工作流作业的子作业，就像多步骤表单的各个步骤一样：在 AnsibleForms 运行器上运行设计器中的 playbook；对于带有 `runner:` 的节点，则运行该运行器在 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 上的模板或作业（参见[节点在哪里运行](designer.html#where-a-node-runs)）。作业页面会实时绘制工作流：每个节点按其状态着色，显示已触发的连接以及不会运行的节点。顶部的信息会显示工作流名称，而不是 playbook。
+工作流作业在 控制器上运行，每个 playbook 节点作为一个独立的作业运行，是工作流作业的子作业，就像多步骤表单的各个步骤一样：在 AnsibleForms 运行器上运行设计器中的 playbook；对于带有 `runner:` 的节点，则运行该运行器在 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 上的模板或作业（参见[节点在哪里运行](designer.html#where-a-node-runs)）。作业页面会实时绘制工作流：每个节点按其状态着色，显示已触发的连接以及不会运行的节点。顶部的信息会显示工作流名称，而不是 playbook。
 
 - **点击已结束的节点**，可在对话框中打开其输出。
 - **输出**包含每个节点的输出，每段都以 `WORKFLOW NODE [identifier] (status)` 横幅开头，按节点结束的顺序排列。

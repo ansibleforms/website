@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
+translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
 ---
 
 # AnsibleForms ランナー
@@ -131,7 +131,7 @@ Runner 7.10.0 から、Node ランナーと同じく、Docker、Podman、Kuberne
 
 | | Node ランナー | ランナー |
 |---|---|---|
-| 言語 | Node.js。 `AF_ROLE=rte` の AnsibleForms サーバー | Go。静的バイナリ一つ |
+| 言語 | Node.js。 `AF_ROLE=rte` の コントローラー | Go。静的バイナリ一つ |
 | モード | `outbound` 、 `inbound` 、 `database` （非推奨） | `outbound` と `inbound` |
 | プレイブックの実行場所 | ランナー自身のコンテナー内で、子プロセスとして | ジョブごとの新しいコンテナー内。ジョブのイメージ |
 | 必要なもの | 自身のイメージ内の python と ansible | Docker または Podman のソケット、または Kubernetes の Role |

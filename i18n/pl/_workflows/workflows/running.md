@@ -2,7 +2,7 @@
 layout: default
 title: Uruchamianie workflow
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Uruchamianie workflow
@@ -50,7 +50,7 @@ Sama nazwa pliku zostanie znaleziona także w podfolderze, jeśli ma ją tylko j
 
 ## Zadanie
 
-Zadanie workflow działa na serwerze AnsibleForms, a każdy węzeł playbooka działa jako osobne zadanie, podrzędne wobec zadania workflow, tak jak kroki formularza wieloetapowego: playbook projektanta na runnerze AnsibleForms albo, dla węzła z `runner:`, szablon lub zadanie tego runnera na AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins (zobacz [Gdzie działa węzeł](designer.html#where-a-node-runs)). Strona zadania rysuje workflow na żywo: każdy węzeł pokolorowany według stanu, połączenia, które zadziałały, i węzły, które się nie uruchomią. Informacje na górze wskazują workflow zamiast playbooka.
+Zadanie workflow działa na kontrolerze, a każdy węzeł playbooka działa jako osobne zadanie, podrzędne wobec zadania workflow, tak jak kroki formularza wieloetapowego: playbook projektanta na runnerze AnsibleForms albo, dla węzła z `runner:`, szablon lub zadanie tego runnera na AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins (zobacz [Gdzie działa węzeł](designer.html#where-a-node-runs)). Strona zadania rysuje workflow na żywo: każdy węzeł pokolorowany według stanu, połączenia, które zadziałały, i węzły, które się nie uruchomią. Informacje na górze wskazują workflow zamiast playbooka.
 
 - **Kliknij węzeł**, który się zakończył, aby otworzyć jego wynik w oknie dialogowym.
 - **Wynik** zawiera wynik każdego węzła pod banerem `WORKFLOW NODE [identifier] (status)`, w kolejności, w jakiej węzły się zakończyły.

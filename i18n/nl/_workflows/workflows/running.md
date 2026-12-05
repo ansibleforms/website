@@ -2,7 +2,7 @@
 layout: default
 title: Een workflow uitvoeren
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Een workflow uitvoeren
@@ -50,7 +50,7 @@ Een bestandsnaam alleen wordt ook in een submap gevonden, zolang maar één best
 
 ## De job
 
-Een workflowjob draait op de AnsibleForms-server, en elk playbookknooppunt draait als een eigen job, een kind van de workflowjob, zoals de stappen van een multistep-formulier: een playbook uit de ontwerper op een AnsibleForms-runner, of, bij een knooppunt met een `runner:`, de sjabloon of job van die runner op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins (zie [Waar een knooppunt draait](designer.html#where-a-node-runs)). De pagina van de job tekent de workflow, live: elk knooppunt gekleurd naar zijn status, de koppelingen die afgingen en de knooppunten die niet zullen draaien. De gegevens bovenaan noemen de workflow in plaats van een playbook.
+Een workflowjob draait op de controller, en elk playbookknooppunt draait als een eigen job, een kind van de workflowjob, zoals de stappen van een multistep-formulier: een playbook uit de ontwerper op een AnsibleForms-runner, of, bij een knooppunt met een `runner:`, de sjabloon of job van die runner op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins (zie [Waar een knooppunt draait](designer.html#where-a-node-runs)). De pagina van de job tekent de workflow, live: elk knooppunt gekleurd naar zijn status, de koppelingen die afgingen en de knooppunten die niet zullen draaien. De gegevens bovenaan noemen de workflow in plaats van een playbook.
 
 - **Klik op een knooppunt** dat klaar is om de uitvoer in een dialoog te openen.
 - **De uitvoer** bevat de uitvoer van elk knooppunt onder een banner `WORKFLOW NODE [identifier] (status)`, in de volgorde waarin de knooppunten klaar waren.

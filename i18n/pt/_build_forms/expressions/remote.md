@@ -3,7 +3,7 @@ layout: default
 title: Expressões remotas
 parent: Expressões
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Expressões remotas
@@ -92,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Listar os ficheiros de um diretório
 
-Liste os ficheiros de um diretório no servidor do AnsibleForms, opcionalmente de forma recursiva e filtrada:
+Liste os ficheiros de um diretório no controlador, opcionalmente de forma recursiva e filtrada:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })

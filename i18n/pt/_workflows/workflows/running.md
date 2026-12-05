@@ -2,7 +2,7 @@
 layout: default
 title: Executar um workflow
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Executar um workflow
@@ -50,7 +50,7 @@ Um nome de ficheiro sozinho também é encontrado numa subpasta, quando só um f
 
 ## A tarefa
 
-Uma tarefa de workflow corre no servidor do AnsibleForms, e cada nó de playbook corre como uma tarefa própria, filha da tarefa do workflow, tal como os passos de um formulário multistep: um playbook do designer num runner AnsibleForms ou, para um nó com `runner:`, o modelo ou job desse runner em AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins (ver [Onde corre um nó](designer.html#where-a-node-runs)). A página da tarefa desenha o workflow em direto: cada nó com a cor do seu estado, as ligações que dispararam e os nós que não vão correr. Os dados no topo indicam o workflow em vez de um playbook.
+Uma tarefa de workflow corre no controlador, e cada nó de playbook corre como uma tarefa própria, filha da tarefa do workflow, tal como os passos de um formulário multistep: um playbook do designer num runner AnsibleForms ou, para um nó com `runner:`, o modelo ou job desse runner em AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins (ver [Onde corre um nó](designer.html#where-a-node-runs)). A página da tarefa desenha o workflow em direto: cada nó com a cor do seu estado, as ligações que dispararam e os nós que não vão correr. Os dados no topo indicam o workflow em vez de um playbook.
 
 - **Clique num nó** que terminou para abrir o seu resultado num diálogo.
 - **O resultado** contém o resultado de cada nó sob um cabeçalho `WORKFLOW NODE [identifier] (status)`, pela ordem em que os nós terminaram.

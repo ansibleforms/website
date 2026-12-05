@@ -3,7 +3,7 @@ layout: default
 title: 升级到 v7
 parent: 升级
 nav_order: 0.5
-translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
+translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
 ---
 
 # 升级到 v7
@@ -92,7 +92,7 @@ v2 以 HTTP 状态码（`400`、`403`、`404`、`422`）和普通的 JSON 正文
 | [Docker Compose](installation/docker-compose.html) | `rte` 服务，即用 Go 编写的 [Runner](rte/runner/)：通过引擎的 socket 让每个作业在各自的容器中运行 |
 | [Helm chart](installation/kubernetes.html) | server pod 的 `rte` 容器，默认是 Runner：每个作业在各自的 pod 中运行 |
 | [Docker](installation/docker.html) | `rte` 容器，即 Runner，与 Docker Compose 相同 |
-| [从源码安装](installation/from-source.html)、[不使用容器](installation/native.html) | 已弃用的 [Node 运行器](rte/run.html)：以 `AF_ROLE=rte` 启动的 AnsibleForms 服务器，每个 playbook 都是它的子进程 |
+| [从源码安装](installation/from-source.html)、[不使用容器](installation/native.html) | 已弃用的 [Node 运行器](rte/run.html)：以 `AF_ROLE=rte` 启动的 控制器，每个 playbook 都是它的子进程 |
 
 从 7.3.0 起，应用主动连接运行器并保持一条 WebSocket 连接（参见 [模式](rte/modes.html)）：运行器不获取数据库设置，也不获取 `ENCRYPTION_SECRET`。其设置为：
 
@@ -141,7 +141,7 @@ runners:
 |---|---|
 | `ansibleforms-rte-full` | Docker Compose 项目和 Helm chart 的默认镜像。Ansible 14 搭配 ansible-core 2.21，以及 6.5 镜像中已有的 collection 和 python 库。 |
 | `ansibleforms-rte-core` | Python 3.14、ansible-core 和少量常用库，不含 collection。请在基于它构建的镜像中添加您自己的 collection。 |
-| `ansibleforms-rte-base` | 只有 Node.js 和 AnsibleForms 服务器（Node 运行器），不含 python 和 ansible，用于以您自己的版本构建镜像。 |
+| `ansibleforms-rte-base` | 只有 Node.js 和 控制器（Node 运行器），不含 python 和 ansible，用于以您自己的版本构建镜像。 |
 
 从 6.5（ansible 12 搭配 ansible-core 2.19）迁移时，以下内容也会对您的 playbook 产生影响：
 

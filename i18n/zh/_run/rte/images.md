@@ -3,7 +3,7 @@ layout: default
 title: 其中包含什么
 parent: 运行时环境
 nav_order: 1
-translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
+translated_from: e97e3358714823dd97ac7e547031469986014fe8
 ---
 
 # 运行时环境包含什么
@@ -23,7 +23,7 @@ translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
 
 | 镜像 | 包含的内容 | 用途 |
 |---|---|---|
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js 和 AnsibleForms 服务器（[Node 运行器](run.html)）、git、ssh 和 sshpass。没有 python，也没有 ansible，因此它本身无法运行 playbook | 用您自己的 python 和 ansible 版本构建镜像 |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js 和 控制器（[Node 运行器](run.html)）、git、ssh 和 sshpass。没有 python，也没有 ansible，因此它本身无法运行 playbook | 用您自己的 python 和 ansible 版本构建镜像 |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | base 层，加上 python 3.14、ansible-core 和一些常用库（`jmespath`、`netaddr`、`requests`、`paramiko`）。没有集合 | 构建只包含您的 playbook 所用集合和库的更小的镜像 |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | core 层，加上基于同一 ansible-core 的 `ansible` 包，以及 AnsibleForms 6.5 镜像中原有的内容：NetApp、AWS 和 community 集合、`pandas`、`pyvmomi`、`boto3`、mariadb 客户端、ytt 和一些操作系统工具 | 直接运行即可：来自 6.5 的 playbook 能找到它们原来使用的内容 |
 

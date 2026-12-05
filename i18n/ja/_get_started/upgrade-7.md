@@ -3,7 +3,7 @@ layout: default
 title: v7 へのアップグレード
 parent: アップグレード
 nav_order: 0.5
-translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
+translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
 ---
 
 # v7 へのアップグレード
@@ -92,7 +92,7 @@ v2 は HTTP ステータスコード（ `400` 、 `403` 、 `404` 、 `422` ）�
 | [Docker Compose](installation/docker-compose.html) | `rte` サービス、Go の [Runner](rte/runner/) 。エンジンのソケットを通じて各ジョブを専用のコンテナーで |
 | [Helm チャート](installation/kubernetes.html) | サーバー Pod の `rte` コンテナー、既定では Runner。各ジョブを専用の Pod で |
 | [Docker](installation/docker.html) | `rte` コンテナー、Runner。Docker Compose と同じ |
-| [ソースから](installation/from-source.html) 、 [コンテナーなし](installation/native.html) | 非推奨の [Node ランナー](rte/run.html) 。 `AF_ROLE=rte` の AnsibleForms サーバーで、各プレイブックはその子プロセス |
+| [ソースから](installation/from-source.html) 、 [コンテナーなし](installation/native.html) | 非推奨の [Node ランナー](rte/run.html) 。 `AF_ROLE=rte` の コントローラーで、各プレイブックはその子プロセス |
 
 7.3.0 以降、アプリはランナーに接続して 1 本の WebSocket を開いたままにします（[モード](rte/modes.html) を参照）。ランナーはデータベースの設定も `ENCRYPTION_SECRET` も受け取りません。ランナーの設定は次のとおりです。
 
@@ -141,7 +141,7 @@ runners:
 |---|---|
 | `ansibleforms-rte-full` | Docker Compose プロジェクトと Helm チャートの既定。Ansible 14 と ansible-core 2.21、そして 6.5 のイメージにあったコレクションと python ライブラリ。 |
 | `ansibleforms-rte-core` | Python 3.14、ansible-core、いくつかの一般的なライブラリ。コレクションは含みません。これをベースにしたイメージで独自に追加します。 |
-| `ansibleforms-rte-base` | Node.js と AnsibleForms サーバー（Node ランナー）のみ。python も ansible も含まず、独自のバージョンでイメージをビルドするためのものです。 |
+| `ansibleforms-rte-base` | Node.js と コントローラー（Node ランナー）のみ。python も ansible も含まず、独自のバージョンでイメージをビルドするためのものです。 |
 
 6.5（ansible 12 と ansible-core 2.19）からの移行では、プレイブックに関して次の点も変わります。
 

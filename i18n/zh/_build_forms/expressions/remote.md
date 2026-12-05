@@ -3,7 +3,7 @@ layout: default
 title: 远程表达式
 parent: 表达式
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # 远程表达式
@@ -92,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## 列出目录中的文件
 
-列出 AnsibleForms 服务器上某个目录中的文件，可选择递归并进行筛选：
+列出 控制器上某个目录中的文件，可选择递归并进行筛选：
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })

@@ -3,7 +3,7 @@ layout: default
 title: Actualitzar a la v7
 parent: Actualització
 nav_order: 0.5
-translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
+translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
 ---
 
 # Actualitzar a la v7
@@ -92,7 +92,7 @@ La versió 7 ja no executa `ansible-playbook` al contenidor d'AnsibleForms, i la
 | [Docker Compose](installation/docker-compose.html) | El servei `rte`, el [Runner](rte/runner/) en Go: cada tasca en un contenidor propi, a través del sòcol del motor |
 | [Chart de Helm](installation/kubernetes.html) | El contenidor `rte` del pod del servidor, el Runner per defecte: cada tasca en un pod propi |
 | [Docker](installation/docker.html) | El contenidor `rte`, el Runner, com amb Docker Compose |
-| [Des del codi font](installation/from-source.html), [sense contenidors](installation/native.html) | El [runner de Node](rte/run.html), obsolet: el servidor d'AnsibleForms amb `AF_ROLE=rte`, cada playbook un procés fill seu |
+| [Des del codi font](installation/from-source.html), [sense contenidors](installation/native.html) | El [runner de Node](rte/run.html), obsolet: el controlador amb `AF_ROLE=rte`, cada playbook un procés fill seu |
 
 Des de la 7.3.0 l'aplicació truca al runner i hi manté un WebSocket obert (consulta [Modes](rte/modes.html)): el runner no rep cap configuració de la base de dades ni `ENCRYPTION_SECRET`. La seva configuració:
 
@@ -141,7 +141,7 @@ Les imatges dels entorns d'execució es presenten en tres capes, cadascuna const
 |---|---|
 | `ansibleforms-rte-full` | La predeterminada del projecte de Docker Compose i del chart de Helm. Ansible 14 amb ansible-core 2.21, i les col·leccions i les biblioteques de python que tenia la imatge de la 6.5. |
 | `ansibleforms-rte-core` | Python 3.14, ansible-core i unes quantes biblioteques habituals, sense col·leccions. Afegeix-hi les teves en una imatge construïda a sobre. |
-| `ansibleforms-rte-base` | Només Node.js i el servidor d'AnsibleForms (el runner de Node), sense python ni ansible, per construir una imatge amb les teves pròpies versions. |
+| `ansibleforms-rte-base` | Només Node.js i el controlador (el runner de Node), sense python ni ansible, per construir una imatge amb les teves pròpies versions. |
 
 Passar de la 6.5 (ansible 12 amb ansible-core 2.19) també canvia això per als teus playbooks:
 

@@ -2,7 +2,7 @@
 layout: default
 title: ワークフローの実行
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # ワークフローの実行
@@ -50,7 +50,7 @@ translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
 
 ## ジョブ
 
-ワークフロージョブは AnsibleForms のサーバー上で実行され、playbook の各ノードは、マルチステップフォームのステップと同じように、ワークフロージョブの子である個別のジョブとして実行されます。AnsibleForms ランナー上のデザイナーの playbook、または `runner:` のあるノードの場合は、AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins 上のそのランナーのテンプレートまたはジョブです ( [ノードの実行場所](designer.html#where-a-node-runs) を参照)。ジョブのページには、ワークフローがリアルタイムで描画されます。各ノードはステータスで色分けされ、発火したリンクと、実行されないノードが表示されます。上部の情報には、playbook の代わりにワークフローの名前が表示されます。
+ワークフロージョブはコントローラー上で実行され、playbook の各ノードは、マルチステップフォームのステップと同じように、ワークフロージョブの子である個別のジョブとして実行されます。AnsibleForms ランナー上のデザイナーの playbook、または `runner:` のあるノードの場合は、AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins 上のそのランナーのテンプレートまたはジョブです ( [ノードの実行場所](designer.html#where-a-node-runs) を参照)。ジョブのページには、ワークフローがリアルタイムで描画されます。各ノードはステータスで色分けされ、発火したリンクと、実行されないノードが表示されます。上部の情報には、playbook の代わりにワークフローの名前が表示されます。
 
 - 終了した **ノードをクリック** すると、その出力がダイアログで開きます。
 - **出力** には、すべてのノードの出力が、ノードが終了した順に `WORKFLOW NODE [identifier] (status)` の見出しの下に表示されます。

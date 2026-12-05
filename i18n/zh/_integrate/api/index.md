@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /api/
-translated_from: e14092fbd301073c7ed9be6839530efae43d4c6b
+translated_from: e3735bc18ac6fab735496c8c19218e749c300267
 ---
 
 # REST API
@@ -24,7 +24,7 @@ Web 界面所做的一切都经过 REST API，因此脚本和其他工具也可�
 
 ## 概述
 
-API 由 AnsibleForms 服务器在 `/api/v2` 下提供：
+API 由 控制器在 `/api/v2` 下提供：
 
 * **完整参考**：这些页面介绍脚本最常用的内容。所有端点都在服务器内置的Swagger 页面 `https://<your server>/api/v2/docs` 上有说明，并可直接试用。
 * **权限**：调用以其令牌所属用户的身份运行，使用该用户的角色，与浏览器中相同。

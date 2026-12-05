@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /api/
-translated_from: e14092fbd301073c7ed9be6839530efae43d4c6b
+translated_from: e3735bc18ac6fab735496c8c19218e749c300267
 ---
 
 # REST API
@@ -24,7 +24,7 @@ Web インターフェースが行うことはすべて REST API を経由する
 
 ## 概要
 
-API は AnsibleForms サーバーの `/api/v2` で提供されています。
+API は コントローラーの `/api/v2` で提供されています。
 
 * **完全なリファレンス** : これらのページでは、スクリプトでよく使うものを説明しています。すべてのエンドポイントは、サーバーに組み込まれた Swagger ページ `https://<your server>/api/v2/docs` で説明されており、試すこともできます。
 * **権限** : 呼び出しは、ブラウザーと同じく、そのトークンの持ち主であるユーザーとして、そのユーザーのロールで実行されます。

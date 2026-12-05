@@ -3,7 +3,7 @@ layout: default
 title: Proveedores
 parent: Asistente de chat
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # Proveedores
@@ -64,6 +64,6 @@ Un proxy o gateway delante del modelo puede necesitar estos ajustes:
 
 ## En un contenedor, detrás de un proxy
 
-El chat usa HTTPS saliente simple desde el contenedor del servidor de AnsibleForms. Detrás de un proxy de salida corporativo, define `HTTPS_PROXY` **y** `NODE_USE_ENV_PROXY=1`; sin lo segundo, el cliente HTTP integrado de Node ignora `HTTPS_PROXY`. Un proveedor con un certificado de una CA interna requiere que Node confíe en esa CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Con `NODE_USE_ENV_PROXY=1`, un modelo o proxy dentro de la red debe figurar en `NO_PROXY`, o la llamada va al proxy de salida, que no puede llegar a él.
+El chat usa HTTPS saliente simple desde el contenedor del controlador. Detrás de un proxy de salida corporativo, define `HTTPS_PROXY` **y** `NODE_USE_ENV_PROXY=1`; sin lo segundo, el cliente HTTP integrado de Node ignora `HTTPS_PROXY`. Un proveedor con un certificado de una CA interna requiere que Node confíe en esa CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Con `NODE_USE_ENV_PROXY=1`, un modelo o proxy dentro de la red debe figurar en `NO_PROXY`, o la llamada va al proxy de salida, que no puede llegar a él.
 
 Una prueba de conexión fallida indica el host y el motivo (DNS, conexión rechazada o certificado no fiable).

@@ -3,7 +3,7 @@ layout: default
 title: O que contém
 parent: Ambientes de execução
 nav_order: 1
-translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
+translated_from: e97e3358714823dd97ac7e547031469986014fe8
 ---
 
 # O que contém um ambiente de execução
@@ -23,7 +23,7 @@ Um ambiente de execução é a imagem em que uma tarefa corre: python, ansible-c
 
 | Imagem | O que contém | Use-a |
 |---|---|---|
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js e o servidor do AnsibleForms (o [runner Node](run.html)), git, ssh e sshpass. Sem python e sem ansible, por isso não corre nenhum playbook sozinha | Para construir uma imagem com as suas próprias versões de python e ansible |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js e o controlador (o [runner Node](run.html)), git, ssh e sshpass. Sem python e sem ansible, por isso não corre nenhum playbook sozinha | Para construir uma imagem com as suas próprias versões de python e ansible |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | A base, mais python 3.14, ansible-core e algumas bibliotecas comuns (`jmespath`, `netaddr`, `requests`, `paramiko`). Sem collections | Para construir uma imagem mais pequena só com as collections e bibliotecas que os seus playbooks usam |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | A core, mais o pacote `ansible` sobre o mesmo ansible-core, e o que a imagem do AnsibleForms 6.5 tinha: as collections da NetApp, da AWS e da comunidade, `pandas`, `pyvmomi`, `boto3`, o cliente mariadb, ytt e algumas ferramentas do sistema operativo | Corra-a tal como está: os playbooks da 6.5 encontram o que usavam |
 

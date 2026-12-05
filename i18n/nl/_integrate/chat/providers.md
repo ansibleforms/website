@@ -3,7 +3,7 @@ layout: default
 title: Providers
 parent: Chat-assistent
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # Providers
@@ -64,6 +64,6 @@ Een proxy of gateway voor het model kan deze instellingen nodig hebben:
 
 ## In een container, achter een proxy
 
-De chat gebruikt gewone uitgaande HTTPS vanuit de servercontainer van AnsibleForms. Achter een uitgaande bedrijfsproxy stel je `HTTPS_PROXY` **en** `NODE_USE_ENV_PROXY=1` in; zonder de tweede negeert de ingebouwde HTTP-client van Node `HTTPS_PROXY`. Een provider met een certificaat van een interne CA vereist dat Node die CA vertrouwt (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Met `NODE_USE_ENV_PROXY=1` moet een model of proxy binnen het netwerk in `NO_PROXY` staan, anders gaat de aanroep naar de uitgaande proxy, die het niet kan bereiken.
+De chat gebruikt gewone uitgaande HTTPS vanuit de container van de controller. Achter een uitgaande bedrijfsproxy stel je `HTTPS_PROXY` **en** `NODE_USE_ENV_PROXY=1` in; zonder de tweede negeert de ingebouwde HTTP-client van Node `HTTPS_PROXY`. Een provider met een certificaat van een interne CA vereist dat Node die CA vertrouwt (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Met `NODE_USE_ENV_PROXY=1` moet een model of proxy binnen het netwerk in `NO_PROXY` staan, anders gaat de aanroep naar de uitgaande proxy, die het niet kan bereiken.
 
 Een mislukte verbindingstest noemt de host en de reden (DNS, geweigerde verbinding of niet-vertrouwd certificaat).

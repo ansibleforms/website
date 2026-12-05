@@ -2,7 +2,7 @@
 layout: default
 title: Ejecutar un workflow
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Ejecutar un workflow
@@ -50,7 +50,7 @@ Un nombre de archivo solo también se encuentra en una subcarpeta, cuando solo u
 
 ## El trabajo
 
-Un trabajo de workflow se ejecuta en el servidor de AnsibleForms, y cada nodo de playbook se ejecuta como un trabajo propio, hijo del trabajo del workflow igual que los pasos de un formulario de varios pasos: un playbook del diseñador en un runner de AnsibleForms o, para un nodo con un `runner:`, la plantilla o el job de ese runner en AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (consulta [Dónde se ejecuta un nodo](designer.html#where-a-node-runs)). La página del trabajo dibuja el workflow en directo: cada nodo coloreado según su estado, los enlaces que se dispararon y los nodos que no se ejecutarán. Los datos de la parte superior nombran el workflow en lugar de un playbook.
+Un trabajo de workflow se ejecuta en el controlador, y cada nodo de playbook se ejecuta como un trabajo propio, hijo del trabajo del workflow igual que los pasos de un formulario de varios pasos: un playbook del diseñador en un runner de AnsibleForms o, para un nodo con un `runner:`, la plantilla o el job de ese runner en AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (consulta [Dónde se ejecuta un nodo](designer.html#where-a-node-runs)). La página del trabajo dibuja el workflow en directo: cada nodo coloreado según su estado, los enlaces que se dispararon y los nodos que no se ejecutarán. Los datos de la parte superior nombran el workflow en lugar de un playbook.
 
 - **Haz clic en un nodo** que haya terminado para abrir su salida en un diálogo.
 - **La salida** contiene la salida de cada nodo bajo un encabezado `WORKFLOW NODE [identifier] (status)`, en el orden en que terminaron los nodos.

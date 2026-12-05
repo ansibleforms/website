@@ -3,7 +3,7 @@ layout: default
 title: リモート式
 parent: 式
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # リモート式
@@ -92,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## ディレクトリ内のファイルを一覧表示する
 
-AnsibleForms サーバー上のディレクトリのファイルを一覧表示します。必要に応じて再帰的に、絞り込んで表示できます。
+コントローラー上のディレクトリのファイルを一覧表示します。必要に応じて再帰的に、絞り込んで表示できます。
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })

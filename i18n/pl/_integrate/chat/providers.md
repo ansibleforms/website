@@ -3,7 +3,7 @@ layout: default
 title: Dostawcy
 parent: Asystent czatu
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # Dostawcy
@@ -64,6 +64,6 @@ Proxy lub brama przed modelem może wymagać tych ustawień:
 
 ## W kontenerze, za proxy
 
-Czat używa zwykłego wychodzącego HTTPS z kontenera serwera AnsibleForms. Za firmowym proxy wychodzącym ustaw `HTTPS_PROXY` **oraz** `NODE_USE_ENV_PROXY=1`; bez tego drugiego wbudowany klient HTTP Node ignoruje `HTTPS_PROXY`. Dostawca z certyfikatem wystawionym przez wewnętrzne CA wymaga, aby Node ufał temu CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Przy `NODE_USE_ENV_PROXY=1` model lub proxy wewnątrz sieci musi być wymieniony w `NO_PROXY`, w przeciwnym razie wywołanie trafia do proxy wychodzącego, które nie może do niego dotrzeć.
+Czat używa zwykłego wychodzącego HTTPS z kontenera kontrolera. Za firmowym proxy wychodzącym ustaw `HTTPS_PROXY` **oraz** `NODE_USE_ENV_PROXY=1`; bez tego drugiego wbudowany klient HTTP Node ignoruje `HTTPS_PROXY`. Dostawca z certyfikatem wystawionym przez wewnętrzne CA wymaga, aby Node ufał temu CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Przy `NODE_USE_ENV_PROXY=1` model lub proxy wewnątrz sieci musi być wymieniony w `NO_PROXY`, w przeciwnym razie wywołanie trafia do proxy wychodzącego, które nie może do niego dotrzeć.
 
 Nieudany test połączenia podaje host i przyczynę (DNS, odrzucone połączenie lub niezaufany certyfikat).

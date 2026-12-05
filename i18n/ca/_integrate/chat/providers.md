@@ -3,7 +3,7 @@ layout: default
 title: Proveïdors
 parent: Assistent de xat
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # Proveïdors
@@ -64,6 +64,6 @@ Un proxy o una passarel·la davant del model pot necessitar aquests paràmetres:
 
 ## En un contenidor, darrere d'un proxy
 
-El xat fa servir HTTPS sortint normal des del contenidor del servidor d'AnsibleForms. Darrere d'un proxy de sortida corporatiu, defineix `HTTPS_PROXY` **i** `NODE_USE_ENV_PROXY=1`; sense el segon, el client HTTP integrat de Node ignora `HTTPS_PROXY`. Un proveïdor amb un certificat d'una CA interna necessita que Node confiï en aquesta CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Amb `NODE_USE_ENV_PROXY=1`, un model o un proxy dins de la xarxa ha de figurar a `NO_PROXY`, o la crida va al proxy de sortida, que no hi pot arribar.
+El xat fa servir HTTPS sortint normal des del contenidor del controlador. Darrere d'un proxy de sortida corporatiu, defineix `HTTPS_PROXY` **i** `NODE_USE_ENV_PROXY=1`; sense el segon, el client HTTP integrat de Node ignora `HTTPS_PROXY`. Un proveïdor amb un certificat d'una CA interna necessita que Node confiï en aquesta CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Amb `NODE_USE_ENV_PROXY=1`, un model o un proxy dins de la xarxa ha de figurar a `NO_PROXY`, o la crida va al proxy de sortida, que no hi pot arribar.
 
 Una prova de connexió fallida indica el host i el motiu (DNS, connexió rebutjada o certificat no fiable).

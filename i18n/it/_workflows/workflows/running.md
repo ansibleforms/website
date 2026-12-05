@@ -2,7 +2,7 @@
 layout: default
 title: Eseguire un workflow
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Eseguire un workflow
@@ -50,7 +50,7 @@ Un nome di file da solo viene trovato anche in una sottocartella, quando un solo
 
 ## Il job
 
-Un job di workflow gira sul server AnsibleForms, e ogni nodo playbook gira come job a sé, figlio del job di workflow come i passi di un modulo multistep: un playbook del designer su un runner AnsibleForms, oppure, per un nodo con un `runner:`, il template o job di quel runner su AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (vedi [Dove gira un nodo](designer.html#where-a-node-runs)). La pagina del job disegna il workflow, in diretta: ogni nodo colorato in base al suo stato, i collegamenti scattati, e i nodi che non verranno eseguiti. I dati in alto indicano il workflow al posto di un playbook.
+Un job di workflow gira sul controller, e ogni nodo playbook gira come job a sé, figlio del job di workflow come i passi di un modulo multistep: un playbook del designer su un runner AnsibleForms, oppure, per un nodo con un `runner:`, il template o job di quel runner su AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (vedi [Dove gira un nodo](designer.html#where-a-node-runs)). La pagina del job disegna il workflow, in diretta: ogni nodo colorato in base al suo stato, i collegamenti scattati, e i nodi che non verranno eseguiti. I dati in alto indicano il workflow al posto di un playbook.
 
 - **Fai clic su un nodo** terminato per aprirne l'output in una finestra di dialogo.
 - **L'output** contiene l'output di ogni nodo sotto un'intestazione `WORKFLOW NODE [identifier] (status)`, nell'ordine in cui i nodi sono terminati.

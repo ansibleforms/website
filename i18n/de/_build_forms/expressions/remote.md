@@ -3,7 +3,7 @@ layout: default
 title: Remote-Ausdrücke
 parent: Ausdrücke
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Remote-Ausdrücke
@@ -92,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Dateien in einem Verzeichnis auflisten
 
-Listen Sie die Dateien eines Verzeichnisses auf dem AnsibleForms-Server auf, optional rekursiv und gefiltert:
+Listen Sie die Dateien eines Verzeichnisses auf dem Controller auf, optional rekursiv und gefiltert:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })

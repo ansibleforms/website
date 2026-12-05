@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Authentification
 nav_order: 4
-translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
+translated_from: 33c4b3fbff45a5ae91a79091db653e82e73a3284
 ---
 
 # OIDC
@@ -37,7 +37,7 @@ AnsibleForms demande les scopes `openid profile email` ; les scopes ne sont pas 
 
 Le fournisseur doit proposer la découverte OpenID Connect, et un client confidentiel pour AnsibleForms :
 
-- **Découverte** : AnsibleForms lit `<issuer>/.well-known/openid-configuration`, l'issuer doit donc être joignable depuis le serveur AnsibleForms, en HTTPS.
+- **Découverte** : AnsibleForms lit `<issuer>/.well-known/openid-configuration`, l'issuer doit donc être joignable depuis le contrôleur, en HTTPS.
 - **Un client confidentiel** avec le flux authorization code, un ID client et un secret client.
 - **L'URI de redirection** `https://af.example.com/api/v2/auth/oidc/callback`, c'est-à-dire l'adresse à laquelle les utilisateurs accèdent à AnsibleForms suivie de `/api/v2/auth/oidc/callback`. Avec [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, elle devient `https://af.example.com/forms/api/v2/auth/oidc/callback`.
 - **Un claim `groups` dans l'ID token**, contenant une liste de noms de groupes. Sans lui, l'utilisateur n'a aucun groupe OIDC.

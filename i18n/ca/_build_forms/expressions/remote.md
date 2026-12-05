@@ -3,7 +3,7 @@ layout: default
 title: Expressions remotes
 parent: Expressions
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Expressions remotes
@@ -92,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Llistar els fitxers d'un directori
 
-Llista els fitxers d'un directori del servidor d'AnsibleForms, opcionalment de manera recursiva i filtrats:
+Llista els fitxers d'un directori del controlador, opcionalment de manera recursiva i filtrats:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
+translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
 ---
 
 # Chat-Assistent
@@ -30,7 +30,7 @@ Eine Chat-Schaltfläche auf jeder Seite öffnet einen Assistenten, der das passe
 Der Assistent kommuniziert über den Server mit dem KI-Modell, und der Server beantwortet die Anfragen des Modells mit derselben Formular-Engine wie der Browser:
 
 ```text
-the user types           -> AnsibleForms server -> the AI model (Anthropic, OpenAI, ...)
+the user types           ->     controller      -> the AI model (Anthropic, OpenAI, ...)
                                    |                  asks for a tool
                                    v
                          catalog | resolve | relaunch preview | job status

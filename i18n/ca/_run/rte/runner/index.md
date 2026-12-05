@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
+translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
 ---
 
 # El runner d'AnsibleForms
@@ -131,7 +131,7 @@ Tots dos són runners de tipus AnsibleForms per al controlador, i un controlador
 
 | | Runner de Node | Runner |
 |---|---|---|
-| Escrit en | Node.js, el servidor d'AnsibleForms amb `AF_ROLE=rte` | Go, un sol binari estàtic |
+| Escrit en | Node.js, el controlador amb `AF_ROLE=rte` | Go, un sol binari estàtic |
 | Modes | `outbound`, `inbound` i `database` (obsolet) | `outbound` i `inbound` |
 | On s'executa un playbook | Al contenidor mateix del runner, com a procés fill | En un contenidor nou per tasca, de la imatge de la tasca |
 | Què necessita | python i ansible a la seva pròpia imatge | Un sòcol de Docker o Podman, o un Role a Kubernetes |

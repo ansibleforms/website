@@ -3,7 +3,7 @@ layout: default
 title: Node ランナー
 parent: AnsibleForms ランナー
 nav_order: 7
-translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
+translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
 ---
 
 # Node ランナー
@@ -23,7 +23,7 @@ Node.js で書かれたランナー：非推奨、8.0 でデータベースモ�
 
 ## Node ランナーとは
 
-Node ランナーは、 `AF_ROLE=rte` で起動した AnsibleForms サーバーで、python と ansible を備え、Web インターフェースはありません。AnsibleForms 7 の最初のランナーで、非推奨のデータベースモードで通信できる唯一のランナーです。そのイメージ自体がランタイム環境です。 [公開イメージ](images.html) の `ansibleforms-rte-base` 、 `-core` 、 `-full` のいずれか、またはそれらをベースにビルドしたもので、すべてのプレイブックはそのコンテナー内で子プロセスとして実行されます。非推奨で、8.0 でデータベースモードとともに削除されます。
+Node ランナーは、 `AF_ROLE=rte` で起動した コントローラーで、python と ansible を備え、Web インターフェースはありません。AnsibleForms 7 の最初のランナーで、非推奨のデータベースモードで通信できる唯一のランナーです。そのイメージ自体がランタイム環境です。 [公開イメージ](images.html) の `ansibleforms-rte-base` 、 `-core` 、 `-full` のいずれか、またはそれらをベースにビルドしたもので、すべてのプレイブックはそのコンテナー内で子プロセスとして実行されます。非推奨で、8.0 でデータベースモードとともに削除されます。
 
 ---
 

@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: abc096b35da9e17e91419c9472647d67fe93df9b
+translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
 ---
 
 # Le runner AnsibleForms
@@ -131,7 +131,7 @@ Pour le contrôleur, tous deux sont des runners de type AnsibleForms, et un cont
 
 | | Runner Node | Runner |
 |---|---|---|
-| Écrit en | Node.js, le serveur AnsibleForms avec `AF_ROLE=rte` | Go, un seul binaire statique |
+| Écrit en | Node.js, le contrôleur avec `AF_ROLE=rte` | Go, un seul binaire statique |
 | Modes | `outbound`, `inbound`, et `database` (obsolète) | `outbound` et `inbound` |
 | Où tourne un playbook | Dans le propre conteneur du runner, comme processus enfant | Dans un nouveau conteneur par job, de l'image du job |
 | Ce dont il a besoin | python et ansible dans sa propre image | Un socket Docker ou Podman, ou un Role sur Kubernetes |

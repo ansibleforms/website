@@ -3,7 +3,7 @@ layout: default
 title: Aktualizacja do v7
 parent: Aktualizacja
 nav_order: 0.5
-translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
+translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
 ---
 
 # Aktualizacja do v7
@@ -92,7 +92,7 @@ Wersja 7 nie uruchamia już `ansible-playbook` w kontenerze AnsibleForms, a obra
 | [Docker Compose](installation/docker-compose.html) | Usługa `rte`, [Runner](rte/runner/) w Go: każde zadanie we własnym kontenerze, przez gniazdo silnika |
 | [Chart Helm](installation/kubernetes.html) | Kontener `rte` poda serwera, domyślnie Runner: każde zadanie we własnym podzie |
 | [Docker](installation/docker.html) | Kontener `rte`, Runner, tak jak w Docker Compose |
-| [Ze źródeł](installation/from-source.html), [bez kontenerów](installation/native.html) | [Runner Node](rte/run.html), przestarzały: serwer AnsibleForms z `AF_ROLE=rte`, każdy playbook jako jego proces potomny |
+| [Ze źródeł](installation/from-source.html), [bez kontenerów](installation/native.html) | [Runner Node](rte/run.html), przestarzały: kontroler z `AF_ROLE=rte`, każdy playbook jako jego proces potomny |
 
 Od wersji 7.3.0 aplikacja łączy się z runnerem i utrzymuje otwarty jeden WebSocket (zobacz [Tryby](rte/modes.html)): runner nie dostaje ustawień bazy danych ani `ENCRYPTION_SECRET`. Jego ustawienia:
 

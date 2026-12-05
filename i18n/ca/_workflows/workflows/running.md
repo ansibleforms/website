@@ -2,7 +2,7 @@
 layout: default
 title: Executar un workflow
 nav_order: 4
-translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
+translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
 ---
 
 # Executar un workflow
@@ -50,7 +50,7 @@ Un nom de fitxer sol també es troba en una subcarpeta, quan només un fitxer el
 
 ## La tasca
 
-Una tasca de workflow s'executa al servidor d'AnsibleForms, i cada node de playbook s'executa com una tasca pròpia, filla de la tasca del workflow, igual que els passos d'un formulari multipas: un playbook del dissenyador en un runner d'AnsibleForms o, per a un node amb un `runner:`, la plantilla o el job d'aquest runner a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (vegeu [On s'executa un node](designer.html#where-a-node-runs)). La pàgina de la tasca dibuixa el workflow en directe: cada node amb el color del seu estat, els enllaços que s'han activat i els nodes que no s'executaran. Les dades de la part superior indiquen el workflow en lloc d'un playbook.
+Una tasca de workflow s'executa al controlador, i cada node de playbook s'executa com una tasca pròpia, filla de la tasca del workflow, igual que els passos d'un formulari multipas: un playbook del dissenyador en un runner d'AnsibleForms o, per a un node amb un `runner:`, la plantilla o el job d'aquest runner a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (vegeu [On s'executa un node](designer.html#where-a-node-runs)). La pàgina de la tasca dibuixa el workflow en directe: cada node amb el color del seu estat, els enllaços que s'han activat i els nodes que no s'executaran. Les dades de la part superior indiquen el workflow en lloc d'un playbook.
 
 - **Fes clic en un node** que hagi acabat per obrir-ne la sortida en un diàleg.
 - **La sortida** conté la sortida de cada node sota una capçalera `WORKFLOW NODE [identifier] (status)`, en l'ordre en què han acabat els nodes.

@@ -3,7 +3,7 @@ layout: default
 title: Was darin steckt
 parent: Laufzeitumgebungen
 nav_order: 1
-translated_from: ce3afedb3aae0a27bbcf3f34407b91f8f1f6c566
+translated_from: e97e3358714823dd97ac7e547031469986014fe8
 ---
 
 # Was in einer Laufzeitumgebung steckt
@@ -23,7 +23,7 @@ Eine Laufzeitumgebung ist das Image, in dem ein Job läuft: Python, ansible-core
 
 | Image | Was es enthält | Verwendung |
 |---|---|---|
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js und den AnsibleForms-Server (der [Node-Runner](run.html)), git, ssh und sshpass. Kein Python und kein Ansible, daher führt es allein kein Playbook aus | Um ein Image mit eigenen Python- und Ansible-Versionen zu bauen |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js und den Controller (der [Node-Runner](run.html)), git, ssh und sshpass. Kein Python und kein Ansible, daher führt es allein kein Playbook aus | Um ein Image mit eigenen Python- und Ansible-Versionen zu bauen |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | Die Basis plus Python 3.14, ansible-core und einige gängige Bibliotheken (`jmespath`, `netaddr`, `requests`, `paramiko`). Keine Collections | Um ein kleineres Image mit nur den Collections und Bibliotheken zu bauen, die Ihre Playbooks verwenden |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | Der Core plus das Paket `ansible` auf demselben ansible-core und das, was das Image von AnsibleForms 6.5 hatte: die Collections von NetApp, AWS und der Community, `pandas`, `pyvmomi`, `boto3`, den mariadb-Client, ytt und einige OS-Werkzeuge | Unverändert verwenden: Playbooks aus 6.5 finden, was sie verwendet haben |
 

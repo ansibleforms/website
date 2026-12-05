@@ -3,7 +3,7 @@ layout: default
 title: Wyrażenia zdalne
 parent: Wyrażenia
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Wyrażenia zdalne
@@ -92,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Lista plików w katalogu
 
-Wyświetl pliki katalogu na serwerze AnsibleForms, opcjonalnie rekurencyjnie i z filtrem:
+Wyświetl pliki katalogu na kontrolerze, opcjonalnie rekurencyjnie i z filtrem:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })

@@ -3,7 +3,7 @@ layout: default
 title: OIDC
 parent: Authenticatie
 nav_order: 4
-translated_from: 71d8d70e5824239a74767d54888bd12bb2cf3b91
+translated_from: 33c4b3fbff45a5ae91a79091db653e82e73a3284
 ---
 
 # OIDC
@@ -37,7 +37,7 @@ AnsibleForms vraagt de scopes `openid profile email` aan; de scopes zijn niet co
 
 De provider moet OpenID Connect discovery bieden, en een vertrouwelijke client voor AnsibleForms:
 
-- **Discovery**: AnsibleForms leest `<issuer>/.well-known/openid-configuration`, dus de issuer moet bereikbaar zijn vanaf de AnsibleForms-server, via HTTPS.
+- **Discovery**: AnsibleForms leest `<issuer>/.well-known/openid-configuration`, dus de issuer moet bereikbaar zijn vanaf de controller, via HTTPS.
 - **Een vertrouwelijke client** met de authorization code flow, een client ID en een client secret.
 - **De omleidings-URI** `https://af.example.com/api/v2/auth/oidc/callback`, dat wil zeggen het adres waarop gebruikers AnsibleForms bereiken, gevolgd door `/api/v2/auth/oidc/callback`. Met [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms` wordt dat `https://af.example.com/forms/api/v2/auth/oidc/callback`.
 - **Een claim `groups` in het ID-token**, met een lijst groepsnamen. Zonder die claim krijgt de gebruiker geen OIDC-groepen.

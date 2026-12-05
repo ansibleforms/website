@@ -3,7 +3,7 @@ layout: default
 title: Anbieter
 parent: Chat-Assistent
 nav_order: 2
-translated_from: 234d1d2e9b7ceec20856b33357e93df7c0777c52
+translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 ---
 
 # Anbieter
@@ -64,6 +64,6 @@ Ein Proxy oder Gateway vor dem Modell kann diese Einstellungen brauchen:
 
 ## In einem Container, hinter einem Proxy
 
-Der Chat verwendet einfaches ausgehendes HTTPS aus dem Container des AnsibleForms-Servers. Hinter einem Egress-Proxy des Unternehmens setzen Sie `HTTPS_PROXY` **und** `NODE_USE_ENV_PROXY=1`; ohne das Zweite ignoriert der eingebaute HTTP-Client von Node `HTTPS_PROXY`. Ein Anbieter mit einem Zertifikat von einer internen CA erfordert, dass Node dieser CA vertraut (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Mit `NODE_USE_ENV_PROXY=1` muss ein Modell oder Proxy innerhalb des Netzwerks in `NO_PROXY` aufgeführt sein, sonst geht der Aufruf an den Egress-Proxy, der es nicht erreichen kann.
+Der Chat verwendet einfaches ausgehendes HTTPS aus dem Container des Controllers. Hinter einem Egress-Proxy des Unternehmens setzen Sie `HTTPS_PROXY` **und** `NODE_USE_ENV_PROXY=1`; ohne das Zweite ignoriert der eingebaute HTTP-Client von Node `HTTPS_PROXY`. Ein Anbieter mit einem Zertifikat von einer internen CA erfordert, dass Node dieser CA vertraut (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Mit `NODE_USE_ENV_PROXY=1` muss ein Modell oder Proxy innerhalb des Netzwerks in `NO_PROXY` aufgeführt sein, sonst geht der Aufruf an den Egress-Proxy, der es nicht erreichen kann.
 
 Ein fehlgeschlagener Verbindungstest nennt den Host und den Grund (DNS, abgelehnte Verbindung oder nicht vertrauenswürdiges Zertifikat).

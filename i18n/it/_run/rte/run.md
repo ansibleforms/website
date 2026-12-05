@@ -3,7 +3,7 @@ layout: default
 title: Il runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
+translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
 ---
 
 # Il runner Node
@@ -23,7 +23,7 @@ Per gli amministratori: il runner Node gira per tutta la 7.x, ma un nuovo runner
 
 ## Cos'è
 
-Il runner Node è il server di AnsibleForms avviato con `AF_ROLE=rte`, accanto a python e ansible, senza interfaccia web. È il primo runner di AnsibleForms 7, e l'unico che parla la modalità database deprecata. La sua immagine è l'ambiente di esecuzione stesso: una delle [immagini pubblicate](images.html), `ansibleforms-rte-base`, `-core` o `-full`, o una costruita su di esse, e ogni playbook gira nel suo container come processo figlio. È deprecato, e viene rimosso nella 8.0 insieme alla modalità database.
+Il runner Node è il controller avviato con `AF_ROLE=rte`, accanto a python e ansible, senza interfaccia web. È il primo runner di AnsibleForms 7, e l'unico che parla la modalità database deprecata. La sua immagine è l'ambiente di esecuzione stesso: una delle [immagini pubblicate](images.html), `ansibleforms-rte-base`, `-core` o `-full`, o una costruita su di esse, e ogni playbook gira nel suo container come processo figlio. È deprecato, e viene rimosso nella 8.0 insieme alla modalità database.
 
 ---
 

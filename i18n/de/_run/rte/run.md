@@ -3,7 +3,7 @@ layout: default
 title: Der Node-Runner
 parent: AnsibleForms-Runner
 nav_order: 7
-translated_from: c210e37e767fcb567a0ddac59e6ac47c70cf7b89
+translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
 ---
 
 # Der Node-Runner
@@ -23,7 +23,7 @@ Für Administratoren: Der Node-Runner läuft die ganze Reihe 7.x hindurch, aber 
 
 ## Was er ist
 
-Der Node-Runner ist der AnsibleForms-Server, gestartet mit `AF_ROLE=rte`, neben Python und Ansible, ohne Weboberfläche. Er ist der erste Runner von AnsibleForms 7 und der einzige, der den veralteten Datenbankmodus spricht. Sein Image ist die Laufzeitumgebung selbst: eines der [veröffentlichten Images](images.html), `ansibleforms-rte-base`, `-core` oder `-full`, oder eines, das darauf aufbaut, und jedes Playbook läuft in seinem Container als Kindprozess. Er ist veraltet und wird in 8.0 zusammen mit dem Datenbankmodus entfernt.
+Der Node-Runner ist der Controller, gestartet mit `AF_ROLE=rte`, neben Python und Ansible, ohne Weboberfläche. Er ist der erste Runner von AnsibleForms 7 und der einzige, der den veralteten Datenbankmodus spricht. Sein Image ist die Laufzeitumgebung selbst: eines der [veröffentlichten Images](images.html), `ansibleforms-rte-base`, `-core` oder `-full`, oder eines, das darauf aufbaut, und jedes Playbook läuft in seinem Container als Kindprozess. Er ist veraltet und wird in 8.0 zusammen mit dem Datenbankmodus entfernt.
 
 ---
 
