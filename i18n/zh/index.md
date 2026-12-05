@@ -4,7 +4,7 @@ title: 首页
 nav_order: 1
 description: "AnsibleForms：为 Ansible 自动化构建动态的、数据驱动的表单"
 permalink: /
-translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
+translated_from: 42fc73acb4085c49754a04fb23ee2996cc5a166a
 ---
 
 <div class="af-hero">
@@ -13,7 +13,7 @@ translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
     <p class="af-hero-lead">
       Ansible 是一款强大的自动化工具，但它终究是一个命令行应用程序，而 AWX/AAP/Ascender 缺少
       能从多个来源收集数据的表单。AnsibleForms 让您可以构建动态的、数据驱动的表单，生成 extravars，
-      并将其发送到 Ansible、AWX/AAP/Ascender、Semaphore、Rundeck 或 Jenkins，在那里执行模板。
+      并将其发送到 AWX/AAP/Ascender、Semaphore、Rundeck 或 Jenkins，在那里执行 Ansible。
     </p>
     <div class="af-hero-actions">
       <a href="installation/" class="btn btn-primary">安装 AnsibleForms</a>
