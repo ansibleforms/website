@@ -27,7 +27,7 @@ Open AnsibleForms in a browser and log in as the administrator. The default acco
 
 ---
 
-## 2. Write the playbook
+## 2. Write the Ansible playbook
 
 An `ansible` form runs a playbook from the playbooks folder, so the playbook comes first. Save this as `hello.yaml`:
 
