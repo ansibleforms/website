@@ -354,7 +354,7 @@ body::before {
   // capitals of a heading have nothing below their line, an entry's q, g or p reaches down).
   // Padding, not a margin : a margin there collapses into the next heading's own margin above it
   > .nav-list-item > .nav-list {
-    padding-bottom: 0.2rem;
+    padding-bottom: 0.35rem;
   }
 }
 
