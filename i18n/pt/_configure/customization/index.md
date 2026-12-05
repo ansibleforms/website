@@ -5,7 +5,7 @@ nav_order: 9
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 71e43658efadd139359a85ea5e655c7b54700809
+translated_from: f27a6846287ad4a2e9f169c31296c0764166f9d2
 ---
 
 # Variáveis de ambiente

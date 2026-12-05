@@ -3,7 +3,7 @@ layout: default
 title: Bases de dados nos formulários
 parent: Bases de dados
 nav_order: 3
-translated_from: 44e424afaa9938d1bcdb9277d2b7d8e5fefee64e
+translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
 ---
 
 # Bases de dados nos formulários

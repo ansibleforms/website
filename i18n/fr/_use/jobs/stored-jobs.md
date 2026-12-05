@@ -5,7 +5,7 @@ parent: Jobs
 nav_order: 5
 redirect_from:
   - /schedules/stored-jobs.html
-translated_from: c3ccb3044f19e33eaa03668524bd617b0af6c033
+translated_from: 73c3c427616b750ea5f45f16ce5debb493879e58
 ---
 
 # Jobs enregistrés

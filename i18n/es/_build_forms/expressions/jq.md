@@ -3,7 +3,7 @@ layout: default
 title: Consultas jq
 parent: Expresiones
 nav_order: 6
-translated_from: b34dbbec6c5d115f9bb41450962c3fce9606035f
+translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
 ---
 
 # Consultas jq

@@ -3,7 +3,7 @@ layout: default
 title: Dodawanie repozytorium
 parent: Repozytoria git
 nav_order: 1
-translated_from: 3d1b15d498b852648dd69b0f67320071f99ad1b5
+translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
 ---
 
 # Dodawanie repozytorium

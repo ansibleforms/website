@@ -3,7 +3,7 @@ layout: default
 title: Autenticació
 parent: API REST
 nav_order: 1
-translated_from: 58596f571c415f814cc79306f4f882b3078e962e
+translated_from: 797926d7159802cc41687249dbd60d3797636d0a
 ---
 
 # Autenticació

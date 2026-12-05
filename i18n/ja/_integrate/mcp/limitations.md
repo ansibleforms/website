@@ -3,7 +3,7 @@ layout: default
 title: 制限事項
 parent: MCP サーバー
 nav_order: 3
-translated_from: 619aa0f8cd31ac0038d76dd8e6f75a0a9dffe089
+translated_from: 871217e8a06e50d0541fc5be173c210e0d3b24d0
 ---
 
 # 制限事項

@@ -3,7 +3,7 @@ layout: default
 title: Vanuit de broncode
 parent: Installatie
 nav_order: 5
-translated_from: 306ce8d795438c76e83907152189f5f84e0821fd
+translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
 ---
 
 # Vanuit de broncode

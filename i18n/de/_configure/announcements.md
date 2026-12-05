@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /announcements.html
-translated_from: 9569cbdaa1c1d1d215f521f21023566e3a4df572
+translated_from: e57cb686ed0e91aa32fdc84468584f8c1f2b8641
 ---
 
 # Ankündigungen

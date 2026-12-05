@@ -3,7 +3,7 @@ layout: default
 title: 個人設定
 parent: プロフィール
 nav_order: 2
-translated_from: d67f4050fea45cbd0cccd16c37cdc03838042925
+translated_from: ae6a2bc7c1da0643569cd61e6df7c41b75418afe
 ---
 
 # 個人設定

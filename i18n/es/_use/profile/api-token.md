@@ -3,7 +3,7 @@ layout: default
 title: Token de API
 parent: Tu perfil
 nav_order: 5
-translated_from: 74648941f5564781ca4b3f09e1ef0d836540e01b
+translated_from: 9dd2ade7bfc30acd9a4dd016293df9e87644bbab
 ---
 
 # Token de API

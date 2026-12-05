@@ -3,7 +3,7 @@ layout: default
 title: Attività di sistema
 parent: Variabili d'ambiente
 nav_order: 8
-translated_from: d1175bbf1e4ddf30ab78994ed53cc74fc975c2e8
+translated_from: a20f463f5518c7d02d9662d9b4aea81a032756b5
 ---
 
 # Attività di sistema

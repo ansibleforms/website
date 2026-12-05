@@ -2,7 +2,7 @@
 layout: default
 title: Hilfe erhalten
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # Hilfe erhalten

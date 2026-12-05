@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: 6b86704480781edc0ab1c24c25993fc2e220abf3
+translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
 ---
 
 # Validazione all'avvio

@@ -3,7 +3,7 @@ layout: default
 title: Standardwerte
 parent: Erscheinungsbild
 nav_order: 1
-translated_from: 2974af3a3fc29115349fad94498cac9ecd8c6123
+translated_from: 5eb0cba99fc7dc97752cab828fd8c8754e37f5e9
 ---
 
 # Standardwerte

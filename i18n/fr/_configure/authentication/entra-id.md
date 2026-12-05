@@ -3,7 +3,7 @@ layout: default
 title: Entra ID
 parent: Authentification
 nav_order: 3
-translated_from: 35447b06936a95d9fe4bc14f5b0959b6751b2a74
+translated_from: a258456a2ada1beb1f803c894721f8e370a260ef
 ---
 
 # Entra ID

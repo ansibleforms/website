@@ -2,7 +2,7 @@
 layout: default
 title: Què és AnsibleForms
 nav_order: 1
-translated_from: d353ec85ddb6e4a4c83f232a96b009f17dc505a3
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # Què és AnsibleForms

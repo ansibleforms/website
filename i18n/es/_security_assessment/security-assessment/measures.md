@@ -2,7 +2,7 @@
 layout: default
 title: Medidas de seguridad
 nav_order: 2
-translated_from: 07751a879b2079485f1ab648228a9d0f210ef959
+translated_from: a28dbf3ca29fc59f1696f4ad800757b53fbad7aa
 ---
 
 # Medidas de seguridad

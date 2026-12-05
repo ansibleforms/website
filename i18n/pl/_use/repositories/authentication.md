@@ -3,7 +3,7 @@ layout: default
 title: Uwierzytelnianie
 parent: Repozytoria git
 nav_order: 2
-translated_from: 4d7f58fd454c4caacd674b861ad5a43672910b1c
+translated_from: 417248b90b0b4fa4dd9b2b8b44b356ffaf0b0e98
 ---
 
 # Uwierzytelnianie

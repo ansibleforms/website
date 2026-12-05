@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /authentication/
-translated_from: 683a2ecdad684df976104f431a886b1dcf965406
+translated_from: 77f24eb481068b334921855ec4612b45a9a3a100
 ---
 
 # Autenticazione

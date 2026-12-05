@@ -3,7 +3,7 @@ layout: default
 title: Scalabilità
 parent: In produzione
 nav_order: 4
-translated_from: e8df421f17dd200e43a7d424f3a691a41e85f5d4
+translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
 ---
 
 # Scalabilità

@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: Champs de formulaire
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # Champ List

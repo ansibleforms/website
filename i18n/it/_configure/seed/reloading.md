@@ -3,7 +3,7 @@ layout: default
 title: Ricaricamento e avvio
 parent: Config seed
 nav_order: 3
-translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
+translated_from: cf322ab2cea07c1173ab70fe3a97c8102da3277b
 ---
 
 # Ricaricamento e avvio

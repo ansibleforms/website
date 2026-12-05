@@ -3,7 +3,7 @@ layout: default
 title: Webhook
 parent: Canais de notificação
 nav_order: 4
-translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
+translated_from: 20b9fa8d101e7c1b031925b9853855490f687884
 ---
 
 # Webhook

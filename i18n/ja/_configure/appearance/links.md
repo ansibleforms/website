@@ -3,7 +3,7 @@ layout: default
 title: リンク
 parent: 外観
 nav_order: 5
-translated_from: b17adbc1210baac2cf6786f7b0cef5e18fea8ae1
+translated_from: cb8c972295917b29887ceaa9172954bfd376fb5c
 ---
 
 # リンク

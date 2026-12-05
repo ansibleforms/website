@@ -3,7 +3,7 @@ layout: default
 title: Propietats comunes
 parent: "Tipus de formulari"
 nav_order: 1
-translated_from: 1ffe59aff3b521820a721741cb193ae44b6a0b53
+translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
 ---
 
 # Propietats comunes dels formularis

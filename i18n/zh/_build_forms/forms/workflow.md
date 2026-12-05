@@ -3,7 +3,7 @@ layout: default
 title: 工作流表单
 parent: "表单类型"
 nav_order: 6
-translated_from: d67e7978e47f81e6736590ff4053ca42b6ed8c69
+translated_from: 0d3dd9cc2928910d50f82f5171e20d880c6d676b
 ---
 
 # 工作流表单

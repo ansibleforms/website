@@ -3,7 +3,7 @@ layout: default
 title: Configuratie
 parent: Omgevingsvariabelen
 nav_order: 5
-translated_from: aa57dc502acbbd462a34571e71147555118e5441
+translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 ---
 
 # Configuratie

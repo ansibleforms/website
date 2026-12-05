@@ -3,7 +3,7 @@ layout: default
 title: データベースページ
 parent: データベース
 nav_order: 1
-translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
+translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
 ---
 
 # データベースページ

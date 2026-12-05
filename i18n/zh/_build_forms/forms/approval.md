@@ -3,7 +3,7 @@ layout: default
 title: 审批点
 parent: "表单类型"
 nav_order: 8
-translated_from: 0583d347d624637ae8f56d0faf7f8a4b7d505cec
+translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
 ---
 
 # 审批点

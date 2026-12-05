@@ -3,7 +3,7 @@ layout: default
 title: ディレクトリのユーザーとグループ
 parent: ユーザーとグループ
 nav_order: 4
-translated_from: 4798556ab97e1c3567a81681919e13c57d7a5b4f
+translated_from: 87ba69d6dfffafc84f62f3ed9bf06a9f34c2295b
 ---
 
 # ディレクトリのユーザーとグループ

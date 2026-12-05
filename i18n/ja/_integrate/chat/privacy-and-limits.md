@@ -3,7 +3,7 @@ layout: default
 title: プライバシーと制限
 parent: チャットアシスタント
 nav_order: 3
-translated_from: d29279a71f7aaa5553602f5a463132c842600690
+translated_from: 2c55a3588d22da1e5bee9d8430781d99222f056b
 ---
 
 # プライバシーと制限

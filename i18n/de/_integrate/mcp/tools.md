@@ -3,7 +3,7 @@ layout: default
 title: Tools
 parent: MCP-Server
 nav_order: 2
-translated_from: d8e8b6b60817bf2226db9a7b87c548b2278fece4
+translated_from: ede985c116078e770153ddcdd251d405c9df4530
 ---
 
 # Tools

@@ -3,7 +3,7 @@ layout: default
 title: Log ed enforce
 parent: Validazione all'avvio
 nav_order: 2
-translated_from: 10a187b350155ce68bfc50e379e1b6b8637df57a
+translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
 ---
 
 # Log ed enforce

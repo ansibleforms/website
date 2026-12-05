@@ -3,7 +3,7 @@ layout: default
 title: 备份与保留
 parent: 环境变量
 nav_order: 3
-translated_from: 1cac64b6467ce96bce3aac71718f07d7ecd10d89
+translated_from: 50c3c11956f5b0d13ce1faadd74e4b7082b553b0
 ---
 
 # 备份与保留

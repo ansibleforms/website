@@ -2,7 +2,7 @@
 layout: default
 title: Security Advisories
 nav_order: 5
-translated_from: 6c1cec5253792365347a7303bf545cdb375681fb
+translated_from: 0bcef573df66d21dc294bfe0bc5a000e99e876bd
 ---
 
 # Security Advisories

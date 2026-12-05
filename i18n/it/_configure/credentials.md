@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
+translated_from: e5016dafdf4263fd514d2ab000fd549a5803fcf9
 ---
 
 # Credenziali

@@ -3,7 +3,7 @@ layout: default
 title: Servidor i base de dades
 parent: Variables d'entorn
 nav_order: 1
-translated_from: 0e4bba71dd8dd8efdf5ed7ff9c9644b1c0a89185
+translated_from: 416b776131c2fdc3746efdd57de711a372ba2012
 ---
 
 # Servidor i base de dades

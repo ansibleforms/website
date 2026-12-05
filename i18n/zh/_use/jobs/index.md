@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 1930ff8fd187d52173ad7619a8a875cc9d81d496
+translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
 ---
 
 # 作业

@@ -3,7 +3,7 @@ layout: default
 title: Account locali
 parent: Autenticazione
 nav_order: 1
-translated_from: c0ddf6b5d4d2777602f4b7f28e2bb5aceddbb3eb
+translated_from: 7adee910f3cd631e54ce74fe36f8e9765bea8bf3
 ---
 
 # Account locali

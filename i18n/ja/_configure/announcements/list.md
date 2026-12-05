@@ -3,7 +3,7 @@ layout: default
 title: リスト
 parent: お知らせ
 nav_order: 2
-translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
+translated_from: 89cfd4a6ebb4c097c780cafef243ff855cebe8f1
 ---
 
 # リスト

@@ -3,7 +3,7 @@ layout: default
 title: Più runner
 parent: Runner AnsibleForms
 nav_order: 5
-translated_from: 51e236b181cf621df2f837350327fa1b3a163206
+translated_from: 19d7eb119c2c76f4dfd5227527f42b865d3a1a67
 ---
 
 # Più runner

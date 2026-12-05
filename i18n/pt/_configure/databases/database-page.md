@@ -3,7 +3,7 @@ layout: default
 title: "A página de uma base de dados"
 parent: Bases de dados
 nav_order: 2
-translated_from: 2c331093784c6244007dfa7aa3aa2c5679380a86
+translated_from: e48cbff1d37cc4036c658289439005b35fd21289
 ---
 
 # A página de uma base de dados

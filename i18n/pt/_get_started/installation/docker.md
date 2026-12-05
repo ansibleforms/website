@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Instalação
 nav_order: 3
-translated_from: e2f1d64391627203b860ca8380e552fe8e87fba1
+translated_from: eea3057f4f07c8768faf7d07b1f41c4a776c8b2e
 ---
 
 # Docker

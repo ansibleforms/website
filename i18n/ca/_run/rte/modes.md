@@ -3,7 +3,7 @@ layout: default
 title: Modes
 parent: Runner d'AnsibleForms
 nav_order: 1
-translated_from: f0b3816437b7a99db9cd15afdcc1e88d87a52fa3
+translated_from: 12955b73e5cb5b84186bf7e0f8723c44d19fb898
 ---
 
 # Com parla un runner amb el controlador

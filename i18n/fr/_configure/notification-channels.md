@@ -5,7 +5,7 @@ nav_order: 10
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 2ba98629fd821adaae42643b8cc9f3f3293b3172
+translated_from: 86e9b0335b4b828bed2e2841738c4c9f93717a40
 ---
 
 # Canaux de notification

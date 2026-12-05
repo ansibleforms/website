@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 0312d064ef52498600338c2db720a4c928aed953
+translated_from: c1d6a3808c3505b06818cb3777840370f5e45811
 ---
 
 # 升级

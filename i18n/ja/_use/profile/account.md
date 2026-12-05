@@ -3,7 +3,7 @@ layout: default
 title: アカウント
 parent: プロフィール
 nav_order: 1
-translated_from: 5d6eec4948ae904ef35759751d52688f05ac08ad
+translated_from: 4f966037abe9d00b655f1cd33383ce237d5e3254
 ---
 
 # アカウント

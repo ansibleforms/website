@@ -3,7 +3,7 @@ layout: default
 title: Carregamento de ficheiros
 parent: Validação no lançamento
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Carregamento de ficheiros

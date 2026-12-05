@@ -3,7 +3,7 @@ layout: default
 title: 重新运行和审计
 parent: 聊天助手
 nav_order: 4
-translated_from: b7d416fbf35e98de81e41ee53ba0d2ff9040fea0
+translated_from: 1c0ecae5db0a4714ba032903de7ad2d71832586c
 ---
 
 # 重新运行和审计

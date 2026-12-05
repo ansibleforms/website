@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Autenticação
 nav_order: 2
-translated_from: 03f3d5542c3bd1ae38c818707f60baded2fde04a
+translated_from: 26dd399624a7238b86bcc50b5a664ae27d63f4a2
 ---
 
 # LDAP

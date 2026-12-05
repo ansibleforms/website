@@ -3,7 +3,7 @@ layout: default
 title: "Strona poświadczenia"
 parent: Poświadczenia
 nav_order: 3
-translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
+translated_from: 7e251c0b3ab677a0041bf7d12978a9a6d8c3634a
 ---
 
 # Strona poświadczenia

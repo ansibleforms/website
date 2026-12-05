@@ -3,7 +3,7 @@ layout: default
 title: Notificacions
 parent: "Tipus de formulari"
 nav_order: 9
-translated_from: 27d231824e4e58b3afef6f31da6a34f318775c20
+translated_from: 67dce06ee363bad38c9438ad736529d2167b5e6a
 ---
 
 # Notificacions

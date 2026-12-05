@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Bases de données

@@ -3,7 +3,7 @@ layout: default
 title: クリーンアップ
 parent: ジョブ
 nav_order: 6
-translated_from: 3e9824a8e48ba72f01c5a19af7daa8a5959fb8d6
+translated_from: 8b8e6b6c844bf00db3a39016dbfcc9d05f32e27e
 ---
 
 # クリーンアップ

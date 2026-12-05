@@ -3,7 +3,7 @@ layout: default
 title: Registrazione
 parent: Variabili d'ambiente
 nav_order: 7
-translated_from: 81439c2c8adc69d31191b0a07cd9e444ff5fb2be
+translated_from: 568601a5cad931c0e8eb2f68e95c0fdb8b971720
 ---
 
 # Registrazione

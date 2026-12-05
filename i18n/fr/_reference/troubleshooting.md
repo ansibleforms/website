@@ -2,7 +2,7 @@
 layout: default
 title: Dépannage
 nav_order: 4
-translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
+translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
 ---
 
 # Dépannage

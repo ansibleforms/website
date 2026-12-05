@@ -3,7 +3,7 @@ layout: default
 title: Instalator
 parent: Instalacja
 nav_order: 1
-translated_from: 734784cfbdfbde2536d8b80f8a31fd7d869f948b
+translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
 ---
 
 # Instalator

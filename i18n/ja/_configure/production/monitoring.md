@@ -3,7 +3,7 @@ layout: default
 title: 監視
 parent: 本番環境での運用
 nav_order: 5
-translated_from: 0e802faf5cbc0df3cd461086dcfb01d51b9fb895
+translated_from: 1bc327c87208f2f6b8ecfffb1d5600d69674963f
 ---
 
 # 監視

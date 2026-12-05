@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 構成シード
 nav_order: 4
-translated_from: fac3d40c2aa55b314a7dc2309b9630a3e773a549
+translated_from: e5b669440abc5d4e1bec69c5f05cb5e09e817cc6
 ---
 
 # Kubernetes

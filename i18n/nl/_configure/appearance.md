@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
+translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 ---
 
 # Uiterlijk

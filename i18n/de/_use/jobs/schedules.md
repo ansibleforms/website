@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 9bc6d07e2125da29e98dbcef95fefff0302fd3b0
+translated_from: 40f0c01d697a6eeff0baeaa727ecec01a93e8643
 ---
 
 # Zeitpläne

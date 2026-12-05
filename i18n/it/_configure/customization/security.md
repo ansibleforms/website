@@ -3,7 +3,7 @@ layout: default
 title: Variabili di sicurezza
 parent: Variabili d'ambiente
 nav_order: 6
-translated_from: af00832e0e69ea667004fbe5ebe635dd70ff3684
+translated_from: d35feae37a071b17f992cdc7e3f332153bc63cbc
 ---
 
 # Variabili di sicurezza

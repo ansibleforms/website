@@ -5,7 +5,7 @@ parent: 生产环境运行
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
+translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
 ---
 
 # 备份

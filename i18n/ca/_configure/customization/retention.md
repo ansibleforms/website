@@ -3,7 +3,7 @@ layout: default
 title: Còpies de seguretat i retenció
 parent: Variables d'entorn
 nav_order: 3
-translated_from: 1cac64b6467ce96bce3aac71718f07d7ecd10d89
+translated_from: 50c3c11956f5b0d13ce1faadd74e4b7082b553b0
 ---
 
 # Còpies de seguretat i retenció

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Actualització
 nav_order: 4
-translated_from: 2b7eac149be5d1b6e399c9422e8aabec1753afca
+translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
 ---
 
 # Kubernetes

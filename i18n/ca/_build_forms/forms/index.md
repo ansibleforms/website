@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 85e77a81e3eee739eaef4da34e25cbcabc6034b9
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
 # Tipus de formulari

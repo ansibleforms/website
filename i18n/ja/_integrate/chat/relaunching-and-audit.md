@@ -3,7 +3,7 @@ layout: default
 title: 再起動と監査
 parent: チャットアシスタント
 nav_order: 4
-translated_from: b7d416fbf35e98de81e41ee53ba0d2ff9040fea0
+translated_from: 1c0ecae5db0a4714ba032903de7ad2d71832586c
 ---
 
 # 再起動と監査

@@ -3,7 +3,7 @@ layout: default
 title: Der Aufbau von Ansible
 parent: Git-Repositories
 nav_order: 9
-translated_from: da571986d88d592a7ed7f06adbb17cabf14cc99e
+translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
 ---
 
 # Ein Repository im Aufbau von Ansible

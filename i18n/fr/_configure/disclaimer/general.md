@@ -3,7 +3,7 @@ layout: default
 title: Général
 parent: Avertissement
 nav_order: 1
-translated_from: 5545e95acf978130082fcb459c917894e7a5286a
+translated_from: ab7bc6d869dd3c2ee188d3ffa9e5e4173f6be133
 ---
 
 # Général

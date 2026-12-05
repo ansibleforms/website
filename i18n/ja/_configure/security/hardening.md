@@ -5,7 +5,7 @@ parent: セキュリティ
 nav_order: 1
 redirect_from:
   - /production/hardening.html
-translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
+translated_from: 29a1dd3a7578ced26ce478c3f7f504e553dd1b18
 ---
 
 # 強化

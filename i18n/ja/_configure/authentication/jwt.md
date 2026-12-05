@@ -3,7 +3,7 @@ layout: default
 title: JWT 認証
 parent: 認証
 nav_order: 5
-translated_from: a70fb6783ba434d0c1b5c42455a0fe17fc634d75
+translated_from: be1e32be08aab83a603a2ef2f7bc583baf6cc1e8
 ---
 
 # JWT 認証

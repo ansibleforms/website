@@ -3,7 +3,7 @@ layout: default
 title: Wdrażanie
 parent: Weryfikacja uruchomienia
 nav_order: 7
-translated_from: 399d39dbea694518926bcc20099d19438cbbac29
+translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
 ---
 
 # Wdrażanie

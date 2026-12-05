@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: e3dcc4d0a2e1b77370113171d10a924525dc8d5f
+translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
 ---
 
 # Instalacja

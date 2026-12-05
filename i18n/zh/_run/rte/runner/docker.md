@@ -3,7 +3,7 @@ layout: default
 title: Docker 和 Podman
 parent: AnsibleForms 运行器
 nav_order: 3
-translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
+translated_from: 88b67f424ae98b80c8a4097e735d8549ca637de9
 ---
 
 # Docker 和 Podman 上的运行器

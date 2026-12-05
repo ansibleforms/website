@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
+translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
 ---
 
 # Git 仓库

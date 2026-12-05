@@ -5,7 +5,7 @@ parent: Sécurité
 nav_order: 2
 redirect_from:
   - /production/https.html
-translated_from: 2d8601a66c8f664c1cf762e7829e2c1251248a19
+translated_from: df54aa3e3f4a5bc00ab529b615a11ed1dddb90fc
 ---
 
 # HTTPS

@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 951f0d014ee94f1c1c52883277a003d7eb67a6ec
+translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
 ---
 
 # Formularis i tasques

@@ -3,7 +3,7 @@ layout: default
 title: 设计器锁
 parent: 设计器
 nav_order: 1
-translated_from: f23a01e973e287a772930e69ca9ccaa7cb463c65
+translated_from: 72a8b20b9a9b7c182eec3cdc4a6e6115cd0155b7
 ---
 
 # 设计器锁

@@ -3,7 +3,7 @@ layout: default
 title: Proxy invers
 parent: En producció
 nav_order: 1
-translated_from: 13348b4571edb1aa56a0c0015a9691f81c1d412f
+translated_from: 0d0b1f089a612aa8dcc2ba23d7da81e0a4b65a8c
 ---
 
 # Proxy invers

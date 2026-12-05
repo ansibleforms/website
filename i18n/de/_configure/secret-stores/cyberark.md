@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: Secret Stores
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk

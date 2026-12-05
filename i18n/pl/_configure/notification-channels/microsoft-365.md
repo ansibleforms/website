@@ -3,7 +3,7 @@ layout: default
 title: Microsoft 365
 parent: Kanały powiadomień
 nav_order: 1.5
-translated_from: 5f9f8cf37412e6aa852e9fc1d20d7acc9e14df77
+translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
 ---
 
 # Microsoft 365

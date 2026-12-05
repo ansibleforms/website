@@ -3,7 +3,7 @@ layout: default
 title: Mail
 parent: Canali di notifica
 nav_order: 1
-translated_from: 46b46a0152b0e7ba76d3b141e9dedb08c6d97afe
+translated_from: 56d79a55f1abebeba7d50f7fa477355cb5b8dbfb
 ---
 
 # Mail

@@ -3,7 +3,7 @@ layout: default
 title: Ogólne
 parent: Ogłoszenia
 nav_order: 1
-translated_from: e5c14d608eacfef0f3aa1a322d0ac0275b55f91e
+translated_from: 50047c135c66bdc550e4ce42d9274c64afff09a9
 ---
 
 # Ogólne

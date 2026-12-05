@@ -3,7 +3,7 @@ layout: default
 title: セキュリティの変数
 parent: 環境変数
 nav_order: 6
-translated_from: af00832e0e69ea667004fbe5ebe635dd70ff3684
+translated_from: d35feae37a071b17f992cdc7e3f332153bc63cbc
 ---
 
 # セキュリティの変数

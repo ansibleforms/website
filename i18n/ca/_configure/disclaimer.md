@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # Avís legal

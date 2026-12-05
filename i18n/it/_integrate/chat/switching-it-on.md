@@ -3,7 +3,7 @@ layout: default
 title: Attivarlo
 parent: Assistente chat
 nav_order: 1
-translated_from: 9277301a5a83fdc57c5acd1ba4687f8b16497081
+translated_from: 30d21dc7f82602330afaf6e0aaaa82295dada65e
 ---
 
 # Attivarlo

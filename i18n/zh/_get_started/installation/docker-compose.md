@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: 安装
 nav_order: 4
-translated_from: fbb60798838718292ef109e6f2c0994b6ee07111
+translated_from: 2d375f14a11acdbd094c7e051a0f25d428064820
 ---
 
 # Docker Compose

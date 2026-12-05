@@ -3,7 +3,7 @@ layout: default
 title: Relanzar
 parent: Validación del lanzamiento
 nav_order: 6
-translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
+translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
 ---
 
 # Relanzar

@@ -3,7 +3,7 @@ layout: default
 title: Docker y Podman
 parent: Runner de AnsibleForms
 nav_order: 3
-translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
+translated_from: 88b67f424ae98b80c8a4097e735d8549ca637de9
 ---
 
 # El runner en Docker y Podman

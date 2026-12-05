@@ -3,7 +3,7 @@ layout: default
 title: Utiliser les canaux dans un formulaire
 parent: Canaux de notification
 nav_order: 5
-translated_from: ab807b79469429faf3c3838f268af1ba6c29805a
+translated_from: bf0804d4012d946761a38977a7de520135c79f95
 ---
 
 # Utiliser les canaux dans un formulaire

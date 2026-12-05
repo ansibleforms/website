@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: 升级
 nav_order: 1
-translated_from: ace4676cbdc7bd7672d59ed032f575c676ef55f9
+translated_from: 8b36352de48819df551d625176ba70f378e170a6
 ---
 
 # Docker

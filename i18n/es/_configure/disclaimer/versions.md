@@ -3,7 +3,7 @@ layout: default
 title: Versiones
 parent: Aviso legal
 nav_order: 2
-translated_from: dcab4535a8f7e4aeaff321136564ab14d61dc3fa
+translated_from: ba4e206e36639f8e60d77bfcdbc01111b77f5d81
 ---
 
 # Versiones

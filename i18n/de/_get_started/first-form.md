@@ -2,7 +2,7 @@
 layout: default
 title: Ihr erstes Formular
 nav_order: 2
-translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Ihr erstes Formular

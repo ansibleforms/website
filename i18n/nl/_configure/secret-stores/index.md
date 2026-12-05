@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
+translated_from: 226fdb40f75153172a129a32001366a25c5e1a5a
 ---
 
 # Secret stores

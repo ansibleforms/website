@@ -3,7 +3,7 @@ layout: default
 title: Objectes gestionats
 parent: Llavor de configuració
 nav_order: 2
-translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
+translated_from: 6de03eec51f16822853d5206fedd427de9ac6c2c
 ---
 
 # Objectes gestionats

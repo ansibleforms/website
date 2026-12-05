@@ -2,7 +2,7 @@
 layout: default
 title: Bewerken in de ontwerper
 nav_order: 3
-translated_from: fa41b2a23b9a94e4cda0fa82be3563c17f3987ce
+translated_from: b73bbae9d85c69811c63af0bddc8e319cb52cb2c
 ---
 
 # Bewerken in de ontwerper

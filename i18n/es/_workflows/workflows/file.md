@@ -2,7 +2,7 @@
 layout: default
 title: El archivo del workflow
 nav_order: 2
-translated_from: 6738476d332e9bc640c2c329e5412b78e5202846
+translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
 ---
 
 # El archivo del workflow

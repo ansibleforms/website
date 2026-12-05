@@ -3,7 +3,7 @@ layout: default
 title: 在表单中使用通道
 parent: 通知通道
 nav_order: 5
-translated_from: ab807b79469429faf3c3838f268af1ba6c29805a
+translated_from: bf0804d4012d946761a38977a7de520135c79f95
 ---
 
 # 在表单中使用通道

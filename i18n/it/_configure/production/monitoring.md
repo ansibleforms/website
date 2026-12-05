@@ -3,7 +3,7 @@ layout: default
 title: Monitoraggio
 parent: In produzione
 nav_order: 5
-translated_from: 0e802faf5cbc0df3cd461086dcfb01d51b9fb895
+translated_from: 1bc327c87208f2f6b8ecfffb1d5600d69674963f
 ---
 
 # Monitoraggio

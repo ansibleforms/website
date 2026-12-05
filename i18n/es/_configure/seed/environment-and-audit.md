@@ -3,7 +3,7 @@ layout: default
 title: Edición y auditoría
 parent: Semilla de configuración
 nav_order: 5
-translated_from: 96693b9c5bf7161cd290164552b525cac615e32b
+translated_from: 64aeb65d07ddc09f0732733cc38730afefad5d3b
 ---
 
 # Edición y auditoría

@@ -3,7 +3,7 @@ layout: default
 title: Contrasenyes
 parent: Validació del llançament
 nav_order: 5
-translated_from: 2fc2d2e8cdd997efaf221bd8e0114df2a4ee873e
+translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 ---
 
 # Contrasenyes

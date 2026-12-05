@@ -3,7 +3,7 @@ layout: default
 title: Plusieurs groupes
 parent: Utilisateurs et groupes
 nav_order: 2
-translated_from: 5326b69fb4cc585072d068da8d17a0038eeab4d1
+translated_from: b4750017604983544873e17bf74c7a785076ab63
 ---
 
 # Plusieurs groupes

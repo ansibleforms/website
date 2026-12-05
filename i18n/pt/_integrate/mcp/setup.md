@@ -3,7 +3,7 @@ layout: default
 title: Configuração
 parent: Servidor MCP
 nav_order: 1
-translated_from: dd9061daa4a06493006c5fad8536d58f0f49c57e
+translated_from: 33a77336b045c6584e6ab44a92376674eb923b8a
 ---
 
 # Configuração

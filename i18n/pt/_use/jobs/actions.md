@@ -3,7 +3,7 @@ layout: default
 title: Ações sobre tarefas
 parent: Tarefas
 nav_order: 3
-translated_from: 81abcf6c434f44148d8e53f0661f1d79d4cbead2
+translated_from: b87481ea871cf32b220a5c07162ec928944605ab
 ---
 
 # Ações sobre tarefas

@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: Secret stores
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault

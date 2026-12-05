@@ -3,7 +3,7 @@ layout: default
 title: Files de llista
 parent: Validació del llançament
 nav_order: 3
-translated_from: 2f28c42b47c253f87a9be9d5b1bd8638f7dca685
+translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
 ---
 
 # Files de llista

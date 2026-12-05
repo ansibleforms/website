@@ -3,7 +3,7 @@ layout: default
 title: REST-APIs
 parent: Ausdrücke
 nav_order: 3
-translated_from: e4ceac62125b53a88d479bf7f2a0e7230edce2b2
+translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
 ---
 
 # REST-APIs

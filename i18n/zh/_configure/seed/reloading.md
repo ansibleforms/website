@@ -3,7 +3,7 @@ layout: default
 title: 重新加载与启动
 parent: 配置种子
 nav_order: 3
-translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
+translated_from: cf322ab2cea07c1173ab70fe3a97c8102da3277b
 ---
 
 # 重新加载与启动

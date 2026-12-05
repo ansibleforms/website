@@ -3,7 +3,7 @@ layout: default
 title: Bloquear un inicio de sesión
 parent: Usuarios y grupos
 nav_order: 5
-translated_from: cef313768e48582a8da62114bf837af3e5735b73
+translated_from: 7676f875eb5c0da1a528952234709bf8a5d5e997
 ---
 
 # Bloquear un inicio de sesión

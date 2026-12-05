@@ -3,7 +3,7 @@ layout: default
 title: Fazer pull das alterações
 parent: Repositórios git
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # Fazer pull das alterações

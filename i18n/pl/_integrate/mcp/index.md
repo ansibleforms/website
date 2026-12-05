@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /mcp/
-translated_from: a5acf44b528914d81ce5c387c685d4fd41a0fdd6
+translated_from: 28ffbdd080642ca10d613936583fbb8918685269
 ---
 
 # Serwer MCP

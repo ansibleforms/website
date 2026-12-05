@@ -3,7 +3,7 @@ layout: default
 title: Testowanie kanału
 parent: Kanały powiadomień
 nav_order: 6
-translated_from: ae699fb758338a45780631ffec3f85ef3401280f
+translated_from: 78aa81732afc785ce616acb00fdf3c43e65bbf22
 ---
 
 # Testowanie kanału

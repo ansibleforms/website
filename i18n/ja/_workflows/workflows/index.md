@@ -3,7 +3,7 @@ layout: default
 title: "ワークフローとは"
 nav_order: 1
 permalink: /workflows/
-translated_from: 67e3afee2842df864a792da7005cdaae33fda0c1
+translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
 ---
 
 # ワークフローとは

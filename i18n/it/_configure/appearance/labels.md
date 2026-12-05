@@ -5,7 +5,7 @@ parent: Aspetto
 nav_order: 6
 redirect_from:
   - /appearance/environment.html
-translated_from: 2b439f61976fc2cc161250c82c629ec40713ef2c
+translated_from: 0a2b627088740d7192e69f14b5f0541c95291b90
 ---
 
 # Etichette

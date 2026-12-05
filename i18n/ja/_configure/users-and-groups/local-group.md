@@ -3,7 +3,7 @@ layout: default
 title: ローカルグループ
 parent: ユーザーとグループ
 nav_order: 3
-translated_from: 41f71dbf24df7e6a6f6a619a7d5147f28e80d466
+translated_from: b7be82018793a3e938ec23531498a0ca866aafda
 ---
 
 # ローカルグループ

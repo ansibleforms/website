@@ -3,7 +3,7 @@ layout: default
 title: Un usuari local
 parent: Usuaris i grups
 nav_order: 1
-translated_from: 830382a6160c7dd5632ad0f8d89b7ad520d7ae52
+translated_from: 4684da9195f3659af8ecaa57753b90ef4e8397b8
 ---
 
 # Un usuari local

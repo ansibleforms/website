@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Actualizar
 nav_order: 2
-translated_from: 48d49d88e6ca2f9b2b5fb5ae0fb54ef1558ebcf9
+translated_from: 521091f781e4e4dc38f4967fa46c735cd9766a18
 ---
 
 # Docker Compose

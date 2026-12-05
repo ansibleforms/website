@@ -3,7 +3,7 @@ layout: default
 title: Segredos e cifragem
 parent: Segurança
 nav_order: 3
-translated_from: 6d08f671d3c3fd80cc4370deff6b81f704729447
+translated_from: 06231f90acf24ac08c8bd1f4c7ed94f245c95755
 ---
 
 # Segredos e cifragem

@@ -3,7 +3,7 @@ layout: default
 title: Antwoorden en fouten
 parent: REST API
 nav_order: 3
-translated_from: 2687f844abe74f8c0e76c8685a1bd57151edc933
+translated_from: 70457075ade5df9fce61c3eceb61374057042d92
 ---
 
 # Antwoorden en fouten

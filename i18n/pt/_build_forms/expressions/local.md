@@ -3,7 +3,7 @@ layout: default
 title: Expressões locais
 parent: Expressões
 nav_order: 1
-translated_from: 77a88157a129701065cf770bf1005b4391140aa1
+translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
 ---
 
 # Expressões locais

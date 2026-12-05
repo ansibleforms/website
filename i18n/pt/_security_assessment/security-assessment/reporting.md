@@ -2,7 +2,7 @@
 layout: default
 title: Reportar uma vulnerabilidade
 nav_order: 4
-translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
+translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
 ---
 
 # Reportar uma vulnerabilidade

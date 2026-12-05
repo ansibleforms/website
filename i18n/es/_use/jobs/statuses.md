@@ -3,7 +3,7 @@ layout: default
 title: Estados y tipos
 parent: Trabajos
 nav_order: 1
-translated_from: f3727bd8dd5d57cc4af7cfa7770832c8d815db65
+translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
 ---
 
 # Estados y tipos
