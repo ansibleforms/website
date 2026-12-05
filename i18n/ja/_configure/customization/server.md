@@ -36,9 +36,7 @@ TLS を終端するリバースプロキシの背後で、 `/ansibleforms` の�
       - DB_PASSWORD=change-me
 ```
 
-これらは、compose ファイルのその場所にすでにある `DB_*` と `PORT` の行を置き換えます。それらの行は `.env` の同じ名前より優先されます。
-`mysqldb` サービスと、それを待つ `depends_on` を削除し、 `ports` でポート 8000 をマッピングしてください。プロキシ側の設定は
-[リバースプロキシ](../production/reverse-proxy.html) のページで説明しています。
+これらは、compose ファイルのその場所にすでにある `DB_*` と `PORT` の行を置き換えます。それらの行は `.env` の同じ名前より優先されます。 `mysqldb` サービスと、それを待つ `depends_on` を削除し、 `ports` でポート 8000 をマッピングしてください。プロキシ側の設定は [リバースプロキシ](../production/reverse-proxy.html) のページで説明しています。
 
 ---
 

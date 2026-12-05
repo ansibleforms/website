@@ -29,8 +29,7 @@ translated_from: 65e57bea1bff9df870ad85b6e152ac20593291d0
 * **systemd** : サービスは systemd ユニットとして動作します
 * **対応する Linux** : Ubuntu、Debian、RHEL と Rocky Linux や AlmaLinux などのリビルド版、SUSE Linux Enterprise、openSUSE
 * **amd64 または arm64**
-* **インターネットアクセス** : ディストリビューションのリポジトリ、GitHub、nodejs.org、Python と Ansible のパッケージインデックスへ（リリースバンドルで
-  置き換えられるものについては [エアギャップ環境](#air-gapped) を参照）
+* **インターネットアクセス** : ディストリビューションのリポジトリ、GitHub、nodejs.org、Python と Ansible のパッケージインデックスへ（リリースバンドルで置き換えられるものについては [エアギャップ環境](#air-gapped) を参照）
 
 これらを満たさないサーバーでは、エンジンは *このサーバーに直接 (root が必要: sudo で実行)* または *このサーバーに直接 (この Linux では非対応)* と表示されます。どの役割もこの方法でインストールできます。コントローラー、 [ランナー](installer.html#a-runner) 、そしてビルダーです。ビルダーのバイナリ、BuildKit、2 つのサービスは [ネイティブのビルダー](installer.html#a-native-builder) で説明しています。
 
@@ -52,13 +51,10 @@ translated_from: 65e57bea1bff9df870ad85b6e152ac20593291d0
 
 続いてインストール先フォルダーに次のものを入れます。ダウンロードはすべて、公開されているチェックサムと照合します。
 
-* **AnsibleForms** : アプリの GitHub リリースにあるリリースバンドル `ansibleforms-<version>-linux-<arch>.tar.gz` 。Node.js 向けにビルドされたアプリです。
-  バンドルがないバージョンでは *コンテナーなしには AnsibleForms 7.3.0 以降が必要です。* と表示されます
+* **AnsibleForms** : アプリの GitHub リリースにあるリリースバンドル `ansibleforms-<version>-linux-<arch>.tar.gz` 。Node.js 向けにビルドされたアプリです。バンドルがないバージョンでは *コンテナーなしには AnsibleForms 7.3.0 以降が必要です。* と表示されます
 * **Node.js** : バンドルが指定するメジャーバージョンの最新リリース。nodejs.org から取得します
-* **Python と Ansible** : まず uv を入れ、それを使って RTE イメージと同じ Python と、Ansible および
-  full RTE イメージのライブラリを含む仮想環境を用意し、その Ansible コレクションを入れます（ [RTE イメージ](../rte/images.html) を参照）。数分かかります
-* **初期ファイル** : [docker-compose プロジェクト](https://github.com/ansibleforms/docker) の `data` フォルダーにあるフォーム、プレイブック、設定です。
-  新規の Docker Compose インストールと同じものです。ランナーは Ansible の設定、ssh と git の設定だけを残します
+* **Python と Ansible** : まず uv を入れ、それを使って RTE イメージと同じ Python と、Ansible およびfull RTE イメージのライブラリを含む仮想環境を用意し、その Ansible コレクションを入れます（ [RTE イメージ](../rte/images.html) を参照）。数分かかります
+* **初期ファイル** : [docker-compose プロジェクト](https://github.com/ansibleforms/docker) の `data` フォルダーにあるフォーム、プレイブック、設定です。新規の Docker Compose インストールと同じものです。ランナーは Ansible の設定、ssh と git の設定だけを残します
 
 コントローラーの場合は、さらに MariaDB に `AnsibleForms` スキーマを作成し、インスタンス名を付けたデータベースユーザーを作成します。このユーザーはそのスキーマに対するすべての権限を持ち、それ以外には権限を持たず、このサーバーからのみサインインできます。
 
@@ -114,8 +110,7 @@ sudo journalctl -u ansibleforms-rte -f
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` は、ほかの方法と同じようにネイティブインストールをアップグレードします（ [アップグレード](installer.html#upgrade) を参照）。順序は次のとおりです。
 
-1. 実行中のリリースの隣に新しいリリースを配置します。バンドル、Node.js、Python、Ansible、コレクションです。実行中の
-   サービスにはまだ触れません
+1. 実行中のリリースの隣に新しいリリースを配置します。バンドル、Node.js、Python、Ansible、コレクションです。実行中のサービスにはまだ触れません
 2. リリースに含まれる新しい初期ファイルを追加します。既存のファイルはすべて残します
 3. データベース（コントローラー）を `installer-backups/` にバックアップし、 `app.env` と `rte.env` のコピーも保存します
 4. サービスを停止し、 `current` を新しいリリースに向けて、サービスを再び起動します

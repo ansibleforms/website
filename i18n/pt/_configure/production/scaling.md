@@ -49,17 +49,11 @@ Para servir mais utilizadores, ou para sobreviver à perda de um nó, divida-o e
 
 Os nós entendem-se entre si através da base de dados e de um volume partilhado:
 
-* **A base de dados** : as tarefas, o bloqueio do worker, o bloqueio do designer, a lista de nós, as leases dos runners (que nó do controlador tem o
-  socket de cada runner) e os avisos de alteração que mantêm atualizadas as caches de todos os nós. Uma credencial, um runner ou um agendamento editado
-  num nó fica em vigor em todos eles em 5 segundos
-* **O volume persistente** (`/app/dist/persistent`) : formulários, a configuração, repositórios, ficheiros carregados, cópias de segurança e o `.env` gerido.
-  Todos os nós do controlador e o worker montam o mesmo, em leitura e escrita
+* **A base de dados** : as tarefas, o bloqueio do worker, o bloqueio do designer, a lista de nós, as leases dos runners (que nó do controlador tem o socket de cada runner) e os avisos de alteração que mantêm atualizadas as caches de todos os nós. Uma credencial, um runner ou um agendamento editado num nó fica em vigor em todos eles em 5 segundos
+* **O volume persistente** (`/app/dist/persistent`) : formulários, a configuração, repositórios, ficheiros carregados, cópias de segurança e o `.env` gerido. Todos os nós do controlador e o worker montam o mesmo, em leitura e escrita
 * **A pasta ssh** (`/home/node/.ssh`) : a chave e os hosts conhecidos para git por ssh; o worker cria a chave no seu primeiro arranque
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : o mesmo em todos os nós do controlador, ou um token assinado
-  por um nó é recusado pelo seguinte. Um nó do controlador recusa-se a arrancar sem ele
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : o mesmo em todos os nós do controlador e no worker, ou uma
-  credencial guardada por um não pode ser lida por outro. Um runner num modo socket nunca o lê; só um runner Node no modo base de dados obsoleto
-  que se regista a si próprio precisa dele
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : o mesmo em todos os nós do controlador, ou um token assinado por um nó é recusado pelo seguinte. Um nó do controlador recusa-se a arrancar sem ele
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : o mesmo em todos os nós do controlador e no worker, ou uma credencial guardada por um não pode ser lida por outro. Um runner num modo socket nunca o lê; só um runner Node no modo base de dados obsoleto que se regista a si próprio precisa dele
 
 Dê também o mesmo utilizador de base de dados a todos os contentores: um worker em espera só pode terminar a sessão de um que morreu quando é a sua.
 
@@ -89,12 +83,9 @@ Atualize **primeiro o worker**, depois os nós do controlador. O worker aplica o
 
 Algumas coisas ficam presas a um nó:
 
-* **O assistente de chat** mantém as suas conversas na memória de um nó do controlador: use sticky sessions no balanceador de carga (nginx
-  `ip_hash`), ou um único nó do controlador
-* **Os registos** ficam em cada contentor. Defina [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fora do volume partilhado, porque vários
-  processos a rodar o mesmo ficheiro perdem linhas. O visualizador de registos mostra o registo do nó que responde, por isso recolha os registos centralmente
-* **As definições** alteradas nas páginas de definições são escritas no `.env` gerido do volume partilhado e aplicam-se em todos os nós; as que
-  precisam de reinício precisam dele em todos os nós
+* **O assistente de chat** mantém as suas conversas na memória de um nó do controlador: use sticky sessions no balanceador de carga (nginx `ip_hash`), ou um único nó do controlador
+* **Os registos** ficam em cada contentor. Defina [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fora do volume partilhado, porque vários processos a rodar o mesmo ficheiro perdem linhas. O visualizador de registos mostra o registo do nó que responde, por isso recolha os registos centralmente
+* **As definições** alteradas nas páginas de definições são escritas no `.env` gerido do volume partilhado e aplicam-se em todos os nós; as que precisam de reinício precisam dele em todos os nós
 
 ---
 

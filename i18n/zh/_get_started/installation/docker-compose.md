@@ -267,8 +267,7 @@ sudo podman-compose up -d
 
 * 打开 `https://your_ip`（端口 443，参见 .env 文件中的 `WEBAPP_LOCAL_PORT`）
 * 以 `admin` 和 `.env` 文件中的 `ADMIN_PASSWORD` 登录；如果它仍是默认的 `AnsibleForms!123`，请设置一个新密码
-* 在 **连接 > 运行器** 下检查运行器是否以默认运行器 `rte` 列出，并且其页面上的
-  **连接** 显示为 **已连接**
+* 在 **连接 > 运行器** 下检查运行器是否以默认运行器 `rte` 列出，并且其页面上的 **连接** 显示为 **已连接**
 * 后续步骤：
   * 在 data/forms/ 文件夹中添加 YAML 文件，或使用内置的设计器来创建表单
   * 把您的 playbook 添加到 data/playbooks/ 文件夹中

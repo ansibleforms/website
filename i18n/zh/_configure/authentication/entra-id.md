@@ -22,11 +22,9 @@ translated_from: 35447b06936a95d9fe4bc14f5b0959b6751b2a74
 启用 Entra ID 提供商后，登录页面会在 **登录** 下方显示一个 Entra ID 按钮。登录过程如下：
 
 1. 按钮把浏览器发送到 `/api/v2/auth/entraid`，再由它重定向到 Microsoft。
-2. 用户在 Microsoft 登录，Microsoft 携带授权码重定向回 **重定向 URL**。服务器
-   用该授权码向 Microsoft 换取 ID 令牌和用于 Microsoft Graph 的访问令牌。
+2. 用户在 Microsoft 登录，Microsoft 携带授权码重定向回 **重定向 URL**。服务器用该授权码向 Microsoft 换取 ID 令牌和用于 Microsoft Graph 的访问令牌。
 3. 服务器从 Microsoft Graph（`/v1.0/me/transitiveMemberOf`）读取用户所属的组，因此嵌套组也会计算在内。
-4. 这些组按其显示名称用 **组筛选** 进行筛选，保留下来的每个组都保存两次，
-   分别为 `azuread/<object id>` 和 `azuread/<display name>`。
+4. 这些组按其显示名称用 **组筛选** 进行筛选，保留下来的每个组都保存两次，分别为 `azuread/<object id>` 和 `azuread/<display name>`。
 
 用户名是令牌的 `upn` 声明，例如 `jdoe@example.com`；令牌中没有 `upn` 时使用 `preferred_username` 声明。对于工作账户，两者的值相同。
 
@@ -36,11 +34,9 @@ translated_from: 35447b06936a95d9fe4bc14f5b0959b6751b2a74
 
 AnsibleForms 需要在 Entra 管理中心的 **App registrations > New registration** 下进行应用注册：
 
-1. 为其命名，在支持的账户类型中选择 **Accounts in this organizational directory only**，并添加一个
-   类型为 **Web** 的重定向 URI：`https://af.example.com/api/v2/auth/entraid/callback`。
+1. 为其命名，在支持的账户类型中选择 **Accounts in this organizational directory only**，并添加一个类型为 **Web** 的重定向 URI：`https://af.example.com/api/v2/auth/entraid/callback`。
 2. 在 **Certificates & secrets** 下创建一个客户端密钥并复制其值；该值只显示一次。
-3. 在 **API permissions** 下添加 Microsoft Graph 的 **delegated** 权限 `User.Read` 和 `GroupMember.Read.All`，
-   并为其授予管理员同意。
+3. 在 **API permissions** 下添加 Microsoft Graph 的 **delegated** 权限 `User.Read` 和 `GroupMember.Read.All`，并为其授予管理员同意。
 4. 在 **Overview** 页面记下 **Application (client) ID** 和 **Directory (tenant) ID**。
 
 重定向 URI 是用户访问 AnsibleForms 的地址，后接 `/api/v2/auth/entraid/callback`。当 [`BASE_URL`](../customization/server.html#env_BASE_URL) 为 `/forms` 时，它变为 `https://af.example.com/forms/api/v2/auth/entraid/callback`。它必须与提供商凭据中的 **重定向 URI**完全一致。
@@ -118,5 +114,4 @@ controller_roles:
 Entra ID 用户通过 Microsoft 登录，因此有几项功能与本地账户和 LDAP 账户不同：
 
 - 他们在 AnsibleForms 中没有密码，因此无法在其中修改密码；[API 令牌](../profile/api-token.html) 由其会话生成。
-- 在 Entra ID 中显示名称不是唯一的：同名的两个组会映射到同一个角色。在角色中按对象 ID
-  指定该组，即 `entraid/<object id>`，就只会匹配这个组。
+- 在 Entra ID 中显示名称不是唯一的：同名的两个组会映射到同一个角色。在角色中按对象 ID指定该组，即 `entraid/<object id>`，就只会匹配这个组。

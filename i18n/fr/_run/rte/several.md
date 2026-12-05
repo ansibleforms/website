@@ -27,13 +27,8 @@ Un runner exécute jusqu'à [`RTE_MAX_JOBS`](../customization/server.html#env_RT
 
 Le contrôleur ne répartit pas de lui-même les jobs entre les runners : chaque job va à un seul runner, celui que nomme le formulaire ou celui par défaut. Davantage de conteneurs de runner aident de deux façons :
 
-* **Comme runners à part entière** : chacun a son propre `RTE_NAME` et sa propre entrée dans **Connexions > Runners** : il demande à rejoindre et un admin
-  l'approuve, ou il présente un jeton d'adhésion (voir [Demander à rejoindre](../runners/list.html#asking-to-join)). Un formulaire en choisit un avec `runner: <name>`,
-  par exemple un runner avec les collections VMware, ou un dans une autre zone réseau ; les autres tournent sur le runner par défaut
-* **Comme répliques derrière une même adresse** (mode base de données uniquement) : plusieurs conteneurs de runner avec le même `RTE_URL` et le même `RTE_TOKEN`,
-  comme les pods derrière un Service Kubernetes, partagent un runner, et l'adresse répartit les appels entre eux. Une réplique pleine répond
-  `503`, et l'essai suivant peut tomber sur une autre. Le contrôleur suit un job via la base de données, peu importe donc quelle réplique
-  répond à ses appels de statut
+* **Comme runners à part entière** : chacun a son propre `RTE_NAME` et sa propre entrée dans **Connexions > Runners** : il demande à rejoindre et un admin l'approuve, ou il présente un jeton d'adhésion (voir [Demander à rejoindre](../runners/list.html#asking-to-join)). Un formulaire en choisit un avec `runner: <name>`, par exemple un runner avec les collections VMware, ou un dans une autre zone réseau ; les autres tournent sur le runner par défaut
+* **Comme répliques derrière une même adresse** (mode base de données uniquement) : plusieurs conteneurs de runner avec le même `RTE_URL` et le même `RTE_TOKEN`, comme les pods derrière un Service Kubernetes, partagent un runner, et l'adresse répartit les appels entre eux. Une réplique pleine répond `503`, et l'essai suivant peut tomber sur une autre. Le contrôleur suit un job via la base de données, peu importe donc quelle réplique répond à ses appels de statut
 
 En mode socket (voir [Modes](modes.html)), une entrée de **Connexions > Runners** détient un socket, vers un seul runner : un second runner qui se connecte avec le même `RTE_NAME` reprend le socket au premier. Donnez à chaque runner un nom à lui, et laissez les formulaires choisir entre eux avec `runner:`.
 

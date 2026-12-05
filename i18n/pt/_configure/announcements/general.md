@@ -21,8 +21,7 @@ O interruptor Ativado de cada anúncio, que substituiu o interruptor de todos el
 
 A partir da 7.3.0, cada anúncio é ativado ou desativado individualmente, com o seu interruptor **Ativado**.
 
-Um anúncio novo fica ativado. **Desativar** no menu da sua linha, ou o interruptor **Ativado** na sua página, oculta-o sob o cabeçalho e mantém-no
-na lista, e **Ativar** volta a mostrá-lo desde a sua data de início até à sua data de fim. O interruptor é guardado de imediato.
+Um anúncio novo fica ativado. **Desativar** no menu da sua linha, ou o interruptor **Ativado** na sua página, oculta-o sob o cabeçalho e mantém-no na lista, e **Ativar** volta a mostrá-lo desde a sua data de início até à sua data de fim. O interruptor é guardado de imediato.
 
 ---
 

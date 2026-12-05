@@ -15,8 +15,7 @@ Mehrere Playbooks oder Vorlagen nacheinander aus einem Formular ausführen
 ---
 
 {: .warning }
-> `multistep` ist seit 7 veraltet und wird in 8 entfernt: Verwenden Sie stattdessen einen [Workflow](workflow.html). Ein Workflow kann alles, was ein
-> Multistep kann, dazu Bedingungen, eigene Werte pro Knoten, Genehmigungsknoten und Zweige, die parallel laufen.
+> `multistep` ist seit 7 veraltet und wird in 8 entfernt: Verwenden Sie stattdessen einen [Workflow](workflow.html). Ein Workflow kann alles, was ein Multistep kann, dazu Bedingungen, eigene Werte pro Knoten, Genehmigungsknoten und Zweige, die parallel laufen.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

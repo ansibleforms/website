@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Depuis la 7.3.0, un filtre jq s'exécute au maximum [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 par défaut)
-avant d'être arrêté, et sa sortie est plafonnée à 64 Mo. Cela s'applique à `fn.fnJq` et à l'expression jq des fonctions REST, fichier,
-identifiant et requête de base de données.
+Depuis la 7.3.0, un filtre jq s'exécute au maximum [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 par défaut) avant d'être arrêté, et sa sortie est plafonnée à 64 Mo. Cela s'applique à `fn.fnJq` et à l'expression jq des fonctions REST, fichier, identifiant et requête de base de données.
 
 ---
 

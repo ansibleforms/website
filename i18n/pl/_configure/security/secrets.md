@@ -49,16 +49,10 @@ Gdy zapisane sekrety zostały zaszyfrowane kluczem, który nie jest żadnym z ni
 
 Logowanie zwraca krótkotrwały token dostępu i dłuższy token odświeżania, którym przeglądarka zdobywa nową parę:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : domyślnie `30m`. Krótszy czas
-  ogranicza użycie przechwyconego tokenu.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : domyślnie `24h`.
-  Tyle bezczynna przeglądarka pozostaje zalogowana.
-* Opcja roli `allowApiTokens` pozwala użytkownikowi zażądać tokenu API ważnego przez określoną liczbę dni, a
-  `extendedTokenExpiration` dodaje token, który nigdy nie wygasa. Nadawaj je tylko rolom, które potrzebują dostępu do API ze skryptów.
-  Na [stronie profilu](../profile/api-token.html) token tworzy się z sesji przeglądarki zalogowanej najwyżej 10 minut
-  temu, nigdy z innego tokenu API. Token, który nigdy nie wygasa, żyje 50 lat, a poniższe zdarzenia nadal go kończą.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : domyślnie `90`. Najdłuższy czas życia tokenu
-  API: dłuższe żądanie jest do niego przycinane.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : domyślnie `30m`. Krótszy czas ogranicza użycie przechwyconego tokenu.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : domyślnie `24h`. Tyle bezczynna przeglądarka pozostaje zalogowana.
+* Opcja roli `allowApiTokens` pozwala użytkownikowi zażądać tokenu API ważnego przez określoną liczbę dni, a `extendedTokenExpiration` dodaje token, który nigdy nie wygasa. Nadawaj je tylko rolom, które potrzebują dostępu do API ze skryptów. Na [stronie profilu](../profile/api-token.html) token tworzy się z sesji przeglądarki zalogowanej najwyżej 10 minut temu, nigdy z innego tokenu API. Token, który nigdy nie wygasa, żyje 50 lat, a poniższe zdarzenia nadal go kończą.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : domyślnie `90`. Najdłuższy czas życia tokenu API: dłuższe żądanie jest do niego przycinane.
 
 Token jest podpisanym JWT, ale serwer przechowuje też listę unieważnionych tokenów, współdzieloną przez wszystkie węzły aplikacji, więc token może się zakończyć przed wygaśnięciem:
 

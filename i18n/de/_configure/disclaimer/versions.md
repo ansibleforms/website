@@ -26,8 +26,7 @@ Ab 7.3.0 hat jede Version eine eigene Seite, unter `/settings/disclaimer/<versio
 | **Details** | Titel, Text und Text des Kontrollkästchens sowie den Schalter **Aktiviert**, der sofort gespeichert wird |
 | **Zustimmungen** | Wer diese Version akzeptiert hat, siehe [Zustimmungen](acceptances.html) |
 
-**Vorschau** zeigt den Dialog so, wie Benutzer ihn sehen werden, und **Löschen** entfernt die Version samt ihren Zustimmungen. Das Suchfeld über den
-Tabs durchsucht beide gleichzeitig: die passenden Felder unter **Details** und die passenden Zeilen unter **Zustimmungen**.
+**Vorschau** zeigt den Dialog so, wie Benutzer ihn sehen werden, und **Löschen** entfernt die Version samt ihren Zustimmungen. Das Suchfeld über den Tabs durchsucht beide gleichzeitig: die passenden Felder unter **Details** und die passenden Zeilen unter **Zustimmungen**.
 
 ---
 

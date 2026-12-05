@@ -16,11 +16,8 @@ translated_from: 27d231824e4e58b3afef6f31da6a34f318775c20
 
 フォームの `notifications` では、ジョブについて誰に、いつ知らせるかを指定します。
 
-- **誰に**: メールアドレスの `recipients` と、
-  [通知チャネル](../notification-channels.html) (メール、Slack、Microsoft Teams、Telegram、Webhook) の名前の `channels` です。2 つのうち
-  少なくとも一方が必要です。
-- **いつ**: ジョブが終了したとき ( `success`、 `failed`、 `aborted`、 `warning` ( [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ)、 `any` ) の `onStatus` と、ジョブに
-  何かが起きたとき ( `launch`、 `relaunch`、 `delete`、 `approve`、 `reject`、 `any` ) の `onEvent` です。
+- **誰に**: メールアドレスの `recipients` と、 [通知チャネル](../notification-channels.html) (メール、Slack、Microsoft Teams、Telegram、Webhook) の名前の `channels` です。2 つのうち少なくとも一方が必要です。
+- **いつ**: ジョブが終了したとき ( `success`、 `failed`、 `aborted`、 `warning` ( [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ)、 `any` ) の `onStatus` と、ジョブに何かが起きたとき ( `launch`、 `relaunch`、 `delete`、 `approve`、 `reject`、 `any` ) の `onEvent` です。
 
 ```yaml
 notifications:

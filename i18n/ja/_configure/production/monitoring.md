@@ -30,8 +30,7 @@ translated_from: 0e802faf5cbc0df3cd461086dcfb01d51b9fb895
 
 * シャットダウン中でない（ `stopping` ）
 * データベースが応答する（ `database unreachable` ）
-* スキーマが存在し（ `schema not provisioned` ）、このバージョンのすべてのテーブル、列、インデックスがそろっている
-  （ `schema not upgraded` ）。この最後のチェックは 30 秒間キャッシュされるので、数秒ごとのプローブでも負荷はわずかです
+* スキーマが存在し（ `schema not provisioned` ）、このバージョンのすべてのテーブル、列、インデックスがそろっている（ `schema not upgraded` ）。この最後のチェックは 30 秒間キャッシュされるので、数秒ごとのプローブでも負荷はわずかです
 
 [`BASE_URL`](../customization/server.html#env_BASE_URL) の下では、パスはその値で始まります。たとえば `/ansibleforms/api/v2/ready` です。AnsibleForms 独自の [ランナー](../rte/runner/) （Go の Runner または Node ランナー）は同じプローブに `/live` と `/ready` で応答しますが、スキーマがそろっているかのチェックはありません。シャットダウン時にジョブを処理し終えるまでの間は準備ができていない状態になるので、新しいジョブは送られません。アウトバウンドのランナーも、コントローラーへのソケットが開くまでは準備ができていません（ `not connected to the controller` ）。`AF_ROLE=worker` で起動したプロセスには Web インターフェースがなく、コンテナーのヘルスチェック用に `/api/v2/version` と `/health` にだけ応答します。ロールについては [スケーリング](scaling.html) を参照してください。
 

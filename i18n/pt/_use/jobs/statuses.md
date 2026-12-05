@@ -41,8 +41,7 @@ O AnsibleForms define os seguintes estados numa tarefa. A lista mostra cada esta
 
 A partir da 7.8.0, um playbook que terminou como previsto, mas que deixa trabalho para um operador (uma aprovação noutro sítio, um passo manual, uma aplicação parcial), pode terminar a sua tarefa como **Requer atenção** (`warning`) com uma mensagem, em vez de um `failed` que parece automação avariada ou de um `success` que esconde o que falta fazer. O playbook indica-o de uma de duas formas:
 
-* um **ficheiro de estado** junto ao playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (ou `.yaml`), num runner AnsibleForms,
-  que o lê assim que o playbook termina e depois remove-o
+* um **ficheiro de estado** junto ao playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (ou `.yaml`), num runner AnsibleForms, que o lê assim que o playbook termina e depois remove-o
 * **`set_stats`** com a chave `af_job_status`, num runner AnsibleForms e no AWX, AAP ou Ascender
 
 {% raw %}
@@ -69,16 +68,11 @@ detail:                  # optional : anything
 
 O AnsibleForms passa o ID da tarefa nas extravars (`__ansibleforms__.job.id`), para que o playbook possa construir o caminho do ficheiro. O ficheiro prevalece quando um playbook faz as duas coisas.
 
-* Só um playbook **bem-sucedido** pode terminar como Requer atenção: uma tarefa falhada fica `failed` e uma interrompida `aborted`,
-  diga o ficheiro o que disser
-* Um ficheiro inválido (sem mensagem, outro estado, YAML com erros) é ignorado: a tarefa continua bem-sucedida, e o seu resultado
-  explica porquê numa linha `[WARNING]`
-* A mensagem aparece na página da tarefa numa caixa âmbar, com o detalhe recolhido por baixo como YAML, como tooltip do estado na
-  lista, e na última linha do resultado da tarefa. **Requer atenção** em **Passado** no menu de tarefas lista estas tarefas
-* As [notificações](../forms/notifications.html) com `onStatus: [warning]` são enviadas para estas tarefas; o mail e os canais levam
-  a mensagem, um webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* Num multistep, um passo que requer atenção é dado como concluído e o passo seguinte é executado; o multistep passa então também a
-  requerer atenção. Num [workflow](../workflows/), a tarefa conta como bem-sucedida para o nó seguinte
+* Só um playbook **bem-sucedido** pode terminar como Requer atenção: uma tarefa falhada fica `failed` e uma interrompida `aborted`, diga o ficheiro o que disser
+* Um ficheiro inválido (sem mensagem, outro estado, YAML com erros) é ignorado: a tarefa continua bem-sucedida, e o seu resultado explica porquê numa linha `[WARNING]`
+* A mensagem aparece na página da tarefa numa caixa âmbar, com o detalhe recolhido por baixo como YAML, como tooltip do estado na lista, e na última linha do resultado da tarefa. **Requer atenção** em **Passado** no menu de tarefas lista estas tarefas
+* As [notificações](../forms/notifications.html) com `onStatus: [warning]` são enviadas para estas tarefas; o mail e os canais levam a mensagem, um webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* Num multistep, um passo que requer atenção é dado como concluído e o passo seguinte é executado; o multistep passa então também a requerer atenção. Num [workflow](../workflows/), a tarefa conta como bem-sucedida para o nó seguinte
 
 As tarefas de Semaphore, Rundeck e Jenkins não podem terminar como Requer atenção.
 

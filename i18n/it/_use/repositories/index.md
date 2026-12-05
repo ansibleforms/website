@@ -86,12 +86,9 @@ I moduli di più repository vengono letti nell'ordine in cui i repository sono s
 
 La maggior parte dei problemi si vede nella colonna **Pull** e in **Mostra output dell'ultimo pull** (o **Mostra output dell'ultimo push**), che contengono il messaggio di errore di git stesso.
 
-- [Il clone o il pull di un repository non è riuscito](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticazione, host
-  conosciuti e modifiche locali.
-- [Il repository dei moduli non è ancora stato clonato](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): il designer
-  non può salvare prima del primo clone.
-- Un repository bloccato in `running` viene riportato a `failed`: dopo un riavvio, all'avvio successivo; entro un minuto quando il nodo
-  che esegue la sua operazione git smette di rispondere per 2 minuti; e in ogni caso dopo 2 ore. Esegui di nuovo **Pull**.
+- [Il clone o il pull di un repository non è riuscito](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticazione, host conosciuti e modifiche locali.
+- [Il repository dei moduli non è ancora stato clonato](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): il designer non può salvare prima del primo clone.
+- Un repository bloccato in `running` viene riportato a `failed`: dopo un riavvio, all'avvio successivo; entro un minuto quando il nodo che esegue la sua operazione git smette di rispondere per 2 minuti; e in ogni caso dopo 2 ore. Esegui di nuovo **Pull**.
 
 ---
 

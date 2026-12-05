@@ -41,8 +41,7 @@ AnsibleForms assigna els estats següents a una tasca. La llista mostra cada est
 
 Des de la 7.8.0, un playbook que ha acabat tal com estava previst, però que deixa feina per a un operador (una aprovació en un altre lloc, un pas manual, una aplicació parcial), pot acabar la seva tasca com a **Cal atenció** (`warning`) amb un missatge, en lloc d'un `failed` que sembla una automatització trencada o d'un `success` que amaga el que queda per fer. El playbook ho indica d'una de dues maneres:
 
-* un **fitxer d'estat** al costat del playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un runner d'AnsibleForms,
-  que el llegeix quan el playbook acaba i després l'elimina
+* un **fitxer d'estat** al costat del playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un runner d'AnsibleForms, que el llegeix quan el playbook acaba i després l'elimina
 * **`set_stats`** amb la clau `af_job_status`, en un runner d'AnsibleForms i en AWX, AAP o Ascender
 
 {% raw %}
@@ -69,16 +68,11 @@ detail:                  # optional : anything
 
 AnsibleForms passa l'id de la tasca a les extravars (`__ansibleforms__.job.id`), perquè el playbook pugui construir el camí del fitxer. El fitxer guanya quan un playbook fa totes dues coses.
 
-* Només un playbook que ha **acabat correctament** pot acabar com a Cal atenció: una tasca fallida es queda `failed` i una avortada
-  `aborted`, digui el que digui el fitxer
-* Un fitxer que no és vàlid (sense missatge, un altre estat, YAML trencat) s'ignora: la tasca continua sent correcta, i la seva
-  sortida n'explica el motiu en una línia `[WARNING]`
-* El missatge es mostra a la pàgina de la tasca en un quadre ambre, amb el detall plegat a sota com a YAML, com a tooltip de l'estat
-  a la llista, i a l'última línia de sortida de la tasca. **Cal atenció** a **Passat** al menú de tasques llista aquestes tasques
-* Les [notificacions](../forms/notifications.html) amb `onStatus: [warning]` s'envien per a aquestes tasques; el correu i els canals
-  porten el missatge, un webhook com a [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* En un multistep, un pas que requereix atenció es dona per superat i s'executa el pas següent; aleshores el multistep també
-  requereix atenció. En un [workflow](../workflows/), la tasca compta com a correcta per al node següent
+* Només un playbook que ha **acabat correctament** pot acabar com a Cal atenció: una tasca fallida es queda `failed` i una avortada `aborted`, digui el que digui el fitxer
+* Un fitxer que no és vàlid (sense missatge, un altre estat, YAML trencat) s'ignora: la tasca continua sent correcta, i la seva sortida n'explica el motiu en una línia `[WARNING]`
+* El missatge es mostra a la pàgina de la tasca en un quadre ambre, amb el detall plegat a sota com a YAML, com a tooltip de l'estat a la llista, i a l'última línia de sortida de la tasca. **Cal atenció** a **Passat** al menú de tasques llista aquestes tasques
+* Les [notificacions](../forms/notifications.html) amb `onStatus: [warning]` s'envien per a aquestes tasques; el correu i els canals porten el missatge, un webhook com a [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* En un multistep, un pas que requereix atenció es dona per superat i s'executa el pas següent; aleshores el multistep també requereix atenció. En un [workflow](../workflows/), la tasca compta com a correcta per al node següent
 
 Les tasques de Semaphore, Rundeck i Jenkins no poden acabar com a Cal atenció.
 

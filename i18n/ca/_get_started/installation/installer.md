@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 L'script:
 
 1. Comprova que el servidor executa Linux en amd64 o arm64, i troba `curl` o `wget` i `sha256sum`
-2. Baixa `ansibleforms-installer_linux_<arch>` de la darrera versió de
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), o de la versió que indica `AF_INSTALLER_VERSION`
+2. Baixa `ansibleforms-installer_linux_<arch>` de la darrera versió de [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), o de la versió que indica `AF_INSTALLER_VERSION`
 3. El comprova amb el `checksums.txt` de la versió, i no fa servir cap baixada amb un checksum diferent
-4. El conserva com a `ansibleforms-installer`, a `/usr/local/bin` per a root i a `~/.local/bin` altrament, per a les actualitzacions i les còpies de seguretat posteriors.
-   Amb sudo, executa'l amb la ruta completa: el `secure_path` de sudo, com als sistemes Red Hat, sovint no inclou `/usr/local/bin`
+4. El conserva com a `ansibleforms-installer`, a `/usr/local/bin` per a root i a `~/.local/bin` altrament, per a les actualitzacions i les còpies de seguretat posteriors. Amb sudo, executa'l amb la ruta completa: el `secure_path` de sudo, com als sistemes Red Hat, sovint no inclou `/usr/local/bin`
 5. L'inicia amb les opcions donades, llegint el teclat des del terminal encara que l'script hagi arribat a través d'una canonada
 
 Sense terminal, com ara en una tasca de CI, l'instal·lador s'executa de manera desatesa (consulta [Desatès](#unattended)).
@@ -393,14 +391,11 @@ Un Runner executa la mateixa versió que el seu AnsibleForms: actualitza primer 
 
 Un Runner de la 7.2 s'executa en mode database, obsolet des de la 7.3.0: el seu runner de Node té la configuració de la base de dades d'AnsibleForms. L'instal·lador el troba (consulta [Una instal·lació existent](#an-existing-installation)), i la seva actualització el passa a un mode de socket amb el mateix runner:
 
-1. Llegeix el nom del runner (`RTE_NAME`) i el token (`RTE_TOKEN`) del contenidor antic. Quan el runner antic no es registrava ell mateix
-   (`RTE_REGISTER=0`), escrius el nom que té el seu runner a **Connexions > Runners**
+1. Llegeix el nom del runner (`RTE_NAME`) i el token (`RTE_TOKEN`) del contenidor antic. Quan el runner antic no es registrava ell mateix (`RTE_REGISTER=0`), escrius el nom que té el seu runner a **Connexions > Runners**
 2. Pregunta l'adreça de l'aplicació i el mode, **sortint** per defecte o entrant, i en entrant el port i l'adreça d'aquest servidor
 3. Mostra el pla, i després fa una còpia de seguretat del fitxer compose antic i del `.env` a `installer-backups`
-4. Escriu l'estructura de Runner de l'instal·lador sense els paràmetres `DB_*`. Conserva els paràmetres que no escriu ell mateix, com ara
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, els proxies i la zona horària
-5. Inicia el runner nou, el runner d'AnsibleForms, al costat de l'antic. El runner nou s'autentica amb el token propi del runner, i AnsibleForms passa el runner al
-   mode nou ell mateix, **sense cap aprovació**: les seves tasques i els formularis que l'anomenen no canvien
+4. Escriu l'estructura de Runner de l'instal·lador sense els paràmetres `DB_*`. Conserva els paràmetres que no escriu ell mateix, com ara `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, els proxies i la zona horària
+5. Inicia el runner nou, el runner d'AnsibleForms, al costat de l'antic. El runner nou s'autentica amb el token propi del runner, i AnsibleForms passa el runner al mode nou ell mateix, **sense cap aprovació**: les seves tasques i els formularis que l'anomenen no canvien
 6. Un cop el runner nou està connectat, el contenidor antic s'atura i s'elimina
 
 Un Runner entrant serveix HTTPS amb un certificat fixat, com en fa un de nou (consulta [Un Runner](#a-runner)), i l'instal·lador n'imprimeix l'empremta del certificat. Quan el runner antic ocupa el port que necessita el nou, primer s'atura, així que el Runner queda fora de línia fins que el nou es connecta. En sortint, el runner nou agafa un port lliure a `127.0.0.1` i s'executa al costat de l'antic sense interrupció.

@@ -27,13 +27,8 @@ Un runner esegue fino a [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MA
 
 Il controller non distribuisce da solo i job sui runner: ogni job va a un solo runner, quello che il modulo indica o il predefinito. Più container di runner aiutano in due modi:
 
-* **Come runner propri** : ognuno ha il suo `RTE_NAME` e la sua voce in **Connessioni > Runner**: chiede di unirsi e un admin
-  lo approva, oppure presenta un join token (vedi [Chiedere di unirsi](../runners/list.html#asking-to-join)). Un modulo ne sceglie uno con `runner: <name>`,
-  per esempio un runner con le collection VMware, o uno in un'altra zona di rete; gli altri girano sul runner predefinito
-* **Come repliche dietro un solo indirizzo** (solo modalità database) : più container di runner con lo stesso `RTE_URL` e lo stesso `RTE_TOKEN`,
-  come i pod dietro un Service di Kubernetes, condividono un runner, e l'indirizzo distribuisce le chiamate tra di loro. Una replica piena risponde
-  `503`, e il tentativo successivo può finire su un'altra. Il controller segue un job tramite il database, quindi non importa quale replica
-  risponda alle sue chiamate di stato
+* **Come runner propri** : ognuno ha il suo `RTE_NAME` e la sua voce in **Connessioni > Runner**: chiede di unirsi e un admin lo approva, oppure presenta un join token (vedi [Chiedere di unirsi](../runners/list.html#asking-to-join)). Un modulo ne sceglie uno con `runner: <name>`, per esempio un runner con le collection VMware, o uno in un'altra zona di rete; gli altri girano sul runner predefinito
+* **Come repliche dietro un solo indirizzo** (solo modalità database) : più container di runner con lo stesso `RTE_URL` e lo stesso `RTE_TOKEN`, come i pod dietro un Service di Kubernetes, condividono un runner, e l'indirizzo distribuisce le chiamate tra di loro. Una replica piena risponde `503`, e il tentativo successivo può finire su un'altra. Il controller segue un job tramite il database, quindi non importa quale replica risponda alle sue chiamate di stato
 
 In una modalità socket (vedi [Modalità](modes.html)) una voce in **Connessioni > Runner** tiene un socket, verso un solo runner: un secondo runner che accede con lo stesso `RTE_NAME` prende il socket al primo. Dai a ogni runner un nome proprio, e lascia che i moduli scelgano tra di loro con `runner:`.
 

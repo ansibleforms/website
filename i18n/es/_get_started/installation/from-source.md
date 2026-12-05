@@ -22,8 +22,7 @@ Compila AnsibleForms desde el código fuente y ejecútalo con Node.js
 El repositorio contiene dos aplicaciones Node.js, y una compilación las combina en una:
 
 * **client** : la interfaz web, escrita en Vue 3 y compilada en archivos estáticos con Vite
-* **server** : la API, escrita en Express. Entrega los trabajos a los runners, se conecta a la base de datos y sirve el cliente compilado.
-  Arrancado con `AF_ROLE=rte`, el mismo servidor es el [runner de Node](../rte/run.html), que ejecuta los playbooks
+* **server** : la API, escrita en Express. Entrega los trabajos a los runners, se conecta a la base de datos y sirve el cliente compilado. Arrancado con `AF_ROLE=rte`, el mismo servidor es el [runner de Node](../rte/run.html), que ejecuta los playbooks
 
 Solo se compila el cliente; su salida va a la carpeta `views` del servidor, como en la [imagen de Docker](https://github.com/ansibleforms/ansibleforms/blob/main/Dockerfile).
 
@@ -38,8 +37,7 @@ Compilar y ejecutar desde el código fuente requiere buenos conocimientos de Lin
 * **Cliente OpenSSH**, para git por SSH, y **sshpass**, para playbooks que se conectan con una contraseña SSH
 * **Cliente MariaDB** (`mariadb`, `mariadb-dump`), para copias de seguridad y restauraciones, también con un servidor MySQL
 * **MySQL 8+ o MariaDB**, accesible desde el servidor
-* **Ansible**, para el proceso del runner de Node que ejecuta los playbooks (`ansible-playbook` en su path). El proceso de la aplicación no necesita
-  Ansible ni Python, y con solo formularios de plantilla (AWX, AAP, Ascender y los demás) no necesitas ningún runner de Node
+* **Ansible**, para el proceso del runner de Node que ejecuta los playbooks (`ansible-playbook` en su path). El proceso de la aplicación no necesita Ansible ni Python, y con solo formularios de plantilla (AWX, AAP, Ascender y los demás) no necesitas ningún runner de Node
 
 Instálalos para tu distribución:
 

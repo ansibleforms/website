@@ -86,12 +86,9 @@ Els formularis de diversos repositoris es llegeixen en l'ordre en què es van af
 
 La majoria dels problemes es veuen a la columna **Pull** i a **Mostra la sortida de l'últim pull** (o **Mostra la sortida de l'últim push**), que contenen el missatge d'error de git mateix.
 
-- [Ha fallat el clonatge o el pull d'un repositori](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticació, amfitrions
-  coneguts i canvis locals.
-- [El repositori de formularis encara no s'ha clonat](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): el dissenyador
-  no pot desar abans del primer clonatge.
-- Un repositori encallat a `running` es restableix a `failed`: després d'un reinici, a la següent arrencada; en menys d'un minut quan el node
-  que executa la seva operació git deixa de respondre durant 2 minuts; i en qualsevol cas passades 2 hores. Torna a executar **Pull**.
+- [Ha fallat el clonatge o el pull d'un repositori](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticació, amfitrions coneguts i canvis locals.
+- [El repositori de formularis encara no s'ha clonat](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): el dissenyador no pot desar abans del primer clonatge.
+- Un repositori encallat a `running` es restableix a `failed`: després d'un reinici, a la següent arrencada; en menys d'un minut quan el node que executa la seva operació git deixa de respondre durant 2 minuts; i en qualsevol cas passades 2 hores. Torna a executar **Pull**.
 
 ---
 

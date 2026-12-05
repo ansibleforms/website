@@ -116,10 +116,8 @@ Le dossier doit déjà exister dans la branche : l'app ne le crée pas, commitez
 
 Depuis la 7.9.0, un dépôt désactivé garde ses paramètres et son arbre de travail, mais l'application ne le tire plus et ne le lit plus. Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par **Enregistrer**. Tant qu'il est désactivé :
 
-- il n'est pas pullé : ni selon sa planification, ni au démarrage, ni par **Tout puller**, et un **Pull**, **Push** ou **Réinitialiser** de ce dépôt est refusé,
-  avec `The repository '<name>' is disabled` ;
-- rien n'en est lu : ses formulaires, playbooks, inventaires, workflows, rôles, catégories, constantes, environnements d'exécution et les
-  objets de ses types d'usage sont ignorés, comme s'il n'existait pas ;
+- il n'est pas pullé : ni selon sa planification, ni au démarrage, ni par **Tout puller**, et un **Pull**, **Push** ou **Réinitialiser** de ce dépôt est refusé, avec `The repository '<name>' is disabled` ;
+- rien n'en est lu : ses formulaires, playbooks, inventaires, workflows, rôles, catégories, constantes, environnements d'exécution et les objets de ses types d'usage sont ignorés, comme s'il n'existait pas ;
 - rien n'y est enregistré : un enregistrement du concepteur ou d'un objet qu'il contient est refusé, en le disant.
 
 Réactivé, il est pullé aussitôt en arrière-plan, ou cloné s'il ne l'a jamais été. Un dépôt ajouté désactivé n'est pas cloné tant qu'il n'est pas activé.

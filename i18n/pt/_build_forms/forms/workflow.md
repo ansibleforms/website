@@ -35,8 +35,7 @@ Formulários que executam um dos workflows do designer
 
 ## Propriedades
 
-Propriedades específicas de `type: workflow`, além das [propriedades comuns dos formulários](common.html). A
-secção [Workflows](../workflows/) descreve os próprios ficheiros de workflow.
+Propriedades específicas de `type: workflow`, além das [propriedades comuns dos formulários](common.html). A secção [Workflows](../workflows/) descreve os próprios ficheiros de workflow.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

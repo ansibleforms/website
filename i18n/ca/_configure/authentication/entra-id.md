@@ -22,11 +22,9 @@ Inici de sessió únic amb Microsoft Entra ID (Azure AD), amb rols segons els gr
 Amb un proveïdor Entra ID activat, la pàgina d'inici de sessió mostra un botó d'Entra ID sota **Inicia la sessió**. Un inici de sessió segueix aquests passos:
 
 1. El botó envia el navegador a `/api/v2/auth/entraid`, que el redirigeix a Microsoft.
-2. L'usuari inicia sessió a Microsoft, que el redirigeix de tornada a la **URL de redirecció** amb un codi d'autorització. El servidor
-   intercanvia aquest codi amb Microsoft per l'ID token i un access token per a Microsoft Graph.
+2. L'usuari inicia sessió a Microsoft, que el redirigeix de tornada a la **URL de redirecció** amb un codi d'autorització. El servidor intercanvia aquest codi amb Microsoft per l'ID token i un access token per a Microsoft Graph.
 3. El servidor llegeix els grups de l'usuari de Microsoft Graph (`/v1.0/me/transitiveMemberOf`), de manera que els grups niats també compten.
-4. Els grups es filtren amb el **Filtre de grups** sobre el seu nom de visualització, i cada grup que es conserva es desa dues vegades,
-   com a `azuread/<object id>` i com a `azuread/<display name>`.
+4. Els grups es filtren amb el **Filtre de grups** sobre el seu nom de visualització, i cada grup que es conserva es desa dues vegades, com a `azuread/<object id>` i com a `azuread/<display name>`.
 
 El nom d'usuari és el claim `upn` del token, p. ex. `jdoe@example.com`, o el claim `preferred_username` quan el token no té `upn`; en un compte de feina tots dos contenen el mateix valor.
 
@@ -36,11 +34,9 @@ El nom d'usuari és el claim `upn` del token, p. ex. `jdoe@example.com`, o el cl
 
 AnsibleForms necessita un registre d'aplicació a l'Entra admin center, a **App registrations > New registration**:
 
-1. Dona-li un nom, tria **Accounts in this organizational directory only** com a tipus de compte admesos i afegeix un
-   URI de redirecció de tipus **Web**: `https://af.example.com/api/v2/auth/entraid/callback`.
+1. Dona-li un nom, tria **Accounts in this organizational directory only** com a tipus de compte admesos i afegeix un URI de redirecció de tipus **Web**: `https://af.example.com/api/v2/auth/entraid/callback`.
 2. A **Certificates & secrets**, crea un secret de client i copia'n el valor; només es mostra una vegada.
-3. A **API permissions**, afegeix els permisos **delegated** de Microsoft Graph `User.Read` i `GroupMember.Read.All`,
-   i concedeix-los el consentiment d'administrador.
+3. A **API permissions**, afegeix els permisos **delegated** de Microsoft Graph `User.Read` i `GroupMember.Read.All`, i concedeix-los el consentiment d'administrador.
 4. A la pàgina **Overview**, anota l'**Application (client) ID** i el **Directory (tenant) ID**.
 
 L'URI de redirecció és l'adreça amb què els usuaris arriben a AnsibleForms, seguida de `/api/v2/auth/entraid/callback`. Amb [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, passa a ser `https://af.example.com/forms/api/v2/auth/entraid/callback`. Ha de coincidir exactament amb l'**URI de redirecció** de la credencial del proveïdor.
@@ -118,5 +114,4 @@ Totes dues reben un URI base sense barra final, i són noves a la 7.3.0. `AZURE_
 Els usuaris d'Entra ID inicien sessió amb Microsoft, així que algunes coses funcionen de manera diferent que amb els comptes locals i LDAP:
 
 - No tenen contrasenya a AnsibleForms, així que no la hi poden canviar; un [token d'API](../profile/api-token.html) es crea des de la seva sessió.
-- Els noms de visualització no són únics a Entra ID: dos grups amb el mateix nom corresponen al mateix rol. Nomena el grup pel seu
-  object id al rol, `entraid/<object id>`, perquè només coincideixi amb aquest grup.
+- Els noms de visualització no són únics a Entra ID: dos grups amb el mateix nom corresponen al mateix rol. Nomena el grup pel seu object id al rol, `entraid/<object id>`, perquè només coincideixi amb aquest grup.

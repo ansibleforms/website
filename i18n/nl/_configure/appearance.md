@@ -19,12 +19,9 @@ De standaardwaarden, de naam, het logo, het browserpictogram, de links in de kop
 
 ---
 
-Voor beheerders: geef de instantie je eigen uiterlijk, onder **Instellingen > Uiterlijk**, met de rolinstelling `showSettings`.
-Alleen de rolinstelling `showAppearanceSettings` opent deze pagina's ook, aankondigingen inbegrepen, zonder de rest van de instellingen.
+Voor beheerders: geef de instantie je eigen uiterlijk, onder **Instellingen > Uiterlijk**, met de rolinstelling `showSettings`. Alleen de rolinstelling `showAppearanceSettings` opent deze pagina's ook, aankondigingen inbegrepen, zonder de rest van de instellingen.
 
-De pagina's van deze groep zijn **Standaardwaarden**, **Naam**, **Logo**, **Pictogram**, **Links**, **Labels** en **Aankondigingen**;
-aankondigingen hebben een eigen pagina, [Aankondigingen](announcements.html). Een opgeslagen standaardwaarde, naam, link of label
-verschijnt meteen in alle geopende browsers.
+De pagina's van deze groep zijn **Standaardwaarden**, **Naam**, **Logo**, **Pictogram**, **Links**, **Labels** en **Aankondigingen**; aankondigingen hebben een eigen pagina, [Aankondigingen](announcements.html). Een opgeslagen standaardwaarde, naam, link of label verschijnt meteen in alle geopende browsers.
 
 ---
 

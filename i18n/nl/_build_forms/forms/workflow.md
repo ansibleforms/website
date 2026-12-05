@@ -35,8 +35,7 @@ Formulieren die een van de workflows uit de ontwerper uitvoeren
 
 ## Eigenschappen
 
-Eigenschappen specifiek voor `type: workflow`, naast de [gemeenschappelijke eigenschappen van formulieren](common.html). De sectie
-[Workflows](../workflows/) beschrijft de workflowbestanden zelf.
+Eigenschappen specifiek voor `type: workflow`, naast de [gemeenschappelijke eigenschappen van formulieren](common.html). De sectie [Workflows](../workflows/) beschrijft de workflowbestanden zelf.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

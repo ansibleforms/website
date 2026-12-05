@@ -46,10 +46,8 @@ Een actie waarvan de roloptie uitstaat, wordt niet getoond. Het formulier wordt 
 
 Vul het formulier in, open daarna de keuzelijst naast **Verzenden** en kies een van de planningsacties.
 
-- **Schedule (terugkerend)** opent **Planning aanmaken**: vul een **Naam** en een **Cron expressie** in (de standaard, `0 0 * * *`,
-  draait elke dag om middernacht), en kies dan **Planning aanmaken**.
-- **Later uitvoeren (eenmalig)** opent **Later uitvoeren**: vul een **Naam** in en kies de datum en tijd bij **Uitvoeren op**, en kies dan
-  **Job plannen**.
+- **Schedule (terugkerend)** opent **Planning aanmaken**: vul een **Naam** en een **Cron expressie** in (de standaard, `0 0 * * *`, draait elke dag om middernacht), en kies dan **Planning aanmaken**.
+- **Later uitvoeren (eenmalig)** opent **Later uitvoeren**: vul een **Naam** in en kies de datum en tijd bij **Uitvoeren op**, en kies dan **Job plannen**.
 
 De naam moet uniek zijn over alle planningen. De planning bewaart de naam van het formulier en een kopie van de extravars die het formulier op dat moment opleverde, als YAML; elke uitvoering gebruikt die kopie, dus bewerk haar op de pagina van de planning om te veranderen wat de job krijgt. Om haar in plaats daarvan met een rrule te timen, of haar een einde te geven, open je haar pagina en wijzig je haar tabblad **Planning**.
 
@@ -154,10 +152,8 @@ De server weigert een regel die hij niet kan uitvoeren, en zegt waarom:
 
 - geen `DTSTART`, meer dan één, of een zonder tijdzone, en `EXDATE` of `RDATE`;
 - een regel zonder `INTERVAL`, `FREQ=SECONDLY`, `BYDAY` met een getal (`5MO`), of `COUNT` samen met `UNTIL`;
-- `COUNT` boven 999, een `BYxxx`-getal buiten zijn bereik (`BYHOUR` 0 tot 23, `BYSETPOS` 1 tot 366 of -366 tot -1 …), een `WKST`
-  die geen weekdag is, een `DTSTART` of `UNTIL` die geen echte datum is (`20300230`), of een deel dat twee keer in een regel staat;
-- een regel die nooit afgaat: geen run in de 50 jaar na haar `DTSTART`, zoals `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` vanaf
-  middernacht, die alleen even uren treft.
+- `COUNT` boven 999, een `BYxxx`-getal buiten zijn bereik (`BYHOUR` 0 tot 23, `BYSETPOS` 1 tot 366 of -366 tot -1 …), een `WKST` die geen weekdag is, een `DTSTART` of `UNTIL` die geen echte datum is (`20300230`), of een deel dat twee keer in een regel staat;
+- een regel die nooit afgaat: geen run in de 50 jaar na haar `DTSTART`, zoals `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` vanaf middernacht, die alleen even uren treft.
 
 De editor is een tekstvak: een nieuwe rrule begint als elke dag om middernacht in de tijdzone van je browser. Hij zegt meteen waarom een regel geweigerd zou worden, en toont anders haar volgende drie runs in de eigen tijdzone van de regel, of **Deze rrule heeft geen komende run meer.** als haar `UNTIL` of `COUNT` voorbij is. Een tijdstip dat een zomertijdwissel overslaat, draait wanneer de klok het bereikt (02:30 draait om 03:30 in de nacht dat de klok van 02:00 naar 03:00 gaat), zoals een cron dat doet; een tijdstip dat de klok twee keer toont, draait één keer, bij het eerste.
 
@@ -184,10 +180,8 @@ Een eenmalige planning heeft geen einde: ze eindigt met haar run. Haar schakelaa
 Is een planning aan de beurt, dan komt ze in de wachtrij, en de server start planningen uit de wachtrij één voor één, waarbij hij de wachtrij elke 10 seconden controleert.
 
 - **Terugkerende** planningen slaan een run over zolang de vorige uitvoering nog in de wachtrij staat of draait, zodat uitvoeringen nooit overlappen.
-- **Eenmalige** planningen draaien binnen een minuut na hun moment en worden daarna verwijderd (of bewaard, uitgezet, wanneer **Verwijderen
-  na de run** uitstaat), ook wanneer ze met **Nu uitvoeren** zijn gestart.
-- **Status** is `success` wanneer de job is gestart en `failed` wanneer dat niet lukte. Een `success` zegt alleen dat de job is
-  gestart: open de job om te zien hoe hij eindigde.
+- **Eenmalige** planningen draaien binnen een minuut na hun moment en worden daarna verwijderd (of bewaard, uitgezet, wanneer **Verwijderen na de run** uitstaat), ook wanneer ze met **Nu uitvoeren** zijn gestart.
+- **Status** is `success` wanneer de job is gestart en `failed` wanneer dat niet lukte. Een `success` zegt alleen dat de job is gestart: open de job om te zien hoe hij eindigde.
 
 Een planning die met `allowScheduledJobs` is gemaakt, draait als de ingebouwde gebruiker `Schedule Service` (type `schedule`) met de rol `admin`. Ze kan elk formulier uitvoeren, ongeacht de toegang van degene die de planning maakte, en `ansibleforms_user` in haar extravars beschrijft die gebruiker. Een [geplande uitvoering](#planned-runs) draait in plaats daarvan als de gebruiker die haar plande.
 
@@ -210,12 +204,9 @@ De `one_time_run` ervan is het moment van de run van een eenmalige planning, `nu
 
 **Later uitvoeren (eenmalig)** door een gebruiker zonder `allowScheduledJobs` maakt een geplande uitvoering: een eenmalige planning die aan die gebruiker is gekoppeld.
 
-- **Bij het plannen** controleert de server of de gebruiker het formulier mag uitvoeren (de `roles` ervan), en verbose-modus vereist
-  `allowVerboseMode`. Een geplande uitvoering is altijd eenmalig; een cron-expressie of een rrule wordt geweigerd.
-- **Onder launch-validatie `enforce`** worden de veldwaarden bij het plannen gecontroleerd, zodat een uitvoering die geweigerd zou worden,
-  wordt geweigerd terwijl de gebruiker er nog naar kijkt.
-- **Wanneer ze draait**, draait de job als die gebruiker, met die gebruiker als eigenaar, met dezelfde controles als een start vanuit de browser: de
-  rollen van het formulier zoals ze dan zijn, de gereserveerde extravars verwijderd, en launch-validatie. `ansibleforms_user` beschrijft die gebruiker.
+- **Bij het plannen** controleert de server of de gebruiker het formulier mag uitvoeren (de `roles` ervan), en verbose-modus vereist `allowVerboseMode`. Een geplande uitvoering is altijd eenmalig; een cron-expressie of een rrule wordt geweigerd.
+- **Onder launch-validatie `enforce`** worden de veldwaarden bij het plannen gecontroleerd, zodat een uitvoering die geweigerd zou worden, wordt geweigerd terwijl de gebruiker er nog naar kijkt.
+- **Wanneer ze draait**, draait de job als die gebruiker, met die gebruiker als eigenaar, met dezelfde controles als een start vanuit de browser: de rollen van het formulier zoals ze dan zijn, de gereserveerde extravars verwijderd, en launch-validatie. `ansibleforms_user` beschrijft die gebruiker.
 
 Wie plant, ziet **Jobs > Gepland** niet, want dat vereist `allowScheduledJobs`; de job verschijnt in zijn eigen jobgeschiedenis. Een geplande uitvoering wordt altijd na haar run verwijderd.
 
@@ -225,10 +216,8 @@ Wie plant, ziet **Jobs > Gepland** niet, want dat vereist `allowScheduledJobs`; 
 
 Een planning verwijst op naam naar haar formulier en voert het uit zoals het op het moment van elke uitvoering is gedefinieerd.
 
-- **Het formulier wordt bewerkt**: de volgende uitvoering gebruikt de nieuwe definitie (playbook, sjabloon, inventaris) met de extravars die in
-  de planning zijn opgeslagen. Het formulier wordt niet opgebouwd, dus er wordt geen veld opnieuw berekend; pas de extra vars van de planning daarop aan.
-- **Het formulier wordt hernoemd of verwijderd**: de uitvoering mislukt, **Status** wordt `failed` en **Laatste start** toont, als je er met de muis
-  over gaat, `Failed to launch : No such form '<name>'`. Bewerk de planning en kies het juiste formulier, of verwijder haar.
+- **Het formulier wordt bewerkt**: de volgende uitvoering gebruikt de nieuwe definitie (playbook, sjabloon, inventaris) met de extravars die in de planning zijn opgeslagen. Het formulier wordt niet opgebouwd, dus er wordt geen veld opnieuw berekend; pas de extra vars van de planning daarop aan.
+- **Het formulier wordt hernoemd of verwijderd**: de uitvoering mislukt, **Status** wordt `failed` en **Laatste start** toont, als je er met de muis over gaat, `Failed to launch : No such form '<name>'`. Bewerk de planning en kies het juiste formulier, of verwijder haar.
 
 ---
 

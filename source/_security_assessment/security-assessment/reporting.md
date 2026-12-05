@@ -20,9 +20,7 @@ How to report a security problem privately, and what happens next
 AnsibleForms holds credentials and vault tokens, so never report a security problem in a public issue:
 
 1. Open **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: a private advisory only the maintainers see.
-2. If that page is not available to you, open a normal issue that says only that you have a security report and asks
-   for a private channel: no details, no reproducer, no version numbers. A maintainer opens a private advisory and
-   invites you to it.
+2. If that page is not available to you, open a normal issue that says only that you have a security report and asks for a private channel: no details, no reproducer, no version numbers. A maintainer opens a private advisory and invites you to it.
 
 The full policy is the repository's [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md).
 

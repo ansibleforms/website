@@ -49,10 +49,7 @@ Un modulo `workflow` o `subform` non ha un runner proprio: ogni nodo di un [work
 
 Un modulo sceglie il suo runner in uno di due modi:
 
-- **Per nome**: `runner: <name>` sul modulo, su un nodo di workflow, o su un passaggio di un multistep deprecato (anche nelle
-  impostazioni del modulo nel designer). Il runner deve essere del tipo richiesto dal modulo, altrimenti il job fallisce. Il vecchio `awx: <name>`
-  funziona ancora, registra un avviso di deprecazione, e sparirà nella 8.
-- **Come predefinito**: un modulo che non indica nessun runner gira sul runner predefinito del suo tipo. Senza, il job fallisce
-  con un messaggio che dice quale tipo di runner aggiungere.
+- **Per nome**: `runner: <name>` sul modulo, su un nodo di workflow, o su un passaggio di un multistep deprecato (anche nelle impostazioni del modulo nel designer). Il runner deve essere del tipo richiesto dal modulo, altrimenti il job fallisce. Il vecchio `awx: <name>` funziona ancora, registra un avviso di deprecazione, e sparirà nella 8.
+- **Come predefinito**: un modulo che non indica nessun runner gira sul runner predefinito del suo tipo. Senza, il job fallisce con un messaggio che dice quale tipo di runner aggiungere.
 
 Un runner disattivato in **Connessioni > Runner** non riceve nessun job, né per nome né come predefinito: il job fallisce e dice di attivarlo o di indicare un altro runner (vedi [Predefinito e Abilitato](runners/list.html#default-and-enabled)).

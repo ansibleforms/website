@@ -23,8 +23,7 @@ Modifier des formulaires et les garder dans git
 
 ## Concepteur intégré
 
-Modifiez les formulaires, les catégories, les constantes, les fichiers de variables, les playbooks, les inventaires et les workflows, chacun en YAML, avec des champs (Visuel)
-et en aperçu. Les pages du [Concepteur](../designer/) décrivent chaque section.
+Modifiez les formulaires, les catégories, les constantes, les fichiers de variables, les playbooks, les inventaires et les workflows, chacun en YAML, avec des champs (Visuel) et en aperçu. Les pages du [Concepteur](../designer/) décrivent chaque section.
 
 ![Concepteur intégré](../assets/screenshots/designer.jpg)
 

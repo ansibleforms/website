@@ -57,13 +57,9 @@ Nog twee draaien op elke pull request en rapporteren daarover:
 
 De code en waarvan die afhangt, worden na het mergen opnieuw gecontroleerd:
 
-* **CodeQL** analyseert ook elke push naar `main` en naar de releasebranches, en elke week de hele codebase:
-  een nieuwe CodeQL-regel controleert dan ook de code die eerder is gemerged.
-* **Dependabot** opent een pull request voor elke nieuwe versie van een afhankelijkheid: de npm-pakketten van de server en de
-  interface, de Python-pakketten van de runtime-omgeving en de GitHub Actions van de pipelines elke week, en
-  de basisimages van de containers elke dag.
-* De basisimages zijn vastgepind op digest (`node:26-trixie-slim@sha256:...`), zodat een build precies de gereviewde image gebruikt.
-  Dependabot verplaatst de digest wanneer de image upstream opnieuw wordt gebouwd.
+* **CodeQL** analyseert ook elke push naar `main` en naar de releasebranches, en elke week de hele codebase: een nieuwe CodeQL-regel controleert dan ook de code die eerder is gemerged.
+* **Dependabot** opent een pull request voor elke nieuwe versie van een afhankelijkheid: de npm-pakketten van de server en de interface, de Python-pakketten van de runtime-omgeving en de GitHub Actions van de pipelines elke week, en de basisimages van de containers elke dag.
+* De basisimages zijn vastgepind op digest (`node:26-trixie-slim@sha256:...`), zodat een build precies de gereviewde image gebruikt. Dependabot verplaatst de digest wanneer de image upstream opnieuw wordt gebouwd.
 
 ---
 
@@ -72,9 +68,7 @@ De code en waarvan die afhangt, worden na het mergen opnieuw gecontroleerd:
 Een release wordt uitsluitend door GitHub Actions gebouwd en gepubliceerd, nooit vanaf de machine van een ontwikkelaar:
 
 * Een release wordt gemaakt vanaf `main` (of `release/6.x`), met een changelog die uit de pull requests wordt opgebouwd.
-* De images worden gebouwd door de [Publish-workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)
-  en gepusht naar de GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, met [de images van de runtime-omgeving](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml)
-  ernaast. De workflow en zijn logs zijn openbaar, dus iedereen kan zien wat er in een image is gegaan.
+* De images worden gebouwd door de [Publish-workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) en gepusht naar de GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, met [de images van de runtime-omgeving](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) ernaast. De workflow en zijn logs zijn openbaar, dus iedereen kan zien wat er in een image is gegaan.
 * De images van de applicatie en de runtime-omgeving draaien als de niet-geprivilegieerde gebruiker `node` (uid 1000), nooit als root.
 
 ---

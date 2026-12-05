@@ -48,17 +48,11 @@ To serve more users, or to survive the loss of one node, split it into `controll
 
 The nodes agree with each other through the database and a shared volume:
 
-* **The database** : the jobs, the worker lock, the designer lock, the list of nodes, the runner leases (which controller node holds the
-  socket of each runner) and the change notices that keep every node's caches current. A credential, a runner or a schedule edited
-  on one node is in force on all of them within 5 seconds
-* **The persistent volume** (`/app/dist/persistent`) : forms, the config, repositories, uploads, backups and the managed `.env`.
-  Every controller node and the worker mount the same one, read-write
+* **The database** : the jobs, the worker lock, the designer lock, the list of nodes, the runner leases (which controller node holds the socket of each runner) and the change notices that keep every node's caches current. A credential, a runner or a schedule edited on one node is in force on all of them within 5 seconds
+* **The persistent volume** (`/app/dist/persistent`) : forms, the config, repositories, uploads, backups and the managed `.env`. Every controller node and the worker mount the same one, read-write
 * **The ssh folder** (`/home/node/.ssh`) : the key and the known hosts for git over ssh; the worker creates the key at its first start
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : the same on every controller node, or a token signed
-  by one node is refused by the next. A controller node refuses to start without it
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : the same on every controller node and worker, or a
-  credential stored by one cannot be read by another. A runner in a socket mode never reads it; only a Node runner in the deprecated database mode
-  that registers itself needs it
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : the same on every controller node, or a token signed by one node is refused by the next. A controller node refuses to start without it
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : the same on every controller node and worker, or a credential stored by one cannot be read by another. A runner in a socket mode never reads it; only a Node runner in the deprecated database mode that registers itself needs it
 
 Give every container the same database user, too: a waiting worker can end the session of a dead one only when it is its own.
 
@@ -88,12 +82,9 @@ Upgrade the **worker first**, then the controller nodes. The worker patches the 
 
 A few things stay with one node:
 
-* **The chat assistant** keeps its conversations in the memory of one controller node: use sticky sessions on the load balancer (nginx
-  `ip_hash`), or a single controller node
-* **Logs** stay in each container. Set [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) off the shared volume, because several
-  processes rotating one file lose lines. The log viewer shows the log of the node that answers, so collect the logs centrally
-* **Settings** changed on the settings pages are written to the managed `.env` on the shared volume and apply on every node; the ones
-  that need a restart need it on every node
+* **The chat assistant** keeps its conversations in the memory of one controller node: use sticky sessions on the load balancer (nginx `ip_hash`), or a single controller node
+* **Logs** stay in each container. Set [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) off the shared volume, because several processes rotating one file lose lines. The log viewer shows the log of the node that answers, so collect the logs centrally
+* **Settings** changed on the settings pages are written to the managed `.env` on the shared volume and apply on every node; the ones that need a restart need it on every node
 
 ---
 

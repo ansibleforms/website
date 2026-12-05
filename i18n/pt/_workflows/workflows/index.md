@@ -30,13 +30,10 @@ Os workflows seguem a sintaxe e as regras do AWX, pelo que um workflow exportado
 Os nós correm segundo as regras do AWX, e os ramos que não dependem uns dos outros correm lado a lado.
 
 - **Um nó sem pai arranca de imediato**, quando o workflow arranca.
-- **Uma ligação dispara quando o seu nó terminou**: uma ligação *em caso de sucesso* depois de um sucesso, uma ligação *em caso de falha* depois de uma falha,
-  uma ligação *sempre* depois de qualquer um dos dois. Um nó cancelado não dispara nenhuma das suas ligações.
-- **Um nó arranca assim que uma ligação para ele dispara.** Com **Todos os pais têm de convergir** ligado, espera até que todas as ligações
-  para ele tenham disparado.
+- **Uma ligação dispara quando o seu nó terminou**: uma ligação *em caso de sucesso* depois de um sucesso, uma ligação *em caso de falha* depois de uma falha, uma ligação *sempre* depois de qualquer um dos dois. Um nó cancelado não dispara nenhuma das suas ligações.
+- **Um nó arranca assim que uma ligação para ele dispara.** Com **Todos os pais têm de convergir** ligado, espera até que todas as ligações para ele tenham disparado.
 - **Um nó que já não pode arrancar é marcado como *não corre***, tal como os nós que só ele podia arrancar.
-- **O workflow falha quando um nó falhou e nada trata dessa falha**: esse nó não tem nenhuma ligação *em caso de falha* nem *sempre*.
-  Uma falha que uma ligação trata não faz falhar o workflow.
+- **O workflow falha quando um nó falhou e nada trata dessa falha**: esse nó não tem nenhuma ligação *em caso de falha* nem *sempre*. Uma falha que uma ligação trata não faz falhar o workflow.
 
 Um nó com uma condição (`if_extra_var`) que não se cumpre é saltado. O que vem a seguir corre como depois de um sucesso. Um nó de aprovação não aceita condição: espera sempre por uma resposta.
 
@@ -73,8 +70,7 @@ As extra vars de um nó vêm de quatro sítios. Um deles, `extra_data`, são as 
 - Só são passados os dados de todo o playbook: `set_stats` com `per_host: false`, a sua predefinição.
 - Um nó de aprovação, um nó saltado e um nó de projeto passam adiante o que lhes chegou.
 - O resultado de um nó termina com as chaves que passou adiante, só pelo nome, pois os seus valores podem ser secretos.
-- A tarefa do nó guarda os seus dados como artefactos (**Mostrar artefactos** na sua página), e a tarefa do workflow guarda os dados de todos os seus
-  nós, pelo que um workflow aninhado também os passa aos nós que vêm depois dele.
+- A tarefa do nó guarda os seus dados como artefactos (**Mostrar artefactos** na sua página), e a tarefa do workflow guarda os dados de todos os seus nós, pelo que um workflow aninhado também os passa aos nós que vêm depois dele.
 - Um nó que corre num runner AWX passa adiante os artefactos da sua tarefa AWX da mesma forma.
 ---
 

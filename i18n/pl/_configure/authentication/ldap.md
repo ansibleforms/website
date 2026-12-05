@@ -22,8 +22,7 @@ Pozwól użytkownikom katalogu logować się własnym hasłem i nadawaj im role 
 AnsibleForms łączy się z katalogiem kontem bind, wyszukuje użytkownika, a następnie wykonuje bind jako ten użytkownik, żeby sprawdzić hasło:
 
 1. Użytkownik loguje się nazwą użytkownika i hasłem. Gdy żaden użytkownik **lokalny** nie ma tej nazwy, sprawdzany jest LDAP.
-2. AnsibleForms wykonuje bind kontem bind z poświadczenia katalogu i szuka w **Bazie wyszukiwania** wpisu, którego
-   **Atrybut nazwy użytkownika** jest równy nazwie użytkownika.
+2. AnsibleForms wykonuje bind kontem bind z poświadczenia katalogu i szuka w **Bazie wyszukiwania** wpisu, którego **Atrybut nazwy użytkownika** jest równy nazwie użytkownika.
 3. Wykonuje bind jako znaleziony wpis, z wpisanym hasłem.
 4. Grupy są odczytywane z wpisu (lub z wyszukiwania grup), filtrowane i poprzedzane prefiksem `ldap/`.
 
@@ -94,12 +93,8 @@ Zajęta nazwa dostaje `-2`, `-3` i tak dalej. Katalog z config seed zostaje bez 
 
 Grupy pochodzą z jednego z dwóch miejsc, a **Atrybut grup** decyduje, z którego:
 
-- **Atrybut wpisu użytkownika**, zwykle `memberOf`. To typowa konfiguracja dla Active Directory i dla
-  OpenLDAP z nakładką `memberof`.
-- **Wyszukiwanie grup**, dla katalogów bez `memberOf`. Uruchamia się tylko wtedy, gdy ustawione są zarówno **Baza wyszukiwania grup**, jak i **Klasa grupy**:
-  AnsibleForms szuka wtedy grup tej klasy, których **Atrybut członka grupy** zawiera **Atrybut użytkownika członka grupy**
-  danego użytkownika, i zapisuje wynik w atrybucie `groups`. Ustaw **Atrybut grup** na `groups`,
-  żeby go użyć.
+- **Atrybut wpisu użytkownika**, zwykle `memberOf`. To typowa konfiguracja dla Active Directory i dla OpenLDAP z nakładką `memberof`.
+- **Wyszukiwanie grup**, dla katalogów bez `memberOf`. Uruchamia się tylko wtedy, gdy ustawione są zarówno **Baza wyszukiwania grup**, jak i **Klasa grupy**: AnsibleForms szuka wtedy grup tej klasy, których **Atrybut członka grupy** zawiera **Atrybut użytkownika członka grupy** danego użytkownika, i zapisuje wynik w atrybucie `groups`. Ustaw **Atrybut grup** na `groups`, żeby go użyć.
 
 {: .note }
 > Przy **Atrybucie grup** `memberOf` skonfigurowane wyszukiwanie grup się uruchamia, ale jego wynik nie jest używany dla ról.
@@ -216,10 +211,8 @@ Większość problemów z LDAP sprowadza się do jednego z tych:
 - **Lokalny użytkownik o tej samej nazwie.** Użytkownicy lokalni są sprawdzani najpierw, więc katalog nigdy nie jest pytany o tę nazwę.
 - **Brak grup lub niewłaściwe grupy.** Atrybut grup musi istnieć (`groups` przy wyszukiwaniu grup); `memberOf` pomija zagnieżdżenia.
 - **Nazwy grup, które nie pasują.** Używaj `ldap/<CN>` z tą samą wielkością liter i sprawdź, czy Filtr grup zachowuje grupę.
-- **DN grup, które nie zaczynają się od CN.** Jako nazwa grupy używana jest tylko pierwsza wartość `CN=`, więc każdy DN grupy
-  musi zaczynać się od `CN=` (lub `cn=`).
+- **DN grup, które nie zaczynają się od CN.** Jako nazwa grupy używana jest tylko pierwsza wartość `CN=`, więc każdy DN grupy musi zaczynać się od `CN=` (lub `cn=`).
 - **Certyfikaty.** TLS wymaga obu pól certyfikatów w poświadczeniu i pasującej nazwy serwera; Ignoruj certyfikaty służy tylko do testów.
-- **Ustawienia, których nie da się zapisać.** Gdy katalog pochodzi z [config seed](../seed/managed-objects.html), jego strona
-  jest tylko do odczytu: zmień zamiast tego plik seed.
+- **Ustawienia, których nie da się zapisać.** Gdy katalog pochodzi z [config seed](../seed/managed-objects.html), jego strona jest tylko do odczytu: zmień zamiast tego plik seed.
 
 Nieudane logowanie pokazuje ogólny komunikat. Przyczynę zapisuje serwer w dzienniku i dziennik audytu, a w przypadku Active Directory jest ona tłumaczona z kodu katalogu, np. `Wrong password`, `Account locked` lub `Password expired`.

@@ -22,11 +22,9 @@ Single sign-on met Microsoft Entra ID (Azure AD), met rollen op basis van de Ent
 Met een ingeschakelde Entra ID-provider toont de aanmeldpagina een Entra ID-knop onder **Aanmelden**. Een aanmelding verloopt dan als volgt:
 
 1. De knop stuurt de browser naar `/api/v2/auth/entraid`, dat hem doorstuurt naar Microsoft.
-2. De gebruiker meldt zich aan bij Microsoft, dat met een autorisatiecode terugstuurt naar de **Omleidings-URI**. De server
-   wisselt die code bij Microsoft in voor het ID-token en een toegangstoken voor Microsoft Graph.
+2. De gebruiker meldt zich aan bij Microsoft, dat met een autorisatiecode terugstuurt naar de **Omleidings-URI**. De server wisselt die code bij Microsoft in voor het ID-token en een toegangstoken voor Microsoft Graph.
 3. De server leest de groepen van de gebruiker uit Microsoft Graph (`/v1.0/me/transitiveMemberOf`), zodat geneste groepen ook meetellen.
-4. De groepen worden met het **Groepfilter** op hun weergavenaam gefilterd, en elke groep die overblijft wordt twee keer opgeslagen,
-   als `azuread/<object id>` en als `azuread/<display name>`.
+4. De groepen worden met het **Groepfilter** op hun weergavenaam gefilterd, en elke groep die overblijft wordt twee keer opgeslagen, als `azuread/<object id>` en als `azuread/<display name>`.
 
 De gebruikersnaam is de claim `upn` van het token, bijv. `jdoe@example.com`, of de claim `preferred_username` als het token geen `upn` heeft; voor een werkaccount bevatten beide dezelfde waarde.
 
@@ -36,11 +34,9 @@ De gebruikersnaam is de claim `upn` van het token, bijv. `jdoe@example.com`, of 
 
 AnsibleForms heeft een app-registratie nodig in het Entra-beheercentrum, onder **App registrations > New registration**:
 
-1. Geef haar een naam, kies **Accounts in this organizational directory only** als ondersteunde accounttypen, en voeg een
-   omleidings-URI van het type **Web** toe: `https://af.example.com/api/v2/auth/entraid/callback`.
+1. Geef haar een naam, kies **Accounts in this organizational directory only** als ondersteunde accounttypen, en voeg een omleidings-URI van het type **Web** toe: `https://af.example.com/api/v2/auth/entraid/callback`.
 2. Maak onder **Certificates & secrets** een clientgeheim aan en kopieer de waarde; die wordt maar één keer getoond.
-3. Voeg onder **API permissions** de **gedelegeerde** Microsoft Graph-machtigingen `User.Read` en `GroupMember.Read.All` toe,
-   en verleen er beheerderstoestemming voor.
+3. Voeg onder **API permissions** de **gedelegeerde** Microsoft Graph-machtigingen `User.Read` en `GroupMember.Read.All` toe, en verleen er beheerderstoestemming voor.
 4. Noteer op de pagina **Overview** de **Application (client) ID** en de **Directory (tenant) ID**.
 
 De omleidings-URI is het adres waarop gebruikers AnsibleForms bereiken, gevolgd door `/api/v2/auth/entraid/callback`. Met [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms` wordt dat `https://af.example.com/forms/api/v2/auth/entraid/callback`. Hij moet exact overeenkomen met de **Omleidings-URI** van de referentie van de provider.
@@ -118,5 +114,4 @@ Beide nemen een basis-URI zonder afsluitende slash, en zijn nieuw in 7.3.0. `AZU
 Entra ID-gebruikers melden zich aan bij Microsoft, dus een paar dingen werken anders dan bij lokale en LDAP-accounts:
 
 - Ze hebben geen wachtwoord in AnsibleForms, dus ze kunnen het daar niet wijzigen; een [API-token](../profile/api-token.html) wordt gemaakt vanuit hun sessie.
-- Weergavenamen zijn niet uniek in Entra ID: twee groepen met dezelfde naam worden aan dezelfde rol gekoppeld. Noem de groep in de rol bij zijn
-  object-id, `entraid/<object id>`, om alleen die groep te matchen.
+- Weergavenamen zijn niet uniek in Entra ID: twee groepen met dezelfde naam worden aan dezelfde rol gekoppeld. Noem de groep in de rol bij zijn object-id, `entraid/<object id>`, om alleen die groep te matchen.

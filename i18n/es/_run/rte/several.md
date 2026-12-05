@@ -27,13 +27,8 @@ Un runner ejecuta hasta [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MA
 
 El controlador no reparte los trabajos entre runners por sí sola: cada trabajo va a un runner, el que nombra el formulario o el predeterminado. Más contenedores de runner ayudan de dos formas:
 
-* **Como runners propios** : cada uno tiene su propio `RTE_NAME` y su propia entrada en **Conexiones > Runners**: pide unirse y un admin
-  lo aprueba, o presenta un token de unión (consulta [Pedir unirse](../runners/list.html#asking-to-join)). Un formulario elige uno con `runner: <name>`,
-  por ejemplo un runner con las colecciones de VMware, o uno en otra zona de red; los demás se ejecutan en el runner predeterminado
-* **Como réplicas tras una misma dirección** (solo en modo base de datos) : varios contenedores de runner con el mismo `RTE_URL` y el mismo `RTE_TOKEN`,
-  como los pods tras un Service de Kubernetes, comparten un runner, y la dirección reparte las llamadas entre ellos. Una réplica llena responde
-  `503`, y el siguiente intento puede caer en otra. El controlador sigue un trabajo a través de la base de datos, así que da igual qué réplica
-  responda a sus llamadas de estado
+* **Como runners propios** : cada uno tiene su propio `RTE_NAME` y su propia entrada en **Conexiones > Runners**: pide unirse y un admin lo aprueba, o presenta un token de unión (consulta [Pedir unirse](../runners/list.html#asking-to-join)). Un formulario elige uno con `runner: <name>`, por ejemplo un runner con las colecciones de VMware, o uno en otra zona de red; los demás se ejecutan en el runner predeterminado
+* **Como réplicas tras una misma dirección** (solo en modo base de datos) : varios contenedores de runner con el mismo `RTE_URL` y el mismo `RTE_TOKEN`, como los pods tras un Service de Kubernetes, comparten un runner, y la dirección reparte las llamadas entre ellos. Una réplica llena responde `503`, y el siguiente intento puede caer en otra. El controlador sigue un trabajo a través de la base de datos, así que da igual qué réplica responda a sus llamadas de estado
 
 En un modo de socket (consulta [Modos](modes.html)) una entrada en **Conexiones > Runners** tiene un socket, con un único runner: un segundo runner que inicia sesión con el mismo `RTE_NAME` le quita el socket al primero. Dale a cada runner un nombre propio, y deja que los formularios elijan entre ellos con `runner:`.
 

@@ -23,8 +23,7 @@ Formulieren bewerken en ze in git bewaren
 
 ## Ingebouwde Designer
 
-Bewerk formulieren, categorieën, constanten, vars-bestanden, playbooks, inventories en workflows, elk als YAML, met velden (Visueel)
-en als voorbeeld. De pagina's over de [Designer](../designer/) beschrijven elke sectie.
+Bewerk formulieren, categorieën, constanten, vars-bestanden, playbooks, inventories en workflows, elk als YAML, met velden (Visueel) en als voorbeeld. De pagina's over de [Designer](../designer/) beschrijven elke sectie.
 
 ![Ingebouwde Designer](../assets/screenshots/designer.jpg)
 

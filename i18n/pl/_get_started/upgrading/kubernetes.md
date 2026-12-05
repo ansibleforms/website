@@ -39,13 +39,9 @@ Przygotuj aktualizację tak, aby można było wrócić, jeśli coś pójdzie nie
 
 Chart 7.3.0 przenosi runner działający obok aplikacji, do chartu 7.9.0 runner Node, z trybu bazy danych, przestarzałego w 7.3.0 i usuniętego w 8.0.0. Aplikacja łączy się z nim pod `127.0.0.1` i utrzymuje otwarty jeden WebSocket (`RTE_MODE=inbound`, zobacz [Tryby](../rte/modes.html)):
 
-* Kontener `rte` nie dostaje już `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ani `RTE_URL`, a pliki zadania pobiera ze
-  współdzielonego wolumenu (`RTE_FILES=local`)
-* Config seed chartu deklaruje poświadczenie AnsibleForms z tokenem i adresem oraz runner, `rte_mode: inbound`, który się nim
-  loguje. Przy seedzie chartu nie trzeba nic robić
-* Przy `containers.rte.seedRunner: false` lub własnym config seed (`CONFIG_SEED_PATH`) runner nie dodaje się już sam.
-  Zadeklaruj go samodzielnie, w swoim seedzie lub w **Połączenia → Runnery**: poświadczenie AnsibleForms z `http://127.0.0.1:<port>` i tokenem
-  oraz runner typu AnsibleForms z `rte_mode: inbound`, który je wskazuje. Uwagi, które Helm wypisuje po aktualizacji, pokazują, jak to zrobić
+* Kontener `rte` nie dostaje już `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ani `RTE_URL`, a pliki zadania pobiera ze współdzielonego wolumenu (`RTE_FILES=local`)
+* Config seed chartu deklaruje poświadczenie AnsibleForms z tokenem i adresem oraz runner, `rte_mode: inbound`, który się nim loguje. Przy seedzie chartu nie trzeba nic robić
+* Przy `containers.rte.seedRunner: false` lub własnym config seed (`CONFIG_SEED_PATH`) runner nie dodaje się już sam. Zadeklaruj go samodzielnie, w swoim seedzie lub w **Połączenia → Runnery**: poświadczenie AnsibleForms z `http://127.0.0.1:<port>` i tokenem oraz runner typu AnsibleForms z `rte_mode: inbound`, który je wskazuje. Uwagi, które Helm wypisuje po aktualizacji, pokazują, jak to zrobić
 
 Od wersji 7.3.0 chart instaluje też samodzielny runner, przez `runner.enabled` (zobacz [Runner na Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 

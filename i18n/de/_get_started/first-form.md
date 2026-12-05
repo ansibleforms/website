@@ -98,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Wenn bei einem Git-Repository **Für Playbooks verwenden?** eingeschaltet ist, werden die Playbooks stattdessen aus diesem Repository ausgeführt:
-> committen Sie `hello.yaml` dort. Siehe [Designer und Git](gui/designer-and-git.html).
+> Wenn bei einem Git-Repository **Für Playbooks verwenden?** eingeschaltet ist, werden die Playbooks stattdessen aus diesem Repository ausgeführt: committen Sie `hello.yaml` dort. Siehe [Designer und Git](gui/designer-and-git.html).
 
 ---
 
@@ -108,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Formulare sind YAML-Dateien im Formularordner. Der Designer bearbeitet sie im Browser und prüft sie vor dem Speichern.
 
 1. Klicken Sie im oberen Menü auf **Designer** und dann im linken Menü auf **Formulare**.
-2. Klicken Sie auf den Schalter oben rechts (**Designer starten**). Er sperrt die Konfiguration, damit niemand anderes sie gleichzeitig
-   bearbeitet, und zeigt danach **Von mir gesperrt**.
-3. Klicken Sie auf **Neue Datei**, die erste Schaltfläche der Werkzeugleiste, und geben Sie den Dateinamen `hello-world.yaml` ein. Der Designer fügt
-   ihr ein Formular namens `New Form` hinzu.
+2. Klicken Sie auf den Schalter oben rechts (**Designer starten**). Er sperrt die Konfiguration, damit niemand anderes sie gleichzeitig bearbeitet, und zeigt danach **Von mir gesperrt**.
+3. Klicken Sie auf **Neue Datei**, die erste Schaltfläche der Werkzeugleiste, und geben Sie den Dateinamen `hello-world.yaml` ein. Der Designer fügt ihr ein Formular namens `New Form` hinzu.
 4. Ersetzen Sie das YAML im Editor durch dieses Formular:
 
 ```yaml

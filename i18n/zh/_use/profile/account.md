@@ -18,5 +18,4 @@ translated_from: 5d6eec4948ae904ef35759751d52688f05ac08ad
 
 - **用户名**和**登录类型**：本地账户、LDAP、Microsoft Entra ID 或 OpenID Connect。
 - **组**：随您的登录而来的组，例如 `local/admins` 或 `ldap/Domain Admins` 。
-- **角色**：与这些组和您的用户匹配的[角色](../repositories/roles.html)。它们决定了
-  您能看到哪些表单以及拥有哪些选项。
+- **角色**：与这些组和您的用户匹配的[角色](../repositories/roles.html)。它们决定了您能看到哪些表单以及拥有哪些选项。

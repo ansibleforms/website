@@ -43,10 +43,8 @@ Una semilla no válida impide que el servidor arranque. Consulta [Semilla de con
 
 Los roles que no contiene ningún repositorio salen de la configuración base, el archivo de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) o su copia en la base de datos, decidido en este orden:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), cuando está definida, en el entorno o en la
-   pestaña **Configuración** de la página de configuración: `1` lee la base de datos, `0` lee el archivo.
-2. Si no, el origen de configuración guardado en la base de datos (`file` o `database`), que las instancias configuradas
-   antes de la 6.3.0 eligieron en la página de configuración.
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), cuando está definida, en el entorno o en la pestaña **Configuración** de la página de configuración: `1` lee la base de datos, `0` lee el archivo.
+2. Si no, el origen de configuración guardado en la base de datos (`file` o `database`), que las instancias configuradas antes de la 6.3.0 eligieron en la página de configuración.
 3. Si no, el archivo de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
 Desde 7.8.0 una clave que contiene un repositorio se superpone a esta base: el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes** da esa clave desde su archivo que da `controller_roles:`, `controller_categories:` o `controller_constants:`, y si no desde el archivo combinado de antes en su raíz (obsoleto). Desde la 7.9.0 las categorías y las constantes que no contiene ningún repositorio son archivos de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) y [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), adonde se mueven las de la base al arrancar. Consulta [Configuración en git](../repositories/config-as-code.html#roles-categories-and-constants), [Roles](../repositories/roles.html), [Categorías](../repositories/categories.html) y [Constantes](../repositories/constants.html).

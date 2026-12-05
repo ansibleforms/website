@@ -29,8 +29,7 @@ Choisissez **Directement sur ce serveur, sans conteneurs** à l'étape **Moteur*
 * **systemd** : les services tournent comme des unités systemd
 * **Un Linux pris en charge** : Ubuntu, Debian, RHEL et ses recompilations comme Rocky Linux et AlmaLinux, SUSE Linux Enterprise ou openSUSE
 * **amd64 ou arm64**
-* **Un accès à Internet** : vers les dépôts de la distribution, GitHub, nodejs.org et les index de paquets Python et Ansible (voir
-  [Hors ligne](#air-gapped) pour ce qu'un bundle de version remplace)
+* **Un accès à Internet** : vers les dépôts de la distribution, GitHub, nodejs.org et les index de paquets Python et Ansible (voir [Hors ligne](#air-gapped) pour ce qu'un bundle de version remplace)
 
 Sur un serveur qui ne remplit pas ces conditions, le moteur apparaît comme *Directement sur ce serveur (nécessite root : lancez-le avec sudo)* ou *Directement sur ce serveur (non pris en charge sur ce Linux)*. Tous les rôles s'installent ainsi : un contrôleur, un [Runner](installer.html#a-runner) et un Builder, dont le binaire, BuildKit et les deux services sont décrits dans [Un Builder natif](installer.html#a-native-builder).
 
@@ -52,13 +51,10 @@ L'installateur installe ceci depuis les paquets de la distribution, pour un cont
 
 Ensuite, dans le dossier d'installation, chaque téléchargement étant vérifié avec sa somme de contrôle publiée :
 
-* **AnsibleForms** : le bundle de version `ansibleforms-<version>-linux-<arch>.tar.gz` de la release GitHub de l'application, l'application construite pour
-  Node.js. Une version sans bundle affiche *Sans conteneurs, il faut AnsibleForms 7.3.0 ou une version ultérieure.*
+* **AnsibleForms** : le bundle de version `ansibleforms-<version>-linux-<arch>.tar.gz` de la release GitHub de l'application, l'application construite pour Node.js. Une version sans bundle affiche *Sans conteneurs, il faut AnsibleForms 7.3.0 ou une version ultérieure.*
 * **Node.js** : la version la plus récente de la version majeure que nomme le bundle, depuis nodejs.org
-* **Python et Ansible** : uv, puis avec lui le Python des images RTE et un environnement virtuel avec Ansible et les bibliothèques de
-  l'image RTE full, puis ses collections Ansible (voir [Les images RTE](../rte/images.html)). Cela prend quelques minutes
-* **Les fichiers de départ** : les formulaires, les playbooks et les paramètres du dossier `data` du [projet docker-compose](https://github.com/ansibleforms/docker),
-  tels qu'une nouvelle installation Docker Compose les reçoit. Un Runner ne garde que sa configuration Ansible et ses paramètres ssh et git
+* **Python et Ansible** : uv, puis avec lui le Python des images RTE et un environnement virtuel avec Ansible et les bibliothèques de l'image RTE full, puis ses collections Ansible (voir [Les images RTE](../rte/images.html)). Cela prend quelques minutes
+* **Les fichiers de départ** : les formulaires, les playbooks et les paramètres du dossier `data` du [projet docker-compose](https://github.com/ansibleforms/docker), tels qu'une nouvelle installation Docker Compose les reçoit. Un Runner ne garde que sa configuration Ansible et ses paramètres ssh et git
 
 Pour un contrôleur, il crée ensuite le schéma `AnsibleForms` dans MariaDB, et un utilisateur de base de données nommé d'après l'instance avec tous les droits sur ce schéma et aucun ailleurs, qui ne se connecte que depuis ce serveur.
 
@@ -114,8 +110,7 @@ L'application peut écouter sur un port inférieur à 1024, comme `443`, sans ro
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` met à niveau une installation native comme les autres (voir [Mise à niveau](installer.html#upgrade)), dans cet ordre :
 
-1. Met la nouvelle version en place à côté de celle qui tourne : son bundle, Node.js, Python, Ansible et les collections. Les services en cours
-   ne sont pas encore touchés
+1. Met la nouvelle version en place à côté de celle qui tourne : son bundle, Node.js, Python, Ansible et les collections. Les services en cours ne sont pas encore touchés
 2. Ajoute les nouveaux fichiers de départ qu'apporte la version, en gardant chaque fichier existant
 3. Sauvegarde la base de données (un contrôleur) dans `installer-backups/`, avec une copie de `app.env` et `rte.env`
 4. Arrête les services, fait pointer `current` vers la nouvelle version, et les redémarre

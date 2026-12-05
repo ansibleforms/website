@@ -62,11 +62,9 @@ Le menu n'a pas d'entrée pour tous les jobs : le lien **Jobs** de l'en-tête le
 
 Au-dessus du tableau, sur la ligne de titre :
 
-* la **zone de recherche** garde les jobs dont les colonnes affichées contiennent le texte (sans tenir compte de la casse), ou dont l'une des étapes l'a comme id
-  ou comme cible ;
+* la **zone de recherche** garde les jobs dont les colonnes affichées contiennent le texte (sans tenir compte de la casse), ou dont l'une des étapes l'a comme id ou comme cible ;
 * **Supprimer** (avec le nombre de jobs cochés) supprime ensemble les jobs cochés dans la première colonne ;
-* **Colonnes** affiche ou masque les colonnes `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` et `user` ;
-  la durée d'un job en cours s'incrémente ;
+* **Colonnes** affiche ou masque les colonnes `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` et `user` ; la durée d'un job en cours s'incrémente ;
 * **Actualiser** recharge la liste.
 
 La liste charge les jobs les plus récents, autant que l'indique le réglage [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Paramètres > Système > Général**, onglet **Jobs**, `1000` par défaut) ; ses pages, sa recherche et ses filtres portent sur ces jobs.

@@ -19,12 +19,9 @@ I valori predefiniti, il nome, il logo, l'icona del browser, i collegamenti dell
 
 ---
 
-Per gli amministratori: dai all'istanza il tuo aspetto, in **Impostazioni > Aspetto**, con l'opzione di ruolo `showSettings`.
-Anche la sola opzione di ruolo `showAppearanceSettings` apre queste pagine, annunci compresi, senza il resto delle impostazioni.
+Per gli amministratori: dai all'istanza il tuo aspetto, in **Impostazioni > Aspetto**, con l'opzione di ruolo `showSettings`. Anche la sola opzione di ruolo `showAppearanceSettings` apre queste pagine, annunci compresi, senza il resto delle impostazioni.
 
-Le pagine di questo gruppo sono **Valori predefiniti**, **Nome**, **Logo**, **Icona**, **Collegamenti**, **Etichette** e **Annunci**;
-gli annunci hanno una pagina tutta loro, [Annunci](announcements.html). Un valore predefinito, un nome, un collegamento o un'etichetta salvati
-compaiono subito in tutti i browser aperti.
+Le pagine di questo gruppo sono **Valori predefiniti**, **Nome**, **Logo**, **Icona**, **Collegamenti**, **Etichette** e **Annunci**; gli annunci hanno una pagina tutta loro, [Annunci](announcements.html). Un valore predefinito, un nome, un collegamento o un'etichetta salvati compaiono subito in tutti i browser aperti.
 
 ---
 

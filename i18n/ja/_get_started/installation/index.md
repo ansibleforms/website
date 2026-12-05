@@ -34,8 +34,7 @@ AnsibleForms はいくつかのインストール方法に対応しており、�
 | [Kubernetes](kubernetes.html) | Helm チャートをインストールし、Kubernetes で AnsibleForms とその MySQL データベースを起動します |
 
 {: .note }
-> **推奨** 7.3.0 以降のインストーラーは、動作するインスタンスを最も早く用意できる方法です。いくつかの質問に答えるだけで、
-> Docker または Podman 上に Docker Compose プロジェクトを、あるいはほかの方法のいずれかを構成します。Docker イメージにはすべての依存関係が含まれています。
+> **推奨** 7.3.0 以降のインストーラーは、動作するインスタンスを最も早く用意できる方法です。いくつかの質問に答えるだけで、Docker または Podman 上に Docker Compose プロジェクトを、あるいはほかの方法のいずれかを構成します。Docker イメージにはすべての依存関係が含まれています。
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sh

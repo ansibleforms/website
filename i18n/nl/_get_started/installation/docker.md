@@ -233,8 +233,7 @@ Zodra de containers draaien, open je AnsibleForms in een browser:
 
 * Open `http://your_ip:8000` (of HTTPS, als je `HTTPS=1` hebt ingesteld)
 * Meld je aan als `admin` / `AnsibleForms!123` (of met het wachtwoord dat je met `ADMIN_PASSWORD` hebt ingesteld), en kies een nieuw wachtwoord
-* Controleer onder **Verbindingen > Runners** dat de runner in de lijst staat als `rte`, de standaardrunner, en dat zijn pagina bij
-  **Verbinding** de status **Verbonden** toont
+* Controleer onder **Verbindingen > Runners** dat de runner in de lijst staat als `rte`, de standaardrunner, en dat zijn pagina bij **Verbinding** de status **Verbonden** toont
 * Volgende stappen:
   * Maak formulieren door YAML-bestanden aan de map `forms` toe te voegen of met de ingebouwde designer
   * Zet je playbooks in de map `playbooks` van de gekoppelde persistente map

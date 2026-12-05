@@ -88,12 +88,9 @@ Formulieren uit meerdere repositories worden gelezen in de volgorde waarin de re
 
 De meeste problemen zie je in de kolom **Pull** en in **Uitvoer van laatste pull tonen** (of **Uitvoer van laatste push tonen**), die de eigen foutmelding van git bevatten.
 
-- [Een clone of pull van een repository is mislukt](../troubleshooting.html#a-repository-clone-or-pull-failed): authenticatie, known
-  hosts en lokale wijzigingen.
-- [De formulierenrepository is nog niet gekloond](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): de ontwerper
-  kan niet opslaan vóór de eerste clone.
-- Een repository die vastzit in `running`, wordt teruggezet naar `failed`: na een herstart, bij de volgende start; binnen een minuut zodra het knooppunt
-  dat zijn git-bewerking uitvoert 2 minuten niet meer antwoordt; en in elk geval na 2 uur. Voer **Pull** opnieuw uit.
+- [Een clone of pull van een repository is mislukt](../troubleshooting.html#a-repository-clone-or-pull-failed): authenticatie, known hosts en lokale wijzigingen.
+- [De formulierenrepository is nog niet gekloond](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): de ontwerper kan niet opslaan vóór de eerste clone.
+- Een repository die vastzit in `running`, wordt teruggezet naar `failed`: na een herstart, bij de volgende start; binnen een minuut zodra het knooppunt dat zijn git-bewerking uitvoert 2 minuten niet meer antwoordt; en in elk geval na 2 uur. Voer **Pull** opnieuw uit.
 
 ---
 

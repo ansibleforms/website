@@ -40,5 +40,4 @@ Sobald ihr Enddatum verstrichen ist, wird eine Ankündigung gelöscht: Die Liste
 
 Ab 7.3.0 öffnet sich jede Ankündigung auf ihrer eigenen Seite, unter `/settings/announcements/<id>`, mit einem Tab, **Details**.
 
-Sie enthält die Nachricht, den Typ, das Start- und das Enddatum sowie den Schalter **Aktiviert**, der sofort gespeichert wird; die übrigen Felder werden
-mit **Speichern** gespeichert, und **Löschen** entfernt die Ankündigung. Der Seitentitel benennt sie nach den ersten Zeichen ihrer Nachricht.
+Sie enthält die Nachricht, den Typ, das Start- und das Enddatum sowie den Schalter **Aktiviert**, der sofort gespeichert wird; die übrigen Felder werden mit **Speichern** gespeichert, und **Löschen** entfernt die Ankündigung. Der Seitentitel benennt sie nach den ersten Zeichen ihrer Nachricht.

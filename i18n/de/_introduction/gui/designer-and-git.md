@@ -23,8 +23,7 @@ Formulare bearbeiten und in Git aufbewahren
 
 ## Eingebauter Designer
 
-Bearbeiten Sie Formulare, Kategorien, Konstanten, Vars-Dateien, Playbooks, Inventare und Workflows, jeweils als YAML, mit Feldern (Visuell)
-und als Vorschau. Die Seiten zum [Designer](../designer/) beschreiben jeden Bereich.
+Bearbeiten Sie Formulare, Kategorien, Konstanten, Vars-Dateien, Playbooks, Inventare und Workflows, jeweils als YAML, mit Feldern (Visuell) und als Vorschau. Die Seiten zum [Designer](../designer/) beschreiben jeden Bereich.
 
 ![Eingebauter Designer](../assets/screenshots/designer.jpg)
 

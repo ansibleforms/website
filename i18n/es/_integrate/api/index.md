@@ -26,15 +26,10 @@ Todo lo que hace la interfaz web pasa por la API REST, así que los scripts y ot
 
 La API se sirve bajo `/api/v2` en el servidor de AnsibleForms:
 
-* **Referencia completa** : estas páginas cubren lo que más usan los scripts. Cada endpoint se describe, y se puede probar, en la
-  página Swagger integrada del servidor, `https://<your server>/api/v2/docs`.
+* **Referencia completa** : estas páginas cubren lo que más usan los scripts. Cada endpoint se describe, y se puede probar, en la página Swagger integrada del servidor, `https://<your server>/api/v2/docs`.
 * **Permisos** : una llamada se ejecuta como el usuario cuyo token lleva, con los roles de ese usuario, igual que en el navegador.
-* **Validación del lanzamiento** : los trabajos lanzados a través de la API se pueden comprobar como los lanzamientos desde el navegador
-  (consulta [Validación del lanzamiento](../launch-validation/)).
-* **Límites de peticiones** : solo están limitados los endpoints de inicio de sesión, cierre de sesión, renovación del token e inicio de sesión único, el cambio de
-  contraseña (`PUT /api/v2/profile`) y los endpoints de tokens de API (`POST` y `DELETE /api/v2/profile/tokens`) (consulta
-  [Autenticación](authentication.html)). Las demás llamadas no tienen límite de peticiones (el [asistente de chat](../chat/) tiene límites
-  propios), así que un script debería dosificar sus llamadas, por ejemplo cuando sigue un trabajo.
+* **Validación del lanzamiento** : los trabajos lanzados a través de la API se pueden comprobar como los lanzamientos desde el navegador (consulta [Validación del lanzamiento](../launch-validation/)).
+* **Límites de peticiones** : solo están limitados los endpoints de inicio de sesión, cierre de sesión, renovación del token e inicio de sesión único, el cambio de contraseña (`PUT /api/v2/profile`) y los endpoints de tokens de API (`POST` y `DELETE /api/v2/profile/tokens`) (consulta [Autenticación](authentication.html)). Las demás llamadas no tienen límite de peticiones (el [asistente de chat](../chat/) tiene límites propios), así que un script debería dosificar sus llamadas, por ejemplo cuando sigue un trabajo.
 
 ---
 

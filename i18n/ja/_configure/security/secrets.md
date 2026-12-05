@@ -49,16 +49,10 @@ translated_from: 6d08f671d3c3fd80cc4370deff6b81f704729447
 
 サインインすると、有効期間の短いアクセストークンと、より長いリフレッシュトークンが返され、ブラウザーはそれを使って新しい組を取得します。
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) ：既定は `30m` です。短くすると、
-  傍受されたトークンが使える範囲が限られます。
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) ：既定は `24h` です。
-  操作のないブラウザーがサインインしたままでいられる時間です。
-* ロールオプション `allowApiTokens` を使うと、ユーザーは指定した日数有効な API トークンを要求でき、
-  `extendedTokenExpiration` を加えると期限切れにならないものも要求できます。スクリプトからの API アクセスが必要なロールにだけ付与してください。
-  [プロフィールページ](../profile/api-token.html) では、トークンは 10 分以内にサインインしたブラウザーのセッションから作成され、
-  別の API トークンからは決して作成されません。期限切れにならないトークンの有効期間は 50 年で、下のイベントでは引き続き終了します。
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) ：既定は `90` です。API トークンの最長の
-  有効期間で、それより長い要求はこの値に切り詰められます。
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) ：既定は `30m` です。短くすると、傍受されたトークンが使える範囲が限られます。
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) ：既定は `24h` です。操作のないブラウザーがサインインしたままでいられる時間です。
+* ロールオプション `allowApiTokens` を使うと、ユーザーは指定した日数有効な API トークンを要求でき、 `extendedTokenExpiration` を加えると期限切れにならないものも要求できます。スクリプトからの API アクセスが必要なロールにだけ付与してください。 [プロフィールページ](../profile/api-token.html) では、トークンは 10 分以内にサインインしたブラウザーのセッションから作成され、別の API トークンからは決して作成されません。期限切れにならないトークンの有効期間は 50 年で、下のイベントでは引き続き終了します。
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) ：既定は `90` です。API トークンの最長の有効期間で、それより長い要求はこの値に切り詰められます。
 
 トークンは署名された JWT ですが、サーバーはすべてのアプリノードで共有される失効したトークンのリストも保持しているので、トークンは期限切れになる前に終了できます。
 

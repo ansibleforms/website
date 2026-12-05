@@ -39,13 +39,9 @@ Prepara l'actualització de manera que puguis tornar enrere si alguna cosa va ma
 
 El chart 7.3.0 treu el runner que hi ha al costat de l'aplicació, el runner de Node fins al chart 7.9.0, del mode database, obsolet a la 7.3.0 i eliminat a la 8.0.0. L'aplicació el truca a `127.0.0.1` i hi manté un WebSocket obert (`RTE_MODE=inbound`, consulta [Modes](../rte/modes.html)):
 
-* El contenidor `rte` ja no rep `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, i agafa els fitxers de la tasca del
-  volum compartit (`RTE_FILES=local`)
-* El config seed del chart declara una credencial AnsibleForms amb el token i l'adreça, i el runner, `rte_mode: inbound`, que s'hi
-  autentica. Amb el seed del chart, no cal fer res
-* Amb `containers.rte.seedRunner: false`, o un config seed propi (`CONFIG_SEED_PATH`), el runner ja no s'afegeix ell mateix.
-  Declara'l tu mateix, al teu seed o a **Connexions → Runners**: una credencial AnsibleForms amb `http://127.0.0.1:<port>` i el token,
-  i un runner de tipus AnsibleForms amb `rte_mode: inbound` que l'anomeni. Les notes que mostra Helm després de l'actualització expliquen com fer-ho
+* El contenidor `rte` ja no rep `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, i agafa els fitxers de la tasca del volum compartit (`RTE_FILES=local`)
+* El config seed del chart declara una credencial AnsibleForms amb el token i l'adreça, i el runner, `rte_mode: inbound`, que s'hi autentica. Amb el seed del chart, no cal fer res
+* Amb `containers.rte.seedRunner: false`, o un config seed propi (`CONFIG_SEED_PATH`), el runner ja no s'afegeix ell mateix. Declara'l tu mateix, al teu seed o a **Connexions → Runners**: una credencial AnsibleForms amb `http://127.0.0.1:<port>` i el token, i un runner de tipus AnsibleForms amb `rte_mode: inbound` que l'anomeni. Les notes que mostra Helm després de l'actualització expliquen com fer-ho
 
 Des de la 7.3.0 el chart també instal·la un runner independent, amb `runner.enabled` (consulta [Un Runner a Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 

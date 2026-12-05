@@ -131,8 +131,7 @@ A opção de função [**Editar todos os playbooks**](../designer/#limited-desig
 
 Um [runner AnsibleForms](../rte/runner/) recebe o repositório que a tarefa indica, em qualquer um dos seus [modos de ficheiros](../rte/modes.html).
 
-- Com `RTE_FILES=transfer`, o predefinido, a aplicação envia o repositório inteiro que o formulário indica, empacotado, em vez
-  da pasta `playbooks` do primeiro repositório.
+- Com `RTE_FILES=transfer`, o predefinido, a aplicação envia o repositório inteiro que o formulário indica, empacotado, em vez da pasta `playbooks` do primeiro repositório.
 - Com `RTE_FILES=local`, o runner obtém-no do seu próprio clone desse repositório, em `REPO_PATH`.
 
 O runner tem de ser 7.8.0 ou posterior para executar um formulário que indique o seu repositório. Os runners AWX, Semaphore, Rundeck e Jenkins executam os seus próprios modelos e jobs: `playbookRepository` não é uma chave dos seus formulários, e um nó de workflow num desses runners não a tem.
@@ -209,9 +208,7 @@ fields:
 Também corre a partir da raiz, com estes limites, que o `playbookRepository` elimina:
 
 - Só se podia chegar ao primeiro repositório usado para playbooks, por isso a estrutura do Ansible tinha de ser esse.
-- A lista de playbooks do designer mostrava `site.yml`, a partir da pasta `playbooks`, por isso `playbooks/site.yml` era
-  escrito à mão.
-- Com `RTE_FILES=transfer`, o predefinido, o runner recebia só a pasta `playbooks`, por isso `../` não chegava ao
-  `ansible.cfg`, às roles nem aos inventários: só funcionava com `RTE_FILES=local`.
+- A lista de playbooks do designer mostrava `site.yml`, a partir da pasta `playbooks`, por isso `playbooks/site.yml` era escrito à mão.
+- Com `RTE_FILES=transfer`, o predefinido, o runner recebia só a pasta `playbooks`, por isso `../` não chegava ao `ansible.cfg`, às roles nem aos inventários: só funcionava com `RTE_FILES=local`.
 
 Passar um formulário destes para 7.8.0 é substituir `playbookSubPath: ../` por `playbookRepository: <name>`; `playbook` e `__inventory__` ficam como estão.

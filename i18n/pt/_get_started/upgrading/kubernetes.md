@@ -39,13 +39,9 @@ Prepare a atualização para poder voltar atrás se algo correr mal:
 
 O chart 7.3.0 tira o runner ao lado da aplicação, o runner Node até ao chart 7.9.0, do modo base de dados, descontinuado na 7.3.0 e removido na 8.0.0. A aplicação liga-se a ele em `127.0.0.1` e mantém um WebSocket aberto (`RTE_MODE=inbound`, consulte [Modos](../rte/modes.html)):
 
-* O contentor `rte` deixa de receber `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ou `RTE_URL`, e obtém os ficheiros da tarefa a partir
-  do volume partilhado (`RTE_FILES=local`)
-* O config seed do chart declara uma credencial AnsibleForms com o token e o endereço, e o runner, `rte_mode: inbound`, que inicia
-  sessão com ela. Com o seed do chart, não há nada a fazer
-* Com `containers.rte.seedRunner: false`, ou um config seed seu (`CONFIG_SEED_PATH`), o runner deixa de se adicionar a si próprio.
-  Declare-o por si, no seu seed ou em **Ligações → Runners**: uma credencial AnsibleForms com `http://127.0.0.1:<port>` e o token,
-  e um runner do tipo AnsibleForms com `rte_mode: inbound` que a indique. As notas que o Helm imprime depois da atualização mostram como
+* O contentor `rte` deixa de receber `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ou `RTE_URL`, e obtém os ficheiros da tarefa a partir do volume partilhado (`RTE_FILES=local`)
+* O config seed do chart declara uma credencial AnsibleForms com o token e o endereço, e o runner, `rte_mode: inbound`, que inicia sessão com ela. Com o seed do chart, não há nada a fazer
+* Com `containers.rte.seedRunner: false`, ou um config seed seu (`CONFIG_SEED_PATH`), o runner deixa de se adicionar a si próprio. Declare-o por si, no seu seed ou em **Ligações → Runners**: uma credencial AnsibleForms com `http://127.0.0.1:<port>` e o token, e um runner do tipo AnsibleForms com `rte_mode: inbound` que a indique. As notas que o Helm imprime depois da atualização mostram como
 
 Desde a 7.3.0 o chart também instala um runner sozinho, com `runner.enabled` (consulte [Um Runner em Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 

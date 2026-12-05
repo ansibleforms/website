@@ -21,9 +21,7 @@ Formulare in einem Gespräch ausfüllen und starten
 
 Für Administratoren, die ihn einschalten, und für die Benutzer, die mit ihm chatten: Formulare in einem Gespräch ausfüllen und starten.
 
-Eine Chat-Schaltfläche auf jeder Seite öffnet einen
-Assistenten, der das passende Formular findet, nach fehlenden Angaben fragt, die Auswahlmöglichkeiten des Formulars
-als Schaltflächen anbietet und eine Zusammenfassung mit einer Schaltfläche **Starten** zeigt. Ein Job startet erst, wenn der Benutzer darauf klickt.
+Eine Chat-Schaltfläche auf jeder Seite öffnet einen Assistenten, der das passende Formular findet, nach fehlenden Angaben fragt, die Auswahlmöglichkeiten des Formulars als Schaltflächen anbietet und eine Zusammenfassung mit einer Schaltfläche **Starten** zeigt. Ein Job startet erst, wenn der Benutzer darauf klickt.
 
 ---
 
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **Modellaufrufe kommen vom Server**, nie vom Browser, daher bleibt der API-Schlüssel auf dem Server
-  (siehe [Anbieter](providers.html)).
+- **Modellaufrufe kommen vom Server**, nie vom Browser, daher bleibt der API-Schlüssel auf dem Server (siehe [Anbieter](providers.html)).
 - **Das Modell kann nichts starten.** Es bereitet eine einmalige Zusammenfassung vor; Starten prüft sie vor der Ausführung erneut.
 - **Der Benutzer wählt die Ziele.** Auswahlen und erforderliche Namen kommen vom Benutzer, nie vom Modell.
 - **„Ja“ oder „starten“ zu tippen bewirkt nichts.** Nur die Schaltfläche startet einen Job.

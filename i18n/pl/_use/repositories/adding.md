@@ -120,10 +120,8 @@ Od wersji 7.9.0 wyłączone repozytorium zachowuje swoje ustawienia i kopię rob
 
 Wyłącz je przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez **Zapisz**. Gdy jest wyłączone:
 
-- nie jest pobierane: ani według harmonogramu, ani przy starcie, ani przez **Pull wszystkich**, a jego **Pull**, **Push** lub **Resetuj** są odrzucane
-  z komunikatem `The repository '<name>' is disabled`;
-- nic się z niego nie czyta: jego formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe, środowiska uruchomieniowe i
-  obiekty jego typów zastosowania są pomijane, jakby go nie było;
+- nie jest pobierane: ani według harmonogramu, ani przy starcie, ani przez **Pull wszystkich**, a jego **Pull**, **Push** lub **Resetuj** są odrzucane z komunikatem `The repository '<name>' is disabled`;
+- nic się z niego nie czyta: jego formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe, środowiska uruchomieniowe i obiekty jego typów zastosowania są pomijane, jakby go nie było;
 - nic się do niego nie zapisuje: zapis projektanta lub obiektu, który zawiera, jest odrzucany z taką informacją.
 
 Po ponownym włączeniu jest od razu pobierane w tle lub klonowane, jeśli nigdy nie było. Repozytorium dodane jako wyłączone nie jest klonowane, dopóki go nie włączysz.

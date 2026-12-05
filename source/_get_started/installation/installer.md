@@ -64,11 +64,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 The script:
 
 1. Checks that the server runs Linux on amd64 or arm64, and finds `curl` or `wget` and `sha256sum`
-2. Downloads `ansibleforms-installer_linux_<arch>` from the latest release of
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), or of the release `AF_INSTALLER_VERSION` names
+2. Downloads `ansibleforms-installer_linux_<arch>` from the latest release of [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), or of the release `AF_INSTALLER_VERSION` names
 3. Checks it against the release's `checksums.txt`, and uses no download whose checksum differs
-4. Keeps it as `ansibleforms-installer`, in `/usr/local/bin` for root and `~/.local/bin` otherwise, for the upgrades and backups later on.
-   Through sudo, run it by its full path: sudo's `secure_path`, as on Red Hat systems, often leaves out `/usr/local/bin`
+4. Keeps it as `ansibleforms-installer`, in `/usr/local/bin` for root and `~/.local/bin` otherwise, for the upgrades and backups later on. Through sudo, run it by its full path: sudo's `secure_path`, as on Red Hat systems, often leaves out `/usr/local/bin`
 5. Starts it with the flags given, reading the keyboard from the terminal even though the script came through a pipe
 
 Without a terminal, such as in a CI job, the installer runs unattended (see [Unattended](#unattended)).
@@ -392,14 +390,11 @@ A Runner runs the same version as its AnsibleForms: upgrade AnsibleForms first, 
 
 A Runner of 7.2 runs in database mode, deprecated since 7.3.0: its Node runner holds the database settings of AnsibleForms. The installer finds it (see [An existing installation](#an-existing-installation)), and its upgrade moves it to a socket mode under the same runner:
 
-1. It reads the runner's name (`RTE_NAME`) and token (`RTE_TOKEN`) from the old container. When the old runner did not register itself
-   (`RTE_REGISTER=0`), you type the name its runner has under **Connections > Runners**
+1. It reads the runner's name (`RTE_NAME`) and token (`RTE_TOKEN`) from the old container. When the old runner did not register itself (`RTE_REGISTER=0`), you type the name its runner has under **Connections > Runners**
 2. It asks the app's address and the mode, **outbound** by default or inbound, and for inbound the port and this server's address
 3. It shows the plan, then backs up the old compose file and `.env` to `installer-backups`
-4. It writes the installer's Runner layout without the `DB_*` settings. It keeps settings it does not write itself, such as
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, the proxies and the time zone
-5. It starts the new runner, the AnsibleForms runner, beside the old one. The new runner signs in with the runner's own token, and AnsibleForms moves the runner to the
-   new mode itself, **without an approval**: its jobs and the forms that name it are unchanged
+4. It writes the installer's Runner layout without the `DB_*` settings. It keeps settings it does not write itself, such as `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, the proxies and the time zone
+5. It starts the new runner, the AnsibleForms runner, beside the old one. The new runner signs in with the runner's own token, and AnsibleForms moves the runner to the new mode itself, **without an approval**: its jobs and the forms that name it are unchanged
 6. Once the new runner is connected, the old container is stopped and removed
 
 An inbound Runner serves HTTPS with a pinned certificate, as a new one does (see [A Runner](#a-runner)), and the installer prints its certificate fingerprint. When the old runner holds the port the new one needs, it is stopped first, so the Runner is offline until the new one connects. Outbound, the new runner takes a free port on `127.0.0.1` and runs beside the old one without a gap.

@@ -30,13 +30,10 @@ Los workflows siguen la sintaxis y las reglas de AWX, así que un workflow expor
 Los nodos se ejecutan según las reglas de AWX, y las ramas que no dependen unas de otras se ejecutan en paralelo.
 
 - **Un nodo sin padre arranca enseguida**, cuando arranca el workflow.
-- **Un enlace se dispara cuando su nodo ha terminado**: un enlace *si tiene éxito* tras un éxito, un enlace *si falla* tras un fallo,
-  un enlace *siempre* tras cualquiera de los dos. Un nodo cancelado no dispara ninguno de sus enlaces.
-- **Un nodo arranca en cuanto se dispara uno de los enlaces que llegan a él.** Con **Todos los padres deben converger** activado, espera hasta que se hayan
-  disparado todos los enlaces que llegan a él.
+- **Un enlace se dispara cuando su nodo ha terminado**: un enlace *si tiene éxito* tras un éxito, un enlace *si falla* tras un fallo, un enlace *siempre* tras cualquiera de los dos. Un nodo cancelado no dispara ninguno de sus enlaces.
+- **Un nodo arranca en cuanto se dispara uno de los enlaces que llegan a él.** Con **Todos los padres deben converger** activado, espera hasta que se hayan disparado todos los enlaces que llegan a él.
 - **Un nodo que ya no puede arrancar se marca como *no se ejecuta***, igual que los nodos que solo él podía arrancar.
-- **El workflow falla cuando un nodo ha fallado y nada lo gestiona**: ese nodo no tiene ningún enlace *si falla* ni *siempre*.
-  Un fallo que gestiona un enlace no hace fallar el workflow.
+- **El workflow falla cuando un nodo ha fallado y nada lo gestiona**: ese nodo no tiene ningún enlace *si falla* ni *siempre*. Un fallo que gestiona un enlace no hace fallar el workflow.
 
 Un nodo con una condición (`if_extra_var`) que no se cumple se omite. Lo que va después se ejecuta como tras un éxito. Un nodo de aprobación no admite condición: siempre espera una respuesta.
 
@@ -73,8 +70,7 @@ Las extra vars de un nodo vienen de cuatro sitios. Uno de ellos, `extra_data`, s
 - Solo se transmiten los datos globales del playbook: `set_stats` con `per_host: false`, su valor predeterminado.
 - Un nodo de aprobación, un nodo omitido y un nodo de proyecto transmiten lo que les llegó.
 - La salida de un nodo termina con las claves que transmitió, solo por nombre, ya que sus valores pueden ser secretos.
-- El trabajo del nodo guarda sus datos como artefactos (**Mostrar artefactos** en su página), y el trabajo del workflow guarda los datos de todos sus
-  nodos, así que un workflow anidado también los transmite a los nodos posteriores.
+- El trabajo del nodo guarda sus datos como artefactos (**Mostrar artefactos** en su página), y el trabajo del workflow guarda los datos de todos sus nodos, así que un workflow anidado también los transmite a los nodos posteriores.
 - Un nodo que se ejecuta en un runner de AWX transmite del mismo modo los artefactos de su trabajo en AWX.
 ---
 

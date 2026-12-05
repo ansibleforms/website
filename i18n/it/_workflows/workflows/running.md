@@ -53,10 +53,8 @@ Un nome di file da solo viene trovato anche in una sottocartella, quando un solo
 Un job di workflow gira sul server AnsibleForms, e ogni nodo playbook gira come job a sé, figlio del job di workflow come i passi di un modulo multistep: un playbook del designer su un runner AnsibleForms, oppure, per un nodo con un `runner:`, il template o job di quel runner su AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (vedi [Dove gira un nodo](designer.html#where-a-node-runs)). La pagina del job disegna il workflow, in diretta: ogni nodo colorato in base al suo stato, i collegamenti scattati, e i nodi che non verranno eseguiti. I dati in alto indicano il workflow al posto di un playbook.
 
 - **Fai clic su un nodo** terminato per aprirne l'output in una finestra di dialogo.
-- **L'output** contiene l'output di ogni nodo sotto un'intestazione `WORKFLOW NODE [identifier] (status)`, nell'ordine in cui i nodi
-  sono terminati.
-- **Mostra variabili extra** e **Mostra artefatti**, sull'intestazione di ogni nodo nell'output e nella finestra di dialogo aperta dal grafo,
-  mostrano le extravars e gli artefatti propri di quel nodo (`{}` quando non ne ha), come JSON o YAML, con un pulsante Copia.
+- **L'output** contiene l'output di ogni nodo sotto un'intestazione `WORKFLOW NODE [identifier] (status)`, nell'ordine in cui i nodi sono terminati.
+- **Mostra variabili extra** e **Mostra artefatti**, sull'intestazione di ogni nodo nell'output e nella finestra di dialogo aperta dal grafo, mostrano le extravars e gli artefatti propri di quel nodo (`{}` quando non ne ha), come JSON o YAML, con un pulsante Copia.
 
 Le extravars di un nodo contengono ciò che i nodi precedenti gli hanno passato, e i suoi artefatti ciò che il suo playbook ha raccolto con `set_stats`. I due pulsanti seguono le [opzioni di ruolo](../repositories/roles.html#role-options) `showExtravars` e `showArtifacts`. Gli stessi dati si ottengono da `GET /api/v2/job/{id}/node/{nodeId}`, per chiunque possa vedere il job.
 
@@ -89,12 +87,10 @@ Un modulo workflow senza `approval` trattiene comunque il job su un nodo di appr
 
 Dalla 7.7.0 un job di workflow fallito può essere rilanciato dal suo nodo fallito, con i nodi riusciti ripresi. **Rilancia job** nella pagina del job ha allora un caret con **Dal primo nodo**, il rilancio completo, e **Dal nodo fallito**. Il nuovo job passa per la stessa approvazione, la stessa validazione al lancio e gli stessi permessi di qualsiasi [rilancio](../jobs/actions.html#relaunch-a-job):
 
-- **I nodi riusciti** non eseguono nulla. Il grafo li mostra in grigio, *dall'esecuzione precedente*, e l'output ha un banner
-  `WORKFLOW NODE [identifier] (successful) #n carried over` per ciascuno, senza output del nodo da aprire.
+- **I nodi riusciti** non eseguono nulla. Il grafo li mostra in grigio, *dall'esecuzione precedente*, e l'output ha un banner `WORKFLOW NODE [identifier] (successful) #n carried over` per ciascuno, senza output del nodo da aprire.
 - **Ciò che hanno passato** raggiunge ancora i nodi successivi: i loro artefatti `set_stats` sono conservati con il job e passati avanti.
 - **L'esecuzione parte** dal nodo o dai nodi falliti, e prosegue lungo i collegamenti del workflow come farebbe una prima esecuzione.
-- **La pagina del job** mostra **rilancio di #N**, con *nodo fallito* accanto, e il suo output inizia con
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **La pagina del job** mostra **rilancio di #N**, con *nodo fallito* accanto, e il suo output inizia con `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Un job di workflow di AnsibleForms offre **Dal nodo fallito** solo quando vale ciascuna di queste condizioni; altrimenti **Rilancia job** è il pulsante semplice:
 

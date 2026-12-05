@@ -85,8 +85,7 @@ Tutti i job con il loro stato e i loro orari, filtrati per stato dal menu a sini
 
 ## Multistep
 
-Un job multistep, con l'output di ogni passo sotto il job principale. I moduli multistep sono deprecati dalla 7: un
-[workflow](../workflows/) concatena invece playbook, template e approvazioni.
+Un job multistep, con l'output di ogni passo sotto il job principale. I moduli multistep sono deprecati dalla 7: un [workflow](../workflows/) concatena invece playbook, template e approvazioni.
 
 ![Modulo multistep](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Un job multistep, con l'output di ogni passo sotto il job principale. I moduli m
 
 ## Pianificazioni
 
-Pianifica l'esecuzione dei moduli a orari o intervalli precisi. Gli [esempi di cron](../faq.html#which-cron-expressions-can-i-use) elencano espressioni
-comuni, e spiegano in quale fuso orario gira una pianificazione.
+Pianifica l'esecuzione dei moduli a orari o intervalli precisi. Gli [esempi di cron](../faq.html#which-cron-expressions-can-i-use) elencano espressioni comuni, e spiegano in quale fuso orario gira una pianificazione.
 
 ![Pianificazioni](../assets/screenshots/schedules.jpg)

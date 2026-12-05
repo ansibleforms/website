@@ -30,8 +30,7 @@ translated_from: 0e802faf5cbc0df3cd461086dcfb01d51b9fb895
 
 * 它没有在关闭（`stopping`）
 * 数据库有应答（`database unreachable`）
-* schema 存在（`schema not provisioned`）且完整，包含此版本的所有表、列和索引
-  （`schema not upgraded`）；最后这项检查会缓存 30 秒，因此每隔几秒探测一次的开销也很小
+* schema 存在（`schema not provisioned`）且完整，包含此版本的所有表、列和索引（`schema not upgraded`）；最后这项检查会缓存 30 秒，因此每隔几秒探测一次的开销也很小
 
 在 [`BASE_URL`](../customization/server.html#env_BASE_URL) 下时，路径以它开头，例如 `/ansibleforms/api/v2/ready`。AnsibleForms 自带的[运行器](../rte/runner/)，即用 Go 编写的 Runner 或 Node 运行器，在 `/live` 和 `/ready` 上应答相同的探针，但不做 schema 完整性检查；它在关闭时排空作业期间处于未就绪状态，因此不会再有新作业发给它。出站运行器在与控制器的套接字建立之前也处于未就绪状态（`not connected to the controller`）。以 `AF_ROLE=worker` 启动的进程没有 Web 界面：它只应答 `/api/v2/version` 和用于容器健康检查的 `/health`。各种角色参见 [扩展](scaling.html)。
 

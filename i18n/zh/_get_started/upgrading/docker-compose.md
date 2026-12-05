@@ -28,13 +28,7 @@ docker-compose 项目运行三个容器：MySQL（`mysqldb`）、AnsibleForms（
 * 在 **设置 → 备份** 下 **进行备份**。新版本会在首次启动时升级数据库 schema。
 * **阅读 [更新日志](../changelog)** 中从您的版本到新版本之间的各个版本。
 * **要迁移到新的主版本？** 请先遵循 [升级到 v7](../upgrade-7.html)。
-* **从 6.5 升级？** 6.x 项目（位于其 `v6` 分支）没有 `rte` 容器。请把您的项目副本更新到
-  其 `main` 分支，保留您的 `.env` 设置和 `data` 文件夹，使 `docker-compose.yml` 包含 `rte`
-  服务。该 compose 文件设置了 `CONFIG_SEED_PATH`，而 6.x 的 `data` 文件夹中没有 `seed.yaml`：请从
-  仓库复制 `data/seed.yaml`，并像仓库的 `.env` 那样在您的 `.env` 中添加 `RTE_TOKEN`（至少 16 个字符）。缺少它们时，
-  应用会拒绝启动。7 的镜像以 uid 1000 而不是 root 运行：请执行一次
-  `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`，把 `data` 文件夹交给该用户，MySQL 的文件则留给 MySQL。
-  `data/ssh` 文件夹现在挂载到 `/home/node/.ssh`，而不是 `/root/.ssh`。
+* **从 6.5 升级？** 6.x 项目（位于其 `v6` 分支）没有 `rte` 容器。请把您的项目副本更新到其 `main` 分支，保留您的 `.env` 设置和 `data` 文件夹，使 `docker-compose.yml` 包含 `rte` 服务。该 compose 文件设置了 `CONFIG_SEED_PATH`，而 6.x 的 `data` 文件夹中没有 `seed.yaml`：请从仓库复制 `data/seed.yaml`，并像仓库的 `.env` 那样在您的 `.env` 中添加 `RTE_TOKEN`（至少 16 个字符）。缺少它们时，应用会拒绝启动。7 的镜像以 uid 1000 而不是 root 运行：请执行一次 `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`，把 `data` 文件夹交给该用户，MySQL 的文件则留给 MySQL。 `data/ssh` 文件夹现在挂载到 `/home/node/.ssh`，而不是 `/root/.ssh`。
 * **从 7.2 升级？** 请同时更新 `docker-compose.yml` 和 `data/seed.yaml`：先参见 [从 7.2 到 7.3](#from-72-to-73)。
 * **从 7.8 升级？** 运行器在各自独立的容器中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
 

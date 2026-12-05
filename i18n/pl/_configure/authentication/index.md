@@ -40,10 +40,8 @@ Integracje, które mają tokeny swoich użytkowników od dostawcy OpenID Connect
 
 Strona logowania ma formularz z nazwą użytkownika i hasłem oraz po jednym przycisku dla każdego włączonego dostawcy logowania jednokrotnego:
 
-- **Nazwa użytkownika i hasło** są najpierw sprawdzane wśród użytkowników lokalnych. Dopiero gdy żaden lokalny użytkownik nie ma tej nazwy, a LDAP
-  jest włączony, sprawdzany jest katalog. Lokalny użytkownik z błędnym hasłem zostaje odrzucony bez pytania LDAP.
-- **Przyciski Entra ID i OpenID** pojawiają się pod **Zaloguj się**, gdy taki dostawca jest włączony. Przekierowują przeglądarkę do
-  dostawcy i z powrotem; żadne hasło nie trafia do AnsibleForms.
+- **Nazwa użytkownika i hasło** są najpierw sprawdzane wśród użytkowników lokalnych. Dopiero gdy żaden lokalny użytkownik nie ma tej nazwy, a LDAP jest włączony, sprawdzany jest katalog. Lokalny użytkownik z błędnym hasłem zostaje odrzucony bez pytania LDAP.
+- **Przyciski Entra ID i OpenID** pojawiają się pod **Zaloguj się**, gdy taki dostawca jest włączony. Przekierowują przeglądarkę do dostawcy i z powrotem; żadne hasło nie trafia do AnsibleForms.
 
 Naraz może być włączony tylko jeden dostawca Entra ID i jeden dostawca OIDC: włączenie jednego wyłącza pozostałych tego samego typu. Nieudane logowanie nazwą użytkownika i hasłem zawsze pokazuje ten sam ogólny komunikat; przyczyna jest w dzienniku serwera i w dzienniku audytu.
 

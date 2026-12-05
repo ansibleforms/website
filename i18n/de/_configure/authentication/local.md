@@ -34,8 +34,7 @@ Ein lokaler Benutzer, der sich mit dem öffentlich bekannten Standardpasswort `A
 Eine Änderung von `ADMIN_USERNAME` nach dem ersten Start legt einen zweiten Admin-Benutzer mit diesem Namen an; der alte bleibt erhalten.
 
 {: .warning }
-> `REINIT_ADMIN=1` setzt das Passwort bei **jedem** Start zurück, solange es gesetzt ist. Verwenden Sie es, um ein verlorenes Admin-Passwort wiederherzustellen,
-> entfernen Sie es dann und starten Sie neu.
+> `REINIT_ADMIN=1` setzt das Passwort bei **jedem** Start zurück, solange es gesetzt ist. Verwenden Sie es, um ein verlorenes Admin-Passwort wiederherzustellen, entfernen Sie es dann und starten Sie neu.
 
 ---
 
@@ -64,8 +63,7 @@ Eine Gruppe, die noch Benutzer hat, kann nicht gelöscht werden: Entfernen Sie z
 Der Tab **Details** der Benutzerseite hat einen Schalter **Anmeldung erlauben**, der auch als **Anmeldung sperren** und **Anmeldung erlauben** im Menü der Zeile in der Benutzerliste angeboten wird. Er existiert gleichermaßen für lokale Benutzer und für LDAP- und SSO-Benutzer:
 
 - **Ein**: Der Benutzer meldet sich wie gewohnt an.
-- **Aus**: Die Sitzungen des Benutzers enden sofort und jede Anmeldung wird abgewiesen, bis ein Admin den Schalter wieder einschaltet. Die Seite
-  fragt vorher nach einer Bestätigung.
+- **Aus**: Die Sitzungen des Benutzers enden sofort und jede Anmeldung wird abgewiesen, bis ein Admin den Schalter wieder einschaltet. Die Seite fragt vorher nach einer Bestätigung.
 
 Der Schalter lässt sich für den Benutzer `admin`, den Weg zurück ins System, nicht ausschalten, und ein Admin kann ihn auch nicht für sein eigenes Konto ausschalten. Die Seite eines LDAP- oder SSO-Benutzers hat außerdem **Sitzungen beenden**, das den Benutzer überall abmeldet, ohne ihn zu sperren.
 

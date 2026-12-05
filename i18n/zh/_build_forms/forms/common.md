@@ -14,8 +14,7 @@ translated_from: 1ffe59aff3b521820a721741cb193ae44b6a0b53
 
 ---
 
-这些属性适用于**所有表单类型**： `ansible` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、
-`workflow` 、 `multistep` （已弃用）和 `subform` 。
+这些属性适用于**所有表单类型**： `ansible` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `workflow` 、 `multistep` （已弃用）和 `subform` 。
 
 其他所有属性都是特定于类型的，记录在相应表单类型的页面中。
 

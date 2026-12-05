@@ -30,8 +30,7 @@ Ein Prozess ist bereit, wenn all das zutrifft:
 
 * er fährt nicht gerade herunter (`stopping`)
 * die Datenbank antwortet (`database unreachable`)
-* das Schema existiert (`schema not provisioned`) und ist vollständig, mit jeder Tabelle, jeder Spalte und jedem Index dieser Version
-  (`schema not upgraded`); diese letzte Prüfung wird 30 Sekunden zwischengespeichert, sodass eine Probe alle paar Sekunden günstig bleibt
+* das Schema existiert (`schema not provisioned`) und ist vollständig, mit jeder Tabelle, jeder Spalte und jedem Index dieser Version (`schema not upgraded`); diese letzte Prüfung wird 30 Sekunden zwischengespeichert, sodass eine Probe alle paar Sekunden günstig bleibt
 
 Unter einer [`BASE_URL`](../customization/server.html#env_BASE_URL) beginnen die Pfade mit ihr, zum Beispiel `/ansibleforms/api/v2/ready`. Der eigene [Runner](../rte/runner/) von AnsibleForms, der Runner in Go oder der Node-Runner, beantwortet dieselben Probes unter `/live` und `/ready`, ohne die Prüfung der Vollständigkeit des Schemas; er ist nicht bereit, während er beim Herunterfahren seine Jobs abarbeitet, sodass ihm kein neuer Job gesendet wird. Ein ausgehender Runner ist außerdem nicht bereit (`not connected to the controller`), bis sein Socket zum Controller offen ist. Ein mit `AF_ROLE=worker` gestarteter Prozess hat keine Weboberfläche: Er beantwortet nur `/api/v2/version` und `/health` für seinen Container-Healthcheck. Die Rollen finden Sie unter [Skalierung](scaling.html).
 

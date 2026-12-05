@@ -32,10 +32,7 @@ approval:
     - approvers-teams
 ```
 
-- Los canales de chat y de webhook reciben un mensaje breve (el formulario, el trabajo, qué ha pasado) con un enlace al trabajo; en una
-  aprobación, la página del trabajo es donde se aprueba o se rechaza.
-- Un canal de **correo** de la lista envía el correo habitual a `recipients` (las direcciones de `notifications` de una aprobación) a través
-  de ese servidor en lugar del predeterminado.
+- Los canales de chat y de webhook reciben un mensaje breve (el formulario, el trabajo, qué ha pasado) con un enlace al trabajo; en una aprobación, la página del trabajo es donde se aprueba o se rechaza.
+- Un canal de **correo** de la lista envía el correo habitual a `recipients` (las direcciones de `notifications` de una aprobación) a través de ese servidor en lugar del predeterminado.
 - Un nombre que no existe, o un canal de chat o de webhook desactivado, se omite y se indica en el log.
-- Un canal de **correo** desactivado no se omite: el correo sale por el canal de correo predeterminado, y el
-  log lo indica.
+- Un canal de **correo** desactivado no se omite: el correo sale por el canal de correo predeterminado, y el log lo indica.

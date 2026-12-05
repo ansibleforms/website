@@ -49,17 +49,11 @@ Um mehr Benutzer zu bedienen oder den Ausfall eines Knotens zu überstehen, teil
 
 Die Knoten stimmen sich über die Datenbank und ein gemeinsames Volume miteinander ab:
 
-* **Die Datenbank** : die Jobs, die Worker-Sperre, die Designer-Sperre, die Liste der Knoten, die Runner-Leases (welcher Controller-Knoten den
-  Socket jedes Runners hält) und die Änderungsmeldungen, die die Caches jedes Knotens aktuell halten. Anmeldedaten, ein Runner oder ein Zeitplan, auf
-  einem Knoten bearbeitet, gelten innerhalb von 5 Sekunden auf allen
-* **Das persistente Volume** (`/app/dist/persistent`) : Formulare, die Konfiguration, Repositories, Uploads, Backups und die verwaltete `.env`.
-  Jeder Controller-Knoten und der Worker hängen dasselbe ein, mit Lese- und Schreibzugriff
+* **Die Datenbank** : die Jobs, die Worker-Sperre, die Designer-Sperre, die Liste der Knoten, die Runner-Leases (welcher Controller-Knoten den Socket jedes Runners hält) und die Änderungsmeldungen, die die Caches jedes Knotens aktuell halten. Anmeldedaten, ein Runner oder ein Zeitplan, auf einem Knoten bearbeitet, gelten innerhalb von 5 Sekunden auf allen
+* **Das persistente Volume** (`/app/dist/persistent`) : Formulare, die Konfiguration, Repositories, Uploads, Backups und die verwaltete `.env`. Jeder Controller-Knoten und der Worker hängen dasselbe ein, mit Lese- und Schreibzugriff
 * **Der ssh-Ordner** (`/home/node/.ssh`) : der Schlüssel und die bekannten Hosts für Git über SSH; der Worker erzeugt den Schlüssel bei seinem ersten Start
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : auf jedem Controller-Knoten gleich, sonst wird ein von einem
-  Knoten signiertes Token vom nächsten abgewiesen. Ein Controller-Knoten verweigert ohne es den Start
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : auf jedem Controller-Knoten und Worker gleich, sonst können
-  von einem gespeicherte Anmeldedaten von einem anderen nicht gelesen werden. Ein Runner in einem Socket-Modus liest es nie; nur ein Node-Runner im veralteten Datenbankmodus,
-  der sich selbst registriert, braucht es
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : auf jedem Controller-Knoten gleich, sonst wird ein von einem Knoten signiertes Token vom nächsten abgewiesen. Ein Controller-Knoten verweigert ohne es den Start
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : auf jedem Controller-Knoten und Worker gleich, sonst können von einem gespeicherte Anmeldedaten von einem anderen nicht gelesen werden. Ein Runner in einem Socket-Modus liest es nie; nur ein Node-Runner im veralteten Datenbankmodus, der sich selbst registriert, braucht es
 
 Geben Sie außerdem jedem Container denselben Datenbankbenutzer: Ein wartender Worker kann die Sitzung eines toten nur beenden, wenn es seine eigene ist.
 
@@ -89,12 +83,9 @@ Aktualisieren Sie **zuerst den Worker**, dann die Controller-Knoten. Der Worker 
 
 Einige Dinge bleiben bei einem Knoten:
 
-* **Der Chat-Assistent** hält seine Unterhaltungen im Speicher eines Controller-Knotens: Verwenden Sie Sticky Sessions am Load Balancer (nginx
-  `ip_hash`) oder einen einzigen Controller-Knoten
-* **Protokolle** bleiben in jedem Container. Legen Sie [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) außerhalb des gemeinsamen Volumes ab, da mehrere
-  Prozesse, die eine Datei rotieren, Zeilen verlieren. Der Protokoll-Viewer zeigt das Protokoll des antwortenden Knotens, sammeln Sie die Protokolle also zentral
-* **Einstellungen**, die auf den Einstellungsseiten geändert werden, werden in die verwaltete `.env` auf dem gemeinsamen Volume geschrieben und gelten auf jedem Knoten; die,
-  die einen Neustart brauchen, brauchen ihn auf jedem Knoten
+* **Der Chat-Assistent** hält seine Unterhaltungen im Speicher eines Controller-Knotens: Verwenden Sie Sticky Sessions am Load Balancer (nginx `ip_hash`) oder einen einzigen Controller-Knoten
+* **Protokolle** bleiben in jedem Container. Legen Sie [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) außerhalb des gemeinsamen Volumes ab, da mehrere Prozesse, die eine Datei rotieren, Zeilen verlieren. Der Protokoll-Viewer zeigt das Protokoll des antwortenden Knotens, sammeln Sie die Protokolle also zentral
+* **Einstellungen**, die auf den Einstellungsseiten geändert werden, werden in die verwaltete `.env` auf dem gemeinsamen Volume geschrieben und gelten auf jedem Knoten; die, die einen Neustart brauchen, brauchen ihn auf jedem Knoten
 
 ---
 

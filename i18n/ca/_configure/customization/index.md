@@ -26,12 +26,9 @@ AnsibleForms s'ajusta amb variables d'entorn, tant si s'executa amb Docker Compo
 
 El servidor llegeix cada variable de la primera d'aquestes fonts que la defineix, així que un valor més amunt a la llista sempre guanya:
 
-1. **L'entorn del procés**: `environment:` i `env_file:` a docker-compose (el `.env` del projecte es passa així),
-   `env` i `envFrom` a Kubernetes, o la shell que arrenca `node`.
-2. **`persistent/.env`**, el fitxer que escriuen les pàgines de configuració (`data/.env` al projecte docker-compose, un altre camí amb
-   `MANAGED_ENV_PATH`). Es llegeix a cada arrencada, també en producció, i mai no sobreescriu una variable que ja està definida.
-3. **`server/.env.<NODE_ENV>`**, per exemple `.env.development`. Només es llegeix quan `NODE_ENV` no és `production` (o amb
-   `FORCE_DOTENV=1`), a la pràctica quan s'executa [des del codi font](../installation/from-source.html) en mode de desenvolupament.
+1. **L'entorn del procés**: `environment:` i `env_file:` a docker-compose (el `.env` del projecte es passa així), `env` i `envFrom` a Kubernetes, o la shell que arrenca `node`.
+2. **`persistent/.env`**, el fitxer que escriuen les pàgines de configuració (`data/.env` al projecte docker-compose, un altre camí amb `MANAGED_ENV_PATH`). Es llegeix a cada arrencada, també en producció, i mai no sobreescriu una variable que ja està definida.
+3. **`server/.env.<NODE_ENV>`**, per exemple `.env.development`. Només es llegeix quan `NODE_ENV` no és `production` (o amb `FORCE_DOTENV=1`), a la pràctica quan s'executa [des del codi font](../installation/from-source.html) en mode de desenvolupament.
 4. **El valor predeterminat integrat**, que apareix a les taules de cada grup.
 
 Les pàgines de configuració, a **Configuració > General**, mostren el valor vigent i desen els canvis a `persistent/.env`. Moltes variables s'apliquen tan bon punt es desen; les altres es desen però necessiten un reinici, i la pàgina les llista després de desar. Una variable definida a l'entorn del procés no s'hi pot canviar: la pàgina la mostra com a *Definit a l'entorn, així que no es pot canviar aquí.* Algunes variables, com ara `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, no es poden canviar mai des de la pàgina.

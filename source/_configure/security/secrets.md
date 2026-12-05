@@ -48,16 +48,10 @@ When the stored secrets were encrypted with a key that is neither, nothing is ch
 
 A sign-in returns a short-lived access token and a longer refresh token, which the browser uses to get a new pair:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` by default. Shorter
-  limits the use of an intercepted token.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` by
-  default. This is how long an idle browser stays signed in.
-* The `allowApiTokens` role option lets a user request an API token valid for a number of days, and
-  `extendedTokenExpiration` adds one that never expires. Grant them only to roles that need API access from scripts.
-  On the [profile page](../profile/api-token.html) a token is made from a browser session that signed in at most 10 minutes
-  ago, and never from another API token. A token that never expires lives 50 years, and the events below still end it.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` by default. The longest an API
-  token lives: a longer request is cut to it.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` by default. Shorter limits the use of an intercepted token.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` by default. This is how long an idle browser stays signed in.
+* The `allowApiTokens` role option lets a user request an API token valid for a number of days, and `extendedTokenExpiration` adds one that never expires. Grant them only to roles that need API access from scripts. On the [profile page](../profile/api-token.html) a token is made from a browser session that signed in at most 10 minutes ago, and never from another API token. A token that never expires lives 50 years, and the events below still end it.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` by default. The longest an API token lives: a longer request is cut to it.
 
 A token is a signed JWT, but the server also keeps a list of revoked tokens, shared by every app node, so a token can end before it expires:
 

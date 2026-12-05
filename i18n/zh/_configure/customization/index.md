@@ -26,12 +26,9 @@ translated_from: 71e43658efadd139359a85ea5e655c7b54700809
 
 服务器从以下来源中第一个设置了该变量的来源读取每个变量，因此列表中位置靠前的值始终优先：
 
-1. **进程环境**：docker-compose 中的 `environment:` 和 `env_file:`（项目的 `.env` 就是这样传入的），
-   Kubernetes 上的 `env` 和 `envFrom`，或者启动 `node` 的 shell。
-2. **`persistent/.env`**，即设置页面写入的文件（在 docker-compose 项目中为 `data/.env`，使用
-   `MANAGED_ENV_PATH` 时为其他路径）。每次启动时都会读取，生产环境中也是如此，并且它永远不会覆盖已经设置的变量。
-3. **`server/.env.<NODE_ENV>`**，例如 `.env.development`。仅当 `NODE_ENV` 不是 `production` 时（或设置了
-   `FORCE_DOTENV=1` 时）读取，实际上就是在开发模式下 [从源码](../installation/from-source.html) 运行时。
+1. **进程环境**：docker-compose 中的 `environment:` 和 `env_file:`（项目的 `.env` 就是这样传入的），Kubernetes 上的 `env` 和 `envFrom`，或者启动 `node` 的 shell。
+2. **`persistent/.env`**，即设置页面写入的文件（在 docker-compose 项目中为 `data/.env`，使用 `MANAGED_ENV_PATH` 时为其他路径）。每次启动时都会读取，生产环境中也是如此，并且它永远不会覆盖已经设置的变量。
+3. **`server/.env.<NODE_ENV>`**，例如 `.env.development`。仅当 `NODE_ENV` 不是 `production` 时（或设置了 `FORCE_DOTENV=1` 时）读取，实际上就是在开发模式下 [从源码](../installation/from-source.html) 运行时。
 4. **内置默认值**，显示在每组的表格中。
 
 **设置 > 常规** 下的设置页面显示当前生效的值，并将更改保存到 `persistent/.env`。许多变量保存后立即生效；其他变量会被保存但需要重启，页面会在保存后列出它们。在进程环境中设置的变量无法在那里修改：页面会将其显示为 *已在环境变量中设置，因此无法在此处更改。*少数变量，例如 `ENCRYPTION_SECRET` 和 `ACCESS_TOKEN_SECRET`，永远无法通过页面修改。

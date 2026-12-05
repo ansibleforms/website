@@ -26,8 +26,7 @@ Des de la 7.3.0 cada versió té una pàgina pròpia, a `/settings/disclaimer/<v
 | **Detalls** | El títol, el text i el text de la casella, i l'interruptor **Activat**, que es desa a l'instant |
 | **Acceptacions** | Qui ha acceptat aquesta versió, vegeu [Acceptacions](acceptances.html) |
 
-**Previsualització** mostra el diàleg tal com el veuran els usuaris, i **Suprimeix** elimina la versió juntament amb les seves acceptacions. El quadre de cerca
-de sobre les pestanyes cerca a totes dues alhora: els camps que coincideixen a **Detalls** i les files que coincideixen a **Acceptacions**.
+**Previsualització** mostra el diàleg tal com el veuran els usuaris, i **Suprimeix** elimina la versió juntament amb les seves acceptacions. El quadre de cerca de sobre les pestanyes cerca a totes dues alhora: els camps que coincideixen a **Detalls** i les files que coincideixen a **Acceptacions**.
 
 ---
 

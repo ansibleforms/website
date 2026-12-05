@@ -53,10 +53,8 @@ Ein bloßer Dateiname wird auch in einem Unterordner gefunden, wenn nur eine Dat
 Ein Workflow-Job läuft auf dem AnsibleForms-Server, und jeder Playbook-Knoten läuft als eigener Job, ein Kind des Workflow-Jobs, so wie die Schritte eines mehrstufigen Formulars: ein Playbook des Designers auf einem AnsibleForms-Runner oder, bei einem Knoten mit `runner:`, die Vorlage oder der Job dieses Runners auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins (siehe [Wo ein Knoten läuft](designer.html#where-a-node-runs)). Die Seite des Jobs zeichnet den Workflow live: jeden Knoten nach seinem Status eingefärbt, die Verbindungen, die ausgelöst haben, und die Knoten, die nicht laufen werden. Die Angaben oben nennen den Workflow anstelle eines Playbooks.
 
 - **Klicken Sie auf einen beendeten Knoten**, um seine Ausgabe in einem Dialog zu öffnen.
-- **Die Ausgabe** enthält die Ausgabe jedes Knotens unter einem Banner `WORKFLOW NODE [identifier] (status)`, in der Reihenfolge, in der die Knoten
-  beendet wurden.
-- **Extra-Variablen anzeigen** und **Artefakte anzeigen**, im Kopf jedes Knotens in der Ausgabe und im Dialog, der aus dem Graph geöffnet wird,
-  zeigen die eigenen Extravars und Artefakte dieses Knotens (`{}`, wenn er keine hat), als JSON oder YAML, mit einer Schaltfläche Kopieren.
+- **Die Ausgabe** enthält die Ausgabe jedes Knotens unter einem Banner `WORKFLOW NODE [identifier] (status)`, in der Reihenfolge, in der die Knoten beendet wurden.
+- **Extra-Variablen anzeigen** und **Artefakte anzeigen**, im Kopf jedes Knotens in der Ausgabe und im Dialog, der aus dem Graph geöffnet wird, zeigen die eigenen Extravars und Artefakte dieses Knotens (`{}`, wenn er keine hat), als JSON oder YAML, mit einer Schaltfläche Kopieren.
 
 Die Extravars eines Knotens enthalten, was die Knoten vor ihm weitergegeben haben, und seine Artefakte, was sein Playbook mit `set_stats` gesammelt hat. Die beiden Schaltflächen folgen den [Rollenoptionen](../repositories/roles.html#role-options) `showExtravars` und `showArtifacts`. Dieselben Daten liefert `GET /api/v2/job/{id}/node/{nodeId}`, für jeden, der den Job sehen darf.
 
@@ -89,12 +87,10 @@ Ein Workflow-Formular ohne `approval` hält den Job an einem Genehmigungsknoten 
 
 Ab 7.7.0 kann ein fehlgeschlagener Workflow-Job ab seinem fehlgeschlagenen Knoten neu gestartet werden, die erfolgreichen Knoten übernommen. **Job neu starten** auf der Seite des Jobs hat dann einen Pfeil mit **Ab dem ersten Knoten**, dem vollständigen Neustart, und **Ab dem fehlgeschlagenen Knoten**. Der neue Job durchläuft dieselbe Genehmigung, Start-Validierung und dieselben Berechtigungen wie jeder [Neustart](../jobs/actions.html#relaunch-a-job):
 
-- **Die erfolgreichen Knoten** führen nichts aus. Der Graph zeigt sie ausgegraut, *aus dem vorherigen Lauf*, und die Ausgabe hat für jeden ein Banner
-  `WORKFLOW NODE [identifier] (successful) #n carried over`, ohne Knotenausgabe zum Öffnen.
+- **Die erfolgreichen Knoten** führen nichts aus. Der Graph zeigt sie ausgegraut, *aus dem vorherigen Lauf*, und die Ausgabe hat für jeden ein Banner `WORKFLOW NODE [identifier] (successful) #n carried over`, ohne Knotenausgabe zum Öffnen.
 - **Was sie weitergaben**, erreicht weiterhin die Knoten danach: Ihre `set_stats`-Artefakte werden mit dem Job gespeichert und weitergereicht.
 - **Der Lauf beginnt** beim fehlgeschlagenen Knoten (oder den fehlgeschlagenen Knoten) und folgt den Links des Workflows wie ein erster Lauf.
-- **Die Seite des Jobs** zeigt **Neustart von #N** mit *fehlgeschlagener Knoten* daneben, und ihre Ausgabe beginnt mit
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **Die Seite des Jobs** zeigt **Neustart von #N** mit *fehlgeschlagener Knoten* daneben, und ihre Ausgabe beginnt mit `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Ein AnsibleForms-Workflow-Job bietet **Ab dem fehlgeschlagenen Knoten** nur an, wenn alle diese Bedingungen gelten; sonst ist **Job neu starten** die einfache Schaltfläche:
 

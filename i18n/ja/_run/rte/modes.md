@@ -39,15 +39,10 @@ translated_from: f0b3816437b7a99db9cd15afdcc1e88d87a52fa3
 
 ランナーが接続を開くので、着信接続をまったく受け付けないネットワークからでも動作します。
 
-* **ソケット** ：ランナーは、 `CONTROLLER_URL` に `/api/v2/rte/socket` を付けたアドレスに、 `wss://` （ `http://` のアドレスでは `ws://` ）で、
-  自分の `RTE_TOKEN` とランナーの名前 [`RTE_NAME`](../customization/server.html#env_RTE_NAME) を付けて接続します。ソケットが切れると再接続します
-* **初回** ：参加を申請し、そのランナーは **接続 > ランナー** で、接続はしているもののジョブのない状態で管理者の承認を待ちます
-  （ [参加の申請](../runners/list.html#asking-to-join) を参照）。参加トークン
-  [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) があればすぐに承認されます。以降は自分のトークンでサインインします
-* **ネットワーク** ：ランナーのゾーンからコントローラーへ、コントローラーのポートでのみ通信します。 `HTTPS_PROXY` の指定があればプロキシを経由します。コントローラーの前にある
-  リバースプロキシは、そのパスで WebSocket を通す必要があります（ [ランナーの WebSocket](../production/reverse-proxy.html#runner-websockets) を参照）
-* **証明書** ：コントローラーの証明書が検証されます。プライベート CA は `NODE_EXTRA_CA_CERTS` で指定するか、信頼できる一つのネットワークの中でだけ
-  [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) で検証をオフにします
+* **ソケット** ：ランナーは、 `CONTROLLER_URL` に `/api/v2/rte/socket` を付けたアドレスに、 `wss://` （ `http://` のアドレスでは `ws://` ）で、自分の `RTE_TOKEN` とランナーの名前 [`RTE_NAME`](../customization/server.html#env_RTE_NAME) を付けて接続します。ソケットが切れると再接続します
+* **初回** ：参加を申請し、そのランナーは **接続 > ランナー** で、接続はしているもののジョブのない状態で管理者の承認を待ちます（ [参加の申請](../runners/list.html#asking-to-join) を参照）。参加トークン [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) があればすぐに承認されます。以降は自分のトークンでサインインします
+* **ネットワーク** ：ランナーのゾーンからコントローラーへ、コントローラーのポートでのみ通信します。 `HTTPS_PROXY` の指定があればプロキシを経由します。コントローラーの前にあるリバースプロキシは、そのパスで WebSocket を通す必要があります（ [ランナーの WebSocket](../production/reverse-proxy.html#runner-websockets) を参照）
+* **証明書** ：コントローラーの証明書が検証されます。プライベート CA は `NODE_EXTRA_CA_CERTS` で指定するか、信頼できる一つのネットワークの中でだけ [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) で検証をオフにします
 * **ランナー** ：アドレスは不要なので、AnsibleForms 認証情報はトークンだけを保持します
 * **準備完了** ：コントローラーへのソケットが開くまで、 `/ready` は `503` を返します
 
@@ -74,10 +69,8 @@ Docker Compose プロジェクト、Helm チャート、インストーラーの
 
 7.0 から 7.2 のランナーです。コントローラーが HTTP でその API を呼び出し、ランナーはデータベースでジョブを受け取り、そこに出力を書き込み、 [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) で自分のランナーの行を最新に保ちます。手順の違いは [データベースモード](run.html#database-mode-deprecated) で説明しています。7.x では起動のたびに警告を出しつつ引き続き動作し、8.0.0 で削除されます。こうしたランナーをソケットモードに移すには、 **接続 > ランナー** のその項目とトークンはそのままにします。
 
-1. [構成シード](../seed/) のランナーの場合：まずシードでそのランナーに `rte_mode: outbound` または `rte_mode: inbound` を設定します（インバウンドの場合は、
-   認証情報の `url` にコントローラーが接続するアドレスを指定します）。シードで管理された項目はランナーが自分で変更することはできません
-2. ランナーで、 `CONTROLLER_URL` とともに `RTE_MODE=outbound` を、または `RTE_MODE=inbound` （一度だけの登録の呼び出しを行うなら `CONTROLLER_URL` と `RTE_URL` も）を設定し、
-   [`RTE_NAME`](../customization/server.html#env_RTE_NAME) を **接続 > ランナー** でのランナーの名前に設定します。 `RTE_TOKEN` はそのままにします
+1. [構成シード](../seed/) のランナーの場合：まずシードでそのランナーに `rte_mode: outbound` または `rte_mode: inbound` を設定します（インバウンドの場合は、認証情報の `url` にコントローラーが接続するアドレスを指定します）。シードで管理された項目はランナーが自分で変更することはできません
+2. ランナーで、 `CONTROLLER_URL` とともに `RTE_MODE=outbound` を、または `RTE_MODE=inbound` （一度だけの登録の呼び出しを行うなら `CONTROLLER_URL` と `RTE_URL` も）を設定し、 [`RTE_NAME`](../customization/server.html#env_RTE_NAME) を **接続 > ランナー** でのランナーの名前に設定します。 `RTE_TOKEN` はそのままにします
 3. 環境から `DB_*` と `ENCRYPTION_SECRET` 、そしてデータベースモードだけが読み込む `RTE_REGISTER` を削除し、再起動します
 
 アップグレードしたランナーが項目の名前とトークンでサインインすると、コントローラーは承認なしにすぐにその項目をランナーのモードに移し、 *Runner '&lt;name&gt;' moved from database mode to outbound: its runner signed in with the runner's own token* とログに記録します。その項目はもはやランナーが登録した行ではないので、古いコンテナーが応答しなくなってもワーカーが削除することはありません。データベースモードのままの構成シードのランナーは、代わりに *runner '&lt;name&gt;' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed ..., then restart this runner* として拒否されます。これに参加トークンは使わないでください。参加トークンは、すでに承認されたランナーでは拒否されます。 `CONTROLLER_URL` のないインバウンドのランナーは呼び出しを行いません。代わりに **接続 > ランナー** でその **モード** を **インバウンド** に設定すると、コントローラーが接続します。 [インストーラー](../installation/installer.html#a-72-runner) は、この方法で 7.2 のランナーをアップグレードします。

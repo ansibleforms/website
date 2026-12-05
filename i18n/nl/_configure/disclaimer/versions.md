@@ -26,8 +26,7 @@ Vanaf 7.3.0 heeft elke versie een eigen pagina, op `/settings/disclaimer/<versio
 | **Details** | De titel, de tekst en het label van het selectievakje, en de schakelaar **Ingeschakeld**, die meteen wordt opgeslagen |
 | **Acceptaties** | Wie deze versie accepteerde, zie [Acceptaties](acceptances.html) |
 
-**Voorbeeld** toont het dialoogvenster zoals gebruikers het zullen zien, en **Verwijderen** verwijdert de versie met haar acceptaties. Het zoekvak boven de
-tabbladen doorzoekt beide tegelijk: de overeenkomende velden onder **Details** en de overeenkomende rijen onder **Acceptaties**.
+**Voorbeeld** toont het dialoogvenster zoals gebruikers het zullen zien, en **Verwijderen** verwijdert de versie met haar acceptaties. Het zoekvak boven de tabbladen doorzoekt beide tegelijk: de overeenkomende velden onder **Details** en de overeenkomende rijen onder **Acceptaties**.
 
 ---
 

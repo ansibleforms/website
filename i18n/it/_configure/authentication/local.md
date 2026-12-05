@@ -34,8 +34,7 @@ Un utente locale che accede con la password predefinita pubblica `AnsibleForms!1
 Cambiare `ADMIN_USERNAME` dopo il primo avvio crea un secondo utente admin con quel nome; quello vecchio resta.
 
 {: .warning }
-> `REINIT_ADMIN=1` reimposta la password a **ogni** avvio finché è impostata. Usala per recuperare una password dell'admin persa,
-> poi rimuovila e riavvia.
+> `REINIT_ADMIN=1` reimposta la password a **ogni** avvio finché è impostata. Usala per recuperare una password dell'admin persa, poi rimuovila e riavvia.
 
 ---
 
@@ -64,8 +63,7 @@ Un gruppo che ha ancora utenti non si può eliminare: rimuovi prima i suoi utent
 La scheda **Dettagli** della pagina di un utente ha un interruttore **Consenti accesso**, offerto anche come **Blocca accesso** e **Consenti accesso** nel menu di riga della lista degli utenti. Esiste allo stesso modo per gli utenti locali e per gli utenti LDAP e SSO:
 
 - **Attivo**: l'utente accede come al solito.
-- **Disattivo**: le sessioni dell'utente terminano subito e ogni accesso viene rifiutato, finché un admin non lo riattiva. La pagina
-  chiede prima una conferma.
+- **Disattivo**: le sessioni dell'utente terminano subito e ogni accesso viene rifiutato, finché un admin non lo riattiva. La pagina chiede prima una conferma.
 
 L'interruttore non si può disattivare per l'utente `admin`, la via per rientrare, né può farlo un admin per il proprio account. La pagina di un utente LDAP o SSO ha anche **Termina sessioni**, che disconnette l'utente ovunque senza bloccarlo.
 

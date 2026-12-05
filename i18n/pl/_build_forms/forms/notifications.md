@@ -16,12 +16,8 @@ Wysyłanie e-maila lub wiadomości na kanał, gdy zadanie się kończy lub coś 
 
 Właściwość `notifications` formularza określa, kto i kiedy dowiaduje się o jego zadaniach:
 
-- **Kto**: `recipients`, czyli adresy e-mail, oraz `channels`, czyli nazwy
-  [kanałów powiadomień](../notification-channels.html) (poczta, Slack, Microsoft Teams, Telegram, webhook). Wymagane jest
-  co najmniej jedno z nich.
-- **Kiedy**: `onStatus`, gdy zadanie się kończy (`success`, `failed`, `aborted`, `warning` - zadanie, które
-  [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention) - lub `any`), oraz `onEvent`, gdy
-  coś dzieje się z zadaniem (`launch`, `relaunch`, `delete`, `approve`, `reject` lub `any`).
+- **Kto**: `recipients`, czyli adresy e-mail, oraz `channels`, czyli nazwy [kanałów powiadomień](../notification-channels.html) (poczta, Slack, Microsoft Teams, Telegram, webhook). Wymagane jest co najmniej jedno z nich.
+- **Kiedy**: `onStatus`, gdy zadanie się kończy (`success`, `failed`, `aborted`, `warning` - zadanie, które [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention) - lub `any`), oraz `onEvent`, gdy coś dzieje się z zadaniem (`launch`, `relaunch`, `delete`, `approve`, `reject` lub `any`).
 
 ```yaml
 notifications:

@@ -62,11 +62,9 @@ El menú no tiene una entrada para todos los trabajos: el enlace **Trabajos** de
 
 Encima de la tabla, en la línea del título:
 
-* el **cuadro de búsqueda** conserva los trabajos cuyas columnas visibles contienen el texto (sin distinguir mayúsculas), o alguno de cuyos pasos lo tiene como id
-  o destino;
+* el **cuadro de búsqueda** conserva los trabajos cuyas columnas visibles contienen el texto (sin distinguir mayúsculas), o alguno de cuyos pasos lo tiene como id o destino;
 * **Eliminar** (con el número de trabajos marcados) elimina a la vez los trabajos marcados en la primera columna;
-* **Columnas** muestra u oculta las columnas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` y `user`;
-  la duración de un trabajo en ejecución va aumentando;
+* **Columnas** muestra u oculta las columnas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` y `user`; la duración de un trabajo en ejecución va aumentando;
 * **Actualizar** recarga la lista.
 
 La lista carga los trabajos más recientes, tantos como indique el ajuste [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Configuración > Sistema > General**, pestaña **Trabajos**, `1000` por defecto); sus páginas, la búsqueda y los filtros abarcan esos trabajos.

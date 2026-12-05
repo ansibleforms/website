@@ -40,10 +40,8 @@ Las integraciones que tienen los tokens de sus usuarios de un proveedor OpenID C
 
 La página de inicio de sesión tiene un formulario de nombre de usuario y contraseña, más un botón por cada proveedor de inicio de sesión único habilitado:
 
-- **El nombre de usuario y la contraseña** se comprueban primero contra los usuarios locales. Solo cuando ningún usuario local tiene ese nombre, y LDAP
-  está habilitado, se prueba el directorio. Un usuario local con una contraseña incorrecta se rechaza sin consultar a LDAP.
-- **Los botones de Entra ID y OpenID** aparecen debajo de **Entrar** cuando hay un proveedor así habilitado. Envían el navegador al
-  proveedor y de vuelta; ninguna contraseña llega a AnsibleForms.
+- **El nombre de usuario y la contraseña** se comprueban primero contra los usuarios locales. Solo cuando ningún usuario local tiene ese nombre, y LDAP está habilitado, se prueba el directorio. Un usuario local con una contraseña incorrecta se rechaza sin consultar a LDAP.
+- **Los botones de Entra ID y OpenID** aparecen debajo de **Entrar** cuando hay un proveedor así habilitado. Envían el navegador al proveedor y de vuelta; ninguna contraseña llega a AnsibleForms.
 
 Solo puede haber habilitado a la vez un proveedor Entra ID y un proveedor OIDC: habilitar uno desactiva los demás de su tipo. Un inicio de sesión fallido con usuario y contraseña muestra siempre el mismo mensaje genérico; el motivo está en el registro del servidor y en el registro de auditoría.
 

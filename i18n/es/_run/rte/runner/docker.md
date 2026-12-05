@@ -22,9 +22,7 @@ Ejecuta el Runner en un host de contenedores, con sus trabajos al lado
 El Runner arranca un contenedor por trabajo a través de la API del motor, así que necesita el socket del motor y nada más del host.
 
 1. Elige un token para él, de al menos 16 caracteres, como `RTE_TOKEN`: el controlador se lo guarda una vez que se une.
-2. Opcionalmente, ten un [token de unión](../../runners/list.html#join-tokens) (`afj_...`) como `RTE_JOIN_TOKEN`: aprueba el
-   Runner enseguida, la primera vez. Sin uno, un admin lo aprueba en **Conexiones > Runners** (consulta
-   [Aprobar un runner](../../runners/list.html#approving-a-runner)).
+2. Opcionalmente, ten un [token de unión](../../runners/list.html#join-tokens) (`afj_...`) como `RTE_JOIN_TOKEN`: aprueba el Runner enseguida, la primera vez. Sin uno, un admin lo aprueba en **Conexiones > Runners** (consulta [Aprobar un runner](../../runners/list.html#approving-a-runner)).
 3. Dale un nombre con `RTE_NAME`: sin uno se llama `rte-<hostname>-<port>`, que cambia con el contenedor.
 
 El contenedor de cada trabajo ejecuta la imagen que nombra `RTE_IMAGE`, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por defecto: el host la descarga cuando no la tiene.

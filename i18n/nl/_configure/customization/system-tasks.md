@@ -31,10 +31,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-Een `_CRON`-variabele neemt een cron van 5 velden (minuut, uur, dag, maand en weekdag) in de tijdzone van de server,
-[`LOG_TZ`](logging.html#env_LOG_TZ). Het tabblad **Planning** van elke taak, onder **Jobs > Systeem**, schrijft haar variabele en past
-die meteen toe op elke node, zonder herstart. Het herladen van de configuratie-seed heeft een eigen variabele,
-[`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), bij de variabelen van de configuratie-seed.
+Een `_CRON`-variabele neemt een cron van 5 velden (minuut, uur, dag, maand en weekdag) in de tijdzone van de server, [`LOG_TZ`](logging.html#env_LOG_TZ). Het tabblad **Planning** van elke taak, onder **Jobs > Systeem**, schrijft haar variabele en past die meteen toe op elke node, zonder herstart. Het herladen van de configuratie-seed heeft een eigen variabele, [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), bij de variabelen van de configuratie-seed.
 
 ---
 

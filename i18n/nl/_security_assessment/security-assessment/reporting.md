@@ -21,9 +21,7 @@ Hoe je een beveiligingsprobleem vertrouwelijk meldt, en wat er daarna gebeurt
 AnsibleForms bewaart inloggegevens en vault-tokens, dus meld een beveiligingsprobleem nooit in een openbaar issue:
 
 1. Open **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: een vertrouwelijke advisory die alleen de maintainers zien.
-2. Is die pagina voor jou niet beschikbaar, open dan een gewoon issue waarin je alleen zegt dat je een beveiligingsmelding hebt en vraagt
-   om een vertrouwelijk kanaal: geen details, geen reproductie, geen versienummers. Een maintainer opent een vertrouwelijke advisory en
-   nodigt je daarvoor uit.
+2. Is die pagina voor jou niet beschikbaar, open dan een gewoon issue waarin je alleen zegt dat je een beveiligingsmelding hebt en vraagt om een vertrouwelijk kanaal: geen details, geen reproductie, geen versienummers. Een maintainer opent een vertrouwelijke advisory en nodigt je daarvoor uit.
 
 Het volledige beleid staat in [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) van de repository.
 

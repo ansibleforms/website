@@ -32,8 +32,7 @@ Un punto di approvazione mette in pausa il job nel suo punto del modulo finché 
 
 ## Approvare il proprio job
 
-Dalla 7.3.0 l'utente che ha avviato un job non può approvarlo, nemmeno con uno dei ruoli dell'approvazione, quindi serve una seconda persona; un amministratore può sempre approvare, anche i propri job.
-Chi l'ha avviato può comunque rifiutare (ritirare) il proprio job. Imposta `allowSelf: true` quando può anche approvarlo, per esempio in un modulo di test:
+Dalla 7.3.0 l'utente che ha avviato un job non può approvarlo, nemmeno con uno dei ruoli dell'approvazione, quindi serve una seconda persona; un amministratore può sempre approvare, anche i propri job. Chi l'ha avviato può comunque rifiutare (ritirare) il proprio job. Imposta `allowSelf: true` quando può anche approvarlo, per esempio in un modulo di test:
 
 ```yaml
 approval:

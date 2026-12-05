@@ -88,12 +88,9 @@ Formularze z kilku repozytoriów są odczytywane w kolejności, w jakiej repozyt
 
 Większość problemów widać w kolumnie **Pull** oraz w **Pokaż wynik ostatniego pull** (lub **Pokaż wynik ostatniego push**), które zawierają własny komunikat błędu git.
 
-- [Klonowanie lub pull repozytorium nie powiodło się](../troubleshooting.html#a-repository-clone-or-pull-failed): uwierzytelnianie, znane
-  hosty i lokalne zmiany.
-- [Repozytorium formularzy nie zostało jeszcze sklonowane](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): projektant
-  nie może zapisywać przed pierwszym klonowaniem.
-- Repozytorium, które utknęło w stanie `running`, jest resetowane do `failed`: po restarcie przy następnym starcie; w ciągu minuty, gdy węzeł,
-  który wykonuje jego operację git, przestanie odpowiadać na 2 minuty; a w każdym przypadku po 2 godzinach. Uruchom **Pull** ponownie.
+- [Klonowanie lub pull repozytorium nie powiodło się](../troubleshooting.html#a-repository-clone-or-pull-failed): uwierzytelnianie, znane hosty i lokalne zmiany.
+- [Repozytorium formularzy nie zostało jeszcze sklonowane](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): projektant nie może zapisywać przed pierwszym klonowaniem.
+- Repozytorium, które utknęło w stanie `running`, jest resetowane do `failed`: po restarcie przy następnym starcie; w ciągu minuty, gdy węzeł, który wykonuje jego operację git, przestanie odpowiadać na 2 minuty; a w każdym przypadku po 2 godzinach. Uruchom **Pull** ponownie.
 
 ---
 

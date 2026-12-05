@@ -21,9 +21,7 @@ Comment signaler un problème de sécurité en privé, et ce qui se passe ensuit
 AnsibleForms détient des identifiants et des jetons de coffre : ne signalez donc jamais un problème de sécurité dans une issue publique :
 
 1. Ouvrez **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)** : un avis privé que seuls les mainteneurs voient.
-2. Si cette page ne vous est pas accessible, ouvrez une issue normale qui dit seulement que vous avez un signalement de sécurité et demande
-   un canal privé : pas de détails, pas de reproduction, pas de numéros de version. Un mainteneur ouvre un avis privé et
-   vous y invite.
+2. Si cette page ne vous est pas accessible, ouvrez une issue normale qui dit seulement que vous avez un signalement de sécurité et demande un canal privé : pas de détails, pas de reproduction, pas de numéros de version. Un mainteneur ouvre un avis privé et vous y invite.
 
 La politique complète est le [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) du dépôt.
 

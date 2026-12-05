@@ -41,8 +41,7 @@ AnsibleForms zet de volgende statussen op een job. De lijst toont elke status al
 
 Vanaf 7.8.0 kan een playbook dat zoals bedoeld is afgerond, maar werk overlaat voor een operator (een goedkeuring elders, een handmatige stap, een gedeeltelijke toepassing), zijn job laten eindigen als **Vraagt aandacht** (`warning`) met een bericht, in plaats van een `failed` die op kapotte automatisering lijkt of een `success` die verbergt wat er nog te doen is. Het playbook geeft dat op een van twee manieren aan:
 
-* een **statusbestand** naast het playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (of `.yaml`), op een
-  AnsibleForms-runner, die het leest zodra het playbook eindigt en het daarna verwijdert
+* een **statusbestand** naast het playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (of `.yaml`), op een AnsibleForms-runner, die het leest zodra het playbook eindigt en het daarna verwijdert
 * **`set_stats`** met de sleutel `af_job_status`, op een AnsibleForms-runner en op AWX, AAP of Ascender
 
 {% raw %}
@@ -69,16 +68,11 @@ detail:                  # optional : anything
 
 AnsibleForms geeft het job-id mee in de extravars (`__ansibleforms__.job.id`), zodat het playbook het pad van het bestand kan opbouwen. Het bestand wint als een playbook beide doet.
 
-* Alleen een playbook dat **geslaagd** is kan eindigen als Vraagt aandacht: een mislukte job blijft `failed` en een afgebroken
-  job `aborted`, wat het bestand ook zegt
-* Een ongeldig bestand (geen bericht, een andere status, kapotte YAML) wordt genegeerd: de job blijft geslaagd, en de uitvoer
-  zegt waarom in een `[WARNING]`-regel
-* Het bericht verschijnt op de jobpagina in een amberkleurig vak, met het detail eronder ingeklapt als YAML, als tooltip van de
-  status in de lijst, en in de laatste uitvoerregel van de job. **Vraagt aandacht** onder **Verleden** in het jobsmenu toont deze jobs
-* [Meldingen](../forms/notifications.html) met `onStatus: [warning]` worden voor deze jobs verstuurd; de mail en de kanalen bevatten
-  het bericht, een webhook als [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* In een multistep slaagt een stap die aandacht vraagt en draait de volgende stap; de multistep vraagt dan ook aandacht. In een
-  [workflow](../workflows/) telt de job als geslaagd voor het volgende knooppunt
+* Alleen een playbook dat **geslaagd** is kan eindigen als Vraagt aandacht: een mislukte job blijft `failed` en een afgebroken job `aborted`, wat het bestand ook zegt
+* Een ongeldig bestand (geen bericht, een andere status, kapotte YAML) wordt genegeerd: de job blijft geslaagd, en de uitvoer zegt waarom in een `[WARNING]`-regel
+* Het bericht verschijnt op de jobpagina in een amberkleurig vak, met het detail eronder ingeklapt als YAML, als tooltip van de status in de lijst, en in de laatste uitvoerregel van de job. **Vraagt aandacht** onder **Verleden** in het jobsmenu toont deze jobs
+* [Meldingen](../forms/notifications.html) met `onStatus: [warning]` worden voor deze jobs verstuurd; de mail en de kanalen bevatten het bericht, een webhook als [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* In een multistep slaagt een stap die aandacht vraagt en draait de volgende stap; de multistep vraagt dan ook aandacht. In een [workflow](../workflows/) telt de job als geslaagd voor het volgende knooppunt
 
 Jobs van Semaphore, Rundeck en Jenkins kunnen niet eindigen als Vraagt aandacht.
 

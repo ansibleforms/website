@@ -28,13 +28,7 @@ Bereid de upgrade zo voor dat je terug kunt als er iets misgaat:
 * **Maak een back-up** onder **Instellingen → Back-ups**. De nieuwe release upgradet het databaseschema bij de eerste start.
 * **Lees de [changelog](../changelog)** voor de releases tussen je versie en de nieuwe.
 * **Ga je naar een nieuwe hoofdversie?** Volg eerst [Upgraden naar v7](../upgrade-7.html).
-* **Kom je van 6.5?** Het 6.x-project, op de branch `v6`, heeft geen container `rte`. Werk je kopie van het project bij naar
-  de branch `main`, en behoud daarbij je `.env`-instellingen en je map `data`, zodat `docker-compose.yml` de service `rte`
-  heeft. Dat compose-bestand zet `CONFIG_SEED_PATH`, en een 6.x-map `data` heeft geen `seed.yaml`: kopieer `data/seed.yaml` uit
-  de repository, en voeg `RTE_TOKEN` (minstens 16 tekens) toe aan je `.env`, zoals de `.env` van de repository het heeft. Zonder die twee
-  weigert de app te starten. De images van 7 draaien als uid 1000 in plaats van root: maak die gebruiker één keer eigenaar van de map `data`, en laat de MySQL-
-  bestanden aan MySQL, met `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
-  De map `data/ssh` wordt nu gekoppeld op `/home/node/.ssh` in plaats van `/root/.ssh`.
+* **Kom je van 6.5?** Het 6.x-project, op de branch `v6`, heeft geen container `rte`. Werk je kopie van het project bij naar de branch `main`, en behoud daarbij je `.env`-instellingen en je map `data`, zodat `docker-compose.yml` de service `rte` heeft. Dat compose-bestand zet `CONFIG_SEED_PATH`, en een 6.x-map `data` heeft geen `seed.yaml`: kopieer `data/seed.yaml` uit de repository, en voeg `RTE_TOKEN` (minstens 16 tekens) toe aan je `.env`, zoals de `.env` van de repository het heeft. Zonder die twee weigert de app te starten. De images van 7 draaien als uid 1000 in plaats van root: maak die gebruiker één keer eigenaar van de map `data`, en laat de MySQL- bestanden aan MySQL, met `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. De map `data/ssh` wordt nu gekoppeld op `/home/node/.ssh` in plaats van `/root/.ssh`.
 * **Kom je van 7.2?** Werk `docker-compose.yml` en `data/seed.yaml` samen bij: zie eerst [Van 7.2 naar 7.3](#from-72-to-73).
 * **Kom je van 7.8?** De runner voert elke job uit in een eigen container: zie [Van 7.8 naar 7.9](#from-78-to-79).
 

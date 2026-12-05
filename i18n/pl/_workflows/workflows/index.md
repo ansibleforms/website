@@ -30,13 +30,10 @@ Workflowy stosują składnię i zasady AWX, więc workflow wyeksportowany z AWX 
 Węzły działają według zasad AWX, a gałęzie, które od siebie nie zależą, działają równolegle.
 
 - **Węzeł bez rodzica startuje od razu**, gdy startuje workflow.
-- **Połączenie zadziała, gdy jego węzeł się zakończy**: połączenie *przy sukcesie* po sukcesie, połączenie *przy błędzie* po błędzie,
-  połączenie *zawsze* po jednym lub drugim. Anulowany węzeł nie uruchamia żadnego ze swoich połączeń.
-- **Węzeł startuje, gdy tylko zadziała jedno prowadzące do niego połączenie.** Przy włączonym **Wszyscy rodzice muszą się zbiec** czeka, aż zadziałają wszystkie
-  połączenia do niego.
+- **Połączenie zadziała, gdy jego węzeł się zakończy**: połączenie *przy sukcesie* po sukcesie, połączenie *przy błędzie* po błędzie, połączenie *zawsze* po jednym lub drugim. Anulowany węzeł nie uruchamia żadnego ze swoich połączeń.
+- **Węzeł startuje, gdy tylko zadziała jedno prowadzące do niego połączenie.** Przy włączonym **Wszyscy rodzice muszą się zbiec** czeka, aż zadziałają wszystkie połączenia do niego.
 - **Węzeł, który nie może już wystartować, jest oznaczany jako *nie uruchamia się***, podobnie jak węzły, które tylko on mógł uruchomić.
-- **Workflow kończy się błędem, gdy węzeł zakończył się błędem i nic go nie obsługuje**: ten węzeł nie ma połączenia *przy błędzie* ani *zawsze*.
-  Błąd obsłużony przez połączenie nie powoduje błędu workflow.
+- **Workflow kończy się błędem, gdy węzeł zakończył się błędem i nic go nie obsługuje**: ten węzeł nie ma połączenia *przy błędzie* ani *zawsze*. Błąd obsłużony przez połączenie nie powoduje błędu workflow.
 
 Węzeł z niespełnionym warunkiem (`if_extra_var`) jest pomijany. To, co następuje po nim, działa jak po sukcesie. Węzeł zatwierdzenia nie przyjmuje warunku: zawsze czeka na odpowiedź.
 
@@ -73,8 +70,7 @@ Extra vars węzła pochodzą z czterech miejsc. Jedno z nich, `extra_data`, to w
 - Przekazywane są tylko dane dotyczące całego playbooka: `set_stats` z `per_host: false`, czyli domyślnie.
 - Węzeł zatwierdzenia, węzeł pominięty i węzeł projektu przekazują dalej to, co do nich dotarło.
 - Wynik węzła kończy się kluczami, które przekazał dalej, tylko z nazwy, ponieważ ich wartości mogą być tajne.
-- Zadanie węzła zachowuje swoje dane jako artefakty (**Pokaż artefakty** na jego stronie), a zadanie workflow zachowuje dane wszystkich
-  swoich węzłów, więc zagnieżdżony workflow również przekazuje je kolejnym węzłom.
+- Zadanie węzła zachowuje swoje dane jako artefakty (**Pokaż artefakty** na jego stronie), a zadanie workflow zachowuje dane wszystkich swoich węzłów, więc zagnieżdżony workflow również przekazuje je kolejnym węzłom.
 - Węzeł działający na runnerze AWX w ten sam sposób przekazuje dalej artefakty swojego zadania AWX.
 ---
 

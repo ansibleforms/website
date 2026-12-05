@@ -50,9 +50,6 @@ Alle drie zijn verplicht. De versie die tot dan toe was ingeschakeld, blijft deg
 
 ## Een versie inschakelen
 
-**Inschakelen** in een rijmenu, of de schakelaar **Ingeschakeld** op de pagina van de versie, maakt die versie degene die gebruikers accepteren en schakelt de
-andere uit.
+**Inschakelen** in een rijmenu, of de schakelaar **Ingeschakeld** op de pagina van de versie, maakt die versie degene die gebruikers accepteren en schakelt de andere uit.
 
-Gebruikers die die versie al accepteerden, worden niet opnieuw gevraagd, dus een eerdere versie kan opnieuw worden ingeschakeld zonder iedereen te vragen.
-**Uitschakelen** op de ingeschakelde versie zet de disclaimer uit totdat er weer een versie wordt ingeschakeld; de versies en acceptaties blijven bestaan.
-Het verwijderen van een versie verwijdert ook haar acceptaties, en het verwijderen van de ingeschakelde versie zet de disclaimer uit.
+Gebruikers die die versie al accepteerden, worden niet opnieuw gevraagd, dus een eerdere versie kan opnieuw worden ingeschakeld zonder iedereen te vragen. **Uitschakelen** op de ingeschakelde versie zet de disclaimer uit totdat er weer een versie wordt ingeschakeld; de versies en acceptaties blijven bestaan. Het verwijderen van een versie verwijdert ook haar acceptaties, en het verwijderen van de ingeschakelde versie zet de disclaimer uit.

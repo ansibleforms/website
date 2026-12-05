@@ -233,8 +233,7 @@ Une fois les conteneurs démarrés, ouvrez AnsibleForms dans un navigateur :
 
 * Ouvrez `http://your_ip:8000` (ou HTTPS, si vous avez défini `HTTPS=1`)
 * Connectez-vous en tant que `admin` / `AnsibleForms!123` (ou avec le mot de passe défini par `ADMIN_PASSWORD`), et choisissez un nouveau mot de passe
-* Vérifiez sous **Connexions > Runners** que le runner est listé comme `rte`, le runner par défaut, et que sa page affiche sa
-  **Connexion** comme **Connecté**
+* Vérifiez sous **Connexions > Runners** que le runner est listé comme `rte`, le runner par défaut, et que sa page affiche sa **Connexion** comme **Connecté**
 * Étapes suivantes :
   * Créez des formulaires en ajoutant des fichiers YAML au dossier `forms` ou en utilisant le concepteur intégré
   * Ajoutez vos playbooks au dossier `playbooks` du dossier persistant monté

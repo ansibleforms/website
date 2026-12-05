@@ -28,8 +28,7 @@ La version 7 supprime tout ce que la 6.x avait rendu obsolète ; corrigez-le d'a
 Les formulaires ne se trouvent que dans le dossier des formulaires (`FORMS_FOLDER_PATH`) ou dans un dépôt de formulaires ; la configuration de base garde les catégories, les rôles et les constantes.
 
 - **Un fichier `forms.yaml` :** renommez-le en `config.yaml`. En 6.5, la page des paramètres propose pour cela un bouton **Convert forms.yaml to config.yaml**.
-- **Une section `forms:` dans la configuration de base :** la version 7 la rejette. Déplacez chaque formulaire dans son propre fichier, par exemple
-  en le faisant glisser vers un fichier dans le concepteur de la 6.5.
+- **Une section `forms:` dans la configuration de base :** la version 7 la rejette. Déplacez chaque formulaire dans son propre fichier, par exemple en le faisant glisser vers un fichier dans le concepteur de la 6.5.
 - **Variables d'environnement :**
 
   | Supprimée | À utiliser à la place |
@@ -58,10 +57,8 @@ Chaque propriété supprimée a un remplacement direct :
 Les imports de sources de données et leurs pages d'administration ont été supprimés, de même que la collection Galaxy d'AnsibleForms, dont les modules ne servaient qu'à eux.
 
 - Les imports planifiés s'arrêtent et les tables des sources de données sont supprimées : notez d'abord ce dont vous avez besoin.
-- Les schémas de données qu'un import remplissait sont des bases de données à part et restent en place. Un formulaire qui
-  les interroge via un identifiant continue de fonctionner.
-- Pour garder ces données à jour, exécutez l'import comme un playbook à vous, par exemple depuis une
-  planification.
+- Les schémas de données qu'un import remplissait sont des bases de données à part et restent en place. Un formulaire qui les interroge via un identifiant continue de fonctionner.
+- Pour garder ces données à jour, exécutez l'import comme un playbook à vous, par exemple depuis une planification.
 
 ### API v1
 
@@ -133,10 +130,7 @@ runners:
 Le seed lit `RTE_TOKEN` dans l'environnement de l'application. Voir [Runners](runners.html) et [Runner AnsibleForms](rte/runner/).
 
 {: .warning }
-> **Le même contrat pour l'application et le runner** L'application résout les identifiants d'un job et les remet au runner scellés pour
-> ce runner, et les deux doivent parler le même contrat : le 3 depuis la 7.3.0, dans les modes socket. Un runner d'un autre contrat est refusé :
-> gardez le runner sur la version de l'application, et mettez les deux à niveau ensemble. Un runner d'une version 7 plus ancienne continue de fonctionner tant que le
-> contrat reste le même (voir [Le contrat](rte/images.html#the-contract)).
+> **Le même contrat pour l'application et le runner** L'application résout les identifiants d'un job et les remet au runner scellés pour ce runner, et les deux doivent parler le même contrat : le 3 depuis la 7.3.0, dans les modes socket. Un runner d'un autre contrat est refusé : gardez le runner sur la version de l'application, et mettez les deux à niveau ensemble. Un runner d'une version 7 plus ancienne continue de fonctionner tant que le contrat reste le même (voir [Le contrat](rte/images.html#the-contract)).
 
 
 ### Ce que contient l'image RTE
@@ -151,8 +145,7 @@ Les images des environnements d'exécution existent en trois couches, chacune co
 
 Passer de la 6.5 (ansible 12 avec ansible-core 2.19) change aussi ceci pour vos playbooks :
 
-- **ansible-core 2.21 :** lisez les [guides de portage](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
-  de la 2.20 et de la 2.21.
+- **ansible-core 2.21 :** lisez les [guides de portage](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) de la 2.20 et de la 2.21.
 - **Python 3.14 :** les images des environnements d'exécution tournent avec python 3.14.
 - **Plus de `boto` :** l'ancienne bibliothèque `boto` 2 a disparu. La collection `amazon.aws` utilise `boto3`, qui est inclus.
 
@@ -168,11 +161,8 @@ Deux variables d'environnement appartiennent désormais au runner et ne sont plu
 
 Les images de l'application et du RTE tournent sous l'utilisateur `node` (uid 1000) au lieu de root, et leur dossier personnel est `/home/node` :
 
-- **Donnez les volumes à l'uid 1000, une fois.** Pour les volumes persistant et ssh, lancez
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` ; pour un dossier de l'hôte, `sudo chown -R 1000:1000 <folder>`.
-  Sur Kubernetes, définissez `fsGroup: 1000`.
-- **Montez le dossier ssh sur `/home/node/.ssh`**, et non sur `/root/.ssh`. Si vous avez mis
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) à `/root`, supprimez-le ou mettez-le à `/home/node`.
+- **Donnez les volumes à l'uid 1000, une fois.** Pour les volumes persistant et ssh, lancez `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` ; pour un dossier de l'hôte, `sudo chown -R 1000:1000 <folder>`. Sur Kubernetes, définissez `fsGroup: 1000`.
+- **Montez le dossier ssh sur `/home/node/.ssh`**, et non sur `/root/.ssh`. Si vous avez mis [`HOME_PATH`](customization/paths.html#env_HOME_PATH) à `/root`, supprimez-le ou mettez-le à `/home/node`.
 - **Votre propre image RTE**, construite sur une couche RTE, passe en `USER root` pour ses installations et revient en `USER node` à la fin.
 
 
@@ -180,10 +170,8 @@ Les images de l'application et du RTE tournent sous l'utilisateur `node` (uid 10
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) vaut désormais `enforce` par défaut (6.5 : `off`). Chaque lancement, depuis le navigateur ou depuis `POST /api/v2/job`, est vérifié selon les règles du formulaire, et le job utilise les extravars et les identifiants que le serveur construit à partir des valeurs vérifiées.
 
-- **Les appelants REST doivent envoyer `rawFormData`**, les valeurs brutes des champs telles que le navigateur les envoie. Un lancement avec seulement
-  des `extravars` est refusé, car ses valeurs ne peuvent pas être vérifiées.
-- **Pour voir d'abord ce qui serait refusé**, mettez `LAUNCH_VALIDATION=log` et lisez les avertissements dans le journal. `off` rétablit le
-  comportement de la 6.5.
+- **Les appelants REST doivent envoyer `rawFormData`**, les valeurs brutes des champs telles que le navigateur les envoie. Un lancement avec seulement des `extravars` est refusé, car ses valeurs ne peuvent pas être vérifiées.
+- **Pour voir d'abord ce qui serait refusé**, mettez `LAUNCH_VALIDATION=log` et lisez les avertissements dans le journal. `off` rétablit le comportement de la 6.5.
 
 Voir [Validation au lancement](launch-validation/) pour les détails.
 
@@ -198,10 +186,8 @@ Un playbook qui lisait l'une de ces variables avec `lookup('env', ...)` doit obt
 
 Un utilisateur qui a accès aux paramètres n'a plus le contrôle total sur qui est admin et sur la destination des identifiants :
 
-- **Runners :** seul le rôle admin ajoute, modifie ou supprime un runner, car un runner reçoit les identifiants des jobs
-  qu'il exécute. Les utilisateurs qui ont accès aux paramètres peuvent toujours voir et tester les runners.
-- **Comptes et groupes admin :** seul le rôle admin accorde le statut d'admin. Sans lui, un utilisateur ne peut pas mettre un compte dans un groupe que
-  le rôle admin nomme, ni modifier, réinitialiser ou supprimer un compte admin ou un tel groupe.
+- **Runners :** seul le rôle admin ajoute, modifie ou supprime un runner, car un runner reçoit les identifiants des jobs qu'il exécute. Les utilisateurs qui ont accès aux paramètres peuvent toujours voir et tester les runners.
+- **Comptes et groupes admin :** seul le rôle admin accorde le statut d'admin. Sans lui, un utilisateur ne peut pas mettre un compte dans un groupe que le rôle admin nomme, ni modifier, réinitialiser ou supprimer un compte admin ou un tel groupe.
 - **Rôles :** un concepteur sans le rôle admin ne peut pas modifier les rôles. Un enregistrement ou une restauration dont les rôles diffèrent est refusé.
 
 Donnez le rôle admin à la personne qui gère les runners, les admins et les rôles.
@@ -223,8 +209,7 @@ Un jeton d'API demandé avec `?expiryDays=` vit au plus [`API_TOKEN_MAX_DAYS`](c
 La connexion Entra ID (Azure AD) utilise désormais OpenID Connect sur votre propre tenant uniquement, et un utilisateur d'un autre tenant ne peut pas se connecter. Un fournisseur sans tenant id, ou avec `common`, `organizations` ou `consumers`, est refusé.
 
 - **Définissez le tenant id** sur le fournisseur SSO : le Directory (tenant) ID, un GUID, ou le domaine du tenant.
-- **Accordez les permissions Graph :** la connexion demande `openid profile email User.Read GroupMember.Read.All`. Donnez à l'inscription
-  d'application les permissions déléguées Microsoft Graph `User.Read` et `GroupMember.Read.All`, avec le consentement administrateur.
+- **Accordez les permissions Graph :** la connexion demande `openid profile email User.Read GroupMember.Read.All`. Donnez à l'inscription d'application les permissions déléguées Microsoft Graph `User.Read` et `GroupMember.Read.All`, avec le consentement administrateur.
 - **Préférez les id de groupe dans les rôles :** nommez un groupe `azuread/<object id>` (`entraid/<object id>` depuis la 7.3.0) plutôt que par son nom d'affichage.
 
 Voir [Entra ID](authentication/entra-id.html) pour la configuration.
@@ -241,8 +226,7 @@ Une exception non interceptée termine désormais le processus, journalisée au 
 
 Deux autres choses disparaissent en 7, sans rien à faire en 6.5 :
 
-- **Connexions AWX et AAP :** la table `awx`, `/api/v2/awx` et la page A.A.P. ont disparu. La mise à niveau déplace chaque connexion AWX ou
-  AAP vers **Connexions → Runners**, comme runner de type `awx`, et les formulaires avec `awx:` continuent de fonctionner.
+- **Connexions AWX et AAP :** la table `awx`, `/api/v2/awx` et la page A.A.P. ont disparu. La mise à niveau déplace chaque connexion AWX ou AAP vers **Connexions → Runners**, comme runner de type `awx`, et les formulaires avec `awx:` continuent de fonctionner.
 - **`NAV_HOME_LABEL` et `NAV_HOME_ICON` :** ne sont plus lus. Le premier lien de l'en-tête est toujours Formulaires.
 
 ### Obsolète en 7, supprimé en 8

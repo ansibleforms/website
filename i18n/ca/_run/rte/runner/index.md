@@ -62,12 +62,9 @@ El motor de contenidors és teu: Docker o Podman a l'amfitrió, o el teu clúste
 
 El controlador passa cada tasca a un dels seus runners, amb els fitxers del playbook i les credencials de la tasca segellats per a ell.
 
-1. **El contenidor de la tasca** : el runner inicia un contenidor de la imatge de la tasca (vegeu [Una imatge per tasca](#an-image-per-job)), i
-   escriu la tasca al seu stdin: els seus fitxers, les extra vars i els secrets
-2. **L'execució** : dins d'aquest contenidor el binari mateix del runner executa el playbook amb l'ansible-core de la imatge, amb el seu inventari,
-   les credencials, el límit i les extra vars
-3. **La sortida** : la sortida de la tasca, els esdeveniments i el final tornen com a línies numerades, que el runner llegeix com els logs del
-   contenidor i envia al controlador, amb els secrets emmascarats
+1. **El contenidor de la tasca** : el runner inicia un contenidor de la imatge de la tasca (vegeu [Una imatge per tasca](#an-image-per-job)), i escriu la tasca al seu stdin: els seus fitxers, les extra vars i els secrets
+2. **L'execució** : dins d'aquest contenidor el binari mateix del runner executa el playbook amb l'ansible-core de la imatge, amb el seu inventari, les credencials, el límit i les extra vars
+3. **La sortida** : la sortida de la tasca, els esdeveniments i el final tornen com a línies numerades, que el runner llegeix com els logs del contenidor i envia al controlador, amb els secrets emmascarats
 4. **El final** : el contenidor s'elimina quan acaba la tasca. Avortar la tasca atura el contenidor
 
 Entre el runner i les seves tasques no es comparteix res, ni a la xarxa ni en un disc. Un runner reiniciat troba els contenidors de les seves tasques i continua llegint on s'havia aturat, i el que el controlador encara no havia desat es torna a enviar després de reconnectar-se.
@@ -118,17 +115,10 @@ Una tasca s'executa a la imatge d'un entorn d'execució, `RTE_IMAGE` tret que el
 
 El runner executa codi que han escrit els autors dels formularis, així que està fet per contenir tan poc com sigui possible:
 
-* **Només el seu token** : el runner no té cap credencial de base de dades ni cap `ENCRYPTION_SECRET`. No accepta cap crida tret del sòcol del
-  controlador, amb el seu token, i no té usuaris, ni inici de sessió, ni pàgines web. Pel sòcol només pot executar les tasques que li envia el
-  controlador, informar-ne i demanar-ne els fitxers: no pot crear cap tasca, llegir-ne una altra ni repartir credencials
-* **Secrets segellats** : el runner mai no llegeix la taula de credencials ni cap magatzem de secrets. Rep els secrets de les tasques que executa,
-  segellats només per al seu token i aquell id de tasca, de manera que un paquet pensat per a un altre runner o una altra tasca no s'obre, i un byte
-  canviat es rebutja
-* **Una connexió comprovada** : en mode sortint, el runner comprova el certificat del controlador. En mode entrant per HTTPS, el controlador fixa el
-  certificat propi del runner quan s'uneix, i només hi truca quan presenta aquest certificat (vegeu [Modes](../modes.html#inbound)). Un runner
-  entrant per HTTP sense xifrar ha de ser en una xarxa privada, com la del projecte Docker Compose
-* **Cap plantilla dels usuaris** : {% raw %}un valor de formulari que conté `{{`, `{%` o `{#` arriba al playbook com a cadena unsafe{% endraw %}
-  que ansible mai no processa com a plantilla, tret que el formulari defineixi `allowJinjaInExtravars`, i cap shell no executa mai la línia d'ordres
+* **Només el seu token** : el runner no té cap credencial de base de dades ni cap `ENCRYPTION_SECRET`. No accepta cap crida tret del sòcol del controlador, amb el seu token, i no té usuaris, ni inici de sessió, ni pàgines web. Pel sòcol només pot executar les tasques que li envia el controlador, informar-ne i demanar-ne els fitxers: no pot crear cap tasca, llegir-ne una altra ni repartir credencials
+* **Secrets segellats** : el runner mai no llegeix la taula de credencials ni cap magatzem de secrets. Rep els secrets de les tasques que executa, segellats només per al seu token i aquell id de tasca, de manera que un paquet pensat per a un altre runner o una altra tasca no s'obre, i un byte canviat es rebutja
+* **Una connexió comprovada** : en mode sortint, el runner comprova el certificat del controlador. En mode entrant per HTTPS, el controlador fixa el certificat propi del runner quan s'uneix, i només hi truca quan presenta aquest certificat (vegeu [Modes](../modes.html#inbound)). Un runner entrant per HTTP sense xifrar ha de ser en una xarxa privada, com la del projecte Docker Compose
+* **Cap plantilla dels usuaris** : {% raw %}un valor de formulari que conté `{{`, `{%` o `{#` arriba al playbook com a cadena unsafe{% endraw %} que ansible mai no processa com a plantilla, tret que el formulari defineixi `allowJinjaInExtravars`, i cap shell no executa mai la línia d'ordres
 * **No root** : el runner i les seves tasques s'executen com a uid 1000, de manera que un playbook pot fer el que pot fer aquest usuari al seu contenidor, i res més
 
 Tracta el seu contenidor, el sòcol del motor que té, les seves imatges i el seu entorn amb la mateixa cura que els del controlador.

@@ -62,11 +62,9 @@ Il menu non ha una voce per tutti i job: il link **Job** dell'intestazione li mo
 
 Sopra la tabella, sulla riga del titolo:
 
-* la **casella di ricerca** mantiene i job le cui colonne visibili contengono il testo (senza distinzione tra maiuscole e minuscole), o uno dei cui passi lo ha come id
-  o come destinazione;
+* la **casella di ricerca** mantiene i job le cui colonne visibili contengono il testo (senza distinzione tra maiuscole e minuscole), o uno dei cui passi lo ha come id o come destinazione;
 * **Elimina** (con il numero di job selezionati) elimina insieme i job selezionati nella prima colonna;
-* **Colonne** mostra o nasconde le colonne `id`, `modulo`, `tipo job`, `stato`, `ora di inizio`, `ora di fine`, `durata` e `utente`;
-  la durata di un job in esecuzione aumenta in tempo reale;
+* **Colonne** mostra o nasconde le colonne `id`, `modulo`, `tipo job`, `stato`, `ora di inizio`, `ora di fine`, `durata` e `utente`; la durata di un job in esecuzione aumenta in tempo reale;
 * **Aggiorna** ricarica l'elenco.
 
 L'elenco carica i job più recenti, tanti quanti ne indica l'impostazione [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Impostazioni > Sistema > Generale**, scheda **Job**, `1000` per impostazione predefinita); le sue pagine, la ricerca e i filtri coprono quei job.

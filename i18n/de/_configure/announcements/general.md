@@ -21,8 +21,7 @@ Der Schalter Aktiviert jeder Ankündigung, der den Schalter für alle ersetzt ha
 
 Ab 7.3.0 wird jede Ankündigung einzeln ein- oder ausgeschaltet, mit ihrem Schalter **Aktiviert**.
 
-Eine neue Ankündigung ist aktiviert. **Deaktivieren** im Menü ihrer Zeile oder der Schalter **Aktiviert** auf ihrer Seite blendet sie unter der Kopfzeile aus und behält
-sie in der Liste, und **Aktivieren** zeigt sie wieder von ihrem Startdatum bis zu ihrem Enddatum an. Der Schalter wird sofort gespeichert.
+Eine neue Ankündigung ist aktiviert. **Deaktivieren** im Menü ihrer Zeile oder der Schalter **Aktiviert** auf ihrer Seite blendet sie unter der Kopfzeile aus und behält sie in der Liste, und **Aktivieren** zeigt sie wieder von ihrem Startdatum bis zu ihrem Enddatum an. Der Schalter wird sofort gespeichert.
 
 ---
 

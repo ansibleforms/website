@@ -29,15 +29,11 @@ Un proveïdor d'Autenticació JWT no inicia la sessió de ningú a la pàgina d'
 
 Cada petició a l'API prova primer el token propi d'AnsibleForms, i després els proveïdors d'Autenticació JWT:
 
-1. Un token d'AnsibleForms (d'una sessió o un [token d'API](../profile/api-token.html)) es comprova com abans. Un que
-   ha caducat o s'ha revocat es rebutja, i no es prova mai amb un proveïdor.
-2. Només es prova un token signat amb un algorisme asimètric: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 o
-   ES512. Un token signat amb un secret compartit (HS256) o sense signatura (`none`) es rebutja.
+1. Un token d'AnsibleForms (d'una sessió o un [token d'API](../profile/api-token.html)) es comprova com abans. Un que ha caducat o s'ha revocat es rebutja, i no es prova mai amb un proveïdor.
+2. Només es prova un token signat amb un algorisme asimètric: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 o ES512. Un token signat amb un secret compartit (HS256) o sense signatura (`none`) es rebutja.
 3. El claim `iss` del token tria els proveïdors activats dels quals és la **URL de l'emissor**; una `/` final no hi fa res.
-4. Les claus de signatura provenen del document de descobriment del proveïdor, `<issuer>/.well-known/openid-configuration`, a través del seu
-   `jwks_uri`. Les claus es desen a la memòria cau, i es tornen a llegir quan un token nomena una clau que la memòria cau no té (una rotació de claus).
-5. Es verifiquen la signatura, l'emissor, l'audiència (`aud` ha de contenir l'**Audiència** del proveïdor) i la caducitat,
-   amb 30 segons de tolerància per als rellotges que difereixen.
+4. Les claus de signatura provenen del document de descobriment del proveïdor, `<issuer>/.well-known/openid-configuration`, a través del seu `jwks_uri`. Les claus es desen a la memòria cau, i es tornen a llegir quan un token nomena una clau que la memòria cau no té (una rotació de claus).
+5. Es verifiquen la signatura, l'emissor, l'audiència (`aud` ha de contenir l'**Audiència** del proveïdor) i la caducitat, amb 30 segons de tolerància per als rellotges que difereixen.
 
 Un token que cap proveïdor no accepta rep la resposta `401 Unauthorized`, com una petició sense token. El servidor registra el motiu al nivell de depuració, amb el nom del proveïdor i mai el token.
 
@@ -81,12 +77,9 @@ Els rols de l'usuari d'un token es tornen a resoldre com a màxim cada 30 segons
 
 Aquest exemple accepta els tokens del realm `example` a `https://keycloak.example.com`, emesos per al client `ansibleforms-api`:
 
-1. A Keycloak, afegeix un mapper **Audience** al client scope del client de la integració, amb **Included Client
-   Audience** `ansibleforms-api` i **Add to access token** activat.
-2. Afegeix un mapper **Group Membership** amb **Token Claim Name** `groups`, **Full group path** desactivat i **Add to access
-   token** activat.
-3. A AnsibleForms, afegeix un proveïdor d'Autenticació JWT amb l'emissor `https://keycloak.example.com/realms/example`,
-   l'audiència `ansibleforms-api`, el claim de l'usuari `preferred_username` i el claim dels grups `groups`.
+1. A Keycloak, afegeix un mapper **Audience** al client scope del client de la integració, amb **Included Client Audience** `ansibleforms-api` i **Add to access token** activat.
+2. Afegeix un mapper **Group Membership** amb **Token Claim Name** `groups`, **Full group path** desactivat i **Add to access token** activat.
+3. A AnsibleForms, afegeix un proveïdor d'Autenticació JWT amb l'emissor `https://keycloak.example.com/realms/example`, l'audiència `ansibleforms-api`, el claim de l'usuari `preferred_username` i el claim dels grups `groups`.
 
 Llavors la integració crida l'API amb el token d'accés de l'usuari:
 

@@ -49,11 +49,8 @@ Een formulier van het type `workflow` of `subform` heeft geen eigen runner: elke
 
 Een formulier kiest zijn runner op een van twee manieren:
 
-- **Op naam**: `runner: <name>` op het formulier, op een workflownode, of op een stap van een verouderd multistep-formulier (ook in de
-  formulierinstellingen van de designer). De runner moet van het type zijn dat het formulier nodig heeft, anders mislukt de job. Het oudere `awx: <name>`
-  werkt nog, logt een waarschuwing over veroudering, en verdwijnt in 8.
-- **Als standaard**: een formulier dat geen runner noemt, draait op de standaardrunner van zijn type. Zonder standaardrunner mislukt de job
-  met een bericht dat zegt welk type runner je moet toevoegen.
+- **Op naam**: `runner: <name>` op het formulier, op een workflownode, of op een stap van een verouderd multistep-formulier (ook in de formulierinstellingen van de designer). De runner moet van het type zijn dat het formulier nodig heeft, anders mislukt de job. Het oudere `awx: <name>` werkt nog, logt een waarschuwing over veroudering, en verdwijnt in 8.
+- **Als standaard**: een formulier dat geen runner noemt, draait op de standaardrunner van zijn type. Zonder standaardrunner mislukt de job met een bericht dat zegt welk type runner je moet toevoegen.
 
 Een runner die onder **Verbindingen > Runners** is uitgeschakeld, krijgt geen job, niet op naam en niet als standaard: de job mislukt en zegt dat je hem moet inschakelen of een andere runner moet noemen (zie [Standaard en Ingeschakeld](runners/list.html#default-and-enabled)).
 

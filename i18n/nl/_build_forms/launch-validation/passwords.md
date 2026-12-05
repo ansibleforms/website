@@ -17,8 +17,7 @@ Hoe wachtwoordvelden worden gevalideerd, opgeslagen en buiten API's worden gehou
 
 ---
 
-Een wachtwoordveld wordt gevalideerd zoals elk ander veld. De waarde ervan blijft echter op de server en wordt nooit teruggegeven aan
-een client.
+Een wachtwoordveld wordt gevalideerd zoals elk ander veld. De waarde ervan blijft echter op de server en wordt nooit teruggegeven aan een client.
 
 ---
 
@@ -37,16 +36,13 @@ Het opgeslagen wachtwoord wordt alleen op de server gebruikt.
 
 Geen enkele API geeft ooit een wachtwoord terug:
 
-* Een job die via de REST API of via `get_job` van de MCP-server wordt gelezen, maskeert elk `password`-veld van zijn formulier, ook binnen
-  lijstrijen en YAML-subformulieren.
-* `MASK_EXTRAVARS_REGEX` (standaard `password|secret|token`) maskeert daarnaast elke extravar waarvan de naam overeenkomt, voor
-  geheimen die geen wachtwoordvelden zijn.
+* Een job die via de REST API of via `get_job` van de MCP-server wordt gelezen, maskeert elk `password`-veld van zijn formulier, ook binnen lijstrijen en YAML-subformulieren.
+* `MASK_EXTRAVARS_REGEX` (standaard `password|secret|token`) maskeert daarnaast elke extravar waarvan de naam overeenkomt, voor geheimen die geen wachtwoordvelden zijn.
 
 ---
 
 ## Wat een herstart ontvangt
 
-Om een herstart vooraf in te vullen, ontvangt de browser de ruwe formuliergegevens van de job. Die gegevens bevatten nooit een wachtwoord, ook niet binnen
-lijstrijen of YAML-subformulieren, dus de gebruiker voert het wachtwoord opnieuw in.
+Om een herstart vooraf in te vullen, ontvangt de browser de ruwe formuliergegevens van de job. Die gegevens bevatten nooit een wachtwoord, ook niet binnen lijstrijen of YAML-subformulieren, dus de gebruiker voert het wachtwoord opnieuw in.
 
 Een wachtwoordveld dat door de afhankelijkheden van het formulier wordt verborgen, is niet nodig en hoeft niet opnieuw te worden ingevoerd.

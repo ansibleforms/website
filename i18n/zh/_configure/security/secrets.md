@@ -49,16 +49,10 @@ translated_from: 6d08f671d3c3fd80cc4370deff6b81f704729447
 
 登录会返回一个短期有效的访问令牌和一个有效期更长的刷新令牌，浏览器用后者获取一对新令牌：
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION)：默认为 `30m`。较短的值
-  可以限制被截获令牌的使用。
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION)：默认为
-  `24h`。这是空闲的浏览器保持登录的时长。
-* `allowApiTokens` 角色选项允许用户申请有效期为若干天的 API 令牌，
-  `extendedTokenExpiration` 还增加一种永不过期的令牌。只将它们授予需要从脚本访问 API 的角色。
-  在 [个人资料页面](../profile/api-token.html) 上，令牌只能从最多 10 分钟前登录的浏览器会话中生成，
-  永远不能从另一个 API 令牌生成。永不过期的令牌有效期为 50 年，下面的事件仍然可以使其失效。
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS)：默认为 `90`。API 令牌的
-  最长有效期：更长的申请会被截断到这个值。
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION)：默认为 `30m`。较短的值可以限制被截获令牌的使用。
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION)：默认为 `24h`。这是空闲的浏览器保持登录的时长。
+* `allowApiTokens` 角色选项允许用户申请有效期为若干天的 API 令牌， `extendedTokenExpiration` 还增加一种永不过期的令牌。只将它们授予需要从脚本访问 API 的角色。在 [个人资料页面](../profile/api-token.html) 上，令牌只能从最多 10 分钟前登录的浏览器会话中生成，永远不能从另一个 API 令牌生成。永不过期的令牌有效期为 50 年，下面的事件仍然可以使其失效。
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS)：默认为 `90`。API 令牌的最长有效期：更长的申请会被截断到这个值。
 
 令牌是签名的 JWT，但服务器还会保存一个已撤销令牌的列表，由所有应用节点共享，因此令牌可以在过期之前失效：
 

@@ -49,17 +49,11 @@ Per servir més usuaris, o per sobreviure a la pèrdua d'un node, divideix-lo en
 
 Els nodes es posen d'acord entre ells a través de la base de dades i d'un volum compartit:
 
-* **La base de dades** : les tasques, el bloqueig del worker, el bloqueig del dissenyador, la llista de nodes, els leases dels runners (quin node del controlador té el
-  sòcol de cada runner) i els avisos de canvi que mantenen al dia la memòria cau de cada node. Una credencial, un runner o una programació editats
-  en un node són vigents a tots en menys de 5 segons
-* **El volum persistent** (`/app/dist/persistent`) : formularis, la configuració, repositoris, fitxers pujats, còpies de seguretat i el `.env` gestionat.
-  Tots els nodes del controlador i el worker munten el mateix, en lectura i escriptura
+* **La base de dades** : les tasques, el bloqueig del worker, el bloqueig del dissenyador, la llista de nodes, els leases dels runners (quin node del controlador té el sòcol de cada runner) i els avisos de canvi que mantenen al dia la memòria cau de cada node. Una credencial, un runner o una programació editats en un node són vigents a tots en menys de 5 segons
+* **El volum persistent** (`/app/dist/persistent`) : formularis, la configuració, repositoris, fitxers pujats, còpies de seguretat i el `.env` gestionat. Tots els nodes del controlador i el worker munten el mateix, en lectura i escriptura
 * **La carpeta ssh** (`/home/node/.ssh`) : la clau i els hosts coneguts per a git per ssh; el worker crea la clau a la seva primera arrencada
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : el mateix a tots els nodes del controlador, o el node següent rebutja un token signat
-  per un altre node. Un node del controlador es nega a arrencar sense aquest secret
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : el mateix a tots els nodes del controlador i al worker, o una
-  credencial desada per un no la pot llegir un altre. Un runner en un mode de sòcol no el llegeix mai; només el necessita un runner de Node en el mode base de dades obsolet
-  que es registra ell mateix
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : el mateix a tots els nodes del controlador, o el node següent rebutja un token signat per un altre node. Un node del controlador es nega a arrencar sense aquest secret
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : el mateix a tots els nodes del controlador i al worker, o una credencial desada per un no la pot llegir un altre. Un runner en un mode de sòcol no el llegeix mai; només el necessita un runner de Node en el mode base de dades obsolet que es registra ell mateix
 
 Dona també a tots els contenidors el mateix usuari de base de dades: un worker en espera només pot acabar la sessió d'un worker mort quan és la seva.
 
@@ -89,12 +83,9 @@ Actualitza **primer el worker**, i després els nodes del controlador. El worker
 
 Algunes coses es queden en un sol node:
 
-* **L'assistent de xat** conserva les seves converses a la memòria d'un node del controlador: fes servir sessions persistents al balancejador de càrrega (`ip_hash` de
-  nginx), o un sol node del controlador
-* **Els registres** es queden a cada contenidor. Posa [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fora del volum compartit, perquè si diversos
-  processos fan la rotació d'un mateix fitxer es perden línies. El visor de registres mostra el registre del node que respon, així que recull els registres de manera centralitzada
-* **Els ajustos** canviats a les pàgines de configuració s'escriuen al `.env` gestionat del volum compartit i s'apliquen a tots els nodes; els que
-  necessiten un reinici el necessiten a tots els nodes
+* **L'assistent de xat** conserva les seves converses a la memòria d'un node del controlador: fes servir sessions persistents al balancejador de càrrega (`ip_hash` de nginx), o un sol node del controlador
+* **Els registres** es queden a cada contenidor. Posa [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fora del volum compartit, perquè si diversos processos fan la rotació d'un mateix fitxer es perden línies. El visor de registres mostra el registre del node que respon, així que recull els registres de manera centralitzada
+* **Els ajustos** canviats a les pàgines de configuració s'escriuen al `.env` gestionat del volum compartit i s'apliquen a tots els nodes; els que necessiten un reinici el necessiten a tots els nodes
 
 ---
 

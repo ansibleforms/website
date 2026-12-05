@@ -22,8 +22,7 @@ Laat directorygebruikers zich aanmelden met hun eigen wachtwoord, en geef ze rol
 AnsibleForms maakt verbinding met de directory via een bindaccount, zoekt de gebruiker op en bindt daarna als die gebruiker om het wachtwoord te controleren:
 
 1. De gebruiker meldt zich aan met gebruikersnaam en wachtwoord. Als geen enkele **lokale** gebruiker die naam heeft, wordt LDAP geprobeerd.
-2. AnsibleForms bindt met het bindaccount van de referentie van de directory, en doorzoekt de **Zoekbasis** naar een item waarvan het
-   **Gebruikersnaam attribuut** gelijk is aan de gebruikersnaam.
+2. AnsibleForms bindt met het bindaccount van de referentie van de directory, en doorzoekt de **Zoekbasis** naar een item waarvan het **Gebruikersnaam attribuut** gelijk is aan de gebruikersnaam.
 3. Het bindt als het gevonden item, met het getypte wachtwoord.
 4. De groepen worden uit het item gelezen (of uit een groepszoekopdracht), gefilterd, en krijgen het voorvoegsel `ldap/`.
 
@@ -94,12 +93,8 @@ Een naam die al bezet is, krijgt `-2`, `-3` enzovoort. Een directory uit de conf
 
 De groepen komen van een van twee plaatsen, en het **Groepen attribuut** bepaalt welke wordt gebruikt:
 
-- **Een attribuut van het gebruikersitem**, meestal `memberOf`. Dit is de gebruikelijke opzet voor Active Directory, en voor
-  OpenLDAP met de overlay `memberof`.
-- **Een groepszoekopdracht**, voor directory's zonder `memberOf`. Die draait alleen als **Groepen zoekbasis** en **Groep klasse**
-  allebei zijn ingesteld: AnsibleForms zoekt dan naar groepen van die klasse waarvan het **Groepslid attribuut** het
-  **Groepslid gebruiker attribuut** van de gebruiker bevat, en slaat het resultaat op in het attribuut `groups`. Zet **Groepen attribuut** op `groups`
-  om het te gebruiken.
+- **Een attribuut van het gebruikersitem**, meestal `memberOf`. Dit is de gebruikelijke opzet voor Active Directory, en voor OpenLDAP met de overlay `memberof`.
+- **Een groepszoekopdracht**, voor directory's zonder `memberOf`. Die draait alleen als **Groepen zoekbasis** en **Groep klasse** allebei zijn ingesteld: AnsibleForms zoekt dan naar groepen van die klasse waarvan het **Groepslid attribuut** het **Groepslid gebruiker attribuut** van de gebruiker bevat, en slaat het resultaat op in het attribuut `groups`. Zet **Groepen attribuut** op `groups` om het te gebruiken.
 
 {: .note }
 > Met **Groepen attribuut** `memberOf` draait een geconfigureerde groepszoekopdracht wel, maar wordt het resultaat niet voor de rollen gebruikt.
@@ -216,10 +211,8 @@ De meeste LDAP-problemen komen neer op een van deze:
 - **Een lokale gebruiker met dezelfde naam.** Lokale gebruikers worden eerst gecontroleerd, dus de directory wordt nooit naar die naam gevraagd.
 - **Geen groepen, of de verkeerde.** Het Groepen attribuut moet bestaan (`groups` met een groepszoekopdracht); `memberOf` slaat nesting over.
 - **Groepsnamen die niet overeenkomen.** Gebruik `ldap/<CN>` met dezelfde hoofdletters, en controleer of het Groepfilter de groep behoudt.
-- **Groeps-DN's die niet met een CN beginnen.** Alleen de eerste waarde `CN=` wordt als groepsnaam gebruikt, dus elke groeps-DN
-  moet met `CN=` (of `cn=`) beginnen.
+- **Groeps-DN's die niet met een CN beginnen.** Alleen de eerste waarde `CN=` wordt als groepsnaam gebruikt, dus elke groeps-DN moet met `CN=` (of `cn=`) beginnen.
 - **Certificaten.** TLS heeft beide certificaatvelden van de referentie nodig en een overeenkomende servernaam; Certificaten negeren is alleen om te testen.
-- **Instellingen die niet kunnen worden opgeslagen.** Als een directory uit de [configuratie-seed](../seed/managed-objects.html) komt, is de pagina ervan
-  alleen-lezen: wijzig dan het seedbestand.
+- **Instellingen die niet kunnen worden opgeslagen.** Als een directory uit de [configuratie-seed](../seed/managed-objects.html) komt, is de pagina ervan alleen-lezen: wijzig dan het seedbestand.
 
 Een mislukte aanmelding toont een algemeen bericht. De reden wordt door de server gelogd en in het auditlogboek bewaard, en voor Active Directory wordt ze vertaald vanuit de code van de directory, bijv. `Wrong password`, `Account locked` of `Password expired`.

@@ -14,8 +14,7 @@ Eigenschaften, die alle Formulartypen gemeinsam haben
 
 ---
 
-Diese Eigenschaften gelten für **alle Formulartypen**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (veraltet) und `subform`.
+Diese Eigenschaften gelten für **alle Formulartypen**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (veraltet) und `subform`.
 
 Alle anderen Eigenschaften sind typspezifisch und auf der Seite des jeweiligen Formulartyps dokumentiert.
 

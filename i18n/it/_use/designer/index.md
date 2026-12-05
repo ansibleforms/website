@@ -152,16 +152,11 @@ Dalla 7.5.0 tre opzioni di ruolo limitano quali moduli, playbook e workflow most
 
 Un modulo esegue un playbook tramite il suo `playbook`, i suoi passi ansible e i workflow che esegue, contato con il repository che indica (`playbookRepository`, dalla 7.8.0, dove `__self__` è quello in cui si trova il modulo): `playbooks/site.yml` di un repository non è `site.yml` di un altro. Vedi [Un repository nella struttura propria di Ansible](../repositories/ansible-layout.html). Cosa non può fare un designer limitato:
 
-- **Vedere un file nascosto.** Non viene mai elencato né nominato: aprirne uno risponde come un file mancante, e un nuovo file con il suo nome
-  come un file già presente.
-- **Puntare a uno di essi.** Un modulo che nomina un modulo nascosto come sottomodulo non ne mostra nulla, e un modulo o un file di workflow
-  che nomina un playbook o un workflow nascosto viene rifiutato.
-- **Cambiare un sottomodulo condiviso.** Un sottomodulo usato anche da un modulo nascosto è in sola lettura, e un modulo salvato deve mantenere
-  uno dei ruoli dell'utente.
-- **Toccare i moduli nascosti di un file.** Un file con più moduli mantiene quelli nascosti come sono al salvataggio, e il ripristino di un
-  backup dei moduli viene rifiutato.
-- **Aggiungere codice eseguito dal server.** Un modulo salvato non può acquisire un'espressione o una query eseguita dal server, e l'anteprima di
-  un modulo non ancora salvato non esegue alcuna espressione propria.
+- **Vedere un file nascosto.** Non viene mai elencato né nominato: aprirne uno risponde come un file mancante, e un nuovo file con il suo nome come un file già presente.
+- **Puntare a uno di essi.** Un modulo che nomina un modulo nascosto come sottomodulo non ne mostra nulla, e un modulo o un file di workflow che nomina un playbook o un workflow nascosto viene rifiutato.
+- **Cambiare un sottomodulo condiviso.** Un sottomodulo usato anche da un modulo nascosto è in sola lettura, e un modulo salvato deve mantenere uno dei ruoli dell'utente.
+- **Toccare i moduli nascosti di un file.** Un file con più moduli mantiene quelli nascosti come sono al salvataggio, e il ripristino di un backup dei moduli viene rifiutato.
+- **Aggiungere codice eseguito dal server.** Un modulo salvato non può acquisire un'espressione o una query eseguita dal server, e l'anteprima di un modulo non ancora salvato non esegue alcuna espressione propria.
 - **Leggere nomi di file nell'output di git.** L'output di un pull o di un push omette le righe che nominano file.
 
 `allowFormDesign`, `allowPlaybookDesign` e `allowWorkflowDesign` decidono ancora se i file mostrati si possono modificare. Inventari, file di variabili, categorie e costanti restano visibili a ogni designer. Un utente con solo una parte delle impostazioni vede solo i propri moduli e file di workflow nelle schede **Moduli** delle pagine delle impostazioni e nella scheda **Usato da** di una credenziale.

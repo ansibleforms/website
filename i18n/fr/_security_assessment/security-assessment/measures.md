@@ -49,8 +49,7 @@ Chaque page et chaque appel d'API qui lit ou modifie des données exige un utili
 
 * Les échecs de connexion [verrouillent le compte](../security/hardening.html#sign-in-limits-and-passwords), et la connexion est limitée en débit.
 * Une connexion renvoie un jeton d'accès signé valable 30 minutes et un jeton de rafraîchissement valable 24 heures.
-* Les jetons peuvent prendre fin avant leur expiration : la déconnexion, un changement de mot de passe, un utilisateur bloqué et un jeton d'API révoqué y mettent fin sur
-  tous les nœuds à la fois, voir [Jetons](../security/secrets.html#tokens).
+* Les jetons peuvent prendre fin avant leur expiration : la déconnexion, un changement de mot de passe, un utilisateur bloqué et un jeton d'API révoqué y mettent fin sur tous les nœuds à la fois, voir [Jetons](../security/secrets.html#tokens).
 * AnsibleForms n'a pas d'authentification multifacteur propre : utilisez l'authentification unique là où elle est exigée.
 
 ---
@@ -59,12 +58,9 @@ Chaque page et chaque appel d'API qui lit ou modifie des données exige un utili
 
 Ce qu'un utilisateur peut faire découle des rôles de ses groupes, vérifiés par le serveur à chaque requête :
 
-* Les [rôles](../repositories/roles.html) sont définis dans git ou dans **Paramètres > Accès > Rôles** : quels formulaires un utilisateur voit, et de quelles options il dispose,
-  comme le concepteur, les pages de paramètres ou les jobs des autres utilisateurs.
-* Le serveur vérifie chaque lancement au regard des règles du formulaire (ses champs, leurs valeurs et l'accès de l'utilisateur), y compris
-  les lancements via l'API REST, voir [Validation au lancement](../launch-validation/).
-* Le rôle admin exécute n'importe quel playbook, par conception. Les autres rôles n'obtiennent que ce qui leur est accordé : un utilisateur qui a plusieurs rôles n'obtient une
-  option que si aucun de ces rôles ne la refuse ; un seul rôle restrictif suffit donc à la retenir.
+* Les [rôles](../repositories/roles.html) sont définis dans git ou dans **Paramètres > Accès > Rôles** : quels formulaires un utilisateur voit, et de quelles options il dispose, comme le concepteur, les pages de paramètres ou les jobs des autres utilisateurs.
+* Le serveur vérifie chaque lancement au regard des règles du formulaire (ses champs, leurs valeurs et l'accès de l'utilisateur), y compris les lancements via l'API REST, voir [Validation au lancement](../launch-validation/).
+* Le rôle admin exécute n'importe quel playbook, par conception. Les autres rôles n'obtiennent que ce qui leur est accordé : un utilisateur qui a plusieurs rôles n'obtient une option que si aucun de ces rôles ne la refuse ; un seul rôle restrictif suffit donc à la retenir.
 
 ---
 
@@ -72,9 +68,7 @@ Ce qu'un utilisateur peut faire découle des rôles de ses groupes, vérifiés p
 
 Les mots de passe, jetons et clés sont chiffrés avant d'être écrits dans la base de données :
 
-* Chaque secret stocké (identifiants, mot de passe de bind LDAP, jetons des runners, secrets client de l'authentification unique, adresses de
-  webhook et clés d'API) est chiffré en AES-256 avec un vecteur d'initialisation aléatoire par valeur, sous le
-  [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que vous définissez.
+* Chaque secret stocké (identifiants, mot de passe de bind LDAP, jetons des runners, secrets client de l'authentification unique, adresses de webhook et clés d'API) est chiffré en AES-256 avec un vecteur d'initialisation aléatoire par valeur, sous le [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que vous définissez.
 * Aucun appel d'API ni aucune page de paramètres n'affiche un secret stocké, et les sauvegardes omettent les secrets maîtres.
 * Les secrets peuvent rester dans votre coffre : [HashiCorp Vault et CyberArk](../secret-stores/) sont lus quand un job en a besoin.
 * Les secrets d'un job parviennent au runner scellés en AES-256-GCM, sous une clé dérivée de son jeton.
@@ -88,8 +82,7 @@ Le reste de la base de données (les jobs, leurs extravars et leur sortie) est s
 
 Chaque modification, et chaque tentative refusée, est enregistrée :
 
-* Chaque création, modification et suppression, via l'interface ou l'API, est écrite dans le journal d'audit avec l'utilisateur, son
-  adresse, l'action, l'objet et le résultat. Les refus et les connexions sont aussi enregistrés, y compris les échecs.
+* Chaque création, modification et suppression, via l'interface ou l'API, est écrite dans le journal d'audit avec l'utilisateur, son adresse, l'action, l'objet et le résultat. Les refus et les connexions sont aussi enregistrés, y compris les échecs.
 * Les valeurs qui ressemblent à des secrets sont masquées avant d'être écrites.
 * Le journal est conservé 365 jours par défaut, et peut être copié vers syslog via UDP, TCP ou TLS.
 
@@ -121,10 +114,8 @@ Le code qui traite les saisies des utilisateurs évite les injections classiques
 Le trafic vers et depuis AnsibleForms peut être chiffré de bout en bout :
 
 * L'application sert elle-même le [HTTPS](../security/https.html), ou se place derrière votre reverse proxy.
-* Un runner communique avec l'application via un WebSocket, `wss://` avec une adresse HTTPS, et l'application
-  épingle le certificat d'un runner entrant, voir [Modes](../rte/modes.html).
-* LDAP, l'authentification unique, les runners, git, les coffres de secrets et les appels REST des expressions vérifient le certificat du
-  serveur qu'ils atteignent, sauf si un administrateur désactive la vérification pour un serveur au certificat auto-signé.
+* Un runner communique avec l'application via un WebSocket, `wss://` avec une adresse HTTPS, et l'application épingle le certificat d'un runner entrant, voir [Modes](../rte/modes.html).
+* LDAP, l'authentification unique, les runners, git, les coffres de secrets et les appels REST des expressions vérifient le certificat du serveur qu'ils atteignent, sauf si un administrateur désactive la vérification pour un serveur au certificat auto-signé.
 
 ### Connexions sortantes
 

@@ -85,8 +85,7 @@ Wszystkie zadania z ich stanem i czasami, filtrowane według stanu w menu po lew
 
 ## Wiele etapów
 
-Zadanie wieloetapowe, z wynikiem każdego etapu pod zadaniem głównym. Formularze wieloetapowe są przestarzałe od wersji 7:
-zamiast nich [workflow](../workflows/) łączy playbooki, szablony i zatwierdzenia.
+Zadanie wieloetapowe, z wynikiem każdego etapu pod zadaniem głównym. Formularze wieloetapowe są przestarzałe od wersji 7: zamiast nich [workflow](../workflows/) łączy playbooki, szablony i zatwierdzenia.
 
 ![Formularz wieloetapowy](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ zamiast nich [workflow](../workflows/) łączy playbooki, szablony i zatwierdzen
 
 ## Harmonogramy
 
-Planuj uruchamianie formularzy o określonych godzinach lub w określonych odstępach czasu. [Przykłady cron](../faq.html#which-cron-expressions-can-i-use) zawierają typowe
-wyrażenia i wyjaśniają, w jakiej strefie czasowej działa harmonogram.
+Planuj uruchamianie formularzy o określonych godzinach lub w określonych odstępach czasu. [Przykłady cron](../faq.html#which-cron-expressions-can-i-use) zawierają typowe wyrażenia i wyjaśniają, w jakiej strefie czasowej działa harmonogram.
 
 ![Harmonogramy](../assets/screenshots/schedules.jpg)

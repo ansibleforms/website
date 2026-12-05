@@ -109,10 +109,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Formulieren zijn YAML-bestanden in de map met formulieren. De Designer bewerkt ze in de browser en controleert ze voordat hij ze opslaat.
 
 1. Klik op **Ontwerper** in het bovenste menu en daarna op **Formulieren** in het linkermenu.
-2. Klik op de schakelaar rechtsboven (**Start designer**). Die vergrendelt de configuratie zodat niemand anders haar tegelijk
-   bewerkt, en toont daarna **Vergrendeld door mij**.
-3. Klik op **Nieuw bestand**, de eerste knop van de werkbalk, en geef de bestandsnaam `hello-world.yaml` op. De Designer voegt er
-   een formulier met de naam `New Form` aan toe.
+2. Klik op de schakelaar rechtsboven (**Start designer**). Die vergrendelt de configuratie zodat niemand anders haar tegelijk bewerkt, en toont daarna **Vergrendeld door mij**.
+3. Klik op **Nieuw bestand**, de eerste knop van de werkbalk, en geef de bestandsnaam `hello-world.yaml` op. De Designer voegt er een formulier met de naam `New Form` aan toe.
 4. Vervang de YAML in de editor door dit formulier:
 
 ```yaml

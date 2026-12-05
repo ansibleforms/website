@@ -46,13 +46,8 @@ Tots dos estan desactivats per defecte: els agents veuen tots els formularis que
 
 **Configuració > Connexions > MCP** conté la configuració del servidor MCP en dues pestanyes.
 
-- **General** té els tres interruptors, `ENABLE_MCP`, `MCP_READ_ONLY` i `MCP_CHAT_FORMS_ONLY`, que es desen amb **Desa**. Els altres
-  dos només es poden canviar mentre el servidor MCP està activat.
-- **Configuració del client** mostra el **Punt final**, amb un botó per copiar-lo, i una configuració a punt per a **Claude Code**
-  (`.mcp.json`, o una ordre `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, que demana
-  el token la primera vegada que s'inicia el servidor) i **Codex** (`~/.codex/config.toml`, amb el token a la
-  variable d'entorn `ANSIBLEFORMS_TOKEN`). Cadascuna té el seu botó de copiar; substitueix `<your-token>` per un token propi, creat
-  amb l'enllaç **Crea un testimoni**.
+- **General** té els tres interruptors, `ENABLE_MCP`, `MCP_READ_ONLY` i `MCP_CHAT_FORMS_ONLY`, que es desen amb **Desa**. Els altres dos només es poden canviar mentre el servidor MCP està activat.
+- **Configuració del client** mostra el **Punt final**, amb un botó per copiar-lo, i una configuració a punt per a **Claude Code** (`.mcp.json`, o una ordre `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, que demana el token la primera vegada que s'inicia el servidor) i **Codex** (`~/.codex/config.toml`, amb el token a la variable d'entorn `ANSIBLEFORMS_TOKEN`). Cadascuna té el seu botó de copiar; substitueix `<your-token>` per un token propi, creat amb l'enllaç **Crea un testimoni**.
 
 El punt final es construeix a partir de l'URL de l'aplicació (**Configuració > URL**) quan està definit, i si no, a partir de l'adreça del navegador.
 
@@ -70,12 +65,8 @@ Obtén-ne un de la manera habitual (`POST /api/v2/auth/login`, o els fluxos d'OI
 
 Els rols de l'usuari també han de permetre el servidor MCP, mitjançant l'[opció de rol](../repositories/roles.html) `allowMcp`. Quan cap rol de l'usuari no la defineix, segueix `allowChat`, que està activada per defecte. Un usuari a qui es denega rep `403` a cada petició.
 
-- **El backend d'un xat** inicia ell mateix la sessió de l'usuari, guarda el token de renovació i passa el token
-  d'accés a cada crida MCP.
-- **Un client d'IDE** necessita un token que duri prou per configurar-lo una sola vegada. Amb un rol
-  que tingui l'opció `allowApiTokens`, crea'n un a
-  [Perfil > Tokens d'API](../profile/api-token.html), o inicia sessió amb `?expiryDays=<n>` a
-  l'URL d'inici de sessió per obtenir un token vàlid durant aquest nombre de dies.
+- **El backend d'un xat** inicia ell mateix la sessió de l'usuari, guarda el token de renovació i passa el token d'accés a cada crida MCP.
+- **Un client d'IDE** necessita un token que duri prou per configurar-lo una sola vegada. Amb un rol que tingui l'opció `allowApiTokens`, crea'n un a [Perfil > Tokens d'API](../profile/api-token.html), o inicia sessió amb `?expiryDays=<n>` a l'URL d'inici de sessió per obtenir un token vàlid durant aquest nombre de dies.
 
 Per connectar un agent de programació amb un token d'aquest tipus:
 

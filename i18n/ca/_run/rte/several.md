@@ -27,13 +27,8 @@ Un runner executa fins a [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_M
 
 El controlador no reparteix tota sola les tasques entre els runners: cada tasca va a un runner, el que nomena el formulari o el predeterminat. Més contenidors de runner ajuden de dues maneres:
 
-* **Com a runners propis** : cadascun té el seu propi `RTE_NAME` i la seva pròpia entrada a **Connexions > Runners**: demana unir-se i un admin
-  l'aprova, o presenta un token d'unió (vegeu [Demanar unir-se](../runners/list.html#asking-to-join)). Un formulari en tria un amb `runner: <name>`,
-  per exemple un runner amb les col·leccions de VMware, o un en una altra zona de xarxa; els altres s'executen al runner predeterminat
-* **Com a rèpliques darrere d'una adreça** (només en mode base de dades) : diversos contenidors de runner amb el mateix `RTE_URL` i el mateix `RTE_TOKEN`,
-  com ara els pods darrere d'un Service de Kubernetes, comparteixen un runner, i l'adreça reparteix les crides entre ells. Una rèplica plena respon
-  `503`, i el següent intent pot anar a parar a una altra. El controlador segueix una tasca a través de la base de dades, així que no importa quina rèplica
-  respon a les seves crides d'estat
+* **Com a runners propis** : cadascun té el seu propi `RTE_NAME` i la seva pròpia entrada a **Connexions > Runners**: demana unir-se i un admin l'aprova, o presenta un token d'unió (vegeu [Demanar unir-se](../runners/list.html#asking-to-join)). Un formulari en tria un amb `runner: <name>`, per exemple un runner amb les col·leccions de VMware, o un en una altra zona de xarxa; els altres s'executen al runner predeterminat
+* **Com a rèpliques darrere d'una adreça** (només en mode base de dades) : diversos contenidors de runner amb el mateix `RTE_URL` i el mateix `RTE_TOKEN`, com ara els pods darrere d'un Service de Kubernetes, comparteixen un runner, i l'adreça reparteix les crides entre ells. Una rèplica plena respon `503`, i el següent intent pot anar a parar a una altra. El controlador segueix una tasca a través de la base de dades, així que no importa quina rèplica respon a les seves crides d'estat
 
 En un mode de sòcol (vegeu [Modes](modes.html)) una entrada de **Connexions > Runners** té un sòcol, amb un sol runner: un segon runner que inicia sessió amb el mateix `RTE_NAME` pren el sòcol al primer. Dona a cada runner un nom propi, i deixa que els formularis triïn entre ells amb `runner:`.
 

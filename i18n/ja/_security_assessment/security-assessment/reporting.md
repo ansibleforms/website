@@ -21,9 +21,7 @@ translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 AnsibleForms は認証情報や Vault のトークンを保持しているため、セキュリティ問題を公開の issue で報告しないでください。
 
 1. **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)** を開きます。これはメンテナーだけが見られる非公開のアドバイザリです。
-2. そのページを利用できない場合は、セキュリティの報告があることだけを書いて非公開の連絡手段を求める通常の issue を作成してください。
-   詳細、再現手順、バージョン番号は書かないでください。メンテナーが非公開のアドバイザリを作成し、
-   そこに招待します。
+2. そのページを利用できない場合は、セキュリティの報告があることだけを書いて非公開の連絡手段を求める通常の issue を作成してください。詳細、再現手順、バージョン番号は書かないでください。メンテナーが非公開のアドバイザリを作成し、そこに招待します。
 
 ポリシーの全文は、リポジトリの [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) にあります。
 

@@ -17,8 +17,7 @@ Como são validados os campos de ficheiro
 
 ---
 
-Um campo de ficheiro nunca confia no que o pedido de lançamento diz sobre um ficheiro. A validação no lançamento verifica o próprio ficheiro, no
-disco do servidor.
+Um campo de ficheiro nunca confia no que o pedido de lançamento diz sobre um ficheiro. A validação no lançamento verifica o próprio ficheiro, no disco do servidor.
 
 ---
 
@@ -59,5 +58,4 @@ As regras de um campo de ficheiro são verificadas sobre o ficheiro realmente ca
     description: Upload a .bin firmware image
 ```
 
-`minSize` e `maxSize` comparam o tamanho real do ficheiro, e `regex` o seu nome. Independentemente de qualquer formulário,
-`UPLOAD_MAX_GB` limita o tamanho de um único carregamento (10 GB por predefinição).
+`minSize` e `maxSize` comparam o tamanho real do ficheiro, e `regex` o seu nome. Independentemente de qualquer formulário, `UPLOAD_MAX_GB` limita o tamanho de um único carregamento (10 GB por predefinição).

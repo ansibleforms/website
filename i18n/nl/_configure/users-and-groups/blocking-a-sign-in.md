@@ -14,7 +14,6 @@ Aanmelden toestaan: een gebruiker blokkeren zonder iets te verwijderen
 
 De schakelaar **Aanmelden toestaan** blokkeert een gebruiker, lokaal of uit een directory, zonder iets te verwijderen.
 
-Uitgezet, na een bevestiging, eindigen de sessies van de gebruiker meteen en wordt elke aanmelding geweigerd totdat je hem weer aanzet.
-De gebruikerslijst heeft daarvoor **Aanmelden blokkeren** en **Aanmelden toestaan** in het menu van elke rij.
+Uitgezet, na een bevestiging, eindigen de sessies van de gebruiker meteen en wordt elke aanmelding geweigerd totdat je hem weer aanzet. De gebruikerslijst heeft daarvoor **Aanmelden blokkeren** en **Aanmelden toestaan** in het menu van elke rij.
 
 Je kunt de gebruiker `admin` niet blokkeren, en ook je eigen aanmelding niet.

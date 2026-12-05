@@ -21,8 +21,7 @@ Przełącznik Włączone każdego ogłoszenia, który zastąpił wspólny przeł
 
 Od wersji 7.3.0 każde ogłoszenie włącza się i wyłącza osobno, jego przełącznikiem **Włączone**.
 
-Nowe ogłoszenie jest włączone. **Wyłącz** w menu jego wiersza albo przełącznik **Włączone** na jego stronie ukrywa je pod nagłówkiem, ale zostawia
-na liście, a **Włącz** znów je pokazuje od daty rozpoczęcia do daty zakończenia. Przełącznik zapisuje się od razu.
+Nowe ogłoszenie jest włączone. **Wyłącz** w menu jego wiersza albo przełącznik **Włączone** na jego stronie ukrywa je pod nagłówkiem, ale zostawia na liście, a **Włącz** znów je pokazuje od daty rozpoczęcia do daty zakończenia. Przełącznik zapisuje się od razu.
 
 ---
 

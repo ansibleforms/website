@@ -35,8 +35,7 @@ Moduli che eseguono uno dei workflow del designer
 
 ## Proprietà
 
-Proprietà specifiche di `type: workflow`, in aggiunta alle [proprietà comuni dei moduli](common.html). La sezione
-[Workflow](../workflows/) descrive i file di workflow veri e propri.
+Proprietà specifiche di `type: workflow`, in aggiunta alle [proprietà comuni dei moduli](common.html). La sezione [Workflow](../workflows/) descrive i file di workflow veri e propri.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

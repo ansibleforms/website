@@ -98,8 +98,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-最初の引数が配列でない場合、ローカルの関数は既定値を返します。サーバーの関数 `fn.fnGetNumberedName` の場合は、
-代わりにエラーで失敗します。
+最初の引数が配列でない場合、ローカルの関数は既定値を返します。サーバーの関数 `fn.fnGetNumberedName` の場合は、代わりにエラーで失敗します。
 
 ---
 

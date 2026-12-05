@@ -23,12 +23,9 @@ Le compte admin, les limites de connexion, la base de données, les expressions,
 
 Le compte admin local est créé au premier démarrage à partir de [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) et [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), dont la valeur par défaut est `AnsibleForms!123`.
 
-* Une connexion avec le mot de passe public par défaut `AnsibleForms!123` doit d'abord le changer : d'ici là, le serveur répond
-  à toute requête autre que le changement de mot de passe par `403` (code `password_change_required`), et le navigateur affiche une
-  page de changement de mot de passe impossible à fermer. Le nouveau mot de passe ne peut pas être à nouveau celui par défaut.
+* Une connexion avec le mot de passe public par défaut `AnsibleForms!123` doit d'abord le changer : d'ici là, le serveur répond à toute requête autre que le changement de mot de passe par `403` (code `password_change_required`), et le navigateur affiche une page de changement de mot de passe impossible à fermer. Le nouveau mot de passe ne peut pas être à nouveau celui par défaut.
 * `ADMIN_PASSWORD` n'est lu qu'à la première création du compte : définissez votre propre valeur avant le premier démarrage.
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` réinitialise le mot de passe à `ADMIN_PASSWORD` à chaque
-  démarrage. Ne l'utilisez que pour récupérer un mot de passe perdu, puis retirez-la et redémarrez.
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` réinitialise le mot de passe à `ADMIN_PASSWORD` à chaque démarrage. Ne l'utilisez que pour récupérer un mot de passe perdu, puis retirez-la et redémarrez.
 * Définissez d'abord les deux secrets maîtres : voir [Secrets et chiffrement](secrets.html).
 * Une fois la connexion LDAP ou SSO fonctionnelle, gardez l'admin local pour les urgences uniquement, avec un long mot de passe conservé dans votre coffre.
 
@@ -57,25 +54,16 @@ Un mot de passe local défini via l'application, pour un nouvel utilisateur, par
 
 AnsibleForms conserve chaque identifiant et chaque job dans sa base de données MySQL, gardez donc cette base hors du réseau :
 
-* Le projet docker-compose publie MySQL sur l'hôte (`MYSQLDB_LOCAL_PORT`, `3306`) et est livré avec le mot de passe root
-  `AnsibleForms!123`. Retirez ce mappage de port, ou liez-le à `127.0.0.1`, et changez le mot de passe.
-* Connectez-vous avec un compte dédié plutôt qu'avec `root`, défini dans [`DB_USER`](../customization/server.html#env_DB_USER) et
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Il n'a besoin de droits que sur le schéma `AnsibleForms` :
+* Le projet docker-compose publie MySQL sur l'hôte (`MYSQLDB_LOCAL_PORT`, `3306`) et est livré avec le mot de passe root `AnsibleForms!123`. Retirez ce mappage de port, ou liez-le à `127.0.0.1`, et changez le mot de passe.
+* Connectez-vous avec un compte dédié plutôt qu'avec `root`, défini dans [`DB_USER`](../customization/server.html#env_DB_USER) et [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Il n'a besoin de droits que sur le schéma `AnsibleForms` :
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  Cela couvre la création du schéma (le `CREATE DATABASE` compris), ses patchs lors des mises à jour, et les
-  [sauvegardes](../production/backups.html) et restaurations, qui s'exécutent avec le même utilisateur : le dump est fait avec
-  `--no-tablespaces`, si bien qu'aucun droit au niveau du serveur comme `PROCESS` n'est nécessaire. Remplacez `%` par l'adresse de
-  l'application quand vous le pouvez. Un utilisateur qui a des droits sur toutes les bases, comme `root`, transforme une faille de l'application en
-  faille de tout le serveur de bases de données : la page **Statut** le signale dans sa vérification **Utilisateur de la base de données**, et le journal
-  à chaque démarrage.
-* Mettez [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) à `0` une fois le schéma créé.
-  La création du schéma supprime d'abord toutes les tables ; avec `0`, ni l'initialisation au démarrage ni l'endpoint `/api/v2/schema`
-  ne peuvent l'exécuter.
+  Cela couvre la création du schéma (le `CREATE DATABASE` compris), ses patchs lors des mises à jour, et les [sauvegardes](../production/backups.html) et restaurations, qui s'exécutent avec le même utilisateur : le dump est fait avec `--no-tablespaces`, si bien qu'aucun droit au niveau du serveur comme `PROCESS` n'est nécessaire. Remplacez `%` par l'adresse de l'application quand vous le pouvez. Un utilisateur qui a des droits sur toutes les bases, comme `root`, transforme une faille de l'application en faille de tout le serveur de bases de données : la page **Statut** le signale dans sa vérification **Utilisateur de la base de données**, et le journal à chaque démarrage.
+* Mettez [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) à `0` une fois le schéma créé. La création du schéma supprime d'abord toutes les tables ; avec `0`, ni l'initialisation au démarrage ni l'endpoint `/api/v2/schema` ne peuvent l'exécuter.
 
 ---
 
@@ -85,8 +73,7 @@ Les expressions serveur s'exécutent sur le serveur pour tout utilisateur connec
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) : `strict` ou `paranoid`, jamais `legacy`, qui permet aux utilisateurs d'exécuter du code serveur.
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) : les hôtes que les expressions REST ne peuvent pas atteindre, par ex. `169.254.169.254,127.0.0.0/8`.
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quand elle est définie, les expressions REST ne peuvent atteindre
-  que ces hôtes et ces plages. La liste des refus l'emporte sur elle.
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quand elle est définie, les expressions REST ne peuvent atteindre que ces hôtes et ces plages. La liste des refus l'emporte sur elle.
 
 Les deux listes ne couvrent que les fonctions d'aide REST d'AnsibleForms lui-même ; les playbooks s'exécutent en dehors et ne sont pas filtrés.
 
@@ -98,11 +85,8 @@ Depuis la 7.3.0, les fonctions d'aide REST vérifient le certificat de l'endpoin
 
 Les extravars et la sortie des jobs sont stockées dans la base de données et montrées à tous ceux qui peuvent voir le job :
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars dont la clé correspond sont
-  affichées sous la forme `********`. La valeur par défaut est `password|secret|token` ; les champs mot de passe sont toujours masqués. Étendez-la avec
-  les noms qu'utilisent vos formulaires, par exemple `password|secret|token|apikey|passphrase`.
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : réduit l'objet `ansibleforms_user`
-  envoyé avec chaque job, qui contient sinon toutes les appartenances aux groupes de l'utilisateur.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars dont la clé correspond sont affichées sous la forme `********`. La valeur par défaut est `password|secret|token` ; les champs mot de passe sont toujours masqués. Étendez-la avec les noms qu'utilisent vos formulaires, par exemple `password|secret|token|apikey|passphrase`.
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : réduit l'objet `ansibleforms_user` envoyé avec chaque job, qui contient sinon toutes les appartenances aux groupes de l'utilisateur.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) ne masque que les tâches bavardes ; masquez les secrets avec `no_log`.
 
 ---
@@ -113,8 +97,7 @@ L'interface est servie avec un en-tête Content-Security-Policy, qui limite ce q
 
 * Les scripts ne proviennent que de l'application elle-même, si bien qu'un script injecté dans une page ne s'exécute pas.
 * Aucun autre site ne peut afficher l'interface dans un cadre.
-* Elle autorise ce dont l'application a besoin : les expressions locales de formulaire évaluées dans le navigateur (`'unsafe-eval'`), les styles
-  en ligne, les images depuis n'importe quelle URL (images de formulaires et de catégories), et les workers de l'éditeur de code.
+* Elle autorise ce dont l'application a besoin : les expressions locales de formulaire évaluées dans le navigateur (`'unsafe-eval'`), les styles en ligne, les images depuis n'importe quelle URL (images de formulaires et de catégories), et les workers de l'éditeur de code.
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) vaut `1` par défaut et devrait le rester. Avec `0`, la politique est envoyée en `Content-Security-Policy-Report-Only` : la console du navigateur liste ce qu'elle bloquerait, et rien n'est bloqué. N'utilisez `0` que pour une configuration qui ne peut pas encore fonctionner avec la politique, comme un reverse proxy qui injecte son propre script. Une modification sur la page de paramètres s'applique sans redémarrage.
 
@@ -125,8 +108,7 @@ L'interface est servie avec un en-tête Content-Security-Policy, qui limite ce q
 Les administrateurs peuvent modifier une grande partie de la configuration depuis le navigateur. Restreignez cela quand la configuration est gérée ailleurs :
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` : des paramètres en lecture seule, pour un [environnement géré](../seed/environment-and-audit.html).
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : retire le concepteur intégré quand les formulaires
-  sont maintenus dans git.
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : retire le concepteur intégré quand les formulaires sont maintenus dans git.
 
 ---
 
@@ -134,10 +116,8 @@ Les administrateurs peuvent modifier une grande partie de la configuration depui
 
 Ces fonctionnalités sont désactivées par défaut. Ne les activez que si vous les utilisez ; une modification sur la page de paramètres s'applique sans redémarrage :
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : sert le [serveur MCP](../mcp/) sur `/api/v2/mcp`,
-  pour que des clients MCP puissent lancer des formulaires avec le jeton d'un utilisateur.
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : l'[assistant de chat](../chat/). Les définitions de formulaires
-  et les valeurs en cours de saisie sont envoyées au fournisseur de modèle configuré.
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : sert le [serveur MCP](../mcp/) sur `/api/v2/mcp`, pour que des clients MCP puissent lancer des formulaires avec le jeton d'un utilisateur.
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : l'[assistant de chat](../chat/). Les définitions de formulaires et les valeurs en cours de saisie sont envoyées au fournisseur de modèle configuré.
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) fonctionne à l'inverse : elle vaut `enforce` par défaut, si bien que le serveur refuse un lancement dont les valeurs enfreignent les règles du formulaire, y compris les lancements via l'API REST. Laissez-la ainsi : `log` ne fait que journaliser ce qui serait refusé et `off` ne vérifie rien, voir [Validation au lancement](../launch-validation/).
 

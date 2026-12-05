@@ -21,9 +21,7 @@ Compila e avvia moduli tramite una conversazione
 
 Per gli amministratori che lo attivano, e per gli utenti che chattano con esso: compila e avvia moduli tramite una conversazione.
 
-Un pulsante di chat su ogni pagina apre un
-assistente che trova il modulo giusto, chiede le informazioni mancanti, propone come pulsanti le scelte
-del modulo stesso, e mostra un riepilogo con un pulsante **Avvia**. Un job parte solo quando l'utente fa clic su di esso.
+Un pulsante di chat su ogni pagina apre un assistente che trova il modulo giusto, chiede le informazioni mancanti, propone come pulsanti le scelte del modulo stesso, e mostra un riepilogo con un pulsante **Avvia**. Un job parte solo quando l'utente fa clic su di esso.
 
 ---
 
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **Le chiamate al modello partono dal server**, mai dal browser, quindi la chiave API resta sul server
-  (vedi [Fornitori](providers.html)).
+- **Le chiamate al modello partono dal server**, mai dal browser, quindi la chiave API resta sul server (vedi [Fornitori](providers.html)).
 - **Il modello non può avviare nulla.** Prepara un riepilogo monouso; Avvia lo ricontrolla prima di eseguirlo.
 - **È l'utente a scegliere i target.** Le scelte e i nomi obbligatori vengono dall'utente, mai dal modello.
 - **Scrivere "sì" o "avvia" non fa nulla.** Solo il pulsante avvia un job.

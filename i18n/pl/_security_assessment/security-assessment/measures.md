@@ -49,8 +49,7 @@ Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga
 
 * Nieudane logowania [blokują konto](../security/hardening.html#sign-in-limits-and-passwords), a logowanie ma limit częstotliwości.
 * Logowanie zwraca podpisany token dostępu ważny 30 minut i token odświeżania ważny 24 godziny.
-* Tokeny można unieważnić przed wygaśnięciem: wylogowanie, zmiana hasła, zablokowanie użytkownika i odwołanie tokenu API unieważniają je
-  na wszystkich węzłach jednocześnie, zobacz [Tokeny](../security/secrets.html#tokens).
+* Tokeny można unieważnić przed wygaśnięciem: wylogowanie, zmiana hasła, zablokowanie użytkownika i odwołanie tokenu API unieważniają je na wszystkich węzłach jednocześnie, zobacz [Tokeny](../security/secrets.html#tokens).
 * AnsibleForms nie ma własnego uwierzytelniania wieloskładnikowego: tam, gdzie jest wymagane, używaj single sign-on.
 
 ---
@@ -59,12 +58,9 @@ Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga
 
 To, co użytkownik może robić, wynika z ról jego grup i jest sprawdzane przez serwer przy każdym żądaniu:
 
-* [Role](../repositories/roles.html) definiuje się w git lub w **Ustawienia > Dostęp > Role**: które formularze widzi użytkownik i jakie ma opcje,
-  takie jak projektant, strony ustawień czy zadania innych użytkowników.
-* Serwer sprawdza każde uruchomienie względem reguł formularza (jego pól, ich wartości i dostępu użytkownika), także
-  uruchomienia przez REST API, zobacz [Weryfikacja uruchomienia](../launch-validation/).
-* Rola administratora z założenia uruchamia dowolny playbook. Pozostałe role dostają tylko to, co zostało przyznane: użytkownik z kilkoma rolami otrzymuje
-  opcję tylko wtedy, gdy żadna z tych ról jej nie odmawia, więc jedna restrykcyjna rola wystarczy, by ją wstrzymać.
+* [Role](../repositories/roles.html) definiuje się w git lub w **Ustawienia > Dostęp > Role**: które formularze widzi użytkownik i jakie ma opcje, takie jak projektant, strony ustawień czy zadania innych użytkowników.
+* Serwer sprawdza każde uruchomienie względem reguł formularza (jego pól, ich wartości i dostępu użytkownika), także uruchomienia przez REST API, zobacz [Weryfikacja uruchomienia](../launch-validation/).
+* Rola administratora z założenia uruchamia dowolny playbook. Pozostałe role dostają tylko to, co zostało przyznane: użytkownik z kilkoma rolami otrzymuje opcję tylko wtedy, gdy żadna z tych ról jej nie odmawia, więc jedna restrykcyjna rola wystarczy, by ją wstrzymać.
 
 ---
 
@@ -72,9 +68,7 @@ To, co użytkownik może robić, wynika z ról jego grup i jest sprawdzane przez
 
 Hasła, tokeny i klucze są szyfrowane przed zapisaniem do bazy danych:
 
-* Każdy przechowywany sekret, czyli poświadczenia, hasło powiązania LDAP, tokeny runnerów, sekrety klientów single sign-on, adresy
-  webhooków i klucze API, jest szyfrowany algorytmem AES-256 z losowym wektorem inicjalizującym dla każdej wartości, przy użyciu
-  ustawionego przez ciebie [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets).
+* Każdy przechowywany sekret, czyli poświadczenia, hasło powiązania LDAP, tokeny runnerów, sekrety klientów single sign-on, adresy webhooków i klucze API, jest szyfrowany algorytmem AES-256 z losowym wektorem inicjalizującym dla każdej wartości, przy użyciu ustawionego przez ciebie [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets).
 * Żadne wywołanie API ani strona ustawień nie pokazuje przechowywanego sekretu, a kopie zapasowe pomijają sekrety główne.
 * Sekrety mogą zostać w twoim vaulcie: [HashiCorp Vault i CyberArk](../secret-stores/) są odczytywane wtedy, gdy zadanie ich potrzebuje.
 * Sekrety zadania docierają do runnera zapieczętowane AES-256-GCM, kluczem wyprowadzonym z jego tokenu.
@@ -88,8 +82,7 @@ Reszta bazy danych, czyli zadania, ich extravars i wyniki, jest przechowywana be
 
 Każda zmiana i każda odrzucona próba są rejestrowane:
 
-* Każde utworzenie, zmiana i usunięcie, przez interfejs lub API, trafia do dziennika audytu z użytkownikiem, jego
-  adresem, akcją, obiektem i wynikiem. Rejestrowane są też odmowy i logowania, łącznie z nieudanymi.
+* Każde utworzenie, zmiana i usunięcie, przez interfejs lub API, trafia do dziennika audytu z użytkownikiem, jego adresem, akcją, obiektem i wynikiem. Rejestrowane są też odmowy i logowania, łącznie z nieudanymi.
 * Wartości wyglądające na sekrety są redagowane przed zapisaniem.
 * Dziennik jest domyślnie przechowywany 365 dni i można go kopiować do syslog przez UDP, TCP lub TLS.
 
@@ -121,10 +114,8 @@ Kod obsługujący dane od użytkownika unika klasycznych wstrzyknięć:
 Ruch do i z AnsibleForms może być szyfrowany od końca do końca:
 
 * Aplikacja sama serwuje [HTTPS](../security/https.html) lub działa za twoim reverse proxy.
-* Runner komunikuje się z aplikacją przez WebSocket, `wss://` przy adresie HTTPS, a aplikacja
-  przypina certyfikat przychodzącego, zobacz [Tryby](../rte/modes.html).
-* LDAP, single sign-on, runnery, git, magazyny sekretów i wywołania REST wyrażeń sprawdzają certyfikat
-  serwera, z którym się łączą, chyba że administrator wyłączy to sprawdzanie dla serwera z certyfikatem samopodpisanym.
+* Runner komunikuje się z aplikacją przez WebSocket, `wss://` przy adresie HTTPS, a aplikacja przypina certyfikat przychodzącego, zobacz [Tryby](../rte/modes.html).
+* LDAP, single sign-on, runnery, git, magazyny sekretów i wywołania REST wyrażeń sprawdzają certyfikat serwera, z którym się łączą, chyba że administrator wyłączy to sprawdzanie dla serwera z certyfikatem samopodpisanym.
 
 ### Połączenia wychodzące
 

@@ -131,8 +131,7 @@ La opción de rol [**Editar todos los playbooks**](../designer/#limited-designer
 
 Un [runner de AnsibleForms](../rte/runner/) recibe el repositorio que nombra el trabajo, en cualquiera de sus [modos de archivos](../rte/modes.html).
 
-- Con `RTE_FILES=transfer`, el predeterminado, la aplicación envía entero, empaquetado, el repositorio que nombra el formulario,
-  en lugar de la carpeta `playbooks` del primer repositorio.
+- Con `RTE_FILES=transfer`, el predeterminado, la aplicación envía entero, empaquetado, el repositorio que nombra el formulario, en lugar de la carpeta `playbooks` del primer repositorio.
 - Con `RTE_FILES=local`, el runner lo toma de su propio clon de ese repositorio, en `REPO_PATH`.
 
 El runner debe ser 7.8.0 o posterior para ejecutar un formulario que nombra su repositorio. Los runners AWX, Semaphore, Rundeck y Jenkins ejecutan sus propias plantillas y jobs: `playbookRepository` no es una clave de sus formularios, y un nodo de workflow en uno de esos runners no la tiene.
@@ -210,7 +209,6 @@ También se ejecuta desde la raíz, con estos límites, que `playbookRepository`
 
 - Solo se podía llegar al primer repositorio usado para playbooks, así que la estructura de Ansible tenía que ser ese.
 - La lista de playbooks del diseñador mostraba `site.yml`, desde la carpeta `playbooks`, así que `playbooks/site.yml` se escribía a mano.
-- Con `RTE_FILES=transfer`, el predeterminado, el runner solo recibía la carpeta `playbooks`, así que `../` no llegaba al
-  `ansible.cfg`, a los roles ni a los inventarios: solo funcionaba con `RTE_FILES=local`.
+- Con `RTE_FILES=transfer`, el predeterminado, el runner solo recibía la carpeta `playbooks`, así que `../` no llegaba al `ansible.cfg`, a los roles ni a los inventarios: solo funcionaba con `RTE_FILES=local`.
 
 Pasar un formulario así a 7.8.0 es cambiar `playbookSubPath: ../` por `playbookRepository: <name>`; `playbook` y `__inventory__` se quedan como están.

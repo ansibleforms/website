@@ -21,9 +21,7 @@ Wypełniaj i uruchamiaj formularze w rozmowie
 
 Dla administratorów, którzy go włączają, i użytkowników, którzy z nim rozmawiają: wypełniaj i uruchamiaj formularze w rozmowie.
 
-Przycisk czatu na każdej stronie otwiera
-asystenta, który znajduje właściwy formularz, pyta o brakujące informacje, oferuje własne opcje
-formularza jako przyciski i pokazuje podsumowanie z przyciskiem **Uruchom**. Zadanie rozpoczyna się dopiero wtedy, gdy użytkownik go kliknie.
+Przycisk czatu na każdej stronie otwiera asystenta, który znajduje właściwy formularz, pyta o brakujące informacje, oferuje własne opcje formularza jako przyciski i pokazuje podsumowanie z przyciskiem **Uruchom**. Zadanie rozpoczyna się dopiero wtedy, gdy użytkownik go kliknie.
 
 ---
 
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **Wywołania modelu pochodzą z serwera**, nigdy z przeglądarki, więc klucz API pozostaje na serwerze
-  (zobacz [Dostawcy](providers.html)).
+- **Wywołania modelu pochodzą z serwera**, nigdy z przeglądarki, więc klucz API pozostaje na serwerze (zobacz [Dostawcy](providers.html)).
 - **Model nie może niczego uruchomić.** Przygotowuje jednorazowe podsumowanie; przycisk Uruchom sprawdza je ponownie przed uruchomieniem.
 - **To użytkownik wybiera cele.** Opcje i wymagane nazwy pochodzą od użytkownika, nigdy od modelu.
 - **Wpisanie „tak” lub „uruchom” nic nie robi.** Zadanie uruchamia tylko przycisk.

@@ -12,10 +12,7 @@ translated_from: 41f71dbf24df7e6a6f6a619a7d5147f28e80d466
 Die Seite einer lokalen Gruppe und ihre Tabs
 {: .fs-6 .fw-300 }
 
-Ab 7.8.0 öffnet **Gruppe hinzufügen** den Assistenten **Neue Gruppe** in drei Schritten: **Details** (der Name und die Beschreibung),
-**Benutzer** (die lokalen Benutzer, die in die Gruppe kommen) und **Rollen** (die Rollen, die sie erhält, damit ihre Benutzer sie haben). Nur der
-Name ist erforderlich. **Speichern** im letzten Schritt erstellt die Gruppe, fügt dann die Benutzer hinzu und vergibt die Rollen: Was dabei
-fehlschlägt, wird in einer Meldung genannt, und die Gruppe bleibt bestehen.
+Ab 7.8.0 öffnet **Gruppe hinzufügen** den Assistenten **Neue Gruppe** in drei Schritten: **Details** (der Name und die Beschreibung), **Benutzer** (die lokalen Benutzer, die in die Gruppe kommen) und **Rollen** (die Rollen, die sie erhält, damit ihre Benutzer sie haben). Nur der Name ist erforderlich. **Speichern** im letzten Schritt erstellt die Gruppe, fügt dann die Benutzer hinzu und vergibt die Rollen: Was dabei fehlschlägt, wird in einer Meldung genannt, und die Gruppe bleibt bestehen.
 
 Die Seite einer Gruppe, `/settings/groups/<id>`, hat diese Tabs:
 

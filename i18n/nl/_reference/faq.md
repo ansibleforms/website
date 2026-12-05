@@ -25,8 +25,7 @@ Standaard draait één AnsibleForms-container de webapplicatie en het achtergron
 Om meerdere replica's achter een load balancer te draaien, splits je het proces met `AF_ROLE`:
 
 - `controller`-nodes (`app` vóór 7.8.0, nog gelezen tot 8.0) bieden de webinterface en de API aan: draai er zoveel als je wilt, elk met hetzelfde `ACCESS_TOKEN_SECRET`
-- een `worker` voert het achtergrondwerk uit: het schema en de upgrades ervan, de config seed, de planningen, de nachtelijke back-up, de synchronisatie
-  van repositories en de opruimtaken. Er werkt één worker tegelijk, met een vergrendeling in de database; een tweede wacht en neemt het over als de eerste stopt
+- een `worker` voert het achtergrondwerk uit: het schema en de upgrades ervan, de config seed, de planningen, de nachtelijke back-up, de synchronisatie van repositories en de opruimtaken. Er werkt één worker tegelijk, met een vergrendeling in de database; een tweede wacht en neemt het over als de eerste stopt
 - `rte` start de verouderde [Node-runner](rte/run.html); de [AnsibleForms-runner](rte/runner/) is een eigen image
 
 De controller-nodes en de worker delen de database, het persistente volume en `ENCRYPTION_SECRET`. Een runner in een socketmodus (uitgaand of inkomend, zie [Modi](rte/modes.html)) heeft de database noch `ENCRYPTION_SECRET` nodig. De chat-assistent heeft sticky sessions nodig, en elke node houdt zijn eigen log bij. Zie [Schalen](production/scaling.html) en de opzet in [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -80,8 +79,7 @@ Volg de voortgang via een logbestand per job (v6.1.2).
 AnsibleForms kan een **logbestand per job** naast de Ansible-uitvoer tonen. Zo kun je de voortgang volgen van langlopende custom modules die tijdens de uitvoering anders geen zichtbare feedback geven.
 
 {: .note }
-> Deze functie werkt alleen voor playbooks die op een AnsibleForms-runner draaien. Templates en jobs op AWX, AAP, Ascender, Semaphore, Rundeck of
-> Jenkins hebben geen logbestand.
+> Deze functie werkt alleen voor playbooks die op een AnsibleForms-runner draaien. Templates en jobs op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins hebben geen logbestand.
 
 **Hoe het werkt:**
 - Tijdens een jobrun let de runner op een logbestand op een vast pad binnen de map van het playbook
@@ -420,8 +418,7 @@ Een **wizard** en een **workflow** werken allebei in stappen, maar ze werken op 
 **Belangrijkste les:** een workflow gaat over *wat er draait en in welke volgorde*; `wizard` gaat over *hoe de gebruiker het formulier invult*.
 
 {: .note }
-> Het formuliertype `multistep`, met zijn `steps`, deed vóór 7 het uitvoeringsdeel. Het is verouderd sinds 7 en wordt verwijderd in
-> 8: een workflow doet alles wat een multistep doet, zie [Multistep-formulieren](forms/multistep.html).
+> Het formuliertype `multistep`, met zijn `steps`, deed vóór 7 het uitvoeringsdeel. Het is verouderd sinds 7 en wordt verwijderd in 8: een workflow doet alles wat een multistep doet, zie [Multistep-formulieren](forms/multistep.html).
 
 #### Alleen een workflow
 {: .no_toc }
@@ -833,8 +830,7 @@ Zie https://carvel.dev/ytt/ voor meer informatie over ytt.
 > Deze functie is niet uitgebreid getest, en sinds ze als verbetering is toegevoegd, is er geen feedback over binnengekomen.  
 > Als je ytt gebruikt, moet je de designer uitschakelen: de designer zet de YAML-bestanden om naar tussenliggende JSON en laat daarbij de ytt-syntaxis (die uit YAML-commentaar bestaat) vallen.
 
-Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt.
-Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:  
+Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt. Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -945,11 +941,7 @@ De identiteit van de gebruiker maakt patronen als de volgende mogelijk:
 - **Autorisatie in het playbook**: controleer met een assert dat `__ansibleforms__.user.groups` een vereiste groep bevat voordat het playbook verdergaat, als extra verdedigingslaag die losstaat van de lijst `roles` van het formulier
 
 {: .note }
-> Het object hierboven is wat standaard wordt verstuurd. Als de instantie `EXTRAVARS_USER_FIELDS` instelt,
-> of het formulier `userExtravars` instelt, worden alleen de sleutels verstuurd die daar staan, dus een playbook dat
-> een assert doet op `__ansibleforms__.user.groups` vereist dat `groups` daar een van is. Vóór 7.9.0 heet het object `ansibleforms_user`, dat nog steeds wordt meegestuurd en verouderd is.
-> Het frontendveld
-> `__user__` komt uit het aanmeldtoken en wordt door geen van beide instellingen ingekort.
+> Het object hierboven is wat standaard wordt verstuurd. Als de instantie `EXTRAVARS_USER_FIELDS` instelt, of het formulier `userExtravars` instelt, worden alleen de sleutels verstuurd die daar staan, dus een playbook dat een assert doet op `__ansibleforms__.user.groups` vereist dat `groups` daar een van is. Vóór 7.9.0 heet het object `ansibleforms_user`, dat nog steeds wordt meegestuurd en verouderd is. Het frontendveld `__user__` komt uit het aanmeldtoken en wordt door geen van beide instellingen ingekort.
 
 ---
 
@@ -981,10 +973,7 @@ Als zowel de dag van de maand als de dag van de week zijn ingesteld, draait de p
 Op de pagina **Planner** beschrijft de cron-editor de expressie en toont hij een voorbeeld van de volgende runs. Hij accepteert geen bijnamen zoals `@daily`, het jokerteken `?` of de modifier `W` (dichtstbijzijnde werkdag), dus houd je aan de vormen in de tabel.
 
 {: .note }
-> **Tijdzone** Cron-planningen draaien in de tijdzone van de server, ingesteld met [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (standaard `UTC`), niet in de tijdzone van je profiel of je browser. `0 2 * * *` met `LOG_TZ=Europe/Madrid` draait het hele jaar om 02:00
-> tijd in Madrid, en volgt de zomertijd. De cron-editor toont de volgende runs in diezelfde zone. Pull-planningen van repositories
-> gebruiken dezelfde zone.
+> **Tijdzone** Cron-planningen draaien in de tijdzone van de server, ingesteld met [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (standaard `UTC`), niet in de tijdzone van je profiel of je browser. `0 2 * * *` met `LOG_TZ=Europe/Madrid` draait het hele jaar om 02:00 tijd in Madrid, en volgt de zomertijd. De cron-editor toont de volgende runs in diezelfde zone. Pull-planningen van repositories gebruiken dezelfde zone.
 
 ---
 

@@ -25,8 +25,7 @@ translated_from: c9cf56c54fc88bf530b74c3216a026a634f709c3
 要在负载均衡器后面运行多个副本，请用 `AF_ROLE` 拆分进程：
 
 - `controller` 节点（7.8.0 之前为 `app`，8.0 之前仍会读取）提供 Web 界面和 API：可以运行任意多个，每个都使用相同的 `ACCESS_TOKEN_SECRET`
-- 一个 `worker` 运行后台任务：schema 及其升级、配置种子、调度、每晚备份、仓库
-  同步和清理。同一时间只有一个 worker 在工作，它持有一个数据库锁；第二个 worker 会等待，并在第一个停止时接管
+- 一个 `worker` 运行后台任务：schema 及其升级、配置种子、调度、每晚备份、仓库同步和清理。同一时间只有一个 worker 在工作，它持有一个数据库锁；第二个 worker 会等待，并在第一个停止时接管
 - `rte` 启动已弃用的 [Node 运行器](rte/run.html)；[AnsibleForms 运行器](rte/runner/)有它自己的镜像
 
 控制器节点和 worker 共享数据库、持久卷和 `ENCRYPTION_SECRET`。socket 模式（出站或入站，参见 [模式](rte/modes.html)）的运行器既不需要数据库也不需要 `ENCRYPTION_SECRET`。聊天助手需要会话保持，每个节点各自保存日志。参见 [扩展](production/scaling.html) 和 [scale](https://github.com/ansibleforms/docker/tree/main/scale) 示例配置。
@@ -80,8 +79,7 @@ VS Code 会在您输入时高亮显示未知属性、缺少的必填字段和错
 AnsibleForms 可以在 Ansible 输出旁边显示一个 **作业专属的日志文件**。这样您就可以跟踪长时间运行的自定义模块的进度，否则这些模块在执行期间不会产生任何可见的反馈。
 
 {: .note }
-> 此功能只适用于在 AnsibleForms 运行器上运行的 playbook。AWX、AAP、Ascender、Semaphore、Rundeck 或
-> Jenkins 上的模板和作业没有日志文件。
+> 此功能只适用于在 AnsibleForms 运行器上运行的 playbook。AWX、AAP、Ascender、Semaphore、Rundeck 或Jenkins 上的模板和作业没有日志文件。
 
 **工作原理：**
 - 作业运行期间，运行器会监视 playbook 文件夹内一个约定路径上的日志文件
@@ -420,8 +418,7 @@ Enum 默认值。
 **要点：** 工作流关注的是 *运行什么以及按什么顺序运行*；`wizard` 关注的是 *用户如何填写表单*。
 
 {: .note }
-> 7 之前，执行部分由 `multistep` 表单类型及其 `steps` 完成。它自 7 起已弃用，并将在
-> 8 中移除：工作流可以做多步骤表单所做的一切，参见 [多步骤表单](forms/multistep.html)。
+> 7 之前，执行部分由 `multistep` 表单类型及其 `steps` 完成。它自 7 起已弃用，并将在8 中移除：工作流可以做多步骤表单所做的一切，参见 [多步骤表单](forms/multistep.html)。
 
 #### 仅工作流
 {: .no_toc }
@@ -833,8 +830,7 @@ volumes:
 > 此功能尚未经过广泛测试，自作为增强功能加入以来也没有收到任何反馈。  
 > 使用 ytt 时，必须禁用设计器：设计器会把 YAML 文件转换为中间 JSON，从而丢掉 ytt 语法（它由 YAML 注释构成）。
 
-根目录中必须存在一个 `lib` 目录；它会自动包含在 ytt 调用中。
-可以通过设置带前缀的环境变量来全局提供数据：  
+根目录中必须存在一个 `lib` 目录；它会自动包含在 ytt 调用中。可以通过设置带前缀的环境变量来全局提供数据：  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -945,11 +941,7 @@ fields:
 - **playbook 端授权**：在 playbook 继续执行之前，断言 `__ansibleforms__.user.groups` 包含所需的组，作为独立于表单 `roles` 列表的纵深防御检查
 
 {: .note }
-> 上面的对象是默认发送的内容。如果实例设置了 `EXTRAVARS_USER_FIELDS`，
-> 或者表单设置了 `userExtravars`，则只发送其中指定的键，因此对
-> `__ansibleforms__.user.groups` 进行断言的 playbook 要求 `groups` 在其中。7.9.0 之前该对象为 `ansibleforms_user`，仍会发送但已弃用。
-> 前端的
-> `__user__` 字段来自登录令牌，从不会被这两个设置裁剪。
+> 上面的对象是默认发送的内容。如果实例设置了 `EXTRAVARS_USER_FIELDS`，或者表单设置了 `userExtravars`，则只发送其中指定的键，因此对 `__ansibleforms__.user.groups` 进行断言的 playbook 要求 `groups` 在其中。7.9.0 之前该对象为 `ansibleforms_user`，仍会发送但已弃用。前端的 `__user__` 字段来自登录令牌，从不会被这两个设置裁剪。
 
 ---
 
@@ -981,10 +973,7 @@ fields:
 在 **调度** 页面上，cron 编辑器会描述表达式并预览接下来的运行时间。它不接受 `@daily` 这样的别名、`?` 通配符或 `W`（最近工作日）修饰符，因此请使用表中的这些写法。
 
 {: .note }
-> **时区** cron 调度按服务器的时区运行，该时区用 [`LOG_TZ`](customization/logging.html#env_LOG_TZ) 设置
-> （默认 `UTC`），而不是您的个人资料或浏览器的时区。在 `LOG_TZ=Europe/Madrid` 时，`0 2 * * *` 全年都在马德里时间
-> 02:00 运行，并跟随夏令时变化。cron 编辑器在同一时区中预览接下来的运行。仓库的
-> 拉取调度也使用同一时区。
+> **时区** cron 调度按服务器的时区运行，该时区用 [`LOG_TZ`](customization/logging.html#env_LOG_TZ) 设置（默认 `UTC`），而不是您的个人资料或浏览器的时区。在 `LOG_TZ=Europe/Madrid` 时，`0 2 * * *` 全年都在马德里时间02:00 运行，并跟随夏令时变化。cron 编辑器在同一时区中预览接下来的运行。仓库的拉取调度也使用同一时区。
 
 ---
 

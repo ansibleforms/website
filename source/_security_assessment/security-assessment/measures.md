@@ -48,8 +48,7 @@ Every page and API call that reads or changes data needs a signed-in user. The f
 
 * Failed sign-ins [lock the account](../security/hardening.html#sign-in-limits-and-passwords), and the sign-in is rate limited.
 * A sign-in returns a signed access token valid 30 minutes and a refresh token valid 24 hours.
-* Tokens can be ended before they expire: signing out, a password change, a blocked user and a revoked API token end them on
-  every node at once, see [Tokens](../security/secrets.html#tokens).
+* Tokens can be ended before they expire: signing out, a password change, a blocked user and a revoked API token end them on every node at once, see [Tokens](../security/secrets.html#tokens).
 * AnsibleForms has no multi-factor authentication of its own: use single sign-on where it is required.
 
 ---
@@ -58,12 +57,9 @@ Every page and API call that reads or changes data needs a signed-in user. The f
 
 What a user may do comes from the roles of their groups, checked by the server on every request:
 
-* [Roles](../repositories/roles.html) are defined in git or under **Settings > Access > Roles**: which forms a user sees, and which options they have,
-  such as the designer, the settings pages or the jobs of other users.
-* The server checks every launch against the form's rules (its fields, their values and the user's access), including
-  launches through the REST API, see [Launch validation](../launch-validation/).
-* The admin role runs any playbook by design. Other roles get only what is granted: a user with several roles gets an
-  option only when none of those roles refuses it, so one restrictive role is enough to withhold it.
+* [Roles](../repositories/roles.html) are defined in git or under **Settings > Access > Roles**: which forms a user sees, and which options they have, such as the designer, the settings pages or the jobs of other users.
+* The server checks every launch against the form's rules (its fields, their values and the user's access), including launches through the REST API, see [Launch validation](../launch-validation/).
+* The admin role runs any playbook by design. Other roles get only what is granted: a user with several roles gets an option only when none of those roles refuses it, so one restrictive role is enough to withhold it.
 
 ---
 
@@ -71,9 +67,7 @@ What a user may do comes from the roles of their groups, checked by the server o
 
 Passwords, tokens and keys are encrypted before they are written to the database:
 
-* Every stored secret, credentials, the LDAP bind password, runner tokens, single sign-on client secrets, webhook
-  addresses and API keys, is encrypted with AES-256 and a random initialisation vector per value, under the
-  [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) you set.
+* Every stored secret, credentials, the LDAP bind password, runner tokens, single sign-on client secrets, webhook addresses and API keys, is encrypted with AES-256 and a random initialisation vector per value, under the [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) you set.
 * No API call or settings page shows a stored secret, and backups omit the master secrets.
 * Secrets can stay in your vault: [HashiCorp Vault and CyberArk](../secret-stores/) are read when a job needs them.
 * A job's secrets reach the runner sealed with AES-256-GCM, under a key derived from its token.
@@ -87,8 +81,7 @@ The rest of the database, jobs, their extravars and their output, is stored as i
 
 Every change, and every attempt that is refused, is recorded:
 
-* Each create, change and delete, through the interface or the API, is written to the audit log with the user, their
-  address, the action, the object and the outcome. Refusals and sign-ins are recorded too, failed ones included.
+* Each create, change and delete, through the interface or the API, is written to the audit log with the user, their address, the action, the object and the outcome. Refusals and sign-ins are recorded too, failed ones included.
 * Values that look like secrets are redacted before they are written.
 * The log is kept 365 days by default, and can be copied to syslog over UDP, TCP or TLS.
 
@@ -120,10 +113,8 @@ The code that handles user input avoids the classic injections:
 Traffic to and from AnsibleForms can be encrypted end to end:
 
 * The application serves [HTTPS](../security/https.html) itself, or sits behind your reverse proxy.
-* A runner talks to the application over a WebSocket, `wss://` with an HTTPS address, and the application
-  pins the certificate of an inbound one, see [Modes](../rte/modes.html).
-* LDAP, single sign-on, the runners, git, the secret stores and the REST calls of expressions check the certificate of the
-  server they reach, unless an administrator turns the check off for a server with a self-signed certificate.
+* A runner talks to the application over a WebSocket, `wss://` with an HTTPS address, and the application pins the certificate of an inbound one, see [Modes](../rte/modes.html).
+* LDAP, single sign-on, the runners, git, the secret stores and the REST calls of expressions check the certificate of the server they reach, unless an administrator turns the check off for a server with a self-signed certificate.
 
 ### Outbound connections
 

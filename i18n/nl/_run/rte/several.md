@@ -27,13 +27,8 @@ Eén runner draait tot [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX
 
 De controller verdeelt jobs niet zelf over runners: elke job gaat naar één runner, degene die het formulier noemt of de standaard. Meer runnercontainers helpen op twee manieren:
 
-* **Als eigen runners** : elk heeft een eigen `RTE_NAME` en een eigen item onder **Verbindingen > Runners**: hij vraagt om lid te worden en een admin
-  keurt hem goed, of hij presenteert een jointoken (zie [Vragen om lid te worden](../runners/list.html#asking-to-join)). Een formulier kiest er een met `runner: <name>`,
-  bijvoorbeeld een runner met de VMware-collecties, of een in een andere netwerkzone; de andere draaien op de standaardrunner
-* **Als replica's achter één adres** (alleen databasemodus) : meerdere runnercontainers met dezelfde `RTE_URL` en hetzelfde `RTE_TOKEN`,
-  zoals de pods achter een Kubernetes Service, delen één runner, en het adres verdeelt de aanroepen over ze. Een volle replica antwoordt
-  `503`, en de volgende poging kan op een andere uitkomen. De controller volgt een job via de database, dus het maakt niet uit welke replica
-  zijn statusaanroepen beantwoordt
+* **Als eigen runners** : elk heeft een eigen `RTE_NAME` en een eigen item onder **Verbindingen > Runners**: hij vraagt om lid te worden en een admin keurt hem goed, of hij presenteert een jointoken (zie [Vragen om lid te worden](../runners/list.html#asking-to-join)). Een formulier kiest er een met `runner: <name>`, bijvoorbeeld een runner met de VMware-collecties, of een in een andere netwerkzone; de andere draaien op de standaardrunner
+* **Als replica's achter één adres** (alleen databasemodus) : meerdere runnercontainers met dezelfde `RTE_URL` en hetzelfde `RTE_TOKEN`, zoals de pods achter een Kubernetes Service, delen één runner, en het adres verdeelt de aanroepen over ze. Een volle replica antwoordt `503`, en de volgende poging kan op een andere uitkomen. De controller volgt een job via de database, dus het maakt niet uit welke replica zijn statusaanroepen beantwoordt
 
 In een socketmodus (zie [Modi](modes.html)) houdt een item onder **Verbindingen > Runners** één socket vast, naar één runner: een tweede runner die zich met dezelfde `RTE_NAME` aanmeldt, neemt de socket van de eerste over. Geef elke runner een eigen naam, en laat formulieren met `runner:` tussen ze kiezen.
 

@@ -86,12 +86,9 @@ Les formulaires de plusieurs dépôts sont lus dans l'ordre où les dépôts ont
 
 La plupart des problèmes apparaissent dans la colonne **Pull** et dans **Afficher la sortie du dernier pull** (ou **Afficher la sortie du dernier push**), qui contiennent le message d'erreur de git lui-même.
 
-- [Le clonage ou le pull d'un dépôt a échoué](../troubleshooting.html#a-repository-clone-or-pull-failed) : authentification, hôtes
-  connus et modifications locales.
-- [Le dépôt de formulaires n'est pas encore cloné](../troubleshooting.html#the-forms-repository-is-not-cloned-yet) : le concepteur
-  ne peut pas enregistrer avant le premier clonage.
-- Un dépôt bloqué en `running` est remis à `failed` : après un redémarrage, au démarrage suivant ; en moins d'une minute dès que le nœud
-  qui exécute son opération git cesse de répondre pendant 2 minutes ; et dans tous les cas après 2 heures. Relancez **Pull**.
+- [Le clonage ou le pull d'un dépôt a échoué](../troubleshooting.html#a-repository-clone-or-pull-failed) : authentification, hôtes connus et modifications locales.
+- [Le dépôt de formulaires n'est pas encore cloné](../troubleshooting.html#the-forms-repository-is-not-cloned-yet) : le concepteur ne peut pas enregistrer avant le premier clonage.
+- Un dépôt bloqué en `running` est remis à `failed` : après un redémarrage, au démarrage suivant ; en moins d'une minute dès que le nœud qui exécute son opération git cesse de répondre pendant 2 minutes ; et dans tous les cas après 2 heures. Relancez **Pull**.
 
 ---
 

@@ -23,12 +23,9 @@ A conta de admin, os limites de início de sessão, a base de dados, as express�
 
 A conta de admin local é criada no primeiro arranque a partir de [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) e [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), cuja predefinição é `AnsibleForms!123`.
 
-* Um início de sessão com a palavra-passe predefinida pública `AnsibleForms!123` tem de a alterar primeiro: até lá o servidor responde
-  a todos os pedidos exceto à alteração da palavra-passe com `403` (código `password_change_required`), e o navegador mostra uma
-  página de alteração de palavra-passe que não pode ser fechada. A nova palavra-passe não pode voltar a ser a predefinida.
+* Um início de sessão com a palavra-passe predefinida pública `AnsibleForms!123` tem de a alterar primeiro: até lá o servidor responde a todos os pedidos exceto à alteração da palavra-passe com `403` (código `password_change_required`), e o navegador mostra uma página de alteração de palavra-passe que não pode ser fechada. A nova palavra-passe não pode voltar a ser a predefinida.
 * `ADMIN_PASSWORD` só é lida quando a conta é criada pela primeira vez: defina o seu próprio valor antes do primeiro arranque.
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` repõe a palavra-passe para `ADMIN_PASSWORD` em cada
-  arranque. Use-a só para recuperar uma palavra-passe perdida, depois retire-a e reinicie.
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` repõe a palavra-passe para `ADMIN_PASSWORD` em cada arranque. Use-a só para recuperar uma palavra-passe perdida, depois retire-a e reinicie.
 * Defina primeiro os dois segredos mestres: consulte [Segredos e cifragem](secrets.html).
 * Quando o início de sessão por LDAP ou SSO estiver a funcionar, mantenha o admin local só para emergências, com uma palavra-passe longa guardada no seu cofre.
 
@@ -57,25 +54,16 @@ Uma palavra-passe local definida através da aplicação, para um utilizador nov
 
 O AnsibleForms guarda todas as credenciais e tarefas na sua base de dados MySQL, por isso mantenha essa base de dados fora da rede:
 
-* O projeto docker-compose publica o MySQL no host (`MYSQLDB_LOCAL_PORT`, `3306`) e vem com a palavra-passe de root
-  `AnsibleForms!123`. Remova esse mapeamento de porta, ou associe-o a `127.0.0.1`, e altere a palavra-passe.
-* Ligue-se com uma conta dedicada em vez de `root`, definida em [`DB_USER`](../customization/server.html#env_DB_USER) e
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Só precisa de permissões no esquema `AnsibleForms`:
+* O projeto docker-compose publica o MySQL no host (`MYSQLDB_LOCAL_PORT`, `3306`) e vem com a palavra-passe de root `AnsibleForms!123`. Remova esse mapeamento de porta, ou associe-o a `127.0.0.1`, e altere a palavra-passe.
+* Ligue-se com uma conta dedicada em vez de `root`, definida em [`DB_USER`](../customization/server.html#env_DB_USER) e [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Só precisa de permissões no esquema `AnsibleForms`:
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  Isso cobre a criação do esquema (incluindo o `CREATE DATABASE`), a sua atualização com patches nas atualizações, e as
-  [cópias de segurança](../production/backups.html) e os restauros, que correm com o mesmo utilizador: o dump é feito com
-  `--no-tablespaces`, por isso não é necessária nenhuma permissão ao nível do servidor como `PROCESS`. Substitua `%` pelo endereço da
-  aplicação sempre que puder. Um utilizador com permissões em todas as bases de dados, como tem o `root`, transforma uma falha na aplicação numa
-  falha em todo o servidor de base de dados: a página **Estado** avisa disso na sua verificação **Utilizador da base de dados**, e o registo
-  em cada arranque.
-* Defina [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) como `0` quando o esquema já existir.
-  Criar o esquema elimina primeiro todas as tabelas; com `0`, nem o arranque inicial nem o endpoint `/api/v2/schema`
-  o podem executar.
+  Isso cobre a criação do esquema (incluindo o `CREATE DATABASE`), a sua atualização com patches nas atualizações, e as [cópias de segurança](../production/backups.html) e os restauros, que correm com o mesmo utilizador: o dump é feito com `--no-tablespaces`, por isso não é necessária nenhuma permissão ao nível do servidor como `PROCESS`. Substitua `%` pelo endereço da aplicação sempre que puder. Um utilizador com permissões em todas as bases de dados, como tem o `root`, transforma uma falha na aplicação numa falha em todo o servidor de base de dados: a página **Estado** avisa disso na sua verificação **Utilizador da base de dados**, e o registo em cada arranque.
+* Defina [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) como `0` quando o esquema já existir. Criar o esquema elimina primeiro todas as tabelas; com `0`, nem o arranque inicial nem o endpoint `/api/v2/schema` o podem executar.
 
 ---
 
@@ -85,8 +73,7 @@ As expressões do servidor correm no servidor para qualquer utilizador com sess�
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) : `strict` ou `paranoid`, nunca `legacy`, que deixa os utilizadores correr código no servidor.
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) : hosts a que as expressões REST não podem chegar, ex. `169.254.169.254,127.0.0.0/8`.
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quando definida, as expressões REST só podem chegar
-  a estes hosts e intervalos. A lista de negados prevalece sobre ela.
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quando definida, as expressões REST só podem chegar a estes hosts e intervalos. A lista de negados prevalece sobre ela.
 
 Ambas as listas cobrem só as funções auxiliares REST do próprio AnsibleForms; os playbooks correm fora delas e não são filtrados.
 
@@ -98,11 +85,8 @@ A partir da 7.3.0, as funções auxiliares REST verificam o certificado do endpo
 
 Os extravars e a saída das tarefas são guardados na base de dados e mostrados a todos os que podem ver a tarefa:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : os extravars cuja chave corresponde são
-  mostrados como `********`. A predefinição é `password|secret|token`; os campos de palavra-passe são sempre mascarados. Alargue-a com
-  os nomes que os seus formulários usam, por exemplo `password|secret|token|apikey|passphrase`.
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : reduz o objeto `ansibleforms_user`
-  enviado com cada tarefa, que de outra forma contém todos os grupos a que o utilizador pertence.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : os extravars cuja chave corresponde são mostrados como `********`. A predefinição é `password|secret|token`; os campos de palavra-passe são sempre mascarados. Alargue-a com os nomes que os seus formulários usam, por exemplo `password|secret|token|apikey|passphrase`.
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : reduz o objeto `ansibleforms_user` enviado com cada tarefa, que de outra forma contém todos os grupos a que o utilizador pertence.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) só esconde tarefas ruidosas; esconda os segredos com `no_log`.
 
 ---
@@ -113,8 +97,7 @@ A interface é servida com um cabeçalho Content-Security-Policy, que limita o q
 
 * Os scripts vêm só da própria aplicação, por isso um script injetado numa página não corre.
 * Nenhum outro site pode mostrar a interface numa frame.
-* Permite o que a aplicação precisa: expressões locais dos formulários avaliadas no navegador (`'unsafe-eval'`), estilos
-  inline, imagens de qualquer URL (imagens de formulários e de categorias), e os workers do editor de código.
+* Permite o que a aplicação precisa: expressões locais dos formulários avaliadas no navegador (`'unsafe-eval'`), estilos inline, imagens de qualquer URL (imagens de formulários e de categorias), e os workers do editor de código.
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) é `1` por predefinição e deve continuar assim. Com `0`, a política é enviada como `Content-Security-Policy-Report-Only`: a consola do navegador lista o que bloquearia, e nada é bloqueado. Use `0` só numa configuração que ainda não funciona com a política, como um reverse proxy que injeta um script próprio. Uma alteração na página de definições aplica-se sem reiniciar.
 
@@ -125,8 +108,7 @@ A interface é servida com um cabeçalho Content-Security-Policy, que limita o q
 Os administradores podem alterar grande parte da configuração a partir do navegador. Restrinja isso onde a configuração vive noutro sítio:
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` : definições só de leitura, para um [ambiente gerido](../seed/environment-and-audit.html).
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : remove o designer integrado quando os formulários
-  são mantidos em git.
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : remove o designer integrado quando os formulários são mantidos em git.
 
 ---
 
@@ -134,10 +116,8 @@ Os administradores podem alterar grande parte da configuração a partir do nave
 
 Estas funcionalidades estão desligadas por predefinição. Ligue-as só quando as usar; uma alteração na página de definições aplica-se sem reiniciar:
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : serve o [servidor MCP](../mcp/) em `/api/v2/mcp`,
-  para que os clientes MCP possam lançar formulários com o token de um utilizador.
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : o [assistente de chat](../chat/). As definições dos formulários
-  e os valores a ser preenchidos são enviados para o fornecedor de modelo configurado.
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : serve o [servidor MCP](../mcp/) em `/api/v2/mcp`, para que os clientes MCP possam lançar formulários com o token de um utilizador.
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : o [assistente de chat](../chat/). As definições dos formulários e os valores a ser preenchidos são enviados para o fornecedor de modelo configurado.
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funciona ao contrário: é `enforce` por predefinição, por isso o servidor recusa um lançamento cujos valores violem as regras do formulário, incluindo os lançamentos através da API REST. Mantenha-a assim: `log` só regista o que seria recusado e `off` não verifica nada, consulte [Validação no lançamento](../launch-validation/).
 

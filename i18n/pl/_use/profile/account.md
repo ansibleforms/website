@@ -18,5 +18,4 @@ Widok Konto pokazuje, jako kto jesteś zalogowany i co decyduje o twoim dostępi
 
 - **Nazwa użytkownika** i **Typ logowania**: konto lokalne, LDAP, Microsoft Entra ID lub OpenID Connect.
 - **Grupy**: grupy, które przychodzą z twoim logowaniem, takie jak `local/admins` czy `ldap/Domain Admins`.
-- **Role**: [role](../repositories/roles.html) pasujące do tych grup i do twojego użytkownika. Decydują one o tym,
-  które formularze widzisz i jakie masz opcje.
+- **Role**: [role](../repositories/roles.html) pasujące do tych grup i do twojego użytkownika. Decydują one o tym, które formularze widzisz i jakie masz opcje.

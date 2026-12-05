@@ -20,5 +20,4 @@ Votre propre logo dans l'en-tête
 | Taille maximale du fichier | 900 Ko |
 | Taille dans l'en-tête | Au plus 200 × 33 px, proportions conservées |
 
-Choisissez un fichier sous **Nouveau logo** pour l'apercevoir, puis cliquez sur **Télécharger**. **Logo actuel** montre le logo utilisé et la taille
-à laquelle l'en-tête l'affiche. **Supprimer le logo personnalisé** rétablit le logo par défaut, qui suit le thème.
+Choisissez un fichier sous **Nouveau logo** pour l'apercevoir, puis cliquez sur **Télécharger**. **Logo actuel** montre le logo utilisé et la taille à laquelle l'en-tête l'affiche. **Supprimer le logo personnalisé** rétablit le logo par défaut, qui suit le thème.

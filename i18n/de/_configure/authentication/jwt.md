@@ -29,18 +29,11 @@ Ein Anbieter vom Typ JWT-Authentifizierung meldet niemanden auf der Anmeldeseite
 
 Jede API-Anfrage versucht zuerst das eigene Token von AnsibleForms und dann die Anbieter vom Typ JWT-Authentifizierung:
 
-1. Ein Token von AnsibleForms (das einer Sitzung oder ein [API-Token](../profile/api-token.html)) wird wie bisher geprüft.
-   Eines, das abgelaufen ist oder widerrufen wurde, wird abgewiesen und nie bei einem Anbieter versucht.
-2. Nur ein Token, das mit einem asymmetrischen Algorithmus signiert ist, wird versucht: RS256, RS384, RS512, PS256, PS384,
-   PS512, ES256, ES384 oder ES512. Ein Token, das mit einem gemeinsamen Geheimnis (HS256) oder ohne Signatur (`none`)
-   signiert ist, wird abgewiesen.
-3. Der Claim `iss` des Tokens wählt die aktivierten Anbieter, deren **Aussteller-URL** er ist; ein abschließendes `/`
-   macht keinen Unterschied.
-4. Die Signaturschlüssel stammen aus dem Discovery-Dokument des Anbieters, `<issuer>/.well-known/openid-configuration`,
-   über dessen `jwks_uri`. Die Schlüssel werden zwischengespeichert und erneut gelesen, wenn ein Token einen Schlüssel
-   nennt, den der Cache nicht enthält (ein Schlüsselwechsel).
-5. Signatur, Aussteller, Zielgruppe (`aud` muss die **Zielgruppe** des Anbieters enthalten) und Ablauf werden geprüft,
-   mit 30 Sekunden Toleranz für abweichende Uhren.
+1. Ein Token von AnsibleForms (das einer Sitzung oder ein [API-Token](../profile/api-token.html)) wird wie bisher geprüft. Eines, das abgelaufen ist oder widerrufen wurde, wird abgewiesen und nie bei einem Anbieter versucht.
+2. Nur ein Token, das mit einem asymmetrischen Algorithmus signiert ist, wird versucht: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 oder ES512. Ein Token, das mit einem gemeinsamen Geheimnis (HS256) oder ohne Signatur (`none`) signiert ist, wird abgewiesen.
+3. Der Claim `iss` des Tokens wählt die aktivierten Anbieter, deren **Aussteller-URL** er ist; ein abschließendes `/` macht keinen Unterschied.
+4. Die Signaturschlüssel stammen aus dem Discovery-Dokument des Anbieters, `<issuer>/.well-known/openid-configuration`, über dessen `jwks_uri`. Die Schlüssel werden zwischengespeichert und erneut gelesen, wenn ein Token einen Schlüssel nennt, den der Cache nicht enthält (ein Schlüsselwechsel).
+5. Signatur, Aussteller, Zielgruppe (`aud` muss die **Zielgruppe** des Anbieters enthalten) und Ablauf werden geprüft, mit 30 Sekunden Toleranz für abweichende Uhren.
 
 Ein Token, das kein Anbieter akzeptiert, wird mit `401 Unauthorized` beantwortet, wie eine Anfrage ohne Token. Der Server protokolliert den Grund auf Debug-Ebene, mit dem Namen des Anbieters und nie mit dem Token.
 
@@ -68,15 +61,12 @@ Mehrere Anbieter vom Typ JWT-Authentifizierung können gleichzeitig aktiviert se
 
 ## Der Benutzer
 
-Der Benutzer eines Tokens wird wie bei einer [OIDC](oidc.html)-Anmeldung ermittelt, daher gelten dieselben Rollen und
-Sperren:
+Der Benutzer eines Tokens wird wie bei einer [OIDC](oidc.html)-Anmeldung ermittelt, daher gelten dieselben Rollen und Sperren:
 
-- Der Typ des Benutzers ist `oidc`, und der Benutzername ist der Wert des **Benutzername-Claims**: Ein Token ohne ihn
-  wird abgewiesen.
+- Der Typ des Benutzers ist `oidc`, und der Benutzername ist der Wert des **Benutzername-Claims**: Ein Token ohne ihn wird abgewiesen.
 - Jeder Wert des **Gruppen-Claims**, der den **Gruppenfilter** passiert, wird zu einer Gruppe `oidc/<value>`.
 - Die [Rollen](../repositories/roles.html) gleichen diese Gruppen und `oidc/<username>` ab, wie bei einer OIDC-Anmeldung.
-- Ein Benutzer, dessen Rollen `allowLogin` auf `false` setzen oder den ein Admin unter **Zugriff > Benutzer** gesperrt
-  hat, wird abgewiesen.
+- Ein Benutzer, dessen Rollen `allowLogin` auf `false` setzen oder den ein Admin unter **Zugriff > Benutzer** gesperrt hat, wird abgewiesen.
 - Der Benutzer erscheint nach seiner ersten Anfrage unter **Zugriff > Benutzer**, mit den Gruppen und Rollen seines Tokens.
 
 Die Rollen des Benutzers eines Tokens werden höchstens alle 30 Sekunden neu ermittelt, sodass eine Rollenänderung oder eine Sperre die Integration innerhalb dieser Zeit erreicht. Jeder Audit-Eintrag einer solchen Anfrage nennt den Benutzer, mit `via: jwt` und dem Namen des Anbieters im Detail. Wie ein API-Token überspringt ein Token eines Anbieters den [Haftungsausschluss](../disclaimer.html), und es kann kein API-Token von AnsibleForms erstellen.
@@ -87,13 +77,9 @@ Die Rollen des Benutzers eines Tokens werden höchstens alle 30 Sekunden neu erm
 
 Dieses Beispiel akzeptiert die Token des Realms `example` auf `https://keycloak.example.com`, ausgestellt für den Client `ansibleforms-api`:
 
-1. Fügen Sie in Keycloak dem Client-Scope des Clients der Integration einen Mapper **Audience** hinzu, mit **Included
-   Client Audience** `ansibleforms-api` und **Add to access token** ein.
-2. Fügen Sie einen Mapper **Group Membership** hinzu, mit **Token Claim Name** `groups`, **Full group path** aus und
-   **Add to access token** ein.
-3. Fügen Sie in AnsibleForms einen Anbieter vom Typ JWT-Authentifizierung hinzu, mit dem Aussteller
-   `https://keycloak.example.com/realms/example`, der Zielgruppe `ansibleforms-api`, dem Benutzername-Claim
-   `preferred_username` und dem Gruppen-Claim `groups`.
+1. Fügen Sie in Keycloak dem Client-Scope des Clients der Integration einen Mapper **Audience** hinzu, mit **Included Client Audience** `ansibleforms-api` und **Add to access token** ein.
+2. Fügen Sie einen Mapper **Group Membership** hinzu, mit **Token Claim Name** `groups`, **Full group path** aus und **Add to access token** ein.
+3. Fügen Sie in AnsibleForms einen Anbieter vom Typ JWT-Authentifizierung hinzu, mit dem Aussteller `https://keycloak.example.com/realms/example`, der Zielgruppe `ansibleforms-api`, dem Benutzername-Claim `preferred_username` und dem Gruppen-Claim `groups`.
 
 Die Integration ruft die API dann mit dem Zugriffstoken des Benutzers auf:
 

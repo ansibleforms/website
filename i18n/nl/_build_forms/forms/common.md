@@ -14,8 +14,7 @@ Eigenschappen die elk formuliertype deelt
 
 ---
 
-Deze eigenschappen gelden voor **alle formuliertypen**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (verouderd) en `subform`.
+Deze eigenschappen gelden voor **alle formuliertypen**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (verouderd) en `subform`.
 
 Alle andere eigenschappen zijn specifiek per type en staan beschreven op de pagina van het betreffende formuliertype.
 

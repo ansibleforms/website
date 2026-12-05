@@ -46,13 +46,8 @@ Beide sind standardmäßig aus: Agenten sehen jedes Formular, das die Rollen des
 
 **Einstellungen > Verbindungen > MCP** enthält die Einstellungen des MCP-Servers in zwei Reitern.
 
-- **Allgemein** hat die drei Schalter, `ENABLE_MCP`, `MCP_READ_ONLY` und `MCP_CHAT_FORMS_ONLY`, gespeichert mit **Speichern**. Die beiden
-  anderen lassen sich nur ändern, solange der MCP-Server eingeschaltet ist.
-- **Client-Konfiguration** zeigt den **Endpunkt**, mit einer Schaltfläche zum Kopieren, und eine fertige Konfiguration für **Claude Code**
-  (`.mcp.json` oder ein Befehl `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, das beim ersten Start des Servers
-  nach dem Token fragt) und **Codex** (`~/.codex/config.toml`, mit dem Token in der
-  Umgebungsvariable `ANSIBLEFORMS_TOKEN`). Jede hat ihre Kopierschaltfläche; ersetzen Sie `<your-token>` durch ein eigenes Token, erstellt
-  über den Link **Token erstellen**.
+- **Allgemein** hat die drei Schalter, `ENABLE_MCP`, `MCP_READ_ONLY` und `MCP_CHAT_FORMS_ONLY`, gespeichert mit **Speichern**. Die beiden anderen lassen sich nur ändern, solange der MCP-Server eingeschaltet ist.
+- **Client-Konfiguration** zeigt den **Endpunkt**, mit einer Schaltfläche zum Kopieren, und eine fertige Konfiguration für **Claude Code** (`.mcp.json` oder ein Befehl `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, das beim ersten Start des Servers nach dem Token fragt) und **Codex** (`~/.codex/config.toml`, mit dem Token in der Umgebungsvariable `ANSIBLEFORMS_TOKEN`). Jede hat ihre Kopierschaltfläche; ersetzen Sie `<your-token>` durch ein eigenes Token, erstellt über den Link **Token erstellen**.
 
 Der Endpunkt wird aus der URL der App (**Einstellungen > URL**) gebildet, wenn sie gesetzt ist, sonst aus der Adresse des Browsers.
 
@@ -70,12 +65,8 @@ Holen Sie eines auf dem üblichen Weg (`POST /api/v2/auth/login` oder die Abläu
 
 Die Rollen des Benutzers müssen den MCP-Server außerdem erlauben, über die [Rollenoption](../repositories/roles.html#role-options) `allowMcp`. Wenn keine Rolle des Benutzers sie setzt, folgt sie `allowChat`, das standardmäßig eingeschaltet ist. Ein Benutzer, dem sie verweigert ist, erhält bei jeder Anfrage `403`.
 
-- **Ein Chat-Backend** meldet den Benutzer selbst an, behält das Refresh Token und übergibt das Access
-  Token bei jedem MCP-Aufruf.
-- **Ein IDE-Client** braucht ein Token, das lange genug hält, um einmal konfiguriert zu werden. Mit einer Rolle,
-  die die Option `allowApiTokens` hat, erstellen Sie eines unter
-  [Profil > API-Tokens](../profile/api-token.html), oder melden Sie sich mit `?expiryDays=<n>` an der
-  Anmelde-URL an, für ein Token, das so viele Tage gültig ist.
+- **Ein Chat-Backend** meldet den Benutzer selbst an, behält das Refresh Token und übergibt das Access Token bei jedem MCP-Aufruf.
+- **Ein IDE-Client** braucht ein Token, das lange genug hält, um einmal konfiguriert zu werden. Mit einer Rolle, die die Option `allowApiTokens` hat, erstellen Sie eines unter [Profil > API-Tokens](../profile/api-token.html), oder melden Sie sich mit `?expiryDays=<n>` an der Anmelde-URL an, für ein Token, das so viele Tage gültig ist.
 
 So verbinden Sie einen Coding-Agenten mit einem solchen Token:
 

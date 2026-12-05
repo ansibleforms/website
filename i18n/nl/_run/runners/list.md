@@ -73,10 +73,8 @@ Een uitgeschakelde runner blijft met zijn instellingen in de lijst staan, maar e
 
 Sinds 7.3.0 vraagt een AnsibleForms-runner in een socketmodus (`outbound` of `inbound`) die de controller nog niet kent om lid te worden. Hij meldt zich met zijn eigen `RTE_TOKEN` en zijn `RTE_NAME`: een uitgaande runner wanneer hij de controller voor het eerst belt, een inkomende in zijn ene registratieaanroep. Zonder jointoken doet de controller dan het volgende:
 
-1. Ze slaat het `RTE_TOKEN` van de runner op in een nieuwe referentie van het type AnsibleForms met de naam `<name>-rte` (met een nummer erbij als die naam
-   bezet is), en voor een inkomende runner ook zijn adres, `RTE_URL`
-2. Ze voegt een runner toe met de naam uit `RTE_NAME`, type AnsibleForms, in zijn modus, die zich met die referentie aanmeldt, gemarkeerd als **Wacht op
-   goedkeuring** en uitgeschakeld. De beschrijving noemt de host waarvandaan hij het vroeg
+1. Ze slaat het `RTE_TOKEN` van de runner op in een nieuwe referentie van het type AnsibleForms met de naam `<name>-rte` (met een nummer erbij als die naam bezet is), en voor een inkomende runner ook zijn adres, `RTE_URL`
+2. Ze voegt een runner toe met de naam uit `RTE_NAME`, type AnsibleForms, in zijn modus, die zich met die referentie aanmeldt, gemarkeerd als **Wacht op goedkeuring** en uitgeschakeld. De beschrijving noemt de host waarvandaan hij het vroeg
 
 Een uitgaande runner blijft verbonden terwijl hij wacht, maar krijgt geen job. De controller belt een inkomende runner pas als hij is goedgekeurd. Beide loggen dat ze wachten tot een admin ze goedkeurt onder **Verbindingen > Runners**, met de vingerafdruk van hun token.
 

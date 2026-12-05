@@ -74,10 +74,8 @@ fields:
 运行并不总是会立即变成一个正在运行的作业：
 
 * **无效字段**：表单不会提交，每个未通过验证的字段都会显示原因。
-* **运行验证**：当[运行验证](../launch-validation/)设置为 `enforce` 时，服务器会再次检查这些值，
-  并拒绝违反表单规则的运行。
-* **审批**：带有[审批点](../forms/approval.html)的表单会创建作业，作业随后以
-  `approve` 状态等待；参见[批准或拒绝作业](#approve-or-reject-a-job)。
+* **运行验证**：当[运行验证](../launch-validation/)设置为 `enforce` 时，服务器会再次检查这些值，并拒绝违反表单规则的运行。
+* **审批**：带有[审批点](../forms/approval.html)的表单会创建作业，作业随后以 `approve` 状态等待；参见[批准或拒绝作业](#approve-or-reject-a-job)。
 
 作业结束时，表单的[通知](../forms/notifications.html)会发送邮件和通道消息，其作业状态动作也会运行。
 
@@ -99,15 +97,10 @@ fields:
 
 在列表的行菜单（⋮）中点击**中止**，或在作业页面上点击**中止作业**，可以停止状态为 `running` 的作业。确认后，AnsibleForms 会把该作业标记为中止：
 
-* **`ansible`**：[Runner](../rte/runner/) 会停止作业的容器，Node 运行器则停止 playbook 的进程及其 fork，作业以 `aborted` 结束
-  （`Playbook was aborted by the operator`）。仍在等待运行器的作业会在开始前被中止。
-* **模板作业**（AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins）：AnsibleForms 请求运行器取消或停止
-  该作业，作业以 `aborted` 结束。当运行器拒绝时，输出会显示 `Abort request denied` ，随后是
-  `reverting abort request` ，作业继续运行。仍在队列中的 Jenkins 构建会被移出队列。
-* **`workflow`**：正在运行的节点作业会被中止，不再启动任何内容（参见
-  [运行工作流](../workflows/running.html#abort)）。
-* **`multistep`**：尚未开始的步骤会被跳过（ `skipping: [Abort is requested]` ），主作业
-  以 `aborted` 结束。已经在运行的步骤是一个独立的作业：打开它并将其中止，才能同样停止它。
+* **`ansible`**：[Runner](../rte/runner/) 会停止作业的容器，Node 运行器则停止 playbook 的进程及其 fork，作业以 `aborted` 结束（`Playbook was aborted by the operator`）。仍在等待运行器的作业会在开始前被中止。
+* **模板作业**（AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins）：AnsibleForms 请求运行器取消或停止该作业，作业以 `aborted` 结束。当运行器拒绝时，输出会显示 `Abort request denied` ，随后是 `reverting abort request` ，作业继续运行。仍在队列中的 Jenkins 构建会被移出队列。
+* **`workflow`**：正在运行的节点作业会被中止，不再启动任何内容（参见 [运行工作流](../workflows/running.html#abort)）。
+* **`multistep`**：尚未开始的步骤会被跳过（ `skipping: [Abort is requested]` ），主作业以 `aborted` 结束。已经在运行的步骤是一个独立的作业：打开它并将其中止，才能同样停止它。
 
 您可以中止自己的作业；管理员，或者从 7.3.0 起角色设置了 `manageAllJobs` 的用户，可以中止任何作业。 `showAllJobLogs` 只让用户能看到其他用户的作业，而不能中止它们。
 
@@ -121,8 +114,7 @@ fields:
 
 * **重新运行**：用作业运行时的值再次运行，以您的名义作为一个新作业。
 * **详细模式**：以详细模式重新运行；拥有 `allowVerboseMode` 角色选项时显示。
-* **重新运行前编辑值**，然后点击**编辑并重新运行**：打开预填了作业值的表单，这样您
-  可以在提交前修改它们。
+* **重新运行前编辑值**，然后点击**编辑并重新运行**：打开预填了作业值的表单，这样您可以在提交前修改它们。
 
 重新运行还要求表单允许重新运行（ `allowRelaunch` ，默认为 true），并且作业是**您自己的**，除非您是管理员，或者从 7.3.0 起拥有 `manageAllJobs` ；在 7.2 及之前可以重新运行任何作业的 `showAllJobLogs` ，现在已不再可以。重新运行如何根据表单规则进行检查，以及为什么带有密码字段的表单可能会拒绝重新运行，请参阅[重新运行](../launch-validation/relaunching.html)。
 

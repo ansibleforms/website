@@ -267,8 +267,7 @@ Sobald die Container laufen, öffnen Sie AnsibleForms im Browser:
 
 * Öffnen Sie `https://your_ip` (Port 443, siehe `WEBAPP_LOCAL_PORT` in der .env-Datei)
 * Melden Sie sich als `admin` mit dem `ADMIN_PASSWORD` aus der `.env`-Datei an; solange es noch das Standardpasswort `AnsibleForms!123` ist, wählen Sie ein neues Passwort
-* Prüfen Sie unter **Verbindungen > Runner**, dass der Runner als `rte` aufgeführt ist, der Standard-Runner, und dass seine Seite seine
-  **Verbindung** als **Verbunden** zeigt
+* Prüfen Sie unter **Verbindungen > Runner**, dass der Runner als `rte` aufgeführt ist, der Standard-Runner, und dass seine Seite seine **Verbindung** als **Verbunden** zeigt
 * Nächste Schritte:
   * Erstellen Sie Formulare, indem Sie YAML-Dateien in den Ordner data/forms/ legen oder den eingebauten Designer verwenden
   * Legen Sie Ihre Playbooks in den Ordner data/playbooks/

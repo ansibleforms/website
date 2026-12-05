@@ -23,12 +23,9 @@ Das Admin-Konto, Anmeldegrenzen, die Datenbank, Ausdrücke, Jobdaten, die Browse
 
 Das lokale Admin-Konto wird beim ersten Start aus [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) und [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD) angelegt, dessen Standard `AnsibleForms!123` ist.
 
-* Eine Anmeldung mit dem öffentlich bekannten Standardpasswort `AnsibleForms!123` muss es zuerst ändern: Bis dahin beantwortet der Server
-  jede Anfrage außer der Passwortänderung mit `403` (Code `password_change_required`), und der Browser zeigt eine
-  Seite zum Ändern des Passworts, die sich nicht schließen lässt. Das neue Passwort darf nicht wieder der Standard sein.
+* Eine Anmeldung mit dem öffentlich bekannten Standardpasswort `AnsibleForms!123` muss es zuerst ändern: Bis dahin beantwortet der Server jede Anfrage außer der Passwortänderung mit `403` (Code `password_change_required`), und der Browser zeigt eine Seite zum Ändern des Passworts, die sich nicht schließen lässt. Das neue Passwort darf nicht wieder der Standard sein.
 * `ADMIN_PASSWORD` wird nur beim ersten Anlegen des Kontos gelesen: Setzen Sie vor dem ersten Start einen eigenen Wert.
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` setzt das Passwort bei jedem Start auf `ADMIN_PASSWORD`
-  zurück. Verwenden Sie es nur, um ein verlorenes Passwort wiederherzustellen, entfernen Sie es dann und starten Sie neu.
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` setzt das Passwort bei jedem Start auf `ADMIN_PASSWORD` zurück. Verwenden Sie es nur, um ein verlorenes Passwort wiederherzustellen, entfernen Sie es dann und starten Sie neu.
 * Setzen Sie zuerst die beiden Hauptgeheimnisse: siehe [Geheimnisse und Verschlüsselung](secrets.html).
 * Sobald die Anmeldung über LDAP oder SSO funktioniert, behalten Sie den lokalen Admin nur für Notfälle, mit einem langen Passwort in Ihrem Tresor.
 
@@ -57,25 +54,16 @@ Ein über die Anwendung gesetztes lokales Passwort, für einen neuen Benutzer, d
 
 AnsibleForms hält alle Anmeldedaten und Jobs in seiner MySQL-Datenbank, halten Sie diese Datenbank also vom Netz fern:
 
-* Das docker-compose-Projekt veröffentlicht MySQL auf dem Host (`MYSQLDB_LOCAL_PORT`, `3306`) und wird mit dem
-  root-Passwort `AnsibleForms!123` ausgeliefert. Entfernen Sie dieses Port-Mapping oder binden Sie es an `127.0.0.1`, und ändern Sie das Passwort.
-* Verbinden Sie sich mit einem eigenen Konto statt mit `root`, gesetzt in [`DB_USER`](../customization/server.html#env_DB_USER) und
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Es braucht nur Rechte auf das Schema `AnsibleForms`:
+* Das docker-compose-Projekt veröffentlicht MySQL auf dem Host (`MYSQLDB_LOCAL_PORT`, `3306`) und wird mit dem root-Passwort `AnsibleForms!123` ausgeliefert. Entfernen Sie dieses Port-Mapping oder binden Sie es an `127.0.0.1`, und ändern Sie das Passwort.
+* Verbinden Sie sich mit einem eigenen Konto statt mit `root`, gesetzt in [`DB_USER`](../customization/server.html#env_DB_USER) und [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Es braucht nur Rechte auf das Schema `AnsibleForms`:
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  Das deckt das Anlegen des Schemas (einschließlich `CREATE DATABASE`), das Patchen bei Upgrades sowie die
-  [Backups](../production/backups.html) und Wiederherstellungen ab, die als derselbe Benutzer laufen: Der Dump wird mit
-  `--no-tablespaces` erstellt, daher ist kein serverweites Recht wie `PROCESS` nötig. Ersetzen Sie `%` wo möglich durch die Adresse der
-  Anwendung. Ein Benutzer mit Rechten auf jede Datenbank, wie `root` sie hat, macht aus einer Lücke in der Anwendung
-  eine Lücke im gesamten Datenbankserver: Die Seite **Status** warnt davor in ihrer Prüfung **Datenbankbenutzer**, und das Protokoll
-  bei jedem Start.
-* Setzen Sie [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) auf `0`, sobald das Schema existiert.
-  Das Anlegen des Schemas löscht zuerst jede Tabelle; mit `0` können es weder der Bootstrap beim Start noch der Endpunkt
-  `/api/v2/schema` ausführen.
+  Das deckt das Anlegen des Schemas (einschließlich `CREATE DATABASE`), das Patchen bei Upgrades sowie die [Backups](../production/backups.html) und Wiederherstellungen ab, die als derselbe Benutzer laufen: Der Dump wird mit `--no-tablespaces` erstellt, daher ist kein serverweites Recht wie `PROCESS` nötig. Ersetzen Sie `%` wo möglich durch die Adresse der Anwendung. Ein Benutzer mit Rechten auf jede Datenbank, wie `root` sie hat, macht aus einer Lücke in der Anwendung eine Lücke im gesamten Datenbankserver: Die Seite **Status** warnt davor in ihrer Prüfung **Datenbankbenutzer**, und das Protokoll bei jedem Start.
+* Setzen Sie [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) auf `0`, sobald das Schema existiert. Das Anlegen des Schemas löscht zuerst jede Tabelle; mit `0` können es weder der Bootstrap beim Start noch der Endpunkt `/api/v2/schema` ausführen.
 
 ---
 
@@ -85,8 +73,7 @@ Server-Ausdrücke laufen für jeden angemeldeten Benutzer auf dem Server, daher 
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) : `strict` oder `paranoid`, nie `legacy`, das Benutzer Servercode ausführen lässt.
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) : Hosts, die REST-Ausdrücke nicht erreichen dürfen, z. B. `169.254.169.254,127.0.0.0/8`.
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : Wenn gesetzt, können REST-Ausdrücke
-  nur diese Hosts und Bereiche erreichen. Die Sperrliste gewinnt über sie.
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : Wenn gesetzt, können REST-Ausdrücke nur diese Hosts und Bereiche erreichen. Die Sperrliste gewinnt über sie.
 
 Beide Listen decken nur die REST-Hilfsfunktionen von AnsibleForms selbst ab; Playbooks laufen außerhalb davon und werden nicht gefiltert.
 
@@ -98,11 +85,8 @@ Ab 7.3.0 prüfen die REST-Hilfsfunktionen das Zertifikat des Endpunkts, wie jede
 
 Extravars und Ausgabe von Jobs werden in der Datenbank gespeichert und jedem angezeigt, der den Job sehen kann:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : Extravars, deren Schlüssel passt, werden
-  als `********` angezeigt. Der Standard ist `password|secret|token`; Passwortfelder werden immer maskiert. Erweitern Sie ihn um
-  die Namen, die Ihre Formulare verwenden, zum Beispiel `password|secret|token|apikey|passphrase`.
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : kürzt das Objekt `ansibleforms_user`,
-  das mit jedem Job gesendet wird und sonst alle Gruppenmitgliedschaften des Benutzers enthält.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : Extravars, deren Schlüssel passt, werden als `********` angezeigt. Der Standard ist `password|secret|token`; Passwortfelder werden immer maskiert. Erweitern Sie ihn um die Namen, die Ihre Formulare verwenden, zum Beispiel `password|secret|token|apikey|passphrase`.
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : kürzt das Objekt `ansibleforms_user`, das mit jedem Job gesendet wird und sonst alle Gruppenmitgliedschaften des Benutzers enthält.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) blendet nur geschwätzige Tasks aus; verbergen Sie Geheimnisse mit `no_log`.
 
 ---
@@ -113,8 +97,7 @@ Die Oberfläche wird mit einem Header Content-Security-Policy ausgeliefert, der 
 
 * Skripte kommen nur von der Anwendung selbst, daher läuft ein in eine Seite eingeschleustes Skript nicht.
 * Keine andere Website darf die Oberfläche in einem Frame anzeigen.
-* Sie erlaubt, was die Anwendung braucht: lokale Formularausdrücke, die im Browser ausgewertet werden (`'unsafe-eval'`),
-  Inline-Styles, Bilder von beliebigen URLs (Formular- und Kategoriebilder) und die Worker des Code-Editors.
+* Sie erlaubt, was die Anwendung braucht: lokale Formularausdrücke, die im Browser ausgewertet werden (`'unsafe-eval'`), Inline-Styles, Bilder von beliebigen URLs (Formular- und Kategoriebilder) und die Worker des Code-Editors.
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) ist standardmäßig `1` und sollte so bleiben. Mit `0` wird die Richtlinie als `Content-Security-Policy-Report-Only` gesendet: Die Browserkonsole listet auf, was sie blockieren würde, und nichts wird blockiert. Verwenden Sie `0` nur für eine Einrichtung, die noch nicht mit der Richtlinie funktioniert, etwa ein Reverse Proxy, der ein eigenes Skript einschleust. Eine Änderung auf der Einstellungsseite gilt ohne Neustart.
 
@@ -125,8 +108,7 @@ Die Oberfläche wird mit einem Header Content-Security-Policy ausgeliefert, der 
 Administratoren können einen Großteil der Konfiguration im Browser ändern. Schränken Sie das ein, wo die Konfiguration anderswo liegt:
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` : schreibgeschützte Einstellungen, für eine [verwaltete Umgebung](../seed/environment-and-audit.html).
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : entfernt den integrierten Designer, wenn Formulare
-  in Git gepflegt werden.
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : entfernt den integrierten Designer, wenn Formulare in Git gepflegt werden.
 
 ---
 
@@ -134,10 +116,8 @@ Administratoren können einen Großteil der Konfiguration im Browser ändern. Sc
 
 Diese Funktionen sind standardmäßig aus. Schalten Sie sie nur ein, wenn Sie sie verwenden; eine Änderung auf der Einstellungsseite gilt ohne Neustart:
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : stellt den [MCP-Server](../mcp/) unter `/api/v2/mcp` bereit,
-  sodass MCP-Clients Formulare mit dem Token eines Benutzers starten können.
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : der [Chat-Assistent](../chat/). Formulardefinitionen
-  und die gerade eingegebenen Werte werden an den konfigurierten Modellanbieter gesendet.
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : stellt den [MCP-Server](../mcp/) unter `/api/v2/mcp` bereit, sodass MCP-Clients Formulare mit dem Token eines Benutzers starten können.
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : der [Chat-Assistent](../chat/). Formulardefinitionen und die gerade eingegebenen Werte werden an den konfigurierten Modellanbieter gesendet.
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funktioniert umgekehrt: Es ist standardmäßig `enforce`, daher weist der Server einen Start ab, dessen Werte die Regeln des Formulars verletzen, einschließlich Starts über die REST-API. Lassen Sie es dabei: `log` protokolliert nur, was abgewiesen würde, und `off` prüft nichts, siehe [Startvalidierung](../launch-validation/).
 

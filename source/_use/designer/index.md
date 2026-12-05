@@ -151,16 +151,11 @@ From 7.5.0 three role options limit which forms, playbooks and workflows the des
 
 A form runs a playbook through its `playbook`, its ansible steps and the workflows it runs, counted with the repository it names (`playbookRepository`, since 7.8.0, `__self__` being the one the form is in): `playbooks/site.yml` of one repository is not `site.yml` of another. See [A repository in Ansible's own layout](../repositories/ansible-layout.html). What a limited designer cannot do:
 
-- **See a hidden file.** It is never listed nor named: opening one answers as a missing file, and a new file with its name
-  as a file that is already there.
-- **Point at one.** A form that names a hidden form as a subform shows nothing of it, and a form or workflow file that
-  names a hidden playbook or workflow is refused.
-- **Change a shared subform.** A subform that a hidden form uses too is read-only, and a saved form must keep one of the
-  user's roles.
-- **Touch the hidden forms of a file.** A file holding several forms keeps the hidden ones as they are on a save, and
-  restoring a forms backup is refused.
-- **Add code the server runs.** A saved form may not gain an expression or a query the server runs, and the preview of a
-  form not saved yet runs no expression of its own.
+- **See a hidden file.** It is never listed nor named: opening one answers as a missing file, and a new file with its name as a file that is already there.
+- **Point at one.** A form that names a hidden form as a subform shows nothing of it, and a form or workflow file that names a hidden playbook or workflow is refused.
+- **Change a shared subform.** A subform that a hidden form uses too is read-only, and a saved form must keep one of the user's roles.
+- **Touch the hidden forms of a file.** A file holding several forms keeps the hidden ones as they are on a save, and restoring a forms backup is refused.
+- **Add code the server runs.** A saved form may not gain an expression or a query the server runs, and the preview of a form not saved yet runs no expression of its own.
 - **Read file names in git output.** The output of a pull or a push leaves out the lines that name files.
 
 `allowFormDesign`, `allowPlaybookDesign` and `allowWorkflowDesign` still decide whether the files shown can be changed. Inventories, vars files, categories and constants stay visible to every designer. A user with only part of the settings sees only their own forms and workflow files on the settings pages' **Forms** tabs and on a credential's **Used by** tab.

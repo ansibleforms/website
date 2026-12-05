@@ -38,13 +38,9 @@ Prepare the upgrade so that you can go back if something goes wrong:
 
 Chart 7.3.0 moves the runner next to the app, the Node runner until chart 7.9.0, out of database mode, deprecated in 7.3.0 and removed in 8.0.0. The app dials it on `127.0.0.1` and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)):
 
-* The `rte` container no longer gets `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` or `RTE_URL`, and takes the job's files from
-  the shared volume (`RTE_FILES=local`)
-* The chart's config seed declares an AnsibleForms credential with the token and the address, and the runner, `rte_mode: inbound`, that signs
-  in with it. With the chart's seed, nothing is to do
-* With `containers.rte.seedRunner: false`, or a config seed of your own (`CONFIG_SEED_PATH`), the runner no longer adds itself.
-  Declare it yourself, in your seed or under **Connections → Runners**: an AnsibleForms credential with `http://127.0.0.1:<port>` and the token,
-  and a runner of type AnsibleForms with `rte_mode: inbound` that names it. The notes Helm prints after the upgrade show how
+* The `rte` container no longer gets `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` or `RTE_URL`, and takes the job's files from the shared volume (`RTE_FILES=local`)
+* The chart's config seed declares an AnsibleForms credential with the token and the address, and the runner, `rte_mode: inbound`, that signs in with it. With the chart's seed, nothing is to do
+* With `containers.rte.seedRunner: false`, or a config seed of your own (`CONFIG_SEED_PATH`), the runner no longer adds itself. Declare it yourself, in your seed or under **Connections → Runners**: an AnsibleForms credential with `http://127.0.0.1:<port>` and the token, and a runner of type AnsibleForms with `rte_mode: inbound` that names it. The notes Helm prints after the upgrade show how
 
 The chart also installs a runner on its own since 7.3.0, with `runner.enabled` (see [A Runner on Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 

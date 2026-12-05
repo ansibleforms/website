@@ -128,8 +128,7 @@ Le schéma montre un socket par runner, quel que soit le côté qui l'a ouvert :
 
 * **Le serveur** : le même serveur Node.js que le contrôleur, démarré avec `AF_ROLE=rte` (défini dans l'image) sous `tini`
 * **Ce qui est laissé de côté** : l'interface web, la connexion, le planificateur, le worker et tous les modules de base de données, que ce rôle ne charge pas
-* **Ce sur quoi il écoute** : son `PORT` (`8000`) : `/live` et `/ready` pour les sondes et `/metrics` pour Prometheus, et en entrant le socket
-  que contacte le contrôleur, `/rte/v1/socket`. Un runner sortant n'accepte aucune connexion du contrôleur
+* **Ce sur quoi il écoute** : son `PORT` (`8000`) : `/live` et `/ready` pour les sondes et `/metrics` pour Prometheus, et en entrant le socket que contacte le contrôleur, `/rte/v1/socket`. Un runner sortant n'accepte aucune connexion du contrôleur
 * **Python et ansible** : apportés par la couche d'image que vous choisissez (voir [Les images RTE](images.html#the-rte-images))
 * **L'utilisateur** : le serveur et chaque playbook tournent en tant que `node` (uid 1000), jamais en root
 
@@ -145,32 +144,14 @@ Le runner ne clone rien : un dépôt lui parvient dans les fichiers d'un job, ou
 
 **La vie d'un job.** Les numéros ci-dessous sont ceux du schéma, pour un formulaire de playbook lancé depuis le navigateur ou l'API :
 
-1. **Lancement** : le contrôleur vérifie le formulaire et ses valeurs, construit les extravars et enregistre le job avec le statut `running`. Un formulaire avec une
-   [approbation](../forms/approval.html) s'arrête là jusqu'à ce qu'un approbateur l'accepte, et n'atteint aucun runner avant cela
-2. **Choix du runner** : le contrôleur prend le runner que nomme le formulaire avec `runner: <name>`, sinon le runner AnsibleForms par défaut, et enregistre son
-   nom sur le job. Il résout les identifiants du job depuis la base de données ou un [coffre de secrets](../secret-stores/), son accès ansible et son
-   mot de passe vault, et les scelle en AES-256-GCM avec une clé dérivée du jeton de ce runner et de l'id du job
-3. **Remise** : le nœud du contrôleur qui détient le socket du runner lui envoie le job : les extravars, les options du formulaire, les secrets scellés et
-   les hashes des fichiers du job. N'importe quel nœud du contrôleur peut lancer le job ; celui qui détient le socket l'envoie en moins de deux secondes. Un runner plein,
-   ou non connecté, fait attendre le job, jusqu'à [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
-4. **Réclamation** : le runner répond `claimed`, ou `refused` quand il est plein, en cours d'arrêt, ne peut pas ouvrir les secrets, ou que le job arrive avec un autre
-   [contrat](images.html#the-contract) que le sien. Avec `RTE_FILES=transfer`, il prend les playbooks et les inventaires dans son
-   cache par leur hash, demande au contrôleur un hash qu'il n'a pas, et les décompresse dans un dossier propre au job
-5. **Démarrage** : dans le dossier du playbook (plus le `playbookSubPath` du formulaire, qui doit exister), il écrit deux fichiers : `extravars_<id>.json`
-   avec les valeurs du formulaire et les identifiants, et un fichier caché avec l'accès ansible. Puis il lance `ansible-playbook` comme son propre processus
-   enfant, sans shell, dans un groupe de processus à part, avec `-e @` ces fichiers, un `-i` par inventaire, et les tags, la limite, le check,
-   le diff et la verbosité du formulaire. Le mot de passe vault entre par stdin, jamais dans un fichier ni sur la ligne de commande, et le processus tourne en tant que
-   `node` avec un environnement filtré (voir plus bas)
-6. **Exécution** : le playbook se connecte aux hôtes gérés depuis le conteneur du runner, en ssh avec la clé et le `known_hosts` de
-   `/home/node/.ssh`, avec `sshpass` pour un accès par mot de passe, ou via les API qu'appellent ses modules. C'est le runner, pas le contrôleur, qui doit pouvoir les joindre
-7. **Sortie et fin** : le runner regroupe stdout et stderr toutes les demi-secondes ou tous les 64 Ko, avec les identifiants masqués, et numérote chaque
-   lot. Il écrit chaque élément dans le spool du job sur son disque avant de l'envoyer : la sortie, les événements, le journal du job
-   `.joblogs/job_log_<id>.log` (toutes les 2 secondes), le début et la fin avec le statut final (`success`, `failed` ou `aborted`). Le contrôleur
-   enregistre chaque élément une seule fois et en accuse réception, et le runner abandonne le spool une fois la fin enregistrée. Au-delà de
-   [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) octets sur un flux (50 Mo par défaut), il n'envoie plus rien, et
-   le playbook continue. Le contrôleur envoie ensuite les [notifications](../forms/notifications.html) du formulaire
-8. **Suivi** : le navigateur ne parle jamais au runner : la page du formulaire relit le job via le contrôleur toutes les 2 secondes, et la page Jobs
-   le suit en direct à mesure que le contrôleur enregistre chaque élément
+1. **Lancement** : le contrôleur vérifie le formulaire et ses valeurs, construit les extravars et enregistre le job avec le statut `running`. Un formulaire avec une [approbation](../forms/approval.html) s'arrête là jusqu'à ce qu'un approbateur l'accepte, et n'atteint aucun runner avant cela
+2. **Choix du runner** : le contrôleur prend le runner que nomme le formulaire avec `runner: <name>`, sinon le runner AnsibleForms par défaut, et enregistre son nom sur le job. Il résout les identifiants du job depuis la base de données ou un [coffre de secrets](../secret-stores/), son accès ansible et son mot de passe vault, et les scelle en AES-256-GCM avec une clé dérivée du jeton de ce runner et de l'id du job
+3. **Remise** : le nœud du contrôleur qui détient le socket du runner lui envoie le job : les extravars, les options du formulaire, les secrets scellés et les hashes des fichiers du job. N'importe quel nœud du contrôleur peut lancer le job ; celui qui détient le socket l'envoie en moins de deux secondes. Un runner plein, ou non connecté, fait attendre le job, jusqu'à [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
+4. **Réclamation** : le runner répond `claimed`, ou `refused` quand il est plein, en cours d'arrêt, ne peut pas ouvrir les secrets, ou que le job arrive avec un autre [contrat](images.html#the-contract) que le sien. Avec `RTE_FILES=transfer`, il prend les playbooks et les inventaires dans son cache par leur hash, demande au contrôleur un hash qu'il n'a pas, et les décompresse dans un dossier propre au job
+5. **Démarrage** : dans le dossier du playbook (plus le `playbookSubPath` du formulaire, qui doit exister), il écrit deux fichiers : `extravars_<id>.json` avec les valeurs du formulaire et les identifiants, et un fichier caché avec l'accès ansible. Puis il lance `ansible-playbook` comme son propre processus enfant, sans shell, dans un groupe de processus à part, avec `-e @` ces fichiers, un `-i` par inventaire, et les tags, la limite, le check, le diff et la verbosité du formulaire. Le mot de passe vault entre par stdin, jamais dans un fichier ni sur la ligne de commande, et le processus tourne en tant que `node` avec un environnement filtré (voir plus bas)
+6. **Exécution** : le playbook se connecte aux hôtes gérés depuis le conteneur du runner, en ssh avec la clé et le `known_hosts` de `/home/node/.ssh`, avec `sshpass` pour un accès par mot de passe, ou via les API qu'appellent ses modules. C'est le runner, pas le contrôleur, qui doit pouvoir les joindre
+7. **Sortie et fin** : le runner regroupe stdout et stderr toutes les demi-secondes ou tous les 64 Ko, avec les identifiants masqués, et numérote chaque lot. Il écrit chaque élément dans le spool du job sur son disque avant de l'envoyer : la sortie, les événements, le journal du job `.joblogs/job_log_<id>.log` (toutes les 2 secondes), le début et la fin avec le statut final (`success`, `failed` ou `aborted`). Le contrôleur enregistre chaque élément une seule fois et en accuse réception, et le runner abandonne le spool une fois la fin enregistrée. Au-delà de [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) octets sur un flux (50 Mo par défaut), il n'envoie plus rien, et le playbook continue. Le contrôleur envoie ensuite les [notifications](../forms/notifications.html) du formulaire
+8. **Suivi** : le navigateur ne parle jamais au runner : la page du formulaire relit le job via le contrôleur toutes les 2 secondes, et la page Jobs le suit en direct à mesure que le contrôleur enregistre chaque élément
 
 **Un socket coupé.** Le playbook continue. Le runner rappelle (sortant), ou un nœud du contrôleur le recontacte (entrant), et renvoie ce que le contrôleur n'avait pas acquitté : le contrôleur ignore ce qu'il a déjà enregistré, si bien qu'aucune ligne n'est perdue ni enregistrée deux fois. Cela tient tant que le socket revient dans le délai de [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 par défaut : le contrôleur n'écrit le heartbeat du runner que tant que son socket est ouvert, et une fois que ce heartbeat est plus ancien que ce délai, le worker termine les jobs en cours du runner comme abandonnés, même si leurs playbooks tournent encore, et met en pause ceux qui ont gardé des [points de reprise](../jobs/pausing.html#resuming-after-a-runner-restart). Gardez le spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) sur un volume, afin qu'un runner redémarré envoie encore ce qu'il avait conservé. Un playbook qui tournait quand son runner a redémarré ne peut pas continuer : le contrôleur termine son job comme abandonné quand le runner revient sans lui.
 
@@ -316,12 +297,9 @@ L'[installateur](../installation/installer.html) met en place un runner sur un s
 
 Le runner Node de la 7.0 à la 7.2, sans `RTE_MODE`, tourne pendant toute la 7.x et sera supprimé dans la 8.0.0. Il diffère des étapes ci-dessus sur quatre points :
 
-* **Il détient la base de données** : ses paramètres `DB_*`, et `ENCRYPTION_SECRET` quand il s'enregistre lui-même
-  ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
-* **La remise est un appel HTTP** : le contrôleur appelle `POST <address>/rte/v1/jobs` avec le jeton et les secrets scellés, et le runner réclame
-  le job en y écrivant son nom dans la base de données (étapes 3 et 4)
-* **Il écrit lui-même la sortie** : dans la base de données, par lots, sans spool (étape 7). Une interruption lui parvient via l'indicateur d'interruption du job,
-  qu'il lit toutes les 2 secondes, et un appel `/cancel`
+* **Il détient la base de données** : ses paramètres `DB_*`, et `ENCRYPTION_SECRET` quand il s'enregistre lui-même ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
+* **La remise est un appel HTTP** : le contrôleur appelle `POST <address>/rte/v1/jobs` avec le jeton et les secrets scellés, et le runner réclame le job en y écrivant son nom dans la base de données (étapes 3 et 4)
+* **Il écrit lui-même la sortie** : dans la base de données, par lots, sans spool (étape 7). Une interruption lui parvient via l'indicateur d'interruption du job, qu'il lit toutes les 2 secondes, et un appel `/cancel`
 * **Il lit les fichiers depuis le volume du contrôleur** : il a besoin du même disque que le contrôleur, comme avec `RTE_FILES=local`
 
 Sa page n'a aucun des champs de l'[onglet Paramètres](../runners/runner-page.html#the-settings-tab) : il lit ses propres variables. Pour le passer à un mode socket, voir [Modes](modes.html#database-deprecated).

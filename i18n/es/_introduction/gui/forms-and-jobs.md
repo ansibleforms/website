@@ -85,8 +85,7 @@ Todos los trabajos con su estado y sus horas, filtrados por estado desde el men�
 
 ## Varios pasos
 
-Un trabajo de varios pasos, con la salida de cada paso bajo el trabajo principal. Los formularios de varios pasos están obsoletos desde la 7: un
-[workflow](../workflows/) encadena playbooks, plantillas y aprobaciones en su lugar.
+Un trabajo de varios pasos, con la salida de cada paso bajo el trabajo principal. Los formularios de varios pasos están obsoletos desde la 7: un [workflow](../workflows/) encadena playbooks, plantillas y aprobaciones en su lugar.
 
 ![Formulario de varios pasos](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Un trabajo de varios pasos, con la salida de cada paso bajo el trabajo principal
 
 ## Programaciones
 
-Programa formularios para que se ejecuten a horas concretas o a intervalos. Los [ejemplos de cron](../faq.html#which-cron-expressions-can-i-use) listan
-expresiones habituales y explican en qué zona horaria se ejecuta una programación.
+Programa formularios para que se ejecuten a horas concretas o a intervalos. Los [ejemplos de cron](../faq.html#which-cron-expressions-can-i-use) listan expresiones habituales y explican en qué zona horaria se ejecuta una programación.
 
 ![Programaciones](../assets/screenshots/schedules.jpg)

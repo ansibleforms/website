@@ -26,15 +26,10 @@ Tout ce que fait l'interface web passe par l'API REST, les scripts et les autres
 
 L'API est servie sous `/api/v2` sur le serveur AnsibleForms :
 
-* **Référence complète** : ces pages couvrent ce que les scripts utilisent le plus. Chaque endpoint est décrit, et peut être essayé, sur la
-  page Swagger intégrée du serveur, `https://<your server>/api/v2/docs`.
+* **Référence complète** : ces pages couvrent ce que les scripts utilisent le plus. Chaque endpoint est décrit, et peut être essayé, sur la page Swagger intégrée du serveur, `https://<your server>/api/v2/docs`.
 * **Permissions** : un appel s'exécute sous l'utilisateur dont il porte le jeton, avec les rôles de cet utilisateur, comme dans le navigateur.
-* **Validation au lancement** : les jobs lancés via l'API peuvent être vérifiés comme les lancements depuis le navigateur
-  (voir [Validation au lancement](../launch-validation/)).
-* **Limites de débit** : seuls les endpoints de connexion, de déconnexion, de rafraîchissement du jeton et d'authentification unique, le changement de mot de passe
-  (`PUT /api/v2/profile`) et les endpoints des jetons d'API (`POST` et `DELETE /api/v2/profile/tokens`) sont limités (voir
-  [Authentification](authentication.html)). Les autres appels n'ont pas de limite de débit (l'[assistant de chat](../chat/) a ses propres
-  limites), un script doit donc modérer son rythme lui-même, par exemple quand il suit un job.
+* **Validation au lancement** : les jobs lancés via l'API peuvent être vérifiés comme les lancements depuis le navigateur (voir [Validation au lancement](../launch-validation/)).
+* **Limites de débit** : seuls les endpoints de connexion, de déconnexion, de rafraîchissement du jeton et d'authentification unique, le changement de mot de passe (`PUT /api/v2/profile`) et les endpoints des jetons d'API (`POST` et `DELETE /api/v2/profile/tokens`) sont limités (voir [Authentification](authentication.html)). Les autres appels n'ont pas de limite de débit (l'[assistant de chat](../chat/) a ses propres limites), un script doit donc modérer son rythme lui-même, par exemple quand il suit un job.
 
 ---
 

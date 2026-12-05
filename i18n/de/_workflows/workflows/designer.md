@@ -22,8 +22,7 @@ Einen Workflow zeichnen und ausprobieren, ohne etwas auszuführen
 
 - **Die Schaltfläche `+`** in der Werkzeugleiste erstellt eine Workflow-Datei mit einem leeren Workflow als Ausgangspunkt.
 - **YAML** zeigt die Datei so, wie sie geschrieben ist. Kommentare und die Reihenfolge der Schlüssel bleiben auch in den anderen Tabs erhalten.
-- **Visuell** zeichnet jeden Workflow der Datei als Graph, mit Name und Beschreibung darüber. Eine Datei mit zwei Workflows
-  zeigt beide, einen unter dem anderen.
+- **Visuell** zeichnet jeden Workflow der Datei als Graph, mit Name und Beschreibung darüber. Eine Datei mit zwei Workflows zeigt beide, einen unter dem anderen.
 - **Vorschau** ist ein Probelauf des Workflows: siehe [Ausprobieren](#trying-it-out).
 
 Probleme werden über dem Graph aufgelistet, jedes mit einem Link, der das YAML in der betreffenden Zeile öffnet: ein Link zu einem Knoten, den es nicht gibt, eine Schleife, ein Playbook, Inventar, Zugangsdaten, ein Runner oder Repository, die der Designer nicht kennt.
@@ -44,12 +43,8 @@ Der Graph liest sich von links nach rechts, von **START** bis zu den letzten Kno
 
 Ein neuer Knoten wird mit einem Wizard hinzugefügt: **Neuer Knoten bei Erfolg**, **Neuer Knoten bei Fehler** oder **Neuer Knoten immer** an einem vorhandenen Knoten, oder START für einen ersten.
 
-1. **Was er ausführt**: der Bezeichner des Knotens, **Führt aus** (welche Art von Knoten es ist und, bei einem Playbook-Knoten, wo er läuft)
-   und was er ausführt: ein Playbook oder eine Vorlage oder einen Job, einen Workflow, Name und Zeitlimit einer Genehmigung oder ein Repository. Siehe
-   [Wo ein Knoten läuft](#where-a-node-runs).
-2. **Wie er läuft**: die Ausführungseinstellungen: bei einem Playbook-Knoten das **Repository**, aus dem sein Playbook läuft
-   (bei mehreren Playbook-Repositories; **Repository dieses Workflows (name)** ist das, in dem die Workflow-Datei liegt), das Inventar, die Zugangsdaten, das Limit, die Tags, die Ausführlichkeit,
-   Check- und Diff-Modus, die Bedingung (**Läuft, wenn**) und **Werte aus** (siehe [die Workflow-Datei](file.html#run-settings)).
+1. **Was er ausführt**: der Bezeichner des Knotens, **Führt aus** (welche Art von Knoten es ist und, bei einem Playbook-Knoten, wo er läuft) und was er ausführt: ein Playbook oder eine Vorlage oder einen Job, einen Workflow, Name und Zeitlimit einer Genehmigung oder ein Repository. Siehe [Wo ein Knoten läuft](#where-a-node-runs).
+2. **Wie er läuft**: die Ausführungseinstellungen: bei einem Playbook-Knoten das **Repository**, aus dem sein Playbook läuft (bei mehreren Playbook-Repositories; **Repository dieses Workflows (name)** ist das, in dem die Workflow-Datei liegt), das Inventar, die Zugangsdaten, das Limit, die Tags, die Ausführlichkeit, Check- und Diff-Modus, die Bedingung (**Läuft, wenn**) und **Werte aus** (siehe [die Workflow-Datei](file.html#run-settings)).
 3. **Wohin er führt**: der Knoten, nach dem er läuft, und wann.
 
 **Erstellen** fügt den Knoten in das YAML ein.

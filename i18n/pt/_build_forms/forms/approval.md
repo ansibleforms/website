@@ -32,8 +32,7 @@ Um ponto de aprovação coloca a tarefa em pausa no sítio onde está no formul�
 
 ## Aprovar a sua própria tarefa
 
-A partir da 7.3.0, o utilizador que lançou uma tarefa não a pode aprovar, mesmo que tenha uma das funções da aprovação, pelo que é precisa uma segunda pessoa; um administrador pode sempre aprovar, incluindo as suas próprias tarefas.
-Quem lançou a tarefa pode ainda assim rejeitá-la (retirá-la). Defina `allowSelf: true` quando essa pessoa também a puder aprovar, por exemplo num formulário de teste:
+A partir da 7.3.0, o utilizador que lançou uma tarefa não a pode aprovar, mesmo que tenha uma das funções da aprovação, pelo que é precisa uma segunda pessoa; um administrador pode sempre aprovar, incluindo as suas próprias tarefas. Quem lançou a tarefa pode ainda assim rejeitá-la (retirá-la). Defina `allowSelf: true` quando essa pessoa também a puder aprovar, por exemplo num formulário de teste:
 
 ```yaml
 approval:

@@ -49,17 +49,11 @@ Om meer gebruikers te bedienen, of het verlies van één node te overleven, spli
 
 De nodes stemmen met elkaar af via de database en een gedeeld volume:
 
-* **De database** : de jobs, de workervergrendeling, de designer-vergrendeling, de lijst met nodes, de runnerleases (welke controller-node de
-  socket van elke runner vasthoudt) en de wijzigingsberichten die de caches van elke node actueel houden. Een referentie, een runner of een planning die
-  op één node is bewerkt, geldt binnen 5 seconden op alle nodes
-* **Het persistente volume** (`/app/dist/persistent`) : formulieren, de configuratie, repositories, uploads, back-ups en de beheerde `.env`.
-  Elke controller-node en de worker koppelen hetzelfde volume, met lees- en schrijfrechten
+* **De database** : de jobs, de workervergrendeling, de designer-vergrendeling, de lijst met nodes, de runnerleases (welke controller-node de socket van elke runner vasthoudt) en de wijzigingsberichten die de caches van elke node actueel houden. Een referentie, een runner of een planning die op één node is bewerkt, geldt binnen 5 seconden op alle nodes
+* **Het persistente volume** (`/app/dist/persistent`) : formulieren, de configuratie, repositories, uploads, back-ups en de beheerde `.env`. Elke controller-node en de worker koppelen hetzelfde volume, met lees- en schrijfrechten
 * **De ssh-map** (`/home/node/.ssh`) : de sleutel en de known hosts voor git over ssh; de worker maakt de sleutel bij zijn eerste start aan
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : hetzelfde op elke controller-node, anders wordt een token dat door
-  de ene node is ondertekend door de volgende geweigerd. Een controller-node weigert zonder dit geheim te starten
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : hetzelfde op elke controller-node en worker, anders kan een
-  referentie die door de ene is opgeslagen door de andere niet worden gelezen. Een runner in een socketmodus leest het nooit; alleen een Node-runner in de verouderde databasemodus
-  die zichzelf registreert, heeft het nodig
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : hetzelfde op elke controller-node, anders wordt een token dat door de ene node is ondertekend door de volgende geweigerd. Een controller-node weigert zonder dit geheim te starten
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : hetzelfde op elke controller-node en worker, anders kan een referentie die door de ene is opgeslagen door de andere niet worden gelezen. Een runner in een socketmodus leest het nooit; alleen een Node-runner in de verouderde databasemodus die zichzelf registreert, heeft het nodig
 
 Geef elke container ook dezelfde databasegebruiker: een wachtende worker kan de sessie van een dode worker alleen beëindigen als het zijn eigen sessie is.
 
@@ -89,12 +83,9 @@ Upgrade **eerst de worker**, daarna de controller-nodes. De worker patcht het sc
 
 Een paar dingen blijven bij één node:
 
-* **De chat-assistent** bewaart zijn gesprekken in het geheugen van één controller-node: gebruik sticky sessions op de load balancer (nginx
-  `ip_hash`), of één enkele controller-node
-* **Logs** blijven in elke container. Zet [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) buiten het gedeelde volume, omdat meerdere
-  processen die één bestand roteren regels verliezen. De logviewer toont het log van de node die antwoordt, dus verzamel de logs centraal
-* **Instellingen** die op de instellingenpagina's worden gewijzigd, worden naar de beheerde `.env` op het gedeelde volume geschreven en gelden op elke node; de instellingen
-  die een herstart vereisen, vereisen die op elke node
+* **De chat-assistent** bewaart zijn gesprekken in het geheugen van één controller-node: gebruik sticky sessions op de load balancer (nginx `ip_hash`), of één enkele controller-node
+* **Logs** blijven in elke container. Zet [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) buiten het gedeelde volume, omdat meerdere processen die één bestand roteren regels verliezen. De logviewer toont het log van de node die antwoordt, dus verzamel de logs centraal
+* **Instellingen** die op de instellingenpagina's worden gewijzigd, worden naar de beheerde `.env` op het gedeelde volume geschreven en gelden op elke node; de instellingen die een herstart vereisen, vereisen die op elke node
 
 ---
 

@@ -23,8 +23,7 @@ Editar formulários e mantê-los em git
 
 ## Designer incorporado
 
-Edite formulários, categorias, constantes, ficheiros de variáveis, playbooks, inventários e workflows, cada um como YAML, com campos (Visual)
-e como pré-visualização. As páginas do [Designer](../designer/) descrevem cada secção.
+Edite formulários, categorias, constantes, ficheiros de variáveis, playbooks, inventários e workflows, cada um como YAML, com campos (Visual) e como pré-visualização. As páginas do [Designer](../designer/) descrevem cada secção.
 
 ![Designer incorporado](../assets/screenshots/designer.jpg)
 

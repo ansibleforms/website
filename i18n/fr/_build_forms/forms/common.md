@@ -14,8 +14,7 @@ Les propriétés partagées par tous les types de formulaire
 
 ---
 
-Ces propriétés s'appliquent à **tous les types de formulaire** : `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (obsolète) et `subform`.
+Ces propriétés s'appliquent à **tous les types de formulaire** : `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (obsolète) et `subform`.
 
 Toutes les autres propriétés sont propres à un type et documentées sur la page du type de formulaire concerné.
 

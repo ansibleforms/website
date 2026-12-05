@@ -75,12 +75,7 @@ spec:
 ```
 
 {: .note }
-> **Un pod, sin `AF_ROLE`.** Este pod ejecuta la aplicación web y el worker en un solo proceso. Las programaciones, la copia de seguridad
-> nocturna y el resto del trabajo en segundo plano se ejecutan solo en el proceso que tiene el bloqueo del worker en la base de datos, el bloqueo
-> del diseñador es una tabla de la base de datos, y los playbooks se ejecutan en un [runner](../rte/runner/), no en este pod. Aun así, mantén `replicas: 1` con la estrategia
-> `Recreate`: en una actualización el pod nuevo espera a que el worker parchee el esquema, y el pod antiguo conserva el
-> bloqueo del worker hasta que se detiene. Para ejecutar varios nodos web, sepáralos en nodos `AF_ROLE=controller` y un worker, como
-> describe [Escalado](../production/scaling.html).
+> **Un pod, sin `AF_ROLE`.** Este pod ejecuta la aplicación web y el worker en un solo proceso. Las programaciones, la copia de seguridad nocturna y el resto del trabajo en segundo plano se ejecutan solo en el proceso que tiene el bloqueo del worker en la base de datos, el bloqueo del diseñador es una tabla de la base de datos, y los playbooks se ejecutan en un [runner](../rte/runner/), no en este pod. Aun así, mantén `replicas: 1` con la estrategia `Recreate`: en una actualización el pod nuevo espera a que el worker parchee el esquema, y el pod antiguo conserva el bloqueo del worker hasta que se detiene. Para ejecutar varios nodos web, sepáralos en nodos `AF_ROLE=controller` y un worker, como describe [Escalado](../production/scaling.html).
 
 `ENCRYPTION_SECRET` debe estar definido antes de introducir ninguna credencial. Una vez que las credenciales vienen de la semilla, la base de datos es en la práctica una caché, así que rotarla significa volver a aplicar la semilla en lugar de volver a introducirlo todo a mano.
 

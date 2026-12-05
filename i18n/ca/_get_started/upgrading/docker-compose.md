@@ -28,13 +28,7 @@ Prepara l'actualització de manera que puguis tornar enrere si alguna cosa va ma
 * **Fes una còpia de seguretat** a **Configuració → Còpies de seguretat**. La versió nova actualitza l'esquema de la base de dades en el primer inici.
 * **Llegeix el [registre de canvis](../changelog)** de les versions entre la teva i la nova.
 * **Passes a una versió major nova?** Segueix primer [Actualitzar a la v7](../upgrade-7.html).
-* **Véns de la 6.5?** El projecte 6.x, a la seva branca `v6`, no té contenidor `rte`. Actualitza la teva còpia del projecte a
-  la seva branca `main`, conservant la configuració del teu `.env` i la teva carpeta `data`, perquè `docker-compose.yml` tingui el servei
-  `rte`. Aquest fitxer compose defineix `CONFIG_SEED_PATH`, i una carpeta `data` de la 6.x no té `seed.yaml`: copia `data/seed.yaml` del
-  repositori, i afegeix `RTE_TOKEN` (com a mínim 16 caràcters) al teu `.env`, tal com el té el `.env` del repositori. Sense això l'aplicació
-  es nega a iniciar-se. Les imatges de la 7 s'executen amb l'uid 1000 en lloc de root: dona una vegada la carpeta `data` a aquest usuari, deixant els fitxers de MySQL
-  a MySQL, amb `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
-  La carpeta `data/ssh` ara es munta a `/home/node/.ssh` en lloc de `/root/.ssh`.
+* **Véns de la 6.5?** El projecte 6.x, a la seva branca `v6`, no té contenidor `rte`. Actualitza la teva còpia del projecte a la seva branca `main`, conservant la configuració del teu `.env` i la teva carpeta `data`, perquè `docker-compose.yml` tingui el servei `rte`. Aquest fitxer compose defineix `CONFIG_SEED_PATH`, i una carpeta `data` de la 6.x no té `seed.yaml`: copia `data/seed.yaml` del repositori, i afegeix `RTE_TOKEN` (com a mínim 16 caràcters) al teu `.env`, tal com el té el `.env` del repositori. Sense això l'aplicació es nega a iniciar-se. Les imatges de la 7 s'executen amb l'uid 1000 en lloc de root: dona una vegada la carpeta `data` a aquest usuari, deixant els fitxers de MySQL a MySQL, amb `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. La carpeta `data/ssh` ara es munta a `/home/node/.ssh` en lloc de `/root/.ssh`.
 * **Véns de la 7.2?** Actualitza `docker-compose.yml` i `data/seed.yaml` alhora: consulta primer [De la 7.2 a la 7.3](#from-72-to-73).
 * **Véns de la 7.8?** El runner executa cada tasca en un contenidor propi: consulta [De la 7.8 a la 7.9](#from-78-to-79).
 

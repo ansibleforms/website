@@ -46,13 +46,8 @@ Entrambi sono disattivati per impostazione predefinita: gli agenti vedono ogni m
 
 **Impostazioni > Connessioni > MCP** contiene le impostazioni del server MCP in due schede.
 
-- **Generale** ha i tre interruttori, `ENABLE_MCP`, `MCP_READ_ONLY` e `MCP_CHAT_FORMS_ONLY`, salvati con **Salva**. Gli altri due
-  si possono modificare solo mentre il server MCP è attivo.
-- **Configurazione del client** mostra l'**Endpoint**, con un pulsante per copiarlo, e una configurazione pronta per **Claude Code**
-  (`.mcp.json`, o un comando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, che chiede
-  il token al primo avvio del server) e **Codex** (`~/.codex/config.toml`, con il token nella variabile d'ambiente
-  `ANSIBLEFORMS_TOKEN`). Ognuna ha il suo pulsante di copia; sostituisci `<your-token>` con un tuo token, creato
-  con il link **Crea un token**.
+- **Generale** ha i tre interruttori, `ENABLE_MCP`, `MCP_READ_ONLY` e `MCP_CHAT_FORMS_ONLY`, salvati con **Salva**. Gli altri due si possono modificare solo mentre il server MCP è attivo.
+- **Configurazione del client** mostra l'**Endpoint**, con un pulsante per copiarlo, e una configurazione pronta per **Claude Code** (`.mcp.json`, o un comando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, che chiede il token al primo avvio del server) e **Codex** (`~/.codex/config.toml`, con il token nella variabile d'ambiente `ANSIBLEFORMS_TOKEN`). Ognuna ha il suo pulsante di copia; sostituisci `<your-token>` con un tuo token, creato con il link **Crea un token**.
 
 L'endpoint è costruito dall'URL dell'app (**Impostazioni > URL**) quando è impostato, altrimenti dall'indirizzo del browser.
 
@@ -70,12 +65,8 @@ Ottienine uno nel modo abituale (`POST /api/v2/auth/login`, o i flussi OIDC / En
 
 Anche i ruoli dell'utente devono consentire il server MCP, tramite l'[opzione di ruolo](../repositories/roles.html#role-options) `allowMcp`. Quando nessun ruolo dell'utente la imposta, segue `allowChat`, che è attiva per impostazione predefinita. Un utente a cui è negato riceve `403` su ogni richiesta.
 
-- **Un backend di chat** fa accedere l'utente da sé, conserva il refresh token e passa l'access
-  token a ogni chiamata MCP.
-- **Un client IDE** ha bisogno di un token che duri abbastanza da poter essere configurato una sola volta. Con un ruolo
-  che ha l'opzione `allowApiTokens`, creane uno in
-  [Profilo > Token API](../profile/api-token.html), o accedi con `?expiryDays=<n>` nell'URL
-  di login per un token valido quel numero di giorni.
+- **Un backend di chat** fa accedere l'utente da sé, conserva il refresh token e passa l'access token a ogni chiamata MCP.
+- **Un client IDE** ha bisogno di un token che duri abbastanza da poter essere configurato una sola volta. Con un ruolo che ha l'opzione `allowApiTokens`, creane uno in [Profilo > Token API](../profile/api-token.html), o accedi con `?expiryDays=<n>` nell'URL di login per un token valido quel numero di giorni.
 
 Per collegare un agente di programmazione con un token del genere:
 

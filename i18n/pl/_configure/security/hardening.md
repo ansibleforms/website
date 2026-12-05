@@ -23,12 +23,9 @@ Konto admina, limity logowania, baza danych, wyrażenia, dane zadań, polityka p
 
 Lokalne konto admina jest tworzone przy pierwszym uruchomieniu z [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), którego wartość domyślna to `AnsibleForms!123`.
 
-* Logowanie publicznym hasłem domyślnym `AnsibleForms!123` wymusza najpierw jego zmianę: do tego czasu serwer odpowiada
-  na każde żądanie poza zmianą hasła kodem `403` (kod `password_change_required`), a przeglądarka pokazuje
-  stronę zmiany hasła, której nie da się zamknąć. Nowe hasło nie może być ponownie domyślnym.
+* Logowanie publicznym hasłem domyślnym `AnsibleForms!123` wymusza najpierw jego zmianę: do tego czasu serwer odpowiada na każde żądanie poza zmianą hasła kodem `403` (kod `password_change_required`), a przeglądarka pokazuje stronę zmiany hasła, której nie da się zamknąć. Nowe hasło nie może być ponownie domyślnym.
 * `ADMIN_PASSWORD` jest odczytywane tylko przy pierwszym tworzeniu konta: ustaw własną wartość przed pierwszym uruchomieniem.
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` resetuje hasło do `ADMIN_PASSWORD` przy każdym
-  uruchomieniu. Używaj tego tylko do odzyskania utraconego hasła, potem usuń zmienną i uruchom ponownie.
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` resetuje hasło do `ADMIN_PASSWORD` przy każdym uruchomieniu. Używaj tego tylko do odzyskania utraconego hasła, potem usuń zmienną i uruchom ponownie.
 * Najpierw ustaw dwa główne sekrety: zobacz [Sekrety i szyfrowanie](secrets.html).
 * Gdy logowanie przez LDAP lub SSO działa, zostaw lokalnego admina tylko na sytuacje awaryjne, z długim hasłem przechowywanym w Twoim sejfie.
 
@@ -57,25 +54,16 @@ Lokalne hasło ustawiane przez aplikację, dla nowego użytkownika, przez admina
 
 AnsibleForms przechowuje każde poświadczenie i zadanie w swojej bazie danych MySQL, więc trzymaj tę bazę danych poza siecią:
 
-* Projekt docker-compose publikuje MySQL na hoście (`MYSQLDB_LOCAL_PORT`, `3306`) i jest dostarczany z hasłem root
-  `AnsibleForms!123`. Usuń to mapowanie portu lub powiąż je z `127.0.0.1` i zmień hasło.
-* Łącz się dedykowanym kontem zamiast `root`, ustawionym w [`DB_USER`](../customization/server.html#env_DB_USER) i
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Potrzebuje ono uprawnień tylko do schematu `AnsibleForms`:
+* Projekt docker-compose publikuje MySQL na hoście (`MYSQLDB_LOCAL_PORT`, `3306`) i jest dostarczany z hasłem root `AnsibleForms!123`. Usuń to mapowanie portu lub powiąż je z `127.0.0.1` i zmień hasło.
+* Łącz się dedykowanym kontem zamiast `root`, ustawionym w [`DB_USER`](../customization/server.html#env_DB_USER) i [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Potrzebuje ono uprawnień tylko do schematu `AnsibleForms`:
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  Obejmuje to tworzenie schematu (łącznie z `CREATE DATABASE`), łatanie go przy aktualizacjach oraz
-  [kopie zapasowe](../production/backups.html) i przywracanie, które działają jako ten sam użytkownik: zrzut jest wykonywany z
-  `--no-tablespaces`, więc żadne globalne uprawnienie, takie jak `PROCESS`, nie jest potrzebne. Tam, gdzie to możliwe, zastąp `%` adresem
-  aplikacji. Użytkownik z uprawnieniami do każdej bazy danych, jak `root`, zamienia lukę w aplikacji w
-  lukę w całym serwerze baz danych: strona **Stan** ostrzega o tym w teście **Użytkownik bazy danych**, a dziennik
-  przy każdym starcie.
-* Ustaw [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) na `0`, gdy schemat już istnieje.
-  Tworzenie schematu najpierw usuwa każdą tabelę; przy `0` nie może go uruchomić ani bootstrap przy starcie, ani endpoint
-  `/api/v2/schema`.
+  Obejmuje to tworzenie schematu (łącznie z `CREATE DATABASE`), łatanie go przy aktualizacjach oraz [kopie zapasowe](../production/backups.html) i przywracanie, które działają jako ten sam użytkownik: zrzut jest wykonywany z `--no-tablespaces`, więc żadne globalne uprawnienie, takie jak `PROCESS`, nie jest potrzebne. Tam, gdzie to możliwe, zastąp `%` adresem aplikacji. Użytkownik z uprawnieniami do każdej bazy danych, jak `root`, zamienia lukę w aplikacji w lukę w całym serwerze baz danych: strona **Stan** ostrzega o tym w teście **Użytkownik bazy danych**, a dziennik przy każdym starcie.
+* Ustaw [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) na `0`, gdy schemat już istnieje. Tworzenie schematu najpierw usuwa każdą tabelę; przy `0` nie może go uruchomić ani bootstrap przy starcie, ani endpoint `/api/v2/schema`.
 
 ---
 
@@ -85,8 +73,7 @@ Wyrażenia serwerowe działają na serwerze dla każdego zalogowanego użytkowni
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) : `strict` lub `paranoid`, nigdy `legacy`, które pozwala użytkownikom uruchamiać kod serwera.
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) : hosty, do których wyrażenia REST nie mogą docierać, np. `169.254.169.254,127.0.0.0/8`.
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : gdy jest ustawiona, wyrażenia REST mogą docierać
-  tylko do tych hostów i zakresów. Lista zabronionych wygrywa z nią.
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : gdy jest ustawiona, wyrażenia REST mogą docierać tylko do tych hostów i zakresów. Lista zabronionych wygrywa z nią.
 
 Obie listy obejmują tylko funkcje pomocnicze REST samego AnsibleForms; playbooki działają poza nimi i nie są filtrowane.
 
@@ -98,11 +85,8 @@ Od wersji 7.3.0 funkcje pomocnicze REST sprawdzają certyfikat endpointu, jak ka
 
 Extravars i wynik zadań są przechowywane w bazie danych i pokazywane każdemu, kto widzi zadanie:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars, których klucz pasuje, są
-  pokazywane jako `********`. Domyślnie `password|secret|token`; pola haseł są zawsze maskowane. Rozszerz je o
-  nazwy używane przez Twoje formularze, np. `password|secret|token|apikey|passphrase`.
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : przycina obiekt `ansibleforms_user`
-  wysyłany z każdym zadaniem, który w przeciwnym razie zawiera całe członkostwo użytkownika w grupach.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars, których klucz pasuje, są pokazywane jako `********`. Domyślnie `password|secret|token`; pola haseł są zawsze maskowane. Rozszerz je o nazwy używane przez Twoje formularze, np. `password|secret|token|apikey|passphrase`.
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : przycina obiekt `ansibleforms_user` wysyłany z każdym zadaniem, który w przeciwnym razie zawiera całe członkostwo użytkownika w grupach.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) ukrywa tylko hałaśliwe taski; sekrety ukrywaj przez `no_log`.
 
 ---
@@ -113,8 +97,7 @@ Interfejs jest udostępniany z nagłówkiem Content-Security-Policy, który ogra
 
 * Skrypty pochodzą wyłącznie z samej aplikacji, więc skrypt wstrzyknięty do strony się nie uruchomi.
 * Żadna inna witryna nie może wyświetlać interfejsu w ramce.
-* Pozwala na to, czego potrzebuje aplikacja: lokalne wyrażenia formularzy obliczane w przeglądarce (`'unsafe-eval'`), style
-  inline, obrazy z dowolnego URL (obrazy formularzy i kategorii) oraz workery edytora kodu.
+* Pozwala na to, czego potrzebuje aplikacja: lokalne wyrażenia formularzy obliczane w przeglądarce (`'unsafe-eval'`), style inline, obrazy z dowolnego URL (obrazy formularzy i kategorii) oraz workery edytora kodu.
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) domyślnie ma wartość `1` i tak powinno zostać. Przy `0` polityka jest wysyłana jako `Content-Security-Policy-Report-Only`: konsola przeglądarki wyświetla, co by zablokowała, i nic nie jest blokowane. Używaj `0` tylko dla konfiguracji, która jeszcze nie działa z polityką, np. reverse proxy, które wstrzykuje własny skrypt. Zmiana na stronie ustawień działa bez restartu.
 
@@ -125,8 +108,7 @@ Interfejs jest udostępniany z nagłówkiem Content-Security-Policy, który ogra
 Administratorzy mogą zmieniać dużą część konfiguracji z przeglądarki. Zawęź to, gdy konfiguracja jest przechowywana gdzie indziej:
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` : ustawienia tylko do odczytu, dla [zarządzanego środowiska](../seed/environment-and-audit.html).
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : usuwa wbudowanego projektanta, gdy formularze
-  są utrzymywane w gicie.
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : usuwa wbudowanego projektanta, gdy formularze są utrzymywane w gicie.
 
 ---
 
@@ -134,10 +116,8 @@ Administratorzy mogą zmieniać dużą część konfiguracji z przeglądarki. Za
 
 Te funkcje są domyślnie wyłączone. Włączaj je tylko wtedy, gdy z nich korzystasz; zmiana na stronie ustawień działa bez restartu:
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : udostępnia [serwer MCP](../mcp/) pod `/api/v2/mcp`,
-  dzięki czemu klienci MCP mogą uruchamiać formularze tokenem użytkownika.
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : [asystent czatu](../chat/). Definicje formularzy
-  i wypełniane wartości są wysyłane do skonfigurowanego dostawcy modelu.
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : udostępnia [serwer MCP](../mcp/) pod `/api/v2/mcp`, dzięki czemu klienci MCP mogą uruchamiać formularze tokenem użytkownika.
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : [asystent czatu](../chat/). Definicje formularzy i wypełniane wartości są wysyłane do skonfigurowanego dostawcy modelu.
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) działa odwrotnie: domyślnie ma wartość `enforce`, więc serwer odrzuca uruchomienie, którego wartości łamią reguły formularza, także uruchomienia przez REST API. Zostaw tak: `log` tylko zapisuje w dzienniku to, co zostałoby odrzucone, a `off` niczego nie sprawdza, zobacz [Walidacja uruchomień](../launch-validation/).
 

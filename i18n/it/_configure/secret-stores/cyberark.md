@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Chiavi ammesse: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` passa il resto del riferimento come query CCP nativa, con `QueryFormat=Exact`
-  a meno che tu non lo imposti diversamente.
+- Chiavi ammesse: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` passa il resto del riferimento come query CCP nativa, con `QueryFormat=Exact` a meno che tu non lo imposti diversamente.
 - Un `AppID` nel riferimento viene ignorato: si usa sempre l'AppID dell'archivio.
-- La password dell'account (`Content`) diventa la password; `UserName`, `Address`, `Port` e
-  `Database` compilano utente, host, porta e nome del database.
+- La password dell'account (`Content`) diventa la password; `UserName`, `Address`, `Port` e `Database` compilano utente, host, porta e nome del database.
 
 ---
 
 ## Scrivere le credenziali
 
-Da 7.6.0 utente e password di una credenziale possono essere scritti in CyberArk al **Salvataggio** (vedi [Scrivere le credenziali](./#writing-credentials)).
-Il CCP legge soltanto, quindi AnsibleForms scrive tramite l'API REST del PVWA, con una credenziale propria.
+Da 7.6.0 utente e password di una credenziale possono essere scritti in CyberArk al **Salvataggio** (vedi [Scrivere le credenziali](./#writing-credentials)). Il CCP legge soltanto, quindi AnsibleForms scrive tramite l'API REST del PVWA, con una credenziale propria.
 
 Attiva **Consenti la scrittura** nelle **Opzioni** dell'archivio, poi compila:
 

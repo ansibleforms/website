@@ -23,8 +23,7 @@ Editar formularios y guardarlos en git
 
 ## Diseñador integrado
 
-Edita formularios, categorías, constantes, archivos de variables, playbooks, inventories y workflows, cada uno como YAML, con campos (Visual)
-y como vista previa. Las páginas del [Diseñador](../designer/) describen cada sección.
+Edita formularios, categorías, constantes, archivos de variables, playbooks, inventories y workflows, cada uno como YAML, con campos (Visual) y como vista previa. Las páginas del [Diseñador](../designer/) describen cada sección.
 
 ![Diseñador integrado](../assets/screenshots/designer.jpg)
 

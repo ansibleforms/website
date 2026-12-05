@@ -75,12 +75,7 @@ spec:
 ```
 
 {: .note }
-> **Um pod, com `AF_ROLE` por definir.** Este pod corre a aplicação web e o worker num só processo. Os agendamentos, a cópia de segurança
-> noturna e o resto do trabalho em segundo plano só correm no processo que detém o bloqueio do worker na base de dados, o bloqueio do designer
-> é uma tabela da base de dados, e os playbooks correm num [runner](../rte/runner/), não neste pod. Mantenha mesmo assim `replicas: 1` com a estratégia
-> `Recreate`: numa atualização, o pod novo espera que o worker atualize o esquema, e o pod antigo mantém o
-> bloqueio do worker até parar. Para correr vários nós web, divida-os em nós `AF_ROLE=controller` e um worker, como descreve
-> [Escalabilidade](../production/scaling.html).
+> **Um pod, com `AF_ROLE` por definir.** Este pod corre a aplicação web e o worker num só processo. Os agendamentos, a cópia de segurança noturna e o resto do trabalho em segundo plano só correm no processo que detém o bloqueio do worker na base de dados, o bloqueio do designer é uma tabela da base de dados, e os playbooks correm num [runner](../rte/runner/), não neste pod. Mantenha mesmo assim `replicas: 1` com a estratégia `Recreate`: numa atualização, o pod novo espera que o worker atualize o esquema, e o pod antigo mantém o bloqueio do worker até parar. Para correr vários nós web, divida-os em nós `AF_ROLE=controller` e um worker, como descreve [Escalabilidade](../production/scaling.html).
 
 `ENCRYPTION_SECRET` tem de estar definida antes de qualquer credencial ser introduzida. Quando as credenciais vêm do seed, a base de dados passa na prática a ser uma cache, por isso rodá-la significa voltar a aplicar o seed em vez de voltar a introduzir tudo à mão.
 

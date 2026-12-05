@@ -14,8 +14,7 @@ Właściwości wspólne dla wszystkich typów formularzy
 
 ---
 
-Te właściwości dotyczą **wszystkich typów formularzy**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (przestarzały) i `subform`.
+Te właściwości dotyczą **wszystkich typów formularzy**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (przestarzały) i `subform`.
 
 Wszystkie pozostałe właściwości zależą od typu i są opisane na stronie odpowiedniego typu formularza.
 

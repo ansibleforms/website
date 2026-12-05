@@ -73,10 +73,8 @@ Un runner disattivato resta nella lista con le sue impostazioni, ma nessun job v
 
 Dalla 7.3.0, un runner AnsibleForms in una modalità socket (`outbound` o `inbound`) che il controller non conosce ancora chiede di unirsi. Si presenta con il proprio `RTE_TOKEN` e il suo `RTE_NAME`: un runner in uscita quando contatta il controller la prima volta, uno in entrata nella sua unica chiamata di registrazione. Senza un join token, il controller allora:
 
-1. Salva l'`RTE_TOKEN` del runner in una nuova credenziale di tipo AnsibleForms chiamata `<name>-rte` (con un numero aggiunto quando quel nome
-   è già in uso), e per un runner in entrata il suo indirizzo, `RTE_URL`
-2. Aggiunge un runner chiamato come `RTE_NAME`, tipo AnsibleForms, nella sua modalità, che accede con quella credenziale, contrassegnato come
-   **In attesa di approvazione** e disattivato. La sua descrizione indica l'host da cui ha fatto la richiesta
+1. Salva l'`RTE_TOKEN` del runner in una nuova credenziale di tipo AnsibleForms chiamata `<name>-rte` (con un numero aggiunto quando quel nome è già in uso), e per un runner in entrata il suo indirizzo, `RTE_URL`
+2. Aggiunge un runner chiamato come `RTE_NAME`, tipo AnsibleForms, nella sua modalità, che accede con quella credenziale, contrassegnato come **In attesa di approvazione** e disattivato. La sua descrizione indica l'host da cui ha fatto la richiesta
 
 Un runner in uscita resta connesso mentre attende, ma non riceve job. Il controller non contatta uno in entrata finché non è approvato. Entrambi registrano che attendono l'approvazione di un admin in **Connessioni > Runner**, con l'impronta del loro token.
 

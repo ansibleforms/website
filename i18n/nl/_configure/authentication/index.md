@@ -40,10 +40,8 @@ Integraties die de tokens van hun gebruikers van een OpenID Connect-provider heb
 
 De aanmeldpagina heeft een formulier voor gebruikersnaam en wachtwoord, plus één knop per ingeschakelde single sign-on-provider:
 
-- **Gebruikersnaam en wachtwoord** worden eerst gecontroleerd tegen de lokale gebruikers. Alleen als geen enkele lokale gebruiker die naam heeft, en LDAP
-  is ingeschakeld, wordt de directory geprobeerd. Een lokale gebruiker met een verkeerd wachtwoord wordt geweigerd zonder LDAP te raadplegen.
-- **De knoppen voor Entra ID en OpenID** verschijnen onder **Aanmelden** wanneer zo'n provider is ingeschakeld. Ze sturen de browser naar
-  de provider en weer terug; er bereikt geen wachtwoord AnsibleForms.
+- **Gebruikersnaam en wachtwoord** worden eerst gecontroleerd tegen de lokale gebruikers. Alleen als geen enkele lokale gebruiker die naam heeft, en LDAP is ingeschakeld, wordt de directory geprobeerd. Een lokale gebruiker met een verkeerd wachtwoord wordt geweigerd zonder LDAP te raadplegen.
+- **De knoppen voor Entra ID en OpenID** verschijnen onder **Aanmelden** wanneer zo'n provider is ingeschakeld. Ze sturen de browser naar de provider en weer terug; er bereikt geen wachtwoord AnsibleForms.
 
 Er is steeds maar één Entra ID-provider en één OIDC-provider tegelijk ingeschakeld: als je er een inschakelt, worden de andere van hetzelfde type uitgeschakeld. Een mislukte aanmelding met gebruikersnaam en wachtwoord toont altijd hetzelfde algemene bericht; de reden staat in het serverlog en het auditlogboek.
 

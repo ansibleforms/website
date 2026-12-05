@@ -23,12 +23,9 @@ translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 
 ローカルの管理者アカウントは、初回起動時に [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) と [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD) から作成されます。後者の既定値は `AnsibleForms!123` です。
 
-* 公開されている既定のパスワード `AnsibleForms!123` でサインインした場合は、まずそれを変更する必要があります。変更するまで、サーバーは
-  パスワードの変更以外のすべてのリクエストに `403` （コード `password_change_required` ）を返し、ブラウザーには閉じられない
-  パスワード変更ページが表示されます。新しいパスワードを再び既定値にすることはできません。
+* 公開されている既定のパスワード `AnsibleForms!123` でサインインした場合は、まずそれを変更する必要があります。変更するまで、サーバーはパスワードの変更以外のすべてのリクエストに `403` （コード `password_change_required` ）を返し、ブラウザーには閉じられないパスワード変更ページが表示されます。新しいパスワードを再び既定値にすることはできません。
 * `ADMIN_PASSWORD` が読み込まれるのは、アカウントが最初に作成されるときだけです。初回起動の前に独自の値を設定してください。
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` は、起動のたびにパスワードを `ADMIN_PASSWORD` にリセットします。
-  紛失したパスワードの回復にだけ使い、その後は設定を外して再起動してください。
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` は、起動のたびにパスワードを `ADMIN_PASSWORD` にリセットします。紛失したパスワードの回復にだけ使い、その後は設定を外して再起動してください。
 * 最初に二つのマスターシークレットを設定してください。 [シークレットと暗号化](secrets.html) を参照してください。
 * LDAP または SSO でのサインインが機能したら、ローカル管理者は緊急時専用とし、長いパスワードを保管庫に保存してください。
 
@@ -57,24 +54,16 @@ translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 
 AnsibleForms はすべての認証情報とジョブを MySQL データベースに保持するので、そのデータベースはネットワークから切り離してください。
 
-* docker-compose プロジェクトは MySQL をホストに公開し（ `MYSQLDB_LOCAL_PORT` 、 `3306` ）、root パスワード `AnsibleForms!123` が
-  設定された状態で提供されます。そのポートマッピングを削除するか `127.0.0.1` にバインドし、パスワードを変更してください。
-* `root` ではなく専用のアカウントで接続し、 [`DB_USER`](../customization/server.html#env_DB_USER) と
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD) に設定してください。必要なのは `AnsibleForms` スキーマに対する権限だけです。
+* docker-compose プロジェクトは MySQL をホストに公開し（ `MYSQLDB_LOCAL_PORT` 、 `3306` ）、root パスワード `AnsibleForms!123` が設定された状態で提供されます。そのポートマッピングを削除するか `127.0.0.1` にバインドし、パスワードを変更してください。
+* `root` ではなく専用のアカウントで接続し、 [`DB_USER`](../customization/server.html#env_DB_USER) と [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD) に設定してください。必要なのは `AnsibleForms` スキーマに対する権限だけです。
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  これで、スキーマの作成（ `CREATE DATABASE` を含む）、アップグレード時のパッチ、そして同じユーザーで実行される
-  [バックアップ](../production/backups.html) とリストアがまかなえます。ダンプは `--no-tablespaces` で取られるので、
-  `PROCESS` のようなサーバー全体の権限は不要です。可能であれば `%` をアプリケーションのアドレスに置き換えてください。 `root` のように
-  すべてのデータベースに対する権限を持つユーザーを使うと、アプリケーションの穴がデータベースサーバー全体の穴になります。
-  **ステータス** ページはその **データベースユーザー** チェックで、ログは起動のたびに、これについて警告します。
-* スキーマができたら、 [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) を `0` に設定してください。
-  スキーマの作成では最初にすべてのテーブルが削除されます。 `0` にすると、起動時のブートストラップも `/api/v2/schema`
-  エンドポイントもそれを実行できません。
+  これで、スキーマの作成（ `CREATE DATABASE` を含む）、アップグレード時のパッチ、そして同じユーザーで実行される [バックアップ](../production/backups.html) とリストアがまかなえます。ダンプは `--no-tablespaces` で取られるので、 `PROCESS` のようなサーバー全体の権限は不要です。可能であれば `%` をアプリケーションのアドレスに置き換えてください。 `root` のようにすべてのデータベースに対する権限を持つユーザーを使うと、アプリケーションの穴がデータベースサーバー全体の穴になります。 **ステータス** ページはその **データベースユーザー** チェックで、ログは起動のたびに、これについて警告します。
+* スキーマができたら、 [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) を `0` に設定してください。スキーマの作成では最初にすべてのテーブルが削除されます。 `0` にすると、起動時のブートストラップも `/api/v2/schema` エンドポイントもそれを実行できません。
 
 ---
 
@@ -84,8 +73,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) ： `strict` または `paranoid` 。ユーザーがサーバーのコードを実行できてしまう `legacy` は決して使わないでください。
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) ：REST 式が到達してはならないホスト。例： `169.254.169.254,127.0.0.0/8` 。
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) ：設定すると、REST 式が到達できるのは
-  これらのホストと範囲だけになります。拒否リストのほうが優先されます。
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) ：設定すると、REST 式が到達できるのはこれらのホストと範囲だけになります。拒否リストのほうが優先されます。
 
 どちらのリストも AnsibleForms 自身の REST ヘルパー関数だけを対象とします。プレイブックはその外で実行され、フィルターされません。
 
@@ -97,11 +85,8 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 
 ジョブの extravars と出力はデータベースに保存され、そのジョブを見られる全員に表示されます。
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) ：キーが一致する extravars は
-  `********` と表示されます。既定は `password|secret|token` で、パスワードフィールドは常にマスクされます。フォームで使っている名前で
-  拡張してください。たとえば `password|secret|token|apikey|passphrase` です。
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) ：すべてのジョブとともに送られる `ansibleforms_user`
-  オブジェクトを絞り込みます。これがないと、ユーザーのグループのメンバーシップがすべて含まれます。
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) ：キーが一致する extravars は `********` と表示されます。既定は `password|secret|token` で、パスワードフィールドは常にマスクされます。フォームで使っている名前で拡張してください。たとえば `password|secret|token|apikey|passphrase` です。
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) ：すべてのジョブとともに送られる `ansibleforms_user` オブジェクトを絞り込みます。これがないと、ユーザーのグループのメンバーシップがすべて含まれます。
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) はうるさいタスクを隠すだけです。シークレットは `no_log` で隠してください。
 
 ---
@@ -112,8 +97,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 
 * スクリプトはアプリケーション自身からのものだけなので、ページに注入されたスクリプトは実行されません。
 * ほかのサイトがインターフェースをフレームで表示することはできません。
-* アプリケーションに必要なものは許可されます。ブラウザーで評価されるフォームのローカル式（ `'unsafe-eval'` ）、インライン
-  スタイル、任意の URL の画像（フォームとカテゴリの画像）、コードエディターのワーカーです。
+* アプリケーションに必要なものは許可されます。ブラウザーで評価されるフォームのローカル式（ `'unsafe-eval'` ）、インラインスタイル、任意の URL の画像（フォームとカテゴリの画像）、コードエディターのワーカーです。
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) の既定は `1` で、そのままにしておくべきです。 `0` にすると、ポリシーは `Content-Security-Policy-Report-Only` として送られます。ブラウザーのコンソールにはブロックされるはずのものが表示され、何もブロックされません。独自のスクリプトを注入するリバースプロキシなど、まだポリシーとともに動作できない構成にだけ `0` を使ってください。設定ページでの変更は再起動なしで反映されます。
 
@@ -124,8 +108,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 管理者は、ブラウザーから設定の多くを変更できます。設定がほかの場所で管理されている場合は、これを絞り込んでください。
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` ： [管理された環境](../seed/environment-and-audit.html) 向けに、設定を読み取り専用にします。
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` ：フォームを git で管理している場合に、組み込みのデザイナーを
-  取り除きます。
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` ：フォームを git で管理している場合に、組み込みのデザイナーを取り除きます。
 
 ---
 
@@ -133,10 +116,8 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 
 これらの機能は既定でオフです。使う場合にだけオンにしてください。設定ページでの変更は再起動なしで反映されます。
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) ： `/api/v2/mcp` で [MCP サーバー](../mcp/) を提供し、
-  MCP クライアントがユーザーのトークンでフォームを起動できるようにします。
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) ： [チャットアシスタント](../chat/) 。フォームの定義と
-  入力中の値が、設定したモデルプロバイダーに送られます。
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) ： `/api/v2/mcp` で [MCP サーバー](../mcp/) を提供し、MCP クライアントがユーザーのトークンでフォームを起動できるようにします。
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) ： [チャットアシスタント](../chat/) 。フォームの定義と入力中の値が、設定したモデルプロバイダーに送られます。
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) は逆に、既定で `enforce` です。そのため、REST API を通じた起動も含め、値がフォームのルールに反する起動をサーバーは拒否します。そのままにしてください。 `log` は拒否されるはずのものをログに記録するだけで、 `off` は何も確認しません。 [起動時の検証](../launch-validation/) を参照してください。
 

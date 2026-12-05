@@ -40,11 +40,9 @@ AnsibleForms charge les formulaires depuis les emplacements suivants :
    - Les formulaires de tous les dépôts activés sont fusionnés automatiquement.
    - Dans chaque dépôt, on cherche d'abord un sous-dossier `forms/`.
    - S'il n'existe pas de sous-dossier `forms/`, la racine du dépôt est utilisée.
-   - Les formulaires créés dans le concepteur et pas encore poussés sont conservés dans un dossier de préparation
-     ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) et chargés avec eux.
+   - Les formulaires créés dans le concepteur et pas encore poussés sont conservés dans un dossier de préparation ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) et chargés avec eux.
 
-2. **DEPUIS LE DOSSIER LOCAL** : le dossier local `forms/`
-   ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quand aucun dépôt n'a « Utiliser pour les formulaires ? » activé
+2. **DEPUIS LE DOSSIER LOCAL** : le dossier local `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quand aucun dépôt n'a « Utiliser pour les formulaires ? » activé
 
 {: .warning }
 > **Remarque :** quand « Utiliser pour les formulaires ? » est activé sur plusieurs dépôts, tous leurs formulaires sont fusionnés. Les noms de formulaire doivent être uniques entre les dépôts pour éviter les conflits.
@@ -95,10 +93,8 @@ Le Designer affiche chaque copie, sa plage à côté de son nom. Une copie qui n
 Le type d'un formulaire décide du genre de [runner](../runners.html) sur lequel son job s'exécute : un runner AnsibleForms pour `ansible`, un runner AWX pour `awx`, `aap` et `ascender`, et un runner de son propre type pour `semaphore`, `rundeck` et `jenkins`.
 
 - `runner: <name>` sur le formulaire choisit un runner de ce type par son nom ; sans cela, le job s'exécute sur le runner par défaut du type.
-- Un runner désactivé dans **Connexions > Runners** fait échouer le job, que le formulaire le nomme ou qu'il soit celui par défaut. Le job
-  ne se rabat jamais sur un autre runner.
-- Lorsque l'un des [rôles](../repositories/roles.html#role-fields) de l'utilisateur liste `runners`, le job ne peut s'exécuter que sur un runner
-  listé par un tel rôle, sinon il est refusé. Les rôles sans cette liste ne le limitent pas, et un administrateur n'est jamais limité.
+- Un runner désactivé dans **Connexions > Runners** fait échouer le job, que le formulaire le nomme ou qu'il soit celui par défaut. Le job ne se rabat jamais sur un autre runner.
+- Lorsque l'un des [rôles](../repositories/roles.html#role-fields) de l'utilisateur liste `runners`, le job ne peut s'exécuter que sur un runner listé par un tel rôle, sinon il est refusé. Les rôles sans cette liste ne le limitent pas, et un administrateur n'est jamais limité.
 
 ---
 

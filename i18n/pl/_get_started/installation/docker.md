@@ -233,8 +233,7 @@ Gdy kontenery działają, otwórz AnsibleForms w przeglądarce:
 
 * Otwórz `http://your_ip:8000` (lub HTTPS, jeśli ustawiłeś `HTTPS=1`)
 * Zaloguj się jako `admin` / `AnsibleForms!123` (lub hasłem ustawionym przez `ADMIN_PASSWORD`) i wybierz nowe hasło
-* Sprawdź w **Połączenia > Runnery**, czy runner jest wymieniony jako `rte`, domyślny runner, i czy jego strona pokazuje
-  **Połączenie** jako **Połączony**
+* Sprawdź w **Połączenia > Runnery**, czy runner jest wymieniony jako `rte`, domyślny runner, i czy jego strona pokazuje **Połączenie** jako **Połączony**
 * Następne kroki:
   * Twórz formularze, dodając pliki YAML do folderu `forms` lub korzystając z wbudowanego projektanta
   * Dodaj swoje playbooki do folderu `playbooks` w zamontowanym folderze trwałym

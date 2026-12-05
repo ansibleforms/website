@@ -26,12 +26,9 @@ AnsibleForms は、Docker Compose、Kubernetes、ソースのいずれで実行�
 
 サーバーは各変数を、次の取得元のうちその変数を設定している最初のものから読み込みます。そのため、リストの上にある値が常に優先されます。
 
-1. **プロセスの環境** ：docker-compose の `environment:` と `env_file:` （プロジェクトの `.env` はこの方法で渡されます）、
-   Kubernetes の `env` と `envFrom` 、または `node` を起動するシェル。
-2. **`persistent/.env`** 。設定ページが書き込むファイルです（docker-compose プロジェクトでは `data/.env` 、
-   `MANAGED_ENV_PATH` で別のパスにもできます）。本番環境でも起動のたびに読み込まれ、すでに設定されている変数を上書きすることはありません。
-3. **`server/.env.<NODE_ENV>`** 。たとえば `.env.development` です。 `NODE_ENV` が `production` でない場合（または
-   `FORCE_DOTENV=1` の場合）にだけ読み込まれます。実際には、開発モードで [ソースから](../installation/from-source.html) 実行する場合です。
+1. **プロセスの環境** ：docker-compose の `environment:` と `env_file:` （プロジェクトの `.env` はこの方法で渡されます）、Kubernetes の `env` と `envFrom` 、または `node` を起動するシェル。
+2. **`persistent/.env`** 。設定ページが書き込むファイルです（docker-compose プロジェクトでは `data/.env` 、 `MANAGED_ENV_PATH` で別のパスにもできます）。本番環境でも起動のたびに読み込まれ、すでに設定されている変数を上書きすることはありません。
+3. **`server/.env.<NODE_ENV>`** 。たとえば `.env.development` です。 `NODE_ENV` が `production` でない場合（または `FORCE_DOTENV=1` の場合）にだけ読み込まれます。実際には、開発モードで [ソースから](../installation/from-source.html) 実行する場合です。
 4. **組み込みの既定値** 。各グループの表に記載されています。
 
 **設定 > 全般** の設定ページには現在有効な値が表示され、変更は `persistent/.env` に保存されます。多くの変数は保存するとすぐに反映されます。ほかの変数は保存されますが再起動が必要で、保存後にページに一覧が表示されます。プロセスの環境で設定された変数はそこでは変更できず、ページには *環境で設定されているため、ここでは変更できません。* と表示されます。`ENCRYPTION_SECRET` や `ACCESS_TOKEN_SECRET` など、ページから決して変更できない変数もいくつかあります。

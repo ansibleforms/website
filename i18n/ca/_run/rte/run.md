@@ -128,8 +128,7 @@ El diagrama mostra un sòcol per runner, l'obri qui l'obri: el controlador truca
 
 * **El servidor** : el mateix servidor Node.js que el controlador, iniciat amb `AF_ROLE=rte` (definit a la imatge) sota `tini`
 * **El que queda fora** : la interfície web, l'inici de sessió, el planificador, el worker i tots els mòduls de base de dades, que aquest rol no carrega
-* **On escolta** : al seu `PORT` (`8000`): `/live` i `/ready` per a les sondes i `/metrics` per a Prometheus, i en mode entrant el sòcol
-  al qual truca el controlador, `/rte/v1/socket`. Un runner sortint no accepta cap connexió del controlador
+* **On escolta** : al seu `PORT` (`8000`): `/live` i `/ready` per a les sondes i `/metrics` per a Prometheus, i en mode entrant el sòcol al qual truca el controlador, `/rte/v1/socket`. Un runner sortint no accepta cap connexió del controlador
 * **Python i ansible** : els aporta la capa d'imatge que triïs (vegeu [Les imatges de l'RTE](images.html#the-rte-images))
 * **L'usuari** : el servidor i tots els playbooks s'executen com a `node` (uid 1000), mai com a root
 
@@ -145,32 +144,14 @@ El runner no clona res: un repositori li arriba als fitxers d'una tasca, o al vo
 
 **La vida d'una tasca.** Els números de sota són els del diagrama, per a un formulari de playbook llançat des del navegador o l'API:
 
-1. **Llançament** : el controlador comprova el formulari i els seus valors, construeix les extravars i desa la tasca amb l'estat `running`. Un formulari amb una
-   [aprovació](../forms/approval.html) s'atura aquí fins que un aprovador l'accepta, i abans no arriba a cap runner
-2. **Tria del runner** : el controlador pren el runner que el formulari nomena amb `runner: <name>`, o si no el runner d'AnsibleForms predeterminat, i en desa el
-   nom a la tasca. Resol les credencials de la tasca a partir de la base de dades o d'un [magatzem de secrets](../secret-stores/), el seu accés d'ansible i la seva
-   contrasenya de vault, i les segella amb AES-256-GCM sota una clau derivada del token d'aquell runner i de l'id de la tasca
-3. **Lliurament** : el node del controlador que té el sòcol del runner li envia la tasca: les extravars, les opcions del formulari, els secrets segellats i
-   els hashes dels fitxers de la tasca. Qualsevol node del controlador pot llançar la tasca; el que té el sòcol l'envia en menys de dos segons. Un runner ple,
-   o un que no està connectat, fa esperar la tasca, fins a [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
-4. **Reclamació** : el runner respon `claimed`, o `refused` quan està ple, s'està aturant, no pot obrir els secrets, o la tasca arriba amb un altre
-   [contracte](images.html#the-contract) que el seu. Amb `RTE_FILES=transfer` pren els playbooks i els inventaris de la seva
-   memòria cau pel seu hash, demana al controlador un hash que no té, i els desempaqueta en una carpeta pròpia de la tasca
-5. **Inici** : a la carpeta del playbook (més el `playbookSubPath` del formulari, que ha d'existir) escriu dos fitxers: `extravars_<id>.json`
-   amb els valors del formulari i les credencials, i un d'ocult amb l'accés d'ansible. Després inicia `ansible-playbook` com a procés fill
-   seu, sense shell, en un grup de processos propi, amb `-e @` aquests fitxers, un `-i` per inventari, i els tags, el limit, el check, el
-   diff i la verbositat del formulari. La contrasenya de vault entra per stdin, mai en un fitxer ni a la línia d'ordres, i el procés s'executa com a
-   `node` amb un entorn filtrat (vegeu més avall)
-6. **Execució** : el playbook es connecta als hosts gestionats des del contenidor del runner, per ssh amb la clau i el `known_hosts` de
-   `/home/node/.ssh`, amb `sshpass` per a un accés amb contrasenya, o per les API que criden els seus mòduls. És el runner, no el controlador, qui hi ha d'arribar
-7. **Sortida i final** : el runner agrupa stdout i stderr cada mig segon o cada 64 KB, amb les credencials emmascarades, i numera cada
-   lot. Escriu cada element a l'spool de la tasca al seu disc abans d'enviar-lo: la sortida, els esdeveniments, el registre de la tasca de
-   `.joblogs/job_log_<id>.log` (cada 2 segons), l'inici i el final amb l'estat final (`success`, `failed` o `aborted`). El controlador
-   desa cada element una sola vegada i en confirma la recepció, i el runner descarta l'spool un cop desat el final. Passats
-   [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bytes en un flux (50 MB per defecte) ja no n'envia més, i
-   el playbook continua. El controlador envia llavors les [notificacions](../forms/notifications.html) del formulari
-8. **Seguiment** : el navegador mai no parla amb el runner: la pàgina del formulari torna a llegir la tasca a través del controlador cada 2 segons, i la pàgina Tasques
-   la segueix en directe a mesura que el controlador desa cada element
+1. **Llançament** : el controlador comprova el formulari i els seus valors, construeix les extravars i desa la tasca amb l'estat `running`. Un formulari amb una [aprovació](../forms/approval.html) s'atura aquí fins que un aprovador l'accepta, i abans no arriba a cap runner
+2. **Tria del runner** : el controlador pren el runner que el formulari nomena amb `runner: <name>`, o si no el runner d'AnsibleForms predeterminat, i en desa el nom a la tasca. Resol les credencials de la tasca a partir de la base de dades o d'un [magatzem de secrets](../secret-stores/), el seu accés d'ansible i la seva contrasenya de vault, i les segella amb AES-256-GCM sota una clau derivada del token d'aquell runner i de l'id de la tasca
+3. **Lliurament** : el node del controlador que té el sòcol del runner li envia la tasca: les extravars, les opcions del formulari, els secrets segellats i els hashes dels fitxers de la tasca. Qualsevol node del controlador pot llançar la tasca; el que té el sòcol l'envia en menys de dos segons. Un runner ple, o un que no està connectat, fa esperar la tasca, fins a [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
+4. **Reclamació** : el runner respon `claimed`, o `refused` quan està ple, s'està aturant, no pot obrir els secrets, o la tasca arriba amb un altre [contracte](images.html#the-contract) que el seu. Amb `RTE_FILES=transfer` pren els playbooks i els inventaris de la seva memòria cau pel seu hash, demana al controlador un hash que no té, i els desempaqueta en una carpeta pròpia de la tasca
+5. **Inici** : a la carpeta del playbook (més el `playbookSubPath` del formulari, que ha d'existir) escriu dos fitxers: `extravars_<id>.json` amb els valors del formulari i les credencials, i un d'ocult amb l'accés d'ansible. Després inicia `ansible-playbook` com a procés fill seu, sense shell, en un grup de processos propi, amb `-e @` aquests fitxers, un `-i` per inventari, i els tags, el limit, el check, el diff i la verbositat del formulari. La contrasenya de vault entra per stdin, mai en un fitxer ni a la línia d'ordres, i el procés s'executa com a `node` amb un entorn filtrat (vegeu més avall)
+6. **Execució** : el playbook es connecta als hosts gestionats des del contenidor del runner, per ssh amb la clau i el `known_hosts` de `/home/node/.ssh`, amb `sshpass` per a un accés amb contrasenya, o per les API que criden els seus mòduls. És el runner, no el controlador, qui hi ha d'arribar
+7. **Sortida i final** : el runner agrupa stdout i stderr cada mig segon o cada 64 KB, amb les credencials emmascarades, i numera cada lot. Escriu cada element a l'spool de la tasca al seu disc abans d'enviar-lo: la sortida, els esdeveniments, el registre de la tasca de `.joblogs/job_log_<id>.log` (cada 2 segons), l'inici i el final amb l'estat final (`success`, `failed` o `aborted`). El controlador desa cada element una sola vegada i en confirma la recepció, i el runner descarta l'spool un cop desat el final. Passats [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bytes en un flux (50 MB per defecte) ja no n'envia més, i el playbook continua. El controlador envia llavors les [notificacions](../forms/notifications.html) del formulari
+8. **Seguiment** : el navegador mai no parla amb el runner: la pàgina del formulari torna a llegir la tasca a través del controlador cada 2 segons, i la pàgina Tasques la segueix en directe a mesura que el controlador desa cada element
 
 **Un sòcol que cau.** El playbook continua. El runner torna a trucar (sortint), o un node del controlador hi torna a trucar (entrant), i torna a enviar el que el controlador no havia confirmat: el controlador salta el que ja havia desat, de manera que no es perd ni es desa dues vegades cap línia. Això val mentre el sòcol torni dins de [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 per defecte: el controlador escriu el heartbeat del runner només mentre el seu sòcol està obert, i quan aquest heartbeat és més antic que això el worker acaba les tasques en execució del runner com a abandonades, encara que els seus playbooks continuïn funcionant, i posa en pausa les que han desat [punts de control](../jobs/pausing.html#resuming-after-a-runner-restart). Mantén l'spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) en un volum, perquè un runner reiniciat encara enviï el que havia conservat. Un playbook que s'estava executant quan el seu runner s'ha reiniciat no pot continuar: el controlador n'acaba la tasca com a abandonada quan el runner torna sense ell.
 
@@ -316,12 +297,9 @@ L'[instal·lador](../installation/installer.html) configura un runner en un serv
 
 El runner de Node de la 7.0 a la 7.2, sense `RTE_MODE`, funciona durant tota la 7.x i s'elimina a la 8.0.0. Es diferencia dels passos de més amunt en quatre punts:
 
-* **Té la base de dades** : els seus ajustos `DB_*`, i `ENCRYPTION_SECRET` quan es registra ell mateix
-  ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
-* **El lliurament és una crida HTTP** : el controlador crida `POST <address>/rte/v1/jobs` amb el token i els secrets segellats, i el runner reclama
-  la tasca escrivint-hi el seu nom a la base de dades (passos 3 i 4)
-* **Escriu ell mateix la sortida** : a la base de dades, per lots, sense spool (pas 7). Un avortament li arriba per l'indicador d'avortament de la tasca,
-  que llegeix cada 2 segons, i per una crida `/cancel`
+* **Té la base de dades** : els seus ajustos `DB_*`, i `ENCRYPTION_SECRET` quan es registra ell mateix ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
+* **El lliurament és una crida HTTP** : el controlador crida `POST <address>/rte/v1/jobs` amb el token i els secrets segellats, i el runner reclama la tasca escrivint-hi el seu nom a la base de dades (passos 3 i 4)
+* **Escriu ell mateix la sortida** : a la base de dades, per lots, sense spool (pas 7). Un avortament li arriba per l'indicador d'avortament de la tasca, que llegeix cada 2 segons, i per una crida `/cancel`
 * **Llegeix els fitxers del volum del controlador** : necessita el mateix disc que el controlador, com amb `RTE_FILES=local`
 
 La seva pàgina no té cap dels camps de la [pestanya Configuració](../runners/runner-page.html#the-settings-tab): llegeix les seves pròpies variables. Per passar-lo a un mode de sòcol, vegeu [Modes](modes.html#database-deprecated).

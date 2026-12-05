@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- 使えるキー： `Safe` 、 `Folder` 、 `Object` 、 `UserName` 、 `Address` 、 `Database` 、 `PolicyID` 、
-  `Reason` 、 `Query` 、 `QueryFormat` 、 `ConnectionTimeout` 、 `FailRequestOnPasswordChange` 。
-- `Query=` は参照の残りをネイティブの CCP クエリとして渡します。ほかの値を設定しない限り、 `QueryFormat=Exact`
-  が使われます。
+- 使えるキー： `Safe` 、 `Folder` 、 `Object` 、 `UserName` 、 `Address` 、 `Database` 、 `PolicyID` 、 `Reason` 、 `Query` 、 `QueryFormat` 、 `ConnectionTimeout` 、 `FailRequestOnPasswordChange` 。
+- `Query=` は参照の残りをネイティブの CCP クエリとして渡します。ほかの値を設定しない限り、 `QueryFormat=Exact` が使われます。
 - 参照内の `AppID` は無視されます。常にストアの AppID が使われます。
-- アカウントのパスワード（ `Content` ）がパスワードになり、 `UserName` 、 `Address` 、 `Port` 、
-  `Database` がユーザー、ホスト、ポート、データベース名を埋めます。
+- アカウントのパスワード（ `Content` ）がパスワードになり、 `UserName` 、 `Address` 、 `Port` 、 `Database` がユーザー、ホスト、ポート、データベース名を埋めます。
 
 ---
 
 ## 認証情報の書き込み
 
-7.6.0 以降、認証情報のユーザーとパスワードを **保存** 時に CyberArk へ書き込めます（[認証情報の書き込み](./#writing-credentials) を参照）。
-CCP は読み取り専用のため、AnsibleForms は専用の認証情報でログオンし、PVWA の REST API 経由で書き込みます。
+7.6.0 以降、認証情報のユーザーとパスワードを **保存** 時に CyberArk へ書き込めます（[認証情報の書き込み](./#writing-credentials) を参照）。CCP は読み取り専用のため、AnsibleForms は専用の認証情報でログオンし、PVWA の REST API 経由で書き込みます。
 
 ストアの **オプション** で **書き込みを許可** をオンにし、次を入力します。
 

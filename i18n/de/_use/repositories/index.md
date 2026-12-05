@@ -86,12 +86,9 @@ Formulare aus mehreren Repositories werden in der Reihenfolge gelesen, in der di
 
 Die meisten Probleme zeigen sich in der Spalte **Pull** und in **Ausgabe des letzten Pulls anzeigen** (oder **Ausgabe des letzten Pushs anzeigen**), die die eigene Fehlermeldung von git enthalten.
 
-- [Ein Clone oder Pull eines Repositorys ist fehlgeschlagen](../troubleshooting.html#a-repository-clone-or-pull-failed): Authentifizierung, bekannte
-  Hosts und lokale Änderungen.
-- [Das Formular-Repository ist noch nicht geklont](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): Der Designer
-  kann vor dem ersten Clone nicht speichern.
-- Ein Repository, das in `running` hängt, wird auf `failed` zurückgesetzt: nach einem Neustart beim nächsten Start; innerhalb einer Minute, sobald der Knoten,
-  der seine git-Operation ausführt, seit 2 Minuten nicht mehr antwortet; und in jedem Fall nach 2 Stunden. Führen Sie **Pull** erneut aus.
+- [Ein Clone oder Pull eines Repositorys ist fehlgeschlagen](../troubleshooting.html#a-repository-clone-or-pull-failed): Authentifizierung, bekannte Hosts und lokale Änderungen.
+- [Das Formular-Repository ist noch nicht geklont](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): Der Designer kann vor dem ersten Clone nicht speichern.
+- Ein Repository, das in `running` hängt, wird auf `failed` zurückgesetzt: nach einem Neustart beim nächsten Start; innerhalb einer Minute, sobald der Knoten, der seine git-Operation ausführt, seit 2 Minuten nicht mehr antwortet; und in jedem Fall nach 2 Stunden. Führen Sie **Pull** erneut aus.
 
 ---
 

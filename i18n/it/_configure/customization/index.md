@@ -26,12 +26,9 @@ AnsibleForms si regola con le variabili d'ambiente, che giri con Docker Compose,
 
 Il server legge ogni variabile dalla prima di queste fonti che la imposta, quindi un valore più in alto nella lista vince sempre:
 
-1. **L'ambiente del processo**: `environment:` ed `env_file:` in docker-compose (il `.env` del progetto viene passato così),
-   `env` ed `envFrom` su Kubernetes, o la shell che avvia `node`.
-2. **`persistent/.env`**, il file che scrivono le pagine delle impostazioni (`data/.env` nel progetto docker-compose, un altro percorso con
-   `MANAGED_ENV_PATH`). Viene letto a ogni avvio, anche in produzione, e non sovrascrive mai una variabile già impostata.
-3. **`server/.env.<NODE_ENV>`**, per esempio `.env.development`. Viene letto solo quando `NODE_ENV` non è `production` (o con
-   `FORCE_DOTENV=1`), in pratica quando si esegue [dai sorgenti](../installation/from-source.html) in modalità sviluppo.
+1. **L'ambiente del processo**: `environment:` ed `env_file:` in docker-compose (il `.env` del progetto viene passato così), `env` ed `envFrom` su Kubernetes, o la shell che avvia `node`.
+2. **`persistent/.env`**, il file che scrivono le pagine delle impostazioni (`data/.env` nel progetto docker-compose, un altro percorso con `MANAGED_ENV_PATH`). Viene letto a ogni avvio, anche in produzione, e non sovrascrive mai una variabile già impostata.
+3. **`server/.env.<NODE_ENV>`**, per esempio `.env.development`. Viene letto solo quando `NODE_ENV` non è `production` (o con `FORCE_DOTENV=1`), in pratica quando si esegue [dai sorgenti](../installation/from-source.html) in modalità sviluppo.
 4. **Il valore predefinito integrato**, mostrato nelle tabelle di ogni gruppo.
 
 Le pagine delle impostazioni, in **Impostazioni > Generale**, mostrano il valore in vigore e salvano le modifiche in `persistent/.env`. Molte variabili si applicano appena salvate; le altre vengono salvate ma richiedono un riavvio, e la pagina le elenca dopo il salvataggio. Una variabile impostata nell'ambiente del processo non si può modificare lì: la pagina la mostra come *Impostata nell'ambiente, non modificabile qui.* Alcune variabili, come `ENCRYPTION_SECRET` e `ACCESS_TOKEN_SECRET`, non si possono mai modificare dalla pagina.

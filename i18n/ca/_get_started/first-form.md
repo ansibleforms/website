@@ -98,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quan un repositori git té activat **Utilitzar per als playbooks ?**, els playbooks s'executen des d'aquest repositori:
-> fes-hi commit de `hello.yaml`. Consulta [Dissenyador i git](gui/designer-and-git.html).
+> Quan un repositori git té activat **Utilitzar per als playbooks ?**, els playbooks s'executen des d'aquest repositori: fes-hi commit de `hello.yaml`. Consulta [Dissenyador i git](gui/designer-and-git.html).
 
 ---
 
@@ -108,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Els formularis són fitxers YAML a la carpeta de formularis. El Dissenyador els edita al navegador i els comprova abans de desar-los.
 
 1. Fes clic a **Dissenyador** al menú superior, i després a **Formularis** al menú de l'esquerra.
-2. Fes clic a l'interruptor de dalt a la dreta (**Inicia el dissenyador**). Bloqueja la configuració perquè ningú més l'editi alhora,
-   i després mostra **Bloquejat per mi**.
-3. Fes clic a **Fitxer nou**, el primer botó de la barra d'eines, i introdueix el nom de fitxer `hello-world.yaml`. El Dissenyador hi afegeix un formulari
-   anomenat `New Form`.
+2. Fes clic a l'interruptor de dalt a la dreta (**Inicia el dissenyador**). Bloqueja la configuració perquè ningú més l'editi alhora, i després mostra **Bloquejat per mi**.
+3. Fes clic a **Fitxer nou**, el primer botó de la barra d'eines, i introdueix el nom de fitxer `hello-world.yaml`. El Dissenyador hi afegeix un formulari anomenat `New Form`.
 4. Substitueix el YAML de l'editor per aquest formulari:
 
 ```yaml

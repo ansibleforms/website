@@ -21,9 +21,7 @@ Jak prywatnie zgłosić problem z bezpieczeństwem i co dzieje się potem
 AnsibleForms przechowuje poświadczenia i tokeny vault, więc nigdy nie zgłaszaj problemu z bezpieczeństwem w publicznym issue:
 
 1. Otwórz **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: prywatny biuletyn widoczny tylko dla maintainerów.
-2. Jeśli ta strona nie jest dla ciebie dostępna, otwórz zwykłe issue, w którym napiszesz tylko, że masz zgłoszenie dotyczące bezpieczeństwa, i poprosisz
-   o prywatny kanał: bez szczegółów, bez sposobu odtworzenia, bez numerów wersji. Maintainer otworzy prywatny biuletyn i
-   zaprosi cię do niego.
+2. Jeśli ta strona nie jest dla ciebie dostępna, otwórz zwykłe issue, w którym napiszesz tylko, że masz zgłoszenie dotyczące bezpieczeństwa, i poprosisz o prywatny kanał: bez szczegółów, bez sposobu odtworzenia, bez numerów wersji. Maintainer otworzy prywatny biuletyn i zaprosi cię do niego.
 
 Pełna polityka to [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) repozytorium.
 

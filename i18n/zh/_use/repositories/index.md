@@ -86,12 +86,9 @@ forms-repo/
 
 大多数问题会显示在**拉取**列以及**显示上次拉取的输出**（或**显示上次推送的输出**）中，其中包含 git 自己的错误消息。
 
-- [仓库克隆或拉取失败](../troubleshooting.html#a-repository-clone-or-pull-failed)：认证、已知
-  主机和本地更改。
-- [表单仓库尚未克隆](../troubleshooting.html#the-forms-repository-is-not-cloned-yet)：在首次克隆之前，设计器
-  无法保存。
-- 卡在 `running` 的仓库会被重置为 `failed` ：重启后，在下一次启动时；运行其 git 操作的节点
-  停止响应 2 分钟后，一分钟内；以及无论如何在 2 小时后。请再次运行**拉取**。
+- [仓库克隆或拉取失败](../troubleshooting.html#a-repository-clone-or-pull-failed)：认证、已知主机和本地更改。
+- [表单仓库尚未克隆](../troubleshooting.html#the-forms-repository-is-not-cloned-yet)：在首次克隆之前，设计器无法保存。
+- 卡在 `running` 的仓库会被重置为 `failed` ：重启后，在下一次启动时；运行其 git 操作的节点停止响应 2 分钟后，一分钟内；以及无论如何在 2 小时后。请再次运行**拉取**。
 
 ---
 

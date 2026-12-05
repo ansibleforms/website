@@ -35,7 +35,6 @@ Jede Zustimmung wird für den Benutzer und die Version festgehalten, und der Tab
 
 Ab 7.3.0 lassen sich ausgewählte Benutzer bitten, eine Version erneut zu akzeptieren, ohne alle zu fragen.
 
-**Erneut anfragen** im Menü einer Zeile oder auf den in der Liste angehakten Zeilen löscht diese Zustimmungen nach einer Bestätigung: Diese Benutzer erhalten den
-Haftungsausschluss bei ihrer nächsten Anfrage erneut, ohne sich neu anzumelden. Die Liste lässt sich, wie jede Tabelle, auch exportieren.
+**Erneut anfragen** im Menü einer Zeile oder auf den in der Liste angehakten Zeilen löscht diese Zustimmungen nach einer Bestätigung: Diese Benutzer erhalten den Haftungsausschluss bei ihrer nächsten Anfrage erneut, ohne sich neu anzumelden. Die Liste lässt sich, wie jede Tabelle, auch exportieren.
 
 Das [Audit-Protokoll](../production/logs.html#audit-trail) hält außerdem jede Zustimmung, jede Ablehnung und jede Änderung des Haftungsausschlusses fest.

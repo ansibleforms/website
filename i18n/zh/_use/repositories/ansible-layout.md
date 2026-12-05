@@ -209,7 +209,6 @@ fields:
 
 - 只能访问第一个用于 playbook 的仓库，因此 Ansible 布局必须是那个仓库。
 - 设计器的 playbook 列表显示取自 `playbooks` 文件夹的 `site.yml`，因此 `playbooks/site.yml` 需要手动输入。
-- 在 `RTE_FILES=transfer`（默认）下，运行器只收到 `playbooks` 文件夹，因此 `../` 无法访问 `ansible.cfg`、角色和清单：
-  它只在 `RTE_FILES=local` 下有效。
+- 在 `RTE_FILES=transfer`（默认）下，运行器只收到 `playbooks` 文件夹，因此 `../` 无法访问 `ansible.cfg`、角色和清单：它只在 `RTE_FILES=local` 下有效。
 
 把这样的表单迁移到 7.8.0，只需把 `playbookSubPath: ../` 替换为 `playbookRepository: <name>`； `playbook` 和 `__inventory__` 保持不变。

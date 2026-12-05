@@ -22,9 +22,7 @@ translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 Runner はエンジンの API を通じてジョブごとにコンテナーを起動するので、必要なのはエンジンのソケットだけで、ホストのほかのものは使いません。
 
 1. 16 文字以上のトークンを選び、 `RTE_TOKEN` にします。参加すると、コントローラーがそれを Runner のために保存します。
-2. 任意で、 [参加トークン](../../runners/list.html#join-tokens) （ `afj_...` ）を `RTE_JOIN_TOKEN` に指定します。初回に
-   Runner がすぐに承認されます。ない場合は、管理者が **接続 > ランナー** で承認します（
-   [ランナーの承認](../../runners/list.html#approving-a-runner) を参照）。
+2. 任意で、 [参加トークン](../../runners/list.html#join-tokens) （ `afj_...` ）を `RTE_JOIN_TOKEN` に指定します。初回にRunner がすぐに承認されます。ない場合は、管理者が **接続 > ランナー** で承認します（ [ランナーの承認](../../runners/list.html#approving-a-runner) を参照）。
 3. `RTE_NAME` で名前を付けます。ない場合の名前は `rte-<hostname>-<port>` で、コンテナーとともに変わります。
 
 各ジョブのコンテナーは、 `RTE_IMAGE` が指定するイメージ（既定は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` ）で動きます。ホストになければホストがプルします。

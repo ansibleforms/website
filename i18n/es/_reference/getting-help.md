@@ -50,8 +50,7 @@ Un informe que se puede reproducir se corrige antes. La plantilla de informe de 
 * **Pasos para reproducirlo** : qué hiciste, qué esperabas y qué pasó en su lugar
 * **Pruebas** : las líneas relevantes del registro del servidor, y una captura de pantalla cuando el problema es visible
 
-Para un problema con un formulario, incluye una definición mínima del formulario que lo muestre. Quita contraseñas, tokens,
-nombres de host y cualquier otro dato privado de los registros y formularios antes de publicarlos: las issues y las discusiones son públicas.
+Para un problema con un formulario, incluye una definición mínima del formulario que lo muestre. Quita contraseñas, tokens, nombres de host y cualquier otro dato privado de los registros y formularios antes de publicarlos: las issues y las discusiones son públicas.
 
 ---
 
@@ -59,5 +58,4 @@ nombres de host y cualquier otro dato privado de los registros y formularios ant
 
 **Nunca abras una issue pública para ello:** usa [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), que solo ven los mantenedores.
 
-La [política de seguridad](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) indica las versiones con soporte y
-qué ocurre después de tu informe.
+La [política de seguridad](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) indica las versiones con soporte y qué ocurre después de tu informe.

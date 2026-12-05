@@ -62,11 +62,9 @@ Das Menü hat keinen Eintrag für alle Jobs: Der Link **Jobs** im Kopfbereich ze
 
 Über der Tabelle, in der Titelzeile:
 
-* das **Suchfeld** behält die Jobs, deren angezeigte Spalten den Text enthalten (ohne Beachtung der Groß- und Kleinschreibung), oder bei denen einer der Schritte ihn als ID
-  oder Ziel hat;
+* das **Suchfeld** behält die Jobs, deren angezeigte Spalten den Text enthalten (ohne Beachtung der Groß- und Kleinschreibung), oder bei denen einer der Schritte ihn als ID oder Ziel hat;
 * **Löschen** (mit der Anzahl der markierten Jobs) löscht die in der ersten Spalte markierten Jobs gemeinsam;
-* **Spalten** blendet die Spalten `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` und `user` ein oder aus;
-  die Dauer eines laufenden Jobs zählt hoch;
+* **Spalten** blendet die Spalten `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` und `user` ein oder aus; die Dauer eines laufenden Jobs zählt hoch;
 * **Aktualisieren** lädt die Liste neu.
 
 Die Liste lädt die neuesten Jobs, so viele, wie die Einstellung [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) angibt (**Einstellungen > System > Allgemein**, Tab **Jobs**, standardmäßig `1000`); ihre Seiten, Suche und Filter beziehen sich auf diese Jobs.

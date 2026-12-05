@@ -18,5 +18,4 @@ La vista Account mostra con quale utente hai effettuato l'accesso e cosa determi
 
 - **Nome utente** e **Tipo di accesso**: un account locale, LDAP, Microsoft Entra ID o OpenID Connect.
 - **Gruppi**: i gruppi che arrivano con il tuo accesso, come `local/admins` o `ldap/Domain Admins`.
-- **Ruoli**: i [ruoli](../repositories/roles.html) che corrispondono a quei gruppi e al tuo utente. Determinano
-  quali moduli vedi e quali opzioni hai.
+- **Ruoli**: i [ruoli](../repositories/roles.html) che corrispondono a quei gruppi e al tuo utente. Determinano quali moduli vedi e quali opzioni hai.

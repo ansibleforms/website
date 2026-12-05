@@ -36,9 +36,7 @@ Darrere d'un proxy invers que termina el TLS, sota `/ansibleforms`, amb un MySQL
       - DB_PASSWORD=change-me
 ```
 
-Aquestes línies substitueixen les línies `DB_*` i `PORT` que el fitxer compose ja hi té, que guanyen als mateixos noms de `.env`. Treu
-el servei `mysqldb` i el `depends_on` que l'espera, i mapeja el port 8000 a `ports`. La part del proxy es descriu a la
-pàgina [Proxy invers](../production/reverse-proxy.html).
+Aquestes línies substitueixen les línies `DB_*` i `PORT` que el fitxer compose ja hi té, que guanyen als mateixos noms de `.env`. Treu el servei `mysqldb` i el `depends_on` que l'espera, i mapeja el port 8000 a `ports`. La part del proxy es descriu a la pàgina [Proxy invers](../production/reverse-proxy.html).
 
 ---
 

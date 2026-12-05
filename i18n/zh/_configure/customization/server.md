@@ -36,9 +36,7 @@ Web 服务器、MySQL 连接、管理员账户，以及每个进程运行的内�
       - DB_PASSWORD=change-me
 ```
 
-这些行替换 compose 文件中该处已有的 `DB_*` 和 `PORT` 行，它们优先于 `.env` 中的同名变量。请删除
-`mysqldb` 服务以及等待它的 `depends_on`，并在 `ports` 中映射 8000 端口。代理端的配置见
-[反向代理](../production/reverse-proxy.html) 页面。
+这些行替换 compose 文件中该处已有的 `DB_*` 和 `PORT` 行，它们优先于 `.env` 中的同名变量。请删除 `mysqldb` 服务以及等待它的 `depends_on`，并在 `ports` 中映射 8000 端口。代理端的配置见 [反向代理](../production/reverse-proxy.html) 页面。
 
 ---
 

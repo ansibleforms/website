@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-从 7.3.0 起，jq 过滤器最多运行 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS)（默认 30）秒，
-超时即被终止，其输出上限为 64 MB。这适用于 `fn.fnJq` ，也适用于 REST、文件、
-凭据和数据库查询函数中的 jq 表达式。
+从 7.3.0 起，jq 过滤器最多运行 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS)（默认 30）秒，超时即被终止，其输出上限为 64 MB。这适用于 `fn.fnJq` ，也适用于 REST、文件、凭据和数据库查询函数中的 jq 表达式。
 
 ---
 

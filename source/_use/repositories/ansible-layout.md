@@ -130,8 +130,7 @@ The [**Edit all playbooks**](../designer/#limited-designers) role option counts 
 
 An [AnsibleForms runner](../rte/runner/) receives the repository the job names, in either of its [files modes](../rte/modes.html).
 
-- With `RTE_FILES=transfer`, the default, the app sends the whole repository the form names, packed, instead of the first
-  repository's `playbooks` folder.
+- With `RTE_FILES=transfer`, the default, the app sends the whole repository the form names, packed, instead of the first repository's `playbooks` folder.
 - With `RTE_FILES=local`, the runner takes it from its own clone of that repository, under `REPO_PATH`.
 
 The runner must be 7.8.0 or later to run a form that names its repository. AWX, Semaphore, Rundeck and Jenkins runners run their own templates and jobs: `playbookRepository` is not a key of their forms, and a workflow node on such a runner has none.
@@ -209,7 +208,6 @@ It runs from the root too, with these limits, which `playbookRepository` removes
 
 - Only the first repository used for playbooks could be reached, so the Ansible layout had to be that one.
 - The designer's playbook list showed `site.yml`, from the `playbooks` folder, so `playbooks/site.yml` was typed by hand.
-- With `RTE_FILES=transfer`, the default, the runner received only the `playbooks` folder, so `../` did not reach the
-  `ansible.cfg`, the roles and the inventories: it worked only with `RTE_FILES=local`.
+- With `RTE_FILES=transfer`, the default, the runner received only the `playbooks` folder, so `../` did not reach the `ansible.cfg`, the roles and the inventories: it worked only with `RTE_FILES=local`.
 
 Moving such a form to 7.8.0 means replacing `playbookSubPath: ../` with `playbookRepository: <name>`; `playbook` and `__inventory__` stay as they are.

@@ -30,8 +30,7 @@ Un procés està preparat quan es compleix tot això:
 
 * no s'està aturant (`stopping`)
 * la base de dades respon (`database unreachable`)
-* l'esquema existeix (`schema not provisioned`) i és complet, amb totes les taules, columnes i índexs d'aquesta versió
-  (`schema not upgraded`); aquesta última comprovació es desa en memòria cau durant 30 segons, de manera que una sonda cada pocs segons continua sent barata
+* l'esquema existeix (`schema not provisioned`) i és complet, amb totes les taules, columnes i índexs d'aquesta versió (`schema not upgraded`); aquesta última comprovació es desa en memòria cau durant 30 segons, de manera que una sonda cada pocs segons continua sent barata
 
 Sota un [`BASE_URL`](../customization/server.html#env_BASE_URL) els camins comencen per aquest valor, per exemple `/ansibleforms/api/v2/ready`. El [runner](../rte/runner/) propi d'AnsibleForms, el Runner en Go o el runner de Node, respon les mateixes sondes a `/live` i `/ready`, sense la comprovació de completesa de l'esquema; no està preparat mentre buida les seves tasques en aturar-se, de manera que no se li envia cap tasca nova. Un runner sortint tampoc no està preparat (`not connected to the controller`) fins que el seu sòcol cap al controlador està obert. Un procés iniciat amb `AF_ROLE=worker` no té interfície web: només respon `/api/v2/version` i `/health` per al healthcheck del seu contenidor. Vegeu [Escalat](scaling.html) per als rols.
 

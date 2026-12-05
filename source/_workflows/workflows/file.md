@@ -19,10 +19,8 @@ The workflow syntax, the node types and each node's run settings
 
 Workflow files are YAML files in the local workflows folder and in every repository used for workflows.
 
-- **The local folder** is [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), `workflows` under the
-  persistent folder by default.
-- **A repository** with **Use for workflows ?** on is read as a whole, so its workflow files can sit in any folder. The
-  designer saves them back into the repository, and **Push** sends them to the remote.
+- **The local folder** is [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), `workflows` under the persistent folder by default.
+- **A repository** with **Use for workflows ?** on is read as a whole, so its workflow files can sit in any folder. The designer saves them back into the repository, and **Push** sends them to the remote.
 
 Every YAML file that holds `controller_workflows` or `workflow_job_templates` is read, up to six folders deep, and one file may hold several workflows. A form names a workflow by its `name`, so keep the names unique: when two workflows share a name, a job that runs it fails and says to rename one of them.
 

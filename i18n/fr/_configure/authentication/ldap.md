@@ -22,8 +22,7 @@ Permettez aux utilisateurs de l'annuaire de se connecter avec leur propre mot de
 AnsibleForms se connecte à l'annuaire avec un compte de bind, recherche l'utilisateur, puis effectue un bind en tant que cet utilisateur pour vérifier le mot de passe :
 
 1. L'utilisateur se connecte avec son nom d'utilisateur et son mot de passe. Quand aucun utilisateur **local** ne porte ce nom, LDAP est essayé.
-2. AnsibleForms effectue un bind avec le compte de bind de l'identifiant de l'annuaire, et cherche dans **Base de recherche** une entrée dont
-   l'**Attribut nom d'utilisateur** est égal au nom d'utilisateur.
+2. AnsibleForms effectue un bind avec le compte de bind de l'identifiant de l'annuaire, et cherche dans **Base de recherche** une entrée dont l'**Attribut nom d'utilisateur** est égal au nom d'utilisateur.
 3. Il effectue un bind en tant que l'entrée trouvée, avec le mot de passe saisi.
 4. Les groupes sont lus depuis l'entrée (ou depuis une recherche de groupes), filtrés, et préfixés par `ldap/`.
 
@@ -94,12 +93,8 @@ Un nom déjà pris reçoit `-2`, `-3` et ainsi de suite. Un annuaire issu du see
 
 Les groupes proviennent de l'un de deux endroits, et l'**Attribut groupes** décide lequel est utilisé :
 
-- **Un attribut de l'entrée utilisateur**, généralement `memberOf`. C'est la configuration courante pour Active Directory, et pour
-  OpenLDAP avec l'overlay `memberof`.
-- **Une recherche de groupes**, pour les annuaires sans `memberOf`. Elle ne s'exécute que lorsque **Base de recherche des groupes** et **Classe de groupe**
-  sont tous deux définis : AnsibleForms cherche alors les groupes de cette classe dont l'**Attribut membre du groupe** contient
-  l'**Attribut utilisateur pour membre du groupe** de l'utilisateur, et stocke le résultat dans l'attribut `groups`. Mettez **Attribut groupes** à `groups`
-  pour l'utiliser.
+- **Un attribut de l'entrée utilisateur**, généralement `memberOf`. C'est la configuration courante pour Active Directory, et pour OpenLDAP avec l'overlay `memberof`.
+- **Une recherche de groupes**, pour les annuaires sans `memberOf`. Elle ne s'exécute que lorsque **Base de recherche des groupes** et **Classe de groupe** sont tous deux définis : AnsibleForms cherche alors les groupes de cette classe dont l'**Attribut membre du groupe** contient l'**Attribut utilisateur pour membre du groupe** de l'utilisateur, et stocke le résultat dans l'attribut `groups`. Mettez **Attribut groupes** à `groups` pour l'utiliser.
 
 {: .note }
 > Avec **Attribut groupes** à `memberOf`, une recherche de groupes configurée s'exécute mais son résultat n'est pas utilisé pour les rôles.
@@ -216,10 +211,8 @@ La plupart des problèmes LDAP se ramènent à l'un de ceux-ci :
 - **Un utilisateur local portant le même nom.** Les utilisateurs locaux sont vérifiés en premier, donc l'annuaire n'est jamais interrogé pour ce nom.
 - **Aucun groupe, ou pas les bons.** L'attribut groupes doit exister (`groups` avec une recherche de groupes) ; `memberOf` ignore l'imbrication.
 - **Des noms de groupe qui ne correspondent pas.** Utilisez `ldap/<CN>` avec la même casse, et vérifiez que le filtre de groupe conserve le groupe.
-- **Des DN de groupe qui ne commencent pas par un CN.** Seule la première valeur `CN=` sert de nom de groupe, donc chaque DN de groupe
-  doit commencer par `CN=` (ou `cn=`).
+- **Des DN de groupe qui ne commencent pas par un CN.** Seule la première valeur `CN=` sert de nom de groupe, donc chaque DN de groupe doit commencer par `CN=` (ou `cn=`).
 - **Les certificats.** TLS nécessite les deux champs de certificat de l'identifiant et un nom de serveur correspondant ; Ignorer les certificats est réservé aux tests.
-- **Des paramètres impossibles à enregistrer.** Quand un annuaire provient du [seed de configuration](../seed/managed-objects.html), sa page
-  est en lecture seule : modifiez plutôt le fichier seed.
+- **Des paramètres impossibles à enregistrer.** Quand un annuaire provient du [seed de configuration](../seed/managed-objects.html), sa page est en lecture seule : modifiez plutôt le fichier seed.
 
 Une connexion qui échoue affiche un message générique. La raison est journalisée par le serveur et conservée dans le journal d'audit, et pour Active Directory elle est traduite depuis le code de l'annuaire, par ex. `Wrong password`, `Account locked` ou `Password expired`.

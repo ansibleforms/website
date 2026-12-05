@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 Das Skript:
 
 1. Prüft, dass der Server Linux auf amd64 oder arm64 betreibt, und sucht `curl` oder `wget` sowie `sha256sum`
-2. Lädt `ansibleforms-installer_linux_<arch>` aus der neuesten Version von
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) herunter, oder aus der Version, die `AF_INSTALLER_VERSION` nennt
+2. Lädt `ansibleforms-installer_linux_<arch>` aus der neuesten Version von [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) herunter, oder aus der Version, die `AF_INSTALLER_VERSION` nennt
 3. Prüft ihn gegen die `checksums.txt` der Version und verwendet keinen Download, dessen Prüfsumme abweicht
-4. Behält ihn als `ansibleforms-installer`, in `/usr/local/bin` für root und sonst in `~/.local/bin`, für die späteren Aktualisierungen und Backups.
-   Über sudo starten Sie ihn mit seinem vollständigen Pfad: der `secure_path` von sudo, etwa auf Red-Hat-Systemen, lässt `/usr/local/bin` oft weg
+4. Behält ihn als `ansibleforms-installer`, in `/usr/local/bin` für root und sonst in `~/.local/bin`, für die späteren Aktualisierungen und Backups. Über sudo starten Sie ihn mit seinem vollständigen Pfad: der `secure_path` von sudo, etwa auf Red-Hat-Systemen, lässt `/usr/local/bin` oft weg
 5. Startet ihn mit den angegebenen Flags und liest die Tastatur vom Terminal, obwohl das Skript über eine Pipe kam
 
 Ohne Terminal, etwa in einem CI-Job, läuft der Installer unbeaufsichtigt (siehe [Unbeaufsichtigt](#unattended)).
@@ -393,14 +391,11 @@ Ein Runner betreibt dieselbe Version wie sein AnsibleForms: aktualisieren Sie zu
 
 Ein Runner aus 7.2 läuft im Datenbankmodus, der seit 7.3.0 veraltet ist: sein Node-Runner hält die Datenbankeinstellungen von AnsibleForms. Der Installer findet ihn (siehe [Eine bestehende Installation](#an-existing-installation)), und seine Aktualisierung stellt ihn unter demselben Runner auf einen Socket-Modus um:
 
-1. Er liest den Namen des Runners (`RTE_NAME`) und das Token (`RTE_TOKEN`) aus dem alten Container. Hat sich der alte Runner nicht selbst registriert
-   (`RTE_REGISTER=0`), geben Sie den Namen ein, den sein Runner unter **Verbindungen > Runner** hat
+1. Er liest den Namen des Runners (`RTE_NAME`) und das Token (`RTE_TOKEN`) aus dem alten Container. Hat sich der alte Runner nicht selbst registriert (`RTE_REGISTER=0`), geben Sie den Namen ein, den sein Runner unter **Verbindungen > Runner** hat
 2. Er fragt nach der Adresse der App und dem Modus, standardmäßig **ausgehend** oder eingehend, und bei eingehend nach dem Port und der Adresse dieses Servers
 3. Er zeigt den Plan und sichert dann die alte Compose-Datei und die `.env` nach `installer-backups`
-4. Er schreibt das Runner-Layout des Installers ohne die `DB_*`-Einstellungen. Er behält Einstellungen, die er nicht selbst schreibt, etwa
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, die Proxys und die Zeitzone
-5. Er startet den neuen Runner, den AnsibleForms-Runner, neben dem alten. Der neue Runner meldet sich mit dem eigenen Token des Runners an, und AnsibleForms stellt den Runner selbst auf den
-   neuen Modus um, **ohne Freigabe**: seine Jobs und die Formulare, die ihn nennen, bleiben unverändert
+4. Er schreibt das Runner-Layout des Installers ohne die `DB_*`-Einstellungen. Er behält Einstellungen, die er nicht selbst schreibt, etwa `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, die Proxys und die Zeitzone
+5. Er startet den neuen Runner, den AnsibleForms-Runner, neben dem alten. Der neue Runner meldet sich mit dem eigenen Token des Runners an, und AnsibleForms stellt den Runner selbst auf den neuen Modus um, **ohne Freigabe**: seine Jobs und die Formulare, die ihn nennen, bleiben unverändert
 6. Sobald der neue Runner verbunden ist, wird der alte Container gestoppt und entfernt
 
 Ein eingehender Runner stellt HTTPS mit einem gepinnten Zertifikat bereit, wie ein neuer (siehe [Ein Runner](#a-runner)), und der Installer gibt seinen Zertifikat-Fingerabdruck aus. Belegt der alte Runner den Port, den der neue braucht, wird er zuerst gestoppt, sodass der Runner offline ist, bis sich der neue verbindet. Ausgehend nimmt der neue Runner einen freien Port auf `127.0.0.1` und läuft ohne Unterbrechung neben dem alten.

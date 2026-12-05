@@ -22,11 +22,9 @@ Microsoft Entra ID（Azure AD）によるシングルサインオン。ロール
 Entra ID プロバイダーが有効な場合、ログインページの **サインイン** の下に Entra ID のボタンが表示されます。ログインは次のように進みます。
 
 1. ボタンを押すとブラウザーは `/api/v2/auth/entraid` に送られ、そこから Microsoft にリダイレクトされます。
-2. ユーザーが Microsoft でサインインすると、認可コードとともに **リダイレクト URL** に戻されます。サーバーは
-   そのコードを Microsoft と交換して、ID トークンと Microsoft Graph 用のアクセストークンを受け取ります。
+2. ユーザーが Microsoft でサインインすると、認可コードとともに **リダイレクト URL** に戻されます。サーバーはそのコードを Microsoft と交換して、ID トークンと Microsoft Graph 用のアクセストークンを受け取ります。
 3. サーバーは Microsoft Graph（ `/v1.0/me/transitiveMemberOf` ）からユーザーのグループを読み込むので、入れ子のグループも含まれます。
-4. グループは表示名に対して **グループフィルター** で絞り込まれ、残った各グループは
-   `azuread/<object id>` と `azuread/<display name>` の 2 通りで保存されます。
+4. グループは表示名に対して **グループフィルター** で絞り込まれ、残った各グループは `azuread/<object id>` と `azuread/<display name>` の 2 通りで保存されます。
 
 ユーザー名はトークンの `upn` クレームで、たとえば `jdoe@example.com` です。トークンに `upn` がない場合は `preferred_username` クレームが使われます。職場のアカウントではどちらも同じ値です。
 
@@ -36,11 +34,9 @@ Entra ID プロバイダーが有効な場合、ログインページの **サ�
 
 AnsibleForms には、Entra 管理センターの **App registrations > New registration** で作成するアプリの登録が必要です。
 
-1. 名前を付け、サポートされるアカウントの種類として **Accounts in this organizational directory only** を選び、種類 **Web** の
-   リダイレクト URI `https://af.example.com/api/v2/auth/entraid/callback` を追加します。
+1. 名前を付け、サポートされるアカウントの種類として **Accounts in this organizational directory only** を選び、種類 **Web** のリダイレクト URI `https://af.example.com/api/v2/auth/entraid/callback` を追加します。
 2. **Certificates & secrets** でクライアントシークレットを作成し、その値をコピーします。値は一度しか表示されません。
-3. **API permissions** で、Microsoft Graph の **委任された** アクセス許可 `User.Read` と `GroupMember.Read.All` を追加し、
-   管理者の同意を与えます。
+3. **API permissions** で、Microsoft Graph の **委任された** アクセス許可 `User.Read` と `GroupMember.Read.All` を追加し、管理者の同意を与えます。
 4. **Overview** ページで、 **Application (client) ID** と **Directory (tenant) ID** を控えます。
 
 リダイレクト URI は、ユーザーが AnsibleForms にアクセスするアドレスの後に `/api/v2/auth/entraid/callback` を付けたものです。 [`BASE_URL`](../customization/server.html#env_BASE_URL) が `/forms` の場合は `https://af.example.com/forms/api/v2/auth/entraid/callback` になります。プロバイダーの認証情報の **リダイレクト URI** と完全に一致する必要があります。
@@ -118,5 +114,4 @@ controller_roles:
 Entra ID のユーザーは Microsoft でサインインするため、ローカルアカウントや LDAP アカウントとはいくつかの点で動作が異なります。
 
 - AnsibleForms にはパスワードがないので、そこでパスワードを変更することはできません。 [API トークン](../profile/api-token.html) はセッションから作成されます。
-- Entra ID では表示名は一意ではありません。同じ名前の二つのグループは同じロールに対応付けられます。そのグループだけに一致させるには、
-  ロールでオブジェクト ID を使って `entraid/<object id>` と指定してください。
+- Entra ID では表示名は一意ではありません。同じ名前の二つのグループは同じロールに対応付けられます。そのグループだけに一致させるには、ロールでオブジェクト ID を使って `entraid/<object id>` と指定してください。

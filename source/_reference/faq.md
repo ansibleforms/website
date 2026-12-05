@@ -24,8 +24,7 @@ By default, one AnsibleForms container runs the web application and the backgrou
 To run several replicas behind a load balancer, split the process with `AF_ROLE`:
 
 - `controller` nodes (`app` before 7.8.0, still read until 8.0) serve the web interface and the API: run as many as you like, each with the same `ACCESS_TOKEN_SECRET`
-- a `worker` runs the background work: the schema and its upgrades, the config seed, the schedules, the nightly backup, the repository
-  syncs and the cleanups. One worker works at a time, holding a database lock; a second one waits and takes over when the first stops
+- a `worker` runs the background work: the schema and its upgrades, the config seed, the schedules, the nightly backup, the repository syncs and the cleanups. One worker works at a time, holding a database lock; a second one waits and takes over when the first stops
 - `rte` starts the deprecated [Node runner](rte/run.html); the [AnsibleForms runner](rte/runner/) is an image of its own
 
 The controller nodes and the worker share the database, the persistent volume and `ENCRYPTION_SECRET`. A runner in a socket mode (outbound or inbound, see [Modes](rte/modes.html)) needs neither the database nor `ENCRYPTION_SECRET`. The chat assistant needs sticky sessions, and each node keeps its own log. See [Scaling](production/scaling.html) and the [scale](https://github.com/ansibleforms/docker/tree/main/scale) setup.
@@ -79,8 +78,7 @@ Track progress via a job-specific log file (v6.1.2).
 AnsibleForms can display a **job-specific log file** alongside the Ansible output. This lets you track the progress of long-running custom modules that would otherwise produce no visible feedback during execution.
 
 {: .note }
-> This feature only works for playbooks that run on an AnsibleForms runner. Templates and jobs on AWX, AAP, Ascender, Semaphore, Rundeck or
-> Jenkins have no log file.
+> This feature only works for playbooks that run on an AnsibleForms runner. Templates and jobs on AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins have no log file.
 
 **How it works:**
 - During a job run, the runner watches for a log file at a well-known path inside the playbook folder
@@ -419,8 +417,7 @@ A **wizard** and a **workflow** both come in steps, but they operate on differen
 **Key takeaway:** a workflow is about *what runs and in which order*; `wizard` is about *how the user fills in the form*.
 
 {: .note }
-> The `multistep` form type, with its `steps`, did the execution part before 7. It is deprecated since 7 and removed in
-> 8: a workflow does all a multistep does, see [Multistep forms](forms/multistep.html).
+> The `multistep` form type, with its `steps`, did the execution part before 7. It is deprecated since 7 and removed in 8: a workflow does all a multistep does, see [Multistep forms](forms/multistep.html).
 
 #### Workflow only
 {: .no_toc }
@@ -832,8 +829,7 @@ For more information about ytt, see https://carvel.dev/ytt/.
 > This feature has not been extensively tested, and no feedback has been received since it was added as an enhancement.  
 > When using ytt, you must disable the designer: the designer converts the YAML files to intermediate JSON and drops the ytt syntax (which consists of YAML comments).
 
-A `lib` directory must exist in the root directory; it is automatically included in the ytt call.
-Data can be provided globally by setting prefixed environment variables:  
+A `lib` directory must exist in the root directory; it is automatically included in the ytt call. Data can be provided globally by setting prefixed environment variables:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -944,11 +940,7 @@ The user identity supports patterns such as the following:
 - **Playbook-side authorization**: assert that `__ansibleforms__.user.groups` contains a required group before the playbook proceeds, as a defence-in-depth check independent of the form's `roles` list
 
 {: .note }
-> The object above is what is sent by default. If the instance sets `EXTRAVARS_USER_FIELDS`,
-> or the form sets `userExtravars`, only the keys named there are sent, so a playbook that
-> asserts on `__ansibleforms__.user.groups` requires `groups` to be one of them. Before 7.9.0 the object is
-> `ansibleforms_user`, still sent and deprecated. The frontend
-> `__user__` field comes from the login token and is never trimmed by either setting.
+> The object above is what is sent by default. If the instance sets `EXTRAVARS_USER_FIELDS`, or the form sets `userExtravars`, only the keys named there are sent, so a playbook that asserts on `__ansibleforms__.user.groups` requires `groups` to be one of them. Before 7.9.0 the object is `ansibleforms_user`, still sent and deprecated. The frontend `__user__` field comes from the login token and is never trimmed by either setting.
 
 ---
 
@@ -980,10 +972,7 @@ When both the day of the month and the day of the week are set, the schedule run
 On the **Schedules** page, the cron editor describes the expression and previews its next runs. It does not accept nicknames such as `@daily`, the `?` wildcard or the `W` (nearest weekday) modifier, so keep to the forms in the table.
 
 {: .note }
-> **Time zone** Cron schedules run in the server's time zone, set with [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (default `UTC`), not in the time zone of your profile or your browser. `0 2 * * *` with `LOG_TZ=Europe/Madrid` runs at 02:00
-> Madrid time all year, following daylight saving time. The cron editor previews the next runs in that same zone. Repository
-> pull schedules use the same zone.
+> **Time zone** Cron schedules run in the server's time zone, set with [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (default `UTC`), not in the time zone of your profile or your browser. `0 2 * * *` with `LOG_TZ=Europe/Madrid` runs at 02:00 Madrid time all year, following daylight saving time. The cron editor previews the next runs in that same zone. Repository pull schedules use the same zone.
 
 ---
 

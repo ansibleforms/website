@@ -25,8 +25,7 @@ Per impostazione predefinita, un container di AnsibleForms esegue l'applicazione
 Per eseguire più repliche dietro un load balancer, dividi il processo con `AF_ROLE`:
 
 - i nodi `controller` (`app` prima della 7.8.0, ancora letto fino alla 8.0) servono l'interfaccia web e l'API: eseguine quanti vuoi, ognuno con lo stesso `ACCESS_TOKEN_SECRET`
-- un `worker` esegue il lavoro in background: lo schema e i suoi aggiornamenti, il config seed, le pianificazioni, il backup notturno, le sincronizzazioni
-  dei repository e le pulizie. Lavora un solo worker alla volta, tenendo un lock sul database; un secondo aspetta e subentra quando il primo si ferma
+- un `worker` esegue il lavoro in background: lo schema e i suoi aggiornamenti, il config seed, le pianificazioni, il backup notturno, le sincronizzazioni dei repository e le pulizie. Lavora un solo worker alla volta, tenendo un lock sul database; un secondo aspetta e subentra quando il primo si ferma
 - `rte` avvia il [runner Node](rte/run.html) deprecato; il [runner AnsibleForms](rte/runner/) è un'immagine a sé
 
 I nodi del controller e il worker condividono il database, il volume persistente e `ENCRYPTION_SECRET`. Un runner in una modalità socket (in uscita o in entrata, vedi [Modalità](rte/modes.html)) non ha bisogno né del database né di `ENCRYPTION_SECRET`. L'assistente chat ha bisogno di sessioni sticky, e ogni nodo tiene il proprio log. Vedi [Scalabilità](production/scaling.html) e la configurazione [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -80,8 +79,7 @@ Segui l'avanzamento tramite un file di log specifico del job (v6.1.2).
 AnsibleForms può mostrare un **file di log specifico del job** accanto all'output di Ansible. Questo ti permette di seguire l'avanzamento di moduli personalizzati di lunga durata che altrimenti non darebbero nessun riscontro visibile durante l'esecuzione.
 
 {: .note }
-> Questa funzione funziona solo per i playbook eseguiti su un runner AnsibleForms. I template e i job su AWX, AAP, Ascender, Semaphore, Rundeck o
-> Jenkins non hanno file di log.
+> Questa funzione funziona solo per i playbook eseguiti su un runner AnsibleForms. I template e i job su AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins non hanno file di log.
 
 **Come funziona:**
 - Durante l'esecuzione di un job, il runner tiene d'occhio un file di log in un percorso noto dentro la cartella del playbook
@@ -420,8 +418,7 @@ Un **wizard** e un **workflow** sono entrambi divisi in passi, ma operano su liv
 **Il punto chiave:** un workflow riguarda *cosa viene eseguito e in quale ordine*; `wizard` riguarda *come l'utente compila il modulo*.
 
 {: .note }
-> Il tipo di modulo `multistep`, con i suoi `steps`, si occupava della parte di esecuzione prima della 7. È deprecato dalla 7 e rimosso nella
-> 8: un workflow fa tutto ciò che fa un multistep, vedi [Moduli multistep](forms/multistep.html).
+> Il tipo di modulo `multistep`, con i suoi `steps`, si occupava della parte di esecuzione prima della 7. È deprecato dalla 7 e rimosso nella 8: un workflow fa tutto ciò che fa un multistep, vedi [Moduli multistep](forms/multistep.html).
 
 #### Solo workflow
 {: .no_toc }
@@ -833,8 +830,7 @@ Per maggiori informazioni su ytt, vedi https://carvel.dev/ytt/.
 > Questa funzione non è stata testata a fondo, e non è arrivato nessun riscontro da quando è stata aggiunta come miglioramento.  
 > Quando usi ytt, devi disattivare il designer: il designer converte i file YAML in JSON intermedio e scarta la sintassi di ytt (che consiste di commenti YAML).
 
-Nella directory radice deve esistere una directory `lib`; viene inclusa automaticamente nella chiamata a ytt.
-I dati si possono fornire globalmente impostando variabili d'ambiente con un prefisso:  
+Nella directory radice deve esistere una directory `lib`; viene inclusa automaticamente nella chiamata a ytt. I dati si possono fornire globalmente impostando variabili d'ambiente con un prefisso:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -945,11 +941,7 @@ L'identità dell'utente consente schemi come i seguenti:
 - **Autorizzazione lato playbook**: verifica che `__ansibleforms__.user.groups` contenga un gruppo richiesto prima che il playbook prosegua, come controllo di difesa in profondità indipendente dall'elenco `roles` del modulo
 
 {: .note }
-> L'oggetto qui sopra è ciò che viene inviato per impostazione predefinita. Se l'istanza imposta `EXTRAVARS_USER_FIELDS`,
-> o il modulo imposta `userExtravars`, vengono inviate solo le chiavi indicate lì, quindi un playbook che
-> verifica `__ansibleforms__.user.groups` richiede che `groups` sia una di esse. Prima della 7.9.0 l'oggetto è `ansibleforms_user`, ancora inviato e deprecato.
-> Il campo `__user__`
-> del frontend viene dal token di accesso e non viene mai ridotto da nessuna delle due impostazioni.
+> L'oggetto qui sopra è ciò che viene inviato per impostazione predefinita. Se l'istanza imposta `EXTRAVARS_USER_FIELDS`, o il modulo imposta `userExtravars`, vengono inviate solo le chiavi indicate lì, quindi un playbook che verifica `__ansibleforms__.user.groups` richiede che `groups` sia una di esse. Prima della 7.9.0 l'oggetto è `ansibleforms_user`, ancora inviato e deprecato. Il campo `__user__` del frontend viene dal token di accesso e non viene mai ridotto da nessuna delle due impostazioni.
 
 ---
 
@@ -981,10 +973,7 @@ Quando sono impostati sia il giorno del mese sia il giorno della settimana, la p
 Nella pagina **Pianificazioni**, l'editor cron descrive l'espressione e mostra in anteprima le sue prossime esecuzioni. Non accetta abbreviazioni come `@daily`, il carattere jolly `?` né il modificatore `W` (giorno feriale più vicino), quindi attieniti alle forme della tabella.
 
 {: .note }
-> **Fuso orario** Le pianificazioni cron girano nel fuso orario del server, impostato con [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (predefinito `UTC`), non nel fuso orario del tuo profilo o del tuo browser. `0 2 * * *` con `LOG_TZ=Europe/Madrid` gira alle 02:00
-> ora di Madrid tutto l'anno, seguendo l'ora legale. L'editor cron mostra in anteprima le prossime esecuzioni in quello stesso fuso. Le pianificazioni
-> di pull dei repository usano lo stesso fuso.
+> **Fuso orario** Le pianificazioni cron girano nel fuso orario del server, impostato con [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (predefinito `UTC`), non nel fuso orario del tuo profilo o del tuo browser. `0 2 * * *` con `LOG_TZ=Europe/Madrid` gira alle 02:00 ora di Madrid tutto l'anno, seguendo l'ora legale. L'editor cron mostra in anteprima le prossime esecuzioni in quello stesso fuso. Le pianificazioni di pull dei repository usano lo stesso fuso.
 
 ---
 

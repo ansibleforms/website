@@ -53,8 +53,7 @@ Der Statuscode sagt, was schiefgelaufen ist:
 | `429` | Zu viele Anfragen an die Endpunkte für Anmeldung und Tokens oder zu viele fehlgeschlagene Anmeldungen (siehe [Authentifizierung](authentication.html)) |
 | `500` | Der Server ist gescheitert; das Serverprotokoll enthält den Grund |
 
-Bei einem Job bedeutet `409`, dass er im falschen Zustand für die Aktion ist: einen Job abbrechen, der nicht läuft (oder dessen Abbruch bereits angefordert wurde),
-einen Job erneut starten, der noch läuft, oder einen Job genehmigen oder ablehnen, der nicht mehr auf eine Genehmigung wartet.
+Bei einem Job bedeutet `409`, dass er im falschen Zustand für die Aktion ist: einen Job abbrechen, der nicht läuft (oder dessen Abbruch bereits angefordert wurde), einen Job erneut starten, der noch läuft, oder einen Job genehmigen oder ablehnen, der nicht mehr auf eine Genehmigung wartet.
 
 ---
 

@@ -86,12 +86,9 @@ Os formulários de vários repositórios são lidos pela ordem em que os reposit
 
 A maioria dos problemas aparece na coluna **Pull** e em **Mostrar saída do último pull** (ou **Mostrar saída do último push**), que contêm a própria mensagem de erro do git.
 
-- [O clone ou pull de um repositório falhou](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticação, hosts
-  conhecidos e alterações locais.
-- [O repositório de formulários ainda não está clonado](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): o designer
-  não pode guardar antes do primeiro clone.
-- Um repositório preso em `running` é reposto como `failed`: depois de um reinício, no arranque seguinte; no espaço de um minuto quando o nó
-  que executa a sua operação git deixa de responder durante 2 minutos; e, em qualquer caso, ao fim de 2 horas. Faça **Pull** de novo.
+- [O clone ou pull de um repositório falhou](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticação, hosts conhecidos e alterações locais.
+- [O repositório de formulários ainda não está clonado](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): o designer não pode guardar antes do primeiro clone.
+- Um repositório preso em `running` é reposto como `failed`: depois de um reinício, no arranque seguinte; no espaço de um minuto quando o nó que executa a sua operação git deixa de responder durante 2 minutos; e, em qualquer caso, ao fim de 2 horas. Faça **Pull** de novo.
 
 ---
 

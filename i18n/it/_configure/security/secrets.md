@@ -49,16 +49,10 @@ Quando i segreti salvati erano cifrati con una chiave che non è nessuna delle d
 
 Un accesso restituisce un access token di breve durata e un refresh token più lungo, che il browser usa per ottenere una nuova coppia:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` per impostazione predefinita. Più breve
-  limita l'uso di un token intercettato.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` per
-  impostazione predefinita. È il tempo per cui un browser inattivo resta connesso.
-* L'opzione di ruolo `allowApiTokens` permette a un utente di richiedere un token API valido per un certo numero di giorni, ed
-  `extendedTokenExpiration` ne aggiunge uno che non scade mai. Concedile solo ai ruoli che hanno bisogno di accesso API dagli script.
-  Nella [pagina del profilo](../profile/api-token.html) un token si crea da una sessione del browser che ha effettuato l'accesso al massimo 10 minuti
-  prima, e mai da un altro token API. Un token che non scade mai dura 50 anni, e gli eventi qui sotto lo terminano comunque.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` per impostazione predefinita. La durata massima di un
-  token API: una richiesta più lunga viene ridotta a questo valore.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` per impostazione predefinita. Più breve limita l'uso di un token intercettato.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` per impostazione predefinita. È il tempo per cui un browser inattivo resta connesso.
+* L'opzione di ruolo `allowApiTokens` permette a un utente di richiedere un token API valido per un certo numero di giorni, ed `extendedTokenExpiration` ne aggiunge uno che non scade mai. Concedile solo ai ruoli che hanno bisogno di accesso API dagli script. Nella [pagina del profilo](../profile/api-token.html) un token si crea da una sessione del browser che ha effettuato l'accesso al massimo 10 minuti prima, e mai da un altro token API. Un token che non scade mai dura 50 anni, e gli eventi qui sotto lo terminano comunque.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` per impostazione predefinita. La durata massima di un token API: una richiesta più lunga viene ridotta a questo valore.
 
 Un token è un JWT firmato, ma il server tiene anche una lista di token revocati, condivisa da tutti i nodi dell'app, così un token può terminare prima di scadere:
 

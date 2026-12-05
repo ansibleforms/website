@@ -73,10 +73,8 @@ Ein ausgeschalteter Runner bleibt mit seinen Einstellungen in der Liste, aber ke
 
 Seit 7.3.0 bittet ein AnsibleForms-Runner in einem Socket-Modus (`outbound` oder `inbound`), den der Controller noch nicht kennt, um Beitritt. Er meldet sich mit seinem eigenen `RTE_TOKEN` und seinem `RTE_NAME`: ein ausgehender Runner, wenn er sich zum ersten Mal beim Controller einwählt, ein eingehender in seinem einen Registrierungsaufruf. Ohne Beitrittstoken tut der Controller dann Folgendes:
 
-1. Er speichert das `RTE_TOKEN` des Runners in neuen Anmeldedaten vom Typ AnsibleForms namens `<name>-rte` (mit angehängter Nummer, wenn der Name
-   vergeben ist) und bei einem eingehenden Runner dessen Adresse, `RTE_URL`
-2. Er fügt einen nach `RTE_NAME` benannten Runner hinzu, Typ AnsibleForms, in seinem Modus, der sich mit diesen Anmeldedaten anmeldet, markiert als **Wartet auf
-   Freigabe** und ausgeschaltet. Seine Beschreibung nennt den Host, von dem die Anfrage kam
+1. Er speichert das `RTE_TOKEN` des Runners in neuen Anmeldedaten vom Typ AnsibleForms namens `<name>-rte` (mit angehängter Nummer, wenn der Name vergeben ist) und bei einem eingehenden Runner dessen Adresse, `RTE_URL`
+2. Er fügt einen nach `RTE_NAME` benannten Runner hinzu, Typ AnsibleForms, in seinem Modus, der sich mit diesen Anmeldedaten anmeldet, markiert als **Wartet auf Freigabe** und ausgeschaltet. Seine Beschreibung nennt den Host, von dem die Anfrage kam
 
 Ein ausgehender Runner bleibt verbunden, während er wartet, erhält aber keinen Job. Bei einem eingehenden wählt sich der Controller erst ein, wenn er freigegeben ist. Beide protokollieren, dass sie darauf warten, dass ein Admin sie unter **Verbindungen > Runner** freigibt, mit dem Fingerabdruck ihres Tokens.
 

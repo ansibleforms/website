@@ -14,8 +14,7 @@ Propietats que comparteixen tots els tipus de formulari
 
 ---
 
-Aquestes propietats s'apliquen a **tots els tipus de formulari**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (obsolet) i `subform`.
+Aquestes propietats s'apliquen a **tots els tipus de formulari**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (obsolet) i `subform`.
 
 Totes les altres propietats són específiques de cada tipus i es documenten a la pàgina del tipus de formulari corresponent.
 

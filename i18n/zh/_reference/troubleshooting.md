@@ -413,11 +413,8 @@ AnsibleForms 重启后，或使用一天后，所有用户都会被送回登录�
 
 升级到 7.1.0 或更高版本：登录令牌不再携带组，因此其大小不再取决于用户所属组的数量，并且当请求以 431 被拒绝时，界面会给出提示而不是显示空页面。在能够升级之前，可以：
 
-* 在 **访问 > SSO** 下为提供方设置 **组筛选**，即一个只保留您的
-  角色所用组的正则表达式，参见 [Entra ID](authentication/entra-id.html) 或 [OIDC](authentication/oidc.html)；用户重新登录后
-  即可获得更小的令牌
-* 或者用环境变量 `NODE_OPTIONS=--max-http-header-size=65536` 提高 Node.js 的限制，然后
-  重启 AnsibleForms
+* 在 **访问 > SSO** 下为提供方设置 **组筛选**，即一个只保留您的角色所用组的正则表达式，参见 [Entra ID](authentication/entra-id.html) 或 [OIDC](authentication/oidc.html)；用户重新登录后即可获得更小的令牌
+* 或者用环境变量 `NODE_OPTIONS=--max-http-header-size=65536` 提高 Node.js 的限制，然后重启 AnsibleForms
 
 从 7.1.0 起，[`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) 设置同样的限制，默认 16384 字节，在启动时读取，用于其他较大的请求头，例如前面的单点登录网关设置的大型 cookie。同时也要提高代理的请求头限制，参见 [请求头大小](production/reverse-proxy.html#request-header-size)。
 
@@ -538,18 +535,11 @@ socket 模式的运行器通过一条 WebSocket 与控制器通信：出站时�
 **解决方法**
 
 * **令牌被拒绝**：把运行器凭据（**连接 > 凭据**）中的令牌交给运行器，或者反过来
-* **等待批准**：在 **连接 > 运行器** 下批准它，批准前先确认那里显示的指纹与其日志中的一致
-  （参见 [批准运行器](runners/list.html#approving-a-runner)）
-* **由数据库模式的配置种子管理**：在种子中为该运行器设置 `rte_mode`，并配上它的凭据（入站时还要有其
-  地址），然后重启运行器
-* **入站但没有 `RTE_URL`**：把 `RTE_URL` 设为控制器访问运行器所用的地址，或者去掉 `CONTROLLER_URL`，在
-  种子中或在 **连接 > 运行器** 下声明该运行器
-* **证书不是固定的那张**：通过 HTTPS 的入站运行器在注册时发送其证书，控制器只用那张证书
-  连接它。换了新证书后，运行器会在注册时再次发送；如果凭据的 CA 证书包是
-  手动设置的，控制器会保留它并记录
-  `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **[DEPRECATED] 警告**：Node 运行器以数据库模式运行；在它上面设置 `RTE_MODE`，从其环境中删除 `DB_*`，并把其运行器设为该模式（参见
-  [模式](rte/modes.html)），或者用 [AnsibleForms 运行器](rte/runner/)替换它
+* **等待批准**：在 **连接 > 运行器** 下批准它，批准前先确认那里显示的指纹与其日志中的一致（参见 [批准运行器](runners/list.html#approving-a-runner)）
+* **由数据库模式的配置种子管理**：在种子中为该运行器设置 `rte_mode`，并配上它的凭据（入站时还要有其地址），然后重启运行器
+* **入站但没有 `RTE_URL`**：把 `RTE_URL` 设为控制器访问运行器所用的地址，或者去掉 `CONTROLLER_URL`，在种子中或在 **连接 > 运行器** 下声明该运行器
+* **证书不是固定的那张**：通过 HTTPS 的入站运行器在注册时发送其证书，控制器只用那张证书连接它。换了新证书后，运行器会在注册时再次发送；如果凭据的 CA 证书包是手动设置的，控制器会保留它并记录 `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **[DEPRECATED] 警告**：Node 运行器以数据库模式运行；在它上面设置 `RTE_MODE`，从其环境中删除 `DB_*`，并把其运行器设为该模式（参见 [模式](rte/modes.html)），或者用 [AnsibleForms 运行器](rte/runner/)替换它
 
 ---
 

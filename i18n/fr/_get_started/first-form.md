@@ -98,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quand un dépôt git a **Utiliser pour les playbooks ?** activé, les playbooks sont exécutés depuis ce dépôt à la place :
-> commitez-y `hello.yaml`. Voir [Concepteur et git](gui/designer-and-git.html).
+> Quand un dépôt git a **Utiliser pour les playbooks ?** activé, les playbooks sont exécutés depuis ce dépôt à la place : commitez-y `hello.yaml`. Voir [Concepteur et git](gui/designer-and-git.html).
 
 ---
 
@@ -108,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Les formulaires sont des fichiers YAML dans le dossier des formulaires. Le Concepteur les modifie dans le navigateur et les vérifie avant d'enregistrer.
 
 1. Cliquez sur **Concepteur** dans le menu du haut, puis sur **Formulaires** dans le menu de gauche.
-2. Cliquez sur l'interrupteur en haut à droite (**Démarrer le concepteur**). Il verrouille la configuration pour que personne d'autre ne la modifie en même
-   temps, puis affiche **Verrouillé par moi**.
-3. Cliquez sur **Nouveau fichier**, le premier bouton de la barre d'outils, et saisissez le nom de fichier `hello-world.yaml`. Le Concepteur y ajoute un formulaire
-   appelé `New Form`.
+2. Cliquez sur l'interrupteur en haut à droite (**Démarrer le concepteur**). Il verrouille la configuration pour que personne d'autre ne la modifie en même temps, puis affiche **Verrouillé par moi**.
+3. Cliquez sur **Nouveau fichier**, le premier bouton de la barre d'outils, et saisissez le nom de fichier `hello-world.yaml`. Le Concepteur y ajoute un formulaire appelé `New Form`.
 4. Remplacez le YAML de l'éditeur par ce formulaire :
 
 ```yaml

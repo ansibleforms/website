@@ -26,12 +26,9 @@ O AnsibleForms ajusta-se com variáveis de ambiente, quer corra com Docker Compo
 
 O servidor lê cada variável da primeira destas origens que a define, por isso um valor mais acima na lista ganha sempre:
 
-1. **O ambiente do processo**: `environment:` e `env_file:` no docker-compose (o `.env` do projeto é passado desta forma),
-   `env` e `envFrom` no Kubernetes, ou a shell que arranca o `node`.
-2. **`persistent/.env`**, o ficheiro que as páginas de definições escrevem (`data/.env` no projeto docker-compose, outro caminho com
-   `MANAGED_ENV_PATH`). É lido em cada arranque, também em produção, e nunca se sobrepõe a uma variável que já esteja definida.
-3. **`server/.env.<NODE_ENV>`**, por exemplo `.env.development`. Só é lido quando `NODE_ENV` não é `production` (ou com
-   `FORCE_DOTENV=1`), na prática ao correr [a partir do código-fonte](../installation/from-source.html) em modo de desenvolvimento.
+1. **O ambiente do processo**: `environment:` e `env_file:` no docker-compose (o `.env` do projeto é passado desta forma), `env` e `envFrom` no Kubernetes, ou a shell que arranca o `node`.
+2. **`persistent/.env`**, o ficheiro que as páginas de definições escrevem (`data/.env` no projeto docker-compose, outro caminho com `MANAGED_ENV_PATH`). É lido em cada arranque, também em produção, e nunca se sobrepõe a uma variável que já esteja definida.
+3. **`server/.env.<NODE_ENV>`**, por exemplo `.env.development`. Só é lido quando `NODE_ENV` não é `production` (ou com `FORCE_DOTENV=1`), na prática ao correr [a partir do código-fonte](../installation/from-source.html) em modo de desenvolvimento.
 4. **A predefinição integrada**, mostrada nas tabelas de cada grupo.
 
 As páginas de definições, em **Definições > Geral**, mostram o valor em vigor e guardam as alterações em `persistent/.env`. Muitas variáveis aplicam-se assim que são guardadas; as outras são guardadas mas precisam de um reinício, e a página lista-as depois de guardar. Uma variável definida no ambiente do processo não pode ser alterada aí: a página mostra-a como *Definido no ambiente, por isso não pode ser alterado aqui.* Algumas variáveis, como `ENCRYPTION_SECRET` e `ACCESS_TOKEN_SECRET`, nunca podem ser alteradas a partir da página.

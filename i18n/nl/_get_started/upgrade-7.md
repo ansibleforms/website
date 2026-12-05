@@ -28,8 +28,7 @@ Versie 7 schrapt alles wat 6.x als verouderd markeerde; los het eerst op 6.5 op,
 Formulieren staan alleen nog in de map met formulieren (`FORMS_FOLDER_PATH`) of in een formulierenrepository; de basisconfiguratie bevat de categorieën, rollen en constanten.
 
 - **Een bestand `forms.yaml`:** hernoem het naar `config.yaml`. Op 6.5 heeft de instellingenpagina daarvoor een knop **Convert forms.yaml to config.yaml**.
-- **Een sectie `forms:` in de basisconfiguratie:** versie 7 weigert die. Zet elk formulier in een eigen bestand, bijvoorbeeld
-  door het in de designer van 6.5 naar een bestand te slepen.
+- **Een sectie `forms:` in de basisconfiguratie:** versie 7 weigert die. Zet elk formulier in een eigen bestand, bijvoorbeeld door het in de designer van 6.5 naar een bestand te slepen.
 - **Omgevingsvariabelen:**
 
   | Verwijderd | Gebruik in plaats daarvan |
@@ -58,10 +57,8 @@ Elke verwijderde eigenschap heeft een directe vervanger:
 De datasource-imports en hun beheerpagina's zijn verwijderd, net als de AnsibleForms Galaxy-collection, waarvan de modules alleen daarvoor dienden.
 
 - Geplande imports stoppen en de datasourcetabellen worden verwijderd: noteer eerst wat je nodig hebt.
-- De dataschema's die een import vulde zijn eigen databases en blijven bestaan. Een formulier dat
-  ze via een referentie bevraagt, blijft werken.
-- Om die gegevens actueel te houden, voer je de import uit als een eigen playbook, bijvoorbeeld vanuit een
-  planning.
+- De dataschema's die een import vulde zijn eigen databases en blijven bestaan. Een formulier dat ze via een referentie bevraagt, blijft werken.
+- Om die gegevens actueel te houden, voer je de import uit als een eigen playbook, bijvoorbeeld vanuit een planning.
 
 ### API v1
 
@@ -133,10 +130,7 @@ runners:
 De seed leest `RTE_TOKEN` uit de omgeving van de app. Zie [Runners](runners.html) en [AnsibleForms-runner](rte/runner/).
 
 {: .warning }
-> **Hetzelfde contract voor de app en de runner** De app lost de referenties van een job op en geeft ze aan de runner, verzegeld
-> voor die runner, en beide moeten hetzelfde contract spreken: 3 sinds 7.3.0, in de socketmodi. Een runner met een ander contract wordt
-> geweigerd: houd de runner op de release van de app, en upgrade beide samen. Een runner van een oudere 7-release blijft werken
-> zolang het contract hetzelfde blijft (zie [Het contract](rte/images.html#the-contract)).
+> **Hetzelfde contract voor de app en de runner** De app lost de referenties van een job op en geeft ze aan de runner, verzegeld voor die runner, en beide moeten hetzelfde contract spreken: 3 sinds 7.3.0, in de socketmodi. Een runner met een ander contract wordt geweigerd: houd de runner op de release van de app, en upgrade beide samen. Een runner van een oudere 7-release blijft werken zolang het contract hetzelfde blijft (zie [Het contract](rte/images.html#the-contract)).
 
 
 ### Wat de RTE-image bevat
@@ -151,8 +145,7 @@ De images van de runtime-omgeving komen in drie lagen, elk gebouwd op de vorige:
 
 De overstap van 6.5 (ansible 12 met ansible-core 2.19) verandert voor je playbooks ook het volgende:
 
-- **ansible-core 2.21:** lees de [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
-  voor 2.20 en 2.21.
+- **ansible-core 2.21:** lees de [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) voor 2.20 en 2.21.
 - **Python 3.14:** de images van de runtime-omgeving draaien python 3.14.
 - **Geen `boto` meer:** de oude bibliotheek `boto` 2 is weg. De collection `amazon.aws` gebruikt `boto3`, dat erin zit.
 
@@ -168,11 +161,8 @@ Twee omgevingsvariabelen horen nu bij de runner en worden niet meer door de app 
 
 De app-image en de RTE-images draaien als de gebruiker `node` (uid 1000) in plaats van root, en hun homemap is `/home/node`:
 
-- **Maak uid 1000 eenmalig eigenaar van de volumes.** Voor de persistente en ssh-volumes voer je
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` uit; voor een map op de host `sudo chown -R 1000:1000 <folder>`.
-  Op Kubernetes zet je `fsGroup: 1000`.
-- **Koppel de ssh-map op `/home/node/.ssh`**, niet op `/root/.ssh`. Als je
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) op `/root` hebt gezet, verwijder het dan of zet het op `/home/node`.
+- **Maak uid 1000 eenmalig eigenaar van de volumes.** Voor de persistente en ssh-volumes voer je `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` uit; voor een map op de host `sudo chown -R 1000:1000 <folder>`. Op Kubernetes zet je `fsGroup: 1000`.
+- **Koppel de ssh-map op `/home/node/.ssh`**, niet op `/root/.ssh`. Als je [`HOME_PATH`](customization/paths.html#env_HOME_PATH) op `/root` hebt gezet, verwijder het dan of zet het op `/home/node`.
 - **Je eigen RTE-image**, gebouwd op een RTE-laag, schakelt voor de installaties over naar `USER root` en aan het eind terug naar `USER node`.
 
 
@@ -180,10 +170,8 @@ De app-image en de RTE-images draaien als de gebruiker `node` (uid 1000) in plaa
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) staat nu standaard op `enforce` (6.5: `off`). Elke start, vanuit de browser of via `POST /api/v2/job`, wordt gecontroleerd tegen de regels van het formulier, en de job draait met de extravars en referenties die de server uit de gecontroleerde waarden opbouwt.
 
-- **REST-aanroepers moeten `rawFormData` meesturen**, de ruwe veldwaarden zoals de browser ze stuurt. Een start met alleen
-  `extravars` wordt geweigerd, omdat de waarden ervan niet te controleren zijn.
-- **Om eerst te zien wat geweigerd zou worden**, zet je `LAUNCH_VALIDATION=log` en lees je de waarschuwingen in het log. `off` herstelt het
-  gedrag van 6.5.
+- **REST-aanroepers moeten `rawFormData` meesturen**, de ruwe veldwaarden zoals de browser ze stuurt. Een start met alleen `extravars` wordt geweigerd, omdat de waarden ervan niet te controleren zijn.
+- **Om eerst te zien wat geweigerd zou worden**, zet je `LAUNCH_VALIDATION=log` en lees je de waarschuwingen in het log. `off` herstelt het gedrag van 6.5.
 
 Zie [Startvalidatie](launch-validation/) voor de details.
 
@@ -198,10 +186,8 @@ Een playbook dat een van deze met `lookup('env', ...)` las, moet de waarde op ee
 
 Een gebruiker met toegang tot de instellingen heeft niet langer volledige controle over wie beheerder is en waar referenties naartoe gaan:
 
-- **Runners:** alleen de rol admin voegt een runner toe, wijzigt of verwijdert hem, omdat een runner de referenties ontvangt van de jobs
-  die hij uitvoert. Gebruikers met toegang tot de instellingen kunnen runners nog steeds zien en testen.
-- **Beheerdersaccounts en -groepen:** alleen de rol admin kent beheerdersrechten toe. Zonder die rol kan een gebruiker geen account in een groep zetten die de
-  rol admin noemt, en geen beheerdersaccount of zo'n groep wijzigen, resetten of verwijderen.
+- **Runners:** alleen de rol admin voegt een runner toe, wijzigt of verwijdert hem, omdat een runner de referenties ontvangt van de jobs die hij uitvoert. Gebruikers met toegang tot de instellingen kunnen runners nog steeds zien en testen.
+- **Beheerdersaccounts en -groepen:** alleen de rol admin kent beheerdersrechten toe. Zonder die rol kan een gebruiker geen account in een groep zetten die de rol admin noemt, en geen beheerdersaccount of zo'n groep wijzigen, resetten of verwijderen.
 - **Rollen:** een designer zonder de rol admin kan de rollen niet wijzigen. Een opslag of herstel waarvan de rollen afwijken, wordt geweigerd.
 
 Geef de rol admin aan wie runners, beheerders en rollen beheert.
@@ -223,8 +209,7 @@ Een API-token dat met `?expiryDays=` is aangevraagd, leeft hooguit [`API_TOKEN_M
 Aanmelden met Entra ID (Azure AD) gebruikt nu OpenID Connect, alleen tegen je eigen tenant, en een gebruiker van een andere tenant kan zich niet aanmelden. Een provider zonder tenant-id, of met `common`, `organizations` of `consumers`, wordt geweigerd.
 
 - **Stel de tenant-id in** bij de SSO-provider: de Directory (tenant) ID, een GUID, of het domein van de tenant.
-- **Ken de Graph-machtigingen toe:** de aanmelding vraagt om `openid profile email User.Read GroupMember.Read.All`. Geef de app-
-  registratie de gedelegeerde Microsoft Graph-machtigingen `User.Read` en `GroupMember.Read.All`, met admin consent.
+- **Ken de Graph-machtigingen toe:** de aanmelding vraagt om `openid profile email User.Read GroupMember.Read.All`. Geef de app- registratie de gedelegeerde Microsoft Graph-machtigingen `User.Read` en `GroupMember.Read.All`, met admin consent.
 - **Gebruik bij voorkeur groeps-id's in rollen:** noem een groep als `azuread/<object id>` (`entraid/<object id>` vanaf 7.3.0) in plaats van met de weergavenaam.
 
 Zie [Entra ID](authentication/entra-id.html) voor de instelling.
@@ -241,8 +226,7 @@ Een niet-afgevangen exceptie beëindigt nu het proces, gelogd op niveau `crit`, 
 
 Nog twee dingen zijn weg in 7, zonder dat je op 6.5 iets hoeft te doen:
 
-- **AWX- en AAP-verbindingen:** de tabel `awx`, `/api/v2/awx` en de pagina A.A.P. zijn weg. De upgrade zet elke AWX- of
-  AAP-verbinding over naar **Verbindingen → Runners**, als runner van het type `awx`, en formulieren met `awx:` blijven werken.
+- **AWX- en AAP-verbindingen:** de tabel `awx`, `/api/v2/awx` en de pagina A.A.P. zijn weg. De upgrade zet elke AWX- of AAP-verbinding over naar **Verbindingen → Runners**, als runner van het type `awx`, en formulieren met `awx:` blijven werken.
 - **`NAV_HOME_LABEL` en `NAV_HOME_ICON`:** worden niet meer gelezen. De eerste link in de kopbalk is altijd Formulieren.
 
 ### Verouderd in 7, verwijderd in 8

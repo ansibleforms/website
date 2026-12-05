@@ -53,10 +53,8 @@ Um nome de ficheiro sozinho também é encontrado numa subpasta, quando só um f
 Uma tarefa de workflow corre no servidor do AnsibleForms, e cada nó de playbook corre como uma tarefa própria, filha da tarefa do workflow, tal como os passos de um formulário multistep: um playbook do designer num runner AnsibleForms ou, para um nó com `runner:`, o modelo ou job desse runner em AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins (ver [Onde corre um nó](designer.html#where-a-node-runs)). A página da tarefa desenha o workflow em direto: cada nó com a cor do seu estado, as ligações que dispararam e os nós que não vão correr. Os dados no topo indicam o workflow em vez de um playbook.
 
 - **Clique num nó** que terminou para abrir o seu resultado num diálogo.
-- **O resultado** contém o resultado de cada nó sob um cabeçalho `WORKFLOW NODE [identifier] (status)`, pela ordem em que os nós
-  terminaram.
-- **Mostrar extravars** e **Mostrar artefactos**, no cabeçalho de cada nó no resultado e no diálogo aberto a partir do grafo,
-  mostram as extravars e os artefactos próprios desse nó (`{}` quando não tem nenhum), em JSON ou YAML, com um botão Copiar.
+- **O resultado** contém o resultado de cada nó sob um cabeçalho `WORKFLOW NODE [identifier] (status)`, pela ordem em que os nós terminaram.
+- **Mostrar extravars** e **Mostrar artefactos**, no cabeçalho de cada nó no resultado e no diálogo aberto a partir do grafo, mostram as extravars e os artefactos próprios desse nó (`{}` quando não tem nenhum), em JSON ou YAML, com um botão Copiar.
 
 As extravars de um nó contêm o que os nós anteriores lhe passaram, e os seus artefactos o que o seu playbook recolheu com `set_stats`. Os dois botões seguem as [opções de função](../repositories/roles.html#role-options) `showExtravars` e `showArtifacts`. Os mesmos dados vêm de `GET /api/v2/job/{id}/node/{nodeId}`, para quem possa ver a tarefa.
 
@@ -89,12 +87,10 @@ Um formulário de workflow sem `approval` também retém a tarefa num nó de apr
 
 A partir da 7.7.0, uma tarefa de workflow que falhou pode ser relançada a partir do seu nó com falha, mantendo os nós que tiveram sucesso. **Relançar tarefa** na página da tarefa tem então uma seta com **A partir do primeiro nó**, o relançamento completo, e **A partir do nó com falha**. A nova tarefa passa pela mesma aprovação, validação no lançamento e permissões que qualquer [relançamento](../jobs/actions.html#relaunch-a-job):
 
-- **Os nós que tiveram sucesso** não executam nada. O grafo mostra-os a cinzento, *da execução anterior*, e o resultado tem um banner
-  `WORKFLOW NODE [identifier] (successful) #n carried over` para cada um, sem resultado de nó para abrir.
+- **Os nós que tiveram sucesso** não executam nada. O grafo mostra-os a cinzento, *da execução anterior*, e o resultado tem um banner `WORKFLOW NODE [identifier] (successful) #n carried over` para cada um, sem resultado de nó para abrir.
 - **O que passaram** continua a chegar aos nós seguintes: os seus artefactos de `set_stats` são guardados com a tarefa e passados adiante.
 - **A execução começa** no(s) nó(s) com falha, e continua pelas ligações do workflow como numa primeira execução.
-- **A página da tarefa** mostra **relançamento de #N**, com *nó com falha* ao lado, e o seu resultado começa com
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **A página da tarefa** mostra **relançamento de #N**, com *nó com falha* ao lado, e o seu resultado começa com `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Uma tarefa de workflow do AnsibleForms só oferece **A partir do nó com falha** quando todas estas condições se cumprem; caso contrário, **Relançar tarefa** é o botão simples:
 

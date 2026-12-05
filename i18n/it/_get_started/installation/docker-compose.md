@@ -267,8 +267,7 @@ Una volta avviati i container, apri AnsibleForms in un browser:
 
 * Apri `https://your_ip` (porta 443, vedi `WEBAPP_LOCAL_PORT` nel file .env)
 * Accedi come `admin` con la `ADMIN_PASSWORD` del file `.env`; finché è ancora quella predefinita `AnsibleForms!123`, scegli una nuova password
-* Controlla in **Connessioni > Runner** che il runner sia elencato come `rte`, il runner predefinito, e che la sua pagina mostri la sua
-  **Connessione** come **Connesso**
+* Controlla in **Connessioni > Runner** che il runner sia elencato come `rte`, il runner predefinito, e che la sua pagina mostri la sua **Connessione** come **Connesso**
 * Prossimi passi:
   * Crea moduli aggiungendo file YAML alla cartella data/forms/ o usando il designer integrato
   * Aggiungi i tuoi playbook alla cartella data/playbooks/

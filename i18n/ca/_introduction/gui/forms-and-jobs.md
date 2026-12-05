@@ -85,8 +85,7 @@ Totes les tasques amb el seu estat i les seves hores, filtrades per estat des de
 
 ## Diversos passos
 
-Una tasca de diversos passos, amb la sortida de cada pas sota la tasca principal. Els formularis de diversos passos són obsolets des de la 7: un
-[workflow](../workflows/) encadena playbooks, plantilles i aprovacions en el seu lloc.
+Una tasca de diversos passos, amb la sortida de cada pas sota la tasca principal. Els formularis de diversos passos són obsolets des de la 7: un [workflow](../workflows/) encadena playbooks, plantilles i aprovacions en el seu lloc.
 
 ![Formulari de diversos passos](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Una tasca de diversos passos, amb la sortida de cada pas sota la tasca principal
 
 ## Programacions
 
-Programa formularis perquè s'executin a hores concretes o a intervals. Els [exemples de cron](../faq.html#which-cron-expressions-can-i-use) llisten
-expressions habituals i expliquen en quina zona horària s'executa una programació.
+Programa formularis perquè s'executin a hores concretes o a intervals. Els [exemples de cron](../faq.html#which-cron-expressions-can-i-use) llisten expressions habituals i expliquen en quina zona horària s'executa una programació.
 
 ![Programacions](../assets/screenshots/schedules.jpg)

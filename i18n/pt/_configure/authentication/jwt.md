@@ -29,15 +29,11 @@ Um fornecedor de Autenticação JWT não inicia a sessão de ninguém na página
 
 Cada pedido à API tenta primeiro o token próprio do AnsibleForms, e depois os fornecedores de Autenticação JWT:
 
-1. Um token do AnsibleForms (de uma sessão ou um [token de API](../profile/api-token.html)) é verificado como antes. Um que
-   expirou ou foi revogado é recusado, e nunca é tentado junto de um fornecedor.
-2. Só é tentado um token assinado com um algoritmo assimétrico: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 ou
-   ES512. Um token assinado com um segredo partilhado (HS256) ou sem assinatura (`none`) é recusado.
+1. Um token do AnsibleForms (de uma sessão ou um [token de API](../profile/api-token.html)) é verificado como antes. Um que expirou ou foi revogado é recusado, e nunca é tentado junto de um fornecedor.
+2. Só é tentado um token assinado com um algoritmo assimétrico: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 ou ES512. Um token assinado com um segredo partilhado (HS256) ou sem assinatura (`none`) é recusado.
 3. A claim `iss` do token escolhe os fornecedores ativados de que é o **URL do emissor**; uma `/` final não faz diferença.
-4. As chaves de assinatura vêm do documento de discovery do fornecedor, `<issuer>/.well-known/openid-configuration`, através do seu
-   `jwks_uri`. As chaves ficam em cache, e são lidas de novo quando um token nomeia uma chave que a cache não tem (uma rotação de chaves).
-5. A assinatura, o emissor, a audiência (`aud` tem de conter a **Audiência** do fornecedor) e a expiração são verificados,
-   com 30 segundos de tolerância para relógios que diferem.
+4. As chaves de assinatura vêm do documento de discovery do fornecedor, `<issuer>/.well-known/openid-configuration`, através do seu `jwks_uri`. As chaves ficam em cache, e são lidas de novo quando um token nomeia uma chave que a cache não tem (uma rotação de chaves).
+5. A assinatura, o emissor, a audiência (`aud` tem de conter a **Audiência** do fornecedor) e a expiração são verificados, com 30 segundos de tolerância para relógios que diferem.
 
 Um token que nenhum fornecedor aceita recebe a resposta `401 Unauthorized`, como um pedido sem token. O servidor regista o motivo ao nível de depuração, com o nome do fornecedor e nunca o token.
 
@@ -81,12 +77,9 @@ As funções do utilizador de um token são resolvidas de novo no máximo a cada
 
 Este exemplo aceita os tokens do realm `example` em `https://keycloak.example.com`, emitidos para o cliente `ansibleforms-api`:
 
-1. No Keycloak, adicione um mapper **Audience** ao client scope do cliente da integração, com **Included Client
-   Audience** `ansibleforms-api` e **Add to access token** ligado.
-2. Adicione um mapper **Group Membership** com **Token Claim Name** `groups`, **Full group path** desligado e **Add to access
-   token** ligado.
-3. No AnsibleForms, adicione um fornecedor de Autenticação JWT com o emissor `https://keycloak.example.com/realms/example`,
-   a audiência `ansibleforms-api`, a claim do utilizador `preferred_username` e a claim dos grupos `groups`.
+1. No Keycloak, adicione um mapper **Audience** ao client scope do cliente da integração, com **Included Client Audience** `ansibleforms-api` e **Add to access token** ligado.
+2. Adicione um mapper **Group Membership** com **Token Claim Name** `groups`, **Full group path** desligado e **Add to access token** ligado.
+3. No AnsibleForms, adicione um fornecedor de Autenticação JWT com o emissor `https://keycloak.example.com/realms/example`, a audiência `ansibleforms-api`, a claim do utilizador `preferred_username` e a claim dos grupos `groups`.
 
 A integração chama então a API com o token de acesso do utilizador:
 

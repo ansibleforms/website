@@ -22,8 +22,7 @@ Deixa que els usuaris del directori iniciïn sessió amb la seva pròpia contras
 AnsibleForms es connecta al directori amb un compte de bind, cerca l'usuari i després fa bind com a aquest usuari per comprovar la contrasenya:
 
 1. L'usuari inicia sessió amb nom d'usuari i contrasenya. Quan cap usuari **local** no té aquest nom, es prova LDAP.
-2. AnsibleForms fa bind amb el compte de bind de la credencial del directori, i cerca a la **Base de cerca** una entrada l'**Atribut del
-   nom d'usuari** de la qual sigui igual al nom d'usuari.
+2. AnsibleForms fa bind amb el compte de bind de la credencial del directori, i cerca a la **Base de cerca** una entrada l'**Atribut del nom d'usuari** de la qual sigui igual al nom d'usuari.
 3. Fa bind com a l'entrada trobada, amb la contrasenya que s'ha escrit.
 4. Els grups es llegeixen de l'entrada (o d'una cerca de grups), es filtren i se'ls afegeix el prefix `ldap/`.
 
@@ -94,12 +93,8 @@ Un nom que ja està agafat rep `-2`, `-3`, etc. Un directori de la llavor de con
 
 Els grups vénen d'un de dos llocs, i l'**Atribut de grups** decideix quin es fa servir:
 
-- **Un atribut de l'entrada de l'usuari**, normalment `memberOf`. És la configuració habitual per a Active Directory, i per a
-  OpenLDAP amb l'overlay `memberof`.
-- **Una cerca de grups**, per a directoris sense `memberOf`. Només s'executa quan **Base de cerca de grups** i **Classe de grup**
-  estan tots dos definits: AnsibleForms cerca llavors grups d'aquesta classe l'**Atribut de membre del grup** dels quals contingui
-  l'**Atribut d'usuari del membre del grup** de l'usuari, i desa el resultat a l'atribut `groups`. Posa **Atribut de grups** a `groups`
-  per fer-la servir.
+- **Un atribut de l'entrada de l'usuari**, normalment `memberOf`. És la configuració habitual per a Active Directory, i per a OpenLDAP amb l'overlay `memberof`.
+- **Una cerca de grups**, per a directoris sense `memberOf`. Només s'executa quan **Base de cerca de grups** i **Classe de grup** estan tots dos definits: AnsibleForms cerca llavors grups d'aquesta classe l'**Atribut de membre del grup** dels quals contingui l'**Atribut d'usuari del membre del grup** de l'usuari, i desa el resultat a l'atribut `groups`. Posa **Atribut de grups** a `groups` per fer-la servir.
 
 {: .note }
 > Amb **Atribut de grups** `memberOf`, una cerca de grups configurada s'executa però el seu resultat no s'utilitza per als rols.
@@ -216,10 +211,8 @@ La majoria dels problemes amb LDAP es redueixen a un d'aquests:
 - **Un usuari local amb el mateix nom.** Els usuaris locals es comproven primer, així que mai no es consulta el directori per a aquest nom.
 - **Cap grup, o grups equivocats.** L'Atribut de grups ha d'existir (`groups` amb una cerca de grups); `memberOf` no segueix els grups niats.
 - **Noms de grup que no coincideixen.** Fes servir `ldap/<CN>` amb les mateixes majúscules i minúscules, i comprova que el Filtre de grups conserva el grup.
-- **DN de grup que no comencen per un CN.** Només s'utilitza el primer valor `CN=` com a nom del grup, així que tots els DN de grup
-  han de començar per `CN=` (o `cn=`).
+- **DN de grup que no comencen per un CN.** Només s'utilitza el primer valor `CN=` com a nom del grup, així que tots els DN de grup han de començar per `CN=` (o `cn=`).
 - **Certificats.** El TLS necessita els dos camps de certificat de la credencial i un nom de servidor que coincideixi; Ignora els certificats és només per a proves.
-- **Una configuració que no es pot desar.** Quan un directori ve de la [llavor de configuració](../seed/managed-objects.html), la seva pàgina
-  és només de lectura: canvia el fitxer de la llavor.
+- **Una configuració que no es pot desar.** Quan un directori ve de la [llavor de configuració](../seed/managed-objects.html), la seva pàgina és només de lectura: canvia el fitxer de la llavor.
 
 Un inici de sessió fallit mostra un missatge genèric. El servidor en registra el motiu i el conserva al registre d'auditoria, i per a Active Directory es tradueix a partir del codi del directori, p. ex. `Wrong password`, `Account locked` o `Password expired`.

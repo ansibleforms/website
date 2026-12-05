@@ -29,8 +29,7 @@ Kies **Direct op deze server, zonder containers** bij de stap **Engine** van het
 * **systemd** : de services draaien als systemd-units
 * **Een ondersteunde Linux** : Ubuntu, Debian, RHEL en de rebuilds ervan zoals Rocky Linux en AlmaLinux, SUSE Linux Enterprise of openSUSE
 * **amd64 of arm64**
-* **Internettoegang** : naar de repositories van de distributie, GitHub, nodejs.org en de pakketindexen van Python en Ansible (zie
-  [Air-gapped](#air-gapped) voor wat een releasebundel vervangt)
+* **Internettoegang** : naar de repositories van de distributie, GitHub, nodejs.org en de pakketindexen van Python en Ansible (zie [Air-gapped](#air-gapped) voor wat een releasebundel vervangt)
 
 Op een server die hier niet aan voldoet, verschijnt de engine als *Direct op deze server (vereist root: start het met sudo)* of *Direct op deze server (niet ondersteund op deze Linux)*. Elke rol installeert op deze manier: een controller, een [Runner](installer.html#a-runner) en een Builder, waarvan de binary, BuildKit en twee services beschreven staan in [Een native Builder](installer.html#a-native-builder).
 
@@ -52,13 +51,10 @@ Het installatieprogramma installeert deze uit de pakketten van de distributie, v
 
 Daarna, in de installatiemap, met elke download gecontroleerd tegen de gepubliceerde checksum:
 
-* **AnsibleForms** : de releasebundel `ansibleforms-<version>-linux-<arch>.tar.gz` uit de GitHub-release van de app, de app gebouwd voor
-  Node.js. Een versie zonder bundel meldt *Installeren zonder containers vereist AnsibleForms 7.3.0 of hoger.*
+* **AnsibleForms** : de releasebundel `ansibleforms-<version>-linux-<arch>.tar.gz` uit de GitHub-release van de app, de app gebouwd voor Node.js. Een versie zonder bundel meldt *Installeren zonder containers vereist AnsibleForms 7.3.0 of hoger.*
 * **Node.js** : de nieuwste release van de hoofdversie die de bundel noemt, van nodejs.org
-* **Python en Ansible** : uv, en daarmee de Python van de RTE-images en een virtuele omgeving met Ansible en de bibliotheken van
-  de volledige RTE-image, en daarna de Ansible-collections ervan (zie [De RTE-images](../rte/images.html)). Dit duurt een paar minuten
-* **De startbestanden** : de formulieren, playbooks en instellingen uit de map `data` van het
-  [docker-compose-project](https://github.com/ansibleforms/docker), zoals een nieuwe Docker Compose-installatie ze krijgt. Een Runner houdt alleen zijn Ansible-configuratie en ssh- en git-instellingen
+* **Python en Ansible** : uv, en daarmee de Python van de RTE-images en een virtuele omgeving met Ansible en de bibliotheken van de volledige RTE-image, en daarna de Ansible-collections ervan (zie [De RTE-images](../rte/images.html)). Dit duurt een paar minuten
+* **De startbestanden** : de formulieren, playbooks en instellingen uit de map `data` van het [docker-compose-project](https://github.com/ansibleforms/docker), zoals een nieuwe Docker Compose-installatie ze krijgt. Een Runner houdt alleen zijn Ansible-configuratie en ssh- en git-instellingen
 
 Voor een controller maakt het daarna het schema `AnsibleForms` in MariaDB aan, en een databasegebruiker met de naam van de instantie, met alle rechten op dat schema en nergens anders, die zich alleen vanaf deze server aanmeldt.
 
@@ -114,8 +110,7 @@ De app mag zonder root op een poort onder 1024 luisteren, zoals `443`. De Node-r
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` upgradet een native installatie zoals de andere (zie [Upgraden](installer.html#upgrade)), in deze volgorde:
 
-1. Zet de nieuwe release klaar naast de release die draait: de bundel, Node.js, Python, Ansible en de collections. De draaiende
-   services worden nog niet aangeraakt
+1. Zet de nieuwe release klaar naast de release die draait: de bundel, Node.js, Python, Ansible en de collections. De draaiende services worden nog niet aangeraakt
 2. Voegt de nieuwe startbestanden toe die de release meebrengt, en behoudt elk bestaand bestand
 3. Maakt een back-up van de database (bij een controller) in `installer-backups/`, met een kopie van `app.env` en `rte.env`
 4. Stopt de services, laat `current` naar de nieuwe release wijzen, en start ze weer

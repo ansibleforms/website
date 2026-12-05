@@ -233,8 +233,7 @@ Quando os contentores estiverem a funcionar, abra o AnsibleForms num navegador:
 
 * Abra `http://your_ip:8000` (ou HTTPS, se definiu `HTTPS=1`)
 * Inicie sessão como `admin` / `AnsibleForms!123` (ou com a palavra-passe que definiu com `ADMIN_PASSWORD`) e escolha uma nova palavra-passe
-* Verifique em **Ligações > Runners** que o runner aparece como `rte`, o runner predefinido, e que a sua página mostra a
-  **Ligação** como **Ligado**
+* Verifique em **Ligações > Runners** que o runner aparece como `rte`, o runner predefinido, e que a sua página mostra a **Ligação** como **Ligado**
 * Próximos passos:
   * Crie formulários adicionando ficheiros YAML à pasta `forms` ou usando o designer incorporado
   * Adicione os seus playbooks à pasta `playbooks` da pasta persistente montada

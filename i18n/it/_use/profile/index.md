@@ -28,8 +28,7 @@ Apri il tuo profilo dall'avatar in alto a destra: **Profilo**.
 
 ## Aprire una vista
 
-Il menu a sinistra elenca le viste del profilo in ordine alfabetico. Ogni vista ha un proprio indirizzo,
-così puoi collegarti direttamente a essa:
+Il menu a sinistra elenca le viste del profilo in ordine alfabetico. Ogni vista ha un proprio indirizzo, così puoi collegarti direttamente a essa:
 
 | Vista | Indirizzo |
 |---|---|
@@ -39,8 +38,7 @@ così puoi collegarti direttamente a essa:
 | Permessi | `/profile/permissions` |
 | Preferenze | `/profile/preferences` |
 
-`/profile` da solo apre la prima vista del menu. Le viste che i tuoi ruoli non consentono sono nascoste; il loro indirizzo apre invece la prima
-vista. **Token API** viene mostrata solo quando uno dei tuoi ruoli ha l'opzione di ruolo `allowApiTokens`.
+`/profile` da solo apre la prima vista del menu. Le viste che i tuoi ruoli non consentono sono nascoste; il loro indirizzo apre invece la prima vista. **Token API** viene mostrata solo quando uno dei tuoi ruoli ha l'opzione di ruolo `allowApiTokens`.
 
 ---
 

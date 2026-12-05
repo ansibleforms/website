@@ -21,9 +21,7 @@ Emplena i llança formularis a través d'una conversa
 
 Per als administradors que l'activen, i per als usuaris que hi xategen: emplena i llança formularis a través d'una conversa.
 
-Un botó de xat a cada pàgina obre un
-assistent que troba el formulari adequat, demana la informació que falta, ofereix les opcions del mateix
-formulari com a botons i mostra un resum amb un botó **Llança**. Una tasca només s'inicia quan l'usuari hi fa clic.
+Un botó de xat a cada pàgina obre un assistent que troba el formulari adequat, demana la informació que falta, ofereix les opcions del mateix formulari com a botons i mostra un resum amb un botó **Llança**. Una tasca només s'inicia quan l'usuari hi fa clic.
 
 ---
 
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **Les crides al model surten del servidor**, mai del navegador, així que la clau d'API es queda al servidor
-  (consulta [Proveïdors](providers.html)).
+- **Les crides al model surten del servidor**, mai del navegador, així que la clau d'API es queda al servidor (consulta [Proveïdors](providers.html)).
 - **El model no pot llançar res.** Prepara un resum d'un sol ús; Llança el torna a comprovar abans d'executar-lo.
 - **L'usuari tria els destins.** Les opcions i els noms obligatoris vénen de l'usuari, mai del model.
 - **Escriure "sí" o "llança" no fa res.** Només el botó llança una tasca.

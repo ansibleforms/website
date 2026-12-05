@@ -31,10 +31,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-Eine `_CRON`-Variable nimmt einen Cron mit 5 Feldern (Minute, Stunde, Tag, Monat und Wochentag) in der Zeitzone des Servers,
-[`LOG_TZ`](logging.html#env_LOG_TZ). Der Tab **Zeitplan** jeder Aufgabe, unter **Jobs > System**, schreibt ihre Variable und wendet sie
-sofort auf allen Knoten an, ohne Neustart. Das Neuladen des Config-Seeds hat seine eigene,
-[`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), bei den Variablen des Config-Seeds.
+Eine `_CRON`-Variable nimmt einen Cron mit 5 Feldern (Minute, Stunde, Tag, Monat und Wochentag) in der Zeitzone des Servers, [`LOG_TZ`](logging.html#env_LOG_TZ). Der Tab **Zeitplan** jeder Aufgabe, unter **Jobs > System**, schreibt ihre Variable und wendet sie sofort auf allen Knoten an, ohne Neustart. Das Neuladen des Config-Seeds hat seine eigene, [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), bei den Variablen des Config-Seeds.
 
 ---
 

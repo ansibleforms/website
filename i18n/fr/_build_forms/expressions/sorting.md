@@ -35,8 +35,7 @@ fn.fnSort(['a','b','z','q','c'],{'':{direction:'asc'}})
 
 ## L'objet de tri
 
-Les fonctions REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) prennent cet objet de tri
-en argument. Pour tout autre résultat, comme `fn.fnJq` ou la lecture d'un fichier, enveloppez-le dans `fn.fnSort`.
+Les fonctions REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) prennent cet objet de tri en argument. Pour tout autre résultat, comme `fn.fnJq` ou la lecture d'un fichier, enveloppez-le dans `fn.fnSort`.
 
 ```javascript
 // The sorting object can have multiple forms, for example :

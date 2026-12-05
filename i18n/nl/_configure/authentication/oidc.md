@@ -21,12 +21,10 @@ Single sign-on met een OpenID Connect-provider zoals Keycloak, met rollen uit ee
 
 Met een ingeschakelde OIDC-provider toont de aanmeldpagina een OpenID-knop onder **Aanmelden**. Een aanmelding verloopt dan als volgt:
 
-1. De knop stuurt de browser naar `/api/v2/auth/oidc`, dat hem doorstuurt naar de provider (authorization code flow
-   met PKCE).
+1. De knop stuurt de browser naar `/api/v2/auth/oidc`, dat hem doorstuurt naar de provider (authorization code flow met PKCE).
 2. De gebruiker meldt zich aan bij de provider, die terugstuurt naar de **Omleidings-URI**.
 3. De server wisselt de code in voor tokens en leest de claims van het ID-token.
-4. De gebruikersnaam is de claim `preferred_username`, en elke waarde van de claim `groups` die door het
-   **Groepfilter** komt, wordt een groep `oidc/<value>`.
+4. De gebruikersnaam is de claim `preferred_username`, en elke waarde van de claim `groups` die door het **Groepfilter** komt, wordt een groep `oidc/<value>`.
 
 AnsibleForms vraagt de scopes `openid profile email` aan; de scopes zijn niet configureerbaar. Afmelden bij AnsibleForms stuurt de browser ook naar het end-session-endpoint van de provider, als de provider er een publiceert.
 
@@ -39,12 +37,9 @@ AnsibleForms vraagt de scopes `openid profile email` aan; de scopes zijn niet co
 
 De provider moet OpenID Connect discovery bieden, en een vertrouwelijke client voor AnsibleForms:
 
-- **Discovery**: AnsibleForms leest `<issuer>/.well-known/openid-configuration`, dus de issuer moet bereikbaar zijn vanaf
-  de AnsibleForms-server, via HTTPS.
+- **Discovery**: AnsibleForms leest `<issuer>/.well-known/openid-configuration`, dus de issuer moet bereikbaar zijn vanaf de AnsibleForms-server, via HTTPS.
 - **Een vertrouwelijke client** met de authorization code flow, een client ID en een client secret.
-- **De omleidings-URI** `https://af.example.com/api/v2/auth/oidc/callback`, dat wil zeggen het adres waarop gebruikers
-  AnsibleForms bereiken, gevolgd door `/api/v2/auth/oidc/callback`. Met [`BASE_URL`](../customization/server.html#env_BASE_URL)
-  `/forms` wordt dat `https://af.example.com/forms/api/v2/auth/oidc/callback`.
+- **De omleidings-URI** `https://af.example.com/api/v2/auth/oidc/callback`, dat wil zeggen het adres waarop gebruikers AnsibleForms bereiken, gevolgd door `/api/v2/auth/oidc/callback`. Met [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms` wordt dat `https://af.example.com/forms/api/v2/auth/oidc/callback`.
 - **Een claim `groups` in het ID-token**, met een lijst groepsnamen. Zonder die claim krijgt de gebruiker geen OIDC-groepen.
 - **Een claim `preferred_username`**, die de gebruikersnaam wordt.
 
@@ -54,11 +49,9 @@ De provider moet OpenID Connect discovery bieden, en een vertrouwelijke client v
 
 Dit voorbeeld gebruikt een realm `example` op `https://keycloak.example.com`; de issuer is dan `https://keycloak.example.com/realms/example`. In die realm:
 
-1. Maak onder **Clients** een OpenID Connect-client aan met client ID `ansibleforms`. Zet **Client authentication** aan,
-   laat **Standard flow** aan, en stel **Valid redirect URIs** in op `https://af.example.com/api/v2/auth/oidc/callback`.
+1. Maak onder **Clients** een OpenID Connect-client aan met client ID `ansibleforms`. Zet **Client authentication** aan, laat **Standard flow** aan, en stel **Valid redirect URIs** in op `https://af.example.com/api/v2/auth/oidc/callback`.
 2. Kopieer op het tabblad **Credentials** van de client het **Client secret**.
-3. Open op het tabblad **Client scopes** `ansibleforms-dedicated` en voeg een mapper **By configuration > Group Membership** toe,
-   met **Token Claim Name** `groups`, **Full group path** uit en **Add to ID token** aan.
+3. Open op het tabblad **Client scopes** `ansibleforms-dedicated` en voeg een mapper **By configuration > Group Membership** toe, met **Token Claim Name** `groups`, **Full group path** uit en **Add to ID token** aan.
 
 Met **Full group path** aan bevat de claim paden zoals `/af-admins`, en moet de rol dan `oidc//af-admins` gebruiken.
 
@@ -117,9 +110,5 @@ De waarden worden exact vergeleken, hoofdletters inbegrepen. Zie [Rollen](../rep
 
 OIDC-gebruikers melden zich aan bij de provider, dus een paar dingen werken anders dan bij lokale en LDAP-accounts:
 
-- Ze hebben geen wachtwoord in AnsibleForms, dus ze kunnen het daar niet wijzigen; vanaf 7.2.0 wordt een [API-token](../profile/api-token.html)
-  gemaakt vanuit hun sessie.
-- Houd de claim `groups` kort: stuur alleen de groepen die voor AnsibleForms van belang zijn, bijvoorbeeld met een eigen
-  client scope of groepsstructuur bij de provider, of filter ze met het **Groepfilter**. Vanaf 7.1.0 draagt het aanmeldtoken
-  van AnsibleForms de groepen niet meer; daarvoor kon een gebruiker in honderd groepen of meer geen formulieren zien, zie
-  [Lege formulieren en jobs na een single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
+- Ze hebben geen wachtwoord in AnsibleForms, dus ze kunnen het daar niet wijzigen; vanaf 7.2.0 wordt een [API-token](../profile/api-token.html) gemaakt vanuit hun sessie.
+- Houd de claim `groups` kort: stuur alleen de groepen die voor AnsibleForms van belang zijn, bijvoorbeeld met een eigen client scope of groepsstructuur bij de provider, of filter ze met het **Groepfilter**. Vanaf 7.1.0 draagt het aanmeldtoken van AnsibleForms de groepen niet meer; daarvoor kon een gebruiker in honderd groepen of meer geen formulieren zien, zie [Lege formulieren en jobs na een single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).

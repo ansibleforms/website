@@ -20,10 +20,8 @@ La sintassi dei workflow, i tipi di nodo e le impostazioni di esecuzione di ogni
 
 I file di workflow sono file YAML nella cartella locale dei workflow e in ogni repository usato per i workflow.
 
-- **La cartella locale** è [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), per impostazione predefinita `workflows` sotto la
-  cartella persistente.
-- **Un repository** con **Usare per i workflow?** attivo viene letto per intero, quindi i suoi file di workflow possono stare in qualsiasi cartella. Il
-  designer li salva di nuovo nel repository, e **Push** li invia al remoto.
+- **La cartella locale** è [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), per impostazione predefinita `workflows` sotto la cartella persistente.
+- **Un repository** con **Usare per i workflow?** attivo viene letto per intero, quindi i suoi file di workflow possono stare in qualsiasi cartella. Il designer li salva di nuovo nel repository, e **Push** li invia al remoto.
 
 Viene letto ogni file YAML che contiene `controller_workflows` o `workflow_job_templates`, fino a sei livelli di cartelle, e un file può contenere più workflow. Un modulo indica un workflow con il suo `name`, quindi mantieni i nomi univoci: quando due workflow hanno lo stesso nome, un job che lo esegue fallisce e chiede di rinominarne uno.
 

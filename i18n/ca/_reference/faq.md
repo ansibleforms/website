@@ -25,8 +25,7 @@ Per defecte, un contenidor d'AnsibleForms executa l'aplicació web i la feina en
 Per executar diverses rèpliques darrere d'un balancejador de càrrega, divideix el procés amb `AF_ROLE`:
 
 - els nodes `controller` (`app` abans de la 7.8.0, encara llegit fins a la 8.0) serveixen la interfície web i l'API: executa'n tants com vulguis, cadascun amb el mateix `ACCESS_TOKEN_SECRET`
-- un `worker` executa la feina en segon pla: l'esquema i les seves actualitzacions, el config seed, les programacions, la còpia de seguretat nocturna, les
-  sincronitzacions de repositoris i les neteges. Només treballa un worker alhora, amb un bloqueig a la base de dades; un segon espera i pren el relleu quan el primer s'atura
+- un `worker` executa la feina en segon pla: l'esquema i les seves actualitzacions, el config seed, les programacions, la còpia de seguretat nocturna, les sincronitzacions de repositoris i les neteges. Només treballa un worker alhora, amb un bloqueig a la base de dades; un segon espera i pren el relleu quan el primer s'atura
 - `rte` inicia el [runner de Node](rte/run.html), obsolet; el [runner d'AnsibleForms](rte/runner/) és una imatge pròpia
 
 Els nodes del controlador i el worker comparteixen la base de dades, el volum persistent i `ENCRYPTION_SECRET`. Un runner en un mode de socket (outbound o inbound, consulta [Modes](rte/modes.html)) no necessita ni la base de dades ni `ENCRYPTION_SECRET`. L'assistent de xat necessita sessions persistents (sticky sessions), i cada node manté el seu propi registre. Consulta [Escalat](production/scaling.html) i la configuració [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -80,8 +79,7 @@ Segueix el progrés mitjançant un fitxer de registre propi de la tasca (v6.1.2)
 AnsibleForms pot mostrar un **fitxer de registre propi de la tasca** al costat de la sortida d'Ansible. Això et permet seguir el progrés de mòduls personalitzats de llarga durada que altrament no donarien cap senyal visible durant l'execució.
 
 {: .note }
-> Aquesta funció només funciona per als playbooks que s'executen en un runner d'AnsibleForms. Les plantilles i els jobs a AWX, AAP, Ascender, Semaphore, Rundeck o
-> Jenkins no tenen fitxer de registre.
+> Aquesta funció només funciona per als playbooks que s'executen en un runner d'AnsibleForms. Les plantilles i els jobs a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins no tenen fitxer de registre.
 
 **Com funciona:**
 - Durant l'execució d'una tasca, el runner vigila un fitxer de registre en una ruta coneguda dins de la carpeta del playbook
@@ -420,8 +418,7 @@ Un **wizard** i un **workflow** tots dos es presenten en passos, però actuen en
 **Idea clau:** un workflow tracta de *què s'executa i en quin ordre*; `wizard` tracta de *com emplena el formulari l'usuari*.
 
 {: .note }
-> El tipus de formulari `multistep`, amb els seus `steps`, feia la part d'execució abans de la 7. És obsolet des de la 7 i s'elimina a la
-> 8: un workflow fa tot el que fa un multistep, consulta [Formularis de diversos passos](forms/multistep.html).
+> El tipus de formulari `multistep`, amb els seus `steps`, feia la part d'execució abans de la 7. És obsolet des de la 7 i s'elimina a la 8: un workflow fa tot el que fa un multistep, consulta [Formularis de diversos passos](forms/multistep.html).
 
 #### Només workflow
 {: .no_toc }
@@ -833,8 +830,7 @@ Per a més informació sobre ytt, consulta https://carvel.dev/ytt/.
 > Aquesta funció no s'ha provat a fons, i no s'ha rebut cap comentari des que es va afegir com a millora.  
 > Quan facis servir ytt, has de desactivar el dissenyador: el dissenyador converteix els fitxers YAML a JSON intermedi i elimina la sintaxi de ytt (que consisteix en comentaris YAML).
 
-Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt.
-Es poden proporcionar dades globalment definint variables d'entorn amb prefix:  
+Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt. Es poden proporcionar dades globalment definint variables d'entorn amb prefix:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -945,11 +941,7 @@ La identitat de l'usuari admet patrons com els següents:
 - **Autorització al costat del playbook**: comprova que `__ansibleforms__.user.groups` conté un grup obligatori abans que el playbook continuï, com a comprovació de defensa en profunditat independent de la llista `roles` del formulari
 
 {: .note }
-> L'objecte anterior és el que s'envia per defecte. Si la instància defineix `EXTRAVARS_USER_FIELDS`,
-> o el formulari defineix `userExtravars`, només s'envien les claus que s'hi indiquen, així que un playbook que
-> comprova `__ansibleforms__.user.groups` necessita que `groups` en sigui una. Abans de la 7.9.0 l'objecte és `ansibleforms_user`, que encara s'envia i està obsolet.
-> El camp `__user__`
-> del frontend ve del token d'inici de sessió i cap d'aquests paràmetres no el retalla mai.
+> L'objecte anterior és el que s'envia per defecte. Si la instància defineix `EXTRAVARS_USER_FIELDS`, o el formulari defineix `userExtravars`, només s'envien les claus que s'hi indiquen, així que un playbook que comprova `__ansibleforms__.user.groups` necessita que `groups` en sigui una. Abans de la 7.9.0 l'objecte és `ansibleforms_user`, que encara s'envia i està obsolet. El camp `__user__` del frontend ve del token d'inici de sessió i cap d'aquests paràmetres no el retalla mai.
 
 ---
 
@@ -981,10 +973,7 @@ Quan es defineixen tant el dia del mes com el dia de la setmana, la programació
 A la pàgina **Programacions**, l'editor de cron descriu l'expressió i en previsualitza les properes execucions. No accepta àlies com ara `@daily`, el comodí `?` ni el modificador `W` (dia laborable més proper), així que limita't a les formes de la taula.
 
 {: .note }
-> **Zona horària** Les programacions cron s'executen a la zona horària del servidor, definida amb [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (per defecte `UTC`), no a la zona horària del teu perfil o del teu navegador. `0 2 * * *` amb `LOG_TZ=Europe/Madrid` s'executa a les 02:00
-> hora de Madrid tot l'any, seguint l'horari d'estiu. L'editor de cron previsualitza les properes execucions en aquesta mateixa zona. Les programacions de pull
-> dels repositoris fan servir la mateixa zona.
+> **Zona horària** Les programacions cron s'executen a la zona horària del servidor, definida amb [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (per defecte `UTC`), no a la zona horària del teu perfil o del teu navegador. `0 2 * * *` amb `LOG_TZ=Europe/Madrid` s'executa a les 02:00 hora de Madrid tot l'any, seguint l'horari d'estiu. L'editor de cron previsualitza les properes execucions en aquesta mateixa zona. Les programacions de pull dels repositoris fan servir la mateixa zona.
 
 ---
 

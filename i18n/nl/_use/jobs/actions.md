@@ -74,10 +74,8 @@ De server accepteert deze namen alleen van een formulier dat ze als velden decla
 Een start wordt niet altijd meteen een lopende job:
 
 * **Ongeldige velden** : het formulier wordt niet verzonden, en elk veld dat zijn validatie niet doorstaat, toont waarom.
-* **Launch-validatie** : staat [launch-validatie](../launch-validation/) op `enforce`, dan controleert de server de waarden
-  opnieuw en weigert hij een start die de regels van het formulier overtreedt.
-* **Goedkeuring** : een formulier met een [goedkeuringspunt](../forms/approval.html) maakt de job aan, die dan wacht in status
-  `approve`; zie [Een job goedkeuren of afwijzen](#approve-or-reject-a-job).
+* **Launch-validatie** : staat [launch-validatie](../launch-validation/) op `enforce`, dan controleert de server de waarden opnieuw en weigert hij een start die de regels van het formulier overtreedt.
+* **Goedkeuring** : een formulier met een [goedkeuringspunt](../forms/approval.html) maakt de job aan, die dan wacht in status `approve`; zie [Een job goedkeuren of afwijzen](#approve-or-reject-a-job).
 
 Wanneer de job eindigt, versturen de [meldingen](../forms/notifications.html) van het formulier hun mails en kanaalberichten, en worden zijn acties bij jobstatus uitgevoerd.
 
@@ -99,15 +97,10 @@ Een formulier kan ook een job starten zonder dat iemand op **Verzenden** drukt:
 
 **Afbreken** in het menu van de rij (⋮) in de lijst, of **Job afbreken** op de pagina van de job, stopt een job met status `running`. Na je bevestiging markeert AnsibleForms de job om af te breken:
 
-* **`ansible`**: de [Runner](../rte/runner/) stopt de container van de job, de Node-runner het playbookproces met zijn
-  forks, en de job eindigt als `aborted` (`Playbook was aborted by the operator`). Een job die nog op een runner wacht, wordt afgebroken voordat hij start.
-* **Een sjabloonjob** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms vraagt de runner de job te annuleren of te stoppen,
-  en de job eindigt als `aborted`. Weigert de runner, dan toont de uitvoer `Abort request denied`, gevolgd door
-  `reverting abort request`, en blijft de job draaien. Een Jenkins-build die nog in de wachtrij staat, wordt eruit gehaald.
-* **`workflow`**: de lopende jobs van knooppunten worden afgebroken en er start niets meer (zie
-  [Een workflow uitvoeren](../workflows/running.html#abort)).
-* **`multistep`**: de stappen die nog niet zijn begonnen, worden overgeslagen (`skipping: [Abort is requested]`), en de hoofdjob
-  eindigt als `aborted`. Een stap die al draait, is een eigen job: open hem en breek hem af om ook die te stoppen.
+* **`ansible`**: de [Runner](../rte/runner/) stopt de container van de job, de Node-runner het playbookproces met zijn forks, en de job eindigt als `aborted` (`Playbook was aborted by the operator`). Een job die nog op een runner wacht, wordt afgebroken voordat hij start.
+* **Een sjabloonjob** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms vraagt de runner de job te annuleren of te stoppen, en de job eindigt als `aborted`. Weigert de runner, dan toont de uitvoer `Abort request denied`, gevolgd door `reverting abort request`, en blijft de job draaien. Een Jenkins-build die nog in de wachtrij staat, wordt eruit gehaald.
+* **`workflow`**: de lopende jobs van knooppunten worden afgebroken en er start niets meer (zie [Een workflow uitvoeren](../workflows/running.html#abort)).
+* **`multistep`**: de stappen die nog niet zijn begonnen, worden overgeslagen (`skipping: [Abort is requested]`), en de hoofdjob eindigt als `aborted`. Een stap die al draait, is een eigen job: open hem en breek hem af om ook die te stoppen.
 
 Je kunt je eigen jobs afbreken; een admin, of vanaf 7.3.0 een gebruiker van wie de rol `manageAllJobs` instelt, kan elke job afbreken. Met `showAllJobLogs` kan een gebruiker de jobs van andere gebruikers zien, niet afbreken.
 
@@ -121,8 +114,7 @@ De dialoog biedt:
 
 * **Herstarten**: voert de job opnieuw uit met de waarden waarmee hij draaide, als een nieuwe job op jouw naam.
 * **Uitgebreide modus**: herstart in verbose-modus; getoond met de roloptie `allowVerboseMode`.
-* **Waarden bewerken voor herstarten**, en daarna **Bewerken & herstarten**: opent het formulier vooraf ingevuld met de waarden van de job, zodat je
-  ze kunt wijzigen voordat je verzendt.
+* **Waarden bewerken voor herstarten**, en daarna **Bewerken & herstarten**: opent het formulier vooraf ingevuld met de waarden van de job, zodat je ze kunt wijzigen voordat je verzendt.
 
 Een herstart vereist ook dat het formulier het toestaat (`allowRelaunch`, standaard true) en dat de job **van jou** is, tenzij je admin bent of, vanaf 7.3.0, `manageAllJobs` hebt; `showAllJobLogs`, waarmee je tot en met 7.2 elke job kon herstarten, kan dat niet meer. Hoe een herstart tegen de regels van het formulier wordt gecontroleerd, en waarom een formulier met een wachtwoordveld hem kan weigeren, staat beschreven in [Opnieuw starten](../launch-validation/relaunching.html).
 

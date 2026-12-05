@@ -30,11 +30,9 @@ ENABLE_MCP=1
 LAUNCH_VALIDATION=enforce
 ```
 
-`ENABLE_MCP` と `ENABLE_CHAT` は再起動なしで反映されます。リクエストのたびに読み込まれるので、設定ページで
-切り替えられます。オフの間は、そのエンドポイント（ `/api/v2/mcp` または `/api/v2/chat` ）は `404` を返します。
+`ENABLE_MCP` と `ENABLE_CHAT` は再起動なしで反映されます。リクエストのたびに読み込まれるので、設定ページで切り替えられます。オフの間は、そのエンドポイント（ `/api/v2/mcp` または `/api/v2/chat` ）は `404` を返します。
 
-まずはしばらく `LAUNCH_VALIDATION=log` で運用してください。 `enforce` で拒否されるものを、拒否せずにログに記録します。 [MCP](../mcp/)
-と [ログと強制](../launch-validation/log-and-enforce.html) を参照してください。
+まずはしばらく `LAUNCH_VALIDATION=log` で運用してください。 `enforce` で拒否されるものを、拒否せずにログに記録します。 [MCP](../mcp/) と [ログと強制](../launch-validation/log-and-enforce.html) を参照してください。
 
 ---
 

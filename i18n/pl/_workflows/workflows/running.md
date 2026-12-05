@@ -53,10 +53,8 @@ Sama nazwa pliku zostanie znaleziona także w podfolderze, jeśli ma ją tylko j
 Zadanie workflow działa na serwerze AnsibleForms, a każdy węzeł playbooka działa jako osobne zadanie, podrzędne wobec zadania workflow, tak jak kroki formularza wieloetapowego: playbook projektanta na runnerze AnsibleForms albo, dla węzła z `runner:`, szablon lub zadanie tego runnera na AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins (zobacz [Gdzie działa węzeł](designer.html#where-a-node-runs)). Strona zadania rysuje workflow na żywo: każdy węzeł pokolorowany według stanu, połączenia, które zadziałały, i węzły, które się nie uruchomią. Informacje na górze wskazują workflow zamiast playbooka.
 
 - **Kliknij węzeł**, który się zakończył, aby otworzyć jego wynik w oknie dialogowym.
-- **Wynik** zawiera wynik każdego węzła pod banerem `WORKFLOW NODE [identifier] (status)`, w kolejności, w jakiej węzły
-  się zakończyły.
-- **Pokaż extravars** i **Pokaż artefakty**, w nagłówku każdego węzła w wyniku i w oknie dialogowym otwieranym z grafu,
-  pokazują własne extravars i artefakty tego węzła (`{}`, gdy ich nie ma), jako JSON lub YAML, z przyciskiem Kopiuj.
+- **Wynik** zawiera wynik każdego węzła pod banerem `WORKFLOW NODE [identifier] (status)`, w kolejności, w jakiej węzły się zakończyły.
+- **Pokaż extravars** i **Pokaż artefakty**, w nagłówku każdego węzła w wyniku i w oknie dialogowym otwieranym z grafu, pokazują własne extravars i artefakty tego węzła (`{}`, gdy ich nie ma), jako JSON lub YAML, z przyciskiem Kopiuj.
 
 Extravars węzła zawierają to, co przekazały mu wcześniejsze węzły, a jego artefakty to, co jego playbook zebrał przez `set_stats`. Oba przyciski zależą od [opcji ról](../repositories/roles.html#role-options) `showExtravars` i `showArtifacts`. Te same dane zwraca `GET /api/v2/job/{id}/node/{nodeId}`, dla każdego, kto może widzieć zadanie.
 
@@ -89,12 +87,10 @@ Formularz workflow bez `approval` również wstrzymuje zadanie na węźle zatwie
 
 Od wersji 7.7.0 zadanie workflow, które się nie powiodło, można uruchomić ponownie od nieudanego węzła, z przeniesieniem węzłów zakończonych sukcesem. **Uruchom zadanie ponownie** na stronie zadania ma wtedy strzałkę z **Od pierwszego węzła**, pełnym ponownym uruchomieniem, i **Od nieudanego węzła**. Nowe zadanie przechodzi to samo zatwierdzenie, weryfikację uruchomienia i uprawnienia co każde [ponowne uruchomienie](../jobs/actions.html#relaunch-a-job):
 
-- **Węzły zakończone sukcesem** niczego nie uruchamiają. Graf pokazuje je wyszarzone, *z poprzedniego uruchomienia*, a wynik ma dla każdego baner
-  `WORKFLOW NODE [identifier] (successful) #n carried over`, bez wyniku węzła do otwarcia.
+- **Węzły zakończone sukcesem** niczego nie uruchamiają. Graf pokazuje je wyszarzone, *z poprzedniego uruchomienia*, a wynik ma dla każdego baner `WORKFLOW NODE [identifier] (successful) #n carried over`, bez wyniku węzła do otwarcia.
 - **To, co przekazały**, nadal trafia do węzłów po nich: ich artefakty z `set_stats` są zapisane z zadaniem i przekazywane dalej.
 - **Przebieg zaczyna się** od nieudanego węzła (lub węzłów) i idzie dalej połączeniami workflow, jak przy pierwszym uruchomieniu.
-- **Strona zadania** pokazuje **ponowienie #N**, z *nieudany węzeł* obok, a jej wynik zaczyna się od
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **Strona zadania** pokazuje **ponowienie #N**, z *nieudany węzeł* obok, a jej wynik zaczyna się od `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Zadanie workflow AnsibleForms oferuje **Od nieudanego węzła** tylko wtedy, gdy spełnione są wszystkie te warunki; w przeciwnym razie **Uruchom zadanie ponownie** jest zwykłym przyciskiem:
 

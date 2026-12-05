@@ -18,11 +18,9 @@ Des formulaires en libre-service devant Ansible, AWX, Ascender, Semaphore, Runde
 
 ## Ce qu'il fait
 
-AnsibleForms place un formulaire web devant un playbook, un workflow, ou un modèle ou un job sur AWX, AAP, Ascender, Semaphore, Rundeck
-ou Jenkins, pour que chacun puisse lancer de l'automatisation sans passer par la ligne de commande.
+AnsibleForms place un formulaire web devant un playbook, un workflow, ou un modèle ou un job sur AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins, pour que chacun puisse lancer de l'automatisation sans passer par la ligne de commande.
 
-Un formulaire recueille les saisies, les vérifie, les met en forme en extravars et lance le job. Les données d'un formulaire peuvent venir de bases de données,
-d'API REST, de fichiers et d'autres champs, et chaque lancement est enregistré dans l'historique des jobs avec sa sortie.
+Un formulaire recueille les saisies, les vérifie, les met en forme en extravars et lance le job. Les données d'un formulaire peuvent venir de bases de données, d'API REST, de fichiers et d'autres champs, et chaque lancement est enregistré dans l'historique des jobs avec sa sortie.
 
 ---
 
@@ -55,8 +53,7 @@ Un **survey** suffit quand :
 * les jobs ont besoin de points d'approbation, de planification, ou d'un workflow qui enchaîne playbooks, modèles et approbations depuis un seul formulaire
 * les utilisateurs ne doivent pas voir AWX du tout, ou vous exécutez aussi des playbooks sans AWX
 
-AnsibleForms lance les modèles d'AWX, AAP et Ascender, les deux fonctionnent donc ensemble : les formulaires recueillent et mettent en forme les saisies, et
-AWX continue d'exécuter les jobs.
+AnsibleForms lance les modèles d'AWX, AAP et Ascender, les deux fonctionnent donc ensemble : les formulaires recueillent et mettent en forme les saisies, et AWX continue d'exécuter les jobs.
 
 ---
 

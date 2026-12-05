@@ -31,14 +31,9 @@ AUDIT_RETENTION_DAYS=730
 STORED_JOB_UNUSED_DAYS=180
 ```
 
-Uma tarefa diária remove as tarefas terminadas mais antigas do que isto às 2:30 e as entradas de auditoria às 3:30. Uma tarefa em execução, ou uma que aguarda
-aprovação, nunca é removida. A partir da 7.7.0, `STORED_JOB_UNUSED_DAYS` também remove, às 4:00, as [tarefas
-guardadas](../jobs/stored-jobs.html#when-it-is-removed) a partir das quais nenhuma tarefa foi lançada durante esses dias. Estas variáveis
-aplicam-se sem reiniciar quando são alteradas na página de definições.
+Uma tarefa diária remove as tarefas terminadas mais antigas do que isto às 2:30 e as entradas de auditoria às 3:30. Uma tarefa em execução, ou uma que aguarda aprovação, nunca é removida. A partir da 7.7.0, `STORED_JOB_UNUSED_DAYS` também remove, às 4:00, as [tarefas guardadas](../jobs/stored-jobs.html#when-it-is-removed) a partir das quais nenhuma tarefa foi lançada durante esses dias. Estas variáveis aplicam-se sem reiniciar quando são alteradas na página de definições.
 
-Estas horas são as predefinidas. Desde a 7.8.0 cada limpeza, e a cópia noturna, é um [processo do sistema](../jobs/system-tasks.html) em
-**Tarefas > Sistema**, onde um administrador altera quando corre e vê as suas execuções; as variáveis das suas horas estão em
-[Processos do sistema](system-tasks.html).
+Estas horas são as predefinidas. Desde a 7.8.0 cada limpeza, e a cópia noturna, é um [processo do sistema](../jobs/system-tasks.html) em **Tarefas > Sistema**, onde um administrador altera quando corre e vê as suas execuções; as variáveis das suas horas estão em [Processos do sistema](system-tasks.html).
 
 ---
 

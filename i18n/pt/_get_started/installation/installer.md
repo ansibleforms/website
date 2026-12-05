@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 O script:
 
 1. Verifica que o servidor corre Linux em amd64 ou arm64, e encontra `curl` ou `wget` e `sha256sum`
-2. Descarrega `ansibleforms-installer_linux_<arch>` da versão mais recente de
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), ou da versão indicada em `AF_INSTALLER_VERSION`
+2. Descarrega `ansibleforms-installer_linux_<arch>` da versão mais recente de [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), ou da versão indicada em `AF_INSTALLER_VERSION`
 3. Verifica-o contra o `checksums.txt` da versão, e não usa nenhuma transferência cujo checksum seja diferente
-4. Guarda-o como `ansibleforms-installer`, em `/usr/local/bin` para o root e em `~/.local/bin` caso contrário, para as atualizações e cópias de segurança posteriores.
-   Através do sudo, execute-o pelo caminho completo: o `secure_path` do sudo, como nos sistemas Red Hat, muitas vezes não inclui `/usr/local/bin`
+4. Guarda-o como `ansibleforms-installer`, em `/usr/local/bin` para o root e em `~/.local/bin` caso contrário, para as atualizações e cópias de segurança posteriores. Através do sudo, execute-o pelo caminho completo: o `secure_path` do sudo, como nos sistemas Red Hat, muitas vezes não inclui `/usr/local/bin`
 5. Inicia-o com as flags indicadas, lendo o teclado a partir do terminal, mesmo que o script tenha chegado através de um pipe
 
 Sem um terminal, como numa tarefa de CI, o instalador corre sem intervenção (consulte [Sem intervenção](#unattended)).
@@ -393,14 +391,11 @@ Um Runner executa a mesma versão que o seu AnsibleForms: atualize primeiro o An
 
 Um Runner da 7.2 corre em modo base de dados, obsoleto desde a 7.3.0: o seu runner Node guarda as definições da base de dados do AnsibleForms. O instalador encontra-o (consulte [Uma instalação existente](#an-existing-installation)), e a sua atualização passa-o para um modo socket sob o mesmo runner:
 
-1. Lê o nome do runner (`RTE_NAME`) e o token (`RTE_TOKEN`) do contentor antigo. Quando o runner antigo não se registou a si próprio
-   (`RTE_REGISTER=0`), escreve o nome que o seu runner tem em **Ligações > Runners**
+1. Lê o nome do runner (`RTE_NAME`) e o token (`RTE_TOKEN`) do contentor antigo. Quando o runner antigo não se registou a si próprio (`RTE_REGISTER=0`), escreve o nome que o seu runner tem em **Ligações > Runners**
 2. Pergunta o endereço da aplicação e o modo, **saída** por predefinição ou entrada, e em entrada a porta e o endereço deste servidor
 3. Mostra o plano e depois faz uma cópia de segurança do ficheiro de compose antigo e do `.env` para `installer-backups`
-4. Escreve a estrutura de Runner do instalador sem as definições `DB_*`. Mantém as definições que não escreve ele próprio, como
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, os proxies e o fuso horário
-5. Inicia o novo runner, o runner AnsibleForms, ao lado do antigo. O novo runner inicia sessão com o token do próprio runner, e o AnsibleForms passa o runner para o
-   novo modo sozinho, **sem aprovação**: as suas tarefas e os formulários que o indicam não mudam
+4. Escreve a estrutura de Runner do instalador sem as definições `DB_*`. Mantém as definições que não escreve ele próprio, como `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, os proxies e o fuso horário
+5. Inicia o novo runner, o runner AnsibleForms, ao lado do antigo. O novo runner inicia sessão com o token do próprio runner, e o AnsibleForms passa o runner para o novo modo sozinho, **sem aprovação**: as suas tarefas e os formulários que o indicam não mudam
 6. Assim que o novo runner estiver ligado, o contentor antigo é parado e removido
 
 Um Runner de entrada serve HTTPS com um certificado fixado, tal como um novo (consulte [Um Runner](#a-runner)), e o instalador imprime a impressão digital do seu certificado. Quando o runner antigo ocupa a porta de que o novo precisa, é parado primeiro, por isso o Runner fica offline até o novo se ligar. Em saída, o novo runner usa uma porta livre em `127.0.0.1` e corre ao lado do antigo sem interrupção.

@@ -30,13 +30,10 @@ Les workflows suivent la syntaxe et les règles d'AWX : un workflow exporté d'A
 Les nœuds s'exécutent selon les règles d'AWX, et les branches qui ne dépendent pas les unes des autres s'exécutent en parallèle.
 
 - **Un nœud sans parent démarre immédiatement**, au démarrage du workflow.
-- **Un lien se déclenche quand son nœud est terminé** : un lien *en cas de succès* après un succès, un lien *en cas d'échec* après un échec,
-  un lien *toujours* après l'un ou l'autre. Un nœud annulé ne déclenche aucun de ses liens.
-- **Un nœud démarre dès qu'un lien qui y mène se déclenche.** Avec **Tous les parents doivent converger** activé, il attend que tous les liens
-  qui y mènent se soient déclenchés.
+- **Un lien se déclenche quand son nœud est terminé** : un lien *en cas de succès* après un succès, un lien *en cas d'échec* après un échec, un lien *toujours* après l'un ou l'autre. Un nœud annulé ne déclenche aucun de ses liens.
+- **Un nœud démarre dès qu'un lien qui y mène se déclenche.** Avec **Tous les parents doivent converger** activé, il attend que tous les liens qui y mènent se soient déclenchés.
 - **Un nœud qui ne peut plus démarrer est marqué *ne pas exécuter***, ainsi que les nœuds que lui seul pouvait démarrer.
-- **Le workflow échoue quand un nœud a échoué et que rien ne le prend en charge** : ce nœud n'a ni lien *en cas d'échec* ni lien *toujours*.
-  Un échec pris en charge par un lien ne fait pas échouer le workflow.
+- **Le workflow échoue quand un nœud a échoué et que rien ne le prend en charge** : ce nœud n'a ni lien *en cas d'échec* ni lien *toujours*. Un échec pris en charge par un lien ne fait pas échouer le workflow.
 
 Un nœud avec une condition (`if_extra_var`) non remplie est ignoré. Ce qui le suit s'exécute comme après un succès. Un nœud d'approbation ne prend pas de condition : il attend toujours une réponse.
 
@@ -73,8 +70,7 @@ Les extra vars d'un nœud proviennent de quatre endroits. L'un d'eux, `extra_dat
 - Seules les données au niveau du playbook sont transmises : `set_stats` avec `per_host: false`, sa valeur par défaut.
 - Un nœud d'approbation, un nœud ignoré et un nœud de projet transmettent ce qu'ils ont reçu.
 - La sortie d'un nœud se termine par les clés qu'il a transmises, par leur nom seulement, car leurs valeurs peuvent être secrètes.
-- Le job du nœud conserve ses données comme artefacts (**Afficher les artefacts** sur sa page), et le job du workflow conserve les données de tous ses
-  nœuds : un workflow imbriqué les transmet donc lui aussi aux nœuds qui le suivent.
+- Le job du nœud conserve ses données comme artefacts (**Afficher les artefacts** sur sa page), et le job du workflow conserve les données de tous ses nœuds : un workflow imbriqué les transmet donc lui aussi aux nœuds qui le suivent.
 - Un nœud qui s'exécute sur un runner AWX transmet de la même façon les artefacts de son job AWX.
 ---
 

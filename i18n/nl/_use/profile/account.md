@@ -18,5 +18,4 @@ De weergave Account toont als wie je bent aangemeld en wat je toegang bepaalt:
 
 - **Gebruikersnaam** en **Aanmeldtype**: een lokaal account, LDAP, Microsoft Entra ID of OpenID Connect.
 - **Groepen**: de groepen die bij je aanmelding horen, zoals `local/admins` of `ldap/Domain Admins`.
-- **Rollen**: de [rollen](../repositories/roles.html) die bij die groepen en bij je gebruiker passen. Ze bepalen
-  welke formulieren je ziet en welke opties je hebt.
+- **Rollen**: de [rollen](../repositories/roles.html) die bij die groepen en bij je gebruiker passen. Ze bepalen welke formulieren je ziet en welke opties je hebt.

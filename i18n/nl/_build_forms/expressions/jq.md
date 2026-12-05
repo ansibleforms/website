@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Vanaf 7.3.0 draait een jq-filter hooguit [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standaard 30)
-voordat hij wordt gestopt, en de uitvoer is begrensd op 64 MB. Dit geldt voor `fn.fnJq` en voor de jq-expressie van de functies voor REST, bestanden,
-inloggegevens en databasequery's.
+Vanaf 7.3.0 draait een jq-filter hooguit [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standaard 30) voordat hij wordt gestopt, en de uitvoer is begrensd op 64 MB. Dit geldt voor `fn.fnJq` en voor de jq-expressie van de functies voor REST, bestanden, inloggegevens en databasequery's.
 
 ---
 

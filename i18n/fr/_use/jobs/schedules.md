@@ -35,14 +35,10 @@ Un formulaire peut faire plus que s'exécuter immédiatement : la liste déroula
 Une action dont l'option de rôle est désactivée n'est pas affichée. Le formulaire est validé avant chacune d'elles, comme pour **Soumettre**. Les deux actions de planification créent une entrée sous **Jobs > Planifiés** ; **Enregistrer** crée une entrée sur la page **Jobs enregistrés**. La barre latérale de la page [Jobs](./) les ouvre sous **Futur**, en tant que **Planifiés** et **Enregistrés**. Les options de rôle sont décrites dans [Options de rôle](../repositories/roles.html#role-options).
 
 {: .warning }
-> Considérez `allowScheduledJobs` comme une option de niveau admin. Ses planifications n'appartiennent pas à l'utilisateur qui les a créées : chaque utilisateur
-> disposant de l'option voit et peut modifier toutes les planifications. Une telle planification s'exécute aussi avec les droits admin, pour n'importe quel formulaire, quel que soit
-> l'accès propre de son créateur. Ne l'accordez qu'aux rôles auxquels vous feriez confiance comme admins.
+> Considérez `allowScheduledJobs` comme une option de niveau admin. Ses planifications n'appartiennent pas à l'utilisateur qui les a créées : chaque utilisateur disposant de l'option voit et peut modifier toutes les planifications. Une telle planification s'exécute aussi avec les droits admin, pour n'importe quel formulaire, quel que soit l'accès propre de son créateur. Ne l'accordez qu'aux rôles auxquels vous feriez confiance comme admins.
 
 {: .note }
-> **Exécuter plus tard (une seule fois)** ne nécessite que `allowPlannedJobs`. Pour un utilisateur sans `allowScheduledJobs`, elle planifie une exécution **en tant que cet
-> utilisateur** : le serveur vérifie que l'utilisateur peut exécuter le formulaire, et le job s'exécute en son nom, lui appartient, le moment venu
-> (voir [Exécutions planifiées](#planned-runs)).
+> **Exécuter plus tard (une seule fois)** ne nécessite que `allowPlannedJobs`. Pour un utilisateur sans `allowScheduledJobs`, elle planifie une exécution **en tant que cet utilisateur** : le serveur vérifie que l'utilisateur peut exécuter le formulaire, et le job s'exécute en son nom, lui appartient, le moment venu (voir [Exécutions planifiées](#planned-runs)).
 
 ---
 
@@ -50,10 +46,8 @@ Une action dont l'option de rôle est désactivée n'est pas affichée. Le formu
 
 Remplissez le formulaire, puis ouvrez la liste déroulante à côté de **Soumettre** et choisissez l'une des actions de planification.
 
-- **Planifier (récurrent)** ouvre **Créer une planification** : saisissez un **Nom** et une **Expression Cron** (la valeur par défaut, `0 0 * * *`,
-  s'exécute chaque jour à minuit), puis sélectionnez **Créer une planification**.
-- **Exécuter plus tard (une seule fois)** ouvre **Exécuter plus tard** : saisissez un **Nom** et choisissez la date et l'heure **Exécuter à**, puis sélectionnez
-  **Planifier le job**.
+- **Planifier (récurrent)** ouvre **Créer une planification** : saisissez un **Nom** et une **Expression Cron** (la valeur par défaut, `0 0 * * *`, s'exécute chaque jour à minuit), puis sélectionnez **Créer une planification**.
+- **Exécuter plus tard (une seule fois)** ouvre **Exécuter plus tard** : saisissez un **Nom** et choisissez la date et l'heure **Exécuter à**, puis sélectionnez **Planifier le job**.
 
 Le nom doit être unique parmi toutes les planifications. La planification conserve le nom du formulaire et une copie des extravars que le formulaire a produites à ce moment-là, écrites en YAML ; chaque exécution utilise cette copie : modifiez-la donc sur la page de la planification pour changer ce que reçoit le job. Pour la planifier plutôt avec une rrule, ou lui donner une fin, ouvrez sa page et modifiez son onglet **Planification**.
 
@@ -132,8 +126,7 @@ Une planification récurrente peut prendre une expression cron standard à 5 cha
 L'éditeur cron décrit l'expression en mots, propose des préréglages et affiche un aperçu des prochaines exécutions. Le serveur refuse une expression qu'il ne peut pas exécuter, ou qui ne peut jamais se produire. D'autres exemples, et les fonctionnalités cron que l'éditeur n'accepte pas, se trouvent dans la FAQ sous [Quelles expressions cron puis-je utiliser ?](../faq.html#which-cron-expressions-can-i-use).
 
 {: .note }
-> Les planifications cron s'exécutent dans le fuseau horaire du serveur, défini avec [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (par défaut `UTC`),
-> et non dans le fuseau horaire de votre profil ou de votre navigateur. L'éditeur cron affiche l'aperçu des prochaines exécutions dans ce même fuseau.
+> Les planifications cron s'exécutent dans le fuseau horaire du serveur, défini avec [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (par défaut `UTC`), et non dans le fuseau horaire de votre profil ou de votre navigateur. L'éditeur cron affiche l'aperçu des prochaines exécutions dans ce même fuseau.
 
 ---
 
@@ -159,10 +152,8 @@ Le serveur refuse une règle qu'il ne peut pas exécuter, et dit pourquoi :
 
 - aucun `DTSTART`, plus d'un, ou un sans fuseau horaire, et `EXDATE` ou `RDATE` ;
 - une règle sans `INTERVAL`, `FREQ=SECONDLY`, `BYDAY` avec un nombre (`5MO`), ou `COUNT` avec `UNTIL` ;
-- `COUNT` au-delà de 999, un nombre `BYxxx` hors de sa plage (`BYHOUR` de 0 à 23, `BYSETPOS` de 1 à 366 ou de -366 à -1 …), un `WKST`
-  qui n'est pas un jour de la semaine, un `DTSTART` ou un `UNTIL` qui n'est pas une vraie date (`20300230`), ou une partie donnée deux fois dans une règle ;
-- une règle qui ne se déclenche jamais : aucune exécution dans les 50 ans qui suivent son `DTSTART`, comme `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` à partir
-  de minuit, qui ne tombe que sur les heures paires.
+- `COUNT` au-delà de 999, un nombre `BYxxx` hors de sa plage (`BYHOUR` de 0 à 23, `BYSETPOS` de 1 à 366 ou de -366 à -1 …), un `WKST` qui n'est pas un jour de la semaine, un `DTSTART` ou un `UNTIL` qui n'est pas une vraie date (`20300230`), ou une partie donnée deux fois dans une règle ;
+- une règle qui ne se déclenche jamais : aucune exécution dans les 50 ans qui suivent son `DTSTART`, comme `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` à partir de minuit, qui ne tombe que sur les heures paires.
 
 L'éditeur est une zone de texte : une nouvelle rrule commence chaque jour à minuit dans le fuseau horaire de votre navigateur. Il dit aussitôt pourquoi une règle serait refusée, sinon affiche ses trois prochaines exécutions dans le fuseau propre à la règle, ou **Cette rrule n'a plus d'exécution à venir.** quand son `UNTIL` ou son `COUNT` est dépassé. Une heure qu'un passage à l'heure d'été saute s'exécute quand l'horloge l'atteint (02:30 s'exécute à 03:30 la nuit où l'horloge passe de 02:00 à 03:00), comme le fait un cron ; une heure que l'horloge affiche deux fois s'exécute une fois, à la première.
 
@@ -189,10 +180,8 @@ Une planification unique n'a pas de fin : elle se termine avec son exécution. S
 Quand une planification arrive à échéance, elle est mise en file d'attente, et le serveur démarre les planifications en attente une par une, en vérifiant la file toutes les 10 secondes.
 
 - Les planifications **récurrentes** sautent une exécution tant que l'exécution précédente est encore en attente ou en cours : les exécutions ne se chevauchent jamais.
-- Les planifications **uniques** s'exécutent dans la minute qui suit leur moment, puis sont supprimées (ou conservées, désactivées, quand **Supprimer après
-  exécution** est désactivé), y compris quand elles sont démarrées avec **Exécuter maintenant**.
-- Le **Statut** est `success` quand le job a été démarré et `failed` quand il n'a pas pu l'être. Un `success` indique seulement que le job a été
-  lancé : ouvrez le job pour voir comment il s'est terminé.
+- Les planifications **uniques** s'exécutent dans la minute qui suit leur moment, puis sont supprimées (ou conservées, désactivées, quand **Supprimer après exécution** est désactivé), y compris quand elles sont démarrées avec **Exécuter maintenant**.
+- Le **Statut** est `success` quand le job a été démarré et `failed` quand il n'a pas pu l'être. Un `success` indique seulement que le job a été lancé : ouvrez le job pour voir comment il s'est terminé.
 
 Une planification créée avec `allowScheduledJobs` s'exécute en tant qu'utilisateur intégré `Schedule Service` (type `schedule`) avec le rôle `admin`. Elle peut exécuter n'importe quel formulaire, quel que soit l'accès de la personne qui a créé la planification, et `ansibleforms_user` dans ses extravars décrit cet utilisateur. Une [exécution planifiée](#planned-runs) s'exécute plutôt en tant qu'utilisateur qui l'a planifiée.
 
@@ -215,12 +204,9 @@ Son `one_time_run` est le moment de l'exécution d'une planification unique, `nu
 
 **Exécuter plus tard (une seule fois)** par un utilisateur sans `allowScheduledJobs` crée une exécution planifiée : une planification unique liée à cet utilisateur.
 
-- **Lors de la planification**, le serveur vérifie que l'utilisateur peut exécuter le formulaire (ses `roles`), et le mode verbeux nécessite
-  `allowVerboseMode`. Une exécution planifiée est toujours unique ; une expression cron ou une rrule est refusée.
-- **Avec la validation au lancement `enforce`**, les valeurs des champs sont vérifiées lors de la planification : une exécution qui serait refusée est
-  refusée pendant que l'utilisateur est encore là.
-- **Lors de l'exécution**, le job s'exécute en tant que cet utilisateur, lui appartient, et passe par les mêmes vérifications qu'un lancement depuis le navigateur : les
-  rôles du formulaire tels qu'ils sont alors, les extravars réservées retirées, et la validation au lancement. `ansibleforms_user` le décrit.
+- **Lors de la planification**, le serveur vérifie que l'utilisateur peut exécuter le formulaire (ses `roles`), et le mode verbeux nécessite `allowVerboseMode`. Une exécution planifiée est toujours unique ; une expression cron ou une rrule est refusée.
+- **Avec la validation au lancement `enforce`**, les valeurs des champs sont vérifiées lors de la planification : une exécution qui serait refusée est refusée pendant que l'utilisateur est encore là.
+- **Lors de l'exécution**, le job s'exécute en tant que cet utilisateur, lui appartient, et passe par les mêmes vérifications qu'un lancement depuis le navigateur : les rôles du formulaire tels qu'ils sont alors, les extravars réservées retirées, et la validation au lancement. `ansibleforms_user` le décrit.
 
 Celui qui planifie ne voit pas **Jobs > Planifiés**, qui nécessite `allowScheduledJobs` ; le job apparaît dans son propre historique de jobs. Une exécution planifiée est toujours supprimée après son exécution.
 
@@ -230,10 +216,8 @@ Celui qui planifie ne voit pas **Jobs > Planifiés**, qui nécessite `allowSched
 
 Une planification fait référence à son formulaire par son nom et l'exécute tel qu'il est défini au moment de chaque exécution.
 
-- **Le formulaire est modifié** : l'exécution suivante utilise la nouvelle définition (playbook, template, inventaire) avec les extravars stockées dans
-  la planification. Le formulaire n'est pas rendu, donc aucun champ n'est recalculé ; modifiez les extra vars de la planification pour qu'elles correspondent.
-- **Le formulaire est renommé ou supprimé** : l'exécution échoue, le **Statut** devient `failed` et **Dernier lancement**, au survol, indique
-  `Failed to launch : No such form '<name>'`. Modifiez la planification et choisissez le bon formulaire, ou supprimez-la.
+- **Le formulaire est modifié** : l'exécution suivante utilise la nouvelle définition (playbook, template, inventaire) avec les extravars stockées dans la planification. Le formulaire n'est pas rendu, donc aucun champ n'est recalculé ; modifiez les extra vars de la planification pour qu'elles correspondent.
+- **Le formulaire est renommé ou supprimé** : l'exécution échoue, le **Statut** devient `failed` et **Dernier lancement**, au survol, indique `Failed to launch : No such form '<name>'`. Modifiez la planification et choisissez le bon formulaire, ou supprimez-la.
 
 ---
 
@@ -262,6 +246,4 @@ Depuis la 7.8.0, une planification de l'API a trois champs de planification, don
 | `remove_after_run` | Une planification unique : `false` la conserve, désactivée, après son exécution |
 
 {: .warning }
-> La paire que l'API acceptait avant la 7.8.0, `one_time_run: true` avec `run_at`, est dépréciée depuis la 7.8.0 et supprimée dans la 8. Elle est
-> toujours lue comme `one_time_run` à ce moment-là, avec un avertissement dans le journal du serveur ; `one_time_run: false` avec un cron est lu comme
-> ce cron.
+> La paire que l'API acceptait avant la 7.8.0, `one_time_run: true` avec `run_at`, est dépréciée depuis la 7.8.0 et supprimée dans la 8. Elle est toujours lue comme `one_time_run` à ce moment-là, avec un avertissement dans le journal du serveur ; `one_time_run: false` avec un cron est lu comme ce cron.

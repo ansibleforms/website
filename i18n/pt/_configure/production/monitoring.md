@@ -30,8 +30,7 @@ Um processo está pronto quando se verifica tudo isto:
 
 * não está a encerrar (`stopping`)
 * a base de dados responde (`database unreachable`)
-* o esquema existe (`schema not provisioned`) e está completo, com todas as tabelas, colunas e índices desta versão
-  (`schema not upgraded`); esta última verificação fica em cache durante 30 segundos, por isso uma sonda a cada poucos segundos continua barata
+* o esquema existe (`schema not provisioned`) e está completo, com todas as tabelas, colunas e índices desta versão (`schema not upgraded`); esta última verificação fica em cache durante 30 segundos, por isso uma sonda a cada poucos segundos continua barata
 
 Com um [`BASE_URL`](../customization/server.html#env_BASE_URL), os caminhos começam por ele, por exemplo `/ansibleforms/api/v2/ready`. O [runner](../rte/runner/) próprio do AnsibleForms, o Runner em Go ou o runner Node, responde às mesmas sondas em `/live` e `/ready`, sem a verificação de esquema completo; não está pronto enquanto esvazia as suas tarefas no encerramento, para que não lhe seja enviada nenhuma tarefa nova. Um runner de saída também não está pronto (`not connected to the controller`) até o seu socket para o controlador estar aberto. Um processo iniciado com `AF_ROLE=worker` não tem interface web: responde só a `/api/v2/version` e `/health` para o healthcheck do seu contentor. Consulte [Escalabilidade](scaling.html) para as funções.
 

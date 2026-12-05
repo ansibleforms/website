@@ -22,11 +22,9 @@ Authentification unique avec Microsoft Entra ID (Azure AD), avec des rôles issu
 Avec un fournisseur Entra ID activé, la page de connexion affiche un bouton Entra ID sous **Se connecter**. Une connexion se déroule alors ainsi :
 
 1. Le bouton envoie le navigateur vers `/api/v2/auth/entraid`, qui le redirige vers Microsoft.
-2. L'utilisateur se connecte chez Microsoft, qui le redirige vers l'**URL de redirection** avec un code d'autorisation. Le serveur
-   échange ce code auprès de Microsoft contre l'ID token et un access token pour Microsoft Graph.
+2. L'utilisateur se connecte chez Microsoft, qui le redirige vers l'**URL de redirection** avec un code d'autorisation. Le serveur échange ce code auprès de Microsoft contre l'ID token et un access token pour Microsoft Graph.
 3. Le serveur lit les groupes de l'utilisateur depuis Microsoft Graph (`/v1.0/me/transitiveMemberOf`), si bien que les groupes imbriqués comptent aussi.
-4. Les groupes sont filtrés avec le **Filtre de groupe** sur leur nom d'affichage, et chaque groupe conservé est stocké deux fois,
-   comme `azuread/<object id>` et comme `azuread/<display name>`.
+4. Les groupes sont filtrés avec le **Filtre de groupe** sur leur nom d'affichage, et chaque groupe conservé est stocké deux fois, comme `azuread/<object id>` et comme `azuread/<display name>`.
 
 Le nom d'utilisateur est le claim `upn` du token, par ex. `jdoe@example.com`, ou le claim `preferred_username` quand le token n'a pas de `upn` ; pour un compte professionnel, les deux contiennent la même valeur.
 
@@ -36,11 +34,9 @@ Le nom d'utilisateur est le claim `upn` du token, par ex. `jdoe@example.com`, ou
 
 AnsibleForms a besoin d'une inscription d'application dans le Entra admin center, dans **App registrations > New registration** :
 
-1. Donnez-lui un nom, choisissez **Accounts in this organizational directory only** comme types de comptes pris en charge, et ajoutez un
-   URI de redirection de type **Web** : `https://af.example.com/api/v2/auth/entraid/callback`.
+1. Donnez-lui un nom, choisissez **Accounts in this organizational directory only** comme types de comptes pris en charge, et ajoutez un URI de redirection de type **Web** : `https://af.example.com/api/v2/auth/entraid/callback`.
 2. Dans **Certificates & secrets**, créez un secret client et copiez sa valeur ; elle n'est affichée qu'une seule fois.
-3. Dans **API permissions**, ajoutez les permissions Microsoft Graph **déléguées** `User.Read` et `GroupMember.Read.All`,
-   et accordez-leur le consentement administrateur.
+3. Dans **API permissions**, ajoutez les permissions Microsoft Graph **déléguées** `User.Read` et `GroupMember.Read.All`, et accordez-leur le consentement administrateur.
 4. Sur la page **Overview**, notez l'**Application (client) ID** et le **Directory (tenant) ID**.
 
 L'URI de redirection est l'adresse à laquelle les utilisateurs accèdent à AnsibleForms, suivie de `/api/v2/auth/entraid/callback`. Avec [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, il devient `https://af.example.com/forms/api/v2/auth/entraid/callback`. Il doit correspondre exactement à l'**URI de redirection** de l'identifiant du fournisseur.
@@ -118,5 +114,4 @@ Les deux prennent une URI de base sans barre oblique finale, et sont nouvelles d
 Les utilisateurs Entra ID se connectent chez Microsoft, donc quelques points fonctionnent différemment des comptes locaux et LDAP :
 
 - Ils n'ont pas de mot de passe dans AnsibleForms, ils ne peuvent donc pas le changer ici ; un [jeton d'API](../profile/api-token.html) est créé à partir de leur session.
-- Les noms d'affichage ne sont pas uniques dans Entra ID : deux groupes portant le même nom correspondent au même rôle. Nommez le groupe par son
-  object id dans le rôle, `entraid/<object id>`, pour ne correspondre qu'à ce groupe.
+- Les noms d'affichage ne sont pas uniques dans Entra ID : deux groupes portant le même nom correspondent au même rôle. Nommez le groupe par son object id dans le rôle, `entraid/<object id>`, pour ne correspondre qu'à ce groupe.

@@ -21,9 +21,7 @@ Preencha e lance formulários através de uma conversa
 
 Para os administradores que o ativam, e para os utilizadores que conversam com ele: preencha e lance formulários através de uma conversa.
 
-Um botão de chat em todas as páginas abre um
-assistente que encontra o formulário certo, pede a informação em falta, oferece as próprias
-opções do formulário como botões e mostra um resumo com um botão **Iniciar**. Uma tarefa só começa quando o utilizador clica nele.
+Um botão de chat em todas as páginas abre um assistente que encontra o formulário certo, pede a informação em falta, oferece as próprias opções do formulário como botões e mostra um resumo com um botão **Iniciar**. Uma tarefa só começa quando o utilizador clica nele.
 
 ---
 
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **As chamadas ao modelo partem do servidor**, nunca do navegador, por isso a chave de API fica no servidor
-  (consulte [Fornecedores](providers.html)).
+- **As chamadas ao modelo partem do servidor**, nunca do navegador, por isso a chave de API fica no servidor (consulte [Fornecedores](providers.html)).
 - **O modelo não pode lançar nada.** Prepara um resumo de utilização única; Iniciar volta a verificá-lo antes de o executar.
 - **O utilizador escolhe os alvos.** As opções e os nomes obrigatórios vêm do utilizador, nunca do modelo.
 - **Escrever "sim" ou "lançar" não faz nada.** Só o botão lança uma tarefa.

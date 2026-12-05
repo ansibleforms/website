@@ -22,9 +22,7 @@ El Runner en un amfitrió de contenidors, i les seves tasques al costat
 El Runner inicia un contenidor per tasca a través de l'API del motor, així que només necessita el sòcol del motor i res més de l'amfitrió.
 
 1. Tria-li un token, d'almenys 16 caràcters, com a `RTE_TOKEN`: el controlador l'hi guarda quan s'uneix.
-2. Opcionalment, tingues un [token d'unió](../../runners/list.html#join-tokens) (`afj_...`) com a `RTE_JOIN_TOKEN`: aprova el
-   Runner a l'instant, la primera vegada. Sense, un admin l'aprova a **Connexions > Runners** (vegeu
-   [Aprovar un runner](../../runners/list.html#approving-a-runner)).
+2. Opcionalment, tingues un [token d'unió](../../runners/list.html#join-tokens) (`afj_...`) com a `RTE_JOIN_TOKEN`: aprova el Runner a l'instant, la primera vegada. Sense, un admin l'aprova a **Connexions > Runners** (vegeu [Aprovar un runner](../../runners/list.html#approving-a-runner)).
 3. Dona-li un nom amb `RTE_NAME`: sense, es diu `rte-<hostname>-<port>`, que canvia amb el contenidor.
 
 El contenidor de cada tasca executa la imatge que nomena `RTE_IMAGE`, per defecte `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: l'amfitrió la baixa quan no la té.

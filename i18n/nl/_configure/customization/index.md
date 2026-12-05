@@ -26,12 +26,9 @@ AnsibleForms wordt afgesteld met omgevingsvariabelen, of het nu draait met Docke
 
 De server leest elke variabele uit de eerste van deze bronnen die haar instelt, dus een waarde hoger in de lijst wint altijd:
 
-1. **De procesomgeving**: `environment:` en `env_file:` in docker-compose (de `.env` van het project wordt zo doorgegeven),
-   `env` en `envFrom` op Kubernetes, of de shell die `node` start.
-2. **`persistent/.env`**, het bestand dat de instellingenpagina's schrijven (`data/.env` in het docker-compose-project, een ander pad met
-   `MANAGED_ENV_PATH`). Het wordt bij elke start gelezen, ook in productie, en overschrijft nooit een variabele die al is ingesteld.
-3. **`server/.env.<NODE_ENV>`**, bijvoorbeeld `.env.development`. Alleen gelezen als `NODE_ENV` niet `production` is (of met
-   `FORCE_DOTENV=1`), in de praktijk wanneer je [vanuit de broncode](../installation/from-source.html) in ontwikkelmodus draait.
+1. **De procesomgeving**: `environment:` en `env_file:` in docker-compose (de `.env` van het project wordt zo doorgegeven), `env` en `envFrom` op Kubernetes, of de shell die `node` start.
+2. **`persistent/.env`**, het bestand dat de instellingenpagina's schrijven (`data/.env` in het docker-compose-project, een ander pad met `MANAGED_ENV_PATH`). Het wordt bij elke start gelezen, ook in productie, en overschrijft nooit een variabele die al is ingesteld.
+3. **`server/.env.<NODE_ENV>`**, bijvoorbeeld `.env.development`. Alleen gelezen als `NODE_ENV` niet `production` is (of met `FORCE_DOTENV=1`), in de praktijk wanneer je [vanuit de broncode](../installation/from-source.html) in ontwikkelmodus draait.
 4. **De ingebouwde standaardwaarde**, getoond in de tabellen van elke groep.
 
 De instellingenpagina's, onder **Instellingen > Algemeen**, tonen de geldende waarde en slaan wijzigingen op in `persistent/.env`. Veel variabelen gelden zodra ze zijn opgeslagen; de andere worden opgeslagen maar vereisen een herstart, en de pagina toont ze na het opslaan. Een variabele die in de procesomgeving is ingesteld, kan daar niet worden gewijzigd: de pagina toont haar als *Ingesteld in de omgeving en hier niet aanpasbaar.* Een paar variabelen, zoals `ENCRYPTION_SECRET` en `ACCESS_TOKEN_SECRET`, kunnen nooit vanaf de pagina worden gewijzigd.

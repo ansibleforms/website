@@ -41,8 +41,7 @@ AnsibleForms attribue les statuts suivants à un job. La liste affiche chaque st
 
 Depuis la 7.8.0, un playbook qui s'est terminé comme prévu, mais qui laisse du travail à un opérateur (une approbation ailleurs, une étape manuelle, une application partielle), peut terminer son job en **Requiert une attention** (`warning`) avec un message, au lieu d'un `failed` qui ressemble à une automatisation cassée ou d'un `success` qui cache ce qui reste à faire. Le playbook le signale de l'une de deux façons :
 
-* un **fichier de statut** à côté du playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (ou `.yaml`), sur un runner
-  AnsibleForms, qui le lit dès que le playbook se termine, puis le supprime
+* un **fichier de statut** à côté du playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (ou `.yaml`), sur un runner AnsibleForms, qui le lit dès que le playbook se termine, puis le supprime
 * **`set_stats`** avec la clé `af_job_status`, sur un runner AnsibleForms et sur AWX, AAP ou Ascender
 
 {% raw %}
@@ -69,16 +68,11 @@ detail:                  # optional : anything
 
 AnsibleForms passe l'id du job dans les extravars (`__ansibleforms__.job.id`), pour que le playbook puisse construire le chemin du fichier. Le fichier l'emporte quand un playbook fait les deux.
 
-* Seul un playbook qui a **réussi** peut se terminer en Requiert une attention : un job échoué reste `failed` et un job annulé
-  `aborted`, quoi que dise le fichier
-* Un fichier non valide (pas de message, un autre statut, du YAML cassé) est ignoré : le job reste un succès, et sa sortie en
-  donne la raison dans une ligne `[WARNING]`
-* Le message s'affiche sur la page du job dans un encadré ambre, avec le détail replié en dessous en YAML, comme info-bulle du
-  statut dans la liste, et dans la dernière ligne de sortie du job. **Requiert une attention** sous **Passé** dans le menu des jobs liste ces jobs
-* Les [notifications](../forms/notifications.html) avec `onStatus: [warning]` sont envoyées pour ces jobs ; le mail et les canaux
-  portent le message, un webhook sous la forme [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* Dans un multistep, une étape qui requiert une attention passe et l'étape suivante s'exécute ; le multistep requiert alors lui
-  aussi une attention. Dans un [workflow](../workflows/), le job compte comme réussi pour le nœud suivant
+* Seul un playbook qui a **réussi** peut se terminer en Requiert une attention : un job échoué reste `failed` et un job annulé `aborted`, quoi que dise le fichier
+* Un fichier non valide (pas de message, un autre statut, du YAML cassé) est ignoré : le job reste un succès, et sa sortie en donne la raison dans une ligne `[WARNING]`
+* Le message s'affiche sur la page du job dans un encadré ambre, avec le détail replié en dessous en YAML, comme info-bulle du statut dans la liste, et dans la dernière ligne de sortie du job. **Requiert une attention** sous **Passé** dans le menu des jobs liste ces jobs
+* Les [notifications](../forms/notifications.html) avec `onStatus: [warning]` sont envoyées pour ces jobs ; le mail et les canaux portent le message, un webhook sous la forme [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* Dans un multistep, une étape qui requiert une attention passe et l'étape suivante s'exécute ; le multistep requiert alors lui aussi une attention. Dans un [workflow](../workflows/), le job compte comme réussi pour le nœud suivant
 
 Les jobs Semaphore, Rundeck et Jenkins ne peuvent pas se terminer en Requiert une attention.
 

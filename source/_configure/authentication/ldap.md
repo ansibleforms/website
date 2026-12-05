@@ -21,8 +21,7 @@ Let directory users sign in with their own password, and give them roles through
 AnsibleForms connects to the directory with a bind account, searches the user, and then binds as that user to check the password:
 
 1. The user signs in with username and password. When no **local** user has that name, LDAP is tried.
-2. AnsibleForms binds with the bind account of the directory's credential, and searches **Search Base** for an entry whose
-   **Username Attribute** equals the username.
+2. AnsibleForms binds with the bind account of the directory's credential, and searches **Search Base** for an entry whose **Username Attribute** equals the username.
 3. It binds as the entry that was found, with the password that was typed.
 4. The groups are read from the entry (or from a group search), filtered, and prefixed with `ldap/`.
 
@@ -93,12 +92,8 @@ A name that is taken gets `-2`, `-3` and so on. A directory from the config seed
 
 The groups come from one of two places, and the **Groups Attribute** decides which one is used:
 
-- **An attribute of the user entry**, usually `memberOf`. This is the common setup for Active Directory, and for
-  OpenLDAP with the `memberof` overlay.
-- **A group search**, for directories without `memberOf`. It runs only when **Groups Search Base** and **Group Class**
-  are both set: AnsibleForms then searches for groups of that class whose **Group Member Attribute** holds the user's
-  **Group Member User Attribute**, and stores the result in the attribute `groups`. Set **Groups Attribute** to `groups`
-  to use it.
+- **An attribute of the user entry**, usually `memberOf`. This is the common setup for Active Directory, and for OpenLDAP with the `memberof` overlay.
+- **A group search**, for directories without `memberOf`. It runs only when **Groups Search Base** and **Group Class** are both set: AnsibleForms then searches for groups of that class whose **Group Member Attribute** holds the user's **Group Member User Attribute**, and stores the result in the attribute `groups`. Set **Groups Attribute** to `groups` to use it.
 
 {: .note }
 > With **Groups Attribute** `memberOf`, a configured group search runs but its result is not used for the roles.
@@ -215,10 +210,8 @@ Most LDAP problems come down to one of these:
 - **A local user with the same name.** Local users are checked first, so the directory is never asked for that name.
 - **No groups, or the wrong ones.** The Groups Attribute must exist (`groups` with a group search); `memberOf` skips nesting.
 - **Group names that do not match.** Use `ldap/<CN>` in the same case, and check the Group Filter keeps the group.
-- **Group DNs that do not start with a CN.** Only the first `CN=` value is used as the group name, so every group DN
-  must start with `CN=` (or `cn=`).
+- **Group DNs that do not start with a CN.** Only the first `CN=` value is used as the group name, so every group DN must start with `CN=` (or `cn=`).
 - **Certificates.** TLS needs both certificate fields of the credential and a matching server name; Ignore certs is for testing only.
-- **Settings that cannot be saved.** When a directory comes from the [config seed](../seed/managed-objects.html), its page
-  is read-only: change the seed file instead.
+- **Settings that cannot be saved.** When a directory comes from the [config seed](../seed/managed-objects.html), its page is read-only: change the seed file instead.
 
 A failed login shows a generic message. The reason is logged by the server and kept in the audit log, and for Active Directory it is translated from the directory's code, e.g. `Wrong password`, `Account locked` or `Password expired`.

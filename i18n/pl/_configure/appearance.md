@@ -19,12 +19,9 @@ Wartości domyślne, nazwa, logo, ikona przeglądarki, linki nagłówka i etykie
 
 ---
 
-Dla administratorów: dopasuj wygląd instancji do swojej organizacji w **Ustawienia > Wygląd**, z opcją roli `showSettings`.
-Sama opcja roli `showAppearanceSettings` też otwiera te strony, razem z ogłoszeniami, bez reszty ustawień.
+Dla administratorów: dopasuj wygląd instancji do swojej organizacji w **Ustawienia > Wygląd**, z opcją roli `showSettings`. Sama opcja roli `showAppearanceSettings` też otwiera te strony, razem z ogłoszeniami, bez reszty ustawień.
 
-Strony tej grupy to **Wartości domyślne**, **Nazwa**, **Logo**, **Ikona**, **Linki**, **Etykiety** i **Ogłoszenia**;
-ogłoszenia mają własną stronę, [Ogłoszenia](announcements.html). Zapisana wartość domyślna, nazwa, link lub etykieta
-pojawia się od razu w każdej otwartej przeglądarce.
+Strony tej grupy to **Wartości domyślne**, **Nazwa**, **Logo**, **Ikona**, **Linki**, **Etykiety** i **Ogłoszenia**; ogłoszenia mają własną stronę, [Ogłoszenia](announcements.html). Zapisana wartość domyślna, nazwa, link lub etykieta pojawia się od razu w każdej otwartej przeglądarce.
 
 ---
 

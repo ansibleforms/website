@@ -17,8 +17,7 @@ Cómo se validan los campos de archivo
 
 ---
 
-Un campo de archivo nunca se fía de lo que la petición de lanzamiento dice sobre un archivo. La validación del lanzamiento comprueba el propio archivo, en el
-disco del servidor.
+Un campo de archivo nunca se fía de lo que la petición de lanzamiento dice sobre un archivo. La validación del lanzamiento comprueba el propio archivo, en el disco del servidor.
 
 ---
 
@@ -59,5 +58,4 @@ Las reglas de un campo de archivo se comprueban contra la subida real, con los t
     description: Upload a .bin firmware image
 ```
 
-`minSize` y `maxSize` comparan el tamaño real del archivo, y `regex` su nombre. Con independencia de cualquier formulario,
-`UPLOAD_MAX_GB` limita el tamaño de una sola subida (10 GB por defecto).
+`minSize` y `maxSize` comparan el tamaño real del archivo, y `regex` su nombre. Con independencia de cualquier formulario, `UPLOAD_MAX_GB` limita el tamaño de una sola subida (10 GB por defecto).

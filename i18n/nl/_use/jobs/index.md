@@ -62,11 +62,9 @@ Het menu heeft geen item voor alle jobs: de link **Jobs** in de kopbalk toont ze
 
 Boven de tabel, op de titelregel:
 
-* het **zoekvak** houdt de jobs over waarvan de getoonde kolommen de tekst bevatten (niet hoofdlettergevoelig), of waarvan een stap die tekst als id
-  of doel heeft;
+* het **zoekvak** houdt de jobs over waarvan de getoonde kolommen de tekst bevatten (niet hoofdlettergevoelig), of waarvan een stap die tekst als id of doel heeft;
 * **Verwijderen** (met het aantal aangevinkte jobs) verwijdert de jobs die in de eerste kolom zijn aangevinkt in één keer;
-* **Kolommen** toont of verbergt de kolommen `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` en `user`;
-  de duur van een lopende job telt op;
+* **Kolommen** toont of verbergt de kolommen `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` en `user`; de duur van een lopende job telt op;
 * **Vernieuwen** laadt de lijst opnieuw.
 
 De lijst laadt de nieuwste jobs, zoveel als de instelling [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) aangeeft (**Instellingen > Systeem > Algemeen**, tabblad **Jobs**, standaard `1000`); de pagina's, het zoeken en de filters gelden voor die jobs.

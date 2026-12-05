@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 Het script:
 
 1. Controleert dat de server Linux draait op amd64 of arm64, en zoekt `curl` of `wget` en `sha256sum`
-2. Downloadt `ansibleforms-installer_linux_<arch>` uit de nieuwste release van
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), of uit de release die `AF_INSTALLER_VERSION` noemt
+2. Downloadt `ansibleforms-installer_linux_<arch>` uit de nieuwste release van [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), of uit de release die `AF_INSTALLER_VERSION` noemt
 3. Controleert het tegen de `checksums.txt` van de release, en gebruikt geen download waarvan de checksum afwijkt
-4. Bewaart het als `ansibleforms-installer`, in `/usr/local/bin` voor root en anders in `~/.local/bin`, voor de latere upgrades en back-ups.
-   Via sudo start je het met het volledige pad: de `secure_path` van sudo laat, zoals op Red Hat-systemen, vaak `/usr/local/bin` weg
+4. Bewaart het als `ansibleforms-installer`, in `/usr/local/bin` voor root en anders in `~/.local/bin`, voor de latere upgrades en back-ups. Via sudo start je het met het volledige pad: de `secure_path` van sudo laat, zoals op Red Hat-systemen, vaak `/usr/local/bin` weg
 5. Start het met de opgegeven flags, en leest het toetsenbord vanaf de terminal, ook al kwam het script via een pipe binnen
 
 Zonder terminal, zoals in een CI-job, draait het installatieprogramma zonder toezicht (zie [Zonder toezicht](#unattended)).
@@ -393,14 +391,11 @@ Een Runner draait dezelfde versie als zijn AnsibleForms: upgrade eerst AnsibleFo
 
 Een Runner van 7.2 draait in databasemodus, verouderd sinds 7.3.0: zijn Node-runner bevat de database-instellingen van AnsibleForms. Het installatieprogramma vindt hem (zie [Een bestaande installatie](#an-existing-installation)), en de upgrade zet hem over naar een socketmodus onder dezelfde runner:
 
-1. Het leest de naam (`RTE_NAME`) en het token (`RTE_TOKEN`) van de runner uit de oude container. Als de oude runner zichzelf niet registreerde
-   (`RTE_REGISTER=0`), typ je de naam die zijn runner heeft onder **Verbindingen > Runners**
+1. Het leest de naam (`RTE_NAME`) en het token (`RTE_TOKEN`) van de runner uit de oude container. Als de oude runner zichzelf niet registreerde (`RTE_REGISTER=0`), typ je de naam die zijn runner heeft onder **Verbindingen > Runners**
 2. Het vraagt het adres van de app en de modus, standaard **uitgaand** of inkomend, en bij inkomend de poort en het adres van deze server
 3. Het toont het plan, en maakt daarna een back-up van het oude compose-bestand en de `.env` in `installer-backups`
-4. Het schrijft de Runner-indeling van het installatieprogramma zonder de `DB_*`-instellingen. Het behoudt instellingen die het niet zelf schrijft, zoals
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, de proxy's en de tijdzone
-5. Het start de nieuwe runner, de AnsibleForms-runner, naast de oude. De nieuwe runner meldt zich aan met het eigen token van de runner, en AnsibleForms zet de runner zelf over naar de
-   nieuwe modus, **zonder goedkeuring**: de jobs ervan en de formulieren die hem noemen blijven ongewijzigd
+4. Het schrijft de Runner-indeling van het installatieprogramma zonder de `DB_*`-instellingen. Het behoudt instellingen die het niet zelf schrijft, zoals `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, de proxy's en de tijdzone
+5. Het start de nieuwe runner, de AnsibleForms-runner, naast de oude. De nieuwe runner meldt zich aan met het eigen token van de runner, en AnsibleForms zet de runner zelf over naar de nieuwe modus, **zonder goedkeuring**: de jobs ervan en de formulieren die hem noemen blijven ongewijzigd
 6. Zodra de nieuwe runner verbonden is, wordt de oude container gestopt en verwijderd
 
 Een inkomende Runner serveert HTTPS met een gepind certificaat, net als een nieuwe (zie [Een Runner](#a-runner)), en het installatieprogramma toont de vingerafdruk van het certificaat. Als de oude runner de poort bezet die de nieuwe nodig heeft, wordt hij eerst gestopt, dus is de Runner offline tot de nieuwe verbinding maakt. Bij uitgaand neemt de nieuwe runner een vrije poort op `127.0.0.1` en draait zonder onderbreking naast de oude.

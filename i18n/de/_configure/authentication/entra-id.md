@@ -22,11 +22,9 @@ Single Sign-on mit Microsoft Entra ID (Azure AD), mit Rollen aus den Entra ID-Gr
 Ist ein Entra ID-Anbieter aktiviert, zeigt die Anmeldeseite unter **Anmelden** eine Entra ID-Schaltfläche. Eine Anmeldung läuft dann so ab:
 
 1. Die Schaltfläche schickt den Browser zu `/api/v2/auth/entraid`, das ihn zu Microsoft weiterleitet.
-2. Der Benutzer meldet sich bei Microsoft an, das mit einem Autorisierungscode zur **Umleitungs-URL** zurückleitet. Der Server
-   tauscht diesen Code bei Microsoft gegen das ID-Token und ein Zugriffstoken für Microsoft Graph.
+2. Der Benutzer meldet sich bei Microsoft an, das mit einem Autorisierungscode zur **Umleitungs-URL** zurückleitet. Der Server tauscht diesen Code bei Microsoft gegen das ID-Token und ein Zugriffstoken für Microsoft Graph.
 3. Der Server liest die Gruppen des Benutzers aus Microsoft Graph (`/v1.0/me/transitiveMemberOf`), sodass auch verschachtelte Gruppen zählen.
-4. Die Gruppen werden mit dem **Gruppenfilter** nach ihrem Anzeigenamen gefiltert, und jede verbleibende Gruppe wird zweimal gespeichert,
-   als `azuread/<object id>` und als `azuread/<display name>`.
+4. Die Gruppen werden mit dem **Gruppenfilter** nach ihrem Anzeigenamen gefiltert, und jede verbleibende Gruppe wird zweimal gespeichert, als `azuread/<object id>` und als `azuread/<display name>`.
 
 Der Benutzername ist der Claim `upn` des Tokens, z. B. `jdoe@example.com`, oder der Claim `preferred_username`, wenn das Token kein `upn` hat; bei einem Geschäftskonto enthalten beide denselben Wert.
 
@@ -36,11 +34,9 @@ Der Benutzername ist der Claim `upn` des Tokens, z. B. `jdoe@example.com`, oder 
 
 AnsibleForms braucht eine App-Registrierung im Entra Admin Center, unter **App registrations > New registration**:
 
-1. Geben Sie ihr einen Namen, wählen Sie **Accounts in this organizational directory only** als unterstützte Kontotypen und fügen Sie einen
-   Redirect URI vom Typ **Web** hinzu: `https://af.example.com/api/v2/auth/entraid/callback`.
+1. Geben Sie ihr einen Namen, wählen Sie **Accounts in this organizational directory only** als unterstützte Kontotypen und fügen Sie einen Redirect URI vom Typ **Web** hinzu: `https://af.example.com/api/v2/auth/entraid/callback`.
 2. Erstellen Sie unter **Certificates & secrets** ein Client-Secret und kopieren Sie seinen Wert; er wird nur einmal angezeigt.
-3. Fügen Sie unter **API permissions** die **delegierten** Microsoft Graph-Berechtigungen `User.Read` und `GroupMember.Read.All` hinzu
-   und erteilen Sie dafür die Administratorzustimmung.
+3. Fügen Sie unter **API permissions** die **delegierten** Microsoft Graph-Berechtigungen `User.Read` und `GroupMember.Read.All` hinzu und erteilen Sie dafür die Administratorzustimmung.
 4. Notieren Sie auf der Seite **Overview** die **Application (client) ID** und die **Directory (tenant) ID**.
 
 Der Redirect URI ist die Adresse, unter der Benutzer AnsibleForms erreichen, gefolgt von `/api/v2/auth/entraid/callback`. Mit [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms` wird daraus `https://af.example.com/forms/api/v2/auth/entraid/callback`. Er muss exakt mit der **Umleitungs-URI** der Anmeldedaten des Anbieters übereinstimmen.
@@ -118,5 +114,4 @@ Beide nehmen eine Basis-URI ohne abschließenden Schrägstrich und sind neu in 7
 Entra ID-Benutzer melden sich bei Microsoft an, daher funktionieren einige Dinge anders als bei lokalen und LDAP-Konten:
 
 - Sie haben kein Passwort in AnsibleForms und können es dort daher nicht ändern; ein [API-Token](../profile/api-token.html) wird aus ihrer Sitzung erstellt.
-- Anzeigenamen sind in Entra ID nicht eindeutig: Zwei Gruppen mit demselben Namen werden derselben Rolle zugeordnet. Benennen Sie die Gruppe in der Rolle über ihre
-  Objekt-ID, `entraid/<object id>`, damit nur diese Gruppe passt.
+- Anzeigenamen sind in Entra ID nicht eindeutig: Zwei Gruppen mit demselben Namen werden derselben Rolle zugeordnet. Benennen Sie die Gruppe in der Rolle über ihre Objekt-ID, `entraid/<object id>`, damit nur diese Gruppe passt.

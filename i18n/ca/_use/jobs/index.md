@@ -62,11 +62,9 @@ El menú no té cap entrada per a totes les tasques: l'enllaç **Tasques** de la
 
 A sobre de la taula, a la línia del títol:
 
-* el **quadre de cerca** conserva les tasques les columnes visibles de les quals contenen el text (sense distingir majúscules i minúscules), o un dels passos de les quals el té com a id
-  o destinació;
+* el **quadre de cerca** conserva les tasques les columnes visibles de les quals contenen el text (sense distingir majúscules i minúscules), o un dels passos de les quals el té com a id o destinació;
 * **Suprimeix** (amb el nombre de tasques marcades) suprimeix juntes les tasques marcades a la primera columna;
-* **Columnes** mostra o amaga les columnes `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` i `user`;
-  la durada d'una tasca en execució va comptant;
+* **Columnes** mostra o amaga les columnes `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` i `user`; la durada d'una tasca en execució va comptant;
 * **Actualitza** torna a carregar la llista.
 
 La llista carrega les tasques més recents, tantes com indiqui l'opció [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Configuració > Sistema > General**, pestanya **Tasques**, `1000` per defecte); les seves pàgines, la cerca i els filtres cobreixen aquestes tasques.

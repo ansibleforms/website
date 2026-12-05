@@ -20,10 +20,8 @@ Die Workflow-Syntax, die Knotentypen und die Ausführungseinstellungen jedes Kno
 
 Workflow-Dateien sind YAML-Dateien im lokalen Workflow-Ordner und in jedem Repository, das für Workflows verwendet wird.
 
-- **Der lokale Ordner** ist [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), standardmäßig `workflows` unter dem
-  persistenten Ordner.
-- **Ein Repository**, bei dem **Für Workflows verwenden?** eingeschaltet ist, wird als Ganzes gelesen, sodass seine Workflow-Dateien in jedem Ordner liegen können. Der
-  Designer speichert sie zurück ins Repository, und **Push** sendet sie an das Remote.
+- **Der lokale Ordner** ist [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), standardmäßig `workflows` unter dem persistenten Ordner.
+- **Ein Repository**, bei dem **Für Workflows verwenden?** eingeschaltet ist, wird als Ganzes gelesen, sodass seine Workflow-Dateien in jedem Ordner liegen können. Der Designer speichert sie zurück ins Repository, und **Push** sendet sie an das Remote.
 
 Jede YAML-Datei, die `controller_workflows` oder `workflow_job_templates` enthält, wird gelesen, bis zu sechs Ordnerebenen tief, und eine Datei kann mehrere Workflows enthalten. Ein Formular nennt einen Workflow über seinen `name`, halten Sie die Namen also eindeutig: Wenn zwei Workflows denselben Namen haben, schlägt ein Job, der ihn ausführt, fehl und fordert auf, einen davon umzubenennen.
 

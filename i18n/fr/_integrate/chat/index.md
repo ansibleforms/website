@@ -21,9 +21,7 @@ Remplir et lancer des formulaires au fil d'une conversation
 
 Pour les administrateurs qui l'activent, et les utilisateurs qui discutent avec lui : remplir et lancer des formulaires au fil d'une conversation.
 
-Un bouton de chat sur chaque page ouvre un
-assistant qui trouve le bon formulaire, demande les informations manquantes, propose les choix du formulaire
-sous forme de boutons, et affiche un résumé avec un bouton **Lancer**. Un job ne démarre que lorsque l'utilisateur clique dessus.
+Un bouton de chat sur chaque page ouvre un assistant qui trouve le bon formulaire, demande les informations manquantes, propose les choix du formulaire sous forme de boutons, et affiche un résumé avec un bouton **Lancer**. Un job ne démarre que lorsque l'utilisateur clique dessus.
 
 ---
 
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **Les appels au modèle partent du serveur**, jamais du navigateur, la clé d'API reste donc sur le serveur
-  (voir [Fournisseurs](providers.html)).
+- **Les appels au modèle partent du serveur**, jamais du navigateur, la clé d'API reste donc sur le serveur (voir [Fournisseurs](providers.html)).
 - **Le modèle ne peut rien lancer.** Il prépare un résumé à usage unique ; Lancer le revérifie avant l'exécution.
 - **L'utilisateur choisit les cibles.** Les choix et les noms obligatoires viennent de l'utilisateur, jamais du modèle.
 - **Taper « oui » ou « lance » ne fait rien.** Seul le bouton lance un job.

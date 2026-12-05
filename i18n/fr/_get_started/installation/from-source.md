@@ -22,8 +22,7 @@ Construire AnsibleForms depuis les sources et le faire tourner avec Node.js
 Le dépôt contient deux applications Node.js, qu'une construction réunit en une seule :
 
 * **client** : l'interface web, écrite en Vue 3 et construite en fichiers statiques avec Vite
-* **server** : l'API, écrite avec Express. Elle confie les jobs aux runners, se connecte à la base de données et sert le client construit.
-  Démarré avec `AF_ROLE=rte`, le même serveur est le [runner Node](../rte/run.html), qui exécute les playbooks
+* **server** : l'API, écrite avec Express. Elle confie les jobs aux runners, se connecte à la base de données et sert le client construit. Démarré avec `AF_ROLE=rte`, le même serveur est le [runner Node](../rte/run.html), qui exécute les playbooks
 
 Seul le client est construit ; sa sortie va dans le dossier `views` du serveur, comme dans l'[image Docker](https://github.com/ansibleforms/ansibleforms/blob/main/Dockerfile).
 
@@ -38,8 +37,7 @@ Construire et exécuter depuis les sources demande de solides compétences Linux
 * **Le client OpenSSH**, pour git en SSH, et **sshpass**, pour les playbooks qui se connectent avec un mot de passe SSH
 * **Le client MariaDB** (`mariadb`, `mariadb-dump`), pour les sauvegardes et les restaurations, y compris avec un serveur MySQL
 * **MySQL 8+ ou MariaDB**, joignable depuis le serveur
-* **Ansible**, pour le processus du runner Node qui exécute les playbooks (`ansible-playbook` dans son path). Le processus de l'application
-  lui-même n'a besoin ni d'Ansible ni de Python, et avec seulement des formulaires de modèle (AWX, AAP, Ascender et les autres), aucun runner Node n'est nécessaire
+* **Ansible**, pour le processus du runner Node qui exécute les playbooks (`ansible-playbook` dans son path). Le processus de l'application lui-même n'a besoin ni d'Ansible ni de Python, et avec seulement des formulaires de modèle (AWX, AAP, Ascender et les autres), aucun runner Node n'est nécessaire
 
 Installez-les pour votre distribution :
 

@@ -22,9 +22,7 @@ Den Runner auf einem Container-Host betreiben, seine Jobs in Containern daneben
 Der Runner startet über die API der Engine einen Container pro Job, daher braucht er den Socket der Engine und sonst nichts vom Host.
 
 1. Wählen Sie ein Token für ihn, mindestens 16 Zeichen, als `RTE_TOKEN`: Der Controller bewahrt es für ihn auf, sobald er beitritt.
-2. Optional halten Sie ein [Beitrittstoken](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN` bereit: Es gibt den
-   Runner beim ersten Mal sofort frei. Ohne eines gibt ihn ein Admin unter **Verbindungen > Runner** frei (siehe
-   [Einen Runner freigeben](../../runners/list.html#approving-a-runner)).
+2. Optional halten Sie ein [Beitrittstoken](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN` bereit: Es gibt den Runner beim ersten Mal sofort frei. Ohne eines gibt ihn ein Admin unter **Verbindungen > Runner** frei (siehe [Einen Runner freigeben](../../runners/list.html#approving-a-runner)).
 3. Geben Sie ihm mit `RTE_NAME` einen Namen: Ohne heißt er `rte-<hostname>-<port>`, was sich mit dem Container ändert.
 
 Der Container jedes Jobs führt das Image aus, das `RTE_IMAGE` nennt, standardmäßig `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: Der Host zieht es, wenn er es nicht hat.

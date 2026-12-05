@@ -39,13 +39,9 @@ Bereiten Sie die Aktualisierung so vor, dass Sie zurückkehren können, falls et
 
 Chart 7.3.0 holt den Runner neben der App, bis Chart 7.9.0 den Node-Runner, aus dem Datenbankmodus, der in 7.3.0 als veraltet markiert und in 8.0.0 entfernt wird. Die App verbindet sich mit ihm auf `127.0.0.1` und hält einen WebSocket offen (`RTE_MODE=inbound`, siehe [Modi](../rte/modes.html)):
 
-* Der Container `rte` bekommt kein `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` oder `RTE_URL` mehr und nimmt die Dateien des Jobs vom
-  gemeinsamen Volume (`RTE_FILES=local`)
-* Der Konfigurations-Seed des Charts deklariert AnsibleForms-Anmeldedaten mit dem Token und der Adresse sowie den Runner, `rte_mode: inbound`, der sich
-  damit anmeldet. Mit dem Seed des Charts ist nichts zu tun
-* Mit `containers.rte.seedRunner: false` oder einem eigenen Konfigurations-Seed (`CONFIG_SEED_PATH`) fügt sich der Runner nicht mehr selbst hinzu.
-  Deklarieren Sie ihn selbst, in Ihrem Seed oder unter **Verbindungen → Runner**: AnsibleForms-Anmeldedaten mit `http://127.0.0.1:<port>` und dem Token
-  sowie einen Runner vom Typ AnsibleForms mit `rte_mode: inbound`, der sie nennt. Die Hinweise, die Helm nach der Aktualisierung ausgibt, zeigen wie
+* Der Container `rte` bekommt kein `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` oder `RTE_URL` mehr und nimmt die Dateien des Jobs vom gemeinsamen Volume (`RTE_FILES=local`)
+* Der Konfigurations-Seed des Charts deklariert AnsibleForms-Anmeldedaten mit dem Token und der Adresse sowie den Runner, `rte_mode: inbound`, der sich damit anmeldet. Mit dem Seed des Charts ist nichts zu tun
+* Mit `containers.rte.seedRunner: false` oder einem eigenen Konfigurations-Seed (`CONFIG_SEED_PATH`) fügt sich der Runner nicht mehr selbst hinzu. Deklarieren Sie ihn selbst, in Ihrem Seed oder unter **Verbindungen → Runner**: AnsibleForms-Anmeldedaten mit `http://127.0.0.1:<port>` und dem Token sowie einen Runner vom Typ AnsibleForms mit `rte_mode: inbound`, der sie nennt. Die Hinweise, die Helm nach der Aktualisierung ausgibt, zeigen wie
 
 Das Chart installiert seit 7.3.0 mit `runner.enabled` auch einen einzelnen Runner (siehe [Ein Runner auf Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 

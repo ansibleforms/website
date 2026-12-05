@@ -61,11 +61,9 @@ The menu has no entry for every job: the header's **Jobs** link shows them all, 
 
 Above the table, on the title line:
 
-* the **search box** keeps the jobs whose shown columns hold the text (case-insensitive), or one of whose steps has it as its id
-  or target;
+* the **search box** keeps the jobs whose shown columns hold the text (case-insensitive), or one of whose steps has it as its id or target;
 * **Delete** (with the number of jobs ticked) deletes the jobs ticked in the first column together;
-* **Columns** shows or hides the columns `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` and `user`;
-  a running job's duration counts up;
+* **Columns** shows or hides the columns `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` and `user`; a running job's duration counts up;
 * **Refresh** reloads the list.
 
 The list loads the newest jobs, as many as the [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) setting says (**Settings > System > General**, **Jobs** tab, `1000` by default); its pages, search and filters cover those jobs.

@@ -26,8 +26,7 @@ Depuis la 7.3.0, chaque version a sa propre page, à `/settings/disclaimer/<vers
 | **Détails** | Le titre, le texte et le libellé de la case, et l'interrupteur **Activé**, qui est enregistré immédiatement |
 | **Acceptations** | Qui a accepté cette version, voir [Acceptations](acceptances.html) |
 
-**Aperçu** montre la boîte de dialogue telle que la verront les utilisateurs, et **Supprimer** retire la version avec ses acceptations. La zone de recherche au-dessus des
-onglets cherche dans les deux à la fois : les champs correspondants sous **Détails** et les lignes correspondantes sous **Acceptations**.
+**Aperçu** montre la boîte de dialogue telle que la verront les utilisateurs, et **Supprimer** retire la version avec ses acceptations. La zone de recherche au-dessus des onglets cherche dans les deux à la fois : les champs correspondants sous **Détails** et les lignes correspondantes sous **Acceptations**.
 
 ---
 

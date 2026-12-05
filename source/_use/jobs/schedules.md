@@ -34,14 +34,10 @@ A form can do more than run right away: the dropdown next to its **Submit** butt
 An action whose role option is off is not shown. The form is validated before any of them, as it is for **Submit**. Both schedule actions create an entry under **Jobs > Scheduled**; **Store** creates an entry on the **Stored jobs** page. The sidebar of the [Jobs](./) page opens them under **Future**, as **Scheduled** and **Stored**. The role options are described in [Role options](../repositories/roles.html#role-options).
 
 {: .warning }
-> Treat `allowScheduledJobs` as an admin-level option. Its schedules are not owned by the user who created them: every user
-> with the option sees and can change all schedules. Such a schedule also runs with admin rights, for any form, whatever the
-> creator's own access. Grant it only to roles you would trust as admins.
+> Treat `allowScheduledJobs` as an admin-level option. Its schedules are not owned by the user who created them: every user with the option sees and can change all schedules. Such a schedule also runs with admin rights, for any form, whatever the creator's own access. Grant it only to roles you would trust as admins.
 
 {: .note }
-> **Run later (one-time)** needs only `allowPlannedJobs`. For a user without `allowScheduledJobs`, it plans a run **as that
-> user**: the server checks that the user may run the form, and the job runs as them, owned by them, when its time comes
-> (see [Planned runs](#planned-runs)).
+> **Run later (one-time)** needs only `allowPlannedJobs`. For a user without `allowScheduledJobs`, it plans a run **as that user**: the server checks that the user may run the form, and the job runs as them, owned by them, when its time comes (see [Planned runs](#planned-runs)).
 
 ---
 
@@ -49,10 +45,8 @@ An action whose role option is off is not shown. The form is validated before an
 
 Fill in the form, then open the dropdown next to **Submit** and choose one of the schedule actions.
 
-- **Schedule (recurring)** opens **Create schedule**: enter a **Name** and a **Cron expression** (the default, `0 0 * * *`,
-  runs daily at midnight), then select **Create schedule**.
-- **Run later (one-time)** opens **Run later**: enter a **Name** and pick the **Run at** date and time, then select
-  **Schedule job**.
+- **Schedule (recurring)** opens **Create schedule**: enter a **Name** and a **Cron expression** (the default, `0 0 * * *`, runs daily at midnight), then select **Create schedule**.
+- **Run later (one-time)** opens **Run later**: enter a **Name** and pick the **Run at** date and time, then select **Schedule job**.
 
 The name must be unique across all schedules. The schedule keeps the form's name and a copy of the extravars the form produced at that moment, written as YAML; every run uses that copy, so edit it on the schedule's page to change what the job gets. To time it with a rrule instead, or give it an end, open its page and change its **Schedule** tab.
 
@@ -131,8 +125,7 @@ A recurring schedule can take a standard 5-field cron expression: minute, hour, 
 The cron editor describes the expression in words, offers presets and previews the next runs. The server refuses an expression it cannot run, or one that can never occur. More examples, and the cron features the editor does not accept, are in the FAQ under [Which cron expressions can I use?](../faq.html#which-cron-expressions-can-i-use).
 
 {: .note }
-> Cron schedules run in the server's time zone, set with [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (default `UTC`),
-> not in the time zone of your profile or your browser. The cron editor previews the next runs in that same zone.
+> Cron schedules run in the server's time zone, set with [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (default `UTC`), not in the time zone of your profile or your browser. The cron editor previews the next runs in that same zone.
 
 ---
 
@@ -158,10 +151,8 @@ The server refuses a rule it cannot run, and says why:
 
 - no `DTSTART`, more than one, or one without a time zone, and `EXDATE` or `RDATE`;
 - a rule without `INTERVAL`, `FREQ=SECONDLY`, `BYDAY` with a number (`5MO`), or `COUNT` together with `UNTIL`;
-- `COUNT` above 999, a `BYxxx` number out of its range (`BYHOUR` 0 to 23, `BYSETPOS` 1 to 366 or -366 to -1 …), a `WKST`
-  that is no weekday, a `DTSTART` or `UNTIL` that is no real date (`20300230`), or a part given twice in a rule;
-- a rule that never fires: no run in the 50 years after its `DTSTART`, such as `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` from
-  midnight, which only meets even hours.
+- `COUNT` above 999, a `BYxxx` number out of its range (`BYHOUR` 0 to 23, `BYSETPOS` 1 to 366 or -366 to -1 …), a `WKST` that is no weekday, a `DTSTART` or `UNTIL` that is no real date (`20300230`), or a part given twice in a rule;
+- a rule that never fires: no run in the 50 years after its `DTSTART`, such as `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` from midnight, which only meets even hours.
 
 The editor is a text box: a new rrule starts as every day at midnight in your browser's time zone. It says at once why a rule would be refused, else shows its next three runs in the rule's own time zone, or **This rrule has no run ahead.** when its `UNTIL` or `COUNT` is past. A time a daylight saving change skips runs when the clock reaches it (02:30 runs at 03:30 the night the clock goes from 02:00 to 03:00), as a cron does; a time the clock shows twice runs once, at the first.
 
@@ -188,10 +179,8 @@ A one-time schedule has no end: it ends with its run. Its **Remove after it runs
 When a schedule is due, it is queued, and the server starts queued schedules one at a time, checking the queue every 10 seconds.
 
 - **Recurring** schedules skip a run while the previous run is still queued or running, so runs never overlap.
-- **One-time** schedules run within a minute of their moment, then are deleted (or kept, turned off, when **Remove after
-  it runs** is off), also when started with **Run now**.
-- **Status** is `success` when the job was started and `failed` when it could not be. A `success` only says the job was
-  launched: open the job to see how it ended.
+- **One-time** schedules run within a minute of their moment, then are deleted (or kept, turned off, when **Remove after it runs** is off), also when started with **Run now**.
+- **Status** is `success` when the job was started and `failed` when it could not be. A `success` only says the job was launched: open the job to see how it ended.
 
 A schedule created with `allowScheduledJobs` runs as the built-in user `Schedule Service` (type `schedule`) with the `admin` role. It can run any form, whatever the access of the person who created the schedule, and `ansibleforms_user` in its extravars describes that user. A [planned run](#planned-runs) runs as the user who planned it instead.
 
@@ -214,12 +203,9 @@ Its `one_time_run` is the moment of a one-time schedule's run, `null` for a recu
 
 **Run later (one-time)** by a user without `allowScheduledJobs` creates a planned run: a one-time schedule tied to that user.
 
-- **When it is planned**, the server checks that the user may run the form (its `roles`), and verbose mode needs
-  `allowVerboseMode`. A planned run is always one-time; a cron expression or a rrule is refused.
-- **Under launch validation `enforce`**, the field values are checked when it is planned, so a run that would be refused is
-  refused while the user is still looking.
-- **When it runs**, the job runs as that user, owned by them, through the same checks as a launch from the browser: the
-  form's roles as they are then, the reserved extravars stripped, and launch validation. `ansibleforms_user` describes them.
+- **When it is planned**, the server checks that the user may run the form (its `roles`), and verbose mode needs `allowVerboseMode`. A planned run is always one-time; a cron expression or a rrule is refused.
+- **Under launch validation `enforce`**, the field values are checked when it is planned, so a run that would be refused is refused while the user is still looking.
+- **When it runs**, the job runs as that user, owned by them, through the same checks as a launch from the browser: the form's roles as they are then, the reserved extravars stripped, and launch validation. `ansibleforms_user` describes them.
 
 The planner does not see **Jobs > Scheduled**, which needs `allowScheduledJobs`; the job appears in their own job history. A planned run is always removed after its run.
 
@@ -229,10 +215,8 @@ The planner does not see **Jobs > Scheduled**, which needs `allowScheduledJobs`;
 
 A schedule refers to its form by name and runs it as it is defined at the moment of each run.
 
-- **The form is edited**: the next run uses the new definition (playbook, template, inventory) with the extravars stored in
-  the schedule. The form is not rendered, so no field is recalculated; edit the extra vars of the schedule to match.
-- **The form is renamed or removed**: the run fails, **Status** becomes `failed` and **Last launch**, hovered, says
-  `Failed to launch : No such form '<name>'`. Edit the schedule and pick the right form, or delete it.
+- **The form is edited**: the next run uses the new definition (playbook, template, inventory) with the extravars stored in the schedule. The form is not rendered, so no field is recalculated; edit the extra vars of the schedule to match.
+- **The form is renamed or removed**: the run fails, **Status** becomes `failed` and **Last launch**, hovered, says `Failed to launch : No such form '<name>'`. Edit the schedule and pick the right form, or delete it.
 
 ---
 
@@ -261,6 +245,4 @@ Since 7.8.0 a schedule of the API has three timing fields, exactly one of them s
 | `remove_after_run` | A one-time schedule: `false` keeps it, turned off, after its run |
 
 {: .warning }
-> The pair the API took before 7.8.0, `one_time_run: true` with `run_at`, is deprecated since 7.8.0 and removed in 8. It is
-> still read as `one_time_run` at that moment, with a warning in the server log; `one_time_run: false` with a cron is read as
-> that cron.
+> The pair the API took before 7.8.0, `one_time_run: true` with `run_at`, is deprecated since 7.8.0 and removed in 8. It is still read as `one_time_run` at that moment, with a warning in the server log; `one_time_run: false` with a cron is read as that cron.

@@ -23,8 +23,7 @@ Zmień je, aby ustawić, ile jest zapisywane w dzienniku, gdzie trafiają pliki 
 
 ## Przykład
 
-Zapisuj w plikach więcej niż na konsoli i pokazuj znaczniki czasu dziennika i zadań w czasie Amsterdamu.
-W `.env` projektu compose:
+Zapisuj w plikach więcej niż na konsoli i pokazuj znaczniki czasu dziennika i zadań w czasie Amsterdamu. W `.env` projektu compose:
 
 ```bash
 LOG_LEVEL=info
@@ -36,9 +35,7 @@ LOG_TZ=Europe/Amsterdam
 
 ## Syslog
 
-Serwerów syslog nie konfiguruje się już tutaj: dodaj je w **Ustawienia > Połączenia > Syslog**, zobacz [Dzienniki](../production/logs.html#syslog).
-Poniższe zmienne `LOG_SYSLOG_*` są przestarzałe od wersji 7. Pierwsze uruchomienie, które znajdzie ustawioną `LOG_SYSLOG_HOST`, importuje je
-jednorazowo jako serwer syslog `syslog`, który otrzymuje dziennik serwera, i od tej pory je ignoruje.
+Serwerów syslog nie konfiguruje się już tutaj: dodaj je w **Ustawienia > Połączenia > Syslog**, zobacz [Dzienniki](../production/logs.html#syslog). Poniższe zmienne `LOG_SYSLOG_*` są przestarzałe od wersji 7. Pierwsze uruchomienie, które znajdzie ustawioną `LOG_SYSLOG_HOST`, importuje je jednorazowo jako serwer syslog `syslog`, który otrzymuje dziennik serwera, i od tej pory je ignoruje.
 
 ---
 

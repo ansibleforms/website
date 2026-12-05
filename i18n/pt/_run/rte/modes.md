@@ -39,15 +39,10 @@ Um runner sem `RTE_MODE` corre em modo base de dados durante toda a 7.x, e regis
 
 O runner abre a ligação, por isso funciona a partir de uma rede que não aceita nenhuma ligação de entrada:
 
-* **O socket** : o runner liga-se a `CONTROLLER_URL` com `/api/v2/rte/socket` acrescentado, por `wss://` (`ws://` para um endereço `http://`), com o seu
-  `RTE_TOKEN` e o nome do seu runner, [`RTE_NAME`](../customization/server.html#env_RTE_NAME). Volta a ligar-se quando o socket cai
-* **A primeira vez** : pede para aderir, e o seu runner espera pela aprovação de um admin em **Ligações > Runners**, ligado
-  mas sem tarefas (consulte [Pedir para aderir](../runners/list.html#asking-to-join)). Um join token,
-  [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), aprova-o de imediato. A partir daí inicia sessão com o seu próprio token
-* **A rede** : só da zona do runner para o controlador, na porta do controlador, através de um proxy quando `HTTPS_PROXY` o indica. Um reverse
-  proxy à frente do controlador tem de deixar passar o WebSocket nesse caminho (consulte [WebSockets dos runners](../production/reverse-proxy.html#runner-websockets))
-* **O certificado** : o certificado do controlador é verificado. Indique uma CA privada com `NODE_EXTRA_CA_CERTS`, ou, só dentro de uma rede
-  de confiança, desligue a verificação com [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
+* **O socket** : o runner liga-se a `CONTROLLER_URL` com `/api/v2/rte/socket` acrescentado, por `wss://` (`ws://` para um endereço `http://`), com o seu `RTE_TOKEN` e o nome do seu runner, [`RTE_NAME`](../customization/server.html#env_RTE_NAME). Volta a ligar-se quando o socket cai
+* **A primeira vez** : pede para aderir, e o seu runner espera pela aprovação de um admin em **Ligações > Runners**, ligado mas sem tarefas (consulte [Pedir para aderir](../runners/list.html#asking-to-join)). Um join token, [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), aprova-o de imediato. A partir daí inicia sessão com o seu próprio token
+* **A rede** : só da zona do runner para o controlador, na porta do controlador, através de um proxy quando `HTTPS_PROXY` o indica. Um reverse proxy à frente do controlador tem de deixar passar o WebSocket nesse caminho (consulte [WebSockets dos runners](../production/reverse-proxy.html#runner-websockets))
+* **O certificado** : o certificado do controlador é verificado. Indique uma CA privada com `NODE_EXTRA_CA_CERTS`, ou, só dentro de uma rede de confiança, desligue a verificação com [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **O runner** : não precisa de endereço, por isso a sua credencial AnsibleForms contém só o token
 * **Pronto** : `/ready` responde `503` até o socket para o controlador estar aberto
 
@@ -74,11 +69,8 @@ O projeto Docker Compose, o Helm chart e o controlador do instalador correm o se
 
 O runner da 7.0 à 7.2: o controlador chama a sua API por HTTP, e o runner reclama a tarefa na base de dados, escreve lá a saída e mantém atualizada a sua própria linha de runner, com [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER). [Modo base de dados](run.html#database-mode-deprecated) diz em que diferem os seus passos. Continua a funcionar na 7.x, com um aviso em cada arranque, e é removido na 8.0.0. Para passar um runner destes para um modo socket, mantenha a sua entrada em **Ligações > Runners** e o seu token:
 
-1. Um runner do [config seed](../seed/): defina primeiro `rte_mode: outbound` ou `rte_mode: inbound` para ele no seed (entrada: com
-   o endereço a que o controlador se liga no `url` da sua credencial). O runner não pode alterar ele próprio uma entrada do seed
-2. No runner, defina `RTE_MODE=outbound` com `CONTROLLER_URL`, ou `RTE_MODE=inbound` (com `CONTROLLER_URL` e `RTE_URL` para fazer a sua única
-   chamada de registo), e defina [`RTE_NAME`](../customization/server.html#env_RTE_NAME) com o nome que o seu runner tem em
-   **Ligações > Runners**. Mantenha o seu `RTE_TOKEN`
+1. Um runner do [config seed](../seed/): defina primeiro `rte_mode: outbound` ou `rte_mode: inbound` para ele no seed (entrada: com o endereço a que o controlador se liga no `url` da sua credencial). O runner não pode alterar ele próprio uma entrada do seed
+2. No runner, defina `RTE_MODE=outbound` com `CONTROLLER_URL`, ou `RTE_MODE=inbound` (com `CONTROLLER_URL` e `RTE_URL` para fazer a sua única chamada de registo), e defina [`RTE_NAME`](../customization/server.html#env_RTE_NAME) com o nome que o seu runner tem em **Ligações > Runners**. Mantenha o seu `RTE_TOKEN`
 3. Remova `DB_*` e `ENCRYPTION_SECRET` do seu ambiente, e `RTE_REGISTER`, que só o modo base de dados lê, e depois reinicie-o
 
 Quando o runner atualizado inicia sessão com o nome e o token da sua entrada, o controlador passa essa entrada para o modo do runner de imediato, sem aprovação, e regista *Runner '&lt;name&gt;' moved from database mode to outbound: its runner signed in with the runner's own token*. A entrada deixa de ser uma linha que o runner registou, por isso o worker nunca o remove quando o contentor antigo deixa de responder. Um runner do config seed ainda em modo base de dados é em vez disso recusado, com *runner '&lt;name&gt;' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed ..., then restart this runner*. Não use um join token para isto: um join token é recusado para um runner que já está aprovado. Um runner de entrada sem `CONTROLLER_URL` não faz nenhuma chamada: defina antes o seu **Modo** como **Entrada** em **Ligações > Runners**, e o controlador liga-se a ele. O [instalador](../installation/installer.html#a-72-runner) atualiza um Runner da 7.2 desta forma.

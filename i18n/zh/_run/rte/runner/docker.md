@@ -22,9 +22,7 @@ translated_from: b6cc76706301d56a0d57f5dcb65930edfb588b80
 Runner 通过引擎的 API 为每个作业启动一个容器，因此它只需要引擎的套接字，不需要主机的其他任何东西。
 
 1. 为它选一个至少 16 个字符的令牌作为 `RTE_TOKEN`：它加入后，控制器会为它保存该令牌。
-2. 可选：准备一个 [加入令牌](../../runners/list.html#join-tokens)（`afj_...`）作为 `RTE_JOIN_TOKEN`：它在第一次时
-   立即批准 Runner。没有加入令牌时，由管理员在 **连接 > 运行器** 下批准它（参见
-   [批准运行器](../../runners/list.html#approving-a-runner)）。
+2. 可选：准备一个 [加入令牌](../../runners/list.html#join-tokens)（`afj_...`）作为 `RTE_JOIN_TOKEN`：它在第一次时立即批准 Runner。没有加入令牌时，由管理员在 **连接 > 运行器** 下批准它（参见 [批准运行器](../../runners/list.html#approving-a-runner)）。
 3. 用 `RTE_NAME` 为它命名：没有名称时，它叫作 `rte-<hostname>-<port>`，会随容器而变化。
 
 每个作业的容器运行 `RTE_IMAGE` 指定的镜像，默认为 `ghcr.io/ansibleforms/ansibleforms-rte-core:7`：主机没有该镜像时会拉取它。

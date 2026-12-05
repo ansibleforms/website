@@ -22,8 +22,7 @@ Teken een workflow en probeer hem uit zonder iets te starten
 
 - **De knop `+`** in de werkbalk maakt een workflowbestand aan, met een lege workflow om mee te beginnen.
 - **YAML** toont het bestand zoals het geschreven is. Commentaar en de volgorde van de sleutels blijven ook in de andere tabbladen behouden.
-- **Visueel** tekent elke workflow van het bestand als een graaf, met de naam en beschrijving erboven. Een bestand met twee workflows
-  toont ze allebei, onder elkaar.
+- **Visueel** tekent elke workflow van het bestand als een graaf, met de naam en beschrijving erboven. Een bestand met twee workflows toont ze allebei, onder elkaar.
 - **Voorbeeld** is een proefrun van de workflow: zie [Uitproberen](#trying-it-out).
 
 Problemen staan boven de graaf, elk met een link die de YAML op de juiste regel opent: een koppeling naar een knooppunt dat niet bestaat, een lus, een playbook, inventaris, referentie, runner of repository die de ontwerper niet kent.
@@ -44,12 +43,8 @@ De graaf lees je van links naar rechts, van **START** tot de laatste knooppunten
 
 Een nieuw knooppunt voeg je toe met een wizard: **Nieuw knooppunt bij succes**, **Nieuw knooppunt bij fout** of **Nieuw knooppunt altijd** op een bestaand knooppunt, of START voor een eerste.
 
-1. **Wat het uitvoert**: de identifier van het knooppunt, **Voert uit** (wat voor knooppunt het is en, bij een playbookknooppunt, waar het draait)
-   en wat het uitvoert: een playbook of een sjabloon of job, een workflow, de naam en time-out van een goedkeuring, of een repository. Zie
-   [Waar een knooppunt draait](#where-a-node-runs).
-2. **Hoe het draait**: de uitvoeringsinstellingen: bij een playbookknooppunt de **Repository** waaruit zijn playbook draait
-   (bij meerdere playbookrepositories; **Repository van deze workflow (name)** is die waarin het workflowbestand staat), de inventaris, de referenties, de limiet, de tags, de uitgebreidheid,
-   check- en diff-modus, de voorwaarde (**Draait als**) en **Waarden uit** (zie [het workflowbestand](file.html#run-settings)).
+1. **Wat het uitvoert**: de identifier van het knooppunt, **Voert uit** (wat voor knooppunt het is en, bij een playbookknooppunt, waar het draait) en wat het uitvoert: een playbook of een sjabloon of job, een workflow, de naam en time-out van een goedkeuring, of een repository. Zie [Waar een knooppunt draait](#where-a-node-runs).
+2. **Hoe het draait**: de uitvoeringsinstellingen: bij een playbookknooppunt de **Repository** waaruit zijn playbook draait (bij meerdere playbookrepositories; **Repository van deze workflow (name)** is die waarin het workflowbestand staat), de inventaris, de referenties, de limiet, de tags, de uitgebreidheid, check- en diff-modus, de voorwaarde (**Draait als**) en **Waarden uit** (zie [het workflowbestand](file.html#run-settings)).
 3. **Waar het heen gaat**: het knooppunt waarna het draait, en wanneer.
 
 **Aanmaken** voegt het knooppunt toe aan de YAML.

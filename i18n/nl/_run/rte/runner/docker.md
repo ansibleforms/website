@@ -22,9 +22,7 @@ Draai de Runner op een containerhost, zijn jobs in containers ernaast
 De Runner start een container per job via de API van de engine, dus hij heeft de socket van de engine nodig en verder niets van de host.
 
 1. Kies een token voor hem, minstens 16 tekens, als `RTE_TOKEN`: de controller bewaart het voor hem zodra hij lid is.
-2. Heb eventueel een [jointoken](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN`: het keurt de Runner
-   de eerste keer meteen goed. Zonder jointoken keurt een admin hem goed onder **Verbindingen > Runners** (zie
-   [Een runner goedkeuren](../../runners/list.html#approving-a-runner)).
+2. Heb eventueel een [jointoken](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN`: het keurt de Runner de eerste keer meteen goed. Zonder jointoken keurt een admin hem goed onder **Verbindingen > Runners** (zie [Een runner goedkeuren](../../runners/list.html#approving-a-runner)).
 3. Geef hem een naam met `RTE_NAME`: zonder naam heet hij `rte-<hostname>-<port>`, wat met de container verandert.
 
 De container van elke job draait het image dat `RTE_IMAGE` noemt, standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: de host haalt het op als hij het nog niet heeft.

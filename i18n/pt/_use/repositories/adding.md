@@ -116,10 +116,8 @@ A pasta já tem de existir no ramo: a app não a cria, por isso faça primeiro o
 
 A partir da 7.9.0 um repositório desligado mantém as suas definições e a sua cópia de trabalho, mas a aplicação nem faz pull dele nem o lê. Desligue-o com **Desativar** no menu da sua linha, de imediato, ou com o interruptor **Ativado** no fim do seu separador **Detalhes**, escrito por **Guardar**. Enquanto está desligado:
 
-- não é feito pull dele: nem no seu agendamento, nem no arranque, nem por **Pull de todos**, e um **Pull**, **Push** ou **Repor** dele é recusado,
-  dizendo `The repository '<name>' is disabled`;
-- nada é lido dele: os seus formulários, playbooks, inventários, workflows, funções, categorias, constantes, ambientes de execução e os
-  objetos dos seus tipos de utilização ficam de fora, como se ele não existisse;
+- não é feito pull dele: nem no seu agendamento, nem no arranque, nem por **Pull de todos**, e um **Pull**, **Push** ou **Repor** dele é recusado, dizendo `The repository '<name>' is disabled`;
+- nada é lido dele: os seus formulários, playbooks, inventários, workflows, funções, categorias, constantes, ambientes de execução e os objetos dos seus tipos de utilização ficam de fora, como se ele não existisse;
 - nada é guardado nele: uma gravação do Designer ou de um objeto que ele contém é recusada, dizendo-o.
 
 Ligado de novo, é feito pull dele de imediato em segundo plano, ou é clonado se nunca o foi. Um repositório adicionado desligado não é clonado até ser ligado.

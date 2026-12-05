@@ -74,10 +74,8 @@ Der Server akzeptiert diese Namen nur von einem Formular, das sie als Felder dek
 Ein Start wird nicht immer sofort zu einem laufenden Job:
 
 * **Ungültige Felder** : Das Formular wird nicht abgesendet, und jedes Feld, das seine Validierung nicht besteht, zeigt den Grund.
-* **Start-Validierung** : Mit der [Start-Validierung](../launch-validation/) auf `enforce` prüft der Server die Werte
-  erneut und lehnt einen Start ab, der die Regeln des Formulars verletzt.
-* **Genehmigung** : Ein Formular mit einem [Genehmigungspunkt](../forms/approval.html) erstellt den Job, der dann im Status
-  `approve` wartet; siehe [Einen Job genehmigen oder ablehnen](#approve-or-reject-a-job).
+* **Start-Validierung** : Mit der [Start-Validierung](../launch-validation/) auf `enforce` prüft der Server die Werte erneut und lehnt einen Start ab, der die Regeln des Formulars verletzt.
+* **Genehmigung** : Ein Formular mit einem [Genehmigungspunkt](../forms/approval.html) erstellt den Job, der dann im Status `approve` wartet; siehe [Einen Job genehmigen oder ablehnen](#approve-or-reject-a-job).
 
 Wenn der Job endet, senden die [Benachrichtigungen](../forms/notifications.html) des Formulars ihre Mails und Kanalnachrichten, und seine Aktionen bei Jobstatus laufen.
 
@@ -99,15 +97,10 @@ Ein Formular kann einen Job auch starten, ohne dass eine Person auf **Senden** k
 
 **Abbrechen** im Zeilenmenü (⋮) der Liste oder **Job abbrechen** auf der Seite des Jobs stoppt einen Job mit Status `running`. Nach Ihrer Bestätigung markiert AnsibleForms den Job zum Abbruch:
 
-* **`ansible`**: Der [Runner](../rte/runner/) stoppt den Container des Jobs, der Node-Runner den Prozess des Playbooks mit seinen
-  Forks, und der Job endet `aborted` (`Playbook was aborted by the operator`). Ein Job, der noch auf einen Runner wartet, wird abgebrochen, bevor er startet.
-* **Ein Vorlagen-Job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms bittet den Runner, den Job abzubrechen oder zu stoppen,
-  und der Job endet als `aborted`. Lehnt der Runner ab, zeigt die Ausgabe `Abort request denied`, gefolgt von
-  `reverting abort request`, und der Job läuft weiter. Ein Jenkins-Build, der noch in der Warteschlange steht, wird daraus entfernt.
-* **`workflow`**: Die laufenden Knoten-Jobs werden abgebrochen, und es startet nichts mehr (siehe
-  [Einen Workflow ausführen](../workflows/running.html#abort)).
-* **`multistep`**: Die Schritte, die noch nicht gestartet sind, werden übersprungen (`skipping: [Abort is requested]`), und der Hauptjob
-  endet als `aborted`. Ein Schritt, der bereits läuft, ist ein eigener Job: Öffnen Sie ihn und brechen Sie ihn ab, um auch ihn zu stoppen.
+* **`ansible`**: Der [Runner](../rte/runner/) stoppt den Container des Jobs, der Node-Runner den Prozess des Playbooks mit seinen Forks, und der Job endet `aborted` (`Playbook was aborted by the operator`). Ein Job, der noch auf einen Runner wartet, wird abgebrochen, bevor er startet.
+* **Ein Vorlagen-Job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms bittet den Runner, den Job abzubrechen oder zu stoppen, und der Job endet als `aborted`. Lehnt der Runner ab, zeigt die Ausgabe `Abort request denied`, gefolgt von `reverting abort request`, und der Job läuft weiter. Ein Jenkins-Build, der noch in der Warteschlange steht, wird daraus entfernt.
+* **`workflow`**: Die laufenden Knoten-Jobs werden abgebrochen, und es startet nichts mehr (siehe [Einen Workflow ausführen](../workflows/running.html#abort)).
+* **`multistep`**: Die Schritte, die noch nicht gestartet sind, werden übersprungen (`skipping: [Abort is requested]`), und der Hauptjob endet als `aborted`. Ein Schritt, der bereits läuft, ist ein eigener Job: Öffnen Sie ihn und brechen Sie ihn ab, um auch ihn zu stoppen.
 
 Sie können Ihre eigenen Jobs abbrechen; ein Admin oder ab 7.3.0 ein Benutzer, dessen Rolle `manageAllJobs` setzt, kann jeden Job abbrechen. `showAllJobLogs` lässt einen Benutzer die Jobs anderer Benutzer sehen, aber nicht abbrechen.
 
@@ -121,8 +114,7 @@ Der Dialog bietet:
 
 * **Neu starten**: Führt den Job erneut mit den Werten aus, mit denen er lief, als neuen Job unter Ihrem Namen.
 * **Verbose-Modus**: Startet im Verbose-Modus neu; sichtbar mit der Rollenoption `allowVerboseMode`.
-* **Werte vor dem Neustart bearbeiten**, dann **Bearbeiten und neu starten**: Öffnet das Formular mit den Werten des Jobs vorausgefüllt, sodass Sie
-  sie vor dem Absenden ändern können.
+* **Werte vor dem Neustart bearbeiten**, dann **Bearbeiten und neu starten**: Öffnet das Formular mit den Werten des Jobs vorausgefüllt, sodass Sie sie vor dem Absenden ändern können.
 
 Ein Neustart setzt außerdem voraus, dass das Formular ihn erlaubt (`allowRelaunch`, standardmäßig true) und dass der Job **Ihr eigener** ist, es sei denn, Sie sind Admin oder haben ab 7.3.0 `manageAllJobs`; `showAllJobLogs`, womit sich bis 7.2 jeder Job neu starten ließ, reicht dafür nicht mehr. Wie ein Neustart gegen die Regeln des Formulars geprüft wird und warum ein Formular mit einem Passwortfeld ihn ablehnen kann, ist unter [Neustarten](../launch-validation/relaunching.html) beschrieben.
 

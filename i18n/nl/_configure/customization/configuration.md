@@ -43,10 +43,8 @@ Een ongeldige seed verhindert dat de server start. Zie [Configuratie-seed](../se
 
 De rollen die geen repository bevat, komen uit de basisconfiguratie, het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) of de kopie ervan in de database, bepaald in deze volgorde:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), als die is ingesteld, in de omgeving of op het
-   tabblad **Configuratie** van de instellingenpagina: `1` leest de database, `0` leest het bestand.
-2. Anders de configuratiebron die in de database is opgeslagen (`file` of `database`), die instanties die
-   vóór 6.3.0 zijn opgezet op de instellingenpagina kozen.
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), als die is ingesteld, in de omgeving of op het tabblad **Configuratie** van de instellingenpagina: `1` leest de database, `0` leest het bestand.
+2. Anders de configuratiebron die in de database is opgeslagen (`file` of `database`), die instanties die vóór 6.3.0 zijn opgezet op de instellingenpagina kozen.
 3. Anders het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
 Sinds 7.8.0 wordt een sleutel die een repository bevat over deze basis gelegd: de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten** levert die sleutel uit haar bestand met `controller_roles:`, `controller_categories:` of `controller_constants:`, anders uit het gecombineerde bestand van vroeger in haar root (verouderd). Vanaf 7.9.0 zijn de categorieën en de constanten die geen repository bevat bestanden van [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), waarheen die van de basis bij de start verhuizen. Zie [Configuratie in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Categorieën](../repositories/categories.html) en [Constanten](../repositories/constants.html).

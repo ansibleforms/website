@@ -21,8 +21,7 @@ L'interruptor Activat de cada anunci, que va substituir l'interruptor de tots al
 
 Des de la 7.3.0, cada anunci s'activa o es desactiva per separat, amb el seu interruptor **Activat**.
 
-Un anunci nou està activat. **Desactiva** al menú de la seva fila, o l'interruptor **Activat** de la seva pàgina, l'amaga de sota la capçalera i el conserva
-a la llista, i **Activa** el torna a mostrar des de la seva data d'inici fins a la seva data de final. L'interruptor es desa a l'instant.
+Un anunci nou està activat. **Desactiva** al menú de la seva fila, o l'interruptor **Activat** de la seva pàgina, l'amaga de sota la capçalera i el conserva a la llista, i **Activa** el torna a mostrar des de la seva data d'inici fins a la seva data de final. L'interruptor es desa a l'instant.
 
 ---
 

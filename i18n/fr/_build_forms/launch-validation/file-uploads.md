@@ -17,8 +17,7 @@ Comment les champs fichier sont validés
 
 ---
 
-Un champ fichier ne fait jamais confiance à ce que la requête de lancement dit d'un fichier. La validation au lancement vérifie le fichier lui-même, sur le
-disque du serveur.
+Un champ fichier ne fait jamais confiance à ce que la requête de lancement dit d'un fichier. La validation au lancement vérifie le fichier lui-même, sur le disque du serveur.
 
 ---
 
@@ -59,5 +58,4 @@ Les règles d'un champ fichier sont vérifiées sur l'envoi réel, avec des tail
     description: Upload a .bin firmware image
 ```
 
-`minSize` et `maxSize` comparent la taille réelle du fichier, et `regex` son nom. Indépendamment de tout formulaire,
-`UPLOAD_MAX_GB` plafonne la taille d'un envoi (10 Go par défaut).
+`minSize` et `maxSize` comparent la taille réelle du fichier, et `regex` son nom. Indépendamment de tout formulaire, `UPLOAD_MAX_GB` plafonne la taille d'un envoi (10 Go par défaut).

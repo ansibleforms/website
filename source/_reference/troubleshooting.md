@@ -412,11 +412,8 @@ Before 7.1.0, the sign-in token carried every group of the user, and Entra ID gr
 
 Upgrade to 7.1.0 or later: the sign-in token no longer carries the groups, so its size no longer depends on how many groups a user is in, and the interface says so when a request is refused with 431 instead of showing empty pages. Until you can upgrade, either:
 
-* set a **Group Filter** on the provider under **Access > SSO**, a regular expression that keeps only the groups your
-  roles use, see [Entra ID](authentication/entra-id.html) or [OIDC](authentication/oidc.html); the user signs in again
-  to get a smaller token
-* or raise the limit of Node.js with the environment variable `NODE_OPTIONS=--max-http-header-size=65536`, and
-  restart AnsibleForms
+* set a **Group Filter** on the provider under **Access > SSO**, a regular expression that keeps only the groups your roles use, see [Entra ID](authentication/entra-id.html) or [OIDC](authentication/oidc.html); the user signs in again to get a smaller token
+* or raise the limit of Node.js with the environment variable `NODE_OPTIONS=--max-http-header-size=65536`, and restart AnsibleForms
 
 From 7.1.0, [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) sets the same limit, 16384 bytes by default and read at start, for other large headers, such as big cookies set by a single sign-on gateway in front. Raise the header limits of the proxy as well, see [Request header size](production/reverse-proxy.html#request-header-size).
 
@@ -537,18 +534,11 @@ A runner in a socket mode talks to the controller over one WebSocket: outbound i
 **How to fix it**
 
 * **A token refused** : give the runner the token of its runner's credential (**Connections > Credentials**), or the other way round
-* **Waiting for approval** : approve it under **Connections > Runners**, after checking that the fingerprint shown there is the one in its
-  log (see [Approving a runner](runners/list.html#approving-a-runner))
-* **Managed by the config seed in database mode** : set `rte_mode` on the runner in the seed, with its credential (for inbound, its
-  address), then restart the runner
-* **Inbound without `RTE_URL`** : set `RTE_URL` to the address the controller reaches the runner on, or leave `CONTROLLER_URL` out and declare the
-  runner in the seed or under **Connections > Runners**
-* **A certificate that is not the one pinned** : an inbound runner over HTTPS sends its certificate when it registers, and the controller dials
-  it only with that one. After a new certificate, the runner sends it again when it registers; when the credential's CA bundle was set
-  by hand, the controller keeps it and logs
-  `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **The [DEPRECATED] warning** : the Node runner runs in database mode; set `RTE_MODE` on it, remove `DB_*` from its environment, and set its
-  runner to that mode (see [Modes](rte/modes.html)), or replace it with the [AnsibleForms runner](rte/runner/)
+* **Waiting for approval** : approve it under **Connections > Runners**, after checking that the fingerprint shown there is the one in its log (see [Approving a runner](runners/list.html#approving-a-runner))
+* **Managed by the config seed in database mode** : set `rte_mode` on the runner in the seed, with its credential (for inbound, its address), then restart the runner
+* **Inbound without `RTE_URL`** : set `RTE_URL` to the address the controller reaches the runner on, or leave `CONTROLLER_URL` out and declare the runner in the seed or under **Connections > Runners**
+* **A certificate that is not the one pinned** : an inbound runner over HTTPS sends its certificate when it registers, and the controller dials it only with that one. After a new certificate, the runner sends it again when it registers; when the credential's CA bundle was set by hand, the controller keeps it and logs `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **The [DEPRECATED] warning** : the Node runner runs in database mode; set `RTE_MODE` on it, remove `DB_*` from its environment, and set its runner to that mode (see [Modes](rte/modes.html)), or replace it with the [AnsibleForms runner](rte/runner/)
 
 ---
 

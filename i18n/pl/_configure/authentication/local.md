@@ -34,8 +34,7 @@ Lokalny użytkownik, który loguje się publicznym hasłem domyślnym `AnsibleFo
 Zmiana `ADMIN_USERNAME` po pierwszym uruchomieniu tworzy drugiego użytkownika admin o tej nazwie; stary zostaje.
 
 {: .warning }
-> `REINIT_ADMIN=1` resetuje hasło przy **każdym** uruchomieniu, dopóki jest ustawione. Użyj go, aby odzyskać utracone hasło admina,
-> a potem je usuń i uruchom ponownie.
+> `REINIT_ADMIN=1` resetuje hasło przy **każdym** uruchomieniu, dopóki jest ustawione. Użyj go, aby odzyskać utracone hasło admina, a potem je usuń i uruchom ponownie.
 
 ---
 
@@ -64,8 +63,7 @@ Grupy, która nadal ma użytkowników, nie można usunąć: najpierw usuń z nie
 Karta **Szczegóły** na stronie użytkownika ma przełącznik **Zezwól na logowanie**, dostępny też jako **Zablokuj logowanie** i **Zezwól na logowanie** w menu wiersza na liście użytkowników. Istnieje zarówno dla użytkowników lokalnych, jak i dla użytkowników LDAP i SSO:
 
 - **Włączony**: użytkownik loguje się normalnie.
-- **Wyłączony**: sesje użytkownika kończą się natychmiast, a każde logowanie jest odrzucane, dopóki admin go znowu nie włączy. Strona
-  najpierw prosi o potwierdzenie.
+- **Wyłączony**: sesje użytkownika kończą się natychmiast, a każde logowanie jest odrzucane, dopóki admin go znowu nie włączy. Strona najpierw prosi o potwierdzenie.
 
 Przełącznika nie można wyłączyć dla użytkownika `admin`, który jest drogą powrotną, ani nie może go wyłączyć admin dla własnego konta. Strona użytkownika LDAP lub SSO ma też **Zakończ sesje**, co wylogowuje użytkownika wszędzie, bez blokowania go.
 

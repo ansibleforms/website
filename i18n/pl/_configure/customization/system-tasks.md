@@ -31,10 +31,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-Zmienna `_CRON` przyjmuje cron z 5 polami (minuta, godzina, dzień, miesiąc i dzień tygodnia) w strefie czasowej serwera,
-[`LOG_TZ`](logging.html#env_LOG_TZ). Karta **Harmonogram** każdego procesu, w **Zadania > System**, zapisuje jego zmienną i od razu
-stosuje ją na każdym węźle, bez restartu. Ponowne wczytanie config seed ma własną,
-[`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), razem ze zmiennymi config seed.
+Zmienna `_CRON` przyjmuje cron z 5 polami (minuta, godzina, dzień, miesiąc i dzień tygodnia) w strefie czasowej serwera, [`LOG_TZ`](logging.html#env_LOG_TZ). Karta **Harmonogram** każdego procesu, w **Zadania > System**, zapisuje jego zmienną i od razu stosuje ją na każdym węźle, bez restartu. Ponowne wczytanie config seed ma własną, [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), razem ze zmiennymi config seed.
 
 ---
 

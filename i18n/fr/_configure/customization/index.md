@@ -26,12 +26,9 @@ AnsibleForms se règle avec des variables d'environnement, qu'il tourne avec Doc
 
 Le serveur lit chaque variable depuis la première de ces sources qui la définit, si bien qu'une valeur plus haut dans la liste l'emporte toujours :
 
-1. **L'environnement du processus** : `environment:` et `env_file:` dans docker-compose (le `.env` du projet est transmis ainsi),
-   `env` et `envFrom` sur Kubernetes, ou le shell qui lance `node`.
-2. **`persistent/.env`**, le fichier qu'écrivent les pages de paramètres (`data/.env` dans le projet docker-compose, un autre chemin avec
-   `MANAGED_ENV_PATH`). Il est lu à chaque démarrage, en production aussi, et ne remplace jamais une variable déjà définie.
-3. **`server/.env.<NODE_ENV>`**, par exemple `.env.development`. Lu uniquement quand `NODE_ENV` ne vaut pas `production` (ou avec
-   `FORCE_DOTENV=1`), en pratique lors d'une exécution [depuis les sources](../installation/from-source.html) en mode développement.
+1. **L'environnement du processus** : `environment:` et `env_file:` dans docker-compose (le `.env` du projet est transmis ainsi), `env` et `envFrom` sur Kubernetes, ou le shell qui lance `node`.
+2. **`persistent/.env`**, le fichier qu'écrivent les pages de paramètres (`data/.env` dans le projet docker-compose, un autre chemin avec `MANAGED_ENV_PATH`). Il est lu à chaque démarrage, en production aussi, et ne remplace jamais une variable déjà définie.
+3. **`server/.env.<NODE_ENV>`**, par exemple `.env.development`. Lu uniquement quand `NODE_ENV` ne vaut pas `production` (ou avec `FORCE_DOTENV=1`), en pratique lors d'une exécution [depuis les sources](../installation/from-source.html) en mode développement.
 4. **La valeur par défaut intégrée**, indiquée dans les tableaux de chaque groupe.
 
 Les pages de paramètres, dans **Paramètres > Général**, affichent la valeur en vigueur et enregistrent les modifications dans `persistent/.env`. Beaucoup de variables s'appliquent dès leur enregistrement ; les autres sont enregistrées mais nécessitent un redémarrage, et la page les liste après l'enregistrement. Une variable définie dans l'environnement du processus ne peut pas y être modifiée : la page l'affiche comme *Définie dans l'environnement, non modifiable ici.* Quelques variables, comme `ENCRYPTION_SECRET` et `ACCESS_TOKEN_SECRET`, ne peuvent jamais être modifiées depuis la page.

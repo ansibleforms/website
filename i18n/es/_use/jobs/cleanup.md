@@ -21,15 +21,9 @@ Trabajos cortados por un reinicio, y cuánto tiempo se conservan los trabajos te
 
 Un trabajo en ejecución lo sigue el proceso de AnsibleForms que lo inició. Cuando ese seguimiento se detiene, el trabajo se marca como `abandoned`:
 
-* **Al arrancar**, los trabajos que este proceso seguía antes de reiniciarse, y los trabajos de antes de la 7 que ningún proceso
-  sigue, se marcan como abandonados si siguen en `running` o abortándose; el registro muestra `Abandoned <n> jobs`. Un trabajo que
-  se ejecuta en un runner de AnsibleForms no se toca: continúa sin el proceso que lo inició.
-* **Cada minuto**, la [tarea del sistema](system-tasks.html) **Liberar nodos detenidos** marca como abandonados los trabajos seguidos
-  por otro proceso de AnsibleForms, o por un runner en modo base de datos, que dejó de responder durante 2 minutos; el registro muestra `Abandoned <n> jobs followed by a node that stopped answering`.
-  Un runner en un modo socket tiene [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) (60 de forma predeterminada) para volver,
-  y un trabajo sin el que vuelve se abandona al instante. Un playbook que guardó [puntos de control](pausing.html#resuming-after-a-runner-restart) se pausa en su lugar.
-* **Cada hora**, la tarea del sistema **Terminar trabajos abandonados** marca como abandonados los trabajos que empezaron hace más de un día,
-  siguen en `running` y no escribieron salida durante un día. Un trabajo que se ejecuta en un runner de AnsibleForms tampoco se toca aquí: ese runner resuelve sus propios trabajos cuando se reinicia.
+* **Al arrancar**, los trabajos que este proceso seguía antes de reiniciarse, y los trabajos de antes de la 7 que ningún proceso sigue, se marcan como abandonados si siguen en `running` o abortándose; el registro muestra `Abandoned <n> jobs`. Un trabajo que se ejecuta en un runner de AnsibleForms no se toca: continúa sin el proceso que lo inició.
+* **Cada minuto**, la [tarea del sistema](system-tasks.html) **Liberar nodos detenidos** marca como abandonados los trabajos seguidos por otro proceso de AnsibleForms, o por un runner en modo base de datos, que dejó de responder durante 2 minutos; el registro muestra `Abandoned <n> jobs followed by a node that stopped answering`. Un runner en un modo socket tiene [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) (60 de forma predeterminada) para volver, y un trabajo sin el que vuelve se abandona al instante. Un playbook que guardó [puntos de control](pausing.html#resuming-after-a-runner-restart) se pausa en su lugar.
+* **Cada hora**, la tarea del sistema **Terminar trabajos abandonados** marca como abandonados los trabajos que empezaron hace más de un día, siguen en `running` y no escribieron salida durante un día. Un trabajo que se ejecuta en un runner de AnsibleForms tampoco se toca aquí: ese runner resuelve sus propios trabajos cuando se reinicia.
 
 Desde 7.3.0, un trabajo de plantilla en AWX, AAP o Ascender que un reinicio o un nodo detenido dejó abandonado se recupera, si empezó en las últimas 24 horas: un proceso de AnsibleForms se hace cargo de él, vuelve a seguirlo en el runner, y el trabajo termina con lo que realmente ocurrió allí. Los trabajos de los demás runners, los playbooks, los workflows y los trabajos multistep siguen abandonados.
 

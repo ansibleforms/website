@@ -62,11 +62,9 @@ O menu não tem nenhuma entrada para todas as tarefas: a ligação **Tarefas** d
 
 Por cima da tabela, na linha do título:
 
-* a **caixa de pesquisa** mantém as tarefas cujas colunas visíveis contêm o texto (sem distinguir maiúsculas de minúsculas), ou que tenham um passo com esse texto como id
-  ou destino;
+* a **caixa de pesquisa** mantém as tarefas cujas colunas visíveis contêm o texto (sem distinguir maiúsculas de minúsculas), ou que tenham um passo com esse texto como id ou destino;
 * **Eliminar** (com o número de tarefas marcadas) elimina em conjunto as tarefas marcadas na primeira coluna;
-* **Colunas** mostra ou oculta as colunas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` e `user`;
-  a duração de uma tarefa em execução vai aumentando;
+* **Colunas** mostra ou oculta as colunas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` e `user`; a duração de uma tarefa em execução vai aumentando;
 * **Atualizar** recarrega a lista.
 
 A lista carrega as tarefas mais recentes, tantas quantas indica a definição [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Definições > Sistema > Geral**, separador **Tarefas**, `1000` por predefinição); as suas páginas, a pesquisa e os filtros abrangem essas tarefas.

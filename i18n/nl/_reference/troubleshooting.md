@@ -413,11 +413,8 @@ Vóór 7.1.0 bevatte het aanmeldtoken elke groep van de gebruiker, en stonden En
 
 Upgrade naar 7.1.0 of later: het aanmeldtoken bevat de groepen niet meer, dus de grootte ervan hangt niet meer af van in hoeveel groepen een gebruiker zit, en de interface meldt het als een verzoek met 431 wordt geweigerd in plaats van lege pagina's te tonen. Tot je kunt upgraden, kun je ofwel:
 
-* een **Groepfilter** instellen op de provider onder **Toegang > SSO**, een reguliere expressie die alleen de groepen houdt die je
-  rollen gebruiken, zie [Entra ID](authentication/entra-id.html) of [OIDC](authentication/oidc.html); de gebruiker meldt zich opnieuw aan
-  om een kleiner token te krijgen
-* of de limiet van Node.js verhogen met de omgevingsvariabele `NODE_OPTIONS=--max-http-header-size=65536`, en
-  AnsibleForms herstarten
+* een **Groepfilter** instellen op de provider onder **Toegang > SSO**, een reguliere expressie die alleen de groepen houdt die je rollen gebruiken, zie [Entra ID](authentication/entra-id.html) of [OIDC](authentication/oidc.html); de gebruiker meldt zich opnieuw aan om een kleiner token te krijgen
+* of de limiet van Node.js verhogen met de omgevingsvariabele `NODE_OPTIONS=--max-http-header-size=65536`, en AnsibleForms herstarten
 
 Vanaf 7.1.0 stelt [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) dezelfde limiet in, standaard 16384 bytes en gelezen bij de start, voor andere grote headers, zoals grote cookies die een single sign-on-gateway ervoor zet. Verhoog ook de headerlimieten van de proxy, zie [Grootte van requestheaders](production/reverse-proxy.html#request-header-size).
 
@@ -538,18 +535,11 @@ Een runner in een socketmodus praat met de controller over één WebSocket: uitg
 **Hoe je het oplost**
 
 * **Een geweigerd token** : geef de runner het token van de referentie van zijn runner (**Verbindingen > Inloggegevens**), of andersom
-* **Wacht op goedkeuring** : keur hem goed onder **Verbindingen > Runners**, nadat je hebt gecontroleerd dat de vingerafdruk die daar staat dezelfde is als die in zijn
-  log (zie [Een runner goedkeuren](runners/list.html#approving-a-runner))
-* **Beheerd door de config seed in databasemodus** : zet `rte_mode` op de runner in de seed, met zijn referentie (voor inkomend met het
-  adres ervan), en herstart daarna de runner
-* **Inkomend zonder `RTE_URL`** : zet `RTE_URL` op het adres waarop de controller de runner bereikt, of laat `CONTROLLER_URL` weg en declareer de
-  runner in de seed of onder **Verbindingen > Runners**
-* **Een certificaat dat niet het gepinde is** : een inkomende runner over HTTPS stuurt zijn certificaat mee als hij zich registreert, en de controller belt
-  hem alleen aan met dat certificaat. Na een nieuw certificaat stuurt de runner het opnieuw als hij zich registreert; als de CA-bundel van de referentie met de hand
-  is ingesteld, houdt de controller die en logt hij
-  `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **De waarschuwing [DEPRECATED]** : de Node-runner draait in databasemodus; zet `RTE_MODE` op hem, verwijder `DB_*` uit zijn omgeving, en zet zijn
-  runner op die modus (zie [Modi](rte/modes.html)), of vervang hem door de [AnsibleForms-runner](rte/runner/)
+* **Wacht op goedkeuring** : keur hem goed onder **Verbindingen > Runners**, nadat je hebt gecontroleerd dat de vingerafdruk die daar staat dezelfde is als die in zijn log (zie [Een runner goedkeuren](runners/list.html#approving-a-runner))
+* **Beheerd door de config seed in databasemodus** : zet `rte_mode` op de runner in de seed, met zijn referentie (voor inkomend met het adres ervan), en herstart daarna de runner
+* **Inkomend zonder `RTE_URL`** : zet `RTE_URL` op het adres waarop de controller de runner bereikt, of laat `CONTROLLER_URL` weg en declareer de runner in de seed of onder **Verbindingen > Runners**
+* **Een certificaat dat niet het gepinde is** : een inkomende runner over HTTPS stuurt zijn certificaat mee als hij zich registreert, en de controller belt hem alleen aan met dat certificaat. Na een nieuw certificaat stuurt de runner het opnieuw als hij zich registreert; als de CA-bundel van de referentie met de hand is ingesteld, houdt de controller die en logt hij `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **De waarschuwing [DEPRECATED]** : de Node-runner draait in databasemodus; zet `RTE_MODE` op hem, verwijder `DB_*` uit zijn omgeving, en zet zijn runner op die modus (zie [Modi](rte/modes.html)), of vervang hem door de [AnsibleForms-runner](rte/runner/)
 
 ---
 

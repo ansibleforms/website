@@ -41,8 +41,7 @@ AnsibleForms はジョブに次のステータスを設定します。一覧で�
 
 7.8.0 から、設計どおりに終了したもののオペレーターに作業を残す playbook (別の場所での承認、手動の手順、部分的な適用など) は、壊れた自動化に見える `failed` や、残りの作業を隠してしまう `success` の代わりに、メッセージ付きの **要対応** (`warning`) としてジョブを終了できます。playbook は次の 2 つのいずれかの方法でそれを伝えます。
 
-* AnsibleForms ランナーでは、playbook の隣に置く **ステータスファイル** `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (または `.yaml`)。
-  ランナーは playbook の終了時にこれを読み取り、その後削除します
+* AnsibleForms ランナーでは、playbook の隣に置く **ステータスファイル** `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (または `.yaml`)。ランナーは playbook の終了時にこれを読み取り、その後削除します
 * AnsibleForms ランナーと AWX、AAP、Ascender では、キー `af_job_status` を指定した **`set_stats`**
 
 {% raw %}
@@ -69,16 +68,11 @@ detail:                  # optional : anything
 
 AnsibleForms は extravars でジョブ ID (`__ansibleforms__.job.id`) を渡すため、playbook はファイルのパスを組み立てられます。playbook が両方を行った場合はファイルが優先されます。
 
-* **成功した** playbook だけが要対応で終了できます。失敗したジョブは `failed` のまま、中止したジョブは `aborted` のままで、
-  ファイルの内容は関係ありません
-* 有効でないファイル (メッセージがない、別のステータス、壊れた YAML) は無視されます。ジョブは成功のままで、その出力の
-  `[WARNING]` 行に理由が示されます
-* メッセージは、ジョブのページの琥珀色のボックス (詳細はその下に YAML として折りたたまれます)、一覧のステータスのツールチップ、
-  ジョブの出力の最終行に表示されます。ジョブメニューの **過去** の下の **要対応** に、これらのジョブが一覧表示されます
-* `onStatus: [warning]` を指定した [通知](../forms/notifications.html) がこれらのジョブについて送信されます。メールとチャネルには
-  メッセージが含まれ、webhook では [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) として渡されます
-* マルチステップでは、対応が必要なステップは合格として扱われ、次のステップが実行されます。その後、マルチステップ自体も要対応に
-  なります。[ワークフロー](../workflows/) では、そのジョブは次のノードにとって成功として扱われます
+* **成功した** playbook だけが要対応で終了できます。失敗したジョブは `failed` のまま、中止したジョブは `aborted` のままで、ファイルの内容は関係ありません
+* 有効でないファイル (メッセージがない、別のステータス、壊れた YAML) は無視されます。ジョブは成功のままで、その出力の `[WARNING]` 行に理由が示されます
+* メッセージは、ジョブのページの琥珀色のボックス (詳細はその下に YAML として折りたたまれます)、一覧のステータスのツールチップ、ジョブの出力の最終行に表示されます。ジョブメニューの **過去** の下の **要対応** に、これらのジョブが一覧表示されます
+* `onStatus: [warning]` を指定した [通知](../forms/notifications.html) がこれらのジョブについて送信されます。メールとチャネルにはメッセージが含まれ、webhook では [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) として渡されます
+* マルチステップでは、対応が必要なステップは合格として扱われ、次のステップが実行されます。その後、マルチステップ自体も要対応になります。[ワークフロー](../workflows/) では、そのジョブは次のノードにとって成功として扱われます
 
 Semaphore、Rundeck、Jenkins のジョブは要対応で終了できません。
 

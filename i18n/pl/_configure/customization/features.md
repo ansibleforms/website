@@ -30,11 +30,9 @@ ENABLE_MCP=1
 LAUNCH_VALIDATION=enforce
 ```
 
-`ENABLE_MCP` i `ENABLE_CHAT` działają bez restartu: są odczytywane przy każdym żądaniu, więc możesz je przełączać na
-stronie ustawień. Gdy któraś jest wyłączona, jej punkt końcowy (`/api/v2/mcp` lub `/api/v2/chat`) odpowiada `404`.
+`ENABLE_MCP` i `ENABLE_CHAT` działają bez restartu: są odczytywane przy każdym żądaniu, więc możesz je przełączać na stronie ustawień. Gdy któraś jest wyłączona, jej punkt końcowy (`/api/v2/mcp` lub `/api/v2/chat`) odpowiada `404`.
 
-Najpierw uruchom na jakiś czas `LAUNCH_VALIDATION=log`: zapisuje w dzienniku to, co `enforce` by odrzuciło, ale tego nie odrzuca. Zobacz [MCP](../mcp/)
-i [Rejestrowanie i wymuszanie](../launch-validation/log-and-enforce.html).
+Najpierw uruchom na jakiś czas `LAUNCH_VALIDATION=log`: zapisuje w dzienniku to, co `enforce` by odrzuciło, ale tego nie odrzuca. Zobacz [MCP](../mcp/) i [Rejestrowanie i wymuszanie](../launch-validation/log-and-enforce.html).
 
 ---
 

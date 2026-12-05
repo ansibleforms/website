@@ -53,8 +53,7 @@ Kod stanu mówi, co poszło nie tak:
 | `429` | Zbyt wiele żądań do endpointów logowania i tokenów albo zbyt wiele nieudanych logowań (zobacz [Uwierzytelnianie](authentication.html)) |
 | `500` | Błąd serwera; przyczyna jest w dzienniku serwera |
 
-W przypadku zadania `409` oznacza, że jest ono w niewłaściwym stanie dla danej akcji: przerwanie zadania, które nie działa (lub którego przerwanie już zlecono),
-ponowne uruchomienie zadania, które wciąż działa, albo zatwierdzenie lub odrzucenie zadania, które już nie czeka na zatwierdzenie.
+W przypadku zadania `409` oznacza, że jest ono w niewłaściwym stanie dla danej akcji: przerwanie zadania, które nie działa (lub którego przerwanie już zlecono), ponowne uruchomienie zadania, które wciąż działa, albo zatwierdzenie lub odrzucenie zadania, które już nie czeka na zatwierdzenie.
 
 ---
 

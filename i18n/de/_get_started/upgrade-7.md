@@ -28,8 +28,7 @@ Version 7 entfernt alles, was 6.x als veraltet markiert hat; beheben Sie es zuer
 Formulare liegen nur noch im Formularordner (`FORMS_FOLDER_PATH`) oder in einem Formular-Repository; die Basiskonfiguration behält Kategorien, Rollen und Konstanten.
 
 - **Eine Datei `forms.yaml`:** benennen Sie sie in `config.yaml` um. Auf 6.5 hat die Einstellungsseite dafür eine Schaltfläche **Convert forms.yaml to config.yaml**.
-- **Ein Abschnitt `forms:` in der Basiskonfiguration:** Version 7 lehnt ihn ab. Verschieben Sie jedes Formular in eine eigene Datei, zum Beispiel
-  indem Sie es im Designer von 6.5 auf eine Datei ziehen.
+- **Ein Abschnitt `forms:` in der Basiskonfiguration:** Version 7 lehnt ihn ab. Verschieben Sie jedes Formular in eine eigene Datei, zum Beispiel indem Sie es im Designer von 6.5 auf eine Datei ziehen.
 - **Umgebungsvariablen:**
 
   | Entfernt | Stattdessen verwenden |
@@ -58,10 +57,8 @@ Jede entfernte Eigenschaft hat einen direkten Ersatz:
 Die Datenquellen-Importe und ihre Admin-Seiten wurden entfernt, ebenso die Galaxy-Collection von AnsibleForms, deren Module nur ihnen dienten.
 
 - Geplante Importe stoppen, und die Datenquellen-Tabellen werden gelöscht: notieren Sie sich vorher, was Sie brauchen.
-- Die Datenschemas, die ein Import gefüllt hat, sind eigene Datenbanken und bleiben bestehen. Ein Formular, das
-  sie über Anmeldedaten abfragt, funktioniert weiter.
-- Um diese Daten aktuell zu halten, führen Sie den Import als eigenes Playbook aus, zum Beispiel über einen
-  Zeitplan.
+- Die Datenschemas, die ein Import gefüllt hat, sind eigene Datenbanken und bleiben bestehen. Ein Formular, das sie über Anmeldedaten abfragt, funktioniert weiter.
+- Um diese Daten aktuell zu halten, führen Sie den Import als eigenes Playbook aus, zum Beispiel über einen Zeitplan.
 
 ### API v1
 
@@ -133,10 +130,7 @@ runners:
 Der Seed liest `RTE_TOKEN` aus der Umgebung der App. Siehe [Runner](runners.html) und [AnsibleForms-Runner](rte/runner/).
 
 {: .warning }
-> **Derselbe Vertrag für App und Runner** Die App löst die Anmeldedaten eines Jobs auf und übergibt sie dem Runner, versiegelt für
-> genau diesen Runner, und beide müssen denselben Vertrag sprechen: 3 seit 7.3.0, in den Socket-Modi. Ein Runner mit einem anderen Vertrag wird abgelehnt:
-> halten Sie den Runner auf der Version der App und aktualisieren Sie beide gemeinsam. Ein Runner einer älteren 7er-Version funktioniert weiter, solange der
-> Vertrag gleich bleibt (siehe [Der Vertrag](rte/images.html#the-contract)).
+> **Derselbe Vertrag für App und Runner** Die App löst die Anmeldedaten eines Jobs auf und übergibt sie dem Runner, versiegelt für genau diesen Runner, und beide müssen denselben Vertrag sprechen: 3 seit 7.3.0, in den Socket-Modi. Ein Runner mit einem anderen Vertrag wird abgelehnt: halten Sie den Runner auf der Version der App und aktualisieren Sie beide gemeinsam. Ein Runner einer älteren 7er-Version funktioniert weiter, solange der Vertrag gleich bleibt (siehe [Der Vertrag](rte/images.html#the-contract)).
 
 
 ### Was das RTE-Image enthält
@@ -151,8 +145,7 @@ Die Images der Laufzeitumgebungen gibt es in drei Schichten, jede auf der vorher
 
 Der Wechsel von 6.5 (ansible 12 mit ansible-core 2.19) ändert für Ihre Playbooks außerdem Folgendes:
 
-- **ansible-core 2.21:** lesen Sie die [Porting Guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
-  für 2.20 und 2.21.
+- **ansible-core 2.21:** lesen Sie die [Porting Guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) für 2.20 und 2.21.
 - **Python 3.14:** die Images der Laufzeitumgebungen laufen auf python 3.14.
 - **Kein `boto` mehr:** die alte Bibliothek `boto` 2 ist weg. Die Collection `amazon.aws` verwendet `boto3`, das enthalten ist.
 
@@ -168,11 +161,8 @@ Zwei Umgebungsvariablen gehören jetzt zum Runner und werden von der App nicht m
 
 Die App- und RTE-Images laufen als Benutzer `node` (uid 1000) statt als root, und ihr Home-Ordner ist `/home/node`:
 
-- **Geben Sie uid 1000 einmalig die Volumes.** Für die persistenten und ssh-Volumes führen Sie
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` aus; für einen Host-Ordner `sudo chown -R 1000:1000 <folder>`.
-  Auf Kubernetes setzen Sie `fsGroup: 1000`.
-- **Hängen Sie den ssh-Ordner unter `/home/node/.ssh` ein**, nicht unter `/root/.ssh`. Wenn Sie
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) auf `/root` gesetzt haben, entfernen Sie es oder setzen Sie es auf `/home/node`.
+- **Geben Sie uid 1000 einmalig die Volumes.** Für die persistenten und ssh-Volumes führen Sie `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` aus; für einen Host-Ordner `sudo chown -R 1000:1000 <folder>`. Auf Kubernetes setzen Sie `fsGroup: 1000`.
+- **Hängen Sie den ssh-Ordner unter `/home/node/.ssh` ein**, nicht unter `/root/.ssh`. Wenn Sie [`HOME_PATH`](customization/paths.html#env_HOME_PATH) auf `/root` gesetzt haben, entfernen Sie es oder setzen Sie es auf `/home/node`.
 - **Ihr eigenes RTE-Image**, das auf einer RTE-Schicht aufbaut, wechselt für seine Installationen zu `USER root` und am Ende zurück zu `USER node`.
 
 
@@ -180,10 +170,8 @@ Die App- und RTE-Images laufen als Benutzer `node` (uid 1000) statt als root, un
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) ist jetzt standardmäßig `enforce` (6.5: `off`). Jeder Start, aus dem Browser oder über `POST /api/v2/job`, wird gegen die Regeln des Formulars geprüft, und der Job läuft mit den Extravars und Anmeldedaten, die der Server aus den geprüften Werten aufbaut.
 
-- **REST-Aufrufer müssen `rawFormData` senden**, die rohen Feldwerte, wie der Browser sie sendet. Ein Start mit nur
-  `extravars` wird abgelehnt, weil seine Werte nicht geprüft werden können.
-- **Um zuerst zu sehen, was abgelehnt würde**, setzen Sie `LAUNCH_VALIDATION=log` und lesen Sie die Warnungen im Protokoll. `off` stellt das
-  Verhalten von 6.5 wieder her.
+- **REST-Aufrufer müssen `rawFormData` senden**, die rohen Feldwerte, wie der Browser sie sendet. Ein Start mit nur `extravars` wird abgelehnt, weil seine Werte nicht geprüft werden können.
+- **Um zuerst zu sehen, was abgelehnt würde**, setzen Sie `LAUNCH_VALIDATION=log` und lesen Sie die Warnungen im Protokoll. `off` stellt das Verhalten von 6.5 wieder her.
 
 Siehe [Startvalidierung](launch-validation/) für die Details.
 
@@ -198,10 +186,8 @@ Ein Playbook, das eine davon mit `lookup('env', ...)` gelesen hat, muss den Wert
 
 Ein Benutzer mit Zugriff auf die Einstellungen hat nicht mehr die volle Kontrolle darüber, wer Admin ist und wohin Anmeldedaten gehen:
 
-- **Runner:** nur die Admin-Rolle fügt einen Runner hinzu, ändert oder löscht ihn, denn ein Runner erhält die Anmeldedaten der Jobs,
-  die er ausführt. Benutzer mit Zugriff auf die Einstellungen können Runner weiterhin sehen und testen.
-- **Admin-Konten und -Gruppen:** nur die Admin-Rolle vergibt Admin-Rechte. Ohne sie kann ein Benutzer kein Konto in eine Gruppe aufnehmen, die die
-  Admin-Rolle nennt, und weder ein Admin-Konto noch eine solche Gruppe ändern, zurücksetzen oder löschen.
+- **Runner:** nur die Admin-Rolle fügt einen Runner hinzu, ändert oder löscht ihn, denn ein Runner erhält die Anmeldedaten der Jobs, die er ausführt. Benutzer mit Zugriff auf die Einstellungen können Runner weiterhin sehen und testen.
+- **Admin-Konten und -Gruppen:** nur die Admin-Rolle vergibt Admin-Rechte. Ohne sie kann ein Benutzer kein Konto in eine Gruppe aufnehmen, die die Admin-Rolle nennt, und weder ein Admin-Konto noch eine solche Gruppe ändern, zurücksetzen oder löschen.
 - **Rollen:** ein Designer ohne Admin-Rolle kann die Rollen nicht ändern. Ein Speichern oder Wiederherstellen mit abweichenden Rollen wird abgelehnt.
 
 Geben Sie die Admin-Rolle denjenigen, die Runner, Admins und Rollen verwalten.
@@ -223,8 +209,7 @@ Ein mit `?expiryDays=` angefordertes API-Token lebt höchstens [`API_TOKEN_MAX_D
 Die Anmeldung über Entra ID (Azure AD) verwendet jetzt OpenID Connect nur noch gegen Ihren eigenen Tenant, und ein Benutzer eines anderen Tenants kann sich nicht anmelden. Ein Anbieter ohne Tenant-ID oder mit `common`, `organizations` oder `consumers` wird abgelehnt.
 
 - **Setzen Sie die Tenant-ID** beim SSO-Anbieter: die Verzeichnis-ID (Mandanten-ID), eine GUID, oder die Domain des Tenants.
-- **Erteilen Sie die Graph-Berechtigungen:** die Anmeldung fragt nach `openid profile email User.Read GroupMember.Read.All`. Geben Sie der App-
-  Registrierung die delegierten Microsoft-Graph-Berechtigungen `User.Read` und `GroupMember.Read.All`, mit Administratorzustimmung.
+- **Erteilen Sie die Graph-Berechtigungen:** die Anmeldung fragt nach `openid profile email User.Read GroupMember.Read.All`. Geben Sie der App- Registrierung die delegierten Microsoft-Graph-Berechtigungen `User.Read` und `GroupMember.Read.All`, mit Administratorzustimmung.
 - **Bevorzugen Sie Gruppen-IDs in Rollen:** nennen Sie eine Gruppe als `azuread/<object id>` (ab 7.3.0 `entraid/<object id>`) statt mit ihrem Anzeigenamen.
 
 Siehe [Entra ID](authentication/entra-id.html) für die Einrichtung.
@@ -241,8 +226,7 @@ Eine nicht abgefangene Ausnahme beendet jetzt den Prozess, protokolliert auf Stu
 
 Zwei weitere Dinge sind in 7 weggefallen, ohne dass auf 6.5 etwas zu tun ist:
 
-- **AWX- und AAP-Verbindungen:** die Tabelle `awx`, `/api/v2/awx` und die Seite A.A.P. sind weg. Die Aktualisierung verschiebt jede AWX- oder
-  AAP-Verbindung nach **Verbindungen → Runner**, als Runner vom Typ `awx`, und Formulare mit `awx:` funktionieren weiter.
+- **AWX- und AAP-Verbindungen:** die Tabelle `awx`, `/api/v2/awx` und die Seite A.A.P. sind weg. Die Aktualisierung verschiebt jede AWX- oder AAP-Verbindung nach **Verbindungen → Runner**, als Runner vom Typ `awx`, und Formulare mit `awx:` funktionieren weiter.
 - **`NAV_HOME_LABEL` und `NAV_HOME_ICON`:** werden nicht mehr gelesen. Der erste Link der Kopfzeile ist immer Formulare.
 
 ### Veraltet in 7, entfernt in 8

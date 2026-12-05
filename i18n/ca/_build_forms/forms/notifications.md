@@ -16,12 +16,8 @@ Envia un correu o un missatge a un canal quan una tasca acaba o li passa alguna 
 
 Les `notifications` d'un formulari indiquen qui s'assabenta de les seves tasques, i quan:
 
-- **Qui**: `recipients`, adreces de correu electrònic, i `channels`, els noms dels
-  [canals de notificació](../notification-channels.html) (correu, Slack, Microsoft Teams, Telegram, un webhook). Cal com a mínim
-  un dels dos.
-- **Quan**: `onStatus`, quan una tasca acaba (`success`, `failed`, `aborted`, `warning` - una tasca que
-  [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), i `onEvent`, quan
-  li passa alguna cosa a una tasca (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
+- **Qui**: `recipients`, adreces de correu electrònic, i `channels`, els noms dels [canals de notificació](../notification-channels.html) (correu, Slack, Microsoft Teams, Telegram, un webhook). Cal com a mínim un dels dos.
+- **Quan**: `onStatus`, quan una tasca acaba (`success`, `failed`, `aborted`, `warning` - una tasca que [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), i `onEvent`, quan li passa alguna cosa a una tasca (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
 
 ```yaml
 notifications:

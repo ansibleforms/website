@@ -27,13 +27,8 @@ Jeden runner uruchamia obok siebie do [`RTE_MAX_JOBS`](../customization/server.h
 
 Kontroler sam nie rozkłada zadań na runnery: każde zadanie trafia do jednego runnera, tego wskazanego przez formularz albo domyślnego. Więcej kontenerów runnera pomaga na dwa sposoby:
 
-* **Jako osobne runnery** : każdy ma własne `RTE_NAME` i własny wpis w **Połączenia > Runnery**: prosi o dołączenie, a admin
-  go zatwierdza, albo przedstawia token dołączenia (zobacz [Prośba o dołączenie](../runners/list.html#asking-to-join)). Formularz wybiera jeden przez `runner: <name>`,
-  np. runner z kolekcjami VMware albo runner w innej strefie sieci; pozostałe działają na domyślnym runnerze
-* **Jako repliki za jednym adresem** (tylko tryb bazy danych) : kilka kontenerów runnera z tym samym `RTE_URL` i tym samym `RTE_TOKEN`,
-  np. pody za Service Kubernetes, współdzieli jeden runner, a adres rozkłada na nie wywołania. Pełna replika odpowiada
-  `503`, a następna próba może trafić na inną. Kontroler śledzi zadanie przez bazę danych, więc nie ma znaczenia, która replika
-  odpowiada na wywołania o jego status
+* **Jako osobne runnery** : każdy ma własne `RTE_NAME` i własny wpis w **Połączenia > Runnery**: prosi o dołączenie, a admin go zatwierdza, albo przedstawia token dołączenia (zobacz [Prośba o dołączenie](../runners/list.html#asking-to-join)). Formularz wybiera jeden przez `runner: <name>`, np. runner z kolekcjami VMware albo runner w innej strefie sieci; pozostałe działają na domyślnym runnerze
+* **Jako repliki za jednym adresem** (tylko tryb bazy danych) : kilka kontenerów runnera z tym samym `RTE_URL` i tym samym `RTE_TOKEN`, np. pody za Service Kubernetes, współdzieli jeden runner, a adres rozkłada na nie wywołania. Pełna replika odpowiada `503`, a następna próba może trafić na inną. Kontroler śledzi zadanie przez bazę danych, więc nie ma znaczenia, która replika odpowiada na wywołania o jego status
 
 W trybie gniazda (zobacz [Tryby](modes.html)) wpis w **Połączenia > Runnery** trzyma jedno gniazdo, do jednego runnera: drugi runner, który loguje się tym samym `RTE_NAME`, przejmuje gniazdo od pierwszego. Daj każdemu runnerowi własną nazwę i pozwól formularzom wybierać między nimi przez `runner:`.
 

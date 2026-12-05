@@ -53,8 +53,7 @@ Il codice di stato dice cosa è andato storto:
 | `429` | Troppe richieste agli endpoint di login e dei token, o troppi login falliti (vedi [Autenticazione](authentication.html)) |
 | `500` | Il server ha avuto un errore; il log del server riporta il motivo |
 
-Per un job, un `409` significa che è nello stato sbagliato per l'azione: interrompere un job che non è in esecuzione (o di cui è già stata chiesta l'interruzione),
-rilanciare un job ancora in esecuzione, o approvare o rifiutare un job che non attende più un'approvazione.
+Per un job, un `409` significa che è nello stato sbagliato per l'azione: interrompere un job che non è in esecuzione (o di cui è già stata chiesta l'interruzione), rilanciare un job ancora in esecuzione, o approvare o rifiutare un job che non attende più un'approvazione.
 
 ---
 

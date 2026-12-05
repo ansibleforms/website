@@ -35,8 +35,7 @@ fn.fnSort(['a','b','z','q','c'],{'':{direction:'asc'}})
 
 ## 並べ替えオブジェクト
 
-REST 関数 ( `fn.fnRestBasic`、 `fn.fnRestAdvanced`、 `fn.fnRestJwt`、 `fn.fnRestJwtSecure` ) は、この並べ替えオブジェクトを
-引数として受け取ります。 `fn.fnJq` やファイルの読み取りなど、それ以外の結果は `fn.fnSort` で囲んでください。
+REST 関数 ( `fn.fnRestBasic`、 `fn.fnRestAdvanced`、 `fn.fnRestJwt`、 `fn.fnRestJwtSecure` ) は、この並べ替えオブジェクトを引数として受け取ります。 `fn.fnJq` やファイルの読み取りなど、それ以外の結果は `fn.fnSort` で囲んでください。
 
 ```javascript
 // The sorting object can have multiple forms, for example :

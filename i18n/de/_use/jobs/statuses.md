@@ -41,8 +41,7 @@ AnsibleForms setzt folgende Status auf einem Job. Die Liste zeigt jeden Status a
 
 Ab 7.8.0 kann ein Playbook, das wie vorgesehen beendet wurde, einem Operator aber noch Arbeit hinterlässt (eine Genehmigung an anderer Stelle, ein manueller Schritt, eine teilweise Anwendung), seinen Job als **Erfordert Aufmerksamkeit** (`warning`) mit einer Meldung beenden, statt mit einem `failed`, das nach kaputter Automatisierung aussieht, oder einem `success`, das verbirgt, was noch offen ist. Das Playbook teilt das auf eine von zwei Arten mit:
 
-* eine **Statusdatei** neben dem Playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (oder `.yaml`), auf einem
-  AnsibleForms-Runner, der sie liest, sobald das Playbook endet, und sie dann entfernt
+* eine **Statusdatei** neben dem Playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (oder `.yaml`), auf einem AnsibleForms-Runner, der sie liest, sobald das Playbook endet, und sie dann entfernt
 * **`set_stats`** mit dem Schlüssel `af_job_status`, auf einem AnsibleForms-Runner und auf AWX, AAP oder Ascender
 
 {% raw %}
@@ -69,17 +68,11 @@ detail:                  # optional : anything
 
 AnsibleForms übergibt die Job-ID in den Extravars (`__ansibleforms__.job.id`), sodass das Playbook den Pfad der Datei bilden kann. Tut ein Playbook beides, gewinnt die Datei.
 
-* Nur ein **erfolgreiches** Playbook kann als Erfordert Aufmerksamkeit enden: Ein fehlgeschlagener Job bleibt `failed` und ein
-  abgebrochener `aborted`, egal was in der Datei steht
-* Eine ungültige Datei (keine Meldung, ein anderer Status, fehlerhaftes YAML) wird ignoriert: Der Job bleibt erfolgreich, und
-  seine Ausgabe nennt den Grund in einer `[WARNING]`-Zeile
-* Die Meldung erscheint auf der Job-Seite in einem bernsteinfarbenen Kasten, mit dem Detail darunter als YAML eingeklappt, als
-  Tooltip des Status in der Liste und in der letzten Ausgabezeile des Jobs. **Erfordert Aufmerksamkeit** unter **Vergangenheit**
-  im Jobs-Menü listet diese Jobs auf
-* [Benachrichtigungen](../forms/notifications.html) mit `onStatus: [warning]` werden für sie gesendet; die Mail und die Kanäle
-  enthalten die Meldung, ein Webhook als [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* In einem Multistep gilt ein Schritt, der Aufmerksamkeit erfordert, als bestanden, und der nächste Schritt läuft; der Multistep
-  erfordert dann ebenfalls Aufmerksamkeit. In einem [Workflow](../workflows/) zählt der Job für den nächsten Knoten als erfolgreich
+* Nur ein **erfolgreiches** Playbook kann als Erfordert Aufmerksamkeit enden: Ein fehlgeschlagener Job bleibt `failed` und ein abgebrochener `aborted`, egal was in der Datei steht
+* Eine ungültige Datei (keine Meldung, ein anderer Status, fehlerhaftes YAML) wird ignoriert: Der Job bleibt erfolgreich, und seine Ausgabe nennt den Grund in einer `[WARNING]`-Zeile
+* Die Meldung erscheint auf der Job-Seite in einem bernsteinfarbenen Kasten, mit dem Detail darunter als YAML eingeklappt, als Tooltip des Status in der Liste und in der letzten Ausgabezeile des Jobs. **Erfordert Aufmerksamkeit** unter **Vergangenheit** im Jobs-Menü listet diese Jobs auf
+* [Benachrichtigungen](../forms/notifications.html) mit `onStatus: [warning]` werden für sie gesendet; die Mail und die Kanäle enthalten die Meldung, ein Webhook als [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* In einem Multistep gilt ein Schritt, der Aufmerksamkeit erfordert, als bestanden, und der nächste Schritt läuft; der Multistep erfordert dann ebenfalls Aufmerksamkeit. In einem [Workflow](../workflows/) zählt der Job für den nächsten Knoten als erfolgreich
 
 Jobs von Semaphore, Rundeck und Jenkins können nicht als Erfordert Aufmerksamkeit enden.
 

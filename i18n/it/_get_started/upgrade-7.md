@@ -28,8 +28,7 @@ La versione 7 elimina tutto ciò che la 6.x aveva deprecato; correggilo prima su
 I moduli stanno solo nella cartella dei moduli (`FORMS_FOLDER_PATH`) o in un repository di moduli; la configurazione di base conserva categorie, ruoli e costanti.
 
 - **Un file `forms.yaml`:** rinominalo in `config.yaml`. Sulla 6.5 la pagina delle impostazioni ha un pulsante **Convert forms.yaml to config.yaml** per questo.
-- **Una sezione `forms:` nella configurazione di base:** la versione 7 la rifiuta. Sposta ogni modulo nel suo file, per esempio
-  trascinandolo su un file nel designer della 6.5.
+- **Una sezione `forms:` nella configurazione di base:** la versione 7 la rifiuta. Sposta ogni modulo nel suo file, per esempio trascinandolo su un file nel designer della 6.5.
 - **Variabili d'ambiente:**
 
   | Rimossa | Usa invece |
@@ -58,10 +57,8 @@ Ogni proprietà rimossa ha un sostituto diretto:
 Le importazioni dei datasource e le loro pagine di amministrazione sono state rimosse, così come la collection Galaxy di AnsibleForms, i cui moduli servivano solo a esse.
 
 - Le importazioni pianificate si fermano e le tabelle dei datasource vengono eliminate: annota prima ciò che ti serve.
-- Gli schemi di dati riempiti da un'importazione sono database a sé e restano. Un modulo che
-  li interroga tramite una credenziale continua a funzionare.
-- Per mantenere aggiornati quei dati, esegui l'importazione come un tuo playbook, per esempio da una
-  pianificazione.
+- Gli schemi di dati riempiti da un'importazione sono database a sé e restano. Un modulo che li interroga tramite una credenziale continua a funzionare.
+- Per mantenere aggiornati quei dati, esegui l'importazione come un tuo playbook, per esempio da una pianificazione.
 
 ### API v1
 
@@ -133,10 +130,7 @@ runners:
 Il seed legge `RTE_TOKEN` dall'ambiente dell'app. Vedi [Runner](runners.html) e [Runner AnsibleForms](rte/runner/).
 
 {: .warning }
-> **Lo stesso contratto per l'app e il runner** L'app risolve le credenziali di un job e le passa al runner sigillate per
-> quel runner, ed entrambi devono parlare lo stesso contratto: il 3 dalla 7.3.0, nelle modalità socket. Un runner con un altro contratto viene
-> rifiutato: tieni il runner sulla release dell'app, e aggiornali insieme. Un runner di una release 7 più vecchia continua a funzionare finché il
-> contratto resta lo stesso (vedi [Il contratto](rte/images.html#the-contract)).
+> **Lo stesso contratto per l'app e il runner** L'app risolve le credenziali di un job e le passa al runner sigillate per quel runner, ed entrambi devono parlare lo stesso contratto: il 3 dalla 7.3.0, nelle modalità socket. Un runner con un altro contratto viene rifiutato: tieni il runner sulla release dell'app, e aggiornali insieme. Un runner di una release 7 più vecchia continua a funzionare finché il contratto resta lo stesso (vedi [Il contratto](rte/images.html#the-contract)).
 
 
 ### Cosa contiene l'immagine RTE
@@ -151,8 +145,7 @@ Le immagini degli ambienti di esecuzione sono disponibili in tre livelli, ognuno
 
 Passare dalla 6.5 (ansible 12 con ansible-core 2.19) cambia anche queste cose per i tuoi playbook:
 
-- **ansible-core 2.21:** leggi le [guide al porting](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
-  per la 2.20 e la 2.21.
+- **ansible-core 2.21:** leggi le [guide al porting](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) per la 2.20 e la 2.21.
 - **Python 3.14:** le immagini degli ambienti di esecuzione girano su python 3.14.
 - **Niente più `boto`:** la vecchia libreria `boto` 2 non c'è più. La collection `amazon.aws` usa `boto3`, che è inclusa.
 
@@ -168,11 +161,8 @@ Due variabili d'ambiente ora appartengono al runner e non sono più lette dall'a
 
 Le immagini dell'app e quelle RTE girano come utente `node` (uid 1000) invece che come root, e la loro cartella home è `/home/node`:
 
-- **Assegna i volumi all'uid 1000, una volta.** Per i volumi persistente e ssh, esegui
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; per una cartella dell'host, `sudo chown -R 1000:1000 <folder>`.
-  Su Kubernetes, imposta `fsGroup: 1000`.
-- **Monta la cartella ssh su `/home/node/.ssh`**, non su `/root/.ssh`. Se hai impostato
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) su `/root`, rimuovilo o impostalo su `/home/node`.
+- **Assegna i volumi all'uid 1000, una volta.** Per i volumi persistente e ssh, esegui `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; per una cartella dell'host, `sudo chown -R 1000:1000 <folder>`. Su Kubernetes, imposta `fsGroup: 1000`.
+- **Monta la cartella ssh su `/home/node/.ssh`**, non su `/root/.ssh`. Se hai impostato [`HOME_PATH`](customization/paths.html#env_HOME_PATH) su `/root`, rimuovilo o impostalo su `/home/node`.
 - **La tua immagine RTE** costruita su un livello RTE passa a `USER root` per le sue installazioni e torna a `USER node` alla fine.
 
 
@@ -180,10 +170,8 @@ Le immagini dell'app e quelle RTE girano come utente `node` (uid 1000) invece ch
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) ora vale per impostazione predefinita `enforce` (6.5: `off`). Ogni avvio, dal browser o da `POST /api/v2/job`, viene controllato rispetto alle regole del modulo, e il job usa le extravars e le credenziali che il server costruisce dai valori controllati.
 
-- **I client REST devono inviare `rawFormData`**, i valori grezzi dei campi come li invia il browser. Un avvio con solo
-  `extravars` viene rifiutato, perché i suoi valori non si possono controllare.
-- **Per vedere prima cosa verrebbe rifiutato**, imposta `LAUNCH_VALIDATION=log` e leggi gli avvisi nel log. `off` ripristina il
-  comportamento della 6.5.
+- **I client REST devono inviare `rawFormData`**, i valori grezzi dei campi come li invia il browser. Un avvio con solo `extravars` viene rifiutato, perché i suoi valori non si possono controllare.
+- **Per vedere prima cosa verrebbe rifiutato**, imposta `LAUNCH_VALIDATION=log` e leggi gli avvisi nel log. `off` ripristina il comportamento della 6.5.
 
 Vedi [Validazione all'avvio](launch-validation/) per i dettagli.
 
@@ -198,10 +186,8 @@ Un playbook che leggeva una di queste con `lookup('env', ...)` deve ottenere il 
 
 Un utente con accesso alle impostazioni non ha più il pieno controllo su chi è admin e su dove vanno le credenziali:
 
-- **Runner:** solo il ruolo admin aggiunge, modifica o elimina un runner, perché un runner riceve le credenziali dei job
-  che esegue. Gli utenti con accesso alle impostazioni possono ancora vedere e provare i runner.
-- **Account e gruppi admin:** solo il ruolo admin concede i diritti di admin. Senza di esso, un utente non può mettere un account in un gruppo nominato
-  dal ruolo admin, né modificare, reimpostare o eliminare un account admin o un gruppo del genere.
+- **Runner:** solo il ruolo admin aggiunge, modifica o elimina un runner, perché un runner riceve le credenziali dei job che esegue. Gli utenti con accesso alle impostazioni possono ancora vedere e provare i runner.
+- **Account e gruppi admin:** solo il ruolo admin concede i diritti di admin. Senza di esso, un utente non può mettere un account in un gruppo nominato dal ruolo admin, né modificare, reimpostare o eliminare un account admin o un gruppo del genere.
 - **Ruoli:** un designer senza il ruolo admin non può modificare i ruoli. Un salvataggio o un ripristino i cui ruoli sono diversi viene rifiutato.
 
 Dai il ruolo admin a chi gestisce runner, admin e ruoli.
@@ -223,8 +209,7 @@ Un token API richiesto con `?expiryDays=` dura al massimo [`API_TOKEN_MAX_DAYS`]
 L'accesso con Entra ID (Azure AD) ora usa OpenID Connect solo verso il tuo tenant, e un utente di un altro tenant non può accedere. Un provider senza ID tenant, o con `common`, `organizations` o `consumers`, viene rifiutato.
 
 - **Imposta l'ID tenant** sul provider SSO: il Directory (tenant) ID, un GUID, o il dominio del tenant.
-- **Concedi i permessi Graph:** il login chiede `openid profile email User.Read GroupMember.Read.All`. Dai alla registrazione
-  dell'app i permessi delegati di Microsoft Graph `User.Read` e `GroupMember.Read.All`, con consenso dell'amministratore.
+- **Concedi i permessi Graph:** il login chiede `openid profile email User.Read GroupMember.Read.All`. Dai alla registrazione dell'app i permessi delegati di Microsoft Graph `User.Read` e `GroupMember.Read.All`, con consenso dell'amministratore.
 - **Preferisci gli ID dei gruppi nei ruoli:** indica un gruppo come `azuread/<object id>` (`entraid/<object id>` dalla 7.3.0) invece che con il suo nome visualizzato.
 
 Vedi [Entra ID](authentication/entra-id.html) per la configurazione.
@@ -241,8 +226,7 @@ Un'eccezione non gestita ora termina il processo, registrata a livello `crit`, i
 
 Altre due cose spariscono nella 7, senza nulla da fare sulla 6.5:
 
-- **Connessioni AWX e AAP:** la tabella `awx`, `/api/v2/awx` e la pagina A.A.P. non ci sono più. L'aggiornamento sposta ogni connessione AWX o
-  AAP in **Connessioni → Runner**, come runner di tipo `awx`, e i moduli con `awx:` continuano a funzionare.
+- **Connessioni AWX e AAP:** la tabella `awx`, `/api/v2/awx` e la pagina A.A.P. non ci sono più. L'aggiornamento sposta ogni connessione AWX o AAP in **Connessioni → Runner**, come runner di tipo `awx`, e i moduli con `awx:` continuano a funzionare.
 - **`NAV_HOME_LABEL` e `NAV_HOME_ICON`:** non vengono più letti. Il primo link dell'intestazione è sempre Moduli.
 
 ### Deprecato nella 7, rimosso nella 8

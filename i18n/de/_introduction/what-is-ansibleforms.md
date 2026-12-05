@@ -18,11 +18,9 @@ Self-Service-Formulare vor Ansible, AWX, Ascender, Semaphore, Rundeck…
 
 ## Was es tut
 
-AnsibleForms stellt ein Webformular vor ein Playbook, einen Workflow oder eine Vorlage oder einen Job auf AWX, AAP, Ascender, Semaphore, Rundeck
-oder Jenkins, damit Menschen Automatisierung ohne Kommandozeile ausführen können.
+AnsibleForms stellt ein Webformular vor ein Playbook, einen Workflow oder eine Vorlage oder einen Job auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins, damit Menschen Automatisierung ohne Kommandozeile ausführen können.
 
-Ein Formular sammelt die Eingaben, prüft sie, formt sie zu Extravars und startet den Job. Die Daten in einem Formular können aus Datenbanken,
-REST-APIs, Dateien und anderen Feldern stammen, und jeder Start wird mit seiner Ausgabe in der Job-Historie aufgezeichnet.
+Ein Formular sammelt die Eingaben, prüft sie, formt sie zu Extravars und startet den Job. Die Daten in einem Formular können aus Datenbanken, REST-APIs, Dateien und anderen Feldern stammen, und jeder Start wird mit seiner Ausgabe in der Job-Historie aufgezeichnet.
 
 ---
 
@@ -55,8 +53,7 @@ Ein **Survey** reicht, wenn:
 * die Jobs Genehmigungspunkte, Zeitplanung oder einen Workflow brauchen, der Playbooks, Vorlagen und Genehmigungen aus einem Formular verkettet
 * die Benutzer AWX gar nicht sehen sollen, oder Sie auch Playbooks ohne AWX ausführen
 
-AnsibleForms startet Vorlagen von AWX, AAP und Ascender, daher arbeiten beide zusammen: die Formulare sammeln und formen die Eingaben, und
-AWX führt weiterhin die Jobs aus.
+AnsibleForms startet Vorlagen von AWX, AAP und Ascender, daher arbeiten beide zusammen: die Formulare sammeln und formen die Eingaben, und AWX führt weiterhin die Jobs aus.
 
 ---
 

@@ -233,8 +233,7 @@ Sobald die Container laufen, öffnen Sie AnsibleForms im Browser:
 
 * Öffnen Sie `http://your_ip:8000` (oder HTTPS, wenn Sie `HTTPS=1` gesetzt haben)
 * Melden Sie sich als `admin` / `AnsibleForms!123` an (oder mit dem Passwort, das Sie mit `ADMIN_PASSWORD` gesetzt haben), und wählen Sie ein neues Passwort
-* Prüfen Sie unter **Verbindungen > Runner**, dass der Runner als `rte` aufgeführt ist, der Standard-Runner, und dass seine Seite seine
-  **Verbindung** als **Verbunden** zeigt
+* Prüfen Sie unter **Verbindungen > Runner**, dass der Runner als `rte` aufgeführt ist, der Standard-Runner, und dass seine Seite seine **Verbindung** als **Verbunden** zeigt
 * Nächste Schritte:
   * Erstellen Sie Formulare, indem Sie YAML-Dateien in den Ordner `forms` legen oder den eingebauten Designer verwenden
   * Legen Sie Ihre Playbooks in den Ordner `playbooks` des eingehängten persistenten Ordners

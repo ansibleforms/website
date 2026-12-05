@@ -28,13 +28,7 @@ Prepare a atualização para poder voltar atrás se algo correr mal:
 * **Faça uma cópia de segurança** em **Definições → Cópias de segurança**. A nova versão atualiza o esquema da base de dados no primeiro arranque.
 * **Leia o [registo de alterações](../changelog)** das versões entre a sua e a nova.
 * **Vai passar para uma nova versão principal?** Siga primeiro [Atualizar para a v7](../upgrade-7.html).
-* **Vem da 6.5?** O projeto 6.x, no seu ramo `v6`, não tem contentor `rte`. Atualize a sua cópia do projeto para
-  o ramo `main`, mantendo as suas definições do `.env` e a sua pasta `data`, para que o `docker-compose.yml` tenha o serviço `rte`.
-  Esse ficheiro de compose define `CONFIG_SEED_PATH`, e uma pasta `data` da 6.x não tem `seed.yaml`: copie `data/seed.yaml` do
-  repositório e adicione `RTE_TOKEN` (com pelo menos 16 caracteres) ao seu `.env`, como o `.env` do repositório o tem. Sem eles a
-  aplicação recusa-se a arrancar. As imagens da 7 correm com o uid 1000 em vez de root: dê a esse utilizador a pasta `data` uma vez, deixando os ficheiros
-  do MySQL ao MySQL, com `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
-  A pasta `data/ssh` passa a ser montada em `/home/node/.ssh` em vez de `/root/.ssh`.
+* **Vem da 6.5?** O projeto 6.x, no seu ramo `v6`, não tem contentor `rte`. Atualize a sua cópia do projeto para o ramo `main`, mantendo as suas definições do `.env` e a sua pasta `data`, para que o `docker-compose.yml` tenha o serviço `rte`. Esse ficheiro de compose define `CONFIG_SEED_PATH`, e uma pasta `data` da 6.x não tem `seed.yaml`: copie `data/seed.yaml` do repositório e adicione `RTE_TOKEN` (com pelo menos 16 caracteres) ao seu `.env`, como o `.env` do repositório o tem. Sem eles a aplicação recusa-se a arrancar. As imagens da 7 correm com o uid 1000 em vez de root: dê a esse utilizador a pasta `data` uma vez, deixando os ficheiros do MySQL ao MySQL, com `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. A pasta `data/ssh` passa a ser montada em `/home/node/.ssh` em vez de `/root/.ssh`.
 * **Vem da 7.2?** Atualize `docker-compose.yml` e `data/seed.yaml` em conjunto: consulte primeiro [Da 7.2 para a 7.3](#from-72-to-73).
 * **Vem da 7.8?** O runner executa cada job num contentor próprio: veja [Da 7.8 para a 7.9](#from-78-to-79).
 

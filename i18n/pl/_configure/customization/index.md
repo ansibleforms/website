@@ -26,12 +26,9 @@ AnsibleForms dostraja się zmiennymi środowiskowymi, niezależnie od tego, czy 
 
 Serwer odczytuje każdą zmienną z pierwszego z tych źródeł, które ją ustawia, więc wartość wyżej na liście zawsze wygrywa:
 
-1. **Środowisko procesu**: `environment:` i `env_file:` w docker-compose (tak przekazywany jest `.env` projektu),
-   `env` i `envFrom` na Kubernetes albo powłoka, która uruchamia `node`.
-2. **`persistent/.env`**, plik zapisywany przez strony ustawień (`data/.env` w projekcie docker-compose, inna ścieżka przy
-   `MANAGED_ENV_PATH`). Jest odczytywany przy każdym uruchomieniu, także w produkcji, i nigdy nie nadpisuje zmiennej, która jest już ustawiona.
-3. **`server/.env.<NODE_ENV>`**, np. `.env.development`. Odczytywany tylko wtedy, gdy `NODE_ENV` nie jest `production` (lub z
-   `FORCE_DOTENV=1`), w praktyce przy uruchamianiu [ze źródeł](../installation/from-source.html) w trybie deweloperskim.
+1. **Środowisko procesu**: `environment:` i `env_file:` w docker-compose (tak przekazywany jest `.env` projektu), `env` i `envFrom` na Kubernetes albo powłoka, która uruchamia `node`.
+2. **`persistent/.env`**, plik zapisywany przez strony ustawień (`data/.env` w projekcie docker-compose, inna ścieżka przy `MANAGED_ENV_PATH`). Jest odczytywany przy każdym uruchomieniu, także w produkcji, i nigdy nie nadpisuje zmiennej, która jest już ustawiona.
+3. **`server/.env.<NODE_ENV>`**, np. `.env.development`. Odczytywany tylko wtedy, gdy `NODE_ENV` nie jest `production` (lub z `FORCE_DOTENV=1`), w praktyce przy uruchamianiu [ze źródeł](../installation/from-source.html) w trybie deweloperskim.
 4. **Wbudowana wartość domyślna**, pokazana w tabelach każdej grupy.
 
 Strony ustawień, w **Ustawienia > Ogólne**, pokazują obowiązującą wartość i zapisują zmiany w `persistent/.env`. Wiele zmiennych działa od razu po zapisaniu; pozostałe są zapisywane, ale wymagają restartu, a strona wymienia je po zapisie. Zmiennej ustawionej w środowisku procesu nie można tam zmienić: strona pokazuje ją jako *Ustawione w środowisku, więc nie można tego tutaj zmienić.* Kilku zmiennych, takich jak `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, nigdy nie można zmienić ze strony.

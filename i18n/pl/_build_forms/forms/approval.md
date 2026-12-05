@@ -32,8 +32,7 @@ Punkt zatwierdzenia wstrzymuje zadanie w swoim miejscu formularza, dopóki zatwi
 
 ## Zatwierdzanie własnego zadania
 
-Od wersji 7.3.0 użytkownik, który uruchomił zadanie, nie może go zatwierdzić, nawet jeśli ma jedną z ról zatwierdzenia, więc potrzebna jest druga osoba; administrator zawsze może zatwierdzać, także własne zadania.
-Uruchamiający nadal może odrzucić (wycofać) własne zadanie. Ustaw `allowSelf: true`, jeśli on także może je zatwierdzić, na przykład w formularzu testowym:
+Od wersji 7.3.0 użytkownik, który uruchomił zadanie, nie może go zatwierdzić, nawet jeśli ma jedną z ról zatwierdzenia, więc potrzebna jest druga osoba; administrator zawsze może zatwierdzać, także własne zadania. Uruchamiający nadal może odrzucić (wycofać) własne zadanie. Ustaw `allowSelf: true`, jeśli on także może je zatwierdzić, na przykład w formularzu testowym:
 
 ```yaml
 approval:

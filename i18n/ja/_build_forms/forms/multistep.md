@@ -15,8 +15,7 @@ translated_from: 8a3ae1cae7e49e562f37652a34fdb85ff54b6341
 ---
 
 {: .warning }
-> `multistep` はバージョン 7 から非推奨で、8 で削除されます。代わりに [ワークフロー](workflow.html) を使ってください。ワークフローは、
-> マルチステップでできることをすべて行え、さらに条件、ノードごとの独自の値、承認ノード、並行して実行される分岐も使えます。
+> `multistep` はバージョン 7 から非推奨で、8 で削除されます。代わりに [ワークフロー](workflow.html) を使ってください。ワークフローは、マルチステップでできることをすべて行え、さらに条件、ノードごとの独自の値、承認ノード、並行して実行される分岐も使えます。
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

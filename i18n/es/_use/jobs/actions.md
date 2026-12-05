@@ -74,10 +74,8 @@ El servidor solo acepta estos nombres de un formulario que los declara como camp
 Un lanzamiento no siempre se convierte enseguida en un trabajo en ejecución:
 
 * **Campos no válidos** : el formulario no se envía, y cada campo que no supera su validación indica por qué.
-* **Validación del lanzamiento** : con la [validación del lanzamiento](../launch-validation/) en `enforce`, el servidor vuelve a comprobar los valores
-  y rechaza un lanzamiento que incumple las reglas del formulario.
-* **Aprobación** : un formulario con un [punto de aprobación](../forms/approval.html) crea el trabajo, que entonces espera en el estado
-  `approve`; consulta [Aprobar o rechazar un trabajo](#approve-or-reject-a-job).
+* **Validación del lanzamiento** : con la [validación del lanzamiento](../launch-validation/) en `enforce`, el servidor vuelve a comprobar los valores y rechaza un lanzamiento que incumple las reglas del formulario.
+* **Aprobación** : un formulario con un [punto de aprobación](../forms/approval.html) crea el trabajo, que entonces espera en el estado `approve`; consulta [Aprobar o rechazar un trabajo](#approve-or-reject-a-job).
 
 Cuando el trabajo termina, las [notificaciones](../forms/notifications.html) del formulario envían sus correos y mensajes de canal, y se ejecutan sus acciones según el estado del trabajo.
 
@@ -99,15 +97,10 @@ Un formulario también puede iniciar un trabajo sin que una persona pulse **Envi
 
 **Abortar** en el menú de la fila (⋮) de la lista, o **Abortar trabajo** en la página del trabajo, detiene un trabajo con estado `running`. Tras confirmar, AnsibleForms marca el trabajo para abortarlo:
 
-* **`ansible`**: el [Runner](../rte/runner/) detiene el contenedor del trabajo, el runner de Node el proceso del playbook con sus
-  forks, y el trabajo termina como `aborted` (`Playbook was aborted by the operator`). Un trabajo que aún espera un runner se aborta antes de empezar.
-* **Un trabajo de plantilla** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms pide al runner que cancele o detenga
-  el trabajo, y el trabajo termina como `aborted`. Cuando el runner se niega, la salida muestra `Abort request denied`, seguido de
-  `reverting abort request`, y el trabajo sigue ejecutándose. Un build de Jenkins que aún está en la cola se saca de ella.
-* **`workflow`**: se abortan los trabajos de los nodos en ejecución y no se inicia nada más (consulta
-  [Ejecutar un workflow](../workflows/running.html#abort)).
-* **`multistep`**: los pasos que aún no han empezado se omiten (`skipping: [Abort is requested]`), y el trabajo principal
-  termina como `aborted`. Un paso que ya se está ejecutando es un trabajo propio: ábrelo y abórtalo para detenerlo también.
+* **`ansible`**: el [Runner](../rte/runner/) detiene el contenedor del trabajo, el runner de Node el proceso del playbook con sus forks, y el trabajo termina como `aborted` (`Playbook was aborted by the operator`). Un trabajo que aún espera un runner se aborta antes de empezar.
+* **Un trabajo de plantilla** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms pide al runner que cancele o detenga el trabajo, y el trabajo termina como `aborted`. Cuando el runner se niega, la salida muestra `Abort request denied`, seguido de `reverting abort request`, y el trabajo sigue ejecutándose. Un build de Jenkins que aún está en la cola se saca de ella.
+* **`workflow`**: se abortan los trabajos de los nodos en ejecución y no se inicia nada más (consulta [Ejecutar un workflow](../workflows/running.html#abort)).
+* **`multistep`**: los pasos que aún no han empezado se omiten (`skipping: [Abort is requested]`), y el trabajo principal termina como `aborted`. Un paso que ya se está ejecutando es un trabajo propio: ábrelo y abórtalo para detenerlo también.
 
 Puedes abortar tus propios trabajos; un administrador, o desde 7.3.0 un usuario cuyo rol activa `manageAllJobs`, puede abortar cualquier trabajo. `showAllJobLogs` permite a un usuario ver los trabajos de otros usuarios, no abortarlos.
 
@@ -121,8 +114,7 @@ El diálogo ofrece:
 
 * **Relanzar**: vuelve a ejecutar el trabajo con los valores con los que se ejecutó, como un trabajo nuevo a tu nombre.
 * **Modo detallado**: relanza en modo detallado; se muestra con la opción de rol `allowVerboseMode`.
-* **Editar valores antes de relanzar**, y luego **Editar y relanzar**: abre el formulario rellenado con los valores del trabajo, para que
-  puedas cambiarlos antes de enviarlo.
+* **Editar valores antes de relanzar**, y luego **Editar y relanzar**: abre el formulario rellenado con los valores del trabajo, para que puedas cambiarlos antes de enviarlo.
 
 Un relanzamiento también requiere que el formulario lo permita (`allowRelaunch`, true por defecto) y que el trabajo sea **tuyo**, salvo que seas administrador o, desde 7.3.0, tengas `manageAllJobs`; `showAllJobLogs`, que hasta 7.2 relanzaba cualquier trabajo, ya no lo hace. Cómo se comprueba un relanzamiento frente a las reglas del formulario, y por qué un formulario con un campo de contraseña puede rechazarlo, se describe en [Relanzar](../launch-validation/relaunching.html).
 

@@ -21,9 +21,7 @@ Vul formulieren in en start ze via een gesprek
 
 Voor beheerders die hem inschakelen, en de gebruikers die ermee chatten: vul formulieren in en start ze via een gesprek.
 
-Een chatknop op elke pagina opent een
-assistent die het juiste formulier vindt, om ontbrekende informatie vraagt, de eigen keuzes van het formulier
-als knoppen aanbiedt, en een samenvatting toont met een knop **Starten**. Een job start pas als de gebruiker daarop klikt.
+Een chatknop op elke pagina opent een assistent die het juiste formulier vindt, om ontbrekende informatie vraagt, de eigen keuzes van het formulier als knoppen aanbiedt, en een samenvatting toont met een knop **Starten**. Een job start pas als de gebruiker daarop klikt.
 
 ---
 
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **Aanroepen naar het model komen van de server**, nooit van de browser, dus de API-sleutel blijft op de server
-  (zie [Providers](providers.html)).
+- **Aanroepen naar het model komen van de server**, nooit van de browser, dus de API-sleutel blijft op de server (zie [Providers](providers.html)).
 - **Het model kan niets starten.** Het bereidt een eenmalige samenvatting voor; Starten controleert die opnieuw voordat er iets draait.
 - **De gebruiker kiest de doelen.** Keuzes en verplichte namen komen van de gebruiker, nooit van het model.
 - **"Ja" of "start" typen doet niets.** Alleen de knop start een job.

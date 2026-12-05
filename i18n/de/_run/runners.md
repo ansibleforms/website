@@ -49,11 +49,8 @@ Ein Formular vom Typ `workflow` oder `subform` hat keinen eigenen Runner: Jeder 
 
 Ein Formular wählt seinen Runner auf eine von zwei Arten:
 
-- **Nach Namen**: `runner: <name>` am Formular, an einem Workflow-Knoten oder an einem Schritt eines veralteten Multistep (auch in den
-  Formulareinstellungen des Designers). Der Runner muss den Typ haben, den das Formular braucht, sonst schlägt der Job fehl. Das ältere `awx: <name>`
-  funktioniert weiterhin, protokolliert eine Veraltungswarnung und entfällt in 8.
-- **Als Standard**: Ein Formular, das keinen Runner nennt, läuft auf dem Standard-Runner seines Typs. Gibt es keinen, schlägt der Job fehl,
-  mit einer Meldung, die sagt, welcher Runner-Typ hinzuzufügen ist.
+- **Nach Namen**: `runner: <name>` am Formular, an einem Workflow-Knoten oder an einem Schritt eines veralteten Multistep (auch in den Formulareinstellungen des Designers). Der Runner muss den Typ haben, den das Formular braucht, sonst schlägt der Job fehl. Das ältere `awx: <name>` funktioniert weiterhin, protokolliert eine Veraltungswarnung und entfällt in 8.
+- **Als Standard**: Ein Formular, das keinen Runner nennt, läuft auf dem Standard-Runner seines Typs. Gibt es keinen, schlägt der Job fehl, mit einer Meldung, die sagt, welcher Runner-Typ hinzuzufügen ist.
 
 Ein unter **Verbindungen > Runner** ausgeschalteter Runner erhält keinen Job, weder nach Namen noch als Standard: Der Job schlägt fehl und sagt, man solle ihn aktivieren oder einen anderen Runner nennen (siehe [Standard und Aktiviert](runners/list.html#default-and-enabled)).
 

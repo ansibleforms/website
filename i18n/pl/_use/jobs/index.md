@@ -62,11 +62,9 @@ Menu nie ma pozycji dla wszystkich zadań: link **Zadania** w nagłówku pokazuj
 
 Nad tabelą, w wierszu tytułu:
 
-* **pole wyszukiwania** zostawia zadania, których widoczne kolumny zawierają tekst (bez rozróżniania wielkości liter) lub których jeden z kroków ma go jako id
-  albo cel;
+* **pole wyszukiwania** zostawia zadania, których widoczne kolumny zawierają tekst (bez rozróżniania wielkości liter) lub których jeden z kroków ma go jako id albo cel;
 * **Usuń** (z liczbą zaznaczonych zadań) usuwa razem zadania zaznaczone w pierwszej kolumnie;
-* **Kolumny** pokazuje lub ukrywa kolumny `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` i `user`;
-  czas trwania działającego zadania odlicza się na bieżąco;
+* **Kolumny** pokazuje lub ukrywa kolumny `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` i `user`; czas trwania działającego zadania odlicza się na bieżąco;
 * **Odśwież** przeładowuje listę.
 
 Lista ładuje najnowsze zadania, tyle, ile określa ustawienie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Ustawienia > System > Ogólne**, karta **Zadania**, domyślnie `1000`); jej strony, wyszukiwanie i filtry obejmują te zadania.

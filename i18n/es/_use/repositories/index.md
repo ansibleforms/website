@@ -88,12 +88,9 @@ Los formularios de varios repositorios se leen en el orden en que se añadieron 
 
 La mayoría de los problemas se ven en la columna **Pull** y en **Mostrar salida del último pull** (o **Mostrar salida del último push**), que contienen el propio mensaje de error de git.
 
-- [Falló el clone o el pull de un repositorio](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticación, hosts
-  conocidos y cambios locales.
-- [El repositorio de formularios aún no está clonado](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): el diseñador
-  no puede guardar antes del primer clone.
-- Un repositorio atascado en `running` se restablece a `failed`: tras un reinicio, en el siguiente inicio; en un minuto cuando el nodo
-  que ejecuta su operación de git deja de responder durante 2 minutos; y en cualquier caso tras 2 horas. Vuelve a ejecutar **Pull**.
+- [Falló el clone o el pull de un repositorio](../troubleshooting.html#a-repository-clone-or-pull-failed): autenticación, hosts conocidos y cambios locales.
+- [El repositorio de formularios aún no está clonado](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): el diseñador no puede guardar antes del primer clone.
+- Un repositorio atascado en `running` se restablece a `failed`: tras un reinicio, en el siguiente inicio; en un minuto cuando el nodo que ejecuta su operación de git deja de responder durante 2 minutos; y en cualquier caso tras 2 horas. Vuelve a ejecutar **Pull**.
 
 ---
 

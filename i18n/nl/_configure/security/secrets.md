@@ -49,16 +49,10 @@ Als de opgeslagen geheimen zijn versleuteld met een sleutel die geen van beide i
 
 Een aanmelding geeft een kortlevend access-token en een langer refresh-token terug, waarmee de browser een nieuw paar ophaalt:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : standaard `30m`. Korter
-  beperkt het gebruik van een onderschept token.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : standaard
-  `24h`. Zo lang blijft een inactieve browser aangemeld.
-* De rolinstelling `allowApiTokens` laat een gebruiker een API-token aanvragen dat een aantal dagen geldig is, en
-  `extendedTokenExpiration` voegt er een toe dat nooit verloopt. Geef ze alleen aan rollen die vanuit scripts API-toegang nodig hebben.
-  Op de [profielpagina](../profile/api-token.html) wordt een token gemaakt vanuit een browsersessie die zich maximaal 10 minuten geleden heeft aangemeld,
-  en nooit vanuit een ander API-token. Een token dat nooit verloopt, leeft 50 jaar, en de gebeurtenissen hieronder beëindigen het nog steeds.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : standaard `90`. Het langste dat een API-token
-  leeft: een langere aanvraag wordt daarop ingekort.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : standaard `30m`. Korter beperkt het gebruik van een onderschept token.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : standaard `24h`. Zo lang blijft een inactieve browser aangemeld.
+* De rolinstelling `allowApiTokens` laat een gebruiker een API-token aanvragen dat een aantal dagen geldig is, en `extendedTokenExpiration` voegt er een toe dat nooit verloopt. Geef ze alleen aan rollen die vanuit scripts API-toegang nodig hebben. Op de [profielpagina](../profile/api-token.html) wordt een token gemaakt vanuit een browsersessie die zich maximaal 10 minuten geleden heeft aangemeld, en nooit vanuit een ander API-token. Een token dat nooit verloopt, leeft 50 jaar, en de gebeurtenissen hieronder beëindigen het nog steeds.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : standaard `90`. Het langste dat een API-token leeft: een langere aanvraag wordt daarop ingekort.
 
 Een token is een ondertekende JWT, maar de server houdt ook een lijst met ingetrokken tokens bij, gedeeld door elke app-node, zodat een token kan eindigen voordat het verloopt:
 

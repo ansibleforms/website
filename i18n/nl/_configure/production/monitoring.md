@@ -30,8 +30,7 @@ Een proces is gereed als al deze voorwaarden gelden:
 
 * het wordt niet afgesloten (`stopping`)
 * de database antwoordt (`database unreachable`)
-* het schema bestaat (`schema not provisioned`) en is volledig, met elke tabel, kolom en index van deze versie
-  (`schema not upgraded`); deze laatste controle wordt 30 seconden gecachet, zodat een probe om de paar seconden goedkoop blijft
+* het schema bestaat (`schema not provisioned`) en is volledig, met elke tabel, kolom en index van deze versie (`schema not upgraded`); deze laatste controle wordt 30 seconden gecachet, zodat een probe om de paar seconden goedkoop blijft
 
 Onder een [`BASE_URL`](../customization/server.html#env_BASE_URL) beginnen de paden daarmee, bijvoorbeeld `/ansibleforms/api/v2/ready`. De eigen [runner](../rte/runner/) van AnsibleForms, de Runner in Go of de Node-runner, beantwoordt dezelfde probes op `/live` en `/ready`, zonder de controle op de volledigheid van het schema; hij is niet gereed terwijl hij bij het afsluiten zijn jobs afbouwt, zodat er geen nieuwe job naartoe wordt gestuurd. Een uitgaande runner is ook niet gereed (`not connected to the controller`) totdat zijn socket naar de controller open is. Een proces dat met `AF_ROLE=worker` is gestart, heeft geen webinterface: het beantwoordt alleen `/api/v2/version` en `/health` voor zijn container-healthcheck. Zie [Schalen](scaling.html) voor de rollen.
 

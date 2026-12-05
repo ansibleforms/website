@@ -20,5 +20,4 @@ Własne logo w nagłówku
 | Największy plik | 900 KB |
 | Rozmiar w nagłówku | Najwyżej 200 × 33 px, z zachowaniem proporcji |
 
-Wybierz plik w **Nowe logo**, aby zobaczyć podgląd, a potem kliknij **Prześlij**. **Bieżące logo** pokazuje używane logo i rozmiar,
-w jakim wyświetla je nagłówek. **Usuń własne logo** przywraca logo domyślne, które dopasowuje się do motywu.
+Wybierz plik w **Nowe logo**, aby zobaczyć podgląd, a potem kliknij **Prześlij**. **Bieżące logo** pokazuje używane logo i rozmiar, w jakim wyświetla je nagłówek. **Usuń własne logo** przywraca logo domyślne, które dopasowuje się do motywu.

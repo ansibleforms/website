@@ -15,8 +15,7 @@ Voer vanuit één formulier meerdere playbooks of sjablonen na elkaar uit
 ---
 
 {: .warning }
-> `multistep` is verouderd sinds 7 en verdwijnt in 8: gebruik in plaats daarvan een [workflow](workflow.html). Een workflow doet alles wat een
-> multistep doet, met voorwaarden, eigen waarden per knooppunt, goedkeuringsknooppunten en takken die naast elkaar draaien.
+> `multistep` is verouderd sinds 7 en verdwijnt in 8: gebruik in plaats daarvan een [workflow](workflow.html). Een workflow doet alles wat een multistep doet, met voorwaarden, eigen waarden per knooppunt, goedkeuringsknooppunten en takken die naast elkaar draaien.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

@@ -33,8 +33,7 @@ A local user who signs in with the public default password `AnsibleForms!123` ca
 Changing `ADMIN_USERNAME` after the first start creates a second admin user with that name; the old one is kept.
 
 {: .warning }
-> `REINIT_ADMIN=1` resets the password at **every** start while it is set. Use it to recover a lost admin password,
-> then remove it and restart.
+> `REINIT_ADMIN=1` resets the password at **every** start while it is set. Use it to recover a lost admin password, then remove it and restart.
 
 ---
 
@@ -63,8 +62,7 @@ A group that still has users cannot be deleted: remove its users first. The `adm
 The **Details** tab of a user's page has an **Allow sign-in** switch, also offered as **Block sign-in** and **Allow sign-in** in the row menu of the users list. It exists for local users and for LDAP and SSO users alike:
 
 - **On**: the user signs in as usual.
-- **Off**: the user's sessions end at once and every sign-in is refused, until an admin turns it on again. The page
-  asks for confirmation first.
+- **Off**: the user's sessions end at once and every sign-in is refused, until an admin turns it on again. The page asks for confirmation first.
 
 The switch cannot be turned off for the user `admin`, the way back in, nor by an admin for their own account. The page of an LDAP or SSO user also has **End sessions**, which signs the user out everywhere without blocking them.
 

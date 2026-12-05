@@ -28,8 +28,7 @@ translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 表单只存放在表单文件夹（`FORMS_FOLDER_PATH`）或表单仓库中；基础配置保存类别、角色和常量。
 
 - **`forms.yaml` 文件：** 将其重命名为 `config.yaml`。在 6.5 上，设置页面有一个 **将 forms.yaml 转换为 config.yaml** 按钮可完成此操作。
-- **基础配置中的 `forms:` 部分：** 版本 7 会拒绝它。请把每个表单移到单独的文件中，例如
-  在 6.5 的设计器中把它拖到某个文件里。
+- **基础配置中的 `forms:` 部分：** 版本 7 会拒绝它。请把每个表单移到单独的文件中，例如在 6.5 的设计器中把它拖到某个文件里。
 - **环境变量：**
 
   | 已移除 | 替代方案 |
@@ -58,10 +57,8 @@ translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 数据源导入及其管理页面已被移除，AnsibleForms Galaxy collection 也已移除，它的模块只为数据源服务。
 
 - 计划的导入会停止，数据源表会被删除：请先记下您需要的内容。
-- 导入填充的数据 schema 是独立的数据库，会保留下来。通过凭据
-  查询它们的表单可以继续工作。
-- 要让这些数据保持更新，请用您自己的 playbook 运行导入，例如通过
-  调度来运行。
+- 导入填充的数据 schema 是独立的数据库，会保留下来。通过凭据查询它们的表单可以继续工作。
+- 要让这些数据保持更新，请用您自己的 playbook 运行导入，例如通过调度来运行。
 
 ### API v1
 
@@ -133,10 +130,7 @@ runners:
 种子从应用的环境中读取 `RTE_TOKEN`。参见 [运行器](runners.html) 和 [AnsibleForms 运行器](rte/runner/)。
 
 {: .warning }
-> **应用和运行器使用相同的契约** 应用解析作业的凭据，并以只有该运行器能打开的密封形式交给它，
-> 二者必须使用相同的契约：从 7.3.0 起，套接字模式下为 3。契约不同的运行器会被拒绝：
-> 请让运行器与应用保持同一版本，并同时升级二者。只要契约保持不变，较旧 7 版本的运行器仍可继续工作
-> （参见 [契约](rte/images.html#the-contract)）。
+> **应用和运行器使用相同的契约** 应用解析作业的凭据，并以只有该运行器能打开的密封形式交给它，二者必须使用相同的契约：从 7.3.0 起，套接字模式下为 3。契约不同的运行器会被拒绝：请让运行器与应用保持同一版本，并同时升级二者。只要契约保持不变，较旧 7 版本的运行器仍可继续工作（参见 [契约](rte/images.html#the-contract)）。
 
 
 ### RTE 镜像包含什么
@@ -151,8 +145,7 @@ runners:
 
 从 6.5（ansible 12 搭配 ansible-core 2.19）迁移时，以下内容也会对您的 playbook 产生影响：
 
-- **ansible-core 2.21：** 请阅读 2.20 和 2.21 的
-  [移植指南](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)。
+- **ansible-core 2.21：** 请阅读 2.20 和 2.21 的 [移植指南](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)。
 - **Python 3.14：** 运行时环境镜像都运行 python 3.14。
 - **不再有 `boto`：** 旧的 `boto` 2 库已被移除。`amazon.aws` collection 使用已包含在内的 `boto3`。
 
@@ -168,11 +161,8 @@ runners:
 
 应用和 RTE 镜像以用户 `node`（uid 1000）而不是 root 运行，其主目录为 `/home/node`：
 
-- **把卷的所有权交给 uid 1000，执行一次即可。** 对于持久化卷和 ssh 卷，运行
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`；对于主机文件夹，运行 `sudo chown -R 1000:1000 <folder>`。
-  在 Kubernetes 上，设置 `fsGroup: 1000`。
-- **把 ssh 文件夹挂载到 `/home/node/.ssh`**，而不是 `/root/.ssh`。如果您把
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) 设为了 `/root`，请删除它或改为 `/home/node`。
+- **把卷的所有权交给 uid 1000，执行一次即可。** 对于持久化卷和 ssh 卷，运行 `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`；对于主机文件夹，运行 `sudo chown -R 1000:1000 <folder>`。在 Kubernetes 上，设置 `fsGroup: 1000`。
+- **把 ssh 文件夹挂载到 `/home/node/.ssh`**，而不是 `/root/.ssh`。如果您把 [`HOME_PATH`](customization/paths.html#env_HOME_PATH) 设为了 `/root`，请删除它或改为 `/home/node`。
 - **基于 RTE 层构建的您自己的 RTE 镜像** 在安装时切换到 `USER root`，最后再切换回 `USER node`。
 
 
@@ -180,10 +170,8 @@ runners:
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) 现在默认为 `enforce`（6.5：`off`）。每次启动，无论来自浏览器还是来自 `POST /api/v2/job`，都会按照表单的规则进行检查，作业使用服务器根据检查过的值构建的 extravars 和凭据运行。
 
-- **REST 调用方必须发送 `rawFormData`**，即浏览器发送的原始字段值。只带
-  `extravars` 的启动会被拒绝，因为其值无法检查。
-- **要先查看哪些会被拒绝**，请设置 `LAUNCH_VALIDATION=log` 并阅读日志中的警告。`off` 会恢复
-  6.5 的行为。
+- **REST 调用方必须发送 `rawFormData`**，即浏览器发送的原始字段值。只带 `extravars` 的启动会被拒绝，因为其值无法检查。
+- **要先查看哪些会被拒绝**，请设置 `LAUNCH_VALIDATION=log` 并阅读日志中的警告。`off` 会恢复6.5 的行为。
 
 详情参见 [运行验证](launch-validation/)。
 
@@ -198,10 +186,8 @@ playbook 不再继承 AnsibleForms 自己读取的环境变量：`ENCRYPTION_SEC
 
 拥有设置访问权限的用户不再能完全控制谁是管理员以及凭据流向何处：
 
-- **运行器：** 只有 admin 角色才能添加、修改或删除运行器，因为运行器会收到它所运行作业的
-  凭据。拥有设置访问权限的用户仍然可以查看和测试运行器。
-- **管理员账户和组：** 只有 admin 角色才能授予管理员权限。没有它的用户不能把账户放入 admin 角色
-  所指定的组中，也不能修改、重置或删除管理员账户或此类组。
+- **运行器：** 只有 admin 角色才能添加、修改或删除运行器，因为运行器会收到它所运行作业的凭据。拥有设置访问权限的用户仍然可以查看和测试运行器。
+- **管理员账户和组：** 只有 admin 角色才能授予管理员权限。没有它的用户不能把账户放入 admin 角色所指定的组中，也不能修改、重置或删除管理员账户或此类组。
 - **角色：** 没有 admin 角色的设计人员不能修改角色。角色不同的保存或恢复会被拒绝。
 
 请把 admin 角色授予负责管理运行器、管理员和角色的人。
@@ -223,8 +209,7 @@ playbook 不再继承 AnsibleForms 自己读取的环境变量：`ENCRYPTION_SEC
 Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Connect，其他租户的用户无法登录。没有租户 ID，或租户为 `common`、`organizations` 或 `consumers` 的提供方会被拒绝。
 
 - **在 SSO 提供方上设置租户 ID**：目录（租户）ID，即一个 GUID，或者租户的域名。
-- **授予 Graph 权限：** 登录时会请求 `openid profile email User.Read GroupMember.Read.All`。请为应用
-  注册授予委托的 Microsoft Graph 权限 `User.Read` 和 `GroupMember.Read.All`，并获得管理员同意。
+- **授予 Graph 权限：** 登录时会请求 `openid profile email User.Read GroupMember.Read.All`。请为应用注册授予委托的 Microsoft Graph 权限 `User.Read` 和 `GroupMember.Read.All`，并获得管理员同意。
 - **在角色中优先使用组 ID：** 以 `azuread/<object id>`（从 7.3.0 起为 `entraid/<object id>`）指定组，而不是使用其显示名称。
 
 设置方法参见 [Entra ID](authentication/entra-id.html)。
@@ -241,8 +226,7 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 
 7 中还有两项内容被移除，在 6.5 上无需做任何事：
 
-- **AWX 和 AAP 连接：** `awx` 表、`/api/v2/awx` 和 A.A.P. 页面已被移除。升级会把每个 AWX 或
-  AAP 连接迁移到 **连接 → 运行器**，作为 `awx` 类型的运行器，带有 `awx:` 的表单可以继续工作。
+- **AWX 和 AAP 连接：** `awx` 表、`/api/v2/awx` 和 A.A.P. 页面已被移除。升级会把每个 AWX 或AAP 连接迁移到 **连接 → 运行器**，作为 `awx` 类型的运行器，带有 `awx:` 的表单可以继续工作。
 - **`NAV_HOME_LABEL` 和 `NAV_HOME_ICON`：** 不再读取。页眉的第一个链接始终是表单。
 
 ### 在 7 中弃用，在 8 中移除

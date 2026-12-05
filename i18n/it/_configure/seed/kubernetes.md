@@ -75,12 +75,7 @@ spec:
 ```
 
 {: .note }
-> **Un solo pod, con `AF_ROLE` non impostato.** Questo pod esegue l'app web e il worker in un solo processo. Le pianificazioni, il backup
-> notturno e il resto del lavoro in background girano solo nel processo che detiene il lock del worker nel database, il blocco
-> del designer è una tabella del database, e i playbook girano su un [runner](../rte/runner/), non in questo pod. Mantieni comunque `replicas: 1` con la strategia
-> `Recreate`: in un aggiornamento il nuovo pod attende che il worker applichi le patch allo schema, e il vecchio pod detiene il
-> lock del worker finché non si ferma. Per eseguire più nodi web, suddividili in nodi `AF_ROLE=controller` e un worker, come
-> descrive [Scalabilità](../production/scaling.html).
+> **Un solo pod, con `AF_ROLE` non impostato.** Questo pod esegue l'app web e il worker in un solo processo. Le pianificazioni, il backup notturno e il resto del lavoro in background girano solo nel processo che detiene il lock del worker nel database, il blocco del designer è una tabella del database, e i playbook girano su un [runner](../rte/runner/), non in questo pod. Mantieni comunque `replicas: 1` con la strategia `Recreate`: in un aggiornamento il nuovo pod attende che il worker applichi le patch allo schema, e il vecchio pod detiene il lock del worker finché non si ferma. Per eseguire più nodi web, suddividili in nodi `AF_ROLE=controller` e un worker, come descrive [Scalabilità](../production/scaling.html).
 
 `ENCRYPTION_SECRET` deve essere impostato prima di inserire qualsiasi credenziale. Una volta che le credenziali arrivano dal seed, il database è di fatto una cache, quindi ruotarlo significa riapplicare il seed invece di reinserire tutto a mano.
 

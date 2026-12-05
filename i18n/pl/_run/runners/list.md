@@ -73,10 +73,8 @@ Wyłączony runner zostaje na liście ze swoimi ustawieniami, ale nie trafia do 
 
 Od wersji 7.3.0 runner AnsibleForms w trybie gniazda (`outbound` lub `inbound`), którego kontroler jeszcze nie zna, prosi o dołączenie. Zgłasza się z własnym `RTE_TOKEN` i swoim `RTE_NAME`: runner wychodzący przy pierwszym połączeniu z kontrolerem, przychodzący w swoim jednym wywołaniu rejestracji. Bez tokenu dołączenia kontroler wtedy:
 
-1. Zapisuje `RTE_TOKEN` runnera w nowym poświadczeniu typu AnsibleForms o nazwie `<name>-rte` (z dodaną liczbą, gdy ta nazwa jest zajęta),
-   a dla runnera przychodzącego także jego adres, `RTE_URL`
-2. Dodaje runner nazwany według `RTE_NAME`, typu AnsibleForms, w jego trybie, logujący się tym poświadczeniem, oznaczony jako **Czeka na
-   zatwierdzenie** i wyłączony. Jego opis podaje host, z którego przyszła prośba
+1. Zapisuje `RTE_TOKEN` runnera w nowym poświadczeniu typu AnsibleForms o nazwie `<name>-rte` (z dodaną liczbą, gdy ta nazwa jest zajęta), a dla runnera przychodzącego także jego adres, `RTE_URL`
+2. Dodaje runner nazwany według `RTE_NAME`, typu AnsibleForms, w jego trybie, logujący się tym poświadczeniem, oznaczony jako **Czeka na zatwierdzenie** i wyłączony. Jego opis podaje host, z którego przyszła prośba
 
 Runner wychodzący pozostaje połączony, gdy czeka, ale nie dostaje żadnych zadań. Kontroler nie łączy się z przychodzącym, dopóki nie zostanie zatwierdzony. Oba zapisują w dzienniku, że czekają na zatwierdzenie przez admina w **Połączenia > Runnery**, z odciskiem swojego tokenu.
 

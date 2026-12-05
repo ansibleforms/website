@@ -30,9 +30,7 @@ Das Attribut `expression` gibt es bei mehreren Feldtypen:
 - Feld `html`: um seinen HTML-Inhalt aufzubauen
 - Felder `yaml` und `list`: um ihre Daten zu füllen
 
-JavaScript-Ausdrücke werden entweder auf der **Serverseite** (Standard) oder auf der **Clientseite** ausgewertet, je nach der Feldeigenschaft `runLocal`.
-Ein `html`-Feld sowie die Feldtypen `local`, `local_out` und `credential` führen ihren Ausdruck immer im Browser aus, egal was
-`runLocal` sagt.
+JavaScript-Ausdrücke werden entweder auf der **Serverseite** (Standard) oder auf der **Clientseite** ausgewertet, je nach der Feldeigenschaft `runLocal`. Ein `html`-Feld sowie die Feldtypen `local`, `local_out` und `credential` führen ihren Ausdruck immer im Browser aus, egal was `runLocal` sagt.
 
 - **Auf der Serverseite** (`runLocal: false`, der Standard): vordefinierte Funktionen, die Daten aus APIs, Dateien und Datenbanken abrufen.
 - **Auf der Clientseite** (`runLocal: true`): Der Code nutzt die volle JavaScript-Engine in der Sandbox des Browsers für Berechnungen, Umformungen und Bearbeitungen.
@@ -43,12 +41,10 @@ Ein `html`-Feld sowie die Feldtypen `local`, `local_out` und `credential` führe
 
 Da Ausdrücke mit der JavaScript-Funktion `eval` ausgewertet werden, ist Code-Injection ein mögliches Risiko:
 
-- **Serverseitige Ausdrücke** durchlaufen zuerst einen Sanitizer: Jeder Aufruf muss eine `fn.`- oder `fnc.`-Funktion sein, und mehrere Zeilen,
-  `;`, Template-Literale, `process.env` und die Wege aus `eval` heraus (`import`, `require`, `constructor`, ...) werden abgelehnt.
+- **Serverseitige Ausdrücke** durchlaufen zuerst einen Sanitizer: Jeder Aufruf muss eine `fn.`- oder `fnc.`-Funktion sein, und mehrere Zeilen, `;`, Template-Literale, `process.env` und die Wege aus `eval` heraus (`import`, `require`, `constructor`, ...) werden abgelehnt.
 - **Clientseitige Ausdrücke** werden in der Sandbox des Browsers ausgewertet und können als sicher gelten.
 
-Wie streng der Sanitizer ist, hängt von
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) ab:
+Wie streng der Sanitizer ist, hängt von [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) ab:
 
 | Wert | Serverseitige Ausdrücke |
 |---|---|

@@ -53,10 +53,8 @@ Un nombre de archivo solo también se encuentra en una subcarpeta, cuando solo u
 Un trabajo de workflow se ejecuta en el servidor de AnsibleForms, y cada nodo de playbook se ejecuta como un trabajo propio, hijo del trabajo del workflow igual que los pasos de un formulario de varios pasos: un playbook del diseñador en un runner de AnsibleForms o, para un nodo con un `runner:`, la plantilla o el job de ese runner en AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (consulta [Dónde se ejecuta un nodo](designer.html#where-a-node-runs)). La página del trabajo dibuja el workflow en directo: cada nodo coloreado según su estado, los enlaces que se dispararon y los nodos que no se ejecutarán. Los datos de la parte superior nombran el workflow en lugar de un playbook.
 
 - **Haz clic en un nodo** que haya terminado para abrir su salida en un diálogo.
-- **La salida** contiene la salida de cada nodo bajo un encabezado `WORKFLOW NODE [identifier] (status)`, en el orden en que terminaron
-  los nodos.
-- **Mostrar variables extra** y **Mostrar artefactos**, en el encabezado de cada nodo en la salida y en el diálogo que se abre desde el grafo,
-  muestran las extravars y los artefactos propios de ese nodo (`{}` si no tiene), en JSON o YAML, con un botón Copiar.
+- **La salida** contiene la salida de cada nodo bajo un encabezado `WORKFLOW NODE [identifier] (status)`, en el orden en que terminaron los nodos.
+- **Mostrar variables extra** y **Mostrar artefactos**, en el encabezado de cada nodo en la salida y en el diálogo que se abre desde el grafo, muestran las extravars y los artefactos propios de ese nodo (`{}` si no tiene), en JSON o YAML, con un botón Copiar.
 
 Las extravars de un nodo contienen lo que le transmitieron los nodos anteriores, y sus artefactos lo que su playbook recogió con `set_stats`. Los dos botones siguen las [opciones de rol](../repositories/roles.html#role-options) `showExtravars` y `showArtifacts`. Los mismos datos se obtienen con `GET /api/v2/job/{id}/node/{nodeId}`, para cualquiera que pueda ver el trabajo.
 
@@ -89,12 +87,10 @@ Un formulario de workflow sin `approval` también retiene el trabajo en un nodo 
 
 Desde 7.7.0 un trabajo de workflow fallido se puede relanzar desde su nodo fallido, conservando los nodos que terminaron bien. **Relanzar trabajo** en la página del trabajo tiene entonces un desplegable con **Desde el primer nodo**, el relanzamiento completo, y **Desde el nodo fallido**. El trabajo nuevo pasa por la misma aprobación, validación de lanzamiento y permisos que cualquier [relanzamiento](../jobs/actions.html#relaunch-a-job):
 
-- **Los nodos que terminaron bien** no ejecutan nada. El grafo los muestra atenuados, *de la ejecución anterior*, y la salida tiene un
-  encabezado `WORKFLOW NODE [identifier] (successful) #n carried over` para cada uno, sin salida de nodo que abrir.
+- **Los nodos que terminaron bien** no ejecutan nada. El grafo los muestra atenuados, *de la ejecución anterior*, y la salida tiene un encabezado `WORKFLOW NODE [identifier] (successful) #n carried over` para cada uno, sin salida de nodo que abrir.
 - **Lo que pasaron** sigue llegando a los nodos de después: sus artefactos de `set_stats` se guardan con el trabajo y se transmiten.
 - **La ejecución empieza** en el nodo o nodos fallidos, y sigue por los enlaces del workflow como lo haría una primera ejecución.
-- **La página del trabajo** muestra **relanzamiento de #N**, con *nodo fallido* al lado, y su salida empieza con
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **La página del trabajo** muestra **relanzamiento de #N**, con *nodo fallido* al lado, y su salida empieza con `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Un trabajo de workflow de AnsibleForms ofrece **Desde el nodo fallido** solo cuando se cumple cada una de estas condiciones; si no, **Relanzar trabajo** es el botón simple:
 

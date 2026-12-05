@@ -30,5 +30,4 @@ Jedes Thema hat eine eigene Seite:
 | [HTTPS](https.html) | Wo TLS endet, HTTPS aus der Anwendung bereitstellen und das Beispielzertifikat ersetzen |
 | [Geheimnisse und Verschlüsselung](secrets.html) | `ENCRYPTION_SECRET`, `ACCESS_TOKEN_SECRET` und Token-Laufzeiten |
 
-Verwandte Seiten: [Authentifizierung](../authentication/) für Anmeldemethoden, [Startvalidierung](../launch-validation/) für
-serverseitige Prüfungen jedes Starts und die [Sicherheitsvariablen](../customization/security.html).
+Verwandte Seiten: [Authentifizierung](../authentication/) für Anmeldemethoden, [Startvalidierung](../launch-validation/) für serverseitige Prüfungen jedes Starts und die [Sicherheitsvariablen](../customization/security.html).

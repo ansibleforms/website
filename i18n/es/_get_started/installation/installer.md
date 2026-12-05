@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 El script:
 
 1. Comprueba que el servidor ejecuta Linux en amd64 o arm64, y encuentra `curl` o `wget` y `sha256sum`
-2. Descarga `ansibleforms-installer_linux_<arch>` de la última versión de
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), o de la versión que indique `AF_INSTALLER_VERSION`
+2. Descarga `ansibleforms-installer_linux_<arch>` de la última versión de [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), o de la versión que indique `AF_INSTALLER_VERSION`
 3. Lo comprueba contra el `checksums.txt` de la versión, y no usa ninguna descarga cuyo checksum no coincida
-4. Lo guarda como `ansibleforms-installer`, en `/usr/local/bin` para root y en `~/.local/bin` en otro caso, para las actualizaciones y copias de seguridad posteriores.
-   Con sudo, ejecútalo por su ruta completa: el `secure_path` de sudo, como en los sistemas Red Hat, a menudo deja fuera `/usr/local/bin`
+4. Lo guarda como `ansibleforms-installer`, en `/usr/local/bin` para root y en `~/.local/bin` en otro caso, para las actualizaciones y copias de seguridad posteriores. Con sudo, ejecútalo por su ruta completa: el `secure_path` de sudo, como en los sistemas Red Hat, a menudo deja fuera `/usr/local/bin`
 5. Lo arranca con los flags indicados, leyendo el teclado desde el terminal aunque el script haya llegado por una tubería
 
 Sin terminal, como en un job de CI, el instalador se ejecuta de forma desatendida (consulta [Desatendido](#unattended)).
@@ -393,14 +391,11 @@ Un Runner ejecuta la misma versión que su AnsibleForms: actualiza primero Ansib
 
 Un Runner de la 7.2 se ejecuta en modo base de datos, obsoleto desde la 7.3.0: su runner de Node contiene los ajustes de base de datos de AnsibleForms. El instalador lo encuentra (consulta [Una instalación existente](#an-existing-installation)), y su actualización lo pasa a un modo socket con el mismo runner:
 
-1. Lee el nombre (`RTE_NAME`) y el token (`RTE_TOKEN`) del runner del contenedor antiguo. Cuando el runner antiguo no se registró por sí mismo
-   (`RTE_REGISTER=0`), escribes el nombre que tiene su runner en **Conexiones > Runners**
+1. Lee el nombre (`RTE_NAME`) y el token (`RTE_TOKEN`) del runner del contenedor antiguo. Cuando el runner antiguo no se registró por sí mismo (`RTE_REGISTER=0`), escribes el nombre que tiene su runner en **Conexiones > Runners**
 2. Pregunta la dirección de la aplicación y el modo, **saliente** por defecto o entrante, y en entrante el puerto y la dirección de este servidor
 3. Muestra el plan y después hace una copia del archivo compose y del `.env` antiguos en `installer-backups`
-4. Escribe la estructura de Runner del instalador sin los ajustes `DB_*`. Conserva los ajustes que no escribe él mismo, como
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, los proxies y la zona horaria
-5. Arranca el runner nuevo, el runner de AnsibleForms, junto al antiguo. El runner nuevo inicia sesión con el propio token del runner, y AnsibleForms pasa el runner al
-   nuevo modo por sí mismo, **sin aprobación**: sus trabajos y los formularios que lo nombran no cambian
+4. Escribe la estructura de Runner del instalador sin los ajustes `DB_*`. Conserva los ajustes que no escribe él mismo, como `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, los proxies y la zona horaria
+5. Arranca el runner nuevo, el runner de AnsibleForms, junto al antiguo. El runner nuevo inicia sesión con el propio token del runner, y AnsibleForms pasa el runner al nuevo modo por sí mismo, **sin aprobación**: sus trabajos y los formularios que lo nombran no cambian
 6. Cuando el runner nuevo está conectado, el contenedor antiguo se detiene y se elimina
 
 Un Runner entrante sirve HTTPS con un certificado fijado, como uno nuevo (consulta [Un Runner](#a-runner)), y el instalador imprime la huella de su certificado. Cuando el runner antiguo ocupa el puerto que necesita el nuevo, se detiene primero, así que el Runner está desconectado hasta que el nuevo se conecta. En saliente, el runner nuevo toma un puerto libre en `127.0.0.1` y se ejecuta junto al antiguo sin interrupción.

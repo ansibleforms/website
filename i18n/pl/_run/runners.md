@@ -49,11 +49,8 @@ Formularz `workflow` lub `subform` nie ma własnego runnera: każdy węzeł [wor
 
 Formularz wybiera runner na jeden z dwóch sposobów:
 
-- **Po nazwie**: `runner: <name>` w formularzu, w węźle workflow lub w kroku przestarzałego formularza multistep (także w
-  ustawieniach formularza w projektancie). Runner musi być typu, którego potrzebuje formularz, inaczej zadanie kończy się błędem. Starsze `awx: <name>`
-  nadal działa, zapisuje w dzienniku ostrzeżenie o przestarzałości i zniknie w wersji 8.
-- **Jako domyślny**: formularz, który nie wskazuje runnera, działa na domyślnym runnerze swojego typu. Bez niego zadanie kończy się błędem
-  z komunikatem, który mówi, jakiego typu runner trzeba dodać.
+- **Po nazwie**: `runner: <name>` w formularzu, w węźle workflow lub w kroku przestarzałego formularza multistep (także w ustawieniach formularza w projektancie). Runner musi być typu, którego potrzebuje formularz, inaczej zadanie kończy się błędem. Starsze `awx: <name>` nadal działa, zapisuje w dzienniku ostrzeżenie o przestarzałości i zniknie w wersji 8.
+- **Jako domyślny**: formularz, który nie wskazuje runnera, działa na domyślnym runnerze swojego typu. Bez niego zadanie kończy się błędem z komunikatem, który mówi, jakiego typu runner trzeba dodać.
 
 Runner wyłączony w **Połączenia > Runnery** nie dostaje żadnych zadań, ani po nazwie, ani jako domyślny: zadanie kończy się błędem z prośbą o jego włączenie lub wskazanie innego runnera (zobacz [Domyślny i Włączony](runners/list.html#default-and-enabled)).
 

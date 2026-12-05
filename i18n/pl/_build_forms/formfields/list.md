@@ -244,9 +244,7 @@ Od wersji 7.6.0 lista wskazuje w `readonlyColumns` pola podformularza, które wi
     - city
 ```
 
-Edycja istniejącego wiersza pokazuje te pola z kłódką, wyłączone, a wiersz zachowuje ich wartości; nowy wiersz wypełnia je jak każde
-inne pole, a walidacja nadal obowiązuje. Właściwość jest ustawiana na liście, nie w podformularzu, więc ten sam podformularz może być
-tylko do odczytu w jednej liście i edytowalny w innej. Zastępuje ona `readonlyColumns` dawnego pola `table`.
+Edycja istniejącego wiersza pokazuje te pola z kłódką, wyłączone, a wiersz zachowuje ich wartości; nowy wiersz wypełnia je jak każde inne pole, a walidacja nadal obowiązuje. Właściwość jest ustawiana na liście, nie w podformularzu, więc ten sam podformularz może być tylko do odczytu w jednej liście i edytowalny w innej. Zastępuje ona `readonlyColumns` dawnego pola `table`.
 
 ### Wstępne wypełnianie wierszy
 
@@ -304,8 +302,7 @@ Wiersze ładowane z zapytania do bazy danych:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` wskazuje [bazę danych](../databases.html) z **Połączenia > Bazy danych** (od wersji 7.5.0), a w przeciwnym razie poświadczenie typu
-baza danych, jak dotąd (zobacz [Bazy danych w formularzach](../databases/in-forms.html)).
+`dbConfig` wskazuje [bazę danych](../databases.html) z **Połączenia > Bazy danych** (od wersji 7.5.0), a w przeciwnym razie poświadczenie typu baza danych, jak dotąd (zobacz [Bazy danych w formularzach](../databases/in-forms.html)).
 
 #### Z wyrażenia lokalnego (`runLocal`)
 

@@ -17,8 +17,7 @@ Come vengono validati i campi file
 
 ---
 
-Un campo file non si fida mai di ciò che la richiesta di avvio dice su un file. La validazione all'avvio controlla il file stesso, sul
-disco del server.
+Un campo file non si fida mai di ciò che la richiesta di avvio dice su un file. La validazione all'avvio controlla il file stesso, sul disco del server.
 
 ---
 
@@ -59,5 +58,4 @@ Le regole di un campo file vengono controllate sul caricamento reale, con le dim
     description: Upload a .bin firmware image
 ```
 
-`minSize` e `maxSize` confrontano la dimensione reale del file, e `regex` il suo nome. Indipendentemente da qualsiasi modulo,
-`UPLOAD_MAX_GB` limita la dimensione di un singolo caricamento (10 GB per impostazione predefinita).
+`minSize` e `maxSize` confrontano la dimensione reale del file, e `regex` il suo nome. Indipendentemente da qualsiasi modulo, `UPLOAD_MAX_GB` limita la dimensione di un singolo caricamento (10 GB per impostazione predefinita).

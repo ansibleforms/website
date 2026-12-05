@@ -49,16 +49,10 @@ Quando os segredos guardados foram cifrados com uma chave que não é nenhuma da
 
 Um início de sessão devolve um access token de curta duração e um refresh token mais longo, que o navegador usa para obter um novo par:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` por predefinição. Mais curto
-  limita o uso de um token intercetado.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` por
-  predefinição. É quanto tempo um navegador inativo fica com sessão iniciada.
-* A opção de função `allowApiTokens` deixa um utilizador pedir um token de API válido durante um número de dias, e
-  `extendedTokenExpiration` acrescenta um que nunca expira. Conceda-as só a funções que precisem de acesso à API a partir de scripts.
-  Na [página de perfil](../profile/api-token.html), um token é criado a partir de uma sessão de navegador que iniciou sessão há no máximo 10 minutos,
-  e nunca a partir de outro token de API. Um token que nunca expira dura 50 anos, e os eventos abaixo continuam a terminá-lo.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` por predefinição. O máximo que um token de API
-  dura: um pedido mais longo é reduzido a este valor.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` por predefinição. Mais curto limita o uso de um token intercetado.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` por predefinição. É quanto tempo um navegador inativo fica com sessão iniciada.
+* A opção de função `allowApiTokens` deixa um utilizador pedir um token de API válido durante um número de dias, e `extendedTokenExpiration` acrescenta um que nunca expira. Conceda-as só a funções que precisem de acesso à API a partir de scripts. Na [página de perfil](../profile/api-token.html), um token é criado a partir de uma sessão de navegador que iniciou sessão há no máximo 10 minutos, e nunca a partir de outro token de API. Um token que nunca expira dura 50 anos, e os eventos abaixo continuam a terminá-lo.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` por predefinição. O máximo que um token de API dura: um pedido mais longo é reduzido a este valor.
 
 Um token é um JWT assinado, mas o servidor mantém também uma lista de tokens revogados, partilhada por todos os nós da aplicação, para que um token possa terminar antes de expirar:
 

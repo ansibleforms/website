@@ -21,8 +21,7 @@ Build AnsibleForms from source and run it with Node.js
 The repository holds two Node.js applications, and a build combines them into one:
 
 * **client** : the web interface, written in Vue 3 and built into static files with Vite
-* **server** : the API, written in Express. It hands the jobs to runners, connects to the database and serves the built client.
-  Started with `AF_ROLE=rte`, the same server is the [Node runner](../rte/run.html), which runs the playbooks
+* **server** : the API, written in Express. It hands the jobs to runners, connects to the database and serves the built client. Started with `AF_ROLE=rte`, the same server is the [Node runner](../rte/run.html), which runs the playbooks
 
 Only the client is built; its output goes into the server's `views` folder, as in the [Docker image](https://github.com/ansibleforms/ansibleforms/blob/main/Dockerfile).
 
@@ -37,8 +36,7 @@ Building and running from source requires solid Linux skills and some knowledge 
 * **OpenSSH client**, for git over SSH, and **sshpass**, for playbooks that connect with an SSH password
 * **MariaDB client** (`mariadb`, `mariadb-dump`), for backups and restores, also with a MySQL server
 * **MySQL 8+ or MariaDB**, reachable from the server
-* **Ansible**, for the Node runner's process that runs the playbooks (`ansible-playbook` on its path). The app process itself
-  needs no Ansible and no Python, and with only template forms (AWX, AAP, Ascender and the others) you need no Node runner
+* **Ansible**, for the Node runner's process that runs the playbooks (`ansible-playbook` on its path). The app process itself needs no Ansible and no Python, and with only template forms (AWX, AAP, Ascender and the others) you need no Node runner
 
 Install them for your distribution:
 

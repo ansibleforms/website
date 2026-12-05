@@ -35,7 +35,6 @@ Ogni accettazione viene registrata per l'utente e la versione, e la scheda **Acc
 
 Dalla 7.3.0 si può chiedere a utenti scelti di accettare di nuovo una versione, senza chiederlo a tutti.
 
-**Richiedi di nuovo** nel menu di una riga, o sulle righe spuntate nella lista, cancella quelle accettazioni dopo una conferma: quegli utenti ricevono di nuovo il
-disclaimer alla loro richiesta successiva, senza dover accedere di nuovo. La lista si può anche esportare, come ogni tabella.
+**Richiedi di nuovo** nel menu di una riga, o sulle righe spuntate nella lista, cancella quelle accettazioni dopo una conferma: quegli utenti ricevono di nuovo il disclaimer alla loro richiesta successiva, senza dover accedere di nuovo. La lista si può anche esportare, come ogni tabella.
 
 Il [log di audit](../production/logs.html#audit-trail) registra anche ogni accettazione, ogni rifiuto e ogni modifica del disclaimer.

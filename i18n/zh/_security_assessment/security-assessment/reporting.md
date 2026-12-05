@@ -21,9 +21,7 @@ translated_from: 1072e7c6c898e95612441e4cc900dec89a5948d5
 AnsibleForms 保管着凭据和 vault 令牌，因此切勿在公开 issue 中报告安全问题：
 
 1. 打开 **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**：这是只有维护者能看到的私密公告。
-2. 如果您无法使用该页面，请打开一个普通 issue，只说明您有一份安全报告，并请求
-   一个私密渠道：不要写细节、复现步骤或版本号。维护者会打开一个私密公告并
-   邀请您加入。
+2. 如果您无法使用该页面，请打开一个普通 issue，只说明您有一份安全报告，并请求一个私密渠道：不要写细节、复现步骤或版本号。维护者会打开一个私密公告并邀请您加入。
 
 完整的政策见仓库的 [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md)。
 

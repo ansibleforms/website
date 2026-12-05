@@ -49,11 +49,8 @@ Um formulário `workflow` ou `subform` não tem runner próprio: cada nó de um 
 
 Um formulário escolhe o seu runner de uma de duas formas:
 
-- **Pelo nome**: `runner: <name>` no formulário, num nó de workflow, ou num passo de um multistep obsoleto (também nas
-  definições do formulário no designer). O runner tem de ser do tipo de que o formulário precisa, ou a tarefa falha. O antigo `awx: <name>`
-  continua a funcionar, regista um aviso de obsolescência, e desaparece na 8.
-- **Como predefinido**: um formulário que não nomeia nenhum runner corre no runner predefinido do seu tipo. Sem nenhum, a tarefa falha
-  com uma mensagem que diz que tipo de runner adicionar.
+- **Pelo nome**: `runner: <name>` no formulário, num nó de workflow, ou num passo de um multistep obsoleto (também nas definições do formulário no designer). O runner tem de ser do tipo de que o formulário precisa, ou a tarefa falha. O antigo `awx: <name>` continua a funcionar, regista um aviso de obsolescência, e desaparece na 8.
+- **Como predefinido**: um formulário que não nomeia nenhum runner corre no runner predefinido do seu tipo. Sem nenhum, a tarefa falha com uma mensagem que diz que tipo de runner adicionar.
 
 Um runner desativado em **Ligações > Runners** não recebe nenhuma tarefa, nem pelo nome nem como predefinido: a tarefa falha e diz para o ativar ou para nomear outro runner (consulte [Predefinido e Ativado](runners/list.html#default-and-enabled)).
 

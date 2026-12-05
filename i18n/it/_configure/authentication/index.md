@@ -40,10 +40,8 @@ Le integrazioni che hanno i token dei loro utenti da un provider OpenID Connect 
 
 La pagina di accesso ha un modulo con nome utente e password, più un pulsante per ogni provider di single sign-on abilitato:
 
-- **Nome utente e password** vengono verificati prima sugli utenti locali. Solo quando nessun utente locale ha quel nome, e LDAP
-  è abilitato, si prova la directory. Un utente locale con la password sbagliata viene rifiutato senza interpellare LDAP.
-- **I pulsanti Entra ID e OpenID** compaiono sotto **Accedi** quando un provider di quel tipo è abilitato. Mandano il browser
-  al provider e poi indietro; nessuna password arriva ad AnsibleForms.
+- **Nome utente e password** vengono verificati prima sugli utenti locali. Solo quando nessun utente locale ha quel nome, e LDAP è abilitato, si prova la directory. Un utente locale con la password sbagliata viene rifiutato senza interpellare LDAP.
+- **I pulsanti Entra ID e OpenID** compaiono sotto **Accedi** quando un provider di quel tipo è abilitato. Mandano il browser al provider e poi indietro; nessuna password arriva ad AnsibleForms.
 
 Si possono abilitare un solo provider Entra ID e un solo provider OIDC alla volta: abilitarne uno disattiva gli altri del suo tipo. Un accesso con nome utente e password non riuscito mostra sempre lo stesso messaggio generico; il motivo è nel log del server e nel log di audit.
 

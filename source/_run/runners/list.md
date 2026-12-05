@@ -72,10 +72,8 @@ A runner turned off stays listed with its settings, but no job goes to it, its t
 
 Since 7.3.0, an AnsibleForms runner in a socket mode (`outbound` or `inbound`) that the controller does not know yet asks to join. It calls in with its own `RTE_TOKEN` and its `RTE_NAME`: an outbound runner when it first dials the controller, an inbound one in its one registration call. Without a join token, the controller then:
 
-1. Stores the runner's `RTE_TOKEN` in a new credential of type AnsibleForms named `<name>-rte` (with a number added when that name
-   is taken), and for an inbound runner its address, `RTE_URL`
-2. Adds a runner named after `RTE_NAME`, type AnsibleForms, in its mode, signing in with that credential, marked **Waiting for
-   approval** and turned off. Its description says the host it asked from
+1. Stores the runner's `RTE_TOKEN` in a new credential of type AnsibleForms named `<name>-rte` (with a number added when that name is taken), and for an inbound runner its address, `RTE_URL`
+2. Adds a runner named after `RTE_NAME`, type AnsibleForms, in its mode, signing in with that credential, marked **Waiting for approval** and turned off. Its description says the host it asked from
 
 An outbound runner stays connected while it waits, but gets no job. The controller does not dial an inbound one until it is approved. Both log that they wait for an admin to approve them under **Connections > Runners**, with the fingerprint of their token.
 

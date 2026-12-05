@@ -49,8 +49,7 @@ Todas as páginas e chamadas à API que leem ou alteram dados precisam de um uti
 
 * Os inícios de sessão falhados [bloqueiam a conta](../security/hardening.html#sign-in-limits-and-passwords), e o início de sessão tem limite de pedidos.
 * Um início de sessão devolve um token de acesso assinado válido 30 minutos e um token de atualização válido 24 horas.
-* Os tokens podem ser terminados antes de expirarem: terminar sessão, uma alteração de palavra-passe, um utilizador bloqueado e um token de API revogado terminam-nos
-  em todos os nós ao mesmo tempo, ver [Tokens](../security/secrets.html#tokens).
+* Os tokens podem ser terminados antes de expirarem: terminar sessão, uma alteração de palavra-passe, um utilizador bloqueado e um token de API revogado terminam-nos em todos os nós ao mesmo tempo, ver [Tokens](../security/secrets.html#tokens).
 * O AnsibleForms não tem autenticação multifator própria: use o início de sessão único quando for exigida.
 
 ---
@@ -59,12 +58,9 @@ Todas as páginas e chamadas à API que leem ou alteram dados precisam de um uti
 
 O que um utilizador pode fazer vem das funções dos seus grupos, verificadas pelo servidor em cada pedido:
 
-* As [funções](../repositories/roles.html) são definidas em git ou em **Definições > Acesso > Funções**: que formulários um utilizador vê e que opções tem,
-  como o designer, as páginas de definições ou as tarefas de outros utilizadores.
-* O servidor verifica cada lançamento com as regras do formulário (os seus campos, os seus valores e o acesso do utilizador), incluindo
-  os lançamentos através da API REST, ver [Validação no lançamento](../launch-validation/).
-* A função de administrador executa qualquer playbook por definição. As outras funções só recebem o que lhes é concedido: um utilizador com várias funções só recebe uma
-  opção quando nenhuma dessas funções a recusa, pelo que basta uma função restritiva para a negar.
+* As [funções](../repositories/roles.html) são definidas em git ou em **Definições > Acesso > Funções**: que formulários um utilizador vê e que opções tem, como o designer, as páginas de definições ou as tarefas de outros utilizadores.
+* O servidor verifica cada lançamento com as regras do formulário (os seus campos, os seus valores e o acesso do utilizador), incluindo os lançamentos através da API REST, ver [Validação no lançamento](../launch-validation/).
+* A função de administrador executa qualquer playbook por definição. As outras funções só recebem o que lhes é concedido: um utilizador com várias funções só recebe uma opção quando nenhuma dessas funções a recusa, pelo que basta uma função restritiva para a negar.
 
 ---
 
@@ -72,9 +68,7 @@ O que um utilizador pode fazer vem das funções dos seus grupos, verificadas pe
 
 As palavras-passe, os tokens e as chaves são cifrados antes de serem escritos na base de dados:
 
-* Todos os segredos guardados, as credenciais, a palavra-passe de bind do LDAP, os tokens dos runners, os segredos de cliente do início de sessão único, os endereços de webhook
-  e as chaves de API, são cifrados com AES-256 e um vetor de inicialização aleatório por valor, sob o
-  [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que definir.
+* Todos os segredos guardados, as credenciais, a palavra-passe de bind do LDAP, os tokens dos runners, os segredos de cliente do início de sessão único, os endereços de webhook e as chaves de API, são cifrados com AES-256 e um vetor de inicialização aleatório por valor, sob o [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que definir.
 * Nenhuma chamada à API nem página de definições mostra um segredo guardado, e as cópias de segurança omitem os segredos mestres.
 * Os segredos podem ficar no seu cofre: o [HashiCorp Vault e o CyberArk](../secret-stores/) são lidos quando uma tarefa precisa deles.
 * Os segredos de uma tarefa chegam ao runner selados com AES-256-GCM, sob uma chave derivada do seu token.
@@ -88,8 +82,7 @@ O resto da base de dados, as tarefas, as suas extravars e o seu resultado, é gu
 
 Todas as alterações, e todas as tentativas recusadas, ficam registadas:
 
-* Cada criação, alteração e eliminação, através da interface ou da API, é escrita no registo de auditoria com o utilizador, o seu
-  endereço, a ação, o objeto e o resultado. As recusas e os inícios de sessão também ficam registados, incluindo os falhados.
+* Cada criação, alteração e eliminação, através da interface ou da API, é escrita no registo de auditoria com o utilizador, o seu endereço, a ação, o objeto e o resultado. As recusas e os inícios de sessão também ficam registados, incluindo os falhados.
 * Os valores que se parecem com segredos são ocultados antes de serem escritos.
 * O registo é guardado 365 dias por predefinição, e pode ser copiado para syslog por UDP, TCP ou TLS.
 
@@ -121,10 +114,8 @@ O código que trata os dados introduzidos pelo utilizador evita as injeções cl
 O tráfego de e para o AnsibleForms pode ser cifrado de ponta a ponta:
 
 * A aplicação serve ela própria [HTTPS](../security/https.html), ou fica por trás do seu proxy inverso.
-* Um runner fala com a aplicação através de um WebSocket, `wss://` com um endereço HTTPS, e a aplicação
-  fixa o certificado de um que chegue de fora, ver [Modos](../rte/modes.html).
-* O LDAP, o início de sessão único, os runners, o git, os cofres de segredos e as chamadas REST das expressões verificam o certificado do
-  servidor a que se ligam, a menos que um administrador desligue a verificação para um servidor com um certificado autoassinado.
+* Um runner fala com a aplicação através de um WebSocket, `wss://` com um endereço HTTPS, e a aplicação fixa o certificado de um que chegue de fora, ver [Modos](../rte/modes.html).
+* O LDAP, o início de sessão único, os runners, o git, os cofres de segredos e as chamadas REST das expressões verificam o certificado do servidor a que se ligam, a menos que um administrador desligue a verificação para um servidor com um certificado autoassinado.
 
 ### Ligações de saída
 

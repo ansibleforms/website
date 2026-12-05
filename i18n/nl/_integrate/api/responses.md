@@ -53,8 +53,7 @@ De statuscode vertelt wat er misging:
 | `429` | Te veel verzoeken naar de endpoints voor aanmelden en tokens, of te veel mislukte aanmeldingen (zie [Authenticatie](authentication.html)) |
 | `500` | De server is mislukt; het serverlog bevat de reden |
 
-Bij een job betekent een `409` dat hij in de verkeerde toestand is voor de actie: een job afbreken die niet draait (of waarvan het afbreken al gevraagd is),
-een job opnieuw starten die nog draait, of een job goedkeuren of afwijzen die niet meer op goedkeuring wacht.
+Bij een job betekent een `409` dat hij in de verkeerde toestand is voor de actie: een job afbreken die niet draait (of waarvan het afbreken al gevraagd is), een job opnieuw starten die nog draait, of een job goedkeuren of afwijzen die niet meer op goedkeuring wacht.
 
 ---
 

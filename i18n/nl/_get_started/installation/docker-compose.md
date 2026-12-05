@@ -267,8 +267,7 @@ Zodra de containers draaien, open je AnsibleForms in een browser:
 
 * Open `https://your_ip` (poort 443, zie `WEBAPP_LOCAL_PORT` in het .env-bestand)
 * Meld je aan als `admin` met het `ADMIN_PASSWORD` uit het `.env`-bestand; zolang dat nog de standaardwaarde `AnsibleForms!123` is, kies je een nieuw wachtwoord
-* Controleer onder **Verbindingen > Runners** dat de runner in de lijst staat als `rte`, de standaardrunner, en dat zijn pagina bij
-  **Verbinding** de status **Verbonden** toont
+* Controleer onder **Verbindingen > Runners** dat de runner in de lijst staat als `rte`, de standaardrunner, en dat zijn pagina bij **Verbinding** de status **Verbonden** toont
 * Volgende stappen:
   * Maak formulieren door YAML-bestanden aan de map data/forms/ toe te voegen of met de ingebouwde designer
   * Zet je playbooks in de map data/playbooks/

@@ -16,12 +16,8 @@ Stuur een e-mail of een kanaalbericht wanneer een job eindigt of er iets met hem
 
 De `notifications` van een formulier bepalen wie over zijn jobs hoort, en wanneer:
 
-- **Wie**: `recipients`, e-mailadressen, en `channels`, de namen van
-  [meldingskanalen](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, een webhook). Minstens een
-  van de twee is verplicht.
-- **Wanneer**: `onStatus`, wanneer een job eindigt (`success`, `failed`, `aborted`, `warning` - een job die
-  [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention) -, of `any`), en `onEvent`, wanneer
-  er iets met een job gebeurt (`launch`, `relaunch`, `delete`, `approve`, `reject` of `any`).
+- **Wie**: `recipients`, e-mailadressen, en `channels`, de namen van [meldingskanalen](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, een webhook). Minstens een van de twee is verplicht.
+- **Wanneer**: `onStatus`, wanneer een job eindigt (`success`, `failed`, `aborted`, `warning` - een job die [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention) -, of `any`), en `onEvent`, wanneer er iets met een job gebeurt (`launch`, `relaunch`, `delete`, `approve`, `reject` of `any`).
 
 ```yaml
 notifications:

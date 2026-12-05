@@ -22,8 +22,7 @@ Disegnare un workflow, e provarlo senza eseguire nulla
 
 - **Il pulsante `+`** nella barra degli strumenti crea un file di workflow, con un workflow vuoto da cui partire.
 - **YAML** mostra il file così com'è scritto. I commenti e l'ordine delle chiavi vengono mantenuti anche dalle altre schede.
-- **Visuale** disegna ogni workflow del file come un grafo, con il nome e la descrizione sopra. Un file con due workflow
-  li mostra entrambi, uno sotto l'altro.
+- **Visuale** disegna ogni workflow del file come un grafo, con il nome e la descrizione sopra. Un file con due workflow li mostra entrambi, uno sotto l'altro.
 - **Anteprima** è una prova a vuoto del workflow: vedi [Provarlo](#trying-it-out).
 
 I problemi sono elencati sopra il grafo, ognuno con un link che apre lo YAML alla sua riga: un collegamento a un nodo che non esiste, un ciclo, un playbook, inventario, credenziale, runner o repository che il designer non conosce.
@@ -44,12 +43,8 @@ Il grafo si legge da sinistra a destra, da **START** agli ultimi nodi. Ogni nodo
 
 Un nuovo nodo si aggiunge con un wizard: **Nuovo nodo in caso di successo**, **Nuovo nodo in caso di errore** o **Nuovo nodo sempre** su un nodo esistente, oppure START per il primo.
 
-1. **Cosa esegue**: l'identificatore del nodo, **Esegue** (che tipo di nodo è e, per un nodo playbook, dove gira)
-   e cosa esegue: un playbook o un template o job, un workflow, il nome e il timeout di un'approvazione, o un repository. Vedi
-   [Dove gira un nodo](#where-a-node-runs).
-2. **Come viene eseguito**: le impostazioni di esecuzione: per un nodo playbook il **Repository** da cui gira il suo
-   playbook (con più repository di playbook; **Repository di questo workflow (name)** è quello in cui si trova il file del workflow), l'inventario, le credenziali, il limite, i tag, la verbosità,
-   la modalità check e diff, la condizione (**Gira quando**) e **Valori da** (vedi [il file di workflow](file.html#run-settings)).
+1. **Cosa esegue**: l'identificatore del nodo, **Esegue** (che tipo di nodo è e, per un nodo playbook, dove gira) e cosa esegue: un playbook o un template o job, un workflow, il nome e il timeout di un'approvazione, o un repository. Vedi [Dove gira un nodo](#where-a-node-runs).
+2. **Come viene eseguito**: le impostazioni di esecuzione: per un nodo playbook il **Repository** da cui gira il suo playbook (con più repository di playbook; **Repository di questo workflow (name)** è quello in cui si trova il file del workflow), l'inventario, le credenziali, il limite, i tag, la verbosità, la modalità check e diff, la condizione (**Gira quando**) e **Valori da** (vedi [il file di workflow](file.html#run-settings)).
 3. **Dove va**: il nodo dopo il quale gira, e in quale caso.
 
 **Crea** aggiunge il nodo allo YAML.

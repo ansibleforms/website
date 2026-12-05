@@ -22,9 +22,7 @@ Le Runner sur un hôte de conteneurs, ses jobs dans des conteneurs à côté
 Le Runner démarre un conteneur par job via l'API du moteur, il a donc besoin du socket du moteur et de rien d'autre sur l'hôte.
 
 1. Choisissez-lui un jeton d'au moins 16 caractères comme `RTE_TOKEN` : le contrôleur le garde pour lui une fois qu'il a rejoint.
-2. Facultatif : un [jeton d'adhésion](../../runners/list.html#join-tokens) (`afj_...`) comme `RTE_JOIN_TOKEN` l'approuve
-   aussitôt, la première fois. Sans jeton, un admin l'approuve sous **Connexions > Runners** (voir
-   [Approuver un runner](../../runners/list.html#approving-a-runner)).
+2. Facultatif : un [jeton d'adhésion](../../runners/list.html#join-tokens) (`afj_...`) comme `RTE_JOIN_TOKEN` l'approuve aussitôt, la première fois. Sans jeton, un admin l'approuve sous **Connexions > Runners** (voir [Approuver un runner](../../runners/list.html#approving-a-runner)).
 3. Donnez-lui un nom avec `RTE_NAME` : sans nom, il s'appelle `rte-<hostname>-<port>`, qui change avec le conteneur.
 
 Le conteneur de chaque job exécute l'image que nomme `RTE_IMAGE`, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` par défaut : l'hôte la tire s'il ne l'a pas.

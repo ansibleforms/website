@@ -40,5 +40,4 @@ Po upływie daty zakończenia ogłoszenie jest usuwane: na liście zostają tylk
 
 Od wersji 7.3.0 każde ogłoszenie otwiera się na własnej stronie, pod adresem `/settings/announcements/<id>`, z jedną kartą, **Szczegóły**.
 
-Zawiera treść, typ, daty rozpoczęcia i zakończenia oraz przełącznik **Włączone**, który zapisuje się od razu; pozostałe pola zapisuje się
-przyciskiem **Zapisz**, a **Usuń** usuwa ogłoszenie. Tytuł strony nazywa je pierwszymi znakami jego treści.
+Zawiera treść, typ, daty rozpoczęcia i zakończenia oraz przełącznik **Włączone**, który zapisuje się od razu; pozostałe pola zapisuje się przyciskiem **Zapisz**, a **Usuń** usuwa ogłoszenie. Tytuł strony nazywa je pierwszymi znakami jego treści.

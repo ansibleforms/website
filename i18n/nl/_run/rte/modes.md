@@ -39,15 +39,10 @@ Een runner zonder `RTE_MODE` draait in heel 7.x in databasemodus, en logt bij he
 
 De runner opent de verbinding, dus het werkt vanuit een netwerk dat helemaal geen inkomende verbinding accepteert:
 
-* **De socket** : de runner belt `CONTROLLER_URL` met `/api/v2/rte/socket` erachter, via `wss://` (`ws://` voor een `http://`-adres), met zijn
-  `RTE_TOKEN` en de naam van zijn runner, [`RTE_NAME`](../customization/server.html#env_RTE_NAME). Hij belt opnieuw als de socket wegvalt
-* **De eerste keer** : hij vraagt om lid te worden, en wacht op de goedkeuring van een admin onder **Verbindingen > Runners**, verbonden
-  maar zonder jobs (zie [Vragen om lid te worden](../runners/list.html#asking-to-join)). Een jointoken,
-  [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), keurt hem meteen goed. Vanaf dan meldt hij zich aan met zijn eigen token
-* **Het netwerk** : alleen van de zone van de runner naar de controller, op de poort van de controller, via een proxy als `HTTPS_PROXY` dat zegt. Een reverse
-  proxy voor de controller moet de WebSocket op dat pad doorlaten (zie [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets))
-* **Het certificaat** : het certificaat van de controller wordt gecontroleerd. Noem een private CA met `NODE_EXTRA_CA_CERTS`, of schakel, alleen binnen één vertrouwd
-  netwerk, de controle uit met [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
+* **De socket** : de runner belt `CONTROLLER_URL` met `/api/v2/rte/socket` erachter, via `wss://` (`ws://` voor een `http://`-adres), met zijn `RTE_TOKEN` en de naam van zijn runner, [`RTE_NAME`](../customization/server.html#env_RTE_NAME). Hij belt opnieuw als de socket wegvalt
+* **De eerste keer** : hij vraagt om lid te worden, en wacht op de goedkeuring van een admin onder **Verbindingen > Runners**, verbonden maar zonder jobs (zie [Vragen om lid te worden](../runners/list.html#asking-to-join)). Een jointoken, [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), keurt hem meteen goed. Vanaf dan meldt hij zich aan met zijn eigen token
+* **Het netwerk** : alleen van de zone van de runner naar de controller, op de poort van de controller, via een proxy als `HTTPS_PROXY` dat zegt. Een reverse proxy voor de controller moet de WebSocket op dat pad doorlaten (zie [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets))
+* **Het certificaat** : het certificaat van de controller wordt gecontroleerd. Noem een private CA met `NODE_EXTRA_CA_CERTS`, of schakel, alleen binnen één vertrouwd netwerk, de controle uit met [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **De runner** : die heeft geen adres nodig, dus zijn AnsibleForms-referentie bevat alleen het token
 * **Gereed** : `/ready` antwoordt `503` totdat de socket naar de controller open is
 
@@ -74,11 +69,8 @@ Het Docker Compose-project, de Helm-chart en de controller van het installatiepr
 
 De runner van 7.0 tot en met 7.2: de controller roept zijn API via HTTP aan, en de runner claimt de job in de database, schrijft daar de uitvoer en houdt zijn eigen runnerrij bij, met [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER). [Databasemodus](run.html#database-mode-deprecated) zegt hoe zijn stappen verschillen. Hij werkt nog in 7.x, met een waarschuwing bij elke start, en wordt in 8.0.0 verwijderd. Om zo'n runner naar een socketmodus te verplaatsen, behoud je zijn item onder **Verbindingen > Runners** en zijn token:
 
-1. Een runner van de [configuratie-seed](../seed/): stel daarvoor eerst `rte_mode: outbound` of `rte_mode: inbound` in de seed in (inkomend: met
-   het adres dat de controller belt in de `url` van zijn referentie). De runner kan een item uit de seed niet zelf wijzigen
-2. Stel op de runner `RTE_MODE=outbound` in met `CONTROLLER_URL`, of `RTE_MODE=inbound` (met `CONTROLLER_URL` en `RTE_URL` om zijn ene
-   registratieaanroep te doen), en stel [`RTE_NAME`](../customization/server.html#env_RTE_NAME) in op de naam die zijn runner heeft onder
-   **Verbindingen > Runners**. Behoud zijn `RTE_TOKEN`
+1. Een runner van de [configuratie-seed](../seed/): stel daarvoor eerst `rte_mode: outbound` of `rte_mode: inbound` in de seed in (inkomend: met het adres dat de controller belt in de `url` van zijn referentie). De runner kan een item uit de seed niet zelf wijzigen
+2. Stel op de runner `RTE_MODE=outbound` in met `CONTROLLER_URL`, of `RTE_MODE=inbound` (met `CONTROLLER_URL` en `RTE_URL` om zijn ene registratieaanroep te doen), en stel [`RTE_NAME`](../customization/server.html#env_RTE_NAME) in op de naam die zijn runner heeft onder **Verbindingen > Runners**. Behoud zijn `RTE_TOKEN`
 3. Verwijder `DB_*` en `ENCRYPTION_SECRET` uit zijn omgeving, en `RTE_REGISTER`, dat alleen de databasemodus leest, en herstart hem daarna
 
 Wanneer de bijgewerkte runner zich aanmeldt met de naam en het token van zijn item, verplaatst de controller dat item meteen naar de modus van de runner, zonder goedkeuring, en logt *Runner '&lt;name&gt;' moved from database mode to outbound: its runner signed in with the runner's own token*. Het item is dan geen rij meer die de runner heeft geregistreerd, dus de worker verwijdert het nooit als de oude container niet meer antwoordt. Een runner van de configuratie-seed die nog in databasemodus staat, wordt in plaats daarvan geweigerd, met *runner '&lt;name&gt;' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed ..., then restart this runner*. Gebruik hiervoor geen jointoken: een jointoken wordt geweigerd voor een runner die al is goedgekeurd. Een inkomende runner zonder `CONTROLLER_URL` doet geen aanroep: zet dan zijn **Modus** op **Inkomend** onder **Verbindingen > Runners**, en de controller belt hem. Het [installatieprogramma](../installation/installer.html#a-72-runner) werkt een Runner van 7.2 op deze manier bij.

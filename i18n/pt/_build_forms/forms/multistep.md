@@ -15,8 +15,7 @@ Executar vários playbooks ou templates em sequência a partir de um só formul�
 ---
 
 {: .warning }
-> `multistep` está obsoleto desde a 7 e é removido na 8: use antes um [workflow](workflow.html). Um workflow faz tudo o que
-> um multistep faz, com condições, valores próprios por nó, nós de aprovação e ramos que correm lado a lado.
+> `multistep` está obsoleto desde a 7 e é removido na 8: use antes um [workflow](workflow.html). Um workflow faz tudo o que um multistep faz, com condições, valores próprios por nó, nós de aprovação e ramos que correm lado a lado.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

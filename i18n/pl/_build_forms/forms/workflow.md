@@ -35,8 +35,7 @@ Formularze, które uruchamiają jeden z workflow projektanta
 
 ## Właściwości
 
-Właściwości specyficzne dla `type: workflow`, oprócz [wspólnych właściwości formularzy](common.html). Same pliki workflow
-opisuje sekcja [Workflow](../workflows/).
+Właściwości specyficzne dla `type: workflow`, oprócz [wspólnych właściwości formularzy](common.html). Same pliki workflow opisuje sekcja [Workflow](../workflows/).
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

@@ -20,10 +20,8 @@ Składnia workflow, typy węzłów i ustawienia uruchamiania każdego węzła
 
 Pliki workflow to pliki YAML w lokalnym folderze workflow i w każdym repozytorium używanym do workflowów.
 
-- **Folder lokalny** to [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), domyślnie `workflows` w
-  folderze trwałym.
-- **Repozytorium** z włączonym **Używać do workflowów?** jest odczytywane w całości, więc jego pliki workflow mogą leżeć w dowolnym folderze.
-  Projektant zapisuje je z powrotem do repozytorium, a **Push** wysyła je do repozytorium zdalnego.
+- **Folder lokalny** to [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), domyślnie `workflows` w folderze trwałym.
+- **Repozytorium** z włączonym **Używać do workflowów?** jest odczytywane w całości, więc jego pliki workflow mogą leżeć w dowolnym folderze. Projektant zapisuje je z powrotem do repozytorium, a **Push** wysyła je do repozytorium zdalnego.
 
 Odczytywany jest każdy plik YAML zawierający `controller_workflows` lub `workflow_job_templates`, do sześciu poziomów folderów w głąb, a jeden plik może zawierać kilka workflowów. Formularz wskazuje workflow po jego `name`, więc nazwy muszą być unikalne: gdy dwa workflowy mają tę samą nazwę, zadanie, które go uruchamia, kończy się błędem z informacją, by zmienić nazwę jednego z nich.
 

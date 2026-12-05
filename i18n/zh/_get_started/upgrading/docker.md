@@ -28,8 +28,7 @@ translated_from: ace4676cbdc7bd7672d59ed032f575c676ef55f9
 * 在 **设置 → 备份** 下 **进行备份**。新版本会在首次启动时升级数据库 schema。
 * **阅读 [更新日志](../changelog)** 中从您的版本到新版本之间的各个版本。
 * **要迁移到新的主版本？** 请先遵循 [升级到 v7](../upgrade-7.html)。
-* **从 6.5 升级？** 7 的镜像以 uid 1000 而不是 root 运行：请把您挂载的文件夹交给该用户，执行一次即可，
-  例如 `sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh`。
+* **从 6.5 升级？** 7 的镜像以 uid 1000 而不是 root 运行：请把您挂载的文件夹交给该用户，执行一次即可，例如 `sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh`。
 * **从 7.2 升级？** 运行器有了自己的文件，并由应用主动连接它：先参见 [从 7.2 到 7.3](#from-72-to-73)。
 * **在运行 Node 运行器？** 使用 `ansibleforms-rte-full` 的 `rte` 容器会在[步骤 2](#2-replace-the-containers) 中迁移到 Runner。
 
@@ -39,12 +38,8 @@ translated_from: ace4676cbdc7bd7672d59ed032f575c676ef55f9
 
 在 7.2.0 及之前，Node 运行器读取应用的环境文件（包含数据库设置），并根据 `RTE_URL` 把自己添加为运行器。这就是数据库模式，在 7.3.0 中弃用，并在 8.0.0 中移除。从 7.3.0 起，应用主动连接运行器并保持一条 WebSocket 连接（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)），运行器不再持有任何数据库设置。在执行步骤 2 之前，做一次以下操作：
 
-1. 像 [安装](../installation/docker.html#prepare-the-folders) 时那样创建 `/srv/apps/ansibleforms/rte.env`，内容为
-   `RTE_MODE=inbound`、相同的 `RTE_TOKEN`、`RTE_FILES=local`、`PORT=8000`、`HTTPS=0`、`RTE_IMAGE` 和 `RTE_JOB_MOUNTS`。不要 `DB_*`、`ENCRYPTION_SECRET` 和 `RTE_URL`
-2. 以该模式声明运行器。可以添加安装时的 [配置种子](../seed/)，即包含 AnsibleForms 凭据
-   （`url: http://rte:8000`、`password: ${RTE_TOKEN}`）和运行器 `rte`（`rte_mode: inbound`）的 `persistent/seed.yaml`，并在
-   应用的环境文件中添加 `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml`。或者不使用种子，在
-   **连接 → 运行器** 下打开该运行器，把其 **模式** 设为 **入站**，并选择一个包含 `http://rte:8000` 和该令牌的 AnsibleForms 凭据
+1. 像 [安装](../installation/docker.html#prepare-the-folders) 时那样创建 `/srv/apps/ansibleforms/rte.env`，内容为 `RTE_MODE=inbound`、相同的 `RTE_TOKEN`、`RTE_FILES=local`、`PORT=8000`、`HTTPS=0`、`RTE_IMAGE` 和 `RTE_JOB_MOUNTS`。不要 `DB_*`、`ENCRYPTION_SECRET` 和 `RTE_URL`
+2. 以该模式声明运行器。可以添加安装时的 [配置种子](../seed/)，即包含 AnsibleForms 凭据（`url: http://rte:8000`、`password: ${RTE_TOKEN}`）和运行器 `rte`（`rte_mode: inbound`）的 `persistent/seed.yaml`，并在应用的环境文件中添加 `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml`。或者不使用种子，在 **连接 → 运行器** 下打开该运行器，把其 **模式** 设为 **入站**，并选择一个包含 `http://rte:8000` 和该令牌的 AnsibleForms 凭据
 
 使用种子时，应用的环境文件中也要有 `RTE_TOKEN`，即同一个令牌，因为种子从那里读取它。
 

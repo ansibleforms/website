@@ -14,5 +14,4 @@ Een lokale gebruiker in meerdere groepen, en zijn rollen
 
 Een lokale gebruiker kan tot meerdere groepen behoren, en krijgt de rollen van elk daarvan: rollen noemen een groep `local/<group>`.
 
-Op het tabblad **Groepen** voegt **Groep toevoegen** de gebruiker aan een andere groep toe, en het menu van een rij of de selectievakjes verwijderen er een.
-Een gebruiker houdt minstens één groep. De gebruikerslijst heeft daarvoor **Aan groep toevoegen** in het menu van elke rij.
+Op het tabblad **Groepen** voegt **Groep toevoegen** de gebruiker aan een andere groep toe, en het menu van een rij of de selectievakjes verwijderen er een. Een gebruiker houdt minstens één groep. De gebruikerslijst heeft daarvoor **Aan groep toevoegen** in het menu van elke rij.

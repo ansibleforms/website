@@ -131,8 +131,7 @@ L'opzione di ruolo [**Modificare tutti i playbook**](../designer/#limited-design
 
 Un [runner AnsibleForms](../rte/runner/) riceve il repository che il job indica, in entrambe le sue [modalità dei file](../rte/modes.html).
 
-- Con `RTE_FILES=transfer`, il valore predefinito, l'app invia l'intero repository che il modulo indica, impacchettato,
-  invece della cartella `playbooks` del primo repository.
+- Con `RTE_FILES=transfer`, il valore predefinito, l'app invia l'intero repository che il modulo indica, impacchettato, invece della cartella `playbooks` del primo repository.
 - Con `RTE_FILES=local`, il runner lo prende dal proprio clone di quel repository, sotto `REPO_PATH`.
 
 Il runner deve essere alla 7.8.0 o successiva per eseguire un modulo che indica il suo repository. I runner AWX, Semaphore, Rundeck e Jenkins eseguono i propri template e job: `playbookRepository` non è una chiave dei loro moduli, e un nodo di workflow su un tale runner non ne ha.
@@ -210,7 +209,6 @@ Anche questo gira dalla radice, con questi limiti, che `playbookRepository` elim
 
 - Si poteva raggiungere solo il primo repository usato per i playbook, quindi la struttura Ansible doveva essere quello.
 - L'elenco dei playbook del designer mostrava `site.yml`, dalla cartella `playbooks`, quindi `playbooks/site.yml` si scriveva a mano.
-- Con `RTE_FILES=transfer`, il valore predefinito, il runner riceveva solo la cartella `playbooks`, quindi `../` non raggiungeva
-  l'`ansible.cfg`, i ruoli e gli inventari: funzionava solo con `RTE_FILES=local`.
+- Con `RTE_FILES=transfer`, il valore predefinito, il runner riceveva solo la cartella `playbooks`, quindi `../` non raggiungeva l'`ansible.cfg`, i ruoli e gli inventari: funzionava solo con `RTE_FILES=local`.
 
 Portare un tale modulo alla 7.8.0 significa sostituire `playbookSubPath: ../` con `playbookRepository: <name>`; `playbook` e `__inventory__` restano come sono.

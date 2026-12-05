@@ -43,10 +43,8 @@ translated_from: aa57dc502acbbd462a34571e71147555118e5441
 
 没有仓库保存的角色来自基础配置，即 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) 处的文件或其在数据库中的副本，按以下顺序决定：
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE)，当它在环境中或在设置页面的
-   **配置** 选项卡中设置时：`1` 读取数据库，`0` 读取文件。
-2. 否则，使用数据库中保存的配置来源（`file` 或 `database`），即 6.3.0 之前搭建的实例
-   在设置页面上所作的选择。
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE)，当它在环境中或在设置页面的 **配置** 选项卡中设置时：`1` 读取数据库，`0` 读取文件。
+2. 否则，使用数据库中保存的配置来源（`file` 或 `database`），即 6.3.0 之前搭建的实例在设置页面上所作的选择。
 3. 否则，使用 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) 处的文件。
 
 从 7.8.0 起，仓库所包含的键会覆盖在这一基础配置之上：具有 **角色**、**类别** 或 **常量** 用途类型的仓库从给出 `controller_roles:`、`controller_categories:` 或 `controller_constants:` 的文件中提供该键，否则从其根目录下以前的合并文件（已弃用）中提供。从 7.9.0 起，没有仓库保存的类别和常量是 [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) 和 [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH) 中的文件，基础配置中的类别和常量会在启动时移到那里。参见 [git 中的配置](../repositories/config-as-code.html#roles-categories-and-constants)、[角色](../repositories/roles.html)、[类别](../repositories/categories.html) 和 [常量](../repositories/constants.html)。

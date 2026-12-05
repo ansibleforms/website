@@ -156,16 +156,11 @@ Od 7.5.0 trzy opcje roli ograniczają, które formularze, playbooki i workflowy 
 
 Formularz uruchamia playbook przez swój `playbook`, swoje kroki ansible i workflowy, które uruchamia, liczony razem z repozytorium, które wskazuje (`playbookRepository`, od 7.8.0, przy czym `__self__` to repozytorium, w którym jest formularz): `playbooks/site.yml` jednego repozytorium to nie `site.yml` innego. Zobacz [Repozytorium we własnym układzie Ansible](../repositories/ansible-layout.html). Czego ograniczony projektant nie może zrobić:
 
-- **Zobaczyć ukrytego pliku.** Nigdy nie jest wyświetlany na liście ani wymieniany: otwarcie go odpowiada jak brakujący plik, a nowy plik o jego
-  nazwie jak plik, który już istnieje.
-- **Wskazać na niego.** Formularz, który wymienia ukryty formularz jako podformularz, nic z niego nie pokazuje, a formularz lub plik workflow,
-  który wymienia ukryty playbook lub workflow, zostaje odrzucony.
-- **Zmienić wspólnego podformularza.** Podformularz, którego używa też ukryty formularz, jest tylko do odczytu, a zapisany formularz musi
-  zachować jedną z ról użytkownika.
-- **Ruszyć ukrytych formularzy pliku.** Plik z kilkoma formularzami zachowuje przy zapisie ukryte bez zmian, a przywrócenie kopii zapasowej
-  formularzy zostaje odrzucone.
-- **Dodać kodu, który uruchamia serwer.** Zapisany formularz nie może zyskać wyrażenia ani zapytania uruchamianego przez serwer, a podgląd
-  formularza jeszcze niezapisanego nie uruchamia żadnego własnego wyrażenia.
+- **Zobaczyć ukrytego pliku.** Nigdy nie jest wyświetlany na liście ani wymieniany: otwarcie go odpowiada jak brakujący plik, a nowy plik o jego nazwie jak plik, który już istnieje.
+- **Wskazać na niego.** Formularz, który wymienia ukryty formularz jako podformularz, nic z niego nie pokazuje, a formularz lub plik workflow, który wymienia ukryty playbook lub workflow, zostaje odrzucony.
+- **Zmienić wspólnego podformularza.** Podformularz, którego używa też ukryty formularz, jest tylko do odczytu, a zapisany formularz musi zachować jedną z ról użytkownika.
+- **Ruszyć ukrytych formularzy pliku.** Plik z kilkoma formularzami zachowuje przy zapisie ukryte bez zmian, a przywrócenie kopii zapasowej formularzy zostaje odrzucone.
+- **Dodać kodu, który uruchamia serwer.** Zapisany formularz nie może zyskać wyrażenia ani zapytania uruchamianego przez serwer, a podgląd formularza jeszcze niezapisanego nie uruchamia żadnego własnego wyrażenia.
 - **Czytać nazw plików w wyjściu git.** Wyjście pull lub push pomija wiersze, które wymieniają pliki.
 
 `allowFormDesign`, `allowPlaybookDesign` i `allowWorkflowDesign` nadal decydują, czy pokazane pliki można zmieniać. Inwentarze, pliki zmiennych, kategorie i stałe pozostają widoczne dla każdego projektanta. Użytkownik z tylko częścią ustawień widzi tylko własne formularze i pliki workflow na kartach **Formularze** stron ustawień i na karcie **Używane przez** poświadczenia.

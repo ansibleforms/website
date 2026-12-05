@@ -31,9 +31,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-`_CRON` 変数は、サーバーのタイムゾーン（ [`LOG_TZ`](logging.html#env_LOG_TZ) ）での 5 つのフィールド（分、時、日、月、曜日）の cron を取ります。
-**ジョブ > システム** にある各処理の **スケジュール** タブがその変数を書き込み、再起動なしで直ちにすべてのノードに適用します。構成シードの
-再読み込みには独自の [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON) があり、構成シードの変数と一緒にあります。
+`_CRON` 変数は、サーバーのタイムゾーン（ [`LOG_TZ`](logging.html#env_LOG_TZ) ）での 5 つのフィールド（分、時、日、月、曜日）の cron を取ります。 **ジョブ > システム** にある各処理の **スケジュール** タブがその変数を書き込み、再起動なしで直ちにすべてのノードに適用します。構成シードの再読み込みには独自の [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON) があり、構成シードの変数と一緒にあります。
 
 ---
 

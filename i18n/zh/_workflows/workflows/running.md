@@ -53,10 +53,8 @@ translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
 工作流作业在 AnsibleForms 服务器上运行，每个 playbook 节点作为一个独立的作业运行，是工作流作业的子作业，就像多步骤表单的各个步骤一样：在 AnsibleForms 运行器上运行设计器中的 playbook；对于带有 `runner:` 的节点，则运行该运行器在 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 上的模板或作业（参见[节点在哪里运行](designer.html#where-a-node-runs)）。作业页面会实时绘制工作流：每个节点按其状态着色，显示已触发的连接以及不会运行的节点。顶部的信息会显示工作流名称，而不是 playbook。
 
 - **点击已结束的节点**，可在对话框中打开其输出。
-- **输出**包含每个节点的输出，每段都以 `WORKFLOW NODE [identifier] (status)` 横幅开头，按节点
-  结束的顺序排列。
-- 输出中每个节点的标题上，以及从图中打开的对话框中，都有**显示 Extravars** 和**显示工件**，
-  用于以 JSON 或 YAML 显示该节点自己的 extravars 和工件（没有时显示 `{}` ），并带有“复制”按钮。
+- **输出**包含每个节点的输出，每段都以 `WORKFLOW NODE [identifier] (status)` 横幅开头，按节点结束的顺序排列。
+- 输出中每个节点的标题上，以及从图中打开的对话框中，都有**显示 Extravars** 和**显示工件**，用于以 JSON 或 YAML 显示该节点自己的 extravars 和工件（没有时显示 `{}` ），并带有“复制”按钮。
 
 节点的 extravars 包含其之前的节点传下来的内容，其工件则是其 playbook 用 `set_stats` 收集的内容。这两个按钮遵循[角色选项](../repositories/roles.html#role-options) `showExtravars` 和 `showArtifacts` 。同样的数据也可以通过 `GET /api/v2/job/{id}/node/{nodeId}` 获取，任何有权查看该作业的人都可以。
 
@@ -89,12 +87,10 @@ translated_from: eb747da4819ead0f032ac40f3d1cec421334fc54
 
 从 7.7.0 起，失败的工作流作业可以从失败的节点重新运行，并沿用成功的节点。此时作业页面上的**重新运行作业**带有下拉箭头，提供**从第一个节点**（即完整的重新运行）和**从失败的节点**。新作业经过与任何 [重新运行](../jobs/actions.html#relaunch-a-job)相同的审批、启动验证和权限：
 
-- **成功的节点**不运行任何内容。图中它们显示为灰色，标为*来自上一次运行*，输出中每个节点都有一个
-  `WORKFLOW NODE [identifier] (successful) #n carried over` 横幅，没有可打开的节点输出。
+- **成功的节点**不运行任何内容。图中它们显示为灰色，标为*来自上一次运行*，输出中每个节点都有一个 `WORKFLOW NODE [identifier] (successful) #n carried over` 横幅，没有可打开的节点输出。
 - **它们传递的内容**仍会到达后续节点：它们的 `set_stats` 产物随作业保存，并照常传递下去。
 - **运行**从失败的节点开始，并像第一次运行一样沿着工作流的连接继续。
-- **作业页面**显示**重新运行自 #N**，旁边标有*失败的节点*，其输出以
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]` 开头。
+- **作业页面**显示**重新运行自 #N**，旁边标有*失败的节点*，其输出以 `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]` 开头。
 
 只有在以下条件全部满足时，AnsibleForms 工作流作业才提供**从失败的节点**；否则**重新运行作业**是普通按钮：
 

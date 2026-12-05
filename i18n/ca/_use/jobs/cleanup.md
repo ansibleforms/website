@@ -21,15 +21,9 @@ Tasques interrompudes per un reinici, i quant de temps es conserven les tasques 
 
 Una tasca en execució la segueix el procés d'AnsibleForms que l'ha iniciada. Quan aquest seguiment s'atura, la tasca es marca com a `abandoned`:
 
-* **En arrencar**, les tasques que aquest procés seguia abans de reiniciar-se, i les tasques d'abans de la 7 que no segueix cap procés,
-  es marquen com a abandonades si encara estan en `running` o avortant-se; el registre mostra `Abandoned <n> jobs`. Una tasca que
-  s'executa en un runner d'AnsibleForms no es toca: continua sense el procés que l'ha iniciada.
-* **Cada minut**, el [procés del sistema](system-tasks.html) **Alliberar els nodes aturats** marca com a abandonades les tasques que segueix un altre
-  procés d'AnsibleForms, o per un runner en mode database, que fa 2 minuts que no respon; el registre mostra `Abandoned <n> jobs followed by a node that stopped answering`.
-  Un runner en un mode de socket té [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) (60 per defecte) per tornar,
-  i una tasca sense la qual torna s'abandona a l'instant. Un playbook que ha desat [punts de control](pausing.html#resuming-after-a-runner-restart) es posa en pausa en canvi.
-* **Cada hora**, el procés del sistema **Acabar les tasques abandonades** marca com a abandonades les tasques que van començar fa més d'un dia,
-  que encara estan en `running` i que no han escrit cap sortida en un dia. Una tasca que s'executa en un runner d'AnsibleForms tampoc no es toca aquí: aquest runner resol les seves pròpies tasques quan es reinicia.
+* **En arrencar**, les tasques que aquest procés seguia abans de reiniciar-se, i les tasques d'abans de la 7 que no segueix cap procés, es marquen com a abandonades si encara estan en `running` o avortant-se; el registre mostra `Abandoned <n> jobs`. Una tasca que s'executa en un runner d'AnsibleForms no es toca: continua sense el procés que l'ha iniciada.
+* **Cada minut**, el [procés del sistema](system-tasks.html) **Alliberar els nodes aturats** marca com a abandonades les tasques que segueix un altre procés d'AnsibleForms, o per un runner en mode database, que fa 2 minuts que no respon; el registre mostra `Abandoned <n> jobs followed by a node that stopped answering`. Un runner en un mode de socket té [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) (60 per defecte) per tornar, i una tasca sense la qual torna s'abandona a l'instant. Un playbook que ha desat [punts de control](pausing.html#resuming-after-a-runner-restart) es posa en pausa en canvi.
+* **Cada hora**, el procés del sistema **Acabar les tasques abandonades** marca com a abandonades les tasques que van començar fa més d'un dia, que encara estan en `running` i que no han escrit cap sortida en un dia. Una tasca que s'executa en un runner d'AnsibleForms tampoc no es toca aquí: aquest runner resol les seves pròpies tasques quan es reinicia.
 
 A partir de la 7.3.0, una tasca de plantilla a AWX, AAP o Ascender que ha quedat abandonada per un reinici o per un node aturat es recupera, si va començar en les últimes 24 hores: un procés d'AnsibleForms se n'encarrega, la torna a seguir al runner, i la tasca acaba amb el que hi ha passat realment. Les tasques dels altres runners, els playbooks, els workflows i les tasques multipas continuen abandonades.
 

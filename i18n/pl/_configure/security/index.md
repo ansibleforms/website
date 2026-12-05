@@ -30,5 +30,4 @@ Każdy temat ma własną stronę:
 | [HTTPS](https.html) | Gdzie kończy się TLS, udostępnianie HTTPS z aplikacji i zastąpienie przykładowego certyfikatu |
 | [Sekrety i szyfrowanie](secrets.html) | `ENCRYPTION_SECRET`, `ACCESS_TOKEN_SECRET` i czasy życia tokenów |
 
-Powiązane strony: [Uwierzytelnianie](../authentication/) dla metod logowania, [Walidacja uruchomień](../launch-validation/) dla
-sprawdzeń każdego uruchomienia po stronie serwera oraz [Zmienne bezpieczeństwa](../customization/security.html).
+Powiązane strony: [Uwierzytelnianie](../authentication/) dla metod logowania, [Walidacja uruchomień](../launch-validation/) dla sprawdzeń każdego uruchomienia po stronie serwera oraz [Zmienne bezpieczeństwa](../customization/security.html).

@@ -29,8 +29,7 @@ Escolha **Diretamente neste servidor, sem contentores** no passo **Motor** do in
 * **systemd** : os serviços correm como unidades systemd
 * **Um Linux suportado** : Ubuntu, Debian, RHEL e as suas recompilações como Rocky Linux e AlmaLinux, SUSE Linux Enterprise ou openSUSE
 * **amd64 ou arm64**
-* **Acesso à Internet** : aos repositórios da distribuição, ao GitHub, ao nodejs.org e aos índices de pacotes de Python e Ansible (consulte
-  [Air-gapped](#air-gapped) para saber o que um pacote de versão substitui)
+* **Acesso à Internet** : aos repositórios da distribuição, ao GitHub, ao nodejs.org e aos índices de pacotes de Python e Ansible (consulte [Air-gapped](#air-gapped) para saber o que um pacote de versão substitui)
 
 Num servidor que não cumpra isto, o motor aparece como *Diretamente neste servidor (requer root: execute o instalador com sudo)* ou *Diretamente neste servidor (não suportado neste Linux)*. Todas as funções se instalam desta forma: um controlador, um [Runner](installer.html#a-runner) e um Builder, cujo binário, BuildKit e dois serviços estão descritos em [Um Builder nativo](installer.html#a-native-builder).
 
@@ -52,13 +51,10 @@ O instalador instala o seguinte a partir dos pacotes da distribuição, para um 
 
 Depois, para a pasta de instalação, com cada transferência verificada contra o seu checksum publicado:
 
-* **AnsibleForms** : o pacote de versão `ansibleforms-<version>-linux-<arch>.tar.gz` da release da aplicação no GitHub, a aplicação compilada para
-  Node.js. Uma versão sem pacote mostra *Instalar sem contentores requer o AnsibleForms 7.3.0 ou posterior.*
+* **AnsibleForms** : o pacote de versão `ansibleforms-<version>-linux-<arch>.tar.gz` da release da aplicação no GitHub, a aplicação compilada para Node.js. Uma versão sem pacote mostra *Instalar sem contentores requer o AnsibleForms 7.3.0 ou posterior.*
 * **Node.js** : a versão mais recente da versão principal indicada pelo pacote, a partir do nodejs.org
-* **Python e Ansible** : o uv, e depois com ele o Python das imagens do RTE e um ambiente virtual com o Ansible e as bibliotecas da
-  imagem RTE full, e depois as suas coleções Ansible (consulte [As imagens do RTE](../rte/images.html)). Isto demora alguns minutos
-* **Os ficheiros iniciais** : os formulários, playbooks e definições da pasta `data` do
-  [projeto docker-compose](https://github.com/ansibleforms/docker), tal como uma nova instalação Docker Compose os recebe. Um Runner mantém apenas a sua configuração do Ansible, ssh e git
+* **Python e Ansible** : o uv, e depois com ele o Python das imagens do RTE e um ambiente virtual com o Ansible e as bibliotecas da imagem RTE full, e depois as suas coleções Ansible (consulte [As imagens do RTE](../rte/images.html)). Isto demora alguns minutos
+* **Os ficheiros iniciais** : os formulários, playbooks e definições da pasta `data` do [projeto docker-compose](https://github.com/ansibleforms/docker), tal como uma nova instalação Docker Compose os recebe. Um Runner mantém apenas a sua configuração do Ansible, ssh e git
 
 Para um controlador, cria depois o esquema `AnsibleForms` no MariaDB, e um utilizador da base de dados com o nome da instância, com todos os direitos sobre esse esquema e nenhum noutro sítio, que inicia sessão apenas a partir deste servidor.
 
@@ -114,8 +110,7 @@ A aplicação pode escutar numa porta abaixo de 1024, como a `443`, sem root. O 
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` atualiza uma instalação nativa tal como as outras (consulte [Atualizar](installer.html#upgrade)), por esta ordem:
 
-1. Coloca a nova versão ao lado da que está em execução: o seu pacote, Node.js, Python, Ansible e as coleções. Os serviços em execução
-   ainda não são tocados
+1. Coloca a nova versão ao lado da que está em execução: o seu pacote, Node.js, Python, Ansible e as coleções. Os serviços em execução ainda não são tocados
 2. Adiciona os novos ficheiros iniciais que a versão traz, mantendo todos os ficheiros existentes
 3. Faz uma cópia de segurança da base de dados (num controlador) para `installer-backups/`, com uma cópia de `app.env` e `rte.env`
 4. Para os serviços, aponta `current` para a nova versão e volta a iniciá-los

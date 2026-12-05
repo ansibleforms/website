@@ -62,12 +62,9 @@ Le moteur de conteneurs est le vôtre : Docker ou Podman sur l'hôte, ou votre c
 
 Le contrôleur confie chaque job à l'un de ses runners, avec les fichiers du playbook et les identifiants du job scellés pour lui.
 
-1. **Le conteneur du job** : le runner démarre un conteneur de l'image du job (voir [Une image par job](#an-image-per-job)), et
-   écrit le job sur son stdin : ses fichiers, ses extra vars et ses secrets
-2. **L'exécution** : dans ce conteneur, le propre binaire du runner exécute le playbook avec l'ansible-core de l'image, avec son
-   inventaire, ses identifiants, sa limite et ses extra vars
-3. **La sortie** : la sortie du job, ses événements et sa fin reviennent sous forme de lignes numérotées, que le runner lit comme
-   les logs du conteneur et envoie au contrôleur, ses secrets masqués
+1. **Le conteneur du job** : le runner démarre un conteneur de l'image du job (voir [Une image par job](#an-image-per-job)), et écrit le job sur son stdin : ses fichiers, ses extra vars et ses secrets
+2. **L'exécution** : dans ce conteneur, le propre binaire du runner exécute le playbook avec l'ansible-core de l'image, avec son inventaire, ses identifiants, sa limite et ses extra vars
+3. **La sortie** : la sortie du job, ses événements et sa fin reviennent sous forme de lignes numérotées, que le runner lit comme les logs du conteneur et envoie au contrôleur, ses secrets masqués
 4. **La fin** : le conteneur est supprimé une fois le job terminé. Un abandon arrête le conteneur
 
 Rien n'est partagé sur le réseau ni sur un disque entre le runner et ses jobs. Un runner redémarré retrouve les conteneurs de ses jobs et reprend la lecture là où il s'était arrêté, et ce que le contrôleur n'avait pas encore enregistré est renvoyé après une reconnexion.
@@ -118,19 +115,11 @@ Un job tourne dans l'image d'un environnement d'exécution, `RTE_IMAGE` sauf si 
 
 Le runner exécute du code écrit par les auteurs de formulaires, il est donc conçu pour détenir le moins possible :
 
-* **Son jeton uniquement** : le runner ne détient aucun identifiant de base de données ni `ENCRYPTION_SECRET`. Il n'accepte aucun appel sauf le
-  socket du contrôleur, avec son jeton, et n'a ni utilisateurs, ni connexion, ni pages web. Via le socket, il peut seulement exécuter les jobs
-  que le contrôleur lui envoie, en rendre compte et demander leurs fichiers : il ne peut ni créer un job, ni lire un autre job, ni distribuer des identifiants
-* **Des secrets scellés** : le runner ne lit jamais la table des identifiants ni un coffre de secrets. Il reçoit les secrets des jobs qu'il
-  exécute, scellés pour son jeton et cet id de job uniquement, si bien qu'un paquet destiné à un autre runner ou à un autre job ne s'ouvre pas,
-  et qu'un octet modifié est refusé
-* **Une connexion vérifiée** : en sortant, le runner vérifie le certificat du contrôleur. En entrant via HTTPS, le contrôleur épingle le
-  certificat propre du runner quand il rejoint, et ne le contacte que s'il présente celui-là (voir [Modes](../modes.html#inbound)). Un runner
-  entrant en HTTP simple a sa place sur un réseau privé, comme celui du projet Docker Compose
-* **Aucun modèle venant des utilisateurs** : {% raw %}une valeur de formulaire qui contient `{{`, `{%` ou `{#` atteint le playbook comme une chaîne unsafe{% endraw %}
-  qu'ansible ne passe jamais au moteur de templates, sauf si le formulaire définit `allowJinjaInExtravars`, et aucun shell n'exécute jamais la ligne de commande
-* **Pas root** : le runner et ses jobs tournent avec l'uid 1000, si bien qu'un playbook peut faire ce que cet utilisateur peut faire dans son
-  conteneur, et rien de plus
+* **Son jeton uniquement** : le runner ne détient aucun identifiant de base de données ni `ENCRYPTION_SECRET`. Il n'accepte aucun appel sauf le socket du contrôleur, avec son jeton, et n'a ni utilisateurs, ni connexion, ni pages web. Via le socket, il peut seulement exécuter les jobs que le contrôleur lui envoie, en rendre compte et demander leurs fichiers : il ne peut ni créer un job, ni lire un autre job, ni distribuer des identifiants
+* **Des secrets scellés** : le runner ne lit jamais la table des identifiants ni un coffre de secrets. Il reçoit les secrets des jobs qu'il exécute, scellés pour son jeton et cet id de job uniquement, si bien qu'un paquet destiné à un autre runner ou à un autre job ne s'ouvre pas, et qu'un octet modifié est refusé
+* **Une connexion vérifiée** : en sortant, le runner vérifie le certificat du contrôleur. En entrant via HTTPS, le contrôleur épingle le certificat propre du runner quand il rejoint, et ne le contacte que s'il présente celui-là (voir [Modes](../modes.html#inbound)). Un runner entrant en HTTP simple a sa place sur un réseau privé, comme celui du projet Docker Compose
+* **Aucun modèle venant des utilisateurs** : {% raw %}une valeur de formulaire qui contient `{{`, `{%` ou `{#` atteint le playbook comme une chaîne unsafe{% endraw %} qu'ansible ne passe jamais au moteur de templates, sauf si le formulaire définit `allowJinjaInExtravars`, et aucun shell n'exécute jamais la ligne de commande
+* **Pas root** : le runner et ses jobs tournent avec l'uid 1000, si bien qu'un playbook peut faire ce que cet utilisateur peut faire dans son conteneur, et rien de plus
 
 Traitez son conteneur, le socket du moteur qu'il détient, ses images et son environnement avec le même soin que ceux du contrôleur.
 

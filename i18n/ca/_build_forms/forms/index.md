@@ -40,11 +40,9 @@ AnsibleForms carrega els formularis des de les ubicacions següents:
    - Els formularis de tots els repositoris activats es fusionen automàticament.
    - Primer es comprova si cada repositori té una subcarpeta `forms/`.
    - Si no hi ha cap subcarpeta `forms/`, es fa servir l'arrel del repositori.
-   - Els formularis creats al dissenyador que encara no s'han enviat amb push es guarden en una carpeta de preparació
-     ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) i es carreguen juntament amb els altres.
+   - Els formularis creats al dissenyador que encara no s'han enviat amb push es guarden en una carpeta de preparació ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) i es carreguen juntament amb els altres.
 
-2. **DES DE LA CARPETA LOCAL**: la carpeta local `forms/`
-   ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quan cap repositori no té activat "Utilitzar per als formularis"
+2. **DES DE LA CARPETA LOCAL**: la carpeta local `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quan cap repositori no té activat "Utilitzar per als formularis"
 
 {: .warning }
 > **Nota:** quan "Utilitzar per als formularis" està activat en diversos repositoris, se'n fusionen tots els formularis. Els noms dels formularis han de ser únics entre repositoris per evitar conflictes.
@@ -95,10 +93,8 @@ El Designer mostra cada còpia, amb el seu interval al costat del nom. Una còpi
 El tipus d'un formulari decideix el tipus de [runner](../runners.html) on s'executa la seva tasca: un runner d'AnsibleForms per a `ansible`, un runner d'AWX per a `awx`, `aap` i `ascender`, i un runner del seu mateix tipus per a `semaphore`, `rundeck` i `jenkins`.
 
 - `runner: <name>` al formulari tria pel nom un runner d'aquest tipus; sense això, la tasca s'executa al runner per defecte del tipus.
-- Un runner desactivat a **Connexions > Runners** fa fallar la tasca, tant si el formulari l'anomena com si és el per defecte. La tasca
-  no recorre mai a un altre runner.
-- Quan un dels [rols](../repositories/roles.html#role-fields) de l'usuari inclou `runners`, la tasca només es pot executar en un runner que aquest rol inclogui, o es
-  rebutja. Els rols sense la llista no la limiten, i un administrador no està mai limitat.
+- Un runner desactivat a **Connexions > Runners** fa fallar la tasca, tant si el formulari l'anomena com si és el per defecte. La tasca no recorre mai a un altre runner.
+- Quan un dels [rols](../repositories/roles.html#role-fields) de l'usuari inclou `runners`, la tasca només es pot executar en un runner que aquest rol inclogui, o es rebutja. Els rols sense la llista no la limiten, i un administrador no està mai limitat.
 
 ---
 

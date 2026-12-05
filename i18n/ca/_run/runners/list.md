@@ -73,10 +73,8 @@ Un runner desactivat continua llistat amb els seus ajustos, però no hi va cap t
 
 Des de la 7.3.0, un runner d'AnsibleForms en un mode de sòcol (`outbound` o `inbound`) que el controlador encara no coneix demana unir-se. Es presenta amb el seu propi `RTE_TOKEN` i el seu `RTE_NAME`: un runner sortint quan truca per primer cop al controlador, un d'entrant en la seva única crida de registre. Sense token d'unió, el controlador llavors:
 
-1. Desa l'`RTE_TOKEN` del runner en una credencial nova de tipus AnsibleForms anomenada `<name>-rte` (amb un número afegit quan aquest nom
-   ja està agafat), i per a un runner entrant la seva adreça, `RTE_URL`
-2. Afegeix un runner amb el nom de l'`RTE_NAME`, de tipus AnsibleForms, en el seu mode, que inicia sessió amb aquesta credencial, marcat com a
-   **Pendent d'aprovació** i desactivat. La seva descripció indica l'host des d'on ho ha demanat
+1. Desa l'`RTE_TOKEN` del runner en una credencial nova de tipus AnsibleForms anomenada `<name>-rte` (amb un número afegit quan aquest nom ja està agafat), i per a un runner entrant la seva adreça, `RTE_URL`
+2. Afegeix un runner amb el nom de l'`RTE_NAME`, de tipus AnsibleForms, en el seu mode, que inicia sessió amb aquesta credencial, marcat com a **Pendent d'aprovació** i desactivat. La seva descripció indica l'host des d'on ho ha demanat
 
 Un runner sortint es manté connectat mentre espera, però no rep cap tasca. El controlador no truca a un d'entrant fins que no està aprovat. Tots dos registren que esperen que un admin els aprovi a **Connexions > Runners**, amb l'empremta del seu token.
 

@@ -74,10 +74,8 @@ Il server accetta questi nomi solo da un modulo che li dichiara come campi, quin
 Un avvio non diventa sempre subito un job in esecuzione:
 
 * **Campi non validi** : il modulo non viene inviato, e ogni campo che non supera la validazione mostra il motivo.
-* **Validazione all'avvio** : con la [validazione all'avvio](../launch-validation/) impostata su `enforce`, il server controlla di nuovo i valori
-  e rifiuta un avvio che viola le regole del modulo.
-* **Approvazione** : un modulo con un [punto di approvazione](../forms/approval.html) crea il job, che poi resta in attesa con stato
-  `approve`; vedi [Approvare o rifiutare un job](#approve-or-reject-a-job).
+* **Validazione all'avvio** : con la [validazione all'avvio](../launch-validation/) impostata su `enforce`, il server controlla di nuovo i valori e rifiuta un avvio che viola le regole del modulo.
+* **Approvazione** : un modulo con un [punto di approvazione](../forms/approval.html) crea il job, che poi resta in attesa con stato `approve`; vedi [Approvare o rifiutare un job](#approve-or-reject-a-job).
 
 Quando il job termina, le [notifiche](../forms/notifications.html) del modulo inviano le loro email e i messaggi sui canali, e vengono eseguite le sue azioni sullo stato del job.
 
@@ -99,15 +97,10 @@ Un modulo può avviare un job anche senza che una persona prema **Invia**:
 
 **Interrompi** nel menu della riga (⋮) dell'elenco, o **Interrompi job** nella pagina del job, ferma un job con stato `running`. Dopo la conferma, AnsibleForms contrassegna il job per l'interruzione:
 
-* **`ansible`**: il [Runner](../rte/runner/) ferma il container del job, il runner Node il processo del playbook con i suoi
-  fork, e il job termina come `aborted` (`Playbook was aborted by the operator`). Un job ancora in attesa di un runner viene interrotto prima di partire.
-* **Un job di template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms chiede al runner di annullare o fermare
-  il job, e il job termina come `aborted`. Quando il runner rifiuta, l'output mostra `Abort request denied`, seguito da
-  `reverting abort request`, e il job continua a girare. Una build Jenkins ancora in coda viene tolta dalla coda.
-* **`workflow`**: i job dei nodi in esecuzione vengono interrotti e non parte più nulla (vedi
-  [Eseguire un workflow](../workflows/running.html#abort)).
-* **`multistep`**: i passi non ancora partiti vengono saltati (`skipping: [Abort is requested]`), e il job principale
-  termina come `aborted`. Un passo già in esecuzione è un job a sé: aprilo e interrompilo per fermare anche quello.
+* **`ansible`**: il [Runner](../rte/runner/) ferma il container del job, il runner Node il processo del playbook con i suoi fork, e il job termina come `aborted` (`Playbook was aborted by the operator`). Un job ancora in attesa di un runner viene interrotto prima di partire.
+* **Un job di template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms chiede al runner di annullare o fermare il job, e il job termina come `aborted`. Quando il runner rifiuta, l'output mostra `Abort request denied`, seguito da `reverting abort request`, e il job continua a girare. Una build Jenkins ancora in coda viene tolta dalla coda.
+* **`workflow`**: i job dei nodi in esecuzione vengono interrotti e non parte più nulla (vedi [Eseguire un workflow](../workflows/running.html#abort)).
+* **`multistep`**: i passi non ancora partiti vengono saltati (`skipping: [Abort is requested]`), e il job principale termina come `aborted`. Un passo già in esecuzione è un job a sé: aprilo e interrompilo per fermare anche quello.
 
 Puoi interrompere i tuoi job; un amministratore, o dalla 7.3.0 un utente il cui ruolo imposta `manageAllJobs`, può interrompere qualsiasi job. `showAllJobLogs` permette a un utente di vedere i job degli altri utenti, non di interromperli.
 
@@ -121,8 +114,7 @@ La finestra di dialogo offre:
 
 * **Rilancia**: esegue di nuovo il job con i valori con cui era girato, come nuovo job a tuo nome.
 * **Modalità verbosa**: rilancia in modalità verbose; compare con l'opzione di ruolo `allowVerboseMode`.
-* **Modifica i valori prima di rilanciare**, poi **Modifica e rilancia**: apre il modulo precompilato con i valori del job, così puoi
-  modificarli prima di inviarlo.
+* **Modifica i valori prima di rilanciare**, poi **Modifica e rilancia**: apre il modulo precompilato con i valori del job, così puoi modificarli prima di inviarlo.
 
 Un rilancio richiede inoltre che il modulo lo consenta (`allowRelaunch`, true per impostazione predefinita) e che il job sia **tuo**, a meno che tu non sia un amministratore o, dalla 7.3.0, abbia `manageAllJobs`; `showAllJobLogs`, che fino alla 7.2 permetteva di rilanciare qualsiasi job, ora non lo fa più. Come un rilancio viene controllato rispetto alle regole del modulo, e perché un modulo con un campo password può rifiutarlo, è descritto in [Rilancio](../launch-validation/relaunching.html).
 

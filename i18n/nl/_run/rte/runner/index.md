@@ -62,12 +62,9 @@ De container-engine is van jou: Docker of Podman op de host, of je Kubernetes-cl
 
 De controller geeft elke job aan een van zijn runners, met de bestanden van het playbook en de referenties van de job voor hem verzegeld.
 
-1. **De container van de job** : de runner start een container van het image van de job (zie [Een image per job](#an-image-per-job)), en
-   schrijft de job op zijn stdin: zijn bestanden, extra vars en geheimen
-2. **De run** : in die container draait de eigen binary van de runner het playbook met de ansible-core van het image, met zijn inventaris,
-   referenties, limit en extra vars
-3. **De uitvoer** : de uitvoer, de events en het einde van de job komen terug als genummerde regels, die de runner leest als de logs van de
-   container en naar de controller stuurt, met zijn geheimen gemaskeerd
+1. **De container van de job** : de runner start een container van het image van de job (zie [Een image per job](#an-image-per-job)), en schrijft de job op zijn stdin: zijn bestanden, extra vars en geheimen
+2. **De run** : in die container draait de eigen binary van de runner het playbook met de ansible-core van het image, met zijn inventaris, referenties, limit en extra vars
+3. **De uitvoer** : de uitvoer, de events en het einde van de job komen terug als genummerde regels, die de runner leest als de logs van de container en naar de controller stuurt, met zijn geheimen gemaskeerd
 4. **Het einde** : de container wordt verwijderd zodra de job eindigt. Een afbreking stopt de container
 
 Niets wordt gedeeld op het netwerk of op een schijf tussen de runner en zijn jobs. Een herstarte runner vindt de containers van zijn jobs terug en leest verder waar hij stopte, en wat de controller nog niet had opgeslagen, wordt na een herverbinding opnieuw gestuurd.
@@ -118,17 +115,10 @@ Een job draait in het image van een runtime-omgeving, `RTE_IMAGE` tenzij zijn fo
 
 De runner draait code die formulierauteurs hebben geschreven, dus hij is gebouwd om zo weinig mogelijk te bevatten:
 
-* **Alleen zijn token** : de runner bevat geen databasereferenties en geen `ENCRYPTION_SECRET`. Hij neemt geen aanroep aan behalve de socket van
-  de controller, met zijn token, en heeft geen gebruikers, geen aanmelding en geen webpagina's. Over de socket kan hij alleen de jobs draaien die de controller hem stuurt,
-  erover rapporteren en om hun bestanden vragen: hij kan geen job aanmaken, geen andere job lezen en geen referenties uitdelen
-* **Verzegelde geheimen** : de runner leest nooit de tabel met referenties of een secret store. Hij krijgt de geheimen van de jobs die hij draait,
-  verzegeld voor alleen zijn token en dat job-id, zodat een bundel die voor een andere runner of een andere job bedoeld is niet opengaat, en een gewijzigde byte
-  wordt geweigerd
-* **Een gecontroleerde verbinding** : bij uitgaand controleert de runner het certificaat van de controller. Bij inkomend via HTTPS pint de controller het
-  eigen certificaat van de runner wanneer die lid wordt, en belt hem alleen als hij dat certificaat presenteert (zie [Modi](../modes.html#inbound)). Een inkomende
-  runner via gewone HTTP hoort op een privénetwerk, zoals dat van het Docker Compose-project
-* **Geen templates van gebruikers** : {% raw %}een formulierwaarde die `{{`, `{%` of `{#` bevat, bereikt het playbook als een unsafe string{% endraw %}
-  die ansible nooit templatet, tenzij het formulier `allowJinjaInExtravars` instelt, en geen enkele shell draait ooit de opdrachtregel
+* **Alleen zijn token** : de runner bevat geen databasereferenties en geen `ENCRYPTION_SECRET`. Hij neemt geen aanroep aan behalve de socket van de controller, met zijn token, en heeft geen gebruikers, geen aanmelding en geen webpagina's. Over de socket kan hij alleen de jobs draaien die de controller hem stuurt, erover rapporteren en om hun bestanden vragen: hij kan geen job aanmaken, geen andere job lezen en geen referenties uitdelen
+* **Verzegelde geheimen** : de runner leest nooit de tabel met referenties of een secret store. Hij krijgt de geheimen van de jobs die hij draait, verzegeld voor alleen zijn token en dat job-id, zodat een bundel die voor een andere runner of een andere job bedoeld is niet opengaat, en een gewijzigde byte wordt geweigerd
+* **Een gecontroleerde verbinding** : bij uitgaand controleert de runner het certificaat van de controller. Bij inkomend via HTTPS pint de controller het eigen certificaat van de runner wanneer die lid wordt, en belt hem alleen als hij dat certificaat presenteert (zie [Modi](../modes.html#inbound)). Een inkomende runner via gewone HTTP hoort op een privénetwerk, zoals dat van het Docker Compose-project
+* **Geen templates van gebruikers** : {% raw %}een formulierwaarde die `{{`, `{%` of `{#` bevat, bereikt het playbook als een unsafe string{% endraw %} die ansible nooit templatet, tenzij het formulier `allowJinjaInExtravars` instelt, en geen enkele shell draait ooit de opdrachtregel
 * **Niet root** : de runner en zijn jobs draaien als uid 1000, dus een playbook kan doen wat die gebruiker in zijn container kan, en niets meer
 
 Behandel zijn container, de engine-socket die hij vasthoudt, zijn images en zijn omgeving met dezelfde zorg als die van de controller.

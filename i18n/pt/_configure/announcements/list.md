@@ -40,5 +40,4 @@ Quando a sua data de fim passa, o anúncio é eliminado: a lista só guarda os q
 
 A partir da 7.3.0, cada anúncio abre na sua própria página, em `/settings/announcements/<id>`, com um separador, **Detalhes**.
 
-Contém a mensagem, o tipo, as datas de início e de fim e o interruptor **Ativado**, que é guardado de imediato; os outros campos são guardados
-com **Guardar**, e **Eliminar** remove o anúncio. O título da página identifica-o pelos primeiros caracteres da sua mensagem.
+Contém a mensagem, o tipo, as datas de início e de fim e o interruptor **Ativado**, que é guardado de imediato; os outros campos são guardados com **Guardar**, e **Eliminar** remove o anúncio. O título da página identifica-o pelos primeiros caracteres da sua mensagem.

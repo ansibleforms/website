@@ -35,8 +35,7 @@ Formularis que executen un dels workflows del dissenyador
 
 ## Propietats
 
-Propietats específiques de `type: workflow`, a més de les [propietats comunes dels formularis](common.html). La secció
-[Workflows](../workflows/) descriu els fitxers de workflow en si.
+Propietats específiques de `type: workflow`, a més de les [propietats comunes dels formularis](common.html). La secció [Workflows](../workflows/) descriu els fitxers de workflow en si.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

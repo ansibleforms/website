@@ -85,8 +85,7 @@ Todas as tarefas com o seu estado e as suas horas, filtradas por estado a partir
 
 ## Multistep
 
-Uma tarefa multistep, com a saída de cada passo por baixo da tarefa principal. Os formulários multistep estão descontinuados desde a 7: um
-[workflow](../workflows/) encadeia playbooks, templates e aprovações em vez disso.
+Uma tarefa multistep, com a saída de cada passo por baixo da tarefa principal. Os formulários multistep estão descontinuados desde a 7: um [workflow](../workflows/) encadeia playbooks, templates e aprovações em vez disso.
 
 ![Formulário multistep](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Uma tarefa multistep, com a saída de cada passo por baixo da tarefa principal. 
 
 ## Agendamentos
 
-Agende formulários para serem executados a horas ou intervalos específicos. Os [exemplos de cron](../faq.html#which-cron-expressions-can-i-use) listam expressões
-comuns, e explicam em que fuso horário um agendamento é executado.
+Agende formulários para serem executados a horas ou intervalos específicos. Os [exemplos de cron](../faq.html#which-cron-expressions-can-i-use) listam expressões comuns, e explicam em que fuso horário um agendamento é executado.
 
 ![Agendamentos](../assets/screenshots/schedules.jpg)

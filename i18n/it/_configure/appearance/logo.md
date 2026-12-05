@@ -20,5 +20,4 @@ Il tuo logo nell'intestazione
 | File più grande | 900 KB |
 | Dimensione nell'intestazione | Al massimo 200 × 33 px, mantenendo le proporzioni |
 
-Scegli un file in **Nuovo logo** per vederne l'anteprima, poi fai clic su **Carica**. **Logo attuale** mostra il logo in uso e la dimensione
-con cui lo mostra l'intestazione. **Rimuovi logo personalizzato** ripristina il logo predefinito, che segue il tema.
+Scegli un file in **Nuovo logo** per vederne l'anteprima, poi fai clic su **Carica**. **Logo attuale** mostra il logo in uso e la dimensione con cui lo mostra l'intestazione. **Rimuovi logo personalizzato** ripristina il logo predefinito, che segue il tema.

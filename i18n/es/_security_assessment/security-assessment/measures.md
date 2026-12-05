@@ -49,8 +49,7 @@ Toda página y llamada a la API que lee o cambia datos necesita un usuario con s
 
 * Los inicios de sesión fallidos [bloquean la cuenta](../security/hardening.html#sign-in-limits-and-passwords), y el inicio de sesión tiene límite de peticiones.
 * Un inicio de sesión devuelve un token de acceso firmado válido 30 minutos y un token de renovación válido 24 horas.
-* Los tokens pueden terminarse antes de caducar: cerrar sesión, cambiar la contraseña, bloquear al usuario o revocar un token de API los termina
-  en todos los nodos a la vez, consulta [Tokens](../security/secrets.html#tokens).
+* Los tokens pueden terminarse antes de caducar: cerrar sesión, cambiar la contraseña, bloquear al usuario o revocar un token de API los termina en todos los nodos a la vez, consulta [Tokens](../security/secrets.html#tokens).
 * AnsibleForms no tiene autenticación multifactor propia: usa el inicio de sesión único donde se exija.
 
 ---
@@ -59,12 +58,9 @@ Toda página y llamada a la API que lee o cambia datos necesita un usuario con s
 
 Lo que puede hacer un usuario viene de los roles de sus grupos, y el servidor lo comprueba en cada petición:
 
-* Los [roles](../repositories/roles.html) se definen en git o en **Configuración > Acceso > Roles**: qué formularios ve un usuario y qué opciones tiene,
-  como el diseñador, las páginas de ajustes o los trabajos de otros usuarios.
-* El servidor comprueba cada lanzamiento contra las reglas del formulario (sus campos, sus valores y el acceso del usuario),
-  incluidos los lanzamientos por la API REST, consulta [Validación del lanzamiento](../launch-validation/).
-* El rol admin ejecuta cualquier playbook por diseño. Los demás roles solo obtienen lo concedido: un usuario con varios roles
-  tiene una opción solo si ninguno de esos roles la deniega, así que basta un rol restrictivo para retirarla.
+* Los [roles](../repositories/roles.html) se definen en git o en **Configuración > Acceso > Roles**: qué formularios ve un usuario y qué opciones tiene, como el diseñador, las páginas de ajustes o los trabajos de otros usuarios.
+* El servidor comprueba cada lanzamiento contra las reglas del formulario (sus campos, sus valores y el acceso del usuario), incluidos los lanzamientos por la API REST, consulta [Validación del lanzamiento](../launch-validation/).
+* El rol admin ejecuta cualquier playbook por diseño. Los demás roles solo obtienen lo concedido: un usuario con varios roles tiene una opción solo si ninguno de esos roles la deniega, así que basta un rol restrictivo para retirarla.
 
 ---
 
@@ -72,9 +68,7 @@ Lo que puede hacer un usuario viene de los roles de sus grupos, y el servidor lo
 
 Las contraseñas, los tokens y las claves se cifran antes de escribirse en la base de datos:
 
-* Todo secreto guardado (credenciales, la contraseña de enlace LDAP, los tokens de runner, los secretos de cliente del inicio de sesión
-  único, las direcciones de webhook y las claves de API) se cifra con AES-256 y un vector de inicialización aleatorio por valor, con el
-  [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que defines tú.
+* Todo secreto guardado (credenciales, la contraseña de enlace LDAP, los tokens de runner, los secretos de cliente del inicio de sesión único, las direcciones de webhook y las claves de API) se cifra con AES-256 y un vector de inicialización aleatorio por valor, con el [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que defines tú.
 * Ninguna llamada a la API ni página de ajustes muestra un secreto guardado, y las copias de seguridad omiten los secretos maestros.
 * Los secretos pueden quedarse en tu almacén: [HashiCorp Vault y CyberArk](../secret-stores/) se leen cuando un trabajo los necesita.
 * Los secretos de un trabajo llegan al runner sellados con AES-256-GCM, con una clave derivada de su token.
@@ -88,8 +82,7 @@ El resto de la base de datos (los trabajos, sus extravars y su salida) se guarda
 
 Se registra todo cambio, y todo intento denegado:
 
-* Cada creación, cambio y borrado, por la interfaz o por la API, se escribe en el registro de auditoría con el usuario, su
-  dirección, la acción, el objeto y el resultado. También se registran las denegaciones y los inicios de sesión, incluidos los fallidos.
+* Cada creación, cambio y borrado, por la interfaz o por la API, se escribe en el registro de auditoría con el usuario, su dirección, la acción, el objeto y el resultado. También se registran las denegaciones y los inicios de sesión, incluidos los fallidos.
 * Los valores que parecen secretos se ocultan antes de escribirse.
 * El registro se conserva 365 días por defecto, y puede copiarse a syslog por UDP, TCP o TLS.
 
@@ -121,10 +114,8 @@ El código que trata la entrada del usuario evita las inyecciones clásicas:
 El tráfico desde y hacia AnsibleForms puede cifrarse de extremo a extremo:
 
 * La aplicación sirve [HTTPS](../security/https.html) ella misma, o se sitúa tras tu proxy inverso.
-* Un runner habla con la aplicación por un WebSocket, `wss://` con una dirección HTTPS, y la aplicación
-  fija el certificado de uno entrante, consulta [Modos](../rte/modes.html).
-* LDAP, el inicio de sesión único, los runners, git, los almacenes de secretos y las llamadas REST de las expresiones comprueban el
-  certificado del servidor al que llegan, salvo que un administrador desactive la comprobación para un servidor con certificado autofirmado.
+* Un runner habla con la aplicación por un WebSocket, `wss://` con una dirección HTTPS, y la aplicación fija el certificado de uno entrante, consulta [Modos](../rte/modes.html).
+* LDAP, el inicio de sesión único, los runners, git, los almacenes de secretos y las llamadas REST de las expresiones comprueban el certificado del servidor al que llegan, salvo que un administrador desactive la comprobación para un servidor con certificado autofirmado.
 
 ### Conexiones salientes
 

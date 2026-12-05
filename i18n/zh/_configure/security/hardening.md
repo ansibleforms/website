@@ -23,12 +23,9 @@ translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 
 本地管理员账户在首次启动时根据 [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) 和 [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD) 创建，后者的默认值为 `AnsibleForms!123`。
 
-* 使用公开的默认密码 `AnsibleForms!123` 登录后必须先修改密码：在此之前，服务器对除修改密码之外的
-  所有请求都返回 `403`（代码 `password_change_required`），浏览器会显示一个
-  无法关闭的修改密码页面。新密码不能再是默认密码。
+* 使用公开的默认密码 `AnsibleForms!123` 登录后必须先修改密码：在此之前，服务器对除修改密码之外的所有请求都返回 `403`（代码 `password_change_required`），浏览器会显示一个无法关闭的修改密码页面。新密码不能再是默认密码。
 * `ADMIN_PASSWORD` 只在首次创建账户时读取：请在首次启动前设置您自己的值。
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` 会在每次启动时将密码重置为 `ADMIN_PASSWORD`。
-  只用它来找回丢失的密码，然后取消设置并重启。
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` 会在每次启动时将密码重置为 `ADMIN_PASSWORD`。只用它来找回丢失的密码，然后取消设置并重启。
 * 先设置两个主密钥：参见 [密钥与加密](secrets.html)。
 * 一旦 LDAP 或 SSO 登录可用，请只将本地管理员留作紧急情况使用，并为其设置一个保存在您的密码库中的长密码。
 
@@ -57,25 +54,16 @@ translated_from: 447114cdd6c0cc88d49fe1df43a01a3fcd09ef74
 
 AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请让该数据库远离网络：
 
-* docker-compose 项目在主机上发布 MySQL（`MYSQLDB_LOCAL_PORT`，`3306`），并自带 root
-  密码 `AnsibleForms!123`。请删除该端口映射，或将其绑定到 `127.0.0.1`，并修改密码。
-* 使用专用账户而不是 `root` 进行连接，在 [`DB_USER`](../customization/server.html#env_DB_USER) 和
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD) 中设置。它只需要对 `AnsibleForms` schema 的权限：
+* docker-compose 项目在主机上发布 MySQL（`MYSQLDB_LOCAL_PORT`，`3306`），并自带 root密码 `AnsibleForms!123`。请删除该端口映射，或将其绑定到 `127.0.0.1`，并修改密码。
+* 使用专用账户而不是 `root` 进行连接，在 [`DB_USER`](../customization/server.html#env_DB_USER) 和 [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD) 中设置。它只需要对 `AnsibleForms` schema 的权限：
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  这涵盖了创建 schema（包括 `CREATE DATABASE`）、升级时修补 schema，以及
-  以同一用户身份运行的 [备份](../production/backups.html) 和恢复：导出使用
-  `--no-tablespaces`，因此不需要 `PROCESS` 之类的服务器级权限。如果可以，请将 `%` 替换为
-  应用的地址。像 `root` 一样对所有数据库都有权限的用户，会把应用中的一个漏洞变成
-  整个数据库服务器的漏洞：**状态** 页面会在其 **数据库用户** 检查项中对此发出警告，日志也会
-  在每次启动时发出警告。
-* schema 创建后，将 [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) 设为 `0`。
-  创建 schema 会先删除所有表；设为 `0` 时，启动引导和 `/api/v2/schema`
-  端点都无法执行它。
+  这涵盖了创建 schema（包括 `CREATE DATABASE`）、升级时修补 schema，以及以同一用户身份运行的 [备份](../production/backups.html) 和恢复：导出使用 `--no-tablespaces`，因此不需要 `PROCESS` 之类的服务器级权限。如果可以，请将 `%` 替换为应用的地址。像 `root` 一样对所有数据库都有权限的用户，会把应用中的一个漏洞变成整个数据库服务器的漏洞：**状态** 页面会在其 **数据库用户** 检查项中对此发出警告，日志也会在每次启动时发出警告。
+* schema 创建后，将 [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) 设为 `0`。创建 schema 会先删除所有表；设为 `0` 时，启动引导和 `/api/v2/schema` 端点都无法执行它。
 
 ---
 
@@ -85,8 +73,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER)：`strict` 或 `paranoid`，永远不要用 `legacy`，它允许用户运行服务器代码。
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS)：REST 表达式不能访问的主机，例如 `169.254.169.254,127.0.0.0/8`。
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS)：设置后，REST 表达式只能访问
-  这些主机和范围。拒绝列表优先于它。
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS)：设置后，REST 表达式只能访问这些主机和范围。拒绝列表优先于它。
 
 这两个列表只覆盖 AnsibleForms 自身的 REST 辅助函数；playbook 在它们之外运行，不受过滤。
 
@@ -98,11 +85,8 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 
 作业的 extravars 和输出保存在数据库中，并向所有能看到该作业的人显示：
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX)：键匹配的 extravars
-  显示为 `********`。默认值为 `password|secret|token`；密码字段总是会被掩码。请用
-  您的表单所用的名称扩展它，例如 `password|secret|token|apikey|passphrase`。
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS)：精简随每个作业发送的
-  `ansibleforms_user` 对象，否则它会包含用户的全部组成员关系。
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX)：键匹配的 extravars显示为 `********`。默认值为 `password|secret|token`；密码字段总是会被掩码。请用您的表单所用的名称扩展它，例如 `password|secret|token|apikey|passphrase`。
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS)：精简随每个作业发送的 `ansibleforms_user` 对象，否则它会包含用户的全部组成员关系。
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) 只用于隐藏冗杂的任务；隐藏密钥请使用 `no_log`。
 
 ---
@@ -113,8 +97,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 
 * 脚本只能来自应用本身，因此注入页面的脚本不会运行。
 * 其他任何网站都不能在框架中显示该界面。
-* 它允许应用所需的内容：在浏览器中计算的本地表单表达式（`'unsafe-eval'`）、内联
-  样式、来自任意 URL 的图片（表单和类别图片），以及代码编辑器的 worker。
+* 它允许应用所需的内容：在浏览器中计算的本地表单表达式（`'unsafe-eval'`）、内联样式、来自任意 URL 的图片（表单和类别图片），以及代码编辑器的 worker。
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) 默认为 `1`，并应保持不变。设为 `0` 时，策略以 `Content-Security-Policy-Report-Only` 发送：浏览器控制台会列出它本会阻止的内容，但不会阻止任何内容。仅在暂时无法配合该策略工作的部署中使用 `0`，例如会注入自己脚本的反向代理。在设置页面上的修改无需重启即可生效。
 
@@ -125,8 +108,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 管理员可以从浏览器修改大部分配置。当配置保存在其他地方时，请收紧这一点：
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`：只读设置，用于 [托管环境](../seed/environment-and-audit.html)。
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0`：当表单在 git 中维护时，移除内置的
-  设计器。
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0`：当表单在 git 中维护时，移除内置的设计器。
 
 ---
 
@@ -134,10 +116,8 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 
 这些功能默认关闭。只在使用时才打开它们；在设置页面上的修改无需重启即可生效：
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP)：在 `/api/v2/mcp` 上提供 [MCP 服务器](../mcp/)，
-  使 MCP 客户端可以使用用户的令牌启动表单。
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT)：[聊天助手](../chat/)。表单定义
-  以及正在填写的值会被发送到配置的模型提供商。
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP)：在 `/api/v2/mcp` 上提供 [MCP 服务器](../mcp/)，使 MCP 客户端可以使用用户的令牌启动表单。
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT)：[聊天助手](../chat/)。表单定义以及正在填写的值会被发送到配置的模型提供商。
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) 的作用方向正好相反：它默认为 `enforce`，因此服务器会拒绝值违反表单规则的启动，包括通过 REST API 的启动。请保持该设置：`log` 只记录本会被拒绝的内容，`off` 什么都不检查，参见 [启动验证](../launch-validation/)。
 

@@ -152,16 +152,11 @@ Des de la 7.5.0 tres opcions de rol limiten quins formularis, playbooks i workfl
 
 Un formulari executa un playbook amb el seu `playbook`, els seus passos d'ansible i els workflows que executa, comptat amb el repositori que indica (`playbookRepository`, des de la 7.8.0, on `__self__` és aquell on és el formulari): `playbooks/site.yml` d'un repositori no és `site.yml` d'un altre. Vegeu [Un repositori amb l'estructura pròpia d'Ansible](../repositories/ansible-layout.html). El que un dissenyador limitat no pot fer:
 
-- **Veure un fitxer amagat.** Mai no es llista ni s'anomena: obrir-ne un respon com un fitxer que no existeix, i un fitxer nou amb el seu nom
-  com un fitxer que ja existeix.
-- **Apuntar-hi.** Un formulari que anomena un formulari amagat com a subformulari no en mostra res, i es rebutja un formulari o un fitxer de
-  workflow que anomena un playbook o un workflow amagat.
-- **Canviar un subformulari compartit.** Un subformulari que també fa servir un formulari amagat és de només lectura, i un formulari desat ha
-  de conservar un dels rols de l'usuari.
-- **Tocar els formularis amagats d'un fitxer.** Un fitxer amb diversos formularis conserva els amagats tal com són en desar, i es rebutja
-  restaurar una còpia de seguretat dels formularis.
-- **Afegir codi que executa el servidor.** Un formulari desat no pot guanyar cap expressió ni cap consulta que executi el servidor, i la
-  previsualització d'un formulari encara no desat no executa cap expressió pròpia.
+- **Veure un fitxer amagat.** Mai no es llista ni s'anomena: obrir-ne un respon com un fitxer que no existeix, i un fitxer nou amb el seu nom com un fitxer que ja existeix.
+- **Apuntar-hi.** Un formulari que anomena un formulari amagat com a subformulari no en mostra res, i es rebutja un formulari o un fitxer de workflow que anomena un playbook o un workflow amagat.
+- **Canviar un subformulari compartit.** Un subformulari que també fa servir un formulari amagat és de només lectura, i un formulari desat ha de conservar un dels rols de l'usuari.
+- **Tocar els formularis amagats d'un fitxer.** Un fitxer amb diversos formularis conserva els amagats tal com són en desar, i es rebutja restaurar una còpia de seguretat dels formularis.
+- **Afegir codi que executa el servidor.** Un formulari desat no pot guanyar cap expressió ni cap consulta que executi el servidor, i la previsualització d'un formulari encara no desat no executa cap expressió pròpia.
 - **Llegir noms de fitxer a la sortida de git.** La sortida d'un pull o d'un push omet les línies que anomenen fitxers.
 
 `allowFormDesign`, `allowPlaybookDesign` i `allowWorkflowDesign` continuen decidint si els fitxers mostrats es poden canviar. Els inventaris, els fitxers de variables, les categories i les constants continuen visibles per a tot dissenyador. Un usuari amb només una part de la configuració veu només els seus propis formularis i fitxers de workflow a les pestanyes **Formularis** de les pàgines de configuració i a la pestanya **Usat per** d'una credencial.

@@ -27,13 +27,7 @@ Prepare the upgrade so that you can go back if something goes wrong:
 * **Take a backup** under **Settings → Backups**. The new release upgrades the database schema at its first start.
 * **Read the [changelog](../changelog)** for the releases between your version and the new one.
 * **Moving to a new major version?** Follow [Upgrading to v7](../upgrade-7.html) first.
-* **Coming from 6.5?** The 6.x project, on its `v6` branch, has no `rte` container. Update your copy of the project to
-  its `main` branch, keeping your `.env` settings and your `data` folder, so that `docker-compose.yml` has the `rte`
-  service. That compose file sets `CONFIG_SEED_PATH`, and a 6.x `data` folder has no `seed.yaml`: copy `data/seed.yaml` from
-  the repository, and add `RTE_TOKEN` (at least 16 characters) to your `.env`, as the repository's `.env` has it. Without them the
-  app refuses to start. The 7 images run as uid 1000 instead of root: give that user the `data` folder once, leaving the MySQL
-  files to MySQL, with `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
-  The `data/ssh` folder is now mounted at `/home/node/.ssh` instead of `/root/.ssh`.
+* **Coming from 6.5?** The 6.x project, on its `v6` branch, has no `rte` container. Update your copy of the project to its `main` branch, keeping your `.env` settings and your `data` folder, so that `docker-compose.yml` has the `rte` service. That compose file sets `CONFIG_SEED_PATH`, and a 6.x `data` folder has no `seed.yaml`: copy `data/seed.yaml` from the repository, and add `RTE_TOKEN` (at least 16 characters) to your `.env`, as the repository's `.env` has it. Without them the app refuses to start. The 7 images run as uid 1000 instead of root: give that user the `data` folder once, leaving the MySQL files to MySQL, with `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. The `data/ssh` folder is now mounted at `/home/node/.ssh` instead of `/root/.ssh`.
 * **Coming from 7.2?** Update `docker-compose.yml` and `data/seed.yaml` together: see [From 7.2 to 7.3](#from-72-to-73) first.
 * **Coming from 7.8?** The runner runs each job in a container of its own: see [From 7.8 to 7.9](#from-78-to-79).
 

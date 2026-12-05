@@ -34,8 +34,7 @@ Um utilizador local que inicia sessão com a palavra-passe predefinida pública 
 Alterar `ADMIN_USERNAME` depois do primeiro arranque cria um segundo utilizador admin com esse nome; o antigo é mantido.
 
 {: .warning }
-> `REINIT_ADMIN=1` repõe a palavra-passe em **cada** arranque enquanto estiver definida. Use-a para recuperar uma palavra-passe de admin perdida,
-> depois remova-a e reinicie.
+> `REINIT_ADMIN=1` repõe a palavra-passe em **cada** arranque enquanto estiver definida. Use-a para recuperar uma palavra-passe de admin perdida, depois remova-a e reinicie.
 
 ---
 
@@ -64,8 +63,7 @@ Um grupo que ainda tem utilizadores não pode ser eliminado: remova primeiro os 
 O separador **Detalhes** da página de um utilizador tem um interruptor **Permitir início de sessão**, também disponível como **Bloquear início de sessão** e **Permitir início de sessão** no menu de linha da lista de utilizadores. Existe tanto para os utilizadores locais como para os utilizadores LDAP e SSO:
 
 - **Ligado**: o utilizador inicia sessão normalmente.
-- **Desligado**: as sessões do utilizador terminam de imediato e todos os inícios de sessão são recusados, até um admin voltar a ligá-lo. A página
-  pede confirmação antes.
+- **Desligado**: as sessões do utilizador terminam de imediato e todos os inícios de sessão são recusados, até um admin voltar a ligá-lo. A página pede confirmação antes.
 
 O interruptor não pode ser desligado para o utilizador `admin`, a forma de voltar a entrar, nem por um admin para a sua própria conta. A página de um utilizador LDAP ou SSO tem também **Terminar sessões**, que termina a sessão do utilizador em todo o lado sem o bloquear.
 

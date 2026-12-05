@@ -29,15 +29,11 @@ JWT 身份验证提供商不会在登录页面上让任何人登录：它没有�
 
 每个 API 请求先尝试 AnsibleForms 自己的令牌，然后再尝试 JWT 身份验证提供商：
 
-1. AnsibleForms 的令牌（会话令牌或 [API 令牌](../profile/api-token.html)）照旧检查。已过期
-   或已吊销的令牌会被拒绝，并且绝不会再交给提供商尝试。
-2. 只尝试用非对称算法签名的令牌：RS256、RS384、RS512、PS256、PS384、PS512、ES256、ES384 或
-   ES512。用共享密钥（HS256）签名或没有签名（`none`）的令牌会被拒绝。
+1. AnsibleForms 的令牌（会话令牌或 [API 令牌](../profile/api-token.html)）照旧检查。已过期或已吊销的令牌会被拒绝，并且绝不会再交给提供商尝试。
+2. 只尝试用非对称算法签名的令牌：RS256、RS384、RS512、PS256、PS384、PS512、ES256、ES384 或ES512。用共享密钥（HS256）签名或没有签名（`none`）的令牌会被拒绝。
 3. 令牌的 `iss` 声明选出 **颁发者 URL** 与之相同的已启用提供商；末尾的 `/` 没有影响。
-4. 签名密钥来自提供商的发现文档 `<issuer>/.well-known/openid-configuration`，通过其
-   `jwks_uri` 获取。密钥会被缓存，当令牌指定了缓存中没有的密钥时（密钥轮换）会重新读取。
-5. 验证签名、颁发者、受众（`aud` 必须包含提供商的 **受众**）和过期时间，
-   并对时钟差异容许 30 秒的误差。
+4. 签名密钥来自提供商的发现文档 `<issuer>/.well-known/openid-configuration`，通过其 `jwks_uri` 获取。密钥会被缓存，当令牌指定了缓存中没有的密钥时（密钥轮换）会重新读取。
+5. 验证签名、颁发者、受众（`aud` 必须包含提供商的 **受众**）和过期时间，并对时钟差异容许 30 秒的误差。
 
 没有任何提供商接受的令牌会得到 `401 Unauthorized` 响应，与不带令牌的请求相同。服务器以 debug 级别记录原因，附带提供商的名称，但绝不记录令牌。
 
@@ -81,12 +77,9 @@ JWT 身份验证提供商不会在登录页面上让任何人登录：它没有�
 
 此示例接受 `https://keycloak.example.com` 上的 realm `example` 为客户端 `ansibleforms-api` 颁发的令牌：
 
-1. 在 Keycloak 中，向集成所用客户端的客户端作用域添加一个 **Audience** 映射器，将 **Included Client
-   Audience** 设为 `ansibleforms-api`，并打开 **Add to access token**。
-2. 添加一个 **Group Membership** 映射器，将 **Token Claim Name** 设为 `groups`，关闭 **Full group path**，并打开 **Add to access
-   token**。
-3. 在 AnsibleForms 中添加一个 JWT 身份验证提供商，颁发者为 `https://keycloak.example.com/realms/example`，
-   受众为 `ansibleforms-api`，用户名声明为 `preferred_username`，组声明为 `groups`。
+1. 在 Keycloak 中，向集成所用客户端的客户端作用域添加一个 **Audience** 映射器，将 **Included Client Audience** 设为 `ansibleforms-api`，并打开 **Add to access token**。
+2. 添加一个 **Group Membership** 映射器，将 **Token Claim Name** 设为 `groups`，关闭 **Full group path**，并打开 **Add to access token**。
+3. 在 AnsibleForms 中添加一个 JWT 身份验证提供商，颁发者为 `https://keycloak.example.com/realms/example`，受众为 `ansibleforms-api`，用户名声明为 `preferred_username`，组声明为 `groups`。
 
 之后，集成使用用户的访问令牌调用 API：
 

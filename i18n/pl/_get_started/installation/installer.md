@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 Skrypt:
 
 1. Sprawdza, czy serwer działa pod Linuksem na amd64 lub arm64, i odnajduje `curl` lub `wget` oraz `sha256sum`
-2. Pobiera `ansibleforms-installer_linux_<arch>` z najnowszego wydania
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) lub z wydania wskazanego przez `AF_INSTALLER_VERSION`
+2. Pobiera `ansibleforms-installer_linux_<arch>` z najnowszego wydania [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) lub z wydania wskazanego przez `AF_INSTALLER_VERSION`
 3. Sprawdza go względem `checksums.txt` wydania i nie używa żadnego pobranego pliku, którego suma kontrolna się różni
-4. Zachowuje go jako `ansibleforms-installer`, w `/usr/local/bin` dla roota, a w pozostałych przypadkach w `~/.local/bin`, na potrzeby późniejszych aktualizacji i kopii zapasowych.
-   Przez sudo uruchamiaj go pełną ścieżką: `secure_path` sudo, tak jak w systemach Red Hat, często pomija `/usr/local/bin`
+4. Zachowuje go jako `ansibleforms-installer`, w `/usr/local/bin` dla roota, a w pozostałych przypadkach w `~/.local/bin`, na potrzeby późniejszych aktualizacji i kopii zapasowych. Przez sudo uruchamiaj go pełną ścieżką: `secure_path` sudo, tak jak w systemach Red Hat, często pomija `/usr/local/bin`
 5. Uruchamia go z podanymi flagami, odczytując klawiaturę z terminala, mimo że skrypt przyszedł przez potok
 
 Bez terminala, na przykład w zadaniu CI, instalator działa bez nadzoru (zobacz [Bez nadzoru](#unattended)).
@@ -393,14 +391,11 @@ Runner działa w tej samej wersji co jego AnsibleForms: najpierw zaktualizuj Ans
 
 Runner 7.2 działa w trybie bazy danych, przestarzałym od wersji 7.3.0: jego runner Node przechowuje ustawienia bazy danych AnsibleForms. Instalator go znajduje (zobacz [Istniejąca instalacja](#an-existing-installation)), a jego aktualizacja przenosi go do trybu gniazda pod tym samym runnerem:
 
-1. Odczytuje nazwę runnera (`RTE_NAME`) i token (`RTE_TOKEN`) ze starego kontenera. Gdy stary runner nie zarejestrował się sam
-   (`RTE_REGISTER=0`), wpisujesz nazwę, którą jego runner ma w **Połączenia > Runnery**
+1. Odczytuje nazwę runnera (`RTE_NAME`) i token (`RTE_TOKEN`) ze starego kontenera. Gdy stary runner nie zarejestrował się sam (`RTE_REGISTER=0`), wpisujesz nazwę, którą jego runner ma w **Połączenia > Runnery**
 2. Pyta o adres aplikacji i tryb, domyślnie **wychodzący** lub przychodzący, a dla przychodzącego o port i adres tego serwera
 3. Pokazuje plan, a następnie tworzy kopię zapasową starego pliku compose i `.env` w `installer-backups`
-4. Zapisuje układ Runnera instalatora bez ustawień `DB_*`. Zachowuje ustawienia, których sam nie zapisuje, takie jak
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, proxy i strefę czasową
-5. Uruchamia nowy runner, runner AnsibleForms, obok starego. Nowy runner loguje się własnym tokenem runnera, a AnsibleForms samo przenosi runner do
-   nowego trybu, **bez zatwierdzania**: jego zadania i formularze, które go wskazują, pozostają bez zmian
+4. Zapisuje układ Runnera instalatora bez ustawień `DB_*`. Zachowuje ustawienia, których sam nie zapisuje, takie jak `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, proxy i strefę czasową
+5. Uruchamia nowy runner, runner AnsibleForms, obok starego. Nowy runner loguje się własnym tokenem runnera, a AnsibleForms samo przenosi runner do nowego trybu, **bez zatwierdzania**: jego zadania i formularze, które go wskazują, pozostają bez zmian
 6. Gdy nowy runner jest połączony, stary kontener jest zatrzymywany i usuwany
 
 Przychodzący Runner udostępnia HTTPS z przypiętym certyfikatem, tak jak nowy (zobacz [Runner](#a-runner)), a instalator wypisuje odcisk jego certyfikatu. Gdy stary runner zajmuje port potrzebny nowemu, jest najpierw zatrzymywany, więc Runner jest niedostępny, dopóki nowy się nie połączy. W trybie wychodzącym nowy runner zajmuje wolny port na `127.0.0.1` i działa obok starego bez przerwy.

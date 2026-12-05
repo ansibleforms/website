@@ -40,10 +40,8 @@ Integrationen, die die Token ihrer Benutzer von einem OpenID Connect-Anbieter ha
 
 Die Anmeldeseite hat ein Formular für Benutzername und Passwort sowie eine Schaltfläche für jeden aktivierten Single-Sign-on-Anbieter:
 
-- **Benutzername und Passwort** werden zuerst mit den lokalen Benutzern abgeglichen. Nur wenn kein lokaler Benutzer diesen Namen hat und LDAP
-  aktiviert ist, wird das Verzeichnis gefragt. Ein lokaler Benutzer mit falschem Passwort wird abgewiesen, ohne LDAP zu fragen.
-- **Die Schaltflächen Entra ID und OpenID** erscheinen unter **Anmelden**, wenn ein solcher Anbieter aktiviert ist. Sie schicken den Browser zum
-  Anbieter und zurück; kein Passwort erreicht AnsibleForms.
+- **Benutzername und Passwort** werden zuerst mit den lokalen Benutzern abgeglichen. Nur wenn kein lokaler Benutzer diesen Namen hat und LDAP aktiviert ist, wird das Verzeichnis gefragt. Ein lokaler Benutzer mit falschem Passwort wird abgewiesen, ohne LDAP zu fragen.
+- **Die Schaltflächen Entra ID und OpenID** erscheinen unter **Anmelden**, wenn ein solcher Anbieter aktiviert ist. Sie schicken den Browser zum Anbieter und zurück; kein Passwort erreicht AnsibleForms.
 
 Es ist jeweils nur ein Entra ID-Anbieter und ein OIDC-Anbieter aktiviert: Das Aktivieren eines Anbieters schaltet die anderen seines Typs aus. Eine fehlgeschlagene Anmeldung mit Benutzername und Passwort zeigt immer dieselbe allgemeine Meldung; der Grund steht im Serverprotokoll und im Audit-Protokoll.
 

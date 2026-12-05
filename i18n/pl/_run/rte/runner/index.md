@@ -62,12 +62,9 @@ Silnik kontenerów należy do Ciebie: Docker lub Podman na hoście albo Twój kl
 
 Kontroler przekazuje każde zadanie jednemu ze swoich runnerów, z plikami playbooka i poświadczeniami zadania zapieczętowanymi dla niego.
 
-1. **Kontener zadania** : runner uruchamia kontener z obrazu zadania (zobacz [Obraz dla zadania](#an-image-per-job)) i zapisuje
-   zadanie na jego stdin: jego pliki, extra vars i sekrety
-2. **Uruchomienie** : w tym kontenerze własna binarka runnera uruchamia playbook za pomocą ansible-core obrazu, z jego inwentarzem,
-   poświadczeniami, limitem i extra vars
-3. **Wynik** : wynik, zdarzenia i zakończenie zadania wracają jako numerowane linie, które runner czyta jako logi kontenera i
-   wysyła do kontrolera, z zamaskowanymi sekretami
+1. **Kontener zadania** : runner uruchamia kontener z obrazu zadania (zobacz [Obraz dla zadania](#an-image-per-job)) i zapisuje zadanie na jego stdin: jego pliki, extra vars i sekrety
+2. **Uruchomienie** : w tym kontenerze własna binarka runnera uruchamia playbook za pomocą ansible-core obrazu, z jego inwentarzem, poświadczeniami, limitem i extra vars
+3. **Wynik** : wynik, zdarzenia i zakończenie zadania wracają jako numerowane linie, które runner czyta jako logi kontenera i wysyła do kontrolera, z zamaskowanymi sekretami
 4. **Koniec** : kontener jest usuwany po zakończeniu zadania. Przerwanie zatrzymuje kontener
 
 Runner i jego zadania nie współdzielą niczego w sieci ani na dysku. Zrestartowany runner odnajduje kontenery swoich zadań i czyta dalej od miejsca, w którym przerwał, a to, czego kontroler jeszcze nie zapisał, jest wysyłane ponownie po ponownym połączeniu.
@@ -118,17 +115,10 @@ Zadanie działa w obrazie środowiska uruchomieniowego, `RTE_IMAGE`, chyba że j
 
 Runner uruchamia kod napisany przez autorów formularzy, więc jest zbudowany tak, by przechowywać jak najmniej:
 
-* **Tylko jego token** : runner nie ma poświadczeń do bazy danych ani `ENCRYPTION_SECRET`. Nie przyjmuje żadnych wywołań poza gniazdem
-  kontrolera, z jego tokenem, i nie ma użytkowników, logowania ani stron WWW. Przez gniazdo może tylko uruchamiać zadania, które wysyła mu
-  kontroler, raportować o nich i prosić o ich pliki: nie może utworzyć zadania, odczytać innego zadania ani rozdawać poświadczeń
-* **Zapieczętowane sekrety** : runner nigdy nie czyta tabeli poświadczeń ani magazynu sekretów. Dostaje sekrety zadań, które uruchamia,
-  zapieczętowane tylko dla swojego tokenu i id tego zadania, więc paczka przeznaczona dla innego runnera lub innego zadania się nie otwiera,
-  a zmieniony bajt jest odrzucany
-* **Sprawdzane połączenie** : w trybie wychodzącym runner sprawdza certyfikat kontrolera. W trybie przychodzącym przez HTTPS kontroler przypina
-  własny certyfikat runnera, gdy ten dołącza, i łączy się z nim tylko wtedy, gdy przedstawia właśnie ten (zobacz [Tryby](../modes.html#inbound)).
-  Runner przychodzący przez zwykłe HTTP powinien być w sieci prywatnej, takiej jak sieć projektu Docker Compose
-* **Bez szablonów od użytkowników** : {% raw %}wartość formularza, która zawiera `{{`, `{%` lub `{#`, trafia do playbooka jako niebezpieczny ciąg (unsafe){% endraw %},
-  którego ansible nigdy nie przetwarza jako szablonu, chyba że formularz ustawia `allowJinjaInExtravars`, a żadna powłoka nigdy nie uruchamia wiersza poleceń
+* **Tylko jego token** : runner nie ma poświadczeń do bazy danych ani `ENCRYPTION_SECRET`. Nie przyjmuje żadnych wywołań poza gniazdem kontrolera, z jego tokenem, i nie ma użytkowników, logowania ani stron WWW. Przez gniazdo może tylko uruchamiać zadania, które wysyła mu kontroler, raportować o nich i prosić o ich pliki: nie może utworzyć zadania, odczytać innego zadania ani rozdawać poświadczeń
+* **Zapieczętowane sekrety** : runner nigdy nie czyta tabeli poświadczeń ani magazynu sekretów. Dostaje sekrety zadań, które uruchamia, zapieczętowane tylko dla swojego tokenu i id tego zadania, więc paczka przeznaczona dla innego runnera lub innego zadania się nie otwiera, a zmieniony bajt jest odrzucany
+* **Sprawdzane połączenie** : w trybie wychodzącym runner sprawdza certyfikat kontrolera. W trybie przychodzącym przez HTTPS kontroler przypina własny certyfikat runnera, gdy ten dołącza, i łączy się z nim tylko wtedy, gdy przedstawia właśnie ten (zobacz [Tryby](../modes.html#inbound)). Runner przychodzący przez zwykłe HTTP powinien być w sieci prywatnej, takiej jak sieć projektu Docker Compose
+* **Bez szablonów od użytkowników** : {% raw %}wartość formularza, która zawiera `{{`, `{%` lub `{#`, trafia do playbooka jako niebezpieczny ciąg (unsafe){% endraw %}, którego ansible nigdy nie przetwarza jako szablonu, chyba że formularz ustawia `allowJinjaInExtravars`, a żadna powłoka nigdy nie uruchamia wiersza poleceń
 * **Nie jako root** : runner i jego zadania działają jako uid 1000, więc playbook może robić w swoim kontenerze to, co może ten użytkownik, i nic więcej
 
 Traktuj jego kontener, gniazdo silnika, które trzyma, jego obrazy i środowisko z taką samą starannością jak kontener kontrolera.

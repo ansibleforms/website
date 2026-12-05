@@ -50,9 +50,6 @@ Tutti e tre sono obbligatori. La versione abilitata fino a quel momento resta qu
 
 ## Abilitare una versione
 
-**Abilita** nel menu di una riga, o l'interruttore **Abilitato** nella pagina della versione, rende quella versione quella che gli utenti accettano e disattiva
-le altre.
+**Abilita** nel menu di una riga, o l'interruttore **Abilitato** nella pagina della versione, rende quella versione quella che gli utenti accettano e disattiva le altre.
 
-Agli utenti che hanno già accettato quella versione non viene chiesto di nuovo, quindi una versione precedente si può riabilitare senza chiederlo a tutti.
-**Disabilita** sulla versione abilitata disattiva il disclaimer finché non si abilita di nuovo una versione; le versioni e le accettazioni restano.
-Eliminare una versione elimina anche le sue accettazioni, ed eliminare quella abilitata disattiva il disclaimer.
+Agli utenti che hanno già accettato quella versione non viene chiesto di nuovo, quindi una versione precedente si può riabilitare senza chiederlo a tutti. **Disabilita** sulla versione abilitata disattiva il disclaimer finché non si abilita di nuovo una versione; le versioni e le accettazioni restano. Eliminare una versione elimina anche le sue accettazioni, ed eliminare quella abilitata disattiva il disclaimer.

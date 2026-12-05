@@ -25,8 +25,7 @@ Standardmäßig betreibt ein AnsibleForms-Container die Webanwendung und die Hin
 Um mehrere Replikas hinter einem Load Balancer zu betreiben, teilen Sie den Prozess mit `AF_ROLE` auf:
 
 - `controller`-Knoten (vor 7.8.0 `app`, bis 8.0 weiterhin gelesen) stellen die Weboberfläche und die API bereit: betreiben Sie so viele, wie Sie möchten, jeden mit demselben `ACCESS_TOKEN_SECRET`
-- ein `worker` erledigt die Hintergrundarbeit: das Schema und seine Aktualisierungen, den Konfigurations-Seed, die Zeitpläne, das nächtliche Backup, die Repository-
-  Synchronisierungen und die Aufräumarbeiten. Ein Worker arbeitet gleichzeitig und hält dabei eine Datenbanksperre; ein zweiter wartet und übernimmt, wenn der erste stoppt
+- ein `worker` erledigt die Hintergrundarbeit: das Schema und seine Aktualisierungen, den Konfigurations-Seed, die Zeitpläne, das nächtliche Backup, die Repository- Synchronisierungen und die Aufräumarbeiten. Ein Worker arbeitet gleichzeitig und hält dabei eine Datenbanksperre; ein zweiter wartet und übernimmt, wenn der erste stoppt
 - `rte` startet den veralteten [Node-Runner](rte/run.html); der [AnsibleForms-Runner](rte/runner/) ist ein eigenes Image
 
 Die Controller-Knoten und der Worker teilen sich die Datenbank, das persistente Volume und `ENCRYPTION_SECRET`. Ein Runner in einem Socket-Modus (ausgehend oder eingehend, siehe [Modi](rte/modes.html)) braucht weder die Datenbank noch `ENCRYPTION_SECRET`. Der Chat-Assistent braucht Sticky Sessions, und jeder Knoten führt sein eigenes Protokoll. Siehe [Skalierung](production/scaling.html) und das Setup [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -80,8 +79,7 @@ Den Fortschritt über eine jobspezifische Logdatei verfolgen (v6.1.2).
 AnsibleForms kann neben der Ansible-Ausgabe eine **jobspezifische Logdatei** anzeigen. So lässt sich der Fortschritt lang laufender eigener Module verfolgen, die während der Ausführung sonst keine sichtbare Rückmeldung liefern würden.
 
 {: .note }
-> Diese Funktion funktioniert nur für Playbooks, die auf einem AnsibleForms-Runner laufen. Vorlagen und Jobs auf AWX, AAP, Ascender, Semaphore, Rundeck oder
-> Jenkins haben keine Logdatei.
+> Diese Funktion funktioniert nur für Playbooks, die auf einem AnsibleForms-Runner laufen. Vorlagen und Jobs auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins haben keine Logdatei.
 
 **Wie es funktioniert:**
 - Während eines Joblaufs beobachtet der Runner eine Logdatei unter einem bekannten Pfad im Playbook-Ordner
@@ -195,8 +193,7 @@ Sobald sich das referenzierte Feld ändert, wird das referenzierende Feld neu au
 Die Client-Webanwendung wertet Felder alle 100 ms neu aus; mit aktuellen Prozessoren und der Chromium-Engine ergibt das ein nahtloses Erlebnis.
 
 {: .note }
-> Eine Referenz auf ein anderes Enum-Feld gibt die ausgewählten Werte zurück, **nicht** die ganze Auswahlliste. Verwenden Sie die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)`.
-> **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
+> Eine Referenz auf ein anderes Enum-Feld gibt die ausgewählten Werte zurück, **nicht** die ganze Auswahlliste. Verwenden Sie die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)`. **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
 
 Die Beispiele fragen `CONN1` ab, eine [Datenbank](databases.html) unter Verbindungen > Datenbanken (ab 7.5.0) oder Anmeldedaten vom Typ Datenbank.
 
@@ -269,8 +266,7 @@ Ein Platzhalter, der auf ein objektbasiertes Enum-Feld zeigt, muss entweder die 
 Ein Platzhalter, der auf ein Ausdrucksfeld zeigt, gibt das ganze Objekt zurück, oder Sie verwenden einen fortgeschrittenen, JavaScript-ähnlichen Verweis wie `$(myarray[0].name)`.
 
 {: .important }
-> Der Platzhalter wird ersetzt, **bevor** der Ausdruck ausgewertet wird. Wenn Sie als Ergebnis einen String erwarten, müssen Sie ihn in Anführungszeichen setzen.
-> **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
+> Der Platzhalter wird ersetzt, **bevor** der Ausdruck ausgewertet wird. Wenn Sie als Ergebnis einen String erwarten, müssen Sie ihn in Anführungszeichen setzen. **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
 
 ```yaml
 - name: field1
@@ -420,8 +416,7 @@ Ein **Wizard** und ein **Workflow** kommen beide in Schritten, arbeiten aber auf
 **Kernaussage:** bei einem Workflow geht es darum, *was läuft und in welcher Reihenfolge*; bei `wizard` darum, *wie der Benutzer das Formular ausfüllt*.
 
 {: .note }
-> Der Formulartyp `multistep` übernahm mit seinen `steps` vor 7 den Teil der Ausführung. Er ist seit 7 veraltet und wird in
-> 8 entfernt: ein Workflow kann alles, was ein Multistep kann, siehe [Multistep-Formulare](forms/multistep.html).
+> Der Formulartyp `multistep` übernahm mit seinen `steps` vor 7 den Teil der Ausführung. Er ist seit 7 veraltet und wird in 8 entfernt: ein Workflow kann alles, was ein Multistep kann, siehe [Multistep-Formulare](forms/multistep.html).
 
 #### Nur Workflow
 {: .no_toc }
@@ -833,8 +828,7 @@ Mehr Informationen über ytt finden Sie unter https://carvel.dev/ytt/.
 > Diese Funktion wurde nicht umfassend getestet, und seit sie als Erweiterung hinzugefügt wurde, kam keine Rückmeldung dazu.  
 > Wenn Sie ytt verwenden, müssen Sie den Designer deaktivieren: der Designer wandelt die YAML-Dateien in zwischengeschaltetes JSON um und verwirft dabei die ytt-Syntax (die aus YAML-Kommentaren besteht).
 
-Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen.
-Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:  
+Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen. Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -945,11 +939,7 @@ Die Benutzeridentität unterstützt Muster wie die folgenden:
 - **Autorisierung im Playbook**: stellen Sie sicher, dass `__ansibleforms__.user.groups` eine erforderliche Gruppe enthält, bevor das Playbook fortfährt, als zusätzliche Prüfung unabhängig von der `roles`-Liste des Formulars
 
 {: .note }
-> Das obige Objekt wird standardmäßig gesendet. Wenn die Instanz `EXTRAVARS_USER_FIELDS` setzt
-> oder das Formular `userExtravars` setzt, werden nur die dort genannten Schlüssel gesendet, daher braucht ein Playbook, das
-> auf `__ansibleforms__.user.groups` prüft, `groups` unter diesen Schlüsseln. Vor 7.9.0 heißt das Objekt `ansibleforms_user`, das weiterhin gesendet wird und veraltet ist.
-> Das Feld `__user__` im Frontend
-> kommt aus dem Login-Token und wird von keiner der beiden Einstellungen gekürzt.
+> Das obige Objekt wird standardmäßig gesendet. Wenn die Instanz `EXTRAVARS_USER_FIELDS` setzt oder das Formular `userExtravars` setzt, werden nur die dort genannten Schlüssel gesendet, daher braucht ein Playbook, das auf `__ansibleforms__.user.groups` prüft, `groups` unter diesen Schlüsseln. Vor 7.9.0 heißt das Objekt `ansibleforms_user`, das weiterhin gesendet wird und veraltet ist. Das Feld `__user__` im Frontend kommt aus dem Login-Token und wird von keiner der beiden Einstellungen gekürzt.
 
 ---
 
@@ -981,10 +971,7 @@ Wenn sowohl der Tag des Monats als auch der Wochentag gesetzt sind, läuft der Z
 Auf der Seite **Zeitpläne** beschreibt der Cron-Editor den Ausdruck und zeigt eine Vorschau seiner nächsten Läufe. Er akzeptiert keine Kurznamen wie `@daily`, keinen Platzhalter `?` und keinen Modifikator `W` (nächster Werktag), halten Sie sich daher an die Formen in der Tabelle.
 
 {: .note }
-> **Zeitzone** Cron-Zeitpläne laufen in der Zeitzone des Servers, gesetzt mit [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (Standard `UTC`), nicht in der Zeitzone Ihres Profils oder Ihres Browsers. `0 2 * * *` mit `LOG_TZ=Europe/Madrid` läuft das ganze Jahr um 02:00
-> Madrider Zeit und folgt dabei der Sommerzeit. Der Cron-Editor zeigt die Vorschau der nächsten Läufe in derselben Zone. Pull-Zeitpläne für Repositories
-> verwenden dieselbe Zone.
+> **Zeitzone** Cron-Zeitpläne laufen in der Zeitzone des Servers, gesetzt mit [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (Standard `UTC`), nicht in der Zeitzone Ihres Profils oder Ihres Browsers. `0 2 * * *` mit `LOG_TZ=Europe/Madrid` läuft das ganze Jahr um 02:00 Madrider Zeit und folgt dabei der Sommerzeit. Der Cron-Editor zeigt die Vorschau der nächsten Läufe in derselben Zone. Pull-Zeitpläne für Repositories verwenden dieselbe Zone.
 
 ---
 

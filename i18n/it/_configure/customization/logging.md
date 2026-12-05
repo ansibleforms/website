@@ -23,8 +23,7 @@ Modificale per regolare quanto si registra, dove vanno i file di log, o per most
 
 ## Esempio
 
-Registra di più nei file che nella console, e mostra gli orari dei log e dei job nell'ora di Amsterdam.
-Nel `.env` del progetto compose:
+Registra di più nei file che nella console, e mostra gli orari dei log e dei job nell'ora di Amsterdam. Nel `.env` del progetto compose:
 
 ```bash
 LOG_LEVEL=info
@@ -36,9 +35,7 @@ LOG_TZ=Europe/Amsterdam
 
 ## Syslog
 
-I server syslog non si configurano più qui: aggiungili in **Impostazioni > Connessioni > Syslog**, vedi [Log](../production/logs.html#syslog).
-Le variabili `LOG_SYSLOG_*` qui sotto sono deprecate dalla 7. Il primo avvio che trova `LOG_SYSLOG_HOST` impostata le importa
-una volta come server syslog `syslog`, che riceve il log del server, e da quel momento le ignora.
+I server syslog non si configurano più qui: aggiungili in **Impostazioni > Connessioni > Syslog**, vedi [Log](../production/logs.html#syslog). Le variabili `LOG_SYSLOG_*` qui sotto sono deprecate dalla 7. Il primo avvio che trova `LOG_SYSLOG_HOST` impostata le importa una volta come server syslog `syslog`, che riceve il log del server, e da quel momento le ignora.
 
 ---
 

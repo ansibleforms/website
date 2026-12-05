@@ -53,8 +53,7 @@ El código de estado indica qué ha ido mal:
 | `429` | Demasiadas peticiones a los endpoints de inicio de sesión y de tokens, o demasiados inicios de sesión fallidos (consulta [Autenticación](authentication.html)) |
 | `500` | El servidor ha fallado; el log del servidor tiene el motivo |
 
-Para un trabajo, un `409` significa que está en un estado que no admite la acción: abortar un trabajo que no se está ejecutando (o cuyo aborto ya se pidió),
-relanzar un trabajo que todavía se está ejecutando, o aprobar o rechazar un trabajo que ya no espera una aprobación.
+Para un trabajo, un `409` significa que está en un estado que no admite la acción: abortar un trabajo que no se está ejecutando (o cuyo aborto ya se pidió), relanzar un trabajo que todavía se está ejecutando, o aprobar o rechazar un trabajo que ya no espera una aprobación.
 
 ---
 

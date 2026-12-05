@@ -35,7 +35,6 @@ Chaque acceptation est enregistrée pour l'utilisateur et la version, et l'ongle
 
 Depuis la 7.3.0, on peut demander à des utilisateurs choisis d'accepter à nouveau une version, sans le redemander à tout le monde.
 
-**Redemander** dans un menu de ligne, ou sur les lignes cochées dans la liste, efface ces acceptations après une confirmation : ces utilisateurs reçoivent à nouveau
-l'avertissement à leur prochaine requête, sans se reconnecter. La liste peut aussi être exportée, comme tout tableau.
+**Redemander** dans un menu de ligne, ou sur les lignes cochées dans la liste, efface ces acceptations après une confirmation : ces utilisateurs reçoivent à nouveau l'avertissement à leur prochaine requête, sans se reconnecter. La liste peut aussi être exportée, comme tout tableau.
 
 Le [journal d'audit](../production/logs.html#audit-trail) enregistre aussi chaque acceptation, chaque refus et chaque modification de l'avertissement.

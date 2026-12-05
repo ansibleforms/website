@@ -23,8 +23,7 @@ translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
 
 ## 内置设计器
 
-编辑表单、类别、常量、变量文件、playbook、清单和工作流，每种都可以用 YAML、字段（可视化）
-和预览方式编辑。[设计器](../designer/) 各页面介绍了每个部分。
+编辑表单、类别、常量、变量文件、playbook、清单和工作流，每种都可以用 YAML、字段（可视化）和预览方式编辑。[设计器](../designer/) 各页面介绍了每个部分。
 
 ![内置设计器](../assets/screenshots/designer.jpg)
 

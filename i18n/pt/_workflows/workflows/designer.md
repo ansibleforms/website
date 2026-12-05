@@ -22,8 +22,7 @@ Desenhar um workflow e experimentá-lo sem executar nada
 
 - **O botão `+`** da barra de ferramentas cria um ficheiro de workflow, com um workflow vazio para começar.
 - **YAML** mostra o ficheiro tal como está escrito. Os comentários e a ordem das chaves também são mantidos pelos outros separadores.
-- **Visual** desenha cada workflow do ficheiro como um grafo, com o seu nome e descrição por cima. Um ficheiro com dois workflows
-  mostra ambos, um por baixo do outro.
+- **Visual** desenha cada workflow do ficheiro como um grafo, com o seu nome e descrição por cima. Um ficheiro com dois workflows mostra ambos, um por baixo do outro.
 - **Pré-visualização** é um ensaio do workflow: ver [Experimentá-lo](#trying-it-out).
 
 Os problemas são listados por cima do grafo, cada um com uma ligação que abre o YAML na sua linha: uma ligação a um nó que não existe, um ciclo, um playbook, inventário, credencial, runner ou repositório que o designer não conhece.
@@ -44,12 +43,8 @@ O grafo lê-se da esquerda para a direita, de **START** até aos últimos nós. 
 
 Um nó novo é adicionado com um assistente: **Novo nó em caso de sucesso**, **Novo nó em caso de falha** ou **Novo nó sempre** num nó existente, ou START para um primeiro.
 
-1. **O que executa**: o identificador do nó, **Executa** (que tipo de nó é e, para um nó de playbook, onde corre)
-   e o que executa: um playbook ou um modelo ou job, um workflow, o nome e o tempo limite de uma aprovação, ou um repositório. Ver
-   [Onde corre um nó](#where-a-node-runs).
-2. **Como corre**: as definições de execução: para um nó de playbook o **Repositório** a partir do qual corre o seu
-   playbook (com vários repositórios de playbooks; **Repositório deste workflow (name)** é aquele em que está o ficheiro do workflow), o inventário, as credenciais, o limite, as etiquetas, a verbosidade,
-   o modo check e o modo diff, a condição (**Corre quando**) e **Valores de** (ver [o ficheiro do workflow](file.html#run-settings)).
+1. **O que executa**: o identificador do nó, **Executa** (que tipo de nó é e, para um nó de playbook, onde corre) e o que executa: um playbook ou um modelo ou job, um workflow, o nome e o tempo limite de uma aprovação, ou um repositório. Ver [Onde corre um nó](#where-a-node-runs).
+2. **Como corre**: as definições de execução: para um nó de playbook o **Repositório** a partir do qual corre o seu playbook (com vários repositórios de playbooks; **Repositório deste workflow (name)** é aquele em que está o ficheiro do workflow), o inventário, as credenciais, o limite, as etiquetas, a verbosidade, o modo check e o modo diff, a condição (**Corre quando**) e **Valores de** (ver [o ficheiro do workflow](file.html#run-settings)).
 3. **Para onde vai**: o nó depois do qual corre, e em que caso.
 
 **Criar** adiciona o nó ao YAML.

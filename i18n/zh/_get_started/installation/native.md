@@ -29,8 +29,7 @@ translated_from: 65e57bea1bff9df870ad85b6e152ac20593291d0
 * **systemd**：服务以 systemd 单元运行
 * **受支持的 Linux**：Ubuntu、Debian、RHEL 及其衍生版（如 Rocky Linux 和 AlmaLinux）、SUSE Linux Enterprise 或 openSUSE
 * **amd64 或 arm64**
-* **互联网访问**：能访问发行版的软件仓库、GitHub、nodejs.org 以及 Python 和 Ansible 的包索引（发行包可以替代哪些下载，参见
-  [离线环境](#air-gapped)）
+* **互联网访问**：能访问发行版的软件仓库、GitHub、nodejs.org 以及 Python 和 Ansible 的包索引（发行包可以替代哪些下载，参见 [离线环境](#air-gapped)）
 
 在不满足这些条件的服务器上，该引擎会显示为 *直接安装在此服务器上（需要 root：请用 sudo 运行安装程序）* 或 *直接安装在此服务器上（此 Linux 不受支持）*。每种角色都可以这样安装：控制器、[运行器](installer.html#a-runner) 和构建器；构建器的二进制文件、BuildKit 和两个服务见 [原生构建器](installer.html#a-native-builder)。
 
@@ -52,13 +51,10 @@ translated_from: 65e57bea1bff9df870ad85b6e152ac20593291d0
 
 然后安装到安装文件夹中，每个下载都会对照其公布的校验和进行检查：
 
-* **AnsibleForms**：应用 GitHub release 中的发行包 `ansibleforms-<version>-linux-<arch>.tar.gz`，即为
-  Node.js 构建的应用。没有发行包的版本会提示 *不使用容器安装需要 AnsibleForms 7.3.0 或更高版本。*
+* **AnsibleForms**：应用 GitHub release 中的发行包 `ansibleforms-<version>-linux-<arch>.tar.gz`，即为Node.js 构建的应用。没有发行包的版本会提示 *不使用容器安装需要 AnsibleForms 7.3.0 或更高版本。*
 * **Node.js**：发行包指定的主版本的最新版本，来自 nodejs.org
-* **Python 和 Ansible**：先安装 uv，再用它安装 RTE 镜像所用的 Python，以及一个包含 Ansible 和
-  full RTE 镜像所含库的虚拟环境，然后安装其 Ansible collection（参见 [RTE 镜像](../rte/images.html)）。这需要几分钟
-* **初始文件**：[docker-compose 项目](https://github.com/ansibleforms/docker) 的
-  `data` 文件夹中的表单、playbook 和设置，与全新的 Docker Compose 安装得到的相同。运行器只保留其 Ansible 配置、ssh 和 git 设置
+* **Python 和 Ansible**：先安装 uv，再用它安装 RTE 镜像所用的 Python，以及一个包含 Ansible 和full RTE 镜像所含库的虚拟环境，然后安装其 Ansible collection（参见 [RTE 镜像](../rte/images.html)）。这需要几分钟
+* **初始文件**：[docker-compose 项目](https://github.com/ansibleforms/docker) 的 `data` 文件夹中的表单、playbook 和设置，与全新的 Docker Compose 安装得到的相同。运行器只保留其 Ansible 配置、ssh 和 git 设置
 
 对于控制器，它随后会在 MariaDB 中创建 `AnsibleForms` schema，以及一个以实例命名的数据库用户，该用户对该 schema 拥有全部权限，对其他内容没有任何权限，并且只能从此服务器登录。
 
@@ -114,8 +110,7 @@ sudo journalctl -u ansibleforms-rte -f
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` 升级原生安装的方式与其他安装相同（参见 [升级](installer.html#upgrade)），顺序如下：
 
-1. 在正在运行的版本旁边放置新版本：其发行包、Node.js、Python、Ansible 和 collection。此时尚不触碰
-   正在运行的服务
+1. 在正在运行的版本旁边放置新版本：其发行包、Node.js、Python、Ansible 和 collection。此时尚不触碰正在运行的服务
 2. 添加该版本带来的新初始文件，保留所有已存在的文件
 3. 把数据库（控制器）备份到 `installer-backups/`，并附上 `app.env` 和 `rte.env` 的副本
 4. 停止服务，把 `current` 指向新版本，然后重新启动服务

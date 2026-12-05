@@ -25,8 +25,7 @@ Por predefinição, um contentor AnsibleForms executa a aplicação web e o trab
 Para executar várias réplicas por trás de um balanceador de carga, divida o processo com `AF_ROLE`:
 
 - os nós `controller` (`app` antes da 7.8.0, ainda lido até à 8.0) servem a interface web e a API: execute quantos quiser, cada um com o mesmo `ACCESS_TOKEN_SECRET`
-- um `worker` executa o trabalho em segundo plano: o esquema e as suas atualizações, o config seed, os agendamentos, a cópia de segurança noturna, as sincronizações
-  dos repositórios e as limpezas. Trabalha um worker de cada vez, que detém um bloqueio na base de dados; um segundo espera e assume quando o primeiro para
+- um `worker` executa o trabalho em segundo plano: o esquema e as suas atualizações, o config seed, os agendamentos, a cópia de segurança noturna, as sincronizações dos repositórios e as limpezas. Trabalha um worker de cada vez, que detém um bloqueio na base de dados; um segundo espera e assume quando o primeiro para
 - `rte` arranca o [runner Node](rte/run.html) obsoleto; o [runner AnsibleForms](rte/runner/) é uma imagem própria
 
 Os nós do controlador e o worker partilham a base de dados, o volume persistente e o `ENCRYPTION_SECRET`. Um runner num modo socket (outbound ou inbound, consulte [Modos](rte/modes.html)) não precisa nem da base de dados nem do `ENCRYPTION_SECRET`. O assistente de chat precisa de sessões persistentes (sticky sessions), e cada nó mantém o seu próprio registo. Consulte [Escalar](production/scaling.html) e a configuração [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -80,8 +79,7 @@ Acompanhe o progresso através de um ficheiro de registo específico da tarefa (
 O AnsibleForms pode mostrar um **ficheiro de registo específico da tarefa** ao lado da saída do Ansible. Isto permite acompanhar o progresso de módulos personalizados de longa duração que, de outra forma, não dariam nenhum retorno visível durante a execução.
 
 {: .note }
-> Esta funcionalidade só funciona para playbooks executados num runner AnsibleForms. Os templates e jobs no AWX, AAP, Ascender, Semaphore, Rundeck ou
-> Jenkins não têm ficheiro de registo.
+> Esta funcionalidade só funciona para playbooks executados num runner AnsibleForms. Os templates e jobs no AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins não têm ficheiro de registo.
 
 **Como funciona:**
 - Durante a execução de uma tarefa, o runner vigia um ficheiro de registo num caminho conhecido dentro da pasta do playbook
@@ -420,8 +418,7 @@ Um **wizard** e um **workflow** funcionam ambos por passos, mas atuam em camadas
 **Ideia principal:** um workflow trata de *o que é executado e por que ordem*; `wizard` trata de *como o utilizador preenche o formulário*.
 
 {: .note }
-> O tipo de formulário `multistep`, com os seus `steps`, fazia a parte da execução antes da 7. Está descontinuado desde a 7 e é removido na
-> 8: um workflow faz tudo o que um multistep faz, consulte [Formulários multistep](forms/multistep.html).
+> O tipo de formulário `multistep`, com os seus `steps`, fazia a parte da execução antes da 7. Está descontinuado desde a 7 e é removido na 8: um workflow faz tudo o que um multistep faz, consulte [Formulários multistep](forms/multistep.html).
 
 #### Só workflow
 {: .no_toc }
@@ -833,8 +830,7 @@ Para mais informação sobre o ytt, consulte https://carvel.dev/ytt/.
 > Esta funcionalidade não foi testada de forma extensiva, e não foi recebido nenhum feedback desde que foi adicionada como melhoria.  
 > Ao usar o ytt, tem de desativar o designer: o designer converte os ficheiros YAML em JSON intermédio e descarta a sintaxe do ytt (que consiste em comentários YAML).
 
-Tem de existir um diretório `lib` no diretório raiz; é incluído automaticamente na chamada ao ytt.
-Os dados podem ser fornecidos globalmente definindo variáveis de ambiente com prefixo:  
+Tem de existir um diretório `lib` no diretório raiz; é incluído automaticamente na chamada ao ytt. Os dados podem ser fornecidos globalmente definindo variáveis de ambiente com prefixo:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -945,11 +941,7 @@ A identidade do utilizador suporta padrões como os seguintes:
 - **Autorização do lado do playbook**: verifique que `__ansibleforms__.user.groups` contém um grupo obrigatório antes de o playbook continuar, como verificação de defesa em profundidade independente da lista `roles` do formulário
 
 {: .note }
-> O objeto acima é o que é enviado por predefinição. Se a instância definir `EXTRAVARS_USER_FIELDS`,
-> ou o formulário definir `userExtravars`, só são enviadas as chaves aí indicadas, por isso um playbook que
-> verifica `__ansibleforms__.user.groups` exige que `groups` seja uma delas. Antes de 7.9.0 o objeto é `ansibleforms_user`, ainda enviado e obsoleto.
-> O campo `__user__` do
-> frontend vem do token de início de sessão e nunca é reduzido por nenhuma das definições.
+> O objeto acima é o que é enviado por predefinição. Se a instância definir `EXTRAVARS_USER_FIELDS`, ou o formulário definir `userExtravars`, só são enviadas as chaves aí indicadas, por isso um playbook que verifica `__ansibleforms__.user.groups` exige que `groups` seja uma delas. Antes de 7.9.0 o objeto é `ansibleforms_user`, ainda enviado e obsoleto. O campo `__user__` do frontend vem do token de início de sessão e nunca é reduzido por nenhuma das definições.
 
 ---
 
@@ -981,10 +973,7 @@ Quando tanto o dia do mês como o dia da semana estão definidos, o agendamento 
 Na página **Agendamentos**, o editor de cron descreve a expressão e pré-visualiza as suas próximas execuções. Não aceita alcunhas como `@daily`, o caráter universal `?` nem o modificador `W` (dia útil mais próximo), por isso mantenha-se nas formas da tabela.
 
 {: .note }
-> **Fuso horário** Os agendamentos cron são executados no fuso horário do servidor, definido com [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (predefinição `UTC`), e não no fuso horário do seu perfil ou do seu navegador. `0 2 * * *` com `LOG_TZ=Europe/Madrid` é executado às 02:00
-> hora de Madrid durante todo o ano, acompanhando a hora de verão. O editor de cron pré-visualiza as próximas execuções nesse mesmo fuso. Os agendamentos de
-> pull dos repositórios usam o mesmo fuso.
+> **Fuso horário** Os agendamentos cron são executados no fuso horário do servidor, definido com [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (predefinição `UTC`), e não no fuso horário do seu perfil ou do seu navegador. `0 2 * * *` com `LOG_TZ=Europe/Madrid` é executado às 02:00 hora de Madrid durante todo o ano, acompanhando a hora de verão. O editor de cron pré-visualiza as próximas execuções nesse mesmo fuso. Os agendamentos de pull dos repositórios usam o mesmo fuso.
 
 ---
 

@@ -31,15 +31,11 @@ Een JWT-authenticatieprovider meldt niemand aan op de aanmeldpagina: hij heeft g
 
 Elk API-verzoek probeert eerst het eigen token van AnsibleForms, en daarna de JWT-authenticatieproviders:
 
-1. Een token van AnsibleForms (van een sessie of een [API-token](../profile/api-token.html)) wordt gecontroleerd zoals voorheen. Een
-   verlopen of ingetrokken token wordt geweigerd, en wordt nooit bij een provider geprobeerd.
-2. Alleen een token ondertekend met een asymmetrisch algoritme wordt geprobeerd: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 of
-   ES512. Een token ondertekend met een gedeeld geheim (HS256) of zonder handtekening (`none`) wordt geweigerd.
+1. Een token van AnsibleForms (van een sessie of een [API-token](../profile/api-token.html)) wordt gecontroleerd zoals voorheen. Een verlopen of ingetrokken token wordt geweigerd, en wordt nooit bij een provider geprobeerd.
+2. Alleen een token ondertekend met een asymmetrisch algoritme wordt geprobeerd: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 of ES512. Een token ondertekend met een gedeeld geheim (HS256) of zonder handtekening (`none`) wordt geweigerd.
 3. De claim `iss` van het token kiest de ingeschakelde providers waarvan het de **Uitgever-URL** is; een afsluitende `/` maakt geen verschil.
-4. De ondertekeningssleutels komen uit het discovery-document van de provider, `<issuer>/.well-known/openid-configuration`, via zijn
-   `jwks_uri`. De sleutels worden gecachet, en opnieuw gelezen wanneer een token een sleutel noemt die niet in de cache staat (een sleutelrotatie).
-5. De handtekening, de uitgever, de doelgroep (`aud` moet de **Doelgroep** van de provider bevatten) en de vervaldatum worden gecontroleerd,
-   met 30 seconden speling voor klokken die verschillen.
+4. De ondertekeningssleutels komen uit het discovery-document van de provider, `<issuer>/.well-known/openid-configuration`, via zijn `jwks_uri`. De sleutels worden gecachet, en opnieuw gelezen wanneer een token een sleutel noemt die niet in de cache staat (een sleutelrotatie).
+5. De handtekening, de uitgever, de doelgroep (`aud` moet de **Doelgroep** van de provider bevatten) en de vervaldatum worden gecontroleerd, met 30 seconden speling voor klokken die verschillen.
 
 Een token dat geen enkele provider accepteert, krijgt `401 Unauthorized` als antwoord, net als een verzoek zonder token. De server logt de reden op debugniveau, met de naam van de provider en nooit het token.
 
@@ -83,12 +79,9 @@ De rollen van de gebruiker van een token worden hooguit elke 30 seconden opnieuw
 
 Dit voorbeeld accepteert de tokens van de realm `example` op `https://keycloak.example.com`, uitgegeven voor de client `ansibleforms-api`:
 
-1. Voeg in Keycloak een mapper **Audience** toe aan de client scope van de client van de integratie, met **Included Client
-   Audience** `ansibleforms-api` en **Add to access token** aan.
-2. Voeg een mapper **Group Membership** toe met **Token Claim Name** `groups`, **Full group path** uit en **Add to access
-   token** aan.
-3. Voeg in AnsibleForms een JWT-authenticatieprovider toe met de uitgever `https://keycloak.example.com/realms/example`, de
-   doelgroep `ansibleforms-api`, de gebruikersnaam-claim `preferred_username` en de groepen-claim `groups`.
+1. Voeg in Keycloak een mapper **Audience** toe aan de client scope van de client van de integratie, met **Included Client Audience** `ansibleforms-api` en **Add to access token** aan.
+2. Voeg een mapper **Group Membership** toe met **Token Claim Name** `groups`, **Full group path** uit en **Add to access token** aan.
+3. Voeg in AnsibleForms een JWT-authenticatieprovider toe met de uitgever `https://keycloak.example.com/realms/example`, de doelgroep `ansibleforms-api`, de gebruikersnaam-claim `preferred_username` en de groepen-claim `groups`.
 
 De integratie roept de API dan aan met het toegangstoken van de gebruiker:
 

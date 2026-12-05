@@ -27,8 +27,7 @@ Version 7 drops everything 6.x deprecated; fix it first on 6.5, where old and ne
 Forms live only in the forms folder (`FORMS_FOLDER_PATH`) or a forms repository; the base configuration keeps categories, roles and constants.
 
 - **A `forms.yaml` file:** rename it to `config.yaml`. On 6.5 the settings page has a **Convert forms.yaml to config.yaml** button for this.
-- **A `forms:` section in the base config:** version 7 rejects it. Move each form to its own file, for example
-  by dragging it to a file in the 6.5 designer.
+- **A `forms:` section in the base config:** version 7 rejects it. Move each form to its own file, for example by dragging it to a file in the 6.5 designer.
 - **Environment variables:**
 
   | Removed | Use instead |
@@ -57,10 +56,8 @@ Each removed property has a direct replacement:
 The datasource imports and their admin pages have been removed, as has the AnsibleForms Galaxy collection, whose modules only served them.
 
 - Scheduled imports stop and the datasource tables are dropped: note down what you need first.
-- The data schemas an import filled are databases of their own and stay. A form that
-  queries them through a credential keeps working.
-- To keep that data fresh, run the import as a playbook of your own, for example from a
-  schedule.
+- The data schemas an import filled are databases of their own and stay. A form that queries them through a credential keeps working.
+- To keep that data fresh, run the import as a playbook of your own, for example from a schedule.
 
 ### API v1
 
@@ -132,10 +129,7 @@ runners:
 The seed reads `RTE_TOKEN` from the app's environment. See [Runners](runners.html) and [AnsibleForms runner](rte/runner/).
 
 {: .warning }
-> **The same contract for the app and the runner** The app resolves a job's credentials and hands them to the runner sealed for
-> that runner, and both must speak the same contract: 3 since 7.3.0, in the socket modes. A runner of another contract is refused:
-> keep the runner on the app's release, and upgrade both together. A runner of an older 7 release keeps working as long as the
-> contract stays the same (see [The contract](rte/images.html#the-contract)).
+> **The same contract for the app and the runner** The app resolves a job's credentials and hands them to the runner sealed for that runner, and both must speak the same contract: 3 since 7.3.0, in the socket modes. A runner of another contract is refused: keep the runner on the app's release, and upgrade both together. A runner of an older 7 release keeps working as long as the contract stays the same (see [The contract](rte/images.html#the-contract)).
 
 
 ### What the RTE image contains
@@ -150,8 +144,7 @@ The runtime environment images come in three layers, each built on the one befor
 
 Moving from 6.5 (ansible 12 with ansible-core 2.19) also changes these for your playbooks:
 
-- **ansible-core 2.21:** read the [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
-  for 2.20 and 2.21.
+- **ansible-core 2.21:** read the [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) for 2.20 and 2.21.
 - **Python 3.14:** the runtime environment images run python 3.14.
 - **No more `boto`:** the old `boto` 2 library is gone. The `amazon.aws` collection uses `boto3`, which is included.
 
@@ -167,11 +160,8 @@ Two environment variables now belong to the runner and are no longer read by the
 
 The app and RTE images run as the user `node` (uid 1000) instead of root, and their home folder is `/home/node`:
 
-- **Give uid 1000 the volumes, once.** For the persistent and ssh volumes, run
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; for a host folder, `sudo chown -R 1000:1000 <folder>`.
-  On Kubernetes, set `fsGroup: 1000`.
-- **Mount the ssh folder at `/home/node/.ssh`**, not `/root/.ssh`. If you set
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) to `/root`, remove it or set it to `/home/node`.
+- **Give uid 1000 the volumes, once.** For the persistent and ssh volumes, run `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; for a host folder, `sudo chown -R 1000:1000 <folder>`. On Kubernetes, set `fsGroup: 1000`.
+- **Mount the ssh folder at `/home/node/.ssh`**, not `/root/.ssh`. If you set [`HOME_PATH`](customization/paths.html#env_HOME_PATH) to `/root`, remove it or set it to `/home/node`.
 - **Your own RTE image** built on an RTE layer switches to `USER root` for its installs and back to `USER node` at the end.
 
 
@@ -179,10 +169,8 @@ The app and RTE images run as the user `node` (uid 1000) instead of root, and th
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) now defaults to `enforce` (6.5: `off`). Every launch, from the browser or from `POST /api/v2/job`, is checked against the form's rules, and the job runs the extravars and credentials the server builds from the checked values.
 
-- **REST callers must send `rawFormData`**, the raw field values as the browser sends them. A launch with only
-  `extravars` is refused, because its values cannot be checked.
-- **To see what would be refused first**, set `LAUNCH_VALIDATION=log` and read the warnings in the log. `off` restores the
-  behaviour of 6.5.
+- **REST callers must send `rawFormData`**, the raw field values as the browser sends them. A launch with only `extravars` is refused, because its values cannot be checked.
+- **To see what would be refused first**, set `LAUNCH_VALIDATION=log` and read the warnings in the log. `off` restores the behaviour of 6.5.
 
 See [Launch validation](launch-validation/) for the details.
 
@@ -197,10 +185,8 @@ A playbook that read one of these with `lookup('env', ...)` must get the value a
 
 A user with settings access no longer has full control over who is an admin and where credentials go:
 
-- **Runners:** only the admin role adds, changes or deletes a runner, because a runner receives the credentials of the jobs
-  it runs. Users with settings access can still see and test runners.
-- **Admin accounts and groups:** only the admin role grants admin. Without it, a user cannot put an account in a group the
-  admin role names, nor change, reset or delete an admin account or such a group.
+- **Runners:** only the admin role adds, changes or deletes a runner, because a runner receives the credentials of the jobs it runs. Users with settings access can still see and test runners.
+- **Admin accounts and groups:** only the admin role grants admin. Without it, a user cannot put an account in a group the admin role names, nor change, reset or delete an admin account or such a group.
 - **Roles:** a designer without the admin role cannot change the roles. A save or a restore whose roles differ is refused.
 
 Give the admin role to whoever manages runners, admins and roles.
@@ -222,8 +208,7 @@ An API token requested with `?expiryDays=` lives at most [`API_TOKEN_MAX_DAYS`](
 Entra ID (Azure AD) sign-in now uses OpenID Connect against your own tenant only, and a user of another tenant cannot sign in. A provider without a tenant id, or with `common`, `organizations` or `consumers`, is refused.
 
 - **Set the tenant id** on the SSO provider: the Directory (tenant) ID, a GUID, or the tenant's domain.
-- **Grant the Graph permissions:** the login asks for `openid profile email User.Read GroupMember.Read.All`. Give the app
-  registration the delegated Microsoft Graph permissions `User.Read` and `GroupMember.Read.All`, with admin consent.
+- **Grant the Graph permissions:** the login asks for `openid profile email User.Read GroupMember.Read.All`. Give the app registration the delegated Microsoft Graph permissions `User.Read` and `GroupMember.Read.All`, with admin consent.
 - **Prefer group ids in roles:** name a group as `azuread/<object id>` (`entraid/<object id>` from 7.3.0) rather than by its display name.
 
 See [Entra ID](authentication/entra-id.html) for the setup.
@@ -240,8 +225,7 @@ An uncaught exception now ends the process, logged at level `crit`, instead of l
 
 Two more things are gone in 7, without anything to do on 6.5:
 
-- **AWX and AAP connections:** the `awx` table, `/api/v2/awx` and the A.A.P. page are gone. The upgrade moves every AWX or
-  AAP connection to **Connections → Runners**, as a runner of type `awx`, and forms with `awx:` keep working.
+- **AWX and AAP connections:** the `awx` table, `/api/v2/awx` and the A.A.P. page are gone. The upgrade moves every AWX or AAP connection to **Connections → Runners**, as a runner of type `awx`, and forms with `awx:` keep working.
 - **`NAV_HOME_LABEL` and `NAV_HOME_ICON`:** no longer read. The first link of the header is always Forms.
 
 ### Deprecated in 7, removed in 8

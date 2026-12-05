@@ -28,15 +28,11 @@ A JWT Authentication provider signs no one in on the login page: it has no butto
 
 Each API request tries AnsibleForms' own token first, and then the JWT Authentication providers:
 
-1. A token of AnsibleForms (a session's or an [API token](../profile/api-token.html)) is checked as before. One that
-   expired or was revoked is refused, and is never tried against a provider.
-2. Only a token signed with an asymmetric algorithm is tried: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 or
-   ES512. A token signed with a shared secret (HS256) or without a signature (`none`) is refused.
+1. A token of AnsibleForms (a session's or an [API token](../profile/api-token.html)) is checked as before. One that expired or was revoked is refused, and is never tried against a provider.
+2. Only a token signed with an asymmetric algorithm is tried: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 or ES512. A token signed with a shared secret (HS256) or without a signature (`none`) is refused.
 3. The token's `iss` claim picks the enabled providers whose **Issuer URL** it is; a final `/` makes no difference.
-4. The signing keys come from the provider's discovery document, `<issuer>/.well-known/openid-configuration`, through its
-   `jwks_uri`. The keys are cached, and read again when a token names a key the cache does not hold (a key rotation).
-5. The signature, the issuer, the audience (`aud` must hold the provider's **Audience**) and the expiry are verified,
-   with 30 seconds of tolerance for clocks that differ.
+4. The signing keys come from the provider's discovery document, `<issuer>/.well-known/openid-configuration`, through its `jwks_uri`. The keys are cached, and read again when a token names a key the cache does not hold (a key rotation).
+5. The signature, the issuer, the audience (`aud` must hold the provider's **Audience**) and the expiry are verified, with 30 seconds of tolerance for clocks that differ.
 
 A token that no provider accepts is answered `401 Unauthorized`, as a request without a token. The server logs the reason at debug level, with the provider's name and never the token.
 
@@ -80,12 +76,9 @@ The roles of a token's user are resolved again every 30 seconds at most, so a ro
 
 This example accepts the tokens of the realm `example` on `https://keycloak.example.com`, issued for the client `ansibleforms-api`:
 
-1. In Keycloak, add an **Audience** mapper to the client scope of the integration's client, with **Included Client
-   Audience** `ansibleforms-api` and **Add to access token** on.
-2. Add a **Group Membership** mapper with **Token Claim Name** `groups`, **Full group path** off and **Add to access
-   token** on.
-3. In AnsibleForms, add a JWT Authentication provider with the issuer `https://keycloak.example.com/realms/example`, the
-   audience `ansibleforms-api`, the username claim `preferred_username` and the groups claim `groups`.
+1. In Keycloak, add an **Audience** mapper to the client scope of the integration's client, with **Included Client Audience** `ansibleforms-api` and **Add to access token** on.
+2. Add a **Group Membership** mapper with **Token Claim Name** `groups`, **Full group path** off and **Add to access token** on.
+3. In AnsibleForms, add a JWT Authentication provider with the issuer `https://keycloak.example.com/realms/example`, the audience `ansibleforms-api`, the username claim `preferred_username` and the groups claim `groups`.
 
 The integration then calls the API with the user's access token:
 

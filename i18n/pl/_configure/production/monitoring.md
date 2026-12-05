@@ -30,8 +30,7 @@ Proces jest gotowy, gdy spełnione są wszystkie te warunki:
 
 * nie jest w trakcie zamykania (`stopping`)
 * baza danych odpowiada (`database unreachable`)
-* schemat istnieje (`schema not provisioned`) i jest kompletny, z każdą tabelą, kolumną i indeksem tej wersji
-  (`schema not upgraded`); to ostatnie sprawdzenie jest buforowane przez 30 sekund, więc sonda co kilka sekund pozostaje tania
+* schemat istnieje (`schema not provisioned`) i jest kompletny, z każdą tabelą, kolumną i indeksem tej wersji (`schema not upgraded`); to ostatnie sprawdzenie jest buforowane przez 30 sekund, więc sonda co kilka sekund pozostaje tania
 
 Przy [`BASE_URL`](../customization/server.html#env_BASE_URL) ścieżki zaczynają się od niego, np. `/ansibleforms/api/v2/ready`. Własny [runner](../rte/runner/) AnsibleForms, Runner w Go lub runner Node, odpowiada na te same sondy pod `/live` i `/ready`, bez sprawdzania kompletności schematu; nie jest gotowy, gdy przy zamykaniu kończy swoje zadania, więc nie trafia do niego żadne nowe zadanie. Runner w trybie wychodzącym też nie jest gotowy (`not connected to the controller`), dopóki jego gniazdo do kontrolera nie jest otwarte. Proces uruchomiony z `AF_ROLE=worker` nie ma interfejsu WWW: odpowiada tylko na `/api/v2/version` i `/health` dla healthchecku swojego kontenera. Role opisuje strona [Skalowanie](scaling.html).
 

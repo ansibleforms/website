@@ -35,8 +35,7 @@ translated_from: d67e7978e47f81e6736590ff4053ca42b6ed8c69
 
 ## 属性
 
-`type: workflow` 特有的属性，是对[通用表单属性](common.html)的补充。
-[工作流](../workflows/)一节介绍工作流文件本身。
+`type: workflow` 特有的属性，是对[通用表单属性](common.html)的补充。 [工作流](../workflows/)一节介绍工作流文件本身。
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

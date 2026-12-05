@@ -39,15 +39,10 @@ translated_from: f0b3816437b7a99db9cd15afdcc1e88d87a52fa3
 
 由运行器打开连接，因此它可以在完全不接受入站连接的网络中工作：
 
-* **套接字**：运行器连接加上 `/api/v2/rte/socket` 的 `CONTROLLER_URL`，使用 `wss://`（`http://` 地址则使用 `ws://`），并携带其
-  `RTE_TOKEN` 及其运行器名称 [`RTE_NAME`](../customization/server.html#env_RTE_NAME)。套接字断开时会重新连接
-* **第一次**：它请求加入，其运行器会在 **连接 > 运行器** 下等待管理员批准，此时已连接
-  但不接收作业（参见 [请求加入](../runners/list.html#asking-to-join)）。加入令牌
-  [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) 可以立即批准它。此后它使用自己的令牌登录
-* **网络**：只需从运行器所在区域到控制器的控制器端口的连接，当 `HTTPS_PROXY` 指定时经过代理。控制器前面的反向
-  代理必须允许该路径上的 WebSocket 通过（参见 [运行器 WebSocket](../production/reverse-proxy.html#runner-websockets)）
-* **证书**：会校验控制器的证书。用 `NODE_EXTRA_CA_CERTS` 指定私有 CA，或者仅在一个受信任的网络内部，
-  用 [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) 关闭校验
+* **套接字**：运行器连接加上 `/api/v2/rte/socket` 的 `CONTROLLER_URL`，使用 `wss://`（`http://` 地址则使用 `ws://`），并携带其 `RTE_TOKEN` 及其运行器名称 [`RTE_NAME`](../customization/server.html#env_RTE_NAME)。套接字断开时会重新连接
+* **第一次**：它请求加入，其运行器会在 **连接 > 运行器** 下等待管理员批准，此时已连接但不接收作业（参见 [请求加入](../runners/list.html#asking-to-join)）。加入令牌 [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) 可以立即批准它。此后它使用自己的令牌登录
+* **网络**：只需从运行器所在区域到控制器的控制器端口的连接，当 `HTTPS_PROXY` 指定时经过代理。控制器前面的反向代理必须允许该路径上的 WebSocket 通过（参见 [运行器 WebSocket](../production/reverse-proxy.html#runner-websockets)）
+* **证书**：会校验控制器的证书。用 `NODE_EXTRA_CA_CERTS` 指定私有 CA，或者仅在一个受信任的网络内部，用 [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) 关闭校验
 * **运行器**：它不需要地址，因此其 AnsibleForms 凭据只保存令牌
 * **就绪**：在与控制器的套接字打开之前，`/ready` 返回 `503`
 
@@ -74,11 +69,8 @@ Docker Compose 项目、Helm chart 和安装程序的控制器都以这种方式
 
 7.0 到 7.2 的运行器：控制器通过 HTTP 调用其 API，运行器在数据库中认领作业、将输出写入数据库，并通过 [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) 保持自己的运行器行为最新。[数据库模式](run.html#database-mode-deprecated) 说明了其步骤有何不同。它在 7.x 中仍然可用，每次启动时都会发出警告，并将在 8.0.0 中移除。要将这样的运行器迁移到套接字模式，请保留它在 **连接 > 运行器** 下的条目和令牌：
 
-1. 对于 [配置种子](../seed/) 中的运行器：先在种子中为它设置 `rte_mode: outbound` 或 `rte_mode: inbound`（入站：
-   在其凭据的 `url` 中填写控制器连接的地址）。运行器无法自行更改由种子管理的条目
-2. 在运行器上，设置 `RTE_MODE=outbound` 和 `CONTROLLER_URL`，或设置 `RTE_MODE=inbound`（并设置 `CONTROLLER_URL` 和 `RTE_URL` 以进行那一次
-   注册调用），并将 [`RTE_NAME`](../customization/server.html#env_RTE_NAME) 设为其运行器在
-   **连接 > 运行器** 下的名称。保留其 `RTE_TOKEN`
+1. 对于 [配置种子](../seed/) 中的运行器：先在种子中为它设置 `rte_mode: outbound` 或 `rte_mode: inbound`（入站：在其凭据的 `url` 中填写控制器连接的地址）。运行器无法自行更改由种子管理的条目
+2. 在运行器上，设置 `RTE_MODE=outbound` 和 `CONTROLLER_URL`，或设置 `RTE_MODE=inbound`（并设置 `CONTROLLER_URL` 和 `RTE_URL` 以进行那一次注册调用），并将 [`RTE_NAME`](../customization/server.html#env_RTE_NAME) 设为其运行器在 **连接 > 运行器** 下的名称。保留其 `RTE_TOKEN`
 3. 从其环境中删除 `DB_*` 和 `ENCRYPTION_SECRET`，以及只有数据库模式才读取的 `RTE_REGISTER`，然后重启它
 
 当升级后的运行器使用其条目的名称和令牌登录时，控制器会立即将该条目迁移到运行器的模式，无需批准，并记录 *Runner '&lt;name&gt;' moved from database mode to outbound: its runner signed in with the runner's own token*。该条目不再是运行器注册的行，因此当旧容器不再应答时，worker 永远不会删除它。仍处于数据库模式的配置种子运行器则会被拒绝，并显示 *runner '&lt;name&gt;' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed ..., then restart this runner*。不要为此使用加入令牌：已经批准的运行器会拒绝加入令牌。没有 `CONTROLLER_URL` 的入站运行器不会发起调用：请改为在 **连接 > 运行器** 下将其 **模式** 设为 **入站**，控制器就会连接它。[安装程序](../installation/installer.html#a-72-runner) 以这种方式升级 7.2 的 Runner。

@@ -19,12 +19,9 @@ As predefinições, o nome, o logótipo, o ícone do navegador, as ligações do
 
 ---
 
-Para administradores: dê à instância o aspeto da sua organização, em **Definições > Aparência**, com a opção de função `showSettings`.
-A opção de função `showAppearanceSettings` sozinha também abre estas páginas, anúncios incluídos, sem o resto das definições.
+Para administradores: dê à instância o aspeto da sua organização, em **Definições > Aparência**, com a opção de função `showSettings`. A opção de função `showAppearanceSettings` sozinha também abre estas páginas, anúncios incluídos, sem o resto das definições.
 
-As páginas deste grupo são **Predefinições**, **Nome**, **Logótipo**, **Ícone**, **Ligações**, **Etiquetas** e **Anúncios**;
-os anúncios têm uma página própria, [Anúncios](announcements.html). Uma predefinição, um nome, uma ligação ou uma etiqueta guardados
-aparecem de imediato em todos os navegadores abertos.
+As páginas deste grupo são **Predefinições**, **Nome**, **Logótipo**, **Ícone**, **Ligações**, **Etiquetas** e **Anúncios**; os anúncios têm uma página própria, [Anúncios](announcements.html). Uma predefinição, um nome, uma ligação ou uma etiqueta guardados aparecem de imediato em todos os navegadores abertos.
 
 ---
 

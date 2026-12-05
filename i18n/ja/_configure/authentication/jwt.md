@@ -29,15 +29,11 @@ JWT 認証プロバイダーは、ログインページで誰もサインイン�
 
 API リクエストごとに、まず AnsibleForms 自身のトークンが試され、次に JWT 認証プロバイダーが試されます。
 
-1. AnsibleForms のトークン（セッションのトークン、または [API トークン](../profile/api-token.html) ）は、これまでどおり確認されます。
-   期限切れまたは失効したトークンは拒否され、プロバイダーで試されることはありません。
-2. 試されるのは、非対称アルゴリズム RS256、RS384、RS512、PS256、PS384、PS512、ES256、ES384、ES512 のいずれかで
-   署名されたトークンだけです。共有シークレット（HS256）で署名されたトークンや、署名のないトークン（ `none` ）は拒否されます。
+1. AnsibleForms のトークン（セッションのトークン、または [API トークン](../profile/api-token.html) ）は、これまでどおり確認されます。期限切れまたは失効したトークンは拒否され、プロバイダーで試されることはありません。
+2. 試されるのは、非対称アルゴリズム RS256、RS384、RS512、PS256、PS384、PS512、ES256、ES384、ES512 のいずれかで署名されたトークンだけです。共有シークレット（HS256）で署名されたトークンや、署名のないトークン（ `none` ）は拒否されます。
 3. トークンの `iss` クレームによって、それを **発行者 URL** とする有効なプロバイダーが選ばれます。末尾の `/` の有無は関係ありません。
-4. 署名鍵は、プロバイダーのディスカバリー文書 `<issuer>/.well-known/openid-configuration` から、その
-   `jwks_uri` を通じて取得します。鍵はキャッシュされ、キャッシュにない鍵をトークンが指定したとき（鍵のローテーション）に再度読み込まれます。
-5. 署名、発行者、オーディエンス（ `aud` にプロバイダーの **オーディエンス** が含まれる必要があります）、有効期限が検証されます。
-   時計のずれに対して 30 秒の許容があります。
+4. 署名鍵は、プロバイダーのディスカバリー文書 `<issuer>/.well-known/openid-configuration` から、その `jwks_uri` を通じて取得します。鍵はキャッシュされ、キャッシュにない鍵をトークンが指定したとき（鍵のローテーション）に再度読み込まれます。
+5. 署名、発行者、オーディエンス（ `aud` にプロバイダーの **オーディエンス** が含まれる必要があります）、有効期限が検証されます。時計のずれに対して 30 秒の許容があります。
 
 どのプロバイダーにも受け付けられないトークンには、トークンのないリクエストと同じく `401 Unauthorized` が返されます。サーバーはその理由をデバッグレベルでログに記録します。プロバイダーの名前は記録しますが、トークンは決して記録しません。
 
@@ -81,12 +77,9 @@ API リクエストごとに、まず AnsibleForms 自身のトークンが試�
 
 この例では、 `https://keycloak.example.com` 上のレルム `example` が、クライアント `ansibleforms-api` 向けに発行したトークンを受け付けます。
 
-1. Keycloak で、連携のクライアントのクライアントスコープに **Audience** マッパーを追加します。 **Included Client
-   Audience** は `ansibleforms-api` 、 **Add to access token** はオンにします。
-2. **Group Membership** マッパーを追加します。 **Token Claim Name** は `groups` 、 **Full group path** はオフ、 **Add to access
-   token** はオンにします。
-3. AnsibleForms で、発行者 `https://keycloak.example.com/realms/example` 、
-   オーディエンス `ansibleforms-api` 、ユーザー名クレーム `preferred_username` 、グループクレーム `groups` の JWT 認証プロバイダーを追加します。
+1. Keycloak で、連携のクライアントのクライアントスコープに **Audience** マッパーを追加します。 **Included Client Audience** は `ansibleforms-api` 、 **Add to access token** はオンにします。
+2. **Group Membership** マッパーを追加します。 **Token Claim Name** は `groups` 、 **Full group path** はオフ、 **Add to access token** はオンにします。
+3. AnsibleForms で、発行者 `https://keycloak.example.com/realms/example` 、オーディエンス `ansibleforms-api` 、ユーザー名クレーム `preferred_username` 、グループクレーム `groups` の JWT 認証プロバイダーを追加します。
 
 連携は、ユーザーのアクセストークンを使って API を呼び出します。
 

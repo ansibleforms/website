@@ -22,11 +22,9 @@ Logowanie jednokrotne przez Microsoft Entra ID (Azure AD), z rolami z grup Entra
 Gdy dostawca Entra ID jest włączony, strona logowania pokazuje przycisk Entra ID pod **Zaloguj się**. Logowanie przebiega wtedy tak:
 
 1. Przycisk wysyła przeglądarkę do `/api/v2/auth/entraid`, który przekierowuje ją do Microsoft.
-2. Użytkownik loguje się w Microsoft, a ten przekierowuje z powrotem na **Redirect URL** z kodem autoryzacji. Serwer
-   wymienia ten kod w Microsoft na token ID i token dostępu do Microsoft Graph.
+2. Użytkownik loguje się w Microsoft, a ten przekierowuje z powrotem na **Redirect URL** z kodem autoryzacji. Serwer wymienia ten kod w Microsoft na token ID i token dostępu do Microsoft Graph.
 3. Serwer odczytuje grupy użytkownika z Microsoft Graph (`/v1.0/me/transitiveMemberOf`), więc liczą się też grupy zagnieżdżone.
-4. Grupy są filtrowane **Filtrem grup** po nazwie wyświetlanej, a każda zachowana grupa jest zapisywana dwukrotnie,
-   jako `azuread/<object id>` i jako `azuread/<display name>`.
+4. Grupy są filtrowane **Filtrem grup** po nazwie wyświetlanej, a każda zachowana grupa jest zapisywana dwukrotnie, jako `azuread/<object id>` i jako `azuread/<display name>`.
 
 Nazwa użytkownika to claim `upn` tokenu, np. `jdoe@example.com`, albo claim `preferred_username`, gdy token nie ma `upn`; dla konta służbowego oba mają tę samą wartość.
 
@@ -36,11 +34,9 @@ Nazwa użytkownika to claim `upn` tokenu, np. `jdoe@example.com`, albo claim `pr
 
 AnsibleForms potrzebuje rejestracji aplikacji w centrum administracyjnym Entra, w **App registrations > New registration**:
 
-1. Nadaj jej nazwę, jako obsługiwane typy kont wybierz **Accounts in this organizational directory only** i dodaj
-   identyfikator URI przekierowania typu **Web**: `https://af.example.com/api/v2/auth/entraid/callback`.
+1. Nadaj jej nazwę, jako obsługiwane typy kont wybierz **Accounts in this organizational directory only** i dodaj identyfikator URI przekierowania typu **Web**: `https://af.example.com/api/v2/auth/entraid/callback`.
 2. W **Certificates & secrets** utwórz client secret i skopiuj jego wartość; jest pokazywana tylko raz.
-3. W **API permissions** dodaj **delegowane** uprawnienia Microsoft Graph `User.Read` i `GroupMember.Read.All`
-   i udziel dla nich zgody administratora.
+3. W **API permissions** dodaj **delegowane** uprawnienia Microsoft Graph `User.Read` i `GroupMember.Read.All` i udziel dla nich zgody administratora.
 4. Na stronie **Overview** zanotuj **Application (client) ID** i **Directory (tenant) ID**.
 
 Identyfikator URI przekierowania to adres, pod którym użytkownicy otwierają AnsibleForms, z dopisanym `/api/v2/auth/entraid/callback`. Przy [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms` staje się on `https://af.example.com/forms/api/v2/auth/entraid/callback`. Musi dokładnie odpowiadać polu **Identyfikator URI przekierowania** w poświadczeniu dostawcy.
@@ -118,5 +114,4 @@ Obie przyjmują bazowy URI bez końcowego ukośnika i są nowe w wersji 7.3.0. `
 Użytkownicy Entra ID logują się przez Microsoft, więc kilka rzeczy działa inaczej niż w przypadku kont lokalnych i LDAP:
 
 - Nie mają hasła w AnsibleForms, więc nie mogą go tam zmienić; [token API](../profile/api-token.html) tworzy się z ich sesji.
-- Nazwy wyświetlane nie są w Entra ID unikalne: dwie grupy o tej samej nazwie mapują się na tę samą rolę. Wskaż grupę w roli
-  przez jej object id, `entraid/<object id>`, żeby pasowała tylko ta grupa.
+- Nazwy wyświetlane nie są w Entra ID unikalne: dwie grupy o tej samej nazwie mapują się na tę samą rolę. Wskaż grupę w roli przez jej object id, `entraid/<object id>`, żeby pasowała tylko ta grupa.

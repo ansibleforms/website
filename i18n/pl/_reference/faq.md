@@ -25,8 +25,7 @@ Domyślnie jeden kontener AnsibleForms uruchamia aplikację webową i pracę w t
 Aby uruchomić kilka replik za load balancerem, podziel proces za pomocą `AF_ROLE`:
 
 - węzły `controller` (`app` przed wersją 7.8.0, nadal odczytywane do wersji 8.0) obsługują interfejs webowy i API: uruchom ich tyle, ile chcesz, każdy z tym samym `ACCESS_TOKEN_SECRET`
-- `worker` wykonuje pracę w tle: schemat i jego aktualizacje, config seed, harmonogramy, nocną kopię zapasową, synchronizację
-  repozytoriów i porządki. Naraz pracuje jeden worker, trzymając blokadę w bazie danych; drugi czeka i przejmuje pracę, gdy pierwszy się zatrzyma
+- `worker` wykonuje pracę w tle: schemat i jego aktualizacje, config seed, harmonogramy, nocną kopię zapasową, synchronizację repozytoriów i porządki. Naraz pracuje jeden worker, trzymając blokadę w bazie danych; drugi czeka i przejmuje pracę, gdy pierwszy się zatrzyma
 - `rte` uruchamia przestarzały [runner Node](rte/run.html); [runner AnsibleForms](rte/runner/) to osobny obraz
 
 Węzły kontrolera i worker współdzielą bazę danych, wolumen trwały i `ENCRYPTION_SECRET`. Runner w trybie gniazda (wychodzącym lub przychodzącym, zobacz [Tryby](rte/modes.html)) nie potrzebuje ani bazy danych, ani `ENCRYPTION_SECRET`. Asystent czatu wymaga sesji sticky, a każdy węzeł prowadzi własny dziennik. Zobacz [Skalowanie](production/scaling.html) i konfigurację [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -80,8 +79,7 @@ Przycisk ponownego uruchomienia otwiera formularz wypełniony wartościami z wcz
 AnsibleForms może wyświetlać **plik dziennika danego zadania** obok wyniku Ansible. Pozwala to śledzić postęp długo działających modułów własnych, które w przeciwnym razie nie dawałyby podczas wykonywania żadnej widocznej informacji zwrotnej.
 
 {: .note }
-> Ta funkcja działa tylko dla playbooków uruchamianych na runnerze AnsibleForms. Szablony i joby w AWX, AAP, Ascender, Semaphore, Rundeck lub
-> Jenkins nie mają pliku dziennika.
+> Ta funkcja działa tylko dla playbooków uruchamianych na runnerze AnsibleForms. Szablony i joby w AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins nie mają pliku dziennika.
 
 **Jak to działa:**
 - Podczas działania zadania runner obserwuje plik dziennika w znanej ścieżce wewnątrz folderu playbooka
@@ -420,8 +418,7 @@ Aby wartość domyślna była dynamiczna, oparta na wyrażeniu, użyj jednej z d
 **Najważniejsze:** workflow dotyczy tego, *co jest uruchamiane i w jakiej kolejności*; `wizard` dotyczy tego, *jak użytkownik wypełnia formularz*.
 
 {: .note }
-> Typ formularza `multistep`, z jego `steps`, realizował część wykonawczą przed wersją 7. Jest przestarzały od wersji 7 i zostanie usunięty w
-> 8: workflow robi wszystko, co multistep, zobacz [Formularze wieloetapowe](forms/multistep.html).
+> Typ formularza `multistep`, z jego `steps`, realizował część wykonawczą przed wersją 7. Jest przestarzały od wersji 7 i zostanie usunięty w 8: workflow robi wszystko, co multistep, zobacz [Formularze wieloetapowe](forms/multistep.html).
 
 #### Tylko workflow
 {: .no_toc }
@@ -944,11 +941,7 @@ Tożsamość użytkownika umożliwia wzorce takie jak:
 - **Autoryzacja po stronie playbooka**: sprawdź, czy `__ansibleforms__.user.groups` zawiera wymaganą grupę, zanim playbook będzie kontynuował, jako dodatkową warstwę ochrony niezależną od listy `roles` formularza
 
 {: .note }
-> Powyższy obiekt jest wysyłany domyślnie. Jeśli instancja ustawia `EXTRAVARS_USER_FIELDS`
-> lub formularz ustawia `userExtravars`, wysyłane są tylko wymienione tam klucze, więc playbook, który
-> sprawdza `__ansibleforms__.user.groups`, wymaga, aby `groups` był jednym z nich. Przed wersją 7.9.0 obiektem jest `ansibleforms_user`, nadal wysyłany i przestarzały.
-> Pole frontendu
-> `__user__` pochodzi z tokenu logowania i nigdy nie jest przycinane przez żadne z tych ustawień.
+> Powyższy obiekt jest wysyłany domyślnie. Jeśli instancja ustawia `EXTRAVARS_USER_FIELDS` lub formularz ustawia `userExtravars`, wysyłane są tylko wymienione tam klucze, więc playbook, który sprawdza `__ansibleforms__.user.groups`, wymaga, aby `groups` był jednym z nich. Przed wersją 7.9.0 obiektem jest `ansibleforms_user`, nadal wysyłany i przestarzały. Pole frontendu `__user__` pochodzi z tokenu logowania i nigdy nie jest przycinane przez żadne z tych ustawień.
 
 ---
 
@@ -980,10 +973,7 @@ Gdy ustawione są zarówno dzień miesiąca, jak i dzień tygodnia, harmonogram 
 Na stronie **Harmonogramy** edytor cron opisuje wyrażenie i pokazuje podgląd jego następnych uruchomień. Nie akceptuje skrótów takich jak `@daily`, symbolu wieloznacznego `?` ani modyfikatora `W` (najbliższy dzień roboczy), więc trzymaj się postaci z tabeli.
 
 {: .note }
-> **Strefa czasowa** Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (domyślnie `UTC`), a nie w strefie czasowej Twojego profilu lub przeglądarki. `0 2 * * *` z `LOG_TZ=Europe/Madrid` uruchamia się o 02:00
-> czasu madryckiego przez cały rok, z uwzględnieniem czasu letniego. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie. Harmonogramy
-> pobierania repozytoriów używają tej samej strefy.
+> **Strefa czasowa** Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (domyślnie `UTC`), a nie w strefie czasowej Twojego profilu lub przeglądarki. `0 2 * * *` z `LOG_TZ=Europe/Madrid` uruchamia się o 02:00 czasu madryckiego przez cały rok, z uwzględnieniem czasu letniego. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie. Harmonogramy pobierania repozytoriów używają tej samej strefy.
 
 ---
 

@@ -20,5 +20,4 @@ Je eigen logo in de kopbalk
 | Grootste bestand | 900 KB |
 | Grootte in de kopbalk | Maximaal 200 × 33 px, met behoud van verhoudingen |
 
-Kies een bestand onder **Nieuw logo** om een voorbeeld te zien en klik dan op **Uploaden**. **Huidig logo** toont het logo dat in gebruik is en de grootte
-waarop de kopbalk het toont. **Eigen logo verwijderen** zet het standaardlogo terug, dat het thema volgt.
+Kies een bestand onder **Nieuw logo** om een voorbeeld te zien en klik dan op **Uploaden**. **Huidig logo** toont het logo dat in gebruik is en de grootte waarop de kopbalk het toont. **Eigen logo verwijderen** zet het standaardlogo terug, dat het thema volgt.

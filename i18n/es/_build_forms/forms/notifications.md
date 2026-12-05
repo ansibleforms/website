@@ -16,12 +16,8 @@ Envía un correo o un mensaje a un canal cuando un trabajo termina o le ocurre a
 
 Las `notifications` de un formulario indican quién se entera de sus trabajos, y cuándo:
 
-- **Quién**: `recipients`, direcciones de correo, y `channels`, los nombres de
-  [canales de notificación](../notification-channels.html) (correo, Slack, Microsoft Teams, Telegram, un webhook). Se requiere
-  al menos uno de los dos.
-- **Cuándo**: `onStatus`, cuando un trabajo termina (`success`, `failed`, `aborted`, `warning` - un trabajo que
-  [requiere atención](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), y `onEvent`, cuando
-  le ocurre algo a un trabajo (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
+- **Quién**: `recipients`, direcciones de correo, y `channels`, los nombres de [canales de notificación](../notification-channels.html) (correo, Slack, Microsoft Teams, Telegram, un webhook). Se requiere al menos uno de los dos.
+- **Cuándo**: `onStatus`, cuando un trabajo termina (`success`, `failed`, `aborted`, `warning` - un trabajo que [requiere atención](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), y `onEvent`, cuando le ocurre algo a un trabajo (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
 
 ```yaml
 notifications:

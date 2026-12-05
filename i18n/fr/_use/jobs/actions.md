@@ -74,10 +74,8 @@ Le serveur n'accepte ces noms que d'un formulaire qui les déclare comme champs 
 Un lancement ne devient pas toujours immédiatement un job en cours :
 
 * **Champs invalides** : le formulaire n'est pas soumis, et chaque champ qui échoue à sa validation en indique la raison.
-* **Validation au lancement** : avec la [validation au lancement](../launch-validation/) réglée sur `enforce`, le serveur vérifie de nouveau les valeurs
-  et refuse un lancement qui enfreint les règles du formulaire.
-* **Approbation** : un formulaire avec un [point d'approbation](../forms/approval.html) crée le job, qui attend ensuite au statut
-  `approve` ; voir [Approuver ou rejeter un job](#approve-or-reject-a-job).
+* **Validation au lancement** : avec la [validation au lancement](../launch-validation/) réglée sur `enforce`, le serveur vérifie de nouveau les valeurs et refuse un lancement qui enfreint les règles du formulaire.
+* **Approbation** : un formulaire avec un [point d'approbation](../forms/approval.html) crée le job, qui attend ensuite au statut `approve` ; voir [Approuver ou rejeter un job](#approve-or-reject-a-job).
 
 Quand le job se termine, les [notifications](../forms/notifications.html) du formulaire envoient leurs mails et leurs messages sur les canaux, et ses actions sur statut de job s'exécutent.
 
@@ -99,15 +97,10 @@ Un formulaire peut aussi démarrer un job sans que personne ne clique sur **Soum
 
 **Arrêter** dans le menu de la ligne (⋮) de la liste, ou **Arrêter le job** sur la page du job, arrête un job au statut `running`. Après votre confirmation, AnsibleForms marque le job pour l'arrêt :
 
-* **`ansible`** : le [Runner](../rte/runner/) arrête le conteneur du job, le runner Node le processus du playbook avec ses
-  forks, et le job se termine en `aborted` (`Playbook was aborted by the operator`). Un job qui attend encore un runner est arrêté avant de démarrer.
-* **Un job de template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins) : AnsibleForms demande au runner d'annuler ou d'arrêter
-  le job, et le job se termine en `aborted`. Quand le runner refuse, la sortie affiche `Abort request denied`, suivi de
-  `reverting abort request`, et le job continue de s'exécuter. Un build Jenkins encore en file d'attente en est retiré.
-* **`workflow`** : les jobs des nœuds en cours sont arrêtés et plus rien ne démarre (voir
-  [Exécuter un workflow](../workflows/running.html#abort)).
-* **`multistep`** : les étapes qui n'ont pas encore démarré sont ignorées (`skipping: [Abort is requested]`), et le job principal
-  se termine en `aborted`. Une étape déjà en cours est un job à part entière : ouvrez-la et arrêtez-la pour l'arrêter elle aussi.
+* **`ansible`** : le [Runner](../rte/runner/) arrête le conteneur du job, le runner Node le processus du playbook avec ses forks, et le job se termine en `aborted` (`Playbook was aborted by the operator`). Un job qui attend encore un runner est arrêté avant de démarrer.
+* **Un job de template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins) : AnsibleForms demande au runner d'annuler ou d'arrêter le job, et le job se termine en `aborted`. Quand le runner refuse, la sortie affiche `Abort request denied`, suivi de `reverting abort request`, et le job continue de s'exécuter. Un build Jenkins encore en file d'attente en est retiré.
+* **`workflow`** : les jobs des nœuds en cours sont arrêtés et plus rien ne démarre (voir [Exécuter un workflow](../workflows/running.html#abort)).
+* **`multistep`** : les étapes qui n'ont pas encore démarré sont ignorées (`skipping: [Abort is requested]`), et le job principal se termine en `aborted`. Une étape déjà en cours est un job à part entière : ouvrez-la et arrêtez-la pour l'arrêter elle aussi.
 
 Vous pouvez arrêter vos propres jobs ; un admin, ou depuis la 7.3.0 un utilisateur dont le rôle définit `manageAllJobs`, peut arrêter n'importe quel job. `showAllJobLogs` permet à un utilisateur de voir les jobs des autres utilisateurs, pas de les arrêter.
 
@@ -121,8 +114,7 @@ La boîte de dialogue propose :
 
 * **Relancer** : exécute de nouveau le job avec les valeurs avec lesquelles il s'est exécuté, comme nouveau job à votre nom.
 * **Mode verbeux** : relance en mode verbeux ; affiché avec l'option de rôle `allowVerboseMode`.
-* **Modifier les valeurs avant de relancer**, puis **Modifier et relancer** : ouvre le formulaire pré-rempli avec les valeurs du job, pour que vous
-  puissiez les changer avant de soumettre.
+* **Modifier les valeurs avant de relancer**, puis **Modifier et relancer** : ouvre le formulaire pré-rempli avec les valeurs du job, pour que vous puissiez les changer avant de soumettre.
 
 Une relance exige aussi que le formulaire l'autorise (`allowRelaunch`, true par défaut) et que le job soit **le vôtre**, sauf si vous êtes admin ou, depuis la 7.3.0, disposez de `manageAllJobs` ; `showAllJobLogs`, qui permettait de relancer n'importe quel job jusqu'à la 7.2, ne le permet plus. La façon dont une relance est vérifiée au regard des règles du formulaire, et pourquoi un formulaire avec un champ mot de passe peut la refuser, est décrite dans [Relancer](../launch-validation/relaunching.html).
 

@@ -46,13 +46,8 @@ Oba są domyślnie wyłączone: agenci widzą każdy formularz, na który pozwal
 
 **Ustawienia > Połączenia > MCP** zawiera ustawienia serwera MCP w dwóch kartach.
 
-- **Ogólne** ma trzy przełączniki, `ENABLE_MCP`, `MCP_READ_ONLY` i `MCP_CHAT_FORMS_ONLY`, zapisywane przyciskiem **Zapisz**. Dwa
-  pozostałe można zmieniać tylko wtedy, gdy serwer MCP jest włączony.
-- **Konfiguracja klienta** pokazuje **Punkt końcowy**, z przyciskiem do skopiowania, oraz gotową konfigurację dla **Claude Code**
-  (`.mcp.json` lub polecenie `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, który pyta
-  o token przy pierwszym uruchomieniu serwera) i **Codex** (`~/.codex/config.toml`, z tokenem w zmiennej środowiskowej
-  `ANSIBLEFORMS_TOKEN`). Każda ma swój przycisk kopiowania; zastąp `<your-token>` własnym tokenem, utworzonym
-  przez link **Utwórz token**.
+- **Ogólne** ma trzy przełączniki, `ENABLE_MCP`, `MCP_READ_ONLY` i `MCP_CHAT_FORMS_ONLY`, zapisywane przyciskiem **Zapisz**. Dwa pozostałe można zmieniać tylko wtedy, gdy serwer MCP jest włączony.
+- **Konfiguracja klienta** pokazuje **Punkt końcowy**, z przyciskiem do skopiowania, oraz gotową konfigurację dla **Claude Code** (`.mcp.json` lub polecenie `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, który pyta o token przy pierwszym uruchomieniu serwera) i **Codex** (`~/.codex/config.toml`, z tokenem w zmiennej środowiskowej `ANSIBLEFORMS_TOKEN`). Każda ma swój przycisk kopiowania; zastąp `<your-token>` własnym tokenem, utworzonym przez link **Utwórz token**.
 
 Punkt końcowy jest budowany z adresu URL aplikacji (**Ustawienia > URL**), gdy jest ustawiony, a w przeciwnym razie z adresu przeglądarki.
 
@@ -70,12 +65,8 @@ Uzyskaj go w zwykły sposób (`POST /api/v2/auth/login` lub przepływy OIDC / En
 
 Role użytkownika muszą też zezwalać na serwer MCP, przez [opcję roli](../repositories/roles.html#role-options) `allowMcp`. Gdy żadna rola użytkownika jej nie ustawia, przyjmuje wartość `allowChat`, która jest domyślnie włączona. Użytkownik, któremu odmówiono dostępu, dostaje `403` na każde żądanie.
 
-- **Backend czatu** sam loguje użytkownika, przechowuje token odświeżania i przekazuje token
-  dostępu przy każdym wywołaniu MCP.
-- **Klient IDE** potrzebuje tokenu, który żyje wystarczająco długo, aby skonfigurować go raz. Mając rolę
-  z opcją `allowApiTokens`, utwórz go w
-  [Profil > Tokeny API](../profile/api-token.html) albo zaloguj się z `?expiryDays=<n>` w
-  adresie URL logowania, aby uzyskać token ważny przez podaną liczbę dni.
+- **Backend czatu** sam loguje użytkownika, przechowuje token odświeżania i przekazuje token dostępu przy każdym wywołaniu MCP.
+- **Klient IDE** potrzebuje tokenu, który żyje wystarczająco długo, aby skonfigurować go raz. Mając rolę z opcją `allowApiTokens`, utwórz go w [Profil > Tokeny API](../profile/api-token.html) albo zaloguj się z `?expiryDays=<n>` w adresie URL logowania, aby uzyskać token ważny przez podaną liczbę dni.
 
 Aby połączyć agenta programistycznego za pomocą takiego tokenu:
 

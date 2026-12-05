@@ -49,16 +49,10 @@ Quand les secrets stockés ont été chiffrés avec une clé qui n'est ni l'une 
 
 Une connexion renvoie un jeton d'accès de courte durée et un jeton de rafraîchissement plus long, que le navigateur utilise pour obtenir une nouvelle paire :
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` par défaut. Plus court, il
-  limite l'usage d'un jeton intercepté.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` par
-  défaut. C'est la durée pendant laquelle un navigateur inactif reste connecté.
-* L'option de rôle `allowApiTokens` permet à un utilisateur de demander un jeton d'API valable un certain nombre de jours, et
-  `extendedTokenExpiration` en ajoute un qui n'expire jamais. Ne les accordez qu'aux rôles qui ont besoin d'un accès API depuis des scripts.
-  Sur la [page de profil](../profile/api-token.html), un jeton se crée depuis une session de navigateur connectée il y a 10 minutes
-  au plus, et jamais depuis un autre jeton d'API. Un jeton qui n'expire jamais vit 50 ans, et les événements ci-dessous y mettent quand même fin.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` par défaut. La durée de vie maximale d'un jeton
-  d'API : une demande plus longue y est ramenée.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` par défaut. Plus court, il limite l'usage d'un jeton intercepté.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` par défaut. C'est la durée pendant laquelle un navigateur inactif reste connecté.
+* L'option de rôle `allowApiTokens` permet à un utilisateur de demander un jeton d'API valable un certain nombre de jours, et `extendedTokenExpiration` en ajoute un qui n'expire jamais. Ne les accordez qu'aux rôles qui ont besoin d'un accès API depuis des scripts. Sur la [page de profil](../profile/api-token.html), un jeton se crée depuis une session de navigateur connectée il y a 10 minutes au plus, et jamais depuis un autre jeton d'API. Un jeton qui n'expire jamais vit 50 ans, et les événements ci-dessous y mettent quand même fin.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` par défaut. La durée de vie maximale d'un jeton d'API : une demande plus longue y est ramenée.
 
 Un jeton est un JWT signé, mais le serveur tient aussi une liste de jetons révoqués, partagée par tous les nœuds d'application, si bien qu'un jeton peut prendre fin avant son expiration :
 

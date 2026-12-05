@@ -29,15 +29,11 @@ Dostawca Uwierzytelnianie JWT nikogo nie loguje na stronie logowania: nie ma prz
 
 Każde żądanie API najpierw próbuje własnego tokenu AnsibleForms, a potem dostawców Uwierzytelnianie JWT:
 
-1. Token AnsibleForms (sesji lub [token API](../profile/api-token.html)) jest sprawdzany jak dotąd. Token, który
-   wygasł lub został unieważniony, jest odrzucany i nigdy nie trafia do dostawcy.
-2. Próbowany jest tylko token podpisany algorytmem asymetrycznym: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 lub
-   ES512. Token podpisany wspólnym sekretem (HS256) lub bez podpisu (`none`) jest odrzucany.
+1. Token AnsibleForms (sesji lub [token API](../profile/api-token.html)) jest sprawdzany jak dotąd. Token, który wygasł lub został unieważniony, jest odrzucany i nigdy nie trafia do dostawcy.
+2. Próbowany jest tylko token podpisany algorytmem asymetrycznym: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 lub ES512. Token podpisany wspólnym sekretem (HS256) lub bez podpisu (`none`) jest odrzucany.
 3. Claim `iss` tokenu wybiera włączonych dostawców, których **URL wystawcy** mu odpowiada; końcowy `/` nie ma znaczenia.
-4. Klucze podpisu pochodzą z dokumentu wykrywania dostawcy, `<issuer>/.well-known/openid-configuration`, przez jego
-   `jwks_uri`. Klucze są buforowane i odczytywane ponownie, gdy token wskazuje klucz, którego nie ma w buforze (rotacja kluczy).
-5. Weryfikowane są podpis, wystawca, odbiorca (`aud` musi zawierać **Odbiorcę** dostawcy) i czas wygaśnięcia,
-   z tolerancją 30 sekund dla rozbieżnych zegarów.
+4. Klucze podpisu pochodzą z dokumentu wykrywania dostawcy, `<issuer>/.well-known/openid-configuration`, przez jego `jwks_uri`. Klucze są buforowane i odczytywane ponownie, gdy token wskazuje klucz, którego nie ma w buforze (rotacja kluczy).
+5. Weryfikowane są podpis, wystawca, odbiorca (`aud` musi zawierać **Odbiorcę** dostawcy) i czas wygaśnięcia, z tolerancją 30 sekund dla rozbieżnych zegarów.
 
 Na token, którego nie przyjmuje żaden dostawca, odpowiedzią jest `401 Unauthorized`, jak na żądanie bez tokenu. Serwer zapisuje przyczynę w dzienniku na poziomie debug, z nazwą dostawcy, ale nigdy z tokenem.
 
@@ -81,12 +77,9 @@ Role użytkownika tokenu są ustalane ponownie najwyżej co 30 sekund, więc zmi
 
 Ten przykład przyjmuje tokeny realmu `example` na `https://keycloak.example.com`, wydane dla klienta `ansibleforms-api`:
 
-1. W Keycloak dodaj mapper **Audience** do client scope klienta integracji, z **Included Client
-   Audience** `ansibleforms-api` i włączonym **Add to access token**.
-2. Dodaj mapper **Group Membership** z **Token Claim Name** `groups`, wyłączonym **Full group path** i włączonym **Add to access
-   token**.
-3. W AnsibleForms dodaj dostawcę Uwierzytelnianie JWT z wystawcą `https://keycloak.example.com/realms/example`,
-   odbiorcą `ansibleforms-api`, claimem użytkownika `preferred_username` i claimem grup `groups`.
+1. W Keycloak dodaj mapper **Audience** do client scope klienta integracji, z **Included Client Audience** `ansibleforms-api` i włączonym **Add to access token**.
+2. Dodaj mapper **Group Membership** z **Token Claim Name** `groups`, wyłączonym **Full group path** i włączonym **Add to access token**.
+3. W AnsibleForms dodaj dostawcę Uwierzytelnianie JWT z wystawcą `https://keycloak.example.com/realms/example`, odbiorcą `ansibleforms-api`, claimem użytkownika `preferred_username` i claimem grup `groups`.
 
 Integracja wywołuje wtedy API z tokenem dostępu użytkownika:
 

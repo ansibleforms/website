@@ -39,10 +39,8 @@ Integrations that hold their users' tokens from an OpenID Connect provider can c
 
 The login page has a username and password form, plus one button per enabled single sign-on provider:
 
-- **Username and password** are checked against the local users first. Only when no local user has that name, and LDAP
-  is enabled, is the directory tried. A local user with a wrong password is refused without asking LDAP.
-- **The Entra ID and OpenID buttons** appear below **Sign in** when such a provider is enabled. They send the browser to
-  the provider and back; no password reaches AnsibleForms.
+- **Username and password** are checked against the local users first. Only when no local user has that name, and LDAP is enabled, is the directory tried. A local user with a wrong password is refused without asking LDAP.
+- **The Entra ID and OpenID buttons** appear below **Sign in** when such a provider is enabled. They send the browser to the provider and back; no password reaches AnsibleForms.
 
 Only one Entra ID provider and one OIDC provider are enabled at a time: enabling one turns the others of its type off. A failed username and password login always shows the same generic message; the reason is in the server log and the audit log.
 

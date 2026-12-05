@@ -26,12 +26,9 @@ AnsibleForms se ajusta con variables de entorno, tanto si se ejecuta con Docker 
 
 El servidor lee cada variable de la primera de estas fuentes que la define, así que un valor más arriba en la lista siempre gana:
 
-1. **El entorno del proceso**: `environment:` y `env_file:` en docker-compose (el `.env` del proyecto se pasa así),
-   `env` y `envFrom` en Kubernetes, o la shell que arranca `node`.
-2. **`persistent/.env`**, el archivo que escriben las páginas de configuración (`data/.env` en el proyecto docker-compose, otra ruta con
-   `MANAGED_ENV_PATH`). Se lee en cada arranque, también en producción, y nunca sobrescribe una variable que ya está definida.
-3. **`server/.env.<NODE_ENV>`**, por ejemplo `.env.development`. Solo se lee cuando `NODE_ENV` no es `production` (o con
-   `FORCE_DOTENV=1`), en la práctica al ejecutar [desde el código fuente](../installation/from-source.html) en modo de desarrollo.
+1. **El entorno del proceso**: `environment:` y `env_file:` en docker-compose (el `.env` del proyecto se pasa así), `env` y `envFrom` en Kubernetes, o la shell que arranca `node`.
+2. **`persistent/.env`**, el archivo que escriben las páginas de configuración (`data/.env` en el proyecto docker-compose, otra ruta con `MANAGED_ENV_PATH`). Se lee en cada arranque, también en producción, y nunca sobrescribe una variable que ya está definida.
+3. **`server/.env.<NODE_ENV>`**, por ejemplo `.env.development`. Solo se lee cuando `NODE_ENV` no es `production` (o con `FORCE_DOTENV=1`), en la práctica al ejecutar [desde el código fuente](../installation/from-source.html) en modo de desarrollo.
 4. **El valor predeterminado integrado**, que aparece en las tablas de cada grupo.
 
 Las páginas de configuración, en **Configuración > General**, muestran el valor vigente y guardan los cambios en `persistent/.env`. Muchas variables se aplican en cuanto se guardan; las demás se guardan pero necesitan un reinicio, y la página las lista tras guardar. Una variable definida en el entorno del proceso no se puede cambiar ahí: la página la muestra como *Definida en el entorno, no se puede cambiar aquí.* Algunas variables, como `ENCRYPTION_SECRET` y `ACCESS_TOKEN_SECRET`, no se pueden cambiar nunca desde la página.

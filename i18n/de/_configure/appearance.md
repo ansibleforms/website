@@ -19,12 +19,9 @@ Die Standardwerte, der Name, das Logo, das Browsersymbol, die Links der Kopfzeil
 
 ---
 
-Für Administratoren: Geben Sie der Instanz Ihr eigenes Aussehen, unter **Einstellungen > Erscheinungsbild**, mit der Rollenoption `showSettings`.
-Die Rollenoption `showAppearanceSettings` allein öffnet diese Seiten ebenfalls, Ankündigungen eingeschlossen, ohne die übrigen Einstellungen.
+Für Administratoren: Geben Sie der Instanz Ihr eigenes Aussehen, unter **Einstellungen > Erscheinungsbild**, mit der Rollenoption `showSettings`. Die Rollenoption `showAppearanceSettings` allein öffnet diese Seiten ebenfalls, Ankündigungen eingeschlossen, ohne die übrigen Einstellungen.
 
-Die Seiten dieser Gruppe sind **Standardwerte**, **Name**, **Logo**, **Symbol**, **Links**, **Labels** und **Ankündigungen**;
-Ankündigungen haben eine eigene Seite, [Ankündigungen](announcements.html). Ein gespeicherter Standardwert, Name, Link oder ein gespeichertes Label
-erscheint sofort in jedem geöffneten Browser.
+Die Seiten dieser Gruppe sind **Standardwerte**, **Name**, **Logo**, **Symbol**, **Links**, **Labels** und **Ankündigungen**; Ankündigungen haben eine eigene Seite, [Ankündigungen](announcements.html). Ein gespeicherter Standardwert, Name, Link oder ein gespeichertes Label erscheint sofort in jedem geöffneten Browser.
 
 ---
 

@@ -14,5 +14,4 @@ Użytkownik lokalny w kilku grupach i jego role
 
 Użytkownik lokalny może należeć do kilku grup i dostaje role każdej z nich: role wskazują grupę jako `local/<group>`.
 
-Na karcie **Grupy** **Dodaj grupę** dodaje użytkownika do kolejnej grupy, a menu wiersza lub pola wyboru go z niej usuwają.
-Użytkownik zachowuje co najmniej jedną grupę. Lista użytkowników ma w menu każdego wiersza **Dodaj do grupy**, które robi to samo.
+Na karcie **Grupy** **Dodaj grupę** dodaje użytkownika do kolejnej grupy, a menu wiersza lub pola wyboru go z niej usuwają. Użytkownik zachowuje co najmniej jedną grupę. Lista użytkowników ma w menu każdego wiersza **Dodaj do grupy**, które robi to samo.

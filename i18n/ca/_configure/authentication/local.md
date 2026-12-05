@@ -34,8 +34,7 @@ Un usuari local que inicia sessió amb la contrasenya predeterminada pública `A
 Canviar `ADMIN_USERNAME` després de la primera arrencada crea un segon usuari admin amb aquest nom; l'antic es conserva.
 
 {: .warning }
-> `REINIT_ADMIN=1` restableix la contrasenya a **cada** arrencada mentre està definida. Fes-la servir per recuperar una contrasenya d'admin perduda,
-> i després treu-la i reinicia.
+> `REINIT_ADMIN=1` restableix la contrasenya a **cada** arrencada mentre està definida. Fes-la servir per recuperar una contrasenya d'admin perduda, i després treu-la i reinicia.
 
 ---
 
@@ -64,8 +63,7 @@ Un grup que encara té usuaris no es pot suprimir: primer treu-ne els usuaris. E
 La pestanya **Detalls** de la pàgina d'un usuari té un interruptor **Permet l'inici de sessió**, que també s'ofereix com a **Bloqueja l'inici de sessió** i **Permet l'inici de sessió** al menú de fila de la llista d'usuaris. Existeix tant per als usuaris locals com per als usuaris LDAP i SSO:
 
 - **Activat**: l'usuari inicia sessió amb normalitat.
-- **Desactivat**: les sessions de l'usuari acaben a l'instant i es rebutja qualsevol inici de sessió, fins que un admin el torni a activar. La pàgina
-  demana confirmació abans.
+- **Desactivat**: les sessions de l'usuari acaben a l'instant i es rebutja qualsevol inici de sessió, fins que un admin el torni a activar. La pàgina demana confirmació abans.
 
 L'interruptor no es pot desactivar per a l'usuari `admin`, la via per tornar a entrar, ni el pot desactivar un admin per al seu propi compte. La pàgina d'un usuari LDAP o SSO també té **Tanca les sessions**, que tanca la sessió de l'usuari a tot arreu sense bloquejar-lo.
 

@@ -413,11 +413,8 @@ Vor 7.1.0 trug das Anmelde-Token jede Gruppe des Benutzers, und Entra-ID-Gruppen
 
 Aktualisieren Sie auf 7.1.0 oder neuer: das Anmelde-Token trägt die Gruppen nicht mehr, daher hängt seine Größe nicht mehr davon ab, in wie vielen Gruppen ein Benutzer ist, und die Oberfläche sagt es, wenn eine Anfrage mit 431 abgelehnt wird, statt leere Seiten zu zeigen. Bis Sie aktualisieren können, entweder:
 
-* setzen Sie einen **Gruppenfilter** beim Anbieter unter **Zugriff > SSO**, einen regulären Ausdruck, der nur die Gruppen behält, die Ihre
-  Rollen verwenden, siehe [Entra ID](authentication/entra-id.html) oder [OIDC](authentication/oidc.html); der Benutzer meldet sich erneut an,
-  um ein kleineres Token zu erhalten
-* oder erhöhen Sie die Grenze von Node.js mit der Umgebungsvariable `NODE_OPTIONS=--max-http-header-size=65536` und
-  starten Sie AnsibleForms neu
+* setzen Sie einen **Gruppenfilter** beim Anbieter unter **Zugriff > SSO**, einen regulären Ausdruck, der nur die Gruppen behält, die Ihre Rollen verwenden, siehe [Entra ID](authentication/entra-id.html) oder [OIDC](authentication/oidc.html); der Benutzer meldet sich erneut an, um ein kleineres Token zu erhalten
+* oder erhöhen Sie die Grenze von Node.js mit der Umgebungsvariable `NODE_OPTIONS=--max-http-header-size=65536` und starten Sie AnsibleForms neu
 
 Ab 7.1.0 setzt [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) dieselbe Grenze, standardmäßig 16384 Bytes und beim Start gelesen, für andere große Header, etwa große Cookies, die ein vorgeschaltetes Single-Sign-On-Gateway setzt. Erhöhen Sie auch die Header-Grenzen des Proxys, siehe [Größe der Request-Header](production/reverse-proxy.html#request-header-size).
 
@@ -538,18 +535,11 @@ Ein Runner in einem Socket-Modus spricht über einen WebSocket mit dem Controlle
 **Wie Sie es beheben**
 
 * **Ein abgelehntes Token** : geben Sie dem Runner das Token der Anmeldedaten seines Runners (**Verbindungen > Anmeldedaten**), oder umgekehrt
-* **Wartet auf Freigabe** : geben Sie ihn unter **Verbindungen > Runner** frei, nachdem Sie geprüft haben, dass der dort angezeigte Fingerabdruck der in seinem
-  Protokoll ist (siehe [Einen Runner freigeben](runners/list.html#approving-a-runner))
-* **Vom Konfigurations-Seed im Datenbankmodus verwaltet** : setzen Sie `rte_mode` beim Runner im Seed, mit seinen Anmeldedaten (bei eingehend mit seiner
-  Adresse), und starten Sie dann den Runner neu
-* **Eingehend ohne `RTE_URL`** : setzen Sie `RTE_URL` auf die Adresse, unter der der Controller den Runner erreicht, oder lassen Sie `CONTROLLER_URL` weg und deklarieren Sie den
-  Runner im Seed oder unter **Verbindungen > Runner**
-* **Ein Zertifikat, das nicht das gepinnte ist** : ein eingehender Runner über HTTPS sendet sein Zertifikat, wenn er sich registriert, und der Controller verbindet sich
-  nur mit diesem. Nach einem neuen Zertifikat sendet der Runner es bei der Registrierung erneut; wurde das CA-Bundle der Anmeldedaten
-  von Hand gesetzt, behält der Controller es und protokolliert
-  `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **Die Warnung [DEPRECATED]** : der Node-Runner läuft im Datenbankmodus; setzen Sie `RTE_MODE` auf ihm, entfernen Sie `DB_*` aus seiner Umgebung und setzen Sie seinen
-  Runner auf diesen Modus (siehe [Modi](rte/modes.html)), oder ersetzen Sie ihn durch den [AnsibleForms-Runner](rte/runner/)
+* **Wartet auf Freigabe** : geben Sie ihn unter **Verbindungen > Runner** frei, nachdem Sie geprüft haben, dass der dort angezeigte Fingerabdruck der in seinem Protokoll ist (siehe [Einen Runner freigeben](runners/list.html#approving-a-runner))
+* **Vom Konfigurations-Seed im Datenbankmodus verwaltet** : setzen Sie `rte_mode` beim Runner im Seed, mit seinen Anmeldedaten (bei eingehend mit seiner Adresse), und starten Sie dann den Runner neu
+* **Eingehend ohne `RTE_URL`** : setzen Sie `RTE_URL` auf die Adresse, unter der der Controller den Runner erreicht, oder lassen Sie `CONTROLLER_URL` weg und deklarieren Sie den Runner im Seed oder unter **Verbindungen > Runner**
+* **Ein Zertifikat, das nicht das gepinnte ist** : ein eingehender Runner über HTTPS sendet sein Zertifikat, wenn er sich registriert, und der Controller verbindet sich nur mit diesem. Nach einem neuen Zertifikat sendet der Runner es bei der Registrierung erneut; wurde das CA-Bundle der Anmeldedaten von Hand gesetzt, behält der Controller es und protokolliert `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **Die Warnung [DEPRECATED]** : der Node-Runner läuft im Datenbankmodus; setzen Sie `RTE_MODE` auf ihm, entfernen Sie `DB_*` aus seiner Umgebung und setzen Sie seinen Runner auf diesen Modus (siehe [Modi](rte/modes.html)), oder ersetzen Sie ihn durch den [AnsibleForms-Runner](rte/runner/)
 
 ---
 

@@ -21,11 +21,9 @@ Single sign-on with Microsoft Entra ID (Azure AD), with roles from the user's En
 With an Entra ID provider enabled, the login page shows an Entra ID button below **Sign in**. A login then goes as follows:
 
 1. The button sends the browser to `/api/v2/auth/entraid`, which redirects it to Microsoft.
-2. The user signs in at Microsoft, which redirects back to the **Redirect URL** with an authorization code. The server
-   exchanges that code with Microsoft for the ID token and an access token for Microsoft Graph.
+2. The user signs in at Microsoft, which redirects back to the **Redirect URL** with an authorization code. The server exchanges that code with Microsoft for the ID token and an access token for Microsoft Graph.
 3. The server reads the user's groups from Microsoft Graph (`/v1.0/me/transitiveMemberOf`), so nested groups count too.
-4. The groups are filtered with the **Group filter** on their display name, and each group that is kept is stored twice,
-   as `azuread/<object id>` and as `azuread/<display name>`.
+4. The groups are filtered with the **Group filter** on their display name, and each group that is kept is stored twice, as `azuread/<object id>` and as `azuread/<display name>`.
 
 The username is the `upn` claim of the token, e.g. `jdoe@example.com`, or the `preferred_username` claim when the token has no `upn`; for a work account both hold the same value.
 
@@ -35,11 +33,9 @@ The username is the `upn` claim of the token, e.g. `jdoe@example.com`, or the `p
 
 AnsibleForms needs an app registration in the Entra admin center, under **App registrations > New registration**:
 
-1. Give it a name, choose **Accounts in this organizational directory only** as supported account types, and add a
-   redirect URI of type **Web**: `https://af.example.com/api/v2/auth/entraid/callback`.
+1. Give it a name, choose **Accounts in this organizational directory only** as supported account types, and add a redirect URI of type **Web**: `https://af.example.com/api/v2/auth/entraid/callback`.
 2. Under **Certificates & secrets**, create a client secret and copy its value; it is shown only once.
-3. Under **API permissions**, add the Microsoft Graph **delegated** permissions `User.Read` and `GroupMember.Read.All`,
-   and grant admin consent for them.
+3. Under **API permissions**, add the Microsoft Graph **delegated** permissions `User.Read` and `GroupMember.Read.All`, and grant admin consent for them.
 4. On the **Overview** page, note the **Application (client) ID** and the **Directory (tenant) ID**.
 
 The redirect URI is the address at which users reach AnsibleForms, followed by `/api/v2/auth/entraid/callback`. With [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, it becomes `https://af.example.com/forms/api/v2/auth/entraid/callback`. It must match the **Redirect URI** of the provider's credential exactly.
@@ -117,5 +113,4 @@ Both take a base URI without a trailing slash, and are new in 7.3.0. `AZURE_AUTH
 Entra ID users sign in with Microsoft, so a few things work differently from local and LDAP accounts:
 
 - They have no password in AnsibleForms, so they cannot change it there; an [API token](../profile/api-token.html) is made from their session.
-- Display names are not unique in Entra ID: two groups with the same name map to the same role. Name the group by its
-  object id in the role, `entraid/<object id>`, to match only that group.
+- Display names are not unique in Entra ID: two groups with the same name map to the same role. Name the group by its object id in the role, `entraid/<object id>`, to match only that group.

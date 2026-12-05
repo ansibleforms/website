@@ -144,15 +144,11 @@ fn.fnRestAdvanced(
 
 ## Certificati e timeout
 
-Dalla 7.3.0 ogni funzione helper REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) verifica il certificato
-TLS dell'endpoint e smette di attendere dopo un tempo prestabilito:
+Dalla 7.3.0 ogni funzione helper REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) verifica il certificato TLS dell'endpoint e smette di attendere dopo un tempo prestabilito:
 
 | Impostazione | Cosa cambia |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` salta la verifica del certificato. Fino alla 7.2.0 non veniva mai verificato; lascialo a `0` e affidati invece a una CA privata con `NODE_EXTRA_CA_CERTS` |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Quanto attende una chiamata per una risposta, 60 secondi per impostazione predefinita; un endpoint che non risponde mai fa allora fallire il campo invece di tenerlo bloccato |
 
-Dalla 7.3.0 un campo il cui endpoint ha un certificato autofirmato fallisce con un errore di certificato finché non si imposta una delle due.
-[Chiamate REST e jq](../customization/security.html#rest-calls-and-jq) le descrive entrambe, e spiega come considerare attendibile una CA privata per tutte le chiamate REST in una volta.
-[`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) non è un helper REST: ignora entrambe le impostazioni, verifica sempre il
-certificato e attende al massimo 30 secondi.
+Dalla 7.3.0 un campo il cui endpoint ha un certificato autofirmato fallisce con un errore di certificato finché non si imposta una delle due. [Chiamate REST e jq](../customization/security.html#rest-calls-and-jq) le descrive entrambe, e spiega come considerare attendibile una CA privata per tutte le chiamate REST in una volta. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) non è un helper REST: ignora entrambe le impostazioni, verifica sempre il certificato e attende al massimo 30 secondi.

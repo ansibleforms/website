@@ -49,8 +49,7 @@ Jede Seite und jeder API-Aufruf, der Daten liest oder ändert, braucht einen ang
 
 * Fehlgeschlagene Anmeldungen [sperren das Konto](../security/hardening.html#sign-in-limits-and-passwords), und die Anmeldung ist ratenbegrenzt.
 * Eine Anmeldung liefert ein signiertes Access-Token, 30 Minuten gültig, und ein Refresh-Token, 24 Stunden gültig.
-* Tokens lassen sich vor ihrem Ablauf beenden: Abmelden, eine Passwortänderung, ein gesperrter Benutzer und ein widerrufenes API-Token beenden sie auf
-  allen Knoten gleichzeitig, siehe [Tokens](../security/secrets.html#tokens).
+* Tokens lassen sich vor ihrem Ablauf beenden: Abmelden, eine Passwortänderung, ein gesperrter Benutzer und ein widerrufenes API-Token beenden sie auf allen Knoten gleichzeitig, siehe [Tokens](../security/secrets.html#tokens).
 * AnsibleForms hat keine eigene Multi-Faktor-Authentifizierung: Verwenden Sie Single Sign-on, wo sie erforderlich ist.
 
 ---
@@ -59,12 +58,9 @@ Jede Seite und jeder API-Aufruf, der Daten liest oder ändert, braucht einen ang
 
 Was ein Benutzer tun darf, ergibt sich aus den Rollen seiner Gruppen und wird vom Server bei jeder Anfrage geprüft:
 
-* [Rollen](../repositories/roles.html) werden in git oder unter **Einstellungen > Zugriff > Rollen** definiert: welche Formulare ein Benutzer sieht und welche Optionen er hat,
-  etwa den Designer, die Einstellungsseiten oder die Jobs anderer Benutzer.
-* Der Server prüft jeden Start gegen die Regeln des Formulars (seine Felder, ihre Werte und den Zugriff des Benutzers), einschließlich
-  Starts über die REST-API, siehe [Start-Validierung](../launch-validation/).
-* Die Admin-Rolle führt bewusst jedes Playbook aus. Andere Rollen erhalten nur, was gewährt wird: Ein Benutzer mit mehreren Rollen erhält eine
-  Option nur, wenn keine dieser Rollen sie verweigert, sodass eine einzige restriktive Rolle genügt, um sie vorzuenthalten.
+* [Rollen](../repositories/roles.html) werden in git oder unter **Einstellungen > Zugriff > Rollen** definiert: welche Formulare ein Benutzer sieht und welche Optionen er hat, etwa den Designer, die Einstellungsseiten oder die Jobs anderer Benutzer.
+* Der Server prüft jeden Start gegen die Regeln des Formulars (seine Felder, ihre Werte und den Zugriff des Benutzers), einschließlich Starts über die REST-API, siehe [Start-Validierung](../launch-validation/).
+* Die Admin-Rolle führt bewusst jedes Playbook aus. Andere Rollen erhalten nur, was gewährt wird: Ein Benutzer mit mehreren Rollen erhält eine Option nur, wenn keine dieser Rollen sie verweigert, sodass eine einzige restriktive Rolle genügt, um sie vorzuenthalten.
 
 ---
 
@@ -72,9 +68,7 @@ Was ein Benutzer tun darf, ergibt sich aus den Rollen seiner Gruppen und wird vo
 
 Passwörter, Tokens und Schlüssel werden verschlüsselt, bevor sie in die Datenbank geschrieben werden:
 
-* Jedes gespeicherte Secret, also Zugangsdaten, das LDAP-Bind-Passwort, Runner-Tokens, Client-Secrets für Single Sign-on, Webhook-Adressen
-  und API-Schlüssel, wird mit AES-256 und einem zufälligen Initialisierungsvektor pro Wert verschlüsselt, unter dem
-  [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets), das Sie setzen.
+* Jedes gespeicherte Secret, also Zugangsdaten, das LDAP-Bind-Passwort, Runner-Tokens, Client-Secrets für Single Sign-on, Webhook-Adressen und API-Schlüssel, wird mit AES-256 und einem zufälligen Initialisierungsvektor pro Wert verschlüsselt, unter dem [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets), das Sie setzen.
 * Kein API-Aufruf und keine Einstellungsseite zeigt ein gespeichertes Secret, und Backups lassen die Hauptschlüssel weg.
 * Secrets können in Ihrem Vault bleiben: [HashiCorp Vault und CyberArk](../secret-stores/) werden gelesen, wenn ein Job sie braucht.
 * Die Secrets eines Jobs erreichen den Runner mit AES-256-GCM versiegelt, unter einem aus seinem Token abgeleiteten Schlüssel.
@@ -88,8 +82,7 @@ Der Rest der Datenbank, also Jobs, ihre Extravars und ihre Ausgabe, wird so gesp
 
 Jede Änderung und jeder abgelehnte Versuch wird aufgezeichnet:
 
-* Jedes Erstellen, Ändern und Löschen, über die Oberfläche oder die API, wird mit dem Benutzer, seiner
-  Adresse, der Aktion, dem Objekt und dem Ergebnis ins Audit-Protokoll geschrieben. Ablehnungen und Anmeldungen werden ebenfalls aufgezeichnet, fehlgeschlagene eingeschlossen.
+* Jedes Erstellen, Ändern und Löschen, über die Oberfläche oder die API, wird mit dem Benutzer, seiner Adresse, der Aktion, dem Objekt und dem Ergebnis ins Audit-Protokoll geschrieben. Ablehnungen und Anmeldungen werden ebenfalls aufgezeichnet, fehlgeschlagene eingeschlossen.
 * Werte, die nach Secrets aussehen, werden vor dem Schreiben geschwärzt.
 * Das Protokoll wird standardmäßig 365 Tage aufbewahrt und kann über UDP, TCP oder TLS an Syslog kopiert werden.
 
@@ -121,10 +114,8 @@ Der Code, der Benutzereingaben verarbeitet, vermeidet die klassischen Injections
 Der Datenverkehr zu und von AnsibleForms lässt sich durchgehend verschlüsseln:
 
 * Die Anwendung stellt [HTTPS](../security/https.html) selbst bereit oder steht hinter Ihrem Reverse Proxy.
-* Ein Runner spricht mit der Anwendung über einen WebSocket, `wss://` mit einer HTTPS-Adresse, und die Anwendung
-  pinnt das Zertifikat eines eingehenden, siehe [Modi](../rte/modes.html).
-* LDAP, Single Sign-on, die Runner, git, die Secret Stores und die REST-Aufrufe von Ausdrücken prüfen das Zertifikat des
-  Servers, den sie erreichen, sofern ein Administrator die Prüfung für einen Server mit selbstsigniertem Zertifikat nicht abschaltet.
+* Ein Runner spricht mit der Anwendung über einen WebSocket, `wss://` mit einer HTTPS-Adresse, und die Anwendung pinnt das Zertifikat eines eingehenden, siehe [Modi](../rte/modes.html).
+* LDAP, Single Sign-on, die Runner, git, die Secret Stores und die REST-Aufrufe von Ausdrücken prüfen das Zertifikat des Servers, den sie erreichen, sofern ein Administrator die Prüfung für einen Server mit selbstsigniertem Zertifikat nicht abschaltet.
 
 ### Ausgehende Verbindungen
 

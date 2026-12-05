@@ -40,11 +40,9 @@ AnsibleForms carica i moduli dalle seguenti posizioni:
    - I moduli di tutti i repository abilitati vengono uniti automaticamente.
    - In ogni repository si cerca prima una sottocartella `forms/`.
    - Se la sottocartella `forms/` non esiste, si usa la radice del repository.
-   - I moduli creati nel designer e non ancora inviati con push restano in una cartella di staging
-     ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) e vengono caricati insieme a loro.
+   - I moduli creati nel designer e non ancora inviati con push restano in una cartella di staging ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) e vengono caricati insieme a loro.
 
-2. **DALLA CARTELLA LOCALE** : la cartella locale `forms/`
-   ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quando nessun repository ha "Usare per moduli?" attivo
+2. **DALLA CARTELLA LOCALE** : la cartella locale `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quando nessun repository ha "Usare per moduli?" attivo
 
 {: .warning }
 > **Nota:** quando "Usare per moduli?" è attivo su più repository, tutti i loro moduli vengono uniti. I nomi dei moduli devono essere univoci tra i repository per evitare conflitti.
@@ -95,10 +93,8 @@ Il Designer mostra ogni copia, con il suo intervallo accanto al nome. Una copia 
 Il tipo di un modulo decide il tipo di [runner](../runners.html) su cui gira il suo job: un runner AnsibleForms per `ansible`, un runner AWX per `awx`, `aap` e `ascender`, e un runner del tipo corrispondente per `semaphore`, `rundeck` e `jenkins`.
 
 - `runner: <name>` sul modulo sceglie per nome un runner di quel tipo; senza, il job gira sul runner predefinito del tipo.
-- Un runner disattivato in **Connessioni > Runner** fa fallire il job, che il modulo lo nomini o che sia quello predefinito. Il job
-  non ripiega mai su un altro runner.
-- Quando uno dei [ruoli](../repositories/roles.html#role-fields) dell'utente elenca `runners`, il job può girare solo su un runner elencato da un ruolo del genere, altrimenti viene
-  rifiutato. I ruoli senza l'elenco non lo limitano, e un amministratore non è mai limitato.
+- Un runner disattivato in **Connessioni > Runner** fa fallire il job, che il modulo lo nomini o che sia quello predefinito. Il job non ripiega mai su un altro runner.
+- Quando uno dei [ruoli](../repositories/roles.html#role-fields) dell'utente elenca `runners`, il job può girare solo su un runner elencato da un ruolo del genere, altrimenti viene rifiutato. I ruoli senza l'elenco non lo limitano, e un amministratore non è mai limitato.
 
 ---
 

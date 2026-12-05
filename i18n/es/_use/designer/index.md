@@ -156,16 +156,11 @@ Desde la 7.5.0 tres opciones de rol limitan qué formularios, playbooks y workfl
 
 Un formulario ejecuta un playbook mediante su `playbook`, sus pasos de ansible y los workflows que ejecuta, contado con el repositorio que nombra (`playbookRepository`, desde 7.8.0, siendo `__self__` aquel en el que está el formulario): `playbooks/site.yml` de un repositorio no es `site.yml` de otro. Consulta [Un repositorio con la estructura propia de Ansible](../repositories/ansible-layout.html). Lo que un diseñador limitado no puede hacer:
 
-- **Ver un archivo oculto.** Nunca se lista ni se nombra: abrir uno responde como un archivo que no existe, y un archivo nuevo con su nombre
-  como un archivo que ya existe.
-- **Apuntar a uno.** Un formulario que nombra un formulario oculto como subformulario no muestra nada de él, y se rechaza un formulario o
-  un archivo de workflow que nombra un playbook o un workflow oculto.
-- **Cambiar un subformulario compartido.** Un subformulario que también usa un formulario oculto es de solo lectura, y un formulario guardado
-  debe conservar uno de los roles del usuario.
-- **Tocar los formularios ocultos de un archivo.** Un archivo con varios formularios conserva los ocultos tal como están al guardar, y se
-  rechaza restaurar una copia de seguridad de los formularios.
-- **Añadir código que ejecuta el servidor.** Un formulario guardado no puede ganar una expresión ni una consulta que ejecute el servidor, y la
-  vista previa de un formulario aún no guardado no ejecuta ninguna expresión propia.
+- **Ver un archivo oculto.** Nunca se lista ni se nombra: abrir uno responde como un archivo que no existe, y un archivo nuevo con su nombre como un archivo que ya existe.
+- **Apuntar a uno.** Un formulario que nombra un formulario oculto como subformulario no muestra nada de él, y se rechaza un formulario o un archivo de workflow que nombra un playbook o un workflow oculto.
+- **Cambiar un subformulario compartido.** Un subformulario que también usa un formulario oculto es de solo lectura, y un formulario guardado debe conservar uno de los roles del usuario.
+- **Tocar los formularios ocultos de un archivo.** Un archivo con varios formularios conserva los ocultos tal como están al guardar, y se rechaza restaurar una copia de seguridad de los formularios.
+- **Añadir código que ejecuta el servidor.** Un formulario guardado no puede ganar una expresión ni una consulta que ejecute el servidor, y la vista previa de un formulario aún no guardado no ejecuta ninguna expresión propia.
 - **Leer nombres de archivo en la salida de git.** La salida de un pull o de un push omite las líneas que nombran archivos.
 
 `allowFormDesign`, `allowPlaybookDesign` y `allowWorkflowDesign` siguen decidiendo si los archivos mostrados se pueden cambiar. Los inventarios, los archivos de variables, las categorías y las constantes siguen visibles para todo diseñador. Un usuario con solo una parte de la configuración ve solo sus propios formularios y archivos de workflow en las pestañas **Formularios** de las páginas de configuración y en la pestaña **Usado por** de una credencial.

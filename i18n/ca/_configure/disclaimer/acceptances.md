@@ -35,7 +35,6 @@ Cada acceptació es registra amb l'usuari i la versió, i la pestanya **Acceptac
 
 Des de la 7.3.0 es pot demanar als usuaris que triïs que tornin a acceptar una versió, sense demanar-ho a tothom.
 
-**Torna a demanar**, al menú d'una fila o sobre les files marcades a la llista, esborra aquestes acceptacions després d'una confirmació: aquests usuaris
-tornen a rebre l'avís legal a la seva propera petició, sense haver de tornar a iniciar sessió. La llista també es pot exportar, com qualsevol taula.
+**Torna a demanar**, al menú d'una fila o sobre les files marcades a la llista, esborra aquestes acceptacions després d'una confirmació: aquests usuaris tornen a rebre l'avís legal a la seva propera petició, sense haver de tornar a iniciar sessió. La llista també es pot exportar, com qualsevol taula.
 
 El [registre d'auditoria](../production/logs.html#audit-trail) també registra cada acceptació, cada rebuig i cada canvi de l'avís legal.

@@ -50,8 +50,7 @@ Ein Bericht, der sich reproduzieren lässt, wird am schnellsten behoben. Die Vor
 * **Schritte zur Reproduktion** : was Sie getan haben, was Sie erwartet haben und was stattdessen passiert ist
 * **Belege** : die relevanten Zeilen des Serverprotokolls und ein Screenshot, wenn das Problem sichtbar ist
 
-Bei einem Problem mit einem Formular fügen Sie eine minimale Formulardefinition bei, die es zeigt. Entfernen Sie Passwörter, Tokens, Hostnamen und alle
-anderen privaten Daten aus Protokollen und Formularen, bevor Sie sie veröffentlichen: Issues und Discussions sind öffentlich.
+Bei einem Problem mit einem Formular fügen Sie eine minimale Formulardefinition bei, die es zeigt. Entfernen Sie Passwörter, Tokens, Hostnamen und alle anderen privaten Daten aus Protokollen und Formularen, bevor Sie sie veröffentlichen: Issues und Discussions sind öffentlich.
 
 ---
 
@@ -59,5 +58,4 @@ anderen privaten Daten aus Protokollen und Formularen, bevor Sie sie veröffentl
 
 **Eröffnen Sie dafür nie ein öffentliches Issue:** verwenden Sie [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), das nur die Maintainer sehen.
 
-Die [Sicherheitsrichtlinie](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) listet die unterstützten Versionen auf und
-beschreibt, was nach Ihrer Meldung passiert.
+Die [Sicherheitsrichtlinie](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) listet die unterstützten Versionen auf und beschreibt, was nach Ihrer Meldung passiert.

@@ -267,8 +267,7 @@ Un cop els contenidors estan en marxa, obre AnsibleForms en un navegador:
 
 * Obre `https://your_ip` (port 443, consulta `WEBAPP_LOCAL_PORT` al fitxer .env)
 * Inicia sessió com a `admin` amb l'`ADMIN_PASSWORD` del fitxer `.env`; mentre encara sigui el predeterminat `AnsibleForms!123`, tria una contrasenya nova
-* Comprova a **Connexions > Runners** que el runner apareix com a `rte`, el runner predeterminat, i que la seva pàgina mostra la seva
-  **Connexió** com a **Connectat**
+* Comprova a **Connexions > Runners** que el runner apareix com a `rte`, el runner predeterminat, i que la seva pàgina mostra la seva **Connexió** com a **Connectat**
 * Passos següents:
   * Crea formularis afegint fitxers YAML a la carpeta data/forms/ o fent servir el dissenyador integrat
   * Afegeix els teus playbooks a la carpeta data/playbooks/

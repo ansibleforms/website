@@ -21,8 +21,7 @@ Berichten onder de kopbalk voor iedereen, zoals een onderhoudsvenster, elk van h
 
 Voor beheerders: informeer alle gebruikers over een onderhoudsvenster of een incident, onder **Instellingen > Uiterlijk > Aankondigingen**.
 
-De pagina vereist de rolinstelling `showSettings` of `showAppearanceSettings`. Vanaf 7.3.0 is het één lijst, en heeft elke aankondiging
-een eigen pagina en een eigen schakelaar Ingeschakeld.
+De pagina vereist de rolinstelling `showSettings` of `showAppearanceSettings`. Vanaf 7.3.0 is het één lijst, en heeft elke aankondiging een eigen pagina en een eigen schakelaar Ingeschakeld.
 
 ---
 
@@ -43,6 +42,4 @@ Aankondigingen verschijnen als een regel onder de kopbalk van elke pagina, voor 
 
 Er kunnen meerdere ingeschakelde tegelijk verschijnen, de nieuwste eerst. De aanmeldpagina en een formulier dat in een andere site is ingesloten tonen er geen.
 
-Elke aankondiging heeft een sluitknop. Een gesloten aankondiging blijft in dat browsertabblad gesloten totdat het tabblad wordt gesloten, of
-totdat het bericht of de einddatum verandert. Een opgeslagen aankondiging bereikt alle geopende browsers tegelijk; een aankondiging die
-haar start- of einddatum bereikt, verschijnt of verdwijnt daar binnen een minuut.
+Elke aankondiging heeft een sluitknop. Een gesloten aankondiging blijft in dat browsertabblad gesloten totdat het tabblad wordt gesloten, of totdat het bericht of de einddatum verandert. Een opgeslagen aankondiging bereikt alle geopende browsers tegelijk; een aankondiging die haar start- of einddatum bereikt, verschijnt of verdwijnt daar binnen een minuut.

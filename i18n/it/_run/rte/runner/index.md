@@ -62,12 +62,9 @@ Il motore dei container è tuo: Docker o Podman sull'host, o il tuo cluster Kube
 
 Il controller affida ogni job a uno dei suoi runner, con i file del playbook e le credenziali del job sigillati per esso.
 
-1. **Il container del job** : il runner avvia un container dell'immagine del job (vedi [Un'immagine per job](#an-image-per-job)), e
-   scrive il job sul suo stdin: i suoi file, le extra vars e i segreti
-2. **L'esecuzione** : in quel container il binario stesso del runner esegue il playbook con l'ansible-core dell'immagine, con il suo
-   inventario, le credenziali, il limit e le extra vars
-3. **L'output** : l'output, gli eventi e la fine del job tornano come righe numerate, che il runner legge come log del container e
-   invia al controller, con i segreti mascherati
+1. **Il container del job** : il runner avvia un container dell'immagine del job (vedi [Un'immagine per job](#an-image-per-job)), e scrive il job sul suo stdin: i suoi file, le extra vars e i segreti
+2. **L'esecuzione** : in quel container il binario stesso del runner esegue il playbook con l'ansible-core dell'immagine, con il suo inventario, le credenziali, il limit e le extra vars
+3. **L'output** : l'output, gli eventi e la fine del job tornano come righe numerate, che il runner legge come log del container e invia al controller, con i segreti mascherati
 4. **La fine** : il container viene rimosso alla fine del job. Un'interruzione ferma il container
 
 Nulla è condiviso in rete o su disco tra il runner e i suoi job. Un runner riavviato ritrova i container dei suoi job e riprende a leggere da dove si era fermato, e ciò che il controller non aveva ancora salvato viene inviato di nuovo dopo una riconnessione.
@@ -118,17 +115,10 @@ Un job gira nell'immagine di un ambiente di esecuzione, `RTE_IMAGE` salvo che il
 
 Il runner esegue codice scritto dagli autori dei moduli, quindi è costruito per contenere il meno possibile:
 
-* **Solo il suo token** : il runner non contiene credenziali del database né `ENCRYPTION_SECRET`. Non accetta chiamate se non il socket del
-  controller, con il suo token, e non ha utenti, accesso né pagine web. Tramite il socket può solo eseguire i job che il controller gli invia,
-  riferire su di essi e chiederne i file: non può creare un job, leggere un altro job o distribuire credenziali
-* **Segreti sigillati** : il runner non legge mai la tabella delle credenziali né un archivio di segreti. Riceve i segreti dei job che esegue,
-  sigillati solo per il suo token e quell'id di job, così un pacchetto destinato a un altro runner o a un altro job non si apre, e un byte
-  modificato viene rifiutato
-* **Una connessione verificata** : in uscita, il runner verifica il certificato del controller. In entrata su HTTPS, il controller fissa il
-  certificato proprio del runner quando si unisce, e lo contatta solo quando presenta quello (vedi [Modalità](../modes.html#inbound)). Un
-  runner in entrata su HTTP semplice va su una rete privata, come quella del progetto Docker Compose
-* **Nessun template dagli utenti** : {% raw %}un valore di un modulo che contiene `{{`, `{%` o `{#` arriva al playbook come stringa unsafe{% endraw %}
-  che ansible non elabora mai come template, a meno che il modulo non imposti `allowJinjaInExtravars`, e nessuna shell esegue mai la riga di comando
+* **Solo il suo token** : il runner non contiene credenziali del database né `ENCRYPTION_SECRET`. Non accetta chiamate se non il socket del controller, con il suo token, e non ha utenti, accesso né pagine web. Tramite il socket può solo eseguire i job che il controller gli invia, riferire su di essi e chiederne i file: non può creare un job, leggere un altro job o distribuire credenziali
+* **Segreti sigillati** : il runner non legge mai la tabella delle credenziali né un archivio di segreti. Riceve i segreti dei job che esegue, sigillati solo per il suo token e quell'id di job, così un pacchetto destinato a un altro runner o a un altro job non si apre, e un byte modificato viene rifiutato
+* **Una connessione verificata** : in uscita, il runner verifica il certificato del controller. In entrata su HTTPS, il controller fissa il certificato proprio del runner quando si unisce, e lo contatta solo quando presenta quello (vedi [Modalità](../modes.html#inbound)). Un runner in entrata su HTTP semplice va su una rete privata, come quella del progetto Docker Compose
+* **Nessun template dagli utenti** : {% raw %}un valore di un modulo che contiene `{{`, `{%` o `{#` arriva al playbook come stringa unsafe{% endraw %} che ansible non elabora mai come template, a meno che il modulo non imposti `allowJinjaInExtravars`, e nessuna shell esegue mai la riga di comando
 * **Non root** : il runner e i suoi job girano come uid 1000, quindi un playbook può fare ciò che può quell'utente nel suo container, e niente di più
 
 Tratta il suo container, il socket del motore che detiene, le sue immagini e il suo ambiente con la stessa cura di quelli del controller.

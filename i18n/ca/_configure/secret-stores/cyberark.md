@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Claus permeses: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` passa la resta de la referència com a consulta nativa del CCP, amb `QueryFormat=Exact`
-  tret que n'indiquis un altre.
+- Claus permeses: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` passa la resta de la referència com a consulta nativa del CCP, amb `QueryFormat=Exact` tret que n'indiquis un altre.
 - Un `AppID` a la referència s'ignora: sempre es fa servir l'AppID del magatzem.
-- La contrasenya del compte (`Content`) passa a ser la contrasenya; `UserName`, `Address`, `Port` i
-  `Database` omplen l'usuari, l'host, el port i el nom de la base de dades.
+- La contrasenya del compte (`Content`) passa a ser la contrasenya; `UserName`, `Address`, `Port` i `Database` omplen l'usuari, l'host, el port i el nom de la base de dades.
 
 ---
 
 ## Escriure credencials
 
-Des de 7.6.0, l'usuari i la contrasenya d'una credencial es poden escriure a CyberArk en **Desar** (vegeu [Escriure credencials](./#writing-credentials)).
-El CCP només llegeix, així que AnsibleForms escriu a través de l'API REST del PVWA, amb una credencial pròpia.
+Des de 7.6.0, l'usuari i la contrasenya d'una credencial es poden escriure a CyberArk en **Desar** (vegeu [Escriure credencials](./#writing-credentials)). El CCP només llegeix, així que AnsibleForms escriu a través de l'API REST del PVWA, amb una credencial pròpia.
 
 Activa **Permet l'escriptura** a les **Opcions** del magatzem i omple:
 

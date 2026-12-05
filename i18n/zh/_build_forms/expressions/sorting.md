@@ -35,8 +35,7 @@ fn.fnSort(['a','b','z','q','c'],{'':{direction:'asc'}})
 
 ## 排序对象
 
-REST 函数（ `fn.fnRestBasic` 、 `fn.fnRestAdvanced` 、 `fn.fnRestJwt` 、 `fn.fnRestJwtSecure` ）接受这个排序对象
-作为参数。对于其他任何结果，例如 `fn.fnJq` 或读取文件的结果，请用 `fn.fnSort` 包裹。
+REST 函数（ `fn.fnRestBasic` 、 `fn.fnRestAdvanced` 、 `fn.fnRestJwt` 、 `fn.fnRestJwtSecure` ）接受这个排序对象作为参数。对于其他任何结果，例如 `fn.fnJq` 或读取文件的结果，请用 `fn.fnSort` 包裹。
 
 ```javascript
 // The sorting object can have multiple forms, for example :

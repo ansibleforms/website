@@ -120,10 +120,8 @@ Vanaf 7.9.0 behoudt een uitgeschakelde repository haar instellingen en haar work
 
 Schakel haar uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaar **Ingeschakeld** aan het eind van haar tabblad **Details**, die door **Opslaan** wordt weggeschreven. Zolang ze uit staat:
 
-- wordt ze niet gepulld: niet volgens haar schema, niet bij het starten, niet door **Alles pullen**, en een **Pull**, **Push** of **Resetten** ervan wordt geweigerd,
-  met de melding `The repository '<name>' is disabled`;
-- wordt er niets uit gelezen: haar formulieren, playbooks, inventarissen, workflows, rollen, categorieën, constanten, runtime-omgevingen en de
-  objecten van haar gebruikstypen blijven weg, alsof ze er niet was;
+- wordt ze niet gepulld: niet volgens haar schema, niet bij het starten, niet door **Alles pullen**, en een **Pull**, **Push** of **Resetten** ervan wordt geweigerd, met de melding `The repository '<name>' is disabled`;
+- wordt er niets uit gelezen: haar formulieren, playbooks, inventarissen, workflows, rollen, categorieën, constanten, runtime-omgevingen en de objecten van haar gebruikstypen blijven weg, alsof ze er niet was;
 - wordt er niets in opgeslagen: een opslag van de Designer of van een object dat ze bevat, wordt geweigerd, met een melding daarover.
 
 Weer ingeschakeld wordt ze meteen op de achtergrond gepulld, of gekloond als dat nog nooit gebeurde. Een uitgeschakeld toegevoegde repository wordt niet gekloond tot ze wordt ingeschakeld.

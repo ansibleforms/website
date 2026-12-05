@@ -49,17 +49,11 @@ Per servire più utenti, o per sopravvivere alla perdita di un nodo, suddividi A
 
 I nodi si coordinano tra loro tramite il database e un volume condiviso:
 
-* **Il database** : i job, il blocco del worker, il blocco del designer, la lista dei nodi, i lease dei runner (quale nodo del controller detiene il
-  socket di ogni runner) e gli avvisi di modifica che mantengono aggiornate le cache di ogni nodo. Una credenziale, un runner o una pianificazione modificati
-  su un nodo sono in vigore su tutti entro 5 secondi
-* **Il volume persistente** (`/app/dist/persistent`) : moduli, la configurazione, repository, caricamenti, backup e il `.env` gestito.
-  Ogni nodo del controller e il worker montano lo stesso, in lettura e scrittura
+* **Il database** : i job, il blocco del worker, il blocco del designer, la lista dei nodi, i lease dei runner (quale nodo del controller detiene il socket di ogni runner) e gli avvisi di modifica che mantengono aggiornate le cache di ogni nodo. Una credenziale, un runner o una pianificazione modificati su un nodo sono in vigore su tutti entro 5 secondi
+* **Il volume persistente** (`/app/dist/persistent`) : moduli, la configurazione, repository, caricamenti, backup e il `.env` gestito. Ogni nodo del controller e il worker montano lo stesso, in lettura e scrittura
 * **La cartella ssh** (`/home/node/.ssh`) : la chiave e i known hosts per git su ssh; il worker crea la chiave al suo primo avvio
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : lo stesso su ogni nodo del controller, altrimenti un token firmato
-  da un nodo viene rifiutato dal successivo. Un nodo del controller si rifiuta di partire senza
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : lo stesso su ogni nodo del controller e worker, altrimenti una
-  credenziale salvata da uno non può essere letta da un altro. Un runner in una modalità socket non lo legge mai; ne ha bisogno solo un runner Node nella modalità database deprecata
-  che si registra da solo
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : lo stesso su ogni nodo del controller, altrimenti un token firmato da un nodo viene rifiutato dal successivo. Un nodo del controller si rifiuta di partire senza
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : lo stesso su ogni nodo del controller e worker, altrimenti una credenziale salvata da uno non può essere letta da un altro. Un runner in una modalità socket non lo legge mai; ne ha bisogno solo un runner Node nella modalità database deprecata che si registra da solo
 
 Dai anche a ogni container lo stesso utente del database: un worker in attesa può terminare la sessione di uno morto solo quando è la propria.
 
@@ -89,12 +83,9 @@ Aggiorna **prima il worker**, poi i nodi del controller. Il worker applica le pa
 
 Alcune cose restano legate a un solo nodo:
 
-* **L'assistente chat** tiene le sue conversazioni nella memoria di un nodo del controller: usa le sticky session sul load balancer (nginx
-  `ip_hash`), o un solo nodo del controller
-* **I log** restano in ogni container. Imposta [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fuori dal volume condiviso, perché più
-  processi che ruotano lo stesso file perdono righe. Il visualizzatore dei log mostra il log del nodo che risponde, quindi raccogli i log in modo centralizzato
-* **Le impostazioni** modificate nelle pagine delle impostazioni vengono scritte nel `.env` gestito sul volume condiviso e si applicano su ogni nodo; quelle
-  che richiedono un riavvio lo richiedono su ogni nodo
+* **L'assistente chat** tiene le sue conversazioni nella memoria di un nodo del controller: usa le sticky session sul load balancer (nginx `ip_hash`), o un solo nodo del controller
+* **I log** restano in ogni container. Imposta [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fuori dal volume condiviso, perché più processi che ruotano lo stesso file perdono righe. Il visualizzatore dei log mostra il log del nodo che risponde, quindi raccogli i log in modo centralizzato
+* **Le impostazioni** modificate nelle pagine delle impostazioni vengono scritte nel `.env` gestito sul volume condiviso e si applicano su ogni nodo; quelle che richiedono un riavvio lo richiedono su ogni nodo
 
 ---
 

@@ -128,8 +128,7 @@ Het diagram toont één socket per runner, welke kant hem ook opende: de control
 
 * **De server** : dezelfde Node.js-server als de controller, gestart met `AF_ROLE=rte` (ingesteld in de image) onder `tini`
 * **Weggelaten** : de webinterface, de aanmelding, de planner, de worker en elke databasemodule, die deze rol niet laadt
-* **Waarop hij luistert** : zijn `PORT` (`8000`): `/live` en `/ready` voor probes en `/metrics` voor Prometheus, en bij inkomend de socket
-  die de controller belt, `/rte/v1/socket`. Een uitgaande runner neemt geen verbinding van de controller aan
+* **Waarop hij luistert** : zijn `PORT` (`8000`): `/live` en `/ready` voor probes en `/metrics` voor Prometheus, en bij inkomend de socket die de controller belt, `/rte/v1/socket`. Een uitgaande runner neemt geen verbinding van de controller aan
 * **Python en ansible** : meegebracht door de imagelaag die je kiest (zie [De RTE-images](images.html#the-rte-images))
 * **De gebruiker** : de server en elk playbook draaien als `node` (uid 1000), nooit als root
 
@@ -145,32 +144,14 @@ De runner kloont niets: een repository bereikt hem in de bestanden van een job, 
 
 **Het leven van een job.** De nummers hieronder zijn de nummers in het diagram, voor een playbookformulier dat vanuit de browser of de API wordt gestart:
 
-1. **Starten** : de controller controleert het formulier en zijn waarden, bouwt de extravars en slaat de job op met status `running`. Een formulier met een
-   [goedkeuring](../forms/approval.html) stopt hier totdat een goedkeurder het accepteert, en bereikt daarvoor geen runner
-2. **De runner kiezen** : de controller neemt de runner die het formulier noemt met `runner: <name>`, anders de standaard-AnsibleForms-runner, en slaat de
-   naam ervan op de job op. Ze lost de referenties van de job op uit de database of een [secret store](../secret-stores/), de ansible-aanmelding en het
-   vault-wachtwoord, en verzegelt ze met AES-256-GCM onder een sleutel die is afgeleid van het token van die runner en het job-id
-3. **Overdracht** : de controller-node die de socket van de runner vasthoudt, stuurt hem de job: de extravars, de opties van het formulier, de verzegelde geheimen en
-   de hashes van de bestanden van de job. Elke controller-node mag de job starten; degene die de socket vasthoudt, stuurt hem binnen twee seconden. Een volle runner,
-   of een die niet verbonden is, laat de job wachten, tot [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
-4. **Claimen** : de runner antwoordt `claimed`, of `refused` als hij vol is, stopt, de geheimen niet kan openen, of de job met een ander
-   [contract](images.html#the-contract) komt dan het zijne. Met `RTE_FILES=transfer` haalt hij de playbooks en de inventories op hun hash uit zijn
-   cache, vraagt de controller om een hash die hij niet heeft, en pakt ze uit in een eigen map van de job
-5. **Starten van het proces** : in de playbookmap (plus de `playbookSubPath` van het formulier, die moet bestaan) schrijft hij twee bestanden: `extravars_<id>.json`
-   met de waarden van het formulier en de referenties, en een verborgen bestand met de ansible-aanmelding. Daarna start hij `ansible-playbook` als zijn eigen
-   kindproces, zonder shell, in een eigen procesgroep, met `-e @` die bestanden, één `-i` per inventory, en de tags, limit, check,
-   diff en verbosity van het formulier. Het vault-wachtwoord gaat via stdin naar binnen, nooit in een bestand of op de opdrachtregel, en het proces draait als
-   `node` met een gefilterde omgeving (zie hieronder)
-6. **Draaien** : het playbook maakt vanuit de container van de runner verbinding met de beheerde hosts, via ssh met de sleutel en de `known_hosts` van
-   `/home/node/.ssh`, met `sshpass` voor een aanmelding met wachtwoord, of via de API's die de modules aanroepen. De runner, niet de controller, moet ze kunnen bereiken
-7. **Uitvoer en einde** : de runner bundelt stdout en stderr elke halve seconde of per 64 KB, met de referenties gemaskeerd, en nummert elke
-   bundel. Hij schrijft elk item naar de spool van de job op zijn schijf voordat hij het verstuurt: de uitvoer, de events, het joblog van
-   `.joblogs/job_log_<id>.log` (elke 2 seconden), de start en het einde met de eindstatus (`success`, `failed` of `aborted`). De controller
-   slaat elk item één keer op en bevestigt het, en de runner gooit de spool weg zodra het einde is opgeslagen. Boven
-   [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bytes op een stream (standaard 50 MB) stuurt hij niets meer, en
-   gaat het playbook door. De controller verstuurt dan de [meldingen](../forms/notifications.html) van het formulier
-8. **Volgen** : de browser praat nooit met de runner: de formulierpagina leest de job elke 2 seconden opnieuw via de controller, en de pagina Jobs
-   volgt hem live terwijl de controller elk item opslaat
+1. **Starten** : de controller controleert het formulier en zijn waarden, bouwt de extravars en slaat de job op met status `running`. Een formulier met een [goedkeuring](../forms/approval.html) stopt hier totdat een goedkeurder het accepteert, en bereikt daarvoor geen runner
+2. **De runner kiezen** : de controller neemt de runner die het formulier noemt met `runner: <name>`, anders de standaard-AnsibleForms-runner, en slaat de naam ervan op de job op. Ze lost de referenties van de job op uit de database of een [secret store](../secret-stores/), de ansible-aanmelding en het vault-wachtwoord, en verzegelt ze met AES-256-GCM onder een sleutel die is afgeleid van het token van die runner en het job-id
+3. **Overdracht** : de controller-node die de socket van de runner vasthoudt, stuurt hem de job: de extravars, de opties van het formulier, de verzegelde geheimen en de hashes van de bestanden van de job. Elke controller-node mag de job starten; degene die de socket vasthoudt, stuurt hem binnen twee seconden. Een volle runner, of een die niet verbonden is, laat de job wachten, tot [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
+4. **Claimen** : de runner antwoordt `claimed`, of `refused` als hij vol is, stopt, de geheimen niet kan openen, of de job met een ander [contract](images.html#the-contract) komt dan het zijne. Met `RTE_FILES=transfer` haalt hij de playbooks en de inventories op hun hash uit zijn cache, vraagt de controller om een hash die hij niet heeft, en pakt ze uit in een eigen map van de job
+5. **Starten van het proces** : in de playbookmap (plus de `playbookSubPath` van het formulier, die moet bestaan) schrijft hij twee bestanden: `extravars_<id>.json` met de waarden van het formulier en de referenties, en een verborgen bestand met de ansible-aanmelding. Daarna start hij `ansible-playbook` als zijn eigen kindproces, zonder shell, in een eigen procesgroep, met `-e @` die bestanden, één `-i` per inventory, en de tags, limit, check, diff en verbosity van het formulier. Het vault-wachtwoord gaat via stdin naar binnen, nooit in een bestand of op de opdrachtregel, en het proces draait als `node` met een gefilterde omgeving (zie hieronder)
+6. **Draaien** : het playbook maakt vanuit de container van de runner verbinding met de beheerde hosts, via ssh met de sleutel en de `known_hosts` van `/home/node/.ssh`, met `sshpass` voor een aanmelding met wachtwoord, of via de API's die de modules aanroepen. De runner, niet de controller, moet ze kunnen bereiken
+7. **Uitvoer en einde** : de runner bundelt stdout en stderr elke halve seconde of per 64 KB, met de referenties gemaskeerd, en nummert elke bundel. Hij schrijft elk item naar de spool van de job op zijn schijf voordat hij het verstuurt: de uitvoer, de events, het joblog van `.joblogs/job_log_<id>.log` (elke 2 seconden), de start en het einde met de eindstatus (`success`, `failed` of `aborted`). De controller slaat elk item één keer op en bevestigt het, en de runner gooit de spool weg zodra het einde is opgeslagen. Boven [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bytes op een stream (standaard 50 MB) stuurt hij niets meer, en gaat het playbook door. De controller verstuurt dan de [meldingen](../forms/notifications.html) van het formulier
+8. **Volgen** : de browser praat nooit met de runner: de formulierpagina leest de job elke 2 seconden opnieuw via de controller, en de pagina Jobs volgt hem live terwijl de controller elk item opslaat
 
 **Een verbroken socket.** Het playbook gaat door. De runner belt opnieuw (uitgaand), of een controller-node belt hem opnieuw (inkomend), en stuurt opnieuw wat de controller nog niet had bevestigd: de controller slaat over wat hij al had opgeslagen, zodat geen regel verloren gaat of twee keer wordt opgeslagen. Dat geldt zolang de socket binnen [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) terug is, standaard 60: de controller schrijft de heartbeat van de runner alleen zolang zijn socket open is, en zodra die heartbeat ouder is dan dat, beëindigt de worker de lopende jobs van de runner als verlaten, ook als hun playbooks nog draaien, en pauzeert hij die welke [checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) bijhielden. Houd de spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) op een volume, zodat een herstarte runner nog verstuurt wat hij had bewaard. Een playbook dat draaide toen zijn runner herstartte, kan niet doorgaan: de controller beëindigt zijn job als verlaten wanneer de runner zonder hem terugkomt.
 
@@ -316,12 +297,9 @@ Het [installatieprogramma](../installation/installer.html) zet een runner op een
 
 De Node-runner van 7.0 tot en met 7.2, zonder `RTE_MODE`, draait door heel 7.x en wordt in 8.0.0 verwijderd. Hij verschilt op vier punten van de stappen hierboven:
 
-* **Hij heeft de database** : zijn `DB_*`-instellingen, en `ENCRYPTION_SECRET` als hij zichzelf registreert
-  ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
-* **De overdracht is een HTTP-aanroep** : de controller roept `POST <address>/rte/v1/jobs` aan met het token en de verzegelde geheimen, en de runner claimt
-  de job door zijn naam erop te schrijven in de database (stappen 3 en 4)
-* **Hij schrijft de uitvoer zelf** : in de database, in bundels, zonder spool (stap 7). Een afbreking bereikt hem via de afbreekvlag van de job,
-  die hij elke 2 seconden leest, en een aanroep `/cancel`
+* **Hij heeft de database** : zijn `DB_*`-instellingen, en `ENCRYPTION_SECRET` als hij zichzelf registreert ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
+* **De overdracht is een HTTP-aanroep** : de controller roept `POST <address>/rte/v1/jobs` aan met het token en de verzegelde geheimen, en de runner claimt de job door zijn naam erop te schrijven in de database (stappen 3 en 4)
+* **Hij schrijft de uitvoer zelf** : in de database, in bundels, zonder spool (stap 7). Een afbreking bereikt hem via de afbreekvlag van de job, die hij elke 2 seconden leest, en een aanroep `/cancel`
 * **Hij leest de bestanden van het volume van de controller** : hij heeft dezelfde schijf nodig als de controller, zoals bij `RTE_FILES=local`
 
 Zijn pagina heeft geen van de velden van het [tabblad Instellingen](../runners/runner-page.html#the-settings-tab): hij leest zijn eigen variabelen. Zie [Modi](modes.html#database-deprecated) om hem naar een socketmodus te verplaatsen.

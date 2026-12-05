@@ -86,12 +86,9 @@ forms-repo/
 
 ほとんどの問題は **プル** 列と **前回のプルの出力を表示** (または **前回のプッシュの出力を表示** ) に現れ、そこには git 自体のエラーメッセージが含まれています。
 
-- [リポジトリのクローンまたはプルに失敗した](../troubleshooting.html#a-repository-clone-or-pull-failed): 認証、known
-  hosts、ローカルの変更。
-- [フォームリポジトリがまだクローンされていない](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): 最初のクローンが終わるまで、デザイナーは
-  保存できません。
-- `running` のまま止まったリポジトリは `failed` にリセットされます。再起動した場合は次回の起動時、git 操作を実行しているノードが
-  2 分間応答しなくなった場合は 1 分以内、いずれの場合でも 2 時間後にリセットされます。もう一度 **プル** を実行してください。
+- [リポジトリのクローンまたはプルに失敗した](../troubleshooting.html#a-repository-clone-or-pull-failed): 認証、known hosts、ローカルの変更。
+- [フォームリポジトリがまだクローンされていない](../troubleshooting.html#the-forms-repository-is-not-cloned-yet): 最初のクローンが終わるまで、デザイナーは保存できません。
+- `running` のまま止まったリポジトリは `failed` にリセットされます。再起動した場合は次回の起動時、git 操作を実行しているノードが2 分間応答しなくなった場合は 1 分以内、いずれの場合でも 2 時間後にリセットされます。もう一度 **プル** を実行してください。
 
 ---
 

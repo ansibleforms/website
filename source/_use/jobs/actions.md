@@ -73,10 +73,8 @@ The server only accepts these names from a form that declares them as fields, so
 A launch does not always become a running job straight away:
 
 * **Invalid fields** : the form is not submitted, and each field that fails its validation shows why.
-* **Launch validation** : with [launch validation](../launch-validation/) set to `enforce`, the server checks the values
-  again and refuses a launch that breaks the form's rules.
-* **Approval** : a form with an [approval point](../forms/approval.html) creates the job, which then waits in status
-  `approve`; see [Approve or reject a job](#approve-or-reject-a-job).
+* **Launch validation** : with [launch validation](../launch-validation/) set to `enforce`, the server checks the values again and refuses a launch that breaks the form's rules.
+* **Approval** : a form with an [approval point](../forms/approval.html) creates the job, which then waits in status `approve`; see [Approve or reject a job](#approve-or-reject-a-job).
 
 When the job ends, the form's [notifications](../forms/notifications.html) send their mails and channel messages, and its job status actions run.
 
@@ -98,15 +96,10 @@ A form can also start a job without a person pressing **Submit**:
 
 **Abort** in the row's menu (⋮) of the list, or **Abort job** on the job's page, stops a job with status `running`. After you confirm, AnsibleForms marks the job for abort:
 
-* **`ansible`**: the [Runner](../rte/runner/) stops the job's container, the Node runner the playbook's process with its
-  forks, and the job ends `aborted` (`Playbook was aborted by the operator`). A job still waiting for a runner is aborted before it starts.
-* **A template job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms asks the runner to cancel or stop
-  the job, and the job ends as `aborted`. When the runner refuses, the output shows `Abort request denied`, followed by
-  `reverting abort request`, and the job keeps running. A Jenkins build still in the queue is taken out of it.
-* **`workflow`**: the running node jobs are aborted and nothing more starts (see
-  [Running a workflow](../workflows/running.html#abort)).
-* **`multistep`**: the steps that have not started yet are skipped (`skipping: [Abort is requested]`), and the main job
-  ends as `aborted`. A step that is already running is a job of its own: open it and abort it to stop it as well.
+* **`ansible`**: the [Runner](../rte/runner/) stops the job's container, the Node runner the playbook's process with its forks, and the job ends `aborted` (`Playbook was aborted by the operator`). A job still waiting for a runner is aborted before it starts.
+* **A template job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms asks the runner to cancel or stop the job, and the job ends as `aborted`. When the runner refuses, the output shows `Abort request denied`, followed by `reverting abort request`, and the job keeps running. A Jenkins build still in the queue is taken out of it.
+* **`workflow`**: the running node jobs are aborted and nothing more starts (see [Running a workflow](../workflows/running.html#abort)).
+* **`multistep`**: the steps that have not started yet are skipped (`skipping: [Abort is requested]`), and the main job ends as `aborted`. A step that is already running is a job of its own: open it and abort it to stop it as well.
 
 You can abort your own jobs; an admin, or from 7.3.0 a user whose role sets `manageAllJobs`, can abort any job. `showAllJobLogs` lets a user see other users' jobs, not abort them.
 
@@ -120,8 +113,7 @@ The dialog offers:
 
 * **Relaunch**: runs the job again with the values it ran with, as a new job under your name.
 * **Verbose mode**: relaunches in verbose mode; shown with the `allowVerboseMode` role option.
-* **Edit values before relaunching**, then **Edit & relaunch**: opens the form pre-filled with the job's values, so you
-  can change them before you submit.
+* **Edit values before relaunching**, then **Edit & relaunch**: opens the form pre-filled with the job's values, so you can change them before you submit.
 
 A relaunch also requires the form to allow it (`allowRelaunch`, true by default) and the job to be **your own**, unless you are an admin or, from 7.3.0, have `manageAllJobs`; `showAllJobLogs`, which relaunched any job up to 7.2, no longer does. How a relaunch is checked against the form's rules, and why a form with a password field may refuse it, is described in [Relaunching](../launch-validation/relaunching.html).
 

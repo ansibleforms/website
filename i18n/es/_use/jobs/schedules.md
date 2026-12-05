@@ -35,14 +35,10 @@ Un formulario puede hacer algo más que ejecutarse de inmediato: el desplegable 
 Una acción cuya opción de rol está desactivada no se muestra. El formulario se valida antes de cualquiera de ellas, igual que para **Enviar**. Ambas acciones de programación crean una entrada en **Trabajos > Programados**; **Almacén** crea una entrada en la página **Trabajos almacenados**. La barra lateral de la página [Trabajos](./) las abre bajo **Futuro**, como **Programados** y **Guardados**. Las opciones de rol se describen en [Opciones de rol](../repositories/roles.html#role-options).
 
 {: .warning }
-> Trata `allowScheduledJobs` como una opción de nivel administrador. Sus programaciones no pertenecen al usuario que las creó: todo usuario
-> con la opción ve y puede cambiar todas las programaciones. Además, una programación así se ejecuta con derechos de administrador, para cualquier formulario, sea cual sea
-> el acceso propio de quien la creó. Concédela solo a roles en los que confiarías como administradores.
+> Trata `allowScheduledJobs` como una opción de nivel administrador. Sus programaciones no pertenecen al usuario que las creó: todo usuario con la opción ve y puede cambiar todas las programaciones. Además, una programación así se ejecuta con derechos de administrador, para cualquier formulario, sea cual sea el acceso propio de quien la creó. Concédela solo a roles en los que confiarías como administradores.
 
 {: .note }
-> **Ejecutar más tarde (una sola vez)** solo necesita `allowPlannedJobs`. Para un usuario sin `allowScheduledJobs`, planifica una ejecución **como ese
-> usuario**: el servidor comprueba que el usuario puede ejecutar el formulario, y el trabajo se ejecuta como él, a su nombre, cuando llega su hora
-> (consulta [Ejecuciones planificadas](#planned-runs)).
+> **Ejecutar más tarde (una sola vez)** solo necesita `allowPlannedJobs`. Para un usuario sin `allowScheduledJobs`, planifica una ejecución **como ese usuario**: el servidor comprueba que el usuario puede ejecutar el formulario, y el trabajo se ejecuta como él, a su nombre, cuando llega su hora (consulta [Ejecuciones planificadas](#planned-runs)).
 
 ---
 
@@ -50,10 +46,8 @@ Una acción cuya opción de rol está desactivada no se muestra. El formulario s
 
 Rellena el formulario, abre el desplegable junto a **Enviar** y elige una de las acciones de programación.
 
-- **Programación (recurrente)** abre **Crear programación**: introduce un **Nombre** y una **Expresión Cron** (la predeterminada, `0 0 * * *`,
-  se ejecuta cada día a medianoche), y luego selecciona **Crear programación**.
-- **Ejecutar más tarde (una sola vez)** abre **Ejecutar más tarde**: introduce un **Nombre** y elige la fecha y hora de **Ejecutar en**, y luego selecciona
-  **Programar trabajo**.
+- **Programación (recurrente)** abre **Crear programación**: introduce un **Nombre** y una **Expresión Cron** (la predeterminada, `0 0 * * *`, se ejecuta cada día a medianoche), y luego selecciona **Crear programación**.
+- **Ejecutar más tarde (una sola vez)** abre **Ejecutar más tarde**: introduce un **Nombre** y elige la fecha y hora de **Ejecutar en**, y luego selecciona **Programar trabajo**.
 
 El nombre debe ser único entre todas las programaciones. La programación guarda el nombre del formulario y una copia de las extravars que el formulario produjo en ese momento, escrita en YAML; cada ejecución usa esa copia, así que edítala en la página de la programación para cambiar lo que recibe el trabajo. Para temporizarla con una rrule, o darle un fin, abre su página y cambia su pestaña **Programación**.
 
@@ -132,8 +126,7 @@ Una programación recurrente admite una expresión cron estándar de 5 campos: m
 El editor de cron describe la expresión con palabras, ofrece valores predefinidos y muestra las próximas ejecuciones. El servidor rechaza una expresión que no puede ejecutar, o una que nunca puede darse. Hay más ejemplos, y las funciones de cron que el editor no acepta, en las preguntas frecuentes, en [¿Qué expresiones cron puedo usar?](../faq.html#which-cron-expressions-can-i-use).
 
 {: .note }
-> Las programaciones cron se ejecutan en la zona horaria del servidor, definida con [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (por defecto `UTC`),
-> no en la zona horaria de tu perfil ni de tu navegador. El editor de cron muestra las próximas ejecuciones en esa misma zona.
+> Las programaciones cron se ejecutan en la zona horaria del servidor, definida con [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (por defecto `UTC`), no en la zona horaria de tu perfil ni de tu navegador. El editor de cron muestra las próximas ejecuciones en esa misma zona.
 
 ---
 
@@ -159,10 +152,8 @@ El servidor rechaza una regla que no puede ejecutar, y dice por qué:
 
 - ningún `DTSTART`, más de uno, o uno sin zona horaria, y `EXDATE` o `RDATE`;
 - una regla sin `INTERVAL`, `FREQ=SECONDLY`, `BYDAY` con un número (`5MO`), o `COUNT` junto con `UNTIL`;
-- `COUNT` por encima de 999, un número `BYxxx` fuera de su rango (`BYHOUR` de 0 a 23, `BYSETPOS` de 1 a 366 o de -366 a -1 …), un `WKST`
-  que no es un día de la semana, un `DTSTART` o `UNTIL` que no es una fecha real (`20300230`), o una parte dada dos veces en una regla;
-- una regla que nunca se dispara: ninguna ejecución en los 50 años siguientes a su `DTSTART`, como `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` desde
-  medianoche, que solo alcanza horas pares.
+- `COUNT` por encima de 999, un número `BYxxx` fuera de su rango (`BYHOUR` de 0 a 23, `BYSETPOS` de 1 a 366 o de -366 a -1 …), un `WKST` que no es un día de la semana, un `DTSTART` o `UNTIL` que no es una fecha real (`20300230`), o una parte dada dos veces en una regla;
+- una regla que nunca se dispara: ninguna ejecución en los 50 años siguientes a su `DTSTART`, como `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` desde medianoche, que solo alcanza horas pares.
 
 El editor es un cuadro de texto: una rrule nueva empieza como cada día a medianoche en la zona horaria de tu navegador. Dice al instante por qué se rechazaría una regla, o si no muestra sus tres próximas ejecuciones en la zona horaria de la propia regla, o **Esta rrule no tiene más ejecuciones por delante.** cuando su `UNTIL` o `COUNT` ya ha pasado. Una hora que un cambio de horario de verano se salta se ejecuta cuando el reloj la alcanza (las 02:30 se ejecutan a las 03:30 la noche en que el reloj pasa de las 02:00 a las 03:00), igual que un cron; una hora que el reloj muestra dos veces se ejecuta una vez, en la primera.
 
@@ -189,10 +180,8 @@ Una programación de una sola vez no tiene fin: termina con su ejecución. Su in
 Cuando le toca a una programación, se pone en cola, y el servidor inicia las programaciones en cola de una en una, revisando la cola cada 10 segundos.
 
 - Las programaciones **recurrentes** se saltan una ejecución mientras la anterior sigue en cola o en ejecución, así que las ejecuciones nunca se solapan.
-- Las programaciones **de una sola vez** se ejecutan en el minuto siguiente a su momento, y después se eliminan (o se conservan, desactivadas, cuando
-  **Eliminar tras ejecutarse** está desactivado), también cuando se inician con **Ejecutar ahora**.
-- **Estado** es `success` cuando el trabajo se inició y `failed` cuando no se pudo. Un `success` solo indica que el trabajo se
-  lanzó: abre el trabajo para ver cómo terminó.
+- Las programaciones **de una sola vez** se ejecutan en el minuto siguiente a su momento, y después se eliminan (o se conservan, desactivadas, cuando **Eliminar tras ejecutarse** está desactivado), también cuando se inician con **Ejecutar ahora**.
+- **Estado** es `success` cuando el trabajo se inició y `failed` cuando no se pudo. Un `success` solo indica que el trabajo se lanzó: abre el trabajo para ver cómo terminó.
 
 Una programación creada con `allowScheduledJobs` se ejecuta como el usuario integrado `Schedule Service` (tipo `schedule`) con el rol `admin`. Puede ejecutar cualquier formulario, sea cual sea el acceso de la persona que creó la programación, y `ansibleforms_user` en sus extravars describe a ese usuario. Una [ejecución planificada](#planned-runs) se ejecuta en cambio como el usuario que la planificó.
 
@@ -215,12 +204,9 @@ Su `one_time_run` es el momento de la ejecución de una programación de una sol
 
 **Ejecutar más tarde (una sola vez)** por parte de un usuario sin `allowScheduledJobs` crea una ejecución planificada: una programación de una sola vez ligada a ese usuario.
 
-- **Al planificarla**, el servidor comprueba que el usuario puede ejecutar el formulario (sus `roles`), y el modo detallado necesita
-  `allowVerboseMode`. Una ejecución planificada es siempre de una sola vez; una expresión cron o una rrule se rechaza.
-- **Con la validación del lanzamiento en `enforce`**, los valores de los campos se comprueban al planificarla, así que una ejecución que se rechazaría se
-  rechaza mientras el usuario aún está mirando.
-- **Al ejecutarse**, el trabajo se ejecuta como ese usuario, a su nombre, pasando por las mismas comprobaciones que un lanzamiento desde el navegador: los
-  roles del formulario tal como estén entonces, las extravars reservadas eliminadas, y la validación del lanzamiento. `ansibleforms_user` lo describe.
+- **Al planificarla**, el servidor comprueba que el usuario puede ejecutar el formulario (sus `roles`), y el modo detallado necesita `allowVerboseMode`. Una ejecución planificada es siempre de una sola vez; una expresión cron o una rrule se rechaza.
+- **Con la validación del lanzamiento en `enforce`**, los valores de los campos se comprueban al planificarla, así que una ejecución que se rechazaría se rechaza mientras el usuario aún está mirando.
+- **Al ejecutarse**, el trabajo se ejecuta como ese usuario, a su nombre, pasando por las mismas comprobaciones que un lanzamiento desde el navegador: los roles del formulario tal como estén entonces, las extravars reservadas eliminadas, y la validación del lanzamiento. `ansibleforms_user` lo describe.
 
 Quien la planifica no ve **Trabajos > Programados**, que necesita `allowScheduledJobs`; el trabajo aparece en su propio historial de trabajos. Una ejecución planificada siempre se elimina tras su ejecución.
 
@@ -230,10 +216,8 @@ Quien la planifica no ve **Trabajos > Programados**, que necesita `allowSchedule
 
 Una programación se refiere a su formulario por el nombre y lo ejecuta tal como esté definido en el momento de cada ejecución.
 
-- **Se edita el formulario**: la siguiente ejecución usa la nueva definición (playbook, plantilla, inventario) con las extravars guardadas en
-  la programación. El formulario no se renderiza, así que no se recalcula ningún campo; edita las variables extra de la programación para que coincidan.
-- **Se renombra o se elimina el formulario**: la ejecución falla, **Estado** pasa a `failed` y **Último lanzamiento**, al pasar el ratón, muestra
-  `Failed to launch : No such form '<name>'`. Edita la programación y elige el formulario correcto, o elimínala.
+- **Se edita el formulario**: la siguiente ejecución usa la nueva definición (playbook, plantilla, inventario) con las extravars guardadas en la programación. El formulario no se renderiza, así que no se recalcula ningún campo; edita las variables extra de la programación para que coincidan.
+- **Se renombra o se elimina el formulario**: la ejecución falla, **Estado** pasa a `failed` y **Último lanzamiento**, al pasar el ratón, muestra `Failed to launch : No such form '<name>'`. Edita la programación y elige el formulario correcto, o elimínala.
 
 ---
 
@@ -266,6 +250,4 @@ Desde 7.8.0 una programación de la API tiene tres campos de temporización, con
 | `remove_after_run` | Una programación de una sola vez: `false` la conserva, desactivada, tras su ejecución |
 
 {: .warning }
-> El par que la API aceptaba antes de 7.8.0, `one_time_run: true` con `run_at`, está obsoleto desde 7.8.0 y se elimina en 8. Se
-> sigue leyendo como `one_time_run` en ese momento, con un aviso en el log del servidor; `one_time_run: false` con un cron se lee como
-> ese cron.
+> El par que la API aceptaba antes de 7.8.0, `one_time_run: true` con `run_at`, está obsoleto desde 7.8.0 y se elimina en 8. Se sigue leyendo como `one_time_run` en ese momento, con un aviso en el log del servidor; `one_time_run: false` con un cron se lee como ese cron.

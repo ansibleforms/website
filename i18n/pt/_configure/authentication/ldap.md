@@ -22,8 +22,7 @@ Deixe os utilizadores do diretório iniciar sessão com a sua própria palavra-p
 O AnsibleForms liga-se ao diretório com uma conta de bind, procura o utilizador e depois faz bind como esse utilizador para verificar a palavra-passe:
 
 1. O utilizador inicia sessão com nome de utilizador e palavra-passe. Quando nenhum utilizador **local** tem esse nome, tenta-se o LDAP.
-2. O AnsibleForms faz bind com a conta de bind da credencial do diretório, e procura em **Base de pesquisa** uma entrada cujo
-   **Atributo do nome de utilizador** seja igual ao nome de utilizador.
+2. O AnsibleForms faz bind com a conta de bind da credencial do diretório, e procura em **Base de pesquisa** uma entrada cujo **Atributo do nome de utilizador** seja igual ao nome de utilizador.
 3. Faz bind como a entrada encontrada, com a palavra-passe que foi escrita.
 4. Os grupos são lidos da entrada (ou de uma pesquisa de grupos), filtrados e prefixados com `ldap/`.
 
@@ -94,12 +93,8 @@ Um nome já ocupado recebe `-2`, `-3` e assim sucessivamente. Um diretório do c
 
 Os grupos vêm de um de dois sítios, e o **Atributo de grupos** decide qual se usa:
 
-- **Um atributo da entrada do utilizador**, normalmente `memberOf`. É a configuração habitual no Active Directory, e no
-  OpenLDAP com o overlay `memberof`.
-- **Uma pesquisa de grupos**, para diretórios sem `memberOf`. Só corre quando **Base de pesquisa de grupos** e **Classe de grupo**
-  estão ambos definidos: o AnsibleForms procura então grupos dessa classe cujo **Atributo de membro do grupo** contém o
-  **Atributo de Utilizador do Membro do Grupo** do utilizador, e guarda o resultado no atributo `groups`. Defina **Atributo de grupos** como `groups`
-  para a usar.
+- **Um atributo da entrada do utilizador**, normalmente `memberOf`. É a configuração habitual no Active Directory, e no OpenLDAP com o overlay `memberof`.
+- **Uma pesquisa de grupos**, para diretórios sem `memberOf`. Só corre quando **Base de pesquisa de grupos** e **Classe de grupo** estão ambos definidos: o AnsibleForms procura então grupos dessa classe cujo **Atributo de membro do grupo** contém o **Atributo de Utilizador do Membro do Grupo** do utilizador, e guarda o resultado no atributo `groups`. Defina **Atributo de grupos** como `groups` para a usar.
 
 {: .note }
 > Com **Atributo de grupos** `memberOf`, uma pesquisa de grupos configurada corre, mas o seu resultado não é usado para as funções.
@@ -216,10 +211,8 @@ A maior parte dos problemas de LDAP reduz-se a um destes:
 - **Um utilizador local com o mesmo nome.** Os utilizadores locais são verificados primeiro, por isso o diretório nunca é consultado para esse nome.
 - **Sem grupos, ou com os errados.** O Atributo de grupos tem de existir (`groups` com uma pesquisa de grupos); `memberOf` ignora o aninhamento.
 - **Nomes de grupo que não correspondem.** Use `ldap/<CN>` com as mesmas maiúsculas e minúsculas, e verifique se o Filtro de grupos mantém o grupo.
-- **DN de grupos que não começam por um CN.** Só o primeiro valor `CN=` é usado como nome do grupo, por isso todos os DN de grupo
-  têm de começar por `CN=` (ou `cn=`).
+- **DN de grupos que não começam por um CN.** Só o primeiro valor `CN=` é usado como nome do grupo, por isso todos os DN de grupo têm de começar por `CN=` (ou `cn=`).
 - **Certificados.** O TLS precisa dos dois campos de certificado da credencial e de um nome de servidor que corresponda; Ignorar certificados é só para testes.
-- **Definições que não podem ser guardadas.** Quando um diretório vem do [config seed](../seed/managed-objects.html), a sua página
-  é só de leitura: altere antes o ficheiro de seed.
+- **Definições que não podem ser guardadas.** Quando um diretório vem do [config seed](../seed/managed-objects.html), a sua página é só de leitura: altere antes o ficheiro de seed.
 
 Um início de sessão falhado mostra uma mensagem genérica. O motivo é registado pelo servidor e guardado no registo de auditoria, e no Active Directory é traduzido a partir do código do diretório, ex. `Wrong password`, `Account locked` ou `Password expired`.

@@ -40,10 +40,8 @@ Les integracions que tenen els tokens dels seus usuaris d'un proveïdor OpenID C
 
 La pàgina d'inici de sessió té un formulari de nom d'usuari i contrasenya, més un botó per cada proveïdor d'inici de sessió únic activat:
 
-- **El nom d'usuari i la contrasenya** es comproven primer amb els usuaris locals. Només quan cap usuari local no té aquest nom, i LDAP
-  està activat, es prova el directori. Un usuari local amb una contrasenya incorrecta es rebutja sense consultar LDAP.
-- **Els botons d'Entra ID i OpenID** apareixen sota **Inicia la sessió** quan hi ha un proveïdor d'aquest tipus activat. Envien el navegador al
-  proveïdor i de tornada; cap contrasenya no arriba a AnsibleForms.
+- **El nom d'usuari i la contrasenya** es comproven primer amb els usuaris locals. Només quan cap usuari local no té aquest nom, i LDAP està activat, es prova el directori. Un usuari local amb una contrasenya incorrecta es rebutja sense consultar LDAP.
+- **Els botons d'Entra ID i OpenID** apareixen sota **Inicia la sessió** quan hi ha un proveïdor d'aquest tipus activat. Envien el navegador al proveïdor i de tornada; cap contrasenya no arriba a AnsibleForms.
 
 Només pot haver-hi activat alhora un proveïdor Entra ID i un proveïdor OIDC: activar-ne un desactiva els altres del seu tipus. Un inici de sessió fallit amb usuari i contrasenya mostra sempre el mateix missatge genèric; el motiu és al registre del servidor i al registre d'auditoria.
 

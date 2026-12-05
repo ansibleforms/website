@@ -34,8 +34,7 @@ AnsibleForms ondersteunt verschillende installatiemethoden, elk beschreven op ee
 | [Kubernetes](kubernetes.html) | Installeer de Helm-chart en start met Kubernetes AnsibleForms en de bijbehorende MySQL-database |
 
 {: .note }
-> **Aanbeveling** Het installatieprogramma is sinds 7.3.0 de snelste weg naar een werkende instantie: op basis van een paar vragen zet het het Docker Compose-project op
-> Docker of Podman op, of een van de andere methoden. De Docker-images bevatten alle afhankelijkheden.
+> **Aanbeveling** Het installatieprogramma is sinds 7.3.0 de snelste weg naar een werkende instantie: op basis van een paar vragen zet het het Docker Compose-project op Docker of Podman op, of een van de andere methoden. De Docker-images bevatten alle afhankelijkheden.
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sh

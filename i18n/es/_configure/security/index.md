@@ -30,5 +30,4 @@ Cada tema tiene su propia página:
 | [HTTPS](https.html) | Dónde termina TLS, servir HTTPS desde la aplicación y sustituir el certificado de ejemplo |
 | [Secretos y cifrado](secrets.html) | `ENCRYPTION_SECRET`, `ACCESS_TOKEN_SECRET` y la duración de los tokens |
 
-Páginas relacionadas: [Autenticación](../authentication/) para los métodos de inicio de sesión, [Validación del lanzamiento](../launch-validation/) para
-las comprobaciones en el servidor de cada lanzamiento, y las [Variables de seguridad](../customization/security.html).
+Páginas relacionadas: [Autenticación](../authentication/) para los métodos de inicio de sesión, [Validación del lanzamiento](../launch-validation/) para las comprobaciones en el servidor de cada lanzamiento, y las [Variables de seguridad](../customization/security.html).

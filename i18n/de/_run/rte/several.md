@@ -27,13 +27,8 @@ Ein Runner führt bis zu [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_M
 
 Der Controller verteilt Jobs nicht selbst auf Runner: Jeder Job geht an einen Runner, den, den das Formular nennt, oder den Standard-Runner. Mehr Runner-Container helfen auf zwei Arten:
 
-* **Als eigene Runner** : Jeder hat seinen eigenen `RTE_NAME` und seinen eigenen Eintrag unter **Verbindungen > Runner**: Er bittet um Beitritt und ein Admin
-  gibt ihn frei, oder er legt ein Beitrittstoken vor (siehe [Um Beitritt bitten](../runners/list.html#asking-to-join)). Ein Formular wählt einen mit `runner: <name>`,
-  zum Beispiel einen Runner mit den VMware-Collections oder einen in einer anderen Netzwerkzone; die anderen laufen auf dem Standard-Runner
-* **Als Replikate hinter einer Adresse** (nur Datenbankmodus) : Mehrere Runner-Container mit derselben `RTE_URL` und demselben `RTE_TOKEN`,
-  etwa die Pods hinter einem Kubernetes-Service, teilen sich einen Runner, und die Adresse verteilt die Aufrufe auf sie. Ein volles Replikat antwortet
-  mit `503`, und der nächste Versuch landet vielleicht bei einem anderen. Der Controller verfolgt einen Job über die Datenbank, daher spielt es keine Rolle, welches Replikat
-  ihre Statusaufrufe beantwortet
+* **Als eigene Runner** : Jeder hat seinen eigenen `RTE_NAME` und seinen eigenen Eintrag unter **Verbindungen > Runner**: Er bittet um Beitritt und ein Admin gibt ihn frei, oder er legt ein Beitrittstoken vor (siehe [Um Beitritt bitten](../runners/list.html#asking-to-join)). Ein Formular wählt einen mit `runner: <name>`, zum Beispiel einen Runner mit den VMware-Collections oder einen in einer anderen Netzwerkzone; die anderen laufen auf dem Standard-Runner
+* **Als Replikate hinter einer Adresse** (nur Datenbankmodus) : Mehrere Runner-Container mit derselben `RTE_URL` und demselben `RTE_TOKEN`, etwa die Pods hinter einem Kubernetes-Service, teilen sich einen Runner, und die Adresse verteilt die Aufrufe auf sie. Ein volles Replikat antwortet mit `503`, und der nächste Versuch landet vielleicht bei einem anderen. Der Controller verfolgt einen Job über die Datenbank, daher spielt es keine Rolle, welches Replikat ihre Statusaufrufe beantwortet
 
 In einem Socket-Modus (siehe [Modi](modes.html)) hält ein Eintrag unter **Verbindungen > Runner** einen Socket, zu einem Runner: Ein zweiter Runner, der sich mit demselben `RTE_NAME` anmeldet, übernimmt den Socket vom ersten. Geben Sie jedem Runner einen eigenen Namen, und lassen Sie Formulare mit `runner:` zwischen ihnen wählen.
 

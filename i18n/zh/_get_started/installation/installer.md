@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 该脚本会：
 
 1. 检查服务器运行的是 amd64 或 arm64 上的 Linux，并找到 `curl` 或 `wget` 以及 `sha256sum`
-2. 从 [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) 的最新版本，或 `AF_INSTALLER_VERSION` 指定的版本中
-   下载 `ansibleforms-installer_linux_<arch>`
+2. 从 [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) 的最新版本，或 `AF_INSTALLER_VERSION` 指定的版本中下载 `ansibleforms-installer_linux_<arch>`
 3. 对照该版本的 `checksums.txt` 进行校验，校验和不一致的下载一律不用
-4. 将其保存为 `ansibleforms-installer`，root 用户保存在 `/usr/local/bin`，其他用户保存在 `~/.local/bin`，供以后升级和备份使用。
-   通过 sudo 运行时，请使用完整路径：sudo 的 `secure_path`（例如在 Red Hat 系统上）经常不包含 `/usr/local/bin`
+4. 将其保存为 `ansibleforms-installer`，root 用户保存在 `/usr/local/bin`，其他用户保存在 `~/.local/bin`，供以后升级和备份使用。通过 sudo 运行时，请使用完整路径：sudo 的 `secure_path`（例如在 Red Hat 系统上）经常不包含 `/usr/local/bin`
 5. 用给定的参数启动它，即使脚本是通过管道传入的，也会从终端读取键盘输入
 
 如果没有终端，例如在 CI 作业中，安装程序会以无人值守方式运行（参见 [无人值守](#unattended)）。
@@ -393,14 +391,11 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 
 7.2 的运行器以数据库模式运行，该模式自 7.3.0 起已弃用：其 Node 运行器持有 AnsibleForms 的数据库设置。安装程序会发现它（参见 [已有的安装](#an-existing-installation)），升级时会在同一个运行器下把它迁移到 socket 模式：
 
-1. 从旧容器中读取运行器的名称（`RTE_NAME`）和令牌（`RTE_TOKEN`）。如果旧运行器没有自行注册
-   （`RTE_REGISTER=0`），则需要您输入其运行器在 **连接 > 运行器** 下的名称
+1. 从旧容器中读取运行器的名称（`RTE_NAME`）和令牌（`RTE_TOKEN`）。如果旧运行器没有自行注册（`RTE_REGISTER=0`），则需要您输入其运行器在 **连接 > 运行器** 下的名称
 2. 询问应用地址和模式，默认为 **出站**，也可选入站；入站时还要询问端口和此服务器的地址
 3. 显示计划，然后把旧的 compose 文件和 `.env` 备份到 `installer-backups`
-4. 写入安装程序的运行器布局，不含 `DB_*` 设置。保留它自己不写入的设置，例如
-   `RTE_MAX_JOBS`、`RTE_DRAIN_SECONDS`、`PROCESS_MAX_BUFFER`、代理和时区
-5. 在旧运行器旁边启动新运行器，即 AnsibleForms 运行器。新运行器使用该运行器自己的令牌登录，AnsibleForms 会自行把运行器迁移到
-   新模式，**无需批准**：其作业以及引用它的表单都保持不变
+4. 写入安装程序的运行器布局，不含 `DB_*` 设置。保留它自己不写入的设置，例如 `RTE_MAX_JOBS`、`RTE_DRAIN_SECONDS`、`PROCESS_MAX_BUFFER`、代理和时区
+5. 在旧运行器旁边启动新运行器，即 AnsibleForms 运行器。新运行器使用该运行器自己的令牌登录，AnsibleForms 会自行把运行器迁移到新模式，**无需批准**：其作业以及引用它的表单都保持不变
 6. 新运行器连接后，旧容器会被停止并删除
 
 入站运行器与新安装的一样，通过带固定证书的 HTTPS 提供服务（参见 [运行器](#a-runner)），安装程序会打印其证书指纹。如果旧运行器占用了新运行器需要的端口，会先停止旧运行器，因此在新运行器连接之前运行器实例处于离线状态。出站时，新运行器会使用 `127.0.0.1` 上的一个空闲端口，与旧运行器并行运行，不会中断。

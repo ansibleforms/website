@@ -49,16 +49,10 @@ Wurden die gespeicherten Geheimnisse mit einem Schlüssel verschlüsselt, der ke
 
 Eine Anmeldung gibt ein kurzlebiges Zugriffstoken und ein längeres Refresh-Token zurück, mit dem der Browser ein neues Paar erhält:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : standardmäßig `30m`. Kürzer
-  begrenzt die Nutzung eines abgefangenen Tokens.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : standardmäßig `24h`.
-  So lange bleibt ein untätiger Browser angemeldet.
-* Die Rollenoption `allowApiTokens` lässt einen Benutzer ein API-Token anfordern, das eine Anzahl von Tagen gültig ist, und
-  `extendedTokenExpiration` fügt eines hinzu, das nie abläuft. Gewähren Sie sie nur Rollen, die API-Zugriff aus Skripten brauchen.
-  Auf der [Profilseite](../profile/api-token.html) wird ein Token aus einer Browsersitzung erstellt, die sich vor höchstens 10 Minuten angemeldet hat,
-  und nie aus einem anderen API-Token. Ein Token, das nie abläuft, lebt 50 Jahre, und die Ereignisse unten beenden es trotzdem.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : standardmäßig `90`. Die längste Lebensdauer eines
-  API-Tokens: Eine längere Anforderung wird darauf gekürzt.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : standardmäßig `30m`. Kürzer begrenzt die Nutzung eines abgefangenen Tokens.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : standardmäßig `24h`. So lange bleibt ein untätiger Browser angemeldet.
+* Die Rollenoption `allowApiTokens` lässt einen Benutzer ein API-Token anfordern, das eine Anzahl von Tagen gültig ist, und `extendedTokenExpiration` fügt eines hinzu, das nie abläuft. Gewähren Sie sie nur Rollen, die API-Zugriff aus Skripten brauchen. Auf der [Profilseite](../profile/api-token.html) wird ein Token aus einer Browsersitzung erstellt, die sich vor höchstens 10 Minuten angemeldet hat, und nie aus einem anderen API-Token. Ein Token, das nie abläuft, lebt 50 Jahre, und die Ereignisse unten beenden es trotzdem.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : standardmäßig `90`. Die längste Lebensdauer eines API-Tokens: Eine längere Anforderung wird darauf gekürzt.
 
 Ein Token ist ein signiertes JWT, aber der Server führt außerdem eine Liste gesperrter Token, die alle App-Knoten teilen, sodass ein Token vor seinem Ablauf enden kann:
 

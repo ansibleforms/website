@@ -40,8 +40,7 @@ AnsibleForms sets the following statuses on a job. The list shows each status as
 
 From 7.8.0 a playbook that finished as designed, but leaves work for an operator (an approval elsewhere, a manual step, a partial apply), can end its job as **Needs attention** (`warning`) with a message, instead of a `failed` that looks like broken automation or a `success` that hides what is left. The playbook says so in one of two ways:
 
-* a **status file** next to the playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (or `.yaml`), on an AnsibleForms
-  runner, which reads it once the playbook ends, then removes it
+* a **status file** next to the playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (or `.yaml`), on an AnsibleForms runner, which reads it once the playbook ends, then removes it
 * **`set_stats`** with the key `af_job_status`, on an AnsibleForms runner and on AWX, AAP or Ascender
 
 {% raw %}
@@ -68,16 +67,11 @@ detail:                  # optional : anything
 
 AnsibleForms passes the job id in the extravars (`__ansibleforms__.job.id`), so the playbook can build the file's path. The file wins when a playbook does both.
 
-* Only a playbook that **succeeded** can end as Needs attention: a failed job stays `failed` and an aborted one `aborted`,
-  whatever the file says
-* A file that is not valid (no message, another status, broken YAML) is ignored: the job stays a success, and its output
-  says why in a `[WARNING]` line
-* The message shows on the job's page in an amber box, with the detail folded under it as YAML, as the status's tooltip in
-  the list, and in the job's last output line. **Needs attention** under **Past** in the jobs menu lists these jobs
-* [Notifications](../forms/notifications.html) with `onStatus: [warning]` are sent for them; the mail and the channels carry
-  the message, a webhook as [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* In a multistep, a step that needs attention passes and the next step runs; the multistep then needs attention too. In a
-  [workflow](../workflows/), the job counts as successful for the next node
+* Only a playbook that **succeeded** can end as Needs attention: a failed job stays `failed` and an aborted one `aborted`, whatever the file says
+* A file that is not valid (no message, another status, broken YAML) is ignored: the job stays a success, and its output says why in a `[WARNING]` line
+* The message shows on the job's page in an amber box, with the detail folded under it as YAML, as the status's tooltip in the list, and in the job's last output line. **Needs attention** under **Past** in the jobs menu lists these jobs
+* [Notifications](../forms/notifications.html) with `onStatus: [warning]` are sent for them; the mail and the channels carry the message, a webhook as [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* In a multistep, a step that needs attention passes and the next step runs; the multistep then needs attention too. In a [workflow](../workflows/), the job counts as successful for the next node
 
 Semaphore, Rundeck and Jenkins jobs cannot end as Needs attention.
 

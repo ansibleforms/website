@@ -36,9 +36,7 @@ Achter een reverse proxy die TLS afhandelt, onder `/ansibleforms`, met een exter
       - DB_PASSWORD=change-me
 ```
 
-Deze vervangen de regels `DB_*` en `PORT` die het compose-bestand daar al heeft, en die voorgaan op dezelfde namen in `.env`. Verwijder
-de service `mysqldb` en de `depends_on` die erop wacht, en koppel poort 8000 in `ports`. De kant van de proxy wordt beschreven op de
-pagina [Reverse proxy](../production/reverse-proxy.html).
+Deze vervangen de regels `DB_*` en `PORT` die het compose-bestand daar al heeft, en die voorgaan op dezelfde namen in `.env`. Verwijder de service `mysqldb` en de `depends_on` die erop wacht, en koppel poort 8000 in `ports`. De kant van de proxy wordt beschreven op de pagina [Reverse proxy](../production/reverse-proxy.html).
 
 ---
 

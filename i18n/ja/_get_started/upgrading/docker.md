@@ -28,8 +28,7 @@ docker-compose を使わない単独のコンテナーをアップグレード�
 * **設定 → バックアップ** で **バックアップを取ります** 。新しいリリースは初回起動時にデータベースのスキーマをアップグレードします。
 * 現在のバージョンと新しいバージョンの間のリリースについて **[変更履歴](../changelog) を読みます** 。
 * **新しいメジャーバージョンに移行しますか?** 先に [v7 へのアップグレード](../upgrade-7.html) に従ってください。
-* **6.5 から移行しますか?** 7 のイメージは root ではなく uid 1000 で動作します。マウントするフォルダーの所有者を一度だけこのユーザーにしてください。
-  たとえば `sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh` です。
+* **6.5 から移行しますか?** 7 のイメージは root ではなく uid 1000 で動作します。マウントするフォルダーの所有者を一度だけこのユーザーにしてください。たとえば `sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh` です。
 * **7.2 から移行しますか?** ランナーは専用のファイルを使い、アプリがランナーに接続するようになります。まず [7.2 から 7.3 へ](#from-72-to-73) を参照してください。
 * **Node ランナーを実行していますか?** `ansibleforms-rte-full` の `rte` コンテナーは、 [ステップ 2](#2-replace-the-containers) で Runner に移行します。
 
@@ -39,12 +38,8 @@ docker-compose を使わない単独のコンテナーをアップグレード�
 
 7.2.0 までは、Node ランナーはデータベースの設定を含むアプリの環境ファイルを読み取り、 `RTE_URL` から自分自身をランナーとして追加していました。これがデータベースモードで、7.3.0 で非推奨になり、8.0.0 で削除されます。7.3.0 以降、アプリはランナーに接続して 1 本の WebSocket を開いたままにし（ `RTE_MODE=inbound` 、 [モード](../rte/modes.html) を参照）、ランナーはデータベースの設定を持ちません。ステップ 2 の前に一度だけ、次を行います。
 
-1. [インストール](../installation/docker.html#prepare-the-folders) と同じように `/srv/apps/ansibleforms/rte.env` を作成し、
-   `RTE_MODE=inbound` 、同じ `RTE_TOKEN` 、 `RTE_FILES=local` 、 `PORT=8000` 、 `HTTPS=0` 、 `RTE_IMAGE` 、 `RTE_JOB_MOUNTS` を設定します。 `DB_*` 、 `ENCRYPTION_SECRET` 、 `RTE_URL` は入れません
-2. そのモードでランナーを宣言します。インストールの [設定シード](../seed/) 、つまり AnsibleForms の認証情報
-   （ `url: http://rte:8000` 、 `password: ${RTE_TOKEN}` ）とランナー `rte` （ `rte_mode: inbound` ）を持つ `persistent/seed.yaml` を追加し、
-   アプリの環境ファイルに `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` を追加します。またはシードを使わずに、
-   **接続 → ランナー** でランナーを開き、 **モード** を **インバウンド** に設定して、 `http://rte:8000` とトークンを持つ AnsibleForms の認証情報を選びます
+1. [インストール](../installation/docker.html#prepare-the-folders) と同じように `/srv/apps/ansibleforms/rte.env` を作成し、 `RTE_MODE=inbound` 、同じ `RTE_TOKEN` 、 `RTE_FILES=local` 、 `PORT=8000` 、 `HTTPS=0` 、 `RTE_IMAGE` 、 `RTE_JOB_MOUNTS` を設定します。 `DB_*` 、 `ENCRYPTION_SECRET` 、 `RTE_URL` は入れません
+2. そのモードでランナーを宣言します。インストールの [設定シード](../seed/) 、つまり AnsibleForms の認証情報（ `url: http://rte:8000` 、 `password: ${RTE_TOKEN}` ）とランナー `rte` （ `rte_mode: inbound` ）を持つ `persistent/seed.yaml` を追加し、アプリの環境ファイルに `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` を追加します。またはシードを使わずに、 **接続 → ランナー** でランナーを開き、 **モード** を **インバウンド** に設定して、 `http://rte:8000` とトークンを持つ AnsibleForms の認証情報を選びます
 
 シードを使う場合、シードはアプリの環境ファイルから `RTE_TOKEN` を読み取るため、アプリの環境ファイルにも同じトークンの `RTE_TOKEN` を入れます。
 

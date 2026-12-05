@@ -18,11 +18,9 @@ Formulários self-service à frente do Ansible, AWX, Ascender, Semaphore, Rundec
 
 ## O que faz
 
-O AnsibleForms coloca um formulário web à frente de um playbook, de um workflow, ou de um template ou job no AWX, AAP, Ascender, Semaphore, Rundeck
-ou Jenkins, para que as pessoas possam executar automação sem a linha de comandos.
+O AnsibleForms coloca um formulário web à frente de um playbook, de um workflow, ou de um template ou job no AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins, para que as pessoas possam executar automação sem a linha de comandos.
 
-Um formulário recolhe os dados, verifica-os, transforma-os em extravars e lança a tarefa. Os dados de um formulário podem vir de bases de dados,
-APIs REST, ficheiros e outros campos, e cada lançamento fica registado no histórico de tarefas com a sua saída.
+Um formulário recolhe os dados, verifica-os, transforma-os em extravars e lança a tarefa. Os dados de um formulário podem vir de bases de dados, APIs REST, ficheiros e outros campos, e cada lançamento fica registado no histórico de tarefas com a sua saída.
 
 ---
 
@@ -55,8 +53,7 @@ O **AnsibleForms** ajuda quando:
 * as tarefas precisam de pontos de aprovação, de agendamento ou de um workflow que encadeie playbooks, templates e aprovações a partir de um formulário
 * os utilizadores não devem ver o AWX de todo, ou também executa playbooks sem o AWX
 
-O AnsibleForms lança templates do AWX, AAP e Ascender, por isso os dois funcionam em conjunto: os formulários recolhem e moldam os dados, e
-o AWX continua a executar as tarefas.
+O AnsibleForms lança templates do AWX, AAP e Ascender, por isso os dois funcionam em conjunto: os formulários recolhem e moldam os dados, e o AWX continua a executar as tarefas.
 
 ---
 

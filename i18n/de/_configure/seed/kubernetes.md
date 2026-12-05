@@ -75,12 +75,7 @@ spec:
 ```
 
 {: .note }
-> **Ein Pod, mit nicht gesetztem `AF_ROLE`.** Dieser Pod führt die Web-App und den Worker in einem Prozess aus. Die Zeitpläne, das nächtliche
-> Backup und die übrige Hintergrundarbeit laufen nur in dem Prozess, der die Worker-Sperre in der Datenbank hält, die
-> Designer-Sperre ist eine Datenbanktabelle, und die Playbooks laufen auf einem [Runner](../rte/runner/), nicht in diesem Pod. Behalten Sie trotzdem `replicas: 1` mit der
-> Strategie `Recreate`: Bei einem Upgrade wartet der neue Pod, bis der Worker das Schema gepatcht hat, und der alte Pod hält die
-> Worker-Sperre, bis er anhält. Um mehrere Web-Knoten zu betreiben, teilen Sie sie in `AF_ROLE=controller`-Knoten und einen Worker auf, wie
-> [Skalierung](../production/scaling.html) beschreibt.
+> **Ein Pod, mit nicht gesetztem `AF_ROLE`.** Dieser Pod führt die Web-App und den Worker in einem Prozess aus. Die Zeitpläne, das nächtliche Backup und die übrige Hintergrundarbeit laufen nur in dem Prozess, der die Worker-Sperre in der Datenbank hält, die Designer-Sperre ist eine Datenbanktabelle, und die Playbooks laufen auf einem [Runner](../rte/runner/), nicht in diesem Pod. Behalten Sie trotzdem `replicas: 1` mit der Strategie `Recreate`: Bei einem Upgrade wartet der neue Pod, bis der Worker das Schema gepatcht hat, und der alte Pod hält die Worker-Sperre, bis er anhält. Um mehrere Web-Knoten zu betreiben, teilen Sie sie in `AF_ROLE=controller`-Knoten und einen Worker auf, wie [Skalierung](../production/scaling.html) beschreibt.
 
 `ENCRYPTION_SECRET` muss gesetzt sein, bevor Anmeldedaten eingegeben werden. Sobald die Anmeldedaten aus dem Seed kommen, ist die Datenbank im Grunde ein Cache, sodass ihr Austausch bedeutet, den Seed erneut anzuwenden, statt alles von Hand neu einzugeben.
 

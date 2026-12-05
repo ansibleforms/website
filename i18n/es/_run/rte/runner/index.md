@@ -62,12 +62,9 @@ El motor de contenedores es tuyo: Docker o Podman en el host, o tu clúster de K
 
 El controlador entrega cada trabajo a uno de sus runners, con los archivos del playbook y las credenciales del trabajo sellados para él.
 
-1. **El contenedor del trabajo** : el runner arranca un contenedor de la imagen del trabajo (consulta [Una imagen por trabajo](#an-image-per-job)),
-   y escribe el trabajo en su stdin: sus archivos, extra vars y secretos
-2. **La ejecución** : en ese contenedor, el propio binario del runner ejecuta el playbook con el ansible-core de la imagen, con su
-   inventario, credenciales, limit y extra vars
-3. **La salida** : la salida, los eventos y el final del trabajo vuelven como líneas numeradas, que el runner lee como los logs del
-   contenedor y envía al controlador, con sus secretos enmascarados
+1. **El contenedor del trabajo** : el runner arranca un contenedor de la imagen del trabajo (consulta [Una imagen por trabajo](#an-image-per-job)), y escribe el trabajo en su stdin: sus archivos, extra vars y secretos
+2. **La ejecución** : en ese contenedor, el propio binario del runner ejecuta el playbook con el ansible-core de la imagen, con su inventario, credenciales, limit y extra vars
+3. **La salida** : la salida, los eventos y el final del trabajo vuelven como líneas numeradas, que el runner lee como los logs del contenedor y envía al controlador, con sus secretos enmascarados
 4. **El final** : el contenedor se elimina cuando termina el trabajo. Un aborto detiene el contenedor
 
 El runner y sus trabajos no comparten nada en la red ni en un disco. Un runner reiniciado encuentra los contenedores de sus trabajos y sigue leyendo donde se detuvo, y lo que el controlador aún no había guardado se envía de nuevo tras una reconexión.
@@ -118,17 +115,10 @@ Un trabajo se ejecuta en la imagen de un entorno de ejecución, `RTE_IMAGE` salv
 
 El runner ejecuta código escrito por los autores de formularios, así que está hecho para contener lo mínimo posible:
 
-* **Solo su token** : el runner no tiene credenciales de base de datos ni `ENCRYPTION_SECRET`. No acepta más llamada que el socket del
-  controlador, con su token, y no tiene usuarios, ni inicio de sesión, ni páginas web. Por el socket solo puede ejecutar los trabajos que el controlador le envía,
-  informar sobre ellos y pedir sus archivos: no puede crear un trabajo, leer otro trabajo ni repartir credenciales
-* **Secretos sellados** : el runner nunca lee la tabla de credenciales ni un almacén de secretos. Recibe los secretos de los trabajos que ejecuta,
-  sellados solo para su token y ese id de trabajo, de modo que un paquete destinado a otro runner o a otro trabajo no se abre, y un byte modificado
-  se rechaza
-* **Una conexión comprobada** : en modo saliente, el runner comprueba el certificado del controlador. En modo entrante sobre HTTPS, el controlador fija el
-  certificado propio del runner cuando este se une, y solo le llama cuando presenta ese mismo (consulta [Modos](../modes.html#inbound)). Un runner
-  entrante sobre HTTP sin cifrar debe estar en una red privada, como la del proyecto de Docker Compose
-* **Ninguna plantilla de los usuarios** : {% raw %}un valor de formulario que contiene `{{`, `{%` o `{#` llega al playbook como una cadena unsafe{% endraw %}
-  que ansible nunca procesa como plantilla, salvo que el formulario defina `allowJinjaInExtravars`, y ningún shell ejecuta nunca la línea de comandos
+* **Solo su token** : el runner no tiene credenciales de base de datos ni `ENCRYPTION_SECRET`. No acepta más llamada que el socket del controlador, con su token, y no tiene usuarios, ni inicio de sesión, ni páginas web. Por el socket solo puede ejecutar los trabajos que el controlador le envía, informar sobre ellos y pedir sus archivos: no puede crear un trabajo, leer otro trabajo ni repartir credenciales
+* **Secretos sellados** : el runner nunca lee la tabla de credenciales ni un almacén de secretos. Recibe los secretos de los trabajos que ejecuta, sellados solo para su token y ese id de trabajo, de modo que un paquete destinado a otro runner o a otro trabajo no se abre, y un byte modificado se rechaza
+* **Una conexión comprobada** : en modo saliente, el runner comprueba el certificado del controlador. En modo entrante sobre HTTPS, el controlador fija el certificado propio del runner cuando este se une, y solo le llama cuando presenta ese mismo (consulta [Modos](../modes.html#inbound)). Un runner entrante sobre HTTP sin cifrar debe estar en una red privada, como la del proyecto de Docker Compose
+* **Ninguna plantilla de los usuarios** : {% raw %}un valor de formulario que contiene `{{`, `{%` o `{#` llega al playbook como una cadena unsafe{% endraw %} que ansible nunca procesa como plantilla, salvo que el formulario defina `allowJinjaInExtravars`, y ningún shell ejecuta nunca la línea de comandos
 * **No es root** : el runner y sus trabajos se ejecutan como uid 1000, así que un playbook puede hacer lo que ese usuario puede en su contenedor, y nada más
 
 Trata su contenedor, el socket del motor que tiene, sus imágenes y su entorno con el mismo cuidado que los del controlador.

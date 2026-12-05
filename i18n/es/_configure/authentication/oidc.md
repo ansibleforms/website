@@ -21,12 +21,10 @@ Inicio de sesión único con un proveedor OpenID Connect como Keycloak, con role
 
 Con un proveedor OIDC habilitado, la página de inicio de sesión muestra un botón de OpenID debajo de **Entrar**. Un inicio de sesión sigue estos pasos:
 
-1. El botón envía el navegador a `/api/v2/auth/oidc`, que lo redirige al proveedor (flujo de código de autorización
-   con PKCE).
+1. El botón envía el navegador a `/api/v2/auth/oidc`, que lo redirige al proveedor (flujo de código de autorización con PKCE).
 2. El usuario inicia sesión en el proveedor, que lo redirige de vuelta a la **URI de redirección**.
 3. El servidor intercambia el código por tokens y lee los claims del ID token.
-4. El nombre de usuario es el claim `preferred_username`, y cada valor del claim `groups` que pasa el
-   **Filtro de grupo** se convierte en un grupo `oidc/<value>`.
+4. El nombre de usuario es el claim `preferred_username`, y cada valor del claim `groups` que pasa el **Filtro de grupo** se convierte en un grupo `oidc/<value>`.
 
 AnsibleForms solicita los scopes `openid profile email`; los scopes no son configurables. Cerrar sesión en AnsibleForms también envía el navegador al endpoint de fin de sesión del proveedor, cuando el proveedor publica uno.
 
@@ -39,12 +37,9 @@ AnsibleForms solicita los scopes `openid profile email`; los scopes no son confi
 
 El proveedor debe ofrecer el descubrimiento de OpenID Connect y un cliente confidencial para AnsibleForms:
 
-- **Descubrimiento**: AnsibleForms lee `<issuer>/.well-known/openid-configuration`, así que el emisor debe ser accesible desde
-  el servidor de AnsibleForms, por HTTPS.
+- **Descubrimiento**: AnsibleForms lee `<issuer>/.well-known/openid-configuration`, así que el emisor debe ser accesible desde el servidor de AnsibleForms, por HTTPS.
 - **Un cliente confidencial** con el flujo de código de autorización, un ID de cliente y un secreto de cliente.
-- **El URI de redirección** `https://af.example.com/api/v2/auth/oidc/callback`, es decir, la dirección con la que los usuarios llegan a
-  AnsibleForms seguida de `/api/v2/auth/oidc/callback`. Con [`BASE_URL`](../customization/server.html#env_BASE_URL)
-  `/forms`, pasa a ser `https://af.example.com/forms/api/v2/auth/oidc/callback`.
+- **El URI de redirección** `https://af.example.com/api/v2/auth/oidc/callback`, es decir, la dirección con la que los usuarios llegan a AnsibleForms seguida de `/api/v2/auth/oidc/callback`. Con [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, pasa a ser `https://af.example.com/forms/api/v2/auth/oidc/callback`.
 - **Un claim `groups` en el ID token**, con una lista de nombres de grupo. Sin él, el usuario no recibe grupos OIDC.
 - **Un claim `preferred_username`**, que se convierte en el nombre de usuario.
 
@@ -54,11 +49,9 @@ El proveedor debe ofrecer el descubrimiento de OpenID Connect y un cliente confi
 
 Este ejemplo usa un realm `example` en `https://keycloak.example.com`; el emisor es entonces `https://keycloak.example.com/realms/example`. En ese realm:
 
-1. En **Clients**, crea un cliente OpenID Connect con el client ID `ansibleforms`. Activa **Client authentication**,
-   mantén **Standard flow** y pon en **Valid redirect URIs** `https://af.example.com/api/v2/auth/oidc/callback`.
+1. En **Clients**, crea un cliente OpenID Connect con el client ID `ansibleforms`. Activa **Client authentication**, mantén **Standard flow** y pon en **Valid redirect URIs** `https://af.example.com/api/v2/auth/oidc/callback`.
 2. En la pestaña **Credentials** del cliente, copia el **Client secret**.
-3. En la pestaña **Client scopes**, abre `ansibleforms-dedicated` y añade un mapper **By configuration > Group Membership**,
-   con **Token Claim Name** `groups`, **Full group path** desactivado y **Add to ID token** activado.
+3. En la pestaña **Client scopes**, abre `ansibleforms-dedicated` y añade un mapper **By configuration > Group Membership**, con **Token Claim Name** `groups`, **Full group path** desactivado y **Add to ID token** activado.
 
 Con **Full group path** activado, el claim contiene rutas como `/af-admins`, y entonces el rol debe usar `oidc//af-admins`.
 
@@ -117,9 +110,5 @@ Los valores se comparan exactamente, incluidas mayúsculas y minúsculas. Consul
 
 Los usuarios OIDC inician sesión en el proveedor, así que algunas cosas funcionan de forma distinta que con las cuentas locales y LDAP:
 
-- No tienen contraseña en AnsibleForms, así que no pueden cambiarla allí; desde la 7.2.0 un [token de API](../profile/api-token.html)
-  se crea desde su sesión.
-- Mantén corto el claim `groups`: envía solo los grupos que importan a AnsibleForms, por ejemplo con un client scope dedicado
-  o una estructura de grupos en el proveedor, o fíltralos con el **Filtro de grupo**. Desde la 7.1.0 el token de inicio
-  de sesión de AnsibleForms ya no lleva los grupos; antes, un usuario con cien grupos o más podía no ver ningún formulario, consulta
-  [Formularios y trabajos vacíos tras un inicio de sesión único](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
+- No tienen contraseña en AnsibleForms, así que no pueden cambiarla allí; desde la 7.2.0 un [token de API](../profile/api-token.html) se crea desde su sesión.
+- Mantén corto el claim `groups`: envía solo los grupos que importan a AnsibleForms, por ejemplo con un client scope dedicado o una estructura de grupos en el proveedor, o fíltralos con el **Filtro de grupo**. Desde la 7.1.0 el token de inicio de sesión de AnsibleForms ya no lleva los grupos; antes, un usuario con cien grupos o más podía no ver ningún formulario, consulta [Formularios y trabajos vacíos tras un inicio de sesión único](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).

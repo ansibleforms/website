@@ -53,10 +53,8 @@ Un nom de fitxer sol també es troba en una subcarpeta, quan només un fitxer el
 Una tasca de workflow s'executa al servidor d'AnsibleForms, i cada node de playbook s'executa com una tasca pròpia, filla de la tasca del workflow, igual que els passos d'un formulari multipas: un playbook del dissenyador en un runner d'AnsibleForms o, per a un node amb un `runner:`, la plantilla o el job d'aquest runner a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (vegeu [On s'executa un node](designer.html#where-a-node-runs)). La pàgina de la tasca dibuixa el workflow en directe: cada node amb el color del seu estat, els enllaços que s'han activat i els nodes que no s'executaran. Les dades de la part superior indiquen el workflow en lloc d'un playbook.
 
 - **Fes clic en un node** que hagi acabat per obrir-ne la sortida en un diàleg.
-- **La sortida** conté la sortida de cada node sota una capçalera `WORKFLOW NODE [identifier] (status)`, en l'ordre en què han
-  acabat els nodes.
-- **Mostra les extravars** i **Mostra els artefactes**, a la capçalera de cada node a la sortida i al diàleg que s'obre des del graf,
-  mostren les extravars i els artefactes propis d'aquest node (`{}` si no en té), en JSON o YAML, amb un botó Copia.
+- **La sortida** conté la sortida de cada node sota una capçalera `WORKFLOW NODE [identifier] (status)`, en l'ordre en què han acabat els nodes.
+- **Mostra les extravars** i **Mostra els artefactes**, a la capçalera de cada node a la sortida i al diàleg que s'obre des del graf, mostren les extravars i els artefactes propis d'aquest node (`{}` si no en té), en JSON o YAML, amb un botó Copia.
 
 Les extravars d'un node contenen el que li han passat els nodes anteriors, i els seus artefactes, el que el seu playbook ha recollit amb `set_stats`. Els dos botons segueixen les [opcions de rol](../repositories/roles.html#role-options) `showExtravars` i `showArtifacts`. Les mateixes dades s'obtenen de `GET /api/v2/job/{id}/node/{nodeId}`, per a qualsevol que pugui veure la tasca.
 
@@ -89,12 +87,10 @@ Un formulari de workflow sense `approval` també reté la tasca en un node d'apr
 
 A partir de la 7.7.0 una tasca de workflow fallida es pot rellançar des del seu node fallit, conservant els nodes que han acabat bé. **Rellança la tasca** a la pàgina de la tasca té llavors un desplegable amb **Des del primer node**, el rellançament complet, i **Des del node fallit**. La tasca nova passa per la mateixa aprovació, validació de llançament i permisos que qualsevol [rellançament](../jobs/actions.html#relaunch-a-job):
 
-- **Els nodes que han acabat bé** no executen res. El graf els mostra atenuats, *de l'execució anterior*, i la sortida té un
-  encapçalament `WORKFLOW NODE [identifier] (successful) #n carried over` per a cadascun, sense sortida de node per obrir.
+- **Els nodes que han acabat bé** no executen res. El graf els mostra atenuats, *de l'execució anterior*, i la sortida té un encapçalament `WORKFLOW NODE [identifier] (successful) #n carried over` per a cadascun, sense sortida de node per obrir.
 - **El que han passat** continua arribant als nodes de després: els seus artefactes de `set_stats` es desen amb la tasca i es transmeten.
 - **L'execució comença** al node o nodes fallits, i continua pels enllaços del workflow com ho faria una primera execució.
-- **La pàgina de la tasca** mostra **rellançament de #N**, amb *node fallit* al costat, i la seva sortida comença amb
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **La pàgina de la tasca** mostra **rellançament de #N**, amb *node fallit* al costat, i la seva sortida comença amb `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Una tasca de workflow d'AnsibleForms ofereix **Des del node fallit** només quan es compleix cadascuna d'aquestes condicions; si no, **Rellança la tasca** és el botó simple:
 

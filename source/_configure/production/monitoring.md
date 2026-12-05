@@ -29,8 +29,7 @@ A process is ready when all of these hold:
 
 * it is not shutting down (`stopping`)
 * the database answers (`database unreachable`)
-* the schema exists (`schema not provisioned`) and is complete, with every table, column and index of this version
-  (`schema not upgraded`); this last check is cached for 30 seconds, so a probe every few seconds stays cheap
+* the schema exists (`schema not provisioned`) and is complete, with every table, column and index of this version (`schema not upgraded`); this last check is cached for 30 seconds, so a probe every few seconds stays cheap
 
 Under a [`BASE_URL`](../customization/server.html#env_BASE_URL) the paths start with it, for example `/ansibleforms/api/v2/ready`. AnsibleForms' own [runner](../rte/runner/), the Runner in Go or the Node runner, answers the same probes at `/live` and `/ready`, without the schema completeness check; it is not ready while it drains its jobs at shutdown, so no new job is sent to it. An outbound runner is also not ready (`not connected to the controller`) until its socket to the controller is open. A process started with `AF_ROLE=worker` has no web interface: it answers only `/api/v2/version` and `/health` for its container healthcheck. See [Scaling](scaling.html) for the roles.
 

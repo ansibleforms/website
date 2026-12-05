@@ -40,11 +40,9 @@ AnsibleForms 从以下位置加载表单：
    - 所有已启用仓库中的表单会自动合并。
    - 每个仓库首先检查是否有 `forms/` 子文件夹。
    - 如果没有 `forms/` 子文件夹，则使用仓库根目录。
-   - 在设计器中创建但尚未推送的表单保存在暂存文件夹中
-     （ [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) ），并与它们一起加载。
+   - 在设计器中创建但尚未推送的表单保存在暂存文件夹中（ [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) ），并与它们一起加载。
 
-2. **从本地文件夹加载**：当没有仓库开启“用于表单”时，使用本地 `forms/` 文件夹
-   （ [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) ）
+2. **从本地文件夹加载**：当没有仓库开启“用于表单”时，使用本地 `forms/` 文件夹（ [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) ）
 
 {: .warning }
 > **注意：** 在多个仓库上开启“用于表单”时，它们的所有表单都会合并。表单名称在各仓库之间必须唯一，以避免冲突。
@@ -95,10 +93,8 @@ Designer 会显示每个副本,名称旁标出其范围。不适用于当前运�
 表单的类型决定了其作业在哪类[运行器](../runners.html)上运行： `ansible` 使用 AnsibleForms 运行器， `awx` 、 `aap` 和 `ascender` 使用 AWX 运行器， `semaphore` 、 `rundeck` 和 `jenkins` 则使用各自类型的运行器。
 
 - 在表单上设置 `runner: <name>` ，可按名称选择该类型的某个运行器；不设置时，作业在该类型的默认运行器上运行。
-- 如果运行器在**连接 > 运行器**中被禁用，作业就会失败，无论是表单指定了它，还是它是默认运行器。作业
-  永远不会退回到其他运行器。
-- 当用户的某个[角色](../repositories/roles.html#role-fields)列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被
-  拒绝。没有该列表的角色不做限制，管理员也从不受限。
+- 如果运行器在**连接 > 运行器**中被禁用，作业就会失败，无论是表单指定了它，还是它是默认运行器。作业永远不会退回到其他运行器。
+- 当用户的某个[角色](../repositories/roles.html#role-fields)列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被拒绝。没有该列表的角色不做限制，管理员也从不受限。
 
 ---
 

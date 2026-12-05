@@ -49,8 +49,7 @@ Ogni pagina e chiamata API che legge o modifica dati richiede un utente autentic
 
 * Gli accessi falliti [bloccano l'account](../security/hardening.html#sign-in-limits-and-passwords), e l'accesso ha un limite di frequenza.
 * Un accesso restituisce un access token firmato valido 30 minuti e un refresh token valido 24 ore.
-* I token si possono terminare prima della scadenza: l'uscita, un cambio di password, un utente bloccato e un token API revocato li terminano
-  su tutti i nodi contemporaneamente, vedi [Token](../security/secrets.html#tokens).
+* I token si possono terminare prima della scadenza: l'uscita, un cambio di password, un utente bloccato e un token API revocato li terminano su tutti i nodi contemporaneamente, vedi [Token](../security/secrets.html#tokens).
 * AnsibleForms non ha un'autenticazione a più fattori propria: usa il single sign-on dove è richiesta.
 
 ---
@@ -59,12 +58,9 @@ Ogni pagina e chiamata API che legge o modifica dati richiede un utente autentic
 
 Ciò che un utente può fare deriva dai ruoli dei suoi gruppi, controllati dal server a ogni richiesta:
 
-* I [ruoli](../repositories/roles.html) si definiscono in git o in **Impostazioni > Accesso > Ruoli**: quali moduli vede un utente, e quali opzioni ha,
-  come il designer, le pagine delle impostazioni o i job degli altri utenti.
-* Il server controlla ogni avvio rispetto alle regole del modulo (i suoi campi, i loro valori e l'accesso dell'utente), compresi
-  gli avvii tramite la REST API, vedi [Validazione all'avvio](../launch-validation/).
-* Il ruolo admin esegue qualsiasi playbook per progettazione. Gli altri ruoli ottengono solo ciò che viene concesso: un utente con più ruoli ottiene un'opzione
-  solo quando nessuno di quei ruoli la rifiuta, quindi basta un ruolo restrittivo per negarla.
+* I [ruoli](../repositories/roles.html) si definiscono in git o in **Impostazioni > Accesso > Ruoli**: quali moduli vede un utente, e quali opzioni ha, come il designer, le pagine delle impostazioni o i job degli altri utenti.
+* Il server controlla ogni avvio rispetto alle regole del modulo (i suoi campi, i loro valori e l'accesso dell'utente), compresi gli avvii tramite la REST API, vedi [Validazione all'avvio](../launch-validation/).
+* Il ruolo admin esegue qualsiasi playbook per progettazione. Gli altri ruoli ottengono solo ciò che viene concesso: un utente con più ruoli ottiene un'opzione solo quando nessuno di quei ruoli la rifiuta, quindi basta un ruolo restrittivo per negarla.
 
 ---
 
@@ -72,9 +68,7 @@ Ciò che un utente può fare deriva dai ruoli dei suoi gruppi, controllati dal s
 
 Password, token e chiavi vengono cifrati prima di essere scritti nel database:
 
-* Ogni segreto salvato, credenziali, la password di bind LDAP, i token dei runner, i client secret del single sign-on, gli indirizzi
-  dei webhook e le chiavi API, viene cifrato con AES-256 e un vettore di inizializzazione casuale per ogni valore, con
-  l'[`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) che imposti tu.
+* Ogni segreto salvato, credenziali, la password di bind LDAP, i token dei runner, i client secret del single sign-on, gli indirizzi dei webhook e le chiavi API, viene cifrato con AES-256 e un vettore di inizializzazione casuale per ogni valore, con l'[`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) che imposti tu.
 * Nessuna chiamata API o pagina delle impostazioni mostra un segreto salvato, e i backup omettono i segreti principali.
 * I segreti possono restare nel tuo vault: [HashiCorp Vault e CyberArk](../secret-stores/) vengono letti quando un job ne ha bisogno.
 * I segreti di un job arrivano al runner sigillati con AES-256-GCM, con una chiave derivata dal suo token.
@@ -88,8 +82,7 @@ Il resto del database, i job, le loro extravars e il loro output, viene salvato 
 
 Ogni modifica, e ogni tentativo rifiutato, viene registrato:
 
-* Ogni creazione, modifica ed eliminazione, tramite l'interfaccia o l'API, viene scritta nel registro di audit con l'utente, il suo
-  indirizzo, l'azione, l'oggetto e l'esito. Vengono registrati anche i rifiuti e gli accessi, compresi quelli falliti.
+* Ogni creazione, modifica ed eliminazione, tramite l'interfaccia o l'API, viene scritta nel registro di audit con l'utente, il suo indirizzo, l'azione, l'oggetto e l'esito. Vengono registrati anche i rifiuti e gli accessi, compresi quelli falliti.
 * I valori che sembrano segreti vengono oscurati prima di essere scritti.
 * Il registro viene conservato per 365 giorni per impostazione predefinita, e può essere copiato su syslog via UDP, TCP o TLS.
 
@@ -121,10 +114,8 @@ Il codice che gestisce l'input degli utenti evita le classiche injection:
 Il traffico da e verso AnsibleForms può essere cifrato da un capo all'altro:
 
 * L'applicazione serve [HTTPS](../security/https.html) direttamente, oppure sta dietro il tuo reverse proxy.
-* Un runner comunica con l'applicazione tramite un WebSocket, `wss://` con un indirizzo HTTPS, e l'applicazione
-  fissa il certificato di uno in ingresso, vedi [Modalità](../rte/modes.html).
-* LDAP, il single sign-on, i runner, git, gli archivi di segreti e le chiamate REST delle espressioni verificano il certificato del
-  server che raggiungono, a meno che un amministratore non disattivi la verifica per un server con un certificato autofirmato.
+* Un runner comunica con l'applicazione tramite un WebSocket, `wss://` con un indirizzo HTTPS, e l'applicazione fissa il certificato di uno in ingresso, vedi [Modalità](../rte/modes.html).
+* LDAP, il single sign-on, i runner, git, gli archivi di segreti e le chiamate REST delle espressioni verificano il certificato del server che raggiungono, a meno che un amministratore non disattivi la verifica per un server con un certificato autofirmato.
 
 ### Connessioni in uscita
 

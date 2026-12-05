@@ -21,15 +21,9 @@ Durch einen Neustart abgeschnittene Jobs, und wie lange beendete Jobs aufbewahrt
 
 Ein laufender Job wird von dem AnsibleForms-Prozess verfolgt, der ihn gestartet hat. Endet diese Verfolgung, wird der Job als `abandoned` markiert:
 
-* **Beim Start** werden die Jobs, die dieser Prozess vor seinem Neustart verfolgt hat, und die Jobs aus der Zeit vor 7, die kein Prozess
-  verfolgt, als verwaist markiert, wenn sie noch `running` sind oder abgebrochen werden; das Protokoll zeigt `Abandoned <n> jobs`. Ein Job, der
-  auf einem AnsibleForms-Runner läuft, bleibt unberührt: Er läuft ohne den Prozess, der ihn gestartet hat, weiter.
-* **Jede Minute** markiert die [Systemaufgabe](system-tasks.html) **Gestoppte Knoten freigeben** die Jobs als verwaist, die ein anderer
-  AnsibleForms-Prozess oder ein Runner im Datenbankmodus verfolgt, der seit 2 Minuten nicht mehr antwortet; das Protokoll zeigt `Abandoned <n> jobs followed by a node that stopped answering`.
-  Ein Runner in einem Socket-Modus hat [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) (standardmäßig 60), um zurückzukommen,
-  und ein Job, ohne den er zurückkommt, wird sofort verwaist. Ein Playbook, das [Checkpoints](pausing.html#resuming-after-a-runner-restart) hinterlegt hat, wird stattdessen pausiert.
-* **Jede Stunde** markiert die Systemaufgabe **Verwaiste Jobs beenden** die Jobs als verwaist, die vor mehr als einem Tag gestartet wurden,
-  noch `running` sind und seit einem Tag keine Ausgabe geschrieben haben. Ein Job, der auf einem AnsibleForms-Runner läuft, bleibt auch hier unberührt: Dieser Runner regelt seine eigenen Jobs, wenn er neu startet.
+* **Beim Start** werden die Jobs, die dieser Prozess vor seinem Neustart verfolgt hat, und die Jobs aus der Zeit vor 7, die kein Prozess verfolgt, als verwaist markiert, wenn sie noch `running` sind oder abgebrochen werden; das Protokoll zeigt `Abandoned <n> jobs`. Ein Job, der auf einem AnsibleForms-Runner läuft, bleibt unberührt: Er läuft ohne den Prozess, der ihn gestartet hat, weiter.
+* **Jede Minute** markiert die [Systemaufgabe](system-tasks.html) **Gestoppte Knoten freigeben** die Jobs als verwaist, die ein anderer AnsibleForms-Prozess oder ein Runner im Datenbankmodus verfolgt, der seit 2 Minuten nicht mehr antwortet; das Protokoll zeigt `Abandoned <n> jobs followed by a node that stopped answering`. Ein Runner in einem Socket-Modus hat [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) (standardmäßig 60), um zurückzukommen, und ein Job, ohne den er zurückkommt, wird sofort verwaist. Ein Playbook, das [Checkpoints](pausing.html#resuming-after-a-runner-restart) hinterlegt hat, wird stattdessen pausiert.
+* **Jede Stunde** markiert die Systemaufgabe **Verwaiste Jobs beenden** die Jobs als verwaist, die vor mehr als einem Tag gestartet wurden, noch `running` sind und seit einem Tag keine Ausgabe geschrieben haben. Ein Job, der auf einem AnsibleForms-Runner läuft, bleibt auch hier unberührt: Dieser Runner regelt seine eigenen Jobs, wenn er neu startet.
 
 Ab 7.3.0 wird ein Vorlagen-Job auf AWX, AAP oder Ascender, den ein Neustart oder ein gestoppter Knoten verwaist hat, wieder aufgenommen, wenn er innerhalb der letzten 24 Stunden gestartet wurde: Ein AnsibleForms-Prozess übernimmt ihn, verfolgt ihn wieder auf dem Runner, und der Job endet mit dem, was dort tatsächlich passiert ist. Jobs auf den anderen Runnern, Playbooks, Workflows und Multistep-Jobs bleiben verwaist.
 

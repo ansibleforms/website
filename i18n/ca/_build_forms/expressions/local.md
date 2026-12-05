@@ -98,8 +98,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Quan el primer argument no és una matriu, la funció local retorna el valor per defecte. La funció de servidor `fn.fnGetNumberedName`
-falla amb un error.
+Quan el primer argument no és una matriu, la funció local retorna el valor per defecte. La funció de servidor `fn.fnGetNumberedName` falla amb un error.
 
 ---
 

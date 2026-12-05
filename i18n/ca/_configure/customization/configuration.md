@@ -43,10 +43,8 @@ Una llavor no vàlida impedeix que el servidor arrenqui. Vegeu [Llavor de config
 
 Els rols que cap repositori no conté surten de la configuració base, el fitxer de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) o la seva còpia a la base de dades, decidit en aquest ordre:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quan està definida, a l'entorn o a la
-   pestanya **Configuració** de la pàgina de configuració: `1` llegeix la base de dades, `0` llegeix el fitxer.
-2. Si no, l'origen de configuració desat a la base de dades (`file` o `database`), que les instàncies configurades
-   abans de la 6.3.0 van triar a la pàgina de configuració.
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quan està definida, a l'entorn o a la pestanya **Configuració** de la pàgina de configuració: `1` llegeix la base de dades, `0` llegeix el fitxer.
+2. Si no, l'origen de configuració desat a la base de dades (`file` o `database`), que les instàncies configurades abans de la 6.3.0 van triar a la pàgina de configuració.
 3. Si no, el fitxer de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
 Des de la 7.8.0 una clau que conté un repositori se superposa a aquesta base: el repositori amb el tipus d'ús **Rols**, **Categories** o **Constants** dona aquesta clau des del seu fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:`, i si no des del fitxer combinat d'abans a la seva arrel (obsolet). Des de la 7.9.0 les categories i les constants que cap repositori no conté són fitxers de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), on es mouen les de la base en arrencar. Vegeu [Configuració a git](../repositories/config-as-code.html#roles-categories-and-constants), [Rols](../repositories/roles.html), [Categories](../repositories/categories.html) i [Constants](../repositories/constants.html).

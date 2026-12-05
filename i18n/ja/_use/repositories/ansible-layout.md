@@ -131,8 +131,7 @@ inventory: inventories/production/hosts.yaml
 
 [AnsibleForms ランナー](../rte/runner/) は、どちらの [ファイルモード](../rte/modes.html) でも、ジョブが指定したリポジトリを受け取ります。
 
-- `RTE_FILES=transfer` (既定) では、アプリは最初のリポジトリの `playbooks` フォルダーではなく、フォームが指定したリポジトリ全体を
-  パックして送ります。
+- `RTE_FILES=transfer` (既定) では、アプリは最初のリポジトリの `playbooks` フォルダーではなく、フォームが指定したリポジトリ全体をパックして送ります。
 - `RTE_FILES=local` では、ランナーは `REPO_PATH` の下にある、そのリポジトリの自身のクローンから受け取ります。
 
 リポジトリを指定したフォームを実行するには、ランナーが 7.8.0 以降である必要があります。AWX、Semaphore、Rundeck、Jenkins のランナーは自身のテンプレートとジョブを実行します。 `playbookRepository` はそれらのフォームのキーではなく、そのようなランナー上のワークフローノードにもありません。
@@ -210,7 +209,6 @@ fields:
 
 - 届くのは playbook に使用する最初のリポジトリだけなので、Ansible のレイアウトはそのリポジトリでなければなりませんでした。
 - デザイナーの playbook 一覧は `playbooks` フォルダーからの `site.yml` を表示するため、 `playbooks/site.yml` は手で入力していました。
-- `RTE_FILES=transfer` (既定) では、ランナーは `playbooks` フォルダーだけを受け取っていたため、 `../` は `ansible.cfg`、ロール、
-  インベントリに届きませんでした。 `RTE_FILES=local` でしか機能しませんでした。
+- `RTE_FILES=transfer` (既定) では、ランナーは `playbooks` フォルダーだけを受け取っていたため、 `../` は `ansible.cfg`、ロール、インベントリに届きませんでした。 `RTE_FILES=local` でしか機能しませんでした。
 
 そのようなフォームを 7.8.0 に移行するには、 `playbookSubPath: ../` を `playbookRepository: <name>` に置き換えます。`playbook` と `__inventory__` はそのままです。

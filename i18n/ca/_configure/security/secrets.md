@@ -49,16 +49,10 @@ Quan els secrets desats es van xifrar amb una clau que no és cap de les dues, n
 
 Un inici de sessió retorna un access token de curta durada i un refresh token més llarg, que el navegador fa servir per obtenir un parell nou:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` per defecte. Un valor més curt
-  limita l'ús d'un token interceptat.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` per
-  defecte. És el temps que un navegador inactiu continua amb la sessió iniciada.
-* L'opció de rol `allowApiTokens` permet a un usuari demanar un token d'API vàlid durant un nombre de dies, i
-  `extendedTokenExpiration` n'hi afegeix un que no caduca mai. Concedeix-les només als rols que necessiten accés a l'API des de scripts.
-  A la [pàgina del perfil](../profile/api-token.html) un token es crea des d'una sessió del navegador que ha iniciat sessió fa com a màxim 10 minuts,
-  i mai des d'un altre token d'API. Un token que no caduca mai dura 50 anys, i els esdeveniments de més avall també l'acaben.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` per defecte. El màxim que dura un
-  token d'API: una petició més llarga s'hi retalla.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` per defecte. Un valor més curt limita l'ús d'un token interceptat.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` per defecte. És el temps que un navegador inactiu continua amb la sessió iniciada.
+* L'opció de rol `allowApiTokens` permet a un usuari demanar un token d'API vàlid durant un nombre de dies, i `extendedTokenExpiration` n'hi afegeix un que no caduca mai. Concedeix-les només als rols que necessiten accés a l'API des de scripts. A la [pàgina del perfil](../profile/api-token.html) un token es crea des d'una sessió del navegador que ha iniciat sessió fa com a màxim 10 minuts, i mai des d'un altre token d'API. Un token que no caduca mai dura 50 anys, i els esdeveniments de més avall també l'acaben.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` per defecte. El màxim que dura un token d'API: una petició més llarga s'hi retalla.
 
 Un token és un JWT signat, però el servidor també manté una llista de tokens revocats, compartida per tots els nodes d'aplicació, de manera que un token pot acabar abans de caducar:
 

@@ -35,8 +35,7 @@ translated_from: d67e7978e47f81e6736590ff4053ca42b6ed8c69
 
 ## プロパティ
 
-[フォームの共通プロパティ](common.html) に加えて、 `type: workflow` に固有のプロパティです。ワークフローファイル自体については
-[ワークフロー](../workflows/) のセクションで説明しています。
+[フォームの共通プロパティ](common.html) に加えて、 `type: workflow` に固有のプロパティです。ワークフローファイル自体については [ワークフロー](../workflows/) のセクションで説明しています。
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

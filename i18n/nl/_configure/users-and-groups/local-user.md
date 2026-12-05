@@ -21,8 +21,7 @@ Een lokale gebruiker toevoegen, en de tabbladen van zijn pagina
 | **Groep** | De lokale groep waartoe de gebruiker behoort, en die hem de rollen van de groep geeft |
 | **Rollen** | De rollen die de gebruiker zelf krijgt, elk gekozen met **Rol toevoegen**; er is er geen nodig |
 
-De stap **Rollen** en het twee keer getypte wachtwoord zijn nieuw in 7.8.0. **Opslaan**, op de laatste stap, maakt de gebruiker aan en geeft
-hem daarna de gekozen rollen: een rol die hij niet kon krijgen, wordt in een melding genoemd, en de gebruiker wordt toch aangemaakt.
+De stap **Rollen** en het twee keer getypte wachtwoord zijn nieuw in 7.8.0. **Opslaan**, op de laatste stap, maakt de gebruiker aan en geeft hem daarna de gekozen rollen: een rol die hij niet kon krijgen, wordt in een melding genoemd, en de gebruiker wordt toch aangemaakt.
 
 De pagina van een gebruiker, `/settings/users/<id>`, heeft deze tabbladen:
 
@@ -38,8 +37,6 @@ De pagina van een gebruiker, `/settings/users/<id>`, heeft deze tabbladen:
 | **Activiteit** | Wat het auditlogboek de gebruiker heeft zien doen |
 | **API-tokens** | De API-tokens van de gebruiker, met wanneer elk is aangemaakt, verloopt en voor het laatst is gebruikt; **Intrekken** beëindigt er een meteen |
 
-Vanaf 7.3.0 worden de aanmeldingen van een lokale gebruiker vastgelegd, zoals dat bij een LDAP- of SSO-gebruiker al gebeurde: **Laatst aangemeld** toont de laatste, en
-de gebruikerslijst heeft voor elke bron een sorteerbare kolom **Laatst aangemeld**, zodat een account dat niemand gebruikt opvalt. Een geweigerde aanmelding wordt niet
-vastgelegd, en een lokale gebruiker die zich sinds de upgrade niet heeft aangemeld, toont `–`.
+Vanaf 7.3.0 worden de aanmeldingen van een lokale gebruiker vastgelegd, zoals dat bij een LDAP- of SSO-gebruiker al gebeurde: **Laatst aangemeld** toont de laatste, en de gebruikerslijst heeft voor elke bron een sorteerbare kolom **Laatst aangemeld**, zodat een account dat niemand gebruikt opvalt. Een geweigerde aanmelding wordt niet vastgelegd, en een lokale gebruiker die zich sinds de upgrade niet heeft aangemeld, toont `–`.
 
 **Wachtwoord wijzigen** en **Verwijderen** staan rechtsboven. De gebruiker `admin` kan nooit worden verwijderd of hernoemd.

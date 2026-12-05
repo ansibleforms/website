@@ -73,10 +73,8 @@ Un runner desactivado sigue en la lista con sus ajustes, pero no le llega ningú
 
 Desde 7.3.0, un runner AnsibleForms en un modo de socket (`outbound` o `inbound`) que el controlador aún no conoce pide unirse. Se presenta con su propio `RTE_TOKEN` y su `RTE_NAME`: un runner saliente cuando llama por primera vez al controlador, uno entrante en su única llamada de registro. Sin token de unión, el controlador entonces:
 
-1. Guarda el `RTE_TOKEN` del runner en una nueva credencial de tipo AnsibleForms llamada `<name>-rte` (con un número añadido si ese nombre
-   está ocupado), y para un runner entrante su dirección, `RTE_URL`
-2. Añade un runner con el nombre de `RTE_NAME`, tipo AnsibleForms, en su modo, que inicia sesión con esa credencial, marcado como **Pendiente de
-   aprobación** y desactivado. Su descripción indica el host desde el que lo pidió
+1. Guarda el `RTE_TOKEN` del runner en una nueva credencial de tipo AnsibleForms llamada `<name>-rte` (con un número añadido si ese nombre está ocupado), y para un runner entrante su dirección, `RTE_URL`
+2. Añade un runner con el nombre de `RTE_NAME`, tipo AnsibleForms, en su modo, que inicia sesión con esa credencial, marcado como **Pendiente de aprobación** y desactivado. Su descripción indica el host desde el que lo pidió
 
 Un runner saliente sigue conectado mientras espera, pero no recibe ningún trabajo. El controlador no llama a uno entrante hasta que está aprobado. Ambos escriben en el log que esperan a que un admin los apruebe en **Conexiones > Runners**, con la huella de su token.
 

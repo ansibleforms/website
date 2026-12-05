@@ -29,8 +29,7 @@ Tria **Directament en aquest servidor, sense contenidors** al pas **Motor** de l
 * **systemd** : els serveis s'executen com a unitats de systemd
 * **Un Linux compatible** : Ubuntu, Debian, RHEL i les seves recompilacions com ara Rocky Linux i AlmaLinux, SUSE Linux Enterprise o openSUSE
 * **amd64 o arm64**
-* **Accés a Internet** : als repositoris de la distribució, GitHub, nodejs.org i els índexs de paquets de Python i Ansible (consulta
-  [Sense connexió](#air-gapped) per saber què substitueix un bundle de versió)
+* **Accés a Internet** : als repositoris de la distribució, GitHub, nodejs.org i els índexs de paquets de Python i Ansible (consulta [Sense connexió](#air-gapped) per saber què substitueix un bundle de versió)
 
 En un servidor que no compleixi això, el motor apareix com a *Directament en aquest servidor (cal root: executeu-lo amb sudo)* o *Directament en aquest servidor (no compatible amb aquest Linux)*. Tots els rols s'instal·len així: un controlador, un [Runner](installer.html#a-runner) i un Builder, el binari, el BuildKit i els dos serveis del qual es descriuen a [Un Builder natiu](installer.html#a-native-builder).
 
@@ -52,13 +51,10 @@ L'instal·lador instal·la això des dels paquets de la distribució, per a un c
 
 Després, a la carpeta d'instal·lació, amb cada baixada comprovada amb el seu checksum publicat:
 
-* **AnsibleForms** : el bundle de versió `ansibleforms-<version>-linux-<arch>.tar.gz` de la release de GitHub de l'aplicació, l'aplicació compilada per a
-  Node.js. Una versió sense bundle mostra *Instal·lar sense contenidors requereix AnsibleForms 7.3.0 o posterior.*
+* **AnsibleForms** : el bundle de versió `ansibleforms-<version>-linux-<arch>.tar.gz` de la release de GitHub de l'aplicació, l'aplicació compilada per a Node.js. Una versió sense bundle mostra *Instal·lar sense contenidors requereix AnsibleForms 7.3.0 o posterior.*
 * **Node.js** : la versió més nova de la versió major que indica el bundle, de nodejs.org
-* **Python i Ansible** : uv, i després amb ell el Python de les imatges de l'RTE i un entorn virtual amb Ansible i les biblioteques de
-  la imatge completa de l'RTE, i després les seves col·leccions d'Ansible (consulta [Les imatges de l'RTE](../rte/images.html)). Això triga uns minuts
-* **Els fitxers inicials** : els formularis, els playbooks i la configuració de la carpeta `data` del [projecte de docker-compose](https://github.com/ansibleforms/docker),
-  tal com els rep una instal·lació nova de Docker Compose. Un Runner només en conserva la configuració d'Ansible, ssh i git
+* **Python i Ansible** : uv, i després amb ell el Python de les imatges de l'RTE i un entorn virtual amb Ansible i les biblioteques de la imatge completa de l'RTE, i després les seves col·leccions d'Ansible (consulta [Les imatges de l'RTE](../rte/images.html)). Això triga uns minuts
+* **Els fitxers inicials** : els formularis, els playbooks i la configuració de la carpeta `data` del [projecte de docker-compose](https://github.com/ansibleforms/docker), tal com els rep una instal·lació nova de Docker Compose. Un Runner només en conserva la configuració d'Ansible, ssh i git
 
 Per a un controlador, després crea l'esquema `AnsibleForms` a MariaDB, i un usuari de base de dades amb el nom de la instància, amb tots els permisos sobre aquest esquema i cap més enlloc, que només pot iniciar sessió des d'aquest servidor.
 
@@ -114,8 +110,7 @@ L'aplicació pot escoltar en un port per sota de 1024, com ara `443`, sense ser 
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` actualitza una instal·lació nativa com fa amb les altres (consulta [Actualitzar](installer.html#upgrade)), en aquest ordre:
 
-1. Posa la versió nova al seu lloc al costat de la que s'executa: el seu bundle, Node.js, Python, Ansible i les col·leccions. Els serveis
-   en execució encara no es toquen
+1. Posa la versió nova al seu lloc al costat de la que s'executa: el seu bundle, Node.js, Python, Ansible i les col·leccions. Els serveis en execució encara no es toquen
 2. Afegeix els fitxers inicials nous que porta la versió, conservant tots els fitxers que ja existeixen
 3. Fa una còpia de seguretat de la base de dades (un controlador) a `installer-backups/`, amb una còpia d'`app.env` i `rte.env`
 4. Atura els serveis, fa que `current` apunti a la versió nova, i els torna a iniciar

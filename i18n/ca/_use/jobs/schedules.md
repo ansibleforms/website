@@ -35,14 +35,10 @@ Un formulari pot fer més que executar-se immediatament: el desplegable que hi h
 Una acció l'opció de rol de la qual està desactivada no es mostra. El formulari es valida abans de qualsevol d'elles, igual que per a **Envia**. Totes dues accions de programació creen una entrada a **Tasques > Programats**; **Desa** crea una entrada a la pàgina **Tasques desades**. La barra lateral de la pàgina [Tasques](./) les obre a **Futur**, com a **Programats** i **Desats**. Les opcions de rol es descriuen a [Opcions de rol](../repositories/roles.html#role-options).
 
 {: .warning }
-> Tracta `allowScheduledJobs` com una opció de nivell d'administrador. Les seves programacions no pertanyen a l'usuari que les ha creat: tots els usuaris
-> amb l'opció veuen i poden canviar totes les programacions. A més, una programació d'aquestes s'executa amb drets d'administrador, per a qualsevol formulari, sigui quin sigui
-> l'accés propi de qui l'ha creada. Concedeix-la només a rols en què confiaries com a administradors.
+> Tracta `allowScheduledJobs` com una opció de nivell d'administrador. Les seves programacions no pertanyen a l'usuari que les ha creat: tots els usuaris amb l'opció veuen i poden canviar totes les programacions. A més, una programació d'aquestes s'executa amb drets d'administrador, per a qualsevol formulari, sigui quin sigui l'accés propi de qui l'ha creada. Concedeix-la només a rols en què confiaries com a administradors.
 
 {: .note }
-> **Executa més tard (una vegada)** només necessita `allowPlannedJobs`. Per a un usuari sense `allowScheduledJobs`, planifica una execució **com a aquest
-> usuari**: el servidor comprova que l'usuari pugui executar el formulari, i la tasca s'executa com a ell, i és seva, quan arriba l'hora
-> (vegeu [Execucions planificades](#planned-runs)).
+> **Executa més tard (una vegada)** només necessita `allowPlannedJobs`. Per a un usuari sense `allowScheduledJobs`, planifica una execució **com a aquest usuari**: el servidor comprova que l'usuari pugui executar el formulari, i la tasca s'executa com a ell, i és seva, quan arriba l'hora (vegeu [Execucions planificades](#planned-runs)).
 
 ---
 
@@ -50,10 +46,8 @@ Una acció l'opció de rol de la qual està desactivada no es mostra. El formula
 
 Omple el formulari, obre el desplegable que hi ha al costat d'**Envia** i tria una de les accions de programació.
 
-- **Programa (recurrent)** obre **Crea una programació**: introdueix un **Nom** i una **Expressió cron** (la per defecte, `0 0 * * *`,
-  s'executa cada dia a mitjanit), i després selecciona **Crea una programació**.
-- **Executa més tard (una vegada)** obre **Executa més tard**: introdueix un **Nom** i tria la data i l'hora a **Executa el**, i després selecciona
-  **Programa la tasca**.
+- **Programa (recurrent)** obre **Crea una programació**: introdueix un **Nom** i una **Expressió cron** (la per defecte, `0 0 * * *`, s'executa cada dia a mitjanit), i després selecciona **Crea una programació**.
+- **Executa més tard (una vegada)** obre **Executa més tard**: introdueix un **Nom** i tria la data i l'hora a **Executa el**, i després selecciona **Programa la tasca**.
 
 El nom ha de ser únic entre totes les programacions. La programació conserva el nom del formulari i una còpia de les extravars que ha produït el formulari en aquell moment, escrites en YAML; cada execució fa servir aquesta còpia, així que edita-la a la pàgina de la programació per canviar el que rep la tasca. Per temporitzar-la amb una rrule, o donar-li un final, obre la seva pàgina i canvia la seva pestanya **Programació**.
 
@@ -132,8 +126,7 @@ Una programació recurrent pot fer servir una expressió cron estàndard de 5 ca
 L'editor de cron descriu l'expressió amb paraules, ofereix valors predefinits i previsualitza les properes execucions. El servidor rebutja una expressió que no pot executar, o una que no es pot produir mai. Trobaràs més exemples, i les funcions de cron que l'editor no accepta, a les PMF, a [Quines expressions cron puc fer servir?](../faq.html#which-cron-expressions-can-i-use).
 
 {: .note }
-> Les programacions cron s'executen a la zona horària del servidor, definida amb [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (per defecte `UTC`),
-> no a la zona horària del teu perfil ni del teu navegador. L'editor de cron previsualitza les properes execucions en aquesta mateixa zona.
+> Les programacions cron s'executen a la zona horària del servidor, definida amb [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (per defecte `UTC`), no a la zona horària del teu perfil ni del teu navegador. L'editor de cron previsualitza les properes execucions en aquesta mateixa zona.
 
 ---
 
@@ -159,10 +152,8 @@ El servidor rebutja una regla que no pot executar, i diu per què:
 
 - cap `DTSTART`, més d'un, o un sense zona horària, i `EXDATE` o `RDATE`;
 - una regla sense `INTERVAL`, `FREQ=SECONDLY`, `BYDAY` amb un número (`5MO`), o `COUNT` juntament amb `UNTIL`;
-- `COUNT` per sobre de 999, un número `BYxxx` fora del seu interval (`BYHOUR` de 0 a 23, `BYSETPOS` d'1 a 366 o de -366 a -1 …), un `WKST`
-  que no és cap dia de la setmana, un `DTSTART` o `UNTIL` que no és cap data real (`20300230`), o una part que apareix dues vegades en una regla;
-- una regla que no s'activa mai: cap execució en els 50 anys posteriors al seu `DTSTART`, com ara `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` des de
-  mitjanit, que només coincideix amb hores parelles.
+- `COUNT` per sobre de 999, un número `BYxxx` fora del seu interval (`BYHOUR` de 0 a 23, `BYSETPOS` d'1 a 366 o de -366 a -1 …), un `WKST` que no és cap dia de la setmana, un `DTSTART` o `UNTIL` que no és cap data real (`20300230`), o una part que apareix dues vegades en una regla;
+- una regla que no s'activa mai: cap execució en els 50 anys posteriors al seu `DTSTART`, com ara `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` des de mitjanit, que només coincideix amb hores parelles.
 
 L'editor és un quadre de text: una rrule nova comença com a cada dia a mitjanit a la zona horària del teu navegador. Diu de seguida per què una regla es rebutjaria, i si no, mostra les seves tres properes execucions a la zona horària pròpia de la regla, o **Aquesta rrule no té cap execució per davant.** quan el seu `UNTIL` o `COUNT` ja ha passat. Una hora que un canvi d'horari d'estiu se salta s'executa quan el rellotge hi arriba (les 02:30 s'executen a les 03:30 la nit que el rellotge passa de les 02:00 a les 03:00), com fa un cron; una hora que el rellotge mostra dues vegades s'executa una vegada, la primera.
 
@@ -189,10 +180,8 @@ Una programació d'una sola vegada no té final: acaba amb la seva execució. El
 Quan arriba l'hora d'una programació, es posa a la cua, i el servidor inicia les programacions de la cua d'una en una, comprovant la cua cada 10 segons.
 
 - Les programacions **recurrents** se salten una execució mentre l'execució anterior encara és a la cua o en execució, de manera que les execucions no se superposen mai.
-- Les programacions **úniques** s'executen durant el minut següent al seu moment, i després se suprimeixen (o es conserven, desactivades, quan
-  **Eliminar després d'executar-se** està desactivat), també quan s'inicien amb **Executa ara**.
-- L'**Estat** és `success` quan s'ha iniciat la tasca i `failed` quan no s'ha pogut iniciar. Un `success` només diu que la tasca s'ha
-  llançat: obre la tasca per veure com ha acabat.
+- Les programacions **úniques** s'executen durant el minut següent al seu moment, i després se suprimeixen (o es conserven, desactivades, quan **Eliminar després d'executar-se** està desactivat), també quan s'inicien amb **Executa ara**.
+- L'**Estat** és `success` quan s'ha iniciat la tasca i `failed` quan no s'ha pogut iniciar. Un `success` només diu que la tasca s'ha llançat: obre la tasca per veure com ha acabat.
 
 Una programació creada amb `allowScheduledJobs` s'executa com l'usuari integrat `Schedule Service` (tipus `schedule`) amb el rol `admin`. Pot executar qualsevol formulari, sigui quin sigui l'accés de la persona que ha creat la programació, i `ansibleforms_user` a les seves extravars descriu aquest usuari. Una [execució planificada](#planned-runs), en canvi, s'executa com l'usuari que l'ha planificada.
 
@@ -215,12 +204,9 @@ El seu `one_time_run` és el moment de l'execució d'una programació d'una sola
 
 **Executa més tard (una vegada)** per part d'un usuari sense `allowScheduledJobs` crea una execució planificada: una programació única lligada a aquest usuari.
 
-- **Quan es planifica**, el servidor comprova que l'usuari pugui executar el formulari (els seus `roles`), i el mode detallat necessita
-  `allowVerboseMode`. Una execució planificada és sempre única; una expressió cron o una rrule es rebutja.
-- **Amb la validació del llançament a `enforce`**, els valors dels camps es comproven en planificar-la, de manera que una execució que es rebutjaria es
-  rebutja mentre l'usuari encara hi és al davant.
-- **Quan s'executa**, la tasca s'executa com a aquest usuari, i és seva, amb les mateixes comprovacions que un llançament des del navegador: els
-  rols del formulari tal com són en aquell moment, les extravars reservades eliminades i la validació del llançament. `ansibleforms_user` el descriu.
+- **Quan es planifica**, el servidor comprova que l'usuari pugui executar el formulari (els seus `roles`), i el mode detallat necessita `allowVerboseMode`. Una execució planificada és sempre única; una expressió cron o una rrule es rebutja.
+- **Amb la validació del llançament a `enforce`**, els valors dels camps es comproven en planificar-la, de manera que una execució que es rebutjaria es rebutja mentre l'usuari encara hi és al davant.
+- **Quan s'executa**, la tasca s'executa com a aquest usuari, i és seva, amb les mateixes comprovacions que un llançament des del navegador: els rols del formulari tal com són en aquell moment, les extravars reservades eliminades i la validació del llançament. `ansibleforms_user` el descriu.
 
 Qui la planifica no veu **Tasques > Programats**, que necessita `allowScheduledJobs`; la tasca apareix al seu propi historial de tasques. Una execució planificada sempre se suprimeix després de la seva execució.
 
@@ -230,10 +216,8 @@ Qui la planifica no veu **Tasques > Programats**, que necessita `allowScheduledJ
 
 Una programació fa referència al seu formulari pel nom i l'executa tal com està definit en el moment de cada execució.
 
-- **El formulari s'edita**: la següent execució fa servir la nova definició (playbook, plantilla, inventari) amb les extravars desades a
-  la programació. El formulari no es renderitza, així que no es recalcula cap camp; edita les extra vars de la programació perquè hi coincideixin.
-- **El formulari es reanomena o s'elimina**: l'execució falla, l'**Estat** passa a `failed` i l'**Últim llançament**, quan s'hi passa el ratolí per sobre, diu
-  `Failed to launch : No such form '<name>'`. Edita la programació i tria el formulari correcte, o suprimeix-la.
+- **El formulari s'edita**: la següent execució fa servir la nova definició (playbook, plantilla, inventari) amb les extravars desades a la programació. El formulari no es renderitza, així que no es recalcula cap camp; edita les extra vars de la programació perquè hi coincideixin.
+- **El formulari es reanomena o s'elimina**: l'execució falla, l'**Estat** passa a `failed` i l'**Últim llançament**, quan s'hi passa el ratolí per sobre, diu `Failed to launch : No such form '<name>'`. Edita la programació i tria el formulari correcte, o suprimeix-la.
 
 ---
 
@@ -262,6 +246,4 @@ A partir de la 7.8.0, una programació de l'API té tres camps de temporització
 | `remove_after_run` | Una programació d'una sola vegada: `false` la conserva, desactivada, després de la seva execució |
 
 {: .warning }
-> El parell que acceptava l'API abans de la 7.8.0, `one_time_run: true` amb `run_at`, és obsolet des de la 7.8.0 i s'elimina a la 8. Encara
-> es llegeix com a `one_time_run` en aquell moment, amb un avís al registre del servidor; `one_time_run: false` amb un cron es llegeix com a
-> aquest cron.
+> El parell que acceptava l'API abans de la 7.8.0, `one_time_run: true` amb `run_at`, és obsolet des de la 7.8.0 i s'elimina a la 8. Encara es llegeix com a `one_time_run` en aquell moment, amb un avís al registre del servidor; `one_time_run: false` amb un cron es llegeix com a aquest cron.

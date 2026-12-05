@@ -28,8 +28,7 @@ Prepara l'actualització de manera que puguis tornar enrere si alguna cosa va ma
 * **Fes una còpia de seguretat** a **Configuració → Còpies de seguretat**. La versió nova actualitza l'esquema de la base de dades en el primer inici.
 * **Llegeix el [registre de canvis](../changelog)** de les versions entre la teva i la nova.
 * **Passes a una versió major nova?** Segueix primer [Actualitzar a la v7](../upgrade-7.html).
-* **Véns de la 6.5?** Les imatges de la 7 s'executen amb l'uid 1000 en lloc de root: dona una vegada a aquest usuari les carpetes que muntes, per
-  exemple `sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh`.
+* **Véns de la 6.5?** Les imatges de la 7 s'executen amb l'uid 1000 en lloc de root: dona una vegada a aquest usuari les carpetes que muntes, per exemple `sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh`.
 * **Véns de la 7.2?** El runner rep un fitxer propi i l'aplicació el truca: consulta primer [De la 7.2 a la 7.3](#from-72-to-73).
 * **Executes el runner de Node?** Un contenidor `rte` d'`ansibleforms-rte-full` passa al Runner al [pas 2](#2-replace-the-containers).
 
@@ -39,12 +38,8 @@ Prepara l'actualització de manera que puguis tornar enrere si alguna cosa va ma
 
 Fins a la 7.2.0 el runner de Node llegia el fitxer d'entorn de l'aplicació, amb la configuració de la base de dades, i s'afegia ell mateix com a runner a partir de `RTE_URL`. Això és el mode database, obsolet a la 7.3.0 i eliminat a la 8.0.0. Des de la 7.3.0 l'aplicació truca al runner i hi manté un WebSocket obert (`RTE_MODE=inbound`, consulta [Modes](../rte/modes.html)), i el runner no té cap configuració de la base de dades. Una sola vegada, abans del pas 2:
 
-1. Crea `/srv/apps/ansibleforms/rte.env` com ho fa la [instal·lació](../installation/docker.html#prepare-the-folders), amb
-   `RTE_MODE=inbound`, el mateix `RTE_TOKEN`, `RTE_FILES=local`, `PORT=8000`, `HTTPS=0`, `RTE_IMAGE` i `RTE_JOB_MOUNTS`. Cap `DB_*`, cap `ENCRYPTION_SECRET`, cap `RTE_URL`
-2. Declara el runner en aquest mode. O bé afegeix el [config seed](../seed/) de la instal·lació, `persistent/seed.yaml` amb la credencial AnsibleForms
-   (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) i el runner `rte` (`rte_mode: inbound`), i afegeix
-   `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` al fitxer d'entorn de l'aplicació. O bé, sense seed, obre el runner a
-   **Connexions → Runners**, posa el seu **Mode** a **Entrant**, i tria una credencial AnsibleForms que contingui `http://rte:8000` i el token
+1. Crea `/srv/apps/ansibleforms/rte.env` com ho fa la [instal·lació](../installation/docker.html#prepare-the-folders), amb `RTE_MODE=inbound`, el mateix `RTE_TOKEN`, `RTE_FILES=local`, `PORT=8000`, `HTTPS=0`, `RTE_IMAGE` i `RTE_JOB_MOUNTS`. Cap `DB_*`, cap `ENCRYPTION_SECRET`, cap `RTE_URL`
+2. Declara el runner en aquest mode. O bé afegeix el [config seed](../seed/) de la instal·lació, `persistent/seed.yaml` amb la credencial AnsibleForms (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) i el runner `rte` (`rte_mode: inbound`), i afegeix `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` al fitxer d'entorn de l'aplicació. O bé, sense seed, obre el runner a **Connexions → Runners**, posa el seu **Mode** a **Entrant**, i tria una credencial AnsibleForms que contingui `http://rte:8000` i el token
 
 Amb el seed, el fitxer d'entorn de l'aplicació també conté `RTE_TOKEN`, el mateix token, ja que el seed el llegeix d'allà.
 

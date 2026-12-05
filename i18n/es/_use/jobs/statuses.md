@@ -41,8 +41,7 @@ AnsibleForms asigna los siguientes estados a un trabajo. La lista muestra cada e
 
 Desde la 7.8.0, un playbook que terminó según lo previsto, pero deja trabajo para un operador (una aprobación en otro lugar, un paso manual, una aplicación parcial), puede terminar su trabajo como **Requiere atención** (`warning`) con un mensaje, en lugar de un `failed` que parece una automatización rota o un `success` que oculta lo que queda pendiente. El playbook lo indica de una de dos formas:
 
-* un **archivo de estado** junto al playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un runner de AnsibleForms,
-  que lo lee en cuanto termina el playbook y luego lo elimina
+* un **archivo de estado** junto al playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un runner de AnsibleForms, que lo lee en cuanto termina el playbook y luego lo elimina
 * **`set_stats`** con la clave `af_job_status`, en un runner de AnsibleForms y en AWX, AAP o Ascender
 
 {% raw %}
@@ -69,17 +68,11 @@ detail:                  # optional : anything
 
 AnsibleForms pasa el id del trabajo en las extravars (`__ansibleforms__.job.id`), para que el playbook pueda construir la ruta del archivo. El archivo gana cuando un playbook hace ambas cosas.
 
-* Solo un playbook que **terminó correctamente** puede terminar como Requiere atención: un trabajo fallido sigue `failed` y uno
-  abortado `aborted`, diga lo que diga el archivo
-* Un archivo que no es válido (sin mensaje, otro estado, YAML roto) se ignora: el trabajo sigue siendo correcto, y su salida dice
-  por qué en una línea `[WARNING]`
-* El mensaje se muestra en la página del trabajo en un recuadro ámbar, con el detalle plegado debajo como YAML, como tooltip del
-  estado en la lista, y en la última línea de salida del trabajo. **Requiere atención** bajo **Pasado** en el menú de trabajos
-  lista estos trabajos
-* Las [notificaciones](../forms/notifications.html) con `onStatus: [warning]` se envían para ellos; el correo y los canales llevan
-  el mensaje, un webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* En un multistep, un paso que requiere atención se da por superado y se ejecuta el siguiente paso; el multistep entonces también
-  requiere atención. En un [workflow](../workflows/), el trabajo cuenta como correcto para el siguiente nodo
+* Solo un playbook que **terminó correctamente** puede terminar como Requiere atención: un trabajo fallido sigue `failed` y uno abortado `aborted`, diga lo que diga el archivo
+* Un archivo que no es válido (sin mensaje, otro estado, YAML roto) se ignora: el trabajo sigue siendo correcto, y su salida dice por qué en una línea `[WARNING]`
+* El mensaje se muestra en la página del trabajo en un recuadro ámbar, con el detalle plegado debajo como YAML, como tooltip del estado en la lista, y en la última línea de salida del trabajo. **Requiere atención** bajo **Pasado** en el menú de trabajos lista estos trabajos
+* Las [notificaciones](../forms/notifications.html) con `onStatus: [warning]` se envían para ellos; el correo y los canales llevan el mensaje, un webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* En un multistep, un paso que requiere atención se da por superado y se ejecuta el siguiente paso; el multistep entonces también requiere atención. En un [workflow](../workflows/), el trabajo cuenta como correcto para el siguiente nodo
 
 Los trabajos de Semaphore, Rundeck y Jenkins no pueden terminar como Requiere atención.
 

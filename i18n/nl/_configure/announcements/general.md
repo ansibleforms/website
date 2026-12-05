@@ -21,8 +21,7 @@ De schakelaar Ingeschakeld van elke aankondiging, die de schakelaar voor alle aa
 
 Vanaf 7.3.0 wordt elke aankondiging afzonderlijk in- of uitgeschakeld, met haar schakelaar **Ingeschakeld**.
 
-Een nieuwe aankondiging is ingeschakeld. **Uitschakelen** in het menu van haar rij, of de schakelaar **Ingeschakeld** op haar pagina, verbergt haar onder de kopbalk en houdt haar
-in de lijst, en **Inschakelen** toont haar weer vanaf haar startdatum tot haar einddatum. De schakelaar wordt meteen opgeslagen.
+Een nieuwe aankondiging is ingeschakeld. **Uitschakelen** in het menu van haar rij, of de schakelaar **Ingeschakeld** op haar pagina, verbergt haar onder de kopbalk en houdt haar in de lijst, en **Inschakelen** toont haar weer vanaf haar startdatum tot haar einddatum. De schakelaar wordt meteen opgeslagen.
 
 ---
 

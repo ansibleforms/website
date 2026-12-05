@@ -100,8 +100,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Gdy repozytorium git ma włączoną opcję **Używać do playbooków?**, playbooki są uruchamiane z tego repozytorium:
-> zatwierdź (commit) tam `hello.yaml`. Zobacz [Projektant i git](gui/designer-and-git.html).
+> Gdy repozytorium git ma włączoną opcję **Używać do playbooków?**, playbooki są uruchamiane z tego repozytorium: zatwierdź (commit) tam `hello.yaml`. Zobacz [Projektant i git](gui/designer-and-git.html).
 
 ---
 
@@ -110,10 +109,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Formularze to pliki YAML w folderze formularzy. Projektant edytuje je w przeglądarce i sprawdza przed zapisem.
 
 1. Kliknij **Projektant** w górnym menu, a potem **Formularze** w menu po lewej.
-2. Kliknij przełącznik w prawym górnym rogu (**Uruchom projektanta**). Blokuje on konfigurację, aby nikt inny nie edytował jej w tym samym
-   czasie, i wtedy pokazuje **Zablokowany przeze mnie**.
-3. Kliknij **Nowy plik**, pierwszy przycisk paska narzędzi, i wpisz nazwę pliku `hello-world.yaml`. Projektant dodaje do niego formularz
-   o nazwie `New Form`.
+2. Kliknij przełącznik w prawym górnym rogu (**Uruchom projektanta**). Blokuje on konfigurację, aby nikt inny nie edytował jej w tym samym czasie, i wtedy pokazuje **Zablokowany przeze mnie**.
+3. Kliknij **Nowy plik**, pierwszy przycisk paska narzędzi, i wpisz nazwę pliku `hello-world.yaml`. Projektant dodaje do niego formularz o nazwie `New Form`.
 4. Zastąp YAML w edytorze tym formularzem:
 
 ```yaml

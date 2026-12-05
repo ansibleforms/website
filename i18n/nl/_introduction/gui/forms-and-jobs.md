@@ -85,8 +85,7 @@ Alle jobs met hun status en tijden, gefilterd op status via het linkermenu.
 
 ## Multistep
 
-Een multistep-job, met de uitvoer van elke stap onder de hoofdjob. Multistep-formulieren zijn verouderd sinds 7: een
-[workflow](../workflows/) rijgt in plaats daarvan playbooks, templates en goedkeuringen aan elkaar.
+Een multistep-job, met de uitvoer van elke stap onder de hoofdjob. Multistep-formulieren zijn verouderd sinds 7: een [workflow](../workflows/) rijgt in plaats daarvan playbooks, templates en goedkeuringen aan elkaar.
 
 ![Multistep-formulier](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Een multistep-job, met de uitvoer van elke stap onder de hoofdjob. Multistep-for
 
 ## Planningen
 
-Plan formulieren om op specifieke tijden of met intervallen te draaien. De [cron-voorbeelden](../faq.html#which-cron-expressions-can-i-use) tonen gangbare
-expressies, en leggen uit in welke tijdzone een planning draait.
+Plan formulieren om op specifieke tijden of met intervallen te draaien. De [cron-voorbeelden](../faq.html#which-cron-expressions-can-i-use) tonen gangbare expressies, en leggen uit in welke tijdzone een planning draait.
 
 ![Planningen](../assets/screenshots/schedules.jpg)

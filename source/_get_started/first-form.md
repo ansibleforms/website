@@ -97,8 +97,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> When a git repository has **Use for playbooks** switched on, playbooks are run from that repository instead:
-> commit `hello.yaml` there. See [Designer and git](gui/designer-and-git.html).
+> When a git repository has **Use for playbooks** switched on, playbooks are run from that repository instead: commit `hello.yaml` there. See [Designer and git](gui/designer-and-git.html).
 
 ---
 
@@ -107,10 +106,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Forms are YAML files in the forms folder. The Designer edits them in the browser and checks them before it saves.
 
 1. Click **Designer** in the top menu, then **Forms** in the left menu.
-2. Click the switch at the top right (**Start Designer**). It locks the configuration so nobody else edits it at the same
-   time, and then reads **Locked by me**.
-3. Click **New file**, the first button of the toolbar, and enter the filename `hello-world.yaml`. The Designer adds a form
-   called `New Form` to it.
+2. Click the switch at the top right (**Start Designer**). It locks the configuration so nobody else edits it at the same time, and then reads **Locked by me**.
+3. Click **New file**, the first button of the toolbar, and enter the filename `hello-world.yaml`. The Designer adds a form called `New Form` to it.
 4. Replace the YAML in the editor with this form:
 
 ```yaml

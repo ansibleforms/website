@@ -39,15 +39,10 @@ Ein Runner ohne `RTE_MODE` läuft die ganze Reihe 7.x hindurch im Datenbankmodus
 
 Der Runner öffnet die Verbindung, daher funktioniert er aus einem Netz, das überhaupt keine eingehende Verbindung annimmt:
 
-* **Der Socket** : Der Runner wählt `CONTROLLER_URL` mit angehängtem `/api/v2/rte/socket` an, über `wss://` (`ws://` bei einer `http://`-Adresse), mit seinem
-  `RTE_TOKEN` und dem Namen seines Runners, [`RTE_NAME`](../customization/server.html#env_RTE_NAME). Er wählt sich erneut ein, wenn der Socket abreißt
-* **Beim ersten Mal** : Er bittet um Beitritt, und sein Runner wartet unter **Verbindungen > Runner** auf die Freigabe eines Admins, verbunden,
-  aber ohne Jobs (siehe [Um Beitritt bitten](../runners/list.html#asking-to-join)). Ein Beitrittstoken,
-  [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), gibt ihn sofort frei. Danach meldet er sich mit seinem eigenen Token an
-* **Das Netz** : nur von der Zone des Runners zum Controller, auf dem Port des Controllers, über einen Proxy, wenn `HTTPS_PROXY` das sagt. Ein Reverse
-  Proxy vor dem Controller muss den WebSocket auf diesem Pfad durchlassen (siehe [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets))
-* **Das Zertifikat** : Das Zertifikat des Controllers wird geprüft. Nennen Sie eine private CA mit `NODE_EXTRA_CA_CERTS` oder schalten Sie die Prüfung, nur innerhalb eines
-  vertrauenswürdigen Netzes, mit [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) ab
+* **Der Socket** : Der Runner wählt `CONTROLLER_URL` mit angehängtem `/api/v2/rte/socket` an, über `wss://` (`ws://` bei einer `http://`-Adresse), mit seinem `RTE_TOKEN` und dem Namen seines Runners, [`RTE_NAME`](../customization/server.html#env_RTE_NAME). Er wählt sich erneut ein, wenn der Socket abreißt
+* **Beim ersten Mal** : Er bittet um Beitritt, und sein Runner wartet unter **Verbindungen > Runner** auf die Freigabe eines Admins, verbunden, aber ohne Jobs (siehe [Um Beitritt bitten](../runners/list.html#asking-to-join)). Ein Beitrittstoken, [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), gibt ihn sofort frei. Danach meldet er sich mit seinem eigenen Token an
+* **Das Netz** : nur von der Zone des Runners zum Controller, auf dem Port des Controllers, über einen Proxy, wenn `HTTPS_PROXY` das sagt. Ein Reverse Proxy vor dem Controller muss den WebSocket auf diesem Pfad durchlassen (siehe [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets))
+* **Das Zertifikat** : Das Zertifikat des Controllers wird geprüft. Nennen Sie eine private CA mit `NODE_EXTRA_CA_CERTS` oder schalten Sie die Prüfung, nur innerhalb eines vertrauenswürdigen Netzes, mit [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) ab
 * **Der Runner** : Er braucht keine Adresse, daher enthalten seine AnsibleForms-Anmeldedaten nur das Token
 * **Bereit** : `/ready` antwortet mit `503`, bis der Socket zum Controller offen ist
 
@@ -74,11 +69,8 @@ Das Docker Compose-Projekt, das Helm-Chart und der Controller des Installationsp
 
 Der Runner von 7.0 bis 7.2: Der Controller ruft seine API über HTTP auf, und der Runner übernimmt den Job in der Datenbank, schreibt die Ausgabe dort und hält seine eigene Runner-Zeile aktuell, mit [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER). [Datenbankmodus](run.html#database-mode-deprecated) beschreibt, wie sich seine Schritte unterscheiden. Er funktioniert in 7.x weiterhin, mit einer Warnung bei jedem Start, und wird in 8.0.0 entfernt. Um einen solchen Runner in einen Socket-Modus zu überführen, behalten Sie seinen Eintrag unter **Verbindungen > Runner** und sein Token:
 
-1. Ein Runner des [Config-Seeds](../seed/): Setzen Sie zuerst im Seed `rte_mode: outbound` oder `rte_mode: inbound` für ihn (eingehend: mit
-   der Adresse, unter der sich der Controller einwählt, in der `url` seiner Anmeldedaten). Der Runner kann einen Eintrag aus dem Seed nicht selbst ändern
-2. Setzen Sie auf dem Runner `RTE_MODE=outbound` mit `CONTROLLER_URL` oder `RTE_MODE=inbound` (mit `CONTROLLER_URL` und `RTE_URL`, damit er seinen einen
-   Registrierungsaufruf macht), und setzen Sie [`RTE_NAME`](../customization/server.html#env_RTE_NAME) auf den Namen, den sein Runner unter
-   **Verbindungen > Runner** hat. Behalten Sie sein `RTE_TOKEN`
+1. Ein Runner des [Config-Seeds](../seed/): Setzen Sie zuerst im Seed `rte_mode: outbound` oder `rte_mode: inbound` für ihn (eingehend: mit der Adresse, unter der sich der Controller einwählt, in der `url` seiner Anmeldedaten). Der Runner kann einen Eintrag aus dem Seed nicht selbst ändern
+2. Setzen Sie auf dem Runner `RTE_MODE=outbound` mit `CONTROLLER_URL` oder `RTE_MODE=inbound` (mit `CONTROLLER_URL` und `RTE_URL`, damit er seinen einen Registrierungsaufruf macht), und setzen Sie [`RTE_NAME`](../customization/server.html#env_RTE_NAME) auf den Namen, den sein Runner unter **Verbindungen > Runner** hat. Behalten Sie sein `RTE_TOKEN`
 3. Entfernen Sie `DB_*` und `ENCRYPTION_SECRET` aus seiner Umgebung sowie `RTE_REGISTER`, das nur der Datenbankmodus liest, und starten Sie ihn dann neu
 
 Meldet sich der aktualisierte Runner mit dem Namen und dem Token seines Eintrags an, stellt der Controller diesen Eintrag sofort auf den Modus des Runners um, ohne Freigabe, und protokolliert *Runner '&lt;name&gt;' moved from database mode to outbound: its runner signed in with the runner's own token*. Der Eintrag ist dann keine Zeile mehr, die der Runner registriert hat, daher entfernt ihn der Worker nie, wenn der alte Container nicht mehr antwortet. Ein Runner des Config-Seeds, der noch im Datenbankmodus ist, wird stattdessen abgewiesen, mit *runner '&lt;name&gt;' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed ..., then restart this runner*. Verwenden Sie dafür kein Beitrittstoken: Ein Beitrittstoken wird für einen bereits freigegebenen Runner abgewiesen. Ein eingehender Runner ohne `CONTROLLER_URL` macht keinen Aufruf: Setzen Sie stattdessen seinen **Modus** unter **Verbindungen > Runner** auf **Eingehend**, und der Controller wählt sich bei ihm ein. Das [Installationsprogramm](../installation/installer.html#a-72-runner) aktualisiert einen Runner aus 7.2 auf diese Weise.

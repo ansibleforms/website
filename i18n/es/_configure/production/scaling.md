@@ -49,17 +49,11 @@ Para atender a más usuarios, o para sobrevivir a la pérdida de un nodo, divíd
 
 Los nodos se coordinan entre sí a través de la base de datos y de un volumen compartido:
 
-* **La base de datos** : los trabajos, el bloqueo del worker, el bloqueo del diseñador, la lista de nodos, los leases de los runners (qué nodo del controlador tiene
-  el socket de cada runner) y los avisos de cambio que mantienen al día las cachés de cada nodo. Una credencial, un runner o una programación editados
-  en un nodo están en vigor en todos en menos de 5 segundos
-* **El volumen persistente** (`/app/dist/persistent`) : formularios, la configuración, repositorios, archivos subidos, copias de seguridad y el `.env` gestionado.
-  Todos los nodos del controlador y el worker montan el mismo, en lectura y escritura
+* **La base de datos** : los trabajos, el bloqueo del worker, el bloqueo del diseñador, la lista de nodos, los leases de los runners (qué nodo del controlador tiene el socket de cada runner) y los avisos de cambio que mantienen al día las cachés de cada nodo. Una credencial, un runner o una programación editados en un nodo están en vigor en todos en menos de 5 segundos
+* **El volumen persistente** (`/app/dist/persistent`) : formularios, la configuración, repositorios, archivos subidos, copias de seguridad y el `.env` gestionado. Todos los nodos del controlador y el worker montan el mismo, en lectura y escritura
 * **La carpeta ssh** (`/home/node/.ssh`) : la clave y los hosts conocidos para git sobre ssh; el worker crea la clave en su primer arranque
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : el mismo en todos los nodos del controlador, o un token firmado
-  por un nodo lo rechaza el siguiente. Un nodo del controlador se niega a arrancar sin él
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : el mismo en todos los nodos del controlador y en el worker, o una
-  credencial guardada por uno no la puede leer otro. Un runner en un modo socket nunca lo lee; solo lo necesita un runner de Node en el modo base de datos, obsoleto,
-  que se registra a sí mismo
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : el mismo en todos los nodos del controlador, o un token firmado por un nodo lo rechaza el siguiente. Un nodo del controlador se niega a arrancar sin él
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : el mismo en todos los nodos del controlador y en el worker, o una credencial guardada por uno no la puede leer otro. Un runner en un modo socket nunca lo lee; solo lo necesita un runner de Node en el modo base de datos, obsoleto, que se registra a sí mismo
 
 Da también a todos los contenedores el mismo usuario de base de datos: un worker en espera solo puede terminar la sesión de uno caído cuando es la suya.
 
@@ -89,12 +83,9 @@ Actualiza **primero el worker** y después los nodos del controlador. El worker 
 
 Algunas cosas se quedan en un solo nodo:
 
-* **El asistente de chat** guarda sus conversaciones en la memoria de un nodo del controlador: usa sesiones persistentes en el balanceador de carga (nginx
-  `ip_hash`), o un único nodo del controlador
-* **Los logs** se quedan en cada contenedor. Pon [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fuera del volumen compartido, porque varios
-  procesos rotando un mismo archivo pierden líneas. El visor de logs muestra el log del nodo que responde, así que centraliza la recogida de logs
-* **Los ajustes** cambiados en las páginas de configuración se escriben en el `.env` gestionado del volumen compartido y se aplican en todos los nodos; los que
-  requieren un reinicio lo requieren en todos los nodos
+* **El asistente de chat** guarda sus conversaciones en la memoria de un nodo del controlador: usa sesiones persistentes en el balanceador de carga (nginx `ip_hash`), o un único nodo del controlador
+* **Los logs** se quedan en cada contenedor. Pon [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) fuera del volumen compartido, porque varios procesos rotando un mismo archivo pierden líneas. El visor de logs muestra el log del nodo que responde, así que centraliza la recogida de logs
+* **Los ajustes** cambiados en las páginas de configuración se escriben en el `.env` gestionado del volumen compartido y se aplican en todos los nodos; los que requieren un reinicio lo requieren en todos los nodos
 
 ---
 

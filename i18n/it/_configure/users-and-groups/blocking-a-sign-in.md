@@ -14,7 +14,6 @@ Consenti accesso: bloccare un utente senza eliminare nulla
 
 L'interruttore **Consenti accesso** blocca un utente, locale o di una directory, senza eliminare nulla.
 
-Se lo disattivi, dopo una conferma, le sessioni dell'utente terminano subito e ogni accesso viene rifiutato finché non lo riattivi.
-La lista degli utenti ha **Blocca accesso** e **Consenti accesso** nel menu di ogni riga per fare lo stesso.
+Se lo disattivi, dopo una conferma, le sessioni dell'utente terminano subito e ogni accesso viene rifiutato finché non lo riattivi. La lista degli utenti ha **Blocca accesso** e **Consenti accesso** nel menu di ogni riga per fare lo stesso.
 
 Non puoi bloccare l'utente `admin`, né il tuo stesso accesso.

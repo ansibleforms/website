@@ -43,10 +43,8 @@ Nieprawidłowy seed nie pozwala serwerowi się uruchomić. Format pliku opisuje 
 
 Role, których nie zawiera żadne repozytorium, pochodzą z konfiguracji bazowej, pliku z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) lub jego kopii w bazie danych, o czym decyduje ta kolejność:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), gdy jest ustawiona, w środowisku lub na
-   karcie **Konfiguracja** strony ustawień: `1` odczytuje bazę danych, `0` odczytuje plik.
-2. W przeciwnym razie źródło konfiguracji zapisane w bazie danych (`file` lub `database`), które instancje skonfigurowane
-   przed wersją 6.3.0 wybrały na stronie ustawień.
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), gdy jest ustawiona, w środowisku lub na karcie **Konfiguracja** strony ustawień: `1` odczytuje bazę danych, `0` odczytuje plik.
+2. W przeciwnym razie źródło konfiguracji zapisane w bazie danych (`file` lub `database`), które instancje skonfigurowane przed wersją 6.3.0 wybrały na stronie ustawień.
 3. W przeciwnym razie plik z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
 Od wersji 7.8.0 klucz, który zawiera repozytorium, jest nakładany na tę bazę: repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** podaje ten klucz ze swojego pliku podającego `controller_roles:`, `controller_categories:` lub `controller_constants:`, a w przeciwnym razie z dawnego połączonego pliku w swoim katalogu głównym (przestarzałe). Od wersji 7.9.0 kategorie i stałe, których nie zawiera żadne repozytorium, są plikami [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), do których przy starcie przenoszone są te z bazy. Zobacz [Konfiguracja w git](../repositories/config-as-code.html#roles-categories-and-constants), [Role](../repositories/roles.html), [Kategorie](../repositories/categories.html) i [Stałe](../repositories/constants.html).

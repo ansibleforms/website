@@ -14,8 +14,7 @@ translated_from: 1ffe59aff3b521820a721741cb193ae44b6a0b53
 
 ---
 
-これらのプロパティは **すべてのフォームの種類** に適用されます: `ansible`、 `awx`、 `aap`、 `ascender`、 `semaphore`、 `rundeck`、 `jenkins`、
-`workflow`、 `multistep` (非推奨)、 `subform` です。
+これらのプロパティは **すべてのフォームの種類** に適用されます: `ansible`、 `awx`、 `aap`、 `ascender`、 `semaphore`、 `rundeck`、 `jenkins`、 `workflow`、 `multistep` (非推奨)、 `subform` です。
 
 それ以外のプロパティは種類ごとに固有のもので、それぞれのフォームの種類のページで説明しています。
 

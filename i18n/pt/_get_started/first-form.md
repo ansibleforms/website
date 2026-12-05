@@ -98,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quando um repositório git tem **Usar para playbooks ?** ativado, os playbooks são executados a partir desse repositório:
-> faça commit de `hello.yaml` nesse repositório. Consulte [Designer e git](gui/designer-and-git.html).
+> Quando um repositório git tem **Usar para playbooks ?** ativado, os playbooks são executados a partir desse repositório: faça commit de `hello.yaml` nesse repositório. Consulte [Designer e git](gui/designer-and-git.html).
 
 ---
 
@@ -108,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Os formulários são ficheiros YAML na pasta de formulários. O Designer edita-os no navegador e verifica-os antes de guardar.
 
 1. Clique em **Designer** no menu superior e depois em **Formulários** no menu da esquerda.
-2. Clique no interruptor no canto superior direito (**Iniciar designer**). Bloqueia a configuração para que mais ninguém a edite ao
-   mesmo tempo e passa a mostrar **Bloqueado por mim**.
-3. Clique em **Novo ficheiro**, o primeiro botão da barra de ferramentas, e introduza o nome de ficheiro `hello-world.yaml`. O Designer adiciona-lhe
-   um formulário chamado `New Form`.
+2. Clique no interruptor no canto superior direito (**Iniciar designer**). Bloqueia a configuração para que mais ninguém a edite ao mesmo tempo e passa a mostrar **Bloqueado por mim**.
+3. Clique em **Novo ficheiro**, o primeiro botão da barra de ferramentas, e introduza o nome de ficheiro `hello-world.yaml`. O Designer adiciona-lhe um formulário chamado `New Form`.
 4. Substitua o YAML no editor por este formulário:
 
 ```yaml

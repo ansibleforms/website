@@ -21,8 +21,7 @@ Draw a workflow, and try it without running anything
 
 - **The `+` button** in the toolbar creates a workflow file, with an empty workflow to start from.
 - **YAML** shows the file as it is written. Comments and the order of the keys are kept by the other tabs too.
-- **Visual** draws each workflow of the file as a graph, with its name and description above it. A file with two workflows
-  shows both, one under the other.
+- **Visual** draws each workflow of the file as a graph, with its name and description above it. A file with two workflows shows both, one under the other.
 - **Preview** is a dry run of the workflow: see [Trying it out](#trying-it-out).
 
 Problems are listed above the graph, each with a link that opens the YAML on its line: a link to a node that does not exist, a loop, a playbook, inventory, credential, runner or repository that the designer does not know.
@@ -43,12 +42,8 @@ The graph reads from left to right, from **START** to the last nodes. Each node 
 
 A new node is added with a wizard: **New node on success**, **New node on failure** or **New node always** on an existing node, or START for a first one.
 
-1. **What it runs**: the node's identifier, **Runs** (what kind of node it is and, for a playbook node, where it runs)
-   and what it runs: a playbook or a template or job, a workflow, an approval's name and timeout, or a repository. See
-   [Where a node runs](#where-a-node-runs).
-2. **How it runs**: the run settings: for a playbook node the **Repository** its playbook runs from (with several
-   playbooks repositories; **This workflow's repository (name)** is the one the workflow file is in), the inventory, the credentials, the limit, the tags, the verbosity, check and diff mode,
-   the condition (**Runs when**) and **Values from** (see [the workflow file](file.html#run-settings)).
+1. **What it runs**: the node's identifier, **Runs** (what kind of node it is and, for a playbook node, where it runs) and what it runs: a playbook or a template or job, a workflow, an approval's name and timeout, or a repository. See [Where a node runs](#where-a-node-runs).
+2. **How it runs**: the run settings: for a playbook node the **Repository** its playbook runs from (with several playbooks repositories; **This workflow's repository (name)** is the one the workflow file is in), the inventory, the credentials, the limit, the tags, the verbosity, check and diff mode, the condition (**Runs when**) and **Values from** (see [the workflow file](file.html#run-settings)).
 3. **Where it goes**: the node it runs after, and on what.
 
 **Create** adds the node to the YAML.

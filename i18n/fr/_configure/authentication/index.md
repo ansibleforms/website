@@ -40,10 +40,8 @@ Les intégrations qui détiennent les tokens de leurs utilisateurs issus d'un fo
 
 La page de connexion a un formulaire nom d'utilisateur et mot de passe, plus un bouton par fournisseur d'authentification unique activé :
 
-- **Le nom d'utilisateur et le mot de passe** sont d'abord vérifiés auprès des utilisateurs locaux. L'annuaire n'est essayé que lorsqu'aucun utilisateur local ne porte ce nom et que LDAP
-  est activé. Un utilisateur local avec un mauvais mot de passe est refusé sans interroger LDAP.
-- **Les boutons Entra ID et OpenID** apparaissent sous **Se connecter** quand un tel fournisseur est activé. Ils envoient le navigateur vers
-  le fournisseur puis le ramènent ; aucun mot de passe n'atteint AnsibleForms.
+- **Le nom d'utilisateur et le mot de passe** sont d'abord vérifiés auprès des utilisateurs locaux. L'annuaire n'est essayé que lorsqu'aucun utilisateur local ne porte ce nom et que LDAP est activé. Un utilisateur local avec un mauvais mot de passe est refusé sans interroger LDAP.
+- **Les boutons Entra ID et OpenID** apparaissent sous **Se connecter** quand un tel fournisseur est activé. Ils envoient le navigateur vers le fournisseur puis le ramènent ; aucun mot de passe n'atteint AnsibleForms.
 
 Un seul fournisseur Entra ID et un seul fournisseur OIDC sont activés à la fois : en activer un désactive les autres du même type. Une connexion par nom d'utilisateur et mot de passe qui échoue affiche toujours le même message générique ; la raison se trouve dans le journal du serveur et le journal d'audit.
 

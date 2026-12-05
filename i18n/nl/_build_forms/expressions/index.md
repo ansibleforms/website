@@ -30,9 +30,7 @@ Het attribuut `expression` is beschikbaar op meerdere veldtypen:
 - `html`-veld - om de HTML-inhoud op te bouwen
 - `yaml`- en `list`-velden - om hun gegevens te vullen
 
-JavaScript-expressies worden geëvalueerd aan de **serverkant** (standaard) of aan de **clientkant**, zoals ingesteld met de veldeigenschap `runLocal`.
-Een `html`-veld, en de veldtypen `local`, `local_out` en `credential`, voeren hun expressie altijd uit in de browser, wat
-`runLocal` ook zegt.
+JavaScript-expressies worden geëvalueerd aan de **serverkant** (standaard) of aan de **clientkant**, zoals ingesteld met de veldeigenschap `runLocal`. Een `html`-veld, en de veldtypen `local`, `local_out` en `credential`, voeren hun expressie altijd uit in de browser, wat `runLocal` ook zegt.
 
 - **Aan de serverkant** (`runLocal: false`, de standaard) - vooraf gedefinieerde functies die gegevens ophalen uit API's, bestanden en databases.
 - **Aan de clientkant** (`runLocal: true`) - de code benut de volledige JavaScript-engine in de sandbox van de browser voor berekeningen, transformaties en bewerkingen.
@@ -43,12 +41,10 @@ Een `html`-veld, en de veldtypen `local`, `local_out` en `credential`, voeren hu
 
 Omdat expressies worden geëvalueerd met de JavaScript-functie `eval`, is code-injectie een mogelijk risico:
 
-- **Expressies aan de serverkant** gaan eerst door een sanitizer: elke aanroep moet een `fn.`- of `fnc.`-functie zijn, en meerdere regels,
-  `;`, template literals, `process.env` en de uitwegen uit `eval` (`import`, `require`, `constructor`, ...) worden geweigerd.
+- **Expressies aan de serverkant** gaan eerst door een sanitizer: elke aanroep moet een `fn.`- of `fnc.`-functie zijn, en meerdere regels, `;`, template literals, `process.env` en de uitwegen uit `eval` (`import`, `require`, `constructor`, ...) worden geweigerd.
 - **Expressies aan de clientkant** worden geëvalueerd in de sandbox van de browser en kunnen als veilig worden beschouwd.
 
-Hoe streng de sanitizer is, hangt af van
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
+Hoe streng de sanitizer is, hangt af van [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
 
 | Waarde | Expressies aan de serverkant |
 |---|---|

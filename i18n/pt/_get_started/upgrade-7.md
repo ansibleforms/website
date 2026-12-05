@@ -28,8 +28,7 @@ A versão 7 remove tudo o que a 6.x tinha descontinuado; corrija-o primeiro na 6
 Os formulários vivem apenas na pasta de formulários (`FORMS_FOLDER_PATH`) ou num repositório de formulários; a configuração base guarda as categorias, as funções e as constantes.
 
 - **Um ficheiro `forms.yaml`:** mude-lhe o nome para `config.yaml`. Na 6.5, a página de definições tem um botão **Convert forms.yaml to config.yaml** para isso.
-- **Uma secção `forms:` na configuração base:** a versão 7 rejeita-a. Mova cada formulário para o seu próprio ficheiro, por exemplo
-  arrastando-o para um ficheiro no designer da 6.5.
+- **Uma secção `forms:` na configuração base:** a versão 7 rejeita-a. Mova cada formulário para o seu próprio ficheiro, por exemplo arrastando-o para um ficheiro no designer da 6.5.
 - **Variáveis de ambiente:**
 
   | Removida | Use em vez disso |
@@ -58,10 +57,8 @@ Cada propriedade removida tem uma substituição direta:
 As importações de datasources e as suas páginas de administração foram removidas, tal como a coleção AnsibleForms do Galaxy, cujos módulos só serviam para elas.
 
 - As importações agendadas param e as tabelas de datasources são eliminadas: anote primeiro o que precisa.
-- Os esquemas de dados que uma importação preenchia são bases de dados próprias e mantêm-se. Um formulário que
-  os consulta através de uma credencial continua a funcionar.
-- Para manter esses dados atualizados, execute a importação como um playbook seu, por exemplo a partir de um
-  agendamento.
+- Os esquemas de dados que uma importação preenchia são bases de dados próprias e mantêm-se. Um formulário que os consulta através de uma credencial continua a funcionar.
+- Para manter esses dados atualizados, execute a importação como um playbook seu, por exemplo a partir de um agendamento.
 
 ### API v1
 
@@ -133,10 +130,7 @@ runners:
 O seed lê `RTE_TOKEN` do ambiente da aplicação. Consulte [Runners](runners.html) e [Runner AnsibleForms](rte/runner/).
 
 {: .warning }
-> **O mesmo contrato para a aplicação e para o runner** A aplicação resolve as credenciais de uma tarefa e entrega-as ao runner seladas para
-> esse runner, e ambos têm de falar o mesmo contrato: o 3 desde a 7.3.0, nos modos socket. Um runner de outro contrato é recusado:
-> mantenha o runner na versão da aplicação, e atualize os dois em conjunto. Um runner de uma versão 7 mais antiga continua a funcionar desde que o
-> contrato se mantenha (consulte [O contrato](rte/images.html#the-contract)).
+> **O mesmo contrato para a aplicação e para o runner** A aplicação resolve as credenciais de uma tarefa e entrega-as ao runner seladas para esse runner, e ambos têm de falar o mesmo contrato: o 3 desde a 7.3.0, nos modos socket. Um runner de outro contrato é recusado: mantenha o runner na versão da aplicação, e atualize os dois em conjunto. Um runner de uma versão 7 mais antiga continua a funcionar desde que o contrato se mantenha (consulte [O contrato](rte/images.html#the-contract)).
 
 
 ### O que contém a imagem do RTE
@@ -151,8 +145,7 @@ As imagens dos ambientes de execução existem em três camadas, cada uma constr
 
 Passar da 6.5 (ansible 12 com ansible-core 2.19) também muda o seguinte para os seus playbooks:
 
-- **ansible-core 2.21:** leia os [guias de migração](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
-  da 2.20 e da 2.21.
+- **ansible-core 2.21:** leia os [guias de migração](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) da 2.20 e da 2.21.
 - **Python 3.14:** as imagens dos ambientes de execução correm python 3.14.
 - **Já não há `boto`:** a antiga biblioteca `boto` 2 desapareceu. A coleção `amazon.aws` usa `boto3`, que está incluída.
 
@@ -168,11 +161,8 @@ Duas variáveis de ambiente pertencem agora ao runner e já não são lidas pela
 
 As imagens da aplicação e do RTE correm como o utilizador `node` (uid 1000) em vez de root, e a sua pasta pessoal é `/home/node`:
 
-- **Dê os volumes ao uid 1000, uma vez.** Para os volumes persistente e ssh, execute
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; para uma pasta do host, `sudo chown -R 1000:1000 <folder>`.
-  Em Kubernetes, defina `fsGroup: 1000`.
-- **Monte a pasta ssh em `/home/node/.ssh`**, e não em `/root/.ssh`. Se definiu
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) como `/root`, remova-a ou defina-a como `/home/node`.
+- **Dê os volumes ao uid 1000, uma vez.** Para os volumes persistente e ssh, execute `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; para uma pasta do host, `sudo chown -R 1000:1000 <folder>`. Em Kubernetes, defina `fsGroup: 1000`.
+- **Monte a pasta ssh em `/home/node/.ssh`**, e não em `/root/.ssh`. Se definiu [`HOME_PATH`](customization/paths.html#env_HOME_PATH) como `/root`, remova-a ou defina-a como `/home/node`.
 - **A sua própria imagem de RTE** construída sobre uma camada do RTE muda para `USER root` para as suas instalações e volta a `USER node` no fim.
 
 
@@ -180,10 +170,8 @@ As imagens da aplicação e do RTE correm como o utilizador `node` (uid 1000) em
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) passa a ter `enforce` como predefinição (6.5: `off`). Cada lançamento, a partir do navegador ou de `POST /api/v2/job`, é verificado contra as regras do formulário, e a tarefa executa as extravars e as credenciais que o servidor constrói a partir dos valores verificados.
 
-- **Quem chama a API REST tem de enviar `rawFormData`**, os valores brutos dos campos tal como o navegador os envia. Um lançamento só com
-  `extravars` é recusado, porque os seus valores não podem ser verificados.
-- **Para ver primeiro o que seria recusado**, defina `LAUNCH_VALIDATION=log` e leia os avisos no registo. `off` repõe o
-  comportamento da 6.5.
+- **Quem chama a API REST tem de enviar `rawFormData`**, os valores brutos dos campos tal como o navegador os envia. Um lançamento só com `extravars` é recusado, porque os seus valores não podem ser verificados.
+- **Para ver primeiro o que seria recusado**, defina `LAUNCH_VALIDATION=log` e leia os avisos no registo. `off` repõe o comportamento da 6.5.
 
 Consulte [Validação do lançamento](launch-validation/) para os detalhes.
 
@@ -198,10 +186,8 @@ Um playbook que lia uma destas com `lookup('env', ...)` tem de obter o valor de 
 
 Um utilizador com acesso às definições deixa de ter controlo total sobre quem é administrador e para onde vão as credenciais:
 
-- **Runners:** só a função admin adiciona, altera ou elimina um runner, porque um runner recebe as credenciais das tarefas
-  que executa. Os utilizadores com acesso às definições continuam a poder ver e testar runners.
-- **Contas e grupos de administrador:** só a função admin concede admin. Sem ela, um utilizador não pode colocar uma conta num grupo que a
-  função admin indique, nem alterar, repor ou eliminar uma conta de administrador ou um grupo desses.
+- **Runners:** só a função admin adiciona, altera ou elimina um runner, porque um runner recebe as credenciais das tarefas que executa. Os utilizadores com acesso às definições continuam a poder ver e testar runners.
+- **Contas e grupos de administrador:** só a função admin concede admin. Sem ela, um utilizador não pode colocar uma conta num grupo que a função admin indique, nem alterar, repor ou eliminar uma conta de administrador ou um grupo desses.
 - **Funções:** um designer sem a função admin não pode alterar as funções. Uma gravação ou um restauro cujas funções sejam diferentes é recusado.
 
 Dê a função admin a quem gere runners, administradores e funções.
@@ -223,8 +209,7 @@ Um token de API pedido com `?expiryDays=` dura no máximo [`API_TOKEN_MAX_DAYS`]
 O início de sessão com Entra ID (Azure AD) passa a usar OpenID Connect apenas contra o seu próprio tenant, e um utilizador de outro tenant não pode iniciar sessão. Um fornecedor sem ID de tenant, ou com `common`, `organizations` ou `consumers`, é recusado.
 
 - **Defina o ID do tenant** no fornecedor de SSO: o ID de diretório (tenant), um GUID, ou o domínio do tenant.
-- **Conceda as permissões do Graph:** o início de sessão pede `openid profile email User.Read GroupMember.Read.All`. Dê ao registo da
-  aplicação as permissões delegadas do Microsoft Graph `User.Read` e `GroupMember.Read.All`, com consentimento de administrador.
+- **Conceda as permissões do Graph:** o início de sessão pede `openid profile email User.Read GroupMember.Read.All`. Dê ao registo da aplicação as permissões delegadas do Microsoft Graph `User.Read` e `GroupMember.Read.All`, com consentimento de administrador.
 - **Prefira IDs de grupo nas funções:** indique um grupo como `azuread/<object id>` (`entraid/<object id>` a partir da 7.3.0) em vez de pelo seu nome a apresentar.
 
 Consulte [Entra ID](authentication/entra-id.html) para a configuração.
@@ -241,8 +226,7 @@ Uma exceção não tratada passa a terminar o processo, registada com o nível `
 
 Mais duas coisas desaparecem na 7, sem nada a fazer na 6.5:
 
-- **Ligações AWX e AAP:** a tabela `awx`, `/api/v2/awx` e a página A.A.P. desapareceram. A atualização move cada ligação AWX ou
-  AAP para **Ligações → Runners**, como um runner do tipo `awx`, e os formulários com `awx:` continuam a funcionar.
+- **Ligações AWX e AAP:** a tabela `awx`, `/api/v2/awx` e a página A.A.P. desapareceram. A atualização move cada ligação AWX ou AAP para **Ligações → Runners**, como um runner do tipo `awx`, e os formulários com `awx:` continuam a funcionar.
 - **`NAV_HOME_LABEL` e `NAV_HOME_ICON`:** deixam de ser lidas. A primeira ligação do cabeçalho é sempre Formulários.
 
 ### Descontinuado na 7, removido na 8

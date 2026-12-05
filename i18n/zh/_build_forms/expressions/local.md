@@ -98,8 +98,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-当第一个参数不是数组时，本地函数返回默认值。而服务器函数 `fn.fnGetNumberedName`
-则会报错失败。
+当第一个参数不是数组时，本地函数返回默认值。而服务器函数 `fn.fnGetNumberedName` 则会报错失败。
 
 ---
 

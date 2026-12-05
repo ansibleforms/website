@@ -30,5 +30,4 @@ translated_from: e299ab0a4ffb1c12441a3b3fec6eaaef4a19de79
 | [HTTPS](https.html) | TLS を終端する場所、アプリケーションからの HTTPS の提供、サンプル証明書の置き換え |
 | [シークレットと暗号化](secrets.html) | `ENCRYPTION_SECRET` 、 `ACCESS_TOKEN_SECRET` 、トークンの有効期間 |
 
-関連ページ：サインイン方法については [認証](../authentication/) 、すべての起動をサーバー側で確認する [起動時の検証](../launch-validation/) 、
-そして [セキュリティの変数](../customization/security.html) 。
+関連ページ：サインイン方法については [認証](../authentication/) 、すべての起動をサーバー側で確認する [起動時の検証](../launch-validation/) 、そして [セキュリティの変数](../customization/security.html) 。

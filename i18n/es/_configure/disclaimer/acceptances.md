@@ -35,7 +35,6 @@ Cada aceptación se registra con el usuario y la versión, y la pestaña **Acept
 
 Desde la 7.3.0 se puede pedir a los usuarios que elijas que vuelvan a aceptar una versión, sin pedírselo a todos.
 
-**Volver a pedir**, en el menú de una fila o sobre las filas marcadas en la lista, borra esas aceptaciones tras una confirmación: esos
-usuarios vuelven a ver el aviso legal en su siguiente petición, sin tener que iniciar sesión de nuevo. La lista también se puede exportar, como cualquier tabla.
+**Volver a pedir**, en el menú de una fila o sobre las filas marcadas en la lista, borra esas aceptaciones tras una confirmación: esos usuarios vuelven a ver el aviso legal en su siguiente petición, sin tener que iniciar sesión de nuevo. La lista también se puede exportar, como cualquier tabla.
 
 El [registro de auditoría](../production/logs.html#audit-trail) también guarda cada aceptación, cada rechazo y cada cambio del aviso legal.

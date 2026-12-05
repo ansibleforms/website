@@ -20,9 +20,7 @@ Fill in and launch forms through a conversation
 
 For administrators who switch it on, and the users who chat with it: fill in and launch forms through a conversation.
 
-A chat button on every page opens an
-assistant that finds the right form, asks for missing information, offers the form's own
-choices as buttons, and shows a summary with a **Launch** button. A job starts only when the user clicks it.
+A chat button on every page opens an assistant that finds the right form, asks for missing information, offers the form's own choices as buttons, and shows a summary with a **Launch** button. A job starts only when the user clicks it.
 
 ---
 
@@ -42,8 +40,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **Model calls come from the server**, never the browser, so the API key stays on the server
-  (see [Providers](providers.html)).
+- **Model calls come from the server**, never the browser, so the API key stays on the server (see [Providers](providers.html)).
 - **The model cannot launch anything.** It prepares a one-time summary; Launch re-checks it before running.
 - **The user chooses the targets.** Choices and required names come from the user, never from the model.
 - **Typing "yes" or "launch" does nothing.** Only the button launches a job.

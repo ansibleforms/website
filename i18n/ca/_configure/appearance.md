@@ -19,12 +19,9 @@ Els valors predeterminats, el nom, el logotip, la icona del navegador, els enlla
 
 ---
 
-Per a administradors: dona a la instància el teu propi aspecte, a **Configuració > Aparença**, amb l'opció de rol `showSettings`.
-L'opció de rol `showAppearanceSettings` tota sola també obre aquestes pàgines, anuncis inclosos, sense la resta de la configuració.
+Per a administradors: dona a la instància el teu propi aspecte, a **Configuració > Aparença**, amb l'opció de rol `showSettings`. L'opció de rol `showAppearanceSettings` tota sola també obre aquestes pàgines, anuncis inclosos, sense la resta de la configuració.
 
-Les pàgines d'aquest grup són **Valors predeterminats**, **Nom**, **Logotip**, **Icona**, **Enllaços**, **Etiquetes** i **Anuncis**;
-els anuncis tenen una pàgina pròpia, [Anuncis](announcements.html). Un valor predeterminat, un nom, un enllaç o una etiqueta que es desa
-es mostra a l'instant a tots els navegadors oberts.
+Les pàgines d'aquest grup són **Valors predeterminats**, **Nom**, **Logotip**, **Icona**, **Enllaços**, **Etiquetes** i **Anuncis**; els anuncis tenen una pàgina pròpia, [Anuncis](announcements.html). Un valor predeterminat, un nom, un enllaç o una etiqueta que es desa es mostra a l'instant a tots els navegadors oberts.
 
 ---
 

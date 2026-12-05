@@ -116,10 +116,8 @@ La carpeta ja ha d'existir a la branca: l'app no la crea, així que primer feu-n
 
 Des de la 7.9.0 un repositori desactivat conserva els seus ajustos i la seva còpia de treball, però l'aplicació ni en fa pull ni el llegeix. Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final de la seva pestanya **Detalls**, escrit amb **Desa**. Mentre és desactivat:
 
-- no se'n fa pull: ni segons la seva programació, ni en arrencar, ni amb **Pull de tots**, i un **Pull**, **Push** o **Restableix** seu es rebutja,
-  amb `The repository '<name>' is disabled`;
-- no se'n llegeix res: els seus formularis, playbooks, inventaris, workflows, rols, categories, constants, entorns d'execució i els
-  objectes dels seus tipus d'ús queden fora, com si no hi fos;
+- no se'n fa pull: ni segons la seva programació, ni en arrencar, ni amb **Pull de tots**, i un **Pull**, **Push** o **Restableix** seu es rebutja, amb `The repository '<name>' is disabled`;
+- no se'n llegeix res: els seus formularis, playbooks, inventaris, workflows, rols, categories, constants, entorns d'execució i els objectes dels seus tipus d'ús queden fora, com si no hi fos;
 - no s'hi desa res: un desat del Dissenyador o d'un objecte que conté es rebutja, i ho diu.
 
 Quan es torna a activar, se'n fa pull a l'instant en segon pla, o es clona si no s'havia clonat mai. Un repositori afegit desactivat no es clona fins que s'activa.

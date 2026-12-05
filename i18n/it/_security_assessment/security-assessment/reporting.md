@@ -21,9 +21,7 @@ Come segnalare in privato un problema di sicurezza, e cosa succede dopo
 AnsibleForms custodisce credenziali e token di vault, quindi non segnalare mai un problema di sicurezza in una issue pubblica:
 
 1. Apri **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: un advisory privato visibile solo ai maintainer.
-2. Se quella pagina non è disponibile per te, apri una normale issue che dica soltanto che hai una segnalazione di sicurezza e chieda
-   un canale privato: nessun dettaglio, nessun modo per riprodurlo, nessun numero di versione. Un maintainer apre un advisory privato e
-   ti invita.
+2. Se quella pagina non è disponibile per te, apri una normale issue che dica soltanto che hai una segnalazione di sicurezza e chieda un canale privato: nessun dettaglio, nessun modo per riprodurlo, nessun numero di versione. Un maintainer apre un advisory privato e ti invita.
 
 La policy completa è il [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) del repository.
 

@@ -20,8 +20,7 @@ Functies aan de serverkant voor datums, netwerken, bestanden, SSH en genummerde 
 De volgende voorbeelden draaien met de veldeigenschap `runLocal: false` (standaard).  
 Ze worden aan de serverkant geëvalueerd.
 
-Omdat het evalueren van code op de server een beveiligingsrisico is, wordt de expressie opgeschoond en beperkt tot de functies die
-met AnsibleForms worden meegeleverd en de [functies die je zelf toevoegt](#your-own-functions).  
+Omdat het evalueren van code op de server een beveiligingsrisico is, wordt de expressie opgeschoond en beperkt tot de functies die met AnsibleForms worden meegeleverd en de [functies die je zelf toevoegt](#your-own-functions).  
 Expressies aan de serverkant zijn bedoeld om informatie op te halen uit gegevensbronnen zoals bestanden, REST API's en SSH-commando's.
 
 {: .important }
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-De pagina wordt opgehaald onder [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) en
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), net als bij de REST-functies. Anders dan die negeert ze
-`REST_IGNORE_CERTS` en `REST_TIMEOUT_SECONDS`: ze controleert altijd het certificaat en wacht hooguit 30 seconden.
+De pagina wordt opgehaald onder [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) en [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), net als bij de REST-functies. Anders dan die negeert ze `REST_IGNORE_CERTS` en `REST_TIMEOUT_SECONDS`: ze controleert altijd het certificaat en wacht hooguit 30 seconden.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Op de server mislukt `fn.fnGetNumberedName` met een fout wanneer het eerste argument geen array is. De lokale expressie
-(zonder `fn.`) geeft in dat geval de standaardwaarde terug.
+Op de server mislukt `fn.fnGetNumberedName` met een fout wanneer het eerste argument geen array is. De lokale expressie (zonder `fn.`) geeft in dat geval de standaardwaarde terug.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-Op dezelfde manier bevat `jq.custom.definitions` je eigen jq-definities. Die worden vóór elke jq-query gezet die de
-server uitvoert, zodat de [jq-query's](jq.html) van elke functie ze kunnen gebruiken.
+Op dezelfde manier bevat `jq.custom.definitions` je eigen jq-definities. Die worden vóór elke jq-query gezet die de server uitvoert, zodat de [jq-query's](jq.html) van elke functie ze kunnen gebruiken.
 
 Koppel in een container beide bestanden over die in de image heen, en herstart; ze worden gelezen wanneer de server start:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Een eigen functie draait binnen het serverproces, met de rechten daarvan, telkens als een expressie haar aanroept. De
-> [sanitizer](index.html#security-concerns) controleert dat de expressie alleen `fn.`- en `fnc.`-functies aanroept; wat een
-> functie met haar argumenten doet, is jouw verantwoordelijkheid.
+> Een eigen functie draait binnen het serverproces, met de rechten daarvan, telkens als een expressie haar aanroept. De [sanitizer](index.html#security-concerns) controleert dat de expressie alleen `fn.`- en `fnc.`-functies aanroept; wat een functie met haar argumenten doet, is jouw verantwoordelijkheid.

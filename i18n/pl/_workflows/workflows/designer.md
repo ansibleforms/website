@@ -22,8 +22,7 @@ Narysuj workflow i wypróbuj go, niczego nie uruchamiając
 
 - **Przycisk `+`** na pasku narzędzi tworzy plik workflow z pustym workflow na początek.
 - **YAML** pokazuje plik w takiej postaci, w jakiej jest zapisany. Komentarze i kolejność kluczy są zachowywane także przez pozostałe karty.
-- **Wizualny** rysuje każdy workflow z pliku jako graf, z nazwą i opisem nad nim. Plik z dwoma workflow
-  pokazuje oba, jeden pod drugim.
+- **Wizualny** rysuje każdy workflow z pliku jako graf, z nazwą i opisem nad nim. Plik z dwoma workflow pokazuje oba, jeden pod drugim.
 - **Podgląd** to próbne uruchomienie workflow: zobacz [Wypróbowanie](#trying-it-out).
 
 Problemy są wymienione nad grafem, każdy z linkiem otwierającym YAML w odpowiednim wierszu: połączenie do węzła, który nie istnieje, pętla, playbook, inwentarz, poświadczenie, runner lub repozytorium, których projektant nie zna.
@@ -44,12 +43,8 @@ Graf czyta się od lewej do prawej, od **START** do ostatnich węzłów. Każdy 
 
 Nowy węzeł dodaje się kreatorem: **Nowy węzeł przy sukcesie**, **Nowy węzeł przy błędzie** lub **Nowy węzeł zawsze** na istniejącym węźle albo START dla pierwszego.
 
-1. **Co uruchamia**: identyfikator węzła, **Uruchamia** (jakiego rodzaju jest węzeł i, dla węzła playbooka, gdzie działa)
-   oraz to, co uruchamia: playbook albo szablon lub zadanie, workflow, nazwę i limit czasu zatwierdzenia albo repozytorium. Zobacz
-   [Gdzie działa węzeł](#where-a-node-runs).
-2. **Jak działa**: ustawienia uruchamiania: dla węzła playbooka **Repozytorium**, z którego działa jego playbook (przy
-   kilku repozytoriach playbooków; **Repozytorium tego workflow (name)** to to, w którym jest plik workflowu), inwentarz, poświadczenia, limit, tagi, szczegółowość,
-   tryb check i diff, warunek (**Działa, gdy**) oraz **Wartości z** (zobacz [plik workflow](file.html#run-settings)).
+1. **Co uruchamia**: identyfikator węzła, **Uruchamia** (jakiego rodzaju jest węzeł i, dla węzła playbooka, gdzie działa) oraz to, co uruchamia: playbook albo szablon lub zadanie, workflow, nazwę i limit czasu zatwierdzenia albo repozytorium. Zobacz [Gdzie działa węzeł](#where-a-node-runs).
+2. **Jak działa**: ustawienia uruchamiania: dla węzła playbooka **Repozytorium**, z którego działa jego playbook (przy kilku repozytoriach playbooków; **Repozytorium tego workflow (name)** to to, w którym jest plik workflowu), inwentarz, poświadczenia, limit, tagi, szczegółowość, tryb check i diff, warunek (**Działa, gdy**) oraz **Wartości z** (zobacz [plik workflow](file.html#run-settings)).
 3. **Dokąd prowadzi**: węzeł, po którym się uruchamia, i w jakiej sytuacji.
 
 **Utwórz** dodaje węzeł do YAML.

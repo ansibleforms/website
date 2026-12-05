@@ -26,12 +26,9 @@ AnsibleForms wird über Umgebungsvariablen eingestellt, ob es mit Docker Compose
 
 Der Server liest jede Variable aus der ersten dieser Quellen, die sie setzt; ein weiter oben stehender Wert gewinnt also immer:
 
-1. **Die Prozessumgebung**: `environment:` und `env_file:` in docker-compose (die `.env` des Projekts wird so übergeben),
-   `env` und `envFrom` auf Kubernetes oder die Shell, die `node` startet.
-2. **`persistent/.env`**, die Datei, die die Einstellungsseiten schreiben (`data/.env` im docker-compose-Projekt, ein anderer Pfad mit
-   `MANAGED_ENV_PATH`). Sie wird bei jedem Start gelesen, auch in Produktion, und überschreibt nie eine bereits gesetzte Variable.
-3. **`server/.env.<NODE_ENV>`**, zum Beispiel `.env.development`. Wird nur gelesen, wenn `NODE_ENV` nicht `production` ist (oder mit
-   `FORCE_DOTENV=1`), in der Praxis beim Betrieb [aus dem Quellcode](../installation/from-source.html) im Entwicklungsmodus.
+1. **Die Prozessumgebung**: `environment:` und `env_file:` in docker-compose (die `.env` des Projekts wird so übergeben), `env` und `envFrom` auf Kubernetes oder die Shell, die `node` startet.
+2. **`persistent/.env`**, die Datei, die die Einstellungsseiten schreiben (`data/.env` im docker-compose-Projekt, ein anderer Pfad mit `MANAGED_ENV_PATH`). Sie wird bei jedem Start gelesen, auch in Produktion, und überschreibt nie eine bereits gesetzte Variable.
+3. **`server/.env.<NODE_ENV>`**, zum Beispiel `.env.development`. Wird nur gelesen, wenn `NODE_ENV` nicht `production` ist (oder mit `FORCE_DOTENV=1`), in der Praxis beim Betrieb [aus dem Quellcode](../installation/from-source.html) im Entwicklungsmodus.
 4. **Der integrierte Standardwert**, in den Tabellen jeder Gruppe angegeben.
 
 Die Einstellungsseiten unter **Einstellungen > Allgemein** zeigen den geltenden Wert und speichern Änderungen in `persistent/.env`. Viele Variablen gelten, sobald sie gespeichert sind; die übrigen werden gespeichert, brauchen aber einen Neustart, und die Seite listet sie nach dem Speichern auf. Eine in der Prozessumgebung gesetzte Variable lässt sich dort nicht ändern: Die Seite zeigt sie als *In der Umgebung gesetzt und hier nicht änderbar.* Einige Variablen, etwa `ENCRYPTION_SECRET` und `ACCESS_TOKEN_SECRET`, können nie über die Seite geändert werden.

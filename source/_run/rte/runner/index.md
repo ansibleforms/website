@@ -61,12 +61,9 @@ The container engine is yours: Docker or Podman on the host, or your Kubernetes 
 
 The controller hands each job to one of its runners, with the playbook's files and the job's credentials sealed for it.
 
-1. **The job's container** : the runner starts a container of the job's image (see [An image per job](#an-image-per-job)), and
-   writes the job on its stdin: its files, extra vars and secrets
-2. **The run** : in that container the runner's own binary runs the playbook with the image's ansible-core, with its inventory,
-   credentials, limit and extra vars
-3. **The output** : the job's output, events and end come back as numbered lines, which the runner reads as the container's logs and
-   sends to the controller, its secrets masked
+1. **The job's container** : the runner starts a container of the job's image (see [An image per job](#an-image-per-job)), and writes the job on its stdin: its files, extra vars and secrets
+2. **The run** : in that container the runner's own binary runs the playbook with the image's ansible-core, with its inventory, credentials, limit and extra vars
+3. **The output** : the job's output, events and end come back as numbered lines, which the runner reads as the container's logs and sends to the controller, its secrets masked
 4. **The end** : the container is removed once the job ends. An abort stops the container
 
 Nothing is shared on the network or on a disk between the runner and its jobs. A restarted runner finds its jobs' containers and reads on where it stopped, and what the controller did not store yet is sent again after a reconnect.
@@ -117,17 +114,10 @@ A job runs in the image of a runtime environment, `RTE_IMAGE` unless its form or
 
 The runner runs code that form authors wrote, so it is built to hold as little as possible:
 
-* **Its token only** : the runner holds no database credentials and no `ENCRYPTION_SECRET`. It takes no call but the controller's
-  socket, with its token, and has no users, no login and no web pages. Over the socket it can only run the jobs the controller sends
-  it, report on them and ask for their files: it cannot create a job, read another job or hand out credentials
-* **Sealed secrets** : the runner never reads the credentials table nor a secret store. It gets the secrets of the jobs it runs,
-  sealed for its token and that job id only, so a bundle meant for another runner or another job does not open, and a changed byte
-  is refused
-* **A checked connection** : outbound, the runner checks the controller's certificate. Inbound over HTTPS, the controller pins the
-  runner's own certificate when it joins, and dials it only when it presents that one (see [Modes](../modes.html#inbound)). An inbound
-  runner over plain HTTP belongs on a private network, such as the Docker Compose project's
-* **No templates from users** : {% raw %}a form value that holds `{{`, `{%` or `{#` reaches the playbook as an unsafe string{% endraw %}
-  that ansible never templates, unless the form sets `allowJinjaInExtravars`, and no shell ever runs the command line
+* **Its token only** : the runner holds no database credentials and no `ENCRYPTION_SECRET`. It takes no call but the controller's socket, with its token, and has no users, no login and no web pages. Over the socket it can only run the jobs the controller sends it, report on them and ask for their files: it cannot create a job, read another job or hand out credentials
+* **Sealed secrets** : the runner never reads the credentials table nor a secret store. It gets the secrets of the jobs it runs, sealed for its token and that job id only, so a bundle meant for another runner or another job does not open, and a changed byte is refused
+* **A checked connection** : outbound, the runner checks the controller's certificate. Inbound over HTTPS, the controller pins the runner's own certificate when it joins, and dials it only when it presents that one (see [Modes](../modes.html#inbound)). An inbound runner over plain HTTP belongs on a private network, such as the Docker Compose project's
+* **No templates from users** : {% raw %}a form value that holds `{{`, `{%` or `{#` reaches the playbook as an unsafe string{% endraw %} that ansible never templates, unless the form sets `allowJinjaInExtravars`, and no shell ever runs the command line
 * **Not root** : the runner and its jobs run as uid 1000, so a playbook can do what that user can in its container, and no more
 
 Treat its container, the engine socket it holds, its images and its environment with the same care as the controller's.

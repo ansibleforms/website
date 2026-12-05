@@ -22,8 +22,7 @@ Lassen Sie Verzeichnisbenutzer sich mit ihrem eigenen Passwort anmelden, und geb
 AnsibleForms verbindet sich mit einem Bind-Konto mit dem Verzeichnis, sucht den Benutzer und bindet sich dann als dieser Benutzer, um das Passwort zu prüfen:
 
 1. Der Benutzer meldet sich mit Benutzername und Passwort an. Hat kein **lokaler** Benutzer diesen Namen, wird LDAP versucht.
-2. AnsibleForms bindet sich mit dem Bind-Konto aus den Anmeldedaten des Verzeichnisses und durchsucht **Search Base** nach einem Eintrag, dessen
-   **Benutzername-Attribut** dem Benutzernamen entspricht.
+2. AnsibleForms bindet sich mit dem Bind-Konto aus den Anmeldedaten des Verzeichnisses und durchsucht **Search Base** nach einem Eintrag, dessen **Benutzername-Attribut** dem Benutzernamen entspricht.
 3. Es bindet sich als der gefundene Eintrag, mit dem eingegebenen Passwort.
 4. Die Gruppen werden aus dem Eintrag (oder aus einer Gruppensuche) gelesen, gefiltert und mit dem Präfix `ldap/` versehen.
 
@@ -94,12 +93,8 @@ Ein bereits vergebener Name erhält `-2`, `-3` und so weiter. Ein Verzeichnis au
 
 Die Gruppen kommen aus einer von zwei Quellen, und das **Gruppen-Attribut** entscheidet, welche verwendet wird:
 
-- **Ein Attribut des Benutzereintrags**, meist `memberOf`. Das ist die übliche Einrichtung für Active Directory und für
-  OpenLDAP mit dem Overlay `memberof`.
-- **Eine Gruppensuche**, für Verzeichnisse ohne `memberOf`. Sie läuft nur, wenn **Gruppen-Search-Base** und **Gruppenklasse**
-  beide gesetzt sind: AnsibleForms sucht dann nach Gruppen dieser Klasse, deren **Gruppenmitglied-Attribut** das
-  **Benutzerattribut für Gruppenmitglied** des Benutzers enthält, und speichert das Ergebnis im Attribut `groups`. Setzen Sie **Gruppen-Attribut** auf `groups`,
-  um es zu verwenden.
+- **Ein Attribut des Benutzereintrags**, meist `memberOf`. Das ist die übliche Einrichtung für Active Directory und für OpenLDAP mit dem Overlay `memberof`.
+- **Eine Gruppensuche**, für Verzeichnisse ohne `memberOf`. Sie läuft nur, wenn **Gruppen-Search-Base** und **Gruppenklasse** beide gesetzt sind: AnsibleForms sucht dann nach Gruppen dieser Klasse, deren **Gruppenmitglied-Attribut** das **Benutzerattribut für Gruppenmitglied** des Benutzers enthält, und speichert das Ergebnis im Attribut `groups`. Setzen Sie **Gruppen-Attribut** auf `groups`, um es zu verwenden.
 
 {: .note }
 > Mit dem **Gruppen-Attribut** `memberOf` läuft eine konfigurierte Gruppensuche zwar, ihr Ergebnis wird aber nicht für die Rollen verwendet.
@@ -216,10 +211,8 @@ Die meisten LDAP-Probleme lassen sich auf eine dieser Ursachen zurückführen:
 - **Ein lokaler Benutzer mit demselben Namen.** Lokale Benutzer werden zuerst geprüft, daher wird das Verzeichnis für diesen Namen nie gefragt.
 - **Keine Gruppen oder die falschen.** Das Gruppen-Attribut muss existieren (`groups` mit einer Gruppensuche); `memberOf` überspringt Verschachtelungen.
 - **Gruppennamen, die nicht passen.** Verwenden Sie `ldap/<CN>` in derselben Schreibweise, und prüfen Sie, dass der Gruppenfilter die Gruppe behält.
-- **Gruppen-DNs, die nicht mit einem CN beginnen.** Nur der erste Wert `CN=` wird als Gruppenname verwendet, daher muss jeder Gruppen-DN
-  mit `CN=` (oder `cn=`) beginnen.
+- **Gruppen-DNs, die nicht mit einem CN beginnen.** Nur der erste Wert `CN=` wird als Gruppenname verwendet, daher muss jeder Gruppen-DN mit `CN=` (oder `cn=`) beginnen.
 - **Zertifikate.** TLS braucht beide Zertifikatsfelder der Anmeldedaten und einen passenden Servernamen; Zertifikate ignorieren ist nur zum Testen gedacht.
-- **Einstellungen, die sich nicht speichern lassen.** Stammt ein Verzeichnis aus dem [Config-Seed](../seed/managed-objects.html), ist seine Seite
-  schreibgeschützt: Ändern Sie stattdessen die Seed-Datei.
+- **Einstellungen, die sich nicht speichern lassen.** Stammt ein Verzeichnis aus dem [Config-Seed](../seed/managed-objects.html), ist seine Seite schreibgeschützt: Ändern Sie stattdessen die Seed-Datei.
 
 Eine fehlgeschlagene Anmeldung zeigt eine allgemeine Meldung. Der Grund wird vom Server protokolliert und im Audit-Protokoll festgehalten, und bei Active Directory wird er aus dem Code des Verzeichnisses übersetzt, z. B. `Wrong password`, `Account locked` oder `Password expired`.

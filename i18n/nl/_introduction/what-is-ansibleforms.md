@@ -18,11 +18,9 @@ Selfserviceformulieren voor Ansible, AWX, Ascender, Semaphore, Rundeck…
 
 ## Wat het doet
 
-AnsibleForms zet een webformulier voor een playbook, een workflow, of een template of job op AWX, AAP, Ascender, Semaphore, Rundeck
-of Jenkins, zodat mensen automatisering kunnen uitvoeren zonder de commandoregel.
+AnsibleForms zet een webformulier voor een playbook, een workflow, of een template of job op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins, zodat mensen automatisering kunnen uitvoeren zonder de commandoregel.
 
-Een formulier verzamelt de invoer, controleert die, giet haar in extravars en start de job. De gegevens in een formulier kunnen uit databases,
-REST API's, bestanden en andere velden komen, en elke start wordt met zijn uitvoer vastgelegd in de jobgeschiedenis.
+Een formulier verzamelt de invoer, controleert die, giet haar in extravars en start de job. De gegevens in een formulier kunnen uit databases, REST API's, bestanden en andere velden komen, en elke start wordt met zijn uitvoer vastgelegd in de jobgeschiedenis.
 
 ---
 
@@ -55,8 +53,7 @@ Een **survey** volstaat als:
 * de jobs goedkeuringspunten, planning, of een workflow nodig hebben die playbooks, templates en goedkeuringen vanuit één formulier aan elkaar rijgt
 * de gebruikers AWX helemaal niet moeten zien, of je ook playbooks zonder AWX draait
 
-AnsibleForms start templates van AWX, AAP en Ascender, dus de twee werken samen: de formulieren verzamelen en vormen de invoer, en
-AWX blijft de jobs draaien.
+AnsibleForms start templates van AWX, AAP en Ascender, dus de twee werken samen: de formulieren verzamelen en vormen de invoer, en AWX blijft de jobs draaien.
 
 ---
 

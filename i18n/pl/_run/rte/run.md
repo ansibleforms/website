@@ -113,8 +113,7 @@ Diagram pokazuje jedno gniazdo na runner, niezależnie od tego, która strona je
 
 * **Serwer** : ten sam serwer Node.js co kontroler, uruchomiony z `AF_ROLE=rte` (ustawionym w obrazie) pod `tini`
 * **Pominięte** : interfejs WWW, logowanie, harmonogram, worker i wszystkie moduły bazy danych, których ta rola nie ładuje
-* **Na czym nasłuchuje** : na swoim `PORT` (`8000`): `/live` i `/ready` dla sond oraz `/metrics` dla Prometheus, a w trybie przychodzącym gniazdo,
-  z którym łączy się kontroler, `/rte/v1/socket`. Runner wychodzący nie przyjmuje żadnego połączenia od kontrolera
+* **Na czym nasłuchuje** : na swoim `PORT` (`8000`): `/live` i `/ready` dla sond oraz `/metrics` dla Prometheus, a w trybie przychodzącym gniazdo, z którym łączy się kontroler, `/rte/v1/socket`. Runner wychodzący nie przyjmuje żadnego połączenia od kontrolera
 * **Python i ansible** : dostarczane przez wybraną warstwę obrazu (zobacz [Obrazy RTE](images.html#the-rte-images))
 * **Użytkownik** : serwer i każdy playbook działają jako `node` (uid 1000), nigdy jako root
 
@@ -130,32 +129,14 @@ Runner niczego nie klonuje: repozytorium dociera do niego w plikach zadania lub 
 
 **Życie zadania.** Poniższe numery to numery z diagramu, dla formularza playbooka uruchomionego z przeglądarki lub przez API:
 
-1. **Uruchomienie** : kontroler sprawdza formularz i jego wartości, buduje extravars i zapisuje zadanie ze statusem `running`. Formularz z
-   [zatwierdzeniem](../forms/approval.html) zatrzymuje się tutaj, dopóki zatwierdzający go nie zaakceptuje, i wcześniej nie trafia do żadnego runnera
-2. **Wybór runnera** : kontroler bierze runner, który formularz wskazuje przez `runner: <name>`, a w przeciwnym razie domyślny runner AnsibleForms, i zapisuje jego
-   nazwę w zadaniu. Rozwiązuje poświadczenia zadania z bazy danych lub [magazynu sekretów](../secret-stores/), jego login ansible i
-   hasło vault, i pieczętuje je algorytmem AES-256-GCM kluczem wyprowadzonym z tokenu tego runnera i id zadania
-3. **Przekazanie** : węzeł kontrolera, który trzyma gniazdo runnera, wysyła mu zadanie: extravars, opcje formularza, zapieczętowane sekrety i
-   hashe plików zadania. Zadanie może uruchomić dowolny węzeł kontrolera; ten, który trzyma gniazdo, wysyła je w ciągu dwóch sekund. Pełny runner
-   albo niepołączony sprawia, że zadanie czeka, do [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
-4. **Przejęcie** : runner odpowiada `claimed` albo `refused`, gdy jest pełny, się zatrzymuje, nie może otworzyć sekretów lub zadanie przychodzi z innym
-   [kontraktem](images.html#the-contract) niż jego własny. Przy `RTE_FILES=transfer` bierze playbooki i inwentarze ze swojej
-   pamięci podręcznej według hasha, prosi kontroler o hash, którego nie ma, i rozpakowuje je w osobnym folderze zadania
-5. **Start** : w folderze playbooka (plus `playbookSubPath` formularza, który musi istnieć) zapisuje dwa pliki: `extravars_<id>.json`
-   z wartościami formularza i poświadczeniami oraz ukryty plik z loginem ansible. Następnie uruchamia `ansible-playbook` jako własny proces
-   potomny, bez powłoki, we własnej grupie procesów, z `-e @` tymi plikami, jednym `-i` na każdy inwentarz oraz tagami, limitem, check,
-   diff i szczegółowością formularza. Hasło vault trafia przez stdin, nigdy do pliku ani do wiersza poleceń, a proces działa jako
-   `node` z odfiltrowanym środowiskiem (zobacz niżej)
-6. **Wykonanie** : playbook łączy się z zarządzanymi hostami z kontenera runnera, przez ssh z kluczem i `known_hosts` z
-   `/home/node/.ssh`, z `sshpass` dla logowania hasłem, albo przez API wywoływane przez jego moduły. To runner, a nie kontroler, musi do nich docierać
-7. **Wynik i zakończenie** : runner grupuje stdout i stderr co pół sekundy lub co 64 KB, z zamaskowanymi poświadczeniami, i numeruje każdą
-   paczkę. Każdy element zapisuje w spoolu zadania na swoim dysku, zanim go wyśle: wynik, zdarzenia, dziennik zadania z
-   `.joblogs/job_log_<id>.log` (co 2 sekundy), start i zakończenie z końcowym statusem (`success`, `failed` lub `aborted`). Kontroler
-   zapisuje każdy element raz i potwierdza go, a runner usuwa spool, gdy zakończenie zostanie zapisane. Po przekroczeniu
-   [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bajtów na strumieniu (domyślnie 50 MB) nie wysyła już nic, a
-   playbook działa dalej. Następnie kontroler wysyła [powiadomienia](../forms/notifications.html) formularza
-8. **Śledzenie** : przeglądarka nigdy nie komunikuje się z runnerem: strona formularza co 2 sekundy ponownie odczytuje zadanie przez kontroler, a strona Zadania
-   śledzi je na żywo, w miarę jak kontroler zapisuje kolejne elementy
+1. **Uruchomienie** : kontroler sprawdza formularz i jego wartości, buduje extravars i zapisuje zadanie ze statusem `running`. Formularz z [zatwierdzeniem](../forms/approval.html) zatrzymuje się tutaj, dopóki zatwierdzający go nie zaakceptuje, i wcześniej nie trafia do żadnego runnera
+2. **Wybór runnera** : kontroler bierze runner, który formularz wskazuje przez `runner: <name>`, a w przeciwnym razie domyślny runner AnsibleForms, i zapisuje jego nazwę w zadaniu. Rozwiązuje poświadczenia zadania z bazy danych lub [magazynu sekretów](../secret-stores/), jego login ansible i hasło vault, i pieczętuje je algorytmem AES-256-GCM kluczem wyprowadzonym z tokenu tego runnera i id zadania
+3. **Przekazanie** : węzeł kontrolera, który trzyma gniazdo runnera, wysyła mu zadanie: extravars, opcje formularza, zapieczętowane sekrety i hashe plików zadania. Zadanie może uruchomić dowolny węzeł kontrolera; ten, który trzyma gniazdo, wysyła je w ciągu dwóch sekund. Pełny runner albo niepołączony sprawia, że zadanie czeka, do [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
+4. **Przejęcie** : runner odpowiada `claimed` albo `refused`, gdy jest pełny, się zatrzymuje, nie może otworzyć sekretów lub zadanie przychodzi z innym [kontraktem](images.html#the-contract) niż jego własny. Przy `RTE_FILES=transfer` bierze playbooki i inwentarze ze swojej pamięci podręcznej według hasha, prosi kontroler o hash, którego nie ma, i rozpakowuje je w osobnym folderze zadania
+5. **Start** : w folderze playbooka (plus `playbookSubPath` formularza, który musi istnieć) zapisuje dwa pliki: `extravars_<id>.json` z wartościami formularza i poświadczeniami oraz ukryty plik z loginem ansible. Następnie uruchamia `ansible-playbook` jako własny proces potomny, bez powłoki, we własnej grupie procesów, z `-e @` tymi plikami, jednym `-i` na każdy inwentarz oraz tagami, limitem, check, diff i szczegółowością formularza. Hasło vault trafia przez stdin, nigdy do pliku ani do wiersza poleceń, a proces działa jako `node` z odfiltrowanym środowiskiem (zobacz niżej)
+6. **Wykonanie** : playbook łączy się z zarządzanymi hostami z kontenera runnera, przez ssh z kluczem i `known_hosts` z `/home/node/.ssh`, z `sshpass` dla logowania hasłem, albo przez API wywoływane przez jego moduły. To runner, a nie kontroler, musi do nich docierać
+7. **Wynik i zakończenie** : runner grupuje stdout i stderr co pół sekundy lub co 64 KB, z zamaskowanymi poświadczeniami, i numeruje każdą paczkę. Każdy element zapisuje w spoolu zadania na swoim dysku, zanim go wyśle: wynik, zdarzenia, dziennik zadania z `.joblogs/job_log_<id>.log` (co 2 sekundy), start i zakończenie z końcowym statusem (`success`, `failed` lub `aborted`). Kontroler zapisuje każdy element raz i potwierdza go, a runner usuwa spool, gdy zakończenie zostanie zapisane. Po przekroczeniu [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bajtów na strumieniu (domyślnie 50 MB) nie wysyła już nic, a playbook działa dalej. Następnie kontroler wysyła [powiadomienia](../forms/notifications.html) formularza
+8. **Śledzenie** : przeglądarka nigdy nie komunikuje się z runnerem: strona formularza co 2 sekundy ponownie odczytuje zadanie przez kontroler, a strona Zadania śledzi je na żywo, w miarę jak kontroler zapisuje kolejne elementy
 
 **Zerwane gniazdo.** Playbook działa dalej. Runner łączy się ponownie (tryb wychodzący) albo węzeł kontrolera łączy się z nim ponownie (tryb przychodzący) i wysyła ponownie to, czego kontroler nie potwierdził: kontroler pomija to, co już zapisał, więc żaden wiersz nie ginie ani nie jest zapisany dwukrotnie. Działa to, dopóki gniazdo wróci w ciągu [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), domyślnie 60: kontroler zapisuje sygnał życia runnera tylko wtedy, gdy jego gniazdo jest otwarte, a gdy ten sygnał jest starszy, worker kończy działające zadania runnera jako porzucone, nawet jeśli ich playbooki nadal działają, i wstrzymuje te, które zachowały [punkty kontrolne](../jobs/pausing.html#resuming-after-a-runner-restart). Trzymaj spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) na wolumenie, żeby zrestartowany runner nadal wysłał to, co zachowało. Playbook, który działał, gdy jego runner się zrestartował, nie może kontynuować: kontroler kończy jego zadanie jako porzucone, gdy runner wraca bez niego.
 
@@ -301,12 +282,9 @@ Trzymaj runner przychodzący poza siecią publiczną: jego gniazdo odpowiada ka�
 
 Runner Node z wersji 7.0 do 7.2, bez `RTE_MODE`, działa przez całą serię 7.x i zostanie usunięty w 8.0.0. Różni się od powyższych kroków na cztery sposoby:
 
-* **Ma dostęp do bazy danych** : swoje ustawienia `DB_*` oraz `ENCRYPTION_SECRET`, gdy sam się rejestruje
-  ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
-* **Przekazanie to wywołanie HTTP** : kontroler wywołuje `POST <address>/rte/v1/jobs` z tokenem i zapieczętowanymi sekretami, a runner przejmuje
-  zadanie, zapisując w nim swoją nazwę w bazie danych (kroki 3 i 4)
-* **Sam zapisuje wynik** : w bazie danych, paczkami, bez spoola (krok 7). Przerwanie dociera do niego przez flagę przerwania zadania,
-  którą odczytuje co 2 sekundy, oraz przez wywołanie `/cancel`
+* **Ma dostęp do bazy danych** : swoje ustawienia `DB_*` oraz `ENCRYPTION_SECRET`, gdy sam się rejestruje ([`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER))
+* **Przekazanie to wywołanie HTTP** : kontroler wywołuje `POST <address>/rte/v1/jobs` z tokenem i zapieczętowanymi sekretami, a runner przejmuje zadanie, zapisując w nim swoją nazwę w bazie danych (kroki 3 i 4)
+* **Sam zapisuje wynik** : w bazie danych, paczkami, bez spoola (krok 7). Przerwanie dociera do niego przez flagę przerwania zadania, którą odczytuje co 2 sekundy, oraz przez wywołanie `/cancel`
 * **Czyta pliki z wolumenu kontrolera** : potrzebuje tego samego dysku co kontroler, jak przy `RTE_FILES=local`
 
 Jego strona nie ma żadnego z pól [karty Ustawienia](../runners/runner-page.html#the-settings-tab): odczytuje własne zmienne. Aby przenieść go do trybu gniazda, zobacz [Tryby](modes.html#database-deprecated).

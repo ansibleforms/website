@@ -22,8 +22,7 @@ AnsibleForms をソースからビルドし、Node.js で実行します
 リポジトリには 2 つの Node.js アプリケーションが含まれており、ビルドでそれらを 1 つにまとめます。
 
 * **client** : Web インターフェース。Vue 3 で書かれ、Vite で静的ファイルにビルドされます
-* **server** : API。Express で書かれています。ジョブをランナーに渡し、データベースに接続し、ビルドしたクライアントを配信します。
-  `AF_ROLE=rte` で起動すると、同じサーバーがプレイブックを実行する [Node ランナー](../rte/run.html) になります
+* **server** : API。Express で書かれています。ジョブをランナーに渡し、データベースに接続し、ビルドしたクライアントを配信します。 `AF_ROLE=rte` で起動すると、同じサーバーがプレイブックを実行する [Node ランナー](../rte/run.html) になります
 
 ビルドするのはクライアントだけです。その出力は [Docker イメージ](https://github.com/ansibleforms/ansibleforms/blob/main/Dockerfile) と同じく、サーバーの `views` フォルダーに入ります。
 
@@ -38,8 +37,7 @@ AnsibleForms をソースからビルドし、Node.js で実行します
 * **OpenSSH クライアント** （SSH 経由の git 用）と **sshpass** （SSH パスワードで接続するプレイブック用）
 * **MariaDB クライアント** （ `mariadb` 、 `mariadb-dump` ）。バックアップと復元に使います。MySQL サーバーの場合も必要です
 * **MySQL 8 以上または MariaDB** 。サーバーから到達できること
-* **Ansible** 。プレイブックを実行する Node ランナーのプロセス用です（パス上に `ansible-playbook` ）。アプリのプロセス自体には
-  Ansible も Python も不要で、テンプレートフォーム（AWX、AAP、Ascender、その他）だけなら Node ランナーは不要です
+* **Ansible** 。プレイブックを実行する Node ランナーのプロセス用です（パス上に `ansible-playbook` ）。アプリのプロセス自体にはAnsible も Python も不要で、テンプレートフォーム（AWX、AAP、Ascender、その他）だけなら Node ランナーは不要です
 
 ディストリビューションに合わせてインストールします。
 

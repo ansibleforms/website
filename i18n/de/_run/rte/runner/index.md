@@ -62,12 +62,9 @@ Die Container-Engine gehört Ihnen: Docker oder Podman auf dem Host oder Ihr Kub
 
 Der Controller übergibt jeden Job einem seiner Runner, mit den Dateien des Playbooks und den Anmeldedaten des Jobs für ihn versiegelt.
 
-1. **Der Container des Jobs** : Der Runner startet einen Container mit dem Image des Jobs (siehe [Ein Image pro Job](#an-image-per-job)) und
-   schreibt den Job auf dessen stdin: seine Dateien, Extravars und Geheimnisse
-2. **Der Lauf** : In diesem Container führt die eigene Binärdatei des Runners das Playbook mit dem ansible-core des Images aus, mit seinem
-   Inventar, seinen Anmeldedaten, seinem Limit und seinen Extravars
-3. **Die Ausgabe** : Die Ausgabe, die Ereignisse und das Ende des Jobs kommen als nummerierte Zeilen zurück, die der Runner als Logs des
-   Containers liest und mit maskierten Geheimnissen an den Controller sendet
+1. **Der Container des Jobs** : Der Runner startet einen Container mit dem Image des Jobs (siehe [Ein Image pro Job](#an-image-per-job)) und schreibt den Job auf dessen stdin: seine Dateien, Extravars und Geheimnisse
+2. **Der Lauf** : In diesem Container führt die eigene Binärdatei des Runners das Playbook mit dem ansible-core des Images aus, mit seinem Inventar, seinen Anmeldedaten, seinem Limit und seinen Extravars
+3. **Die Ausgabe** : Die Ausgabe, die Ereignisse und das Ende des Jobs kommen als nummerierte Zeilen zurück, die der Runner als Logs des Containers liest und mit maskierten Geheimnissen an den Controller sendet
 4. **Das Ende** : Der Container wird nach dem Ende des Jobs entfernt. Ein Abbruch stoppt den Container
 
 Zwischen dem Runner und seinen Jobs wird nichts im Netz oder auf einer Platte geteilt. Ein neu gestarteter Runner findet die Container seiner Jobs und liest dort weiter, wo er aufgehört hat, und was der Controller noch nicht gespeichert hat, wird nach einer Neuverbindung erneut gesendet.
@@ -118,17 +115,10 @@ Ein Job läuft im Image einer Laufzeitumgebung, `RTE_IMAGE`, sofern sein Formula
 
 Der Runner führt Code aus, den Formularautoren geschrieben haben, daher ist er so gebaut, dass er so wenig wie möglich enthält:
 
-* **Nur sein Token** : Der Runner hält keine Datenbank-Anmeldedaten und kein `ENCRYPTION_SECRET`. Er nimmt keinen Aufruf an außer dem Socket des
-  Controllers, mit seinem Token, und hat keine Benutzer, keine Anmeldung und keine Webseiten. Über den Socket kann er nur die Jobs ausführen, die der
-  Controller ihm sendet, über sie berichten und nach ihren Dateien fragen: Er kann keinen Job anlegen, keinen anderen Job lesen und keine Anmeldedaten herausgeben
-* **Versiegelte Geheimnisse** : Der Runner liest nie die Tabelle der Anmeldedaten oder einen Secret Store. Er erhält die Geheimnisse der Jobs, die er
-  ausführt, versiegelt nur für sein Token und diese Job-ID, sodass sich ein Bündel für einen anderen Runner oder einen anderen Job nicht öffnen lässt, und ein
-  geändertes Byte wird abgewiesen
-* **Eine geprüfte Verbindung** : Ausgehend prüft der Runner das Zertifikat des Controllers. Eingehend über HTTPS pinnt der Controller beim Beitritt das eigene
-  Zertifikat des Runners und wählt sich nur ein, wenn er dieses vorlegt (siehe [Modi](../modes.html#inbound)). Ein eingehender
-  Runner über einfaches HTTP gehört in ein privates Netz, wie das des Docker Compose-Projekts
-* **Keine Templates von Benutzern** : {% raw %}Ein Formularwert, der `{{`, `{%` oder `{#` enthält, erreicht das Playbook als unsicherer String,{% endraw %}
-  den Ansible nie als Template auswertet, es sei denn, das Formular setzt `allowJinjaInExtravars`, und keine Shell führt je die Befehlszeile aus
+* **Nur sein Token** : Der Runner hält keine Datenbank-Anmeldedaten und kein `ENCRYPTION_SECRET`. Er nimmt keinen Aufruf an außer dem Socket des Controllers, mit seinem Token, und hat keine Benutzer, keine Anmeldung und keine Webseiten. Über den Socket kann er nur die Jobs ausführen, die der Controller ihm sendet, über sie berichten und nach ihren Dateien fragen: Er kann keinen Job anlegen, keinen anderen Job lesen und keine Anmeldedaten herausgeben
+* **Versiegelte Geheimnisse** : Der Runner liest nie die Tabelle der Anmeldedaten oder einen Secret Store. Er erhält die Geheimnisse der Jobs, die er ausführt, versiegelt nur für sein Token und diese Job-ID, sodass sich ein Bündel für einen anderen Runner oder einen anderen Job nicht öffnen lässt, und ein geändertes Byte wird abgewiesen
+* **Eine geprüfte Verbindung** : Ausgehend prüft der Runner das Zertifikat des Controllers. Eingehend über HTTPS pinnt der Controller beim Beitritt das eigene Zertifikat des Runners und wählt sich nur ein, wenn er dieses vorlegt (siehe [Modi](../modes.html#inbound)). Ein eingehender Runner über einfaches HTTP gehört in ein privates Netz, wie das des Docker Compose-Projekts
+* **Keine Templates von Benutzern** : {% raw %}Ein Formularwert, der `{{`, `{%` oder `{#` enthält, erreicht das Playbook als unsicherer String,{% endraw %} den Ansible nie als Template auswertet, es sei denn, das Formular setzt `allowJinjaInExtravars`, und keine Shell führt je die Befehlszeile aus
 * **Nicht root** : Der Runner und seine Jobs laufen als uid 1000, sodass ein Playbook tun kann, was dieser Benutzer in seinem Container kann, und nicht mehr
 
 Behandeln Sie seinen Container, den Engine-Socket, den er hält, seine Images und seine Umgebung mit derselben Sorgfalt wie die des Controllers.

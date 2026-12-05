@@ -29,13 +29,10 @@ Workflows follow AWX's syntax and AWX's rules, so a workflow exported from AWX r
 The nodes run by AWX's rules, and branches that do not depend on each other run side by side.
 
 - **A node without a parent starts at once**, when the workflow starts.
-- **A link fires when its node finished**: an *on success* link after a success, an *on failure* link after a failure,
-  an *always* link after either. A canceled node fires none of its links.
-- **A node starts as soon as one link into it fires.** With **All parents must converge** on, it waits until every link
-  into it has fired.
+- **A link fires when its node finished**: an *on success* link after a success, an *on failure* link after a failure, an *always* link after either. A canceled node fires none of its links.
+- **A node starts as soon as one link into it fires.** With **All parents must converge** on, it waits until every link into it has fired.
 - **A node that can no longer start is marked *do not run***, and so are the nodes that only it could start.
-- **The workflow fails when a node failed and nothing handles it**: that node has no *on failure* and no *always* link.
-  A failure that a link handles does not fail the workflow.
+- **The workflow fails when a node failed and nothing handles it**: that node has no *on failure* and no *always* link. A failure that a link handles does not fail the workflow.
 
 A node with a condition (`if_extra_var`) that is not met is skipped. What follows it runs as after a success. An approval node takes no condition: it always waits for an answer.
 
@@ -72,8 +69,7 @@ A node's extra vars come from four places. One of them, `extra_data`, is the nod
 - Only the playbook-wide data is passed on: `set_stats` with `per_host: false`, its default.
 - An approval node, a skipped node and a project node pass on what came to them.
 - A node's output ends with the keys it passed on, by name only, as their values may be secret.
-- The node's job keeps its data as its artifacts (**Show artifacts** on its page), and the workflow job keeps all its
-  nodes' data, so a nested workflow passes it on to the nodes after it too.
+- The node's job keeps its data as its artifacts (**Show artifacts** on its page), and the workflow job keeps all its nodes' data, so a nested workflow passes it on to the nodes after it too.
 - A node that runs on an AWX runner passes on its AWX job's artifacts the same way.
 ---
 

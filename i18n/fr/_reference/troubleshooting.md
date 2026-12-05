@@ -413,11 +413,8 @@ Avant la 7.1.0, le jeton de connexion contenait tous les groupes de l'utilisateu
 
 Passez à la 7.1.0 ou ultérieure : le jeton de connexion ne contient plus les groupes, sa taille ne dépend donc plus du nombre de groupes d'un utilisateur, et l'interface le signale quand une requête est refusée avec un 431 au lieu d'afficher des pages vides. En attendant de pouvoir mettre à niveau, au choix :
 
-* définissez un **Filtre de groupe** sur le fournisseur sous **Accès > SSO**, une expression régulière qui ne garde que les groupes qu'utilisent vos
-  rôles, voir [Entra ID](authentication/entra-id.html) ou [OIDC](authentication/oidc.html) ; l'utilisateur se reconnecte
-  pour obtenir un jeton plus petit
-* ou augmentez la limite de Node.js avec la variable d'environnement `NODE_OPTIONS=--max-http-header-size=65536`, et
-  redémarrez AnsibleForms
+* définissez un **Filtre de groupe** sur le fournisseur sous **Accès > SSO**, une expression régulière qui ne garde que les groupes qu'utilisent vos rôles, voir [Entra ID](authentication/entra-id.html) ou [OIDC](authentication/oidc.html) ; l'utilisateur se reconnecte pour obtenir un jeton plus petit
+* ou augmentez la limite de Node.js avec la variable d'environnement `NODE_OPTIONS=--max-http-header-size=65536`, et redémarrez AnsibleForms
 
 Depuis la 7.1.0, [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) définit la même limite, 16384 octets par défaut et lue au démarrage, pour d'autres en-têtes volumineux, comme de gros cookies posés par une passerelle d'authentification unique placée devant. Augmentez aussi les limites d'en-têtes du proxy, voir [Taille des en-têtes de requête](production/reverse-proxy.html#request-header-size).
 
@@ -538,18 +535,11 @@ Un runner en mode socket communique avec le contrôleur via un WebSocket : en so
 **Comment le corriger**
 
 * **Un jeton refusé** : donnez au runner le jeton de l'identifiant de son runner (**Connexions > Identifiants**), ou l'inverse
-* **En attente d'approbation** : approuvez-le sous **Connexions > Runners**, après avoir vérifié que l'empreinte qui y est affichée est celle de son
-  journal (voir [Approuver un runner](runners/list.html#approving-a-runner))
-* **Géré par le seed de configuration en mode base de données** : définissez `rte_mode` sur le runner dans le seed, avec son identifiant (en entrant, son
-  adresse), puis redémarrez le runner
-* **Entrant sans `RTE_URL`** : mettez dans `RTE_URL` l'adresse par laquelle le contrôleur atteint le runner, ou omettez `CONTROLLER_URL` et déclarez le
-  runner dans le seed ou sous **Connexions > Runners**
-* **Un certificat qui n'est pas celui épinglé** : un runner entrant en HTTPS envoie son certificat quand il s'inscrit, et le contrôleur ne l'appelle
-  qu'avec celui-là. Après un nouveau certificat, le runner le renvoie quand il s'inscrit ; quand le bundle CA de l'identifiant a été défini
-  à la main, le contrôleur le garde et journalise
-  `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **L'avertissement [DEPRECATED]** : le runner Node tourne en mode base de données ; définissez `RTE_MODE` sur lui, retirez `DB_*` de son environnement, et passez son
-  runner dans ce mode (voir [Modes](rte/modes.html)), ou remplacez-le par le [runner AnsibleForms](rte/runner/)
+* **En attente d'approbation** : approuvez-le sous **Connexions > Runners**, après avoir vérifié que l'empreinte qui y est affichée est celle de son journal (voir [Approuver un runner](runners/list.html#approving-a-runner))
+* **Géré par le seed de configuration en mode base de données** : définissez `rte_mode` sur le runner dans le seed, avec son identifiant (en entrant, son adresse), puis redémarrez le runner
+* **Entrant sans `RTE_URL`** : mettez dans `RTE_URL` l'adresse par laquelle le contrôleur atteint le runner, ou omettez `CONTROLLER_URL` et déclarez le runner dans le seed ou sous **Connexions > Runners**
+* **Un certificat qui n'est pas celui épinglé** : un runner entrant en HTTPS envoie son certificat quand il s'inscrit, et le contrôleur ne l'appelle qu'avec celui-là. Après un nouveau certificat, le runner le renvoie quand il s'inscrit ; quand le bundle CA de l'identifiant a été défini à la main, le contrôleur le garde et journalise `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **L'avertissement [DEPRECATED]** : le runner Node tourne en mode base de données ; définissez `RTE_MODE` sur lui, retirez `DB_*` de son environnement, et passez son runner dans ce mode (voir [Modes](rte/modes.html)), ou remplacez-le par le [runner AnsibleForms](rte/runner/)
 
 ---
 

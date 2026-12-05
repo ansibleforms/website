@@ -22,9 +22,7 @@ O Runner num host de contentores, com as tarefas em contentores ao lado
 O Runner arranca um contentor por tarefa através da API do motor, por isso precisa do socket do motor e de nada mais do host.
 
 1. Escolha-lhe um token, de pelo menos 16 caracteres, como `RTE_TOKEN`: o controlador guarda-o para ele quando adere.
-2. Opcionalmente, tenha um [join token](../../runners/list.html#join-tokens) (`afj_...`) como `RTE_JOIN_TOKEN`: aprova o
-   Runner de imediato, da primeira vez. Sem ele, um admin aprova-o em **Ligações > Runners** (consulte
-   [Aprovar um runner](../../runners/list.html#approving-a-runner)).
+2. Opcionalmente, tenha um [join token](../../runners/list.html#join-tokens) (`afj_...`) como `RTE_JOIN_TOKEN`: aprova o Runner de imediato, da primeira vez. Sem ele, um admin aprova-o em **Ligações > Runners** (consulte [Aprovar um runner](../../runners/list.html#approving-a-runner)).
 3. Dê-lhe um nome com `RTE_NAME`: sem ele chama-se `rte-<hostname>-<port>`, que muda com o contentor.
 
 O contentor de cada tarefa corre a imagem que `RTE_IMAGE` indica, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por predefinição: o host obtém-na quando não a tem.

@@ -131,8 +131,7 @@ L'option de rôle [**Modifier tous les playbooks**](../designer/#limited-designe
 
 Un [runner AnsibleForms](../rte/runner/) reçoit le dépôt que nomme le job, dans l'un ou l'autre de ses [modes de fichiers](../rte/modes.html).
 
-- Avec `RTE_FILES=transfer`, le mode par défaut, l'application envoie le dépôt entier que nomme le formulaire, empaqueté, au
-  lieu du dossier `playbooks` du premier dépôt.
+- Avec `RTE_FILES=transfer`, le mode par défaut, l'application envoie le dépôt entier que nomme le formulaire, empaqueté, au lieu du dossier `playbooks` du premier dépôt.
 - Avec `RTE_FILES=local`, le runner le prend dans son propre clone de ce dépôt, sous `REPO_PATH`.
 
 Le runner doit être en 7.8.0 ou plus récent pour exécuter un formulaire qui nomme son dépôt. Les runners AWX, Semaphore, Rundeck et Jenkins exécutent leurs propres modèles et jobs : `playbookRepository` n'est pas une clé de leurs formulaires, et un nœud de workflow sur un tel runner n'en a pas.
@@ -210,7 +209,6 @@ Il s'exécute aussi depuis la racine, avec ces limites, que `playbookRepository`
 
 - Seul le premier dépôt utilisé pour les playbooks était accessible, la structure Ansible devait donc être celui-là.
 - La liste des playbooks du concepteur montrait `site.yml`, depuis le dossier `playbooks`, donc `playbooks/site.yml` se tapait à la main.
-- Avec `RTE_FILES=transfer`, le mode par défaut, le runner ne recevait que le dossier `playbooks`, donc `../` n'atteignait pas
-  le `ansible.cfg`, les rôles ni les inventaires : cela ne marchait qu'avec `RTE_FILES=local`.
+- Avec `RTE_FILES=transfer`, le mode par défaut, le runner ne recevait que le dossier `playbooks`, donc `../` n'atteignait pas le `ansible.cfg`, les rôles ni les inventaires : cela ne marchait qu'avec `RTE_FILES=local`.
 
 Passer un tel formulaire à 7.8.0 revient à remplacer `playbookSubPath: ../` par `playbookRepository: <name>` ; `playbook` et `__inventory__` restent tels quels.

@@ -15,8 +15,7 @@ translated_from: 8a3ae1cae7e49e562f37652a34fdb85ff54b6341
 ---
 
 {: .warning }
-> `multistep` 自 7 起已弃用，并将在 8 中移除：请改用[工作流](workflow.html)。multistep 能做的事，工作流
-> 都能做，而且还支持条件、每个节点各自的值、审批节点以及并行运行的分支。
+> `multistep` 自 7 起已弃用，并将在 8 中移除：请改用[工作流](workflow.html)。multistep 能做的事，工作流都能做，而且还支持条件、每个节点各自的值、审批节点以及并行运行的分支。
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

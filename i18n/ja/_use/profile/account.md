@@ -18,5 +18,4 @@ translated_from: 5d6eec4948ae904ef35759751d52688f05ac08ad
 
 - **ユーザー名** と **ログインの種類**: ローカルアカウント、LDAP、Microsoft Entra ID、OpenID Connect のいずれかです。
 - **グループ**: ログインに付随するグループです。たとえば `local/admins` や `ldap/Domain Admins` などです。
-- **ロール**: これらのグループとユーザーに一致する [ロール](../repositories/roles.html) です。ロールによって、
-  表示されるフォームと使用できるオプションが決まります。
+- **ロール**: これらのグループとユーザーに一致する [ロール](../repositories/roles.html) です。ロールによって、表示されるフォームと使用できるオプションが決まります。

@@ -22,8 +22,7 @@ Dibuja un workflow y pruébalo sin ejecutar nada
 
 - **El botón `+`** de la barra de herramientas crea un archivo de workflow, con un workflow vacío para empezar.
 - **YAML** muestra el archivo tal como está escrito. Las demás pestañas también conservan los comentarios y el orden de las claves.
-- **Visual** dibuja cada workflow del archivo como un grafo, con su nombre y su descripción encima. Un archivo con dos workflows
-  muestra ambos, uno debajo del otro.
+- **Visual** dibuja cada workflow del archivo como un grafo, con su nombre y su descripción encima. Un archivo con dos workflows muestra ambos, uno debajo del otro.
 - **Vista previa** es una simulación del workflow: consulta [Probarlo](#trying-it-out).
 
 Los problemas se listan encima del grafo, cada uno con un enlace que abre el YAML en su línea: un enlace a un nodo que no existe, un bucle, un playbook, inventario, credencial, runner o repositorio que el diseñador no conoce.
@@ -44,12 +43,8 @@ El grafo se lee de izquierda a derecha, de **START** a los últimos nodos. Cada 
 
 Un nodo nuevo se añade con un asistente: **Nodo nuevo si tiene éxito**, **Nodo nuevo si falla** o **Nodo nuevo siempre** en un nodo existente, o START para el primero.
 
-1. **Qué ejecuta**: el identificador del nodo, **Ejecuta** (qué clase de nodo es y, para un nodo de playbook, dónde se ejecuta)
-   y lo que ejecuta: un playbook o una plantilla o job, un workflow, el nombre y el tiempo de espera de una aprobación, o un repositorio. Consulta
-   [Dónde se ejecuta un nodo](#where-a-node-runs).
-2. **Cómo se ejecuta**: los ajustes de ejecución: para un nodo de playbook, el **Repositorio** desde el que se ejecuta su
-   playbook (con varios repositorios de playbooks; **Repositorio de este workflow (name)** es aquel en el que está el archivo del workflow), el inventario, las credenciales, el limit, los tags, el nivel de detalle,
-   los modos check y diff, la condición (**Se ejecuta si**) y **Valores de** (consulta [el archivo del workflow](file.html#run-settings)).
+1. **Qué ejecuta**: el identificador del nodo, **Ejecuta** (qué clase de nodo es y, para un nodo de playbook, dónde se ejecuta) y lo que ejecuta: un playbook o una plantilla o job, un workflow, el nombre y el tiempo de espera de una aprobación, o un repositorio. Consulta [Dónde se ejecuta un nodo](#where-a-node-runs).
+2. **Cómo se ejecuta**: los ajustes de ejecución: para un nodo de playbook, el **Repositorio** desde el que se ejecuta su playbook (con varios repositorios de playbooks; **Repositorio de este workflow (name)** es aquel en el que está el archivo del workflow), el inventario, las credenciales, el limit, los tags, el nivel de detalle, los modos check y diff, la condición (**Se ejecuta si**) y **Valores de** (consulta [el archivo del workflow](file.html#run-settings)).
 3. **Dónde va**: el nodo tras el que se ejecuta, y en qué caso.
 
 **Crear** añade el nodo al YAML.

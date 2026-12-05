@@ -98,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> 当某个 git 仓库开启了 **用于 playbook？** 时，playbook 会改为从该仓库运行：
-> 请把 `hello.yaml` 提交到那里。参见 [设计器和 git](gui/designer-and-git.html)。
+> 当某个 git 仓库开启了 **用于 playbook？** 时，playbook 会改为从该仓库运行：请把 `hello.yaml` 提交到那里。参见 [设计器和 git](gui/designer-and-git.html)。
 
 ---
 
@@ -108,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 表单是表单文件夹中的 YAML 文件。设计器在浏览器中编辑它们，并在保存前进行检查。
 
 1. 点击顶部菜单中的 **设计器**，然后点击左侧菜单中的 **表单**。
-2. 点击右上角的开关（**启动设计器**）。它会锁定配置，以免其他人同时编辑，
-   随后开关显示 **由我锁定**。
-3. 点击工具栏的第一个按钮 **新建文件**，输入文件名 `hello-world.yaml`。设计器会在其中添加一个
-   名为 `New Form` 的表单。
+2. 点击右上角的开关（**启动设计器**）。它会锁定配置，以免其他人同时编辑，随后开关显示 **由我锁定**。
+3. 点击工具栏的第一个按钮 **新建文件**，输入文件名 `hello-world.yaml`。设计器会在其中添加一个名为 `New Form` 的表单。
 4. 用下面这个表单替换编辑器中的 YAML：
 
 ```yaml

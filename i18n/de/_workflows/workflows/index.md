@@ -30,13 +30,10 @@ Workflows folgen der Syntax und den Regeln von AWX, sodass ein aus AWX exportier
 Die Knoten laufen nach den Regeln von AWX, und Zweige, die nicht voneinander abhängen, laufen parallel.
 
 - **Ein Knoten ohne Eltern startet sofort**, wenn der Workflow startet.
-- **Eine Verbindung löst aus, wenn ihr Knoten beendet ist**: eine Verbindung *bei Erfolg* nach einem Erfolg, eine Verbindung *bei Fehler* nach einem Fehler,
-  eine Verbindung *immer* nach beidem. Ein abgebrochener Knoten löst keine seiner Verbindungen aus.
-- **Ein Knoten startet, sobald eine Verbindung in ihn hinein auslöst.** Mit eingeschaltetem **Alle Eltern müssen zusammenlaufen** wartet er, bis jede Verbindung
-  in ihn hinein ausgelöst hat.
+- **Eine Verbindung löst aus, wenn ihr Knoten beendet ist**: eine Verbindung *bei Erfolg* nach einem Erfolg, eine Verbindung *bei Fehler* nach einem Fehler, eine Verbindung *immer* nach beidem. Ein abgebrochener Knoten löst keine seiner Verbindungen aus.
+- **Ein Knoten startet, sobald eine Verbindung in ihn hinein auslöst.** Mit eingeschaltetem **Alle Eltern müssen zusammenlaufen** wartet er, bis jede Verbindung in ihn hinein ausgelöst hat.
 - **Ein Knoten, der nicht mehr starten kann, wird als *läuft nicht* markiert**, ebenso die Knoten, die nur er starten könnte.
-- **Der Workflow schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behandelt**: Dieser Knoten hat keine Verbindung *bei Fehler* und keine *immer*.
-  Ein Fehler, den eine Verbindung behandelt, lässt den Workflow nicht fehlschlagen.
+- **Der Workflow schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behandelt**: Dieser Knoten hat keine Verbindung *bei Fehler* und keine *immer*. Ein Fehler, den eine Verbindung behandelt, lässt den Workflow nicht fehlschlagen.
 
 Ein Knoten mit einer nicht erfüllten Bedingung (`if_extra_var`) wird übersprungen. Was ihm folgt, läuft wie nach einem Erfolg. Ein Genehmigungsknoten nimmt keine Bedingung: Er wartet immer auf eine Antwort.
 
@@ -73,8 +70,7 @@ Die Extra-Vars eines Knotens kommen aus vier Quellen. Eine davon, `extra_data`, 
 - Nur die Playbook-weiten Daten werden weitergegeben: `set_stats` mit `per_host: false`, seinem Standard.
 - Ein Genehmigungsknoten, ein übersprungener Knoten und ein Projektknoten geben weiter, was bei ihnen angekommen ist.
 - Die Ausgabe eines Knotens endet mit den Schlüsseln, die er weitergegeben hat, nur mit Namen, da ihre Werte geheim sein können.
-- Der Job des Knotens behält seine Daten als seine Artefakte (**Artefakte anzeigen** auf seiner Seite), und der Workflow-Job behält die Daten aller seiner
-  Knoten, sodass auch ein verschachtelter Workflow sie an die nachfolgenden Knoten weitergibt.
+- Der Job des Knotens behält seine Daten als seine Artefakte (**Artefakte anzeigen** auf seiner Seite), und der Workflow-Job behält die Daten aller seiner Knoten, sodass auch ein verschachtelter Workflow sie an die nachfolgenden Knoten weitergibt.
 - Ein Knoten, der auf einem AWX-Runner läuft, gibt die Artefakte seines AWX-Jobs auf dieselbe Weise weiter.
 ---
 

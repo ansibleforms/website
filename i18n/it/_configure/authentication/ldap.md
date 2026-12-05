@@ -22,8 +22,7 @@ Fai accedere gli utenti della directory con la loro password, e assegna loro i r
 AnsibleForms si connette alla directory con un account di bind, cerca l'utente e poi esegue il bind come quell'utente per verificare la password:
 
 1. L'utente accede con nome utente e password. Quando nessun utente **locale** ha quel nome, si prova LDAP.
-2. AnsibleForms esegue il bind con l'account di bind della credenziale della directory, e cerca in **Base di ricerca** una voce il cui
-   **Attributo nome utente** è uguale al nome utente.
+2. AnsibleForms esegue il bind con l'account di bind della credenziale della directory, e cerca in **Base di ricerca** una voce il cui **Attributo nome utente** è uguale al nome utente.
 3. Esegue il bind come la voce trovata, con la password digitata.
 4. I gruppi vengono letti dalla voce (o da una ricerca di gruppi), filtrati, e ricevono il prefisso `ldap/`.
 
@@ -94,12 +93,8 @@ Un nome già in uso riceve `-2`, `-3` e così via. Una directory del config seed
 
 I gruppi arrivano da uno di due posti, e l'**Attributo gruppi** decide quale si usa:
 
-- **Un attributo della voce utente**, di solito `memberOf`. È la configurazione comune per Active Directory, e per
-  OpenLDAP con l'overlay `memberof`.
-- **Una ricerca di gruppi**, per le directory senza `memberOf`. Viene eseguita solo quando **Base ricerca gruppi** e **Classe gruppo**
-  sono entrambi impostati: AnsibleForms cerca allora i gruppi di quella classe il cui **Attributo membro gruppo** contiene
-  l'**Attributo utente membro gruppo** dell'utente, e salva il risultato nell'attributo `groups`. Imposta **Attributo gruppi** a `groups`
-  per usarla.
+- **Un attributo della voce utente**, di solito `memberOf`. È la configurazione comune per Active Directory, e per OpenLDAP con l'overlay `memberof`.
+- **Una ricerca di gruppi**, per le directory senza `memberOf`. Viene eseguita solo quando **Base ricerca gruppi** e **Classe gruppo** sono entrambi impostati: AnsibleForms cerca allora i gruppi di quella classe il cui **Attributo membro gruppo** contiene l'**Attributo utente membro gruppo** dell'utente, e salva il risultato nell'attributo `groups`. Imposta **Attributo gruppi** a `groups` per usarla.
 
 {: .note }
 > Con **Attributo gruppi** `memberOf`, una ricerca di gruppi configurata viene eseguita ma il suo risultato non si usa per i ruoli.
@@ -216,10 +211,8 @@ La maggior parte dei problemi LDAP si riduce a uno di questi:
 - **Un utente locale con lo stesso nome.** Gli utenti locali si verificano per primi, quindi alla directory non si chiede mai di quel nome.
 - **Nessun gruppo, o quelli sbagliati.** L'Attributo gruppi deve esistere (`groups` con una ricerca di gruppi); `memberOf` ignora l'annidamento.
 - **Nomi di gruppo che non corrispondono.** Usa `ldap/<CN>` con le stesse maiuscole e minuscole, e verifica che il Filtro gruppi tenga il gruppo.
-- **DN di gruppo che non iniziano con un CN.** Come nome del gruppo si usa solo il primo valore `CN=`, quindi ogni DN di gruppo
-  deve iniziare con `CN=` (o `cn=`).
+- **DN di gruppo che non iniziano con un CN.** Come nome del gruppo si usa solo il primo valore `CN=`, quindi ogni DN di gruppo deve iniziare con `CN=` (o `cn=`).
 - **Certificati.** Il TLS richiede entrambi i campi dei certificati della credenziale e un nome di server corrispondente; Ignora certificati è solo per i test.
-- **Impostazioni che non si possono salvare.** Quando una directory viene dal [config seed](../seed/managed-objects.html), la sua pagina
-  è in sola lettura: modifica invece il file del seed.
+- **Impostazioni che non si possono salvare.** Quando una directory viene dal [config seed](../seed/managed-objects.html), la sua pagina è in sola lettura: modifica invece il file del seed.
 
 Un accesso non riuscito mostra un messaggio generico. Il motivo viene registrato dal server e conservato nel log di audit, e per Active Directory viene tradotto dal codice della directory, es. `Wrong password`, `Account locked` o `Password expired`.

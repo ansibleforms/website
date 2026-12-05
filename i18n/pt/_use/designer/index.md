@@ -152,16 +152,11 @@ A partir da 7.5.0, três opções de função limitam que formulários, playbook
 
 Um formulário executa um playbook através do seu `playbook`, dos seus passos ansible e dos workflows que executa, contado com o repositório que indica (`playbookRepository`, desde 7.8.0, sendo `__self__` aquele em que está o formulário): `playbooks/site.yml` de um repositório não é `site.yml` de outro. Ver [Um repositório na estrutura própria do Ansible](../repositories/ansible-layout.html). O que um designer limitado não pode fazer:
 
-- **Ver um ficheiro escondido.** Nunca é listado nem nomeado: abrir um responde como um ficheiro que não existe, e um ficheiro novo com o seu
-  nome como um ficheiro que já existe.
-- **Apontar para um.** Um formulário que nomeia um formulário escondido como subformulário não mostra nada dele, e um formulário ou ficheiro de
-  workflow que nomeia um playbook ou workflow escondido é recusado.
-- **Alterar um subformulário partilhado.** Um subformulário que um formulário escondido também usa fica só de leitura, e um formulário guardado
-  tem de manter uma das funções do utilizador.
-- **Mexer nos formulários escondidos de um ficheiro.** Um ficheiro com vários formulários mantém os escondidos como estão ao guardar, e a
-  restauração de uma cópia de segurança dos formulários é recusada.
-- **Acrescentar código que o servidor executa.** Um formulário guardado não pode ganhar uma expressão nem uma consulta que o servidor execute, e
-  a pré-visualização de um formulário ainda não guardado não executa nenhuma expressão própria.
+- **Ver um ficheiro escondido.** Nunca é listado nem nomeado: abrir um responde como um ficheiro que não existe, e um ficheiro novo com o seu nome como um ficheiro que já existe.
+- **Apontar para um.** Um formulário que nomeia um formulário escondido como subformulário não mostra nada dele, e um formulário ou ficheiro de workflow que nomeia um playbook ou workflow escondido é recusado.
+- **Alterar um subformulário partilhado.** Um subformulário que um formulário escondido também usa fica só de leitura, e um formulário guardado tem de manter uma das funções do utilizador.
+- **Mexer nos formulários escondidos de um ficheiro.** Um ficheiro com vários formulários mantém os escondidos como estão ao guardar, e a restauração de uma cópia de segurança dos formulários é recusada.
+- **Acrescentar código que o servidor executa.** Um formulário guardado não pode ganhar uma expressão nem uma consulta que o servidor execute, e a pré-visualização de um formulário ainda não guardado não executa nenhuma expressão própria.
 - **Ler nomes de ficheiros na saída do git.** A saída de um pull ou de um push omite as linhas que nomeiam ficheiros.
 
 `allowFormDesign`, `allowPlaybookDesign` e `allowWorkflowDesign` continuam a decidir se os ficheiros mostrados podem ser alterados. Os inventários, ficheiros de variáveis, categorias e constantes continuam visíveis para todos os designers. Um utilizador com só uma parte das definições vê só os seus próprios formulários e ficheiros de workflow nos separadores **Formulários** das páginas de definições e no separador **Usado por** de uma credencial.

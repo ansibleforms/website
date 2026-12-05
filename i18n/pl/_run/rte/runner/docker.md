@@ -22,9 +22,7 @@ Uruchom Runnera na hoście kontenerów, a jego zadania w kontenerach obok niego
 Runner uruchamia kontener na zadanie przez API silnika, więc potrzebuje gniazda silnika i niczego więcej z hosta.
 
 1. Wybierz dla niego token o co najmniej 16 znakach jako `RTE_TOKEN`: kontroler przechowa go dla niego, gdy dołączy.
-2. Opcjonalnie przygotuj [token dołączenia](../../runners/list.html#join-tokens) (`afj_...`) jako `RTE_JOIN_TOKEN`: zatwierdza on
-   Runnera od razu, za pierwszym razem. Bez niego zatwierdza go admin w **Połączenia > Runnery** (zobacz
-   [Zatwierdzanie runnera](../../runners/list.html#approving-a-runner)).
+2. Opcjonalnie przygotuj [token dołączenia](../../runners/list.html#join-tokens) (`afj_...`) jako `RTE_JOIN_TOKEN`: zatwierdza on Runnera od razu, za pierwszym razem. Bez niego zatwierdza go admin w **Połączenia > Runnery** (zobacz [Zatwierdzanie runnera](../../runners/list.html#approving-a-runner)).
 3. Nadaj mu nazwę przez `RTE_NAME`: bez niej nazywa się `rte-<hostname>-<port>`, co zmienia się z kontenerem.
 
 Kontener każdego zadania uruchamia obraz wskazany przez `RTE_IMAGE`, domyślnie `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: host pobiera go, gdy go nie ma.

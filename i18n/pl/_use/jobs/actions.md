@@ -74,10 +74,8 @@ Serwer akceptuje te nazwy tylko z formularza, który deklaruje je jako pola, wi�
 Uruchomienie nie zawsze od razu staje się działającym zadaniem:
 
 * **Nieprawidłowe pola** : formularz nie zostaje wysłany, a każde pole, które nie przeszło walidacji, pokazuje przyczynę.
-* **Weryfikacja uruchomienia** : gdy [weryfikacja uruchomienia](../launch-validation/) jest ustawiona na `enforce`, serwer ponownie sprawdza wartości
-  i odrzuca uruchomienie, które łamie reguły formularza.
-* **Zatwierdzenie** : formularz z [punktem zatwierdzenia](../forms/approval.html) tworzy zadanie, które następnie czeka w stanie
-  `approve`; zobacz [Zatwierdzanie lub odrzucanie zadania](#approve-or-reject-a-job).
+* **Weryfikacja uruchomienia** : gdy [weryfikacja uruchomienia](../launch-validation/) jest ustawiona na `enforce`, serwer ponownie sprawdza wartości i odrzuca uruchomienie, które łamie reguły formularza.
+* **Zatwierdzenie** : formularz z [punktem zatwierdzenia](../forms/approval.html) tworzy zadanie, które następnie czeka w stanie `approve`; zobacz [Zatwierdzanie lub odrzucanie zadania](#approve-or-reject-a-job).
 
 Gdy zadanie się kończy, [powiadomienia](../forms/notifications.html) formularza wysyłają swoje e-maile i wiadomości na kanały, a jego akcje stanu zadania się uruchamiają.
 
@@ -99,15 +97,10 @@ Formularz może też uruchomić zadanie bez naciskania **Wyślij** przez człowi
 
 **Przerwij** w menu wiersza (⋮) listy lub **Przerwij zadanie** na stronie zadania zatrzymuje zadanie o stanie `running`. Po potwierdzeniu AnsibleForms oznacza zadanie do przerwania:
 
-* **`ansible`**: [Runner](../rte/runner/) zatrzymuje kontener zadania, a runner Node proces playbooka z jego
-  forkami, i zadanie kończy się jako `aborted` (`Playbook was aborted by the operator`). Zadanie, które wciąż czeka na runner, jest przerywane, zanim się uruchomi.
-* **Zadanie szablonu** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms prosi runner o anulowanie lub zatrzymanie
-  zadania, a zadanie kończy się jako `aborted`. Gdy runner odmawia, wynik pokazuje `Abort request denied`, a po nim
-  `reverting abort request`, i zadanie działa dalej. Build Jenkins, który wciąż jest w kolejce, zostaje z niej usunięty.
-* **`workflow`**: działające zadania węzłów są przerywane i nic więcej się nie uruchamia (zobacz
-  [Uruchamianie workflow](../workflows/running.html#abort)).
-* **`multistep`**: kroki, które jeszcze się nie zaczęły, są pomijane (`skipping: [Abort is requested]`), a zadanie główne
-  kończy się jako `aborted`. Krok, który już działa, jest osobnym zadaniem: otwórz go i przerwij, aby też go zatrzymać.
+* **`ansible`**: [Runner](../rte/runner/) zatrzymuje kontener zadania, a runner Node proces playbooka z jego forkami, i zadanie kończy się jako `aborted` (`Playbook was aborted by the operator`). Zadanie, które wciąż czeka na runner, jest przerywane, zanim się uruchomi.
+* **Zadanie szablonu** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms prosi runner o anulowanie lub zatrzymanie zadania, a zadanie kończy się jako `aborted`. Gdy runner odmawia, wynik pokazuje `Abort request denied`, a po nim `reverting abort request`, i zadanie działa dalej. Build Jenkins, który wciąż jest w kolejce, zostaje z niej usunięty.
+* **`workflow`**: działające zadania węzłów są przerywane i nic więcej się nie uruchamia (zobacz [Uruchamianie workflow](../workflows/running.html#abort)).
+* **`multistep`**: kroki, które jeszcze się nie zaczęły, są pomijane (`skipping: [Abort is requested]`), a zadanie główne kończy się jako `aborted`. Krok, który już działa, jest osobnym zadaniem: otwórz go i przerwij, aby też go zatrzymać.
 
 Możesz przerywać własne zadania; administrator lub, od wersji 7.3.0, użytkownik, którego rola ustawia `manageAllJobs`, może przerwać dowolne zadanie. `showAllJobLogs` pozwala użytkownikowi widzieć zadania innych użytkowników, ale nie przerywać ich.
 
@@ -121,8 +114,7 @@ Okno dialogowe oferuje:
 
 * **Uruchom ponownie**: uruchamia zadanie ponownie z wartościami, z którymi działało, jako nowe zadanie w twoim imieniu.
 * **Tryb szczegółowy (verbose)**: uruchamia ponownie w trybie verbose; widoczne przy opcji roli `allowVerboseMode`.
-* **Edytuj wartości przed ponownym uruchomieniem**, a potem **Edytuj i uruchom ponownie**: otwiera formularz wstępnie wypełniony wartościami zadania, abyś mógł
-  je zmienić przed wysłaniem.
+* **Edytuj wartości przed ponownym uruchomieniem**, a potem **Edytuj i uruchom ponownie**: otwiera formularz wstępnie wypełniony wartościami zadania, abyś mógł je zmienić przed wysłaniem.
 
 Ponowne uruchomienie wymaga też, aby formularz na nie pozwalał (`allowRelaunch`, domyślnie true), a zadanie było **twoje własne**, chyba że jesteś administratorem lub, od wersji 7.3.0, masz `manageAllJobs`; `showAllJobLogs`, które do wersji 7.2 pozwalało ponownie uruchamiać dowolne zadanie, już tego nie robi. Jak ponowne uruchomienie jest sprawdzane względem reguł formularza i dlaczego formularz z polem hasła może je odrzucić, opisano w [Ponowne uruchamianie](../launch-validation/relaunching.html).
 

@@ -49,11 +49,8 @@ Un formulario `workflow` o `subform` no tiene runner propio: cada nodo de un [wo
 
 Un formulario elige su runner de una de estas dos formas:
 
-- **Por nombre**: `runner: <name>` en el formulario, en un nodo de workflow o en un paso de un multistep obsoleto (también en los
-  ajustes del formulario del diseñador). El runner debe ser del tipo que necesita el formulario, o el trabajo falla. El antiguo `awx: <name>`
-  sigue funcionando, escribe un aviso de obsolescencia en el log, y desaparece en la 8.
-- **Como predeterminado**: un formulario que no nombra ningún runner se ejecuta en el runner predeterminado de su tipo. Si no lo hay, el trabajo falla
-  con un mensaje que indica qué tipo de runner añadir.
+- **Por nombre**: `runner: <name>` en el formulario, en un nodo de workflow o en un paso de un multistep obsoleto (también en los ajustes del formulario del diseñador). El runner debe ser del tipo que necesita el formulario, o el trabajo falla. El antiguo `awx: <name>` sigue funcionando, escribe un aviso de obsolescencia en el log, y desaparece en la 8.
+- **Como predeterminado**: un formulario que no nombra ningún runner se ejecuta en el runner predeterminado de su tipo. Si no lo hay, el trabajo falla con un mensaje que indica qué tipo de runner añadir.
 
 Un runner desactivado en **Conexiones > Runners** no recibe ningún trabajo, ni por nombre ni como predeterminado: el trabajo falla e indica que se active o que se nombre otro runner (consulta [Predeterminado y Activado](runners/list.html#default-and-enabled)).
 

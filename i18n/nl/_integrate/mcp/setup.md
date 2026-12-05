@@ -46,13 +46,8 @@ Beide staan standaard uit: agents zien elk formulier dat de rollen van de gebrui
 
 **Instellingen > Verbindingen > MCP** bevat de instellingen van de MCP-server in twee tabbladen.
 
-- **Algemeen** heeft de drie schakelaars, `ENABLE_MCP`, `MCP_READ_ONLY` en `MCP_CHAT_FORMS_ONLY`, opgeslagen met **Opslaan**. De twee
-  andere kunnen alleen worden gewijzigd zolang de MCP-server aan staat.
-- **Clientconfiguratie** toont het **Eindpunt**, met een knop om het te kopiëren, en een kant-en-klare configuratie voor **Claude Code**
-  (`.mcp.json`, of een commando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, dat
-  om het token vraagt als de server voor het eerst start) en **Codex** (`~/.codex/config.toml`, met het token in de
-  omgevingsvariabele `ANSIBLEFORMS_TOKEN`). Elk heeft een kopieerknop; vervang `<your-token>` door een eigen token, gemaakt
-  met de link **Token maken**.
+- **Algemeen** heeft de drie schakelaars, `ENABLE_MCP`, `MCP_READ_ONLY` en `MCP_CHAT_FORMS_ONLY`, opgeslagen met **Opslaan**. De twee andere kunnen alleen worden gewijzigd zolang de MCP-server aan staat.
+- **Clientconfiguratie** toont het **Eindpunt**, met een knop om het te kopiëren, en een kant-en-klare configuratie voor **Claude Code** (`.mcp.json`, of een commando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, dat om het token vraagt als de server voor het eerst start) en **Codex** (`~/.codex/config.toml`, met het token in de omgevingsvariabele `ANSIBLEFORMS_TOKEN`). Elk heeft een kopieerknop; vervang `<your-token>` door een eigen token, gemaakt met de link **Token maken**.
 
 Het endpoint wordt opgebouwd uit de URL van de app (**Instellingen > URL**) als die is ingesteld, en anders uit het adres van de browser.
 
@@ -70,12 +65,8 @@ Haal er een op de gebruikelijke manier op (`POST /api/v2/auth/login`, of de flow
 
 De rollen van de gebruiker moeten de MCP-server ook toestaan, via de [rol-optie](../repositories/roles.html#role-options) `allowMcp`. Als geen enkele rol van de gebruiker die instelt, volgt hij `allowChat`, dat standaard aan staat. Een gebruiker aan wie hij wordt geweigerd, krijgt `403` op elk verzoek.
 
-- **Een chatbackend** meldt de gebruiker zelf aan, bewaart het refresh token en geeft het access
-  token mee bij elke MCP-aanroep.
-- **Een IDE-client** heeft een token nodig dat lang genoeg meegaat om één keer te worden geconfigureerd. Met een rol
-  die de optie `allowApiTokens` heeft, maak je er een aan onder
-  [Profiel > API-tokens](../profile/api-token.html), of meld je je aan met `?expiryDays=<n>` op de
-  login-URL voor een token dat zoveel dagen geldig is.
+- **Een chatbackend** meldt de gebruiker zelf aan, bewaart het refresh token en geeft het access token mee bij elke MCP-aanroep.
+- **Een IDE-client** heeft een token nodig dat lang genoeg meegaat om één keer te worden geconfigureerd. Met een rol die de optie `allowApiTokens` heeft, maak je er een aan onder [Profiel > API-tokens](../profile/api-token.html), of meld je je aan met `?expiryDays=<n>` op de login-URL voor een token dat zoveel dagen geldig is.
 
 Om een coding agent met zo'n token te verbinden:
 

@@ -23,12 +23,9 @@ L'account admin, i limiti di accesso, il database, le espressioni, i dati dei jo
 
 L'account admin locale viene creato al primo avvio da [`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) e [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), il cui valore predefinito è `AnsibleForms!123`.
 
-* Un accesso con la password predefinita pubblica `AnsibleForms!123` deve prima cambiarla: fino ad allora il server risponde
-  a ogni richiesta tranne il cambio password con `403` (codice `password_change_required`), e il browser mostra una
-  pagina di cambio password che non si può chiudere. La nuova password non può essere di nuovo quella predefinita.
+* Un accesso con la password predefinita pubblica `AnsibleForms!123` deve prima cambiarla: fino ad allora il server risponde a ogni richiesta tranne il cambio password con `403` (codice `password_change_required`), e il browser mostra una pagina di cambio password che non si può chiudere. La nuova password non può essere di nuovo quella predefinita.
 * `ADMIN_PASSWORD` viene letta solo quando l'account viene creato la prima volta: imposta un tuo valore prima del primo avvio.
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` reimposta la password a `ADMIN_PASSWORD` a ogni
-  avvio. Usala solo per recuperare una password persa, poi rimuovila e riavvia.
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` reimposta la password a `ADMIN_PASSWORD` a ogni avvio. Usala solo per recuperare una password persa, poi rimuovila e riavvia.
 * Imposta prima i due segreti principali: vedi [Segreti e cifratura](secrets.html).
 * Una volta che l'accesso LDAP o SSO funziona, tieni l'admin locale solo per le emergenze, con una password lunga conservata nel tuo vault.
 
@@ -57,25 +54,16 @@ Una password locale impostata tramite l'applicazione, per un nuovo utente, da un
 
 AnsibleForms conserva ogni credenziale e ogni job nel suo database MySQL, quindi tieni quel database fuori dalla rete:
 
-* Il progetto docker-compose pubblica MySQL sull'host (`MYSQLDB_LOCAL_PORT`, `3306`) e viene fornito con la password di root
-  `AnsibleForms!123`. Rimuovi quella mappatura di porta, o legala a `127.0.0.1`, e cambia la password.
-* Connettiti con un account dedicato invece di `root`, impostato in [`DB_USER`](../customization/server.html#env_DB_USER) e
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Ha bisogno di diritti solo sullo schema `AnsibleForms`:
+* Il progetto docker-compose pubblica MySQL sull'host (`MYSQLDB_LOCAL_PORT`, `3306`) e viene fornito con la password di root `AnsibleForms!123`. Rimuovi quella mappatura di porta, o legala a `127.0.0.1`, e cambia la password.
+* Connettiti con un account dedicato invece di `root`, impostato in [`DB_USER`](../customization/server.html#env_DB_USER) e [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Ha bisogno di diritti solo sullo schema `AnsibleForms`:
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  Questo copre la creazione dello schema (`CREATE DATABASE` compreso), le patch agli aggiornamenti, e i
-  [backup](../production/backups.html) e i ripristini, che girano con lo stesso utente: il dump si fa con
-  `--no-tablespaces`, quindi non serve nessun diritto a livello di server come `PROCESS`. Sostituisci `%` con l'indirizzo
-  dell'applicazione dove puoi. Un utente con diritti su ogni database, come li ha `root`, trasforma una falla nell'applicazione in
-  una falla nell'intero server di database: la pagina **Stato** lo segnala nel suo controllo **Utente del database**, e il log
-  a ogni avvio.
-* Imposta [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) a `0` una volta che lo schema esiste.
-  Creare lo schema elimina prima ogni tabella; con `0` né il bootstrap all'avvio né l'endpoint `/api/v2/schema`
-  possono eseguirla.
+  Questo copre la creazione dello schema (`CREATE DATABASE` compreso), le patch agli aggiornamenti, e i [backup](../production/backups.html) e i ripristini, che girano con lo stesso utente: il dump si fa con `--no-tablespaces`, quindi non serve nessun diritto a livello di server come `PROCESS`. Sostituisci `%` con l'indirizzo dell'applicazione dove puoi. Un utente con diritti su ogni database, come li ha `root`, trasforma una falla nell'applicazione in una falla nell'intero server di database: la pagina **Stato** lo segnala nel suo controllo **Utente del database**, e il log a ogni avvio.
+* Imposta [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) a `0` una volta che lo schema esiste. Creare lo schema elimina prima ogni tabella; con `0` né il bootstrap all'avvio né l'endpoint `/api/v2/schema` possono eseguirla.
 
 ---
 
@@ -85,8 +73,7 @@ Le espressioni server girano sul server per qualsiasi utente che ha effettuato l
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) : `strict` o `paranoid`, mai `legacy`, che permette agli utenti di eseguire codice sul server.
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) : gli host che le espressioni REST non possono raggiungere, es. `169.254.169.254,127.0.0.0/8`.
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quando è impostata, le espressioni REST possono raggiungere
-  solo questi host e intervalli. La lista dei negati vince su di essa.
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quando è impostata, le espressioni REST possono raggiungere solo questi host e intervalli. La lista dei negati vince su di essa.
 
 Entrambe le liste coprono solo le funzioni helper REST di AnsibleForms stesso; i playbook girano al di fuori di esse e non vengono filtrati.
 
@@ -98,11 +85,8 @@ Dalla 7.3.0 le funzioni helper REST verificano il certificato dell'endpoint, com
 
 Le extravars e l'output dei job vengono salvati nel database e mostrati a chiunque possa vedere il job:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : le extravars la cui chiave corrisponde vengono
-  mostrate come `********`. Il valore predefinito è `password|secret|token`; i campi password sono sempre mascherati. Estendila con
-  i nomi usati dai tuoi moduli, per esempio `password|secret|token|apikey|passphrase`.
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : riduce l'oggetto `ansibleforms_user`
-  inviato con ogni job, che altrimenti contiene tutte le appartenenze ai gruppi dell'utente.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : le extravars la cui chiave corrisponde vengono mostrate come `********`. Il valore predefinito è `password|secret|token`; i campi password sono sempre mascherati. Estendila con i nomi usati dai tuoi moduli, per esempio `password|secret|token|apikey|passphrase`.
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : riduce l'oggetto `ansibleforms_user` inviato con ogni job, che altrimenti contiene tutte le appartenenze ai gruppi dell'utente.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) nasconde solo i task rumorosi; nascondi i segreti con `no_log`.
 
 ---
@@ -113,8 +97,7 @@ L'interfaccia viene servita con un'intestazione Content-Security-Policy, che lim
 
 * Gli script arrivano solo dall'applicazione stessa, quindi uno script iniettato in una pagina non viene eseguito.
 * Nessun altro sito può mostrare l'interfaccia in un frame.
-* Permette ciò di cui l'applicazione ha bisogno: le espressioni locali dei moduli valutate nel browser (`'unsafe-eval'`), gli stili
-  inline, le immagini da qualsiasi URL (immagini dei moduli e delle categorie), e i worker dell'editor di codice.
+* Permette ciò di cui l'applicazione ha bisogno: le espressioni locali dei moduli valutate nel browser (`'unsafe-eval'`), gli stili inline, le immagini da qualsiasi URL (immagini dei moduli e delle categorie), e i worker dell'editor di codice.
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) è `1` per impostazione predefinita e dovrebbe restare così. Con `0` la policy viene inviata come `Content-Security-Policy-Report-Only`: la console del browser elenca ciò che bloccherebbe, e nulla viene bloccato. Usa `0` solo per una configurazione che non può ancora funzionare con la policy, come un reverse proxy che inietta uno script proprio. Una modifica nella pagina delle impostazioni si applica senza riavvio.
 
@@ -125,8 +108,7 @@ L'interfaccia viene servita con un'intestazione Content-Security-Policy, che lim
 Gli amministratori possono modificare gran parte della configurazione dal browser. Restringilo dove la configurazione sta altrove:
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` : impostazioni in sola lettura, per un [ambiente gestito](../seed/environment-and-audit.html).
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : rimuove il designer integrato quando i moduli
-  sono mantenuti in git.
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : rimuove il designer integrato quando i moduli sono mantenuti in git.
 
 ---
 
@@ -134,10 +116,8 @@ Gli amministratori possono modificare gran parte della configurazione dal browse
 
 Queste funzionalità sono disattivate per impostazione predefinita. Attivale solo quando le usi; una modifica nella pagina delle impostazioni si applica senza riavvio:
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : espone il [server MCP](../mcp/) su `/api/v2/mcp`,
-  così i client MCP possono avviare moduli con il token di un utente.
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : l'[assistente chat](../chat/). Le definizioni dei moduli
-  e i valori in compilazione vengono inviati al provider del modello configurato.
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : espone il [server MCP](../mcp/) su `/api/v2/mcp`, così i client MCP possono avviare moduli con il token di un utente.
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : l'[assistente chat](../chat/). Le definizioni dei moduli e i valori in compilazione vengono inviati al provider del modello configurato.
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funziona al contrario: è `enforce` per impostazione predefinita, quindi il server rifiuta un avvio i cui valori violano le regole del modulo, compresi gli avvii tramite l'API REST. Lasciala così: `log` registra solo ciò che verrebbe rifiutato e `off` non verifica nulla, vedi [Validazione all'avvio](../launch-validation/).
 

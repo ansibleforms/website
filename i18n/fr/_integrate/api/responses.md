@@ -53,8 +53,7 @@ Le code de statut indique ce qui n'a pas fonctionné :
 | `429` | Trop de requêtes vers les endpoints de connexion et de jeton, ou trop d'échecs de connexion (voir [Authentification](authentication.html)) |
 | `500` | Le serveur a échoué ; le journal du serveur en donne la raison |
 
-Pour un job, un `409` signifie qu'il n'est pas dans le bon état pour l'action : interrompre un job qui ne tourne pas (ou dont l'interruption a déjà été demandée),
-relancer un job encore en cours, ou approuver ou rejeter un job qui n'attend plus d'approbation.
+Pour un job, un `409` signifie qu'il n'est pas dans le bon état pour l'action : interrompre un job qui ne tourne pas (ou dont l'interruption a déjà été demandée), relancer un job encore en cours, ou approuver ou rejeter un job qui n'attend plus d'approbation.
 
 ---
 

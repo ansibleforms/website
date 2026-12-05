@@ -28,13 +28,7 @@ Préparez la mise à niveau pour pouvoir revenir en arrière si quelque chose se
 * **Faites une sauvegarde** sous **Paramètres → Sauvegardes**. La nouvelle version met à niveau le schéma de la base de données à son premier démarrage.
 * **Lisez le [changelog](../changelog)** des versions entre la vôtre et la nouvelle.
 * **Vous passez à une nouvelle version majeure ?** Suivez d'abord [Passer à la v7](../upgrade-7.html).
-* **Vous venez de la 6.5 ?** Le projet 6.x, sur sa branche `v6`, n'a pas de conteneur `rte`. Mettez votre copie du projet à jour sur
-  sa branche `main`, en gardant vos paramètres `.env` et votre dossier `data`, pour que `docker-compose.yml` contienne le service `rte`.
-  Ce fichier compose définit `CONFIG_SEED_PATH`, et un dossier `data` de la 6.x n'a pas de `seed.yaml` : copiez `data/seed.yaml` depuis
-  le dépôt, et ajoutez `RTE_TOKEN` (au moins 16 caractères) à votre `.env`, comme dans le `.env` du dépôt. Sans eux,
-  l'application refuse de démarrer. Les images 7 tournent sous l'uid 1000 au lieu de root : donnez une fois le dossier `data` à cet utilisateur, en laissant les fichiers
-  MySQL à MySQL, avec `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
-  Le dossier `data/ssh` est désormais monté sur `/home/node/.ssh` au lieu de `/root/.ssh`.
+* **Vous venez de la 6.5 ?** Le projet 6.x, sur sa branche `v6`, n'a pas de conteneur `rte`. Mettez votre copie du projet à jour sur sa branche `main`, en gardant vos paramètres `.env` et votre dossier `data`, pour que `docker-compose.yml` contienne le service `rte`. Ce fichier compose définit `CONFIG_SEED_PATH`, et un dossier `data` de la 6.x n'a pas de `seed.yaml` : copiez `data/seed.yaml` depuis le dépôt, et ajoutez `RTE_TOKEN` (au moins 16 caractères) à votre `.env`, comme dans le `.env` du dépôt. Sans eux, l'application refuse de démarrer. Les images 7 tournent sous l'uid 1000 au lieu de root : donnez une fois le dossier `data` à cet utilisateur, en laissant les fichiers MySQL à MySQL, avec `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. Le dossier `data/ssh` est désormais monté sur `/home/node/.ssh` au lieu de `/root/.ssh`.
 * **Vous venez de la 7.2 ?** Mettez à jour `docker-compose.yml` et `data/seed.yaml` ensemble : voir d'abord [De la 7.2 à la 7.3](#from-72-to-73).
 * **Vous venez de la 7.8 ?** Le runner exécute chaque job dans un conteneur à lui : voir [De la 7.8 à la 7.9](#from-78-to-79).
 

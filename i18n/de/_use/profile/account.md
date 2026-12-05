@@ -18,5 +18,4 @@ Die Ansicht Konto zeigt, als wer Sie angemeldet sind und was Ihren Zugriff besti
 
 - **Benutzername** und **Anmeldeart**: ein lokales Konto, LDAP, Microsoft Entra ID oder OpenID Connect.
 - **Gruppen**: die Gruppen, die mit Ihrer Anmeldung kommen, etwa `local/admins` oder `ldap/Domain Admins`.
-- **Rollen**: die [Rollen](../repositories/roles.html), die zu diesen Gruppen und Ihrem Benutzer passen. Sie bestimmen,
-  welche Formulare Sie sehen und welche Optionen Sie haben.
+- **Rollen**: die [Rollen](../repositories/roles.html), die zu diesen Gruppen und Ihrem Benutzer passen. Sie bestimmen, welche Formulare Sie sehen und welche Optionen Sie haben.

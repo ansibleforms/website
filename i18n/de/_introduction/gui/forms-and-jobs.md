@@ -85,8 +85,7 @@ Alle Jobs mit ihrem Status und ihren Zeiten, über das linke Menü nach Status g
 
 ## Multistep
 
-Ein Multistep-Job, mit der Ausgabe jedes Schritts unter dem Hauptjob. Multistep-Formulare sind seit 7 veraltet: ein
-[Workflow](../workflows/) verkettet stattdessen Playbooks, Vorlagen und Genehmigungen.
+Ein Multistep-Job, mit der Ausgabe jedes Schritts unter dem Hauptjob. Multistep-Formulare sind seit 7 veraltet: ein [Workflow](../workflows/) verkettet stattdessen Playbooks, Vorlagen und Genehmigungen.
 
 ![Multistep-Formular](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Ein Multistep-Job, mit der Ausgabe jedes Schritts unter dem Hauptjob. Multistep-
 
 ## Zeitpläne
 
-Planen Sie Formulare zu bestimmten Zeiten oder in Intervallen ein. Die [Cron-Beispiele](../faq.html#which-cron-expressions-can-i-use) listen gängige
-Ausdrücke auf und erklären, in welcher Zeitzone ein Zeitplan läuft.
+Planen Sie Formulare zu bestimmten Zeiten oder in Intervallen ein. Die [Cron-Beispiele](../faq.html#which-cron-expressions-can-i-use) listen gängige Ausdrücke auf und erklären, in welcher Zeitzone ein Zeitplan läuft.
 
 ![Zeitpläne](../assets/screenshots/schedules.jpg)

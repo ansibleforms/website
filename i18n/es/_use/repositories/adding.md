@@ -120,10 +120,8 @@ Desde la 7.9.0 un repositorio desactivado conserva sus ajustes y su árbol de tr
 
 Desactívalo con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de su pestaña **Detalles**, que escribe **Guardar**. Mientras está desactivado:
 
-- no se hace pull de él: ni en su programación, ni al iniciar, ni con **Pull de todos**, y un **Pull**, **Push** o **Restablecer** suyo se rechaza,
-  con el mensaje `The repository '<name>' is disabled`;
-- no se lee nada de él: sus formularios, playbooks, inventarios, workflows, roles, categorías, constantes, entornos de ejecución y los
-  objetos de sus tipos de uso se dejan fuera, como si no estuviera;
+- no se hace pull de él: ni en su programación, ni al iniciar, ni con **Pull de todos**, y un **Pull**, **Push** o **Restablecer** suyo se rechaza, con el mensaje `The repository '<name>' is disabled`;
+- no se lee nada de él: sus formularios, playbooks, inventarios, workflows, roles, categorías, constantes, entornos de ejecución y los objetos de sus tipos de uso se dejan fuera, como si no estuviera;
 - no se guarda nada en él: se rechaza un guardado del diseñador o de un objeto que contiene, y lo dice.
 
 Al volver a activarlo, se hace pull de él al instante en segundo plano, o se clona si nunca lo estuvo. Un repositorio añadido desactivado no se clona hasta que se activa.

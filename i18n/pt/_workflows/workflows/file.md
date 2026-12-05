@@ -20,10 +20,8 @@ A sintaxe do workflow, os tipos de nó e as definições de execução de cada n
 
 Os ficheiros de workflow são ficheiros YAML na pasta local de workflows e em todos os repositórios usados para workflows.
 
-- **A pasta local** é [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), por predefinição `workflows` dentro da
-  pasta persistente.
-- **Um repositório** com **Usar para workflows?** ligado é lido por inteiro, pelo que os seus ficheiros de workflow podem estar em qualquer pasta. O
-  designer guarda-os de volta no repositório, e **Push** envia-os para o remoto.
+- **A pasta local** é [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), por predefinição `workflows` dentro da pasta persistente.
+- **Um repositório** com **Usar para workflows?** ligado é lido por inteiro, pelo que os seus ficheiros de workflow podem estar em qualquer pasta. O designer guarda-os de volta no repositório, e **Push** envia-os para o remoto.
 
 É lido todo o ficheiro YAML que contenha `controller_workflows` ou `workflow_job_templates`, até seis pastas de profundidade, e um ficheiro pode conter vários workflows. Um formulário indica um workflow pelo seu `name`, por isso mantenha os nomes únicos: quando dois workflows partilham um nome, uma tarefa que o execute falha e pede para mudar o nome de um deles.
 

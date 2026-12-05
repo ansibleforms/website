@@ -34,8 +34,7 @@ AnsibleForms 支持多种安装方式，每种方式都有单独的页面介绍�
 | [Kubernetes](kubernetes.html) | 安装 Helm chart，用 Kubernetes 启动 AnsibleForms 及其 MySQL 数据库 |
 
 {: .note }
-> **推荐** 从 7.3.0 起，安装程序是得到可用实例的最快方式：只需回答几个问题，它就会在
-> Docker 或 Podman 上搭建 Docker Compose 项目，或采用其他某种方式。Docker 镜像已包含所有依赖。
+> **推荐** 从 7.3.0 起，安装程序是得到可用实例的最快方式：只需回答几个问题，它就会在Docker 或 Podman 上搭建 Docker Compose 项目，或采用其他某种方式。Docker 镜像已包含所有依赖。
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sh

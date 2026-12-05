@@ -16,11 +16,8 @@ translated_from: 27d231824e4e58b3afef6f31da6a34f318775c20
 
 表单的 `notifications` 规定了谁会收到其作业的消息，以及何时收到：
 
-- **谁**： `recipients` ，即邮件地址；以及 `channels` ，即
-  [通知通道](../notification-channels.html)的名称（邮件、Slack、Microsoft Teams、Telegram、webhook）。两者
-  至少需要其一。
-- **何时**： `onStatus` ，在作业结束时（ `success` 、 `failed` 、 `aborted` 、 `warning` （即[需要关注](../jobs/statuses.html#a-job-that-needs-attention)的作业）或 `any` ）；以及 `onEvent` ，在
-  作业发生某些事情时（ `launch` 、 `relaunch` 、 `delete` 、 `approve` 、 `reject` 或 `any` ）。
+- **谁**： `recipients` ，即邮件地址；以及 `channels` ，即 [通知通道](../notification-channels.html)的名称（邮件、Slack、Microsoft Teams、Telegram、webhook）。两者至少需要其一。
+- **何时**： `onStatus` ，在作业结束时（ `success` 、 `failed` 、 `aborted` 、 `warning` （即[需要关注](../jobs/statuses.html#a-job-that-needs-attention)的作业）或 `any` ）；以及 `onEvent` ，在作业发生某些事情时（ `launch` 、 `relaunch` 、 `delete` 、 `approve` 、 `reject` 或 `any` ）。
 
 ```yaml
 notifications:

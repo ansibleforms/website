@@ -22,8 +22,7 @@ translated_from: 306ce8d795438c76e83907152189f5f84e0821fd
 仓库包含两个 Node.js 应用，构建时会把它们合并为一个：
 
 * **client**：Web 界面，用 Vue 3 编写，并用 Vite 构建为静态文件
-* **server**：API，用 Express 编写。它把作业交给运行器、连接数据库，并提供构建好的 client。
-  以 `AF_ROLE=rte` 启动时，同一个 server 就是运行 playbook 的 [Node 运行器](../rte/run.html)
+* **server**：API，用 Express 编写。它把作业交给运行器、连接数据库，并提供构建好的 client。以 `AF_ROLE=rte` 启动时，同一个 server 就是运行 playbook 的 [Node 运行器](../rte/run.html)
 
 只有 client 需要构建；其输出放入 server 的 `views` 文件夹，与 [Docker 镜像](https://github.com/ansibleforms/ansibleforms/blob/main/Dockerfile) 中的做法相同。
 
@@ -38,8 +37,7 @@ translated_from: 306ce8d795438c76e83907152189f5f84e0821fd
 * **OpenSSH 客户端**，用于通过 SSH 使用 git；以及 **sshpass**，用于以 SSH 密码连接的 playbook
 * **MariaDB 客户端**（`mariadb`、`mariadb-dump`），用于备份和恢复，搭配 MySQL 服务器时也需要
 * **MySQL 8+ 或 MariaDB**，服务器可以访问到
-* **Ansible**，供运行 playbook 的 Node 运行器进程使用（`ansible-playbook` 需在其 path 中）。应用进程本身不需要
-  Ansible 和 Python；如果只使用模板表单（AWX、AAP、Ascender 和其他），则完全不需要 Node 运行器
+* **Ansible**，供运行 playbook 的 Node 运行器进程使用（`ansible-playbook` 需在其 path 中）。应用进程本身不需要Ansible 和 Python；如果只使用模板表单（AWX、AAP、Ascender 和其他），则完全不需要 Node 运行器
 
 按您的发行版安装它们：
 

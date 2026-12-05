@@ -39,13 +39,9 @@ Helm チャートで作成したインストールをアップグレードしま
 
 チャート 7.3.0 では、アプリの隣にあるランナー（チャート 7.9.0 までは Node ランナー）を、7.3.0 で非推奨になり 8.0.0 で削除されるデータベースモードから移行します。アプリは `127.0.0.1` のランナーに接続して 1 本の WebSocket を開いたままにします（ `RTE_MODE=inbound` 、 [モード](../rte/modes.html) を参照）。
 
-* `rte` コンテナーは `DB_HOST` 、 `DB_USER` 、 `DB_PASSWORD` 、 `ENCRYPTION_SECRET` 、 `RTE_URL` を受け取らなくなり、ジョブのファイルを
-  共有ボリュームから取得します（ `RTE_FILES=local` ）
-* チャートの設定シードは、トークンとアドレスを持つ AnsibleForms の認証情報と、それでサインインする `rte_mode: inbound` のランナーを
-  宣言します。チャートのシードを使っていれば、何もする必要はありません
-* `containers.rte.seedRunner: false` を指定している場合や独自の設定シード（ `CONFIG_SEED_PATH` ）を使っている場合、ランナーは自分自身を追加しなくなります。
-  シードまたは **接続 → ランナー** で自分で宣言してください。 `http://127.0.0.1:<port>` とトークンを持つ AnsibleForms の認証情報と、
-  それを指定する `rte_mode: inbound` の種類 AnsibleForms のランナーです。方法はアップグレード後に Helm が表示するノートに記載されています
+* `rte` コンテナーは `DB_HOST` 、 `DB_USER` 、 `DB_PASSWORD` 、 `ENCRYPTION_SECRET` 、 `RTE_URL` を受け取らなくなり、ジョブのファイルを共有ボリュームから取得します（ `RTE_FILES=local` ）
+* チャートの設定シードは、トークンとアドレスを持つ AnsibleForms の認証情報と、それでサインインする `rte_mode: inbound` のランナーを宣言します。チャートのシードを使っていれば、何もする必要はありません
+* `containers.rte.seedRunner: false` を指定している場合や独自の設定シード（ `CONFIG_SEED_PATH` ）を使っている場合、ランナーは自分自身を追加しなくなります。シードまたは **接続 → ランナー** で自分で宣言してください。 `http://127.0.0.1:<port>` とトークンを持つ AnsibleForms の認証情報と、それを指定する `rte_mode: inbound` の種類 AnsibleForms のランナーです。方法はアップグレード後に Helm が表示するノートに記載されています
 
 7.3.0 以降、チャートは `runner.enabled` でランナーだけをインストールすることもできます（[Kubernetes 上のランナー](../installation/kubernetes.html#a-runner-on-kubernetes) を参照）。
 

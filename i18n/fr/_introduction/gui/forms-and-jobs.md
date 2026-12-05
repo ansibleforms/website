@@ -85,8 +85,7 @@ Tous les jobs avec leur statut et leurs horaires, filtrés par statut depuis le 
 
 ## Multi-étapes
 
-Un job multi-étapes, avec la sortie de chaque étape sous le job principal. Les formulaires multi-étapes sont obsolètes depuis la 7 : un
-[workflow](../workflows/) enchaîne à la place playbooks, modèles et approbations.
+Un job multi-étapes, avec la sortie de chaque étape sous le job principal. Les formulaires multi-étapes sont obsolètes depuis la 7 : un [workflow](../workflows/) enchaîne à la place playbooks, modèles et approbations.
 
 ![Formulaire multi-étapes](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Un job multi-étapes, avec la sortie de chaque étape sous le job principal. Les
 
 ## Planifications
 
-Planifiez l'exécution de formulaires à des heures ou à des intervalles précis. Les [exemples cron](../faq.html#which-cron-expressions-can-i-use) listent les
-expressions courantes et expliquent dans quel fuseau horaire une planification s'exécute.
+Planifiez l'exécution de formulaires à des heures ou à des intervalles précis. Les [exemples cron](../faq.html#which-cron-expressions-can-i-use) listent les expressions courantes et expliquent dans quel fuseau horaire une planification s'exécute.
 
 ![Planifications](../assets/screenshots/schedules.jpg)

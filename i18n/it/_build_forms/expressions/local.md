@@ -98,8 +98,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Quando il primo argomento non è un array, la funzione locale restituisce il valore predefinito. La funzione server `fn.fnGetNumberedName`
-invece fallisce con un errore.
+Quando il primo argomento non è un array, la funzione locale restituisce il valore predefinito. La funzione server `fn.fnGetNumberedName` invece fallisce con un errore.
 
 ---
 

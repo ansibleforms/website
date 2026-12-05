@@ -34,8 +34,7 @@ Un usuario local que inicia sesión con la contraseña predeterminada pública `
 Cambiar `ADMIN_USERNAME` después del primer arranque crea un segundo usuario admin con ese nombre; el antiguo se mantiene.
 
 {: .warning }
-> `REINIT_ADMIN=1` restablece la contraseña en **cada** arranque mientras esté definida. Úsala para recuperar una contraseña de admin perdida,
-> y después quítala y reinicia.
+> `REINIT_ADMIN=1` restablece la contraseña en **cada** arranque mientras esté definida. Úsala para recuperar una contraseña de admin perdida, y después quítala y reinicia.
 
 ---
 
@@ -64,8 +63,7 @@ Un grupo que todavía tiene usuarios no se puede eliminar: quita antes sus usuar
 La pestaña **Detalles** de la página de un usuario tiene un interruptor **Permitir inicio de sesión**, que también se ofrece como **Bloquear inicio de sesión** y **Permitir inicio de sesión** en el menú de fila de la lista de usuarios. Existe tanto para usuarios locales como para usuarios LDAP y SSO:
 
 - **Activado**: el usuario inicia sesión con normalidad.
-- **Desactivado**: las sesiones del usuario terminan al instante y se rechaza todo inicio de sesión, hasta que un admin lo vuelva a activar. La página
-  pide confirmación antes.
+- **Desactivado**: las sesiones del usuario terminan al instante y se rechaza todo inicio de sesión, hasta que un admin lo vuelva a activar. La página pide confirmación antes.
 
 El interruptor no se puede desactivar para el usuario `admin`, la vía de vuelta, ni puede desactivarlo un admin para su propia cuenta. La página de un usuario LDAP o SSO tiene además **Cerrar sesiones**, que cierra la sesión del usuario en todas partes sin bloquearlo.
 

@@ -152,16 +152,11 @@ Depuis la 7.5.0, trois options de rôle limitent les formulaires, playbooks et w
 
 Un formulaire exécute un playbook par son `playbook`, ses étapes ansible et les workflows qu'il exécute, compté avec le dépôt qu'il nomme (`playbookRepository`, depuis 7.8.0, `__self__` étant celui où se trouve le formulaire) : `playbooks/site.yml` d'un dépôt n'est pas `site.yml` d'un autre. Voir [Un dépôt dans la structure propre à Ansible](../repositories/ansible-layout.html). Ce qu'un concepteur limité ne peut pas faire :
 
-- **Voir un fichier masqué.** Il n'est jamais listé ni nommé : en ouvrir un répond comme un fichier absent, et un nouveau fichier portant son
-  nom comme un fichier déjà présent.
-- **Y faire référence.** Un formulaire qui nomme un formulaire masqué comme sous-formulaire n'en montre rien, et un formulaire ou un fichier de
-  workflow qui nomme un playbook ou un workflow masqué est refusé.
-- **Changer un sous-formulaire partagé.** Un sous-formulaire qu'utilise aussi un formulaire masqué est en lecture seule, et un formulaire
-  enregistré doit garder un des rôles de l'utilisateur.
-- **Toucher aux formulaires masqués d'un fichier.** Un fichier qui contient plusieurs formulaires garde les masqués tels quels à
-  l'enregistrement, et la restauration d'une sauvegarde des formulaires est refusée.
-- **Ajouter du code que le serveur exécute.** Un formulaire enregistré ne peut gagner ni expression ni requête que le serveur exécute, et
-  l'aperçu d'un formulaire pas encore enregistré n'exécute aucune expression à lui.
+- **Voir un fichier masqué.** Il n'est jamais listé ni nommé : en ouvrir un répond comme un fichier absent, et un nouveau fichier portant son nom comme un fichier déjà présent.
+- **Y faire référence.** Un formulaire qui nomme un formulaire masqué comme sous-formulaire n'en montre rien, et un formulaire ou un fichier de workflow qui nomme un playbook ou un workflow masqué est refusé.
+- **Changer un sous-formulaire partagé.** Un sous-formulaire qu'utilise aussi un formulaire masqué est en lecture seule, et un formulaire enregistré doit garder un des rôles de l'utilisateur.
+- **Toucher aux formulaires masqués d'un fichier.** Un fichier qui contient plusieurs formulaires garde les masqués tels quels à l'enregistrement, et la restauration d'une sauvegarde des formulaires est refusée.
+- **Ajouter du code que le serveur exécute.** Un formulaire enregistré ne peut gagner ni expression ni requête que le serveur exécute, et l'aperçu d'un formulaire pas encore enregistré n'exécute aucune expression à lui.
 - **Lire des noms de fichiers dans la sortie de git.** La sortie d'un pull ou d'un push omet les lignes qui nomment des fichiers.
 
 `allowFormDesign`, `allowPlaybookDesign` et `allowWorkflowDesign` décident toujours si les fichiers montrés peuvent être modifiés. Les inventaires, fichiers de variables, catégories et constantes restent visibles pour tout concepteur. Un utilisateur qui n'a qu'une partie des paramètres ne voit que ses propres formulaires et fichiers de workflow dans les onglets **Formulaires** des pages de paramètres et dans l'onglet **Utilisé par** d'un identifiant.

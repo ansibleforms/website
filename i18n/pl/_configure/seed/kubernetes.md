@@ -75,12 +75,7 @@ spec:
 ```
 
 {: .note }
-> **Jeden pod, z nieustawionym `AF_ROLE`.** Ten pod uruchamia aplikację WWW i worker w jednym procesie. Harmonogramy, nocna
-> kopia zapasowa i pozostała praca w tle działają tylko w procesie, który trzyma blokadę workera w bazie danych, blokada
-> projektanta to tabela w bazie danych, a playbooki działają na [runnerze](../rte/runner/), nie w tym podzie. Mimo to zachowaj `replicas: 1` ze strategią
-> `Recreate`: przy aktualizacji nowy pod czeka, aż worker załata schemat, a stary pod trzyma
-> blokadę workera, dopóki się nie zatrzyma. Aby uruchomić kilka węzłów WWW, podziel je na węzły `AF_ROLE=controller` i worker, jak
-> opisuje strona [Skalowanie](../production/scaling.html).
+> **Jeden pod, z nieustawionym `AF_ROLE`.** Ten pod uruchamia aplikację WWW i worker w jednym procesie. Harmonogramy, nocna kopia zapasowa i pozostała praca w tle działają tylko w procesie, który trzyma blokadę workera w bazie danych, blokada projektanta to tabela w bazie danych, a playbooki działają na [runnerze](../rte/runner/), nie w tym podzie. Mimo to zachowaj `replicas: 1` ze strategią `Recreate`: przy aktualizacji nowy pod czeka, aż worker załata schemat, a stary pod trzyma blokadę workera, dopóki się nie zatrzyma. Aby uruchomić kilka węzłów WWW, podziel je na węzły `AF_ROLE=controller` i worker, jak opisuje strona [Skalowanie](../production/scaling.html).
 
 `ENCRYPTION_SECRET` musi być ustawiony, zanim zostanie wprowadzone jakiekolwiek poświadczenie. Gdy poświadczenia pochodzą z seeda, baza danych staje się w praktyce pamięcią podręczną, więc jej odtworzenie oznacza ponowne zastosowanie seeda zamiast ręcznego wprowadzania wszystkiego od nowa.
 

@@ -20,5 +20,4 @@ Tu propio logotipo en la cabecera
 | Tamaño máximo | 900 KB |
 | Tamaño en la cabecera | Como máximo 200 × 33 px, manteniendo sus proporciones |
 
-Elige un archivo en **Nuevo logo** para previsualizarlo y luego pulsa **Subir**. **Logo actual** muestra el logotipo en uso y el tamaño
-con el que lo muestra la cabecera. **Eliminar logo personalizado** recupera el logotipo predeterminado, que sigue al tema.
+Elige un archivo en **Nuevo logo** para previsualizarlo y luego pulsa **Subir**. **Logo actual** muestra el logotipo en uso y el tamaño con el que lo muestra la cabecera. **Eliminar logo personalizado** recupera el logotipo predeterminado, que sigue al tema.

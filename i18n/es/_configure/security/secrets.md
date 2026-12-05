@@ -49,16 +49,10 @@ Cuando los secretos guardados se cifraron con una clave que no es ninguna de las
 
 Un inicio de sesión devuelve un token de acceso de corta duración y un token de refresco más largo, que el navegador usa para obtener un par nuevo:
 
-* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` por defecto. Un valor más corto
-  limita el uso de un token interceptado.
-* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` por
-  defecto. Es el tiempo que un navegador inactivo sigue con la sesión iniciada.
-* La opción de rol `allowApiTokens` permite a un usuario pedir un token de API válido durante un número de días, y
-  `extendedTokenExpiration` añade uno que nunca caduca. Concédelas solo a los roles que necesiten acceso a la API desde scripts.
-  En la [página del perfil](../profile/api-token.html) un token se crea desde una sesión del navegador iniciada hace como mucho 10 minutos,
-  y nunca desde otro token de API. Un token que nunca caduca dura 50 años, y los eventos de abajo también lo terminan.
-* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` por defecto. Lo máximo que dura un token
-  de API: una petición más larga se recorta a ese valor.
+* [`ACCESS_TOKEN_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_EXPIRATION) : `30m` por defecto. Un valor más corto limita el uso de un token interceptado.
+* [`ACCESS_TOKEN_REFRESH_EXPIRATION`](../customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) : `24h` por defecto. Es el tiempo que un navegador inactivo sigue con la sesión iniciada.
+* La opción de rol `allowApiTokens` permite a un usuario pedir un token de API válido durante un número de días, y `extendedTokenExpiration` añade uno que nunca caduca. Concédelas solo a los roles que necesiten acceso a la API desde scripts. En la [página del perfil](../profile/api-token.html) un token se crea desde una sesión del navegador iniciada hace como mucho 10 minutos, y nunca desde otro token de API. Un token que nunca caduca dura 50 años, y los eventos de abajo también lo terminan.
+* [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) : `90` por defecto. Lo máximo que dura un token de API: una petición más larga se recorta a ese valor.
 
 Un token es un JWT firmado, pero el servidor también mantiene una lista de tokens revocados, compartida por todos los nodos de la aplicación, así que un token puede terminar antes de caducar:
 

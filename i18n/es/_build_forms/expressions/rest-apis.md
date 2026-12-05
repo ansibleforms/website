@@ -144,15 +144,11 @@ fn.fnRestAdvanced(
 
 ## Certificados y tiempos de espera
 
-Desde 7.3.0, cada función auxiliar REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) comprueba el certificado
-TLS del endpoint y deja de esperar tras un tiempo fijado:
+Desde 7.3.0, cada función auxiliar REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) comprueba el certificado TLS del endpoint y deja de esperar tras un tiempo fijado:
 
 | Ajuste | Qué cambia |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` omite la comprobación del certificado. Hasta 7.2.0 nunca se comprobaba; mantenlo en `0` y confía en una CA privada con `NODE_EXTRA_CA_CERTS` en su lugar |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Cuánto espera una llamada una respuesta, 60 segundos por defecto; un endpoint que nunca responde hace fallar el campo en lugar de bloquearlo |
 
-Desde 7.3.0, un campo cuyo endpoint tiene un certificado autofirmado falla con un error de certificado hasta que se configura uno de los dos.
-[Llamadas REST y jq](../customization/security.html#rest-calls-and-jq) describe ambos, y cómo confiar en una CA privada para todas las llamadas REST a la vez.
-[`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) no es una función auxiliar REST: ignora ambos ajustes, siempre comprueba el
-certificado y espera como máximo 30 segundos.
+Desde 7.3.0, un campo cuyo endpoint tiene un certificado autofirmado falla con un error de certificado hasta que se configura uno de los dos. [Llamadas REST y jq](../customization/security.html#rest-calls-and-jq) describe ambos, y cómo confiar en una CA privada para todas las llamadas REST a la vez. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) no es una función auxiliar REST: ignora ambos ajustes, siempre comprueba el certificado y espera como máximo 30 segundos.

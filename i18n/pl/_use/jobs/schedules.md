@@ -35,14 +35,10 @@ Formularz może zrobić więcej niż natychmiastowe uruchomienie: lista rozwijan
 Akcja, której opcja roli jest wyłączona, nie jest wyświetlana. Przed każdą z nich formularz jest walidowany, tak jak przy **Wyślij**. Obie akcje harmonogramu tworzą wpis w **Zadania > Zaplanowane**; **Zapisz** tworzy wpis na stronie **Zapisane zadania**. Pasek boczny strony [Zadania](./) otwiera je w sekcji **Przyszłe** jako **Zaplanowane** i **Zapisane**. Opcje ról opisano w [Opcje ról](../repositories/roles.html#role-options).
 
 {: .warning }
-> Traktuj `allowScheduledJobs` jako opcję na poziomie administratora. Jej harmonogramy nie należą do użytkownika, który je utworzył: każdy użytkownik
-> z tą opcją widzi wszystkie harmonogramy i może je zmieniać. Taki harmonogram działa też z uprawnieniami administratora, dla dowolnego formularza, niezależnie od
-> dostępu samego twórcy. Przyznawaj ją tylko rolom, którym zaufałbyś jak administratorom.
+> Traktuj `allowScheduledJobs` jako opcję na poziomie administratora. Jej harmonogramy nie należą do użytkownika, który je utworzył: każdy użytkownik z tą opcją widzi wszystkie harmonogramy i może je zmieniać. Taki harmonogram działa też z uprawnieniami administratora, dla dowolnego formularza, niezależnie od dostępu samego twórcy. Przyznawaj ją tylko rolom, którym zaufałbyś jak administratorom.
 
 {: .note }
-> **Uruchom później (jednorazowo)** wymaga tylko `allowPlannedJobs`. Dla użytkownika bez `allowScheduledJobs` planuje uruchomienie **jako ten
-> użytkownik**: serwer sprawdza, czy użytkownik może uruchomić formularz, a zadanie działa jako on i należy do niego, gdy nadejdzie jego czas
-> (zobacz [Zaplanowane uruchomienia](#planned-runs)).
+> **Uruchom później (jednorazowo)** wymaga tylko `allowPlannedJobs`. Dla użytkownika bez `allowScheduledJobs` planuje uruchomienie **jako ten użytkownik**: serwer sprawdza, czy użytkownik może uruchomić formularz, a zadanie działa jako on i należy do niego, gdy nadejdzie jego czas (zobacz [Zaplanowane uruchomienia](#planned-runs)).
 
 ---
 
@@ -50,10 +46,8 @@ Akcja, której opcja roli jest wyłączona, nie jest wyświetlana. Przed każdą
 
 Wypełnij formularz, a następnie otwórz listę rozwijaną obok **Wyślij** i wybierz jedną z akcji harmonogramu.
 
-- **Harmonogram (cykliczny)** otwiera **Utwórz harmonogram**: wpisz **Nazwa** i **Wyrażenie cron** (domyślne `0 0 * * *`
-  uruchamia codziennie o północy), a następnie wybierz **Utwórz harmonogram**.
-- **Uruchom później (jednorazowo)** otwiera **Uruchom później**: wpisz **Nazwa** i wybierz datę i godzinę **Uruchom o**, a następnie wybierz
-  **Zaplanuj zadanie**.
+- **Harmonogram (cykliczny)** otwiera **Utwórz harmonogram**: wpisz **Nazwa** i **Wyrażenie cron** (domyślne `0 0 * * *` uruchamia codziennie o północy), a następnie wybierz **Utwórz harmonogram**.
+- **Uruchom później (jednorazowo)** otwiera **Uruchom później**: wpisz **Nazwa** i wybierz datę i godzinę **Uruchom o**, a następnie wybierz **Zaplanuj zadanie**.
 
 Nazwa musi być unikalna wśród wszystkich harmonogramów. Harmonogram zachowuje nazwę formularza i kopię extravars, które formularz wygenerował w tym momencie, zapisaną jako YAML; każde uruchomienie używa tej kopii, więc edytuj ją na stronie harmonogramu, aby zmienić to, co otrzymuje zadanie. Aby zamiast tego zaplanować go regułą rrule lub nadać mu koniec, otwórz jego stronę i zmień jego kartę **Harmonogram**.
 
@@ -132,8 +126,7 @@ Harmonogram cykliczny może przyjąć standardowe 5-polowe wyrażenie cron: minu
 Edytor cron opisuje wyrażenie słowami, oferuje gotowe ustawienia i pokazuje podgląd następnych uruchomień. Serwer odrzuca wyrażenie, którego nie potrafi wykonać, lub takie, które nigdy nie może wystąpić. Więcej przykładów i funkcje cron, których edytor nie akceptuje, znajdziesz w FAQ w [Jakich wyrażeń cron mogę używać?](../faq.html#which-cron-expressions-can-i-use).
 
 {: .note }
-> Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (domyślnie `UTC`),
-> a nie w strefie czasowej twojego profilu czy przeglądarki. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie.
+> Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](../customization/logging.html#env_LOG_TZ) (domyślnie `UTC`), a nie w strefie czasowej twojego profilu czy przeglądarki. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie.
 
 ---
 
@@ -159,10 +152,8 @@ Serwer odrzuca regułę, której nie potrafi wykonać, i podaje przyczynę:
 
 - brak `DTSTART`, więcej niż jeden albo jeden bez strefy czasowej, a także `EXDATE` lub `RDATE`;
 - reguła bez `INTERVAL`, `FREQ=SECONDLY`, `BYDAY` z liczbą (`5MO`) albo `COUNT` razem z `UNTIL`;
-- `COUNT` powyżej 999, liczba `BYxxx` spoza zakresu (`BYHOUR` od 0 do 23, `BYSETPOS` od 1 do 366 lub od -366 do -1 …), `WKST`,
-  który nie jest dniem tygodnia, `DTSTART` lub `UNTIL`, który nie jest prawdziwą datą (`20300230`), albo część podana dwukrotnie w regule;
-- reguła, która nigdy się nie uruchamia: brak uruchomienia w ciągu 50 lat od jej `DTSTART`, np. `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` od
-  północy, która trafia tylko w parzyste godziny.
+- `COUNT` powyżej 999, liczba `BYxxx` spoza zakresu (`BYHOUR` od 0 do 23, `BYSETPOS` od 1 do 366 lub od -366 do -1 …), `WKST`, który nie jest dniem tygodnia, `DTSTART` lub `UNTIL`, który nie jest prawdziwą datą (`20300230`), albo część podana dwukrotnie w regule;
+- reguła, która nigdy się nie uruchamia: brak uruchomienia w ciągu 50 lat od jej `DTSTART`, np. `FREQ=HOURLY;INTERVAL=2;BYHOUR=1` od północy, która trafia tylko w parzyste godziny.
 
 Edytor to pole tekstowe: nowa reguła rrule zaczyna jako codziennie o północy w strefie czasowej twojej przeglądarki. Od razu mówi, dlaczego reguła zostałaby odrzucona, a w przeciwnym razie pokazuje jej trzy następne uruchomienia we własnej strefie czasowej reguły lub **Ta reguła rrule nie ma już żadnego uruchomienia.**, gdy jej `UNTIL` lub `COUNT` już minęło. Godzina pomijana przez zmianę czasu uruchamia się, gdy zegar do niej dojdzie (02:30 uruchamia się o 03:30 w noc, gdy zegar przeskakuje z 02:00 na 03:00), tak jak w cronie; godzina, którą zegar pokazuje dwa razy, uruchamia się raz, za pierwszym razem.
 
@@ -189,10 +180,8 @@ Harmonogram jednorazowy nie ma końca: kończy się wraz ze swoim uruchomieniem.
 Gdy nadchodzi termin harmonogramu, trafia on do kolejki, a serwer uruchamia harmonogramy z kolejki po jednym, sprawdzając kolejkę co 10 sekund.
 
 - Harmonogramy **cykliczne** pomijają uruchomienie, gdy poprzednie uruchomienie wciąż jest w kolejce lub działa, więc uruchomienia nigdy się nie nakładają.
-- Harmonogramy **jednorazowe** uruchamiają się w ciągu minuty od swojej chwili, a następnie są usuwane (lub zachowywane jako wyłączone, gdy **Usuń po
-  uruchomieniu** jest wyłączone), także gdy zostały uruchomione przez **Uruchom teraz**.
-- **Stan** ma wartość `success`, gdy zadanie zostało uruchomione, i `failed`, gdy nie dało się go uruchomić. `success` mówi tylko, że zadanie zostało
-  uruchomione: otwórz zadanie, aby zobaczyć, jak się zakończyło.
+- Harmonogramy **jednorazowe** uruchamiają się w ciągu minuty od swojej chwili, a następnie są usuwane (lub zachowywane jako wyłączone, gdy **Usuń po uruchomieniu** jest wyłączone), także gdy zostały uruchomione przez **Uruchom teraz**.
+- **Stan** ma wartość `success`, gdy zadanie zostało uruchomione, i `failed`, gdy nie dało się go uruchomić. `success` mówi tylko, że zadanie zostało uruchomione: otwórz zadanie, aby zobaczyć, jak się zakończyło.
 
 Harmonogram utworzony z `allowScheduledJobs` działa jako wbudowany użytkownik `Schedule Service` (typ `schedule`) z rolą `admin`. Może uruchomić dowolny formularz, niezależnie od dostępu osoby, która utworzyła harmonogram, a `ansibleforms_user` w jego extravars opisuje tego użytkownika. [Zaplanowane uruchomienie](#planned-runs) działa natomiast jako użytkownik, który je zaplanował.
 
@@ -215,12 +204,9 @@ Jego `one_time_run` to chwila uruchomienia harmonogramu jednorazowego, `null` dl
 
 **Uruchom później (jednorazowo)** wybrane przez użytkownika bez `allowScheduledJobs` tworzy zaplanowane uruchomienie: jednorazowy harmonogram powiązany z tym użytkownikiem.
 
-- **Przy planowaniu** serwer sprawdza, czy użytkownik może uruchomić formularz (jego `roles`), a tryb verbose wymaga
-  `allowVerboseMode`. Zaplanowane uruchomienie jest zawsze jednorazowe; wyrażenie cron lub reguła rrule jest odrzucane.
-- **Przy weryfikacji uruchomienia `enforce`** wartości pól są sprawdzane podczas planowania, więc uruchomienie, które zostałoby odrzucone, jest
-  odrzucane, gdy użytkownik wciąż na nie patrzy.
-- **Gdy się uruchamia**, zadanie działa jako ten użytkownik i należy do niego, przechodząc te same sprawdzenia co uruchomienie z przeglądarki:
-  role formularza w ich ówczesnej postaci, usunięcie zastrzeżonych extravars i weryfikacja uruchomienia. `ansibleforms_user` opisuje tego użytkownika.
+- **Przy planowaniu** serwer sprawdza, czy użytkownik może uruchomić formularz (jego `roles`), a tryb verbose wymaga `allowVerboseMode`. Zaplanowane uruchomienie jest zawsze jednorazowe; wyrażenie cron lub reguła rrule jest odrzucane.
+- **Przy weryfikacji uruchomienia `enforce`** wartości pól są sprawdzane podczas planowania, więc uruchomienie, które zostałoby odrzucone, jest odrzucane, gdy użytkownik wciąż na nie patrzy.
+- **Gdy się uruchamia**, zadanie działa jako ten użytkownik i należy do niego, przechodząc te same sprawdzenia co uruchomienie z przeglądarki: role formularza w ich ówczesnej postaci, usunięcie zastrzeżonych extravars i weryfikacja uruchomienia. `ansibleforms_user` opisuje tego użytkownika.
 
 Planujący nie widzi **Zadania > Zaplanowane**, co wymaga `allowScheduledJobs`; zadanie pojawia się w jego własnej historii zadań. Zaplanowane uruchomienie jest zawsze usuwane po uruchomieniu.
 
@@ -230,10 +216,8 @@ Planujący nie widzi **Zadania > Zaplanowane**, co wymaga `allowScheduledJobs`; 
 
 Harmonogram odwołuje się do formularza po nazwie i uruchamia go w postaci zdefiniowanej w chwili każdego uruchomienia.
 
-- **Formularz zostaje zmieniony**: następne uruchomienie używa nowej definicji (playbook, szablon, inwentarz) z extravars zapisanymi w
-  harmonogramie. Formularz nie jest renderowany, więc żadne pole nie jest przeliczane; dostosuj extra vars harmonogramu.
-- **Formularz zostaje przemianowany lub usunięty**: uruchomienie kończy się błędem, **Stan** zmienia się na `failed`, a **Ostatni start**
-  po najechaniu pokazuje `Failed to launch : No such form '<name>'`. Edytuj harmonogram i wybierz właściwy formularz albo go usuń.
+- **Formularz zostaje zmieniony**: następne uruchomienie używa nowej definicji (playbook, szablon, inwentarz) z extravars zapisanymi w harmonogramie. Formularz nie jest renderowany, więc żadne pole nie jest przeliczane; dostosuj extra vars harmonogramu.
+- **Formularz zostaje przemianowany lub usunięty**: uruchomienie kończy się błędem, **Stan** zmienia się na `failed`, a **Ostatni start** po najechaniu pokazuje `Failed to launch : No such form '<name>'`. Edytuj harmonogram i wybierz właściwy formularz albo go usuń.
 
 ---
 
@@ -266,6 +250,4 @@ Od wersji 7.8.0 harmonogram w API ma trzy pola planu, z których dokładnie jedn
 | `remove_after_run` | Harmonogram jednorazowy: `false` zachowuje go, wyłączony, po uruchomieniu |
 
 {: .warning }
-> Para, którą API przyjmowało przed wersją 7.8.0, `one_time_run: true` z `run_at`, jest przestarzała od wersji 7.8.0 i zostanie usunięta w wersji 8.
-> Nadal jest odczytywana jako `one_time_run` w tej chwili, z ostrzeżeniem w logu serwera; `one_time_run: false` z cronem jest odczytywane jako
-> ten cron.
+> Para, którą API przyjmowało przed wersją 7.8.0, `one_time_run: true` z `run_at`, jest przestarzała od wersji 7.8.0 i zostanie usunięta w wersji 8. Nadal jest odczytywana jako `one_time_run` w tej chwili, z ostrzeżeniem w logu serwera; `one_time_run: false` z cronem jest odczytywane jako ten cron.

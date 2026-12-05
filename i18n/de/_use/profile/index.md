@@ -28,8 +28,7 @@ Für jeden Benutzer: Ihr eigenes Konto, Ihre Einstellungen, Ihr Passwort, Ihre B
 
 ## Eine Ansicht öffnen
 
-Das linke Menü listet die Ansichten des Profils in alphabetischer Reihenfolge auf. Jede Ansicht hat ihre eigene Adresse,
-sodass Sie direkt darauf verlinken können:
+Das linke Menü listet die Ansichten des Profils in alphabetischer Reihenfolge auf. Jede Ansicht hat ihre eigene Adresse, sodass Sie direkt darauf verlinken können:
 
 | Ansicht | Adresse |
 |---|---|
@@ -39,8 +38,7 @@ sodass Sie direkt darauf verlinken können:
 | Berechtigungen | `/profile/permissions` |
 | Einstellungen | `/profile/preferences` |
 
-`/profile` allein öffnet die erste Ansicht des Menüs. Ansichten, die Ihre Rollen nicht erlauben, sind ausgeblendet; ihre Adresse öffnet stattdessen die erste
-Ansicht. **API-Tokens** wird nur angezeigt, wenn eine Ihrer Rollen die Rollenoption `allowApiTokens` hat.
+`/profile` allein öffnet die erste Ansicht des Menüs. Ansichten, die Ihre Rollen nicht erlauben, sind ausgeblendet; ihre Adresse öffnet stattdessen die erste Ansicht. **API-Tokens** wird nur angezeigt, wenn eine Ihrer Rollen die Rollenoption `allowApiTokens` hat.
 
 ---
 

@@ -28,8 +28,7 @@ Pick **Directly on this server, no containers** at the installer's **Engine** st
 * **systemd** : the services run as systemd units
 * **A supported Linux** : Ubuntu, Debian, RHEL and its rebuilds such as Rocky Linux and AlmaLinux, SUSE Linux Enterprise or openSUSE
 * **amd64 or arm64**
-* **Internet access** : to the distribution's repositories, GitHub, nodejs.org and the Python and Ansible package indexes (see
-  [Air-gapped](#air-gapped) for what a release bundle replaces)
+* **Internet access** : to the distribution's repositories, GitHub, nodejs.org and the Python and Ansible package indexes (see [Air-gapped](#air-gapped) for what a release bundle replaces)
 
 On a server that does not meet these, the engine shows as *Directly on this server (needs root: run the installer with sudo)* or *Directly on this server (not supported on this Linux)*. Every role installs this way: a controller, a [Runner](installer.html#a-runner) and a Builder, whose binary, BuildKit and two services are described in [A native Builder](installer.html#a-native-builder).
 
@@ -51,13 +50,10 @@ The installer installs these from the distribution's packages, for a controller 
 
 Then, into the installation folder, with every download checked against its published checksum:
 
-* **AnsibleForms** : the release bundle `ansibleforms-<version>-linux-<arch>.tar.gz` from the app's GitHub release, the app built for
-  Node.js. A version without a bundle says *Installing without containers needs AnsibleForms 7.3.0 or later.*
+* **AnsibleForms** : the release bundle `ansibleforms-<version>-linux-<arch>.tar.gz` from the app's GitHub release, the app built for Node.js. A version without a bundle says *Installing without containers needs AnsibleForms 7.3.0 or later.*
 * **Node.js** : the newest release of the major version the bundle names, from nodejs.org
-* **Python and Ansible** : uv, then with it the Python of the RTE images and a virtual environment with Ansible and the libraries of
-  the full RTE image, then its Ansible collections (see [The RTE images](../rte/images.html)). This takes a few minutes
-* **The starting files** : the forms, playbooks and settings of the [docker-compose project](https://github.com/ansibleforms/docker)'s
-  `data` folder, as a new Docker Compose install gets them. A Runner keeps only its Ansible configuration, ssh and git settings
+* **Python and Ansible** : uv, then with it the Python of the RTE images and a virtual environment with Ansible and the libraries of the full RTE image, then its Ansible collections (see [The RTE images](../rte/images.html)). This takes a few minutes
+* **The starting files** : the forms, playbooks and settings of the [docker-compose project](https://github.com/ansibleforms/docker)'s `data` folder, as a new Docker Compose install gets them. A Runner keeps only its Ansible configuration, ssh and git settings
 
 For a controller it then makes the `AnsibleForms` schema in MariaDB, and a database user named after the instance with all rights on that schema and none elsewhere, signing in from this server only.
 
@@ -113,8 +109,7 @@ The app may listen on a port under 1024, such as `443`, without root. The Node r
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` upgrades a native install as it does the others (see [Upgrade](installer.html#upgrade)), in this order:
 
-1. Puts the new release in place next to the one that runs: its bundle, Node.js, Python, Ansible and the collections. The running
-   services are not touched yet
+1. Puts the new release in place next to the one that runs: its bundle, Node.js, Python, Ansible and the collections. The running services are not touched yet
 2. Adds the new starting files the release brings, keeping every file that exists
 3. Backs up the database (a controller) into `installer-backups/`, with a copy of `app.env` and `rte.env`
 4. Stops the services, points `current` at the new release, and starts them again

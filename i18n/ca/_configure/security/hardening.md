@@ -23,12 +23,9 @@ El compte d'admin, els límits d'inici de sessió, la base de dades, les express
 
 El compte d'admin local es crea a la primera arrencada a partir d'[`ADMIN_USERNAME`](../customization/server.html#env_ADMIN_USERNAME) i [`ADMIN_PASSWORD`](../customization/server.html#env_ADMIN_PASSWORD), el valor predeterminat del qual és `AnsibleForms!123`.
 
-* Un inici de sessió amb la contrasenya predeterminada pública `AnsibleForms!123` l'ha de canviar primer: fins aleshores el servidor respon
-  a qualsevol petició excepte el canvi de contrasenya amb `403` (codi `password_change_required`), i el navegador mostra una
-  pàgina de canvi de contrasenya que no es pot tancar. La contrasenya nova no pot tornar a ser la predeterminada.
+* Un inici de sessió amb la contrasenya predeterminada pública `AnsibleForms!123` l'ha de canviar primer: fins aleshores el servidor respon a qualsevol petició excepte el canvi de contrasenya amb `403` (codi `password_change_required`), i el navegador mostra una pàgina de canvi de contrasenya que no es pot tancar. La contrasenya nova no pot tornar a ser la predeterminada.
 * `ADMIN_PASSWORD` només es llegeix quan es crea el compte per primera vegada: defineix el teu propi valor abans de la primera arrencada.
-* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` restableix la contrasenya a `ADMIN_PASSWORD` a cada
-  arrencada. Fes-lo servir només per recuperar una contrasenya perduda, i després treu-lo i reinicia.
+* [`REINIT_ADMIN`](../customization/server.html#env_REINIT_ADMIN)`=1` restableix la contrasenya a `ADMIN_PASSWORD` a cada arrencada. Fes-lo servir només per recuperar una contrasenya perduda, i després treu-lo i reinicia.
 * Defineix primer els dos secrets mestres: vegeu [Secrets i xifratge](secrets.html).
 * Quan l'inici de sessió per LDAP o SSO funcioni, conserva l'admin local només per a emergències, amb una contrasenya llarga desada al teu gestor de contrasenyes.
 
@@ -57,25 +54,16 @@ Una contrasenya local definida a través de l'aplicació, per a un usuari nou, p
 
 AnsibleForms conserva totes les credencials i totes les tasques a la seva base de dades MySQL, així que mantén aquesta base de dades fora de la xarxa:
 
-* El projecte docker-compose publica MySQL a l'amfitrió (`MYSQLDB_LOCAL_PORT`, `3306`) i ve amb la contrasenya de root
-  `AnsibleForms!123`. Treu aquest mapatge de port, o lliga'l a `127.0.0.1`, i canvia la contrasenya.
-* Connecta't amb un compte dedicat en lloc de `root`, definit a [`DB_USER`](../customization/server.html#env_DB_USER) i
-  [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Només necessita permisos sobre l'esquema `AnsibleForms`:
+* El projecte docker-compose publica MySQL a l'amfitrió (`MYSQLDB_LOCAL_PORT`, `3306`) i ve amb la contrasenya de root `AnsibleForms!123`. Treu aquest mapatge de port, o lliga'l a `127.0.0.1`, i canvia la contrasenya.
+* Connecta't amb un compte dedicat en lloc de `root`, definit a [`DB_USER`](../customization/server.html#env_DB_USER) i [`DB_PASSWORD`](../customization/server.html#env_DB_PASSWORD). Només necessita permisos sobre l'esquema `AnsibleForms`:
 
   ```sql
   CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
   GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
   ```
 
-  Això cobreix la creació de l'esquema (el `CREATE DATABASE` inclòs), l'aplicació de pedaços a les actualitzacions, i les
-  [còpies de seguretat](../production/backups.html) i restauracions, que s'executen amb el mateix usuari: el bolcat es fa amb
-  `--no-tablespaces`, de manera que no cal cap permís de tot el servidor com ara `PROCESS`. Substitueix `%` per l'adreça de
-  l'aplicació sempre que puguis. Un usuari amb permisos sobre totes les bases de dades, com en té `root`, converteix un forat a l'aplicació en
-  un forat a tot el servidor de bases de dades: la pàgina **Estat** n'avisa a la comprovació **Usuari de la base de dades**, i el registre
-  a cada arrencada.
-* Posa [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) a `0` un cop existeix l'esquema.
-  Crear l'esquema elimina primer totes les taules; amb `0` ni l'arrencada inicial ni l'endpoint `/api/v2/schema`
-  ho poden executar.
+  Això cobreix la creació de l'esquema (el `CREATE DATABASE` inclòs), l'aplicació de pedaços a les actualitzacions, i les [còpies de seguretat](../production/backups.html) i restauracions, que s'executen amb el mateix usuari: el bolcat es fa amb `--no-tablespaces`, de manera que no cal cap permís de tot el servidor com ara `PROCESS`. Substitueix `%` per l'adreça de l'aplicació sempre que puguis. Un usuari amb permisos sobre totes les bases de dades, com en té `root`, converteix un forat a l'aplicació en un forat a tot el servidor de bases de dades: la pàgina **Estat** n'avisa a la comprovació **Usuari de la base de dades**, i el registre a cada arrencada.
+* Posa [`ALLOW_SCHEMA_CREATION`](../customization/server.html#env_ALLOW_SCHEMA_CREATION) a `0` un cop existeix l'esquema. Crear l'esquema elimina primer totes les taules; amb `0` ni l'arrencada inicial ni l'endpoint `/api/v2/schema` ho poden executar.
 
 ---
 
@@ -85,8 +73,7 @@ Les expressions del servidor s'executen al servidor per a qualsevol usuari que h
 
 * [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) : `strict` o `paranoid`, mai `legacy`, que permet als usuaris executar codi al servidor.
 * [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) : hosts als quals no poden arribar les expressions REST, p. ex. `169.254.169.254,127.0.0.0/8`.
-* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quan està definida, les expressions REST només poden arribar
-  a aquests hosts i rangs. La llista de denegats hi guanya.
+* [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) : quan està definida, les expressions REST només poden arribar a aquests hosts i rangs. La llista de denegats hi guanya.
 
 Totes dues llistes només cobreixen les funcions auxiliars REST del mateix AnsibleForms; els playbooks s'executen fora i no es filtren.
 
@@ -98,11 +85,8 @@ Des de la 7.3.0 les funcions auxiliars REST comproven el certificat de l'endpoin
 
 Les extravars i la sortida de les tasques es desen a la base de dades i es mostren a tothom qui pot veure la tasca:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars la clau de les quals coincideix
-  es mostren com a `********`. El valor predeterminat és `password|secret|token`; els camps de contrasenya sempre s'emmascaren. Amplia'l amb
-  els noms que fan servir els teus formularis, per exemple `password|secret|token|apikey|passphrase`.
-* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : retalla l'objecte `ansibleforms_user`
-  que s'envia amb cada tasca, que si no conté tota la pertinença a grups de l'usuari.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars la clau de les quals coincideix es mostren com a `********`. El valor predeterminat és `password|secret|token`; els camps de contrasenya sempre s'emmascaren. Amplia'l amb els noms que fan servir els teus formularis, per exemple `password|secret|token|apikey|passphrase`.
+* [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : retalla l'objecte `ansibleforms_user` que s'envia amb cada tasca, que si no conté tota la pertinença a grups de l'usuari.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) només amaga tasques sorolloses; amaga els secrets amb `no_log`.
 
 ---
@@ -113,8 +97,7 @@ La interfície se serveix amb una capçalera Content-Security-Policy, que limita
 
 * Els scripts només vénen de la mateixa aplicació, de manera que un script injectat en una pàgina no s'executa.
 * Cap altre lloc web no pot mostrar la interfície dins d'un frame.
-* Permet el que necessita l'aplicació: les expressions locals dels formularis avaluades al navegador (`'unsafe-eval'`), els estils
-  en línia, imatges de qualsevol URL (imatges de formularis i de categories), i els workers de l'editor de codi.
+* Permet el que necessita l'aplicació: les expressions locals dels formularis avaluades al navegador (`'unsafe-eval'`), els estils en línia, imatges de qualsevol URL (imatges de formularis i de categories), i els workers de l'editor de codi.
 
 [`CONTENT_SECURITY_POLICY`](../customization/security.html#env_CONTENT_SECURITY_POLICY) és `1` per defecte i s'hi hauria de quedar. Amb `0` la política s'envia com a `Content-Security-Policy-Report-Only`: la consola del navegador llista el que bloquejaria, i no es bloqueja res. Fes servir `0` només per a una configuració que encara no pot funcionar amb la política, com ara un proxy invers que injecta un script propi. Un canvi a la pàgina de configuració s'aplica sense reiniciar.
 
@@ -125,8 +108,7 @@ La interfície se serveix amb una capçalera Content-Security-Policy, que limita
 Els administradors poden canviar bona part de la configuració des del navegador. Restringeix-ho quan la configuració viu en un altre lloc:
 
 * [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` : configuració només de lectura, per a un [entorn gestionat](../seed/environment-and-audit.html).
-* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : treu el dissenyador integrat quan els formularis
-  es mantenen a git.
+* [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)`=0` : treu el dissenyador integrat quan els formularis es mantenen a git.
 
 ---
 
@@ -134,10 +116,8 @@ Els administradors poden canviar bona part de la configuració des del navegador
 
 Aquestes funcions estan desactivades per defecte. Activa-les només quan les facis servir; un canvi a la pàgina de configuració s'aplica sense reiniciar:
 
-* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : serveix el [servidor MCP](../mcp/) a `/api/v2/mcp`,
-  perquè els clients MCP puguin llançar formularis amb el token d'un usuari.
-* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : l'[assistent de xat](../chat/). Les definicions dels formularis
-  i els valors que s'estan omplint s'envien al proveïdor de models configurat.
+* [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) : serveix el [servidor MCP](../mcp/) a `/api/v2/mcp`, perquè els clients MCP puguin llançar formularis amb el token d'un usuari.
+* [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) : l'[assistent de xat](../chat/). Les definicions dels formularis i els valors que s'estan omplint s'envien al proveïdor de models configurat.
 
 [`LAUNCH_VALIDATION`](../customization/features.html#env_LAUNCH_VALIDATION) funciona al revés: és `enforce` per defecte, de manera que el servidor rebutja un llançament els valors del qual incompleixen les regles del formulari, inclosos els llançaments per l'API REST. Deixa-la així: `log` només registra el que es rebutjaria i `off` no comprova res, vegeu [Validació del llançament](../launch-validation/).
 

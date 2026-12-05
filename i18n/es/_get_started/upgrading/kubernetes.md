@@ -39,13 +39,9 @@ Prepara la actualización para poder volver atrás si algo sale mal:
 
 El chart 7.3.0 saca del modo database al runner que está junto a la aplicación, el runner de Node hasta el chart 7.9.0, modo obsoleto en la 7.3.0 y eliminado en la 8.0.0. La aplicación lo llama en `127.0.0.1` y mantiene abierto un WebSocket (`RTE_MODE=inbound`, consulta [Modos](../rte/modes.html)):
 
-* El contenedor `rte` ya no recibe `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, y toma los archivos del trabajo del
-  volumen compartido (`RTE_FILES=local`)
-* La semilla de configuración del chart declara una credencial AnsibleForms con el token y la dirección, y el runner, `rte_mode: inbound`, que inicia
-  sesión con ella. Con la semilla del chart, no hay nada que hacer
-* Con `containers.rte.seedRunner: false`, o con una semilla de configuración propia (`CONFIG_SEED_PATH`), el runner ya no se añade a sí mismo.
-  Decláralo tú, en tu semilla o en **Conexiones → Runners**: una credencial AnsibleForms con `http://127.0.0.1:<port>` y el token,
-  y un runner de tipo AnsibleForms con `rte_mode: inbound` que la nombre. Las notas que Helm muestra tras la actualización indican cómo
+* El contenedor `rte` ya no recibe `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, y toma los archivos del trabajo del volumen compartido (`RTE_FILES=local`)
+* La semilla de configuración del chart declara una credencial AnsibleForms con el token y la dirección, y el runner, `rte_mode: inbound`, que inicia sesión con ella. Con la semilla del chart, no hay nada que hacer
+* Con `containers.rte.seedRunner: false`, o con una semilla de configuración propia (`CONFIG_SEED_PATH`), el runner ya no se añade a sí mismo. Decláralo tú, en tu semilla o en **Conexiones → Runners**: una credencial AnsibleForms con `http://127.0.0.1:<port>` y el token, y un runner de tipo AnsibleForms con `rte_mode: inbound` que la nombre. Las notas que Helm muestra tras la actualización indican cómo
 
 Desde la 7.3.0, el chart también instala un runner por sí solo, con `runner.enabled` (consulta [Un Runner en Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 

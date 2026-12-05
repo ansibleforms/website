@@ -39,13 +39,9 @@ Préparez la mise à niveau pour pouvoir revenir en arrière si quelque chose se
 
 Le chart 7.3.0 sort le runner placé à côté de l'application, le runner Node jusqu'au chart 7.9.0, du mode base de données, obsolète en 7.3.0 et supprimé en 8.0.0. L'application l'appelle sur `127.0.0.1` et garde un WebSocket ouvert (`RTE_MODE=inbound`, voir [Modes](../rte/modes.html)) :
 
-* Le conteneur `rte` ne reçoit plus `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, et prend les fichiers du job sur
-  le volume partagé (`RTE_FILES=local`)
-* Le seed de configuration du chart déclare un identifiant AnsibleForms avec le jeton et l'adresse, et le runner, `rte_mode: inbound`, qui s'authentifie
-  avec. Avec le seed du chart, il n'y a rien à faire
-* Avec `containers.rte.seedRunner: false`, ou un seed de configuration à vous (`CONFIG_SEED_PATH`), le runner ne s'ajoute plus lui-même.
-  Déclarez-le vous-même, dans votre seed ou sous **Connexions → Runners** : un identifiant AnsibleForms avec `http://127.0.0.1:<port>` et le jeton,
-  et un runner de type AnsibleForms avec `rte_mode: inbound` qui le nomme. Les notes que Helm affiche après la mise à niveau montrent comment faire
+* Le conteneur `rte` ne reçoit plus `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, et prend les fichiers du job sur le volume partagé (`RTE_FILES=local`)
+* Le seed de configuration du chart déclare un identifiant AnsibleForms avec le jeton et l'adresse, et le runner, `rte_mode: inbound`, qui s'authentifie avec. Avec le seed du chart, il n'y a rien à faire
+* Avec `containers.rte.seedRunner: false`, ou un seed de configuration à vous (`CONFIG_SEED_PATH`), le runner ne s'ajoute plus lui-même. Déclarez-le vous-même, dans votre seed ou sous **Connexions → Runners** : un identifiant AnsibleForms avec `http://127.0.0.1:<port>` et le jeton, et un runner de type AnsibleForms avec `rte_mode: inbound` qui le nomme. Les notes que Helm affiche après la mise à niveau montrent comment faire
 
 Depuis la 7.3.0, le chart installe aussi un runner à part, avec `runner.enabled` (voir [Un Runner sur Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 

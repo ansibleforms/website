@@ -40,5 +40,4 @@ Zodra de einddatum voorbij is, wordt een aankondiging verwijderd: de lijst bewaa
 
 Vanaf 7.3.0 opent elke aankondiging op een eigen pagina, op `/settings/announcements/<id>`, met één tabblad, **Details**.
 
-Daarop staan het bericht, het type, de start- en einddatum en de schakelaar **Ingeschakeld**, die meteen wordt opgeslagen; de andere velden worden opgeslagen
-met **Opslaan**, en **Verwijderen** verwijdert de aankondiging. De titel van de pagina noemt haar bij de eerste tekens van haar bericht.
+Daarop staan het bericht, het type, de start- en einddatum en de schakelaar **Ingeschakeld**, die meteen wordt opgeslagen; de andere velden worden opgeslagen met **Opslaan**, en **Verwijderen** verwijdert de aankondiging. De titel van de pagina noemt haar bij de eerste tekens van haar bericht.

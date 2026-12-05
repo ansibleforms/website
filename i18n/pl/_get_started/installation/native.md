@@ -29,8 +29,7 @@ Wybierz **Bezpośrednio na tym serwerze, bez kontenerów** w kroku **Silnik** in
 * **systemd** : usługi działają jako jednostki systemd
 * **Obsługiwanego Linuksa** : Ubuntu, Debian, RHEL i jego klony, takie jak Rocky Linux i AlmaLinux, SUSE Linux Enterprise lub openSUSE
 * **amd64 lub arm64**
-* **Dostępu do internetu** : do repozytoriów dystrybucji, GitHub, nodejs.org oraz indeksów pakietów Pythona i Ansible (zobacz
-  [Bez dostępu do sieci](#air-gapped), aby dowiedzieć się, co zastępuje paczka wydania)
+* **Dostępu do internetu** : do repozytoriów dystrybucji, GitHub, nodejs.org oraz indeksów pakietów Pythona i Ansible (zobacz [Bez dostępu do sieci](#air-gapped), aby dowiedzieć się, co zastępuje paczka wydania)
 
 Na serwerze, który tego nie spełnia, silnik jest wyświetlany jako *Bezpośrednio na tym serwerze (wymaga root: uruchom przez sudo)* lub *Bezpośrednio na tym serwerze (nieobsługiwane w tym Linuksie)*. W ten sposób instaluje się każda rola: kontroler, [Runner](installer.html#a-runner) i Builder, którego plik binarny, BuildKit i dwie usługi opisuje [Natywny Builder](installer.html#a-native-builder).
 
@@ -52,13 +51,10 @@ Instalator instaluje z pakietów dystrybucji następujące elementy, dla kontrol
 
 Następnie do folderu instalacji, przy czym każdy pobrany plik jest sprawdzany względem opublikowanej sumy kontrolnej:
 
-* **AnsibleForms** : paczka wydania `ansibleforms-<version>-linux-<arch>.tar.gz` z wydania aplikacji na GitHub, czyli aplikacja zbudowana dla
-  Node.js. Wersja bez paczki zgłasza *Instalacja bez kontenerów wymaga AnsibleForms 7.3.0 lub nowszego.*
+* **AnsibleForms** : paczka wydania `ansibleforms-<version>-linux-<arch>.tar.gz` z wydania aplikacji na GitHub, czyli aplikacja zbudowana dla Node.js. Wersja bez paczki zgłasza *Instalacja bez kontenerów wymaga AnsibleForms 7.3.0 lub nowszego.*
 * **Node.js** : najnowsze wydanie wersji głównej wskazanej przez paczkę, z nodejs.org
-* **Python i Ansible** : uv, a za jego pomocą Python z obrazów RTE i środowisko wirtualne z Ansible i bibliotekami
-  pełnego obrazu RTE, a następnie jego kolekcje Ansible (zobacz [Obrazy RTE](../rte/images.html)). Zajmuje to kilka minut
-* **Pliki startowe** : formularze, playbooki i ustawienia z folderu `data` [projektu docker-compose](https://github.com/ansibleforms/docker),
-  tak jak otrzymuje je nowa instalacja Docker Compose. Runner zachowuje tylko swoją konfigurację Ansible, ustawienia ssh i git
+* **Python i Ansible** : uv, a za jego pomocą Python z obrazów RTE i środowisko wirtualne z Ansible i bibliotekami pełnego obrazu RTE, a następnie jego kolekcje Ansible (zobacz [Obrazy RTE](../rte/images.html)). Zajmuje to kilka minut
+* **Pliki startowe** : formularze, playbooki i ustawienia z folderu `data` [projektu docker-compose](https://github.com/ansibleforms/docker), tak jak otrzymuje je nowa instalacja Docker Compose. Runner zachowuje tylko swoją konfigurację Ansible, ustawienia ssh i git
 
 Dla kontrolera tworzy następnie schemat `AnsibleForms` w MariaDB oraz użytkownika bazy danych nazwanego od instancji, z wszystkimi uprawnieniami do tego schematu i żadnymi poza nim, logującego się tylko z tego serwera.
 
@@ -114,8 +110,7 @@ Aplikacja może nasłuchiwać na porcie poniżej 1024, na przykład `443`, bez u
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` aktualizuje instalację natywną tak samo jak pozostałe (zobacz [Aktualizacja](installer.html#upgrade)), w tej kolejności:
 
-1. Umieszcza nowe wydanie obok działającego: jego paczkę, Node.js, Python, Ansible i kolekcje. Działające
-   usługi nie są jeszcze ruszane
+1. Umieszcza nowe wydanie obok działającego: jego paczkę, Node.js, Python, Ansible i kolekcje. Działające usługi nie są jeszcze ruszane
 2. Dodaje nowe pliki startowe, które przynosi wydanie, zachowując każdy istniejący plik
 3. Wykonuje kopię zapasową bazy danych (kontroler) do `installer-backups/`, z kopią `app.env` i `rte.env`
 4. Zatrzymuje usługi, przestawia `current` na nowe wydanie i uruchamia je ponownie

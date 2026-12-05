@@ -20,10 +20,8 @@ La syntaxe des workflows, les types de nœud et les réglages d'exécution de ch
 
 Les fichiers de workflow sont des fichiers YAML du dossier local des workflows et de chaque dépôt utilisé pour les workflows.
 
-- **Le dossier local** est [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), par défaut `workflows` dans le
-  dossier persistant.
-- **Un dépôt** avec **Utiliser pour les workflows ?** activé est lu en entier : ses fichiers de workflow peuvent donc se trouver dans n'importe quel dossier. Le
-  concepteur les enregistre dans le dépôt, et **Push** les envoie au dépôt distant.
+- **Le dossier local** est [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), par défaut `workflows` dans le dossier persistant.
+- **Un dépôt** avec **Utiliser pour les workflows ?** activé est lu en entier : ses fichiers de workflow peuvent donc se trouver dans n'importe quel dossier. Le concepteur les enregistre dans le dépôt, et **Push** les envoie au dépôt distant.
 
 Chaque fichier YAML qui contient `controller_workflows` ou `workflow_job_templates` est lu, jusqu'à six niveaux de dossiers, et un fichier peut contenir plusieurs workflows. Un formulaire désigne un workflow par son `name` : gardez donc des noms uniques. Quand deux workflows partagent un nom, un job qui l'exécute échoue et demande de renommer l'un d'eux.
 

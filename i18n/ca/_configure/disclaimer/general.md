@@ -50,9 +50,6 @@ Tots tres són obligatoris. La versió activada fins aleshores continua sent la 
 
 ## Activar una versió
 
-**Activa** al menú d'una fila, o l'interruptor **Activat** a la pàgina de la versió, converteix aquesta versió en la que accepten els usuaris i desactiva
-les altres.
+**Activa** al menú d'una fila, o l'interruptor **Activat** a la pàgina de la versió, converteix aquesta versió en la que accepten els usuaris i desactiva les altres.
 
-Als usuaris que ja havien acceptat aquesta versió no se'ls torna a demanar, així que pots tornar a activar una versió anterior sense demanar-ho a tothom.
-**Desactiva** a la versió activada desactiva l'avís legal fins que es torni a activar una versió; les versions i les acceptacions es conserven.
-Suprimir una versió també en suprimeix les acceptacions, i suprimir l'activada desactiva l'avís legal.
+Als usuaris que ja havien acceptat aquesta versió no se'ls torna a demanar, així que pots tornar a activar una versió anterior sense demanar-ho a tothom. **Desactiva** a la versió activada desactiva l'avís legal fins que es torni a activar una versió; les versions i les acceptacions es conserven. Suprimir una versió també en suprimeix les acceptacions, i suprimir l'activada desactiva l'avís legal.

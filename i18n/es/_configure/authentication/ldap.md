@@ -22,8 +22,7 @@ Deja que los usuarios del directorio inicien sesión con su propia contraseña y
 AnsibleForms se conecta al directorio con una cuenta de vinculación, busca al usuario y después se vincula como ese usuario para comprobar la contraseña:
 
 1. El usuario inicia sesión con nombre de usuario y contraseña. Cuando ningún usuario **local** tiene ese nombre, se prueba LDAP.
-2. AnsibleForms se vincula con la cuenta de vinculación de la credencial del directorio y busca en la **Base de búsqueda** una entrada cuyo
-   **Atributo de nombre de usuario** sea igual al nombre de usuario.
+2. AnsibleForms se vincula con la cuenta de vinculación de la credencial del directorio y busca en la **Base de búsqueda** una entrada cuyo **Atributo de nombre de usuario** sea igual al nombre de usuario.
 3. Se vincula como la entrada encontrada, con la contraseña que se ha escrito.
 4. Los grupos se leen de la entrada (o de una búsqueda de grupos), se filtran y se les añade el prefijo `ldap/`.
 
@@ -94,12 +93,8 @@ Un nombre ya ocupado recibe `-2`, `-3`, etc. Un directorio de la semilla de conf
 
 Los grupos vienen de uno de dos sitios, y el **Atributo de grupos** decide cuál se usa:
 
-- **Un atributo de la entrada del usuario**, normalmente `memberOf`. Es la configuración habitual para Active Directory, y para
-  OpenLDAP con el overlay `memberof`.
-- **Una búsqueda de grupos**, para directorios sin `memberOf`. Solo se ejecuta cuando **Base de búsqueda de grupos** y **Clase de grupo**
-  están definidos: AnsibleForms busca entonces grupos de esa clase cuyo **Atributo de miembro de grupo** contenga el
-  **Atributo de Usuario de Miembro de Grupo** del usuario, y guarda el resultado en el atributo `groups`. Pon **Atributo de grupos** a `groups`
-  para usarla.
+- **Un atributo de la entrada del usuario**, normalmente `memberOf`. Es la configuración habitual para Active Directory, y para OpenLDAP con el overlay `memberof`.
+- **Una búsqueda de grupos**, para directorios sin `memberOf`. Solo se ejecuta cuando **Base de búsqueda de grupos** y **Clase de grupo** están definidos: AnsibleForms busca entonces grupos de esa clase cuyo **Atributo de miembro de grupo** contenga el **Atributo de Usuario de Miembro de Grupo** del usuario, y guarda el resultado en el atributo `groups`. Pon **Atributo de grupos** a `groups` para usarla.
 
 {: .note }
 > Con **Atributo de grupos** `memberOf`, una búsqueda de grupos configurada se ejecuta pero su resultado no se usa para los roles.
@@ -216,10 +211,8 @@ La mayoría de los problemas con LDAP se reducen a uno de estos:
 - **Un usuario local con el mismo nombre.** Los usuarios locales se comprueban primero, así que nunca se consulta el directorio para ese nombre.
 - **Sin grupos, o con grupos equivocados.** El Atributo de grupos debe existir (`groups` con una búsqueda de grupos); `memberOf` no sigue el anidamiento.
 - **Nombres de grupo que no coinciden.** Usa `ldap/<CN>` con las mismas mayúsculas y comprueba que el Filtro de grupo conserva el grupo.
-- **DN de grupo que no empiezan por un CN.** Solo se usa el primer valor `CN=` como nombre del grupo, así que todo DN de grupo
-  debe empezar por `CN=` (o `cn=`).
+- **DN de grupo que no empiezan por un CN.** Solo se usa el primer valor `CN=` como nombre del grupo, así que todo DN de grupo debe empezar por `CN=` (o `cn=`).
 - **Certificados.** TLS necesita los dos campos de certificado de la credencial y un nombre de servidor que coincida; Ignorar certificados es solo para pruebas.
-- **Una configuración que no se puede guardar.** Cuando un directorio viene de la [semilla de configuración](../seed/managed-objects.html), su página
-  es de solo lectura: cambia el archivo de la semilla.
+- **Una configuración que no se puede guardar.** Cuando un directorio viene de la [semilla de configuración](../seed/managed-objects.html), su página es de solo lectura: cambia el archivo de la semilla.
 
 Un inicio de sesión fallido muestra un mensaje genérico. El servidor registra el motivo y lo guarda en el registro de auditoría, y para Active Directory se traduce a partir del código del directorio, p. ej. `Wrong password`, `Account locked` o `Password expired`.

@@ -29,8 +29,7 @@ Elige **Directly on this server, no containers** en el paso **Engine** del insta
 * **systemd** : los servicios se ejecutan como unidades de systemd
 * **Un Linux compatible** : Ubuntu, Debian, RHEL y sus recompilaciones como Rocky Linux y AlmaLinux, SUSE Linux Enterprise u openSUSE
 * **amd64 o arm64**
-* **Acceso a Internet** : a los repositorios de la distribución, GitHub, nodejs.org y los índices de paquetes de Python y Ansible (consulta
-  [Sin conexión](#air-gapped) para saber qué sustituye un bundle de release)
+* **Acceso a Internet** : a los repositorios de la distribución, GitHub, nodejs.org y los índices de paquetes de Python y Ansible (consulta [Sin conexión](#air-gapped) para saber qué sustituye un bundle de release)
 
 En un servidor que no cumpla esto, el motor aparece como *Directly on this server (needs root: run the installer with sudo)* o *Directly on this server (not supported on this Linux)*. Todos los roles se instalan así: un controlador, un [Runner](installer.html#a-runner) y un Builder, cuyo binario, BuildKit y dos servicios se describen en [Un Builder nativo](installer.html#a-native-builder).
 
@@ -52,13 +51,10 @@ El instalador instala lo siguiente desde los paquetes de la distribución, para 
 
 Después, en la carpeta de instalación, comprobando cada descarga con su checksum publicado:
 
-* **AnsibleForms** : el bundle de release `ansibleforms-<version>-linux-<arch>.tar.gz` de la release de GitHub de la aplicación, la aplicación compilada para
-  Node.js. Una versión sin bundle muestra *Installing without containers needs AnsibleForms 7.3.0 or later.*
+* **AnsibleForms** : el bundle de release `ansibleforms-<version>-linux-<arch>.tar.gz` de la release de GitHub de la aplicación, la aplicación compilada para Node.js. Una versión sin bundle muestra *Installing without containers needs AnsibleForms 7.3.0 or later.*
 * **Node.js** : la release más reciente de la versión mayor que indica el bundle, desde nodejs.org
-* **Python y Ansible** : uv, y con él el Python de las imágenes del RTE y un entorno virtual con Ansible y las bibliotecas de
-  la imagen completa del RTE, y después sus colecciones de Ansible (consulta [Las imágenes del RTE](../rte/images.html)). Esto tarda unos minutos
-* **Los archivos iniciales** : los formularios, playbooks y ajustes de la carpeta `data` del [proyecto docker-compose](https://github.com/ansibleforms/docker),
-  tal como los recibe una instalación nueva con Docker Compose. Un Runner solo conserva su configuración de Ansible y sus ajustes de ssh y git
+* **Python y Ansible** : uv, y con él el Python de las imágenes del RTE y un entorno virtual con Ansible y las bibliotecas de la imagen completa del RTE, y después sus colecciones de Ansible (consulta [Las imágenes del RTE](../rte/images.html)). Esto tarda unos minutos
+* **Los archivos iniciales** : los formularios, playbooks y ajustes de la carpeta `data` del [proyecto docker-compose](https://github.com/ansibleforms/docker), tal como los recibe una instalación nueva con Docker Compose. Un Runner solo conserva su configuración de Ansible y sus ajustes de ssh y git
 
 En un controlador crea después el esquema `AnsibleForms` en MariaDB, y un usuario de base de datos con el nombre de la instancia, con todos los derechos sobre ese esquema y ninguno fuera de él, que inicia sesión solo desde este servidor.
 
@@ -114,8 +110,7 @@ La aplicación puede escuchar en un puerto inferior a 1024, como `443`, sin ser 
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` actualiza una instalación nativa igual que las demás (consulta [Actualizar](installer.html#upgrade)), en este orden:
 
-1. Coloca la nueva release junto a la que se ejecuta: su bundle, Node.js, Python, Ansible y las colecciones. Los servicios
-   en ejecución todavía no se tocan
+1. Coloca la nueva release junto a la que se ejecuta: su bundle, Node.js, Python, Ansible y las colecciones. Los servicios en ejecución todavía no se tocan
 2. Añade los nuevos archivos iniciales que trae la release, conservando todos los archivos existentes
 3. Hace una copia de seguridad de la base de datos (en un controlador) en `installer-backups/`, con una copia de `app.env` y `rte.env`
 4. Detiene los servicios, apunta `current` a la nueva release y los vuelve a arrancar

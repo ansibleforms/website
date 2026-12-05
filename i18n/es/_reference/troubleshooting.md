@@ -413,11 +413,8 @@ Antes de 7.1.0, el token de inicio de sesión llevaba todos los grupos del usuar
 
 Actualiza a 7.1.0 o posterior: el token de inicio de sesión ya no lleva los grupos, así que su tamaño ya no depende de en cuántos grupos esté un usuario, y la interfaz lo indica cuando una petición se rechaza con 431 en lugar de mostrar páginas vacías. Hasta que puedas actualizar, puedes:
 
-* definir un **Filtro de grupo** en el proveedor, en **Acceso > SSO**, una expresión regular que conserve solo los grupos que usan tus
-  roles, consulta [Entra ID](authentication/entra-id.html) u [OIDC](authentication/oidc.html); el usuario vuelve a iniciar sesión
-  para obtener un token más pequeño
-* o aumentar el límite de Node.js con la variable de entorno `NODE_OPTIONS=--max-http-header-size=65536`, y
-  reiniciar AnsibleForms
+* definir un **Filtro de grupo** en el proveedor, en **Acceso > SSO**, una expresión regular que conserve solo los grupos que usan tus roles, consulta [Entra ID](authentication/entra-id.html) u [OIDC](authentication/oidc.html); el usuario vuelve a iniciar sesión para obtener un token más pequeño
+* o aumentar el límite de Node.js con la variable de entorno `NODE_OPTIONS=--max-http-header-size=65536`, y reiniciar AnsibleForms
 
 Desde 7.1.0, [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) define el mismo límite, 16384 bytes por defecto y leído al arrancar, para otras cabeceras grandes, como cookies grandes que pone una pasarela de inicio de sesión único delante. Aumenta también los límites de cabecera del proxy, consulta [Tamaño de las cabeceras de petición](production/reverse-proxy.html#request-header-size).
 
@@ -538,18 +535,11 @@ Un runner en un modo de socket habla con el controlador por un único WebSocket:
 **Cómo corregirlo**
 
 * **Un token rechazado** : da al runner el token de la credencial de su runner (**Conexiones > Credenciales**), o al revés
-* **Pendiente de aprobación** : apruébalo en **Conexiones > Runners**, tras comprobar que la huella que se muestra allí es la de su
-  registro (consulta [Aprobar un runner](runners/list.html#approving-a-runner))
-* **Gestionado por el config seed en modo database** : define `rte_mode` en el runner en el seed, con su credencial (para entrante, su
-  dirección), y luego reinicia el runner
-* **Entrante sin `RTE_URL`** : define `RTE_URL` con la dirección en la que el controlador llega al runner, o deja fuera `CONTROLLER_URL` y declara el
-  runner en el seed o en **Conexiones > Runners**
-* **Un certificado que no es el fijado** : un runner entrante por HTTPS envía su certificado al registrarse, y el controlador lo llama
-  solo con ese. Tras un certificado nuevo, el runner lo vuelve a enviar al registrarse; cuando el paquete CA de la credencial se definió
-  a mano, el controlador lo conserva y registra
-  `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **La advertencia [DEPRECATED]** : el runner de Node funciona en modo database; define `RTE_MODE` en él, quita `DB_*` de su entorno, y pon su
-  runner en ese modo (consulta [Modos](rte/modes.html)), o sustitúyelo por el [runner de AnsibleForms](rte/runner/)
+* **Pendiente de aprobación** : apruébalo en **Conexiones > Runners**, tras comprobar que la huella que se muestra allí es la de su registro (consulta [Aprobar un runner](runners/list.html#approving-a-runner))
+* **Gestionado por el config seed en modo database** : define `rte_mode` en el runner en el seed, con su credencial (para entrante, su dirección), y luego reinicia el runner
+* **Entrante sin `RTE_URL`** : define `RTE_URL` con la dirección en la que el controlador llega al runner, o deja fuera `CONTROLLER_URL` y declara el runner en el seed o en **Conexiones > Runners**
+* **Un certificado que no es el fijado** : un runner entrante por HTTPS envía su certificado al registrarse, y el controlador lo llama solo con ese. Tras un certificado nuevo, el runner lo vuelve a enviar al registrarse; cuando el paquete CA de la credencial se definió a mano, el controlador lo conserva y registra `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **La advertencia [DEPRECATED]** : el runner de Node funciona en modo database; define `RTE_MODE` en él, quita `DB_*` de su entorno, y pon su runner en ese modo (consulta [Modos](rte/modes.html)), o sustitúyelo por el [runner de AnsibleForms](rte/runner/)
 
 ---
 

@@ -49,11 +49,8 @@ Un formulari `workflow` o `subform` no té runner propi: cada node d'un [workflo
 
 Un formulari tria el seu runner d'una de dues maneres:
 
-- **Pel nom**: `runner: <name>` al formulari, en un node de workflow, o en un pas d'un multistep obsolet (també a la
-  configuració del formulari al dissenyador). El runner ha de ser del tipus que necessita el formulari, o la tasca falla. L'antic `awx: <name>`
-  encara funciona, registra un avís d'obsolescència, i desapareix a la 8.
-- **Com a predeterminat**: un formulari que no nomena cap runner s'executa al runner predeterminat del seu tipus. Si no n'hi ha, la tasca falla
-  amb un missatge que indica quin tipus de runner cal afegir.
+- **Pel nom**: `runner: <name>` al formulari, en un node de workflow, o en un pas d'un multistep obsolet (també a la configuració del formulari al dissenyador). El runner ha de ser del tipus que necessita el formulari, o la tasca falla. L'antic `awx: <name>` encara funciona, registra un avís d'obsolescència, i desapareix a la 8.
+- **Com a predeterminat**: un formulari que no nomena cap runner s'executa al runner predeterminat del seu tipus. Si no n'hi ha, la tasca falla amb un missatge que indica quin tipus de runner cal afegir.
 
 Un runner desactivat a **Connexions > Runners** no rep cap tasca, ni pel nom ni com a predeterminat: la tasca falla i diu que cal activar-lo o nomenar un altre runner (vegeu [Predeterminat i Activat](runners/list.html#default-and-enabled)).
 

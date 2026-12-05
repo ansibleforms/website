@@ -50,8 +50,7 @@ Najszybciej naprawiane jest zgłoszenie, które da się odtworzyć. Szablon zgł
 * **Kroki do odtworzenia** : co zrobiłeś, czego się spodziewałeś i co stało się zamiast tego
 * **Dowody** : odpowiednie wiersze dziennika serwera oraz zrzut ekranu, gdy problem jest widoczny
 
-W przypadku problemu z formularzem dołącz minimalną definicję formularza, która go pokazuje. Usuń hasła, tokeny, nazwy hostów i wszelkie
-inne prywatne dane z dzienników i formularzy, zanim je opublikujesz: zgłoszenia i dyskusje są publiczne.
+W przypadku problemu z formularzem dołącz minimalną definicję formularza, która go pokazuje. Usuń hasła, tokeny, nazwy hostów i wszelkie inne prywatne dane z dzienników i formularzy, zanim je opublikujesz: zgłoszenia i dyskusje są publiczne.
 
 ---
 
@@ -59,5 +58,4 @@ inne prywatne dane z dzienników i formularzy, zanim je opublikujesz: zgłoszeni
 
 **Nigdy nie otwieraj w tej sprawie publicznego zgłoszenia:** użyj [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), które widzą tylko opiekunowie projektu.
 
-[Polityka bezpieczeństwa](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) wymienia obsługiwane wersje i
-opisuje, co dzieje się po zgłoszeniu.
+[Polityka bezpieczeństwa](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) wymienia obsługiwane wersje i opisuje, co dzieje się po zgłoszeniu.

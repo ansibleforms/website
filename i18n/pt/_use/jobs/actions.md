@@ -74,10 +74,8 @@ O servidor só aceita estes nomes de um formulário que os declare como campos, 
 Um lançamento nem sempre se torna de imediato uma tarefa em execução:
 
 * **Campos inválidos** : o formulário não é submetido, e cada campo que falha a sua validação mostra porquê.
-* **Validação no lançamento** : com a [validação no lançamento](../launch-validation/) definida como `enforce`, o servidor verifica os valores
-  de novo e recusa um lançamento que viole as regras do formulário.
-* **Aprovação** : um formulário com um [ponto de aprovação](../forms/approval.html) cria a tarefa, que fica depois à espera no estado
-  `approve`; ver [Aprovar ou rejeitar uma tarefa](#approve-or-reject-a-job).
+* **Validação no lançamento** : com a [validação no lançamento](../launch-validation/) definida como `enforce`, o servidor verifica os valores de novo e recusa um lançamento que viole as regras do formulário.
+* **Aprovação** : um formulário com um [ponto de aprovação](../forms/approval.html) cria a tarefa, que fica depois à espera no estado `approve`; ver [Aprovar ou rejeitar uma tarefa](#approve-or-reject-a-job).
 
 Quando a tarefa termina, as [notificações](../forms/notifications.html) do formulário enviam os seus emails e mensagens para canais, e as suas ações conforme o estado da tarefa são executadas.
 
@@ -99,15 +97,10 @@ Um formulário também pode iniciar uma tarefa sem que uma pessoa carregue em **
 
 **Interromper** no menu da linha (⋮) da lista, ou **Interromper tarefa** na página da tarefa, para uma tarefa com o estado `running`. Depois de confirmar, o AnsibleForms marca a tarefa para interrupção:
 
-* **`ansible`**: o [Runner](../rte/runner/) para o contentor da tarefa, o runner Node o processo do playbook com os seus forks, e a tarefa termina
-  `aborted` (`Playbook was aborted by the operator`). Uma tarefa ainda à espera de um runner é interrompida antes de arrancar.
-* **Uma tarefa de template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): o AnsibleForms pede ao runner que cancele ou pare
-  a tarefa, e a tarefa termina como `aborted`. Quando o runner recusa, o resultado mostra `Abort request denied`, seguido de
-  `reverting abort request`, e a tarefa continua em execução. Um build de Jenkins ainda na fila é retirado dela.
-* **`workflow`**: as tarefas dos nós em execução são interrompidas e não arranca mais nada (ver
-  [Executar um workflow](../workflows/running.html#abort)).
-* **`multistep`**: os passos que ainda não arrancaram são saltados (`skipping: [Abort is requested]`), e a tarefa principal
-  termina como `aborted`. Um passo que já está em execução é uma tarefa própria: abra-o e interrompa-o para o parar também.
+* **`ansible`**: o [Runner](../rte/runner/) para o contentor da tarefa, o runner Node o processo do playbook com os seus forks, e a tarefa termina `aborted` (`Playbook was aborted by the operator`). Uma tarefa ainda à espera de um runner é interrompida antes de arrancar.
+* **Uma tarefa de template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): o AnsibleForms pede ao runner que cancele ou pare a tarefa, e a tarefa termina como `aborted`. Quando o runner recusa, o resultado mostra `Abort request denied`, seguido de `reverting abort request`, e a tarefa continua em execução. Um build de Jenkins ainda na fila é retirado dela.
+* **`workflow`**: as tarefas dos nós em execução são interrompidas e não arranca mais nada (ver [Executar um workflow](../workflows/running.html#abort)).
+* **`multistep`**: os passos que ainda não arrancaram são saltados (`skipping: [Abort is requested]`), e a tarefa principal termina como `aborted`. Um passo que já está em execução é uma tarefa própria: abra-o e interrompa-o para o parar também.
 
 Pode interromper as suas próprias tarefas; um administrador, ou a partir da 7.3.0 um utilizador cuja função defina `manageAllJobs`, pode interromper qualquer tarefa. `showAllJobLogs` permite a um utilizador ver as tarefas de outros utilizadores, não interrompê-las.
 
@@ -121,8 +114,7 @@ O diálogo oferece:
 
 * **Relançar**: executa a tarefa de novo com os valores com que foi executada, como uma nova tarefa em seu nome.
 * **Modo detalhado**: relança em modo verbose; mostrado com a opção de função `allowVerboseMode`.
-* **Editar os valores antes de relançar**, e depois **Editar e relançar**: abre o formulário preenchido com os valores da tarefa, para que
-  os possa alterar antes de submeter.
+* **Editar os valores antes de relançar**, e depois **Editar e relançar**: abre o formulário preenchido com os valores da tarefa, para que os possa alterar antes de submeter.
 
 Um relançamento exige também que o formulário o permita (`allowRelaunch`, verdadeiro por predefinição) e que a tarefa seja **sua**, a menos que seja administrador ou, a partir da 7.3.0, tenha `manageAllJobs`; `showAllJobLogs`, que até à 7.2 relançava qualquer tarefa, já não o faz. A forma como um relançamento é verificado com as regras do formulário, e porque é que um formulário com um campo de palavra-passe o pode recusar, está descrita em [Relançar](../launch-validation/relaunching.html).
 

@@ -156,16 +156,11 @@ Vanaf 7.5.0 beperken drie rolopties welke formulieren, playbooks en workflows de
 
 Een formulier voert een playbook uit via zijn `playbook`, zijn ansible-stappen en de workflows die het uitvoert, geteld met de repository die het noemt (`playbookRepository`, sinds 7.8.0, waarbij `__self__` die is waarin het formulier staat): `playbooks/site.yml` van de ene repository is niet `site.yml` van een andere. Zie [Een repository in de eigen indeling van Ansible](../repositories/ansible-layout.html). Wat een beperkte ontwerper niet kan:
 
-- **Een verborgen bestand zien.** Het wordt nooit getoond of genoemd: wie er een opent, krijgt het antwoord van een ontbrekend bestand, en een
-  nieuw bestand met zijn naam dat van een bestand dat er al is.
-- **Ernaar verwijzen.** Een formulier dat een verborgen formulier als subformulier noemt, toont er niets van, en een formulier of workflowbestand
-  dat een verborgen playbook of workflow noemt, wordt geweigerd.
-- **Een gedeeld subformulier wijzigen.** Een subformulier dat ook een verborgen formulier gebruikt, is alleen-lezen, en een opgeslagen formulier
-  moet een van de rollen van de gebruiker houden.
-- **De verborgen formulieren van een bestand aanraken.** Een bestand met meerdere formulieren houdt de verborgen formulieren bij het opslaan zoals
-  ze zijn, en het terugzetten van een back-up van de formulieren wordt geweigerd.
-- **Code toevoegen die de server uitvoert.** Een opgeslagen formulier mag er geen expressie of query bij krijgen die de server uitvoert, en de
-  voorvertoning van een nog niet opgeslagen formulier voert geen eigen expressie uit.
+- **Een verborgen bestand zien.** Het wordt nooit getoond of genoemd: wie er een opent, krijgt het antwoord van een ontbrekend bestand, en een nieuw bestand met zijn naam dat van een bestand dat er al is.
+- **Ernaar verwijzen.** Een formulier dat een verborgen formulier als subformulier noemt, toont er niets van, en een formulier of workflowbestand dat een verborgen playbook of workflow noemt, wordt geweigerd.
+- **Een gedeeld subformulier wijzigen.** Een subformulier dat ook een verborgen formulier gebruikt, is alleen-lezen, en een opgeslagen formulier moet een van de rollen van de gebruiker houden.
+- **De verborgen formulieren van een bestand aanraken.** Een bestand met meerdere formulieren houdt de verborgen formulieren bij het opslaan zoals ze zijn, en het terugzetten van een back-up van de formulieren wordt geweigerd.
+- **Code toevoegen die de server uitvoert.** Een opgeslagen formulier mag er geen expressie of query bij krijgen die de server uitvoert, en de voorvertoning van een nog niet opgeslagen formulier voert geen eigen expressie uit.
 - **Bestandsnamen lezen in de uitvoer van git.** De uitvoer van een pull of een push laat de regels weg die bestanden noemen.
 
 `allowFormDesign`, `allowPlaybookDesign` en `allowWorkflowDesign` bepalen nog steeds of de getoonde bestanden gewijzigd kunnen worden. Inventarissen, variabelenbestanden, categorieën en constanten blijven zichtbaar voor elke ontwerper. Een gebruiker met maar een deel van de instellingen ziet op de tabbladen **Formulieren** van de instellingenpagina's en op het tabblad **Gebruikt door** van een referentie alleen zijn eigen formulieren en workflowbestanden.

@@ -28,8 +28,7 @@ La versió 7 elimina tot el que la 6.x havia declarat obsolet; corregeix-ho prim
 Els formularis només són a la carpeta de formularis (`FORMS_FOLDER_PATH`) o en un repositori de formularis; la configuració base conserva les categories, els rols i les constants.
 
 - **Un fitxer `forms.yaml`:** canvia-li el nom a `config.yaml`. A la 6.5 la pàgina de configuració té un botó **Convert forms.yaml to config.yaml** per fer-ho.
-- **Una secció `forms:` a la configuració base:** la versió 7 la rebutja. Mou cada formulari al seu propi fitxer, per exemple
-  arrossegant-lo a un fitxer al dissenyador de la 6.5.
+- **Una secció `forms:` a la configuració base:** la versió 7 la rebutja. Mou cada formulari al seu propi fitxer, per exemple arrossegant-lo a un fitxer al dissenyador de la 6.5.
 - **Variables d'entorn:**
 
   | Eliminada | Fes servir en el seu lloc |
@@ -58,10 +57,8 @@ Cada propietat eliminada té un substitut directe:
 S'han eliminat les importacions de fonts de dades i les seves pàgines d'administració, així com la col·lecció de Galaxy d'AnsibleForms, els mòduls de la qual només servien per a això.
 
 - Les importacions programades s'aturen i les taules de fonts de dades s'eliminen: anota primer el que necessitis.
-- Els esquemes de dades que omplia una importació són bases de dades pròpies i es conserven. Un formulari que
-  les consulta mitjançant una credencial continua funcionant.
-- Per mantenir aquestes dades actualitzades, executa la importació com un playbook propi, per exemple des d'una
-  programació.
+- Els esquemes de dades que omplia una importació són bases de dades pròpies i es conserven. Un formulari que les consulta mitjançant una credencial continua funcionant.
+- Per mantenir aquestes dades actualitzades, executa la importació com un playbook propi, per exemple des d'una programació.
 
 ### API v1
 
@@ -133,10 +130,7 @@ runners:
 El seed llegeix `RTE_TOKEN` de l'entorn de l'aplicació. Consulta [Runners](runners.html) i [Runner d'AnsibleForms](rte/runner/).
 
 {: .warning }
-> **El mateix contracte per a l'aplicació i el runner** L'aplicació resol les credencials d'una tasca i les lliura al runner segellades per a
-> aquell runner, i tots dos han de parlar el mateix contracte: el 3 des de la 7.3.0, en els modes de sòcol. Un runner d'un altre contracte es rebutja:
-> mantén el runner a la versió de l'aplicació, i actualitza'ls tots dos alhora. Un runner d'una versió 7 més antiga continua funcionant mentre el
-> contracte sigui el mateix (consulta [El contracte](rte/images.html#the-contract)).
+> **El mateix contracte per a l'aplicació i el runner** L'aplicació resol les credencials d'una tasca i les lliura al runner segellades per a aquell runner, i tots dos han de parlar el mateix contracte: el 3 des de la 7.3.0, en els modes de sòcol. Un runner d'un altre contracte es rebutja: mantén el runner a la versió de l'aplicació, i actualitza'ls tots dos alhora. Un runner d'una versió 7 més antiga continua funcionant mentre el contracte sigui el mateix (consulta [El contracte](rte/images.html#the-contract)).
 
 
 ### Què conté la imatge de l'RTE
@@ -151,8 +145,7 @@ Les imatges dels entorns d'execució es presenten en tres capes, cadascuna const
 
 Passar de la 6.5 (ansible 12 amb ansible-core 2.19) també canvia això per als teus playbooks:
 
-- **ansible-core 2.21:** llegeix les [guies de migració](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
-  de la 2.20 i la 2.21.
+- **ansible-core 2.21:** llegeix les [guies de migració](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) de la 2.20 i la 2.21.
 - **Python 3.14:** les imatges dels entorns d'execució s'executen amb python 3.14.
 - **Ja no hi ha `boto`:** l'antiga biblioteca `boto` 2 ha desaparegut. La col·lecció `amazon.aws` fa servir `boto3`, que s'inclou.
 
@@ -168,11 +161,8 @@ Dues variables d'entorn ara pertanyen al runner i l'aplicació ja no les llegeix
 
 Les imatges de l'aplicació i de l'RTE s'executen amb l'usuari `node` (uid 1000) en lloc de root, i el seu directori personal és `/home/node`:
 
-- **Dona els volums a l'uid 1000, una sola vegada.** Per als volums persistent i ssh, executa
-  `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; per a una carpeta de l'amfitrió, `sudo chown -R 1000:1000 <folder>`.
-  A Kubernetes, defineix `fsGroup: 1000`.
-- **Munta la carpeta ssh a `/home/node/.ssh`**, no a `/root/.ssh`. Si havies definit
-  [`HOME_PATH`](customization/paths.html#env_HOME_PATH) com a `/root`, treu-lo o defineix-lo com a `/home/node`.
+- **Dona els volums a l'uid 1000, una sola vegada.** Per als volums persistent i ssh, executa `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; per a una carpeta de l'amfitrió, `sudo chown -R 1000:1000 <folder>`. A Kubernetes, defineix `fsGroup: 1000`.
+- **Munta la carpeta ssh a `/home/node/.ssh`**, no a `/root/.ssh`. Si havies definit [`HOME_PATH`](customization/paths.html#env_HOME_PATH) com a `/root`, treu-lo o defineix-lo com a `/home/node`.
 - **La teva pròpia imatge d'RTE** construïda sobre una capa de l'RTE canvia a `USER root` per a les seves instal·lacions i torna a `USER node` al final.
 
 
@@ -180,10 +170,8 @@ Les imatges de l'aplicació i de l'RTE s'executen amb l'usuari `node` (uid 1000)
 
 [`LAUNCH_VALIDATION`](customization/features.html#env_LAUNCH_VALIDATION) ara és `enforce` per defecte (6.5: `off`). Cada llançament, des del navegador o des de `POST /api/v2/job`, es comprova amb les regles del formulari, i la tasca executa les extravars i les credencials que el servidor construeix a partir dels valors comprovats.
 
-- **Qui crida l'API REST ha d'enviar `rawFormData`**, els valors en brut dels camps tal com els envia el navegador. Un llançament amb només
-  `extravars` es rebutja, perquè els seus valors no es poden comprovar.
-- **Per veure primer què es rebutjaria**, defineix `LAUNCH_VALIDATION=log` i llegeix els avisos al registre. `off` restableix el
-  comportament de la 6.5.
+- **Qui crida l'API REST ha d'enviar `rawFormData`**, els valors en brut dels camps tal com els envia el navegador. Un llançament amb només `extravars` es rebutja, perquè els seus valors no es poden comprovar.
+- **Per veure primer què es rebutjaria**, defineix `LAUNCH_VALIDATION=log` i llegeix els avisos al registre. `off` restableix el comportament de la 6.5.
 
 Consulta [Validació del llançament](launch-validation/) per als detalls.
 
@@ -198,10 +186,8 @@ Un playbook que en llegia alguna amb `lookup('env', ...)` ha d'obtenir el valor 
 
 Un usuari amb accés a la configuració ja no té el control total sobre qui és administrador i on van les credencials:
 
-- **Runners:** només el rol admin afegeix, canvia o suprimeix un runner, perquè un runner rep les credencials de les tasques
-  que executa. Els usuaris amb accés a la configuració encara poden veure i provar els runners.
-- **Comptes i grups d'administrador:** només el rol admin concedeix permisos d'administrador. Sense aquest rol, un usuari no pot posar un compte en un grup que
-  anomena el rol admin, ni canviar, restablir o suprimir un compte d'administrador o un grup d'aquest tipus.
+- **Runners:** només el rol admin afegeix, canvia o suprimeix un runner, perquè un runner rep les credencials de les tasques que executa. Els usuaris amb accés a la configuració encara poden veure i provar els runners.
+- **Comptes i grups d'administrador:** només el rol admin concedeix permisos d'administrador. Sense aquest rol, un usuari no pot posar un compte en un grup que anomena el rol admin, ni canviar, restablir o suprimir un compte d'administrador o un grup d'aquest tipus.
 - **Rols:** un dissenyador sense el rol admin no pot canviar els rols. Es rebutja un desament o una restauració amb rols diferents.
 
 Dona el rol admin a qui gestioni els runners, els administradors i els rols.
@@ -223,8 +209,7 @@ Un token d'API demanat amb `?expiryDays=` dura com a màxim [`API_TOKEN_MAX_DAYS
 L'inici de sessió amb Entra ID (Azure AD) ara fa servir OpenID Connect només contra el teu propi tenant, i un usuari d'un altre tenant no pot iniciar sessió. Es rebutja un proveïdor sense id de tenant, o amb `common`, `organizations` o `consumers`.
 
 - **Defineix l'id del tenant** al proveïdor d'SSO: el Directory (tenant) ID, un GUID, o el domini del tenant.
-- **Concedeix els permisos de Graph:** l'inici de sessió demana `openid profile email User.Read GroupMember.Read.All`. Dona al registre
-  d'aplicació els permisos delegats de Microsoft Graph `User.Read` i `GroupMember.Read.All`, amb el consentiment de l'administrador.
+- **Concedeix els permisos de Graph:** l'inici de sessió demana `openid profile email User.Read GroupMember.Read.All`. Dona al registre d'aplicació els permisos delegats de Microsoft Graph `User.Read` i `GroupMember.Read.All`, amb el consentiment de l'administrador.
 - **Als rols, millor els id de grup:** anomena un grup com a `azuread/<object id>` (`entraid/<object id>` des de la 7.3.0) en lloc de fer-ho pel seu nom visible.
 
 Consulta [Entra ID](authentication/entra-id.html) per a la configuració.
@@ -241,8 +226,7 @@ Ara una excepció no capturada acaba el procés, registrada amb el nivell `crit`
 
 Dues coses més desapareixen a la 7, sense que calgui fer res a la 6.5:
 
-- **Connexions d'AWX i AAP:** la taula `awx`, `/api/v2/awx` i la pàgina A.A.P. han desaparegut. L'actualització mou cada connexió d'AWX o
-  d'AAP a **Connexions → Runners**, com a runner de tipus `awx`, i els formularis amb `awx:` continuen funcionant.
+- **Connexions d'AWX i AAP:** la taula `awx`, `/api/v2/awx` i la pàgina A.A.P. han desaparegut. L'actualització mou cada connexió d'AWX o d'AAP a **Connexions → Runners**, com a runner de tipus `awx`, i els formularis amb `awx:` continuen funcionant.
 - **`NAV_HOME_LABEL` i `NAV_HOME_ICON`:** ja no es llegeixen. El primer enllaç de la capçalera sempre és Formularis.
 
 ### Obsolet a la 7, eliminat a la 8

@@ -48,11 +48,8 @@ A `workflow` or `subform` form has no runner of its own: each node of a [workflo
 
 A form picks its runner in one of two ways:
 
-- **By name**: `runner: <name>` on the form, on a workflow node, or on a step of a deprecated multistep (also in the
-  designer's form settings). The runner must be of the type the form needs, or the job fails. The older `awx: <name>`
-  still works, logs a deprecation warning, and goes away in 8.
-- **As the default**: a form that names no runner runs on the default runner of its type. Without one, the job fails
-  with a message that says which type of runner to add.
+- **By name**: `runner: <name>` on the form, on a workflow node, or on a step of a deprecated multistep (also in the designer's form settings). The runner must be of the type the form needs, or the job fails. The older `awx: <name>` still works, logs a deprecation warning, and goes away in 8.
+- **As the default**: a form that names no runner runs on the default runner of its type. Without one, the job fails with a message that says which type of runner to add.
 
 A runner turned off under **Connections > Runners** gets no job, by name or as the default: the job fails and says to enable it or to name another runner (see [Default and Enabled](runners/list.html#default-and-enabled)).
 

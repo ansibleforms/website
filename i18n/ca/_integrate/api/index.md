@@ -26,15 +26,10 @@ Tot el que fa la interfície web passa per l'API REST, així que els scripts i a
 
 L'API se serveix sota `/api/v2` al servidor d'AnsibleForms:
 
-* **Referència completa** : aquestes pàgines cobreixen el que més fan servir els scripts. Cada endpoint es descriu, i es pot provar, a la
-  pàgina Swagger integrada del servidor, `https://<your server>/api/v2/docs`.
+* **Referència completa** : aquestes pàgines cobreixen el que més fan servir els scripts. Cada endpoint es descriu, i es pot provar, a la pàgina Swagger integrada del servidor, `https://<your server>/api/v2/docs`.
 * **Permisos** : una crida s'executa com l'usuari del token que porta, amb els rols d'aquest usuari, igual que al navegador.
-* **Validació del llançament** : les tasques llançades a través de l'API es poden comprovar com els llançaments des del navegador
-  (consulta [Validació del llançament](../launch-validation/)).
-* **Límits de peticions** : només estan limitats els endpoints d'inici de sessió, tancament de sessió, renovació del token i inici de sessió únic, el canvi de
-  contrasenya (`PUT /api/v2/profile`) i els endpoints de tokens d'API (`POST` i `DELETE /api/v2/profile/tokens`) (consulta
-  [Autenticació](authentication.html)). Les altres crides no tenen cap límit de peticions (l'[assistent de xat](../chat/) té límits
-  propis), així que un script s'hauria de regular ell mateix, per exemple quan segueix una tasca.
+* **Validació del llançament** : les tasques llançades a través de l'API es poden comprovar com els llançaments des del navegador (consulta [Validació del llançament](../launch-validation/)).
+* **Límits de peticions** : només estan limitats els endpoints d'inici de sessió, tancament de sessió, renovació del token i inici de sessió únic, el canvi de contrasenya (`PUT /api/v2/profile`) i els endpoints de tokens d'API (`POST` i `DELETE /api/v2/profile/tokens`) (consulta [Autenticació](authentication.html)). Les altres crides no tenen cap límit de peticions (l'[assistent de xat](../chat/) té límits propis), així que un script s'hauria de regular ell mateix, per exemple quan segueix una tasca.
 
 ---
 

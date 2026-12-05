@@ -116,10 +116,8 @@ La cartella deve già esistere nel branch: l'app non la crea, quindi fatene prim
 
 Dalla 7.9.0 un repository disattivato conserva le sue impostazioni e la sua copia di lavoro, ma l'app non ne fa il pull né lo legge. Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da **Salva**. Finché è disattivato:
 
-- non ne viene fatto il pull: non secondo la sua pianificazione, non all'avvio, non con **Pull di tutti**, e un **Pull**, **Push** o **Reimposta** su di
-  esso viene rifiutato con `The repository '<name>' is disabled`;
-- non si legge nulla da esso: i suoi moduli, playbook, inventari, workflow, ruoli, categorie, costanti, ambienti di esecuzione e gli
-  oggetti dei suoi tipi di utilizzo sono esclusi, come se non ci fosse;
+- non ne viene fatto il pull: non secondo la sua pianificazione, non all'avvio, non con **Pull di tutti**, e un **Pull**, **Push** o **Reimposta** su di esso viene rifiutato con `The repository '<name>' is disabled`;
+- non si legge nulla da esso: i suoi moduli, playbook, inventari, workflow, ruoli, categorie, costanti, ambienti di esecuzione e gli oggetti dei suoi tipi di utilizzo sono esclusi, come se non ci fosse;
 - non vi si salva nulla: un salvataggio del Designer o di un oggetto che contiene viene rifiutato, dicendolo.
 
 Riattivato, ne viene fatto subito il pull in background, o il clone se non è mai stato clonato. Un repository aggiunto disattivato non viene clonato finché non viene attivato.

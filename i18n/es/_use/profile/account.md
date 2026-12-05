@@ -18,5 +18,4 @@ La vista Cuenta muestra con quién has iniciado sesión y qué determina tu acce
 
 - **Nombre de usuario** y **Tipo de inicio de sesión**: una cuenta local, LDAP, Microsoft Entra ID u OpenID Connect.
 - **Grupos**: los grupos que vienen con tu inicio de sesión, como `local/admins` o `ldap/Domain Admins`.
-- **Roles**: los [roles](../repositories/roles.html) que coinciden con esos grupos y con tu usuario. Determinan
-  qué formularios ves y qué opciones tienes.
+- **Roles**: los [roles](../repositories/roles.html) que coinciden con esos grupos y con tu usuario. Determinan qué formularios ves y qué opciones tienes.

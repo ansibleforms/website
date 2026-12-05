@@ -413,11 +413,8 @@ AnsibleForms の再起動後、または 1 日使った後に、すべてのユ�
 
 7.1.0 以降にアップグレードします。サインインのトークンにグループが含まれなくなるため、そのサイズはユーザーが属するグループの数に左右されなくなります。また、リクエストが 431 で拒否されたときは、空のページを表示する代わりにインターフェースがそう伝えます。アップグレードできるまでは、次のどちらかを行います。
 
-* **アクセス > SSO** でプロバイダーに **グループフィルター** を設定します。これはロールが使うグループだけを残す正規表現です。
-  [Entra ID](authentication/entra-id.html) または [OIDC](authentication/oidc.html) を参照してください。ユーザーはもう一度サインインして
-  小さなトークンを取得します
-* または、環境変数 `NODE_OPTIONS=--max-http-header-size=65536` で Node.js の上限を引き上げ、
-  AnsibleForms を再起動します
+* **アクセス > SSO** でプロバイダーに **グループフィルター** を設定します。これはロールが使うグループだけを残す正規表現です。 [Entra ID](authentication/entra-id.html) または [OIDC](authentication/oidc.html) を参照してください。ユーザーはもう一度サインインして小さなトークンを取得します
+* または、環境変数 `NODE_OPTIONS=--max-http-header-size=65536` で Node.js の上限を引き上げ、AnsibleForms を再起動します
 
 7.1.0 以降は、 [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) で同じ上限を設定できます。既定は 16384 バイトで、起動時に読み取られます。前段のシングルサインオンゲートウェイが設定する大きなクッキーなど、ほかの大きなヘッダーにも使えます。プロキシのヘッダーの上限も引き上げてください。 [リクエストヘッダーのサイズ](production/reverse-proxy.html#request-header-size) を参照してください。
 
@@ -538,18 +535,11 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 **解決方法**
 
 * **トークンが拒否される** : ランナーに、そのランナーの認証情報（ **接続 > 認証情報** ）のトークンを与えます。またはその逆を行います
-* **承認待ち** : **接続 > ランナー** で、そこに表示されるフィンガープリントがログのものと同じであることを確認してから承認します
-  （ [ランナーの承認](runners/list.html#approving-a-runner) を参照）
-* **データベースモードの設定シードで管理されている** : シードのランナーに、その認証情報（インバウンドの場合はそのアドレス付き）とともに
-  `rte_mode` を設定し、ランナーを再起動します
-* **`RTE_URL` のないインバウンド** : `RTE_URL` にコントローラーがランナーに到達するアドレスを設定するか、 `CONTROLLER_URL` を外して、ランナーを
-  シードまたは **接続 > ランナー** で宣言します
-* **ピン留めされたものと違う証明書** : HTTPS のインバウンドのランナーは登録時に証明書を送り、コントローラーはその証明書でのみ
-  接続します。証明書を新しくすると、ランナーは登録時にもう一度それを送ります。認証情報の CA バンドルが手動で設定されていた場合、
-  コントローラーはそれを維持し、次のログを出力します。
-  `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **[DEPRECATED] の警告** : Node ランナーはデータベースモードで動いています。そのランナーに `RTE_MODE` を設定し、その環境から `DB_*` を削除して、ランナーを
-  そのモードに設定します（ [モード](rte/modes.html) を参照）。または [AnsibleForms ランナー](rte/runner/) に置き換えます
+* **承認待ち** : **接続 > ランナー** で、そこに表示されるフィンガープリントがログのものと同じであることを確認してから承認します（ [ランナーの承認](runners/list.html#approving-a-runner) を参照）
+* **データベースモードの設定シードで管理されている** : シードのランナーに、その認証情報（インバウンドの場合はそのアドレス付き）とともに `rte_mode` を設定し、ランナーを再起動します
+* **`RTE_URL` のないインバウンド** : `RTE_URL` にコントローラーがランナーに到達するアドレスを設定するか、 `CONTROLLER_URL` を外して、ランナーをシードまたは **接続 > ランナー** で宣言します
+* **ピン留めされたものと違う証明書** : HTTPS のインバウンドのランナーは登録時に証明書を送り、コントローラーはその証明書でのみ接続します。証明書を新しくすると、ランナーは登録時にもう一度それを送ります。認証情報の CA バンドルが手動で設定されていた場合、コントローラーはそれを維持し、次のログを出力します。 `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **[DEPRECATED] の警告** : Node ランナーはデータベースモードで動いています。そのランナーに `RTE_MODE` を設定し、その環境から `DB_*` を削除して、ランナーをそのモードに設定します（ [モード](rte/modes.html) を参照）。または [AnsibleForms ランナー](rte/runner/) に置き換えます
 
 ---
 

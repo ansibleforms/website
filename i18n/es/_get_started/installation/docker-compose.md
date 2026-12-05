@@ -267,8 +267,7 @@ Cuando los contenedores estén en marcha, abre AnsibleForms en un navegador:
 
 * Abre `https://your_ip` (puerto 443, consulta `WEBAPP_LOCAL_PORT` en el archivo .env)
 * Inicia sesión como `admin` con el `ADMIN_PASSWORD` del archivo `.env`; mientras siga siendo el predeterminado `AnsibleForms!123`, elige una contraseña nueva
-* Comprueba en **Conexiones > Runners** que el runner aparece como `rte`, el runner predeterminado, y que su página muestra su
-  **Conexión** como **Conectado**
+* Comprueba en **Conexiones > Runners** que el runner aparece como `rte`, el runner predeterminado, y que su página muestra su **Conexión** como **Conectado**
 * Siguientes pasos:
   * Crea formularios añadiendo archivos YAML a la carpeta data/forms/ o usando el diseñador integrado
   * Añade tus playbooks a la carpeta data/playbooks/

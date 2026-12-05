@@ -29,17 +29,11 @@ Un provider Autenticazione JWT non fa accedere nessuno dalla pagina di accesso: 
 
 Ogni richiesta API prova prima il token di AnsibleForms, e poi i provider Autenticazione JWT:
 
-1. Un token di AnsibleForms (quello di una sessione o un [token API](../profile/api-token.html)) viene verificato come
-   prima. Uno scaduto o revocato viene rifiutato, e non viene mai provato su un provider.
-2. Si prova solo un token firmato con un algoritmo asimmetrico: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 o
-   ES512. Un token firmato con un segreto condiviso (HS256) o senza firma (`none`) viene rifiutato.
-3. La claim `iss` del token sceglie i provider abilitati di cui è l'**URL dell'emittente**; una `/` finale non fa
-   differenza.
-4. Le chiavi di firma vengono dal documento di discovery del provider, `<issuer>/.well-known/openid-configuration`,
-   tramite il suo `jwks_uri`. Le chiavi sono in cache, e vengono rilette quando un token indica una chiave che la cache non
-   contiene (una rotazione delle chiavi).
-5. Si verificano la firma, l'emittente, l'audience (`aud` deve contenere l'**Audience** del provider) e la scadenza, con
-   30 secondi di tolleranza per gli orologi che differiscono.
+1. Un token di AnsibleForms (quello di una sessione o un [token API](../profile/api-token.html)) viene verificato come prima. Uno scaduto o revocato viene rifiutato, e non viene mai provato su un provider.
+2. Si prova solo un token firmato con un algoritmo asimmetrico: RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384 o ES512. Un token firmato con un segreto condiviso (HS256) o senza firma (`none`) viene rifiutato.
+3. La claim `iss` del token sceglie i provider abilitati di cui è l'**URL dell'emittente**; una `/` finale non fa differenza.
+4. Le chiavi di firma vengono dal documento di discovery del provider, `<issuer>/.well-known/openid-configuration`, tramite il suo `jwks_uri`. Le chiavi sono in cache, e vengono rilette quando un token indica una chiave che la cache non contiene (una rotazione delle chiavi).
+5. Si verificano la firma, l'emittente, l'audience (`aud` deve contenere l'**Audience** del provider) e la scadenza, con 30 secondi di tolleranza per gli orologi che differiscono.
 
 A un token che nessun provider accetta si risponde `401 Unauthorized`, come a una richiesta senza token. Il server registra il motivo a livello debug, con il nome del provider e mai il token.
 
@@ -69,12 +63,10 @@ Si possono abilitare più provider Autenticazione JWT allo stesso tempo, uno per
 
 L'utente di un token si ricava come per un accesso [OIDC](oidc.html), quindi valgono gli stessi ruoli e blocchi:
 
-- Il tipo dell'utente è `oidc`, e il nome utente è il valore della **Claim del nome utente**: un token senza di essa
-  viene rifiutato.
+- Il tipo dell'utente è `oidc`, e il nome utente è il valore della **Claim del nome utente**: un token senza di essa viene rifiutato.
 - Ogni valore della **Claim dei gruppi** che supera il **Filtro gruppi** diventa un gruppo `oidc/<value>`.
 - I [ruoli](../repositories/roles.html) confrontano quei gruppi e `oidc/<username>`, come per un accesso OIDC.
-- Un utente i cui ruoli impostano `allowLogin` a `false`, o che un admin ha bloccato in **Accesso > Utenti**, viene
-  rifiutato.
+- Un utente i cui ruoli impostano `allowLogin` a `false`, o che un admin ha bloccato in **Accesso > Utenti**, viene rifiutato.
 - L'utente compare in **Accesso > Utenti** dopo la sua prima richiesta, con i gruppi e i ruoli del suo token.
 
 I ruoli dell'utente di un token si ricavano di nuovo al massimo ogni 30 secondi, così un cambio di ruolo o un blocco raggiunge l'integrazione entro quel tempo. Ogni voce di audit di una tale richiesta indica l'utente, con `via: jwt` e il nome del provider nel dettaglio. Come un token API, un token di un provider salta il [disclaimer](../disclaimer.html), e non può creare un token API di AnsibleForms.
@@ -85,13 +77,9 @@ I ruoli dell'utente di un token si ricavano di nuovo al massimo ogni 30 secondi,
 
 Questo esempio accetta i token del realm `example` su `https://keycloak.example.com`, emessi per il client `ansibleforms-api`:
 
-1. In Keycloak, aggiungi un mapper **Audience** allo scope client del client dell'integrazione, con **Included Client
-   Audience** `ansibleforms-api` e **Add to access token** attivato.
-2. Aggiungi un mapper **Group Membership** con **Token Claim Name** `groups`, **Full group path** disattivato e **Add to
-   access token** attivato.
-3. In AnsibleForms, aggiungi un provider Autenticazione JWT con l'emittente
-   `https://keycloak.example.com/realms/example`, l'audience `ansibleforms-api`, la claim del nome utente
-   `preferred_username` e la claim dei gruppi `groups`.
+1. In Keycloak, aggiungi un mapper **Audience** allo scope client del client dell'integrazione, con **Included Client Audience** `ansibleforms-api` e **Add to access token** attivato.
+2. Aggiungi un mapper **Group Membership** con **Token Claim Name** `groups`, **Full group path** disattivato e **Add to access token** attivato.
+3. In AnsibleForms, aggiungi un provider Autenticazione JWT con l'emittente `https://keycloak.example.com/realms/example`, l'audience `ansibleforms-api`, la claim del nome utente `preferred_username` e la claim dei gruppi `groups`.
 
 L'integrazione chiama poi l'API con il token di accesso dell'utente:
 

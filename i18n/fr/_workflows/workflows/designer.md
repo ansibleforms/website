@@ -22,8 +22,7 @@ Dessiner un workflow, et l'essayer sans rien exécuter
 
 - **Le bouton `+`** de la barre d'outils crée un fichier de workflow, avec un workflow vide comme point de départ.
 - **YAML** montre le fichier tel qu'il est écrit. Les commentaires et l'ordre des clés sont aussi conservés par les autres onglets.
-- **Visuel** dessine chaque workflow du fichier sous forme de graphe, avec son nom et sa description au-dessus. Un fichier contenant deux workflows
-  les affiche tous les deux, l'un sous l'autre.
+- **Visuel** dessine chaque workflow du fichier sous forme de graphe, avec son nom et sa description au-dessus. Un fichier contenant deux workflows les affiche tous les deux, l'un sous l'autre.
 - **Aperçu** est une exécution à blanc du workflow : voir [L'essayer](#trying-it-out).
 
 Les problèmes sont listés au-dessus du graphe, chacun avec un lien qui ouvre le YAML à sa ligne : un lien vers un nœud qui n'existe pas, une boucle, un playbook, un inventaire, un identifiant, un runner ou un dépôt que le concepteur ne connaît pas.
@@ -44,12 +43,8 @@ Le graphe se lit de gauche à droite, de **START** jusqu'aux derniers nœuds. Ch
 
 Un nouveau nœud s'ajoute avec un assistant : **Nouveau nœud en cas de succès**, **Nouveau nœud en cas d'échec** ou **Nouveau nœud toujours** sur un nœud existant, ou START pour un premier nœud.
 
-1. **Ce qu'il exécute** : l'identifiant du nœud, **Exécute** (le genre de nœud et, pour un nœud playbook, où il s'exécute)
-   et ce qu'il exécute : un playbook, un modèle ou un job, un workflow, le nom et le délai d'une approbation, ou un dépôt. Voir
-   [Où un nœud s'exécute](#where-a-node-runs).
-2. **Comment il s'exécute** : les réglages d'exécution : pour un nœud playbook, le **Dépôt** depuis lequel son playbook
-   s'exécute (avec plusieurs dépôts de playbooks ; **Dépôt de ce workflow (name)** est celui où se trouve le fichier du workflow), l'inventaire, les identifiants, la limite, les tags, la verbosité,
-   les modes check et diff, la condition (**S'exécute si**) et **Valeurs de** (voir [le fichier de workflow](file.html#run-settings)).
+1. **Ce qu'il exécute** : l'identifiant du nœud, **Exécute** (le genre de nœud et, pour un nœud playbook, où il s'exécute) et ce qu'il exécute : un playbook, un modèle ou un job, un workflow, le nom et le délai d'une approbation, ou un dépôt. Voir [Où un nœud s'exécute](#where-a-node-runs).
+2. **Comment il s'exécute** : les réglages d'exécution : pour un nœud playbook, le **Dépôt** depuis lequel son playbook s'exécute (avec plusieurs dépôts de playbooks ; **Dépôt de ce workflow (name)** est celui où se trouve le fichier du workflow), l'inventaire, les identifiants, la limite, les tags, la verbosité, les modes check et diff, la condition (**S'exécute si**) et **Valeurs de** (voir [le fichier de workflow](file.html#run-settings)).
 3. **Où il va** : le nœud après lequel il s'exécute, et dans quel cas.
 
 **Créer** ajoute le nœud au YAML.

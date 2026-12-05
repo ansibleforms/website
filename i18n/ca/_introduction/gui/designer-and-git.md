@@ -23,8 +23,7 @@ Editar formularis i guardar-los a git
 
 ## Dissenyador integrat
 
-Edita formularis, categories, constants, fitxers de variables, playbooks, inventaris i workflows, cadascun com a YAML, amb camps (Visual)
-i com a previsualització. Les pàgines del [Dissenyador](../designer/) descriuen cada secció.
+Edita formularis, categories, constants, fitxers de variables, playbooks, inventaris i workflows, cadascun com a YAML, amb camps (Visual) i com a previsualització. Les pàgines del [Dissenyador](../designer/) descriuen cada secció.
 
 ![Dissenyador integrat](../assets/screenshots/designer.jpg)
 

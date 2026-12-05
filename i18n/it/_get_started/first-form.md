@@ -98,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quando un repository git ha **Usare per playbook?** attivato, i playbook vengono eseguiti da quel repository:
-> fai il commit di `hello.yaml` lì. Vedi [Designer e git](gui/designer-and-git.html).
+> Quando un repository git ha **Usare per playbook?** attivato, i playbook vengono eseguiti da quel repository: fai il commit di `hello.yaml` lì. Vedi [Designer e git](gui/designer-and-git.html).
 
 ---
 
@@ -108,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 I moduli sono file YAML nella cartella dei moduli. Il Designer li modifica nel browser e li controlla prima di salvarli.
 
 1. Fai clic su **Designer** nel menu in alto, poi su **Moduli** nel menu a sinistra.
-2. Fai clic sull'interruttore in alto a destra (**Avvia designer**). Blocca la configurazione in modo che nessun altro la modifichi
-   nello stesso momento, e poi mostra **Bloccato da me**.
-3. Fai clic su **Nuovo file**, il primo pulsante della barra degli strumenti, e inserisci il nome file `hello-world.yaml`. Il Designer vi aggiunge un modulo
-   chiamato `New Form`.
+2. Fai clic sull'interruttore in alto a destra (**Avvia designer**). Blocca la configurazione in modo che nessun altro la modifichi nello stesso momento, e poi mostra **Bloccato da me**.
+3. Fai clic su **Nuovo file**, il primo pulsante della barra degli strumenti, e inserisci il nome file `hello-world.yaml`. Il Designer vi aggiunge un modulo chiamato `New Form`.
 4. Sostituisci lo YAML nell'editor con questo modulo:
 
 ```yaml

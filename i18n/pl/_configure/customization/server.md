@@ -36,9 +36,7 @@ Za reverse proxy, które terminuje TLS, pod `/ansibleforms`, z zewnętrzną baz�
       - DB_PASSWORD=change-me
 ```
 
-Zastępują one linie `DB_*` i `PORT`, które plik compose już tam ma i które wygrywają z tymi samymi nazwami w `.env`. Usuń
-usługę `mysqldb` i `depends_on`, które na nią czeka, a w `ports` zmapuj port 8000. Konfigurację po stronie proxy opisuje
-strona [Reverse proxy](../production/reverse-proxy.html).
+Zastępują one linie `DB_*` i `PORT`, które plik compose już tam ma i które wygrywają z tymi samymi nazwami w `.env`. Usuń usługę `mysqldb` i `depends_on`, które na nią czeka, a w `ports` zmapuj port 8000. Konfigurację po stronie proxy opisuje strona [Reverse proxy](../production/reverse-proxy.html).
 
 ---
 

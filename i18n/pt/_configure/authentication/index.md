@@ -40,10 +40,8 @@ As integrações que têm os tokens dos seus utilizadores de um fornecedor OpenI
 
 A página de início de sessão tem um formulário de nome de utilizador e palavra-passe, mais um botão por cada fornecedor de início de sessão único ativado:
 
-- **O nome de utilizador e a palavra-passe** são verificados primeiro contra os utilizadores locais. Só quando nenhum utilizador local tem esse nome, e o LDAP
-  está ativado, se tenta o diretório. Um utilizador local com uma palavra-passe errada é recusado sem consultar o LDAP.
-- **Os botões Entra ID e OpenID** aparecem por baixo de **Iniciar sessão** quando um fornecedor desse tipo está ativado. Enviam o navegador para
-  o fornecedor e de volta; nenhuma palavra-passe chega ao AnsibleForms.
+- **O nome de utilizador e a palavra-passe** são verificados primeiro contra os utilizadores locais. Só quando nenhum utilizador local tem esse nome, e o LDAP está ativado, se tenta o diretório. Um utilizador local com uma palavra-passe errada é recusado sem consultar o LDAP.
+- **Os botões Entra ID e OpenID** aparecem por baixo de **Iniciar sessão** quando um fornecedor desse tipo está ativado. Enviam o navegador para o fornecedor e de volta; nenhuma palavra-passe chega ao AnsibleForms.
 
 Só um fornecedor Entra ID e um fornecedor OIDC estão ativados de cada vez: ativar um desativa os outros do mesmo tipo. Um início de sessão falhado com nome de utilizador e palavra-passe mostra sempre a mesma mensagem genérica; o motivo está no registo do servidor e no registo de auditoria.
 

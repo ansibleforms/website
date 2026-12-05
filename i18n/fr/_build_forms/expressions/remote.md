@@ -20,8 +20,7 @@ Fonctions côté serveur pour les dates, réseaux, fichiers, SSH et noms numéro
 Les exemples suivants s'exécutent avec la propriété de champ `runLocal: false` (par défaut).  
 Ils sont évalués côté serveur.
 
-Comme évaluer du code sur le serveur présente un risque de sécurité, l'expression est filtrée et limitée aux fonctions
-fournies avec AnsibleForms et aux [fonctions que vous ajoutez vous-même](#your-own-functions).  
+Comme évaluer du code sur le serveur présente un risque de sécurité, l'expression est filtrée et limitée aux fonctions fournies avec AnsibleForms et aux [fonctions que vous ajoutez vous-même](#your-own-functions).  
 Les expressions côté serveur servent à récupérer des informations depuis des sources de données comme des fichiers, des API REST et des commandes SSH.
 
 {: .important }
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-La page est récupérée sous [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) et
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), comme les fonctions REST. Contrairement à elles, elle ignore
-`REST_IGNORE_CERTS` et `REST_TIMEOUT_SECONDS` : elle vérifie toujours le certificat et attend au maximum 30 secondes.
+La page est récupérée sous [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) et [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), comme les fonctions REST. Contrairement à elles, elle ignore `REST_IGNORE_CERTS` et `REST_TIMEOUT_SECONDS` : elle vérifie toujours le certificat et attend au maximum 30 secondes.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Sur le serveur, `fn.fnGetNumberedName` échoue avec une erreur quand le premier argument n'est pas un tableau. L'expression locale
-(sans `fn.`) renvoie plutôt la valeur par défaut.
+Sur le serveur, `fn.fnGetNumberedName` échoue avec une erreur quand le premier argument n'est pas un tableau. L'expression locale (sans `fn.`) renvoie plutôt la valeur par défaut.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-De la même façon, `jq.custom.definitions` contient vos propres définitions jq. Elles sont placées devant chaque requête jq que le
-serveur exécute, de sorte que les [requêtes jq](jq.html) de toutes les fonctions peuvent les utiliser.
+De la même façon, `jq.custom.definitions` contient vos propres définitions jq. Elles sont placées devant chaque requête jq que le serveur exécute, de sorte que les [requêtes jq](jq.html) de toutes les fonctions peuvent les utiliser.
 
 Dans un conteneur, montez les deux fichiers par-dessus ceux de l'image, puis redémarrez ; ils sont lus au démarrage du serveur :
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Une fonction personnalisée s'exécute dans le processus du serveur, avec ses droits, chaque fois qu'une expression l'appelle. Le
-> [filtre](index.html#security-concerns) vérifie que l'expression n'appelle que des fonctions `fn.` et `fnc.` ; ce qu'une
-> fonction fait de ses arguments dépend de vous.
+> Une fonction personnalisée s'exécute dans le processus du serveur, avec ses droits, chaque fois qu'une expression l'appelle. Le [filtre](index.html#security-concerns) vérifie que l'expression n'appelle que des fonctions `fn.` et `fnc.` ; ce qu'une fonction fait de ses arguments dépend de vous.

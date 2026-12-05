@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 Lo script:
 
 1. Controlla che il server esegua Linux su amd64 o arm64, e trova `curl` o `wget` e `sha256sum`
-2. Scarica `ansibleforms-installer_linux_<arch>` dall'ultima release di
-   [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), o dalla release indicata da `AF_INSTALLER_VERSION`
+2. Scarica `ansibleforms-installer_linux_<arch>` dall'ultima release di [ansibleforms/installer](https://github.com/ansibleforms/installer/releases), o dalla release indicata da `AF_INSTALLER_VERSION`
 3. Lo verifica con il `checksums.txt` della release, e non usa nessun download il cui checksum sia diverso
-4. Lo conserva come `ansibleforms-installer`, in `/usr/local/bin` per root e altrimenti in `~/.local/bin`, per gli aggiornamenti e i backup successivi.
-   Tramite sudo, eseguilo con il percorso completo: il `secure_path` di sudo, come sui sistemi Red Hat, spesso non include `/usr/local/bin`
+4. Lo conserva come `ansibleforms-installer`, in `/usr/local/bin` per root e altrimenti in `~/.local/bin`, per gli aggiornamenti e i backup successivi. Tramite sudo, eseguilo con il percorso completo: il `secure_path` di sudo, come sui sistemi Red Hat, spesso non include `/usr/local/bin`
 5. Lo avvia con i flag indicati, leggendo la tastiera dal terminale anche se lo script è arrivato tramite una pipe
 
 Senza un terminale, come in un job di CI, l'installer gira senza interazione (vedi [Senza interazione](#unattended)).
@@ -393,14 +391,11 @@ Un Runner esegue la stessa versione del suo AnsibleForms: aggiorna prima Ansible
 
 Un Runner della 7.2 gira in modalità database, deprecata dalla 7.3.0: il suo runner Node contiene le impostazioni del database di AnsibleForms. L'installer lo trova (vedi [Un'installazione esistente](#an-existing-installation)), e il suo aggiornamento lo porta a una modalità socket con lo stesso runner:
 
-1. Legge il nome del runner (`RTE_NAME`) e il token (`RTE_TOKEN`) dal vecchio container. Quando il vecchio runner non si è registrato da solo
-   (`RTE_REGISTER=0`), digiti il nome che il suo runner ha in **Connessioni > Runner**
+1. Legge il nome del runner (`RTE_NAME`) e il token (`RTE_TOKEN`) dal vecchio container. Quando il vecchio runner non si è registrato da solo (`RTE_REGISTER=0`), digiti il nome che il suo runner ha in **Connessioni > Runner**
 2. Chiede l'indirizzo dell'app e la modalità, **in uscita** per impostazione predefinita o in entrata, e in entrata la porta e l'indirizzo di questo server
 3. Mostra il piano, poi fa il backup del vecchio file compose e del `.env` in `installer-backups`
-4. Scrive la struttura Runner dell'installer senza le impostazioni `DB_*`. Mantiene le impostazioni che non scrive da sé, come
-   `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, i proxy e il fuso orario
-5. Avvia il nuovo runner, il runner AnsibleForms, accanto al vecchio. Il nuovo runner accede con il token del runner stesso, e AnsibleForms sposta da sé il runner alla
-   nuova modalità, **senza approvazione**: i suoi job e i moduli che lo nominano restano invariati
+4. Scrive la struttura Runner dell'installer senza le impostazioni `DB_*`. Mantiene le impostazioni che non scrive da sé, come `RTE_MAX_JOBS`, `RTE_DRAIN_SECONDS`, `PROCESS_MAX_BUFFER`, i proxy e il fuso orario
+5. Avvia il nuovo runner, il runner AnsibleForms, accanto al vecchio. Il nuovo runner accede con il token del runner stesso, e AnsibleForms sposta da sé il runner alla nuova modalità, **senza approvazione**: i suoi job e i moduli che lo nominano restano invariati
 6. Una volta che il nuovo runner è connesso, il vecchio container viene fermato e rimosso
 
 Un Runner in entrata serve HTTPS con un certificato fissato, come uno nuovo (vedi [Un Runner](#a-runner)), e l'installer stampa l'impronta del suo certificato. Quando il vecchio runner occupa la porta che serve al nuovo, viene fermato prima, quindi il Runner resta offline finché il nuovo non si connette. In uscita, il nuovo runner prende una porta libera su `127.0.0.1` e gira accanto al vecchio senza interruzioni.

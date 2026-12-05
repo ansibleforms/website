@@ -30,13 +30,10 @@ Workflows volgen de syntax en de regels van AWX, dus een workflow die je uit AWX
 De knooppunten draaien volgens de regels van AWX, en takken die niet van elkaar afhangen draaien naast elkaar.
 
 - **Een knooppunt zonder ouder start meteen**, zodra de workflow start.
-- **Een koppeling gaat af wanneer haar knooppunt klaar is**: een *bij succes*-koppeling na een succes, een *bij fout*-koppeling na een fout,
-  een *altijd*-koppeling na allebei. Een geannuleerd knooppunt laat geen enkele koppeling afgaan.
-- **Een knooppunt start zodra één koppeling ernaartoe afgaat.** Staat **Alle ouders moeten samenkomen** aan, dan wacht het tot elke koppeling
-  ernaartoe is afgegaan.
+- **Een koppeling gaat af wanneer haar knooppunt klaar is**: een *bij succes*-koppeling na een succes, een *bij fout*-koppeling na een fout, een *altijd*-koppeling na allebei. Een geannuleerd knooppunt laat geen enkele koppeling afgaan.
+- **Een knooppunt start zodra één koppeling ernaartoe afgaat.** Staat **Alle ouders moeten samenkomen** aan, dan wacht het tot elke koppeling ernaartoe is afgegaan.
 - **Een knooppunt dat niet meer kan starten, krijgt de markering *draait niet***, net als de knooppunten die alleen door dat knooppunt gestart konden worden.
-- **De workflow mislukt wanneer een knooppunt mislukte en niets dat opvangt**: dat knooppunt heeft geen *bij fout*- en geen *altijd*-koppeling.
-  Een fout die door een koppeling wordt opgevangen, laat de workflow niet mislukken.
+- **De workflow mislukt wanneer een knooppunt mislukte en niets dat opvangt**: dat knooppunt heeft geen *bij fout*- en geen *altijd*-koppeling. Een fout die door een koppeling wordt opgevangen, laat de workflow niet mislukken.
 
 Een knooppunt met een voorwaarde (`if_extra_var`) waaraan niet wordt voldaan, wordt overgeslagen. Wat erna komt draait als na een succes. Een goedkeuringsknooppunt neemt geen voorwaarde: het wacht altijd op een antwoord.
 
@@ -73,8 +70,7 @@ De extra vars van een knooppunt komen van vier plekken. Een daarvan, `extra_data
 - Alleen de gegevens voor het hele playbook worden doorgegeven: `set_stats` met `per_host: false`, de standaard.
 - Een goedkeuringsknooppunt, een overgeslagen knooppunt en een projectknooppunt geven door wat bij hen binnenkwam.
 - De uitvoer van een knooppunt eindigt met de sleutels die het doorgaf, alleen op naam, omdat de waarden geheim kunnen zijn.
-- De job van het knooppunt bewaart zijn gegevens als artifacts (**Toon artifacts** op zijn pagina), en de workflowjob bewaart de gegevens van al zijn
-  knooppunten, zodat een geneste workflow ze ook doorgeeft aan de knooppunten erna.
+- De job van het knooppunt bewaart zijn gegevens als artifacts (**Toon artifacts** op zijn pagina), en de workflowjob bewaart de gegevens van al zijn knooppunten, zodat een geneste workflow ze ook doorgeeft aan de knooppunten erna.
 - Een knooppunt dat op een AWX-runner draait, geeft de artifacts van zijn AWX-job op dezelfde manier door.
 ---
 

@@ -65,8 +65,7 @@ Ogni advisory su GitHub fornisce i dettagli: l'impatto, le condizioni, il vettor
 
 ## Cosa significa per la tua versione
 
-Un advisory indica le versioni interessate e la prima versione corretta. La correzione viene distribuita nelle release supportate,
-[7.x e 6.5.x](development.html#supported-versions), e le release più vecchie non ricevono patch: la correzione è aggiornare.
+Un advisory indica le versioni interessate e la prima versione corretta. La correzione viene distribuita nelle release supportate, [7.x e 6.5.x](development.html#supported-versions), e le release più vecchie non ricevono patch: la correzione è aggiornare.
 
 Confronta la versione di un'istanza (**Informazioni** nel menu di aiuto, oppure `GET /api/v2/version`) con **Interessate**.
 

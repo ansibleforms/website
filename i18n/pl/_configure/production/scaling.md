@@ -49,17 +49,11 @@ Aby obsłużyć więcej użytkowników albo przetrwać utratę jednego węzła, 
 
 Węzły uzgadniają się ze sobą przez bazę danych i współdzielony wolumen:
 
-* **Baza danych** : zadania, blokada workera, blokada projektanta, lista węzłów, dzierżawy runnerów (który węzeł kontrolera trzyma
-  gniazdo każdego runnera) i powiadomienia o zmianach, które utrzymują aktualność pamięci podręcznych każdego węzła. Poświadczenie, runner lub harmonogram edytowany
-  na jednym węźle obowiązuje na wszystkich w ciągu 5 sekund
-* **Wolumen trwały** (`/app/dist/persistent`) : formularze, konfiguracja, repozytoria, przesłane pliki, kopie zapasowe i zarządzany `.env`.
-  Każdy węzeł kontrolera i worker montują ten sam, do odczytu i zapisu
+* **Baza danych** : zadania, blokada workera, blokada projektanta, lista węzłów, dzierżawy runnerów (który węzeł kontrolera trzyma gniazdo każdego runnera) i powiadomienia o zmianach, które utrzymują aktualność pamięci podręcznych każdego węzła. Poświadczenie, runner lub harmonogram edytowany na jednym węźle obowiązuje na wszystkich w ciągu 5 sekund
+* **Wolumen trwały** (`/app/dist/persistent`) : formularze, konfiguracja, repozytoria, przesłane pliki, kopie zapasowe i zarządzany `.env`. Każdy węzeł kontrolera i worker montują ten sam, do odczytu i zapisu
 * **Folder ssh** (`/home/node/.ssh`) : klucz i znane hosty dla gita przez ssh; worker tworzy klucz przy pierwszym starcie
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : taki sam na każdym węźle kontrolera, inaczej token podpisany
-  przez jeden węzeł zostanie odrzucony przez następny. Węzeł kontrolera odmawia startu bez niego
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : taki sam na każdym węźle kontrolera i workerze, inaczej
-  poświadczenia zapisanego przez jeden nie da się odczytać na innym. Runner w trybie gniazda nigdy go nie odczytuje; potrzebuje go tylko runner Node w przestarzałym trybie bazy danych,
-  który sam się rejestruje
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : taki sam na każdym węźle kontrolera, inaczej token podpisany przez jeden węzeł zostanie odrzucony przez następny. Węzeł kontrolera odmawia startu bez niego
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : taki sam na każdym węźle kontrolera i workerze, inaczej poświadczenia zapisanego przez jeden nie da się odczytać na innym. Runner w trybie gniazda nigdy go nie odczytuje; potrzebuje go tylko runner Node w przestarzałym trybie bazy danych, który sam się rejestruje
 
 Daj też każdemu kontenerowi tego samego użytkownika bazy danych: czekający worker może zakończyć sesję martwego tylko wtedy, gdy jest to jego własna sesja.
 
@@ -89,12 +83,9 @@ Aktualizuj **najpierw worker**, potem węzły kontrolera. Worker łata schemat, 
 
 Kilka rzeczy pozostaje przy jednym węźle:
 
-* **Asystent czatu** trzyma swoje rozmowy w pamięci jednego węzła kontrolera: użyj sticky sessions na load balancerze (nginx
-  `ip_hash`) albo jednego węzła kontrolera
-* **Dzienniki** zostają w każdym kontenerze. Ustaw [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) poza współdzielonym wolumenem, bo kilka
-  procesów rotujących jeden plik gubi wiersze. Przeglądarka dziennika pokazuje dziennik węzła, który odpowiada, więc zbieraj dzienniki centralnie
-* **Ustawienia** zmienione na stronach ustawień są zapisywane w zarządzanym `.env` na współdzielonym wolumenie i obowiązują na każdym węźle; te,
-  które wymagają restartu, wymagają go na każdym węźle
+* **Asystent czatu** trzyma swoje rozmowy w pamięci jednego węzła kontrolera: użyj sticky sessions na load balancerze (nginx `ip_hash`) albo jednego węzła kontrolera
+* **Dzienniki** zostają w każdym kontenerze. Ustaw [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) poza współdzielonym wolumenem, bo kilka procesów rotujących jeden plik gubi wiersze. Przeglądarka dziennika pokazuje dziennik węzła, który odpowiada, więc zbieraj dzienniki centralnie
+* **Ustawienia** zmienione na stronach ustawień są zapisywane w zarządzanym `.env` na współdzielonym wolumenie i obowiązują na każdym węźle; te, które wymagają restartu, wymagają go na każdym węźle
 
 ---
 

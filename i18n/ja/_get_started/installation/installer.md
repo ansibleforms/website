@@ -65,11 +65,9 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 スクリプトの動作は次のとおりです。
 
 1. サーバーが amd64 または arm64 の Linux であることを確認し、 `curl` または `wget` と `sha256sum` を探します
-2. [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) の最新リリース、または `AF_INSTALLER_VERSION` で指定したリリースから
-   `ansibleforms-installer_linux_<arch>` をダウンロードします
+2. [ansibleforms/installer](https://github.com/ansibleforms/installer/releases) の最新リリース、または `AF_INSTALLER_VERSION` で指定したリリースから `ansibleforms-installer_linux_<arch>` をダウンロードします
 3. リリースの `checksums.txt` と照合し、チェックサムが一致しないダウンロードは使いません
-4. 後のアップグレードやバックアップのために、root の場合は `/usr/local/bin` に、それ以外は `~/.local/bin` に `ansibleforms-installer` として保存します。
-   sudo 経由で実行するときはフルパスを指定してください。Red Hat 系のシステムのように、sudo の `secure_path` に `/usr/local/bin` が含まれていないことがよくあります
+4. 後のアップグレードやバックアップのために、root の場合は `/usr/local/bin` に、それ以外は `~/.local/bin` に `ansibleforms-installer` として保存します。sudo 経由で実行するときはフルパスを指定してください。Red Hat 系のシステムのように、sudo の `secure_path` に `/usr/local/bin` が含まれていないことがよくあります
 5. 指定されたフラグで起動します。スクリプトがパイプ経由で渡されても、キーボード入力は端末から読み取ります
 
 CI ジョブなど端末がない環境では、インストーラーは無人で実行されます（ [無人実行](#unattended) を参照）。
@@ -393,14 +391,11 @@ Docker または Podman では、コントローラーのアップグレード�
 
 7.2 のランナーは、7.3.0 以降非推奨のデータベースモードで動作します。その Node ランナーは AnsibleForms のデータベース設定を持っています。インストーラーはこれを見つけ（ [既存のインストール](#an-existing-installation) を参照）、アップグレードで同じランナーのままソケットモードに移行します。
 
-1. 古いコンテナーからランナーの名前（ `RTE_NAME` ）とトークン（ `RTE_TOKEN` ）を読み取ります。古いランナーが自分自身を登録していなかった場合
-   （ `RTE_REGISTER=0` ）は、 **接続 > ランナー** でのランナー名を入力します
+1. 古いコンテナーからランナーの名前（ `RTE_NAME` ）とトークン（ `RTE_TOKEN` ）を読み取ります。古いランナーが自分自身を登録していなかった場合（ `RTE_REGISTER=0` ）は、 **接続 > ランナー** でのランナー名を入力します
 2. アプリのアドレスとモード（既定は **アウトバウンド** 、またはインバウンド）を質問し、インバウンドの場合はポートとこのサーバーのアドレスも質問します
 3. 計画を表示し、古い compose ファイルと `.env` を `installer-backups` にバックアップします
-4. `DB_*` の設定を含まない、インストーラーのランナーのレイアウトを書き込みます。`RTE_MAX_JOBS` 、 `RTE_DRAIN_SECONDS` 、
-   `PROCESS_MAX_BUFFER` 、プロキシ、タイムゾーンなど、自分では書き込まない設定は残します
-5. 古いランナーの隣で新しいランナー、AnsibleForms ランナーを起動します。新しいランナーはランナー自身のトークンでサインインし、AnsibleForms は自動でランナーを
-   新しいモードに移行します。 **承認は不要** で、そのジョブやそのランナーを指定しているフォームは変わりません
+4. `DB_*` の設定を含まない、インストーラーのランナーのレイアウトを書き込みます。`RTE_MAX_JOBS` 、 `RTE_DRAIN_SECONDS` 、 `PROCESS_MAX_BUFFER` 、プロキシ、タイムゾーンなど、自分では書き込まない設定は残します
+5. 古いランナーの隣で新しいランナー、AnsibleForms ランナーを起動します。新しいランナーはランナー自身のトークンでサインインし、AnsibleForms は自動でランナーを新しいモードに移行します。 **承認は不要** で、そのジョブやそのランナーを指定しているフォームは変わりません
 6. 新しいランナーが接続したら、古いコンテナーを停止して削除します
 
 インバウンドのランナーは、新規のものと同様にピン留めされた証明書で HTTPS を提供し（ [ランナー](#a-runner) を参照）、インストーラーはその証明書のフィンガープリントを表示します。新しいランナーが必要とするポートを古いランナーが使っている場合は先に古いランナーを停止するため、新しいランナーが接続するまでランナーはオフラインになります。アウトバウンドでは、新しいランナーは `127.0.0.1` の空いているポートを使い、古いランナーと並行して動くので途切れません。

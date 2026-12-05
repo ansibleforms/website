@@ -25,8 +25,7 @@ Par défaut, un conteneur AnsibleForms fait tourner l'application web et le trav
 Pour faire tourner plusieurs réplicas derrière un répartiteur de charge, séparez le processus avec `AF_ROLE` :
 
 - les nœuds `controller` (`app` avant la 7.8.0, encore lu jusqu'à la 8.0) servent l'interface web et l'API : faites-en tourner autant que vous voulez, chacun avec le même `ACCESS_TOKEN_SECRET`
-- un `worker` s'occupe du travail en arrière-plan : le schéma et ses mises à niveau, le seed de configuration, les planifications, la sauvegarde nocturne, les synchronisations
-  des dépôts et les nettoyages. Un seul worker travaille à la fois, en détenant un verrou de base de données ; un second attend et prend le relais quand le premier s'arrête
+- un `worker` s'occupe du travail en arrière-plan : le schéma et ses mises à niveau, le seed de configuration, les planifications, la sauvegarde nocturne, les synchronisations des dépôts et les nettoyages. Un seul worker travaille à la fois, en détenant un verrou de base de données ; un second attend et prend le relais quand le premier s'arrête
 - `rte` démarre le [runner Node](rte/run.html), déprécié ; le [runner AnsibleForms](rte/runner/) est une image à part
 
 Les nœuds du contrôleur et le worker partagent la base de données, le volume persistant et `ENCRYPTION_SECRET`. Un runner dans un mode socket (sortant ou entrant, voir [Modes](rte/modes.html)) n'a besoin ni de la base de données ni d'`ENCRYPTION_SECRET`. L'assistant de chat a besoin de sessions persistantes (sticky sessions), et chaque nœud garde son propre journal. Voir [Mise à l'échelle](production/scaling.html) et la configuration [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -80,8 +79,7 @@ Suivez la progression via un fichier journal propre au job (v6.1.2).
 AnsibleForms peut afficher un **fichier journal propre au job** à côté de la sortie Ansible. Cela permet de suivre la progression de modules personnalisés de longue durée qui, sinon, ne donneraient aucun retour visible pendant l'exécution.
 
 {: .note }
-> Cette fonctionnalité ne marche que pour les playbooks qui s'exécutent sur un runner AnsibleForms. Les modèles et les jobs sur AWX, AAP, Ascender, Semaphore, Rundeck ou
-> Jenkins n'ont pas de fichier journal.
+> Cette fonctionnalité ne marche que pour les playbooks qui s'exécutent sur un runner AnsibleForms. Les modèles et les jobs sur AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins n'ont pas de fichier journal.
 
 **Fonctionnement :**
 - Pendant l'exécution d'un job, le runner surveille un fichier journal à un chemin connu dans le dossier du playbook
@@ -420,8 +418,7 @@ Un **assistant** (wizard) et un **workflow** fonctionnent tous deux par étapes,
 **À retenir :** un workflow concerne *ce qui s'exécute et dans quel ordre* ; `wizard` concerne *la façon dont l'utilisateur remplit le formulaire*.
 
 {: .note }
-> Le type de formulaire `multistep`, avec ses `steps`, assurait la partie exécution avant la 7. Il est obsolète depuis la 7 et supprimé en
-> 8 : un workflow fait tout ce que fait un multistep, voir [Formulaires multi-étapes](forms/multistep.html).
+> Le type de formulaire `multistep`, avec ses `steps`, assurait la partie exécution avant la 7. Il est obsolète depuis la 7 et supprimé en 8 : un workflow fait tout ce que fait un multistep, voir [Formulaires multi-étapes](forms/multistep.html).
 
 #### Workflow seul
 {: .no_toc }
@@ -833,8 +830,7 @@ Pour plus d'informations sur ytt, voir https://carvel.dev/ytt/.
 > Cette fonctionnalité n'a pas été testée en profondeur, et aucun retour n'a été reçu depuis son ajout comme amélioration.  
 > Avec ytt, vous devez désactiver le concepteur : le concepteur convertit les fichiers YAML en JSON intermédiaire et perd la syntaxe ytt (qui se compose de commentaires YAML).
 
-Un répertoire `lib` doit exister dans le répertoire racine ; il est inclus automatiquement dans l'appel à ytt.
-Des données peuvent être fournies globalement en définissant des variables d'environnement préfixées :  
+Un répertoire `lib` doit exister dans le répertoire racine ; il est inclus automatiquement dans l'appel à ytt. Des données peuvent être fournies globalement en définissant des variables d'environnement préfixées :  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -945,11 +941,7 @@ L'identité de l'utilisateur permet des schémas comme les suivants :
 - **Autorisation côté playbook** : vérifiez que `__ansibleforms__.user.groups` contient un groupe requis avant que le playbook continue, comme contrôle de défense en profondeur indépendant de la liste `roles` du formulaire
 
 {: .note }
-> L'objet ci-dessus est ce qui est envoyé par défaut. Si l'instance définit `EXTRAVARS_USER_FIELDS`,
-> ou si le formulaire définit `userExtravars`, seules les clés qui y sont nommées sont envoyées, si bien qu'un playbook qui
-> vérifie `__ansibleforms__.user.groups` a besoin que `groups` en fasse partie. Avant la 7.9.0, l'objet est `ansibleforms_user`, toujours envoyé et déprécié.
-> Le champ frontend
-> `__user__` vient du jeton de connexion et n'est jamais réduit par aucun de ces deux paramètres.
+> L'objet ci-dessus est ce qui est envoyé par défaut. Si l'instance définit `EXTRAVARS_USER_FIELDS`, ou si le formulaire définit `userExtravars`, seules les clés qui y sont nommées sont envoyées, si bien qu'un playbook qui vérifie `__ansibleforms__.user.groups` a besoin que `groups` en fasse partie. Avant la 7.9.0, l'objet est `ansibleforms_user`, toujours envoyé et déprécié. Le champ frontend `__user__` vient du jeton de connexion et n'est jamais réduit par aucun de ces deux paramètres.
 
 ---
 
@@ -981,10 +973,7 @@ Quand le jour du mois et le jour de la semaine sont tous deux définis, la plani
 Sur la page **Planifications**, l'éditeur cron décrit l'expression et prévisualise ses prochaines exécutions. Il n'accepte pas les alias comme `@daily`, le joker `?` ni le modificateur `W` (jour ouvré le plus proche), tenez-vous-en donc aux formes du tableau.
 
 {: .note }
-> **Fuseau horaire** Les planifications cron s'exécutent dans le fuseau horaire du serveur, défini avec [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (`UTC` par défaut), et non dans celui de votre profil ou de votre navigateur. `0 2 * * *` avec `LOG_TZ=Europe/Madrid` s'exécute à 02:00
-> heure de Madrid toute l'année, en suivant l'heure d'été. L'éditeur cron prévisualise les prochaines exécutions dans ce même fuseau. Les planifications de
-> pull des dépôts utilisent le même fuseau.
+> **Fuseau horaire** Les planifications cron s'exécutent dans le fuseau horaire du serveur, défini avec [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (`UTC` par défaut), et non dans celui de votre profil ou de votre navigateur. `0 2 * * *` avec `LOG_TZ=Europe/Madrid` s'exécute à 02:00 heure de Madrid toute l'année, en suivant l'heure d'été. L'éditeur cron prévisualise les prochaines exécutions dans ce même fuseau. Les planifications de pull des dépôts utilisent le même fuseau.
 
 ---
 

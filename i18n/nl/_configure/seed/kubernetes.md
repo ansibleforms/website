@@ -75,12 +75,7 @@ spec:
 ```
 
 {: .note }
-> **Eén pod, met `AF_ROLE` niet ingesteld.** Deze pod draait de webapp en de worker in één proces. De planningen, de nachtelijke
-> back-up en het andere achtergrondwerk draaien alleen in het proces dat de workervergrendeling in de database vasthoudt, de designer-vergrendeling
-> is een databasetabel, en de playbooks draaien op een [runner](../rte/runner/), niet in deze pod. Houd toch `replicas: 1` met de strategie
-> `Recreate` aan: bij een upgrade wacht de nieuwe pod tot de worker het schema heeft gepatcht, en de oude pod houdt de
-> workervergrendeling vast tot hij stopt. Om meerdere webnodes te draaien, splits je ze op in `AF_ROLE=controller`-nodes en een worker, zoals
-> [Schalen](../production/scaling.html) beschrijft.
+> **Eén pod, met `AF_ROLE` niet ingesteld.** Deze pod draait de webapp en de worker in één proces. De planningen, de nachtelijke back-up en het andere achtergrondwerk draaien alleen in het proces dat de workervergrendeling in de database vasthoudt, de designer-vergrendeling is een databasetabel, en de playbooks draaien op een [runner](../rte/runner/), niet in deze pod. Houd toch `replicas: 1` met de strategie `Recreate` aan: bij een upgrade wacht de nieuwe pod tot de worker het schema heeft gepatcht, en de oude pod houdt de workervergrendeling vast tot hij stopt. Om meerdere webnodes te draaien, splits je ze op in `AF_ROLE=controller`-nodes en een worker, zoals [Schalen](../production/scaling.html) beschrijft.
 
 `ENCRYPTION_SECRET` moet zijn ingesteld voordat er een referentie wordt ingevoerd. Zodra referenties uit de seed komen, is de database in feite een cache, dus roteren betekent de seed opnieuw toepassen in plaats van alles met de hand opnieuw in te voeren.
 

@@ -21,9 +21,7 @@ Wie Sie ein Sicherheitsproblem vertraulich melden und was danach passiert
 AnsibleForms verwahrt Zugangsdaten und Vault-Tokens, melden Sie ein Sicherheitsproblem also nie in einem öffentlichen Issue:
 
 1. Öffnen Sie **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: ein privates Advisory, das nur die Maintainer sehen.
-2. Steht Ihnen diese Seite nicht zur Verfügung, öffnen Sie ein normales Issue, das nur sagt, dass Sie eine Sicherheitsmeldung haben, und
-   um einen privaten Kanal bittet: keine Details, kein Reproduktionsbeispiel, keine Versionsnummern. Ein Maintainer öffnet ein privates Advisory und
-   lädt Sie dazu ein.
+2. Steht Ihnen diese Seite nicht zur Verfügung, öffnen Sie ein normales Issue, das nur sagt, dass Sie eine Sicherheitsmeldung haben, und um einen privaten Kanal bittet: keine Details, kein Reproduktionsbeispiel, keine Versionsnummern. Ein Maintainer öffnet ein privates Advisory und lädt Sie dazu ein.
 
 Die vollständige Richtlinie ist die [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) des Repositorys.
 

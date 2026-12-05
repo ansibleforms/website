@@ -23,8 +23,7 @@ Edycja formularzy i przechowywanie ich w git
 
 ## Wbudowany Projektant
 
-Edytuj formularze, kategorie, stałe, pliki zmiennych, playbooki, inwentarze i workflow, każdy jako YAML, za pomocą pól (Visual)
-i jako podgląd. Strony [Projektanta](../designer/) opisują każdą sekcję.
+Edytuj formularze, kategorie, stałe, pliki zmiennych, playbooki, inwentarze i workflow, każdy jako YAML, za pomocą pól (Visual) i jako podgląd. Strony [Projektanta](../designer/) opisują każdą sekcję.
 
 ![Wbudowany Projektant](../assets/screenshots/designer.jpg)
 

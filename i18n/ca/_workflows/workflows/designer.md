@@ -22,8 +22,7 @@ Dibuixa un workflow i prova'l sense executar res
 
 - **El botó `+`** de la barra d'eines crea un fitxer de workflow, amb un workflow buit per començar.
 - **YAML** mostra el fitxer tal com està escrit. Les altres pestanyes també conserven els comentaris i l'ordre de les claus.
-- **Visual** dibuixa cada workflow del fitxer com un graf, amb el seu nom i la seva descripció a sobre. Un fitxer amb dos workflows
-  mostra tots dos, l'un sota l'altre.
+- **Visual** dibuixa cada workflow del fitxer com un graf, amb el seu nom i la seva descripció a sobre. Un fitxer amb dos workflows mostra tots dos, l'un sota l'altre.
 - **Previsualització** és una simulació del workflow: vegeu [Provar-lo](#trying-it-out).
 
 Els problemes es mostren a sobre del graf, cadascun amb un enllaç que obre el YAML a la seva línia: un enllaç a un node que no existeix, un bucle, o un playbook, inventari, credencial, runner o repositori que el dissenyador no coneix.
@@ -44,12 +43,8 @@ El graf es llegeix d'esquerra a dreta, des de **START** fins als últims nodes. 
 
 Un node nou s'afegeix amb un assistent: **Node nou si té èxit**, **Node nou si falla** o **Node nou sempre** en un node existent, o START per al primer.
 
-1. **Què executa**: l'identificador del node, **Executa** (quin tipus de node és i, per a un node de playbook, on s'executa)
-   i què executa: un playbook o una plantilla o job, un workflow, el nom i el temps límit d'una aprovació, o un repositori. Vegeu
-   [On s'executa un node](#where-a-node-runs).
-2. **Com s'executa**: les opcions d'execució: per a un node de playbook, el **Repositori** des del qual s'executa el seu
-   playbook (amb diversos repositoris de playbooks; **Repositori d'aquest workflow (name)** és aquell on és el fitxer del workflow), l'inventari, les credencials, el límit, les etiquetes, la verbositat,
-   el mode check i el mode diff, la condició (**S'executa si**) i **Valors de** (vegeu [el fitxer de workflow](file.html#run-settings)).
+1. **Què executa**: l'identificador del node, **Executa** (quin tipus de node és i, per a un node de playbook, on s'executa) i què executa: un playbook o una plantilla o job, un workflow, el nom i el temps límit d'una aprovació, o un repositori. Vegeu [On s'executa un node](#where-a-node-runs).
+2. **Com s'executa**: les opcions d'execució: per a un node de playbook, el **Repositori** des del qual s'executa el seu playbook (amb diversos repositoris de playbooks; **Repositori d'aquest workflow (name)** és aquell on és el fitxer del workflow), l'inventari, les credencials, el límit, les etiquetes, la verbositat, el mode check i el mode diff, la condició (**S'executa si**) i **Valors de** (vegeu [el fitxer de workflow](file.html#run-settings)).
 3. **On va**: el node després del qual s'executa, i en quin cas.
 
 **Crear** afegeix el node al YAML.

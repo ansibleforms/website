@@ -17,8 +17,7 @@ Hoe bestandsvelden worden gevalideerd
 
 ---
 
-Een bestandsveld vertrouwt nooit wat het startverzoek over een bestand zegt. Launch-validatie controleert het bestand zelf, op de
-schijf van de server.
+Een bestandsveld vertrouwt nooit wat het startverzoek over een bestand zegt. Launch-validatie controleert het bestand zelf, op de schijf van de server.
 
 ---
 
@@ -59,5 +58,4 @@ De regels van een bestandsveld worden gecontroleerd tegen de echte upload, met g
     description: Upload a .bin firmware image
 ```
 
-`minSize` en `maxSize` vergelijken de echte grootte van het bestand, en `regex` de bestandsnaam. Los van elk formulier
-begrenst `UPLOAD_MAX_GB` de grootte van één upload (standaard 10 GB).
+`minSize` en `maxSize` vergelijken de echte grootte van het bestand, en `regex` de bestandsnaam. Los van elk formulier begrenst `UPLOAD_MAX_GB` de grootte van één upload (standaard 10 GB).

@@ -49,17 +49,11 @@ Pour servir plus d'utilisateurs, ou survivre à la perte d'un nœud, répartisse
 
 Les nœuds se coordonnent via la base de données et un volume partagé :
 
-* **La base de données** : les jobs, le verrou du worker, le verrou du concepteur, la liste des nœuds, les baux des runners (quel nœud du contrôleur détient le
-  socket de chaque runner) et les avis de modification qui gardent à jour les caches de chaque nœud. Un identifiant, un runner ou une planification modifiés
-  sur un nœud sont en vigueur sur tous en moins de 5 secondes
-* **Le volume persistant** (`/app/dist/persistent`) : formulaires, config, dépôts, fichiers téléversés, sauvegardes et le `.env` géré.
-  Chaque nœud du contrôleur et le worker montent le même, en lecture-écriture
+* **La base de données** : les jobs, le verrou du worker, le verrou du concepteur, la liste des nœuds, les baux des runners (quel nœud du contrôleur détient le socket de chaque runner) et les avis de modification qui gardent à jour les caches de chaque nœud. Un identifiant, un runner ou une planification modifiés sur un nœud sont en vigueur sur tous en moins de 5 secondes
+* **Le volume persistant** (`/app/dist/persistent`) : formulaires, config, dépôts, fichiers téléversés, sauvegardes et le `.env` géré. Chaque nœud du contrôleur et le worker montent le même, en lecture-écriture
 * **Le dossier ssh** (`/home/node/.ssh`) : la clé et les hôtes connus pour git via ssh ; le worker crée la clé à son premier démarrage
-* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : le même sur chaque nœud du contrôleur, sinon un jeton signé
-  par un nœud est refusé par le suivant. Un nœud du contrôleur refuse de démarrer sans lui
-* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : le même sur chaque nœud du contrôleur et chaque worker, sinon un
-  identifiant stocké par l'un ne peut pas être lu par un autre. Un runner dans un mode socket ne le lit jamais ; seul un runner Node dans le mode base de données déprécié
-  qui s'enregistre lui-même en a besoin
+* **[`ACCESS_TOKEN_SECRET`](../customization/security.html#env_ACCESS_TOKEN_SECRET)** : le même sur chaque nœud du contrôleur, sinon un jeton signé par un nœud est refusé par le suivant. Un nœud du contrôleur refuse de démarrer sans lui
+* **[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET)** : le même sur chaque nœud du contrôleur et chaque worker, sinon un identifiant stocké par l'un ne peut pas être lu par un autre. Un runner dans un mode socket ne le lit jamais ; seul un runner Node dans le mode base de données déprécié qui s'enregistre lui-même en a besoin
 
 Donnez aussi à chaque conteneur le même utilisateur de base de données : un worker en attente ne peut mettre fin à la session d'un worker mort que si c'est la sienne.
 
@@ -89,12 +83,9 @@ Mettez à jour **le worker d'abord**, puis les nœuds du contrôleur. Le worker 
 
 Quelques éléments restent liés à un seul nœud :
 
-* **L'assistant de chat** garde ses conversations dans la mémoire d'un nœud du contrôleur : utilisez des sessions persistantes sur le répartiteur de charge (nginx
-  `ip_hash`), ou un seul nœud du contrôleur
-* **Les journaux** restent dans chaque conteneur. Placez [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) hors du volume partagé, car plusieurs
-  processus qui font tourner un même fichier perdent des lignes. La visionneuse de journaux montre le journal du nœud qui répond, centralisez donc la collecte des journaux
-* **Les paramètres** modifiés sur les pages de paramètres sont écrits dans le `.env` géré sur le volume partagé et s'appliquent sur chaque nœud ; ceux
-  qui nécessitent un redémarrage le nécessitent sur chaque nœud
+* **L'assistant de chat** garde ses conversations dans la mémoire d'un nœud du contrôleur : utilisez des sessions persistantes sur le répartiteur de charge (nginx `ip_hash`), ou un seul nœud du contrôleur
+* **Les journaux** restent dans chaque conteneur. Placez [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) hors du volume partagé, car plusieurs processus qui font tourner un même fichier perdent des lignes. La visionneuse de journaux montre le journal du nœud qui répond, centralisez donc la collecte des journaux
+* **Les paramètres** modifiés sur les pages de paramètres sont écrits dans le `.env` géré sur le volume partagé et s'appliquent sur chaque nœud ; ceux qui nécessitent un redémarrage le nécessitent sur chaque nœud
 
 ---
 

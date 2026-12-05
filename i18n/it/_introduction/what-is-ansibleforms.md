@@ -18,11 +18,9 @@ Moduli self-service davanti ad Ansible, AWX, Ascender, Semaphore, Rundeck…
 
 ## Cosa fa
 
-AnsibleForms mette un modulo web davanti a un playbook, a un workflow, o a un template o un job su AWX, AAP, Ascender, Semaphore, Rundeck
-o Jenkins, così le persone possono eseguire automazioni senza la riga di comando.
+AnsibleForms mette un modulo web davanti a un playbook, a un workflow, o a un template o un job su AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins, così le persone possono eseguire automazioni senza la riga di comando.
 
-Un modulo raccoglie l'input, lo controlla, lo trasforma in extravars e avvia il job. I dati di un modulo possono provenire da database,
-API REST, file e altri campi, e ogni avvio viene registrato nella cronologia dei job con il suo output.
+Un modulo raccoglie l'input, lo controlla, lo trasforma in extravars e avvia il job. I dati di un modulo possono provenire da database, API REST, file e altri campi, e ogni avvio viene registrato nella cronologia dei job con il suo output.
 
 ---
 
@@ -55,8 +53,7 @@ Un **survey** basta quando:
 * i job hanno bisogno di punti di approvazione, pianificazione, o di un workflow che concateni playbook, template e approvazioni da un solo modulo
 * gli utenti non dovrebbero vedere affatto AWX, o esegui anche playbook senza AWX
 
-AnsibleForms avvia template di AWX, AAP e Ascender, quindi i due lavorano insieme: i moduli raccolgono e modellano l'input, e
-AWX continua a eseguire i job.
+AnsibleForms avvia template di AWX, AAP e Ascender, quindi i due lavorano insieme: i moduli raccolgono e modellano l'input, e AWX continua a eseguire i job.
 
 ---
 

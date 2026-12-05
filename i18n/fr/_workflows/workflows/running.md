@@ -53,10 +53,8 @@ Un nom de fichier seul est trouvé aussi dans un sous-dossier, quand un seul fic
 Un job de workflow s'exécute sur le serveur AnsibleForms, et chaque nœud playbook s'exécute comme un job à part entière, enfant du job de workflow comme le sont les étapes d'un formulaire multistep : un playbook du concepteur sur un runner AnsibleForms ou, pour un nœud avec un `runner:`, le template ou le job de ce runner sur AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins (voir [Où un nœud s'exécute](designer.html#where-a-node-runs)). La page du job dessine le workflow en direct : chaque nœud coloré selon son statut, les liens qui se sont déclenchés, et les nœuds qui ne s'exécuteront pas. Les informations en haut nomment le workflow à la place d'un playbook.
 
 - **Cliquez sur un nœud** terminé pour ouvrir sa sortie dans une boîte de dialogue.
-- **La sortie** contient la sortie de chaque nœud sous une bannière `WORKFLOW NODE [identifier] (status)`, dans l'ordre où les nœuds
-  se sont terminés.
-- **Afficher les variables supplémentaires** et **Afficher les artefacts**, sur l'en-tête de chaque nœud dans la sortie et dans la boîte de dialogue ouverte depuis le graphe,
-  montrent les extravars et les artefacts propres à ce nœud (`{}` quand il n'en a pas), en JSON ou en YAML, avec un bouton Copier.
+- **La sortie** contient la sortie de chaque nœud sous une bannière `WORKFLOW NODE [identifier] (status)`, dans l'ordre où les nœuds se sont terminés.
+- **Afficher les variables supplémentaires** et **Afficher les artefacts**, sur l'en-tête de chaque nœud dans la sortie et dans la boîte de dialogue ouverte depuis le graphe, montrent les extravars et les artefacts propres à ce nœud (`{}` quand il n'en a pas), en JSON ou en YAML, avec un bouton Copier.
 
 Les extravars d'un nœud contiennent ce que les nœuds précédents lui ont transmis, et ses artefacts ce que son playbook a rassemblé avec `set_stats`. Les deux boutons suivent les [options de rôle](../repositories/roles.html#role-options) `showExtravars` et `showArtifacts`. Les mêmes données sont disponibles via `GET /api/v2/job/{id}/node/{nodeId}`, pour quiconque peut voir le job.
 
@@ -89,12 +87,10 @@ Un formulaire workflow sans `approval` retient tout de même le job à un nœud 
 
 Depuis la 7.7.0, un job de workflow en échec peut être relancé depuis son nœud en échec, les nœuds réussis étant repris. **Relancer le job** sur la page du job a alors un caret avec **Depuis le premier nœud**, la relance complète, et **Depuis le nœud en échec**. Le nouveau job passe par la même approbation, la même validation au lancement et les mêmes permissions que toute [relance](../jobs/actions.html#relaunch-a-job) :
 
-- **Les nœuds réussis** n'exécutent rien. Le graphe les montre grisés, *de l'exécution précédente*, et la sortie a une bannière
-  `WORKFLOW NODE [identifier] (successful) #n carried over` pour chacun, sans sortie de nœud à ouvrir.
+- **Les nœuds réussis** n'exécutent rien. Le graphe les montre grisés, *de l'exécution précédente*, et la sortie a une bannière `WORKFLOW NODE [identifier] (successful) #n carried over` pour chacun, sans sortie de nœud à ouvrir.
 - **Ce qu'ils ont transmis** atteint toujours les nœuds suivants : leurs artefacts `set_stats` sont gardés avec le job et transmis.
 - **L'exécution commence** au(x) nœud(s) en échec, et continue le long des liens du workflow comme le ferait une première exécution.
-- **La page du job** affiche **relance de #N**, avec *nœud en échec* à côté, et sa sortie commence par
-  `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **La page du job** affiche **relance de #N**, avec *nœud en échec* à côté, et sa sortie commence par `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Un job de workflow AnsibleForms ne propose **Depuis le nœud en échec** que lorsque chacune de ces conditions est remplie ; sinon **Relancer le job** est le bouton simple :
 

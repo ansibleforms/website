@@ -244,9 +244,7 @@ Dalla 7.6.0 una lista indica con `readonlyColumns` i campi del sottomodulo che l
     - city
 ```
 
-Modificando una riga esistente quei campi compaiono con un lucchetto, disattivati, e la riga mantiene i loro valori; una nuova riga li
-compila come qualsiasi altro campo, e la validazione si applica comunque. La proprietà sta sulla lista, non sul sottomodulo, così un
-sottomodulo può essere in sola lettura in una lista e modificabile in un'altra. Sostituisce le `readonlyColumns` del vecchio campo `table`.
+Modificando una riga esistente quei campi compaiono con un lucchetto, disattivati, e la riga mantiene i loro valori; una nuova riga li compila come qualsiasi altro campo, e la validazione si applica comunque. La proprietà sta sulla lista, non sul sottomodulo, così un sottomodulo può essere in sola lettura in una lista e modificabile in un'altra. Sostituisce le `readonlyColumns` del vecchio campo `table`.
 
 ### Precompilare le righe
 
@@ -304,8 +302,7 @@ Righe caricate da una query su database:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` indica un [database](../databases.html) di **Connessioni > Database** (dalla 7.5.0), o altrimenti una credenziale di tipo database,
-come prima (vedi [I database nei moduli](../databases/in-forms.html)).
+`dbConfig` indica un [database](../databases.html) di **Connessioni > Database** (dalla 7.5.0), o altrimenti una credenziale di tipo database, come prima (vedi [I database nei moduli](../databases/in-forms.html)).
 
 #### Da un'espressione locale (`runLocal`)
 

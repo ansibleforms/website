@@ -29,8 +29,7 @@ Scegli **Direttamente su questo server, senza container** al passo **Motore** de
 * **systemd** : i servizi girano come unit systemd
 * **Un Linux supportato** : Ubuntu, Debian, RHEL e le sue ricompilazioni come Rocky Linux e AlmaLinux, SUSE Linux Enterprise o openSUSE
 * **amd64 o arm64**
-* **Accesso a Internet** : ai repository della distribuzione, a GitHub, a nodejs.org e agli indici dei pacchetti Python e Ansible (vedi
-  [Air-gapped](#air-gapped) per ciò che sostituisce un bundle di release)
+* **Accesso a Internet** : ai repository della distribuzione, a GitHub, a nodejs.org e agli indici dei pacchetti Python e Ansible (vedi [Air-gapped](#air-gapped) per ciò che sostituisce un bundle di release)
 
 Su un server che non soddisfa questi requisiti, il motore compare come *Direttamente su questo server (richiede root: eseguilo con sudo)* o *Direttamente su questo server (non supportato su questo Linux)*. Tutti i ruoli si installano in questo modo: un controller, un [Runner](installer.html#a-runner) e un Builder, il cui binario, BuildKit e due servizi sono descritti in [Un Builder nativo](installer.html#a-native-builder).
 
@@ -52,13 +51,10 @@ L'installer installa questi pacchetti della distribuzione, per un controller e u
 
 Poi, nella cartella di installazione, con ogni download verificato con il suo checksum pubblicato:
 
-* **AnsibleForms** : il bundle di release `ansibleforms-<version>-linux-<arch>.tar.gz` dalla release GitHub dell'app, l'app compilata per
-  Node.js. Una versione senza bundle dice *Senza container serve AnsibleForms 7.3.0 o successivo.*
+* **AnsibleForms** : il bundle di release `ansibleforms-<version>-linux-<arch>.tar.gz` dalla release GitHub dell'app, l'app compilata per Node.js. Una versione senza bundle dice *Senza container serve AnsibleForms 7.3.0 o successivo.*
 * **Node.js** : l'ultima release della major indicata dal bundle, da nodejs.org
-* **Python e Ansible** : uv, poi con esso il Python delle immagini RTE e un ambiente virtuale con Ansible e le librerie
-  dell'immagine RTE full, poi le sue collection Ansible (vedi [Le immagini RTE](../rte/images.html)). Richiede qualche minuto
-* **I file iniziali** : i moduli, i playbook e le impostazioni della cartella `data` del [progetto docker-compose](https://github.com/ansibleforms/docker),
-  come li riceve una nuova installazione Docker Compose. Un Runner mantiene solo la sua configurazione Ansible e le impostazioni ssh e git
+* **Python e Ansible** : uv, poi con esso il Python delle immagini RTE e un ambiente virtuale con Ansible e le librerie dell'immagine RTE full, poi le sue collection Ansible (vedi [Le immagini RTE](../rte/images.html)). Richiede qualche minuto
+* **I file iniziali** : i moduli, i playbook e le impostazioni della cartella `data` del [progetto docker-compose](https://github.com/ansibleforms/docker), come li riceve una nuova installazione Docker Compose. Un Runner mantiene solo la sua configurazione Ansible e le impostazioni ssh e git
 
 Per un controller crea poi lo schema `AnsibleForms` in MariaDB, e un utente del database con il nome dell'istanza, con tutti i diritti su quello schema e nessuno altrove, che accede solo da questo server.
 
@@ -114,8 +110,7 @@ L'app può ascoltare su una porta sotto la 1024, come `443`, senza root. Il runn
 
 `sudo /usr/local/bin/ansibleforms-installer upgrade` aggiorna un'installazione nativa come fa con le altre (vedi [Aggiornamento](installer.html#upgrade)), in questo ordine:
 
-1. Mette in posizione la nuova release accanto a quella in esecuzione: il suo bundle, Node.js, Python, Ansible e le collection. I servizi
-   in esecuzione non vengono ancora toccati
+1. Mette in posizione la nuova release accanto a quella in esecuzione: il suo bundle, Node.js, Python, Ansible e le collection. I servizi in esecuzione non vengono ancora toccati
 2. Aggiunge i nuovi file iniziali portati dalla release, mantenendo ogni file esistente
 3. Fa il backup del database (un controller) in `installer-backups/`, con una copia di `app.env` e `rte.env`
 4. Ferma i servizi, fa puntare `current` alla nuova release, e li riavvia
