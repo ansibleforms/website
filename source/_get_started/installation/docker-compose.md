@@ -301,7 +301,8 @@ The docker-compose project has the following folder structure:
     ├── playbooks # your ansible playbooks, with sample maintenance playbooks
     ├── repositories # local clones of your git repositories
     ├── ssh # the client sshkey (created at first start)
-    ├── config.yaml # the roles no repository holds (categories and constants move to their folders)
+    ├── categories # the categories no repository holds
+    ├── constants # the constants no repository holds
     ├── seed.yaml # the config seed: registers the runner rte as the default one
     ├── certificates # self-signed certificates (created at first start) - replace with your own
     ├── logs # the logfiles (created at first start)

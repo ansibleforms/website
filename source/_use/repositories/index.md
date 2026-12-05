@@ -37,7 +37,7 @@ Every other type keeps settings, users or connections of the app in YAML files, 
 
 **Forms**, **Playbooks**, **Workflows** and **Inventories** may be ticked on several repositories, and every other type on one repository at most. A form runs the playbooks of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every repository is cloned into a subfolder named after it, under [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
-The **Use for config ?** switch of before 7.8.0 is replaced by **Roles**, **Categories** and **Constants**, each read from the file giving its key; a repository's `config.yaml` is still read, deprecated (see [Roles, categories and constants](config-as-code.html#roles-categories-and-constants)), and each has a page: [Roles](roles.html), [Categories](categories.html), [Constants](constants.html).
+The **Use for config ?** switch of before 7.8.0 is replaced by **Roles**, **Categories** and **Constants**, each read from the file giving its key; a repository's combined file of before is still read, deprecated (see [Roles, categories and constants](config-as-code.html#roles-categories-and-constants)), and each has a page: [Roles](roles.html), [Categories](categories.html), [Constants](constants.html).
 
 ### One repository for everything
 
@@ -71,7 +71,7 @@ Repository content replaces the matching local folder; this table summarizes whe
 
 | Content | Read from, first match wins |
 |---|---|
-| Roles, categories, constants | Each key on its own: 1. the file giving `controller_roles:`, `controller_categories:` or `controller_constants:` in the repository with that usage type <br> 2. that repository's `config.yaml` (deprecated) <br> 3. the categories and the constants: the files of [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) or [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (from 7.9.0) <br> 4. the base configuration: the database, when the configuration is kept there ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), else [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Roles, categories, constants | Each key on its own: 1. the file giving `controller_roles:`, `controller_categories:` or `controller_constants:` in the repository with that usage type <br> 2. that repository's combined file of before (deprecated) <br> 3. the categories and the constants: the files of [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) or [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (from 7.9.0) <br> 4. the base configuration: the database, when the configuration is kept there ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), else [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Forms | Every **Forms** repository plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) only when there is none |
 | Playbooks | The **Playbooks** repository, otherwise [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Vars files | The `vars` folder of the first **Forms** repository that has one, otherwise [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

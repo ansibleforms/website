@@ -136,7 +136,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-All variables are described under [Environment Variables](../customization). Everything else is stored in `server/persistent` by default: `config.yaml`, the `forms` folder and self-signed certificates are created there at the first start, alongside the logs. Put your playbooks in `server/persistent/playbooks`, or point `ANSIBLE_PATH` elsewhere in the environment of the Node runner, which reads it.
+All variables are described under [Environment Variables](../customization). Everything else is stored in `server/persistent` by default: the base configuration, the `forms` folder and self-signed certificates are created there at the first start, alongside the logs. Put your playbooks in `server/persistent/playbooks`, or point `ANSIBLE_PATH` elsewhere in the environment of the Node runner, which reads it.
 
 ---
 

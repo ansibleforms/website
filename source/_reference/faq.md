@@ -864,7 +864,7 @@ demo: {}
 The loaded data can then be used:
 
 ```yaml
-# config.yaml
+# the base configuration (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")

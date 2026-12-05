@@ -62,7 +62,7 @@ The instance itself: its settings, its health and its backups.
 |---|---|
 | **General** | The environment variables, in tabs from Configuration to Logging. See [Environment Variables](../customization/). |
 | **Status** | The health of the instance and the systems it depends on, in the tabs Checks and Information. See [Monitoring](../production/monitoring.html). |
-| **Backups** | Take, restore and delete backups of the database, config.yaml and the forms. See [Backups](../production/backups.html). |
+| **Backups** | Take, restore and delete backups of the database, the base configuration and the forms. See [Backups](../production/backups.html). |
 
 ![Settings > General, the Configuration tab](../assets/screenshots/settings.jpg)
 

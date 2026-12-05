@@ -24,10 +24,9 @@ Version 7 drops everything 6.x deprecated; fix it first on 6.5, where old and ne
 
 ### Forms live in their own files
 
-Forms live only in the forms folder (`FORMS_FOLDER_PATH`) or a forms repository; `config.yaml` keeps categories, roles and constants.
+Forms live only in the forms folder (`FORMS_FOLDER_PATH`) or a forms repository; the base configuration keeps categories, roles and constants.
 
-- **A `forms.yaml` file:** rename it to `config.yaml`. On 6.5 the settings page has a
-  **Convert forms.yaml to config.yaml** button for this.
+- **A `forms.yaml` file:** rename it to `config.yaml`. On 6.5 the settings page has a **Convert forms.yaml to config.yaml** button for this.
 - **A `forms:` section in the base config:** version 7 rejects it. Move each form to its own file, for example
   by dragging it to a file in the 6.5 designer.
 - **Environment variables:**
@@ -254,7 +253,7 @@ These still work in 7, but each logs a warning when it is used. Move to the repl
 | `VAULT_*` environment variables | A secret store named `vault` (**Connections → Secret stores**). The first 7 start imports the variables once as that store, then ignores them. |
 | `LOG_SYSLOG_*` environment variables | A syslog server (**Connections → Syslog**). When `LOG_SYSLOG_HOST` is set, the first 7 start imports them once as the server `syslog`, which gets the server log as before, then ignores them. To send the audit entries too, set it to receive both. |
 | `vault_path` on a credential (API, config seed) | `secret_store` and `secret_ref`. See [Secret stores](secret-stores/). |
-| The role `public` in `config.yaml` | The role `default`. The file is renamed when the configuration loads; rename a ytt template by hand. `public` in a form's `roles:` keeps matching. |
+| The role `public` in the base configuration | The role `default`. The file is renamed when the configuration loads; rename a ytt template by hand. `public` in a form's `roles:` keeps matching. |
 | `POST /api/v2/config/vault/check`, `GET /api/v2/config/vault/mounts` | `POST /api/v2/secretstore/{id}/check`, `GET /api/v2/secretstore/{id}/mounts` |
 | `hasApproval` on a form or a step | `approval`. `hasApproval` has no effect. |
 | `awx: <name>` on a form | `runner: <name>`. An AWX connection is a runner of type `awx`. |
@@ -267,7 +266,7 @@ These still work in 7, but each logs a warning when it is used. Move to the repl
 | A runner of the config seed with its own `token`, or `username` and `password`, since 7.3.0 | A credential of the runner's kind in the `credentials` section, with its server in `url`, that the runner names with `credential:`. The seed makes one named after the runner meanwhile. |
 | The mail keys of the config seed's `settings:` (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), since 7.6.0 | A mail channel under `notification_channels:`, with an smtp credential of the `credentials` section, or its own `server`, `port` and `secure` for a relay. The seed makes them the mail channel `default` meanwhile. See [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` and `PUT /api/v2/settings/config`, since 7.6.0 | `config_yaml`. A `PUT` with `forms_yaml` still works and logs a warning. |
-| A repository's `config.yaml` with `roles:`, `categories:` or `constants:`, since 7.8.0 | Each key in a file of its own, `roles.yaml` holding `controller_roles:` for instance. 7.x still reads it for a key no file gives, with a warning; 8.0 no longer does. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html). |
+| A repository's combined file of before with `roles:`, `categories:` or `constants:`, since 7.8.0 | Each key in a file of its own, `roles.yaml` holding `controller_roles:` for instance. 7.x still reads it for a key no file gives, with a warning; 8.0 no longer does. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html). |
 
 `ENABLE_SSO` and `SSO_AUTO_LOGIN` are no longer read since 7.3.0. The first 7.3 start carries them over once: `ENABLE_SSO=0` disables every SSO provider, and `SSO_AUTO_LOGIN=1` ticks **Skip the login page** on the only enabled provider. They are then ignored: each start logs a warning while they are set, and each provider has **Enabled** and **Skip the login page** under **Access → SSO**.
 

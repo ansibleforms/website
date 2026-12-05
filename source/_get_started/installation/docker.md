@@ -89,7 +89,7 @@ That is all AnsibleForms needs: with it, it creates and patches its schema and m
 
 ## Prepare the folders
 
-AnsibleForms 7 runs in two containers: the app, and the [Runner](../rte/runner/) that runs each job in a container of its own. Both mount a folder for your `config.yaml`, forms, playbooks, logs and certificates, and a folder for the SSH key. The images run as the user `node` (uid 1000), so give that user both folders:
+AnsibleForms 7 runs in two containers: the app, and the [Runner](../rte/runner/) that runs each job in a container of its own. Both mount a folder for your configuration, forms, playbooks, logs and certificates, and a folder for the SSH key. The images run as the user `node` (uid 1000), so give that user both folders:
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
@@ -152,7 +152,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## Start the containers
 
-Run the published images from the GitHub Container Registry (see [Image tags](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) for the app and [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) for the runner. The seed adds the runner under **Connections > Runners** as `rte`, the default one, so playbook forms run on it without further setup. The runner starts each job's container through the engine's socket, so it mounts that socket and joins its group. The app creates the schema at its first start, and dials the runner once both run (a sample `config.yaml` is in the [docker-compose project](https://github.com/ansibleforms/docker/blob/main/data/config.yaml)):
+Run the published images from the GitHub Container Registry (see [Image tags](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) for the app and [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) for the runner. The seed adds the runner under **Connections > Runners** as `rte`, the default one, so playbook forms run on it without further setup. The runner starts each job's container through the engine's socket, so it mounts that socket and joins its group. The app creates the schema at its first start, and dials the runner once both run:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

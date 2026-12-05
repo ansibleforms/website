@@ -180,7 +180,7 @@ The base configuration (the roles, categories and constants) could not be read o
 | `Error parsing the base config, it's not valid yaml. : <error>` | A YAML syntax error |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | An empty file, or one with only comments |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | The same role is defined twice |
-| `There is no config.yaml nor could one be created from template.` | `config.yaml` is missing and its folder is not writable |
+| `There is no config.yaml nor could one be created from template.` | The base configuration file is missing and its folder is not writable |
 | `There is no forms directory nor could there be one created from template.` | The forms folder is missing and cannot be created |
 | Any other line | The configuration breaks the schema, for example a role without `groups` |
 
@@ -200,7 +200,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Why this happens**
 
-Since 7.0.0, every form lives in its own file in the forms folder. Forms that are still listed in `config.yaml` are ignored.
+Since 7.0.0, every form lives in its own file in the forms folder. Forms that are still listed in the base configuration are ignored.
 
 **How to fix it**
 

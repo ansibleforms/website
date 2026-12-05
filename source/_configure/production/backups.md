@@ -68,7 +68,7 @@ Each backup is a folder under `BACKUP_PATH`, named after its UTC timestamp (`YYY
 | File | Content |
 |------|---------|
 | `ansibleforms.sql` | The dump of the `AnsibleForms` database: users, groups, credentials, jobs, settings, the audit trail |
-| `config.yaml` | The file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Base configuration | The file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | The folder at [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | The environment file the settings pages write, without `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` and `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | The description of the backup |
@@ -86,7 +86,7 @@ Restore from the [**Backups** page](../gui/administration.html#restore), with **
 
 * replays `ansibleforms.sql`, which replaces the whole database; from 7.3.0 a backup of an older release is then upgraded
   again, as at the start of a new release, and a patch that fails is reported
-* copies `config.yaml` back, and replaces the `forms/` folder with the backup's: from 7.3.0 forms that are not in the backup are
+* copies the base configuration back, and replaces the `forms/` folder with the backup's: from 7.3.0 forms that are not in the backup are
   removed instead of kept, the folder's links and mode stay, and a failed copy rolls the folder back
 * does **not** restore `managed.env`, because it describes the host the backup came from. The **Restore environment**
   button puts it back on request, keeps the current file as `.env.bak`, and needs a restart.

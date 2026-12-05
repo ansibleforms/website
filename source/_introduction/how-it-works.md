@@ -136,7 +136,7 @@ The components in the diagram each have a role of their own:
 | **AnsibleForms runner** | One or more [AnsibleForms runners](rte/runner/): each runs [ansible forms](forms/ansible.html) in a container per job, from a [runtime environment](runtime-environments.html)'s image with its python libraries and collections, and sends the output and the final status back to the controller over one WebSocket, without database credentials (see [How a job runs](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners for templates and jobs: [AWX forms](forms/awx.html) launch a job or workflow template, [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) and [Jenkins](forms/jenkins.html) forms launch one of their jobs, and the controller follows its output |
 | **MySQL / MariaDB** | Holds the jobs and their output, the users, the credentials and the connections; only the controller reads and writes it |
-| **Persistent folder** | Holds `config.yaml`, the form files, the playbooks, the logs and the backups |
+| **Persistent folder** | Holds the roles, categories and constants no repository holds, the form files, the playbooks, the logs and the backups |
 | **Data sources** | Fill the fields: [database queries](formfields/enum.html), [REST APIs](expressions/rest-apis.html), files and [other functions](expressions/remote.html) |
 | **Secret stores** | Supply the user and password of a credential at use time, see [Secret stores](secret-stores/) |
 | **Git repositories** | Keep the forms, the playbooks and the settings of the app under version control |
@@ -198,8 +198,9 @@ It is `/app/dist/persistent` in the image and `server/persistent` from source; e
 
 | Default path | Variable | Contents |
 |---|---|---|
-| `config.yaml` | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | The roles no repository holds (see [Roles](repositories/roles.html)) |
-| `categories/`, `constants/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | The categories and the constants no repository holds, from 7.9.0 |
+| Base configuration | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | The roles no repository holds (see [Roles](repositories/roles.html)) |
+| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | The categories no repository holds (see [Categories](repositories/categories.html)) |
+| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | The constants no repository holds (see [Constants](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | The form files, `.yaml` or `.yml`, in subfolders if you like |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | The playbooks of `ansible` forms, and their working directory |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | The clones of the git repositories |

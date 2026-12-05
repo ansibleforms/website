@@ -178,7 +178,7 @@ just_the_docs:
       nav_fold: true
     build_forms:
       name: Forms
-      icon: wand-magic-sparkles
+      icon: rectangle-list
       nav_fold: true
     workflows:
       name: Workflows
