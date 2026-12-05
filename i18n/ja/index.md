@@ -4,7 +4,7 @@ title: ホーム
 nav_order: 1
 description: "AnsibleForms: Ansible による自動化のための、データ駆動型の動的なフォームを作成できます"
 permalink: /
-translated_from: 42fc73acb4085c49754a04fb23ee2996cc5a166a
+translated_from: 87fe9e3e8090cebbf77fd2a68730a2e57eb31513
 ---
 
 <div class="af-hero">
@@ -13,7 +13,7 @@ translated_from: 42fc73acb4085c49754a04fb23ee2996cc5a166a
     <p class="af-hero-lead">
       Ansible は強力な自動化ツールですが、あくまでコマンドラインのアプリケーションです。また AWX/AAP/Ascender には、
       複数のソースからデータを集めるフォームがありません。AnsibleForms を使うと、データ駆動型の動的なフォームを作成して extravars を生成し、
-      それを AWX/AAP/Ascender、Semaphore、Rundeck、Jenkins に送って Ansible を実行できます。
+      それを AWX/AAP/Ascender、Semaphore、Rundeck、Jenkins に送って Ansible を実行できるほか、自身のランナーで Ansible を実行することもできます。
     </p>
     <div class="af-hero-actions">
       <a href="installation/" class="btn btn-primary">AnsibleForms をインストール</a>

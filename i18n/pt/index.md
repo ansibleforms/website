@@ -4,7 +4,7 @@ title: Início
 nav_order: 1
 description: "AnsibleForms: crie formulários dinâmicos baseados em dados para a automação com Ansible"
 permalink: /
-translated_from: 42fc73acb4085c49754a04fb23ee2996cc5a166a
+translated_from: 87fe9e3e8090cebbf77fd2a68730a2e57eb31513
 ---
 
 <div class="af-hero">
@@ -13,7 +13,7 @@ translated_from: 42fc73acb4085c49754a04fb23ee2996cc5a166a
     <p class="af-hero-lead">
       O Ansible é uma ferramenta de automação poderosa, mas continua a ser uma aplicação de linha de comandos, e ao AWX/AAP/Ascender faltam
       formulários que recolham dados de várias fontes. O AnsibleForms permite criar formulários dinâmicos baseados em dados, gerar extravars
-      e enviá-las para AWX/AAP/Ascender, Semaphore, Rundeck ou Jenkins e aí executar Ansible.
+      e enviá-las para AWX/AAP/Ascender, Semaphore, Rundeck ou Jenkins e aí executar Ansible, além de executar Ansible nos seus próprios runners.
     </p>
     <div class="af-hero-actions">
       <a href="installation/" class="btn btn-primary">Instalar o AnsibleForms</a>

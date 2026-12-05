@@ -4,7 +4,7 @@ title: Inici
 nav_order: 1
 description: "AnsibleForms: crea formularis dinàmics basats en dades per a l'automatització amb Ansible"
 permalink: /
-translated_from: 42fc73acb4085c49754a04fb23ee2996cc5a166a
+translated_from: 87fe9e3e8090cebbf77fd2a68730a2e57eb31513
 ---
 
 <div class="af-hero">
@@ -13,7 +13,7 @@ translated_from: 42fc73acb4085c49754a04fb23ee2996cc5a166a
     <p class="af-hero-lead">
       Ansible és una eina d'automatització potent, però continua sent una aplicació de línia d'ordres, i a AWX/AAP/Ascender li falten
       formularis que recullin dades de diverses fonts. AnsibleForms et permet construir formularis dinàmics basats en dades, generar extravars
-      i enviar-les a AWX/AAP/Ascender, Semaphore, Rundeck o Jenkins i executar-hi Ansible.
+      i enviar-les a AWX/AAP/Ascender, Semaphore, Rundeck o Jenkins i executar-hi Ansible, a més d'executar Ansible als seus propis runners.
     </p>
     <div class="af-hero-actions">
       <a href="installation/" class="btn btn-primary">Instal·la AnsibleForms</a>
