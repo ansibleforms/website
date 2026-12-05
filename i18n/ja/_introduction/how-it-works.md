@@ -42,7 +42,7 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 </defs>
 <rect class="afd-box" x="20" y="70" width="170" height="70" rx="10"/>
 <text class="afd-t" x="105" y="99" text-anchor="middle">ブラウザー</text>
-<text class="afd-s" x="105" y="118" text-anchor="middle">フォーム、デザイナー、ジョブ、チャット</text>
+<text class="afd-s" x="105" y="118" text-anchor="middle">フォーム、ジョブ、チャット</text>
 <rect class="afd-box afd-opt" x="20" y="190" width="170" height="70" rx="10"/>
 <text class="afd-t" x="105" y="219" text-anchor="middle">MCP クライアント</text>
 <text class="afd-s" x="105" y="238" text-anchor="middle">任意</text>
@@ -61,7 +61,7 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 <text class="afd-t" x="380" y="291" text-anchor="middle">MCP サーバー（任意）</text>
 <rect class="afd-box" x="570" y="30" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="45" text-anchor="middle">データソース</text>
-<text class="afd-s" x="655" y="60" text-anchor="middle">データベース、REST API、ファイル</text>
+<text class="afd-s" x="655" y="60" text-anchor="middle">DB、REST API、ファイル</text>
 <rect class="afd-box" x="570" y="73" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="88" text-anchor="middle">シークレットストア</text>
 <text class="afd-s" x="655" y="103" text-anchor="middle">HashiCorp Vault, CyberArk</text>
@@ -73,7 +73,7 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 <text class="afd-s" x="655" y="189" text-anchor="middle">LDAP, Entra ID, OIDC</text>
 <rect class="afd-box" x="570" y="202" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="217" text-anchor="middle">通知チャネル</text>
-<text class="afd-s" x="655" y="232" text-anchor="middle">メール、Slack、Teams、Webhook</text>
+<text class="afd-s" x="655" y="232" text-anchor="middle">メール、Slack、Teams など</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="260" text-anchor="middle">Syslog サーバー</text>
 <text class="afd-s" x="655" y="275" text-anchor="middle">ログ、監査証跡</text>

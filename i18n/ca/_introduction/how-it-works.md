@@ -74,7 +74,7 @@ El controlador és un servidor Node.js que serveix l'aplicació web i una API RE
 <text class="afd-s" x="655" y="189" text-anchor="middle">LDAP, Entra ID, OIDC</text>
 <rect class="afd-box" x="570" y="202" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="217" text-anchor="middle">Notificacions</text>
-<text class="afd-s" x="655" y="232" text-anchor="middle">correu, Slack, Teams, webhooks</text>
+<text class="afd-s" x="655" y="232" text-anchor="middle">correu, Slack, Teams, etc.</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="260" text-anchor="middle">Servidors syslog</text>
 <text class="afd-s" x="655" y="275" text-anchor="middle">el registre, l'auditoria</text>
