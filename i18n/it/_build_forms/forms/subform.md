@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Sottomodulo
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 4
 translated_from: 25524e14dc072b76c778d7f92adbfbc5f82d3519
 ---

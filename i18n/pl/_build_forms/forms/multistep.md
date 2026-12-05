@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Formularze wieloetapowe
-parent: Formularze
+parent: "Typy formularzy"
 nav_order: 5
 translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
 ---

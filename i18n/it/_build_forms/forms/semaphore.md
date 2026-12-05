@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Moduli Semaphore
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 3.1
 translated_from: 34f55c2309cb70bf641b642cafc27b0e703c89e6
 ---

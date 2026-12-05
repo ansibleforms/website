@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 共通プロパティ
-parent: フォーム
+parent: "フォームの種類"
 nav_order: 1
 translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
 ---

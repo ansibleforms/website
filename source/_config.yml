@@ -177,7 +177,7 @@ just_the_docs:
       icon: play
       nav_fold: true
     build_forms:
-      name: Build forms
+      name: Forms
       icon: wand-magic-sparkles
       nav_fold: true
     workflows:

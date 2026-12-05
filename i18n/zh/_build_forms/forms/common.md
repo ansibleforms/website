@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 通用属性
-parent: 表单
+parent: "表单类型"
 nav_order: 1
 translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
 ---

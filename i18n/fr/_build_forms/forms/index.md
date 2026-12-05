@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Formulaires
+title: "Types de formulaire"
 nav_order: 3
 has_children: true
 has_toc: false
@@ -8,7 +8,7 @@ permalink: /forms/
 translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
-# Formulaires
+# Types de formulaire
 {: .no_toc }
 
 Définir les formulaires que remplissent vos utilisateurs

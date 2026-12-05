@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Pontos de aprovação
-parent: Formulários
+parent: "Tipos de formulário"
 nav_order: 8
 translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
 ---

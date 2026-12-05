@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Punti di approvazione
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 8
 translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
 ---

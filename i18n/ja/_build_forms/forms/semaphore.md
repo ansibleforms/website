@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Semaphore フォーム
-parent: フォーム
+parent: "フォームの種類"
 nav_order: 3.1
 translated_from: 34f55c2309cb70bf641b642cafc27b0e703c89e6
 ---

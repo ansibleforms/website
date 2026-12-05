@@ -1,7 +1,7 @@
 ---
 layout: default
 title: AWX 表单
-parent: 表单
+parent: "表单类型"
 nav_order: 3
 translated_from: f5e3e7166f35525eb66bcbd7e085776f44d37c33
 ---

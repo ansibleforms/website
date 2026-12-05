@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Rundeck-Formulare
-parent: Formulare
+parent: "Formulartypen"
 nav_order: 3.2
 translated_from: 2ea4d32ab60fa14c631358d16bc118485437ecb1
 ---

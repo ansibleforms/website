@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Formularis de Rundeck
-parent: Formularis
+parent: "Tipus de formulari"
 nav_order: 3.2
 translated_from: 2ea4d32ab60fa14c631358d16bc118485437ecb1
 ---

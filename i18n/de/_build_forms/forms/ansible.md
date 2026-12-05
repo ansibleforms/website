@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Ansible-Formulare
-parent: Formulare
+parent: "Formulartypen"
 nav_order: 2
 translated_from: 045f139f399e540333f06bdc633ab0210eeab47b
 ---

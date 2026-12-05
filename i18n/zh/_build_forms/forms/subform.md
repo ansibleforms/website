@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 子表单
-parent: 表单
+parent: "表单类型"
 nav_order: 4
 translated_from: 25524e14dc072b76c778d7f92adbfbc5f82d3519
 ---

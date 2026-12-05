@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Multistep forms
-parent: Forms
+parent: "Form types"
 nav_order: 5
 ---
 

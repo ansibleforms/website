@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Workflow forms
-parent: Forms
+parent: "Form types"
 nav_order: 6
 ---
 

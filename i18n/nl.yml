@@ -24,7 +24,7 @@ just_the_docs:
     run:
       name: "Uitvoeren"
     build_forms:
-      name: "Formulieren bouwen"
+      name: "Formulieren"
     workflows:
       name: "Workflows"
     use:

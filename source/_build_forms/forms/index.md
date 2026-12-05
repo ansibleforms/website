@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Forms
+title: "Form types"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
 ---
 
-# Forms
+# Form types
 {: .no_toc }
 
 Define the forms your users fill in

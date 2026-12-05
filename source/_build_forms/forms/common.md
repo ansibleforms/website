@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Common properties
-parent: Forms
+parent: "Form types"
 nav_order: 1
 ---
 

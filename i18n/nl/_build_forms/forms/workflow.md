@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Workflowformulieren
-parent: Formulieren
+parent: "Formuliertypen"
 nav_order: 6
 translated_from: 84ff9fbe71945ce4437cf82034f80a6bfa8b3691
 ---

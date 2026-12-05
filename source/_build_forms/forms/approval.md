@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Approval Points
-parent: Forms
+parent: "Form types"
 nav_order: 8
 ---
 

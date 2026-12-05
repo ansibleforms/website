@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 表单
+title: "表单类型"
 nav_order: 3
 has_children: true
 has_toc: false
@@ -8,7 +8,7 @@ permalink: /forms/
 translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
-# 表单
+# 表单类型
 {: .no_toc }
 
 定义用户要填写的表单

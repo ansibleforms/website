@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Formularze Jenkins
-parent: Formularze
+parent: "Typy formularzy"
 nav_order: 3.3
 translated_from: ff34be9b166e1c7956605787e9e6addc03bc2c57
 ---

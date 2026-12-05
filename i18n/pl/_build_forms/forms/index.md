@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Formularze
+title: "Typy formularzy"
 nav_order: 3
 has_children: true
 has_toc: false
@@ -8,7 +8,7 @@ permalink: /forms/
 translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
 ---
 
-# Formularze
+# Typy formularzy
 {: .no_toc }
 
 Definiowanie formularzy, które wypełniają twoi użytkownicy

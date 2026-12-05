@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Notifications
-parent: Forms
+parent: "Form types"
 nav_order: 9
 ---
 

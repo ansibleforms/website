@@ -24,7 +24,7 @@ just_the_docs:
     run:
       name: "运行"
     build_forms:
-      name: "构建表单"
+      name: "表单"
     workflows:
       name: "工作流"
     use:

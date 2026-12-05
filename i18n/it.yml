@@ -24,7 +24,7 @@ just_the_docs:
     run:
       name: "Eseguire"
     build_forms:
-      name: "Creare moduli"
+      name: "Moduli"
     workflows:
       name: "Workflow"
     use:

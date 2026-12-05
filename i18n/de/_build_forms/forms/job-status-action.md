@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Aktionen bei Jobstatus
-parent: Formulare
+parent: "Formulartypen"
 nav_order: 10
 translated_from: c374578652c98b4c2c68f068809f16c22e304147
 ---

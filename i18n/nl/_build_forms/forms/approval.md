@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Goedkeuringspunten
-parent: Formulieren
+parent: "Formuliertypen"
 nav_order: 8
 translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
 ---

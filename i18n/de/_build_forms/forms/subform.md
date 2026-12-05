@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Unterformular
-parent: Formulare
+parent: "Formulartypen"
 nav_order: 4
 translated_from: 25524e14dc072b76c778d7f92adbfbc5f82d3519
 ---

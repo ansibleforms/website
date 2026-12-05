@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Rundeck 表单
-parent: 表单
+parent: "表单类型"
 nav_order: 3.2
 translated_from: 2ea4d32ab60fa14c631358d16bc118485437ecb1
 ---

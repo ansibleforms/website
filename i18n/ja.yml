@@ -24,7 +24,7 @@ just_the_docs:
     run:
       name: "実行"
     build_forms:
-      name: "フォームの作成"
+      name: "フォーム"
     workflows:
       name: "ワークフロー"
     use:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Moduli multistep
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 5
 translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
 ---

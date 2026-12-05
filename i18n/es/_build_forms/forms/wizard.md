@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Asistente
-parent: Formularios
+parent: "Tipos de formulario"
 nav_order: 7
 translated_from: aec059391571165259ed43449b0450d0ef7f6cf2
 ---
