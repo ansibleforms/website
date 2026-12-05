@@ -63,6 +63,6 @@ A proxy or gateway in front of the model may need these settings:
 
 ## In a container, behind a proxy
 
-The chat uses plain outbound HTTPS from the AnsibleForms server container. Behind a corporate egress proxy, set `HTTPS_PROXY` **and** `NODE_USE_ENV_PROXY=1`; without the second, Node's built-in HTTP client ignores `HTTPS_PROXY`. A provider with a certificate from an internal CA requires Node to trust that CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). With `NODE_USE_ENV_PROXY=1`, a model or proxy inside the network must be listed in `NO_PROXY`, or the call goes to the egress proxy, which cannot reach it.
+The chat uses plain outbound HTTPS from the controller's container. Behind a corporate egress proxy, set `HTTPS_PROXY` **and** `NODE_USE_ENV_PROXY=1`; without the second, Node's built-in HTTP client ignores `HTTPS_PROXY`. A provider with a certificate from an internal CA requires Node to trust that CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). With `NODE_USE_ENV_PROXY=1`, a model or proxy inside the network must be listed in `NO_PROXY`, or the call goes to the egress proxy, which cannot reach it.
 
 A failed connection test names the host and the reason (DNS, refused connection or untrusted certificate).

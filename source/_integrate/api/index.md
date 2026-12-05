@@ -23,7 +23,7 @@ Everything the web interface does goes through the REST API, so scripts and othe
 
 ## Overview
 
-The API is served under `/api/v2` on the AnsibleForms server:
+The API is served under `/api/v2` on the controller:
 
 * **Full reference** : these pages cover what scripts use most. Every endpoint is described, and can be tried, on the server's built-in Swagger page, `https://<your server>/api/v2/docs`.
 * **Permissions** : a call runs as the user whose token it carries, with that user's roles, as in the browser.

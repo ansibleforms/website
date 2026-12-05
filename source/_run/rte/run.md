@@ -22,7 +22,7 @@ For administrators: the Node runner runs all through 7.x, but a new runner is th
 
 ## What it is
 
-The Node runner is the AnsibleForms server started with `AF_ROLE=rte`, next to python and ansible, without a web interface. It is the first runner of AnsibleForms 7, and the only one that speaks the deprecated database mode. Its image is the runtime environment itself: one of the [published images](images.html), `ansibleforms-rte-base`, `-core` or `-full`, or one built on them, and every playbook runs inside its container as a child process. It is deprecated, and removed in 8.0 together with database mode.
+The Node runner is the controller started with `AF_ROLE=rte`, next to python and ansible, without a web interface. It is the first runner of AnsibleForms 7, and the only one that speaks the deprecated database mode. Its image is the runtime environment itself: one of the [published images](images.html), `ansibleforms-rte-base`, `-core` or `-full`, or one built on them, and every playbook runs inside its container as a child process. It is deprecated, and removed in 8.0 together with database mode.
 
 ---
 

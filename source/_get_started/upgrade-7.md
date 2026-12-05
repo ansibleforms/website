@@ -91,7 +91,7 @@ Version 7 no longer runs `ansible-playbook` in the AnsibleForms container, and t
 | [Docker Compose](installation/docker-compose.html) | The `rte` service, the [Runner](rte/runner/) in Go: each job in a container of its own, through the engine's socket |
 | [Helm chart](installation/kubernetes.html) | The `rte` container of the server pod, the Runner by default: each job in a pod of its own |
 | [Docker](installation/docker.html) | The `rte` container, the Runner, as with Docker Compose |
-| [From source](installation/from-source.html), [without containers](installation/native.html) | The [Node runner](rte/run.html), deprecated: the AnsibleForms server with `AF_ROLE=rte`, every playbook a child process of it |
+| [From source](installation/from-source.html), [without containers](installation/native.html) | The [Node runner](rte/run.html), deprecated: the controller with `AF_ROLE=rte`, every playbook a child process of it |
 
 Since 7.3.0 the app dials the runner and keeps one WebSocket open (see [Modes](rte/modes.html)): the runner gets no database settings and no `ENCRYPTION_SECRET`. Its settings:
 
@@ -140,7 +140,7 @@ The runtime environment images come in three layers, each built on the one befor
 |---|---|
 | `ansibleforms-rte-full` | The default of the Docker Compose project and the Helm chart. Ansible 14 with ansible-core 2.21, and the collections and python libraries the 6.5 image had. |
 | `ansibleforms-rte-core` | Python 3.14, ansible-core and a few common libraries, without collections. Add your own in an image built on it. |
-| `ansibleforms-rte-base` | Node.js and the AnsibleForms server (the Node runner) only, without python or ansible, to build an image with your own versions. |
+| `ansibleforms-rte-base` | Node.js and the controller (the Node runner) only, without python or ansible, to build an image with your own versions. |
 
 Moving from 6.5 (ansible 12 with ansible-core 2.19) also changes these for your playbooks:
 

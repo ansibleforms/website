@@ -29,7 +29,7 @@ A chat button on every page opens an assistant that finds the right form, asks f
 The assistant communicates with the AI model through the server, which answers the model's requests using the same form engine as the browser:
 
 ```text
-the user types           -> AnsibleForms server -> the AI model (Anthropic, OpenAI, ...)
+the user types           ->     controller      -> the AI model (Anthropic, OpenAI, ...)
                                    |                  asks for a tool
                                    v
                          catalog | resolve | relaunch preview | job status

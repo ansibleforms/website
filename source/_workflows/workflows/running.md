@@ -49,7 +49,7 @@ A file name alone is found in a subfolder too, when only one file has it. Two wo
 
 ## The job
 
-A workflow job runs on the AnsibleForms server, and each playbook node runs as a job of its own, a child of the workflow job as a multistep form's steps are: a designer playbook on an AnsibleForms runner, or, for a node with a `runner:`, that runner's template or job on AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins (see [Where a node runs](designer.html#where-a-node-runs)). The job's page draws the workflow, live: each node coloured by its status, the links that fired, and the nodes that will not run. The facts at the top name the workflow in place of a playbook.
+A workflow job runs on the controller, and each playbook node runs as a job of its own, a child of the workflow job as a multistep form's steps are: a designer playbook on an AnsibleForms runner, or, for a node with a `runner:`, that runner's template or job on AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins (see [Where a node runs](designer.html#where-a-node-runs)). The job's page draws the workflow, live: each node coloured by its status, the links that fired, and the nodes that will not run. The facts at the top name the workflow in place of a playbook.
 
 - **Click a node** that finished to open its output in a dialog.
 - **The output** holds every node's output under a `WORKFLOW NODE [identifier] (status)` banner, in the order the nodes finished.

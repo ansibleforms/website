@@ -36,7 +36,7 @@ AnsibleForms requests the scopes `openid profile email`; the scopes are not conf
 
 The provider must offer OpenID Connect discovery, and a confidential client for AnsibleForms:
 
-- **Discovery**: AnsibleForms reads `<issuer>/.well-known/openid-configuration`, so the issuer must be reachable from the AnsibleForms server, over HTTPS.
+- **Discovery**: AnsibleForms reads `<issuer>/.well-known/openid-configuration`, so the issuer must be reachable from the controller, over HTTPS.
 - **A confidential client** with the authorization code flow, a client ID and a client secret.
 - **The redirect URI** `https://af.example.com/api/v2/auth/oidc/callback`, i.e. the address at which users reach AnsibleForms followed by `/api/v2/auth/oidc/callback`. With [`BASE_URL`](../customization/server.html#env_BASE_URL) `/forms`, it becomes `https://af.example.com/forms/api/v2/auth/oidc/callback`.
 - **A `groups` claim in the ID token**, holding a list of group names. Without it, the user gets no OIDC groups.

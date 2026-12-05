@@ -130,7 +130,7 @@ Both are runners of type AnsibleForms to the controller, and a controller may ha
 
 | | Node runner | Runner |
 |---|---|---|
-| Written in | Node.js, the AnsibleForms server with `AF_ROLE=rte` | Go, one static binary |
+| Written in | Node.js, the controller with `AF_ROLE=rte` | Go, one static binary |
 | Modes | `outbound`, `inbound`, and `database` (deprecated) | `outbound` and `inbound` |
 | Where a playbook runs | In the runner's own container, as a child process | In a fresh container per job, of the job's image |
 | What it needs | python and ansible in its own image | A Docker or Podman socket, or a Role on Kubernetes |

@@ -91,7 +91,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## List Files in a Directory
 
-List the files of a directory on the AnsibleForms server, optionally recursively and filtered:
+List the files of a directory on the controller, optionally recursively and filtered:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
