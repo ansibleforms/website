@@ -149,13 +149,14 @@ By default one container runs the controller, with the web app and the backgroun
 
 ### Built with
 
-The controller and the web interface are built on these components:
+Each part is built on these components:
 
 | Part | Technology |
 |---|---|
-| **Server** | Node.js and Express |
+| **Controller** | Node.js and Express |
 | **Database** | MySQL or MariaDB |
 | **Web interface** | Vue 3, with Bootstrap 5 and Font Awesome |
+| **AnsibleForms runner** | Go, running each job with Docker, Podman or Kubernetes |
 
 ---
 
