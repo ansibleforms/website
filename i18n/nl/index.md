@@ -4,7 +4,7 @@ title: Home
 nav_order: 1
 description: "AnsibleForms: bouw dynamische, datagedreven formulieren voor automatisering met Ansible"
 permalink: /
-translated_from: 87fe9e3e8090cebbf77fd2a68730a2e57eb31513
+translated_from: ad35c06d4a3842afb018f7f2d497c60a96d3614e
 ---
 
 <div class="af-hero">
@@ -13,7 +13,7 @@ translated_from: 87fe9e3e8090cebbf77fd2a68730a2e57eb31513
     <p class="af-hero-lead">
       Ansible is een krachtige automatiseringstool, maar het blijft een commandoregelapplicatie, en AWX/AAP/Ascender mist
       formulieren die gegevens uit meerdere bronnen verzamelen. Met AnsibleForms bouw je dynamische, datagedreven formulieren, genereer je extravars
-      en stuur je die naar AWX/AAP/Ascender, Semaphore, Rundeck of Jenkins om daar Ansible uit te voeren, en daarnaast Ansible op de eigen runners uit te voeren.
+      en stuur je die naar AWX/AAP/Ascender, Semaphore, Rundeck of Jenkins om daar Ansible uit te voeren, en daarnaast Ansible-playbooks op de eigen runners uit te voeren.
     </p>
     <div class="af-hero-actions">
       <a href="installation/" class="btn btn-primary">AnsibleForms installeren</a>
