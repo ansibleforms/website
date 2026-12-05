@@ -2,13 +2,13 @@
 layout: default
 title: Wat is AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: d353ec85ddb6e4a4c83f232a96b009f17dc505a3
 ---
 
 # Wat is AnsibleForms
 {: .no_toc }
 
-Selfserviceformulieren voor Ansible en AWX, en wanneer je ze nodig hebt
+Selfserviceformulieren voor Ansible, AWX, Ascender, Semaphore, Rundeck…
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -38,7 +38,7 @@ Teams gebruiken AnsibleForms om routinematige automatisering over te dragen aan 
 
 ---
 
-## AnsibleForms of AWX-surveys?
+## AnsibleForms of AWX/Ascender/AAP-surveys?
 
 AWX, AAP en Ascender hebben eigen surveys. Welke past, hangt af van wat de mensen die de jobs starten nodig hebben.
 

@@ -2,13 +2,13 @@
 layout: default
 title: AnsibleForms とは
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: d353ec85ddb6e4a4c83f232a96b009f17dc505a3
 ---
 
 # AnsibleForms とは
 {: .no_toc }
 
-Ansible と AWX の前に置くセルフサービスのフォームと、それが必要になる場面
+Ansible、AWX、Ascender、Semaphore、Rundeck… の前に置くセルフサービスのフォーム
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -38,7 +38,7 @@ REST API、ファイル、ほかのフィールドから取得でき、すべて
 
 ---
 
-## AnsibleForms か、AWX のサーベイか
+## AnsibleForms か、AWX/Ascender/AAP のサーベイか
 
 AWX、AAP、Ascender には独自のサーベイがあります。どちらが合うかは、ジョブを起動する人に何が必要かによります。
 

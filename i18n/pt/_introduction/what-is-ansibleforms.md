@@ -2,13 +2,13 @@
 layout: default
 title: O que é o AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: d353ec85ddb6e4a4c83f232a96b009f17dc505a3
 ---
 
 # O que é o AnsibleForms
 {: .no_toc }
 
-Formulários self-service à frente do Ansible e do AWX, e quando precisa deles
+Formulários self-service à frente do Ansible, AWX, Ascender, Semaphore, Rundeck…
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -38,7 +38,7 @@ As equipas usam o AnsibleForms para entregar a automação de rotina às pessoas
 
 ---
 
-## AnsibleForms ou surveys do AWX?
+## AnsibleForms ou surveys do AWX/Ascender/AAP?
 
 O AWX, o AAP e o Ascender têm surveys próprios. Qual se adequa depende do que as pessoas que lançam as tarefas precisam.
 

@@ -2,13 +2,13 @@
 layout: default
 title: 什么是 AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: d353ec85ddb6e4a4c83f232a96b009f17dc505a3
 ---
 
 # 什么是 AnsibleForms
 {: .no_toc }
 
-位于 Ansible 和 AWX 之前的自助服务表单，以及何时需要它们
+位于 Ansible、AWX、Ascender、Semaphore、Rundeck… 之前的自助服务表单
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -38,7 +38,7 @@ REST API、文件和其他字段，每次启动及其输出都会记录在作业
 
 ---
 
-## AnsibleForms 还是 AWX survey？
+## AnsibleForms 还是 AWX/Ascender/AAP survey？
 
 AWX、AAP 和 Ascender 有它们自己的 survey。选择哪一个，取决于启动作业的人需要什么。
 
