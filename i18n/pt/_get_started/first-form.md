@@ -2,7 +2,7 @@
 layout: default
 title: O seu primeiro formulário
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # O seu primeiro formulário
@@ -28,7 +28,7 @@ Abra o AnsibleForms num navegador e inicie sessão como administrador. A conta p
 
 ---
 
-## 2. Escreva o playbook
+## 2. Escreva o playbook Ansible
 
 Um formulário `ansible` executa um playbook da pasta de playbooks, por isso o playbook vem primeiro. Guarde isto como `hello.yaml`:
 

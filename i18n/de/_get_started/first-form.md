@@ -2,7 +2,7 @@
 layout: default
 title: Ihr erstes Formular
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # Ihr erstes Formular
@@ -28,7 +28,7 @@ Dieses Tutorial geht von einer frischen Installation aus, siehe [Installation](i
 
 ---
 
-## 2. Das Playbook schreiben
+## 2. Das Ansible-Playbook schreiben
 
 Ein `ansible`-Formular führt ein Playbook aus dem Playbook-Ordner aus, daher kommt das Playbook zuerst. Speichern Sie dies als `hello.yaml`:
 

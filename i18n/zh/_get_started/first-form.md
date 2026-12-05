@@ -2,7 +2,7 @@
 layout: default
 title: 您的第一个表单
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # 您的第一个表单
@@ -28,7 +28,7 @@ translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
 
 ---
 
-## 2. 编写 playbook
+## 2. 编写 Ansible playbook
 
 `ansible` 表单会运行 playbooks 文件夹中的某个 playbook，所以先写 playbook。将下面的内容保存为 `hello.yaml`：
 

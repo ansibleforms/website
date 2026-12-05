@@ -2,7 +2,7 @@
 layout: default
 title: Twój pierwszy formularz
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # Twój pierwszy formularz
@@ -30,7 +30,7 @@ Domyślne konto to `admin` / `AnsibleForms!123` (lub Twoje wartości [`ADMIN_*`]
 
 ---
 
-## 2. Napisz playbook
+## 2. Napisz playbook Ansible
 
 Formularz `ansible` uruchamia playbook z folderu playbooków, więc najpierw potrzebny jest playbook. Zapisz to jako `hello.yaml`:
 

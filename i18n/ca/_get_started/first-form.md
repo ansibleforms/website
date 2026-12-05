@@ -2,7 +2,7 @@
 layout: default
 title: El teu primer formulari
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # El teu primer formulari
@@ -28,7 +28,7 @@ Obre AnsibleForms en un navegador i inicia sessió com a administrador. El compt
 
 ---
 
-## 2. Escriu el playbook
+## 2. Escriu el playbook d'Ansible
 
 Un formulari `ansible` executa un playbook de la carpeta de playbooks, així que primer va el playbook. Desa això com a `hello.yaml`:
 

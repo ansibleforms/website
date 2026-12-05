@@ -2,7 +2,7 @@
 layout: default
 title: Il tuo primo modulo
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # Il tuo primo modulo
@@ -28,7 +28,7 @@ Apri AnsibleForms in un browser e accedi come amministratore. L'account predefin
 
 ---
 
-## 2. Scrivi il playbook
+## 2. Scrivi il playbook Ansible
 
 Un modulo `ansible` esegue un playbook dalla cartella dei playbook, quindi il playbook viene prima. Salva questo come `hello.yaml`:
 

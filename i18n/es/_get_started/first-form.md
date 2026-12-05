@@ -2,7 +2,7 @@
 layout: default
 title: Tu primer formulario
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # Tu primer formulario
@@ -30,7 +30,7 @@ La cuenta predeterminada es `admin` / `AnsibleForms!123` (o tus valores de [`ADM
 
 ---
 
-## 2. Escribe el playbook
+## 2. Escribe el playbook de Ansible
 
 Un formulario `ansible` ejecuta un playbook de la carpeta de playbooks, así que el playbook va primero. Guarda esto como `hello.yaml`:
 

@@ -2,7 +2,7 @@
 layout: default
 title: Je eerste formulier
 nav_order: 2
-translated_from: 585bf74adcea3164ef05b7f6127245c2c8d93cde
+translated_from: 3b57fa1f07e58cfec5fa0987d729271f6ff429ea
 ---
 
 # Je eerste formulier
@@ -30,7 +30,7 @@ Het standaardaccount is `admin` / `AnsibleForms!123` (of je eigen [`ADMIN_*`](cu
 
 ---
 
-## 2. Schrijf het playbook
+## 2. Schrijf het Ansible-playbook
 
 Een `ansible`-formulier voert een playbook uit de map met playbooks uit, dus het playbook komt eerst. Sla dit op als `hello.yaml`:
 
