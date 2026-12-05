@@ -5,7 +5,7 @@ parent: En producción
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Copias de seguridad
@@ -69,7 +69,7 @@ Cada copia es una carpeta dentro de `BACKUP_PATH`, con el nombre de su marca de 
 | Archivo | Contenido |
 |------|---------|
 | `ansibleforms.sql` | El volcado de la base de datos `AnsibleForms`: usuarios, grupos, credenciales, trabajos, ajustes, el registro de auditoría |
-| `config.yaml` | El archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Configuración base | El archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | La carpeta de [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | El archivo de entorno que escriben las páginas de configuración, sin `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` ni `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La descripción de la copia |
@@ -87,7 +87,7 @@ Restaura desde la [página **Copias de seguridad**](../gui/administration.html#r
 
 * reproduce `ansibleforms.sql`, que sustituye toda la base de datos; desde la 7.3.0, una copia de una versión anterior se vuelve a
   actualizar después, como al arrancar una versión nueva, y se informa de cualquier parche que falle
-* vuelve a copiar `config.yaml` y sustituye la carpeta `forms/` por la de la copia: desde la 7.3.0 los formularios que no están en la copia se
+* vuelve a copiar la configuración base y sustituye la carpeta `forms/` por la de la copia: desde la 7.3.0 los formularios que no están en la copia se
   eliminan en lugar de conservarse, los enlaces y el modo de la carpeta se mantienen, y una copia fallida devuelve la carpeta a su estado anterior
 * **no** restaura `managed.env`, porque describe el host del que procede la copia. El botón **Restaurar entorno**
   lo recupera si se le pide, guarda el archivo actual como `.env.bak` y requiere un reinicio.

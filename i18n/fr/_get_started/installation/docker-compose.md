@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Installation
 nav_order: 4
-translated_from: f45e2816901730df41ff670489721d6a39b6af25
+translated_from: fbb60798838718292ef109e6f2c0994b6ee07111
 ---
 
 # Docker Compose
@@ -302,7 +302,8 @@ Le projet docker-compose a la structure de dossiers suivante :
     ├── playbooks # your ansible playbooks, with sample maintenance playbooks
     ├── repositories # local clones of your git repositories
     ├── ssh # the client sshkey (created at first start)
-    ├── config.yaml # the roles no repository holds (categories and constants move to their folders)
+    ├── categories # the categories no repository holds
+    ├── constants # the constants no repository holds
     ├── seed.yaml # the config seed: registers the runner rte as the default one
     ├── certificates # self-signed certificates (created at first start) - replace with your own
     ├── logs # the logfiles (created at first start)

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Git-repositories
@@ -40,7 +40,7 @@ Elk ander type bewaart instellingen, gebruikers of verbindingen van de app in YA
 
 **Formulieren**, **Playbooks**, **Workflows** en **Inventarissen** mogen op meerdere repositories aangevinkt zijn, elk ander type op hoogstens één repository. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elke repository wordt gekloond in een submap met haar naam, onder [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
-De schakelaar **Gebruiken voor configuratie?** van vóór 7.8.0 is vervangen door **Rollen**, **Categorieën** en **Constanten**, elk gelezen uit het bestand met zijn sleutel; de `config.yaml` van een repository wordt nog gelezen, verouderd (zie [Rollen, categorieën en constanten](config-as-code.html#roles-categories-and-constants)), en elk heeft een pagina: [Rollen](roles.html), [Categorieën](categories.html), [Constanten](constants.html).
+De schakelaar **Gebruiken voor configuratie?** van vóór 7.8.0 is vervangen door **Rollen**, **Categorieën** en **Constanten**, elk gelezen uit het bestand met zijn sleutel; het gecombineerde bestand van vroeger van een repository wordt nog gelezen, verouderd (zie [Rollen, categorieën en constanten](config-as-code.html#roles-categories-and-constants)), en elk heeft een pagina: [Rollen](roles.html), [Categorieën](categories.html), [Constanten](constants.html).
 
 ### Eén repository voor alles
 
@@ -74,7 +74,7 @@ De inhoud van een repository vervangt de bijbehorende lokale map; deze tabel vat
 
 | Inhoud | Gelezen uit, de eerste treffer wint |
 |---|---|
-| Rollen, categorieën, constanten | Elke sleutel apart: 1. het bestand met `controller_roles:`, `controller_categories:` of `controller_constants:` in de repository met dat gebruikstype <br> 2. de `config.yaml` van die repository (verouderd) <br> 3. de categorieën en de constanten: de bestanden van [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) of [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (vanaf 7.9.0) <br> 4. de basisconfiguratie: de database, wanneer de configuratie daar wordt bewaard ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), anders [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Rollen, categorieën, constanten | Elke sleutel apart: 1. het bestand met `controller_roles:`, `controller_categories:` of `controller_constants:` in de repository met dat gebruikstype <br> 2. het gecombineerde bestand van vroeger van die repository (verouderd) <br> 3. de categorieën en de constanten: de bestanden van [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) of [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (vanaf 7.9.0) <br> 4. de basisconfiguratie: de database, wanneer de configuratie daar wordt bewaard ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), anders [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Formulieren | Elke repository met **Formulieren** plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) alleen als er geen is |
 | Playbooks | De repository met **Playbooks**, anders [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Variabelenbestanden | De map `vars` van de eerste repository met **Formulieren** die er een heeft, anders [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

@@ -2,7 +2,7 @@
 layout: default
 title: Dépannage
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # Dépannage
@@ -181,7 +181,7 @@ La configuration de base (les rôles, les catégories et les constantes) n'a pas
 | `Error parsing the base config, it's not valid yaml. : <error>` | Une erreur de syntaxe YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un fichier vide, ou qui ne contient que des commentaires |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Le même rôle est défini deux fois |
-| `There is no config.yaml nor could one be created from template.` | `config.yaml` est absent et son dossier n'est pas accessible en écriture |
+| `There is no config.yaml nor could one be created from template.` | Le fichier de la configuration de base est absent et son dossier n'est pas accessible en écriture |
 | `There is no forms directory nor could there be one created from template.` | Le dossier des formulaires est absent et ne peut pas être créé |
 | Toute autre ligne | La configuration enfreint le schéma, par exemple un rôle sans `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Pourquoi cela se produit**
 
-Depuis la 7.0.0, chaque formulaire se trouve dans son propre fichier dans le dossier des formulaires. Les formulaires encore listés dans `config.yaml` sont ignorés.
+Depuis la 7.0.0, chaque formulaire se trouve dans son propre fichier dans le dossier des formulaires. Les formulaires encore listés dans la configuration de base sont ignorés.
 
 **Comment le corriger**
 

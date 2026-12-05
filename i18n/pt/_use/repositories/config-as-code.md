@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 2387138255018fa4a587937a8934af9422e6f713
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Configuração em git
@@ -63,7 +63,7 @@ Cada uma das três é um tipo de utilização próprio, contido no máximo num r
 Cada uma é lida dos ficheiros do seu repositório que dão a sua chave no nível de topo, com qualquer nome e em qualquer pasta; um ficheiro pode dar as três. Cada uma pode estar repartida por vários ficheiros, cada função, categoria ou constante dada uma só vez: o Designer mostra os ficheiros das categorias e das constantes ao lado dos seus editores, onde se adiciona uma pasta ou um ficheiro e se elimina um. Uma chave que nenhum repositório contém fica local: as funções na configuração de base, a sua cópia na base de dados ou o ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), e as categorias e as constantes em ficheiros das suas pastas locais, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
 {: .note }
-> Um `config.yaml` existente continua a ser lido na 7.x. O de um repositório, com as suas chaves simples `roles:`, `categories:` e `constants:`, é lido para uma chave que nenhum ficheiro dê: obsoleto desde a 7.8.0 e já não lido na 8.0, como indicam o registo do servidor, a saída do pull e a página do repositório. Mova cada chave para um ficheiro próprio, por exemplo `roles.yaml` com `controller_roles:`. A partir da 7.9.0, o `config.yaml` local passa as suas categorias e constantes para as suas pastas locais no arranque, e mantém as funções que nenhum repositório contém.
+> O ficheiro combinado de antes de um repositório, com as chaves simples `roles:`, `categories:` e `constants:`, continua a ser lido na 7.x para uma chave que nenhum ficheiro dê: obsoleto desde a 7.8.0 e já não lido na 8.0, como indicam o registo do servidor, a saída do pull e a página do repositório. Mova cada chave para um ficheiro próprio, por exemplo `roles.yaml` com `controller_roles:`. A partir da 7.9.0, a configuração base passa as suas categorias e constantes para as suas pastas locais no arranque, e mantém as funções que nenhum repositório contém.
 
 O interruptor **Usar para a configuração** de antes desapareceu: uma instância atualizada dá **Funções**, **Categorias** e **Constantes** ao repositório que o tinha. O config seed, as entradas `controller_repositories:` de um repositório e a API continuam a aceitar `use_for_config` como alias obsoleto dos três, com um aviso.
 

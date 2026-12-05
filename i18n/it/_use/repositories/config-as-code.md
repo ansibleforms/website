@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 2387138255018fa4a587937a8934af9422e6f713
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Configurazione in git
@@ -63,7 +63,7 @@ Ciascuno dei tre è un tipo di utilizzo a sé, tenuto da un repository al massim
 Ciascuno viene letto dai file del suo repository che danno la sua chiave al primo livello, con qualsiasi nome e in qualsiasi cartella; un solo file può dare tutti e tre. Ciascuno può essere distribuito su più file, con ogni ruolo, categoria o costante data una sola volta: il Designer mostra i file delle categorie e delle costanti accanto ai loro editor, dove aggiungi una cartella o un file e ne elimini uno. Una chiave che nessun repository contiene resta locale: i ruoli nella configurazione di base, la sua copia nel database o il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), e le categorie e le costanti nei file delle loro cartelle locali, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
 {: .note }
-> Un `config.yaml` esistente viene ancora letto nella 7.x. Quello di un repository, con le sue chiavi semplici `roles:`, `categories:` e `constants:`, viene letto per una chiave che nessun file dà: deprecato dalla 7.8.0 e non più letto nella 8.0, come segnalano il log del server, l'output del pull e la pagina del repository. Sposta ogni chiave in un file a sé, per esempio `roles.yaml` con `controller_roles:`. Dalla 7.9.0 il `config.yaml` locale cede all'avvio le sue categorie e costanti alle loro cartelle locali, e mantiene i ruoli che nessun repository contiene.
+> Il file combinato di prima di un repository, con chiavi semplici `roles:`, `categories:` e `constants:`, viene ancora letto nella 7.x per una chiave che nessun file dà: deprecato dalla 7.8.0 e non più letto nella 8.0, come segnalano il log del server, l'output del pull e la pagina del repository. Sposta ogni chiave in un file a sé, per esempio `roles.yaml` con `controller_roles:`. Dalla 7.9.0 la configurazione di base cede all'avvio le sue categorie e costanti alle loro cartelle locali, e mantiene i ruoli che nessun repository contiene.
 
 L'interruttore **Usare per configurazione** di prima non esiste più: un'istanza aggiornata dà **Ruoli**, **Categorie** e **Costanti** al repository che lo aveva. Il config seed, le voci `controller_repositories:` di un repository e l'API accettano ancora `use_for_config` come alias deprecato dei tre, con un avviso.
 

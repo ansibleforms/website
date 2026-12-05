@@ -3,7 +3,7 @@ layout: default
 title: Aktualizacja do v7
 parent: Aktualizacja
 nav_order: 0.5
-translated_from: b25a0b46bf550207a550982877600f5005bb8732
+translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 ---
 
 # Aktualizacja do v7
@@ -25,10 +25,9 @@ Wersja 7 usuwa wszystko, co w 6.x było oznaczone jako przestarzałe; najpierw p
 
 ### Formularze we własnych plikach
 
-Formularze znajdują się wyłącznie w folderze formularzy (`FORMS_FOLDER_PATH`) lub w repozytorium formularzy; `config.yaml` zawiera kategorie, role i stałe.
+Formularze znajdują się wyłącznie w folderze formularzy (`FORMS_FOLDER_PATH`) lub w repozytorium formularzy; konfiguracja bazowa zawiera kategorie, role i stałe.
 
-- **Plik `forms.yaml`:** zmień jego nazwę na `config.yaml`. Na 6.5 strona ustawień ma do tego przycisk
-  **Convert forms.yaml to config.yaml**.
+- **Plik `forms.yaml`:** zmień jego nazwę na `config.yaml`. Na 6.5 strona ustawień ma do tego przycisk **Convert forms.yaml to config.yaml**.
 - **Sekcja `forms:` w konfiguracji bazowej:** wersja 7 ją odrzuca. Przenieś każdy formularz do osobnego pliku, na przykład
   przeciągając go do pliku w projektancie 6.5.
 - **Zmienne środowiskowe:**
@@ -255,7 +254,7 @@ Te elementy nadal działają w 7, ale każdy zapisuje ostrzeżenie w dzienniku, 
 | Zmienne środowiskowe `VAULT_*` | Magazyn sekretów o nazwie `vault` (**Połączenia → Magazyny sekretów**). Pierwsze uruchomienie 7 importuje zmienne raz jako ten magazyn, a potem je ignoruje. |
 | Zmienne środowiskowe `LOG_SYSLOG_*` | Serwer syslog (**Połączenia → Syslog**). Gdy ustawione jest `LOG_SYSLOG_HOST`, pierwsze uruchomienie 7 importuje je raz jako serwer `syslog`, który otrzymuje dziennik serwera jak dotąd, a potem je ignoruje. Aby wysyłać też wpisy audytu, ustaw go tak, aby odbierał oba. |
 | `vault_path` w poświadczeniu (API, config seed) | `secret_store` i `secret_ref`. Zobacz [Magazyny sekretów](secret-stores/). |
-| Rola `public` w `config.yaml` | Rola `default`. Nazwa w pliku jest zmieniana przy wczytywaniu konfiguracji; w szablonie ytt zmień ją ręcznie. `public` w `roles:` formularza nadal pasuje. |
+| Rola `public` w konfiguracji bazowej | Rola `default`. Nazwa w pliku jest zmieniana przy wczytywaniu konfiguracji; w szablonie ytt zmień ją ręcznie. `public` w `roles:` formularza nadal pasuje. |
 | `POST /api/v2/config/vault/check`, `GET /api/v2/config/vault/mounts` | `POST /api/v2/secretstore/{id}/check`, `GET /api/v2/secretstore/{id}/mounts` |
 | `hasApproval` w formularzu lub kroku | `approval`. `hasApproval` nie ma żadnego efektu. |
 | `awx: <name>` w formularzu | `runner: <name>`. Połączenie AWX to runner typu `awx`. |
@@ -268,7 +267,7 @@ Te elementy nadal działają w 7, ale każdy zapisuje ostrzeżenie w dzienniku, 
 | Runner config seed z własnym `token` albo `username` i `password`, od wersji 7.3.0 | Poświadczenie rodzaju runnera w sekcji `credentials`, z jego serwerem w `url`, które runner wskazuje przez `credential:`. W międzyczasie seed tworzy jedno nazwane od runnera. |
 | Klucze poczty w `settings:` config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), od wersji 7.6.0 | Kanał pocztowy w `notification_channels:`, z poświadczeniem smtp z sekcji `credentials` albo z własnymi `server`, `port` i `secure` dla przekaźnika. W międzyczasie seed robi z nich kanał pocztowy `default`. Zobacz [Poczta](notification-channels/mail.html). |
 | `forms_yaml` w `GET` i `PUT /api/v2/settings/config`, od wersji 7.6.0 | `config_yaml`. `PUT` z `forms_yaml` nadal działa i zapisuje ostrzeżenie w dzienniku. |
-| `config.yaml` repozytorium z `roles:`, `categories:` lub `constants:`, od wersji 7.8.0 | Każdy klucz w osobnym pliku, na przykład `roles.yaml` z `controller_roles:`. 7.x nadal go odczytuje dla klucza, którego nie podaje żaden plik, z ostrzeżeniem; 8.0 już nie. Zobacz [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html). |
+| Dawny połączony plik repozytorium z `roles:`, `categories:` lub `constants:`, od wersji 7.8.0 | Każdy klucz w osobnym pliku, na przykład `roles.yaml` z `controller_roles:`. 7.x nadal go odczytuje dla klucza, którego nie podaje żaden plik, z ostrzeżeniem; 8.0 już nie. Zobacz [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html). |
 
 `ENABLE_SSO` i `SSO_AUTO_LOGIN` nie są odczytywane od wersji 7.3.0. Pierwsze uruchomienie 7.3 przenosi je raz: `ENABLE_SSO=0` wyłącza wszystkich dostawców SSO, a `SSO_AUTO_LOGIN=1` zaznacza **Pomiń stronę logowania** u jedynego włączonego dostawcy. Potem są ignorowane: każde uruchomienie zapisuje ostrzeżenie w dzienniku, dopóki są ustawione, a każdy dostawca ma **Włączony** i **Pomiń stronę logowania** w **Dostęp → SSO**.
 

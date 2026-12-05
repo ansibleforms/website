@@ -2,7 +2,7 @@
 layout: default
 title: Resolució de problemes
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # Resolució de problemes
@@ -181,7 +181,7 @@ La configuració base (els rols, les categories i les constants) no s'ha pogut l
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un error de sintaxi YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un fitxer buit, o un amb només comentaris |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | El mateix rol està definit dues vegades |
-| `There is no config.yaml nor could one be created from template.` | Falta `config.yaml` i la seva carpeta no té permisos d'escriptura |
+| `There is no config.yaml nor could one be created from template.` | Falta el fitxer de configuració base i la seva carpeta no té permisos d'escriptura |
 | `There is no forms directory nor could there be one created from template.` | Falta la carpeta de formularis i no es pot crear |
 | Qualsevol altra línia | La configuració incompleix l'esquema, per exemple un rol sense `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Per què passa**
 
-Des de la 7.0.0, cada formulari és al seu propi fitxer a la carpeta de formularis. Els formularis que encara figuren a `config.yaml` s'ignoren.
+Des de la 7.0.0, cada formulari és al seu propi fitxer a la carpeta de formularis. Els formularis que encara figuren a la configuració base s'ignoren.
 
 **Com corregir-ho**
 

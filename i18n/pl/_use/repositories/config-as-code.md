@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 2387138255018fa4a587937a8934af9422e6f713
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Konfiguracja w git
@@ -63,7 +63,7 @@ Każde z tych trzech to osobny typ zastosowania, przypisany najwyżej jednemu re
 Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze; jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Klucz, którego nie zawiera żadne repozytorium, pozostaje lokalny: role w konfiguracji bazowej, w jej kopii w bazie danych lub w pliku z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), a kategorie i stałe w plikach swoich lokalnych folderów, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
 {: .note }
-> Istniejący `config.yaml` jest nadal odczytywany w 7.x. `config.yaml` repozytorium, z jego zwykłymi kluczami `roles:`, `categories:` i `constants:`, jest odczytywany dla klucza, którego nie podaje żaden plik: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`. Od wersji 7.9.0 lokalny `config.yaml` przy starcie oddaje swoje kategorie i stałe ich lokalnym folderom i zachowuje role, których nie zawiera żadne repozytorium.
+> Dawny połączony plik repozytorium, ze zwykłymi kluczami `roles:`, `categories:` i `constants:`, jest nadal odczytywany w 7.x dla klucza, którego nie podaje żaden plik: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`. Od wersji 7.9.0 konfiguracja bazowa przy starcie oddaje swoje kategorie i stałe ich lokalnym folderom i zachowuje role, których nie zawiera żadne repozytorium.
 
 Dawnego przełącznika **Używać do konfiguracji?** już nie ma: zaktualizowana instancja nadaje **Role**, **Kategorie** i **Stałe** repozytorium, które go miało. Config seed, wpisy `controller_repositories:` repozytorium i API nadal przyjmują `use_for_config` jako przestarzały alias tych trzech, z ostrzeżeniem.
 

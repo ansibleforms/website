@@ -5,7 +5,7 @@ parent: Exploitation en production
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Sauvegardes
@@ -69,7 +69,7 @@ Chaque sauvegarde est un dossier sous `BACKUP_PATH`, nommé d'après son horodat
 | Fichier | Contenu |
 |------|---------|
 | `ansibleforms.sql` | Le dump de la base de données `AnsibleForms` : utilisateurs, groupes, identifiants, jobs, paramètres, la piste d'audit |
-| `config.yaml` | Le fichier situé à [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Configuration de base | Le fichier situé à [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | Le dossier situé à [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | Le fichier d'environnement qu'écrivent les pages de paramètres, sans `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` ni `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La description de la sauvegarde |
@@ -87,7 +87,7 @@ Restaurez depuis la [page **Sauvegardes**](../gui/administration.html#restore), 
 
 * rejoue `ansibleforms.sql`, qui remplace toute la base de données ; depuis la 7.3.0, une sauvegarde d'une version plus ancienne est ensuite mise à jour
   à nouveau, comme au démarrage d'une nouvelle version, et un patch qui échoue est signalé
-* recopie `config.yaml`, et remplace le dossier `forms/` par celui de la sauvegarde : depuis la 7.3.0, les formulaires absents de la sauvegarde sont
+* recopie la configuration de base, et remplace le dossier `forms/` par celui de la sauvegarde : depuis la 7.3.0, les formulaires absents de la sauvegarde sont
   supprimés au lieu d'être conservés, les liens et le mode du dossier restent, et une copie qui échoue remet le dossier dans son état précédent
 * ne restaure **pas** `managed.env`, car il décrit l'hôte d'où provient la sauvegarde. Le bouton **Restaurer l'environnement**
   le remet en place à la demande, conserve le fichier actuel sous `.env.bak`, et nécessite un redémarrage.

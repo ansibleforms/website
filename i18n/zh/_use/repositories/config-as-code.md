@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 2387138255018fa4a587937a8934af9422e6f713
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # git 中的配置
@@ -63,7 +63,7 @@ translated_from: 2387138255018fa4a587937a8934af9422e6f713
 每一项都从其仓库中在顶层给出其键的多个文件中读取，名称和文件夹任意；一个文件可以给出全部三项。每一项都可以分布在多个文件中，每个角色、类别或常量只给出一次：设计器会把类别和常量的文件显示在其编辑器旁，您可以在那里添加文件夹或文件，也可以删除文件。没有任何仓库保存的键保留在本地：角色在基础配置中，即数据库中的副本或 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件；类别和常量在其本地文件夹 [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 和 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 的文件中。
 
 {: .note }
-> 现有的 `config.yaml` 在 7.x 中仍会被读取。仓库的 `config.yaml` 及其普通的 `roles:`、`categories:` 和 `constants:` 键，会针对没有文件给出的键被读取：这自 7.8.0 起已弃用，8.0 中将不再读取，服务器日志、拉取输出和仓库页面都会说明这一点。请把每个键移到单独的文件中，例如由 `roles.yaml` 包含 `controller_roles:`。从 7.9.0 起，本地 `config.yaml` 在启动时把其类别和常量交给各自的本地文件夹，并保留没有仓库保存的角色。
+> 仓库以前的合并文件及其普通的 `roles:`、`categories:` 和 `constants:` 键，在 7.x 中仍会针对没有文件给出的键被读取：这自 7.8.0 起已弃用，8.0 中将不再读取，服务器日志、拉取输出和仓库页面都会说明这一点。请把每个键移到单独的文件中，例如由 `roles.yaml` 包含 `controller_roles:`。从 7.9.0 起，基础配置在启动时把其类别和常量交给各自的本地文件夹，并保留没有仓库保存的角色。
 
 以前的**用于配置？**开关已不复存在：升级后的实例会把**角色**、**类别**和**常量**交给原先启用它的仓库。配置种子、仓库的 `controller_repositories:` 条目和 API 仍接受 `use_for_config` 作为这三项的已弃用别名，并给出警告。
 

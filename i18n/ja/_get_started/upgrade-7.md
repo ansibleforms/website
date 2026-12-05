@@ -3,7 +3,7 @@ layout: default
 title: v7 へのアップグレード
 parent: アップグレード
 nav_order: 0.5
-translated_from: b25a0b46bf550207a550982877600f5005bb8732
+translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 ---
 
 # v7 へのアップグレード
@@ -25,10 +25,9 @@ translated_from: b25a0b46bf550207a550982877600f5005bb8732
 
 ### フォームは専用のファイルに置く
 
-フォームはフォームフォルダー（ `FORMS_FOLDER_PATH` ）またはフォームリポジトリにだけ置きます。 `config.yaml` にはカテゴリ、ロール、定数を残します。
+フォームはフォームフォルダー（ `FORMS_FOLDER_PATH` ）またはフォームリポジトリにだけ置きます。基本設定にはカテゴリ、ロール、定数を残します。
 
-- **`forms.yaml` ファイル:** `config.yaml` に名前を変更します。6.5 では、設定ページにそのための
-  **Convert forms.yaml to config.yaml** ボタンがあります。
+- **`forms.yaml` ファイル:** `config.yaml` に名前を変更します。6.5 では、設定ページにそのための **Convert forms.yaml to config.yaml** ボタンがあります。
 - **ベース設定の `forms:` セクション:** バージョン 7 ではエラーになります。各フォームを専用のファイルに移してください。たとえば
   6.5 のデザイナーでフォームをファイルにドラッグします。
 - **環境変数:**
@@ -255,7 +254,7 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 | `VAULT_*` 環境変数 | `vault` という名前のシークレットストア（ **接続 → シークレットストア** ）。7 の初回起動時に、変数をそのストアとして一度だけインポートし、以降は無視します。 |
 | `LOG_SYSLOG_*` 環境変数 | Syslog サーバー（ **接続 → Syslog** ）。 `LOG_SYSLOG_HOST` が設定されている場合、7 の初回起動時にサーバー `syslog` として一度だけインポートし、これまでどおりサーバーログを送り、以降は無視します。監査エントリも送るには、両方を受け取るように設定します。 |
 | 認証情報の `vault_path` （API、設定シード） | `secret_store` と `secret_ref` 。 [シークレットストア](secret-stores/) を参照してください。 |
-| `config.yaml` のロール `public` | ロール `default` 。設定の読み込み時にファイル内で名前が変更されます。ytt テンプレートは手動で変更してください。フォームの `roles:` にある `public` は引き続き一致します。 |
+| 基本設定のロール `public` | ロール `default` 。設定の読み込み時にファイル内で名前が変更されます。ytt テンプレートは手動で変更してください。フォームの `roles:` にある `public` は引き続き一致します。 |
 | `POST /api/v2/config/vault/check` 、 `GET /api/v2/config/vault/mounts` | `POST /api/v2/secretstore/{id}/check` 、 `GET /api/v2/secretstore/{id}/mounts` |
 | フォームまたはステップの `hasApproval` | `approval` 。 `hasApproval` には効果がありません。 |
 | フォームの `awx: <name>` | `runner: <name>` 。AWX の接続は種類 `awx` のランナーです。 |
@@ -268,7 +267,7 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 | 7.3.0 以降、独自の `token` 、または `username` と `password` を持つ設定シードのランナー | `credentials` セクションにある、ランナーの種類に合った認証情報。サーバーは `url` に指定し、ランナーは `credential:` でそれを指定します。それまでの間、シードはランナー名を付けた認証情報を 1 つ作成します。 |
 | 7.6.0 以降、設定シードの `settings:` にあるメールのキー（ `mail_server` 、 `mail_port` 、 `mail_secure` 、 `mail_username` 、 `mail_password` 、 `mail_from` ） | `notification_channels:` の下のメールチャネル。 `credentials` セクションの smtp 認証情報を使うか、リレーの場合は独自の `server` 、 `port` 、 `secure` を持ちます。それまでの間、シードはこれらをメールチャネル `default` にします。 [メール](notification-channels/mail.html) を参照してください。 |
 | 7.6.0 以降、 `GET` と `PUT /api/v2/settings/config` の `forms_yaml` | `config_yaml` 。 `forms_yaml` を使った `PUT` も引き続き動作し、警告をログに記録します。 |
-| 7.8.0 以降、 `roles:` 、 `categories:` 、 `constants:` を持つリポジトリの `config.yaml` | キーごとに専用のファイル。たとえば `controller_roles:` を持つ `roles.yaml` 。7.x では、どのファイルも提供しないキーについて警告付きで引き続き読み取られますが、8.0 では読み取られなくなります。 [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。 |
+| 7.8.0 以降、 `roles:` 、 `categories:` 、 `constants:` を持つリポジトリの以前の統合ファイル | キーごとに専用のファイル。たとえば `controller_roles:` を持つ `roles.yaml` 。7.x では、どのファイルも提供しないキーについて警告付きで引き続き読み取られますが、8.0 では読み取られなくなります。 [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。 |
 
 `ENABLE_SSO` と `SSO_AUTO_LOGIN` は 7.3.0 以降読み取られなくなりました。7.3 の初回起動時に一度だけ引き継がれます。 `ENABLE_SSO=0` はすべての SSO プロバイダーを無効にし、 `SSO_AUTO_LOGIN=1` は唯一有効なプロバイダーの **ログインページをスキップ** にチェックを入れます。その後は無視されます。設定されている間は起動のたびに警告がログに記録され、各プロバイダーの **有効** と **ログインページをスキップ** は **アクセス → SSO** にあります。
 

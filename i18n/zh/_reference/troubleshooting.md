@@ -2,7 +2,7 @@
 layout: default
 title: 故障排查
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # 故障排查
@@ -181,7 +181,7 @@ Failed to get forms list
 | `Error parsing the base config, it's not valid yaml. : <error>` | YAML 语法错误 |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | 文件为空，或只有注释 |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | 同一个角色定义了两次 |
-| `There is no config.yaml nor could one be created from template.` | `config.yaml` 缺失，且其文件夹不可写 |
+| `There is no config.yaml nor could one be created from template.` | 基础配置文件缺失，且其文件夹不可写 |
 | `There is no forms directory nor could there be one created from template.` | 表单文件夹缺失且无法创建 |
 | 其他任何内容 | 配置违反了 schema，例如角色没有 `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **原因**
 
-从 7.0.0 起，每个表单都存放在表单文件夹中自己的文件里。仍列在 `config.yaml` 中的表单会被忽略。
+从 7.0.0 起，每个表单都存放在表单文件夹中自己的文件里。仍列在基础配置中的表单会被忽略。
 
 **解决方法**
 

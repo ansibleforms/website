@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Repository Git
@@ -38,7 +38,7 @@ Ogni altro tipo tiene impostazioni, utenti o connessioni dell'app in file YAML, 
 
 **Moduli**, **Playbook**, **Workflow** e **Inventari** possono essere spuntati su più repository, e ogni altro tipo su un repository al massimo. Un modulo esegue i playbook del primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni repository viene clonato in una sottocartella con il suo nome, sotto [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
-L'interruttore **Usare per configurazione?** di prima della 7.8.0 è sostituito da **Ruoli**, **Categorie** e **Costanti**, ciascuno letto dal file che dà la sua chiave; il `config.yaml` di un repository viene ancora letto, deprecato (vedi [Ruoli, categorie e costanti](config-as-code.html#roles-categories-and-constants)), e ciascuno ha una pagina: [Ruoli](roles.html), [Categorie](categories.html), [Costanti](constants.html).
+L'interruttore **Usare per configurazione?** di prima della 7.8.0 è sostituito da **Ruoli**, **Categorie** e **Costanti**, ciascuno letto dal file che dà la sua chiave; il file combinato di prima di un repository viene ancora letto, deprecato (vedi [Ruoli, categorie e costanti](config-as-code.html#roles-categories-and-constants)), e ciascuno ha una pagina: [Ruoli](roles.html), [Categorie](categories.html), [Costanti](constants.html).
 
 ### Un repository per tutto
 
@@ -72,7 +72,7 @@ Il contenuto dei repository sostituisce la cartella locale corrispondente; quest
 
 | Contenuto | Letto da, vince la prima corrispondenza |
 |---|---|
-| Ruoli, categorie, costanti | Ogni chiave per conto suo: 1. il file che dà `controller_roles:`, `controller_categories:` o `controller_constants:` nel repository con quel tipo di utilizzo <br> 2. il `config.yaml` di quel repository (deprecato) <br> 3. le categorie e le costanti: i file di [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (dalla 7.9.0) <br> 4. la configurazione di base: il database, quando la configurazione è conservata lì ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), altrimenti [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Ruoli, categorie, costanti | Ogni chiave per conto suo: 1. il file che dà `controller_roles:`, `controller_categories:` o `controller_constants:` nel repository con quel tipo di utilizzo <br> 2. il file combinato di prima di quel repository (deprecato) <br> 3. le categorie e le costanti: i file di [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (dalla 7.9.0) <br> 4. la configurazione di base: il database, quando la configurazione è conservata lì ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), altrimenti [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Moduli | Ogni repository **Moduli** più `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) solo quando non ce n'è nessuno |
 | Playbook | Il repository **Playbook**, altrimenti [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | File di variabili | La cartella `vars` del primo repository **Moduli** che ne ha una, altrimenti [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

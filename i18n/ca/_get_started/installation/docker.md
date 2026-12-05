@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Instal·lació
 nav_order: 3
-translated_from: 8892cc746623adc53cd31d0cb3d0457705cf6616
+translated_from: e2f1d64391627203b860ca8380e552fe8e87fba1
 ---
 
 # Docker
@@ -90,7 +90,7 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 
 ## Preparar les carpetes
 
-AnsibleForms 7 s'executa en dos contenidors: l'aplicació, i el [Runner](../rte/runner/), que executa cada tasca en un contenidor propi. Tots dos munten una carpeta per al teu `config.yaml`, formularis, playbooks, registres i certificats, i una carpeta per a la clau SSH. Les imatges s'executen amb l'usuari `node` (uid 1000), així que dona a aquest usuari totes dues carpetes:
+AnsibleForms 7 s'executa en dos contenidors: l'aplicació, i el [Runner](../rte/runner/), que executa cada tasca en un contenidor propi. Tots dos munten una carpeta per a la teva configuració, formularis, playbooks, registres i certificats, i una carpeta per a la clau SSH. Les imatges s'executen amb l'usuari `node` (uid 1000), així que dona a aquest usuari totes dues carpetes:
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
@@ -153,7 +153,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## Iniciar els contenidors
 
-Executa les imatges publicades al GitHub Container Registry (consulta [Etiquetes d'imatge](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) per a l'aplicació i [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) per al runner. El seed afegeix el runner a **Connexions > Runners** com a `rte`, el predeterminat, així que els formularis de playbook s'hi executen sense cap més configuració. El runner inicia el contenidor de cada tasca a través del sòcol del motor, així que munta aquest sòcol i s'uneix al seu grup. L'aplicació crea l'esquema en el primer inici, i truca al runner un cop tots dos s'executen (hi ha un `config.yaml` d'exemple al [projecte de docker-compose](https://github.com/ansibleforms/docker/blob/main/data/config.yaml)):
+Executa les imatges publicades al GitHub Container Registry (consulta [Etiquetes d'imatge](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) per a l'aplicació i [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) per al runner. El seed afegeix el runner a **Connexions > Runners** com a `rte`, el predeterminat, així que els formularis de playbook s'hi executen sense cap més configuració. El runner inicia el contenidor de cada tasca a través del sòcol del motor, així que munta aquest sòcol i s'uneix al seu grup. L'aplicació crea l'esquema en el primer inici, i truca al runner un cop tots dos s'executen:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: インストール
 nav_order: 6
-translated_from: 13dbb36dc1519bd9d1a22d97604ec140c91a3534
+translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
 ---
 
 # Kubernetes
@@ -371,7 +371,7 @@ Namespace を削除すると、その中のものもすべて削除されます�
 設定のその他の部分は、チャートの [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) で説明しています。
 
 * **独自のデータベース** : `mysql.enabled: false` を設定し、AnsibleForms を既存の MySQL サーバーに向けます
-* **ConfigMap からのフォーム** : `config.yaml` とフォームファイルを ConfigMap で提供します
+* **ConfigMap からのフォーム** : 基本設定とフォームファイルを ConfigMap で提供します
 * **Ingress の背後での HTTPS** 、リソース、ノードの配置、プライベートレジストリ
 * **アプリの隣のランナー** : そのトークン、独自のランタイム環境、またはランナーをまったく使わない構成
 

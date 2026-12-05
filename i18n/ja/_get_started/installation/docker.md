@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: インストール
 nav_order: 3
-translated_from: 8892cc746623adc53cd31d0cb3d0457705cf6616
+translated_from: e2f1d64391627203b860ca8380e552fe8e87fba1
 ---
 
 # Docker
@@ -90,7 +90,7 @@ AnsibleForms に必要なのはこれだけです。この権限でスキーマ�
 
 ## フォルダーを準備する
 
-AnsibleForms 7 は 2 つのコンテナーで動作します。アプリと、各ジョブを専用のコンテナーで実行する [Runner](../rte/runner/) です。どちらも `config.yaml` 、フォーム、プレイブック、ログ、証明書を置くフォルダーと、SSH キー用のフォルダーをマウントします。イメージはユーザー `node` （uid 1000）として動作するため、両方のフォルダーの所有者をこのユーザーにします。
+AnsibleForms 7 は 2 つのコンテナーで動作します。アプリと、各ジョブを専用のコンテナーで実行する [Runner](../rte/runner/) です。どちらも設定、フォーム、プレイブック、ログ、証明書を置くフォルダーと、SSH キー用のフォルダーをマウントします。イメージはユーザー `node` （uid 1000）として動作するため、両方のフォルダーの所有者をこのユーザーにします。
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
@@ -153,7 +153,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## コンテナーを起動する
 
-GitHub Container Registry で公開されているイメージを実行します（ [イメージタグ](./#image-tags) を参照）。アプリには [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) 、ランナーには [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) を使います。シードによってランナーが **接続 > ランナー** に既定のランナー `rte` として追加されるため、プレイブックのフォームは追加の設定なしでこのランナーで実行されます。ランナーはエンジンのソケットを通じて各ジョブのコンテナーを起動するため、そのソケットをマウントしてそのグループに参加します。アプリは初回起動時にスキーマを作成し、両方が動き出すとランナーに接続します（サンプルの `config.yaml` は [docker-compose プロジェクト](https://github.com/ansibleforms/docker/blob/main/data/config.yaml) にあります）。
+GitHub Container Registry で公開されているイメージを実行します（ [イメージタグ](./#image-tags) を参照）。アプリには [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) 、ランナーには [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) を使います。シードによってランナーが **接続 > ランナー** に既定のランナー `rte` として追加されるため、プレイブックのフォームは追加の設定なしでこのランナーで実行されます。ランナーはエンジンのソケットを通じて各ジョブのコンテナーを起動するため、そのソケットをマウントしてそのグループに参加します。アプリは初回起動時にスキーマを作成し、両方が動き出すとランナーに接続します。
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Instalacja
 nav_order: 3
-translated_from: 8892cc746623adc53cd31d0cb3d0457705cf6616
+translated_from: e2f1d64391627203b860ca8380e552fe8e87fba1
 ---
 
 # Docker
@@ -90,7 +90,7 @@ To wszystko, czego AnsibleForms potrzebuje: z tymi uprawnieniami tworzy i aktual
 
 ## Przygotowanie folderów
 
-AnsibleForms 7 działa w dwóch kontenerach: aplikacji i [Runnera](../rte/runner/), który uruchamia każde zadanie we własnym kontenerze. Oba montują folder na Twój `config.yaml`, formularze, playbooki, dzienniki i certyfikaty oraz folder na klucz SSH. Obrazy działają jako użytkownik `node` (uid 1000), więc przekaż temu użytkownikowi oba foldery:
+AnsibleForms 7 działa w dwóch kontenerach: aplikacji i [Runnera](../rte/runner/), który uruchamia każde zadanie we własnym kontenerze. Oba montują folder na Twoją konfigurację, formularze, playbooki, dzienniki i certyfikaty oraz folder na klucz SSH. Obrazy działają jako użytkownik `node` (uid 1000), więc przekaż temu użytkownikowi oba foldery:
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
@@ -153,7 +153,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## Uruchomienie kontenerów
 
-Uruchom opublikowane obrazy z GitHub Container Registry (zobacz [Tagi obrazów](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) dla aplikacji i [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) dla runnera. Seed dodaje runner w **Połączenia > Runnery** jako `rte`, domyślny, więc formularze playbooków działają na nim bez dalszej konfiguracji. Runner uruchamia kontener każdego zadania przez gniazdo silnika, więc montuje to gniazdo i dołącza do jego grupy. Aplikacja tworzy schemat przy pierwszym uruchomieniu i łączy się z runnerem, gdy oba działają (przykładowy `config.yaml` jest w [projekcie docker-compose](https://github.com/ansibleforms/docker/blob/main/data/config.yaml)):
+Uruchom opublikowane obrazy z GitHub Container Registry (zobacz [Tagi obrazów](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) dla aplikacji i [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) dla runnera. Seed dodaje runner w **Połączenia > Runnery** jako `rte`, domyślny, więc formularze playbooków działają na nim bez dalszej konfiguracji. Runner uruchamia kontener każdego zadania przez gniazdo silnika, więc montuje to gniazdo i dołącza do jego grupy. Aplikacja tworzy schemat przy pierwszym uruchomieniu i łączy się z runnerem, gdy oba działają:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

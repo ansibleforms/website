@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: adbc954032297d747e60f7805e8d53e8099777c2
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # 管理
@@ -63,7 +63,7 @@ translated_from: adbc954032297d747e60f7805e8d53e8099777c2
 |---|---|
 | **全般** | 環境変数。「設定」から「ロギング」までのタブに分かれています。 [環境変数](../customization/) を参照してください。 |
 | **ステータス** | インスタンスとそれが依存するシステムの状態。「チェック」と「情報」のタブがあります。 [監視](../production/monitoring.html) を参照してください。 |
-| **バックアップ** | データベース、config.yaml、フォームのバックアップの作成、復元、削除。 [バックアップ](../production/backups.html) を参照してください。 |
+| **バックアップ** | データベース、基本設定、フォームのバックアップの作成、復元、削除。 [バックアップ](../production/backups.html) を参照してください。 |
 
 ![設定 > 全般の「設定」タブ](../assets/screenshots/settings.jpg)
 

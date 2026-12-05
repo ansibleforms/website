@@ -3,7 +3,7 @@ layout: default
 title: Natywnie
 parent: Instalacja
 nav_order: 2
-translated_from: b4fe9c622ff600610e56c07c68d5b001d1366b82
+translated_from: 65e57bea1bff9df870ad85b6e152ac20593291d0
 ---
 
 # Instalacja natywna
@@ -73,7 +73,7 @@ Wszystko znajduje się w folderze instalacji, domyślnie `/opt/ansibleforms` (lu
 | `releases/<version>/` | Wydanie: paczkę, jej link do Node.js, jej środowisko wirtualne Pythona i jej kolekcje |
 | `current` | Link do działającego wydania; aktualizacja go przestawia, podobnie jak wycofanie |
 | `runtime/` | Node.js, uv i Python, współdzielone przez wydania |
-| `data/` | To, co kontenery montują jako `/app/dist/persistent`: formularze, playbooki, `config.yaml`, config seed, certyfikaty i dzienniki |
+| `data/` | To, co kontenery montują jako `/app/dist/persistent`: formularze, playbooki, konfiguracja bazowa, config seed, certyfikaty i dzienniki |
 | `home/` | Katalog domowy użytkownika systemowego: `.ssh` i `.gitconfig`, połączone z `data/ssh` i `data/git` |
 | `app.env`, `rte.env` | Ustawienia i sekrety usług, czytelne tylko dla roota i użytkownika systemowego. Plik runnera nie zawiera ustawień bazy danych |
 | `installer-backups/` | Kopie zapasowe bazy danych tworzone przez instalator, przed aktualizacją lub przez `backup` |

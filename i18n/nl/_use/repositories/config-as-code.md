@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 2387138255018fa4a587937a8934af9422e6f713
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Configuratie in git
@@ -63,7 +63,7 @@ Elk van de drie is een eigen gebruikstype, dat hoogstens één repository bevat,
 Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Een sleutel die geen repository bevat, blijft lokaal: de rollen in de basisconfiguratie, haar kopie in de database of het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), en de categorieën en de constanten in bestanden van hun lokale mappen, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
 {: .note }
-> Een bestaande `config.yaml` wordt in 7.x nog gelezen. Die van een repository, met zijn gewone sleutels `roles:`, `categories:` en `constants:`, wordt gelezen voor een sleutel die geen bestand geeft: verouderd sinds 7.8.0 en vanaf 8.0 niet meer gelezen, zoals de serverlog, de pull-uitvoer en de pagina van de repository melden. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. Vanaf 7.9.0 geeft de lokale `config.yaml` bij de start zijn categorieën en constanten aan hun lokale mappen, en houdt hij de rollen die geen repository bevat.
+> Het gecombineerde bestand van vroeger van een repository, met gewone sleutels `roles:`, `categories:` en `constants:`, wordt in 7.x nog gelezen voor een sleutel die geen bestand geeft: verouderd sinds 7.8.0 en vanaf 8.0 niet meer gelezen, zoals de serverlog, de pull-uitvoer en de pagina van de repository melden. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. Vanaf 7.9.0 geeft de basisconfiguratie bij de start haar categorieën en constanten aan hun lokale mappen, en houdt ze de rollen die geen repository bevat.
 
 De vroegere schakelaar **Gebruiken voor configuratie** bestaat niet meer: een bijgewerkte instantie geeft **Rollen**, **Categorieën** en **Constanten** aan de repository die hem had. De config seed, de items `controller_repositories:` van een repository en de API aanvaarden `use_for_config` nog als verouderde alias van de drie, met een waarschuwing.
 

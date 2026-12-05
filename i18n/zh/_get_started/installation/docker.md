@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: 安装
 nav_order: 3
-translated_from: 8892cc746623adc53cd31d0cb3d0457705cf6616
+translated_from: e2f1d64391627203b860ca8380e552fe8e87fba1
 ---
 
 # Docker
@@ -90,7 +90,7 @@ AnsibleForms 只需要这些：有了它，就能创建和修补自己的 schema
 
 ## 准备文件夹
 
-AnsibleForms 7 运行在两个容器中：应用，以及 [Runner](../rte/runner/)，它让每个作业在各自的容器中运行。二者都挂载一个文件夹，用于存放您的 `config.yaml`、表单、playbook、日志和证书，以及一个存放 SSH 密钥的文件夹。镜像以用户 `node`（uid 1000）运行，因此请把这两个文件夹的所有权交给该用户：
+AnsibleForms 7 运行在两个容器中：应用，以及 [Runner](../rte/runner/)，它让每个作业在各自的容器中运行。二者都挂载一个文件夹，用于存放您的配置、表单、playbook、日志和证书，以及一个存放 SSH 密钥的文件夹。镜像以用户 `node`（uid 1000）运行，因此请把这两个文件夹的所有权交给该用户：
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
@@ -153,7 +153,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## 启动容器
 
-运行 GitHub Container Registry 上发布的镜像（参见 [镜像标签](./#image-tags)）：应用使用 [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms)，运行器使用 [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner)。种子会把运行器作为默认运行器 `rte` 添加到 **连接 > 运行器** 下，因此 playbook 表单无需进一步设置即可在其上运行。运行器通过引擎的 socket 启动每个作业的容器，因此会挂载该 socket 并加入其组。应用在首次启动时创建 schema，并在两个容器都运行后连接运行器（示例 `config.yaml` 位于 [docker-compose 项目](https://github.com/ansibleforms/docker/blob/main/data/config.yaml) 中）：
+运行 GitHub Container Registry 上发布的镜像（参见 [镜像标签](./#image-tags)）：应用使用 [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms)，运行器使用 [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner)。种子会把运行器作为默认运行器 `rte` 添加到 **连接 > 运行器** 下，因此 playbook 表单无需进一步设置即可在其上运行。运行器通过引擎的 socket 启动每个作业的容器，因此会挂载该 socket 并加入其组。应用在首次启动时创建 schema，并在两个容器都运行后连接运行器：
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

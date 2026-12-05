@@ -5,7 +5,7 @@ parent: Środowisko produkcyjne
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Kopie zapasowe
@@ -70,7 +70,7 @@ Każda kopia zapasowa to folder w `BACKUP_PATH`, nazwany od jej znacznika czasu 
 | Plik | Zawartość |
 |------|---------|
 | `ansibleforms.sql` | Zrzut bazy danych `AnsibleForms`: użytkownicy, grupy, poświadczenia, zadania, ustawienia, ślad audytu |
-| `config.yaml` | Plik z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Konfiguracja bazowa | Plik z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | Folder z [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | Plik środowiska zapisywany przez strony ustawień, bez `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` i `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | Opis kopii zapasowej |
@@ -88,7 +88,7 @@ Przywracaj ze [strony **Kopie zapasowe**](../gui/administration.html#restore), z
 
 * odtwarza `ansibleforms.sql`, który zastępuje całą bazę danych; od wersji 7.3.0 kopia zapasowa starszego wydania jest potem ponownie
   aktualizowana, jak przy starcie nowego wydania, a łatka, która się nie powiedzie, jest zgłaszana
-* kopiuje z powrotem `config.yaml` i zastępuje folder `forms/` folderem z kopii zapasowej: od wersji 7.3.0 formularze, których nie ma w kopii, są
+* kopiuje z powrotem konfigurację bazową i zastępuje folder `forms/` folderem z kopii zapasowej: od wersji 7.3.0 formularze, których nie ma w kopii, są
   usuwane, a nie zachowywane, linki i tryb folderu zostają, a nieudane kopiowanie przywraca folder do poprzedniego stanu
 * **nie** przywraca `managed.env`, bo opisuje on hosta, z którego pochodzi kopia zapasowa. Przycisk **Przywróć środowisko**
   przywraca go na żądanie, zachowuje bieżący plik jako `.env.bak` i wymaga restartu.

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Repositoris Git
@@ -38,7 +38,7 @@ Tots els altres tipus guarden ajustos, usuaris o connexions de l'aplicació en f
 
 **Formularis**, **Playbooks**, **Workflows** i **Inventaris** es poden marcar en diversos repositoris, i cadascun dels altres tipus en un repositori com a màxim. Un formulari executa els playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cada repositori es clona en una subcarpeta amb el seu nom, dins de [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
-L'interruptor **Utilitzar per a la configuració ?** d'abans de la 7.8.0 se substitueix per **Rols**, **Categories** i **Constants**, cadascun llegit del fitxer que dona la seva clau; el `config.yaml` d'un repositori encara es llegeix, obsolet (vegeu [Rols, categories i constants](config-as-code.html#roles-categories-and-constants)), i cadascun té una pàgina: [Rols](roles.html), [Categories](categories.html), [Constants](constants.html).
+L'interruptor **Utilitzar per a la configuració ?** d'abans de la 7.8.0 se substitueix per **Rols**, **Categories** i **Constants**, cadascun llegit del fitxer que dona la seva clau; el fitxer combinat d'abans d'un repositori encara es llegeix, obsolet (vegeu [Rols, categories i constants](config-as-code.html#roles-categories-and-constants)), i cadascun té una pàgina: [Rols](roles.html), [Categories](categories.html), [Constants](constants.html).
 
 ### Un repositori per a tot
 
@@ -72,7 +72,7 @@ El contingut dels repositoris substitueix la carpeta local corresponent; aquesta
 
 | Contingut | Es llegeix de, guanya la primera coincidència |
 |---|---|
-| Rols, categories, constants | Cada clau per separat: 1. el fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:` al repositori amb aquest tipus d'ús <br> 2. el `config.yaml` d'aquest repositori (obsolet) <br> 3. les categories i les constants: els fitxers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (des de la 7.9.0) <br> 4. la configuració base: la base de dades, quan la configuració s'hi desa ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), o si no [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Rols, categories, constants | Cada clau per separat: 1. el fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:` al repositori amb aquest tipus d'ús <br> 2. el fitxer combinat d'abans d'aquest repositori (obsolet) <br> 3. les categories i les constants: els fitxers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (des de la 7.9.0) <br> 4. la configuració base: la base de dades, quan la configuració s'hi desa ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), o si no [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Formularis | Tots els repositoris **Formularis** més `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) només quan no n'hi ha cap |
 | Playbooks | El repositori **Playbooks**, o si no [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Fitxers de variables | La carpeta `vars` del primer repositori **Formularis** que en tingui una, o si no [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

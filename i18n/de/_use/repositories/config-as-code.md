@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 2387138255018fa4a587937a8934af9422e6f713
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Konfiguration in git
@@ -63,7 +63,7 @@ Jeder der drei ist ein eigener Verwendungstyp, den höchstens ein Repository hä
 Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner; eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ein Schlüssel, den kein Repository hält, bleibt lokal: die Rollen in der Basiskonfiguration, ihrer Kopie in der Datenbank oder der Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), und die Kategorien und die Konstanten in Dateien ihrer lokalen Ordner, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
 {: .note }
-> Eine vorhandene `config.yaml` wird in 7.x noch gelesen. Die eines Repositorys wird mit ihren einfachen Schlüsseln `roles:`, `categories:` und `constants:` für einen Schlüssel gelesen, den keine Datei liefert: seit 7.8.0 veraltet und ab 8.0 nicht mehr gelesen, wie das Serverprotokoll, die Pull-Ausgabe und die Seite des Repositorys sagen. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`. Ab 7.9.0 gibt die lokale `config.yaml` ihre Kategorien und Konstanten beim Start an ihre lokalen Ordner ab und behält die Rollen, die kein Repository hält.
+> Die kombinierte Datei von früher eines Repositorys, mit einfachen Schlüsseln `roles:`, `categories:` und `constants:`, wird in 7.x noch für einen Schlüssel gelesen, den keine Datei liefert: seit 7.8.0 veraltet und ab 8.0 nicht mehr gelesen, wie das Serverprotokoll, die Pull-Ausgabe und die Seite des Repositorys sagen. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`. Ab 7.9.0 gibt die Basiskonfiguration ihre Kategorien und Konstanten beim Start an ihre lokalen Ordner ab und behält die Rollen, die kein Repository hält.
 
 Den früheren Schalter **Für Konfiguration verwenden** gibt es nicht mehr: Eine aktualisierte Instanz gibt **Rollen**, **Kategorien** und **Konstanten** dem Repository, das ihn hatte. Der Config-Seed, die Einträge `controller_repositories:` eines Repositorys und die API nehmen `use_for_config` noch als veralteten Alias der drei an, mit einer Warnung.
 

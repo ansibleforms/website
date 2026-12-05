@@ -2,7 +2,7 @@
 layout: default
 title: Risoluzione dei problemi
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # Risoluzione dei problemi
@@ -181,7 +181,7 @@ La configurazione di base (i ruoli, le categorie e le costanti) non si è potuta
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un errore di sintassi YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un file vuoto, o con solo commenti |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Lo stesso ruolo è definito due volte |
-| `There is no config.yaml nor could one be created from template.` | `config.yaml` manca e la sua cartella non è scrivibile |
+| `There is no config.yaml nor could one be created from template.` | Il file della configurazione di base manca e la sua cartella non è scrivibile |
 | `There is no forms directory nor could there be one created from template.` | La cartella dei moduli manca e non si può creare |
 | Qualsiasi altra riga | La configurazione viola lo schema, per esempio un ruolo senza `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Perché succede**
 
-Dalla 7.0.0, ogni modulo sta nel suo file nella cartella dei moduli. I moduli ancora elencati in `config.yaml` vengono ignorati.
+Dalla 7.0.0, ogni modulo sta nel suo file nella cartella dei moduli. I moduli ancora elencati nella configurazione di base vengono ignorati.
 
 **Come risolverlo**
 

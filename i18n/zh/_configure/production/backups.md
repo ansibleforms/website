@@ -5,7 +5,7 @@ parent: 生产环境运行
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # 备份
@@ -69,7 +69,7 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 | 文件 | 内容 |
 |------|---------|
 | `ansibleforms.sql` | `AnsibleForms` 数据库的导出：用户、组、凭据、作业、设置、审计记录 |
-| `config.yaml` | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件 |
+| 基础配置 | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件 |
 | `forms/` | [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) 处的文件夹 |
 | `managed.env` | 设置页面写入的环境文件，不包括 `ENCRYPTION_SECRET`、`ENCRYPTION_SECRET_PREVIOUS` 和 `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | 备份的描述 |
@@ -87,7 +87,7 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 
 * 重放 `ansibleforms.sql`，替换整个数据库；从 7.3.0 起，旧版本的备份随后会像新版本启动时一样
   再次升级，失败的补丁会被报告
-* 复制回 `config.yaml`，并用备份中的 `forms/` 文件夹替换现有文件夹：从 7.3.0 起，不在备份中的表单会被
+* 复制回基础配置，并用备份中的 `forms/` 文件夹替换现有文件夹：从 7.3.0 起，不在备份中的表单会被
   删除而不是保留，文件夹的链接和权限模式保持不变，复制失败时文件夹会回滚
 * **不会** 恢复 `managed.env`，因为它描述的是备份来源的主机。**恢复环境**
   按钮可按需将其放回，并将当前文件保存为 `.env.bak`，之后需要重启。

@@ -2,7 +2,7 @@
 layout: default
 title: トラブルシューティング
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # トラブルシューティング
@@ -181,7 +181,7 @@ Failed to get forms list
 | `Error parsing the base config, it's not valid yaml. : <error>` | YAML の構文エラー |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | 空のファイル、またはコメントだけのファイル |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | 同じロールが 2 回定義されている |
-| `There is no config.yaml nor could one be created from template.` | `config.yaml` がなく、そのフォルダーに書き込めない |
+| `There is no config.yaml nor could one be created from template.` | 基本設定ファイルがなく、そのフォルダーに書き込めない |
 | `There is no forms directory nor could there be one created from template.` | フォームフォルダーがなく、作成もできない |
 | その他の行 | 設定がスキーマに違反している。たとえば `groups` のないロール |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **原因**
 
-7.0.0 以降、フォームはそれぞれフォームフォルダー内の専用のファイルに置かれます。まだ `config.yaml` に記載されているフォームは無視されます。
+7.0.0 以降、フォームはそれぞれフォームフォルダー内の専用のファイルに置かれます。まだ基本設定に記載されているフォームは無視されます。
 
 **解決方法**
 

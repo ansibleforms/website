@@ -3,7 +3,7 @@ layout: default
 title: Actualitzar a la v7
 parent: Actualització
 nav_order: 0.5
-translated_from: b25a0b46bf550207a550982877600f5005bb8732
+translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 ---
 
 # Actualitzar a la v7
@@ -25,10 +25,9 @@ La versió 7 elimina tot el que la 6.x havia declarat obsolet; corregeix-ho prim
 
 ### Els formularis són als seus propis fitxers
 
-Els formularis només són a la carpeta de formularis (`FORMS_FOLDER_PATH`) o en un repositori de formularis; `config.yaml` conserva les categories, els rols i les constants.
+Els formularis només són a la carpeta de formularis (`FORMS_FOLDER_PATH`) o en un repositori de formularis; la configuració base conserva les categories, els rols i les constants.
 
-- **Un fitxer `forms.yaml`:** canvia-li el nom a `config.yaml`. A la 6.5 la pàgina de configuració té un botó
-  **Convert forms.yaml to config.yaml** per fer-ho.
+- **Un fitxer `forms.yaml`:** canvia-li el nom a `config.yaml`. A la 6.5 la pàgina de configuració té un botó **Convert forms.yaml to config.yaml** per fer-ho.
 - **Una secció `forms:` a la configuració base:** la versió 7 la rebutja. Mou cada formulari al seu propi fitxer, per exemple
   arrossegant-lo a un fitxer al dissenyador de la 6.5.
 - **Variables d'entorn:**
@@ -255,7 +254,7 @@ Això encara funciona a la 7, però cada element registra un avís quan es fa se
 | Variables d'entorn `VAULT_*` | Un magatzem de secrets anomenat `vault` (**Connexions → Magatzems de secrets**). El primer inici de la 7 importa les variables una vegada com aquest magatzem, i després les ignora. |
 | Variables d'entorn `LOG_SYSLOG_*` | Un servidor syslog (**Connexions → Syslog**). Quan `LOG_SYSLOG_HOST` està definit, el primer inici de la 7 les importa una vegada com el servidor `syslog`, que rep el registre del servidor com abans, i després les ignora. Per enviar-hi també les entrades d'auditoria, configura'l perquè rebi tots dos. |
 | `vault_path` en una credencial (API, config seed) | `secret_store` i `secret_ref`. Consulta [Magatzems de secrets](secret-stores/). |
-| El rol `public` a `config.yaml` | El rol `default`. El fitxer es reanomena quan es carrega la configuració; reanomena a mà una plantilla ytt. `public` als `roles:` d'un formulari continua coincidint. |
+| El rol `public` a la configuració base | El rol `default`. El fitxer es reanomena quan es carrega la configuració; reanomena a mà una plantilla ytt. `public` als `roles:` d'un formulari continua coincidint. |
 | `POST /api/v2/config/vault/check`, `GET /api/v2/config/vault/mounts` | `POST /api/v2/secretstore/{id}/check`, `GET /api/v2/secretstore/{id}/mounts` |
 | `hasApproval` en un formulari o un pas | `approval`. `hasApproval` no té cap efecte. |
 | `awx: <name>` en un formulari | `runner: <name>`. Una connexió d'AWX és un runner de tipus `awx`. |
@@ -268,7 +267,7 @@ Això encara funciona a la 7, però cada element registra un avís quan es fa se
 | Un runner del config seed amb el seu propi `token`, o `username` i `password`, des de la 7.3.0 | Una credencial del tipus del runner a la secció `credentials`, amb el seu servidor a `url`, que el runner anomena amb `credential:`. Mentrestant, el seed en crea una amb el nom del runner. |
 | Les claus de correu de `settings:` del config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), des de la 7.6.0 | Un canal de correu a `notification_channels:`, amb una credencial smtp de la secció `credentials`, o amb els seus propis `server`, `port` i `secure` per a un relay. Mentrestant, el seed les converteix en el canal de correu `default`. Consulta [Correu](notification-channels/mail.html). |
 | `forms_yaml` a `GET` i `PUT /api/v2/settings/config`, des de la 7.6.0 | `config_yaml`. Un `PUT` amb `forms_yaml` encara funciona i registra un avís. |
-| El `config.yaml` d'un repositori amb `roles:`, `categories:` o `constants:`, des de la 7.8.0 | Cada clau en un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. La 7.x encara el llegeix per a una clau que cap fitxer no dona, amb un avís; la 8.0 ja no. Vegeu [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html). |
+| El fitxer combinat d'abans d'un repositori amb `roles:`, `categories:` o `constants:`, des de la 7.8.0 | Cada clau en un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. La 7.x encara el llegeix per a una clau que cap fitxer no dona, amb un avís; la 8.0 ja no. Vegeu [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html). |
 
 `ENABLE_SSO` i `SSO_AUTO_LOGIN` ja no es llegeixen des de la 7.3.0. El primer inici de la 7.3 els trasllada una vegada: `ENABLE_SSO=0` desactiva tots els proveïdors d'SSO, i `SSO_AUTO_LOGIN=1` marca **Salta la pàgina d'inici de sessió** a l'únic proveïdor activat. Després s'ignoren: cada inici registra un avís mentre estan definits, i cada proveïdor té **Activat** i **Salta la pàgina d'inici de sessió** a **Accés → SSO**.
 

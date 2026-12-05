@@ -3,7 +3,7 @@ layout: default
 title: 升级到 v7
 parent: 升级
 nav_order: 0.5
-translated_from: b25a0b46bf550207a550982877600f5005bb8732
+translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 ---
 
 # 升级到 v7
@@ -25,10 +25,9 @@ translated_from: b25a0b46bf550207a550982877600f5005bb8732
 
 ### 表单存放在各自的文件中
 
-表单只存放在表单文件夹（`FORMS_FOLDER_PATH`）或表单仓库中；`config.yaml` 保存类别、角色和常量。
+表单只存放在表单文件夹（`FORMS_FOLDER_PATH`）或表单仓库中；基础配置保存类别、角色和常量。
 
-- **`forms.yaml` 文件：** 将其重命名为 `config.yaml`。在 6.5 上，设置页面有一个
-  **将 forms.yaml 转换为 config.yaml** 按钮可完成此操作。
+- **`forms.yaml` 文件：** 将其重命名为 `config.yaml`。在 6.5 上，设置页面有一个 **将 forms.yaml 转换为 config.yaml** 按钮可完成此操作。
 - **基础配置中的 `forms:` 部分：** 版本 7 会拒绝它。请把每个表单移到单独的文件中，例如
   在 6.5 的设计器中把它拖到某个文件里。
 - **环境变量：**
@@ -255,7 +254,7 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 | `VAULT_*` 环境变量 | 名为 `vault` 的密钥库（**连接 → 密钥库**）。7 首次启动时会把这些变量导入一次作为该密钥库，之后忽略它们。 |
 | `LOG_SYSLOG_*` 环境变量 | 一个 syslog 服务器（**连接 → Syslog**）。设置了 `LOG_SYSLOG_HOST` 时，7 首次启动会把它们导入一次作为服务器 `syslog`，它像以前一样接收服务器日志，之后忽略这些变量。如果还要发送审计条目，请把它设置为同时接收两者。 |
 | 凭据上的 `vault_path`（API、配置种子） | `secret_store` 和 `secret_ref`。参见 [密钥库](secret-stores/)。 |
-| `config.yaml` 中的角色 `public` | 角色 `default`。加载配置时文件中的名称会被重命名；ytt 模板需要手动重命名。表单 `roles:` 中的 `public` 仍然匹配。 |
+| 基础配置中的角色 `public` | 角色 `default`。加载配置时文件中的名称会被重命名；ytt 模板需要手动重命名。表单 `roles:` 中的 `public` 仍然匹配。 |
 | `POST /api/v2/config/vault/check`、`GET /api/v2/config/vault/mounts` | `POST /api/v2/secretstore/{id}/check`、`GET /api/v2/secretstore/{id}/mounts` |
 | 表单或步骤上的 `hasApproval` | `approval`。`hasApproval` 不再起作用。 |
 | 表单上的 `awx: <name>` | `runner: <name>`。AWX 连接是 `awx` 类型的运行器。 |
@@ -268,7 +267,7 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 | 配置种子中带有自己的 `token`，或 `username` 和 `password` 的运行器（自 7.3.0 起） | `credentials` 部分中与运行器种类相同的凭据，其服务器写在 `url` 中，由运行器用 `credential:` 引用。在此期间，种子会创建一个以该运行器命名的凭据。 |
 | 配置种子 `settings:` 中的邮件键（`mail_server`、`mail_port`、`mail_secure`、`mail_username`、`mail_password`、`mail_from`）（自 7.6.0 起） | `notification_channels:` 下的邮件通道，带有 `credentials` 部分中的 smtp 凭据，中继时则使用其自身的 `server`、`port` 和 `secure`。在此期间，种子会将它们转换为邮件通道 `default`。参见 [邮件](notification-channels/mail.html)。 |
 | `GET` 和 `PUT /api/v2/settings/config` 中的 `forms_yaml`（自 7.6.0 起） | `config_yaml`。带 `forms_yaml` 的 `PUT` 仍然有效，并会记录一条警告。 |
-| 仓库中带 `roles:`、`categories:` 或 `constants:` 的 `config.yaml`（自 7.8.0 起） | 每个键放在单独的文件中，例如 `roles.yaml` 保存 `controller_roles:`。7.x 对没有文件给出的键仍会读取它，并记录警告；8.0 不再读取。参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。 |
+| 仓库中带 `roles:`、`categories:` 或 `constants:` 的以前的合并文件（自 7.8.0 起） | 每个键放在单独的文件中，例如 `roles.yaml` 保存 `controller_roles:`。7.x 对没有文件给出的键仍会读取它，并记录警告；8.0 不再读取。参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。 |
 
 自 7.3.0 起不再读取 `ENABLE_SSO` 和 `SSO_AUTO_LOGIN`。7.3 首次启动时会把它们迁移一次：`ENABLE_SSO=0` 会禁用所有 SSO 提供方，`SSO_AUTO_LOGIN=1` 会在唯一启用的提供方上勾选 **跳过登录页**。之后它们会被忽略：只要它们仍被设置，每次启动都会记录一条警告，每个提供方在 **访问 → SSO** 下都有 **已启用** 和 **跳过登录页**。
 

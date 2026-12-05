@@ -3,7 +3,7 @@ layout: default
 title: Konfiguracja
 parent: Zmienne środowiskowe
 nav_order: 5
-translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
+translated_from: aa57dc502acbbd462a34571e71147555118e5441
 ---
 
 # Konfiguracja
@@ -41,7 +41,7 @@ Nieprawidłowy seed nie pozwala serwerowi się uruchomić. Format pliku opisuje 
 
 ## Skąd odczytywana jest konfiguracja bazowa
 
-Role, których nie zawiera żadne repozytorium, pochodzą z konfiguracji bazowej, `config.yaml` na dysku lub jego kopii w bazie danych, o czym decyduje ta kolejność:
+Role, których nie zawiera żadne repozytorium, pochodzą z konfiguracji bazowej, pliku z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) lub jego kopii w bazie danych, o czym decyduje ta kolejność:
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), gdy jest ustawiona, w środowisku lub na
    karcie **Konfiguracja** strony ustawień: `1` odczytuje bazę danych, `0` odczytuje plik.
@@ -49,7 +49,7 @@ Role, których nie zawiera żadne repozytorium, pochodzą z konfiguracji bazowej
    przed wersją 6.3.0 wybrały na stronie ustawień.
 3. W przeciwnym razie plik z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Od wersji 7.8.0 klucz, który zawiera repozytorium, jest nakładany na tę bazę: repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** podaje ten klucz ze swojego pliku podającego `controller_roles:`, `controller_categories:` lub `controller_constants:`, a w przeciwnym razie ze swojego `config.yaml` (przestarzałe). Od wersji 7.9.0 kategorie i stałe, których nie zawiera żadne repozytorium, są plikami [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), do których przy starcie przenoszone są te z bazy. Zobacz [Konfiguracja w git](../repositories/config-as-code.html#roles-categories-and-constants), [Role](../repositories/roles.html), [Kategorie](../repositories/categories.html) i [Stałe](../repositories/constants.html).
+Od wersji 7.8.0 klucz, który zawiera repozytorium, jest nakładany na tę bazę: repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** podaje ten klucz ze swojego pliku podającego `controller_roles:`, `controller_categories:` lub `controller_constants:`, a w przeciwnym razie z dawnego połączonego pliku w swoim katalogu głównym (przestarzałe). Od wersji 7.9.0 kategorie i stałe, których nie zawiera żadne repozytorium, są plikami [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), do których przy starcie przenoszone są te z bazy. Zobacz [Konfiguracja w git](../repositories/config-as-code.html#roles-categories-and-constants), [Role](../repositories/roles.html), [Kategorie](../repositories/categories.html) i [Stałe](../repositories/constants.html).
 
 Jawnie ustawiona `ENABLE_CONFIG_IN_DATABASE` zawsze wygrywa, nawet `0` z zapisanym `database`. Jest odczytywana przy każdym wczytaniu konfiguracji, więc zmiana działa bez restartu. Strona **Stan** pokazuje używane źródło na karcie **Informacje**.
 

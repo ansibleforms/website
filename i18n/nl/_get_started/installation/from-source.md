@@ -3,7 +3,7 @@ layout: default
 title: Vanuit de broncode
 parent: Installatie
 nav_order: 5
-translated_from: 025330b96dd625840ce1ded17b2fdd03a1f314e9
+translated_from: 306ce8d795438c76e83907152189f5f84e0821fd
 ---
 
 # Vanuit de broncode
@@ -137,7 +137,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-Alle variabelen worden beschreven onder [Omgevingsvariabelen](../customization). Al het andere wordt standaard in `server/persistent` opgeslagen: `config.yaml`, de map `forms` en zelfondertekende certificaten worden daar bij de eerste start aangemaakt, naast de logs. Zet je playbooks in `server/persistent/playbooks`, of laat `ANSIBLE_PATH` ergens anders heen wijzen in de omgeving van de Node-runner, die het leest.
+Alle variabelen worden beschreven onder [Omgevingsvariabelen](../customization). Al het andere wordt standaard in `server/persistent` opgeslagen: de basisconfiguratie, de map `forms` en zelfondertekende certificaten worden daar bij de eerste start aangemaakt, naast de logs. Zet je playbooks in `server/persistent/playbooks`, of laat `ANSIBLE_PATH` ergens anders heen wijzen in de omgeving van de Node-runner, die het leest.
 
 ---
 

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Git-Repositories
@@ -38,7 +38,7 @@ Jeder andere Typ hält Einstellungen, Benutzer oder Verbindungen der App in YAML
 
 **Formulare**, **Playbooks**, **Workflows** und **Inventare** dürfen bei mehreren Repositories angehakt sein, jeder andere Typ bei höchstens einem Repository. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jedes Repository wird in einen nach ihm benannten Unterordner unter [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) geklont.
 
-Der Schalter **Für Konfiguration verwenden?** von vor 7.8.0 ist durch **Rollen**, **Kategorien** und **Konstanten** ersetzt, jeweils aus der Datei mit ihrem Schlüssel gelesen; die `config.yaml` eines Repositorys wird noch gelesen, veraltet (siehe [Rollen, Kategorien und Konstanten](config-as-code.html#roles-categories-and-constants)), und jeder hat eine eigene Seite: [Rollen](roles.html), [Kategorien](categories.html), [Konstanten](constants.html).
+Der Schalter **Für Konfiguration verwenden?** von vor 7.8.0 ist durch **Rollen**, **Kategorien** und **Konstanten** ersetzt, jeweils aus der Datei mit ihrem Schlüssel gelesen; die kombinierte Datei von früher eines Repositorys wird noch gelesen, veraltet (siehe [Rollen, Kategorien und Konstanten](config-as-code.html#roles-categories-and-constants)), und jeder hat eine eigene Seite: [Rollen](roles.html), [Kategorien](categories.html), [Konstanten](constants.html).
 
 ### Ein Repository für alles
 
@@ -72,7 +72,7 @@ Der Inhalt eines Repositorys ersetzt den passenden lokalen Ordner; diese Tabelle
 
 | Inhalt | Gelesen aus, der erste Treffer gewinnt |
 |---|---|
-| Rollen, Kategorien, Konstanten | Jeder Schlüssel für sich: 1. die Datei mit `controller_roles:`, `controller_categories:` oder `controller_constants:` im Repository mit diesem Verwendungstyp <br> 2. die `config.yaml` dieses Repositorys (veraltet) <br> 3. die Kategorien und die Konstanten: die Dateien von [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) oder [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (ab 7.9.0) <br> 4. die Basiskonfiguration: die Datenbank, wenn die Konfiguration dort gehalten wird ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), sonst [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Rollen, Kategorien, Konstanten | Jeder Schlüssel für sich: 1. die Datei mit `controller_roles:`, `controller_categories:` oder `controller_constants:` im Repository mit diesem Verwendungstyp <br> 2. die kombinierte Datei von früher dieses Repositorys (veraltet) <br> 3. die Kategorien und die Konstanten: die Dateien von [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) oder [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (ab 7.9.0) <br> 4. die Basiskonfiguration: die Datenbank, wenn die Konfiguration dort gehalten wird ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), sonst [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Formulare | Jedes Repository mit **Formulare** plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) nur, wenn es keines gibt |
 | Playbooks | Das Repository mit **Playbooks**, sonst [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Variablendateien | Der Ordner `vars` des ersten Repositorys mit **Formulare**, das einen hat, sonst [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

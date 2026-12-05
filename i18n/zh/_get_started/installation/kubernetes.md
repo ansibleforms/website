@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 安装
 nav_order: 6
-translated_from: 13dbb36dc1519bd9d1a22d97604ec140c91a3534
+translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
 ---
 
 # Kubernetes
@@ -371,7 +371,7 @@ kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
 chart 的 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) 介绍了其余的配置：
 
 * **您自己的数据库**：设置 `mysql.enabled: false`，并让 AnsibleForms 指向已有的 MySQL 服务器
-* **来自 ConfigMap 的表单**：通过 ConfigMap 提供 `config.yaml` 和表单文件
+* **来自 ConfigMap 的表单**：通过 ConfigMap 提供基础配置和表单文件
 * **ingress 后面的 HTTPS**、资源、节点调度和私有 registry
 * **应用旁边的运行器**：其令牌、您自己的运行时环境，或完全不使用
 

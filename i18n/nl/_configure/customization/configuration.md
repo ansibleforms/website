@@ -3,7 +3,7 @@ layout: default
 title: Configuratie
 parent: Omgevingsvariabelen
 nav_order: 5
-translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
+translated_from: aa57dc502acbbd462a34571e71147555118e5441
 ---
 
 # Configuratie
@@ -41,7 +41,7 @@ Een ongeldige seed verhindert dat de server start. Zie [Configuratie-seed](../se
 
 ## Waar de basisconfiguratie wordt gelezen
 
-De rollen die geen repository bevat, komen uit de basisconfiguratie, `config.yaml` op schijf of de kopie ervan in de database, bepaald in deze volgorde:
+De rollen die geen repository bevat, komen uit de basisconfiguratie, het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) of de kopie ervan in de database, bepaald in deze volgorde:
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), als die is ingesteld, in de omgeving of op het
    tabblad **Configuratie** van de instellingenpagina: `1` leest de database, `0` leest het bestand.
@@ -49,7 +49,7 @@ De rollen die geen repository bevat, komen uit de basisconfiguratie, `config.yam
    vóór 6.3.0 zijn opgezet op de instellingenpagina kozen.
 3. Anders het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Sinds 7.8.0 wordt een sleutel die een repository bevat over deze basis gelegd: de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten** levert die sleutel uit haar bestand met `controller_roles:`, `controller_categories:` of `controller_constants:`, anders uit haar `config.yaml` (verouderd). Vanaf 7.9.0 zijn de categorieën en de constanten die geen repository bevat bestanden van [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), waarheen die van de basis bij de start verhuizen. Zie [Configuratie in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Categorieën](../repositories/categories.html) en [Constanten](../repositories/constants.html).
+Sinds 7.8.0 wordt een sleutel die een repository bevat over deze basis gelegd: de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten** levert die sleutel uit haar bestand met `controller_roles:`, `controller_categories:` of `controller_constants:`, anders uit het gecombineerde bestand van vroeger in haar root (verouderd). Vanaf 7.9.0 zijn de categorieën en de constanten die geen repository bevat bestanden van [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), waarheen die van de basis bij de start verhuizen. Zie [Configuratie in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Categorieën](../repositories/categories.html) en [Constanten](../repositories/constants.html).
 
 Een expliciet ingestelde `ENABLE_CONFIG_IN_DATABASE` wint altijd, zelfs `0` boven een opgeslagen `database`. Ze wordt gelezen elke keer dat de configuratie laadt, dus een wijziging geldt zonder herstart. De pagina **Status** toont de gebruikte bron op het tabblad **Informatie**.
 

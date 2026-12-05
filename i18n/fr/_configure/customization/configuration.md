@@ -3,7 +3,7 @@ layout: default
 title: Configuration
 parent: Variables d'environnement
 nav_order: 5
-translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
+translated_from: aa57dc502acbbd462a34571e71147555118e5441
 ---
 
 # Configuration
@@ -41,7 +41,7 @@ Un seed invalide empêche le serveur de démarrer. Voir [Seed de configuration](
 
 ## D'où la configuration de base est lue
 
-Les rôles qu'aucun dépôt ne contient proviennent de la configuration de base, `config.yaml` sur le disque ou sa copie dans la base de données, selon cet ordre :
+Les rôles qu'aucun dépôt ne contient proviennent de la configuration de base, le fichier de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) ou sa copie dans la base de données, selon cet ordre :
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quand elle est définie, dans l'environnement ou dans
    l'onglet **Configuration** de la page de paramètres : `1` lit la base de données, `0` lit le fichier.
@@ -49,7 +49,7 @@ Les rôles qu'aucun dépôt ne contient proviennent de la configuration de base,
    avant la 6.3.0 choisissaient sur la page de paramètres.
 3. Sinon, le fichier de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Depuis la 7.8.0, une clé que contient un dépôt se superpose à cette base : le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes** donne cette clé depuis son fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:`, à défaut depuis son `config.yaml` (déprécié). Depuis la 7.9.0, les catégories et les constantes qu'aucun dépôt ne contient sont des fichiers de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) et [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), où celles de la base sont déplacées au démarrage. Voir [Configuration dans git](../repositories/config-as-code.html#roles-categories-and-constants), [Rôles](../repositories/roles.html), [Catégories](../repositories/categories.html) et [Constantes](../repositories/constants.html).
+Depuis la 7.8.0, une clé que contient un dépôt se superpose à cette base : le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes** donne cette clé depuis son fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:`, à défaut depuis le fichier combiné d'avant à sa racine (déprécié). Depuis la 7.9.0, les catégories et les constantes qu'aucun dépôt ne contient sont des fichiers de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) et [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), où celles de la base sont déplacées au démarrage. Voir [Configuration dans git](../repositories/config-as-code.html#roles-categories-and-constants), [Rôles](../repositories/roles.html), [Catégories](../repositories/categories.html) et [Constantes](../repositories/constants.html).
 
 Une `ENABLE_CONFIG_IN_DATABASE` définie explicitement l'emporte toujours, même `0` sur un `database` stocké. Elle est lue à chaque chargement de la configuration, si bien qu'une modification s'applique sans redémarrage. La page **Statut** montre la source utilisée dans son onglet **Informations**.
 

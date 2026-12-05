@@ -5,7 +5,7 @@ parent: Betrieb in Produktion
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Backups
@@ -69,7 +69,7 @@ Jedes Backup ist ein Ordner unter `BACKUP_PATH`, benannt nach seinem UTC-Zeitste
 | Datei | Inhalt |
 |------|---------|
 | `ansibleforms.sql` | Den Dump der Datenbank `AnsibleForms`: Benutzer, Gruppen, Anmeldedaten, Jobs, Einstellungen, den Audit-Verlauf |
-| `config.yaml` | Die Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Basiskonfiguration | Die Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | Den Ordner unter [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | Die Umgebungsdatei, die die Einstellungsseiten schreiben, ohne `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` und `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | Die Beschreibung des Backups |
@@ -87,7 +87,7 @@ Stellen Sie über die [Seite **Backups**](../gui/administration.html#restore) wi
 
 * spielt `ansibleforms.sql` ein, was die gesamte Datenbank ersetzt; ab 7.3.0 wird ein Backup eines älteren Release danach erneut
   aktualisiert, wie beim Start eines neuen Release, und ein fehlschlagender Patch wird gemeldet
-* kopiert `config.yaml` zurück und ersetzt den Ordner `forms/` durch den des Backups: Ab 7.3.0 werden Formulare, die nicht im Backup sind,
+* kopiert die Basiskonfiguration zurück und ersetzt den Ordner `forms/` durch den des Backups: Ab 7.3.0 werden Formulare, die nicht im Backup sind,
   entfernt statt behalten, die Links und der Modus des Ordners bleiben, und eine fehlgeschlagene Kopie setzt den Ordner zurück
 * stellt `managed.env` **nicht** wieder her, da sie den Host beschreibt, von dem das Backup stammt. Die Schaltfläche **Umgebung wiederherstellen**
   stellt sie auf Anfrage wieder her, behält die aktuelle Datei als `.env.bak` und erfordert einen Neustart.

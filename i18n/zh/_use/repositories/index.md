@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Git 仓库
@@ -38,7 +38,7 @@ translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
 
 **表单**、**Playbook**、**工作流**和**清单**可以在多个仓库上勾选，其他每种类型最多在一个仓库上勾选。表单运行第一个 **Playbook** 仓库中的 playbook，除非它用 `playbookRepository` 指定自己的仓库。每个仓库都会被克隆到 [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) 下以其名称命名的子文件夹中。
 
-7.8.0 之前的**用于配置？**开关已被**角色**、**类别**和**常量**取代，每一项都从给出其键的文件中读取；仓库的 `config.yaml` 仍会被读取，但已弃用（参见 [角色、类别和常量](config-as-code.html#roles-categories-and-constants)），并且每一项都有自己的页面：[角色](roles.html)、[类别](categories.html)、[常量](constants.html)。
+7.8.0 之前的**用于配置？**开关已被**角色**、**类别**和**常量**取代，每一项都从给出其键的文件中读取；仓库以前的合并文件仍会被读取，但已弃用（参见 [角色、类别和常量](config-as-code.html#roles-categories-and-constants)），并且每一项都有自己的页面：[角色](roles.html)、[类别](categories.html)、[常量](constants.html)。
 
 ### 一个仓库包含所有内容
 
@@ -72,7 +72,7 @@ forms-repo/
 
 | 内容 | 读取来源，以第一个匹配的为准 |
 |---|---|
-| 角色、类别、常量 | 每个键单独读取：1. 具有该用途类型的仓库中给出 `controller_roles:` 、 `controller_categories:` 或 `controller_constants:` 的文件 <br> 2. 该仓库的 `config.yaml` （已弃用） <br> 3. 类别和常量： [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 或 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 中的文件（从 7.9.0 起） <br> 4. 基础配置：配置保存在数据库中时为数据库（ [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) ），否则为 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| 角色、类别、常量 | 每个键单独读取：1. 具有该用途类型的仓库中给出 `controller_roles:` 、 `controller_categories:` 或 `controller_constants:` 的文件 <br> 2. 该仓库以前的合并文件（已弃用） <br> 3. 类别和常量： [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 或 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 中的文件（从 7.9.0 起） <br> 4. 基础配置：配置保存在数据库中时为数据库（ [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) ），否则为 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | 表单 | 所有**表单**仓库加上 `FORMS_STAGING_PATH` ；只有在没有这类仓库时才使用 [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | Playbook | **Playbook** 仓库，否则为 [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | 变量文件 | 第一个包含 `vars` 文件夹的**表单**仓库中的该文件夹，否则为 [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

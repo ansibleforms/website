@@ -3,7 +3,7 @@ layout: default
 title: Konfiguration
 parent: Umgebungsvariablen
 nav_order: 5
-translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
+translated_from: aa57dc502acbbd462a34571e71147555118e5441
 ---
 
 # Konfiguration
@@ -41,7 +41,7 @@ Ein ungültiger Seed verhindert den Start des Servers. Das Dateiformat finden Si
 
 ## Wo die Basiskonfiguration gelesen wird
 
-Die Rollen, die kein Repository hält, kommen aus der Basiskonfiguration, `config.yaml` auf der Festplatte oder ihrer Kopie in der Datenbank, entschieden in dieser Reihenfolge:
+Die Rollen, die kein Repository hält, kommen aus der Basiskonfiguration, der Datei unter [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) oder ihrer Kopie in der Datenbank, entschieden in dieser Reihenfolge:
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), wenn sie gesetzt ist, in der Umgebung oder im
    Tab **Konfiguration** der Einstellungsseite: `1` liest die Datenbank, `0` liest die Datei.
@@ -49,7 +49,7 @@ Die Rollen, die kein Repository hält, kommen aus der Basiskonfiguration, `confi
    Instanzen auf der Einstellungsseite gewählt haben.
 3. Andernfalls die Datei unter [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Seit 7.8.0 wird ein Schlüssel, den ein Repository enthält, über diese Basis gelegt: Das Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten** liefert diesen Schlüssel aus seiner Datei mit `controller_roles:`, `controller_categories:` oder `controller_constants:`, sonst aus seiner `config.yaml` (veraltet). Ab 7.9.0 sind die Kategorien und die Konstanten, die kein Repository hält, Dateien von [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), wohin die der Basis beim Start verschoben werden. Siehe [Konfiguration in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Kategorien](../repositories/categories.html) und [Konstanten](../repositories/constants.html).
+Seit 7.8.0 wird ein Schlüssel, den ein Repository enthält, über diese Basis gelegt: Das Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten** liefert diesen Schlüssel aus seiner Datei mit `controller_roles:`, `controller_categories:` oder `controller_constants:`, sonst aus der kombinierten Datei von früher in seinem Stammverzeichnis (veraltet). Ab 7.9.0 sind die Kategorien und die Konstanten, die kein Repository hält, Dateien von [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), wohin die der Basis beim Start verschoben werden. Siehe [Konfiguration in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Kategorien](../repositories/categories.html) und [Konstanten](../repositories/constants.html).
 
 Ein explizit gesetztes `ENABLE_CONFIG_IN_DATABASE` gewinnt immer, sogar `0` gegenüber einem gespeicherten `database`. Es wird bei jedem Laden der Konfiguration gelesen, daher gilt eine Änderung ohne Neustart. Die Seite **Status** zeigt die verwendete Quelle im Tab **Informationen**.
 

@@ -2,7 +2,7 @@
 layout: default
 title: Resolução de problemas
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # Resolução de problemas
@@ -181,7 +181,7 @@ A configuração base (as funções, as categorias e as constantes) não pôde s
 | `Error parsing the base config, it's not valid yaml. : <error>` | Um erro de sintaxe YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Um ficheiro vazio, ou só com comentários |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | A mesma função está definida duas vezes |
-| `There is no config.yaml nor could one be created from template.` | Falta o `config.yaml` e a sua pasta não permite escrita |
+| `There is no config.yaml nor could one be created from template.` | Falta o ficheiro da configuração base e a sua pasta não permite escrita |
 | `There is no forms directory nor could there be one created from template.` | Falta a pasta de formulários e não pode ser criada |
 | Qualquer outra linha | A configuração viola o esquema, por exemplo uma função sem `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Porque acontece**
 
-Desde a 7.0.0, cada formulário vive no seu próprio ficheiro na pasta de formulários. Os formulários que ainda estão listados em `config.yaml` são ignorados.
+Desde a 7.0.0, cada formulário vive no seu próprio ficheiro na pasta de formulários. Os formulários que ainda estão listados na configuração base são ignorados.
 
 **Como corrigir**
 

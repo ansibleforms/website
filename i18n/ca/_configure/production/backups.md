@@ -5,7 +5,7 @@ parent: En producció
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Còpies de seguretat
@@ -69,7 +69,7 @@ Cada còpia de seguretat és una carpeta sota `BACKUP_PATH`, amb el nom de la se
 | Fitxer | Contingut |
 |------|---------|
 | `ansibleforms.sql` | El bolcat de la base de dades `AnsibleForms`: usuaris, grups, credencials, tasques, ajustos, el rastre d'auditoria |
-| `config.yaml` | El fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Configuració base | El fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | La carpeta de [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | El fitxer d'entorn que escriuen les pàgines de configuració, sense `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` ni `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La descripció de la còpia de seguretat |
@@ -87,7 +87,7 @@ Restaura des de la [pàgina **Còpies de seguretat**](../gui/administration.html
 
 * reprodueix `ansibleforms.sql`, que substitueix tota la base de dades; des de la 7.3.0 una còpia d'una versió anterior es torna a actualitzar
   després, com a l'inici d'una versió nova, i s'informa d'un pedaç que falla
-* torna a copiar `config.yaml`, i substitueix la carpeta `forms/` per la de la còpia: des de la 7.3.0 els formularis que no són a la còpia
+* torna a copiar la configuració base, i substitueix la carpeta `forms/` per la de la còpia: des de la 7.3.0 els formularis que no són a la còpia
   s'eliminen en lloc de conservar-se, els enllaços i el mode de la carpeta es mantenen, i una còpia fallida fa tornar la carpeta enrere
 * **no** restaura `managed.env`, perquè descriu l'amfitrió d'on prové la còpia. El botó **Restaura l'entorn**
   el torna a posar si es demana, conserva el fitxer actual com a `.env.bak`, i necessita un reinici.

@@ -3,7 +3,7 @@ layout: default
 title: Configurazione
 parent: Variabili d'ambiente
 nav_order: 5
-translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
+translated_from: aa57dc502acbbd462a34571e71147555118e5441
 ---
 
 # Configurazione
@@ -41,7 +41,7 @@ Un seed non valido impedisce l'avvio del server. Vedi [Config seed](../seed/) pe
 
 ## Da dove si legge la configurazione di base
 
-I ruoli che nessun repository contiene arrivano dalla configurazione di base, `config.yaml` su disco o la sua copia nel database, scelta in questo ordine:
+I ruoli che nessun repository contiene arrivano dalla configurazione di base, il file in [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) o la sua copia nel database, scelta in questo ordine:
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quando è impostata, nell'ambiente o nella scheda
    **Configurazione** della pagina delle impostazioni: `1` legge il database, `0` legge il file.
@@ -49,7 +49,7 @@ I ruoli che nessun repository contiene arrivano dalla configurazione di base, `c
    prima della 6.3.0 sceglievano nella pagina delle impostazioni.
 3. Altrimenti, il file in [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Dalla 7.8.0 una chiave contenuta in un repository si sovrappone a questa base: il repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti** dà quella chiave dal suo file che dà `controller_roles:`, `controller_categories:` o `controller_constants:`, altrimenti dal suo `config.yaml` (deprecato). Dalla 7.9.0 le categorie e le costanti che nessun repository contiene sono file di [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), dove quelle della base vengono spostate all'avvio. Vedi [Configurazione in git](../repositories/config-as-code.html#roles-categories-and-constants), [Ruoli](../repositories/roles.html), [Categorie](../repositories/categories.html) e [Costanti](../repositories/constants.html).
+Dalla 7.8.0 una chiave contenuta in un repository si sovrappone a questa base: il repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti** dà quella chiave dal suo file che dà `controller_roles:`, `controller_categories:` o `controller_constants:`, altrimenti dal file combinato di prima alla sua radice (deprecato). Dalla 7.9.0 le categorie e le costanti che nessun repository contiene sono file di [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), dove quelle della base vengono spostate all'avvio. Vedi [Configurazione in git](../repositories/config-as-code.html#roles-categories-and-constants), [Ruoli](../repositories/roles.html), [Categorie](../repositories/categories.html) e [Costanti](../repositories/constants.html).
 
 Una `ENABLE_CONFIG_IN_DATABASE` impostata esplicitamente vince sempre, anche `0` su un `database` salvato. Viene letta ogni volta che la configurazione si carica, quindi una modifica si applica senza riavvio. La pagina **Stato** mostra l'origine in uso nella sua scheda **Informazioni**.
 

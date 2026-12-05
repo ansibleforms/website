@@ -5,7 +5,7 @@ parent: Draaien in productie
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Back-ups
@@ -69,7 +69,7 @@ Elke back-up is een map onder `BACKUP_PATH`, genoemd naar de UTC-tijdstempel (`Y
 | Bestand | Inhoud |
 |------|---------|
 | `ansibleforms.sql` | De dump van de database `AnsibleForms`: gebruikers, groepen, referenties, jobs, instellingen, het audittrail |
-| `config.yaml` | Het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Basisconfiguratie | Het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | De map op [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | Het omgevingsbestand dat de instellingenpagina's schrijven, zonder `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` en `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | De beschrijving van de back-up |
@@ -87,7 +87,7 @@ Zet terug vanaf de [pagina **Back-ups**](../gui/administration.html#restore), me
 
 * wordt `ansibleforms.sql` afgespeeld, wat de hele database vervangt; vanaf 7.3.0 wordt een back-up van een oudere release daarna opnieuw
   bijgewerkt, zoals bij de start van een nieuwe release, en wordt een patch die mislukt gemeld
-* wordt `config.yaml` teruggekopieerd en de map `forms/` vervangen door die van de back-up: vanaf 7.3.0 worden formulieren die niet in de back-up staan
+* wordt de basisconfiguratie teruggekopieerd en de map `forms/` vervangen door die van de back-up: vanaf 7.3.0 worden formulieren die niet in de back-up staan
   verwijderd in plaats van bewaard, blijven de links en de modus van de map behouden, en draait een mislukte kopie de map terug
 * wordt `managed.env` **niet** teruggezet, omdat die de host beschrijft waar de back-up vandaan kwam. De knop **Omgeving herstellen**
   zet hem op verzoek terug, bewaart het huidige bestand als `.env.bak`, en vereist een herstart.

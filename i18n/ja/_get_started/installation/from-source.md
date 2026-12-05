@@ -3,7 +3,7 @@ layout: default
 title: ソースから
 parent: インストール
 nav_order: 5
-translated_from: 025330b96dd625840ce1ded17b2fdd03a1f314e9
+translated_from: 306ce8d795438c76e83907152189f5f84e0821fd
 ---
 
 # ソースから
@@ -137,7 +137,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-すべての変数は [環境変数](../customization) で説明しています。それ以外のものは既定で `server/persistent` に保存されます。`config.yaml` 、 `forms` フォルダー、自己署名証明書は初回起動時にここに作成され、ログもここに置かれます。プレイブックは `server/persistent/playbooks` に置くか、それを読み取る Node ランナーの環境で `ANSIBLE_PATH` を別の場所に向けてください。
+すべての変数は [環境変数](../customization) で説明しています。それ以外のものは既定で `server/persistent` に保存されます。基本設定、 `forms` フォルダー、自己署名証明書は初回起動時にここに作成され、ログもここに置かれます。プレイブックは `server/persistent/playbooks` に置くか、それを読み取る Node ランナーの環境で `ANSIBLE_PATH` を別の場所に向けてください。
 
 ---
 

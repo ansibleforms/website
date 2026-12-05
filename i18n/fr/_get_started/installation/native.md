@@ -3,7 +3,7 @@ layout: default
 title: Natif
 parent: Installation
 nav_order: 2
-translated_from: b4fe9c622ff600610e56c07c68d5b001d1366b82
+translated_from: 65e57bea1bff9df870ad85b6e152ac20593291d0
 ---
 
 # Installation native
@@ -73,7 +73,7 @@ Tout se trouve dans le dossier d'installation, `/opt/ansibleforms` (ou `/opt/ans
 | `releases/<version>/` | Une version : le bundle, son lien vers Node.js, son environnement virtuel Python et ses collections |
 | `current` | Le lien vers la version qui tourne ; une mise à niveau le déplace, un retour arrière aussi |
 | `runtime/` | Node.js, uv et Python, partagés par les versions |
-| `data/` | Ce que les conteneurs montent comme `/app/dist/persistent` : formulaires, playbooks, `config.yaml`, le seed de configuration, les certificats et les journaux |
+| `data/` | Ce que les conteneurs montent comme `/app/dist/persistent` : formulaires, playbooks, la configuration de base, le seed de configuration, les certificats et les journaux |
 | `home/` | Le dossier personnel de l'utilisateur système : `.ssh` et `.gitconfig`, liés à `data/ssh` et `data/git` |
 | `app.env`, `rte.env` | Les paramètres et les secrets des services, lisibles uniquement par root et l'utilisateur système. Celui du runner ne contient aucun paramètre de base de données |
 | `installer-backups/` | Les sauvegardes de la base de données que fait l'installateur, avant une mise à niveau ou avec `backup` |

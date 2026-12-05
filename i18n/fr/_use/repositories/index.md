@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Dépôts git
@@ -38,7 +38,7 @@ Chaque autre type conserve des paramètres, des utilisateurs ou des connexions d
 
 **Formulaires**, **Playbooks**, **Workflows** et **Inventaires** peuvent être cochés sur plusieurs dépôts, et chaque autre type sur un seul dépôt au plus. Un formulaire exécute les playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque dépôt est cloné dans un sous-dossier qui porte son nom, sous [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
-L'interrupteur **Utiliser pour la configuration ?** d'avant la 7.8.0 est remplacé par **Rôles**, **Catégories** et **Constantes**, chacun lu depuis le fichier qui donne sa clé ; le `config.yaml` d'un dépôt est encore lu, mais déprécié (voir [Rôles, catégories et constantes](config-as-code.html#roles-categories-and-constants)), et chacun a sa page : [Rôles](roles.html), [Catégories](categories.html), [Constantes](constants.html).
+L'interrupteur **Utiliser pour la configuration ?** d'avant la 7.8.0 est remplacé par **Rôles**, **Catégories** et **Constantes**, chacun lu depuis le fichier qui donne sa clé ; le fichier combiné d'avant d'un dépôt est encore lu, mais déprécié (voir [Rôles, catégories et constantes](config-as-code.html#roles-categories-and-constants)), et chacun a sa page : [Rôles](roles.html), [Catégories](categories.html), [Constantes](constants.html).
 
 ### Un seul dépôt pour tout
 
@@ -72,7 +72,7 @@ Le contenu d'un dépôt remplace le dossier local correspondant ; ce tableau ré
 
 | Contenu | Lu depuis, la première correspondance l'emporte |
 |---|---|
-| Rôles, catégories, constantes | Chaque clé séparément : 1. le fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:` dans le dépôt ayant ce type d'usage <br> 2. le `config.yaml` de ce dépôt (déprécié) <br> 3. les catégories et les constantes : les fichiers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou de [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (depuis la 7.9.0) <br> 4. la configuration de base : la base de données, quand la configuration y est conservée ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), sinon [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Rôles, catégories, constantes | Chaque clé séparément : 1. le fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:` dans le dépôt ayant ce type d'usage <br> 2. le fichier combiné d'avant de ce dépôt (déprécié) <br> 3. les catégories et les constantes : les fichiers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou de [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (depuis la 7.9.0) <br> 4. la configuration de base : la base de données, quand la configuration y est conservée ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), sinon [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Formulaires | Chaque dépôt **Formulaires** plus `FORMS_STAGING_PATH` ; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) uniquement s'il n'y en a aucun |
 | Playbooks | Le dépôt **Playbooks**, sinon [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Fichiers de variables | Le dossier `vars` du premier dépôt **Formulaires** qui en a un, sinon [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

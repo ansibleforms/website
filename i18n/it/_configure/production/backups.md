@@ -5,7 +5,7 @@ parent: In produzione
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Backup
@@ -69,7 +69,7 @@ Ogni backup è una cartella sotto `BACKUP_PATH`, chiamata con la sua data e ora 
 | File | Contenuto |
 |------|---------|
 | `ansibleforms.sql` | Il dump del database `AnsibleForms`: utenti, gruppi, credenziali, job, impostazioni, la traccia di audit |
-| `config.yaml` | Il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Configurazione di base | Il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | La cartella in [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | Il file di ambiente che scrivono le pagine delle impostazioni, senza `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` e `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La descrizione del backup |
@@ -87,7 +87,7 @@ Ripristina dalla [pagina **Backup**](../gui/administration.html#restore), con **
 
 * riapplica `ansibleforms.sql`, che sostituisce l'intero database; dalla 7.3.0 un backup di una versione più vecchia viene poi aggiornato
   di nuovo, come all'avvio di una nuova versione, e una patch che non riesce viene segnalata
-* ricopia `config.yaml`, e sostituisce la cartella `forms/` con quella del backup: dalla 7.3.0 i moduli che non sono nel backup vengono
+* ricopia la configurazione di base, e sostituisce la cartella `forms/` con quella del backup: dalla 7.3.0 i moduli che non sono nel backup vengono
   rimossi invece che conservati, i collegamenti e i permessi della cartella restano, e una copia non riuscita riporta la cartella allo stato precedente
 * **non** ripristina `managed.env`, perché descrive l'host da cui proviene il backup. Il pulsante **Ripristina ambiente**
   lo rimette a richiesta, conserva il file attuale come `.env.bak`, e richiede un riavvio.

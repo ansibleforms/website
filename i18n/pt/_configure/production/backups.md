@@ -5,7 +5,7 @@ parent: Em produção
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
+translated_from: 74c9d59f36ce8b73b03550b2a82307229b945355
 ---
 
 # Cópias de segurança
@@ -70,7 +70,7 @@ Cada cópia de segurança é uma pasta em `BACKUP_PATH`, com o nome da sua data 
 | Ficheiro | Conteúdo |
 |------|---------|
 | `ansibleforms.sql` | O dump da base de dados `AnsibleForms`: utilizadores, grupos, credenciais, tarefas, definições, o registo de auditoria |
-| `config.yaml` | O ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Configuração base | O ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | `forms/` | A pasta em [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | O ficheiro de ambiente que as páginas de definições escrevem, sem `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` e `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | A descrição da cópia de segurança |
@@ -88,7 +88,7 @@ Restaure a partir da [página **Cópias de segurança**](../gui/administration.h
 
 * reproduz `ansibleforms.sql`, que substitui toda a base de dados; a partir da 7.3.0, uma cópia de segurança de uma versão anterior é depois atualizada
   de novo, como no arranque de uma versão nova, e um patch que falhe é reportado
-* volta a copiar o `config.yaml`, e substitui a pasta `forms/` pela da cópia de segurança: a partir da 7.3.0 os formulários que não estão na cópia são
+* volta a copiar a configuração base, e substitui a pasta `forms/` pela da cópia de segurança: a partir da 7.3.0 os formulários que não estão na cópia são
   removidos em vez de mantidos, as ligações e o modo da pasta mantêm-se, e uma cópia falhada repõe a pasta
 * **não** restaura o `managed.env`, porque descreve o host de onde veio a cópia de segurança. O botão **Restaurar ambiente**
   repõe-no a pedido, guarda o ficheiro atual como `.env.bak`, e precisa de um reinício.

@@ -3,7 +3,7 @@ layout: default
 title: Native
 parent: Installatie
 nav_order: 2
-translated_from: b4fe9c622ff600610e56c07c68d5b001d1366b82
+translated_from: 65e57bea1bff9df870ad85b6e152ac20593291d0
 ---
 
 # Native installatie
@@ -73,7 +73,7 @@ Alles staat in de installatiemap, standaard `/opt/ansibleforms` (of `/opt/ansibl
 | `releases/<version>/` | Een release: de bundel, de link naar Node.js, de virtuele Python-omgeving en de collections |
 | `current` | De link naar de release die draait; een upgrade verplaatst hem, en een rollback ook |
 | `runtime/` | Node.js, uv en Python, gedeeld door de releases |
-| `data/` | Wat de containers koppelen als `/app/dist/persistent`: formulieren, playbooks, `config.yaml`, de config seed, certificaten en logs |
+| `data/` | Wat de containers koppelen als `/app/dist/persistent`: formulieren, playbooks, de basisconfiguratie, de config seed, certificaten en logs |
 | `home/` | De homemap van de systeemgebruiker: `.ssh` en `.gitconfig`, gelinkt aan `data/ssh` en `data/git` |
 | `app.env`, `rte.env` | De instellingen en secrets van de services, alleen leesbaar voor root en de systeemgebruiker. Die van de runner bevat geen database-instellingen |
 | `installer-backups/` | De databaseback-ups die het installatieprogramma maakt, vóór een upgrade of met `backup` |

@@ -3,7 +3,7 @@ layout: default
 title: Passer à la v7
 parent: Mise à niveau
 nav_order: 0.5
-translated_from: b25a0b46bf550207a550982877600f5005bb8732
+translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 ---
 
 # Passer à la v7
@@ -25,10 +25,9 @@ La version 7 supprime tout ce que la 6.x avait rendu obsolète ; corrigez-le d'a
 
 ### Les formulaires sont dans leurs propres fichiers
 
-Les formulaires ne se trouvent que dans le dossier des formulaires (`FORMS_FOLDER_PATH`) ou dans un dépôt de formulaires ; `config.yaml` garde les catégories, les rôles et les constantes.
+Les formulaires ne se trouvent que dans le dossier des formulaires (`FORMS_FOLDER_PATH`) ou dans un dépôt de formulaires ; la configuration de base garde les catégories, les rôles et les constantes.
 
-- **Un fichier `forms.yaml` :** renommez-le en `config.yaml`. En 6.5, la page des paramètres propose pour cela un bouton
-  **Convert forms.yaml to config.yaml**.
+- **Un fichier `forms.yaml` :** renommez-le en `config.yaml`. En 6.5, la page des paramètres propose pour cela un bouton **Convert forms.yaml to config.yaml**.
 - **Une section `forms:` dans la configuration de base :** la version 7 la rejette. Déplacez chaque formulaire dans son propre fichier, par exemple
   en le faisant glisser vers un fichier dans le concepteur de la 6.5.
 - **Variables d'environnement :**
@@ -255,7 +254,7 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 | Variables d'environnement `VAULT_*` | Un coffre de secrets nommé `vault` (**Connexions → Coffres de secrets**). Le premier démarrage en 7 importe les variables une fois comme ce coffre, puis les ignore. |
 | Variables d'environnement `LOG_SYSLOG_*` | Un serveur syslog (**Connexions → Syslog**). Quand `LOG_SYSLOG_HOST` est défini, le premier démarrage en 7 les importe une fois comme le serveur `syslog`, qui reçoit le journal du serveur comme avant, puis les ignore. Pour envoyer aussi les entrées d'audit, configurez-le pour recevoir les deux. |
 | `vault_path` sur un identifiant (API, seed de configuration) | `secret_store` et `secret_ref`. Voir [Coffres de secrets](secret-stores/). |
-| Le rôle `public` dans `config.yaml` | Le rôle `default`. Le fichier est renommé au chargement de la configuration ; renommez un modèle ytt à la main. `public` dans les `roles:` d'un formulaire continue de correspondre. |
+| Le rôle `public` dans la configuration de base | Le rôle `default`. Le fichier est renommé au chargement de la configuration ; renommez un modèle ytt à la main. `public` dans les `roles:` d'un formulaire continue de correspondre. |
 | `POST /api/v2/config/vault/check`, `GET /api/v2/config/vault/mounts` | `POST /api/v2/secretstore/{id}/check`, `GET /api/v2/secretstore/{id}/mounts` |
 | `hasApproval` sur un formulaire ou une étape | `approval`. `hasApproval` n'a aucun effet. |
 | `awx: <name>` sur un formulaire | `runner: <name>`. Une connexion AWX est un runner de type `awx`. |
@@ -268,7 +267,7 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 | Un runner du seed de configuration avec son propre `token`, ou `username` et `password`, depuis la 7.3.0 | Un identifiant du type du runner dans la section `credentials`, avec son serveur dans `url`, que le runner nomme avec `credential:`. En attendant, le seed en crée un nommé d'après le runner. |
 | Les clés mail des `settings:` du seed de configuration (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), depuis la 7.6.0 | Un canal mail sous `notification_channels:`, avec un identifiant smtp de la section `credentials`, ou ses propres `server`, `port` et `secure` pour un relais. En attendant, le seed en fait le canal mail `default`. Voir [Mail](notification-channels/mail.html). |
 | `forms_yaml` dans `GET` et `PUT /api/v2/settings/config`, depuis la 7.6.0 | `config_yaml`. Un `PUT` avec `forms_yaml` fonctionne toujours et journalise un avertissement. |
-| Le `config.yaml` d'un dépôt avec `roles:`, `categories:` ou `constants:`, depuis la 7.8.0 | Chaque clé dans un fichier à part, `roles.yaml` contenant `controller_roles:` par exemple. La 7.x le lit encore pour une clé qu'aucun fichier ne donne, avec un avertissement ; la 8.0 ne le lit plus. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html). |
+| Le fichier combiné d'avant d'un dépôt avec `roles:`, `categories:` ou `constants:`, depuis la 7.8.0 | Chaque clé dans un fichier à part, `roles.yaml` contenant `controller_roles:` par exemple. La 7.x le lit encore pour une clé qu'aucun fichier ne donne, avec un avertissement ; la 8.0 ne le lit plus. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html). |
 
 `ENABLE_SSO` et `SSO_AUTO_LOGIN` ne sont plus lus depuis la 7.3.0. Le premier démarrage en 7.3 les reprend une fois : `ENABLE_SSO=0` désactive tous les fournisseurs SSO, et `SSO_AUTO_LOGIN=1` coche **Passer la page de connexion** sur le seul fournisseur activé. Ils sont ensuite ignorés : chaque démarrage écrit un avertissement tant qu'ils sont définis, et chaque fournisseur a **Activé** et **Passer la page de connexion** sous **Accès → SSO**.
 

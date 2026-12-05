@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 2387138255018fa4a587937a8934af9422e6f713
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Configuració a git
@@ -63,7 +63,7 @@ Cadascun dels tres és un tipus d'ús propi, que té com a màxim un repositori,
 Cadascun es llegeix dels fitxers del seu repositori que donen la seva clau al nivell superior, amb qualsevol nom i a qualsevol carpeta; un fitxer pot donar-ne tots tres. Cadascun pot repartir-se en diversos fitxers, amb cada rol, categoria o constant donat una sola vegada: el Dissenyador mostra els fitxers de les categories i de les constants al costat dels seus editors, on pots afegir una carpeta o un fitxer i suprimir-ne un. Una clau que no conté cap repositori es queda en local: els rols a la configuració base, la seva còpia a la base de dades o el fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), i les categories i les constants en fitxers de les seves carpetes locals, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
 {: .note }
-> Un `config.yaml` existent encara es llegeix a la 7.x. El d'un repositori, amb les seves claus simples `roles:`, `categories:` i `constants:`, es llegeix per a una clau que cap fitxer no dona: obsolet des de la 7.8.0 i ja no es llegeix a la 8.0, com indiquen el log del servidor, la sortida del pull i la pàgina del repositori. Mou cada clau a un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. Des de la 7.9.0 el `config.yaml` local passa les seves categories i constants a les seves carpetes locals en arrencar, i conserva els rols que cap repositori no conté.
+> El fitxer combinat d'abans d'un repositori, amb claus simples `roles:`, `categories:` i `constants:`, encara es llegeix a la 7.x per a una clau que cap fitxer no dona: obsolet des de la 7.8.0 i ja no es llegeix a la 8.0, com indiquen el log del servidor, la sortida del pull i la pàgina del repositori. Mou cada clau a un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. Des de la 7.9.0 la configuració base passa les seves categories i constants a les seves carpetes locals en arrencar, i conserva els rols que cap repositori no conté.
 
 L'interruptor **Utilitzar per a la configuració ?** d'abans ha desaparegut: una instància actualitzada dona **Rols**, **Categories** i **Constants** al repositori que el tenia. El config seed, les entrades `controller_repositories:` d'un repositori i l'API encara accepten `use_for_config` com a àlies obsolet dels tres, amb un avís.
 

@@ -3,7 +3,7 @@ layout: default
 title: Configuració
 parent: Variables d'entorn
 nav_order: 5
-translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
+translated_from: aa57dc502acbbd462a34571e71147555118e5441
 ---
 
 # Configuració
@@ -41,7 +41,7 @@ Una llavor no vàlida impedeix que el servidor arrenqui. Vegeu [Llavor de config
 
 ## D'on es llegeix la configuració base
 
-Els rols que cap repositori no conté surten de la configuració base, `config.yaml` al disc o la seva còpia a la base de dades, decidit en aquest ordre:
+Els rols que cap repositori no conté surten de la configuració base, el fitxer de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) o la seva còpia a la base de dades, decidit en aquest ordre:
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quan està definida, a l'entorn o a la
    pestanya **Configuració** de la pàgina de configuració: `1` llegeix la base de dades, `0` llegeix el fitxer.
@@ -49,7 +49,7 @@ Els rols que cap repositori no conté surten de la configuració base, `config.y
    abans de la 6.3.0 van triar a la pàgina de configuració.
 3. Si no, el fitxer de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Des de la 7.8.0 una clau que conté un repositori se superposa a aquesta base: el repositori amb el tipus d'ús **Rols**, **Categories** o **Constants** dona aquesta clau des del seu fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:`, i si no des del seu `config.yaml` (obsolet). Des de la 7.9.0 les categories i les constants que cap repositori no conté són fitxers de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), on es mouen les de la base en arrencar. Vegeu [Configuració a git](../repositories/config-as-code.html#roles-categories-and-constants), [Rols](../repositories/roles.html), [Categories](../repositories/categories.html) i [Constants](../repositories/constants.html).
+Des de la 7.8.0 una clau que conté un repositori se superposa a aquesta base: el repositori amb el tipus d'ús **Rols**, **Categories** o **Constants** dona aquesta clau des del seu fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:`, i si no des del fitxer combinat d'abans a la seva arrel (obsolet). Des de la 7.9.0 les categories i les constants que cap repositori no conté són fitxers de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), on es mouen les de la base en arrencar. Vegeu [Configuració a git](../repositories/config-as-code.html#roles-categories-and-constants), [Rols](../repositories/roles.html), [Categories](../repositories/categories.html) i [Constants](../repositories/constants.html).
 
 Un `ENABLE_CONFIG_IN_DATABASE` definit explícitament sempre guanya, fins i tot `0` davant d'un `database` desat. Es llegeix cada vegada que es carrega la configuració, així que un canvi s'aplica sense reiniciar. La pàgina **Estat** mostra l'origen en ús a la seva pestanya **Informació**.
 

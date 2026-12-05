@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: adbc954032297d747e60f7805e8d53e8099777c2
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # Beheer
@@ -63,7 +63,7 @@ De instantie zelf: de instellingen, de gezondheid en de back-ups.
 |---|---|
 | **Algemeen** | De omgevingsvariabelen, in tabbladen van Configuratie tot Logboek. Zie [Omgevingsvariabelen](../customization/). |
 | **Status** | De gezondheid van de instantie en de systemen waarvan ze afhankelijk is, in de tabbladen Controles en Informatie. Zie [Monitoring](../production/monitoring.html). |
-| **Back-ups** | Back-ups maken, herstellen en verwijderen van de database, config.yaml en de formulieren. Zie [Back-ups](../production/backups.html). |
+| **Back-ups** | Back-ups maken, herstellen en verwijderen van de database, de basisconfiguratie en de formulieren. Zie [Back-ups](../production/backups.html). |
 
 ![Instellingen > Algemeen, het tabblad Configuratie](../assets/screenshots/settings.jpg)
 

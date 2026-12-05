@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Installatie
 nav_order: 3
-translated_from: 8892cc746623adc53cd31d0cb3d0457705cf6616
+translated_from: e2f1d64391627203b860ca8380e552fe8e87fba1
 ---
 
 # Docker
@@ -90,7 +90,7 @@ Meer heeft AnsibleForms niet nodig: daarmee maakt en patcht het zijn schema en m
 
 ## Bereid de mappen voor
 
-AnsibleForms 7 draait in twee containers: de app, en de [Runner](../rte/runner/) die elke job in een eigen container uitvoert. Beide koppelen een map voor je `config.yaml`, formulieren, playbooks, logs en certificaten, en een map voor de SSH-sleutel. De images draaien als de gebruiker `node` (uid 1000), dus maak die gebruiker eigenaar van beide mappen:
+AnsibleForms 7 draait in twee containers: de app, en de [Runner](../rte/runner/) die elke job in een eigen container uitvoert. Beide koppelen een map voor je configuratie, formulieren, playbooks, logs en certificaten, en een map voor de SSH-sleutel. De images draaien als de gebruiker `node` (uid 1000), dus maak die gebruiker eigenaar van beide mappen:
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
@@ -153,7 +153,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## Start de containers
 
-Draai de gepubliceerde images uit de GitHub Container Registry (zie [Image-tags](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) voor de app en [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) voor de runner. De seed voegt de runner onder **Verbindingen > Runners** toe als `rte`, de standaardrunner, zodat playbookformulieren er zonder verdere instellingen op draaien. De runner start de container van elke job via de socket van de engine, dus koppelt hij die socket en wordt hij lid van de groep ervan. De app maakt het schema bij de eerste start aan, en belt de runner aan zodra beide draaien (een voorbeeld-`config.yaml` staat in het [docker-compose-project](https://github.com/ansibleforms/docker/blob/main/data/config.yaml)):
+Draai de gepubliceerde images uit de GitHub Container Registry (zie [Image-tags](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) voor de app en [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) voor de runner. De seed voegt de runner onder **Verbindingen > Runners** toe als `rte`, de standaardrunner, zodat playbookformulieren er zonder verdere instellingen op draaien. De runner start de container van elke job via de socket van de engine, dus koppelt hij die socket en wordt hij lid van de groep ervan. De app maakt het schema bij de eerste start aan, en belt de runner aan zodra beide draaien:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

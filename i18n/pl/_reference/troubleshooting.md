@@ -2,7 +2,7 @@
 layout: default
 title: Rozwiązywanie problemów
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # Rozwiązywanie problemów
@@ -181,7 +181,7 @@ Konfiguracji bazowej (ról, kategorii i stałych) nie dało się odczytać lub j
 | `Error parsing the base config, it's not valid yaml. : <error>` | Błąd składni YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Pusty plik lub plik zawierający tylko komentarze |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Ta sama rola jest zdefiniowana dwa razy |
-| `There is no config.yaml nor could one be created from template.` | Brakuje `config.yaml`, a jego folder nie jest zapisywalny |
+| `There is no config.yaml nor could one be created from template.` | Brakuje pliku konfiguracji bazowej, a jego folder nie jest zapisywalny |
 | `There is no forms directory nor could there be one created from template.` | Brakuje folderu formularzy i nie da się go utworzyć |
 | Każdy inny wiersz | Konfiguracja narusza schemat, na przykład rola bez `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Dlaczego tak się dzieje**
 
-Od wersji 7.0.0 każdy formularz znajduje się we własnym pliku w folderze formularzy. Formularze, które nadal są wymienione w `config.yaml`, są ignorowane.
+Od wersji 7.0.0 każdy formularz znajduje się we własnym pliku w folderze formularzy. Formularze, które nadal są wymienione w konfiguracji bazowej, są ignorowane.
 
 **Jak to naprawić**
 

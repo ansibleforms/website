@@ -2,7 +2,7 @@
 layout: default
 title: Probleemoplossing
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # Probleemoplossing
@@ -181,7 +181,7 @@ De basisconfiguratie (de rollen, categorieën en constanten) kon niet worden gel
 | `Error parsing the base config, it's not valid yaml. : <error>` | Een YAML-syntaxfout |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Een leeg bestand, of een bestand met alleen commentaar |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Dezelfde rol is twee keer gedefinieerd |
-| `There is no config.yaml nor could one be created from template.` | `config.yaml` ontbreekt en de map ervan is niet beschrijfbaar |
+| `There is no config.yaml nor could one be created from template.` | Het bestand van de basisconfiguratie ontbreekt en de map ervan is niet beschrijfbaar |
 | `There is no forms directory nor could there be one created from template.` | De map met formulieren ontbreekt en kan niet worden aangemaakt |
 | Elke andere regel | De configuratie schendt het schema, bijvoorbeeld een rol zonder `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Waarom dit gebeurt**
 
-Sinds 7.0.0 staat elk formulier in een eigen bestand in de map met formulieren. Formulieren die nog in `config.yaml` staan, worden genegeerd.
+Sinds 7.0.0 staat elk formulier in een eigen bestand in de map met formulieren. Formulieren die nog in de basisconfiguratie staan, worden genegeerd.
 
 **Hoe je het oplost**
 

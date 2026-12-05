@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalación
 nav_order: 6
-translated_from: 13dbb36dc1519bd9d1a22d97604ec140c91a3534
+translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
 ---
 
 # Kubernetes
@@ -371,7 +371,7 @@ Eliminar el namespace también se lleva todo lo que contiene. Un volumen cuya St
 El [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) del chart cubre el resto de la configuración:
 
 * **Tu propia base de datos** : pon `mysql.enabled: false` y apunta AnsibleForms a un servidor MySQL existente
-* **Formularios desde ConfigMaps** : proporciona `config.yaml` y los archivos de formulario mediante ConfigMaps
+* **Formularios desde ConfigMaps** : proporciona la configuración base y los archivos de formulario mediante ConfigMaps
 * **HTTPS detrás de un ingress**, recursos, ubicación en nodos y registros privados
 * **El runner junto a la aplicación** : su token, un entorno de ejecución propio, o ninguno
 

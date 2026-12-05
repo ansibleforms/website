@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalacja
 nav_order: 6
-translated_from: 13dbb36dc1519bd9d1a22d97604ec140c91a3534
+translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
 ---
 
 # Kubernetes
@@ -371,7 +371,7 @@ Usunięcie przestrzeni nazw również usuwa wszystko, co się w niej znajduje. W
 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) chartu opisuje resztę konfiguracji:
 
 * **Własna baza danych** : ustaw `mysql.enabled: false` i wskaż AnsibleForms istniejący serwer MySQL
-* **Formularze z ConfigMap** : dostarcz `config.yaml` i pliki formularzy przez ConfigMap
+* **Formularze z ConfigMap** : dostarcz konfigurację bazową i pliki formularzy przez ConfigMap
 * **HTTPS za ingress**, zasoby, rozmieszczenie na węzłach i prywatne rejestry
 * **Runner obok aplikacji** : jego token, własne środowisko uruchomieniowe lub całkowity jego brak
 

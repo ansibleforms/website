@@ -2,7 +2,7 @@
 layout: default
 title: Fehlerbehebung
 nav_order: 4
-translated_from: ab7cbe1d25fcfa2ad88dcfbacfffaf9a8bbd33f2
+translated_from: 25cbf767ebe09da03ddc221697080499241f97c0
 ---
 
 # Fehlerbehebung
@@ -181,7 +181,7 @@ Die Basiskonfiguration (die Rollen, Kategorien und Konstanten) ließ sich nicht 
 | `Error parsing the base config, it's not valid yaml. : <error>` | Ein YAML-Syntaxfehler |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Eine leere Datei oder eine mit nur Kommentaren |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Dieselbe Rolle ist zweimal definiert |
-| `There is no config.yaml nor could one be created from template.` | `config.yaml` fehlt, und ihr Ordner ist nicht beschreibbar |
+| `There is no config.yaml nor could one be created from template.` | Die Datei der Basiskonfiguration fehlt, und ihr Ordner ist nicht beschreibbar |
 | `There is no forms directory nor could there be one created from template.` | Der Formularordner fehlt und lässt sich nicht anlegen |
 | Jede andere Zeile | Die Konfiguration verletzt das Schema, zum Beispiel eine Rolle ohne `groups` |
 
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Warum das passiert**
 
-Seit 7.0.0 liegt jedes Formular in einer eigenen Datei im Formularordner. Formulare, die noch in `config.yaml` aufgeführt sind, werden ignoriert.
+Seit 7.0.0 liegt jedes Formular in einer eigenen Datei im Formularordner. Formulare, die noch in der Basiskonfiguration aufgeführt sind, werden ignoriert.
 
 **Wie Sie es beheben**
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: adbc954032297d747e60f7805e8d53e8099777c2
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # Administração
@@ -63,7 +63,7 @@ A própria instância: as suas definições, a sua saúde e as suas cópias de s
 |---|---|
 | **Geral** | As variáveis de ambiente, em separadores de Configuração a Registo. Consulte [Variáveis de ambiente](../customization/). |
 | **Estado** | A saúde da instância e dos sistemas de que depende, nos separadores Verificações e Informação. Consulte [Monitorização](../production/monitoring.html). |
-| **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados, do config.yaml e dos formulários. Consulte [Cópias de segurança](../production/backups.html). |
+| **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados, da configuração base e dos formulários. Consulte [Cópias de segurança](../production/backups.html). |
 
 ![Definições > Geral, o separador Configuração](../assets/screenshots/settings.jpg)
 

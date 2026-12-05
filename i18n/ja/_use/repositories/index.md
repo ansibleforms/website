@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Git リポジトリ
@@ -38,7 +38,7 @@ translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
 
 **フォーム**、 **Playbook**、 **ワークフロー**、 **インベントリ** は複数のリポジトリでチェックでき、ほかの種類はそれぞれ最大 1 つのリポジトリでチェックできます。フォームは最初の **Playbook** リポジトリの playbook を実行しますが、 `playbookRepository` で自分のリポジトリを指定した場合はそちらを使います。各リポジトリは、 [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) の下にあるリポジトリ名のサブフォルダーにクローンされます。
 
-7.8.0 より前の **設定に使用しますか?** スイッチは、 **ロール**、 **カテゴリ**、 **定数** に置き換えられ、それぞれのキーを持つファイルから読み取られます。リポジトリの `config.yaml` も非推奨として引き続き読み取られます ( [ロール、カテゴリ、定数](config-as-code.html#roles-categories-and-constants) を参照)。それぞれに専用のページがあります: [ロール](roles.html)、 [カテゴリ](categories.html)、 [定数](constants.html)。
+7.8.0 より前の **設定に使用しますか?** スイッチは、 **ロール**、 **カテゴリ**、 **定数** に置き換えられ、それぞれのキーを持つファイルから読み取られます。リポジトリの以前の統合ファイルも非推奨として引き続き読み取られます ( [ロール、カテゴリ、定数](config-as-code.html#roles-categories-and-constants) を参照)。それぞれに専用のページがあります: [ロール](roles.html)、 [カテゴリ](categories.html)、 [定数](constants.html)。
 
 ### すべてを 1 つのリポジトリに
 
@@ -72,7 +72,7 @@ forms-repo/
 
 | 内容 | 読み取り元 (最初に一致したものが優先) |
 |---|---|
-| ロール、カテゴリ、定数 | キーごとに個別に: 1. その用途の種類を持つリポジトリで `controller_roles:`、 `controller_categories:`、 `controller_constants:` を持つファイル <br> 2. そのリポジトリの `config.yaml` (非推奨) <br> 3. カテゴリと定数: [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) または [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) のファイル (7.9.0 以降) <br> 4. 基本設定: 設定をデータベースに保存している場合はデータベース ( [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) )、それ以外は [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| ロール、カテゴリ、定数 | キーごとに個別に: 1. その用途の種類を持つリポジトリで `controller_roles:`、 `controller_categories:`、 `controller_constants:` を持つファイル <br> 2. そのリポジトリの以前の統合ファイル (非推奨) <br> 3. カテゴリと定数: [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) または [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) のファイル (7.9.0 以降) <br> 4. 基本設定: 設定をデータベースに保存している場合はデータベース ( [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) )、それ以外は [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | フォーム | **フォーム** のすべてのリポジトリと `FORMS_STAGING_PATH`。 [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) はそれらがない場合のみ |
 | Playbook | **Playbook** のリポジトリ。ない場合は [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | 変数ファイル | `vars` フォルダーを持つ最初の **フォーム** のリポジトリのそのフォルダー。ない場合は [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

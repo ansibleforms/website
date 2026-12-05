@@ -3,7 +3,7 @@ layout: default
 title: Configuração
 parent: Variáveis de ambiente
 nav_order: 5
-translated_from: 7628d14448fb5c92645641c5da552036ab6f3d8c
+translated_from: aa57dc502acbbd462a34571e71147555118e5441
 ---
 
 # Configuração
@@ -41,7 +41,7 @@ Um seed inválido impede o servidor de arrancar. Consulte [Config seed](../seed/
 
 ## De onde é lida a configuração base
 
-As funções que nenhum repositório contém vêm da configuração base, o `config.yaml` em disco ou a sua cópia na base de dados, decidido por esta ordem:
+As funções que nenhum repositório contém vêm da configuração base, o ficheiro em [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) ou a sua cópia na base de dados, decidido por esta ordem:
 
 1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quando está definida, no ambiente ou no
    separador **Configuração** da página de definições: `1` lê a base de dados, `0` lê o ficheiro.
@@ -49,7 +49,7 @@ As funções que nenhum repositório contém vêm da configuração base, o `con
    antes da 6.3.0 escolheram na página de definições.
 3. Caso contrário, o ficheiro em [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Desde a 7.8.0, uma chave que um repositório contém sobrepõe-se a esta base: o repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes** dá essa chave a partir do seu ficheiro que dá `controller_roles:`, `controller_categories:` ou `controller_constants:`, senão do seu `config.yaml` (obsoleto). A partir da 7.9.0, as categorias e as constantes que nenhum repositório contém são ficheiros de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), para onde as da base são movidas no arranque. Ver [Configuração em git](../repositories/config-as-code.html#roles-categories-and-constants), [Funções](../repositories/roles.html), [Categorias](../repositories/categories.html) e [Constantes](../repositories/constants.html).
+Desde a 7.8.0, uma chave que um repositório contém sobrepõe-se a esta base: o repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes** dá essa chave a partir do seu ficheiro que dá `controller_roles:`, `controller_categories:` ou `controller_constants:`, senão do ficheiro combinado de antes na sua raiz (obsoleto). A partir da 7.9.0, as categorias e as constantes que nenhum repositório contém são ficheiros de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), para onde as da base são movidas no arranque. Ver [Configuração em git](../repositories/config-as-code.html#roles-categories-and-constants), [Funções](../repositories/roles.html), [Categorias](../repositories/categories.html) e [Constantes](../repositories/constants.html).
 
 Uma `ENABLE_CONFIG_IN_DATABASE` definida explicitamente ganha sempre, até `0` sobre um `database` guardado. É lida cada vez que a configuração é carregada, por isso uma alteração aplica-se sem reiniciar. A página **Estado** mostra a origem em uso no seu separador **Informação**.
 

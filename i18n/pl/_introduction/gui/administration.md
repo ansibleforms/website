@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: adbc954032297d747e60f7805e8d53e8099777c2
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # Administracja
@@ -63,7 +63,7 @@ Sama instancja: jej ustawienia, jej stan i jej kopie zapasowe.
 |---|---|
 | **Ogólne** | Zmienne środowiskowe, w kartach od Konfiguracja do Rejestrowanie. Zobacz [Zmienne środowiskowe](../customization/). |
 | **Stan** | Kondycja instancji i systemów, od których zależy, w kartach Testy i Informacje. Zobacz [Monitorowanie](../production/monitoring.html). |
-| **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych, config.yaml i formularzy. Zobacz [Kopie zapasowe](../production/backups.html). |
+| **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych, konfiguracji bazowej i formularzy. Zobacz [Kopie zapasowe](../production/backups.html). |
 
 ![Ustawienia > Ogólne, karta Konfiguracja](../assets/screenshots/settings.jpg)
 

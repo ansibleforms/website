@@ -3,7 +3,7 @@ layout: default
 title: Upgraden naar v7
 parent: Upgraden
 nav_order: 0.5
-translated_from: b25a0b46bf550207a550982877600f5005bb8732
+translated_from: a7606c9919f5ba6dfd4afd7adff055692efdc92f
 ---
 
 # Upgraden naar v7
@@ -25,10 +25,9 @@ Versie 7 schrapt alles wat 6.x als verouderd markeerde; los het eerst op 6.5 op,
 
 ### Formulieren staan in eigen bestanden
 
-Formulieren staan alleen nog in de map met formulieren (`FORMS_FOLDER_PATH`) of in een formulierenrepository; `config.yaml` bevat de categorieën, rollen en constanten.
+Formulieren staan alleen nog in de map met formulieren (`FORMS_FOLDER_PATH`) of in een formulierenrepository; de basisconfiguratie bevat de categorieën, rollen en constanten.
 
-- **Een bestand `forms.yaml`:** hernoem het naar `config.yaml`. Op 6.5 heeft de instellingenpagina daarvoor een knop
-  **Convert forms.yaml to config.yaml**.
+- **Een bestand `forms.yaml`:** hernoem het naar `config.yaml`. Op 6.5 heeft de instellingenpagina daarvoor een knop **Convert forms.yaml to config.yaml**.
 - **Een sectie `forms:` in de basisconfiguratie:** versie 7 weigert die. Zet elk formulier in een eigen bestand, bijvoorbeeld
   door het in de designer van 6.5 naar een bestand te slepen.
 - **Omgevingsvariabelen:**
@@ -255,7 +254,7 @@ Deze werken nog in 7, maar elk logt een waarschuwing als het wordt gebruikt. Sta
 | Omgevingsvariabelen `VAULT_*` | Een secret store met de naam `vault` (**Verbindingen → Secret stores**). De eerste start van 7 importeert de variabelen één keer als die store, en negeert ze daarna. |
 | Omgevingsvariabelen `LOG_SYSLOG_*` | Een syslogserver (**Verbindingen → Syslog**). Als `LOG_SYSLOG_HOST` is ingesteld, importeert de eerste start van 7 ze één keer als de server `syslog`, die net als voorheen het serverlog ontvangt, en negeert ze daarna. Om ook de auditregels te versturen, stel je hem in om beide te ontvangen. |
 | `vault_path` op een referentie (API, config seed) | `secret_store` en `secret_ref`. Zie [Secret stores](secret-stores/). |
-| De rol `public` in `config.yaml` | De rol `default`. Het bestand wordt hernoemd als de configuratie laadt; hernoem een ytt-template met de hand. `public` in de `roles:` van een formulier blijft overeenkomen. |
+| De rol `public` in de basisconfiguratie | De rol `default`. Het bestand wordt hernoemd als de configuratie laadt; hernoem een ytt-template met de hand. `public` in de `roles:` van een formulier blijft overeenkomen. |
 | `POST /api/v2/config/vault/check`, `GET /api/v2/config/vault/mounts` | `POST /api/v2/secretstore/{id}/check`, `GET /api/v2/secretstore/{id}/mounts` |
 | `hasApproval` op een formulier of een stap | `approval`. `hasApproval` heeft geen effect. |
 | `awx: <name>` op een formulier | `runner: <name>`. Een AWX-verbinding is een runner van het type `awx`. |
@@ -268,7 +267,7 @@ Deze werken nog in 7, maar elk logt een waarschuwing als het wordt gebruikt. Sta
 | Een runner van de config seed met een eigen `token`, of `username` en `password`, sinds 7.3.0 | Een referentie van het soort van de runner in de sectie `credentials`, met de server in `url`, die de runner noemt met `credential:`. De seed maakt intussen een referentie met de naam van de runner. |
 | De mailsleutels van `settings:` van de config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), sinds 7.6.0 | Een mailkanaal onder `notification_channels:`, met een smtp-referentie uit de sectie `credentials`, of met een eigen `server`, `port` en `secure` voor een relay. De seed maakt er intussen het mailkanaal `default` van. Zie [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` en `PUT /api/v2/settings/config`, sinds 7.6.0 | `config_yaml`. Een `PUT` met `forms_yaml` werkt nog en logt een waarschuwing. |
-| De `config.yaml` van een repository met `roles:`, `categories:` of `constants:`, sinds 7.8.0 | Elke sleutel in een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. 7.x leest hem nog voor een sleutel die geen bestand geeft, met een waarschuwing; 8.0 niet meer. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html). |
+| Het gecombineerde bestand van vroeger van een repository met `roles:`, `categories:` of `constants:`, sinds 7.8.0 | Elke sleutel in een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. 7.x leest hem nog voor een sleutel die geen bestand geeft, met een waarschuwing; 8.0 niet meer. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html). |
 
 `ENABLE_SSO` en `SSO_AUTO_LOGIN` worden sinds 7.3.0 niet meer gelezen. De eerste start van 7.3 neemt ze één keer over: `ENABLE_SSO=0` schakelt elke SSO-provider uit, en `SSO_AUTO_LOGIN=1` vinkt **Aanmeldpagina overslaan** aan bij de enige ingeschakelde provider. Daarna worden ze genegeerd: elke start logt een waarschuwing zolang ze zijn ingesteld, en elke provider heeft **Ingeschakeld** en **Aanmeldpagina overslaan** onder **Toegang → SSO**.
 

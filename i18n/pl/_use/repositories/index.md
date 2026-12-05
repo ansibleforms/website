@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Repozytoria git
@@ -40,7 +40,7 @@ Każdy inny typ przechowuje ustawienia, użytkowników lub połączenia aplikacj
 
 **Formularze**, **Playbooki**, **Workflowy** i **Inwentarze** można zaznaczyć w kilku repozytoriach, a każdy inny typ najwyżej w jednym repozytorium. Formularz uruchamia playbooki pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każde repozytorium jest klonowane do podfolderu nazwanego tak jak ono, w [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
-Przełącznik **Używać do konfiguracji?** sprzed wersji 7.8.0 zastępują **Role**, **Kategorie** i **Stałe**, każdy odczytywany z pliku podającego jego klucz; `config.yaml` repozytorium jest nadal odczytywany, jako przestarzały (zobacz [Role, kategorie i stałe](config-as-code.html#roles-categories-and-constants)), a każde ma swoją stronę: [Role](roles.html), [Kategorie](categories.html), [Stałe](constants.html).
+Przełącznik **Używać do konfiguracji?** sprzed wersji 7.8.0 zastępują **Role**, **Kategorie** i **Stałe**, każdy odczytywany z pliku podającego jego klucz; dawny połączony plik repozytorium jest nadal odczytywany, jako przestarzały (zobacz [Role, kategorie i stałe](config-as-code.html#roles-categories-and-constants)), a każde ma swoją stronę: [Role](roles.html), [Kategorie](categories.html), [Stałe](constants.html).
 
 ### Jedno repozytorium na wszystko
 
@@ -74,7 +74,7 @@ Zawartość repozytorium zastępuje odpowiedni folder lokalny; ta tabela podsumo
 
 | Zawartość | Odczytywana z, wygrywa pierwsze dopasowanie |
 |---|---|
-| Role, kategorie, stałe | Każdy klucz osobno: 1. plik podający `controller_roles:`, `controller_categories:` lub `controller_constants:` w repozytorium z tym typem zastosowania <br> 2. `config.yaml` tego repozytorium (przestarzałe) <br> 3. kategorie i stałe: pliki [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) lub [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (od wersji 7.9.0) <br> 4. konfiguracja bazowa: baza danych, gdy konfiguracja jest tam przechowywana ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), w przeciwnym razie [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Role, kategorie, stałe | Każdy klucz osobno: 1. plik podający `controller_roles:`, `controller_categories:` lub `controller_constants:` w repozytorium z tym typem zastosowania <br> 2. dawny połączony plik tego repozytorium (przestarzałe) <br> 3. kategorie i stałe: pliki [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) lub [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (od wersji 7.9.0) <br> 4. konfiguracja bazowa: baza danych, gdy konfiguracja jest tam przechowywana ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), w przeciwnym razie [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Formularze | Każde repozytorium **Formularze** plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) tylko wtedy, gdy nie ma żadnego |
 | Playbooki | Repozytorium **Playbooki**, w przeciwnym razie [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Pliki zmiennych | Folder `vars` pierwszego repozytorium **Formularze**, które go ma, w przeciwnym razie [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

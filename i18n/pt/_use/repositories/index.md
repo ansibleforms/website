@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 56624e4b01c2f1c3a09860dc83c1f571e612b4e3
+translated_from: 8b342e82df2a175fafbbf149ed1d0f1bf152c0c3
 ---
 
 # Repositórios git
@@ -38,7 +38,7 @@ Todos os outros tipos guardam definições, utilizadores ou ligações da aplica
 
 **Formulários**, **Playbooks**, **Workflows** e **Inventários** podem ser marcados em vários repositórios, e cada um dos outros tipos num repositório no máximo. Um formulário executa os playbooks do primeiro repositório de **Playbooks**, a menos que indique o seu com `playbookRepository`. Cada repositório é clonado numa subpasta com o seu nome, dentro de [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
-O interruptor **Usar para a configuração ?** de antes da 7.8.0 é substituído por **Funções**, **Categorias** e **Constantes**, cada um lido do ficheiro que dá a sua chave; o `config.yaml` de um repositório continua a ser lido, como obsoleto (ver [Funções, categorias e constantes](config-as-code.html#roles-categories-and-constants)), e cada um tem uma página: [Funções](roles.html), [Categorias](categories.html), [Constantes](constants.html).
+O interruptor **Usar para a configuração ?** de antes da 7.8.0 é substituído por **Funções**, **Categorias** e **Constantes**, cada um lido do ficheiro que dá a sua chave; o ficheiro combinado de antes de um repositório continua a ser lido, como obsoleto (ver [Funções, categorias e constantes](config-as-code.html#roles-categories-and-constants)), e cada um tem uma página: [Funções](roles.html), [Categorias](categories.html), [Constantes](constants.html).
 
 ### Um repositório para tudo
 
@@ -72,7 +72,7 @@ O conteúdo de um repositório substitui a pasta local correspondente; esta tabe
 
 | Conteúdo | Lido de, prevalece a primeira correspondência |
 |---|---|
-| Funções, categorias, constantes | Cada chave por si: 1. o ficheiro que dá `controller_roles:`, `controller_categories:` ou `controller_constants:` no repositório com esse tipo de utilização <br> 2. o `config.yaml` desse repositório (obsoleto) <br> 3. as categorias e as constantes: os ficheiros de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (a partir da 7.9.0) <br> 4. a configuração de base: a base de dados, quando a configuração é guardada lá ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), senão [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Funções, categorias, constantes | Cada chave por si: 1. o ficheiro que dá `controller_roles:`, `controller_categories:` ou `controller_constants:` no repositório com esse tipo de utilização <br> 2. o ficheiro combinado de antes desse repositório (obsoleto) <br> 3. as categorias e as constantes: os ficheiros de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (a partir da 7.9.0) <br> 4. a configuração de base: a base de dados, quando a configuração é guardada lá ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), senão [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
 | Formulários | Todos os repositórios **Formulários** mais `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) só quando não há nenhum |
 | Playbooks | O repositório **Playbooks**, caso contrário [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Ficheiros de variáveis | A pasta `vars` do primeiro repositório **Formulários** que tenha uma, caso contrário [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
