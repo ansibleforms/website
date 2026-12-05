@@ -3,7 +3,7 @@ layout: default
 title: Formulaires workflow
 parent: "Types de formulaire"
 nav_order: 6
-translated_from: 84ff9fbe71945ce4437cf82034f80a6bfa8b3691
+translated_from: d67e7978e47f81e6736590ff4053ca42b6ed8c69
 ---
 
 # Formulaires workflow

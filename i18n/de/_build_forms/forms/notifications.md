@@ -3,7 +3,7 @@ layout: default
 title: Benachrichtigungen
 parent: "Formulartypen"
 nav_order: 9
-translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
+translated_from: 27d231824e4e58b3afef6f31da6a34f318775c20
 ---
 
 # Benachrichtigungen

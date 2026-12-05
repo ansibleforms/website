@@ -3,7 +3,7 @@ layout: default
 title: Multistep-formulieren
 parent: "Formuliertypen"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 8a3ae1cae7e49e562f37652a34fdb85ff54b6341
 ---
 
 # Multistep-formulieren

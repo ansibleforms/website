@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d6611e66ca05a288ae866f6ec115ad9556d95a99
+translated_from: 85e77a81e3eee739eaef4da34e25cbcabc6034b9
 ---
 
 # 表单类型

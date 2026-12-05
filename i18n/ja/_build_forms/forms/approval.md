@@ -3,7 +3,7 @@ layout: default
 title: 承認ポイント
 parent: "フォームの種類"
 nav_order: 8
-translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
+translated_from: 0583d347d624637ae8f56d0faf7f8a4b7d505cec
 ---
 
 # 承認ポイント

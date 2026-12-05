@@ -3,7 +3,7 @@ layout: default
 title: Ansible 表单
 parent: "表单类型"
 nav_order: 2
-translated_from: 045f139f399e540333f06bdc633ab0210eeab47b
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Ansible 表单

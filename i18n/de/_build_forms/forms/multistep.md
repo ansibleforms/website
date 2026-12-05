@@ -3,7 +3,7 @@ layout: default
 title: Mehrstufige Formulare
 parent: "Formulartypen"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 8a3ae1cae7e49e562f37652a34fdb85ff54b6341
 ---
 
 # Mehrstufige Formulare
