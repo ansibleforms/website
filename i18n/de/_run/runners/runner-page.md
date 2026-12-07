@@ -3,7 +3,7 @@ layout: default
 title: "Runner-Einstellungen"
 parent: Runner
 nav_order: 3
-translated_from: a61d2ea730e99363fa0f59276be9670b8a0e0ad3
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Die Einstellungen eines Runners

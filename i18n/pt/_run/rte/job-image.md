@@ -3,7 +3,7 @@ layout: default
 title: Uma imagem por tarefa
 parent: Ambientes de execução
 nav_order: 5
-translated_from: 73c13711c76b8a49d46e7f970ab86220c4591625
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Uma imagem por tarefa

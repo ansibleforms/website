@@ -3,7 +3,7 @@ layout: default
 title: En el Diseñador
 parent: Entornos de ejecución
 nav_order: 2
-translated_from: ece05abfa421bfd342d8ba24cf12781f93c88ec3
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
 # Entornos de ejecución en el Diseñador
