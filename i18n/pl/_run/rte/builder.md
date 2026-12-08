@@ -23,6 +23,8 @@ Builder RTE to mały, osobny produkt, [ansibleforms/builder](https://github.com/
 
 Wypycha do rejestru, który wskazuje środowisko wykonawcze, jednego z [Połączenia > Rejestry](../registries.html), pod adres tego rejestru i loginem jego poświadczenia. Gdy **Kontrola TLS** rejestru jest wyłączona, wypycha i podpisuje bez sprawdzania certyfikatu rejestru, dla certyfikatu z podpisem własnym.
 
+Wykonuje jedno budowanie naraz, chyba że `BUILDER_MAX_JOBS` pozwala na więcej; pozostałe czekają na wolne miejsce jako uruchomione zadania i kończą się błędem po `RTE_QUEUE_MINUTES` (domyślnie 60). Aby budować równolegle, dodaj buildery albo zwiększ `BUILDER_MAX_JOBS` na hoście z wystarczającym CPU, pamięcią i dyskiem: każde budowanie pobiera swoje obrazy bazowe i instaluje swoje kolekcje i pakiety, a druga architektura działa pod QEMU, znacznie wolniej.
+
 Builder potrzebuje kontrolera ze środowiskami wykonawczymi, AnsibleForms 7.9.0 lub nowszego. Nigdy nie czyta bazy danych kontrolera ani jego repozytoriów i nie uruchamia żadnego playbooka.
 
 ---
@@ -143,6 +145,7 @@ Każde ustawienie to zmienna środowiskowa kontenera buildera; wymagane są tylk
 | `BUILDKIT_HOST` | Inny BuildKit do budowania; puste: własny bez roota |
 | `BUILDKIT_SNAPSHOTTER` | Tylko pod Podmanem bez roota: snapshotter jego buildkitd (`overlayfs`), `native` lub `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Jego spool, pliki jego budowań i pamięć podręczna BuildKit (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | Ile budowań wykonuje naraz (1); więcej wymaga CPU, pamięci i dysku hosta |
 | `HTTPS_PROXY`, `NO_PROXY` | Proxy, przez które łączy się z kontrolerem |
 | `PORT` | Jego `/live` i `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (domyślnie), `warning` lub `error` |
@@ -160,6 +163,7 @@ Log buildera mówi, dlaczego nie może wystartować ani dołączyć; własne bł
 | Połączenie odrzucone z 401 | Jego `RTE_NAME` lub `RTE_TOKEN` to nie nazwa buildera i token jego poświadczenia, albo token dołączenia jest zużyty, wygasł lub został unieważniony |
 | Połączenie odrzucone z 409 | Jego nazwę ma runner, a nie builder: ustaw inne `RTE_NAME` |
 | `waiting for an admin to approve it` | Zatwierdź go w **Ustawienia > Połączenia > Buildery** |
+| Budowanie czeka z `Waiting for a free slot` | Builder wykonuje tyle budowań, ile pozwala `BUILDER_MAX_JOBS` (domyślnie 1): dodaj builder albo zwiększ wartość |
 | Wypychanie mówi `unauthorized` | Użytkownik, hasło lub token poświadczenia rejestru: sprawdza je **Testuj połączenie** na rejestrze |
 | Wypychanie mówi `x509: certificate signed by unknown authority` | Rejestr ma certyfikat z podpisem własnym: wyłącz jego **Kontrolę TLS** |
 | `server gave HTTP response to HTTPS client` | Rejestr odpowiada przez zwykłe http: z rejestrem łączy się tylko przez https |

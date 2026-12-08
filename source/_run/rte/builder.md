@@ -22,6 +22,8 @@ The RTE builder is a small product of its own, [ansibleforms/builder](https://gi
 
 It pushes to the registry the execution environment names, one of [Connections > Registries](../registries.html), with that registry's address and its credential's login. With the registry's **TLS check** off, it pushes and signs without checking the registry's certificate, for a self-signed one.
 
+It runs one build at a time unless `BUILDER_MAX_JOBS` says more; the others wait as running jobs for a free slot, and fail after `RTE_QUEUE_MINUTES` (60 by default). To build in parallel, add builders, or raise `BUILDER_MAX_JOBS` on a host with the CPU, memory and disk for them: each build pulls its base images and installs its collections and packages, and the other architecture runs under QEMU, much slower.
+
 A builder needs a controller with execution environments, AnsibleForms 7.9.0 or later. It never reads the controller's database nor its repositories, and runs no playbook.
 
 ---
@@ -142,6 +144,7 @@ Each setting is an environment variable of the builder's container; only the fir
 | `BUILDKIT_HOST` | Another BuildKit to build with; empty, its own rootless one |
 | `BUILDKIT_SNAPSHOTTER` | Under rootless Podman only: its buildkitd's snapshotter (`overlayfs`), `native` or `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Its spool, its builds' files and BuildKit's cache (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | How many builds it runs at once (1); more need the host's CPU, memory and disk |
 | `HTTPS_PROXY`, `NO_PROXY` | The proxy it dials the controller through |
 | `PORT` | Its `/live` and `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (default), `warning` or `error` |
@@ -159,6 +162,7 @@ The builder's log says why it cannot start or join; a build's own errors are in 
 | A dial refused with 401 | Its `RTE_NAME` or `RTE_TOKEN` is not the builder's name and its credential's token, or the join token is used up, expired or revoked |
 | A dial refused with 409 | A runner, not a builder, has its name: set another `RTE_NAME` |
 | `waiting for an admin to approve it` | Approve it in **Settings > Connections > Builders** |
+| A build waits with `Waiting for a free slot` | The builder runs as many builds as `BUILDER_MAX_JOBS` allows (1 by default): add a builder or raise it |
 | A push says `unauthorized` | The user, password or token of the registry's credential: **Test connection** on the registry checks them |
 | A push says `x509: certificate signed by unknown authority` | The registry has a self-signed certificate: turn its **TLS check** off |
 | `server gave HTTP response to HTTPS client` | The registry answers plain http: a registry is reached over https only |
