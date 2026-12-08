@@ -3,13 +3,13 @@ layout: default
 title: Preferencje
 parent: Twój profil
 nav_order: 2
-translated_from: ae6a2bc7c1da0643569cd61e6df7c41b75418afe
+translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
 ---
 
 # Preferencje
 {: .no_toc }
 
-Język, motyw, strefa czasowa, format daty i powiadomienia na pulpicie
+Język, motyw, daty, szerokość menu i powiadomienia na pulpicie
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,13 +26,26 @@ Widok Preferencje zmienia to, jak AnsibleForms wygląda dla ciebie. Każdy wybó
 | Język | Català, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, 日本語 (japoński), 简体中文 (chiński uproszczony) | flagą w nagłówku |
 | Motyw | Zgodnie z przeglądarką, Jasny, Ciemny lub Kolor (nagłówek w wybranym przez ciebie kolorze) | ikoną słońca w nagłówku |
 | Widok formularzy | Kafelki lub Lista | przyciskiem na stronie Formularze |
+| Szerokość menu | Od 16 do 32 rem | przeciągnięciem krawędzi menu |
 | Strefa czasowa | UTC, strefa tej przeglądarki lub dowolna strefa według nazwy | tylko tutaj |
 | Format daty | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` lub `DD.MM.YYYY` | tylko tutaj |
 | Powiadomienia na pulpicie | Włączone lub wyłączone | tylko tutaj |
 
-Od wersji 7.3.0 widok jest podzielony na karty, każda pod własnym adresem (`/profile/preferences/<tab>`): **Wygląd** (język, motyw i widok formularzy), **Data i godzina** (strefa czasowa i format daty) oraz **Powiadomienia**. Pole wyszukiwania nad nimi wyświetla pasujące ustawienia pod nazwą ich karty. Wybór pozostaje szkicem do kliknięcia **Zapisz**, a opuszczenie widoku z niezapisaną zmianą wywołuje pytanie.
+Od wersji 7.11.0 widok jest podzielony na karty, każda pod własnym adresem (`/profile/preferences/<tab>`): najpierw **Motyw**, potem pozostałe w kolejności alfabetycznej ich tytułów w twoim języku, po polsku **Data i godzina** (strefa czasowa i format daty), **Język**, **Powiadomienia** i **Układ** (widok formularzy i szerokość menu, pod `/profile/preferences/appearance`). Pole wyszukiwania nad nimi wyświetla pasujące ustawienia pod nazwą ich karty. Wybór pozostaje szkicem do kliknięcia **Zapisz**, a opuszczenie widoku z niezapisaną zmianą wywołuje pytanie.
 
 **Zgodnie z przeglądarką** przełącza motyw na jasny lub ciemny tak jak przeglądarka i zmienia się razem z nią. Od wersji 7.3.0 jest to motyw domyślny, chyba że administrator wybierze inny. Najechanie na kolor motywu **Kolor**, tutaj lub w menu motywu w nagłówku, pokazuje podgląd aplikacji w tym kolorze, a poprzedni motyw wraca, gdy wskaźnik opuści paletę; nic się nie zmienia aż do kliknięcia.
+
+---
+
+## Lewe menu
+
+Od wersji 7.11.0 lewe menu Projektanta, Ustawień, Zadań i profilu oraz lista kategorii na stronie formularzy można poszerzać, zwężać i ukrywać.
+
+Przeciągnij prawą krawędź lewego menu, aby nadać mu szerokość od 16 do 32 rem, domyślnie 21 rem: każde lewe menu przyjmuje nową szerokość. Dwukrotne kliknięcie krawędzi przywraca szerokość domyślną.
+
+Przycisk menu, trzy kreski przed logo w nagłówku, ukrywa lewe menu i pokazuje je z powrotem. Po najechaniu jego kreski zmieniają się w strzałkę wskazującą, dokąd kliknięcie przeniesie menu: w lewo, gdy jest widoczne, w prawo, gdy jest ukryte. Przycisk pojawia się tylko na stronach z lewym menu i od szerokości tabletu wzwyż, bo na telefonie menu jest nad stroną.
+
+Szerokość oraz to, czy menu jest ukryte, są zapisywane w tej przeglądarce, tak jak inne preferencje.
 
 ---
 

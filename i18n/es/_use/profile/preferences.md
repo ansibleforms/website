@@ -3,13 +3,13 @@ layout: default
 title: Preferencias
 parent: Tu perfil
 nav_order: 2
-translated_from: ae6a2bc7c1da0643569cd61e6df7c41b75418afe
+translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
 ---
 
 # Preferencias
 {: .no_toc }
 
-Idioma, tema, zona horaria, formato de fecha y notificaciones de escritorio
+Idioma, tema, fechas, ancho del menú y notificaciones de escritorio
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,13 +26,26 @@ La vista Preferencias cambia cómo ves AnsibleForms. Cada elección se guarda en
 | Idioma | Català, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, 日本語 (japonés), 简体中文 (chino simplificado) | la bandera de la cabecera |
 | Tema | Seguir el navegador, Claro, Oscuro o Color (una cabecera del color que elijas) | el icono del sol de la cabecera |
 | Vista de formularios | Mosaicos o Lista | el botón de la página Formularios |
+| Ancho del menú | De 16 a 32 rem | arrastrando el borde de un menú |
 | Zona horaria | UTC, la zona de este navegador o cualquier zona por su nombre | solo aquí |
 | Formato de fecha | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | solo aquí |
 | Notificaciones de escritorio | Activadas o desactivadas | solo aquí |
 
-Desde 7.3.0 la vista está en pestañas, cada una con su propia dirección (`/profile/preferences/<tab>`): **Apariencia** (idioma, tema y vista de formularios), **Fecha y hora** (zona horaria y formato de fecha) y **Notificaciones**. El cuadro de búsqueda de encima lista los ajustes que coinciden bajo el nombre de su pestaña. Una elección es un borrador hasta **Guardar**, y salir de la vista con un cambio sin guardar pide confirmación antes.
+Desde 7.11.0 la vista está en pestañas, cada una con su propia dirección (`/profile/preferences/<tab>`): primero **Tema**, y luego las demás en orden alfabético de su título en tu idioma, en español **Disposición** (vista de formularios y ancho del menú, en `/profile/preferences/appearance`), **Fecha y hora** (zona horaria y formato de fecha), **Idioma** y **Notificaciones**. El cuadro de búsqueda de encima lista los ajustes que coinciden bajo el nombre de su pestaña. Una elección es un borrador hasta **Guardar**, y salir de la vista con un cambio sin guardar pide confirmación antes.
 
 **Seguir el navegador** pasa a claro u oscuro como lo hace el navegador, y cambia con él. Es el tema predeterminado desde 7.3.0, salvo que tu administrador elija otro. Pasar el puntero sobre un color del tema **Color**, aquí o en el menú de temas de la cabecera, previsualiza la aplicación en ese color, y el tema anterior vuelve cuando el puntero sale de la paleta; no cambia nada hasta que haces clic.
+
+---
+
+## Los menús de la izquierda
+
+Desde 7.11.0 los menús de la izquierda del Diseñador, de Configuración, de Trabajos y de tu perfil, y la lista de categorías de la página de formularios, se pueden redimensionar y ocultar.
+
+Arrastra el borde derecho de un menú de la izquierda para dejarlo entre 16 y 32 rem de ancho, 21 rem por defecto: todos los menús de la izquierda toman el nuevo ancho. Un doble clic en el borde vuelve al ancho predeterminado.
+
+El botón del menú, tres líneas antes del logotipo en la cabecera, oculta el menú de la izquierda y lo vuelve a mostrar. Al pasar el puntero, sus líneas se convierten en una flecha que apunta hacia donde un clic lleva el menú: a la izquierda mientras se ve, a la derecha mientras está oculto. El botón solo aparece en las páginas con menú a la izquierda, y desde el ancho de una tableta, ya que en un móvil el menú queda encima de la página.
+
+El ancho, y si el menú está oculto, se guardan en este navegador como las demás preferencias.
 
 ---
 

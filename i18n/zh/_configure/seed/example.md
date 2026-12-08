@@ -3,7 +3,7 @@ layout: default
 title: 示例
 parent: 配置种子
 nav_order: 1
-translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
+translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
 ---
 
 # 示例
@@ -231,6 +231,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -388,7 +389,7 @@ ssh:
 
 | 部分 | 页面 | 键 |
 |---|---|---|
-| `defaults` | **设置 > 外观 > 默认值** | `default_theme`、`default_theme_color`、`default_forms_view`、`default_timezone`、`default_date_format`、`default_language` |
+| `defaults` | **设置 > 外观 > 默认值** | `default_theme`、`default_theme_color`、`default_forms_view`、`default_timezone`、`default_date_format`、`default_language`、`default_menu_width` |
 | `logo`、`icon` | **徽标** 和 **图标** | `logo` 或 `icon`：图像文件的路径，相对于种子文件；`""` 恢复内置的图像 |
 | `name` | **名称** | `app_name` |
 | `links` | **链接** | `header_links`（每项含 `id`、`label`、`url`、`icon`、`newTab`、`parent`）和 `show_designer` |

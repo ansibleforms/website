@@ -6,7 +6,7 @@ description: Tu cuenta, preferencias, contraseña, permisos y tokens de API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # Tu perfil
@@ -49,7 +49,7 @@ Cada tema se describe en su propia página:
 | Página | Qué cubre |
 |---|---|
 | [Cuenta](account.html) | Con quién has iniciado sesión |
-| [Preferencias](preferences.html) | Idioma, tema, zona horaria, formato de fecha y notificaciones de escritorio |
+| [Preferencias](preferences.html) | Idioma, tema, fechas, ancho del menú y notificaciones de escritorio |
 | [Contraseña](password.html) | Cambiar la contraseña de una cuenta local |
 | [Permisos](permissions.html) | Qué te permiten hacer tus roles |
 | [Tokens de API](api-token.html) | Crear un token para scripts y agentes de IA |

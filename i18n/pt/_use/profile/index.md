@@ -6,7 +6,7 @@ description: A sua conta, preferências, palavra-passe, permissões e tokens de 
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # O seu perfil
@@ -49,7 +49,7 @@ Cada tema está descrito na sua própria página:
 | Página | O que abrange |
 |---|---|
 | [Conta](account.html) | Com que utilizador iniciou sessão |
-| [Preferências](preferences.html) | Idioma, tema, fuso horário, formato de data e notificações no ambiente de trabalho |
+| [Preferências](preferences.html) | Idioma, tema, datas, largura do menu e notificações no ambiente de trabalho |
 | [Palavra-passe](password.html) | Alterar a palavra-passe de uma conta local |
 | [Permissões](permissions.html) | O que as suas funções lhe permitem fazer |
 | [Tokens de API](api-token.html) | Criar um token para scripts e agentes de IA |

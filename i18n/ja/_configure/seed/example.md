@@ -3,7 +3,7 @@ layout: default
 title: 例
 parent: 構成シード
 nav_order: 1
-translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
+translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
 ---
 
 # 例
@@ -231,6 +231,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -388,7 +389,7 @@ ssh:
 
 | セクション | ページ | キー |
 |---|---|---|
-| `defaults` | **設定 > 外観 > 既定値** | `default_theme` 、 `default_theme_color` 、 `default_forms_view` 、 `default_timezone` 、 `default_date_format` 、 `default_language` |
+| `defaults` | **設定 > 外観 > 既定値** | `default_theme` 、 `default_theme_color` 、 `default_forms_view` 、 `default_timezone` 、 `default_date_format` 、 `default_language` 、 `default_menu_width` |
 | `logo` 、 `icon` | **ロゴ** と **アイコン** | `logo` または `icon` ：シードファイルからの相対パスで示す画像ファイル。 `""` で同梱のものに戻ります |
 | `name` | **名前** | `app_name` |
 | `links` | **リンク** | `header_links` （それぞれ `id` 、 `label` 、 `url` 、 `icon` 、 `newTab` 、 `parent` ）と `show_designer` |

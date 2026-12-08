@@ -3,7 +3,7 @@ layout: default
 title: Esempio
 parent: Config seed
 nav_order: 1
-translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
+translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
 ---
 
 # Esempio
@@ -231,6 +231,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -388,7 +389,7 @@ Dalla 7.8.0 il seed dichiara anche impostazioni di cui l'app ha una sola copia, 
 
 | Sezione | Pagina | Chiavi |
 |---|---|---|
-| `defaults` | **Impostazioni > Aspetto > Valori predefiniti** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language` |
+| `defaults` | **Impostazioni > Aspetto > Valori predefiniti** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Logo** e **Icona** | `logo` o `icon`: il percorso di un file immagine, relativo al file di seed; `""` ripristina quello incluso |
 | `name` | **Nome** | `app_name` |
 | `links` | **Collegamenti** | `header_links` (ognuno `id`, `label`, `url`, `icon`, `newTab`, `parent`) e `show_designer` |
