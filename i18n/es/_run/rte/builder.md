@@ -23,7 +23,7 @@ El builder RTE es un pequeño producto propio, [ansibleforms/builder](https://gi
 
 Sube la imagen al registro que nombra el entorno de ejecución, uno de [Conexiones > Registros](../registries.html), con la dirección de ese registro y el inicio de sesión de su credencial. Con la **Comprobación TLS** del registro desactivada, sube y firma sin comprobar el certificado del registro, para uno autofirmado.
 
-Ejecuta una construcción a la vez salvo que `BUILDER_MAX_JOBS` diga más; las demás esperan como trabajos en curso a que se libere un hueco, y fallan tras `RTE_QUEUE_MINUTES` (60 por defecto). Para construir en paralelo, añade builders, o sube `BUILDER_MAX_JOBS` en un host con la CPU, la memoria y el disco necesarios: cada construcción descarga sus imágenes base e instala sus colecciones y paquetes, y la otra arquitectura se ejecuta bajo QEMU, mucho más lenta.
+Por defecto ejecuta una compilación a la vez; las demás esperan como trabajos en curso a que se libere un hueco, y fallan tras `RTE_QUEUE_MINUTES` (60 por defecto). Para compilar en paralelo, añade builders, o sube **Máximo de compilaciones simultáneas** en la pestaña **Configuración** del builder (Conexiones > Builders > el builder), en un host con la CPU, la memoria y el disco necesarios: cada compilación descarga sus imágenes base e instala sus colecciones y paquetes, y la otra arquitectura se ejecuta bajo QEMU, mucho más lenta. El campo muestra 1, o el `BUILDER_MAX_JOBS` propio del builder cuando define uno; un número guardado ahí prevalece sobre `BUILDER_MAX_JOBS` y llega al builder al instante, sin reiniciarlo.
 
 Un builder necesita un controlador con entornos de ejecución, AnsibleForms 7.9.0 o posterior. Nunca lee la base de datos del controlador ni sus repositorios, y no ejecuta ningún playbook.
 
@@ -145,7 +145,7 @@ Cada ajuste es una variable de entorno del contenedor del builder; solo las tres
 | `BUILDKIT_HOST` | Otro BuildKit con el que construir; vacío, su propio BuildKit rootless |
 | `BUILDKIT_SNAPSHOTTER` | Solo con Podman rootless: el snapshotter de su buildkitd (`overlayfs`), `native` o `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Su spool, los archivos de sus construcciones y la caché de BuildKit (`/home/node/work`) |
-| `BUILDER_MAX_JOBS` | Cuántas construcciones ejecuta a la vez (1); más piden CPU, memoria y disco del host |
+| `BUILDER_MAX_JOBS` | Cuántas compilaciones ejecuta a la vez (1), mientras **Máximo de compilaciones simultáneas** de su página no se cambie |
 | `HTTPS_PROXY`, `NO_PROXY` | El proxy a través del cual llama al controlador |
 | `PORT` | Su `/live` y su `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (por defecto), `warning` o `error` |
@@ -163,7 +163,7 @@ El log del builder dice por qué no puede arrancar o unirse; los errores propios
 | Una llamada rechazada con 401 | Su `RTE_NAME` o `RTE_TOKEN` no son el nombre del builder y el token de su credencial, o el token de unión está agotado, caducado o revocado |
 | Una llamada rechazada con 409 | Un runner, no un builder, tiene su nombre: define otro `RTE_NAME` |
 | `waiting for an admin to approve it` | Apruébalo en **Configuración > Conexiones > Builders** |
-| Una construcción espera con `Waiting for a free slot` | El builder ejecuta tantas construcciones como permite `BUILDER_MAX_JOBS` (1 por defecto): añade un builder o súbelo |
+| Una compilación espera con `Waiting for a free slot` | El builder ejecuta todas las compilaciones que puede: sube **Máximo de compilaciones simultáneas** en su pestaña **Configuración**, o añade un builder |
 | Una subida dice `unauthorized` | El usuario, la contraseña o el token de la credencial del registro: **Probar conexión** en el registro los comprueba |
 | Una subida dice `x509: certificate signed by unknown authority` | El registro tiene un certificado autofirmado: desactiva su **Comprobación TLS** |
 | `server gave HTTP response to HTTPS client` | El registro responde en http plano: a un registro solo se llega por https |

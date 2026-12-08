@@ -23,7 +23,7 @@ RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.c
 
 它推送到执行环境指定的镜像仓库，即 [连接 > 镜像仓库](../registries.html) 中的一个，使用该镜像仓库的地址和其凭据的登录信息。镜像仓库的 **TLS 检查** 关闭时，它推送和签名时不检查镜像仓库的证书，适用于自签名证书。
 
-除非 `BUILDER_MAX_JOBS` 允许更多，它一次只运行一个构建；其余构建作为运行中的作业等待空闲位置，超过 `RTE_QUEUE_MINUTES`（默认 60）后失败。要并行构建，可以添加构建器，或在 CPU、内存和磁盘充足的主机上调高 `BUILDER_MAX_JOBS`：每个构建都会拉取其基础镜像并安装其集合和软件包，另一种架构在 QEMU 下运行，慢得多。
+默认情况下它一次只运行一个构建；其余构建作为运行中的作业等待空闲位置，超过 `RTE_QUEUE_MINUTES`（默认 60）后失败。要并行构建，可以添加构建器，或在 CPU、内存和磁盘充足的主机上，调高构建器 **设置** 选项卡（连接 > 构建器 > 该构建器）中的 **最大并发构建数**：每个构建都会拉取其基础镜像并安装其集合和软件包，另一种架构在 QEMU 下运行，慢得多。该字段显示 1，或构建器自己设置的 `BUILDER_MAX_JOBS`；在此保存的数字优先于 `BUILDER_MAX_JOBS`，并立即送达构建器，无需重启。
 
 构建器需要支持执行环境的控制器，即 AnsibleForms 7.9.0 或更高版本。它从不读取控制器的数据库和仓库，也不运行任何 playbook。
 
@@ -145,7 +145,7 @@ Helm chart 的构建器模式为每个 release 运行一个构建器：参见 [K
 | `BUILDKIT_HOST` | 用于构建的另一个 BuildKit；为空时使用它自己的 rootless BuildKit |
 | `BUILDKIT_SNAPSHOTTER` | 仅在 rootless Podman 下：其 buildkitd 的快照器（`overlayfs`）、`native` 或 `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | 它的 spool、构建的文件和 BuildKit 的缓存（`/home/node/work`） |
-| `BUILDER_MAX_JOBS` | 同时运行的构建数（1）；更多需要主机的 CPU、内存和磁盘 |
+| `BUILDER_MAX_JOBS` | 同时运行的构建数（1），在其页面的 **最大并发构建数** 保持不变时生效 |
 | `HTTPS_PROXY`、`NO_PROXY` | 它连接控制器时使用的代理 |
 | `PORT` | 它的 `/live` 和 `/ready`（8000） |
 | `LOG_LEVEL` | `debug`、`info`、`notice`（默认）、`warning` 或 `error` |
@@ -163,7 +163,7 @@ Helm chart 的构建器模式为每个 release 运行一个构建器：参见 [K
 | 连接被拒绝，返回 401 | 它的 `RTE_NAME` 或 `RTE_TOKEN` 不是构建器的名称和其凭据的令牌，或加入令牌已用完、过期或被撤销 |
 | 连接被拒绝，返回 409 | 已有一个运行器（而不是构建器）使用了它的名称：请设置另一个 `RTE_NAME` |
 | `waiting for an admin to approve it` | 在 **设置 > 连接 > 构建器** 中批准它 |
-| 构建以 `Waiting for a free slot` 等待 | 构建器运行的构建数以 `BUILDER_MAX_JOBS` 为上限（默认 1）：添加构建器或调高该值 |
+| 构建以 `Waiting for a free slot` 等待 | 构建器已运行它允许的构建数：调高其 **设置** 选项卡中的 **最大并发构建数**，或添加构建器 |
 | 推送显示 `unauthorized` | 镜像仓库凭据的用户、密码或令牌：镜像仓库上的 **测试连接** 会检查它们 |
 | 推送显示 `x509: certificate signed by unknown authority` | 镜像仓库使用自签名证书：关闭其 **TLS 检查** |
 | `server gave HTTP response to HTTPS client` | 镜像仓库以纯 http 应答：镜像仓库只能通过 https 访问 |

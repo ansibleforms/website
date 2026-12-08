@@ -23,7 +23,7 @@ El builder de l'RTE és un petit producte propi, [ansibleforms/builder](https://
 
 Puja la imatge al registre que nomena l'entorn d'execució, un de [Connexions > Registres](../registries.html), amb l'adreça d'aquest registre i l'accés de la seva credencial. Amb la **Comprovació TLS** del registre desactivada, puja i signa sense comprovar el certificat del registre, per a un d'autosignat.
 
-Executa una compilació alhora tret que `BUILDER_MAX_JOBS` en digui més; les altres esperen com a feines en curs que s'alliberi un lloc, i fallen després de `RTE_QUEUE_MINUTES` (60 per defecte). Per compilar en paral·lel, afegeix builders, o augmenta `BUILDER_MAX_JOBS` en un host amb la CPU, la memòria i el disc que calen: cada compilació baixa les seves imatges base i instal·la les seves col·leccions i paquets, i l'altra arquitectura s'executa sota QEMU, molt més lenta.
+Per defecte executa una compilació alhora; les altres esperen com a feines en curs que s'alliberi un lloc, i fallen després de `RTE_QUEUE_MINUTES` (60 per defecte). Per compilar en paral·lel, afegeix builders, o augmenta **Màxim de compilacions simultànies** a la pestanya **Configuració** del builder (Connexions > Builders > el builder), en un host amb la CPU, la memòria i el disc que calen: cada compilació baixa les seves imatges base i instal·la les seves col·leccions i paquets, i l'altra arquitectura s'executa sota QEMU, molt més lenta. El camp mostra 1, o el `BUILDER_MAX_JOBS` propi del builder quan en defineix un; un nombre desat allà preval sobre `BUILDER_MAX_JOBS` i arriba al builder a l'instant, sense reiniciar-lo.
 
 Un builder necessita un controlador amb entorns d'execució, AnsibleForms 7.9.0 o posterior. Mai no llegeix la base de dades del controlador ni els seus repositoris, i no executa cap playbook.
 
@@ -145,7 +145,7 @@ Cada ajust és una variable d'entorn del contenidor del builder; només les tres
 | `BUILDKIT_HOST` | Un altre BuildKit amb què construir; buit, el seu propi sense root |
 | `BUILDKIT_SNAPSHOTTER` | Només amb Podman sense root: el snapshotter del seu buildkitd (`overlayfs`), `native` o `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | El seu spool, els fitxers de les seves compilacions i la memòria cau de BuildKit (`/home/node/work`) |
-| `BUILDER_MAX_JOBS` | Quantes compilacions executa alhora (1); més demanen CPU, memòria i disc del host |
+| `BUILDER_MAX_JOBS` | Quantes compilacions executa alhora (1), mentre **Màxim de compilacions simultànies** de la seva pàgina no es canviï |
 | `HTTPS_PROXY`, `NO_PROXY` | El proxy pel qual truca al controlador |
 | `PORT` | El seu `/live` i `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (per defecte), `warning` o `error` |
@@ -163,7 +163,7 @@ El log del builder diu per què no pot arrencar o unir-se; els errors d'una comp
 | Una trucada rebutjada amb 401 | El seu `RTE_NAME` o `RTE_TOKEN` no és el nom del builder i el token de la seva credencial, o el token d'unió s'ha esgotat, ha caducat o s'ha revocat |
 | Una trucada rebutjada amb 409 | Un runner, no un builder, té el seu nom: defineix un altre `RTE_NAME` |
 | `waiting for an admin to approve it` | Aprova'l a **Configuració > Connexions > Builders** |
-| Una compilació espera amb `Waiting for a free slot` | El builder executa tantes compilacions com permet `BUILDER_MAX_JOBS` (1 per defecte): afegeix un builder o augmenta'l |
+| Una compilació espera amb `Waiting for a free slot` | El builder executa totes les compilacions que pot: augmenta **Màxim de compilacions simultànies** a la seva pestanya **Configuració**, o afegeix un builder |
 | Una pujada diu `unauthorized` | L'usuari, la contrasenya o el token de la credencial del registre: **Prova la connexió** al registre els comprova |
 | Una pujada diu `x509: certificate signed by unknown authority` | El registre té un certificat autosignat: desactiva'n la **Comprovació TLS** |
 | `server gave HTTP response to HTTPS client` | El registre respon per http pla: a un registre només s'hi arriba per https |

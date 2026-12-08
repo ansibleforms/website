@@ -126,7 +126,7 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 | **Secret stores** | HashiCorp Vault en CyberArk, waaruit referenties kunnen worden gelezen. Zie [Secret stores](../secret-stores/). |
 | **Databases** | De databases die formulieren bevragen, elk met zijn referentie. Zie [Databases](../databases.html). |
 | **Runners** | Waar jobs draaien: AnsibleForms-runners voor playbooks, en AWX en dergelijke voor templates. Zie [Runners](../runners.html). |
-| **Builders** | De builders die de images van de uitvoeringsomgevingen bouwen, vanaf 7.9.0. Zie [De RTE-builder](../rte/builder.html). |
+| **Builders** | De builders die de images van de uitvoeringsomgevingen bouwen, vanaf 7.9.0. Zie [De RTE-builder](../rte/builder.html). Het tabblad **Instellingen** van elke builder stelt zijn **Max. gelijktijdige builds** in. |
 | **SSH** | Het sleutelpaar waarmee de app verbinding maakt met git, en de known hosts. Zie [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Meldingen** | SMTP-servers, Slack, Microsoft Teams, Telegram en webhooks. Zie [Meldingskanalen](../notification-channels.html). |
 | **Chat-assistent** | De AI-provider van de chat-assistent. Zie [Chat-assistent](../chat/). |

@@ -126,7 +126,7 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 | **Magatzems de secrets** | HashiCorp Vault i CyberArk, d'on es poden llegir les credencials. Consulta [Magatzems de secrets](../secret-stores/). |
 | **Bases de dades** | Les bases de dades que consulten els formularis, cadascuna amb la seva credencial. Consulta [Bases de dades](../databases.html). |
 | **Runners** | On s'executen les tasques: runners d'AnsibleForms per als playbooks, i AWX i similars per a les plantilles. Consulta [Runners](../runners.html). |
-| **Builders** | Els builders que construeixen les imatges dels entorns d'execució, des de la 7.9.0. Consulta [El builder RTE](../rte/builder.html). |
+| **Builders** | Els builders que construeixen les imatges dels entorns d'execució, des de la 7.9.0. Consulta [El builder RTE](../rte/builder.html). La pestanya **Configuració** de cada builder en defineix el **Màxim de compilacions simultànies**. |
 | **SSH** | El parell de claus amb què l'aplicació es connecta a git, i els amfitrions coneguts. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificacions** | Servidors SMTP, Slack, Microsoft Teams, Telegram i webhooks. Consulta [Canals de notificació](../notification-channels.html). |
 | **Assistent de xat** | El proveïdor d'IA de l'assistent de xat. Consulta [Assistent de xat](../chat/). |

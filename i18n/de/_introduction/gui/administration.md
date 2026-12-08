@@ -126,7 +126,7 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | **Secret Stores** | HashiCorp Vault und CyberArk, aus denen sich Anmeldedaten lesen lassen. Siehe [Secret Stores](../secret-stores/). |
 | **Datenbanken** | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten. Siehe [Datenbanken](../databases.html). |
 | **Runner** | Wo Jobs laufen: AnsibleForms-Runner für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
-| **Builder** | Die Builder, die die Images der Ausführungsumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). |
+| **Builder** | Die Builder, die die Images der Ausführungsumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). Der Tab **Einstellungen** jedes Builders legt seine **Max. gleichzeitige Builds** fest. |
 | **SSH** | Das Schlüsselpaar, mit dem sich die App mit Git verbindet, und die bekannten Hosts. Siehe [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Benachrichtigungen** | SMTP-Server, Slack, Microsoft Teams, Telegram und Webhooks. Siehe [Benachrichtigungskanäle](../notification-channels.html). |
 | **Chat-Assistent** | Der KI-Anbieter des Chat-Assistenten. Siehe [Chat-Assistent](../chat/). |

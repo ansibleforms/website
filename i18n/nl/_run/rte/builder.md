@@ -23,7 +23,7 @@ De RTE-builder is een klein product op zich, [ansibleforms/builder](https://gith
 
 Hij pusht naar de registry die de uitvoeringsomgeving noemt, een van [Verbindingen > Registries](../registries.html), met het adres van die registry en de aanmelding van haar referentie. Met de **TLS-controle** van de registry uit pusht en ondertekent hij zonder het certificaat van de registry te controleren, voor een zelfondertekend certificaat.
 
-Hij draait één build tegelijk, tenzij `BUILDER_MAX_JOBS` meer toestaat; de andere wachten als lopende jobs op een vrije plek, en mislukken na `RTE_QUEUE_MINUTES` (standaard 60). Om parallel te bouwen, voeg builders toe, of verhoog `BUILDER_MAX_JOBS` op een host met genoeg CPU, geheugen en schijf: elke build haalt zijn basisimages op en installeert zijn collecties en pakketten, en de andere architectuur draait onder QEMU, veel trager.
+Standaard draait hij één build tegelijk; de andere wachten als lopende jobs op een vrije plek, en mislukken na `RTE_QUEUE_MINUTES` (standaard 60). Om parallel te bouwen, voeg builders toe, of verhoog **Max. gelijktijdige builds** op het tabblad **Instellingen** van de builder (Verbindingen > Builders > de builder), op een host met genoeg CPU, geheugen en schijf: elke build haalt zijn basisimages op en installeert zijn collecties en pakketten, en de andere architectuur draait onder QEMU, veel trager. Het veld toont 1, of de eigen `BUILDER_MAX_JOBS` van de builder als hij er een zet; een daar opgeslagen getal gaat voor `BUILDER_MAX_JOBS` en bereikt de builder meteen, zonder herstart.
 
 Een builder vraagt een controller met uitvoeringsomgevingen, AnsibleForms 7.9.0 of later. Hij leest nooit de database of de repositories van de controller, en draait geen playbook.
 
@@ -145,7 +145,7 @@ Elke instelling is een omgevingsvariabele van de container van de builder; allee
 | `BUILDKIT_HOST` | Een andere BuildKit om mee te bouwen; leeg: zijn eigen rootless BuildKit |
 | `BUILDKIT_SNAPSHOTTER` | Alleen onder rootless Podman: de snapshotter van zijn buildkitd (`overlayfs`), `native` of `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Zijn spool, de bestanden van zijn builds en de cache van BuildKit (`/home/node/work`) |
-| `BUILDER_MAX_JOBS` | Hoeveel builds hij tegelijk draait (1); meer vragen CPU, geheugen en schijf van de host |
+| `BUILDER_MAX_JOBS` | Hoeveel builds hij tegelijk draait (1), zolang **Max. gelijktijdige builds** op zijn pagina ongewijzigd blijft |
 | `HTTPS_PROXY`, `NO_PROXY` | De proxy waarlangs hij de controller belt |
 | `PORT` | Zijn `/live` en `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (standaard), `warning` of `error` |
@@ -163,7 +163,7 @@ Het log van de builder zegt waarom hij niet kan starten of lid worden; de eigen 
 | Een verbinding geweigerd met 401 | Zijn `RTE_NAME` of `RTE_TOKEN` is niet de naam van de builder en het token van zijn referentie, of het jointoken is op, verlopen of ingetrokken |
 | Een verbinding geweigerd met 409 | Een runner, geen builder, heeft zijn naam: zet een andere `RTE_NAME` |
 | `waiting for an admin to approve it` | Keur hem goed in **Instellingen > Verbindingen > Builders** |
-| Een build wacht met `Waiting for a free slot` | De builder draait zoveel builds als `BUILDER_MAX_JOBS` toestaat (standaard 1): voeg een builder toe of verhoog het |
+| Een build wacht met `Waiting for a free slot` | De builder draait zoveel builds als hij mag: verhoog **Max. gelijktijdige builds** op zijn tabblad **Instellingen**, of voeg een builder toe |
 | Een push zegt `unauthorized` | De gebruiker, het wachtwoord of het token van de referentie van de registry: **Verbinding testen** op de registry controleert ze |
 | Een push zegt `x509: certificate signed by unknown authority` | De registry heeft een zelfondertekend certificaat: zet haar **TLS-controle** uit |
 | `server gave HTTP response to HTTPS client` | De registry antwoordt via gewone http: een registry wordt alleen via https bereikt |
