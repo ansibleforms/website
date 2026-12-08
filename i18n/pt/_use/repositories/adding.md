@@ -3,7 +3,7 @@ layout: default
 title: Adicionar um repositório
 parent: Repositórios git
 nav_order: 1
-translated_from: 070d50f4a7e0323d81006ce2a51dbba7b6118d14
+translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
 ---
 
 # Adicionar um repositório
@@ -29,6 +29,8 @@ A lista mostra **Ativado** (a partir da 7.9.0), o **Nome**, o **Ramo**, a **Head
 |---|---|
 | **Pull** | O último clone, pull ou reposição: **Em execução** enquanto o git trabalha, e depois **Bem-sucedido** ou **Falhado**; um traço antes do primeiro |
 | **Push** | **Falhado** quando o último push falhou; **Alterações pendentes** quando há alterações guardadas aqui, pelo designer, ainda não enviadas para o remoto; **Bem-sucedido** quando nada está à espera; um traço antes do primeiro push |
+
+A partir da 7.12.0 um repositório cujo último pull ou push falhou também conta no [sino](../jobs/#the-bell) do cabeçalho, até o seguinte ser bem-sucedido.
 
 **Bem-sucedido** na coluna Push só significa que nada está à espera de ser enviado: o remoto pode ainda ter commits mais recentes que um pull traz. O menu de cada linha contém estas ações:
 

@@ -3,7 +3,7 @@ layout: default
 title: Job
 parent: API REST
 nav_order: 2
-translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
+translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
 ---
 
 # Job
@@ -135,7 +135,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 Un utente vede i propri job e i job che attendono un'approvazione che uno dei suoi ruoli può dare. Un admin, o un ruolo con l'opzione `showAllJobLogs` o `manageAllJobs`, vede tutti i job. Un record contiene il riepilogo del job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leggi il job stesso per le sue extravars e il suo output.
 
-`GET /api/v2/job/approvals` risponde con un numero: quanti job attendono un'approvazione che l'utente può dare.
+`GET /api/v2/job/approvals` risponde con un numero: quanti job attendono un'approvazione che l'utente può dare. Dalla 7.12.0 anche `GET /api/v2/job/paused` risponde con un numero: quanti job in pausa l'utente vede sotto **Job > In pausa**.
 
 ---
 

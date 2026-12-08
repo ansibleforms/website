@@ -87,7 +87,7 @@ A runner named after one the controller knows already, but with another token, i
 
 ## Approving a runner
 
-The runners waiting for approval leave the list of **Connections > Runners** for an orange notice above it, such as **2 Runners are waiting for approval**, with a line per runner: its name, host, IP address, mode, address and fingerprint. The header bell counts them, for the users who can see the runners (see [the bell](../jobs/#the-jobs-page)). A click on the notice opens the **Review approval** dialog for each runner in turn; a click on a name opens that one alone. Its page shows the same facts in a yellow box, **This runner asked to join**. Check that it is one you started before you approve it:
+The runners waiting for approval leave the list of **Connections > Runners** for an orange notice above it, such as **2 Runners are waiting for approval**, with a line per runner: its name, host, IP address, mode, address and fingerprint. The header's [bell](../jobs/#the-bell) counts them, for the users who can see the runners. A click on the notice opens the **Review approval** dialog for each runner in turn; a click on a name opens that one alone. Its page shows the same facts in a yellow box, **This runner asked to join**. Check that it is one you started before you approve it:
 
 | Field | What it shows |
 |---|---|

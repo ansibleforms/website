@@ -3,7 +3,7 @@ layout: default
 title: Trabajos
 parent: API REST
 nav_order: 2
-translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
+translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
 ---
 
 # Trabajos
@@ -135,7 +135,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 Un usuario ve sus propios trabajos y los trabajos que esperan una aprobación que puede dar alguno de sus roles. Un administrador, o un rol con la opción `showAllJobLogs` o `manageAllJobs`, ve todos los trabajos. Un registro contiene el resumen del trabajo (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lee el propio trabajo para obtener sus extravars y su salida.
 
-`GET /api/v2/job/approvals` responde con un número: cuántos trabajos esperan una aprobación que puede dar el usuario.
+`GET /api/v2/job/approvals` responde con un número: cuántos trabajos esperan una aprobación que puede dar el usuario. Desde 7.12.0 `GET /api/v2/job/paused` también responde con un número: cuántos trabajos en pausa ve el usuario en **Trabajos > En pausa**.
 
 ---
 

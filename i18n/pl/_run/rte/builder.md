@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Środowiska wykonawcze
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # Builder RTE
@@ -50,6 +50,8 @@ Kontroler wpuszcza builder na jeden z trzech sposobów, tak jak [Runner](../runn
 | Najpierw dodany | Otwórz **Ustawienia > Połączenia > Buildery** i kliknij **Nowy**: nadaj mu nazwę i poświadczenie tokenu RTE (**Dodaj poświadczenie** pod listą tworzy je, z tokenem o co najmniej 16 znakach). Uruchom builder z tą nazwą jako `RTE_NAME` i tokenem poświadczenia jako `RTE_TOKEN`: łączy się od razu |
 | Zatwierdzony przez admina | Uruchomiony z nazwą i własnym tokenem builder prosi o dołączenie i czeka. Admin zatwierdza go w powiadomieniu nad listą w **Buildery**, po sprawdzeniu, że pokazany odcisk jest tym, który wypisał instalator |
 | Tokenem dołączenia | [Token dołączenia](../runners/list.html#join-tokens), utworzony przez `POST /api/v2/runner/jointoken` (`maxUses: 1` dla jednego buildera), podany jako `RTE_JOIN_TOKEN`: zatwierdza builder za pierwszym razem. Potem loguje się on własnym `RTE_TOKEN` |
+
+Od wersji 7.12.0 buildery czekające na zatwierdzenie liczą się też w [dzwonku](../jobs/#the-bell) w nagłówku, dla użytkowników, którzy je widzą.
 
 Po zatwierdzeniu builder loguje się własnym `RTE_TOKEN`, który kontroler trzyma w jego poświadczeniu: zachowaj ten token przy builderze.
 

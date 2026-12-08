@@ -3,7 +3,7 @@ layout: default
 title: Jobs
 parent: REST API
 nav_order: 2
-translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
+translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
 ---
 
 # Jobs
@@ -135,7 +135,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 Een gebruiker ziet zijn eigen jobs en de jobs die wachten op een goedkeuring die een van zijn rollen mag geven. Een beheerder, of een rol met de optie `showAllJobLogs` of `manageAllJobs`, ziet elke job. Een record bevat de samenvatting van de job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lees de job zelf voor de extravars en de uitvoer.
 
-`GET /api/v2/job/approvals` antwoordt met een getal: hoeveel jobs wachten op een goedkeuring die de gebruiker mag geven.
+`GET /api/v2/job/approvals` antwoordt met een getal: hoeveel jobs wachten op een goedkeuring die de gebruiker mag geven. Vanaf 7.12.0 antwoordt `GET /api/v2/job/paused` ook met een getal: hoeveel gepauzeerde jobs de gebruiker onder **Jobs > Gepauzeerd** ziet.
 
 ---
 

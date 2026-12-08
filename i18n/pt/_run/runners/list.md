@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 9f6a3cdf6969efc5281815990e6800f8ccefbede
+translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
 ---
 
 # Adicionar um runner
@@ -88,7 +88,7 @@ Um runner com o nome de um que o controlador já conhece, mas com outro token, �
 
 ## Aprovar um runner
 
-Os runners a aguardar aprovação saem da lista de **Ligações > Runners** para um aviso laranja acima dela, como **2 Runners aguardam aprovação**, com uma linha por runner: o seu nome, host, endereço IP, modo, endereço e impressão digital. O sino do cabeçalho conta-os, para os utilizadores que podem ver os runners (consulte [o sino](../jobs/#the-jobs-page)). Um clique no aviso abre a caixa de diálogo **Rever aprovação** para cada runner, um após o outro; um clique num nome abre só esse. A sua página mostra os mesmos factos numa caixa amarela, **Este runner pediu para aderir**. Verifique que é um que você arrancou antes de o aprovar:
+Os runners a aguardar aprovação saem da lista de **Ligações > Runners** para um aviso laranja acima dela, como **2 Runners aguardam aprovação**, com uma linha por runner: o seu nome, host, endereço IP, modo, endereço e impressão digital. O sino do cabeçalho conta-os, para os utilizadores que podem ver os runners (consulte [o sino](../jobs/#the-bell)). Um clique no aviso abre a caixa de diálogo **Rever aprovação** para cada runner, um após o outro; um clique num nome abre só esse. A sua página mostra os mesmos factos numa caixa amarela, **Este runner pediu para aderir**. Verifique que é um que você arrancou antes de o aprovar:
 
 | Campo | O que mostra |
 |---|---|
