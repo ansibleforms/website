@@ -23,6 +23,8 @@ Der RTE-Builder ist ein kleines eigenes Produkt, [ansibleforms/builder](https://
 
 Er pusht in die Registry, die die Ausführungsumgebung nennt, eine aus [Verbindungen > Registries](../registries.html), mit der Adresse dieser Registry und dem Login ihrer Anmeldedaten. Mit ausgeschalteter **TLS-Prüfung** der Registry pusht und signiert er, ohne das Zertifikat der Registry zu prüfen, für ein selbstsigniertes.
 
+Standardmäßig führt er einen Build nach dem anderen aus; die übrigen warten als laufende Jobs auf einen freien Platz und schlagen nach `RTE_QUEUE_MINUTES` (standardmäßig 60) fehl. Für parallele Builds fügen Sie Builder hinzu, oder erhöhen Sie **Max. gleichzeitige Builds** im Tab **Einstellungen** des Builders (Verbindungen > Builder > der Builder), auf einem Host mit genug CPU, Speicher und Platte: Jeder Build lädt seine Basis-Images und installiert seine Collections und Pakete, und die andere Architektur läuft unter QEMU, viel langsamer. Das Feld zeigt 1, oder das eigene `BUILDER_MAX_JOBS` des Builders, wenn er eines setzt; eine dort gespeicherte Zahl hat Vorrang vor `BUILDER_MAX_JOBS` und erreicht den Builder sofort, ohne Neustart.
+
 Ein Builder braucht einen Controller mit Ausführungsumgebungen, AnsibleForms 7.9.0 oder neuer. Er liest weder die Datenbank noch die Repositories des Controllers und führt kein Playbook aus.
 
 ---
@@ -143,6 +145,7 @@ Jede Einstellung ist eine Umgebungsvariable des Builder-Containers; nur die erst
 | `BUILDKIT_HOST` | Ein anderes BuildKit zum Bauen; leer: sein eigenes rootless BuildKit |
 | `BUILDKIT_SNAPSHOTTER` | Nur unter rootless Podman: der Snapshotter seines buildkitd (`overlayfs`), `native` oder `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Sein Spool, die Dateien seiner Builds und der Cache von BuildKit (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | Wie viele Builds er gleichzeitig ausführt (1), solange **Max. gleichzeitige Builds** auf seiner Seite unverändert bleibt |
 | `HTTPS_PROXY`, `NO_PROXY` | Der Proxy, über den er sich zum Controller verbindet |
 | `PORT` | Sein `/live` und `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (Standard), `warning` oder `error` |
@@ -160,6 +163,7 @@ Das Log des Builders sagt, warum er nicht starten oder beitreten kann; die Fehle
 | Eine Verbindung mit 401 abgewiesen | Sein `RTE_NAME` oder `RTE_TOKEN` ist nicht der Name des Builders und das Token seiner Anmeldedaten, oder das Beitrittstoken ist aufgebraucht, abgelaufen oder widerrufen |
 | Eine Verbindung mit 409 abgewiesen | Ein Runner, kein Builder, trägt seinen Namen: Setzen Sie einen anderen `RTE_NAME` |
 | `waiting for an admin to approve it` | Geben Sie ihn unter **Einstellungen > Verbindungen > Builder** frei |
+| Ein Build wartet mit `Waiting for a free slot` | Der Builder führt so viele Builds aus, wie er darf: erhöhen Sie **Max. gleichzeitige Builds** im Tab **Einstellungen**, oder fügen Sie einen Builder hinzu |
 | Ein Push meldet `unauthorized` | Benutzer, Passwort oder Token der Anmeldedaten der Registry: **Verbindung testen** auf der Registry prüft sie |
 | Ein Push meldet `x509: certificate signed by unknown authority` | Die Registry hat ein selbstsigniertes Zertifikat: Schalten Sie ihre **TLS-Prüfung** aus |
 | `server gave HTTP response to HTTPS client` | Die Registry antwortet über reines http: Eine Registry wird nur über https erreicht |
