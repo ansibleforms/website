@@ -3,7 +3,7 @@ layout: default
 title: Pobieranie zmian
 parent: Repozytoria git
 nav_order: 3
-translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
+translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
 ---
 
 # Pobieranie zmian
@@ -28,6 +28,8 @@ Pull repozytorium jest wykonywany według jego harmonogramu, przy starcie, ze st
 | Strona ustawień | **Pull** w menu wiersza lub **Pull wszystkich** nad listą (obok, od wersji 7.7.0, **Push wszystkich** wykonuje push każdego repozytorium ze zmianami, które nie zostały jeszcze wypchnięte) |
 | Projektant | **Wczytaj (repozytorium)**, przycisk Wczytaj ponownie w Formularzach, Kategoriach i Stałych, który wykonuje pull repozytoriów formularzy i przeładowuje projektant; przejęcie blokady projektanta również najpierw wykonuje pull każdego repozytorium formularzy |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` lub `showConnectionsSettings`) lub `POST /api/v2/forms-repos/pull/<name>` (zobacz niżej) |
+
+Od wersji 7.12.0 repozytorium, którego ostatni pull się nie powiódł, liczy się w [dzwonku](../jobs/#the-bell) w nagłówku, aż pull się powiedzie.
 
 ### Pull z potoku lub webhooka
 

@@ -3,7 +3,7 @@ layout: default
 title: 作业
 parent: REST API
 nav_order: 2
-translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
+translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
 ---
 
 # 作业
@@ -135,7 +135,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 用户可以看到自己的作业，以及等待其某个角色可给予的批准的作业。管理员，或带有 `showAllJobLogs` 或 `manageAllJobs` 选项的角色，可以看到所有作业。每条记录包含作业的摘要（`id`、`form`、`status`、`start`、`end`、`user`、`runner` 等）；要获取 extravars 和输出，请读取作业本身。
 
-`GET /api/v2/job/approvals` 返回一个数字：有多少个作业在等待该用户可给予的批准。
+`GET /api/v2/job/approvals` 返回一个数字：有多少个作业在等待该用户可给予的批准。从 7.12.0 起，`GET /api/v2/job/paused` 也返回一个数字：该用户在**作业 > 已暂停**下看到的已暂停作业数量。
 
 ---
 

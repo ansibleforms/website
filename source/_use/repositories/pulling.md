@@ -28,6 +28,8 @@ A repository is pulled on its schedule, at start, from the page, or through the 
 | Designer | **Load (repository)**, the Reload button of the Forms, Categories and Constants, which pulls the forms repositories and reloads the designer; taking the designer lock pulls every forms repository first too |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` or `showConnectionsSettings`) or `POST /api/v2/forms-repos/pull/<name>` (see below) |
 
+From 7.12.0 a repository whose last pull failed counts in the header's [bell](../jobs/#the-bell) until a pull succeeds.
+
 ### Pull from a pipeline or a webhook
 
 AnsibleForms has no dedicated webhook receiver, but a CI job or a git server webhook can call the pull endpoint.

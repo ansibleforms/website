@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 9f6a3cdf6969efc5281815990e6800f8ccefbede
+translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
 ---
 
 # Afegir un runner
@@ -88,7 +88,7 @@ Un runner amb el nom d'un que el controlador ja coneix, però amb un altre token
 
 ## Aprovar un runner
 
-Els runners pendents d'aprovació surten de la llista de **Connexions > Runners** i passen a un avís taronja damunt seu, com ara **2 Runners esperen aprovació**, amb una línia per runner: el seu nom, host, adreça IP, mode, adreça i empremta. La campana de la capçalera els compta, per als usuaris que poden veure els runners (vegeu [la campana](../jobs/#the-jobs-page)). Un clic a l'avís obre el diàleg **Revisar l'aprovació** per a cada runner, un rere l'altre; un clic en un nom obre només aquell. La seva pàgina mostra les mateixes dades en un requadre groc, **Aquest runner ha demanat unir-se**. Comprova que és un que has iniciat tu abans d'aprovar-lo:
+Els runners pendents d'aprovació surten de la llista de **Connexions > Runners** i passen a un avís taronja damunt seu, com ara **2 Runners esperen aprovació**, amb una línia per runner: el seu nom, host, adreça IP, mode, adreça i empremta. La campana de la capçalera els compta, per als usuaris que poden veure els runners (vegeu [la campana](../jobs/#the-bell)). Un clic a l'avís obre el diàleg **Revisar l'aprovació** per a cada runner, un rere l'altre; un clic en un nom obre només aquell. La seva pàgina mostra les mateixes dades en un requadre groc, **Aquest runner ha demanat unir-se**. Comprova que és un que has iniciat tu abans d'aprovar-lo:
 
 | Camp | Què mostra |
 |---|---|

@@ -3,7 +3,7 @@ layout: default
 title: Ajouter un dépôt
 parent: Dépôts git
 nav_order: 1
-translated_from: 070d50f4a7e0323d81006ce2a51dbba7b6118d14
+translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
 ---
 
 # Ajouter un dépôt
@@ -29,6 +29,8 @@ La liste affiche **Activé** (depuis la 7.9.0), le **Nom**, la **Branche**, le *
 |---|---|
 | **Pull** | Le dernier clonage, pull ou réinitialisation : **En cours** pendant que git travaille, puis **Réussi** ou **Échoué** ; un tiret avant le premier |
 | **Push** | **Échoué** quand le dernier push a échoué ; **Modifications en attente** quand des modifications enregistrées ici, par le concepteur, ne sont pas encore poussées vers le dépôt distant ; **Réussi** quand rien n'attend ; un tiret avant le premier push |
+
+Depuis la 7.12.0, un dépôt dont le dernier pull ou push a échoué compte aussi dans la [cloche](../jobs/#the-bell) de l'en-tête, jusqu'au suivant réussi.
 
 **Réussi** dans la colonne Push signifie seulement que rien n'attend d'être poussé : le dépôt distant peut encore contenir des commits plus récents qu'un pull rapatrie. Le menu de chaque ligne contient ces actions :
 

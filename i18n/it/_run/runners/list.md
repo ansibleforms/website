@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 9f6a3cdf6969efc5281815990e6800f8ccefbede
+translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
 ---
 
 # Aggiungere un runner
@@ -88,7 +88,7 @@ Un runner che porta il nome di uno che il controller conosce già, ma con un alt
 
 ## Approvare un runner
 
-I runner in attesa di approvazione lasciano la lista di **Connessioni > Runner** per un avviso arancione sopra di essa, come **2 Runner attendono l'approvazione**, con una riga per runner: il suo nome, host, indirizzo IP, modalità, indirizzo e impronta. La campanella dell'intestazione li conta, per gli utenti che possono vedere i runner (vedi [la campanella](../jobs/#the-jobs-page)). Un clic sull'avviso apre la finestra **Esamina approvazione** per ogni runner a turno; un clic su un nome apre solo quello. La sua pagina mostra gli stessi dati in un riquadro giallo, **Questo runner ha chiesto di unirsi**. Verifica che sia uno che hai avviato tu prima di approvarlo:
+I runner in attesa di approvazione lasciano la lista di **Connessioni > Runner** per un avviso arancione sopra di essa, come **2 Runner attendono l'approvazione**, con una riga per runner: il suo nome, host, indirizzo IP, modalità, indirizzo e impronta. La campanella dell'intestazione li conta, per gli utenti che possono vedere i runner (vedi [la campanella](../jobs/#the-bell)). Un clic sull'avviso apre la finestra **Esamina approvazione** per ogni runner a turno; un clic su un nome apre solo quello. La sua pagina mostra gli stessi dati in un riquadro giallo, **Questo runner ha chiesto di unirsi**. Verifica che sia uno che hai avviato tu prima di approvarlo:
 
 | Campo | Cosa mostra |
 |---|---|

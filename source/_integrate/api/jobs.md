@@ -134,7 +134,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 A user sees their own jobs and the jobs that wait for an approval one of their roles may give. An admin, or a role with the `showAllJobLogs` or `manageAllJobs` option, sees every job. A record holds the job's summary (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); read the job itself for its extravars and output.
 
-`GET /api/v2/job/approvals` answers with a number: how many jobs wait for an approval the user may give.
+`GET /api/v2/job/approvals` answers with a number: how many jobs wait for an approval the user may give. From 7.12.0 `GET /api/v2/job/paused` answers with a number too: how many paused jobs the user sees under **Jobs > Paused**.
 
 ---
 

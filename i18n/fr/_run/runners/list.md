@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 9f6a3cdf6969efc5281815990e6800f8ccefbede
+translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
 ---
 
 # Ajouter un runner
@@ -88,7 +88,7 @@ Un runner nommé d'après un runner que le contrôleur connaît déjà, mais ave
 
 ## Approuver un runner
 
-Les runners en attente d'approbation quittent la liste de **Connexions > Runners** pour un avis orange au-dessus d'elle, comme **2 Runners attendent l'approbation**, avec une ligne par runner : son nom, son hôte, son adresse IP, son mode, son adresse et son empreinte. La cloche de l'en-tête les compte, pour les utilisateurs qui peuvent voir les runners (voir [la cloche](../jobs/#the-jobs-page)). Un clic sur l'avis ouvre la boîte de dialogue **Examiner l'approbation** pour chaque runner tour à tour ; un clic sur un nom n'ouvre que celui-là. Sa page montre les mêmes informations dans un encadré jaune, **Ce runner demande à rejoindre**. Vérifiez que c'est bien un runner que vous avez démarré avant de l'approuver :
+Les runners en attente d'approbation quittent la liste de **Connexions > Runners** pour un avis orange au-dessus d'elle, comme **2 Runners attendent l'approbation**, avec une ligne par runner : son nom, son hôte, son adresse IP, son mode, son adresse et son empreinte. La cloche de l'en-tête les compte, pour les utilisateurs qui peuvent voir les runners (voir [la cloche](../jobs/#the-bell)). Un clic sur l'avis ouvre la boîte de dialogue **Examiner l'approbation** pour chaque runner tour à tour ; un clic sur un nom n'ouvre que celui-là. Sa page montre les mêmes informations dans un encadré jaune, **Ce runner demande à rejoindre**. Vérifiez que c'est bien un runner que vous avez démarré avant de l'approuver :
 
 | Champ | Ce qu'il montre |
 |---|---|

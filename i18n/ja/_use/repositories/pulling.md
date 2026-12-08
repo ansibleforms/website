@@ -3,7 +3,7 @@ layout: default
 title: 変更のプル
 parent: Git リポジトリ
 nav_order: 3
-translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
+translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
 ---
 
 # 変更のプル
@@ -28,6 +28,8 @@ translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 | 設定ページ | 行メニューの **プル** 、または一覧の上の **すべてプル** (7.7.0 からはその横の **すべてプッシュ** で、まだプッシュしていない変更があるリポジトリをすべてプッシュします) |
 | デザイナー | **読み込み (リポジトリ)** 。フォーム、カテゴリ、定数の再読み込みボタンで、フォームリポジトリをプルしてデザイナーを再読み込みします。デザイナーのロックを取得したときにも、先にすべてのフォームリポジトリがプルされます |
 | API | `POST /api/v2/repository/<name>/pull` ( `showSettings` または `showConnectionsSettings` ) または `POST /api/v2/forms-repos/pull/<name>` (下記参照) |
+
+7.12.0 からは、前回のプルが失敗したリポジトリは、プルが成功するまでヘッダーの [ベル](../jobs/#the-bell) で数えられます。
 
 ### パイプラインや Webhook からプルする
 

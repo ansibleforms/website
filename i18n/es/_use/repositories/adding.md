@@ -3,7 +3,7 @@ layout: default
 title: Añadir un repositorio
 parent: Repositorios git
 nav_order: 1
-translated_from: 070d50f4a7e0323d81006ce2a51dbba7b6118d14
+translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
 ---
 
 # Añadir un repositorio
@@ -29,6 +29,8 @@ La lista muestra **Habilitado** (desde la 7.9.0), **Nombre**, **Rama**, **Cabeza
 |---|---|
 | **Pull** | El último clone, pull o reset: **En ejecución** mientras git trabaja, luego **Correcto** o **Fallido**; un guion antes del primero |
 | **Push** | **Fallido** cuando el último push falló; **Cambios pendientes** cuando los cambios guardados aquí, por el diseñador, aún no se han enviado al remoto; **Correcto** cuando no hay nada pendiente; un guion antes del primer push |
+
+Desde 7.12.0 un repositorio cuyo último pull o push falló también cuenta en la [campana](../jobs/#the-bell) de la cabecera, hasta que el siguiente funcione.
 
 **Correcto** en la columna Push solo significa que no hay nada pendiente de enviar: el remoto puede tener aún commits más recientes que trae un pull. El menú de cada fila contiene estas acciones:
 
