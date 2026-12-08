@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Administration
@@ -87,7 +87,7 @@ L'aspect de l'instance pour tout le monde, et les messages qu'elle affiche.
 
 | Page | À quoi elle sert |
 |---|---|
-| **Valeurs par défaut** | Le thème, la langue, l'affichage des formulaires, le fuseau horaire et le format de date des utilisateurs qui n'en ont choisi aucun. Voir [Valeurs par défaut](../appearance/defaults.html). |
+| **Valeurs par défaut** | Le thème, la langue, l'affichage des formulaires, le fuseau horaire, le format de date et la largeur du menu des utilisateurs qui n'en ont choisi aucun. Voir [Valeurs par défaut](../appearance/defaults.html). |
 | **Nom** | Le nom dans l'onglet du navigateur et sur la page de connexion. Voir [Nom](../appearance/name.html). |
 | **Logo** | Votre propre logo dans l'en-tête. Voir [Logo](../appearance/logo.html). |
 | **Icône** | Votre propre icône dans l'onglet du navigateur. Voir [Icône](../appearance/icon.html). |

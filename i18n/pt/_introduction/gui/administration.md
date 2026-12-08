@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Administração
@@ -87,7 +87,7 @@ O aspeto da instância para toda a gente, e as mensagens que mostra.
 
 | Página | Para que serve |
 |---|---|
-| **Predefinições** | O tema, o idioma, a vista dos formulários, o fuso horário e o formato de data dos utilizadores que não escolheram nenhum. Consulte [Predefinições](../appearance/defaults.html). |
+| **Predefinições** | O tema, o idioma, a vista dos formulários, o fuso horário, o formato de data e a largura do menu dos utilizadores que não escolheram nenhum. Consulte [Predefinições](../appearance/defaults.html). |
 | **Nome** | O nome no separador do navegador e na página de início de sessão. Consulte [Nome](../appearance/name.html). |
 | **Logótipo** | O seu próprio logótipo no cabeçalho. Consulte [Logótipo](../appearance/logo.html). |
 | **Ícone** | O seu próprio ícone no separador do navegador. Consulte [Ícone](../appearance/icon.html). |

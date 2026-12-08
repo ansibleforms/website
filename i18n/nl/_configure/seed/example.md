@@ -3,7 +3,7 @@ layout: default
 title: Voorbeeld
 parent: Configuratie-seed
 nav_order: 1
-translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
+translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
 ---
 
 # Voorbeeld
@@ -231,6 +231,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -388,7 +389,7 @@ Sinds 7.8.0 declareert de seed ook instellingen waarvan de app er één heeft, e
 
 | Sectie | Pagina | Sleutels |
 |---|---|---|
-| `defaults` | **Instellingen > Uiterlijk > Standaardwaarden** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language` |
+| `defaults` | **Instellingen > Uiterlijk > Standaardwaarden** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Logo** en **Pictogram** | `logo` of `icon`: het pad van een afbeeldingsbestand, relatief ten opzichte van het seedbestand; `""` zet het meegeleverde terug |
 | `name` | **Naam** | `app_name` |
 | `links` | **Links** | `header_links` (elk `id`, `label`, `url`, `icon`, `newTab`, `parent`) en `show_designer` |

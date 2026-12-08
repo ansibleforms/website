@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # 管理
@@ -87,7 +87,7 @@ translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 
 | ページ | 用途 |
 |---|---|
-| **既定値** | 何も選んでいないユーザーのテーマ、言語、フォームの表示、タイムゾーン、日付の形式。 [既定値](../appearance/defaults.html) を参照してください。 |
+| **既定値** | 何も選んでいないユーザーのテーマ、言語、フォームの表示、タイムゾーン、日付の形式、メニュー幅。 [既定値](../appearance/defaults.html) を参照してください。 |
 | **名前** | ブラウザーのタブとサインインページに表示される名前。 [名前](../appearance/name.html) を参照してください。 |
 | **ロゴ** | ヘッダーに表示する独自のロゴ。 [ロゴ](../appearance/logo.html) を参照してください。 |
 | **アイコン** | ブラウザーのタブに表示する独自のアイコン。 [アイコン](../appearance/icon.html) を参照してください。 |

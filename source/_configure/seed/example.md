@@ -230,6 +230,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -387,7 +388,7 @@ Since 7.8.0 the seed also declares settings the app has one of, each section in 
 
 | Section | Page | Keys |
 |---|---|---|
-| `defaults` | **Settings > Appearance > Defaults** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language` |
+| `defaults` | **Settings > Appearance > Defaults** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Logo** and **Icon** | `logo` or `icon`: an image file's path, relative to the seed file; `""` restores the bundled one |
 | `name` | **Name** | `app_name` |
 | `links` | **Links** | `header_links` (each `id`, `label`, `url`, `icon`, `newTab`, `parent`) and `show_designer` |

@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
+translated_from: 2e72f800f739898fd04235bb4a4d617de217479b
 ---
 
 # 外观
@@ -29,7 +29,7 @@ translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 
 | 页面 | 内容 |
 |---|---|
-| [默认值](appearance/defaults.html) | 为未作选择的用户设定的主题、语言、时区和日期格式 |
+| [默认值](appearance/defaults.html) | 为未作选择的用户设定的主题、语言、日期和菜单宽度 |
 | [名称](appearance/name.html) | 浏览器标签页和登录页面上显示的应用名称 |
 | [徽标](appearance/logo.html) | 页眉中您自己的徽标 |
 | [图标](appearance/icon.html) | 浏览器标签页和书签中您自己的图标 |

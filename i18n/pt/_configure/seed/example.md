@@ -3,7 +3,7 @@ layout: default
 title: Exemplo
 parent: Config seed
 nav_order: 1
-translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
+translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
 ---
 
 # Exemplo
@@ -231,6 +231,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -388,7 +389,7 @@ Desde a 7.8.0, o seed também declara definições de que a aplicação tem uma 
 
 | Secção | Página | Chaves |
 |---|---|---|
-| `defaults` | **Definições > Aparência > Predefinições** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language` |
+| `defaults` | **Definições > Aparência > Predefinições** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Logótipo** e **Ícone** | `logo` ou `icon`: o caminho de um ficheiro de imagem, relativo ao ficheiro de seed; `""` repõe o incluído |
 | `name` | **Nome** | `app_name` |
 | `links` | **Ligações** | `header_links` (cada um com `id`, `label`, `url`, `icon`, `newTab`, `parent`) e `show_designer` |

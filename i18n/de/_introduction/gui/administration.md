@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Administration
@@ -87,7 +87,7 @@ Wie die Instanz für alle aussieht, und die Meldungen, die sie zeigt.
 
 | Seite | Wofür sie da ist |
 |---|---|
-| **Standardwerte** | Theme, Sprache, Formularansicht, Zeitzone und Datumsformat für Benutzer, die keine gewählt haben. Siehe [Standardwerte](../appearance/defaults.html). |
+| **Standardwerte** | Theme, Sprache, Formularansicht, Zeitzone, Datumsformat und Menübreite für Benutzer, die keine gewählt haben. Siehe [Standardwerte](../appearance/defaults.html). |
 | **Name** | Der Name im Browser-Tab und auf der Anmeldeseite. Siehe [Name](../appearance/name.html). |
 | **Logo** | Ihr eigenes Logo in der Kopfzeile. Siehe [Logo](../appearance/logo.html). |
 | **Symbol** | Ihr eigenes Symbol im Browser-Tab. Siehe [Symbol](../appearance/icon.html). |

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Administració
@@ -87,7 +87,7 @@ Com es veu la instància per a tothom, i els missatges que mostra.
 
 | Pàgina | Per a què serveix |
 |---|---|
-| **Valors predeterminats** | El tema, l'idioma, la vista de formularis, la zona horària i el format de data dels usuaris que no n'han triat cap. Consulta [Valors predeterminats](../appearance/defaults.html). |
+| **Valors predeterminats** | El tema, l'idioma, la vista de formularis, la zona horària, el format de data i l'amplada del menú dels usuaris que no n'han triat cap. Consulta [Valors predeterminats](../appearance/defaults.html). |
 | **Nom** | El nom a la pestanya del navegador i a la pàgina d'inici de sessió. Consulta [Nom](../appearance/name.html). |
 | **Logotip** | El teu propi logotip a la capçalera. Consulta [Logotip](../appearance/logo.html). |
 | **Icona** | La teva pròpia icona a la pestanya del navegador. Consulta [Icona](../appearance/icon.html). |

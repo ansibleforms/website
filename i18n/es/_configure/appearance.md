@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
+translated_from: 2e72f800f739898fd04235bb4a4d617de217479b
 ---
 
 # Apariencia
@@ -29,7 +29,7 @@ Las páginas de este grupo son **Valores predeterminados**, **Nombre**, **Logo**
 
 | Página | Qué cubre |
 |---|---|
-| [Valores predeterminados](appearance/defaults.html) | El tema, el idioma, la zona horaria y el formato de fecha para los usuarios que no han elegido ninguno |
+| [Valores predeterminados](appearance/defaults.html) | El tema, el idioma, las fechas y el ancho del menú para quien no eligió |
 | [Nombre](appearance/name.html) | El nombre de la aplicación en la pestaña del navegador y en la página de inicio de sesión |
 | [Logotipo](appearance/logo.html) | Tu propio logotipo en la cabecera |
 | [Icono](appearance/icon.html) | Tu propio icono en la pestaña del navegador y en los marcadores |

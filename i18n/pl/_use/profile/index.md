@@ -6,7 +6,7 @@ description: Twoje konto, preferencje, hasło, uprawnienia i tokeny API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # Twój profil
@@ -49,7 +49,7 @@ Każdy temat jest opisany na osobnej stronie:
 | Strona | Czego dotyczy |
 |---|---|
 | [Konto](account.html) | Jako kto jesteś zalogowany |
-| [Preferencje](preferences.html) | Język, motyw, strefa czasowa, format daty i powiadomienia na pulpicie |
+| [Preferencje](preferences.html) | Język, motyw, daty, szerokość menu i powiadomienia na pulpicie |
 | [Hasło](password.html) | Zmiana hasła konta lokalnego |
 | [Uprawnienia](permissions.html) | Co pozwalają ci robić twoje role |
 | [Tokeny API](api-token.html) | Tworzenie tokenu dla skryptów i agentów AI |

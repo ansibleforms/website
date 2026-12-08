@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
+translated_from: 2e72f800f739898fd04235bb4a4d617de217479b
 ---
 
 # Erscheinungsbild
@@ -29,7 +29,7 @@ Die Seiten dieser Gruppe sind **Standardwerte**, **Name**, **Logo**, **Symbol**,
 
 | Seite | Inhalt |
 |---|---|
-| [Standardwerte](appearance/defaults.html) | Design, Sprache, Zeitzone und Datumsformat für Benutzer, die nichts gewählt haben |
+| [Standardwerte](appearance/defaults.html) | Design, Sprache, Datum und Menübreite für Benutzer ohne eigene Wahl |
 | [Name](appearance/name.html) | Der Anwendungsname im Browser-Tab und auf der Anmeldeseite |
 | [Logo](appearance/logo.html) | Ihr eigenes Logo in der Kopfzeile |
 | [Symbol](appearance/icon.html) | Ihr eigenes Symbol im Browser-Tab und in Lesezeichen |

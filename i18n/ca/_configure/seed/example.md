@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Llavor de configuració
 nav_order: 1
-translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
+translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
 ---
 
 # Exemple
@@ -231,6 +231,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -388,7 +389,7 @@ Des de la 7.8.0 la llavor també declara ajustos dels quals l'aplicació en té 
 
 | Secció | Pàgina | Claus |
 |---|---|---|
-| `defaults` | **Configuració > Aparença > Valors predeterminats** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language` |
+| `defaults` | **Configuració > Aparença > Valors predeterminats** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Logotip** i **Icona** | `logo` o `icon`: el camí d'un fitxer d'imatge, relatiu al fitxer de la llavor; `""` restaura el que porta l'aplicació |
 | `name` | **Nom** | `app_name` |
 | `links` | **Enllaços** | `header_links` (cadascun `id`, `label`, `url`, `icon`, `newTab`, `parent`) i `show_designer` |
