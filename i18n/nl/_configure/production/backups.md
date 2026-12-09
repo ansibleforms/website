@@ -5,7 +5,7 @@ parent: Draaien in productie
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: b5428a92e5d84077011055ea374de105139277ce
 ---
 
 # Back-ups
@@ -59,14 +59,13 @@ Elke back-up is een map onder `BACKUP_PATH`, genoemd naar de UTC-tijdstempel (`Y
 | Bestand | Inhoud |
 |------|---------|
 | `ansibleforms.sql` | De dump van de database `AnsibleForms`: gebruikers, groepen, referenties, jobs, instellingen, het audittrail |
-| Basisconfiguratie | Het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
-| `forms/` | De map op [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `content.json.gz` | De lokale bestanden van de Designer, wat **Terugzetten** van de Designer terugzet zonder de database te herstellen |
 | `managed.env` | Het omgevingsbestand dat de instellingenpagina's schrijven, zonder `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` en `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | De beschrijving van de back-up |
 
 Een back-up waarvan de dump mislukt, wordt weer verwijderd en als fout gelogd. De pagina **Status** waarschuwt als er geen back-up is, als de nieuwste meer dan twee dagen oud is, of als die geen bruikbare dump heeft, en controleert of het dumptool bestaat.
 
-[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) bewaart in plaats daarvan de herstelpunten van de designer (standaard 60 dagen).
+Sinds 7.11.0 staat de inhoud van de Designer in de dump: een back-up kopieert `config.yaml` en de formulierenmap niet meer. Een back-up van vroeger bevat ze nog, en herstellen zet ze terug.
 
 ---
 
@@ -75,7 +74,7 @@ Een back-up waarvan de dump mislukt, wordt weer verwijderd en als fout gelogd. D
 Zet terug vanaf de [pagina **Back-ups**](../gui/administration.html#restore), met **Maak eerst een nieuwe back-up aan voor het herstellen** aangevinkt. Bij het terugzetten:
 
 * wordt `ansibleforms.sql` afgespeeld, wat de hele database vervangt; vanaf 7.3.0 wordt een back-up van een oudere release daarna opnieuw bijgewerkt, zoals bij de start van een nieuwe release, en wordt een patch die mislukt gemeld
-* wordt de basisconfiguratie teruggekopieerd en de map `forms/` vervangen door die van de back-up: vanaf 7.3.0 worden formulieren die niet in de back-up staan verwijderd in plaats van bewaard, blijven de links en de modus van de map behouden, en draait een mislukte kopie de map terug
+* zet de inhoud van de Designer terug met de database (sinds 7.11.0 staat ze in de dump). Een back-up van vóór 7.11.0 kopieert ook zijn basisconfiguratie terug en vervangt de map `forms/` door de eigen, waar de eenmalige import van 7.11.0 ze leest
 * wordt `managed.env` **niet** teruggezet, omdat die de host beschrijft waar de back-up vandaan kwam. De knop **Omgeving herstellen** zet hem op verzoek terug, bewaart het huidige bestand als `.env.bak`, en vereist een herstart.
 
 Een back-up zonder bruikbare dump wordt geweigerd; los na een onderbroken terugzetting de oorzaak op en zet opnieuw terug.

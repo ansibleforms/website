@@ -3,7 +3,7 @@ layout: default
 title: Desde el código fuente
 parent: Instalación
 nav_order: 5
-translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
+translated_from: b1e863834bc197d1128935ddbc193c93329e07c0
 ---
 
 # Desde el código fuente
@@ -135,7 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-Todas las variables se describen en [Variables de entorno](../customization). Todo lo demás se guarda por defecto en `server/persistent`: la configuración base, la carpeta `forms` y los certificados autofirmados se crean allí en el primer arranque, junto a los logs. Pon tus playbooks en `server/persistent/playbooks`, o apunta `ANSIBLE_PATH` a otro sitio en el entorno del runner de Node, que es quien la lee.
+Todas las variables se describen en [Variables de entorno](../customization). Todo lo demás se guarda por defecto en la base de datos y en `server/persistent`: los certificados autofirmados se crean allí en el primer arranque, junto a los logs. Pon tus playbooks en `server/persistent/playbooks`, o apunta `ANSIBLE_PATH` a otro sitio en el entorno del runner de Node, que es quien la lee.
 
 ---
 

@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
 ---
 
 # ロール
@@ -55,7 +55,7 @@ controller_roles:
 
 各ロールは個別に検証されます。有効でないロールはそれだけが拒否され、その間は最後に読み取られたバージョンが使われ、ほかのロールも使われます。存在しないローカルのグループやユーザー、ランナー、シークレットストアを指定したロールはそのまま使われ、その名前がリポジトリのページとプルの出力に表示されるので、入力ミスを見逃しません。 `admin` ロールと `default` ロールは常に存在します。プルで得られなくなったものは最後のバージョンを保ち、それもなければ `admin` は `local/admins` を持ち、 `default` はアプリの既定値だけを持ちます。
 
-ロールのリポジトリがない場合、ロールは基本設定のものです: データベース内のコピー、または [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイルです ( [基本設定の読み込み元](../customization/configuration.html#where-the-base-configuration-is-read-from) を参照)。リポジトリで **ロール** をオンにすると、ロールがリポジトリに書き込まれ、その **プッシュ** を待ちます ( [用途のオンとオフ](config-as-code.html#turning-a-usage-on-or-off) を参照)。
+ロールのリポジトリがない場合、ロールはデータベースに保持されるデザイナーのローカルファイルで、同じ形式です ( [デザイナーの内容の保存場所](../customization/configuration.html#where-the-designers-content-is-kept) を参照)。リポジトリで **ロール** をオンにすると、ロールがリポジトリに書き込まれ、その **プッシュ** を待ちます ( [用途のオンとオフ](config-as-code.html#turning-a-usage-on-or-off) を参照)。
 
 ---
 
@@ -102,7 +102,7 @@ controller_roles:
 `default` は 7.0.0 より前は `public` と呼ばれていましたが、古い名前も引き続き使えます。
 
 - **フォームでは** 、 `roles: [public]` は引き続きすべてのユーザーに一致するので、リポジトリのフォームを変更する必要はありません。
-- **基本設定では** 、 `public` という名前のロールは読み込み時に `default` に名前が変わります。先にバックアップが取られます。
+- **ローカルのロールでは** 、 `public` という名前のロールは読み込み時に `default` に名前が変わります。
 - **ytt テンプレートでは** 、生成されるものの中だけで名前が変わり、警告が出ます。8.0 ではそこでの `public` は拒否されます。
 
 `default` ロールと `public` ロールの両方を持つロールの組は、同じロールであるため拒否されます。

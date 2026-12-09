@@ -42,7 +42,7 @@ The **Constants** usage type is under **Designer** in a repository's **Usage** s
 
 A constant's value is free: a text, a number, a boolean, a list or a map, nested as deep as you like. Its key is its name, unique among the keys of the same level.
 
-Without a repository for them, the constants are files of the local folder [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) from 7.9.0, in the same format, and a **Push** in the Designer moves them into a repository (see [Pushing local content](designer.html#pushing-local-content)).
+Without a repository for them, the constants are local files of the Designer, kept in the database since 7.11.0, in the same format, and a **Push** in the Designer moves them into a repository (see [Pushing local content](designer.html#pushing-local-content)).
 
 ---
 

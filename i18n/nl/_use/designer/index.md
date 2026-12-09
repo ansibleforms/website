@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
 ---
 
 # Ontwerper
@@ -93,7 +93,7 @@ Een knop die een sectie heeft, wordt altijd getoond, en grijs zolang hij niets k
 
 | Knop | Wat hij doet |
 |---|---|
-| **Nieuw bestand** | Eerst op elke werkbalk: een nieuw formulierbestand, een nieuw bestand met categorieën of constanten, een playbook, een variabelenbestand. In Inventarissen is het **Nieuwe inventaris**, in Workflows **Nieuwe workflow**, in Uitvoeringsomgevingen **Nieuwe uitvoeringsomgeving** |
+| **Nieuw bestand** | Eerst op elke werkbalk: een nieuw formulierbestand, een nieuw bestand met categorieën of constanten, een playbook, een variabelenbestand. In Inventarissen is het **Nieuwe inventaris**, in Workflows **Nieuwe workflow**, in Uitvoeringsomgevingen **Nieuwe uitvoeringsomgeving**. Bij meerdere plekken om het op te slaan (formulierenrepositories, of de lokale bestanden en de repositories van de Workflows of de Playbooks) vraagt het dialoogvenster welke |
 | **Importeren** | Haalt inhoud binnen uit een bestand van je computer, zie [Importeren](#import) |
 | **Valideren** | Controleert wat open is. In Formulieren, Categorieën en Constanten de hele configuratie, zoals voorheen; in elk YAML-bestand (playbooks, variabelenbestanden, inventarissen, workflows, uitvoeringsomgevingen) zijn YAML: `The YAML is valid.`, of waarom niet |
 | **Opslaan** | Schrijft de wijzigingen weg; **Opslaan (lokaal)** in een sectie met een repository |
@@ -126,19 +126,19 @@ Vanaf 7.9.0 kan elke sectie in één dialoogvenster een eerdere versie terugzett
 
 | Sectie | De getoonde versies |
 |---|---|
-| **Playbooks**, **Variabelenbestanden**, **Inventarissen**, **Workflows** | Een bestand in een repository: zijn git-geschiedenis, de laatste 30 commits, met hernoemingen gevolgd. Een lokaal bestand: een snapshot van elke opslag, de tekst die de opslag verving, de laatste 10 per bestand |
+| **Playbooks**, **Variabelenbestanden**, **Inventarissen**, **Workflows** | Een bestand in een repository: zijn git-geschiedenis, de laatste 30 commits, met hernoemingen gevolgd. Een lokaal bestand: de tekst die elke opslag verving, de laatste 10 per bestand |
 | **Uitvoeringsomgevingen** | De git-geschiedenis van het bestand met de definitie, elke versie met het item van die definitie |
-| **Formulieren**, **Categorieën**, **Constanten** | De configuratiebackups, zoals voorheen (alleen zonder formulierenrepository, of met de configuratie in de database) |
+| **Formulieren**, **Categorieën**, **Constanten** | De back-ups van de app (Instellingen > Back-ups): een gekozen back-up zet elk lokaal bestand van de Designer terug zoals hij het bevat, de rest van de database blijft onaangeroerd |
 
-**Eerdere versie terugzetten** toont de versies, nieuwste eerst. Een gekozen versie toont hoe ze verschilt van de open tekst, onder **Wat Terugzetten wijzigt**; **Terugzetten** zet haar in de editor, niet opgeslagen, dus **Opslaan** bewaart haar en **Terugzetten** (naar de opgeslagen staat) laat haar vallen. Een versie van het bestand van een uitvoeringsomgeving zonder haar item toont het hele bestand, en kan niet worden teruggezet. De lokale snapshots staan in een verborgen map van [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Eerdere versie terugzetten** toont de versies, nieuwste eerst. Een gekozen versie toont hoe ze verschilt van de open tekst, onder **Wat Terugzetten wijzigt**; **Terugzetten** zet haar in de editor, niet opgeslagen, dus **Opslaan** bewaart haar en **Terugzetten** (naar de opgeslagen staat) laat haar vallen. Een versie van het bestand van een uitvoeringsomgeving zonder haar item toont het hele bestand, en kan niet worden teruggezet. De versies van een lokaal playbook staan in een verborgen map van [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), die van de andere lokale bestanden in de database.
 
 ---
 
 ## Lokale inventarissen
 
-Vanaf 7.9.0 maakt **Nieuwe inventaris** de inventaris eerst in de map met lokale inventarissen, zodat er geen repository nodig is om er een te beginnen.
+Vanaf 7.9.0 maakt **Nieuwe inventaris** eerst een lokale inventaris, zodat er geen repository nodig is om er een te beginnen.
 
-Het vraagt eerst de naam van de inventaris, gecontroleerd terwijl je typt: letters, cijfers, punten, streepjes en underscores, en nog geen inventaris met die naam. De inventaris is dan een map van [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) met haar `inventory.yaml` en `group_vars/all.yaml`, en een formulier noemt haar met `inventory:` zoals elke andere.
+Het vraagt eerst de naam van de inventaris, gecontroleerd terwijl je typt: letters, cijfers, punten, streepjes en underscores, en nog geen inventaris met die naam. De inventaris heeft dan haar `inventory.yaml` en `group_vars/all.yaml`, sinds 7.11.0 in de database bewaard en ook naar [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) geschreven, en een formulier noemt haar met `inventory:` zoals elke andere.
 
 Zijn **Push**, oranje zodra ze is opgeslagen, bewaart haar in git: elke inventarissenrepository is één inventaris, dus ze gaat altijd in een nieuwe repository. Het dialoogvenster **Nieuw** van de repositories opent, met de naam van de inventaris en het gebruik **Inventarissen** aangevinkt; zodra de repository is gekloond, verhuist de inventaris erheen en wordt gepusht. Dit vraagt `allowInventoryDesign` en toegang tot **Instellingen > Repositories**.
 

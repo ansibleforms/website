@@ -5,7 +5,7 @@ parent: Dépôts git
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
+translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
 ---
 
 # Constantes
@@ -43,7 +43,7 @@ Le type d'usage **Constantes** se trouve sous **Designer** dans l'étape **Utili
 
 La valeur d'une constante est libre : un texte, un nombre, un booléen, une liste ou une map, imbriqués aussi profondément que vous le souhaitez. Sa clé est son nom, unique parmi les clés du même niveau.
 
-Sans dépôt pour elles, les constantes sont depuis la 7.9.0 des fichiers du dossier local [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), dans le même format, et un **Pousser** dans le concepteur les déplace dans un dépôt (voir [Pousser un contenu local](designer.html#pushing-local-content)).
+Sans dépôt pour elles, les constantes sont des fichiers locaux du concepteur, conservés dans la base de données depuis la 7.11.0, dans le même format, et un **Pousser** dans le concepteur les déplace dans un dépôt (voir [Pousser un contenu local](designer.html#pushing-local-content)).
 
 ---
 

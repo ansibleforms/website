@@ -2,7 +2,7 @@
 layout: default
 title: Probleemoplossing
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
 ---
 
 # Probleemoplossing
@@ -174,20 +174,18 @@ Failed to get forms list
 
 **Waarom dit gebeurt**
 
-De basisconfiguratie (de rollen, categorieën en constanten) kon niet worden gelezen of is niet geldig. De `<reason>` zegt welke van de twee:
+De rollen, categorieën of constanten konden niet worden gelezen of zijn niet geldig. De `<reason>` zegt welke van de twee:
 
 | Reden | Oorzaak |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | Een YAML-syntaxfout |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Een leeg bestand, of een bestand met alleen commentaar |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Dezelfde rol is twee keer gedefinieerd |
-| `There is no config.yaml nor could one be created from template.` | Het bestand van de basisconfiguratie ontbreekt en de map ervan is niet beschrijfbaar |
-| `There is no forms directory nor could there be one created from template.` | De map met formulieren ontbreekt en kan niet worden aangemaakt |
 | Elke andere regel | De configuratie schendt het schema, bijvoorbeeld een rol zonder `groups` |
 
 **Hoe je het oplost**
 
-Corrigeer het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**, of het bestand dat [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) noemt als geen repository de sleutel bevat. Als er bestanden ontbreken, laat je [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) naar een beschrijfbare, persistente locatie wijzen. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html) voor de structuur.
+Corrigeer het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**, of het lokale bestand van de Designer als geen repository de sleutel bevat. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html) voor de structuur.
 
 ---
 
@@ -201,11 +199,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Waarom dit gebeurt**
 
-Sinds 7.0.0 staat elk formulier in een eigen bestand in de map met formulieren. Formulieren die nog in de basisconfiguratie staan, worden genegeerd.
+Sinds 7.0.0 staat elk formulier in een eigen formulierenbestand. Formulieren die nog in een basisconfiguratie van vroeger staan, worden genegeerd.
 
 **Hoe je het oplost**
 
-Zet elk formulier in een eigen bestand in [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH). Zie [Upgraden naar 7.x](upgrade-7.html).
+Zet elk formulier in een eigen formulierenbestand, in de sectie **Formulieren** van de Designer of in een formulierenrepository. Zie [Upgraden naar 7.x](upgrade-7.html).
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
 ---
 
 # Tipi di modulo
@@ -40,9 +40,9 @@ AnsibleForms carica i moduli dalle seguenti posizioni:
    - I moduli di tutti i repository abilitati vengono uniti automaticamente.
    - In ogni repository si cerca prima una sottocartella `forms/`.
    - Se la sottocartella `forms/` non esiste, si usa la radice del repository.
-   - I moduli creati nel designer e non ancora inviati con push restano in una cartella di staging ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) e vengono caricati insieme a loro.
+   - Un modulo creato nel designer viene salvato nel repository scelto e caricato subito, prima del push.
 
-2. **DALLA CARTELLA LOCALE** : la cartella locale `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quando nessun repository ha "Usare per moduli?" attivo
+2. **DAI MODULI LOCALI** : i moduli locali del designer, conservati nel database, quando nessun repository ha "Usare per moduli?" attivo
 
 {: .warning }
 > **Nota:** quando "Usare per moduli?" è attivo su più repository, tutti i loro moduli vengono uniti. I nomi dei moduli devono essere univoci tra i repository per evitare conflitti.

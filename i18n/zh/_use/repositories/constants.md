@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
+translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
 ---
 
 # 常量
@@ -43,7 +43,7 @@ controller_constants:
 
 常量的值不受限制：文本、数字、布尔值、列表或映射，可以任意嵌套。它的键就是它的名称，在同一层级的键中唯一。
 
-没有用于常量的仓库时，从 7.9.0 起，常量是本地文件夹 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 中的文件，格式相同，在设计器中 **推送** 会把它们移入仓库（参见 [推送本地内容](designer.html#pushing-local-content)）。
+没有用于常量的仓库时，常量是设计器的本地文件，自 7.11.0 起保存在数据库中，格式相同，在设计器中 **推送** 会把它们移入仓库（参见 [推送本地内容](designer.html#pushing-local-content)）。
 
 ---
 

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
 ---
 
 # Repositorios git
@@ -70,15 +70,15 @@ Los archivos de variables vienen de la carpeta `vars` del primer repositorio de 
 
 ## Cómo se combinan los repositorios con las carpetas locales
 
-El contenido de un repositorio sustituye a la carpeta local correspondiente; esta tabla resume de dónde se lee cada tipo de archivo.
+El contenido de un repositorio sustituye a los archivos locales correspondientes del Diseñador, guardados en la base de datos; esta tabla resume de dónde se lee cada tipo de archivo.
 
 | Contenido | Se lee de, gana la primera coincidencia |
 |---|---|
-| Roles, categorías, constantes | Cada clave por separado: 1. el archivo que da `controller_roles:`, `controller_categories:` o `controller_constants:` en el repositorio con ese tipo de uso <br> 2. el archivo combinado de antes de ese repositorio (obsoleto) <br> 3. las categorías y las constantes: los archivos de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (desde la 7.9.0) <br> 4. la configuración base: la base de datos, cuando la configuración se guarda allí ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), si no [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
-| Formularios | Todos los repositorios **Formularios** más `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) solo cuando no hay ninguno |
+| Roles, categorías, constantes | Cada clave por separado: 1. el archivo que da `controller_roles:`, `controller_categories:` o `controller_constants:` en el repositorio con ese tipo de uso <br> 2. el archivo combinado de antes de ese repositorio (obsoleto) <br> 3. los archivos locales del Diseñador |
+| Formularios | Todos los repositorios **Formularios**; los formularios locales solo cuando no hay ninguno |
 | Playbooks | El repositorio **Playbooks**, si no [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| Archivos de variables | La carpeta `vars` del primer repositorio **Formularios** que tenga una, si no [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
-| Workflows | Todos los repositorios **Workflows** más [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), juntos |
+| Archivos de variables | La carpeta `vars` del primer repositorio **Formularios** que tenga una, si no los archivos de variables locales |
+| Workflows | Todos los repositorios **Workflows** más los workflows locales, juntos |
 
 Los formularios de varios repositorios se leen en el orden en que se añadieron los repositorios. Cuando dos de ellos contienen un formulario con el mismo nombre, se usa la copia del repositorio añadido primero y un aviso nombra ambas copias, así que mantén los nombres de formulario únicos entre repositorios.
 

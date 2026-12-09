@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: fecda890fc12b060657b63d88bfd7948debc9f3e
 ---
 
 # 管理
@@ -61,11 +61,11 @@ translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 
 | 页面 | 用途 |
 |---|---|
-| **常规** | 环境变量，分布在从配置到日志的各个选项卡中。参见 [环境变量](../customization/)。 |
+| **常规** | 环境变量，分布在从服务器到日志的各个选项卡中。参见 [环境变量](../customization/)。 |
 | **状态** | 实例及其所依赖系统的健康状况，分为检查项和信息两个选项卡。参见 [监控](../production/monitoring.html)。 |
-| **备份** | 创建、还原和删除数据库、基础配置和表单的备份。参见 [备份](../production/backups.html)。 |
+| **备份** | 创建、还原和删除数据库的备份，其中保存着设计器的内容。参见 [备份](../production/backups.html)。 |
 
-![设置 > 常规，配置选项卡](../assets/screenshots/settings.jpg)
+![设置 > 常规](../assets/screenshots/settings.jpg)
 
 ### 备份
 

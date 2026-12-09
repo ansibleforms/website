@@ -390,7 +390,7 @@ Deleting the namespace takes everything in it too. A volume whose StorageClass h
 The chart's [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) covers the rest of the configuration:
 
 * **Your own database** : set `mysql.enabled: false` and point AnsibleForms at an existing MySQL server
-* **Forms from ConfigMaps** : provide the base configuration and the form files through ConfigMaps
+* **Forms from ConfigMaps** : deprecated from 7.11.0, where they are imported once; keep the forms in a [repository](../repositories/) instead
 * **HTTPS behind an ingress**, resources, node placement and private registries
 * **The runner next to the app** : its token, an execution environment of your own, or none at all
 

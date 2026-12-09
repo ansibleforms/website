@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
+translated_from: 10b67a263750c8b421bbdb67e087ac607e59426f
 ---
 
 # Semilla de configuración
@@ -58,7 +58,7 @@ El [Ejemplo](example.html) muestra todas las secciones, y [Objetos gestionados](
 
 Una semilla escrita antes de la 7 sigue funcionando: cada elemento de su sección `awx` se aplica como un runner de tipo `awx`, y el log avisa en cada aplicación. Mueve esos elementos a `runners` con `type: awx` antes de actualizar a la 8.
 
-La semilla **no** contiene los roles, ni las categorías ni las constantes: los contiene un repositorio como [configuración en git](../repositories/config-as-code.html), y si no la configuración base (`CONFIG_PATH`) y sus carpetas locales. Ese repositorio es uno de los objetos que declara la semilla, así que la semilla no puede estar dentro de él.
+La semilla **no** contiene los roles, ni las categorías ni las constantes: los contiene un repositorio como [configuración en git](../repositories/config-as-code.html), y si no los archivos locales del Diseñador. Ese repositorio es uno de los objetos que declara la semilla, así que la semilla no puede estar dentro de él.
 
 El primer admin sigue viniendo de `ADMIN_USERNAME` / `ADMIN_PASSWORD`, y los usuarios de LDAP o SSO de su directorio al iniciar sesión. Desde la 7.8.0 las secciones `users` y `groups` pueden añadir usuarios y grupos locales, y bloquear a un usuario de directorio antes de que inicie sesión.
 

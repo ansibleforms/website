@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: eda7c7a0d28004956694cb819aef8c88a045c4a1
 ---
 
 # 工作原理
@@ -191,6 +191,7 @@ AnsibleForms 把其状态保存在两个地方：MySQL 数据库和持久化文�
 * 用 `ENCRYPTION_SECRET` 加密的凭据，以及密钥库连接
 * 运行器、通知通道（包括邮件）、syslog 服务器，以及 LDAP、SSO、仓库和聊天助手的设置
 * 审计日志
+* 设计器的内容：表单、角色、类别、常量、工作流、变量文件、清单和执行环境，自 7.11.0 起（参见 [设计器内容的保存位置](customization/configuration.html#where-the-designers-content-is-kept)）
 
 ### 在持久化文件夹中
 {: .no_toc }
@@ -199,13 +200,9 @@ AnsibleForms 把其状态保存在两个地方：MySQL 数据库和持久化文�
 
 | 默认路径 | 变量 | 内容 |
 |---|---|---|
-| 基础配置 | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | 没有仓库保存的角色（参见 [角色](repositories/roles.html)） |
-| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | 没有仓库保存的类别（参见 [类别](repositories/categories.html)） |
-| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | 没有仓库保存的常量（参见 [常量](repositories/constants.html)） |
-| `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | 表单文件，`.yaml` 或 `.yml`，可以放在子文件夹中 |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | `ansible` 表单的 playbook 及其工作目录 |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | git 仓库的克隆 |
-| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | 设计器在保存前创建的副本 |
+| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | 设计器中保存的 playbook 的早期版本 |
 | `backups/` | [`BACKUP_PATH`](customization/paths.html#env_BACKUP_PATH) | 数据库备份 |
 | `uploads/` | [`UPLOAD_PATH`](customization/paths.html#env_UPLOAD_PATH) | 通过 `file` 字段上传的文件 |
 | `logs/` | [`LOG_PATH`](customization/logging.html#env_LOG_PATH) | `ansibleforms.log` 和 `ansibleforms.errors.log` |

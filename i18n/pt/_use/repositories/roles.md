@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
 ---
 
 # Funções
@@ -55,7 +55,7 @@ O tipo de utilização **Funções** está em **Acesso** no passo **Utilização
 
 Cada função é verificada por si: uma que não é válida é recusada sozinha, servindo-se entretanto a última versão lida, e as outras são servidas. Uma função que nomeia um grupo ou utilizador local, um runner ou um cofre de segredos que não existe é servida tal como está, e o nome é indicado na página do repositório e na saída do seu pull, para que um erro de escrita não passe despercebido. As funções `admin` e `default` existem sempre: a que um pull deixa de dar mantém a sua última versão, senão `admin` contém `local/admins` e `default` nada mais do que as predefinições da aplicação.
 
-Sem um repositório para elas, as funções são as da configuração base: a sua cópia na base de dados, ou o ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (ver [De onde é lida a configuração base](../customization/configuration.html#where-the-base-configuration-is-read-from)). Ligar **Funções** num repositório escreve-as nele, à espera do seu **Push** (ver [Ligar ou desligar uma utilização](config-as-code.html#turning-a-usage-on-or-off)).
+Sem um repositório para elas, as funções são ficheiros locais do Designer, guardados na base de dados, no mesmo formato (ver [Onde é guardado o conteúdo do Designer](../customization/configuration.html#where-the-designers-content-is-kept)). Ligar **Funções** num repositório escreve-as nele, à espera do seu **Push** (ver [Ligar ou desligar uma utilização](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -102,7 +102,7 @@ Todos os utilizadores com sessão iniciada têm a função `default`, por isso u
 `default` chamava-se `public` antes da 7.0.0, e o nome antigo continua a funcionar:
 
 - **Num formulário**, `roles: [public]` continua a corresponder a todos os utilizadores, sem alterações nos repositórios.
-- **Na configuração base**, uma função chamada `public` é renomeada `default` ao carregar, com cópia prévia.
+- **Nas funções locais**, uma função chamada `public` é renomeada `default` ao carregar.
 - **Num template ytt**, a função só é renomeada no que ele produz, com um aviso; a 8.0 recusa aí `public`.
 
 Um conjunto de funções com uma função `default` e uma função `public` é recusado, porque são a mesma função.

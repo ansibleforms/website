@@ -5,7 +5,7 @@ parent: 本番環境での運用
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: b5428a92e5d84077011055ea374de105139277ce
 ---
 
 # バックアップ
@@ -59,14 +59,13 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 | ファイル | 内容 |
 |------|---------|
 | `ansibleforms.sql` | `AnsibleForms` データベースのダンプ。ユーザー、グループ、認証情報、ジョブ、設定、監査証跡 |
-| 基本設定 | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイル |
-| `forms/` | [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) にあるフォルダー |
+| `content.json.gz` | デザイナーのローカルファイル。データベースを復元せずに、デザイナーの **復元** で戻せます |
 | `managed.env` | 設定ページが書き込む環境ファイル。 `ENCRYPTION_SECRET` 、 `ENCRYPTION_SECRET_PREVIOUS` 、 `ACCESS_TOKEN_SECRET` は含みません |
 | `meta.yaml` | バックアップの説明 |
 
 ダンプに失敗したバックアップは再び削除され、エラーとしてログに記録されます。 **ステータス** ページは、バックアップがないとき、最新のものが 2 日より古いとき、または使用可能なダンプがないときに警告し、ダンプツールが存在するかも確認します。
 
-[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) は、代わりにデザイナーの復元ポイントを保持します（既定は 60 日）。
+7.11.0 以降、デザイナーの内容はダンプに含まれます。バックアップは `config.yaml` と forms フォルダーをコピーしなくなりました。それ以前に作成したバックアップにはまだ含まれており、復元すると元に戻ります。
 
 ---
 
@@ -75,7 +74,7 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 [**バックアップ** ページ](../gui/administration.html#restore) から、 **復元する前に新しいバックアップを作成する** をオンにしてリストアします。リストアでは次のことが行われます。
 
 * `ansibleforms.sql` を再生し、データベース全体を置き換えます。7.3.0 からは、古いリリースのバックアップはその後、新しいリリースの起動時と同じように再びアップグレードされ、失敗したパッチは報告されます
-* 基本設定を書き戻し、 `forms/` フォルダーをバックアップのものに置き換えます。7.3.0 からは、バックアップにないフォームは残さずに削除され、フォルダーのリンクとモードは維持され、コピーに失敗するとフォルダーはロールバックされます
+* デザイナーの内容をデータベースとともに戻します（7.11.0 以降はダンプに含まれます）。7.11.0 より前に作成したバックアップは、基本設定も書き戻し、 `forms/` フォルダーをバックアップのものに置き換えます。7.11.0 の一度きりのインポートはそれらを読み込みます
 * `managed.env` は **リストアしません** 。バックアップ元のホストを表すものだからです。 **環境を復元** ボタンを押すと要求に応じて戻し、現在のファイルを `.env.bak` として残します。再起動が必要です。
 
 使用可能なダンプのないバックアップは拒否されます。リストアが中断された場合は、原因を修正してから再度リストアしてください。

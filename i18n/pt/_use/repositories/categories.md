@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
+translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
 ---
 
 # Categorias
@@ -45,7 +45,7 @@ controller_categories:
 
 O tipo de utilização **Categorias** está em **Designer** no passo **Utilização** de um repositório (ver [Os tipos de utilização](config-as-code.html#the-usage-types)). Qualquer ficheiro YAML do repositório, com qualquer nome e em qualquer pasta, que dê `controller_categories:` no nível de topo contém categorias: um ficheiro pode contê-las todas, ou podem estar repartidas por vários, cada categoria dada uma só vez. Um repositório que ainda não contém nenhuma recebe as primeiras em `categories/categories.yaml`.
 
-Sem um repositório para elas, as categorias são ficheiros da pasta local [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) a partir da 7.9.0, no mesmo formato, e um **Push** no Designer move-as para um repositório (ver [Enviar conteúdo local](designer.html#pushing-local-content)).
+Sem um repositório para elas, as categorias são ficheiros locais do Designer, guardados na base de dados desde a 7.11.0, no mesmo formato, e um **Push** no Designer move-as para um repositório (ver [Enviar conteúdo local](designer.html#pushing-local-content)).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Ontwerper en push
 parent: Git-repositories
 nav_order: 4
-translated_from: 13e22a4a1089dcf2c81788749b175343b8c4b932
+translated_from: fd52d45fba71f36e2e9add8a0989e204e09c62b2
 ---
 
 # Ontwerper en push
@@ -27,11 +27,11 @@ Met een repository die voor formulieren wordt gebruikt, bewerkt de ontwerper de 
 | **Opslaan (repository)** | Commit en pusht de opgeslagen wijzigingen; beschikbaar zodra er wijzigingen zijn die nog niet zijn gepusht |
 | **Laden (repository)** | Pullt de formulierenrepositories en laadt de ontwerper opnieuw, na een bevestiging als er niet-opgeslagen wijzigingen zijn |
 
-Formulieren blijven in hun repository; nieuwe wachten, al bruikbaar, in [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) tot je pusht. Een formulier dat in een submap is opgeslagen, houdt zijn relatieve pad: `team/deploy.yaml` wordt gepusht naar `team/deploy.yaml` onder de formulierenmap van de repository. Een nieuw formulier waarvan het pad daar al bestaat, wordt niet overschreven; het blijft in staging, dus geef het een andere naam. Met meerdere formulierenrepositories vragen **Opslaan (repository)** en **Laden (repository)** welke, met als standaard die met het gecombineerde configuratiebestand van vroeger, anders de eerste; vanaf 7.9.0 vraagt de push het in het dialoogvenster van [Lokale inhoud pushen](#pushing-local-content), met **Alles pushen** naast **Push**.
+Formulieren blijven in hun repository: een nieuw formulierenbestand wordt rechtstreeks opgeslagen in de formulierenrepository die in zijn dialoogvenster **Nieuw bestand** is gekozen, al bruikbaar, en wacht daar op de push. Een formulier dat in een submap is opgeslagen, houdt zijn relatieve pad: `team/deploy.yaml` wordt gepusht naar `team/deploy.yaml` onder de formulierenmap van de repository. Met meerdere formulierenrepositories vragen **Opslaan (repository)** en **Laden (repository)** welke, met als standaard die met het gecombineerde configuratiebestand van vroeger, anders de eerste; vanaf 7.9.0 vraagt de push het in het dialoogvenster van [Lokale inhoud pushen](#pushing-local-content), met **Alles pushen** naast **Push**.
 
 Een push zet alle wijzigingen klaar, commit ze als `AnsibleForms` met het bericht `Forms sync by <user>`, en doet daarna een fetch, een rebase op de remote en een push, met tot vijf nieuwe pogingen. Een rebaseconflict wordt afgebroken en de bestanden met een conflict worden opgesomd; los ze op in de remote, of gebruik **Resetten** op de pagina Repositories. **Push** op de pagina Repositories doet hetzelfde.
 
-Wordt één enkele formulierenrepository leeg gekloond, dan kopieert AnsibleForms de basisconfiguratie en de formulieren naar haar working tree, zodat een push (**Opslaan (repository)**, of **Push** op de pagina Repositories) ze publiceert. Meer over de ontwerper staat in [Ontwerper en git](../gui/designer-and-git.html).
+Wordt één enkele formulierenrepository leeg gekloond, dan verplaatst AnsibleForms de lokale formulieren naar haar working tree, zodat een push (**Opslaan (repository)**, of **Push** op de pagina Repositories) ze publiceert. Meer over de ontwerper staat in [Ontwerper en git](../gui/designer-and-git.html).
 
 ---
 

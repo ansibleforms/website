@@ -5,7 +5,7 @@ parent: Repositorios git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
+translated_from: 4f4282abe0553a8e855021368c3fb2e46376d96c
 ---
 
 # Configuración en git
@@ -60,10 +60,10 @@ Un objeto se identifica por su nombre dentro de su tipo, nunca por su archivo: u
 
 Cada uno de los tres es un tipo de uso propio, que contiene un repositorio como máximo, y tiene su propia página: [Roles](roles.html), [Categorías](categories.html) y [Constantes](constants.html).
 
-Cada uno se lee de los archivos de su repositorio que dan su clave en el nivel superior, con cualquier nombre y en cualquier carpeta; un archivo puede dar los tres. Cada uno puede repartirse en varios archivos, dando cada rol, categoría o constante una sola vez: el diseñador muestra los archivos de las categorías y de las constantes junto a sus editores, donde añades una carpeta o un archivo y eliminas uno. Una clave que no contiene ningún repositorio sigue siendo local: los roles en la configuración base, su copia en la base de datos o el archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), y las categorías y las constantes en archivos de sus carpetas locales, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) y [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
+Cada uno se lee de los archivos de su repositorio que dan su clave en el nivel superior, con cualquier nombre y en cualquier carpeta; un archivo puede dar los tres. Cada uno puede repartirse en varios archivos, dando cada rol, categoría o constante una sola vez: el diseñador muestra los archivos de las categorías y de las constantes junto a sus editores, donde añades una carpeta o un archivo y eliminas uno. Una clave que no contiene ningún repositorio sigue siendo local: los archivos locales del Diseñador, guardados en la base de datos desde la 7.11.0.
 
 {: .note }
-> El archivo combinado de antes de un repositorio, con claves simples `roles:`, `categories:` y `constants:`, aún se lee en la 7.x para una clave que no da ningún archivo: obsoleto desde la 7.8.0 y ya no se lee en la 8.0, como indican el log del servidor, la salida del pull y la página del repositorio. Mueve cada clave a un archivo propio, por ejemplo `roles.yaml` con `controller_roles:`. Desde la 7.9.0 la configuración base pasa sus categorías y constantes a sus carpetas locales al arrancar, y conserva los roles que no contiene ningún repositorio.
+> El archivo combinado de antes de un repositorio, con claves simples `roles:`, `categories:` y `constants:`, aún se lee en la 7.x para una clave que no da ningún archivo: obsoleto desde la 7.8.0 y ya no se lee en la 8.0, como indican el log del servidor, la salida del pull y la página del repositorio. Mueve cada clave a un archivo propio, por ejemplo `roles.yaml` con `controller_roles:`. Desde la 7.11.0 una configuración base de antes se importa una sola vez en los archivos locales del Diseñador.
 
 El interruptor **¿Usar para configuración?** de antes desaparece: una instancia actualizada da **Roles**, **Categorías** y **Constantes** al repositorio que lo tenía. El config seed, las entradas `controller_repositories:` de un repositorio y la API aún aceptan `use_for_config` como alias obsoleto de los tres, con un aviso.
 

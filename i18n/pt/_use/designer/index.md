@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
 ---
 
 # Designer
@@ -91,7 +91,7 @@ A partir da 7.9.0 todas as secções têm a mesma barra de ferramentas: a mesma 
 
 | Botão | O que faz |
 |---|---|
-| **Novo ficheiro** | O primeiro de todas as barras: um novo ficheiro de formulários, de categorias ou de constantes, um playbook, um ficheiro de variáveis. Nos Inventários é **Novo inventário**, nos Fluxos de trabalho **Novo workflow**, nos Ambientes de execução **Novo ambiente de execução** |
+| **Novo ficheiro** | O primeiro de todas as barras: um novo ficheiro de formulários, de categorias ou de constantes, um playbook, um ficheiro de variáveis. Nos Inventários é **Novo inventário**, nos Fluxos de trabalho **Novo workflow**, nos Ambientes de execução **Novo ambiente de execução**. Com vários sítios onde o pôr (repositórios de formulários, ou os ficheiros locais e os repositórios dos Fluxos de trabalho ou dos Playbooks), a sua caixa pergunta qual |
 | **Importar** | Traz conteúdo de um ficheiro do seu computador, consulte [Importar](#import) |
 | **Validar** | Verifica o que está aberto. Nos Formulários, Categorias e Constantes toda a configuração, como antes; em todos os ficheiros YAML (playbooks, ficheiros de variáveis, inventários, workflows, ambientes de execução) o seu YAML: `The YAML is valid.`, ou porque não |
 | **Guardar** | Escreve as edições; **Guardar (local)** numa secção com um repositório |
@@ -124,17 +124,17 @@ A partir da 7.9.0 todas as secções podem repor uma versão anterior do que est
 
 | Secção | As versões listadas |
 |---|---|
-| **Playbooks**, **Ficheiros de variáveis**, **Inventários**, **Fluxos de trabalho** | Um ficheiro num repositório: o seu histórico git, os últimos 30 commits, seguindo as mudanças de nome. Um ficheiro local: um snapshot de cada gravação, o texto que a gravação substituiu, os últimos 10 por ficheiro |
+| **Playbooks**, **Ficheiros de variáveis**, **Inventários**, **Fluxos de trabalho** | Um ficheiro num repositório: o seu histórico git, os últimos 30 commits, seguindo as mudanças de nome. Um ficheiro local: o texto que cada gravação substituiu, os últimos 10 por ficheiro |
 | **Ambientes de execução** | O histórico git do ficheiro com a definição, cada versão mostrando a entrada dessa definição |
-| **Formulários**, **Categorias**, **Constantes** | As cópias de segurança da configuração, como antes (só sem um repositório de formulários, ou com a configuração na base de dados) |
+| **Formulários**, **Categorias**, **Constantes** | As cópias de segurança da aplicação (Definições > Cópias de segurança): uma escolhida repõe todos os ficheiros locais do Designer como ela os contém, sem tocar no resto da base de dados |
 
-**Restaurar uma versão anterior** lista as versões, a mais recente primeiro. Uma versão escolhida mostra como difere do texto aberto, sob **O que Restaurar muda**; **Restaurar** põe-na no editor, por guardar, pelo que **Guardar** a mantém e **Reverter** a descarta. Uma versão do ficheiro de um ambiente de execução sem a sua entrada mostra o ficheiro todo, e não pode ser restaurada. Os snapshots locais são guardados numa pasta escondida de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Restaurar uma versão anterior** lista as versões, a mais recente primeiro. Uma versão escolhida mostra como difere do texto aberto, sob **O que Restaurar muda**; **Restaurar** põe-na no editor, por guardar, pelo que **Guardar** a mantém e **Reverter** a descarta. Uma versão do ficheiro de um ambiente de execução sem a sua entrada mostra o ficheiro todo, e não pode ser restaurada. As versões de um playbook local são guardadas numa pasta escondida de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), as dos outros ficheiros locais na base de dados.
 
 ---
 
 ## Inventários locais
 
-A partir da 7.9.0 **Novo inventário** cria o inventário primeiro na pasta de inventários locais, pelo que não é preciso nenhum repositório para começar um. Pede primeiro o nome do inventário, verificado à medida que escreve: letras, dígitos, pontos, hífens e sublinhados, e nenhum inventário com esse nome ainda. O inventário é então uma pasta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) com o seu `inventory.yaml` e `group_vars/all.yaml`, e um formulário nomeia-o com `inventory:` como qualquer outro.
+A partir da 7.9.0 **Novo inventário** cria primeiro um inventário local, pelo que não é preciso nenhum repositório para começar um. Pede primeiro o nome do inventário, verificado à medida que escreve: letras, dígitos, pontos, hífens e sublinhados, e nenhum inventário com esse nome ainda. O inventário tem então o seu `inventory.yaml` e `group_vars/all.yaml`, guardados na base de dados desde a 7.11.0 e escritos também em [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), e um formulário nomeia-o com `inventory:` como qualquer outro.
 
 O seu **Push**, laranja depois de guardado, guarda-o no git: cada repositório de inventários é um inventário, pelo que vai sempre para um novo repositório. Abre-se a caixa **Novo** dos repositórios, com o nome do inventário e a utilização **Inventários** marcada; depois de o repositório ser clonado, o inventário move-se para ele e é enviado com push. Isto precisa de `allowInventoryDesign` e de acesso a **Definições > Repositórios**.
 

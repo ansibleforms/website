@@ -3,13 +3,13 @@ layout: default
 title: Configuration
 parent: Variables d'environnement
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
 ---
 
 # Configuration
 {: .no_toc }
 
-Le seed de configuration, l'endroit où la configuration est conservée, git et ytt
+Le seed de configuration, l'endroit où le contenu du concepteur est conservé, git et ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,19 +17,18 @@ Le seed de configuration, l'endroit où la configuration est conservée, git et 
 
 ---
 
-Modifiez-les pour décider d'où vient la configuration : un seed de configuration, la base de données, git ou des modèles ytt.
+Modifiez-les pour déclarer la configuration dans un seed de configuration, et pour utiliser git ou des modèles ytt.
 
 ---
 
 ## Exemple
 
-Appliquer un seed de configuration monté, le vérifier toutes les cinq minutes, et conserver la configuration de base dans la base de données. Dans `docker-compose.yml` :
+Appliquer un seed de configuration monté et le vérifier toutes les cinq minutes. Dans `docker-compose.yml` :
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,29 @@ Un seed invalide empêche le serveur de démarrer. Voir [Seed de configuration](
 
 ---
 
-## D'où la configuration de base est lue
+## Où le contenu du concepteur est conservé
 
-Les rôles qu'aucun dépôt ne contient proviennent de la configuration de base, le fichier de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) ou sa copie dans la base de données, selon cet ordre :
+Depuis la 7.11.0, le contenu du concepteur est conservé dans la base de données : les formulaires, les rôles, les catégories, les constantes, les workflows, les fichiers de variables, les inventaires et les environnements d'exécution. Les playbooks restent des fichiers, dans [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) ou dans l'arbre de travail d'un dépôt.
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quand elle est définie, dans l'environnement ou dans l'onglet **Configuration** de la page de paramètres : `1` lit la base de données, `0` lit le fichier.
-2. Sinon, la source de configuration stockée dans la base de données (`file` ou `database`), que les instances mises en place avant la 6.3.0 choisissaient sur la page de paramètres.
-3. Sinon, le fichier de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+| Contenu | D'où il vient |
+|---|---|
+| Les fichiers d'un dépôt | Son arbre de travail, lu dans la base de données après chaque clone, pull et push. Un enregistrement dans le concepteur écrit aussi le fichier dans l'arbre de travail, si bien que **Push** le commite |
+| Les fichiers locaux | La base de données seule. Chacun garde ses dix dernières versions, et **Restaurer** dans le concepteur les remet depuis une sauvegarde |
 
-Depuis la 7.8.0, une clé que contient un dépôt se superpose à cette base : le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes** donne cette clé depuis son fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:`, à défaut depuis le fichier combiné d'avant à sa racine (déprécié). Depuis la 7.9.0, les catégories et les constantes qu'aucun dépôt ne contient sont des fichiers de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) et [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), où celles de la base sont déplacées au démarrage. Voir [Configuration dans git](../repositories/config-as-code.html#roles-categories-and-constants), [Rôles](../repositories/roles.html), [Catégories](../repositories/categories.html) et [Constantes](../repositories/constants.html).
+Les inventaires et les fichiers de variables locaux sont aussi écrits dans [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) et [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH) à chaque modification, pour un runner qui partage les fichiers de l'application et un playbook qui en lit un par son chemin.
 
-Une `ENABLE_CONFIG_IN_DATABASE` définie explicitement l'emporte toujours, même `0` sur un `database` stocké. Elle est lue à chaque chargement de la configuration, si bien qu'une modification s'applique sans redémarrage. La page **Statut** montre la source utilisée dans son onglet **Informations**.
+### Passer à la 7.11.0
+{: .no_toc }
 
-La copie en base de données est la colonne `config_yaml` de la table `settings`, nommée `forms_yaml` avant la 7.6.0 : la mise à jour la renomme et garde son contenu. `GET /api/v2/settings/config` la renvoie sous la forme `config_yaml`, et aussi sous la forme `forms_yaml`, dépréciée.
+Le premier démarrage de la 7.11.0 importe une fois le contenu d'avant, après la sauvegarde de la mise à jour :
+
+1. La configuration de base, sa copie en base de données quand elle y était conservée, sinon le `config.yaml` d'un dépôt de formulaires, sinon le fichier de `CONFIG_PATH` : ses rôles, catégories et constantes deviennent les fichiers locaux `roles.yaml`, `categories.yaml` et `constants.yaml`, sauf si un dépôt donne déjà cette clé.
+2. Les dossiers locaux : `FORMS_FOLDER_PATH` (quand aucun dépôt n'est utilisé pour les formulaires), `VARS_FILES_PATH`, `INVENTORY_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH` et `CONSTANTS_PATH`.
+3. Les formulaires qui attendent dans `FORMS_STAGING_PATH`, déplacés dans le premier dépôt de formulaires.
+
+Rien n'est supprimé sur le disque, et l'import ne se relance pas. `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE`, `FORMS_FOLDER_PATH`, `FORMS_STAGING_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH` et `OLD_BACKUP_DAYS` sont dépréciées : le serveur journalise un avertissement à son démarrage tant que l'une est définie, et elles disparaissent dans la 8.0. Paramètres > Général n'a plus d'onglet **Configuration** ; le **fichier du seed de configuration** est dans son onglet **Serveur**.
+
+`GET /api/v2/settings/config` renvoie toujours les rôles sous la forme `config_yaml`, pour Paramètres > Rôles ; `PUT /api/v2/settings/importConfig`, `PUT /api/v2/settings/exportConfig` et `GET /api/v2/config/mode` répondent `410 Gone`.
 
 ---
 

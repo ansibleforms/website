@@ -3,7 +3,7 @@ layout: default
 title: ネイティブ
 parent: インストール
 nav_order: 2
-translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
+translated_from: 26d4b167aa29bf8811ff9069ac61312c2680e616
 ---
 
 # ネイティブインストール
@@ -69,7 +69,7 @@ translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 | `releases/<version>/` | 1 つのリリース。バンドル、Node.js へのリンク、Python の仮想環境、コレクション |
 | `current` | 実行中のリリースへのリンク。アップグレードでもロールバックでも切り替わります |
 | `runtime/` | リリース間で共有される Node.js、uv、Python |
-| `data/` | コンテナーが `/app/dist/persistent` としてマウントするもの。フォーム、プレイブック、基本設定、設定シード、証明書、ログ |
+| `data/` | コンテナーが `/app/dist/persistent` としてマウントするもの。プレイブック、設定シード、証明書、ログ |
 | `home/` | システムユーザーのホーム。 `data/ssh` と `data/git` にリンクされた `.ssh` と `.gitconfig` |
 | `app.env`, `rte.env` | サービスの設定とシークレット。root とシステムユーザーだけが読み取れます。ランナー用のファイルにはデータベースの設定は含まれません |
 | `installer-backups/` | アップグレード前や `backup` でインストーラーが作成するデータベースのバックアップ |

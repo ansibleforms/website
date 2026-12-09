@@ -3,13 +3,13 @@ layout: default
 title: Configurazione
 parent: Variabili d'ambiente
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
 ---
 
 # Configurazione
 {: .no_toc }
 
-Il config seed, dove si conserva la configurazione, git e ytt
+Il config seed, dove si conserva il contenuto del Designer, git e ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,19 +17,18 @@ Il config seed, dove si conserva la configurazione, git e ytt
 
 ---
 
-Modificale per decidere da dove arriva la configurazione: un config seed, il database, git o template ytt.
+Modificale per dichiarare la configurazione in un config seed e per usare git o template ytt.
 
 ---
 
 ## Esempio
 
-Applica un config seed montato, controllalo ogni cinque minuti, e tieni la configurazione di base nel database. In `docker-compose.yml`:
+Applica un config seed montato e controllalo ogni cinque minuti. In `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,29 @@ Un seed non valido impedisce l'avvio del server. Vedi [Config seed](../seed/) pe
 
 ---
 
-## Da dove si legge la configurazione di base
+## Dove si conserva il contenuto del Designer
 
-I ruoli che nessun repository contiene arrivano dalla configurazione di base, il file in [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) o la sua copia nel database, scelta in questo ordine:
+Dalla 7.11.0 il contenuto del Designer è conservato nel database: i moduli, i ruoli, le categorie, le costanti, i workflow, i file di variabili, gli inventari e gli execution environment. I playbook restano file, in [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) o nella copia di lavoro di un repository.
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quando è impostata, nell'ambiente o nella scheda **Configurazione** della pagina delle impostazioni: `1` legge il database, `0` legge il file.
-2. Altrimenti, l'origine della configurazione salvata nel database (`file` o `database`), che le istanze configurate prima della 6.3.0 sceglievano nella pagina delle impostazioni.
-3. Altrimenti, il file in [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+| Contenuto | Da dove arriva |
+|---|---|
+| I file di un repository | La sua copia di lavoro, letta nel database dopo ogni clone, pull e push. Un salvataggio nel Designer scrive il file anche nella copia di lavoro, così **Push** lo invia con un commit |
+| I file locali | Solo il database. Ognuno conserva le sue ultime dieci versioni, e il **Ripristina** del Designer li rimette a posto da un backup |
 
-Dalla 7.8.0 una chiave contenuta in un repository si sovrappone a questa base: il repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti** dà quella chiave dal suo file che dà `controller_roles:`, `controller_categories:` o `controller_constants:`, altrimenti dal file combinato di prima alla sua radice (deprecato). Dalla 7.9.0 le categorie e le costanti che nessun repository contiene sono file di [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), dove quelle della base vengono spostate all'avvio. Vedi [Configurazione in git](../repositories/config-as-code.html#roles-categories-and-constants), [Ruoli](../repositories/roles.html), [Categorie](../repositories/categories.html) e [Costanti](../repositories/constants.html).
+Gli inventari e i file di variabili locali vengono scritti anche in [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) e [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH) a ogni modifica, per un runner che condivide i file dell'app e per un playbook che ne legge uno dal suo percorso.
 
-Una `ENABLE_CONFIG_IN_DATABASE` impostata esplicitamente vince sempre, anche `0` su un `database` salvato. Viene letta ogni volta che la configurazione si carica, quindi una modifica si applica senza riavvio. La pagina **Stato** mostra l'origine in uso nella sua scheda **Informazioni**.
+### Aggiornare alla 7.11.0
+{: .no_toc }
 
-La copia nel database è la colonna `config_yaml` della tabella `settings`, chiamata `forms_yaml` prima della 7.6.0: l'aggiornamento la rinomina e ne mantiene il contenuto. `GET /api/v2/settings/config` la restituisce come `config_yaml`, e anche come `forms_yaml`, deprecata.
+Il primo avvio della 7.11.0 importa una sola volta il contenuto di prima, dopo il backup dell'aggiornamento:
+
+1. La configurazione di base, la sua copia nel database quando era conservata lì, altrimenti il `config.yaml` di un repository di moduli, altrimenti il file in `CONFIG_PATH`: i suoi ruoli, le categorie e le costanti diventano i file locali `roles.yaml`, `categories.yaml` e `constants.yaml`, a meno che un repository non dia già quella chiave.
+2. Le cartelle locali: `FORMS_FOLDER_PATH` (quando nessun repository è usato per i moduli), `VARS_FILES_PATH`, `INVENTORY_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH` e `CONSTANTS_PATH`.
+3. I moduli in attesa in `FORMS_STAGING_PATH`, spostati nel primo repository di moduli.
+
+Nulla su disco viene eliminato, e l'importazione non si ripete. `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE`, `FORMS_FOLDER_PATH`, `FORMS_STAGING_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH` e `OLD_BACKUP_DAYS` sono deprecate: il server registra un avviso all'avvio finché una è impostata, e spariscono nella 8.0. Impostazioni > Generale non ha più una scheda **Configurazione**; **Config seed file** è nella sua scheda **Server**.
+
+`GET /api/v2/settings/config` restituisce ancora i ruoli come `config_yaml`, per Impostazioni > Ruoli; `PUT /api/v2/settings/importConfig`, `PUT /api/v2/settings/exportConfig` e `GET /api/v2/config/mode` rispondono `410 Gone`.
 
 ---
 

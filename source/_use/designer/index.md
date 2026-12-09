@@ -90,7 +90,7 @@ From 7.9.0 every section has the same toolbar: the same action has the same icon
 
 | Button | What it does |
 |---|---|
-| **New file** | First on every toolbar: a new form file, a new categories or constants file, a playbook, a vars file. In the Inventories it is **New inventory**, in the Workflows **New workflow**, in the Execution environments **New execution environment** |
+| **New file** | First on every toolbar: a new form file, a new categories or constants file, a playbook, a vars file. In the Inventories it is **New inventory**, in the Workflows **New workflow**, in the Execution environments **New execution environment**. With several places to put it (forms repositories, or the local files and the repositories of the Workflows or the Playbooks), its dialog asks which |
 | **Import** | Brings in content from a file of your computer, see [Import](#import) |
 | **Validate** | Checks what is open. In the Forms, Categories and Constants the whole configuration, as before; in every YAML file (playbooks, vars files, inventories, workflows, execution environments) its YAML: `The YAML is valid.`, or why not |
 | **Save** | Writes the edits; **Save (local)** in a section with a repository |
@@ -123,17 +123,17 @@ From 7.9.0 every section can put back an earlier version of what is open, in one
 
 | Section | The versions listed |
 |---|---|
-| **Playbooks**, **Vars files**, **Inventories**, **Workflows** | A file in a repository: its git history, the latest 30 commits, its renames followed. A local file: a snapshot of each save, the text the save replaced, the latest 10 per file |
+| **Playbooks**, **Vars files**, **Inventories**, **Workflows** | A file in a repository: its git history, the latest 30 commits, its renames followed. A local file: the text each save replaced, the latest 10 per file |
 | **Execution environments** | The git history of the file holding the definition, each version showing that definition's entry |
-| **Forms**, **Categories**, **Constants** | The configuration backups, as before (only without a forms repository, or with the configuration in the database) |
+| **Forms**, **Categories**, **Constants** | The app's backups (Settings > Backups): one picked puts back every local file of the Designer as it holds them, the rest of the database untouched |
 
-**Restore an earlier version** lists the versions, newest first. A version picked shows how it differs from the text open, under **What Restore changes**; **Restore** puts it in the editor, unsaved, so **Save** keeps it and **Revert** drops it. A version of an execution environment's file without its entry shows the whole file, and cannot be restored. The local snapshots are kept in a hidden folder of [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Restore an earlier version** lists the versions, newest first. A version picked shows how it differs from the text open, under **What Restore changes**; **Restore** puts it in the editor, unsaved, so **Save** keeps it and **Revert** drops it. A version of an execution environment's file without its entry shows the whole file, and cannot be restored. A local playbook's versions are kept in a hidden folder of [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), the other local files' in the database.
 
 ---
 
 ## Local inventories
 
-From 7.9.0 **New inventory** makes the inventory in the local inventories folder first, so no repository is needed to start one. It asks the inventory's name first, checked as it is typed: letters, digits, dots, dashes and underscores, and no inventory of that name yet. The inventory is then a folder of [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) with its `inventory.yaml` and `group_vars/all.yaml`, and a form names it with `inventory:` as any other.
+From 7.9.0 **New inventory** makes a local inventory first, so no repository is needed to start one. It asks the inventory's name first, checked as it is typed: letters, digits, dots, dashes and underscores, and no inventory of that name yet. The inventory then has its `inventory.yaml` and `group_vars/all.yaml`, kept in the database since 7.11.0 and written to [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) too, and a form names it with `inventory:` as any other.
 
 Its **Push**, orange once it is saved, saves it in git: each inventories repository is one inventory, so it always goes into a new repository. The repositories' **New** dialog opens, named after the inventory and with the **Inventories** usage ticked; once the repository is cloned, the inventory moves into it and is pushed. This needs `allowInventoryDesign` and access to **Settings > Repositories**.
 

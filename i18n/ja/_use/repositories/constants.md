@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
+translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
 ---
 
 # 定数
@@ -43,7 +43,7 @@ controller_constants:
 
 定数の値は自由です: テキスト、数値、真偽値、リスト、マップのいずれでもよく、好きなだけ深く入れ子にできます。キーが定数の名前で、同じ階層のキーの中で一意です。
 
-定数のリポジトリがない場合、7.9.0 から定数はローカルフォルダー [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) にある同じ形式のファイルで、デザイナーの **プッシュ** でリポジトリに移せます ( [ローカルの内容のプッシュ](designer.html#pushing-local-content) を参照)。
+定数のリポジトリがない場合、定数は 7.11.0 以降データベースに保持されるデザイナーのローカルファイルで、同じ形式であり、デザイナーの **プッシュ** でリポジトリに移せます ( [ローカルの内容のプッシュ](designer.html#pushing-local-content) を参照)。
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Het workflowbestand
 nav_order: 2
-translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
+translated_from: 96fabd16f9a0fd2c355d182c36882d34b7be450f
 ---
 
 # Het workflowbestand
@@ -18,9 +18,9 @@ De syntax van een workflow, de soorten knooppunten en de uitvoeringsinstellingen
 
 ## Waar workflowbestanden staan
 
-Workflowbestanden zijn YAML-bestanden in de lokale map voor workflows en in elke repository die voor workflows wordt gebruikt.
+Workflowbestanden zijn YAML-bestanden van de lokale workflows van de Designer en van elke repository die voor workflows wordt gebruikt.
 
-- **De lokale map** is [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), standaard `workflows` onder de persistente map.
+- **De lokale workflows** worden sinds 7.11.0 in de database bewaard en bewerkt in de sectie **Workflows** van de Designer.
 - **Een repository** met **Gebruiken voor workflows?** aan wordt in zijn geheel gelezen, dus de workflowbestanden kunnen in elke map staan. De ontwerper slaat ze terug op in de repository, en **Push** stuurt ze naar de remote.
 
 Elk YAML-bestand met `controller_workflows` of `workflow_job_templates` wordt gelezen, tot zes mappen diep, en één bestand kan meerdere workflows bevatten. Een formulier verwijst naar een workflow via zijn `name`, dus houd de namen uniek: delen twee workflows een naam, dan mislukt een job die hem uitvoert, met de melding dat je er een moet hernoemen.

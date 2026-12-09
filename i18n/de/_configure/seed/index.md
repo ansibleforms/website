@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
+translated_from: 10b67a263750c8b421bbdb67e087ac607e59426f
 ---
 
 # Config-Seed
@@ -58,7 +58,7 @@ Das [Beispiel](example.html) zeigt jeden Abschnitt, und [Verwaltete Objekte](man
 
 Ein vor 7 geschriebener Seed funktioniert weiterhin: Jedes Element seines Abschnitts `awx` wird als Runner vom Typ `awx` angewendet, und das Protokoll warnt bei jeder Anwendung. Verschieben Sie diese Elemente vor dem Upgrade auf 8 unter `runners` mit `type: awx`.
 
-Der Seed enthält **weder** die Rollen noch die Kategorien noch die Konstanten: Ein Repository enthält sie als [Konfiguration in git](../repositories/config-as-code.html), sonst die Basiskonfiguration (`CONFIG_PATH`) und ihre lokalen Ordner. Dieses Repository ist eines der Objekte, die der Seed deklariert, daher kann der Seed nicht darin liegen.
+Der Seed enthält **weder** die Rollen noch die Kategorien noch die Konstanten: Ein Repository enthält sie als [Konfiguration in git](../repositories/config-as-code.html), sonst die lokalen Dateien des Designers. Dieses Repository ist eines der Objekte, die der Seed deklariert, daher kann der Seed nicht darin liegen.
 
 Der erste Admin kommt weiterhin aus `ADMIN_USERNAME` / `ADMIN_PASSWORD`, und die Benutzer von LDAP oder SSO bei der Anmeldung aus ihrem Verzeichnis. Seit 7.8.0 können die Abschnitte `users` und `groups` lokale Benutzer und Gruppen hinzufügen und einen Verzeichnisbenutzer sperren, bevor er sich anmeldet.
 

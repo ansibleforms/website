@@ -2,7 +2,7 @@
 layout: default
 title: Tu primer formulario
 nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+translated_from: 5d2b6f863785769b5cc7af029b93504f049be28d
 ---
 
 # Tu primer formulario
@@ -170,7 +170,7 @@ El formulario usa cuatro tipos de campo:
 `roles: [default]` permite a cualquier usuario con sesión iniciada ejecutar el formulario, y `categories: [Default]` lo coloca en la [categoría `Default`](repositories/categories.html#category-fields), que siempre existe.
 
 {: .note }
-> También puedes copiar `hello-world.yaml` en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) y [validarlo en VS Code](faq.html#vs-code-validation-for-form-files).
+> También puedes guardar `hello-world.yaml` en un [repositorio de formularios](repositories/) y [validarlo en VS Code](faq.html#vs-code-validation-for-form-files).
 
 ---
 

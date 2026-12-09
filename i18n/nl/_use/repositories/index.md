@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
 ---
 
 # Git-repositories
@@ -68,17 +68,17 @@ De variabelenbestanden komen uit de map `vars` van de eerste formulierenreposito
 
 ---
 
-## Hoe repositories samengaan met lokale mappen
+## Hoe repositories samengaan met lokale bestanden
 
-De inhoud van een repository vervangt de bijbehorende lokale map; deze tabel vat samen waar elk soort bestand vandaan wordt gelezen.
+De inhoud van een repository vervangt de bijbehorende lokale bestanden van de Designer, bewaard in de database; deze tabel vat samen waar elk soort bestand vandaan wordt gelezen.
 
 | Inhoud | Gelezen uit, de eerste treffer wint |
 |---|---|
-| Rollen, categorieën, constanten | Elke sleutel apart: 1. het bestand met `controller_roles:`, `controller_categories:` of `controller_constants:` in de repository met dat gebruikstype <br> 2. het gecombineerde bestand van vroeger van die repository (verouderd) <br> 3. de categorieën en de constanten: de bestanden van [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) of [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (vanaf 7.9.0) <br> 4. de basisconfiguratie: de database, wanneer de configuratie daar wordt bewaard ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), anders [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
-| Formulieren | Elke repository met **Formulieren** plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) alleen als er geen is |
+| Rollen, categorieën, constanten | Elke sleutel apart: 1. het bestand met `controller_roles:`, `controller_categories:` of `controller_constants:` in de repository met dat gebruikstype <br> 2. het gecombineerde bestand van vroeger van die repository (verouderd) <br> 3. de lokale bestanden van de Designer |
+| Formulieren | Elke repository met **Formulieren**; de lokale formulieren alleen als er geen is |
 | Playbooks | De repository met **Playbooks**, anders [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| Variabelenbestanden | De map `vars` van de eerste repository met **Formulieren** die er een heeft, anders [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
-| Workflows | Elke repository met **Workflows** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), samen |
+| Variabelenbestanden | De map `vars` van de eerste repository met **Formulieren** die er een heeft, anders de lokale variabelenbestanden |
+| Workflows | Elke repository met **Workflows** plus de lokale workflows, samen |
 
 Formulieren uit meerdere repositories worden gelezen in de volgorde waarin de repositories zijn toegevoegd. Bevatten twee ervan een formulier met dezelfde naam, dan wordt de kopie van de eerst toegevoegde repository gebruikt en noemt een waarschuwing beide kopieën, dus houd formuliernamen uniek over alle repositories.
 

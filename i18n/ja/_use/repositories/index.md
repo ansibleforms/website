@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
 ---
 
 # Git リポジトリ
@@ -68,15 +68,15 @@ forms-repo/
 
 ## リポジトリとローカルフォルダーの組み合わせ
 
-リポジトリの内容は、対応するローカルフォルダーの代わりに使われます。次の表は、ファイルの種類ごとの読み取り元をまとめたものです。
+リポジトリの内容は、データベースに保持されるデザイナーの対応するローカルファイルの代わりに使われます。次の表は、ファイルの種類ごとの読み取り元をまとめたものです。
 
 | 内容 | 読み取り元 (最初に一致したものが優先) |
 |---|---|
-| ロール、カテゴリ、定数 | キーごとに個別に: 1. その用途の種類を持つリポジトリで `controller_roles:`、 `controller_categories:`、 `controller_constants:` を持つファイル <br> 2. そのリポジトリの以前の統合ファイル (非推奨) <br> 3. カテゴリと定数: [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) または [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) のファイル (7.9.0 以降) <br> 4. 基本設定: 設定をデータベースに保存している場合はデータベース ( [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) )、それ以外は [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
-| フォーム | **フォーム** のすべてのリポジトリと `FORMS_STAGING_PATH`。 [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) はそれらがない場合のみ |
+| ロール、カテゴリ、定数 | キーごとに個別に: 1. その用途の種類を持つリポジトリで `controller_roles:`、 `controller_categories:`、 `controller_constants:` を持つファイル <br> 2. そのリポジトリの以前の統合ファイル (非推奨) <br> 3. デザイナーのローカルファイル |
+| フォーム | **フォーム** のすべてのリポジトリ。ローカルフォームはそれらがない場合のみ |
 | Playbook | **Playbook** のリポジトリ。ない場合は [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| 変数ファイル | `vars` フォルダーを持つ最初の **フォーム** のリポジトリのそのフォルダー。ない場合は [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
-| ワークフロー | **ワークフロー** のすべてのリポジトリと [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH) の両方 |
+| 変数ファイル | `vars` フォルダーを持つ最初の **フォーム** のリポジトリのそのフォルダー。ない場合はローカルの変数ファイル |
+| ワークフロー | **ワークフロー** のすべてのリポジトリとローカルのワークフローの両方 |
 
 複数のリポジトリのフォームは、リポジトリが追加された順に読み取られます。2 つのリポジトリに同じ名前のフォームがある場合は、先に追加されたリポジトリのものが使われ、警告に両方のコピーが示されます。そのため、フォーム名はリポジトリ間で重複しないようにしてください。
 

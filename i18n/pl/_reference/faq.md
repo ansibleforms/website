@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+translated_from: f3ace923156f29cfd35024ad478629a938e1eabf
 ---
 
 # Najczęściej zadawane pytania
@@ -861,7 +861,7 @@ demo: {}
 Wczytanych danych można następnie użyć:
 
 ```yaml
-# konfiguracja bazowa (CONFIG_PATH)
+# plik formularzy
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")

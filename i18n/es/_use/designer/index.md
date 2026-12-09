@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
 ---
 
 # Diseñador
@@ -93,7 +93,7 @@ Un botón que tiene una sección se muestra siempre, y se atenúa mientras no pu
 
 | Botón | Qué hace |
 |---|---|
-| **Nuevo archivo** | El primero de cada barra: un archivo de formularios nuevo, un archivo de categorías o de constantes, un playbook, un archivo de variables. En Inventarios es **Nuevo inventario**, en Flujos de trabajo **Nuevo workflow**, en Entornos de ejecución **Nuevo entorno de ejecución** |
+| **Nuevo archivo** | El primero de cada barra: un archivo de formularios nuevo, un archivo de categorías o de constantes, un playbook, un archivo de variables. En Inventarios es **Nuevo inventario**, en Flujos de trabajo **Nuevo workflow**, en Entornos de ejecución **Nuevo entorno de ejecución**. Con varios sitios donde ponerlo (repositorios de formularios, o los archivos locales y los repositorios de los Flujos de trabajo o de los Playbooks), su diálogo pregunta cuál |
 | **Importar** | Trae contenido de un archivo de tu ordenador, consulta [Importar](#import) |
 | **Validar** | Comprueba lo que está abierto. En Formularios, Categorías y Constantes toda la configuración, como antes; en cada archivo YAML (playbooks, archivos de variables, inventarios, workflows, entornos de ejecución) su YAML: `The YAML is valid.`, o por qué no |
 | **Guardar** | Escribe las ediciones; **Guardar (local)** en una sección con un repositorio |
@@ -126,19 +126,19 @@ Desde la 7.9.0 cada sección puede recuperar una versión anterior de lo que est
 
 | Sección | Las versiones listadas |
 |---|---|
-| **Playbooks**, **Archivos de variables**, **Inventarios**, **Flujos de trabajo** | Un archivo de un repositorio: su historial de git, los últimos 30 commits, siguiendo sus renombrados. Un archivo local: una instantánea de cada guardado, el texto que reemplazó el guardado, las últimas 10 por archivo |
+| **Playbooks**, **Archivos de variables**, **Inventarios**, **Flujos de trabajo** | Un archivo de un repositorio: su historial de git, los últimos 30 commits, siguiendo sus renombrados. Un archivo local: el texto que reemplazó cada guardado, las últimas 10 por archivo |
 | **Entornos de ejecución** | El historial de git del archivo que contiene la definición, y cada versión muestra la entrada de esa definición |
-| **Formularios**, **Categorías**, **Constantes** | Las copias de seguridad de la configuración, como antes (solo sin un repositorio de formularios, o con la configuración en la base de datos) |
+| **Formularios**, **Categorías**, **Constantes** | Las copias de seguridad de la aplicación (Configuración > Copias de seguridad): una elegida devuelve todos los archivos locales del Diseñador como los contiene, y el resto de la base de datos queda intacto |
 
-**Restaurar una versión anterior** lista las versiones, la más reciente primero. Una versión elegida muestra en qué se diferencia del texto abierto, bajo **Lo que cambia Restaurar**; **Restaurar** la pone en el editor, sin guardar, así que **Guardar** la conserva y **Revertir** la descarta. Una versión del archivo de un entorno de ejecución sin su entrada muestra el archivo entero, y no se puede restaurar. Las instantáneas locales se guardan en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Restaurar una versión anterior** lista las versiones, la más reciente primero. Una versión elegida muestra en qué se diferencia del texto abierto, bajo **Lo que cambia Restaurar**; **Restaurar** la pone en el editor, sin guardar, así que **Guardar** la conserva y **Revertir** la descarta. Una versión del archivo de un entorno de ejecución sin su entrada muestra el archivo entero, y no se puede restaurar. Las versiones de un playbook local se guardan en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), las de los demás archivos locales en la base de datos.
 
 ---
 
 ## Inventarios locales
 
-Desde la 7.9.0 **Nuevo inventario** crea el inventario primero en la carpeta de inventarios locales, así que no hace falta ningún repositorio para empezar uno.
+Desde la 7.9.0 **Nuevo inventario** crea primero un inventario local, así que no hace falta ningún repositorio para empezar uno.
 
-Pide primero el nombre del inventario, comprobado mientras se escribe: letras, dígitos, puntos, guiones y guiones bajos, y que no exista ya un inventario con ese nombre. El inventario es entonces una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con su `inventory.yaml` y `group_vars/all.yaml`, y un formulario lo nombra con `inventory:` como cualquier otro.
+Pide primero el nombre del inventario, comprobado mientras se escribe: letras, dígitos, puntos, guiones y guiones bajos, y que no exista ya un inventario con ese nombre. El inventario tiene entonces su `inventory.yaml` y `group_vars/all.yaml`, guardados en la base de datos desde la 7.11.0 y escritos también en [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), y un formulario lo nombra con `inventory:` como cualquier otro.
 
 Su **Push**, naranja una vez guardado, lo guarda en git: cada repositorio de inventarios es un inventario, así que siempre va a un repositorio nuevo. Se abre el diálogo **Nuevo** de los repositorios, con el nombre del inventario y el uso **Inventarios** marcado; cuando el repositorio está clonado, el inventario pasa a él y se hace push. Esto necesita `allowInventoryDesign` y acceso a **Configuración > Conexiones > Repositorios**.
 

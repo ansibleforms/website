@@ -3,13 +3,13 @@ layout: default
 title: Configuració
 parent: Variables d'entorn
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
 ---
 
 # Configuració
 {: .no_toc }
 
-La llavor de configuració, on es desa la configuració, git i ytt
+La llavor de configuració, on es desa el contingut del Dissenyador, git i ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,19 +17,18 @@ La llavor de configuració, on es desa la configuració, git i ytt
 
 ---
 
-Canvia aquestes variables per decidir d'on surt la configuració: una llavor de configuració, la base de dades, git o plantilles ytt.
+Canvia aquestes variables per declarar la configuració en una llavor de configuració i per fer servir git o plantilles ytt.
 
 ---
 
 ## Exemple
 
-Aplica una llavor de configuració muntada, comprova-la cada cinc minuts i desa la configuració base a la base de dades. A `docker-compose.yml`:
+Aplica una llavor de configuració muntada i comprova-la cada cinc minuts. A `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,29 @@ Una llavor no vàlida impedeix que el servidor arrenqui. Vegeu [Llavor de config
 
 ---
 
-## D'on es llegeix la configuració base
+## On es desa el contingut del Dissenyador
 
-Els rols que cap repositori no conté surten de la configuració base, el fitxer de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) o la seva còpia a la base de dades, decidit en aquest ordre:
+Des de la 7.11.0 el contingut del Dissenyador es desa a la base de dades: els formularis, els rols, les categories, les constants, els workflows, els fitxers de variables, els inventaris i els entorns d'execució. Els playbooks continuen sent fitxers, a [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) o a la còpia de treball d'un repositori.
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quan està definida, a l'entorn o a la pestanya **Configuració** de la pàgina de configuració: `1` llegeix la base de dades, `0` llegeix el fitxer.
-2. Si no, l'origen de configuració desat a la base de dades (`file` o `database`), que les instàncies configurades abans de la 6.3.0 van triar a la pàgina de configuració.
-3. Si no, el fitxer de [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+| Contingut | D'on surt |
+|---|---|
+| Els fitxers d'un repositori | La seva còpia de treball, llegida a la base de dades després de cada clone, pull i push. Un desat al Dissenyador també escriu el fitxer a la còpia de treball, de manera que **Push** el confirma |
+| Els fitxers locals | Només la base de dades. Cadascun conserva les seves deu últimes versions, i **Restaura** del Dissenyador les recupera d'una còpia de seguretat |
 
-Des de la 7.8.0 una clau que conté un repositori se superposa a aquesta base: el repositori amb el tipus d'ús **Rols**, **Categories** o **Constants** dona aquesta clau des del seu fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:`, i si no des del fitxer combinat d'abans a la seva arrel (obsolet). Des de la 7.9.0 les categories i les constants que cap repositori no conté són fitxers de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), on es mouen les de la base en arrencar. Vegeu [Configuració a git](../repositories/config-as-code.html#roles-categories-and-constants), [Rols](../repositories/roles.html), [Categories](../repositories/categories.html) i [Constants](../repositories/constants.html).
+Els inventaris i els fitxers de variables locals també s'escriuen a [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) i [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH) a cada canvi, per a un runner que comparteix els fitxers de l'aplicació i un playbook que en llegeix un pel seu camí.
 
-Un `ENABLE_CONFIG_IN_DATABASE` definit explícitament sempre guanya, fins i tot `0` davant d'un `database` desat. Es llegeix cada vegada que es carrega la configuració, així que un canvi s'aplica sense reiniciar. La pàgina **Estat** mostra l'origen en ús a la seva pestanya **Informació**.
+### Actualitzar a la 7.11.0
+{: .no_toc }
 
-La còpia de la base de dades és la columna `config_yaml` de la taula `settings`, anomenada `forms_yaml` abans de la 7.6.0: l'actualització la reanomena i en conserva el contingut. `GET /api/v2/settings/config` la retorna com a `config_yaml`, i també com a `forms_yaml`, obsolet.
+El primer inici de la 7.11.0 importa una sola vegada el contingut d'abans, després de la còpia de seguretat de l'actualització:
+
+1. La configuració base, la seva còpia a la base de dades quan s'hi desava, si no el `config.yaml` d'un repositori de formularis, si no el fitxer de `CONFIG_PATH`: els seus rols, categories i constants es converteixen en els fitxers locals `roles.yaml`, `categories.yaml` i `constants.yaml`, tret que un repositori ja doni aquesta clau.
+2. Les carpetes locals: `FORMS_FOLDER_PATH` (quan no es fa servir cap repositori per als formularis), `VARS_FILES_PATH`, `INVENTORY_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH` i `CONSTANTS_PATH`.
+3. Els formularis que esperen a `FORMS_STAGING_PATH`, moguts al primer repositori de formularis.
+
+No se suprimeix res del disc, i la importació no es torna a executar. `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE`, `FORMS_FOLDER_PATH`, `FORMS_STAGING_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH` i `OLD_BACKUP_DAYS` són obsolets: el servidor registra un avís en arrencar mentre n'hi hagi una de definida, i desapareixen a la 8.0. Configuració > General ja no té la pestanya **Configuració**; **Config seed file** és a la pestanya **Servidor**.
+
+`GET /api/v2/settings/config` encara retorna els rols com a `config_yaml`, per a Configuració > Rols; `PUT /api/v2/settings/importConfig`, `PUT /api/v2/settings/exportConfig` i `GET /api/v2/config/mode` responen `410 Gone`.
 
 ---
 

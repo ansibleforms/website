@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
+translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
 ---
 
 # Constants
@@ -43,7 +43,7 @@ El tipus d'ús **Constants** és sota **Dissenyador** al pas **Ús** d'un reposi
 
 El valor d'una constant és lliure: un text, un nombre, un booleà, una llista o un mapa, imbricat tan endins com vulguis. La seva clau és el seu nom, únic entre les claus del mateix nivell.
 
-Sense un repositori per a elles, les constants són fitxers de la carpeta local [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) des de la 7.9.0, amb el mateix format, i un **Push** al Dissenyador les mou a un repositori (vegeu [Enviar contingut local](designer.html#pushing-local-content)).
+Sense un repositori per a elles, les constants són fitxers locals del Dissenyador, desats a la base de dades des de la 7.11.0, amb el mateix format, i un **Push** al Dissenyador les mou a un repositori (vegeu [Enviar contingut local](designer.html#pushing-local-content)).
 
 ---
 

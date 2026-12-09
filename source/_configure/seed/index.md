@@ -57,7 +57,7 @@ The [Example](example.html) shows every section, and [Managed objects](managed-o
 
 A seed written before 7 keeps working: each item of its `awx` section is applied as a runner of type `awx`, and the log warns at every apply. Move those items under `runners` with `type: awx` before upgrading to 8.
 
-The seed does **not** hold the roles, the categories nor the constants: a repository holds them as [config as code](../repositories/config-as-code.html), else the base configuration (`CONFIG_PATH`) and its local folders. That repository is one of the objects the seed declares, so the seed cannot live inside it.
+The seed does **not** hold the roles, the categories nor the constants: a repository holds them as [config as code](../repositories/config-as-code.html), else the Designer's local files. That repository is one of the objects the seed declares, so the seed cannot live inside it.
 
 The first admin still comes from `ADMIN_USERNAME` / `ADMIN_PASSWORD`, and the users of LDAP or SSO from their directory at sign-in. Since 7.8.0 the `users` and `groups` sections can add local users and groups, and block a directory user before it signs in.
 

@@ -8,7 +8,7 @@ nav_order: 5
 # Configuration
 {: .no_toc }
 
-The config seed, where the configuration is kept, git and ytt
+The config seed, where the Designer's content is kept, git and ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,19 +16,18 @@ The config seed, where the configuration is kept, git and ytt
 
 ---
 
-Change these to decide where the configuration comes from: a config seed, the database, git or ytt templates.
+Change these to declare the configuration in a config seed, and to use git or ytt templates.
 
 ---
 
 ## Example
 
-Apply a mounted config seed, check it every five minutes, and keep the base configuration in the database. In `docker-compose.yml`:
+Apply a mounted config seed and check it every five minutes. In `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -38,19 +37,29 @@ An invalid seed stops the server from starting. See [Config seed](../seed/) for 
 
 ---
 
-## Where the base configuration is read from
+## Where the Designer's content is kept
 
-The roles no repository holds come from the base configuration, the file at [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) or its copy in the database, decided in this order:
+Since 7.11.0 the Designer's content is kept in the database: the forms, the roles, the categories, the constants, the workflows, the vars files, the inventories and the execution environments. The playbooks stay files, in [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) or a repository's working tree.
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), when it is set, in the environment or on the **Configuration** tab of the settings page: `1` reads the database, `0` reads the file.
-2. Otherwise, the configuration source stored in the database (`file` or `database`), which instances set up before 6.3.0 chose on the settings page.
-3. Otherwise, the file at [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+| Content | Where it comes from |
+|---|---|
+| A repository's files | Its working tree, read into the database after every clone, pull and push. A save in the Designer writes the file into the working tree as well, so **Push** commits it |
+| Local files | The database only. Each keeps its last ten versions, and the Designer's **Restore** puts them back from a backup |
 
-Since 7.8.0 a key that a repository holds is laid over this base: the repository with the **Roles**, **Categories** or **Constants** usage type gives that key from its file giving `controller_roles:`, `controller_categories:` or `controller_constants:`, else from the combined file of before at its root (deprecated). From 7.9.0 the categories and the constants no repository holds are files of [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) and [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), where the base's move at the start. See [Configuration in git](../repositories/config-as-code.html#roles-categories-and-constants), [Roles](../repositories/roles.html), [Categories](../repositories/categories.html) and [Constants](../repositories/constants.html).
+The local inventories and vars files are also written to [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) and [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH) on every change, for a runner that shares the app's files and a playbook that reads one by its path.
 
-An explicitly set `ENABLE_CONFIG_IN_DATABASE` always wins, even `0` over a stored `database`. It is read each time the configuration loads, so a change applies without a restart. The **Status** page shows the source in use on its **Information** tab.
+### Upgrading to 7.11.0
+{: .no_toc }
 
-The copy in the database is the `config_yaml` column of the `settings` table, named `forms_yaml` before 7.6.0: the upgrade renames it and keeps its content. `GET /api/v2/settings/config` returns it as `config_yaml`, and also as `forms_yaml`, deprecated.
+The first start of 7.11.0 imports the content of before once, after the upgrade's backup:
+
+1. The base configuration, its database copy when it was kept there, else a forms repository's `config.yaml`, else the file at `CONFIG_PATH`: its roles, categories and constants become local files `roles.yaml`, `categories.yaml` and `constants.yaml`, unless a repository already gives that key.
+2. The local folders: `FORMS_FOLDER_PATH` (when no repository is used for forms), `VARS_FILES_PATH`, `INVENTORY_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH` and `CONSTANTS_PATH`.
+3. The forms waiting in `FORMS_STAGING_PATH`, moved into the first forms repository.
+
+Nothing on disk is deleted, and the import does not run again. `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE`, `FORMS_FOLDER_PATH`, `FORMS_STAGING_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH` and `OLD_BACKUP_DAYS` are deprecated: the server logs a warning at its start while one is set, and they go in 8.0. Settings > General has no **Configuration** tab any more; **Config seed file** is on its **Server** tab.
+
+`GET /api/v2/settings/config` still returns the roles as `config_yaml`, for Settings > Roles; `PUT /api/v2/settings/importConfig`, `PUT /api/v2/settings/exportConfig` and `GET /api/v2/config/mode` answer `410 Gone`.
 
 ---
 

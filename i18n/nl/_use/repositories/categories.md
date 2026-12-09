@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
+translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
 ---
 
 # Categorieën
@@ -45,7 +45,7 @@ controller_categories:
 
 Het gebruikstype **Categorieën** staat onder **Designer** in de stap **Gebruik** van een repository (zie [De gebruikstypen](config-as-code.html#the-usage-types)). Elk YAML-bestand van de repository, met elke naam en in elke map, dat `controller_categories:` op het hoogste niveau geeft, bevat categorieën: één bestand kan ze allemaal bevatten, of ze kunnen over meerdere zijn verspreid, waarbij elke categorie één keer wordt gegeven. Een repository die er nog geen bevat, krijgt haar eerste in `categories/categories.yaml`.
 
-Zonder repository ervoor zijn de categorieën vanaf 7.9.0 bestanden van de lokale map [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH), in hetzelfde formaat, en een **Push** in de Designer verplaatst ze naar een repository (zie [Lokale inhoud pushen](designer.html#pushing-local-content)).
+Zonder repository ervoor zijn de categorieën lokale bestanden van de Designer, sinds 7.11.0 in de database bewaard, in hetzelfde formaat, en een **Push** in de Designer verplaatst ze naar een repository (zie [Lokale inhoud pushen](designer.html#pushing-local-content)).
 
 ---
 

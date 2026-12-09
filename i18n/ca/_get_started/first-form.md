@@ -2,7 +2,7 @@
 layout: default
 title: El teu primer formulari
 nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+translated_from: 5d2b6f863785769b5cc7af029b93504f049be28d
 ---
 
 # El teu primer formulari
@@ -168,7 +168,7 @@ El formulari fa servir quatre tipus de camp:
 `roles: [default]` permet que qualsevol usuari que hagi iniciat sessió executi el formulari, i `categories: [Default]` el posa a la [categoria `Default`](repositories/categories.html#category-fields), que sempre hi és.
 
 {: .note }
-> També pots copiar `hello-world.yaml` a [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH), i [validar-lo a VS Code](faq.html#vs-code-validation-for-form-files).
+> També pots conservar `hello-world.yaml` en un [repositori de formularis](repositories/), i [validar-lo a VS Code](faq.html#vs-code-validation-for-form-files).
 
 ---
 

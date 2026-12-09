@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
 ---
 
 # Formulartypen
@@ -40,9 +40,9 @@ AnsibleForms lädt Formulare von folgenden Orten:
    - Formulare aus allen aktivierten Repositories werden automatisch zusammengeführt.
    - In jedem Repository wird zuerst nach einem Unterordner `forms/` gesucht.
    - Gibt es keinen Unterordner `forms/`, wird das Stammverzeichnis des Repositorys verwendet.
-   - Formulare, die im Designer erstellt und noch nicht gepusht wurden, liegen in einem Staging-Ordner ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) und werden mit ihnen geladen.
+   - Ein im Designer erstelltes Formular wird in dem gewählten Repository gespeichert und sofort geladen, noch vor dem Push.
 
-2. **AUS DEM LOKALEN ORDNER** : der lokale Ordner `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), wenn bei keinem Repository „Für Formulare verwenden“ aktiviert ist
+2. **AUS DEN LOKALEN FORMULAREN** : die lokalen Formulare des Designers, in der Datenbank gehalten, wenn bei keinem Repository „Für Formulare verwenden“ aktiviert ist
 
 {: .warning }
 > **Hinweis:** Ist „Für Formulare verwenden“ bei mehreren Repositories aktiviert, werden alle ihre Formulare zusammengeführt. Formularnamen müssen über alle Repositories hinweg eindeutig sein, um Konflikte zu vermeiden.

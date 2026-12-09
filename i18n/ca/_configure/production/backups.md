@@ -5,7 +5,7 @@ parent: En producció
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: b5428a92e5d84077011055ea374de105139277ce
 ---
 
 # Còpies de seguretat
@@ -59,14 +59,13 @@ Cada còpia de seguretat és una carpeta sota `BACKUP_PATH`, amb el nom de la se
 | Fitxer | Contingut |
 |------|---------|
 | `ansibleforms.sql` | El bolcat de la base de dades `AnsibleForms`: usuaris, grups, credencials, tasques, ajustos, el rastre d'auditoria |
-| Configuració base | El fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
-| `forms/` | La carpeta de [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `content.json.gz` | Els fitxers locals del Dissenyador, el que **Restaura** del Dissenyador recupera sense restaurar la base de dades |
 | `managed.env` | El fitxer d'entorn que escriuen les pàgines de configuració, sense `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` ni `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La descripció de la còpia de seguretat |
 
 Una còpia de seguretat el bolcat de la qual falla s'elimina de nou i es registra com a error. La pàgina **Estat** avisa quan no hi ha cap còpia, quan la més recent té més de dos dies o quan no té cap bolcat utilitzable, i comprova que l'eina de bolcat existeix.
 
-En canvi, [`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) conserva els punts de restauració del dissenyador (60 dies per defecte).
+Des de la 7.11.0 el contingut del Dissenyador és al bolcat: una còpia ja no copia `config.yaml` ni la carpeta de formularis. Una còpia feta abans encara els conté, i restaurar-la els torna a posar.
 
 ---
 
@@ -75,7 +74,7 @@ En canvi, [`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAY
 Restaura des de la [pàgina **Còpies de seguretat**](../gui/administration.html#restore), amb **Crea una còpia de seguretat nova abans de restaurar** marcat. Una restauració:
 
 * reprodueix `ansibleforms.sql`, que substitueix tota la base de dades; des de la 7.3.0 una còpia d'una versió anterior es torna a actualitzar després, com a l'inici d'una versió nova, i s'informa d'un pedaç que falla
-* torna a copiar la configuració base, i substitueix la carpeta `forms/` per la de la còpia: des de la 7.3.0 els formularis que no són a la còpia s'eliminen en lloc de conservar-se, els enllaços i el mode de la carpeta es mantenen, i una còpia fallida fa tornar la carpeta enrere
+* recupera el contingut del Dissenyador amb la base de dades (des de la 7.11.0 és al bolcat). Una còpia feta abans de la 7.11.0 també torna a copiar la seva configuració base i substitueix la carpeta `forms/` per la seva, d'on les llegeix la importació única de la 7.11.0
 * **no** restaura `managed.env`, perquè descriu l'amfitrió d'on prové la còpia. El botó **Restaura l'entorn** el torna a posar si es demana, conserva el fitxer actual com a `.env.bak`, i necessita un reinici.
 
 Una còpia de seguretat sense un bolcat utilitzable es rebutja; després d'una restauració interrompuda, corregeix la causa i torna a restaurar.

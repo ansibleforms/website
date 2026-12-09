@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: fecda890fc12b060657b63d88bfd7948debc9f3e
 ---
 
 # Administración
@@ -61,11 +61,11 @@ La propia instancia: su configuración, su estado de salud y sus copias de segur
 
 | Página | Para qué sirve |
 |---|---|
-| **General** | Las variables de entorno, en pestañas de Configuración a Registro. Consulta [Variables de entorno](../customization/). |
+| **General** | Las variables de entorno, en pestañas de Servidor a Registro. Consulta [Variables de entorno](../customization/). |
 | **Estado** | La salud de la instancia y de los sistemas de los que depende, en las pestañas Comprobaciones e Información. Consulta [Monitorización](../production/monitoring.html). |
-| **Copias de seguridad** | Hacer, restaurar y eliminar copias de seguridad de la base de datos, la configuración base y los formularios. Consulta [Copias de seguridad](../production/backups.html). |
+| **Copias de seguridad** | Hacer, restaurar y eliminar copias de seguridad de la base de datos, que contiene el contenido del Diseñador. Consulta [Copias de seguridad](../production/backups.html). |
 
-![Configuración > General, la pestaña Configuración](../assets/screenshots/settings.jpg)
+![Configuración > General](../assets/screenshots/settings.jpg)
 
 ### Copias de seguridad
 

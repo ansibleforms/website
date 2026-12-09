@@ -5,7 +5,7 @@ parent: Repositorios git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
 ---
 
 # Roles
@@ -55,7 +55,7 @@ El tipo de uso **Roles** está bajo **Acceso** en el paso **Uso** de un reposito
 
 Cada rol se comprueba por separado: uno que no es válido se rechaza solo, se sirve mientras tanto la última versión leída, y los demás se sirven. Un rol que nombra un grupo o usuario local, un runner o un almacén de secretos que no existe se sirve tal cual, y el nombre se indica en la página del repositorio y en la salida de su pull, para que una errata no pase desapercibida. Los roles `admin` y `default` existen siempre: uno que un pull ya no da conserva su última versión, y si no, `admin` contiene `local/admins` y `default` nada más que los valores predeterminados de la aplicación.
 
-Sin un repositorio para ellos, los roles son los de la configuración base: su copia en la base de datos, o el archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (consulta [Dónde se lee la configuración base](../customization/configuration.html#where-the-base-configuration-is-read-from)). Activar **Roles** para un repositorio los escribe en él, a la espera de su **Push** (consulta [Activar o desactivar un uso](config-as-code.html#turning-a-usage-on-or-off)).
+Sin un repositorio para ellos, los roles son archivos locales del Diseñador, guardados en la base de datos, en el mismo formato (consulta [Dónde se guarda el contenido del Diseñador](../customization/configuration.html#where-the-designers-content-is-kept)). Activar **Roles** para un repositorio los escribe en él, a la espera de su **Push** (consulta [Activar o desactivar un uso](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -102,7 +102,7 @@ Todo usuario con sesión iniciada tiene el rol `default`, así que un formulario
 `default` se llamaba `public` antes de la 7.0.0, y el nombre antiguo sigue funcionando:
 
 - **En un formulario**, `roles: [public]` sigue coincidiendo con todos los usuarios, así que tus formularios no necesitan cambios.
-- **En la configuración base**, un rol llamado `public` se renombra a `default` al cargarse, tras una copia de seguridad.
+- **En los roles locales**, un rol llamado `public` se renombra a `default` al cargarse.
 - **En una plantilla ytt**, el rol se renombra solo en lo que produce, con un aviso; la 8.0 rechaza ahí `public`.
 
 Un conjunto de roles con un rol `default` y un rol `public` a la vez se rechaza, porque son el mismo rol.

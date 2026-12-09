@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
 ---
 
 # Tipos de formulário
@@ -40,9 +40,9 @@ O AnsibleForms carrega os formulários a partir das seguintes localizações:
    - Os formulários de todos os repositórios ativados são juntados automaticamente.
    - Em cada repositório procura-se primeiro uma subpasta `forms/`.
    - Se não existir nenhuma subpasta `forms/`, usa-se a raiz do repositório.
-   - Os formulários criados no designer e ainda não enviados (push) são mantidos numa pasta de preparação ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) e carregados juntamente com eles.
+   - Um formulário criado no designer é guardado no repositório escolhido e carregado logo, antes de ser enviado (push).
 
-2. **A PARTIR DA PASTA LOCAL** : a pasta local `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quando nenhum repositório tem "Usar para formulários" ativado
+2. **A PARTIR DOS FORMULÁRIOS LOCAIS** : os formulários locais do designer, guardados na base de dados, quando nenhum repositório tem "Usar para formulários" ativado
 
 {: .warning }
 > **Nota:** Quando "Usar para formulários" está ativado em vários repositórios, todos os seus formulários são juntados. Os nomes dos formulários têm de ser únicos entre repositórios para evitar conflitos.

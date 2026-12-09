@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
+translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
 ---
 
 # Konstanten
@@ -43,7 +43,7 @@ Der Verwendungstyp **Konstanten** steht unter **Designer** im Schritt **Verwendu
 
 Der Wert einer Konstante ist frei: ein Text, eine Zahl, ein Boolean, eine Liste oder eine Map, beliebig tief verschachtelt. Ihr Schlüssel ist ihr Name, eindeutig unter den Schlüsseln derselben Ebene.
 
-Ohne Repository für sie sind die Konstanten ab 7.9.0 Dateien des lokalen Ordners [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), im selben Format, und ein **Push** im Designer verschiebt sie in ein Repository (siehe [Lokalen Inhalt pushen](designer.html#pushing-local-content)).
+Ohne Repository für sie sind die Konstanten lokale Dateien des Designers, seit 7.11.0 in der Datenbank gehalten, im selben Format, und ein **Push** im Designer verschiebt sie in ein Repository (siehe [Lokalen Inhalt pushen](designer.html#pushing-local-content)).
 
 ---
 

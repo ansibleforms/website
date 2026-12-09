@@ -3,7 +3,7 @@ layout: default
 title: Projektant i push
 parent: Repozytoria git
 nav_order: 4
-translated_from: 13e22a4a1089dcf2c81788749b175343b8c4b932
+translated_from: fd52d45fba71f36e2e9add8a0989e204e09c62b2
 ---
 
 # Projektant i push
@@ -27,11 +27,11 @@ Przy repozytorium używanym do formularzy projektant edytuje pliki w jego kopii 
 | **Zapisz (repozytorium)** | Commituje i wypycha zapisane zmiany; aktywny, gdy są niewypchnięte zmiany |
 | **Wczytaj (repozytorium)** | Wykonuje pull repozytoriów formularzy i przeładowuje projektant, po potwierdzeniu, jeśli są niezapisane zmiany |
 
-Formularze pozostają w swoim repozytorium; nowe czekają, już gotowe do użycia, w [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), aż wykonasz push. Formularz zapisany w podfolderze zachowuje swoją ścieżkę względną: `team/deploy.yaml` jest wypychany do `team/deploy.yaml` w folderze formularzy repozytorium. Nowy formularz, którego ścieżka już tam istnieje, nie jest nadpisywany; pozostaje w folderze przejściowym, więc zmień jego nazwę. Przy kilku repozytoriach formularzy **Zapisz (repozytorium)** i **Wczytaj (repozytorium)** pytają, którego użyć, domyślnie tego z dawnym połączonym plikiem konfiguracji, a w przeciwnym razie pierwszego; od wersji 7.9.0 push pyta w oknie [Wypychania treści lokalnej](#pushing-local-content), z **Push wszystkich** obok **Push**.
+Formularze pozostają w swoim repozytorium; nowy plik formularzy jest zapisywany prosto w repozytorium formularzy wybranym w jego oknie **Nowy plik**, już gotowy do użycia, i czeka tam na push. Formularz zapisany w podfolderze zachowuje swoją ścieżkę względną: `team/deploy.yaml` jest wypychany do `team/deploy.yaml` w folderze formularzy repozytorium. Przy kilku repozytoriach formularzy **Zapisz (repozytorium)** i **Wczytaj (repozytorium)** pytają, którego użyć, domyślnie tego z dawnym połączonym plikiem konfiguracji, a w przeciwnym razie pierwszego; od wersji 7.9.0 push pyta w oknie [Wypychania treści lokalnej](#pushing-local-content), z **Push wszystkich** obok **Push**.
 
 Push dodaje wszystkie zmiany do stage, commituje je jako `AnsibleForms` z komunikatem `Forms sync by <user>`, a następnie wykonuje fetch, rebase na repozytorium zdalnym i push, ponawiając do pięciu razy. Konflikt rebase jest przerywany, a pliki z konfliktem są wymieniane; napraw je w repozytorium zdalnym lub użyj **Resetuj** na stronie Repozytoria. **Push** na stronie Repozytoria robi to samo.
 
-Gdy jedyne repozytorium formularzy zostanie sklonowane jako puste, AnsibleForms kopiuje konfigurację bazową i formularze do jego kopii roboczej, więc push (**Zapisz (repozytorium)** lub **Push** na stronie Repozytoria) je publikuje. Więcej o projektancie w [Projektant i git](../gui/designer-and-git.html).
+Gdy jedyne repozytorium formularzy zostanie sklonowane jako puste, AnsibleForms przenosi lokalne formularze do jego kopii roboczej, więc push (**Zapisz (repozytorium)** lub **Push** na stronie Repozytoria) je publikuje. Więcej o projektancie w [Projektant i git](../gui/designer-and-git.html).
 
 ---
 

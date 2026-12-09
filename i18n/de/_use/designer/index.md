@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
 ---
 
 # Designer
@@ -91,7 +91,7 @@ Ab 7.9.0 hat jeder Bereich dieselbe Werkzeugleiste: Dieselbe Aktion hat in jedem
 
 | Schaltfläche | Was sie tut |
 |---|---|
-| **Neue Datei** | An erster Stelle jeder Werkzeugleiste: eine neue Formulardatei, eine neue Kategorien- oder Konstantendatei, ein Playbook, eine Variablendatei. In den Inventaren heißt sie **Neues Inventar**, in den Workflows **Neuer Workflow**, in den Ausführungsumgebungen **Neue Ausführungsumgebung** |
+| **Neue Datei** | An erster Stelle jeder Werkzeugleiste: eine neue Formulardatei, eine neue Kategorien- oder Konstantendatei, ein Playbook, eine Variablendatei. In den Inventaren heißt sie **Neues Inventar**, in den Workflows **Neuer Workflow**, in den Ausführungsumgebungen **Neue Ausführungsumgebung**. Bei mehreren möglichen Orten (Formular-Repositories oder die lokalen Dateien und die Repositories der Workflows oder der Playbooks) fragt ihr Dialog, welcher gemeint ist |
 | **Importieren** | Holt Inhalt aus einer Datei Ihres Computers, siehe [Import](#import) |
 | **Validieren** | Prüft, was geöffnet ist. In Formulare, Kategorien und Konstanten die gesamte Konfiguration, wie bisher; in jeder YAML-Datei (Playbooks, Variablendateien, Inventare, Workflows, Ausführungsumgebungen) ihr YAML: `The YAML is valid.` oder warum nicht |
 | **Speichern** | Schreibt die Änderungen; **Speichern (lokal)** in einem Bereich mit Repository |
@@ -124,17 +124,17 @@ Ab 7.9.0 kann jeder Bereich in einem Dialog eine frühere Version dessen zurück
 
 | Bereich | Die aufgelisteten Versionen |
 |---|---|
-| **Playbooks**, **Variablendateien**, **Inventare**, **Workflows** | Eine Datei in einem Repository: ihre Git-Historie, die letzten 30 Commits, Umbenennungen werden verfolgt. Eine lokale Datei: ein Snapshot jedes Speicherns, der Text, den das Speichern ersetzt hat, die letzten 10 pro Datei |
+| **Playbooks**, **Variablendateien**, **Inventare**, **Workflows** | Eine Datei in einem Repository: ihre Git-Historie, die letzten 30 Commits, Umbenennungen werden verfolgt. Eine lokale Datei: der Text, den jedes Speichern ersetzt hat, die letzten 10 pro Datei |
 | **Ausführungsumgebungen** | Die Git-Historie der Datei mit der Definition, jede Version zeigt den Eintrag dieser Definition |
-| **Formulare**, **Kategorien**, **Konstanten** | Die Konfigurationssicherungen, wie bisher (nur ohne Formular-Repository oder mit der Konfiguration in der Datenbank) |
+| **Formulare**, **Kategorien**, **Konstanten** | Die Backups der App (Einstellungen > Backups): Ein gewähltes legt jede lokale Datei des Designers so zurück, wie es sie hält, der Rest der Datenbank bleibt unberührt |
 
-**Frühere Version wiederherstellen** listet die Versionen auf, die neueste zuerst. Eine gewählte Version zeigt unter **Was Wiederherstellen ändert**, wie sie sich vom geöffneten Text unterscheidet; **Wiederherstellen** legt sie ungespeichert in den Editor, sodass **Speichern** sie behält und **Zurücksetzen** sie verwirft. Eine Version der Datei einer Ausführungsumgebung ohne ihren Eintrag zeigt die ganze Datei und lässt sich nicht wiederherstellen. Die lokalen Snapshots liegen in einem versteckten Ordner von [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Frühere Version wiederherstellen** listet die Versionen auf, die neueste zuerst. Eine gewählte Version zeigt unter **Was Wiederherstellen ändert**, wie sie sich vom geöffneten Text unterscheidet; **Wiederherstellen** legt sie ungespeichert in den Editor, sodass **Speichern** sie behält und **Zurücksetzen** sie verwirft. Eine Version der Datei einer Ausführungsumgebung ohne ihren Eintrag zeigt die ganze Datei und lässt sich nicht wiederherstellen. Die Versionen eines lokalen Playbooks liegen in einem versteckten Ordner von [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), die der anderen lokalen Dateien in der Datenbank.
 
 ---
 
 ## Lokale Inventare
 
-Ab 7.9.0 legt **Neues Inventar** das Inventar zuerst im Ordner der lokalen Inventare an, sodass kein Repository nötig ist, um eines zu beginnen. Es fragt zuerst den Namen des Inventars, bei der Eingabe geprüft: Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche, und noch kein Inventar dieses Namens. Das Inventar ist dann ein Ordner von [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) mit seinem `inventory.yaml` und `group_vars/all.yaml`, und ein Formular nennt es mit `inventory:` wie jedes andere.
+Ab 7.9.0 legt **Neues Inventar** zuerst ein lokales Inventar an, sodass kein Repository nötig ist, um eines zu beginnen. Es fragt zuerst den Namen des Inventars, bei der Eingabe geprüft: Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche, und noch kein Inventar dieses Namens. Das Inventar hat dann sein `inventory.yaml` und `group_vars/all.yaml`, seit 7.11.0 in der Datenbank gehalten und auch nach [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) geschrieben, und ein Formular nennt es mit `inventory:` wie jedes andere.
 
 Sein **Push**, orange sobald es gespeichert ist, sichert es in Git: Jedes Inventar-Repository ist ein Inventar, daher geht es immer in ein neues Repository. Der Dialog **Neu** der Repositories öffnet sich, nach dem Inventar benannt und mit der Verwendung **Inventare** angehakt; sobald das Repository geklont ist, zieht das Inventar dorthin um und wird gepusht. Das braucht `allowInventoryDesign` und Zugriff auf **Einstellungen > Repositories**.
 

@@ -3,7 +3,7 @@ layout: default
 title: Designer e push
 parent: Repository Git
 nav_order: 4
-translated_from: 13e22a4a1089dcf2c81788749b175343b8c4b932
+translated_from: fd52d45fba71f36e2e9add8a0989e204e09c62b2
 ---
 
 # Designer e push
@@ -27,11 +27,11 @@ Con un repository usato per i moduli, il designer modifica i file nella sua copi
 | **Salva (repository)** | Fa il commit e il push delle modifiche salvate; attivo quando ci sono modifiche non ancora inviate |
 | **Carica (repository)** | Fa il pull dei repository dei moduli e ricarica il designer, dopo una conferma se ci sono modifiche non salvate |
 
-I moduli restano nel loro repository; quelli nuovi attendono, già utilizzabili, in [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) finché non fai il push. Un modulo salvato in una sottocartella mantiene il suo percorso relativo: `team/deploy.yaml` viene inviato in `team/deploy.yaml` sotto la cartella dei moduli del repository. Un nuovo modulo il cui percorso esiste già lì non viene sovrascritto; resta nello staging, quindi rinominalo. Con più repository di moduli, **Salva (repository)** e **Carica (repository)** chiedono quale, proponendo per primo quello che contiene il file di configurazione combinato di prima, altrimenti il primo; dalla 7.9.0 il push lo chiede nella finestra di [Inviare il contenuto locale](#pushing-local-content), con **Push di tutti** accanto a **Push**.
+I moduli restano nel loro repository: un nuovo file di moduli viene salvato direttamente nel repository di moduli scelto nella sua finestra **Nuovo file**, già utilizzabile, e vi attende il push. Un modulo salvato in una sottocartella mantiene il suo percorso relativo: `team/deploy.yaml` viene inviato in `team/deploy.yaml` sotto la cartella dei moduli del repository. Con più repository di moduli, **Salva (repository)** e **Carica (repository)** chiedono quale, proponendo per primo quello che contiene il file di configurazione combinato di prima, altrimenti il primo; dalla 7.9.0 il push lo chiede nella finestra di [Inviare il contenuto locale](#pushing-local-content), con **Push di tutti** accanto a **Push**.
 
 Un push mette in stage tutte le modifiche, ne fa il commit come `AnsibleForms` con il messaggio `Forms sync by <user>`, poi fa il fetch, il rebase sul remoto e il push, riprovando fino a cinque volte. Un conflitto di rebase viene annullato e i file in conflitto vengono elencati; correggili nel remoto, oppure usa **Reimposta** nella pagina Repository. **Push** nella pagina Repository fa la stessa cosa.
 
-Quando un unico repository di moduli viene clonato vuoto, AnsibleForms copia la configurazione di base e i moduli nella sua copia di lavoro, così un push (**Salva (repository)**, o **Push** nella pagina Repository) li pubblica. Altro sul designer si trova in [Designer e git](../gui/designer-and-git.html).
+Quando un unico repository di moduli viene clonato vuoto, AnsibleForms sposta i moduli locali nella sua copia di lavoro, così un push (**Salva (repository)**, o **Push** nella pagina Repository) li pubblica. Altro sul designer si trova in [Designer e git](../gui/designer-and-git.html).
 
 ---
 

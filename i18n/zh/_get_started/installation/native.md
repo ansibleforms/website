@@ -3,7 +3,7 @@ layout: default
 title: 原生安装
 parent: 安装
 nav_order: 2
-translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
+translated_from: 26d4b167aa29bf8811ff9069ac61312c2680e616
 ---
 
 # 原生安装
@@ -69,7 +69,7 @@ translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 | `releases/<version>/` | 一个版本：发行包、指向 Node.js 的链接、其 Python 虚拟环境和 collection |
 | `current` | 指向正在运行的版本的链接；升级和回滚都会移动它 |
 | `runtime/` | Node.js、uv 和 Python，各版本共用 |
-| `data/` | 容器中挂载为 `/app/dist/persistent` 的内容：表单、playbook、基础配置、配置种子、证书和日志 |
+| `data/` | 容器中挂载为 `/app/dist/persistent` 的内容：playbook、配置种子、证书和日志 |
 | `home/` | 系统用户的主目录：`.ssh` 和 `.gitconfig`，分别链接到 `data/ssh` 和 `data/git` |
 | `app.env`、`rte.env` | 服务的设置和密钥，只有 root 和系统用户可读。运行器的文件不含任何数据库设置 |
 | `installer-backups/` | 安装程序在升级前或执行 `backup` 时创建的数据库备份 |

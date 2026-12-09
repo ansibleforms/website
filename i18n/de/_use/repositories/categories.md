@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
+translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
 ---
 
 # Kategorien
@@ -45,7 +45,7 @@ controller_categories:
 
 Der Verwendungstyp **Kategorien** steht unter **Designer** im Schritt **Verwendung** eines Repositorys (siehe [Die Verwendungstypen](config-as-code.html#the-usage-types)). Jede YAML-Datei des Repositorys, mit beliebigem Namen in beliebigem Ordner, die `controller_categories:` auf oberster Ebene liefert, enthält Kategorien: Eine Datei kann alle enthalten, oder sie können über mehrere verteilt sein, jede Kategorie einmal. Ein Repository, das noch keine enthält, erhält seine ersten in `categories/categories.yaml`.
 
-Ohne Repository für sie sind die Kategorien ab 7.9.0 Dateien des lokalen Ordners [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH), im selben Format, und ein **Push** im Designer verschiebt sie in ein Repository (siehe [Lokalen Inhalt pushen](designer.html#pushing-local-content)).
+Ohne Repository für sie sind die Kategorien lokale Dateien des Designers, seit 7.11.0 in der Datenbank gehalten, im selben Format, und ein **Push** im Designer verschiebt sie in ein Repository (siehe [Lokalen Inhalt pushen](designer.html#pushing-local-content)).
 
 ---
 

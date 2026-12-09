@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
 ---
 
 # Tipos de formulario
@@ -40,9 +40,9 @@ AnsibleForms carga los formularios desde las siguientes ubicaciones:
    - Los formularios de todos los repositorios activados se combinan automáticamente.
    - En cada repositorio se busca primero una subcarpeta `forms/`.
    - Si no existe la subcarpeta `forms/`, se usa la raíz del repositorio.
-   - Los formularios creados en el diseñador que aún no se han subido con push se guardan en una carpeta de preparación ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) y se cargan junto con ellos.
+   - Un formulario creado en el diseñador se guarda en el repositorio elegido y se carga de inmediato, antes del push.
 
-2. **DESDE LA CARPETA LOCAL** : la carpeta local `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), cuando ningún repositorio tiene activado "Usar para formularios"
+2. **DESDE LOS FORMULARIOS LOCALES** : los formularios locales del diseñador, guardados en la base de datos, cuando ningún repositorio tiene activado "Usar para formularios"
 
 {: .warning }
 > **Nota:** Cuando "Usar para formularios" está activado en varios repositorios, todos sus formularios se combinan. Los nombres de los formularios deben ser únicos entre repositorios para evitar conflictos.

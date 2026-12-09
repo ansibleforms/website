@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
+translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
 ---
 
 # Kategorie
@@ -45,7 +45,7 @@ controller_categories:
 
 Typ zastosowania **Kategorie** jest pod **Projektant** w kroku **Zastosowanie** repozytorium (zobacz [Typy zastosowania](config-as-code.html#the-usage-types)). Każdy plik YAML repozytorium, o dowolnej nazwie i w dowolnym folderze, który podaje `controller_categories:` na najwyższym poziomie, zawiera kategorie: jeden plik może zawierać je wszystkie albo mogą być rozłożone na kilka, każda kategoria podana raz. Repozytorium, które jeszcze żadnych nie zawiera, dostaje pierwsze w `categories/categories.yaml`.
 
-Bez repozytorium dla nich kategorie są od wersji 7.9.0 plikami lokalnego folderu [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH), w tym samym formacie, a **Push** w projektancie przenosi je do repozytorium (zobacz [Wypychanie treści lokalnej](designer.html#pushing-local-content)).
+Bez repozytorium dla nich kategorie są lokalnymi plikami projektanta, od wersji 7.11.0 przechowywanymi w bazie danych, w tym samym formacie, a **Push** w projektancie przenosi je do repozytorium (zobacz [Wypychanie treści lokalnej](designer.html#pushing-local-content)).
 
 ---
 

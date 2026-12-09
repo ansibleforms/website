@@ -2,7 +2,7 @@
 layout: default
 title: Risoluzione dei problemi
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
 ---
 
 # Risoluzione dei problemi
@@ -174,20 +174,18 @@ Failed to get forms list
 
 **Perché succede**
 
-La configurazione di base (i ruoli, le categorie e le costanti) non si è potuta leggere o non è valida. Il `<reason>` dice quale dei due:
+I ruoli, le categorie o le costanti non si sono potuti leggere o non sono validi. Il `<reason>` dice quale:
 
 | Motivo | Causa |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un errore di sintassi YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un file vuoto, o con solo commenti |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Lo stesso ruolo è definito due volte |
-| `There is no config.yaml nor could one be created from template.` | Il file della configurazione di base manca e la sua cartella non è scrivibile |
-| `There is no forms directory nor could there be one created from template.` | La cartella dei moduli manca e non si può creare |
 | Qualsiasi altra riga | La configurazione viola lo schema, per esempio un ruolo senza `groups` |
 
 **Come risolverlo**
 
-Correggi il file che dà la chiave nel repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti**, o il file indicato da [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quando nessun repository la contiene. Quando mancano dei file, fai puntare [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) a una posizione scrivibile e persistente. Vedi [Ruoli](repositories/roles.html), [Categorie](repositories/categories.html) e [Costanti](repositories/constants.html) per la struttura.
+Correggi il file che dà la chiave nel repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti**, o il file locale del Designer quando nessun repository la contiene. Vedi [Ruoli](repositories/roles.html), [Categorie](repositories/categories.html) e [Costanti](repositories/constants.html) per la struttura.
 
 ---
 
@@ -201,11 +199,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Perché succede**
 
-Dalla 7.0.0, ogni modulo sta nel suo file nella cartella dei moduli. I moduli ancora elencati nella configurazione di base vengono ignorati.
+Dalla 7.0.0, ogni modulo sta in un file di moduli a sé. I moduli ancora elencati in una configurazione di base di prima vengono ignorati.
 
 **Come risolverlo**
 
-Sposta ogni modulo nel suo file in [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH). Vedi [Aggiornare alla 7.x](upgrade-7.html).
+Sposta ogni modulo in un file di moduli a sé, nella sezione **Moduli** del Designer o in un repository di moduli. Vedi [Aggiornare alla 7.x](upgrade-7.html).
 
 ---
 

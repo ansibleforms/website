@@ -2,7 +2,7 @@
 layout: default
 title: Resolució de problemes
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
 ---
 
 # Resolució de problemes
@@ -174,20 +174,18 @@ Failed to get forms list
 
 **Per què passa**
 
-La configuració base (els rols, les categories i les constants) no s'ha pogut llegir o no és vàlida. El `<reason>` diu quin és el cas:
+Els rols, les categories o les constants no s'han pogut llegir o no són vàlids. El `<reason>` diu quin és el cas:
 
 | Motiu | Causa |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un error de sintaxi YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un fitxer buit, o un amb només comentaris |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | El mateix rol està definit dues vegades |
-| `There is no config.yaml nor could one be created from template.` | Falta el fitxer de configuració base i la seva carpeta no té permisos d'escriptura |
-| `There is no forms directory nor could there be one created from template.` | Falta la carpeta de formularis i no es pot crear |
 | Qualsevol altra línia | La configuració incompleix l'esquema, per exemple un rol sense `groups` |
 
 **Com corregir-ho**
 
-Corregeix el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**, o el fitxer que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quan cap repositori no la conté. Quan falten fitxers, fes que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apuntin a una ubicació persistent amb permisos d'escriptura. Consulta [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html) per a l'estructura.
+Corregeix el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**, o el fitxer local del Dissenyador quan cap repositori no la conté. Consulta [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html) per a l'estructura.
 
 ---
 
@@ -201,11 +199,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Per què passa**
 
-Des de la 7.0.0, cada formulari és al seu propi fitxer a la carpeta de formularis. Els formularis que encara figuren a la configuració base s'ignoren.
+Des de la 7.0.0, cada formulari és en un fitxer de formularis propi. Els formularis que encara figuren en una configuració base d'abans s'ignoren.
 
 **Com corregir-ho**
 
-Mou cada formulari al seu propi fitxer a [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH). Consulta [Actualitzar a la 7.x](upgrade-7.html).
+Mou cada formulari a un fitxer de formularis propi, a la secció **Formularis** del Dissenyador o en un repositori de formularis. Consulta [Actualitzar a la 7.x](upgrade-7.html).
 
 ---
 

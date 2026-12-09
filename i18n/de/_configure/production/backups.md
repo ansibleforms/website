@@ -5,7 +5,7 @@ parent: Betrieb in Produktion
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: b5428a92e5d84077011055ea374de105139277ce
 ---
 
 # Backups
@@ -59,14 +59,13 @@ Jedes Backup ist ein Ordner unter `BACKUP_PATH`, benannt nach seinem UTC-Zeitste
 | Datei | Inhalt |
 |------|---------|
 | `ansibleforms.sql` | Den Dump der Datenbank `AnsibleForms`: Benutzer, Gruppen, Anmeldedaten, Jobs, Einstellungen, den Audit-Verlauf |
-| Basiskonfiguration | Die Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
-| `forms/` | Den Ordner unter [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `content.json.gz` | Die lokalen Dateien des Designers, was **Wiederherstellen** im Designer zurücklegt, ohne die Datenbank wiederherzustellen |
 | `managed.env` | Die Umgebungsdatei, die die Einstellungsseiten schreiben, ohne `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` und `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | Die Beschreibung des Backups |
 
 Ein Backup, dessen Dump fehlschlägt, wird wieder entfernt und als Fehler protokolliert. Die Seite **Status** warnt, wenn es kein Backup gibt, wenn das neueste älter als zwei Tage ist oder wenn es keinen brauchbaren Dump hat, und sie prüft, ob das Dump-Werkzeug existiert.
 
-[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) bestimmt dagegen, wie lange die Wiederherstellungspunkte des Designers aufbewahrt werden (standardmäßig 60 Tage).
+Seit 7.11.0 liegt der Inhalt des Designers im Dump: Ein Backup kopiert `config.yaml` und den Ordner `forms` nicht mehr. Ein früher erstelltes Backup enthält sie noch, und seine Wiederherstellung legt sie zurück.
 
 ---
 
@@ -75,7 +74,7 @@ Ein Backup, dessen Dump fehlschlägt, wird wieder entfernt und als Fehler protok
 Stellen Sie über die [Seite **Backups**](../gui/administration.html#restore) wieder her, mit angehaktem **Vor dem Wiederherstellen ein neues Backup erstellen**. Eine Wiederherstellung:
 
 * spielt `ansibleforms.sql` ein, was die gesamte Datenbank ersetzt; ab 7.3.0 wird ein Backup eines älteren Release danach erneut aktualisiert, wie beim Start eines neuen Release, und ein fehlschlagender Patch wird gemeldet
-* kopiert die Basiskonfiguration zurück und ersetzt den Ordner `forms/` durch den des Backups: Ab 7.3.0 werden Formulare, die nicht im Backup sind, entfernt statt behalten, die Links und der Modus des Ordners bleiben, und eine fehlgeschlagene Kopie setzt den Ordner zurück
+* bringt den Inhalt des Designers mit der Datenbank zurück (seit 7.11.0 liegt er im Dump). Ein Backup von vor 7.11.0 kopiert auch seine Basiskonfiguration zurück und ersetzt den Ordner `forms/` durch seinen eigenen, wo der einmalige Import von 7.11.0 sie liest
 * stellt `managed.env` **nicht** wieder her, da sie den Host beschreibt, von dem das Backup stammt. Die Schaltfläche **Umgebung wiederherstellen** stellt sie auf Anfrage wieder her, behält die aktuelle Datei als `.env.bak` und erfordert einen Neustart.
 
 Ein Backup ohne brauchbaren Dump wird abgewiesen; beheben Sie nach einer unterbrochenen Wiederherstellung die Ursache und stellen Sie erneut wieder her.

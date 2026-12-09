@@ -60,11 +60,11 @@ The instance itself: its settings, its health and its backups.
 
 | Page | What it is for |
 |---|---|
-| **General** | The environment variables, in tabs from Configuration to Logging. See [Environment Variables](../customization/). |
+| **General** | The environment variables, in tabs from Server to Logging. See [Environment Variables](../customization/). |
 | **Status** | The health of the instance and the systems it depends on, in the tabs Checks and Information. See [Monitoring](../production/monitoring.html). |
-| **Backups** | Take, restore and delete backups of the database, the base configuration and the forms. See [Backups](../production/backups.html). |
+| **Backups** | Take, restore and delete backups of the database, which holds the Designer's content. See [Backups](../production/backups.html). |
 
-![Settings > General, the Configuration tab](../assets/screenshots/settings.jpg)
+![Settings > General](../assets/screenshots/settings.jpg)
 
 ### Backups
 

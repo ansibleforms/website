@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
+translated_from: 4f4282abe0553a8e855021368c3fb2e46376d96c
 ---
 
 # Configuració a git
@@ -60,10 +60,10 @@ Un objecte s'identifica pel seu nom dins del seu tipus, mai pel seu fitxer: una 
 
 Cadascun dels tres és un tipus d'ús propi, que té com a màxim un repositori, i té la seva pròpia pàgina: [Rols](roles.html), [Categories](categories.html) i [Constants](constants.html).
 
-Cadascun es llegeix dels fitxers del seu repositori que donen la seva clau al nivell superior, amb qualsevol nom i a qualsevol carpeta; un fitxer pot donar-ne tots tres. Cadascun pot repartir-se en diversos fitxers, amb cada rol, categoria o constant donat una sola vegada: el Dissenyador mostra els fitxers de les categories i de les constants al costat dels seus editors, on pots afegir una carpeta o un fitxer i suprimir-ne un. Una clau que no conté cap repositori es queda en local: els rols a la configuració base, la seva còpia a la base de dades o el fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), i les categories i les constants en fitxers de les seves carpetes locals, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
+Cadascun es llegeix dels fitxers del seu repositori que donen la seva clau al nivell superior, amb qualsevol nom i a qualsevol carpeta; un fitxer pot donar-ne tots tres. Cadascun pot repartir-se en diversos fitxers, amb cada rol, categoria o constant donat una sola vegada: el Dissenyador mostra els fitxers de les categories i de les constants al costat dels seus editors, on pots afegir una carpeta o un fitxer i suprimir-ne un. Una clau que no conté cap repositori es queda en local: els fitxers locals del Dissenyador, desats a la base de dades des de la 7.11.0.
 
 {: .note }
-> El fitxer combinat d'abans d'un repositori, amb claus simples `roles:`, `categories:` i `constants:`, encara es llegeix a la 7.x per a una clau que cap fitxer no dona: obsolet des de la 7.8.0 i ja no es llegeix a la 8.0, com indiquen el log del servidor, la sortida del pull i la pàgina del repositori. Mou cada clau a un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. Des de la 7.9.0 la configuració base passa les seves categories i constants a les seves carpetes locals en arrencar, i conserva els rols que cap repositori no conté.
+> El fitxer combinat d'abans d'un repositori, amb claus simples `roles:`, `categories:` i `constants:`, encara es llegeix a la 7.x per a una clau que cap fitxer no dona: obsolet des de la 7.8.0 i ja no es llegeix a la 8.0, com indiquen el log del servidor, la sortida del pull i la pàgina del repositori. Mou cada clau a un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. Des de la 7.11.0 una configuració base d'abans s'importa una sola vegada als fitxers locals del Dissenyador.
 
 L'interruptor **Utilitzar per a la configuració ?** d'abans ha desaparegut: una instància actualitzada dona **Rols**, **Categories** i **Constants** al repositori que el tenia. El config seed, les entrades `controller_repositories:` d'un repositori i l'API encara accepten `use_for_config` com a àlies obsolet dels tres, amb un avís.
 

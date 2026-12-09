@@ -5,7 +5,7 @@ parent: Dépôts git
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
+translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
 ---
 
 # Catégories
@@ -45,7 +45,7 @@ controller_categories:
 
 Le type d'usage **Catégories** se trouve sous **Designer** dans l'étape **Utilisation** d'un dépôt (voir [Les types d'usage](config-as-code.html#the-usage-types)). Tout fichier YAML du dépôt, de n'importe quel nom et dans n'importe quel dossier, qui donne `controller_categories:` au premier niveau contient des catégories : un seul fichier peut toutes les contenir, ou elles peuvent être réparties sur plusieurs, chaque catégorie n'étant donnée qu'une fois. Un dépôt qui n'en contient encore aucune reçoit les premières dans `categories/categories.yaml`.
 
-Sans dépôt pour elles, les catégories sont depuis la 7.9.0 des fichiers du dossier local [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH), dans le même format, et un **Pousser** dans le concepteur les déplace dans un dépôt (voir [Pousser un contenu local](designer.html#pushing-local-content)).
+Sans dépôt pour elles, les catégories sont des fichiers locaux du concepteur, conservés dans la base de données depuis la 7.11.0, dans le même format, et un **Pousser** dans le concepteur les déplace dans un dépôt (voir [Pousser un contenu local](designer.html#pushing-local-content)).
 
 ---
 

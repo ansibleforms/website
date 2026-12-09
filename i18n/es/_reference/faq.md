@@ -2,7 +2,7 @@
 layout: default
 title: Preguntas frecuentes
 nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+translated_from: f3ace923156f29cfd35024ad478629a938e1eabf
 ---
 
 # Preguntas frecuentes
@@ -861,7 +861,7 @@ demo: {}
 Después se pueden usar los datos cargados:
 
 ```yaml
-# la configuración base (CONFIG_PATH)
+# un archivo de formularios
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")

@@ -3,7 +3,7 @@ layout: default
 title: Depuis les sources
 parent: Installation
 nav_order: 5
-translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
+translated_from: b1e863834bc197d1128935ddbc193c93329e07c0
 ---
 
 # Depuis les sources
@@ -135,7 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-Toutes les variables sont décrites sous [Variables d'environnement](../customization). Tout le reste est stocké par défaut dans `server/persistent` : la configuration de base, le dossier `forms` et des certificats auto-signés y sont créés au premier démarrage, à côté des journaux. Mettez vos playbooks dans `server/persistent/playbooks`, ou faites pointer `ANSIBLE_PATH` ailleurs dans l'environnement du runner Node, qui la lit.
+Toutes les variables sont décrites sous [Variables d'environnement](../customization). Tout le reste est stocké par défaut dans la base de données et dans `server/persistent` : les certificats auto-signés y sont créés au premier démarrage, à côté des journaux. Mettez vos playbooks dans `server/persistent/playbooks`, ou faites pointer `ANSIBLE_PATH` ailleurs dans l'environnement du runner Node, qui la lit.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Cómo funciona
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: eda7c7a0d28004956694cb819aef8c88a045c4a1
 ---
 
 # Cómo funciona
@@ -193,6 +193,7 @@ La base de datos, `AnsibleForms`, se crea en el primer arranque (salvo que `ALLO
 * las credenciales, cifradas con `ENCRYPTION_SECRET`, y las conexiones a los almacenes de secretos
 * los runners, los canales de notificación (incluido el correo), los servidores syslog, y los ajustes de LDAP, SSO, repositorios y asistente de chat
 * el registro de auditoría
+* el contenido del Diseñador: los formularios, roles, categorías, constantes, workflows, archivos de variables, inventarios y entornos de ejecución, desde la 7.11.0 (consulta [Dónde se guarda el contenido del Diseñador](customization/configuration.html#where-the-designers-content-is-kept))
 
 ### En la carpeta persistente
 {: .no_toc }
@@ -201,13 +202,9 @@ Es `/app/dist/persistent` en la imagen y `server/persistent` desde el código fu
 
 | Ruta predeterminada | Variable | Contenido |
 |---|---|---|
-| Configuración base | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Los roles que no contiene ningún repositorio (consulta [Roles](repositories/roles.html)) |
-| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Las categorías que no contiene ningún repositorio (consulta [Categorías](repositories/categories.html)) |
-| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Las constantes que no contiene ningún repositorio (consulta [Constantes](repositories/constants.html)) |
-| `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Los archivos de formularios, `.yaml` o `.yml`, en subcarpetas si quieres |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | Los playbooks de los formularios `ansible`, y su directorio de trabajo |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Los clones de los repositorios git |
-| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | Las copias que hace el Diseñador antes de guardar |
+| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | Las versiones anteriores de los playbooks guardados en el Diseñador |
 | `backups/` | [`BACKUP_PATH`](customization/paths.html#env_BACKUP_PATH) | Las copias de seguridad de la base de datos |
 | `uploads/` | [`UPLOAD_PATH`](customization/paths.html#env_UPLOAD_PATH) | Los archivos subidos mediante campos `file` |
 | `logs/` | [`LOG_PATH`](customization/logging.html#env_LOG_PATH) | `ansibleforms.log` y `ansibleforms.errors.log` |

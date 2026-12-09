@@ -2,7 +2,7 @@
 layout: default
 title: Rozwiązywanie problemów
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
 ---
 
 # Rozwiązywanie problemów
@@ -174,20 +174,18 @@ Failed to get forms list
 
 **Dlaczego tak się dzieje**
 
-Konfiguracji bazowej (ról, kategorii i stałych) nie dało się odczytać lub jest nieprawidłowa. `<reason>` mówi, co jest nie tak:
+Ról, kategorii lub stałych nie dało się odczytać albo są nieprawidłowe. `<reason>` mówi, co jest nie tak:
 
 | Przyczyna | Źródło problemu |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | Błąd składni YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Pusty plik lub plik zawierający tylko komentarze |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Ta sama rola jest zdefiniowana dwa razy |
-| `There is no config.yaml nor could one be created from template.` | Brakuje pliku konfiguracji bazowej, a jego folder nie jest zapisywalny |
-| `There is no forms directory nor could there be one created from template.` | Brakuje folderu formularzy i nie da się go utworzyć |
 | Każdy inny wiersz | Konfiguracja narusza schemat, na przykład rola bez `groups` |
 
 **Jak to naprawić**
 
-Popraw plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** albo plik wskazany przez [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), gdy żadne repozytorium go nie zawiera. Gdy brakuje plików, skieruj [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) na zapisywalne, trwałe miejsce. Strukturę opisują strony [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html).
+Popraw plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** albo lokalny plik projektanta, gdy żadne repozytorium go nie zawiera. Strukturę opisują strony [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html).
 
 ---
 
@@ -201,11 +199,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Dlaczego tak się dzieje**
 
-Od wersji 7.0.0 każdy formularz znajduje się we własnym pliku w folderze formularzy. Formularze, które nadal są wymienione w konfiguracji bazowej, są ignorowane.
+Od wersji 7.0.0 każdy formularz znajduje się we własnym pliku formularzy. Formularze, które nadal są wymienione w dawnej konfiguracji bazowej, są ignorowane.
 
 **Jak to naprawić**
 
-Przenieś każdy formularz do osobnego pliku w [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH). Zobacz [Aktualizacja do 7.x](upgrade-7.html).
+Przenieś każdy formularz do osobnego pliku formularzy, w sekcji **Formularze** projektanta lub w repozytorium formularzy. Zobacz [Aktualizacja do 7.x](upgrade-7.html).
 
 ---
 

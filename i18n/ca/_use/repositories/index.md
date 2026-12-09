@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
 ---
 
 # Repositoris Git
@@ -66,17 +66,17 @@ Els fitxers de variables venen de la carpeta `vars` del primer repositori de for
 
 ---
 
-## Com es combinen els repositoris amb les carpetes locals
+## Com es combinen els repositoris amb els fitxers locals
 
-El contingut dels repositoris substitueix la carpeta local corresponent; aquesta taula resumeix d'on es llegeix cada tipus de fitxer.
+El contingut dels repositoris substitueix els fitxers locals corresponents del Dissenyador, desats a la base de dades; aquesta taula resumeix d'on es llegeix cada tipus de fitxer.
 
 | Contingut | Es llegeix de, guanya la primera coincidència |
 |---|---|
-| Rols, categories, constants | Cada clau per separat: 1. el fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:` al repositori amb aquest tipus d'ús <br> 2. el fitxer combinat d'abans d'aquest repositori (obsolet) <br> 3. les categories i les constants: els fitxers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (des de la 7.9.0) <br> 4. la configuració base: la base de dades, quan la configuració s'hi desa ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), o si no [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
-| Formularis | Tots els repositoris **Formularis** més `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) només quan no n'hi ha cap |
+| Rols, categories, constants | Cada clau per separat: 1. el fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:` al repositori amb aquest tipus d'ús <br> 2. el fitxer combinat d'abans d'aquest repositori (obsolet) <br> 3. els fitxers locals del Dissenyador |
+| Formularis | Tots els repositoris **Formularis**; els formularis locals només quan no n'hi ha cap |
 | Playbooks | El repositori **Playbooks**, o si no [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| Fitxers de variables | La carpeta `vars` del primer repositori **Formularis** que en tingui una, o si no [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
-| Workflows | Tots els repositoris **Workflows** més [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), conjuntament |
+| Fitxers de variables | La carpeta `vars` del primer repositori **Formularis** que en tingui una, o si no els fitxers de variables locals |
+| Workflows | Tots els repositoris **Workflows** més els workflows locals, conjuntament |
 
 Els formularis de diversos repositoris es llegeixen en l'ordre en què es van afegir els repositoris. Quan dos d'ells contenen un formulari amb el mateix nom, es fa servir la còpia del repositori afegit primer i un avís anomena totes dues còpies, així que mantén els noms dels formularis únics entre repositoris.
 

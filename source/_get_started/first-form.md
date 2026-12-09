@@ -167,7 +167,7 @@ The form uses four field types:
 `roles: [default]` lets every logged-in user run the form, and `categories: [Default]` puts it in the [`Default` category](repositories/categories.html#category-fields), which is always there.
 
 {: .note }
-> You can also copy `hello-world.yaml` into [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH), and [validate it in VS Code](faq.html#vs-code-validation-for-form-files).
+> You can also keep `hello-world.yaml` in a [forms repository](repositories/), and [validate it in VS Code](faq.html#vs-code-validation-for-form-files).
 
 ---
 

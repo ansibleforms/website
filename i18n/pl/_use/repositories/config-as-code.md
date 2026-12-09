@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
+translated_from: 4f4282abe0553a8e855021368c3fb2e46376d96c
 ---
 
 # Konfiguracja w git
@@ -60,10 +60,10 @@ Obiekt jest rozpoznawany po nazwie w obrębie swojego typu, nigdy po pliku: wpis
 
 Każde z tych trzech to osobny typ zastosowania, przypisany najwyżej jednemu repozytorium, i ma własną stronę: [Role](roles.html), [Kategorie](categories.html) i [Stałe](constants.html).
 
-Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze; jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Klucz, którego nie zawiera żadne repozytorium, pozostaje lokalny: role w konfiguracji bazowej, w jej kopii w bazie danych lub w pliku z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), a kategorie i stałe w plikach swoich lokalnych folderów, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
+Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze; jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Klucz, którego nie zawiera żadne repozytorium, pozostaje lokalny: lokalne pliki projektanta, od wersji 7.11.0 przechowywane w bazie danych.
 
 {: .note }
-> Dawny połączony plik repozytorium, ze zwykłymi kluczami `roles:`, `categories:` i `constants:`, jest nadal odczytywany w 7.x dla klucza, którego nie podaje żaden plik: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`. Od wersji 7.9.0 konfiguracja bazowa przy starcie oddaje swoje kategorie i stałe ich lokalnym folderom i zachowuje role, których nie zawiera żadne repozytorium.
+> Dawny połączony plik repozytorium, ze zwykłymi kluczami `roles:`, `categories:` i `constants:`, jest nadal odczytywany w 7.x dla klucza, którego nie podaje żaden plik: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`. Od wersji 7.11.0 dawna konfiguracja bazowa jest jednorazowo importowana do lokalnych plików projektanta.
 
 Dawnego przełącznika **Używać do konfiguracji?** już nie ma: zaktualizowana instancja nadaje **Role**, **Kategorie** i **Stałe** repozytorium, które go miało. Config seed, wpisy `controller_repositories:` repozytorium i API nadal przyjmują `use_for_config` jako przestarzały alias tych trzech, z ostrzeżeniem.
 

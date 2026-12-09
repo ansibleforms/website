@@ -3,13 +3,13 @@ layout: default
 title: Konfiguration
 parent: Umgebungsvariablen
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
 ---
 
 # Konfiguration
 {: .no_toc }
 
-Der Config-Seed, wo die Konfiguration gespeichert wird, Git und ytt
+Der Config-Seed, wo der Inhalt des Designers gehalten wird, Git und ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,19 +17,18 @@ Der Config-Seed, wo die Konfiguration gespeichert wird, Git und ytt
 
 ---
 
-Ändern Sie diese, um festzulegen, woher die Konfiguration kommt: aus einem Config-Seed, der Datenbank, Git oder ytt-Templates.
+Ändern Sie diese, um die Konfiguration in einem Config-Seed zu deklarieren und Git oder ytt-Templates zu verwenden.
 
 ---
 
 ## Beispiel
 
-Einen eingehängten Config-Seed anwenden, ihn alle fünf Minuten prüfen und die Basiskonfiguration in der Datenbank halten. In `docker-compose.yml`:
+Einen eingehängten Config-Seed anwenden und ihn alle fünf Minuten prüfen. In `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,29 @@ Ein ungültiger Seed verhindert den Start des Servers. Das Dateiformat finden Si
 
 ---
 
-## Wo die Basiskonfiguration gelesen wird
+## Wo der Inhalt des Designers gehalten wird
 
-Die Rollen, die kein Repository hält, kommen aus der Basiskonfiguration, der Datei unter [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) oder ihrer Kopie in der Datenbank, entschieden in dieser Reihenfolge:
+Seit 7.11.0 wird der Inhalt des Designers in der Datenbank gehalten: die Formulare, die Rollen, die Kategorien, die Konstanten, die Workflows, die Variablendateien, die Inventare und die Ausführungsumgebungen. Die Playbooks bleiben Dateien, in [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) oder in der Arbeitskopie eines Repositorys.
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), wenn sie gesetzt ist, in der Umgebung oder im Tab **Konfiguration** der Einstellungsseite: `1` liest die Datenbank, `0` liest die Datei.
-2. Andernfalls die in der Datenbank gespeicherte Konfigurationsquelle (`file` oder `database`), die vor 6.3.0 eingerichtete Instanzen auf der Einstellungsseite gewählt haben.
-3. Andernfalls die Datei unter [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+| Inhalt | Woher er kommt |
+|---|---|
+| Die Dateien eines Repositorys | Seine Arbeitskopie, nach jedem Klonen, Pull und Push in die Datenbank eingelesen. Ein Speichern im Designer schreibt die Datei auch in die Arbeitskopie, sodass **Push** sie committet |
+| Lokale Dateien | Nur die Datenbank. Jede behält ihre letzten zehn Versionen, und **Wiederherstellen** im Designer legt sie aus einem Backup zurück |
 
-Seit 7.8.0 wird ein Schlüssel, den ein Repository enthält, über diese Basis gelegt: Das Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten** liefert diesen Schlüssel aus seiner Datei mit `controller_roles:`, `controller_categories:` oder `controller_constants:`, sonst aus der kombinierten Datei von früher in seinem Stammverzeichnis (veraltet). Ab 7.9.0 sind die Kategorien und die Konstanten, die kein Repository hält, Dateien von [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), wohin die der Basis beim Start verschoben werden. Siehe [Konfiguration in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Kategorien](../repositories/categories.html) und [Konstanten](../repositories/constants.html).
+Die lokalen Inventare und Variablendateien werden bei jeder Änderung auch nach [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) und [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH) geschrieben, für einen Runner, der die Dateien der App teilt, und ein Playbook, das eine über ihren Pfad liest.
 
-Ein explizit gesetztes `ENABLE_CONFIG_IN_DATABASE` gewinnt immer, sogar `0` gegenüber einem gespeicherten `database`. Es wird bei jedem Laden der Konfiguration gelesen, daher gilt eine Änderung ohne Neustart. Die Seite **Status** zeigt die verwendete Quelle im Tab **Informationen**.
+### Auf 7.11.0 aktualisieren
+{: .no_toc }
 
-Die Kopie in der Datenbank ist die Spalte `config_yaml` der Tabelle `settings`, vor 7.6.0 `forms_yaml` genannt: Das Upgrade benennt sie um und behält ihren Inhalt. `GET /api/v2/settings/config` gibt sie als `config_yaml` zurück, und zusätzlich als veraltetes `forms_yaml`.
+Der erste Start von 7.11.0 importiert den Inhalt von früher einmal, nach dem Backup des Upgrades:
+
+1. Die Basiskonfiguration, ihre Kopie in der Datenbank, wenn sie dort gehalten wurde, sonst die `config.yaml` eines Formular-Repositorys, sonst die Datei unter `CONFIG_PATH`: Ihre Rollen, Kategorien und Konstanten werden zu den lokalen Dateien `roles.yaml`, `categories.yaml` und `constants.yaml`, es sei denn, ein Repository liefert diesen Schlüssel bereits.
+2. Die lokalen Ordner: `FORMS_FOLDER_PATH` (wenn kein Repository für Formulare verwendet wird), `VARS_FILES_PATH`, `INVENTORY_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH` und `CONSTANTS_PATH`.
+3. Die Formulare, die in `FORMS_STAGING_PATH` warten, in das erste Formular-Repository verschoben.
+
+Auf der Platte wird nichts gelöscht, und der Import läuft nicht erneut. `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE`, `FORMS_FOLDER_PATH`, `FORMS_STAGING_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH` und `OLD_BACKUP_DAYS` sind veraltet: Der Server protokolliert beim Start eine Warnung, solange eine gesetzt ist, und in 8.0 entfallen sie. Einstellungen > Allgemein hat keinen Tab **Konfiguration** mehr; die **Config-Seed-Datei** steht in seinem Tab **Server**.
+
+`GET /api/v2/settings/config` gibt die Rollen weiterhin als `config_yaml` zurück, für Einstellungen > Rollen; `PUT /api/v2/settings/importConfig`, `PUT /api/v2/settings/exportConfig` und `GET /api/v2/config/mode` antworten mit `410 Gone`.
 
 ---
 

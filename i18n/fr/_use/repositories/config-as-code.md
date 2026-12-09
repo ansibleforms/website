@@ -5,7 +5,7 @@ parent: Dépôts git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
+translated_from: 4f4282abe0553a8e855021368c3fb2e46376d96c
 ---
 
 # Configuration dans git
@@ -60,10 +60,10 @@ Un objet est retrouvé par son nom au sein de son type, jamais par son fichier :
 
 Chacun des trois est un type d'usage à part, porté par un dépôt au plus, et a sa propre page : [Rôles](roles.html), [Catégories](categories.html) et [Constantes](constants.html).
 
-Chacun est lu depuis les fichiers de son dépôt qui donnent sa clé au premier niveau, de n'importe quel nom et dans n'importe quel dossier ; un seul fichier peut donner les trois. Chacun peut être réparti sur plusieurs fichiers, chaque rôle, catégorie ou constante n'étant donné qu'une fois : le concepteur montre les fichiers des catégories et des constantes à côté de leurs éditeurs, où l'on ajoute un dossier ou un fichier et où l'on en supprime un. Une clé qu'aucun dépôt ne contient reste locale : les rôles dans la configuration de base, sa copie dans la base de données ou le fichier de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), et les catégories et les constantes dans des fichiers de leurs dossiers locaux, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) et [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
+Chacun est lu depuis les fichiers de son dépôt qui donnent sa clé au premier niveau, de n'importe quel nom et dans n'importe quel dossier ; un seul fichier peut donner les trois. Chacun peut être réparti sur plusieurs fichiers, chaque rôle, catégorie ou constante n'étant donné qu'une fois : le concepteur montre les fichiers des catégories et des constantes à côté de leurs éditeurs, où l'on ajoute un dossier ou un fichier et où l'on en supprime un. Une clé qu'aucun dépôt ne contient reste locale : les fichiers locaux du concepteur, conservés dans la base de données depuis la 7.11.0.
 
 {: .note }
-> Le fichier combiné d'avant d'un dépôt, avec des clés simples `roles:`, `categories:` et `constants:`, est encore lu en 7.x pour une clé qu'aucun fichier ne donne : c'est déprécié depuis la 7.8.0 et plus lu dans la 8.0, comme le signalent le journal du serveur, la sortie du pull et la page du dépôt. Déplacez chaque clé dans un fichier à part, par exemple `roles.yaml` contenant `controller_roles:`. Depuis la 7.9.0, la configuration de base donne au démarrage ses catégories et ses constantes à leurs dossiers locaux, et garde les rôles qu'aucun dépôt ne contient.
+> Le fichier combiné d'avant d'un dépôt, avec des clés simples `roles:`, `categories:` et `constants:`, est encore lu en 7.x pour une clé qu'aucun fichier ne donne : c'est déprécié depuis la 7.8.0 et plus lu dans la 8.0, comme le signalent le journal du serveur, la sortie du pull et la page du dépôt. Déplacez chaque clé dans un fichier à part, par exemple `roles.yaml` contenant `controller_roles:`. Depuis la 7.11.0, une configuration de base d'avant est importée une fois dans les fichiers locaux du concepteur.
 
 L'interrupteur **Utiliser pour la configuration** d'avant n'existe plus : une instance mise à jour donne **Rôles**, **Catégories** et **Constantes** au dépôt qui l'avait. Le config seed, les entrées `controller_repositories:` d'un dépôt et l'API acceptent encore `use_for_config` comme alias déprécié des trois, avec un avertissement.
 

@@ -54,7 +54,7 @@ The **Roles** usage type is under **Access** in a repository's **Usage** step (s
 
 Each role is checked on its own: one that is not valid is refused alone, its last version read served meanwhile, and the others are served. A role that names a local group or user, a runner or a secret store that is not there is served as it is, and the name is said on the repository's page and in its pull output, so a typo does not go unnoticed. The `admin` and the `default` role are always there: one that a pull no longer gives keeps its last version, else `admin` holds `local/admins` and `default` nothing more than the app's defaults.
 
-Without a repository for them, the roles are those of the base configuration: its copy in the database, or the file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (see [Where the base configuration is read from](../customization/configuration.html#where-the-base-configuration-is-read-from)). Turning on **Roles** for a repository writes them to it, waiting for its **Push** (see [Turning a usage on or off](config-as-code.html#turning-a-usage-on-or-off)).
+Without a repository for them, the roles are local files of the Designer, kept in the database, in the same format (see [Where the Designer's content is kept](../customization/configuration.html#where-the-designers-content-is-kept)). Turning on **Roles** for a repository writes them to it, waiting for its **Push** (see [Turning a usage on or off](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -101,7 +101,7 @@ Every signed-in user has the `default` role, so a form with `roles: [default]` i
 `default` was called `public` before 7.0.0, and the old name keeps working:
 
 - **In a form**, `roles: [public]` still matches every user, so forms in your repositories need no change.
-- **In the base configuration**, a role called `public` is renamed `default` when it loads, a backup taken first.
+- **In the local roles**, a role called `public` is renamed `default` when it loads.
 - **In a ytt template**, the role is renamed in what it produces only, with a warning; 8.0 refuses `public` there.
 
 A set of roles with both a `default` and a `public` role is refused, because they are the same role.

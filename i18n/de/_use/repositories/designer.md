@@ -3,7 +3,7 @@ layout: default
 title: Designer und Push
 parent: Git-Repositories
 nav_order: 4
-translated_from: 13e22a4a1089dcf2c81788749b175343b8c4b932
+translated_from: fd52d45fba71f36e2e9add8a0989e204e09c62b2
 ---
 
 # Designer und Push
@@ -27,11 +27,11 @@ Mit einem Repository, das für Formulare verwendet wird, bearbeitet der Designer
 | **Speichern (Repository)** | Committet und pusht die gespeicherten Änderungen; aktiv, sobald es nicht gepushte Änderungen gibt |
 | **Laden (Repository)** | Pullt die Formular-Repositories und lädt den Designer neu, nach einer Bestätigung, wenn Änderungen nicht gespeichert sind |
 
-Formulare bleiben in ihrem Repository; neue warten, bereits nutzbar, in [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), bis Sie pushen. Ein in einem Unterordner gespeichertes Formular behält seinen relativen Pfad: `team/deploy.yaml` wird nach `team/deploy.yaml` unter dem Formularordner des Repositorys gepusht. Ein neues Formular, dessen Pfad dort schon existiert, wird nicht überschrieben; es bleibt im Staging, benennen Sie es also um. Mit mehreren Formular-Repositories fragen **Speichern (Repository)** und **Laden (Repository)**, welches gemeint ist, standardmäßig das mit der kombinierten Konfigurationsdatei von früher, sonst das erste; ab 7.9.0 fragt der Push im Dialog unter [Lokalen Inhalt pushen](#pushing-local-content), mit **Alle pushen** neben **Push**.
+Formulare bleiben in ihrem Repository: Eine neue Formulardatei wird direkt in dem Formular-Repository gespeichert, das im Dialog **Neue Datei** gewählt wurde, bereits nutzbar, und wartet dort auf den Push. Ein in einem Unterordner gespeichertes Formular behält seinen relativen Pfad: `team/deploy.yaml` wird nach `team/deploy.yaml` unter dem Formularordner des Repositorys gepusht. Mit mehreren Formular-Repositories fragen **Speichern (Repository)** und **Laden (Repository)**, welches gemeint ist, standardmäßig das mit der kombinierten Konfigurationsdatei von früher, sonst das erste; ab 7.9.0 fragt der Push im Dialog unter [Lokalen Inhalt pushen](#pushing-local-content), mit **Alle pushen** neben **Push**.
 
 Ein Push stellt alle Änderungen bereit, committet sie als `AnsibleForms` mit der Nachricht `Forms sync by <user>`, holt dann die Änderungen, rebased auf das Remote und pusht, mit bis zu fünf Wiederholungen. Ein Rebase-Konflikt wird abgebrochen, und die betroffenen Dateien werden aufgelistet; beheben Sie sie im Remote oder verwenden Sie **Zurücksetzen** auf der Seite Repositories. **Push** auf der Seite Repositories macht dasselbe.
 
-Wird ein einzelnes Formular-Repository leer geklont, kopiert AnsibleForms die Basiskonfiguration und die Formulare in seine Arbeitskopie, sodass ein Push (**Speichern (Repository)** oder **Push** auf der Seite Repositories) sie veröffentlicht. Mehr zum Designer steht unter [Designer und git](../gui/designer-and-git.html).
+Wird ein einzelnes Formular-Repository leer geklont, verschiebt AnsibleForms die lokalen Formulare in seine Arbeitskopie, sodass ein Push (**Speichern (Repository)** oder **Push** auf der Seite Repositories) sie veröffentlicht. Mehr zum Designer steht unter [Designer und git](../gui/designer-and-git.html).
 
 ---
 

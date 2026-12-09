@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
+translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
 ---
 
 # Constantes
@@ -43,7 +43,7 @@ O tipo de utilização **Constantes** está em **Designer** no passo **Utilizaç
 
 O valor de uma constante é livre: um texto, um número, um booleano, uma lista ou um mapa, aninhado à profundidade que quiser. A sua chave é o seu nome, único entre as chaves do mesmo nível.
 
-Sem um repositório para elas, as constantes são ficheiros da pasta local [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) a partir da 7.9.0, no mesmo formato, e um **Push** no Designer move-as para um repositório (ver [Enviar conteúdo local](designer.html#pushing-local-content)).
+Sem um repositório para elas, as constantes são ficheiros locais do Designer, guardados na base de dados desde a 7.11.0, no mesmo formato, e um **Push** no Designer move-as para um repositório (ver [Enviar conteúdo local](designer.html#pushing-local-content)).
 
 ---
 

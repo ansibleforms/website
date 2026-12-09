@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
+translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
 ---
 
 # Stałe
@@ -43,7 +43,7 @@ Typ zastosowania **Stałe** jest pod **Projektant** w kroku **Zastosowanie** rep
 
 Wartość stałej jest dowolna: tekst, liczba, wartość logiczna, lista lub mapa, zagnieżdżona dowolnie głęboko. Jej klucz jest jej nazwą, unikalną wśród kluczy tego samego poziomu.
 
-Bez repozytorium dla nich stałe są od wersji 7.9.0 plikami lokalnego folderu [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), w tym samym formacie, a **Push** w projektancie przenosi je do repozytorium (zobacz [Wypychanie treści lokalnej](designer.html#pushing-local-content)).
+Bez repozytorium dla nich stałe są lokalnymi plikami projektanta, od wersji 7.11.0 przechowywanymi w bazie danych, w tym samym formacie, a **Push** w projektancie przenosi je do repozytorium (zobacz [Wypychanie treści lokalnej](designer.html#pushing-local-content)).
 
 ---
 

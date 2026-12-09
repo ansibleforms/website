@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
+translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
 ---
 
 # カテゴリ
@@ -45,7 +45,7 @@ controller_categories:
 
 用途の種類 **カテゴリ** は、リポジトリの **用途** ステップの **デザイナー** の下にあります ( [用途の種類](config-as-code.html#the-usage-types) を参照)。リポジトリ内で最上位に `controller_categories:` を持つ YAML ファイルは、名前やフォルダーに関係なくカテゴリを保持します。1 つのファイルにすべてを入れることも、複数のファイルに分けることもでき、各カテゴリは一度だけ記述します。まだカテゴリを持たないリポジトリでは、最初のカテゴリが `categories/categories.yaml` に入ります。
 
-カテゴリのリポジトリがない場合、7.9.0 からカテゴリはローカルフォルダー [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) にある同じ形式のファイルで、デザイナーの **プッシュ** でリポジトリに移せます ( [ローカルの内容のプッシュ](designer.html#pushing-local-content) を参照)。
+カテゴリのリポジトリがない場合、カテゴリは 7.11.0 以降データベースに保持されるデザイナーのローカルファイルで、同じ形式であり、デザイナーの **プッシュ** でリポジトリに移せます ( [ローカルの内容のプッシュ](designer.html#pushing-local-content) を参照)。
 
 ---
 
