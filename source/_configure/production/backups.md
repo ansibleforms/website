@@ -58,13 +58,14 @@ Each backup is a folder under `BACKUP_PATH`, named after its UTC timestamp (`YYY
 | File | Content |
 |------|---------|
 | `ansibleforms.sql` | The dump of the `AnsibleForms` database: users, groups, credentials, jobs, settings, the audit trail |
-| `content.json.gz` | The Designer's local files, what the Designer's **Restore** puts back without restoring the database |
+| Base configuration | The file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `forms/` | The folder at [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | The environment file the settings pages write, without `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` and `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | The description of the backup |
 
 A backup whose dump fails is removed again and logged as an error. The **Status** page warns when there is no backup, when the newest one is more than two days old, or when it has no usable dump, and it checks that the dump tool exists.
 
-Since 7.11.0 the Designer's content is in the dump: a backup no longer copies `config.yaml` and the forms folder. A backup made before still holds them, and restoring it puts them back.
+[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) instead keeps the designer's restore points (60 days by default).
 
 ---
 
@@ -73,7 +74,7 @@ Since 7.11.0 the Designer's content is in the dump: a backup no longer copies `c
 Restore from the [**Backups** page](../gui/administration.html#restore), with **Create a new backup before restoring** ticked. A restore:
 
 * replays `ansibleforms.sql`, which replaces the whole database; from 7.3.0 a backup of an older release is then upgraded again, as at the start of a new release, and a patch that fails is reported
-* brings back the Designer's content with the database (since 7.11.0 it is in the dump). A backup made before 7.11.0 also copies its base configuration back and replaces the `forms/` folder with its own, where the one-time import of 7.11.0 reads them
+* copies the base configuration back, and replaces the `forms/` folder with the backup's: from 7.3.0 forms that are not in the backup are removed instead of kept, the folder's links and mode stay, and a failed copy rolls the folder back
 * does **not** restore `managed.env`, because it describes the host the backup came from. The **Restore environment** button puts it back on request, keeps the current file as `.env.bak`, and needs a restart.
 
 A backup without a usable dump is refused; after an interrupted restore, fix the cause and restore again.

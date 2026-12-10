@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
+translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
 ---
 
 # Costanti
@@ -43,7 +43,7 @@ Il tipo di utilizzo **Costanti** si trova sotto **Designer** nel passo **Utilizz
 
 Il valore di una costante è libero: un testo, un numero, un booleano, una lista o una mappa, annidata a piacere. La sua chiave è il suo nome, unico tra le chiavi dello stesso livello.
 
-Senza un repository per loro, le costanti sono file locali del Designer, conservati nel database dalla 7.11.0, nello stesso formato, e un **Push** nel Designer le sposta in un repository (vedi [Inviare il contenuto locale](designer.html#pushing-local-content)).
+Senza un repository per loro, le costanti sono file della cartella locale [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) dalla 7.9.0, nello stesso formato, e un **Push** nel Designer le sposta in un repository (vedi [Inviare il contenuto locale](designer.html#pushing-local-content)).
 
 ---
 

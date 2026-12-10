@@ -2,7 +2,7 @@
 layout: default
 title: Resolução de problemas
 nav_order: 4
-translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
+translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
 ---
 
 # Resolução de problemas
@@ -174,18 +174,20 @@ Failed to get forms list
 
 **Porque acontece**
 
-As funções, as categorias ou as constantes não puderam ser lidas ou não são válidas. O `<reason>` diz qual o caso:
+A configuração base (as funções, as categorias e as constantes) não pôde ser lida ou não é válida. O `<reason>` diz qual o caso:
 
 | Motivo | Causa |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | Um erro de sintaxe YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Um ficheiro vazio, ou só com comentários |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | A mesma função está definida duas vezes |
+| `There is no config.yaml nor could one be created from template.` | Falta o ficheiro da configuração base e a sua pasta não permite escrita |
+| `There is no forms directory nor could there be one created from template.` | Falta a pasta de formulários e não pode ser criada |
 | Qualquer outra linha | A configuração viola o esquema, por exemplo uma função sem `groups` |
 
 **Como corrigir**
 
-Corrija o ficheiro que dá a chave no repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes**, ou o ficheiro local do Designer quando nenhum repositório a contém. Consulte [Funções](repositories/roles.html), [Categorias](repositories/categories.html) e [Constantes](repositories/constants.html) para a estrutura.
+Corrija o ficheiro que dá a chave no repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes**, ou o ficheiro indicado por [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quando nenhum repositório a contém. Quando faltam ficheiros, faça com que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apontem para um local persistente com permissão de escrita. Consulte [Funções](repositories/roles.html), [Categorias](repositories/categories.html) e [Constantes](repositories/constants.html) para a estrutura.
 
 ---
 
@@ -199,11 +201,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Porque acontece**
 
-Desde a 7.0.0, cada formulário vive num ficheiro de formulários próprio. Os formulários que ainda estão listados numa configuração base de antes são ignorados.
+Desde a 7.0.0, cada formulário vive no seu próprio ficheiro na pasta de formulários. Os formulários que ainda estão listados na configuração base são ignorados.
 
 **Como corrigir**
 
-Mova cada formulário para um ficheiro de formulários próprio, na secção **Formulários** do Designer ou num repositório de formulários. Consulte [Atualizar para a 7.x](upgrade-7.html).
+Mova cada formulário para o seu próprio ficheiro em [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH). Consulte [Atualizar para a 7.x](upgrade-7.html).
 
 ---
 

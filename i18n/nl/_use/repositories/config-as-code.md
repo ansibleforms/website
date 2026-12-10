@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 4f4282abe0553a8e855021368c3fb2e46376d96c
+translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
 ---
 
 # Configuratie in git
@@ -60,10 +60,10 @@ Een object wordt herkend aan zijn naam binnen zijn type, nooit aan zijn bestand:
 
 Elk van de drie is een eigen gebruikstype, dat hoogstens één repository bevat, en heeft een eigen pagina: [Rollen](roles.html), [Categorieën](categories.html) en [Constanten](constants.html).
 
-Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Een sleutel die geen repository bevat, blijft lokaal: de lokale bestanden van de Designer, sinds 7.11.0 in de database bewaard.
+Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Een sleutel die geen repository bevat, blijft lokaal: de rollen in de basisconfiguratie, haar kopie in de database of het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), en de categorieën en de constanten in bestanden van hun lokale mappen, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
 {: .note }
-> Het gecombineerde bestand van vroeger van een repository, met gewone sleutels `roles:`, `categories:` en `constants:`, wordt in 7.x nog gelezen voor een sleutel die geen bestand geeft: verouderd sinds 7.8.0 en vanaf 8.0 niet meer gelezen, zoals de serverlog, de pull-uitvoer en de pagina van de repository melden. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. Vanaf 7.11.0 wordt een basisconfiguratie van vroeger eenmalig geïmporteerd in de lokale bestanden van de Designer.
+> Het gecombineerde bestand van vroeger van een repository, met gewone sleutels `roles:`, `categories:` en `constants:`, wordt in 7.x nog gelezen voor een sleutel die geen bestand geeft: verouderd sinds 7.8.0 en vanaf 8.0 niet meer gelezen, zoals de serverlog, de pull-uitvoer en de pagina van de repository melden. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. Vanaf 7.9.0 geeft de basisconfiguratie bij de start haar categorieën en constanten aan hun lokale mappen, en houdt ze de rollen die geen repository bevat.
 
 De vroegere schakelaar **Gebruiken voor configuratie** bestaat niet meer: een bijgewerkte instantie geeft **Rollen**, **Categorieën** en **Constanten** aan de repository die hem had. De config seed, de items `controller_repositories:` van een repository en de API aanvaarden `use_for_config` nog als verouderde alias van de drie, met een waarschuwing.
 

@@ -2,7 +2,7 @@
 layout: default
 title: Die Workflow-Datei
 nav_order: 2
-translated_from: 96fabd16f9a0fd2c355d182c36882d34b7be450f
+translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
 ---
 
 # Die Workflow-Datei
@@ -18,9 +18,9 @@ Die Workflow-Syntax, die Knotentypen und die Ausführungseinstellungen jedes Kno
 
 ## Wo Workflow-Dateien liegen
 
-Workflow-Dateien sind YAML-Dateien der lokalen Workflows des Designers und jedes Repositorys, das für Workflows verwendet wird.
+Workflow-Dateien sind YAML-Dateien im lokalen Workflow-Ordner und in jedem Repository, das für Workflows verwendet wird.
 
-- **Die lokalen Workflows** werden seit 7.11.0 in der Datenbank gehalten und im Bereich **Workflows** des Designers bearbeitet.
+- **Der lokale Ordner** ist [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), standardmäßig `workflows` unter dem persistenten Ordner.
 - **Ein Repository**, bei dem **Für Workflows verwenden?** eingeschaltet ist, wird als Ganzes gelesen, sodass seine Workflow-Dateien in jedem Ordner liegen können. Der Designer speichert sie zurück ins Repository, und **Push** sendet sie an das Remote.
 
 Jede YAML-Datei, die `controller_workflows` oder `workflow_job_templates` enthält, wird gelesen, bis zu sechs Ordnerebenen tief, und eine Datei kann mehrere Workflows enthalten. Ein Formular nennt einen Workflow über seinen `name`, halten Sie die Namen also eindeutig: Wenn zwei Workflows denselben Namen haben, schlägt ein Job, der ihn ausführt, fehl und fordert auf, einen davon umzubenennen.

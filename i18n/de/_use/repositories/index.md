@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
+translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
 ---
 
 # Git-Repositories
@@ -68,15 +68,15 @@ Die Variablendateien kommen aus dem Ordner `vars` des ersten Formular-Repository
 
 ## Wie Repositories mit lokalen Ordnern zusammenspielen
 
-Der Inhalt eines Repositorys ersetzt die passenden lokalen Dateien des Designers, in der Datenbank gehalten; diese Tabelle fasst zusammen, woher jede Dateiart gelesen wird.
+Der Inhalt eines Repositorys ersetzt den passenden lokalen Ordner; diese Tabelle fasst zusammen, woher jede Dateiart gelesen wird.
 
 | Inhalt | Gelesen aus, der erste Treffer gewinnt |
 |---|---|
-| Rollen, Kategorien, Konstanten | Jeder Schlüssel für sich: 1. die Datei mit `controller_roles:`, `controller_categories:` oder `controller_constants:` im Repository mit diesem Verwendungstyp <br> 2. die kombinierte Datei von früher dieses Repositorys (veraltet) <br> 3. die lokalen Dateien des Designers |
-| Formulare | Jedes Repository mit **Formulare**; die lokalen Formulare nur, wenn es keines gibt |
+| Rollen, Kategorien, Konstanten | Jeder Schlüssel für sich: 1. die Datei mit `controller_roles:`, `controller_categories:` oder `controller_constants:` im Repository mit diesem Verwendungstyp <br> 2. die kombinierte Datei von früher dieses Repositorys (veraltet) <br> 3. die Kategorien und die Konstanten: die Dateien von [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) oder [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (ab 7.9.0) <br> 4. die Basiskonfiguration: die Datenbank, wenn die Konfiguration dort gehalten wird ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), sonst [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Formulare | Jedes Repository mit **Formulare** plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) nur, wenn es keines gibt |
 | Playbooks | Das Repository mit **Playbooks**, sonst [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| Variablendateien | Der Ordner `vars` des ersten Repositorys mit **Formulare**, das einen hat, sonst die lokalen Variablendateien |
-| Workflows | Jedes Repository mit **Workflows** plus die lokalen Workflows, zusammen |
+| Variablendateien | Der Ordner `vars` des ersten Repositorys mit **Formulare**, das einen hat, sonst [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
+| Workflows | Jedes Repository mit **Workflows** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), zusammen |
 
 Formulare aus mehreren Repositories werden in der Reihenfolge gelesen, in der die Repositories hinzugefügt wurden. Enthalten zwei davon ein Formular mit demselben Namen, wird die Kopie des zuerst hinzugefügten Repositorys verwendet, und eine Warnung nennt beide Kopien; halten Sie Formularnamen also über alle Repositories hinweg eindeutig.
 

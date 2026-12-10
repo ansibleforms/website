@@ -3,7 +3,7 @@ layout: default
 title: Ze źródeł
 parent: Instalacja
 nav_order: 5
-translated_from: b1e863834bc197d1128935ddbc193c93329e07c0
+translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
 ---
 
 # Ze źródeł
@@ -135,7 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-Wszystkie zmienne są opisane w [Zmienne środowiskowe](../customization). Wszystko inne jest domyślnie przechowywane w bazie danych i w `server/persistent`: certyfikaty samopodpisane są tam tworzone przy pierwszym uruchomieniu, obok dzienników. Umieść swoje playbooki w `server/persistent/playbooks` lub wskaż inne miejsce przez `ANSIBLE_PATH` w środowisku runnera Node, który je odczytuje.
+Wszystkie zmienne są opisane w [Zmienne środowiskowe](../customization). Wszystko inne jest domyślnie przechowywane w `server/persistent`: konfiguracja bazowa, folder `forms` i certyfikaty samopodpisane są tam tworzone przy pierwszym uruchomieniu, obok dzienników. Umieść swoje playbooki w `server/persistent/playbooks` lub wskaż inne miejsce przez `ANSIBLE_PATH` w środowisku runnera Node, który je odczytuje.
 
 ---
 

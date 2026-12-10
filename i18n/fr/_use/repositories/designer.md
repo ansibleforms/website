@@ -3,7 +3,7 @@ layout: default
 title: Concepteur et push
 parent: Dépôts git
 nav_order: 4
-translated_from: fd52d45fba71f36e2e9add8a0989e204e09c62b2
+translated_from: 13e22a4a1089dcf2c81788749b175343b8c4b932
 ---
 
 # Concepteur et push
@@ -27,11 +27,11 @@ Avec un dépôt utilisé pour les formulaires, le concepteur modifie les fichier
 | **Enregistrer (dépôt)** | Committe et pousse les modifications enregistrées ; activé dès qu'il y a des modifications non poussées |
 | **Charger (dépôt)** | Fait un pull des dépôts de formulaires et recharge le concepteur, après confirmation si des modifications ne sont pas enregistrées |
 
-Les formulaires restent dans leur dépôt : un nouveau fichier de formulaires est enregistré directement dans le dépôt de formulaires choisi dans sa boîte de dialogue **Nouveau fichier**, déjà utilisable, et y attend le push. Un formulaire enregistré dans un sous-dossier garde son chemin relatif : `team/deploy.yaml` est poussé vers `team/deploy.yaml` sous le dossier des formulaires du dépôt. Avec plusieurs dépôts de formulaires, **Enregistrer (dépôt)** et **Charger (dépôt)** demandent lequel, par défaut celui qui contient le fichier de configuration combiné d'avant, sinon le premier ; depuis la 7.9.0 le push le demande dans la boîte de dialogue de [Pousser un contenu local](#pushing-local-content), avec **Tout pousser** à côté de **Pousser**.
+Les formulaires restent dans leur dépôt ; les nouveaux attendent, déjà utilisables, dans [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) jusqu'à ce que vous les poussiez. Un formulaire enregistré dans un sous-dossier garde son chemin relatif : `team/deploy.yaml` est poussé vers `team/deploy.yaml` sous le dossier des formulaires du dépôt. Un nouveau formulaire dont le chemin existe déjà là-bas n'est pas écrasé ; il reste en préparation : renommez-le donc. Avec plusieurs dépôts de formulaires, **Enregistrer (dépôt)** et **Charger (dépôt)** demandent lequel, par défaut celui qui contient le fichier de configuration combiné d'avant, sinon le premier ; depuis la 7.9.0 le push le demande dans la boîte de dialogue de [Pousser un contenu local](#pushing-local-content), avec **Tout pousser** à côté de **Pousser**.
 
 Un push indexe toutes les modifications, les committe en tant que `AnsibleForms` avec le message `Forms sync by <user>`, puis fait un fetch, un rebase sur le dépôt distant et un push, en réessayant jusqu'à cinq fois. Un conflit de rebase est abandonné et les fichiers en conflit sont listés ; corrigez-les dans le dépôt distant, ou utilisez **Réinitialiser** sur la page Dépôts. **Push** sur la page Dépôts fait la même chose.
 
-Quand un unique dépôt de formulaires est cloné vide, AnsibleForms déplace les formulaires locaux dans son arbre de travail, pour qu'un push (**Enregistrer (dépôt)**, ou **Push** sur la page Dépôts) les publie. Pour en savoir plus sur le concepteur, voir [Concepteur et git](../gui/designer-and-git.html).
+Quand un unique dépôt de formulaires est cloné vide, AnsibleForms copie la configuration de base et les formulaires dans son arbre de travail, pour qu'un push (**Enregistrer (dépôt)**, ou **Push** sur la page Dépôts) les publie. Pour en savoir plus sur le concepteur, voir [Concepteur et git](../gui/designer-and-git.html).
 
 ---
 

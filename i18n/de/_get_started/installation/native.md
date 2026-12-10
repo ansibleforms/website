@@ -3,7 +3,7 @@ layout: default
 title: Nativ
 parent: Installation
 nav_order: 2
-translated_from: 26d4b167aa29bf8811ff9069ac61312c2680e616
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Native Installation
@@ -69,7 +69,7 @@ Alles liegt im Installationsordner, standardmäßig `/opt/ansibleforms` (oder `/
 | `releases/<version>/` | Ein Release: das Bundle, seinen Link zu Node.js, seine virtuelle Python-Umgebung und seine Collections |
 | `current` | Der Link zum laufenden Release; eine Aktualisierung verschiebt ihn, ein Zurücksetzen ebenso |
 | `runtime/` | Node.js, uv und Python, von den Releases gemeinsam genutzt |
-| `data/` | Was die Container als `/app/dist/persistent` einhängen: Playbooks, der Konfigurations-Seed, Zertifikate und Protokolle |
+| `data/` | Was die Container als `/app/dist/persistent` einhängen: Formulare, Playbooks, die Basiskonfiguration, der Konfigurations-Seed, Zertifikate und Protokolle |
 | `home/` | Das Home des Systembenutzers: `.ssh` und `.gitconfig`, verlinkt auf `data/ssh` und `data/git` |
 | `app.env`, `rte.env` | Die Einstellungen und Secrets der Dienste, nur für root und den Systembenutzer lesbar. Die des Runners enthält keine Datenbankeinstellungen |
 | `installer-backups/` | Die Datenbank-Backups, die der Installer vor einer Aktualisierung oder mit `backup` erstellt |

@@ -2,7 +2,7 @@
 layout: default
 title: 最初のフォーム
 nav_order: 2
-translated_from: 5d2b6f863785769b5cc7af029b93504f049be28d
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # 最初のフォーム
@@ -168,7 +168,7 @@ fields:
 `roles: [default]` でログインしたすべてのユーザーがこのフォームを実行できるようになり、 `categories: [Default]` で、常に存在する [`Default` カテゴリ](repositories/categories.html#category-fields) にフォームが入ります。
 
 {: .note }
-> `hello-world.yaml` を [フォームリポジトリ](repositories/) に置き、 [VS Code で検証する](faq.html#vs-code-validation-for-form-files) こともできます。
+> `hello-world.yaml` を [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) にコピーし、 [VS Code で検証する](faq.html#vs-code-validation-for-form-files) こともできます。
 
 ---
 

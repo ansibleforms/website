@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
+translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
 ---
 
 # Concepteur
@@ -91,7 +91,7 @@ Depuis la 7.9.0, chaque section a la même barre d'outils : la même action a la
 
 | Bouton | Ce qu'il fait |
 |---|---|
-| **Nouveau fichier** | En premier dans chaque barre d'outils : un nouveau fichier de formulaires, un nouveau fichier de catégories ou de constantes, un playbook, un fichier de variables. Dans les Inventaires c'est **Nouvel inventaire**, dans les Workflows **Nouveau workflow**, dans les Environnements d'exécution **Nouvel environnement d'exécution**. Avec plusieurs endroits possibles (des dépôts de formulaires, ou les fichiers locaux et les dépôts des Workflows ou des Playbooks), sa boîte de dialogue demande lequel |
+| **Nouveau fichier** | En premier dans chaque barre d'outils : un nouveau fichier de formulaires, un nouveau fichier de catégories ou de constantes, un playbook, un fichier de variables. Dans les Inventaires c'est **Nouvel inventaire**, dans les Workflows **Nouveau workflow**, dans les Environnements d'exécution **Nouvel environnement d'exécution** |
 | **Importer** | Apporte du contenu depuis un fichier de votre ordinateur, voir [Importer](#import) |
 | **Valider** | Vérifie ce qui est ouvert. Dans Formulaires, Catégories et Constantes la configuration entière, comme avant ; dans chaque fichier YAML (playbooks, fichiers de variables, inventaires, workflows, environnements d'exécution) son YAML : `The YAML is valid.`, ou pourquoi il ne l'est pas |
 | **Enregistrer** | Écrit les modifications ; **Enregistrer (local)** dans une section avec un dépôt |
@@ -124,17 +124,17 @@ Depuis la 7.9.0, chaque section peut remettre une version antérieure de ce qui 
 
 | Section | Les versions listées |
 |---|---|
-| **Playbooks**, **Fichiers de variables**, **Inventaires**, **Workflows** | Un fichier dans un dépôt : son historique git, les 30 derniers commits, renommages suivis. Un fichier local : le texte que chaque enregistrement a remplacé, les 10 derniers par fichier |
+| **Playbooks**, **Fichiers de variables**, **Inventaires**, **Workflows** | Un fichier dans un dépôt : son historique git, les 30 derniers commits, renommages suivis. Un fichier local : un instantané de chaque enregistrement, le texte que l'enregistrement a remplacé, les 10 derniers par fichier |
 | **Environnements d'exécution** | L'historique git du fichier qui contient la définition, chaque version montrant l'entrée de cette définition |
-| **Formulaires**, **Catégories**, **Constantes** | Les sauvegardes de l'application (Paramètres > Sauvegardes) : celle choisie remet chaque fichier local du concepteur tel qu'elle le contient, le reste de la base de données n'étant pas touché |
+| **Formulaires**, **Catégories**, **Constantes** | Les sauvegardes de la configuration, comme avant (seulement sans dépôt de formulaires, ou avec la configuration en base de données) |
 
-**Restaurer une version antérieure** liste les versions, la plus récente d'abord. Une version choisie montre en quoi elle diffère du texte ouvert, sous **Ce que Restaurer change** ; **Restaurer** la met dans l'éditeur, non enregistrée, si bien qu'**Enregistrer** la garde et **Revenir** l'abandonne. Une version du fichier d'un environnement d'exécution sans son entrée montre le fichier entier, et ne peut pas être restaurée. Les versions d'un playbook local sont gardées dans un dossier caché de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), celles des autres fichiers locaux dans la base de données.
+**Restaurer une version antérieure** liste les versions, la plus récente d'abord. Une version choisie montre en quoi elle diffère du texte ouvert, sous **Ce que Restaurer change** ; **Restaurer** la met dans l'éditeur, non enregistrée, si bien qu'**Enregistrer** la garde et **Revenir** l'abandonne. Une version du fichier d'un environnement d'exécution sans son entrée montre le fichier entier, et ne peut pas être restaurée. Les instantanés locaux sont gardés dans un dossier caché de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Les inventaires locaux
 
-Depuis la 7.9.0, **Nouvel inventaire** crée d'abord un inventaire local, si bien qu'aucun dépôt n'est nécessaire pour en commencer un. Il demande d'abord le nom de l'inventaire, vérifié pendant la saisie : lettres, chiffres, points, tirets et tirets bas, et aucun inventaire de ce nom pour l'instant. L'inventaire a alors son `inventory.yaml` et son `group_vars/all.yaml`, conservés dans la base de données depuis la 7.11.0 et écrits aussi dans [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), et un formulaire le nomme avec `inventory:` comme n'importe quel autre.
+Depuis la 7.9.0, **Nouvel inventaire** crée l'inventaire d'abord dans le dossier des inventaires locaux, si bien qu'aucun dépôt n'est nécessaire pour en commencer un. Il demande d'abord le nom de l'inventaire, vérifié pendant la saisie : lettres, chiffres, points, tirets et tirets bas, et aucun inventaire de ce nom pour l'instant. L'inventaire est alors un dossier de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) avec son `inventory.yaml` et son `group_vars/all.yaml`, et un formulaire le nomme avec `inventory:` comme n'importe quel autre.
 
 Son bouton **Pousser**, orange une fois qu'il est enregistré, l'enregistre dans git : chaque dépôt d'inventaires est un inventaire, il va donc toujours dans un nouveau dépôt. La boîte de dialogue **Nouveau** des dépôts s'ouvre, nommée d'après l'inventaire et avec l'usage **Inventaires** coché ; une fois le dépôt cloné, l'inventaire y est déplacé et poussé. Cela demande `allowInventoryDesign` et l'accès à **Paramètres > Dépôts**.
 

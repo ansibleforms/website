@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Ruoli
@@ -55,7 +55,7 @@ Il tipo di utilizzo **Ruoli** si trova sotto **Accesso** nel passo **Utilizzo** 
 
 Ogni ruolo viene controllato per conto suo: uno non valido viene rifiutato da solo, intanto viene servita l'ultima versione letta, e gli altri vengono serviti. Un ruolo che indica un gruppo o un utente locale, un runner o un archivio di segreti che non esiste viene servito così com'è, e il nome viene segnalato nella pagina del repository e nell'output del suo pull, così un errore di battitura non passa inosservato. I ruoli `admin` e `default` ci sono sempre: uno che un pull non dà più mantiene la sua ultima versione, altrimenti `admin` contiene `local/admins` e `default` nient'altro che i valori predefiniti dell'app.
 
-Senza un repository per loro, i ruoli sono file locali del Designer, conservati nel database, nello stesso formato (vedi [Dove si conserva il contenuto del Designer](../customization/configuration.html#where-the-designers-content-is-kept)). Attivare **Ruoli** per un repository ve li scrive, in attesa del suo **Push** (vedi [Attivare o disattivare un utilizzo](config-as-code.html#turning-a-usage-on-or-off)).
+Senza un repository per loro, i ruoli sono quelli della configurazione di base: la sua copia nel database, o il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (vedi [Da dove si legge la configurazione di base](../customization/configuration.html#where-the-base-configuration-is-read-from)). Attivare **Ruoli** per un repository ve li scrive, in attesa del suo **Push** (vedi [Attivare o disattivare un utilizzo](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -102,7 +102,7 @@ Ogni utente che ha effettuato l'accesso ha il ruolo `default`, quindi un modulo 
 `default` si chiamava `public` prima della 7.0.0, e il vecchio nome continua a funzionare:
 
 - **In un modulo**, `roles: [public]` corrisponde ancora a ogni utente, quindi i moduli nei tuoi repository non vanno modificati.
-- **Nei ruoli locali**, un ruolo chiamato `public` viene rinominato `default` quando viene caricato.
+- **Nella configurazione di base**, un ruolo chiamato `public` viene rinominato `default` quando viene caricato, dopo un backup.
 - **In un template ytt**, il ruolo viene rinominato solo in ciò che produce, con un avviso; la 8.0 lì rifiuta `public`.
 
 Un insieme di ruoli con sia un ruolo `default` sia un ruolo `public` viene rifiutato, perché sono lo stesso ruolo.

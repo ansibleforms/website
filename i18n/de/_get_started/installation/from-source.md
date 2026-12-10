@@ -3,7 +3,7 @@ layout: default
 title: Aus dem Quellcode
 parent: Installation
 nav_order: 5
-translated_from: b1e863834bc197d1128935ddbc193c93329e07c0
+translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
 ---
 
 # Aus dem Quellcode
@@ -135,7 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-Alle Variablen sind unter [Umgebungsvariablen](../customization) beschrieben. Alles andere wird standardmäßig in der Datenbank und in `server/persistent` gespeichert: die selbstsignierten Zertifikate werden dort beim ersten Start angelegt, neben den Protokollen. Legen Sie Ihre Playbooks in `server/persistent/playbooks` ab, oder lassen Sie `ANSIBLE_PATH` in der Umgebung des Node-Runners, der es liest, auf einen anderen Ort zeigen.
+Alle Variablen sind unter [Umgebungsvariablen](../customization) beschrieben. Alles andere wird standardmäßig in `server/persistent` gespeichert: die Basiskonfiguration, der Ordner `forms` und selbstsignierte Zertifikate werden dort beim ersten Start angelegt, neben den Protokollen. Legen Sie Ihre Playbooks in `server/persistent/playbooks` ab, oder lassen Sie `ANSIBLE_PATH` in der Umgebung des Node-Runners, der es liest, auf einen anderen Ort zeigen.
 
 ---
 

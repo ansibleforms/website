@@ -39,9 +39,9 @@ AnsibleForms loads forms from the following locations:
    - Forms from all enabled repositories are merged automatically.
    - Each repository is first checked for a `forms/` subfolder.
    - If no `forms/` subfolder exists, the repository root is used.
-   - A form created in the designer is saved into the repository chosen, and loaded at once, before it is pushed.
+   - Forms created in the designer and not pushed yet are kept in a staging folder ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) and loaded with them.
 
-2. **FROM THE LOCAL FORMS** : the designer's local forms, kept in the database, when no repository has "use for forms" enabled
+2. **FROM LOCAL FOLDER** : the local `forms/` folder ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), when no repository has "use for forms" enabled
 
 {: .warning }
 > **Note:** When "use for forms" is enabled on multiple repositories, all their forms are merged. Form names must be unique across repositories to avoid conflicts.

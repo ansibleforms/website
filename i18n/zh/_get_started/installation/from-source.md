@@ -3,7 +3,7 @@ layout: default
 title: 从源码安装
 parent: 安装
 nav_order: 5
-translated_from: b1e863834bc197d1128935ddbc193c93329e07c0
+translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
 ---
 
 # 从源码安装
@@ -135,7 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-所有变量都在 [环境变量](../customization) 中说明。其余所有内容默认存储在数据库和 `server/persistent` 中：自签名证书会在首次启动时在那里创建，日志也在那里。把您的 playbook 放到 `server/persistent/playbooks`，或者在 Node 运行器的环境中把 `ANSIBLE_PATH` 指向其他位置，因为由它读取。
+所有变量都在 [环境变量](../customization) 中说明。其余所有内容默认存储在 `server/persistent` 中：基础配置、`forms` 文件夹和自签名证书都会在首次启动时在那里创建，日志也在那里。把您的 playbook 放到 `server/persistent/playbooks`，或者在 Node 运行器的环境中把 `ANSIBLE_PATH` 指向其他位置，因为由它读取。
 
 ---
 

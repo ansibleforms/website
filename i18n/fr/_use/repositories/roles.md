@@ -5,7 +5,7 @@ parent: Dépôts git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Rôles
@@ -55,7 +55,7 @@ Le type d'usage **Rôles** se trouve sous **Accès** dans l'étape **Utilisation
 
 Chaque rôle est vérifié séparément : un rôle non valide est refusé seul, sa dernière version lue étant servie entre-temps, et les autres sont servis. Un rôle qui nomme un groupe ou un utilisateur local, un runner ou un coffre de secrets absent est servi tel quel, et le nom est signalé sur la page du dépôt et dans sa sortie de pull, pour qu'une faute de frappe ne passe pas inaperçue. Les rôles `admin` et `default` existent toujours : celui qu'un pull ne donne plus garde sa dernière version, sinon `admin` contient `local/admins` et `default` rien de plus que les valeurs par défaut de l'application.
 
-Sans dépôt pour eux, les rôles sont des fichiers locaux du concepteur, conservés dans la base de données, dans le même format (voir [Où le contenu du concepteur est conservé](../customization/configuration.html#where-the-designers-content-is-kept)). Activer **Rôles** pour un dépôt les y écrit, en attendant son **Push** (voir [Activer ou désactiver un usage](config-as-code.html#turning-a-usage-on-or-off)).
+Sans dépôt pour eux, les rôles sont ceux de la configuration de base : sa copie dans la base de données, ou le fichier de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (voir [D'où la configuration de base est lue](../customization/configuration.html#where-the-base-configuration-is-read-from)). Activer **Rôles** pour un dépôt les y écrit, en attendant son **Push** (voir [Activer ou désactiver un usage](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -102,7 +102,7 @@ Chaque utilisateur connecté a le rôle `default`, si bien qu'un formulaire avec
 `default` s'appelait `public` avant la 7.0.0, et l'ancien nom fonctionne toujours :
 
 - **Dans un formulaire**, `roles: [public]` correspond toujours à tous les utilisateurs, les formulaires de vos dépôts n'ont donc pas besoin d'être modifiés.
-- **Dans les rôles locaux**, un rôle appelé `public` est renommé `default` au chargement.
+- **Dans la configuration de base**, un rôle appelé `public` est renommé `default` au chargement, après une sauvegarde.
 - **Dans un modèle ytt**, le rôle n'est renommé que dans ce qu'il produit, avec un avertissement ; la 8.0 y refuse `public`.
 
 Un ensemble de rôles qui a à la fois un rôle `default` et un rôle `public` est refusé, car il s'agit du même rôle.

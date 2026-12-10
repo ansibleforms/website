@@ -2,7 +2,7 @@
 layout: default
 title: Come funziona
 nav_order: 2
-translated_from: eda7c7a0d28004956694cb819aef8c88a045c4a1
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # Come funziona
@@ -192,7 +192,6 @@ Il database, `AnsibleForms`, viene creato al primo avvio (a meno che `ALLOW_SCHE
 * le credenziali, cifrate con `ENCRYPTION_SECRET`, e le connessioni agli archivi di segreti
 * i runner, i canali di notifica (mail compresa), i server syslog, e le impostazioni di LDAP, SSO, repository e assistente chat
 * il registro di audit
-* il contenuto del Designer: i moduli, i ruoli, le categorie, le costanti, i workflow, i file di variabili, gli inventari e gli execution environment, dalla 7.11.0 (vedi [Dove si conserva il contenuto del Designer](customization/configuration.html#where-the-designers-content-is-kept))
 
 ### Nella cartella persistente
 {: .no_toc }
@@ -201,9 +200,13 @@ Il database, `AnsibleForms`, viene creato al primo avvio (a meno che `ALLOW_SCHE
 
 | Percorso predefinito | Variabile | Contenuto |
 |---|---|---|
+| Configurazione di base | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | I ruoli che nessun repository contiene (vedi [Ruoli](repositories/roles.html)) |
+| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Le categorie che nessun repository contiene (vedi [Categorie](repositories/categories.html)) |
+| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Le costanti che nessun repository contiene (vedi [Costanti](repositories/constants.html)) |
+| `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | I file dei moduli, `.yaml` o `.yml`, in sottocartelle se vuoi |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | I playbook dei moduli `ansible`, e la loro directory di lavoro |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | I cloni dei repository git |
-| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | Le versioni precedenti dei playbook salvati nel Designer |
+| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | Le copie che il Designer fa prima di salvare |
 | `backups/` | [`BACKUP_PATH`](customization/paths.html#env_BACKUP_PATH) | I backup del database |
 | `uploads/` | [`UPLOAD_PATH`](customization/paths.html#env_UPLOAD_PATH) | I file caricati tramite i campi `file` |
 | `logs/` | [`LOG_PATH`](customization/logging.html#env_LOG_PATH) | `ansibleforms.log` e `ansibleforms.errors.log` |

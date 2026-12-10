@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
 # 表单类型
@@ -40,9 +40,9 @@ AnsibleForms 从以下位置加载表单：
    - 所有已启用仓库中的表单会自动合并。
    - 每个仓库首先检查是否有 `forms/` 子文件夹。
    - 如果没有 `forms/` 子文件夹，则使用仓库根目录。
-   - 在设计器中创建的表单会保存到所选的仓库中，并在推送之前立即加载。
+   - 在设计器中创建但尚未推送的表单保存在暂存文件夹中（ [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) ），并与它们一起加载。
 
-2. **从本地表单加载**：当没有仓库开启“用于表单”时，使用保存在数据库中的设计器本地表单
+2. **从本地文件夹加载**：当没有仓库开启“用于表单”时，使用本地 `forms/` 文件夹（ [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) ）
 
 {: .warning }
 > **注意：** 在多个仓库上开启“用于表单”时，它们的所有表单都会合并。表单名称在各仓库之间必须唯一，以避免冲突。

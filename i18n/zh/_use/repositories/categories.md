@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
+translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
 ---
 
 # 类别
@@ -45,7 +45,7 @@ controller_categories:
 
 **类别** 用途类型位于仓库 **用途** 步骤的 **设计器** 下（参见 [用途类型](config-as-code.html#the-usage-types)）。仓库中任何在顶层给出 `controller_categories:` 的 YAML 文件（名称和文件夹任意）都包含类别：一个文件可以包含全部类别，也可以分散在多个文件中，每个类别只给出一次。尚未包含任何类别的仓库会在 `categories/categories.yaml` 中获得最初的类别。
 
-没有用于类别的仓库时，类别是设计器的本地文件，自 7.11.0 起保存在数据库中，格式相同，在设计器中 **推送** 会把它们移入仓库（参见 [推送本地内容](designer.html#pushing-local-content)）。
+没有用于类别的仓库时，从 7.9.0 起，类别是本地文件夹 [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 中的文件，格式相同，在设计器中 **推送** 会把它们移入仓库（参见 [推送本地内容](designer.html#pushing-local-content)）。
 
 ---
 

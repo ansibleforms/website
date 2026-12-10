@@ -173,18 +173,20 @@ Failed to get forms list
 
 **Why this happens**
 
-The roles, categories or constants could not be read or are not valid. The `<reason>` says which:
+The base configuration (the roles, categories and constants) could not be read or is not valid. The `<reason>` says which:
 
 | Reason | Cause |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | A YAML syntax error |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | An empty file, or one with only comments |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | The same role is defined twice |
+| `There is no config.yaml nor could one be created from template.` | The base configuration file is missing and its folder is not writable |
+| `There is no forms directory nor could there be one created from template.` | The forms folder is missing and cannot be created |
 | Any other line | The configuration breaks the schema, for example a role without `groups` |
 
 **How to fix it**
 
-Correct the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type, or the Designer's local file when no repository holds it. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html) for the structure.
+Correct the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type, or the file named by [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) when no repository holds it. When files are missing, make [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) and [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) point at a writable, persistent location. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html) for the structure.
 
 ---
 
@@ -198,11 +200,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Why this happens**
 
-Since 7.0.0, every form lives in a forms file of its own. Forms that are still listed in a base configuration of before are ignored.
+Since 7.0.0, every form lives in its own file in the forms folder. Forms that are still listed in the base configuration are ignored.
 
 **How to fix it**
 
-Move each form to a forms file of its own, in the Designer's **Forms** section or a forms repository. See [Upgrading to 7.x](upgrade-7.html).
+Move each form to its own file in [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH). See [Upgrading to 7.x](upgrade-7.html).
 
 ---
 

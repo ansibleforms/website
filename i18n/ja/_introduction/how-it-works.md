@@ -2,7 +2,7 @@
 layout: default
 title: 仕組み
 nav_order: 2
-translated_from: eda7c7a0d28004956694cb819aef8c88a045c4a1
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # 仕組み
@@ -191,7 +191,6 @@ AnsibleForms は状態を 2 か所に保存します。MySQL データベース�
 * `ENCRYPTION_SECRET` で暗号化された認証情報と、シークレットストアの接続
 * ランナー、通知チャネル（メールを含む）、Syslog サーバー、そして LDAP、SSO、リポジトリ、チャットアシスタントの設定
 * 監査ログ
-* デザイナーの内容：フォーム、ロール、カテゴリ、定数、ワークフロー、vars ファイル、インベントリ、実行環境（7.11.0 以降。 [デザイナーの内容の保存場所](customization/configuration.html#where-the-designers-content-is-kept) を参照）
 
 ### 永続フォルダー
 {: .no_toc }
@@ -200,9 +199,13 @@ AnsibleForms は状態を 2 か所に保存します。MySQL データベース�
 
 | 既定のパス | 変数 | 内容 |
 |---|---|---|
+| 基本設定 | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | どのリポジトリも保持しないロール（ [ロール](repositories/roles.html) を参照） |
+| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | どのリポジトリも保持しないカテゴリ（ [カテゴリ](repositories/categories.html) を参照） |
+| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | どのリポジトリも保持しない定数（ [定数](repositories/constants.html) を参照） |
+| `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | フォームファイル（ `.yaml` または `.yml` ）。必要ならサブフォルダーに分けられます |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | `ansible` フォームのプレイブックと、その作業ディレクトリ |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Git リポジトリのクローン |
-| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | デザイナーで保存したプレイブックの以前のバージョン |
+| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | デザイナーが保存の前に作成するコピー |
 | `backups/` | [`BACKUP_PATH`](customization/paths.html#env_BACKUP_PATH) | データベースのバックアップ |
 | `uploads/` | [`UPLOAD_PATH`](customization/paths.html#env_UPLOAD_PATH) | `file` フィールドでアップロードされたファイル |
 | `logs/` | [`LOG_PATH`](customization/logging.html#env_LOG_PATH) | `ansibleforms.log` と `ansibleforms.errors.log` |

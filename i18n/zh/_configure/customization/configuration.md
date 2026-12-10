@@ -3,13 +3,13 @@ layout: default
 title: 配置
 parent: 环境变量
 nav_order: 5
-translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
+translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 ---
 
 # 配置
 {: .no_toc }
 
-配置种子、设计器内容的保存位置、git 和 ytt
+配置种子、配置的保存位置、git 和 ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,19 @@ translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
 
 ---
 
-修改这些变量，以在配置种子中声明配置，并使用 git 或 ytt 模板。
+修改这些变量，以决定配置的来源：配置种子、数据库、git 或 ytt 模板。
 
 ---
 
 ## 示例
 
-应用一个挂载的配置种子，每五分钟检查一次。在 `docker-compose.yml` 中：
+应用一个挂载的配置种子，每五分钟检查一次，并将基础配置保存在数据库中。在 `docker-compose.yml` 中：
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
+      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -38,29 +39,19 @@ translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
 
 ---
 
-## 设计器内容的保存位置
+## 基础配置的读取位置
 
-从 7.11.0 起，设计器的内容保存在数据库中：表单、角色、类别、常量、工作流、变量文件、清单和执行环境。Playbook 仍是文件，位于 [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) 或仓库的工作树中。
+没有仓库保存的角色来自基础配置，即 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) 处的文件或其在数据库中的副本，按以下顺序决定：
 
-| 内容 | 来源 |
-|---|---|
-| 仓库的文件 | 其工作树，每次 clone、pull 和 push 之后读入数据库。在设计器中保存时也会把文件写入工作树，因此 **推送** 会提交它 |
-| 本地文件 | 仅在数据库中。每个文件保留最近十个版本，设计器的 **恢复** 可从备份中把它们恢复 |
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE)，当它在环境中或在设置页面的 **配置** 选项卡中设置时：`1` 读取数据库，`0` 读取文件。
+2. 否则，使用数据库中保存的配置来源（`file` 或 `database`），即 6.3.0 之前搭建的实例在设置页面上所作的选择。
+3. 否则，使用 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) 处的文件。
 
-本地清单和变量文件在每次更改时也会写入 [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) 和 [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH)，供与应用共享文件的运行器以及按路径读取它们的 playbook 使用。
+从 7.8.0 起，仓库所包含的键会覆盖在这一基础配置之上：具有 **角色**、**类别** 或 **常量** 用途类型的仓库从给出 `controller_roles:`、`controller_categories:` 或 `controller_constants:` 的文件中提供该键，否则从其根目录下以前的合并文件（已弃用）中提供。从 7.9.0 起，没有仓库保存的类别和常量是 [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) 和 [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH) 中的文件，基础配置中的类别和常量会在启动时移到那里。参见 [git 中的配置](../repositories/config-as-code.html#roles-categories-and-constants)、[角色](../repositories/roles.html)、[类别](../repositories/categories.html) 和 [常量](../repositories/constants.html)。
 
-### 升级到 7.11.0
-{: .no_toc }
+显式设置的 `ENABLE_CONFIG_IN_DATABASE` 始终优先，即使是 `0` 也优先于保存的 `database`。每次加载配置时都会读取它，因此更改无需重启即可生效。**状态** 页面的 **信息** 选项卡显示正在使用的来源。
 
-7.11.0 首次启动时，会在升级备份之后一次性导入以前的内容：
-
-1. 基础配置：已保存在数据库中时用其数据库副本，否则用表单仓库的 `config.yaml`，再否则用 `CONFIG_PATH` 处的文件。其中的角色、类别和常量成为本地文件 `roles.yaml`、`categories.yaml` 和 `constants.yaml`，除非已有仓库提供该键。
-2. 本地文件夹：`FORMS_FOLDER_PATH`（没有仓库用于表单时）、`VARS_FILES_PATH`、`INVENTORY_PATH`、`WORKFLOWS_PATH`、`CATEGORIES_PATH` 和 `CONSTANTS_PATH`。
-3. 在 `FORMS_STAGING_PATH` 中等待的表单，移入第一个表单仓库。
-
-磁盘上的内容不会被删除，导入也不会再次运行。`CONFIG_PATH`、`ENABLE_CONFIG_IN_DATABASE`、`FORMS_FOLDER_PATH`、`FORMS_STAGING_PATH`、`WORKFLOWS_PATH`、`CATEGORIES_PATH`、`CONSTANTS_PATH` 和 `OLD_BACKUP_DAYS` 已弃用：只要设置了其中之一，服务器启动时就会记录警告，它们将在 8.0 中移除。设置 > 常规不再有 **配置** 选项卡；**配置种子文件** 在其 **服务器** 选项卡中。
-
-`GET /api/v2/settings/config` 仍以 `config_yaml` 返回角色，供设置 > 角色使用；`PUT /api/v2/settings/importConfig`、`PUT /api/v2/settings/exportConfig` 和 `GET /api/v2/config/mode` 返回 `410 Gone`。
+数据库中的副本是 `settings` 表的 `config_yaml` 列，7.6.0 之前名为 `forms_yaml`：升级时会将其改名并保留其内容。`GET /api/v2/settings/config` 以 `config_yaml` 返回它，同时也以已弃用的 `forms_yaml` 返回。
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: El fitxer de workflow
 nav_order: 2
-translated_from: 96fabd16f9a0fd2c355d182c36882d34b7be450f
+translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
 ---
 
 # El fitxer de workflow
@@ -18,9 +18,9 @@ La sintaxi del workflow, els tipus de node i les opcions d'execució de cada nod
 
 ## On són els fitxers de workflow
 
-Els fitxers de workflow són fitxers YAML dels workflows locals del Dissenyador i de cada repositori que es fa servir per a workflows.
+Els fitxers de workflow són fitxers YAML a la carpeta local de workflows i a cada repositori que es fa servir per a workflows.
 
-- **Els workflows locals** es desen a la base de dades des de la 7.11.0, i s'editen a la secció **Fluxos de treball** del Dissenyador.
+- **La carpeta local** és [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), per defecte `workflows` dins de la carpeta persistent.
 - **Un repositori** amb **Fer servir per a workflows?** activat es llegeix sencer, de manera que els seus fitxers de workflow poden estar a qualsevol carpeta. El dissenyador els torna a desar al repositori, i **Push** els envia al remot.
 
 Es llegeix cada fitxer YAML que conté `controller_workflows` o `workflow_job_templates`, fins a sis carpetes de profunditat, i un fitxer pot contenir diversos workflows. Un formulari anomena un workflow pel seu `name`, així que mantén els noms únics: quan dos workflows comparteixen nom, una tasca que l'executa falla i demana que en reanomenis un.

@@ -860,7 +860,7 @@ demo: {}
 The loaded data can then be used:
 
 ```yaml
-# a forms file
+# the base configuration (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")

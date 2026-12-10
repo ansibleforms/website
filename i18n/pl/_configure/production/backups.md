@@ -5,7 +5,7 @@ parent: Środowisko produkcyjne
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: b5428a92e5d84077011055ea374de105139277ce
+translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
 ---
 
 # Kopie zapasowe
@@ -59,13 +59,14 @@ Każda kopia zapasowa to folder w `BACKUP_PATH`, nazwany od jej znacznika czasu 
 | Plik | Zawartość |
 |------|---------|
 | `ansibleforms.sql` | Zrzut bazy danych `AnsibleForms`: użytkownicy, grupy, poświadczenia, zadania, ustawienia, ślad audytu |
-| `content.json.gz` | Pliki lokalne projektanta, to, co **Przywróć** projektanta odtwarza bez przywracania bazy danych |
+| Konfiguracja bazowa | Plik z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `forms/` | Folder z [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | Plik środowiska zapisywany przez strony ustawień, bez `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` i `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | Opis kopii zapasowej |
 
 Kopia zapasowa, której zrzut się nie udał, jest z powrotem usuwana i zapisywana w dzienniku jako błąd. Strona **Stan** ostrzega, gdy nie ma żadnej kopii zapasowej, gdy najnowsza ma więcej niż dwa dni lub gdy nie ma użytecznego zrzutu, i sprawdza, czy narzędzie do zrzutu istnieje.
 
-Od wersji 7.11.0 zawartość projektanta jest w zrzucie: kopia zapasowa nie kopiuje już `config.yaml` ani folderu formularzy. Kopia wykonana wcześniej nadal je zawiera, a jej przywrócenie je odtwarza.
+[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) dotyczy natomiast punktów przywracania projektanta (domyślnie 60 dni).
 
 ---
 
@@ -74,7 +75,7 @@ Od wersji 7.11.0 zawartość projektanta jest w zrzucie: kopia zapasowa nie kopi
 Przywracaj ze [strony **Kopie zapasowe**](../gui/administration.html#restore), z zaznaczonym **Utwórz nową kopię zapasową przed przywróceniem**. Przywracanie:
 
 * odtwarza `ansibleforms.sql`, który zastępuje całą bazę danych; od wersji 7.3.0 kopia zapasowa starszego wydania jest potem ponownie aktualizowana, jak przy starcie nowego wydania, a łatka, która się nie powiedzie, jest zgłaszana
-* odtwarza zawartość projektanta razem z bazą danych (od wersji 7.11.0 jest w zrzucie). Kopia wykonana przed 7.11.0 kopiuje też z powrotem swoją konfigurację bazową i zastępuje folder `forms/` własnym, skąd jednorazowy import 7.11.0 je odczytuje
+* kopiuje z powrotem konfigurację bazową i zastępuje folder `forms/` folderem z kopii zapasowej: od wersji 7.3.0 formularze, których nie ma w kopii, są usuwane, a nie zachowywane, linki i tryb folderu zostają, a nieudane kopiowanie przywraca folder do poprzedniego stanu
 * **nie** przywraca `managed.env`, bo opisuje on hosta, z którego pochodzi kopia zapasowa. Przycisk **Przywróć środowisko** przywraca go na żądanie, zachowuje bieżący plik jako `.env.bak` i wymaga restartu.
 
 Kopia zapasowa bez użytecznego zrzutu jest odrzucana; po przerwanym przywracaniu usuń przyczynę i przywróć ponownie.

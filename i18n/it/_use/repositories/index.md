@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
+translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
 ---
 
 # Repository Git
@@ -68,15 +68,15 @@ I file di variabili provengono dalla cartella `vars` del primo repository di mod
 
 ## Come si combinano i repository con le cartelle locali
 
-Il contenuto dei repository sostituisce i file locali corrispondenti del Designer, conservati nel database; questa tabella riassume da dove viene letto ogni tipo di file.
+Il contenuto dei repository sostituisce la cartella locale corrispondente; questa tabella riassume da dove viene letto ogni tipo di file.
 
 | Contenuto | Letto da, vince la prima corrispondenza |
 |---|---|
-| Ruoli, categorie, costanti | Ogni chiave per conto suo: 1. il file che dà `controller_roles:`, `controller_categories:` o `controller_constants:` nel repository con quel tipo di utilizzo <br> 2. il file combinato di prima di quel repository (deprecato) <br> 3. i file locali del Designer |
-| Moduli | Ogni repository **Moduli**; i moduli locali solo quando non ce n'è nessuno |
+| Ruoli, categorie, costanti | Ogni chiave per conto suo: 1. il file che dà `controller_roles:`, `controller_categories:` o `controller_constants:` nel repository con quel tipo di utilizzo <br> 2. il file combinato di prima di quel repository (deprecato) <br> 3. le categorie e le costanti: i file di [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (dalla 7.9.0) <br> 4. la configurazione di base: il database, quando la configurazione è conservata lì ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), altrimenti [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Moduli | Ogni repository **Moduli** più `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) solo quando non ce n'è nessuno |
 | Playbook | Il repository **Playbook**, altrimenti [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| File di variabili | La cartella `vars` del primo repository **Moduli** che ne ha una, altrimenti i file di variabili locali |
-| Workflow | Ogni repository **Workflow** più i workflow locali, insieme |
+| File di variabili | La cartella `vars` del primo repository **Moduli** che ne ha una, altrimenti [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
+| Workflow | Ogni repository **Workflow** più [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), insieme |
 
 I moduli di più repository vengono letti nell'ordine in cui i repository sono stati aggiunti. Quando due di essi contengono un modulo con lo stesso nome, si usa la copia del repository aggiunto per primo, e un avviso nomina entrambe le copie, quindi mantieni i nomi dei moduli univoci tra i repository.
 

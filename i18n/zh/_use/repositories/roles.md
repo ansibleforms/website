@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # 角色
@@ -55,7 +55,7 @@ controller_roles:
 
 每个角色单独检查：无效的角色被单独拒绝，在此期间提供它最后读取的版本，其他角色照常提供。引用了不存在的本地组或用户、运行器或密钥库的角色会原样提供，该名称会显示在仓库页面及其拉取输出中，因此拼写错误不会被忽视。`admin` 和 `default` 角色始终存在：拉取中不再给出的角色保留其最后的版本，否则 `admin` 包含 `local/admins`，`default` 只有应用的默认值。
 
-没有用于角色的仓库时，角色是设计器的本地文件，保存在数据库中，格式相同（参见 [设计器内容的保存位置](../customization/configuration.html#where-the-designers-content-is-kept)）。为某个仓库开启 **角色** 会把角色写入该仓库，等待其 **推送**（参见 [开启或关闭用途](config-as-code.html#turning-a-usage-on-or-off)）。
+没有用于角色的仓库时，角色来自基础配置：数据库中的副本，或 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件（参见 [基础配置从哪里读取](../customization/configuration.html#where-the-base-configuration-is-read-from)）。为某个仓库开启 **角色** 会把角色写入该仓库，等待其 **推送**（参见 [开启或关闭用途](config-as-code.html#turning-a-usage-on-or-off)）。
 
 ---
 
@@ -102,7 +102,7 @@ controller_roles:
 在 7.0.0 之前，`default` 叫作 `public`，旧名称仍然有效：
 
 - **在表单中**，`roles: [public]` 仍然匹配所有用户，因此仓库中的表单无需修改。
-- **在本地角色中**，名为 `public` 的角色会在加载时被重命名为 `default`。
+- **在基础配置中**，名为 `public` 的角色会在加载时被重命名为 `default`，之前会先备份。
 - **在 ytt 模板中**，只在它生成的内容中重命名该角色，并给出警告；8.0 将拒绝其中的 `public`。
 
 同时包含 `default` 和 `public` 角色的一组角色会被拒绝，因为它们是同一个角色。

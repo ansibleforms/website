@@ -44,7 +44,7 @@ controller_categories:
 
 The **Categories** usage type is under **Designer** in a repository's **Usage** step (see [The usage types](config-as-code.html#the-usage-types)). Any YAML file of the repository, of any name and in any folder, that gives `controller_categories:` at its top level holds categories: one file may hold them all, or they may be spread over several, each category given once. A repository that holds none yet gets its first ones in `categories/categories.yaml`.
 
-Without a repository for them, the categories are local files of the Designer, kept in the database since 7.11.0, in the same format, and a **Push** in the Designer moves them into a repository (see [Pushing local content](designer.html#pushing-local-content)).
+Without a repository for them, the categories are files of the local folder [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) from 7.9.0, in the same format, and a **Push** in the Designer moves them into a repository (see [Pushing local content](designer.html#pushing-local-content)).
 
 ---
 

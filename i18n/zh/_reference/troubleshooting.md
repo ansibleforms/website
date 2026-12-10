@@ -2,7 +2,7 @@
 layout: default
 title: 故障排查
 nav_order: 4
-translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
+translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
 ---
 
 # 故障排查
@@ -174,18 +174,20 @@ Failed to get forms list
 
 **原因**
 
-角色、类别或常量无法读取或无效。`<reason>` 说明了是哪种情况：
+基础配置（角色、类别和常量）无法读取或无效。`<reason>` 说明了是哪种情况：
 
 | 原因 | 起因 |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | YAML 语法错误 |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | 文件为空，或只有注释 |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | 同一个角色定义了两次 |
+| `There is no config.yaml nor could one be created from template.` | 基础配置文件缺失，且其文件夹不可写 |
+| `There is no forms directory nor could there be one created from template.` | 表单文件夹缺失且无法创建 |
 | 其他任何内容 | 配置违反了 schema，例如角色没有 `groups` |
 
 **解决方法**
 
-修正具有 **角色**、**类别** 或 **常量** 用途类型的仓库中给出该键的文件，没有仓库保存该键时则修正设计器的本地文件。结构参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。
+修正具有 **角色**、**类别** 或 **常量** 用途类型的仓库中给出该键的文件，没有仓库保存该键时则修正 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 所指的文件。如果缺少文件，请让 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 和 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 指向一个可写的持久化位置。结构参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。
 
 ---
 
@@ -199,11 +201,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **原因**
 
-从 7.0.0 起，每个表单都存放在自己的表单文件里。仍列在以前基础配置中的表单会被忽略。
+从 7.0.0 起，每个表单都存放在表单文件夹中自己的文件里。仍列在基础配置中的表单会被忽略。
 
 **解决方法**
 
-把每个表单移到自己的表单文件里，放在设计器的 **表单** 部分或某个表单仓库中。参见 [升级到 7.x](upgrade-7.html)。
+把每个表单移到 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 中自己的文件里。参见 [升级到 7.x](upgrade-7.html)。
 
 ---
 

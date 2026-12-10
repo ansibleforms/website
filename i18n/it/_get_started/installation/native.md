@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Installazione
 nav_order: 2
-translated_from: 26d4b167aa29bf8811ff9069ac61312c2680e616
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Installazione nativa
@@ -69,7 +69,7 @@ Tutto si trova nella cartella di installazione, per impostazione predefinita `/o
 | `releases/<version>/` | Una release: il bundle, il suo link a Node.js, il suo ambiente virtuale Python e le sue collection |
 | `current` | Il link alla release in esecuzione; un aggiornamento lo sposta, e così un rollback |
 | `runtime/` | Node.js, uv e Python, condivisi dalle release |
-| `data/` | Ciò che i container montano come `/app/dist/persistent`: playbook, il config seed, certificati e log |
+| `data/` | Ciò che i container montano come `/app/dist/persistent`: moduli, playbook, la configurazione di base, il config seed, certificati e log |
 | `home/` | La home dell'utente di sistema: `.ssh` e `.gitconfig`, collegati a `data/ssh` e `data/git` |
 | `app.env`, `rte.env` | Le impostazioni e i segreti dei servizi, leggibili solo da root e dall'utente di sistema. Quello del runner non contiene impostazioni del database |
 | `installer-backups/` | I backup del database fatti dall'installer, prima di un aggiornamento o con `backup` |

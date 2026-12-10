@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Role
@@ -55,7 +55,7 @@ Typ zastosowania **Role** jest pod **Dostęp** w kroku **Zastosowanie** repozyto
 
 Każda rola jest sprawdzana osobno: niepoprawna jest odrzucana sama, a do tego czasu obowiązuje jej ostatnia odczytana wersja, a pozostałe są używane. Rola wskazująca lokalną grupę lub użytkownika, runner albo magazyn sekretów, którego nie ma, jest używana bez zmian, a nazwa jest podawana na stronie repozytorium i w wyniku jego pull, więc literówka nie przejdzie niezauważona. Role `admin` i `default` zawsze istnieją: taka, której pull już nie podaje, zachowuje swoją ostatnią wersję, a w przeciwnym razie `admin` zawiera `local/admins`, a `default` nic poza wartościami domyślnymi aplikacji.
 
-Bez repozytorium dla nich role są lokalnymi plikami projektanta, przechowywanymi w bazie danych, w tym samym formacie (zobacz [Gdzie przechowywana jest zawartość projektanta](../customization/configuration.html#where-the-designers-content-is-kept)). Włączenie **Role** dla repozytorium zapisuje je do niego i czeka na jego **Push** (zobacz [Włączanie i wyłączanie zastosowania](config-as-code.html#turning-a-usage-on-or-off)).
+Bez repozytorium dla nich role pochodzą z konfiguracji bazowej: z jej kopii w bazie danych lub z pliku z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (zobacz [Skąd odczytywana jest konfiguracja bazowa](../customization/configuration.html#where-the-base-configuration-is-read-from)). Włączenie **Role** dla repozytorium zapisuje je do niego i czeka na jego **Push** (zobacz [Włączanie i wyłączanie zastosowania](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -102,7 +102,7 @@ Każdy zalogowany użytkownik ma rolę `default`, więc formularz z `roles: [def
 Przed wersją 7.0.0 `default` nazywała się `public`, a stara nazwa nadal działa:
 
 - **W formularzu** `roles: [public]` nadal pasuje do każdego użytkownika, więc formularze w repozytoriach nie wymagają zmian.
-- **W rolach lokalnych** rola o nazwie `public` jest przy wczytywaniu przemianowywana na `default`.
+- **W konfiguracji bazowej** rola o nazwie `public` jest przy wczytywaniu przemianowywana na `default`, po utworzeniu kopii zapasowej.
 - **W szablonie ytt** rola jest przemianowywana tylko w tym, co szablon generuje, z ostrzeżeniem; 8.0 odrzuci tam `public`.
 
 Zestaw ról z rolą `default` i rolą `public` jednocześnie jest odrzucany, bo to ta sama rola.

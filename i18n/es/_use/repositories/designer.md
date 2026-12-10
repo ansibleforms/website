@@ -3,7 +3,7 @@ layout: default
 title: Diseñador y push
 parent: Repositorios git
 nav_order: 4
-translated_from: fd52d45fba71f36e2e9add8a0989e204e09c62b2
+translated_from: 13e22a4a1089dcf2c81788749b175343b8c4b932
 ---
 
 # Diseñador y push
@@ -27,11 +27,11 @@ Con un repositorio usado para formularios, el diseñador edita los archivos de s
 | **Guardar (repositorio)** | Hace commit y push de los cambios guardados; activo cuando hay cambios sin enviar |
 | **Cargar (repositorio)** | Hace pull de los repositorios de formularios y recarga el diseñador, tras una confirmación si hay ediciones sin guardar |
 
-Los formularios se quedan en su repositorio: un archivo de formularios nuevo se guarda directamente en el repositorio de formularios elegido en su diálogo **Nuevo archivo**, ya utilizable, y espera allí el push. Un formulario guardado en una subcarpeta conserva su ruta relativa: `team/deploy.yaml` se envía a `team/deploy.yaml` bajo la carpeta de formularios del repositorio. Con varios repositorios de formularios, **Guardar (repositorio)** y **Cargar (repositorio)** preguntan cuál, por defecto el que contiene el archivo de configuración combinado de antes, y si no el primero; desde la 7.9.0 el push pregunta en el diálogo de [Enviar contenido local](#pushing-local-content), con **Push de todos** junto a **Push**.
+Los formularios se quedan en su repositorio; los nuevos esperan, ya utilizables, en [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) hasta que haces push. Un formulario guardado en una subcarpeta conserva su ruta relativa: `team/deploy.yaml` se envía a `team/deploy.yaml` bajo la carpeta de formularios del repositorio. Un formulario nuevo cuya ruta ya existe allí no se sobrescribe; se queda en staging, así que cámbiale el nombre. Con varios repositorios de formularios, **Guardar (repositorio)** y **Cargar (repositorio)** preguntan cuál, por defecto el que contiene el archivo de configuración combinado de antes, y si no el primero; desde la 7.9.0 el push pregunta en el diálogo de [Enviar contenido local](#pushing-local-content), con **Push de todos** junto a **Push**.
 
 Un push prepara todos los cambios, hace commit como `AnsibleForms` con el mensaje `Forms sync by <user>`, y luego hace fetch, rebase sobre el remoto y push, con hasta cinco reintentos. Un conflicto de rebase se aborta y se listan los archivos en conflicto; corrígelos en el remoto, o usa **Restablecer** en la página Repositorios. **Push** en la página Repositorios hace lo mismo.
 
-Cuando un único repositorio de formularios se clona vacío, AnsibleForms mueve los formularios locales a su árbol de trabajo, para que un push (**Guardar (repositorio)**, o **Push** en la página Repositorios) los publique. Hay más sobre el diseñador en [Diseñador y git](../gui/designer-and-git.html).
+Cuando un único repositorio de formularios se clona vacío, AnsibleForms copia la configuración base y los formularios en su árbol de trabajo, para que un push (**Guardar (repositorio)**, o **Push** en la página Repositorios) los publique. Hay más sobre el diseñador en [Diseñador y git](../gui/designer-and-git.html).
 
 ---
 

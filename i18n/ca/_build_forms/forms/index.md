@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
 # Tipus de formulari
@@ -40,9 +40,9 @@ AnsibleForms carrega els formularis des de les ubicacions següents:
    - Els formularis de tots els repositoris activats es fusionen automàticament.
    - Primer es comprova si cada repositori té una subcarpeta `forms/`.
    - Si no hi ha cap subcarpeta `forms/`, es fa servir l'arrel del repositori.
-   - Un formulari creat al dissenyador es desa al repositori triat i es carrega a l'acte, abans d'enviar-lo amb push.
+   - Els formularis creats al dissenyador que encara no s'han enviat amb push es guarden en una carpeta de preparació ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) i es carreguen juntament amb els altres.
 
-2. **DES DELS FORMULARIS LOCALS**: els formularis locals del dissenyador, desats a la base de dades, quan cap repositori no té activat "Utilitzar per als formularis"
+2. **DES DE LA CARPETA LOCAL**: la carpeta local `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quan cap repositori no té activat "Utilitzar per als formularis"
 
 {: .warning }
 > **Nota:** quan "Utilitzar per als formularis" està activat en diversos repositoris, se'n fusionen tots els formularis. Els noms dels formularis han de ser únics entre repositoris per evitar conflictes.

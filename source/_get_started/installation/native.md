@@ -68,7 +68,7 @@ Everything lives in the installation folder, `/opt/ansibleforms` (or `/opt/ansib
 | `releases/<version>/` | A release: the bundle, its link to Node.js, its Python virtual environment and its collections |
 | `current` | The link to the release that runs; an upgrade moves it, and so does a rollback |
 | `runtime/` | Node.js, uv and Python, shared by the releases |
-| `data/` | What the containers mount as `/app/dist/persistent`: playbooks, the config seed, certificates and logs |
+| `data/` | What the containers mount as `/app/dist/persistent`: forms, playbooks, the base configuration, the config seed, certificates and logs |
 | `home/` | The system user's home: `.ssh` and `.gitconfig`, linked to `data/ssh` and `data/git` |
 | `app.env`, `rte.env` | The services' settings and secrets, readable by root and the system user only. The runner's holds no database settings |
 | `installer-backups/` | The database backups the installer makes, before an upgrade or with `backup` |

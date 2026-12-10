@@ -67,15 +67,15 @@ The vars files come from the `vars` folder of the first forms repository that ha
 
 ## How repositories combine with local folders
 
-Repository content replaces the matching local files of the Designer, kept in the database; this table summarizes where each kind of file is read from.
+Repository content replaces the matching local folder; this table summarizes where each kind of file is read from.
 
 | Content | Read from, first match wins |
 |---|---|
-| Roles, categories, constants | Each key on its own: 1. the file giving `controller_roles:`, `controller_categories:` or `controller_constants:` in the repository with that usage type <br> 2. that repository's combined file of before (deprecated) <br> 3. the local files of the Designer |
-| Forms | Every **Forms** repository; the local forms only when there is none |
+| Roles, categories, constants | Each key on its own: 1. the file giving `controller_roles:`, `controller_categories:` or `controller_constants:` in the repository with that usage type <br> 2. that repository's combined file of before (deprecated) <br> 3. the categories and the constants: the files of [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) or [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (from 7.9.0) <br> 4. the base configuration: the database, when the configuration is kept there ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), else [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Forms | Every **Forms** repository plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) only when there is none |
 | Playbooks | The **Playbooks** repository, otherwise [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| Vars files | The `vars` folder of the first **Forms** repository that has one, otherwise the local vars files |
-| Workflows | Every **Workflows** repository plus the local workflows, together |
+| Vars files | The `vars` folder of the first **Forms** repository that has one, otherwise [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
+| Workflows | Every **Workflows** repository plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), together |
 
 Forms from several repositories are read in the order the repositories were added. When two of them hold a form with the same name, the copy of the repository added first is used, and a warning names both copies, so keep form names unique across repositories.
 

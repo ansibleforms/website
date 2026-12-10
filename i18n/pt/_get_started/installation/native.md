@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Instalação
 nav_order: 2
-translated_from: 26d4b167aa29bf8811ff9069ac61312c2680e616
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Instalação nativa
@@ -69,7 +69,7 @@ Tudo fica na pasta de instalação, `/opt/ansibleforms` (ou `/opt/ansibleforms-r
 | `releases/<version>/` | Uma versão: o pacote, a sua ligação ao Node.js, o seu ambiente virtual Python e as suas coleções |
 | `current` | A ligação para a versão em execução; uma atualização move-a, e uma reversão também |
 | `runtime/` | Node.js, uv e Python, partilhados pelas versões |
-| `data/` | O que os contentores montam como `/app/dist/persistent`: playbooks, o config seed, certificados e registos |
+| `data/` | O que os contentores montam como `/app/dist/persistent`: formulários, playbooks, a configuração base, o config seed, certificados e registos |
 | `home/` | A pasta pessoal do utilizador de sistema: `.ssh` e `.gitconfig`, ligados a `data/ssh` e `data/git` |
 | `app.env`, `rte.env` | As definições e os segredos dos serviços, legíveis apenas pelo root e pelo utilizador de sistema. O do runner não contém definições da base de dados |
 | `installer-backups/` | As cópias de segurança da base de dados que o instalador faz, antes de uma atualização ou com `backup` |

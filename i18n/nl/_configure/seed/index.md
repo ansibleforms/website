@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 10b67a263750c8b421bbdb67e087ac607e59426f
+translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
 ---
 
 # Configuratie-seed
@@ -58,7 +58,7 @@ Het [Voorbeeld](example.html) toont elke sectie, en [Beheerde objecten](managed-
 
 Een seed die vóór 7 is geschreven, blijft werken: elk item van de sectie `awx` wordt toegepast als runner van het type `awx`, en het log waarschuwt bij elke toepassing. Verplaats die items naar `runners` met `type: awx` voordat je naar 8 upgradet.
 
-De seed bevat **niet** de rollen, de categorieën of de constanten: een repository bevat ze als [configuratie als code](../repositories/config-as-code.html), anders de lokale bestanden van de Designer. Die repository is een van de objecten die de seed declareert, dus de seed kan er niet in staan.
+De seed bevat **niet** de rollen, de categorieën of de constanten: een repository bevat ze als [configuratie als code](../repositories/config-as-code.html), anders de basisconfiguratie (`CONFIG_PATH`) en haar lokale mappen. Die repository is een van de objecten die de seed declareert, dus de seed kan er niet in staan.
 
 De eerste admin komt nog steeds uit `ADMIN_USERNAME` / `ADMIN_PASSWORD`, en de gebruikers van LDAP of SSO bij het aanmelden uit hun directory. Sinds 7.8.0 kunnen de secties `users` en `groups` lokale gebruikers en groepen toevoegen, en een directorygebruiker blokkeren voordat hij zich aanmeldt.
 

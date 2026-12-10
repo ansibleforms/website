@@ -2,7 +2,7 @@
 layout: default
 title: Hoe het werkt
 nav_order: 2
-translated_from: eda7c7a0d28004956694cb819aef8c88a045c4a1
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # Hoe het werkt
@@ -193,7 +193,6 @@ De database, `AnsibleForms`, wordt bij de eerste start aangemaakt (tenzij `ALLOW
 * de referenties, versleuteld met `ENCRYPTION_SECRET`, en de verbindingen met secret stores
 * de runners, de meldingskanalen (mail inbegrepen), de syslogservers, en de instellingen voor LDAP, SSO, repositories en de chat-assistent
 * het auditlogboek
-* de inhoud van de Designer: de formulieren, rollen, categorieën, constanten, workflows, variabelenbestanden, inventarissen en uitvoeringsomgevingen, sinds 7.11.0 (zie [Waar de inhoud van de Designer wordt bewaard](customization/configuration.html#where-the-designers-content-is-kept))
 
 ### In de persistente map
 {: .no_toc }
@@ -202,9 +201,13 @@ Dat is `/app/dist/persistent` in de image en `server/persistent` vanuit de bronc
 
 | Standaardpad | Variabele | Inhoud |
 |---|---|---|
+| Basisconfiguratie | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | De rollen die geen repository bevat (zie [Rollen](repositories/roles.html)) |
+| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | De categorieën die geen repository bevat (zie [Categorieën](repositories/categories.html)) |
+| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | De constanten die geen repository bevat (zie [Constanten](repositories/constants.html)) |
+| `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | De formulierbestanden, `.yaml` of `.yml`, desgewenst in submappen |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | De playbooks van `ansible`-formulieren, en hun werkmap |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | De clones van de git-repositories |
-| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | De eerdere versies van de playbooks die in de Designer zijn opgeslagen |
+| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | De kopieën die de Designer maakt voordat hij opslaat |
 | `backups/` | [`BACKUP_PATH`](customization/paths.html#env_BACKUP_PATH) | De databaseback-ups |
 | `uploads/` | [`UPLOAD_PATH`](customization/paths.html#env_UPLOAD_PATH) | De bestanden die via `file`-velden zijn geüpload |
 | `logs/` | [`LOG_PATH`](customization/logging.html#env_LOG_PATH) | `ansibleforms.log` en `ansibleforms.errors.log` |

@@ -5,7 +5,7 @@ parent: Em produção
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: b5428a92e5d84077011055ea374de105139277ce
+translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
 ---
 
 # Cópias de segurança
@@ -59,13 +59,14 @@ Cada cópia de segurança é uma pasta em `BACKUP_PATH`, com o nome da sua data 
 | Ficheiro | Conteúdo |
 |------|---------|
 | `ansibleforms.sql` | O dump da base de dados `AnsibleForms`: utilizadores, grupos, credenciais, tarefas, definições, o registo de auditoria |
-| `content.json.gz` | Os ficheiros locais do Designer, o que o **Restaurar** do Designer repõe sem restaurar a base de dados |
+| Configuração base | O ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `forms/` | A pasta em [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | O ficheiro de ambiente que as páginas de definições escrevem, sem `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` e `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | A descrição da cópia de segurança |
 
 Uma cópia de segurança cujo dump falha é removida de novo e registada como erro. A página **Estado** avisa quando não há nenhuma cópia de segurança, quando a mais recente tem mais de dois dias, ou quando não tem um dump utilizável, e verifica que a ferramenta de dump existe.
 
-Desde a 7.11.0 o conteúdo do Designer está no dump: uma cópia de segurança já não copia o `config.yaml` nem a pasta de formulários. Uma cópia feita antes ainda os contém, e restaurá-la repõe-os.
+[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) mantém por sua vez os pontos de restauro do designer (60 dias por predefinição).
 
 ---
 
@@ -74,7 +75,7 @@ Desde a 7.11.0 o conteúdo do Designer está no dump: uma cópia de segurança j
 Restaure a partir da [página **Cópias de segurança**](../gui/administration.html#restore), com **Criar uma nova cópia de segurança antes de restaurar** marcado. Um restauro:
 
 * reproduz `ansibleforms.sql`, que substitui toda a base de dados; a partir da 7.3.0, uma cópia de segurança de uma versão anterior é depois atualizada de novo, como no arranque de uma versão nova, e um patch que falhe é reportado
-* repõe o conteúdo do Designer com a base de dados (desde a 7.11.0 está no dump). Uma cópia feita antes da 7.11.0 também volta a copiar a sua configuração base e substitui a pasta `forms/` pela sua, onde a importação única da 7.11.0 as lê
+* volta a copiar a configuração base, e substitui a pasta `forms/` pela da cópia de segurança: a partir da 7.3.0 os formulários que não estão na cópia são removidos em vez de mantidos, as ligações e o modo da pasta mantêm-se, e uma cópia falhada repõe a pasta
 * **não** restaura o `managed.env`, porque descreve o host de onde veio a cópia de segurança. O botão **Restaurar ambiente** repõe-no a pedido, guarda o ficheiro atual como `.env.bak`, e precisa de um reinício.
 
 Uma cópia de segurança sem um dump utilizável é recusada; depois de um restauro interrompido, corrija a causa e restaure de novo.

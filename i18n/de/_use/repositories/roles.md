@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Rollen
@@ -55,7 +55,7 @@ Der Verwendungstyp **Rollen** steht unter **Zugriff** im Schritt **Verwendung** 
 
 Jede Rolle wird für sich geprüft: Eine ungültige wird allein abgelehnt, bis dahin gilt ihre zuletzt gelesene Version, und die anderen werden bereitgestellt. Eine Rolle, die eine lokale Gruppe oder einen lokalen Benutzer, einen Runner oder einen Secret Store nennt, den es nicht gibt, wird so bereitgestellt, wie sie ist, und der Name wird auf der Seite des Repositorys und in seiner Pull-Ausgabe genannt, sodass ein Tippfehler nicht unbemerkt bleibt. Die Rollen `admin` und `default` gibt es immer: Eine, die ein Pull nicht mehr liefert, behält ihre letzte Version, sonst enthält `admin` `local/admins` und `default` nichts außer den Standardwerten der App.
 
-Ohne Repository für sie sind die Rollen lokale Dateien des Designers, in der Datenbank gehalten, im selben Format (siehe [Wo der Inhalt des Designers gehalten wird](../customization/configuration.html#where-the-designers-content-is-kept)). **Rollen** für ein Repository einzuschalten schreibt sie hinein, wo sie auf seinen **Push** warten (siehe [Eine Verwendung ein- oder ausschalten](config-as-code.html#turning-a-usage-on-or-off)).
+Ohne Repository für sie sind die Rollen die der Basiskonfiguration: ihre Kopie in der Datenbank oder die Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (siehe [Wo die Basiskonfiguration gelesen wird](../customization/configuration.html#where-the-base-configuration-is-read-from)). **Rollen** für ein Repository einzuschalten schreibt sie hinein, wo sie auf seinen **Push** warten (siehe [Eine Verwendung ein- oder ausschalten](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -102,7 +102,7 @@ Jeder angemeldete Benutzer hat die Rolle `default`, daher steht ein Formular mit
 `default` hieß vor 7.0.0 `public`, und der alte Name funktioniert weiterhin:
 
 - **In einem Formular** passt `roles: [public]` weiterhin zu jedem Benutzer, Formulare brauchen keine Änderung.
-- **In den lokalen Rollen** wird eine Rolle `public` beim Laden in `default` umbenannt.
+- **In der Basiskonfiguration** wird eine Rolle `public` beim Laden in `default` umbenannt, nach einer Sicherung.
 - **In einem ytt-Template** wird die Rolle nur im Ergebnis umbenannt, mit einer Warnung; 8.0 lehnt `public` dort ab.
 
 Ein Satz von Rollen mit sowohl einer Rolle `default` als auch einer Rolle `public` wird abgelehnt, da es dieselbe Rolle ist.

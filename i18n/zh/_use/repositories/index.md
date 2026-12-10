@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
+translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
 ---
 
 # Git 仓库
@@ -68,15 +68,15 @@ forms-repo/
 
 ## 仓库如何与本地文件夹结合
 
-仓库内容会替代保存在数据库中的设计器的对应本地文件；下表总结了每类文件从哪里读取。
+仓库内容会替代对应的本地文件夹；下表总结了每类文件从哪里读取。
 
 | 内容 | 读取来源，以第一个匹配的为准 |
 |---|---|
-| 角色、类别、常量 | 每个键单独读取：1. 具有该用途类型的仓库中给出 `controller_roles:` 、 `controller_categories:` 或 `controller_constants:` 的文件 <br> 2. 该仓库以前的合并文件（已弃用） <br> 3. 设计器的本地文件 |
-| 表单 | 所有**表单**仓库；只有在没有这类仓库时才使用本地表单 |
+| 角色、类别、常量 | 每个键单独读取：1. 具有该用途类型的仓库中给出 `controller_roles:` 、 `controller_categories:` 或 `controller_constants:` 的文件 <br> 2. 该仓库以前的合并文件（已弃用） <br> 3. 类别和常量： [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 或 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 中的文件（从 7.9.0 起） <br> 4. 基础配置：配置保存在数据库中时为数据库（ [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) ），否则为 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| 表单 | 所有**表单**仓库加上 `FORMS_STAGING_PATH` ；只有在没有这类仓库时才使用 [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | Playbook | **Playbook** 仓库，否则为 [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| 变量文件 | 第一个包含 `vars` 文件夹的**表单**仓库中的该文件夹，否则为本地变量文件 |
-| 工作流 | 所有**工作流**仓库加上本地工作流，一起使用 |
+| 变量文件 | 第一个包含 `vars` 文件夹的**表单**仓库中的该文件夹，否则为 [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
+| 工作流 | 所有**工作流**仓库加上 [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH) ，一起使用 |
 
 来自多个仓库的表单按仓库添加的顺序读取。当其中两个仓库包含同名表单时，使用先添加的仓库中的那份，并有一条警告指出两份副本，因此请保持表单名称在各仓库之间唯一。
 

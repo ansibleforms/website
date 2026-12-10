@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instal·lació
 nav_order: 6
-translated_from: b82a97258a3d05b49737ff198d2587f668e48ba1
+translated_from: ce2e5a366666b32b258ed5077149245586731727
 ---
 
 # Kubernetes
@@ -391,7 +391,7 @@ Eliminar el namespace també elimina tot el que conté. Un volum amb una Storage
 El [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) del chart explica la resta de la configuració:
 
 * **La teva pròpia base de dades** : defineix `mysql.enabled: false` i fes que AnsibleForms apunti a un servidor MySQL existent
-* **Formularis des de ConfigMaps** : obsolet des de la 7.11.0, on s'importen una sola vegada; desa els formularis en un [repositori](../repositories/)
+* **Formularis des de ConfigMaps** : proporciona la configuració base i els fitxers de formularis mitjançant ConfigMaps
 * **HTTPS darrere d'un ingress**, recursos, ubicació als nodes i registres privats
 * **El runner al costat de l'aplicació** : el seu token, un entorn d'execució propi, o cap
 

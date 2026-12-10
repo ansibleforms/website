@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
 # Typy formularzy
@@ -40,9 +40,9 @@ AnsibleForms ładuje formularze z następujących miejsc:
    - Formularze ze wszystkich włączonych repozytoriów są scalane automatycznie.
    - W każdym repozytorium najpierw sprawdzany jest podfolder `forms/`.
    - Jeśli podfolder `forms/` nie istnieje, używany jest katalog główny repozytorium.
-   - Formularz utworzony w projektancie jest zapisywany w wybranym repozytorium i od razu ładowany, jeszcze przed wypchnięciem.
+   - Formularze utworzone w projektancie i jeszcze niewypchnięte są przechowywane w folderze przejściowym ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) i ładowane razem z nimi.
 
-2. **Z FORMULARZY LOKALNYCH** : lokalne formularze projektanta, przechowywane w bazie danych, gdy żadne repozytorium nie ma włączonego „Używać do formularzy?”
+2. **Z FOLDERU LOKALNEGO** : lokalny folder `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), gdy żadne repozytorium nie ma włączonego „Używać do formularzy?”
 
 {: .warning }
 > **Uwaga:** Gdy „Używać do formularzy?” jest włączone w kilku repozytoriach, wszystkie ich formularze są scalane. Nazwy formularzy muszą być unikalne we wszystkich repozytoriach, aby uniknąć konfliktów.

@@ -2,7 +2,7 @@
 layout: default
 title: Je eerste formulier
 nav_order: 2
-translated_from: 5d2b6f863785769b5cc7af029b93504f049be28d
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Je eerste formulier
@@ -170,7 +170,7 @@ Het formulier gebruikt vier veldtypen:
 Met `roles: [default]` mag elke aangemelde gebruiker het formulier uitvoeren, en `categories: [Default]` zet het in de [categorie `Default`](repositories/categories.html#category-fields), die er altijd is.
 
 {: .note }
-> Je kunt `hello-world.yaml` ook in een [formulierenrepository](repositories/) bewaren en [het in VS Code valideren](faq.html#vs-code-validation-for-form-files).
+> Je kunt `hello-world.yaml` ook naar [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) kopiëren en [het in VS Code valideren](faq.html#vs-code-validation-for-form-files).
 
 ---
 

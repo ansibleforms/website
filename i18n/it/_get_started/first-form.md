@@ -2,7 +2,7 @@
 layout: default
 title: Il tuo primo modulo
 nav_order: 2
-translated_from: 5d2b6f863785769b5cc7af029b93504f049be28d
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Il tuo primo modulo
@@ -168,7 +168,7 @@ Il modulo usa quattro tipi di campo:
 `roles: [default]` permette a ogni utente che ha effettuato l'accesso di eseguire il modulo, e `categories: [Default]` lo mette nella [categoria `Default`](repositories/categories.html#category-fields), che c'è sempre.
 
 {: .note }
-> Puoi anche tenere `hello-world.yaml` in un [repository di moduli](repositories/) e [validarlo in VS Code](faq.html#vs-code-validation-for-form-files).
+> Puoi anche copiare `hello-world.yaml` in [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) e [validarlo in VS Code](faq.html#vs-code-validation-for-form-files).
 
 ---
 

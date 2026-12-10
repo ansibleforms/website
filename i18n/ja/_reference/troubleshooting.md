@@ -2,7 +2,7 @@
 layout: default
 title: トラブルシューティング
 nav_order: 4
-translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
+translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
 ---
 
 # トラブルシューティング
@@ -174,18 +174,20 @@ Failed to get forms list
 
 **原因**
 
-ロール、カテゴリ、定数を読み取れないか、有効ではありません。どちらかは `<reason>` でわかります。
+ベース設定（ロール、カテゴリ、定数）を読み取れないか、有効ではありません。どちらかは `<reason>` でわかります。
 
 | 理由 | 原因 |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | YAML の構文エラー |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | 空のファイル、またはコメントだけのファイル |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | 同じロールが 2 回定義されている |
+| `There is no config.yaml nor could one be created from template.` | 基本設定ファイルがなく、そのフォルダーに書き込めない |
+| `There is no forms directory nor could there be one created from template.` | フォームフォルダーがなく、作成もできない |
 | その他の行 | 設定がスキーマに違反している。たとえば `groups` のないロール |
 
 **解決方法**
 
-用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリでそのキーを持つファイルを修正するか、どのリポジトリもそのキーを保持しない場合はデザイナーのローカルファイルを修正します。構造については [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。
+用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリでそのキーを持つファイルを修正するか、どのリポジトリもそのキーを保持しない場合は [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) が指すファイルを修正します。ファイルがない場合は、 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) と [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) が書き込み可能な永続的な場所を指すようにします。構造については [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。
 
 ---
 
@@ -199,11 +201,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **原因**
 
-7.0.0 以降、フォームはそれぞれ専用のフォームファイルに置かれます。以前の基本設定にまだ記載されているフォームは無視されます。
+7.0.0 以降、フォームはそれぞれフォームフォルダー内の専用のファイルに置かれます。まだ基本設定に記載されているフォームは無視されます。
 
 **解決方法**
 
-各フォームを、デザイナーの **フォーム** セクションまたはフォームリポジトリで、専用のフォームファイルに移します。[7.x へのアップグレード](upgrade-7.html) を参照してください。
+各フォームを [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 内の専用のファイルに移します。[7.x へのアップグレード](upgrade-7.html) を参照してください。
 
 ---
 

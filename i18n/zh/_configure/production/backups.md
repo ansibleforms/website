@@ -5,7 +5,7 @@ parent: 生产环境运行
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: b5428a92e5d84077011055ea374de105139277ce
+translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
 ---
 
 # 备份
@@ -59,13 +59,14 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 | 文件 | 内容 |
 |------|---------|
 | `ansibleforms.sql` | `AnsibleForms` 数据库的导出：用户、组、凭据、作业、设置、审计记录 |
-| `content.json.gz` | 设计器的本地文件，设计器的 **恢复** 可在不恢复数据库的情况下将其恢复 |
+| 基础配置 | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件 |
+| `forms/` | [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) 处的文件夹 |
 | `managed.env` | 设置页面写入的环境文件，不包括 `ENCRYPTION_SECRET`、`ENCRYPTION_SECRET_PREVIOUS` 和 `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | 备份的描述 |
 
 导出失败的备份会被再次删除，并记录为错误。当没有备份、最新备份已超过两天，或最新备份没有可用的导出文件时，**状态** 页面会发出警告，它还会检查导出工具是否存在。
 
-从 7.11.0 起，设计器的内容包含在导出文件中：备份不再复制 `config.yaml` 和表单文件夹。此前制作的备份仍包含它们，恢复该备份会将它们放回。
+[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) 则用于保留设计器的还原点（默认 60 天）。
 
 ---
 
@@ -74,7 +75,7 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 在 [**备份** 页面](../gui/administration.html#restore) 进行恢复，并勾选 **恢复前先创建新备份**。恢复会：
 
 * 重放 `ansibleforms.sql`，替换整个数据库；从 7.3.0 起，旧版本的备份随后会像新版本启动时一样再次升级，失败的补丁会被报告
-* 随数据库一起恢复设计器的内容（从 7.11.0 起它包含在导出文件中）。7.11.0 之前制作的备份还会复制回其基础配置，并用备份中的 `forms/` 文件夹替换现有文件夹，7.11.0 的一次性导入会从中读取它们
+* 复制回基础配置，并用备份中的 `forms/` 文件夹替换现有文件夹：从 7.3.0 起，不在备份中的表单会被删除而不是保留，文件夹的链接和权限模式保持不变，复制失败时文件夹会回滚
 * **不会** 恢复 `managed.env`，因为它描述的是备份来源的主机。**恢复环境** 按钮可按需将其放回，并将当前文件保存为 `.env.bak`，之后需要重启。
 
 没有可用导出文件的备份会被拒绝；恢复中断后，请修复原因并重新恢复。

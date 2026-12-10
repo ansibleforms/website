@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
+translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
 ---
 
 # Dépôts git
@@ -68,15 +68,15 @@ Les fichiers de variables viennent du dossier `vars` du premier dépôt de formu
 
 ## Comment les dépôts se combinent avec les dossiers locaux
 
-Le contenu d'un dépôt remplace les fichiers locaux correspondants du concepteur, conservés dans la base de données ; ce tableau résume d'où chaque type de fichier est lu.
+Le contenu d'un dépôt remplace le dossier local correspondant ; ce tableau résume d'où chaque type de fichier est lu.
 
 | Contenu | Lu depuis, la première correspondance l'emporte |
 |---|---|
-| Rôles, catégories, constantes | Chaque clé séparément : 1. le fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:` dans le dépôt ayant ce type d'usage <br> 2. le fichier combiné d'avant de ce dépôt (déprécié) <br> 3. les fichiers locaux du concepteur |
-| Formulaires | Chaque dépôt **Formulaires** ; les formulaires locaux uniquement s'il n'y en a aucun |
+| Rôles, catégories, constantes | Chaque clé séparément : 1. le fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:` dans le dépôt ayant ce type d'usage <br> 2. le fichier combiné d'avant de ce dépôt (déprécié) <br> 3. les catégories et les constantes : les fichiers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou de [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (depuis la 7.9.0) <br> 4. la configuration de base : la base de données, quand la configuration y est conservée ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), sinon [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Formulaires | Chaque dépôt **Formulaires** plus `FORMS_STAGING_PATH` ; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) uniquement s'il n'y en a aucun |
 | Playbooks | Le dépôt **Playbooks**, sinon [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| Fichiers de variables | Le dossier `vars` du premier dépôt **Formulaires** qui en a un, sinon les fichiers de variables locaux |
-| Workflows | Chaque dépôt **Workflows** plus les workflows locaux, ensemble |
+| Fichiers de variables | Le dossier `vars` du premier dépôt **Formulaires** qui en a un, sinon [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
+| Workflows | Chaque dépôt **Workflows** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), ensemble |
 
 Les formulaires de plusieurs dépôts sont lus dans l'ordre où les dépôts ont été ajoutés. Quand deux d'entre eux contiennent un formulaire portant le même nom, la copie du dépôt ajouté en premier est utilisée, et un avertissement nomme les deux copies : gardez donc des noms de formulaire uniques entre les dépôts.
 

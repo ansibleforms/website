@@ -2,7 +2,7 @@
 layout: default
 title: Resolución de problemas
 nav_order: 4
-translated_from: 79932d76b07d1ec41dbc4e7c0fa3cd3058b5d3f7
+translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
 ---
 
 # Resolución de problemas
@@ -174,18 +174,20 @@ Failed to get forms list
 
 **Por qué ocurre**
 
-Los roles, las categorías o las constantes no se pudieron leer o no son válidos. El `<reason>` dice cuál es el caso:
+La configuración base (los roles, las categorías y las constantes) no se pudo leer o no es válida. El `<reason>` dice cuál es el caso:
 
 | Motivo | Causa |
 |--------|-------|
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un error de sintaxis YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un archivo vacío, o con solo comentarios |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | El mismo rol está definido dos veces |
+| `There is no config.yaml nor could one be created from template.` | Falta el archivo de la configuración base y no se puede escribir en su carpeta |
+| `There is no forms directory nor could there be one created from template.` | Falta la carpeta de formularios y no se puede crear |
 | Cualquier otra línea | La configuración incumple el esquema, por ejemplo un rol sin `groups` |
 
 **Cómo corregirlo**
 
-Corrige el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**, o el archivo local del Diseñador cuando ningún repositorio la contiene. Consulta [Roles](repositories/roles.html), [Categorías](repositories/categories.html) y [Constantes](repositories/constants.html) para ver la estructura.
+Corrige el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**, o el archivo que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) cuando ningún repositorio la contiene. Cuando faltan archivos, haz que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) y [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apunten a una ubicación persistente y con permiso de escritura. Consulta [Roles](repositories/roles.html), [Categorías](repositories/categories.html) y [Constantes](repositories/constants.html) para ver la estructura.
 
 ---
 
@@ -199,11 +201,11 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Por qué ocurre**
 
-Desde 7.0.0, cada formulario vive en su propio archivo de formularios. Los formularios que siguen listados en una configuración base de antes se ignoran.
+Desde 7.0.0, cada formulario vive en su propio archivo en la carpeta de formularios. Los formularios que siguen listados en la configuración base se ignoran.
 
 **Cómo corregirlo**
 
-Mueve cada formulario a su propio archivo de formularios, en la sección **Formularios** del Diseñador o en un repositorio de formularios. Consulta [Actualizar a la v7](upgrade-7.html).
+Mueve cada formulario a su propio archivo en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH). Consulta [Actualizar a la v7](upgrade-7.html).
 
 ---
 

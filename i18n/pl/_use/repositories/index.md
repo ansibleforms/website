@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e28f555007b7a16fefc7c5e2248f57b1c6d25cd
+translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
 ---
 
 # Repozytoria git
@@ -70,15 +70,15 @@ Pliki zmiennych pochodzą z folderu `vars` pierwszego repozytorium formularzy, k
 
 ## Jak repozytoria łączą się z folderami lokalnymi
 
-Zawartość repozytorium zastępuje odpowiednie lokalne pliki projektanta, przechowywane w bazie danych; ta tabela podsumowuje, skąd odczytywany jest każdy rodzaj pliku.
+Zawartość repozytorium zastępuje odpowiedni folder lokalny; ta tabela podsumowuje, skąd odczytywany jest każdy rodzaj pliku.
 
 | Zawartość | Odczytywana z, wygrywa pierwsze dopasowanie |
 |---|---|
-| Role, kategorie, stałe | Każdy klucz osobno: 1. plik podający `controller_roles:`, `controller_categories:` lub `controller_constants:` w repozytorium z tym typem zastosowania <br> 2. dawny połączony plik tego repozytorium (przestarzałe) <br> 3. lokalne pliki projektanta |
-| Formularze | Każde repozytorium **Formularze**; formularze lokalne tylko wtedy, gdy nie ma żadnego |
+| Role, kategorie, stałe | Każdy klucz osobno: 1. plik podający `controller_roles:`, `controller_categories:` lub `controller_constants:` w repozytorium z tym typem zastosowania <br> 2. dawny połączony plik tego repozytorium (przestarzałe) <br> 3. kategorie i stałe: pliki [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) lub [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (od wersji 7.9.0) <br> 4. konfiguracja bazowa: baza danych, gdy konfiguracja jest tam przechowywana ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), w przeciwnym razie [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Formularze | Każde repozytorium **Formularze** plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) tylko wtedy, gdy nie ma żadnego |
 | Playbooki | Repozytorium **Playbooki**, w przeciwnym razie [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
-| Pliki zmiennych | Folder `vars` pierwszego repozytorium **Formularze**, które go ma, w przeciwnym razie lokalne pliki zmiennych |
-| Workflowy | Każde repozytorium **Workflowy** plus lokalne workflowy, razem |
+| Pliki zmiennych | Folder `vars` pierwszego repozytorium **Formularze**, które go ma, w przeciwnym razie [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |
+| Workflowy | Każde repozytorium **Workflowy** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), razem |
 
 Formularze z kilku repozytoriów są odczytywane w kolejności, w jakiej repozytoria zostały dodane. Gdy dwa z nich zawierają formularz o tej samej nazwie, używana jest kopia z repozytorium dodanego jako pierwsze, a ostrzeżenie wskazuje obie kopie, więc nazwy formularzy muszą być unikalne we wszystkich repozytoriach.
 

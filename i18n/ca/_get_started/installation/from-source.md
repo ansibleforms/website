@@ -3,7 +3,7 @@ layout: default
 title: Des del codi font
 parent: Instal·lació
 nav_order: 5
-translated_from: b1e863834bc197d1128935ddbc193c93329e07c0
+translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
 ---
 
 # Des del codi font
@@ -135,7 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-Totes les variables es descriuen a [Variables d'entorn](../customization). Tota la resta es desa a la base de dades i a `server/persistent` per defecte: els certificats autosignats s'hi creen en el primer inici, al costat dels registres. Posa els teus playbooks a `server/persistent/playbooks`, o fes que `ANSIBLE_PATH` apunti a un altre lloc a l'entorn del runner de Node, que és qui el llegeix.
+Totes les variables es descriuen a [Variables d'entorn](../customization). Tota la resta es desa a `server/persistent` per defecte: la configuració base, la carpeta `forms` i els certificats autosignats s'hi creen en el primer inici, al costat dels registres. Posa els teus playbooks a `server/persistent/playbooks`, o fes que `ANSIBLE_PATH` apunti a un altre lloc a l'entorn del runner de Node, que és qui el llegeix.
 
 ---
 

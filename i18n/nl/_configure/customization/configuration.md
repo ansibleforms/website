@@ -3,13 +3,13 @@ layout: default
 title: Configuratie
 parent: Omgevingsvariabelen
 nav_order: 5
-translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
+translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 ---
 
 # Configuratie
 {: .no_toc }
 
-De configuratie-seed, waar de inhoud van de Designer wordt bewaard, git en ytt
+De configuratie-seed, waar de configuratie wordt bewaard, git en ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,19 @@ De configuratie-seed, waar de inhoud van de Designer wordt bewaard, git en ytt
 
 ---
 
-Wijzig deze om de configuratie in een configuratie-seed te declareren en om git of ytt-templates te gebruiken.
+Wijzig deze om te bepalen waar de configuratie vandaan komt: een configuratie-seed, de database, git of ytt-templates.
 
 ---
 
 ## Voorbeeld
 
-Pas een gekoppelde configuratie-seed toe en controleer hem elke vijf minuten. In `docker-compose.yml`:
+Pas een gekoppelde configuratie-seed toe, controleer hem elke vijf minuten, en bewaar de basisconfiguratie in de database. In `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
+      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -38,29 +39,19 @@ Een ongeldige seed verhindert dat de server start. Zie [Configuratie-seed](../se
 
 ---
 
-## Waar de inhoud van de Designer wordt bewaard
+## Waar de basisconfiguratie wordt gelezen
 
-Sinds 7.11.0 wordt de inhoud van de Designer in de database bewaard: de formulieren, de rollen, de categorieën, de constanten, de workflows, de variabelenbestanden, de inventarissen en de uitvoeringsomgevingen. De playbooks blijven bestanden, in [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) of in de working tree van een repository.
+De rollen die geen repository bevat, komen uit de basisconfiguratie, het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) of de kopie ervan in de database, bepaald in deze volgorde:
 
-| Inhoud | Waar ze vandaan komt |
-|---|---|
-| De bestanden van een repository | Haar working tree, na elke clone, pull en push in de database gelezen. Een opslag in de Designer schrijft het bestand ook in de working tree, dus **Push** commit het |
-| Lokale bestanden | Alleen de database. Elk bewaart zijn laatste tien versies, en **Terugzetten** van de Designer zet ze terug uit een back-up |
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), als die is ingesteld, in de omgeving of op het tabblad **Configuratie** van de instellingenpagina: `1` leest de database, `0` leest het bestand.
+2. Anders de configuratiebron die in de database is opgeslagen (`file` of `database`), die instanties die vóór 6.3.0 zijn opgezet op de instellingenpagina kozen.
+3. Anders het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-De lokale inventarissen en variabelenbestanden worden bij elke wijziging ook naar [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) en [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH) geschreven, voor een runner die de bestanden van de app deelt en een playbook dat er een via zijn pad leest.
+Sinds 7.8.0 wordt een sleutel die een repository bevat over deze basis gelegd: de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten** levert die sleutel uit haar bestand met `controller_roles:`, `controller_categories:` of `controller_constants:`, anders uit het gecombineerde bestand van vroeger in haar root (verouderd). Vanaf 7.9.0 zijn de categorieën en de constanten die geen repository bevat bestanden van [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), waarheen die van de basis bij de start verhuizen. Zie [Configuratie in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Categorieën](../repositories/categories.html) en [Constanten](../repositories/constants.html).
 
-### Upgraden naar 7.11.0
-{: .no_toc }
+Een expliciet ingestelde `ENABLE_CONFIG_IN_DATABASE` wint altijd, zelfs `0` boven een opgeslagen `database`. Ze wordt gelezen elke keer dat de configuratie laadt, dus een wijziging geldt zonder herstart. De pagina **Status** toont de gebruikte bron op het tabblad **Informatie**.
 
-De eerste start van 7.11.0 importeert de inhoud van vroeger eenmalig, na de back-up van de upgrade:
-
-1. De basisconfiguratie, haar kopie in de database als ze daar werd bewaard, anders het `config.yaml` van een formulierenrepository, anders het bestand op `CONFIG_PATH`: haar rollen, categorieën en constanten worden lokale bestanden `roles.yaml`, `categories.yaml` en `constants.yaml`, tenzij een repository die sleutel al geeft.
-2. De lokale mappen: `FORMS_FOLDER_PATH` (als geen repository voor formulieren wordt gebruikt), `VARS_FILES_PATH`, `INVENTORY_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH` en `CONSTANTS_PATH`.
-3. De formulieren die in `FORMS_STAGING_PATH` wachten, verplaatst naar de eerste formulierenrepository.
-
-Er wordt niets van schijf verwijderd, en de import draait niet opnieuw. `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE`, `FORMS_FOLDER_PATH`, `FORMS_STAGING_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH` en `OLD_BACKUP_DAYS` zijn verouderd: de server logt bij zijn start een waarschuwing zolang er een is ingesteld, en ze verdwijnen in 8.0. Instellingen > Algemeen heeft geen tabblad **Configuratie** meer; **Config seed file** staat op het tabblad **Server**.
-
-`GET /api/v2/settings/config` geeft de rollen nog steeds terug als `config_yaml`, voor Instellingen > Rollen; `PUT /api/v2/settings/importConfig`, `PUT /api/v2/settings/exportConfig` en `GET /api/v2/config/mode` antwoorden `410 Gone`.
+De kopie in de database is de kolom `config_yaml` van de tabel `settings`, vóór 7.6.0 `forms_yaml` genoemd: de upgrade hernoemt haar en behoudt de inhoud. `GET /api/v2/settings/config` geeft haar terug als `config_yaml`, en ook als `forms_yaml`, verouderd.
 
 ---
 

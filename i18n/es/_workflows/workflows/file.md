@@ -2,7 +2,7 @@
 layout: default
 title: El archivo del workflow
 nav_order: 2
-translated_from: 96fabd16f9a0fd2c355d182c36882d34b7be450f
+translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
 ---
 
 # El archivo del workflow
@@ -18,9 +18,9 @@ La sintaxis del workflow, los tipos de nodo y los ajustes de ejecución de cada 
 
 ## Dónde están los archivos de workflow
 
-Los archivos de workflow son archivos YAML de los workflows locales del Diseñador y de cada repositorio que se usa para workflows.
+Los archivos de workflow son archivos YAML en la carpeta local de workflows y en cada repositorio que se usa para workflows.
 
-- **Los workflows locales** se guardan en la base de datos desde la 7.11.0, y se editan en la sección **Flujos de trabajo** del Diseñador.
+- **La carpeta local** es [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), por defecto `workflows` dentro de la carpeta persistente.
 - **Un repositorio** con **¿Usar para workflows?** activado se lee entero, así que sus archivos de workflow pueden estar en cualquier carpeta. El diseñador los guarda de vuelta en el repositorio, y **Push** los envía al remoto.
 
 Se lee cada archivo YAML que contiene `controller_workflows` o `workflow_job_templates`, hasta seis carpetas de profundidad, y un archivo puede contener varios workflows. Un formulario indica un workflow por su `name`, así que mantén los nombres únicos: cuando dos workflows comparten nombre, un trabajo que lo ejecuta falla y pide que renombres uno de ellos.

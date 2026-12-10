@@ -2,7 +2,7 @@
 layout: default
 title: Com funciona
 nav_order: 2
-translated_from: eda7c7a0d28004956694cb819aef8c88a045c4a1
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # Com funciona
@@ -193,7 +193,6 @@ La base de dades, `AnsibleForms`, es crea en el primer inici (tret que `ALLOW_SC
 * les credencials, xifrades amb `ENCRYPTION_SECRET`, i les connexions als magatzems de secrets
 * els runners, els canals de notificació (inclòs el correu), els servidors syslog, i la configuració de LDAP, SSO, repositoris i assistent de xat
 * el registre d'auditoria
-* el contingut del Dissenyador: els formularis, rols, categories, constants, workflows, fitxers de variables, inventaris i entorns d'execució, des de la 7.11.0 (vegeu [On es desa el contingut del Dissenyador](customization/configuration.html#where-the-designers-content-is-kept))
 
 ### A la carpeta persistent
 {: .no_toc }
@@ -202,9 +201,13 @@ La base de dades, `AnsibleForms`, es crea en el primer inici (tret que `ALLOW_SC
 
 | Ruta predeterminada | Variable | Contingut |
 |---|---|---|
+| Configuració base | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Els rols que cap repositori no conté (vegeu [Rols](repositories/roles.html)) |
+| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Les categories que cap repositori no conté (vegeu [Categories](repositories/categories.html)) |
+| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Les constants que cap repositori no conté (vegeu [Constants](repositories/constants.html)) |
+| `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Els fitxers de formularis, `.yaml` o `.yml`, en subcarpetes si vols |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | Els playbooks dels formularis `ansible`, i el seu directori de treball |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | Els clons dels repositoris git |
-| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | Les versions anteriors dels playbooks desats al Dissenyador |
+| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | Les còpies que fa el Dissenyador abans de desar |
 | `backups/` | [`BACKUP_PATH`](customization/paths.html#env_BACKUP_PATH) | Les còpies de seguretat de la base de dades |
 | `uploads/` | [`UPLOAD_PATH`](customization/paths.html#env_UPLOAD_PATH) | Els fitxers pujats mitjançant camps `file` |
 | `logs/` | [`LOG_PATH`](customization/logging.html#env_LOG_PATH) | `ansibleforms.log` i `ansibleforms.errors.log` |

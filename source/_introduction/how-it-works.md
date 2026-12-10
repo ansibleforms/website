@@ -190,7 +190,6 @@ The database, `AnsibleForms`, is created at the first start (unless `ALLOW_SCHEM
 * the credentials, encrypted with `ENCRYPTION_SECRET`, and the secret store connections
 * the runners, the notification channels (mail included), the syslog servers, and the LDAP, SSO, repository and chat assistant settings
 * the audit log
-* the Designer's content: the forms, roles, categories, constants, workflows, vars files, inventories and execution environments, since 7.11.0 (see [Where the Designer's content is kept](customization/configuration.html#where-the-designers-content-is-kept))
 
 ### In the persistent folder
 {: .no_toc }
@@ -199,9 +198,13 @@ It is `/app/dist/persistent` in the image and `server/persistent` from source; e
 
 | Default path | Variable | Contents |
 |---|---|---|
+| Base configuration | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | The roles no repository holds (see [Roles](repositories/roles.html)) |
+| `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | The categories no repository holds (see [Categories](repositories/categories.html)) |
+| `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | The constants no repository holds (see [Constants](repositories/constants.html)) |
+| `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | The form files, `.yaml` or `.yml`, in subfolders if you like |
 | `playbooks/` | [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) | The playbooks of `ansible` forms, and their working directory |
 | `repositories/` | [`REPO_PATH`](customization/paths.html#env_REPO_PATH) | The clones of the git repositories |
-| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | The earlier versions of the playbooks saved in the Designer |
+| `forms_backups/` | [`FORMS_BACKUP_PATH`](customization/paths.html#env_FORMS_BACKUP_PATH) | The copies the Designer makes before it saves |
 | `backups/` | [`BACKUP_PATH`](customization/paths.html#env_BACKUP_PATH) | The database backups |
 | `uploads/` | [`UPLOAD_PATH`](customization/paths.html#env_UPLOAD_PATH) | The files uploaded through `file` fields |
 | `logs/` | [`LOG_PATH`](customization/logging.html#env_LOG_PATH) | `ansibleforms.log` and `ansibleforms.errors.log` |

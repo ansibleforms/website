@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
 # Types de formulaire
@@ -40,9 +40,9 @@ AnsibleForms charge les formulaires depuis les emplacements suivants :
    - Les formulaires de tous les dépôts activés sont fusionnés automatiquement.
    - Dans chaque dépôt, on cherche d'abord un sous-dossier `forms/`.
    - S'il n'existe pas de sous-dossier `forms/`, la racine du dépôt est utilisée.
-   - Un formulaire créé dans le concepteur est enregistré dans le dépôt choisi, et chargé tout de suite, avant d'être poussé.
+   - Les formulaires créés dans le concepteur et pas encore poussés sont conservés dans un dossier de préparation ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) et chargés avec eux.
 
-2. **DEPUIS LES FORMULAIRES LOCAUX** : les formulaires locaux du concepteur, conservés dans la base de données, quand aucun dépôt n'a « Utiliser pour les formulaires ? » activé
+2. **DEPUIS LE DOSSIER LOCAL** : le dossier local `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quand aucun dépôt n'a « Utiliser pour les formulaires ? » activé
 
 {: .warning }
 > **Remarque :** quand « Utiliser pour les formulaires ? » est activé sur plusieurs dépôts, tous leurs formulaires sont fusionnés. Les noms de formulaire doivent être uniques entre les dépôts pour éviter les conflits.

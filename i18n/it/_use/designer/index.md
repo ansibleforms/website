@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
+translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
 ---
 
 # Designer
@@ -91,7 +91,7 @@ Dalla 7.9.0 ogni sezione ha la stessa barra degli strumenti: la stessa azione ha
 
 | Pulsante | Cosa fa |
 |---|---|
-| **Nuovo file** | Per primo in ogni barra: un nuovo file di moduli, un nuovo file di categorie o costanti, un playbook, un file di variabili. Negli Inventari è **Nuovo inventario**, nei Workflow **Nuovo workflow**, negli Ambienti di esecuzione **Nuovo ambiente di esecuzione**. Con più posti dove metterlo (repository di moduli, oppure i file locali e i repository dei Workflow o dei Playbook), la sua finestra chiede quale |
+| **Nuovo file** | Per primo in ogni barra: un nuovo file di moduli, un nuovo file di categorie o costanti, un playbook, un file di variabili. Negli Inventari è **Nuovo inventario**, nei Workflow **Nuovo workflow**, negli Ambienti di esecuzione **Nuovo ambiente di esecuzione** |
 | **Importa** | Porta contenuto da un file del tuo computer, vedi [Importa](#import) |
 | **Valida** | Controlla ciò che è aperto. In Moduli, Categorie e Costanti l'intera configurazione, come prima; in ogni file YAML (playbook, file di variabili, inventari, workflow, ambienti di esecuzione) il suo YAML: `The YAML is valid.`, o perché no |
 | **Salva** | Scrive le modifiche; **Salva (locale)** in una sezione con un repository |
@@ -124,17 +124,17 @@ Dalla 7.9.0 ogni sezione può rimettere una versione precedente di ciò che è a
 
 | Sezione | Le versioni elencate |
 |---|---|
-| **Playbook**, **File di variabili**, **Inventari**, **Workflow** | Un file in un repository: la sua cronologia git, gli ultimi 30 commit, seguendo i rinomini. Un file locale: il testo che ogni salvataggio ha sostituito, le ultime 10 per file |
+| **Playbook**, **File di variabili**, **Inventari**, **Workflow** | Un file in un repository: la sua cronologia git, gli ultimi 30 commit, seguendo i rinomini. Un file locale: un'istantanea di ogni salvataggio, il testo che il salvataggio ha sostituito, le ultime 10 per file |
 | **Ambienti di esecuzione** | La cronologia git del file che contiene la definizione, ogni versione con la voce di quella definizione |
-| **Moduli**, **Categorie**, **Costanti** | I backup dell'app (Impostazioni > Backup): uno scelto rimette a posto ogni file locale del Designer come li contiene, il resto del database resta intatto |
+| **Moduli**, **Categorie**, **Costanti** | I backup della configurazione, come prima (solo senza un repository di moduli, o con la configurazione nel database) |
 
-**Ripristina una versione precedente** elenca le versioni, la più recente per prima. Una versione scelta mostra come differisce dal testo aperto, sotto **Cosa cambia Ripristina**; **Ripristina** la mette nell'editor, non salvata, così **Salva** la conserva e **Ripristina ultimo stato salvato** la scarta. Una versione del file di un ambiente di esecuzione senza la sua voce mostra l'intero file, e non si può ripristinare. Le versioni di un playbook locale sono conservate in una cartella nascosta di [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), quelle degli altri file locali nel database.
+**Ripristina una versione precedente** elenca le versioni, la più recente per prima. Una versione scelta mostra come differisce dal testo aperto, sotto **Cosa cambia Ripristina**; **Ripristina** la mette nell'editor, non salvata, così **Salva** la conserva e **Ripristina ultimo stato salvato** la scarta. Una versione del file di un ambiente di esecuzione senza la sua voce mostra l'intero file, e non si può ripristinare. Le istantanee locali sono conservate in una cartella nascosta di [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Inventari locali
 
-Dalla 7.9.0 **Nuovo inventario** crea prima un inventario locale, quindi non serve un repository per iniziarne uno. Chiede prima il nome dell'inventario, controllato mentre lo digiti: lettere, cifre, punti, trattini e trattini bassi, e nessun inventario con quel nome. L'inventario ha poi il suo `inventory.yaml` e `group_vars/all.yaml`, conservati nel database dalla 7.11.0 e scritti anche in [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), e un modulo lo nomina con `inventory:` come ogni altro.
+Dalla 7.9.0 **Nuovo inventario** crea l'inventario prima nella cartella degli inventari locali, quindi non serve un repository per iniziarne uno. Chiede prima il nome dell'inventario, controllato mentre lo digiti: lettere, cifre, punti, trattini e trattini bassi, e nessun inventario con quel nome. L'inventario è poi una cartella di [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con il suo `inventory.yaml` e `group_vars/all.yaml`, e un modulo lo nomina con `inventory:` come ogni altro.
 
 Il suo **Push**, arancione una volta salvato, lo salva in git: ogni repository di inventari è un inventario, quindi va sempre in un nuovo repository. Si apre la finestra **Nuovo** dei repository, con il nome dell'inventario e l'utilizzo **Inventari** spuntato; una volta clonato il repository, l'inventario vi si sposta e ne viene fatto il push. Servono `allowInventoryDesign` e l'accesso a **Impostazioni > Repository**.
 

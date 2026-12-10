@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
+translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
 ---
 
 # Projektant
@@ -93,7 +93,7 @@ Przycisk, który sekcja ma, jest zawsze widoczny i wyszarzony, gdy nie może dzi
 
 | Przycisk | Co robi |
 |---|---|
-| **Nowy plik** | Pierwszy na każdym pasku: nowy plik formularzy, nowy plik kategorii lub stałych, playbook, plik zmiennych. W Inwentarzach to **Nowy inwentarz**, w Przepływach pracy **Nowy workflow**, w Środowiskach wykonawczych **Nowe środowisko wykonawcze**. Gdy jest kilka miejsc, gdzie go umieścić (repozytoria formularzy albo pliki lokalne i repozytoria Przepływów pracy lub Playbooków), jego okno pyta, które |
+| **Nowy plik** | Pierwszy na każdym pasku: nowy plik formularzy, nowy plik kategorii lub stałych, playbook, plik zmiennych. W Inwentarzach to **Nowy inwentarz**, w Przepływach pracy **Nowy workflow**, w Środowiskach wykonawczych **Nowe środowisko wykonawcze** |
 | **Importuj** | Wczytuje treść z pliku na twoim komputerze, zobacz [Import](#import) |
 | **Weryfikuj** | Sprawdza otwartą treść. W Formularzach, Kategoriach i Stałych całą konfigurację, jak dawniej; w każdym pliku YAML (playbooki, pliki zmiennych, inwentarze, workflowy, środowiska wykonawcze) jego YAML: `The YAML is valid.` lub dlaczego nie |
 | **Zapisz** | Zapisuje zmiany; **Zapisz (lokalnie)** w sekcji z repozytorium |
@@ -126,19 +126,19 @@ Od wersji 7.9.0 każda sekcja może w jednym oknie przywrócić wcześniejszą w
 
 | Sekcja | Wyświetlane wersje |
 |---|---|
-| **Playbooki**, **Pliki zmiennych**, **Inwentarze**, **Przepływy pracy** | Plik w repozytorium: jego historia git, ostatnie 30 commitów, ze śledzeniem zmian nazw. Plik lokalny: tekst, który zastąpił każdy zapis, ostatnie 10 na plik |
+| **Playbooki**, **Pliki zmiennych**, **Inwentarze**, **Przepływy pracy** | Plik w repozytorium: jego historia git, ostatnie 30 commitów, ze śledzeniem zmian nazw. Plik lokalny: migawka każdego zapisu, czyli tekst, który zapis zastąpił, ostatnie 10 na plik |
 | **Środowiska wykonawcze** | Historia git pliku z definicją, każda wersja pokazuje wpis tej definicji |
-| **Formularze**, **Kategorie**, **Stałe** | Kopie zapasowe aplikacji (Ustawienia > Kopie zapasowe): wybrana odtwarza wszystkie lokalne pliki projektanta tak, jak je zawiera, bez ruszania reszty bazy danych |
+| **Formularze**, **Kategorie**, **Stałe** | Kopie zapasowe konfiguracji, jak dawniej (tylko bez repozytorium formularzy lub z konfiguracją w bazie danych) |
 
-**Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod **Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku środowiska wykonawczego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Wersje lokalnego playbooka są trzymane w ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), a innych plików lokalnych w bazie danych.
+**Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod **Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku środowiska wykonawczego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Migawki lokalne są trzymane w ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Inwentarze lokalne
 
-Od wersji 7.9.0 **Nowy inwentarz** najpierw tworzy inwentarz lokalny, więc do rozpoczęcia nie trzeba repozytorium.
+Od wersji 7.9.0 **Nowy inwentarz** tworzy inwentarz najpierw w lokalnym folderze inwentarzy, więc do rozpoczęcia nie trzeba repozytorium.
 
-Najpierw pyta o nazwę inwentarza, sprawdzaną w trakcie pisania: litery, cyfry, kropki, myślniki i podkreślenia oraz brak inwentarza o tej nazwie. Inwentarz ma wtedy swój `inventory.yaml` i `group_vars/all.yaml`, od wersji 7.11.0 przechowywane w bazie danych i zapisywane także w [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), a formularz wskazuje go przez `inventory:` jak każdy inny.
+Najpierw pyta o nazwę inwentarza, sprawdzaną w trakcie pisania: litery, cyfry, kropki, myślniki i podkreślenia oraz brak inwentarza o tej nazwie. Inwentarz jest wtedy folderem w [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) z jego `inventory.yaml` i `group_vars/all.yaml`, a formularz wskazuje go przez `inventory:` jak każdy inny.
 
 Jego **Push**, pomarańczowy po zapisie, zapisuje go w git: każde repozytorium inwentarzy to jeden inwentarz, więc zawsze trafia do nowego repozytorium. Otwiera się okno **Nowe** repozytoriów, nazwane jak inwentarz i z zaznaczonym zastosowaniem **Inwentarze**; po sklonowaniu repozytorium inwentarz przechodzi do niego i jest wypychany. Wymaga to `allowInventoryDesign` i dostępu do **Ustawienia > Repozytoria**.
 

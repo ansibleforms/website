@@ -2,7 +2,7 @@
 layout: default
 title: 您的第一个表单
 nav_order: 2
-translated_from: 5d2b6f863785769b5cc7af029b93504f049be28d
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # 您的第一个表单
@@ -168,7 +168,7 @@ fields:
 `roles: [default]` 让每个已登录的用户都能运行此表单，`categories: [Default]` 则把它放进始终存在的 [`Default` 类别](repositories/categories.html#category-fields)中。
 
 {: .note }
-> 您也可以把 `hello-world.yaml` 保存在 [表单仓库](repositories/) 中，并 [在 VS Code 中验证它](faq.html#vs-code-validation-for-form-files)。
+> 您也可以把 `hello-world.yaml` 复制到 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH)，并 [在 VS Code 中验证它](faq.html#vs-code-validation-for-form-files)。
 
 ---
 

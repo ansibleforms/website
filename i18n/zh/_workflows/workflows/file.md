@@ -2,7 +2,7 @@
 layout: default
 title: 工作流文件
 nav_order: 2
-translated_from: 96fabd16f9a0fd2c355d182c36882d34b7be450f
+translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
 ---
 
 # 工作流文件
@@ -18,9 +18,9 @@ translated_from: 96fabd16f9a0fd2c355d182c36882d34b7be450f
 
 ## 工作流文件存放在哪里
 
-工作流文件是设计器的本地工作流以及每个用于工作流的仓库中的 YAML 文件。
+工作流文件是位于本地 workflows 文件夹以及每个用于工作流的仓库中的 YAML 文件。
 
-- **本地工作流**自 7.11.0 起保存在数据库中，在设计器的**工作流**部分编辑。
+- **本地文件夹**是 [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH) ，默认为持久化文件夹下的 `workflows` 。
 - 开启了**用于工作流?** 的**仓库**会被整体读取，因此其工作流文件可以放在任意文件夹中。设计器会把它们保存回该仓库，**推送**则把它们发送到远程仓库。
 
 每个包含 `controller_workflows` 或 `workflow_job_templates` 的 YAML 文件都会被读取，最深可达六层文件夹，并且一个文件可以包含多个工作流。表单通过 `name` 引用工作流，因此请保持名称唯一：当两个工作流同名时，运行它的作业会失败，并提示您重命名其中一个。

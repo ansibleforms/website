@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 8
 redirect_from:
   - /config/constants.html
-translated_from: a91a27eaf4296aed63a05436ff1fa8113f89d4cb
+translated_from: 67f41310ac3a4099980c597b279e7bfe14483cf2
 ---
 
 # Constanten
@@ -43,7 +43,7 @@ Het gebruikstype **Constanten** staat onder **Designer** in de stap **Gebruik** 
 
 De waarde van een constante is vrij: een tekst, een getal, een boolean, een lijst of een map, zo diep genest als je wilt. Haar sleutel is haar naam, uniek onder de sleutels van hetzelfde niveau.
 
-Zonder repository ervoor zijn de constanten lokale bestanden van de Designer, sinds 7.11.0 in de database bewaard, in hetzelfde formaat, en een **Push** in de Designer verplaatst ze naar een repository (zie [Lokale inhoud pushen](designer.html#pushing-local-content)).
+Zonder repository ervoor zijn de constanten vanaf 7.9.0 bestanden van de lokale map [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), in hetzelfde formaat, en een **Push** in de Designer verplaatst ze naar een repository (zie [Lokale inhoud pushen](designer.html#pushing-local-content)).
 
 ---
 

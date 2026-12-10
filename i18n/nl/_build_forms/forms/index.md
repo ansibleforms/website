@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 1fe0b215284980fa97d3b758b422c8b326d272c1
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
 # Formuliertypen
@@ -40,9 +40,9 @@ AnsibleForms laadt formulieren vanaf de volgende locaties:
    - Formulieren uit alle ingeschakelde repositories worden automatisch samengevoegd.
    - In elke repository wordt eerst gezocht naar een submap `forms/`.
    - Bestaat er geen submap `forms/`, dan wordt de root van de repository gebruikt.
-   - Een formulier dat in de ontwerper is gemaakt, wordt opgeslagen in de gekozen repository en meteen geladen, nog voor het wordt gepusht.
+   - Formulieren die in de ontwerper zijn gemaakt en nog niet zijn gepusht, worden bewaard in een stagingmap ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) en samen met de andere geladen.
 
-2. **UIT DE LOKALE FORMULIEREN** : de lokale formulieren van de ontwerper, bewaard in de database, wanneer bij geen enkele repository "Gebruiken voor formulieren?" aanstaat
+2. **UIT DE LOKALE MAP** : de lokale map `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), wanneer bij geen enkele repository "Gebruiken voor formulieren?" aanstaat
 
 {: .warning }
 > **Let op:** staat "Gebruiken voor formulieren?" bij meerdere repositories aan, dan worden al hun formulieren samengevoegd. Formuliernamen moeten over alle repositories heen uniek zijn om conflicten te voorkomen.

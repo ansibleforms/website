@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 7
 redirect_from:
   - /config/categories.html
-translated_from: ec4000473988d1181daf27ae9d452ce7658efb2e
+translated_from: 8495a7b5c12b07482c40efdc04185e7147fbd5d6
 ---
 
 # Categories
@@ -45,7 +45,7 @@ controller_categories:
 
 El tipus d'ús **Categories** és sota **Dissenyador** al pas **Ús** d'un repositori (vegeu [Els tipus d'ús](config-as-code.html#the-usage-types)). Qualsevol fitxer YAML del repositori, amb qualsevol nom i a qualsevol carpeta, que dona `controller_categories:` al nivell superior conté categories: un fitxer les pot contenir totes, o es poden repartir en diversos, amb cada categoria donada una sola vegada. Un repositori que encara no en conté cap rep les primeres a `categories/categories.yaml`.
 
-Sense un repositori per a elles, les categories són fitxers locals del Dissenyador, desats a la base de dades des de la 7.11.0, amb el mateix format, i un **Push** al Dissenyador les mou a un repositori (vegeu [Enviar contingut local](designer.html#pushing-local-content)).
+Sense un repositori per a elles, les categories són fitxers de la carpeta local [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) des de la 7.9.0, amb el mateix format, i un **Push** al Dissenyador les mou a un repositori (vegeu [Enviar contingut local](designer.html#pushing-local-content)).
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 686fd247eb36cdf39ae5c7e3beecd308c90621cd
+translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
 ---
 
 # Dissenyador
@@ -91,7 +91,7 @@ Des de la 7.9.0 totes les seccions tenen la mateixa barra d'eines: la mateixa ac
 
 | Botó | Què fa |
 |---|---|
-| **Fitxer nou** | En primer lloc a cada barra d'eines: un fitxer de formulari nou, un fitxer de categories o de constants nou, un playbook, un fitxer de variables. Als Inventaris és **Inventari nou**, als Fluxos de treball **Nou workflow**, als Entorns d'execució **Nou entorn d'execució**. Quan hi ha diversos llocs on posar-lo (repositoris de formularis, o els fitxers locals i els repositoris dels Fluxos de treball o dels Playbooks), el seu diàleg pregunta quin |
+| **Fitxer nou** | En primer lloc a cada barra d'eines: un fitxer de formulari nou, un fitxer de categories o de constants nou, un playbook, un fitxer de variables. Als Inventaris és **Inventari nou**, als Fluxos de treball **Nou workflow**, als Entorns d'execució **Nou entorn d'execució** |
 | **Importa** | Porta contingut d'un fitxer del teu ordinador, vegeu [Importa](#import) |
 | **Valida** | Comprova el que està obert. A Formularis, Categories i Constants tota la configuració, com abans; a cada fitxer YAML (playbooks, fitxers de variables, inventaris, workflows, entorns d'execució) el seu YAML: `The YAML is valid.`, o per què no |
 | **Desa** | Escriu les edicions; **Desa (local)** en una secció amb un repositori |
@@ -124,17 +124,17 @@ Des de la 7.9.0 cada secció pot tornar una versió anterior del que està obert
 
 | Secció | Les versions llistades |
 |---|---|
-| **Playbooks**, **Fitxers de variables**, **Inventaris**, **Fluxos de treball** | Un fitxer en un repositori: el seu historial de git, els últims 30 commits, seguint els canvis de nom. Un fitxer local: el text que ha reemplaçat cada desat, les últimes 10 per fitxer |
+| **Playbooks**, **Fitxers de variables**, **Inventaris**, **Fluxos de treball** | Un fitxer en un repositori: el seu historial de git, els últims 30 commits, seguint els canvis de nom. Un fitxer local: una instantània de cada desat, el text que el desat ha reemplaçat, les últimes 10 per fitxer |
 | **Entorns d'execució** | L'historial de git del fitxer que conté la definició, cada versió amb l'entrada d'aquesta definició |
-| **Formularis**, **Categories**, **Constants** | Les còpies de seguretat de l'aplicació (Configuració > Còpies de seguretat): la triada recupera cada fitxer local del Dissenyador tal com el conté, la resta de la base de dades queda intacta |
+| **Formularis**, **Categories**, **Constants** | Les còpies de seguretat de la configuració, com abans (només sense repositori de formularis, o amb la configuració a la base de dades) |
 
-**Restaura una versió anterior** llista les versions, la més nova primer. Una versió triada mostra en què difereix del text obert, sota **El que canvia Restaura**; **Restaura** la posa a l'editor, sense desar, de manera que **Desa** la conserva i **Reverteix** la descarta. Una versió del fitxer d'un entorn d'execució sense la seva entrada mostra tot el fitxer, i no es pot restaurar. Les versions d'un playbook local es guarden en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH), les dels altres fitxers locals a la base de dades.
+**Restaura una versió anterior** llista les versions, la més nova primer. Una versió triada mostra en què difereix del text obert, sota **El que canvia Restaura**; **Restaura** la posa a l'editor, sense desar, de manera que **Desa** la conserva i **Reverteix** la descarta. Una versió del fitxer d'un entorn d'execució sense la seva entrada mostra tot el fitxer, i no es pot restaurar. Les instantànies locals es guarden en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Inventaris locals
 
-Des de la 7.9.0 **Inventari nou** crea primer un inventari local, de manera que no cal cap repositori per començar-ne un. Primer demana el nom de l'inventari, comprovat mentre s'escriu: lletres, xifres, punts, guions i guions baixos, i que encara no hi hagi cap inventari amb aquest nom. L'inventari té llavors el seu `inventory.yaml` i `group_vars/all.yaml`, desats a la base de dades des de la 7.11.0 i escrits també a [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), i un formulari el nomena amb `inventory:` com qualsevol altre.
+Des de la 7.9.0 **Inventari nou** crea l'inventari primer a la carpeta d'inventaris locals, de manera que no cal cap repositori per començar-ne un. Primer demana el nom de l'inventari, comprovat mentre s'escriu: lletres, xifres, punts, guions i guions baixos, i que encara no hi hagi cap inventari amb aquest nom. L'inventari és llavors una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) amb el seu `inventory.yaml` i `group_vars/all.yaml`, i un formulari el nomena amb `inventory:` com qualsevol altre.
 
 El seu **Push**, en taronja un cop desat, el desa a git: cada repositori d'inventaris és un inventari, de manera que sempre va a un repositori nou. S'obre el diàleg **Nou** dels repositoris, amb el nom de l'inventari i l'ús **Inventaris** marcat; un cop clonat el repositori, l'inventari s'hi mou i se n'envia. Cal `allowInventoryDesign` i accés a **Configuració > Repositoris**.
 

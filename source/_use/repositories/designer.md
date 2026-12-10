@@ -26,11 +26,11 @@ With a repository used for forms, the designer edits the files in its working tr
 | **Save (repository)** | Commits and pushes the saved changes; enabled once there are unpushed changes |
 | **Load (repository)** | Pulls the forms repositories and reloads the designer, after a confirmation if edits are unsaved |
 
-Forms stay in their repository: a new forms file is saved straight into the forms repository chosen in its **New file** dialog, already usable, and waits there for the push. A form saved in a subfolder keeps its relative path: `team/deploy.yaml` is pushed to `team/deploy.yaml` under the forms folder of the repository. With several forms repositories, **Save (repository)** and **Load (repository)** ask which one, defaulting to the one holding the combined configuration file of before, else the first; from 7.9.0 the push asks in the dialog of [Pushing local content](#pushing-local-content), with **Push all** beside **Push**.
+Forms stay in their repository; new ones wait, already usable, in [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) until you push. A form saved in a subfolder keeps its relative path: `team/deploy.yaml` is pushed to `team/deploy.yaml` under the forms folder of the repository. A new form whose path already exists there is not overwritten; it stays in staging, so rename it. With several forms repositories, **Save (repository)** and **Load (repository)** ask which one, defaulting to the one holding the combined configuration file of before, else the first; from 7.9.0 the push asks in the dialog of [Pushing local content](#pushing-local-content), with **Push all** beside **Push**.
 
 A push stages all changes, commits them as `AnsibleForms` with the message `Forms sync by <user>`, then fetches, rebases on the remote and pushes, retrying up to five times. A rebase conflict is aborted and the conflicted files are listed; fix them in the remote, or use **Reset** on the Repositories page. **Push** on the Repositories page does the same.
 
-When a single forms repository is cloned empty, AnsibleForms moves the local forms into its working tree, so a push (**Save (repository)**, or **Push** on the Repositories page) publishes them. More on the designer is in [Designer and git](../gui/designer-and-git.html).
+When a single forms repository is cloned empty, AnsibleForms copies the base configuration and the forms into its working tree, so a push (**Save (repository)**, or **Push** on the Repositories page) publishes them. More on the designer is in [Designer and git](../gui/designer-and-git.html).
 
 ---
 

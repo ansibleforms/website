@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Instal·lació
 nav_order: 2
-translated_from: 26d4b167aa29bf8811ff9069ac61312c2680e616
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Instal·lació nativa
@@ -69,7 +69,7 @@ Tot és a la carpeta d'instal·lació, `/opt/ansibleforms` (o `/opt/ansibleforms
 | `releases/<version>/` | Una versió: el bundle, el seu enllaç a Node.js, el seu entorn virtual de Python i les seves col·leccions |
 | `current` | L'enllaç a la versió que s'executa; una actualització el mou, i una marxa enrere també |
 | `runtime/` | Node.js, uv i Python, compartits per les versions |
-| `data/` | El que els contenidors munten com a `/app/dist/persistent`: playbooks, el config seed, certificats i registres |
+| `data/` | El que els contenidors munten com a `/app/dist/persistent`: formularis, playbooks, la configuració base, el config seed, certificats i registres |
 | `home/` | El directori personal de l'usuari del sistema: `.ssh` i `.gitconfig`, enllaçats a `data/ssh` i `data/git` |
 | `app.env`, `rte.env` | La configuració i els secrets dels serveis, llegibles només per root i per l'usuari del sistema. El del runner no conté cap configuració de la base de dades |
 | `installer-backups/` | Les còpies de seguretat de la base de dades que fa l'instal·lador, abans d'una actualització o amb `backup` |

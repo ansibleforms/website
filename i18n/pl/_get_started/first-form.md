@@ -2,7 +2,7 @@
 layout: default
 title: Twój pierwszy formularz
 nav_order: 2
-translated_from: 5d2b6f863785769b5cc7af029b93504f049be28d
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Twój pierwszy formularz
@@ -170,7 +170,7 @@ Formularz używa czterech typów pól:
 `roles: [default]` pozwala każdemu zalogowanemu użytkownikowi uruchomić formularz, a `categories: [Default]` umieszcza go w [kategorii `Default`](repositories/categories.html#category-fields), która zawsze istnieje.
 
 {: .note }
-> Możesz też trzymać `hello-world.yaml` w [repozytorium formularzy](repositories/) i [zweryfikować go w VS Code](faq.html#vs-code-validation-for-form-files).
+> Możesz też skopiować `hello-world.yaml` do [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) i [zweryfikować go w VS Code](faq.html#vs-code-validation-for-form-files).
 
 ---
 

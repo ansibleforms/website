@@ -5,7 +5,7 @@ parent: In produzione
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: b5428a92e5d84077011055ea374de105139277ce
+translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
 ---
 
 # Backup
@@ -59,13 +59,14 @@ Ogni backup è una cartella sotto `BACKUP_PATH`, chiamata con la sua data e ora 
 | File | Contenuto |
 |------|---------|
 | `ansibleforms.sql` | Il dump del database `AnsibleForms`: utenti, gruppi, credenziali, job, impostazioni, la traccia di audit |
-| `content.json.gz` | I file locali del Designer, ciò che il **Ripristina** del Designer rimette a posto senza ripristinare il database |
+| Configurazione di base | Il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `forms/` | La cartella in [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | `managed.env` | Il file di ambiente che scrivono le pagine delle impostazioni, senza `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` e `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La descrizione del backup |
 
 Un backup il cui dump non riesce viene rimosso di nuovo e registrato come errore. La pagina **Stato** avvisa quando non c'è nessun backup, quando il più recente ha più di due giorni, o quando non ha un dump utilizzabile, e verifica che lo strumento di dump esista.
 
-Dalla 7.11.0 il contenuto del Designer è nel dump: un backup non copia più `config.yaml` né la cartella dei moduli. Un backup fatto prima li contiene ancora, e ripristinarlo li rimette a posto.
+[`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAYS) conserva invece i punti di ripristino del designer (60 giorni per impostazione predefinita).
 
 ---
 
@@ -74,7 +75,7 @@ Dalla 7.11.0 il contenuto del Designer è nel dump: un backup non copia più `co
 Ripristina dalla [pagina **Backup**](../gui/administration.html#restore), con **Crea un nuovo backup prima del ripristino** spuntato. Un ripristino:
 
 * riapplica `ansibleforms.sql`, che sostituisce l'intero database; dalla 7.3.0 un backup di una versione più vecchia viene poi aggiornato di nuovo, come all'avvio di una nuova versione, e una patch che non riesce viene segnalata
-* riporta il contenuto del Designer insieme al database (dalla 7.11.0 è nel dump). Un backup fatto prima della 7.11.0 ricopia anche la sua configurazione di base e sostituisce la cartella `forms/` con la propria, da dove l'importazione una tantum della 7.11.0 le legge
+* ricopia la configurazione di base, e sostituisce la cartella `forms/` con quella del backup: dalla 7.3.0 i moduli che non sono nel backup vengono rimossi invece che conservati, i collegamenti e i permessi della cartella restano, e una copia non riuscita riporta la cartella allo stato precedente
 * **non** ripristina `managed.env`, perché descrive l'host da cui proviene il backup. Il pulsante **Ripristina ambiente** lo rimette a richiesta, conserva il file attuale come `.env.bak`, e richiede un riavvio.
 
 Un backup senza un dump utilizzabile viene rifiutato; dopo un ripristino interrotto, correggi la causa e ripristina di nuovo.

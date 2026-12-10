@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 5ff2ea2a2e5ed9892c686eb44fd8625165f6fdbf
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Rollen
@@ -55,7 +55,7 @@ Het gebruikstype **Rollen** staat onder **Toegang** in de stap **Gebruik** van e
 
 Elke rol wordt apart gecontroleerd: een ongeldige wordt apart geweigerd, terwijl zijn laatst gelezen versie in gebruik blijft, en de andere worden gebruikt. Een rol die een lokale groep of gebruiker, een runner of een secret store noemt die er niet is, wordt gebruikt zoals hij is, en de naam wordt gemeld op de pagina van de repository en in haar pull-uitvoer, zodat een tikfout niet onopgemerkt blijft. De rollen `admin` en `default` zijn er altijd: een die een pull niet meer geeft, houdt zijn laatste versie, anders bevat `admin` `local/admins` en `default` niets meer dan de standaardwaarden van de app.
 
-Zonder repository ervoor zijn de rollen lokale bestanden van de Designer, in de database bewaard, in hetzelfde formaat (zie [Waar de inhoud van de Designer wordt bewaard](../customization/configuration.html#where-the-designers-content-is-kept)). **Rollen** inschakelen voor een repository schrijft ze ernaar, wachtend op haar **Push** (zie [Een gebruik in- of uitschakelen](config-as-code.html#turning-a-usage-on-or-off)).
+Zonder repository ervoor zijn de rollen die van de basisconfiguratie: haar kopie in de database, of het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (zie [Waar de basisconfiguratie wordt gelezen](../customization/configuration.html#where-the-base-configuration-is-read-from)). **Rollen** inschakelen voor een repository schrijft ze ernaar, wachtend op haar **Push** (zie [Een gebruik in- of uitschakelen](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 
@@ -102,7 +102,7 @@ Elke aangemelde gebruiker heeft de rol `default`, dus een formulier met `roles: 
 `default` heette vóór 7.0.0 `public`, en de oude naam blijft werken:
 
 - **In een formulier** matcht `roles: [public]` nog elke gebruiker, dus formulieren in je repositories hoeven niet te wijzigen.
-- **In de lokale rollen** wordt een rol met de naam `public` bij het laden hernoemd naar `default`.
+- **In de basisconfiguratie** wordt een rol met de naam `public` bij het laden hernoemd naar `default`, na een back-up.
 - **In een ytt-template** wordt de rol alleen hernoemd in wat hij produceert, met een waarschuwing; 8.0 weigert `public` daar.
 
 Een set rollen met zowel een rol `default` als een rol `public` wordt geweigerd, omdat het dezelfde rol is.

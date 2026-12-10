@@ -3,13 +3,13 @@ layout: default
 title: Konfiguracja
 parent: Zmienne środowiskowe
 nav_order: 5
-translated_from: 764eecd198486ecf90c20c13cf5df2062957cd53
+translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 ---
 
 # Konfiguracja
 {: .no_toc }
 
-Config seed, miejsce przechowywania zawartości projektanta, git i ytt
+Config seed, miejsce przechowywania konfiguracji, git i ytt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,19 @@ Config seed, miejsce przechowywania zawartości projektanta, git i ytt
 
 ---
 
-Zmień je, aby zadeklarować konfigurację w config seed oraz użyć gita lub szablonów ytt.
+Zmień je, aby zdecydować, skąd pochodzi konfiguracja: z config seed, bazy danych, gita lub szablonów ytt.
 
 ---
 
 ## Przykład
 
-Zastosuj zamontowany config seed i sprawdzaj go co pięć minut. W `docker-compose.yml`:
+Zastosuj zamontowany config seed, sprawdzaj go co pięć minut i trzymaj konfigurację bazową w bazie danych. W `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
+      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -38,29 +39,19 @@ Nieprawidłowy seed nie pozwala serwerowi się uruchomić. Format pliku opisuje 
 
 ---
 
-## Gdzie przechowywana jest zawartość projektanta
+## Skąd odczytywana jest konfiguracja bazowa
 
-Od wersji 7.11.0 zawartość projektanta jest przechowywana w bazie danych: formularze, role, kategorie, stałe, workflowy, pliki zmiennych, inwentarze i środowiska wykonawcze. Playbooki pozostają plikami, w [`ANSIBLE_PATH`](paths.html#env_ANSIBLE_PATH) lub w kopii roboczej repozytorium.
+Role, których nie zawiera żadne repozytorium, pochodzą z konfiguracji bazowej, pliku z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) lub jego kopii w bazie danych, o czym decyduje ta kolejność:
 
-| Zawartość | Skąd pochodzi |
-|---|---|
-| Pliki repozytorium | Jego kopia robocza, odczytywana do bazy danych po każdym clone, pull i push. Zapis w projektancie zapisuje plik także w kopii roboczej, więc **Push** go zatwierdza |
-| Pliki lokalne | Tylko baza danych. Każdy zachowuje swoje ostatnie dziesięć wersji, a **Przywróć** projektanta odtwarza je z kopii zapasowej |
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), gdy jest ustawiona, w środowisku lub na karcie **Konfiguracja** strony ustawień: `1` odczytuje bazę danych, `0` odczytuje plik.
+2. W przeciwnym razie źródło konfiguracji zapisane w bazie danych (`file` lub `database`), które instancje skonfigurowane przed wersją 6.3.0 wybrały na stronie ustawień.
+3. W przeciwnym razie plik z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Lokalne inwentarze i pliki zmiennych są przy każdej zmianie zapisywane także w [`INVENTORY_PATH`](paths.html#env_INVENTORY_PATH) i [`VARS_FILES_PATH`](paths.html#env_VARS_FILES_PATH), dla runnera współdzielącego pliki aplikacji i playbooka, który odczytuje któryś po jego ścieżce.
+Od wersji 7.8.0 klucz, który zawiera repozytorium, jest nakładany na tę bazę: repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** podaje ten klucz ze swojego pliku podającego `controller_roles:`, `controller_categories:` lub `controller_constants:`, a w przeciwnym razie z dawnego połączonego pliku w swoim katalogu głównym (przestarzałe). Od wersji 7.9.0 kategorie i stałe, których nie zawiera żadne repozytorium, są plikami [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), do których przy starcie przenoszone są te z bazy. Zobacz [Konfiguracja w git](../repositories/config-as-code.html#roles-categories-and-constants), [Role](../repositories/roles.html), [Kategorie](../repositories/categories.html) i [Stałe](../repositories/constants.html).
 
-### Aktualizacja do 7.11.0
-{: .no_toc }
+Jawnie ustawiona `ENABLE_CONFIG_IN_DATABASE` zawsze wygrywa, nawet `0` z zapisanym `database`. Jest odczytywana przy każdym wczytaniu konfiguracji, więc zmiana działa bez restartu. Strona **Stan** pokazuje używane źródło na karcie **Informacje**.
 
-Pierwsze uruchomienie 7.11.0 jednorazowo importuje dawną zawartość, po kopii zapasowej z aktualizacji:
-
-1. Konfiguracja bazowa, jej kopia w bazie danych, gdy tam była przechowywana, w przeciwnym razie `config.yaml` repozytorium formularzy, w przeciwnym razie plik z `CONFIG_PATH`: jej role, kategorie i stałe stają się lokalnymi plikami `roles.yaml`, `categories.yaml` i `constants.yaml`, chyba że repozytorium już podaje dany klucz.
-2. Foldery lokalne: `FORMS_FOLDER_PATH` (gdy żadne repozytorium nie służy do formularzy), `VARS_FILES_PATH`, `INVENTORY_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH` i `CONSTANTS_PATH`.
-3. Formularze czekające w `FORMS_STAGING_PATH`, przeniesione do pierwszego repozytorium formularzy.
-
-Nic na dysku nie jest usuwane, a import nie uruchamia się ponownie. `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE`, `FORMS_FOLDER_PATH`, `FORMS_STAGING_PATH`, `WORKFLOWS_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH` i `OLD_BACKUP_DAYS` są przestarzałe: serwer zapisuje ostrzeżenie przy starcie, dopóki któraś jest ustawiona, a w 8.0 znikają. Ustawienia > Ogólne nie mają już karty **Konfiguracja**; **Config seed file** jest na karcie **Serwer**.
-
-`GET /api/v2/settings/config` nadal zwraca role jako `config_yaml`, dla Ustawienia > Role; `PUT /api/v2/settings/importConfig`, `PUT /api/v2/settings/exportConfig` i `GET /api/v2/config/mode` odpowiadają `410 Gone`.
+Kopia w bazie danych to kolumna `config_yaml` tabeli `settings`, przed 7.6.0 nazwana `forms_yaml`: aktualizacja zmienia jej nazwę i zachowuje zawartość. `GET /api/v2/settings/config` zwraca ją jako `config_yaml`, a także jako `forms_yaml`, przestarzałe.
 
 ---
 
