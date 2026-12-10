@@ -3,7 +3,7 @@ layout: default
 title: 在设计器中
 parent: 执行环境
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # 设计器中的执行环境
@@ -40,11 +40,12 @@ translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 每个执行环境是仓库中以其名称命名的独立文件夹，只保存其定义：
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-它的 `rte.yaml` 在 `runner_execution_environments:` 下列出镜像中包含的内容：
+它的 `execution_environment.yaml` 在 `runner_execution_environments:` 下列出镜像中包含的内容：
 
 ```yaml
 runner_execution_environments:

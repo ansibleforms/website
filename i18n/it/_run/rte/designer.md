@@ -3,7 +3,7 @@ layout: default
 title: Nel Designer
 parent: Ambienti di esecuzione
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Ambienti di esecuzione nel Designer
@@ -40,11 +40,12 @@ Un modulo esegue i suoi job in un ambiente di esecuzione con una build riuscita 
 Ogni ambiente di esecuzione è una cartella propria nel repository, con il suo nome, che contiene solo la sua definizione:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-Il suo `rte.yaml` elenca ciò che va nell'immagine, sotto `runner_execution_environments:`:
+Il suo `execution_environment.yaml` elenca ciò che va nell'immagine, sotto `runner_execution_environments:`:
 
 ```yaml
 runner_execution_environments:

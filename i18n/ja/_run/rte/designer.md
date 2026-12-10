@@ -3,7 +3,7 @@ layout: default
 title: デザイナーで
 parent: 実行環境
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # デザイナーの実行環境
@@ -40,11 +40,12 @@ translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 各実行環境はリポジトリ内のその名前の専用フォルダーで、定義だけを保持します。
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-その `rte.yaml` には、イメージに入れるものを `runner_execution_environments:` の下に記述します。
+その `execution_environment.yaml` には、イメージに入れるものを `runner_execution_environments:` の下に記述します。
 
 ```yaml
 runner_execution_environments:
