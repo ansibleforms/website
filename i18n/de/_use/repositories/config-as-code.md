@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
+translated_from: 844baf8525256108bf6c16393325333b4018fd98
 ---
 
 # Konfiguration in git
@@ -60,7 +60,7 @@ Ein Objekt wird an seinem Namen innerhalb seines Typs erkannt, nie an seiner Dat
 
 Jeder der drei ist ein eigener Verwendungstyp, den höchstens ein Repository hält, und hat eine eigene Seite: [Rollen](roles.html), [Kategorien](categories.html) und [Konstanten](constants.html).
 
-Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner; eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ein Schlüssel, den kein Repository hält, bleibt lokal: die Rollen in der Basiskonfiguration, ihrer Kopie in der Datenbank oder der Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), und die Kategorien und die Konstanten in Dateien ihrer lokalen Ordner, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
+Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner; eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ein Schlüssel, den kein Repository hält, bleibt lokal, in Dateien seines lokalen Ordners: [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) oder [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH). Die, die `config.yaml` noch hält, veraltet seit 7.11.0, ziehen beim Start dorthin um.
 
 {: .note }
 > Die kombinierte Datei von früher eines Repositorys, mit einfachen Schlüsseln `roles:`, `categories:` und `constants:`, wird in 7.x noch für einen Schlüssel gelesen, den keine Datei liefert: seit 7.8.0 veraltet und ab 8.0 nicht mehr gelesen, wie das Serverprotokoll, die Pull-Ausgabe und die Seite des Repositorys sagen. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`. Ab 7.9.0 gibt die Basiskonfiguration ihre Kategorien und Konstanten beim Start an ihre lokalen Ordner ab und behält die Rollen, die kein Repository hält.

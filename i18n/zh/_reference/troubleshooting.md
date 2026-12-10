@@ -2,7 +2,7 @@
 layout: default
 title: 故障排查
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # 故障排查
@@ -187,7 +187,7 @@ Failed to get forms list
 
 **解决方法**
 
-修正具有 **角色**、**类别** 或 **常量** 用途类型的仓库中给出该键的文件，没有仓库保存该键时则修正 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 所指的文件。如果缺少文件，请让 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 和 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 指向一个可写的持久化位置。结构参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。
+修正具有 **角色**、**类别** 或 **常量** 用途类型的仓库中给出该键的文件，没有仓库保存该键时则修正其本地文件夹（[`ROLES_PATH`](customization/#env_ROLES_PATH)、[`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH)、[`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)）中的文件，仍留在其中的内容则修正 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH)（自 7.11.0 起已弃用）所指的文件。如果缺少文件，请让 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 和 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 指向一个可写的持久化位置。结构参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。
 
 ---
 

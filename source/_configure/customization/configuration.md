@@ -22,13 +22,12 @@ Change these to decide where the configuration comes from: a config seed, the da
 
 ## Example
 
-Apply a mounted config seed, check it every five minutes, and keep the base configuration in the database. In `docker-compose.yml`:
+Apply a mounted config seed and check it every five minutes. In `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -38,19 +37,24 @@ An invalid seed stops the server from starting. See [Config seed](../seed/) for 
 
 ---
 
-## Where the base configuration is read from
+## Where the roles, categories and constants are kept
 
-The roles no repository holds come from the base configuration, the file at [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) or its copy in the database, decided in this order:
+Each of the roles, the categories and the constants is read from files of its own, in this order:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), when it is set, in the environment or on the **Configuration** tab of the settings page: `1` reads the database, `0` reads the file.
-2. Otherwise, the configuration source stored in the database (`file` or `database`), which instances set up before 6.3.0 chose on the settings page.
-3. Otherwise, the file at [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+1. The repository with the **Roles**, **Categories** or **Constants** usage type: its files giving `controller_roles:`, `controller_categories:` or `controller_constants:`, else the combined file of before at its root (deprecated).
+2. Otherwise, the files of its local folder giving that key: [`ROLES_PATH`](./#env_ROLES_PATH), [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) or [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH).
+3. Otherwise, what is left in `config.yaml` (deprecated, see below).
 
-Since 7.8.0 a key that a repository holds is laid over this base: the repository with the **Roles**, **Categories** or **Constants** usage type gives that key from its file giving `controller_roles:`, `controller_categories:` or `controller_constants:`, else from the combined file of before at its root (deprecated). From 7.9.0 the categories and the constants no repository holds are files of [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) and [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), where the base's move at the start. See [Configuration in git](../repositories/config-as-code.html#roles-categories-and-constants), [Roles](../repositories/roles.html), [Categories](../repositories/categories.html) and [Constants](../repositories/constants.html).
+See [Configuration in git](../repositories/config-as-code.html#roles-categories-and-constants), [Roles](../repositories/roles.html), [Categories](../repositories/categories.html) and [Constants](../repositories/constants.html).
 
-An explicitly set `ENABLE_CONFIG_IN_DATABASE` always wins, even `0` over a stored `database`. It is read each time the configuration loads, so a change applies without a restart. The **Status** page shows the source in use on its **Information** tab.
+### config.yaml is deprecated
+{: .no_toc }
 
-The copy in the database is the `config_yaml` column of the `settings` table, named `forms_yaml` before 7.6.0: the upgrade renames it and keeps its content. `GET /api/v2/settings/config` returns it as `config_yaml`, and also as `forms_yaml`, deprecated.
+Since 7.11.0 `config.yaml` is deprecated, and it is no longer read in 8.0. On the start, after a restore point, the app moves its `roles:`, `categories:` and `constants:` into `roles.yaml` of `ROLES_PATH`, `categories.yaml` of `CATEGORIES_PATH` and `constants.yaml` of `CONSTANTS_PATH`, their comments kept. It does the same with the copy kept in the database by [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE). A key is moved only while no repository holds it and its folder has no file giving it yet.
+
+What cannot move stays in `config.yaml` and is read from it until 8.0, said in the server log: a ytt template, or a file the app cannot write, such as one mounted from a ConfigMap. Move such keys into files of their own by hand, or into a repository used for them.
+
+`CONFIG_PATH` and `ENABLE_CONFIG_IN_DATABASE` log a warning at the start while they are set, and so does each call of `PUT /api/v2/settings/importConfig` and `PUT /api/v2/settings/exportConfig`. Settings > General has no **Configuration** tab any more: the **Config seed file** shows on the **Server** tab, which the page opens on.
 
 ---
 

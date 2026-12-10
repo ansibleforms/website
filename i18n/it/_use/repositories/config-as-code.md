@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
+translated_from: 844baf8525256108bf6c16393325333b4018fd98
 ---
 
 # Configurazione in git
@@ -60,7 +60,7 @@ Un oggetto viene trovato dal suo nome all'interno del suo tipo, mai dal suo file
 
 Ciascuno dei tre è un tipo di utilizzo a sé, tenuto da un repository al massimo, e ha una pagina propria: [Ruoli](roles.html), [Categorie](categories.html) e [Costanti](constants.html).
 
-Ciascuno viene letto dai file del suo repository che danno la sua chiave al primo livello, con qualsiasi nome e in qualsiasi cartella; un solo file può dare tutti e tre. Ciascuno può essere distribuito su più file, con ogni ruolo, categoria o costante data una sola volta: il Designer mostra i file delle categorie e delle costanti accanto ai loro editor, dove aggiungi una cartella o un file e ne elimini uno. Una chiave che nessun repository contiene resta locale: i ruoli nella configurazione di base, la sua copia nel database o il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), e le categorie e le costanti nei file delle loro cartelle locali, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
+Ciascuno viene letto dai file del suo repository che danno la sua chiave al primo livello, con qualsiasi nome e in qualsiasi cartella; un solo file può dare tutti e tre. Ciascuno può essere distribuito su più file, con ogni ruolo, categoria o costante data una sola volta: il Designer mostra i file delle categorie e delle costanti accanto ai loro editor, dove aggiungi una cartella o un file e ne elimini uno. Una chiave che nessun repository contiene resta locale, nei file della sua cartella locale: [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH). Quelle che `config.yaml` contiene ancora, deprecato dalla 7.11.0, vi vengono spostate all'avvio.
 
 {: .note }
 > Il file combinato di prima di un repository, con chiavi semplici `roles:`, `categories:` e `constants:`, viene ancora letto nella 7.x per una chiave che nessun file dà: deprecato dalla 7.8.0 e non più letto nella 8.0, come segnalano il log del server, l'output del pull e la pagina del repository. Sposta ogni chiave in un file a sé, per esempio `roles.yaml` con `controller_roles:`. Dalla 7.9.0 la configurazione di base cede all'avvio le sue categorie e costanti alle loro cartelle locali, e mantiene i ruoli che nessun repository contiene.

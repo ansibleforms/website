@@ -52,7 +52,7 @@ From 7.9.0 every section's file explorer works the same way, with the same butto
 | **>** | Folds the explorer away, to give the editor the room; the same button brings it back |
 | **Collapse all** | Folds every folder, and unfolds them all again once they are all folded |
 | **Search** | The magnifying glass opens a box that filters the files by name |
-| **New folder**, **New file** | A folder or a file at the path you type. In Forms, Categories, Constants, Playbooks, Vars files and Workflows |
+| **New folder**, **New file** | A folder or a file at the path you type. In Forms, Categories, Constants, Playbooks, Vars files and Workflows; in Playbooks and Workflows with several places (local files, repositories) the dialog also asks where it goes |
 
 The file clicked is the one the editor opens, and a file is deleted with the red **×** on its row, after a question naming it. A folder is kept once a file is saved in it. The Inventories list each inventory with its `group_vars` and `host_vars` files, and the Execution environments each definition, with **New execution environment** in the header.
 

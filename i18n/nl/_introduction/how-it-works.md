@@ -2,7 +2,7 @@
 layout: default
 title: Hoe het werkt
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # Hoe het werkt
@@ -201,7 +201,7 @@ Dat is `/app/dist/persistent` in de image en `server/persistent` vanuit de bronc
 
 | Standaardpad | Variabele | Inhoud |
 |---|---|---|
-| Basisconfiguratie | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | De rollen die geen repository bevat (zie [Rollen](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | De rollen die geen repository bevat (zie [Rollen](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | De categorieën die geen repository bevat (zie [Categorieën](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | De constanten die geen repository bevat (zie [Constanten](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | De formulierbestanden, `.yaml` of `.yml`, desgewenst in submappen |

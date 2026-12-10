@@ -2,7 +2,7 @@
 layout: default
 title: Dépannage
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # Dépannage
@@ -187,7 +187,7 @@ La configuration de base (les rôles, les catégories et les constantes) n'a pas
 
 **Comment le corriger**
 
-Corrigez le fichier qui donne la clé dans le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes**, ou le fichier nommé par [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quand aucun dépôt ne la contient. Quand des fichiers manquent, faites pointer [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) et [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) vers un emplacement persistant et accessible en écriture. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html) pour la structure.
+Corrigez le fichier qui donne la clé dans le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes**, ou dans son dossier local ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) quand aucun dépôt ne la contient, ou le fichier nommé par [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsolète depuis 7.11.0) pour ce qui s'y trouve encore. Quand des fichiers manquent, faites pointer [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) et [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) vers un emplacement persistant et accessible en écriture. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html) pour la structure.
 
 ---
 

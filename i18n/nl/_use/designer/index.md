@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: c97b0ae2d51c355b2187963115d4f46d5c0a7126
 ---
 
 # Ontwerper
@@ -53,7 +53,7 @@ Vanaf 7.9.0 werkt de bestandsverkenner van elke sectie op dezelfde manier, met d
 | **>** | Klapt de verkenner weg om de editor ruimte te geven; dezelfde knop brengt hem terug |
 | **Alles inklappen** | Klapt elke map in, en klapt ze weer allemaal uit zodra ze allemaal ingeklapt zijn |
 | **Zoeken** | Het vergrootglas opent een vak dat de bestanden op naam filtert |
-| **Nieuwe map**, **Nieuw bestand** | Een map of een bestand op het pad dat je typt. In Formulieren, Categorieën, Constanten, Playbooks, Variabelenbestanden en Workflows |
+| **Nieuwe map**, **Nieuw bestand** | Een map of een bestand op het pad dat je typt. In Formulieren, Categorieën, Constanten, Playbooks, Variabelenbestanden en Workflows; in Playbooks en Workflows met meerdere plaatsen (lokale bestanden, repositories) vraagt het dialoogvenster ook waar het heen gaat |
 
 Het bestand waarop je klikt, opent in de editor, en een bestand wordt verwijderd met de rode **×** op zijn rij, na een vraag met zijn naam. Een map blijft bestaan zodra er een bestand in is opgeslagen. Inventarissen toont elke inventaris met zijn bestanden in `group_vars` en `host_vars`, en Uitvoeringsomgevingen elke definitie, met **Nieuwe uitvoeringsomgeving** in de kop.
 

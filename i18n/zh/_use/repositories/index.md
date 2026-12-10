@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Git 仓库
@@ -72,7 +72,7 @@ forms-repo/
 
 | 内容 | 读取来源，以第一个匹配的为准 |
 |---|---|
-| 角色、类别、常量 | 每个键单独读取：1. 具有该用途类型的仓库中给出 `controller_roles:` 、 `controller_categories:` 或 `controller_constants:` 的文件 <br> 2. 该仓库以前的合并文件（已弃用） <br> 3. 类别和常量： [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 或 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 中的文件（从 7.9.0 起） <br> 4. 基础配置：配置保存在数据库中时为数据库（ [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) ），否则为 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| 角色、类别、常量 | 每个键单独读取：1. 具有该用途类型的仓库中给出 `controller_roles:` 、 `controller_categories:` 或 `controller_constants:` 的文件 <br> 2. 该仓库以前的合并文件（已弃用） <br> 3. 其本地文件夹中的文件： [`ROLES_PATH`](../customization/#env_ROLES_PATH)（从 7.11.0 起）、 [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 或 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH)（从 7.9.0 起） <br> 4. `config.yaml` 中剩余的内容（自 7.11.0 起已弃用，参见 [角色、类别和常量的存放位置](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)） |
 | 表单 | 所有**表单**仓库加上 `FORMS_STAGING_PATH` ；只有在没有这类仓库时才使用 [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
 | Playbook | **Playbook** 仓库，否则为 [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | 变量文件 | 第一个包含 `vars` 文件夹的**表单**仓库中的该文件夹，否则为 [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

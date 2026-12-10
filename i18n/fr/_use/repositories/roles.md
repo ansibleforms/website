@@ -5,7 +5,7 @@ parent: Dépôts git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Rôles
@@ -55,7 +55,7 @@ Le type d'usage **Rôles** se trouve sous **Accès** dans l'étape **Utilisation
 
 Chaque rôle est vérifié séparément : un rôle non valide est refusé seul, sa dernière version lue étant servie entre-temps, et les autres sont servis. Un rôle qui nomme un groupe ou un utilisateur local, un runner ou un coffre de secrets absent est servi tel quel, et le nom est signalé sur la page du dépôt et dans sa sortie de pull, pour qu'une faute de frappe ne passe pas inaperçue. Les rôles `admin` et `default` existent toujours : celui qu'un pull ne donne plus garde sa dernière version, sinon `admin` contient `local/admins` et `default` rien de plus que les valeurs par défaut de l'application.
 
-Sans dépôt pour eux, les rôles sont ceux de la configuration de base : sa copie dans la base de données, ou le fichier de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (voir [D'où la configuration de base est lue](../customization/configuration.html#where-the-base-configuration-is-read-from)). Activer **Rôles** pour un dépôt les y écrit, en attendant son **Push** (voir [Activer ou désactiver un usage](config-as-code.html#turning-a-usage-on-or-off)).
+Sans dépôt pour eux, les rôles sont des fichiers du dossier local [`ROLES_PATH`](../customization/#env_ROLES_PATH) depuis la 7.11.0, au même format et vérifiés de la même façon, modifiés sur la page **Rôles**. Les rôles de `config.yaml`, obsolète, sont déplacés dans le `roles.yaml` de ce dossier au démarrage (voir [Où sont conservés les rôles, les catégories et les constantes](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). Activer **Rôles** pour un dépôt les y écrit, en attendant son **Push** (voir [Activer ou désactiver un usage](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

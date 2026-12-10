@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # 工作原理
@@ -199,7 +199,7 @@ AnsibleForms 把其状态保存在两个地方：MySQL 数据库和持久化文�
 
 | 默认路径 | 变量 | 内容 |
 |---|---|---|
-| 基础配置 | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | 没有仓库保存的角色（参见 [角色](repositories/roles.html)） |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | 没有仓库保存的角色（参见 [角色](repositories/roles.html)） |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | 没有仓库保存的类别（参见 [类别](repositories/categories.html)） |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | 没有仓库保存的常量（参见 [常量](repositories/constants.html)） |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | 表单文件，`.yaml` 或 `.yml`，可以放在子文件夹中 |

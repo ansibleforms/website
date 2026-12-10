@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
+translated_from: fc391953c4d7c4bacaa93f4530d5cbfca3344037
 ---
 
 # Llavor de configuració
@@ -58,7 +58,7 @@ L'[Exemple](example.html) mostra totes les seccions, i [Objectes gestionats](man
 
 Una llavor escrita abans de la 7 continua funcionant: cada element de la seva secció `awx` s'aplica com un runner de tipus `awx`, i el registre n'avisa a cada aplicació. Mou aquests elements a `runners` amb `type: awx` abans d'actualitzar a la 8.
 
-La llavor **no** conté els rols, ni les categories ni les constants: els conté un repositori ([configuració a git](../repositories/config-as-code.html)), i si no la configuració base (`CONFIG_PATH`) i les seves carpetes locals. Aquest repositori és un dels objectes que declara la llavor, de manera que la llavor no pot viure a dins seu.
+La llavor **no** conté els rols, ni les categories ni les constants: els conté un repositori ([configuració a git](../repositories/config-as-code.html)), i si no les seves carpetes locals (`ROLES_PATH`, `CATEGORIES_PATH`, `CONSTANTS_PATH`). Aquest repositori és un dels objectes que declara la llavor, de manera que la llavor no pot viure a dins seu.
 
 El primer admin continua venint d'`ADMIN_USERNAME` / `ADMIN_PASSWORD`, i els usuaris de LDAP o SSO del seu directori en iniciar sessió. Des de la 7.8.0 les seccions `users` i `groups` poden afegir usuaris i grups locals, i bloquejar un usuari d'un directori abans que iniciï sessió.
 

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Repositoris Git
@@ -72,7 +72,7 @@ El contingut dels repositoris substitueix la carpeta local corresponent; aquesta
 
 | Contingut | Es llegeix de, guanya la primera coincidència |
 |---|---|
-| Rols, categories, constants | Cada clau per separat: 1. el fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:` al repositori amb aquest tipus d'ús <br> 2. el fitxer combinat d'abans d'aquest repositori (obsolet) <br> 3. les categories i les constants: els fitxers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (des de la 7.9.0) <br> 4. la configuració base: la base de dades, quan la configuració s'hi desa ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), o si no [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Rols, categories, constants | Cada clau per separat: 1. el fitxer que dona `controller_roles:`, `controller_categories:` o `controller_constants:` al repositori amb aquest tipus d'ús <br> 2. el fitxer combinat d'abans d'aquest repositori (obsolet) <br> 3. els fitxers de la seva carpeta local: [`ROLES_PATH`](../customization/#env_ROLES_PATH) (des de la 7.11.0), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (des de la 7.9.0) <br> 4. el que queda a `config.yaml` (obsolet des de la 7.11.0, consulta [On es desen els rols, les categories i les constants](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)) |
 | Formularis | Tots els repositoris **Formularis** més `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) només quan no n'hi ha cap |
 | Playbooks | El repositori **Playbooks**, o si no [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Fitxers de variables | La carpeta `vars` del primer repositori **Formularis** que en tingui una, o si no [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

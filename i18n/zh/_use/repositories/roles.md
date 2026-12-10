@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # 角色
@@ -55,7 +55,7 @@ controller_roles:
 
 每个角色单独检查：无效的角色被单独拒绝，在此期间提供它最后读取的版本，其他角色照常提供。引用了不存在的本地组或用户、运行器或密钥库的角色会原样提供，该名称会显示在仓库页面及其拉取输出中，因此拼写错误不会被忽视。`admin` 和 `default` 角色始终存在：拉取中不再给出的角色保留其最后的版本，否则 `admin` 包含 `local/admins`，`default` 只有应用的默认值。
 
-没有用于角色的仓库时，角色来自基础配置：数据库中的副本，或 [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件（参见 [基础配置从哪里读取](../customization/configuration.html#where-the-base-configuration-is-read-from)）。为某个仓库开启 **角色** 会把角色写入该仓库，等待其 **推送**（参见 [开启或关闭用途](config-as-code.html#turning-a-usage-on-or-off)）。
+没有用于角色的仓库时，角色从 7.11.0 起是本地文件夹 [`ROLES_PATH`](../customization/#env_ROLES_PATH) 中的文件，格式相同，检查方式也相同，在 **角色** 页面上编辑。已弃用的 `config.yaml` 中的角色会在启动时移到该文件夹的 `roles.yaml` 中（参见 [角色、类别和常量的存放位置](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)）。为某个仓库开启 **角色** 会把角色写入该仓库，等待其 **推送**（参见 [开启或关闭用途](config-as-code.html#turning-a-usage-on-or-off)）。
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Wie es funktioniert
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # Wie es funktioniert
@@ -201,7 +201,7 @@ Er ist `/app/dist/persistent` im Image und `server/persistent` aus dem Quellcode
 
 | Standardpfad | Variable | Inhalt |
 |---|---|---|
-| Basiskonfiguration | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Die Rollen, die kein Repository hält (siehe [Rollen](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | Die Rollen, die kein Repository hält (siehe [Rollen](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Die Kategorien, die kein Repository hält (siehe [Kategorien](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Die Konstanten, die kein Repository hält (siehe [Konstanten](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Die Formulardateien, `.yaml` oder `.yml`, nach Belieben in Unterordnern |

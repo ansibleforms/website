@@ -5,7 +5,7 @@ parent: Betrieb in Produktion
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # Backups
@@ -59,10 +59,17 @@ Jedes Backup ist ein Ordner unter `BACKUP_PATH`, benannt nach seinem UTC-Zeitste
 | Datei | Inhalt |
 |------|---------|
 | `ansibleforms.sql` | Den Dump der Datenbank `AnsibleForms`: Benutzer, Gruppen, Anmeldedaten, Jobs, Einstellungen, den Audit-Verlauf |
-| Basiskonfiguration | Die Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | Die Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), veraltet seit 7.11.0, solange sie da ist |
 | `forms/` | Den Ordner unter [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | Die Ordner unter [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), ab 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | Die Ordner unter [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) und [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), ab 7.11.0 |
+| `staging/` | Den Ordner unter [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), ab 7.11.0 |
 | `managed.env` | Die Umgebungsdatei, die die Einstellungsseiten schreiben, ohne `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` und `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | Die Beschreibung des Backups |
+
+Jeder Ordner kommt mit seinen symbolischen Links, aufgelistet in `<folder>-links.json`; ein nicht gesetzter oder nicht vorhandener Ordner wird ausgelassen. Die Backup-Seite zeigt ein Feld pro enthaltenem Ordner.
+
+Die Playbooks unter [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) sind **nicht** in einem Backup: Sie gehören dem Runner und können groß sein. Halten Sie sie in einem Repository, oder sichern Sie diesen Ordner oder das persistente Volume selbst.
 
 Ein Backup, dessen Dump fehlschlägt, wird wieder entfernt und als Fehler protokolliert. Die Seite **Status** warnt, wenn es kein Backup gibt, wenn das neueste älter als zwei Tage ist oder wenn es keinen brauchbaren Dump hat, und sie prüft, ob das Dump-Werkzeug existiert.
 
@@ -75,7 +82,7 @@ Ein Backup, dessen Dump fehlschlägt, wird wieder entfernt und als Fehler protok
 Stellen Sie über die [Seite **Backups**](../gui/administration.html#restore) wieder her, mit angehaktem **Vor dem Wiederherstellen ein neues Backup erstellen**. Eine Wiederherstellung:
 
 * spielt `ansibleforms.sql` ein, was die gesamte Datenbank ersetzt; ab 7.3.0 wird ein Backup eines älteren Release danach erneut aktualisiert, wie beim Start eines neuen Release, und ein fehlschlagender Patch wird gemeldet
-* kopiert die Basiskonfiguration zurück und ersetzt den Ordner `forms/` durch den des Backups: Ab 7.3.0 werden Formulare, die nicht im Backup sind, entfernt statt behalten, die Links und der Modus des Ordners bleiben, und eine fehlgeschlagene Kopie setzt den Ordner zurück
+* kopiert `config.yaml` zurück, wenn das Backup eine hat, und ersetzt jeden enthaltenen Ordner durch die Kopie des Backups: Dateien, die nicht im Backup sind, werden entfernt statt behalten, die Links und der Modus des Ordners bleiben, und eine fehlgeschlagene Kopie setzt den Ordner zurück. Ein Ordner, den das Backup nicht enthält, wie in einem Backup von vor 7.11.0, das nur die Formulare enthält, bleibt, wie er ist
 * stellt `managed.env` **nicht** wieder her, da sie den Host beschreibt, von dem das Backup stammt. Die Schaltfläche **Umgebung wiederherstellen** stellt sie auf Anfrage wieder her, behält die aktuelle Datei als `.env.bak` und erfordert einen Neustart.
 
 Ein Backup ohne brauchbaren Dump wird abgewiesen; beheben Sie nach einer unterbrochenen Wiederherstellung die Ursache und stellen Sie erneut wieder her.
@@ -90,6 +97,6 @@ Das nächtliche Backup umfasst die Datenbank, die Konfiguration und die Formular
 
 * **`ENCRYPTION_SECRET` und `ACCESS_TOKEN_SECRET`** : absichtlich nie in einem Backup. Bewahren Sie sie in Ihrem Secret Manager auf; ohne das Verschlüsselungsgeheimnis ist ein Datenbank-Dump für die Anmeldedaten nutzlos.
 * **die Backups selbst** : Sie liegen auf demselben Volume wie die Instanz. Kopieren Sie `BACKUP_PATH` auf einen anderen Host.
-* **der Rest des persistenten Ordners** : Playbooks, Uploads, Variablendateien, geklonte Repositories, Zertifikate und Protokolle. Sichern Sie beim docker-compose-Projekt den gesamten Ordner `data/`, der außerdem den SSH-Schlüssel, die eigenen Funktionen sowie die Ansible-Rollen und -Collections enthält.
+* **der Rest des persistenten Ordners** : Playbooks, Uploads, geklonte Repositories, Zertifikate und Protokolle. Sichern Sie beim docker-compose-Projekt den gesamten Ordner `data/`, der außerdem den SSH-Schlüssel, die eigenen Funktionen sowie die Ansible-Rollen und -Collections enthält.
 
 Inhalte, die aus Git stammen (Repositories, Formulare in einem Repository), lassen sich erneut klonen, daher ist ihr Backup weniger wichtig.

@@ -2,7 +2,7 @@
 layout: default
 title: Comment ça marche
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # Comment ça marche
@@ -201,7 +201,7 @@ C'est `/app/dist/persistent` dans l'image et `server/persistent` depuis les sour
 
 | Chemin par défaut | Variable | Contenu |
 |---|---|---|
-| Configuration de base | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Les rôles qu'aucun dépôt ne contient (voir [Rôles](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | Les rôles qu'aucun dépôt ne contient (voir [Rôles](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Les catégories qu'aucun dépôt ne contient (voir [Catégories](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Les constantes qu'aucun dépôt ne contient (voir [Constantes](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Les fichiers de formulaires, `.yaml` ou `.yml`, dans des sous-dossiers si vous le souhaitez |

@@ -2,7 +2,7 @@
 layout: default
 title: Fehlerbehebung
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # Fehlerbehebung
@@ -187,7 +187,7 @@ Die Basiskonfiguration (die Rollen, Kategorien und Konstanten) ließ sich nicht 
 
 **Wie Sie es beheben**
 
-Korrigieren Sie die Datei mit dem Schlüssel im Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten**, oder die Datei, die [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) nennt, wenn kein Repository ihn hält. Wenn Dateien fehlen, lassen Sie [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) und [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) auf einen beschreibbaren, persistenten Ort zeigen. Siehe [Rollen](repositories/roles.html), [Kategorien](repositories/categories.html) und [Konstanten](repositories/constants.html) für die Struktur.
+Korrigieren Sie die Datei mit dem Schlüssel im Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten**, oder in seinem lokalen Ordner ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)), wenn kein Repository ihn hält, oder die Datei, die [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) nennt (veraltet seit 7.11.0), für das, was noch darin steht. Wenn Dateien fehlen, lassen Sie [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) und [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) auf einen beschreibbaren, persistenten Ort zeigen. Siehe [Rollen](repositories/roles.html), [Kategorien](repositories/categories.html) und [Konstanten](repositories/constants.html) für die Struktur.
 
 ---
 

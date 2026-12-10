@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Repository Git
@@ -72,7 +72,7 @@ Il contenuto dei repository sostituisce la cartella locale corrispondente; quest
 
 | Contenuto | Letto da, vince la prima corrispondenza |
 |---|---|
-| Ruoli, categorie, costanti | Ogni chiave per conto suo: 1. il file che dà `controller_roles:`, `controller_categories:` o `controller_constants:` nel repository con quel tipo di utilizzo <br> 2. il file combinato di prima di quel repository (deprecato) <br> 3. le categorie e le costanti: i file di [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (dalla 7.9.0) <br> 4. la configurazione di base: il database, quando la configurazione è conservata lì ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), altrimenti [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Ruoli, categorie, costanti | Ogni chiave per conto suo: 1. il file che dà `controller_roles:`, `controller_categories:` o `controller_constants:` nel repository con quel tipo di utilizzo <br> 2. il file combinato di prima di quel repository (deprecato) <br> 3. i file della sua cartella locale: [`ROLES_PATH`](../customization/#env_ROLES_PATH) (dalla 7.11.0), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (dalla 7.9.0) <br> 4. ciò che resta in `config.yaml` (deprecato dalla 7.11.0, vedi [Dove sono conservati ruoli, categorie e costanti](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)) |
 | Moduli | Ogni repository **Moduli** più `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) solo quando non ce n'è nessuno |
 | Playbook | Il repository **Playbook**, altrimenti [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | File di variabili | La cartella `vars` del primo repository **Moduli** che ne ha una, altrimenti [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

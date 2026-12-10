@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: c97b0ae2d51c355b2187963115d4f46d5c0a7126
 ---
 
 # Projektant
@@ -53,7 +53,7 @@ Od wersji 7.9.0 eksplorator plików każdej sekcji działa tak samo, z tymi samy
 | **>** | Zwija eksplorator, aby dać edytorowi miejsce; ten sam przycisk go przywraca |
 | **Zwiń wszystko** | Zwija każdy folder, a gdy wszystkie są zwinięte, rozwija je znowu |
 | **Szukaj** | Lupa otwiera pole, które filtruje pliki po nazwie |
-| **Nowy folder**, **Nowy plik** | Folder lub plik pod wpisaną ścieżką. W sekcjach Formularze, Kategorie, Stałe, Playbooki, Pliki zmiennych i Przepływy pracy |
+| **Nowy folder**, **Nowy plik** | Folder lub plik pod wpisaną ścieżką. W sekcjach Formularze, Kategorie, Stałe, Playbooki, Pliki zmiennych i Przepływy pracy; w Playbookach i Przepływach pracy z kilkoma miejscami (pliki lokalne, repozytoria) okno pyta też, gdzie ma trafić |
 
 Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska wykonawcze każdą definicję, z przyciskiem **Nowe środowisko wykonawcze** w nagłówku.
 

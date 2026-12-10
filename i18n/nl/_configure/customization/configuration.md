@@ -3,7 +3,7 @@ layout: default
 title: Configuratie
 parent: Omgevingsvariabelen
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: bbc62ca4e2a8d5dad760150316115d0b334af645
 ---
 
 # Configuratie
@@ -23,13 +23,12 @@ Wijzig deze om te bepalen waar de configuratie vandaan komt: een configuratie-se
 
 ## Voorbeeld
 
-Pas een gekoppelde configuratie-seed toe, controleer hem elke vijf minuten, en bewaar de basisconfiguratie in de database. In `docker-compose.yml`:
+Pas een gekoppelde configuratie-seed toe en controleer hem elke vijf minuten. In `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,24 @@ Een ongeldige seed verhindert dat de server start. Zie [Configuratie-seed](../se
 
 ---
 
-## Waar de basisconfiguratie wordt gelezen
+## Waar de rollen, categorieën en constanten worden bewaard
 
-De rollen die geen repository bevat, komen uit de basisconfiguratie, het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) of de kopie ervan in de database, bepaald in deze volgorde:
+De rollen, de categorieën en de constanten worden elk uit hun eigen bestanden gelezen, in deze volgorde:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), als die is ingesteld, in de omgeving of op het tabblad **Configuratie** van de instellingenpagina: `1` leest de database, `0` leest het bestand.
-2. Anders de configuratiebron die in de database is opgeslagen (`file` of `database`), die instanties die vóór 6.3.0 zijn opgezet op de instellingenpagina kozen.
-3. Anders het bestand op [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+1. De repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**: haar bestanden die `controller_roles:`, `controller_categories:` of `controller_constants:` geven, anders het gecombineerde bestand van vroeger in haar hoofdmap (verouderd).
+2. Anders de bestanden van zijn lokale map die die sleutel geven: [`ROLES_PATH`](./#env_ROLES_PATH), [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) of [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH).
+3. Anders wat er in `config.yaml` over is (verouderd, zie hieronder).
 
-Sinds 7.8.0 wordt een sleutel die een repository bevat over deze basis gelegd: de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten** levert die sleutel uit haar bestand met `controller_roles:`, `controller_categories:` of `controller_constants:`, anders uit het gecombineerde bestand van vroeger in haar root (verouderd). Vanaf 7.9.0 zijn de categorieën en de constanten die geen repository bevat bestanden van [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), waarheen die van de basis bij de start verhuizen. Zie [Configuratie in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Categorieën](../repositories/categories.html) en [Constanten](../repositories/constants.html).
+Zie [Configuratie in git](../repositories/config-as-code.html#roles-categories-and-constants), [Rollen](../repositories/roles.html), [Categorieën](../repositories/categories.html) en [Constanten](../repositories/constants.html).
 
-Een expliciet ingestelde `ENABLE_CONFIG_IN_DATABASE` wint altijd, zelfs `0` boven een opgeslagen `database`. Ze wordt gelezen elke keer dat de configuratie laadt, dus een wijziging geldt zonder herstart. De pagina **Status** toont de gebruikte bron op het tabblad **Informatie**.
+### config.yaml is verouderd
+{: .no_toc }
 
-De kopie in de database is de kolom `config_yaml` van de tabel `settings`, vóór 7.6.0 `forms_yaml` genoemd: de upgrade hernoemt haar en behoudt de inhoud. `GET /api/v2/settings/config` geeft haar terug als `config_yaml`, en ook als `forms_yaml`, verouderd.
+Sinds 7.11.0 is `config.yaml` verouderd, en in 8.0 wordt het niet meer gelezen. Bij het starten verplaatst de app, na een herstelpunt, haar `roles:`, `categories:` en `constants:` naar `roles.yaml` van `ROLES_PATH`, `categories.yaml` van `CATEGORIES_PATH` en `constants.yaml` van `CONSTANTS_PATH`, met hun commentaar. Hetzelfde doet ze met de kopie die [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE) in de database bewaart. Een sleutel wordt alleen verplaatst zolang geen repository hem bevat en zijn map nog geen bestand heeft dat hem geeft.
+
+Wat niet verplaatst kan worden, blijft in `config.yaml` en wordt daaruit gelezen tot 8.0, zoals het serverlogboek meldt: een ytt-sjabloon, of een bestand dat de app niet kan schrijven, zoals een bestand gekoppeld uit een ConfigMap. Verplaats zulke sleutels met de hand naar eigen bestanden, of naar een repository die ervoor gebruikt wordt.
+
+`CONFIG_PATH` en `ENABLE_CONFIG_IN_DATABASE` loggen bij het starten een waarschuwing zolang ze zijn ingesteld, net als elke aanroep van `PUT /api/v2/settings/importConfig` en `PUT /api/v2/settings/exportConfig`. Instellingen > Algemeen heeft geen tabblad **Configuratie** meer: **Config seed file** staat op het tabblad **Server**, waarmee de pagina opent.
 
 ---
 

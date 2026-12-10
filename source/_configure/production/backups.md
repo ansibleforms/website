@@ -58,10 +58,17 @@ Each backup is a folder under `BACKUP_PATH`, named after its UTC timestamp (`YYY
 | File | Content |
 |------|---------|
 | `ansibleforms.sql` | The dump of the `AnsibleForms` database: users, groups, credentials, jobs, settings, the audit trail |
-| Base configuration | The file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | The file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), deprecated since 7.11.0, while it is there |
 | `forms/` | The folder at [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | The folders at [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) and [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), from 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | The folders at [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) and [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), from 7.11.0 |
+| `staging/` | The folder at [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), from 7.11.0 |
 | `managed.env` | The environment file the settings pages write, without `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` and `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | The description of the backup |
+
+Each folder comes with its symbolic links, listed in `<folder>-links.json`; a folder that is not set or not there is left out. The backup page shows one field per folder it holds.
+
+The playbooks at [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) are **not** in a backup: they are the runner's, and can be large. Keep them in a repository, or back up that folder or the persistent volume yourself.
 
 A backup whose dump fails is removed again and logged as an error. The **Status** page warns when there is no backup, when the newest one is more than two days old, or when it has no usable dump, and it checks that the dump tool exists.
 
@@ -74,7 +81,7 @@ A backup whose dump fails is removed again and logged as an error. The **Status*
 Restore from the [**Backups** page](../gui/administration.html#restore), with **Create a new backup before restoring** ticked. A restore:
 
 * replays `ansibleforms.sql`, which replaces the whole database; from 7.3.0 a backup of an older release is then upgraded again, as at the start of a new release, and a patch that fails is reported
-* copies the base configuration back, and replaces the `forms/` folder with the backup's: from 7.3.0 forms that are not in the backup are removed instead of kept, the folder's links and mode stay, and a failed copy rolls the folder back
+* copies `config.yaml` back when the backup has one, and replaces each folder it holds with the backup's copy: files that are not in the backup are removed instead of kept, the folder's links and mode stay, and a failed copy rolls the folder back. A folder the backup does not hold, as in a backup of before 7.11.0 holding the forms only, is left as it is
 * does **not** restore `managed.env`, because it describes the host the backup came from. The **Restore environment** button puts it back on request, keeps the current file as `.env.bak`, and needs a restart.
 
 A backup without a usable dump is refused; after an interrupted restore, fix the cause and restore again.
@@ -89,6 +96,6 @@ The nightly backup covers the database, the configuration and the forms, but not
 
 * **`ENCRYPTION_SECRET` and `ACCESS_TOKEN_SECRET`** : never in a backup, by design. Keep them in your secret manager; without the encryption secret a database dump is useless for credentials.
 * **the backups themselves** : they live on the same volume as the instance. Copy `BACKUP_PATH` to another host.
-* **the rest of the persistent folder** : playbooks, uploads, vars files, cloned repositories, certificates and logs. With the docker-compose project, back up the whole `data/` folder, which also holds the SSH key, the custom functions and the Ansible roles and collections.
+* **the rest of the persistent folder** : playbooks, uploads, cloned repositories, certificates and logs. With the docker-compose project, back up the whole `data/` folder, which also holds the SSH key, the custom functions and the Ansible roles and collections.
 
 Content that comes from git (repositories, forms in a repository) can be cloned again, so its backup matters less.
