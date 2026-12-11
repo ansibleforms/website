@@ -3,7 +3,7 @@ layout: default
 title: Node 运行器
 parent: AnsibleForms 运行器
 nav_order: 7
-translated_from: 39e9885f5278f9f8bceb69c734b8b26cad757e5d
+translated_from: 5788f67ccbb2221c4a452a20754bc772b07be4aa
 ---
 
 # Node 运行器
@@ -148,7 +148,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 2. **选择运行器**：控制器使用表单以 `runner: <name>` 指定的运行器，否则使用默认的 AnsibleForms 运行器，并将其名称保存在作业上。它从数据库或 [密钥库](../secret-stores/) 解析作业的凭据、ansible 登录信息和vault 密码，并用 AES-256-GCM 以从该运行器令牌和作业 ID 派生的密钥将其密封
 3. **交接**：持有该运行器套接字的控制器节点将作业发给它：extravars、表单的选项、密封的密钥以及作业文件的哈希。任何控制器节点都可以启动作业；持有套接字的节点会在两秒内发送。运行器已满或未连接时，作业会等待，最长为 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
 4. **认领**：运行器回复 `claimed`；当它已满、正在停止、无法打开密钥，或作业带有与其自身不同的 [协议约定](images.html#the-contract) 时，回复 `refused`。使用 `RTE_FILES=transfer` 时，它按哈希从缓存中获取 playbook 和清单，向控制器请求它没有的哈希，并将它们解压到作业专属的文件夹中
-5. **开始**：在 playbook 文件夹（加上表单的 `playbookSubPath`，该路径必须存在）中写入两个文件：包含表单值和凭据的 `extravars_<id>.json`，以及一个包含 ansible 登录信息的隐藏文件。然后它以自己的子进程启动 `ansible-playbook`，不经过 shell，位于独立的进程组中，使用 `-e @` 指向这些文件，每个清单一个 `-i`，并带上表单的 tags、limit、check、diff 和详细级别。vault 密码通过 stdin 传入，从不写入文件或命令行，进程以 `node` 身份在经过过滤的环境中运行（见下文）
+5. **开始**：从 7.11.0 起，它把两个文件写入作业专属的私有文件夹（临时文件夹中的 `af_job_<id>_*`，权限 700），从不写入 playbook 文件夹：包含表单值和凭据的 `extravars_<id>.json`，以及一个包含 ansible 登录信息的隐藏文件，重新运行时的 limit 文件也放在旁边。然后它以自己的子进程启动 `ansible-playbook`，不经过 shell，位于独立的进程组中，在 playbook 文件夹（加上表单的 `playbookSubPath`，该路径必须存在）中运行，使用 `-e @` 按完整路径指向这些文件，每个清单一个 `-i`，并带上表单的 tags、limit、check、diff 和详细级别。vault 密码通过 stdin 传入，从不写入文件或命令行，进程以 `node` 身份在经过过滤的环境中运行（见下文）
 6. **运行**：playbook 从运行器的容器连接受管主机，通过 ssh 使用 `/home/node/.ssh` 中的密钥和 `known_hosts`，密码登录时使用 `sshpass`，或者通过其模块调用的 API。需要能访问这些主机的是运行器，而不是控制器
 7. **输出与结束**：运行器每半秒或每 64 KB 将 stdout 和 stderr 打包一次，掩码凭据，并为每批编号。它在发送之前会把每一项写入其磁盘上作业的 spool：输出、事件、 `.joblogs/job_log_<id>.log` 中的作业日志（每 2 秒）、开始以及带有最终状态（`success`、`failed` 或 `aborted`）的结束。控制器每一项只保存一次并确认收到，结束状态保存后，运行器会丢弃该 spool。某个流超过 [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) 字节（默认 50 MB）后，它不再发送更多内容，playbook 继续运行。然后控制器发送表单的 [通知](../forms/notifications.html)
 8. **跟踪**：浏览器从不与运行器通信：表单页面每 2 秒通过控制器重新读取作业，作业页面则在控制器保存每一项时实时跟踪
@@ -157,7 +157,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 
 **中止。** 中止会设置作业的中止标志，持有该运行器套接字的控制器节点会在两秒内发送 `cancel`。运行器向 playbook 的进程组发送 `SIGTERM`，因此 `ansible-playbook` 及其启动的每个分支进程会一起停止，作业以 `aborted` 结束。早于作业到达的取消请求会保留一分钟，作业随后以中止状态开始。
 
-**清理。** 进程一旦退出，无论结果如何，运行器都会删除两个 extravars 文件（设置了 `keepExtravars` 的表单会保留可见的那个，但从不保留隐藏的那个）、`/tmp` 中的工件文件、作业日志文件以及作业专属的文件文件夹。结束状态只保存一次：第二个写入者（例如控制器让运行器已经结束的作业失败）不会改变任何内容。
+**清理。** 进程一旦退出，无论结果如何，运行器都会删除作业的私有文件夹及其中的两个 extravars 文件（设置了 `keepExtravars` 的表单会保留可见的那个，移到 `/tmp/ansibleforms-kept/`，只有运行器的用户可读；从不保留隐藏的那个）、`/tmp` 中的工件文件、作业日志文件以及作业专属的文件文件夹。结束状态只保存一次：第二个写入者（例如控制器让运行器已经结束的作业失败）不会改变任何内容。
 
 **每个作业一个进程，而不是每个作业一个容器。** AWX 和 AAP 会为每个作业从执行环境镜像启动一个新的 pod 或容器。Node 运行器不启动任何东西：它的容器已经在运行，每个作业都是其中的一个子进程。作业启动时无需拉取镜像或调度 pod，AnsibleForms 也不需要您的容器引擎或集群的任何权限。相应地，在同一个 Node 运行器上运行的 playbook 共享其 CPU、内存、`/tmp`、主目录和 python：请为容器分配足够的资源，以运行 `RTE_MAX_JOBS` 个 playbook 及其分支进程。要改变 playbook 可以使用的内容，请修改镜像，而不是作业。
 

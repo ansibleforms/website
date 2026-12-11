@@ -3,7 +3,7 @@ layout: default
 title: No Designer
 parent: Ambientes de execução
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Ambientes de execução no Designer
@@ -40,11 +40,12 @@ Um formulário executa as suas tarefas num ambiente de execução com uma compil
 Cada ambiente de execução é uma pasta própria no repositório, com o seu nome, que guarda apenas a sua definição:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-O seu `rte.yaml` lista o que entra na imagem, em `runner_execution_environments:`:
+O seu `execution_environment.yaml` lista o que entra na imagem, em `runner_execution_environments:`:
 
 ```yaml
 runner_execution_environments:

@@ -54,7 +54,7 @@ The **Roles** usage type is under **Access** in a repository's **Usage** step (s
 
 Each role is checked on its own: one that is not valid is refused alone, its last version read served meanwhile, and the others are served. A role that names a local group or user, a runner or a secret store that is not there is served as it is, and the name is said on the repository's page and in its pull output, so a typo does not go unnoticed. The `admin` and the `default` role are always there: one that a pull no longer gives keeps its last version, else `admin` holds `local/admins` and `default` nothing more than the app's defaults.
 
-Without a repository for them, the roles are those of the base configuration: its copy in the database, or the file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (see [Where the base configuration is read from](../customization/configuration.html#where-the-base-configuration-is-read-from)). Turning on **Roles** for a repository writes them to it, waiting for its **Push** (see [Turning a usage on or off](config-as-code.html#turning-a-usage-on-or-off)).
+Without a repository for them, the roles are files of the local folder [`ROLES_PATH`](../customization/#env_ROLES_PATH) from 7.11.0, in the same format and checked the same way, edited on the **Roles** page. The roles of `config.yaml`, deprecated, move into its `roles.yaml` on the start (see [Where the roles, categories and constants are kept](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). Turning on **Roles** for a repository writes them to it, waiting for its **Push** (see [Turning a usage on or off](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

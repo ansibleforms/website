@@ -5,7 +5,7 @@ parent: Środowisko produkcyjne
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # Kopie zapasowe
@@ -59,10 +59,17 @@ Każda kopia zapasowa to folder w `BACKUP_PATH`, nazwany od jej znacznika czasu 
 | Plik | Zawartość |
 |------|---------|
 | `ansibleforms.sql` | Zrzut bazy danych `AnsibleForms`: użytkownicy, grupy, poświadczenia, zadania, ustawienia, ślad audytu |
-| Konfiguracja bazowa | Plik z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | Plik z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), przestarzały od wersji 7.11.0, dopóki istnieje |
 | `forms/` | Folder z [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | Foldery z [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), od wersji 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | Foldery z [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) i [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), od wersji 7.11.0 |
+| `staging/` | Folder z [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), od wersji 7.11.0 |
 | `managed.env` | Plik środowiska zapisywany przez strony ustawień, bez `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` i `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | Opis kopii zapasowej |
+
+Każdy folder ma swoje dowiązania symboliczne, wymienione w `<folder>-links.json`; folder nieustawiony lub nieistniejący jest pomijany. Strona kopii zapasowych pokazuje jedno pole na każdy zawarty folder.
+
+Playbooki z [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) **nie** trafiają do kopii zapasowej: należą do runnera i mogą być duże. Trzymaj je w repozytorium albo sam zabezpieczaj ten folder lub trwały wolumen.
 
 Kopia zapasowa, której zrzut się nie udał, jest z powrotem usuwana i zapisywana w dzienniku jako błąd. Strona **Stan** ostrzega, gdy nie ma żadnej kopii zapasowej, gdy najnowsza ma więcej niż dwa dni lub gdy nie ma użytecznego zrzutu, i sprawdza, czy narzędzie do zrzutu istnieje.
 
@@ -75,7 +82,7 @@ Kopia zapasowa, której zrzut się nie udał, jest z powrotem usuwana i zapisywa
 Przywracaj ze [strony **Kopie zapasowe**](../gui/administration.html#restore), z zaznaczonym **Utwórz nową kopię zapasową przed przywróceniem**. Przywracanie:
 
 * odtwarza `ansibleforms.sql`, który zastępuje całą bazę danych; od wersji 7.3.0 kopia zapasowa starszego wydania jest potem ponownie aktualizowana, jak przy starcie nowego wydania, a łatka, która się nie powiedzie, jest zgłaszana
-* kopiuje z powrotem konfigurację bazową i zastępuje folder `forms/` folderem z kopii zapasowej: od wersji 7.3.0 formularze, których nie ma w kopii, są usuwane, a nie zachowywane, linki i tryb folderu zostają, a nieudane kopiowanie przywraca folder do poprzedniego stanu
+* kopiuje z powrotem `config.yaml`, gdy kopia go zawiera, i zastępuje każdy zawarty folder jego kopią: pliki, których nie ma w kopii, są usuwane zamiast zachowywane, dowiązania i tryb folderu zostają, a nieudana kopia przywraca folder. Folder, którego kopia nie zawiera, jak w kopii sprzed wersji 7.11.0 zawierającej tylko formularze, zostaje bez zmian
 * **nie** przywraca `managed.env`, bo opisuje on hosta, z którego pochodzi kopia zapasowa. Przycisk **Przywróć środowisko** przywraca go na żądanie, zachowuje bieżący plik jako `.env.bak` i wymaga restartu.
 
 Kopia zapasowa bez użytecznego zrzutu jest odrzucana; po przerwanym przywracaniu usuń przyczynę i przywróć ponownie.
@@ -90,6 +97,6 @@ Nocna kopia zapasowa obejmuje bazę danych, konfigurację i formularze, ale nic 
 
 * **`ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`** : celowo nigdy nie trafiają do kopii zapasowej. Trzymaj je w swoim menedżerze sekretów; bez sekretu szyfrowania zrzut bazy danych jest bezużyteczny dla poświadczeń.
 * **same kopie zapasowe** : leżą na tym samym wolumenie co instancja. Kopiuj `BACKUP_PATH` na inny host.
-* **reszta folderu trwałego** : playbooki, przesłane pliki, pliki zmiennych, sklonowane repozytoria, certyfikaty i dzienniki. W projekcie docker-compose zabezpieczaj cały folder `data/`, który zawiera też klucz SSH, własne funkcje oraz role i kolekcje Ansible.
+* **reszta folderu trwałego** : playbooki, przesłane pliki, sklonowane repozytoria, certyfikaty i dzienniki. W projekcie docker-compose zabezpieczaj cały folder `data/`, który zawiera też klucz SSH, własne funkcje oraz role i kolekcje Ansible.
 
 Treści pochodzące z gita (repozytoria, formularze w repozytorium) można sklonować ponownie, więc ich kopia zapasowa ma mniejsze znaczenie.

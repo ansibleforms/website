@@ -3,7 +3,7 @@ layout: default
 title: Al Dissenyador
 parent: Entorns d'execució
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Entorns d'execució al Dissenyador
@@ -40,11 +40,12 @@ Un formulari executa les seves tasques en un entorn d'execució amb una compilac
 Cada entorn d'execució és una carpeta pròpia al repositori, amb el seu nom, que només conté la seva definició:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-El seu `rte.yaml` llista el que va a la imatge, sota `runner_execution_environments:`:
+El seu `execution_environment.yaml` llista el que va a la imatge, sota `runner_execution_environments:`:
 
 ```yaml
 runner_execution_environments:

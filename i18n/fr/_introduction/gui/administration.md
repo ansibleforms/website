@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: 96cbfeb789c2604b2cc775d839be13738f3d387a
 ---
 
 # Administration
@@ -61,11 +61,11 @@ L'instance elle-même : ses paramètres, son état de santé et ses sauvegardes.
 
 | Page | À quoi elle sert |
 |---|---|
-| **Général** | Les variables d'environnement, en onglets de Configuration à Journalisation. Voir [Variables d'environnement](../customization/). |
+| **Général** | Les variables d'environnement, en onglets de Serveur à Journalisation. Voir [Variables d'environnement](../customization/). |
 | **Statut** | L'état de santé de l'instance et des systèmes dont elle dépend, dans les onglets Vérifications et Informations. Voir [Supervision](../production/monitoring.html). |
-| **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données, de la configuration de base et des formulaires. Voir [Sauvegardes](../production/backups.html). |
+| **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données et des dossiers locaux du concepteur. Voir [Sauvegardes](../production/backups.html). |
 
-![Paramètres > Général, l'onglet Configuration](../assets/screenshots/settings.jpg)
+![Paramètres > Général](../assets/screenshots/settings.jpg)
 
 ### Sauvegardes
 

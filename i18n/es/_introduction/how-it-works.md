@@ -2,7 +2,7 @@
 layout: default
 title: Cómo funciona
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # Cómo funciona
@@ -201,7 +201,7 @@ Es `/app/dist/persistent` en la imagen y `server/persistent` desde el código fu
 
 | Ruta predeterminada | Variable | Contenido |
 |---|---|---|
-| Configuración base | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Los roles que no contiene ningún repositorio (consulta [Roles](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | Los roles que no contiene ningún repositorio (consulta [Roles](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Las categorías que no contiene ningún repositorio (consulta [Categorías](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Las constantes que no contiene ningún repositorio (consulta [Constantes](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Los archivos de formularios, `.yaml` o `.yml`, en subcarpetas si quieres |

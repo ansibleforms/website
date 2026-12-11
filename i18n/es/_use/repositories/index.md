@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Repositorios git
@@ -74,7 +74,7 @@ El contenido de un repositorio sustituye a la carpeta local correspondiente; est
 
 | Contenido | Se lee de, gana la primera coincidencia |
 |---|---|
-| Roles, categorías, constantes | Cada clave por separado: 1. el archivo que da `controller_roles:`, `controller_categories:` o `controller_constants:` en el repositorio con ese tipo de uso <br> 2. el archivo combinado de antes de ese repositorio (obsoleto) <br> 3. las categorías y las constantes: los archivos de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (desde la 7.9.0) <br> 4. la configuración base: la base de datos, cuando la configuración se guarda allí ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), si no [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Roles, categorías, constantes | Cada clave por separado: 1. el archivo que da `controller_roles:`, `controller_categories:` o `controller_constants:` en el repositorio con ese tipo de uso <br> 2. el archivo combinado de antes de ese repositorio (obsoleto) <br> 3. los archivos de su carpeta local: [`ROLES_PATH`](../customization/#env_ROLES_PATH) (desde la 7.11.0), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) o [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (desde la 7.9.0) <br> 4. lo que queda en `config.yaml` (obsoleto desde la 7.11.0, consulta [Dónde se guardan los roles, las categorías y las constantes](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)) |
 | Formularios | Todos los repositorios **Formularios** más `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) solo cuando no hay ninguno |
 | Playbooks | El repositorio **Playbooks**, si no [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Archivos de variables | La carpeta `vars` del primer repositorio **Formularios** que tenga una, si no [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
+translated_from: fc391953c4d7c4bacaa93f4530d5cbfca3344037
 ---
 
 # 配置种子
@@ -58,7 +58,7 @@ translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
 
 7 之前编写的种子仍然有效：其 `awx` 部分的每一项都会作为类型为 `awx` 的运行器应用，日志会在每次应用时发出警告。在升级到 8 之前，请将这些项移到 `runners` 下并设置 `type: awx`。
 
-种子**不**保存角色、类别和常量：它们由仓库作为[配置即代码](../repositories/config-as-code.html)保存，否则由基础配置（`CONFIG_PATH`）及其本地文件夹保存。该仓库是种子所声明的对象之一，因此种子不能放在该仓库中。
+种子**不**保存角色、类别和常量：它们由仓库作为[配置即代码](../repositories/config-as-code.html)保存，否则由各自的本地文件夹（`ROLES_PATH`、`CATEGORIES_PATH`、`CONSTANTS_PATH`）保存。该仓库是种子所声明的对象之一，因此种子不能放在该仓库中。
 
 第一个管理员仍然来自 `ADMIN_USERNAME` / `ADMIN_PASSWORD`，LDAP 或 SSO 的用户则在登录时来自其目录。自 7.8.0 起，`users` 和 `groups` 部分可以添加本地用户和组，并在目录用户登录之前就将其阻止。
 

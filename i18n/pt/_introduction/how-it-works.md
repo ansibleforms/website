@@ -2,7 +2,7 @@
 layout: default
 title: Como funciona
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # Como funciona
@@ -201,7 +201,7 @@ A base de dados, `AnsibleForms`, é criada no primeiro arranque (a menos que `AL
 
 | Caminho predefinido | Variável | Conteúdo |
 |---|---|---|
-| Configuração base | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | As funções que nenhum repositório contém (ver [Funções](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | As funções que nenhum repositório contém (ver [Funções](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | As categorias que nenhum repositório contém (ver [Categorias](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | As constantes que nenhum repositório contém (ver [Constantes](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Os ficheiros de formulários, `.yaml` ou `.yml`, em subpastas se quiser |

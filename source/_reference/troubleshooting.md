@@ -186,7 +186,7 @@ The base configuration (the roles, categories and constants) could not be read o
 
 **How to fix it**
 
-Correct the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type, or the file named by [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) when no repository holds it. When files are missing, make [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) and [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) point at a writable, persistent location. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html) for the structure.
+Correct the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type, or in its local folder ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) when no repository holds it, or the file named by [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (deprecated since 7.11.0) for what is still in it. When files are missing, make [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) and [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) point at a writable, persistent location. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html) for the structure.
 
 ---
 

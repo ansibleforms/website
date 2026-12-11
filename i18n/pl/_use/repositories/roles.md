@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Role
@@ -55,7 +55,7 @@ Typ zastosowania **Role** jest pod **Dostęp** w kroku **Zastosowanie** repozyto
 
 Każda rola jest sprawdzana osobno: niepoprawna jest odrzucana sama, a do tego czasu obowiązuje jej ostatnia odczytana wersja, a pozostałe są używane. Rola wskazująca lokalną grupę lub użytkownika, runner albo magazyn sekretów, którego nie ma, jest używana bez zmian, a nazwa jest podawana na stronie repozytorium i w wyniku jego pull, więc literówka nie przejdzie niezauważona. Role `admin` i `default` zawsze istnieją: taka, której pull już nie podaje, zachowuje swoją ostatnią wersję, a w przeciwnym razie `admin` zawiera `local/admins`, a `default` nic poza wartościami domyślnymi aplikacji.
 
-Bez repozytorium dla nich role pochodzą z konfiguracji bazowej: z jej kopii w bazie danych lub z pliku z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (zobacz [Skąd odczytywana jest konfiguracja bazowa](../customization/configuration.html#where-the-base-configuration-is-read-from)). Włączenie **Role** dla repozytorium zapisuje je do niego i czeka na jego **Push** (zobacz [Włączanie i wyłączanie zastosowania](config-as-code.html#turning-a-usage-on-or-off)).
+Bez repozytorium dla nich role są plikami lokalnego folderu [`ROLES_PATH`](../customization/#env_ROLES_PATH) od wersji 7.11.0, w tym samym formacie i sprawdzane w ten sam sposób, edytowane na stronie **Role**. Role z `config.yaml`, przestarzałego, są przy starcie przenoszone do `roles.yaml` tego folderu (zobacz [Gdzie przechowywane są role, kategorie i stałe](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). Włączenie **Role** dla repozytorium zapisuje je do niego i czeka na jego **Push** (zobacz [Włączanie i wyłączanie zastosowania](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

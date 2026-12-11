@@ -39,11 +39,12 @@ A form runs its jobs in an execution environment with a successful build by nami
 Each execution environment is a folder of its own in the repository, named after it, that holds only its definition:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-Its `rte.yaml` lists what goes into the image, under `runner_execution_environments:`:
+Its `execution_environment.yaml` lists what goes into the image, under `runner_execution_environments:`:
 
 ```yaml
 runner_execution_environments:

@@ -5,7 +5,7 @@ parent: En producción
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # Copias de seguridad
@@ -59,10 +59,17 @@ Cada copia es una carpeta dentro de `BACKUP_PATH`, con el nombre de su marca de 
 | Archivo | Contenido |
 |------|---------|
 | `ansibleforms.sql` | El volcado de la base de datos `AnsibleForms`: usuarios, grupos, credenciales, trabajos, ajustes, el registro de auditoría |
-| Configuración base | El archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | El archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), obsoleto desde la 7.11.0, mientras exista |
 | `forms/` | La carpeta de [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | Las carpetas de [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) y [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), desde la 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | Las carpetas de [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) y [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), desde la 7.11.0 |
+| `staging/` | La carpeta de [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), desde la 7.11.0 |
 | `managed.env` | El archivo de entorno que escriben las páginas de configuración, sin `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` ni `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La descripción de la copia |
+
+Cada carpeta va con sus enlaces simbólicos, listados en `<folder>-links.json`; una carpeta no definida o inexistente se omite. La página de copias de seguridad muestra un campo por carpeta incluida.
+
+Los playbooks de [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) **no** están en una copia de seguridad: son del runner y pueden ser grandes. Guárdalos en un repositorio, o haz tú mismo la copia de esa carpeta o del volumen persistente.
 
 Una copia cuyo volcado falla se vuelve a eliminar y se registra como error. La página **Estado** avisa cuando no hay ninguna copia, cuando la más reciente tiene más de dos días o cuando no tiene un volcado utilizable, y comprueba que la herramienta de volcado existe.
 
@@ -75,7 +82,7 @@ Una copia cuyo volcado falla se vuelve a eliminar y se registra como error. La p
 Restaura desde la [página **Copias de seguridad**](../gui/administration.html#restore), con **Crear una nueva copia de seguridad antes de restaurar** marcado. Una restauración:
 
 * reproduce `ansibleforms.sql`, que sustituye toda la base de datos; desde la 7.3.0, una copia de una versión anterior se vuelve a actualizar después, como al arrancar una versión nueva, y se informa de cualquier parche que falle
-* vuelve a copiar la configuración base y sustituye la carpeta `forms/` por la de la copia: desde la 7.3.0 los formularios que no están en la copia se eliminan en lugar de conservarse, los enlaces y el modo de la carpeta se mantienen, y una copia fallida devuelve la carpeta a su estado anterior
+* vuelve a copiar `config.yaml` cuando la copia tiene uno, y reemplaza cada carpeta que contiene por su copia: los archivos que no están en la copia se eliminan en lugar de conservarse, los enlaces y el modo de la carpeta se mantienen, y una copia fallida devuelve la carpeta a su estado anterior. Una carpeta que la copia no contiene, como en una copia de antes de la 7.11.0 que solo contiene los formularios, se queda como está
 * **no** restaura `managed.env`, porque describe el host del que procede la copia. El botón **Restaurar entorno** lo recupera si se le pide, guarda el archivo actual como `.env.bak` y requiere un reinicio.
 
 Una copia sin un volcado utilizable se rechaza; tras una restauración interrumpida, corrige la causa y vuelve a restaurar.
@@ -90,6 +97,6 @@ La copia nocturna cubre la base de datos, la configuración y los formularios, p
 
 * **`ENCRYPTION_SECRET` y `ACCESS_TOKEN_SECRET`** : nunca están en una copia, por diseño. Guárdalos en tu gestor de secretos; sin el secreto de cifrado, un volcado de la base de datos no sirve para las credenciales.
 * **las propias copias** : están en el mismo volumen que la instancia. Copia `BACKUP_PATH` a otro host.
-* **el resto de la carpeta persistente** : playbooks, archivos subidos, archivos de variables, repositorios clonados, certificados y logs. Con el proyecto docker-compose, haz copia de toda la carpeta `data/`, que también contiene la clave SSH, las funciones personalizadas y los roles y colecciones de Ansible.
+* **el resto de la carpeta persistente** : playbooks, archivos subidos, repositorios clonados, certificados y logs. Con el proyecto docker-compose, haz copia de toda la carpeta `data/`, que también contiene la clave SSH, las funciones personalizadas y los roles y colecciones de Ansible.
 
 El contenido que procede de git (repositorios, formularios de un repositorio) se puede volver a clonar, así que su copia importa menos.

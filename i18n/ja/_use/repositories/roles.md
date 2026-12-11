@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # ロール
@@ -55,7 +55,7 @@ controller_roles:
 
 各ロールは個別に検証されます。有効でないロールはそれだけが拒否され、その間は最後に読み取られたバージョンが使われ、ほかのロールも使われます。存在しないローカルのグループやユーザー、ランナー、シークレットストアを指定したロールはそのまま使われ、その名前がリポジトリのページとプルの出力に表示されるので、入力ミスを見逃しません。 `admin` ロールと `default` ロールは常に存在します。プルで得られなくなったものは最後のバージョンを保ち、それもなければ `admin` は `local/admins` を持ち、 `default` はアプリの既定値だけを持ちます。
 
-ロールのリポジトリがない場合、ロールは基本設定のものです: データベース内のコピー、または [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイルです ( [基本設定の読み込み元](../customization/configuration.html#where-the-base-configuration-is-read-from) を参照)。リポジトリで **ロール** をオンにすると、ロールがリポジトリに書き込まれ、その **プッシュ** を待ちます ( [用途のオンとオフ](config-as-code.html#turning-a-usage-on-or-off) を参照)。
+ロールのリポジトリがない場合、ロールは 7.11.0 からローカルフォルダー [`ROLES_PATH`](../customization/#env_ROLES_PATH) のファイルです。形式も検査も同じで、 **ロール** ページで編集します。非推奨の `config.yaml` のロールは、起動時にそのフォルダーの `roles.yaml` へ移動されます ( [ロール、カテゴリ、定数の保存場所](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept) を参照)。リポジトリで **ロール** をオンにすると、ロールがリポジトリに書き込まれ、その **プッシュ** を待ちます ( [用途のオンとオフ](config-as-code.html#turning-a-usage-on-or-off) を参照)。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Konfiguracja
 parent: Zmienne środowiskowe
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: bbc62ca4e2a8d5dad760150316115d0b334af645
 ---
 
 # Konfiguracja
@@ -23,13 +23,12 @@ Zmień je, aby zdecydować, skąd pochodzi konfiguracja: z config seed, bazy dan
 
 ## Przykład
 
-Zastosuj zamontowany config seed, sprawdzaj go co pięć minut i trzymaj konfigurację bazową w bazie danych. W `docker-compose.yml`:
+Zastosuj zamontowany config seed i sprawdzaj go co pięć minut. W `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,24 @@ Nieprawidłowy seed nie pozwala serwerowi się uruchomić. Format pliku opisuje 
 
 ---
 
-## Skąd odczytywana jest konfiguracja bazowa
+## Gdzie przechowywane są role, kategorie i stałe
 
-Role, których nie zawiera żadne repozytorium, pochodzą z konfiguracji bazowej, pliku z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) lub jego kopii w bazie danych, o czym decyduje ta kolejność:
+Role, kategorie i stałe są odczytywane każde z własnych plików, w tej kolejności:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), gdy jest ustawiona, w środowisku lub na karcie **Konfiguracja** strony ustawień: `1` odczytuje bazę danych, `0` odczytuje plik.
-2. W przeciwnym razie źródło konfiguracji zapisane w bazie danych (`file` lub `database`), które instancje skonfigurowane przed wersją 6.3.0 wybrały na stronie ustawień.
-3. W przeciwnym razie plik z [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+1. Repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe**: jego pliki podające `controller_roles:`, `controller_categories:` lub `controller_constants:`, a w przeciwnym razie dawny połączony plik w jego katalogu głównym (przestarzały).
+2. W przeciwnym razie pliki jego lokalnego folderu podające ten klucz: [`ROLES_PATH`](./#env_ROLES_PATH), [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) lub [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH).
+3. W przeciwnym razie to, co zostało w `config.yaml` (przestarzałe, zobacz niżej).
 
-Od wersji 7.8.0 klucz, który zawiera repozytorium, jest nakładany na tę bazę: repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** podaje ten klucz ze swojego pliku podającego `controller_roles:`, `controller_categories:` lub `controller_constants:`, a w przeciwnym razie z dawnego połączonego pliku w swoim katalogu głównym (przestarzałe). Od wersji 7.9.0 kategorie i stałe, których nie zawiera żadne repozytorium, są plikami [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), do których przy starcie przenoszone są te z bazy. Zobacz [Konfiguracja w git](../repositories/config-as-code.html#roles-categories-and-constants), [Role](../repositories/roles.html), [Kategorie](../repositories/categories.html) i [Stałe](../repositories/constants.html).
+Zobacz [Konfiguracja w git](../repositories/config-as-code.html#roles-categories-and-constants), [Role](../repositories/roles.html), [Kategorie](../repositories/categories.html) i [Stałe](../repositories/constants.html).
 
-Jawnie ustawiona `ENABLE_CONFIG_IN_DATABASE` zawsze wygrywa, nawet `0` z zapisanym `database`. Jest odczytywana przy każdym wczytaniu konfiguracji, więc zmiana działa bez restartu. Strona **Stan** pokazuje używane źródło na karcie **Informacje**.
+### config.yaml jest przestarzały
+{: .no_toc }
 
-Kopia w bazie danych to kolumna `config_yaml` tabeli `settings`, przed 7.6.0 nazwana `forms_yaml`: aktualizacja zmienia jej nazwę i zachowuje zawartość. `GET /api/v2/settings/config` zwraca ją jako `config_yaml`, a także jako `forms_yaml`, przestarzałe.
+Od wersji 7.11.0 `config.yaml` jest przestarzały, a w 8.0 nie jest już odczytywany. Przy starcie, po punkcie przywracania, aplikacja przenosi jego `roles:`, `categories:` i `constants:` do `roles.yaml` z `ROLES_PATH`, `categories.yaml` z `CATEGORIES_PATH` i `constants.yaml` z `CONSTANTS_PATH`, razem z komentarzami. To samo robi z kopią przechowywaną w bazie danych przez [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE). Klucz jest przenoszony tylko wtedy, gdy żadne repozytorium go nie zawiera, a jego folder nie ma jeszcze pliku, który go podaje.
+
+To, czego nie da się przenieść, zostaje w `config.yaml` i jest z niego odczytywane do wersji 8.0, co zaznacza dziennik serwera: szablon ytt albo plik, którego aplikacja nie może zapisać, np. zamontowany z ConfigMap. Przenieś takie klucze ręcznie do własnych plików albo do repozytorium dla nich.
+
+`CONFIG_PATH` i `ENABLE_CONFIG_IN_DATABASE` zapisują przy starcie ostrzeżenie, dopóki są ustawione, tak samo jak każde wywołanie `PUT /api/v2/settings/importConfig` i `PUT /api/v2/settings/exportConfig`. Ustawienia > Ogólne nie mają już karty **Konfiguracja**: **Config seed file** jest na karcie **Serwer**, od której strona się otwiera.
 
 ---
 
