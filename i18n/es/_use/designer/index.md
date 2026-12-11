@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c97b0ae2d51c355b2187963115d4f46d5c0a7126
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Diseñador
@@ -55,7 +55,7 @@ Desde la 7.9.0 el explorador de archivos de cada sección funciona igual, con lo
 | **Buscar** | La lupa abre un cuadro que filtra los archivos por nombre |
 | **Nueva carpeta**, **Nuevo archivo** | Una carpeta o un archivo en la ruta que escribes. En Formularios, Categorías, Constantes, Playbooks, Archivos de variables y Flujos de trabajo; en Playbooks y Flujos de trabajo con varios lugares (archivos locales, repositorios) el diálogo también pregunta dónde va |
 
-El archivo en el que se hace clic es el que abre el editor, y un archivo se elimina con la **×** roja de su fila, tras una pregunta que lo nombra. Una carpeta se conserva cuando se guarda un archivo en ella. Los Inventarios listan cada inventario con sus archivos `group_vars` y `host_vars`, y los Entornos de ejecución cada definición, con **Nuevo entorno de ejecución** en la cabecera.
+El archivo en el que se hace clic es el que abre el editor, y un archivo se elimina con la **×** roja de su fila, tras una pregunta que lo nombra. Una carpeta se conserva cuando se guarda un archivo en ella. Un archivo nuevo aparece al momento en el explorador y se escribe con **Guardar**; su **×** roja o **Revertir** lo descarta. Guardar sobre un archivo cambiado entretanto, en otra pestaña o por un pull, se rechaza: recárguelo antes. Los Inventarios listan cada inventario con sus archivos `group_vars` y `host_vars`, y los Entornos de ejecución cada definición, con **Nuevo entorno de ejecución** en la cabecera.
 
 El cuadro de búsqueda de la línea del título busca un texto en el YAML abierto: marca cada lugar donde aparece. Funciona en la pestaña **YAML**, una vez que el bloqueo del diseñador es tuyo.
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c97b0ae2d51c355b2187963115d4f46d5c0a7126
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Projektant
@@ -55,7 +55,7 @@ Od wersji 7.9.0 eksplorator plików każdej sekcji działa tak samo, z tymi samy
 | **Szukaj** | Lupa otwiera pole, które filtruje pliki po nazwie |
 | **Nowy folder**, **Nowy plik** | Folder lub plik pod wpisaną ścieżką. W sekcjach Formularze, Kategorie, Stałe, Playbooki, Pliki zmiennych i Przepływy pracy; w Playbookach i Przepływach pracy z kilkoma miejscami (pliki lokalne, repozytoria) okno pyta też, gdzie ma trafić |
 
-Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska wykonawcze każdą definicję, z przyciskiem **Nowe środowisko wykonawcze** w nagłówku.
+Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Nowy plik pojawia się od razu w eksploratorze i jest zapisywany przez **Zapisz**; jego czerwony **×** lub **Przywróć ostatni zapisany stan** go odrzuca. Zapis pliku zmienionego w międzyczasie, w innej karcie lub przez pull, jest odrzucany: najpierw go przeładuj. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska wykonawcze każdą definicję, z przyciskiem **Nowe środowisko wykonawcze** w nagłówku.
 
 Pole wyszukiwania w wierszu tytułu znajduje tekst w otwartym YAML: zaznacza każde miejsce, w którym się pojawia. Działa na karcie **YAML**, gdy blokada projektanta należy do ciebie.
 

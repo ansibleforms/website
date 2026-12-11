@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c97b0ae2d51c355b2187963115d4f46d5c0a7126
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Ontwerper
@@ -55,7 +55,7 @@ Vanaf 7.9.0 werkt de bestandsverkenner van elke sectie op dezelfde manier, met d
 | **Zoeken** | Het vergrootglas opent een vak dat de bestanden op naam filtert |
 | **Nieuwe map**, **Nieuw bestand** | Een map of een bestand op het pad dat je typt. In Formulieren, Categorieën, Constanten, Playbooks, Variabelenbestanden en Workflows; in Playbooks en Workflows met meerdere plaatsen (lokale bestanden, repositories) vraagt het dialoogvenster ook waar het heen gaat |
 
-Het bestand waarop je klikt, opent in de editor, en een bestand wordt verwijderd met de rode **×** op zijn rij, na een vraag met zijn naam. Een map blijft bestaan zodra er een bestand in is opgeslagen. Inventarissen toont elke inventaris met zijn bestanden in `group_vars` en `host_vars`, en Uitvoeringsomgevingen elke definitie, met **Nieuwe uitvoeringsomgeving** in de kop.
+Het bestand waarop je klikt, opent in de editor, en een bestand wordt verwijderd met de rode **×** op zijn rij, na een vraag met zijn naam. Een map blijft bestaan zodra er een bestand in is opgeslagen. Een nieuw bestand verschijnt meteen in de verkenner en wordt geschreven met **Opslaan**; zijn rode **×** of **Terugzetten** verwerpt het. Opslaan over een bestand dat intussen veranderde, in een ander tabblad of door een pull, wordt geweigerd: laad het eerst opnieuw. Inventarissen toont elke inventaris met zijn bestanden in `group_vars` en `host_vars`, en Uitvoeringsomgevingen elke definitie, met **Nieuwe uitvoeringsomgeving** in de kop.
 
 Het zoekvak op de titelregel vindt een tekst in de YAML die open is: het markeert elke plek waar die voorkomt. Het werkt op het tabblad **YAML**, zodra de vergrendeling van de ontwerper van jou is.
 

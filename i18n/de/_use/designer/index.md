@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c97b0ae2d51c355b2187963115d4f46d5c0a7126
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Designer
@@ -55,7 +55,7 @@ Ab 7.9.0 funktioniert der Datei-Explorer jedes Bereichs gleich, mit denselben Sc
 | **Suchen** | Die Lupe öffnet ein Feld, das die Dateien nach Namen filtert |
 | **Neuer Ordner**, **Neue Datei** | Ein Ordner oder eine Datei unter dem Pfad, den Sie eingeben. In Formulare, Kategorien, Konstanten, Playbooks, Variablendateien und Workflows; in Playbooks und Workflows mit mehreren Orten (lokale Dateien, Repositories) fragt der Dialog auch, wohin es geht |
 
-Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die Ausführungsumgebungen jede Definition, mit **Neue Ausführungsumgebung** in der Kopfzeile.
+Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Eine neue Datei erscheint sofort im Explorer und wird mit **Speichern** geschrieben; ihr rotes **×** oder **Zurücksetzen** verwirft sie. Das Speichern über eine inzwischen geänderte Datei, in einem anderen Tab oder durch einen Pull, wird abgelehnt: zuerst neu laden. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die Ausführungsumgebungen jede Definition, mit **Neue Ausführungsumgebung** in der Kopfzeile.
 
 Das Suchfeld in der Titelzeile findet einen Text im geöffneten YAML: Es markiert jede Stelle, an der er vorkommt. Es funktioniert im Tab **YAML**, sobald Sie die Designer-Sperre haben.
 

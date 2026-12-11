@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c97b0ae2d51c355b2187963115d4f46d5c0a7126
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Dissenyador
@@ -55,7 +55,7 @@ Des de la 7.9.0 l'explorador de fitxers de cada secció funciona igual, amb els 
 | **Cerca** | La lupa obre un quadre que filtra els fitxers pel nom |
 | **Carpeta nova**, **Fitxer nou** | Una carpeta o un fitxer al camí que escriguis. A Formularis, Categories, Constants, Playbooks, Fitxers de variables i Fluxos de treball; a Playbooks i Fluxos de treball amb diversos llocs (fitxers locals, repositoris) el diàleg també pregunta on va |
 
-El fitxer clicat és el que obre l'editor, i un fitxer se suprimeix amb la **×** vermella de la seva fila, després d'una pregunta que el nomena. Una carpeta es conserva un cop s'hi desa un fitxer. Els Inventaris llisten cada inventari amb els seus fitxers `group_vars` i `host_vars`, i els Entorns d'execució cada definició, amb **Nou entorn d'execució** a la capçalera.
+El fitxer clicat és el que obre l'editor, i un fitxer se suprimeix amb la **×** vermella de la seva fila, després d'una pregunta que el nomena. Una carpeta es conserva un cop s'hi desa un fitxer. Un fitxer nou apareix al moment a l'explorador i s'escriu amb **Desa**; la seva **×** vermella o **Reverteix** el descarta. Desar sobre un fitxer canviat mentrestant, en una altra pestanya o per un pull, es rebutja: torneu-lo a carregar abans. Els Inventaris llisten cada inventari amb els seus fitxers `group_vars` i `host_vars`, i els Entorns d'execució cada definició, amb **Nou entorn d'execució** a la capçalera.
 
 El quadre de cerca de la línia del títol troba un text al YAML que està obert: marca tots els llocs on apareix. Funciona a la pestanya **YAML**, un cop tens el bloqueig del dissenyador.
 

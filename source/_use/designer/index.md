@@ -54,7 +54,7 @@ From 7.9.0 every section's file explorer works the same way, with the same butto
 | **Search** | The magnifying glass opens a box that filters the files by name |
 | **New folder**, **New file** | A folder or a file at the path you type. In Forms, Categories, Constants, Playbooks, Vars files and Workflows; in Playbooks and Workflows with several places (local files, repositories) the dialog also asks where it goes |
 
-The file clicked is the one the editor opens, and a file is deleted with the red **×** on its row, after a question naming it. A folder is kept once a file is saved in it. The Inventories list each inventory with its `group_vars` and `host_vars` files, and the Execution environments each definition, with **New execution environment** in the header.
+The file clicked is the one the editor opens, and a file is deleted with the red **×** on its row, after a question naming it. A folder is kept once a file is saved in it. A new file shows in the explorer at once and is written by **Save**; its red **×** or **Revert** drops it. A save over a file changed meanwhile, in another tab or by a pull, is refused: reload it first. The Inventories list each inventory with its `group_vars` and `host_vars` files, and the Execution environments each definition, with **New execution environment** in the header.
 
 The search box on the title line finds a text in the YAML that is open: it marks every place it appears. It works on the **YAML** tab, once the designer lock is yours.
 
