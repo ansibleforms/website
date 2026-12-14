@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 96cbfeb789c2604b2cc775d839be13738f3d387a
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Amministrazione
@@ -87,7 +87,7 @@ Come appare l'istanza per tutti, e i messaggi che mostra.
 
 | Pagina | A cosa serve |
 |---|---|
-| **Valori predefiniti** | Il tema, la lingua, la vista dei moduli, il fuso orario e il formato della data degli utenti che non ne hanno scelto nessuno. Vedi [Valori predefiniti](../appearance/defaults.html). |
+| **Valori predefiniti** | Il tema, la lingua, la vista dei moduli, il fuso orario, il formato della data e la larghezza del menu degli utenti che non ne hanno scelto nessuno. Vedi [Valori predefiniti](../appearance/defaults.html). |
 | **Nome** | Il nome nella scheda del browser e nella pagina di accesso. Vedi [Nome](../appearance/name.html). |
 | **Logo** | Il tuo logo nell'intestazione. Vedi [Logo](../appearance/logo.html). |
 | **Icona** | La tua icona nella scheda del browser. Vedi [Icona](../appearance/icon.html). |
@@ -126,7 +126,7 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 | **Archivi di segreti** | HashiCorp Vault e CyberArk, da cui si possono leggere le credenziali. Vedi [Archivi di segreti](../secret-stores/). |
 | **Database** | I database che i moduli interrogano, ognuno con la sua credenziale. Vedi [Database](../databases.html). |
 | **Runner** | Dove girano i job: runner AnsibleForms per i playbook, e AWX e simili per i template. Vedi [Runner](../runners.html). |
-| **Builder** | I builder che costruiscono le immagini degli ambienti di esecuzione, dalla 7.9.0. Vedi [Il builder RTE](../rte/builder.html). |
+| **Builder** | I builder che costruiscono le immagini degli ambienti di esecuzione, dalla 7.9.0. Vedi [Il builder RTE](../rte/builder.html). La scheda **Impostazioni** di ogni builder imposta il suo **Build simultanee max**. |
 | **SSH** | La coppia di chiavi con cui l'app si collega a git, e gli host conosciuti. Vedi [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifiche** | Server SMTP, Slack, Microsoft Teams, Telegram e webhook. Vedi [Canali di notifica](../notification-channels.html). |
 | **Assistente chat** | Il fornitore di IA dell'assistente chat. Vedi [Assistente chat](../chat/). |

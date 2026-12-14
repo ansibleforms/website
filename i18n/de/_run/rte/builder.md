@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Ausführungsumgebungen
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # Der RTE-Builder
@@ -22,6 +22,8 @@ Den Builder betreiben, der die Ausführungsumgebungen des Designers baut
 Der RTE-Builder ist ein kleines eigenes Produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), mit jedem AnsibleForms-Release in derselben Version veröffentlicht. Er wird wie ein Runner unter **Einstellungen > Verbindungen > Builder** hinzugefügt und verbindet sich mit Name und Token zum Controller. Wenn jemand eine Ausführungsumgebung baut, schreibt der Controller ihr Dockerfile und übergibt den Build einem Builder, der online ist, mit dem Registry-Login und dem Signaturschlüssel für diesen Builder versiegelt. Der Builder baut sein Image mit BuildKit, pusht es, signiert es auf Wunsch und streamt das Log des Builds als Job auf die Seite **Jobs** zurück.
 
 Er pusht in die Registry, die die Ausführungsumgebung nennt, eine aus [Verbindungen > Registries](../registries.html), mit der Adresse dieser Registry und dem Login ihrer Anmeldedaten. Mit ausgeschalteter **TLS-Prüfung** der Registry pusht und signiert er, ohne das Zertifikat der Registry zu prüfen, für ein selbstsigniertes.
+
+Standardmäßig führt er einen Build nach dem anderen aus; die übrigen warten als laufende Jobs auf einen freien Platz und schlagen nach `RTE_QUEUE_MINUTES` (standardmäßig 60) fehl. Für parallele Builds fügen Sie Builder hinzu, oder erhöhen Sie **Max. gleichzeitige Builds** im Tab **Einstellungen** des Builders (Verbindungen > Builder > der Builder), auf einem Host mit genug CPU, Speicher und Platte: Jeder Build lädt seine Basis-Images und installiert seine Collections und Pakete, und die andere Architektur läuft unter QEMU, viel langsamer. Das Feld zeigt 1, oder das eigene `BUILDER_MAX_JOBS` des Builders, wenn er eines setzt; eine dort gespeicherte Zahl hat Vorrang vor `BUILDER_MAX_JOBS` und erreicht den Builder sofort, ohne Neustart.
 
 Ein Builder braucht einen Controller mit Ausführungsumgebungen, AnsibleForms 7.9.0 oder neuer. Er liest weder die Datenbank noch die Repositories des Controllers und führt kein Playbook aus.
 
@@ -50,6 +52,8 @@ Der Controller lässt einen Builder auf einem von drei Wegen zu, wie einen [Runn
 | Zuerst hinzugefügt | Öffnen Sie **Einstellungen > Verbindungen > Builder** und klicken Sie auf **Neu**: Geben Sie einen Namen und RTE-Token-Anmeldedaten an (**Anmeldedaten hinzufügen** unter der Liste legt sie an, mit einem Token von mindestens 16 Zeichen). Starten Sie den Builder mit diesem Namen als `RTE_NAME` und dem Token der Anmeldedaten als `RTE_TOKEN`: Er verbindet sich sofort |
 | Von einem Admin freigegeben | Mit einem Namen und einem eigenen Token gestartet, bittet der Builder um Beitritt und wartet. Ein Admin gibt ihn im Hinweis über der Liste unter **Builder** frei, nachdem er geprüft hat, dass der angezeigte Fingerabdruck der vom Installationsprogramm ausgegebene ist |
 | Mit einem Beitrittstoken | Ein [Beitrittstoken](../runners/list.html#join-tokens), erstellt mit `POST /api/v2/runner/jointoken` (`maxUses: 1` für einen Builder), als `RTE_JOIN_TOKEN` übergeben: Es gibt den Builder beim ersten Mal frei. Danach meldet er sich mit seinem eigenen `RTE_TOKEN` an |
+
+Ab 7.12.0 zählen die Builder, die auf Freigabe warten, auch in der [Glocke](../jobs/#the-bell) im Kopfbereich, für die Benutzer, die sie sehen können.
 
 Einmal freigegeben, meldet sich der Builder mit seinem eigenen `RTE_TOKEN` an, das der Controller in seinen Anmeldedaten aufbewahrt: Bewahren Sie dieses Token beim Builder auf.
 
@@ -143,6 +147,7 @@ Jede Einstellung ist eine Umgebungsvariable des Builder-Containers; nur die erst
 | `BUILDKIT_HOST` | Ein anderes BuildKit zum Bauen; leer: sein eigenes rootless BuildKit |
 | `BUILDKIT_SNAPSHOTTER` | Nur unter rootless Podman: der Snapshotter seines buildkitd (`overlayfs`), `native` oder `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Sein Spool, die Dateien seiner Builds und der Cache von BuildKit (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | Wie viele Builds er gleichzeitig ausführt (1), solange **Max. gleichzeitige Builds** auf seiner Seite unverändert bleibt |
 | `HTTPS_PROXY`, `NO_PROXY` | Der Proxy, über den er sich zum Controller verbindet |
 | `PORT` | Sein `/live` und `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (Standard), `warning` oder `error` |
@@ -160,6 +165,7 @@ Das Log des Builders sagt, warum er nicht starten oder beitreten kann; die Fehle
 | Eine Verbindung mit 401 abgewiesen | Sein `RTE_NAME` oder `RTE_TOKEN` ist nicht der Name des Builders und das Token seiner Anmeldedaten, oder das Beitrittstoken ist aufgebraucht, abgelaufen oder widerrufen |
 | Eine Verbindung mit 409 abgewiesen | Ein Runner, kein Builder, trägt seinen Namen: Setzen Sie einen anderen `RTE_NAME` |
 | `waiting for an admin to approve it` | Geben Sie ihn unter **Einstellungen > Verbindungen > Builder** frei |
+| Ein Build wartet mit `Waiting for a free slot` | Der Builder führt so viele Builds aus, wie er darf: erhöhen Sie **Max. gleichzeitige Builds** im Tab **Einstellungen**, oder fügen Sie einen Builder hinzu |
 | Ein Push meldet `unauthorized` | Benutzer, Passwort oder Token der Anmeldedaten der Registry: **Verbindung testen** auf der Registry prüft sie |
 | Ein Push meldet `x509: certificate signed by unknown authority` | Die Registry hat ein selbstsigniertes Zertifikat: Schalten Sie ihre **TLS-Prüfung** aus |
 | `server gave HTTP response to HTTPS client` | Die Registry antwortet über reines http: Eine Registry wird nur über https erreicht |

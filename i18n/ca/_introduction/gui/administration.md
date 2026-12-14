@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 96cbfeb789c2604b2cc775d839be13738f3d387a
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Administració
@@ -87,7 +87,7 @@ Com es veu la instància per a tothom, i els missatges que mostra.
 
 | Pàgina | Per a què serveix |
 |---|---|
-| **Valors predeterminats** | El tema, l'idioma, la vista de formularis, la zona horària i el format de data dels usuaris que no n'han triat cap. Consulta [Valors predeterminats](../appearance/defaults.html). |
+| **Valors predeterminats** | El tema, l'idioma, la vista de formularis, la zona horària, el format de data i l'amplada del menú dels usuaris que no n'han triat cap. Consulta [Valors predeterminats](../appearance/defaults.html). |
 | **Nom** | El nom a la pestanya del navegador i a la pàgina d'inici de sessió. Consulta [Nom](../appearance/name.html). |
 | **Logotip** | El teu propi logotip a la capçalera. Consulta [Logotip](../appearance/logo.html). |
 | **Icona** | La teva pròpia icona a la pestanya del navegador. Consulta [Icona](../appearance/icon.html). |
@@ -126,7 +126,7 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 | **Magatzems de secrets** | HashiCorp Vault i CyberArk, d'on es poden llegir les credencials. Consulta [Magatzems de secrets](../secret-stores/). |
 | **Bases de dades** | Les bases de dades que consulten els formularis, cadascuna amb la seva credencial. Consulta [Bases de dades](../databases.html). |
 | **Runners** | On s'executen les tasques: runners d'AnsibleForms per als playbooks, i AWX i similars per a les plantilles. Consulta [Runners](../runners.html). |
-| **Builders** | Els builders que construeixen les imatges dels entorns d'execució, des de la 7.9.0. Consulta [El builder RTE](../rte/builder.html). |
+| **Builders** | Els builders que construeixen les imatges dels entorns d'execució, des de la 7.9.0. Consulta [El builder RTE](../rte/builder.html). La pestanya **Configuració** de cada builder en defineix el **Màxim de compilacions simultànies**. |
 | **SSH** | El parell de claus amb què l'aplicació es connecta a git, i els amfitrions coneguts. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificacions** | Servidors SMTP, Slack, Microsoft Teams, Telegram i webhooks. Consulta [Canals de notificació](../notification-channels.html). |
 | **Assistent de xat** | El proveïdor d'IA de l'assistent de xat. Consulta [Assistent de xat](../chat/). |

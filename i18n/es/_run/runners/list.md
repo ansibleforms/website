@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 9f6a3cdf6969efc5281815990e6800f8ccefbede
+translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
 ---
 
 # Añadir un runner
@@ -88,7 +88,7 @@ Un runner con el nombre de uno que el controlador ya conoce, pero con otro token
 
 ## Aprobar un runner
 
-Los runners pendientes de aprobación salen de la lista de **Conexiones > Runners** y pasan a un aviso naranja encima de ella, como **2 Runners esperan aprobación**, con una línea por runner: su nombre, host, dirección IP, modo, dirección y huella. La campana de la cabecera los cuenta, para los usuarios que pueden ver los runners (consulta [la campana](../jobs/#the-jobs-page)). Un clic en el aviso abre el diálogo **Revisar aprobación** para cada runner por turnos; un clic en un nombre abre solo ese. Su página muestra los mismos datos en un recuadro amarillo, **Este runner ha pedido unirse**. Comprueba que es uno que arrancaste tú antes de aprobarlo:
+Los runners pendientes de aprobación salen de la lista de **Conexiones > Runners** y pasan a un aviso naranja encima de ella, como **2 Runners esperan aprobación**, con una línea por runner: su nombre, host, dirección IP, modo, dirección y huella. La campana de la cabecera los cuenta, para los usuarios que pueden ver los runners (consulta [la campana](../jobs/#the-bell)). Un clic en el aviso abre el diálogo **Revisar aprobación** para cada runner por turnos; un clic en un nombre abre solo ese. Su página muestra los mismos datos en un recuadro amarillo, **Este runner ha pedido unirse**. Comprueba que es uno que arrancaste tú antes de aprobarlo:
 
 | Campo | Qué muestra |
 |---|---|

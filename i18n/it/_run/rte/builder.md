@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Ambienti di esecuzione
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # Il builder RTE
@@ -22,6 +22,8 @@ Esegui il builder che costruisce gli ambienti di esecuzione del Designer
 Il builder RTE è un piccolo prodotto a sé, [ansibleforms/builder](https://github.com/ansibleforms/builder), rilasciato con ogni release di AnsibleForms alla stessa versione. Si aggiunge come un runner, in **Impostazioni > Connessioni > Builder**, e chiama il controller con il suo nome e il suo token. Quando qualcuno costruisce un ambiente di esecuzione, il controller ne scrive il Dockerfile e affida la build a un builder online, con il login del registro e la chiave di firma sigillati per quel builder. Il builder costruisce l'immagine con BuildKit, la invia, la firma se richiesto, e rimanda il log della build come job nella pagina **Job**.
 
 Invia l'immagine al registro che l'ambiente di esecuzione nomina, uno di [Connessioni > Registri](../registries.html), con l'indirizzo di quel registro e il login della sua credenziale. Con la **Verifica TLS** del registro disattivata, invia e firma senza verificare il certificato del registro, per uno autofirmato.
+
+Per impostazione predefinita esegue una build alla volta; le altre attendono un posto libero come job in esecuzione, e falliscono dopo `RTE_QUEUE_MINUTES` (60 per impostazione predefinita). Per costruire in parallelo, aggiungi builder, o alza **Build simultanee max** nella scheda **Impostazioni** del builder (Connessioni > Builder > il builder), su un host con CPU, memoria e disco sufficienti: ogni build scarica le sue immagini di base e installa le sue collection e i suoi pacchetti, e l'altra architettura gira sotto QEMU, molto più lenta. Il campo mostra 1, o il `BUILDER_MAX_JOBS` proprio del builder quando ne imposta uno; un numero salvato lì prevale su `BUILDER_MAX_JOBS` e raggiunge subito il builder, senza riavvio.
 
 Un builder richiede un controller con gli ambienti di esecuzione, AnsibleForms 7.9.0 o successivo. Non legge mai il database del controller né i suoi repository, e non esegue nessun playbook.
 
@@ -50,6 +52,8 @@ Il controller accetta un builder in uno di tre modi, come fa con un [Runner](../
 | Aggiunto prima | Apri **Impostazioni > Connessioni > Builder** e fai clic su **Nuovo**: dagli un nome e una credenziale token RTE (**Aggiungi credenziale** sotto l'elenco ne crea una, con un token di almeno 16 caratteri). Avvia il builder con quel nome come `RTE_NAME` e il token della credenziale come `RTE_TOKEN`: si connette subito |
 | Approvato da un admin | Avviato con un nome e un token propri, il builder chiede di unirsi e attende. Un admin lo approva nell'avviso sopra l'elenco in **Builder**, dopo aver verificato che l'impronta mostrata sia quella stampata dall'installer |
 | Con un join token | Un [join token](../runners/list.html#join-tokens), creato con `POST /api/v2/runner/jointoken` (`maxUses: 1` per un solo builder), passato come `RTE_JOIN_TOKEN`: approva il builder la prima volta. Poi si autentica con il suo `RTE_TOKEN` |
+
+Dalla 7.12.0 i builder in attesa di approvazione contano anche nella [campanella](../jobs/#the-bell) dell'intestazione, per gli utenti che possono vederli.
 
 Una volta approvato, il builder si autentica con il suo `RTE_TOKEN`, che il controller conserva nella sua credenziale: tieni quel token con il builder.
 
@@ -143,6 +147,7 @@ Ogni impostazione è una variabile d'ambiente del container del builder; solo le
 | `BUILDKIT_HOST` | Un altro BuildKit con cui costruire; vuoto, il suo BuildKit rootless |
 | `BUILDKIT_SNAPSHOTTER` | Solo con Podman rootless: lo snapshotter del suo buildkitd (`overlayfs`), `native` o `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Il suo spool, i file delle sue build e la cache di BuildKit (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | Quante build esegue insieme (1), finché **Build simultanee max** della sua pagina resta invariato |
 | `HTTPS_PROXY`, `NO_PROXY` | Il proxy attraverso cui chiama il controller |
 | `PORT` | I suoi `/live` e `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (predefinito), `warning` o `error` |
@@ -160,6 +165,7 @@ Il log del builder dice perché non può avviarsi o unirsi; gli errori di una bu
 | Una chiamata rifiutata con 401 | Il suo `RTE_NAME` o `RTE_TOKEN` non sono il nome del builder e il token della sua credenziale, o il join token è esaurito, scaduto o revocato |
 | Una chiamata rifiutata con 409 | Un runner, non un builder, ha il suo nome: imposta un altro `RTE_NAME` |
 | `waiting for an admin to approve it` | Approvalo in **Impostazioni > Connessioni > Builder** |
+| Una build attende con `Waiting for a free slot` | Il builder esegue tutte le build che può: alza **Build simultanee max** nella sua scheda **Impostazioni**, o aggiungi un builder |
 | Un push dice `unauthorized` | L'utente, la password o il token della credenziale del registro: **Testa connessione** sul registro li verifica |
 | Un push dice `x509: certificate signed by unknown authority` | Il registro ha un certificato autofirmato: disattiva la sua **Verifica TLS** |
 | `server gave HTTP response to HTTPS client` | Il registro risponde in http semplice: un registro si raggiunge solo in https |

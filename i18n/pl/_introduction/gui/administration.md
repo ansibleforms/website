@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 96cbfeb789c2604b2cc775d839be13738f3d387a
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Administracja
@@ -87,7 +87,7 @@ Jak instancja wygląda dla wszystkich i jakie komunikaty wyświetla.
 
 | Strona | Do czego służy |
 |---|---|
-| **Wartości domyślne** | Motyw, język, widok formularzy, strefa czasowa i format daty użytkowników, którzy niczego nie wybrali. Zobacz [Wartości domyślne](../appearance/defaults.html). |
+| **Wartości domyślne** | Motyw, język, widok formularzy, strefa czasowa, format daty i szerokość menu użytkowników, którzy niczego nie wybrali. Zobacz [Wartości domyślne](../appearance/defaults.html). |
 | **Nazwa** | Nazwa na karcie przeglądarki i na stronie logowania. Zobacz [Nazwa](../appearance/name.html). |
 | **Logo** | Twoje własne logo w nagłówku. Zobacz [Logo](../appearance/logo.html). |
 | **Ikona** | Twoja własna ikona na karcie przeglądarki. Zobacz [Ikona](../appearance/icon.html). |
@@ -126,7 +126,7 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | **Magazyny sekretów** | HashiCorp Vault i CyberArk, z których można odczytywać poświadczenia. Zobacz [Magazyny sekretów](../secret-stores/). |
 | **Bazy danych** | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem. Zobacz [Bazy danych](../databases.html). |
 | **Runnery** | Miejsca, w których działają zadania: runnery AnsibleForms dla playbooków oraz AWX i podobne dla szablonów. Zobacz [Runnery](../runners.html). |
-| **Buildery** | Buildery, które budują obrazy środowisk wykonawczych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). |
+| **Buildery** | Buildery, które budują obrazy środowisk wykonawczych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). Karta **Ustawienia** każdego buildera ustawia jego **Maks. równoczesnych buildów**. |
 | **SSH** | Para kluczy, którą aplikacja łączy się z git, oraz znane hosty. Zobacz [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Powiadomienia** | Serwery SMTP, Slack, Microsoft Teams, Telegram i webhooki. Zobacz [Kanały powiadomień](../notification-channels.html). |
 | **Asystent czatu** | Dostawca AI asystenta czatu. Zobacz [Asystent czatu](../chat/). |

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 96cbfeb789c2604b2cc775d839be13738f3d387a
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Administration
@@ -87,7 +87,7 @@ Wie die Instanz für alle aussieht, und die Meldungen, die sie zeigt.
 
 | Seite | Wofür sie da ist |
 |---|---|
-| **Standardwerte** | Theme, Sprache, Formularansicht, Zeitzone und Datumsformat für Benutzer, die keine gewählt haben. Siehe [Standardwerte](../appearance/defaults.html). |
+| **Standardwerte** | Theme, Sprache, Formularansicht, Zeitzone, Datumsformat und Menübreite für Benutzer, die keine gewählt haben. Siehe [Standardwerte](../appearance/defaults.html). |
 | **Name** | Der Name im Browser-Tab und auf der Anmeldeseite. Siehe [Name](../appearance/name.html). |
 | **Logo** | Ihr eigenes Logo in der Kopfzeile. Siehe [Logo](../appearance/logo.html). |
 | **Symbol** | Ihr eigenes Symbol im Browser-Tab. Siehe [Symbol](../appearance/icon.html). |
@@ -126,7 +126,7 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | **Secret Stores** | HashiCorp Vault und CyberArk, aus denen sich Anmeldedaten lesen lassen. Siehe [Secret Stores](../secret-stores/). |
 | **Datenbanken** | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten. Siehe [Datenbanken](../databases.html). |
 | **Runner** | Wo Jobs laufen: AnsibleForms-Runner für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
-| **Builder** | Die Builder, die die Images der Ausführungsumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). |
+| **Builder** | Die Builder, die die Images der Ausführungsumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). Der Tab **Einstellungen** jedes Builders legt seine **Max. gleichzeitige Builds** fest. |
 | **SSH** | Das Schlüsselpaar, mit dem sich die App mit Git verbindet, und die bekannten Hosts. Siehe [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Benachrichtigungen** | SMTP-Server, Slack, Microsoft Teams, Telegram und Webhooks. Siehe [Benachrichtigungskanäle](../notification-channels.html). |
 | **Chat-Assistent** | Der KI-Anbieter des Chat-Assistenten. Siehe [Chat-Assistent](../chat/). |

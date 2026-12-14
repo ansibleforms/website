@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 844baf8525256108bf6c16393325333b4018fd98
+translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
 ---
 
 # Configuració a git
@@ -196,6 +196,7 @@ controller_defaults:
   default_theme: dark
   default_theme_color: "#198754"
   default_forms_view: tiles
+  default_menu_width: 21
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_language: fr

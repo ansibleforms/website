@@ -6,7 +6,7 @@ description: Votre compte, vos préférences, votre mot de passe, vos autorisati
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # Votre profil
@@ -49,7 +49,7 @@ Chaque sujet est décrit sur sa propre page :
 | Page | Contenu |
 |---|---|
 | [Compte](account.html) | Avec quel compte vous êtes connecté |
-| [Préférences](preferences.html) | Langue, thème, fuseau horaire, format de date et notifications de bureau |
+| [Préférences](preferences.html) | Langue, thème, dates, largeur du menu et notifications de bureau |
 | [Mot de passe](password.html) | Changer le mot de passe d'un compte local |
 | [Autorisations](permissions.html) | Ce que vos rôles vous permettent de faire |
 | [Jetons d'API](api-token.html) | Créer un jeton pour les scripts et les agents IA |

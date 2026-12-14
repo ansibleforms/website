@@ -3,7 +3,7 @@ layout: default
 title: 拉取更改
 parent: Git 仓库
 nav_order: 3
-translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
+translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
 ---
 
 # 拉取更改
@@ -28,6 +28,8 @@ translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 | 设置页面 | 行菜单中的**拉取**，或列表上方的**全部拉取**（从 7.7.0 起，旁边的**全部推送**会推送每个有尚未推送更改的仓库） |
 | 设计器 | **加载（仓库）**，即表单、类别和常量的重新加载按钮，它会拉取表单仓库并重新加载设计器；获取设计器锁时也会先拉取所有表单仓库 |
 | API | `POST /api/v2/repository/<name>/pull` （ `showSettings` 或 `showConnectionsSettings` ）或 `POST /api/v2/forms-repos/pull/<name>` （见下文） |
+
+从 7.12.0 起，最近一次拉取失败的仓库会计入标题栏中的[铃铛](../jobs/#the-bell)，直到某次拉取成功。
 
 ### 从流水线或 webhook 拉取
 

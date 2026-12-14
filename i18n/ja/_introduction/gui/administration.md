@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 96cbfeb789c2604b2cc775d839be13738f3d387a
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # 管理
@@ -87,7 +87,7 @@ translated_from: 96cbfeb789c2604b2cc775d839be13738f3d387a
 
 | ページ | 用途 |
 |---|---|
-| **既定値** | 何も選んでいないユーザーのテーマ、言語、フォームの表示、タイムゾーン、日付の形式。 [既定値](../appearance/defaults.html) を参照してください。 |
+| **既定値** | 何も選んでいないユーザーのテーマ、言語、フォームの表示、タイムゾーン、日付の形式、メニュー幅。 [既定値](../appearance/defaults.html) を参照してください。 |
 | **名前** | ブラウザーのタブとサインインページに表示される名前。 [名前](../appearance/name.html) を参照してください。 |
 | **ロゴ** | ヘッダーに表示する独自のロゴ。 [ロゴ](../appearance/logo.html) を参照してください。 |
 | **アイコン** | ブラウザーのタブに表示する独自のアイコン。 [アイコン](../appearance/icon.html) を参照してください。 |
@@ -126,7 +126,7 @@ AnsibleForms が接続するシステムと、それらにログインするた�
 | **シークレットストア** | 認証情報を読み取れる HashiCorp Vault と CyberArk。 [シークレットストア](../secret-stores/) を参照してください。 |
 | **データベース** | フォームが照会するデータベースと、それぞれの認証情報。 [データベース](../databases.html) を参照してください。 |
 | **ランナー** | ジョブの実行場所。プレイブック用の AnsibleForms ランナーと、テンプレート用の AWX などです。 [ランナー](../runners.html) を参照してください。 |
-| **ビルダー** | 実行環境のイメージをビルドするビルダー (7.9.0 以降)。 [RTE ビルダー](../rte/builder.html) を参照してください。 |
+| **ビルダー** | 実行環境のイメージをビルドするビルダー (7.9.0 以降)。 [RTE ビルダー](../rte/builder.html) を参照してください。 各ビルダーの **設定** タブで **最大同時ビルド数** を設定します。 |
 | **SSH** | アプリが Git に接続するときに使う鍵ペアと、既知のホスト。 [SSH](../repositories/authentication.html#ssh-with-the-generated-key) を参照してください。 |
 | **通知** | SMTP サーバー、Slack、Microsoft Teams、Telegram、Webhook。 [通知チャネル](../notification-channels.html) を参照してください。 |
 | **チャットアシスタント** | チャットアシスタントの AI プロバイダー。 [チャットアシスタント](../chat/) を参照してください。 |

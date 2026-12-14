@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
+translated_from: 2e72f800f739898fd04235bb4a4d617de217479b
 ---
 
 # Uiterlijk
@@ -29,7 +29,7 @@ De pagina's van deze groep zijn **Standaardwaarden**, **Naam**, **Logo**, **Pict
 
 | Pagina | Wat er aan bod komt |
 |---|---|
-| [Standaardwaarden](appearance/defaults.html) | Het thema, de taal, de tijdzone en de datumnotatie voor gebruikers die zelf niets hebben gekozen |
+| [Standaardwaarden](appearance/defaults.html) | Thema, taal, datums en menubreedte voor wie zelf niets heeft gekozen |
 | [Naam](appearance/name.html) | De applicatienaam in het browsertabblad en op de aanmeldpagina |
 | [Logo](appearance/logo.html) | Je eigen logo in de kopbalk |
 | [Pictogram](appearance/icon.html) | Je eigen pictogram in het browsertabblad en in bladwijzers |

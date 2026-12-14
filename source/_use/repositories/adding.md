@@ -29,6 +29,8 @@ The list shows **Enabled** (from 7.9.0), the **Name**, **Branch**, **Head** (the
 | **Pull** | The last clone, pull or reset: **Running** while git works, then **Succeeded** or **Failed**; a dash before the first one |
 | **Push** | **Failed** when the last push failed; **Pending changes** when changes saved here, by the designer, are not pushed to the remote yet; **Succeeded** when nothing waits; a dash before the first push |
 
+From 7.12.0 a repository whose last pull or push failed also counts in the header's [bell](../jobs/#the-bell), until the next one succeeds.
+
 **Succeeded** in the Push column means only that nothing waits to be pushed: the remote may still hold newer commits that a pull brings in. The menu of each row holds these actions:
 
 | Action | What it does |

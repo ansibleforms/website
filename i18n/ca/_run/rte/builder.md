@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Entorns d'execució
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # El builder de l'RTE
@@ -22,6 +22,8 @@ Executa el builder que construeix els entorns d'execució del Dissenyador
 El builder de l'RTE és un petit producte propi, [ansibleforms/builder](https://github.com/ansibleforms/builder), publicat amb cada versió d'AnsibleForms i amb el mateix número. S'afegeix com un runner, a **Configuració > Connexions > Builders**, i truca al controlador amb el seu nom i el seu token. Quan algú construeix un entorn d'execució, el controlador n'escriu el Dockerfile i passa la compilació a un builder connectat, amb l'accés al registre i la clau de signatura segellats per a aquest builder. El builder construeix la imatge amb BuildKit, la puja, la signa si se li demana, i retorna el log de la compilació com una tasca a la pàgina **Tasques**.
 
 Puja la imatge al registre que nomena l'entorn d'execució, un de [Connexions > Registres](../registries.html), amb l'adreça d'aquest registre i l'accés de la seva credencial. Amb la **Comprovació TLS** del registre desactivada, puja i signa sense comprovar el certificat del registre, per a un d'autosignat.
+
+Per defecte executa una compilació alhora; les altres esperen com a feines en curs que s'alliberi un lloc, i fallen després de `RTE_QUEUE_MINUTES` (60 per defecte). Per compilar en paral·lel, afegeix builders, o augmenta **Màxim de compilacions simultànies** a la pestanya **Configuració** del builder (Connexions > Builders > el builder), en un host amb la CPU, la memòria i el disc que calen: cada compilació baixa les seves imatges base i instal·la les seves col·leccions i paquets, i l'altra arquitectura s'executa sota QEMU, molt més lenta. El camp mostra 1, o el `BUILDER_MAX_JOBS` propi del builder quan en defineix un; un nombre desat allà preval sobre `BUILDER_MAX_JOBS` i arriba al builder a l'instant, sense reiniciar-lo.
 
 Un builder necessita un controlador amb entorns d'execució, AnsibleForms 7.9.0 o posterior. Mai no llegeix la base de dades del controlador ni els seus repositoris, i no executa cap playbook.
 
@@ -50,6 +52,8 @@ El controlador admet un builder d'una d'aquestes tres maneres, com fa amb un [Ru
 | Afegit primer | Obre **Configuració > Connexions > Builders** i fes clic a **Nou**: dona-li un nom i una credencial de token RTE (**Afegeix una credencial** sota la llista en crea una, amb un token d'almenys 16 caràcters). Inicia el builder amb aquest nom com a `RTE_NAME` i el token de la credencial com a `RTE_TOKEN`: es connecta a l'instant |
 | Aprovat per un admin | Iniciat amb un nom i un token propis, el builder demana unir-se i espera. Un admin l'aprova a l'avís de sobre la llista a **Builders**, després de comprovar que l'empremta que s'hi mostra és la que va imprimir l'instal·lador |
 | Amb un token d'unió | Un [token d'unió](../runners/list.html#join-tokens), creat amb `POST /api/v2/runner/jointoken` (`maxUses: 1` per a un sol builder), donat com a `RTE_JOIN_TOKEN`: aprova el builder la primera vegada. Després inicia sessió amb el seu propi `RTE_TOKEN` |
+
+Des de la 7.12.0 els builders pendents d'aprovació també compten a la [campana](../jobs/#the-bell) de la capçalera, per als usuaris que els poden veure.
 
 Un cop aprovat, el builder inicia sessió amb el seu propi `RTE_TOKEN`, que el controlador guarda a la seva credencial: conserva aquest token amb el builder.
 
@@ -143,6 +147,7 @@ Cada ajust és una variable d'entorn del contenidor del builder; només les tres
 | `BUILDKIT_HOST` | Un altre BuildKit amb què construir; buit, el seu propi sense root |
 | `BUILDKIT_SNAPSHOTTER` | Només amb Podman sense root: el snapshotter del seu buildkitd (`overlayfs`), `native` o `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | El seu spool, els fitxers de les seves compilacions i la memòria cau de BuildKit (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | Quantes compilacions executa alhora (1), mentre **Màxim de compilacions simultànies** de la seva pàgina no es canviï |
 | `HTTPS_PROXY`, `NO_PROXY` | El proxy pel qual truca al controlador |
 | `PORT` | El seu `/live` i `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (per defecte), `warning` o `error` |
@@ -160,6 +165,7 @@ El log del builder diu per què no pot arrencar o unir-se; els errors d'una comp
 | Una trucada rebutjada amb 401 | El seu `RTE_NAME` o `RTE_TOKEN` no és el nom del builder i el token de la seva credencial, o el token d'unió s'ha esgotat, ha caducat o s'ha revocat |
 | Una trucada rebutjada amb 409 | Un runner, no un builder, té el seu nom: defineix un altre `RTE_NAME` |
 | `waiting for an admin to approve it` | Aprova'l a **Configuració > Connexions > Builders** |
+| Una compilació espera amb `Waiting for a free slot` | El builder executa totes les compilacions que pot: augmenta **Màxim de compilacions simultànies** a la seva pestanya **Configuració**, o afegeix un builder |
 | Una pujada diu `unauthorized` | L'usuari, la contrasenya o el token de la credencial del registre: **Prova la connexió** al registre els comprova |
 | Una pujada diu `x509: certificate signed by unknown authority` | El registre té un certificat autosignat: desactiva'n la **Comprovació TLS** |
 | `server gave HTTP response to HTTPS client` | El registre respon per http pla: a un registre només s'hi arriba per https |

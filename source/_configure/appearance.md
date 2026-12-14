@@ -28,7 +28,7 @@ The pages of this group are **Defaults**, **Name**, **Logo**, **Icon**, **Links*
 
 | Page | What it covers |
 |---|---|
-| [Defaults](appearance/defaults.html) | The theme, language, time zone and date format for users who chose none |
+| [Defaults](appearance/defaults.html) | The theme, language, dates and menu width for users who chose none |
 | [Name](appearance/name.html) | The application name in the browser tab and on the sign-in page |
 | [Logo](appearance/logo.html) | Your own logo in the header |
 | [Icon](appearance/icon.html) | Your own icon in the browser tab and in bookmarks |

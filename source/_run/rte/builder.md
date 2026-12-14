@@ -22,6 +22,8 @@ The RTE builder is a small product of its own, [ansibleforms/builder](https://gi
 
 It pushes to the registry the execution environment names, one of [Connections > Registries](../registries.html), with that registry's address and its credential's login. With the registry's **TLS check** off, it pushes and signs without checking the registry's certificate, for a self-signed one.
 
+It runs one build at a time by default; the others wait as running jobs for a free slot, and fail after `RTE_QUEUE_MINUTES` (60 by default). To build in parallel, add builders, or raise **Max concurrent builds** on the builder's **Settings** tab (Connections > Builders > the builder), on a host with the CPU, memory and disk for them: each build pulls its base images and installs its collections and packages, and the other architecture runs under QEMU, much slower. The field shows 1, or the builder's own `BUILDER_MAX_JOBS` when it sets one; a number saved there wins over `BUILDER_MAX_JOBS` and reaches the builder at once, without a restart.
+
 A builder needs a controller with execution environments, AnsibleForms 7.9.0 or later. It never reads the controller's database nor its repositories, and runs no playbook.
 
 ---
@@ -49,6 +51,8 @@ The controller lets a builder in one of three ways, as it does a [Runner](../run
 | Added first | Open **Settings > Connections > Builders** and click **New**: give it a name and an RTE token credential (**Add credential** under the list makes one, with a token of at least 16 characters). Start the builder with that name as `RTE_NAME` and the credential's token as `RTE_TOKEN`: it connects at once |
 | Approved by an admin | Started with a name and a token of its own, the builder asks to join and waits. An admin approves it in the notice above the list under **Builders**, after checking that the fingerprint shown is the one the installer printed |
 | With a join token | A [join token](../runners/list.html#join-tokens), made with `POST /api/v2/runner/jointoken` (`maxUses: 1` for one builder), given as `RTE_JOIN_TOKEN`: it approves the builder the first time. Then it signs in with its own `RTE_TOKEN` |
+
+From 7.12.0 the builders waiting for approval also count in the header's [bell](../jobs/#the-bell), for the users who can see them.
 
 Once approved, the builder signs in with its own `RTE_TOKEN`, which the controller keeps in its credential: keep that token with the builder.
 
@@ -142,6 +146,7 @@ Each setting is an environment variable of the builder's container; only the fir
 | `BUILDKIT_HOST` | Another BuildKit to build with; empty, its own rootless one |
 | `BUILDKIT_SNAPSHOTTER` | Under rootless Podman only: its buildkitd's snapshotter (`overlayfs`), `native` or `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Its spool, its builds' files and BuildKit's cache (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | How many builds it runs at once (1), while its page's **Max concurrent builds** is left unchanged |
 | `HTTPS_PROXY`, `NO_PROXY` | The proxy it dials the controller through |
 | `PORT` | Its `/live` and `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (default), `warning` or `error` |
@@ -159,6 +164,7 @@ The builder's log says why it cannot start or join; a build's own errors are in 
 | A dial refused with 401 | Its `RTE_NAME` or `RTE_TOKEN` is not the builder's name and its credential's token, or the join token is used up, expired or revoked |
 | A dial refused with 409 | A runner, not a builder, has its name: set another `RTE_NAME` |
 | `waiting for an admin to approve it` | Approve it in **Settings > Connections > Builders** |
+| A build waits with `Waiting for a free slot` | The builder runs as many builds as it may: raise **Max concurrent builds** on its **Settings** tab, or add a builder |
 | A push says `unauthorized` | The user, password or token of the registry's credential: **Test connection** on the registry checks them |
 | A push says `x509: certificate signed by unknown authority` | The registry has a self-signed certificate: turn its **TLS check** off |
 | `server gave HTTP response to HTTPS client` | The registry answers plain http: a registry is reached over https only |

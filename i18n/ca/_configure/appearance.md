@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
+translated_from: 2e72f800f739898fd04235bb4a4d617de217479b
 ---
 
 # Aparença
@@ -29,7 +29,7 @@ Les pàgines d'aquest grup són **Valors predeterminats**, **Nom**, **Logotip**,
 
 | Pàgina | Què hi trobaràs |
 |---|---|
-| [Valors predeterminats](appearance/defaults.html) | El tema, l'idioma, la zona horària i el format de data per als usuaris que no n'han triat cap |
+| [Valors predeterminats](appearance/defaults.html) | Tema, idioma, dates i amplada del menú per a qui no n'ha triat |
 | [Nom](appearance/name.html) | El nom de l'aplicació a la pestanya del navegador i a la pàgina d'inici de sessió |
 | [Logotip](appearance/logo.html) | El teu propi logotip a la capçalera |
 | [Icona](appearance/icon.html) | La teva pròpia icona a la pestanya del navegador i a les adreces d'interès |

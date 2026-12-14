@@ -6,7 +6,7 @@ description: Ihr Konto, Ihre Einstellungen, Ihr Passwort, Ihre Berechtigungen un
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # Ihr Profil
@@ -49,7 +49,7 @@ Jedes Thema ist auf einer eigenen Seite beschrieben:
 | Seite | Inhalt |
 |---|---|
 | [Konto](account.html) | Als wer Sie angemeldet sind |
-| [Einstellungen](preferences.html) | Sprache, Design, Zeitzone, Datumsformat und Desktop-Benachrichtigungen |
+| [Einstellungen](preferences.html) | Sprache, Design, Datum, Menübreite und Desktop-Benachrichtigungen |
 | [Passwort](password.html) | Das Passwort eines lokalen Kontos ändern |
 | [Berechtigungen](permissions.html) | Was Ihre Rollen Ihnen erlauben |
 | [API-Tokens](api-token.html) | Ein Token für Skripte und KI-Agenten erstellen |

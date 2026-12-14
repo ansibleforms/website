@@ -3,7 +3,7 @@ layout: default
 title: ジョブ
 parent: REST API
 nav_order: 2
-translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
+translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
 ---
 
 # ジョブ
@@ -135,7 +135,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 ユーザーに見えるのは、自分のジョブと、自分のロールのいずれかで承認できる承認待ちのジョブです。管理者、または `showAllJobLogs` か `manageAllJobs` のオプションを持つロールには、すべてのジョブが見えます。レコードにはジョブの概要（ `id` 、 `form` 、 `status` 、 `start` 、 `end` 、 `user` 、 `runner` など）が含まれます。extravars と出力を見るには、ジョブ自体を読み取ってください。
 
-`GET /api/v2/job/approvals` は数値を返します。ユーザーが承認できる、承認待ちのジョブの数です。
+`GET /api/v2/job/approvals` は数値を返します。ユーザーが承認できる、承認待ちのジョブの数です。 7.12.0 からは、 `GET /api/v2/job/paused` も数値を返します。ユーザーが **ジョブ > 一時停止中** で見る、一時停止中のジョブの数です。
 
 ---
 

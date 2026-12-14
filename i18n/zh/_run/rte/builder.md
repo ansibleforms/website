@@ -3,7 +3,7 @@ layout: default
 title: 构建器
 parent: 执行环境
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # RTE 构建器
@@ -22,6 +22,8 @@ translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
 RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.com/ansibleforms/builder)，随 AnsibleForms 的每个版本以相同版本号发布。它像运行器一样在 **设置 > 连接 > 构建器** 下添加，并以其名称和令牌主动连接控制器。有人构建执行环境时，控制器写出它的 Dockerfile，把构建交给一个在线的构建器，并附上为该构建器密封的镜像仓库登录信息和签名密钥。构建器用 BuildKit 构建镜像、推送镜像，需要时为其签名，并把构建日志作为一个作业流式发回 **作业** 页面。
 
 它推送到执行环境指定的镜像仓库，即 [连接 > 镜像仓库](../registries.html) 中的一个，使用该镜像仓库的地址和其凭据的登录信息。镜像仓库的 **TLS 检查** 关闭时，它推送和签名时不检查镜像仓库的证书，适用于自签名证书。
+
+默认情况下它一次只运行一个构建；其余构建作为运行中的作业等待空闲位置，超过 `RTE_QUEUE_MINUTES`（默认 60）后失败。要并行构建，可以添加构建器，或在 CPU、内存和磁盘充足的主机上，调高构建器 **设置** 选项卡（连接 > 构建器 > 该构建器）中的 **最大并发构建数**：每个构建都会拉取其基础镜像并安装其集合和软件包，另一种架构在 QEMU 下运行，慢得多。该字段显示 1，或构建器自己设置的 `BUILDER_MAX_JOBS`；在此保存的数字优先于 `BUILDER_MAX_JOBS`，并立即送达构建器，无需重启。
 
 构建器需要支持执行环境的控制器，即 AnsibleForms 7.9.0 或更高版本。它从不读取控制器的数据库和仓库，也不运行任何 playbook。
 
@@ -50,6 +52,8 @@ RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.c
 | 先添加 | 打开 **设置 > 连接 > 构建器** 并点击 **新建**：为它指定名称和一个 RTE 令牌凭据（列表下方的 **添加凭据** 可创建一个，令牌至少 16 个字符）。以该名称作为 `RTE_NAME`、凭据的令牌作为 `RTE_TOKEN` 启动构建器：它会立即连接 |
 | 由管理员批准 | 以自己的名称和令牌启动的构建器会请求加入并等待。管理员在 **构建器** 下列表上方的提示中批准它，先核对显示的指纹与安装程序打印的指纹一致 |
 | 使用加入令牌 | 用 `POST /api/v2/runner/jointoken` 创建的 [加入令牌](../runners/list.html#join-tokens)（一个构建器用 `maxUses: 1`），作为 `RTE_JOIN_TOKEN` 提供：它在第一次时批准构建器。之后构建器用自己的 `RTE_TOKEN` 登录 |
+
+从 7.12.0 起，等待批准的构建器也会计入标题栏中的[铃铛](../jobs/#the-bell)，对能看到它们的用户显示。
 
 批准后，构建器用自己的 `RTE_TOKEN` 登录，控制器将其保存在构建器的凭据中：请把该令牌与构建器放在一起保管。
 
@@ -143,6 +147,7 @@ Helm chart 的构建器模式为每个 release 运行一个构建器：参见 [K
 | `BUILDKIT_HOST` | 用于构建的另一个 BuildKit；为空时使用它自己的 rootless BuildKit |
 | `BUILDKIT_SNAPSHOTTER` | 仅在 rootless Podman 下：其 buildkitd 的快照器（`overlayfs`）、`native` 或 `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | 它的 spool、构建的文件和 BuildKit 的缓存（`/home/node/work`） |
+| `BUILDER_MAX_JOBS` | 同时运行的构建数（1），在其页面的 **最大并发构建数** 保持不变时生效 |
 | `HTTPS_PROXY`、`NO_PROXY` | 它连接控制器时使用的代理 |
 | `PORT` | 它的 `/live` 和 `/ready`（8000） |
 | `LOG_LEVEL` | `debug`、`info`、`notice`（默认）、`warning` 或 `error` |
@@ -160,6 +165,7 @@ Helm chart 的构建器模式为每个 release 运行一个构建器：参见 [K
 | 连接被拒绝，返回 401 | 它的 `RTE_NAME` 或 `RTE_TOKEN` 不是构建器的名称和其凭据的令牌，或加入令牌已用完、过期或被撤销 |
 | 连接被拒绝，返回 409 | 已有一个运行器（而不是构建器）使用了它的名称：请设置另一个 `RTE_NAME` |
 | `waiting for an admin to approve it` | 在 **设置 > 连接 > 构建器** 中批准它 |
+| 构建以 `Waiting for a free slot` 等待 | 构建器已运行它允许的构建数：调高其 **设置** 选项卡中的 **最大并发构建数**，或添加构建器 |
 | 推送显示 `unauthorized` | 镜像仓库凭据的用户、密码或令牌：镜像仓库上的 **测试连接** 会检查它们 |
 | 推送显示 `x509: certificate signed by unknown authority` | 镜像仓库使用自签名证书：关闭其 **TLS 检查** |
 | `server gave HTTP response to HTTPS client` | 镜像仓库以纯 http 应答：镜像仓库只能通过 https 访问 |

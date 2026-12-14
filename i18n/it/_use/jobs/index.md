@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
+translated_from: cb77eb500e01b9b74f09797e0a0f0908211abafd
 ---
 
 # Job
@@ -71,7 +71,28 @@ L'elenco carica i job più recenti, tanti quanti ne indica l'impostazione [`JOBS
 
 Ogni colonna si può ordinare e ha un proprio campo di filtro. Un job multistep ha una freccia subito prima del suo `modulo` che espande i suoi passi; un clic sul resto di una riga apre il job.
 
-La campanella nell'intestazione conta i job in attesa della tua approvazione e apre l'elenco su **In attesa di approvazione**. Per gli utenti che possono vedere i runner, conta anche i [runner in attesa di approvazione](../runners/list.html#approving-a-runner), i runner che hanno chiesto di unirsi, e apre **Connessioni > Runner** quando sono in attesa solo dei runner. Se sono in attesa entrambi, apre un menu, **Job in attesa di approvazione** e **Runner in attesa di approvazione**, ognuno con il suo contatore.
+---
+
+## La campanella
+
+Dalla 7.12.0 la campanella nell'intestazione raccoglie ciò che ti aspetta, con un contatore rosso del totale.
+
+Un clic apre sempre il suo menu, che elenca solo le righe in cui qualcosa è in attesa, ognuna con un contatore arancione, in quest'ordine:
+
+| Riga | Conta | Mostrata a | Un clic apre |
+|---|---|---|---|
+| **Job in pausa** | I job in pausa che vedi sotto **In pausa**: tutti per un amministratore o un ruolo con `showAllJobLogs` o `manageAllJobs`, altrimenti i tuoi. Un job multistep conta una volta, non i suoi passi | Gli utenti che vedono la pagina Job | **Job > In pausa** |
+| **Job in attesa di approvazione** | I job in attesa di un'approvazione che uno dei tuoi ruoli può dare, tutti per un amministratore | Gli utenti che vedono la pagina Job | **Job > In attesa di approvazione** |
+| **Runner in attesa di approvazione** | I [runner che hanno chiesto di unirsi](../runners/list.html#approving-a-runner) | I ruoli con `showSettings` o `showConnectionsSettings` | **Connessioni > Runner** |
+| **Builder in attesa di approvazione** | I [builder che hanno chiesto di unirsi](../rte/builder.html#joining-the-controller) | Gli stessi | **Connessioni > Builder** |
+| **Repository con pull non riuscito** | I [repository](../repositories/adding.html#the-repositories-page) il cui ultimo pull non è riuscito | Gli stessi | **Connessioni > Repository** |
+| **Repository con push non riuscito** | I repository il cui ultimo push non è riuscito | Gli stessi | **Connessioni > Repository** |
+
+Una riga lascia il menu da sola appena la sua causa è risolta: il job ripreso o interrotto, il job, il runner o il builder approvato o rifiutato, il pull o il push successivo riuscito. I contatori si aggiornano in tempo reale, senza ricaricare.
+
+Quando nulla è in attesa, la campanella non mostra alcun contatore e il suo menu mostra un'unica riga grigia con una spunta, **Niente in sospeso**.
+
+Fino alla 7.11 la campanella contava solo i job e i runner in attesa di approvazione, e apriva il loro elenco quando ne attendeva un solo tipo.
 
 ---
 

@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 9f6a3cdf6969efc5281815990e6800f8ccefbede
+translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
 ---
 
 # Een runner toevoegen
@@ -88,7 +88,7 @@ Een runner met de naam van een runner die de controller al kent, maar met een an
 
 ## Een runner goedkeuren
 
-De runners die op goedkeuring wachten, verdwijnen uit de lijst van **Verbindingen > Runners** naar een oranje melding erboven, zoals **2 Runners wachten op goedkeuring**, met een regel per runner: de naam, host, het IP-adres, de modus, het adres en de vingerafdruk. De bel in de kopbalk telt ze, voor de gebruikers die de runners kunnen zien (zie [de bel](../jobs/#the-jobs-page)). Een klik op de melding opent het dialoogvenster **Goedkeuring beoordelen** voor elke runner om de beurt; een klik op een naam opent alleen die runner. Zijn pagina toont dezelfde gegevens in een geel vak, **Deze runner vraagt om lid te worden**. Controleer dat het er een is die je zelf hebt gestart voordat je hem goedkeurt:
+De runners die op goedkeuring wachten, verdwijnen uit de lijst van **Verbindingen > Runners** naar een oranje melding erboven, zoals **2 Runners wachten op goedkeuring**, met een regel per runner: de naam, host, het IP-adres, de modus, het adres en de vingerafdruk. De bel in de kopbalk telt ze, voor de gebruikers die de runners kunnen zien (zie [de bel](../jobs/#the-bell)). Een klik op de melding opent het dialoogvenster **Goedkeuring beoordelen** voor elke runner om de beurt; een klik op een naam opent alleen die runner. Zijn pagina toont dezelfde gegevens in een geel vak, **Deze runner vraagt om lid te worden**. Controleer dat het er een is die je zelf hebt gestart voordat je hem goedkeurt:
 
 | Veld | Wat het toont |
 |---|---|

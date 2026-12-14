@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Środowiska wykonawcze
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # Builder RTE
@@ -22,6 +22,8 @@ Uruchom builder, który buduje środowiska wykonawcze Projektanta
 Builder RTE to mały, osobny produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), wydawany z każdym wydaniem AnsibleForms w tej samej wersji. Dodaje się go tak jak runner, w **Ustawienia > Połączenia > Buildery**, a on łączy się z kontrolerem swoją nazwą i tokenem. Gdy ktoś buduje środowisko wykonawcze, kontroler zapisuje jego Dockerfile i przekazuje budowanie builderowi, który jest online, z loginem rejestru i kluczem podpisu zapieczętowanymi dla tego buildera. Builder buduje obraz za pomocą BuildKit, wypycha go, podpisuje, gdy o to poproszono, i przesyła log budowania jako zadanie na stronie **Zadania**.
 
 Wypycha do rejestru, który wskazuje środowisko wykonawcze, jednego z [Połączenia > Rejestry](../registries.html), pod adres tego rejestru i loginem jego poświadczenia. Gdy **Kontrola TLS** rejestru jest wyłączona, wypycha i podpisuje bez sprawdzania certyfikatu rejestru, dla certyfikatu z podpisem własnym.
+
+Domyślnie wykonuje jedno budowanie naraz; pozostałe czekają na wolne miejsce jako uruchomione zadania i kończą się błędem po `RTE_QUEUE_MINUTES` (domyślnie 60). Aby budować równolegle, dodaj buildery albo zwiększ **Maks. równoczesnych buildów** na karcie **Ustawienia** buildera (Połączenia > Buildery > builder), na hoście z wystarczającym CPU, pamięcią i dyskiem: każde budowanie pobiera swoje obrazy bazowe i instaluje swoje kolekcje i pakiety, a druga architektura działa pod QEMU, znacznie wolniej. Pole pokazuje 1 albo własne `BUILDER_MAX_JOBS` buildera, gdy je ustawia; zapisana tam liczba ma pierwszeństwo przed `BUILDER_MAX_JOBS` i od razu trafia do buildera, bez restartu.
 
 Builder potrzebuje kontrolera ze środowiskami wykonawczymi, AnsibleForms 7.9.0 lub nowszego. Nigdy nie czyta bazy danych kontrolera ani jego repozytoriów i nie uruchamia żadnego playbooka.
 
@@ -50,6 +52,8 @@ Kontroler wpuszcza builder na jeden z trzech sposobów, tak jak [Runner](../runn
 | Najpierw dodany | Otwórz **Ustawienia > Połączenia > Buildery** i kliknij **Nowy**: nadaj mu nazwę i poświadczenie tokenu RTE (**Dodaj poświadczenie** pod listą tworzy je, z tokenem o co najmniej 16 znakach). Uruchom builder z tą nazwą jako `RTE_NAME` i tokenem poświadczenia jako `RTE_TOKEN`: łączy się od razu |
 | Zatwierdzony przez admina | Uruchomiony z nazwą i własnym tokenem builder prosi o dołączenie i czeka. Admin zatwierdza go w powiadomieniu nad listą w **Buildery**, po sprawdzeniu, że pokazany odcisk jest tym, który wypisał instalator |
 | Tokenem dołączenia | [Token dołączenia](../runners/list.html#join-tokens), utworzony przez `POST /api/v2/runner/jointoken` (`maxUses: 1` dla jednego buildera), podany jako `RTE_JOIN_TOKEN`: zatwierdza builder za pierwszym razem. Potem loguje się on własnym `RTE_TOKEN` |
+
+Od wersji 7.12.0 buildery czekające na zatwierdzenie liczą się też w [dzwonku](../jobs/#the-bell) w nagłówku, dla użytkowników, którzy je widzą.
 
 Po zatwierdzeniu builder loguje się własnym `RTE_TOKEN`, który kontroler trzyma w jego poświadczeniu: zachowaj ten token przy builderze.
 
@@ -143,6 +147,7 @@ Każde ustawienie to zmienna środowiskowa kontenera buildera; wymagane są tylk
 | `BUILDKIT_HOST` | Inny BuildKit do budowania; puste: własny bez roota |
 | `BUILDKIT_SNAPSHOTTER` | Tylko pod Podmanem bez roota: snapshotter jego buildkitd (`overlayfs`), `native` lub `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Jego spool, pliki jego budowań i pamięć podręczna BuildKit (`/home/node/work`) |
+| `BUILDER_MAX_JOBS` | Ile budowań wykonuje naraz (1), dopóki **Maks. równoczesnych buildów** na jego stronie pozostaje bez zmian |
 | `HTTPS_PROXY`, `NO_PROXY` | Proxy, przez które łączy się z kontrolerem |
 | `PORT` | Jego `/live` i `/ready` (8000) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (domyślnie), `warning` lub `error` |
@@ -160,6 +165,7 @@ Log buildera mówi, dlaczego nie może wystartować ani dołączyć; własne bł
 | Połączenie odrzucone z 401 | Jego `RTE_NAME` lub `RTE_TOKEN` to nie nazwa buildera i token jego poświadczenia, albo token dołączenia jest zużyty, wygasł lub został unieważniony |
 | Połączenie odrzucone z 409 | Jego nazwę ma runner, a nie builder: ustaw inne `RTE_NAME` |
 | `waiting for an admin to approve it` | Zatwierdź go w **Ustawienia > Połączenia > Buildery** |
+| Budowanie czeka z `Waiting for a free slot` | Builder wykonuje tyle budowań, ile może: zwiększ **Maks. równoczesnych buildów** na jego karcie **Ustawienia** albo dodaj builder |
 | Wypychanie mówi `unauthorized` | Użytkownik, hasło lub token poświadczenia rejestru: sprawdza je **Testuj połączenie** na rejestrze |
 | Wypychanie mówi `x509: certificate signed by unknown authority` | Rejestr ma certyfikat z podpisem własnym: wyłącz jego **Kontrolę TLS** |
 | `server gave HTTP response to HTTPS client` | Rejestr odpowiada przez zwykłe http: z rejestrem łączy się tylko przez https |

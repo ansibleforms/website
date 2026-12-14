@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
+translated_from: cb77eb500e01b9b74f09797e0a0f0908211abafd
 ---
 
 # Tasques
@@ -71,7 +71,30 @@ La llista carrega les tasques més recents, tantes com indiqui l'opció [`JOBS_L
 
 Cada columna es pot ordenar i té el seu propi camp de filtre. Una tasca multipas té una fletxa just abans del seu `form` que desplega els seus passos; un clic a la resta d'una fila obre la tasca.
 
-La campaneta de la capçalera compta les tasques que esperen la teva aprovació i obre la llista a **Esperant aprovació**. Per als usuaris que poden veure els runners, també compta els [runners pendents d'aprovació](../runners/list.html#approving-a-runner), runners que han demanat unir-se, i obre **Connexions > Runners** quan només esperen runners. Si n'hi ha de tots dos tipus, obre un menú, **Feines pendents d'aprovació** i **Runners pendents d'aprovació**, cadascun amb el seu comptador.
+---
+
+## La campana
+
+Des de la 7.12.0 la campana de la capçalera aplega el que t'espera, amb un comptador vermell del total.
+
+Un clic sempre obre el seu menú, que només mostra les files amb alguna cosa en espera, cadascuna amb un comptador taronja, en aquest ordre:
+
+| Fila | Compta | Visible per a | Un clic obre |
+|---|---|---|---|
+| **Feines en pausa** | Les tasques en pausa que veus a **En pausa**: totes per a un administrador o un rol amb `showAllJobLogs` o `manageAllJobs`, si no les teves. Una tasca multipas compta un cop, no els seus passos | Els usuaris que veuen la pàgina Tasques | **Tasques > En pausa** |
+| **Feines pendents d'aprovació** | Les tasques que esperen una aprovació que un dels teus rols pot donar, totes per a un administrador | Els usuaris que veuen la pàgina Tasques | **Tasques > Esperant aprovació** |
+| **Runners pendents d'aprovació** | Els [runners que han demanat unir-se](../runners/list.html#approving-a-runner) | Els rols amb `showSettings` o `showConnectionsSettings` | **Connexions > Runners** |
+| **Builders pendents d'aprovació** | Els [builders que han demanat unir-se](../rte/builder.html#joining-the-controller) | Els mateixos | **Connexions > Builders** |
+| **Repositoris amb un pull fallit** | Els [repositoris](../repositories/adding.html#the-repositories-page) l'últim pull dels quals ha fallat | Els mateixos | **Connexions > Repositoris** |
+| **Repositoris amb un push fallit** | Els repositoris l'últim push dels quals ha fallat | Els mateixos | **Connexions > Repositoris** |
+
+L'etiqueta d'una fila segueix el seu comptador: **Feina en pausa** per a una, **Feines en pausa** per a més, i així a cada fila.
+
+Una fila surt del menú tota sola quan se n'atén la causa: la tasca represa o avortada, la tasca, el runner o el builder aprovat o rebutjat, el pull o el push següent correcte. Els comptadors s'actualitzen en directe, sense recarregar.
+
+Si no hi ha res en espera, la campana no mostra cap comptador i el seu menú mostra una sola línia grisa amb una marca, **Res pendent**.
+
+Fins a la 7.11 la campana només comptava les tasques i els runners pendents d'aprovació, i obria la seva llista quan només n'esperava un dels dos.
 
 ---
 
