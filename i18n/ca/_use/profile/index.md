@@ -6,7 +6,7 @@ description: El teu compte, preferències, contrasenya, permisos i tokens d'API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # El teu perfil
@@ -49,7 +49,7 @@ Cada tema es descriu a la seva pròpia pàgina:
 | Pàgina | Què tracta |
 |---|---|
 | [Compte](account.html) | Amb quin usuari has iniciat la sessió |
-| [Preferències](preferences.html) | Idioma, tema, zona horària, format de data i notificacions d'escriptori |
+| [Preferències](preferences.html) | Idioma, tema, dates, amplada del menú i notificacions d'escriptori |
 | [Contrasenya](password.html) | Canviar la contrasenya d'un compte local |
 | [Permisos](permissions.html) | Què et permeten fer els teus rols |
 | [Tokens d'API](api-token.html) | Crear un token per a scripts i agents d'IA |

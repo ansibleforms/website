@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Administracja
@@ -87,7 +87,7 @@ Jak instancja wygląda dla wszystkich i jakie komunikaty wyświetla.
 
 | Strona | Do czego służy |
 |---|---|
-| **Wartości domyślne** | Motyw, język, widok formularzy, strefa czasowa i format daty użytkowników, którzy niczego nie wybrali. Zobacz [Wartości domyślne](../appearance/defaults.html). |
+| **Wartości domyślne** | Motyw, język, widok formularzy, strefa czasowa, format daty i szerokość menu użytkowników, którzy niczego nie wybrali. Zobacz [Wartości domyślne](../appearance/defaults.html). |
 | **Nazwa** | Nazwa na karcie przeglądarki i na stronie logowania. Zobacz [Nazwa](../appearance/name.html). |
 | **Logo** | Twoje własne logo w nagłówku. Zobacz [Logo](../appearance/logo.html). |
 | **Ikona** | Twoja własna ikona na karcie przeglądarki. Zobacz [Ikona](../appearance/icon.html). |

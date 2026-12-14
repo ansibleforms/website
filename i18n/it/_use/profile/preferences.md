@@ -3,13 +3,13 @@ layout: default
 title: Preferenze
 parent: Il tuo profilo
 nav_order: 2
-translated_from: ae6a2bc7c1da0643569cd61e6df7c41b75418afe
+translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
 ---
 
 # Preferenze
 {: .no_toc }
 
-Lingua, tema, fuso orario, formato data e notifiche desktop
+Lingua, tema, date, larghezza del menu e notifiche desktop
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,13 +26,26 @@ La vista Preferenze cambia l'aspetto di AnsibleForms per te. Ogni scelta viene s
 | Lingua | Català, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, 日本語 (giapponese), 简体中文 (cinese semplificato) | la bandiera nell'intestazione |
 | Tema | Segui il browser, Chiaro, Scuro, o Colore (un'intestazione nel colore che scegli) | l'icona del sole nell'intestazione |
 | Vista dei form | Riquadri o Lista | il pulsante nella pagina Moduli |
+| Larghezza del menu | Da 16 a 32 rem | il trascinamento del bordo di un menu |
 | Fuso orario | UTC, il fuso di questo browser, o qualsiasi fuso per nome | solo qui |
 | Formato data | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | solo qui |
 | Notifiche desktop | Attive o disattive | solo qui |
 
-Dalla 7.3.0 la vista è suddivisa in schede, ognuna con il proprio indirizzo (`/profile/preferences/<tab>`): **Aspetto** (lingua, tema e vista dei form), **Data e ora** (fuso orario e formato data) e **Notifiche**. La casella di ricerca sopra di esse elenca le impostazioni che corrispondono sotto il nome della loro scheda. Una scelta resta una bozza finché non premi **Salva**, e uscire dalla vista con una modifica non salvata chiede prima conferma.
+Dalla 7.11.0 la vista è suddivisa in schede, ognuna con il proprio indirizzo (`/profile/preferences/<tab>`): prima **Tema**, poi le altre in ordine alfabetico del loro titolo nella tua lingua, in italiano **Data e ora** (fuso orario e formato data), **Layout** (vista dei form e larghezza del menu, su `/profile/preferences/appearance`), **Lingua** e **Notifiche**. La casella di ricerca sopra di esse elenca le impostazioni che corrispondono sotto il nome della loro scheda. Una scelta resta una bozza finché non premi **Salva**, e uscire dalla vista con una modifica non salvata chiede prima conferma.
 
 **Segui il browser** passa a chiaro o scuro come fa il browser, e cambia insieme a esso. È il tema predefinito dalla 7.3.0, a meno che il tuo amministratore non ne scelga un altro. Passando il mouse su un colore del tema **Colore**, qui o nel menu del tema dell'intestazione, si vede un'anteprima dell'app in quel colore, e il tema precedente torna quando il puntatore lascia la tavolozza; non cambia nulla finché non fai clic.
+
+---
+
+## I menu a sinistra
+
+Dalla 7.11.0 i menu a sinistra del Designer, delle Impostazioni, dei Job e del tuo profilo, e l'elenco delle categorie della pagina dei moduli, si possono ridimensionare e nascondere.
+
+Trascina il bordo destro di un menu a sinistra per renderlo largo tra 16 e 32 rem, 21 rem di default: tutti i menu a sinistra prendono la nuova larghezza. Un doppio clic sul bordo riporta la larghezza predefinita.
+
+Il pulsante del menu, tre linee prima del logo nell'intestazione, nasconde il menu a sinistra e lo mostra di nuovo. Al passaggio del mouse le sue linee diventano una freccia che indica dove un clic porta il menu: a sinistra mentre è visibile, a destra mentre è nascosto. Il pulsante compare solo nelle pagine con un menu a sinistra, e dalla larghezza di un tablet in su, perché su un telefono il menu sta sopra la pagina.
+
+La larghezza, e se il menu è nascosto, vengono salvate in questo browser come le altre preferenze.
 
 ---
 

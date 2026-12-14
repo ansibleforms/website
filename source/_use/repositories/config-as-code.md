@@ -195,6 +195,7 @@ controller_defaults:
   default_theme: dark
   default_theme_color: "#198754"
   default_forms_view: tiles
+  default_menu_width: 21
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_language: fr

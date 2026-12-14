@@ -3,13 +3,13 @@ layout: default
 title: Preferències
 parent: El teu perfil
 nav_order: 2
-translated_from: ae6a2bc7c1da0643569cd61e6df7c41b75418afe
+translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
 ---
 
 # Preferències
 {: .no_toc }
 
-Idioma, tema, zona horària, format de data i notificacions d'escriptori
+Idioma, tema, dates, amplada del menú i notificacions d'escriptori
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,13 +26,26 @@ La vista Preferències canvia com veus AnsibleForms. Cada opció es desa al nave
 | Idioma | Català, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, 日本語 (japonès), 简体中文 (xinès simplificat) | la bandera de la capçalera |
 | Tema | Segueix el navegador, Clar, Fosc, o Color (una capçalera del color que triïs) | la icona del sol de la capçalera |
 | Vista dels formularis | Mosaic o Llista | el botó de la pàgina Formularis |
+| Amplada del menú | De 16 a 32 rem | arrossegant la vora d'un menú |
 | Zona horària | UTC, la zona d'aquest navegador, o qualsevol zona pel nom | només aquí |
 | Format de data | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | només aquí |
 | Notificacions d'escriptori | Activades o desactivades | només aquí |
 
-A partir de la 7.3.0, la vista està en pestanyes, cadascuna amb la seva pròpia adreça (`/profile/preferences/<tab>`): **Aparença** (idioma, tema i vista dels formularis), **Data i hora** (zona horària i format de data) i **Notificacions**. El quadre de cerca que hi ha a sobre mostra les opcions que coincideixen sota el nom de la seva pestanya. Una opció és un esborrany fins que fas **Desa**, i si surts de la vista amb un canvi sense desar, primer t'ho pregunta.
+A partir de la 7.11.0, la vista està en pestanyes, cadascuna amb la seva pròpia adreça (`/profile/preferences/<tab>`): primer **Tema**, i després les altres en ordre alfabètic del seu títol en el teu idioma, en català **Data i hora** (zona horària i format de data), **Disposició** (vista dels formularis i amplada del menú, a `/profile/preferences/appearance`), **Idioma** i **Notificacions**. El quadre de cerca que hi ha a sobre mostra les opcions que coincideixen sota el nom de la seva pestanya. Una opció és un esborrany fins que fas **Desa**, i si surts de la vista amb un canvi sense desar, primer t'ho pregunta.
 
 **Segueix el navegador** canvia a clar o fosc segons el navegador, i canvia quan ell canvia. És el tema per defecte a partir de la 7.3.0, tret que el teu administrador en triï un altre. En passar el ratolí per sobre d'un color del tema **Color**, aquí o al menú de temes de la capçalera, es previsualitza l'aplicació amb aquell color, i el tema anterior torna quan el punter surt de la paleta; no canvia res fins que fas clic.
+
+---
+
+## Els menús de l'esquerra
+
+A partir de la 7.11.0, els menús de l'esquerra del Dissenyador, de Configuració, de Tasques i del teu perfil, i la llista de categories de la pàgina de formularis, es poden redimensionar i amagar.
+
+Arrossega la vora dreta d'un menú de l'esquerra per fer-lo d'entre 16 i 32 rem d'ample, 21 rem per defecte: tots els menús de l'esquerra prenen la nova amplada. Un doble clic a la vora torna a l'amplada per defecte.
+
+El botó del menú, tres línies abans del logotip a la capçalera, amaga el menú de l'esquerra i el torna a mostrar. En passar-hi el ratolí, les línies es tornen una fletxa que apunta cap on el clic porta el menú: a l'esquerra mentre es veu, a la dreta mentre està amagat. El botó només surt a les pàgines amb menú a l'esquerra, i a partir de l'amplada d'una tauleta, ja que en un mòbil el menú queda damunt la pàgina.
+
+L'amplada, i si el menú està amagat, es desen en aquest navegador com les altres preferències.
 
 ---
 

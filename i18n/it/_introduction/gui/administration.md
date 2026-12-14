@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Amministrazione
@@ -87,7 +87,7 @@ Come appare l'istanza per tutti, e i messaggi che mostra.
 
 | Pagina | A cosa serve |
 |---|---|
-| **Valori predefiniti** | Il tema, la lingua, la vista dei moduli, il fuso orario e il formato della data degli utenti che non ne hanno scelto nessuno. Vedi [Valori predefiniti](../appearance/defaults.html). |
+| **Valori predefiniti** | Il tema, la lingua, la vista dei moduli, il fuso orario, il formato della data e la larghezza del menu degli utenti che non ne hanno scelto nessuno. Vedi [Valori predefiniti](../appearance/defaults.html). |
 | **Nome** | Il nome nella scheda del browser e nella pagina di accesso. Vedi [Nome](../appearance/name.html). |
 | **Logo** | Il tuo logo nell'intestazione. Vedi [Logo](../appearance/logo.html). |
 | **Icona** | La tua icona nella scheda del browser. Vedi [Icona](../appearance/icon.html). |

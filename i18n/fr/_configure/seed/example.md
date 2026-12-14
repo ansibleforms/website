@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Seed de configuration
 nav_order: 1
-translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
+translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
 ---
 
 # Exemple
@@ -231,6 +231,7 @@ defaults:
   default_timezone: Europe/Brussels
   default_date_format: DD/MM/YYYY
   default_forms_view: tiles
+  default_menu_width: 21      # rem, 16 to 32
 
 logo:
   logo: images/logo.png      # relative to the seed file ; "" restores the bundled one
@@ -388,7 +389,7 @@ Depuis la 7.8.0, le seed déclare aussi des paramètres dont l'application n'a q
 
 | Section | Page | Clés |
 |---|---|---|
-| `defaults` | **Paramètres > Apparence > Valeurs par défaut** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language` |
+| `defaults` | **Paramètres > Apparence > Valeurs par défaut** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Logo** et **Icône** | `logo` ou `icon` : le chemin d'un fichier image, relatif au fichier seed ; `""` rétablit celui fourni |
 | `name` | **Nom** | `app_name` |
 | `links` | **Liens** | `header_links` (chacun `id`, `label`, `url`, `icon`, `newTab`, `parent`) et `show_designer` |

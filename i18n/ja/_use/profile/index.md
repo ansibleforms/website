@@ -6,7 +6,7 @@ description: アカウント、個人設定、パスワード、権限、API ト
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # プロフィール
@@ -49,7 +49,7 @@ translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
 | ページ | 内容 |
 |---|---|
 | [アカウント](account.html) | どのユーザーとしてサインインしているか |
-| [個人設定](preferences.html) | 言語、テーマ、タイムゾーン、日付形式、デスクトップ通知 |
+| [個人設定](preferences.html) | 言語、テーマ、日付、メニュー幅、デスクトップ通知 |
 | [パスワード](password.html) | ローカルアカウントのパスワードを変更する |
 | [権限](permissions.html) | ロールで何が許可されているか |
 | [API トークン](api-token.html) | スクリプトや AI エージェント用のトークンを作成する |

@@ -6,7 +6,7 @@ description: 您的账户、偏好设置、密码、权限和 API 令牌
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
+translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 ---
 
 # 个人资料
@@ -49,7 +49,7 @@ translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
 | 页面 | 涵盖内容 |
 |---|---|
 | [账户](account.html) | 您当前以谁的身份登录 |
-| [偏好设置](preferences.html) | 语言、主题、时区、日期格式和桌面通知 |
+| [偏好设置](preferences.html) | 语言、主题、日期、菜单宽度和桌面通知 |
 | [密码](password.html) | 修改本地账户的密码 |
 | [权限](permissions.html) | 您的角色允许您做什么 |
 | [API 令牌](api-token.html) | 为脚本和 AI 代理创建令牌 |

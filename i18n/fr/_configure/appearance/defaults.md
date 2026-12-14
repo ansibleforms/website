@@ -3,13 +3,13 @@ layout: default
 title: Valeurs par défaut
 parent: Apparence
 nav_order: 1
-translated_from: 5eb0cba99fc7dc97752cab828fd8c8754e37f5e9
+translated_from: 10ca7ddd084d519e1df311e9dad9d9a8943dda09
 ---
 
 # Valeurs par défaut
 {: .no_toc }
 
-Le thème, la langue, le fuseau horaire et le format de date pour les utilisateurs qui n'en ont choisi aucun
+Le thème, la langue, les dates et la largeur du menu par défaut
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,12 +26,15 @@ Le thème, la langue, le fuseau horaire et le format de date pour les utilisateu
 | **Thème par défaut** | Suivre le navigateur, Clair, Sombre ou Couleur, avec l'une des 12 couleurs pour Couleur | Suivre le navigateur (Clair jusqu'à la 7.2) |
 | **Langue par défaut** | Les langues de l'application, conservée dans [`DEFAULT_LANGUAGE`](../customization/server.html#env_DEFAULT_LANGUAGE) | Anglais |
 | **Vue des formulaires par défaut** | Tuiles ou Liste, pour la page des formulaires | Tuiles |
+| **Largeur du menu par défaut** | De 16 à 32 rem, pour les menus de gauche | 21 rem |
 | **Fuseau horaire par défaut** | UTC, le navigateur de chaque utilisateur, ou n'importe quel fuseau par son nom | UTC |
 | **Format de date par défaut** | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` ou `DD.MM.YYYY`, affiché avec la date du jour | `YYYY-MM-DD` |
 
 La langue est une variable d'environnement et s'applique sans redémarrage. Avec [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT) à `0`, la page l'affiche en lecture seule.
 
-Depuis la 7.3.0, la page est répartie dans les deux onglets des préférences du profil, **Apparence** (thème, langue et vue des formulaires) et **Date et heure** (fuseau horaire et format de date, avec un aperçu de l'heure actuelle), et sa zone de recherche liste les résultats sous le nom de chaque onglet.
+La largeur du menu est celle des menus de gauche des utilisateurs qui n'ont pas réglé la leur, en glissant un bord ou dans leurs [préférences](../profile/preferences.html).
+
+Depuis la 7.11.0, la page est répartie dans les onglets des préférences du profil : **Thème** d'abord, puis les autres dans l'ordre alphabétique de leur titre dans la langue de l'utilisateur, en français **Date et heure** (fuseau horaire et format de date, avec un aperçu de l'heure actuelle), **Disposition** (vue des formulaires et largeur du menu) et **Langue**. Sa zone de recherche liste les résultats sous le nom de chaque onglet.
 
 ---
 

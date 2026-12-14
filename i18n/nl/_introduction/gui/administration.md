@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Beheer
@@ -87,7 +87,7 @@ Hoe de instantie er voor iedereen uitziet, en de berichten die ze toont.
 
 | Pagina | Waarvoor het dient |
 |---|---|
-| **Standaardwaarden** | Het thema, de taal, de formulierweergave, de tijdzone en het datumformaat van gebruikers die niets hebben gekozen. Zie [Standaardwaarden](../appearance/defaults.html). |
+| **Standaardwaarden** | Het thema, de taal, de formulierweergave, de tijdzone, het datumformaat en de menubreedte van gebruikers die niets hebben gekozen. Zie [Standaardwaarden](../appearance/defaults.html). |
 | **Naam** | De naam in het browsertabblad en op de aanmeldpagina. Zie [Naam](../appearance/name.html). |
 | **Logo** | Je eigen logo in de kopbalk. Zie [Logo](../appearance/logo.html). |
 | **Pictogram** | Je eigen pictogram in het browsertabblad. Zie [Pictogram](../appearance/icon.html). |

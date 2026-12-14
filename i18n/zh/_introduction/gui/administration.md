@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # 管理
@@ -87,7 +87,7 @@ translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 
 | 页面 | 用途 |
 |---|---|
-| **默认值** | 未自行选择的用户所使用的主题、语言、表单视图、时区和日期格式。参见 [默认值](../appearance/defaults.html)。 |
+| **默认值** | 未自行选择的用户所使用的主题、语言、表单视图、时区、日期格式和菜单宽度。参见 [默认值](../appearance/defaults.html)。 |
 | **名称** | 浏览器选项卡和登录页面上显示的名称。参见 [名称](../appearance/name.html)。 |
 | **徽标** | 页眉中您自己的徽标。参见 [徽标](../appearance/logo.html)。 |
 | **图标** | 浏览器选项卡中您自己的图标。参见 [图标](../appearance/icon.html)。 |

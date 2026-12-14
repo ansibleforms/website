@@ -3,13 +3,13 @@ layout: default
 title: Voorkeuren
 parent: Je profiel
 nav_order: 2
-translated_from: ae6a2bc7c1da0643569cd61e6df7c41b75418afe
+translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
 ---
 
 # Voorkeuren
 {: .no_toc }
 
-Taal, thema, tijdzone, datumnotatie en bureaubladmeldingen
+Taal, thema, datums, menubreedte en bureaubladmeldingen
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,13 +26,26 @@ De weergave Voorkeuren verandert hoe AnsibleForms er voor jou uitziet. Elke keuz
 | Taal | Català, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, 日本語 (Japans), 简体中文 (vereenvoudigd Chinees) | de vlag in de kopbalk |
 | Thema | Browser volgen, Licht, Donker, of Kleur (een kopbalk in een kleur naar keuze) | het zonicoon in de kopbalk |
 | Weergave formulieren | Tegels of Lijst | de knop op de pagina Formulieren |
+| Menubreedte | 16 tot 32 rem | de rand van een menu slepen |
 | Tijdzone | UTC, de zone van deze browser, of elke zone op naam | alleen hier |
 | Datumnotatie | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` of `DD.MM.YYYY` | alleen hier |
 | Bureaubladmeldingen | Aan of uit | alleen hier |
 
-Vanaf 7.3.0 bestaat de weergave uit tabbladen, elk met een eigen adres (`/profile/preferences/<tab>`): **Weergave** (taal, thema en weergave formulieren), **Datum en tijd** (tijdzone en datumnotatie) en **Meldingen**. Het zoekvak erboven toont de instellingen die overeenkomen, onder de naam van hun tabblad. Een keuze is een concept tot **Opslaan**, en wie de weergave verlaat met een niet-opgeslagen wijziging, krijgt eerst een vraag.
+Vanaf 7.11.0 bestaat de weergave uit tabbladen, elk met een eigen adres (`/profile/preferences/<tab>`): eerst **Thema**, dan de andere in alfabetische volgorde van hun titel in jouw taal, in het Nederlands **Datum en tijd** (tijdzone en datumnotatie), **Indeling** (weergave formulieren en menubreedte, op `/profile/preferences/appearance`), **Meldingen** en **Taal**. Het zoekvak erboven toont de instellingen die overeenkomen, onder de naam van hun tabblad. Een keuze is een concept tot **Opslaan**, en wie de weergave verlaat met een niet-opgeslagen wijziging, krijgt eerst een vraag.
 
 **Browser volgen** wordt licht of donker zoals de browser, en verandert mee. Het is vanaf 7.3.0 het standaardthema, tenzij je beheerder een ander kiest. Beweeg je over een kleur van het thema **Kleur**, hier of in het themamenu van de kopbalk, dan zie je de app vooraf in die kleur, en het vorige thema komt terug wanneer de aanwijzer het palet verlaat; er verandert niets tot je klikt.
+
+---
+
+## De linkermenu's
+
+Vanaf 7.11.0 kun je de linkermenu's van de Designer, Instellingen, Jobs en je profiel, en de categorielijst van de formulierenpagina, breder of smaller maken en verbergen.
+
+Sleep de rechterrand van een linkermenu om het tussen 16 en 32 rem breed te maken, standaard 21 rem: alle linkermenu's krijgen de nieuwe breedte. Een dubbelklik op de rand zet de standaardbreedte terug.
+
+De menuknop, drie streepjes voor het logo in de kopbalk, verbergt het linkermenu en toont het weer. Beweeg je erover, dan worden de streepjes een pijl die wijst waar een klik het menu heen brengt: naar links zolang het zichtbaar is, naar rechts zolang het verborgen is. De knop staat alleen op pagina's met een linkermenu, en pas vanaf tabletbreedte, want op een telefoon staat het menu boven de pagina.
+
+De breedte, en of het menu verborgen is, worden net als de andere voorkeuren in deze browser bewaard.
 
 ---
 

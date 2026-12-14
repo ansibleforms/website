@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
+translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
 ---
 
 # Administración
@@ -87,7 +87,7 @@ Cómo se ve la instancia para todos, y los mensajes que muestra.
 
 | Página | Para qué sirve |
 |---|---|
-| **Valores predeterminados** | El tema, el idioma, la vista de formularios, la zona horaria y el formato de fecha de los usuarios que no han elegido ninguno. Consulta [Valores predeterminados](../appearance/defaults.html). |
+| **Valores predeterminados** | El tema, el idioma, la vista de formularios, la zona horaria, el formato de fecha y el ancho del menú de los usuarios que no han elegido ninguno. Consulta [Valores predeterminados](../appearance/defaults.html). |
 | **Nombre** | El nombre en la pestaña del navegador y en la página de inicio de sesión. Consulta [Nombre](../appearance/name.html). |
 | **Logo** | Tu propio logotipo en la cabecera. Consulta [Logotipo](../appearance/logo.html). |
 | **Icono** | Tu propio icono en la pestaña del navegador. Consulta [Icono](../appearance/icon.html). |

@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
+translated_from: 2e72f800f739898fd04235bb4a4d617de217479b
 ---
 
 # Wygląd
@@ -29,7 +29,7 @@ Strony tej grupy to **Wartości domyślne**, **Nazwa**, **Logo**, **Ikona**, **L
 
 | Strona | Czego dotyczy |
 |---|---|
-| [Wartości domyślne](appearance/defaults.html) | Motyw, język, strefa czasowa i format daty dla użytkowników, którzy żadnych nie wybrali |
+| [Wartości domyślne](appearance/defaults.html) | Motyw, język, daty i szerokość menu dla osób, które nic nie wybrały |
 | [Nazwa](appearance/name.html) | Nazwa aplikacji na karcie przeglądarki i na stronie logowania |
 | [Logo](appearance/logo.html) | Własne logo w nagłówku |
 | [Ikona](appearance/icon.html) | Własna ikona na karcie przeglądarki i w zakładkach |

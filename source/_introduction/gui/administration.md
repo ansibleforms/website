@@ -86,7 +86,7 @@ How the instance looks for everyone, and the messages it shows.
 
 | Page | What it is for |
 |---|---|
-| **Defaults** | The theme, language, forms view, time zone and date format of users who chose none. See [Defaults](../appearance/defaults.html). |
+| **Defaults** | The theme, language, forms view, time zone, date format and menu width of users who chose none. See [Defaults](../appearance/defaults.html). |
 | **Name** | The name in the browser tab and on the sign-in page. See [Name](../appearance/name.html). |
 | **Logo** | Your own logo in the header. See [Logo](../appearance/logo.html). |
 | **Icon** | Your own icon in the browser tab. See [Icon](../appearance/icon.html). |

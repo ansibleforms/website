@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
+translated_from: 2e72f800f739898fd04235bb4a4d617de217479b
 ---
 
 # 外観
@@ -29,7 +29,7 @@ translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 
 | ページ | 内容 |
 |---|---|
-| [既定値](appearance/defaults.html) | 何も選んでいないユーザー向けのテーマ、言語、タイムゾーン、日付形式 |
+| [既定値](appearance/defaults.html) | 何も選んでいないユーザー向けのテーマ、言語、日付、メニュー幅 |
 | [名前](appearance/name.html) | ブラウザーのタブとサインインページに表示されるアプリケーション名 |
 | [ロゴ](appearance/logo.html) | ヘッダーに表示する独自のロゴ |
 | [アイコン](appearance/icon.html) | ブラウザーのタブとブックマークに表示する独自のアイコン |
