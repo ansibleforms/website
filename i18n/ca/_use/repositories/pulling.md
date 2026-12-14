@@ -3,7 +3,7 @@ layout: default
 title: Fer pull dels canvis
 parent: Repositoris Git
 nav_order: 3
-translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
+translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
 ---
 
 # Fer pull dels canvis
@@ -28,6 +28,8 @@ Es fa pull d'un repositori segons la seva programació, en arrencar, des de la p
 | Pàgina de configuració | **Pull** al menú de la fila, o **Pull de tots** a sobre de la llista (al costat, des de la 7.7.0, **Push de tots** fa push de cada repositori amb canvis encara sense enviar) |
 | Dissenyador | **Carrega (repositori)**, el botó Torna a carregar de Formularis, Categories i Constants, que fa pull dels repositoris de formularis i recarrega el dissenyador; obtenir el bloqueig del dissenyador també fa primer pull de tots els repositoris de formularis |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` o `showConnectionsSettings`) o `POST /api/v2/forms-repos/pull/<name>` (vegeu més avall) |
+
+Des de la 7.12.0 un repositori l'últim pull del qual ha fallat compta a la [campana](../jobs/#the-bell) de la capçalera fins que un pull funciona.
 
 ### Pull des d'un pipeline o un webhook
 

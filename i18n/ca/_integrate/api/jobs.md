@@ -3,7 +3,7 @@ layout: default
 title: Tasques
 parent: API REST
 nav_order: 2
-translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
+translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
 ---
 
 # Tasques
@@ -135,7 +135,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 Un usuari veu les seves pròpies tasques i les tasques que esperen una aprovació que pot donar un dels seus rols. Un administrador, o un rol amb l'opció `showAllJobLogs` o `manageAllJobs`, veu totes les tasques. Un registre conté el resum de la tasca (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); llegeix la tasca mateixa per obtenir-ne les extravars i la sortida.
 
-`GET /api/v2/job/approvals` respon amb un número: quantes tasques esperen una aprovació que l'usuari pot donar.
+`GET /api/v2/job/approvals` respon amb un número: quantes tasques esperen una aprovació que l'usuari pot donar. Des de la 7.12.0 `GET /api/v2/job/paused` també respon amb un número: quantes tasques en pausa veu l'usuari a **Tasques > En pausa**.
 
 ---
 

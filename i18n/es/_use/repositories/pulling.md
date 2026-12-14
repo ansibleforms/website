@@ -3,7 +3,7 @@ layout: default
 title: Traer cambios
 parent: Repositorios git
 nav_order: 3
-translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
+translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
 ---
 
 # Traer cambios
@@ -28,6 +28,8 @@ Se hace pull de un repositorio según su programación, al iniciar, desde la pá
 | Página de configuración | **Pull** en el menú de la fila, o **Pull de todos** encima de la lista (a su lado, desde la 7.7.0, **Push de todos** hace push de cada repositorio con cambios aún sin enviar) |
 | Diseñador | **Cargar (repositorio)**, el botón Recargar de Formularios, Categorías y Constantes, que hace pull de los repositorios de formularios y recarga el diseñador; tomar el bloqueo del diseñador también hace antes pull de todos los repositorios de formularios |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` o `showConnectionsSettings`) o `POST /api/v2/forms-repos/pull/<name>` (ver abajo) |
+
+Desde 7.12.0 un repositorio cuyo último pull falló cuenta en la [campana](../jobs/#the-bell) de la cabecera hasta que un pull funcione.
 
 ### Pull desde un pipeline o un webhook
 

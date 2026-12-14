@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Entorns d'execució
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # El builder de l'RTE
@@ -50,6 +50,8 @@ El controlador admet un builder d'una d'aquestes tres maneres, com fa amb un [Ru
 | Afegit primer | Obre **Configuració > Connexions > Builders** i fes clic a **Nou**: dona-li un nom i una credencial de token RTE (**Afegeix una credencial** sota la llista en crea una, amb un token d'almenys 16 caràcters). Inicia el builder amb aquest nom com a `RTE_NAME` i el token de la credencial com a `RTE_TOKEN`: es connecta a l'instant |
 | Aprovat per un admin | Iniciat amb un nom i un token propis, el builder demana unir-se i espera. Un admin l'aprova a l'avís de sobre la llista a **Builders**, després de comprovar que l'empremta que s'hi mostra és la que va imprimir l'instal·lador |
 | Amb un token d'unió | Un [token d'unió](../runners/list.html#join-tokens), creat amb `POST /api/v2/runner/jointoken` (`maxUses: 1` per a un sol builder), donat com a `RTE_JOIN_TOKEN`: aprova el builder la primera vegada. Després inicia sessió amb el seu propi `RTE_TOKEN` |
+
+Des de la 7.12.0 els builders pendents d'aprovació també compten a la [campana](../jobs/#the-bell) de la capçalera, per als usuaris que els poden veure.
 
 Un cop aprovat, el builder inicia sessió amb el seu propi `RTE_TOKEN`, que el controlador guarda a la seva credencial: conserva aquest token amb el builder.
 

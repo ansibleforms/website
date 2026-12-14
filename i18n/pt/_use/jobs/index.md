@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
+translated_from: cb77eb500e01b9b74f09797e0a0f0908211abafd
 ---
 
 # Tarefas
@@ -71,7 +71,30 @@ A lista carrega as tarefas mais recentes, tantas quantas indica a definição [`
 
 Cada coluna pode ser ordenada e tem o seu próprio campo de filtro. Uma tarefa multistep tem uma seta mesmo antes do seu `form` que expande os seus passos; um clique no resto de uma linha abre a tarefa.
 
-O sino do cabeçalho conta as tarefas que aguardam a sua aprovação e abre a lista em **À espera de aprovação**. Para os utilizadores que podem ver os runners, conta também os [runners a aguardar aprovação](../runners/list.html#approving-a-runner), runners que pediram para se juntar, e abre **Ligações > Runners** quando só há runners à espera. Com ambos à espera, abre um menu, **Trabalhos a aguardar aprovação** e **Runners a aguardar aprovação**, cada um com a sua contagem.
+---
+
+## O sino
+
+A partir da 7.12.0 o sino do cabeçalho reúne o que está à sua espera, com uma contagem vermelha do total.
+
+Um clique abre sempre o seu menu, que só lista as linhas com algo à espera, cada uma com uma contagem laranja, por esta ordem:
+
+| Linha | Conta | Mostrada a | Um clique abre |
+|---|---|---|---|
+| **Tarefas em pausa** | As tarefas em pausa que vê em **Em pausa**: todas para um administrador ou uma função com `showAllJobLogs` ou `manageAllJobs`, senão as suas. Uma tarefa multistep conta uma vez, não os seus passos | Os utilizadores que veem a página Tarefas | **Tarefas > Em pausa** |
+| **Tarefas a aguardar aprovação** | As tarefas que aguardam uma aprovação que uma das suas funções pode dar, todas para um administrador | Os utilizadores que veem a página Tarefas | **Tarefas > À espera de aprovação** |
+| **Runners a aguardar aprovação** | Os [runners que pediram para se juntar](../runners/list.html#approving-a-runner) | As funções com `showSettings` ou `showConnectionsSettings` | **Ligações > Runners** |
+| **Builders a aguardar aprovação** | Os [builders que pediram para se juntar](../rte/builder.html#joining-the-controller) | As mesmas | **Ligações > Builders** |
+| **Repositórios com pull falhado** | Os [repositórios](../repositories/adding.html#the-repositories-page) cujo último pull falhou | As mesmas | **Ligações > Repositórios** |
+| **Repositórios com push falhado** | Os repositórios cujo último push falhou | As mesmas | **Ligações > Repositórios** |
+
+O rótulo de uma linha segue a sua contagem: **Tarefa em pausa** para uma, **Tarefas em pausa** para várias, e assim em cada linha.
+
+Uma linha sai do menu sozinha assim que a sua causa é tratada: a tarefa retomada ou abortada, a tarefa, o runner ou o builder aprovado ou rejeitado, o pull ou push seguinte bem-sucedido. As contagens atualizam-se em direto, sem recarregar.
+
+Sem nada à espera, o sino não mostra contagem e o seu menu mostra uma só linha cinzenta com um visto, **Nada pendente**.
+
+Até à 7.11 o sino só contava as tarefas e os runners a aguardar aprovação, e abria a sua lista quando só esperava um dos dois.
 
 ---
 

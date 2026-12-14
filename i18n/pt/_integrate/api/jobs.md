@@ -3,7 +3,7 @@ layout: default
 title: Tarefas
 parent: API REST
 nav_order: 2
-translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
+translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
 ---
 
 # Tarefas
@@ -135,7 +135,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 Um utilizador vê as suas próprias tarefas e as tarefas que aguardam uma aprovação que uma das suas funções pode dar. Um administrador, ou uma função com a opção `showAllJobLogs` ou `manageAllJobs`, vê todas as tarefas. Um registo contém o resumo da tarefa (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leia a própria tarefa para obter as suas extravars e a sua saída.
 
-`GET /api/v2/job/approvals` responde com um número: quantas tarefas aguardam uma aprovação que o utilizador pode dar.
+`GET /api/v2/job/approvals` responde com um número: quantas tarefas aguardam uma aprovação que o utilizador pode dar. A partir da 7.12.0 `GET /api/v2/job/paused` também responde com um número: quantas tarefas em pausa o utilizador vê em **Tarefas > Em pausa**.
 
 ---
 

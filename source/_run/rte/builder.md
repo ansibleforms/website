@@ -50,6 +50,8 @@ The controller lets a builder in one of three ways, as it does a [Runner](../run
 | Approved by an admin | Started with a name and a token of its own, the builder asks to join and waits. An admin approves it in the notice above the list under **Builders**, after checking that the fingerprint shown is the one the installer printed |
 | With a join token | A [join token](../runners/list.html#join-tokens), made with `POST /api/v2/runner/jointoken` (`maxUses: 1` for one builder), given as `RTE_JOIN_TOKEN`: it approves the builder the first time. Then it signs in with its own `RTE_TOKEN` |
 
+From 7.12.0 the builders waiting for approval also count in the header's [bell](../jobs/#the-bell), for the users who can see them.
+
 Once approved, the builder signs in with its own `RTE_TOKEN`, which the controller keeps in its credential: keep that token with the builder.
 
 ---

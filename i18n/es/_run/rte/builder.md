@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Entornos de ejecución
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # El builder RTE
@@ -50,6 +50,8 @@ El controlador admite un builder de una de estas tres formas, igual que a un [Ru
 | Añadido primero | Abre **Configuración > Conexiones > Builders** y haz clic en **Nuevo**: dale un nombre y una credencial de token RTE (**Añadir credencial** bajo la lista crea una, con un token de al menos 16 caracteres). Arranca el builder con ese nombre como `RTE_NAME` y el token de la credencial como `RTE_TOKEN`: se conecta enseguida |
 | Aprobado por un admin | Arrancado con un nombre y un token propios, el builder pide unirse y espera. Un admin lo aprueba en el aviso sobre la lista en **Builders**, tras comprobar que la huella mostrada es la que imprimió el instalador |
 | Con un token de unión | Un [token de unión](../runners/list.html#join-tokens), creado con `POST /api/v2/runner/jointoken` (`maxUses: 1` para un solo builder), pasado como `RTE_JOIN_TOKEN`: aprueba el builder la primera vez. Después inicia sesión con su propio `RTE_TOKEN` |
+
+Desde 7.12.0 los builders pendientes de aprobación también cuentan en la [campana](../jobs/#the-bell) de la cabecera, para los usuarios que pueden verlos.
 
 Una vez aprobado, el builder inicia sesión con su propio `RTE_TOKEN`, que el controlador guarda en su credencial: conserva ese token junto al builder.
 

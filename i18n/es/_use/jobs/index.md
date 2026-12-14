@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
+translated_from: cb77eb500e01b9b74f09797e0a0f0908211abafd
 ---
 
 # Trabajos
@@ -71,7 +71,30 @@ La lista carga los trabajos más recientes, tantos como indique el ajuste [`JOBS
 
 Cada columna se puede ordenar y tiene su propio campo de filtro. Un trabajo multistep tiene una flecha justo antes de su `form` que despliega sus pasos; un clic en el resto de la fila abre el trabajo.
 
-La campana de la cabecera cuenta los trabajos que esperan tu aprobación y abre la lista en **Esperando aprobación**. Para los usuarios que pueden ver los runners, cuenta también los [runners pendientes de aprobación](../runners/list.html#approving-a-runner), runners que pidieron unirse, y abre **Conexiones > Runners** cuando solo esperan runners. Si esperan ambos, abre un menú, **Trabajos pendientes de aprobación** y **Runners pendientes de aprobación**, cada uno con su contador.
+---
+
+## La campana
+
+Desde 7.12.0 la campana de la cabecera reúne lo que te espera, con un contador rojo del total.
+
+Un clic siempre abre su menú, que solo lista las filas con algo en espera, cada una con un contador naranja, en este orden:
+
+| Fila | Cuenta | Visible para | Un clic abre |
+|---|---|---|---|
+| **Trabajos en pausa** | Los trabajos en pausa que ves en **En pausa**: todos para un administrador o un rol con `showAllJobLogs` o `manageAllJobs`, si no los tuyos. Un trabajo multistep cuenta una vez, no sus pasos | Los usuarios que ven la página Trabajos | **Trabajos > En pausa** |
+| **Trabajos pendientes de aprobación** | Los trabajos que esperan una aprobación que uno de tus roles puede dar, todos para un administrador | Los usuarios que ven la página Trabajos | **Trabajos > Esperando aprobación** |
+| **Runners pendientes de aprobación** | Los [runners que pidieron unirse](../runners/list.html#approving-a-runner) | Los roles con `showSettings` o `showConnectionsSettings` | **Conexiones > Runners** |
+| **Builders pendientes de aprobación** | Los [builders que pidieron unirse](../rte/builder.html#joining-the-controller) | Los mismos | **Conexiones > Builders** |
+| **Repositorios con un pull fallido** | Los [repositorios](../repositories/adding.html#the-repositories-page) cuyo último pull falló | Los mismos | **Conexiones > Repositorios** |
+| **Repositorios con un push fallido** | Los repositorios cuyo último push falló | Los mismos | **Conexiones > Repositorios** |
+
+La etiqueta de una fila sigue a su contador: **Trabajo en pausa** para uno, **Trabajos en pausa** para varios, y así en cada fila.
+
+Una fila sale del menú por sí sola en cuanto se atiende su causa: el trabajo reanudado o abortado, el trabajo, runner o builder aprobado o rechazado, el siguiente pull o push correcto. Los contadores se actualizan en directo, sin recargar.
+
+Si no hay nada en espera, la campana no muestra contador y su menú muestra una sola línea gris con una marca, **Nada pendiente**.
+
+Hasta 7.11 la campana solo contaba los trabajos y runners pendientes de aprobación, y abría su lista cuando solo esperaba uno de los dos.
 
 ---
 

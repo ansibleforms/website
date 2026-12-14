@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Environnements d'exécution
 nav_order: 3
-translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
+translated_from: d4f0da91ba23bdbf15c18ed5631471bd8e169a4d
 ---
 
 # Le builder RTE
@@ -50,6 +50,8 @@ Le contrôleur admet un builder de l'une de trois façons, comme il le fait pour
 | Ajouté d'abord | Ouvrez **Paramètres > Connexions > Builders** et cliquez sur **Nouveau** : donnez-lui un nom et un identifiant de jeton RTE (**Ajouter un identifiant** sous la liste en crée un, avec un jeton d'au moins 16 caractères). Démarrez le builder avec ce nom comme `RTE_NAME` et le jeton de l'identifiant comme `RTE_TOKEN` : il se connecte aussitôt |
 | Approuvé par un admin | Démarré avec un nom et un jeton à lui, le builder demande à rejoindre et attend. Un admin l'approuve dans l'avis au-dessus de la liste sous **Builders**, après avoir vérifié que l'empreinte affichée est celle qu'a imprimée l'installateur |
 | Avec un jeton d'adhésion | Un [jeton d'adhésion](../runners/list.html#join-tokens), créé avec `POST /api/v2/runner/jointoken` (`maxUses: 1` pour un seul builder), passé comme `RTE_JOIN_TOKEN` : il approuve le builder la première fois. Ensuite, celui-ci se connecte avec son propre `RTE_TOKEN` |
+
+Depuis la 7.12.0, les builders en attente d'approbation comptent aussi dans la [cloche](../jobs/#the-bell) de l'en-tête, pour les utilisateurs qui peuvent les voir.
 
 Une fois approuvé, le builder se connecte avec son propre `RTE_TOKEN`, que le contrôleur garde dans son identifiant : gardez ce jeton avec le builder.
 
