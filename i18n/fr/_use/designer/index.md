@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Concepteur
@@ -53,9 +53,9 @@ Depuis la 7.9.0, l'explorateur de fichiers de chaque section fonctionne de la m�
 | **>** | Replie l'explorateur pour laisser la place à l'éditeur ; le même bouton le ramène |
 | **Tout réduire** | Replie tous les dossiers, et les déplie tous de nouveau une fois qu'ils sont tous repliés |
 | **Rechercher** | La loupe ouvre une zone qui filtre les fichiers par nom |
-| **Nouveau dossier**, **Nouveau fichier** | Un dossier ou un fichier au chemin que vous saisissez. Dans Formulaires, Catégories, Constantes, Playbooks, Fichiers de variables et Workflows |
+| **Nouveau dossier**, **Nouveau fichier** | Un dossier ou un fichier au chemin que vous saisissez. Dans Formulaires, Catégories, Constantes, Playbooks, Fichiers de variables et Workflows ; dans Playbooks et Workflows avec plusieurs emplacements (fichiers locaux, dépôts), la boîte de dialogue demande aussi où il va |
 
-Le fichier cliqué est celui que l'éditeur ouvre, et un fichier se supprime avec la croix rouge **×** de sa ligne, après une question qui le nomme. Un dossier est conservé une fois qu'un fichier y est enregistré. Les Inventaires listent chaque inventaire avec ses fichiers `group_vars` et `host_vars`, et les Environnements d'exécution chaque définition, avec **Nouvel environnement d'exécution** dans l'en-tête.
+Le fichier cliqué est celui que l'éditeur ouvre, et un fichier se supprime avec la croix rouge **×** de sa ligne, après une question qui le nomme. Un dossier est conservé une fois qu'un fichier y est enregistré. Un nouveau fichier apparaît aussitôt dans l'explorateur et s'écrit avec **Enregistrer** ; sa **×** rouge ou **Revenir** l'abandonne. L'enregistrement d'un fichier modifié entre-temps, dans un autre onglet ou par un pull, est refusé : rechargez-le d'abord. Les Inventaires listent chaque inventaire avec ses fichiers `group_vars` et `host_vars`, et les Environnements d'exécution chaque définition, avec **Nouvel environnement d'exécution** dans l'en-tête.
 
 La zone de recherche de la ligne de titre trouve un texte dans le YAML ouvert : elle marque chaque endroit où il apparaît. Elle fonctionne dans l'onglet **YAML**, une fois que le verrou du concepteur est à vous.
 

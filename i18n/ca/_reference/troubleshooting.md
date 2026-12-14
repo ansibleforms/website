@@ -2,7 +2,7 @@
 layout: default
 title: Resolució de problemes
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # Resolució de problemes
@@ -187,7 +187,7 @@ La configuració base (els rols, les categories i les constants) no s'ha pogut l
 
 **Com corregir-ho**
 
-Corregeix el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**, o el fitxer que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) quan cap repositori no la conté. Quan falten fitxers, fes que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apuntin a una ubicació persistent amb permisos d'escriptura. Consulta [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html) per a l'estructura.
+Corregeix el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**, o a la seva carpeta local ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) quan cap repositori no la conté, o el fitxer que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsolet des de 7.11.0) per al que encara hi ha. Quan falten fitxers, fes que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apuntin a una ubicació persistent amb permisos d'escriptura. Consulta [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html) per a l'estructura.
 
 ---
 

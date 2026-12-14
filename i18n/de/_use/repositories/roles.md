@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Rollen
@@ -55,7 +55,7 @@ Der Verwendungstyp **Rollen** steht unter **Zugriff** im Schritt **Verwendung** 
 
 Jede Rolle wird für sich geprüft: Eine ungültige wird allein abgelehnt, bis dahin gilt ihre zuletzt gelesene Version, und die anderen werden bereitgestellt. Eine Rolle, die eine lokale Gruppe oder einen lokalen Benutzer, einen Runner oder einen Secret Store nennt, den es nicht gibt, wird so bereitgestellt, wie sie ist, und der Name wird auf der Seite des Repositorys und in seiner Pull-Ausgabe genannt, sodass ein Tippfehler nicht unbemerkt bleibt. Die Rollen `admin` und `default` gibt es immer: Eine, die ein Pull nicht mehr liefert, behält ihre letzte Version, sonst enthält `admin` `local/admins` und `default` nichts außer den Standardwerten der App.
 
-Ohne Repository für sie sind die Rollen die der Basiskonfiguration: ihre Kopie in der Datenbank oder die Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (siehe [Wo die Basiskonfiguration gelesen wird](../customization/configuration.html#where-the-base-configuration-is-read-from)). **Rollen** für ein Repository einzuschalten schreibt sie hinein, wo sie auf seinen **Push** warten (siehe [Eine Verwendung ein- oder ausschalten](config-as-code.html#turning-a-usage-on-or-off)).
+Ohne Repository für sie sind die Rollen Dateien des lokalen Ordners [`ROLES_PATH`](../customization/#env_ROLES_PATH) ab 7.11.0, im selben Format und auf dieselbe Weise geprüft, bearbeitet auf der Seite **Rollen**. Die Rollen von `config.yaml`, veraltet, ziehen beim Start in `roles.yaml` dieses Ordners um (siehe [Wo Rollen, Kategorien und Konstanten gehalten werden](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). **Rollen** für ein Repository einzuschalten schreibt sie hinein, wo sie auf seinen **Push** warten (siehe [Eine Verwendung ein- oder ausschalten](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

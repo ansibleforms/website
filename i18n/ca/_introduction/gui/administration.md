@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Administració
@@ -61,11 +61,11 @@ La mateixa instància: la seva configuració, el seu estat de salut i les seves 
 
 | Pàgina | Per a què serveix |
 |---|---|
-| **General** | Les variables d'entorn, en pestanyes de Configuració a Registre. Consulta [Variables d'entorn](../customization/). |
+| **General** | Les variables d'entorn, en pestanyes de Servidor a Registre. Consulta [Variables d'entorn](../customization/). |
 | **Estat** | La salut de la instància i dels sistemes dels quals depèn, a les pestanyes Comprovacions i Informació. Consulta [Monitoratge](../production/monitoring.html). |
-| **Còpies de seguretat** | Fer, restaurar i suprimir còpies de seguretat de la base de dades, la configuració base i els formularis. Consulta [Còpies de seguretat](../production/backups.html). |
+| **Còpies de seguretat** | Fer, restaurar i suprimir còpies de seguretat de la base de dades i les carpetes locals del Dissenyador. Consulta [Còpies de seguretat](../production/backups.html). |
 
-![Configuració > General, la pestanya Configuració](../assets/screenshots/settings.jpg)
+![Configuració > General](../assets/screenshots/settings.jpg)
 
 ### Còpies de seguretat
 

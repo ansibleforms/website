@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Amministrazione
@@ -61,11 +61,11 @@ L'istanza stessa: le sue impostazioni, il suo stato di salute e i suoi backup.
 
 | Pagina | A cosa serve |
 |---|---|
-| **Generale** | Le variabili d'ambiente, in schede da Configurazione a Registrazione. Vedi [Variabili d'ambiente](../customization/). |
+| **Generale** | Le variabili d'ambiente, in schede da Server a Registrazione. Vedi [Variabili d'ambiente](../customization/). |
 | **Stato** | Lo stato di salute dell'istanza e dei sistemi da cui dipende, nelle schede Controlli e Informazioni. Vedi [Monitoraggio](../production/monitoring.html). |
-| **Backup** | Crea, ripristina ed elimina i backup del database, della configurazione di base e dei moduli. Vedi [Backup](../production/backups.html). |
+| **Backup** | Crea, ripristina ed elimina i backup del database e delle cartelle locali del Designer. Vedi [Backup](../production/backups.html). |
 
-![Impostazioni > Generale, la scheda Configurazione](../assets/screenshots/settings.jpg)
+![Impostazioni > Generale](../assets/screenshots/settings.jpg)
 
 ### Backup
 

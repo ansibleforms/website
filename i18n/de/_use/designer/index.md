@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Designer
@@ -53,9 +53,9 @@ Ab 7.9.0 funktioniert der Datei-Explorer jedes Bereichs gleich, mit denselben Sc
 | **>** | Klappt den Explorer weg, um dem Editor Platz zu geben; dieselbe Schaltfläche holt ihn zurück |
 | **Alle einklappen** | Klappt jeden Ordner ein und klappt sie alle wieder aus, sobald alle eingeklappt sind |
 | **Suchen** | Die Lupe öffnet ein Feld, das die Dateien nach Namen filtert |
-| **Neuer Ordner**, **Neue Datei** | Ein Ordner oder eine Datei unter dem Pfad, den Sie eingeben. In Formulare, Kategorien, Konstanten, Playbooks, Variablendateien und Workflows |
+| **Neuer Ordner**, **Neue Datei** | Ein Ordner oder eine Datei unter dem Pfad, den Sie eingeben. In Formulare, Kategorien, Konstanten, Playbooks, Variablendateien und Workflows; in Playbooks und Workflows mit mehreren Orten (lokale Dateien, Repositories) fragt der Dialog auch, wohin es geht |
 
-Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die Ausführungsumgebungen jede Definition, mit **Neue Ausführungsumgebung** in der Kopfzeile.
+Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Eine neue Datei erscheint sofort im Explorer und wird mit **Speichern** geschrieben; ihr rotes **×** oder **Zurücksetzen** verwirft sie. Das Speichern über eine inzwischen geänderte Datei, in einem anderen Tab oder durch einen Pull, wird abgelehnt: zuerst neu laden. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die Ausführungsumgebungen jede Definition, mit **Neue Ausführungsumgebung** in der Kopfzeile.
 
 Das Suchfeld in der Titelzeile findet einen Text im geöffneten YAML: Es markiert jede Stelle, an der er vorkommt. Es funktioniert im Tab **YAML**, sobald Sie die Designer-Sperre haben.
 

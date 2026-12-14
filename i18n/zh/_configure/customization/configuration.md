@@ -3,7 +3,7 @@ layout: default
 title: 配置
 parent: 环境变量
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: bbc62ca4e2a8d5dad760150316115d0b334af645
 ---
 
 # 配置
@@ -23,13 +23,12 @@ translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 
 ## 示例
 
-应用一个挂载的配置种子，每五分钟检查一次，并将基础配置保存在数据库中。在 `docker-compose.yml` 中：
+应用一个挂载的配置种子，并每五分钟检查一次。在 `docker-compose.yml` 中：
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,24 @@ translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 
 ---
 
-## 基础配置的读取位置
+## 角色、类别和常量的存放位置
 
-没有仓库保存的角色来自基础配置，即 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) 处的文件或其在数据库中的副本，按以下顺序决定：
+角色、类别和常量各自从自己的文件中读取，顺序如下：
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE)，当它在环境中或在设置页面的 **配置** 选项卡中设置时：`1` 读取数据库，`0` 读取文件。
-2. 否则，使用数据库中保存的配置来源（`file` 或 `database`），即 6.3.0 之前搭建的实例在设置页面上所作的选择。
-3. 否则，使用 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) 处的文件。
+1. 具有 **角色**、**类别** 或 **常量** 用途类型的仓库：其中给出 `controller_roles:`, `controller_categories:` 或 `controller_constants:` 的文件，否则为其根目录下以前的合并文件（已弃用）。
+2. 否则，其本地文件夹中给出该键的文件：[`ROLES_PATH`](./#env_ROLES_PATH)、[`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) 或 [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH)。
+3. 否则，`config.yaml` 中剩余的内容（已弃用，见下文）。
 
-从 7.8.0 起，仓库所包含的键会覆盖在这一基础配置之上：具有 **角色**、**类别** 或 **常量** 用途类型的仓库从给出 `controller_roles:`、`controller_categories:` 或 `controller_constants:` 的文件中提供该键，否则从其根目录下以前的合并文件（已弃用）中提供。从 7.9.0 起，没有仓库保存的类别和常量是 [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) 和 [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH) 中的文件，基础配置中的类别和常量会在启动时移到那里。参见 [git 中的配置](../repositories/config-as-code.html#roles-categories-and-constants)、[角色](../repositories/roles.html)、[类别](../repositories/categories.html) 和 [常量](../repositories/constants.html)。
+参见 [git 中的配置](../repositories/config-as-code.html#roles-categories-and-constants)、[角色](../repositories/roles.html)、[类别](../repositories/categories.html) 和 [常量](../repositories/constants.html)。
 
-显式设置的 `ENABLE_CONFIG_IN_DATABASE` 始终优先，即使是 `0` 也优先于保存的 `database`。每次加载配置时都会读取它，因此更改无需重启即可生效。**状态** 页面的 **信息** 选项卡显示正在使用的来源。
+### config.yaml 已弃用
+{: .no_toc }
 
-数据库中的副本是 `settings` 表的 `config_yaml` 列，7.6.0 之前名为 `forms_yaml`：升级时会将其改名并保留其内容。`GET /api/v2/settings/config` 以 `config_yaml` 返回它，同时也以已弃用的 `forms_yaml` 返回。
+自 7.11.0 起 `config.yaml` 已弃用，8.0 不再读取它。启动时，在创建还原点之后，应用会把其中的 `roles:`、`categories:` 和 `constants:` 连同注释移到 `ROLES_PATH` 的 `roles.yaml`、`CATEGORIES_PATH` 的 `categories.yaml` 和 `CONSTANTS_PATH` 的 `constants.yaml` 中。对 [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE) 保存在数据库中的副本也是如此。只有在没有仓库保存某个键、且其文件夹中还没有给出该键的文件时，才会移动该键。
+
+无法移动的内容留在 `config.yaml` 中，并在 8.0 之前继续从中读取，服务器日志会说明这一点：ytt 模板，或应用无法写入的文件，例如从 ConfigMap 挂载的文件。请手动把这些键移到它们自己的文件中，或移到为它们使用的仓库中。
+
+只要设置了 `CONFIG_PATH` 和 `ENABLE_CONFIG_IN_DATABASE`，启动时就会记录一条警告，每次调用 `PUT /api/v2/settings/importConfig` 和 `PUT /api/v2/settings/exportConfig` 也会如此。设置 > 常规不再有 **配置** 选项卡：**Config seed file** 位于 **服务器** 选项卡上，页面打开时即显示该选项卡。
 
 ---
 

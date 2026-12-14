@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Administration
@@ -61,11 +61,11 @@ Die Instanz selbst: ihre Einstellungen, ihr Zustand und ihre Backups.
 
 | Seite | Wofür sie da ist |
 |---|---|
-| **Allgemein** | Die Umgebungsvariablen, in Reitern von Konfiguration bis Protokollierung. Siehe [Umgebungsvariablen](../customization/). |
+| **Allgemein** | Die Umgebungsvariablen, in Reitern von Server bis Protokollierung. Siehe [Umgebungsvariablen](../customization/). |
 | **Status** | Der Zustand der Instanz und der Systeme, von denen sie abhängt, in den Reitern Prüfungen und Informationen. Siehe [Monitoring](../production/monitoring.html). |
-| **Backups** | Backups der Datenbank, der Basiskonfiguration und der Formulare erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
+| **Backups** | Backups der Datenbank und der lokalen Ordner des Designers erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
 
-![Einstellungen > Allgemein, der Reiter Konfiguration](../assets/screenshots/settings.jpg)
+![Einstellungen > Allgemein](../assets/screenshots/settings.jpg)
 
 ### Backups
 

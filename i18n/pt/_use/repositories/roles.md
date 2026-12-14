@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Funções
@@ -55,7 +55,7 @@ O tipo de utilização **Funções** está em **Acesso** no passo **Utilização
 
 Cada função é verificada por si: uma que não é válida é recusada sozinha, servindo-se entretanto a última versão lida, e as outras são servidas. Uma função que nomeia um grupo ou utilizador local, um runner ou um cofre de segredos que não existe é servida tal como está, e o nome é indicado na página do repositório e na saída do seu pull, para que um erro de escrita não passe despercebido. As funções `admin` e `default` existem sempre: a que um pull deixa de dar mantém a sua última versão, senão `admin` contém `local/admins` e `default` nada mais do que as predefinições da aplicação.
 
-Sem um repositório para elas, as funções são as da configuração base: a sua cópia na base de dados, ou o ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (ver [De onde é lida a configuração base](../customization/configuration.html#where-the-base-configuration-is-read-from)). Ligar **Funções** num repositório escreve-as nele, à espera do seu **Push** (ver [Ligar ou desligar uma utilização](config-as-code.html#turning-a-usage-on-or-off)).
+Sem um repositório para elas, as funções são ficheiros da pasta local [`ROLES_PATH`](../customization/#env_ROLES_PATH) a partir da 7.11.0, no mesmo formato e verificadas da mesma forma, editadas na página **Funções**. As funções de `config.yaml`, obsoleto, são movidas para o `roles.yaml` dessa pasta no arranque (ver [Onde são guardadas as funções, as categorias e as constantes](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). Ligar **Funções** num repositório escreve-as nele, à espera do seu **Push** (ver [Ligar ou desligar uma utilização](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

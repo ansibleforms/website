@@ -3,7 +3,7 @@ layout: default
 title: Configuração
 parent: Variáveis de ambiente
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: bbc62ca4e2a8d5dad760150316115d0b334af645
 ---
 
 # Configuração
@@ -23,13 +23,12 @@ Altere estas para decidir de onde vem a configuração: um config seed, a base d
 
 ## Exemplo
 
-Aplicar um config seed montado, verificá-lo a cada cinco minutos e manter a configuração base na base de dados. No `docker-compose.yml`:
+Aplicar um config seed montado e verificá-lo a cada cinco minutos. No `docker-compose.yml`:
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,24 @@ Um seed inválido impede o servidor de arrancar. Consulte [Config seed](../seed/
 
 ---
 
-## De onde é lida a configuração base
+## Onde são guardadas as funções, as categorias e as constantes
 
-As funções que nenhum repositório contém vêm da configuração base, o ficheiro em [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) ou a sua cópia na base de dados, decidido por esta ordem:
+As funções, as categorias e as constantes são lidas cada uma dos seus próprios ficheiros, por esta ordem:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quando está definida, no ambiente ou no separador **Configuração** da página de definições: `1` lê a base de dados, `0` lê o ficheiro.
-2. Caso contrário, a origem da configuração guardada na base de dados (`file` ou `database`), que as instâncias configuradas antes da 6.3.0 escolheram na página de definições.
-3. Caso contrário, o ficheiro em [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
+1. O repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes**: os seus ficheiros que dão `controller_roles:`, `controller_categories:` ou `controller_constants:`, senão o ficheiro combinado de antes na sua raiz (obsoleto).
+2. Caso contrário, os ficheiros da sua pasta local que dão essa chave: [`ROLES_PATH`](./#env_ROLES_PATH), [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) ou [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH).
+3. Caso contrário, o que resta em `config.yaml` (obsoleto, ver abaixo).
 
-Desde a 7.8.0, uma chave que um repositório contém sobrepõe-se a esta base: o repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes** dá essa chave a partir do seu ficheiro que dá `controller_roles:`, `controller_categories:` ou `controller_constants:`, senão do ficheiro combinado de antes na sua raiz (obsoleto). A partir da 7.9.0, as categorias e as constantes que nenhum repositório contém são ficheiros de [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), para onde as da base são movidas no arranque. Ver [Configuração em git](../repositories/config-as-code.html#roles-categories-and-constants), [Funções](../repositories/roles.html), [Categorias](../repositories/categories.html) e [Constantes](../repositories/constants.html).
+Ver [Configuração em git](../repositories/config-as-code.html#roles-categories-and-constants), [Funções](../repositories/roles.html), [Categorias](../repositories/categories.html) e [Constantes](../repositories/constants.html).
 
-Uma `ENABLE_CONFIG_IN_DATABASE` definida explicitamente ganha sempre, até `0` sobre um `database` guardado. É lida cada vez que a configuração é carregada, por isso uma alteração aplica-se sem reiniciar. A página **Estado** mostra a origem em uso no seu separador **Informação**.
+### config.yaml está obsoleto
+{: .no_toc }
 
-A cópia na base de dados é a coluna `config_yaml` da tabela `settings`, chamada `forms_yaml` antes da 7.6.0: a atualização muda-lhe o nome e mantém o seu conteúdo. `GET /api/v2/settings/config` devolve-a como `config_yaml`, e também como `forms_yaml`, obsoleto.
+Desde a 7.11.0 `config.yaml` está obsoleto, e na 8.0 deixa de ser lido. No arranque, após um ponto de restauro, a aplicação move os seus `roles:`, `categories:` e `constants:` para `roles.yaml` de `ROLES_PATH`, `categories.yaml` de `CATEGORIES_PATH` e `constants.yaml` de `CONSTANTS_PATH`, com os seus comentários. Faz o mesmo com a cópia guardada na base de dados por [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE). Uma chave só é movida enquanto nenhum repositório a contém e a sua pasta ainda não tem um ficheiro que a dê.
+
+O que não pode ser movido fica em `config.yaml` e é lido dele até à 8.0, como indica o registo do servidor: um modelo ytt, ou um ficheiro que a aplicação não consegue escrever, como um montado a partir de um ConfigMap. Mova essas chaves à mão para ficheiros próprios, ou para um repositório usado para elas.
+
+`CONFIG_PATH` e `ENABLE_CONFIG_IN_DATABASE` registam um aviso no arranque enquanto estão definidas, tal como cada chamada a `PUT /api/v2/settings/importConfig` e `PUT /api/v2/settings/exportConfig`. Definições > Geral já não tem o separador **Configuração**: **Config seed file** está no separador **Servidor**, com o qual a página abre.
 
 ---
 

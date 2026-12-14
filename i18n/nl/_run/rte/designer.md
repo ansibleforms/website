@@ -3,7 +3,7 @@ layout: default
 title: In de Designer
 parent: Uitvoeringsomgevingen
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Uitvoeringsomgevingen in de Designer
@@ -40,11 +40,12 @@ Een formulier draait zijn jobs in een uitvoeringsomgeving met een geslaagde buil
 Elke uitvoeringsomgeving is een eigen map in de repository, naar haar genoemd, die alleen haar definitie bevat:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-Haar `rte.yaml` somt op wat er in het image gaat, onder `runner_execution_environments:`:
+Haar `execution_environment.yaml` somt op wat er in het image gaat, onder `runner_execution_environments:`:
 
 ```yaml
 runner_execution_environments:

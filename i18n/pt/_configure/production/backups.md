@@ -5,7 +5,7 @@ parent: Em produção
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # Cópias de segurança
@@ -59,10 +59,17 @@ Cada cópia de segurança é uma pasta em `BACKUP_PATH`, com o nome da sua data 
 | Ficheiro | Conteúdo |
 |------|---------|
 | `ansibleforms.sql` | O dump da base de dados `AnsibleForms`: utilizadores, grupos, credenciais, tarefas, definições, o registo de auditoria |
-| Configuração base | O ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | O ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), obsoleto desde a 7.11.0, enquanto existir |
 | `forms/` | A pasta em [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | As pastas em [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), a partir da 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | As pastas em [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) e [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), a partir da 7.11.0 |
+| `staging/` | A pasta em [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), a partir da 7.11.0 |
 | `managed.env` | O ficheiro de ambiente que as páginas de definições escrevem, sem `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` e `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | A descrição da cópia de segurança |
+
+Cada pasta vem com as suas ligações simbólicas, listadas em `<folder>-links.json`; uma pasta não definida ou inexistente é omitida. A página de cópias de segurança mostra um campo por pasta incluída.
+
+Os playbooks em [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) **não** estão numa cópia de segurança: pertencem ao runner e podem ser grandes. Mantenha-os num repositório, ou faça você mesmo a cópia dessa pasta ou do volume persistente.
 
 Uma cópia de segurança cujo dump falha é removida de novo e registada como erro. A página **Estado** avisa quando não há nenhuma cópia de segurança, quando a mais recente tem mais de dois dias, ou quando não tem um dump utilizável, e verifica que a ferramenta de dump existe.
 
@@ -75,7 +82,7 @@ Uma cópia de segurança cujo dump falha é removida de novo e registada como er
 Restaure a partir da [página **Cópias de segurança**](../gui/administration.html#restore), com **Criar uma nova cópia de segurança antes de restaurar** marcado. Um restauro:
 
 * reproduz `ansibleforms.sql`, que substitui toda a base de dados; a partir da 7.3.0, uma cópia de segurança de uma versão anterior é depois atualizada de novo, como no arranque de uma versão nova, e um patch que falhe é reportado
-* volta a copiar a configuração base, e substitui a pasta `forms/` pela da cópia de segurança: a partir da 7.3.0 os formulários que não estão na cópia são removidos em vez de mantidos, as ligações e o modo da pasta mantêm-se, e uma cópia falhada repõe a pasta
+* copia `config.yaml` de volta quando a cópia tem um, e substitui cada pasta que contém pela sua cópia: os ficheiros que não estão na cópia são removidos em vez de mantidos, as ligações e o modo da pasta mantêm-se, e uma cópia falhada repõe a pasta. Uma pasta que a cópia não contém, como numa cópia de antes da 7.11.0 que contém só os formulários, fica como está
 * **não** restaura o `managed.env`, porque descreve o host de onde veio a cópia de segurança. O botão **Restaurar ambiente** repõe-no a pedido, guarda o ficheiro atual como `.env.bak`, e precisa de um reinício.
 
 Uma cópia de segurança sem um dump utilizável é recusada; depois de um restauro interrompido, corrija a causa e restaure de novo.
@@ -90,6 +97,6 @@ A cópia de segurança noturna cobre a base de dados, a configuração e os form
 
 * **`ENCRYPTION_SECRET` e `ACCESS_TOKEN_SECRET`** : nunca numa cópia de segurança, por desenho. Guarde-os no seu gestor de segredos; sem o segredo de cifragem, um dump da base de dados é inútil para as credenciais.
 * **as próprias cópias de segurança** : ficam no mesmo volume que a instância. Copie `BACKUP_PATH` para outro host.
-* **o resto da pasta persistente** : playbooks, ficheiros carregados, ficheiros de variáveis, repositórios clonados, certificados e registos. Com o projeto docker-compose, faça cópia de segurança de toda a pasta `data/`, que contém também a chave SSH, as funções personalizadas e os roles e collections do Ansible.
+* **o resto da pasta persistente** : playbooks, ficheiros carregados, repositórios clonados, certificados e registos. Com o projeto docker-compose, faça cópia de segurança de toda a pasta `data/`, que contém também a chave SSH, as funções personalizadas e os roles e collections do Ansible.
 
 O conteúdo que vem do git (repositórios, formulários num repositório) pode ser clonado de novo, por isso a sua cópia de segurança importa menos.

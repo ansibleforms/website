@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Ruoli
@@ -55,7 +55,7 @@ Il tipo di utilizzo **Ruoli** si trova sotto **Accesso** nel passo **Utilizzo** 
 
 Ogni ruolo viene controllato per conto suo: uno non valido viene rifiutato da solo, intanto viene servita l'ultima versione letta, e gli altri vengono serviti. Un ruolo che indica un gruppo o un utente locale, un runner o un archivio di segreti che non esiste viene servito così com'è, e il nome viene segnalato nella pagina del repository e nell'output del suo pull, così un errore di battitura non passa inosservato. I ruoli `admin` e `default` ci sono sempre: uno che un pull non dà più mantiene la sua ultima versione, altrimenti `admin` contiene `local/admins` e `default` nient'altro che i valori predefiniti dell'app.
 
-Senza un repository per loro, i ruoli sono quelli della configurazione di base: la sua copia nel database, o il file in [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (vedi [Da dove si legge la configurazione di base](../customization/configuration.html#where-the-base-configuration-is-read-from)). Attivare **Ruoli** per un repository ve li scrive, in attesa del suo **Push** (vedi [Attivare o disattivare un utilizzo](config-as-code.html#turning-a-usage-on-or-off)).
+Senza un repository per loro, i ruoli sono file della cartella locale [`ROLES_PATH`](../customization/#env_ROLES_PATH) dalla 7.11.0, nello stesso formato e controllati allo stesso modo, modificati nella pagina **Ruoli**. I ruoli di `config.yaml`, deprecato, vengono spostati nel `roles.yaml` di questa cartella all'avvio (vedi [Dove sono conservati ruoli, categorie e costanti](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). Attivare **Ruoli** per un repository ve li scrive, in attesa del suo **Push** (vedi [Attivare o disattivare un utilizzo](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

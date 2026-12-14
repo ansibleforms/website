@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Git リポジトリ
@@ -72,7 +72,7 @@ forms-repo/
 
 | 内容 | 読み取り元 (最初に一致したものが優先) |
 |---|---|
-| ロール、カテゴリ、定数 | キーごとに個別に: 1. その用途の種類を持つリポジトリで `controller_roles:`、 `controller_categories:`、 `controller_constants:` を持つファイル <br> 2. そのリポジトリの以前の統合ファイル (非推奨) <br> 3. カテゴリと定数: [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) または [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) のファイル (7.9.0 以降) <br> 4. 基本設定: 設定をデータベースに保存している場合はデータベース ( [`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE) )、それ以外は [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| ロール、カテゴリ、定数 | キーごとに個別に: 1. その用途の種類を持つリポジトリで `controller_roles:`、 `controller_categories:`、 `controller_constants:` を持つファイル <br> 2. そのリポジトリの以前の統合ファイル (非推奨) <br> 3. そのローカルフォルダーのファイル: [`ROLES_PATH`](../customization/#env_ROLES_PATH) (7.11.0 以降)、 [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) または [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (7.9.0 以降) <br> 4. `config.yaml` に残っているもの (7.11.0 から非推奨。 [ロール、カテゴリ、定数の保存場所](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept) を参照) |
 | フォーム | **フォーム** のすべてのリポジトリと `FORMS_STAGING_PATH`。 [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) はそれらがない場合のみ |
 | Playbook | **Playbook** のリポジトリ。ない場合は [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | 変数ファイル | `vars` フォルダーを持つ最初の **フォーム** のリポジトリのそのフォルダー。ない場合は [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

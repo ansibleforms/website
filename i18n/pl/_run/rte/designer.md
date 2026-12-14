@@ -3,7 +3,7 @@ layout: default
 title: W Projektancie
 parent: Środowiska wykonawcze
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Środowiska wykonawcze w Projektancie
@@ -40,11 +40,12 @@ Formularz uruchamia swoje zadania w środowisku wykonawczym z udanym buildem, ws
 Każde środowisko wykonawcze to osobny folder w repozytorium, nazwany jak ono, który zawiera tylko jego definicję:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-Jego `rte.yaml` wymienia, co trafia do obrazu, pod `runner_execution_environments:`:
+Jego `execution_environment.yaml` wymienia, co trafia do obrazu, pod `runner_execution_environments:`:
 
 ```yaml
 runner_execution_environments:

@@ -5,7 +5,7 @@ parent: Repositorios git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Roles
@@ -55,7 +55,7 @@ El tipo de uso **Roles** está bajo **Acceso** en el paso **Uso** de un reposito
 
 Cada rol se comprueba por separado: uno que no es válido se rechaza solo, se sirve mientras tanto la última versión leída, y los demás se sirven. Un rol que nombra un grupo o usuario local, un runner o un almacén de secretos que no existe se sirve tal cual, y el nombre se indica en la página del repositorio y en la salida de su pull, para que una errata no pase desapercibida. Los roles `admin` y `default` existen siempre: uno que un pull ya no da conserva su última versión, y si no, `admin` contiene `local/admins` y `default` nada más que los valores predeterminados de la aplicación.
 
-Sin un repositorio para ellos, los roles son los de la configuración base: su copia en la base de datos, o el archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (consulta [Dónde se lee la configuración base](../customization/configuration.html#where-the-base-configuration-is-read-from)). Activar **Roles** para un repositorio los escribe en él, a la espera de su **Push** (consulta [Activar o desactivar un uso](config-as-code.html#turning-a-usage-on-or-off)).
+Sin un repositorio para ellos, los roles son archivos de la carpeta local [`ROLES_PATH`](../customization/#env_ROLES_PATH) desde la 7.11.0, en el mismo formato y comprobados de la misma forma, editados en la página **Roles**. Los roles de `config.yaml`, obsoleto, se mueven al `roles.yaml` de esa carpeta al arrancar (consulta [Dónde se guardan los roles, las categorías y las constantes](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). Activar **Roles** para un repositorio los escribe en él, a la espera de su **Push** (consulta [Activar o desactivar un uso](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Dans le concepteur
 parent: Environnements d'exécution
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Les environnements d'exécution dans le concepteur
@@ -40,11 +40,12 @@ Un formulaire exécute ses jobs dans un environnement d'exécution dont la const
 Chaque environnement d'exécution est un dossier à lui dans le dépôt, à son nom, qui ne contient que sa définition :
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-Son `rte.yaml` liste ce qui entre dans l'image, sous `runner_execution_environments:` :
+Son `execution_environment.yaml` liste ce qui entre dans l'image, sous `runner_execution_environments:` :
 
 ```yaml
 runner_execution_environments:

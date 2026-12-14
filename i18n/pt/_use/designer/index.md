@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Designer
@@ -53,9 +53,9 @@ A partir da 7.9.0 o explorador de ficheiros de cada secção funciona da mesma f
 | **>** | Esconde o explorador, para dar espaço ao editor; o mesmo botão traz-o de volta |
 | **Recolher tudo** | Recolhe todas as pastas, e volta a expandi-las todas quando já estão todas recolhidas |
 | **Pesquisar** | A lupa abre uma caixa que filtra os ficheiros pelo nome |
-| **Nova pasta**, **Novo ficheiro** | Uma pasta ou um ficheiro no caminho que escrever. Nos Formulários, Categorias, Constantes, Playbooks, Ficheiros de variáveis e Fluxos de trabalho |
+| **Nova pasta**, **Novo ficheiro** | Uma pasta ou um ficheiro no caminho que escrever. Nos Formulários, Categorias, Constantes, Playbooks, Ficheiros de variáveis e Fluxos de trabalho; nos Playbooks e Fluxos de trabalho com vários locais (ficheiros locais, repositórios) a caixa de diálogo também pergunta para onde vai |
 
-O ficheiro clicado é o que o editor abre, e um ficheiro elimina-se com o **×** vermelho na sua linha, depois de uma pergunta que o nomeia. Uma pasta mantém-se depois de um ficheiro ser guardado nela. Os Inventários listam cada inventário com os seus ficheiros `group_vars` e `host_vars`, e os Ambientes de execução cada definição, com **Novo ambiente de execução** no cabeçalho.
+O ficheiro clicado é o que o editor abre, e um ficheiro elimina-se com o **×** vermelho na sua linha, depois de uma pergunta que o nomeia. Uma pasta mantém-se depois de um ficheiro ser guardado nela. Um ficheiro novo aparece logo no explorador e é escrito com **Guardar**; o seu **×** vermelho ou **Reverter** descarta-o. Guardar sobre um ficheiro alterado entretanto, noutro separador ou por um pull, é recusado: recarregue-o antes. Os Inventários listam cada inventário com os seus ficheiros `group_vars` e `host_vars`, e os Ambientes de execução cada definição, com **Novo ambiente de execução** no cabeçalho.
 
 A caixa de pesquisa na linha do título encontra um texto no YAML que está aberto: marca todos os sítios onde aparece. Funciona no separador **YAML**, depois de o bloqueio do designer ser seu.
 

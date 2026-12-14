@@ -2,7 +2,7 @@
 layout: default
 title: Resolución de problemas
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # Resolución de problemas
@@ -187,7 +187,7 @@ La configuración base (los roles, las categorías y las constantes) no se pudo 
 
 **Cómo corregirlo**
 
-Corrige el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**, o el archivo que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) cuando ningún repositorio la contiene. Cuando faltan archivos, haz que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) y [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apunten a una ubicación persistente y con permiso de escritura. Consulta [Roles](repositories/roles.html), [Categorías](repositories/categories.html) y [Constantes](repositories/constants.html) para ver la estructura.
+Corrige el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**, o en su carpeta local ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) cuando ningún repositorio la contiene, o el archivo que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsoleto desde 7.11.0) para lo que aún contiene. Cuando faltan archivos, haz que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) y [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apunten a una ubicación persistente y con permiso de escritura. Consulta [Roles](repositories/roles.html), [Categorías](repositories/categories.html) y [Constantes](repositories/constants.html) para ver la estructura.
 
 ---
 

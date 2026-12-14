@@ -5,7 +5,7 @@ parent: En producció
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # Còpies de seguretat
@@ -59,10 +59,17 @@ Cada còpia de seguretat és una carpeta sota `BACKUP_PATH`, amb el nom de la se
 | Fitxer | Contingut |
 |------|---------|
 | `ansibleforms.sql` | El bolcat de la base de dades `AnsibleForms`: usuaris, grups, credencials, tasques, ajustos, el rastre d'auditoria |
-| Configuració base | El fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | El fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), obsolet des de la 7.11.0, mentre hi sigui |
 | `forms/` | La carpeta de [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | Les carpetes de [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), des de la 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | Les carpetes de [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) i [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), des de la 7.11.0 |
+| `staging/` | La carpeta de [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), des de la 7.11.0 |
 | `managed.env` | El fitxer d'entorn que escriuen les pàgines de configuració, sense `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` ni `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La descripció de la còpia de seguretat |
+
+Cada carpeta va amb els seus enllaços simbòlics, llistats a `<folder>-links.json`; una carpeta no definida o que no hi és s'omet. La pàgina de còpies de seguretat mostra un camp per carpeta inclosa.
+
+Els playbooks de [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) **no** són a la còpia de seguretat: són del runner i poden ser grans. Desa'ls en un repositori, o fes tu mateix la còpia d'aquesta carpeta o del volum persistent.
 
 Una còpia de seguretat el bolcat de la qual falla s'elimina de nou i es registra com a error. La pàgina **Estat** avisa quan no hi ha cap còpia, quan la més recent té més de dos dies o quan no té cap bolcat utilitzable, i comprova que l'eina de bolcat existeix.
 
@@ -75,7 +82,7 @@ En canvi, [`OLD_BACKUP_DAYS`](../customization/retention.html#env_OLD_BACKUP_DAY
 Restaura des de la [pàgina **Còpies de seguretat**](../gui/administration.html#restore), amb **Crea una còpia de seguretat nova abans de restaurar** marcat. Una restauració:
 
 * reprodueix `ansibleforms.sql`, que substitueix tota la base de dades; des de la 7.3.0 una còpia d'una versió anterior es torna a actualitzar després, com a l'inici d'una versió nova, i s'informa d'un pedaç que falla
-* torna a copiar la configuració base, i substitueix la carpeta `forms/` per la de la còpia: des de la 7.3.0 els formularis que no són a la còpia s'eliminen en lloc de conservar-se, els enllaços i el mode de la carpeta es mantenen, i una còpia fallida fa tornar la carpeta enrere
+* torna a copiar `config.yaml` quan la còpia en té un, i substitueix cada carpeta que conté per la seva còpia: els fitxers que no són a la còpia s'eliminen en lloc de conservar-se, els enllaços i el mode de la carpeta es mantenen, i una còpia fallida torna la carpeta al seu estat anterior. Una carpeta que la còpia no conté, com en una còpia d'abans de la 7.11.0 que només conté els formularis, es queda com està
 * **no** restaura `managed.env`, perquè descriu l'amfitrió d'on prové la còpia. El botó **Restaura l'entorn** el torna a posar si es demana, conserva el fitxer actual com a `.env.bak`, i necessita un reinici.
 
 Una còpia de seguretat sense un bolcat utilitzable es rebutja; després d'una restauració interrompuda, corregeix la causa i torna a restaurar.
@@ -90,6 +97,6 @@ La còpia nocturna cobreix la base de dades, la configuració i els formularis, 
 
 * **`ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`** : mai no són en una còpia de seguretat, a propòsit. Guarda'ls al teu gestor de secrets; sense el secret de xifratge, un bolcat de la base de dades no serveix de res per a les credencials.
 * **les mateixes còpies de seguretat** : són al mateix volum que la instància. Copia `BACKUP_PATH` a un altre amfitrió.
-* **la resta de la carpeta persistent** : playbooks, fitxers pujats, fitxers de variables, repositoris clonats, certificats i registres. Amb el projecte docker-compose, fes una còpia de tota la carpeta `data/`, que també conté la clau SSH, les funcions personalitzades i els rols i les col·leccions d'Ansible.
+* **la resta de la carpeta persistent** : playbooks, fitxers pujats, repositoris clonats, certificats i registres. Amb el projecte docker-compose, fes una còpia de tota la carpeta `data/`, que també conté la clau SSH, les funcions personalitzades i els rols i les col·leccions d'Ansible.
 
 El contingut que ve de git (repositoris, formularis en un repositori) es pot tornar a clonar, així que la seva còpia importa menys.

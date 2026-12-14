@@ -2,7 +2,7 @@
 layout: default
 title: Probleemoplossing
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # Probleemoplossing
@@ -187,7 +187,7 @@ De basisconfiguratie (de rollen, categorieën en constanten) kon niet worden gel
 
 **Hoe je het oplost**
 
-Corrigeer het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**, of het bestand dat [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) noemt als geen repository de sleutel bevat. Als er bestanden ontbreken, laat je [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) naar een beschrijfbare, persistente locatie wijzen. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html) voor de structuur.
+Corrigeer het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**, of in zijn lokale map ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) als geen repository de sleutel bevat, of het bestand dat [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) noemt (verouderd sinds 7.11.0) voor wat er nog in staat. Als er bestanden ontbreken, laat je [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) naar een beschrijfbare, persistente locatie wijzen. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html) voor de structuur.
 
 ---
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: a4f646ad188df76a2eed0cbe0e5ccf65ad7b57c5
+translated_from: ff8f52c1cce402d15b8973cc75ca92f5b5dc59b5
 ---
 
 # Administração
@@ -61,11 +61,11 @@ A própria instância: as suas definições, a sua saúde e as suas cópias de s
 
 | Página | Para que serve |
 |---|---|
-| **Geral** | As variáveis de ambiente, em separadores de Configuração a Registo. Consulte [Variáveis de ambiente](../customization/). |
+| **Geral** | As variáveis de ambiente, em separadores de Servidor a Registo. Consulte [Variáveis de ambiente](../customization/). |
 | **Estado** | A saúde da instância e dos sistemas de que depende, nos separadores Verificações e Informação. Consulte [Monitorização](../production/monitoring.html). |
-| **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados, da configuração base e dos formulários. Consulte [Cópias de segurança](../production/backups.html). |
+| **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados e das pastas locais do Designer. Consulte [Cópias de segurança](../production/backups.html). |
 
-![Definições > Geral, o separador Configuração](../assets/screenshots/settings.jpg)
+![Definições > Geral](../assets/screenshots/settings.jpg)
 
 ### Cópias de segurança
 

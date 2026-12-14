@@ -2,7 +2,7 @@
 layout: default
 title: トラブルシューティング
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # トラブルシューティング
@@ -187,7 +187,7 @@ Failed to get forms list
 
 **解決方法**
 
-用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリでそのキーを持つファイルを修正するか、どのリポジトリもそのキーを保持しない場合は [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) が指すファイルを修正します。ファイルがない場合は、 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) と [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) が書き込み可能な永続的な場所を指すようにします。構造については [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。
+用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリでそのキーを持つファイルを修正するか、どのリポジトリもそのキーを保持しない場合はそのローカルフォルダー（ [`ROLES_PATH`](customization/#env_ROLES_PATH) 、 [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) 、 [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) ）のファイルを、まだ残っているものについては [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) （ 7.11.0 から非推奨）が指すファイルを修正します。ファイルがない場合は、 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) と [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) が書き込み可能な永続的な場所を指すようにします。構造については [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。
 
 ---
 

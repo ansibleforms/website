@@ -3,7 +3,7 @@ layout: default
 title: 設定
 parent: 環境変数
 nav_order: 5
-translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
+translated_from: bbc62ca4e2a8d5dad760150316115d0b334af645
 ---
 
 # 設定
@@ -23,13 +23,12 @@ translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 
 ## 例
 
-マウントした構成シードを適用して 5 分ごとに確認し、基本設定をデータベースに保持します。 `docker-compose.yml` では次のようにします。
+マウントした構成シードを適用して 5 分ごとに確認します。 `docker-compose.yml` では次のようにします。
 
 ```yaml
     environment:
       - CONFIG_SEED_PATH=/seed/seed.yaml
       - "CONFIG_SEED_RELOAD_CRON=*/5 * * * *"
-      - ENABLE_CONFIG_IN_DATABASE=1
       - ALLOW_ENV_EDIT=0              # the environment is declared here, not on the settings pages
     volumes:
       - ./seed:/seed:ro
@@ -39,19 +38,24 @@ translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 
 ---
 
-## 基本設定の読み込み元
+## ロール、カテゴリ、定数の保存場所
 
-どのリポジトリも保持しないロールは、基本設定、つまり [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) にあるファイルまたはデータベース内のそのコピーから取得され、次の順で決まります。
+ロール、カテゴリ、定数は、それぞれ自身のファイルから次の順序で読み込まれます。
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE) が環境または設定ページの **設定** タブで設定されている場合はそれに従います。 `1` はデータベースを、 `0` はファイルを読み込みます。
-2. そうでない場合は、データベースに保存されている設定の取得元（ `file` または `database` ）。6.3.0 より前に構築したインスタンスが設定ページで選んだものです。
-3. そうでない場合は、 [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) にあるファイルです。
+1. 用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリ: `controller_roles:`, `controller_categories:` または `controller_constants:` を持つそのファイル、なければルートにある以前の結合ファイル（非推奨）。
+2. それ以外は、そのキーを持つローカルフォルダーのファイル: [`ROLES_PATH`](./#env_ROLES_PATH) 、 [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) 、 [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH) 。
+3. それ以外は、 `config.yaml` に残っているもの（非推奨、下記を参照）。
 
-7.8.0 以降、リポジトリが保持するキーはこの基本設定の上に重ねられます。用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリが、 `controller_roles:` 、 `controller_categories:` 、 `controller_constants:` を持つファイルからそのキーを提供し、なければルートにある以前の統合ファイル（非推奨）から提供します。7.9.0 からは、どのリポジトリも保持しないカテゴリと定数は [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) と [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH) のファイルになり、基本設定のものは起動時にそこへ移されます。 [git での設定](../repositories/config-as-code.html#roles-categories-and-constants) 、 [ロール](../repositories/roles.html) 、 [カテゴリ](../repositories/categories.html) 、 [定数](../repositories/constants.html) を参照してください。
+[git での設定](../repositories/config-as-code.html#roles-categories-and-constants) 、 [ロール](../repositories/roles.html) 、 [カテゴリ](../repositories/categories.html) 、 [定数](../repositories/constants.html) を参照してください。
 
-明示的に設定された `ENABLE_CONFIG_IN_DATABASE` は常に優先され、保存されている `database` よりも `0` が優先されます。設定を読み込むたびに読まれるので、変更は再起動なしで反映されます。 **ステータス** ページの **情報** タブに、使われている取得元が表示されます。
+### config.yaml は非推奨
+{: .no_toc }
 
-データベース内のコピーは `settings` テーブルの `config_yaml` 列で、7.6.0 より前は `forms_yaml` という名前でした。アップグレードで名前が変わり、内容はそのまま残ります。 `GET /api/v2/settings/config` はこれを `config_yaml` として返し、非推奨の `forms_yaml` としても返します。
+7.11.0 から `config.yaml` は非推奨で、 8.0 では読み込まれなくなります。起動時に、復元ポイントを作成した後、アプリはその `roles:` 、 `categories:` 、 `constants:` を `ROLES_PATH` の `roles.yaml` 、 `CATEGORIES_PATH` の `categories.yaml` 、 `CONSTANTS_PATH` の `constants.yaml` へコメントごと移動します。 [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE) によってデータベースに保持されたコピーにも同じことを行います。キーが移動されるのは、どのリポジトリもそれを保持しておらず、そのフォルダーにまだそのキーを持つファイルがない場合だけです。
+
+移動できないものは `config.yaml` に残り、 8.0 まではそこから読み込まれ、サーバーログにそう記録されます。 ytt テンプレートや、 ConfigMap からマウントしたファイルのようにアプリが書き込めないファイルです。そのようなキーは手作業で専用のファイルか、それ用のリポジトリへ移してください。
+
+`CONFIG_PATH` と `ENABLE_CONFIG_IN_DATABASE` は、設定されている間は起動時に警告をログに記録します。 `PUT /api/v2/settings/importConfig` と `PUT /api/v2/settings/exportConfig` の呼び出しも毎回同様です。設定 > 全般には **設定** タブがなくなりました。 **Config seed file** は、ページが最初に開く **サーバー** タブにあります。
 
 ---
 

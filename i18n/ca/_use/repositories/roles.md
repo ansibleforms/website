@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Rols
@@ -55,7 +55,7 @@ El tipus d'ús **Rols** és sota **Accés** al pas **Ús** d'un repositori (vege
 
 Cada rol es comprova per separat: un que no és vàlid es rebutja sol, mentrestant se serveix l'última versió llegida, i els altres se serveixen. Un rol que nomena un grup o un usuari local, un runner o un magatzem de secrets que no existeix se serveix tal com és, i el nom s'indica a la pàgina del repositori i a la sortida del seu pull, perquè un error tipogràfic no passi desapercebut. Els rols `admin` i `default` hi són sempre: el que un pull ja no dona conserva la seva última versió, i si no, `admin` conté `local/admins` i `default` només els valors predeterminats de l'aplicació.
 
-Sense un repositori per a ells, els rols són els de la configuració base: la seva còpia a la base de dades, o el fitxer de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (vegeu [D'on es llegeix la configuració base](../customization/configuration.html#where-the-base-configuration-is-read-from)). Activar **Rols** per a un repositori els hi escriu, a l'espera del seu **Push** (vegeu [Activar o desactivar un ús](config-as-code.html#turning-a-usage-on-or-off)).
+Sense un repositori per a ells, els rols són fitxers de la carpeta local [`ROLES_PATH`](../customization/#env_ROLES_PATH) des de la 7.11.0, en el mateix format i comprovats de la mateixa manera, editats a la pàgina **Rols**. Els rols de `config.yaml`, obsolet, es mouen al `roles.yaml` d'aquesta carpeta en arrencar (vegeu [On es desen els rols, les categories i les constants](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). Activar **Rols** per a un repositori els hi escriu, a l'espera del seu **Push** (vegeu [Activar o desactivar un ús](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

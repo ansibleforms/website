@@ -5,7 +5,7 @@ parent: 本番環境での運用
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # バックアップ
@@ -59,10 +59,17 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 | ファイル | 内容 |
 |------|---------|
 | `ansibleforms.sql` | `AnsibleForms` データベースのダンプ。ユーザー、グループ、認証情報、ジョブ、設定、監査証跡 |
-| 基本設定 | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイル |
+| `config.yaml` | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイル。 7.11.0 から非推奨で、存在する間のみ |
 | `forms/` | [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) にあるフォルダー |
+| `roles/`, `categories/`, `constants/` | [`ROLES_PATH`](../customization/#env_ROLES_PATH) 、 [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 、 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) にあるフォルダー（ 7.11.0 から） |
+| `workflows/`, `vars/`, `inventories/` | [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH) 、 [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) 、 [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) にあるフォルダー（ 7.11.0 から） |
+| `staging/` | [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) にあるフォルダー（ 7.11.0 から） |
 | `managed.env` | 設定ページが書き込む環境ファイル。 `ENCRYPTION_SECRET` 、 `ENCRYPTION_SECRET_PREVIOUS` 、 `ACCESS_TOKEN_SECRET` は含みません |
 | `meta.yaml` | バックアップの説明 |
+
+各フォルダーにはシンボリックリンクも含まれ、 `<folder>-links.json` に一覧されます。設定されていないフォルダーや存在しないフォルダーは除かれます。バックアップページには、含まれるフォルダーごとに一つのフィールドが表示されます。
+
+[`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) にあるプレイブックはバックアップに **含まれません** 。ランナーのものであり、大きくなることがあるためです。リポジトリに置くか、そのフォルダーまたは永続ボリュームを自分でバックアップしてください。
 
 ダンプに失敗したバックアップは再び削除され、エラーとしてログに記録されます。 **ステータス** ページは、バックアップがないとき、最新のものが 2 日より古いとき、または使用可能なダンプがないときに警告し、ダンプツールが存在するかも確認します。
 
@@ -75,7 +82,7 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 [**バックアップ** ページ](../gui/administration.html#restore) から、 **復元する前に新しいバックアップを作成する** をオンにしてリストアします。リストアでは次のことが行われます。
 
 * `ansibleforms.sql` を再生し、データベース全体を置き換えます。7.3.0 からは、古いリリースのバックアップはその後、新しいリリースの起動時と同じように再びアップグレードされ、失敗したパッチは報告されます
-* 基本設定を書き戻し、 `forms/` フォルダーをバックアップのものに置き換えます。7.3.0 からは、バックアップにないフォームは残さずに削除され、フォルダーのリンクとモードは維持され、コピーに失敗するとフォルダーはロールバックされます
+* バックアップに `config.yaml` があれば書き戻し、含まれる各フォルダーをバックアップのコピーに置き換えます。バックアップにないファイルは残さずに削除され、フォルダーのリンクとモードは維持され、コピーに失敗するとフォルダーはロールバックされます。フォームだけを含む 7.11.0 より前のバックアップのように、バックアップに含まれないフォルダーはそのまま残ります
 * `managed.env` は **リストアしません** 。バックアップ元のホストを表すものだからです。 **環境を復元** ボタンを押すと要求に応じて戻し、現在のファイルを `.env.bak` として残します。再起動が必要です。
 
 使用可能なダンプのないバックアップは拒否されます。リストアが中断された場合は、原因を修正してから再度リストアしてください。
@@ -90,6 +97,6 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 
 * **`ENCRYPTION_SECRET` と `ACCESS_TOKEN_SECRET`** ：設計上、バックアップには決して含まれません。シークレットマネージャーに保管してください。暗号化シークレットがなければ、データベースのダンプは認証情報の役に立ちません。
 * **バックアップ自体** ：インスタンスと同じボリュームにあります。 `BACKUP_PATH` を別のホストにコピーしてください。
-* **永続フォルダーの残り** ：プレイブック、アップロード、変数ファイル、クローンしたリポジトリ、証明書、ログ。docker-compose プロジェクトでは、 `data/` フォルダー全体をバックアップしてください。ここには SSH キー、カスタム関数、Ansible のロールとコレクションも含まれます。
+* **永続フォルダーの残り** ：プレイブック、アップロード、クローンしたリポジトリ、証明書、ログ。docker-compose プロジェクトでは、 `data/` フォルダー全体をバックアップしてください。ここには SSH キー、カスタム関数、Ansible のロールとコレクションも含まれます。
 
 git から来るコンテンツ（リポジトリ、リポジトリ内のフォーム）は再びクローンできるので、そのバックアップの重要性は低くなります。

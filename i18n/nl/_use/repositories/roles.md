@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
+translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
 ---
 
 # Rollen
@@ -55,7 +55,7 @@ Het gebruikstype **Rollen** staat onder **Toegang** in de stap **Gebruik** van e
 
 Elke rol wordt apart gecontroleerd: een ongeldige wordt apart geweigerd, terwijl zijn laatst gelezen versie in gebruik blijft, en de andere worden gebruikt. Een rol die een lokale groep of gebruiker, een runner of een secret store noemt die er niet is, wordt gebruikt zoals hij is, en de naam wordt gemeld op de pagina van de repository en in haar pull-uitvoer, zodat een tikfout niet onopgemerkt blijft. De rollen `admin` en `default` zijn er altijd: een die een pull niet meer geeft, houdt zijn laatste versie, anders bevat `admin` `local/admins` en `default` niets meer dan de standaardwaarden van de app.
 
-Zonder repository ervoor zijn de rollen die van de basisconfiguratie: haar kopie in de database, of het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) (zie [Waar de basisconfiguratie wordt gelezen](../customization/configuration.html#where-the-base-configuration-is-read-from)). **Rollen** inschakelen voor een repository schrijft ze ernaar, wachtend op haar **Push** (zie [Een gebruik in- of uitschakelen](config-as-code.html#turning-a-usage-on-or-off)).
+Zonder repository ervoor zijn de rollen bestanden van de lokale map [`ROLES_PATH`](../customization/#env_ROLES_PATH) vanaf 7.11.0, in hetzelfde formaat en op dezelfde manier gecontroleerd, bewerkt op de pagina **Rollen**. De rollen van `config.yaml`, verouderd, verhuizen bij het starten naar `roles.yaml` in die map (zie [Waar de rollen, categorieën en constanten worden bewaard](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)). **Rollen** inschakelen voor een repository schrijft ze ernaar, wachtend op haar **Push** (zie [Een gebruik in- of uitschakelen](config-as-code.html#turning-a-usage-on-or-off)).
 
 ---
 

@@ -5,7 +5,7 @@ parent: Draaien in productie
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # Back-ups
@@ -59,10 +59,17 @@ Elke back-up is een map onder `BACKUP_PATH`, genoemd naar de UTC-tijdstempel (`Y
 | Bestand | Inhoud |
 |------|---------|
 | `ansibleforms.sql` | De dump van de database `AnsibleForms`: gebruikers, groepen, referenties, jobs, instellingen, het audittrail |
-| Basisconfiguratie | Het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | Het bestand op [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), verouderd sinds 7.11.0, zolang het er is |
 | `forms/` | De map op [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | De mappen op [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) en [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), vanaf 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | De mappen op [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) en [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), vanaf 7.11.0 |
+| `staging/` | De map op [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), vanaf 7.11.0 |
 | `managed.env` | Het omgevingsbestand dat de instellingenpagina's schrijven, zonder `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` en `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | De beschrijving van de back-up |
+
+Elke map komt met zijn symbolische links, vermeld in `<folder>-links.json`; een map die niet is ingesteld of er niet is, wordt weggelaten. De back-uppagina toont één veld per map die erin zit.
+
+De playbooks op [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) zitten **niet** in een back-up: ze zijn van de runner en kunnen groot zijn. Bewaar ze in een repository, of maak zelf een back-up van die map of het persistente volume.
 
 Een back-up waarvan de dump mislukt, wordt weer verwijderd en als fout gelogd. De pagina **Status** waarschuwt als er geen back-up is, als de nieuwste meer dan twee dagen oud is, of als die geen bruikbare dump heeft, en controleert of het dumptool bestaat.
 
@@ -75,7 +82,7 @@ Een back-up waarvan de dump mislukt, wordt weer verwijderd en als fout gelogd. D
 Zet terug vanaf de [pagina **Back-ups**](../gui/administration.html#restore), met **Maak eerst een nieuwe back-up aan voor het herstellen** aangevinkt. Bij het terugzetten:
 
 * wordt `ansibleforms.sql` afgespeeld, wat de hele database vervangt; vanaf 7.3.0 wordt een back-up van een oudere release daarna opnieuw bijgewerkt, zoals bij de start van een nieuwe release, en wordt een patch die mislukt gemeld
-* wordt de basisconfiguratie teruggekopieerd en de map `forms/` vervangen door die van de back-up: vanaf 7.3.0 worden formulieren die niet in de back-up staan verwijderd in plaats van bewaard, blijven de links en de modus van de map behouden, en draait een mislukte kopie de map terug
+* kopieert `config.yaml` terug als de back-up er een heeft, en vervangt elke map die erin zit door de kopie uit de back-up: bestanden die niet in de back-up staan, worden verwijderd in plaats van bewaard, de links en de modus van de map blijven, en een mislukte kopie zet de map terug. Een map die niet in de back-up zit, zoals in een back-up van vóór 7.11.0 met alleen de formulieren, blijft zoals hij is
 * wordt `managed.env` **niet** teruggezet, omdat die de host beschrijft waar de back-up vandaan kwam. De knop **Omgeving herstellen** zet hem op verzoek terug, bewaart het huidige bestand als `.env.bak`, en vereist een herstart.
 
 Een back-up zonder bruikbare dump wordt geweigerd; los na een onderbroken terugzetting de oorzaak op en zet opnieuw terug.
@@ -90,6 +97,6 @@ De nachtelijke back-up dekt de database, de configuratie en de formulieren, maar
 
 * **`ENCRYPTION_SECRET` en `ACCESS_TOKEN_SECRET`** : nooit in een back-up, bewust. Bewaar ze in je secret manager; zonder het versleutelingsgeheim is een databasedump nutteloos voor referenties.
 * **de back-ups zelf** : die staan op hetzelfde volume als de instantie. Kopieer `BACKUP_PATH` naar een andere host.
-* **de rest van de persistente map** : playbooks, uploads, vars-bestanden, gekloonde repositories, certificaten en logs. Maak met het docker-compose-project een back-up van de hele map `data/`, die ook de SSH-sleutel, de eigen functies en de Ansible-rollen en -collecties bevat.
+* **de rest van de persistente map** : playbooks, uploads, gekloonde repositories, certificaten en logs. Maak met het docker-compose-project een back-up van de hele map `data/`, die ook de SSH-sleutel, de eigen functies en de Ansible-rollen en -collecties bevat.
 
 Inhoud die uit git komt (repositories, formulieren in een repository) kan opnieuw worden gekloond, dus de back-up ervan is minder belangrijk.

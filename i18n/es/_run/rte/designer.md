@@ -3,7 +3,7 @@ layout: default
 title: En el Diseñador
 parent: Entornos de ejecución
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Entornos de ejecución en el Diseñador
@@ -40,11 +40,12 @@ Un formulario ejecuta sus trabajos en un entorno de ejecución con una compilaci
 Cada entorno de ejecución es una carpeta propia en el repositorio, con su nombre, que solo guarda su definición:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-Su `rte.yaml` lista lo que entra en la imagen, bajo `runner_execution_environments:`:
+Su `execution_environment.yaml` lista lo que entra en la imagen, bajo `runner_execution_environments:`:
 
 ```yaml
 runner_execution_environments:

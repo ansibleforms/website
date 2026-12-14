@@ -2,7 +2,7 @@
 layout: default
 title: 仕組み
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # 仕組み
@@ -199,7 +199,7 @@ AnsibleForms は状態を 2 か所に保存します。MySQL データベース�
 
 | 既定のパス | 変数 | 内容 |
 |---|---|---|
-| 基本設定 | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | どのリポジトリも保持しないロール（ [ロール](repositories/roles.html) を参照） |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | どのリポジトリも保持しないロール（ [ロール](repositories/roles.html) を参照） |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | どのリポジトリも保持しないカテゴリ（ [カテゴリ](repositories/categories.html) を参照） |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | どのリポジトリも保持しない定数（ [定数](repositories/constants.html) を参照） |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | フォームファイル（ `.yaml` または `.yml` ）。必要ならサブフォルダーに分けられます |

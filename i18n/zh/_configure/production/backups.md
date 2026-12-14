@@ -5,7 +5,7 @@ parent: 生产环境运行
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # 备份
@@ -59,10 +59,17 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 | 文件 | 内容 |
 |------|---------|
 | `ansibleforms.sql` | `AnsibleForms` 数据库的导出：用户、组、凭据、作业、设置、审计记录 |
-| 基础配置 | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件 |
+| `config.yaml` | [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) 处的文件，自 7.11.0 起已弃用，仅在其存在时 |
 | `forms/` | [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) 处的文件夹 |
+| `roles/`、`categories/`、`constants/` | [`ROLES_PATH`](../customization/#env_ROLES_PATH)、[`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 和 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) 处的文件夹，从 7.11.0 起 |
+| `workflows/`、`vars/`、`inventories/` | [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH)、[`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) 和 [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) 处的文件夹，从 7.11.0 起 |
+| `staging/` | [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) 处的文件夹，从 7.11.0 起 |
 | `managed.env` | 设置页面写入的环境文件，不包括 `ENCRYPTION_SECRET`、`ENCRYPTION_SECRET_PREVIOUS` 和 `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | 备份的描述 |
+
+每个文件夹都带有其符号链接，列在 `<folder>-links.json` 中；未设置或不存在的文件夹会被略过。备份页面为其中的每个文件夹显示一个字段。
+
+[`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) 处的 playbook **不**在备份中：它们属于运行器，而且可能很大。请将它们放在仓库中，或自行备份该文件夹或持久卷。
 
 导出失败的备份会被再次删除，并记录为错误。当没有备份、最新备份已超过两天，或最新备份没有可用的导出文件时，**状态** 页面会发出警告，它还会检查导出工具是否存在。
 
@@ -75,7 +82,7 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 在 [**备份** 页面](../gui/administration.html#restore) 进行恢复，并勾选 **恢复前先创建新备份**。恢复会：
 
 * 重放 `ansibleforms.sql`，替换整个数据库；从 7.3.0 起，旧版本的备份随后会像新版本启动时一样再次升级，失败的补丁会被报告
-* 复制回基础配置，并用备份中的 `forms/` 文件夹替换现有文件夹：从 7.3.0 起，不在备份中的表单会被删除而不是保留，文件夹的链接和权限模式保持不变，复制失败时文件夹会回滚
+* 备份中有 `config.yaml` 时将其复制回来，并用备份中的副本替换备份包含的每个文件夹：不在备份中的文件会被删除而不是保留，文件夹的链接和权限模式保持不变，复制失败时文件夹会回滚。备份不包含的文件夹保持原样，例如 7.11.0 之前只包含表单的备份
 * **不会** 恢复 `managed.env`，因为它描述的是备份来源的主机。**恢复环境** 按钮可按需将其放回，并将当前文件保存为 `.env.bak`，之后需要重启。
 
 没有可用导出文件的备份会被拒绝；恢复中断后，请修复原因并重新恢复。
@@ -90,6 +97,6 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 
 * **`ENCRYPTION_SECRET` 和 `ACCESS_TOKEN_SECRET`**：按设计永远不会出现在备份中。请将它们保存在您的密钥管理器中；没有加密密钥，数据库导出中的凭据就毫无用处。
 * **备份本身**：它们与实例位于同一个卷上。请将 `BACKUP_PATH` 复制到另一台主机。
-* **持久化文件夹的其余部分**：playbook、上传文件、变量文件、克隆的仓库、证书和日志。使用 docker-compose 项目时，请备份整个 `data/` 文件夹，其中还包含 SSH 密钥、自定义函数以及 Ansible 角色和集合。
+* **持久化文件夹的其余部分**：playbook、上传文件、克隆的仓库、证书和日志。使用 docker-compose 项目时，请备份整个 `data/` 文件夹，其中还包含 SSH 密钥、自定义函数以及 Ansible 角色和集合。
 
 来自 git 的内容（仓库、仓库中的表单）可以重新克隆，因此其备份不那么重要。

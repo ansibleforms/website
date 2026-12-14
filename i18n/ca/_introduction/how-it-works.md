@@ -2,7 +2,7 @@
 layout: default
 title: Com funciona
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # Com funciona
@@ -201,7 +201,7 @@ La base de dades, `AnsibleForms`, es crea en el primer inici (tret que `ALLOW_SC
 
 | Ruta predeterminada | Variable | Contingut |
 |---|---|---|
-| Configuració base | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Els rols que cap repositori no conté (vegeu [Rols](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | Els rols que cap repositori no conté (vegeu [Rols](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Les categories que cap repositori no conté (vegeu [Categories](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Les constants que cap repositori no conté (vegeu [Constants](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Els fitxers de formularis, `.yaml` o `.yml`, en subcarpetes si vols |

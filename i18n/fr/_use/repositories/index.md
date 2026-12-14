@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Dépôts git
@@ -72,7 +72,7 @@ Le contenu d'un dépôt remplace le dossier local correspondant ; ce tableau ré
 
 | Contenu | Lu depuis, la première correspondance l'emporte |
 |---|---|
-| Rôles, catégories, constantes | Chaque clé séparément : 1. le fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:` dans le dépôt ayant ce type d'usage <br> 2. le fichier combiné d'avant de ce dépôt (déprécié) <br> 3. les catégories et les constantes : les fichiers de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou de [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (depuis la 7.9.0) <br> 4. la configuration de base : la base de données, quand la configuration y est conservée ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), sinon [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Rôles, catégories, constantes | Chaque clé séparément : 1. le fichier qui donne `controller_roles:`, `controller_categories:` ou `controller_constants:` dans le dépôt ayant ce type d'usage <br> 2. le fichier combiné d'avant de ce dépôt (déprécié) <br> 3. les fichiers de son dossier local : [`ROLES_PATH`](../customization/#env_ROLES_PATH) (depuis la 7.11.0), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (depuis la 7.9.0) <br> 4. ce qui reste dans `config.yaml` (obsolète depuis la 7.11.0, voir [Où sont conservés les rôles, les catégories et les constantes](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)) |
 | Formulaires | Chaque dépôt **Formulaires** plus `FORMS_STAGING_PATH` ; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) uniquement s'il n'y en a aucun |
 | Playbooks | Le dépôt **Playbooks**, sinon [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Fichiers de variables | Le dossier `vars` du premier dépôt **Formulaires** qui en a un, sinon [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

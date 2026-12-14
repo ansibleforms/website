@@ -2,7 +2,7 @@
 layout: default
 title: Jak to działa
 nav_order: 2
-translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
+translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 ---
 
 # Jak to działa
@@ -201,7 +201,7 @@ To `/app/dist/persistent` w obrazie i `server/persistent` przy instalacji ze źr
 
 | Ścieżka domyślna | Zmienna | Zawartość |
 |---|---|---|
-| Konfiguracja bazowa | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | Role, których nie zawiera żadne repozytorium (zobacz [Role](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | Role, których nie zawiera żadne repozytorium (zobacz [Role](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | Kategorie, których nie zawiera żadne repozytorium (zobacz [Kategorie](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | Stałe, których nie zawiera żadne repozytorium (zobacz [Stałe](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | Pliki formularzy, `.yaml` lub `.yml`, w razie potrzeby w podfolderach |

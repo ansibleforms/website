@@ -5,7 +5,7 @@ parent: Exploitation en production
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5bce20667adda125beb8e12b072f54f2b22a66d0
+translated_from: 73fa2b985eb29af3a3e5fad638b5951d646f7269
 ---
 
 # Sauvegardes
@@ -59,10 +59,17 @@ Chaque sauvegarde est un dossier sous `BACKUP_PATH`, nommé d'après son horodat
 | Fichier | Contenu |
 |------|---------|
 | `ansibleforms.sql` | Le dump de la base de données `AnsibleForms` : utilisateurs, groupes, identifiants, jobs, paramètres, la piste d'audit |
-| Configuration de base | Le fichier situé à [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| `config.yaml` | Le fichier situé à [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), obsolète depuis la 7.11.0, tant qu'il existe |
 | `forms/` | Le dossier situé à [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) |
+| `roles/`, `categories/`, `constants/` | Les dossiers situés à [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) et [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH), depuis la 7.11.0 |
+| `workflows/`, `vars/`, `inventories/` | Les dossiers situés à [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) et [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH), depuis la 7.11.0 |
+| `staging/` | Le dossier situé à [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH), depuis la 7.11.0 |
 | `managed.env` | Le fichier d'environnement qu'écrivent les pages de paramètres, sans `ENCRYPTION_SECRET`, `ENCRYPTION_SECRET_PREVIOUS` ni `ACCESS_TOKEN_SECRET` |
 | `meta.yaml` | La description de la sauvegarde |
+
+Chaque dossier est accompagné de ses liens symboliques, listés dans `<folder>-links.json` ; un dossier non défini ou absent est omis. La page des sauvegardes montre un champ par dossier contenu.
+
+Les playbooks de [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) ne sont **pas** dans une sauvegarde : ils appartiennent au runner et peuvent être volumineux. Gardez-les dans un dépôt, ou sauvegardez vous-même ce dossier ou le volume persistant.
 
 Une sauvegarde dont le dump échoue est à nouveau supprimée et journalisée comme une erreur. La page **Statut** avertit quand il n'y a aucune sauvegarde, quand la plus récente a plus de deux jours, ou quand elle n'a pas de dump utilisable, et elle vérifie que l'outil de dump existe.
 
@@ -75,7 +82,7 @@ Une sauvegarde dont le dump échoue est à nouveau supprimée et journalisée co
 Restaurez depuis la [page **Sauvegardes**](../gui/administration.html#restore), avec **Créer une nouvelle sauvegarde avant la restauration** coché. Une restauration :
 
 * rejoue `ansibleforms.sql`, qui remplace toute la base de données ; depuis la 7.3.0, une sauvegarde d'une version plus ancienne est ensuite mise à jour à nouveau, comme au démarrage d'une nouvelle version, et un patch qui échoue est signalé
-* recopie la configuration de base, et remplace le dossier `forms/` par celui de la sauvegarde : depuis la 7.3.0, les formulaires absents de la sauvegarde sont supprimés au lieu d'être conservés, les liens et le mode du dossier restent, et une copie qui échoue remet le dossier dans son état précédent
+* recopie `config.yaml` quand la sauvegarde en contient un, et remplace chaque dossier qu'elle contient par sa copie : les fichiers absents de la sauvegarde sont supprimés au lieu d'être conservés, les liens et le mode du dossier restent, et une copie qui échoue remet le dossier dans son état précédent. Un dossier que la sauvegarde ne contient pas, comme dans une sauvegarde d'avant la 7.11.0 qui ne contient que les formulaires, reste tel quel
 * ne restaure **pas** `managed.env`, car il décrit l'hôte d'où provient la sauvegarde. Le bouton **Restaurer l'environnement** le remet en place à la demande, conserve le fichier actuel sous `.env.bak`, et nécessite un redémarrage.
 
 Une sauvegarde sans dump utilisable est refusée ; après une restauration interrompue, corrigez la cause et restaurez à nouveau.
@@ -90,6 +97,6 @@ La sauvegarde nocturne couvre la base de données, la configuration et les formu
 
 * **`ENCRYPTION_SECRET` et `ACCESS_TOKEN_SECRET`** : jamais dans une sauvegarde, à dessein. Conservez-les dans votre gestionnaire de secrets ; sans le secret de chiffrement, un dump de la base de données est inutilisable pour les identifiants.
 * **les sauvegardes elles-mêmes** : elles se trouvent sur le même volume que l'instance. Copiez `BACKUP_PATH` vers un autre hôte.
-* **le reste du dossier persistant** : playbooks, fichiers téléversés, fichiers de variables, dépôts clonés, certificats et journaux. Avec le projet docker-compose, sauvegardez tout le dossier `data/`, qui contient aussi la clé SSH, les fonctions personnalisées et les rôles et collections Ansible.
+* **le reste du dossier persistant** : playbooks, fichiers téléversés, dépôts clonés, certificats et journaux. Avec le projet docker-compose, sauvegardez tout le dossier `data/`, qui contient aussi la clé SSH, les fonctions personnalisées et les rôles et collections Ansible.
 
 Le contenu qui provient de git (dépôts, formulaires dans un dépôt) peut être cloné à nouveau, sa sauvegarde compte donc moins.

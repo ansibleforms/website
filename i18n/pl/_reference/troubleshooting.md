@@ -2,7 +2,7 @@
 layout: default
 title: Rozwiązywanie problemów
 nav_order: 4
-translated_from: 0d7526841a1af2f1250a0c4f548df1ee4aece9d5
+translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
 ---
 
 # Rozwiązywanie problemów
@@ -187,7 +187,7 @@ Konfiguracji bazowej (ról, kategorii i stałych) nie dało się odczytać lub j
 
 **Jak to naprawić**
 
-Popraw plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** albo plik wskazany przez [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH), gdy żadne repozytorium go nie zawiera. Gdy brakuje plików, skieruj [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) na zapisywalne, trwałe miejsce. Strukturę opisują strony [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html).
+Popraw plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** albo w jego lokalnym folderze ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)), gdy żadne repozytorium go nie zawiera, albo plik wskazany przez [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (przestarzały od 7.11.0) dla tego, co jeszcze w nim jest. Gdy brakuje plików, skieruj [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) na zapisywalne, trwałe miejsce. Strukturę opisują strony [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html).
 
 ---
 

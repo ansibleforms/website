@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
+translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
 ---
 
 # Designer
@@ -53,9 +53,9 @@ Dalla 7.9.0 l'esploratore dei file di ogni sezione funziona allo stesso modo, co
 | **>** | Chiude l'esploratore, per dare spazio all'editor; lo stesso pulsante lo riporta |
 | **Comprimi tutto** | Chiude ogni cartella, e le riapre tutte quando sono tutte chiuse |
 | **Cerca** | La lente d'ingrandimento apre una casella che filtra i file per nome |
-| **Nuova cartella**, **Nuovo file** | Una cartella o un file al percorso che digiti. In Moduli, Categorie, Costanti, Playbook, File di variabili e Workflow |
+| **Nuova cartella**, **Nuovo file** | Una cartella o un file al percorso che digiti. In Moduli, Categorie, Costanti, Playbook, File di variabili e Workflow; in Playbook e Workflow con più posizioni (file locali, repository) la finestra chiede anche dove va |
 
-Il file su cui si fa clic è quello che apre l'editor, e un file si elimina con la **×** rossa sulla sua riga, dopo una domanda che lo nomina. Una cartella resta una volta salvato un file al suo interno. Gli Inventari elencano ogni inventario con i suoi file `group_vars` e `host_vars`, e gli Ambienti di esecuzione ogni definizione, con **Nuovo ambiente di esecuzione** nell'intestazione.
+Il file su cui si fa clic è quello che apre l'editor, e un file si elimina con la **×** rossa sulla sua riga, dopo una domanda che lo nomina. Una cartella resta una volta salvato un file al suo interno. Un nuovo file compare subito nell'esplora file e si scrive con **Salva**; la sua **×** rossa o **Ripristina ultimo stato salvato** lo scarta. Il salvataggio su un file cambiato nel frattempo, in un'altra scheda o con un pull, è rifiutato: ricaricalo prima. Gli Inventari elencano ogni inventario con i suoi file `group_vars` e `host_vars`, e gli Ambienti di esecuzione ogni definizione, con **Nuovo ambiente di esecuzione** nell'intestazione.
 
 La casella di ricerca sulla riga del titolo trova un testo nello YAML aperto: evidenzia ogni punto in cui compare. Funziona nella scheda **YAML**, una volta che il blocco del designer è tuo.
 

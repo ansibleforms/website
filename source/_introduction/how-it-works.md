@@ -198,7 +198,7 @@ It is `/app/dist/persistent` in the image and `server/persistent` from source; e
 
 | Default path | Variable | Contents |
 |---|---|---|
-| Base configuration | [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) | The roles no repository holds (see [Roles](repositories/roles.html)) |
+| `roles/` | [`ROLES_PATH`](customization/#env_ROLES_PATH) | The roles no repository holds (see [Roles](repositories/roles.html)) |
 | `categories/` | [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) | The categories no repository holds (see [Categories](repositories/categories.html)) |
 | `constants/` | [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) | The constants no repository holds (see [Constants](repositories/constants.html)) |
 | `forms/` | [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) | The form files, `.yaml` or `.yml`, in subfolders if you like |

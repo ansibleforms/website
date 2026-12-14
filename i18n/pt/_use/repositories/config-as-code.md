@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 61a1d2f59c91afbc1b2245710b655befe1fef315
+translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
 ---
 
 # Configuração em git
@@ -60,7 +60,7 @@ Um objeto é identificado pelo seu nome dentro do seu tipo, nunca pelo seu fiche
 
 Cada uma das três é um tipo de utilização próprio, contido no máximo num repositório, e tem uma página própria: [Funções](roles.html), [Categorias](categories.html) e [Constantes](constants.html).
 
-Cada uma é lida dos ficheiros do seu repositório que dão a sua chave no nível de topo, com qualquer nome e em qualquer pasta; um ficheiro pode dar as três. Cada uma pode estar repartida por vários ficheiros, cada função, categoria ou constante dada uma só vez: o Designer mostra os ficheiros das categorias e das constantes ao lado dos seus editores, onde se adiciona uma pasta ou um ficheiro e se elimina um. Uma chave que nenhum repositório contém fica local: as funções na configuração de base, a sua cópia na base de dados ou o ficheiro em [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), e as categorias e as constantes em ficheiros das suas pastas locais, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
+Cada uma é lida dos ficheiros do seu repositório que dão a sua chave no nível de topo, com qualquer nome e em qualquer pasta; um ficheiro pode dar as três. Cada uma pode estar repartida por vários ficheiros, cada função, categoria ou constante dada uma só vez: o Designer mostra os ficheiros das categorias e das constantes ao lado dos seus editores, onde se adiciona uma pasta ou um ficheiro e se elimina um. Uma chave que nenhum repositório contém fica local, em ficheiros da sua pasta local: [`ROLES_PATH`](../customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH). As que `config.yaml` ainda contém, obsoleto desde a 7.11.0, são movidas para lá no arranque.
 
 {: .note }
 > O ficheiro combinado de antes de um repositório, com as chaves simples `roles:`, `categories:` e `constants:`, continua a ser lido na 7.x para uma chave que nenhum ficheiro dê: obsoleto desde a 7.8.0 e já não lido na 8.0, como indicam o registo do servidor, a saída do pull e a página do repositório. Mova cada chave para um ficheiro próprio, por exemplo `roles.yaml` com `controller_roles:`. A partir da 7.9.0, a configuração base passa as suas categorias e constantes para as suas pastas locais no arranque, e mantém as funções que nenhum repositório contém.

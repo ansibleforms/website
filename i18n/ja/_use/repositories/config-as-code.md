@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 61a1d2f59c91afbc1b2245710b655befe1fef315
+translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
 ---
 
 # git での設定
@@ -60,7 +60,7 @@ translated_from: 61a1d2f59c91afbc1b2245710b655befe1fef315
 
 3 つはそれぞれ独自の用途の種類で、保持できるリポジトリは 1 つまでです。それぞれに専用のページがあります: [ロール](roles.html)、 [カテゴリ](categories.html)、 [定数](constants.html)。
 
-それぞれ、リポジトリ内でそのキーを最上位に持つファイルから読み取られます。名前もフォルダーも任意で、1 つのファイルに 3 つすべてを入れることもできます。それぞれ複数のファイルに分けることもでき、各ロール、カテゴリ、定数は一度だけ記述します。デザイナーはカテゴリと定数のファイルをエディターの横に表示し、フォルダーやファイルの追加と削除ができます。どのリポジトリも保持していないキーはローカルに残ります: ロールは基本設定 (データベース内のコピー、または [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) にあるファイル) に、カテゴリと定数はそれぞれのローカルフォルダー [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) と [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) のファイルにあります。
+それぞれ、リポジトリ内でそのキーを最上位に持つファイルから読み取られます。名前もフォルダーも任意で、1 つのファイルに 3 つすべてを入れることもできます。それぞれ複数のファイルに分けることもでき、各ロール、カテゴリ、定数は一度だけ記述します。デザイナーはカテゴリと定数のファイルをエディターの横に表示し、フォルダーやファイルの追加と削除ができます。どのリポジトリも保持していないキーはローカルに残り、そのローカルフォルダー [`ROLES_PATH`](../customization/#env_ROLES_PATH) 、 [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) 、 [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) のファイルに置かれます。 7.11.0 から非推奨の `config.yaml` にまだあるものは、起動時にそこへ移動されます。
 
 {: .note }
 > 通常のキー `roles:`、 `categories:`、 `constants:` を持つリポジトリの以前の統合ファイルは、7.x ではどのファイルも提供しないキーについて引き続き読み取られます。これは 7.8.0 で非推奨となり、8.0 では読み取られなくなります。サーバーのログ、プルの出力、リポジトリのページにその旨が表示されます。各キーはそれぞれ専用のファイルに移してください (たとえば `controller_roles:` を持つ `roles.yaml` )。7.9.0 からは、基本設定は起動時にカテゴリと定数をそれぞれのローカルフォルダーに渡し、どのリポジトリも保持していないロールを保持します。

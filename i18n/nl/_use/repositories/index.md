@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Git-repositories
@@ -74,7 +74,7 @@ De inhoud van een repository vervangt de bijbehorende lokale map; deze tabel vat
 
 | Inhoud | Gelezen uit, de eerste treffer wint |
 |---|---|
-| Rollen, categorieën, constanten | Elke sleutel apart: 1. het bestand met `controller_roles:`, `controller_categories:` of `controller_constants:` in de repository met dat gebruikstype <br> 2. het gecombineerde bestand van vroeger van die repository (verouderd) <br> 3. de categorieën en de constanten: de bestanden van [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) of [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (vanaf 7.9.0) <br> 4. de basisconfiguratie: de database, wanneer de configuratie daar wordt bewaard ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), anders [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Rollen, categorieën, constanten | Elke sleutel apart: 1. het bestand met `controller_roles:`, `controller_categories:` of `controller_constants:` in de repository met dat gebruikstype <br> 2. het gecombineerde bestand van vroeger van die repository (verouderd) <br> 3. de bestanden van zijn lokale map: [`ROLES_PATH`](../customization/#env_ROLES_PATH) (vanaf 7.11.0), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) of [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (vanaf 7.9.0) <br> 4. wat er in `config.yaml` over is (verouderd sinds 7.11.0, zie [Waar de rollen, categorieën en constanten worden bewaard](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)) |
 | Formulieren | Elke repository met **Formulieren** plus `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) alleen als er geen is |
 | Playbooks | De repository met **Playbooks**, anders [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Variabelenbestanden | De map `vars` van de eerste repository met **Formulieren** die er een heeft, anders [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

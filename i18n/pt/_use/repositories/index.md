@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 9e2c740208c76769437e998f959476c5a721f3d3
+translated_from: 8cca9728706b8598189321eb2bfa642ba56e6d08
 ---
 
 # Repositórios git
@@ -72,7 +72,7 @@ O conteúdo de um repositório substitui a pasta local correspondente; esta tabe
 
 | Conteúdo | Lido de, prevalece a primeira correspondência |
 |---|---|
-| Funções, categorias, constantes | Cada chave por si: 1. o ficheiro que dá `controller_roles:`, `controller_categories:` ou `controller_constants:` no repositório com esse tipo de utilização <br> 2. o ficheiro combinado de antes desse repositório (obsoleto) <br> 3. as categorias e as constantes: os ficheiros de [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (a partir da 7.9.0) <br> 4. a configuração de base: a base de dados, quando a configuração é guardada lá ([`ENABLE_CONFIG_IN_DATABASE`](../customization/configuration.html#env_ENABLE_CONFIG_IN_DATABASE)), senão [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH) |
+| Funções, categorias, constantes | Cada chave por si: 1. o ficheiro que dá `controller_roles:`, `controller_categories:` ou `controller_constants:` no repositório com esse tipo de utilização <br> 2. o ficheiro combinado de antes desse repositório (obsoleto) <br> 3. os ficheiros da sua pasta local: [`ROLES_PATH`](../customization/#env_ROLES_PATH) (a partir da 7.11.0), [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) ou [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH) (a partir da 7.9.0) <br> 4. o que resta em `config.yaml` (obsoleto desde a 7.11.0, consulte [Onde são guardadas as funções, as categorias e as constantes](../customization/configuration.html#where-the-roles-categories-and-constants-are-kept)) |
 | Formulários | Todos os repositórios **Formulários** mais `FORMS_STAGING_PATH`; [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) só quando não há nenhum |
 | Playbooks | O repositório **Playbooks**, caso contrário [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) |
 | Ficheiros de variáveis | A pasta `vars` do primeiro repositório **Formulários** que tenha uma, caso contrário [`VARS_FILES_PATH`](../customization/paths.html#env_VARS_FILES_PATH) |

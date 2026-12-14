@@ -3,7 +3,7 @@ layout: default
 title: Im Designer
 parent: Ausführungsumgebungen
 nav_order: 2
-translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
+translated_from: 9812a8aeb8616b31108a5cb58232f859fa969b4d
 ---
 
 # Ausführungsumgebungen im Designer
@@ -40,11 +40,12 @@ Ein Formular lässt seine Jobs in einer Ausführungsumgebung mit erfolgreichem B
 Jede Ausführungsumgebung ist ein eigener Ordner im Repository, nach ihr benannt, der nur ihre Definition enthält:
 
 ```text
-rte-netapp/
-  rte.yaml
+execution_environments/
+  rte-netapp/
+    execution_environment.yaml
 ```
 
-Ihre `rte.yaml` listet unter `runner_execution_environments:` auf, was ins Image kommt:
+Ihre `execution_environment.yaml` listet unter `runner_execution_environments:` auf, was ins Image kommt:
 
 ```yaml
 runner_execution_environments:
