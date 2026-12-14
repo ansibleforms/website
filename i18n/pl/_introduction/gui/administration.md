@@ -126,7 +126,7 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | **Magazyny sekretów** | HashiCorp Vault i CyberArk, z których można odczytywać poświadczenia. Zobacz [Magazyny sekretów](../secret-stores/). |
 | **Bazy danych** | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem. Zobacz [Bazy danych](../databases.html). |
 | **Runnery** | Miejsca, w których działają zadania: runnery AnsibleForms dla playbooków oraz AWX i podobne dla szablonów. Zobacz [Runnery](../runners.html). |
-| **Buildery** | Buildery, które budują obrazy środowisk wykonawczych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). |
+| **Buildery** | Buildery, które budują obrazy środowisk wykonawczych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). Karta **Ustawienia** każdego buildera ustawia jego **Maks. równoczesnych buildów**. |
 | **SSH** | Para kluczy, którą aplikacja łączy się z git, oraz znane hosty. Zobacz [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Powiadomienia** | Serwery SMTP, Slack, Microsoft Teams, Telegram i webhooki. Zobacz [Kanały powiadomień](../notification-channels.html). |
 | **Asystent czatu** | Dostawca AI asystenta czatu. Zobacz [Asystent czatu](../chat/). |

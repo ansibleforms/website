@@ -126,7 +126,7 @@ AnsibleForms が接続するシステムと、それらにログインするた�
 | **シークレットストア** | 認証情報を読み取れる HashiCorp Vault と CyberArk。 [シークレットストア](../secret-stores/) を参照してください。 |
 | **データベース** | フォームが照会するデータベースと、それぞれの認証情報。 [データベース](../databases.html) を参照してください。 |
 | **ランナー** | ジョブの実行場所。プレイブック用の AnsibleForms ランナーと、テンプレート用の AWX などです。 [ランナー](../runners.html) を参照してください。 |
-| **ビルダー** | 実行環境のイメージをビルドするビルダー (7.9.0 以降)。 [RTE ビルダー](../rte/builder.html) を参照してください。 |
+| **ビルダー** | 実行環境のイメージをビルドするビルダー (7.9.0 以降)。 [RTE ビルダー](../rte/builder.html) を参照してください。 各ビルダーの **設定** タブで **最大同時ビルド数** を設定します。 |
 | **SSH** | アプリが Git に接続するときに使う鍵ペアと、既知のホスト。 [SSH](../repositories/authentication.html#ssh-with-the-generated-key) を参照してください。 |
 | **通知** | SMTP サーバー、Slack、Microsoft Teams、Telegram、Webhook。 [通知チャネル](../notification-channels.html) を参照してください。 |
 | **チャットアシスタント** | チャットアシスタントの AI プロバイダー。 [チャットアシスタント](../chat/) を参照してください。 |

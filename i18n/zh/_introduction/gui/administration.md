@@ -126,7 +126,7 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 | **密钥库** | 可以从中读取凭据的 HashiCorp Vault 和 CyberArk。参见 [密钥库](../secret-stores/)。 |
 | **数据库** | 表单查询的数据库，各自带有其凭据。参见[数据库](../databases.html)。 |
 | **运行器** | 作业运行的地方：用于 playbook 的 AnsibleForms 运行器，以及用于模板的 AWX 等。参见 [运行器](../runners.html)。 |
-| **构建器** | 构建执行环境镜像的构建器，自 7.9.0 起。参见 [RTE 构建器](../rte/builder.html)。 |
+| **构建器** | 构建执行环境镜像的构建器，自 7.9.0 起。参见 [RTE 构建器](../rte/builder.html)。 每个构建器的 **设置** 选项卡设置其 **最大并发构建数**。 |
 | **SSH** | 应用连接 git 时所用的密钥对，以及已知主机。参见 [SSH](../repositories/authentication.html#ssh-with-the-generated-key)。 |
 | **通知** | SMTP 服务器、Slack、Microsoft Teams、Telegram 和 webhook。参见 [通知通道](../notification-channels.html)。 |
 | **聊天助手** | 聊天助手的 AI 提供方。参见 [聊天助手](../chat/)。 |

@@ -126,7 +126,7 @@ Los sistemas a los que accede AnsibleForms, y con qué inicia sesión en ellos.
 | **Almacenes de secretos** | HashiCorp Vault y CyberArk, de donde se pueden leer las credenciales. Consulta [Almacenes de secretos](../secret-stores/). |
 | **Bases de datos** | Las bases de datos que consultan los formularios, cada una con su credencial. Consulta [Bases de datos](../databases.html). |
 | **Runners** | Dónde se ejecutan los trabajos: runners de AnsibleForms para los playbooks, y AWX y similares para las plantillas. Consulta [Runners](../runners.html). |
-| **Builders** | Los builders que compilan las imágenes de los entornos de ejecución, desde la 7.9.0. Consulta [El builder RTE](../rte/builder.html). |
+| **Builders** | Los builders que compilan las imágenes de los entornos de ejecución, desde la 7.9.0. Consulta [El builder RTE](../rte/builder.html). La pestaña **Configuración** de cada builder define su **Máximo de compilaciones simultáneas**. |
 | **SSH** | El par de claves con el que la aplicación se conecta a git, y los hosts conocidos. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificaciones** | Servidores SMTP, Slack, Microsoft Teams, Telegram y webhooks. Consulta [Canales de notificación](../notification-channels.html). |
 | **Asistente de chat** | El proveedor de IA del asistente de chat. Consulta [Asistente de chat](../chat/). |
