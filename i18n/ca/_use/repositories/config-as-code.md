@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
 ---
 
 # Configuració a git
@@ -33,7 +33,7 @@ El pas **Ús** d'un repositori, al seu assistent i a la pestanya **Ús** de la s
 | **Tasques** | **Programacions** (`use_for_schedules`) |
 | **Sistema** | **General** (`use_for_general`) |
 | **Aparença** | **Valors predeterminats** (`use_for_defaults`), **Logotip** (`use_for_logo`), **Icona** (`use_for_icon`), **Nom** (`use_for_name`), **Enllaços** (`use_for_links`), **Etiquetes** (`use_for_labels`), **Anuncis** (`use_for_announcements`) |
-| **Accés** | **Avís legal** (`use_for_disclaimer`), **Usuaris** (`use_for_users`), **Grups** (`use_for_groups`), **Rols** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Accés** | **Avís legal** (`use_for_disclaimer`), **Usuaris** (`use_for_users`), **Grups** (`use_for_groups`), **Rols** (`use_for_roles`), **Delegacions** (`use_for_delegations`, des de la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connexions** | **Repositoris** (`use_for_repositories`), **Credencials** (`use_for_credentials`), **Magatzems de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, des de la 7.9.0), **Bases de dades** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificacions** (`use_for_notifications`), **Assistent de xat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formularis**, **Inventaris**, **Playbooks** i **Workflows** es poden marcar en diversos repositoris. Un formulari executa els playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cadascun dels altres tipus pertany a un repositori com a màxim, i l'API i el config seed en rebutgen un segon. Un tipus que té un altre repositori es mostra marcat en gris i desactivat, amb un tooltip que anomena aquest repositori: `Ja el gestiona el repositori "platform"`.
@@ -51,6 +51,7 @@ Un repositori conté un tipus en qualsevol fitxer YAML, amb qualsevol nom i a qu
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | un mapa, per al que l'aplicació només en té un; el dona un fitxer com a màxim |
 | `controller_users:` | una llista d'usuaris, cadascun identificat pel seu `type` (local si s'omet) i el seu `username` |
 | `controller_disclaimer:` | una llista de versions, cadascuna identificada per la seva `version` |
+| `controller_approval_delegations:` | una llista de delegacions, cadascuna identificada pel seu `user` i el seu `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | els rols i les categories com a llistes, les constants com un sol mapa: vegeu [Rols](roles.html), [Categories](categories.html), [Constants](constants.html) |
 | qualsevol altra clau `controller_` | una llista d'entrades, cadascuna identificada pel seu `name` |
 
@@ -278,6 +279,19 @@ controller_users:
 ```
 
 La `password` d'un usuari local és només una referència `${ENV}`, amb hash en llegir-la. Un usuari d'un directori (`ldap`, `entraid`, `oidc`) només dona la seva `description` i `blocked`. L'admin integrat mai no es llegeix de git ni s'hi escriu.
+
+### Delegacions d'aprovació
+
+Des de la 7.12.0 les [delegacions d'aprovació](../profile/approvals.html) són una llista `controller_approval_delegations:`: les aprovacions d'un usuari passen a un altre del primer a l'últim dia, tots dos inclosos.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+```
 
 ### LDAP i SSO
 

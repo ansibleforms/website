@@ -2,17 +2,17 @@
 layout: default
 title: Votre profil
 nav_order: 4
-description: Votre compte, vos préférences, votre mot de passe, vos autorisations et vos tokens d'API
+description: Votre compte, vos préférences, votre mot de passe, vos autorisations, vos approbations et vos tokens d'API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
+translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
 ---
 
 # Votre profil
 {: .no_toc }
 
-Votre compte, vos préférences, votre mot de passe, vos autorisations et vos jetons d'API
+Votre compte, vos préférences, votre mot de passe, vos autorisations, vos approbations et vos jetons d'API
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ Votre compte, vos préférences, votre mot de passe, vos autorisations et vos je
 
 ---
 
-Pour chaque utilisateur : votre propre compte, vos préférences, votre mot de passe, vos autorisations et vos jetons d'API.
+Pour chaque utilisateur : votre propre compte, vos préférences, votre mot de passe, vos autorisations, vos approbations et vos jetons d'API.
 
 Ouvrez votre profil depuis l'avatar en haut à droite : **Profil**.
 
@@ -34,11 +34,14 @@ Le menu de gauche liste les vues du profil par ordre alphabétique. Chaque vue a
 |---|---|
 | Compte | `/profile/account` |
 | Jetons d'API | `/profile/token` |
+| Approbations | `/profile/approvals` |
 | Mot de passe | `/profile/password` |
 | Autorisations | `/profile/permissions` |
 | Préférences | `/profile/preferences` |
 
 `/profile` seul ouvre la première vue du menu. Les vues que vos rôles n'autorisent pas sont masquées ; leur adresse ouvre plutôt la première vue. **Jetons d'API** n'est affiché que lorsque l'un de vos rôles a l'option de rôle `allowApiTokens`.
+
+Depuis la 7.12.0, **Approbations** confie vos approbations à un autre utilisateur pendant votre absence : voir [Approbations](approvals.html).
 
 ---
 

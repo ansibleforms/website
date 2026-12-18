@@ -5,7 +5,7 @@ parent: Repositoris Git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Rols
@@ -170,6 +170,7 @@ Les `options` d'un rol activen o desactiven funcions per als seus membres. La p�
 | `allowStoredJobsShare` | Compartir una [tasca desada](../jobs/stored-jobs.html) amb altres usuaris, que la carreguen des del formulari; continua sent seva (des de la 7.5.0) | Només admins |
 | `allowStoredJobsViewAll` | Veure i carregar les tasques desades que han compartit altres usuaris (des de la 7.5.0) | Només admins |
 | `allowFileUploads` | Pujar fitxers mitjançant els camps de fitxer d'un formulari (des de la 7.3.0) | Activat |
+| `allowApprovalDelegation` | Cedir les seves aprovacions a un altre usuari durant un temps, a [Perfil > Aprovacions](../profile/approvals.html) (des de la 7.12.0) | Activat |
 | **Accés i integracions** | | |
 | `admin` | Ser administrador, com els membres del rol `admin`: tots els formularis, el dissenyador, la configuració i els usuaris (des de la 7.6.0) | Desactivat; sempre activat per a `admin`, mai per a `default` |
 | `allowLogin` | Iniciar sessió a AnsibleForms | Activat |

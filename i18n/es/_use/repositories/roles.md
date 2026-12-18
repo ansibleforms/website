@@ -5,7 +5,7 @@ parent: Repositorios git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Roles
@@ -170,6 +170,7 @@ Las `options` de un rol activan o desactivan funciones para sus miembros. La pá
 | `allowStoredJobsShare` | Compartir un [trabajo guardado](../jobs/stored-jobs.html) con otros usuarios, que lo cargan desde el formulario; sigue siendo suyo (desde la 7.5.0) | Solo admins |
 | `allowStoredJobsViewAll` | Ver y cargar los trabajos guardados que compartieron otros usuarios (desde la 7.5.0) | Solo admins |
 | `allowFileUploads` | Subir archivos mediante los campos de archivo de un formulario (desde la 7.3.0) | Activado |
+| `allowApprovalDelegation` | Ceder sus aprobaciones a otro usuario durante un tiempo, en [Perfil > Aprobaciones](../profile/approvals.html) (desde la 7.12.0) | Activado |
 | **Acceso e integraciones** | | |
 | `admin` | Ser administrador, como los miembros del rol `admin`: todos los formularios, el diseñador, la configuración y los usuarios (desde la 7.6.0) | Desactivado; siempre activado para `admin`, nunca para `default` |
 | `allowLogin` | Iniciar sesión en AnsibleForms | Activado |

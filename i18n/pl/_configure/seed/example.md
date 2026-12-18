@@ -3,7 +3,7 @@ layout: default
 title: Przykład
 parent: Config seed
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
 ---
 
 # Przykład
@@ -224,6 +224,15 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +340,7 @@ Od wersji 7.8.0 każdy typ użycia ma swoją flagę. `use_for_forms`, `use_for_p
 | Zadania | `use_for_schedules` |
 | System | `use_for_general` |
 | Wygląd | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Dostęp | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Dostęp | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (od 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Połączenia | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (od 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Formularze, workflowy i inwentarze może przechowywać kilka repozytoriów. Każdy inny typ przechowuje co najwyżej jedno repozytorium: seed, który ustawia tę samą z tych flag na dwóch repozytoriach, jest odrzucany. To, co każdy typ trzyma w gicie, opisuje strona [Repozytoria git](../repositories/).
@@ -380,6 +389,8 @@ Element użytkownika ma `username` i `type`:
 | `ldap`, `entraid`, `oidc` | Tylko `description` i `blocked`: reszta pochodzi z jego katalogu przy każdym logowaniu |
 
 Nowy lokalny użytkownik dostaje grupy seeda, które go wymieniają, więc daj mu co najmniej jedną. Bez `password` nie może się zalogować, dopóki admin nie ustawi go w aplikacji. Użytkownik katalogu jest tworzony, zanim w ogóle się zaloguje, więc osoba odchodząca jest zablokowana, zanim spróbuje. Wbudowanego admina nigdy się nie deklaruje: pozostaje drogą powrotu.
+
+Od 7.12.0 sekcja `approval_delegations` przekazuje zatwierdzenia użytkownika innemu od `start` do `end` (zobacz [Zatwierdzenia](../profile/approvals.html)). Każdy element jest rozpoznawany po swoim `user` i `start`, tworzony lub zmieniany przy każdym zastosowaniu i nigdy nie usuwany.
 
 ---
 

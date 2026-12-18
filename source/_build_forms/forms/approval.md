@@ -44,6 +44,42 @@ approval:
 
 ---
 
+## Approvers and stages
+
+From 7.12.0 an approval names its approvers by `roles`, local `groups` (`local/<group>`) and `users` (`<type>/<username>`, a bare name being local), any of the three. With `stages`, the approval runs in order: each stage has its own approvers, `required`, `timeout` and `onTimeout`, and an optional `title`. The next stage starts when one is approved; a reject at any stage ends the job. A team lead, then 2 of 3 DBAs:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  stages:
+    - title: Team lead
+      users:
+        - ldap/maria
+    - title: DBAs
+      groups:
+        - local/dbas
+      required: 2
+      timeout: 1440        # minutes
+      onTimeout: reject
+```
+
+Someone who approved one stage cannot approve a later one, so each stage takes another person; set `allowSameApprover: true` to let them. The job page shows the stages in a chain, with the votes of the stage running and who still has to decide. A form with a single approval and no `stages` works as before, as one stage.
+
+In the designer, the **Ask for approval** section of a form's **Visual** tab edits the stages: **Add stage** adds one, and each has its title, roles, groups, users, quorum and timeout.
+
+---
+
+## Delegation
+
+From 7.12.0 a user who is away hands their approvals to another user for a while, from **Profile > Approvals** (see [Approvals](../profile/approvals.html)). From the first day to the last, the delegate approves or rejects for them on every stage that names them, and the job's votes say so: `approved by john, for ldap/maria`.
+
+- A user counts once in a stage's `required`, whether they or their delegate votes.
+- The delegate never votes for the user who launched the job, unless `allowSelf` is set.
+- A delegate cannot hand on what was delegated to them, and a blocked user neither delegates nor is a delegate.
+
+---
+
 ## Attributes
 
 The attributes of an approval point:

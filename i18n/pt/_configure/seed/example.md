@@ -3,7 +3,7 @@ layout: default
 title: Exemplo
 parent: Config seed
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
 ---
 
 # Exemplo
@@ -224,6 +224,15 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +340,7 @@ Desde a 7.8.0, cada tipo de utilização tem a sua flag. `use_for_forms`, `use_f
 | Tarefas | `use_for_schedules` |
 | Sistema | `use_for_general` |
 | Aparência | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Acesso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Acesso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (a partir da 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Ligações | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (a partir da 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Vários repositórios podem conter formulários, workflows e inventários. Qualquer outro tipo é contido por um repositório no máximo: um seed que define a mesma dessas flags em dois repositórios é recusado. O que cada tipo guarda no git está descrito em [Repositórios git](../repositories/).
@@ -380,6 +389,8 @@ Um item de utilizador tem um `username` e um `type`:
 | `ldap`, `entraid`, `oidc` | Só `description` e `blocked`: o resto vem do seu diretório em cada início de sessão |
 
 Um utilizador local novo fica com os grupos do seed que o listam, por isso dê-lhe pelo menos um. Sem `password` não pode iniciar sessão até um admin definir uma na aplicação. Um utilizador de diretório é criado antes de alguma vez iniciar sessão, por isso quem sai é bloqueado antes de tentar. O admin incorporado nunca é declarado: continua a ser o caminho de regresso.
+
+A partir da 7.12.0 a secção `approval_delegations` entrega as aprovações de um utilizador a outro de `start` a `end` (ver [Aprovações](../profile/approvals.html)). Cada item é identificado pelo seu `user` e `start`, criado ou alterado em cada aplicação e nunca eliminado.
 
 ---
 

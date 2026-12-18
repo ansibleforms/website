@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
 ---
 
 # git での設定
@@ -33,7 +33,7 @@ translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
 | **ジョブ** | **スケジュール** ( `use_for_schedules` ) |
 | **システム** | **全般** ( `use_for_general` ) |
 | **外観** | **既定値** ( `use_for_defaults` )、 **ロゴ** ( `use_for_logo` )、 **アイコン** ( `use_for_icon` )、 **名前** ( `use_for_name` )、 **リンク** ( `use_for_links` )、 **ラベル** ( `use_for_labels` )、 **お知らせ** ( `use_for_announcements` ) |
-| **アクセス** | **免責事項** ( `use_for_disclaimer` )、 **ユーザー** ( `use_for_users` )、 **グループ** ( `use_for_groups` )、 **ロール** ( `use_for_roles` )、 **LDAP** ( `use_for_ldap` )、 **SSO** ( `use_for_sso` ) |
+| **アクセス** | **免責事項** ( `use_for_disclaimer` )、 **ユーザー** ( `use_for_users` )、 **グループ** ( `use_for_groups` )、 **ロール** ( `use_for_roles` )、 **委任** ( `use_for_delegations` 、7.12.0 以降)、 **LDAP** ( `use_for_ldap` )、 **SSO** ( `use_for_sso` ) |
 | **接続** | **リポジトリ** ( `use_for_repositories` )、 **認証情報** ( `use_for_credentials` )、 **シークレットストア** ( `use_for_secret_stores` )、 **レジストリ** ( `use_for_registries` 、7.9.0 以降)、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **SSH** ( `use_for_ssh` )、 **通知** ( `use_for_notifications` )、 **チャットアシスタント** ( `use_for_chat_assistant` )、 **MCP** ( `use_for_mcp` )、 **Syslog** ( `use_for_syslog` ) |
 
 **フォーム**、 **インベントリ**、 **Playbook**、 **ワークフロー** は複数のリポジトリでチェックできます。フォームは最初の **Playbook** リポジトリの playbook を実行しますが、 `playbookRepository` で自分のリポジトリを指定した場合はそちらを使います。ほかの種類はすべて最大 1 つのリポジトリにしか属さず、2 つ目は API でも設定シードでも拒否されます。別のリポジトリが保持している種類は、チェック済みのグレーで無効として表示され、ツールチップにそのリポジトリの名前が示されます: `リポジトリ「platform」で管理済み`。
@@ -51,6 +51,7 @@ translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
 | `controller_general:`、 `controller_mcp:`、 `controller_ssh:`、 `controller_chat_assistant:`、 `controller_defaults:`、 `controller_logo:`、 `controller_icon:`、 `controller_name:`、 `controller_links:` | 1 つのマップ。アプリに 1 つしかないもの用で、これを持つファイルは最大 1 つです |
 | `controller_users:` | ユーザーの一覧。各ユーザーは `type` (省略時はローカル) と `username` で識別されます |
 | `controller_disclaimer:` | バージョンの一覧。各バージョンは `version` で識別されます |
+| `controller_approval_delegations:` | 委任の一覧。各委任は `user` と `start` で識別されます |
 | `controller_roles:`、 `controller_categories:`、 `controller_constants:` | ロールとカテゴリはリストで、定数は 1 つのマップで: [ロール](roles.html)、 [カテゴリ](categories.html)、 [定数](constants.html) を参照 |
 | そのほかの `controller_` キー | 項目の一覧。各項目は `name` で識別されます |
 
@@ -278,6 +279,19 @@ controller_users:
 ```
 
 ローカルユーザーの `password` は `${ENV}` 参照だけで、読み込み時にハッシュ化されます。ディレクトリのユーザー ( `ldap`、 `entraid`、`oidc` ) は `description` と `blocked` だけを指定します。組み込みの admin が git から読み込まれたり git に書き込まれたりすることはありません。
+
+### 承認の委任
+
+7.12.0 から、 [承認の委任](../profile/approvals.html) は `controller_approval_delegations:` リストです。ユーザーの承認は、初日から最終日まで（両日を含む）別のユーザーに渡ります。
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+```
 
 ### LDAP と SSO
 

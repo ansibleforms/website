@@ -3,7 +3,7 @@ layout: default
 title: Puntos de aprobación
 parent: "Tipos de formulario"
 nav_order: 8
-translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
+translated_from: 9b663784c5573eba4943e719ce282295ab343363
 ---
 
 # Puntos de aprobación
@@ -42,6 +42,42 @@ approval:
     - approvers
   allowSelf: true
 ```
+
+---
+
+## Aprobadores y etapas
+
+Desde la 7.12.0 una aprobación nombra a sus aprobadores por `roles`, `groups` locales (`local/<group>`) y `users` (`<type>/<username>`, un nombre solo es local), cualquiera de los tres. Con `stages`, la aprobación avanza en orden: cada etapa tiene sus propios aprobadores, `required`, `timeout` y `onTimeout`, y un `title` opcional. La siguiente etapa empieza cuando una se aprueba; un rechazo en cualquier etapa termina el trabajo. Un jefe de equipo, luego 2 de 3 DBA:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  stages:
+    - title: Team lead
+      users:
+        - ldap/maria
+    - title: DBAs
+      groups:
+        - local/dbas
+      required: 2
+      timeout: 1440        # minutes
+      onTimeout: reject
+```
+
+Quien aprobó una etapa no puede aprobar una posterior, así que cada etapa requiere otra persona; pon `allowSameApprover: true` para permitirlo. La página del trabajo muestra las etapas en cadena, con los votos de la etapa en curso y quién falta por decidir. Un formulario con una sola aprobación y sin `stages` funciona como antes, como una etapa.
+
+En el diseñador, la sección **Pedir aprobación** de la pestaña **Visual** de un formulario edita las etapas: **Añadir etapa** añade una, y cada una tiene su título, roles, grupos, usuarios, quórum y tiempo límite.
+
+---
+
+## Delegación
+
+Desde la 7.12.0 un usuario ausente cede sus aprobaciones a otro usuario durante un tiempo, desde **Perfil > Aprobaciones** (ver [Aprobaciones](../profile/approvals.html)). Del primer al último día, el delegado aprueba o rechaza por él en cada etapa que lo nombra, y los votos del trabajo lo indican: `approved by john, for ldap/maria`.
+
+- Un usuario cuenta una vez en el `required` de una etapa, vote él o su delegado.
+- El delegado nunca vota por el usuario que lanzó el trabajo, salvo que se defina `allowSelf`.
+- Un delegado no puede pasar a otro lo que le delegaron, y un usuario bloqueado ni delega ni es delegado.
 
 ---
 

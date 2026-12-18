@@ -3,7 +3,7 @@ layout: default
 title: Esempio
 parent: Config seed
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
 ---
 
 # Esempio
@@ -224,6 +224,15 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +340,7 @@ Dalla 7.8.0 ogni tipo di utilizzo ha il suo flag. `use_for_forms`, `use_for_play
 | Job | `use_for_schedules` |
 | Sistema | `use_for_general` |
 | Aspetto | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Accesso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Accesso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (dalla 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Connessioni | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (dalla 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Più repository possono contenere moduli, workflow e inventari. Ogni altro tipo è contenuto da un repository al massimo: un seed che imposta lo stesso di questi flag su due repository viene rifiutato. Cosa ogni tipo tiene in git è descritto in [Repository git](../repositories/).
@@ -380,6 +389,8 @@ Un elemento utente ha uno `username` e un `type`:
 | `ldap`, `entraid`, `oidc` | Solo `description` e `blocked`: il resto arriva dalla sua directory a ogni accesso |
 
 Un nuovo utente locale prende i gruppi del seed che lo elencano, quindi dagliene almeno uno. Senza `password` non può accedere finché un admin non ne imposta una nell'app. Un utente di una directory viene creato prima ancora del suo primo accesso, così chi se n'è andato è bloccato prima di provarci. L'admin integrato non viene mai dichiarato: resta la via per rientrare.
+
+Dalla 7.12.0 la sezione `approval_delegations` affida le approvazioni di un utente a un altro da `start` a `end` (vedi [Approvazioni](../profile/approvals.html)). Ogni elemento è trovato dal suo `user` e dal suo `start`, creato o modificato a ogni applicazione e mai eliminato.
 
 ---
 

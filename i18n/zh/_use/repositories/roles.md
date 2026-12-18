@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # 角色
@@ -170,6 +170,7 @@ controller_roles:
 | `allowStoredJobsShare` | 与其他用户共享 [已保存的作业](../jobs/stored-jobs.html)，他们从表单中加载它；它仍归共享者所有（从 7.5.0 起） | 仅管理员 |
 | `allowStoredJobsViewAll` | 查看并加载其他用户共享的已保存作业（从 7.5.0 起） | 仅管理员 |
 | `allowFileUploads` | 通过表单的文件字段上传文件（从 7.3.0 起） | 开 |
+| `allowApprovalDelegation` | 在 [个人资料 > 审批](../profile/approvals.html) 中把自己的审批在一段时间内交给另一位用户（从 7.12.0 起） | 开 |
 | **访问和集成** | | |
 | `admin` | 成为管理员，与 `admin` 角色的成员一样：所有表单、设计器、设置和用户（从 7.6.0 起） | 关；`admin` 始终开，`default` 始终关 |
 | `allowLogin` | 登录 AnsibleForms | 开 |

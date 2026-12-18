@@ -5,7 +5,7 @@ parent: Repositorios git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
 ---
 
 # Configuración en git
@@ -33,7 +33,7 @@ El paso **Uso** de un repositorio, en su asistente y en la pestaña **Uso** de s
 | **Trabajos** | **Programaciones** (`use_for_schedules`) |
 | **Sistema** | **General** (`use_for_general`) |
 | **Apariencia** | **Valores predeterminados** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icono** (`use_for_icon`), **Nombre** (`use_for_name`), **Enlaces** (`use_for_links`), **Etiquetas** (`use_for_labels`), **Anuncios** (`use_for_announcements`) |
-| **Acceso** | **Aviso legal** (`use_for_disclaimer`), **Usuarios** (`use_for_users`), **Grupos** (`use_for_groups`), **Roles** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Acceso** | **Aviso legal** (`use_for_disclaimer`), **Usuarios** (`use_for_users`), **Grupos** (`use_for_groups`), **Roles** (`use_for_roles`), **Delegaciones** (`use_for_delegations`, desde la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Conexiones** | **Repositorios** (`use_for_repositories`), **Credenciales** (`use_for_credentials`), **Almacenes de secretos** (`use_for_secret_stores`), **Registros** (`use_for_registries`, desde la 7.9.0), **Bases de datos** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificaciones** (`use_for_notifications`), **Asistente de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formularios**, **Inventarios**, **Playbooks** y **Workflows** pueden marcarse en varios repositorios. Un formulario ejecuta los playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada uno de los demás tipos pertenece a un repositorio como máximo, y la API y el config seed rechazan un segundo. Un tipo que tiene otro repositorio se muestra marcado en gris y desactivado, con un tooltip que nombra ese repositorio: `Ya lo gestiona el repositorio "platform"`.
@@ -51,6 +51,7 @@ Un repositorio contiene un tipo en cualquier archivo YAML, con cualquier nombre 
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | un mapa, para lo que la aplicación tiene uno solo; lo da un archivo como máximo |
 | `controller_users:` | una lista de usuarios, cada uno identificado por su `type` (local si se omite) y su `username` |
 | `controller_disclaimer:` | una lista de versiones, cada una identificada por su `version` |
+| `controller_approval_delegations:` | una lista de delegaciones, cada una identificada por su `user` y su `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | los roles y las categorías como listas, las constantes como un mapa: consulta [Roles](roles.html), [Categorías](categories.html), [Constantes](constants.html) |
 | cualquier otra clave `controller_` | una lista de entradas, cada una identificada por su `name` |
 
@@ -278,6 +279,19 @@ controller_users:
 ```
 
 La `password` de un usuario local es solo una referencia `${ENV}`, cifrada con hash al leerla. Un usuario de un directorio (`ldap`, `entraid`, `oidc`) solo da su `description` y `blocked`. El admin integrado nunca se lee de git ni se escribe en él.
+
+### Delegaciones de aprobación
+
+Desde la 7.12.0 las [delegaciones de aprobación](../profile/approvals.html) son una lista `controller_approval_delegations:`: las aprobaciones de un usuario pasan a otro del primer al último día, ambos incluidos.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+```
 
 ### LDAP y SSO
 

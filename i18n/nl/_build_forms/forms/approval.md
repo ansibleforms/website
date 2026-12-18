@@ -3,7 +3,7 @@ layout: default
 title: Goedkeuringspunten
 parent: "Formuliertypen"
 nav_order: 8
-translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
+translated_from: 9b663784c5573eba4943e719ce282295ab343363
 ---
 
 # Goedkeuringspunten
@@ -42,6 +42,42 @@ approval:
     - approvers
   allowSelf: true
 ```
+
+---
+
+## Goedkeurders en fasen
+
+Vanaf 7.12.0 noemt een goedkeuring haar goedkeurders via `roles`, lokale `groups` (`local/<group>`) en `users` (`<type>/<username>`, een losse naam is lokaal), elk van de drie. Met `stages` verloopt de goedkeuring op volgorde: elke fase heeft eigen goedkeurders, `required`, `timeout` en `onTimeout`, en een optionele `title`. De volgende fase begint zodra er een is goedgekeurd; een afwijzing in welke fase ook beëindigt de job. Een teamleider, daarna 2 van de 3 DBA's:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  stages:
+    - title: Team lead
+      users:
+        - ldap/maria
+    - title: DBAs
+      groups:
+        - local/dbas
+      required: 2
+      timeout: 1440        # minutes
+      onTimeout: reject
+```
+
+Wie een fase heeft goedgekeurd, kan geen latere goedkeuren, dus elke fase vraagt een andere persoon; zet `allowSameApprover: true` om dat toe te staan. De jobpagina toont de fasen als keten, met de stemmen van de lopende fase en wie nog moet beslissen. Een formulier met één goedkeuring en zonder `stages` werkt zoals voorheen, als één fase.
+
+In de designer bewerkt de sectie **Goedkeuring vragen** van het tabblad **Visueel** van een formulier de fasen: **Fase toevoegen** voegt er een toe, en elke fase heeft haar titel, rollen, groepen, gebruikers, quorum en time-out.
+
+---
+
+## Delegatie
+
+Vanaf 7.12.0 draagt een afwezige gebruiker zijn goedkeuringen een tijdje over aan een andere gebruiker, via **Profiel > Goedkeuringen** (zie [Goedkeuringen](../profile/approvals.html)). Van de eerste tot de laatste dag keurt de gedelegeerde voor hem goed of af in elke fase die hem noemt, en de stemmen van de job zeggen dat: `approved by john, for ldap/maria`.
+
+- Een gebruiker telt één keer mee in de `required` van een fase, of hij nu zelf stemt of zijn gedelegeerde.
+- De gedelegeerde stemt nooit voor de gebruiker die de job startte, tenzij `allowSelf` is gezet.
+- Een gedelegeerde kan niet doorgeven wat aan hem is gedelegeerd, en een geblokkeerde gebruiker delegeert niet en is geen gedelegeerde.
 
 ---
 

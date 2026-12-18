@@ -5,7 +5,7 @@ parent: Dépôts git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
 ---
 
 # Configuration dans git
@@ -33,7 +33,7 @@ L'étape **Utilisation** d'un dépôt, dans son assistant et dans l'onglet **Uti
 | **Jobs** | **Planifications** (`use_for_schedules`) |
 | **Système** | **Général** (`use_for_general`) |
 | **Apparence** | **Valeurs par défaut** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icône** (`use_for_icon`), **Nom** (`use_for_name`), **Liens** (`use_for_links`), **Étiquettes** (`use_for_labels`), **Annonces** (`use_for_announcements`) |
-| **Accès** | **Avertissement** (`use_for_disclaimer`), **Utilisateurs** (`use_for_users`), **Groupes** (`use_for_groups`), **Rôles** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Accès** | **Avertissement** (`use_for_disclaimer`), **Utilisateurs** (`use_for_users`), **Groupes** (`use_for_groups`), **Rôles** (`use_for_roles`), **Délégations** (`use_for_delegations`, depuis la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connexions** | **Dépôts** (`use_for_repositories`), **Identifiants** (`use_for_credentials`), **Coffres de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, depuis la 7.9.0), **Bases de données** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Assistant de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulaires**, **Inventaires**, **Playbooks** et **Workflows** peuvent être cochés sur plusieurs dépôts. Un formulaire exécute les playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque autre type appartient à un dépôt au plus, et un deuxième est refusé par l'API et par le config seed. Un type qu'un autre dépôt détient apparaît coché en gris et désactivé, son infobulle nommant ce dépôt : `Déjà géré par le dépôt « platform »`.
@@ -51,6 +51,7 @@ Un dépôt contient un type dans n'importe quel fichier YAML, de n'importe quel 
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | une map, pour ce dont l'application n'a qu'un exemplaire ; un seul fichier au plus la donne |
 | `controller_users:` | une liste d'utilisateurs, chacun retrouvé par son `type` (local quand il est omis) et son `username` |
 | `controller_disclaimer:` | une liste de versions, chacune retrouvée par sa `version` |
+| `controller_approval_delegations:` | une liste de délégations, chacune retrouvée par son `user` et son `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | les rôles et les catégories sous forme de listes, les constantes sous forme d'une map : voir [Rôles](roles.html), [Catégories](categories.html), [Constantes](constants.html) |
 | toute autre clé `controller_` | une liste d'entrées, chacune retrouvée par son `name` |
 
@@ -278,6 +279,19 @@ controller_users:
 ```
 
 Le `password` d'un utilisateur local n'est qu'une référence `${ENV}`, hachée à la lecture. Un utilisateur d'un annuaire (`ldap`, `entraid`, `oidc`) ne donne que sa `description` et `blocked`. L'admin intégré n'est jamais lu depuis git ni écrit dans git.
+
+### Délégations d'approbation
+
+Depuis la 7.12.0, les [délégations d'approbation](../profile/approvals.html) sont une liste `controller_approval_delegations:` : les approbations d'un utilisateur vont à un autre du premier au dernier jour, tous deux inclus.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+```
 
 ### LDAP et SSO
 
