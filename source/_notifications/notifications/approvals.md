@@ -56,7 +56,7 @@ A few details:
 
 ### With stages
 
-When the approval has [stages](../forms/approval.html#approvers-and-stages), each stage asks as it starts:
+When the approval has [stages](../forms/approval.html), each stage asks as it starts:
 
 - Its title says which stage it is: "Production database change: DBAs (stage 2 of 2)".
 - A stage may name its own `notifications` and `channels`.
@@ -112,4 +112,4 @@ A follow-up says how the stage ended and who decided:
 - "Job 42: rejected by tom at 11:05"
 - the same for a stage that timed out, was aborted, or whose job was deleted.
 
-It comes once per stage, however many people vote, so a stage that needs three approvals does not fill the channel. Times are in the app's time zone (**Settings > Appearance > Defaults**). A delegate's vote says for whom: "approved by john, for ldap/maria" (see [Delegation](../forms/approval.html#delegation)).
+It comes once per stage, however many people vote, so a stage that needs three approvals does not fill the channel. Times are in the app's time zone (**Settings > Appearance > Defaults**). A delegate's vote says for whom: "approved by john, for ldap/maria" (see [Delegation](../forms/approval.html)).
