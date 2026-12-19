@@ -227,6 +227,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -389,7 +390,7 @@ A user item has a `username` and a `type`:
 
 A new local user takes the groups of the seed that list it, so give it at least one. Without a `password` it cannot sign in until an admin sets one in the app. A directory user is made before it ever signs in, so a leaver is blocked before they try. The built-in admin is never declared: it stays the way back in.
 
-Since 7.12.0 the `approval_delegations` section hands a user's approvals to another from `start` to `end` (see [Approvals](../profile/approvals.html)). Each item is found by its `user` and `start`, made or changed at each apply and never deleted.
+Since 7.12.0 the `approval_delegations` section hands a user's approvals to a user, a group or a role from `start` to `end` (see [Approvals](../profile/approvals.html)). Each item is found by its `user` and `start`, made or changed at each apply and never deleted.
 
 ---
 

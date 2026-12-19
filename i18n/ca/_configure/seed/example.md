@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Llavor de configuració
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Exemple
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Un element d'usuari té un `username` i un `type`:
 
 Un usuari local nou rep els grups de la llavor que l'enumeren, així que dona-li'n almenys un. Sense `password` no pot iniciar sessió fins que un admin n'hi defineixi una a l'aplicació. Un usuari d'un directori es crea abans que iniciï mai sessió, de manera que algú que se'n va queda bloquejat abans d'intentar-ho. L'admin integrat no es declara mai: continua sent el camí de tornada.
 
-Des de la 7.12.0 la secció `approval_delegations` cedeix les aprovacions d'un usuari a un altre de `start` a `end` (vegeu [Aprovacions](../profile/approvals.html)). Cada element s'identifica pel seu `user` i el seu `start`, es crea o es canvia a cada aplicació i mai s'esborra.
+Des de la 7.12.0 la secció `approval_delegations` cedeix les aprovacions d'un usuari a un altre usuari, un grup o un rol de `start` a `end` (vegeu [Aprovacions](../profile/approvals.html)). Cada element s'identifica pel seu `user` i el seu `start`, es crea o es canvia a cada aplicació i mai s'esborra.
 
 ---
 

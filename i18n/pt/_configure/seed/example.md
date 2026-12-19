@@ -3,7 +3,7 @@ layout: default
 title: Exemplo
 parent: Config seed
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Exemplo
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Um item de utilizador tem um `username` e um `type`:
 
 Um utilizador local novo fica com os grupos do seed que o listam, por isso dê-lhe pelo menos um. Sem `password` não pode iniciar sessão até um admin definir uma na aplicação. Um utilizador de diretório é criado antes de alguma vez iniciar sessão, por isso quem sai é bloqueado antes de tentar. O admin incorporado nunca é declarado: continua a ser o caminho de regresso.
 
-A partir da 7.12.0 a secção `approval_delegations` entrega as aprovações de um utilizador a outro de `start` a `end` (ver [Aprovações](../profile/approvals.html)). Cada item é identificado pelo seu `user` e `start`, criado ou alterado em cada aplicação e nunca eliminado.
+A partir da 7.12.0 a secção `approval_delegations` entrega as aprovações de um utilizador a outro utilizador, grupo ou função de `start` a `end` (ver [Aprovações](../profile/approvals.html)). Cada item é identificado pelo seu `user` e `start`, criado ou alterado em cada aplicação e nunca eliminado.
 
 ---
 

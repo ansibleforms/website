@@ -3,7 +3,7 @@ layout: default
 title: Punti di approvazione
 parent: "Tipi di modulo"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Punti di approvazione
@@ -73,8 +73,10 @@ Nel designer, la sezione **Chiedi approvazione** della scheda **Visuale** di un 
 
 ## Delega
 
-Dalla 7.12.0 un utente assente affida le sue approvazioni a un altro utente per un periodo, da **Profilo > Approvazioni** (vedi [Approvazioni](../profile/approvals.html)). Dal primo all'ultimo giorno il delegato approva o rifiuta al suo posto in ogni fase che lo indica, e i voti del job lo dicono: `approved by john, for ldap/maria`.
+Dalla 7.12.0 un utente assente affida le sue approvazioni a un altro utente, un gruppo o un ruolo per un periodo, da **Profilo > Approvazioni** (vedi [Approvazioni](../profile/approvals.html)). Dal primo all'ultimo giorno il delegato approva o rifiuta al suo posto in ogni fase che lo indica, e i voti del job lo dicono: `approved by john, for ldap/maria`.
 
+- A un gruppo o un ruolo, può votare qualsiasi membro del gruppo o chi ha il ruolo, verificato al momento del voto.
+- Il suo voto dice quale: `approved by john (ldap/DBAs), for ldap/maria`.
 - Un utente conta una volta nel `required` di una fase, che voti lui o il suo delegato.
 - Il delegato non vota mai per l'utente che ha avviato il job, a meno che non sia impostato `allowSelf`.
 - Un delegato non può passare ad altri ciò che gli è stato delegato, e un utente bloccato non delega né è delegato.

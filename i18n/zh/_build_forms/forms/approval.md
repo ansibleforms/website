@@ -3,7 +3,7 @@ layout: default
 title: 审批点
 parent: "表单类型"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # 审批点
@@ -73,8 +73,10 @@ approval:
 
 ## 委托
 
-自 7.12.0 起，不在的用户可以在 **个人资料 > 审批** 中把自己的审批在一段时间内交给另一位用户（参见 [审批](../profile/approvals.html)）。从第一天到最后一天，受托人在每个指定该用户的阶段代其批准或拒绝，作业的投票也会说明：`approved by john, for ldap/maria`。
+自 7.12.0 起，不在的用户可以在 **个人资料 > 审批** 中把自己的审批在一段时间内交给另一位用户、组或角色（参见 [审批](../profile/approvals.html)）。从第一天到最后一天，受托人在每个指定该用户的阶段代其批准或拒绝，作业的投票也会说明：`approved by john, for ldap/maria`。
 
+- 委托给组或角色时，该组的任何成员或拥有该角色的任何人都可以投票，在投票时匹配。
+- 其投票会注明是通过哪一个：`approved by john (ldap/DBAs), for ldap/maria`。
 - 无论是本人还是受托人投票，一个用户在阶段的 `required` 中只计一次。
 - 除非设置了 `allowSelf`，受托人从不代替发起作业的用户投票。
 - 受托人不能把受托的审批再转交他人，被封禁的用户既不能委托也不能成为受托人。

@@ -3,7 +3,7 @@ layout: default
 title: Ejemplo
 parent: Semilla de configuración
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Ejemplo
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Un elemento de usuario tiene un `username` y un `type`:
 
 Un usuario local nuevo toma los grupos de la semilla que lo listan, así que dale al menos uno. Sin `password` no puede iniciar sesión hasta que un admin le ponga una en la aplicación. Un usuario de directorio se crea antes de que inicie sesión nunca, así que alguien que se va queda bloqueado antes de intentarlo. El admin integrado nunca se declara: sigue siendo la vía de entrada.
 
-Desde la 7.12.0 la sección `approval_delegations` cede las aprobaciones de un usuario a otro de `start` a `end` (ver [Aprobaciones](../profile/approvals.html)). Cada elemento se identifica por su `user` y su `start`, se crea o cambia en cada aplicación y nunca se borra.
+Desde la 7.12.0 la sección `approval_delegations` cede las aprobaciones de un usuario a otro usuario, un grupo o un rol de `start` a `end` (ver [Aprobaciones](../profile/approvals.html)). Cada elemento se identifica por su `user` y su `start`, se crea o cambia en cada aplicación y nunca se borra.
 
 ---
 

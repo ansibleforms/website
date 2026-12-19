@@ -3,7 +3,7 @@ layout: default
 title: Beispiel
 parent: Config-Seed
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Beispiel
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Ein Benutzer-Element hat einen `username` und einen `type`:
 
 Ein neuer lokaler Benutzer erhält die Gruppen des Seeds, die ihn auflisten, geben Sie ihm also mindestens eine. Ohne `password` kann er sich nicht anmelden, bis ein Admin in der App eines setzt. Ein Verzeichnisbenutzer wird angelegt, bevor er sich je anmeldet, sodass jemand, der geht, gesperrt ist, bevor er es versucht. Der eingebaute Admin wird nie deklariert: Er bleibt der Weg zurück hinein.
 
-Seit 7.12.0 übergibt der Abschnitt `approval_delegations` die Genehmigungen eines Benutzers von `start` bis `end` an einen anderen (siehe [Genehmigungen](../profile/approvals.html)). Jedes Element wird an seinem `user` und `start` erkannt, bei jeder Anwendung angelegt oder geändert und nie gelöscht.
+Seit 7.12.0 übergibt der Abschnitt `approval_delegations` die Genehmigungen eines Benutzers von `start` bis `end` an einen anderen Benutzer, eine Gruppe oder eine Rolle (siehe [Genehmigungen](../profile/approvals.html)). Jedes Element wird an seinem `user` und `start` erkannt, bei jeder Anwendung angelegt oder geändert und nie gelöscht.
 
 ---
 

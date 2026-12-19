@@ -72,8 +72,10 @@ In the designer, the **Ask for approval** section of a form's **Visual** tab edi
 
 ## Delegation
 
-From 7.12.0 a user who is away hands their approvals to another user for a while, from **Profile > Approvals** (see [Approvals](../profile/approvals.html)). From the first day to the last, the delegate approves or rejects for them on every stage that names them, and the job's votes say so: `approved by john, for ldap/maria`.
+From 7.12.0 a user who is away hands their approvals to another user, a group or a role for a while, from **Profile > Approvals** (see [Approvals](../profile/approvals.html)). From the first day to the last, the delegate approves or rejects for them on every stage that names them, and the job's votes say so: `approved by john, for ldap/maria`.
 
+- To a group or a role, any member of the group or holder of the role may vote, matched when the vote is cast.
+- Its vote says which one: `approved by john (ldap/DBAs), for ldap/maria`.
 - A user counts once in a stage's `required`, whether they or their delegate votes.
 - The delegate never votes for the user who launched the job, unless `allowSelf` is set.
 - A delegate cannot hand on what was delegated to them, and a blocked user neither delegates nor is a delegate.

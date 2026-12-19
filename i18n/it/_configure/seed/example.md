@@ -3,7 +3,7 @@ layout: default
 title: Esempio
 parent: Config seed
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Esempio
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Un elemento utente ha uno `username` e un `type`:
 
 Un nuovo utente locale prende i gruppi del seed che lo elencano, quindi dagliene almeno uno. Senza `password` non può accedere finché un admin non ne imposta una nell'app. Un utente di una directory viene creato prima ancora del suo primo accesso, così chi se n'è andato è bloccato prima di provarci. L'admin integrato non viene mai dichiarato: resta la via per rientrare.
 
-Dalla 7.12.0 la sezione `approval_delegations` affida le approvazioni di un utente a un altro da `start` a `end` (vedi [Approvazioni](../profile/approvals.html)). Ogni elemento è trovato dal suo `user` e dal suo `start`, creato o modificato a ogni applicazione e mai eliminato.
+Dalla 7.12.0 la sezione `approval_delegations` affida le approvazioni di un utente a un altro utente, un gruppo o un ruolo da `start` a `end` (vedi [Approvazioni](../profile/approvals.html)). Ogni elemento è trovato dal suo `user` e dal suo `start`, creato o modificato a ogni applicazione e mai eliminato.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Pontos de aprovação
 parent: "Tipos de formulário"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Pontos de aprovação
@@ -73,8 +73,10 @@ No designer, a secção **Pedir aprovação** do separador **Visual** de um form
 
 ## Delegação
 
-A partir da 7.12.0 um utilizador ausente entrega as suas aprovações a outro utilizador durante algum tempo, em **Perfil > Aprovações** (ver [Aprovações](../profile/approvals.html)). Do primeiro ao último dia, o delegado aprova ou rejeita por ele em cada etapa que o nomeia, e os votos da tarefa dizem-no: `approved by john, for ldap/maria`.
+A partir da 7.12.0 um utilizador ausente entrega as suas aprovações a outro utilizador, grupo ou função durante algum tempo, em **Perfil > Aprovações** (ver [Aprovações](../profile/approvals.html)). Do primeiro ao último dia, o delegado aprova ou rejeita por ele em cada etapa que o nomeia, e os votos da tarefa dizem-no: `approved by john, for ldap/maria`.
 
+- A um grupo ou função, pode votar qualquer membro do grupo ou quem tenha a função, verificado no momento do voto.
+- O seu voto diz qual: `approved by john (ldap/DBAs), for ldap/maria`.
 - Um utilizador conta uma vez no `required` de uma etapa, vote ele ou o seu delegado.
 - O delegado nunca vota pelo utilizador que lançou a tarefa, salvo se `allowSelf` estiver definido.
 - Um delegado não pode passar a outro o que lhe foi delegado, e um utilizador bloqueado não delega nem é delegado.

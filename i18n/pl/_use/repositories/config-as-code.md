@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
+translated_from: 836c3323d1d4bdfb53b42cc7f44a22e789cf52fc
 ---
 
 # Konfiguracja w git
@@ -282,7 +282,7 @@ controller_users:
 
 ### Delegacje zatwierdzeń
 
-Od 7.12.0 [delegacje zatwierdzeń](../profile/approvals.html) są listą `controller_approval_delegations:`: zatwierdzenia użytkownika przechodzą na innego od pierwszego do ostatniego dnia, oba włącznie.
+Od 7.12.0 [delegacje zatwierdzeń](../profile/approvals.html) są listą `controller_approval_delegations:`: zatwierdzenia użytkownika przechodzą na innego użytkownika, grupę lub rolę od pierwszego do ostatniego dnia, oba włącznie.
 
 ```yaml
 controller_approval_delegations:
@@ -291,7 +291,15 @@ controller_approval_delegations:
     start: 2026-12-24
     end: 2027-01-06
     comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
 ```
+
+`delegate_type` to `user`, `group` lub `role`, `user`, gdy go brak, i mówi, co nazywa `delegate_to`.
 
 ### LDAP i SSO
 

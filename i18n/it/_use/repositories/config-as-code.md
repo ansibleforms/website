@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
+translated_from: 836c3323d1d4bdfb53b42cc7f44a22e789cf52fc
 ---
 
 # Configurazione in git
@@ -282,7 +282,7 @@ La `password` di un utente locale è solo un riferimento `${ENV}`, sottoposto a 
 
 ### Deleghe di approvazione
 
-Dalla 7.12.0 le [deleghe di approvazione](../profile/approvals.html) sono un elenco `controller_approval_delegations:`: le approvazioni di un utente passano a un altro dal primo all'ultimo giorno, entrambi inclusi.
+Dalla 7.12.0 le [deleghe di approvazione](../profile/approvals.html) sono un elenco `controller_approval_delegations:`: le approvazioni di un utente passano a un altro utente, un gruppo o un ruolo dal primo all'ultimo giorno, entrambi inclusi.
 
 ```yaml
 controller_approval_delegations:
@@ -291,7 +291,15 @@ controller_approval_delegations:
     start: 2026-12-24
     end: 2027-01-06
     comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
 ```
+
+`delegate_type` è `user`, `group` o `role`, `user` se omesso, e dice cosa indica `delegate_to`.
 
 ### LDAP e SSO
 

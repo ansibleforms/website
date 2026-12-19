@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Seed de configuration
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Exemple
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Un élément d'utilisateur a un `username` et un `type` :
 
 Un nouvel utilisateur local prend les groupes du seed qui le listent, donnez-lui donc au moins un groupe. Sans `password`, il ne peut pas se connecter tant qu'un admin n'en a pas défini un dans l'application. Un utilisateur d'annuaire est créé avant même sa première connexion, si bien qu'une personne partie est bloquée avant d'essayer. L'admin intégré n'est jamais déclaré : il reste le moyen de revenir.
 
-Depuis la 7.12.0, la section `approval_delegations` confie les approbations d'un utilisateur à un autre de `start` à `end` (voir [Approbations](../profile/approvals.html)). Chaque élément est retrouvé par son `user` et son `start`, créé ou modifié à chaque application et jamais supprimé.
+Depuis la 7.12.0, la section `approval_delegations` confie les approbations d'un utilisateur à un autre utilisateur, un groupe ou un rôle de `start` à `end` (voir [Approbations](../profile/approvals.html)). Chaque élément est retrouvé par son `user` et son `start`, créé ou modifié à chaque application et jamais supprimé.
 
 ---
 

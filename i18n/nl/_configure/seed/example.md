@@ -3,7 +3,7 @@ layout: default
 title: Voorbeeld
 parent: Configuratie-seed
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Voorbeeld
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Een gebruikersitem heeft een `username` en een `type`:
 
 Een nieuwe lokale gebruiker krijgt de groepen van de seed die hem opsommen, dus geef hem er minstens één. Zonder `password` kan hij zich niet aanmelden tot een admin er een instelt in de app. Een directorygebruiker wordt aangemaakt voordat hij zich ooit aanmeldt, zodat iemand die vertrekt al geblokkeerd is voordat hij het probeert. De ingebouwde admin wordt nooit gedeclareerd: hij blijft de weg terug naar binnen.
 
-Sinds 7.12.0 draagt de sectie `approval_delegations` de goedkeuringen van een gebruiker van `start` tot `end` over aan een ander (zie [Goedkeuringen](../profile/approvals.html)). Elk item wordt herkend aan zijn `user` en `start`, bij elke toepassing aangemaakt of gewijzigd en nooit verwijderd.
+Sinds 7.12.0 draagt de sectie `approval_delegations` de goedkeuringen van een gebruiker van `start` tot `end` over aan een andere gebruiker, een groep of een rol (zie [Goedkeuringen](../profile/approvals.html)). Elk item wordt herkend aan zijn `user` en `start`, bij elke toepassing aangemaakt of gewijzigd en nooit verwijderd.
 
 ---
 

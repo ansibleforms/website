@@ -3,7 +3,7 @@ layout: default
 title: Goedkeuringspunten
 parent: "Formuliertypen"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Goedkeuringspunten
@@ -73,8 +73,10 @@ In de designer bewerkt de sectie **Goedkeuring vragen** van het tabblad **Visuee
 
 ## Delegatie
 
-Vanaf 7.12.0 draagt een afwezige gebruiker zijn goedkeuringen een tijdje over aan een andere gebruiker, via **Profiel > Goedkeuringen** (zie [Goedkeuringen](../profile/approvals.html)). Van de eerste tot de laatste dag keurt de gedelegeerde voor hem goed of af in elke fase die hem noemt, en de stemmen van de job zeggen dat: `approved by john, for ldap/maria`.
+Vanaf 7.12.0 draagt een afwezige gebruiker zijn goedkeuringen een tijdje over aan een andere gebruiker, een groep of een rol, via **Profiel > Goedkeuringen** (zie [Goedkeuringen](../profile/approvals.html)). Van de eerste tot de laatste dag keurt de gedelegeerde voor hem goed of af in elke fase die hem noemt, en de stemmen van de job zeggen dat: `approved by john, for ldap/maria`.
 
+- Aan een groep of rol mag elk lid van de groep of iedereen met de rol stemmen, gecontroleerd bij het stemmen.
+- Die stem zegt welke: `approved by john (ldap/DBAs), for ldap/maria`.
 - Een gebruiker telt één keer mee in de `required` van een fase, of hij nu zelf stemt of zijn gedelegeerde.
 - De gedelegeerde stemt nooit voor de gebruiker die de job startte, tenzij `allowSelf` is gezet.
 - Een gedelegeerde kan niet doorgeven wat aan hem is gedelegeerd, en een geblokkeerde gebruiker delegeert niet en is geen gedelegeerde.

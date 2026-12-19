@@ -3,7 +3,7 @@ layout: default
 title: Genehmigungspunkte
 parent: "Formulartypen"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Genehmigungspunkte
@@ -73,8 +73,10 @@ Im Designer bearbeitet der Abschnitt **Genehmigung anfordern** im Tab **Visuell*
 
 ## Vertretung
 
-Ab 7.12.0 übergibt ein abwesender Benutzer seine Genehmigungen für eine Weile an einen anderen Benutzer, unter **Profil > Genehmigungen** (siehe [Genehmigungen](../profile/approvals.html)). Vom ersten bis zum letzten Tag genehmigt oder lehnt die Vertretung für ihn in jeder Stufe ab, die ihn nennt, und die Stimmen des Jobs sagen es: `approved by john, for ldap/maria`.
+Ab 7.12.0 übergibt ein abwesender Benutzer seine Genehmigungen für eine Weile an einen anderen Benutzer, eine Gruppe oder eine Rolle, unter **Profil > Genehmigungen** (siehe [Genehmigungen](../profile/approvals.html)). Vom ersten bis zum letzten Tag genehmigt oder lehnt die Vertretung für ihn in jeder Stufe ab, die ihn nennt, und die Stimmen des Jobs sagen es: `approved by john, for ldap/maria`.
 
+- An eine Gruppe oder Rolle darf jedes Mitglied der Gruppe oder jeder mit der Rolle abstimmen, geprüft bei der Abstimmung.
+- Seine Stimme sagt, über welche: `approved by john (ldap/DBAs), for ldap/maria`.
 - Ein Benutzer zählt einmal im `required` einer Stufe, ob er selbst oder seine Vertretung abstimmt.
 - Die Vertretung stimmt nie für den Benutzer ab, der den Job gestartet hat, außer `allowSelf` ist gesetzt.
 - Eine Vertretung kann nicht weitergeben, was ihr übertragen wurde, und ein gesperrter Benutzer überträgt weder noch vertritt er.

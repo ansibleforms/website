@@ -3,7 +3,7 @@ layout: default
 title: 示例
 parent: 配置种子
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # 示例
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ ssh:
 
 新的本地用户会加入种子中列出它的组，因此请至少给它一个组。没有 `password` 时，在管理员于应用中设置密码之前它无法登录。目录用户在首次登录之前就会被创建，因此离职人员在尝试登录之前就会被阻止。内置管理员从不声明：它始终是返回的途径。
 
-自 7.12.0 起，`approval_delegations` 部分把用户的审批从 `start` 到 `end` 交给另一位用户（参见 [审批](../profile/approvals.html)）。每个条目由其 `user` 和 `start` 确定，每次应用时创建或更改，从不删除。
+自 7.12.0 起，`approval_delegations` 部分把用户的审批从 `start` 到 `end` 交给另一位用户、组或角色（参见 [审批](../profile/approvals.html)）。每个条目由其 `user` 和 `start` 确定，每次应用时创建或更改，从不删除。
 
 ---
 

@@ -281,7 +281,7 @@ A local user's `password` is only an `${ENV}` reference, hashed when read. A use
 
 ### Approval delegations
 
-From 7.12.0 the [approval delegations](../profile/approvals.html) are a `controller_approval_delegations:` list: a user's approvals go to another from the first day to the last, both included.
+From 7.12.0 the [approval delegations](../profile/approvals.html) are a `controller_approval_delegations:` list: a user's approvals go to a user, a group or a role from the first day to the last, both included.
 
 ```yaml
 controller_approval_delegations:
@@ -290,7 +290,15 @@ controller_approval_delegations:
     start: 2026-12-24
     end: 2027-01-06
     comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
 ```
+
+`delegate_type` is `user`, `group` or `role`, `user` when left out, and says what `delegate_to` names.
 
 ### LDAP and SSO
 

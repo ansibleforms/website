@@ -3,7 +3,7 @@ layout: default
 title: Points d'approbation
 parent: "Types de formulaire"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Points d'approbation
@@ -73,8 +73,10 @@ Dans le designer, la section **Demander une approbation** de l'onglet **Visuel**
 
 ## Délégation
 
-Depuis la 7.12.0, un utilisateur absent confie ses approbations à un autre utilisateur pour un temps, depuis **Profil > Approbations** (voir [Approbations](../profile/approvals.html)). Du premier au dernier jour, le délégué approuve ou refuse à sa place à chaque étape qui le désigne, et les votes du job l'indiquent : `approved by john, for ldap/maria`.
+Depuis la 7.12.0, un utilisateur absent confie ses approbations à un autre utilisateur, un groupe ou un rôle pour un temps, depuis **Profil > Approbations** (voir [Approbations](../profile/approvals.html)). Du premier au dernier jour, le délégué approuve ou refuse à sa place à chaque étape qui le désigne, et les votes du job l'indiquent : `approved by john, for ldap/maria`.
 
+- À un groupe ou un rôle, tout membre du groupe ou toute personne ayant le rôle peut voter, vérifié au moment du vote.
+- Son vote dit lequel : `approved by john (ldap/DBAs), for ldap/maria`.
 - Un utilisateur compte une fois dans le `required` d'une étape, qu'il vote lui-même ou que son délégué vote.
 - Le délégué ne vote jamais pour l'utilisateur qui a lancé le job, sauf si `allowSelf` est défini.
 - Un délégué ne peut pas transmettre ce qui lui a été délégué, et un utilisateur bloqué ne délègue pas et n'est pas délégué.

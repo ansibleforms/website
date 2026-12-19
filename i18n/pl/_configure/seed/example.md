@@ -3,7 +3,7 @@ layout: default
 title: Przykład
 parent: Config seed
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Przykład
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ Element użytkownika ma `username` i `type`:
 
 Nowy lokalny użytkownik dostaje grupy seeda, które go wymieniają, więc daj mu co najmniej jedną. Bez `password` nie może się zalogować, dopóki admin nie ustawi go w aplikacji. Użytkownik katalogu jest tworzony, zanim w ogóle się zaloguje, więc osoba odchodząca jest zablokowana, zanim spróbuje. Wbudowanego admina nigdy się nie deklaruje: pozostaje drogą powrotu.
 
-Od 7.12.0 sekcja `approval_delegations` przekazuje zatwierdzenia użytkownika innemu od `start` do `end` (zobacz [Zatwierdzenia](../profile/approvals.html)). Każdy element jest rozpoznawany po swoim `user` i `start`, tworzony lub zmieniany przy każdym zastosowaniu i nigdy nie usuwany.
+Od 7.12.0 sekcja `approval_delegations` przekazuje zatwierdzenia użytkownika innemu użytkownikowi, grupie lub roli od `start` do `end` (zobacz [Zatwierdzenia](../profile/approvals.html)). Każdy element jest rozpoznawany po swoim `user` i `start`, tworzony lub zmieniany przy każdym zastosowaniu i nigdy nie usuwany.
 
 ---
 

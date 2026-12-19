@@ -3,7 +3,7 @@ layout: default
 title: Punts d'aprovació
 parent: "Tipus de formulari"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Punts d'aprovació
@@ -73,8 +73,10 @@ Al dissenyador, la secció **Demanar aprovació** de la pestanya **Visual** d'un
 
 ## Delegació
 
-Des de la 7.12.0 un usuari absent cedeix les seves aprovacions a un altre usuari durant un temps, des de **Perfil > Aprovacions** (vegeu [Aprovacions](../profile/approvals.html)). Del primer a l'últim dia, el delegat aprova o rebutja per ell a cada etapa que l'anomena, i els vots de la tasca ho diuen: `approved by john, for ldap/maria`.
+Des de la 7.12.0 un usuari absent cedeix les seves aprovacions a un altre usuari, un grup o un rol durant un temps, des de **Perfil > Aprovacions** (vegeu [Aprovacions](../profile/approvals.html)). Del primer a l'últim dia, el delegat aprova o rebutja per ell a cada etapa que l'anomena, i els vots de la tasca ho diuen: `approved by john, for ldap/maria`.
 
+- A un grup o un rol, pot votar qualsevol membre del grup o qui tingui el rol, comprovat en votar.
+- El seu vot diu quin: `approved by john (ldap/DBAs), for ldap/maria`.
 - Un usuari compta una vegada al `required` d'una etapa, voti ell o el seu delegat.
 - El delegat mai vota per l'usuari que va llançar la tasca, tret que es defineixi `allowSelf`.
 - Un delegat no pot passar a un altre el que li han delegat, i un usuari bloquejat ni delega ni és delegat.

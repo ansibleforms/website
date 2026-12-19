@@ -3,7 +3,7 @@ layout: default
 title: 例
 parent: 構成シード
 nav_order: 1
-translated_from: f09df2e23658d13e7d8b8fe961c42af7c24be37f
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # 例
@@ -228,6 +228,7 @@ users:
 approval_delegations:
   items:
     - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
       delegate_to: alice     # to whom ; a bare name is a local user
       start: 2026-12-24      # the first and the last day, both included
       end: 2027-01-06
@@ -390,7 +391,7 @@ ssh:
 
 新しいローカルユーザーは、それを一覧にしているシードのグループに入るので、少なくとも一つのグループを与えてください。 `password` がない場合、管理者がアプリでパスワードを設定するまでサインインできません。ディレクトリのユーザーは初めてサインインする前に作成されるので、退職者はサインインを試みる前にブロックされます。組み込みの管理者は宣言しません。それは戻るための手段として残ります。
 
-7.12.0 から、 `approval_delegations` セクションはユーザーの承認を `start` から `end` まで別のユーザーに委任します（[承認](../profile/approvals.html) を参照）。各項目は `user` と `start` で識別され、適用のたびに作成または変更され、削除されることはありません。
+7.12.0 から、 `approval_delegations` セクションはユーザーの承認を `start` から `end` まで別のユーザー、グループ、ロールに委任します（[承認](../profile/approvals.html) を参照）。各項目は `user` と `start` で識別され、適用のたびに作成または変更され、削除されることはありません。
 
 ---
 

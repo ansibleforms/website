@@ -3,7 +3,7 @@ layout: default
 title: Puntos de aprobación
 parent: "Tipos de formulario"
 nav_order: 8
-translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Puntos de aprobación
@@ -73,8 +73,10 @@ En el diseñador, la sección **Pedir aprobación** de la pestaña **Visual** de
 
 ## Delegación
 
-Desde la 7.12.0 un usuario ausente cede sus aprobaciones a otro usuario durante un tiempo, desde **Perfil > Aprobaciones** (ver [Aprobaciones](../profile/approvals.html)). Del primer al último día, el delegado aprueba o rechaza por él en cada etapa que lo nombra, y los votos del trabajo lo indican: `approved by john, for ldap/maria`.
+Desde la 7.12.0 un usuario ausente cede sus aprobaciones a otro usuario, un grupo o un rol durante un tiempo, desde **Perfil > Aprobaciones** (ver [Aprobaciones](../profile/approvals.html)). Del primer al último día, el delegado aprueba o rechaza por él en cada etapa que lo nombra, y los votos del trabajo lo indican: `approved by john, for ldap/maria`.
 
+- A un grupo o un rol, puede votar cualquier miembro del grupo o quien tenga el rol, comprobado al votar.
+- Su voto dice cuál: `approved by john (ldap/DBAs), for ldap/maria`.
 - Un usuario cuenta una vez en el `required` de una etapa, vote él o su delegado.
 - El delegado nunca vota por el usuario que lanzó el trabajo, salvo que se defina `allowSelf`.
 - Un delegado no puede pasar a otro lo que le delegaron, y un usuario bloqueado ni delega ni es delegado.

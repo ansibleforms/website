@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
+translated_from: 836c3323d1d4bdfb53b42cc7f44a22e789cf52fc
 ---
 
 # Configuratie in git
@@ -282,7 +282,7 @@ Het `password` van een lokale gebruiker is alleen een `${ENV}`-verwijzing, gehas
 
 ### Goedkeuringsdelegaties
 
-Vanaf 7.12.0 zijn de [goedkeuringsdelegaties](../profile/approvals.html) een lijst `controller_approval_delegations:`: de goedkeuringen van een gebruiker gaan van de eerste tot de laatste dag, beide inbegrepen, naar een ander.
+Vanaf 7.12.0 zijn de [goedkeuringsdelegaties](../profile/approvals.html) een lijst `controller_approval_delegations:`: de goedkeuringen van een gebruiker gaan van de eerste tot de laatste dag, beide inbegrepen, naar een andere gebruiker, een groep of een rol.
 
 ```yaml
 controller_approval_delegations:
@@ -291,7 +291,15 @@ controller_approval_delegations:
     start: 2026-12-24
     end: 2027-01-06
     comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
 ```
+
+`delegate_type` is `user`, `group` of `role`, `user` als het ontbreekt, en zegt wat `delegate_to` noemt.
 
 ### LDAP en SSO
 
