@@ -18,12 +18,12 @@ Choose an installation method for AnsibleForms
 AnsibleForms supports several installation methods, each described on its own page:
 
 * **[Docker](docker.html)** : install MySQL and run the pre-built Docker image with the required environment variables
-* **[Docker Compose](docker-compose.html)** : [download the docker-compose project](https://github.com/ansibleforms/docker/tree/v6) and use docker-compose to start both MySQL and AnsibleForms
+* **[Docker Compose](docker-compose.html)** : [download the docker-compose project](https://github.com/ansibleforms/docker/tree/release/6.x) and use docker-compose to start both MySQL and AnsibleForms
 * **[From source](from-source.html)** : install all dependencies manually, then build and start the code
 * **[Kubernetes](kubernetes.html)** : install the Helm chart and use Kubernetes to start AnsibleForms and its MySQL database
 
 {: .note }
-> **Recommendation** The Docker image is the recommended installation method. It includes all dependencies and can be set up quickly. These pages are for AnsibleForms 6, which uses the `v6` branch of the docker-compose project.
+> **Recommendation** The Docker image is the recommended installation method. It includes all dependencies and can be set up quickly. These pages are for AnsibleForms 6, which uses the `release/6.x` branch of the docker-compose project.
 
 To move an existing installation to a newer release, see [Upgrading](../upgrading/).
 
