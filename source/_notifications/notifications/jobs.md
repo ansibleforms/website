@@ -10,7 +10,7 @@ redirect_from:
 # Job notifications
 {: .no_toc }
 
-A mail or a channel message when a job ends or something happens to it
+A mail or a chat message when a job ends or something happens to it
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,12 +18,9 @@ A mail or a channel message when a job ends or something happens to it
 
 ---
 
-## Who and when
+## What they are for
 
-The `notifications` of a form say who hears about its jobs, and when:
-
-- **Who**: `recipients`, email addresses, and `channels`, the names of [notification channels](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, a webhook). At least one of the two is required.
-- **When**: `onStatus`, when a job ends (`success`, `failed`, `aborted`, `warning` for a job that [needs attention](../jobs/statuses.html#a-job-that-needs-attention), or `any`), and `onEvent`, when something happens to a job (`launch`, `relaunch`, `delete`, `approve`, `reject`, or `any`).
+A form can tell people how its jobs go. A nightly patch form, for instance, can stay quiet when all goes well and post in the operations team's Teams channel, and mail them, as soon as a run fails. Everything is set in the form's `notifications`, so each form decides for itself who hears about it and when.
 
 ```yaml
 notifications:
@@ -33,10 +30,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## Who hears about it
+
+`recipients` are mail addresses: each gets a mail. `channels` are the names of [notification channels](../notification-channels.html) an admin added under **Connections > Notifications**: Slack, Microsoft Teams, Telegram or a webhook, each of which gets a short message naming the form, the job and what happened, with a link to the job. A form needs one of the two, or both.
+
+A mail channel may be named in `channels` too. The mail to the `recipients` then goes through that server instead of the default one, which suits a form whose mails must leave through a particular relay.
+
+---
+
+## When it is sent
+
+Two lists say when, and a form needs at least one of them.
+
+`onStatus` fires when a job ends:
+
+- `success`, `failed` or `aborted`, the job's outcome;
+- `warning`, a job that ended but [needs attention](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (from 7.12.0), a job that ended in success, warning or failed and changed something on a host; the message names the hosts it changed;
+- `any`, every ending.
+
+`onEvent` fires when something happens to a job along the way:
+
+- `launch` and `relaunch`, when it starts or starts again;
+- `approve` and `reject`, when its approval is decided, and `timeout`, when the approval's timeout decided it;
+- `delete`, when the job is deleted;
+- `any`, every one of them.
+
+A form that wants to know about every decision on its approvals, and about failures, combines both:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## When a message cannot go
+
+A channel name that does not exist, or a chat or webhook channel that is turned off, is skipped, and the server log says so. A mail channel that is turned off is not skipped: the mail goes through the default mail channel instead, and the log says that too. A message that cannot be sent is written to the log and never fails the job.
+
+The mails are built from HTML templates you can replace with your own: see [Mail templates](#mail-templates).
+
+---
+
+## Mail templates
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -44,19 +91,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## How the channels are used
-
-A form names its channels by their name, here and in its [approval](approvals.html):
-
-- The chat and webhook channels get a short message (the form, the job, what happened) with a link to the job.
-- A **mail** channel in the list sends the usual mail to `recipients` through that server instead of the default one.
-- A name that does not exist, or a chat or webhook channel that is turned off, is skipped and said in the log.
-- A **mail** channel that is turned off is not skipped: the mail goes through the default mail channel instead, and the log says so.
-
-A notification that cannot be sent is written to the log; it never fails the job.
 
 ---
 
