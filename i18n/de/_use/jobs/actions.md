@@ -3,7 +3,7 @@ layout: default
 title: Job-Aktionen
 parent: Jobs
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Job-Aktionen
@@ -77,7 +77,7 @@ Ein Start wird nicht immer sofort zu einem laufenden Job:
 * **Start-Validierung** : Mit der [Start-Validierung](../launch-validation/) auf `enforce` prüft der Server die Werte erneut und lehnt einen Start ab, der die Regeln des Formulars verletzt.
 * **Genehmigung** : Ein Formular mit einem [Genehmigungspunkt](../forms/approval.html) erstellt den Job, der dann im Status `approve` wartet; siehe [Einen Job genehmigen oder ablehnen](#approve-or-reject-a-job).
 
-Wenn der Job endet, senden die [Benachrichtigungen](../forms/notifications.html) des Formulars ihre Mails und Kanalnachrichten, und seine Aktionen bei Jobstatus laufen.
+Wenn der Job endet, senden die [Benachrichtigungen](../notifications/jobs.html) des Formulars ihre Mails und Kanalnachrichten, und seine Aktionen bei Jobstatus laufen.
 
 ### Andere Wege, einen Job zu starten
 

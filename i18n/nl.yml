@@ -27,6 +27,8 @@ just_the_docs:
       name: "Formulieren"
     workflows:
       name: "Workflows"
+    notifications:
+      name: Meldingen
     use:
       name: "Gebruikershandleiding"
     integrate:

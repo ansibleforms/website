@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Formulartypen
@@ -115,5 +115,5 @@ Die folgenden Seiten beschreiben die Formulareigenschaften im Detail:
 | [Wizard](wizard.html) | Die Eingaben eines Formulars auf mehrere Seiten verteilen (funktioniert mit jedem ausführbaren Formulartyp) |
 | [Unterformular](subform.html) | Unterformulare verwenden nur die gemeinsamen Eigenschaften |
 | [Genehmigungspunkte](approval.html) | Einen Job anhalten, bis er genehmigt wird (`approval`) |
-| [Benachrichtigungen](notifications.html) | E-Mails und Kanalnachrichten bei Jobstatus oder Ereignissen senden (`notifications`) |
+| [Benachrichtigungen](../notifications/jobs.html) | E-Mails und Kanalnachrichten bei Jobstatus oder Ereignissen senden (`notifications`), im Abschnitt Benachrichtigungen |
 | [Aktionen bei Jobstatus](job-status-action.html) | Auf dem Formular reagieren, wenn ein Job seinen Status ändert (`onSubmit`, `onSuccess`, ...) |

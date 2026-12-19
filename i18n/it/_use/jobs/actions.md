@@ -3,7 +3,7 @@ layout: default
 title: Azioni sui job
 parent: Job
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Azioni sui job
@@ -77,7 +77,7 @@ Un avvio non diventa sempre subito un job in esecuzione:
 * **Validazione all'avvio** : con la [validazione all'avvio](../launch-validation/) impostata su `enforce`, il server controlla di nuovo i valori e rifiuta un avvio che viola le regole del modulo.
 * **Approvazione** : un modulo con un [punto di approvazione](../forms/approval.html) crea il job, che poi resta in attesa con stato `approve`; vedi [Approvare o rifiutare un job](#approve-or-reject-a-job).
 
-Quando il job termina, le [notifiche](../forms/notifications.html) del modulo inviano le loro email e i messaggi sui canali, e vengono eseguite le sue azioni sullo stato del job.
+Quando il job termina, le [notifiche](../notifications/jobs.html) del modulo inviano le loro email e i messaggi sui canali, e vengono eseguite le sue azioni sullo stato del job.
 
 ### Altri modi per avviare un job
 

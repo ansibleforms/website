@@ -3,7 +3,7 @@ layout: default
 title: Konto
 parent: Twój profil
 nav_order: 1
-translated_from: 4f966037abe9d00b655f1cd33383ce237d5e3254
+translated_from: f70bede1728efd0d7cc26efcef2d4ff341ef5ca6
 ---
 
 # Konto
@@ -14,8 +14,10 @@ Jako kto jesteś zalogowany
 
 ---
 
-Widok Konto pokazuje, jako kto jesteś zalogowany i co decyduje o twoim dostępie:
+Widok Konto pokazuje, jako kto jesteś zalogowany i co decyduje o twoim dostępie. Od 7.12.0 ma trzy karty, każda to tabela tylko do odczytu jak jej lista w **Ustawienia > Dostęp**, pokazująca tylko ciebie:
 
-- **Nazwa użytkownika** i **Typ logowania**: konto lokalne, LDAP, Microsoft Entra ID lub OpenID Connect.
-- **Grupy**: grupy, które przychodzą z twoim logowaniem, takie jak `local/admins` czy `ldap/Domain Admins`.
-- **Role**: [role](../repositories/roles.html) pasujące do tych grup i do twojego użytkownika. Decydują one o tym, które formularze widzisz i jakie masz opcje.
+- **Użytkownik**: twój wiersz listy użytkowników, z nazwą użytkownika, źródłem (konto lokalne, LDAP, Microsoft Entra ID lub OpenID Connect), e-mailem i ostatnim logowaniem.
+- **Grupy**: grupy, które przychodzą z twoim logowaniem, np. `local/admins` lub `ldap/Domain Admins`.
+- **Role**: [role](../repositories/roles.html) pasujące do tych grup i twojego użytkownika. Decydują, jakie formularze widzisz i jakie masz opcje.
+
+Każda karta ma własny adres (`/profile/account/groups`, `/profile/account/roles`) oraz własne wyszukiwanie, kolumny i eksport, jak każda lista. Przed 7.12.0 widok był jedną kartą z wierszami.

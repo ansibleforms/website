@@ -3,13 +3,13 @@ layout: default
 title: Preferencias
 parent: Tu perfil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferencias
 {: .no_toc }
 
-Idioma, tema, fechas, ancho del menú y notificaciones de escritorio
+Idioma, tema, fechas y ancho del menú
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ La vista Preferencias cambia cómo ves AnsibleForms. Cada elección se guarda en
 | Ancho del menú | De 16 a 32 rem | arrastrando el borde de un menú |
 | Zona horaria | UTC, la zona de este navegador o cualquier zona por su nombre | solo aquí |
 | Formato de fecha | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | solo aquí |
-| Notificaciones de escritorio | Activadas o desactivadas | solo aquí |
 
-Desde 7.11.0 la vista está en pestañas, cada una con su propia dirección (`/profile/preferences/<tab>`): primero **Tema**, y luego las demás en orden alfabético de su título en tu idioma, en español **Disposición** (vista de formularios y ancho del menú, en `/profile/preferences/appearance`), **Fecha y hora** (zona horaria y formato de fecha), **Idioma** y **Notificaciones**. El cuadro de búsqueda de encima lista los ajustes que coinciden bajo el nombre de su pestaña. Una elección es un borrador hasta **Guardar**, y salir de la vista con un cambio sin guardar pide confirmación antes.
+Desde 7.11.0 la vista está en pestañas, cada una con su propia dirección (`/profile/preferences/<tab>`): primero **Tema**, y luego las demás en orden alfabético de su título en tu idioma, en español **Disposición** (vista de formularios y ancho del menú, en `/profile/preferences/appearance`), **Fecha y hora** (zona horaria y formato de fecha) e **Idioma**. El cuadro de búsqueda de encima lista los ajustes que coinciden bajo el nombre de su pestaña. Una elección es un borrador hasta **Guardar**, y salir de la vista con un cambio sin guardar pide confirmación antes.
 
 **Seguir el navegador** pasa a claro u oscuro como lo hace el navegador, y cambia con él. Es el tema predeterminado desde 7.3.0, salvo que tu administrador elija otro. Pasar el puntero sobre un color del tema **Color**, aquí o en el menú de temas de la cabecera, previsualiza la aplicación en ese color, y el tema anterior vuelve cuando el puntero sale de la paleta; no cambia nada hasta que haces clic.
 
@@ -51,16 +50,7 @@ El ancho, y si el menú está oculto, se guardan en este navegador como las dem�
 
 ## Notificaciones de escritorio
 
-Desde 7.3.0 la pestaña **Notificaciones** activa las notificaciones de escritorio en este navegador, para los usuarios cuyo rol define `showJobs`.
-
-El navegador pide su permiso la primera vez. Cuando bloquea las notificaciones del sitio, el interruptor se queda desactivado e indica cómo permitirlas, y un sitio en `http` sin cifrar no puede mostrarlas en absoluto. Una vez activadas, llega una notificación:
-
-| Cuándo | Qué dice | Al hacer clic en ella |
-|---|---|---|
-| Termina un trabajo que has lanzado | El formulario y su resultado, como *Patch Linux servers: Correcto*, con el número de trabajo y la duración | Trae la pestaña al frente en ese trabajo |
-| Un trabajo espera tu aprobación | El formulario, el número de trabajo y quién lo lanzó, con los botones **Aprobar** y **Rechazar** | Abre los trabajos que esperan aprobación |
-
-Los botones **Aprobar** y **Rechazar** aparecen en Chrome y Edge; Firefox y Safari muestran la notificación sin ellos, igual que un sitio con un certificado autofirmado, porque los botones necesitan un service worker. Las notificaciones solo llegan mientras hay una pestaña de AnsibleForms abierta, aunque esté en segundo plano: no se envía nada cuando todas las pestañas están cerradas. Cada una se muestra una vez, por muchas pestañas que haya abiertas, y los pasos de un trabajo de varios pasos y el trabajo que estás mirando no generan notificaciones.
+Desde la 7.12.0 las notificaciones de escritorio tienen su propia vista, **Perfil > Notificaciones**, descrita en [En la aplicación](../notifications/in-the-app.html#desktop-notifications); antes eran una pestaña aquí.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Come funziona
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Come funziona
@@ -143,7 +143,7 @@ I componenti del diagramma hanno ognuno un ruolo proprio:
 | **Archivi di segreti** | Forniscono l'utente e la password di una credenziale al momento dell'uso, vedi [Archivi di segreti](secret-stores/) |
 | **Repository git** | Tengono i moduli, i playbook e le impostazioni dell'app sotto controllo di versione |
 | **Provider di accesso** | Fanno accedere gli utenti: [LDAP, Entra ID e OIDC](authentication/), accanto agli utenti locali |
-| **Canali di notifica** | Portano le [notifiche](forms/notifications.html) e le richieste di approvazione: [mail, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
+| **Canali di notifica** | Portano le [notifiche](notifications/jobs.html) e le richieste di approvazione: [mail, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
 | **Server syslog** | Ricevono il log e la traccia di audit man mano che vengono scritti, vedi [Syslog](production/logs.html#syslog) |
 | **Client MCP, chat** | Facoltativi, entrambi disattivati per impostazione predefinita: il [server MCP](mcp/) e l'[assistente chat](chat/), che ha bisogno di un fornitore di modelli |
 
@@ -174,7 +174,7 @@ Un avvio passa per gli stessi passi sia che arrivi dal browser sia dall'[API RES
 6. **Credenziali** : per un playbook, il controller (mai il runner) legge le credenziali del modulo dal database o da un [archivio di segreti](secret-stores/)
 7. **Esecuzione** : il job va al suo runner, quello che il modulo nomina con `runner:` o il predefinito del suo tipo. Per un playbook, il controller invia il job al suo runner AnsibleForms tramite il WebSocket del runner, con le credenziali sigillate per esso, e il runner esegue `ansible-playbook` in un nuovo container (vedi [Come gira un job](run/)), e AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins esegue un template o un job. Un [workflow](workflows/) esegue i suoi nodi, ognuno come job a sé sul proprio runner
 8. **Monitoraggio** : il controller salva l'output nel database man mano che arriva, inviato dal runner tramite il suo socket per un playbook, o letto dagli altri runner. La pagina del modulo rilegge il job ogni due secondi, e la pagina Job lo segue in tempo reale man mano che il controller annuncia ogni cambiamento
-9. **Fine** : il job riceve il suo stato finale, e le sue [`notifications`](forms/notifications.html) partono via mail e verso i suoi [canali di notifica](notification-channels.html) quando il modulo le richiede
+9. **Fine** : il job riceve il suo stato finale, e le sue [`notifications`](notifications/jobs.html) partono via mail e verso i suoi [canali di notifica](notification-channels.html) quando il modulo le richiede
 
 ---
 

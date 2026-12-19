@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
+translated_from: f6118dd381f7707a46c9d858451051f6a62a843f
 ---
 
 # Dodawanie runnera
@@ -88,7 +88,7 @@ Runner nazwany tak jak runner, który kontroler już zna, ale z innym tokenem, j
 
 ## Zatwierdzanie runnera
 
-Runnery czekające na zatwierdzenie znikają z listy w **Połączenia > Runnery** i trafiają do pomarańczowego powiadomienia nad nią, np. **2 Runnery czekają na zatwierdzenie**, z wierszem dla każdego runnera: jego nazwą, hostem, adresem IP, trybem, adresem i odciskiem. Dzwonek w nagłówku je liczy, dla użytkowników, którzy widzą runnery (zobacz [dzwonek](../jobs/#the-bell)). Kliknięcie powiadomienia otwiera okno **Rozpatrz zatwierdzenie** dla każdego runnera po kolei; kliknięcie nazwy otwiera tylko ten jeden. Jego strona pokazuje te same informacje w żółtym polu, **Ten runner poprosił o dołączenie**. Zanim go zatwierdzisz, sprawdź, czy to runner, który sam uruchomiłeś:
+Runnery czekające na zatwierdzenie znikają z listy w **Połączenia > Runnery** i trafiają do pomarańczowego powiadomienia nad nią, np. **2 Runnery czekają na zatwierdzenie**, z wierszem dla każdego runnera: jego nazwą, hostem, adresem IP, trybem, adresem i odciskiem. Dzwonek w nagłówku je liczy, dla użytkowników, którzy widzą runnery (zobacz [dzwonek](../notifications/in-the-app.html#the-bell)). Kliknięcie powiadomienia otwiera okno **Rozpatrz zatwierdzenie** dla każdego runnera po kolei; kliknięcie nazwy otwiera tylko ten jeden. Jego strona pokazuje te same informacje w żółtym polu, **Ten runner poprosił o dołączenie**. Zanim go zatwierdzisz, sprawdź, czy to runner, który sam uruchomiłeś:
 
 | Pole | Co pokazuje |
 |---|---|

@@ -1,0 +1,171 @@
+---
+layout: default
+title: ジョブ通知
+nav_order: 3
+redirect_from:
+  - /forms/notifications.html
+  - /notification-channels/in-a-form.html
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+---
+
+# ジョブ通知
+{: .no_toc }
+
+ジョブの終了時や何かが起きたときのメールやチャットメッセージ
+{: .fs-6 .fw-300 }
+
+1. TOC
+{:toc}
+
+---
+
+## 用途
+
+フォームは、そのジョブの進み具合を人に知らせることができます。例えば夜間パッチのフォームは、すべて順調なときは何も送らず、実行が失敗したらすぐに運用チームの Teams チャネルに投稿し、メールも送れます。すべてはフォームの `notifications` で設定するので、誰がいつ知るかは各フォームが自分で決めます。
+
+```yaml
+notifications:
+  recipients:
+    - ops@example.com
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
+```
+
+---
+
+## 誰が知るか
+
+`recipients` はメールアドレスで、それぞれにメールが届きます。`channels` は、管理者が **接続 > 通知** で追加した[通知チャネル](../notification-channels.html)の名前です。Slack、Microsoft Teams、Telegram、Webhook のいずれかで、それぞれにフォーム、ジョブ、起きたことを伝える短いメッセージが、ジョブへのリンク付きで届きます。フォームには 2 つのうちどちらか、または両方が必要です。
+
+メールチャネルを `channels` で指定することもできます。その場合、`recipients` へのメールは既定のサーバーではなくそのサーバーを通ります。特定のリレーからメールを出す必要があるフォームに向いています。
+
+---
+
+## 送信のタイミング
+
+いつ送るかは 2 つのリストで決め、フォームには少なくとも一方が必要です。
+
+`onStatus` は、ジョブが終わったときに働きます。
+
+- `success`、`failed`、`aborted`：ジョブの結果。
+- `warning`：終わったものの[対応が必要](../jobs/statuses.html#a-job-that-needs-attention)なジョブ。
+- `changed`（7.12.0 から）：success、warning、failed で終わり、ホスト上で何かを変更したジョブ。メッセージには変更したホストが示されます。
+- `any`：すべての終了。
+
+`onEvent` は、途中でジョブに何かが起きたときに働きます。
+
+- `launch` と `relaunch`：開始したとき、または再び開始したとき。
+- `approve` と `reject`：承認が決まったとき。`timeout`：承認のタイムアウトで決まったとき。
+- `delete`：ジョブが削除されたとき。
+- `any`：これらすべて。
+
+承認のすべての決定と失敗を知りたいフォームは、両方を組み合わせます。
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
+  onEvent:
+    - approve
+    - reject
+```
+
+---
+
+## メッセージを送れないとき
+
+存在しないチャネル名、またはオフのチャットや Webhook のチャネルはスキップされ、サーバーのログにその旨が書かれます。オフのメールチャネルはスキップされず、代わりに既定のメールチャネルでメールが送られ、そのこともログに書かれます。送れなかったメッセージはログに書かれ、ジョブを失敗させることはありません。
+
+メールは HTML テンプレートから作られ、独自のものに置き換えられます。[メールテンプレート](#mail-templates)を参照してください。
+
+---
+
+## メールテンプレート
+
+{% assign help = site.data.help %}
+{% assign formsyaml = help | where: "link", "forms" | first %}
+{% assign form_object = formsyaml.help | where: "name", "Form" | first %}
+{% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
+
+{{ notifications_object.description | markdownify }}
+
+---
+
+## 属性
+
+`notifications` オブジェクトの属性:
+
+<table>
+  <thead>
+    <tr>
+      <th>属性</th>
+      <th>説明</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for var in notifications_object.items %}
+    <tr>
+      <td>
+        <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
+        <span class="af-type">{{ var.type}}</span>
+        {% if var.required==true %}<span class="af-required"> / 必須</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / 一意</span>{% endif %}
+        <br>
+        {% if var.version %}<span class="af-version">バージョン {{var.version}} で追加</span>{% endif %}
+      </td>
+      <td>
+        <p>
+          <strong>{{var.short}}</strong><br>
+          {% if var.allowed != nil %}
+          <span class="af-type">{{ var.allowed }}</span>
+          {% endif %}
+        </p>
+        <p>
+          {{ var.description | markdownify }}
+        </p>
+        {% if var.choices.size > 0 %}
+        <div>
+          <strong>選択肢:</strong><br>
+          <ul class="af-choices-list">
+            {% for c in var.choices %}
+            <li>
+              {% if c.name == var.default %}
+              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (既定)</span>
+              {% else %}
+              <span title="{{ c.description }}">{{ c.name }}</span>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% elsif var.default != nil %}               
+        <div>
+          <strong>既定値:</strong><br>
+          <span>{{ var.default }}</span>
+        </div>   
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+---
+
+## 例
+
+通知の YAML での例です。
+
+{% for example in notifications_object.examples %}
+### {{ forloop.index }}) {{ example.name }}
+
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}YAML での定義です。{% endif %}
+
+```yaml
+{{ example.code }}
+```
+{% endfor %}

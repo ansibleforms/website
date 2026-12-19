@@ -2,7 +2,7 @@
 layout: default
 title: Como funciona
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Como funciona
@@ -144,7 +144,7 @@ Os componentes do diagrama têm cada um a sua função:
 | **Cofres de segredos** | Fornecem o utilizador e a palavra-passe de uma credencial no momento da utilização, consulte [Cofres de segredos](secret-stores/) |
 | **Repositórios git** | Mantêm os formulários, os playbooks e as definições da aplicação sob controlo de versões |
 | **Fornecedores de login** | Iniciam a sessão dos utilizadores: [LDAP, Entra ID e OIDC](authentication/), ao lado dos utilizadores locais |
-| **Canais de notificação** | Transportam as [notificações](forms/notifications.html) e os pedidos de aprovação: [email, Slack, Microsoft Teams, Telegram ou um webhook](notification-channels.html) |
+| **Canais de notificação** | Transportam as [notificações](notifications/jobs.html) e os pedidos de aprovação: [email, Slack, Microsoft Teams, Telegram ou um webhook](notification-channels.html) |
 | **Servidores syslog** | Recebem o registo e o registo de auditoria à medida que são escritos, consulte [Syslog](production/logs.html#syslog) |
 | **Cliente MCP, chat** | Opcionais, ambos desligados por predefinição: o [servidor MCP](mcp/) e o [assistente de chat](chat/), que precisa de um fornecedor de modelos |
 
@@ -175,7 +175,7 @@ Um lançamento passa pelos mesmos passos, venha do navegador ou da [API REST](ap
 6. **Credenciais** : para um playbook, o controlador (nunca o runner) lê as credenciais do formulário a partir da base de dados ou de um [cofre de segredos](secret-stores/)
 7. **Executar** : a tarefa vai para o seu runner, aquele que o formulário indica com `runner:` ou o predefinido do seu tipo. Para um playbook, o controlador envia a tarefa ao seu runner AnsibleForms através do WebSocket do runner, com as credenciais seladas para ele, e o runner executa `ansible-playbook` num contentor novo (consulte [Como corre uma tarefa](run/)), e o AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins executa um template ou um job. Um [workflow](workflows/) executa os seus nós, cada um como uma tarefa própria no seu próprio runner
 8. **Acompanhar** : o controlador guarda a saída na base de dados à medida que chega, enviada pelo runner através do seu socket no caso de um playbook, ou lida a partir dos outros runners. A página do formulário volta a ler a tarefa a cada dois segundos, e a página Tarefas acompanha-a em direto à medida que o controlador anuncia cada alteração
-9. **Terminar** : a tarefa recebe o seu estado final, e as suas [`notifications`](forms/notifications.html) são enviadas por email e para os seus [canais de notificação](notification-channels.html) quando o formulário as pede
+9. **Terminar** : a tarefa recebe o seu estado final, e as suas [`notifications`](notifications/jobs.html) são enviadas por email e para os seus [canais de notificação](notification-channels.html) quando o formulário as pede
 
 ---
 

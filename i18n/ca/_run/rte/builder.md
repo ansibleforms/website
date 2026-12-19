@@ -53,7 +53,7 @@ El controlador admet un builder d'una d'aquestes tres maneres, com fa amb un [Ru
 | Aprovat per un admin | Iniciat amb un nom i un token propis, el builder demana unir-se i espera. Un admin l'aprova a l'avís de sobre la llista a **Builders**, després de comprovar que l'empremta que s'hi mostra és la que va imprimir l'instal·lador |
 | Amb un token d'unió | Un [token d'unió](../runners/list.html#join-tokens), creat amb `POST /api/v2/runner/jointoken` (`maxUses: 1` per a un sol builder), donat com a `RTE_JOIN_TOKEN`: aprova el builder la primera vegada. Després inicia sessió amb el seu propi `RTE_TOKEN` |
 
-Des de la 7.12.0 els builders pendents d'aprovació també compten a la [campana](../jobs/#the-bell) de la capçalera, per als usuaris que els poden veure.
+Des de la 7.12.0 els builders pendents d'aprovació també compten a la [campana](../notifications/in-the-app.html#the-bell) de la capçalera, per als usuaris que els poden veure.
 
 Un cop aprovat, el builder inicia sessió amb el seu propi `RTE_TOKEN`, que el controlador guarda a la seva credencial: conserva aquest token amb el builder.
 

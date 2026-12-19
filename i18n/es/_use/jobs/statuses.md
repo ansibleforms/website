@@ -3,7 +3,7 @@ layout: default
 title: Estados y tipos
 parent: Trabajos
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # Estados y tipos
@@ -71,7 +71,7 @@ AnsibleForms pasa el id del trabajo en las extravars (`__ansibleforms__.job.id`)
 * Solo un playbook que **terminó correctamente** puede terminar como Requiere atención: un trabajo fallido sigue `failed` y uno abortado `aborted`, diga lo que diga el archivo
 * Un archivo que no es válido (sin mensaje, otro estado, YAML roto) se ignora: el trabajo sigue siendo correcto, y su salida dice por qué en una línea `[WARNING]`
 * El mensaje se muestra en la página del trabajo en un recuadro ámbar, con el detalle plegado debajo como YAML, como tooltip del estado en la lista, y en la última línea de salida del trabajo. **Requiere atención** bajo **Pasado** en el menú de trabajos lista estos trabajos
-* Las [notificaciones](../forms/notifications.html) con `onStatus: [warning]` se envían para ellos; el correo y los canales llevan el mensaje, un webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* Las [notificaciones](../notifications/jobs.html) con `onStatus: [warning]` se envían para ellos; el correo y los canales llevan el mensaje, un webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * En un multistep, un paso que requiere atención se da por superado y se ejecuta el siguiente paso; el multistep entonces también requiere atención. En un [workflow](../workflows/), el trabajo cuenta como correcto para el siguiente nodo
 
 Los trabajos de Semaphore, Rundeck y Jenkins no pueden terminar como Requiere atención.

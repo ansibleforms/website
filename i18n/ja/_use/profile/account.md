@@ -3,7 +3,7 @@ layout: default
 title: アカウント
 parent: プロフィール
 nav_order: 1
-translated_from: 4f966037abe9d00b655f1cd33383ce237d5e3254
+translated_from: f70bede1728efd0d7cc26efcef2d4ff341ef5ca6
 ---
 
 # アカウント
@@ -14,8 +14,10 @@ translated_from: 4f966037abe9d00b655f1cd33383ce237d5e3254
 
 ---
 
-アカウントビューには、どのユーザーとしてサインインしているかと、アクセス権を決めている要素が表示されます。
+アカウントビューには、どのユーザーとしてサインインしているかと、アクセス権を決めている要素が表示されます。7.12.0 からは 3 つのタブに分かれ、それぞれ **設定 > アクセス** の一覧と同じ読み取り専用の表で、自分だけを表示します。
 
-- **ユーザー名** と **ログインの種類**: ローカルアカウント、LDAP、Microsoft Entra ID、OpenID Connect のいずれかです。
+- **ユーザー**: ユーザー一覧の自分の行です。ユーザー名、ソース（ローカルアカウント、LDAP、Microsoft Entra ID、OpenID Connect）、メール、最終サインインを表示します。
 - **グループ**: ログインに付随するグループです。たとえば `local/admins` や `ldap/Domain Admins` などです。
 - **ロール**: これらのグループとユーザーに一致する [ロール](../repositories/roles.html) です。ロールによって、表示されるフォームと使用できるオプションが決まります。
+
+各タブには固有のアドレス（`/profile/account/groups`、`/profile/account/roles`）があり、ほかの一覧と同じく検索、列、エクスポートを備えています。7.12.0 より前は、行を並べた 1 枚のカードでした。

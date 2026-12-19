@@ -3,7 +3,7 @@ layout: default
 title: Dodawanie repozytorium
 parent: Repozytoria git
 nav_order: 1
-translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
+translated_from: 6246213fe3f89526048132019ec6114ec85ba9d7
 ---
 
 # Dodawanie repozytorium
@@ -30,7 +30,7 @@ Lista pokazuje **Włączone** (od 7.9.0), **Nazwa**, **Gałąź**, **Head** (skr
 | **Pull** | Ostatnie klonowanie, pull lub reset: **Uruchomione**, gdy git pracuje, potem **Zakończone powodzeniem** lub **Nieudane**; myślnik przed pierwszym |
 | **Push** | **Nieudane**, gdy ostatni push się nie powiódł; **Oczekujące zmiany**, gdy zmiany zapisane tutaj, przez projektanta, nie zostały jeszcze wypchnięte do repozytorium zdalnego; **Zakończone powodzeniem**, gdy nic nie czeka; myślnik przed pierwszym pushem |
 
-Od wersji 7.12.0 repozytorium, którego ostatni pull lub push się nie powiódł, liczy się też w [dzwonku](../jobs/#the-bell) w nagłówku, aż następny się powiedzie.
+Od wersji 7.12.0 repozytorium, którego ostatni pull lub push się nie powiódł, liczy się też w [dzwonku](../notifications/in-the-app.html#the-bell) w nagłówku, aż następny się powiedzie.
 
 **Zakończone powodzeniem** w kolumnie Push oznacza tylko, że nic nie czeka na wypchnięcie: repozytorium zdalne może nadal zawierać nowsze commity, które przyniesie pull. Menu każdego wiersza zawiera następujące akcje:
 

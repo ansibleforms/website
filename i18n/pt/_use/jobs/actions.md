@@ -3,7 +3,7 @@ layout: default
 title: Ações sobre tarefas
 parent: Tarefas
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Ações sobre tarefas
@@ -77,7 +77,7 @@ Um lançamento nem sempre se torna de imediato uma tarefa em execução:
 * **Validação no lançamento** : com a [validação no lançamento](../launch-validation/) definida como `enforce`, o servidor verifica os valores de novo e recusa um lançamento que viole as regras do formulário.
 * **Aprovação** : um formulário com um [ponto de aprovação](../forms/approval.html) cria a tarefa, que fica depois à espera no estado `approve`; ver [Aprovar ou rejeitar uma tarefa](#approve-or-reject-a-job).
 
-Quando a tarefa termina, as [notificações](../forms/notifications.html) do formulário enviam os seus emails e mensagens para canais, e as suas ações conforme o estado da tarefa são executadas.
+Quando a tarefa termina, as [notificações](../notifications/jobs.html) do formulário enviam os seus emails e mensagens para canais, e as suas ações conforme o estado da tarefa são executadas.
 
 ### Outras formas de iniciar uma tarefa
 

@@ -2,7 +2,7 @@
 layout: default
 title: Jak to działa
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Jak to działa
@@ -144,7 +144,7 @@ Każdy z elementów na diagramie ma własną rolę:
 | **Magazyny sekretów** | Dostarczają użytkownika i hasło poświadczenia w chwili użycia, zobacz [Magazyny sekretów](secret-stores/) |
 | **Repozytoria git** | Utrzymują formularze, playbooki i ustawienia aplikacji pod kontrolą wersji |
 | **Dostawcy logowania** | Logują użytkowników: [LDAP, Entra ID i OIDC](authentication/), obok użytkowników lokalnych |
-| **Kanały powiadomień** | Przenoszą [powiadomienia](forms/notifications.html) i prośby o zatwierdzenie: [poczta, Slack, Microsoft Teams, Telegram lub webhook](notification-channels.html) |
+| **Kanały powiadomień** | Przenoszą [powiadomienia](notifications/jobs.html) i prośby o zatwierdzenie: [poczta, Slack, Microsoft Teams, Telegram lub webhook](notification-channels.html) |
 | **Serwery syslog** | Odbierają dziennik i ślad audytu na bieżąco, w miarę zapisywania, zobacz [Syslog](production/logs.html#syslog) |
 | **Klient MCP, czat** | Opcjonalne, oba domyślnie wyłączone: [serwer MCP](mcp/) i [asystent czatu](chat/), który wymaga dostawcy modelu |
 
@@ -175,7 +175,7 @@ Uruchomienie przechodzi przez te same kroki, niezależnie od tego, czy pochodzi 
 6. **Poświadczenia** : w przypadku playbooka kontroler (nigdy runner) odczytuje poświadczenia formularza z bazy danych lub z [magazynu sekretów](secret-stores/)
 7. **Uruchomienie** : zadanie trafia do swojego runnera, tego, którego formularz wskazuje przez `runner:`, lub domyślnego dla swojego typu. W przypadku playbooka kontroler wysyła zadanie do jego runnera AnsibleForms przez WebSocket tego runnera, z poświadczeniami zaszyfrowanymi dla niego, a runner uruchamia `ansible-playbook` w nowym kontenerze (zobacz [Jak przebiega zadanie](run/)), natomiast AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins uruchamia szablon lub job. [Workflow](workflows/) uruchamia swoje węzły, każdy jako osobne zadanie na własnym runnerze
 8. **Śledzenie** : kontroler zapisuje wynik w bazie danych w miarę jego napływania, wysyłany przez runner przez gniazdo w przypadku playbooka lub odczytywany z pozostałych runnerów. Strona formularza odczytuje zadanie co dwie sekundy, a strona Zadania śledzi je na żywo, gdy kontroler ogłasza każdą zmianę
-9. **Zakończenie** : zadanie otrzymuje stan końcowy, a jego [`notifications`](forms/notifications.html) są wysyłane pocztą i do jego [kanałów powiadomień](notification-channels.html), gdy formularz o to prosi
+9. **Zakończenie** : zadanie otrzymuje stan końcowy, a jego [`notifications`](notifications/jobs.html) są wysyłane pocztą i do jego [kanałów powiadomień](notification-channels.html), gdy formularz o to prosi
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: ステータスと種類
 parent: ジョブ
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # ステータスと種類
@@ -71,7 +71,7 @@ AnsibleForms は extravars でジョブ ID (`__ansibleforms__.job.id`) を渡す
 * **成功した** playbook だけが要対応で終了できます。失敗したジョブは `failed` のまま、中止したジョブは `aborted` のままで、ファイルの内容は関係ありません
 * 有効でないファイル (メッセージがない、別のステータス、壊れた YAML) は無視されます。ジョブは成功のままで、その出力の `[WARNING]` 行に理由が示されます
 * メッセージは、ジョブのページの琥珀色のボックス (詳細はその下に YAML として折りたたまれます)、一覧のステータスのツールチップ、ジョブの出力の最終行に表示されます。ジョブメニューの **過去** の下の **要対応** に、これらのジョブが一覧表示されます
-* `onStatus: [warning]` を指定した [通知](../forms/notifications.html) がこれらのジョブについて送信されます。メールとチャネルにはメッセージが含まれ、webhook では [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) として渡されます
+* `onStatus: [warning]` を指定した [通知](../notifications/jobs.html) がこれらのジョブについて送信されます。メールとチャネルにはメッセージが含まれ、webhook では [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) として渡されます
 * マルチステップでは、対応が必要なステップは合格として扱われ、次のステップが実行されます。その後、マルチステップ自体も要対応になります。[ワークフロー](../workflows/) では、そのジョブは次のノードにとって成功として扱われます
 
 Semaphore、Rundeck、Jenkins のジョブは要対応で終了できません。

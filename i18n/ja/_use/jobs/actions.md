@@ -3,7 +3,7 @@ layout: default
 title: ジョブの操作
 parent: ジョブ
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # ジョブの操作
@@ -77,7 +77,7 @@ fields:
 * **起動時の検証** : [起動時の検証](../launch-validation/) が `enforce` に設定されている場合、サーバーが値を再度チェックし、フォームのルールに反する起動を拒否します。
 * **承認** : [承認ポイント](../forms/approval.html) のあるフォームはジョブを作成し、ジョブはステータス `approve` で待機します。 [ジョブを承認または却下する](#approve-or-reject-a-job) を参照してください。
 
-ジョブが終了すると、フォームの [通知](../forms/notifications.html) がメールやチャネルへのメッセージを送信し、ジョブステータスアクションが実行されます。
+ジョブが終了すると、フォームの [通知](../notifications/jobs.html) がメールやチャネルへのメッセージを送信し、ジョブステータスアクションが実行されます。
 
 ### ジョブを開始するその他の方法
 

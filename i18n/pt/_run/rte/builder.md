@@ -53,7 +53,7 @@ O controlador aceita um builder de uma de três formas, como faz com um [Runner]
 | Aprovado por um admin | Arrancado com um nome e um token próprios, o builder pede para aderir e espera. Um admin aprova-o no aviso acima da lista em **Builders**, depois de verificar que a impressão digital mostrada é a que o instalador imprimiu |
 | Com um join token | Um [join token](../runners/list.html#join-tokens), criado com `POST /api/v2/runner/jointoken` (`maxUses: 1` para um builder), dado como `RTE_JOIN_TOKEN`: aprova o builder da primeira vez. Depois entra com o seu próprio `RTE_TOKEN` |
 
-A partir da 7.12.0 os builders a aguardar aprovação também contam no [sino](../jobs/#the-bell) do cabeçalho, para os utilizadores que os podem ver.
+A partir da 7.12.0 os builders a aguardar aprovação também contam no [sino](../notifications/in-the-app.html#the-bell) do cabeçalho, para os utilizadores que os podem ver.
 
 Uma vez aprovado, o builder entra com o seu próprio `RTE_TOKEN`, que o controlador guarda na sua credencial: guarde esse token com o builder.
 

@@ -3,7 +3,7 @@ layout: default
 title: Fare il pull delle modifiche
 parent: Repository Git
 nav_order: 3
-translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
+translated_from: e3937820fa60914e52d424e23605d1232f1fb86a
 ---
 
 # Fare il pull delle modifiche
@@ -29,7 +29,7 @@ Il pull di un repository avviene secondo la sua pianificazione, all'avvio, dalla
 | Designer | **Carica (repository)**, il pulsante Ricarica di Moduli, Categorie e Costanti, che fa il pull dei repository dei moduli e ricarica il designer; anche prendere il blocco del designer fa prima il pull di ogni repository di moduli |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` o `showConnectionsSettings`) oppure `POST /api/v2/forms-repos/pull/<name>` (vedi sotto) |
 
-Dalla 7.12.0 un repository il cui ultimo pull non è riuscito conta nella [campanella](../jobs/#the-bell) dell'intestazione finché un pull non riesce.
+Dalla 7.12.0 un repository il cui ultimo pull non è riuscito conta nella [campanella](../notifications/in-the-app.html#the-bell) dell'intestazione finché un pull non riesce.
 
 ### Pull da una pipeline o da un webhook
 

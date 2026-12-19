@@ -141,7 +141,7 @@ The components in the diagram each have a role of their own:
 | **Secret stores** | Supply the user and password of a credential at use time, see [Secret stores](secret-stores/) |
 | **Git repositories** | Keep the forms, the playbooks and the settings of the app under version control |
 | **Login providers** | Sign the users in: [LDAP, Entra ID and OIDC](authentication/), next to the local users |
-| **Notification channels** | Carry the [notifications](forms/notifications.html) and the approval requests: [mail, Slack, Microsoft Teams, Telegram or a webhook](notification-channels.html) |
+| **Notification channels** | Carry the [notifications](notifications/jobs.html) and the approval requests: [mail, Slack, Microsoft Teams, Telegram or a webhook](notification-channels.html) |
 | **Syslog servers** | Receive the log and the audit trail as they are written, see [Syslog](production/logs.html#syslog) |
 | **MCP client, chat** | Optional, both off by default: the [MCP server](mcp/) and the [chat assistant](chat/), which needs a model provider |
 
@@ -172,7 +172,7 @@ A launch goes through the same steps whether it comes from the browser or from t
 6. **Credentials** : for a playbook, the controller (never the runner) reads the form's credentials from the database or a [secret store](secret-stores/)
 7. **Run** : the job goes to its runner, the one the form names with `runner:` or the default of its type. For a playbook, the controller sends the job to its AnsibleForms runner over the runner's WebSocket, with its credentials sealed for it, and the runner runs `ansible-playbook` in a new container (see [How a job runs](run/)), and AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins runs a template or a job. A [workflow](workflows/) runs its nodes, each as a job of its own on its own runner
 8. **Follow** : the controller saves the output in the database as it arrives, sent by the runner over its socket for a playbook, or read from the other runners. The form page re-reads the job every two seconds, and the Jobs page follows it live as the controller announces each change
-9. **End** : the job gets its final status, and its [`notifications`](forms/notifications.html) go out by mail and to its [notification channels](notification-channels.html) when the form asks for them
+9. **End** : the job gets its final status, and its [`notifications`](notifications/jobs.html) go out by mail and to its [notification channels](notification-channels.html) when the form asks for them
 
 ---
 

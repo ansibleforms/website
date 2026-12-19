@@ -3,7 +3,7 @@ layout: default
 title: Accions sobre les tasques
 parent: Tasques
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Accions sobre les tasques
@@ -77,7 +77,7 @@ Un llançament no sempre es converteix directament en una tasca en execució:
 * **Validació del llançament**: amb la [validació del llançament](../launch-validation/) definida a `enforce`, el servidor torna a comprovar els valors i rebutja un llançament que incompleix les regles del formulari.
 * **Aprovació**: un formulari amb un [punt d'aprovació](../forms/approval.html) crea la tasca, que llavors espera amb l'estat `approve`; vegeu [Aprovar o rebutjar una tasca](#approve-or-reject-a-job).
 
-Quan la tasca acaba, les [notificacions](../forms/notifications.html) del formulari envien els seus correus i missatges als canals, i s'executen les seves accions segons l'estat de la tasca.
+Quan la tasca acaba, les [notificacions](../notifications/jobs.html) del formulari envien els seus correus i missatges als canals, i s'executen les seves accions segons l'estat de la tasca.
 
 ### Altres maneres d'iniciar una tasca
 

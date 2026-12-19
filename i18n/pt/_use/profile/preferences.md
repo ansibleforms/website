@@ -3,13 +3,13 @@ layout: default
 title: Preferências
 parent: O seu perfil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferências
 {: .no_toc }
 
-Idioma, tema, datas, largura do menu e notificações
+Idioma, tema, datas e largura do menu
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ A vista Preferências muda o aspeto do AnsibleForms para si. Cada escolha é gua
 | Largura do menu | De 16 a 32 rem | arrastar a borda de um menu |
 | Fuso horário | UTC, o fuso deste navegador, ou qualquer fuso pelo nome | só aqui |
 | Formato de data | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` ou `DD.MM.YYYY` | só aqui |
-| Notificações no ambiente de trabalho | Ligadas ou desligadas | só aqui |
 
-A partir da 7.11.0, a vista está em separadores, cada um no seu próprio endereço (`/profile/preferences/<tab>`): primeiro **Tema**, depois os outros por ordem alfabética do seu título no seu idioma, em português **Data e hora** (fuso horário e formato de data), **Disposição** (vista de formulários e largura do menu, em `/profile/preferences/appearance`), **Idioma** e **Notificações**. A caixa de pesquisa por cima deles lista as definições que correspondem sob o nome do seu separador. Uma escolha é um rascunho até **Guardar**, e sair da vista com uma alteração por guardar pede confirmação primeiro.
+A partir da 7.11.0, a vista está em separadores, cada um no seu próprio endereço (`/profile/preferences/<tab>`): primeiro **Tema**, depois os outros por ordem alfabética do seu título no seu idioma, em português **Data e hora** (fuso horário e formato de data), **Disposição** (vista de formulários e largura do menu, em `/profile/preferences/appearance`) e **Idioma**. A caixa de pesquisa por cima deles lista as definições que correspondem sob o nome do seu separador. Uma escolha é um rascunho até **Guardar**, e sair da vista com uma alteração por guardar pede confirmação primeiro.
 
 **Seguir o navegador** passa a claro ou escuro como o navegador, e muda com ele. É o tema predefinido a partir da 7.3.0, a menos que o seu administrador escolha outro. Passar o rato sobre uma cor do tema **Cor**, aqui ou no menu de temas do cabeçalho, pré-visualiza a aplicação nessa cor, e o tema anterior volta quando o ponteiro sai da paleta; nada muda até um clique.
 
@@ -51,16 +50,7 @@ A largura, e se o menu está oculto, ficam guardados neste navegador como as out
 
 ## Notificações no ambiente de trabalho
 
-A partir da 7.3.0, o separador **Notificações** liga as notificações no ambiente de trabalho neste navegador, para os utilizadores cuja função define `showJobs`.
-
-O navegador pede a sua autorização da primeira vez. Quando bloqueia as notificações do site, o interruptor fica desligado e diz como as permitir, e um site em `http` simples não as pode mostrar de todo. Depois de ligadas, chega uma notificação:
-
-| Quando | O que diz | Um clique nela |
-|---|---|---|
-| Uma tarefa que lançou termina | O formulário e o seu resultado, como *Patch Linux servers: Bem-sucedidas*, com o número e a duração da tarefa | Traz o separador para a frente nessa tarefa |
-| Uma tarefa aguarda a sua aprovação | O formulário, o número da tarefa e quem a lançou, com os botões **Aprovar** e **Rejeitar** | Abre as tarefas à espera de aprovação |
-
-Os botões **Aprovar** e **Rejeitar** aparecem no Chrome e no Edge; o Firefox e o Safari mostram a notificação sem eles, tal como um site com um certificado autoassinado, já que os botões precisam de um service worker. As notificações só chegam enquanto houver um separador do AnsibleForms aberto, mesmo em segundo plano: não é enviado nada depois de todos os separadores estarem fechados. Cada uma aparece uma vez, por muitos separadores que estejam abertos, e os passos de uma tarefa multistep e a tarefa que está a ver ficam em silêncio.
+A partir da 7.12.0 as notificações no ambiente de trabalho têm a sua própria vista, **Perfil > Notificações**, descrita em [Na aplicação](../notifications/in-the-app.html#desktop-notifications); antes eram um separador aqui.
 
 ---
 

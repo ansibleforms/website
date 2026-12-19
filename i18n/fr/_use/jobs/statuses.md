@@ -3,7 +3,7 @@ layout: default
 title: Statuts et types
 parent: Jobs
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # Statuts et types
@@ -71,7 +71,7 @@ AnsibleForms passe l'id du job dans les extravars (`__ansibleforms__.job.id`), p
 * Seul un playbook qui a **réussi** peut se terminer en Requiert une attention : un job échoué reste `failed` et un job annulé `aborted`, quoi que dise le fichier
 * Un fichier non valide (pas de message, un autre statut, du YAML cassé) est ignoré : le job reste un succès, et sa sortie en donne la raison dans une ligne `[WARNING]`
 * Le message s'affiche sur la page du job dans un encadré ambre, avec le détail replié en dessous en YAML, comme info-bulle du statut dans la liste, et dans la dernière ligne de sortie du job. **Requiert une attention** sous **Passé** dans le menu des jobs liste ces jobs
-* Les [notifications](../forms/notifications.html) avec `onStatus: [warning]` sont envoyées pour ces jobs ; le mail et les canaux portent le message, un webhook sous la forme [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* Les [notifications](../notifications/jobs.html) avec `onStatus: [warning]` sont envoyées pour ces jobs ; le mail et les canaux portent le message, un webhook sous la forme [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * Dans un multistep, une étape qui requiert une attention passe et l'étape suivante s'exécute ; le multistep requiert alors lui aussi une attention. Dans un [workflow](../workflows/), le job compte comme réussi pour le nœud suivant
 
 Les jobs Semaphore, Rundeck et Jenkins ne peuvent pas se terminer en Requiert une attention.

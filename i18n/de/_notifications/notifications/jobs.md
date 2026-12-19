@@ -1,0 +1,171 @@
+---
+layout: default
+title: Job-Benachrichtigungen
+nav_order: 3
+redirect_from:
+  - /forms/notifications.html
+  - /notification-channels/in-a-form.html
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+---
+
+# Job-Benachrichtigungen
+{: .no_toc }
+
+Eine Mail oder Chatnachricht, wenn ein Job endet oder ihm etwas geschieht
+{: .fs-6 .fw-300 }
+
+1. TOC
+{:toc}
+
+---
+
+## Wofür sie da sind
+
+Ein Formular kann Leuten mitteilen, wie seine Jobs laufen. Ein nächtliches Patch-Formular etwa kann still bleiben, wenn alles gut geht, und in den Teams-Kanal des Betriebsteams posten und ihm eine Mail schicken, sobald ein Lauf fehlschlägt. Alles steht in den `notifications` des Formulars, sodass jedes Formular selbst entscheidet, wer davon erfährt und wann.
+
+```yaml
+notifications:
+  recipients:
+    - ops@example.com
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
+```
+
+---
+
+## Wer davon erfährt
+
+`recipients` sind Mailadressen: jede bekommt eine Mail. `channels` sind die Namen von [Benachrichtigungskanälen](../notification-channels.html), die ein Admin unter **Verbindungen > Benachrichtigungen** angelegt hat: Slack, Microsoft Teams, Telegram oder ein Webhook, die jeweils eine kurze Nachricht mit Formular, Job und Geschehen bekommen, mit einem Link zum Job. Ein Formular braucht eines von beiden oder beide.
+
+Auch ein Mailkanal kann in `channels` stehen. Die Mail an die `recipients` geht dann über diesen Server statt über den Standard, was zu einem Formular passt, dessen Mails über ein bestimmtes Relay hinausgehen müssen.
+
+---
+
+## Wann gesendet wird
+
+Zwei Listen sagen wann, und ein Formular braucht mindestens eine davon.
+
+`onStatus` greift, wenn ein Job endet:
+
+- `success`, `failed` oder `aborted`, das Ergebnis des Jobs;
+- `warning`, ein Job, der endete, aber [Aufmerksamkeit braucht](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (ab 7.12.0), ein Job, der mit success, warning oder failed endete und auf einem Host etwas änderte; die Nachricht nennt die geänderten Hosts;
+- `any`, jedes Ende.
+
+`onEvent` greift, wenn einem Job unterwegs etwas geschieht:
+
+- `launch` und `relaunch`, wenn er startet oder neu startet;
+- `approve` und `reject`, wenn über seine Genehmigung entschieden wird, und `timeout`, wenn das Timeout der Genehmigung entschied;
+- `delete`, wenn der Job gelöscht wird;
+- `any`, jedes davon.
+
+Ein Formular, das jede Entscheidung über seine Genehmigungen und jeden Fehlschlag erfahren will, kombiniert beide:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
+  onEvent:
+    - approve
+    - reject
+```
+
+---
+
+## Wenn eine Nachricht nicht gehen kann
+
+Ein Kanalname, den es nicht gibt, oder ein ausgeschalteter Chat- oder Webhook-Kanal wird übersprungen, und das Server-Log sagt es. Ein ausgeschalteter Mailkanal wird nicht übersprungen: die Mail geht stattdessen über den Standard-Mailkanal, und auch das sagt das Log. Eine Nachricht, die nicht gesendet werden kann, wird ins Log geschrieben und lässt den Job nie scheitern.
+
+Die Mails werden aus HTML-Vorlagen gebaut, die Sie durch eigene ersetzen können: siehe [Mailvorlagen](#mail-templates).
+
+---
+
+## Mailvorlagen
+
+{% assign help = site.data.help %}
+{% assign formsyaml = help | where: "link", "forms" | first %}
+{% assign form_object = formsyaml.help | where: "name", "Form" | first %}
+{% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
+
+{{ notifications_object.description | markdownify }}
+
+---
+
+## Attribute
+
+Die Attribute des Objekts `notifications`:
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribut</th>
+      <th>Kommentare</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for var in notifications_object.items %}
+    <tr>
+      <td>
+        <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
+        <span class="af-type">{{ var.type}}</span>
+        {% if var.required==true %}<span class="af-required"> / erforderlich</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / eindeutig</span>{% endif %}
+        <br>
+        {% if var.version %}<span class="af-version">hinzugefügt in Version {{var.version}}</span>{% endif %}
+      </td>
+      <td>
+        <p>
+          <strong>{{var.short}}</strong><br>
+          {% if var.allowed != nil %}
+          <span class="af-type">{{ var.allowed }}</span>
+          {% endif %}
+        </p>
+        <p>
+          {{ var.description | markdownify }}
+        </p>
+        {% if var.choices.size > 0 %}
+        <div>
+          <strong>Auswahlmöglichkeiten:</strong><br>
+          <ul class="af-choices-list">
+            {% for c in var.choices %}
+            <li>
+              {% if c.name == var.default %}
+              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (Standard)</span>
+              {% else %}
+              <span title="{{ c.description }}">{{ c.name }}</span>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% elsif var.default != nil %}               
+        <div>
+          <strong>Standard:</strong><br>
+          <span>{{ var.default }}</span>
+        </div>   
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+---
+
+## Beispiele
+
+Beispiele für Benachrichtigungen, in YAML:
+
+{% for example in notifications_object.examples %}
+### {{ forloop.index }}) {{ example.name }}
+
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}Die Definition, in YAML:{% endif %}
+
+```yaml
+{{ example.code }}
+```
+{% endfor %}

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: cb77eb500e01b9b74f09797e0a0f0908211abafd
+translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
 ---
 
 # Zadania
@@ -75,26 +75,7 @@ Każdą kolumnę można sortować i każda ma własne pole filtra. Zadanie wielo
 
 ## Dzwonek
 
-Od wersji 7.12.0 dzwonek w nagłówku zbiera to, co na ciebie czeka, z czerwonym licznikiem sumy.
-
-Kliknięcie zawsze otwiera jego menu, które pokazuje tylko wiersze, w których coś czeka, każdy z pomarańczowym licznikiem, w tej kolejności:
-
-| Wiersz | Liczy | Widoczny dla | Kliknięcie otwiera |
-|---|---|---|---|
-| **Wstrzymane zadania** | Wstrzymane zadania, które widzisz w **Wstrzymane**: wszystkie dla administratora lub roli z `showAllJobLogs` albo `manageAllJobs`, w przeciwnym razie twoje własne. Zadanie wieloetapowe liczy się raz, bez swoich kroków | Użytkownicy, którzy widzą stronę Zadania | **Zadania > Wstrzymane** |
-| **Zadania czekające na zatwierdzenie** | Zadania czekające na zatwierdzenie, którego może udzielić jedna z twoich ról, wszystkie dla administratora | Użytkownicy, którzy widzą stronę Zadania | **Zadania > Oczekuje na zatwierdzenie** |
-| **Runnery czekające na zatwierdzenie** | [Runnery, które poprosiły o dołączenie](../runners/list.html#approving-a-runner) | Role z `showSettings` lub `showConnectionsSettings` | **Połączenia > Runnery** |
-| **Buildery czekające na zatwierdzenie** | [Buildery, które poprosiły o dołączenie](../rte/builder.html#joining-the-controller) | Te same | **Połączenia > Buildery** |
-| **Repozytoria z nieudanym pull** | [Repozytoria](../repositories/adding.html#the-repositories-page), których ostatni pull się nie powiódł | Te same | **Połączenia > Repozytoria** |
-| **Repozytoria z nieudanym push** | Repozytoria, których ostatni push się nie powiódł | Te same | **Połączenia > Repozytoria** |
-
-Etykieta wiersza zależy od licznika: **Wstrzymane zadanie** dla jednego, **Wstrzymane zadania** lub **Wstrzymanych zadań** dla więcej, i tak w każdym wierszu.
-
-Wiersz sam znika z menu, gdy jego przyczyna zostanie załatwiona: zadanie wznowione lub przerwane, zadanie, runner lub builder zatwierdzony lub odrzucony, kolejny pull lub push udany. Liczniki aktualizują się na żywo, bez przeładowania.
-
-Gdy nic nie czeka, dzwonek nie pokazuje licznika, a jego menu pokazuje jeden szary wiersz ze znacznikiem, **Nic oczekującego**.
-
-Do wersji 7.11 dzwonek liczył tylko zadania i runnery czekające na zatwierdzenie i otwierał ich listę, gdy czekał tylko jeden rodzaj.
+Dzwonek w nagłówku, i to, co liczy, opisano w [W aplikacji](../notifications/in-the-app.html#the-bell).
 
 ---
 

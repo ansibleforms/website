@@ -27,6 +27,8 @@ just_the_docs:
       name: "Moduli"
     workflows:
       name: "Workflow"
+    notifications:
+      name: Notifiche
     use:
       name: "Guida utente"
     integrate:

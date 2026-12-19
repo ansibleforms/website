@@ -53,7 +53,7 @@ De controller laat een builder op een van drie manieren toe, zoals hij een [Runn
 | Goedgekeurd door een admin | Gestart met een naam en een eigen token vraagt de builder om lid te worden en wacht. Een admin keurt hem goed in de melding boven de lijst onder **Builders**, na te controleren dat de getoonde vingerafdruk die is die het installatieprogramma toonde |
 | Met een jointoken | Een [jointoken](../runners/list.html#join-tokens), gemaakt met `POST /api/v2/runner/jointoken` (`maxUses: 1` voor één builder), meegegeven als `RTE_JOIN_TOKEN`: het keurt de builder de eerste keer goed. Daarna meldt hij zich aan met zijn eigen `RTE_TOKEN` |
 
-Vanaf 7.12.0 tellen de builders die op goedkeuring wachten ook mee in de [bel](../jobs/#the-bell) in de kopbalk, voor de gebruikers die ze kunnen zien.
+Vanaf 7.12.0 tellen de builders die op goedkeuring wachten ook mee in de [bel](../notifications/in-the-app.html#the-bell) in de kopbalk, voor de gebruikers die ze kunnen zien.
 
 Eenmaal goedgekeurd meldt de builder zich aan met zijn eigen `RTE_TOKEN`, dat de controller in zijn referentie bewaart: bewaar dat token bij de builder.
 

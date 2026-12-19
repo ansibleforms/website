@@ -3,7 +3,7 @@ layout: default
 title: 状态和类型
 parent: 作业
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # 状态和类型
@@ -71,7 +71,7 @@ AnsibleForms 会在 extravars 中传递作业 ID（`__ansibleforms__.job.id`）�
 * 只有**成功**的 playbook 才能以需要关注结束：失败的作业仍为 `failed` ，已中止的作业仍为 `aborted` ，无论文件中写了什么
 * 无效的文件（没有消息、其他状态、损坏的 YAML）会被忽略：作业仍为成功，其输出会在一行 `[WARNING]` 中说明原因
 * 消息显示在作业页面的琥珀色框中（详细信息以 YAML 形式折叠在其下方），显示为列表中状态的工具提示，并显示在作业的最后一行输出中。作业菜单中**过去**下的**需要关注**会列出这些作业
-* 带有 `onStatus: [warning]` 的[通知](../forms/notifications.html)会针对这些作业发送；邮件和通道会携带该消息，webhook 则通过 [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) 携带
+* 带有 `onStatus: [warning]` 的[通知](../notifications/jobs.html)会针对这些作业发送；邮件和通道会携带该消息，webhook 则通过 [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) 携带
 * 在多步骤作业中，需要关注的步骤视为通过，下一个步骤会运行；随后整个多步骤作业也需要关注。在[工作流](../workflows/)中，该作业对下一个节点而言视为成功
 
 Semaphore、Rundeck 和 Jenkins 的作业不能以需要关注结束。

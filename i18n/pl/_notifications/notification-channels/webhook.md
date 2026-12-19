@@ -1,0 +1,83 @@
+---
+layout: default
+title: Webhook
+parent: Kanały powiadomień
+nav_order: 4
+translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+---
+
+# Webhook
+{: .no_toc }
+
+Żądanie JSON do dowolnego endpointu HTTP, zbudowane z szablonu
+{: .fs-6 .fw-300 }
+
+1. TOC
+{:toc}
+
+---
+
+## Do czego służy
+
+Kanał webhook wysyła żądanie JSON pod dowolny adres internetowy: do systemu zgłoszeń, do czatu innego niż Slack czy Teams albo do własnego skryptu. O tym, jak wygląda JSON, decydujesz szablonem, więc strona odbierająca dostaje pola, których oczekuje. Formularz nocnych łatek może otworzyć zgłoszenie w twoim service desku, gdy jego przebieg się nie powiedzie, wskazując kanał webhook w swoich powiadomieniach.
+
+---
+
+## Dodawanie
+
+W **Połączenia > Powiadomienia** wybierz **Dodaj kanał powiadomień**, nadaj mu nazwę, na przykład `servicedesk`, i wybierz typ **Webhook**. Następują trzy kroki:
+
+- **Poświadczenia**: **Token bearer**, poświadczenie **api** z [Połączenia > Poświadczenia](../credentials.html), którego hasło jest wysyłane jako `Authorization: Bearer <password>`. Zostaw puste, gdy endpoint nie potrzebuje tokenu.
+- **Endpoint**: **Url**, na który idzie żądanie, **Metoda**, domyślnie `POST`, lub `PUT`, oraz **Sprawdzaj certyfikat TLS**, domyślnie włączone. Wyłącz sprawdzanie tylko dla endpointu z certyfikatem samopodpisanym.
+- **Treść**: dodatkowe **Nagłówki** jako obiekt JSON, na przykład `{ "X-Source": "ansibleforms" }`, oraz **Treść**, szablon JSON ciała żądania. Zostaw treść pustą, aby wysłać domyślną, pokazaną niżej.
+
+---
+
+## Szablon
+
+{% raw %}
+Treść to JSON z symbolami zastępczymi w podwójnych nawiasach klamrowych, wypełnianymi dla każdej wiadomości:
+
+- `{{title}}` i `{{text}}`: tytuł i tekst powiadomienia.
+- `{{status}}` i `{{event}}`: status zadania, na przykład `failed`, i zdarzenie, na przykład `approval`.
+- `{{statusMessage}}`: dlaczego zadanie [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention), gdy jego status to `warning`; w przeciwnym razie puste (od 7.8.0).
+- `{{jobId}}`, `{{form}}` i `{{user}}`: id zadania, jego formularz i użytkownik, który je uruchomił.
+- `{{link}}`: link do zadania.
+- `{{approveLink}}` i `{{rejectLink}}`: w prośbie o zatwierdzenie [linki Zatwierdź i Odrzuć](../notifications/approvals.html#deciding-from-the-message); w przeciwnym razie puste (od 7.12.0).
+
+Symbol zastępczy, który jest całym ciągiem JSON, na przykład `"{{text}}"`, jest zastępowany wartością jako JSON. Wewnątrz dłuższego ciągu jego tekst jest escapowany dla JSON. Symbol zastępczy, którego aplikacja nie zna, zostaje tak, jak go zapisano. Pusta treść wysyła ten szablon:
+
+```json
+{
+  "title": "{{title}}",
+  "text": "{{text}}",
+  "status": "{{status}}",
+  "event": "{{event}}",
+  "job": { "id": "{{jobId}}", "form": "{{form}}", "user": "{{user}}" },
+  "link": "{{link}}"
+}
+```
+{% endraw %}
+
+---
+
+## Jako kod
+
+W repozytorium lub w config seed kanał wskazuje swoje poświadczenie:
+
+```yaml
+controller_notifications:
+  - name: servicedesk
+    type: webhook
+    url: https://servicedesk.example.com/api/tickets
+    method: POST
+    token_credential: servicedesk-token
+```
+
+Zobacz [Jako kod](../notifications/as-code.html).
+
+---
+
+## Testowanie
+
+**Wyślij test**, na stronie kanału lub w menu jego wiersza, wysyła żądanie testowe do endpointu. Test używa kanału w zapisanej postaci, więc najpierw zapisz zmiany, i działa też dla wyłączonego kanału. Gdy się nie powiedzie, okno podaje powód.

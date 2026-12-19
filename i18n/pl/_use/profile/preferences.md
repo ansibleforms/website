@@ -3,13 +3,13 @@ layout: default
 title: Preferencje
 parent: Twój profil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferencje
 {: .no_toc }
 
-Język, motyw, daty, szerokość menu i powiadomienia na pulpicie
+Język, motyw, daty i szerokość menu
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ Widok Preferencje zmienia to, jak AnsibleForms wygląda dla ciebie. Każdy wybó
 | Szerokość menu | Od 16 do 32 rem | przeciągnięciem krawędzi menu |
 | Strefa czasowa | UTC, strefa tej przeglądarki lub dowolna strefa według nazwy | tylko tutaj |
 | Format daty | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` lub `DD.MM.YYYY` | tylko tutaj |
-| Powiadomienia na pulpicie | Włączone lub wyłączone | tylko tutaj |
 
-Od wersji 7.11.0 widok jest podzielony na karty, każda pod własnym adresem (`/profile/preferences/<tab>`): najpierw **Motyw**, potem pozostałe w kolejności alfabetycznej ich tytułów w twoim języku, po polsku **Data i godzina** (strefa czasowa i format daty), **Język**, **Powiadomienia** i **Układ** (widok formularzy i szerokość menu, pod `/profile/preferences/appearance`). Pole wyszukiwania nad nimi wyświetla pasujące ustawienia pod nazwą ich karty. Wybór pozostaje szkicem do kliknięcia **Zapisz**, a opuszczenie widoku z niezapisaną zmianą wywołuje pytanie.
+Od wersji 7.11.0 widok jest podzielony na karty, każda pod własnym adresem (`/profile/preferences/<tab>`): najpierw **Motyw**, potem pozostałe w kolejności alfabetycznej ich tytułów w twoim języku, po polsku **Data i godzina** (strefa czasowa i format daty), **Język** i **Układ** (widok formularzy i szerokość menu, pod `/profile/preferences/appearance`). Pole wyszukiwania nad nimi wyświetla pasujące ustawienia pod nazwą ich karty. Wybór pozostaje szkicem do kliknięcia **Zapisz**, a opuszczenie widoku z niezapisaną zmianą wywołuje pytanie.
 
 **Zgodnie z przeglądarką** przełącza motyw na jasny lub ciemny tak jak przeglądarka i zmienia się razem z nią. Od wersji 7.3.0 jest to motyw domyślny, chyba że administrator wybierze inny. Najechanie na kolor motywu **Kolor**, tutaj lub w menu motywu w nagłówku, pokazuje podgląd aplikacji w tym kolorze, a poprzedni motyw wraca, gdy wskaźnik opuści paletę; nic się nie zmienia aż do kliknięcia.
 
@@ -51,16 +50,7 @@ Szerokość oraz to, czy menu jest ukryte, są zapisywane w tej przeglądarce, t
 
 ## Powiadomienia na pulpicie
 
-Od wersji 7.3.0 karta **Powiadomienia** włącza powiadomienia na pulpicie w tej przeglądarce, dla użytkowników, których rola ustawia `showJobs`.
-
-Za pierwszym razem przeglądarka prosi o zgodę. Gdy blokuje powiadomienia dla tej witryny, przełącznik pozostaje wyłączony i podpowiada, jak je dopuścić, a witryna na zwykłym `http` w ogóle nie może ich wyświetlać. Po włączeniu powiadomienie pojawia się:
-
-| Kiedy | Treść | Kliknięcie w nie |
-|---|---|---|
-| Kończy się zadanie, które uruchomiłeś | Formularz i jego wynik, np. *Patch Linux servers: Zakończone powodzeniem*, z numerem zadania i czasem trwania | Przenosi kartę na wierzch, na to zadanie |
-| Zadanie czeka na twoje zatwierdzenie | Formularz, numer zadania i kto je uruchomił, z przyciskami **Zatwierdź** i **Odrzuć** | Otwiera zadania czekające na zatwierdzenie |
-
-Przyciski **Zatwierdź** i **Odrzuć** pojawiają się w Chrome i Edge; Firefox i Safari pokazują powiadomienie bez nich, podobnie jak witryna z certyfikatem samopodpisanym, ponieważ przyciski wymagają service workera. Powiadomienia przychodzą tylko wtedy, gdy otwarta jest karta AnsibleForms, nawet w tle: po zamknięciu wszystkich kart nic nie jest wysyłane. Każde pojawia się raz, niezależnie od liczby otwartych kart, a kroki zadania wieloetapowego i zadanie, które właśnie oglądasz, nie generują powiadomień.
+Od 7.12.0 powiadomienia na pulpicie mają własny widok, **Profil > Powiadomienia**, opisany w [W aplikacji](../notifications/in-the-app.html#desktop-notifications); wcześniej były tu kartą.
 
 ---
 

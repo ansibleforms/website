@@ -27,6 +27,8 @@ just_the_docs:
       name: "Formulários"
     workflows:
       name: "Workflows"
+    notifications:
+      name: Notificações
     use:
       name: "Guia do utilizador"
     integrate:
