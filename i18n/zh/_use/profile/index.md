@@ -2,17 +2,17 @@
 layout: default
 title: 个人资料
 nav_order: 4
-description: 您的账户、偏好设置、密码、权限和 API 令牌
+description: 您的账户、偏好设置、密码、权限、审批和 API 令牌
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
+translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
 ---
 
 # 个人资料
 {: .no_toc }
 
-您的账户、偏好设置、密码、权限和 API 令牌
+您的账户、偏好设置、密码、权限、审批和 API 令牌
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 
 ---
 
-面向所有用户：您自己的账户、偏好设置、密码、权限和 API 令牌。
+面向所有用户：您自己的账户、偏好设置、密码、权限、审批和 API 令牌。
 
 从右上角的头像打开您的个人资料：**个人资料**。
 
@@ -34,11 +34,14 @@ translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 |---|---|
 | 账户 | `/profile/account` |
 | API 令牌 | `/profile/token` |
+| 审批 | `/profile/approvals` |
 | 密码 | `/profile/password` |
 | 权限 | `/profile/permissions` |
 | 偏好设置 | `/profile/preferences` |
 
 只写 `/profile` 会打开菜单中的第一个视图。您的角色不允许的视图会被隐藏；其地址会改为打开第一个视图。只有当您的某个角色拥有 `allowApiTokens` 角色选项时，才会显示 **API 令牌**。
+
+自 7.12.0 起，**审批** 可在您不在时把您的审批交给另一位用户：参见 [审批](approvals.html)。
 
 ---
 

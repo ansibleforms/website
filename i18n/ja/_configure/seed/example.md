@@ -3,7 +3,7 @@ layout: default
 title: 例
 parent: 構成シード
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # 例
@@ -224,6 +224,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +341,7 @@ ssh:
 | ジョブ | `use_for_schedules` |
 | システム | `use_for_general` |
 | 外観 | `use_for_defaults` 、 `use_for_logo` 、 `use_for_icon` 、 `use_for_name` 、 `use_for_links` 、 `use_for_labels` 、 `use_for_announcements` |
-| アクセス | `use_for_disclaimer` 、 `use_for_users` 、 `use_for_groups` 、 `use_for_roles` 、 `use_for_ldap` 、 `use_for_sso` |
+| アクセス | `use_for_disclaimer` 、 `use_for_users` 、 `use_for_groups` 、 `use_for_roles` 、 `use_for_delegations` （7.12.0 から）、 `use_for_ldap` 、 `use_for_sso` |
 | 接続 | `use_for_repositories` 、 `use_for_credentials` 、 `use_for_secret_stores` 、 `use_for_registries` （7.9.0 から）、 `use_for_databases` 、 `use_for_runners` 、 `use_for_ssh` 、 `use_for_notifications` 、 `use_for_chat_assistant` 、 `use_for_mcp` 、 `use_for_syslog` |
 
 フォーム、ワークフロー、インベントリは複数のリポジトリが保持できます。それ以外の種類はそれぞれ最大一つのリポジトリが保持します。それらのフラグの同じものを二つのリポジトリに設定したシードは拒否されます。各種類が git に何を保持するかは [Git リポジトリ](../repositories/) で説明しています。
@@ -380,6 +390,8 @@ ssh:
 | `ldap` 、 `entraid` 、 `oidc` | `description` と `blocked` のみ。ほかはサインインのたびにそのディレクトリから取得されます |
 
 新しいローカルユーザーは、それを一覧にしているシードのグループに入るので、少なくとも一つのグループを与えてください。 `password` がない場合、管理者がアプリでパスワードを設定するまでサインインできません。ディレクトリのユーザーは初めてサインインする前に作成されるので、退職者はサインインを試みる前にブロックされます。組み込みの管理者は宣言しません。それは戻るための手段として残ります。
+
+7.12.0 から、 `approval_delegations` セクションはユーザーの承認を `start` から `end` まで別のユーザー、グループ、ロールに委任します（[承認](../profile/approvals.html) を参照）。各項目は `user` と `start` で識別され、適用のたびに作成または変更され、削除されることはありません。
 
 ---
 

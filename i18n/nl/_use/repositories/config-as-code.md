@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 836c3323d1d4bdfb53b42cc7f44a22e789cf52fc
 ---
 
 # Configuratie in git
@@ -33,7 +33,7 @@ De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik
 | **Jobs** | **Planners** (`use_for_schedules`) |
 | **Systeem** | **Algemeen** (`use_for_general`) |
 | **Uiterlijk** | **Standaardwaarden** (`use_for_defaults`), **Logo** (`use_for_logo`), **Pictogram** (`use_for_icon`), **Naam** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Aankondigingen** (`use_for_announcements`) |
-| **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Delegaties** (`use_for_delegations`, vanaf 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindingen** | **Repositories** (`use_for_repositories`), **Inloggegevens** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, vanaf 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Meldingen** (`use_for_notifications`), **Chat-assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulieren**, **Inventarissen**, **Playbooks** en **Workflows** mogen op meerdere repositories aangevinkt zijn. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elk ander type hoort bij hoogstens één repository, en een tweede wordt geweigerd door de API en door de config seed. Een type dat een andere repository heeft, staat grijs aangevinkt en uitgeschakeld, met een tooltip die die repository noemt: `Al beheerd door de repository "platform"`.
@@ -51,6 +51,7 @@ Een repository bewaart een type in elk YAML-bestand, met elke naam en in elke ma
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | één map, voor wat de app maar één keer heeft; hoogstens één bestand geeft hem |
 | `controller_users:` | een lijst van gebruikers, elk herkend aan zijn `type` (lokaal als het ontbreekt) en zijn `username` |
 | `controller_disclaimer:` | een lijst van versies, elk herkend aan zijn `version` |
+| `controller_approval_delegations:` | een lijst van delegaties, elk herkend aan zijn `user` en zijn `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | de rollen en de categorieën als lijsten, de constanten als één map: zie [Rollen](roles.html), [Categorieën](categories.html), [Constanten](constants.html) |
 | elke andere `controller_`-sleutel | een lijst van items, elk herkend aan zijn `name` |
 
@@ -278,6 +279,27 @@ controller_users:
 ```
 
 Het `password` van een lokale gebruiker is alleen een `${ENV}`-verwijzing, gehasht bij het lezen. Een gebruiker van een directory (`ldap`, `entraid`, `oidc`) geeft alleen zijn `description` en `blocked`. De ingebouwde admin wordt nooit uit git gelezen of naar git geschreven.
+
+### Goedkeuringsdelegaties
+
+Vanaf 7.12.0 zijn de [goedkeuringsdelegaties](../profile/approvals.html) een lijst `controller_approval_delegations:`: de goedkeuringen van een gebruiker gaan van de eerste tot de laatste dag, beide inbegrepen, naar een andere gebruiker, een groep of een rol.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
+```
+
+`delegate_type` is `user`, `group` of `role`, `user` als het ontbreekt, en zegt wat `delegate_to` noemt.
 
 ### LDAP en SSO
 

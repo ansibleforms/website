@@ -2,7 +2,7 @@
 layout: default
 title: Your profile
 nav_order: 4
-description: Your account, preferences, password, permissions and API tokens
+description: Your account, preferences, password, permissions, approvals and API tokens
 has_children: true
 has_toc: false
 permalink: /profile/
@@ -11,7 +11,7 @@ permalink: /profile/
 # Your profile
 {: .no_toc }
 
-Your account, preferences, password, permissions and API tokens
+Your account, preferences, password, permissions, approvals and API tokens
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,7 +19,7 @@ Your account, preferences, password, permissions and API tokens
 
 ---
 
-For every user: your own account, preferences, password, permissions and API tokens.
+For every user: your own account, preferences, password, permissions, approvals and API tokens.
 
 Open your profile from the avatar at the top right: **Profile**.
 
@@ -33,11 +33,14 @@ The left menu lists the profile's views in alphabetical order. Each view has its
 |---|---|
 | Account | `/profile/account` |
 | API tokens | `/profile/token` |
+| Approvals | `/profile/approvals` |
 | Password | `/profile/password` |
 | Permissions | `/profile/permissions` |
 | Preferences | `/profile/preferences` |
 
 `/profile` alone opens the first view of the menu. Views your roles do not allow are hidden; their address opens the first view instead. **API tokens** is shown only when one of your roles has the `allowApiTokens` role option.
+
+From 7.12.0 **Approvals** hands your approvals to another user while you are away: see [Approvals](approvals.html).
 
 ---
 

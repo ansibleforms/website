@@ -2,17 +2,17 @@
 layout: default
 title: プロフィール
 nav_order: 4
-description: アカウント、個人設定、パスワード、権限、API トークン
+description: アカウント、個人設定、パスワード、権限、承認、API トークン
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
+translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
 ---
 
 # プロフィール
 {: .no_toc }
 
-アカウント、個人設定、パスワード、権限、API トークン
+アカウント、個人設定、パスワード、権限、承認、API トークン
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 
 ---
 
-すべてのユーザー向け: 自分のアカウント、個人設定、パスワード、権限、API トークンについて説明します。
+すべてのユーザー向け: 自分のアカウント、個人設定、パスワード、権限、承認、API トークンについて説明します。
 
 プロフィールは、右上のアバターから **プロフィール** を選んで開きます。
 
@@ -34,11 +34,14 @@ translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
 |---|---|
 | アカウント | `/profile/account` |
 | API トークン | `/profile/token` |
+| 承認 | `/profile/approvals` |
 | パスワード | `/profile/password` |
 | 権限 | `/profile/permissions` |
 | 個人設定 | `/profile/preferences` |
 
 `/profile` だけを指定すると、メニューの最初のビューが開きます。ロールで許可されていないビューは表示されず、そのアドレスを開くと代わりに最初のビューが開きます。 **API トークン** は、ロールのいずれかに `allowApiTokens` ロールオプションがある場合にだけ表示されます。
+
+7.12.0 から、 **承認** で不在中の承認を別のユーザーに委任できます。 [承認](approvals.html) を参照してください。
 
 ---
 

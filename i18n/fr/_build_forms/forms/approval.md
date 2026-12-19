@@ -3,7 +3,7 @@ layout: default
 title: Points d'approbation
 parent: "Types de formulaire"
 nav_order: 8
-translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Points d'approbation
@@ -42,6 +42,44 @@ approval:
     - approvers
   allowSelf: true
 ```
+
+---
+
+## Approbateurs et étapes
+
+Depuis la 7.12.0, une approbation désigne ses approbateurs par `roles`, `groups` locaux (`local/<group>`) et `users` (`<type>/<username>`, un nom seul étant local), l'un des trois ou plusieurs. Avec `stages`, l'approbation se déroule dans l'ordre : chaque étape a ses propres approbateurs, `required`, `timeout` et `onTimeout`, et un `title` facultatif. L'étape suivante commence quand une étape est approuvée ; un refus à n'importe quelle étape termine le job. Un chef d'équipe, puis 2 DBA sur 3 :
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  stages:
+    - title: Team lead
+      users:
+        - ldap/maria
+    - title: DBAs
+      groups:
+        - local/dbas
+      required: 2
+      timeout: 86400       # seconds, one day
+      onTimeout: reject
+```
+
+Qui a approuvé une étape ne peut pas approuver une étape suivante, chaque étape demande donc une autre personne ; mettez `allowSameApprover: true` pour le permettre. La page du job montre les étapes en chaîne, avec les votes de l'étape en cours et qui doit encore décider. Un formulaire avec une seule approbation et sans `stages` fonctionne comme avant, comme une seule étape.
+
+Dans le designer, la section **Demander une approbation** de l'onglet **Visuel** d'un formulaire modifie les étapes : **Ajouter une étape** en ajoute une, et chacune a son titre, ses rôles, groupes, utilisateurs, son quorum et son délai.
+
+---
+
+## Délégation
+
+Depuis la 7.12.0, un utilisateur absent confie ses approbations à un autre utilisateur, un groupe ou un rôle pour un temps, depuis **Profil > Approbations** (voir [Approbations](../profile/approvals.html)). Du premier au dernier jour, le délégué approuve ou refuse à sa place à chaque étape qui le désigne, et les votes du job l'indiquent : `approved by john, for ldap/maria`.
+
+- À un groupe ou un rôle, tout membre du groupe ou toute personne ayant le rôle peut voter, vérifié au moment du vote.
+- Son vote dit lequel : `approved by john (ldap/DBAs), for ldap/maria`.
+- Un utilisateur compte une fois dans le `required` d'une étape, qu'il vote lui-même ou que son délégué vote.
+- Le délégué ne vote jamais pour l'utilisateur qui a lancé le job, sauf si `allowSelf` est défini.
+- Un délégué ne peut pas transmettre ce qui lui a été délégué, et un utilisateur bloqué ne délègue pas et n'est pas délégué.
 
 ---
 

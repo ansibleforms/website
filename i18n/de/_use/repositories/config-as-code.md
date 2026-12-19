@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 836c3323d1d4bdfb53b42cc7f44a22e789cf52fc
 ---
 
 # Konfiguration in git
@@ -33,7 +33,7 @@ Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem 
 | **Jobs** | **Zeitpläne** (`use_for_schedules`) |
 | **System** | **Allgemein** (`use_for_general`) |
 | **Erscheinungsbild** | **Standardwerte** (`use_for_defaults`), **Logo** (`use_for_logo`), **Symbol** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Ankündigungen** (`use_for_announcements`) |
-| **Zugriff** | **Haftungsausschluss** (`use_for_disclaimer`), **Benutzer** (`use_for_users`), **Gruppen** (`use_for_groups`), **Rollen** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Zugriff** | **Haftungsausschluss** (`use_for_disclaimer`), **Benutzer** (`use_for_users`), **Gruppen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Vertretungen** (`use_for_delegations`, ab 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindungen** | **Repositories** (`use_for_repositories`), **Anmeldedaten** (`use_for_credentials`), **Secret Stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, ab 7.9.0), **Datenbanken** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Benachrichtigungen** (`use_for_notifications`), **Chat-Assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulare**, **Inventare**, **Playbooks** und **Workflows** dürfen bei mehreren Repositories angehakt sein. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jeder andere Typ gehört höchstens einem Repository, und ein zweites wird von der API und vom Config-Seed abgelehnt. Ein Typ, den ein anderes Repository hält, erscheint grau angehakt und deaktiviert, mit einem Tooltip, der dieses Repository nennt: `Bereits vom Repository „platform“ verwaltet`.
@@ -51,6 +51,7 @@ Ein Repository hält einen Typ in einer beliebigen YAML-Datei, mit beliebigem Na
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | eine Map, für das, wovon die App eines hat; höchstens eine Datei liefert sie |
 | `controller_users:` | eine Liste von Benutzern, jeder an seinem `type` (lokal, wenn weggelassen) und seinem `username` erkannt |
 | `controller_disclaimer:` | eine Liste von Versionen, jede an ihrer `version` erkannt |
+| `controller_approval_delegations:` | eine Liste von Vertretungen, jede an ihrem `user` und ihrem `start` erkannt |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | die Rollen und die Kategorien als Listen, die Konstanten als eine Map: siehe [Rollen](roles.html), [Kategorien](categories.html), [Konstanten](constants.html) |
 | jeder andere `controller_`-Schlüssel | eine Liste von Einträgen, jeder an seinem `name` erkannt |
 
@@ -278,6 +279,27 @@ controller_users:
 ```
 
 Das `password` eines lokalen Benutzers ist nur ein `${ENV}`-Verweis, beim Lesen gehasht. Ein Benutzer eines Verzeichnisses (`ldap`, `entraid`, `oidc`) liefert nur seine `description` und `blocked`. Der eingebaute Admin wird nie aus git gelesen noch nach git geschrieben.
+
+### Genehmigungsvertretungen
+
+Ab 7.12.0 sind die [Genehmigungsvertretungen](../profile/approvals.html) eine Liste `controller_approval_delegations:`: Die Genehmigungen eines Benutzers gehen vom ersten bis zum letzten Tag, beide eingeschlossen, an einen anderen Benutzer, eine Gruppe oder eine Rolle.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
+```
+
+`delegate_type` ist `user`, `group` oder `role`, `user`, wenn es fehlt, und sagt, was `delegate_to` nennt.
 
 ### LDAP und SSO
 

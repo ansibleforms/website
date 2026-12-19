@@ -3,7 +3,7 @@ layout: default
 title: 示例
 parent: 配置种子
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # 示例
@@ -224,6 +224,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +341,7 @@ ssh:
 | 作业 | `use_for_schedules` |
 | 系统 | `use_for_general` |
 | 外观 | `use_for_defaults`、`use_for_logo`、`use_for_icon`、`use_for_name`、`use_for_links`、`use_for_labels`、`use_for_announcements` |
-| 访问 | `use_for_disclaimer`、`use_for_users`、`use_for_groups`、`use_for_roles`、`use_for_ldap`、`use_for_sso` |
+| 访问 | `use_for_disclaimer`、`use_for_users`、`use_for_groups`、`use_for_roles`、`use_for_delegations`（自 7.12.0 起）、`use_for_ldap`、`use_for_sso` |
 | 连接 | `use_for_repositories`、`use_for_credentials`、`use_for_secret_stores`、`use_for_registries`（自 7.9.0 起）、`use_for_databases`、`use_for_runners`、`use_for_ssh`、`use_for_notifications`、`use_for_chat_assistant`、`use_for_mcp`、`use_for_syslog` |
 
 表单、工作流和清单可以由多个仓库保存。其他每种类型最多由一个仓库保存：在两个仓库上设置同一个这类标志的种子会被拒绝。每种类型在 git 中保存什么，请参见 [Git 仓库](../repositories/)。
@@ -380,6 +390,8 @@ ssh:
 | `ldap`、`entraid`、`oidc` | 仅 `description` 和 `blocked`：其余内容在每次登录时来自其目录 |
 
 新的本地用户会加入种子中列出它的组，因此请至少给它一个组。没有 `password` 时，在管理员于应用中设置密码之前它无法登录。目录用户在首次登录之前就会被创建，因此离职人员在尝试登录之前就会被阻止。内置管理员从不声明：它始终是返回的途径。
+
+自 7.12.0 起，`approval_delegations` 部分把用户的审批从 `start` 到 `end` 交给另一位用户、组或角色（参见 [审批](../profile/approvals.html)）。每个条目由其 `user` 和 `start` 确定，每次应用时创建或更改，从不删除。
 
 ---
 

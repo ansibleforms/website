@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Seed de configuration
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Exemple
@@ -224,6 +224,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +341,7 @@ Depuis la 7.8.0, chaque type d'usage a son indicateur. `use_for_forms`, `use_for
 | Jobs | `use_for_schedules` |
 | Système | `use_for_general` |
 | Apparence | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Accès | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Accès | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (depuis la 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (depuis la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Plusieurs dépôts peuvent contenir des formulaires, des workflows et des inventaires. Chaque autre type est contenu par un dépôt au plus : un seed qui pose le même de ces indicateurs sur deux dépôts est refusé. Ce que chaque type garde dans git est décrit dans [Dépôts Git](../repositories/).
@@ -380,6 +390,8 @@ Un élément d'utilisateur a un `username` et un `type` :
 | `ldap`, `entraid`, `oidc` | Seulement `description` et `blocked` : le reste vient de son annuaire à chaque connexion |
 
 Un nouvel utilisateur local prend les groupes du seed qui le listent, donnez-lui donc au moins un groupe. Sans `password`, il ne peut pas se connecter tant qu'un admin n'en a pas défini un dans l'application. Un utilisateur d'annuaire est créé avant même sa première connexion, si bien qu'une personne partie est bloquée avant d'essayer. L'admin intégré n'est jamais déclaré : il reste le moyen de revenir.
+
+Depuis la 7.12.0, la section `approval_delegations` confie les approbations d'un utilisateur à un autre utilisateur, un groupe ou un rôle de `start` à `end` (voir [Approbations](../profile/approvals.html)). Chaque élément est retrouvé par son `user` et son `start`, créé ou modifié à chaque application et jamais supprimé.
 
 ---
 

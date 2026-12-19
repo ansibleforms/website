@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 836c3323d1d4bdfb53b42cc7f44a22e789cf52fc
 ---
 
 # Configuração em git
@@ -33,7 +33,7 @@ O passo **Utilização** de um repositório, no seu assistente e no separador **
 | **Tarefas** | **Agendamentos** (`use_for_schedules`) |
 | **Sistema** | **Geral** (`use_for_general`) |
 | **Aparência** | **Predefinições** (`use_for_defaults`), **Logótipo** (`use_for_logo`), **Ícone** (`use_for_icon`), **Nome** (`use_for_name`), **Ligações** (`use_for_links`), **Etiquetas** (`use_for_labels`), **Anúncios** (`use_for_announcements`) |
-| **Acesso** | **Aviso legal** (`use_for_disclaimer`), **Utilizadores** (`use_for_users`), **Grupos** (`use_for_groups`), **Funções** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Acesso** | **Aviso legal** (`use_for_disclaimer`), **Utilizadores** (`use_for_users`), **Grupos** (`use_for_groups`), **Funções** (`use_for_roles`), **Delegações** (`use_for_delegations`, a partir da 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Ligações** | **Repositórios** (`use_for_repositories`), **Credenciais** (`use_for_credentials`), **Cofres de segredos** (`use_for_secret_stores`), **Registos** (`use_for_registries`, a partir da 7.9.0), **Bases de dados** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificações** (`use_for_notifications`), **Assistente de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulários**, **Inventários**, **Playbooks** e **Workflows** podem ser marcados em vários repositórios. Um formulário executa os playbooks do primeiro repositório de **Playbooks**, a menos que indique o seu com `playbookRepository`. Cada um dos outros tipos pertence a um repositório no máximo, e um segundo é recusado pela API e pelo config seed. Um tipo que outro repositório já tem aparece marcado a cinzento e desativado, com uma dica que indica esse repositório: `Já gerido pelo repositório "platform"`.
@@ -51,6 +51,7 @@ Um repositório guarda um tipo em qualquer ficheiro YAML, com qualquer nome, em 
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | um mapa, para aquilo de que a aplicação tem um só; dá-o um ficheiro no máximo |
 | `controller_users:` | uma lista de utilizadores, cada um identificado pelo seu `type` (local quando omitido) e pelo seu `username` |
 | `controller_disclaimer:` | uma lista de versões, cada uma identificada pela sua `version` |
+| `controller_approval_delegations:` | uma lista de delegações, cada uma identificada pelo seu `user` e pelo seu `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | as funções e as categorias como listas, as constantes como um mapa: ver [Funções](roles.html), [Categorias](categories.html), [Constantes](constants.html) |
 | qualquer outra chave `controller_` | uma lista de entradas, cada uma identificada pelo seu `name` |
 
@@ -278,6 +279,27 @@ controller_users:
 ```
 
 A `password` de um utilizador local é só uma referência `${ENV}`, convertida em hash ao ser lida. Um utilizador de um diretório (`ldap`, `entraid`, `oidc`) dá só a sua `description` e `blocked`. O admin incorporado nunca é lido do git nem escrito nele.
+
+### Delegações de aprovação
+
+A partir da 7.12.0 as [delegações de aprovação](../profile/approvals.html) são uma lista `controller_approval_delegations:`: as aprovações de um utilizador passam para outro utilizador, grupo ou função do primeiro ao último dia, ambos incluídos.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
+```
+
+`delegate_type` é `user`, `group` ou `role`, `user` se omitido, e diz o que `delegate_to` nomeia.
 
 ### LDAP e SSO
 

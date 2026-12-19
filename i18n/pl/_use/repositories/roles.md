@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Role
@@ -170,6 +170,7 @@ Z repozytorium dla ról zapis zapisuje tylko zmienione role, każdą do jej wła
 | `allowStoredJobsShare` | Udostępniać [zapisane zadanie](../jobs/stored-jobs.html) innym użytkownikom, którzy wczytują je z formularza; pozostaje ono własnością autora (od 7.5.0) | Tylko admini |
 | `allowStoredJobsViewAll` | Widzieć i wczytywać zapisane zadania udostępnione przez innych użytkowników (od 7.5.0) | Tylko admini |
 | `allowFileUploads` | Przesyłać pliki przez pola plików formularza (od 7.3.0) | Włączona |
+| `allowApprovalDelegation` | Przekazywać swoje zatwierdzenia innemu użytkownikowi na pewien czas, w [Profil > Zatwierdzenia](../profile/approvals.html) (od 7.12.0) | Włączona |
 | **Dostęp i integracje** | | |
 | `admin` | Być administratorem, jak członkowie roli `admin`: każdy formularz, projektant, ustawienia i użytkownicy (od 7.6.0) | Wyłączona; zawsze włączona dla `admin`, nigdy dla `default` |
 | `allowLogin` | Logować się do AnsibleForms | Włączona |

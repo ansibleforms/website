@@ -2,17 +2,17 @@
 layout: default
 title: Twój profil
 nav_order: 4
-description: Twoje konto, preferencje, hasło, uprawnienia i tokeny API
+description: Twoje konto, preferencje, hasło, uprawnienia, zatwierdzenia i tokeny API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
+translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
 ---
 
 # Twój profil
 {: .no_toc }
 
-Twoje konto, preferencje, hasło, uprawnienia i tokeny API
+Twoje konto, preferencje, hasło, uprawnienia, zatwierdzenia i tokeny API
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ Twoje konto, preferencje, hasło, uprawnienia i tokeny API
 
 ---
 
-Dla każdego użytkownika: twoje własne konto, preferencje, hasło, uprawnienia i tokeny API.
+Dla każdego użytkownika: twoje własne konto, preferencje, hasło, uprawnienia, zatwierdzenia i tokeny API.
 
 Profil otwierasz z awatara w prawym górnym rogu: **Profil**.
 
@@ -34,11 +34,14 @@ Lewe menu wymienia widoki profilu w kolejności alfabetycznej. Każdy widok ma w
 |---|---|
 | Konto | `/profile/account` |
 | Tokeny API | `/profile/token` |
+| Zatwierdzenia | `/profile/approvals` |
 | Hasło | `/profile/password` |
 | Uprawnienia | `/profile/permissions` |
 | Preferencje | `/profile/preferences` |
 
 Sam `/profile` otwiera pierwszy widok menu. Widoki, na które nie pozwalają twoje role, są ukryte; ich adres otwiera wtedy pierwszy widok. **Tokeny API** są widoczne tylko wtedy, gdy jedna z twoich ról ma opcję roli `allowApiTokens`.
+
+Od 7.12.0 **Zatwierdzenia** przekazuje twoje zatwierdzenia innemu użytkownikowi podczas twojej nieobecności: zobacz [Zatwierdzenia](approvals.html).
 
 ---
 

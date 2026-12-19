@@ -223,6 +223,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -330,7 +340,7 @@ Since 7.8.0 every usage type has its flag. `use_for_forms`, `use_for_playbooks`,
 | Jobs | `use_for_schedules` |
 | System | `use_for_general` |
 | Appearance | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Access | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Access | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (from 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Connections | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (from 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Several repositories may hold forms, workflows and inventories. Every other type is held by one repository at most: a seed that sets the same one of those flags on two repositories is refused. What each type keeps in git is described in [Git repositories](../repositories/).
@@ -379,6 +389,8 @@ A user item has a `username` and a `type`:
 | `ldap`, `entraid`, `oidc` | Only `description` and `blocked`: the rest comes from its directory at each sign-in |
 
 A new local user takes the groups of the seed that list it, so give it at least one. Without a `password` it cannot sign in until an admin sets one in the app. A directory user is made before it ever signs in, so a leaver is blocked before they try. The built-in admin is never declared: it stays the way back in.
+
+Since 7.12.0 the `approval_delegations` section hands a user's approvals to a user, a group or a role from `start` to `end` (see [Approvals](../profile/approvals.html)). Each item is found by its `user` and `start`, made or changed at each apply and never deleted.
 
 ---
 

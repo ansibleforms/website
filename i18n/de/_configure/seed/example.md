@@ -3,7 +3,7 @@ layout: default
 title: Beispiel
 parent: Config-Seed
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Beispiel
@@ -224,6 +224,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +341,7 @@ Seit 7.8.0 hat jeder Verwendungstyp sein Flag. `use_for_forms`, `use_for_playboo
 | Jobs | `use_for_schedules` |
 | System | `use_for_general` |
 | Erscheinungsbild | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Zugriff | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Zugriff | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (ab 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Verbindungen | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (ab 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Mehrere Repositories können Formulare, Workflows und Inventare enthalten. Jeden anderen Typ enthält höchstens ein Repository: Ein Seed, der dasselbe dieser Flags auf zwei Repositories setzt, wird abgewiesen. Was jeder Typ in Git ablegt, beschreibt [Git-Repositories](../repositories/).
@@ -380,6 +390,8 @@ Ein Benutzer-Element hat einen `username` und einen `type`:
 | `ldap`, `entraid`, `oidc` | Nur `description` und `blocked`: Der Rest kommt bei jeder Anmeldung aus seinem Verzeichnis |
 
 Ein neuer lokaler Benutzer erhält die Gruppen des Seeds, die ihn auflisten, geben Sie ihm also mindestens eine. Ohne `password` kann er sich nicht anmelden, bis ein Admin in der App eines setzt. Ein Verzeichnisbenutzer wird angelegt, bevor er sich je anmeldet, sodass jemand, der geht, gesperrt ist, bevor er es versucht. Der eingebaute Admin wird nie deklariert: Er bleibt der Weg zurück hinein.
+
+Seit 7.12.0 übergibt der Abschnitt `approval_delegations` die Genehmigungen eines Benutzers von `start` bis `end` an einen anderen Benutzer, eine Gruppe oder eine Rolle (siehe [Genehmigungen](../profile/approvals.html)). Jedes Element wird an seinem `user` und `start` erkannt, bei jeder Anwendung angelegt oder geändert und nie gelöscht.
 
 ---
 

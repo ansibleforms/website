@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Llavor de configuració
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Exemple
@@ -224,6 +224,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +341,7 @@ Des de la 7.8.0 cada tipus d'ús té el seu indicador. `use_for_forms`, `use_for
 | Tasques | `use_for_schedules` |
 | Sistema | `use_for_general` |
 | Aparença | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Accés | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Accés | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (des de la 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (des de la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Diversos repositoris poden contenir formularis, workflows i inventaris. Cada altre tipus el conté com a màxim un repositori: una llavor que posa un mateix d'aquests indicadors a dos repositoris es rebutja. El que cada tipus desa a git es descriu a [Repositoris Git](../repositories/).
@@ -380,6 +390,8 @@ Un element d'usuari té un `username` i un `type`:
 | `ldap`, `entraid`, `oidc` | Només `description` i `blocked`: la resta ve del seu directori a cada inici de sessió |
 
 Un usuari local nou rep els grups de la llavor que l'enumeren, així que dona-li'n almenys un. Sense `password` no pot iniciar sessió fins que un admin n'hi defineixi una a l'aplicació. Un usuari d'un directori es crea abans que iniciï mai sessió, de manera que algú que se'n va queda bloquejat abans d'intentar-ho. L'admin integrat no es declara mai: continua sent el camí de tornada.
+
+Des de la 7.12.0 la secció `approval_delegations` cedeix les aprovacions d'un usuari a un altre usuari, un grup o un rol de `start` a `end` (vegeu [Aprovacions](../profile/approvals.html)). Cada element s'identifica pel seu `user` i el seu `start`, es crea o es canvia a cada aplicació i mai s'esborra.
 
 ---
 

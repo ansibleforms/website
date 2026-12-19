@@ -169,6 +169,7 @@ The `options` of a role switch features on or off for its members. The role's pa
 | `allowStoredJobsShare` | Share a [stored job](../jobs/stored-jobs.html) with other users, who load it from the form; it stays theirs (from 7.5.0) | Admins only |
 | `allowStoredJobsViewAll` | See and load the stored jobs other users shared (from 7.5.0) | Admins only |
 | `allowFileUploads` | Upload files through a form's file fields (from 7.3.0) | On |
+| `allowApprovalDelegation` | Hand their approvals to another user for a while, on [Profile > Approvals](../profile/approvals.html) (from 7.12.0) | On |
 | **Access and integrations** | | |
 | `admin` | Be an admin, as the members of the `admin` role: every form, the designer, the settings and the users (from 7.6.0) | Off; always on for `admin`, never for `default` |
 | `allowLogin` | Sign in to AnsibleForms | On |

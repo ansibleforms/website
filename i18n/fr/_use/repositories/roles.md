@@ -5,7 +5,7 @@ parent: Dépôts git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Rôles
@@ -170,6 +170,7 @@ Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses 
 | `allowStoredJobsShare` | Partager un [job enregistré](../jobs/stored-jobs.html) avec d'autres utilisateurs, qui le chargent depuis le formulaire ; il reste le sien (depuis la 7.5.0) | Admins uniquement |
 | `allowStoredJobsViewAll` | Voir et charger les jobs enregistrés que d'autres utilisateurs ont partagés (depuis la 7.5.0) | Admins uniquement |
 | `allowFileUploads` | Téléverser des fichiers via les champs fichier d'un formulaire (depuis la 7.3.0) | Activé |
+| `allowApprovalDelegation` | Confier ses approbations à un autre utilisateur pour un temps, dans [Profil > Approbations](../profile/approvals.html) (depuis la 7.12.0) | Activé |
 | **Accès et intégrations** | | |
 | `admin` | Être admin, comme les membres du rôle `admin` : tous les formulaires, le concepteur, les paramètres et les utilisateurs (depuis la 7.6.0) | Désactivé ; toujours activé pour `admin`, jamais pour `default` |
 | `allowLogin` | Se connecter à AnsibleForms | Activé |

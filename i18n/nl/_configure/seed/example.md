@@ -3,7 +3,7 @@ layout: default
 title: Voorbeeld
 parent: Configuratie-seed
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Voorbeeld
@@ -224,6 +224,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +341,7 @@ Sinds 7.8.0 heeft elk gebruikstype zijn vlag. `use_for_forms`, `use_for_playbook
 | Jobs | `use_for_schedules` |
 | Systeem | `use_for_general` |
 | Uiterlijk | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Toegang | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Toegang | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (vanaf 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Verbindingen | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (vanaf 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Meerdere repositories kunnen formulieren, workflows en inventarissen bevatten. Elk ander type wordt door hoogstens één repository bevat: een seed die dezelfde van die vlaggen op twee repositories zet, wordt geweigerd. Wat elk type in git bewaart, staat beschreven in [Git-repositories](../repositories/).
@@ -380,6 +390,8 @@ Een gebruikersitem heeft een `username` en een `type`:
 | `ldap`, `entraid`, `oidc` | Alleen `description` en `blocked`: de rest komt bij elke aanmelding uit zijn directory |
 
 Een nieuwe lokale gebruiker krijgt de groepen van de seed die hem opsommen, dus geef hem er minstens één. Zonder `password` kan hij zich niet aanmelden tot een admin er een instelt in de app. Een directorygebruiker wordt aangemaakt voordat hij zich ooit aanmeldt, zodat iemand die vertrekt al geblokkeerd is voordat hij het probeert. De ingebouwde admin wordt nooit gedeclareerd: hij blijft de weg terug naar binnen.
+
+Sinds 7.12.0 draagt de sectie `approval_delegations` de goedkeuringen van een gebruiker van `start` tot `end` over aan een andere gebruiker, een groep of een rol (zie [Goedkeuringen](../profile/approvals.html)). Elk item wordt herkend aan zijn `user` en `start`, bij elke toepassing aangemaakt of gewijzigd en nooit verwijderd.
 
 ---
 

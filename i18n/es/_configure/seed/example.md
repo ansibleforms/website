@@ -3,7 +3,7 @@ layout: default
 title: Ejemplo
 parent: Semilla de configuración
 nav_order: 1
-translated_from: 0e6bd242ae9bdf6d62c649312d5ae08ad4883c31
+translated_from: 1799f925e9aa28e3de9273a18521354598fd5a03
 ---
 
 # Ejemplo
@@ -224,6 +224,16 @@ users:
       blocked: true
       description: Left on 2026-10-31
 
+# since 7.12.0 : made or changed at each apply, never deleted
+approval_delegations:
+  items:
+    - user: ldap/maria       # whose approvals, as <type>/<username>
+      delegate_type: user    # user, group or role ; user when left out
+      delegate_to: alice     # to whom ; a bare name is a local user
+      start: 2026-12-24      # the first and the last day, both included
+      end: 2027-01-06
+      comment: Christmas holidays
+
 # since 7.8.0 : each declared field read only on its Settings page
 defaults:
   default_theme: dark        # system, light or dark
@@ -331,7 +341,7 @@ Desde la 7.8.0 cada tipo de uso tiene su indicador. `use_for_forms`, `use_for_pl
 | Trabajos | `use_for_schedules` |
 | Sistema | `use_for_general` |
 | Apariencia | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Acceso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
+| Acceso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (desde la 7.12.0), `use_for_ldap`, `use_for_sso` |
 | Conexiones | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (desde la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Varios repositorios pueden contener formularios, workflows e inventarios. Cualquier otro tipo lo contiene un repositorio como máximo: una semilla que pone el mismo de esos indicadores en dos repositorios se rechaza. Lo que cada tipo guarda en git se describe en [Repositorios git](../repositories/).
@@ -380,6 +390,8 @@ Un elemento de usuario tiene un `username` y un `type`:
 | `ldap`, `entraid`, `oidc` | Solo `description` y `blocked`: el resto viene de su directorio en cada inicio de sesión |
 
 Un usuario local nuevo toma los grupos de la semilla que lo listan, así que dale al menos uno. Sin `password` no puede iniciar sesión hasta que un admin le ponga una en la aplicación. Un usuario de directorio se crea antes de que inicie sesión nunca, así que alguien que se va queda bloqueado antes de intentarlo. El admin integrado nunca se declara: sigue siendo la vía de entrada.
+
+Desde la 7.12.0 la sección `approval_delegations` cede las aprobaciones de un usuario a otro usuario, un grupo o un rol de `start` a `end` (ver [Aprobaciones](../profile/approvals.html)). Cada elemento se identifica por su `user` y su `start`, se crea o cambia en cada aplicación y nunca se borra.
 
 ---
 

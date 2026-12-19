@@ -2,17 +2,17 @@
 layout: default
 title: Il tuo profilo
 nav_order: 4
-description: Il tuo account, preferenze, password, permessi e token API
+description: Il tuo account, preferenze, password, permessi, approvazioni e token API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
+translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
 ---
 
 # Il tuo profilo
 {: .no_toc }
 
-Il tuo account, preferenze, password, permessi e token API
+Il tuo account, preferenze, password, permessi, approvazioni e token API
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ Il tuo account, preferenze, password, permessi e token API
 
 ---
 
-Per ogni utente: il tuo account, le preferenze, la password, i permessi e i token API.
+Per ogni utente: il tuo account, le preferenze, la password, i permessi, le approvazioni e i token API.
 
 Apri il tuo profilo dall'avatar in alto a destra: **Profilo**.
 
@@ -34,11 +34,14 @@ Il menu a sinistra elenca le viste del profilo in ordine alfabetico. Ogni vista 
 |---|---|
 | Account | `/profile/account` |
 | Token API | `/profile/token` |
+| Approvazioni | `/profile/approvals` |
 | Password | `/profile/password` |
 | Permessi | `/profile/permissions` |
 | Preferenze | `/profile/preferences` |
 
 `/profile` da solo apre la prima vista del menu. Le viste che i tuoi ruoli non consentono sono nascoste; il loro indirizzo apre invece la prima vista. **Token API** viene mostrata solo quando uno dei tuoi ruoli ha l'opzione di ruolo `allowApiTokens`.
+
+Dalla 7.12.0 **Approvazioni** affida le tue approvazioni a un altro utente durante la tua assenza: vedi [Approvazioni](approvals.html).
 
 ---
 

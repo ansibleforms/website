@@ -32,7 +32,7 @@ A repository's **Usage** step, in its wizard and on the **Usage** tab of its pag
 | **Jobs** | **Schedules** (`use_for_schedules`) |
 | **System** | **General** (`use_for_general`) |
 | **Appearance** | **Defaults** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icon** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Announcements** (`use_for_announcements`) |
-| **Access** | **Disclaimer** (`use_for_disclaimer`), **Users** (`use_for_users`), **Groups** (`use_for_groups`), **Roles** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Access** | **Disclaimer** (`use_for_disclaimer`), **Users** (`use_for_users`), **Groups** (`use_for_groups`), **Roles** (`use_for_roles`), **Delegations** (`use_for_delegations`, from 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connections** | **Repositories** (`use_for_repositories`), **Credentials** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, from 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Chat assistant** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Forms**, **Inventories**, **Playbooks** and **Workflows** may be ticked on several repositories. A form runs the playbooks of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every other type belongs to one repository at most, and a second one is refused by the API and by the config seed. A type another repository holds shows ticked in grey and disabled, its tooltip naming that repository: `Already managed by the "platform" repository`.
@@ -50,6 +50,7 @@ A repository holds a type in any YAML file, of any name, in any folder: the file
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | one map, for what the app has one of; one file at most gives it |
 | `controller_users:` | a list of users, each found by its `type` (local when left out) and its `username` |
 | `controller_disclaimer:` | a list of versions, each found by its `version` |
+| `controller_approval_delegations:` | a list of delegations, each found by its `user` and its `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | the roles and the categories as lists, the constants as one map: see [Roles](roles.html), [Categories](categories.html), [Constants](constants.html) |
 | every other `controller_` key | a list of entries, each found by its `name` |
 
@@ -277,6 +278,27 @@ controller_users:
 ```
 
 A local user's `password` is only an `${ENV}` reference, hashed when read. A user of a directory (`ldap`, `entraid`, `oidc`) gives only its `description` and `blocked`. The built-in admin is never read from nor written to git.
+
+### Approval delegations
+
+From 7.12.0 the [approval delegations](../profile/approvals.html) are a `controller_approval_delegations:` list: a user's approvals go to a user, a group or a role from the first day to the last, both included.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
+```
+
+`delegate_type` is `user`, `group` or `role`, `user` when left out, and says what `delegate_to` names.
 
 ### LDAP and SSO
 

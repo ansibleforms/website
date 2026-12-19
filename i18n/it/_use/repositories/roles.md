@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Ruoli
@@ -170,6 +170,7 @@ Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri.
 | `allowStoredJobsShare` | Condividere un [job salvato](../jobs/stored-jobs.html) con altri utenti, che lo caricano dal modulo; resta loro (dalla 7.5.0) | Solo admin |
 | `allowStoredJobsViewAll` | Vedere e caricare i job salvati che altri utenti hanno condiviso (dalla 7.5.0) | Solo admin |
 | `allowFileUploads` | Caricare file tramite i campi file di un modulo (dalla 7.3.0) | Attivo |
+| `allowApprovalDelegation` | Affidare le proprie approvazioni a un altro utente per un periodo, in [Profilo > Approvazioni](../profile/approvals.html) (dalla 7.12.0) | Attivo |
 | **Accesso e integrazioni** | | |
 | `admin` | Essere amministratore, come i membri del ruolo `admin`: ogni modulo, il designer, le impostazioni e gli utenti (dalla 7.6.0) | Disattivato; sempre attivo per `admin`, mai per `default` |
 | `allowLogin` | Accedere ad AnsibleForms | Attivo |

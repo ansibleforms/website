@@ -2,17 +2,17 @@
 layout: default
 title: O seu perfil
 nav_order: 4
-description: A sua conta, preferências, palavra-passe, permissões e tokens de API
+description: A sua conta, preferências, palavra-passe, permissões, aprovações e tokens de API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: a7eef8d412b82ea9809a0e2e922c084e8badf1bf
+translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
 ---
 
 # O seu perfil
 {: .no_toc }
 
-A sua conta, preferências, palavra-passe, permissões e tokens de API
+A sua conta, preferências, palavra-passe, permissões, aprovações e tokens de API
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ A sua conta, preferências, palavra-passe, permissões e tokens de API
 
 ---
 
-Para todos os utilizadores: a sua própria conta, preferências, palavra-passe, permissões e tokens de API.
+Para todos os utilizadores: a sua própria conta, preferências, palavra-passe, permissões, aprovações e tokens de API.
 
 Abra o seu perfil a partir do avatar no canto superior direito: **Perfil**.
 
@@ -34,11 +34,14 @@ O menu da esquerda lista as vistas do perfil por ordem alfabética. Cada vista t
 |---|---|
 | Conta | `/profile/account` |
 | Tokens de API | `/profile/token` |
+| Aprovações | `/profile/approvals` |
 | Palavra-passe | `/profile/password` |
 | Permissões | `/profile/permissions` |
 | Preferências | `/profile/preferences` |
 
 `/profile` sozinho abre a primeira vista do menu. As vistas que as suas funções não permitem ficam ocultas; o seu endereço abre antes a primeira vista. **Tokens de API** só é mostrado quando uma das suas funções tem a opção de função `allowApiTokens`.
+
+A partir da 7.12.0 **Aprovações** entrega as suas aprovações a outro utilizador enquanto está ausente: ver [Aprovações](approvals.html).
 
 ---
 

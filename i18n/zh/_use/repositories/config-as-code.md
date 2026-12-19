@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 836c3323d1d4bdfb53b42cc7f44a22e789cf52fc
 ---
 
 # git 中的配置
@@ -33,7 +33,7 @@ translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
 | **作业** | **调度**（`use_for_schedules`） |
 | **系统** | **常规**（`use_for_general`） |
 | **外观** | **默认值**（`use_for_defaults`）、**徽标**（`use_for_logo`）、**图标**（`use_for_icon`）、**名称**（`use_for_name`）、**链接**（`use_for_links`）、**标签**（`use_for_labels`）、**公告**（`use_for_announcements`） |
-| **访问** | **免责声明**（`use_for_disclaimer`）、**用户**（`use_for_users`）、**组**（`use_for_groups`）、**角色**（`use_for_roles`）、**LDAP**（`use_for_ldap`）、**SSO**（`use_for_sso`） |
+| **访问** | **免责声明**（`use_for_disclaimer`）、**用户**（`use_for_users`）、**组**（`use_for_groups`）、**角色**（`use_for_roles`）、**委托**（`use_for_delegations`，自 7.12.0 起）、**LDAP**（`use_for_ldap`）、**SSO**（`use_for_sso`） |
 | **连接** | **仓库**（`use_for_repositories`）、**凭据**（`use_for_credentials`）、**密钥库**（`use_for_secret_stores`）、**镜像仓库**（`use_for_registries`，自 7.9.0 起）、**数据库**（`use_for_databases`）、**运行器**（`use_for_runners`）、**SSH**（`use_for_ssh`）、**通知**（`use_for_notifications`）、**聊天助手**（`use_for_chat_assistant`）、**MCP**（`use_for_mcp`）、**Syslog**（`use_for_syslog`） |
 
 **表单**、**清单**、**Playbook** 和**工作流**可以在多个仓库上勾选。表单运行第一个 **Playbook** 仓库中的 playbook，除非它用 `playbookRepository` 指定自己的仓库。其他每种类型最多属于一个仓库，第二个仓库会被 API 和配置种子拒绝。由另一个仓库持有的类型显示为灰色的已勾选状态且不可用，其工具提示会指出该仓库：`已由仓库“platform”管理`。
@@ -51,6 +51,7 @@ translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
 | `controller_general:`、`controller_mcp:`、`controller_ssh:`、`controller_chat_assistant:`、`controller_defaults:`、`controller_logo:`、`controller_icon:`、`controller_name:`、`controller_links:` | 一个映射，用于应用只有一份的内容；最多只有一个文件给出它 |
 | `controller_users:` | 用户列表，每个用户由其 `type`（省略时为本地）和 `username` 确定 |
 | `controller_disclaimer:` | 版本列表，每个版本由其 `version` 确定 |
+| `controller_approval_delegations:` | 委托列表，每个委托由其 `user` 和 `start` 确定 |
 | `controller_roles:`、`controller_categories:`、`controller_constants:` | 角色和类别为列表，常量为一个映射：参见 [角色](roles.html)、[类别](categories.html)、[常量](constants.html) |
 | 其他所有 `controller_` 键 | 条目列表，每个条目由其 `name` 确定 |
 
@@ -278,6 +279,27 @@ controller_users:
 ```
 
 本地用户的 `password` 只能是 `${ENV}` 引用，读取时进行哈希。目录中的用户（`ldap`、`entraid`、`oidc`）只给出其 `description` 和 `blocked`。内置的 admin 从不从 git 读取，也从不写入 git。
+
+### 审批委托
+
+自 7.12.0 起，[审批委托](../profile/approvals.html) 是一个 `controller_approval_delegations:` 列表：用户的审批从第一天到最后一天（含两端）交给另一位用户、组或角色。
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+
+  - user: ldap/tom
+    delegate_type: group
+    delegate_to: ldap/DBAs
+    start: 2027-02-01
+    end: 2027-02-14
+```
+
+`delegate_type` 取值为 `user`、`group` 或 `role`，省略时为 `user`，表示 `delegate_to` 指的是什么。
 
 ### LDAP 和 SSO
 

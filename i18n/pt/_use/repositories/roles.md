@@ -5,7 +5,7 @@ parent: Repositórios git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Funções
@@ -170,6 +170,7 @@ As `options` de uma função ligam ou desligam funcionalidades para os seus memb
 | `allowStoredJobsShare` | Partilhar uma [tarefa guardada](../jobs/stored-jobs.html) com outros utilizadores, que a carregam a partir do formulário; continua a ser sua (a partir da 7.5.0) | Só admins |
 | `allowStoredJobsViewAll` | Ver e carregar as tarefas guardadas que outros utilizadores partilharam (a partir da 7.5.0) | Só admins |
 | `allowFileUploads` | Carregar ficheiros pelos campos de ficheiro de um formulário (a partir da 7.3.0) | Ligado |
+| `allowApprovalDelegation` | Entregar as suas aprovações a outro utilizador durante algum tempo, em [Perfil > Aprovações](../profile/approvals.html) (a partir da 7.12.0) | Ligado |
 | **Acesso e integrações** | | |
 | `admin` | Ser administrador, como os membros da função `admin`: todos os formulários, o designer, as definições e os utilizadores (a partir da 7.6.0) | Desligado; sempre ligado para `admin`, nunca para `default` |
 | `allowLogin` | Iniciar sessão no AnsibleForms | Ligado |

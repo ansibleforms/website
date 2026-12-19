@@ -3,7 +3,7 @@ layout: default
 title: Genehmigungspunkte
 parent: "Formulartypen"
 nav_order: 8
-translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
+translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
 ---
 
 # Genehmigungspunkte
@@ -42,6 +42,44 @@ approval:
     - approvers
   allowSelf: true
 ```
+
+---
+
+## Genehmiger und Stufen
+
+Ab 7.12.0 nennt eine Genehmigung ihre Genehmiger über `roles`, lokale `groups` (`local/<group>`) und `users` (`<type>/<username>`, ein bloßer Name ist lokal), beliebig kombiniert. Mit `stages` läuft die Genehmigung der Reihe nach: Jede Stufe hat ihre eigenen Genehmiger, `required`, `timeout` und `onTimeout` sowie einen optionalen `title`. Die nächste Stufe beginnt, wenn eine genehmigt ist; eine Ablehnung in einer beliebigen Stufe beendet den Job. Ein Teamleiter, dann 2 von 3 DBAs:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  stages:
+    - title: Team lead
+      users:
+        - ldap/maria
+    - title: DBAs
+      groups:
+        - local/dbas
+      required: 2
+      timeout: 86400       # seconds, one day
+      onTimeout: reject
+```
+
+Wer eine Stufe genehmigt hat, kann keine spätere genehmigen, sodass jede Stufe eine andere Person braucht; setzen Sie `allowSameApprover: true`, um es zu erlauben. Die Jobseite zeigt die Stufen als Kette, mit den Stimmen der laufenden Stufe und wer noch entscheiden muss. Ein Formular mit einer einzigen Genehmigung ohne `stages` funktioniert wie bisher, als eine Stufe.
+
+Im Designer bearbeitet der Abschnitt **Genehmigung anfordern** im Tab **Visuell** eines Formulars die Stufen: **Stufe hinzufügen** fügt eine hinzu, und jede hat ihren Titel, ihre Rollen, Gruppen, Benutzer, ihr Quorum und ihr Timeout.
+
+---
+
+## Vertretung
+
+Ab 7.12.0 übergibt ein abwesender Benutzer seine Genehmigungen für eine Weile an einen anderen Benutzer, eine Gruppe oder eine Rolle, unter **Profil > Genehmigungen** (siehe [Genehmigungen](../profile/approvals.html)). Vom ersten bis zum letzten Tag genehmigt oder lehnt die Vertretung für ihn in jeder Stufe ab, die ihn nennt, und die Stimmen des Jobs sagen es: `approved by john, for ldap/maria`.
+
+- An eine Gruppe oder Rolle darf jedes Mitglied der Gruppe oder jeder mit der Rolle abstimmen, geprüft bei der Abstimmung.
+- Seine Stimme sagt, über welche: `approved by john (ldap/DBAs), for ldap/maria`.
+- Ein Benutzer zählt einmal im `required` einer Stufe, ob er selbst oder seine Vertretung abstimmt.
+- Die Vertretung stimmt nie für den Benutzer ab, der den Job gestartet hat, außer `allowSelf` ist gesetzt.
+- Eine Vertretung kann nicht weitergeben, was ihr übertragen wurde, und ein gesperrter Benutzer überträgt weder noch vertritt er.
 
 ---
 
