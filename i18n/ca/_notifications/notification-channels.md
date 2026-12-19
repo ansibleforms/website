@@ -4,6 +4,8 @@ title: Canals de notificació
 nav_order: 2
 has_children: true
 has_toc: false
+redirect_from:
+  - /notification-channels/testing.html
 permalink: /notification-channels.html
 translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
 ---

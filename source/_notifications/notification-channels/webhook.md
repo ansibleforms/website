@@ -79,4 +79,4 @@ See [As code](../notifications/as-code.html).
 
 ## Testing
 
-**Send test**, on the channel's page or in its row menu, sends a test request to the endpoint. See [Testing a channel](testing.html).
+**Send test**, on the channel's page or in its row menu, sends a test request to the endpoint. The test uses the channel as saved, so save your changes first, and it works on a channel that is turned off. If it fails, the dialog says why.

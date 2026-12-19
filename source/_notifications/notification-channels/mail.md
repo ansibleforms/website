@@ -78,4 +78,4 @@ In the [config seed](../seed/), the same entry goes under `notifications:` (`not
 
 ## Testing
 
-**Send test** asks for an address and sends a test mail to it through the channel as saved. See [Testing a channel](testing.html).
+**Send test** asks for an address and sends a test mail to it through the channel as saved. It works on a channel that is turned off, and if it fails, the dialog says why.
