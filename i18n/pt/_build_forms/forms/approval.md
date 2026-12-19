@@ -3,7 +3,7 @@ layout: default
 title: Pontos de aprovação
 parent: "Tipos de formulário"
 nav_order: 8
-translated_from: 9b663784c5573eba4943e719ce282295ab343363
+translated_from: ac84822d6be2b5b14c5615f520d5a2c99d6e50b4
 ---
 
 # Pontos de aprovação
@@ -61,7 +61,7 @@ approval:
       groups:
         - local/dbas
       required: 2
-      timeout: 1440        # minutes
+      timeout: 86400       # seconds, one day
       onTimeout: reject
 ```
 

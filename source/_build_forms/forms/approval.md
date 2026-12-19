@@ -60,7 +60,7 @@ approval:
       groups:
         - local/dbas
       required: 2
-      timeout: 1440        # minutes
+      timeout: 86400       # seconds, one day
       onTimeout: reject
 ```
 
