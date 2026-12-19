@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Notifications
+title: What is sent
 nav_order: 1
 permalink: /notifications/
 ---
 
-# Notifications
+# What is sent
 {: .no_toc }
 
-What AnsibleForms tells whom, when, and where it sends it
+Every message AnsibleForms sends, when, and to whom
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,33 +16,26 @@ What AnsibleForms tells whom, when, and where it sends it
 
 ---
 
-## What is sent
+## Messages about jobs
 
-AnsibleForms tells people about jobs in three ways: a mail or a channel message a form asks for, an approval request, and what shows in the app itself.
+A form can tell people about its jobs. Its `notifications` name who hears about them, by mail addresses and by channels, and when: as a job ends with a given status, or as something happens to it, such as its launch or its approval. A failed nightly patch run can mail the operations team and post in their Teams channel, while a successful one stays quiet. See [Job notifications](jobs.html).
 
-| What | When | To whom | Set in |
-|---|---|---|---|
-| [Job notifications](jobs.html) | A job ends, or something happens to it (launched, approved, deleted...) | The form's `recipients` and `channels` | The form's `notifications` |
-| [Approval requests](approvals.html) | A job waits for an approval, at each stage; a short follow-up once the stage is decided | The approval's `notifications` and `channels` | The form's `approval` |
-| [The bell](in-the-app.html#the-bell) | Something waits for you: a paused job, an approval, a runner, a failed pull | You, in the header | Nothing: it follows your roles |
-| [Desktop notifications](in-the-app.html#desktop-notifications) | A job you launched ends, a job waits for your approval | You, in this browser | **Profile > Preferences** |
+---
+
+## Approval requests
+
+A job that needs an approval asks for it. The form's `approval` names the mail addresses and channels to ask, for each stage when the approval has several, and each stage is asked as it starts. From 7.12.0 the message carries **Approve** and **Reject**, which open the job's review in AnsibleForms with that choice ready, so an approver decides in two clicks from a mail or a chat. Once the stage is decided, Slack and Teams get a short follow-up saying who decided it and when, and Telegram's message is edited to say so. See [Approval requests](approvals.html).
+
+---
+
+## In the app
+
+Some notices never leave AnsibleForms. The bell in the header counts what waits for you, such as a job waiting for your approval, a paused job or a failed repository pull; it follows your roles and needs no setting. Desktop notifications pop up in your browser when a job you launched ends or a job waits for your approval; you turn them on under **Profile > Preferences**. See [In the app](in-the-app.html).
 
 ---
 
 ## Where it is sent
 
-Mails and channel messages go through the [notification channels](../notification-channels.html) an admin adds under **Connections > Notifications**: mail servers, Microsoft 365, Slack, Microsoft Teams, Telegram and webhooks. A form names them by their name. They can also be kept in a repository or in the config seed: see [As code](as-code.html).
+Mails and chat messages go through the [notification channels](../notification-channels.html) an admin adds under **Connections > Notifications**: mail servers, Microsoft 365, Slack, Microsoft Teams, Telegram and webhooks. A form names a channel by its name, so a channel's webhook or password changes in one place. Channels can also be kept in a repository or in the config seed, described in [As code](as-code.html).
 
-A notification that cannot be sent is written to the log; it never fails a job or an approval.
-
----
-
-## In this section
-
-| Page | What it covers |
-|---|---|
-| [Notification channels](../notification-channels.html) | The mail servers and chat channels, one page per type |
-| [Job notifications](jobs.html) | A form's `notifications`: who hears about its jobs, and when |
-| [Approval requests](approvals.html) | Asking for an approval, Approve and Reject from the message, the follow-up |
-| [In the app](in-the-app.html) | The bell and desktop notifications |
-| [As code](as-code.html) | The channels in a repository or in the config seed |
+A message that cannot be sent is written to the log. It never fails a job or an approval.
