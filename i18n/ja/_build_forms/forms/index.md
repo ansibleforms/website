@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # フォームの種類
@@ -115,5 +115,5 @@ Designer はすべてのコピーを、名前の横に範囲を付けて表示�
 | [ウィザード](wizard.html) | フォームの入力を複数のページに分ける (実行可能などのフォームの種類にも重ねて使えます) |
 | [サブフォーム](subform.html) | サブフォームは共通プロパティだけを使います |
 | [承認ポイント](approval.html) | 承認されるまでジョブを一時停止する ( `approval` ) |
-| [通知](notifications.html) | ジョブのステータスやイベントに応じてメールやチャネルのメッセージを送信する ( `notifications` ) |
+| [通知](../notifications/jobs.html) | ジョブのステータスやイベントに応じてメールやチャネルのメッセージを送信する ( `notifications` )、通知セクション内 |
 | [ジョブステータスアクション](job-status-action.html) | ジョブのステータスが変わったときにフォームに対して処理を行う ( `onSubmit`、 `onSuccess` など) |

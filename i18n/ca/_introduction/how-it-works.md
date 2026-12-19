@@ -2,7 +2,7 @@
 layout: default
 title: Com funciona
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Com funciona
@@ -144,7 +144,7 @@ Cada component del diagrama té el seu propi paper:
 | **Magatzems de secrets** | Proporcionen l'usuari i la contrasenya d'una credencial en el moment d'usar-la, consulta [Magatzems de secrets](secret-stores/) |
 | **Repositoris git** | Mantenen els formularis, els playbooks i els ajustos de l'aplicació sota control de versions |
 | **Proveïdors d'inici de sessió** | Inicien la sessió dels usuaris: [LDAP, Entra ID i OIDC](authentication/), a més dels usuaris locals |
-| **Canals de notificació** | Porten les [notificacions](forms/notifications.html) i les sol·licituds d'aprovació: [correu, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
+| **Canals de notificació** | Porten les [notificacions](notifications/jobs.html) i les sol·licituds d'aprovació: [correu, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
 | **Servidors syslog** | Reben el registre i la traça d'auditoria a mesura que s'escriuen, consulta [Syslog](production/logs.html#syslog) |
 | **Client MCP, xat** | Opcionals, tots dos desactivats per defecte: el [servidor MCP](mcp/) i l'[assistent de xat](chat/), que necessita un proveïdor de models |
 
@@ -175,7 +175,7 @@ Un llançament passa pels mateixos passos tant si ve del navegador com de l'[API
 6. **Credencials** : per a un playbook, el controlador (mai el runner) llegeix les credencials del formulari de la base de dades o d'un [magatzem de secrets](secret-stores/)
 7. **Execució** : la tasca va al seu runner, el que el formulari anomena amb `runner:` o el predeterminat del seu tipus. Per a un playbook, el controlador envia la tasca al seu runner d'AnsibleForms pel WebSocket del runner, amb les credencials segellades per a ell, i el runner executa `ansible-playbook` en un contenidor nou (consulta [Com s'executa una tasca](run/)), i AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins executa una plantilla o un job. Un [workflow](workflows/) executa els seus nodes, cadascun com una tasca pròpia al seu propi runner
 8. **Seguiment** : el controlador desa la sortida a la base de dades a mesura que arriba, enviada pel runner a través del seu socket en el cas d'un playbook, o llegida dels altres runners. La pàgina del formulari torna a llegir la tasca cada dos segons, i la pàgina Tasques la segueix en directe a mesura que el controlador anuncia cada canvi
-9. **Final** : la tasca rep el seu estat final, i les seves [`notifications`](forms/notifications.html) s'envien per correu i als seus [canals de notificació](notification-channels.html) quan el formulari les demana
+9. **Final** : la tasca rep el seu estat final, i les seves [`notifications`](notifications/jobs.html) s'envien per correu i als seus [canals de notificació](notification-channels.html) quan el formulari les demana
 
 ---
 

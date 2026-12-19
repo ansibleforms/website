@@ -70,7 +70,7 @@ AnsibleForms passes the job id in the extravars (`__ansibleforms__.job.id`), so 
 * Only a playbook that **succeeded** can end as Needs attention: a failed job stays `failed` and an aborted one `aborted`, whatever the file says
 * A file that is not valid (no message, another status, broken YAML) is ignored: the job stays a success, and its output says why in a `[WARNING]` line
 * The message shows on the job's page in an amber box, with the detail folded under it as YAML, as the status's tooltip in the list, and in the job's last output line. **Needs attention** under **Past** in the jobs menu lists these jobs
-* [Notifications](../forms/notifications.html) with `onStatus: [warning]` are sent for them; the mail and the channels carry the message, a webhook as [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* [Notifications](../notifications/jobs.html) with `onStatus: [warning]` are sent for them; the mail and the channels carry the message, a webhook as [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * In a multistep, a step that needs attention passes and the next step runs; the multistep then needs attention too. In a [workflow](../workflows/), the job counts as successful for the next node
 
 Semaphore, Rundeck and Jenkins jobs cannot end as Needs attention.

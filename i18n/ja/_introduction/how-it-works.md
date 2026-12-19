@@ -2,7 +2,7 @@
 layout: default
 title: 仕組み
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # 仕組み
@@ -142,7 +142,7 @@ translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 | **シークレットストア** | 使用時に認証情報のユーザーとパスワードを提供します。 [シークレットストア](secret-stores/) を参照してください |
 | **Git リポジトリ** | フォーム、プレイブック、アプリの設定をバージョン管理します |
 | **ログインプロバイダー** | ローカルユーザーに加えて、 [LDAP、Entra ID、OIDC](authentication/) でユーザーをサインインさせます |
-| **通知チャネル** | [通知](forms/notifications.html) と承認依頼を運びます。 [メール、Slack、Microsoft Teams、Telegram、Webhook](notification-channels.html) です |
+| **通知チャネル** | [通知](notifications/jobs.html) と承認依頼を運びます。 [メール、Slack、Microsoft Teams、Telegram、Webhook](notification-channels.html) です |
 | **Syslog サーバー** | ログと監査証跡を書き込まれるそばから受け取ります。 [Syslog](production/logs.html#syslog) を参照してください |
 | **MCP クライアント、チャット** | 任意で、どちらも既定ではオフです。 [MCP サーバー](mcp/) と [チャットアシスタント](chat/) で、チャットアシスタントにはモデルプロバイダーが必要です |
 
@@ -173,7 +173,7 @@ translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 6. **認証情報** : プレイブックの場合、コントローラー（ランナーではありません）がフォームの認証情報をデータベースまたは [シークレットストア](secret-stores/) から読み取ります
 7. **実行** : ジョブはそのランナー、つまりフォームが `runner:` で指定したもの、またはその種類の既定のランナーに渡されます。プレイブックの場合、コントローラーはその AnsibleForms ランナー用に封をした認証情報とともに、ランナーの WebSocket 経由でジョブを送り、ランナーが新しいコンテナーで `ansible-playbook` を実行します（ [ジョブの実行の流れ](run/) を参照）。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins が実行します。 [ワークフロー](workflows/) はそのノードを、それぞれ専用のランナー上の個別のジョブとして実行します
 8. **追跡** : コントローラーは届いた出力をデータベースに保存します。プレイブックの場合はランナーがソケット経由で送り、それ以外はほかのランナーから読み取ります。フォームのページは 2 秒ごとにジョブを読み直し、「ジョブ」ページはコントローラーが変更を通知するたびにライブで追従します
-9. **終了** : ジョブは最終的なステータスになり、フォームが求めていれば、その [`notifications`](forms/notifications.html) がメールと [通知チャネル](notification-channels.html) に送られます
+9. **終了** : ジョブは最終的なステータスになり、フォームが求めていれば、その [`notifications`](notifications/jobs.html) がメールと [通知チャネル](notification-channels.html) に送られます
 
 ---
 

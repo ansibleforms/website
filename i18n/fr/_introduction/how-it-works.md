@@ -2,7 +2,7 @@
 layout: default
 title: Comment ça marche
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Comment ça marche
@@ -144,7 +144,7 @@ Chaque composant du schéma a son propre rôle :
 | **Coffres de secrets** | Fournissent l'utilisateur et le mot de passe d'un identifiant au moment de son utilisation, voir [Coffres de secrets](secret-stores/) |
 | **Dépôts git** | Gardent les formulaires, les playbooks et les paramètres de l'application sous contrôle de version |
 | **Fournisseurs de connexion** | Connectent les utilisateurs : [LDAP, Entra ID et OIDC](authentication/), en plus des utilisateurs locaux |
-| **Canaux de notification** | Transportent les [notifications](forms/notifications.html) et les demandes d'approbation : [mail, Slack, Microsoft Teams, Telegram ou un webhook](notification-channels.html) |
+| **Canaux de notification** | Transportent les [notifications](notifications/jobs.html) et les demandes d'approbation : [mail, Slack, Microsoft Teams, Telegram ou un webhook](notification-channels.html) |
 | **Serveurs syslog** | Reçoivent le journal et la piste d'audit au fur et à mesure de leur écriture, voir [Syslog](production/logs.html#syslog) |
 | **Client MCP, chat** | Optionnels, tous deux désactivés par défaut : le [serveur MCP](mcp/) et l'[assistant de chat](chat/), qui a besoin d'un fournisseur de modèles |
 
@@ -175,7 +175,7 @@ Un lancement passe par les mêmes étapes, qu'il vienne du navigateur ou de l'[A
 6. **Identifiants** : pour un playbook, le contrôleur (jamais le runner) lit les identifiants du formulaire dans la base de données ou dans un [coffre de secrets](secret-stores/)
 7. **Exécution** : le job part vers son runner, celui que le formulaire nomme avec `runner:` ou celui par défaut de son type. Pour un playbook, le contrôleur envoie le job à son runner AnsibleForms via le WebSocket du runner, avec ses identifiants scellés pour lui, et le runner exécute `ansible-playbook` dans un nouveau conteneur (voir [Comment s'exécute un job](run/)), et AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins exécute un modèle ou un job. Un [workflow](workflows/) exécute ses nœuds, chacun comme un job à part sur son propre runner
 8. **Suivi** : le contrôleur enregistre la sortie dans la base de données au fur et à mesure qu'elle arrive, envoyée par le runner via son socket pour un playbook, ou lue depuis les autres runners. La page du formulaire relit le job toutes les deux secondes, et la page Jobs le suit en direct à mesure que le contrôleur annonce chaque changement
-9. **Fin** : le job reçoit son statut final, et ses [`notifications`](forms/notifications.html) partent par mail et vers ses [canaux de notification](notification-channels.html) quand le formulaire les demande
+9. **Fin** : le job reçoit son statut final, et ses [`notifications`](notifications/jobs.html) partent par mail et vers ses [canaux de notification](notification-channels.html) quand le formulaire les demande
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Récupérer les modifications
 parent: Dépôts git
 nav_order: 3
-translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
+translated_from: e3937820fa60914e52d424e23605d1232f1fb86a
 ---
 
 # Récupérer les modifications
@@ -29,7 +29,7 @@ Un pull d'un dépôt se fait selon sa planification, au démarrage, depuis la pa
 | Concepteur | **Charger (dépôt)**, le bouton Recharger de Formulaires, Catégories et Constantes, qui fait un pull des dépôts de formulaires et recharge le concepteur ; prendre le verrou du concepteur fait aussi d'abord un pull de tous les dépôts de formulaires |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` ou `showConnectionsSettings`) ou `POST /api/v2/forms-repos/pull/<name>` (voir ci-dessous) |
 
-Depuis la 7.12.0, un dépôt dont le dernier pull a échoué compte dans la [cloche](../jobs/#the-bell) de l'en-tête jusqu'à ce qu'un pull réussisse.
+Depuis la 7.12.0, un dépôt dont le dernier pull a échoué compte dans la [cloche](../notifications/in-the-app.html#the-bell) de l'en-tête jusqu'à ce qu'un pull réussisse.
 
 ### Pull depuis un pipeline ou un webhook
 

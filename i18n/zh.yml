@@ -27,6 +27,8 @@ just_the_docs:
       name: "表单"
     workflows:
       name: "工作流"
+    notifications:
+      name: 通知
     use:
       name: "用户指南"
     integrate:

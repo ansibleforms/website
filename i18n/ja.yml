@@ -27,6 +27,8 @@ just_the_docs:
       name: "フォーム"
     workflows:
       name: "ワークフロー"
+    notifications:
+      name: 通知
     use:
       name: "ユーザーガイド"
     integrate:

@@ -145,6 +145,9 @@ collections:
   workflows:
     permalink: "/:path:output_ext"
     output: true
+  notifications:
+    permalink: "/:path:output_ext"
+    output: true
   use:
     permalink: "/:path:output_ext"
     output: true
@@ -183,6 +186,10 @@ just_the_docs:
     workflows:
       name: Workflows
       icon: diagram-project
+      nav_fold: true
+    notifications:
+      name: Notifications
+      icon: bell
       nav_fold: true
     use:
       name: User guide

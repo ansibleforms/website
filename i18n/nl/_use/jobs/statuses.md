@@ -3,7 +3,7 @@ layout: default
 title: Statussen en typen
 parent: Jobs
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # Statussen en typen
@@ -71,7 +71,7 @@ AnsibleForms geeft het job-id mee in de extravars (`__ansibleforms__.job.id`), z
 * Alleen een playbook dat **geslaagd** is kan eindigen als Vraagt aandacht: een mislukte job blijft `failed` en een afgebroken job `aborted`, wat het bestand ook zegt
 * Een ongeldig bestand (geen bericht, een andere status, kapotte YAML) wordt genegeerd: de job blijft geslaagd, en de uitvoer zegt waarom in een `[WARNING]`-regel
 * Het bericht verschijnt op de jobpagina in een amberkleurig vak, met het detail eronder ingeklapt als YAML, als tooltip van de status in de lijst, en in de laatste uitvoerregel van de job. **Vraagt aandacht** onder **Verleden** in het jobsmenu toont deze jobs
-* [Meldingen](../forms/notifications.html) met `onStatus: [warning]` worden voor deze jobs verstuurd; de mail en de kanalen bevatten het bericht, een webhook als [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* [Meldingen](../notifications/jobs.html) met `onStatus: [warning]` worden voor deze jobs verstuurd; de mail en de kanalen bevatten het bericht, een webhook als [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * In een multistep slaagt een stap die aandacht vraagt en draait de volgende stap; de multistep vraagt dan ook aandacht. In een [workflow](../workflows/) telt de job als geslaagd voor het volgende knooppunt
 
 Jobs van Semaphore, Rundeck en Jenkins kunnen niet eindigen als Vraagt aandacht.

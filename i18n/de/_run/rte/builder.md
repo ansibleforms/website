@@ -53,7 +53,7 @@ Der Controller lässt einen Builder auf einem von drei Wegen zu, wie einen [Runn
 | Von einem Admin freigegeben | Mit einem Namen und einem eigenen Token gestartet, bittet der Builder um Beitritt und wartet. Ein Admin gibt ihn im Hinweis über der Liste unter **Builder** frei, nachdem er geprüft hat, dass der angezeigte Fingerabdruck der vom Installationsprogramm ausgegebene ist |
 | Mit einem Beitrittstoken | Ein [Beitrittstoken](../runners/list.html#join-tokens), erstellt mit `POST /api/v2/runner/jointoken` (`maxUses: 1` für einen Builder), als `RTE_JOIN_TOKEN` übergeben: Es gibt den Builder beim ersten Mal frei. Danach meldet er sich mit seinem eigenen `RTE_TOKEN` an |
 
-Ab 7.12.0 zählen die Builder, die auf Freigabe warten, auch in der [Glocke](../jobs/#the-bell) im Kopfbereich, für die Benutzer, die sie sehen können.
+Ab 7.12.0 zählen die Builder, die auf Freigabe warten, auch in der [Glocke](../notifications/in-the-app.html#the-bell) im Kopfbereich, für die Benutzer, die sie sehen können.
 
 Einmal freigegeben, meldet sich der Builder mit seinem eigenen `RTE_TOKEN` an, das der Controller in seinen Anmeldedaten aufbewahrt: Bewahren Sie dieses Token beim Builder auf.
 

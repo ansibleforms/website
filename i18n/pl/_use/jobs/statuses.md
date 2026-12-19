@@ -3,7 +3,7 @@ layout: default
 title: Stany i typy
 parent: Zadania
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # Stany i typy
@@ -71,7 +71,7 @@ AnsibleForms przekazuje id zadania w extravars (`__ansibleforms__.job.id`), wię
 * Tylko playbook, który **zakończył się powodzeniem**, może zakończyć się jako Wymaga uwagi: nieudane zadanie pozostaje `failed`, a przerwane `aborted`, niezależnie od zawartości pliku
 * Nieprawidłowy plik (brak komunikatu, inny stan, uszkodzony YAML) jest ignorowany: zadanie pozostaje zakończone powodzeniem, a jego wynik podaje przyczynę w wierszu `[WARNING]`
 * Komunikat jest wyświetlany na stronie zadania w bursztynowym polu, ze szczegółami zwiniętymi pod nim jako YAML, jako podpowiedź stanu na liście oraz w ostatnim wierszu wyniku zadania. **Wymaga uwagi** w sekcji **Przeszłe** w menu zadań wyświetla te zadania
-* [Powiadomienia](../forms/notifications.html) z `onStatus: [warning]` są dla nich wysyłane; poczta i kanały zawierają komunikat, webhook jako [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* [Powiadomienia](../notifications/jobs.html) z `onStatus: [warning]` są dla nich wysyłane; poczta i kanały zawierają komunikat, webhook jako [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * W formularzu wieloetapowym krok, który wymaga uwagi, zostaje zaliczony i uruchamia się następny krok; cały formularz wieloetapowy również wymaga wtedy uwagi. W [workflow](../workflows/) zadanie liczy się jako zakończone powodzeniem dla następnego węzła
 
 Zadania Semaphore, Rundeck i Jenkins nie mogą zakończyć się jako Wymaga uwagi.

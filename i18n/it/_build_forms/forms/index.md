@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Tipi di modulo
@@ -115,5 +115,5 @@ Le pagine seguenti descrivono in dettaglio le proprietà dei moduli:
 | [Wizard](wizard.html) | Suddividere l'input di un modulo su più pagine (funziona sopra qualsiasi tipo di modulo eseguibile) |
 | [Sottomodulo](subform.html) | I sottomoduli usano solo le proprietà comuni |
 | [Punti di approvazione](approval.html) | Mettere in pausa un job finché non viene approvato (`approval`) |
-| [Notifiche](notifications.html) | Inviare email e messaggi sui canali in base allo stato o agli eventi del job (`notifications`) |
+| [Notifiche](../notifications/jobs.html) | Inviare email e messaggi sui canali in base allo stato o agli eventi del job (`notifications`), nella sezione Notifiche |
 | [Azioni sullo stato del job](job-status-action.html) | Agire sul modulo quando un job cambia stato (`onSubmit`, `onSuccess`, ...) |

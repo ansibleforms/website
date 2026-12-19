@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # 工作原理
@@ -142,7 +142,7 @@ translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 | **密钥库** | 在使用时提供凭据的用户名和密码，参见 [密钥库](secret-stores/) |
 | **Git 仓库** | 对表单、playbook 和应用的设置进行版本控制 |
 | **登录提供方** | 让用户登录：[LDAP、Entra ID 和 OIDC](authentication/)，以及本地用户 |
-| **通知通道** | 传递 [通知](forms/notifications.html) 和审批请求：[邮件、Slack、Microsoft Teams、Telegram 或 webhook](notification-channels.html) |
+| **通知通道** | 传递 [通知](notifications/jobs.html) 和审批请求：[邮件、Slack、Microsoft Teams、Telegram 或 webhook](notification-channels.html) |
 | **Syslog 服务器** | 在日志和审计记录写入时接收它们，参见 [Syslog](production/logs.html#syslog) |
 | **MCP 客户端、聊天** | 可选，默认都关闭：[MCP 服务器](mcp/) 和 [聊天助手](chat/)，后者需要模型提供方 |
 
@@ -173,7 +173,7 @@ translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
 6. **凭据**：对于 playbook，由控制器（而不是运行器）从数据库或 [密钥库](secret-stores/) 读取表单的凭据
 7. **运行**：作业交给其运行器，即表单用 `runner:` 指定的运行器或其类型的默认运行器。对于 playbook，控制器通过运行器的 WebSocket 把作业发送给其 AnsibleForms 运行器，凭据以只有该运行器能打开的方式密封，由运行器在一个新容器中运行 `ansible-playbook`（参见[作业如何运行](run/)）；模板或作业则由 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 运行。[工作流](workflows/) 会运行其节点，每个节点都作为一个独立的作业在其自己的运行器上运行
 8. **跟踪**：控制器在输出到达时把它保存到数据库中，对于 playbook 由运行器通过其 socket 发送，对于其他运行器则从它们那里读取。表单页面每两秒重新读取一次作业，作业页面则在控制器通知每次变化时实时跟踪
-9. **结束**：作业获得最终状态，如果表单有要求，其 [`notifications`](forms/notifications.html) 会通过邮件以及 [通知通道](notification-channels.html) 发出
+9. **结束**：作业获得最终状态，如果表单有要求，其 [`notifications`](notifications/jobs.html) 会通过邮件以及 [通知通道](notification-channels.html) 发出
 
 ---
 

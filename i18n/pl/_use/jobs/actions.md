@@ -3,7 +3,7 @@ layout: default
 title: Akcje na zadaniach
 parent: Zadania
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Akcje na zadaniach
@@ -77,7 +77,7 @@ Uruchomienie nie zawsze od razu staje się działającym zadaniem:
 * **Weryfikacja uruchomienia** : gdy [weryfikacja uruchomienia](../launch-validation/) jest ustawiona na `enforce`, serwer ponownie sprawdza wartości i odrzuca uruchomienie, które łamie reguły formularza.
 * **Zatwierdzenie** : formularz z [punktem zatwierdzenia](../forms/approval.html) tworzy zadanie, które następnie czeka w stanie `approve`; zobacz [Zatwierdzanie lub odrzucanie zadania](#approve-or-reject-a-job).
 
-Gdy zadanie się kończy, [powiadomienia](../forms/notifications.html) formularza wysyłają swoje e-maile i wiadomości na kanały, a jego akcje stanu zadania się uruchamiają.
+Gdy zadanie się kończy, [powiadomienia](../notifications/jobs.html) formularza wysyłają swoje e-maile i wiadomości na kanały, a jego akcje stanu zadania się uruchamiają.
 
 ### Inne sposoby uruchomienia zadania
 

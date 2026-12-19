@@ -8,7 +8,7 @@ nav_order: 2
 # Preferences
 {: .no_toc }
 
-Language, theme, dates, menu width and desktop notifications
+Language, theme, dates and menu width
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -28,9 +28,8 @@ The Preferences view changes how AnsibleForms looks for you. Each choice is stor
 | Menu width | 16 to 32 rem | dragging a menu's edge |
 | Time zone | UTC, this browser's zone, or any zone by name | only here |
 | Date format | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` or `DD.MM.YYYY` | only here |
-| Desktop notifications | On or off | only here |
 
-From 7.11.0 the view is in tabs, each at its own address (`/profile/preferences/<tab>`): **Theme** first, then the others in alphabetical order of their title in your language, in English **Date and time** (time zone and date format), **Language**, **Layout** (forms view and menu width, at `/profile/preferences/appearance`) and **Notifications**. The search box above them lists the settings that match under their tab's name. A choice is a draft until **Save**, and leaving the view with a change unsaved asks first.
+From 7.11.0 the view is in tabs, each at its own address (`/profile/preferences/<tab>`): **Theme** first, then the others in alphabetical order of their title in your language, in English **Date and time** (time zone and date format), **Language** and **Layout** (forms view and menu width, at `/profile/preferences/appearance`). The search box above them lists the settings that match under their tab's name. A choice is a draft until **Save**, and leaving the view with a change unsaved asks first.
 
 **Follow the browser** turns light or dark as the browser does, and changes with it. It is the default theme from 7.3.0, unless your administrator picks another one. Hovering a color of the **Color** theme, here or in the header's theme menu, previews the app in that color, and the previous theme comes back when the pointer leaves the palette; nothing changes until a click.
 
@@ -50,16 +49,7 @@ The width, and whether the menu is hidden, are kept in this browser like the oth
 
 ## Desktop notifications
 
-From 7.3.0 the **Notifications** tab turns on desktop notifications in this browser, for users whose role sets `showJobs`.
-
-The browser asks for its permission the first time. When it blocks notifications for the site, the switch stays off and says how to allow them, and a site on plain `http` cannot show them at all. Once on, a notification comes:
-
-| When | It says | A click on it |
-|---|---|---|
-| A job you launched ends | The form and its outcome, such as *Patch Linux servers: Succeeded*, with the job number and duration | Brings the tab to the front on that job |
-| A job waits for your approval | The form, the job number and who launched it, with **Approve** and **Reject** buttons | Opens the jobs waiting for approval |
-
-The **Approve** and **Reject** buttons show in Chrome and Edge; Firefox and Safari show the notification without them, and so does a site with a self-signed certificate, as the buttons need a service worker. Notifications come only while an AnsibleForms tab is open, even in the background: nothing is sent once every tab is closed. Each one shows once, however many tabs are open, and the steps of a multistep job and the job you are looking at stay quiet.
+From 7.12.0 desktop notifications have their own view, **Profile > Notifications**, described under [In the app](../notifications/in-the-app.html#desktop-notifications); before, they were a tab here.
 
 ---
 

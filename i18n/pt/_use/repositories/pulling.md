@@ -3,7 +3,7 @@ layout: default
 title: Fazer pull das alterações
 parent: Repositórios git
 nav_order: 3
-translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
+translated_from: e3937820fa60914e52d424e23605d1232f1fb86a
 ---
 
 # Fazer pull das alterações
@@ -29,7 +29,7 @@ Faz-se pull de um repositório segundo o seu agendamento, no arranque, a partir 
 | Designer | **Carregar (repositório)**, o botão Recarregar dos Formulários, das Categorias e das Constantes, que faz pull dos repositórios de formulários e recarrega o designer; obter o bloqueio do designer também faz primeiro pull de todos os repositórios de formulários |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` ou `showConnectionsSettings`) ou `POST /api/v2/forms-repos/pull/<name>` (ver abaixo) |
 
-A partir da 7.12.0 um repositório cujo último pull falhou conta no [sino](../jobs/#the-bell) do cabeçalho até um pull ser bem-sucedido.
+A partir da 7.12.0 um repositório cujo último pull falhou conta no [sino](../notifications/in-the-app.html#the-bell) do cabeçalho até um pull ser bem-sucedido.
 
 ### Pull a partir de um pipeline ou de um webhook
 

@@ -3,7 +3,7 @@ layout: default
 title: Aggiungere un repository
 parent: Repository Git
 nav_order: 1
-translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
+translated_from: 6246213fe3f89526048132019ec6114ec85ba9d7
 ---
 
 # Aggiungere un repository
@@ -30,7 +30,7 @@ L'elenco mostra **Abilitato** (dalla 7.9.0), **Nome**, **Branch**, **Head** (l'h
 | **Pull** | L'ultimo clone, pull o reset: **In esecuzione** mentre git lavora, poi **Riuscito** o **Fallito**; un trattino prima del primo |
 | **Push** | **Fallito** quando l'ultimo push non è riuscito; **Modifiche in sospeso** quando le modifiche salvate qui, dal designer, non sono ancora state inviate al remoto; **Riuscito** quando non c'è nulla in attesa; un trattino prima del primo push |
 
-Dalla 7.12.0 un repository il cui ultimo pull o push non è riuscito conta anche nella [campanella](../jobs/#the-bell) dell'intestazione, finché il successivo non riesce.
+Dalla 7.12.0 un repository il cui ultimo pull o push non è riuscito conta anche nella [campanella](../notifications/in-the-app.html#the-bell) dell'intestazione, finché il successivo non riesce.
 
 **Riuscito** nella colonna Push significa solo che non c'è nulla in attesa di push: il remoto potrebbe comunque contenere commit più recenti che un pull porta dentro. Il menu di ogni riga contiene queste azioni:
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Tipus de formulari
@@ -115,5 +115,5 @@ Les pàgines següents descriuen en detall les propietats dels formularis:
 | [Assistent](wizard.html) | Repartir les dades d'un formulari en diverses pàgines (funciona sobre qualsevol tipus de formulari executable) |
 | [Subformulari](subform.html) | Els subformularis només fan servir les propietats comunes |
 | [Punts d'aprovació](approval.html) | Aturar una tasca fins que s'aprovi (`approval`) |
-| [Notificacions](notifications.html) | Enviar correus i missatges a canals segons l'estat o els esdeveniments d'una tasca (`notifications`) |
+| [Notificacions](../notifications/jobs.html) | Enviar correus i missatges a canals segons l'estat o els esdeveniments d'una tasca (`notifications`), a la secció Notificacions |
 | [Accions segons l'estat de la tasca](job-status-action.html) | Actuar sobre el formulari quan una tasca canvia d'estat (`onSubmit`, `onSuccess`, ...) |

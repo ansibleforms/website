@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 07b3fae2ce22067967a82e7f0a54ffe36bf9a121
+translated_from: f6118dd381f7707a46c9d858451051f6a62a843f
 ---
 
 # Einen Runner hinzufügen
@@ -88,7 +88,7 @@ Ein Runner, der nach einem Runner benannt ist, den der Controller bereits kennt,
 
 ## Einen Runner freigeben
 
-Die auf Freigabe wartenden Runner verlassen die Liste von **Verbindungen > Runner** und erscheinen in einem orangefarbenen Hinweis darüber, etwa **2 Runner warten auf Freigabe**, mit einer Zeile pro Runner: Name, Host, IP-Adresse, Modus, Adresse und Fingerabdruck. Die Glocke in der Kopfzeile zählt sie, für die Benutzer, die die Runner sehen können (siehe [die Glocke](../jobs/#the-bell)). Ein Klick auf den Hinweis öffnet den Dialog **Genehmigung prüfen** für jeden Runner nacheinander; ein Klick auf einen Namen öffnet nur diesen. Seine Seite zeigt dieselben Fakten in einem gelben Kasten, **Dieser Runner möchte beitreten**. Prüfen Sie, dass es einer ist, den Sie gestartet haben, bevor Sie ihn freigeben:
+Die auf Freigabe wartenden Runner verlassen die Liste von **Verbindungen > Runner** und erscheinen in einem orangefarbenen Hinweis darüber, etwa **2 Runner warten auf Freigabe**, mit einer Zeile pro Runner: Name, Host, IP-Adresse, Modus, Adresse und Fingerabdruck. Die Glocke in der Kopfzeile zählt sie, für die Benutzer, die die Runner sehen können (siehe [die Glocke](../notifications/in-the-app.html#the-bell)). Ein Klick auf den Hinweis öffnet den Dialog **Genehmigung prüfen** für jeden Runner nacheinander; ein Klick auf einen Namen öffnet nur diesen. Seine Seite zeigt dieselben Fakten in einem gelben Kasten, **Dieser Runner möchte beitreten**. Prüfen Sie, dass es einer ist, den Sie gestartet haben, bevor Sie ihn freigeben:
 
 | Feld | Was es zeigt |
 |---|---|

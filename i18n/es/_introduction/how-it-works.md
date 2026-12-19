@@ -2,7 +2,7 @@
 layout: default
 title: Cómo funciona
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Cómo funciona
@@ -144,7 +144,7 @@ Cada componente del diagrama tiene su propio papel:
 | **Almacenes de secretos** | Proporcionan el usuario y la contraseña de una credencial en el momento de usarla, consulta [Almacenes de secretos](secret-stores/) |
 | **Repositorios git** | Mantienen los formularios, los playbooks y los ajustes de la aplicación bajo control de versiones |
 | **Proveedores de inicio de sesión** | Inician la sesión de los usuarios: [LDAP, Entra ID y OIDC](authentication/), además de los usuarios locales |
-| **Canales de notificación** | Llevan las [notificaciones](forms/notifications.html) y las solicitudes de aprobación: [correo, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
+| **Canales de notificación** | Llevan las [notificaciones](notifications/jobs.html) y las solicitudes de aprobación: [correo, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
 | **Servidores syslog** | Reciben el log y la pista de auditoría a medida que se escriben, consulta [Syslog](production/logs.html#syslog) |
 | **Cliente MCP, chat** | Opcionales, ambos desactivados por defecto: el [servidor MCP](mcp/) y el [asistente de chat](chat/), que necesita un proveedor de modelos |
 
@@ -175,7 +175,7 @@ Un lanzamiento pasa por los mismos pasos tanto si viene del navegador como de la
 6. **Credenciales** : para un playbook, el controlador (nunca el runner) lee las credenciales del formulario de la base de datos o de un [almacén de secretos](secret-stores/)
 7. **Ejecución** : el trabajo va a su runner, el que el formulario nombra con `runner:` o el predeterminado de su tipo. Para un playbook, el controlador envía el trabajo a su runner de AnsibleForms por el WebSocket del runner, con sus credenciales selladas para él, y el runner ejecuta `ansible-playbook` en un contenedor nuevo (consulta [Cómo se ejecuta un trabajo](run/)), y AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins ejecuta una plantilla o un job. Un [workflow](workflows/) ejecuta sus nodos, cada uno como un trabajo propio en su propio runner
 8. **Seguimiento** : el controlador guarda la salida en la base de datos a medida que llega, enviada por el runner a través de su socket en el caso de un playbook, o leída de los demás runners. La página del formulario vuelve a leer el trabajo cada dos segundos, y la página Trabajos lo sigue en directo a medida que el controlador anuncia cada cambio
-9. **Fin** : el trabajo recibe su estado final, y sus [`notifications`](forms/notifications.html) se envían por correo y a sus [canales de notificación](notification-channels.html) cuando el formulario las pide
+9. **Fin** : el trabajo recibe su estado final, y sus [`notifications`](notifications/jobs.html) se envían por correo y a sus [canales de notificación](notification-channels.html) cuando el formulario las pide
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Typy formularzy
@@ -115,5 +115,5 @@ Na kolejnych stronach szczegółowo opisano właściwości formularzy:
 | [Kreator](wizard.html) | Podział danych formularza na kilka stron (działa z każdym wykonywalnym typem formularza) |
 | [Podformularz](subform.html) | Podformularze używają tylko wspólnych właściwości |
 | [Punkty zatwierdzenia](approval.html) | Wstrzymanie zadania do czasu zatwierdzenia (`approval`) |
-| [Powiadomienia](notifications.html) | Wysyłanie e-maili i wiadomości na kanały przy stanie zadania lub zdarzeniach (`notifications`) |
+| [Powiadomienia](../notifications/jobs.html) | Wysyłanie e-maili i wiadomości na kanały przy stanie zadania lub zdarzeniach (`notifications`), w sekcji Powiadomienia |
 | [Akcje stanu zadania](job-status-action.html) | Działania na formularzu, gdy zadanie zmienia stan (`onSubmit`, `onSuccess`, ...) |

@@ -3,7 +3,7 @@ layout: default
 title: Node 运行器
 parent: AnsibleForms 运行器
 nav_order: 7
-translated_from: 5788f67ccbb2221c4a452a20754bc772b07be4aa
+translated_from: 2cf41d65248fc1715454f8cb132b3812c4618809
 ---
 
 # Node 运行器
@@ -150,7 +150,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 4. **认领**：运行器回复 `claimed`；当它已满、正在停止、无法打开密钥，或作业带有与其自身不同的 [协议约定](images.html#the-contract) 时，回复 `refused`。使用 `RTE_FILES=transfer` 时，它按哈希从缓存中获取 playbook 和清单，向控制器请求它没有的哈希，并将它们解压到作业专属的文件夹中
 5. **开始**：从 7.11.0 起，它把两个文件写入作业专属的私有文件夹（临时文件夹中的 `af_job_<id>_*`，权限 700），从不写入 playbook 文件夹：包含表单值和凭据的 `extravars_<id>.json`，以及一个包含 ansible 登录信息的隐藏文件，重新运行时的 limit 文件也放在旁边。然后它以自己的子进程启动 `ansible-playbook`，不经过 shell，位于独立的进程组中，在 playbook 文件夹（加上表单的 `playbookSubPath`，该路径必须存在）中运行，使用 `-e @` 按完整路径指向这些文件，每个清单一个 `-i`，并带上表单的 tags、limit、check、diff 和详细级别。vault 密码通过 stdin 传入，从不写入文件或命令行，进程以 `node` 身份在经过过滤的环境中运行（见下文）
 6. **运行**：playbook 从运行器的容器连接受管主机，通过 ssh 使用 `/home/node/.ssh` 中的密钥和 `known_hosts`，密码登录时使用 `sshpass`，或者通过其模块调用的 API。需要能访问这些主机的是运行器，而不是控制器
-7. **输出与结束**：运行器每半秒或每 64 KB 将 stdout 和 stderr 打包一次，掩码凭据，并为每批编号。它在发送之前会把每一项写入其磁盘上作业的 spool：输出、事件、 `.joblogs/job_log_<id>.log` 中的作业日志（每 2 秒）、开始以及带有最终状态（`success`、`failed` 或 `aborted`）的结束。控制器每一项只保存一次并确认收到，结束状态保存后，运行器会丢弃该 spool。某个流超过 [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) 字节（默认 50 MB）后，它不再发送更多内容，playbook 继续运行。然后控制器发送表单的 [通知](../forms/notifications.html)
+7. **输出与结束**：运行器每半秒或每 64 KB 将 stdout 和 stderr 打包一次，掩码凭据，并为每批编号。它在发送之前会把每一项写入其磁盘上作业的 spool：输出、事件、 `.joblogs/job_log_<id>.log` 中的作业日志（每 2 秒）、开始以及带有最终状态（`success`、`failed` 或 `aborted`）的结束。控制器每一项只保存一次并确认收到，结束状态保存后，运行器会丢弃该 spool。某个流超过 [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) 字节（默认 50 MB）后，它不再发送更多内容，playbook 继续运行。然后控制器发送表单的 [通知](../notifications/jobs.html)
 8. **跟踪**：浏览器从不与运行器通信：表单页面每 2 秒通过控制器重新读取作业，作业页面则在控制器保存每一项时实时跟踪
 
 **套接字断开。** playbook 继续运行。运行器重新连接（出站），或某个控制器节点再次连接它（入站），并重新发送控制器尚未确认的内容：控制器会跳过已经保存的内容，因此不会丢失任何一行，也不会重复保存。前提是套接字在 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)（默认 60）内恢复：控制器只在套接字打开时写入运行器的心跳，一旦该心跳超过这个时间，worker 就会将该运行器正在运行的作业作为已放弃作业结束，即使其 playbook 仍在运行，而保留了[检查点](../jobs/pausing.html#resuming-after-a-runner-restart)的作业则会被暂停。请将 spool（[`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)）放在卷上，这样重启后的运行器仍能发送它保留的内容。其运行器重启时正在运行的 playbook 无法继续：当运行器回来时没有它，控制器会将其作业作为已放弃作业结束。

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Types de formulaire
@@ -115,5 +115,5 @@ Les pages suivantes décrivent en détail les propriétés des formulaires :
 | [Assistant](wizard.html) | Répartir la saisie d'un formulaire sur plusieurs pages (fonctionne avec tout type de formulaire exécutable) |
 | [Sous-formulaire](subform.html) | Les sous-formulaires n'utilisent que les propriétés communes |
 | [Points d'approbation](approval.html) | Mettre un job en pause jusqu'à son approbation (`approval`) |
-| [Notifications](notifications.html) | Envoyer des e-mails et des messages sur des canaux selon le statut ou les événements d'un job (`notifications`) |
+| [Notifications](../notifications/jobs.html) | Envoyer des e-mails et des messages sur des canaux selon le statut ou les événements d'un job (`notifications`), dans la section Notifications |
 | [Actions sur statut de job](job-status-action.html) | Agir sur le formulaire quand un job change de statut (`onSubmit`, `onSuccess`, ...) |

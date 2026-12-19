@@ -27,6 +27,8 @@ just_the_docs:
       name: "Formularis"
     workflows:
       name: "Workflows"
+    notifications:
+      name: Notificacions
     use:
       name: "Guia d'usuari"
     integrate:

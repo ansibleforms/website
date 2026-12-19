@@ -3,13 +3,13 @@ layout: default
 title: Preferenze
 parent: Il tuo profilo
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferenze
 {: .no_toc }
 
-Lingua, tema, date, larghezza del menu e notifiche desktop
+Lingua, tema, date e larghezza del menu
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ La vista Preferenze cambia l'aspetto di AnsibleForms per te. Ogni scelta viene s
 | Larghezza del menu | Da 16 a 32 rem | il trascinamento del bordo di un menu |
 | Fuso orario | UTC, il fuso di questo browser, o qualsiasi fuso per nome | solo qui |
 | Formato data | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | solo qui |
-| Notifiche desktop | Attive o disattive | solo qui |
 
-Dalla 7.11.0 la vista è suddivisa in schede, ognuna con il proprio indirizzo (`/profile/preferences/<tab>`): prima **Tema**, poi le altre in ordine alfabetico del loro titolo nella tua lingua, in italiano **Data e ora** (fuso orario e formato data), **Layout** (vista dei form e larghezza del menu, su `/profile/preferences/appearance`), **Lingua** e **Notifiche**. La casella di ricerca sopra di esse elenca le impostazioni che corrispondono sotto il nome della loro scheda. Una scelta resta una bozza finché non premi **Salva**, e uscire dalla vista con una modifica non salvata chiede prima conferma.
+Dalla 7.11.0 la vista è suddivisa in schede, ognuna con il proprio indirizzo (`/profile/preferences/<tab>`): prima **Tema**, poi le altre in ordine alfabetico del loro titolo nella tua lingua, in italiano **Data e ora** (fuso orario e formato data), **Layout** (vista dei form e larghezza del menu, su `/profile/preferences/appearance`) e **Lingua**. La casella di ricerca sopra di esse elenca le impostazioni che corrispondono sotto il nome della loro scheda. Una scelta resta una bozza finché non premi **Salva**, e uscire dalla vista con una modifica non salvata chiede prima conferma.
 
 **Segui il browser** passa a chiaro o scuro come fa il browser, e cambia insieme a esso. È il tema predefinito dalla 7.3.0, a meno che il tuo amministratore non ne scelga un altro. Passando il mouse su un colore del tema **Colore**, qui o nel menu del tema dell'intestazione, si vede un'anteprima dell'app in quel colore, e il tema precedente torna quando il puntatore lascia la tavolozza; non cambia nulla finché non fai clic.
 
@@ -51,16 +50,7 @@ La larghezza, e se il menu è nascosto, vengono salvate in questo browser come l
 
 ## Notifiche desktop
 
-Dalla 7.3.0 la scheda **Notifiche** attiva le notifiche desktop in questo browser, per gli utenti il cui ruolo imposta `showJobs`.
-
-Il browser chiede il permesso la prima volta. Quando blocca le notifiche per il sito, l'interruttore resta disattivato e spiega come consentirle, e un sito in semplice `http` non può mostrarle affatto. Una volta attive, arriva una notifica:
-
-| Quando | Cosa dice | Un clic su di essa |
-|---|---|---|
-| Un job che hai avviato termina | Il modulo e il suo esito, come *Patch Linux servers: Riuscito*, con il numero del job e la durata | Porta in primo piano la scheda su quel job |
-| Un job attende la tua approvazione | Il modulo, il numero del job e chi l'ha avviato, con i pulsanti **Approva** e **Rifiuta** | Apre i job in attesa di approvazione |
-
-I pulsanti **Approva** e **Rifiuta** compaiono in Chrome ed Edge; Firefox e Safari mostrano la notifica senza di essi, e lo stesso fa un sito con un certificato autofirmato, perché i pulsanti richiedono un service worker. Le notifiche arrivano solo mentre è aperta una scheda di AnsibleForms, anche in background: non viene inviato nulla una volta chiuse tutte le schede. Ognuna compare una sola volta, per quante schede siano aperte, e i passi di un job multistep e il job che stai guardando non generano notifiche.
+Dalla 7.12.0 le notifiche desktop hanno una vista propria, **Profilo > Notifiche**, descritta in [Nell'app](../notifications/in-the-app.html#desktop-notifications); prima erano una scheda qui.
 
 ---
 

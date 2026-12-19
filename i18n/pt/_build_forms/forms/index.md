@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Tipos de formulário
@@ -115,5 +115,5 @@ As páginas seguintes descrevem em detalhe as propriedades dos formulários:
 | [Assistente](wizard.html) | Dividir os dados de um formulário por várias páginas (funciona sobre qualquer tipo de formulário executável) |
 | [Subform](subform.html) | Os subformulários só usam as propriedades comuns |
 | [Pontos de aprovação](approval.html) | Colocar uma tarefa em pausa até ser aprovada (`approval`) |
-| [Notificações](notifications.html) | Enviar emails e mensagens para canais conforme o estado ou os eventos da tarefa (`notifications`) |
+| [Notificações](../notifications/jobs.html) | Enviar emails e mensagens para canais conforme o estado ou os eventos da tarefa (`notifications`), na secção Notificações |
 | [Ações conforme o estado da tarefa](job-status-action.html) | Atuar sobre o formulário quando uma tarefa muda de estado (`onSubmit`, `onSuccess`, ...) |

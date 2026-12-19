@@ -53,7 +53,7 @@ Kontroler wpuszcza builder na jeden z trzech sposobów, tak jak [Runner](../runn
 | Zatwierdzony przez admina | Uruchomiony z nazwą i własnym tokenem builder prosi o dołączenie i czeka. Admin zatwierdza go w powiadomieniu nad listą w **Buildery**, po sprawdzeniu, że pokazany odcisk jest tym, który wypisał instalator |
 | Tokenem dołączenia | [Token dołączenia](../runners/list.html#join-tokens), utworzony przez `POST /api/v2/runner/jointoken` (`maxUses: 1` dla jednego buildera), podany jako `RTE_JOIN_TOKEN`: zatwierdza builder za pierwszym razem. Potem loguje się on własnym `RTE_TOKEN` |
 
-Od wersji 7.12.0 buildery czekające na zatwierdzenie liczą się też w [dzwonku](../jobs/#the-bell) w nagłówku, dla użytkowników, którzy je widzą.
+Od wersji 7.12.0 buildery czekające na zatwierdzenie liczą się też w [dzwonku](../notifications/in-the-app.html#the-bell) w nagłówku, dla użytkowników, którzy je widzą.
 
 Po zatwierdzeniu builder loguje się własnym `RTE_TOKEN`, który kontroler trzyma w jego poświadczeniu: zachowaj ten token przy builderze.
 

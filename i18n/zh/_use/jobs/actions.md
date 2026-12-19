@@ -3,7 +3,7 @@ layout: default
 title: 作业操作
 parent: 作业
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # 作业操作
@@ -77,7 +77,7 @@ fields:
 * **运行验证**：当[运行验证](../launch-validation/)设置为 `enforce` 时，服务器会再次检查这些值，并拒绝违反表单规则的运行。
 * **审批**：带有[审批点](../forms/approval.html)的表单会创建作业，作业随后以 `approve` 状态等待；参见[批准或拒绝作业](#approve-or-reject-a-job)。
 
-作业结束时，表单的[通知](../forms/notifications.html)会发送邮件和通道消息，其作业状态动作也会运行。
+作业结束时，表单的[通知](../notifications/jobs.html)会发送邮件和通道消息，其作业状态动作也会运行。
 
 ### 启动作业的其他方式
 

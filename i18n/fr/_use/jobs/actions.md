@@ -3,7 +3,7 @@ layout: default
 title: Actions sur les jobs
 parent: Jobs
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Actions sur les jobs
@@ -77,7 +77,7 @@ Un lancement ne devient pas toujours immédiatement un job en cours :
 * **Validation au lancement** : avec la [validation au lancement](../launch-validation/) réglée sur `enforce`, le serveur vérifie de nouveau les valeurs et refuse un lancement qui enfreint les règles du formulaire.
 * **Approbation** : un formulaire avec un [point d'approbation](../forms/approval.html) crée le job, qui attend ensuite au statut `approve` ; voir [Approuver ou rejeter un job](#approve-or-reject-a-job).
 
-Quand le job se termine, les [notifications](../forms/notifications.html) du formulaire envoient leurs mails et leurs messages sur les canaux, et ses actions sur statut de job s'exécutent.
+Quand le job se termine, les [notifications](../notifications/jobs.html) du formulaire envoient leurs mails et leurs messages sur les canaux, et ses actions sur statut de job s'exécutent.
 
 ### Autres façons de démarrer un job
 

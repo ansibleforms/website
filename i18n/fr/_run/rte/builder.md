@@ -53,7 +53,7 @@ Le contrôleur admet un builder de l'une de trois façons, comme il le fait pour
 | Approuvé par un admin | Démarré avec un nom et un jeton à lui, le builder demande à rejoindre et attend. Un admin l'approuve dans l'avis au-dessus de la liste sous **Builders**, après avoir vérifié que l'empreinte affichée est celle qu'a imprimée l'installateur |
 | Avec un jeton d'adhésion | Un [jeton d'adhésion](../runners/list.html#join-tokens), créé avec `POST /api/v2/runner/jointoken` (`maxUses: 1` pour un seul builder), passé comme `RTE_JOIN_TOKEN` : il approuve le builder la première fois. Ensuite, celui-ci se connecte avec son propre `RTE_TOKEN` |
 
-Depuis la 7.12.0, les builders en attente d'approbation comptent aussi dans la [cloche](../jobs/#the-bell) de l'en-tête, pour les utilisateurs qui peuvent les voir.
+Depuis la 7.12.0, les builders en attente d'approbation comptent aussi dans la [cloche](../notifications/in-the-app.html#the-bell) de l'en-tête, pour les utilisateurs qui peuvent les voir.
 
 Une fois approuvé, le builder se connecte avec son propre `RTE_TOKEN`, que le contrôleur garde dans son identifiant : gardez ce jeton avec le builder.
 
