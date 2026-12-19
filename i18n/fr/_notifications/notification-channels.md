@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
+translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
 ---
 
 # Canaux de notification
@@ -29,7 +29,8 @@ Pour les administrateurs : ajoutez les serveurs mail et les canaux de chat vers 
 |---|---|
 | [Mail](notification-channels/mail.html) | Les serveurs mail, celui par défaut, et la façon dont ils se connectent |
 | [Microsoft 365](notification-channels/microsoft-365.html) | Le mail via Microsoft 365 avec OAuth2, depuis la 7.6.0 |
-| [Slack et Microsoft Teams](notification-channels/slack-and-teams.html) | Un webhook de canal Slack ou Teams |
+| [Slack](notification-channels/slack.html) | Le webhook entrant d'un canal Slack |
+| [Microsoft Teams](notification-channels/teams.html) | Le webhook Workflows d'un canal Teams |
 | [Telegram](notification-channels/telegram.html) | Un bot qui publie dans un chat Telegram |
 | [Webhook](notification-channels/webhook.html) | Une requête JSON vers n'importe quel endpoint HTTP |
 | [Tester un canal](notification-channels/testing.html) | Envoyer un test, et ce que cela prouve |

@@ -28,7 +28,8 @@ For administrators: add the mail servers and chat channels that forms send their
 |---|---|
 | [Mail](notification-channels/mail.html) | Mail servers, the default one, and how they log in |
 | [Microsoft 365](notification-channels/microsoft-365.html) | Mail through Microsoft 365 with OAuth2, from 7.6.0 |
-| [Slack and Microsoft Teams](notification-channels/slack-and-teams.html) | A channel webhook of Slack or Teams |
+| [Slack](notification-channels/slack.html) | A channel's incoming webhook in Slack |
+| [Microsoft Teams](notification-channels/teams.html) | A channel's Workflows webhook in Teams |
 | [Telegram](notification-channels/telegram.html) | A bot posting in a Telegram chat |
 | [Webhook](notification-channels/webhook.html) | A JSON request to any HTTP endpoint |
 | [Testing a channel](notification-channels/testing.html) | Send test, and what it proves |

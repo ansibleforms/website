@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
+translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
 ---
 
 # Canals de notificació
@@ -29,7 +29,8 @@ Per a administradors: afegeix els servidors de correu i els canals de xat als qu
 |---|---|
 | [Correu](notification-channels/mail.html) | Els servidors de correu, el predeterminat i com inicien sessió |
 | [Microsoft 365](notification-channels/microsoft-365.html) | Correu a través de Microsoft 365 amb OAuth2, des de la 7.6.0 |
-| [Slack i Microsoft Teams](notification-channels/slack-and-teams.html) | El webhook d'un canal de Slack o de Teams |
+| [Slack](notification-channels/slack.html) | El webhook entrant d'un canal de Slack |
+| [Microsoft Teams](notification-channels/teams.html) | El webhook de Workflows d'un canal de Teams |
 | [Telegram](notification-channels/telegram.html) | Un bot que publica en un xat de Telegram |
 | [Webhook](notification-channels/webhook.html) | Una petició JSON a qualsevol endpoint HTTP |
 | [Provar un canal](notification-channels/testing.html) | Envia una prova, i què demostra |

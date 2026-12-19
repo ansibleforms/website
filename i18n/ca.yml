@@ -23,12 +23,12 @@ just_the_docs:
       name: "Configuració"
     run:
       name: "Execució"
-    notifications:
-      name: Notificacions
     build_forms:
       name: "Formularis"
     workflows:
       name: "Workflows"
+    notifications:
+      name: Notificacions
     use:
       name: "Guia d'usuari"
     integrate:

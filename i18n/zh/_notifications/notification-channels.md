@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
+translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
 ---
 
 # 通知通道
@@ -29,7 +29,8 @@ translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
 |---|---|
 | [邮件](notification-channels/mail.html) | 邮件服务器、默认服务器及其登录方式 |
 | [Microsoft 365](notification-channels/microsoft-365.html) | 通过 Microsoft 365 使用 OAuth2 发送邮件，从 7.6.0 起 |
-| [Slack 和 Microsoft Teams](notification-channels/slack-and-teams.html) | Slack 或 Teams 的频道 webhook |
+| [Slack](notification-channels/slack.html) | Slack 中频道的传入 Webhook |
+| [Microsoft Teams](notification-channels/teams.html) | Teams 中频道的 Workflows Webhook |
 | [Telegram](notification-channels/telegram.html) | 在 Telegram 聊天中发言的机器人 |
 | [Webhook](notification-channels/webhook.html) | 发往任意 HTTP 端点的 JSON 请求 |
 | [测试通道](notification-channels/testing.html) | 发送测试，以及它能证明什么 |

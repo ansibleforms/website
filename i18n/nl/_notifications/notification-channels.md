@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
+translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
 ---
 
 # Meldingskanalen
@@ -29,7 +29,8 @@ Voor beheerders: voeg de mailservers en chatkanalen toe waarnaar formulieren hun
 |---|---|
 | [Mail](notification-channels/mail.html) | Mailservers, de standaardserver, en hoe ze zich aanmelden |
 | [Microsoft 365](notification-channels/microsoft-365.html) | Mail via Microsoft 365 met OAuth2, vanaf 7.6.0 |
-| [Slack en Microsoft Teams](notification-channels/slack-and-teams.html) | Een kanaalwebhook van Slack of Teams |
+| [Slack](notification-channels/slack.html) | De inkomende webhook van een kanaal in Slack |
+| [Microsoft Teams](notification-channels/teams.html) | De Workflows-webhook van een kanaal in Teams |
 | [Telegram](notification-channels/telegram.html) | Een bot die in een Telegram-chat post |
 | [Webhook](notification-channels/webhook.html) | Een JSON-verzoek naar een willekeurig HTTP-endpoint |
 | [Een kanaal testen](notification-channels/testing.html) | Test versturen, en wat het bewijst |

@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
+translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
 ---
 
 # 通知チャネル
@@ -29,7 +29,8 @@ translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
 |---|---|
 | [メール](notification-channels/mail.html) | メールサーバー、既定のサーバー、そのログイン方法 |
 | [Microsoft 365](notification-channels/microsoft-365.html) | OAuth2 を使った Microsoft 365 経由のメール（7.6.0 から） |
-| [Slack と Microsoft Teams](notification-channels/slack-and-teams.html) | Slack または Teams のチャネルの Webhook |
+| [Slack](notification-channels/slack.html) | Slack のチャネルの受信 Webhook |
+| [Microsoft Teams](notification-channels/teams.html) | Teams のチャネルの Workflows の Webhook |
 | [Telegram](notification-channels/telegram.html) | Telegram のチャットに投稿するボット |
 | [Webhook](notification-channels/webhook.html) | 任意の HTTP エンドポイントへの JSON リクエスト |
 | [チャネルのテスト](notification-channels/testing.html) | テスト送信と、それで確認できること |

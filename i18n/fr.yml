@@ -23,12 +23,12 @@ just_the_docs:
       name: "Configurer"
     run:
       name: "Exécuter"
-    notifications:
-      name: Notifications
     build_forms:
       name: "Formulaires"
     workflows:
       name: "Workflows"
+    notifications:
+      name: Notifications
     use:
       name: "Guide de l'utilisateur"
     integrate:

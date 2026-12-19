@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 99c15e75453c2c3152c6e4156e6292a1260db336
+translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
 ---
 
 # Kanały powiadomień
@@ -29,7 +29,8 @@ Dla administratorów: dodaj serwery poczty i kanały czatu, do których formular
 |---|---|
 | [Poczta](notification-channels/mail.html) | Serwery poczty, serwer domyślny i sposób ich logowania |
 | [Microsoft 365](notification-channels/microsoft-365.html) | Poczta przez Microsoft 365 z OAuth2, od wersji 7.6.0 |
-| [Slack i Microsoft Teams](notification-channels/slack-and-teams.html) | Webhook kanału Slack lub Teams |
+| [Slack](notification-channels/slack.html) | Przychodzący webhook kanału w Slack |
+| [Microsoft Teams](notification-channels/teams.html) | Webhook Workflows kanału w Teams |
 | [Telegram](notification-channels/telegram.html) | Bot piszący na czacie Telegram |
 | [Webhook](notification-channels/webhook.html) | Żądanie JSON do dowolnego endpointu HTTP |
 | [Testowanie kanału](notification-channels/testing.html) | Wyślij test i co on dowodzi |
