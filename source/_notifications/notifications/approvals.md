@@ -15,9 +15,25 @@ Ask for an approval by mail or in a chat, and decide from the message
 
 ---
 
+## How it works
+
+When a job reaches an [approval point](../forms/approval.html), it stops and waits for a decision. AnsibleForms then sends an approval request to the people who can decide, by mail, in a chat, or both. They read what the job wants to do and answer from the message itself.
+
+A production database change, for example:
+
+1. Ann launches the form; the job stops at its approval.
+2. The DBA team gets a mail and a message in their Teams channel.
+3. Maria taps **Approve** on her phone, confirms, and the job runs.
+4. The Teams channel gets a short note: "Job 42: approved by maria at 10:42".
+
+---
+
 ## Who is asked
 
-When a job reaches an [approval point](../forms/approval.html), it stops and waits, and the request goes out to the people who can decide. The approval names them in two lists: `notifications`, the mail addresses that get the approval mail, and `channels`, the [notification channels](../notification-channels.html) that get the request as a message. A production database change, for instance, can mail the DBA team and post in their Teams and Slack channels:
+The approval names where its request goes, in two lists:
+
+- `notifications`: mail addresses that get the approval mail.
+- `channels`: [notification channels](../notification-channels.html) that get it as a message.
 
 ```yaml
 approval:
@@ -32,25 +48,52 @@ approval:
     - dba
 ```
 
-A mail channel named in `channels` sends the approval mail through that server instead of the default one.
+A few details:
 
-When the approval has [stages](../forms/approval.html#approvers-and-stages), each stage sends its own request as it starts, its title saying which stage it is ("Production database change: DBAs (stage 2 of 2)"). A stage may name its own `notifications` and `channels`, so the team lead and the DBAs can be asked in different places; a stage that names none uses the approval's.
+- A mail channel in `channels` sends the approval mail through that server.
+- Who may decide comes from `roles`, `groups` and `users`, not from these lists.
+- Sending a request to someone does not make them an approver.
+
+### With stages
+
+When the approval has [stages](../forms/approval.html#approvers-and-stages), each stage asks as it starts:
+
+- Its title says which stage it is: "Production database change: DBAs (stage 2 of 2)".
+- A stage may name its own `notifications` and `channels`.
+- A stage that names none uses the approval's.
+
+So the team lead can be asked by mail, and the DBAs later in their own channel.
 
 ---
 
 ## Deciding from the message
 
-From 7.12.0 the request carries three buttons: **Approve**, **Reject** and **Open the job**. They are on the Teams card, on the Slack message and in the mail; Telegram has them as links in its text, and a webhook gets the first two as {% raw %}`{{approveLink}}`{% endraw %} and {% raw %}`{{rejectLink}}`{% endraw %} for its payload.
+From 7.12.0 every request carries three buttons:
 
-**Approve** and **Reject** open the job in AnsibleForms, on its review dialog, with that choice already picked. An approver who is not signed in signs in first, single sign-on included, and lands on the same dialog. The link looks like this:
+- **Approve**: opens the job's review with Approve ready.
+- **Reject**: opens the job's review with Reject ready.
+- **Open the job**: opens the job's page.
 
-```text
-https://af.example.com/jobs/42?decide=approve&round=89c33307-...
-```
+Where they appear:
 
-The link itself decides nothing: the approver still confirms in the dialog, and the vote is checked like any other. A mail scanner or a chat preview that opens the link therefore changes nothing. A link from a stage that is already over says the approval is already decided, and someone who may not decide that stage is told so.
+- **Mail, Microsoft Teams and Slack**: as buttons.
+- **Telegram**: as links in the text.
+- **Webhook**: as {% raw %}`{{approveLink}}`{% endraw %} and {% raw %}`{{rejectLink}}`{% endraw %}, for its payload.
 
-The links need the app's own address, the **Public root URL** on the **Server** tab of **System > General** (see [Behind a reverse proxy](../production/reverse-proxy.html)). Without it, the messages carry no buttons.
+Approve and Reject lead to AnsibleForms, where the approver confirms with one click. Someone not signed in signs in first, single sign-on included, and lands on the same dialog. With a [Slack app](../notification-channels/slack.html#voting-from-slack), approvers vote in Slack itself instead.
+
+### Why a link is safe
+
+- The link decides nothing on its own: the approver still confirms.
+- The vote is checked like any other, so only an approver of that stage can give it.
+- A mail scanner or chat preview that opens the link changes nothing.
+- A link from a stage that is over says the approval is already decided.
+
+A link looks like `https://af.example.com/jobs/42?decide=approve&round=89c3...`.
+
+### What the links need
+
+The links are built from the app's own address, the **Public root URL** under **System > General**, on the **Server** tab (see [Behind a reverse proxy](../production/reverse-proxy.html)). Without it, the requests carry no buttons.
 
 ---
 
@@ -58,10 +101,15 @@ The links need the app's own address, the **Public root URL** on the **Server** 
 
 From 7.12.0 the channels also hear how each stage ended, so nobody opens a request someone else already answered.
 
-Microsoft Teams and Slack get one short follow-up when the stage ends, for example "Job 42: approved by maria at 10:42". It also says when a stage was rejected, timed out, aborted or deleted. It comes once per stage, however many people vote, so a stage that needs three approvals does not fill the channel.
+- **Microsoft Teams and Slack**: one short follow-up when the stage ends.
+- **Telegram**: its message is edited on every vote, and loses its links at the end.
+- **Slack app**: its message is edited on every vote, and loses its buttons at the end.
+- **Mail and webhooks**: nothing more after the request.
 
-Telegram's message is edited instead, on every vote: it adds who voted and when, and once the stage ends it loses its Approve and Reject links.
+A follow-up says how the stage ended and who decided:
 
-Mail and webhooks get nothing more after the request.
+- "Job 42: approved by maria at 10:42"
+- "Job 42: rejected by tom at 11:05"
+- the same for a stage that timed out, was aborted, or whose job was deleted.
 
-The times are in the app's time zone (**Settings > Appearance > Defaults**). A vote a delegate gave says for whom, "approved by john, for ldap/maria" (see [Delegation](../forms/approval.html#delegation)).
+It comes once per stage, however many people vote, so a stage that needs three approvals does not fill the channel. Times are in the app's time zone (**Settings > Appearance > Defaults**). A delegate's vote says for whom: "approved by john, for ldap/maria" (see [Delegation](../forms/approval.html#delegation)).
