@@ -38,15 +38,31 @@ Up to 7.10, the bell counted only the jobs and runners waiting for approval.
 
 ## Desktop notifications
 
-Desktop notifications pop up on your computer, outside the browser window, so you hear about your jobs while you work in another tab or another program. From 7.3.0 you turn them on for this browser on the **Notifications** tab of **Profile > Preferences**, if your role lets you see jobs (`showJobs`).
+Desktop notifications pop up on your computer, outside the browser, so you hear about your jobs while you work elsewhere. You turn them on for this browser under **Profile > Preferences**, on the **Notifications** tab (from 7.3.0).
 
-The browser asks for its permission the first time. When it blocks notifications for the site, the switch stays off and says how to allow them; a site on plain `http` cannot show them at all.
+### What raises one
 
-Once they are on, two things raise one:
+- **A job you launched ends**: the form, how it went, and how long it took.
+- **A job waits for your approval**: the form, the job number and who launched it.
 
-- **A job you launched ends.** It says the form and how it went, such as *Patch Linux servers: Succeeded*, with the job number and how long it took. A click brings the tab to the front on that job.
-- **A job waits for your approval.** It says the form, the job number and who launched it, with **Approve** and **Reject** buttons. A click opens the jobs waiting for approval.
+A click on the first opens that job; a click on the second opens the jobs waiting for approval.
 
-The **Approve** and **Reject** buttons show in Chrome and Edge. Firefox and Safari show the notification without them, and so does a site with a self-signed certificate, because the buttons need a service worker.
+### Before you start
 
-Notifications come only while an AnsibleForms tab is open, even in the background; nothing arrives once every tab is closed. Each shows once, however many tabs are open, and the steps of a multistep job and the job you are looking at stay quiet.
+- Your role must let you see jobs (`showJobs`).
+- The browser asks for permission the first time; allow it.
+- If the browser blocks the site, the switch stays off and says how to allow it.
+- The site must be on `https`: plain `http` cannot show notifications.
+
+### Approve and Reject on the notification
+
+- Chrome and Edge show **Approve** and **Reject** buttons on an approval notification.
+- Firefox and Safari show the notification without them.
+- A site with a self-signed certificate shows no buttons either.
+
+### When they come
+
+- Only while an AnsibleForms tab is open, even in the background.
+- Once, however many tabs are open.
+- Not for the steps of a multistep job, only for the job itself.
+- Not for the job you are looking at.
