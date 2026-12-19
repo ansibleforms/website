@@ -16,46 +16,59 @@ A card in a Teams channel, through a Workflows webhook
 
 ---
 
-## Making the webhook
+## What it is for
 
-Teams posts through a Workflows webhook of the channel:
-
-1. In Teams, on the channel, open **...** > **Workflows**.
-2. Choose **Post to a channel when a webhook request is received**, name it, and confirm the team and the channel.
-3. Copy the URL the workflow shows once it is made.
+A Microsoft Teams channel posts cards in one channel of a team, for example the Operations team's General channel: a failed nightly patch run, or an approval request with buttons. AnsibleForms posts through a Workflows webhook, a secret address Teams gives you for that channel, so Teams never needs to reach AnsibleForms.
 
 ---
 
-## The channel
+## Making the webhook in Teams
 
-Under **Connections > Notifications**, **Add notification channel** with the type **Microsoft Teams**. Its **Webhook** step holds one field:
+The webhook is a workflow of the channel:
 
-| Field | Meaning |
-|---|---|
-| Webhook | The Workflows webhook's URL. |
+1. In Teams, on the channel, open **...** and choose **Workflows**.
+2. Pick **Post to a channel when a webhook request is received**, give it a name, and confirm the team and the channel.
+3. Copy the URL the workflow shows once it is made.
 
-The address is the secret that lets anyone post to the channel: it is stored encrypted and never shown again once saved.
+Each Teams channel needs its own workflow: for two channels, add two workflows and two channels in AnsibleForms.
 
-In a repository or in the config seed, the channel is `type: teams` with `webhook_url: ${TEAMS_WEBHOOK}`; see [As code](../notifications/as-code.html).
+---
+
+## Adding it
+
+Under **Connections > Notifications**, **Add notification channel**, give it a name such as `ops-teams`, and choose the type **Microsoft Teams**. The **Webhook** step asks for one thing, the **Webhook**: paste the URL you copied.
+
+Anyone who has that address can post in your channel, so AnsibleForms treats it as a secret: it is stored encrypted and never shown again once saved. To change it, paste a new one.
 
 ---
 
 ## What it posts
 
-An Adaptive Card with the title in bold, the text, and buttons:
+Each message is an Adaptive Card with its title in bold, its text, and buttons under it:
 
-| What | Buttons |
-|---|---|
-| A [job notification](../notifications/jobs.html) | One to the job |
-| An [approval request](../notifications/approvals.html) | **Approve**, **Reject** and **Open the job** (from 7.12.0) |
-| A stage decided | One short follow-up, "Job 42: approved by maria at 10:42", with a button to the job (from 7.12.0) |
+- A [job notification](../notifications/jobs.html) has one button, to the job.
+- An [approval request](../notifications/approvals.html) has, from 7.12.0, **Approve**, **Reject** and **Open the job**. Approve and Reject open the job's review in AnsibleForms with that choice ready; the approver still confirms there, after signing in if needed. Teams cannot take a vote inside the card itself without a bot that Microsoft calls on a public address, which AnsibleForms does not need.
+- When an approval stage is decided, a short follow-up card arrives, such as "Job 42: approved by maria at 10:42", with a button to the job (from 7.12.0). A posted card cannot be changed, so the follow-up is how the channel learns the outcome.
 
-**Approve** and **Reject** open the job's review dialog in AnsibleForms with that choice; the vote is still a click there. Without a **Public root URL** the messages carry no buttons.
+Without a **Public root URL** (**System > General**, **Server** tab) the cards carry no buttons, since there is no address to link to.
 
-A card cannot be changed once it is posted: what became of an approval comes as the follow-up.
+---
+
+## As code
+
+In a repository or the config seed, the webhook comes from an environment variable, so it never sits in git:
+
+```yaml
+controller_notifications:
+  - name: ops-teams
+    type: teams
+    webhook_url: ${TEAMS_WEBHOOK}
+```
+
+See [As code](../notifications/as-code.html).
 
 ---
 
 ## Testing
 
-**Send test**, on the channel's page or in its row menu, posts a test message to the channel: see [Testing a channel](testing.html).
+**Send test**, on the channel's page or in its row menu, posts a test card in the Teams channel. See [Testing a channel](testing.html).

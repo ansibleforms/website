@@ -10,7 +10,7 @@ permalink: /notification-channels.html
 # Notification channels
 {: .no_toc }
 
-Send approval requests and job notifications by mail, to Slack, Microsoft Teams, Telegram or any webhook
+Where mails and chat messages go: mail, Slack, Teams, Telegram, webhooks
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,57 +18,41 @@ Send approval requests and job notifications by mail, to Slack, Microsoft Teams,
 
 ---
 
-For administrators: add the mail servers and chat channels that forms send their notifications and approvals to.
+## What a channel is
+
+A notification channel is one place AnsibleForms can send a message to: a mail server, a Slack channel, a Microsoft Teams channel, a Telegram chat or any web address that takes JSON. An admin adds the channels once, and forms then name them in their `notifications` and their `approval` with `channels:`. A nightly patch form can name `ops-teams`, and when the Teams webhook changes, you change it on that one channel, not in every form.
+
+A message that cannot be sent is written to the log. It never fails the job or the approval it was about.
 
 ---
 
-## In this section
+## The types
 
-| Page | What it covers |
-|---|---|
-| [Mail](notification-channels/mail.html) | Mail servers, the default one, and how they log in |
-| [Microsoft 365](notification-channels/microsoft-365.html) | Mail through Microsoft 365 with OAuth2, from 7.6.0 |
-| [Slack](notification-channels/slack.html) | A channel's incoming webhook in Slack |
-| [Microsoft Teams](notification-channels/teams.html) | A channel's Workflows webhook in Teams |
-| [Telegram](notification-channels/telegram.html) | A bot posting in a Telegram chat |
-| [Webhook](notification-channels/webhook.html) | A JSON request to any HTTP endpoint |
-| [Testing a channel](notification-channels/testing.html) | Send test, and what it proves |
+Each channel has one type, chosen when you make it. It has a page of its own here:
 
+- [Mail](notification-channels/mail.html): mail through an SMTP server, the most common choice for approval requests.
+- [Microsoft 365](notification-channels/microsoft-365.html): mail through Microsoft 365 with an app registration instead of a password, from 7.6.0.
+- [Slack](notification-channels/slack.html): a message in a Slack channel, through an incoming webhook.
+- [Microsoft Teams](notification-channels/teams.html): a card in a Teams channel, through a Workflows webhook.
+- [Telegram](notification-channels/telegram.html): a message from a bot in a Telegram chat.
+- [Webhook](notification-channels/webhook.html): a JSON request to any HTTP endpoint, such as a ticketing tool, built from a template.
 
----
-
-## How it works
-
-A **notification channel** is a place notifications go, added under **Connections > Notifications**. Each channel has one of these types:
-
-| Type | What it sends |
-|---|---|
-| Mail | Mail through an SMTP server or Microsoft 365: approval requests and job notifications. |
-| Slack | A message in a Slack channel, through its incoming webhook, with a button to the job (and Approve and Reject for an approval). |
-| Microsoft Teams | A card in a Teams channel, through a Workflows webhook, with a button to the job (and Approve and Reject for an approval). |
-| Telegram | A message from a bot in a Telegram chat, with a link to the job. |
-| Webhook | A JSON request to any HTTP endpoint, built from a template. |
-
-A form names its channels in its [notifications](notifications/jobs.html) and its [approval](notifications/approvals.html), with `channels:`. A notification that cannot be sent is written to the log; it never fails the job or the approval.
+From 7.12.0, an approval request sent to Slack, Teams, Telegram or by mail carries **Approve** and **Reject** besides the link to the job. See [Approval requests](notifications/approvals.html).
 
 ---
 
-## The notifications page
+## Adding a channel
 
-The page under **Connections > Notifications** lists every channel with these columns:
+Channels live under **Connections > Notifications**. The list shows each channel's name, its type and its description; the default mail server has a **Default** pill after its type.
 
-| Column | Meaning |
-|---|---|
-| Enabled | Whether notifications are sent to it, see [Job notifications](notifications/jobs.html#how-the-channels-are-used). |
-| Name | How forms refer to it in `channels:`. |
-| Type | Mail, Slack, Microsoft Teams, Telegram or Webhook. The default mail channel shows a **Default** pill after its type. |
-| Description | What the channel is for. |
+**Add notification channel** opens a dialog in steps. First the **Channel**: its name, which is what forms write in `channels:`, and an optional description. Then the **Type**, which cannot be changed later. The next steps depend on the type and are explained on its page: a mail channel asks for its credential and its sender, a Slack or Teams channel for its webhook, a Telegram channel for its bot, a webhook for its endpoint and its payload.
 
-**Add notification channel** opens a dialog: **Channel** (name and description), **Type**, then the steps of the type chosen. The type is set when the channel is made and stays. A row opens the channel's own page, with the same steps as tabs after **Details**, and **Send test**, **Delete** and **Save** top right. The row menu offers **Edit**, **Enable** or **Disable** (whichever applies), **Make default** (mail), **Send test** and **Delete**.
+Once made, a row opens the channel's own page, with the same steps as tabs after **Details**, and **Send test**, **Delete** and **Save** at the top right. On **Details**, the **Enabled** switch turns the channel on or off; a channel turned off is skipped and the log says so. A mail channel also has the **Default** switch there. Both are written by **Save**. The row menu offers the same actions: **Edit**, **Enable** or **Disable**, **Make default** for mail, **Send test** and **Delete**.
 
-The **Details** tab of a channel's page holds the **Enabled** switch, which is saved at once, and for mail the **Default** switch, which is saved with **Save**.
+---
 
-A user who opens these pages with `showConnectionsSettings` but without the admin role cannot choose a credential that only an admin may name, see [Who may change a credential](credentials.html#who-may-change-a-credential). When such a user changes where a channel sends (a webhook's url or its certificate check, a Telegram Bot API address), the channel loses the credential it named, unless they choose one in the same change.
+## Who may change channels
 
-A channel declared in the [config seed](seed/) is read only on this page, and can still be tested.
+Admins, and users with the `showConnectionsSettings` role option. Such a user cannot pick a credential that only an admin may name (see [Who may change a credential](credentials.html#who-may-change-a-credential)). When they change where a channel sends, such as a webhook's address or a Telegram Bot API address, the channel drops the credential it named unless they pick one in the same change, so a token is never sent somewhere new without someone choosing it.
 
+A channel declared in the [config seed](seed/) is read only on this page, and can still be tested. Channels can also be kept in a repository; see [As code](notifications/as-code.html).

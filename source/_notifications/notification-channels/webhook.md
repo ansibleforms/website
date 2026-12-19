@@ -8,35 +8,43 @@ nav_order: 4
 # Webhook
 {: .no_toc }
 
-A JSON request to any HTTP endpoint
+A JSON request to any HTTP endpoint, built from a template
 {: .fs-6 .fw-300 }
 
-A webhook channel sends a JSON request to any HTTP endpoint. Its **Endpoint** step says where and how, and its **Credentials** step holds the **Bearer token**:
+1. TOC
+{:toc}
 
-| Field | Meaning |
-|---|---|
-| Url | The address the request is sent to. |
-| Method | `POST` (default) or `PUT`. |
-| Bearer token | An **api** credential of [Connections > Credentials](../credentials.html) whose password is sent as `Authorization: Bearer <password>`. Empty: no token. |
-| Check the TLS certificate | On by default; turn it off only for an endpoint with a self-signed certificate. |
+---
+
+## What it is for
+
+A webhook channel sends a JSON request to any web address: a ticketing tool, a chat that is not Slack or Teams, or a script of your own. You decide what the JSON looks like with a template, so the receiving side gets the fields it expects. A nightly patch form can open a ticket in your service desk when its run fails, by naming a webhook channel in its notifications.
+
+---
+
+## Adding it
+
+Under **Connections > Notifications**, **Add notification channel**, give it a name such as `servicedesk`, and choose the type **Webhook**. Three steps follow:
+
+- **Credentials**: the **Bearer token**, an **api** credential of [Connections > Credentials](../credentials.html) whose password is sent as `Authorization: Bearer <password>`. Leave it empty when the endpoint needs no token.
+- **Endpoint**: the **Url** the request goes to, the **Method**, `POST` by default or `PUT`, and **Check the TLS certificate**, on by default. Turn the check off only for an endpoint with a self-signed certificate.
+- **Payload**: extra **Headers** as a JSON object, such as `{ "X-Source": "ansibleforms" }`, and the **Payload**, the JSON template of the body. Leave the payload empty to send the default one shown below.
+
+---
+
+## The template
 
 {% raw %}
-Its **Payload** step holds **Headers**, extra headers as a JSON object such as `{ "X-Source": "ansibleforms" }`, and the **Payload**, the JSON template of the body. These placeholders are filled in:
+The payload is JSON with placeholders in double braces, filled in for each message:
 
-| Placeholder | Value |
-|---|---|
-| `{{title}}` | The notification's title |
-| `{{text}}` | Its text |
-| `{{status}}` | The job status |
-| `{{statusMessage}}` | Why the job [needs attention](../jobs/statuses.html#a-job-that-needs-attention) (status `warning`); empty otherwise (from 7.8.0) |
-| `{{event}}` | The job event |
-| `{{jobId}}` | The job id |
-| `{{form}}` | The form name |
-| `{{user}}` | The user who started the job |
-| `{{link}}` | The link to the job |
-| `{{approveLink}}`, `{{rejectLink}}` | An approval's [Approve and Reject links](../notifications/approvals.html#approve-and-reject-links); empty otherwise (from 7.12.0) |
+- `{{title}}` and `{{text}}`: the notification's title and text.
+- `{{status}}` and `{{event}}`: the job's status, such as `failed`, and the event, such as `approval`.
+- `{{statusMessage}}`: why the job [needs attention](../jobs/statuses.html#a-job-that-needs-attention) when its status is `warning`; empty otherwise (from 7.8.0).
+- `{{jobId}}`, `{{form}}` and `{{user}}`: the job's id, its form and the user who started it.
+- `{{link}}`: the link to the job.
+- `{{approveLink}}` and `{{rejectLink}}`: for an approval request, the [Approve and Reject links](../notifications/approvals.html#approve-and-reject-links); empty otherwise (from 7.12.0).
 
-A placeholder that is a whole JSON string (`"{{text}}"`) is replaced by the value as JSON; inside a longer string, its text is escaped for JSON. An unknown placeholder is left as written. An empty payload sends this template:
+A placeholder that is a whole JSON string, such as `"{{text}}"`, is replaced by the value as JSON. Inside a longer string, its text is escaped for JSON. A placeholder the app does not know is left as written. An empty payload sends this template:
 
 ```json
 {
@@ -49,3 +57,26 @@ A placeholder that is a whole JSON string (`"{{text}}"`) is replaced by the valu
 }
 ```
 {% endraw %}
+
+---
+
+## As code
+
+In a repository or the config seed, the channel names its credential:
+
+```yaml
+controller_notifications:
+  - name: servicedesk
+    type: webhook
+    url: https://servicedesk.example.com/api/tickets
+    method: POST
+    token_credential: servicedesk-token
+```
+
+See [As code](../notifications/as-code.html).
+
+---
+
+## Testing
+
+**Send test**, on the channel's page or in its row menu, sends a test request to the endpoint. See [Testing a channel](testing.html).

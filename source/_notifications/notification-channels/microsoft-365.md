@@ -8,7 +8,7 @@ nav_order: 1.5
 # Microsoft 365
 {: .no_toc }
 
-Send mail through Microsoft 365 with OAuth2 instead of a password
+Mail through Microsoft 365 with an app registration, not a password
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,18 +16,16 @@ Send mail through Microsoft 365 with OAuth2 instead of a password
 
 ---
 
-## Why OAuth2
+## Why use it
 
-Microsoft turns off SMTP AUTH with a user and password (basic auth) in Exchange Online by default at the end of December 2026.
+Microsoft turns off SMTP sign-in with a user and a password (basic auth) in Exchange Online by default at the end of December 2026. From 7.6.0 a mail channel can send through Microsoft 365 with an app registration instead: the channel names a **Microsoft Entra ID** credential in place of an smtp one. Mail channels with an smtp credential keep sending as before.
 
-From 7.6.0 a mail channel can send through Microsoft 365 with an app registration instead. It names a **Microsoft Entra ID** credential in place of an smtp one, and **Send through** says how it sends:
+There are two ways to send, chosen with **Send through** on the channel's **Credentials** step:
 
-| Send through | How it sends | What Microsoft 365 needs |
-|---|---|---|
-| **Microsoft Graph** (the default) | HTTPS to Graph's `sendMail`, as the sender mailbox, without SMTP | The `Mail.Send` application permission, or Exchange RBAC for Applications |
-| **SMTP (OAuth2)** | `smtp.office365.com`, port 587 with STARTTLS, signed in with a token instead of a password | The `SMTP.SendAsApp` permission, the app in Exchange, SMTP AUTH on for the mailbox |
+- **Microsoft Graph**, the default, sends over HTTPS to Microsoft Graph, without SMTP. The app needs the `Mail.Send` permission, which you can limit to the sending mailbox. This is the simpler one.
+- **SMTP (OAuth2)** sends through `smtp.office365.com` on port 587 with STARTTLS, signing in with a token instead of a password. The app needs the `SMTP.SendAsApp` permission, must be registered in Exchange, and the mailbox needs SMTP AUTH turned on.
 
-**Mail from** on the **Sender** step is the mailbox the mail is sent as. Channels with an smtp credential send as before.
+Either way, **Mail from** on the **Sender** step is the mailbox the mail is sent as, such as `noreply@contoso.com`.
 
 ---
 
@@ -96,9 +94,9 @@ The SSO sign-in always uses the client secret: with **Certificate** chosen, the 
 
 ## When Microsoft refuses
 
-**Send test** on the channel says in plain words what is missing, never the secret, the key or the token:
+**Send test** on the channel says in plain words what is missing, and never shows the secret, the key or the token. The usual causes are:
 
-- the `Mail.Send` permission, or its admin consent
-- a sender mailbox outside the app's scope (Exchange RBAC for Applications), or a mailbox that does not exist
-- a wrong or expired client secret or certificate
-- SMTP AUTH turned off for the mailbox, with **SMTP (OAuth2)**
+- the `Mail.Send` permission is missing, or its admin consent was not granted;
+- the sender mailbox is outside the app's scope (Exchange RBAC for Applications), or does not exist;
+- the client secret or the certificate is wrong or expired;
+- SMTP AUTH is turned off for the mailbox, with **SMTP (OAuth2)**.
