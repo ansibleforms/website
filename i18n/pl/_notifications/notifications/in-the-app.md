@@ -2,7 +2,7 @@
 layout: default
 title: W aplikacji
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # W aplikacji
@@ -81,3 +81,4 @@ Zadanie pasujące do kilku opcji powiadamia tylko raz. Kliknięcie powiadomienia
 - Raz, niezależnie od liczby otwartych kart.
 - Nie dla kroków zadania wieloetapowego, tylko dla samego zadania.
 - Nie dla zadania, które właśnie oglądasz.
+- Powiadomienie o zatwierdzeniu zamyka się samo, gdy job nie czeka już na twój głos (od 7.12.0).

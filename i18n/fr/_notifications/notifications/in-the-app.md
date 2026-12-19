@@ -2,7 +2,7 @@
 layout: default
 title: Dans l'application
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # Dans l'application
@@ -81,3 +81,4 @@ Un job qui correspond à plusieurs choix ne notifie qu'une fois. Un clic sur une
 - Une fois, quel que soit le nombre d'onglets ouverts.
 - Pas pour les étapes d'un job multistep, seulement pour le job lui-même.
 - Pas pour le job que vous êtes en train de regarder.
+- Une notification d'approbation se ferme d'elle-même dès que le job n'attend plus votre vote (depuis 7.12.0).

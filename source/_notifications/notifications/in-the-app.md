@@ -80,3 +80,4 @@ A job that matches several choices notifies once. A click on a notification open
 - Once, however many tabs are open.
 - Not for the steps of a multistep job, only for the job itself.
 - Not for the job you are looking at.
+- An approval notification closes by itself once the job no longer waits for your vote (from 7.12.0).

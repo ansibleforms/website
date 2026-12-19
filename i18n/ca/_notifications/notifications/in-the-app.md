@@ -2,7 +2,7 @@
 layout: default
 title: A l'aplicació
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # A l'aplicació
@@ -81,3 +81,4 @@ Un job que encaixa en diverses opcions avisa només una vegada. Un clic en una n
 - Un sol cop, per moltes pestanyes que hi hagi obertes.
 - No per als passos d'un job multipas, només per al job mateix.
 - No per al job que estàs mirant.
+- Una notificació d'aprovació es tanca sola quan el job ja no espera el teu vot (des de la 7.12.0).

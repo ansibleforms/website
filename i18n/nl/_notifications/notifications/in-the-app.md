@@ -2,7 +2,7 @@
 layout: default
 title: In de app
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # In de app
@@ -81,3 +81,4 @@ Een job die bij meerdere keuzes past, meldt zich één keer. Een klik op een mel
 - Eén keer, hoeveel tabbladen er ook open zijn.
 - Niet voor de stappen van een multistep-job, alleen voor de job zelf.
 - Niet voor de job die je aan het bekijken bent.
+- Een goedkeuringsmelding sluit vanzelf zodra de job niet meer op jouw stem wacht (vanaf 7.12.0).

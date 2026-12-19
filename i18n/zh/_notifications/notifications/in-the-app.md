@@ -2,7 +2,7 @@
 layout: default
 title: 应用内
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # 应用内
@@ -81,3 +81,4 @@ translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 - 只收到一次，无论打开了多少个标签页。
 - 不针对多步骤作业的各个步骤，只针对作业本身。
 - 不针对您正在查看的作业。
+- 审批通知会在作业不再等待您的投票时自动关闭（自 7.12.0 起）。

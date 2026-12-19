@@ -2,7 +2,7 @@
 layout: default
 title: In der App
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # In der App
@@ -81,3 +81,4 @@ Ein Job, der zu mehreren Auswahlen passt, meldet sich einmal. Ein Klick auf eine
 - Einmal, egal wie viele Tabs offen sind.
 - Nicht für die Schritte eines Multistep-Jobs, nur für den Job selbst.
 - Nicht für den Job, den Sie gerade ansehen.
+- Eine Genehmigungsbenachrichtigung schließt sich selbst, sobald der Job nicht mehr auf Ihre Stimme wartet (ab 7.12.0).

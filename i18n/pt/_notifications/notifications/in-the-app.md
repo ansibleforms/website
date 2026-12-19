@@ -2,7 +2,7 @@
 layout: default
 title: Na aplicação
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # Na aplicação
@@ -81,3 +81,4 @@ Uma tarefa que corresponde a várias opções avisa uma só vez. Um clique numa 
 - Uma vez, por muitos separadores que estejam abertos.
 - Não para os passos de uma tarefa multistep, só para a própria tarefa.
 - Não para a tarefa que está a ver.
+- Uma notificação de aprovação fecha-se sozinha quando o job já não espera o seu voto (a partir da 7.12.0).

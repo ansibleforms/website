@@ -2,7 +2,7 @@
 layout: default
 title: アプリ内
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # アプリ内
@@ -81,3 +81,4 @@ translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 - 開いているタブの数にかかわらず、1 回だけ届きます。
 - マルチステップのジョブでは各ステップには届かず、ジョブそのものにだけ届きます。
 - 表示中のジョブについては届きません。
+- 承認の通知は、ジョブがあなたの投票を待たなくなると自動的に閉じます（7.12.0 から）。

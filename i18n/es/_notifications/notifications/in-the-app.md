@@ -2,7 +2,7 @@
 layout: default
 title: En la aplicación
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # En la aplicación
@@ -81,3 +81,4 @@ Un trabajo que encaja en varias opciones avisa una sola vez. Un clic en una noti
 - Una vez, por muchas pestañas que haya abiertas.
 - No para los pasos de un trabajo multistep, solo para el propio trabajo.
 - No para el trabajo que estás mirando.
+- Una notificación de aprobación se cierra sola cuando el job ya no espera tu voto (desde 7.12.0).

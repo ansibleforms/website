@@ -2,7 +2,7 @@
 layout: default
 title: Nell'app
 nav_order: 5
-translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
+translated_from: 460abec2df77506e99752d3f166aab2216ec6bdd
 ---
 
 # Nell'app
@@ -81,3 +81,4 @@ Un job che corrisponde a più scelte notifica una volta sola. Un clic su una not
 - Una volta, per quante schede siano aperte.
 - Non per i passi di un job multistep, solo per il job stesso.
 - Non per il job che stai guardando.
+- Una notifica di approvazione si chiude da sola quando il job non attende più il tuo voto (dalla 7.12.0).
