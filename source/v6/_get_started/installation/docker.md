@@ -92,7 +92,7 @@ Mount a folder or volume at `/app/dist/persistent` for your `config.yaml`, forms
 
 Only the database connection (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`) is required; the other variables have defaults.
 
-For example (a sample `config.yaml` is in the [docker-compose project](https://github.com/ansibleforms/docker/blob/v6/data/config.yaml)):
+For example (a sample `config.yaml` is in the [docker-compose project](https://github.com/ansibleforms/docker/blob/release/6.x/data/config.yaml)):
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

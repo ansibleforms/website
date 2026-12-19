@@ -16,7 +16,7 @@ Install AnsibleForms and MySQL together with docker-compose or podman-compose
 
 ---
 
-The [docker-compose project](https://github.com/ansibleforms/docker/tree/v6) (its `v6` branch, for AnsibleForms 6) contains both containers, their settings and sample forms, so the only other requirement is Docker or Podman with its compose tool.
+The [docker-compose project](https://github.com/ansibleforms/docker/tree/release/6.x) (its `release/6.x` branch, for AnsibleForms 6) contains both containers, their settings and sample forms, so the only other requirement is Docker or Podman with its compose tool.
 
 ---
 
@@ -81,10 +81,10 @@ sudo dnf install -y git
 </div>
 </div>
 
-Then clone the `v6` branch of the docker-compose project into that folder:
+Then clone the `release/6.x` branch of the docker-compose project into that folder:
 
 ```bash
-sudo git clone -b v6 https://github.com/ansibleforms/docker.git ansibleforms-docker
+sudo git clone -b release/6.x https://github.com/ansibleforms/docker.git ansibleforms-docker
 cd ansibleforms-docker
 ```
 

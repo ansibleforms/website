@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Aktualizacja
 nav_order: 2
-translated_from: 521091f781e4e4dc38f4967fa46c735cd9766a18
+translated_from: 8aa99317c76a02b04dc326097c8ab2d6368b2014
 ---
 
 # Docker Compose
@@ -28,7 +28,7 @@ Przygotuj aktualizację tak, aby można było wrócić, jeśli coś pójdzie nie
 * **Wykonaj kopię zapasową** w **Ustawienia → Kopie zapasowe**. Nowe wydanie aktualizuje schemat bazy danych przy pierwszym uruchomieniu.
 * **Przeczytaj [dziennik zmian](../changelog)** dla wydań między Twoją wersją a nową.
 * **Przechodzisz na nową wersję główną?** Najpierw postępuj zgodnie z [Aktualizacja do v7](../upgrade-7.html).
-* **Przechodzisz z 6.5?** Projekt 6.x, na gałęzi `v6`, nie ma kontenera `rte`. Zaktualizuj swoją kopię projektu do gałęzi `main`, zachowując ustawienia `.env` i folder `data`, tak aby `docker-compose.yml` miał usługę `rte`. Ten plik compose ustawia `CONFIG_SEED_PATH`, a folder `data` z 6.x nie ma `seed.yaml`: skopiuj `data/seed.yaml` z repozytorium i dodaj `RTE_TOKEN` (co najmniej 16 znaków) do swojego `.env`, tak jak ma to `.env` repozytorium. Bez nich aplikacja nie uruchomi się. Obrazy 7 działają jako uid 1000 zamiast roota: jednorazowo przekaż temu użytkownikowi folder `data`, zostawiając pliki MySQL dla MySQL, poleceniem `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. Folder `data/ssh` jest teraz montowany w `/home/node/.ssh` zamiast w `/root/.ssh`.
+* **Przechodzisz z 6.5?** Projekt 6.x, na gałęzi `release/6.x`, nie ma kontenera `rte`. Zaktualizuj swoją kopię projektu do gałęzi `main`, zachowując ustawienia `.env` i folder `data`, tak aby `docker-compose.yml` miał usługę `rte`. Ten plik compose ustawia `CONFIG_SEED_PATH`, a folder `data` z 6.x nie ma `seed.yaml`: skopiuj `data/seed.yaml` z repozytorium i dodaj `RTE_TOKEN` (co najmniej 16 znaków) do swojego `.env`, tak jak ma to `.env` repozytorium. Bez nich aplikacja nie uruchomi się. Obrazy 7 działają jako uid 1000 zamiast roota: jednorazowo przekaż temu użytkownikowi folder `data`, zostawiając pliki MySQL dla MySQL, poleceniem `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. Folder `data/ssh` jest teraz montowany w `/home/node/.ssh` zamiast w `/root/.ssh`.
 * **Przechodzisz z 7.2?** Zaktualizuj razem `docker-compose.yml` i `data/seed.yaml`: najpierw zobacz [Z 7.2 do 7.3](#from-72-to-73).
 * **Przechodzisz z 7.8?** Runner uruchamia każde zadanie we własnym kontenerze: zobacz [Z 7.8 do 7.9](#from-78-to-79).
 

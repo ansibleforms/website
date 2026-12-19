@@ -16,7 +16,7 @@ Upgrade an installation made with the docker-compose project
 
 ---
 
-The `v6` branch of the docker-compose project runs the image tag `6`, which always points to the newest 6.x release. An upgrade pulls that
+The `release/6.x` branch of the docker-compose project runs the image tag `6`, which always points to the newest 6.x release. An upgrade pulls that
 image again and recreates the container. Everything that must persist is stored in the `data` folder and is preserved.
 
 ---
