@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Rollen
@@ -170,6 +170,7 @@ De `options` van een rol schakelen functies in of uit voor de leden ervan. De pa
 | `allowStoredJobsShare` | Een [opgeslagen job](../jobs/stored-jobs.html) te delen met andere gebruikers, die hem vanuit het formulier laden; hij blijft van de eigenaar (vanaf 7.5.0) | Alleen admins |
 | `allowStoredJobsViewAll` | De opgeslagen jobs te zien en te laden die andere gebruikers deelden (vanaf 7.5.0) | Alleen admins |
 | `allowFileUploads` | Bestanden te uploaden via de bestandsvelden van een formulier (vanaf 7.3.0) | Aan |
+| `allowApprovalDelegation` | Zijn goedkeuringen een tijdje overdragen aan een andere gebruiker, in [Profiel > Goedkeuringen](../profile/approvals.html) (vanaf 7.12.0) | Aan |
 | **Toegang en integraties** | | |
 | `admin` | Beheerder te zijn, zoals de leden van de rol `admin`: elk formulier, de designer, de instellingen en de gebruikers (vanaf 7.6.0) | Uit; altijd aan voor `admin`, nooit voor `default` |
 | `allowLogin` | Zich aan te melden bij AnsibleForms | Aan |

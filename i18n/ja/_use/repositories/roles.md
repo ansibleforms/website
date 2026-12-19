@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # ロール
@@ -170,6 +170,7 @@ controller_roles:
 | `allowStoredJobsShare` | [保存したジョブ](../jobs/stored-jobs.html) をほかのユーザーと共有。相手はフォームから読み込み、ジョブは自分のもののまま（7.5.0 から） | 管理者のみ |
 | `allowStoredJobsViewAll` | ほかのユーザーが共有した保存済みジョブを表示して読み込む（7.5.0 から） | 管理者のみ |
 | `allowFileUploads` | フォームのファイルフィールドからファイルをアップロード（7.3.0 から） | オン |
+| `allowApprovalDelegation` | [プロフィール > 承認](../profile/approvals.html) で、一定期間自分の承認を別のユーザーに委任する（7.12.0 から） | オン |
 | **アクセスと連携** | | |
 | `admin` | `admin` ロールのメンバーと同じく管理者になる: すべてのフォーム、デザイナー、設定、ユーザー（7.6.0 から） | オフ。`admin` では常にオン、`default` では使えない |
 | `allowLogin` | AnsibleForms にサインイン | オン |

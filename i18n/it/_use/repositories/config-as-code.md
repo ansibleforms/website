@@ -5,7 +5,7 @@ parent: Repository Git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: b4c9ec759f62762944d0add84ef1e7ab76c1e9ac
+translated_from: 5efa38b2fbbc97855e5434630051bbda3b7bb335
 ---
 
 # Configurazione in git
@@ -33,7 +33,7 @@ Il passo **Utilizzo** di un repository, nel suo wizard e nella scheda **Utilizzo
 | **Job** | **Pianificazioni** (`use_for_schedules`) |
 | **Sistema** | **Generale** (`use_for_general`) |
 | **Aspetto** | **Valori predefiniti** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icona** (`use_for_icon`), **Nome** (`use_for_name`), **Collegamenti** (`use_for_links`), **Etichette** (`use_for_labels`), **Annunci** (`use_for_announcements`) |
-| **Accesso** | **Disclaimer** (`use_for_disclaimer`), **Utenti** (`use_for_users`), **Gruppi** (`use_for_groups`), **Ruoli** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
+| **Accesso** | **Disclaimer** (`use_for_disclaimer`), **Utenti** (`use_for_users`), **Gruppi** (`use_for_groups`), **Ruoli** (`use_for_roles`), **Deleghe** (`use_for_delegations`, dalla 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connessioni** | **Repository** (`use_for_repositories`), **Credenziali** (`use_for_credentials`), **Archivi di segreti** (`use_for_secret_stores`), **Registri** (`use_for_registries`, dalla 7.9.0), **Database** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifiche** (`use_for_notifications`), **Assistente chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Moduli**, **Inventari**, **Playbook** e **Workflow** possono essere spuntati su più repository. Un modulo esegue i playbook del primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni altro tipo appartiene a un repository al massimo, e un secondo viene rifiutato dall'API e dal config seed. Un tipo che un altro repository detiene appare spuntato in grigio e disattivato, con un tooltip che nomina quel repository: `Già gestito dal repository "platform"`.
@@ -51,6 +51,7 @@ Un repository contiene un tipo in qualsiasi file YAML, con qualsiasi nome, in qu
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | una mappa, per ciò di cui l'app ha un solo esemplare; al massimo un file la dà |
 | `controller_users:` | un elenco di utenti, ciascuno trovato dal suo `type` (locale quando omesso) e dal suo `username` |
 | `controller_disclaimer:` | un elenco di versioni, ciascuna trovata dalla sua `version` |
+| `controller_approval_delegations:` | un elenco di deleghe, ciascuna trovata dal suo `user` e dal suo `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | i ruoli e le categorie come liste, le costanti come un'unica mappa: vedi [Ruoli](roles.html), [Categorie](categories.html), [Costanti](constants.html) |
 | ogni altra chiave `controller_` | un elenco di voci, ciascuna trovata dal suo `name` |
 
@@ -278,6 +279,19 @@ controller_users:
 ```
 
 La `password` di un utente locale è solo un riferimento `${ENV}`, sottoposto a hash alla lettura. Un utente di una directory (`ldap`, `entraid`, `oidc`) dà solo la sua `description` e `blocked`. L'amministratore integrato non viene mai letto da git né scritto in git.
+
+### Deleghe di approvazione
+
+Dalla 7.12.0 le [deleghe di approvazione](../profile/approvals.html) sono un elenco `controller_approval_delegations:`: le approvazioni di un utente passano a un altro dal primo all'ultimo giorno, entrambi inclusi.
+
+```yaml
+controller_approval_delegations:
+  - user: ldap/maria
+    delegate_to: ldap/john
+    start: 2026-12-24
+    end: 2027-01-06
+    comment: Christmas holidays
+```
 
 ### LDAP e SSO
 

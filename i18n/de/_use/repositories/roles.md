@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: 21fc0fcb0505fd068ceb680f93fb6803e63a3a1a
+translated_from: 3cf9d631b9303672ab0c05daaf9e740a42c2baa6
 ---
 
 # Rollen
@@ -170,6 +170,7 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 | `allowStoredJobsShare` | Einen [gespeicherten Job](../jobs/stored-jobs.html) mit anderen Benutzern teilen, die ihn aus dem Formular laden; er bleibt der eigene (ab 7.5.0) | Nur Admins |
 | `allowStoredJobsViewAll` | Die gespeicherten Jobs sehen und laden, die andere Benutzer geteilt haben (ab 7.5.0) | Nur Admins |
 | `allowFileUploads` | Dateien über die Dateifelder eines Formulars hochladen (ab 7.3.0) | Ein |
+| `allowApprovalDelegation` | Die eigenen Genehmigungen für eine Weile an einen anderen Benutzer übergeben, unter [Profil > Genehmigungen](../profile/approvals.html) (ab 7.12.0) | Ein |
 | **Zugang und Integrationen** | | |
 | `admin` | Admin sein wie die Mitglieder der Rolle `admin`: jedes Formular, der Designer, die Einstellungen und die Benutzer (ab 7.6.0) | Aus; für `admin` immer ein, für `default` nie |
 | `allowLogin` | Sich bei AnsibleForms anmelden | Ein |
