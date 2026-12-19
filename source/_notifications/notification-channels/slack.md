@@ -133,6 +133,7 @@ controller_credentials:
   - name: slack-bot
     type: api
     password: ${SLACK_BOT_TOKEN}
+
   - name: slack-app
     type: api
     password: ${SLACK_APP_TOKEN}

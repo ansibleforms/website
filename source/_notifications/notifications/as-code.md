@@ -37,21 +37,26 @@ controller_notifications:
     credential: smtp-login           # an smtp credential: server, port, TLS and login
     from_address: ansibleforms@example.com
     is_active: true                  # the mail channel the app sends its own mail with
+
   - name: m365
     type: mail
     credential: m365-mail            # an entraid credential: mail through Microsoft 365
     send_through: graph              # graph (the default) or smtp
     from_address: noreply@example.com
+
   - name: ops-slack
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # a Slack incoming webhook
+
   - name: ops-teams
     type: teams
     webhook_url: ${TEAMS_WEBHOOK}    # a Teams Workflows webhook
+
   - name: ops-telegram
     type: telegram
     chat_id: "-1001234567890"        # the chat, group or channel the bot posts in
     token_credential: telegram-bot   # an api credential whose password is the bot token
+
   - name: itsm
     type: webhook
     url: https://itsm.example.com/api/events
