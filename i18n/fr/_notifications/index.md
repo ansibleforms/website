@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Notifications
+title: Ce qui est envoyé
 nav_order: 1
 permalink: /notifications/
-translated_from: 88763d0ad478a07ded674cf26098f2d275df30e2
+translated_from: 967ee22691da03037f4922cfd4e1802f8f1ed961
 ---
 
-# Notifications
+# Ce qui est envoyé
 {: .no_toc }
 
-Ce qu'AnsibleForms dit à qui, quand, et par où il l'envoie
+Chaque message qu'AnsibleForms envoie, quand, et à qui
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,33 +17,26 @@ Ce qu'AnsibleForms dit à qui, quand, et par où il l'envoie
 
 ---
 
-## Ce qui est envoyé
+## Messages sur les jobs
 
-AnsibleForms informe sur les jobs de trois façons : un mail ou un message de canal demandé par un formulaire, une demande d'approbation, et ce qui s'affiche dans l'application elle-même.
+Un formulaire peut tenir les gens informés du déroulement de ses jobs. Ses notifications envoient des nouvelles par mail, Slack, Microsoft Teams, Telegram ou webhook : quand un job se termine avec un statut donné, ou quand quelque chose lui arrive, comme son lancement ou son approbation. Un patch nocturne qui échoue peut envoyer un mail à l'équipe d'exploitation et publier dans son canal Teams, alors qu'un passage réussi reste silencieux. Voir [Notifications de jobs](jobs.html).
 
-| Quoi | Quand | À qui | Défini dans |
-|---|---|---|---|
-| [Notifications de jobs](jobs.html) | Un job se termine, ou quelque chose lui arrive (lancé, approuvé, supprimé...) | Les `recipients` et `channels` du formulaire | Les `notifications` du formulaire |
-| [Demandes d'approbation](approvals.html) | Un job attend une approbation, à chaque étape ; un court suivi une fois l'étape décidée | Les `notifications` et `channels` de l'approbation | L'`approval` du formulaire |
-| [La cloche](in-the-app.html#the-bell) | Quelque chose vous attend : un job en pause, une approbation, un runner, un pull échoué | Vous, dans l'en-tête | Rien : elle suit vos rôles |
-| [Notifications de bureau](in-the-app.html#desktop-notifications) | Un job que vous avez lancé se termine, un job attend votre approbation | Vous, dans ce navigateur | **Profil > Préférences** |
+---
+
+## Demandes d'approbation
+
+Un job qui a besoin d'une approbation la demande. L'`approval` du formulaire nomme les adresses mail et les canaux à solliciter, pour chaque étape quand l'approbation en a plusieurs, et chaque étape est sollicitée à son début. Depuis la 7.12.0, le message porte **Approuver** et **Rejeter**, qui ouvrent la revue du job dans AnsibleForms avec ce choix prêt, si bien qu'un approbateur décide en deux clics depuis un mail ou un chat. Une fois l'étape décidée, Slack et Teams reçoivent un court suivi disant qui l'a décidée et quand, et le message Telegram est modifié pour le dire. Voir [Demandes d'approbation](approvals.html).
+
+---
+
+## Dans l'application
+
+Certains avis ne quittent jamais AnsibleForms. La cloche de l'en-tête compte ce qui vous attend, comme un job en attente de votre approbation, un job en pause ou un pull de dépôt échoué ; elle suit vos rôles et ne demande aucun réglage. Les notifications de bureau s'affichent depuis votre navigateur quand un job que vous avez lancé se termine ou qu'un job attend votre approbation ; vous les activez sous **Profil > Préférences**. Voir [Dans l'application](in-the-app.html).
 
 ---
 
 ## Par où c'est envoyé
 
-Les mails et messages de canal passent par les [canaux de notification](../notification-channels.html) qu'un admin ajoute sous **Connexions > Notifications** : serveurs mail, Microsoft 365, Slack, Microsoft Teams, Telegram et webhooks. Un formulaire les nomme par leur nom. Ils peuvent aussi être gardés dans un dépôt ou dans le config seed : voir [En code](as-code.html).
+Les mails et les messages de chat passent par les [canaux de notification](../notification-channels.html) qu'un admin ajoute sous **Connexions > Notifications** : serveurs mail, Microsoft 365, Slack, Microsoft Teams, Telegram et webhooks. Un formulaire nomme un canal par son nom, si bien que le webhook ou le mot de passe d'un canal change à un seul endroit. Les canaux peuvent aussi être gardés dans un dépôt ou dans le seed de configuration, comme le décrit [En code](as-code.html).
 
-Une notification qui ne peut pas être envoyée est écrite dans le journal ; elle ne fait jamais échouer un job ni une approbation.
-
----
-
-## Dans cette section
-
-| Page | Ce qu'elle couvre |
-|---|---|
-| [Canaux de notification](../notification-channels.html) | Les serveurs mail et canaux de chat, une page par type |
-| [Notifications de jobs](jobs.html) | Les `notifications` d'un formulaire : qui entend parler de ses jobs, et quand |
-| [Demandes d'approbation](approvals.html) | Demander une approbation, Approuver et Rejeter depuis le message, le suivi |
-| [Dans l'application](in-the-app.html) | La cloche et les notifications de bureau |
-| [En code](as-code.html) | Les canaux dans un dépôt ou dans le config seed |
+Un message qui ne peut pas être envoyé est écrit dans le journal. Il ne fait jamais échouer un job ni une approbation.

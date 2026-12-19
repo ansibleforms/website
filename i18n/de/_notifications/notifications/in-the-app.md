@@ -2,13 +2,13 @@
 layout: default
 title: In der App
 nav_order: 5
-translated_from: 45f90308998e24f9f01e592208e67ae5d65511d7
+translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
 ---
 
 # In der App
 {: .no_toc }
 
-Die Glocke im Kopfbereich und die Benachrichtigungen Ihres Desktops
+Die Glocke in der Kopfzeile und die Benachrichtigungen Ihres Desktops
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,40 +18,52 @@ Die Glocke im Kopfbereich und die Benachrichtigungen Ihres Desktops
 
 ## Die Glocke
 
-Ab 7.12.0 sammelt die Glocke im Kopfbereich, was auf Sie wartet, mit einer roten Zahl für die Summe.
+Die Glocke in der Kopfzeile sammelt, was auf Sie wartet, sodass Sie auf einen Blick sehen, ob etwas Sie braucht. Ab 7.11.0 zeigt sie eine rote Zahl für alles Wartende, und ein Klick öffnet ein Menü, das nur die Arten von Dingen listet, die warten, jede mit ihrer eigenen orangen Zahl. Ein Klick auf eine Zeile öffnet die Seite, auf der Sie es erledigen.
 
-Ein Klick öffnet immer ihr Menü: nur die Zeilen, bei denen etwas wartet, jede mit einer orangen Zahl, in dieser Reihenfolge:
+Die Zeilen, in der Reihenfolge des Menüs:
 
-| Zeile | Zählt | Sichtbar für | Ein Klick öffnet |
-|---|---|---|---|
-| **Pausierte Jobs** | Die pausierten Jobs, die Sie unter **Pausiert** sehen: alle für einen Administrator oder eine Rolle mit `showAllJobLogs` oder `manageAllJobs`, sonst Ihre eigenen. Ein Multistep-Job zählt einmal, nicht seine Schritte | Benutzer, die die Seite Jobs sehen | **Jobs > Pausiert** |
-| **Jobs warten auf Freigabe** | Die Jobs, die auf eine Genehmigung warten, die eine Ihrer Rollen erteilen darf, alle für einen Administrator | Benutzer, die die Seite Jobs sehen | **Jobs > Wartet auf Genehmigung** |
-| **Runner warten auf Freigabe** | Die [Runner, die beitreten wollen](../runners/list.html#approving-a-runner) | Rollen mit `showSettings` oder `showConnectionsSettings` | **Verbindungen > Runner** |
-| **Builder warten auf Freigabe** | Die [Builder, die beitreten wollen](../rte/builder.html#joining-the-controller) | Dieselben | **Verbindungen > Builder** |
-| **Repositories mit fehlgeschlagenem Pull** | Die [Repositories](../repositories/adding.html#the-repositories-page), deren letzter Pull fehlschlug | Dieselben | **Verbindungen > Repositories** |
-| **Repositories mit fehlgeschlagenem Push** | Die Repositories, deren letzter Push fehlschlug | Dieselben | **Verbindungen > Repositories** |
+- **Pausierte Jobs**: pausierte Jobs, die auf ihre Fortsetzung warten. Öffnet **Jobs > Pausiert**.
+- **Jobs warten auf Freigabe**: Jobs, die auf eine Genehmigung warten, die Sie geben dürfen. Öffnet **Jobs > Wartet auf Genehmigung**.
+- **Runner warten auf Freigabe**: [Runner](../runners/list.html#approving-a-runner), die um Aufnahme gebeten haben. Öffnet **Verbindungen > Runner**.
+- **Builder warten auf Freigabe**: [Builder](../rte/builder.html#joining-the-controller), die um Aufnahme gebeten haben. Öffnet **Verbindungen > Builder**.
+- **Repositories mit fehlgeschlagenem Pull**: [Repositories](../repositories/adding.html#the-repositories-page), deren letzter Pull fehlschlug. Öffnet **Verbindungen > Repositories**.
+- **Repositories mit fehlgeschlagenem Push**: Repositories, deren letzter Push fehlschlug. Öffnet **Verbindungen > Repositories**.
 
-Die Bezeichnung einer Zeile folgt ihrer Zahl: **Pausierter Job** bei einem, **Pausierte Jobs** bei mehreren, und so für jede Zeile.
+Ein Admin zählt die Jobs aller Benutzer, ebenso eine Rolle mit `showAllJobLogs` oder `manageAllJobs`; alle anderen zählen ihre eigenen. Ein Multistep-Job zählt einmal, nicht jeder seiner Schritte. Die Job-Zeilen sehen Benutzer, die die Jobs-Seite sehen; die Runner-, Builder- und Repository-Zeilen Rollen mit `showSettings` oder `showConnectionsSettings`. Eine Beschriftung folgt ihrer Zahl, **Pausierter Job** für einen und **Pausierte Jobs** für mehrere.
 
-Eine Zeile verschwindet von selbst aus dem Menü, sobald ihr Anlass erledigt ist: der Job fortgesetzt oder abgebrochen, der Job, Runner oder Builder genehmigt oder abgelehnt, der nächste Pull oder Push erfolgreich. Die Zahlen folgen live, ohne Neuladen.
+Eine Zeile verlässt das Menü von selbst, sobald ihre Ursache erledigt ist: der Job fortgesetzt oder abgebrochen, der Runner freigegeben, der nächste Pull erfolgreich. Die Zahlen folgen live, ohne Neuladen. Wartet nichts, zeigt die Glocke keine Zahl, und ihr Menü sagt **Nichts ausstehend**.
 
-Wartet nichts, zeigt die Glocke keine Zahl, und ihr Menü zeigt eine einzige graue Zeile mit einem Haken, **Nichts ausstehend**.
-
-Bis 7.11 zählte die Glocke nur die Jobs und Runner, die auf Freigabe warteten, und öffnete deren Liste, wenn nur eine Art wartete.
+Bis 7.10 zählte die Glocke nur die Jobs und Runner, die auf Freigabe warteten.
 
 ---
 
 ## Desktop-Benachrichtigungen
 
-Desktop-Benachrichtigungen werden unter **Profil > Einstellungen** eingeschaltet.
+Desktop-Benachrichtigungen erscheinen auf Ihrem Computer, außerhalb des Browsers, sodass Sie von Ihren Jobs erfahren, während Sie anderswo arbeiten. Sie schalten sie für diesen Browser unter **Profil > Einstellungen** ein, auf dem Tab **Benachrichtigungen** (ab 7.3.0).
 
-Ab 7.3.0 schaltet der Tab **Benachrichtigungen** Desktop-Benachrichtigungen in diesem Browser ein, für Benutzer, deren Rolle `showJobs` setzt.
+### Was eine auslöst
 
-Der Browser fragt beim ersten Mal nach seiner Erlaubnis. Blockiert er Benachrichtigungen für die Website, bleibt der Schalter aus und sagt, wie man sie erlaubt, und eine Website über reines `http` kann sie gar nicht anzeigen. Einmal eingeschaltet, kommt eine Benachrichtigung:
+- **Ein von Ihnen gestarteter Job endet**: das Formular, wie es lief und wie lange es dauerte.
+- **Ein Job wartet auf Ihre Genehmigung**: das Formular, die Jobnummer und wer ihn gestartet hat.
 
-| Wann | Sie sagt | Ein Klick darauf |
-|---|---|---|
-| Ein Job, den Sie gestartet haben, endet | Das Formular und sein Ergebnis, etwa *Patch Linux servers: Erfolgreich*, mit Jobnummer und Dauer | Holt den Tab mit diesem Job in den Vordergrund |
-| Ein Job wartet auf Ihre Genehmigung | Das Formular, die Jobnummer und wer ihn gestartet hat, mit den Schaltflächen **Freigeben** und **Ablehnen** | Öffnet die Jobs, die auf Genehmigung warten |
+Ein Klick auf die erste öffnet diesen Job; ein Klick auf die zweite öffnet die Jobs, die auf Genehmigung warten.
 
-Die Schaltflächen **Freigeben** und **Ablehnen** erscheinen in Chrome und Edge; Firefox und Safari zeigen die Benachrichtigung ohne sie, ebenso eine Website mit selbstsigniertem Zertifikat, da die Schaltflächen einen Service Worker brauchen. Benachrichtigungen kommen nur, solange ein AnsibleForms-Tab geöffnet ist, auch im Hintergrund: Sobald jeder Tab geschlossen ist, wird nichts mehr gesendet. Jede erscheint einmal, egal wie viele Tabs geöffnet sind, und die Schritte eines Multistep-Jobs sowie der Job, den Sie gerade ansehen, bleiben still.
+### Bevor Sie beginnen
+
+- Ihre Rolle muss Ihnen erlauben, Jobs zu sehen (`showJobs`).
+- Der Browser fragt beim ersten Mal um Erlaubnis; erlauben Sie es.
+- Blockiert der Browser die Seite, bleibt der Schalter aus und sagt, wie man es erlaubt.
+- Die Seite muss auf `https` laufen: einfaches `http` kann keine Benachrichtigungen zeigen.
+
+### Freigeben und Ablehnen in der Benachrichtigung
+
+- Chrome und Edge zeigen in einer Genehmigungsbenachrichtigung die Schaltflächen **Freigeben** und **Ablehnen**.
+- Firefox und Safari zeigen die Benachrichtigung ohne sie.
+- Eine Seite mit selbstsigniertem Zertifikat zeigt ebenfalls keine Schaltflächen.
+
+### Wann sie kommen
+
+- Nur solange ein AnsibleForms-Tab offen ist, auch im Hintergrund.
+- Einmal, egal wie viele Tabs offen sind.
+- Nicht für die Schritte eines Multistep-Jobs, nur für den Job selbst.
+- Nicht für den Job, den Sie gerade ansehen.

@@ -3,13 +3,13 @@ layout: default
 title: Mail
 parent: Meldingskanalen
 nav_order: 1
-translated_from: 56d79a55f1abebeba7d50f7fa477355cb5b8dbfb
+translated_from: 2fb38936c82366b19f36681671ff55d3e00213dc
 ---
 
 # Mail
 {: .no_toc }
 
-Mailservers, de standaardserver, en hoe ze zich aanmelden
+Mail via een SMTP-server, en de standaardmailserver
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,32 +17,66 @@ Mailservers, de standaardserver, en hoe ze zich aanmelden
 
 ---
 
-## Het mailkanaal
+## Waarvoor het dient
 
-Een mailkanaal is de server waarlangs de app haar mail verstuurt: een SMTP-server, of vanaf 7.6.0 Microsoft 365. Je kunt er meerdere hebben; degene die als **Standaard** is gemarkeerd, is de server waarmee de app haar mail verstuurt als een formulier geen mailkanaal noemt:
-
-| Stap | Veld | Betekenis |
-|---|---|---|
-| Referenties | Inloggegevens | Een **smtp**-referentie uit [Verbindingen > Inloggegevens](../credentials.html) (de mailserver, de poort en TLS, en de aanmelding, of **Geen aanmelding** voor een relay), of een **Microsoft Entra ID**-referentie om via [Microsoft 365](microsoft-365.html) te versturen. Verplicht voor een nieuw kanaal; de stap vraagt verder niets over de server. |
-| Referenties | Mail server, Mail poort, TLS gebruiken | Niet in het dialoogvenster. Alleen op de pagina van een kanaal zonder referentie, of waarvan de smtp-referentie geen server heeft, zie hieronder. |
-| Referenties | Verzenden via | Alleen met een Microsoft Entra ID-referentie: **Microsoft Graph** (de standaard) of **SMTP (OAuth2)**, zie [Microsoft 365](microsoft-365.html). |
-| Afzender | Mail afzender | Het afzenderadres dat ontvangers zien. Met Microsoft 365 de mailbox waarnamens de mail wordt verstuurd. |
+Een mailkanaal is een mailserver waarlangs AnsibleForms verstuurt: de goedkeuringsverzoeken van een formulier, zijn jobmeldingen en de eigen mails van de app. Het kan een SMTP-server zijn, of vanaf 7.6.0 Microsoft 365, beschreven op [Microsoft 365](microsoft-365.html). Je kunt er meerdere hebben, bijvoorbeeld één per afdeling, en een formulier kiest er een door het in `channels:` te noemen. Een formulier dat geen mailkanaal noemt, verstuurt zijn mails via het **standaard**kanaal.
 
 ---
 
-## Een relay zonder aanmelding
+## Wat je eerst nodig hebt
 
-Een mailserver die mail zonder aanmelding aanneemt (een relay) kan op twee manieren dienen, beide zonder authenticatie:
-
-- **Een smtp-referentie met Geen aanmelding** (vanaf 7.6.0): ze bevat alleen **Mail server**, **Mail poort** en **TLS gebruiken**, geen gebruiker of wachtwoord.
-- **Geen referentie**: een kanaal zonder (van vroeger, of de relay van de upgrade, zie hieronder) houdt zijn eigen **Mail server**, **Mail poort** en **TLS gebruiken** op zijn pagina.
-
-Een kanaal waarvan de smtp-referentie geen server heeft (gemaakt voordat referenties er een bevatten) houdt ook zijn eigen server, poort en TLS op zijn pagina, waar de aanmelding van zijn referentie zich aanmeldt. Een kanaal dat een referentie met een eigen server noemt, vergeet een eerder ingevulde server.
+Het adres en de poort van de mailserver, of die TLS gebruikt, en het account waarmee hij zich aanmeldt, als dat nodig is. In AnsibleForms komt dat in een referentie: onder [Verbindingen > Referenties](../credentials.html) maak je een **smtp**-referentie met de **Mail server**, de **Mail poort**, **TLS gebruiken** en de aanmelding. Een relay die mail zonder aanmelding aanneemt, krijgt een smtp-referentie met **Geen aanmelding**: alleen de server, de poort en TLS, geen gebruiker of wachtwoord.
 
 ---
 
-## Het standaardkanaal
+## Het toevoegen
 
-Het eerste mailkanaal wordt de standaard, en **Als standaard instellen** in het rijmenu verplaatst dat naar een ander kanaal. De schakelaar **Standaard** op het tabblad **Details** van de pagina van een mailkanaal doet hetzelfde.
+Onder **Verbindingen > Meldingen**, **Meldingskanaal toevoegen**, geef je het een naam zoals `mail-ops` en kies je het type **Mail**. Er volgen twee stappen:
 
-Vanaf 7.6.0 verstuurt de app helemaal geen mail zolang geen enkel mailkanaal de standaard is, of zolang het standaardkanaal is uitgeschakeld. Daarvoor viel ze terug op de mailinstellingen van de instellingenpagina of de configuratie-seed. De upgrade naar 7.6.0 maakt van die instellingen het standaardmailkanaal `default` als er nog geen mailkanaal actief was: met een aanmelding noemt het een nieuwe smtp-referentie `mail-login`; voor een relay heeft het een eigen server en geen referentie. Declareer in de [configuratie-seed](../seed/) een mailkanaal onder `notifications:` (`notification_channels:` vóór 7.8.0, nog gelezen maar verouderd; zie [Voorbeeld](../seed/example.html)): de oude `mail_*`-sleutels onder `settings:` werken nog, maar zijn eveneens verouderd.
+- **Referenties**: de **Referentie** die je maakte, de smtp-referentie, of een Microsoft Entra ID-referentie om via Microsoft 365 te versturen. Met Entra ID verschijnt ook **Verzenden via**; zie [Microsoft 365](microsoft-365.html).
+- **Afzender**: **Mail afzender**, het adres waarvan ontvangers de mail zien komen, zoals `ansibleforms@example.com`.
+
+Het eerste mailkanaal wordt de standaard.
+
+---
+
+## Het standaardmailkanaal
+
+Er is steeds één mailkanaal de standaard, in de lijst gemarkeerd met een pilletje **Standaard**. **Als standaard instellen** in het menu van een rij verplaatst dat naar een ander kanaal, net als de schakelaar **Standaard** op het tabblad **Details** van de pagina van een kanaal.
+
+Vanaf 7.6.0 verstuurt de app helemaal geen mail zolang geen enkel mailkanaal de standaard is, of zolang het standaardkanaal is uitgeschakeld. Vóór 7.6.0 stonden de mailinstellingen op de instellingenpagina; de upgrade maakte er een standaardmailkanaal `default` van, met een nieuwe smtp-referentie `mail-login` voor zijn aanmelding.
+
+---
+
+## Oudere kanalen met een eigen server
+
+Een kanaal dat gemaakt is voordat referenties een server bevatten, houdt zijn eigen **Mail server**, **Mail poort** en **TLS gebruiken** op zijn pagina, en meldt zich aan met de aanmelding van zijn referentie. Een kanaal zonder enige referentie is een relay: het verstuurt zonder aanmelding via de server op zijn pagina. Zodra een kanaal een referentie met een server noemt, wordt de server die op het kanaal is ingevuld vergeten.
+
+---
+
+## Wat het verstuurt
+
+Een goedkeuringsverzoek is een mail met de titel en het bericht van het formulier en, vanaf 7.12.0, drie knoppen: **Goedkeuren**, **Afwijzen** en **Job openen**. Goedkeuren en Afwijzen openen de beoordeling van de job in AnsibleForms met die keuze klaar; de goedkeurder bevestigt daar nog. Een jobmelding is een mail met haar titel, haar tekst en een knop naar de job. Zonder **Publieke root URL** (**Systeem > Algemeen**, tabblad **Server**) hebben de mails geen knoppen, omdat er geen adres is om naar te linken.
+
+---
+
+## Als code
+
+In een repository of in de config seed noemt een mailkanaal zijn referentie:
+
+```yaml
+controller_notifications:
+  - name: mail-ops
+    type: mail
+    credential: smtp-login
+    from_address: ansibleforms@example.com
+    is_active: true          # het standaardmailkanaal
+```
+
+In de [config seed](../seed/) staat hetzelfde item onder `notifications:` (`notification_channels:` vóór 7.8.0, nog gelezen maar verouderd); de oude `mail_*`-sleutels onder `settings:` werken nog, maar zijn eveneens verouderd. Zie [Als code](../notifications/as-code.html).
+
+---
+
+## Testen
+
+**Test versturen** vraagt om een adres en stuurt er via het kanaal zoals het is opgeslagen een testmail naartoe. Het werkt ook op een uitgeschakeld kanaal, en als het mislukt, zegt het dialoogvenster waarom.

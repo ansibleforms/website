@@ -5,13 +5,13 @@ nav_order: 3
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
 ---
 
 # ジョブ通知
 {: .no_toc }
 
-ジョブの終了時や何かが起きたときのメールやチャネルメッセージ
+ジョブの終了時や何かが起きたときのメールやチャットメッセージ
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,12 +19,9 @@ translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
 
 ---
 
-## 誰に、いつ
+## 用途
 
-フォームの `notifications` では、ジョブについて誰に、いつ知らせるかを指定します。
-
-- **誰に**: メールアドレスの `recipients` と、 [通知チャネル](../notification-channels.html) (メール、Slack、Microsoft Teams、Telegram、Webhook) の名前の `channels` です。2 つのうち少なくとも一方が必要です。
-- **いつ**: ジョブが終了したとき ( `success`、 `failed`、 `aborted`、 `warning` ( [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ)、 `any` ) の `onStatus` と、ジョブに何かが起きたとき ( `launch`、 `relaunch`、 `delete`、 `approve`、 `reject`、 `any` ) の `onEvent` です。
+フォームは、そのジョブの進み具合を人に知らせることができます。例えば夜間パッチのフォームは、すべて順調なときは何も送らず、実行が失敗したらすぐに運用チームの Teams チャネルに投稿し、メールも送れます。すべてはフォームの `notifications` で設定するので、誰がいつ知るかは各フォームが自分で決めます。
 
 ```yaml
 notifications:
@@ -34,10 +31,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## 誰が知るか
+
+`recipients` はメールアドレスで、それぞれにメールが届きます。`channels` は、管理者が **接続 > 通知** で追加した[通知チャネル](../notification-channels.html)の名前です。Slack、Microsoft Teams、Telegram、Webhook のいずれかで、それぞれにフォーム、ジョブ、起きたことを伝える短いメッセージが、ジョブへのリンク付きで届きます。フォームには 2 つのうちどちらか、または両方が必要です。
+
+メールチャネルを `channels` で指定することもできます。その場合、`recipients` へのメールは既定のサーバーではなくそのサーバーを通ります。特定のリレーからメールを出す必要があるフォームに向いています。
+
+---
+
+## 送信のタイミング
+
+いつ送るかは 2 つのリストで決め、フォームには少なくとも一方が必要です。
+
+`onStatus` は、ジョブが終わったときに働きます。
+
+- `success`、`failed`、`aborted`：ジョブの結果。
+- `warning`：終わったものの[対応が必要](../jobs/statuses.html#a-job-that-needs-attention)なジョブ。
+- `changed`（7.12.0 から）：success、warning、failed で終わり、ホスト上で何かを変更したジョブ。メッセージには変更したホストが示されます。
+- `any`：すべての終了。
+
+`onEvent` は、途中でジョブに何かが起きたときに働きます。
+
+- `launch` と `relaunch`：開始したとき、または再び開始したとき。
+- `approve` と `reject`：承認が決まったとき。`timeout`：承認のタイムアウトで決まったとき。
+- `delete`：ジョブが削除されたとき。
+- `any`：これらすべて。
+
+承認のすべての決定と失敗を知りたいフォームは、両方を組み合わせます。
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## メッセージを送れないとき
+
+存在しないチャネル名、またはオフのチャットや Webhook のチャネルはスキップされ、サーバーのログにその旨が書かれます。オフのメールチャネルはスキップされず、代わりに既定のメールチャネルでメールが送られ、そのこともログに書かれます。送れなかったメッセージはログに書かれ、ジョブを失敗させることはありません。
+
+メールは HTML テンプレートから作られ、独自のものに置き換えられます。[メールテンプレート](#mail-templates)を参照してください。
+
+---
+
+## メールテンプレート
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -45,19 +92,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## チャネルの使われ方
-
-フォームはここと[承認](approvals.html)で、チャネルを名前で指定します。
-
-- チャットと Webhook のチャネルには、ジョブへのリンク付きの短いメッセージ（フォーム、ジョブ、起きたこと）が届きます。
-- リスト内の**メール**チャネルは、既定のサーバーではなくそのサーバーで、通常のメールを `recipients` に送ります。
-- 存在しない名前、またはオフのチャット・Webhook チャネルはスキップされ、ログに記録されます。
-- オフの**メール**チャネルはスキップされません。メールは既定のメールチャネルから送られ、ログに記録されます。
-
-送れなかった通知はログに書かれます。ジョブを失敗させることはありません。
 
 ---
 

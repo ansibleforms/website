@@ -3,7 +3,7 @@ layout: default
 title: Microsoft Teams
 parent: 通知チャネル
 nav_order: 2.5
-translated_from: 0f83cd0fc204c88de9b0a7708e9d1100ff8966c2
+translated_from: 745271bd6fa254e117784569f7599d25c5d5011c
 ---
 
 # Microsoft Teams
@@ -17,46 +17,59 @@ Workflows の Webhook による Teams チャネルへのカード
 
 ---
 
-## Webhook の作成
+## 用途
 
-Teams はチャネルの Workflows の Webhook で投稿します。
-
-1. Teams のチャネルで **...** > **Workflows** を開きます。
-2. **Post to a channel when a webhook request is received** を選び、名前を付け、チームとチャネルを確認します。
-3. 作成後にワークフローが表示する URL をコピーします。
+Microsoft Teams チャネルは、チームの 1 つのチャネル（例えば運用チームの General チャネル）にカードを投稿します。夜間のパッチ実行の失敗や、ボタン付きの承認依頼などです。AnsibleForms は Workflows の Webhook、つまり Teams がそのチャネル用に発行するシークレットのアドレスを通じて投稿するので、Teams が AnsibleForms にアクセスする必要はありません。
 
 ---
 
-## チャネル
+## Teams での Webhook の作成
 
-**接続 > 通知** で、**通知チャネルを追加** から種類 **Microsoft Teams** を選びます。**Webhook** ステップの項目は 1 つです。
+Webhook はチャネルのワークフローです。
 
-| 項目 | 意味 |
-|---|---|
-| Webhook | Workflows の Webhook の URL。 |
+1. Teams のチャネルで **...** を開き、**Workflows** を選びます。
+2. **Post to a channel when a webhook request is received** を選び、名前を付け、チームとチャネルを確認します。
+3. 作成後にワークフローが表示する URL をコピーします。
 
-このアドレスは、誰でもチャネルに投稿できるようにするシークレットです。暗号化して保存され、一度保存すると二度と表示されません。
+Teams のチャネルごとに専用のワークフローが必要です。2 つのチャネルなら、ワークフローを 2 つ、AnsibleForms のチャネルを 2 つ追加します。
 
-リポジトリや config seed では、チャネルは `type: teams` と `webhook_url: ${TEAMS_WEBHOOK}` です。[コードとして](../notifications/as-code.html)を参照してください。
+---
+
+## 追加
+
+**接続 > 通知** で **通知チャネルを追加** を押し、`ops-teams` などの名前を付けて種類 **Microsoft Teams** を選びます。**Webhook** ステップで尋ねるのは **Webhook** の 1 つだけで、コピーした URL を貼り付けます。
+
+このアドレスを知っている人は誰でもチャネルに投稿できるため、AnsibleForms はこれをシークレットとして扱います。暗号化して保存され、一度保存すると二度と表示されません。変更するには新しいものを貼り付けます。
 
 ---
 
 ## 投稿される内容
 
-太字のタイトル、本文、ボタンのある Adaptive Card です。
+各メッセージは、太字のタイトル、本文、その下のボタンを持つ Adaptive Card です。
 
-| 内容 | ボタン |
-|---|---|
-| [ジョブ通知](../notifications/jobs.html) | ジョブへのボタン 1 つ |
-| [承認依頼](../notifications/approvals.html) | **承認**、**却下**、**ジョブを開く**（7.12.0 から） |
-| 決まった段階 | 短いフォローアップ 1 通「Job 42: approved by maria at 10:42」、ジョブへのボタン付き（7.12.0 から） |
+- [ジョブ通知](../notifications/jobs.html)には、ジョブへのボタンが 1 つあります。
+- [承認依頼](../notifications/approvals.html)には、7.12.0 から **承認**、**却下**、**ジョブを開く** があります。承認と却下は、その選択を入れたジョブのレビューを AnsibleForms で開き、承認者は必要ならサインインした後、そこで確定します。Teams では、Microsoft が公開アドレスで呼び出すボットがなければカードの中で投票を受け付けられませんが、AnsibleForms はそのようなボットを必要としません。
+- 承認の段階が決まると、「Job 42: approved by maria at 10:42」のような短いフォローアップのカードが、ジョブへのボタン付きで届きます（7.12.0 から）。投稿したカードは変更できないため、チャネルはこのフォローアップで結果を知ります。
 
-**承認** と **却下** は、その選択を入れたジョブのレビューダイアログを AnsibleForms で開きます。投票はそこでのクリックです。**公開ルート URL** がなければ、メッセージにボタンは付きません。
+**公開ルート URL**（**システム > 全般** の **サーバー** タブ）がなければ、リンク先のアドレスがないため、カードにボタンは付きません。
 
-投稿したカードは後から変更できません。承認の結果はフォローアップで届きます。
+---
+
+## コードとして
+
+リポジトリや構成シードでは、Webhook は環境変数から取るので、git に置かれることはありません。
+
+```yaml
+controller_notifications:
+  - name: ops-teams
+    type: teams
+    webhook_url: ${TEAMS_WEBHOOK}
+```
+
+[コードとして](../notifications/as-code.html)を参照してください。
 
 ---
 
 ## テスト
 
-チャネルのページや行メニューの **テスト送信** は、チャネルにテストメッセージを投稿します。[チャネルのテスト](testing.html)を参照してください。
+チャネルのページや行メニューの **テスト送信** は、Teams のチャネルにテストカードを投稿します。テストは保存済みのチャネルを使うので、先に変更を保存してください。オフのチャネルでも動作し、失敗した場合はダイアログに理由が表示されます。

@@ -3,13 +3,13 @@ layout: default
 title: Microsoft 365
 parent: Canais de notificação
 nav_order: 1.5
-translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
+translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
 ---
 
 # Microsoft 365
 {: .no_toc }
 
-Enviar email através do Microsoft 365 com OAuth2 em vez de uma palavra-passe
+Email pelo Microsoft 365 com um registo de aplicação, sem palavra-passe
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,16 @@ Enviar email através do Microsoft 365 com OAuth2 em vez de uma palavra-passe
 
 ---
 
-## Porquê OAuth2
+## Porquê usá-lo
 
-A Microsoft desliga por predefinição no Exchange Online, no final de dezembro de 2026, o SMTP AUTH com utilizador e palavra-passe (basic auth), que deixa de funcionar para o envio de email a partir de aplicações como o AnsibleForms.
+A Microsoft desliga por predefinição no Exchange Online, no final de dezembro de 2026, o início de sessão SMTP com utilizador e palavra-passe (basic auth). A partir da 7.6.0 um canal de email pode enviar através do Microsoft 365 com um registo de aplicação: o canal indica uma credencial **Microsoft Entra ID** em vez de uma smtp. Os canais de email com uma credencial smtp continuam a enviar como antes.
 
-A partir da 7.6.0, um canal de email pode enviar através do Microsoft 365 com um registo de aplicação. Nomeia uma credencial **Microsoft Entra ID** em vez de uma smtp, e **Enviar através de** diz como envia:
+Há duas formas de enviar, escolhidas com **Enviar através de** no passo **Credenciais** do canal:
 
-| Enviar através de | Como envia | O que o Microsoft 365 precisa |
-|---|---|---|
-| **Microsoft Graph** (a predefinição) | HTTPS para o `sendMail` do Graph, como a caixa de correio do remetente, sem SMTP | A permissão de aplicação `Mail.Send`, ou o Exchange RBAC for Applications |
-| **SMTP (OAuth2)** | `smtp.office365.com`, porta 587 com STARTTLS, com sessão iniciada com um token em vez de uma palavra-passe | A permissão `SMTP.SendAsApp`, a aplicação no Exchange, o SMTP AUTH ligado para a caixa de correio |
+- **Microsoft Graph**, a predefinição, envia por HTTPS para o Microsoft Graph, sem SMTP. A aplicação precisa da permissão `Mail.Send`, que pode limitar à caixa de correio que envia. É a mais simples.
+- **SMTP (OAuth2)** envia através de `smtp.office365.com` na porta 587 com STARTTLS, iniciando sessão com um token em vez de uma palavra-passe. A aplicação precisa da permissão `SMTP.SendAsApp`, tem de estar registada no Exchange, e a caixa de correio precisa do SMTP AUTH ligado.
 
-O **Remetente** no passo **Remetente** é a caixa de correio em nome da qual o email é enviado. Os canais com uma credencial smtp continuam a enviar como antes, através do seu servidor de correio e do seu acesso.
+Em ambos os casos, o **Remetente** no passo **Remetente** é a caixa de correio em nome da qual o email é enviado, como `noreply@contoso.com`.
 
 ---
 
@@ -47,17 +45,17 @@ O token é mantido até cinco minutos antes de expirar; um segredo ou certificad
 
 ## Microsoft Graph
 
-O Graph envia com a permissão de aplicação `Mail.Send`, que deixa a aplicação enviar como qualquer caixa de correio, salvo se o Exchange a limitar a algumas caixas de correio, como mostra o segundo passo:
+O Graph envia com a permissão de aplicação `Mail.Send`, que deixa a aplicação enviar como qualquer caixa de correio, salvo se o Exchange a limitar:
 
 1. **API permissions > Add a permission > Microsoft Graph > Application permissions > Mail.Send**, depois **Grant admin consent**.
 2. Para limitar a aplicação à caixa de correio que envia, dê-lhe antes a permissão através do Exchange RBAC for Applications: remova `Mail.Send` do registo de aplicação e, no Exchange Online PowerShell:
 
 ```powershell
-# the ObjectId is the one of the Enterprise application (service principal), not of the app registration
+# o ObjectId é o da Enterprise application (service principal), não o do registo de aplicação
 New-ServicePrincipal -AppId <client-id> -ObjectId <enterprise-app-object-id> -DisplayName "AnsibleForms mail"
 New-ManagementScope -Name "AnsibleForms mail" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'noreply@contoso.com'"
 New-ManagementRoleAssignment -App <client-id> -Role "Application Mail.Send" -CustomResourceScope "AnsibleForms mail"
-# check: InScope is True for the sender, False for another mailbox
+# verificar: InScope é True para o remetente, False para outra caixa de correio
 Test-ServicePrincipalAuthorization -Identity <client-id> -Resource noreply@contoso.com
 ```
 
@@ -65,7 +63,7 @@ Test-ServicePrincipalAuthorization -Identity <client-id> -Resource noreply@conto
 
 ## SMTP (OAuth2)
 
-O SMTP com OAuth2 precisa de uma permissão do Exchange, da aplicação registada no Exchange, e do SMTP AUTH ligado para a caixa de correio que envia, em dois passos, no portal e no PowerShell:
+O SMTP com OAuth2 precisa de uma permissão do Exchange, da aplicação registada no Exchange, e do SMTP AUTH ligado para a caixa de correio que envia:
 
 1. No registo de aplicação, **API permissions > Add a permission > APIs my organization uses > Office 365 Exchange Online > Application permissions > SMTP.SendAsApp**, depois **Grant admin consent**: o SMTP não precisa de nenhuma permissão do Graph.
 2. No Exchange Online PowerShell, registe a aplicação no Exchange, dê-lhe a caixa de correio, e ligue o SMTP AUTH para essa caixa:
@@ -97,9 +95,9 @@ O início de sessão SSO usa sempre o client secret: com **Certificado** escolhi
 
 ## Quando a Microsoft recusa
 
-**Enviar teste** no canal diz em palavras simples o que falta, nunca o segredo, a chave nem o token:
+**Enviar teste** no canal diz em palavras simples o que falta, e nunca mostra o segredo, a chave nem o token. As causas habituais são:
 
-- a permissão `Mail.Send`, ou o seu consentimento de admin
-- uma caixa de correio do remetente fora do âmbito da aplicação (Exchange RBAC for Applications), ou uma caixa de correio que não existe
-- um client secret ou certificado errado ou expirado
-- o SMTP AUTH desligado para a caixa de correio, com **SMTP (OAuth2)**
+- falta a permissão `Mail.Send`, ou o seu consentimento de admin não foi dado;
+- a caixa de correio do remetente está fora do âmbito da aplicação (Exchange RBAC for Applications), ou não existe;
+- o client secret ou o certificado está errado ou expirado;
+- o SMTP AUTH está desligado para a caixa de correio, com **SMTP (OAuth2)**.

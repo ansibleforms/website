@@ -5,13 +5,13 @@ nav_order: 3
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
 ---
 
 # Powiadomienia o zadaniach
 {: .no_toc }
 
-Mail lub wiadomość na kanale, gdy zadanie się kończy lub coś się z nim dzieje
+Mail lub wiadomość, gdy zadanie się kończy lub coś się z nim dzieje
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,12 +19,9 @@ Mail lub wiadomość na kanale, gdy zadanie się kończy lub coś się z nim dzi
 
 ---
 
-## Kto i kiedy
+## Do czego służą
 
-Właściwość `notifications` formularza określa, kto i kiedy dowiaduje się o jego zadaniach:
-
-- **Kto**: `recipients`, czyli adresy e-mail, oraz `channels`, czyli nazwy [kanałów powiadomień](../notification-channels.html) (poczta, Slack, Microsoft Teams, Telegram, webhook). Wymagane jest co najmniej jedno z nich.
-- **Kiedy**: `onStatus`, gdy zadanie się kończy (`success`, `failed`, `aborted`, `warning` - zadanie, które [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention) - lub `any`), oraz `onEvent`, gdy coś dzieje się z zadaniem (`launch`, `relaunch`, `delete`, `approve`, `reject` lub `any`).
+Formularz może informować ludzi o przebiegu swoich zadań. Formularz nocnych łatek może na przykład milczeć, gdy wszystko idzie dobrze, a gdy tylko przebieg się nie powiedzie, opublikować wpis na kanale Teams zespołu operacyjnego i wysłać mu mail. Wszystko ustawia się w `notifications` formularza, więc każdy formularz sam decyduje, kto i kiedy się o tym dowie.
 
 ```yaml
 notifications:
@@ -34,10 +31,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## Kto się dowiaduje
+
+`recipients` to adresy e-mail: każdy dostaje mail. `channels` to nazwy [kanałów powiadomień](../notification-channels.html), które administrator dodał w **Połączenia > Powiadomienia**: Slack, Microsoft Teams, Telegram lub webhook, a każdy z nich dostaje krótką wiadomość z nazwą formularza, zadaniem i tym, co się stało, z linkiem do zadania. Formularz potrzebuje jednego z dwóch albo obu.
+
+W `channels` można też wskazać kanał pocztowy. Mail do `recipients` idzie wtedy przez ten serwer zamiast przez domyślny, co pasuje do formularza, którego maile muszą wychodzić przez określony przekaźnik.
+
+---
+
+## Kiedy jest wysyłane
+
+Kiedy, mówią dwie listy, a formularz potrzebuje co najmniej jednej z nich.
+
+`onStatus` działa, gdy zadanie się kończy:
+
+- `success`, `failed` lub `aborted`, wynik zadania;
+- `warning`, zadanie, które się zakończyło, ale [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (od 7.12.0), zadanie, które zakończyło się ze statusem success, warning lub failed i coś zmieniło na hoście; wiadomość wymienia zmienione hosty;
+- `any`, każde zakończenie.
+
+`onEvent` działa, gdy coś dzieje się z zadaniem po drodze:
+
+- `launch` i `relaunch`, gdy startuje lub startuje ponownie;
+- `approve` i `reject`, gdy zapada decyzja o jego zatwierdzeniu, oraz `timeout`, gdy zdecydował o nim limit czasu zatwierdzenia;
+- `delete`, gdy zadanie zostaje usunięte;
+- `any`, każde z nich.
+
+Formularz, który chce wiedzieć o każdej decyzji w swoich zatwierdzeniach oraz o niepowodzeniach, łączy obie listy:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## Gdy wiadomość nie może wyjść
+
+Nazwa kanału, który nie istnieje, albo wyłączony kanał czatu lub webhook jest pomijany, a dziennik serwera to odnotowuje. Wyłączony kanał pocztowy nie jest pomijany: mail idzie zamiast tego przez domyślny kanał pocztowy, co dziennik również odnotowuje. Wiadomość, której nie da się wysłać, trafia do dziennika i nigdy nie powoduje niepowodzenia zadania.
+
+Maile są budowane z szablonów HTML, które możesz zastąpić własnymi: zobacz [Szablony maili](#mail-templates).
+
+---
+
+## Szablony maili
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -45,19 +92,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## Jak używane są kanały
-
-Formularz wskazuje swoje kanały po nazwie, tutaj i w swoim [zatwierdzeniu](approvals.html):
-
-- Kanały czatu i webhook dostają krótką wiadomość (formularz, zadanie, co się stało) z linkiem do zadania.
-- Kanał **mail** na liście wysyła zwykły mail do `recipients` przez ten serwer zamiast domyślnego.
-- Nazwa, która nie istnieje, albo wyłączony kanał czatu lub webhook, jest pomijana i log to odnotowuje.
-- Wyłączony kanał **mail** nie jest pomijany: mail idzie przez domyślny kanał mail, a log to odnotowuje.
-
-Powiadomienie, którego nie da się wysłać, jest zapisywane w logu; nigdy nie powoduje niepowodzenia zadania.
 
 ---
 

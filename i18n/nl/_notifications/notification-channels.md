@@ -7,13 +7,13 @@ has_toc: false
 redirect_from:
   - /notification-channels/testing.html
 permalink: /notification-channels.html
-translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
+translated_from: a2689812e9677646aa2dec72f0703fc2077f2048
 ---
 
 # Meldingskanalen
 {: .no_toc }
 
-Verstuur goedkeuringsaanvragen en jobmeldingen per mail, naar Slack, Microsoft Teams, Telegram of een willekeurige webhook
+Mail, Slack, Teams, Telegram en webhooks: waar berichten heen gaan
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,57 +21,41 @@ Verstuur goedkeuringsaanvragen en jobmeldingen per mail, naar Slack, Microsoft T
 
 ---
 
-Voor beheerders: voeg de mailservers en chatkanalen toe waarnaar formulieren hun meldingen en goedkeuringen sturen.
+## Wat een kanaal is
+
+Een meldingskanaal is één plek waar AnsibleForms een bericht naartoe kan sturen: een mailserver, een Slack-kanaal, een Microsoft Teams-kanaal, een Telegram-chat of elk webadres dat JSON aanneemt. Een admin voegt de kanalen één keer toe, en formulieren noemen ze daarna in hun `notifications` en hun `approval` met `channels:`. Een nachtelijk patchformulier kan `ops-teams` noemen, en als de Teams-webhook verandert, wijzig je die op dat ene kanaal, niet in elk formulier.
+
+Een bericht dat niet verstuurd kan worden, wordt in de log geschreven. Het laat nooit de job of de goedkeuring mislukken waar het over ging.
 
 ---
 
-## In deze sectie
+## De typen
 
-| Pagina | Wat er aan bod komt |
-|---|---|
-| [Mail](notification-channels/mail.html) | Mailservers, de standaardserver, en hoe ze zich aanmelden |
-| [Microsoft 365](notification-channels/microsoft-365.html) | Mail via Microsoft 365 met OAuth2, vanaf 7.6.0 |
-| [Slack](notification-channels/slack.html) | De inkomende webhook van een kanaal in Slack |
-| [Microsoft Teams](notification-channels/teams.html) | De Workflows-webhook van een kanaal in Teams |
-| [Telegram](notification-channels/telegram.html) | Een bot die in een Telegram-chat post |
-| [Webhook](notification-channels/webhook.html) | Een JSON-verzoek naar een willekeurig HTTP-endpoint |
-| [Een kanaal testen](notification-channels/testing.html) | Test versturen, en wat het bewijst |
+Elk kanaal heeft één type, gekozen als je het maakt. Elk type heeft hier een eigen pagina:
 
+- [Mail](notification-channels/mail.html): mail via een SMTP-server, de meest gebruikte keuze voor goedkeuringsverzoeken.
+- [Microsoft 365](notification-channels/microsoft-365.html): mail via Microsoft 365 met een app-registratie in plaats van een wachtwoord, vanaf 7.6.0.
+- [Slack](notification-channels/slack.html): een bericht in een Slack-kanaal, via een inkomende webhook.
+- [Microsoft Teams](notification-channels/teams.html): een kaart in een Teams-kanaal, via een Workflows-webhook.
+- [Telegram](notification-channels/telegram.html): een bericht van een bot in een Telegram-chat.
+- [Webhook](notification-channels/webhook.html): een JSON-verzoek naar elk HTTP-endpoint, zoals een ticketsysteem, opgebouwd uit een template.
 
----
-
-## Hoe het werkt
-
-Een **meldingskanaal** is een plek waar meldingen naartoe gaan, toegevoegd onder **Verbindingen > Meldingen**. Elk kanaal heeft een van deze typen:
-
-| Type | Wat het verstuurt |
-|---|---|
-| Mail | Mail via een SMTP-server of Microsoft 365: goedkeuringsaanvragen en jobmeldingen. |
-| Slack | Een bericht in een Slack-kanaal, via zijn inkomende webhook, met een knop naar de job (en Goedkeuren en Afwijzen bij een goedkeuring). |
-| Microsoft Teams | Een kaart in een Teams-kanaal, via een Workflows-webhook, met een knop naar de job (en Goedkeuren en Afwijzen bij een goedkeuring). |
-| Telegram | Een bericht van een bot in een Telegram-chat, met een link naar de job. |
-| Webhook | Een JSON-verzoek naar een willekeurig HTTP-endpoint, opgebouwd uit een template. |
-
-Een formulier noemt zijn kanalen in zijn [meldingen](notifications/jobs.html) en zijn [goedkeuring](notifications/approvals.html), met `channels:`. Een melding die niet kan worden verstuurd, wordt in het log geschreven; ze laat nooit de job of de goedkeuring mislukken.
+Vanaf 7.12.0 bevat een goedkeuringsverzoek naar Slack, Teams, Telegram of per mail naast de link naar de job ook **Goedkeuren** en **Afwijzen**. Zie [Goedkeuringsverzoeken](notifications/approvals.html).
 
 ---
 
-## De pagina Meldingen
+## Een kanaal toevoegen
 
-De pagina onder **Verbindingen > Meldingen** toont elk kanaal met deze kolommen:
+Kanalen staan onder **Verbindingen > Meldingen**. De lijst toont van elk kanaal de naam, het type en de beschrijving; de standaardmailserver heeft een pilletje **Standaard** na zijn type.
 
-| Kolom | Betekenis |
-|---|---|
-| Ingeschakeld | Of er meldingen naartoe worden gestuurd, zie [Jobmeldingen](notifications/jobs.html#how-the-channels-are-used). |
-| Naam | Hoe formulieren ernaar verwijzen in `channels:`. |
-| Type | Mail, Slack, Microsoft Teams, Telegram of Webhook. Het standaardmailkanaal toont een pilletje **Standaard** na het type. |
-| Beschrijving | Waarvoor het kanaal dient. |
+**Meldingskanaal toevoegen** opent een dialoogvenster in stappen. Eerst het **Kanaal**: zijn naam, die formulieren in `channels:` schrijven, en een optionele beschrijving. Dan het **Type**, dat later niet meer kan veranderen. De volgende stappen hangen af van het type en worden op zijn pagina uitgelegd: een mailkanaal vraagt om zijn referentie en zijn afzender, een Slack- of Teams-kanaal om zijn webhook, een Telegram-kanaal om zijn bot, een webhook om zijn endpoint en zijn inhoud.
 
-**Meldingskanaal toevoegen** opent een dialoogvenster: **Kanaal** (naam en beschrijving), **Type**, en daarna de stappen van het gekozen type. Het type wordt ingesteld wanneer het kanaal wordt aangemaakt en blijft zo. Een rij opent de eigen pagina van het kanaal, met dezelfde stappen als tabbladen na **Details**, en rechtsboven **Test versturen**, **Verwijderen** en **Opslaan**. Het rijmenu biedt **Bewerken**, **Inschakelen** of **Uitschakelen** (afhankelijk van wat van toepassing is), **Als standaard instellen** (mail), **Test versturen** en **Verwijderen**.
+Eenmaal gemaakt opent een rij de eigen pagina van het kanaal, met dezelfde stappen als tabbladen na **Details**, en rechtsboven **Test versturen**, **Verwijderen** en **Opslaan**. Op **Details** zet de schakelaar **Ingeschakeld** het kanaal aan of uit; een uitgeschakeld kanaal wordt overgeslagen en de log meldt het. Een mailkanaal heeft daar ook de schakelaar **Standaard**. Beide worden geschreven door **Opslaan**. Het rijmenu biedt dezelfde acties: **Bewerken**, **Inschakelen** of **Uitschakelen**, **Als standaard instellen** voor mail, **Test versturen** en **Verwijderen**.
 
-Het tabblad **Details** van de pagina van een kanaal bevat de schakelaar **Ingeschakeld**, die meteen wordt opgeslagen, en voor mail de schakelaar **Standaard**, die met **Opslaan** wordt opgeslagen.
+---
 
-Een gebruiker die deze pagina's opent met `showConnectionsSettings` maar zonder de rol admin, kan geen referentie kiezen die alleen een admin mag noemen, zie [Wie een referentie mag wijzigen](credentials.html#who-may-change-a-credential). Als zo'n gebruiker wijzigt waarheen een kanaal verstuurt (de url van een webhook of de certificaatcontrole ervan, het adres van een Telegram Bot API), verliest het kanaal de referentie die het noemde, tenzij hij in dezelfde wijziging er een kiest.
+## Wie kanalen mag wijzigen
 
-Een kanaal dat in de [configuratie-seed](seed/) is gedeclareerd, is op deze pagina alleen-lezen, en kan nog steeds worden getest.
+Admins, en gebruikers met de rol-optie `showConnectionsSettings`. Zo'n gebruiker kan geen referentie kiezen die alleen een admin mag noemen (zie [Wie een referentie mag wijzigen](credentials.html#who-may-change-a-credential)). Als hij wijzigt waarheen een kanaal verstuurt, zoals het adres van een webhook of een Telegram Bot API-adres, verliest het kanaal de referentie die het noemde, tenzij hij in dezelfde wijziging er een kiest, zodat een token nooit ergens nieuw heen gaat zonder dat iemand ervoor kiest.
 
+Een kanaal dat in de [config seed](seed/) is gedeclareerd, is op deze pagina alleen-lezen en kan nog steeds worden getest. Kanalen kunnen ook in een repository staan; zie [Als code](notifications/as-code.html).

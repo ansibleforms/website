@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Notificacions
+title: Què s'envia
 nav_order: 1
 permalink: /notifications/
-translated_from: 88763d0ad478a07ded674cf26098f2d275df30e2
+translated_from: 967ee22691da03037f4922cfd4e1802f8f1ed961
 ---
 
-# Notificacions
+# Què s'envia
 {: .no_toc }
 
-Què diu AnsibleForms a qui, quan, i per on ho envia
+Cada missatge que envia AnsibleForms, quan i a qui
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,33 +17,26 @@ Què diu AnsibleForms a qui, quan, i per on ho envia
 
 ---
 
-## Què s'envia
+## Missatges sobre jobs
 
-AnsibleForms informa dels jobs de tres maneres: un correu o missatge de canal que demana un formulari, una sol·licitud d'aprovació, i el que es mostra a la mateixa aplicació.
+Un formulari pot explicar a la gent com van els seus jobs. Les seves notificacions envien novetats per correu, Slack, Microsoft Teams, Telegram o un webhook: quan un job acaba amb un estat donat, o quan li passa alguna cosa, com ara el seu llançament o la seva aprovació. Una execució nocturna de pegats que falla pot enviar un correu a l'equip d'operacions i publicar al seu canal de Teams, mentre que una que surt bé no diu res. Vegeu [Notificacions de jobs](jobs.html).
 
-| Què | Quan | A qui | Es defineix a |
-|---|---|---|---|
-| [Notificacions de jobs](jobs.html) | Un job acaba, o li passa alguna cosa (llançat, aprovat, eliminat...) | Els `recipients` i `channels` del formulari | Les `notifications` del formulari |
-| [Sol·licituds d'aprovació](approvals.html) | Un job espera una aprovació, a cada etapa; un breu seguiment quan l'etapa es decideix | Les `notifications` i `channels` de l'aprovació | L'`approval` del formulari |
-| [La campana](in-the-app.html#the-bell) | Alguna cosa t'espera: un job en pausa, una aprovació, un runner, un pull fallit | Tu, a la capçalera | Res: segueix els teus rols |
-| [Notificacions d'escriptori](in-the-app.html#desktop-notifications) | Un job que has llançat acaba, un job espera la teva aprovació | Tu, en aquest navegador | **Perfil > Preferències** |
+---
+
+## Sol·licituds d'aprovació
+
+Un job que necessita una aprovació la demana. L'`approval` del formulari indica les adreces de correu i els canals als quals es demana, per a cada etapa quan l'aprovació en té diverses, i cada etapa es demana quan comença. Des de la 7.12.0 el missatge porta **Aprova** i **Rebutja**, que obren la revisió del job a AnsibleForms amb aquesta opció preparada, així que un aprovador decideix en dos clics des d'un correu o un xat. Un cop decidida l'etapa, Slack i Teams reben un breu seguiment que diu qui l'ha decidit i quan, i el missatge de Telegram s'edita per dir-ho. Vegeu [Sol·licituds d'aprovació](approvals.html).
+
+---
+
+## A l'aplicació
+
+Alguns avisos no surten mai d'AnsibleForms. La campana de la capçalera compta el que t'espera, com ara un job pendent de la teva aprovació, un job en pausa o un pull d'un repositori que ha fallat; segueix els teus rols i no necessita cap ajust. Les notificacions d'escriptori apareixen al navegador quan acaba un job que has llançat o quan un job espera la teva aprovació; les actives a **Perfil > Preferències**. Vegeu [A l'aplicació](in-the-app.html).
 
 ---
 
 ## Per on s'envia
 
-Els correus i missatges de canal surten pels [canals de notificació](../notification-channels.html) que un admin afegeix a **Connexions > Notificacions**: servidors de correu, Microsoft 365, Slack, Microsoft Teams, Telegram i webhooks. Un formulari els anomena pel nom. També es poden guardar en un repositori o al config seed: vegeu [Com a codi](as-code.html).
+Els correus i els missatges de xat surten pels [canals de notificació](../notification-channels.html) que un admin afegeix a **Connexions > Notificacions**: servidors de correu, Microsoft 365, Slack, Microsoft Teams, Telegram i webhooks. Un formulari anomena un canal pel seu nom, així que el webhook o la contrasenya d'un canal es canvien en un sol lloc. Els canals també es poden guardar en un repositori o al config seed, tal com es descriu a [Com a codi](as-code.html).
 
-Una notificació que no es pot enviar s'escriu al registre; mai fa fallar un job ni una aprovació.
-
----
-
-## En aquesta secció
-
-| Pàgina | Què cobreix |
-|---|---|
-| [Canals de notificació](../notification-channels.html) | Els servidors de correu i canals de xat, una pàgina per tipus |
-| [Notificacions de jobs](jobs.html) | Les `notifications` d'un formulari: qui s'assabenta dels seus jobs, i quan |
-| [Sol·licituds d'aprovació](approvals.html) | Demanar una aprovació, Aprova i Rebutja des del missatge, el seguiment |
-| [A l'aplicació](in-the-app.html) | La campana i les notificacions d'escriptori |
-| [Com a codi](as-code.html) | Els canals en un repositori o al config seed |
+Un missatge que no es pot enviar s'escriu al registre. Mai fa fallar un job ni una aprovació.

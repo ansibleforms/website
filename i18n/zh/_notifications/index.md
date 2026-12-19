@@ -1,15 +1,15 @@
 ---
 layout: default
-title: 通知
+title: 发送什么
 nav_order: 1
 permalink: /notifications/
-translated_from: 88763d0ad478a07ded674cf26098f2d275df30e2
+translated_from: 967ee22691da03037f4922cfd4e1802f8f1ed961
 ---
 
-# 通知
+# 发送什么
 {: .no_toc }
 
-AnsibleForms 告诉谁什么、何时，以及发往哪里
+AnsibleForms 发送的每条消息：何时发送，发给谁
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,33 +17,26 @@ AnsibleForms 告诉谁什么、何时，以及发往哪里
 
 ---
 
-## 发送什么
+## 关于作业的消息
 
-AnsibleForms 通过三种方式告知作业情况：表单要求的邮件或频道消息、审批请求，以及应用本身显示的内容。
+表单可以告诉人们其作业的进展。它的通知通过邮件、Slack、Microsoft Teams、Telegram 或 Webhook 发送消息：在作业以某个状态结束时，或在作业发生某事时，例如启动或审批。夜间补丁运行失败时，可以给运维团队发邮件并在他们的 Teams 频道中发帖，而运行成功时则保持安静。见[作业通知](jobs.html)。
 
-| 内容 | 何时 | 发给谁 | 设置位置 |
-|---|---|---|---|
-| [作业通知](jobs.html) | 作业结束，或发生某事（启动、批准、删除...） | 表单的 `recipients` 和 `channels` | 表单的 `notifications` |
-| [审批请求](approvals.html) | 作业在每个阶段等待审批；阶段决定后有一条简短的后续消息 | 审批的 `notifications` 和 `channels` | 表单的 `approval` |
-| [铃铛](in-the-app.html#the-bell) | 有事等你处理：暂停的作业、审批、Runner、失败的拉取 | 你，在页头 | 无：跟随你的角色 |
-| [桌面通知](in-the-app.html#desktop-notifications) | 你启动的作业结束，作业等待你的审批 | 你，在此浏览器中 | **个人资料 > 偏好设置** |
+---
+
+## 审批请求
+
+需要审批的作业会请求审批。表单的 `approval` 指定要询问的邮件地址和通道，审批有多个阶段时按阶段分别指定，每个阶段在开始时发出请求。从 7.12.0 起，消息带有 **批准** 和 **拒绝**，它们会在 AnsibleForms 中打开作业的审核并选好该选项，因此审批人从邮件或聊天中点击两次即可决定。阶段决定后，Slack 和 Teams 会收到一条简短的后续消息，说明谁在何时做出了决定，Telegram 的消息则会被编辑以说明这一点。见[审批请求](approvals.html)。
+
+---
+
+## 应用内
+
+有些提醒从不离开 AnsibleForms。页头的铃铛统计等待您处理的事项，例如等待您审批的作业、已暂停的作业或失败的仓库拉取；它跟随您的角色，无需任何设置。当您启动的作业结束或有作业等待您审批时，桌面通知会在浏览器中弹出；您可以在 **个人资料 > 偏好设置** 中开启它们。见[应用内](in-the-app.html)。
 
 ---
 
 ## 发往哪里
 
-邮件和频道消息通过管理员在 **连接 > 通知** 下添加的[通知频道](../notification-channels.html)发送：邮件服务器、Microsoft 365、Slack、Microsoft Teams、Telegram 和 Webhook。表单按名称引用它们。它们也可以保存在仓库或 config seed 中：见[作为代码](as-code.html)。
+邮件和聊天消息通过管理员在 **连接 > 通知** 下添加的[通知通道](../notification-channels.html)发送：邮件服务器、Microsoft 365、Slack、Microsoft Teams、Telegram 和 Webhook。表单按名称引用通道，因此通道的 Webhook 或密码只需在一处修改。通道也可以保存在仓库或配置种子中，见[作为代码](as-code.html)。
 
-无法发送的通知会写入日志；它从不导致作业或审批失败。
-
----
-
-## 本部分内容
-
-| 页面 | 涵盖内容 |
-|---|---|
-| [通知频道](../notification-channels.html) | 邮件服务器和聊天频道，每种类型一页 |
-| [作业通知](jobs.html) | 表单的 `notifications`：谁、何时得知其作业 |
-| [审批请求](approvals.html) | 请求审批，从消息中批准和拒绝，后续消息 |
-| [应用内](in-the-app.html) | 铃铛和桌面通知 |
-| [作为代码](as-code.html) | 仓库或 config seed 中的频道 |
+无法发送的消息会写入日志。它从不导致作业或审批失败。

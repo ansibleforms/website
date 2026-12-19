@@ -2,7 +2,7 @@
 layout: default
 title: A l'aplicació
 nav_order: 5
-translated_from: 45f90308998e24f9f01e592208e67ae5d65511d7
+translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
 ---
 
 # A l'aplicació
@@ -18,40 +18,52 @@ La campana de la capçalera i les notificacions del teu escriptori
 
 ## La campana
 
-Des de la 7.12.0 la campana de la capçalera aplega el que t'espera, amb un comptador vermell del total.
+La campana de la capçalera aplega el que t'espera, perquè vegis d'un cop d'ull si alguna cosa et necessita. Des de la 7.11.0 mostra un comptador vermell de tot el que espera, i un clic obre un menú que només llista els tipus de coses que esperen, cadascun amb el seu comptador taronja. Un clic en una fila obre la pàgina on te n'ocupes.
 
-Un clic sempre obre el seu menú, que només mostra les files amb alguna cosa en espera, cadascuna amb un comptador taronja, en aquest ordre:
+Les files, en l'ordre en què les mostra el menú:
 
-| Fila | Compta | Visible per a | Un clic obre |
-|---|---|---|---|
-| **Feines en pausa** | Les tasques en pausa que veus a **En pausa**: totes per a un administrador o un rol amb `showAllJobLogs` o `manageAllJobs`, si no les teves. Una tasca multipas compta un cop, no els seus passos | Els usuaris que veuen la pàgina Tasques | **Tasques > En pausa** |
-| **Feines pendents d'aprovació** | Les tasques que esperen una aprovació que un dels teus rols pot donar, totes per a un administrador | Els usuaris que veuen la pàgina Tasques | **Tasques > Esperant aprovació** |
-| **Runners pendents d'aprovació** | Els [runners que han demanat unir-se](../runners/list.html#approving-a-runner) | Els rols amb `showSettings` o `showConnectionsSettings` | **Connexions > Runners** |
-| **Builders pendents d'aprovació** | Els [builders que han demanat unir-se](../rte/builder.html#joining-the-controller) | Els mateixos | **Connexions > Builders** |
-| **Repositoris amb un pull fallit** | Els [repositoris](../repositories/adding.html#the-repositories-page) l'últim pull dels quals ha fallat | Els mateixos | **Connexions > Repositoris** |
-| **Repositoris amb un push fallit** | Els repositoris l'últim push dels quals ha fallat | Els mateixos | **Connexions > Repositoris** |
+- **Feines en pausa**: jobs en pausa que esperen continuar. Obre **Tasques > En pausa**.
+- **Feines pendents d'aprovació**: jobs que esperen una aprovació que pots donar. Obre **Tasques > Esperant aprovació**.
+- **Runners pendents d'aprovació**: [runners](../runners/list.html#approving-a-runner) que han demanat unir-se. Obre **Connexions > Runners**.
+- **Builders pendents d'aprovació**: [builders](../rte/builder.html#joining-the-controller) que han demanat unir-se. Obre **Connexions > Builders**.
+- **Repositoris amb un pull fallit**: [repositoris](../repositories/adding.html#the-repositories-page) l'últim pull dels quals ha fallat. Obre **Connexions > Repositoris**.
+- **Repositoris amb un push fallit**: repositoris l'últim push dels quals ha fallat. Obre **Connexions > Repositoris**.
 
-L'etiqueta d'una fila segueix el seu comptador: **Feina en pausa** per a una, **Feines en pausa** per a més, i així a cada fila.
+Un admin compta els jobs de tots els usuaris, igual que un rol amb `showAllJobLogs` o `manageAllJobs`; qualsevol altre compta els seus. Un job multipas compta un cop, no cadascun dels seus passos. Les files de jobs es mostren als usuaris que veuen la pàgina Tasques; les de runners, builders i repositoris, als rols amb `showSettings` o `showConnectionsSettings`. L'etiqueta segueix el seu comptador, **Feina en pausa** per a un i **Feines en pausa** per a més.
 
-Una fila surt del menú tota sola quan se n'atén la causa: la tasca represa o avortada, la tasca, el runner o el builder aprovat o rebutjat, el pull o el push següent correcte. Els comptadors s'actualitzen en directe, sense recarregar.
+Una fila surt del menú tota sola quan se n'atén la causa: el job represo o avortat, el runner aprovat, el pull següent correcte. Els comptadors s'actualitzen en directe, sense recarregar. Si no hi ha res en espera, la campana no mostra cap comptador i el seu menú diu **Res pendent**.
 
-Si no hi ha res en espera, la campana no mostra cap comptador i el seu menú mostra una sola línia grisa amb una marca, **Res pendent**.
-
-Fins a la 7.11 la campana només comptava les tasques i els runners pendents d'aprovació, i obria la seva llista quan només n'esperava un dels dos.
+Fins a la 7.10, la campana només comptava els jobs i els runners pendents d'aprovació.
 
 ---
 
 ## Notificacions d'escriptori
 
-Les notificacions d'escriptori s'activen a **Perfil > Preferències**.
+Les notificacions d'escriptori apareixen a l'ordinador, fora del navegador, perquè sàpigues com van els teus jobs mentre treballes en una altra cosa. Les actives per a aquest navegador a **Perfil > Preferències**, a la pestanya **Notificacions** (des de la 7.3.0).
 
-A partir de la 7.3.0, la pestanya **Notificacions** activa les notificacions d'escriptori en aquest navegador, per als usuaris el rol dels quals defineix `showJobs`.
+### Què en genera una
 
-El navegador demana permís la primera vegada. Quan bloqueja les notificacions per al lloc, l'interruptor es queda desactivat i explica com permetre-les, i un lloc amb `http` sense xifrar no les pot mostrar de cap manera. Un cop activades, arriba una notificació:
+- **Acaba un job que has llançat**: el formulari, com ha anat i quant ha trigat.
+- **Un job espera la teva aprovació**: el formulari, el número del job i qui l'ha llançat.
 
-| Quan | Què diu | Un clic a sobre |
-|---|---|---|
-| Acaba una tasca que has llançat tu | El formulari i el seu resultat, com ara *Patch Linux servers: Correctes*, amb el número de la tasca i la durada | Porta la pestanya al davant, sobre aquella tasca |
-| Una tasca espera la teva aprovació | El formulari, el número de la tasca i qui l'ha llançada, amb els botons **Aprova** i **Rebutja** | Obre les tasques pendents d'aprovació |
+Un clic a la primera obre aquell job; un clic a la segona obre els jobs pendents d'aprovació.
 
-Els botons **Aprova** i **Rebutja** es mostren a Chrome i Edge; Firefox i Safari mostren la notificació sense ells, i el mateix passa amb un lloc amb un certificat autosignat, ja que els botons necessiten un service worker. Les notificacions només arriben mentre hi ha una pestanya d'AnsibleForms oberta, encara que sigui en segon pla: no s'envia res un cop tancades totes les pestanyes. Cadascuna es mostra un sol cop, per moltes pestanyes que hi hagi obertes, i els passos d'una tasca multipas i la tasca que estàs mirant no en generen.
+### Abans de començar
+
+- El teu rol t'ha de permetre veure jobs (`showJobs`).
+- El navegador demana permís la primera vegada; permet-ho.
+- Si el navegador bloqueja el lloc, l'interruptor es queda desactivat i explica com permetre-ho.
+- El lloc ha d'estar en `https`: amb `http` sense xifrar no es poden mostrar notificacions.
+
+### Aprova i Rebutja a la notificació
+
+- Chrome i Edge mostren els botons **Aprova** i **Rebutja** en una notificació d'aprovació.
+- Firefox i Safari mostren la notificació sense ells.
+- Un lloc amb un certificat autosignat tampoc no mostra botons.
+
+### Quan arriben
+
+- Només mentre hi ha una pestanya d'AnsibleForms oberta, encara que sigui en segon pla.
+- Un sol cop, per moltes pestanyes que hi hagi obertes.
+- No per als passos d'un job multipas, només per al job mateix.
+- No per al job que estàs mirant.

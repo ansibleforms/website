@@ -3,7 +3,7 @@ layout: default
 title: Microsoft Teams
 parent: Canals de notificació
 nav_order: 2.5
-translated_from: 0f83cd0fc204c88de9b0a7708e9d1100ff8966c2
+translated_from: 745271bd6fa254e117784569f7599d25c5d5011c
 ---
 
 # Microsoft Teams
@@ -17,46 +17,59 @@ Una targeta en un canal de Teams, mitjançant un webhook de Workflows
 
 ---
 
-## Crear el webhook
+## Per a què serveix
 
-Teams publica mitjançant un webhook de Workflows del canal:
-
-1. A Teams, al canal, obriu **...** > **Workflows**.
-2. Trieu **Post to a channel when a webhook request is received**, poseu-li nom i confirmeu l'equip i el canal.
-3. Copieu la URL que mostra el workflow un cop creat.
+Un canal de Microsoft Teams publica targetes en un canal d'un equip, per exemple el canal General de l'equip d'Operacions: una execució nocturna de pegats que falla, o una sol·licitud d'aprovació amb botons. AnsibleForms publica mitjançant un webhook de Workflows, una adreça secreta que Teams et dona per a aquest canal, així que Teams mai no necessita arribar a AnsibleForms.
 
 ---
 
-## El canal
+## Crear el webhook a Teams
 
-A **Connexions > Notificacions**, **Afegeix un canal de notificació** amb el tipus **Microsoft Teams**. El seu pas **Webhook** té un camp:
+El webhook és un workflow del canal:
 
-| Camp | Significat |
-|---|---|
-| Webhook | La URL del webhook de Workflows. |
+1. A Teams, al canal, obre **...** i tria **Workflows**.
+2. Tria **Post to a channel when a webhook request is received**, posa-li un nom i confirma l'equip i el canal.
+3. Copia la URL que mostra el workflow un cop creat.
 
-L'adreça és el secret que permet a qualsevol publicar al canal: es desa xifrada i no es torna a mostrar un cop desada.
+Cada canal de Teams necessita el seu propi workflow: per a dos canals, afegeix dos workflows i dos canals a AnsibleForms.
 
-En un repositori o al config seed, el canal és `type: teams` amb `webhook_url: ${TEAMS_WEBHOOK}`; vegeu [Com a codi](../notifications/as-code.html).
+---
+
+## Afegir-lo
+
+A **Connexions > Notificacions**, **Afegeix un canal de notificació**, posa-li un nom com ara `ops-teams` i tria el tipus **Microsoft Teams**. El pas **Webhook** demana una sola cosa, el **Webhook**: enganxa-hi la URL que has copiat.
+
+Qualsevol que tingui aquesta adreça pot publicar al teu canal, així que AnsibleForms la tracta com un secret: es desa xifrada i no es torna a mostrar un cop desada. Per canviar-la, enganxa'n una de nova.
 
 ---
 
 ## Què publica
 
-Una Adaptive Card amb el títol en negreta, el text i botons:
+Cada missatge és una Adaptive Card amb el títol en negreta, el text i botons a sota:
 
-| Què | Botons |
-|---|---|
-| Una [notificació de job](../notifications/jobs.html) | Un cap al job |
-| Una [sol·licitud d'aprovació](../notifications/approvals.html) | **Aprova**, **Rebutja** i **Obre el job** (des de 7.12.0) |
-| Una etapa decidida | Un breu seguiment, "Job 42: approved by maria at 10:42", amb un botó cap al job (des de 7.12.0) |
+- Una [notificació de job](../notifications/jobs.html) té un botó, cap al job.
+- Una [sol·licitud d'aprovació](../notifications/approvals.html) té, des de la 7.12.0, **Aprova**, **Rebutja** i **Obre la tasca**. Aprova i Rebutja obren la revisió del job a AnsibleForms amb aquesta opció preparada; l'aprovador encara ho confirma allà, després d'iniciar la sessió si cal. Teams no pot recollir un vot dins de la mateixa targeta sense un bot al qual Microsoft truqui en una adreça pública, cosa que AnsibleForms no necessita.
+- Quan es decideix una etapa d'aprovació, arriba una breu targeta de seguiment, com ara "Job 42: approved by maria at 10:42", amb un botó cap al job (des de la 7.12.0). Una targeta publicada no es pot canviar, així que el seguiment és com el canal s'assabenta del resultat.
 
-**Aprova** i **Rebutja** obren el diàleg de revisió del job a AnsibleForms amb aquesta opció; el vot encara és un clic allà. Sense **URL arrel pública** els missatges no porten botons.
+Sense **URL arrel pública** (**Sistema > General**, pestanya **Servidor**) les targetes no porten botons, ja que no hi ha cap adreça a la qual enllaçar.
 
-Una targeta publicada ja no es pot canviar: el que ha passat amb una aprovació arriba com a seguiment.
+---
+
+## Com a codi
+
+En un repositori o al config seed, el webhook ve d'una variable d'entorn, així que mai no és a git:
+
+```yaml
+controller_notifications:
+  - name: ops-teams
+    type: teams
+    webhook_url: ${TEAMS_WEBHOOK}
+```
+
+Vegeu [Com a codi](../notifications/as-code.html).
 
 ---
 
 ## Provar
 
-**Envia una prova**, a la pàgina del canal o al menú de la fila, publica un missatge de prova al canal: vegeu [Provar un canal](testing.html).
+**Envia una prova**, a la pàgina del canal o al menú de la fila, publica una targeta de prova al canal de Teams. La prova fa servir el canal tal com està desat, així que desa primer els canvis, i funciona en un canal desactivat. Si falla, el diàleg diu per què.

@@ -3,13 +3,13 @@ layout: default
 title: Microsoft 365
 parent: Canales de notificación
 nav_order: 1.5
-translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
+translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
 ---
 
 # Microsoft 365
 {: .no_toc }
 
-Enviar correo a través de Microsoft 365 con OAuth2 en lugar de una contraseña
+Correo por Microsoft 365 con un registro de aplicación, sin contraseña
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,16 @@ Enviar correo a través de Microsoft 365 con OAuth2 en lugar de una contraseña
 
 ---
 
-## Por qué OAuth2
+## Por qué usarlo
 
-Microsoft desactiva por defecto SMTP AUTH con usuario y contraseña (basic auth) en Exchange Online a finales de diciembre de 2026.
+Microsoft desactiva por defecto el inicio de sesión SMTP con usuario y contraseña (basic auth) en Exchange Online a finales de diciembre de 2026. Desde la 7.6.0 un canal de correo puede enviar a través de Microsoft 365 con un registro de aplicación en su lugar: el canal nombra una credencial **Microsoft Entra ID** en lugar de una smtp. Los canales de correo con una credencial smtp siguen enviando como antes.
 
-Desde la 7.6.0 un canal de correo puede enviar a través de Microsoft 365 con un registro de aplicación. Nombra una credencial **Microsoft Entra ID** en lugar de una smtp, y **Enviar a través de** indica cómo envía:
+Hay dos formas de enviar, que se eligen con **Enviar a través de** en el paso **Credenciales** del canal:
 
-| Enviar a través de | Cómo envía | Qué necesita Microsoft 365 |
-|---|---|---|
-| **Microsoft Graph** (el predeterminado) | HTTPS al `sendMail` de Graph, como el buzón remitente, sin SMTP | El permiso de aplicación `Mail.Send`, o Exchange RBAC for Applications |
-| **SMTP (OAuth2)** | `smtp.office365.com`, puerto 587 con STARTTLS, con inicio de sesión mediante un token en lugar de una contraseña | El permiso `SMTP.SendAsApp`, la aplicación en Exchange, SMTP AUTH activado para el buzón |
+- **Microsoft Graph**, la predeterminada, envía por HTTPS a Microsoft Graph, sin SMTP. La aplicación necesita el permiso `Mail.Send`, que puedes limitar al buzón remitente. Es la más sencilla.
+- **SMTP (OAuth2)** envía a través de `smtp.office365.com` en el puerto 587 con STARTTLS, iniciando sesión con un token en lugar de una contraseña. La aplicación necesita el permiso `SMTP.SendAsApp`, debe estar registrada en Exchange, y el buzón necesita SMTP AUTH activado.
 
-**Correo de** en el paso **Remitente** es el buzón como el que se envía el correo. Los canales con una credencial smtp envían como antes.
+En ambos casos, **Correo de** en el paso **Remitente** es el buzón como el que se envía el correo, como `noreply@contoso.com`.
 
 ---
 
@@ -47,7 +45,7 @@ El token se conserva hasta cinco minutos antes de que caduque; un secreto o un c
 
 ## Microsoft Graph
 
-Graph usa el permiso de aplicación `Mail.Send`, con el que la aplicación envía como cualquier buzón salvo que Exchange lo limite:
+Graph envía con el permiso de aplicación `Mail.Send`, con el que la aplicación puede enviar como cualquier buzón salvo que Exchange lo limite:
 
 1. **API permissions > Add a permission > Microsoft Graph > Application permissions > Mail.Send**, y después **Grant admin consent**.
 2. Para limitar la aplicación al buzón remitente, dale el permiso mediante Exchange RBAC for Applications en su lugar: quita `Mail.Send` del registro de aplicación y, en Exchange Online PowerShell:
@@ -97,9 +95,9 @@ El inicio de sesión SSO siempre usa el secreto de cliente: con **Certificado** 
 
 ## Cuando Microsoft rechaza
 
-**Enviar prueba** en el canal dice con palabras claras lo que falta, nunca el secreto, la clave ni el token:
+**Enviar prueba** en el canal dice con palabras claras qué falta, y nunca muestra el secreto, la clave ni el token. Las causas habituales son:
 
-- el permiso `Mail.Send`, o su consentimiento de administrador
-- un buzón remitente fuera del ámbito de la aplicación (Exchange RBAC for Applications), o un buzón que no existe
-- un secreto de cliente o un certificado incorrecto o caducado
-- SMTP AUTH desactivado para el buzón, con **SMTP (OAuth2)**
+- falta el permiso `Mail.Send`, o no se concedió su consentimiento de administrador;
+- el buzón remitente está fuera del ámbito de la aplicación (Exchange RBAC for Applications), o no existe;
+- el secreto de cliente o el certificado es incorrecto o ha caducado;
+- SMTP AUTH está desactivado para el buzón, con **SMTP (OAuth2)**.

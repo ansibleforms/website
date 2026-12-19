@@ -5,13 +5,13 @@ nav_order: 3
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
 ---
 
 # Notificaciones de jobs
 {: .no_toc }
 
-Un correo o mensaje de canal cuando un job termina o le pasa algo
+Un correo o un mensaje cuando un trabajo termina o le pasa algo
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,12 +19,9 @@ Un correo o mensaje de canal cuando un job termina o le pasa algo
 
 ---
 
-## Quién y cuándo
+## Para qué sirven
 
-Las `notifications` de un formulario indican quién se entera de sus trabajos, y cuándo:
-
-- **Quién**: `recipients`, direcciones de correo, y `channels`, los nombres de [canales de notificación](../notification-channels.html) (correo, Slack, Microsoft Teams, Telegram, un webhook). Se requiere al menos uno de los dos.
-- **Cuándo**: `onStatus`, cuando un trabajo termina (`success`, `failed`, `aborted`, `warning` - un trabajo que [requiere atención](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), y `onEvent`, cuando le ocurre algo a un trabajo (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
+Un formulario puede contar a la gente cómo van sus trabajos. Un formulario de parches nocturnos, por ejemplo, puede no decir nada cuando todo va bien y publicar en el canal de Teams del equipo de operaciones, y enviarles un correo, en cuanto una ejecución falla. Todo se define en las `notifications` del formulario, así que cada formulario decide por sí mismo quién se entera y cuándo.
 
 ```yaml
 notifications:
@@ -34,10 +31,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## Quién se entera
+
+`recipients` son direcciones de correo: cada una recibe un correo. `channels` son los nombres de [canales de notificación](../notification-channels.html) que un admin añadió en **Conexiones > Notificaciones**: Slack, Microsoft Teams, Telegram o un webhook, y cada uno recibe un mensaje corto que nombra el formulario, el trabajo y lo que pasó, con un enlace al trabajo. Un formulario necesita una de las dos listas, o ambas.
+
+En `channels` también se puede nombrar un canal de correo. El correo a los `recipients` sale entonces por ese servidor en lugar del predeterminado, lo que conviene a un formulario cuyos correos deben salir por un relay concreto.
+
+---
+
+## Cuándo se envía
+
+Dos listas dicen cuándo, y un formulario necesita al menos una de ellas.
+
+`onStatus` se dispara cuando termina un trabajo:
+
+- `success`, `failed` o `aborted`, el resultado del trabajo;
+- `warning`, un trabajo que terminó pero [requiere atención](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (desde la 7.12.0), un trabajo que terminó en éxito, aviso o fallo y cambió algo en un host; el mensaje nombra los hosts que cambió;
+- `any`, cualquier final.
+
+`onEvent` se dispara cuando le pasa algo a un trabajo por el camino:
+
+- `launch` y `relaunch`, cuando empieza o vuelve a empezar;
+- `approve` y `reject`, cuando se decide su aprobación, y `timeout`, cuando la decidió el tiempo de espera de la aprobación;
+- `delete`, cuando se elimina el trabajo;
+- `any`, cualquiera de ellos.
+
+Un formulario que quiere enterarse de cada decisión sobre sus aprobaciones, y de los fallos, combina las dos:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## Cuando un mensaje no puede salir
+
+Un nombre de canal que no existe, o un canal de chat o webhook desactivado, se omite, y el registro del servidor lo indica. Un canal de correo desactivado no se omite: el correo sale en su lugar por el canal de correo predeterminado, y el registro también lo indica. Un mensaje que no se puede enviar se escribe en el registro y nunca hace fallar el trabajo.
+
+Los correos se construyen a partir de plantillas HTML que puedes sustituir por las tuyas: consulta [Plantillas de correo](#mail-templates).
+
+---
+
+## Plantillas de correo
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -45,19 +92,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## Cómo se usan los canales
-
-Un formulario nombra sus canales por su nombre, aquí y en su [aprobación](approvals.html):
-
-- Los canales de chat y webhook reciben un mensaje corto (el formulario, el job, qué pasó) con un enlace al job.
-- Un canal de **correo** de la lista envía el correo habitual a `recipients` por ese servidor en lugar del predeterminado.
-- Un nombre que no existe, o un canal de chat o webhook desactivado, se omite y el registro lo indica.
-- Un canal de **correo** desactivado no se omite: el correo sale por el canal de correo predeterminado, y el registro lo indica.
-
-Una notificación que no se puede enviar se escribe en el registro; nunca hace fallar el job.
 
 ---
 

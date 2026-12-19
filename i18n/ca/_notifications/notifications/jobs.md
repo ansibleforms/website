@@ -5,13 +5,13 @@ nav_order: 3
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
 ---
 
 # Notificacions de jobs
 {: .no_toc }
 
-Un correu o missatge de canal quan un job acaba o li passa alguna cosa
+Un correu o un missatge quan un job acaba o li passa alguna cosa
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,12 +19,9 @@ Un correu o missatge de canal quan un job acaba o li passa alguna cosa
 
 ---
 
-## Qui i quan
+## Per a què serveixen
 
-Les `notifications` d'un formulari indiquen qui s'assabenta de les seves tasques, i quan:
-
-- **Qui**: `recipients`, adreces de correu electrònic, i `channels`, els noms dels [canals de notificació](../notification-channels.html) (correu, Slack, Microsoft Teams, Telegram, un webhook). Cal com a mínim un dels dos.
-- **Quan**: `onStatus`, quan una tasca acaba (`success`, `failed`, `aborted`, `warning` - una tasca que [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), i `onEvent`, quan li passa alguna cosa a una tasca (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
+Un formulari pot explicar a la gent com van els seus jobs. Un formulari de pegats nocturns, per exemple, pot no dir res quan tot va bé i publicar al canal de Teams de l'equip d'operacions, i enviar-los un correu, tan aviat com una execució falla. Tot es defineix a les `notifications` del formulari, així que cada formulari decideix per si mateix qui se n'assabenta i quan.
 
 ```yaml
 notifications:
@@ -34,10 +31,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## Qui se n'assabenta
+
+`recipients` són adreces de correu: cadascuna rep un correu. `channels` són els noms dels [canals de notificació](../notification-channels.html) que un admin ha afegit a **Connexions > Notificacions**: Slack, Microsoft Teams, Telegram o un webhook, cadascun dels quals rep un missatge curt que indica el formulari, el job i què ha passat, amb un enllaç al job. Un formulari necessita un dels dos, o tots dos.
+
+També es pot anomenar un canal de correu a `channels`. Llavors el correu als `recipients` surt per aquest servidor en lloc del predeterminat, cosa que va bé a un formulari els correus del qual han de sortir per un relay concret.
+
+---
+
+## Quan s'envia
+
+Dues llistes indiquen quan, i un formulari en necessita com a mínim una.
+
+`onStatus` es dispara quan acaba un job:
+
+- `success`, `failed` o `aborted`, el resultat del job;
+- `warning`, un job que ha acabat però [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (des de la 7.12.0), un job que ha acabat amb success, warning o failed i ha canviat alguna cosa en un host; el missatge indica els hosts que ha canviat;
+- `any`, qualsevol final.
+
+`onEvent` es dispara quan li passa alguna cosa a un job pel camí:
+
+- `launch` i `relaunch`, quan comença o torna a començar;
+- `approve` i `reject`, quan es decideix la seva aprovació, i `timeout`, quan l'ha decidida el temps d'espera de l'aprovació;
+- `delete`, quan s'elimina el job;
+- `any`, qualsevol d'aquests.
+
+Un formulari que vol saber cada decisió sobre les seves aprovacions, i les fallades, combina totes dues:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## Quan un missatge no pot sortir
+
+Un nom de canal que no existeix, o un canal de xat o webhook desactivat, s'omet, i el registre del servidor ho diu. Un canal de correu desactivat no s'omet: el correu surt pel canal de correu predeterminat, i el registre també ho diu. Un missatge que no es pot enviar s'escriu al registre i mai fa fallar el job.
+
+Els correus es construeixen amb plantilles HTML que pots substituir per les teves: vegeu [Plantilles de correu](#mail-templates).
+
+---
+
+## Plantilles de correu
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -45,19 +92,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## Com s'usen els canals
-
-Un formulari anomena els seus canals pel nom, aquí i a la seva [aprovació](approvals.html):
-
-- Els canals de xat i webhook reben un missatge curt (el formulari, el job, què ha passat) amb un enllaç al job.
-- Un canal de **correu** de la llista envia el correu habitual a `recipients` per aquest servidor en lloc del predeterminat.
-- Un nom que no existeix, o un canal de xat o webhook desactivat, s'omet i el registre ho indica.
-- Un canal de **correu** desactivat no s'omet: el correu surt pel canal de correu predeterminat, i el registre ho indica.
-
-Una notificació que no es pot enviar s'escriu al registre; mai fa fallar el job.
 
 ---
 

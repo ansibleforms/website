@@ -3,13 +3,13 @@ layout: default
 title: Microsoft 365
 parent: Meldingskanalen
 nav_order: 1.5
-translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
+translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
 ---
 
 # Microsoft 365
 {: .no_toc }
 
-Mail via Microsoft 365 versturen met OAuth2 in plaats van een wachtwoord
+Mail via Microsoft 365 met een app-registratie, zonder wachtwoord
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,16 @@ Mail via Microsoft 365 versturen met OAuth2 in plaats van een wachtwoord
 
 ---
 
-## Waarom OAuth2
+## Waarom het gebruiken
 
-Microsoft schakelt SMTP AUTH met gebruiker en wachtwoord (basic auth) in Exchange Online eind december 2026 standaard uit.
+Microsoft schakelt de SMTP-aanmelding met gebruiker en wachtwoord (basic auth) in Exchange Online eind december 2026 standaard uit. Vanaf 7.6.0 kan een mailkanaal in plaats daarvan via Microsoft 365 versturen met een app-registratie: het kanaal noemt een **Microsoft Entra ID**-referentie in plaats van een smtp-referentie. Mailkanalen met een smtp-referentie blijven versturen zoals voorheen.
 
-Vanaf 7.6.0 kan een mailkanaal in plaats daarvan via Microsoft 365 versturen met een app-registratie. Het noemt een **Microsoft Entra ID**-referentie in plaats van een smtp-referentie, en **Verzenden via** zegt hoe het verstuurt:
+Er zijn twee manieren om te versturen, gekozen met **Verzenden via** in de stap **Referenties** van het kanaal:
 
-| Verzenden via | Hoe het verstuurt | Wat Microsoft 365 nodig heeft |
-|---|---|---|
-| **Microsoft Graph** (de standaard) | HTTPS naar `sendMail` van Graph, namens de afzendermailbox, zonder SMTP | De applicatiemachtiging `Mail.Send`, of Exchange RBAC for Applications |
-| **SMTP (OAuth2)** | `smtp.office365.com`, poort 587 met STARTTLS, aangemeld met een token in plaats van een wachtwoord | De machtiging `SMTP.SendAsApp`, de app in Exchange, SMTP AUTH aan voor de mailbox |
+- **Microsoft Graph**, de standaard, verstuurt via HTTPS naar Microsoft Graph, zonder SMTP. De app heeft de machtiging `Mail.Send` nodig, die je tot de afzendermailbox kunt beperken. Dit is de eenvoudigste.
+- **SMTP (OAuth2)** verstuurt via `smtp.office365.com` op poort 587 met STARTTLS, en meldt zich aan met een token in plaats van een wachtwoord. De app heeft de machtiging `SMTP.SendAsApp` nodig, moet in Exchange geregistreerd zijn, en de mailbox heeft SMTP AUTH aan nodig.
 
-**Mail afzender** in de stap **Afzender** is de mailbox waarnamens de mail vertrekt. Kanalen met een smtp-referentie werken zoals voorheen.
+In beide gevallen is **Mail afzender** in de stap **Afzender** de mailbox waarnamens de mail wordt verstuurd, zoals `noreply@contoso.com`.
 
 ---
 
@@ -38,7 +36,7 @@ Beide manieren beginnen met een app-registratie in het Microsoft Entra-beheercen
 
 1. **App registrations > New registration**, single tenant. Noteer de **Application (client) ID** en de **Directory (tenant) ID**.
 2. **Certificates & secrets**: een nieuw clientgeheim (kopieer de *Value*, niet de ID), of een certificaat, zie [Een certificaat in plaats van een geheim](#a-certificate-instead-of-a-secret).
-3. In AnsibleForms, onder **Verbindingen > Inloggegevens**, een referentie van het type **Microsoft Entra ID** met de **Tenant ID** en de **Client ID**, en **Aanmelden met** op **Geheim** (dan de waarde van het geheim als **Client secret**) of **Certificaat**.
+3. In AnsibleForms, onder **Verbindingen > Referenties**, een referentie van het type **Microsoft Entra ID** met de **Tenant ID** en de **Client ID**, en **Aanmelden met** op **Geheim** (dan de waarde van het geheim als **Client secret**) of **Certificaat**.
 4. Kies op het mailkanaal die referentie en de optie bij **Verzenden via**.
 
 Het token wordt bewaard tot vijf minuten voordat het verloopt; een gewijzigd geheim of certificaat krijgt een nieuw token. Een nationale cloud stelt [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) in voor het token en [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) voor Graph.
@@ -80,26 +78,26 @@ Set-CASMailbox -Identity noreply@contoso.com -SmtpClientAuthenticationDisabled $
 
 ## Een certificaat in plaats van een geheim
 
-Een Entra ID-referentie kan zich aanmelden met een certificaat in plaats van haar clientgeheim, alleen voor mail:
+Een Entra ID-referentie kan zich met een certificaat aanmelden in plaats van met haar clientgeheim, alleen voor mail:
 
-1. Maak een certificaat en de sleutel ervan, bijvoorbeeld:
+1. Maak een certificaat en zijn sleutel, bijvoorbeeld:
 
    ```bash
    openssl req -x509 -newkey rsa:2048 -nodes -days 730 -subj "/CN=AnsibleForms mail" -keyout ansibleforms-mail.key -out ansibleforms-mail.pem
    ```
 
 2. Upload het certificaat (`ansibleforms-mail.pem`) naar de app-registratie, onder **Certificates & secrets > Certificates**.
-3. Zet op de referentie **Aanmelden met** op **Certificaat** en plak het **Certificaat** en de privésleutel ervan, de **Clientsleutel** (PEM, RSA, zonder wachtwoordzin). Beide worden gecontroleerd bij **Opslaan**; de sleutel wordt versleuteld opgeslagen en nooit meer getoond.
+3. Zet op de referentie **Aanmelden met** op **Certificaat** en plak het **Certificaat** en zijn privésleutel, de **Clientsleutel** (PEM, RSA, zonder wachtwoordzin). Beide worden gecontroleerd bij **Opslaan**; de sleutel wordt versleuteld opgeslagen en nooit meer getoond.
 
-De SSO-aanmelding gebruikt altijd het client secret: met **Certificaat** gekozen toont de referentie daarvoor een optioneel **Client secret**, zodat één referentie zowel aanmelding als mail kan bedienen. In de [configuratie-seed](../seed/) draagt een `entraid`-referentie het certificaat in `client_cert` en de sleutel in `client_key`, en het mailkanaal neemt `send_through: graph` of `send_through: smtp`.
+De SSO-aanmelding gebruikt altijd het clientgeheim: met **Certificaat** gekozen toont de referentie daarvoor een optioneel **Client secret**, zodat één referentie zowel voor aanmelding als voor mail kan dienen. In de [config seed](../seed/) bevat een `entraid`-referentie het certificaat in `client_cert` en de sleutel in `client_key`, en neemt het mailkanaal `send_through: graph` of `send_through: smtp`.
 
 ---
 
-## Wanneer Microsoft weigert
+## Als Microsoft weigert
 
-**Test versturen** op het kanaal zegt in gewone woorden wat er ontbreekt, nooit het geheim, de sleutel of het token:
+**Test versturen** op het kanaal zegt in gewone woorden wat er ontbreekt, en toont nooit het geheim, de sleutel of het token. De gebruikelijke oorzaken zijn:
 
-- de machtiging `Mail.Send`, of de beheerderstoestemming ervoor
-- een afzendermailbox buiten het bereik van de app (Exchange RBAC for Applications), of een mailbox die niet bestaat
-- een verkeerd of verlopen clientgeheim of certificaat
-- SMTP AUTH uitgeschakeld voor de mailbox, met **SMTP (OAuth2)**
+- de machtiging `Mail.Send` ontbreekt, of de admin consent ervoor is niet verleend;
+- de afzendermailbox valt buiten het bereik van de app (Exchange RBAC for Applications), of bestaat niet;
+- het clientgeheim of het certificaat is onjuist of verlopen;
+- SMTP AUTH staat uit voor de mailbox, met **SMTP (OAuth2)**.

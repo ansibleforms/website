@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Benachrichtigungen
+title: Was gesendet wird
 nav_order: 1
 permalink: /notifications/
-translated_from: 88763d0ad478a07ded674cf26098f2d275df30e2
+translated_from: 967ee22691da03037f4922cfd4e1802f8f1ed961
 ---
 
-# Benachrichtigungen
+# Was gesendet wird
 {: .no_toc }
 
-Was AnsibleForms wem wann sagt, und wohin es das sendet
+Jede Nachricht, die AnsibleForms sendet, wann und an wen
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,33 +17,26 @@ Was AnsibleForms wem wann sagt, und wohin es das sendet
 
 ---
 
-## Was gesendet wird
+## Nachrichten über Jobs
 
-AnsibleForms informiert auf drei Wegen über Jobs: eine Mail oder Kanalnachricht, die ein Formular verlangt, eine Genehmigungsanfrage, und was in der App selbst erscheint.
-
-| Was | Wann | An wen | Festgelegt in |
-|---|---|---|---|
-| [Job-Benachrichtigungen](jobs.html) | Ein Job endet oder etwas geschieht mit ihm (gestartet, genehmigt, gelöscht...) | Die `recipients` und `channels` des Formulars | Die `notifications` des Formulars |
-| [Genehmigungsanfragen](approvals.html) | Ein Job wartet auf eine Genehmigung, in jeder Stufe; eine kurze Folgenachricht, sobald die Stufe entschieden ist | Die `notifications` und `channels` der Genehmigung | Die `approval` des Formulars |
-| [Die Glocke](in-the-app.html#the-bell) | Etwas wartet auf Sie: ein pausierter Job, eine Genehmigung, ein Runner, ein fehlgeschlagener Pull | Sie, im Kopfbereich | Nichts: Sie folgt Ihren Rollen |
-| [Desktop-Benachrichtigungen](in-the-app.html#desktop-notifications) | Ein von Ihnen gestarteter Job endet, ein Job wartet auf Ihre Genehmigung | Sie, in diesem Browser | **Profil > Einstellungen** |
+Ein Formular kann Leuten mitteilen, wie seine Jobs laufen. Seine Benachrichtigungen senden Neuigkeiten per Mail, Slack, Microsoft Teams, Telegram oder Webhook: wenn ein Job mit einem bestimmten Status endet oder wenn ihm etwas geschieht, etwa sein Start oder seine Genehmigung. Ein fehlgeschlagener nächtlicher Patch-Lauf kann dem Betriebsteam eine Mail schicken und in dessen Teams-Kanal posten, während ein erfolgreicher still bleibt. Siehe [Job-Benachrichtigungen](jobs.html).
 
 ---
 
-## Wohin es gesendet wird
+## Genehmigungsanfragen
 
-Mails und Kanalnachrichten gehen über die [Benachrichtigungskanäle](../notification-channels.html), die ein Admin unter **Verbindungen > Benachrichtigungen** anlegt: Mailserver, Microsoft 365, Slack, Microsoft Teams, Telegram und Webhooks. Ein Formular nennt sie über ihren Namen. Sie können auch in einem Repository oder im Config-Seed liegen: siehe [Als Code](as-code.html).
-
-Eine Benachrichtigung, die nicht gesendet werden kann, wird ins Protokoll geschrieben; sie lässt nie einen Job oder eine Genehmigung fehlschlagen.
+Ein Job, der eine Genehmigung braucht, fragt danach. Die `approval` des Formulars nennt die Mailadressen und Kanäle, die gefragt werden, bei mehreren Stufen für jede Stufe, und jede Stufe wird gefragt, sobald sie beginnt. Ab 7.12.0 trägt die Nachricht **Genehmigen** und **Ablehnen**, die die Prüfung des Jobs in AnsibleForms mit dieser Wahl öffnen, sodass ein Genehmiger aus einer Mail oder einem Chat mit zwei Klicks entscheidet. Ist die Stufe entschieden, erhalten Slack und Teams eine kurze Folgenachricht, wer sie wann entschieden hat, und die Telegram-Nachricht wird entsprechend bearbeitet. Siehe [Genehmigungsanfragen](approvals.html).
 
 ---
 
-## In diesem Abschnitt
+## In der App
 
-| Seite | Inhalt |
-|---|---|
-| [Benachrichtigungskanäle](../notification-channels.html) | Die Mailserver und Chat-Kanäle, eine Seite pro Typ |
-| [Job-Benachrichtigungen](jobs.html) | Die `notifications` eines Formulars: wer über seine Jobs informiert wird und wann |
-| [Genehmigungsanfragen](approvals.html) | Um eine Genehmigung bitten, Genehmigen und Ablehnen aus der Nachricht, die Folgenachricht |
-| [In der App](in-the-app.html) | Die Glocke und Desktop-Benachrichtigungen |
-| [Als Code](as-code.html) | Die Kanäle in einem Repository oder im Config-Seed |
+Manche Hinweise verlassen AnsibleForms nie. Die Glocke in der Kopfzeile zählt, was auf Sie wartet, etwa einen Job, der auf Ihre Genehmigung wartet, einen pausierten Job oder einen fehlgeschlagenen Pull eines Repositorys; sie folgt Ihren Rollen und braucht keine Einstellung. Desktop-Benachrichtigungen erscheinen in Ihrem Browser, wenn ein von Ihnen gestarteter Job endet oder ein Job auf Ihre Genehmigung wartet; Sie schalten sie unter **Profil > Einstellungen** ein. Siehe [In der App](in-the-app.html).
+
+---
+
+## Wohin gesendet wird
+
+Mails und Chatnachrichten gehen über die [Benachrichtigungskanäle](../notification-channels.html), die ein Admin unter **Verbindungen > Benachrichtigungen** anlegt: Mailserver, Microsoft 365, Slack, Microsoft Teams, Telegram und Webhooks. Ein Formular nennt einen Kanal bei seinem Namen, sodass sich der Webhook oder das Passwort eines Kanals an einer Stelle ändert. Kanäle können auch in einem Repository oder im Config-Seed liegen, beschrieben unter [Als Code](as-code.html).
+
+Eine Nachricht, die nicht gesendet werden kann, wird ins Log geschrieben. Sie lässt nie einen Job oder eine Genehmigung scheitern.

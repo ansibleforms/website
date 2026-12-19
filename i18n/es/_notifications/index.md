@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Notificaciones
+title: Qué se envía
 nav_order: 1
 permalink: /notifications/
-translated_from: 88763d0ad478a07ded674cf26098f2d275df30e2
+translated_from: 967ee22691da03037f4922cfd4e1802f8f1ed961
 ---
 
-# Notificaciones
+# Qué se envía
 {: .no_toc }
 
-Qué dice AnsibleForms a quién, cuándo, y por dónde lo envía
+Cada mensaje que envía AnsibleForms, cuándo y a quién
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,33 +17,26 @@ Qué dice AnsibleForms a quién, cuándo, y por dónde lo envía
 
 ---
 
-## Qué se envía
+## Mensajes sobre trabajos
 
-AnsibleForms informa de los jobs de tres maneras: un correo o mensaje de canal que pide un formulario, una solicitud de aprobación, y lo que se muestra en la propia aplicación.
+Un formulario puede contar a la gente cómo van sus trabajos. Sus notificaciones envían novedades por correo, Slack, Microsoft Teams, Telegram o un webhook: cuando un trabajo termina con un estado dado, o cuando le pasa algo, como su lanzamiento o su aprobación. Una ejecución nocturna de parches que falla puede enviar un correo al equipo de operaciones y publicar en su canal de Teams, mientras que una que sale bien no dice nada. Consulta [Notificaciones de jobs](jobs.html).
 
-| Qué | Cuándo | A quién | Se define en |
-|---|---|---|---|
-| [Notificaciones de jobs](jobs.html) | Un job termina, o le pasa algo (lanzado, aprobado, eliminado...) | Los `recipients` y `channels` del formulario | Las `notifications` del formulario |
-| [Solicitudes de aprobación](approvals.html) | Un job espera una aprobación, en cada etapa; un breve seguimiento cuando la etapa se decide | Las `notifications` y `channels` de la aprobación | La `approval` del formulario |
-| [La campana](in-the-app.html#the-bell) | Algo te espera: un job en pausa, una aprobación, un runner, un pull fallido | Tú, en la cabecera | Nada: sigue tus roles |
-| [Notificaciones de escritorio](in-the-app.html#desktop-notifications) | Un job que lanzaste termina, un job espera tu aprobación | Tú, en este navegador | **Perfil > Preferencias** |
+---
+
+## Solicitudes de aprobación
+
+Un trabajo que necesita una aprobación la pide. La `approval` del formulario nombra las direcciones de correo y los canales a los que preguntar, para cada etapa cuando la aprobación tiene varias, y cada etapa pregunta al empezar. Desde la 7.12.0 el mensaje lleva **Aprobar** y **Rechazar**, que abren la revisión del trabajo en AnsibleForms con esa opción lista, así que un aprobador decide en dos clics desde un correo o un chat. Una vez decidida la etapa, Slack y Teams reciben un breve seguimiento que dice quién la decidió y cuándo, y el mensaje de Telegram se edita para decirlo. Consulta [Solicitudes de aprobación](approvals.html).
+
+---
+
+## En la aplicación
+
+Algunos avisos nunca salen de AnsibleForms. La campana de la cabecera cuenta lo que te espera, como un trabajo que espera tu aprobación, un trabajo en pausa o un pull de repositorio fallido; sigue tus roles y no necesita ningún ajuste. Las notificaciones de escritorio aparecen en tu navegador cuando termina un trabajo que lanzaste o un trabajo espera tu aprobación; las activas en **Perfil > Preferencias**. Consulta [En la aplicación](in-the-app.html).
 
 ---
 
 ## Por dónde se envía
 
-Los correos y mensajes de canal salen por los [canales de notificación](../notification-channels.html) que un admin añade en **Conexiones > Notificaciones**: servidores de correo, Microsoft 365, Slack, Microsoft Teams, Telegram y webhooks. Un formulario los nombra por su nombre. También pueden guardarse en un repositorio o en el config seed: ver [Como código](as-code.html).
+Los correos y los mensajes de chat salen por los [canales de notificación](../notification-channels.html) que un admin añade en **Conexiones > Notificaciones**: servidores de correo, Microsoft 365, Slack, Microsoft Teams, Telegram y webhooks. Un formulario nombra un canal por su nombre, así que el webhook o la contraseña de un canal se cambia en un solo sitio. Los canales también pueden guardarse en un repositorio o en el config seed, como se describe en [Como código](as-code.html).
 
-Una notificación que no se puede enviar se escribe en el registro; nunca hace fallar un job ni una aprobación.
-
----
-
-## En esta sección
-
-| Página | Qué cubre |
-|---|---|
-| [Canales de notificación](../notification-channels.html) | Los servidores de correo y canales de chat, una página por tipo |
-| [Notificaciones de jobs](jobs.html) | Las `notifications` de un formulario: quién se entera de sus jobs, y cuándo |
-| [Solicitudes de aprobación](approvals.html) | Pedir una aprobación, Aprobar y Rechazar desde el mensaje, el seguimiento |
-| [En la aplicación](in-the-app.html) | La campana y las notificaciones de escritorio |
-| [Como código](as-code.html) | Los canales en un repositorio o en el config seed |
+Un mensaje que no se puede enviar se escribe en el registro. Nunca hace fallar un trabajo ni una aprobación.

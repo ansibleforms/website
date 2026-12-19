@@ -3,13 +3,13 @@ layout: default
 title: Microsoft 365
 parent: Kanały powiadomień
 nav_order: 1.5
-translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
+translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
 ---
 
 # Microsoft 365
 {: .no_toc }
 
-Wysyłanie poczty przez Microsoft 365 z OAuth2 zamiast hasła
+Poczta przez Microsoft 365 z rejestracją aplikacji, nie z hasłem
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,16 @@ Wysyłanie poczty przez Microsoft 365 z OAuth2 zamiast hasła
 
 ---
 
-## Dlaczego OAuth2
+## Dlaczego warto
 
-Microsoft domyślnie wyłącza w Exchange Online SMTP AUTH z użytkownikiem i hasłem (basic auth) z końcem grudnia 2026.
+Microsoft domyślnie wyłącza w Exchange Online logowanie SMTP użytkownikiem i hasłem (basic auth) z końcem grudnia 2026. Od 7.6.0 kanał pocztowy może zamiast tego wysyłać przez Microsoft 365 z rejestracją aplikacji: kanał wskazuje poświadczenie **Microsoft Entra ID** zamiast poświadczenia smtp. Kanały pocztowe z poświadczeniem smtp wysyłają dalej jak dotąd.
 
-Od wersji 7.6.0 kanał pocztowy może zamiast tego wysyłać przez Microsoft 365 z rejestracją aplikacji. Wskazuje wtedy poświadczenie **Microsoft Entra ID** zamiast poświadczenia smtp, a **Wysyłaj przez** określa, jak wysyła:
+Są dwa sposoby wysyłania, wybierane polem **Wysyłaj przez** w kroku **Poświadczenia** kanału:
 
-| Wysyłaj przez | Jak wysyła | Czego potrzebuje Microsoft 365 |
-|---|---|---|
-| **Microsoft Graph** (domyślnie) | HTTPS do `sendMail` w Graph, jako skrzynka nadawcy, bez SMTP | Uprawnienie aplikacji `Mail.Send` lub Exchange RBAC for Applications |
-| **SMTP (OAuth2)** | `smtp.office365.com`, port 587 ze STARTTLS, logowanie tokenem zamiast hasła | Uprawnienie `SMTP.SendAsApp`, aplikacja w Exchange, SMTP AUTH włączone dla skrzynki |
+- **Microsoft Graph**, domyślny, wysyła przez HTTPS do Microsoft Graph, bez SMTP. Aplikacja potrzebuje uprawnienia `Mail.Send`, które możesz ograniczyć do skrzynki nadawcy. To prostszy sposób.
+- **SMTP (OAuth2)** wysyła przez `smtp.office365.com` na porcie 587 ze STARTTLS, logując się tokenem zamiast hasła. Aplikacja potrzebuje uprawnienia `SMTP.SendAsApp`, musi być zarejestrowana w Exchange, a skrzynka musi mieć włączone SMTP AUTH.
 
-Pole **Nadawca** w kroku **Nadawca** to skrzynka, w imieniu której wysyłana jest poczta. Kanały z poświadczeniem smtp wysyłają jak dotąd.
+W obu przypadkach pole **Nadawca** w kroku **Nadawca** to skrzynka, w imieniu której wysyłana jest poczta, na przykład `noreply@contoso.com`.
 
 ---
 
@@ -80,7 +78,7 @@ Set-CASMailbox -Identity noreply@contoso.com -SmtpClientAuthenticationDisabled $
 
 ## Certyfikat zamiast sekretu
 
-Poświadczenie Entra ID może logować się certyfikatem zamiast client secret, tylko dla poczty:
+Poświadczenie Entra ID może logować się certyfikatem zamiast client secret, tylko na potrzeby poczty:
 
 1. Utwórz certyfikat i jego klucz, na przykład:
 
@@ -89,17 +87,17 @@ Poświadczenie Entra ID może logować się certyfikatem zamiast client secret, 
    ```
 
 2. Prześlij certyfikat (`ansibleforms-mail.pem`) do rejestracji aplikacji, w **Certificates & secrets > Certificates**.
-3. W poświadczeniu ustaw **Logowanie za pomocą** na **Certyfikat** i wklej **Certyfikat** oraz jego klucz prywatny, **Klucz klienta** (PEM, RSA, bez hasła). Oba są sprawdzane przy **Zapisz**; klucz jest przechowywany zaszyfrowany i nigdy więcej nie jest pokazywany.
+3. W poświadczeniu ustaw **Logowanie za pomocą** na **Certyfikat** i wklej **Certyfikat** oraz jego klucz prywatny, **Klucz klienta** (PEM, RSA, bez hasła klucza). Oba są sprawdzane przy **Zapisz**; klucz jest przechowywany zaszyfrowany i nigdy więcej nie jest pokazywany.
 
-Logowanie SSO zawsze używa client secret: gdy wybrano **Certyfikat**, poświadczenie pokazuje do tego opcjonalny **Client secret**, więc jedno poświadczenie może służyć i do logowania, i do poczty. W [config seed](../seed/) poświadczenie `entraid` przechowuje certyfikat w `client_cert`, a jego klucz w `client_key`, a kanał pocztowy przyjmuje `send_through: graph` lub `send_through: smtp`.
+Logowanie SSO zawsze używa client secret: przy wybranym **Certyfikat** poświadczenie pokazuje do tego opcjonalne pole **Client secret**, więc jedno poświadczenie może służyć i do logowania, i do poczty. W [config seed](../seed/) poświadczenie `entraid` niesie certyfikat w `client_cert`, a jego klucz w `client_key`, a kanał pocztowy przyjmuje `send_through: graph` lub `send_through: smtp`.
 
 ---
 
 ## Gdy Microsoft odmawia
 
-**Wyślij test** w kanale mówi prostymi słowami, czego brakuje, nigdy nie pokazując sekretu, klucza ani tokenu:
+**Wyślij test** w kanale mówi prostymi słowami, czego brakuje, i nigdy nie pokazuje sekretu, klucza ani tokenu. Typowe przyczyny to:
 
-- uprawnienia `Mail.Send` lub zgody administratora dla niego
-- skrzynki nadawcy poza zakresem aplikacji (Exchange RBAC for Applications) lub skrzynki, która nie istnieje
-- poprawnego client secret lub certyfikatu: jest błędny lub wygasł
-- SMTP AUTH włączonego dla skrzynki, przy **SMTP (OAuth2)**
+- brakuje uprawnienia `Mail.Send` lub nie udzielono dla niego zgody administratora;
+- skrzynka nadawcy jest poza zakresem aplikacji (Exchange RBAC for Applications) lub nie istnieje;
+- client secret lub certyfikat jest błędny albo wygasł;
+- SMTP AUTH jest wyłączone dla skrzynki, przy **SMTP (OAuth2)**.

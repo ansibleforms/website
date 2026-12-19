@@ -3,41 +3,49 @@ layout: default
 title: Webhook
 parent: Canales de notificación
 nav_order: 4
-translated_from: 19ae9bb4aa1467e67ca88495dc087894ce1d9637
+translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
 ---
 
 # Webhook
 {: .no_toc }
 
-Una petición JSON a cualquier endpoint HTTP
+Una petición JSON a cualquier endpoint HTTP, desde una plantilla
 {: .fs-6 .fw-300 }
 
-Un canal webhook envía una petición JSON a cualquier endpoint HTTP. Su paso **Endpoint** indica adónde y cómo, y su paso **Credenciales** contiene el **Token bearer**:
+1. TOC
+{:toc}
 
-| Campo | Significado |
-|---|---|
-| Url | La dirección a la que se envía la petición. |
-| Método | `POST` (predeterminado) o `PUT`. |
-| Token bearer | Una credencial **api** de [Conexiones > Credenciales](../credentials.html) cuya contraseña se envía como `Authorization: Bearer <password>`. Vacío: sin token. |
-| Comprobar el certificado TLS | Activado por defecto; desactívalo solo para un endpoint con un certificado autofirmado. |
+---
+
+## Para qué sirve
+
+Un canal webhook envía una petición JSON a cualquier dirección web: una herramienta de tickets, un chat que no es Slack ni Teams, o un script propio. Tú decides cómo es el JSON con una plantilla, así que el lado receptor recibe los campos que espera. Un formulario de parches nocturnos puede abrir un ticket en tu service desk cuando su ejecución falla, nombrando un canal webhook en sus notificaciones.
+
+---
+
+## Añadirlo
+
+En **Conexiones > Notificaciones**, **Añadir canal de notificación**, ponle un nombre como `servicedesk` y elige el tipo **Webhook**. Siguen tres pasos:
+
+- **Credenciales**: el **Token bearer**, una credencial **api** de [Conexiones > Credenciales](../credentials.html) cuya contraseña se envía como `Authorization: Bearer <password>`. Déjalo vacío cuando el endpoint no necesita token.
+- **Endpoint**: la **Url** a la que va la petición, el **Método**, `POST` por defecto o `PUT`, y **Comprobar el certificado TLS**, activado por defecto. Desactiva la comprobación solo para un endpoint con un certificado autofirmado.
+- **Contenido**: **Cabeceras** adicionales como un objeto JSON, como `{ "X-Source": "ansibleforms" }`, y el **Contenido**, la plantilla JSON del cuerpo. Deja el contenido vacío para enviar el predeterminado que se muestra abajo.
+
+---
+
+## La plantilla
 
 {% raw %}
-Su paso **Contenido** contiene las **Cabeceras**, cabeceras adicionales como un objeto JSON, por ejemplo `{ "X-Source": "ansibleforms" }`, y el **Contenido**, la plantilla JSON del cuerpo. Se rellenan estos marcadores:
+El contenido es JSON con marcadores entre llaves dobles, que se rellenan para cada mensaje:
 
-| Marcador | Valor |
-|---|---|
-| `{{title}}` | El título de la notificación |
-| `{{text}}` | Su texto |
-| `{{status}}` | El estado del trabajo |
-| `{{statusMessage}}` | Por qué el trabajo [requiere atención](../jobs/statuses.html#a-job-that-needs-attention) (estado `warning`); vacío en otro caso (desde la 7.8.0) |
-| `{{event}}` | El evento del trabajo |
-| `{{jobId}}` | El id del trabajo |
-| `{{form}}` | El nombre del formulario |
-| `{{user}}` | El usuario que lanzó el trabajo |
-| `{{link}}` | El enlace al trabajo |
-| `{{approveLink}}`, `{{rejectLink}}` | Los [enlaces Aprobar y Rechazar](../notifications/approvals.html#approve-and-reject-links) de una aprobación; vacíos si no (desde 7.12.0) |
+- `{{title}}` y `{{text}}`: el título y el texto de la notificación.
+- `{{status}}` y `{{event}}`: el estado del trabajo, como `failed`, y el evento, como `approval`.
+- `{{statusMessage}}`: por qué el trabajo [requiere atención](../jobs/statuses.html#a-job-that-needs-attention) cuando su estado es `warning`; vacío en otro caso (desde la 7.8.0).
+- `{{jobId}}`, `{{form}}` y `{{user}}`: el id del trabajo, su formulario y el usuario que lo lanzó.
+- `{{link}}`: el enlace al trabajo.
+- `{{approveLink}}` y `{{rejectLink}}`: para una solicitud de aprobación, los [enlaces Aprobar y Rechazar](../notifications/approvals.html#deciding-from-the-message); vacíos en otro caso (desde la 7.12.0).
 
-Un marcador que ocupa una cadena JSON entera (`"{{text}}"`) se sustituye por el valor como JSON; dentro de una cadena más larga, su texto se escapa para JSON. Un marcador desconocido se deja tal cual. Un contenido vacío envía esta plantilla:
+Un marcador que ocupa una cadena JSON entera, como `"{{text}}"`, se sustituye por el valor como JSON. Dentro de una cadena más larga, su texto se escapa para JSON. Un marcador que la aplicación no conoce se deja tal cual. Un contenido vacío envía esta plantilla:
 
 ```json
 {
@@ -50,3 +58,26 @@ Un marcador que ocupa una cadena JSON entera (`"{{text}}"`) se sustituye por el 
 }
 ```
 {% endraw %}
+
+---
+
+## Como código
+
+En un repositorio o en el config seed, el canal nombra su credencial:
+
+```yaml
+controller_notifications:
+  - name: servicedesk
+    type: webhook
+    url: https://servicedesk.example.com/api/tickets
+    method: POST
+    token_credential: servicedesk-token
+```
+
+Consulta [Como código](../notifications/as-code.html).
+
+---
+
+## Probar
+
+**Enviar prueba**, en la página del canal o en el menú de su fila, envía una petición de prueba al endpoint. La prueba usa el canal tal como está guardado, así que guarda antes tus cambios, y funciona en un canal desactivado. Si falla, el diálogo dice por qué.

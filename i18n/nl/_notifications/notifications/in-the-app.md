@@ -2,7 +2,7 @@
 layout: default
 title: In de app
 nav_order: 5
-translated_from: 45f90308998e24f9f01e592208e67ae5d65511d7
+translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
 ---
 
 # In de app
@@ -18,40 +18,52 @@ De bel in de kop en de meldingen op je bureaublad
 
 ## De bel
 
-Vanaf 7.12.0 verzamelt de bel in de kopbalk wat op je wacht, met een rood getal voor het totaal.
+De bel in de kop verzamelt wat op je wacht, zodat je in één oogopslag ziet of er iets voor je klaarligt. Vanaf 7.11.0 toont hij een rood getal voor alles wat wacht, en een klik opent een menu dat alleen de soorten dingen toont die wachten, elk met een eigen oranje getal. Een klik op een rij opent de pagina waar je het afhandelt.
 
-Een klik opent altijd het menu, dat alleen de rijen toont waar iets wacht, elk met een oranje getal, in deze volgorde:
+De rijen, in de volgorde van het menu:
 
-| Rij | Telt | Getoond aan | Een klik opent |
-|---|---|---|---|
-| **Gepauzeerde jobs** | De gepauzeerde jobs die je onder **Gepauzeerd** ziet: allemaal voor een beheerder of een rol met `showAllJobLogs` of `manageAllJobs`, anders je eigen. Een multistep-job telt één keer, niet zijn stappen | Gebruikers die de pagina Jobs zien | **Jobs > Gepauzeerd** |
-| **Jobs die wachten op goedkeuring** | De jobs die wachten op een goedkeuring die een van je rollen mag geven, allemaal voor een beheerder | Gebruikers die de pagina Jobs zien | **Jobs > Wacht op goedkeuring** |
-| **Runners die wachten op goedkeuring** | De [runners die vroegen om toe te treden](../runners/list.html#approving-a-runner) | Rollen met `showSettings` of `showConnectionsSettings` | **Verbindingen > Runners** |
-| **Builders die wachten op goedkeuring** | De [builders die vroegen om toe te treden](../rte/builder.html#joining-the-controller) | Dezelfde | **Verbindingen > Builders** |
-| **Repositories met een mislukte pull** | De [repositories](../repositories/adding.html#the-repositories-page) waarvan de laatste pull mislukte | Dezelfde | **Verbindingen > Repositories** |
-| **Repositories met een mislukte push** | De repositories waarvan de laatste push mislukte | Dezelfde | **Verbindingen > Repositories** |
+- **Gepauzeerde jobs**: jobs die gepauzeerd zijn en wachten om verder te gaan. Opent **Jobs > Gepauzeerd**.
+- **Jobs die wachten op goedkeuring**: jobs die wachten op een goedkeuring die jij mag geven. Opent **Jobs > Wacht op goedkeuring**.
+- **Runners die wachten op goedkeuring**: [runners](../runners/list.html#approving-a-runner) die vroegen om toe te treden. Opent **Verbindingen > Runners**.
+- **Builders die wachten op goedkeuring**: [builders](../rte/builder.html#joining-the-controller) die vroegen om toe te treden. Opent **Verbindingen > Builders**.
+- **Repositories met een mislukte pull**: [repositories](../repositories/adding.html#the-repositories-page) waarvan de laatste pull mislukte. Opent **Verbindingen > Repositories**.
+- **Repositories met een mislukte push**: repositories waarvan de laatste push mislukte. Opent **Verbindingen > Repositories**.
 
-Het label van een rij volgt het getal: **Gepauzeerde job** voor één, **Gepauzeerde jobs** voor meer, en zo voor elke rij.
+Een admin telt de jobs van alle gebruikers, net als een rol met `showAllJobLogs` of `manageAllJobs`; ieder ander telt zijn eigen jobs. Een multistep-job telt één keer, niet elk van zijn stappen. De jobrijen verschijnen voor gebruikers die de pagina Jobs zien; de rijen voor runners, builders en repositories voor rollen met `showSettings` of `showConnectionsSettings`. Een label volgt zijn getal, **Gepauzeerde job** voor één en **Gepauzeerde jobs** voor meer.
 
-Een rij verdwijnt vanzelf uit het menu zodra de oorzaak is afgehandeld: de job hervat of afgebroken, de job, runner of builder goedgekeurd of afgewezen, de volgende pull of push geslaagd. De getallen volgen live, zonder herladen.
+Een rij verdwijnt vanzelf uit het menu zodra de oorzaak is afgehandeld: de job hervat of afgebroken, de runner goedgekeurd, de volgende pull geslaagd. De getallen volgen live, zonder herladen. Wacht er niets, dan toont de bel geen getal en zegt het menu **Niets in behandeling**.
 
-Wacht er niets, dan toont de bel geen getal en toont het menu één grijze regel met een vinkje, **Niets in behandeling**.
-
-Tot en met 7.11 telde de bel alleen de jobs en runners die op goedkeuring wachtten, en opende hij hun lijst als er maar één soort wachtte.
+Tot en met 7.10 telde de bel alleen de jobs en runners die op goedkeuring wachtten.
 
 ---
 
 ## Bureaubladmeldingen
 
-Bureaubladmeldingen zet je aan in **Profiel > Voorkeuren**.
+Bureaubladmeldingen verschijnen op je computer, buiten de browser, zodat je over je jobs hoort terwijl je ergens anders werkt. Je zet ze aan voor deze browser onder **Profiel > Voorkeuren**, op het tabblad **Meldingen** (vanaf 7.3.0).
 
-Vanaf 7.3.0 zet het tabblad **Meldingen** bureaubladmeldingen in deze browser aan, voor gebruikers van wie de rol `showJobs` instelt.
+### Wat er een oproept
 
-De browser vraagt de eerste keer om toestemming. Blokkeert hij meldingen voor de site, dan blijft de schakelaar uit en staat erbij hoe je ze toestaat, en een site op gewone `http` kan ze helemaal niet tonen. Staat het aan, dan komt er een melding:
+- **Een job die je startte, eindigt**: het formulier, hoe het ging, en hoe lang het duurde.
+- **Een job wacht op je goedkeuring**: het formulier, het jobnummer en wie hem startte.
 
-| Wanneer | Wat ze zegt | Een klik erop |
-|---|---|---|
-| Een job die je startte, eindigt | Het formulier en de uitkomst, zoals *Patch Linux servers: Geslaagd*, met het jobnummer en de duur | Brengt het tabblad naar voren op die job |
-| Een job wacht op jouw goedkeuring | Het formulier, het jobnummer en wie hem startte, met de knoppen **Goedkeuren** en **Afwijzen** | Opent de jobs die op goedkeuring wachten |
+Een klik op de eerste opent die job; een klik op de tweede opent de jobs die op goedkeuring wachten.
 
-De knoppen **Goedkeuren** en **Afwijzen** verschijnen in Chrome en Edge; Firefox en Safari tonen de melding zonder die knoppen, en dat geldt ook voor een site met een zelfondertekend certificaat, omdat de knoppen een service worker nodig hebben. Meldingen komen alleen zolang er een tabblad van AnsibleForms open is, ook op de achtergrond: zodra elk tabblad is gesloten, wordt er niets meer gestuurd. Elke melding verschijnt één keer, hoeveel tabbladen er ook open zijn, en de stappen van een multistep-job en de job die je aan het bekijken bent, blijven stil.
+### Voordat je begint
+
+- Je rol moet je jobs laten zien (`showJobs`).
+- De browser vraagt de eerste keer om toestemming; sta het toe.
+- Als de browser de site blokkeert, blijft de schakelaar uit en staat erbij hoe je het toestaat.
+- De site moet op `https` staan: gewone `http` kan geen meldingen tonen.
+
+### Goedkeuren en Afwijzen op de melding
+
+- Chrome en Edge tonen de knoppen **Goedkeuren** en **Afwijzen** op een goedkeuringsmelding.
+- Firefox en Safari tonen de melding zonder die knoppen.
+- Een site met een zelfondertekend certificaat toont evenmin knoppen.
+
+### Wanneer ze komen
+
+- Alleen zolang er een tabblad van AnsibleForms open is, ook op de achtergrond.
+- Eén keer, hoeveel tabbladen er ook open zijn.
+- Niet voor de stappen van een multistep-job, alleen voor de job zelf.
+- Niet voor de job die je aan het bekijken bent.

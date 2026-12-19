@@ -2,13 +2,13 @@
 layout: default
 title: Sol·licituds d'aprovació
 nav_order: 4
-translated_from: 31b667454aa68727a0ae909452ee407818919c83
+translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
 ---
 
 # Sol·licituds d'aprovació
 {: .no_toc }
 
-Demanar una aprovació per correu o canal, i decidir des del missatge
+Demanar una aprovació per correu o xat, i decidir des del missatge
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,12 +16,25 @@ Demanar una aprovació per correu o canal, i decidir des del missatge
 
 ---
 
+## Com funciona
+
+Quan un job arriba a un [punt d'aprovació](../forms/approval.html), s'atura i espera una decisió. Llavors AnsibleForms envia una sol·licitud d'aprovació a les persones que poden decidir, per correu, en un xat o totes dues coses. Llegeixen què vol fer el job i responen des del mateix missatge.
+
+Un canvi en una base de dades de producció, per exemple:
+
+1. L'Ann llança el formulari; el job s'atura a la seva aprovació.
+2. L'equip de DBA rep un correu i un missatge al seu canal de Teams.
+3. La Maria toca **Aprova** al mòbil, ho confirma, i el job s'executa.
+4. El canal de Teams rep una nota breu: "Job 42: approved by maria at 10:42".
+
+---
+
 ## A qui es pregunta
 
-Quan un job arriba a un [punt d'aprovació](../forms/approval.html), espera i surt la sol·licitud de l'aprovació:
+L'aprovació indica on va la seva sol·licitud, en dues llistes:
 
-- `notifications`: les adreces de correu que reben el correu d'aprovació;
-- `channels`: els [canals de notificació](../notification-channels.html) que reben el missatge d'aprovació, Slack, Microsoft Teams, Telegram o un webhook. Un canal de correu de la llista envia el correu d'aprovació per aquest servidor en lloc del predeterminat.
+- `notifications`: adreces de correu que reben el correu d'aprovació.
+- `channels`: [canals de notificació](../notification-channels.html) que la reben com a missatge.
 
 ```yaml
 approval:
@@ -36,32 +49,68 @@ approval:
     - dba
 ```
 
-Amb [etapes](../forms/approval.html#approvers-and-stages), cada etapa envia la seva pròpia sol·licitud en començar, titulada amb l'etapa ("Títol: DBAs (etapa 2 de 2)"). Una etapa pot anomenar les seves pròpies `notifications` i `channels`; sense, usa les de l'aprovació.
+Alguns detalls:
+
+- Un canal de correu a `channels` envia el correu d'aprovació per aquest servidor.
+- Qui pot decidir ve de `roles`, `groups` i `users`, no d'aquestes llistes.
+- Enviar una sol·licitud a algú no el converteix en aprovador.
+
+### Amb etapes
+
+Quan l'aprovació té [etapes](../forms/approval.html), cada etapa pregunta quan comença:
+
+- El seu títol diu quina etapa és: "Production database change: DBAs (stage 2 of 2)".
+- Una etapa pot anomenar les seves pròpies `notifications` i `channels`.
+- Una etapa que no n'anomena cap fa servir les de l'aprovació.
+
+Així es pot preguntar per correu al cap d'equip, i més tard als DBA al seu propi canal.
 
 ---
 
-## Enllaços Aprova i Rebutja
+## Decidir des del missatge
 
-Des de 7.12.0 la sol·licitud té tres botons, **Aprova**, **Rebutja** i **Obre el job**: a la targeta de Teams, al missatge de Slack, al correu, i com a enllaços al text de Telegram. Un webhook rep els dos primers com `{{approveLink}}` i `{{rejectLink}}`.
+Des de la 7.12.0 cada sol·licitud porta tres botons:
 
-**Aprova** i **Rebutja** obren el diàleg de revisió del job amb aquesta opció marcada, després d'iniciar sessió si cal (inici de sessió únic també):
+- **Aprova**: obre la revisió del job amb Aprova preparat.
+- **Rebutja**: obre la revisió del job amb Rebutja preparat.
+- **Obre la tasca**: obre la pàgina del job.
 
-```text
-https://af.example.com/jobs/42?decide=approve&round=89c33307-...
-```
+On apareixen:
 
-Un enllaç no decideix res per si sol: l'aprovador encara prem l'opció al diàleg, comprovada com qualsevol altre vot, així que un escàner de correu que l'obri no canvia res. Un enllaç d'una etapa acabada diu que l'aprovació ja està decidida, i a qui no pot decidir se li avisa. Sense **URL arrel pública** (**Sistema > General**, pestanya **Servidor**, vegeu [Proxy invers](../production/reverse-proxy.html)), els missatges no porten enllaços.
+- **Correu, Microsoft Teams i Slack**: com a botons.
+- **Telegram**: com a enllaços al text.
+- **Webhook**: com a {% raw %}`{{approveLink}}`{% endraw %} i {% raw %}`{{rejectLink}}`{% endraw %}, per al seu contingut.
+
+Aprova i Rebutja porten a AnsibleForms, on l'aprovador ho confirma amb un clic. Qui no ha iniciat la sessió primer l'inicia, inici de sessió únic inclòs, i arriba al mateix diàleg. Amb una [app de Slack](../notification-channels/slack.html#voting-from-slack), els aprovadors voten des del mateix Slack.
+
+### Per què un enllaç és segur
+
+- L'enllaç no decideix res per si sol: l'aprovador encara ho confirma.
+- El vot es comprova com qualsevol altre, així que només un aprovador d'aquella etapa el pot fer.
+- Un escàner de correu o una previsualització de xat que obri l'enllaç no canvia res.
+- Un enllaç d'una etapa que ja ha acabat diu que l'aprovació ja està decidida.
+
+Un enllaç és com `https://af.example.com/jobs/42?decide=approve&round=89c3...`.
+
+### Què necessiten els enllaços
+
+Els enllaços es construeixen amb l'adreça de la mateixa aplicació, la **URL arrel pública** de **Sistema > General**, a la pestanya **Servidor** (vegeu [Darrere d'un proxy invers](../production/reverse-proxy.html)). Sense ella, les sol·licituds no porten botons.
 
 ---
 
-## Quan una etapa es decideix
+## Un cop decidida una etapa
 
-Des de 7.12.0 els canals saben com ha acabat:
+Des de la 7.12.0 els canals també saben com ha acabat cada etapa, així que ningú no obre una sol·licitud que algú altre ja ha respost.
 
-| Canal | Què rep |
-|---|---|
-| Microsoft Teams, Slack | Un breu seguiment quan acaba l'etapa: "Job 42: approved by maria at 10:42", o rebutjat, caducat, avortat, eliminat |
-| Telegram | El seu missatge editat a cada vot, amb qui ha votat i quan, i sense els enllaços Aprova i Rebutja quan acaba l'etapa |
-| Correu, webhook | Res més |
+- **Microsoft Teams i Slack**: un breu seguiment quan acaba l'etapa.
+- **Telegram**: el seu missatge s'edita a cada vot, i perd els enllaços al final.
+- **App de Slack**: el seu missatge s'edita a cada vot, i perd els botons al final.
+- **Correu i webhooks**: res més després de la sol·licitud.
 
-Les hores són a la zona horària de l'aplicació (**Configuració > Aparença > Valors predeterminats**). Un seguiment arriba un cop per etapa, votin els que votin. El vot d'un delegat diu per qui: "approved by john, for ldap/maria" (vegeu [Delegació](../forms/approval.html#delegation)).
+Un seguiment diu com ha acabat l'etapa i qui l'ha decidida:
+
+- "Job 42: approved by maria at 10:42"
+- "Job 42: rejected by tom at 11:05"
+- el mateix per a una etapa que ha caducat, s'ha avortat o el job de la qual s'ha eliminat.
+
+Arriba un cop per etapa, per molta gent que voti, així que una etapa que necessita tres aprovacions no omple el canal. Les hores són a la zona horària de l'aplicació (**Configuració > Aparença > Valors predeterminats**). El vot d'un delegat diu per a qui: "approved by john, for ldap/maria" (vegeu [Delegació](../forms/approval.html)).

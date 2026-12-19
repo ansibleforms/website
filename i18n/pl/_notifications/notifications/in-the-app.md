@@ -2,13 +2,13 @@
 layout: default
 title: W aplikacji
 nav_order: 5
-translated_from: 45f90308998e24f9f01e592208e67ae5d65511d7
+translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
 ---
 
 # W aplikacji
 {: .no_toc }
 
-Dzwonek w nagłówku i powiadomienia na Twoim pulpicie
+Dzwonek w nagłówku i powiadomienia na twoim pulpicie
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,40 +18,52 @@ Dzwonek w nagłówku i powiadomienia na Twoim pulpicie
 
 ## Dzwonek
 
-Od wersji 7.12.0 dzwonek w nagłówku zbiera to, co na ciebie czeka, z czerwonym licznikiem sumy.
+Dzwonek w nagłówku zbiera to, co na ciebie czeka, więc jednym spojrzeniem widzisz, czy coś cię potrzebuje. Od 7.11.0 pokazuje czerwony licznik wszystkiego, co czeka, a kliknięcie otwiera menu z listą tylko tych rodzajów rzeczy, które czekają, każdy z własnym pomarańczowym licznikiem. Kliknięcie wiersza otwiera stronę, na której się tym zajmujesz.
 
-Kliknięcie zawsze otwiera jego menu, które pokazuje tylko wiersze, w których coś czeka, każdy z pomarańczowym licznikiem, w tej kolejności:
+Wiersze, w kolejności, w jakiej pokazuje je menu:
 
-| Wiersz | Liczy | Widoczny dla | Kliknięcie otwiera |
-|---|---|---|---|
-| **Wstrzymane zadania** | Wstrzymane zadania, które widzisz w **Wstrzymane**: wszystkie dla administratora lub roli z `showAllJobLogs` albo `manageAllJobs`, w przeciwnym razie twoje własne. Zadanie wieloetapowe liczy się raz, bez swoich kroków | Użytkownicy, którzy widzą stronę Zadania | **Zadania > Wstrzymane** |
-| **Zadania czekające na zatwierdzenie** | Zadania czekające na zatwierdzenie, którego może udzielić jedna z twoich ról, wszystkie dla administratora | Użytkownicy, którzy widzą stronę Zadania | **Zadania > Oczekuje na zatwierdzenie** |
-| **Runnery czekające na zatwierdzenie** | [Runnery, które poprosiły o dołączenie](../runners/list.html#approving-a-runner) | Role z `showSettings` lub `showConnectionsSettings` | **Połączenia > Runnery** |
-| **Buildery czekające na zatwierdzenie** | [Buildery, które poprosiły o dołączenie](../rte/builder.html#joining-the-controller) | Te same | **Połączenia > Buildery** |
-| **Repozytoria z nieudanym pull** | [Repozytoria](../repositories/adding.html#the-repositories-page), których ostatni pull się nie powiódł | Te same | **Połączenia > Repozytoria** |
-| **Repozytoria z nieudanym push** | Repozytoria, których ostatni push się nie powiódł | Te same | **Połączenia > Repozytoria** |
+- **Wstrzymane zadania**: zadania wstrzymane i czekające na wznowienie. Otwiera **Zadania > Wstrzymane**.
+- **Zadania czekające na zatwierdzenie**: zadania czekające na zatwierdzenie, którego możesz udzielić. Otwiera **Zadania > Oczekuje na zatwierdzenie**.
+- **Runnery czekające na zatwierdzenie**: [runnery](../runners/list.html#approving-a-runner), które poprosiły o dołączenie. Otwiera **Połączenia > Runnery**.
+- **Buildery czekające na zatwierdzenie**: [buildery](../rte/builder.html#joining-the-controller), które poprosiły o dołączenie. Otwiera **Połączenia > Buildery**.
+- **Repozytoria z nieudanym pull**: [repozytoria](../repositories/adding.html#the-repositories-page), których ostatni pull się nie powiódł. Otwiera **Połączenia > Repozytoria**.
+- **Repozytoria z nieudanym push**: repozytoria, których ostatni push się nie powiódł. Otwiera **Połączenia > Repozytoria**.
 
-Etykieta wiersza zależy od licznika: **Wstrzymane zadanie** dla jednego, **Wstrzymane zadania** lub **Wstrzymanych zadań** dla więcej, i tak w każdym wierszu.
+Administrator liczy zadania wszystkich użytkowników, podobnie rola z `showAllJobLogs` lub `manageAllJobs`; pozostali liczą własne. Zadanie wieloetapowe liczy się raz, a nie każdy jego krok. Wiersze zadań widzą użytkownicy, którzy widzą stronę Zadania; wiersze runnerów, builderów i repozytoriów role z `showSettings` lub `showConnectionsSettings`. Etykieta zależy od licznika: **Wstrzymane zadanie** dla jednego, **Wstrzymane zadania** lub **Wstrzymanych zadań** dla więcej.
 
-Wiersz sam znika z menu, gdy jego przyczyna zostanie załatwiona: zadanie wznowione lub przerwane, zadanie, runner lub builder zatwierdzony lub odrzucony, kolejny pull lub push udany. Liczniki aktualizują się na żywo, bez przeładowania.
+Wiersz sam znika z menu, gdy jego przyczyna zostanie załatwiona: zadanie wznowione lub przerwane, runner zatwierdzony, kolejny pull udany. Liczniki aktualizują się na żywo, bez przeładowania. Gdy nic nie czeka, dzwonek nie pokazuje licznika, a jego menu mówi **Nic oczekującego**.
 
-Gdy nic nie czeka, dzwonek nie pokazuje licznika, a jego menu pokazuje jeden szary wiersz ze znacznikiem, **Nic oczekującego**.
-
-Do wersji 7.11 dzwonek liczył tylko zadania i runnery czekające na zatwierdzenie i otwierał ich listę, gdy czekał tylko jeden rodzaj.
+Do wersji 7.10 dzwonek liczył tylko zadania i runnery czekające na zatwierdzenie.
 
 ---
 
 ## Powiadomienia na pulpicie
 
-Powiadomienia na pulpicie włącza się w **Profil > Preferencje**.
+Powiadomienia na pulpicie pojawiają się na twoim komputerze, poza przeglądarką, więc dowiadujesz się o swoich zadaniach, gdy pracujesz gdzie indziej. Włączasz je dla tej przeglądarki w **Profil > Preferencje**, na karcie **Powiadomienia** (od 7.3.0).
 
-Od wersji 7.3.0 karta **Powiadomienia** włącza powiadomienia na pulpicie w tej przeglądarce, dla użytkowników, których rola ustawia `showJobs`.
+### Co je wywołuje
 
-Za pierwszym razem przeglądarka prosi o zgodę. Gdy blokuje powiadomienia dla tej witryny, przełącznik pozostaje wyłączony i podpowiada, jak je dopuścić, a witryna na zwykłym `http` w ogóle nie może ich wyświetlać. Po włączeniu powiadomienie pojawia się:
+- **Kończy się zadanie, które uruchomiłeś**: formularz, jak poszło i jak długo trwało.
+- **Zadanie czeka na twoje zatwierdzenie**: formularz, numer zadania i kto je uruchomił.
 
-| Kiedy | Treść | Kliknięcie w nie |
-|---|---|---|
-| Kończy się zadanie, które uruchomiłeś | Formularz i jego wynik, np. *Patch Linux servers: Zakończone powodzeniem*, z numerem zadania i czasem trwania | Przenosi kartę na wierzch, na to zadanie |
-| Zadanie czeka na twoje zatwierdzenie | Formularz, numer zadania i kto je uruchomił, z przyciskami **Zatwierdź** i **Odrzuć** | Otwiera zadania czekające na zatwierdzenie |
+Kliknięcie pierwszego otwiera to zadanie; kliknięcie drugiego otwiera zadania czekające na zatwierdzenie.
 
-Przyciski **Zatwierdź** i **Odrzuć** pojawiają się w Chrome i Edge; Firefox i Safari pokazują powiadomienie bez nich, podobnie jak witryna z certyfikatem samopodpisanym, ponieważ przyciski wymagają service workera. Powiadomienia przychodzą tylko wtedy, gdy otwarta jest karta AnsibleForms, nawet w tle: po zamknięciu wszystkich kart nic nie jest wysyłane. Każde pojawia się raz, niezależnie od liczby otwartych kart, a kroki zadania wieloetapowego i zadanie, które właśnie oglądasz, nie generują powiadomień.
+### Zanim zaczniesz
+
+- Twoja rola musi pozwalać ci widzieć zadania (`showJobs`).
+- Za pierwszym razem przeglądarka prosi o zgodę; udziel jej.
+- Jeśli przeglądarka blokuje witrynę, przełącznik pozostaje wyłączony i podpowiada, jak ją dopuścić.
+- Witryna musi działać na `https`: zwykłe `http` nie może wyświetlać powiadomień.
+
+### Zatwierdź i Odrzuć w powiadomieniu
+
+- Chrome i Edge pokazują w powiadomieniu o zatwierdzeniu przyciski **Zatwierdź** i **Odrzuć**.
+- Firefox i Safari pokazują powiadomienie bez nich.
+- Witryna z certyfikatem samopodpisanym również nie pokazuje przycisków.
+
+### Kiedy przychodzą
+
+- Tylko gdy otwarta jest karta AnsibleForms, nawet w tle.
+- Raz, niezależnie od liczby otwartych kart.
+- Nie dla kroków zadania wieloetapowego, tylko dla samego zadania.
+- Nie dla zadania, które właśnie oglądasz.

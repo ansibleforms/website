@@ -3,13 +3,13 @@ layout: default
 title: Microsoft 365
 parent: Canaux de notification
 nav_order: 1.5
-translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
+translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
 ---
 
 # Microsoft 365
 {: .no_toc }
 
-Envoyer du mail via Microsoft 365 avec OAuth2 au lieu d'un mot de passe
+Le mail via Microsoft 365 avec une inscription d'application
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,16 @@ Envoyer du mail via Microsoft 365 avec OAuth2 au lieu d'un mot de passe
 
 ---
 
-## Pourquoi OAuth2
+## Pourquoi l'utiliser
 
-Microsoft désactive par défaut SMTP AUTH avec un utilisateur et un mot de passe (authentification basique) dans Exchange Online fin décembre 2026.
+Microsoft désactive par défaut la connexion SMTP avec un utilisateur et un mot de passe (authentification basique) dans Exchange Online fin décembre 2026. Depuis la 7.6.0, un canal mail peut envoyer via Microsoft 365 avec une inscription d'application à la place : le canal nomme un identifiant **Microsoft Entra ID** au lieu d'un identifiant smtp. Les canaux mail avec un identifiant smtp continuent d'envoyer comme avant.
 
-Depuis la 7.6.0, un canal mail peut envoyer via Microsoft 365 avec une inscription d'application à la place. Il nomme un identifiant **Microsoft Entra ID** au lieu d'un identifiant smtp, et **Envoyer par** indique comment il envoie :
+Il y a deux façons d'envoyer, choisies avec **Envoyer par** à l'étape **Identifiants** du canal :
 
-| Envoyer par | Comment il envoie | Ce dont Microsoft 365 a besoin |
-|---|---|---|
-| **Microsoft Graph** (par défaut) | HTTPS vers le `sendMail` de Graph, au nom de la boîte aux lettres de l'expéditeur, sans SMTP | La permission d'application `Mail.Send`, ou Exchange RBAC for Applications |
-| **SMTP (OAuth2)** | `smtp.office365.com`, port 587 avec STARTTLS, connecté avec un jeton au lieu d'un mot de passe | La permission `SMTP.SendAsApp`, l'application dans Exchange, SMTP AUTH activé pour la boîte aux lettres |
+- **Microsoft Graph**, par défaut, envoie en HTTPS vers Microsoft Graph, sans SMTP. L'application a besoin de la permission `Mail.Send`, que vous pouvez limiter à la boîte aux lettres d'envoi. C'est la plus simple.
+- **SMTP (OAuth2)** envoie par `smtp.office365.com` sur le port 587 avec STARTTLS, en se connectant avec un jeton au lieu d'un mot de passe. L'application a besoin de la permission `SMTP.SendAsApp`, doit être inscrite dans Exchange, et la boîte aux lettres doit avoir SMTP AUTH activé.
 
-**Expéditeur mail** à l'étape **Expéditeur** est la boîte aux lettres au nom de laquelle le mail est envoyé. Les canaux avec un identifiant smtp envoient comme avant.
+Dans les deux cas, **Expéditeur mail** à l'étape **Expéditeur** est la boîte aux lettres au nom de laquelle le mail est envoyé, comme `noreply@contoso.com`.
 
 ---
 
@@ -91,15 +89,15 @@ Un identifiant Entra ID peut se connecter avec un certificat au lieu de son secr
 2. Téléversez le certificat (`ansibleforms-mail.pem`) dans l'inscription d'application, sous **Certificates & secrets > Certificates**.
 3. Sur l'identifiant, réglez **Se connecter avec** sur **Certificat** et collez le **Certificat** et sa clé privée, la **Clé client** (PEM, RSA, sans phrase secrète). Les deux sont vérifiés au moment d'**Enregistrer** ; la clé est stockée chiffrée et n'est plus jamais affichée.
 
-La connexion SSO utilise toujours le secret client : avec **Certificat** choisi, l'identifiant affiche un **Secret client** facultatif pour elle, si bien qu'un même identifiant peut servir à la fois à l'authentification et au mail. Dans le [seed de configuration](../seed/), un identifiant `entraid` porte le certificat dans `client_cert` et sa clé dans `client_key`, et le canal mail prend `send_through: graph` ou `send_through: smtp`.
+La connexion SSO utilise toujours le secret client : avec **Certificat** choisi, l'identifiant affiche pour elle un **Secret client** facultatif, si bien qu'un même identifiant peut servir à la fois à la connexion et au mail. Dans le [seed de configuration](../seed/), un identifiant `entraid` porte le certificat dans `client_cert` et sa clé dans `client_key`, et le canal mail prend `send_through: graph` ou `send_through: smtp`.
 
 ---
 
 ## Quand Microsoft refuse
 
-**Envoyer un test** sur le canal indique en termes simples ce qui manque, jamais le secret, la clé ni le jeton :
+**Envoyer un test** sur le canal indique en termes simples ce qui manque, et n'affiche jamais le secret, la clé ni le jeton. Les causes habituelles sont :
 
-- la permission `Mail.Send`, ou son consentement administrateur
-- une boîte aux lettres d'expéditeur hors de la portée de l'application (Exchange RBAC for Applications), ou une boîte aux lettres qui n'existe pas
-- un secret client ou un certificat erroné ou expiré
-- SMTP AUTH désactivé pour la boîte aux lettres, avec **SMTP (OAuth2)**
+- la permission `Mail.Send` manque, ou son consentement administrateur n'a pas été accordé ;
+- la boîte aux lettres de l'expéditeur est hors du périmètre de l'application (Exchange RBAC for Applications), ou n'existe pas ;
+- le secret client ou le certificat est faux ou expiré ;
+- SMTP AUTH est désactivé pour la boîte aux lettres, avec **SMTP (OAuth2)**.

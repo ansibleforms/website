@@ -2,7 +2,7 @@
 layout: default
 title: Na aplicação
 nav_order: 5
-translated_from: 45f90308998e24f9f01e592208e67ae5d65511d7
+translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
 ---
 
 # Na aplicação
@@ -18,40 +18,52 @@ O sino do cabeçalho e as notificações do seu ambiente de trabalho
 
 ## O sino
 
-A partir da 7.12.0 o sino do cabeçalho reúne o que está à sua espera, com uma contagem vermelha do total.
+O sino do cabeçalho reúne o que está à sua espera, para ver de relance se algo precisa de si. A partir da 7.11.0 mostra uma contagem vermelha de tudo o que espera, e um clique abre um menu que só lista os tipos de coisas que esperam, cada um com a sua contagem laranja. Um clique numa linha abre a página onde o trata.
 
-Um clique abre sempre o seu menu, que só lista as linhas com algo à espera, cada uma com uma contagem laranja, por esta ordem:
+As linhas, pela ordem em que o menu as mostra:
 
-| Linha | Conta | Mostrada a | Um clique abre |
-|---|---|---|---|
-| **Tarefas em pausa** | As tarefas em pausa que vê em **Em pausa**: todas para um administrador ou uma função com `showAllJobLogs` ou `manageAllJobs`, senão as suas. Uma tarefa multistep conta uma vez, não os seus passos | Os utilizadores que veem a página Tarefas | **Tarefas > Em pausa** |
-| **Tarefas a aguardar aprovação** | As tarefas que aguardam uma aprovação que uma das suas funções pode dar, todas para um administrador | Os utilizadores que veem a página Tarefas | **Tarefas > À espera de aprovação** |
-| **Runners a aguardar aprovação** | Os [runners que pediram para se juntar](../runners/list.html#approving-a-runner) | As funções com `showSettings` ou `showConnectionsSettings` | **Ligações > Runners** |
-| **Builders a aguardar aprovação** | Os [builders que pediram para se juntar](../rte/builder.html#joining-the-controller) | As mesmas | **Ligações > Builders** |
-| **Repositórios com pull falhado** | Os [repositórios](../repositories/adding.html#the-repositories-page) cujo último pull falhou | As mesmas | **Ligações > Repositórios** |
-| **Repositórios com push falhado** | Os repositórios cujo último push falhou | As mesmas | **Ligações > Repositórios** |
+- **Tarefas em pausa**: tarefas em pausa à espera de continuar. Abre **Tarefas > Em pausa**.
+- **Tarefas a aguardar aprovação**: tarefas que aguardam uma aprovação que pode dar. Abre **Tarefas > À espera de aprovação**.
+- **Runners a aguardar aprovação**: [runners](../runners/list.html#approving-a-runner) que pediram para se juntar. Abre **Ligações > Runners**.
+- **Builders a aguardar aprovação**: [builders](../rte/builder.html#joining-the-controller) que pediram para se juntar. Abre **Ligações > Builders**.
+- **Repositórios com pull falhado**: [repositórios](../repositories/adding.html#the-repositories-page) cujo último pull falhou. Abre **Ligações > Repositórios**.
+- **Repositórios com push falhado**: repositórios cujo último push falhou. Abre **Ligações > Repositórios**.
 
-O rótulo de uma linha segue a sua contagem: **Tarefa em pausa** para uma, **Tarefas em pausa** para várias, e assim em cada linha.
+Um admin conta as tarefas de todos os utilizadores, tal como uma função com `showAllJobLogs` ou `manageAllJobs`; os restantes contam as suas. Uma tarefa multistep conta uma vez, não cada um dos seus passos. As linhas de tarefas aparecem aos utilizadores que veem a página Tarefas; as de runners, builders e repositórios às funções com `showSettings` ou `showConnectionsSettings`. Um rótulo segue a sua contagem, **Tarefa em pausa** para uma e **Tarefas em pausa** para várias.
 
-Uma linha sai do menu sozinha assim que a sua causa é tratada: a tarefa retomada ou abortada, a tarefa, o runner ou o builder aprovado ou rejeitado, o pull ou push seguinte bem-sucedido. As contagens atualizam-se em direto, sem recarregar.
+Uma linha sai do menu sozinha assim que a sua causa é tratada: a tarefa retomada ou abortada, o runner aprovado, o pull seguinte bem-sucedido. As contagens atualizam-se em direto, sem recarregar. Sem nada à espera, o sino não mostra contagem e o seu menu diz **Nada pendente**.
 
-Sem nada à espera, o sino não mostra contagem e o seu menu mostra uma só linha cinzenta com um visto, **Nada pendente**.
-
-Até à 7.11 o sino só contava as tarefas e os runners a aguardar aprovação, e abria a sua lista quando só esperava um dos dois.
+Até à 7.10, o sino só contava as tarefas e os runners a aguardar aprovação.
 
 ---
 
 ## Notificações no ambiente de trabalho
 
-As notificações de ambiente de trabalho ligam-se em **Perfil > Preferências**.
+As notificações no ambiente de trabalho aparecem no seu computador, fora do navegador, para que saiba das suas tarefas enquanto trabalha noutra coisa. Ligam-se para este navegador em **Perfil > Preferências**, no separador **Notificações** (a partir da 7.3.0).
 
-A partir da 7.3.0, o separador **Notificações** liga as notificações no ambiente de trabalho neste navegador, para os utilizadores cuja função define `showJobs`.
+### O que faz aparecer uma
 
-O navegador pede a sua autorização da primeira vez. Quando bloqueia as notificações do site, o interruptor fica desligado e diz como as permitir, e um site em `http` simples não as pode mostrar de todo. Depois de ligadas, chega uma notificação:
+- **Uma tarefa que lançou termina**: o formulário, como correu e quanto tempo demorou.
+- **Uma tarefa aguarda a sua aprovação**: o formulário, o número da tarefa e quem a lançou.
 
-| Quando | O que diz | Um clique nela |
-|---|---|---|
-| Uma tarefa que lançou termina | O formulário e o seu resultado, como *Patch Linux servers: Bem-sucedidas*, com o número e a duração da tarefa | Traz o separador para a frente nessa tarefa |
-| Uma tarefa aguarda a sua aprovação | O formulário, o número da tarefa e quem a lançou, com os botões **Aprovar** e **Rejeitar** | Abre as tarefas à espera de aprovação |
+Um clique na primeira abre essa tarefa; um clique na segunda abre as tarefas à espera de aprovação.
 
-Os botões **Aprovar** e **Rejeitar** aparecem no Chrome e no Edge; o Firefox e o Safari mostram a notificação sem eles, tal como um site com um certificado autoassinado, já que os botões precisam de um service worker. As notificações só chegam enquanto houver um separador do AnsibleForms aberto, mesmo em segundo plano: não é enviado nada depois de todos os separadores estarem fechados. Cada uma aparece uma vez, por muitos separadores que estejam abertos, e os passos de uma tarefa multistep e a tarefa que está a ver ficam em silêncio.
+### Antes de começar
+
+- A sua função tem de lhe permitir ver tarefas (`showJobs`).
+- O navegador pede autorização da primeira vez; permita-a.
+- Se o navegador bloquear o site, o interruptor fica desligado e diz como o permitir.
+- O site tem de estar em `https`: `http` simples não pode mostrar notificações.
+
+### Aprovar e Rejeitar na notificação
+
+- O Chrome e o Edge mostram os botões **Aprovar** e **Rejeitar** numa notificação de aprovação.
+- O Firefox e o Safari mostram a notificação sem eles.
+- Um site com um certificado autoassinado também não mostra botões.
+
+### Quando chegam
+
+- Só enquanto houver um separador do AnsibleForms aberto, mesmo em segundo plano.
+- Uma vez, por muitos separadores que estejam abertos.
+- Não para os passos de uma tarefa multistep, só para a própria tarefa.
+- Não para a tarefa que está a ver.

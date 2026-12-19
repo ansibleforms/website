@@ -7,13 +7,13 @@ has_toc: false
 redirect_from:
   - /notification-channels/testing.html
 permalink: /notification-channels.html
-translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
+translated_from: a2689812e9677646aa2dec72f0703fc2077f2048
 ---
 
 # Canali di notifica
 {: .no_toc }
 
-Invia richieste di approvazione e notifiche dei job via mail, a Slack, Microsoft Teams, Telegram o a qualsiasi webhook
+Dove vanno mail e messaggi: mail, Slack, Teams, Telegram, webhook
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,56 +21,41 @@ Invia richieste di approvazione e notifiche dei job via mail, a Slack, Microsoft
 
 ---
 
-Per gli amministratori: aggiungi i server mail e i canali di chat a cui i moduli inviano le loro notifiche e approvazioni.
+## Cos'è un canale
+
+Un canale di notifica è un posto a cui AnsibleForms può inviare un messaggio: un server mail, un canale Slack, un canale Microsoft Teams, una chat Telegram o qualsiasi indirizzo web che accetta JSON. Un admin aggiunge i canali una volta, e i moduli poi li indicano nelle loro `notifications` e nella loro `approval` con `channels:`. Un modulo di patch notturne può indicare `ops-teams`, e quando il webhook di Teams cambia, lo cambi su quel solo canale, non in ogni modulo.
+
+Un messaggio che non si può inviare viene scritto nel log. Non fa mai fallire il job o l'approvazione di cui parlava.
 
 ---
 
-## In questa sezione
+## I tipi
 
-| Pagina | Cosa tratta |
-|---|---|
-| [Mail](notification-channels/mail.html) | I server mail, quello predefinito, e come accedono |
-| [Microsoft 365](notification-channels/microsoft-365.html) | Mail tramite Microsoft 365 con OAuth2, dalla 7.6.0 |
-| [Slack](notification-channels/slack.html) | Il webhook in entrata di un canale Slack |
-| [Microsoft Teams](notification-channels/teams.html) | Il webhook di Workflows di un canale Teams |
-| [Telegram](notification-channels/telegram.html) | Un bot che pubblica in una chat Telegram |
-| [Webhook](notification-channels/webhook.html) | Una richiesta JSON a qualsiasi endpoint HTTP |
-| [Provare un canale](notification-channels/testing.html) | Invia prova, e cosa dimostra |
+Ogni canale ha un tipo, scelto quando lo crei. Ognuno ha qui una pagina propria:
 
+- [Mail](notification-channels/mail.html): mail tramite un server SMTP, la scelta più comune per le richieste di approvazione.
+- [Microsoft 365](notification-channels/microsoft-365.html): mail tramite Microsoft 365 con una registrazione dell'app invece di una password, dalla 7.6.0.
+- [Slack](notification-channels/slack.html): un messaggio in un canale Slack, tramite un webhook in entrata.
+- [Microsoft Teams](notification-channels/teams.html): una scheda in un canale Teams, tramite un webhook di Workflows.
+- [Telegram](notification-channels/telegram.html): un messaggio di un bot in una chat Telegram.
+- [Webhook](notification-channels/webhook.html): una richiesta JSON a qualsiasi endpoint HTTP, come uno strumento di ticketing, costruita da un template.
 
----
-
-## Come funziona
-
-Un **canale di notifica** è un posto dove vanno le notifiche, aggiunto in **Connessioni > Notifiche**. Ogni canale ha uno di questi tipi:
-
-| Tipo | Cosa invia |
-|---|---|
-| Mail | Mail tramite un server SMTP o Microsoft 365: richieste di approvazione e notifiche dei job. |
-| Slack | Un messaggio in un canale Slack, tramite il suo webhook in entrata, con un pulsante per il job (e Approva e Rifiuta per un'approvazione). |
-| Microsoft Teams | Una scheda in un canale Teams, tramite un webhook di Workflows, con un pulsante per il job (e Approva e Rifiuta per un'approvazione). |
-| Telegram | Un messaggio di un bot in una chat Telegram, con un collegamento al job. |
-| Webhook | Una richiesta JSON a qualsiasi endpoint HTTP, costruita da un template. |
-
-Un modulo indica i suoi canali nelle sue [notifiche](notifications/jobs.html) e nella sua [approvazione](notifications/approvals.html), con `channels:`. Una notifica che non si può inviare viene scritta nel log; non fa mai fallire il job né l'approvazione.
+Dalla 7.12.0, una richiesta di approvazione inviata a Slack, Teams, Telegram o via mail porta **Approva** e **Rifiuta** oltre al link al job. Vedi [Richieste di approvazione](notifications/approvals.html).
 
 ---
 
-## La pagina delle notifiche
+## Aggiungere un canale
 
-La pagina in **Connessioni > Notifiche** elenca ogni canale con queste colonne:
+I canali si trovano in **Connessioni > Notifiche**. L'elenco mostra il nome, il tipo e la descrizione di ogni canale; il server mail predefinito ha una pillola **Predefinito** dopo il suo tipo.
 
-| Colonna | Significato |
-|---|---|
-| Abilitato | Se gli vengono inviate notifiche, vedi [Notifiche dei job](notifications/jobs.html#how-the-channels-are-used). |
-| Nome | Come lo indicano i moduli in `channels:`. |
-| Tipo | Mail, Slack, Microsoft Teams, Telegram o Webhook. Il canale mail predefinito mostra una pillola **Predefinito** dopo il suo tipo. |
-| Descrizione | A cosa serve il canale. |
+**Aggiungi canale di notifica** apre una finestra di dialogo a passaggi. Prima il **Canale**: il suo nome, che è ciò che i moduli scrivono in `channels:`, e una descrizione facoltativa. Poi il **Tipo**, che non si può cambiare in seguito. I passaggi successivi dipendono dal tipo e sono spiegati nella sua pagina: un canale mail chiede la sua credenziale e il suo mittente, un canale Slack o Teams il suo webhook, un canale Telegram il suo bot, un webhook il suo endpoint e il suo contenuto.
 
-**Aggiungi canale di notifica** apre una finestra di dialogo: **Canale** (nome e descrizione), **Tipo**, poi i passaggi del tipo scelto. Il tipo si imposta quando il canale viene creato, e resta. Una riga apre la pagina del canale, con gli stessi passaggi come schede dopo **Dettagli**, e **Invia prova**, **Elimina** e **Salva** in alto a destra. Il menu della riga offre **Modifica**, **Attiva** o **Disattiva** (a seconda del caso), **Imposta come predefinito** (mail), **Invia prova** ed **Elimina**.
+Una volta creato, una riga apre la pagina del canale, con gli stessi passaggi come schede dopo **Dettagli**, e **Invia prova**, **Elimina** e **Salva** in alto a destra. In **Dettagli**, l'interruttore **Abilitato** attiva o disattiva il canale; un canale disattivato viene saltato e il log lo dice. Un canale mail ha lì anche l'interruttore **Predefinito**. Entrambi vengono scritti da **Salva**. Il menu della riga offre le stesse azioni: **Modifica**, **Attiva** o **Disattiva**, **Imposta come predefinito** per la mail, **Invia prova** ed **Elimina**.
 
-La scheda **Dettagli** della pagina di un canale contiene l'interruttore **Abilitato**, che viene salvato subito, e per la mail l'interruttore **Predefinito**, che si salva con **Salva**.
+---
 
-Un utente che apre queste pagine con `showConnectionsSettings` ma senza il ruolo admin non può scegliere una credenziale che solo un admin può indicare, vedi [Chi può modificare una credenziale](credentials.html#who-may-change-a-credential). Quando un utente del genere cambia dove invia un canale (l'url di un webhook o la sua verifica del certificato, l'indirizzo di una Bot API di Telegram), il canale perde la credenziale che indicava, a meno che non ne scelga una nella stessa modifica.
+## Chi può modificare i canali
 
-Un canale dichiarato nel [config seed](seed/) è in sola lettura in questa pagina, e si può comunque provare.
+Gli admin, e gli utenti con l'opzione di ruolo `showConnectionsSettings`. Un utente del genere non può scegliere una credenziale che solo un admin può indicare (vedi [Chi può modificare una credenziale](credentials.html#who-may-change-a-credential)). Quando cambia dove invia un canale, come l'indirizzo di un webhook o l'indirizzo di una Bot API di Telegram, il canale perde la credenziale che indicava, a meno che non ne scelga una nella stessa modifica, così un token non viene mai inviato a un nuovo indirizzo senza che qualcuno lo scelga.
+
+Un canale dichiarato nel [config seed](seed/) è in sola lettura in questa pagina, e si può comunque provare. I canali possono anche stare in un repository; vedi [Come codice](notifications/as-code.html).

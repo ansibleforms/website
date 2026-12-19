@@ -7,13 +7,13 @@ has_toc: false
 redirect_from:
   - /notification-channels/testing.html
 permalink: /notification-channels.html
-translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
+translated_from: a2689812e9677646aa2dec72f0703fc2077f2048
 ---
 
 # Kanały powiadomień
 {: .no_toc }
 
-Wysyłaj prośby o zatwierdzenie i powiadomienia o zadaniach pocztą, na Slack, do Microsoft Teams, na Telegram lub do dowolnego webhooka
+Maile i wiadomości czatu: poczta, Slack, Teams, Telegram, webhooki
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,57 +21,41 @@ Wysyłaj prośby o zatwierdzenie i powiadomienia o zadaniach pocztą, na Slack, 
 
 ---
 
-Dla administratorów: dodaj serwery poczty i kanały czatu, do których formularze wysyłają powiadomienia i zatwierdzenia.
+## Czym jest kanał
+
+Kanał powiadomień to jedno miejsce, do którego AnsibleForms może wysłać wiadomość: serwer poczty, kanał Slack, kanał Microsoft Teams, czat Telegram lub dowolny adres internetowy, który przyjmuje JSON. Administrator dodaje kanały raz, a formularze wskazują je potem w swoich `notifications` i w swoim `approval` przez `channels:`. Formularz nocnych łatek może wskazać `ops-teams`, a gdy webhook Teams się zmieni, zmieniasz go w tym jednym kanale, nie w każdym formularzu.
+
+Wiadomość, której nie da się wysłać, trafia do dziennika. Nigdy nie powoduje niepowodzenia zadania ani zatwierdzenia, którego dotyczyła.
 
 ---
 
-## W tej sekcji
+## Typy
 
-| Strona | Czego dotyczy |
-|---|---|
-| [Poczta](notification-channels/mail.html) | Serwery poczty, serwer domyślny i sposób ich logowania |
-| [Microsoft 365](notification-channels/microsoft-365.html) | Poczta przez Microsoft 365 z OAuth2, od wersji 7.6.0 |
-| [Slack](notification-channels/slack.html) | Przychodzący webhook kanału w Slack |
-| [Microsoft Teams](notification-channels/teams.html) | Webhook Workflows kanału w Teams |
-| [Telegram](notification-channels/telegram.html) | Bot piszący na czacie Telegram |
-| [Webhook](notification-channels/webhook.html) | Żądanie JSON do dowolnego endpointu HTTP |
-| [Testowanie kanału](notification-channels/testing.html) | Wyślij test i co on dowodzi |
+Każdy kanał ma jeden typ, wybierany przy jego tworzeniu. Każdy typ ma tu własną stronę:
 
+- [Poczta](notification-channels/mail.html): poczta przez serwer SMTP, najczęstszy wybór dla próśb o zatwierdzenie.
+- [Microsoft 365](notification-channels/microsoft-365.html): poczta przez Microsoft 365 z rejestracją aplikacji zamiast hasła, od 7.6.0.
+- [Slack](notification-channels/slack.html): wiadomość na kanale Slack, przez przychodzący webhook.
+- [Microsoft Teams](notification-channels/teams.html): karta na kanale Teams, przez webhook Workflows.
+- [Telegram](notification-channels/telegram.html): wiadomość od bota na czacie Telegram.
+- [Webhook](notification-channels/webhook.html): żądanie JSON do dowolnego endpointu HTTP, na przykład systemu zgłoszeń, zbudowane z szablonu.
 
----
-
-## Jak to działa
-
-**Kanał powiadomień** to miejsce, do którego trafiają powiadomienia, dodawane w **Połączenia > Powiadomienia**. Każdy kanał ma jeden z tych typów:
-
-| Typ | Co wysyła |
-|---|---|
-| Poczta | Pocztę przez serwer SMTP lub Microsoft 365: prośby o zatwierdzenie i powiadomienia o zadaniach. |
-| Slack | Wiadomość na kanale Slack, przez jego webhook przychodzący, z przyciskiem do zadania (a przy zatwierdzeniu także Zatwierdź i Odrzuć). |
-| Microsoft Teams | Kartę na kanale Teams, przez webhook Workflows, z przyciskiem do zadania (a przy zatwierdzeniu także Zatwierdź i Odrzuć). |
-| Telegram | Wiadomość od bota na czacie Telegram, z linkiem do zadania. |
-| Webhook | Żądanie JSON do dowolnego endpointu HTTP, zbudowane z szablonu. |
-
-Formularz wskazuje swoje kanały w [powiadomieniach](notifications/jobs.html) i w [zatwierdzeniu](notifications/approvals.html), przez `channels:`. Powiadomienie, którego nie da się wysłać, trafia do dziennika; nigdy nie powoduje niepowodzenia zadania ani zatwierdzenia.
+Od 7.12.0 prośba o zatwierdzenie wysłana na Slack, do Teams, na Telegram lub pocztą zawiera oprócz linku do zadania także **Zatwierdź** i **Odrzuć**. Zobacz [Prośby o zatwierdzenie](notifications/approvals.html).
 
 ---
 
-## Strona powiadomień
+## Dodawanie kanału
 
-Strona w **Połączenia > Powiadomienia** wyświetla każdy kanał z tymi kolumnami:
+Kanały znajdują się w **Połączenia > Powiadomienia**. Lista pokazuje nazwę, typ i opis każdego kanału; domyślny serwer poczty ma po swoim typie pigułkę **Domyślny**.
 
-| Kolumna | Znaczenie |
-|---|---|
-| Włączony | Czy wysyłane są do niego powiadomienia, zobacz [Powiadomienia o zadaniach](notifications/jobs.html#how-the-channels-are-used). |
-| Nazwa | Jak formularze odwołują się do niego w `channels:`. |
-| Typ | Poczta, Slack, Microsoft Teams, Telegram lub Webhook. Domyślny kanał pocztowy pokazuje po typie pigułkę **Domyślny**. |
-| Opis | Do czego służy kanał. |
+**Dodaj kanał powiadomień** otwiera okno z krokami. Najpierw **Kanał**: jego nazwa, którą formularze wpisują w `channels:`, i opcjonalny opis. Potem **Typ**, którego później nie można zmienić. Kolejne kroki zależą od typu i są opisane na jego stronie: kanał pocztowy pyta o poświadczenie i nadawcę, kanał Slack lub Teams o webhook, kanał Telegram o bota, a webhook o endpoint i treść.
 
-**Dodaj kanał powiadomień** otwiera okno: **Kanał** (nazwa i opis), **Typ**, a potem kroki wybranego typu. Typ ustala się przy tworzeniu kanału i potem się nie zmienia. Wiersz otwiera własną stronę kanału, z tymi samymi krokami jako kartami po **Szczegóły** oraz z **Wyślij test**, **Usuń** i **Zapisz** w prawym górnym rogu. Menu wiersza oferuje **Edytuj**, **Włącz** lub **Wyłącz** (zależnie od stanu), **Ustaw jako domyślny** (poczta), **Wyślij test** i **Usuń**.
+Po utworzeniu wiersz otwiera własną stronę kanału, z tymi samymi krokami jako kartami po **Szczegóły** oraz z **Wyślij test**, **Usuń** i **Zapisz** w prawym górnym rogu. Na karcie **Szczegóły** przełącznik **Włączony** włącza lub wyłącza kanał; wyłączony kanał jest pomijany, a dziennik to odnotowuje. Kanał pocztowy ma tam też przełącznik **Domyślny**. Oba zapisuje przycisk **Zapisz**. Menu wiersza oferuje te same działania: **Edytuj**, **Włącz** lub **Wyłącz**, **Ustaw jako domyślny** dla poczty, **Wyślij test** i **Usuń**.
 
-Karta **Szczegóły** na stronie kanału zawiera przełącznik **Włączony**, który zapisuje się od razu, a dla poczty przełącznik **Domyślny**, który zapisuje się przyciskiem **Zapisz**.
+---
 
-Użytkownik, który otwiera te strony z `showConnectionsSettings`, ale bez roli admin, nie może wybrać poświadczenia, które może wskazać tylko admin, zobacz [Kto może zmienić poświadczenie](credentials.html#who-may-change-a-credential). Gdy taki użytkownik zmienia, dokąd kanał wysyła (url webhooka lub jego sprawdzanie certyfikatu, adres Bot API Telegrama), kanał traci wskazane poświadczenie, chyba że w tej samej zmianie wybierze nowe.
+## Kto może zmieniać kanały
 
-Kanał zadeklarowany w [config seed](seed/) jest na tej stronie tylko do odczytu, ale nadal można go przetestować.
+Administratorzy oraz użytkownicy z opcją roli `showConnectionsSettings`. Taki użytkownik nie może wybrać poświadczenia, które może wskazać tylko administrator (zobacz [Kto może zmienić poświadczenie](credentials.html#who-may-change-a-credential)). Gdy zmienia, dokąd kanał wysyła, na przykład adres webhooka lub adres Bot API Telegrama, kanał traci wskazane poświadczenie, chyba że w tej samej zmianie wybierze nowe, więc token nigdy nie trafia w nowe miejsce bez czyjegoś wyboru.
 
+Kanał zadeklarowany w [config seed](seed/) jest na tej stronie tylko do odczytu, ale nadal można go przetestować. Kanały można też trzymać w repozytorium; zobacz [Jako kod](notifications/as-code.html).

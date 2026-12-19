@@ -5,13 +5,13 @@ nav_order: 3
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
 ---
 
 # Notifiche dei job
 {: .no_toc }
 
-Una mail o un messaggio di canale quando un job finisce o cambia
+Una mail o un messaggio quando un job termina o gli succede qualcosa
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,12 +19,9 @@ Una mail o un messaggio di canale quando un job finisce o cambia
 
 ---
 
-## Chi e quando
+## A cosa servono
 
-Le `notifications` di un modulo indicano chi viene informato dei suoi job, e quando:
-
-- **Chi**: `recipients`, indirizzi email, e `channels`, i nomi dei [canali di notifica](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, un webhook). È obbligatorio almeno uno dei due.
-- **Quando**: `onStatus`, quando un job termina (`success`, `failed`, `aborted`, `warning` - un job che [richiede attenzione](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), e `onEvent`, quando succede qualcosa a un job (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
+Un modulo può far sapere alle persone come vanno i suoi job. Un modulo di patch notturne, per esempio, può restare in silenzio quando tutto va bene e pubblicare nel canale Teams del team operativo, e mandargli una mail, appena un'esecuzione fallisce. Tutto si imposta nelle `notifications` del modulo, così ogni modulo decide da sé chi viene informato e quando.
 
 ```yaml
 notifications:
@@ -34,10 +31,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## Chi viene informato
+
+I `recipients` sono indirizzi mail: ognuno riceve una mail. I `channels` sono i nomi dei [canali di notifica](../notification-channels.html) che un admin ha aggiunto in **Connessioni > Notifiche**: Slack, Microsoft Teams, Telegram o un webhook, ognuno dei quali riceve un breve messaggio che indica il modulo, il job e cosa è successo, con un link al job. Un modulo ha bisogno di uno dei due, o di entrambi.
+
+Anche un canale mail può essere indicato in `channels`. La mail ai `recipients` passa allora per quel server invece che per quello predefinito, il che si addice a un modulo le cui mail devono uscire da un relay particolare.
+
+---
+
+## Quando viene inviato
+
+Due liste dicono quando, e un modulo ha bisogno di almeno una delle due.
+
+`onStatus` scatta quando un job termina:
+
+- `success`, `failed` o `aborted`, l'esito del job;
+- `warning`, un job che è terminato ma [richiede attenzione](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (dalla 7.12.0), un job terminato in success, warning o failed che ha cambiato qualcosa su un host; il messaggio indica gli host che ha cambiato;
+- `any`, ogni conclusione.
+
+`onEvent` scatta quando succede qualcosa a un job lungo il percorso:
+
+- `launch` e `relaunch`, quando parte o riparte;
+- `approve` e `reject`, quando la sua approvazione viene decisa, e `timeout`, quando l'ha decisa il timeout dell'approvazione;
+- `delete`, quando il job viene eliminato;
+- `any`, ognuno di questi.
+
+Un modulo che vuole sapere di ogni decisione sulle sue approvazioni, e dei fallimenti, combina le due:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## Quando un messaggio non può partire
+
+Un nome di canale che non esiste, o un canale chat o webhook disattivato, viene saltato, e il log del server lo dice. Un canale mail disattivato non viene saltato: la mail passa invece per il canale mail predefinito, e anche questo il log lo dice. Un messaggio che non si può inviare viene scritto nel log e non fa mai fallire il job.
+
+Le mail sono costruite da template HTML che puoi sostituire con i tuoi: vedi [Template delle mail](#mail-templates).
+
+---
+
+## Template delle mail
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -45,19 +92,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## Come vengono usati i canali
-
-Un form nomina i suoi canali per nome, qui e nella sua [approvazione](approvals.html):
-
-- I canali di chat e webhook ricevono un breve messaggio (il form, il job, cosa è successo) con un link al job.
-- Un canale **mail** nella lista invia la solita mail ai `recipients` tramite quel server invece di quello predefinito.
-- Un nome che non esiste, o un canale di chat o webhook disattivato, viene saltato e il log lo dice.
-- Un canale **mail** disattivato non viene saltato: la mail passa dal canale mail predefinito, e il log lo dice.
-
-Una notifica che non può essere inviata viene scritta nel log; non fa mai fallire il job.
 
 ---
 

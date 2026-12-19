@@ -3,41 +3,49 @@ layout: default
 title: Webhook
 parent: Meldingskanalen
 nav_order: 4
-translated_from: 19ae9bb4aa1467e67ca88495dc087894ce1d9637
+translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
 ---
 
 # Webhook
 {: .no_toc }
 
-Een JSON-verzoek naar een willekeurig HTTP-endpoint
+Een JSON-verzoek naar elk HTTP-endpoint, opgebouwd uit een template
 {: .fs-6 .fw-300 }
 
-Een webhookkanaal stuurt een JSON-verzoek naar een willekeurig HTTP-endpoint. De stap **Endpoint** zegt waarheen en hoe, en de stap **Referenties** bevat het **Bearer-token**:
+1. TOC
+{:toc}
 
-| Veld | Betekenis |
-|---|---|
-| Url | Het adres waarnaar het verzoek wordt gestuurd. |
-| Methode | `POST` (standaard) of `PUT`. |
-| Bearer-token | Een **api**-referentie uit [Verbindingen > Inloggegevens](../credentials.html) waarvan het wachtwoord wordt verstuurd als `Authorization: Bearer <password>`. Leeg: geen token. |
-| Het TLS-certificaat controleren | Standaard aan; schakel het alleen uit voor een endpoint met een zelfondertekend certificaat. |
+---
+
+## Waarvoor het dient
+
+Een webhookkanaal stuurt een JSON-verzoek naar elk webadres: een ticketsysteem, een chat die geen Slack of Teams is, of een eigen script. Met een template bepaal je hoe de JSON eruitziet, zodat de ontvangende kant de velden krijgt die hij verwacht. Een nachtelijk patchformulier kan een ticket openen in je servicedesk als zijn run mislukt, door een webhookkanaal in zijn meldingen te noemen.
+
+---
+
+## Het toevoegen
+
+Onder **Verbindingen > Meldingen**, **Meldingskanaal toevoegen**, geef je het een naam zoals `servicedesk` en kies je het type **Webhook**. Er volgen drie stappen:
+
+- **Referenties**: het **Bearer-token**, een **api**-referentie uit [Verbindingen > Referenties](../credentials.html) waarvan het wachtwoord wordt verstuurd als `Authorization: Bearer <password>`. Laat het leeg als het endpoint geen token nodig heeft.
+- **Endpoint**: de **Url** waarheen het verzoek gaat, de **Methode**, standaard `POST` of `PUT`, en **Het TLS-certificaat controleren**, standaard aan. Zet de controle alleen uit voor een endpoint met een zelfondertekend certificaat.
+- **Inhoud**: extra **Headers** als JSON-object, zoals `{ "X-Source": "ansibleforms" }`, en de **Inhoud**, de JSON-template van de body. Laat de inhoud leeg om de standaardinhoud hieronder te versturen.
+
+---
+
+## De template
 
 {% raw %}
-De stap **Inhoud** bevat **Headers**, extra headers als JSON-object zoals `{ "X-Source": "ansibleforms" }`, en de **Inhoud**, de JSON-template van de body. Deze placeholders worden ingevuld:
+De inhoud is JSON met placeholders tussen dubbele accolades, die voor elk bericht worden ingevuld:
 
-| Placeholder | Waarde |
-|---|---|
-| `{{title}}` | De titel van de melding |
-| `{{text}}` | De tekst ervan |
-| `{{status}}` | De jobstatus |
-| `{{statusMessage}}` | Waarom de job [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention) (status `warning`); anders leeg (vanaf 7.8.0) |
-| `{{event}}` | Het jobevent |
-| `{{jobId}}` | Het job-id |
-| `{{form}}` | De formuliernaam |
-| `{{user}}` | De gebruiker die de job startte |
-| `{{link}}` | De link naar de job |
-| `{{approveLink}}`, `{{rejectLink}}` | De [links Goedkeuren en Afwijzen](../notifications/approvals.html#approve-and-reject-links) van een goedkeuring; anders leeg (vanaf 7.12.0) |
+- `{{title}}` en `{{text}}`: de titel en de tekst van de melding.
+- `{{status}}` en `{{event}}`: de status van de job, zoals `failed`, en het event, zoals `approval`.
+- `{{statusMessage}}`: waarom de job [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention) als zijn status `warning` is; anders leeg (vanaf 7.8.0).
+- `{{jobId}}`, `{{form}}` en `{{user}}`: het id van de job, zijn formulier en de gebruiker die hem startte.
+- `{{link}}`: de link naar de job.
+- `{{approveLink}}` en `{{rejectLink}}`: voor een goedkeuringsverzoek de [links Goedkeuren en Afwijzen](../notifications/approvals.html#deciding-from-the-message); anders leeg (vanaf 7.12.0).
 
-Een placeholder die een hele JSON-string is (`"{{text}}"`) wordt vervangen door de waarde als JSON; binnen een langere string wordt de tekst ervan voor JSON ge-escapet. Een onbekende placeholder blijft staan zoals hij geschreven is. Een lege inhoud verstuurt deze template:
+Een placeholder die een hele JSON-string is, zoals `"{{text}}"`, wordt vervangen door de waarde als JSON. Binnen een langere string wordt de tekst ervan voor JSON ge-escapet. Een placeholder die de app niet kent, blijft staan zoals hij geschreven is. Een lege inhoud verstuurt deze template:
 
 ```json
 {
@@ -50,3 +58,26 @@ Een placeholder die een hele JSON-string is (`"{{text}}"`) wordt vervangen door 
 }
 ```
 {% endraw %}
+
+---
+
+## Als code
+
+In een repository of in de config seed noemt het kanaal zijn referentie:
+
+```yaml
+controller_notifications:
+  - name: servicedesk
+    type: webhook
+    url: https://servicedesk.example.com/api/tickets
+    method: POST
+    token_credential: servicedesk-token
+```
+
+Zie [Als code](../notifications/as-code.html).
+
+---
+
+## Testen
+
+**Test versturen**, op de pagina van het kanaal of in het rijmenu, stuurt een testverzoek naar het endpoint. De test gebruikt het kanaal zoals het is opgeslagen, dus sla je wijzigingen eerst op, en hij werkt ook op een uitgeschakeld kanaal. Als hij mislukt, zegt het dialoogvenster waarom.

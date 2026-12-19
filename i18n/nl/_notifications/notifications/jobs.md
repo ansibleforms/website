@@ -5,13 +5,13 @@ nav_order: 3
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
 ---
 
 # Jobmeldingen
 {: .no_toc }
 
-Een mail of kanaalbericht als een job eindigt of er iets met hem gebeurt
+Een mail of chatbericht als een job eindigt of er iets mee gebeurt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,12 +19,9 @@ Een mail of kanaalbericht als een job eindigt of er iets met hem gebeurt
 
 ---
 
-## Wie en wanneer
+## Waarvoor ze dienen
 
-De `notifications` van een formulier bepalen wie over zijn jobs hoort, en wanneer:
-
-- **Wie**: `recipients`, e-mailadressen, en `channels`, de namen van [meldingskanalen](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, een webhook). Minstens een van de twee is verplicht.
-- **Wanneer**: `onStatus`, wanneer een job eindigt (`success`, `failed`, `aborted`, `warning` - een job die [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention) -, of `any`), en `onEvent`, wanneer er iets met een job gebeurt (`launch`, `relaunch`, `delete`, `approve`, `reject` of `any`).
+Een formulier kan mensen laten weten hoe zijn jobs verlopen. Een nachtelijk patchformulier kan bijvoorbeeld stil blijven als alles goed gaat, en in het Teams-kanaal van het operationsteam posten, en hen mailen, zodra een run mislukt. Alles staat in de `notifications` van het formulier, zodat elk formulier zelf bepaalt wie erover hoort en wanneer.
 
 ```yaml
 notifications:
@@ -34,10 +31,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## Wie erover hoort
+
+`recipients` zijn mailadressen: elk krijgt een mail. `channels` zijn de namen van [meldingskanalen](../notification-channels.html) die een admin toevoegde onder **Verbindingen > Meldingen**: Slack, Microsoft Teams, Telegram of een webhook, die elk een kort bericht krijgen met het formulier, de job en wat er gebeurde, en een link naar de job. Een formulier heeft een van de twee nodig, of beide.
+
+Een mailkanaal mag ook in `channels` staan. De mail aan de `recipients` gaat dan via die server in plaats van de standaardserver, wat past bij een formulier waarvan de mails via een bepaalde relay moeten vertrekken.
+
+---
+
+## Wanneer het verstuurd wordt
+
+Twee lijsten zeggen wanneer, en een formulier heeft er minstens één nodig.
+
+`onStatus` gaat af als een job eindigt:
+
+- `success`, `failed` of `aborted`, de uitkomst van de job;
+- `warning`, een job die eindigde maar [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (vanaf 7.12.0), een job die eindigde in success, warning of failed en iets op een host veranderde; het bericht noemt de hosts die hij veranderde;
+- `any`, elk einde.
+
+`onEvent` gaat af als er onderweg iets met een job gebeurt:
+
+- `launch` en `relaunch`, als hij start of opnieuw start;
+- `approve` en `reject`, als zijn goedkeuring beslist is, en `timeout`, als de time-out van de goedkeuring haar besliste;
+- `delete`, als de job wordt verwijderd;
+- `any`, elk daarvan.
+
+Een formulier dat over elke beslissing op zijn goedkeuringen wil horen, en over mislukkingen, combineert beide:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## Als een bericht niet weg kan
+
+Een kanaalnaam die niet bestaat, of een chat- of webhookkanaal dat uitgeschakeld is, wordt overgeslagen, en de serverlog meldt het. Een mailkanaal dat uitgeschakeld is, wordt niet overgeslagen: de mail gaat in plaats daarvan via het standaardmailkanaal, en ook dat meldt de log. Een bericht dat niet verstuurd kan worden, wordt in de log geschreven en laat de job nooit mislukken.
+
+De mails worden opgebouwd uit HTML-templates die je door eigen templates kunt vervangen: zie [Mailtemplates](#mail-templates).
+
+---
+
+## Mailtemplates
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -45,19 +92,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## Hoe de kanalen gebruikt worden
-
-Een formulier noemt zijn kanalen bij naam, hier en in zijn [goedkeuring](approvals.html):
-
-- De chat- en webhookkanalen krijgen een kort bericht (het formulier, de job, wat er gebeurde) met een link naar de job.
-- Een **mail**kanaal in de lijst stuurt de gewone mail naar `recipients` via die server in plaats van de standaardserver.
-- Een naam die niet bestaat, of een chat- of webhookkanaal dat uit staat, wordt overgeslagen en de log meldt het.
-- Een **mail**kanaal dat uit staat wordt niet overgeslagen: de mail gaat via het standaard mailkanaal, en de log meldt het.
-
-Een melding die niet verstuurd kan worden, wordt in de log geschreven; ze laat de job nooit mislukken.
 
 ---
 

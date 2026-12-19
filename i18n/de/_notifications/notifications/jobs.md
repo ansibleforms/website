@@ -5,13 +5,13 @@ nav_order: 3
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: fe3bb864535233b6019020c62a6429856cc7a25c
+translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
 ---
 
 # Job-Benachrichtigungen
 {: .no_toc }
 
-Eine Mail oder Kanalnachricht, wenn ein Job endet oder etwas geschieht
+Eine Mail oder Chatnachricht, wenn ein Job endet oder ihm etwas geschieht
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,12 +19,9 @@ Eine Mail oder Kanalnachricht, wenn ein Job endet oder etwas geschieht
 
 ---
 
-## Wer und wann
+## Wofür sie da sind
 
-Die `notifications` eines Formulars legen fest, wer über seine Jobs informiert wird und wann:
-
-- **Wer**: `recipients`, E-Mail-Adressen, und `channels`, die Namen von [Benachrichtigungskanälen](../notification-channels.html) (Mail, Slack, Microsoft Teams, Telegram, ein Webhook). Mindestens eines der beiden ist erforderlich.
-- **Wann**: `onStatus`, wenn ein Job endet (`success`, `failed`, `aborted`, `warning` - ein Job, der [Aufmerksamkeit erfordert](../jobs/statuses.html#a-job-that-needs-attention) - oder `any`), und `onEvent`, wenn etwas mit einem Job geschieht (`launch`, `relaunch`, `delete`, `approve`, `reject` oder `any`).
+Ein Formular kann Leuten mitteilen, wie seine Jobs laufen. Ein nächtliches Patch-Formular etwa kann still bleiben, wenn alles gut geht, und in den Teams-Kanal des Betriebsteams posten und ihm eine Mail schicken, sobald ein Lauf fehlschlägt. Alles steht in den `notifications` des Formulars, sodass jedes Formular selbst entscheidet, wer davon erfährt und wann.
 
 ```yaml
 notifications:
@@ -34,10 +31,60 @@ notifications:
     - ops-teams
   onStatus:
     - failed
+```
+
+---
+
+## Wer davon erfährt
+
+`recipients` sind Mailadressen: jede bekommt eine Mail. `channels` sind die Namen von [Benachrichtigungskanälen](../notification-channels.html), die ein Admin unter **Verbindungen > Benachrichtigungen** angelegt hat: Slack, Microsoft Teams, Telegram oder ein Webhook, die jeweils eine kurze Nachricht mit Formular, Job und Geschehen bekommen, mit einem Link zum Job. Ein Formular braucht eines von beiden oder beide.
+
+Auch ein Mailkanal kann in `channels` stehen. Die Mail an die `recipients` geht dann über diesen Server statt über den Standard, was zu einem Formular passt, dessen Mails über ein bestimmtes Relay hinausgehen müssen.
+
+---
+
+## Wann gesendet wird
+
+Zwei Listen sagen wann, und ein Formular braucht mindestens eine davon.
+
+`onStatus` greift, wenn ein Job endet:
+
+- `success`, `failed` oder `aborted`, das Ergebnis des Jobs;
+- `warning`, ein Job, der endete, aber [Aufmerksamkeit braucht](../jobs/statuses.html#a-job-that-needs-attention);
+- `changed` (ab 7.12.0), ein Job, der mit success, warning oder failed endete und auf einem Host etwas änderte; die Nachricht nennt die geänderten Hosts;
+- `any`, jedes Ende.
+
+`onEvent` greift, wenn einem Job unterwegs etwas geschieht:
+
+- `launch` und `relaunch`, wenn er startet oder neu startet;
+- `approve` und `reject`, wenn über seine Genehmigung entschieden wird, und `timeout`, wenn das Timeout der Genehmigung entschied;
+- `delete`, wenn der Job gelöscht wird;
+- `any`, jedes davon.
+
+Ein Formular, das jede Entscheidung über seine Genehmigungen und jeden Fehlschlag erfahren will, kombiniert beide:
+
+```yaml
+notifications:
+  channels:
+    - ops-teams
+  onStatus:
+    - failed
   onEvent:
     - approve
     - reject
 ```
+
+---
+
+## Wenn eine Nachricht nicht gehen kann
+
+Ein Kanalname, den es nicht gibt, oder ein ausgeschalteter Chat- oder Webhook-Kanal wird übersprungen, und das Server-Log sagt es. Ein ausgeschalteter Mailkanal wird nicht übersprungen: die Mail geht stattdessen über den Standard-Mailkanal, und auch das sagt das Log. Eine Nachricht, die nicht gesendet werden kann, wird ins Log geschrieben und lässt den Job nie scheitern.
+
+Die Mails werden aus HTML-Vorlagen gebaut, die Sie durch eigene ersetzen können: siehe [Mailvorlagen](#mail-templates).
+
+---
+
+## Mailvorlagen
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -45,19 +92,6 @@ notifications:
 {% assign notifications_object = form_object.help | where: "name", "Notifications" | first %}
 
 {{ notifications_object.description | markdownify }}
-
----
-
-## Wie die Kanäle verwendet werden
-
-Ein Formular nennt seine Kanäle über ihren Namen, hier und in seiner [Genehmigung](approvals.html):
-
-- Die Chat- und Webhook-Kanäle erhalten eine kurze Nachricht (das Formular, der Job, was passiert ist) mit einem Link zum Job.
-- Ein **Mail**-Kanal in der Liste sendet die übliche Mail an `recipients` über diesen Server statt über den Standardserver.
-- Ein Name, der nicht existiert, oder ein ausgeschalteter Chat- oder Webhook-Kanal wird übersprungen, und das Protokoll vermerkt es.
-- Ein ausgeschalteter **Mail**-Kanal wird nicht übersprungen: Die Mail geht stattdessen über den Standard-Mail-Kanal, und das Protokoll vermerkt es.
-
-Eine Benachrichtigung, die nicht gesendet werden kann, wird ins Protokoll geschrieben; sie lässt den Job nie fehlschlagen.
 
 ---
 

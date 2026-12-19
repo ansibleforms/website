@@ -2,13 +2,13 @@
 layout: default
 title: Genehmigungsanfragen
 nav_order: 4
-translated_from: 31b667454aa68727a0ae909452ee407818919c83
+translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
 ---
 
 # Genehmigungsanfragen
 {: .no_toc }
 
-Per Mail oder Kanal um Genehmigung bitten und aus der Nachricht entscheiden
+Per Mail oder im Chat um Genehmigung bitten und aus der Nachricht entscheiden
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,12 +16,25 @@ Per Mail oder Kanal um Genehmigung bitten und aus der Nachricht entscheiden
 
 ---
 
+## Wie es funktioniert
+
+Erreicht ein Job einen [Genehmigungspunkt](../forms/approval.html), hält er an und wartet auf eine Entscheidung. AnsibleForms sendet dann eine Genehmigungsanfrage an die Leute, die entscheiden können, per Mail, im Chat oder beides. Sie lesen, was der Job tun will, und antworten aus der Nachricht selbst.
+
+Eine Änderung an einer Produktionsdatenbank, zum Beispiel:
+
+1. Ann startet das Formular; der Job hält an seiner Genehmigung an.
+2. Das DBA-Team bekommt eine Mail und eine Nachricht in seinem Teams-Kanal.
+3. Maria tippt auf dem Handy auf **Genehmigen**, bestätigt, und der Job läuft.
+4. Der Teams-Kanal bekommt eine kurze Notiz: "Job 42: approved by maria at 10:42".
+
+---
+
 ## Wer gefragt wird
 
-Wenn ein Job einen [Genehmigungspunkt](../forms/approval.html) erreicht, wartet er, und die Anfrage der Genehmigung geht hinaus:
+Die Genehmigung nennt in zwei Listen, wohin ihre Anfrage geht:
 
-- `notifications`: die E-Mail-Adressen, die die Genehmigungsmail erhalten;
-- `channels`: die [Benachrichtigungskanäle](../notification-channels.html), die die Genehmigungsnachricht erhalten, Slack, Microsoft Teams, Telegram oder ein Webhook. Ein Mail-Kanal in der Liste sendet die Genehmigungsmail über diesen Server statt über den Standardserver.
+- `notifications`: Mailadressen, die die Genehmigungsmail bekommen.
+- `channels`: [Benachrichtigungskanäle](../notification-channels.html), die sie als Nachricht bekommen.
 
 ```yaml
 approval:
@@ -36,32 +49,68 @@ approval:
     - dba
 ```
 
-Mit [Stufen](../forms/approval.html#approvers-and-stages) sendet jede Stufe beim Start ihre eigene Anfrage, mit der Stufe im Titel ("Titel: DBAs (Stufe 2 von 2)"). Eine Stufe kann eigene `notifications` und `channels` nennen; ohne sie gelten die der Genehmigung.
+Ein paar Details:
+
+- Ein Mailkanal in `channels` sendet die Genehmigungsmail über diesen Server.
+- Wer entscheiden darf, kommt aus `roles`, `groups` und `users`, nicht aus diesen Listen.
+- Eine Anfrage an jemanden zu senden macht ihn nicht zum Genehmiger.
+
+### Mit Stufen
+
+Hat die Genehmigung [Stufen](../forms/approval.html), fragt jede Stufe, sobald sie beginnt:
+
+- Ihr Titel sagt, welche Stufe es ist: "Production database change: DBAs (stage 2 of 2)".
+- Eine Stufe kann eigene `notifications` und `channels` nennen.
+- Eine Stufe, die keine nennt, nutzt die der Genehmigung.
+
+So kann die Teamleitung per Mail gefragt werden und die DBAs später in ihrem eigenen Kanal.
 
 ---
 
-## Links Genehmigen und Ablehnen
+## Aus der Nachricht entscheiden
 
-Ab 7.12.0 hat die Anfrage drei Schaltflächen, **Genehmigen**, **Ablehnen** und **Job öffnen**: auf der Teams-Karte, in der Slack-Nachricht, in der Mail und als Links im Telegram-Text. Ein Webhook erhält die ersten beiden als `{{approveLink}}` und `{{rejectLink}}`.
+Ab 7.12.0 trägt jede Anfrage drei Schaltflächen:
 
-**Genehmigen** und **Ablehnen** öffnen den Prüfdialog des Jobs mit dieser Wahl ausgefüllt, wenn nötig nach einer Anmeldung (auch Single Sign-on):
+- **Genehmigen**: öffnet die Prüfung des Jobs mit Genehmigen vorausgewählt.
+- **Ablehnen**: öffnet die Prüfung des Jobs mit Ablehnen vorausgewählt.
+- **Job öffnen**: öffnet die Seite des Jobs.
 
-```text
-https://af.example.com/jobs/42?decide=approve&round=89c33307-...
-```
+Wo sie erscheinen:
 
-Ein Link entscheidet nichts von selbst: Der Genehmiger klickt die Wahl im Dialog noch an, geprüft wie jede andere Stimme, also ändert ein Mailscanner, der ihn öffnet, nichts. Ein Link einer beendeten Stufe sagt, dass die Genehmigung schon entschieden ist, und wer nicht entscheiden darf, erfährt es. Ohne **Öffentliche Root-URL** (**System > Allgemein**, Tab **Server**, siehe [Reverse Proxy](../production/reverse-proxy.html)) tragen die Nachrichten keine Links.
+- **Mail, Microsoft Teams und Slack**: als Schaltflächen.
+- **Telegram**: als Links im Text.
+- **Webhook**: als {% raw %}`{{approveLink}}`{% endraw %} und {% raw %}`{{rejectLink}}`{% endraw %}, für seinen Payload.
+
+Genehmigen und Ablehnen führen zu AnsibleForms, wo der Genehmiger mit einem Klick bestätigt. Wer nicht angemeldet ist, meldet sich zuerst an, auch per Single Sign-on, und landet im selben Dialog. Mit einer [Slack-App](../notification-channels/slack.html#voting-from-slack) stimmen Genehmiger stattdessen in Slack selbst ab.
+
+### Warum ein Link sicher ist
+
+- Der Link entscheidet allein nichts: der Genehmiger bestätigt noch.
+- Die Stimme wird wie jede andere geprüft, also kann nur ein Genehmiger dieser Stufe sie abgeben.
+- Ein Mailscanner oder eine Chatvorschau, die den Link öffnet, ändert nichts.
+- Ein Link einer beendeten Stufe sagt, dass die Genehmigung schon entschieden ist.
+
+Ein Link sieht so aus: `https://af.example.com/jobs/42?decide=approve&round=89c3...`.
+
+### Was die Links brauchen
+
+Die Links werden aus der eigenen Adresse der App gebaut, der **Öffentlichen Root-URL** unter **System > Allgemein**, auf dem Tab **Server** (siehe [Hinter einem Reverse Proxy](../production/reverse-proxy.html)). Ohne sie tragen die Anfragen keine Schaltflächen.
 
 ---
 
-## Sobald eine Stufe entschieden ist
+## Wenn eine Stufe entschieden ist
 
-Ab 7.12.0 erfahren die Kanäle, wie sie endete:
+Ab 7.12.0 erfahren die Kanäle auch, wie jede Stufe endete, sodass niemand eine Anfrage öffnet, die jemand anders schon beantwortet hat.
 
-| Kanal | Was er erhält |
-|---|---|
-| Microsoft Teams, Slack | Eine kurze Folgenachricht, wenn die Stufe endet: "Job 42: approved by maria at 10:42", oder abgelehnt, abgelaufen, abgebrochen, gelöscht |
-| Telegram | Seine Nachricht wird bei jeder Stimme bearbeitet, mit wer wann gestimmt hat, und verliert ihre Links Genehmigen und Ablehnen, sobald die Stufe endet |
-| Mail, Webhook | Nichts weiter |
+- **Microsoft Teams und Slack**: eine kurze Folgenachricht, wenn die Stufe endet.
+- **Telegram**: seine Nachricht wird bei jeder Stimme bearbeitet und verliert am Ende ihre Links.
+- **Slack-App**: ihre Nachricht wird bei jeder Stimme bearbeitet und verliert am Ende ihre Schaltflächen.
+- **Mail und Webhooks**: nach der Anfrage nichts mehr.
 
-Die Zeiten sind in der Zeitzone der App (**Einstellungen > Erscheinungsbild > Standardwerte**). Eine Folgenachricht kommt einmal pro Stufe, egal wie viele abstimmen. Die Stimme einer Vertretung sagt, für wen: "approved by john, for ldap/maria" (siehe [Delegation](../forms/approval.html#delegation)).
+Eine Folgenachricht sagt, wie die Stufe endete und wer entschied:
+
+- "Job 42: approved by maria at 10:42"
+- "Job 42: rejected by tom at 11:05"
+- ebenso für eine Stufe, die abgelaufen ist, abgebrochen wurde oder deren Job gelöscht wurde.
+
+Sie kommt einmal pro Stufe, egal wie viele abstimmen, sodass eine Stufe mit drei nötigen Genehmigungen den Kanal nicht füllt. Zeiten stehen in der Zeitzone der App (**Einstellungen > Erscheinungsbild > Standardwerte**). Die Stimme einer Vertretung sagt, für wen: "approved by john, for ldap/maria" (siehe [Vertretung](../forms/approval.html)).

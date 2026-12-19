@@ -2,13 +2,13 @@
 layout: default
 title: コードとして
 nav_order: 6
-translated_from: 87cfad9d64237bc718156f3178d3242d4b20e2f7
+translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
 ---
 
 # コードとして
 {: .no_toc }
 
-リポジトリや config seed 内の通知チャネル
+リポジトリや構成シード内の通知チャネル
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,47 +16,64 @@ translated_from: 87cfad9d64237bc718156f3178d3242d4b20e2f7
 
 ---
 
+## コードとして保つ理由
+
+チャネルは通常、**接続 > 通知** で手作業で追加します。ファイルに置くこともできます。フォームと同じくレビューされバージョン管理される git リポジトリ、または新しいインスタンスを一度にセットアップする構成シードです。テスト用と本番用の AnsibleForms を運用するチームは、両方に同じチャネルを持たせ、それぞれ環境変数で自分の Webhook を指すようにできます。
+
+シークレットはこれらのファイルに書きません。Webhook のアドレスは `${ENV}` 参照で、パスワードやトークンはチャネルが指定する認証情報です。
+
+---
+
 ## リポジトリ内
 
-用途 **通知**（`use_for_notifications`）のリポジトリは、任意の YAML ファイルの `controller_notifications:` リストにチャネルを持ち、それぞれ `name` で特定されます（[git での設定](../repositories/config-as-code.html)を参照）。種類ごとの例：
+用途 **通知**（`use_for_notifications`）のリポジトリは、任意の YAML ファイルの `controller_notifications:` リストにチャネルを持ちます。各エントリは `name` で特定されるので、名前を変えると新しいチャネルになります（[git での設定](../repositories/config-as-code.html)を参照）。
 
+種類ごとの例です。
+
+{% raw %}
 ```yaml
 controller_notifications:
   - name: mail
     type: mail
-    credential: smtp-login           # an smtp credential: server, port, TLS and login
+    credential: smtp-login           # smtp 認証情報：サーバー、ポート、TLS、ログイン
     from_address: ansibleforms@example.com
-    is_active: true                  # the mail channel the app sends its own mail with
+    is_active: true                  # アプリが自身のメールを送るメールチャネル
+
   - name: m365
     type: mail
-    credential: m365-mail            # an entraid credential: mail through Microsoft 365
-    send_through: graph              # graph (the default) or smtp
+    credential: m365-mail            # entraid 認証情報：Microsoft 365 経由のメール
+    send_through: graph              # graph（既定）または smtp
     from_address: noreply@example.com
+
   - name: ops-slack
     type: slack
-    webhook_url: ${SLACK_WEBHOOK}    # a Slack incoming webhook
+    webhook_url: ${SLACK_WEBHOOK}    # Slack の受信 Webhook
+
   - name: ops-teams
     type: teams
-    webhook_url: ${TEAMS_WEBHOOK}    # a Teams Workflows webhook
+    webhook_url: ${TEAMS_WEBHOOK}    # Teams の Workflows の Webhook
+
   - name: ops-telegram
     type: telegram
-    chat_id: "-1001234567890"        # the chat, group or channel the bot posts in
-    token_credential: telegram-bot   # an api credential whose password is the bot token
+    chat_id: "-1001234567890"        # ボットが投稿するチャット、グループ、チャネル
+    token_credential: telegram-bot   # パスワードがボットトークンである api 認証情報
+
   - name: itsm
     type: webhook
     url: https://itsm.example.com/api/events
     method: POST
-    token_credential: itsm-token     # sent as a bearer token
+    token_credential: itsm-token     # Bearer トークンとして送られる
     payload: '{ "summary": "{{title}}", "detail": "{{text}}", "link": "{{link}}" }'
 ```
+{% endraw %}
 
-Webhook の URL やその他の秘密は `${ENV}` 参照か認証情報だけで、ファイルには書きません。
+各エントリには、チャネルをオフのままにする `enabled: false` や、説明を 1 行書く `description` も指定できます。`is_active` にできるメールチャネルは 1 つだけです。
 
 ---
 
-## config seed 内
+## 構成シード内
 
-seed の `notifications:` セクションは同じエントリを `items:` の下に宣言します（7.8.0 より前は `notification_channels`）。そのページでは読み取り専用です。ファイル全体は [seed の例](../seed/example.html)を参照してください。
+[構成シード](../seed/)は、同じエントリを `notifications:` セクションの `items:` の下に宣言します（7.8.0 より前は `notification_channels`）。シードが宣言したチャネルは、アプリのそのページでは読み取り専用です。ファイル全体は[シードの例](../seed/example.html)を参照してください。
 
 ```yaml
 notifications:

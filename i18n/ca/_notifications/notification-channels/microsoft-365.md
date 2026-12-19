@@ -3,13 +3,13 @@ layout: default
 title: Microsoft 365
 parent: Canals de notificació
 nav_order: 1.5
-translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
+translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
 ---
 
 # Microsoft 365
 {: .no_toc }
 
-Envia correu a través de Microsoft 365 amb OAuth2 en lloc d'una contrasenya
+Correu per Microsoft 365 amb un registre d'aplicació, sense contrasenya
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,18 +17,16 @@ Envia correu a través de Microsoft 365 amb OAuth2 en lloc d'una contrasenya
 
 ---
 
-## Per què OAuth2
+## Per què fer-lo servir
 
-Microsoft desactiva per defecte l'SMTP AUTH amb usuari i contrasenya (autenticació bàsica) a Exchange Online a finals de desembre de 2026.
+Microsoft desactiva per defecte l'inici de sessió SMTP amb usuari i contrasenya (autenticació bàsica) a Exchange Online a finals de desembre de 2026. Des de la 7.6.0 un canal de correu pot enviar per Microsoft 365 amb un registre d'aplicació: el canal anomena una credencial **Microsoft Entra ID** en lloc d'una smtp. Els canals de correu amb una credencial smtp continuen enviant com abans.
 
-Des de la 7.6.0 un canal de correu pot enviar a través de Microsoft 365 amb un registre d'aplicació. Nomena una credencial **Microsoft Entra ID** en lloc d'una smtp, i **Envia a través de** indica com envia:
+Hi ha dues maneres d'enviar, que es trien amb **Envia a través de** al pas **Credencials** del canal:
 
-| Envia a través de | Com envia | Què necessita Microsoft 365 |
-|---|---|---|
-| **Microsoft Graph** (el predeterminat) | HTTPS al `sendMail` de Graph, com la bústia del remitent, sense SMTP | El permís d'aplicació `Mail.Send`, o Exchange RBAC for Applications |
-| **SMTP (OAuth2)** | `smtp.office365.com`, port 587 amb STARTTLS, amb un token en lloc d'una contrasenya | El permís `SMTP.SendAsApp`, l'aplicació a Exchange i l'SMTP AUTH activat per a la bústia |
+- **Microsoft Graph**, el predeterminat, envia per HTTPS a Microsoft Graph, sense SMTP. L'aplicació necessita el permís `Mail.Send`, que pots limitar a la bústia que envia. És la més senzilla.
+- **SMTP (OAuth2)** envia per `smtp.office365.com` al port 587 amb STARTTLS, iniciant la sessió amb un token en lloc d'una contrasenya. L'aplicació necessita el permís `SMTP.SendAsApp`, ha d'estar registrada a Exchange, i la bústia necessita l'SMTP AUTH activat.
 
-El **Remitent** del pas **Remitent** és la bústia en nom de la qual s'envia el correu. Els canals amb una credencial smtp envien com abans.
+En tots dos casos, el **Remitent** del pas **Remitent** és la bústia en nom de la qual s'envia el correu, com ara `noreply@contoso.com`.
 
 ---
 
@@ -80,7 +78,7 @@ Set-CASMailbox -Identity noreply@contoso.com -SmtpClientAuthenticationDisabled $
 
 ## Un certificat en lloc d'un secret
 
-Una credencial Entra ID pot iniciar sessió amb un certificat en lloc del seu secret de client, només per al correu:
+Una credencial Entra ID pot iniciar la sessió amb un certificat en lloc del seu secret de client, només per al correu:
 
 1. Crea un certificat i la seva clau, per exemple:
 
@@ -91,15 +89,15 @@ Una credencial Entra ID pot iniciar sessió amb un certificat en lloc del seu se
 2. Puja el certificat (`ansibleforms-mail.pem`) al registre d'aplicació, a **Certificates & secrets > Certificates**.
 3. A la credencial, posa **Inicia la sessió amb** a **Certificat** i enganxa el **Certificat** i la seva clau privada, la **Clau del client** (PEM, RSA, sense frase de pas). Tots dos es comproven en fer **Desa**; la clau es desa xifrada i no es torna a mostrar mai.
 
-L'inici de sessió SSO sempre fa servir el secret de client: amb **Certificat** triat, la credencial mostra un **Secret del client** opcional per a això, així que una mateixa credencial pot servir per a l'inici de sessió i per al correu. A la [llavor de configuració](../seed/), una credencial `entraid` porta el certificat a `client_cert` i la seva clau a `client_key`, i el canal de correu pren `send_through: graph` o `send_through: smtp`.
+L'inici de sessió SSO sempre fa servir el secret de client: amb **Certificat** triat, la credencial mostra un **Secret del client** opcional per a això, així que una mateixa credencial pot servir per a l'inici de sessió i per al correu. Al [config seed](../seed/), una credencial `entraid` porta el certificat a `client_cert` i la seva clau a `client_key`, i el canal de correu pren `send_through: graph` o `send_through: smtp`.
 
 ---
 
 ## Quan Microsoft ho rebutja
 
-**Envia una prova** al canal diu en paraules planeres què falta, mai el secret, la clau ni el token:
+**Envia una prova** al canal diu en paraules planeres què falta, i mai mostra el secret, la clau ni el token. Les causes habituals són:
 
-- el permís `Mail.Send`, o el seu consentiment d'administrador
-- una bústia de remitent fora de l'abast de l'aplicació (Exchange RBAC for Applications), o una bústia que no existeix
-- un secret de client o un certificat incorrecte o caducat
-- l'SMTP AUTH desactivat per a la bústia, amb **SMTP (OAuth2)**
+- falta el permís `Mail.Send`, o no se n'ha concedit el consentiment d'administrador;
+- la bústia del remitent és fora de l'abast de l'aplicació (Exchange RBAC for Applications), o no existeix;
+- el secret de client o el certificat és incorrecte o ha caducat;
+- l'SMTP AUTH està desactivat per a la bústia, amb **SMTP (OAuth2)**.

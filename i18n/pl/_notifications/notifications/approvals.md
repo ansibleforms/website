@@ -2,13 +2,13 @@
 layout: default
 title: Prośby o zatwierdzenie
 nav_order: 4
-translated_from: 31b667454aa68727a0ae909452ee407818919c83
+translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
 ---
 
 # Prośby o zatwierdzenie
 {: .no_toc }
 
-Prośba o zatwierdzenie mailem lub na kanale i decyzja z wiadomości
+Prośba o zatwierdzenie mailem lub na czacie i decyzja z wiadomości
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,12 +16,25 @@ Prośba o zatwierdzenie mailem lub na kanale i decyzja z wiadomości
 
 ---
 
+## Jak to działa
+
+Gdy zadanie dochodzi do [punktu zatwierdzenia](../forms/approval.html), zatrzymuje się i czeka na decyzję. AnsibleForms wysyła wtedy prośbę o zatwierdzenie do osób, które mogą zdecydować, mailem, na czacie lub na oba sposoby. Czytają one, co zadanie chce zrobić, i odpowiadają z samej wiadomości.
+
+Na przykład zmiana w produkcyjnej bazie danych:
+
+1. Ann uruchamia formularz; zadanie zatrzymuje się na zatwierdzeniu.
+2. Zespół DBA dostaje mail i wiadomość na swoim kanale Teams.
+3. Maria stuka **Zatwierdź** na telefonie, potwierdza, a zadanie rusza.
+4. Kanał Teams dostaje krótką notkę: "Job 42: approved by maria at 10:42".
+
+---
+
 ## Kogo się pyta
 
-Gdy zadanie dochodzi do [punktu zatwierdzenia](../forms/approval.html), czeka, a prośba o zatwierdzenie zostaje wysłana:
+Zatwierdzenie wskazuje, dokąd trafia jego prośba, w dwóch listach:
 
-- `notifications`: adresy e-mail, które dostają mail z prośbą o zatwierdzenie;
-- `channels`: [kanały powiadomień](../notification-channels.html), które dostają wiadomość z prośbą, Slack, Microsoft Teams, Telegram lub webhook. Kanał mail na liście wysyła mail z prośbą przez ten serwer zamiast domyślnego.
+- `notifications`: adresy e-mail, które dostają mail z prośbą o zatwierdzenie.
+- `channels`: [kanały powiadomień](../notification-channels.html), które dostają ją jako wiadomość.
 
 ```yaml
 approval:
@@ -36,32 +49,68 @@ approval:
     - dba
 ```
 
-Przy [etapach](../forms/approval.html#approvers-and-stages) każdy etap wysyła własną prośbę na początku, z etapem w tytule ("Tytuł: DBAs (etap 2 z 2)"). Etap może wskazać własne `notifications` i `channels`; bez nich używa tych z zatwierdzenia.
+Kilka szczegółów:
+
+- Kanał pocztowy w `channels` wysyła mail z prośbą o zatwierdzenie przez ten serwer.
+- Kto może decydować, wynika z `roles`, `groups` i `users`, a nie z tych list.
+- Wysłanie komuś prośby nie czyni go zatwierdzającym.
+
+### Z etapami
+
+Gdy zatwierdzenie ma [etapy](../forms/approval.html), każdy etap prosi w chwili, gdy się zaczyna:
+
+- Jego tytuł mówi, który to etap: "Production database change: DBAs (stage 2 of 2)".
+- Etap może wskazać własne `notifications` i `channels`.
+- Etap, który nie wskazuje żadnych, używa tych z zatwierdzenia.
+
+Dzięki temu kierownika zespołu można zapytać mailem, a administratorów baz danych później na ich własnym kanale.
 
 ---
 
-## Linki Zatwierdź i Odrzuć
+## Decyzja z wiadomości
 
-Od 7.12.0 prośba ma trzy przyciski, **Zatwierdź**, **Odrzuć** i **Otwórz zadanie**: na karcie Teams, w wiadomości Slack, w mailu, a w Telegramie jako linki w tekście. Webhook dostaje pierwsze dwa jako `{{approveLink}}` i `{{rejectLink}}`.
+Od 7.12.0 każda prośba ma trzy przyciski:
 
-**Zatwierdź** i **Odrzuć** otwierają okno przeglądu zadania z tym wyborem zaznaczonym, po zalogowaniu, gdy trzeba (także przez single sign-on):
+- **Zatwierdź**: otwiera przegląd zadania z gotowym wyborem Zatwierdź.
+- **Odrzuć**: otwiera przegląd zadania z gotowym wyborem Odrzuć.
+- **Otwórz zadanie**: otwiera stronę zadania.
 
-```text
-https://af.example.com/jobs/42?decide=approve&round=89c33307-...
-```
+Gdzie się pojawiają:
 
-Link sam niczego nie rozstrzyga: zatwierdzający wciąż klika wybór w oknie, sprawdzany jak każdy inny głos, więc skaner poczty, który go otworzy, niczego nie zmienia. Link zakończonego etapu mówi, że zatwierdzenie jest już rozstrzygnięte, a kto nie może decydować, dowiaduje się o tym. Bez **Publiczny główny adres URL** (**System > Ogólne**, karta **Serwer**, zobacz [Reverse proxy](../production/reverse-proxy.html)) wiadomości nie mają linków.
+- **Poczta, Microsoft Teams i Slack**: jako przyciski.
+- **Telegram**: jako linki w tekście.
+- **Webhook**: jako {% raw %}`{{approveLink}}`{% endraw %} i {% raw %}`{{rejectLink}}`{% endraw %}, do użycia w jego treści.
+
+Zatwierdź i Odrzuć prowadzą do AnsibleForms, gdzie zatwierdzający potwierdza jednym kliknięciem. Kto nie jest zalogowany, najpierw się loguje, także przez single sign-on, i trafia do tego samego okna. Z [aplikacją Slack](../notification-channels/slack.html#voting-from-slack) zatwierdzający głosują zamiast tego w samym Slacku.
+
+### Dlaczego link jest bezpieczny
+
+- Link sam niczego nie rozstrzyga: zatwierdzający wciąż potwierdza.
+- Głos jest sprawdzany jak każdy inny, więc oddać go może tylko zatwierdzający tego etapu.
+- Skaner poczty lub podgląd czatu, który otworzy link, niczego nie zmienia.
+- Link z zakończonego etapu mówi, że zatwierdzenie jest już rozstrzygnięte.
+
+Link wygląda tak: `https://af.example.com/jobs/42?decide=approve&round=89c3...`.
+
+### Czego potrzebują linki
+
+Linki są budowane z własnego adresu aplikacji, **Publiczny główny adres URL** w **System > Ogólne**, na karcie **Serwer** (zobacz [Za reverse proxy](../production/reverse-proxy.html)). Bez niego prośby nie mają przycisków.
 
 ---
 
 ## Gdy etap zostanie rozstrzygnięty
 
-Od 7.12.0 kanały dowiadują się, jak się skończył:
+Od 7.12.0 kanały dowiadują się też, jak skończył się każdy etap, więc nikt nie otwiera prośby, na którą ktoś inny już odpowiedział.
 
-| Kanał | Co dostaje |
-|---|---|
-| Microsoft Teams, Slack | Jedną krótką wiadomość uzupełniającą, gdy etap się kończy: "Job 42: approved by maria at 10:42", albo odrzucone, przekroczony czas, przerwane, usunięte |
-| Telegram | Jego wiadomość jest edytowana przy każdym głosie, z tym kto i kiedy głosował, i traci linki Zatwierdź i Odrzuć, gdy etap się kończy |
-| Mail, webhook | Nic więcej |
+- **Microsoft Teams i Slack**: jedna krótka wiadomość uzupełniająca, gdy etap się kończy.
+- **Telegram**: jego wiadomość jest zmieniana przy każdym głosie i na końcu traci linki.
+- **Aplikacja Slack**: jej wiadomość jest zmieniana przy każdym głosie i na końcu traci przyciski.
+- **Poczta i webhooki**: po prośbie nic więcej.
 
-Godziny są w strefie czasowej aplikacji (**Ustawienia > Wygląd > Wartości domyślne**). Wiadomość uzupełniająca przychodzi raz na etap, niezależnie od liczby głosujących. Głos zastępcy mówi, za kogo: "approved by john, for ldap/maria" (zobacz [Delegowanie](../forms/approval.html#delegation)).
+Wiadomość uzupełniająca mówi, jak skończył się etap i kto zdecydował:
+
+- "Job 42: approved by maria at 10:42"
+- "Job 42: rejected by tom at 11:05"
+- tak samo dla etapu, któremu minął limit czasu, który przerwano albo którego zadanie usunięto.
+
+Przychodzi raz na etap, niezależnie od liczby głosujących, więc etap wymagający trzech zatwierdzeń nie zapełnia kanału. Godziny są w strefie czasowej aplikacji (**Ustawienia > Wygląd > Wartości domyślne**). Głos zastępcy mówi, za kogo: "approved by john, for ldap/maria" (zobacz [Delegowanie](../forms/approval.html)).

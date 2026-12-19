@@ -42,7 +42,7 @@ The payload is JSON with placeholders in double braces, filled in for each messa
 - `{{statusMessage}}`: why the job [needs attention](../jobs/statuses.html#a-job-that-needs-attention) when its status is `warning`; empty otherwise (from 7.8.0).
 - `{{jobId}}`, `{{form}}` and `{{user}}`: the job's id, its form and the user who started it.
 - `{{link}}`: the link to the job.
-- `{{approveLink}}` and `{{rejectLink}}`: for an approval request, the [Approve and Reject links](../notifications/approvals.html#approve-and-reject-links); empty otherwise (from 7.12.0).
+- `{{approveLink}}` and `{{rejectLink}}`: for an approval request, the [Approve and Reject links](../notifications/approvals.html#deciding-from-the-message); empty otherwise (from 7.12.0).
 
 A placeholder that is a whole JSON string, such as `"{{text}}"`, is replaced by the value as JSON. Inside a longer string, its text is escaped for JSON. A placeholder the app does not know is left as written. An empty payload sends this template:
 

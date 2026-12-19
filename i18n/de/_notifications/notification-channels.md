@@ -7,13 +7,13 @@ has_toc: false
 redirect_from:
   - /notification-channels/testing.html
 permalink: /notification-channels.html
-translated_from: 7cfc2749d565772022e6c0d8ecf41493a0513790
+translated_from: a2689812e9677646aa2dec72f0703fc2077f2048
 ---
 
 # Benachrichtigungskanäle
 {: .no_toc }
 
-Genehmigungsanfragen und Job-Benachrichtigungen per Mail, an Slack, Microsoft Teams, Telegram oder einen beliebigen Webhook senden
+Wohin Mails und Chatnachrichten gehen: Mail, Slack, Teams, Telegram, Webhooks
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,57 +21,41 @@ Genehmigungsanfragen und Job-Benachrichtigungen per Mail, an Slack, Microsoft Te
 
 ---
 
-Für Administratoren: Fügen Sie die Mailserver und Chat-Kanäle hinzu, an die Formulare ihre Benachrichtigungen und Genehmigungen senden.
+## Was ein Kanal ist
+
+Ein Benachrichtigungskanal ist ein Ziel, an das AnsibleForms eine Nachricht senden kann: ein Mailserver, ein Slack-Kanal, ein Microsoft-Teams-Kanal, ein Telegram-Chat oder jede Webadresse, die JSON annimmt. Ein Admin legt die Kanäle einmal an, und Formulare nennen sie dann in ihren `notifications` und in ihrer `approval` mit `channels:`. Ein nächtliches Patch-Formular kann `ops-teams` nennen, und ändert sich der Teams-Webhook, ändern Sie ihn an diesem einen Kanal, nicht in jedem Formular.
+
+Eine Nachricht, die nicht gesendet werden kann, wird ins Log geschrieben. Sie lässt nie den Job oder die Genehmigung scheitern, um die es ging.
 
 ---
 
-## In diesem Abschnitt
+## Die Typen
 
-| Seite | Inhalt |
-|---|---|
-| [Mail](notification-channels/mail.html) | Mailserver, der Standardserver und wie sie sich anmelden |
-| [Microsoft 365](notification-channels/microsoft-365.html) | Mail über Microsoft 365 mit OAuth2, ab 7.6.0 |
-| [Slack](notification-channels/slack.html) | Der eingehende Webhook eines Kanals in Slack |
-| [Microsoft Teams](notification-channels/teams.html) | Der Workflows-Webhook eines Kanals in Teams |
-| [Telegram](notification-channels/telegram.html) | Ein Bot, der in einem Telegram-Chat postet |
-| [Webhook](notification-channels/webhook.html) | Eine JSON-Anfrage an einen beliebigen HTTP-Endpunkt |
-| [Einen Kanal testen](notification-channels/testing.html) | Test senden und was er beweist |
+Jeder Kanal hat einen Typ, der beim Anlegen gewählt wird. Jeder hat hier eine eigene Seite:
 
+- [Mail](notification-channels/mail.html): Mail über einen SMTP-Server, die häufigste Wahl für Genehmigungsanfragen.
+- [Microsoft 365](notification-channels/microsoft-365.html): Mail über Microsoft 365 mit einer App-Registrierung statt eines Passworts, ab 7.6.0.
+- [Slack](notification-channels/slack.html): eine Nachricht in einem Slack-Kanal, über einen eingehenden Webhook.
+- [Microsoft Teams](notification-channels/teams.html): eine Karte in einem Teams-Kanal, über einen Workflows-Webhook.
+- [Telegram](notification-channels/telegram.html): eine Nachricht eines Bots in einem Telegram-Chat.
+- [Webhook](notification-channels/webhook.html): eine JSON-Anfrage an einen beliebigen HTTP-Endpunkt, etwa ein Ticketsystem, aus einer Vorlage gebaut.
 
----
-
-## Funktionsweise
-
-Ein **Benachrichtigungskanal** ist ein Ziel für Benachrichtigungen, angelegt unter **Verbindungen > Benachrichtigungen**. Jeder Kanal hat einen dieser Typen:
-
-| Typ | Was er sendet |
-|---|---|
-| Mail | Mail über einen SMTP-Server oder Microsoft 365: Genehmigungsanfragen und Job-Benachrichtigungen. |
-| Slack | Eine Nachricht in einem Slack-Kanal, über seinen eingehenden Webhook, mit einer Schaltfläche zum Job (bei einer Genehmigung auch Genehmigen und Ablehnen). |
-| Microsoft Teams | Eine Karte in einem Teams-Kanal, über einen Workflows-Webhook, mit einer Schaltfläche zum Job (bei einer Genehmigung auch Genehmigen und Ablehnen). |
-| Telegram | Eine Nachricht eines Bots in einem Telegram-Chat, mit einem Link zum Job. |
-| Webhook | Eine JSON-Anfrage an einen beliebigen HTTP-Endpunkt, aus einem Template erzeugt. |
-
-Ein Formular nennt seine Kanäle in seinen [Benachrichtigungen](notifications/jobs.html) und seiner [Genehmigung](notifications/approvals.html), mit `channels:`. Eine Benachrichtigung, die nicht gesendet werden kann, wird ins Protokoll geschrieben; sie lässt nie den Job oder die Genehmigung fehlschlagen.
+Ab 7.12.0 trägt eine Genehmigungsanfrage an Slack, Teams, Telegram oder per Mail neben dem Link zum Job auch **Genehmigen** und **Ablehnen**. Siehe [Genehmigungsanfragen](notifications/approvals.html).
 
 ---
 
-## Die Seite Benachrichtigungen
+## Einen Kanal anlegen
 
-Die Seite unter **Verbindungen > Benachrichtigungen** listet jeden Kanal mit diesen Spalten auf:
+Kanäle liegen unter **Verbindungen > Benachrichtigungen**. Die Liste zeigt Name, Typ und Beschreibung jedes Kanals; der Standard-Mailserver hat nach seinem Typ eine Pille **Standard**.
 
-| Spalte | Bedeutung |
-|---|---|
-| Aktiviert | Ob Benachrichtigungen an ihn gesendet werden, siehe [Job-Benachrichtigungen](notifications/jobs.html#how-the-channels-are-used). |
-| Name | Wie Formulare in `channels:` auf ihn verweisen. |
-| Typ | Mail, Slack, Microsoft Teams, Telegram oder Webhook. Der Standard-Mail-Kanal zeigt nach seinem Typ eine Pille **Standard**. |
-| Beschreibung | Wofür der Kanal ist. |
+**Benachrichtigungskanal hinzufügen** öffnet einen Dialog in Schritten. Zuerst der **Kanal**: sein Name, den Formulare in `channels:` schreiben, und eine optionale Beschreibung. Dann der **Typ**, der später nicht änderbar ist. Die nächsten Schritte hängen vom Typ ab und sind auf seiner Seite erklärt: ein Mailkanal fragt nach seinen Anmeldedaten und seinem Absender, ein Slack- oder Teams-Kanal nach seinem Webhook, ein Telegram-Kanal nach seinem Bot, ein Webhook nach seinem Endpunkt und seinem Payload.
 
-**Benachrichtigungskanal hinzufügen** öffnet einen Dialog: **Kanal** (Name und Beschreibung), **Typ**, dann die Schritte des gewählten Typs. Der Typ wird beim Anlegen des Kanals festgelegt und bleibt so. Eine Zeile öffnet die eigene Seite des Kanals, mit denselben Schritten als Tabs nach **Details**, und **Test senden**, **Löschen** und **Speichern** oben rechts. Das Menü der Zeile bietet **Bearbeiten**, **Aktivieren** oder **Deaktivieren** (je nachdem, was zutrifft), **Als Standard festlegen** (Mail), **Test senden** und **Löschen**.
+Danach öffnet eine Zeile die eigene Seite des Kanals, mit denselben Schritten als Tabs nach **Details**, und oben rechts **Test senden**, **Löschen** und **Speichern**. Auf **Details** schaltet der Schalter **Aktiviert** den Kanal ein oder aus; ein ausgeschalteter Kanal wird übersprungen, und das Log sagt es. Ein Mailkanal hat dort auch den Schalter **Standard**. Beide schreibt **Speichern**. Das Zeilenmenü bietet dieselben Aktionen: **Bearbeiten**, **Aktivieren** oder **Deaktivieren**, **Als Standard festlegen** für Mail, **Test senden** und **Löschen**.
 
-Der Tab **Details** der Seite eines Kanals enthält den Schalter **Aktiviert**, der sofort gespeichert wird, und bei Mail den Schalter **Standard**, der mit **Speichern** gespeichert wird.
+---
 
-Ein Benutzer, der diese Seiten mit `showConnectionsSettings`, aber ohne die Rolle admin öffnet, kann keine Anmeldedaten wählen, die nur ein Admin nennen darf, siehe [Wer Anmeldedaten ändern darf](credentials.html#who-may-change-a-credential). Ändert ein solcher Benutzer, wohin ein Kanal sendet (die URL eines Webhooks oder seine Zertifikatsprüfung, eine Telegram-Bot-API-Adresse), verliert der Kanal die Anmeldedaten, die er nannte, es sei denn, der Benutzer wählt in derselben Änderung neue.
+## Wer Kanäle ändern darf
 
-Ein im [Config-Seed](seed/) deklarierter Kanal ist auf dieser Seite schreibgeschützt und lässt sich trotzdem testen.
+Admins und Benutzer mit der Rollenoption `showConnectionsSettings`. Ein solcher Benutzer kann keine Anmeldedaten wählen, die nur ein Admin nennen darf (siehe [Wer Anmeldedaten ändern darf](credentials.html#who-may-change-a-credential)). Ändert er, wohin ein Kanal sendet, etwa die Adresse eines Webhooks oder eine Telegram-Bot-API-Adresse, verliert der Kanal die genannten Anmeldedaten, sofern er nicht in derselben Änderung welche wählt, sodass ein Token nie an ein neues Ziel geht, ohne dass jemand es wählt.
 
+Ein Kanal aus dem [Config-Seed](seed/) ist auf dieser Seite schreibgeschützt und lässt sich trotzdem testen. Kanäle können auch in einem Repository liegen; siehe [Als Code](notifications/as-code.html).

@@ -2,13 +2,13 @@
 layout: default
 title: Richieste di approvazione
 nav_order: 4
-translated_from: 31b667454aa68727a0ae909452ee407818919c83
+translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
 ---
 
 # Richieste di approvazione
 {: .no_toc }
 
-Chiedere un'approvazione via mail o canale, e decidere dal messaggio
+Chiedere un'approvazione via mail o in chat, e decidere dal messaggio
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -16,12 +16,25 @@ Chiedere un'approvazione via mail o canale, e decidere dal messaggio
 
 ---
 
+## Come funziona
+
+Quando un job raggiunge un [punto di approvazione](../forms/approval.html), si ferma e attende una decisione. AnsibleForms invia allora una richiesta di approvazione alle persone che possono decidere, via mail, in una chat, o entrambe. Leggono cosa vuole fare il job e rispondono dal messaggio stesso.
+
+Una modifica a un database di produzione, per esempio:
+
+1. Ann avvia il modulo; il job si ferma alla sua approvazione.
+2. Il team DBA riceve una mail e un messaggio nel suo canale Teams.
+3. Maria tocca **Approva** sul telefono, conferma, e il job parte.
+4. Il canale Teams riceve una breve nota: "Job 42: approved by maria at 10:42".
+
+---
+
 ## Chi viene interpellato
 
-Quando un job raggiunge un [punto di approvazione](../forms/approval.html), attende e la richiesta dell'approvazione parte:
+L'approvazione indica dove va la sua richiesta, in due liste:
 
-- `notifications`: gli indirizzi email che ricevono la mail di approvazione;
-- `channels`: i [canali di notifica](../notification-channels.html) che ricevono il messaggio di approvazione, Slack, Microsoft Teams, Telegram o un webhook. Un canale mail nella lista invia la mail di approvazione tramite quel server invece di quello predefinito.
+- `notifications`: gli indirizzi mail che ricevono la mail di approvazione.
+- `channels`: i [canali di notifica](../notification-channels.html) che la ricevono come messaggio.
 
 ```yaml
 approval:
@@ -36,32 +49,68 @@ approval:
     - dba
 ```
 
-Con le [fasi](../forms/approval.html#approvers-and-stages), ogni fase invia la propria richiesta quando inizia, con la fase nel titolo ("Titolo: DBAs (fase 2 di 2)"). Una fase può nominare le proprie `notifications` e `channels`; senza, usa quelle dell'approvazione.
+Alcuni dettagli:
+
+- Un canale mail in `channels` invia la mail di approvazione tramite quel server.
+- Chi può decidere viene da `roles`, `groups` e `users`, non da queste liste.
+- Inviare una richiesta a qualcuno non lo rende un approvatore.
+
+### Con le fasi
+
+Quando l'approvazione ha delle [fasi](../forms/approval.html), ogni fase chiede quando inizia:
+
+- Il suo titolo dice di quale fase si tratta: "Production database change: DBAs (stage 2 of 2)".
+- Una fase può indicare le proprie `notifications` e `channels`.
+- Una fase che non ne indica usa quelle dell'approvazione.
+
+Così il responsabile del team può essere interpellato via mail, e i DBA più tardi nel loro canale.
 
 ---
 
-## Link Approva e Rifiuta
+## Decidere dal messaggio
 
-Da 7.12.0 la richiesta ha tre pulsanti, **Approva**, **Rifiuta** e **Apri il job**: sulla scheda Teams, sul messaggio Slack, nella mail, e come link nel testo Telegram. Un webhook riceve i primi due come `{{approveLink}}` e `{{rejectLink}}`.
+Dalla 7.12.0 ogni richiesta porta tre pulsanti:
 
-**Approva** e **Rifiuta** aprono la finestra di revisione del job con quella scelta compilata, dopo un accesso se serve (anche single sign-on):
+- **Approva**: apre la revisione del job con Approva pronto.
+- **Rifiuta**: apre la revisione del job con Rifiuta pronto.
+- **Apri il job**: apre la pagina del job.
 
-```text
-https://af.example.com/jobs/42?decide=approve&round=89c33307-...
-```
+Dove compaiono:
 
-Un link non decide nulla da solo: l'approvatore clicca ancora la scelta nella finestra, verificata come ogni altro voto, quindi uno scanner di mail che lo apre non cambia nulla. Un link di una fase conclusa dice che l'approvazione è già decisa, e chi non può decidere viene avvisato. Senza **URL radice pubblica** (**Sistema > Generale**, scheda **Server**, vedi [Reverse proxy](../production/reverse-proxy.html)), i messaggi non hanno link.
+- **Mail, Microsoft Teams e Slack**: come pulsanti.
+- **Telegram**: come link nel testo.
+- **Webhook**: come {% raw %}`{{approveLink}}`{% endraw %} e {% raw %}`{{rejectLink}}`{% endraw %}, per il suo contenuto.
+
+Approva e Rifiuta portano ad AnsibleForms, dove l'approvatore conferma con un clic. Chi non ha eseguito l'accesso accede prima, single sign-on compreso, e arriva alla stessa finestra di dialogo. Con un'[app Slack](../notification-channels/slack.html#voting-from-slack), gli approvatori votano invece in Slack stesso.
+
+### Perché un link è sicuro
+
+- Il link non decide nulla da solo: l'approvatore conferma comunque.
+- Il voto è verificato come ogni altro, quindi solo un approvatore di quella fase può darlo.
+- Uno scanner di mail o un'anteprima di chat che apre il link non cambia nulla.
+- Un link di una fase conclusa dice che l'approvazione è già decisa.
+
+Un link è fatto come `https://af.example.com/jobs/42?decide=approve&round=89c3...`.
+
+### Cosa serve ai link
+
+I link sono costruiti dall'indirizzo dell'app stessa, l'**URL radice pubblica** in **Sistema > Generale**, nella scheda **Server** (vedi [Dietro un reverse proxy](../production/reverse-proxy.html)). Senza di esso, le richieste non hanno pulsanti.
 
 ---
 
-## Quando una fase è decisa
+## Una volta decisa una fase
 
-Da 7.12.0 i canali sanno come è finita:
+Dalla 7.12.0 i canali sanno anche come è finita ogni fase, così nessuno apre una richiesta a cui qualcun altro ha già risposto.
 
-| Canale | Cosa riceve |
-|---|---|
-| Microsoft Teams, Slack | Un breve seguito quando la fase finisce: "Job 42: approved by maria at 10:42", o rifiutato, scaduto, interrotto, eliminato |
-| Telegram | Il suo messaggio modificato a ogni voto, con chi ha votato e quando, e senza i link Approva e Rifiuta quando la fase finisce |
-| Mail, webhook | Nient'altro |
+- **Microsoft Teams e Slack**: un breve seguito quando la fase finisce.
+- **Telegram**: il suo messaggio viene modificato a ogni voto, e perde i suoi link alla fine.
+- **App Slack**: il suo messaggio viene modificato a ogni voto, e perde i suoi pulsanti alla fine.
+- **Mail e webhook**: nient'altro dopo la richiesta.
 
-Gli orari sono nel fuso orario dell'app (**Impostazioni > Aspetto > Valori predefiniti**). Un seguito arriva una volta per fase, comunque siano molti i votanti. Il voto di un delegato dice per chi: "approved by john, for ldap/maria" (vedi [Delega](../forms/approval.html#delegation)).
+Un seguito dice come è finita la fase e chi ha deciso:
+
+- "Job 42: approved by maria at 10:42"
+- "Job 42: rejected by tom at 11:05"
+- lo stesso per una fase scaduta, interrotta, o il cui job è stato eliminato.
+
+Arriva una volta per fase, per quante persone votino, così una fase che richiede tre approvazioni non riempie il canale. Gli orari sono nel fuso orario dell'app (**Impostazioni > Aspetto > Valori predefiniti**). Il voto di un delegato dice per chi: "approved by john, for ldap/maria" (vedi [Delega](../forms/approval.html)).

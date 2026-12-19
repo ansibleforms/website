@@ -2,7 +2,7 @@
 layout: default
 title: Como código
 nav_order: 6
-translated_from: 87cfad9d64237bc718156f3178d3242d4b20e2f7
+translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
 ---
 
 # Como código
@@ -16,47 +16,64 @@ Los canales de notificación en un repositorio o en el config seed
 
 ---
 
+## Por qué guardarlos como código
+
+Los canales se suelen añadir a mano en **Conexiones > Notificaciones**. También pueden estar en archivos: en un repositorio git, revisados y versionados como los formularios, o en el config seed, que configura una instancia nueva de una vez. Un equipo que tiene un AnsibleForms de pruebas y otro de producción puede así dar a ambos los mismos canales, cada uno apuntando a su propio webhook mediante una variable de entorno.
+
+Los secretos nunca van en estos archivos. La dirección de un webhook es una referencia `${ENV}`, y una contraseña o un token es una credencial que el canal nombra.
+
+---
+
 ## En un repositorio
 
-Un repositorio con el tipo de uso **Notificaciones** (`use_for_notifications`) guarda los canales en una lista `controller_notifications:`, en cualquiera de sus archivos YAML, cada uno encontrado por su `name` (ver [Configuración en git](../repositories/config-as-code.html)). Un ejemplo por tipo:
+Un repositorio con el tipo de uso **Notificaciones** (`use_for_notifications`) guarda los canales en una lista `controller_notifications:`, en cualquiera de sus archivos YAML. Cada entrada se encuentra por su `name`, así que renombrar una crea un canal nuevo (consulta [Configuración en git](../repositories/config-as-code.html)).
 
+Un ejemplo de cada tipo:
+
+{% raw %}
 ```yaml
 controller_notifications:
   - name: mail
     type: mail
-    credential: smtp-login           # an smtp credential: server, port, TLS and login
+    credential: smtp-login           # una credencial smtp: servidor, puerto, TLS e inicio de sesión
     from_address: ansibleforms@example.com
-    is_active: true                  # the mail channel the app sends its own mail with
+    is_active: true                  # el canal de correo con el que la aplicación envía su propio correo
+
   - name: m365
     type: mail
-    credential: m365-mail            # an entraid credential: mail through Microsoft 365
-    send_through: graph              # graph (the default) or smtp
+    credential: m365-mail            # una credencial entraid: correo a través de Microsoft 365
+    send_through: graph              # graph (el predeterminado) o smtp
     from_address: noreply@example.com
+
   - name: ops-slack
     type: slack
-    webhook_url: ${SLACK_WEBHOOK}    # a Slack incoming webhook
+    webhook_url: ${SLACK_WEBHOOK}    # un webhook entrante de Slack
+
   - name: ops-teams
     type: teams
-    webhook_url: ${TEAMS_WEBHOOK}    # a Teams Workflows webhook
+    webhook_url: ${TEAMS_WEBHOOK}    # un webhook de Workflows de Teams
+
   - name: ops-telegram
     type: telegram
-    chat_id: "-1001234567890"        # the chat, group or channel the bot posts in
-    token_credential: telegram-bot   # an api credential whose password is the bot token
+    chat_id: "-1001234567890"        # el chat, grupo o canal en el que publica el bot
+    token_credential: telegram-bot   # una credencial api cuya contraseña es el token del bot
+
   - name: itsm
     type: webhook
     url: https://itsm.example.com/api/events
     method: POST
-    token_credential: itsm-token     # sent as a bearer token
+    token_credential: itsm-token     # enviado como token bearer
     payload: '{ "summary": "{{title}}", "detail": "{{text}}", "link": "{{link}}" }'
 ```
+{% endraw %}
 
-Una URL de webhook y cualquier otro secreto es solo una referencia `${ENV}` o una credencial, nunca escrito en el archivo.
+Cada entrada puede indicar también `enabled: false` para mantener un canal desactivado, y `description` para una línea sobre él. Solo un canal de correo puede ser `is_active`.
 
 ---
 
 ## En el config seed
 
-La sección `notifications:` del seed declara las mismas entradas bajo `items:` (`notification_channels` antes de 7.8.0); son de solo lectura en su página. Ver el [ejemplo de seed](../seed/example.html) para el archivo completo.
+La [semilla de configuración](../seed/) declara las mismas entradas en su sección `notifications:`, bajo `items:` (`notification_channels` antes de la 7.8.0). Un canal que declara el seed es de solo lectura en su página de la aplicación. El [ejemplo de seed](../seed/example.html) muestra el archivo completo.
 
 ```yaml
 notifications:
