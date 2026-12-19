@@ -18,7 +18,7 @@ Every message AnsibleForms sends, when, and to whom
 
 ## Messages about jobs
 
-A form can tell people about its jobs. Its `notifications` name who hears about them, by mail addresses and by channels, and when: as a job ends with a given status, or as something happens to it, such as its launch or its approval. A failed nightly patch run can mail the operations team and post in their Teams channel, while a successful one stays quiet. See [Job notifications](jobs.html).
+A form can tell people how its jobs go. Its notifications send updates by mail, Slack, Microsoft Teams, Telegram or a webhook: when a job ends with a given status, or when something happens to it, such as its launch or its approval. A failed nightly patch run can mail the operations team and post in their Teams channel, while a successful one stays quiet. See [Job notifications](jobs.html).
 
 ---
 
