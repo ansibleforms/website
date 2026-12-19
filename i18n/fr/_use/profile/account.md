@@ -3,7 +3,7 @@ layout: default
 title: Compte
 parent: Votre profil
 nav_order: 1
-translated_from: 4f966037abe9d00b655f1cd33383ce237d5e3254
+translated_from: f70bede1728efd0d7cc26efcef2d4ff341ef5ca6
 ---
 
 # Compte
@@ -14,8 +14,10 @@ Avec quel compte vous êtes connecté
 
 ---
 
-La vue Compte montre avec quel compte vous êtes connecté et ce qui détermine votre accès :
+La vue Compte montre sous quel nom vous êtes connecté et ce qui détermine vos accès. Depuis la 7.12.0, elle a trois onglets, chacun un tableau en lecture seule comme sa liste sous **Paramètres > Accès**, qui ne montre que vous :
 
-- **Nom d'utilisateur** et **Type de connexion** : un compte local, LDAP, Microsoft Entra ID ou OpenID Connect.
-- **Groupes** : les groupes fournis avec votre connexion, comme `local/admins` ou `ldap/Domain Admins`.
-- **Rôles** : les [rôles](../repositories/roles.html) qui correspondent à ces groupes et à votre utilisateur. Ils déterminent quels formulaires vous voyez et de quelles options vous disposez.
+- **Utilisateur** : votre ligne de la liste des utilisateurs, avec votre nom d'utilisateur, sa source (compte local, LDAP, Microsoft Entra ID ou OpenID Connect), e-mail et dernière connexion.
+- **Groupes** : les groupes qui viennent avec votre connexion, comme `local/admins` ou `ldap/Domain Admins`.
+- **Rôles** : les [rôles](../repositories/roles.html) qui correspondent à ces groupes et à votre utilisateur. Ils déterminent les formulaires que vous voyez et les options dont vous disposez.
+
+Chaque onglet a sa propre adresse (`/profile/account/groups`, `/profile/account/roles`) et sa propre recherche, ses colonnes et son export, comme toute liste. Avant la 7.12.0, la vue était une carte de lignes.

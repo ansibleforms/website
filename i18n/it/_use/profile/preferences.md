@@ -3,13 +3,13 @@ layout: default
 title: Preferenze
 parent: Il tuo profilo
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferenze
 {: .no_toc }
 
-Lingua, tema, date, larghezza del menu e notifiche desktop
+Lingua, tema, date e larghezza del menu
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ La vista Preferenze cambia l'aspetto di AnsibleForms per te. Ogni scelta viene s
 | Larghezza del menu | Da 16 a 32 rem | il trascinamento del bordo di un menu |
 | Fuso orario | UTC, il fuso di questo browser, o qualsiasi fuso per nome | solo qui |
 | Formato data | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | solo qui |
-| Notifiche desktop | Attive o disattive | solo qui |
 
-Dalla 7.11.0 la vista è suddivisa in schede, ognuna con il proprio indirizzo (`/profile/preferences/<tab>`): prima **Tema**, poi le altre in ordine alfabetico del loro titolo nella tua lingua, in italiano **Data e ora** (fuso orario e formato data), **Layout** (vista dei form e larghezza del menu, su `/profile/preferences/appearance`), **Lingua** e **Notifiche**. La casella di ricerca sopra di esse elenca le impostazioni che corrispondono sotto il nome della loro scheda. Una scelta resta una bozza finché non premi **Salva**, e uscire dalla vista con una modifica non salvata chiede prima conferma.
+Dalla 7.11.0 la vista è suddivisa in schede, ognuna con il proprio indirizzo (`/profile/preferences/<tab>`): prima **Tema**, poi le altre in ordine alfabetico del loro titolo nella tua lingua, in italiano **Data e ora** (fuso orario e formato data), **Layout** (vista dei form e larghezza del menu, su `/profile/preferences/appearance`) e **Lingua**. La casella di ricerca sopra di esse elenca le impostazioni che corrispondono sotto il nome della loro scheda. Una scelta resta una bozza finché non premi **Salva**, e uscire dalla vista con una modifica non salvata chiede prima conferma.
 
 **Segui il browser** passa a chiaro o scuro come fa il browser, e cambia insieme a esso. È il tema predefinito dalla 7.3.0, a meno che il tuo amministratore non ne scelga un altro. Passando il mouse su un colore del tema **Colore**, qui o nel menu del tema dell'intestazione, si vede un'anteprima dell'app in quel colore, e il tema precedente torna quando il puntatore lascia la tavolozza; non cambia nulla finché non fai clic.
 
@@ -51,7 +50,7 @@ La larghezza, e se il menu è nascosto, vengono salvate in questo browser come l
 
 ## Notifiche desktop
 
-La scheda **Notifiche**, e cosa dice una notifica desktop, sono descritte in [Nell'app](../notifications/in-the-app.html#desktop-notifications).
+Dalla 7.12.0 le notifiche desktop hanno una vista propria, **Profilo > Notifiche**, descritta in [Nell'app](../notifications/in-the-app.html#desktop-notifications); prima erano una scheda qui.
 
 ---
 

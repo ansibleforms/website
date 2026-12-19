@@ -3,13 +3,13 @@ layout: default
 title: Preferências
 parent: O seu perfil
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferências
 {: .no_toc }
 
-Idioma, tema, datas, largura do menu e notificações
+Idioma, tema, datas e largura do menu
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ A vista Preferências muda o aspeto do AnsibleForms para si. Cada escolha é gua
 | Largura do menu | De 16 a 32 rem | arrastar a borda de um menu |
 | Fuso horário | UTC, o fuso deste navegador, ou qualquer fuso pelo nome | só aqui |
 | Formato de data | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` ou `DD.MM.YYYY` | só aqui |
-| Notificações no ambiente de trabalho | Ligadas ou desligadas | só aqui |
 
-A partir da 7.11.0, a vista está em separadores, cada um no seu próprio endereço (`/profile/preferences/<tab>`): primeiro **Tema**, depois os outros por ordem alfabética do seu título no seu idioma, em português **Data e hora** (fuso horário e formato de data), **Disposição** (vista de formulários e largura do menu, em `/profile/preferences/appearance`), **Idioma** e **Notificações**. A caixa de pesquisa por cima deles lista as definições que correspondem sob o nome do seu separador. Uma escolha é um rascunho até **Guardar**, e sair da vista com uma alteração por guardar pede confirmação primeiro.
+A partir da 7.11.0, a vista está em separadores, cada um no seu próprio endereço (`/profile/preferences/<tab>`): primeiro **Tema**, depois os outros por ordem alfabética do seu título no seu idioma, em português **Data e hora** (fuso horário e formato de data), **Disposição** (vista de formulários e largura do menu, em `/profile/preferences/appearance`) e **Idioma**. A caixa de pesquisa por cima deles lista as definições que correspondem sob o nome do seu separador. Uma escolha é um rascunho até **Guardar**, e sair da vista com uma alteração por guardar pede confirmação primeiro.
 
 **Seguir o navegador** passa a claro ou escuro como o navegador, e muda com ele. É o tema predefinido a partir da 7.3.0, a menos que o seu administrador escolha outro. Passar o rato sobre uma cor do tema **Cor**, aqui ou no menu de temas do cabeçalho, pré-visualiza a aplicação nessa cor, e o tema anterior volta quando o ponteiro sai da paleta; nada muda até um clique.
 
@@ -51,7 +50,7 @@ A largura, e se o menu está oculto, ficam guardados neste navegador como as out
 
 ## Notificações no ambiente de trabalho
 
-O separador **Notificações**, e o que diz uma notificação de ambiente de trabalho, estão descritos em [Na aplicação](../notifications/in-the-app.html#desktop-notifications).
+A partir da 7.12.0 as notificações no ambiente de trabalho têm a sua própria vista, **Perfil > Notificações**, descrita em [Na aplicação](../notifications/in-the-app.html#desktop-notifications); antes eram um separador aqui.
 
 ---
 

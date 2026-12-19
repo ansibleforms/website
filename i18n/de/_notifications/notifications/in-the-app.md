@@ -2,7 +2,7 @@
 layout: default
 title: In der App
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # In der App
@@ -39,19 +39,33 @@ Bis 7.10 zählte die Glocke nur die Jobs und Runner, die auf Freigabe warteten.
 
 ## Desktop-Benachrichtigungen
 
-Desktop-Benachrichtigungen erscheinen auf Ihrem Computer, außerhalb des Browsers, sodass Sie von Ihren Jobs erfahren, während Sie anderswo arbeiten. Sie schalten sie für diesen Browser unter **Profil > Einstellungen** ein, auf dem Tab **Benachrichtigungen** (ab 7.3.0).
+Desktop-Benachrichtigungen erscheinen auf Ihrem Computer, außerhalb des Browsers, sodass Sie von Ihren Jobs erfahren, während Sie anderswo arbeiten. Ab 7.12.0 haben sie eine eigene Ansicht, **Profil > Benachrichtigungen**; davor waren sie ein Tab **Benachrichtigungen** unter **Profil > Einstellungen** (ab 7.3.0).
+
+Schalten Sie **Desktop-Benachrichtigungen** für diesen Browser ein und wählen Sie dann, was eine auslöst. Die Auswahl erscheint unter dem Schalter, sobald er an ist, und wartet auf **Speichern**.
 
 ### Was eine auslöst
 
-- **Ein von Ihnen gestarteter Job endet**: das Formular, wie es lief und wie lange es dauerte.
-- **Ein Job wartet auf Ihre Genehmigung**: das Formular, die Jobnummer und wer ihn gestartet hat.
+- **Jobs enden**: Wenn ein Job endet, egal wie. Geplante Jobs haben eine eigene Auswahl.
+- **Jobs schlagen fehl**: Wenn ein Job fehlschlägt, abgebrochen, abgelehnt wird oder mit Warnung endet.
+- **Jobs, die auf Genehmigung warten**: Wenn ein Job für eine Genehmigung anhält.
+- **Geplante Jobs starten**: Wenn ein Zeitplan oder Später ausführen einen Job startet.
+- **Geplante Jobs enden**: Wenn ein Job endet, den ein Zeitplan oder Später ausführen gestartet hat.
 
-Ein Klick auf die erste öffnet diesen Job; ein Klick auf die zweite öffnet die Jobs, die auf Genehmigung warten.
+Jede Auswahl ist **Aus**, Ihre oder die aller:
+
+- **Meine Jobs**: die Jobs, die Sie gestartet haben. Das ist der Standard für **Jobs enden**.
+- **Von mir zu genehmigen**: die Jobs, die Sie genehmigen dürfen, der Standard für Genehmigungen.
+- **Meine Zeitpläne**: die Jobs, die Sie mit Später ausführen geplant haben.
+- **Jobs aller**, **Alle Zeitpläne** und **Von allen**: die aller Benutzer, wiederkehrende Zeitpläne eingeschlossen.
+
+Ein Job, der zu mehreren Auswahlen passt, meldet sich einmal. Ein Klick auf eine Benachrichtigung öffnet diesen Job; ein Klick auf eine Genehmigung öffnet die Jobs, die auf Genehmigung warten.
 
 ### Bevor Sie beginnen
 
 - Ihre Rolle muss Ihnen erlauben, Jobs zu sehen (`showJobs`).
+- Die Auswahlen **Jobs aller** usw. brauchen eine Rolle, die alle Jobs sieht (`showAllJobLogs` oder `manageAllJobs`).
 - Der Browser fragt beim ersten Mal um Erlaubnis; erlauben Sie es.
+- Die Auswahl wird in diesem Browser gespeichert; eine Auswahl von vor 7.12.0 wird übernommen.
 - Blockiert der Browser die Seite, bleibt der Schalter aus und sagt, wie man es erlaubt.
 - Die Seite muss auf `https` laufen: einfaches `http` kann keine Benachrichtigungen zeigen.
 

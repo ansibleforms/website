@@ -2,7 +2,7 @@
 layout: default
 title: En la aplicación
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # En la aplicación
@@ -39,19 +39,33 @@ Hasta la 7.10, la campana solo contaba los trabajos y runners pendientes de apro
 
 ## Notificaciones de escritorio
 
-Las notificaciones de escritorio aparecen en tu ordenador, fuera del navegador, para que te enteres de tus trabajos mientras trabajas en otra cosa. Las activas para este navegador en **Perfil > Preferencias**, en la pestaña **Notificaciones** (desde la 7.3.0).
+Las notificaciones de escritorio aparecen en tu ordenador, fuera del navegador, para que te enteres de tus trabajos mientras trabajas en otra cosa. Desde la 7.12.0 tienen su propia vista, **Perfil > Notificaciones**; antes eran la pestaña **Notificaciones** de **Perfil > Preferencias** (desde la 7.3.0).
+
+Activa **Notificaciones de escritorio** para este navegador y elige qué genera una. Las opciones aparecen bajo el interruptor cuando está activado, y esperan a **Guardar**.
 
 ### Qué genera una
 
-- **Termina un trabajo que lanzaste**: el formulario, cómo fue y cuánto duró.
-- **Un trabajo espera tu aprobación**: el formulario, el número de trabajo y quién lo lanzó.
+- **Fin de los trabajos**: cuando termina un trabajo, acabe como acabe. Los programados tienen su propia opción.
+- **Trabajos fallidos**: cuando un trabajo falla, se aborta o rechaza, o termina con un aviso.
+- **Trabajos pendientes de aprobación**: cuando un trabajo se detiene para una aprobación.
+- **Inicio de los trabajos programados**: cuando una programación o Ejecutar más tarde lanza un trabajo.
+- **Fin de los trabajos programados**: cuando termina un trabajo lanzado por una programación o Ejecutar más tarde.
 
-Un clic en la primera abre ese trabajo; un clic en la segunda abre los trabajos que esperan aprobación.
+Cada opción es **Desactivado**, los tuyos, o los de todos:
+
+- **Mis trabajos**: los trabajos que lanzaste. Es la opción por defecto de **Fin de los trabajos**.
+- **Por aprobar por mí**: los trabajos que puedes aprobar, la opción por defecto para aprobaciones.
+- **Mis programaciones**: los trabajos que programaste con Ejecutar más tarde.
+- **Trabajos de todos**, **Todas las programaciones** y **De todos**: los de cualquier usuario, programaciones recurrentes incluidas.
+
+Un trabajo que encaja en varias opciones avisa una sola vez. Un clic en una notificación abre ese trabajo; un clic en una aprobación abre los trabajos que esperan aprobación.
 
 ### Antes de empezar
 
 - Tu rol debe permitirte ver trabajos (`showJobs`).
+- Las opciones **Trabajos de todos** y similares necesitan un rol que vea todos los trabajos (`showAllJobLogs` o `manageAllJobs`).
 - El navegador pide permiso la primera vez; concédelo.
+- Las opciones se guardan en este navegador; una elección anterior a la 7.12.0 se conserva.
 - Si el navegador bloquea el sitio, el interruptor se queda desactivado e indica cómo permitirlo.
 - El sitio debe estar en `https`: con `http` sin cifrar no se pueden mostrar notificaciones.
 

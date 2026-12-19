@@ -3,13 +3,13 @@ layout: default
 title: Einstellungen
 parent: Ihr Profil
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Einstellungen
 {: .no_toc }
 
-Sprache, Design, Datum, Menübreite und Desktop-Benachrichtigungen
+Sprache, Design, Datum und Menübreite
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ Die Ansicht Einstellungen ändert, wie AnsibleForms für Sie aussieht. Jede Ausw
 | Menübreite | 16 bis 32 rem | Ziehen am Rand eines Menüs |
 | Zeitzone | UTC, die Zone dieses Browsers oder jede Zone nach Namen | nur hier |
 | Datumsformat | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` oder `DD.MM.YYYY` | nur hier |
-| Desktop-Benachrichtigungen | Ein oder aus | nur hier |
 
-Ab 7.11.0 ist die Ansicht in Tabs gegliedert, jeder unter seiner eigenen Adresse (`/profile/preferences/<tab>`): zuerst **Design**, dann die anderen alphabetisch nach ihrem Titel in Ihrer Sprache, auf Deutsch **Benachrichtigungen**, **Datum und Uhrzeit** (Zeitzone und Datumsformat), **Layout** (Formularansicht und Menübreite, unter `/profile/preferences/appearance`) und **Sprache**. Das Suchfeld darüber listet die passenden Einstellungen unter dem Namen ihres Tabs auf. Eine Auswahl ist ein Entwurf bis **Speichern**, und wer die Ansicht mit einer ungespeicherten Änderung verlässt, wird zuerst gefragt.
+Ab 7.11.0 ist die Ansicht in Tabs gegliedert, jeder unter seiner eigenen Adresse (`/profile/preferences/<tab>`): zuerst **Design**, dann die anderen alphabetisch nach ihrem Titel in Ihrer Sprache, auf Deutsch **Datum und Uhrzeit** (Zeitzone und Datumsformat), **Layout** (Formularansicht und Menübreite, unter `/profile/preferences/appearance`) und **Sprache**. Das Suchfeld darüber listet die passenden Einstellungen unter dem Namen ihres Tabs auf. Eine Auswahl ist ein Entwurf bis **Speichern**, und wer die Ansicht mit einer ungespeicherten Änderung verlässt, wird zuerst gefragt.
 
 **Dem Browser folgen** wechselt zwischen hell und dunkel wie der Browser und ändert sich mit ihm. Es ist ab 7.3.0 das Standarddesign, sofern Ihr Administrator kein anderes wählt. Das Darüberfahren über eine Farbe des Designs **Farbe**, hier oder im Designmenü der Kopfzeile, zeigt die App in dieser Farbe als Vorschau, und das vorherige Design kehrt zurück, wenn der Zeiger die Palette verlässt; es ändert sich nichts bis zu einem Klick.
 
@@ -51,7 +50,7 @@ Die Breite und ob das Menü ausgeblendet ist, werden wie die anderen Einstellung
 
 ## Desktop-Benachrichtigungen
 
-Der Reiter **Benachrichtigungen** und was eine Desktop-Benachrichtigung sagt, steht unter [In der App](../notifications/in-the-app.html#desktop-notifications).
+Ab 7.12.0 haben Desktop-Benachrichtigungen eine eigene Ansicht, **Profil > Benachrichtigungen**, beschrieben unter [In der App](../notifications/in-the-app.html#desktop-notifications); davor waren sie ein Tab hier.
 
 ---
 

@@ -3,13 +3,13 @@ layout: default
 title: Preferencje
 parent: Twój profil
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferencje
 {: .no_toc }
 
-Język, motyw, daty, szerokość menu i powiadomienia na pulpicie
+Język, motyw, daty i szerokość menu
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ Widok Preferencje zmienia to, jak AnsibleForms wygląda dla ciebie. Każdy wybó
 | Szerokość menu | Od 16 do 32 rem | przeciągnięciem krawędzi menu |
 | Strefa czasowa | UTC, strefa tej przeglądarki lub dowolna strefa według nazwy | tylko tutaj |
 | Format daty | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` lub `DD.MM.YYYY` | tylko tutaj |
-| Powiadomienia na pulpicie | Włączone lub wyłączone | tylko tutaj |
 
-Od wersji 7.11.0 widok jest podzielony na karty, każda pod własnym adresem (`/profile/preferences/<tab>`): najpierw **Motyw**, potem pozostałe w kolejności alfabetycznej ich tytułów w twoim języku, po polsku **Data i godzina** (strefa czasowa i format daty), **Język**, **Powiadomienia** i **Układ** (widok formularzy i szerokość menu, pod `/profile/preferences/appearance`). Pole wyszukiwania nad nimi wyświetla pasujące ustawienia pod nazwą ich karty. Wybór pozostaje szkicem do kliknięcia **Zapisz**, a opuszczenie widoku z niezapisaną zmianą wywołuje pytanie.
+Od wersji 7.11.0 widok jest podzielony na karty, każda pod własnym adresem (`/profile/preferences/<tab>`): najpierw **Motyw**, potem pozostałe w kolejności alfabetycznej ich tytułów w twoim języku, po polsku **Data i godzina** (strefa czasowa i format daty), **Język** i **Układ** (widok formularzy i szerokość menu, pod `/profile/preferences/appearance`). Pole wyszukiwania nad nimi wyświetla pasujące ustawienia pod nazwą ich karty. Wybór pozostaje szkicem do kliknięcia **Zapisz**, a opuszczenie widoku z niezapisaną zmianą wywołuje pytanie.
 
 **Zgodnie z przeglądarką** przełącza motyw na jasny lub ciemny tak jak przeglądarka i zmienia się razem z nią. Od wersji 7.3.0 jest to motyw domyślny, chyba że administrator wybierze inny. Najechanie na kolor motywu **Kolor**, tutaj lub w menu motywu w nagłówku, pokazuje podgląd aplikacji w tym kolorze, a poprzedni motyw wraca, gdy wskaźnik opuści paletę; nic się nie zmienia aż do kliknięcia.
 
@@ -51,7 +50,7 @@ Szerokość oraz to, czy menu jest ukryte, są zapisywane w tej przeglądarce, t
 
 ## Powiadomienia na pulpicie
 
-Kartę **Powiadomienia**, i to, co mówi powiadomienie na pulpicie, opisano w [W aplikacji](../notifications/in-the-app.html#desktop-notifications).
+Od 7.12.0 powiadomienia na pulpicie mają własny widok, **Profil > Powiadomienia**, opisany w [W aplikacji](../notifications/in-the-app.html#desktop-notifications); wcześniej były tu kartą.
 
 ---
 

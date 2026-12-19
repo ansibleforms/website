@@ -2,7 +2,7 @@
 layout: default
 title: Na aplicação
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # Na aplicação
@@ -39,19 +39,33 @@ Até à 7.10, o sino só contava as tarefas e os runners a aguardar aprovação.
 
 ## Notificações no ambiente de trabalho
 
-As notificações no ambiente de trabalho aparecem no seu computador, fora do navegador, para que saiba das suas tarefas enquanto trabalha noutra coisa. Ligam-se para este navegador em **Perfil > Preferências**, no separador **Notificações** (a partir da 7.3.0).
+As notificações no ambiente de trabalho aparecem no seu computador, fora do navegador, para que saiba das suas tarefas enquanto trabalha noutra coisa. A partir da 7.12.0 têm a sua própria vista, **Perfil > Notificações**; antes eram o separador **Notificações** de **Perfil > Preferências** (a partir da 7.3.0).
+
+Ligue **Notificações no ambiente de trabalho** para este navegador e escolha o que faz aparecer uma. As opções surgem sob o interruptor quando está ligado, e esperam por **Guardar**.
 
 ### O que faz aparecer uma
 
-- **Uma tarefa que lançou termina**: o formulário, como correu e quanto tempo demorou.
-- **Uma tarefa aguarda a sua aprovação**: o formulário, o número da tarefa e quem a lançou.
+- **Fim das tarefas**: quando uma tarefa termina, seja como for. As agendadas têm a sua própria opção.
+- **Tarefas falhadas**: quando uma tarefa falha, é abortada ou rejeitada, ou termina com um aviso.
+- **Tarefas à espera de aprovação**: quando uma tarefa para à espera de aprovação.
+- **Início das tarefas agendadas**: quando um agendamento ou Executar mais tarde lança uma tarefa.
+- **Fim das tarefas agendadas**: quando termina uma tarefa lançada por um agendamento ou Executar mais tarde.
 
-Um clique na primeira abre essa tarefa; um clique na segunda abre as tarefas à espera de aprovação.
+Cada opção é **Desligado**, as suas, ou as de todos:
+
+- **As minhas tarefas**: as tarefas que lançou. É a opção por omissão de **Fim das tarefas**.
+- **Para eu aprovar**: as tarefas que pode aprovar, a opção por omissão para aprovações.
+- **Os meus agendamentos**: as tarefas que agendou com Executar mais tarde.
+- **Tarefas de todos**, **Todos os agendamentos** e **De todos**: as de qualquer utilizador, agendamentos recorrentes incluídos.
+
+Uma tarefa que corresponde a várias opções avisa uma só vez. Um clique numa notificação abre essa tarefa; um clique numa aprovação abre as tarefas à espera de aprovação.
 
 ### Antes de começar
 
 - A sua função tem de lhe permitir ver tarefas (`showJobs`).
+- As opções **Tarefas de todos** e semelhantes precisam de uma função que veja todas as tarefas (`showAllJobLogs` ou `manageAllJobs`).
 - O navegador pede autorização da primeira vez; permita-a.
+- As opções ficam neste navegador; uma escolha anterior à 7.12.0 é mantida.
 - Se o navegador bloquear o site, o interruptor fica desligado e diz como o permitir.
 - O site tem de estar em `https`: `http` simples não pode mostrar notificações.
 

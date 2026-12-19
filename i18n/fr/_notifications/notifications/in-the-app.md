@@ -2,7 +2,7 @@
 layout: default
 title: Dans l'application
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # Dans l'application
@@ -39,19 +39,33 @@ Jusqu'à la 7.10, la cloche ne comptait que les jobs et les runners en attente d
 
 ## Notifications de bureau
 
-Les notifications de bureau s'affichent sur votre ordinateur, hors du navigateur, pour que vous soyez informé de vos jobs pendant que vous travaillez ailleurs. Vous les activez pour ce navigateur sous **Profil > Préférences**, dans l'onglet **Notifications** (depuis la 7.3.0).
+Les notifications de bureau s'affichent sur votre ordinateur, hors du navigateur, pour que vous soyez informé de vos jobs pendant que vous travaillez ailleurs. Depuis la 7.12.0, elles ont leur propre vue, **Profil > Notifications** ; avant, c'était l'onglet **Notifications** de **Profil > Préférences** (depuis la 7.3.0).
+
+Activez **Notifications de bureau** pour ce navigateur, puis choisissez ce qui en déclenche une. Les choix s'affichent sous l'interrupteur une fois activé, et attendent **Enregistrer**.
 
 ### Ce qui en déclenche une
 
-- **Un job que vous avez lancé se termine** : le formulaire, son résultat, et le temps qu'il a pris.
-- **Un job attend votre approbation** : le formulaire, le numéro du job et qui l'a lancé.
+- **Fin des jobs** : quand un job se termine, quelle que soit l’issue. Les jobs planifiés ont leur propre choix.
+- **Échec des jobs** : quand un job échoue, est interrompu ou rejeté, ou finit avec un avertissement.
+- **Jobs en attente d’approbation** : quand un job s’arrête pour une approbation.
+- **Début des jobs planifiés** : quand une planification ou Exécuter plus tard lance un job.
+- **Fin des jobs planifiés** : quand un job lancé par une planification ou Exécuter plus tard se termine.
 
-Un clic sur la première ouvre ce job ; un clic sur la seconde ouvre les jobs en attente d'approbation.
+Chaque choix vaut **Désactivé**, les vôtres, ou ceux de tous :
+
+- **Mes jobs** : les jobs que vous avez lancés. C'est le choix par défaut de **Fin des jobs**.
+- **À approuver par moi** : les jobs que vous pouvez approuver, le choix par défaut des approbations.
+- **Mes planifications** : les jobs que vous avez planifiés avec Exécuter plus tard.
+- **Jobs de tous**, **Toutes les planifications** et **Ceux de tous** : ceux de chacun, planifications récurrentes comprises.
+
+Un job qui correspond à plusieurs choix ne notifie qu'une fois. Un clic sur une notification ouvre ce job ; un clic sur une approbation ouvre les jobs en attente d'approbation.
 
 ### Avant de commencer
 
 - Votre rôle doit vous permettre de voir les jobs (`showJobs`).
+- Les choix **Jobs de tous** et suivants demandent un rôle qui voit tous les jobs (`showAllJobLogs` ou `manageAllJobs`).
 - Le navigateur demande son autorisation la première fois ; accordez-la.
+- Les choix sont gardés dans ce navigateur ; un choix fait avant la 7.12.0 est repris.
 - Si le navigateur bloque le site, l'interrupteur reste désactivé et indique comment l'autoriser.
 - Le site doit être en `https` : un site en simple `http` ne peut pas afficher de notifications.
 

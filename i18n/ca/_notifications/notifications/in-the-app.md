@@ -2,7 +2,7 @@
 layout: default
 title: A l'aplicació
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # A l'aplicació
@@ -39,19 +39,33 @@ Fins a la 7.10, la campana només comptava els jobs i els runners pendents d'apr
 
 ## Notificacions d'escriptori
 
-Les notificacions d'escriptori apareixen a l'ordinador, fora del navegador, perquè sàpigues com van els teus jobs mentre treballes en una altra cosa. Les actives per a aquest navegador a **Perfil > Preferències**, a la pestanya **Notificacions** (des de la 7.3.0).
+Les notificacions d'escriptori apareixen a l'ordinador, fora del navegador, perquè sàpigues com van els teus jobs mentre treballes en una altra cosa. Des de la 7.12.0 tenen la seva pròpia vista, **Perfil > Notificacions**; abans eren la pestanya **Notificacions** de **Perfil > Preferències** (des de la 7.3.0).
+
+Activa **Notificacions d'escriptori** per a aquest navegador i tria què en genera una. Les opcions apareixen sota l'interruptor quan està activat, i esperen **Desa**.
 
 ### Què en genera una
 
-- **Acaba un job que has llançat**: el formulari, com ha anat i quant ha trigat.
-- **Un job espera la teva aprovació**: el formulari, el número del job i qui l'ha llançat.
+- **Fi de les tasques**: quan acaba una tasca, sigui com sigui. Les programades tenen la seva pròpia opció.
+- **Tasques fallides**: quan una tasca falla, s’avorta o es rebutja, o acaba amb un avís.
+- **Tasques pendents d’aprovació**: quan una tasca s’atura per a una aprovació.
+- **Inici de les tasques programades**: quan una programació o Executa més tard llança una tasca.
+- **Fi de les tasques programades**: quan acaba una tasca llançada per una programació o Executa més tard.
 
-Un clic a la primera obre aquell job; un clic a la segona obre els jobs pendents d'aprovació.
+Cada opció és **Desactivat**, els teus, o els de tothom:
+
+- **Les meves tasques**: els jobs que has llançat. És l'opció per defecte de **Fi de les tasques**.
+- **Per aprovar per mi**: els jobs que pots aprovar, l'opció per defecte per a les aprovacions.
+- **Les meves programacions**: els jobs que has programat amb Executa més tard.
+- **Tasques de tothom**, **Totes les programacions** i **De tothom**: els de qualsevol usuari, programacions recurrents incloses.
+
+Un job que encaixa en diverses opcions avisa només una vegada. Un clic en una notificació obre aquell job; un clic en una aprovació obre els jobs pendents d'aprovació.
 
 ### Abans de començar
 
 - El teu rol t'ha de permetre veure jobs (`showJobs`).
+- Les opcions **Tasques de tothom** i semblants necessiten un rol que vegi tots els jobs (`showAllJobLogs` o `manageAllJobs`).
 - El navegador demana permís la primera vegada; permet-ho.
+- Les opcions es desen en aquest navegador; una tria anterior a la 7.12.0 es conserva.
 - Si el navegador bloqueja el lloc, l'interruptor es queda desactivat i explica com permetre-ho.
 - El lloc ha d'estar en `https`: amb `http` sense xifrar no es poden mostrar notificacions.
 

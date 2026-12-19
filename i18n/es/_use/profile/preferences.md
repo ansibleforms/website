@@ -3,13 +3,13 @@ layout: default
 title: Preferencias
 parent: Tu perfil
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferencias
 {: .no_toc }
 
-Idioma, tema, fechas, ancho del menú y notificaciones de escritorio
+Idioma, tema, fechas y ancho del menú
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ La vista Preferencias cambia cómo ves AnsibleForms. Cada elección se guarda en
 | Ancho del menú | De 16 a 32 rem | arrastrando el borde de un menú |
 | Zona horaria | UTC, la zona de este navegador o cualquier zona por su nombre | solo aquí |
 | Formato de fecha | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | solo aquí |
-| Notificaciones de escritorio | Activadas o desactivadas | solo aquí |
 
-Desde 7.11.0 la vista está en pestañas, cada una con su propia dirección (`/profile/preferences/<tab>`): primero **Tema**, y luego las demás en orden alfabético de su título en tu idioma, en español **Disposición** (vista de formularios y ancho del menú, en `/profile/preferences/appearance`), **Fecha y hora** (zona horaria y formato de fecha), **Idioma** y **Notificaciones**. El cuadro de búsqueda de encima lista los ajustes que coinciden bajo el nombre de su pestaña. Una elección es un borrador hasta **Guardar**, y salir de la vista con un cambio sin guardar pide confirmación antes.
+Desde 7.11.0 la vista está en pestañas, cada una con su propia dirección (`/profile/preferences/<tab>`): primero **Tema**, y luego las demás en orden alfabético de su título en tu idioma, en español **Disposición** (vista de formularios y ancho del menú, en `/profile/preferences/appearance`), **Fecha y hora** (zona horaria y formato de fecha) e **Idioma**. El cuadro de búsqueda de encima lista los ajustes que coinciden bajo el nombre de su pestaña. Una elección es un borrador hasta **Guardar**, y salir de la vista con un cambio sin guardar pide confirmación antes.
 
 **Seguir el navegador** pasa a claro u oscuro como lo hace el navegador, y cambia con él. Es el tema predeterminado desde 7.3.0, salvo que tu administrador elija otro. Pasar el puntero sobre un color del tema **Color**, aquí o en el menú de temas de la cabecera, previsualiza la aplicación en ese color, y el tema anterior vuelve cuando el puntero sale de la paleta; no cambia nada hasta que haces clic.
 
@@ -51,7 +50,7 @@ El ancho, y si el menú está oculto, se guardan en este navegador como las dem�
 
 ## Notificaciones de escritorio
 
-La pestaña **Notificaciones**, y lo que dice una notificación de escritorio, se describen en [En la aplicación](../notifications/in-the-app.html#desktop-notifications).
+Desde la 7.12.0 las notificaciones de escritorio tienen su propia vista, **Perfil > Notificaciones**, descrita en [En la aplicación](../notifications/in-the-app.html#desktop-notifications); antes eran una pestaña aquí.
 
 ---
 

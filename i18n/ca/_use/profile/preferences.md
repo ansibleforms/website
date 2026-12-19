@@ -3,13 +3,13 @@ layout: default
 title: Preferències
 parent: El teu perfil
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Preferències
 {: .no_toc }
 
-Idioma, tema, dates, amplada del menú i notificacions d'escriptori
+Idioma, tema, dates i amplada del menú
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ La vista Preferències canvia com veus AnsibleForms. Cada opció es desa al nave
 | Amplada del menú | De 16 a 32 rem | arrossegant la vora d'un menú |
 | Zona horària | UTC, la zona d'aquest navegador, o qualsevol zona pel nom | només aquí |
 | Format de data | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` o `DD.MM.YYYY` | només aquí |
-| Notificacions d'escriptori | Activades o desactivades | només aquí |
 
-A partir de la 7.11.0, la vista està en pestanyes, cadascuna amb la seva pròpia adreça (`/profile/preferences/<tab>`): primer **Tema**, i després les altres en ordre alfabètic del seu títol en el teu idioma, en català **Data i hora** (zona horària i format de data), **Disposició** (vista dels formularis i amplada del menú, a `/profile/preferences/appearance`), **Idioma** i **Notificacions**. El quadre de cerca que hi ha a sobre mostra les opcions que coincideixen sota el nom de la seva pestanya. Una opció és un esborrany fins que fas **Desa**, i si surts de la vista amb un canvi sense desar, primer t'ho pregunta.
+A partir de la 7.11.0, la vista està en pestanyes, cadascuna amb la seva pròpia adreça (`/profile/preferences/<tab>`): primer **Tema**, i després les altres en ordre alfabètic del seu títol en el teu idioma, en català **Data i hora** (zona horària i format de data), **Disposició** (vista dels formularis i amplada del menú, a `/profile/preferences/appearance`) i **Idioma**. El quadre de cerca que hi ha a sobre mostra les opcions que coincideixen sota el nom de la seva pestanya. Una opció és un esborrany fins que fas **Desa**, i si surts de la vista amb un canvi sense desar, primer t'ho pregunta.
 
 **Segueix el navegador** canvia a clar o fosc segons el navegador, i canvia quan ell canvia. És el tema per defecte a partir de la 7.3.0, tret que el teu administrador en triï un altre. En passar el ratolí per sobre d'un color del tema **Color**, aquí o al menú de temes de la capçalera, es previsualitza l'aplicació amb aquell color, i el tema anterior torna quan el punter surt de la paleta; no canvia res fins que fas clic.
 
@@ -51,7 +50,7 @@ L'amplada, i si el menú està amagat, es desen en aquest navegador com les altr
 
 ## Notificacions d'escriptori
 
-La pestanya **Notificacions**, i el que diu una notificació d'escriptori, es descriuen a [A l'aplicació](../notifications/in-the-app.html#desktop-notifications).
+Des de la 7.12.0 les notificacions d'escriptori tenen la seva pròpia vista, **Perfil > Notificacions**, descrita a [A l'aplicació](../notifications/in-the-app.html#desktop-notifications); abans eren una pestanya aquí.
 
 ---
 

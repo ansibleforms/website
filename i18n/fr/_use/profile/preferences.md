@@ -3,13 +3,13 @@ layout: default
 title: Préférences
 parent: Votre profil
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Préférences
 {: .no_toc }
 
-Langue, thème, dates, largeur du menu et notifications de bureau
+Langue, thème, dates et largeur du menu
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ La vue Préférences change l'apparence d'AnsibleForms pour vous. Chaque choix e
 | Largeur du menu | De 16 à 32 rem | en glissant le bord d'un menu |
 | Fuseau horaire | UTC, le fuseau de ce navigateur, ou n'importe quel fuseau par son nom | uniquement ici |
 | Format de date | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` ou `DD.MM.YYYY` | uniquement ici |
-| Notifications de bureau | Activées ou désactivées | uniquement ici |
 
-Depuis la 7.11.0, la vue est organisée en onglets, chacun à sa propre adresse (`/profile/preferences/<tab>`) : **Thème** d'abord, puis les autres dans l'ordre alphabétique de leur titre dans votre langue, en français **Date et heure** (fuseau horaire et format de date), **Disposition** (affichage des formulaires et largeur du menu, à `/profile/preferences/appearance`), **Langue** et **Notifications**. La zone de recherche au-dessus liste les paramètres correspondants sous le nom de leur onglet. Un choix reste un brouillon jusqu'à **Enregistrer**, et quitter la vue avec une modification non enregistrée demande d'abord confirmation.
+Depuis la 7.11.0, la vue est organisée en onglets, chacun à sa propre adresse (`/profile/preferences/<tab>`) : **Thème** d'abord, puis les autres dans l'ordre alphabétique de leur titre dans votre langue, en français **Date et heure** (fuseau horaire et format de date), **Disposition** (affichage des formulaires et largeur du menu, à `/profile/preferences/appearance`) et **Langue**. La zone de recherche au-dessus liste les paramètres correspondants sous le nom de leur onglet. Un choix reste un brouillon jusqu'à **Enregistrer**, et quitter la vue avec une modification non enregistrée demande d'abord confirmation.
 
 **Suivre le navigateur** passe en clair ou en sombre comme le navigateur, et change avec lui. C'est le thème par défaut depuis la 7.3.0, sauf si votre administrateur en choisit un autre. Survoler une couleur du thème **Couleur**, ici ou dans le menu des thèmes de l'en-tête, donne un aperçu de l'application dans cette couleur, et le thème précédent revient quand le pointeur quitte la palette ; rien ne change avant un clic.
 
@@ -51,7 +50,7 @@ La largeur, et le fait que le menu soit masqué, sont conservés dans ce navigat
 
 ## Notifications de bureau
 
-L'onglet **Notifications**, et ce que dit une notification de bureau, sont décrits dans [Dans l'application](../notifications/in-the-app.html#desktop-notifications).
+Depuis la 7.12.0, les notifications de bureau ont leur propre vue, **Profil > Notifications**, décrite dans [Dans l'application](../notifications/in-the-app.html#desktop-notifications) ; avant, c'était un onglet ici.
 
 ---
 

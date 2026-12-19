@@ -2,7 +2,7 @@
 layout: default
 title: In de app
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # In de app
@@ -39,19 +39,33 @@ Tot en met 7.10 telde de bel alleen de jobs en runners die op goedkeuring wachtt
 
 ## Bureaubladmeldingen
 
-Bureaubladmeldingen verschijnen op je computer, buiten de browser, zodat je over je jobs hoort terwijl je ergens anders werkt. Je zet ze aan voor deze browser onder **Profiel > Voorkeuren**, op het tabblad **Meldingen** (vanaf 7.3.0).
+Bureaubladmeldingen verschijnen op je computer, buiten de browser, zodat je over je jobs hoort terwijl je ergens anders werkt. Vanaf 7.12.0 hebben ze een eigen weergave, **Profiel > Meldingen**; daarvoor waren ze het tabblad **Meldingen** onder **Profiel > Voorkeuren** (vanaf 7.3.0).
+
+Zet **Bureaubladmeldingen** aan voor deze browser en kies dan wat er een oproept. De keuzes verschijnen onder de schakelaar zodra die aan staat, en wachten op **Opslaan**.
 
 ### Wat er een oproept
 
-- **Een job die je startte, eindigt**: het formulier, hoe het ging, en hoe lang het duurde.
-- **Een job wacht op je goedkeuring**: het formulier, het jobnummer en wie hem startte.
+- **Jobs eindigen**: als een job eindigt, hoe dan ook. Geplande jobs hebben een eigen keuze.
+- **Jobs mislukken**: als een job mislukt, wordt afgebroken of afgewezen, of eindigt met een waarschuwing.
+- **Jobs die op goedkeuring wachten**: als een job stopt voor een goedkeuring.
+- **Geplande jobs starten**: als een planner of Later uitvoeren een job start.
+- **Geplande jobs eindigen**: als een job eindigt die een planner of Later uitvoeren startte.
 
-Een klik op de eerste opent die job; een klik op de tweede opent de jobs die op goedkeuring wachten.
+Elke keuze is **Uit**, die van jou, of die van iedereen:
+
+- **Mijn jobs**: de jobs die je startte. Dit is de standaard voor **Jobs eindigen**.
+- **Door mij goed te keuren**: de jobs die je mag goedkeuren, de standaard voor goedkeuringen.
+- **Mijn planners**: de jobs die je met Later uitvoeren plande.
+- **Jobs van iedereen**, **Planners van iedereen** en **Van iedereen**: die van elke gebruiker, terugkerende planners inbegrepen.
+
+Een job die bij meerdere keuzes past, meldt zich één keer. Een klik op een melding opent die job; een klik op een goedkeuring opent de jobs die op goedkeuring wachten.
 
 ### Voordat je begint
 
 - Je rol moet je jobs laten zien (`showJobs`).
+- De keuzes **Jobs van iedereen** en dergelijke vragen een rol die alle jobs ziet (`showAllJobLogs` of `manageAllJobs`).
 - De browser vraagt de eerste keer om toestemming; sta het toe.
+- De keuzes blijven in deze browser; een keuze van vóór 7.12.0 gaat mee.
 - Als de browser de site blokkeert, blijft de schakelaar uit en staat erbij hoe je het toestaat.
 - De site moet op `https` staan: gewone `http` kan geen meldingen tonen.
 

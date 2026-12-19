@@ -2,7 +2,7 @@
 layout: default
 title: Nell'app
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # Nell'app
@@ -39,19 +39,33 @@ Fino alla 7.10, la campanella contava solo i job e i runner in attesa di approva
 
 ## Notifiche desktop
 
-Le notifiche desktop compaiono sul tuo computer, fuori dal browser, così vieni a sapere dei tuoi job mentre lavori altrove. Le attivi per questo browser in **Profilo > Preferenze**, nella scheda **Notifiche** (dalla 7.3.0).
+Le notifiche desktop compaiono sul tuo computer, fuori dal browser, così vieni a sapere dei tuoi job mentre lavori altrove. Dalla 7.12.0 hanno una vista propria, **Profilo > Notifiche**; prima erano la scheda **Notifiche** di **Profilo > Preferenze** (dalla 7.3.0).
+
+Attiva **Notifiche desktop** per questo browser, poi scegli cosa ne genera una. Le scelte compaiono sotto l'interruttore quando è attivo, e aspettano **Salva**.
 
 ### Cosa ne genera una
 
-- **Un job che hai avviato termina**: il modulo, com'è andato, e quanto è durato.
-- **Un job attende la tua approvazione**: il modulo, il numero del job e chi l'ha avviato.
+- **Fine dei job**: quando un job termina, comunque sia andato. I job pianificati hanno una scelta propria.
+- **Job non riusciti**: quando un job fallisce, è interrotto o rifiutato, o termina con un avviso.
+- **Job in attesa di approvazione**: quando un job si ferma per un’approvazione.
+- **Avvio dei job pianificati**: quando una pianificazione o Esegui più tardi avvia un job.
+- **Fine dei job pianificati**: quando termina un job avviato da una pianificazione o da Esegui più tardi.
 
-Un clic sulla prima apre quel job; un clic sulla seconda apre i job in attesa di approvazione.
+Ogni scelta è **Disattivato**, i tuoi, o quelli di tutti:
+
+- **I miei job**: i job che hai avviato. È la scelta predefinita di **Fine dei job**.
+- **Da approvare da me**: i job che puoi approvare, la scelta predefinita per le approvazioni.
+- **Le mie pianificazioni**: i job che hai pianificato con Esegui più tardi.
+- **Job di tutti**, **Tutte le pianificazioni** e **Di tutti**: quelli di ogni utente, pianificazioni ricorrenti comprese.
+
+Un job che corrisponde a più scelte notifica una volta sola. Un clic su una notifica apre quel job; un clic su un'approvazione apre i job in attesa di approvazione.
 
 ### Prima di iniziare
 
 - Il tuo ruolo deve permetterti di vedere i job (`showJobs`).
+- Le scelte **Job di tutti** e simili richiedono un ruolo che vede tutti i job (`showAllJobLogs` o `manageAllJobs`).
 - Il browser chiede il permesso la prima volta; consentilo.
+- Le scelte restano in questo browser; una scelta fatta prima della 7.12.0 viene mantenuta.
 - Se il browser blocca il sito, l'interruttore resta disattivato e spiega come consentirlo.
 - Il sito deve essere in `https`: il semplice `http` non può mostrare notifiche.
 

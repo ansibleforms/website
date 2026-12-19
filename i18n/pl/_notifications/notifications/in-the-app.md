@@ -2,7 +2,7 @@
 layout: default
 title: W aplikacji
 nav_order: 5
-translated_from: e50642331c035c5c0fdeccbd61a1e728ad0c54d9
+translated_from: 13ce9c899b69125e2ff712da4de6ae247b25b2a2
 ---
 
 # W aplikacji
@@ -39,19 +39,33 @@ Do wersji 7.10 dzwonek liczył tylko zadania i runnery czekające na zatwierdzen
 
 ## Powiadomienia na pulpicie
 
-Powiadomienia na pulpicie pojawiają się na twoim komputerze, poza przeglądarką, więc dowiadujesz się o swoich zadaniach, gdy pracujesz gdzie indziej. Włączasz je dla tej przeglądarki w **Profil > Preferencje**, na karcie **Powiadomienia** (od 7.3.0).
+Powiadomienia na pulpicie pojawiają się na twoim komputerze, poza przeglądarką, więc dowiadujesz się o swoich zadaniach, gdy pracujesz gdzie indziej. Od 7.12.0 mają własny widok, **Profil > Powiadomienia**; wcześniej były kartą **Powiadomienia** w **Profil > Preferencje** (od 7.3.0).
+
+Włącz **Powiadomienia na pulpicie** dla tej przeglądarki, a potem wybierz, co je wywołuje. Opcje pojawiają się pod przełącznikiem, gdy jest włączony, i czekają na **Zapisz**.
 
 ### Co je wywołuje
 
-- **Kończy się zadanie, które uruchomiłeś**: formularz, jak poszło i jak długo trwało.
-- **Zadanie czeka na twoje zatwierdzenie**: formularz, numer zadania i kto je uruchomił.
+- **Koniec zadań**: gdy zadanie się kończy, w dowolny sposób. Zaplanowane mają własny wybór.
+- **Nieudane zadania**: gdy zadanie się nie powiedzie, zostanie przerwane lub odrzucone albo skończy z ostrzeżeniem.
+- **Zadania czekające na akceptację**: gdy zadanie zatrzymuje się do akceptacji.
+- **Start zaplanowanych zadań**: gdy harmonogram lub Uruchom później uruchamia zadanie.
+- **Koniec zaplanowanych zadań**: gdy kończy się zadanie uruchomione przez harmonogram lub Uruchom później.
 
-Kliknięcie pierwszego otwiera to zadanie; kliknięcie drugiego otwiera zadania czekające na zatwierdzenie.
+Każda opcja to **Wyłączone**, twoje albo wszystkich:
+
+- **Moje zadania**: zadania, które uruchomiłeś. To domyślna opcja dla **Koniec zadań**.
+- **Do mojej akceptacji**: zadania, które możesz zatwierdzić, domyślne dla akceptacji.
+- **Moje harmonogramy**: zadania zaplanowane przez ciebie przez Uruchom później.
+- **Zadania wszystkich**, **Harmonogramy wszystkich** i **Wszystkich**: każdego użytkownika, z cyklicznymi harmonogramami.
+
+Zadanie pasujące do kilku opcji powiadamia tylko raz. Kliknięcie powiadomienia otwiera to zadanie; kliknięcie akceptacji otwiera zadania czekające na zatwierdzenie.
 
 ### Zanim zaczniesz
 
 - Twoja rola musi pozwalać ci widzieć zadania (`showJobs`).
+- Opcje **Zadania wszystkich** i podobne wymagają roli, która widzi wszystkie zadania (`showAllJobLogs` lub `manageAllJobs`).
 - Za pierwszym razem przeglądarka prosi o zgodę; udziel jej.
+- Wybory są zapisywane w tej przeglądarce; wybór sprzed 7.12.0 zostaje zachowany.
 - Jeśli przeglądarka blokuje witrynę, przełącznik pozostaje wyłączony i podpowiada, jak ją dopuścić.
 - Witryna musi działać na `https`: zwykłe `http` nie może wyświetlać powiadomień.
 

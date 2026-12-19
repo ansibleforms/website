@@ -38,19 +38,33 @@ Up to 7.10, the bell counted only the jobs and runners waiting for approval.
 
 ## Desktop notifications
 
-Desktop notifications pop up on your computer, outside the browser, so you hear about your jobs while you work elsewhere. You turn them on for this browser under **Profile > Preferences**, on the **Notifications** tab (from 7.3.0).
+Desktop notifications pop up on your computer, outside the browser, so you hear about your jobs while you work elsewhere. From 7.12.0 they have their own view, **Profile > Notifications**; before, they were a **Notifications** tab under **Profile > Preferences** (from 7.3.0).
+
+Turn on **Desktop notifications** for this browser, then pick what raises one. The choices show under the switch once it is on, and wait for **Save**.
 
 ### What raises one
 
-- **A job you launched ends**: the form, how it went, and how long it took.
-- **A job waits for your approval**: the form, the job number and who launched it.
+- **Jobs end**: a job ends, however it ended; scheduled jobs have their own choice.
+- **Jobs fail**: a job fails, is aborted or rejected, or ends with a warning.
+- **Jobs waiting for approval**: a job stops for an approval.
+- **Scheduled jobs start**: a schedule or Run later launches a job.
+- **Scheduled jobs end**: a job a schedule or Run later launched ends.
 
-A click on the first opens that job; a click on the second opens the jobs waiting for approval.
+Each choice is **Off**, yours, or anyone's:
+
+- **My jobs**: the jobs you launched. **Jobs end** is on for them by default.
+- **Mine to approve**: the jobs you may approve, the default for approvals.
+- **My schedules**: the jobs you planned with Run later.
+- **Anyone's jobs**, **Anyone's schedules** and **Anyone's**: every user's, recurring schedules included.
+
+A job that matches several choices notifies once. A click on a notification opens that job; a click on an approval opens the jobs waiting for approval.
 
 ### Before you start
 
 - Your role must let you see jobs (`showJobs`).
+- The **Anyone's** choices need a role that sees every job (`showAllJobLogs` or `manageAllJobs`).
 - The browser asks for permission the first time; allow it.
+- The choices are kept in this browser; a choice made before 7.12.0 carries over.
 - If the browser blocks the site, the switch stays off and says how to allow it.
 - The site must be on `https`: plain `http` cannot show notifications.
 

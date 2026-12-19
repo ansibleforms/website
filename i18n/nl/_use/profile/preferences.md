@@ -3,13 +3,13 @@ layout: default
 title: Voorkeuren
 parent: Je profiel
 nav_order: 2
-translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
+translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
 ---
 
 # Voorkeuren
 {: .no_toc }
 
-Taal, thema, datums, menubreedte en bureaubladmeldingen
+Taal, thema, datums en menubreedte
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -29,9 +29,8 @@ De weergave Voorkeuren verandert hoe AnsibleForms er voor jou uitziet. Elke keuz
 | Menubreedte | 16 tot 32 rem | de rand van een menu slepen |
 | Tijdzone | UTC, de zone van deze browser, of elke zone op naam | alleen hier |
 | Datumnotatie | `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` of `DD.MM.YYYY` | alleen hier |
-| Bureaubladmeldingen | Aan of uit | alleen hier |
 
-Vanaf 7.11.0 bestaat de weergave uit tabbladen, elk met een eigen adres (`/profile/preferences/<tab>`): eerst **Thema**, dan de andere in alfabetische volgorde van hun titel in jouw taal, in het Nederlands **Datum en tijd** (tijdzone en datumnotatie), **Indeling** (weergave formulieren en menubreedte, op `/profile/preferences/appearance`), **Meldingen** en **Taal**. Het zoekvak erboven toont de instellingen die overeenkomen, onder de naam van hun tabblad. Een keuze is een concept tot **Opslaan**, en wie de weergave verlaat met een niet-opgeslagen wijziging, krijgt eerst een vraag.
+Vanaf 7.11.0 bestaat de weergave uit tabbladen, elk met een eigen adres (`/profile/preferences/<tab>`): eerst **Thema**, dan de andere in alfabetische volgorde van hun titel in jouw taal, in het Nederlands **Datum en tijd** (tijdzone en datumnotatie), **Indeling** (weergave formulieren en menubreedte, op `/profile/preferences/appearance`) en **Taal**. Het zoekvak erboven toont de instellingen die overeenkomen, onder de naam van hun tabblad. Een keuze is een concept tot **Opslaan**, en wie de weergave verlaat met een niet-opgeslagen wijziging, krijgt eerst een vraag.
 
 **Browser volgen** wordt licht of donker zoals de browser, en verandert mee. Het is vanaf 7.3.0 het standaardthema, tenzij je beheerder een ander kiest. Beweeg je over een kleur van het thema **Kleur**, hier of in het themamenu van de kopbalk, dan zie je de app vooraf in die kleur, en het vorige thema komt terug wanneer de aanwijzer het palet verlaat; er verandert niets tot je klikt.
 
@@ -51,7 +50,7 @@ De breedte, en of het menu verborgen is, worden net als de andere voorkeuren in 
 
 ## Bureaubladmeldingen
 
-Het tabblad **Meldingen**, en wat een bureaubladmelding zegt, staan beschreven onder [In de app](../notifications/in-the-app.html#desktop-notifications).
+Vanaf 7.12.0 hebben bureaubladmeldingen een eigen weergave, **Profiel > Meldingen**, beschreven onder [In de app](../notifications/in-the-app.html#desktop-notifications); daarvoor waren ze een tabblad hier.
 
 ---
 
