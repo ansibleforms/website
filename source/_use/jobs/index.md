@@ -74,26 +74,7 @@ Each column can be sorted and has its own filter field. A multistep job has an a
 
 ## The bell
 
-From 7.12.0 the bell in the header gathers what waits for you, with a red count of the total.
-
-A click always opens its menu, which lists only the rows with something waiting, each with an orange count, in this order:
-
-| Row | Counts | Shown to | A click opens |
-|---|---|---|---|
-| **Jobs paused** | The paused jobs you see under **Paused**: all of them for an admin or a role with `showAllJobLogs` or `manageAllJobs`, else your own. A multistep job counts once, not its steps | Users who see the Jobs page | **Jobs > Paused** |
-| **Jobs waiting for approval** | The jobs waiting for an approval one of your roles may give, all of them for an admin | Users who see the Jobs page | **Jobs > Waiting for approval** |
-| **Runners waiting for approval** | The [runners that asked to join](../runners/list.html#approving-a-runner) | Roles with `showSettings` or `showConnectionsSettings` | **Connections > Runners** |
-| **Builders waiting for approval** | The [builders that asked to join](../rte/builder.html#joining-the-controller) | The same | **Connections > Builders** |
-| **Repositories with a failed pull** | The [repositories](../repositories/adding.html#the-repositories-page) whose last pull failed | The same | **Connections > Repositories** |
-| **Repositories with a failed push** | The repositories whose last push failed | The same | **Connections > Repositories** |
-
-A row's label follows its count: **Job paused** for one, **Jobs paused** for more, and so on for every row.
-
-A row leaves the menu on its own once its cause is handled: the job resumed or aborted, the job, runner or builder approved or rejected, the next pull or push succeeded. The counts follow live, without a reload.
-
-With nothing waiting, the bell shows no count, and its menu shows a single grey line with a check, **Nothing pending**.
-
-Up to 7.11, the bell counted only the jobs and runners waiting for approval, and opened their list when only one kind waited.
+The bell in the header, and what it counts, is described under [In the app](../notifications/in-the-app.html#the-bell).
 
 ---
 

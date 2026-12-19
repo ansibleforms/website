@@ -2,7 +2,7 @@
 layout: default
 title: Wie es funktioniert
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Wie es funktioniert
@@ -144,7 +144,7 @@ Die Komponenten im Diagramm haben jeweils eine eigene Rolle:
 | **Secret Stores** | Liefern Benutzer und Passwort von Anmeldedaten zum Zeitpunkt der Verwendung, siehe [Secret Stores](secret-stores/) |
 | **Git-Repositories** | Halten die Formulare, die Playbooks und die Einstellungen der App unter Versionskontrolle |
 | **Anmeldeanbieter** | Melden die Benutzer an: [LDAP, Entra ID und OIDC](authentication/), neben den lokalen Benutzern |
-| **Benachrichtigungskanäle** | Transportieren die [Benachrichtigungen](forms/notifications.html) und die Genehmigungsanfragen: [Mail, Slack, Microsoft Teams, Telegram oder ein Webhook](notification-channels.html) |
+| **Benachrichtigungskanäle** | Transportieren die [Benachrichtigungen](notifications/jobs.html) und die Genehmigungsanfragen: [Mail, Slack, Microsoft Teams, Telegram oder ein Webhook](notification-channels.html) |
 | **Syslog-Server** | Empfangen das Protokoll und den Audit-Trail, während sie geschrieben werden, siehe [Syslog](production/logs.html#syslog) |
 | **MCP-Client, Chat** | Optional, beide standardmäßig aus: der [MCP-Server](mcp/) und der [Chat-Assistent](chat/), der einen Modellanbieter braucht |
 
@@ -175,7 +175,7 @@ Ein Start durchläuft dieselben Schritte, ob er aus dem Browser oder über die [
 6. **Anmeldedaten** : für ein Playbook liest der Controller (nie der Runner) die Anmeldedaten des Formulars aus der Datenbank oder einem [Secret Store](secret-stores/)
 7. **Ausführen** : der Job geht an seinen Runner, den, den das Formular mit `runner:` nennt, oder den Standard seines Typs. Für ein Playbook sendet der Controller den Job über den WebSocket des Runners an seinen AnsibleForms-Runner, mit den für ihn versiegelten Anmeldedaten, und der Runner führt `ansible-playbook` in einem neuen Container aus (siehe [Wie ein Job läuft](run/)), und AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins führt eine Vorlage oder einen Job aus. Ein [Workflow](workflows/) führt seine Knoten aus, jeden als eigenen Job auf seinem eigenen Runner
 8. **Verfolgen** : der Controller speichert die Ausgabe in der Datenbank, sobald sie ankommt, bei einem Playbook vom Runner über seinen Socket gesendet, oder von den anderen Runnern gelesen. Die Formularseite liest den Job alle zwei Sekunden neu, und die Seite Jobs verfolgt ihn live, während der Controller jede Änderung ankündigt
-9. **Beenden** : der Job erhält seinen Endstatus, und seine [`notifications`](forms/notifications.html) gehen per Mail und an seine [Benachrichtigungskanäle](notification-channels.html) hinaus, wenn das Formular sie anfordert
+9. **Beenden** : der Job erhält seinen Endstatus, und seine [`notifications`](notifications/jobs.html) gehen per Mail und an seine [Benachrichtigungskanäle](notification-channels.html) hinaus, wenn das Formular sie anfordert
 
 ---
 

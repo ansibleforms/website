@@ -3,7 +3,7 @@ layout: default
 title: Einstellungen
 parent: Ihr Profil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
 ---
 
 # Einstellungen
@@ -51,16 +51,7 @@ Die Breite und ob das Menü ausgeblendet ist, werden wie die anderen Einstellung
 
 ## Desktop-Benachrichtigungen
 
-Ab 7.3.0 schaltet der Tab **Benachrichtigungen** Desktop-Benachrichtigungen in diesem Browser ein, für Benutzer, deren Rolle `showJobs` setzt.
-
-Der Browser fragt beim ersten Mal nach seiner Erlaubnis. Blockiert er Benachrichtigungen für die Website, bleibt der Schalter aus und sagt, wie man sie erlaubt, und eine Website über reines `http` kann sie gar nicht anzeigen. Einmal eingeschaltet, kommt eine Benachrichtigung:
-
-| Wann | Sie sagt | Ein Klick darauf |
-|---|---|---|
-| Ein Job, den Sie gestartet haben, endet | Das Formular und sein Ergebnis, etwa *Patch Linux servers: Erfolgreich*, mit Jobnummer und Dauer | Holt den Tab mit diesem Job in den Vordergrund |
-| Ein Job wartet auf Ihre Genehmigung | Das Formular, die Jobnummer und wer ihn gestartet hat, mit den Schaltflächen **Freigeben** und **Ablehnen** | Öffnet die Jobs, die auf Genehmigung warten |
-
-Die Schaltflächen **Freigeben** und **Ablehnen** erscheinen in Chrome und Edge; Firefox und Safari zeigen die Benachrichtigung ohne sie, ebenso eine Website mit selbstsigniertem Zertifikat, da die Schaltflächen einen Service Worker brauchen. Benachrichtigungen kommen nur, solange ein AnsibleForms-Tab geöffnet ist, auch im Hintergrund: Sobald jeder Tab geschlossen ist, wird nichts mehr gesendet. Jede erscheint einmal, egal wie viele Tabs geöffnet sind, und die Schritte eines Multistep-Jobs sowie der Job, den Sie gerade ansehen, bleiben still.
+Der Reiter **Benachrichtigungen** und was eine Desktop-Benachrichtigung sagt, steht unter [In der App](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

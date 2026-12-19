@@ -3,7 +3,7 @@ layout: default
 title: Ein Repository hinzufügen
 parent: Git-Repositories
 nav_order: 1
-translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
+translated_from: 6246213fe3f89526048132019ec6114ec85ba9d7
 ---
 
 # Ein Repository hinzufügen
@@ -30,7 +30,7 @@ Die Liste zeigt **Aktiviert** (ab 7.9.0), **Name**, **Branch**, **Head** (der ku
 | **Pull** | Der letzte Clone, Pull oder Reset: **Läuft**, während git arbeitet, dann **Erfolgreich** oder **Fehlgeschlagen**; ein Strich vor dem ersten |
 | **Push** | **Fehlgeschlagen**, wenn der letzte Push fehlgeschlagen ist; **Ausstehende Änderungen**, wenn hier vom Designer gespeicherte Änderungen noch nicht zum Remote gepusht sind; **Erfolgreich**, wenn nichts wartet; ein Strich vor dem ersten Push |
 
-Ab 7.12.0 zählt ein Repository, dessen letzter Pull oder Push fehlschlug, auch in der [Glocke](../jobs/#the-bell) im Kopfbereich, bis der nächste gelingt.
+Ab 7.12.0 zählt ein Repository, dessen letzter Pull oder Push fehlschlug, auch in der [Glocke](../notifications/in-the-app.html#the-bell) im Kopfbereich, bis der nächste gelingt.
 
 **Erfolgreich** in der Spalte Push bedeutet nur, dass nichts auf einen Push wartet: Das Remote kann trotzdem neuere Commits enthalten, die ein Pull holt. Das Menü jeder Zeile enthält folgende Aktionen:
 

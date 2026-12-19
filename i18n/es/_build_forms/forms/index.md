@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Tipos de formulario
@@ -115,5 +115,5 @@ Las siguientes páginas describen en detalle las propiedades de los formularios:
 | [Asistente](wizard.html) | Reparte los datos de un formulario en varias páginas (funciona sobre cualquier tipo de formulario ejecutable) |
 | [Subform](subform.html) | Los subformularios solo usan las propiedades comunes |
 | [Puntos de aprobación](approval.html) | Pausa un trabajo hasta que se apruebe (`approval`) |
-| [Notificaciones](notifications.html) | Envía correos y mensajes a canales según el estado o los eventos del trabajo (`notifications`) |
+| [Notificaciones](../notifications/jobs.html) | Envía correos y mensajes a canales según el estado o los eventos del trabajo (`notifications`), en la sección Notificaciones |
 | [Acciones según el estado del trabajo](job-status-action.html) | Actúa sobre el formulario cuando un trabajo cambia de estado (`onSubmit`, `onSuccess`, ...) |

@@ -3,7 +3,7 @@ layout: default
 title: Préférences
 parent: Votre profil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
 ---
 
 # Préférences
@@ -51,16 +51,7 @@ La largeur, et le fait que le menu soit masqué, sont conservés dans ce navigat
 
 ## Notifications de bureau
 
-Depuis la 7.3.0, l'onglet **Notifications** active les notifications de bureau dans ce navigateur, pour les utilisateurs dont le rôle définit `showJobs`.
-
-Le navigateur demande son autorisation la première fois. Quand il bloque les notifications pour le site, l'interrupteur reste désactivé et indique comment les autoriser, et un site en simple `http` ne peut pas du tout en afficher. Une fois activées, une notification arrive :
-
-| Quand | Elle indique | Un clic dessus |
-|---|---|---|
-| Un job que vous avez lancé se termine | Le formulaire et son résultat, comme *Patch Linux servers: Réussi*, avec le numéro et la durée du job | Ramène l'onglet au premier plan sur ce job |
-| Un job attend votre approbation | Le formulaire, le numéro du job et qui l'a lancé, avec les boutons **Approuver** et **Rejeter** | Ouvre les jobs en attente d'approbation |
-
-Les boutons **Approuver** et **Rejeter** s'affichent dans Chrome et Edge ; Firefox et Safari affichent la notification sans eux, tout comme un site avec un certificat auto-signé, car les boutons nécessitent un service worker. Les notifications n'arrivent que lorsqu'un onglet AnsibleForms est ouvert, même en arrière-plan : rien n'est envoyé une fois tous les onglets fermés. Chacune ne s'affiche qu'une fois, quel que soit le nombre d'onglets ouverts, et les étapes d'un job multistep et le job que vous êtes en train de regarder restent silencieux.
+L'onglet **Notifications**, et ce que dit une notification de bureau, sont décrits dans [Dans l'application](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

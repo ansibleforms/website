@@ -3,7 +3,7 @@ layout: default
 title: Preferencias
 parent: Tu perfil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
 ---
 
 # Preferencias
@@ -51,16 +51,7 @@ El ancho, y si el menú está oculto, se guardan en este navegador como las dem�
 
 ## Notificaciones de escritorio
 
-Desde 7.3.0 la pestaña **Notificaciones** activa las notificaciones de escritorio en este navegador, para los usuarios cuyo rol define `showJobs`.
-
-El navegador pide su permiso la primera vez. Cuando bloquea las notificaciones del sitio, el interruptor se queda desactivado e indica cómo permitirlas, y un sitio en `http` sin cifrar no puede mostrarlas en absoluto. Una vez activadas, llega una notificación:
-
-| Cuándo | Qué dice | Al hacer clic en ella |
-|---|---|---|
-| Termina un trabajo que has lanzado | El formulario y su resultado, como *Patch Linux servers: Correcto*, con el número de trabajo y la duración | Trae la pestaña al frente en ese trabajo |
-| Un trabajo espera tu aprobación | El formulario, el número de trabajo y quién lo lanzó, con los botones **Aprobar** y **Rechazar** | Abre los trabajos que esperan aprobación |
-
-Los botones **Aprobar** y **Rechazar** aparecen en Chrome y Edge; Firefox y Safari muestran la notificación sin ellos, igual que un sitio con un certificado autofirmado, porque los botones necesitan un service worker. Las notificaciones solo llegan mientras hay una pestaña de AnsibleForms abierta, aunque esté en segundo plano: no se envía nada cuando todas las pestañas están cerradas. Cada una se muestra una vez, por muchas pestañas que haya abiertas, y los pasos de un trabajo de varios pasos y el trabajo que estás mirando no generan notificaciones.
+La pestaña **Notificaciones**, y lo que dice una notificación de escritorio, se describen en [En la aplicación](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

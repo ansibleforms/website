@@ -3,7 +3,7 @@ layout: default
 title: Afegir un repositori
 parent: Repositoris Git
 nav_order: 1
-translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
+translated_from: 6246213fe3f89526048132019ec6114ec85ba9d7
 ---
 
 # Afegir un repositori
@@ -30,7 +30,7 @@ La llista mostra **Activat** (des de la 7.9.0), el **Nom**, la **Branca**, el **
 | **Pull** | L'últim clonatge, pull o restabliment: **En execució** mentre git treballa, i després **Correcte** o **Fallit**; un guió abans del primer |
 | **Push** | **Fallit** quan l'últim push ha fallat; **Canvis pendents** quan hi ha canvis desats aquí, pel dissenyador, que encara no s'han enviat al remot; **Correcte** quan no hi ha res pendent; un guió abans del primer push |
 
-Des de la 7.12.0 un repositori l'últim pull o push del qual ha fallat també compta a la [campana](../jobs/#the-bell) de la capçalera, fins que el següent funciona.
+Des de la 7.12.0 un repositori l'últim pull o push del qual ha fallat també compta a la [campana](../notifications/in-the-app.html#the-bell) de la capçalera, fins que el següent funciona.
 
 **Correcte** a la columna Push només vol dir que no hi ha res pendent d'enviar: el remot encara pot tenir commits més nous que un pull portarà. El menú de cada fila conté aquestes accions:
 

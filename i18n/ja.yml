@@ -23,6 +23,8 @@ just_the_docs:
       name: "設定"
     run:
       name: "実行"
+    notifications:
+      name: 通知
     build_forms:
       name: "フォーム"
     workflows:

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # 表单类型
@@ -115,5 +115,5 @@ Designer 会显示每个副本,名称旁标出其范围。不适用于当前运�
 | [向导](wizard.html) | 把表单的输入拆分到多个页面（适用于任何可执行的表单类型） |
 | [子表单](subform.html) | 子表单只使用通用属性 |
 | [审批点](approval.html) | 暂停作业，直到获得批准（ `approval` ） |
-| [通知](notifications.html) | 在作业状态变化或发生事件时发送邮件和通道消息（ `notifications` ） |
+| [通知](../notifications/jobs.html) | 在作业状态变化或发生事件时发送邮件和通道消息（ `notifications` ），在通知部分 |
 | [作业状态动作](job-status-action.html) | 在作业状态变化时对表单执行操作（ `onSubmit` 、 `onSuccess` ……） |

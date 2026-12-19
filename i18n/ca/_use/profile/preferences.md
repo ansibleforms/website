@@ -3,7 +3,7 @@ layout: default
 title: Preferències
 parent: El teu perfil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
 ---
 
 # Preferències
@@ -51,16 +51,7 @@ L'amplada, i si el menú està amagat, es desen en aquest navegador com les altr
 
 ## Notificacions d'escriptori
 
-A partir de la 7.3.0, la pestanya **Notificacions** activa les notificacions d'escriptori en aquest navegador, per als usuaris el rol dels quals defineix `showJobs`.
-
-El navegador demana permís la primera vegada. Quan bloqueja les notificacions per al lloc, l'interruptor es queda desactivat i explica com permetre-les, i un lloc amb `http` sense xifrar no les pot mostrar de cap manera. Un cop activades, arriba una notificació:
-
-| Quan | Què diu | Un clic a sobre |
-|---|---|---|
-| Acaba una tasca que has llançat tu | El formulari i el seu resultat, com ara *Patch Linux servers: Correctes*, amb el número de la tasca i la durada | Porta la pestanya al davant, sobre aquella tasca |
-| Una tasca espera la teva aprovació | El formulari, el número de la tasca i qui l'ha llançada, amb els botons **Aprova** i **Rebutja** | Obre les tasques pendents d'aprovació |
-
-Els botons **Aprova** i **Rebutja** es mostren a Chrome i Edge; Firefox i Safari mostren la notificació sense ells, i el mateix passa amb un lloc amb un certificat autosignat, ja que els botons necessiten un service worker. Les notificacions només arriben mentre hi ha una pestanya d'AnsibleForms oberta, encara que sigui en segon pla: no s'envia res un cop tancades totes les pestanyes. Cadascuna es mostra un sol cop, per moltes pestanyes que hi hagi obertes, i els passos d'una tasca multipas i la tasca que estàs mirant no en generen.
+La pestanya **Notificacions**, i el que diu una notificació d'escriptori, es descriuen a [A l'aplicació](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

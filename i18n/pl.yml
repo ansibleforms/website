@@ -23,6 +23,8 @@ just_the_docs:
       name: "Konfiguracja"
     run:
       name: "Uruchamianie"
+    notifications:
+      name: Powiadomienia
     build_forms:
       name: "Formularze"
     workflows:

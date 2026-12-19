@@ -3,7 +3,7 @@ layout: default
 title: Acciones de trabajo
 parent: Trabajos
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Acciones de trabajo
@@ -77,7 +77,7 @@ Un lanzamiento no siempre se convierte enseguida en un trabajo en ejecución:
 * **Validación del lanzamiento** : con la [validación del lanzamiento](../launch-validation/) en `enforce`, el servidor vuelve a comprobar los valores y rechaza un lanzamiento que incumple las reglas del formulario.
 * **Aprobación** : un formulario con un [punto de aprobación](../forms/approval.html) crea el trabajo, que entonces espera en el estado `approve`; consulta [Aprobar o rechazar un trabajo](#approve-or-reject-a-job).
 
-Cuando el trabajo termina, las [notificaciones](../forms/notifications.html) del formulario envían sus correos y mensajes de canal, y se ejecutan sus acciones según el estado del trabajo.
+Cuando el trabajo termina, las [notificaciones](../notifications/jobs.html) del formulario envían sus correos y mensajes de canal, y se ejecutan sus acciones según el estado del trabajo.
 
 ### Otras formas de iniciar un trabajo
 

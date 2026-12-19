@@ -3,7 +3,7 @@ layout: default
 title: Een repository toevoegen
 parent: Git-repositories
 nav_order: 1
-translated_from: 4928863c728098ae59656f2d6bec5239174f0f32
+translated_from: 6246213fe3f89526048132019ec6114ec85ba9d7
 ---
 
 # Een repository toevoegen
@@ -30,7 +30,7 @@ De lijst toont **Ingeschakeld** (vanaf 7.9.0), **Naam**, **Branch**, **Head** (d
 | **Pull** | De laatste clone, pull of reset: **Bezig** terwijl git werkt, daarna **Geslaagd** of **Mislukt**; een streepje vóór de eerste |
 | **Push** | **Mislukt** wanneer de laatste push mislukte; **Openstaande wijzigingen** wanneer wijzigingen die hier, door de ontwerper, zijn opgeslagen nog niet naar de remote zijn gepusht; **Geslaagd** wanneer er niets wacht; een streepje vóór de eerste push |
 
-Vanaf 7.12.0 telt een repository waarvan de laatste pull of push mislukte ook mee in de [bel](../jobs/#the-bell) in de kopbalk, tot de volgende slaagt.
+Vanaf 7.12.0 telt een repository waarvan de laatste pull of push mislukte ook mee in de [bel](../notifications/in-the-app.html#the-bell) in de kopbalk, tot de volgende slaagt.
 
 **Geslaagd** in de kolom Push betekent alleen dat er niets wacht om te worden gepusht: de remote kan nog nieuwere commits hebben die een pull binnenhaalt. Het menu van elke rij bevat deze acties:
 

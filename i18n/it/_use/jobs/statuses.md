@@ -3,7 +3,7 @@ layout: default
 title: Stati e tipi
 parent: Job
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # Stati e tipi
@@ -71,7 +71,7 @@ AnsibleForms passa l'id del job nelle extravars (`__ansibleforms__.job.id`), cos
 * Solo un playbook **riuscito** può terminare come Richiede attenzione: un job fallito resta `failed` e uno interrotto `aborted`, qualunque cosa dica il file
 * Un file non valido (nessun messaggio, un altro stato, YAML non corretto) viene ignorato: il job resta riuscito, e il suo output ne spiega il motivo in una riga `[WARNING]`
 * Il messaggio compare nella pagina del job in un riquadro ambra, con il dettaglio ripiegato sotto come YAML, come tooltip dello stato nell'elenco, e nell'ultima riga di output del job. **Richiede attenzione** sotto **Passato** nel menu dei job elenca questi job
-* Le [notifiche](../forms/notifications.html) con `onStatus: [warning]` vengono inviate per questi job; la mail e i canali riportano il messaggio, un webhook come [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* Le [notifiche](../notifications/jobs.html) con `onStatus: [warning]` vengono inviate per questi job; la mail e i canali riportano il messaggio, un webhook come [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * In un multistep, un passo che richiede attenzione viene superato e il passo successivo gira; il multistep allora richiede anch'esso attenzione. In un [workflow](../workflows/), il job conta come riuscito per il nodo successivo
 
 I job Semaphore, Rundeck e Jenkins non possono terminare come Richiede attenzione.

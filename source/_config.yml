@@ -139,6 +139,9 @@ collections:
   run:
     permalink: "/:path:output_ext"
     output: true
+  notifications:
+    permalink: "/:path:output_ext"
+    output: true
   build_forms:
     permalink: "/:path:output_ext"
     output: true
@@ -175,6 +178,10 @@ just_the_docs:
     run:
       name: Run
       icon: play
+      nav_fold: true
+    notifications:
+      name: Notifications
+      icon: bell
       nav_fold: true
     build_forms:
       name: Forms

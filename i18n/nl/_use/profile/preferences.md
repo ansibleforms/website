@@ -3,7 +3,7 @@ layout: default
 title: Voorkeuren
 parent: Je profiel
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
 ---
 
 # Voorkeuren
@@ -51,16 +51,7 @@ De breedte, en of het menu verborgen is, worden net als de andere voorkeuren in 
 
 ## Bureaubladmeldingen
 
-Vanaf 7.3.0 zet het tabblad **Meldingen** bureaubladmeldingen in deze browser aan, voor gebruikers van wie de rol `showJobs` instelt.
-
-De browser vraagt de eerste keer om toestemming. Blokkeert hij meldingen voor de site, dan blijft de schakelaar uit en staat erbij hoe je ze toestaat, en een site op gewone `http` kan ze helemaal niet tonen. Staat het aan, dan komt er een melding:
-
-| Wanneer | Wat ze zegt | Een klik erop |
-|---|---|---|
-| Een job die je startte, eindigt | Het formulier en de uitkomst, zoals *Patch Linux servers: Geslaagd*, met het jobnummer en de duur | Brengt het tabblad naar voren op die job |
-| Een job wacht op jouw goedkeuring | Het formulier, het jobnummer en wie hem startte, met de knoppen **Goedkeuren** en **Afwijzen** | Opent de jobs die op goedkeuring wachten |
-
-De knoppen **Goedkeuren** en **Afwijzen** verschijnen in Chrome en Edge; Firefox en Safari tonen de melding zonder die knoppen, en dat geldt ook voor een site met een zelfondertekend certificaat, omdat de knoppen een service worker nodig hebben. Meldingen komen alleen zolang er een tabblad van AnsibleForms open is, ook op de achtergrond: zodra elk tabblad is gesloten, wordt er niets meer gestuurd. Elke melding verschijnt één keer, hoeveel tabbladen er ook open zijn, en de stappen van een multistep-job en de job die je aan het bekijken bent, blijven stil.
+Het tabblad **Meldingen**, en wat een bureaubladmelding zegt, staan beschreven onder [In de app](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: cb77eb500e01b9b74f09797e0a0f0908211abafd
+translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
 ---
 
 # Jobs
@@ -75,26 +75,7 @@ Elke kolom is sorteerbaar en heeft een eigen filterveld. Een multistep-job heeft
 
 ## De bel
 
-Vanaf 7.12.0 verzamelt de bel in de kopbalk wat op je wacht, met een rood getal voor het totaal.
-
-Een klik opent altijd het menu, dat alleen de rijen toont waar iets wacht, elk met een oranje getal, in deze volgorde:
-
-| Rij | Telt | Getoond aan | Een klik opent |
-|---|---|---|---|
-| **Gepauzeerde jobs** | De gepauzeerde jobs die je onder **Gepauzeerd** ziet: allemaal voor een beheerder of een rol met `showAllJobLogs` of `manageAllJobs`, anders je eigen. Een multistep-job telt één keer, niet zijn stappen | Gebruikers die de pagina Jobs zien | **Jobs > Gepauzeerd** |
-| **Jobs die wachten op goedkeuring** | De jobs die wachten op een goedkeuring die een van je rollen mag geven, allemaal voor een beheerder | Gebruikers die de pagina Jobs zien | **Jobs > Wacht op goedkeuring** |
-| **Runners die wachten op goedkeuring** | De [runners die vroegen om toe te treden](../runners/list.html#approving-a-runner) | Rollen met `showSettings` of `showConnectionsSettings` | **Verbindingen > Runners** |
-| **Builders die wachten op goedkeuring** | De [builders die vroegen om toe te treden](../rte/builder.html#joining-the-controller) | Dezelfde | **Verbindingen > Builders** |
-| **Repositories met een mislukte pull** | De [repositories](../repositories/adding.html#the-repositories-page) waarvan de laatste pull mislukte | Dezelfde | **Verbindingen > Repositories** |
-| **Repositories met een mislukte push** | De repositories waarvan de laatste push mislukte | Dezelfde | **Verbindingen > Repositories** |
-
-Het label van een rij volgt het getal: **Gepauzeerde job** voor één, **Gepauzeerde jobs** voor meer, en zo voor elke rij.
-
-Een rij verdwijnt vanzelf uit het menu zodra de oorzaak is afgehandeld: de job hervat of afgebroken, de job, runner of builder goedgekeurd of afgewezen, de volgende pull of push geslaagd. De getallen volgen live, zonder herladen.
-
-Wacht er niets, dan toont de bel geen getal en toont het menu één grijze regel met een vinkje, **Niets in behandeling**.
-
-Tot en met 7.11 telde de bel alleen de jobs en runners die op goedkeuring wachtten, en opende hij hun lijst als er maar één soort wachtte.
+De bel in de kop, en wat hij telt, staat beschreven onder [In de app](../notifications/in-the-app.html#the-bell).
 
 ---
 

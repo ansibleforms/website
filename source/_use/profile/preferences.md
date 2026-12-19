@@ -50,16 +50,7 @@ The width, and whether the menu is hidden, are kept in this browser like the oth
 
 ## Desktop notifications
 
-From 7.3.0 the **Notifications** tab turns on desktop notifications in this browser, for users whose role sets `showJobs`.
-
-The browser asks for its permission the first time. When it blocks notifications for the site, the switch stays off and says how to allow them, and a site on plain `http` cannot show them at all. Once on, a notification comes:
-
-| When | It says | A click on it |
-|---|---|---|
-| A job you launched ends | The form and its outcome, such as *Patch Linux servers: Succeeded*, with the job number and duration | Brings the tab to the front on that job |
-| A job waits for your approval | The form, the job number and who launched it, with **Approve** and **Reject** buttons | Opens the jobs waiting for approval |
-
-The **Approve** and **Reject** buttons show in Chrome and Edge; Firefox and Safari show the notification without them, and so does a site with a self-signed certificate, as the buttons need a service worker. Notifications come only while an AnsibleForms tab is open, even in the background: nothing is sent once every tab is closed. Each one shows once, however many tabs are open, and the steps of a multistep job and the job you are looking at stay quiet.
+The **Notifications** tab, and what a desktop notification says, are described under [In the app](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Estados e tipos
 parent: Tarefas
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # Estados e tipos
@@ -71,7 +71,7 @@ O AnsibleForms passa o ID da tarefa nas extravars (`__ansibleforms__.job.id`), p
 * Só um playbook **bem-sucedido** pode terminar como Requer atenção: uma tarefa falhada fica `failed` e uma interrompida `aborted`, diga o ficheiro o que disser
 * Um ficheiro inválido (sem mensagem, outro estado, YAML com erros) é ignorado: a tarefa continua bem-sucedida, e o seu resultado explica porquê numa linha `[WARNING]`
 * A mensagem aparece na página da tarefa numa caixa âmbar, com o detalhe recolhido por baixo como YAML, como tooltip do estado na lista, e na última linha do resultado da tarefa. **Requer atenção** em **Passado** no menu de tarefas lista estas tarefas
-* As [notificações](../forms/notifications.html) com `onStatus: [warning]` são enviadas para estas tarefas; o mail e os canais levam a mensagem, um webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* As [notificações](../notifications/jobs.html) com `onStatus: [warning]` são enviadas para estas tarefas; o mail e os canais levam a mensagem, um webhook como [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * Num multistep, um passo que requer atenção é dado como concluído e o passo seguinte é executado; o multistep passa então também a requerer atenção. Num [workflow](../workflows/), a tarefa conta como bem-sucedida para o nó seguinte
 
 As tarefas de Semaphore, Rundeck e Jenkins não podem terminar como Requer atenção.

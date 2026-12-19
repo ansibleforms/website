@@ -3,7 +3,7 @@ layout: default
 title: Änderungen pullen
 parent: Git-Repositories
 nav_order: 3
-translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
+translated_from: e3937820fa60914e52d424e23605d1232f1fb86a
 ---
 
 # Änderungen pullen
@@ -29,7 +29,7 @@ Ein Repository wird nach seinem Zeitplan, beim Start, von der Seite aus oder üb
 | Designer | **Laden (Repository)**, die Schaltfläche Neu laden der Bereiche Formulare, Kategorien und Konstanten, das die Formular-Repositories pullt und den Designer neu lädt; auch das Übernehmen der Designer-Sperre pullt zuerst jedes Formular-Repository |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` oder `showConnectionsSettings`) oder `POST /api/v2/forms-repos/pull/<name>` (siehe unten) |
 
-Ab 7.12.0 zählt ein Repository, dessen letzter Pull fehlschlug, in der [Glocke](../jobs/#the-bell) im Kopfbereich, bis ein Pull gelingt.
+Ab 7.12.0 zählt ein Repository, dessen letzter Pull fehlschlug, in der [Glocke](../notifications/in-the-app.html#the-bell) im Kopfbereich, bis ein Pull gelingt.
 
 ### Aus einer Pipeline oder einem Webhook pullen
 

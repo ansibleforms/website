@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
+translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
 ---
 
 # Formuliertypen
@@ -115,5 +115,5 @@ De volgende pagina's beschrijven de eigenschappen van formulieren in detail:
 | [Wizard](wizard.html) | De invoer van een formulier over meerdere pagina's verdelen (werkt bovenop elk uitvoerbaar formuliertype) |
 | [Subformulier](subform.html) | Subformulieren gebruiken alleen de gemeenschappelijke eigenschappen |
 | [Goedkeuringspunten](approval.html) | Een job stilzetten tot hij is goedgekeurd (`approval`) |
-| [Meldingen](notifications.html) | E-mails en kanaalberichten versturen bij jobstatussen of gebeurtenissen (`notifications`) |
+| [Meldingen](../notifications/jobs.html) | E-mails en kanaalberichten versturen bij jobstatussen of gebeurtenissen (`notifications`), in de sectie Meldingen |
 | [Acties bij jobstatus](job-status-action.html) | Iets doen op het formulier wanneer een job van status verandert (`onSubmit`, `onSuccess`, ...) |

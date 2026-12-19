@@ -2,7 +2,7 @@
 layout: default
 title: Hoe het werkt
 nav_order: 2
-translated_from: 43bf50142302923028fc55d037c12e9c5d1ba15a
+translated_from: b50dde0551bf6553544d0ddabf3f3b38c5a39aab
 ---
 
 # Hoe het werkt
@@ -144,7 +144,7 @@ De onderdelen in het diagram hebben elk een eigen rol:
 | **Secret stores** | Leveren de gebruiker en het wachtwoord van een referentie op het moment van gebruik, zie [Secret stores](secret-stores/) |
 | **Git-repositories** | Houden de formulieren, de playbooks en de instellingen van de app onder versiebeheer |
 | **Aanmeldproviders** | Melden de gebruikers aan: [LDAP, Entra ID en OIDC](authentication/), naast de lokale gebruikers |
-| **Meldingskanalen** | Brengen de [meldingen](forms/notifications.html) en de goedkeuringsverzoeken over: [mail, Slack, Microsoft Teams, Telegram of een webhook](notification-channels.html) |
+| **Meldingskanalen** | Brengen de [meldingen](notifications/jobs.html) en de goedkeuringsverzoeken over: [mail, Slack, Microsoft Teams, Telegram of een webhook](notification-channels.html) |
 | **Syslogservers** | Ontvangen het log en het audittrail terwijl ze worden geschreven, zie [Syslog](production/logs.html#syslog) |
 | **MCP-client, chat** | Optioneel, beide standaard uit: de [MCP-server](mcp/) en de [chat-assistent](chat/), die een modelprovider nodig heeft |
 
@@ -175,7 +175,7 @@ Een start doorloopt dezelfde stappen, of hij nu uit de browser komt of uit de [R
 6. **Referenties** : voor een playbook leest de controller (nooit de runner) de referenties van het formulier uit de database of een [secret store](secret-stores/)
 7. **Uitvoeren** : de job gaat naar zijn runner, de runner die het formulier met `runner:` noemt of de standaard van zijn type. Voor een playbook stuurt de controller de job naar zijn AnsibleForms-runner over de WebSocket van de runner, met de referenties voor hem verzegeld, en de runner voert `ansible-playbook` uit in een nieuwe container (zie [Hoe een job draait](run/)), en AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins voert een template of een job uit. Een [workflow](workflows/) voert zijn nodes uit, elk als een eigen job op een eigen runner
 8. **Volgen** : de controller slaat de uitvoer in de database op zodra die binnenkomt, voor een playbook door de runner over zijn socket gestuurd, of gelezen van de andere runners. De formulierpagina leest de job elke twee seconden opnieuw, en de pagina Taken volgt hem live terwijl de controller elke wijziging aankondigt
-9. **Einde** : de job krijgt zijn eindstatus, en zijn [`notifications`](forms/notifications.html) gaan per mail en naar zijn [meldingskanalen](notification-channels.html) als het formulier daarom vraagt
+9. **Einde** : de job krijgt zijn eindstatus, en zijn [`notifications`](notifications/jobs.html) gaan per mail en naar zijn [meldingskanalen](notification-channels.html) als het formulier daarom vraagt
 
 ---
 

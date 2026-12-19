@@ -53,7 +53,7 @@ Il controller accetta un builder in uno di tre modi, come fa con un [Runner](../
 | Approvato da un admin | Avviato con un nome e un token propri, il builder chiede di unirsi e attende. Un admin lo approva nell'avviso sopra l'elenco in **Builder**, dopo aver verificato che l'impronta mostrata sia quella stampata dall'installer |
 | Con un join token | Un [join token](../runners/list.html#join-tokens), creato con `POST /api/v2/runner/jointoken` (`maxUses: 1` per un solo builder), passato come `RTE_JOIN_TOKEN`: approva il builder la prima volta. Poi si autentica con il suo `RTE_TOKEN` |
 
-Dalla 7.12.0 i builder in attesa di approvazione contano anche nella [campanella](../jobs/#the-bell) dell'intestazione, per gli utenti che possono vederli.
+Dalla 7.12.0 i builder in attesa di approvazione contano anche nella [campanella](../notifications/in-the-app.html#the-bell) dell'intestazione, per gli utenti che possono vederli.
 
 Una volta approvato, il builder si autentica con il suo `RTE_TOKEN`, che il controller conserva nella sua credenziale: tieni quel token con il builder.
 

@@ -3,7 +3,7 @@ layout: default
 title: Preferencje
 parent: Twój profil
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
 ---
 
 # Preferencje
@@ -51,16 +51,7 @@ Szerokość oraz to, czy menu jest ukryte, są zapisywane w tej przeglądarce, t
 
 ## Powiadomienia na pulpicie
 
-Od wersji 7.3.0 karta **Powiadomienia** włącza powiadomienia na pulpicie w tej przeglądarce, dla użytkowników, których rola ustawia `showJobs`.
-
-Za pierwszym razem przeglądarka prosi o zgodę. Gdy blokuje powiadomienia dla tej witryny, przełącznik pozostaje wyłączony i podpowiada, jak je dopuścić, a witryna na zwykłym `http` w ogóle nie może ich wyświetlać. Po włączeniu powiadomienie pojawia się:
-
-| Kiedy | Treść | Kliknięcie w nie |
-|---|---|---|
-| Kończy się zadanie, które uruchomiłeś | Formularz i jego wynik, np. *Patch Linux servers: Zakończone powodzeniem*, z numerem zadania i czasem trwania | Przenosi kartę na wierzch, na to zadanie |
-| Zadanie czeka na twoje zatwierdzenie | Formularz, numer zadania i kto je uruchomił, z przyciskami **Zatwierdź** i **Odrzuć** | Otwiera zadania czekające na zatwierdzenie |
-
-Przyciski **Zatwierdź** i **Odrzuć** pojawiają się w Chrome i Edge; Firefox i Safari pokazują powiadomienie bez nich, podobnie jak witryna z certyfikatem samopodpisanym, ponieważ przyciski wymagają service workera. Powiadomienia przychodzą tylko wtedy, gdy otwarta jest karta AnsibleForms, nawet w tle: po zamknięciu wszystkich kart nic nie jest wysyłane. Każde pojawia się raz, niezależnie od liczby otwartych kart, a kroki zadania wieloetapowego i zadanie, które właśnie oglądasz, nie generują powiadomień.
+Kartę **Powiadomienia**, i to, co mówi powiadomienie na pulpicie, opisano w [W aplikacji](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

@@ -53,7 +53,7 @@ RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.c
 | 由管理员批准 | 以自己的名称和令牌启动的构建器会请求加入并等待。管理员在 **构建器** 下列表上方的提示中批准它，先核对显示的指纹与安装程序打印的指纹一致 |
 | 使用加入令牌 | 用 `POST /api/v2/runner/jointoken` 创建的 [加入令牌](../runners/list.html#join-tokens)（一个构建器用 `maxUses: 1`），作为 `RTE_JOIN_TOKEN` 提供：它在第一次时批准构建器。之后构建器用自己的 `RTE_TOKEN` 登录 |
 
-从 7.12.0 起，等待批准的构建器也会计入标题栏中的[铃铛](../jobs/#the-bell)，对能看到它们的用户显示。
+从 7.12.0 起，等待批准的构建器也会计入标题栏中的[铃铛](../notifications/in-the-app.html#the-bell)，对能看到它们的用户显示。
 
 批准后，构建器用自己的 `RTE_TOKEN` 登录，控制器将其保存在构建器的凭据中：请把该令牌与构建器放在一起保管。
 

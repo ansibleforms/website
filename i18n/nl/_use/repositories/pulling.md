@@ -3,7 +3,7 @@ layout: default
 title: Wijzigingen pullen
 parent: Git-repositories
 nav_order: 3
-translated_from: 21233d2d92da3239df1e764838fd1ffdd1580316
+translated_from: e3937820fa60914e52d424e23605d1232f1fb86a
 ---
 
 # Wijzigingen pullen
@@ -29,7 +29,7 @@ Een repository wordt gepulld volgens haar schema, bij het starten, vanaf de pagi
 | Ontwerper | **Laden (repository)**, de knop Opnieuw laden van Formulieren, Categorieën en Constanten, die de formulierenrepositories pullt en de ontwerper opnieuw laadt; het nemen van de vergrendeling van de ontwerper pullt ook eerst elke formulierenrepository |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` of `showConnectionsSettings`) of `POST /api/v2/forms-repos/pull/<name>` (zie hieronder) |
 
-Vanaf 7.12.0 telt een repository waarvan de laatste pull mislukte mee in de [bel](../jobs/#the-bell) in de kopbalk, tot een pull slaagt.
+Vanaf 7.12.0 telt een repository waarvan de laatste pull mislukte mee in de [bel](../notifications/in-the-app.html#the-bell) in de kopbalk, tot een pull slaagt.
 
 ### Pullen vanuit een pipeline of een webhook
 

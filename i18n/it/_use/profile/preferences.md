@@ -3,7 +3,7 @@ layout: default
 title: Preferenze
 parent: Il tuo profilo
 nav_order: 2
-translated_from: 326bcdc3498fc5efa73894ac1d75d9df83b5338d
+translated_from: 17916f54fec0bfa438b7a208e394668bcc08b141
 ---
 
 # Preferenze
@@ -51,16 +51,7 @@ La larghezza, e se il menu è nascosto, vengono salvate in questo browser come l
 
 ## Notifiche desktop
 
-Dalla 7.3.0 la scheda **Notifiche** attiva le notifiche desktop in questo browser, per gli utenti il cui ruolo imposta `showJobs`.
-
-Il browser chiede il permesso la prima volta. Quando blocca le notifiche per il sito, l'interruttore resta disattivato e spiega come consentirle, e un sito in semplice `http` non può mostrarle affatto. Una volta attive, arriva una notifica:
-
-| Quando | Cosa dice | Un clic su di essa |
-|---|---|---|
-| Un job che hai avviato termina | Il modulo e il suo esito, come *Patch Linux servers: Riuscito*, con il numero del job e la durata | Porta in primo piano la scheda su quel job |
-| Un job attende la tua approvazione | Il modulo, il numero del job e chi l'ha avviato, con i pulsanti **Approva** e **Rifiuta** | Apre i job in attesa di approvazione |
-
-I pulsanti **Approva** e **Rifiuta** compaiono in Chrome ed Edge; Firefox e Safari mostrano la notifica senza di essi, e lo stesso fa un sito con un certificato autofirmato, perché i pulsanti richiedono un service worker. Le notifiche arrivano solo mentre è aperta una scheda di AnsibleForms, anche in background: non viene inviato nulla una volta chiuse tutte le schede. Ognuna compare una sola volta, per quante schede siano aperte, e i passi di un job multistep e il job che stai guardando non generano notifiche.
+La scheda **Notifiche**, e cosa dice una notifica desktop, sono descritte in [Nell'app](../notifications/in-the-app.html#desktop-notifications).
 
 ---
 

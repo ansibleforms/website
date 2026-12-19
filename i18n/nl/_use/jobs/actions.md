@@ -3,7 +3,7 @@ layout: default
 title: Jobacties
 parent: Jobs
 nav_order: 3
-translated_from: b87481ea871cf32b220a5c07162ec928944605ab
+translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 ---
 
 # Jobacties
@@ -77,7 +77,7 @@ Een start wordt niet altijd meteen een lopende job:
 * **Launch-validatie** : staat [launch-validatie](../launch-validation/) op `enforce`, dan controleert de server de waarden opnieuw en weigert hij een start die de regels van het formulier overtreedt.
 * **Goedkeuring** : een formulier met een [goedkeuringspunt](../forms/approval.html) maakt de job aan, die dan wacht in status `approve`; zie [Een job goedkeuren of afwijzen](#approve-or-reject-a-job).
 
-Wanneer de job eindigt, versturen de [meldingen](../forms/notifications.html) van het formulier hun mails en kanaalberichten, en worden zijn acties bij jobstatus uitgevoerd.
+Wanneer de job eindigt, versturen de [meldingen](../notifications/jobs.html) van het formulier hun mails en kanaalberichten, en worden zijn acties bij jobstatus uitgevoerd.
 
 ### Andere manieren om een job te starten
 

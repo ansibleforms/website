@@ -3,7 +3,7 @@ layout: default
 title: Estats i tipus
 parent: Tasques
 nav_order: 1
-translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
+translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
 ---
 
 # Estats i tipus
@@ -71,7 +71,7 @@ AnsibleForms passa l'id de la tasca a les extravars (`__ansibleforms__.job.id`),
 * Només un playbook que ha **acabat correctament** pot acabar com a Cal atenció: una tasca fallida es queda `failed` i una avortada `aborted`, digui el que digui el fitxer
 * Un fitxer que no és vàlid (sense missatge, un altre estat, YAML trencat) s'ignora: la tasca continua sent correcta, i la seva sortida n'explica el motiu en una línia `[WARNING]`
 * El missatge es mostra a la pàgina de la tasca en un quadre ambre, amb el detall plegat a sota com a YAML, com a tooltip de l'estat a la llista, i a l'última línia de sortida de la tasca. **Cal atenció** a **Passat** al menú de tasques llista aquestes tasques
-* Les [notificacions](../forms/notifications.html) amb `onStatus: [warning]` s'envien per a aquestes tasques; el correu i els canals porten el missatge, un webhook com a [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* Les [notificacions](../notifications/jobs.html) amb `onStatus: [warning]` s'envien per a aquestes tasques; el correu i els canals porten el missatge, un webhook com a [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * En un multistep, un pas que requereix atenció es dona per superat i s'executa el pas següent; aleshores el multistep també requereix atenció. En un [workflow](../workflows/), la tasca compta com a correcta per al node següent
 
 Les tasques de Semaphore, Rundeck i Jenkins no poden acabar com a Cal atenció.
