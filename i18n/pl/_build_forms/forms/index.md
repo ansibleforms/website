@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # Pliki formularzy
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Definiowanie formularzy, które wypełniają twoi użytkownicy
 {: .fs-6 .fw-300 }
+
+---
+
+## Wyłączanie wysyłania, gdy pole jest nieprawidłowe
+
+Domyślnie **Wyślij** można zawsze nacisnąć, a pole, które nie przechodzi walidacji, zatrzymuje wtedy uruchomienie. Od wersji 7.13.0 `disableSubmitWhenInvalid: true` pokazuje **Wyślij** jako wyłączony, dopóki widoczne pole jej nie przechodzi, a podpowiedź wymienia te pola (`Nieprawidłowe lub brak: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- Menu obok **Wyślij** (harmonogram, uruchomienie później, zapis) jest wyłączone razem z nim.
+- Podczas obliczania wyrażenia lub zapytania przycisk pozostaje taki, jaki był.
+- W [kreatorze](wizard.html) **Wyślij** w ostatnim kroku bierze pod uwagę każdy krok, który jest pokazany i nie został pominięty.
+- W projektancie to przełącznik **Blokuj wysyłanie, gdy są błędy** wśród opcji formularza na karcie **Wizualny**.
+
+[Opis](ansible.html#ansible_disableSubmitWhenInvalid) tej właściwości zawiera przykład, który blokuje uruchomienie, gdy działa proces będący z nim w konflikcie.
 
 ---
 

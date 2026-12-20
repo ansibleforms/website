@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # Formulierbestanden
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Definieer de formulieren die je gebruikers invullen
 {: .fs-6 .fw-300 }
+
+---
+
+## Verzenden uitschakelen zolang een veld ongeldig is
+
+Standaard kun je altijd op **Verzenden** drukken, en een veld dat zijn validatie niet doorstaat houdt de start dan tegen. Vanaf 7.13.0 toont `disableSubmitWhenInvalid: true` **Verzenden** uitgeschakeld zolang een zichtbaar veld ongeldig is, en de tooltip noemt de velden (`Ongeldig of ontbreekt: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- Het menu naast **Verzenden** (plannen, later uitvoeren, opslaan) is dan ook uitgeschakeld.
+- Terwijl een expressie of een query wordt geëvalueerd, blijft de knop zoals hij was.
+- In een [wizard](wizard.html) kijkt **Verzenden** van de laatste stap naar elke stap die wordt getoond en niet is overgeslagen.
+- In de designer is het de schakelaar **Verzenden uit zolang ongeldig**, bij de opties van het formulier op het tabblad **Visueel**.
+
+De [referentie](ansible.html#ansible_disableSubmitWhenInvalid) van de eigenschap heeft een voorbeeld dat een run blokkeert zolang er een conflicterend proces draait.
 
 ---
 

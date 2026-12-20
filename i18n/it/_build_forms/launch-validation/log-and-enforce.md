@@ -3,7 +3,7 @@ layout: default
 title: "Log ed enforce"
 parent: "Validazione all'avvio"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Log ed enforce
@@ -78,7 +78,7 @@ Viene rifiutato anche un avvio **senza `rawFormData`**: i suoi valori non si pos
 
 Il job non gira con le extravars inviate dal client. Il server le costruisce dai valori controllati, usando lo stesso codice del browser, ed esegue quelle. Un chiamante che invia `rawFormData` validi insieme a `extravars` diverse riceve le extravars che corrispondono ai valori, non quelle che ha inviato.
 
-Della richiesta, il server mantiene `__verbose__` (solo per gli utenti autorizzati alla modalità verbose). Le chiavi riservate (`__playbook__`, `__inventory__`, ...) vengono dal modulo, come sempre, e `ansibleforms_user` è l'utente che avvia.
+Della richiesta, il server mantiene `__verbose__` (solo per gli utenti autorizzati alla modalità verbose). Dalla 7.13.0 conserva anche la richiesta della [modalità check](../jobs/actions.html#check-mode), solo per gli utenti con `allowCheckMode`. Le chiavi riservate (`__playbook__`, `__inventory__`, ...) vengono dal modulo, come sempre, e `ansibleforms_user` è l'utente che avvia.
 
 ### Ciò che l'utente ha visto non è sempre ciò che gira
 

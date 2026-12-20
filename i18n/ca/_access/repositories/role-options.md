@@ -3,7 +3,7 @@ layout: default
 title: "Opcions de rol"
 parent: "Rols"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Opcions de rol
@@ -55,6 +55,7 @@ Les `options` d'un rol activen o desactiven funcions per als seus membres. La p�
 | `showDebugButtons` | Veure els botons de depuració d'un formulari | Activat |
 | `showArtifacts` | Veure els artefactes d'una tasca: el que retorna una tasca d'AWX, o el que un playbook ha recollit amb `set_stats` | Activat |
 | `allowVerboseMode` | Executar tasques en mode detallat | Activat |
+| `allowCheckMode` | Executar tasques en [mode check](../jobs/actions.html#check-mode), una simulació (a partir de la 7.13.0) | Activat |
 | `allowJobRelaunch` | Tornar a llançar una tasca amb les dades del formulari d'una execució anterior | Només admins |
 | `allowJobDeletion` | Suprimir tasques: les seves, o les de tots els usuaris amb `manageAllJobs`. Sense aquesta opció, l'historial de tasques es conserva sencer (des de la 7.3.0) | Activat |
 | `allowScheduledJobs` | Crear i gestionar programacions recurrents i puntuals, a la pàgina **Programacions** (vegeu l'avís més avall) | Només admins |

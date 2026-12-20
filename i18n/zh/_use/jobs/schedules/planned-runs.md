@@ -3,7 +3,7 @@ layout: default
 title: "计划的运行"
 parent: "调度"
 nav_order: 5
-translated_from: 3b411024eeb6aa0e47415d1ced33bd75e1e2660a
+translated_from: 0024423cf160796d590e61f88e396ad3f231f69b
 ---
 
 # 计划的运行
@@ -18,7 +18,7 @@ translated_from: 3b411024eeb6aa0e47415d1ced33bd75e1e2660a
 
 **稍后运行（一次性）** 会创建一个计划的运行：与选择它的用户绑定的一次性调度。从 7.2.0 起，这适用于所有用户，包括管理员和拥有 `allowScheduledJobs` 的用户。
 
-- **计划时**，服务器会检查该用户是否可以运行该表单（其 `roles` ），详细模式需要 `allowVerboseMode` 。计划的运行始终是一次性的；cron 表达式或 rrule 会被拒绝。
+- **计划时**，服务器会检查该用户是否可以运行该表单（其 `roles` ），详细模式需要 `allowVerboseMode` 。计划的运行始终是一次性的；cron 表达式或 rrule 会被拒绝。从 7.13.0 起，[检查模式](../actions.html#check-mode)需要 `allowCheckMode`。
 - **在运行验证为 `enforce` 时**，字段值会在计划时检查，因此本会被拒绝的运行会在用户还在查看时就被拒绝。
 - **运行时**，作业以该用户身份运行并归其所有，经过与从浏览器运行相同的检查：当时的表单角色、去除保留的 extravars，以及运行验证。 `ansibleforms_user` 描述的就是该用户。
 

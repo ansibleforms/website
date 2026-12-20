@@ -3,7 +3,7 @@ layout: default
 title: "Ações sobre tarefas"
 parent: "Tarefas"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Ações sobre tarefas
@@ -39,8 +39,18 @@ A barra por cima dos campos oferece algumas ferramentas, cada uma mostrada só q
 |---|---|---|
 | **Mostrar extravars** | Pré-visualiza as extravars que a tarefa vai receber, à medida que preenche os campos | `showExtravars` |
 | **verbose** | Executa a tarefa em modo verbose | `allowVerboseMode` |
+| **check mode** | Executa a tarefa como uma simulação, a partir da 7.13.0 (ver [Modo check](#check-mode)) | `allowCheckMode` |
 | **Carregar dos guardados** | Preenche os campos a partir de uma [tarefa guardada](stored-jobs.html) | `allowStoredJobs` |
 | **Recarregar este formulário** | Carrega de novo o formulário, com os seus valores predefinidos | nenhuma |
+
+### Modo check
+
+A partir da 7.13.0, o interruptor **check mode**, à direita de **verbose**, executa o formulário como uma simulação: nada é alterado, e a saída mostra o diff do que mudaria.
+
+* **Onde se aplica**: a **Submeter**, **Executar mais tarde (única)** e **Agendar (recorrente)**, onde cada execução do agendamento é então uma simulação. Cada passo de um multistep e cada nó de um workflow também o são, mas um nó de projeto continua a atualizar o seu repositório.
+* **Onde não**: o interruptor está desativado, com o motivo na dica, para Rundeck e Jenkins, os modelos de workflow do AWX, os modelos do AWX sem **Prompt on launch** para o tipo de tarefa, e os modelos do Semaphore que não são de Ansible. Uma simulação pedida aí mesmo assim é recusada ou falha; nunca se torna uma execução real.
+* **Quando o formulário decide**: um formulário com `check: true` ou um campo `__check__` não mostra o interruptor.
+* **Como a reconhecer**: a página da tarefa mostra um distintivo **Modo check**, e a lista de tarefas acrescenta `(check)` ao tipo de tarefa.
 
 ### Escolhas no momento do lançamento
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-O servidor só aceita estes nomes de um formulário que os declare como campos, pelo que um lançamento a partir da API não os pode acrescentar por si. As propriedades a que se sobrepõem estão descritas em [Formulários de Ansible](../forms/ansible.html) e [Formulários de AWX](../forms/awx.html).
+O servidor só aceita estes nomes de um formulário que os declare como campos, pelo que um lançamento a partir da API não os pode acrescentar por si. As propriedades a que se sobrepõem estão descritas em [Formulários de Ansible](../forms/ansible.html) e [Formulários de AWX](../forms/awx.html). A partir da 7.13.0, `__check__: true` é a exceção: num formulário sem esse campo, pede o [modo check](#check-mode).
 
 ### O que pode travar um lançamento
 
 Um lançamento nem sempre se torna de imediato uma tarefa em execução:
 
-* **Campos inválidos** : o formulário não é submetido, e cada campo que falha a sua validação mostra porquê.
+* **Campos inválidos** : o formulário não é submetido, e cada campo que falha a sua validação mostra porquê. Com [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid), **Submeter** está desativado até serem válidos (a partir da 7.13.0).
 * **Validação no lançamento** : com a [validação no lançamento](../launch-validation/) definida como `enforce`, o servidor verifica os valores de novo e recusa um lançamento que viole as regras do formulário.
 * **Aprovação** : um formulário com um [ponto de aprovação](../forms/approval.html) cria a tarefa, que fica depois à espera no estado `approve`; consulte [Aprovar ou rejeitar uma tarefa](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ O diálogo oferece:
 * **Relançar**: executa a tarefa de novo com os valores com que foi executada, como uma nova tarefa em seu nome.
 * **Modo detalhado**: relança em modo verbose; mostrado com a opção de função `allowVerboseMode`.
 * **Editar os valores antes de relançar**, e depois **Editar e relançar**: abre o formulário preenchido com os valores da tarefa, para que os possa alterar antes de submeter.
+
+A partir da 7.13.0, uma tarefa executada em [modo check](#check-mode) também é relançada como uma simulação, e **Editar e relançar** abre o formulário com **check mode** ligado: desligue-o aí para executar o formulário a sério.
 
 A compilação de um ambiente de execução só se relança a partir da página da sua tarefa, e exige antes a opção de função `allowRteBuild`.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Opcje ról"
 parent: "Role"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Opcje ról
@@ -55,6 +55,7 @@ Dla adminów: każda opcja [roli](roles.html), na co pozwala i kto ją ma, gdy �
 | `showDebugButtons` | Widzieć przyciski debugowania w formularzu | Włączona |
 | `showArtifacts` | Widzieć artefakty zadania: to, co zwraca zadanie AWX, lub to, co playbook zebrał przez `set_stats` | Włączona |
 | `allowVerboseMode` | Uruchamiać zadania w trybie verbose | Włączona |
+| `allowCheckMode` | Uruchamiać zadania w [trybie check](../jobs/actions.html#check-mode), czyli próbnie (od wersji 7.13.0) | Włączona |
 | `allowJobRelaunch` | Ponownie uruchamiać zadanie z danymi formularza z wcześniejszego uruchomienia | Tylko admini |
 | `allowJobDeletion` | Usuwać zadania: własne albo, z `manageAllJobs`, każdego użytkownika. Bez niej historia zadań pozostaje kompletna (od 7.3.0) | Włączona |
 | `allowScheduledJobs` | Tworzyć harmonogramy cykliczne i jednorazowe oraz nimi zarządzać na stronie **Harmonogramy** (zobacz ostrzeżenie poniżej) | Tylko admini |

@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST API"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # Jobs
@@ -53,6 +53,10 @@ Het antwoord bevat het ID van de nieuwe job:
 ```
 
 Om de job in verbose-modus te draaien, voeg je `"__verbose__": true` toe aan de extravars. Daarvoor is de rolinstelling `allowVerboseMode` nodig, anders antwoordt de start `403`.
+
+Vanaf 7.13.0 draait `"__check__": true` in de extravars de job in [check-modus](../jobs/actions.html#check-mode), een proefrun, en de job bevat dan `check_mode: 1`. Daarvoor is de rol-optie `allowCheckMode` nodig, anders antwoordt de start `403`. Een Rundeck- of Jenkins-formulier antwoordt `400`, en bij een AWX- of Semaphore-sjabloon zonder check-modus mislukt de job in plaats van echt te draaien. Op een formulier met een veld `__check__` beslist dat veld.
+
+`GET /api/v2/job/check-mode?form=<name>` zegt vooraf of een formulier een check-modus heeft: `{ "available": true }`, of de reden waarom niet, zoals `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
 ---
 
@@ -180,7 +184,7 @@ Afbreken, goedkeuren, afwijzen en verwijderen antwoorden met een bericht, en opn
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Voeg `?verbose=true` toe aan het opnieuw starten om de nieuwe job in verbose-modus te draaien, met de rolinstelling `allowVerboseMode`. Een job die in de verkeerde toestand is voor de actie, bijvoorbeeld bij het afbreken van een job die al is geëindigd, antwoordt `409`.
+Voeg `?verbose=true` toe aan het opnieuw starten om de nieuwe job in verbose-modus te draaien, met de rolinstelling `allowVerboseMode`. Een job die in de verkeerde toestand is voor de actie, bijvoorbeeld bij het afbreken van een job die al is geëindigd, antwoordt `409`. Een job die in check-modus draaide, is bij het opnieuw starten weer een proefrun zonder dat je erom vraagt.
 
 ### Goedkeuren en afwijzen
 

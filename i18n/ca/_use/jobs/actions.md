@@ -3,7 +3,7 @@ layout: default
 title: "Accions sobre les tasques"
 parent: "Tasques"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Accions sobre les tasques
@@ -39,8 +39,18 @@ La barra que hi ha a sobre dels camps ofereix unes quantes eines, cadascuna visi
 |---|---|---|
 | **Mostra les extravars** | Previsualitza les extravars que rebrà la tasca, a mesura que omples els camps | `showExtravars` |
 | **verbose** | Executa la tasca en mode detallat | `allowVerboseMode` |
+| **check mode** | Executa la tasca com una simulació, a partir de la 7.13.0 (vegeu [Mode check](#check-mode)) | `allowCheckMode` |
 | **Carrega des de les desades** | Omple els camps a partir d'una [tasca desada](stored-jobs.html) | `allowStoredJobs` |
 | **Torna a carregar aquest formulari** | Torna a carregar el formulari, amb els seus valors per defecte | cap |
+
+### Mode check
+
+A partir de la 7.13.0, l'interruptor **check mode**, a la dreta de **verbose**, executa el formulari com una simulació: no es canvia res, i la sortida mostra el diff del que canviaria.
+
+* **On s'aplica**: a **Envia**, **Executa més tard (una vegada)** i **Programa (recurrent)**, on llavors cada execució de la programació és una simulació. Cada pas d'un multistep i cada node d'un workflow també ho són, però un node de projecte continua actualitzant el seu repositori.
+* **On no**: l'interruptor està desactivat, amb el motiu al tooltip, per a Rundeck i Jenkins, les plantilles de workflow d'AWX, les plantilles d'AWX sense **Prompt on launch** per al tipus de tasca, i les plantilles de Semaphore que no són d'Ansible. Una simulació que s'hi demani igualment es rebutja o falla; mai no es converteix en una execució real.
+* **Quan ho decideix el formulari**: un formulari amb `check: true` o un camp `__check__` no mostra l'interruptor.
+* **Com reconèixer-la**: la pàgina de la tasca mostra una insígnia **Mode check**, i la llista de tasques afegeix `(check)` al tipus de tasca.
 
 ### Opcions en el moment del llançament
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-El servidor només accepta aquests noms d'un formulari que els declara com a camps, de manera que un llançament des de l'API no els pot afegir pel seu compte. Les propietats que sobreescriuen es descriuen a [Formularis d'Ansible](../forms/ansible.html) i [Formularis d'AWX](../forms/awx.html).
+El servidor només accepta aquests noms d'un formulari que els declara com a camps, de manera que un llançament des de l'API no els pot afegir pel seu compte. Les propietats que sobreescriuen es descriuen a [Formularis d'Ansible](../forms/ansible.html) i [Formularis d'AWX](../forms/awx.html). A partir de la 7.13.0, `__check__: true` n'és l'excepció: en un formulari sense aquest camp, demana el [mode check](#check-mode).
 
 ### Què pot aturar un llançament
 
 Un llançament no sempre es converteix directament en una tasca en execució:
 
-* **Camps no vàlids**: el formulari no s'envia, i cada camp que no passa la validació en mostra el motiu.
+* **Camps no vàlids**: el formulari no s'envia, i cada camp que no passa la validació en mostra el motiu. Amb [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid), **Envia** està desactivat fins que són vàlids (a partir de la 7.13.0).
 * **Validació del llançament**: amb la [validació del llançament](../launch-validation/) definida a `enforce`, el servidor torna a comprovar els valors i rebutja un llançament que incompleix les regles del formulari.
 * **Aprovació**: un formulari amb un [punt d'aprovació](../forms/approval.html) crea la tasca, que llavors espera amb l'estat `approve`; vegeu [Aprovar o rebutjar una tasca](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ El diàleg ofereix:
 * **Rellança**: torna a executar la tasca amb els valors amb què es va executar, com una tasca nova al teu nom.
 * **Mode detallat**: rellança en mode detallat; es mostra amb l'opció de rol `allowVerboseMode`.
 * **Edita els valors abans de rellançar**, i després **Edita i rellança**: obre el formulari emplenat amb els valors de la tasca, perquè els puguis canviar abans d'enviar.
+
+A partir de la 7.13.0, una tasca que es va executar en [mode check](#check-mode) també es rellança com una simulació, i **Edita i rellança** obre el formulari amb **check mode** marcat: desmarca'l per executar el formulari de veritat.
 
 La compilació d'un entorn d'execució només es rellança des de la pàgina de la seva tasca, i necessita en canvi l'opció de rol `allowRteBuild`.
 

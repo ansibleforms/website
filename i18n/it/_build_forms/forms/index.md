@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # File dei moduli
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Definire i moduli che i tuoi utenti compilano
 {: .fs-6 .fw-300 }
+
+---
+
+## Disattivare l'invio finché un campo non è valido
+
+Per impostazione predefinita **Invia** si può sempre premere, e un campo che non supera la validazione blocca allora l'avvio. Dalla 7.13.0 `disableSubmitWhenInvalid: true` mostra **Invia** disattivato finché un campo visibile non la supera, e il suo tooltip indica i campi (`Non valido o mancante: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- Il menu accanto a **Invia** (pianificare, eseguire più tardi, salvare) viene disattivato con lui.
+- Mentre un'espressione o una query viene valutata, il pulsante resta com'era.
+- In un [wizard](wizard.html) l'**Invia** dell'ultimo passo considera ogni passo mostrato e non saltato.
+- Nel designer è l'interruttore **Disattiva l'invio se non valido**, tra le opzioni del modulo nella scheda **Visuale**.
+
+Il [riferimento](ansible.html#ansible_disableSubmitWhenInvalid) della proprietà ha un esempio che blocca un'esecuzione mentre è in corso un processo in conflitto.
 
 ---
 

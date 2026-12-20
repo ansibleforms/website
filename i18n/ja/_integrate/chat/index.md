@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
+translated_from: 5af0c6492608153788e4b947b7d5b97d7f1f28b9
 ---
 
 # チャットアシスタント
@@ -45,6 +45,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **モデルは何も起動できません。** モデルが用意するのは 1 回限りの概要で、起動の前に再チェックされます。
 - **対象を選ぶのはユーザーです。** 選択肢や必須の名前はユーザーから来るもので、モデルから来ることはありません。
 - **「yes」や「launch」と入力しても何も起きません。** ジョブを起動するのはボタンだけです。
+- **ドライランを頼めます。** 7.13.0 以降、 `allowCheckMode` を持つユーザーが「まず試して」のように頼むと、 [チェックモード](../jobs/actions.html#check-mode) での起動が用意され、概要に **チェックモード** バッジが表示されます。
 
 ---
 

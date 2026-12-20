@@ -3,7 +3,7 @@ layout: default
 title: "Herramientas"
 parent: "Servidor MCP"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Herramientas
@@ -38,6 +38,8 @@ El servidor MCP ofrece hasta 15 herramientas. Seis se ofrecen a todos los usuari
 | `delete_stored_job` | Elimina uno de los trabajos almacenados del propio usuario; con `showSettings`, el de cualquiera. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` y `plan_job` aceptan `verbose: true` para ejecutar el trabajo en modo detallado, lo que requiere la opción de rol `allowVerboseMode`. Con [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) no se ofrecen las herramientas que lanzan, planifican o modifican (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` y `delete_stored_job`).
+
+Desde 7.13.0 también aceptan `check: true`, para ejecutar el trabajo en [modo check](../jobs/actions.html#check-mode), una simulación, lo que necesita la opción de rol `allowCheckMode`. No forma parte del `payloadHash`. `relaunch_job` sobre un trabajo que se ejecutó en modo check es una simulación sin pedirlo, y `get_job` responde con `check_mode`.
 
 No hay ninguna herramienta para ejecutar una expresión, consulta, playbook o extravars arbitrarios. Las expresiones y consultas solo se ejecutan tal y como las define el formulario.
 
@@ -132,7 +134,8 @@ Una llamada rechazada es un error de la herramienta cuyo contenido estructurado 
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` o `relaunch_job` sobre un formulario que no está completo, con `missing`, `invalid`, `waiting`, `validationErrors` y `rowErrors` |
 | `payload_mismatch` | el payload es distinto de `expectedPayloadHash`, con ambos hashes |
-| `access_denied` | los roles del usuario no le dan acceso al formulario, trabajo, programación o trabajo almacenado, o al modo detallado, o el servidor es de solo lectura |
+| `access_denied` | los roles del usuario no le dan acceso al formulario, trabajo, programación o trabajo almacenado, o al modo detallado o al modo check, o el servidor es de solo lectura |
+| `no_check_mode` | `check: true` en un formulario cuyo producto o plantilla no tiene modo check |
 | `not_found` | no existe ese formulario, subform, trabajo, programación o trabajo almacenado, o es uno que el usuario no puede ver |
 | `conflict` | el nombre de una programación o de un trabajo almacenado ya está en uso |
 | `unsupported` | un subform por sí solo, un campo File, o un `relaunch_job` que necesitaría un campo Password visible o los pasos de un trabajo de asistente que no los guardó |

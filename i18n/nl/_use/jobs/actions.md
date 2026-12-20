@@ -3,7 +3,7 @@ layout: default
 title: "Jobacties"
 parent: "Jobs"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Jobacties
@@ -39,8 +39,18 @@ De balk boven de velden biedt een paar hulpmiddelen, elk alleen zichtbaar als je
 |---|---|---|
 | **Toon extravars** | Toont vooraf de extravars die de job krijgt, terwijl je de velden invult | `showExtravars` |
 | **verbose** | Voert de job uit in verbose-modus | `allowVerboseMode` |
+| **check mode** | Voert de job uit als proefrun, vanaf 7.13.0 (zie [Check-modus](#check-mode)) | `allowCheckMode` |
 | **Laden uit opslag** | Vult de velden vanuit een [opgeslagen job](stored-jobs.html) | `allowStoredJobs` |
 | **Formulier herladen** | Laadt het formulier opnieuw, met de standaardwaarden | geen |
+
+### Check-modus
+
+Vanaf 7.13.0 voert de schakelaar **check mode**, rechts van **verbose**, het formulier uit als proefrun: er wordt niets gewijzigd, en de uitvoer toont de diff van wat zou wijzigen.
+
+* **Waar hij geldt**: voor **Verzenden**, **Later uitvoeren (eenmalig)** en **Schedule (terugkerend)**, waar dan elke uitvoering van de planning een proefrun is. Ook elke stap van een multistep en elk knooppunt van een workflow is een proefrun, maar een projectknooppunt werkt zijn repository toch bij.
+* **Waar niet**: de schakelaar is uitgeschakeld, met de reden als tooltip, voor Rundeck en Jenkins, workflowsjablonen van AWX, AWX-sjablonen zonder **Prompt on launch** voor het jobtype, en Semaphore-sjablonen die niet van Ansible zijn. Een proefrun die daar toch wordt gevraagd, wordt geweigerd of mislukt; het wordt nooit een echte run.
+* **Als het formulier beslist**: een formulier met `check: true` of een veld `__check__` toont de schakelaar niet.
+* **Hoe je hem herkent**: de pagina van de job toont een badge **Check-modus**, en de lijst met jobs zet `(check)` achter het jobtype.
 
 ### Keuzes bij het starten
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-De server accepteert deze namen alleen van een formulier dat ze als velden declareert, dus een start via de API kan ze niet op eigen houtje toevoegen. De eigenschappen die ze overschrijven, staan beschreven bij [Ansible-formulieren](../forms/ansible.html) en [AWX-formulieren](../forms/awx.html).
+De server accepteert deze namen alleen van een formulier dat ze als velden declareert, dus een start via de API kan ze niet op eigen houtje toevoegen. De eigenschappen die ze overschrijven, staan beschreven bij [Ansible-formulieren](../forms/ansible.html) en [AWX-formulieren](../forms/awx.html). Vanaf 7.13.0 is `__check__: true` de uitzondering: op een formulier zonder dat veld vraagt het om de [check-modus](#check-mode).
 
 ### Wat een start kan tegenhouden
 
 Een start wordt niet altijd meteen een lopende job:
 
-* **Ongeldige velden** : het formulier wordt niet verzonden, en elk veld dat zijn validatie niet doorstaat, toont waarom.
+* **Ongeldige velden** : het formulier wordt niet verzonden, en elk veld dat zijn validatie niet doorstaat, toont waarom. Met [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid) is **Verzenden** uitgeschakeld tot ze geldig zijn (vanaf 7.13.0).
 * **Launch-validatie** : staat [launch-validatie](../launch-validation/) op `enforce`, dan controleert de server de waarden opnieuw en weigert hij een start die de regels van het formulier overtreedt.
 * **Goedkeuring** : een formulier met een [goedkeuringspunt](../forms/approval.html) maakt de job aan, die dan wacht in status `approve`; zie [Een job goedkeuren of afwijzen](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ De dialoog biedt:
 * **Herstarten**: voert de job opnieuw uit met de waarden waarmee hij draaide, als een nieuwe job op jouw naam.
 * **Uitgebreide modus**: herstart in verbose-modus; getoond met de rolinstelling `allowVerboseMode`.
 * **Waarden bewerken voor herstarten**, en daarna **Bewerken & herstarten**: opent het formulier vooraf ingevuld met de waarden van de job, zodat je ze kunt wijzigen voordat je verzendt.
+
+Vanaf 7.13.0 wordt een job die in [check-modus](#check-mode) draaide ook als proefrun herstart, en **Bewerken & herstarten** opent het formulier met **check mode** aan: zet hem daar uit om het formulier echt uit te voeren.
 
 De build van een uitvoeringsomgeving start je alleen opnieuw vanaf de pagina van zijn job, en vereist in plaats daarvan de rolinstelling `allowRteBuild`.
 

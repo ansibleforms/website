@@ -15,6 +15,31 @@ Define the forms your users fill in
 
 ---
 
+## Disable Submit while a field is invalid
+
+By default **Submit** can always be pressed, and a field that fails its validation then stops the launch. From 7.13.0 `disableSubmitWhenInvalid: true` shows **Submit** disabled for as long as a visible field fails, and its tooltip names the fields (`Invalid or missing: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- The menu next to **Submit** (schedule, run later, store) is disabled with it.
+- While an expression or a query is being evaluated, the button stays as it was.
+- In a [wizard](wizard.html) the **Submit** of the last step looks at every step that is shown and not skipped.
+- In the Designer it is the **Disable Submit while invalid** switch, among the form's options on the **Visual** tab.
+
+The [reference](ansible.html#ansible_disableSubmitWhenInvalid) of the property has an example that blocks a run while a conflicting process is running.
+
+---
+
 For form authors: how forms are written in YAML, where they are loaded from, and the properties of each form type.
 
 Forms are the core of AnsibleForms. Each form is a web interface that collects user input and, with that data, runs an Ansible playbook, an AWX, AAP or Ascender template, a Semaphore template, a Rundeck or Jenkins job, or a [workflow](../workflows/).

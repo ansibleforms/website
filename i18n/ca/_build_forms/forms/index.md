@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # Fitxers de formulari
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Defineix els formularis que omplen els teus usuaris
 {: .fs-6 .fw-300 }
+
+---
+
+## Desactivar l'enviament mentre un camp no és vàlid
+
+Per defecte, **Envia** sempre es pot prémer, i llavors un camp que no passa la validació atura el llançament. A partir de la 7.13.0, `disableSubmitWhenInvalid: true` mostra **Envia** desactivat mentre un camp visible no passi la validació, i el seu tooltip anomena els camps (`No vàlid o sense omplir: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- El menú del costat d'**Envia** (programar, executar més tard, desar) es desactiva amb ell.
+- Mentre s'avalua una expressió o una consulta, el botó es queda com estava.
+- En un [assistent](wizard.html), l'**Envia** de l'últim pas mira tots els passos que es mostren i no s'han omès.
+- Al dissenyador és l'interruptor **Desactiva l'enviament si no és vàlid**, entre les opcions del formulari a la pestanya **Visual**.
+
+La [referència](ansible.html#ansible_disableSubmitWhenInvalid) de la propietat té un exemple que bloqueja una execució mentre hi ha en marxa un procés que hi entra en conflicte.
 
 ---
 

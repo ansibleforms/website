@@ -3,7 +3,7 @@ layout: default
 title: "ツール"
 parent: "MCP サーバー"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # ツール
@@ -38,6 +38,8 @@ MCP サーバーは最大 15 個のツールを提供します。6 個はすべ�
 | `delete_stored_job` | ユーザー自身の保存済みジョブを一つ削除します。 `showSettings` があれば、誰のものでも削除できます。 | `allowStoredJobs` |
 
 `launch_job` 、 `relaunch_job` 、 `plan_job` は、 `verbose: true` を指定するとジョブを詳細モードで実行します。これにはロールオプション `allowVerboseMode` が必要です。 [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) を指定すると、起動、計画、変更を行うツール（ `launch_job` 、 `relaunch_job` 、 `plan_job` 、 `create_schedule` 、 `delete_schedule` 、 `store_job` 、 `delete_stored_job` ）は提供されません。
+
+7.13.0 以降は `check: true` も指定でき、ジョブを [チェックモード](../jobs/actions.html#check-mode) (ドライラン) で実行します。これには `allowCheckMode` ロールオプションが必要です。これは `payloadHash` には含まれません。チェックモードで実行したジョブに対する `relaunch_job` は、指定しなくてもドライランになり、 `get_job` は `check_mode` を返します。
 
 任意の式、クエリ、プレイブック、extravars を実行するツールはありません。式とクエリは、常にフォームが定義するとおりにだけ実行されます。
 
@@ -132,7 +134,8 @@ REST API でも、本文 `{ "values": { ... } }` を付けた `POST /api/v2/job/
 |---|---|
 | `form_incomplete` | 完成していないフォームに対する `launch_job` 、 `plan_job` 、または `relaunch_job` 。 `missing` 、 `invalid` 、 `waiting` 、 `validationErrors` 、 `rowErrors` 付き |
 | `payload_mismatch` | ペイロードが `expectedPayloadHash` と異なる。両方のハッシュ付き |
-| `access_denied` | ユーザーのロールにフォーム、ジョブ、スケジュール、保存済みジョブ、または詳細モードの権限がない。あるいはサーバーが読み取り専用 |
+| `access_denied` | ユーザーのロールにフォーム、ジョブ、スケジュール、保存済みジョブ、詳細モード、またはチェックモードの権限がない。あるいはサーバーが読み取り専用 |
+| `no_check_mode` | 製品またはテンプレートにチェックモードがないフォームでの `check: true` |
 | `not_found` | 該当するフォーム、サブフォーム、ジョブ、スケジュール、保存済みジョブがないか、ユーザーには見る権限がありません |
 | `conflict` | スケジュールまたは保存済みジョブの名前がすでに使われています |
 | `unsupported` | 単独のサブフォーム、ファイルフィールド、または、表示されるパスワードフィールドか、ステップを保存していないウィザードのジョブのステップが必要になる `relaunch_job` |

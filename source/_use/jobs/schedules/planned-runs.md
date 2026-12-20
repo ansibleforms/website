@@ -17,7 +17,7 @@ For administrators: the runs users plan for themselves, and how they are checked
 
 **Run later (one-time)** creates a planned run: a one-time schedule tied to the user who picked it. From 7.2.0 this holds for every user, an admin or one with `allowScheduledJobs` included.
 
-- **When it is planned**, the server checks that the user may run the form (its `roles`), and verbose mode needs `allowVerboseMode`. A planned run is always one-time; a cron expression or a rrule is refused.
+- **When it is planned**, the server checks that the user may run the form (its `roles`), and verbose mode needs `allowVerboseMode`. A planned run is always one-time; a cron expression or a rrule is refused. From 7.13.0 [check mode](../actions.html#check-mode) needs `allowCheckMode`.
 - **Under launch validation `enforce`**, the field values are checked when it is planned, so a run that would be refused is refused while the user is still looking.
 - **When it runs**, the job runs as that user, owned by them, through the same checks as a launch from the browser: the form's roles as they are then, the reserved extravars stripped, and launch validation. `ansibleforms_user` describes them.
 

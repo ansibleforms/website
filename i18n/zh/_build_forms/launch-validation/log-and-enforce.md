@@ -3,7 +3,7 @@ layout: default
 title: "记录与强制"
 parent: "运行验证"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # 记录与强制
@@ -78,7 +78,7 @@ translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 
 作业不会使用客户端发送的 extravars。服务器根据经过检查的值，使用与浏览器相同的代码构建 extravars，并使用这些 extravars 运行。如果调用方发送了有效的 `rawFormData` ，同时附带不一样的 `extravars` ，得到的是与这些值相符的 extravars，而不是它发送的那些。
 
-服务器会保留请求中的 `__verbose__` （仅限允许使用详细模式的用户）。保留键（ `__playbook__` 、 `__inventory__` ……）照常来自表单， `ansibleforms_user` 则是运行该作业的用户。
+服务器会保留请求中的 `__verbose__` （仅限允许使用详细模式的用户）。从 7.13.0 起，它还会保留对 [检查模式](../jobs/actions.html#check-mode) 的请求，仅限拥有 `allowCheckMode` 的用户。保留键（ `__playbook__` 、 `__inventory__` ……）照常来自表单， `ansibleforms_user` 则是运行该作业的用户。
 
 ### 用户看到的并不总是实际运行的
 

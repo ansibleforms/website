@@ -3,7 +3,7 @@ layout: default
 title: "Zadania"
 parent: "API REST"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # Zadania
@@ -53,6 +53,10 @@ Odpowiedź zawiera ID nowego zadania:
 ```
 
 Aby uruchomić zadanie w trybie szczegółowym (verbose), dodaj `"__verbose__": true` do extravars. Wymaga to opcji roli `allowVerboseMode`, w przeciwnym razie uruchomienie odpowiada `403`.
+
+Od wersji 7.13.0 `"__check__": true` w extravars uruchamia zadanie w [trybie check](../jobs/actions.html#check-mode), czyli próbnie, a zadanie zawiera wtedy `check_mode: 1`. Wymaga to opcji roli `allowCheckMode`, w przeciwnym razie uruchomienie odpowiada `403`. Formularz Rundeck lub Jenkins odpowiada `400`, a przy szablonie AWX lub Semaphore bez trybu check zadanie kończy się błędem, zamiast działać naprawdę. W formularzu z polem `__check__` decyduje to pole.
+
+`GET /api/v2/job/check-mode?form=<name>` mówi z góry, czy formularz ma tryb check: `{ "available": true }` albo przyczyna, dla której go nie ma, na przykład `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
 ---
 
@@ -180,7 +184,7 @@ Przerwanie, zatwierdzenie, odrzucenie i usunięcie odpowiadają komunikatem, a p
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Dodaj `?verbose=true` do ponownego uruchomienia, aby nowe zadanie działało w trybie szczegółowym, z opcją roli `allowVerboseMode`. Zadanie, które jest w niewłaściwym stanie dla danej akcji, na przykład przerwanie zadania, które już się zakończyło, odpowiada `409`.
+Dodaj `?verbose=true` do ponownego uruchomienia, aby nowe zadanie działało w trybie szczegółowym, z opcją roli `allowVerboseMode`. Zadanie, które jest w niewłaściwym stanie dla danej akcji, na przykład przerwanie zadania, które już się zakończyło, odpowiada `409`. Ponowne uruchomienie zadania, które działało w trybie check, jest próbne bez proszenia o to.
 
 ### Zatwierdzanie i odrzucanie
 

@@ -3,7 +3,7 @@ layout: default
 title: "Registar e impor"
 parent: "Validação no lançamento"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Registar e impor
@@ -78,7 +78,7 @@ Um lançamento **sem `rawFormData`** também é recusado: os seus valores não p
 
 A tarefa não é executada com as extravars que o cliente enviou. O servidor constrói-as a partir dos valores verificados, com o mesmo código do navegador, e executa essas. Quem chama e envia `rawFormData` válido juntamente com `extravars` diferentes recebe as extravars que correspondem aos valores, não as que enviou.
 
-Do pedido, o servidor mantém `__verbose__` (só para utilizadores autorizados a usar o modo verbose). As chaves reservadas (`__playbook__`, `__inventory__`, ...) vêm do formulário, como sempre, e `ansibleforms_user` é o utilizador que lança.
+Do pedido, o servidor mantém `__verbose__` (só para utilizadores autorizados a usar o modo verbose). A partir da 7.13.0 mantém também o pedido do [modo check](../jobs/actions.html#check-mode), só para os utilizadores com `allowCheckMode`. As chaves reservadas (`__playbook__`, `__inventory__`, ...) vêm do formulário, como sempre, e `ansibleforms_user` é o utilizador que lança.
 
 ### O que o utilizador viu nem sempre é o que é executado
 

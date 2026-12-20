@@ -3,7 +3,7 @@ layout: default
 title: "作业"
 parent: "REST API"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # 作业
@@ -53,6 +53,10 @@ curl -X POST https://af.example.com/api/v2/job \
 ```
 
 要以详细模式运行作业，请在 extravars 中添加 `"__verbose__": true`。这需要 `allowVerboseMode` 角色选项，否则启动会返回 `403`。
+
+从 7.13.0 起，extravars 中的 `"__check__": true` 以[检查模式](../jobs/actions.html#check-mode)（试运行）运行作业，作业随后包含 `check_mode: 1`。这需要 `allowCheckMode` 角色选项，否则启动会返回 `403`。Rundeck 或 Jenkins 表单会返回 `400`；对于没有检查模式的 AWX 或 Semaphore 模板，作业会失败，而不会真实运行。对于带有 `__check__` 字段的表单，由该字段决定。
+
+`GET /api/v2/job/check-mode?form=<name>` 可以事先告知表单是否有检查模式：返回 `{ "available": true }`，或返回没有的原因，例如 `{ "available": false, "reason": "runner", "name": "Jenkins" }`。
 
 ---
 
@@ -180,7 +184,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-在重新运行时添加 `?verbose=true` 可让新作业以详细模式运行，这需要 `allowVerboseMode` 角色选项。如果作业处于不适合该操作的状态，例如中止一个已经结束的作业，会返回 `409`。
+在重新运行时添加 `?verbose=true` 可让新作业以详细模式运行，这需要 `allowVerboseMode` 角色选项。如果作业处于不适合该操作的状态，例如中止一个已经结束的作业，会返回 `409`。重新运行以检查模式运行过的作业时，无需指定也是试运行。
 
 ### 批准和拒绝
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # Ficheiros de formulário
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Definir os formulários que os seus utilizadores preenchem
 {: .fs-6 .fw-300 }
+
+---
+
+## Desativar o envio enquanto um campo é inválido
+
+Por predefinição, **Submeter** pode sempre ser premido, e um campo que falha a sua validação trava então o lançamento. A partir da 7.13.0, `disableSubmitWhenInvalid: true` mostra **Submeter** desativado enquanto um campo visível falhar, e a sua dica indica os campos (`Inválido ou em falta: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- O menu ao lado de **Submeter** (agendar, executar mais tarde, guardar) fica desativado com ele.
+- Enquanto uma expressão ou uma consulta é avaliada, o botão fica como estava.
+- Num [assistente](wizard.html), o **Submeter** do último passo tem em conta todos os passos que são mostrados e não foram ignorados.
+- No designer é o interruptor **Desativar o envio se inválido**, entre as opções do formulário no separador **Visual**.
+
+A [referência](ansible.html#ansible_disableSubmitWhenInvalid) da propriedade tem um exemplo que bloqueia uma execução enquanto está em curso um processo em conflito.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Registrar i aplicar"
 parent: "Validació del llançament"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Registrar i aplicar
@@ -78,7 +78,7 @@ Un llançament **sense `rawFormData`** també es rebutja: els seus valors no es 
 
 La tasca no s'executa amb les extravars que ha enviat el client. El servidor les construeix a partir dels valors comprovats, amb el mateix codi que el navegador, i executa aquestes. Qui fa una crida enviant uns `rawFormData` vàlids al costat d'unes `extravars` diferents obté les extravars que corresponen als valors, no les que ha enviat.
 
-De la petició, el servidor conserva `__verbose__` (només per als usuaris que tenen permès el mode detallat). Les claus reservades (`__playbook__`, `__inventory__`, ...) surten del formulari, com sempre, i `ansibleforms_user` és l'usuari que llança.
+De la petició, el servidor conserva `__verbose__` (només per als usuaris que tenen permès el mode detallat). A partir de la 7.13.0 també conserva la petició del [mode check](../jobs/actions.html#check-mode), només per als usuaris amb `allowCheckMode`. Les claus reservades (`__playbook__`, `__inventory__`, ...) surten del formulari, com sempre, i `ansibleforms_user` és l'usuari que llança.
 
 ### El que ha vist l'usuari no sempre és el que s'executa
 

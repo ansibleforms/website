@@ -3,7 +3,7 @@ layout: default
 title: "Actions sur les jobs"
 parent: "Jobs"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Actions sur les jobs
@@ -39,8 +39,18 @@ La barre au-dessus des champs propose quelques outils, chacun affiché uniquemen
 |---|---|---|
 | **Afficher les variables supplémentaires** | Affiche un aperçu des extravars que recevra le job, au fur et à mesure que vous remplissez les champs | `showExtravars` |
 | **Verbeux** | Exécute le job en mode verbeux | `allowVerboseMode` |
+| **check mode** | Exécute le job à blanc, à partir de la 7.13.0 (voir [Mode check](#check-mode)) | `allowCheckMode` |
 | **Charger depuis le stockage** | Remplit les champs à partir d'un [job enregistré](stored-jobs.html) | `allowStoredJobs` |
 | **Recharger ce formulaire** | Recharge le formulaire, avec ses valeurs par défaut | aucune |
+
+### Mode check
+
+À partir de la 7.13.0, l'interrupteur **check mode**, à droite de **verbose**, exécute le formulaire à blanc : rien n'est modifié, et la sortie montre le diff de ce qui changerait.
+
+* **Où il s'applique** : à **Soumettre**, **Exécuter plus tard (une seule fois)** et **Planifier (récurrent)**, où chaque exécution de la planification se fait alors à blanc. Chaque étape d'un multistep et chaque nœud d'un workflow s'exécutent aussi à blanc, mais un nœud de projet met quand même à jour son dépôt.
+* **Où il ne s'applique pas** : l'interrupteur est désactivé, avec la raison en infobulle, pour Rundeck et Jenkins, les modèles de workflow d'AWX, les modèles d'AWX sans **Prompt on launch** pour le type de job, et les modèles Semaphore qui ne sont pas d'Ansible. Une exécution à blanc demandée là malgré tout est refusée ou échoue ; elle ne devient jamais une exécution réelle.
+* **Quand le formulaire décide** : un formulaire avec `check: true` ou un champ `__check__` n'affiche pas l'interrupteur.
+* **Comment la reconnaître** : la page du job affiche un badge **Mode check**, et la liste des jobs ajoute `(check)` au type de job.
 
 ### Choix au moment du lancement
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-Le serveur n'accepte ces noms que d'un formulaire qui les déclare comme champs : un lancement depuis l'API ne peut donc pas les ajouter de lui-même. Les propriétés qu'ils remplacent sont décrites dans [Formulaires Ansible](../forms/ansible.html) et [Formulaires AWX](../forms/awx.html).
+Le serveur n'accepte ces noms que d'un formulaire qui les déclare comme champs : un lancement depuis l'API ne peut donc pas les ajouter de lui-même. Les propriétés qu'ils remplacent sont décrites dans [Formulaires Ansible](../forms/ansible.html) et [Formulaires AWX](../forms/awx.html). À partir de la 7.13.0, `__check__: true` est l'exception : sur un formulaire sans ce champ, il demande le [mode check](#check-mode).
 
 ### Ce qui peut empêcher un lancement
 
 Un lancement ne devient pas toujours immédiatement un job en cours :
 
-* **Champs invalides** : le formulaire n'est pas soumis, et chaque champ qui échoue à sa validation en indique la raison.
+* **Champs invalides** : le formulaire n'est pas soumis, et chaque champ qui échoue à sa validation en indique la raison. Avec [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid), **Soumettre** est désactivé jusqu'à ce qu'ils soient valides (à partir de la 7.13.0).
 * **Validation au lancement** : avec la [validation au lancement](../launch-validation/) réglée sur `enforce`, le serveur vérifie de nouveau les valeurs et refuse un lancement qui enfreint les règles du formulaire.
 * **Approbation** : un formulaire avec un [point d'approbation](../forms/approval.html) crée le job, qui attend ensuite au statut `approve` ; voir [Approuver ou rejeter un job](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ La boîte de dialogue propose :
 * **Relancer** : exécute de nouveau le job avec les valeurs avec lesquelles il s'est exécuté, comme nouveau job à votre nom.
 * **Mode verbeux** : relance en mode verbeux ; affiché avec l'option de rôle `allowVerboseMode`.
 * **Modifier les valeurs avant de relancer**, puis **Modifier et relancer** : ouvre le formulaire pré-rempli avec les valeurs du job, pour que vous puissiez les changer avant de soumettre.
+
+À partir de la 7.13.0, un job exécuté en [mode check](#check-mode) est aussi relancé à blanc, et **Modifier et relancer** ouvre le formulaire avec **check mode** coché : décochez-le pour exécuter réellement le formulaire.
 
 La construction d'un environnement d'exécution se relance uniquement depuis la page de son job, et demande à la place l'option de rôle `allowRteBuild`.
 

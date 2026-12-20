@@ -3,7 +3,7 @@ layout: default
 title: "Options de rôle"
 parent: "Rôles"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Options de rôle
@@ -55,6 +55,7 @@ Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses 
 | `showDebugButtons` | Voir les boutons de débogage d'un formulaire | Activé |
 | `showArtifacts` | Voir les artefacts d'un job : ce que renvoie un job AWX, ou ce qu'un playbook a collecté avec `set_stats` | Activé |
 | `allowVerboseMode` | Exécuter des jobs en mode verbeux | Activé |
+| `allowCheckMode` | Exécuter des jobs en [mode check](../jobs/actions.html#check-mode), une exécution à blanc (à partir de la 7.13.0) | Activé |
 | `allowJobRelaunch` | Relancer un job avec les données de formulaire d'une exécution précédente | Admins uniquement |
 | `allowJobDeletion` | Supprimer des jobs : les siens, ou ceux de tous les utilisateurs avec `manageAllJobs`. Sans elle, l'historique des jobs reste complet (depuis la 7.3.0) | Activé |
 | `allowScheduledJobs` | Créer et gérer des planifications récurrentes et ponctuelles, sur la page **Planifications** (voir l'avertissement ci-dessous) | Admins uniquement |

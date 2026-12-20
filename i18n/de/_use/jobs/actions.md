@@ -3,7 +3,7 @@ layout: default
 title: "Job-Aktionen"
 parent: "Jobs"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Job-Aktionen
@@ -39,8 +39,18 @@ Die Leiste über den Feldern bietet einige Werkzeuge, jedes nur sichtbar, wenn I
 |---|---|---|
 | **Extra-Variablen anzeigen** | Zeigt eine Vorschau der Extravars, die der Job erhalten wird, während Sie die Felder ausfüllen | `showExtravars` |
 | **verbose** | Führt den Job im Verbose-Modus aus | `allowVerboseMode` |
+| **check mode** | Führt den Job als Probelauf aus, ab 7.13.0 (siehe [Check-Modus](#check-mode)) | `allowCheckMode` |
 | **Aus Speicher laden** | Füllt die Felder aus einem [gespeicherten Job](stored-jobs.html) | `allowStoredJobs` |
 | **Dieses Formular neu laden** | Lädt das Formular erneut, mit seinen Standardwerten | keine |
+
+### Check-Modus
+
+Ab 7.13.0 führt der Schalter **check mode** rechts neben **verbose** das Formular als Probelauf aus: Es wird nichts geändert, und die Ausgabe zeigt den Diff dessen, was sich ändern würde.
+
+* **Wo er gilt**: für **Senden**, **Später ausführen (einmalig)** und **Planen (wiederkehrend)**, wo dann jeder Lauf des Zeitplans ein Probelauf ist. Auch jeder Schritt eines Multisteps und jeder Knoten eines Workflows ist ein Probelauf, ein Projektknoten aktualisiert sein Repository aber trotzdem.
+* **Wo nicht**: Der Schalter ist deaktiviert, mit dem Grund als Tooltip, bei Rundeck und Jenkins, bei Workflow-Vorlagen von AWX, bei AWX-Vorlagen ohne **Prompt on launch** für den Jobtyp und bei Semaphore-Vorlagen, die nicht von Ansible sind. Ein dort trotzdem angeforderter Probelauf wird abgelehnt oder schlägt fehl; er wird nie zu einem echten Lauf.
+* **Wenn das Formular entscheidet**: Ein Formular mit `check: true` oder einem Feld `__check__` zeigt den Schalter nicht.
+* **Woran man ihn erkennt**: Die Seite des Jobs zeigt ein Abzeichen **Check-Modus**, und die Jobliste ergänzt den Job-Typ um `(Check)`.
 
 ### Auswahl beim Start
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-Der Server akzeptiert diese Namen nur von einem Formular, das sie als Felder deklariert, sodass ein Start über die API sie nicht eigenmächtig hinzufügen kann. Die Eigenschaften, die sie überschreiben, sind bei [Ansible-Formulare](../forms/ansible.html) und [AWX-Formulare](../forms/awx.html) beschrieben.
+Der Server akzeptiert diese Namen nur von einem Formular, das sie als Felder deklariert, sodass ein Start über die API sie nicht eigenmächtig hinzufügen kann. Die Eigenschaften, die sie überschreiben, sind bei [Ansible-Formulare](../forms/ansible.html) und [AWX-Formulare](../forms/awx.html) beschrieben. Ab 7.13.0 ist `__check__: true` die Ausnahme: Bei einem Formular ohne dieses Feld fordert es den [Check-Modus](#check-mode) an.
 
 ### Was einen Start aufhalten kann
 
 Ein Start wird nicht immer sofort zu einem laufenden Job:
 
-* **Ungültige Felder** : Das Formular wird nicht abgesendet, und jedes Feld, das seine Validierung nicht besteht, zeigt den Grund.
+* **Ungültige Felder** : Das Formular wird nicht abgesendet, und jedes Feld, das seine Validierung nicht besteht, zeigt den Grund. Mit [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid) ist **Senden** deaktiviert, bis sie gültig sind (ab 7.13.0).
 * **Start-Validierung** : Mit der [Start-Validierung](../launch-validation/) auf `enforce` prüft der Server die Werte erneut und lehnt einen Start ab, der die Regeln des Formulars verletzt.
 * **Genehmigung** : Ein Formular mit einem [Genehmigungspunkt](../forms/approval.html) erstellt den Job, der dann im Status `approve` wartet; siehe [Einen Job genehmigen oder ablehnen](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ Der Dialog bietet:
 * **Neu starten**: Führt den Job erneut mit den Werten aus, mit denen er lief, als neuen Job unter Ihrem Namen.
 * **Verbose-Modus**: Startet im Verbose-Modus neu; sichtbar mit der Rollenoption `allowVerboseMode`.
 * **Werte vor dem Neustart bearbeiten**, dann **Bearbeiten und neu starten**: Öffnet das Formular mit den Werten des Jobs vorausgefüllt, sodass Sie sie vor dem Absenden ändern können.
+
+Ab 7.13.0 wird ein Job, der im [Check-Modus](#check-mode) lief, auch als Probelauf neu gestartet, und **Bearbeiten und neu starten** öffnet das Formular mit eingeschaltetem **check mode**: Schalten Sie ihn dort aus, um das Formular wirklich auszuführen.
 
 Der Build einer Ausführungsumgebung lässt sich nur von der Seite seines Jobs neu starten und braucht stattdessen die Rollenoption `allowRteBuild`.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Opções de função"
 parent: "Funções"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Opções de função
@@ -55,6 +55,7 @@ As `options` de uma função ligam ou desligam funcionalidades para os seus memb
 | `showDebugButtons` | Ver os botões de depuração num formulário | Ligado |
 | `showArtifacts` | Ver os artefactos de uma tarefa: o que uma tarefa do AWX devolve, ou o que um playbook recolheu com `set_stats` | Ligado |
 | `allowVerboseMode` | Executar tarefas em modo verboso | Ligado |
+| `allowCheckMode` | Executar tarefas em [modo check](../jobs/actions.html#check-mode), uma simulação (a partir da 7.13.0) | Ligado |
 | `allowJobRelaunch` | Relançar uma tarefa com os dados do formulário de uma execução anterior | Só admins |
 | `allowJobDeletion` | Eliminar tarefas: as próprias, ou as de todos os utilizadores com `manageAllJobs`. Sem ela, o histórico de tarefas fica completo (a partir da 7.3.0) | Ligado |
 | `allowScheduledJobs` | Criar e gerir agendamentos recorrentes e únicos, na página **Agendamentos** (consulte o aviso abaixo) | Só admins |

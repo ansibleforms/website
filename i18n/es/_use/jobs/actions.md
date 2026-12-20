@@ -3,7 +3,7 @@ layout: default
 title: "Acciones de trabajo"
 parent: "Trabajos"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Acciones de trabajo
@@ -39,8 +39,18 @@ La barra que hay sobre los campos ofrece algunas herramientas, cada una visible 
 |---|---|---|
 | **Mostrar variables extra** | Muestra de antemano las extravars que recibirá el trabajo, a medida que rellenas los campos | `showExtravars` |
 | **verbose** | Ejecuta el trabajo en modo detallado | `allowVerboseMode` |
+| **check mode** | Ejecuta el trabajo como una simulación, desde 7.13.0 (consulta [Modo check](#check-mode)) | `allowCheckMode` |
 | **Cargar desde almacén** | Rellena los campos a partir de un [trabajo almacenado](stored-jobs.html) | `allowStoredJobs` |
 | **Recargar este formulario** | Vuelve a cargar el formulario, con sus valores por defecto | ninguna |
+
+### Modo check
+
+Desde 7.13.0, el interruptor **check mode**, a la derecha de **verbose**, ejecuta el formulario como una simulación: no se cambia nada, y la salida muestra el diff de lo que cambiaría.
+
+* **Dónde se aplica**: a **Enviar**, **Ejecutar más tarde (una sola vez)** y **Programación (recurrente)**, donde cada ejecución de la programación es entonces una simulación. Cada paso de un multistep y cada nodo de un workflow también lo son, pero un nodo de proyecto sigue actualizando su repositorio.
+* **Dónde no**: el interruptor está desactivado, con el motivo en su tooltip, para Rundeck y Jenkins, las plantillas de workflow de AWX, las plantillas de AWX sin **Prompt on launch** para el tipo de job y las plantillas de Semaphore que no son de Ansible. Una simulación pedida ahí de todos modos se rechaza o falla; nunca se convierte en una ejecución real.
+* **Cuando decide el formulario**: un formulario con `check: true` o un campo `__check__` no muestra el interruptor.
+* **Cómo reconocerla**: la página del trabajo muestra una insignia **Modo check**, y la lista de trabajos añade `(check)` al tipo de trabajo.
 
 ### Opciones al lanzar
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-El servidor solo acepta estos nombres de un formulario que los declara como campos, así que un lanzamiento desde la API no puede añadirlos por su cuenta. Las propiedades que sustituyen se describen en [Formularios de Ansible](../forms/ansible.html) y [Formularios de AWX](../forms/awx.html).
+El servidor solo acepta estos nombres de un formulario que los declara como campos, así que un lanzamiento desde la API no puede añadirlos por su cuenta. Las propiedades que sustituyen se describen en [Formularios de Ansible](../forms/ansible.html) y [Formularios de AWX](../forms/awx.html). Desde 7.13.0, `__check__: true` es la excepción: en un formulario sin ese campo, pide el [modo check](#check-mode).
 
 ### Qué puede detener un lanzamiento
 
 Un lanzamiento no siempre se convierte enseguida en un trabajo en ejecución:
 
-* **Campos no válidos** : el formulario no se envía, y cada campo que no supera su validación indica por qué.
+* **Campos no válidos** : el formulario no se envía, y cada campo que no supera su validación indica por qué. Con [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid), **Enviar** está desactivado hasta que son válidos (desde 7.13.0).
 * **Validación del lanzamiento** : con la [validación del lanzamiento](../launch-validation/) en `enforce`, el servidor vuelve a comprobar los valores y rechaza un lanzamiento que incumple las reglas del formulario.
 * **Aprobación** : un formulario con un [punto de aprobación](../forms/approval.html) crea el trabajo, que entonces espera en el estado `approve`; consulta [Aprobar o rechazar un trabajo](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ El diálogo ofrece:
 * **Relanzar**: vuelve a ejecutar el trabajo con los valores con los que se ejecutó, como un trabajo nuevo a tu nombre.
 * **Modo detallado**: relanza en modo detallado; se muestra con la opción de rol `allowVerboseMode`.
 * **Editar valores antes de relanzar**, y luego **Editar y relanzar**: abre el formulario rellenado con los valores del trabajo, para que puedas cambiarlos antes de enviarlo.
+
+Desde 7.13.0, un trabajo que se ejecutó en [modo check](#check-mode) también se relanza como una simulación, y **Editar y relanzar** abre el formulario con **check mode** marcado: desmárcalo ahí para ejecutar el formulario de verdad.
 
 La compilación de un entorno de ejecución solo se relanza desde la página de su trabajo, y requiere en su lugar la opción de rol `allowRteBuild`.
 

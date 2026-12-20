@@ -54,6 +54,7 @@ The `options` of a role switch features on or off for its members. The role's pa
 | `showDebugButtons` | See the debug buttons on a form | On |
 | `showArtifacts` | See a job's artifacts: what an AWX job returns, or what a playbook gathered with `set_stats` | On |
 | `allowVerboseMode` | Run jobs in verbose mode | On |
+| `allowCheckMode` | Run jobs in [check mode](../jobs/actions.html#check-mode), a dry run (from 7.13.0) | On |
 | `allowJobRelaunch` | Relaunch a job with the form data of an earlier run | Admins only |
 | `allowJobDeletion` | Delete jobs: their own, or every user's with `manageAllJobs`. Without it, the job history stays whole (from 7.3.0) | On |
 | `allowScheduledJobs` | Create and manage recurring and one-time schedules, on the **Schedules** page (see the warning below) | Admins only |

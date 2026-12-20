@@ -3,7 +3,7 @@ layout: default
 title: "Trabajos"
 parent: "API REST"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # Trabajos
@@ -53,6 +53,10 @@ La respuesta contiene el ID del nuevo trabajo:
 ```
 
 Para ejecutar el trabajo en modo detallado, añade `"__verbose__": true` a las extravars. Necesita la opción de rol `allowVerboseMode`, o el lanzamiento responde `403`.
+
+Desde 7.13.0, `"__check__": true` en las extravars ejecuta el trabajo en [modo check](../jobs/actions.html#check-mode), una simulación, y el trabajo contiene entonces `check_mode: 1`. Necesita la opción de rol `allowCheckMode`, o el lanzamiento responde `403`. Un formulario de Rundeck o Jenkins responde `400`, y con una plantilla de AWX o Semaphore sin modo check el trabajo falla en lugar de ejecutarse de verdad. En un formulario con un campo `__check__`, decide ese campo.
+
+`GET /api/v2/job/check-mode?form=<name>` dice de antemano si un formulario tiene modo check: `{ "available": true }`, o el motivo por el que no, como `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
 ---
 
@@ -180,7 +184,7 @@ Abortar, aprobar, rechazar y eliminar responden con un mensaje, y un relanzamien
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Añade `?verbose=true` a un relanzamiento para ejecutar el nuevo trabajo en modo detallado, con la opción de rol `allowVerboseMode`. Un trabajo que está en un estado que no admite la acción, por ejemplo abortar un trabajo que ya ha terminado, responde `409`.
+Añade `?verbose=true` a un relanzamiento para ejecutar el nuevo trabajo en modo detallado, con la opción de rol `allowVerboseMode`. Un trabajo que está en un estado que no admite la acción, por ejemplo abortar un trabajo que ya ha terminado, responde `409`. El relanzamiento de un trabajo que se ejecutó en modo check es una simulación sin pedirlo.
 
 ### Aprobar y rechazar
 

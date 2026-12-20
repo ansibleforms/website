@@ -3,7 +3,7 @@ layout: default
 title: "Registrar e imponer"
 parent: "Validación del lanzamiento"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Registrar e imponer
@@ -78,7 +78,7 @@ Un lanzamiento **sin `rawFormData`** también se rechaza: sus valores no se pued
 
 El trabajo no se ejecuta con las extravars que envió el cliente. El servidor las construye a partir de los valores comprobados, con el mismo código que el navegador, y ejecuta esas. Quien llama enviando un `rawFormData` válido junto con unas `extravars` distintas obtiene las extravars que corresponden a los valores, no las que envió.
 
-De la petición, el servidor conserva `__verbose__` (solo para usuarios a los que se permite el modo detallado). Las claves reservadas (`__playbook__`, `__inventory__`, ...) vienen del formulario, como siempre, y `ansibleforms_user` es el usuario que lanza.
+De la petición, el servidor conserva `__verbose__` (solo para usuarios a los que se permite el modo detallado). Desde 7.13.0 conserva también la petición del [modo check](../jobs/actions.html#check-mode), solo para los usuarios con `allowCheckMode`. Las claves reservadas (`__playbook__`, `__inventory__`, ...) vienen del formulario, como siempre, y `ansibleforms_user` es el usuario que lanza.
 
 ### Lo que vio el usuario no siempre es lo que se ejecuta
 

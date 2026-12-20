@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
+translated_from: 5af0c6492608153788e4b947b7d5b97d7f1f28b9
 ---
 
 # Assistente chat
@@ -45,6 +45,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **Il modello non può avviare nulla.** Prepara un riepilogo monouso; Avvia lo ricontrolla prima di eseguirlo.
 - **È l'utente a scegliere i target.** Le scelte e i nomi obbligatori vengono dall'utente, mai dal modello.
 - **Scrivere "sì" o "avvia" non fa nulla.** Solo il pulsante avvia un job.
+- **Si può chiedere una simulazione.** Dalla 7.13.0 una richiesta come "provalo prima" prepara un avvio in [modalità check](../jobs/actions.html#check-mode), per un utente con `allowCheckMode`, e il suo riepilogo mostra un badge **Modalità check**.
 
 ---
 

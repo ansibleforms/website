@@ -3,7 +3,7 @@ layout: default
 title: "Job"
 parent: "API REST"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # Job
@@ -53,6 +53,10 @@ La risposta contiene l'ID del nuovo job:
 ```
 
 Per eseguire il job in modalità verbose, aggiungi `"__verbose__": true` alle extravars. Richiede l'opzione di ruolo `allowVerboseMode`, altrimenti l'avvio risponde `403`.
+
+Dalla 7.13.0 `"__check__": true` nelle extravars esegue il job in [modalità check](../jobs/actions.html#check-mode), una simulazione, e il job contiene allora `check_mode: 1`. Richiede l'opzione di ruolo `allowCheckMode`, altrimenti l'avvio risponde `403`. Un modulo Rundeck o Jenkins risponde `400`, e con un template di AWX o Semaphore senza modalità check il job fallisce invece di essere eseguito davvero. Su un modulo con un campo `__check__`, decide quel campo.
+
+`GET /api/v2/job/check-mode?form=<name>` dice in anticipo se un modulo ha una modalità check: `{ "available": true }`, oppure il motivo per cui non ce l'ha, come `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
 ---
 
@@ -180,7 +184,7 @@ Interruzione, approvazione, rifiuto ed eliminazione rispondono con un messaggio,
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Aggiungi `?verbose=true` a un rilancio per eseguire il nuovo job in modalità verbose, con l'opzione di ruolo `allowVerboseMode`. Un job che è nello stato sbagliato per l'azione, per esempio l'interruzione di un job già terminato, risponde `409`.
+Aggiungi `?verbose=true` a un rilancio per eseguire il nuovo job in modalità verbose, con l'opzione di ruolo `allowVerboseMode`. Un job che è nello stato sbagliato per l'azione, per esempio l'interruzione di un job già terminato, risponde `409`. Il rilancio di un job eseguito in modalità check è una simulazione senza chiederlo.
 
 ### Approvare e rifiutare
 

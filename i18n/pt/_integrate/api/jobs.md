@@ -3,7 +3,7 @@ layout: default
 title: "Tarefas"
 parent: "API REST"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # Tarefas
@@ -53,6 +53,10 @@ A resposta contém o ID da nova tarefa:
 ```
 
 Para executar a tarefa em modo detalhado, adicione `"__verbose__": true` às extravars. Precisa da opção de função `allowVerboseMode`, caso contrário o lançamento responde `403`.
+
+A partir da 7.13.0, `"__check__": true` nas extravars executa a tarefa em [modo check](../jobs/actions.html#check-mode), uma simulação, e a tarefa contém então `check_mode: 1`. Precisa da opção de função `allowCheckMode`, caso contrário o lançamento responde `403`. Um formulário de Rundeck ou Jenkins responde `400`, e com um modelo do AWX ou do Semaphore sem modo check a tarefa falha em vez de ser executada a sério. Num formulário com um campo `__check__`, é esse campo que decide.
+
+`GET /api/v2/job/check-mode?form=<name>` diz de antemão se um formulário tem modo check: `{ "available": true }`, ou o motivo por que não tem, como `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
 ---
 
@@ -180,7 +184,7 @@ Abortar, aprovar, rejeitar e eliminar respondem com uma mensagem, e um relançam
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Adicione `?verbose=true` a um relançamento para executar a nova tarefa em modo detalhado, com a opção de função `allowVerboseMode`. Uma tarefa que esteja no estado errado para a ação, por exemplo interromper uma tarefa que já terminou, responde `409`.
+Adicione `?verbose=true` a um relançamento para executar a nova tarefa em modo detalhado, com a opção de função `allowVerboseMode`. Uma tarefa que esteja no estado errado para a ação, por exemplo interromper uma tarefa que já terminou, responde `409`. O relançamento de uma tarefa executada em modo check é uma simulação sem ser preciso pedir.
 
 ### Aprovar e rejeitar
 

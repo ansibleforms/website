@@ -77,7 +77,7 @@ A launch **without `rawFormData`** is refused too: its values cannot be checked.
 
 The job does not run the extravars the client sent. The server builds them from the checked values, using the same code as the browser, and runs those. A caller that sends valid `rawFormData` next to different `extravars` gets the extravars that match the values, not the ones it sent.
 
-From the request, the server keeps `__verbose__` (only for users allowed to use verbose mode). The reserved keys (`__playbook__`, `__inventory__`, ...) come from the form, as always, and `ansibleforms_user` is the launching user.
+From the request, the server keeps `__verbose__` (only for users allowed to use verbose mode). From 7.13.0 it also keeps a request for [check mode](../jobs/actions.html#check-mode), only for users with `allowCheckMode`. The reserved keys (`__playbook__`, `__inventory__`, ...) come from the form, as always, and `ansibleforms_user` is the launching user.
 
 ### What the user saw is not always what runs
 

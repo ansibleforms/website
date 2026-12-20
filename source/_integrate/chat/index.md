@@ -44,6 +44,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **The model cannot launch anything.** It prepares a one-time summary; Launch re-checks it before running.
 - **The user chooses the targets.** Choices and required names come from the user, never from the model.
 - **Typing "yes" or "launch" does nothing.** Only the button launches a job.
+- **A dry run can be asked for.** From 7.13.0 a request such as "test it first" prepares a launch in [check mode](../jobs/actions.html#check-mode), for a user with `allowCheckMode`, and its summary shows a **Check mode** badge.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Log en enforce"
 parent: "Launch-validatie"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Log en enforce
@@ -78,7 +78,7 @@ Een start **zonder `rawFormData`** wordt ook geweigerd: de waarden ervan kunnen 
 
 De job draait niet met de extravars die de client stuurde. De server bouwt ze op uit de gecontroleerde waarden, met dezelfde code als de browser, en draait met die. Een aanroeper die geldige `rawFormData` stuurt naast andere `extravars`, krijgt de extravars die bij de waarden horen, niet die hij stuurde.
 
-Uit het verzoek behoudt de server `__verbose__` (alleen voor gebruikers die de verbose-modus mogen gebruiken). De gereserveerde sleutels (`__playbook__`, `__inventory__`, ...) komen zoals altijd uit het formulier, en `ansibleforms_user` is de gebruiker die de start uitvoert.
+Uit het verzoek behoudt de server `__verbose__` (alleen voor gebruikers die de verbose-modus mogen gebruiken). Vanaf 7.13.0 behoudt hij ook het verzoek om [check-modus](../jobs/actions.html#check-mode), alleen voor gebruikers met `allowCheckMode`. De gereserveerde sleutels (`__playbook__`, `__inventory__`, ...) komen zoals altijd uit het formulier, en `ansibleforms_user` is de gebruiker die de start uitvoert.
 
 ### Wat de gebruiker zag, is niet altijd wat er draait
 

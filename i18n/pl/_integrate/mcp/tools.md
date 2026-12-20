@@ -3,7 +3,7 @@ layout: default
 title: "Narzędzia"
 parent: "Serwer MCP"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Narzędzia
@@ -38,6 +38,8 @@ Serwer MCP oferuje do 15 narzędzi. Sześć jest oferowanych każdemu użytkowni
 | `delete_stored_job` | Usuwa jedno z własnych zapisanych zadań użytkownika; z `showSettings` zadanie dowolnej osoby. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` i `plan_job` przyjmują `verbose: true`, aby uruchomić zadanie w trybie szczegółowym, co wymaga opcji roli `allowVerboseMode`. Przy [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) narzędzia, które uruchamiają, planują lub zmieniają (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` i `delete_stored_job`), nie są oferowane.
+
+Od wersji 7.13.0 przyjmują też `check: true`, aby uruchomić zadanie w [trybie check](../jobs/actions.html#check-mode), czyli próbnie, co wymaga opcji roli `allowCheckMode`. Nie wchodzi to w skład `payloadHash`. `relaunch_job` dla zadania, które działało w trybie check, jest uruchomieniem próbnym bez proszenia o to, a `get_job` odpowiada z `check_mode`.
 
 Nie ma narzędzia do uruchamiania dowolnego wyrażenia, zapytania, playbooka ani extravars. Wyrażenia i zapytania działają zawsze tylko tak, jak definiuje je formularz.
 
@@ -132,7 +134,8 @@ Odrzucone wywołanie to błąd narzędzia, którego ustrukturyzowana zawartość
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` lub `relaunch_job` na niekompletnym formularzu, z `missing`, `invalid`, `waiting`, `validationErrors` i `rowErrors` |
 | `payload_mismatch` | ładunek różni się od `expectedPayloadHash`, z oboma skrótami |
-| `access_denied` | role użytkownika nie dają dostępu do formularza, zadania, harmonogramu lub zapisanego zadania albo do trybu szczegółowego, lub serwer jest w trybie tylko do odczytu |
+| `access_denied` | role użytkownika nie dają dostępu do formularza, zadania, harmonogramu lub zapisanego zadania albo do trybu szczegółowego lub trybu check, lub serwer jest w trybie tylko do odczytu |
+| `no_check_mode` | `check: true` dla formularza, którego produkt lub szablon nie ma trybu check |
 | `not_found` | nie ma takiego formularza, podformularza, zadania, harmonogramu lub zapisanego zadania albo użytkownik nie może go widzieć |
 | `conflict` | nazwa harmonogramu lub zapisanego zadania jest już zajęta |
 | `unsupported` | sam podformularz, pole pliku lub `relaunch_job`, które wymagałoby widocznego pola hasła albo kroków zadania kreatora, które ich nie zapisało |

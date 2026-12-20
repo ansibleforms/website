@@ -3,7 +3,7 @@ layout: default
 title: "角色选项"
 parent: "角色"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # 角色选项
@@ -55,6 +55,7 @@ translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
 | `showDebugButtons` | 查看表单上的调试按钮 | 开 |
 | `showArtifacts` | 查看作业的工件：AWX 作业返回的内容，或 playbook 用 `set_stats` 收集的内容 | 开 |
 | `allowVerboseMode` | 以详细模式运行作业 | 开 |
+| `allowCheckMode` | 以[检查模式](../jobs/actions.html#check-mode)（试运行）运行作业（从 7.13.0 起） | 开 |
 | `allowJobRelaunch` | 使用之前某次运行的表单数据重新运行作业 | 仅管理员 |
 | `allowJobDeletion` | 删除作业：自己的作业，或在拥有 `manageAllJobs` 时删除所有用户的作业。没有它，作业历史将完整保留（从 7.3.0 起） | 开 |
 | `allowScheduledJobs` | 在 **调度** 页面创建和管理周期性及一次性调度（参见下方警告） | 仅管理员 |

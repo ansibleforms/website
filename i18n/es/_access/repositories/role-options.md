@@ -3,7 +3,7 @@ layout: default
 title: "Opciones de rol"
 parent: "Roles"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Opciones de rol
@@ -55,6 +55,7 @@ Las `options` de un rol activan o desactivan funciones para sus miembros. La pá
 | `showDebugButtons` | Ver los botones de depuración de un formulario | Activado |
 | `showArtifacts` | Ver los artefactos de un trabajo: lo que devuelve un trabajo en AWX, o lo que un playbook recogió con `set_stats` | Activado |
 | `allowVerboseMode` | Ejecutar trabajos en modo detallado | Activado |
+| `allowCheckMode` | Ejecutar trabajos en [modo check](../jobs/actions.html#check-mode), una simulación (desde 7.13.0) | Activado |
 | `allowJobRelaunch` | Relanzar un trabajo con los datos del formulario de una ejecución anterior | Solo admins |
 | `allowJobDeletion` | Eliminar trabajos: los suyos, o los de todos los usuarios con `manageAllJobs`. Sin ella, el historial de trabajos se conserva completo (desde la 7.3.0) | Activado |
 | `allowScheduledJobs` | Crear y gestionar programaciones recurrentes y puntuales, en la página **Programaciones** (consulta el aviso más abajo) | Solo admins |

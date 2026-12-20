@@ -3,7 +3,7 @@ layout: default
 title: "ロールオプション"
 parent: "ロール"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # ロールオプション
@@ -55,6 +55,7 @@ translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
 | `showDebugButtons` | フォームのデバッグボタンを表示 | オン |
 | `showArtifacts` | ジョブのアーティファクト（AWX ジョブが返すもの、またはプレイブックが `set_stats` で集めたもの）を表示 | オン |
 | `allowVerboseMode` | 詳細モードでジョブを実行 | オン |
+| `allowCheckMode` | [チェックモード](../jobs/actions.html#check-mode) (ドライラン) でジョブを実行 (7.13.0 以降) | オン |
 | `allowJobRelaunch` | 以前の実行のフォームデータでジョブを再実行 | 管理者のみ |
 | `allowJobDeletion` | ジョブの削除。自分のジョブ、または `manageAllJobs` があればすべてのユーザーのジョブ。ない場合はジョブ履歴がすべて残ります（7.3.0 から） | オン |
 | `allowScheduledJobs` | **スケジュール** ページで、繰り返しと一回限りのスケジュールを作成、管理（下の警告を参照） | 管理者のみ |
