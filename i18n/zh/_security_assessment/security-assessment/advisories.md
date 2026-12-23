@@ -2,7 +2,7 @@
 layout: default
 title: "安全公告"
 nav_order: 6
-translated_from: 3b3fa576a923a3d78bbd5e61785c4b4abd4b308a
+translated_from: f1ca71bef992d3b17539553a6329bef10efc870a
 ---
 
 # 安全公告
@@ -65,7 +65,7 @@ GitHub 上的每条公告都给出了详细信息：影响、条件、CVSS 向�
 
 ## 这对您的版本意味着什么
 
-公告会列出受影响的版本以及第一个已修复的版本。修复随受支持的版本发布，即 [7.x 和 6.5.x](development.html#supported-versions)，更早的版本不会打补丁：升级就是修复办法。
+公告会列出受影响的版本以及第一个已修复的版本。修复随受支持的版本发布，即 [7.x](development.html#supported-versions)，更早的版本不会打补丁：升级就是修复办法。
 
 将实例的版本（帮助菜单中的**关于**，或 `GET /api/v2/version` ）与**受影响版本**进行比较。
 

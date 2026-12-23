@@ -66,7 +66,7 @@ The code and what it depends on are checked again after they merge:
 
 A release is built and published by GitHub Actions only, never from a developer's machine:
 
-* A release is cut from `main` (or `release/6.x`), with a changelog built from its pull requests.
+* A release is cut from `main`, with a changelog built from its pull requests.
 * The images are built by the [Publish workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) and pushed to the GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, with [the execution environment images](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) next to it. The workflow and its logs are public, so anyone can see what went into an image.
 * The images of the latest release are built again every week, from the same code and base image, to take in Debian's security fixes.
 * The application and execution environment images run as the unprivileged `node` user (uid 1000), never as root.
@@ -75,12 +75,11 @@ A release is built and published by GitHub Actions only, never from a developer'
 
 ## Supported versions
 
-Security fixes go into the newest release of each supported line:
+Security fixes go into the newest release of 7:
 
 | Version | Receives security fixes |
 |---|---|
 | 7.x | Yes |
-| 6.5.x | Yes |
-| Older than 6.5 | No: upgrading is the fix |
+| 6.x and older | No: upgrading is the fix |
 
 The [upgrade guide](../upgrading/) covers moving to a newer release, and [Upgrading to v7](../upgrade-7.html) the move from 6.5.

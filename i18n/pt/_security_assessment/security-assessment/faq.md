@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ da avaliação"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # FAQ da avaliação
@@ -66,7 +66,7 @@ Como os problemas são encontrados, corrigidos e anunciados:
 | Foram encontradas vulnerabilidades? | Sim. Todas as publicadas estão enumeradas em [Avisos de segurança](advisories.html), com a versão que as corrigiu. |
 | Como reportamos uma? | Em privado, através do GitHub: consulte [Reportar uma vulnerabilidade](reporting.html). |
 | Como é verificado o código? | Análise estática CodeQL e revisão de dependências em cada pull request, testes automáticos e atualizações do Dependabot. Consulte [Desenvolvimento seguro](development.html). |
-| Que versões recebem correções de segurança? | 7.x e 6.5.x. Consulte [Versões suportadas](development.html#supported-versions). |
+| Que versões recebem correções de segurança? | 7.x. Consulte [Versões suportadas](development.html#supported-versions). |
 | Como ficamos a saber de um aviso novo? | Siga os alertas de segurança do repositório no GitHub. Consulte [Ser avisado dos novos avisos](advisories.html#being-told-of-new-advisories). |
 | Foi alvo de testes de intrusão? | Não está publicado nenhum relatório de testes de intrusão de terceiros. O código é público, pelo que a sua própria equipa ou o seu auditor o pode avaliar, e as conclusões reportam-se como acima. |
 

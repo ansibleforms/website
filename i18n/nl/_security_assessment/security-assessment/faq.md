@@ -2,7 +2,7 @@
 layout: default
 title: "Veelgestelde vragen bij een beoordeling"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # Veelgestelde vragen bij een beoordeling
@@ -66,7 +66,7 @@ Hoe problemen worden gevonden, opgelost en aangekondigd:
 | Zijn er kwetsbaarheden gevonden? | Ja. Elke gepubliceerde staat in [Beveiligingsadvisories](advisories.html), met de versie waarin die is opgelost. |
 | Hoe melden we er een? | Vertrouwelijk, via GitHub: zie [Een kwetsbaarheid melden](reporting.html). |
 | Hoe wordt de code gecontroleerd? | Statische analyse met CodeQL en dependency review op elke pull request, geautomatiseerde tests en updates via Dependabot. Zie [Veilige ontwikkeling](development.html). |
-| Welke versies krijgen beveiligingsoplossingen? | 7.x en 6.5.x. Zie [Ondersteunde versies](development.html#supported-versions). |
+| Welke versies krijgen beveiligingsoplossingen? | 7.x. Zie [Ondersteunde versies](development.html#supported-versions). |
 | Hoe horen we van een nieuwe advisory? | Volg de beveiligingsmeldingen van de repository op GitHub. Zie [Op de hoogte blijven van nieuwe advisories](advisories.html#being-told-of-new-advisories). |
 | Is er een penetratietest uitgevoerd? | Er is geen rapport van een penetratietest door derden gepubliceerd. De code is openbaar, dus je eigen team of tester kan die beoordelen, en bevindingen worden gemeld zoals hierboven. |
 

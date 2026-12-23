@@ -2,7 +2,7 @@
 layout: default
 title: "Développement sécurisé"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # Développement sécurisé
@@ -67,7 +67,7 @@ Le code et ce dont il dépend sont de nouveau vérifiés après la fusion :
 
 Une version est construite et publiée uniquement par GitHub Actions, jamais depuis la machine d'un développeur :
 
-* Une version est créée à partir de `main` (ou de `release/6.x`), avec un journal des modifications construit à partir de ses pull requests.
+* Une version est créée à partir de `main`, avec un journal des modifications construit à partir de ses pull requests.
 * Les images sont construites par le [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) et poussées vers le GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, avec [les images de l'environnement d'exécution](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) à côté. Le workflow et ses journaux sont publics : chacun peut voir ce qui est entré dans une image.
 * Les images de la dernière version sont reconstruites chaque semaine, à partir du même code et de la même image de base, pour intégrer les correctifs de sécurité de Debian.
 * Les images de l'application et de l'environnement d'exécution s'exécutent avec l'utilisateur non privilégié `node` (uid 1000), jamais en root.
@@ -76,12 +76,11 @@ Une version est construite et publiée uniquement par GitHub Actions, jamais dep
 
 ## Versions prises en charge
 
-Les correctifs de sécurité sont intégrés à la version la plus récente de chaque branche prise en charge :
+Les correctifs de sécurité sont intégrés à la version la plus récente de la 7 :
 
 | Version | Reçoit des correctifs de sécurité |
 |---|---|
 | 7.x | Oui |
-| 6.5.x | Oui |
-| Antérieure à 6.5 | Non : la mise à niveau est le correctif |
+| 6.x et antérieures | Non : la mise à niveau est le correctif |
 
 Le [guide de mise à niveau](../upgrading/) couvre le passage à une version plus récente, et [Passer à la v7](../upgrade-7.html) celui depuis la 6.5.

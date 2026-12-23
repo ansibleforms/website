@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ oceny"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # FAQ oceny
@@ -66,7 +66,7 @@ Jak problemy są znajdowane, naprawiane i ogłaszane:
 | Czy znaleziono podatności? | Tak. Każda opublikowana jest wymieniona w [Biuletynach bezpieczeństwa](advisories.html), z wersją, która ją naprawiła. |
 | Jak zgłosić podatność? | Prywatnie, przez GitHub: zobacz [Zgłaszanie podatności](reporting.html). |
 | Jak sprawdzany jest kod? | Analiza statyczna CodeQL i dependency review przy każdym pull requeście, testy automatyczne i aktualizacje Dependabot. Zobacz [Bezpieczne wytwarzanie](development.html). |
-| Które wersje otrzymują poprawki bezpieczeństwa? | 7.x i 6.5.x. Zobacz [Wspierane wersje](development.html#supported-versions). |
+| Które wersje otrzymują poprawki bezpieczeństwa? | 7.x. Zobacz [Wspierane wersje](development.html#supported-versions). |
 | Jak dowiedzieć się o nowym biuletynie? | Obserwuj alerty bezpieczeństwa repozytorium na GitHubie. Zobacz [Powiadomienia o nowych biuletynach](advisories.html#being-told-of-new-advisories). |
 | Czy przeprowadzono testy penetracyjne? | Nie opublikowano raportu z testów penetracyjnych przeprowadzonych przez stronę trzecią. Kod jest publiczny, więc twój zespół lub tester może go ocenić, a ustalenia zgłasza się jak wyżej. |
 

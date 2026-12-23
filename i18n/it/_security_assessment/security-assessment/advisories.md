@@ -2,7 +2,7 @@
 layout: default
 title: "Advisory di sicurezza"
 nav_order: 6
-translated_from: 3b3fa576a923a3d78bbd5e61785c4b4abd4b308a
+translated_from: f1ca71bef992d3b17539553a6329bef10efc870a
 ---
 
 # Advisory di sicurezza
@@ -65,7 +65,7 @@ Ogni advisory su GitHub fornisce i dettagli: l'impatto, le condizioni, il vettor
 
 ## Cosa significa per la tua versione
 
-Un advisory indica le versioni interessate e la prima versione corretta. La correzione viene distribuita nelle release supportate, [7.x e 6.5.x](development.html#supported-versions), e le release più vecchie non ricevono patch: la correzione è aggiornare.
+Un advisory indica le versioni interessate e la prima versione corretta. La correzione viene distribuita nelle release supportate, [7.x](development.html#supported-versions), e le release più vecchie non ricevono patch: la correzione è aggiornare.
 
 Confronta la versione di un'istanza (**Informazioni** nel menu di aiuto, oppure `GET /api/v2/version`) con **Interessate**.
 

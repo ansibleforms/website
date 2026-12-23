@@ -2,7 +2,7 @@
 layout: default
 title: "セキュアな開発"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # セキュアな開発
@@ -67,7 +67,7 @@ AnsibleForms はオープンソースなので、このページの内容はす�
 
 リリースのビルドと公開は GitHub Actions だけで行われ、開発者のマシンから行われることはありません。
 
-* リリースは `main` (または `release/6.x` ) から作成され、変更履歴はそのプルリクエストから生成されます。
+* リリースは `main` から作成され、変更履歴はそのプルリクエストから生成されます。
 * イメージは [Publish ワークフロー](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) でビルドされ、GitHub Container Registry の `ghcr.io/ansibleforms/ansibleforms` に、[実行環境のイメージ](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) とともにプッシュされます。ワークフローとそのログは公開されているため、誰でもイメージに何が含まれたかを確認できます。
 * 最新リリースのイメージは、Debian のセキュリティ修正を取り込むため、同じコードとベースイメージから毎週ビルドし直されます。
 * アプリケーションと実行環境のイメージは、root ではなく、特権を持たない `node` ユーザー (uid 1000) として実行されます。
@@ -76,12 +76,11 @@ AnsibleForms はオープンソースなので、このページの内容はす�
 
 ## サポート対象のバージョン
 
-セキュリティ修正は、サポート対象の各系列の最新リリースに含まれます。
+セキュリティ修正は、7 の最新リリースに含まれます。
 
 | バージョン | セキュリティ修正の提供 |
 |---|---|
 | 7.x | あり |
-| 6.5.x | あり |
-| 6.5 より前 | なし。アップグレードが対策になります |
+| 6.x 以前 | なし。アップグレードが対策になります |
 
 新しいリリースへの移行については [アップグレードガイド](../upgrading/) を、6.5 からの移行については [v7 へのアップグレード](../upgrade-7.html) を参照してください。

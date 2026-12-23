@@ -2,7 +2,7 @@
 layout: default
 title: "評価に関する FAQ"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # 評価に関する FAQ
@@ -66,7 +66,7 @@ translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 | 脆弱性は見つかっていますか? | はい。公開されたものはすべて、修正されたバージョンとともに [セキュリティアドバイザリ](advisories.html) に記載されています。 |
 | 脆弱性はどのように報告すればよいですか? | GitHub を通じて非公開で報告してください。 [脆弱性の報告](reporting.html) を参照してください。 |
 | コードはどのようにチェックされていますか? | すべてのプルリクエストでの CodeQL による静的解析と依存関係のレビュー、自動テスト、Dependabot による更新です。 [セキュアな開発](development.html) を参照してください。 |
-| どのバージョンにセキュリティ修正が提供されますか? | 7.x と 6.5.x です。 [サポート対象のバージョン](development.html#supported-versions) を参照してください。 |
+| どのバージョンにセキュリティ修正が提供されますか? | 7.x です。 [サポート対象のバージョン](development.html#supported-versions) を参照してください。 |
 | 新しいアドバイザリはどうすれば知ることができますか? | GitHub でリポジトリのセキュリティアラートをウォッチしてください。 [新しいアドバイザリの通知を受け取る](advisories.html#being-told-of-new-advisories) を参照してください。 |
 | ペネトレーションテストは実施されていますか? | 第三者によるペネトレーションテストの報告書は公開されていません。コードは公開されているため、自社のチームやテスターが評価でき、発見事項は上記の方法で報告できます。 |
 

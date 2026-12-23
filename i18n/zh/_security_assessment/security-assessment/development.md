@@ -2,7 +2,7 @@
 layout: default
 title: "安全开发"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # 安全开发
@@ -67,7 +67,7 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 
 版本只由 GitHub Actions 构建和发布，从不在开发者的机器上进行：
 
-* 版本从 `main` （或 `release/6.x` ）切出，附带根据其拉取请求生成的更新日志。
+* 版本从 `main` 切出，附带根据其拉取请求生成的更新日志。
 * 镜像由 [Publish 工作流](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)构建，并推送到 GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` ，[执行环境镜像](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) 也在旁边。该工作流及其日志都是公开的，因此任何人都可以看到镜像中包含了什么。
 * 最新版本的镜像每周会用相同的代码和基础镜像重新构建一次，以纳入 Debian 的安全修复。
 * 应用程序和执行环境镜像以非特权用户 `node` （uid 1000）运行，从不以 root 运行。
@@ -76,12 +76,11 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 
 ## 受支持的版本
 
-安全修复会进入每条受支持版本线的最新版本：
+安全修复会进入 7 的最新版本：
 
 | 版本 | 是否接收安全修复 |
 |---|---|
 | 7.x | 是 |
-| 6.5.x | 是 |
-| 早于 6.5 | 否：升级就是修复办法 |
+| 6.x 及更早 | 否：升级就是修复办法 |
 
 [升级指南](../upgrading/)介绍如何迁移到更新的版本，[升级到 v7](../upgrade-7.html) 介绍如何从 6.5 迁移。
