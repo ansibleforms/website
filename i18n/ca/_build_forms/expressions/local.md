@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Expressions locals
-parent: Expressions
-nav_order: 1
-translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
+title: "Expressions locals"
+parent: "Expressions"
+nav_order: 2
+translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
 ---
 
 # Expressions locals
@@ -17,12 +17,14 @@ JavaScript que s'executa dins de l'entorn aïllat del navegador
 
 ---
 
-Els exemples següents s'executen amb la propietat del camp `runLocal: true`.  
+Els exemples següents s'executen amb la propietat del camp `runLocal: true`.
 S'executen dins de l'entorn aïllat del navegador i poden aprofitar tot el motor JavaScript.
 
+Els comentaris `//` de sota només expliquen els exemples: no els posis en un formulari, on els salts de línia d'una expressió es treuen abans d'executar-la i un `//` comentaria tot el que ve després.
+
 {: .note }
-> **Consell**: fes servir el tipus `local` com a àlies de `type: expression, runLocal: true, hide: true, output: false`  
-> **Consell**: fes servir el tipus `local_out` com a àlies de `type: expression, runLocal: true, hide: true`  
+> **Consell**: fes servir el tipus `local` com a àlies de `type: expression, runLocal: true, hide: true, output: false`
+> **Consell**: fes servir el tipus `local_out` com a àlies de `type: expression, runLocal: true, hide: true`
 
 ---
 
@@ -76,7 +78,7 @@ fnToTable($(my_array_field),{
 
 ## Obtenir un nom amb numeració incremental
 
-Amb la numeració automàtica, potser necessites trobar el nom següent en una matriu de cadenes numerades.  
+Amb la numeració automàtica, potser necessites trobar el nom següent en una matriu de cadenes numerades.
 Aquesta funció també està disponible com a expressió del costat del servidor (amb el prefix `fn.`).
 
 ```javascript
@@ -90,7 +92,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit
@@ -104,7 +106,7 @@ Quan el primer argument no és una matriu, la funció local retorna el valor per
 
 ## Manipulació de matrius d'objectes
 
-Sovint cal filtrar, modificar i ordenar matrius d'objectes.  
+Sovint cal filtrar, modificar i ordenar matrius d'objectes.
 AnsibleForms inclou una eina auxiliar pròpia que manté aquest codi concís.
 
 ```javascript
@@ -219,7 +221,7 @@ $(mylist).reduce((sum,x) => sum+x.age,0) // calculate sum of ages
     .map(x => {
       var preview=`${x.name} (${x.age})`; // make preview string
       return {...x,preview:preview} })    // add new preview property
-})($(mylist),20)                          // feed function with mylist and 20       
+})($(mylist),20)                          // feed function with mylist and 20
 /* result:
 [
   {name:'Paul',age:30,preview:'Paul (30)'},

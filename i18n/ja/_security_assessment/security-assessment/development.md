@@ -1,8 +1,8 @@
 ---
 layout: default
-title: セキュアな開発
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "セキュアな開発"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # セキュアな開発
@@ -43,13 +43,13 @@ AnsibleForms はオープンソースなので、このページの内容はす�
 |---|---|
 | Client、Server | Web インターフェイスとサーバーの単体テスト |
 | CodeQL | GitHub による JavaScript と TypeScript のコードの静的解析。インジェクション、クロスサイトスクリプティング、その他の脆弱性を検出します |
-| Public schema is up to date | コードが想定するデータベーススキーマと、同梱されているスキーマが一致すること |
+| Public schema is up to date | エディターがフォームのチェックに使う、公開されているフォームの JSON スキーマが、サーバーの使うものと一致していること |
 | Title、Branch | プルリクエストが命名規則に従っていること。これにより変更履歴が正確に保たれます |
 
-さらに 2 つのチェックがすべてのプルリクエストで実行され、結果を報告します。
+さらに次のチェックがすべてのプルリクエストで実行され、結果を報告します。
 
 * **Database** は MySQL と MariaDB でサーバーをテストし、 **Browser** はブラウザーでインターフェイスを操作します。
-* **Dependency review** は、深刻度が高いまたは重大な既知の脆弱性を持つ新しい依存関係をブロックします。
+* **Dependency review** は、深刻度が高いまたは重大な既知の脆弱性を持つ新しい依存関係があると失敗します。
 
 ---
 
@@ -68,7 +68,8 @@ AnsibleForms はオープンソースなので、このページの内容はす�
 リリースのビルドと公開は GitHub Actions だけで行われ、開発者のマシンから行われることはありません。
 
 * リリースは `main` (または `release/6.x` ) から作成され、変更履歴はそのプルリクエストから生成されます。
-* イメージは [Publish ワークフロー](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) でビルドされ、GitHub Container Registry の `ghcr.io/ansibleforms/ansibleforms` に、[実行環境のイメージ](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml)とともにプッシュされます。ワークフローとそのログは公開されているため、誰でもイメージに何が含まれたかを確認できます。
+* イメージは [Publish ワークフロー](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) でビルドされ、GitHub Container Registry の `ghcr.io/ansibleforms/ansibleforms` に、[実行環境のイメージ](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) とともにプッシュされます。ワークフローとそのログは公開されているため、誰でもイメージに何が含まれたかを確認できます。
+* 最新リリースのイメージは、Debian のセキュリティ修正を取り込むため、同じコードとベースイメージから毎週ビルドし直されます。
 * アプリケーションと実行環境のイメージは、root ではなく、特権を持たない `node` ユーザー (uid 1000) として実行されます。
 
 ---

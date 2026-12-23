@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Listenzeilen
-parent: Start-Validierung
+title: "Listenzeilen"
+parent: "Start-Validierung"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Listenzeilen
@@ -28,7 +28,7 @@ Ein Browser-Benutzer bemerkt das nur in einem Fall: Die Daten der Quelle haben s
 
 Fehlerhafte Zeilen erscheinen in `rowErrors` mit ihrem `index` (ein `yaml`-Feld hat keinen) und im Protokoll als `disks[1].size (maxValue)`.
 
-Ein Start darf über alle Verschachtelungsebenen hinweg höchstens **500 Zeilen** enthalten, da jede Zeile die Abfragen ihres Unterformulars ausführt.
+Der Server löst pro Start höchstens **500 Zeilen** über alle Verschachtelungsebenen auf, da jede die Abfragen ihres Unterformulars ausführt. Unveränderte und gelöschte Zeilen zählen nicht. Ein Start mit mehr Zeilen wird abgelehnt.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wie ein Job läuft
+title: "Wie ein Job läuft"
 nav_order: 1
 permalink: /run/
-translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
+translated_from: 1fbf2d6f955a38c88872060f6f68d8fab633df94
 ---
 
 # Wie ein Job läuft
@@ -17,7 +17,7 @@ Vom gestarteten Formular zum Container einer Ausführungsumgebung
 
 ---
 
-Für Administratoren: wo die Jobs von AnsibleForms laufen, und die drei Teile dieses Abschnitts, die sie dorthin bringen.
+Für Administratoren: wo die Jobs von AnsibleForms laufen und welche Teile sie dorthin bringen.
 
 ---
 
@@ -26,16 +26,18 @@ Für Administratoren: wo die Jobs von AnsibleForms laufen, und die drei Teile di
 Ein gestartetes Formular wird zu einem Job, und der Job geht drei Schritte vom Controller bis zum Playbook, das er ausführt:
 
 1. **Der Controller** : Er prüft das Formular, speichert den Job und übergibt ihn einem Runner, dem vom Formular genannten oder dem Standard seines Typs
-2. **Der Runner** : der eigene Runner von AnsibleForms für Playbooks und Workflows, oder AWX, AAP, Ascender, Jenkins, Rundeck oder Semaphore
+2. **Der Runner** : der AnsibleForms-Runner für Playbooks und Workflows, oder AWX, AAP, Ascender, Jenkins, Rundeck oder Semaphore
 3. **Der Container** : Der Runner von AnsibleForms startet für den Job einen Container mit dem Image einer Ausführungsumgebung, an seinem Ende entfernt
 
-Der Controller führt selbst kein Playbook aus. Der veraltete Node-Runner führt stattdessen jedes Playbook in seinem eigenen Container aus, dessen Image dann die Ausführungsumgebung ist, und ein Runner eines anderen Produkts führt seine Templates und Jobs so aus, wie dieses Produkt es tut.
+Der Controller führt selbst kein Playbook aus, daher braucht AnsibleForms immer einen Runner, auch auf einem einzelnen Server. Das [Helm-Chart](../installation/kubernetes.html), das [Docker-Compose-Projekt](../installation/docker-compose.html) und der [Installer](../installation/installer.html) richten einen neben dem Controller ein; wenn Sie den Container des Controllers von Hand starten, fügen Sie [einen Runner](../rte/runner/) selbst hinzu.
+
+Der veraltete Node-Runner führt stattdessen jedes Playbook in seinem eigenen Container aus, dessen Image dann die Ausführungsumgebung ist, und ein Runner eines anderen Produkts führt seine Templates und Jobs so aus, wie dieses Produkt es tut.
 
 ---
 
 ## Auf dem AnsibleForms-Runner
 
-Ein Playbook-Job auf dem AnsibleForms-Runner, dem Runner in Go, durchläuft diese Schritte, nummeriert wie im Diagramm:
+Ein Playbook-Job auf dem AnsibleForms-Runner durchläuft diese Schritte, nummeriert wie im Diagramm:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 510" role="img" aria-labelledby="afg-title afg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -132,7 +134,7 @@ Ein Playbook-Job auf dem AnsibleForms-Runner, dem Runner in Go, durchläuft dies
 1. **Start** : der Browser startet ein Formular, der Controller prüft es und seine Werte und speichert den Job
 2. **Wahl und Siegel** : der Controller nimmt den Runner, den das Formular nennt, sonst den Standard seines Typs, und versiegelt die Geheimnisse des Jobs für ihn
 3. **Übergabe** : der Controller-Knoten, der den Socket des Runners hält, sendet ihm den Job, mit seinen Dateien und seinen versiegelten Geheimnissen
-4. **Pull** : das Image des Jobs, eine Ausführungsumgebung, wird mit dem Login seiner Registry aus dieser Registry geholt
+4. **Pull** : Das Image des Jobs, eine Ausführungsumgebung, wird aus seiner Registry geholt, wenn der Host es nicht hat, mit dem Login dieser Registry oder auf Kubernetes mit den Pull-Secrets des Runners
 5. **Container** : der Runner startet einen neuen Container dieses Images, auf Kubernetes einen Pod, und schreibt den Job auf dessen stdin
 6. **Ausführung** : in diesem Container führt ansible-core das Playbook aus, das die verwalteten Hosts über ssh, WinRM oder ihre APIs erreicht
 7. **Ausgabe** : der Runner liest die Zeilen des Jobs aus den Logs des Containers, hält sie in seinem Spool und sendet sie über den Socket; der Controller speichert jede einmal und bestätigt sie
@@ -144,10 +146,11 @@ Der Runner erreicht nie die Datenbank, und der Controller spricht nie mit der Co
 
 ## In diesem Abschnitt
 
-Jede Gruppe dieses Abschnitts behandelt einen dieser Teile:
+Jeder Teil hat eigene Seiten:
 
-| Gruppe | Inhalt |
+| Seite | Inhalt |
 |---|---|
-| [Runner](../runners.html) | Die Runner-Typen, einen hinzufügen und einen freigeben, der beitreten will, und die Einstellungen eines Runners |
-| [AnsibleForms-Runner](../rte/runner/) | Der eigene Runner von AnsibleForms: seine Modi und Einstellungen, auf Docker, Podman oder Kubernetes, und mehrere davon |
-| [Ausführungsumgebungen](../runtime-environments.html) | Was das Image eines Jobs enthält, eine im Designer definieren, der Builder, die Registries |
+| [Einen Runner verbinden](../runners.html) | Die Runner-Typen, einen hinzufügen und einen freigeben, der beitreten will, und die Einstellungen eines Runners |
+| [AnsibleForms-Runner](../rte/runner/) | Der Runner für Playbooks und Workflows: seine Modi und Einstellungen, auf Docker, Podman oder Kubernetes, und mehrere davon |
+
+Die Images, in denen die Jobs laufen, stehen unter **Builder**: die [Ausführungsumgebungen](../runtime-environments.html), der [Builder](../rte/builder.html), der sie baut, und die [Registries](../registries.html), die sie aufbewahren.

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Subida de archivos
-parent: Validación del lanzamiento
+title: "Subida de archivos"
+parent: "Validación del lanzamiento"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # Subida de archivos
@@ -27,6 +27,8 @@ Un archivo se sube antes de lanzar el formulario, en dos pasos:
 
 1. El navegador sube el archivo con `POST /api/v2/job/upload`. El servidor lo guarda en `UPLOAD_PATH`.
 2. La petición de lanzamiento describe esa subida en su parte `files`.
+
+La subida necesita la [opción de rol](../repositories/role-options.html) `allowFileUploads`, activada salvo que un rol la desactive.
 
 Después, la validación del lanzamiento contrasta la descripción con el disco:
 

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Bezpieczne wytwarzanie
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "Bezpieczne wytwarzanie"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # Bezpieczne wytwarzanie
@@ -43,13 +43,13 @@ Sprawdzenia, które musi przejść pull request:
 |---|---|
 | Client, Server | Testy jednostkowe interfejsu webowego i serwera |
 | CodeQL | Analiza statyczna GitHuba kodu JavaScript i TypeScript pod kątem wstrzyknięć, cross-site scripting i innych słabości |
-| Public schema is up to date | Schemat bazy danych, którego oczekuje kod, zgadza się z tym, który jest z nim dostarczany |
+| Public schema is up to date | Opublikowany schemat JSON formularzy, którym sprawdzają je edytory, jest zgodny z tym, którego używa serwer |
 | Title, Branch | Pull request przestrzega zasad nazewnictwa, dzięki czemu dziennik zmian pozostaje dokładny |
 
-Dwa kolejne działają przy każdym pull requeście i raportują na jego temat:
+Kolejne działają przy każdym pull requeście i raportują jego wyniki:
 
 * **Database** testuje serwer na MySQL i MariaDB, a **Browser** steruje interfejsem w przeglądarce.
-* **Dependency review** blokuje nową zależność ze znaną podatnością o wysokiej lub krytycznej istotności.
+* **Dependency review** zgłasza błąd przy nowej zależności ze znaną podatnością o wysokiej lub krytycznej istotności.
 
 ---
 
@@ -69,6 +69,7 @@ Wydanie jest budowane i publikowane wyłącznie przez GitHub Actions, nigdy z ma
 
 * Wydanie powstaje z `main` (lub `release/6.x`), z dziennikiem zmian zbudowanym z jego pull requestów.
 * Obrazy są budowane przez [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) i wypychane do GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, wraz z [obrazami środowiska wykonawczego](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Workflow i jego logi są publiczne, więc każdy może zobaczyć, co trafiło do obrazu.
+* Obrazy najnowszego wydania są co tydzień budowane od nowa, z tego samego kodu i obrazu bazowego, aby uwzględnić poprawki bezpieczeństwa Debiana.
 * Obrazy aplikacji i środowiska wykonawczego działają jako nieuprzywilejowany użytkownik `node` (uid 1000), nigdy jako root.
 
 ---

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Job-Aktionen
-parent: Jobs
-nav_order: 3
-translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
+title: "Job-Aktionen"
+parent: "Jobs"
+nav_order: 4
+translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
 ---
 
 # Job-Aktionen
@@ -19,7 +19,7 @@ Einen Job starten, abbrechen, neu starten, genehmigen oder ablehnen und löschen
 
 ## Einen Job starten
 
-Jeder Job beginnt mit einem Formular. Öffnen Sie es auf der Seite **Formulare**, füllen Sie die Felder aus und klicken Sie auf **Senden**:
+Jeder Job beginnt mit einem Formular. Öffnen Sie es auf der Seite **Formulare**, füllen Sie die Felder aus und klicken Sie auf **Senden** (Schritt für Schritt unter [Ein Formular starten](../launching-a-form.html)):
 
 1. Das Formular wird im Browser validiert, und die Feldwerte werden an den Server gesendet.
 2. Der Server erstellt den Job und gibt seine Nummer zurück; die [`onSubmit`](../forms/job-status-action.html)-Aktionen des Formulars laufen.
@@ -37,7 +37,7 @@ Die Leiste über den Feldern bietet einige Werkzeuge, jedes nur sichtbar, wenn I
 
 | Schaltfläche | Was sie macht | Rollenoption |
 |---|---|---|
-| **Extra-Variablen anzeigen** | Zeigt eine Vorschau der Extravars, die der Job erhalten wird, während Sie die Felder ausfüllen | `showExtraVars` |
+| **Extra-Variablen anzeigen** | Zeigt eine Vorschau der Extravars, die der Job erhalten wird, während Sie die Felder ausfüllen | `showExtravars` |
 | **verbose** | Führt den Job im Verbose-Modus aus | `allowVerboseMode` |
 | **Aus Speicher laden** | Füllt die Felder aus einem [gespeicherten Job](stored-jobs.html) | `allowStoredJobs` |
 | **Dieses Formular neu laden** | Lädt das Formular erneut, mit seinen Standardwerten | keine |
@@ -95,12 +95,12 @@ Ein Formular kann einen Job auch starten, ohne dass eine Person auf **Senden** k
 
 ## Einen Job abbrechen
 
-**Abbrechen** im Zeilenmenü (⋮) der Liste oder **Job abbrechen** auf der Seite des Jobs stoppt einen Job mit Status `running`. Nach Ihrer Bestätigung markiert AnsibleForms den Job zum Abbruch:
+**Abbrechen** im Zeilenmenü (⋮) der Liste oder **Job abbrechen** auf der Seite des Jobs stoppt einen Job mit Status `running` oder `paused`. Nach Ihrer Bestätigung markiert AnsibleForms den Job zum Abbruch:
 
-* **`ansible`**: Der [Runner](../rte/runner/) stoppt den Container des Jobs, der Node-Runner den Prozess des Playbooks mit seinen Forks, und der Job endet `aborted` (`Playbook was aborted by the operator`). Ein Job, der noch auf einen Runner wartet, wird abgebrochen, bevor er startet.
+* **Ein Playbook**: Der [AnsibleForms-Runner](../rte/runner/) stoppt den Container des Jobs, der Node-Runner den Prozess des Playbooks mit seinen Forks, und der Job endet `aborted` (`Playbook was aborted by the operator`). Ein Job, der noch auf einen Runner wartet, wird abgebrochen, bevor er startet.
 * **Ein Vorlagen-Job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms bittet den Runner, den Job abzubrechen oder zu stoppen, und der Job endet als `aborted`. Lehnt der Runner ab, zeigt die Ausgabe `Abort request denied`, gefolgt von `reverting abort request`, und der Job läuft weiter. Ein Jenkins-Build, der noch in der Warteschlange steht, wird daraus entfernt.
 * **`workflow`**: Die laufenden Knoten-Jobs werden abgebrochen, und es startet nichts mehr (siehe [Einen Workflow ausführen](../workflows/running.html#abort)).
-* **`multistep`**: Die Schritte, die noch nicht gestartet sind, werden übersprungen (`skipping: [Abort is requested]`), und der Hauptjob endet als `aborted`. Ein Schritt, der bereits läuft, ist ein eigener Job: Öffnen Sie ihn und brechen Sie ihn ab, um auch ihn zu stoppen.
+* **`multistep`**: Der gerade laufende Schritt wird ebenfalls abgebrochen, die noch nicht gestarteten Schritte werden übersprungen (`skipping: [Abort is requested]`), und der Hauptjob endet als `aborted`.
 
 Sie können Ihre eigenen Jobs abbrechen; ein Admin oder ab 7.3.0 ein Benutzer, dessen Rolle `manageAllJobs` setzt, kann jeden Job abbrechen. `showAllJobLogs` lässt einen Benutzer die Jobs anderer Benutzer sehen, aber nicht abbrechen.
 
@@ -108,7 +108,7 @@ Sie können Ihre eigenen Jobs abbrechen; ein Admin oder ab 7.3.0 ein Benutzer, d
 
 ## Einen Job neu starten
 
-**Neu starten** im Zeilenmenü (⋮) der Liste oder **Job neu starten** auf der Seite des Jobs startet einen neuen Job aus einem beendeten. Es wird bei jedem Job angeboten, der weder `running` ist noch auf eine Genehmigung wartet, für Benutzer, deren Rolle die Rollenoption `allowJobRelaunch` setzt. Auf der Seite des Jobs ist **Job neu starten** eine einfache Schaltfläche, oder eine geteilte Schaltfläche mit Pfeil wie **Senden** des Formulars, wenn der Job eine zweite Wahl bietet: [auf seinen fehlgeschlagenen Hosts](#relaunch-on-the-failed-hosts) oder [ab seinem fehlgeschlagenen Knoten](#relaunch-from-the-failed-node). Ihr Hauptteil ist immer der vollständige Neustart, und das Zeilenmenü der Liste bietet nur den vollständigen Neustart.
+**Neu starten** im Zeilenmenü (⋮) der Liste oder **Job neu starten** auf der Seite des Jobs startet einen neuen Job aus einem beendeten. Es wird bei jedem Job angeboten, der nicht `running` oder `paused` ist und nicht auf eine Genehmigung wartet, für Benutzer, deren Rolle die Rollenoption `allowJobRelaunch` setzt. Auf der Seite des Jobs ist **Job neu starten** eine einfache Schaltfläche, oder eine geteilte Schaltfläche mit Pfeil wie **Senden** des Formulars, wenn der Job eine zweite Wahl bietet: [auf seinen fehlgeschlagenen Hosts](#relaunch-on-the-failed-hosts) oder [ab seinem fehlgeschlagenen Knoten](#relaunch-from-the-failed-node). Ihr Hauptteil ist immer der vollständige Neustart, und das Zeilenmenü der Liste bietet nur den vollständigen Neustart.
 
 Der Dialog bietet:
 
@@ -116,7 +116,9 @@ Der Dialog bietet:
 * **Verbose-Modus**: Startet im Verbose-Modus neu; sichtbar mit der Rollenoption `allowVerboseMode`.
 * **Werte vor dem Neustart bearbeiten**, dann **Bearbeiten und neu starten**: Öffnet das Formular mit den Werten des Jobs vorausgefüllt, sodass Sie sie vor dem Absenden ändern können.
 
-Ein Neustart setzt außerdem voraus, dass das Formular ihn erlaubt (`allowRelaunch`, standardmäßig true) und dass der Job **Ihr eigener** ist, es sei denn, Sie sind Admin oder haben ab 7.3.0 `manageAllJobs`; `showAllJobLogs`, womit sich bis 7.2 jeder Job neu starten ließ, reicht dafür nicht mehr. Wie ein Neustart gegen die Regeln des Formulars geprüft wird und warum ein Formular mit einem Passwortfeld ihn ablehnen kann, ist unter [Neustarten](../launch-validation/relaunching.html) beschrieben.
+Der Build einer Ausführungsumgebung lässt sich nur von der Seite seines Jobs neu starten und braucht stattdessen die Rollenoption `allowRteBuild`.
+
+Ein Neustart setzt außerdem voraus, dass das Formular ihn erlaubt (`allowRelaunch`, standardmäßig true) und dass der Job **Ihr eigener** ist, es sei denn, Sie sind Admin oder haben ab 7.3.0 `manageAllJobs`; `showAllJobLogs`, womit sich bis 7.2 jeder Job neu starten ließ, reicht dafür nicht mehr. Ab 7.12.0 ist die Schaltfläche ausgegraut, wenn das Formular es nicht erlaubt, nicht mehr existiert oder für Sie nicht verfügbar ist, und sagt das beim Darüberfahren. Wie ein Neustart gegen die Regeln des Formulars geprüft wird und warum ein Formular mit einem Passwortfeld ihn ablehnen kann, ist unter [Neustarten](../launch-validation/relaunching.html) beschrieben.
 
 ### Auf den fehlgeschlagenen Hosts neu starten
 
@@ -136,7 +138,7 @@ Der Neustart ist ein neuer Job mit denselben Werten wie der Job, aus dem er stam
 * **Hosts**: nur die fehlgeschlagenen Hosts, innerhalb des eigenen Limits des Jobs; ein Neustart eines Neustarts bleibt innerhalb der Hosts des vorigen.
 * **Prüfungen**: dieselbe Genehmigung, Start-Validierung und dieselben Berechtigungen wie der vollständige Neustart.
 * **Dialog**: Er listet die Hosts vor Ihrer Bestätigung auf, ohne **Werte vor dem Neustart bearbeiten**.
-* **Seite des Jobs**: **Neustart von #N**, mit *fehlgeschlagene Hosts* daneben, verlinkt den Job; die Angabe **Hosts** eines Playbooks listet die Hosts.
+* **Jobseite**: **Neustart von** verlinkt auf den Job, **erneut ab** zeigt **Fehlgeschlagene Hosts**, und **erneut ausgeführte Hosts** zählt sie; fahren Sie darüber, um ihre Namen zu lesen.
 * **Ausgabe**: Sie beginnt mit einer Zeile wie `ok: [Re-run of job 42 on its 2 failed host(s): web07, web19]`.
 
 Ein fehlgeschlagener Host, dessen Namen Ansible als Muster lesen würde, etwa mit einem `*`, einem `~` oder einem `[`, wird beim Neustart ausgelassen, und die Ausgabe sagt es in einer `[WARNING]`-Zeile. Auf einem AnsibleForms-Runner erreichen die Hosts `ansible-playbook` als Limit-Datei, ein Host pro Zeile, sodass ein Hostname mit einem Komma oder einem Doppelpunkt ein einziger Host bleibt.
@@ -154,14 +156,14 @@ Der Pfeil von **Job neu starten** bietet dann **Ab dem ersten Knoten**, den voll
 | Ein AWX- oder AAP-Workflow-Job | Nicht angeboten: nur der vollständige Neustart |
 | Ein [Multistep](../forms/multistep.html)-Job (veraltet) | Nicht angeboten: nur der vollständige Neustart |
 
-Der neue Job durchläuft dieselbe Genehmigung, Start-Validierung und dieselben Berechtigungen wie der vollständige Neustart, und seine Seite zeigt **Neustart von #N** mit *fehlgeschlagener Knoten* daneben. Wann ein AnsibleForms-Workflow es anbietet und was übernommen wird, ist unter [Einen Workflow ausführen](../workflows/running.html#relaunch-from-the-failed-node) beschrieben.
+Der neue Job durchläuft dieselbe Genehmigung, Start-Validierung und dieselben Berechtigungen wie der vollständige Neustart, und seine Seite zeigt bei **Neustart von** den Job, von dem er stammt, **Fehlgeschlagener Knoten** bei **erneut ab** und seine **ausstehenden Knoten**. Wann ein AnsibleForms-Workflow es anbietet und was übernommen wird, ist unter [Einen Workflow ausführen](../workflows/running.html#relaunch-from-the-failed-node) beschrieben.
 
 ### Mit vorausgefüllten Daten neu starten
 
 **Bearbeiten und neu starten** öffnet das Formular mit dem URL-Parameter `prefillJobId`, den Sie auch in einem eigenen Link verwenden können:
 
 ```text
-https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
+https://af.example.com/form/new-virtual-machine?prefillJobId=61
 ```
 
 Das Formular lädt die mit Job `61` gespeicherten Feldwerte und zeigt `Formular mit den Daten des vorherigen Jobs #61 vorausgefüllt`. Das Absenden startet einen neuen Job, der wie jeder andere Start geprüft wird. Das Vorausfüllen folgt denselben Regeln wie ein Neustart:
@@ -187,14 +189,16 @@ No saved form data found for job <id>. This job may have been created before the
 
 ## Einen Job genehmigen oder ablehnen
 
-Ein Job mit einem [Genehmigungspunkt](../forms/approval.html) hält im Status `approve` an und wartet. Er wird auf der Jobs-Seite seiner Genehmiger aufgelistet, der Benutzer mit einer der Rollen der Genehmigung, damit sie ihn finden; ab 7.3.0 sehen andere Benutzer ihn nicht mehr. **Genehmigung prüfen** wird Admins und Benutzern angeboten, die eine der Rollen der Genehmigung haben: ein Klick auf die Zeile des Jobs, **Genehmigung prüfen** im Zeilenmenü oder die Schaltfläche **Genehmigung prüfen** auf der Seite des Jobs. Der Dialog zeigt die Nachricht der Genehmigung, mit den eingesetzten Werten des Jobs (oder eine allgemeine Zeile, wenn es keine gibt), sowie das Formular, die Job-ID, wer ihn gestartet hat und wann, mit einem Link zum Job; **Ablehnen** und **Freigeben** beantworten sie:
+Ein Job mit einem [Genehmigungspunkt](../forms/approval.html) hält im Status `approve` an und wartet. Ab 7.3.0 haben ihn nur der Benutzer, der ihn gestartet hat, seine Genehmiger und die Benutzer, die jeden Job sehen dürfen, in ihrer Liste.
 
-* **Freigeben**: Der Job läuft weiter, und sein Status wechselt zurück zu `running`.
-* **Ablehnen**: Der Job endet als `rejected`, und seine Ausgabe vermerkt `rejected by <username>`.
+**Genehmigung prüfen** beantwortet sie: Klicken Sie auf die Zeile des Jobs, verwenden Sie ihr Zeilenmenü oder die Schaltfläche auf der Seite des Jobs. Angeboten wird es Admins und den Genehmigern des Jobs: den Rollen, die die Genehmigung nennt, und ab 7.12.0 ihren Gruppen, ihren Benutzern und deren [Vertretern](../profile/approvals/delegating.html). Der Dialog zeigt die Nachricht der Genehmigung mit den eingesetzten Werten des Jobs, das Formular, die Job-ID, wer ihn wann gestartet hat, und gegebenenfalls die bisherigen Genehmigungen und wann sie abläuft.
+
+* **Genehmigen**: Der Job läuft weiter, und sein Status kehrt zu `running` zurück, sofern er nicht noch weitere Genehmiger braucht oder eine nächste Stufe hat.
+* **Ablehnen**: Der Job endet als `rejected`, und seine Ausgabe vermerkt `rejected by <username>`. In einem [Workflow](../workflows/running.html#approvals) schlägt nur der Genehmigungsknoten fehl, und der Workflow läuft weiter.
+
+Ab 7.12.0 können Sie einen Kommentar hinzufügen und aus Slack oder aus einer Nachricht in Teams, Telegram oder Ihrer Mail antworten: siehe [Eine Genehmigung beantworten](../profile/approvals/answering.html), wo auch steht, wer seinen eigenen Job nicht genehmigen darf.
 
 Ein Job, der auf eine Genehmigung wartet, kann auf der Jobs-Seite weder neu gestartet noch gelöscht werden; genehmigen oder lehnen Sie ihn zuerst ab.
-
-Ab 7.3.0 kann der Benutzer, der einen Job gestartet hat, ihn nicht genehmigen, sodass immer eine zweite Person ihn ansieht; ablehnen kann er ihn aber weiterhin, um ihn zurückzuziehen. Ein Admin kann immer genehmigen, auch die eigenen Jobs. Ein Formular, dessen Genehmigungspunkt [`allowSelf: true`](../forms/approval.html#approving-your-own-job) setzt, lässt auch den Starter seinen eigenen Job genehmigen.
 
 ---
 

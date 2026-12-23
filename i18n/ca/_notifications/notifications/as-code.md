@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Com a codi
+title: "Com a codi"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # Com a codi
@@ -26,7 +26,7 @@ Els secrets mai no van en aquests fitxers. L'adreça d'un webhook és una refer�
 
 ## En un repositori
 
-Un repositori amb el tipus d'ús **Notificacions** (`use_for_notifications`) guarda els canals en una llista `controller_notifications:`, en qualsevol dels seus fitxers YAML. Cada entrada es troba pel seu `name`, així que canviar-li el nom crea un canal nou (vegeu [Configuració a git](../repositories/config-as-code.html)).
+Un repositori amb el tipus d'ús **Notificacions** (`use_for_notifications`) guarda els canals en una llista `controller_notifications:`, en qualsevol dels seus fitxers YAML. Cada entrada es troba pel seu `name`, així que canviar-li el nom crea un canal nou (vegeu [Configuració com a codi](../repositories/config-as-code.html)).
 
 Un exemple de cada tipus:
 
@@ -48,6 +48,13 @@ controller_notifications:
   - name: ops-slack
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # un webhook d'entrada de Slack
+
+  - name: dba-slack
+    type: slack
+    delivery: app                    # una aplicació de Slack, des de la 7.12.0
+    chat_id: C0123456789             # l'ID del canal de Slack
+    token_credential: slack-bot      # una credencial api la contrasenya de la qual és el token del bot
+    app_token_credential: slack-app  # una credencial api la contrasenya de la qual és el token de l'aplicació
 
   - name: ops-teams
     type: teams

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Autenticació
-parent: API REST
+title: "Autenticació"
+parent: "API REST"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # Autenticació
@@ -56,7 +56,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-La resposta conté un parell nou, amb la mateixa forma que l'inici de sessió. Un token de renovació funciona una sola vegada: guarda el nou per a la renovació següent.
+La resposta conté un parell nou, amb la mateixa forma que l'inici de sessió. Un refresh token funciona una sola vegada: conserva el nou per a la propera renovació. Des de la 7.2.0, una segona renovació amb el mateix token just després de la primera, d'un script que s'executa dues vegades alhora, rep un `409` amb el codi `refresh_token_replaced`: fes servir el parell que ha rebut l'altra.
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }

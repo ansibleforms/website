@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Subformulier
-parent: "Formuliertypen"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Subformulieren"
+parent: "Formulierbestanden"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Subformulier
@@ -41,7 +41,7 @@ Een subformulier is een herbruikbaar formulierfragment. Het verschijnt niet in d
 
 ## Eigenschappen
 
-Subformulieren hebben **geen typespecifieke eigenschappen**. Ze gebruiken alleen de [gemeenschappelijke eigenschappen van formulieren](common.html): `name`, `description`, `help`, `type` en `fields`.
+Subformulieren hebben **geen typespecifieke eigenschappen**. Ze gebruiken alleen de [gemeenschappelijke eigenschappen van formulieren](common.html): `name`, `description`, `appVersion` (vanaf 7.9.0), `help`, `type` en `fields`.
 
 Dient een subformulier als wizardpagina, dan leveren zijn `description` en `help` de standaardwaarden voor `title` en `help` van de stap. Het kan ook `showHelp` instellen om die help open te klappen wanneer de pagina laadt.
 

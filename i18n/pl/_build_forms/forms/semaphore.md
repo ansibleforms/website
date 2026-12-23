@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formularze Semaphore
+title: "Semaphore"
 parent: "Typy formularzy"
-nav_order: 3.1
-translated_from: 5d6dffdf53ee9b45e1723c78182701cfb18a92aa
+nav_order: 3
+translated_from: ec2b0f1c9f32852940c765179f427f529f174872
 ---
 
 # Formularze Semaphore
@@ -59,9 +59,9 @@ Właściwości specyficzne dla `type: semaphore`, oprócz [wspólnych właściwo
       <td>
         <span id="semaphore_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / wymagane</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,9 +78,9 @@ Właściwości specyficzne dla `type: semaphore`, oprócz [wspólnych właściwo
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (domyślnie)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

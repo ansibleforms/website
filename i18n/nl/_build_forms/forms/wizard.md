@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wizard
-parent: "Formuliertypen"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "Wizard"
+parent: "Formulierbestanden"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # Wizard
@@ -24,13 +24,13 @@ Verdeel de invoer van een formulier over pagina's met Terug en Volgende
 
 ## Wat is een wizard?
 
-Een **wizard** maakt van één formulier een reeks pagina's. Elke pagina wordt opgebouwd uit een [`subform`](subform.html), en de gebruiker navigeert met de knoppen **Terug** en **Volgende**. Validatie wordt per pagina afgedwongen: de gebruiker kan pas verder als de huidige stap geldig is, tenzij de stap als `optional` is gemarkeerd.
+Een **wizard** maakt van één formulier een reeks pagina's. Elke pagina wordt opgebouwd uit een [`subform`](subform.html), en de gebruiker navigeert met de knoppen **Terug** en **Volgende**. Validatie wordt per pagina afgedwongen: **Volgende** gaat pas verder als de huidige stap geldig is. Een stap die als `optional` is gemarkeerd, heeft ook een knop **Overslaan**: een overgeslagen stap stuurt geen waarden.
 
 Aan het eind van elke wizard wordt automatisch een alleen-lezen **controlepagina** toegevoegd. Die toont elke stap met de verzamelde waarden, zodat de gebruiker ze kan bevestigen voordat hij verzendt. De controlepagina wordt **niet** in YAML gedeclareerd; de titel komt uit de actieve taal.
 
 Bij het verzenden worden **de verzamelde waarden van alle stappen samengevoegd tot één set extravars** en naar het onderliggende playbook, sjabloon of de onderliggende workflow gestuurd, precies alsof de gebruiker één groot formulier had ingevuld.
 
-Een formulier met een `wizard` heeft geen eigen `fields` nodig, maar kan `enableForChat` niet instellen, en een `subform` kan zelf geen `wizard` hebben. [Launch-validatie](../launch-validation/rolling-it-out.html#wizard-forms) controleert een wizardstart stap voor stap.
+Een formulier met een `wizard` heeft geen eigen `fields` nodig, en een `subform` kan zelf geen `wizard` hebben. De MCP-server kan het vanaf 7.4.0 ook starten, en de [chatassistent](../chat/) vanaf 7.4.1. [Launch-validatie](../launch-validation/rolling-it-out.html#wizard-forms) controleert een wizardstart stap voor stap.
 
 {: .note }
 > Hoe een `wizard` verschilt van een workflow, en hoe je de twee combineert, lees je in het FAQ-item [Wat is het verschil tussen een wizard en een workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
@@ -53,7 +53,7 @@ Een wizard schakel je in met één eigenschap op formulierniveau:
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">toegevoegd in versie {{ wizard_prop.version }}</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ Een wizard schakel je in met één eigenschap op formulierniveau:
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / verplicht</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / uniek</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ Een wizard schakel je in met één eigenschap op formulierniveau:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (standaard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

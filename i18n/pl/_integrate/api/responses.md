@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Odpowiedzi i błędy
-parent: API REST
+title: "Odpowiedzi i błędy"
+parent: "API REST"
 nav_order: 3
-translated_from: 70457075ade5df9fce61c3eceb61374057042d92
+translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
 ---
 
 # Odpowiedzi i błędy
@@ -48,12 +48,14 @@ Kod stanu mówi, co poszło nie tak:
 | `401` | Brak tokenu, token jest błędny lub wygasł: zaloguj się albo go odśwież |
 | `403` | Role użytkownika nie pozwalają na to wywołanie (łącznie z zatwierdzaniem własnego zadania, chyba że jego zatwierdzenie ustawia `allowSelf: true` lub jesteś administratorem) albo konto musi najpierw coś zrobić (zobacz niżej) |
 | `404` | Obiekt nie istnieje |
-| `409` | Żądanie jest niekompletne (uruchomienie bez danych) albo obiekt nie jest w stanie, który pozwala na tę akcję |
-| `422` | [Walidacja przy uruchomieniu](../launch-validation/) odrzuciła wartości formularza; `details` podaje powody |
+| `409` | Żądanie jest niekompletne (uruchomienie bez danych), nazwa jest już zajęta albo obiekt nie jest w stanie, który pozwala na tę akcję |
+| `422` | [Weryfikacja uruchomienia](../launch-validation/) odrzuciła wartości formularza; `details` podaje powody |
 | `429` | Zbyt wiele żądań do endpointów logowania i tokenów albo zbyt wiele nieudanych logowań (zobacz [Uwierzytelnianie](authentication.html)) |
 | `500` | Błąd serwera; przyczyna jest w dzienniku serwera |
 
-W przypadku zadania `409` oznacza, że jest ono w niewłaściwym stanie dla danej akcji: przerwanie zadania, które nie działa (lub którego przerwanie już zlecono), ponowne uruchomienie zadania, które wciąż działa, albo zatwierdzenie lub odrzucenie zadania, które już nie czeka na zatwierdzenie.
+W przypadku zadania `409` oznacza, że jest ono w niewłaściwym stanie dla danej akcji: przerwanie zadania, które nie działa (lub którego przerwanie już zlecono), ponowne uruchomienie zadania, które wciąż działa, zatwierdzenie lub odrzucenie zadania, które już nie czeka na zatwierdzenie, albo dwukrotne głosowanie w jednym zatwierdzeniu.
+
+Uruchomienie, które nie powiedzie się z innego powodu niż jego wartości, na przykład dla formularza, który nie istnieje lub do którego twoje role nie dają dostępu, zwraca `500` z przyczyną w `details`.
 
 ---
 

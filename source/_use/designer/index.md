@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Designer
-nav_order: 1
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
@@ -20,7 +20,7 @@ Edit forms, playbooks, inventories and workflows in the browser
 
 For form authors: the designer's sections, and what each of their tabs shows.
 
-The designer needs the `showDesigner` [role option](../repositories/roles.html#role-options). It edits one item at a time, a form, a playbook or a workflow file, with its sections in the left menu. Each kind of file also needs its own option, all on by default: `allowPlaybookDesign` for the **Playbooks**, `allowWorkflowDesign` for the **Workflows**, `allowInventoryDesign` for the **Inventories** and `allowVarsFileDesign` for the **Vars files**. Without one, its section is read-only and the server refuses to save, create, remove or push its files; forms and workflows can still pick them. The **Forms**, **Categories** and **Constants** need `allowFormDesign` the same way: without it they are read-only, and the server refuses to save, pull or push them. A role can also hide the forms, playbooks and workflows of other teams: see [Limited designers](#limited-designers). Only one person edits at a time: see [The designer lock](lock.html).
+The designer needs the `showDesigner` [role option](../repositories/role-options.html). It edits one item at a time, a form, a playbook or a workflow file, with its sections in the left menu. Each kind of file also needs its own option, all on by default: `allowPlaybookDesign` for the **Playbooks**, `allowWorkflowDesign` for the **Workflows**, `allowInventoryDesign` for the **Inventories**, `allowVarsFileDesign` for the **Vars files** and `allowRteDesign` for the **Execution environments** (building one needs `allowRteBuild`, an admin's unless a role gives it). Without one, its section is read-only and the server refuses to save, create, remove or push its files; forms and workflows can still pick them. The **Forms**, **Categories** and **Constants** need `allowFormDesign` the same way: without it they are read-only, and the server refuses to save, pull or push them. A role can also hide the forms, playbooks and workflows of other teams: see [Limited designers](#limited-designers). Only one person edits at a time: see [The designer lock](lock.html).
 
 ---
 
@@ -39,7 +39,7 @@ Each section edits one kind of file, kept locally or in a [repository](../reposi
 | **Workflows** | The [workflow](../workflows/) files |
 | **Execution environments** | The [execution environments](../rte/designer.html#build-it-in-the-designer) a builder builds, from 7.9.0 |
 
-Every section lists its files in a file explorer beside its editor and opens the first one; a section with no files yet says so.
+Every section lists its files in a file explorer beside its editor and opens the first one; a section with no files yet says so. From 7.10.0 the left menu counts each section's items while the designer is on.
 
 ---
 
@@ -52,9 +52,10 @@ From 7.9.0 every section's file explorer works the same way, with the same butto
 | **>** | Folds the explorer away, to give the editor the room; the same button brings it back |
 | **Collapse all** | Folds every folder, and unfolds them all again once they are all folded |
 | **Search** | The magnifying glass opens a box that filters the files by name |
-| **New folder**, **New file** | A folder or a file at the path you type. In Forms, Categories, Constants, Playbooks, Vars files and Workflows; in Playbooks and Workflows with several places (local files, repositories) the dialog also asks where it goes |
+| **New folder**, **New file** | A folder or a file at the path you type; in the Inventories inside the inventory selected, in the Execution environments a new definition. In the files sections with several places (local files, repositories) the dialog also asks where it goes |
+| **New inventory** | In the Inventories only: a new [local inventory](#local-inventories) |
 
-The file clicked is the one the editor opens, and a file is deleted with the red **×** on its row, after a question naming it. A folder is kept once a file is saved in it. A new file shows in the explorer at once and is written by **Save**; its red **×** or **Revert** drops it. A save over a file changed meanwhile, in another tab or by a pull, is refused: reload it first. The Inventories list each inventory with its `group_vars` and `host_vars` files, and the Execution environments each definition, with **New execution environment** in the header.
+The file clicked is the one the editor opens, and a file is deleted with the red **×** on its row, after a question naming it. A folder is kept once a file is saved in it. A new file shows in the explorer at once and is written by **Save**; its red **×** or **Revert** drops it. In the Forms, Categories and Constants a deleted file goes with the next **Save**; in the other sections it is deleted at once. A save over a file changed meanwhile, in another tab or by a pull, is refused: reload it first. The Inventories list each inventory with its `group_vars` and `host_vars` files, and the Execution environments each definition. In the Forms, a right click on a folder, a file or a form opens a menu to rename, duplicate, move, download or delete it, as far as it applies; a form can also be dragged to another file.
 
 The search box on the title line finds a text in the YAML that is open: it marks every place it appears. It works on the **YAML** tab, once the designer lock is yours.
 
@@ -66,7 +67,7 @@ Every section has the same three tabs, all on the same YAML: an edit in one show
 
 - **YAML** is the file as it is written.
 - **Visual** edits it with fields. Only the keys an edit touches change, so comments and the rest stay as written.
-- **Preview** shows what it does, and edits nothing.
+- **Preview** shows what it does, and edits nothing. In the Execution environments it is called **Files**.
 
 What the Visual and Preview tabs show, section by section:
 
@@ -79,6 +80,7 @@ What the Visual and Preview tabs show, section by section:
 | **Playbooks** | The plays: each play's name, hosts, **Become**, **Gather facts** and roles, and its tasks, each with its module and arguments | The playbook's outline: its plays, with their hosts, roles and tasks, and the playbooks it imports |
 | **Inventories** | The groups, their child groups, their hosts, and the variables each sets | The inventory as a tree, with its `group_vars` and `host_vars` |
 | **Workflows** | The workflow's graph, to [edit it](../workflows/designer.html) | A [dry run](../workflows/designer.html#trying-it-out): click a node to make it fail |
+| **Execution environments** | The definition's fields: base image, versions, collections, packages, registry and signing key | **Files**: the Dockerfile it builds from, and the files it copies |
 
 When the YAML cannot be read, the Visual and Preview tabs say why, with **Show in YAML** to open the YAML on the line.
 
@@ -96,11 +98,23 @@ From 7.9.0 every section has the same toolbar: the same action has the same icon
 | **Save** | Writes the edits; **Save (local)** in a section with a repository |
 | **Push** | Commits and pushes the repository, orange while saved changes wait for it. Content in no repository yet asks where it goes, see [Pushing local content](../repositories/designer.html#pushing-local-content) |
 | **Restore** | Puts back an earlier version, see [Restore an earlier version](#restore-an-earlier-version) |
-| **Add** | On the Visual tab: a field, a category, a constant, or a variable of the vars file open |
+| **Build** | In the Execution environments: builds the one open on a [builder](../rte/designer.html#build-it-in-the-designer), orange while it changed since its last good build |
+| **Add** | On the Visual tab: a field, a category, a constant, or a variable of the vars file open. The Categories and Constants have it on the YAML tab too, with **Edit** for all of them in a dialog |
 | **Reload** | One in every section. The Forms, Categories and Constants pull their repositories first when there are (**Load (repository)**), else are read again; the other sections read their files again |
+| **Changes since last save** | What the edits change, line by line |
+| **Download YAML** | The YAML open, as a file |
 | **Revert** | Back to the file as it was last saved |
 
-The YAML tab adds the text editor's buttons in every section, the Execution environments included: undo, redo, cut, copy, paste, format, find and replace, the changes since the last save, and **Download YAML**.
+The YAML tab adds the text editor's buttons in every section: undo, redo, cut, copy, paste, format, and find and replace. In the Execution environments it also adds buttons that set the architecture, the versions, the collections, the packages, the registry and the signing key.
+
+The Forms add buttons for the form open. For a subform only the settings, the field properties and the constants work:
+
+| Button | What it does |
+|---|---|
+| **Form settings**, **Field properties** | Open the **Visual** tab |
+| **Choose icon**, **Choose background**, **Form image** | The look of its tile on the Forms page |
+| **Assign categories**, **Assign roles** | Where it is listed, and who may use it |
+| **Insert constant** | Puts a constant's reference at the cursor |
 
 ---
 
@@ -119,7 +133,7 @@ From 7.9.0 every section has an **Import**, greyed out while the section cannot 
 
 ## Restore an earlier version
 
-From 7.9.0 every section can put back an earlier version of what is open, in one dialog.
+From 7.9.0 every section can put back an earlier version of what is open.
 
 | Section | The versions listed |
 |---|---|
@@ -127,7 +141,7 @@ From 7.9.0 every section can put back an earlier version of what is open, in one
 | **Execution environments** | The git history of the file holding the definition, each version showing that definition's entry |
 | **Forms**, **Categories**, **Constants** | The configuration backups, as before (only without a forms repository, or with the configuration in the database) |
 
-**Restore an earlier version** lists the versions, newest first. A version picked shows how it differs from the text open, under **What Restore changes**; **Restore** puts it in the editor, unsaved, so **Save** keeps it and **Revert** drops it. A version of an execution environment's file without its entry shows the whole file, and cannot be restored. The local snapshots are kept in a hidden folder of [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+The Forms, Categories and Constants restore a whole backup at once, with **Make a backup before restore** to keep what is there now. In the other sections **Restore an earlier version** lists the versions, newest first. A version picked shows how it differs from the text open, under **What Restore changes**; **Restore** puts it in the editor, unsaved, so **Save** keeps it and **Revert** drops it. A version of an execution environment's file without its entry shows the whole file, and cannot be restored. The local snapshots are kept in a hidden folder of [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -135,7 +149,7 @@ From 7.9.0 every section can put back an earlier version of what is open, in one
 
 From 7.9.0 **New inventory** makes the inventory in the local inventories folder first, so no repository is needed to start one. It asks the inventory's name first, checked as it is typed: letters, digits, dots, dashes and underscores, and no inventory of that name yet. The inventory is then a folder of [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) with its `inventory.yaml` and `group_vars/all.yaml`, and a form names it with `inventory:` as any other.
 
-Its **Push**, orange once it is saved, saves it in git: each inventories repository is one inventory, so it always goes into a new repository. The repositories' **New** dialog opens, named after the inventory and with the **Inventories** usage ticked; once the repository is cloned, the inventory moves into it and is pushed. This needs `allowInventoryDesign` and access to **Settings > Repositories**.
+Its **Push**, orange once it is saved, saves it in git: each inventories repository is one inventory, so it always goes into a new repository. Its dialog's **New repository** opens the repositories' **New** dialog, named after the inventory and with the **Inventories** usage ticked; once the repository is cloned, the inventory moves into it and is pushed. This needs `allowInventoryDesign` and access to **Settings > Connections > Repositories**.
 
 ---
 

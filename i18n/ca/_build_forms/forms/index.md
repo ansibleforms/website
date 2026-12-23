@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Tipus de formulari"
-nav_order: 3
+title: "Fitxers de formulari"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Tipus de formulari
+# Fitxers de formulari
 {: .no_toc }
 
 Defineix els formularis que omplen els teus usuaris
@@ -72,19 +72,21 @@ Un nom de formulari es pot definir més d'una vegada quan cada còpia és per a 
 # primer : les versions anteriors a la 7.9 carreguen aquesta còpia i ometen l'altra
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 i posteriors : aquesta còpia
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
 
 Les versions anteriors a la 7.9 no coneixen `appVersion` i rebutgen un formulari que el tingui. Per a elles, mantingueu una còpia **sense** `appVersion` i poseu-la **primer**, en un fitxer anterior o més amunt al mateix fitxer: la carreguen i ometen l'altra còpia com a duplicat.
 
-El Designer mostra cada còpia, amb el seu interval al costat del nom. Una còpia que no és per a la versió en execució no la valida aquesta, que no pot saber què accepta una altra versió: la podeu editar i desar, amb un avís que res no la comprova.
+El dissenyador mostra cada còpia, amb el seu interval al costat del nom. Una còpia que no és per a la versió en execució no la valida aquesta, que no pot saber què accepta una altra versió: la podeu editar i desar, amb un avís que res no la comprova.
 
 ---
 
@@ -94,7 +96,7 @@ El tipus d'un formulari decideix el tipus de [runner](../runners.html) on s'exec
 
 - `runner: <name>` al formulari tria pel nom un runner d'aquest tipus; sense això, la tasca s'executa al runner per defecte del tipus.
 - Un runner desactivat a **Connexions > Runners** fa fallar la tasca, tant si el formulari l'anomena com si és el per defecte. La tasca no recorre mai a un altre runner.
-- Quan un dels [rols](../repositories/roles.html#role-fields) de l'usuari inclou `runners`, la tasca només es pot executar en un runner que aquest rol inclogui, o es rebutja. Els rols sense la llista no la limiten, i un administrador no està mai limitat.
+- Quan un dels [rols](../repositories/roles/fields.html) de l'usuari inclou `runners`, la tasca només es pot executar en un runner que aquest rol inclogui, o es rebutja. Els rols sense la llista no la limiten, i un administrador no està mai limitat.
 
 ---
 
@@ -104,14 +106,10 @@ Les pàgines següents descriuen en detall les propietats dels formularis:
 
 | Pàgina | Què tracta |
 |---|---|
-| [Propietats comunes](common.html) | Propietats que s'apliquen a tots els tipus de formulari (`name`, `description`, `help`, `type`, `fields`) |
-| [Formularis d'Ansible](ansible.html) | Propietats específiques de `type: ansible` |
-| [Formularis d'AWX](awx.html) | Propietats específiques de `type: awx` |
-| [Formularis de Semaphore](semaphore.html) | Propietats específiques de `type: semaphore`, que executa una plantilla de Semaphore |
-| [Formularis de Rundeck](rundeck.html) | Propietats específiques de `type: rundeck`, que executa un job de Rundeck |
-| [Formularis de Jenkins](jenkins.html) | Propietats específiques de `type: jenkins`, que fa un build d'un job de Jenkins |
-| [Formularis multipas](multistep.html) | Propietats específiques de `type: multistep`, obsolet en favor de `workflow` |
-| [Formularis de workflow](workflow.html) | Propietats específiques de `type: workflow`, que executa un [workflow](../workflows/) |
+| [Tipus de formulari](../form-types.html) | Les propietats de cada tipus de formulari, des dels playbooks d'Ansible fins als workflows |
+| [Propietats comunes](common.html) | Propietats que s'apliquen a tots els tipus de formulari (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Categories](../repositories/categories.html) | Agrupar els formularis a la pàgina Formularis |
+| [Constants](../repositories/constants.html) | Valors que tots els formularis poden reutilitzar |
 | [Assistent](wizard.html) | Repartir les dades d'un formulari en diverses pàgines (funciona sobre qualsevol tipus de formulari executable) |
 | [Subformulari](subform.html) | Els subformularis només fan servir les propietats comunes |
 | [Punts d'aprovació](approval.html) | Aturar una tasca fins que s'aprovi (`approval`) |

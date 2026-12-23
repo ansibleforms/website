@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Powiadomienia o zadaniach
-nav_order: 3
+title: "Powiadomienia o zadaniach"
+nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
 ---
 
 # Powiadomienia o zadaniach
@@ -39,13 +39,15 @@ notifications:
 
 `recipients` to adresy e-mail: każdy dostaje mail. `channels` to nazwy [kanałów powiadomień](../notification-channels.html), które administrator dodał w **Połączenia > Powiadomienia**: Slack, Microsoft Teams, Telegram lub webhook, a każdy z nich dostaje krótką wiadomość z nazwą formularza, zadaniem i tym, co się stało, z linkiem do zadania. Formularz potrzebuje jednego z dwóch albo obu.
 
-W `channels` można też wskazać kanał pocztowy. Mail do `recipients` idzie wtedy przez ten serwer zamiast przez domyślny, co pasuje do formularza, którego maile muszą wychodzić przez określony przekaźnik.
+W `channels` można też wskazać kanał pocztowy. Mail do `recipients` idzie wtedy przez ten serwer zamiast przez domyślny, co pasuje do formularza, którego maile muszą wychodzić przez określony przekaźnik. Bez `recipients` kanał pocztowy niczego nie wysyła.
+
+Mail o zakończonym zadaniu zawiera wynik zadania; kanały czatu i webhooki dostają tylko krótką wiadomość.
 
 ---
 
 ## Kiedy jest wysyłane
 
-Kiedy, mówią dwie listy, a formularz potrzebuje co najmniej jednej z nich.
+Kiedy wysyłać, mówią dwie listy: `onStatus` dla tego, jak zadanie się kończy, `onEvent` dla tego, co dzieje się z nim po drodze. Bez `onStatus` wysyłane jest każde zakończenie, jak przy `any`, także wtedy, gdy formularz ustawia `onEvent`; pusta lista, `onStatus: []`, nie wysyła żadnego.
 
 `onStatus` działa, gdy zadanie się kończy:
 
@@ -78,7 +80,7 @@ notifications:
 
 ## Gdy wiadomość nie może wyjść
 
-Nazwa kanału, który nie istnieje, albo wyłączony kanał czatu lub webhook jest pomijany, a dziennik serwera to odnotowuje. Wyłączony kanał pocztowy nie jest pomijany: mail idzie zamiast tego przez domyślny kanał pocztowy, co dziennik również odnotowuje. Wiadomość, której nie da się wysłać, trafia do dziennika i nigdy nie powoduje niepowodzenia zadania.
+Nazwa kanału, który nie istnieje, albo wyłączony kanał czatu lub webhook jest pomijany, a dziennik serwera to odnotowuje. Wyłączony kanał pocztowy nie jest pomijany: mail idzie zamiast tego przez domyślny kanał pocztowy, co dziennik również odnotowuje. Żaden mail nie jest wysyłany, dopóki **Publiczny główny adres URL** (**System > Ogólne**, karta **Serwer**) jest pusty. Wiadomość, której nie da się wysłać, trafia do dziennika i nigdy nie powoduje niepowodzenia zadania.
 
 Maile są budowane z szablonów HTML, które możesz zastąpić własnymi: zobacz [Szablony maili](#mail-templates).
 
@@ -112,10 +114,10 @@ Atrybuty obiektu `notifications`:
       <td>
         <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / wymagane</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / unikalne</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -134,9 +136,9 @@ Atrybuty obiektu `notifications`:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (domyślnie)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -163,7 +165,7 @@ Przykładowe powiadomienia w YAML:
 {% for example in notifications_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}Definicja w YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

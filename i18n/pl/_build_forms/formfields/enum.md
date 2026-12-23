@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: Pola formularza
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "Pola"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Pole Enum
@@ -56,10 +56,10 @@ Właściwości dostępne dla pola `enum`, pogrupowane według przeznaczenia:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / wymagane</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / unikalne</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ Właściwości dostępne dla pola `enum`, pogrupowane według przeznaczenia:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (domyślnie)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ Właściwości dostępne dla pola `enum`, pogrupowane według przeznaczenia:
 
 ## Drzewa
 
-Wiersze mogą zawierać własne wiersze: grupa ze swoimi zadaniami, centrum danych z klastrami i ich hostami. Podaj klucz, który je przechowuje, w `childrenColumn`, a enum pokaże rozwijane drzewo, tak głębokie, jak sięgają dane. Z jedną kolumną wygląda jak drzewo, z kilkoma jak tabela, której wiersze się rozwijają.
+Od wersji 7.9.0 wiersze mogą zawierać własne wiersze: grupa ze swoimi zadaniami, centrum danych z klastrami i ich hostami. Podaj klucz, który je przechowuje, w `childrenColumn`, a enum pokaże rozwijane drzewo, tak głębokie, jak sięgają dane. Z jedną kolumną wygląda jak drzewo, z kilkoma jak tabela, której wiersze się rozwijają.
 
 ```yaml
 - name: groups
@@ -163,7 +163,7 @@ Wybranie wiersza nigdy nie wybiera jego dzieci. Gdy można wybrać kilka poziom�
 
 ## Szczegóły
 
-Wiersz może pokazać więcej niż swoje kolumny. `detailView` określa gdzie:
+Od wersji 7.9.0 wiersz może pokazać więcej niż swoje kolumny. `detailView` określa gdzie:
 
 - `row`: każdy wiersz dostaje na końcu ikonę informacji, a kliknięcie jej otwiera szczegóły wiersza pod nim.
 - `split`: wiersze po lewej, szczegóły ostatnio klikniętego wiersza po prawej. Dla enuma `sticky`; lista rozwijana pokazuje je jak przy `row`.
@@ -222,7 +222,7 @@ Przykładowe pola `enum` w YAML:
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}Definicja pola w YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

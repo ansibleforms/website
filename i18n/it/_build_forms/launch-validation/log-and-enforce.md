@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Log ed enforce
-parent: Validazione all'avvio
+title: "Log ed enforce"
+parent: "Validazione all'avvio"
 nav_order: 2
-translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
+translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 ---
 
 # Log ed enforce
@@ -24,14 +24,14 @@ Ogni avvio viene controllato, ma per l'utente non cambia nulla. Nel log viene sc
 - l'avvio **verrebbe rifiutato**, con il motivo (solo nomi dei campi e tipi di regola, mai valori):
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - le extravars inviate dal client **differiscono** da quelle costruite dal server, con le chiavi di primo livello che differiscono:
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 

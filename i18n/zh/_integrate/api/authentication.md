@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 身份验证
-parent: REST API
+title: "身份验证"
+parent: "REST API"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # 身份验证
@@ -56,7 +56,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-响应包含一对新的令牌，结构与登录时相同。刷新令牌只能使用一次：请保留新的刷新令牌以备下次刷新。
+响应包含一对新的令牌，格式与登录时相同。刷新令牌只能使用一次：请保存新的刷新令牌用于下一次刷新。从 7.2.0 起，如果紧接着第一次刷新用同一个令牌再次刷新（例如同时运行了两次的脚本），会返回 `409` 和代码 `refresh_token_replaced`：请使用另一次刷新获得的那一对令牌。
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }

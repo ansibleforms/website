@@ -27,7 +27,7 @@ A browser user notices this in only one case: the source's data changed between 
 
 Failing rows appear in `rowErrors` with their `index` (a `yaml` field has none) and in the log as `disks[1].size (maxValue)`.
 
-A launch may hold at most **500 rows** across all nesting levels, since each row runs its subform's queries.
+The server resolves at most **500 rows** per launch across all nesting levels, since each runs its subform's queries. Untouched and deleted rows do not count. A launch with more is refused.
 
 ---
 

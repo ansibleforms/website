@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Hulp krijgen
-nav_order: 3
-translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
+title: "Hulp krijgen"
+nav_order: 4
+translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
 ---
 
 # Hulp krijgen
@@ -21,8 +21,8 @@ Waar je een vraag stelt, een bug of een beveiligingsprobleem meldt, en een verbe
 De meeste antwoorden staan al ergens beschreven; even kijken bespaart vaak een rondje heen en weer:
 
 1. Doorzoek deze site met het zoekvak bovenaan elke pagina.
-2. Zoek de exacte foutmelding op in [Probleemoplossing](troubleshooting.html), en blader door de [FAQ](faq.html).
-3. Bekijk het serverlog (**Instellingen**, daarna **Serverlog**) en de pagina **Status**, die de meeste configuratieproblemen melden.
+2. Zoek de exacte foutmelding op in [Problemen oplossen](troubleshooting.html), en blader door de [FAQ](faq.html).
+3. Controleer **Instellingen > Logboeken > Serverlog** en **Instellingen > Systeem > Status**, die de meeste configuratieproblemen melden.
 4. Bekijk de [Changelog](changelog.html): het probleem kan in een nieuwere release al zijn opgelost.
 
 ---

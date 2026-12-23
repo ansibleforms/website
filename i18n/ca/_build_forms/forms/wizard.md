@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Assistent
-parent: "Tipus de formulari"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "Assistent"
+parent: "Fitxers de formulari"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # Assistent
@@ -24,16 +24,16 @@ Reparteix les dades d'un formulari en diverses pàgines amb Enrere i Següent
 
 ## Què és un assistent?
 
-Un **assistent** (`wizard`) converteix un sol formulari en una seqüència de pàgines. Cada pàgina es genera a partir d'un [`subform`](subform.html) i l'usuari hi navega amb els botons **Enrere** i **Següent**. La validació s'aplica pàgina per pàgina: l'usuari no pot avançar fins que el pas actual sigui vàlid, tret que el pas estigui marcat com a `optional`.
+Un **assistent** (wizard) converteix un sol formulari en una seqüència de pàgines. Cada pàgina es genera a partir d'un [`subform`](subform.html) i l'usuari hi navega amb els botons **Enrere** i **Següent**. La validació s'aplica pàgina per pàgina: **Següent** només avança quan el pas actual és vàlid. Un pas marcat com a `optional` també té un botó **Omet**: un pas omès no envia cap valor.
 
 Al final de cada assistent s'hi afegeix automàticament una **pàgina de revisió** de només lectura. Mostra cada pas amb els valors recollits perquè l'usuari els pugui confirmar abans d'enviar. La pàgina de revisió **no** es declara en YAML; el seu títol surt de l'idioma actiu.
 
 En enviar, els **valors recollits de tots els passos es fusionen en un sol conjunt d'extravars** i s'envien al playbook, la plantilla o el workflow subjacent, exactament com si l'usuari hagués omplert un únic formulari gran.
 
-Un formulari amb un `wizard` no necessita `fields` propis, però no pot definir `enableForChat`, i un `subform` no pot tenir un `wizard` propi. La [validació del llançament](../launch-validation/rolling-it-out.html#wizard-forms) comprova el llançament d'un assistent pas a pas.
+Un formulari amb un `wizard` no necessita `fields` propis, i un `subform` no pot tenir un `wizard` propi. El servidor MCP també el pot llançar des de la 7.4.0, i l'[assistent de xat](../chat/) des de la 7.4.1. La [validació del llançament](../launch-validation/rolling-it-out.html#wizard-forms) comprova el llançament d'un assistent pas a pas.
 
 {: .note }
-> Per saber en què es diferencia un `wizard` d'un workflow, i com es combinen, consulta l'entrada de les PMF [Quina diferència hi ha entre un assistent i un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
+> Per saber en què es diferencia un `wizard` d'un workflow, i com es combinen, consulta l'entrada de les PMF [Quina diferència hi ha entre un wizard i un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
 
 ---
 
@@ -53,7 +53,7 @@ Un assistent s'activa amb una única propietat a nivell de formulari:
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">afegit a la versió {{ wizard_prop.version }}</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ Un assistent s'activa amb una única propietat a nivell de formulari:
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatori</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / únic</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">afegit a la versió {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ Un assistent s'activa amb una única propietat a nivell de formulari:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (per defecte)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -195,7 +195,7 @@ Un assistent s'activa amb una única propietat a nivell de formulari:
 
 Un assistent es pot posar per sobre d'un formulari de [workflow](workflow.html). Quan el `defaultModel` de cada pas de l'assistent coincideix amb l'[`extra_vars_key`](../workflows/file.html#ansibleforms-own-keys) del node corresponent del workflow, cada playbook o plantilla rep només els valors de la seva pròpia pàgina de l'assistent.
 
-Les PMF contenen un exemple complet i l'estructura de les extravars fusionades: [Quina diferència hi ha entre un assistent i un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow) (secció *Combinat (assistent per sobre d'un workflow)*).
+Les PMF contenen un exemple complet i l'estructura de les extravars fusionades: [Quina diferència hi ha entre un wizard i un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow) (secció *Combinat (assistent per sobre d'un workflow)*).
 
 Un assistent en un formulari [`multistep`](multistep.html), que està obsolet, funciona de la mateixa manera, amb la [`key`](multistep.html#step_key) del pas en lloc d'`extra_vars_key`.
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: フォームフィールド
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "フィールド"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Enum フィールド
@@ -56,10 +56,10 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / 必須</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 一意</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">バージョン {{ var.version }} で追加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (既定)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} (既定)</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 ## ツリー
 
-行は自分の行を含むことができます。ジョブを持つグループ、クラスターとそのホストを持つデータセンターなどです。それらを含むキーを `childrenColumn` に指定すると、enum はデータの深さまで展開できるツリーを表示します。列が 1 つならツリーのように、複数なら行が展開する表のように見えます。
+7.9.0 からは、行は自分の行を含むことができます。ジョブを持つグループ、クラスターとそのホストを持つデータセンターなどです。それらを含むキーを `childrenColumn` に指定すると、enum はデータの深さまで展開できるツリーを表示します。列が 1 つならツリーのように、複数なら行が展開する表のように見えます。
 
 ```yaml
 - name: groups
@@ -132,16 +132,16 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 ```
 
 - 矢印で行を展開・折りたたみます。行は最初は折りたたまれています。
-- 列はすべての階層の行の列です。ジョブはグループにない列を表示できます。`columns` は引き続き列を選び、並べます。
+- 列はすべての階層の行の列です。ジョブはグループにない列を表示できます。 `columns` は引き続き列を選び、並べます。
 - 検索ボックスに入力すると、一致する行が、その上の行を展開した状態で表示されます。
 - 列見出しは各階層を個別に並べ替えます。子は親の下に残ります。
 - 選択した行は子を含めてそのまま送信されます。一部だけを送るには `valueColumn` または `model` を使います。
 
-行は通常、式やクエリから来ます。各行が同じキーの下に子を持っていれば、`jq` で形を整えられます。
+行は通常、式やクエリから来ます。各行が同じキーの下に子を持っていれば、 `jq` で形を整えられます。
 
 ### 選択できる階層
 
-`selectableLevels` はユーザーが選択できる階層を列挙します。`0` が最上位、`1` がその子、`2` がさらにその子です。既定は `[0]` です。ほかの階層の行は薄く表示され、クリックしても展開・折りたたみだけが行われます。
+`selectableLevels` はユーザーが選択できる階層を列挙します。 `0` が最上位、 `1` がその子、 `2` がさらにその子です。既定は `[0]` です。ほかの階層の行は薄く表示され、クリックしても展開・折りたたみだけが行われます。
 
 ```yaml
 - name: jobs
@@ -163,12 +163,12 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 ## 詳細
 
-行は列以上の情報を表示できます。`detailView` で表示場所を決めます。
+7.9.0 からは、行は列以上の情報を表示できます。 `detailView` で表示場所を決めます。
 
 - `row`: 各行の末尾に情報アイコンが付き、クリックするとその行の下に詳細が開きます。
-- `split`: 左に行、右に最後にクリックした行の詳細を表示します。`sticky` の enum 向けで、ドロップダウンでは `row` と同じように表示されます。
+- `split`: 左に行、右に最後にクリックした行の詳細を表示します。 `sticky` の enum 向けで、ドロップダウンでは `row` と同じように表示されます。
 
-ほかに何も指定しなければ、詳細は行を横に倒したもの、つまり各列とその値です。オブジェクトのリストを持つ列は小さな表として表示されるので、グループはそのジョブを表示します。`detailColumns` で列を選び、並べます。
+ほかに何も指定しなければ、詳細は行を横に倒したもの、つまり各列とその値です。オブジェクトのリストを持つ列は小さな表として表示されるので、グループはそのジョブを表示します。 `detailColumns` で列を選び、並べます。
 
 ```yaml
 - name: groups
@@ -183,7 +183,7 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 ### テンプレート
 
-`detailTemplate` は詳細を markdown で記述します (html も使えます)。`$(column)` は行の値で埋められます。パスでさらに深くたどれ (`$(owner.name)` や `$(disks[0].dev)`)、行がオブジェクトでないときは `$(.)` が行そのものです。
+`detailTemplate` は詳細を markdown で記述します (html も使えます)。 `$(column)` は行の値で埋められます。パスでさらに深くたどれ (`$(owner.name)` や `$(disks[0].dev)`)、行がオブジェクトでないときは `$(.)` が行そのものです。
 
 ```yaml
 - name: servers
@@ -206,7 +206,7 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 行の値はエンコードされ、結果はサニタイズされます。データが html になることはなく、テンプレートは安全なものだけを残します (スクリプトやイベントハンドラーは残りません)。
 
-ツリーと詳細は組み合わせられます。`childrenColumn` と `detailView` を使うと、どの階層のどの行にも詳細があります。
+ツリーと詳細は組み合わせられます。 `childrenColumn` と `detailView` を使うと、どの階層のどの行にも詳細があります。
 
 ---
 
@@ -222,7 +222,7 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}YAML でのフィールド定義です。{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

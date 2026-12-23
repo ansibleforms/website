@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Przesyłanie plików
-parent: Weryfikacja uruchomienia
+title: "Przesyłanie plików"
+parent: "Weryfikacja uruchomienia"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # Przesyłanie plików
@@ -27,6 +27,8 @@ Plik jest przesyłany przed uruchomieniem formularza, w dwóch krokach:
 
 1. Przeglądarka przesyła plik przez `POST /api/v2/job/upload`. Serwer zapisuje go w `UPLOAD_PATH`.
 2. Żądanie uruchomienia opisuje ten przesłany plik w swojej części `files`.
+
+Przesyłanie wymaga [opcji roli](../repositories/role-options.html) `allowFileUploads`, włączonej, chyba że jakaś rola ją wyłącza.
 
 Weryfikacja uruchomienia porównuje następnie opis z dyskiem:
 

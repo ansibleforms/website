@@ -31,10 +31,10 @@ The MCP server offers up to 15 tools. Six are offered to every user; the others 
 | `list_schedules` | The schedules the user may see: all of them with `allowScheduledJobs`, else the runs they planned. | `allowPlannedJobs` or `allowScheduledJobs` |
 | `get_schedule` | One schedule, with its extra vars (secret-looking ones masked) and the output of its last run. | `allowPlannedJobs` or `allowScheduledJobs` |
 | `delete_schedule` | Cancels a planned run or deletes a schedule the user may see. | `allowPlannedJobs` or `allowScheduledJobs` |
-| `list_stored_jobs` | The [stored jobs](../jobs/stored-jobs.html) the user may see, without their values. | `allowStoredJobs` |
+| `list_stored_jobs` | The [stored jobs](../jobs/stored-jobs.html) the user may see, shared ones included, without their values. | `allowStoredJobs` |
 | `get_stored_job` | One stored job with its values, by `id`, or by `form` and `name` among the user's own. | `allowStoredJobs` |
 | `store_job` | Saves values of a form under a name, as **Store** on the form does. | `allowStoredJobs` |
-| `delete_stored_job` | Deletes a stored job the user may see. | `allowStoredJobs` |
+| `delete_stored_job` | Deletes one of the user's own stored jobs; with `showSettings`, anyone's. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` and `plan_job` take `verbose: true` to run the job in verbose mode, which needs the `allowVerboseMode` role option. With [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) the tools that launch, plan or change (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` and `delete_stored_job`) are not offered.
 
@@ -57,13 +57,23 @@ For the whole form, `missing` and `invalid` list what still needs fixing; `launc
 
 Validation is the browser's own code, shared with [launch validation](../launch-validation). Hidden fields are not validated, and an empty optional field is valid.
 
+### Wizard forms
+
+From 7.4.0 a [wizard form](../forms/wizard.html) can be filled in and launched too, step by step as the browser walks it:
+
+- `get_form` lists its `steps` in order, each with its `name`, whether it is `optional`, its `when` and its fields.
+- `values` holds the values per step: `{ "<step>": { "<field>": "value" } }`. Fields and errors come back named `<step>.<field>`.
+- `skipped` leaves out optional steps: `{ "<step>": true }`. A step that is not skipped must be complete.
+
+`resolve_field`, `launch_job`, `plan_job` and `store_job` take both; `relaunch_job` takes the `values` to change, per step.
+
 ---
 
 ## Schedules and planned runs
 
-`plan_job` takes the same `form`, `values` and `expectedPayloadHash` as `launch_job`, with a `name` for the run and `run_at`, an ISO 8601 time with its offset or `Z` (`2026-10-15T22:00:00+02:00`); a time without a zone is refused. The values are resolved and validated now, and checked again when the run fires, as for a [planned run](../jobs/schedules.html#planned-runs) in the browser. The answer gives the run time in UTC and on the app's clock.
+`plan_job` takes the same `form`, `values` and `expectedPayloadHash` as `launch_job`, with a `name` for the run and `run_at`, an ISO 8601 time with its offset or `Z` (`2026-10-15T22:00:00+02:00`); a time without a zone is refused. The values are resolved and validated now, and checked again when the run fires, as for a [planned run](../jobs/schedules/planned-runs.html) in the browser. The answer gives the run time in UTC and on the app's clock.
 
-`create_schedule` takes a `form`, a `name`, exactly one timing, and the `extraVars` the job gets. The timing is `cron` (five fields, such as `0 22 * * 1-5`), `rrule` (a [recurrence rule](../jobs/schedules.html#recurrence-rules) on one line) or `one_time_run` (the moment of its one run, an ISO 8601 time with its offset or `Z`); `run_at`, its name before 7.8.0, is deprecated and removed in 8. Since 7.8.0 it also takes the schedule's [end](../jobs/schedules.html#the-end-of-a-schedule): `ends` (`never`, `date` or `count`), `end_at`, `end_count` and `end_action` (`disable` or `remove`), or `remove_after_run` for a one-time schedule. Such a schedule runs as the `Schedule Service`, without the form's validation; to run a form once as the user, use `plan_job`. Schedule names are unique.
+`create_schedule` takes a `form`, a `name`, exactly one timing, and the `extraVars` the job gets. The timing is `cron` (five fields, such as `0 22 * * 1-5`), `rrule` (a [recurrence rule](../jobs/schedules/timing.html#recurrence-rules) on one line) or `one_time_run` (the moment of its one run, an ISO 8601 time with its offset or `Z`); `run_at`, its name before 7.8.0, is deprecated and removed in 8. Since 7.8.0 it also takes the schedule's [end](../jobs/schedules/timing.html#the-end-of-a-schedule): `ends` (`never`, `date` or `count`), `end_at`, `end_count` and `end_action` (`disable` or `remove`), or `remove_after_run` for a one-time schedule. Such a schedule runs as the `Schedule Service`, without the form's validation; to run a form once as the user, use `plan_job`. Schedule names are unique.
 
 ---
 
@@ -71,9 +81,9 @@ Validation is the browser's own code, shared with [launch validation](../launch-
 
 A stored job is a form's values saved under a name; the tools work on the same stored jobs as the browser.
 
-`list_stored_jobs` lists the user's own stored jobs, or everyone's for a user with `showSettings`, with their name, description, form, creation and expiry, and from 7.7.0 its last use (`lastUsedAt`) and its days unused before it is removed. One marked `usable` (the user's own, of a form they may launch) can be passed as `storedJob` (`{ "id": 7 }`, or `{ "name": "..." }` among the user's own of that form) to `resolve_field`, `launch_job` or `plan_job`: its values are the starting point and `values` are laid over them. Password fields are not stored, so supply them in `values`. `launch_job` and `plan_job` from a stored job need the `expectedPayloadHash` that `resolve_field` returned for it, and `resolve_field` refuses `storedJob` together with `subform`.
+`list_stored_jobs` lists the user's own stored jobs and, from 7.5.0, the ones shared with them, or everyone's for a user with `showSettings`, with their name, description, form, creation and expiry, and from 7.7.0 its last use (`lastUsedAt`) and its days unused before it is removed. One marked `usable` (the user's own or a shared one, of a form they may launch) can be passed as `storedJob` (`{ "id": 7 }`, or `{ "name": "..." }` among the user's own of that form) to `resolve_field`, `launch_job` or `plan_job`: its values are the starting point and `values` are laid over them. Password fields are not stored, so supply them in `values`. `launch_job` and `plan_job` from a stored job need the `expectedPayloadHash` that `resolve_field` returned for it, and `resolve_field` refuses `storedJob` together with `subform`.
 
-`store_job` takes the `form`, a `name` unique among the user's stored jobs of that form, the `values`, and optionally a `description`, an `expires_at` (ISO 8601 with its offset or `Z`) and, from 7.7.0, `unused_days` (at most `STORED_JOB_UNUSED_DAYS` when it is set). Its answer says which password fields were left out. A `launch_job` or `plan_job` with a stored job counts as a [use](../jobs/stored-jobs.html#last-used-and-runs) of it.
+`store_job` takes the `form`, a `name` unique among the user's stored jobs of that form, the `values`, and optionally a `description`, an `expires_at` (ISO 8601 with its offset or `Z`) and, from 7.7.0, `unused_days` (at most `STORED_JOB_UNUSED_DAYS` when it is set). Its answer says which password fields were left out. A `launch_job` or `plan_job` with a stored job counts as a [use](../jobs/stored-jobs/runs.html) of it.
 
 ---
 
@@ -107,7 +117,7 @@ Without `values`, it is a relaunch **as the job ran**: its stored extravars are 
 
 **Passwords are never stored with the field values**, so a relaunch that goes through the check is refused when the form shows a password field, at the top level or in a list row (`unsupported`, with the `passwordFields`). A password field hidden by its dependencies does not block the relaunch. See [Launch validation](../launch-validation).
 
-Call it with `preview: true` first: it returns `modeledExtravars` (passwords masked), `credentials` and a `payloadHash` without launching. Confirm them with the user, then call it again with `expectedPayloadHash`. The same permissions as a relaunch in the browser apply: the form must allow relaunch and your roles need the `allowJobRelaunch` option. A job without stored form data (launched before relaunch existed) and a wizard form cannot be relaunched with changes.
+Call it with `preview: true` first: it returns `modeledExtravars` (passwords masked), `credentials` and a `payloadHash` without launching. Confirm them with the user, then call it again with `expectedPayloadHash`. The same permissions as a relaunch in the browser apply: the form must allow relaunch and your roles need the `allowJobRelaunch` option. A job without stored form data (launched before relaunch existed, or by a schedule) cannot be relaunched with changes, nor can a wizard job that did not store its steps (launched before version 7).
 
 The REST API offers the same through `POST /api/v2/job/{id}/relaunch` with the body `{ "values": { ... } }`; without a body, it replays the job as it ran.
 
@@ -119,11 +129,12 @@ A refused call is a tool error whose structured content carries a `code` and the
 
 | Code | When |
 |---|---|
-| `form_incomplete` | `launch_job` or `relaunch_job` on a form that is not complete, with `missing`, `invalid`, `waiting`, `validationErrors` and `rowErrors` |
+| `form_incomplete` | `launch_job`, `plan_job` or `relaunch_job` on a form that is not complete, with `missing`, `invalid`, `waiting`, `validationErrors` and `rowErrors` |
 | `payload_mismatch` | the payload differs from `expectedPayloadHash`, with both hashes |
 | `access_denied` | the user's roles do not grant the form, job, schedule or stored job, or verbose mode, or the server is read only |
-| `not_found` | no such form, subform or job |
-| `unsupported` | a wizard form, a subform on its own, a file field, or a `relaunch_job` that would need a shown password field |
+| `not_found` | no such form, subform, job, schedule or stored job, or one the user may not see |
+| `conflict` | the name of a schedule or a stored job is taken already |
+| `unsupported` | a subform on its own, a file field, or a `relaunch_job` that would need a shown password field or the steps of a wizard job that did not store them |
 | `no_form_data` | `relaunch_job` with changes for a job that stored no form values, such as one a schedule launched; relaunch it without changes instead |
 | `invalid_request` | a request the server refuses as malformed |
 | `internal_error` | anything else |

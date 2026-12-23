@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Checkbox
-parent: Formfields
-nav_order: 8
+parent: Fields
+nav_order: 6
 ---
 
 # Checkbox Formfield
@@ -82,9 +82,9 @@ The properties available to a `checkbox` field, grouped by purpose:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (default)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

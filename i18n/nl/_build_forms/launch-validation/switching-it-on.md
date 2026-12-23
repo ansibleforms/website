@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Inschakelen
-parent: Launch-validatie
+title: "Inschakelen"
+parent: "Launch-validatie"
 nav_order: 1
 translated_from: e4bc6c9d0710c98a7e8e9382e2983463b20a915b
 ---
@@ -53,7 +53,7 @@ Een formulier kan zijn eigen niveau instellen:
       required: true
 ```
 
-Gebruik deze instelling op een instantie die op `off` of `log` draait, voor een formulier waarvan je weet dat het via REST wordt gestart: dat formulier wordt afgedwongen, de rest van de instantie niet. Het kan ook in de ontwerper worden ingesteld, in de formulierinstellingen.
+Gebruik deze instelling op een instantie die op `off` of `log` draait, voor een formulier waarvan je weet dat het via REST wordt gestart: dat formulier wordt afgedwongen, de rest van de instantie niet. Het kan ook in de designer worden ingesteld, in de formulierinstellingen.
 
 **Een formulier kan strenger worden gemaakt dan de instantie, nooit soepeler.** Staat `LAUNCH_VALIDATION` op `enforce`, dan heeft `launchValidation: off` van een formulier geen effect: een formulier kan de beslissing van een beheerder niet terzijde schuiven.
 

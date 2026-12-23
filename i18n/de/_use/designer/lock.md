@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Die Designer-Sperre
-parent: Designer
+title: "Die Designer-Sperre"
+parent: "Designer"
 nav_order: 1
-translated_from: 72a8b20b9a9b7c182eec3cdc4a6e6115cd0155b7
+translated_from: 0c60ee1918a9ec6867389455e61eabe0bd2240a4
 ---
 
 # Die Designer-Sperre
@@ -19,7 +19,7 @@ Es bearbeitet immer nur eine Person gleichzeitig
 
 ## Die Sperre übernehmen
 
-Der Designer ist aus, bis Sie ihn mit dem Schalter oben rechts im Designer einschalten. Das Einschalten übernimmt die Sperre: Ab dann sind Sie der Einzige, der speichern kann, bis Sie ihn wieder ausschalten.
+Der Designer ist aus, bis Sie ihn mit **Designer starten** einschalten, dem Schalter oben rechts im Designer. Das Einschalten übernimmt die Sperre: Ab dann können nur Sie speichern, bis Sie ihn wieder ausschalten. Es pullt zuerst die Formular-Repositories, damit Sie deren neuesten Stand bearbeiten, und der Schalter zeigt dann **Von mir gesperrt**. Beim Ausschalten mit ungespeicherten Änderungen werden Sie gefragt, was damit geschehen soll.
 
 Ohne die Sperre zeigt der Designer **Designer ist nicht aktiv**, und es lässt sich nichts bearbeiten.
 
@@ -29,7 +29,7 @@ Speichervorgänge überschneiden sich nie: Ab 7.3.0 wird, solange ein Speichern,
 
 ## Wenn jemand anderes sie hat
 
-Solange ein anderer Benutzer die Sperre hält, zeigt der Designer **Der Designer wird von** diesem Benutzer **verwendet**, und sonst nichts: keine Bereiche, keine Dateien.
+Solange ein anderer Benutzer die Sperre hält, zeigt der Designer **Der Designer wird von … verwendet** mit dem Namen dieses Benutzers, und sonst nichts: keine Dateien, und die Bereiche im linken Menü sind ausgegraut.
 
 Der Schalter erscheint eingeschaltet, aber ausgegraut, mit **Gesperrt von** und dem Namen des Benutzers daneben. Sie können die Sperre übernehmen, sobald dieser den Designer ausschaltet. Jeder geöffnete Designer sieht sofort, wenn die Sperre übernommen oder freigegeben wird, ohne Neuladen.
 

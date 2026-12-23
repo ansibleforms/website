@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ツール
-parent: MCP サーバー
+title: "ツール"
+parent: "MCP サーバー"
 nav_order: 2
-translated_from: ede985c116078e770153ddcdd251d405c9df4530
+translated_from: 8fcae659af1cde4758c465a11f53328555477ece
 ---
 
 # ツール
@@ -17,7 +17,7 @@ translated_from: ede985c116078e770153ddcdd251d405c9df4530
 
 ---
 
-MCP サーバーは最大 15 個のツールを提供します。6 個はすべてのユーザーに提供され、残りはユーザーのロールのオプションに従います。そのため、オプションを持たないユーザーには、そのツールはまったく提供されません。
+MCP サーバーは最大 15 個のツールを提供します。6 個はすべてのユーザーに提供され、残りはユーザーのロールオプションに従います。そのため、オプションを持たないユーザーには、そのツールはまったく提供されません。
 
 | ツール | 内容 | 提供される条件 |
 |---|---|---|
@@ -31,13 +31,13 @@ MCP サーバーは最大 15 個のツールを提供します。6 個はすべ�
 | `create_schedule` | **ジョブ > スケジュール済み** と同じく、繰り返し（ `cron` または `rrule` ）または 1 回限り（ `one_time_run` ）のスケジュールを作成します。 | `allowScheduledJobs` |
 | `list_schedules` | ユーザーが見られるスケジュール。 `allowScheduledJobs` があればすべて、なければ自分が計画した実行です。 | `allowPlannedJobs` または `allowScheduledJobs` |
 | `get_schedule` | 1 つのスケジュールを、その追加変数（シークレットらしきものはマスク）と最後の実行の出力とともに返します。 | `allowPlannedJobs` または `allowScheduledJobs` |
-| `delete_schedule` | ユーザーが見られる計画済みの実行を取り消すか、スケジュールを削除します。 | `allowPlannedJobs` または `allowScheduledJobs` |
-| `list_stored_jobs` | ユーザーが見られる [保存済みジョブ](../jobs/stored-jobs.html) 。値は含みません。 | `allowStoredJobs` |
+| `delete_schedule` | ユーザーが見られる予定された実行を取り消すか、スケジュールを削除します。 | `allowPlannedJobs` または `allowScheduledJobs` |
+| `list_stored_jobs` | 共有されたものを含む、ユーザーが見られる [保存済みジョブ](../jobs/stored-jobs.html) 。値は含みません。 | `allowStoredJobs` |
 | `get_stored_job` | 1 つの保存済みジョブをその値とともに返します。 `id` 、またはユーザー自身のものの中から `form` と `name` で指定します。 | `allowStoredJobs` |
 | `store_job` | フォームの **データを保存** と同じく、フォームの値を名前を付けて保存します。 | `allowStoredJobs` |
-| `delete_stored_job` | ユーザーが見られる保存済みジョブを削除します。 | `allowStoredJobs` |
+| `delete_stored_job` | ユーザー自身の保存済みジョブを一つ削除します。 `showSettings` があれば、誰のものでも削除できます。 | `allowStoredJobs` |
 
-`launch_job` 、 `relaunch_job` 、 `plan_job` は、 `verbose: true` を指定するとジョブを詳細モードで実行します。これにはロールのオプション `allowVerboseMode` が必要です。 [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) を指定すると、起動、計画、変更を行うツール（ `launch_job` 、 `relaunch_job` 、 `plan_job` 、 `create_schedule` 、 `delete_schedule` 、 `store_job` 、 `delete_stored_job` ）は提供されません。
+`launch_job` 、 `relaunch_job` 、 `plan_job` は、 `verbose: true` を指定するとジョブを詳細モードで実行します。これにはロールオプション `allowVerboseMode` が必要です。 [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) を指定すると、起動、計画、変更を行うツール（ `launch_job` 、 `relaunch_job` 、 `plan_job` 、 `create_schedule` 、 `delete_schedule` 、 `store_job` 、 `delete_stored_job` ）は提供されません。
 
 任意の式、クエリ、プレイブック、extravars を実行するツールはありません。式とクエリは、常にフォームが定義するとおりにだけ実行されます。
 
@@ -58,13 +58,23 @@ MCP サーバーは最大 15 個のツールを提供します。6 個はすべ�
 
 検証はブラウザー自身のコードで、 [起動時の検証](../launch-validation) と共有されています。非表示のフィールドは検証されず、空の任意フィールドは有効です。
 
+### ウィザードフォーム
+
+7.4.0 からは、 [ウィザードフォーム](../forms/wizard.html) も、ブラウザーでの進み方と同じようにステップごとに入力して起動できます。
+
+- `get_form` は `steps` を順番に一覧表示します。それぞれに `name` 、 `optional` かどうか、 `when` 、フィールドが含まれます。
+- `values` にはステップごとの値を `{ "<step>": { "<field>": "value" } }` のように入れます。フィールドとエラーは `<step>.<field>` という名前で返されます。
+- `skipped` は任意のステップを省きます： `{ "<step>": true }` 。スキップしないステップは完成している必要があります。
+
+`resolve_field` 、 `launch_job` 、 `plan_job` 、 `store_job` は両方を受け付けます。 `relaunch_job` は、変更する `values` をステップごとに受け付けます。
+
 ---
 
-## スケジュールと計画済みの実行
+## スケジュールと予定された実行
 
-`plan_job` は `launch_job` と同じ `form` 、 `values` 、 `expectedPayloadHash` に加えて、実行の `name` と `run_at` を受け取ります。 `run_at` はオフセットまたは `Z` 付きの ISO 8601 の時刻（ `2026-10-15T22:00:00+02:00` ）です。タイムゾーンのない時刻は拒否されます。値はこの時点で解決・検証され、ブラウザーでの [計画済みの実行](../jobs/schedules.html#planned-runs) と同じく、実行時にもう一度チェックされます。応答では、実行時刻を UTC とアプリの時計の両方で示します。
+`plan_job` は `launch_job` と同じ `form` 、 `values` 、 `expectedPayloadHash` に加えて、実行の `name` と `run_at` を受け取ります。 `run_at` はオフセットまたは `Z` 付きの ISO 8601 の時刻（ `2026-10-15T22:00:00+02:00` ）です。タイムゾーンのない時刻は拒否されます。値はこの時点で解決・検証され、ブラウザーでの [予定された実行](../jobs/schedules/planned-runs.html) と同じく、実行時にもう一度チェックされます。応答では、実行時刻を UTC とアプリの時計の両方で示します。
 
-`create_schedule` は `form` 、 `name` 、ちょうど 1 つのタイミング、そしてジョブが受け取る `extraVars` を受け取ります。タイミングは `cron` （ `0 22 * * 1-5` のような 5 つのフィールド）、 `rrule` （1 行の [繰り返しルール](../jobs/schedules.html#recurrence-rules) ）、または `one_time_run` （1 回の実行の時刻。オフセットまたは `Z` 付きの ISO 8601 の時刻）です。7.8.0 より前の名前である `run_at` は非推奨で、8 で削除されます。7.8.0 以降はスケジュールの [終了](../jobs/schedules.html#the-end-of-a-schedule) も受け取ります: `ends` （ `never` 、 `date` 、 `count` ）、 `end_at` 、 `end_count` 、 `end_action` （ `disable` または `remove` ）、または 1 回限りのスケジュールの場合は `remove_after_run` です。このようなスケジュールは、フォームの検証なしで `Schedule Service` として実行されます。フォームをユーザーとして 1 回実行するには、 `plan_job` を使ってください。スケジュール名は一意です。
+`create_schedule` は `form` 、 `name` 、ちょうど 1 つのタイミング、そしてジョブが受け取る `extraVars` を受け取ります。タイミングは `cron` （ `0 22 * * 1-5` のような 5 つのフィールド）、 `rrule` （1 行の [繰り返しルール](../jobs/schedules/timing.html#recurrence-rules) ）、または `one_time_run` （1 回の実行の時刻。オフセットまたは `Z` 付きの ISO 8601 の時刻）です。7.8.0 より前の名前である `run_at` は非推奨で、8 で削除されます。7.8.0 以降はスケジュールの [終了](../jobs/schedules/timing.html#the-end-of-a-schedule) も受け取ります: `ends` （ `never` 、 `date` 、 `count` ）、 `end_at` 、 `end_count` 、 `end_action` （ `disable` または `remove` ）、または 1 回限りのスケジュールの場合は `remove_after_run` です。このようなスケジュールは、フォームの検証なしで `Schedule Service` として実行されます。フォームをユーザーとして 1 回実行するには、 `plan_job` を使ってください。スケジュール名は一意です。
 
 ---
 
@@ -72,9 +82,9 @@ MCP サーバーは最大 15 個のツールを提供します。6 個はすべ�
 
 保存済みジョブは、フォームの値を名前を付けて保存したものです。ツールはブラウザーと同じ保存済みジョブを扱います。
 
-`list_stored_jobs` は、ユーザー自身の保存済みジョブを、 `showSettings` を持つユーザーにはすべての人の保存済みジョブを、名前、説明、フォーム、作成日時、有効期限、そして 7.7.0 からは最終使用日時 ( `lastUsedAt` ) と削除までの未使用日数とともに一覧表示します。 `usable` と表示されたもの（ユーザー自身のもので、起動できるフォームのもの）は、 `storedJob` （ `{ "id": 7 }` 、またはそのフォームのユーザー自身のものの中から `{ "name": "..." }` ）として `resolve_field` 、 `launch_job` 、 `plan_job` に渡せます。その値が出発点になり、 `values` がその上に重ねられます。パスワードフィールドは保存されないため、 `values` で指定してください。保存済みジョブからの `launch_job` と `plan_job` には、 `resolve_field` がそれに対して返した `expectedPayloadHash` が必要です。また、 `resolve_field` は `storedJob` と `subform` を一緒に指定すると拒否します。
+`list_stored_jobs` は、ユーザー自身の保存済みジョブと、7.5.0 からはそのユーザーに共有されたものを、 `showSettings` を持つユーザーにはすべての人の保存済みジョブを、名前、説明、フォーム、作成日時、有効期限、そして 7.7.0 からは最終使用日時（ `lastUsedAt` ）と削除までの未使用日数とともに一覧表示します。 `usable` と表示されたもの（ユーザー自身のもの、または共有されたもので、起動できるフォームのもの）は、 `storedJob` （ `{ "id": 7 }` 、またはそのフォームのユーザー自身のものの中から `{ "name": "..." }` ）として `resolve_field` 、 `launch_job` 、 `plan_job` に渡せます。その値が出発点になり、 `values` がその上に重ねられます。パスワードフィールドは保存されないため、 `values` で指定してください。保存済みジョブからの `launch_job` と `plan_job` には、 `resolve_field` がそれに対して返した `expectedPayloadHash` が必要です。また、 `resolve_field` は `storedJob` と `subform` を一緒に指定すると拒否します。
 
-`store_job` は `form` 、そのフォームのユーザーの保存済みジョブの中で一意な `name` 、 `values` 、そして省略可能な `description` 、 `expires_at` （オフセットまたは `Z` 付きの ISO 8601）、そして 7.7.0 からは `unused_days` （ `STORED_JOB_UNUSED_DAYS` が設定されている場合はその値以下）を受け取ります。応答では、どのパスワードフィールドが除外されたかを示します。保存済みジョブを指定した `launch_job` や `plan_job` は、その保存済みジョブの [使用](../jobs/stored-jobs.html#last-used-and-runs) として数えられます。
+`store_job` は `form` 、そのフォームのユーザーの保存済みジョブの中で一意な `name` 、 `values` 、そして省略可能な `description` 、 `expires_at` （オフセットまたは `Z` 付きの ISO 8601）、そして 7.7.0 からは `unused_days` （ `STORED_JOB_UNUSED_DAYS` が設定されている場合はその値以下）を受け取ります。応答では、どのパスワードフィールドが除外されたかを示します。保存済みジョブを指定した `launch_job` や `plan_job` は、その保存済みジョブの [使用](../jobs/stored-jobs/runs.html) として数えられます。
 
 ---
 
@@ -108,7 +118,7 @@ MCP サーバーは最大 15 個のツールを提供します。6 個はすべ�
 
 **パスワードはフィールドの値と一緒に保存されることはありません。** そのため、チェックを通る再起動は、フォームの最上位またはリストの行にパスワードフィールドが表示される場合に拒否されます（ `unsupported` 、 `passwordFields` 付き）。依存関係によって非表示になっているパスワードフィールドは、再起動を妨げません。 [起動時の検証](../launch-validation) を参照してください。
 
-まず `preview: true` で呼び出してください。起動せずに `modeledExtravars` （パスワードはマスク）、 `credentials` 、 `payloadHash` を返します。ユーザーにそれを確認してから、 `expectedPayloadHash` を指定してもう一度呼び出します。ブラウザーでの再起動と同じ権限が必要です。フォームが再起動を許可しており、ロールに `allowJobRelaunch` オプションがあることです。保存されたフォームデータのないジョブ（再起動の機能ができる前に起動されたもの）とウィザードフォームは、変更を加えて再起動できません。
+まず `preview: true` で呼び出してください。起動せずに `modeledExtravars` （パスワードはマスク）、 `credentials` 、 `payloadHash` を返します。その内容についてユーザーの確認を得てから、 `expectedPayloadHash` を指定してもう一度呼び出します。ブラウザーでの再起動と同じ権限が必要です。フォームが再起動を許可しており、ロールに `allowJobRelaunch` オプションがあることです。保存されたフォームデータのないジョブ（再起動の機能ができる前に起動されたもの、またはスケジュールによるもの）は、変更を加えて再起動できません。ステップを保存していないウィザードのジョブ（バージョン 7 より前に起動されたもの）も同様です。
 
 REST API でも、本文 `{ "values": { ... } }` を付けた `POST /api/v2/job/{id}/relaunch` で同じことができます。本文がない場合は、ジョブを実行したとおりに再生します。
 
@@ -120,11 +130,12 @@ REST API でも、本文 `{ "values": { ... } }` を付けた `POST /api/v2/job/
 
 | コード | 発生する場合 |
 |---|---|
-| `form_incomplete` | 完成していないフォームに対する `launch_job` または `relaunch_job` 。 `missing` 、 `invalid` 、 `waiting` 、 `validationErrors` 、 `rowErrors` 付き |
+| `form_incomplete` | 完成していないフォームに対する `launch_job` 、 `plan_job` 、または `relaunch_job` 。 `missing` 、 `invalid` 、 `waiting` 、 `validationErrors` 、 `rowErrors` 付き |
 | `payload_mismatch` | ペイロードが `expectedPayloadHash` と異なる。両方のハッシュ付き |
 | `access_denied` | ユーザーのロールにフォーム、ジョブ、スケジュール、保存済みジョブ、または詳細モードの権限がない。あるいはサーバーが読み取り専用 |
-| `not_found` | そのフォーム、サブフォーム、ジョブが存在しない |
-| `unsupported` | ウィザードフォーム、単独のサブフォーム、ファイルフィールド、または表示されるパスワードフィールドが必要になる `relaunch_job` |
+| `not_found` | 該当するフォーム、サブフォーム、ジョブ、スケジュール、保存済みジョブがないか、ユーザーには見る権限がありません |
+| `conflict` | スケジュールまたは保存済みジョブの名前がすでに使われています |
+| `unsupported` | 単独のサブフォーム、ファイルフィールド、または、表示されるパスワードフィールドか、ステップを保存していないウィザードのジョブのステップが必要になる `relaunch_job` |
 | `no_form_data` | スケジュールが起動したジョブなど、フォームの値を保存していないジョブに対する変更付きの `relaunch_job` 。代わりに変更なしで再起動してください |
 | `invalid_request` | サーバーが形式不正として拒否するリクエスト |
 | `internal_error` | その他すべて |

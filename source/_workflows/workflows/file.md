@@ -22,7 +22,7 @@ Workflow files are YAML files in the local workflows folder and in every reposit
 - **The local folder** is [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), `workflows` under the persistent folder by default.
 - **A repository** with **Use for workflows ?** on is read as a whole, so its workflow files can sit in any folder. The designer saves them back into the repository, and **Push** sends them to the remote.
 
-Every YAML file that holds `controller_workflows` or `workflow_job_templates` is read, up to six folders deep, and one file may hold several workflows. A form names a workflow by its `name`, so keep the names unique: when two workflows share a name, a job that runs it fails and says to rename one of them.
+Every YAML file that holds `controller_workflows` or `workflow_job_templates` is read, up to six folders deep, and one file may hold several workflows. A file gives one of the two keys: one with both is not read. A form names a workflow by its `name`, so keep the names unique: when two workflows share a name, a job that runs it fails and says to rename one of them.
 
 ---
 
@@ -98,9 +98,44 @@ Each node has an identifier, what it runs and its links:
 | `related.success_nodes` | The nodes that run when this one succeeds |
 | `related.failure_nodes` | The nodes that run when this one fails |
 | `related.always_nodes` | The nodes that run when this one finished, either way |
+| `related.condition_nodes` | The nodes that run when a value this one passed on matches: see [conditional links](#conditional-links) |
 | `all_parents_must_converge` | `true`: the node waits for every link into it to fire, not only one |
 
 Links must lead forward: a workflow whose links loop does not run.
+
+### Conditional links
+
+From 7.12.0 a link can also depend on what its node passed on with `set_stats`, as Ascender's conditional links do:
+
+```yaml
+- identifier: build
+  unified_job_template:
+    name: build.yaml
+    type: job_template
+  related:
+    condition_nodes:
+      - identifier: deploy-prod      # runs when build passed on target_env: prod
+        trigger: success
+        artifact_key: target_env
+        operator: eq
+        expected_value: prod
+      - identifier: deploy-test      # runs when it passed on another value
+        artifact_key: target_env
+        operator: ne
+        expected_value: prod
+```
+
+Each entry names the node it leads to and its condition:
+
+| Key | What it is |
+|---|---|
+| `identifier` | The node the link leads to; a node has one link at most to another, conditional or not |
+| `trigger` | The outcome it waits for: `success` (the default), `failure` or `always` |
+| `artifact_key` | The key the node passed on, required. One it did not pass on never matches, for `ne` too |
+| `operator` | `eq`, equal (the default), or `ne`, not equal |
+| `expected_value` | The value, read as JSON first, so `true`, `3` or `["a"]` match with their type, else compared as text |
+
+A link whose condition is not met says why under its node in the output, such as `skipping: [deploy-prod] target_env ≠ prod`. A node that no link reaches does not run.
 
 ---
 
@@ -115,7 +150,16 @@ A node runs one of four things, named as AWX names them:
 | `workflow_approval_template` | An approval: the workflow job waits until someone approves or rejects it |
 | `project` | A pull of the repository it names (AWX's project update) |
 
-An approval node's `unified_job_template.timeout` is in seconds. When it passes with no answer, the node fails; `0` or no timeout waits for an answer however long it takes. A rejected approval fails the node, and the workflow goes on along its links.
+An approval node takes a few more keys, under its `unified_job_template`:
+
+| Key | What it is |
+|---|---|
+| `description` | The message of the approval |
+| `timeout` | How long it waits, in seconds; `0` or none: the form's approval `timeout`, and without one it waits however long it takes |
+| `required_approvals` | How many different users must approve (from 7.12.0); none: the form's approval `required`, else one |
+| `on_timeout` | What a timeout does (from 7.12.0): `approve`, or `deny`, which fails the node; none: the form's approval `onTimeout` |
+
+One rejection fails the node, and the workflow goes on along its links. When the form's approval has stages, they decide instead of these keys (see [Approvals](running.html#approvals)).
 
 ---
 
@@ -147,7 +191,7 @@ Four keys of a node are AnsibleForms' own, and AWX ignores them, so a workflow c
 |---|---|
 | `runner` | On a `job_template` node, runs that runner's template or job instead of a designer playbook: AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins. An AnsibleForms runner runs the node's playbook there. One workflow can mix them. |
 | `playbook_repository` | On a playbook node, the repository its playbook runs from, at its root, as a form's `playbookRepository` (since 7.8.0): the node's playbook is then named from that root (`playbooks/site.yml`). `__self__` is the repository the workflow file is in. See [A repository in Ansible's own layout](../repositories/ansible-layout.html) |
-| `if_extra_var` | The node runs only when this extra var is `true`, as a multistep step's `ifExtraVar`. Not met, the node is skipped, and what follows it runs as after a success. Not on an approval node, which always runs. |
+| `if_extra_var` | The node runs only when this extra var of the job, such as a form field, is `true`, as a multistep step's `ifExtraVar`. Not met, the node is skipped, and what follows it runs as after a success. Not on an approval node, which always runs. |
 | `extra_vars_key` | The node gets only this key of the extra vars, with the user copied in, as a multistep step's `key` |
 
 On a template runner, `unified_job_template.name` is the template or job to run, and the node's `limit`, `job_tags`, check mode and diff mode are passed as a form of that runner's type would pass them. A `verbosity` above `0` turns on the form's `verbose`, and `skip_tags` is not passed. Only an AWX runner (AWX, AAP or Ascender) gets the node's inventory, and the credentials as its AWX credentials; Semaphore, Rundeck and Jenkins get the credentials as a form's `credentials`.

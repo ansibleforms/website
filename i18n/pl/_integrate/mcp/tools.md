@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Narzędzia
-parent: Serwer MCP
+title: "Narzędzia"
+parent: "Serwer MCP"
 nav_order: 2
-translated_from: ede985c116078e770153ddcdd251d405c9df4530
+translated_from: 8fcae659af1cde4758c465a11f53328555477ece
 ---
 
 # Narzędzia
@@ -32,10 +32,10 @@ Serwer MCP oferuje do 15 narzędzi. Sześć jest oferowanych każdemu użytkowni
 | `list_schedules` | Harmonogramy, które użytkownik może widzieć: wszystkie przy `allowScheduledJobs`, w przeciwnym razie zaplanowane przez niego uruchomienia. | `allowPlannedJobs` lub `allowScheduledJobs` |
 | `get_schedule` | Jeden harmonogram, z jego extra vars (te wyglądające na sekrety są maskowane) i wynikiem ostatniego uruchomienia. | `allowPlannedJobs` lub `allowScheduledJobs` |
 | `delete_schedule` | Anuluje zaplanowane uruchomienie lub usuwa harmonogram, który użytkownik może widzieć. | `allowPlannedJobs` lub `allowScheduledJobs` |
-| `list_stored_jobs` | [Zapisane zadania](../jobs/stored-jobs.html), które użytkownik może widzieć, bez ich wartości. | `allowStoredJobs` |
+| `list_stored_jobs` | [Zapisane zadania](../jobs/stored-jobs.html), które użytkownik może widzieć, łącznie z udostępnionymi, bez ich wartości. | `allowStoredJobs` |
 | `get_stored_job` | Jedno zapisane zadanie z jego wartościami, według `id` albo według `form` i `name` spośród własnych zadań użytkownika. | `allowStoredJobs` |
 | `store_job` | Zapisuje wartości formularza pod nazwą, tak jak robi to **Zapisz** w formularzu. | `allowStoredJobs` |
-| `delete_stored_job` | Usuwa zapisane zadanie, które użytkownik może widzieć. | `allowStoredJobs` |
+| `delete_stored_job` | Usuwa jedno z własnych zapisanych zadań użytkownika; z `showSettings` zadanie dowolnej osoby. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` i `plan_job` przyjmują `verbose: true`, aby uruchomić zadanie w trybie szczegółowym, co wymaga opcji roli `allowVerboseMode`. Przy [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) narzędzia, które uruchamiają, planują lub zmieniają (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` i `delete_stored_job`), nie są oferowane.
 
@@ -56,15 +56,25 @@ Wywołaj `resolve_field` z nazwą formularza i dotychczasowymi wartościami, a p
 
 Dla całego formularza `missing` i `invalid` wymieniają, co jeszcze trzeba poprawić; `launch_job` go odrzuca, dopóki `complete` nie ma wartości true.
 
-Walidacja to własny kod przeglądarki, wspólny z [walidacją przy uruchomieniu](../launch-validation). Pola ukryte nie są walidowane, a puste pole opcjonalne jest prawidłowe.
+Walidacja to własny kod przeglądarki, wspólny z [weryfikacją uruchomienia](../launch-validation). Pola ukryte nie są walidowane, a puste pole opcjonalne jest prawidłowe.
+
+### Formularze typu kreator
+
+Od wersji 7.4.0 [formularz typu kreator](../forms/wizard.html) też można wypełnić i uruchomić, krok po kroku, tak jak przechodzi go przeglądarka:
+
+- `get_form` wymienia po kolei jego `steps`, każdy z jego `name`, informacją, czy jest `optional`, jego `when` i polami.
+- `values` zawiera wartości według kroków: `{ "<step>": { "<field>": "value" } }`. Pola i błędy wracają z nazwami `<step>.<field>`.
+- `skipped` pomija opcjonalne kroki: `{ "<step>": true }`. Krok, który nie jest pominięty, musi być kompletny.
+
+`resolve_field`, `launch_job`, `plan_job` i `store_job` przyjmują oba; `relaunch_job` przyjmuje `values` do zmiany, według kroków.
 
 ---
 
 ## Harmonogramy i zaplanowane uruchomienia
 
-`plan_job` przyjmuje te same `form`, `values` i `expectedPayloadHash` co `launch_job`, wraz z `name` dla uruchomienia i `run_at`, czyli czasem ISO 8601 z przesunięciem lub `Z` (`2026-10-15T22:00:00+02:00`); czas bez strefy jest odrzucany. Wartości są rozwiązywane i walidowane od razu, a następnie sprawdzane ponownie w chwili uruchomienia, tak jak w przypadku [zaplanowanego uruchomienia](../jobs/schedules.html#planned-runs) w przeglądarce. Odpowiedź podaje czas uruchomienia w UTC i według zegara aplikacji.
+`plan_job` przyjmuje te same `form`, `values` i `expectedPayloadHash` co `launch_job`, wraz z `name` dla uruchomienia i `run_at`, czyli czasem ISO 8601 z przesunięciem lub `Z` (`2026-10-15T22:00:00+02:00`); czas bez strefy jest odrzucany. Wartości są rozwiązywane i walidowane od razu, a następnie sprawdzane ponownie w chwili uruchomienia, tak jak w przypadku [zaplanowanego uruchomienia](../jobs/schedules/planned-runs.html) w przeglądarce. Odpowiedź podaje czas uruchomienia w UTC i według zegara aplikacji.
 
-`create_schedule` przyjmuje `form`, `name`, dokładnie jeden sposób planowania oraz `extraVars`, które otrzyma zadanie. Sposób planowania to `cron` (pięć pól, na przykład `0 22 * * 1-5`), `rrule` ([reguła powtarzania](../jobs/schedules.html#recurrence-rules) w jednym wierszu) albo `one_time_run` (chwila jedynego uruchomienia, czas ISO 8601 z przesunięciem lub `Z`); `run_at`, jego nazwa sprzed wersji 7.8.0, jest przestarzałe i zostanie usunięte w wersji 8. Od wersji 7.8.0 przyjmuje też [koniec](../jobs/schedules.html#the-end-of-a-schedule) harmonogramu: `ends` (`never`, `date` lub `count`), `end_at`, `end_count` i `end_action` (`disable` lub `remove`) albo `remove_after_run` dla harmonogramu jednorazowego. Taki harmonogram działa jako `Schedule Service`, bez walidacji formularza; aby uruchomić formularz raz jako użytkownik, użyj `plan_job`. Nazwy harmonogramów są unikalne.
+`create_schedule` przyjmuje `form`, `name`, dokładnie jeden sposób planowania oraz `extraVars`, które otrzyma zadanie. Sposób planowania to `cron` (pięć pól, na przykład `0 22 * * 1-5`), `rrule` ([reguła powtarzania](../jobs/schedules/timing.html#recurrence-rules) w jednym wierszu) albo `one_time_run` (chwila jedynego uruchomienia, czas ISO 8601 z przesunięciem lub `Z`); `run_at`, jego nazwa sprzed wersji 7.8.0, jest przestarzałe i zostanie usunięte w wersji 8. Od wersji 7.8.0 przyjmuje też [koniec](../jobs/schedules/timing.html#the-end-of-a-schedule) harmonogramu: `ends` (`never`, `date` lub `count`), `end_at`, `end_count` i `end_action` (`disable` lub `remove`) albo `remove_after_run` dla harmonogramu jednorazowego. Taki harmonogram działa jako `Schedule Service`, bez walidacji formularza; aby uruchomić formularz raz jako użytkownik, użyj `plan_job`. Nazwy harmonogramów są unikalne.
 
 ---
 
@@ -72,9 +82,9 @@ Walidacja to własny kod przeglądarki, wspólny z [walidacją przy uruchomieniu
 
 Zapisane zadanie to wartości formularza zapisane pod nazwą; narzędzia działają na tych samych zapisanych zadaniach co przeglądarka.
 
-`list_stored_jobs` wyświetla własne zapisane zadania użytkownika albo zadania wszystkich dla użytkownika z `showSettings`, z ich nazwą, opisem, formularzem, datą utworzenia i wygaśnięcia, a od wersji 7.7.0 także ostatnim użyciem (`lastUsedAt`) i liczbą dni bez użycia przed usunięciem. Zadanie oznaczone jako `usable` (własne zadanie użytkownika, z formularza, który może on uruchomić) można przekazać jako `storedJob` (`{ "id": 7 }` lub `{ "name": "..." }` spośród własnych zadań użytkownika z tego formularza) do `resolve_field`, `launch_job` lub `plan_job`: jego wartości są punktem wyjścia, a `values` są nakładane na nie. Pola haseł nie są zapisywane, więc podaj je w `values`. `launch_job` i `plan_job` z zapisanego zadania wymagają `expectedPayloadHash`, który zwróciło dla niego `resolve_field`, a `resolve_field` odrzuca `storedJob` razem z `subform`.
+`list_stored_jobs` wyświetla własne zapisane zadania użytkownika i, od wersji 7.5.0, zadania mu udostępnione, albo zadania wszystkich dla użytkownika z `showSettings`, z ich nazwą, opisem, formularzem, datą utworzenia i wygaśnięcia, a od wersji 7.7.0 także ostatnim użyciem (`lastUsedAt`) i liczbą dni bez użycia przed usunięciem. Zadanie oznaczone jako `usable` (własne lub udostępnione, z formularza, który użytkownik może uruchomić) można przekazać jako `storedJob` (`{ "id": 7 }` lub `{ "name": "..." }` spośród własnych zadań użytkownika z tego formularza) do `resolve_field`, `launch_job` lub `plan_job`: jego wartości są punktem wyjścia, a `values` są nakładane na nie. Pola haseł nie są zapisywane, więc podaj je w `values`. `launch_job` i `plan_job` z zapisanego zadania wymagają `expectedPayloadHash`, który zwróciło dla niego `resolve_field`, a `resolve_field` odrzuca `storedJob` razem z `subform`.
 
-`store_job` przyjmuje `form`, `name` unikalną wśród zapisanych zadań użytkownika z tego formularza, `values` oraz opcjonalnie `description`, `expires_at` (ISO 8601 z przesunięciem lub `Z`) i, od wersji 7.7.0, `unused_days` (najwyżej `STORED_JOB_UNUSED_DAYS`, gdy jest ustawiona). Odpowiedź mówi, które pola haseł zostały pominięte. `launch_job` lub `plan_job` z zapisanym zadaniem liczy się jako jego [użycie](../jobs/stored-jobs.html#last-used-and-runs).
+`store_job` przyjmuje `form`, `name` unikalną wśród zapisanych zadań użytkownika z tego formularza, `values` oraz opcjonalnie `description`, `expires_at` (ISO 8601 z przesunięciem lub `Z`) i, od wersji 7.7.0, `unused_days` (najwyżej `STORED_JOB_UNUSED_DAYS`, gdy jest ustawiona). Odpowiedź mówi, które pola haseł zostały pominięte. `launch_job` lub `plan_job` z zapisanym zadaniem liczy się jako jego [użycie](../jobs/stored-jobs/runs.html).
 
 ---
 
@@ -102,13 +112,13 @@ Pokaż `modeledExtravars` operatorowi i przekaż zatwierdzony przez niego `paylo
 
 ## Ponowne uruchamianie ze zmianami
 
-`relaunch_job` przyjmuje `id` zadania i `values`: tylko pola do zmiany, jako surowe wartości. `values` jest nakładane na wartości, z którymi zadanie zostało pierwotnie uruchomione, a wynik jest rozwiązywany i walidowany dokładnie tak jak przez `launch_job`, łącznie z wierszami list, a następnie uruchamiany jako nowe zadanie przez Ciebie (`ansibleforms_user` to Ty, a nie pierwotny zgłaszający). Pliki przesłane w pierwotnym zadaniu są używane ponownie.
+`relaunch_job` przyjmuje `id` zadania i `values`: tylko pola do zmiany, jako surowe wartości. `values` jest nakładane na wartości, z którymi zadanie zostało pierwotnie uruchomione, a wynik jest rozwiązywany i walidowany dokładnie tak jak przez `launch_job`, łącznie z wierszami list, a następnie uruchamiany jako nowe zadanie przez ciebie (`ansibleforms_user` to ty, a nie pierwotny zgłaszający). Pliki przesłane w pierwotnym zadaniu są używane ponownie.
 
-Bez `values` jest to ponowne uruchomienie **tak, jak zadanie działało**: jego zapisane extravars są odtwarzane na serwerze, łącznie z hasłami (podgląd je maskuje). Jeśli jednak formularz podlega walidacji przy uruchomieniu `enforce`, ponowne uruchomienie przechodzi tę samą kontrolę co ponowne uruchomienie ze zmianami.
+Bez `values` jest to ponowne uruchomienie **tak, jak zadanie działało**: jego zapisane extravars są odtwarzane na serwerze, łącznie z hasłami (podgląd je maskuje). Jeśli jednak formularz podlega weryfikacji uruchomienia `enforce`, ponowne uruchomienie przechodzi tę samą kontrolę co ponowne uruchomienie ze zmianami.
 
-**Hasła nigdy nie są zapisywane razem z wartościami pól**, więc ponowne uruchomienie, które przechodzi kontrolę, jest odrzucane, gdy formularz pokazuje pole hasła, na najwyższym poziomie lub w wierszu listy (`unsupported`, z `passwordFields`). Pole hasła ukryte przez swoje zależności nie blokuje ponownego uruchomienia. Zobacz [Walidacja przy uruchomieniu](../launch-validation).
+**Hasła nigdy nie są zapisywane razem z wartościami pól**, więc ponowne uruchomienie, które przechodzi kontrolę, jest odrzucane, gdy formularz pokazuje pole hasła, na najwyższym poziomie lub w wierszu listy (`unsupported`, z `passwordFields`). Pole hasła ukryte przez swoje zależności nie blokuje ponownego uruchomienia. Zobacz [Weryfikacja uruchomienia](../launch-validation).
 
-Najpierw wywołaj je z `preview: true`: zwraca `modeledExtravars` (z zamaskowanymi hasłami), `credentials` i `payloadHash` bez uruchamiania. Potwierdź je z użytkownikiem, a potem wywołaj ponownie z `expectedPayloadHash`. Obowiązują te same uprawnienia co przy ponownym uruchomieniu w przeglądarce: formularz musi pozwalać na ponowne uruchomienie, a Twoje role potrzebują opcji `allowJobRelaunch`. Zadania bez zapisanych danych formularza (uruchomionego, zanim istniało ponowne uruchamianie) ani formularza typu kreator nie można uruchomić ponownie ze zmianami.
+Najpierw wywołaj je z `preview: true`: zwraca `modeledExtravars` (z zamaskowanymi hasłami), `credentials` i `payloadHash` bez uruchamiania. Potwierdź je z użytkownikiem, a potem wywołaj ponownie z `expectedPayloadHash`. Obowiązują te same uprawnienia co przy ponownym uruchomieniu w przeglądarce: formularz musi pozwalać na ponowne uruchomienie, a twoje role potrzebują opcji `allowJobRelaunch`. Zadania bez zapisanych danych formularza (uruchomionego, zanim istniało ponowne uruchamianie, lub przez harmonogram) nie można uruchomić ponownie ze zmianami, podobnie jak zadania kreatora, które nie zapisało swoich kroków (uruchomionego przed wersją 7).
 
 API REST oferuje to samo przez `POST /api/v2/job/{id}/relaunch` z treścią `{ "values": { ... } }`; bez treści odtwarza zadanie tak, jak działało.
 
@@ -120,11 +130,12 @@ Odrzucone wywołanie to błąd narzędzia, którego ustrukturyzowana zawartość
 
 | Kod | Kiedy |
 |---|---|
-| `form_incomplete` | `launch_job` lub `relaunch_job` na niekompletnym formularzu, z `missing`, `invalid`, `waiting`, `validationErrors` i `rowErrors` |
+| `form_incomplete` | `launch_job`, `plan_job` lub `relaunch_job` na niekompletnym formularzu, z `missing`, `invalid`, `waiting`, `validationErrors` i `rowErrors` |
 | `payload_mismatch` | ładunek różni się od `expectedPayloadHash`, z oboma skrótami |
 | `access_denied` | role użytkownika nie dają dostępu do formularza, zadania, harmonogramu lub zapisanego zadania albo do trybu szczegółowego, lub serwer jest w trybie tylko do odczytu |
-| `not_found` | nie ma takiego formularza, podformularza ani zadania |
-| `unsupported` | formularz typu kreator, sam podformularz, pole pliku lub `relaunch_job`, które wymagałoby widocznego pola hasła |
+| `not_found` | nie ma takiego formularza, podformularza, zadania, harmonogramu lub zapisanego zadania albo użytkownik nie może go widzieć |
+| `conflict` | nazwa harmonogramu lub zapisanego zadania jest już zajęta |
+| `unsupported` | sam podformularz, pole pliku lub `relaunch_job`, które wymagałoby widocznego pola hasła albo kroków zadania kreatora, które ich nie zapisało |
 | `no_form_data` | `relaunch_job` ze zmianami dla zadania, które nie zapisało wartości formularza, na przykład uruchomionego przez harmonogram; zamiast tego uruchom je ponownie bez zmian |
 | `invalid_request` | żądanie, które serwer odrzuca jako nieprawidłowe |
 | `internal_error` | wszystko inne |

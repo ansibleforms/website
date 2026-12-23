@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "FAQ"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # Häufig gestellte Fragen
@@ -24,8 +24,8 @@ Standardmäßig betreibt ein AnsibleForms-Container die Webanwendung und die Hin
 
 Um mehrere Replikas hinter einem Load Balancer zu betreiben, teilen Sie den Prozess mit `AF_ROLE` auf:
 
-- `controller`-Knoten (vor 7.8.0 `app`, bis 8.0 weiterhin gelesen) stellen die Weboberfläche und die API bereit: betreiben Sie so viele, wie Sie möchten, jeden mit demselben `ACCESS_TOKEN_SECRET`
-- ein `worker` erledigt die Hintergrundarbeit: das Schema und seine Aktualisierungen, den Konfigurations-Seed, die Zeitpläne, das nächtliche Backup, die Repository- Synchronisierungen und die Aufräumarbeiten. Ein Worker arbeitet gleichzeitig und hält dabei eine Datenbanksperre; ein zweiter wartet und übernimmt, wenn der erste stoppt
+- `controller`-Knoten (vor 7.8.0 `app`, bis 8.0 weiterhin gelesen) stellen die Weboberfläche und die API bereit: Betreiben Sie so viele, wie Sie möchten, jeden mit demselben `ACCESS_TOKEN_SECRET`
+- ein `worker` erledigt die Hintergrundarbeit: das Schema und seine Aktualisierungen, den Config-Seed, die Zeitpläne, das nächtliche Backup, die Repository- Synchronisierungen und die Aufräumarbeiten. Ein Worker arbeitet gleichzeitig und hält dabei eine Datenbanksperre; ein zweiter wartet und übernimmt, wenn der erste stoppt
 - `rte` startet den veralteten [Node-Runner](rte/run.html); der [AnsibleForms-Runner](rte/runner/) ist ein eigenes Image
 
 Die Controller-Knoten und der Worker teilen sich die Datenbank, das persistente Volume und `ENCRYPTION_SECRET`. Ein Runner in einem Socket-Modus (ausgehend oder eingehend, siehe [Modi](rte/modes.html)) braucht weder die Datenbank noch `ENCRYPTION_SECRET`. Der Chat-Assistent braucht Sticky Sessions, und jeder Knoten führt sein eigenes Protokoll. Siehe [Skalierung](production/scaling.html) und das Setup [scale](https://github.com/ansibleforms/docker/tree/main/scale).
@@ -36,7 +36,7 @@ Formulare aus jedem Git-Repository mit dem Verwendungstyp **Formulare** werden a
 
 ### Über Repositories
 
-AnsibleForms klont und pullt Git-Repositories unter dem Repository-Pfad (`REPO_PATH`), verwaltet unter **Einstellungen > Repositories**. Die Verwendungstypen eines Repositorys legen fest, was es enthält: Formulare, Playbooks, Rollen, Anmeldedaten und jede andere in git aufbewahrte Einstellung. Siehe [Git-Repositories](repositories/).
+AnsibleForms klont und pullt Git-Repositories unter dem Repository-Pfad (`REPO_PATH`), verwaltet unter **Einstellungen > Verbindungen > Repositories**. Die Verwendungstypen eines Repositorys legen fest, was es enthält: Formulare, Playbooks, Rollen, Anmeldedaten und jede andere in Git aufbewahrte Einstellung. Siehe [Git-Repositories](repositories/).
 
 ### VS-Code-Validierung für Formulardateien
 
@@ -68,9 +68,9 @@ VS Code hebt unbekannte Eigenschaften, fehlende Pflichtfelder und falsche Typen 
 
 ## Job-Verwaltung
 
-### Job erneut starten mit vorausgefüllten Daten
+### Einen Job mit vorausgefüllten Daten neu starten
 
-Die Schaltfläche zum erneuten Start öffnet das Formular, vorausgefüllt mit den Werten des früheren Jobs; Passwortfelder werden nie gespeichert. Sie erfordert die Rollenoption `allowJobRelaunch`, und ein Formular kann sie mit `allowRelaunch: false` abschalten. Siehe [Einen Job erneut starten](jobs/actions.html#relaunch-a-job).
+Die Schaltfläche zum Neustart öffnet das Formular, vorausgefüllt mit den Werten des früheren Jobs; Passwortfelder werden nie gespeichert. Sie erfordert die Rollenoption `allowJobRelaunch`, und ein Formular kann sie mit `allowRelaunch: false` abschalten. Siehe [Einen Job neu starten](jobs/actions.html#relaunch-a-job).
 
 ### Logdatei eines Jobs
 
@@ -110,10 +110,10 @@ job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.j
 
 Der Runner löscht die Datei, sobald das Playbook endet und der letzte Inhalt im Job gespeichert ist.
 
-**ANSI-Farbcodes werden unterstützt.**  
+**ANSI-Farbcodes werden unterstützt.**
 Standard-ANSI-Escape-Codes (zum Beispiel `\033[92m` für Grün und `\033[91m` für Rot) in Ihren Logmeldungen werden in der Oberfläche als Farben dargestellt, sodass sich Erfolg, Warnung und Fehler auf einen Blick unterscheiden lassen.
 
-**Typischer Anwendungsfall:**  
+**Typischer Anwendungsfall:**
 Ein eigenes Python-Modul für Ansible, das eine lange Folge von API-Aufrufen oder Datenoperationen ausführt (zum Beispiel einen SnapMirror-DR-Workflow), kann pro Schritt eine Zeile an die Logdatei anhängen. Ein Bediener, der den Job in AnsibleForms beobachtet, sieht dann im Abschnitt Logdatei den Fortschritt live, während die Job-Seite den Job verfolgt.
 
 ### AnsibleForms-Info
@@ -188,12 +188,13 @@ expression: $(__user__.roles)
 
 Kaskadierende Auswahllisten bauen.
 
-`enum`-Felder (Auswahllisten) können in ihrer Eigenschaft `query` oder `expression` Platzhalter enthalten, im Format `$(another_field)` oder `$(another_field[0].name)`.  
-Sobald sich das referenzierte Feld ändert, wird das referenzierende Feld neu ausgewertet, was dynamische, kaskadierende Auswahllisten ergibt.  
+`enum`-Felder (Auswahllisten) können in ihrer Eigenschaft `query` oder `expression` Platzhalter enthalten, im Format `$(another_field)` oder `$(another_field[0].name)`.
+Sobald sich das referenzierte Feld ändert, wird das referenzierende Feld neu ausgewertet, was dynamische, kaskadierende Auswahllisten ergibt.
 Die Client-Webanwendung wertet Felder alle 100 ms neu aus; mit aktuellen Prozessoren und der Chromium-Engine ergibt das ein nahtloses Erlebnis.
 
 {: .note }
-> Eine Referenz auf ein anderes Enum-Feld gibt die ausgewählten Werte zurück, **nicht** die ganze Auswahlliste. Verwenden Sie die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)`. **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
+> Eine Referenz auf ein anderes Enum-Feld gibt die ausgewählten Werte zurück, **nicht** die ganze Auswahlliste. Verwenden Sie die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)`.  
+> **Neu in v4.0.20**: Wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
 
 Die Beispiele fragen `CONN1` ab, eine [Datenbank](databases.html) unter Verbindungen > Datenbanken (ab 7.5.0) oder Anmeldedaten vom Typ Datenbank.
 
@@ -241,8 +242,8 @@ Die Beispiele fragen `CONN1` ab, eine [Datenbank](databases.html) unter Verbindu
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -259,14 +260,15 @@ Die Beispiele fragen `CONN1` ab, eine [Datenbank](databases.html) unter Verbindu
 
 Auf den Wert eines anderen Felds verweisen.
 
-Platzhalter sind Verweise auf andere Felder im Formular.  
-Ein Platzhalter hat immer das Format `$(reference)`, und sowohl Ausdrücke als auch Abfragen können Platzhalter enthalten.  
-Ein Platzhalter, der auf ein einfaches Feld (Text, Zahl, Passwort) zeigt, enthält den Wert dieses Felds.  
-Ein Platzhalter, der auf ein objektbasiertes Enum-Feld zeigt, muss entweder die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)` verwenden.  
+Platzhalter sind Verweise auf andere Felder im Formular.
+Ein Platzhalter hat immer das Format `$(reference)`, und sowohl Ausdrücke als auch Abfragen können Platzhalter enthalten.
+Ein Platzhalter, der auf ein einfaches Feld (Text, Zahl, Passwort) zeigt, enthält den Wert dieses Felds.
+Ein Platzhalter, der auf ein objektbasiertes Enum-Feld zeigt, muss entweder die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)` verwenden.
 Ein Platzhalter, der auf ein Ausdrucksfeld zeigt, gibt das ganze Objekt zurück, oder Sie verwenden einen fortgeschrittenen, JavaScript-ähnlichen Verweis wie `$(myarray[0].name)`.
 
 {: .important }
-> Der Platzhalter wird ersetzt, **bevor** der Ausdruck ausgewertet wird. Wenn Sie als Ergebnis einen String erwarten, müssen Sie ihn in Anführungszeichen setzen. **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
+> Der Platzhalter wird ersetzt, **bevor** der Ausdruck ausgewertet wird. Wenn Sie als Ergebnis eine Zeichenkette erwarten, müssen Sie ihn in Anführungszeichen setzen.  
+> **Neu in v4.0.20**: Wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
 
 ```yaml
 - name: field1
@@ -279,11 +281,11 @@ Ein Platzhalter, der auf ein Ausdrucksfeld zeigt, gibt das ganze Objekt zurück,
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -342,8 +344,8 @@ Für einen dynamischen Standard auf Grundlage eines Ausdrucks verschieben Sie de
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -354,8 +356,8 @@ Standardwert per Ausdruck.
 Bei Text-, Zahl- oder Datumsfeldern setzt die Eigenschaft `default` einen statischen Standardwert.
 
 Um den Standard dynamisch zu machen, auf Grundlage eines Ausdrucks, verwenden Sie eine von zwei Eigenschaften:
-* `editable`: mit der Eigenschaft editable machen Sie ein Ausdrucksfeld bearbeitbar
-* `evalDefault`: mit der Eigenschaft evalDefault wird der Standard als Ausdruck ausgewertet
+* `editable`: Mit der Eigenschaft editable machen Sie ein Ausdrucksfeld bearbeitbar
+* `evalDefault`: Mit der Eigenschaft evalDefault wird der Standard als Ausdruck ausgewertet
 
 ```yaml
 # using editable
@@ -410,13 +412,13 @@ Ein **Wizard** und ein **Workflow** kommen beide in Schritten, arbeiten aber auf
 | **Was es aufteilt** | Den Job in Knoten, die nacheinander oder nebeneinander laufen | Die Eingaben eines Formulars auf mehrere Seiten |
 | **Ergebnis** | 1 Workflow-Job, mit einem Job pro Knoten (jeder mit eigenem Playbook oder eigener Vorlage) | 1 Job läuft am Ende |
 | **Formular-`type`** | Muss `workflow` sein | Funktioniert mit jedem Formulartyp außer `subform` |
-| **Definiert durch** | Eine [Workflow-Datei](workflows/file.html) des Designers (`workflow:`) | Eine Liste von [Subform](forms/subform.html)-Verweisen (`wizard:`) |
+| **Definiert durch** | Eine [Workflow-Datei](workflows/file.html) des Designers (`workflow:`) | Eine Liste von [Unterformular](forms/subform.html)-Verweisen (`wizard:`) |
 | **Verwenden, wenn** | „Mach A, dann B, dann C als separate Jobs“ | „Mein Formular hat zu viele Felder für eine Seite“ |
 
 **Kernaussage:** bei einem Workflow geht es darum, *was läuft und in welcher Reihenfolge*; bei `wizard` darum, *wie der Benutzer das Formular ausfüllt*.
 
 {: .note }
-> Der Formulartyp `multistep` übernahm mit seinen `steps` vor 7 den Teil der Ausführung. Er ist seit 7 veraltet und wird in 8 entfernt: ein Workflow kann alles, was ein Multistep kann, siehe [Multistep-Formulare](forms/multistep.html).
+> Der Formulartyp `multistep` übernahm mit seinen `steps` vor 7 den Teil der Ausführung. Er ist seit 7 veraltet und wird in 8 entfernt: Ein Workflow kann alles, was ein Multistep kann, siehe [Multistep-Formulare](forms/multistep.html).
 
 #### Nur Workflow
 {: .no_toc }
@@ -540,7 +542,7 @@ Nur die Seite, die zur gewählten `kind` passt, wird gezeigt. Schritte nach eine
 #### `optional: true`: einen sichtbaren Schritt überspringen lassen
 {: .no_toc }
 
-Der Schritt wird im Stepper **immer gezeigt**, aber der Benutzer kann **Weiter** drücken, ohne ihn auszufüllen, und **Senden** ist erlaubt, auch wenn die Seite nie besucht oder ausgefüllt wurde:
+Der Schritt erscheint in der Schrittleiste mit einer Schaltfläche **Überspringen** neben **Weiter**. Ein übersprungener Schritt wird nicht validiert und sendet keine Werte; jeder andere sichtbare Schritt muss mit **Weiter** abgeschlossen werden, bevor **Senden** möglich ist:
 
 ```yaml
 wizard:
@@ -551,7 +553,7 @@ wizard:
     optional: true
 ```
 
-Der Benutzer kann die Seite Advanced öffnen, sie leer lassen, Weiter drücken und direkt zur Übersichtsseite weitergehen.
+Der Benutzer kann auf der Seite Advanced auf **Überspringen** klicken und direkt zur Übersichtsseite gehen, die den Schritt als übersprungen aufführt. **Weiter** prüft die Seite weiterhin, ihre Pflichtfelder müssen dafür also ausgefüllt sein.
 
 {: .note }
 > `when:` steuert die *Sichtbarkeit*; `optional:` steuert, *ob die Seite ausgefüllt werden muss*. Kombinieren Sie sie nicht: um eine Seite verschwinden zu lassen, verwenden Sie `when:`; um sie sichtbar, aber überspringbar zu halten, verwenden Sie `optional:`.
@@ -590,7 +592,7 @@ Der `name` eines Wizard-Schritts (standardmäßig der Name seines `subform`) ist
       default: $(__parent__.basics.hostname).local
 ```
 
-Das ist derselbe `__parent__`-Mechanismus, den `list`- und `yaml`-Subforms verwenden; siehe [Wie greife ich in einem Subform auf Daten des übergeordneten Formulars zu?](#how-do-i-access-parent-form-data-inside-a-subform).
+Das ist derselbe `__parent__`-Mechanismus, den `list`- und `yaml`-Unterformulare verwenden; siehe [Wie greife ich in einem Unterformular auf Daten des übergeordneten Formulars zu?](#how-do-i-access-parent-form-data-inside-a-subform).
 
 ---
 
@@ -627,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -649,7 +651,7 @@ fields:
 
 ### Ein verlorenes Admin-Passwort wiederherstellen
 
-Wenn Sie das Passwort des lokalen Kontos `admin` verloren haben und kein anderer Admin-Benutzer verfügbar ist, verwenden Sie die Wiederherstellungsoption `REINIT_ADMIN`. **Das ist keine Umgehung der Authentifizierung zur Laufzeit**: sie erzwingt beim Start nur ein einmaliges Zurücksetzen des lokalen Admin-Kontos, danach läuft die normale Authentifizierung.
+Wenn Sie das Passwort des lokalen Kontos `admin` verloren haben und kein anderer Admin-Benutzer verfügbar ist, verwenden Sie die Wiederherstellungsoption `REINIT_ADMIN`. **Das ist keine Umgehung der Authentifizierung zur Laufzeit**: Sie erzwingt beim Start nur ein einmaliges Zurücksetzen des lokalen Admin-Kontos, danach läuft die normale Authentifizierung.
 
 **Wie es funktioniert**
 
@@ -728,7 +730,7 @@ Für Secrets, die nur innerhalb eines Playbooks verwendet werden, können Sie au
 
 Informationen aus AWX oder der Ansible Automation Platform abfragen.
 
-Um Auswahllisten mit Daten aus AWX oder Tower zu füllen, verwenden Sie `fn.fnRestBasic` oder `fn.fnRestJwtSecure`. Seit 7.3.0 prüfen diese Hilfsfunktionen das Zertifikat der AWX-Adresse: bei einem selbstsignierten vertrauen Sie seiner CA mit `NODE_EXTRA_CA_CERTS`, oder setzen Sie [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) auf `1`.
+Um Auswahllisten mit Daten aus AWX oder Tower zu füllen, verwenden Sie `fn.fnRestBasic` oder `fn.fnRestJwtSecure`. Seit 7.3.0 prüfen diese Hilfsfunktionen das Zertifikat der AWX-Adresse: Bei einem selbstsignierten vertrauen Sie seiner CA mit `NODE_EXTRA_CA_CERTS`, oder setzen Sie [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) auf `1`.
 
 ```yaml
 name: Query awx
@@ -800,9 +802,9 @@ fields:
 
 AnsibleForms anpassen.
 
-AnsibleForms ist eine Webanwendung. Wenn Sie es nativ in Node.js betreiben, können Sie seine Dateien ersetzen oder ändern.  
-Empfohlen ist jedoch, es als Docker-Image zu betreiben und Volume- oder Datei-Mappings hinzuzufügen. Die Docker-Compose-Projekte mappen bereits Verzeichnisse, damit Datenbank, Playbooks, Protokolle, Zertifikate und SSH-Schlüssel persistent bleiben, und Sie können weitere Mappings hinzufügen. Ein eigenes Logo wird auf der Einstellungsseite **Logo** hochgeladen.  
-Die Datei `custom.js` enthält Ihre eigenen JavaScript-Funktionen zur Verwendung in Ausdrücken. Die eingebauten Funktionen verwenden das Präfix `fn.` (zum Beispiel fn.fnRestBasic); eigene Funktionen verwenden das Präfix `fnc.`.  
+AnsibleForms ist eine Webanwendung. Wenn Sie es nativ in Node.js betreiben, können Sie seine Dateien ersetzen oder ändern.
+Empfohlen ist jedoch, es als Docker-Image zu betreiben und Volume- oder Datei-Mappings hinzuzufügen. Die Docker-Compose-Projekte mappen bereits Verzeichnisse, damit Datenbank, Playbooks, Protokolle, Zertifikate und SSH-Schlüssel persistent bleiben, und Sie können weitere Mappings hinzufügen. Ein eigenes Logo wird unter **Einstellungen > Erscheinungsbild > Branding** hochgeladen.
+Die Datei `custom.js` enthält Ihre eigenen JavaScript-Funktionen zur Verwendung in Ausdrücken. Die eingebauten Funktionen verwenden das Präfix `fn.` (zum Beispiel fn.fnRestBasic); eigene Funktionen verwenden das Präfix `fnc.`.
 Auf dieselbe Weise können Sie eigene jq-Definitionen in der Datei `jq.custom.definitions` hinzufügen.
 
 ```yaml
@@ -821,14 +823,14 @@ volumes:
 
 ytt aktivieren.
 
-Um ytt zu verwenden, setzen Sie `USE_YTT=1`.  
+Um ytt zu verwenden, setzen Sie `USE_YTT=1`.
 Mehr Informationen über ytt finden Sie unter https://carvel.dev/ytt/.
 
 {: .important }  
-> Diese Funktion wurde nicht umfassend getestet, und seit sie als Erweiterung hinzugefügt wurde, kam keine Rückmeldung dazu.  
+> Diese Funktion wurde nicht umfassend getestet, und seit sie als Erweiterung hinzugefügt wurde, kam keine Rückmeldung dazu.
 > Wenn Sie ytt verwenden, müssen Sie den Designer deaktivieren: der Designer wandelt die YAML-Dateien in zwischengeschaltetes JSON um und verwirft dabei die ytt-Syntax (die aus YAML-Kommentaren besteht).
 
-Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen. Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:  
+Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen. Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -882,7 +884,7 @@ constants:
 
 ### Wie schränke ich ein, was Benutzer tun können (Rollenoptionen)?
 
-Über die Einschränkung hinaus, welche Formulare eine Rolle sehen kann, schalten die `options` einer Rolle Funktionen der Oberfläche für ihre Mitglieder ein oder aus. Siehe [Rollenoptionen](repositories/roles.html#role-options) für jede Option, ihren Standard und wie sich Optionen über Rollen hinweg kombinieren.
+Über die Einschränkung hinaus, welche Formulare eine Rolle sehen kann, schalten die `options` einer Rolle Funktionen der Oberfläche für ihre Mitglieder ein oder aus. Siehe [Rollenoptionen](repositories/role-options.html) für jede Option, ihren Standard und wie sich Optionen über Rollen hinweg kombinieren.
 
 ### Wie setze ich eigene RBAC-Logik in meinen Playbooks oder Formularen um?
 
@@ -933,10 +935,10 @@ fields:
 
 Die Benutzeridentität unterstützt Muster wie die folgenden:
 
-- **Abgleich mit einer RBAC-Konfigurationsdatei oder -Datenbank**: laden Sie eine YAML- oder JSON-Datei (mit `fn.fnReadYamlFile` oder einem Ausdruck), die Gruppen auf erlaubte Ressourcen abbildet, und filtern Sie dann nach `$(__user__.groups)`
-- **Audit-Trail**: übergeben Sie `__ansibleforms__.user.username` als Extra-Variable, um festzuhalten, wer den Job ausgelöst hat
-- **Dynamische Feldwerte**: zeigen Sie eine andere Menge von Enum-Auswahlen, füllen Sie Felder vor oder verbergen Sie Abschnitte abhängig von den Gruppen oder Rollen des Benutzers
-- **Autorisierung im Playbook**: stellen Sie sicher, dass `__ansibleforms__.user.groups` eine erforderliche Gruppe enthält, bevor das Playbook fortfährt, als zusätzliche Prüfung unabhängig von der `roles`-Liste des Formulars
+- **Abgleich mit einer RBAC-Konfigurationsdatei oder -Datenbank**: Laden Sie eine YAML- oder JSON-Datei (mit `fn.fnReadYamlFile` oder einem Ausdruck), die Gruppen auf erlaubte Ressourcen abbildet, und filtern Sie dann nach `$(__user__.groups)`
+- **Audit-Trail**: Übergeben Sie `__ansibleforms__.user.username` als Extra-Variable, um festzuhalten, wer den Job ausgelöst hat
+- **Dynamische Feldwerte**: Zeigen Sie eine andere Menge von Enum-Auswahlen, füllen Sie Felder vor oder verbergen Sie Abschnitte abhängig von den Gruppen oder Rollen des Benutzers
+- **Autorisierung im Playbook**: Stellen Sie sicher, dass `__ansibleforms__.user.groups` eine erforderliche Gruppe enthält, bevor das Playbook fortfährt, als zusätzliche Prüfung unabhängig von der `roles`-Liste des Formulars
 
 {: .note }
 > Das obige Objekt wird standardmäßig gesendet. Wenn die Instanz `EXTRAVARS_USER_FIELDS` setzt oder das Formular `userExtravars` setzt, werden nur die dort genannten Schlüssel gesendet, daher braucht ein Playbook, das auf `__ansibleforms__.user.groups` prüft, `groups` unter diesen Schlüsseln. Vor 7.9.0 heißt das Objekt `ansibleforms_user`, das weiterhin gesendet wird und veraltet ist. Das Feld `__user__` im Frontend kommt aus dem Login-Token und wird von keiner der beiden Einstellungen gekürzt.
@@ -987,15 +989,15 @@ Wählen Sie **Speichern** in der Auswahl neben **Senden**, um die Feldwerte zu s
 
 ### Wie erfasse ich strukturierte oder wiederholte Daten in einem Formular?
 
-Verwenden Sie `list`- und `yaml`-Felder mit Subforms (6.2.0+).
+Verwenden Sie `list`- und `yaml`-Felder mit Unterformularen (6.2.0+).
 
 Um komplexe strukturierte Daten zu erfassen, etwa eine Liste von Servern, eine Menge von Netzwerkschnittstellen oder ein einzelnes verschachteltes Objekt, verwenden Sie den Feldtyp `list` oder `yaml` zusammen mit einem `subform`.
 
-Ein **Subform** ist ein wiederverwendbares Formularfragment (definiert mit `type: subform`), das nie als eigenständige Kachel gezeigt wird. Es existiert nur, um von Feldern in anderen Formularen referenziert zu werden. Siehe die [Dokumentation zu Subforms](forms/subform.html) für die vollständige Referenz.
+Ein **Unterformular** ist ein wiederverwendbares Formularfragment (definiert mit `type: subform`), das nie als eigenständige Kachel gezeigt wird. Es existiert nur, um von Feldern in anderen Formularen referenziert zu werden. Siehe die [Dokumentation zu Unterformularen](forms/subform.html) für die vollständige Referenz.
 
 **Eine Liste strukturierter Zeilen erfassen: Feld `list`:**
 
-Ein Feld `list` öffnet das referenzierte Subform einmal pro Zeile:
+Ein Feld `list` öffnet das referenzierte Unterformular einmal pro Zeile:
 
 ```yaml
 - name: Server
@@ -1031,7 +1033,7 @@ Das Feld `yaml` hat drei Modi:
 |---|---|---|
 | **Editor** | Standard | Zeigt einen vollständigen YAML-Editor mit Syntaxhervorhebung, in den der Benutzer direkt tippen kann |
 | **Schreibgeschützt** | `readonly: true` | Stellt den YAML-Wert als formatierten, schreibgeschützten Text dar, ohne Bearbeitung |
-| **Subform** | `subform: MySubform` | Verbirgt den rohen Editor; öffnet das Subform beim Klick als Drilldown-Editor |
+| **Unterformular** | `subform: MySubform` | Verbirgt den rohen Editor; öffnet das Unterformular beim Klick als Drilldown-Editor |
 
 ```yaml
 fields:
@@ -1071,13 +1073,13 @@ fields:
 {: .note }
 > Das Feld `list` und der Formulartyp `subform` haben das Feld `table` und `tableFields` ersetzt, die in 7.0.0 entfernt wurden.
 
-### Wie greife ich in einem Subform auf Daten des übergeordneten Formulars zu?
+### Wie greife ich in einem Unterformular auf Daten des übergeordneten Formulars zu?
 
-Auf Feldwerte des übergeordneten Formulars aus einem Subform heraus über `__parent__` verweisen (v6.3.0+).
+Auf Feldwerte des übergeordneten Formulars aus einem Unterformular heraus über `__parent__` verweisen (v6.3.0+).
 
-Wenn sich ein Subform öffnet, ob aus einem Feld **`list`** (jeder Zeileneditor) oder einem Feld **`yaml`** im Subform-Modus, fügt AnsibleForms automatisch ein spezielles schreibgeschütztes Feld namens `__parent__` in das Subform ein. Es enthält eine Momentaufnahme **jedes Feldwerts des übergeordneten Formulars zum Zeitpunkt, als das Subform geöffnet wurde**, einschließlich Konstanten und Vars.
+Wenn sich ein Unterformular öffnet, ob aus einem Feld **`list`** (jeder Zeileneditor) oder einem Feld **`yaml`** im Unterformular-Modus, fügt AnsibleForms automatisch ein spezielles schreibgeschütztes Feld namens `__parent__` in das Unterformular ein. Es enthält eine Momentaufnahme **jedes Feldwerts des übergeordneten Formulars zum Zeitpunkt, als das Unterformular geöffnet wurde**, einschließlich Konstanten und Vars.
 
-So können Subform-Felder Ausdrücke verwenden, die auf Daten des übergeordneten Formulars verweisen, ohne zusätzliche Konfiguration.
+So können Unterformular-Felder Ausdrücke verwenden, die auf Daten des übergeordneten Formulars verweisen, ohne zusätzliche Konfiguration.
 
 #### Was steht in `__parent__`?
 {: .no_toc }
@@ -1097,9 +1099,9 @@ __parent__:
 ```
 
 {: .note }
-> `__parent__` wird **nicht an Ansible gesendet**; wie `__user__` wird es aus den Extravars entfernt. Es ist eine reine Frontend-Hilfe für Ausdrücke in Subforms.
+> `__parent__` wird **nicht an Ansible gesendet**; wie `__user__` wird es aus den Extravars entfernt. Es ist eine reine Frontend-Hilfe für Ausdrücke in Unterformularen.
 
-#### Auf Werte des übergeordneten Formulars in Subform-Ausdrücken zugreifen
+#### Auf Werte des übergeordneten Formulars in Unterformular-Ausdrücken zugreifen
 {: .no_toc }
 
 Verweisen Sie mit der üblichen Ausdruckssyntax `$(...)` auf Werte des übergeordneten Formulars:
@@ -1156,17 +1158,17 @@ Verweisen Sie mit der üblichen Ausdruckssyntax `$(...)` auf Werte des übergeor
       columns: [node_name, node_type]
 ```
 
-#### Verschachtelte Subforms
+#### Verschachtelte Unterformulare
 {: .no_toc }
 
-`__parent__` verweist immer auf das **unmittelbar übergeordnete** Formular. Wenn Sie eine `list` in ein Subform verschachteln, das selbst aus einem übergeordneten Formular geöffnet wird, enthält das `__parent__` des inneren Subforms die Daten des mittleren Subforms. Um weitere Ebenen zu erreichen, verketten Sie Verweise wie `$(__parent__.__parent__.someField)`, sofern das mittlere Subform sein eigenes `__parent__` ebenfalls weitergibt.
+`__parent__` verweist immer auf das **unmittelbar übergeordnete** Formular. Wenn Sie eine `list` in ein Unterformular verschachteln, das selbst aus einem übergeordneten Formular geöffnet wird, enthält das `__parent__` des inneren Subforms die Daten des mittleren Subforms. Um weitere Ebenen zu erreichen, verketten Sie Verweise wie `$(__parent__.__parent__.someField)`, sofern das mittlere Unterformular sein eigenes `__parent__` ebenfalls weitergibt.
 
 ### Wie migriere ich von `table` / `tableFields` zu `list` / `subform`?
 
 Das Feld `table` und die Eigenschaft `tableFields` wurden in 6.2.0 als veraltet markiert und in 7.0.0 entfernt, und ein Formular, das sie noch verwendet, besteht die Validierung nicht. So migrieren Sie:
 
 1. Übernehmen Sie die Spalten aus `tableFields` in ein neues Formular mit `type: subform` und regulären `formfields`
-2. Ersetzen Sie das Feld `table` durch ein Feld `list`, das über `subform: MySubformName` auf das Subform verweist
+2. Ersetzen Sie das Feld `table` durch ein Feld `list`, das über `subform: MySubformName` auf das Unterformular verweist
 
 **Vorher:**
 ```yaml
@@ -1236,7 +1238,7 @@ Die Eigenschaft `from` von Enum-Spalten in `tableFields` füllte die Auswahlmög
           type: text
 ```
 
-**Nachher: Subform mit `__parent__`-Ausdruck:**
+**Nachher: Unterformular mit `__parent__`-Ausdruck:**
 
 ```yaml
 - name: Member
@@ -1269,5 +1271,5 @@ Die Eigenschaft `from` von Enum-Spalten in `tableFields` füllte die Auswahlmög
 ```
 
 {: .note }
-> `$(__parent__.available_departments)` gibt den **aktuellen Wert** dieses Felds zurück; ist dieses Feld selbst ein dynamisches Ausdrucksfeld, sieht das Subform daher immer das zuletzt ausgewertete Ergebnis aus dem übergeordneten Formular.
+> `$(__parent__.available_departments)` gibt den **aktuellen Wert** dieses Felds zurück; ist dieses Feld selbst ein dynamisches Ausdrucksfeld, sieht das Unterformular daher immer das zuletzt ausgewertete Ergebnis aus dem übergeordneten Formular.
 

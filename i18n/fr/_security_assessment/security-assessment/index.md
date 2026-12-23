@@ -1,9 +1,11 @@
 ---
 layout: default
-title: Vue d'ensemble
+title: "Vue d'ensemble"
 nav_order: 1
 permalink: /security-assessment/
-translated_from: 4357493c88da7b9bbd30f0a5ea185be3e6438abd
+redirect_from:
+  - /security/
+translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
 ---
 
 # Évaluation de la sécurité
@@ -31,10 +33,11 @@ Les pages répondent aux questions d'une revue de sécurité, de la conception �
 
 | Page | Contenu |
 |---|---|
-| [Mesures de sécurité](measures.html) | Connexion, autorisations, secrets stockés, piste d'audit, navigateur, serveur, connexions et conteneurs |
+| [Renforcement](../security/hardening.html) | Verrouiller une instance : le compte admin, les limites de connexion, les expressions, les données des jobs et les options de rôle |
+| [Mesures de sécurité](measures.html) | Connexion, autorisations, secrets stockés, journal d'audit, navigateur, serveur, connexions et conteneurs |
 | [Développement sécurisé](development.html) | Comment une modification est relue et testée, analyse du code et des dépendances, construction des images, versions prises en charge |
 | [Signaler une vulnérabilité](reporting.html) | Comment signaler un problème en privé, et ce qui se passe ensuite |
 | [Avis de sécurité](advisories.html) | Chaque vulnérabilité publiée, avec sa CVE, sa gravité et la version corrigée |
 | [FAQ de l'évaluation](faq.html) | Des réponses courtes aux questions les plus fréquentes des questionnaires de sécurité |
 
-Pour sécuriser une instance plutôt que l'évaluer, voir [Sécurité](../security/) dans le guide de l'administrateur.
+Pour sécuriser une instance plutôt que l'évaluer, commencez par [Renforcement](../security/hardening.html), puis [HTTPS](../security/https.html) et [Clés de chiffrement](../security/secrets.html).

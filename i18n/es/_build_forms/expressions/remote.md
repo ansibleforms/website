@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Expresiones remotas
-parent: Expresiones
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Expresiones remotas"
+parent: "Expresiones"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Expresiones remotas
@@ -17,10 +17,10 @@ Funciones del lado del servidor para fechas, redes, archivos, SSH y nombres nume
 
 ---
 
-Los siguientes ejemplos se ejecutan con la propiedad de campo `runLocal: false` (por defecto).  
+Los siguientes ejemplos se ejecutan con la propiedad de campo `runLocal: false` (por defecto).
 Se evalúan en el lado del servidor.
 
-Como evaluar código en el servidor es un riesgo de seguridad, la expresión se sanea y se limita a las funciones que incluye AnsibleForms y a las [funciones que añadas tú](#your-own-functions).  
+Como evaluar código en el servidor es un riesgo de seguridad, la expresión se sanea y se limita a las funciones que incluye AnsibleForms y a las [funciones que añadas tú](#your-own-functions).
 Las expresiones del lado del servidor sirven para obtener información de fuentes de datos como archivos, APIs REST y comandos SSH.
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Obtener un nombre con numeración incremental
 
-En un array de cadenas con números incrementales (server001, server002, ...), puede que necesites encontrar el siguiente nombre disponible.  
+En un array de cadenas con números incrementales (server001, server002, ...), puede que necesites encontrar el siguiente nombre disponible.
 Esta función también está disponible como expresión local (sin el prefijo `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

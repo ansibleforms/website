@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 作为代码
+title: "作为代码"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # 作为代码
@@ -48,6 +48,13 @@ controller_notifications:
   - name: ops-slack
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # Slack 传入 Webhook
+
+  - name: dba-slack
+    type: slack
+    delivery: app                    # 使用 Slack 应用，从 7.12.0 起
+    chat_id: C0123456789             # Slack 频道的 ID
+    token_credential: slack-bot      # 密码为机器人令牌的 api 凭据
+    app_token_credential: slack-app  # 密码为应用级令牌的 api 凭据
 
   - name: ops-teams
     type: teams

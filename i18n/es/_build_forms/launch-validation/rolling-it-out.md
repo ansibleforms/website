@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Despliegue
-parent: Validación del lanzamiento
+title: "Despliegue"
+parent: "Validación del lanzamiento"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Despliegue
@@ -32,7 +32,7 @@ Llevar una instancia a enforce, y las limitaciones conocidas
 
 La validación del lanzamiento todavía no lo cubre todo:
 
-- Los **formularios con asistente** no se pueden relanzar con cambios, y un trabajo de asistente lanzado antes de la 7.0 no se puede relanzar con `enforce` (no guardaba los valores de sus pasos). El servidor MCP no puede lanzar formularios con asistente.
+- **Los trabajos de asistente** lanzados antes de la 7.0 no guardaban los valores de sus pasos, así que no se pueden relanzar con `enforce`, ni con cambios.
 - La **resolución de marcadores** en el navegador sigue usando su propia copia del código del servidor; en casos límite poco frecuentes (`__undefined__`, comillas dentro de expresiones) los dos podrían resolver un marcador de forma distinta. `log` revela esas diferencias.
 - Las expresiones **`runLocal`** se ejecutan en el motor JavaScript del navegador en el navegador y en un sandbox en el servidor; el mismo código produce el mismo resultado, salvo cuando depende de la zona horaria o el idioma del navegador.
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Telegram
-parent: Meldingskanalen
-nav_order: 3
-translated_from: e5901e558d29fbb2fcd9d548dc4babcfe7c96fdd
+title: "Telegram"
+parent: "Kanalen"
+nav_order: 5
+translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
 ---
 
 # Telegram

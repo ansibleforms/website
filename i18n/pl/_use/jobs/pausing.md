@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wstrzymywanie zadań
-parent: Zadania
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "Wstrzymywanie zadań"
+parent: "Zadania"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # Wstrzymywanie zadań
@@ -95,11 +95,11 @@ Gdy runner wrócił po restarcie bez playbooka, zadanie jest wstrzymywane zamias
 Playbook dobrze się wznawia, gdy:
 
 * każdy task ma `name` bez Jinja, którego nie używa żaden inny task playbooka;
-* używa `import_tasks` i `import_role`, bez `include_tasks`, `include_role`, `add_host` czy `group_by`;
+* używa `import_tasks` i `import_role`, bez `include_tasks`, `include_role`, `add_host`, `group_by` czy `run_once`;
 * taski są idempotentne: task działający przy zatrzymaniu runnera rusza znów na każdym hoście;
 * jego plays działają ze strategią `linear`, bez `serial` i `vars_prompt`.
 
-Wznowienie jest odrzucane tam, gdzie nic nie da się odtworzyć, np. w bloku z `rescue` lub `always`, albo gdy powiadomiony handler jeszcze nie zadziałał. Strona ukrywa wtedy **Wznów**, wyjście podaje powód, a zostaje tylko **Przerwij**.
+Wznowienie jest odrzucane tam, gdzie nic nie da się odtworzyć, np. w bloku z `rescue` lub `always`, albo gdy powiadomiony handler jeszcze nie zadziałał. Strona ukrywa wtedy **Wznów**, jej wynik podaje powód, a zostaje tylko **Przerwij**.
 
 ---
 
@@ -111,7 +111,7 @@ Wstrzymanie playbooka wymaga runnera w wersji 7.10.0 lub nowszej, a jego punkty 
 |---|---|---|
 | [Runner Node](../rte/run.html), tryb `outbound` lub `inbound` | Tak | Tak |
 | Runner Node, przestarzały tryb `database` | Tak | Nie: zadanie kończy się jako porzucone |
-| [Runner](../rte/runner/#pause-and-resume) w Go | Tak, na Docker, Podman i Kubernetes | Tak |
+| [Runner AnsibleForms](../rte/runner/#pause-and-resume) | Tak, na Docker, Podman i Kubernetes | Tak |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Nie | Nie |
 
-Na Kubernetes zadania, które Runner uruchomił przed aktualizacją do 7.10.0, nie można wstrzymać: zapisuje on pauzę w logu, a zadanie działa dalej. Playbook uruchomiony przed 7.10.0 nie ma punktów kontrolnych i nie może zostać wznowiony po restarcie.
+Na Kubernetes zadania, które runner uruchomił przed aktualizacją do wersji 7.10.0, nie można wstrzymać: zapisuje on pauzę w dzienniku, a zadanie działa dalej. Playbook uruchomiony przed wersją 7.10.0 nie ma punktów kontrolnych i nie może zostać wznowiony po restarcie.

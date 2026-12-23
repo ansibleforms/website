@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Consultes jq
-parent: Expressions
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "Consultes jq"
+parent: "Expressions"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # Consultes jq
@@ -38,8 +38,8 @@ A partir de la 7.3.0, un filtre jq s'executa com a màxim [`JQ_TIMEOUT_SECONDS`]
 
 ## Funcions JQ integrades
 
-Totes les funcions que obtenen dades accepten una consulta JSON (jq), un llenguatge per manipular objectes i matrius de dades.  
-Quan manipules dades, potser necessites convertir bytes a KB, MB o GB, o arrodonir nombres.  
+Les funcions REST, de fitxers, de credencials, de consultes a bases de dades i SSH accepten una consulta JSON (jq), per transformar objectes i matrius.
+Quan manipules dades, potser necessites convertir bytes a KB, MB o GB, o arrodonir nombres.
 Per a això, AnsibleForms inclou unes quantes funcions jq pròpies:
 
 - **fn2KB**: de bytes a KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+També pots afegir funcions jq pròpies, vegeu [Les teves pròpies funcions](remote.html#your-own-functions). La propietat de camp `jq` només transforma el resultat d'una `query`: en un camp amb una `expression`, passa el jq a la funció.

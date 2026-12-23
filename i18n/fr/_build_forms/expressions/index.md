@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Expressions
-nav_order: 1
+title: "Expressions"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # Expressions
@@ -41,7 +41,7 @@ Les expressions JavaScript sont évaluées soit **côté serveur** (par défaut)
 
 Comme les expressions sont évaluées avec la fonction JavaScript `eval`, l'injection de code est un risque potentiel :
 
-- **Les expressions côté serveur** passent d'abord par un filtre : chaque appel doit être une fonction `fn.` ou `fnc.`, et les lignes multiples, `;`, les template literals, `process.env` et les moyens de sortir d'`eval` (`import`, `require`, `constructor`, ...) sont refusés.
+- **Les expressions côté serveur** passent d'abord par un filtre : chaque appel doit être une fonction `fn.` ou `fnc.`, et `;`, les template literals, `process.env` et les moyens de sortir d'`eval` (`import`, `require`, `constructor`, ...) sont refusés. Depuis la 7.0.0, le navigateur n'envoie que les valeurs : le serveur prend l'expression elle-même dans le formulaire.
 - **Les expressions côté client** sont évaluées dans le bac à sable du navigateur et peuvent être considérées comme sûres.
 
 La sévérité du filtre dépend de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) :
@@ -54,6 +54,8 @@ La sévérité du filtre dépend de [`EXPRESSION_SANITIZER`](../customization/se
 | `legacy` | les règles de la 6.2.1, qui permettaient à tout utilisateur authentifié d'exécuter du code sur le serveur ; uniquement pour une mise à niveau, et uniquement dans l'environnement réel (pas depuis la page des paramètres) |
 
 Une valeur vide ou inconnue équivaut à `strict`. Un changement s'applique à l'expression suivante, sans redémarrage.
+
+Une expression peut s'étendre sur plusieurs lignes dans le YAML. Ses retours à la ligne sont supprimés avant son exécution, si bien qu'un commentaire `//` mettrait tout le reste en commentaire : utilisez `/* */`, ou ne mettez pas de commentaires.
 
 ---
 

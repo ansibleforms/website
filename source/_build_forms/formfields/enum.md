@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Enum
-parent: Formfields
-nav_order: 10
+parent: Fields
+nav_order: 8
 ---
 
 # Enum Formfield
@@ -82,9 +82,9 @@ The properties available to a `enum` field, grouped by purpose:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (default)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -108,7 +108,7 @@ The properties available to a `enum` field, grouped by purpose:
 
 ## Trees
 
-Rows can hold rows of their own: a group with its jobs, a datacenter with its clusters and their hosts. Name the key that holds them in `childrenColumn` and the enum shows a tree that folds open, as deep as the data goes. With one column it looks like a tree, with several like a table whose rows fold open.
+From 7.9.0 rows can hold rows of their own: a group with its jobs, a datacenter with its clusters and their hosts. Name the key that holds them in `childrenColumn` and the enum shows a tree that folds open, as deep as the data goes. With one column it looks like a tree, with several like a table whose rows fold open.
 
 ```yaml
 - name: groups
@@ -162,7 +162,7 @@ Selecting a row never selects its children. When several levels can be selected 
 
 ## Details
 
-A row can show more than its columns. `detailView` sets where:
+From 7.9.0 a row can show more than its columns. `detailView` sets where:
 
 - `row`: each row gets an info icon at its end, and a click on it opens the row's details under the row.
 - `split`: the rows on the left, the details of the row clicked last on the right. For a `sticky` enum; a dropdown shows them as with `row`.

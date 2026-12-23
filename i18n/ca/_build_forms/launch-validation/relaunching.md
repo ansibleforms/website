@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Rellançament
-parent: Validació del llançament
+title: "Rellançament"
+parent: "Validació del llançament"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # Rellançament
@@ -33,6 +33,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
   -d '{ "values": { "vm_size": "large" } }'
 ```
+
+Des de la 7.4.0 un [assistent](../forms/wizard.html) rep els seus canvis per pas, com ara `{ "values": { "network": { "vlan": "120" } } }`. Un pas que s'havia omès i que rep canvis deixa d'estar omès.
 
 ---
 

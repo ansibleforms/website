@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Correo
-parent: Canales de notificación
+title: "Correo"
+parent: "Canales"
 nav_order: 1
-translated_from: 2fb38936c82366b19f36681671ff55d3e00213dc
+translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
 ---
 
 # Correo
@@ -44,7 +44,7 @@ El primer canal de correo pasa a ser el predeterminado.
 
 Un solo canal de correo a la vez es el predeterminado, marcado con una etiqueta **Predeterminado** en la lista. **Usar como predeterminado** en el menú de una fila lo pasa a otro canal, igual que el interruptor **Predeterminado** de la pestaña **Detalles** de la página de un canal.
 
-Desde la 7.6.0, la aplicación no envía ningún correo mientras ningún canal de correo sea el predeterminado, o mientras el predeterminado esté desactivado. Antes de la 7.6.0, los ajustes de correo estaban en la página de ajustes; la actualización los convirtió en un canal de correo predeterminado llamado `default`, con una nueva credencial smtp `mail-login` para su inicio de sesión.
+Desde la 7.6.0, la aplicación no envía ningún correo mientras ningún canal de correo sea el predeterminado, o mientras el predeterminado esté desactivado; solo un formulario que nombra un canal de correo propio sigue enviando por ese canal. Antes de la 7.6.0, los ajustes de correo estaban en la página de configuración; la actualización los convirtió en un canal de correo predeterminado llamado `default`, con una nueva credencial smtp `mail-login` para su inicio de sesión.
 
 ---
 
@@ -56,13 +56,13 @@ Un canal creado antes de que las credenciales guardaran un servidor conserva en 
 
 ## Qué envía
 
-Una solicitud de aprobación es un correo con el título y el mensaje del formulario y, desde la 7.12.0, tres botones: **Aprobar**, **Rechazar** y **Abrir el trabajo**. Aprobar y Rechazar abren la revisión del trabajo en AnsibleForms con esa opción lista; el aprobador aún confirma allí. Una notificación de trabajo es un correo con su título, su texto y un botón al trabajo. Sin **URL raíz pública** (**Sistema > General**, pestaña **Servidor**) los correos no llevan botones, ya que no hay ninguna dirección a la que enlazar.
+Una solicitud de aprobación es un correo con el título y el mensaje del formulario y, desde la 7.12.0, tres botones: **Aprobar**, **Rechazar** y **Abrir el trabajo**. Aprobar y Rechazar abren la revisión del trabajo en AnsibleForms con esa opción lista; el aprobador aún confirma allí. Una notificación de trabajo es un correo con su título, su texto y un botón al trabajo; cuando un trabajo termina, el texto es la salida del trabajo. Mientras la **URL raíz pública** (**Sistema > General**, pestaña **Servidor**) esté vacía, no se envía ninguno de los dos y el registro lo indica, aunque **Enviar prueba** funciona.
 
 ---
 
 ## Como código
 
-En un repositorio o en el config seed, un canal de correo nombra su credencial:
+En un repositorio o en la semilla de configuración, un canal de correo nombra su credencial:
 
 ```yaml
 controller_notifications:

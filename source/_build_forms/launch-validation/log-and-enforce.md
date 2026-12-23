@@ -23,14 +23,14 @@ Every launch is checked, but nothing changes for the user. A warning is written 
 - the launch **would be refused**, with the reason (field names and rule types only, never values):
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - the extravars the client sent **differ** from the ones the server builds, with the top-level keys that differ:
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 

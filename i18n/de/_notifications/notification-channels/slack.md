@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Slack
-parent: Benachrichtigungskanäle
-nav_order: 2
+title: "Slack"
+parent: "Kanäle"
+nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: eb85537be19112e648469023c1aa8eb48429dd1e
+translated_from: bfe1e7a09fb89a8eabaa7c04bcea1c40e961a4b7
 ---
 
 # Slack
@@ -36,15 +36,15 @@ Ein eingehender Webhook gehört zu einer Slack-App, die Sie einmal für Ihren Wo
 3. Wählen Sie **Add New Webhook to Workspace**, wählen Sie den Kanal, etwa `#ops`, und erlauben Sie es.
 4. Kopieren Sie die Webhook-URL. Sie beginnt mit `https://hooks.slack.com/services/`.
 
-Jeder Slack-Kanal braucht seinen eigenen Webhook: für `#ops` und `#dba-approvals` legen Sie zwei Webhooks und zwei Kanäle in AnsibleForms an.
+Jeder Slack-Kanal braucht seinen eigenen Webhook: Für `#ops` und `#dba-approvals` legen Sie zwei Webhooks und zwei Kanäle in AnsibleForms an.
 
 ---
 
 ## Ihn anlegen
 
-Unter **Verbindungen > Benachrichtigungen**, **Benachrichtigungskanal hinzufügen**, geben Sie ihm einen Namen wie `ops-slack` und wählen den Typ **Slack**. Der Schritt **Webhook** fragt nach einer Sache, dem **Webhook**: fügen Sie die kopierte URL ein.
+Klicken Sie unter **Verbindungen > Benachrichtigungen** auf **Benachrichtigungskanal hinzufügen**, geben Sie ihm einen Namen wie `ops-slack` und wählen Sie den Typ **Slack**. Lassen Sie im Schritt **Zustellung** (ab 7.12.0) **Eingehender Webhook** stehen. Der Schritt **Webhook** fragt nach einer Sache, dem **Webhook**: Fügen Sie die kopierte URL ein.
 
-Wer diese Adresse hat, kann in Ihren Kanal posten, daher behandelt AnsibleForms sie als Geheimnis: sie wird verschlüsselt gespeichert und nach dem Speichern nie wieder angezeigt. Um sie zu ändern, fügen Sie eine neue ein.
+Wer diese Adresse hat, kann in Ihren Kanal posten, daher behandelt AnsibleForms sie als Geheimnis: Sie wird verschlüsselt gespeichert und nach dem Speichern nie wieder angezeigt. Um sie zu ändern, fügen Sie eine neue ein.
 
 ---
 
@@ -56,13 +56,13 @@ Jede Nachricht hat ihren Titel fett, ihren Text und Schaltflächen darunter:
 - Eine [Genehmigungsanfrage](../notifications/approvals.html) hat ab 7.12.0 **Genehmigen**, **Ablehnen** und **Job öffnen**. Genehmigen und Ablehnen öffnen die Prüfung des Jobs in AnsibleForms mit dieser Wahl; der Genehmiger bestätigt dort, nach der Anmeldung falls nötig.
 - Ist eine Genehmigungsstufe entschieden, kommt eine kurze Folgenachricht, etwa "Job 42: approved by maria at 10:42", mit einer Schaltfläche zum Job (ab 7.12.0). Eine über einen Webhook gepostete Nachricht lässt sich danach nicht ändern, daher erfährt der Kanal das Ergebnis über die Folgenachricht.
 
-Ohne **Öffentliche Root-URL** (**System > Allgemein**, Tab **Server**) tragen die Nachrichten keine Schaltflächen, da es keine Adresse gibt, auf die sie zeigen könnten.
+Ohne **Öffentliche Root-URL** (**System > Allgemein**, Tab **Server**) tragen die Nachrichten keine Schaltflächen, da es keine Adresse gibt, auf die sie zeigen könnten. Nur Genehmigen und Ablehnen einer Slack-App bleiben, da sie in Slack abstimmen.
 
 ---
 
 ## Als Code
 
-In einem Repository oder im Config-Seed kommt der Webhook aus einer Umgebungsvariablen, sodass er nie in git steht:
+In einem Repository oder im Config-Seed kommt der Webhook aus einer Umgebungsvariablen, sodass er nie in Git steht:
 
 ```yaml
 controller_notifications:
@@ -83,7 +83,7 @@ Siehe [Als Code](../notifications/as-code.html).
 
 ## In Slack abstimmen
 
-Ab 7.12.0 kann ein Slack-Kanal über eine Slack-App statt über einen Webhook posten. Seine Genehmigungsanfragen tragen dann die Schaltflächen **Genehmigen** und **Ablehnen**, die in Slack selbst abstimmen, nachdem Slack den Genehmiger um Bestätigung bittet. Die Nachricht wird bei jeder Stimme bearbeitet, etwa "Approved by maria at 10:42 (1 of 2)", und verliert ihre Schaltflächen, sobald die Stufe entschieden ist.
+Ab 7.12.0 kann ein Slack-Kanal über eine Slack-App statt über einen Webhook posten. Seine Genehmigungsanfragen tragen dann die Schaltflächen **Genehmigen** und **Ablehnen**, die in Slack selbst abstimmen, nachdem Slack den Genehmiger um Bestätigung bittet. Die Nachricht wird bei jeder Stimme bearbeitet, etwa „Approved by maria at 10:42. 1 of 2 approvals.“, und verliert ihre Schaltflächen, sobald die Stufe entschieden ist.
 
 Nichts im Internet muss AnsibleForms erreichen. AnsibleForms öffnet selbst eine Verbindung zu Slack (Slack nennt das Socket Mode), und die Klicks kommen darüber zurück.
 
@@ -117,26 +117,28 @@ Erstellen Sie eine Slack-App pro AnsibleForms-Instanz. Slack gibt jeden Klick nu
 
 ### Sie in AnsibleForms hinzufügen
 
-Legen Sie zuerst jedes Token in Anmeldedaten vom Typ **api** unter **Verbindungen > Anmeldedaten** ab, das Token als Passwort: eine für das Bot-Token, eine für das App-Token. Legen Sie dann den Kanal mit dem Typ **Slack** und der Zustellung **Slack-App** an. Er fragt nach der **Kanal-ID**, den Anmeldedaten **Bot-Token** und den Anmeldedaten **App-Token**.
+Legen Sie zuerst jedes Token in Anmeldedaten vom Typ **api** unter **Verbindungen > Anmeldedaten** ab, das Token als Passwort: einmal für das Bot-Token, einmal für das App-Token. Legen Sie dann den Kanal mit dem Typ **Slack** und der Zustellung **Slack-App** an. Er fragt nach den Anmeldedaten **Bot-Token** und den Anmeldedaten **App-Token**, dann nach der **Kanal-ID**.
 
 Nach dem Speichern zeigt die Seite des Kanals seine **Verbindung**: verbunden oder warum nicht. **Test senden** prüft beide Tokens und postet eine Testnachricht, sodass ein nicht in den Kanal eingeladener Bot sofort auffällt.
 
 ### Wer abstimmt
 
-Wer klickt, ist der AnsibleForms-Benutzer mit derselben Mailadresse wie sein Slack-Konto, unter den Benutzern, die sich schon einmal bei AnsibleForms angemeldet haben. Seine Stimme zählt wie eine in der App abgegebene: die Genehmiger der Genehmigung, Vertretungen, die Zahl der nötigen Genehmigungen und die Regel, dass ein Antragsteller seinen eigenen Job nicht genehmigt, gelten alle. Die Ausgabe des Jobs sagt es, etwa "approved by maria, in Slack".
+Wer klickt, ist der AnsibleForms-Benutzer mit derselben E-Mail-Adresse wie sein Slack-Konto: ein lokaler Benutzer oder ein Benutzer aus einem Verzeichnis oder Single Sign-on, der sich schon einmal bei AnsibleForms angemeldet hat. Seine Stimme zählt wie eine in der App abgegebene: Die Genehmiger der Genehmigung, Vertretungen, die Zahl der nötigen Genehmigungen und die Regel, dass ein Antragsteller seinen eigenen Job nicht genehmigt, gelten alle. Die Ausgabe des Jobs sagt es, etwa „approved by maria, in Slack“.
 
-Kann ein Klick nicht zählen, sieht nur die Person, die geklickt hat, in Slack warum: ihre Mail passt zu keinem Benutzer, sie ist keine Genehmigerin dieser Stufe, oder die Stufe ist schon entschieden.
+Kann ein Klick nicht zählen, sieht nur die Person, die geklickt hat, in Slack, warum: Ihre E-Mail-Adresse passt zu keinem Benutzer, mehrere Benutzer haben sie, sie gehört nicht zu den Genehmigern dieser Stufe, oder die Stufe ist schon entschieden.
 
 ### Als Code
+
+Ein Kanal mit Slack-App nennt seine beiden Anmeldedaten, hier neben ihm deklariert, mit den Token in Umgebungsvariablen:
 
 ```yaml
 controller_credentials:
   - name: slack-bot
-    type: api
+    credential_type: api
     password: ${SLACK_BOT_TOKEN}
 
   - name: slack-app
-    type: api
+    credential_type: api
     password: ${SLACK_APP_TOKEN}
 controller_notifications:
   - name: dba-slack

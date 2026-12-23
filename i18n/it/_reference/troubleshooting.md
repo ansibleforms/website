@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Risoluzione dei problemi
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Risoluzione dei problemi"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # Risoluzione dei problemi
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **Perché succede**
 
-Lo schema `AnsibleForms` manca o è incompleto. Un database *vuoto* viene preparato automaticamente all'avvio, a meno che [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) non sia `0`. Se questo non riesce, per esempio perché l'utente del database non può creare uno schema, il log dice `Failed to create the schema automatically : <reason>`. Uno schema che esiste ma a cui mancano delle tabelle (`Table '<name>' is not present`) non viene mai ricreato automaticamente, perché creare lo schema elimina prima tutte le tabelle. La pagina del database dice allora *It appears that you have an unuseable schema*.
+Lo schema `AnsibleForms` manca o è incompleto. Un database *vuoto* viene preparato automaticamente all'avvio, a meno che [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) non sia `0`. Se questo non riesce, per esempio perché l'utente del database non può creare uno schema, il log dice `Failed to create the schema automatically: <reason>`. Uno schema che esiste ma a cui mancano delle tabelle (`Table '<name>' is not present`) non viene mai ricreato automaticamente, perché creare lo schema elimina prima tutte le tabelle. La pagina del database dice allora *It appears that you have an unusable schema*.
 
 **Come risolverlo**
 
@@ -181,13 +181,13 @@ La configurazione di base (i ruoli, le categorie e le costanti) non si è potuta
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un errore di sintassi YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un file vuoto, o con solo commenti |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Lo stesso ruolo è definito due volte |
-| `There is no config.yaml nor could one be created from template.` | Il file della configurazione di base manca e la sua cartella non è scrivibile |
+| `The roles and the categories of a new install could not be written.` | Una nuova installazione non può scrivere i loro file, perché la cartella non è scrivibile |
 | `There is no forms directory nor could there be one created from template.` | La cartella dei moduli manca e non si può creare |
 | Qualsiasi altra riga | La configurazione viola lo schema, per esempio un ruolo senza `groups` |
 
 **Come risolverlo**
 
-Correggi il file che dà la chiave nel repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti**, o nella sua cartella locale ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) quando nessun repository la contiene, o il file indicato da [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (deprecato dalla 7.11.0) per ciò che vi si trova ancora. Quando mancano dei file, fai puntare [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) a una posizione scrivibile e persistente. Vedi [Ruoli](repositories/roles.html), [Categorie](repositories/categories.html) e [Costanti](repositories/constants.html) per la struttura.
+Correggi il file che dà la chiave nel repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti**, o nella sua cartella locale ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)) quando nessun repository la contiene, o il file indicato da [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (deprecato dalla 7.11.0) per ciò che vi si trova ancora. Quando non è stato possibile scrivere file o cartelle, fai puntare questi percorsi e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) a una posizione scrivibile e persistente. Vedi [Ruoli](repositories/roles.html), [Categorie](repositories/categories.html) e [Costanti](repositories/constants.html) per la struttura.
 
 ---
 
@@ -243,7 +243,7 @@ Failed to save forms
 
 **Perché succede**
 
-Il designer valida ogni modulo rispetto allo schema prima di scrivere qualsiasi cosa. Ogni riga di `<messages>` indica il modulo e il campo che violano una regola. Le opzioni rimosse nella 7.0.0 hanno un messaggio apposito, per esempio `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+Il designer valida ogni modulo rispetto allo schema prima di scrivere qualsiasi cosa. Ogni riga di `<messages>` indica il modulo e il campo che violano una regola. Le opzioni rimosse nella 7.0.0 hanno un messaggio apposito, per esempio `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Come risolverlo**
 
@@ -253,10 +253,10 @@ Correggi i campi indicati dai messaggi. Per le opzioni rimosse dalla 7.0.0, segu
 
 ## The editor is read-only
 
-Il designer mostra **Bloccato** con il nome di un altro utente, e il salvataggio non riesce con:
+Il designer mostra **Bloccato da** un altro utente, e il salvataggio non riesce con:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Perché succede**
@@ -265,7 +265,7 @@ Solo una persona alla volta può modificare i moduli. Il blocco viene preso quan
 
 **Come risolverlo**
 
-Chiedi a `<username>` di fermare il designer. Se non è possibile, usa **Force Unlock** nel designer. Chi detiene il blocco perde le modifiche che non ha salvato.
+Chiedi a `<username>` di disattivare **Avvia designer**. Se non è possibile, un admin può premere **Rilascia** nel designer. Chi detiene il blocco perde le modifiche che non ha salvato.
 
 ---
 
@@ -407,7 +407,7 @@ Il log del server non mostra nulla per queste chiamate, e lo stesso utente può 
 
 **Perché succede**
 
-Prima della 7.1.0, il token di accesso conteneva ogni gruppo dell'utente, e i gruppi di Entra ID vi comparivano due volte, per object id e per nome. Il browser invia quel token nell'header `Authorization` di ogni richiesta, quindi un utente in un centinaio di gruppi o più si ritrova con un header di ben oltre 16 KB. Node.js rifiuta gli header di richiesta più grandi di 16 KB con un 431, prima che la richiesta raggiunga AnsibleForms, ed è per questo che non viene registrato nulla. Un reverse proxy davanti può rifiutare la richiesta anche prima: Nginx consente per impostazione predefinita 8 KB per campo di header (`large_client_header_buffers 4 8k`), e risponde invece 400.
+Prima della 7.1.0, il token di accesso conteneva ogni gruppo dell'utente, e i gruppi di Entra ID vi comparivano due volte, per object id e per nome. Il browser invia quel token nell'intestazione `Authorization` di ogni richiesta, quindi un utente in un centinaio di gruppi o più si ritrova con un'intestazione di ben oltre 16 KB. Node.js rifiuta le intestazioni di richiesta più grandi di 16 KB con un 431, prima che la richiesta raggiunga AnsibleForms, ed è per questo che non viene registrato nulla. Un reverse proxy davanti può rifiutare la richiesta anche prima: Nginx consente per impostazione predefinita 8 KB per campo di intestazione (`large_client_header_buffers 4 8k`), e risponde invece 400.
 
 **Come risolverlo**
 
@@ -416,7 +416,7 @@ Aggiorna alla 7.1.0 o successiva: il token di accesso non contiene più i gruppi
 * impostare un **Filtro gruppi** sul provider in **Accesso > SSO**, un'espressione regolare che mantiene solo i gruppi usati dai tuoi ruoli, vedi [Entra ID](authentication/entra-id.html) o [OIDC](authentication/oidc.html); l'utente accede di nuovo per ottenere un token più piccolo
 * oppure alzare il limite di Node.js con la variabile d'ambiente `NODE_OPTIONS=--max-http-header-size=65536`, e riavviare AnsibleForms
 
-Dalla 7.1.0, [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) imposta lo stesso limite, 16384 byte per impostazione predefinita e letto all'avvio, per altri header grandi, come i cookie voluminosi impostati da un gateway di single sign-on davanti. Alza anche i limiti degli header del proxy, vedi [Dimensione degli header di richiesta](production/reverse-proxy.html#request-header-size).
+Dalla 7.1.0, [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) imposta lo stesso limite, 16384 byte per impostazione predefinita e letto all'avvio, per altre intestazioni grandi, come i cookie voluminosi impostati da un gateway di single sign-on davanti. Alza anche i limiti delle intestazioni del proxy, vedi [Dimensione delle intestazioni della richiesta](production/reverse-proxy.html#request-header-size).
 
 ---
 
@@ -430,7 +430,7 @@ Un job Ansible termina come fallito, e l'ultima riga del suo output è:
 
 **Perché succede**
 
-`ansible-playbook` è uscito con un codice diverso da zero. Le righe sopra contengono l'errore di Ansible stesso: il playbook non è stato trovato, un host non era raggiungibile, un task è fallito, o l'inventario è sbagliato. Il playbook viene cercato nel repository con **Usare per playbook?** attivo, o in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); la riga di log `Running from directory: <path>` mostra la cartella usata.
+`ansible-playbook` è uscito con un codice diverso da zero. Le righe sopra contengono l'errore di Ansible stesso: il playbook non è stato trovato, un host non era raggiungibile, un task è fallito, o l'inventario è sbagliato. Il playbook viene cercato nei repository con il tipo di utilizzo **Playbook**, o in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); la riga di log `Running from directory: <path>` mostra la cartella usata.
 
 **Come risolverlo**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Perché succede**
 
-Un job appartiene al runner o al nodo che lo esegue o lo segue: un playbook al suo runner, qualsiasi altro job (un job AWX, i passi di un modulo multistep) al nodo del controller che l'ha avviato. Quando un nodo si riavvia, termina i propri job non finiti. Quando scompare, per esempio un pod sostituito, il worker termina i suoi job dopo che non ha risposto per due minuti. Il [runner AnsibleForms](rte/runner/) esegue ogni job in un container proprio, che prosegue senza di lui: al riavvio ritrova il container e riprende a leggere, e solo un job il cui container non c'è più termina come abandoned. Il [runner Node](rte/run.html) esegue i suoi playbook nel proprio container, quindi terminano con esso. Un runner in modalità socket che torna senza un job che stava eseguendo, per esempio un nuovo container senza il suo spool, fa terminare quel job come abandoned. Un runner Node che si ferma aspetta prima [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) per i suoi playbook. Ogni ora, anche i job in esecuzione da più di un giorno vengono contrassegnati come abandoned.
+Un job appartiene al runner o al nodo che lo esegue o lo segue: un playbook al suo runner, qualsiasi altro job (un job AWX, i passi di un modulo multistep) al nodo del controller che l'ha avviato. Quando un nodo si riavvia, termina i propri job non finiti. Quando scompare, per esempio un pod sostituito, il worker termina i suoi job dopo che non ha risposto per due minuti. Il [runner AnsibleForms](rte/runner/) esegue ogni job in un container proprio, che prosegue senza di lui: al riavvio ritrova il container e riprende a leggere, e solo un job il cui container non c'è più termina come abandoned. Il [runner Node](rte/run.html) esegue i suoi playbook nel proprio container, quindi terminano con esso. Un runner in modalità socket che torna senza un job che stava eseguendo, per esempio un nuovo container senza il suo spool, fa terminare quel job come abandoned. Un runner Node che si ferma aspetta prima [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) per i suoi playbook. Ogni ora, anche i job che nessun runner esegue, avviati da più di un giorno e senza output da un giorno, vengono contrassegnati come abandoned.
 
 Dalla 7.3.0 un job su AWX, AAP o Ascender prosegue sul suo runner: subito dopo che un riavvio lo abbandona, un nodo torna a seguirlo, se è partito nelle ultime 24 ore, e termina con ciò che è successo davvero lì. Il log dice allora `Following <n> abandoned job(s) again on their runner`.
 
@@ -553,13 +553,13 @@ The form data is not valid
 
 **Perché succede**
 
-Il server ha controllato i valori dei campi rispetto alle regole del modulo e ha trovato campi mancanti o non validi; la risposta li elenca sotto `details`. Anche un avvio senza `rawFormData` viene rifiutato. Un modulo che non si può ancora controllare, come un wizard, viene rifiutato con `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+Il server ha controllato i valori dei campi rispetto alle regole del modulo e ha trovato campi mancanti o non validi; la risposta li elenca sotto `details`. Anche un avvio senza `rawFormData` viene rifiutato. Un modulo che non si può ancora controllare, come un wizard, viene rifiutato con `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 Dalla 7.6.0 il messaggio del modulo indica i campi con le loro etichette, quelli da compilare e quelli i cui valori si stanno ancora caricando: *I dati del modulo non sono validi. Da compilare: Owner. Ancora in caricamento: Disks.*
 
 **Come risolverlo**
 
-Correggi i campi indicati dai dettagli, o le regole del modulo se sono troppo rigide. Esegui prima in modalità `log`: registra `Launch validation would refuse form '<name>' ...` senza rifiutare nulla. Vedi [Cosa fa enforce](launch-validation/log-and-enforce.html#what-enforce-does) e [Introdurla gradualmente](launch-validation/rolling-it-out.html).
+Correggi i campi indicati dai dettagli, o le regole del modulo se sono troppo rigide. Esegui prima in modalità `log`: registra `Launch validation would refuse form '<name>' ...` senza rifiutare nulla. Vedi [Cosa fa enforce](launch-validation/log-and-enforce.html#what-enforce-does) e [Messa in produzione](launch-validation/rolling-it-out.html).
 
 ---
 
@@ -569,7 +569,7 @@ Un repository mostra uno stato di errore, e il suo output contiene l'errore di g
 
 **Perché succede**
 
-Git non è riuscito a raggiungere il remoto o ad autenticarsi presso di esso. Per gli URL SSH (`git@host:path`), il remoto deve accettare la chiave pubblica di AnsibleForms; per HTTPS, il nome utente e il token devono essere validi. Un pull viene rifiutato anche quando l'albero di lavoro ha modifiche, con `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git non è riuscito a raggiungere il remoto o ad autenticarsi presso di esso. Per gli URL SSH (`git@host:path`), il remoto deve accettare la chiave pubblica di AnsibleForms; per HTTPS, il nome utente e il token devono essere validi. Un pull viene rifiutato anche quando la copia di lavoro ha modifiche, con `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Come risolverlo**
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Perché succede**
 
-Un repository con **Usare per moduli?** attivo non ha ancora un albero di lavoro, perché il clone non è stato eseguito o non è riuscito.
+Un repository con il tipo di utilizzo **Moduli** non ha ancora una copia di lavoro, perché il clone non è stato eseguito o non è riuscito.
 
 **Come risolverlo**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **Perché succede**
 
-Il comando di dump, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), non è installato, non è riuscito a connettersi, o ha prodotto un file vuoto. Un database grande può anche richiedere più di [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), un'ora per impostazione predefinita. Un backup fallito non lascia nessuna cartella; il log dice `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+Il comando di dump, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), non è installato, non è riuscito a connettersi, o ha prodotto un file vuoto. Un database grande può anche richiedere più di [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), un'ora per impostazione predefinita. Un backup fallito non lascia nessuna cartella; il log dice `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Come risolverlo**
 

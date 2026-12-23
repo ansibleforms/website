@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Uruchamianie workflow
+title: "Uruchamianie workflow"
 nav_order: 4
-translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
+translated_from: 8423fcb2d150bb0614e09623a8845761b3611fac
 ---
 
 # Uruchamianie workflow
@@ -44,7 +44,7 @@ Pola formularza trafiają do każdego węzła jako extra vars, podobnie jak jego
 
 Własne poświadczenia węzła, ustawione w pliku workflow, trafiają do jego playbooka pod własną nazwą i wygrywają przy nazwie używanej przez oba. Na karcie Wizualny formularza w projektancie **Workflow** to lista plików workflow projektanta.
 
-Sama nazwa pliku zostanie znaleziona także w podfolderze, jeśli ma ją tylko jeden plik. Dwa workflowy o tej samej nazwie blokują formularz, który wskazuje workflow po nazwie, a projektant ostrzega przy zapisywaniu drugiego: zmień nazwę jednego z nich albo wskaż jego plik. Workflow, którego nie da się znaleźć, kończy zadanie błędem, z powodem w wyniku.
+Sama nazwa pliku zostanie znaleziona także w podfolderze, jeśli ma ją tylko jeden plik. Dwa workflowy o tej samej nazwie blokują formularz, który wskazuje workflow po nazwie, a projektant ostrzega przy zapisywaniu drugiego: zmień nazwę jednego z nich albo wskaż jego plik. Pliku, który zawiera kilka workflowów, nie można wskazać samego: podaj nazwę workflow, który ma działać. Workflow, którego nie da się znaleźć, kończy zadanie błędem, z powodem w wyniku.
 
 ---
 
@@ -53,10 +53,10 @@ Sama nazwa pliku zostanie znaleziona także w podfolderze, jeśli ma ją tylko j
 Zadanie workflow działa na kontrolerze, a każdy węzeł playbooka działa jako osobne zadanie, podrzędne wobec zadania workflow, tak jak kroki formularza wieloetapowego: playbook projektanta na runnerze AnsibleForms albo, dla węzła z `runner:`, szablon lub zadanie tego runnera na AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins (zobacz [Gdzie działa węzeł](designer.html#where-a-node-runs)). Strona zadania rysuje workflow na żywo: każdy węzeł pokolorowany według stanu, połączenia, które zadziałały, i węzły, które się nie uruchomią. Informacje na górze wskazują workflow zamiast playbooka.
 
 - **Kliknij węzeł**, który się zakończył, aby otworzyć jego wynik w oknie dialogowym.
-- **Wynik** zawiera wynik każdego węzła pod banerem `WORKFLOW NODE [identifier] (status)`, w kolejności, w jakiej węzły się zakończyły.
+- **Wynik** zawiera wynik każdego węzła pod banerem `WORKFLOW NODE [identifier] (status) #n`, w kolejności, w jakiej węzły się zakończyły. Pod nim połączenie warunkowe, które nie zadziałało, podaje przyczynę, na przykład `skipping: [deploy-prod] target_env ≠ prod`.
 - **Pokaż extravars** i **Pokaż artefakty**, w nagłówku każdego węzła w wyniku i w oknie dialogowym otwieranym z grafu, pokazują własne extravars i artefakty tego węzła (`{}`, gdy ich nie ma), jako JSON lub YAML, z przyciskiem Kopiuj.
 
-Extravars węzła zawierają to, co przekazały mu wcześniejsze węzły, a jego artefakty to, co jego playbook zebrał przez `set_stats`. Oba przyciski zależą od [opcji ról](../repositories/roles.html#role-options) `showExtravars` i `showArtifacts`. Te same dane zwraca `GET /api/v2/job/{id}/node/{nodeId}`, dla każdego, kto może widzieć zadanie.
+Extravars węzła zawierają to, co przekazały mu wcześniejsze węzły, a jego artefakty to, co jego playbook zebrał przez `set_stats`. Oba przyciski zależą od [opcji ról](../repositories/role-options.html) `showExtravars` i `showArtifacts`. Te same dane zwraca `GET /api/v2/job/{id}/node/{nodeId}`, dla każdego, kto może widzieć zadanie.
 
 Zadanie kończy się błędem, gdy węzeł zakończył się błędem i nic go nie obsłużyło, zgodnie z zasadą AWX; w przeciwnym razie kończy się sukcesem.
 
@@ -66,20 +66,22 @@ Zadanie kończy się błędem, gdy węzeł zakończył się błędem i nic go ni
 
 Węzeł zatwierdzenia wstrzymuje zadanie workflow, dopóki ktoś nie udzieli odpowiedzi. Gdy workflow dochodzi do węzła zatwierdzenia, stan zadania zmienia się na **Oczekuje na zatwierdzenie**: widać to przy dzwonku i na stronie zadania, tak jak w przypadku [punktu zatwierdzenia](../forms/approval.html) formularza. Nazwa węzła jest tytułem zatwierdzenia, a jego opis komunikatem; reszta pochodzi z `approval` formularza:
 
-- jego `roles` decydują, kto może je zatwierdzić lub odrzucić, a `allowSelf`, czy uruchamiający także może je zatwierdzić;
+- jego `roles`, a od wersji 7.12.0 także `groups` i `users`, decydują, kto może je zatwierdzić lub odrzucić, a `allowSelf`, czy uruchamiający także może je zatwierdzić;
+- jego `required`, `timeout` i `onTimeout` (od wersji 7.12.0) mówią, ile osób musi zatwierdzić i jak długo czeka, chyba że węzeł ustawia własne `required_approvals`, `timeout` i `on_timeout` (zobacz [Typy węzłów](file.html#node-types));
+- jego `stages` (od wersji 7.12.0) obowiązują w każdym węźle zatwierdzenia, a wymagana liczba głosów i limit czasu samego węzła nie są wtedy używane;
 - do jego `notifications` i `channels` wysyłana jest prośba.
 
-Formularz workflow bez `approval` również wstrzymuje zadanie na węźle zatwierdzenia, ale wtedy zatwierdzić je może tylko administrator.
+Formularz workflow bez `approval` również wstrzymuje zadanie na węźle zatwierdzenia, ale wtedy zatwierdzić je może tylko administrator. Zadanie workflow czeka naraz na jedno zatwierdzenie: inne osiągnięte w tym czasie węzły zatwierdzenia ustawiają się za nim w kolejce, a pozostałe gałęzie działają dalej.
 
 - **Zatwierdzone**: węzeł kończy się sukcesem, a workflow idzie dalej połączeniami *przy sukcesie*.
 - **Odrzucone**: węzeł kończy się błędem, a workflow idzie dalej połączeniami *przy błędzie*.
-- **Przekroczony czas**: po upływie limitu czasu węzła bez odpowiedzi węzeł również kończy się błędem.
+- **Upływ limitu czasu** bez odpowiedzi także kończy węzeł błędem albo sukcesem, gdy jego limit czasu zatwierdza.
 
 ---
 
 ## Przerywanie
 
-**Przerwij** w działającym zadaniu workflow zatrzymuje je: działające zadania węzłów są przerywane, nic więcej nie startuje, a zatwierdzenie, na które czeka, jest anulowane. Zadanie workflow czekające na zatwierdzenie także można przerwać.
+**Przerwij** w działającym zadaniu workflow zatrzymuje je: działające zadania węzłów są przerywane, nic więcej nie startuje, a zatwierdzenie, na które czeka, jest anulowane. Zadanie workflow czekające na zatwierdzenie także można przerwać. Aby wstrzymać workflow, a nie go zatrzymać, [użyj pauzy](../jobs/pausing.html) (od wersji 7.10.0): jego działające węzły dobiegają końca i nic więcej nie startuje, dopóki nie zostanie wznowiony.
 
 ---
 
@@ -90,7 +92,7 @@ Od wersji 7.7.0 zadanie workflow, które się nie powiodło, można uruchomić p
 - **Węzły zakończone sukcesem** niczego nie uruchamiają. Graf pokazuje je wyszarzone, *z poprzedniego uruchomienia*, a wynik ma dla każdego baner `WORKFLOW NODE [identifier] (successful) #n carried over`, bez wyniku węzła do otwarcia.
 - **To, co przekazały**, nadal trafia do węzłów po nich: ich artefakty z `set_stats` są zapisane z zadaniem i przekazywane dalej.
 - **Przebieg zaczyna się** od nieudanego węzła (lub węzłów) i idzie dalej połączeniami workflow, jak przy pierwszym uruchomieniu.
-- **Strona zadania** pokazuje **ponowienie #N**, z *nieudany węzeł* obok, a jej wynik zaczyna się od `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **Strona zadania** pokazuje zadanie, które uruchomiono ponownie, jako **ponowienie**, **Węzeł z błędem** jako **uruchomione ponownie od** oraz jego **oczekujące węzły**. Jego wynik zaczyna się od `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Zadanie workflow AnsibleForms oferuje **Od nieudanego węzła** tylko wtedy, gdy spełnione są wszystkie te warunki; w przeciwnym razie **Uruchom zadanie ponownie** jest zwykłym przyciskiem:
 
@@ -101,4 +103,3 @@ Zadanie workflow AnsibleForms oferuje **Od nieudanego węzła** tylko wtedy, gdy
 | Workflow jest taki sam jak wtedy, gdy zadanie działało | Zadanie zapisuje jego hash: zmieniony węzeł, połączenie, extra var lub nazwa daje tylko pełne ponowne uruchomienie |
 
 Zadanie workflow, które działało na Ascender, używa własnego ponownego uruchomienia nieudanych węzłów przez Ascender, które tak samo przenosi węzły zakończone sukcesem. AWX i AAP nie mają takiego ponownego uruchomienia, więc ich zadania workflow oferują tylko pełne ponowne uruchomienie, tak jak zadania wieloetapowe.
-

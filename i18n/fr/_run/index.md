@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Comment s'exécute un job
+title: "Comment s'exécute un job"
 nav_order: 1
 permalink: /run/
-translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
+translated_from: 1fbf2d6f955a38c88872060f6f68d8fab633df94
 ---
 
 # Comment s'exécute un job
@@ -17,7 +17,7 @@ D'un formulaire lancé au conteneur de l'image d'un environnement d'exécution
 
 ---
 
-Pour les administrateurs : où s'exécutent les jobs d'AnsibleForms, et les trois parties de cette section qui les y mènent.
+Pour les administrateurs : où s'exécutent les jobs d'AnsibleForms, et les éléments qui les y mènent.
 
 ---
 
@@ -26,16 +26,18 @@ Pour les administrateurs : où s'exécutent les jobs d'AnsibleForms, et les troi
 Un formulaire lancé devient un job, et le job passe par trois étapes du contrôleur jusqu'au playbook qu'il exécute :
 
 1. **Le contrôleur** : il vérifie le formulaire, enregistre le job et le confie à un runner, celui que nomme le formulaire ou le runner par défaut de son type
-2. **Le runner** : le runner propre à AnsibleForms pour les playbooks et workflows, ou AWX, AAP, Ascender, Jenkins, Rundeck ou Semaphore
+2. **Le runner** : le runner AnsibleForms pour les playbooks et workflows, ou AWX, AAP, Ascender, Jenkins, Rundeck ou Semaphore
 3. **Le conteneur** : le runner d'AnsibleForms démarre pour le job un conteneur de l'image d'un environnement d'exécution, supprimé à sa fin
 
-Le contrôleur n'exécute lui-même aucun playbook. Le runner Node, déprécié, exécute plutôt chaque playbook dans son propre conteneur, dont l'image est alors l'environnement d'exécution, et un runner d'un autre produit exécute ses modèles et jobs comme le fait ce produit.
+Le contrôleur n'exécute lui-même aucun playbook : AnsibleForms a donc toujours besoin d'un runner, même sur un seul serveur. Le [chart Helm](../installation/kubernetes.html), le [projet Docker Compose](../installation/docker-compose.html) et l'[installateur](../installation/installer.html) en mettent un en place à côté du contrôleur ; quand vous démarrez le conteneur du contrôleur à la main, ajoutez vous-même [un runner](../rte/runner/).
+
+Le runner Node, obsolète, exécute plutôt chaque playbook dans son propre conteneur, dont l'image est alors l'environnement d'exécution, et un runner d'un autre produit exécute ses modèles et jobs comme le fait ce produit.
 
 ---
 
 ## Sur le runner AnsibleForms
 
-Un job de playbook sur le runner AnsibleForms, le Runner en Go, passe par ces étapes, numérotées comme dans le schéma :
+Un job de playbook sur le runner AnsibleForms passe par ces étapes, numérotées comme dans le schéma :
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 510" role="img" aria-labelledby="afg-title afg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -132,7 +134,7 @@ Un job de playbook sur le runner AnsibleForms, le Runner en Go, passe par ces é
 1. **Lancement** : le navigateur lance un formulaire, et le contrôleur le vérifie avec ses valeurs et enregistre le job
 2. **Choix et scellement** : le contrôleur prend le runner que nomme le formulaire, sinon celui par défaut de son type, et scelle pour lui les secrets du job
 3. **Remise** : le nœud du contrôleur qui tient le socket du runner lui envoie le job, avec ses fichiers et ses secrets scellés
-4. **Pull** : l'image du job, un environnement d'exécution, est tirée de son registre avec l'identifiant de ce registre
+4. **Pull** : l'image du job, un environnement d'exécution, est tirée de son registre quand elle manque à l'hôte, avec l'identifiant de ce registre ou, sur Kubernetes, les secrets de pull du runner
 5. **Démarrage** : le runner démarre un nouveau conteneur de cette image, un pod sur Kubernetes, et écrit le job sur son stdin
 6. **Exécution** : dans ce conteneur, ansible-core exécute le playbook, qui atteint les hôtes gérés par ssh, WinRM ou leurs API
 7. **Sortie** : le runner lit les lignes du job dans les logs du conteneur, les garde dans son spool et les envoie par le socket ; le contrôleur enregistre chacune une fois et en accuse réception
@@ -144,10 +146,11 @@ Le runner n'atteint jamais la base de données, et le contrôleur ne parle jamai
 
 ## Dans cette section
 
-Chaque groupe de cette section couvre l'une de ces parties :
+Chaque élément a ses propres pages :
 
-| Groupe | Ce qu'il couvre |
+| Page | Contenu |
 |---|---|
-| [Runners](../runners.html) | Les types de runner, l'ajout d'un runner et l'approbation de celui qui demande à rejoindre, et les paramètres d'un runner |
-| [Runner AnsibleForms](../rte/runner/) | Le runner propre à AnsibleForms : ses modes et paramètres, sur Docker, Podman ou Kubernetes, et plusieurs d'entre eux |
-| [Environnements d'exécution](../runtime-environments.html) | Ce que contient l'image d'un job, sa définition dans le concepteur, le builder, les registres |
+| [Connecter un runner](../runners.html) | Les types de runner, l'ajout d'un runner et l'approbation de celui qui demande à rejoindre l'instance, et les paramètres d'un runner |
+| [Runner AnsibleForms](../rte/runner/) | Le runner pour les playbooks et les workflows : ses modes et paramètres, sur Docker, Podman ou Kubernetes, et plusieurs d'entre eux |
+
+Les images dans lesquelles s'exécutent les jobs se trouvent sous **Builders** : les [environnements d'exécution](../runtime-environments.html), le [builder](../rte/builder.html) qui les construit et les [registres](../registries.html) qui les conservent.

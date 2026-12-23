@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Expression
-parent: Campi del modulo
-nav_order: 11
-translated_from: 30a3e37e27e9bc9e8472a027b6eb90c3260e8248
+title: "Expression"
+parent: "Campi"
+nav_order: 13
+translated_from: 4ef2e5c4c46981ab2a44b16316de76d9bf97f07c
 ---
 
 # Campo Expression
@@ -56,10 +56,10 @@ Le proprietà disponibili per un campo `expression`, raggruppate per scopo:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obbligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / univoco</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">aggiunto nella versione {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ Le proprietà disponibili per un campo `expression`, raggruppate per scopo:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinito)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -119,7 +119,7 @@ Esempi di campi `expression`, in YAML:
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definizione del campo, in YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

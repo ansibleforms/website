@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Déploiement
-parent: Validation au lancement
+title: "Déploiement"
+parent: "Validation au lancement"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Déploiement
@@ -32,7 +32,7 @@ Faire passer une instance en enforce, et les limitations connues
 
 La validation au lancement ne couvre pas encore tout :
 
-- **Les formulaires assistant** ne peuvent pas être relancés avec des modifications, et un job d'assistant lancé avant la 7.0 ne peut pas être relancé avec `enforce` (il ne stockait pas les valeurs de ses étapes). Le serveur MCP ne peut pas lancer de formulaires assistant.
+- **Les jobs d'assistant** lancés avant la 7.0 n'ont pas enregistré les valeurs de leurs étapes : ils ne peuvent donc pas être relancés sous `enforce`, ni avec des modifications.
 - **La résolution des espaces réservés** dans le navigateur utilise toujours sa propre copie du code du serveur ; dans de rares cas limites (`__undefined__`, guillemets à l'intérieur d'expressions), les deux pourraient résoudre un espace réservé différemment. `log` révèle de telles différences.
 - **Les expressions `runLocal`** s'exécutent dans le moteur JavaScript du navigateur côté navigateur, et dans un bac à sable sur le serveur ; le même code produit le même résultat, sauf quand il dépend du fuseau horaire ou de la langue du navigateur.
 

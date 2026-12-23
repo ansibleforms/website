@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Einstellungen
-parent: Ihr Profil
+title: "Einstellungen"
+parent: "Ihr Profil"
 nav_order: 2
-translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
+translated_from: 89502d773e4c3c8559cc71c6f8f4f4a1199408ec
 ---
 
 # Einstellungen
@@ -40,7 +40,7 @@ Ab 7.11.0 ist die Ansicht in Tabs gegliedert, jeder unter seiner eigenen Adresse
 
 Ab 7.11.0 lassen sich die linken Menüs des Designers, der Einstellungen, der Jobs und Ihres Profils sowie die Kategorienliste der Formularseite in der Breite ändern und ausblenden.
 
-Ziehen Sie den rechten Rand eines linken Menüs, um es zwischen 16 und 32 rem breit zu machen, standardmäßig 21 rem: Alle linken Menüs übernehmen die neue Breite. Ein Doppelklick auf den Rand stellt die Standardbreite wieder her.
+Ziehen Sie den rechten Rand eines linken Menüs, um es zwischen 16 und 32 rem breit zu machen, standardmäßig 21 rem, sofern Ihr Administrator nichts anderes festgelegt hat: Alle linken Menüs übernehmen die neue Breite. Ein Doppelklick auf den Rand stellt die Standardbreite wieder her.
 
 Die Menüschaltfläche, drei Striche vor dem Logo in der Kopfzeile, blendet das linke Menü aus und wieder ein. Beim Darüberfahren werden ihre Striche zu einem Pfeil, der zeigt, wohin ein Klick das Menü bringt: nach links, solange es sichtbar ist, nach rechts, solange es ausgeblendet ist. Die Schaltfläche erscheint nur auf Seiten mit einem linken Menü und erst ab Tablet-Breite, denn auf einem Smartphone steht das Menü über der Seite.
 
@@ -50,13 +50,13 @@ Die Breite und ob das Menü ausgeblendet ist, werden wie die anderen Einstellung
 
 ## Desktop-Benachrichtigungen
 
-Ab 7.12.0 haben Desktop-Benachrichtigungen eine eigene Ansicht, **Profil > Benachrichtigungen**, beschrieben unter [In der App](../notifications/in-the-app.html#desktop-notifications); davor waren sie ein Tab hier.
+Ab 7.12.0 haben Desktop-Benachrichtigungen eine eigene Ansicht, **Profil > Benachrichtigungen**, beschrieben unter [Benachrichtigungen](notifications.html); davor waren sie ein Tab hier.
 
 ---
 
 ## Zeitzone
 
-Datum und Uhrzeit werden in ganz AnsibleForms in der Zeitzone angezeigt, die Sie wählen. Das umfasst Start- und Endzeiten von Jobs, das Audit-Protokoll, die Statusseite, Backups, gespeicherte Jobs und den Ablauf eines API-Tokens. Eine Änderung der Zeitzone aktualisiert jede Seite sofort, ohne Neuladen.
+Datum und Uhrzeit werden in ganz AnsibleForms in der Zeitzone angezeigt, die Sie wählen. Das umfasst Start- und Endzeiten von Jobs, das Audit-Protokoll, die Statusseite, Backups, gespeicherte Jobs und den Ablauf eines API-Token. Einmal gespeichert, gilt die neue Zeitzone sofort auf jeder Seite, ohne Neuladen. Hinter einer Uhrzeit steht der Kurzname ihrer Zeitzone, etwa `2026-10-12 09:00:00 CEST`.
 
 Solange Sie keine wählen, gilt die Zeitzone, die Ihr Administrator für alle festgelegt hat (**Einstellungen > Erscheinungsbild > Standardwerte**, siehe [Erscheinungsbild](../appearance.html)), **UTC**, sofern nicht geändert. **Dieser Browser** folgt der Zeitzone Ihres Computers, und die Liste enthält jede Zone nach Namen, etwa `Europe/Madrid`. Die Karte zeigt die aktuelle Uhrzeit in der gewählten Zone und im gewählten Format.
 

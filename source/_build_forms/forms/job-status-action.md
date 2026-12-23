@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Job Status Actions
-parent: "Form types"
-nav_order: 10
+title: Job status actions
+parent: Form files
+nav_order: 7
 ---
 
 # Job Status Actions
@@ -27,6 +27,8 @@ The following hooks are available:
 - `onFailure` - triggered when the job fails
 - `onFinish` - triggered when the job finishes, regardless of its status
 - `onAbort` - triggered when the job is aborted
+
+A job that ends with status `warning` or `rejected` triggers `onFinish` only.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Actions sur statut de job
-parent: "Types de formulaire"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "Actions sur statut de job"
+parent: "Fichiers de formulaire"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # Actions sur statut de job
@@ -29,6 +29,8 @@ Les hooks suivants sont disponibles :
 - `onFinish` : déclenché quand le job se termine, quel que soit son statut
 - `onAbort` : déclenché quand le job est interrompu
 
+Un job qui se termine avec le statut `warning` ou `rejected` ne déclenche que `onFinish`.
+
 ---
 
 ## Attributs
@@ -48,10 +50,10 @@ Les attributs d'une action sur statut de job :
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
         {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ Exemples d'actions sur statut de job, en YAML :
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La définition, en YAML :{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

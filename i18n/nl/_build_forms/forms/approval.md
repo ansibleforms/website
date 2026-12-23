@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Goedkeuringspunten
-parent: "Formuliertypen"
-nav_order: 8
-translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
+title: "Goedkeuringspunten"
+parent: "Formulierbestanden"
+nav_order: 6
+translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
 ---
 
 # Goedkeuringspunten
@@ -32,7 +32,7 @@ Een goedkeuringspunt zet de job stil op zijn plek in het formulier, tot een goed
 
 ## Je eigen job goedkeuren
 
-Vanaf 7.3.0 kan de gebruiker die een job startte hem niet goedkeuren, ook niet met een van de rollen van de goedkeuring, dus er is een tweede persoon voor nodig; een admin kan altijd goedkeuren, ook zijn eigen jobs. Degene die de job startte, kan zijn eigen job nog wel afwijzen (intrekken). Stel `allowSelf: true` in wanneer hij hem ook mag goedkeuren, bijvoorbeeld in een testformulier:
+Vanaf 7.3.0 kan de gebruiker die een job startte hem niet goedkeuren, ook niet met een van de rollen van de goedkeuring, dus er is een tweede persoon voor nodig; een admin kan altijd goedkeuren, ook zijn eigen jobs. Wie de job startte en een van de goedkeurders is, kan zijn eigen job nog wel afwijzen, om hem in te trekken. Stel `allowSelf: true` in wanneer hij hem ook mag goedkeuren, bijvoorbeeld in een testformulier:
 
 ```yaml
 approval:
@@ -47,7 +47,7 @@ approval:
 
 ## Goedkeurders en fasen
 
-Vanaf 7.12.0 noemt een goedkeuring haar goedkeurders via `roles`, lokale `groups` (`local/<group>`) en `users` (`<type>/<username>`, een losse naam is lokaal), elk van de drie. Met `stages` verloopt de goedkeuring op volgorde: elke fase heeft eigen goedkeurders, `required`, `timeout` en `onTimeout`, en een optionele `title`. De volgende fase begint zodra er een is goedgekeurd; een afwijzing in welke fase ook beëindigt de job. Een teamleider, daarna 2 van de 3 DBA's:
+Vanaf 7.12.0 noemt een goedkeuring haar goedkeurders via `roles`, `groups` (`<type>/<group>`) en `users` (`<type>/<username>`), elk van de drie. Het type is `local`, `ldap`, `entraid` of `oidc`, en een losse naam is lokaal. Een goedkeuring die niemand noemt, wacht op een admin. Met `stages` verloopt de goedkeuring op volgorde: elke fase heeft eigen goedkeurders, `required`, `timeout` en `onTimeout`, en optioneel een eigen `title`, `notifications` en `channels`. De volgende fase begint zodra er een is goedgekeurd; een afwijzing in welke fase ook beëindigt de job. Een teamleider, daarna 2 van de 3 DBA's:
 
 ```yaml
 approval:
@@ -65,9 +65,89 @@ approval:
       onTimeout: reject
 ```
 
-Wie een fase heeft goedgekeurd, kan geen latere goedkeuren, dus elke fase vraagt een andere persoon; zet `allowSameApprover: true` om dat toe te staan. De jobpagina toont de fasen als keten, met de stemmen van de lopende fase en wie nog moet beslissen. Een formulier met één goedkeuring en zonder `stages` werkt zoals voorheen, als één fase.
+Wie een fase heeft goedgekeurd, kan geen latere goedkeuren, dus elke fase vraagt een andere persoon; zet `allowSameApprover: true` om dat toe te staan. Een admin kan het altijd. De jobpagina toont de fasen als keten, met de stemmen van de lopende fase en wie nog moet beslissen. Een formulier met één goedkeuring en zonder `stages` werkt zoals voorheen, als één fase.
 
 In de designer bewerkt de sectie **Goedkeuring vragen** van het tabblad **Visueel** van een formulier de fasen: **Fase toevoegen** voegt er een toe, en elke fase heeft haar titel, rollen, groepen, gebruikers, quorum en time-out.
+
+---
+
+## Meerdere goedkeurders
+
+Vanaf 7.12.0 zegt `required` hoeveel verschillende mensen moeten goedkeuren voordat de job draait, standaard 1. Hier moeten twee van de DBA's akkoord gaan:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  required: 2
+```
+
+- Tot dan blijft de job wachten, en zijn uitvoer telt de stemmen: `approved by alice, 1 of 2`.
+- Iedereen stemt één keer. De stem van een gedelegeerde telt voor degene die hij vervangt.
+- Eén afwijzing weigert de job, hoeveel mensen hem ook al goedkeurden.
+- Een admin telt als één goedkeurder.
+- Een `required` die hoger is dan het aantal `users`, zonder rollen of groepen, wordt geweigerd bij het opslaan van het formulier: die zou nooit gehaald kunnen worden.
+
+Met `stages` heeft elke fase een eigen `required`.
+
+---
+
+## Een tijdslimiet
+
+Vanaf 7.12.0 zegt `timeout` hoeveel seconden de job op zijn goedkeuring wacht, en `onTimeout` wat er dan gebeurt: `reject`, de standaard, of `approve`. Deze wordt na een dag afgewezen:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  timeout: 86400
+  onTimeout: reject
+```
+
+- Zonder `timeout`, of met `0`, wacht de job totdat iemand beslist.
+- Met een `required` boven 1 beslist `onTimeout`, hoeveel mensen er dan ook al goedkeurden.
+- Met `stages` heeft elke fase haar eigen tijdslimiet; een fase die door haar time-out wordt goedgekeurd, start de volgende fase.
+- De uitvoer van de job meldt het, `expired after 86400 seconds` of `automatically approved after 86400 seconds`. Het is geen stem.
+- Een [melding](../notifications/jobs.html) met `onEvent: [timeout]` laat het je weten.
+
+De [systeemtaak](../jobs/system-tasks.html) **Verlopen goedkeuringen beëindigen** controleert dit elke minuut.
+
+---
+
+## Wie heeft gestemd
+
+Vanaf 7.12.0 wordt elke stem bewaard: wie goedkeurde of afwees, wanneer, voor wie, en een optionele opmerking. De pagina van de job toont ze onder **Stemmen**, en ze blijven bestaan nadat de job is opgeruimd. Zie [Wie heeft gestemd](../profile/approvals/answering.html#who-voted).
+
+---
+
+## In een workflow
+
+Een [workflow](../workflows/running.html#approvals) vraagt om goedkeuring bij zijn goedkeuringsknooppunten, met de goedkeurders, fasen en kanalen van de `approval` van zijn formulier. Een knooppunt kan een eigen quorum en tijdslimiet instellen.
+
+---
+
+## Vragen in Slack, Teams, Telegram of per mail
+
+Een goedkeuring stuurt haar verzoek naar de mailadressen in `notifications` en naar de [meldingskanalen](../notification-channels.html) in `channels`:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  notifications:
+    - dba-team@example.com
+  channels:
+    - dba-slack
+    - dba-teams
+```
+
+Vanaf 7.12.0 heeft het bericht **Goedkeuren** en **Afwijzen**. Ze stemmen in Slack zelf als het kanaal een [Slack-app](../notification-channels/slack.html#voting-from-slack) gebruikt, en openen de beoordeling van de job in AnsibleForms vanuit een Slack-webhook, Microsoft Teams, Telegram en mail. Zie [Goedkeuringsverzoeken](../notifications/approvals.html).
 
 ---
 
@@ -100,10 +180,10 @@ De attributen van een goedkeuringspunt:
       <td>
         <span id="approval_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / verplicht</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / uniek</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -130,7 +210,7 @@ Voorbeelden van goedkeuringspunten, in YAML:
 {% for example in approval_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}De definitie, in YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

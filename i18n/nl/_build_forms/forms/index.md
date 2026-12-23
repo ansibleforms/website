@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Formuliertypen"
-nav_order: 3
+title: "Formulierbestanden"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Formuliertypen
+# Formulierbestanden
 {: .no_toc }
 
 Definieer de formulieren die je gebruikers invullen
@@ -40,7 +40,7 @@ AnsibleForms laadt formulieren vanaf de volgende locaties:
    - Formulieren uit alle ingeschakelde repositories worden automatisch samengevoegd.
    - In elke repository wordt eerst gezocht naar een submap `forms/`.
    - Bestaat er geen submap `forms/`, dan wordt de root van de repository gebruikt.
-   - Formulieren die in de ontwerper zijn gemaakt en nog niet zijn gepusht, worden bewaard in een stagingmap ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) en samen met de andere geladen.
+   - Formulieren die in de designer zijn gemaakt en nog niet zijn gepusht, worden bewaard in een stagingmap ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) en samen met de andere geladen.
 
 2. **UIT DE LOKALE MAP** : de lokale map `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), wanneer bij geen enkele repository "Gebruiken voor formulieren?" aanstaat
 
@@ -51,7 +51,7 @@ AnsibleForms laadt formulieren vanaf de volgende locaties:
 
 ## Formulieren voor bepaalde versies
 
-Een formulier kan zeggen voor welke versies van AnsibleForms het is, met `appVersion`, een versiebereik zoals npm ze schrijft. Een versie buiten het bereik laadt het formulier niet: geen tegel, geen start, geen herstart of planning. Zonder `appVersion` is een formulier voor elke versie. *(toegevoegd in 7.9.0)*
+Een formulier kan zeggen voor welke versies van AnsibleForms het is, met `appVersion`, een versiebereik zoals npm ze schrijft. Een versie buiten het bereik laadt het formulier niet: geen tegel, geen start, geen herstart of planning. Zonder dat is een formulier voor elke versie. *(toegevoegd in 7.9.0)*
 
 | `appVersion` | voor |
 |---|---|
@@ -72,12 +72,14 @@ Een formuliernaam mag meer dan eens gedefinieerd worden als elke kopie voor ande
 # eerst : de versies vóór 7.9 laden deze kopie en slaan de andere over
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 en later : deze kopie
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -94,7 +96,7 @@ Het type van een formulier bepaalt op wat voor [runner](../runners.html) zijn jo
 
 - `runner: <name>` op het formulier kiest op naam een runner van dat type; zonder die sleutel draait de job op de standaardrunner van het type.
 - Een runner die onder **Verbindingen > Runners** is uitgeschakeld, laat de job mislukken, of het formulier hem nu noemt of hij de standaard is. De job valt nooit terug op een andere runner.
-- Wanneer een van de [rollen](../repositories/roles.html#role-fields) van de gebruiker `runners` opsomt, mag de job alleen draaien op een runner die zo'n rol opsomt; anders wordt hij geweigerd. Rollen zonder die lijst beperken het niet, en een admin wordt nooit beperkt.
+- Wanneer een van de [rollen](../repositories/roles/fields.html) van de gebruiker `runners` opsomt, mag de job alleen draaien op een runner die zo'n rol opsomt; anders wordt hij geweigerd. Rollen zonder die lijst beperken het niet, en een admin wordt nooit beperkt.
 
 ---
 
@@ -104,14 +106,10 @@ De volgende pagina's beschrijven de eigenschappen van formulieren in detail:
 
 | Pagina | Wat er aan bod komt |
 |---|---|
-| [Gemeenschappelijke eigenschappen](common.html) | Eigenschappen die voor alle formuliertypen gelden (`name`, `description`, `help`, `type`, `fields`) |
-| [Ansible-formulieren](ansible.html) | Eigenschappen specifiek voor `type: ansible` |
-| [AWX-formulieren](awx.html) | Eigenschappen specifiek voor `type: awx` |
-| [Semaphore-formulieren](semaphore.html) | Eigenschappen specifiek voor `type: semaphore`, dat een sjabloon van Semaphore uitvoert |
-| [Rundeck-formulieren](rundeck.html) | Eigenschappen specifiek voor `type: rundeck`, dat een job van Rundeck uitvoert |
-| [Jenkins-formulieren](jenkins.html) | Eigenschappen specifiek voor `type: jenkins`, dat een job van Jenkins bouwt |
-| [Multistep-formulieren](multistep.html) | Eigenschappen specifiek voor `type: multistep`, verouderd ten gunste van `workflow` |
-| [Workflowformulieren](workflow.html) | Eigenschappen specifiek voor `type: workflow`, dat een [workflow](../workflows/) uitvoert |
+| [Formuliertypen](../form-types.html) | De eigenschappen van elk formuliertype, van Ansible-playbooks tot workflows |
+| [Gemeenschappelijke eigenschappen](common.html) | Eigenschappen die voor alle formuliertypen gelden (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Categorieën](../repositories/categories.html) | De formulieren groeperen op de pagina Formulieren |
+| [Constanten](../repositories/constants.html) | Waarden die elk formulier kan hergebruiken |
 | [Wizard](wizard.html) | De invoer van een formulier over meerdere pagina's verdelen (werkt bovenop elk uitvoerbaar formuliertype) |
 | [Subformulier](subform.html) | Subformulieren gebruiken alleen de gemeenschappelijke eigenschappen |
 | [Goedkeuringspunten](approval.html) | Een job stilzetten tot hij is goedgekeurd (`approval`) |

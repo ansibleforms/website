@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 別のデータセンター
-parent: AnsibleForms ランナー
+title: "別のデータセンター"
+parent: "AnsibleForms ランナー"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # 別のデータセンターのランナー
@@ -103,7 +103,7 @@ sudo systemctl enable --now chronyd podman.socket
 sudo podman run --rm quay.io/podman/hello
 ```
 
-Podman では、以下のすべてのコマンドで `docker` を `sudo podman` に、 `docker compose` を `sudo podman-compose` に読み替えてください。ランナーは`/run/podman/podman.sock` を通じて root の Podman を使うので、root の Podman が持つイメージを使います。ほかに変わる点は手順 6 にあります。
+Podman では、以下のすべてのコマンドで `docker` を `sudo podman` に、 `docker compose` を `sudo podman-compose` に読み替えてください。ランナーは `/run/podman/podman.sock` を通じて root の Podman を使うので、root の Podman が持つイメージを使います。ほかに変わる点は手順 6 にあります。
 
 ---
 
@@ -141,7 +141,7 @@ sudo mkdir -p /opt/af-rte/data/{ssh,certificates,ansible/roles,ansible/collectio
 | `data/ssh/` | すべてのジョブの `/home/node/.ssh` | プレイブックの `known_hosts` と、使う場合はキーファイル |
 | `data/ansible/` | すべてのジョブの `/etc/ansible/roles` と `/etc/ansible/collections` | イメージに組み込む代わりにマウントする、独自のロールとコレクション |
 
-`data/` はホスト上に置いてください。再起動したランナーも、コントローラーが保存していなかったものを送り、ジョブのファイルのキャッシュを保持します。ジョブは`ssh` と `ansible` のフォルダーを [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) で受け取ります。これは手順 5 で設定します。
+`data/` はホスト上に置いてください。再起動したランナーも、コントローラーが保存していなかったものを送り、ジョブのファイルのキャッシュを保持します。ジョブは `ssh` と `ansible` のフォルダーを [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) で受け取ります。これは手順 5 で設定します。
 
 **ssh キー。** ジョブのコンテナーは空の状態で起動するので、キーはジョブとともに届きます。 **秘密鍵** でログインする SSH 認証情報をフォームの `ansibleCredentials` で指定すると、そのジョブのプレイブックだけに届きます（[SSH 認証情報の秘密鍵](../credentials/types.html#an-ssh-credentials-private-key) を参照）。その公開鍵を管理対象ホストに渡し、ssh がホストを信頼するように、ホストのホスト鍵をここに保持します。
 
@@ -224,7 +224,7 @@ docker build --pull -t registry.dc2.example.com/af/rte-dc2:7 /opt/af-rte/build
 docker push registry.dc2.example.com/af/rte-dc2:7
 ```
 
-ランナーは `RTE_IMAGE` を自分のログインなしでプルします。プライベートレジストリからの場合は、このホストで一度 `docker login` して `docker pull` し、リビルドのたびに繰り返します。オフラインの場合は、選択肢 A と同じように `docker save` と `docker load` で移します。残りについては [デザイナーで](designer.html) と[プライベートイメージ](job-image.html#private-images) を参照してください。
+ランナーは `RTE_IMAGE` を自分のログインなしでプルします。プライベートレジストリからの場合は、このホストで一度 `docker login` して `docker pull` し、リビルドのたびに繰り返します。オフラインの場合は、選択肢 A と同じように `docker save` と `docker load` で移します。残りについては [デザイナーで](designer.html) と [プライベートイメージ](job-image.html#private-images) を参照してください。
 
 ---
 
@@ -346,7 +346,7 @@ notice: Runner 'rte-dc2': dialing the controller at wss://forms.example.com/api/
 notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 ```
 
-参加トークンがない場合は、トークンのフィンガープリントとともに、待機中であることを示す行がもう一つ表示されます。そのフィンガープリントを控えておいてください。`warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)` 。
+参加トークンがない場合は、トークンのフィンガープリントとともに、待機中であることを示す行がもう一つ表示されます。そのフィンガープリントを控えておいてください。 `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)` 。
 
 ソケットが開くまで、 `/ready` は `not connected to the controller` とともに `503` を返します。ヘルスチェックが示すのは、プロセスが待ち受けていることだけです。
 
@@ -354,7 +354,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 ## 8. 承認
 
-参加トークンがない場合、ランナーは参加を申請しています。 **接続 > ランナー** では、リストの上にオレンジ色の通知**1 件のランナーが承認を待っています** が表示されます。それを開き、 **フィンガープリント** がランナーのログのものと同じで、 **モード** がアウトバウンドであることを確認してから、 **承認** します（ [ランナーの承認](../runners/list.html#approving-a-runner) を参照）。24 時間以内に誰も処理しなかった申請は削除され、ランナーは次にコントローラーに接続したときに再び申請します。
+参加トークンがない場合、ランナーは参加を申請しています。 **接続 > ランナー** では、リストの上にオレンジ色の通知 **1 件のランナーが承認を待っています** が表示されます。それを開き、 **フィンガープリント** がランナーのログのものと同じで、 **モード** がアウトバウンドであることを確認してから、 **承認** します（ [ランナーの承認](../runners/list.html#approving-a-runner) を参照）。24 時間以内に誰も処理しなかった申請は削除され、ランナーは次にコントローラーに接続したときに再び申請します。
 
 参加トークンがある場合、ランナーはすぐに承認され、その説明には参加トークンの名前が入ります。どちらの場合も、コントローラーはランナーのトークンを新しい AnsibleForms 認証情報 `rte-dc2-rte` に保持し、以降ランナーは自分の `RTE_TOKEN` でサインインします。 `RTE_JOIN_TOKEN` はもう使われないので、 `runner.env` から削除してかまいません。
 
@@ -365,9 +365,9 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 **接続 > ランナー** のランナーの項目で、接続しているかどうかと、そのジョブがどのイメージで動くかがわかります。
 
 1. **接続 > ランナー** に、種類 AnsibleForms のランナー `rte-dc2` が表示されます。 **列 > 接続** をオンにすると、リストに **接続済み** が表示されます
-2. それを開きます。 **設定** タブには **モード** アウトバウンドと、 **接続** のバッジ **接続済み** が表示されます。ポインターを重ねると、ソケットを持つコントローラーノード、ランナーのリリース、実行中のジョブの数が表示されます
-3. 同じタブの **既定のイメージ** は **自身のイメージ (RTE_IMAGE)** のままにするか、このランナーのジョブ用に別のイメージを指定します
-4. **接続テスト** をクリックすると、 **ランナーの接続は正常です** と表示されます。何も呼び出さず、どのコントローラーノードがランナーのソケットを持っているか（ `runner_leases` ）を読み、ランナーが接続時に使った契約を確認します
+2. それを開きます。 **詳細** タブには **モード** アウトバウンドと、 **接続** のバッジ **接続済み** が表示されます。ポインターを重ねると、ソケットを持つコントローラーノード、ランナーのリリース、実行中のジョブの数が表示されます
+3. **設定** タブの **既定のイメージ** は **自身のイメージ (RTE_IMAGE)** のままにするか、このランナーのジョブ用に別のイメージを指定します
+4. **接続テスト** をクリックすると、 **ランナーの接続は正常です** と、ランナーのリリースおよびコントローラーノードが表示されます。何も呼び出さず、どのコントローラーノードがランナーのソケットを持っているか（ `runner_leases` ）を読み、ランナーが接続時に使った契約を確認します
 5. *データセンター 2* のような説明を付けます
 6. `runner:` のないすべてのプレイブックフォームをデータセンター 2 で実行したい場合を除き、 **既定** はデータセンター 1 のランナーのままにします
 
@@ -479,13 +479,13 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-ソケットが閉じ、ランナーはすぐに **未接続** と表示されます。どのコントローラーノードもそのソケットを持たなくなるためです（ `runner_leases` ）。ソケットを閉じずにいなくなったホストは、コントローラーノードがソケットから何も受け取らなくなってから約 1 分以内に **未接続** と表示されます。ランナーは残ります。ソケットで参加したランナーが自動的に削除されることはありません。 **接続 > ランナー** でランナーを、**接続 > 認証情報** でその認証情報 `rte-dc2-rte` を削除してください。先に、それを指定していたフォームから `runner:` の行を削除します。そうしないと、それらのジョブは最大 `RTE_QUEUE_MINUTES` の間ランナーを待ち、失敗します。
+ソケットが閉じ、ランナーはすぐに **未接続** と表示されます。どのコントローラーノードもそのソケットを持たなくなるためです（ `runner_leases` ）。ソケットを閉じずにいなくなったホストは、コントローラーノードがソケットから何も受け取らなくなってから約 1 分以内に **未接続** と表示されます。ランナーは残ります。ソケットで参加したランナーが自動的に削除されることはありません。 **接続 > ランナー** でランナーを、 **接続 > 認証情報** でその認証情報 `rte-dc2-rte` を削除してください。先に、それを指定していたフォームから `runner:` の行を削除します。そうしないと、それらのジョブは最大 `RTE_QUEUE_MINUTES` の間ランナーを待ち、失敗します。
 
 ---
 
 ## データセンター 2 の容量の追加
 
-データセンター 2 のほかのホストで手順 1 から 9 を繰り返し、それぞれに `rte-dc2-b` のような独自の `RTE_NAME` と `RTE_TOKEN` を与えます。それぞれが独自のランナーとして参加し、自分のエンジンで最大 [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) 個のジョブを実行します。フォームは`runner:` でその一つを選びます。同じ `RTE_NAME` を持つ二つのランナーは作業を分担しません。2 つ目が 1 つ目からソケットを引き継ぎます（[複数のランナー](several.html#several-runners) を参照）。
+データセンター 2 のほかのホストで手順 1 から 9 を繰り返し、それぞれに `rte-dc2-b` のような独自の `RTE_NAME` と `RTE_TOKEN` を与えます。それぞれが独自のランナーとして参加し、自分のエンジンで最大 [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) 個のジョブを実行します。フォームは `runner:` でその一つを選びます。同じ `RTE_NAME` を持つ二つのランナーは作業を分担しません。2 つ目が 1 つ目からソケットを引き継ぎます（[複数のランナー](several.html#several-runners) を参照）。
 
 ---
 

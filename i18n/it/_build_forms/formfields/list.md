@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Campi del modulo
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Campi"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # Campo List
@@ -22,12 +22,13 @@ Un campo list mostra una tabella di righe, ognuna creata e modificata in un pann
 
 Il campo list offre le seguenti funzionalità:
 
-- Ogni riga viene modificata in un sottomodulo a schermo intero, che dà accesso a tutti i tipi di campo, comprese le liste annidate.
+- Ogni riga viene modificata in un sottomodulo che prende il posto del modulo finché è aperto, e che dà accesso a tutti i tipi di campo, comprese le liste annidate.
 - Il sottomodulo è un modulo a sé, di tipo `subform`, e può essere **riutilizzato in più campi list** di moduli diversi (ad es. un unico sottomodulo `Address` condiviso da clienti, fornitori, ordini…).
 - Le proprietà marker (`insertMarker`, `updateMarker`, `deleteMarker`) supportano schemi di playbook idempotenti.
 - Con `allowDelete: false`, le righe preesistenti sono protette; si possono eliminare solo le righe aggiunte nella sessione corrente (quelle con l'`insertMarker`).
 - La proprietà `columns` stabilisce quali campi del sottomodulo compaiono come colonne nella tabella riepilogativa.
 - Dalla 7.6.0, `readonlyColumns` mantiene in sola lettura i campi scelti del sottomodulo sulle righe esistenti, mentre le nuove righe li compilano.
+- Dalla 7.11.0, `protectMarker` impedisce di eliminare le righe scelte, e `protectedColumns` ne mantiene alcuni campi in sola lettura.
 - L'output è sempre un array di oggetti. `model`, `output`, `outputObject` e `valueColumn` dichiarati sui campi del sottomodulo vengono rispettati quando si generano le extravars.
 
 ---
@@ -105,10 +106,10 @@ Le proprietà disponibili per un campo `list`, raggruppate per scopo:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obbligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / univoco</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">aggiunto nella versione {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ Le proprietà disponibili per un campo `list`, raggruppate per scopo:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinito)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ Dalla 7.6.0 una lista indica con `readonlyColumns` i campi del sottomodulo che l
 
 Modificando una riga esistente quei campi compaiono con un lucchetto, disattivati, e la riga mantiene i loro valori; una nuova riga li compila come qualsiasi altro campo, e la validazione si applica comunque. La proprietà sta sulla lista, non sul sottomodulo, così un sottomodulo può essere in sola lettura in una lista e modificabile in un'altra. Sostituisce le `readonlyColumns` del vecchio campo `table`.
 
+### Righe protette
+
+Dalla 7.11.0 `protectMarker` indica una colonna delle righe: una riga in cui è vera non si può eliminare, e `protectedColumns` elenca i campi che lì restano come sono:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+La colonna viene dai dati delle righe stesse, mai dalla lista, e resta nell'output, così il playbook sa quali righe sono protette.
+
 ### Precompilare le righe
 
-Una lista può essere precompilata da tre sorgenti. In ogni caso, le righe risultanti devono essere oggetti le cui chiavi corrispondono ai nomi dei campi del sottomodulo a cui si fa riferimento.
+Una lista può essere precompilata da quattro sorgenti. In ogni caso, le righe risultanti devono essere oggetti le cui chiavi corrispondono ai nomi dei campi del sottomodulo a cui si fa riferimento.
 
 #### `default` statico
 

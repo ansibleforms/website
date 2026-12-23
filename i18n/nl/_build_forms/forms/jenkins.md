@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Jenkins-formulieren
+title: "Jenkins"
 parent: "Formuliertypen"
-nav_order: 3.3
-translated_from: b1b88f7608f0df5922ea87de00af0a49520e1810
+nav_order: 5
+translated_from: 3c5f52e627e4621089dc3ad2cb7f4a3f66dcb2e0
 ---
 
 # Jenkins-formulieren
@@ -59,9 +59,9 @@ Eigenschappen specifiek voor `type: jenkins`, naast de [gemeenschappelijke eigen
       <td>
         <span id="jenkins_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / verplicht</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,9 +78,9 @@ Eigenschappen specifiek voor `type: jenkins`, naast de [gemeenschappelijke eigen
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (standaard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formulários de Ansible
+title: "Ansible"
 parent: "Tipos de formulário"
-nav_order: 2
-translated_from: d0007470982977b708bc28f316637d91b1cf09dd
+nav_order: 1
+translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
 ---
 
 # Formulários de Ansible
@@ -37,7 +37,7 @@ Formulários que executam um playbook de Ansible local
 
 Desde 7.8.0 um formulário pode indicar o repositório a partir do qual corre o seu playbook, com `playbookRepository`. Sem ele, o playbook corre a partir do primeiro repositório usado para playbooks, da sua pasta `playbooks` (senão da sua raiz), como antes. Com ele, o playbook corre a partir da raiz do repositório indicado, pelo que o `ansible.cfg`, as `roles/` e os caminhos de inventário relativos desse repositório se aplicam, e o `playbook` é dado a partir da raiz (`playbooks/site.yml`). A estrutura e um exemplo completo estão em [Um repositório na estrutura própria do Ansible](../repositories/ansible-layout.html).
 
-`playbookRepository: __self__` indica o repositório a partir do qual o próprio formulário é lido, por isso um formulário guardado com o seu playbook nunca indica o seu repositório. Um formulário que não está em nenhum repositório (a pasta local de formulários) não o pode usar: o seu início é recusado. Ver [O repositório em que está o formulário](../repositories/ansible-layout.html#the-repository-the-form-is-in).
+`playbookRepository: __self__` indica o repositório a partir do qual o próprio formulário é lido, por isso um formulário guardado com o seu playbook nunca indica o seu repositório. Um formulário que não está em nenhum repositório (a pasta local de formulários) não o pode usar: o seu início é recusado. Consulte [O repositório em que está o formulário](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
 Desde 7.9.0 o playbook recebe o nome do formulário que o iniciou como `__ansibleforms__.form.name`, pelo que um playbook partilhado por vários formulários sabe a partir de qual foi lançado. Consulte [Informação do AnsibleForms](../faq.html#ansibleforms-info) para saber o que mais contém `__ansibleforms__`. É reservado: nenhum campo de um formulário pode ter esse nome.
 
@@ -49,20 +49,22 @@ Desde 7.9.0 um formulário ansible pode indicar a imagem em que correm as suas t
 
 | Nome | A imagem |
 |---|---|
-| `rte-full`, `rte-core` | A [imagem RTE](../rte/images.html) publicada da versão principal da aplicação, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| `rte-full`, `rte-core` | A [imagem EE](../rte/images.html) publicada da versão principal da aplicação, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
 | Um ambiente de execução do Designer | A imagem da sua última compilação bem-sucedida, obtida do seu [registo](../registries.html) com o login desse registo |
 
 ```yaml
 name: Create a volume
 type: ansible
+roles: [default]
 playbook: netapp/create-volume.yml
 runner: zone-a
 executionEnvironment: rte-netapp
+fields: []
 ```
 
-Precisa de um runner que execute cada tarefa num contentor próprio, o [Runner](../rte/runner/) escrito em Go. O [runner Node](../rte/run.html) executa cada tarefa na sua própria imagem: uma tarefa que indique uma imagem aí falha, dizendo-o, e sob o campo o Designer avisa `Runner <name> runs every job in its own image: name a runner written in Go.` Um nome que não é uma imagem em que uma tarefa possa correr, como um ambiente de execução nunca compilado, também faz a tarefa falhar.
+Precisa de um runner que execute cada tarefa num contentor próprio, o [runner AnsibleForms](../rte/runner/). O [runner Node](../rte/run.html) executa cada tarefa na sua própria imagem: uma tarefa que indique uma imagem aí falha, dizendo-o, e sob o campo o Designer avisa `Runner <name> runs every job in its own image: name a runner written in Go.` Um nome que não é uma imagem em que uma tarefa possa correr, como um ambiente de execução nunca compilado, também faz a tarefa falhar.
 
-Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador Definições da [sua página](../runners/runner-page.html#the-settings-tab), senão no `RTE_IMAGE` do próprio Runner. A página da tarefa mostra a imagem em que correu, como **Imagem**. Um campo chamado `__executionEnvironment__` define-a no lançamento, e um passo ansible de um [formulário multistep](multistep.html) pode indicar o seu.
+Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador Definições da [sua página](../runners/runner-page.html#the-settings-tab), senão no `RTE_IMAGE` do próprio runner. A página da tarefa mostra a imagem em que correu, como **Imagem**. Um campo chamado `__executionEnvironment__` define-a no lançamento, e um passo ansible de um [formulário multistep](multistep.html) pode indicar o seu.
 
 ---
 
@@ -92,9 +94,9 @@ Propriedades específicas de `type: ansible`, além das [propriedades comuns dos
       <td>
         <span id="ansible_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / obrigatório</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">adicionado na versão {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -111,9 +113,9 @@ Propriedades específicas de `type: ansible`, além das [propriedades comuns dos
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinido)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

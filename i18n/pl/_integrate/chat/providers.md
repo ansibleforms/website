@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Dostawcy
-parent: Asystent czatu
+title: "Dostawcy"
+parent: "Asystent czatu"
 nav_order: 2
-translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
+translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 ---
 
 # Dostawcy
@@ -17,7 +17,7 @@ Model językowy stojący za asystentem oraz proxy
 
 ---
 
-Wybierz dostawcę na stronie ustawień. Wypełnia to bazowy adres URL, uwierzytelnianie i wersję API, a wszystkie te pola można dalej edytować. Puste pola przyjmują wartości domyślne dostawcy.
+Wybierz dostawcę na karcie **Dostawca modelu** strony ustawień. Wypełnia to bazowy adres URL, uwierzytelnianie i wersję API, a wszystkie te pola można dalej edytować. Puste pola przyjmują wartości domyślne dostawcy.
 
 | Dostawca | Protokół | Bazowy adres URL (domyślny) | Klucz wysyłany jako |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Dla serwerów lokalnych i proxy, które nie wymagają klucza, wystarczy sam bazo
 Klucz pochodzi z poświadczenia, więc jest przechowywany i rotowany jak każdy inny sekret:
 
 * Utwórz poświadczenie typu **api** w **Ustawienia > Połączenia > Poświadczenia** (zobacz [Poświadczenia](../credentials.html)), z kluczem jako hasłem. Może ono też odczytywać klucz z [magazynu sekretów](../secret-stores/).
-* Wybierz je w polu **Poświadczenie** w ustawieniach czatu. Klucz jest odczytywany przy każdej wiadomości, więc zmienione hasło obowiązuje od następnej wiadomości.
+* Wybierz je w polu **Poświadczenie**, na karcie **Poświadczenia** ustawień czatu. Klucz jest odczytywany przy każdej wiadomości, więc zmienione hasło obowiązuje od następnej wiadomości.
 
-Klucz zapisany na stronie ustawień, zanim pojawiły się poświadczenia, nadal działa, dopóki nie wybrano żadnego poświadczenia. [Config seed](../seed/) ustawia sam klucz, jako `api_key`.
+Klucz zapisany na stronie ustawień, zanim pojawiły się poświadczenia, nadal działa, dopóki nie wybrano żadnego poświadczenia. [Config seed](../seed/) ustawia sam klucz, jako `api_key`, albo od wersji 7.8.0 wskazuje `credential`.
 
 ---
 
@@ -66,4 +66,4 @@ Proxy lub brama przed modelem może wymagać tych ustawień:
 
 Czat używa zwykłego wychodzącego HTTPS z kontenera kontrolera. Za firmowym proxy wychodzącym ustaw `HTTPS_PROXY` **oraz** `NODE_USE_ENV_PROXY=1`; bez tego drugiego wbudowany klient HTTP Node ignoruje `HTTPS_PROXY`. Dostawca z certyfikatem wystawionym przez wewnętrzne CA wymaga, aby Node ufał temu CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Przy `NODE_USE_ENV_PROXY=1` model lub proxy wewnątrz sieci musi być wymieniony w `NO_PROXY`, w przeciwnym razie wywołanie trafia do proxy wychodzącego, które nie może do niego dotrzeć.
 
-Nieudany test połączenia podaje host i przyczynę (DNS, odrzucone połączenie lub niezaufany certyfikat).
+**Testuj połączenie** na stronie ustawień wysyła do dostawcy jedną krótką wiadomość z tym, co jest na stronie. Nieudany test podaje hosta i przyczynę (DNS, odrzucone połączenie lub niezaufany certyfikat).

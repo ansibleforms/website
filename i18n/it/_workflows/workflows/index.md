@@ -3,7 +3,7 @@ layout: default
 title: "Cos'è un workflow"
 nav_order: 1
 permalink: /workflows/
-translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
+translated_from: 7658c2dc8d7a6bec1ed6f6ec3a9ea75d1283e80d
 ---
 
 # Cos'è un workflow
@@ -19,7 +19,7 @@ Concatenare playbook, approvazioni e altri workflow, come fa AWX
 
 Per chi scrive i moduli: che cos'è un workflow, come girano i suoi nodi, e dove approfondire.
 
-Un workflow è un grafo di nodi. Ogni nodo esegue qualcosa: uno dei playbook del designer, un altro workflow, un'approvazione, o un pull di repository. I collegamenti tra i nodi dicono cosa viene eseguito dopo, in caso di successo, in caso di errore o sempre. Un modulo di [tipo `workflow`](../forms/workflow.html) lo avvia, e la pagina dei job lo disegna in diretta mentre gira.
+Un workflow è un grafo di nodi. Ogni nodo esegue qualcosa: uno dei playbook del designer, un altro workflow, un'approvazione, o un pull di repository. I collegamenti tra i nodi dicono cosa viene eseguito dopo, in caso di successo, in caso di errore, sempre o su condizione. Un modulo di [tipo `workflow`](../forms/workflow.html) lo avvia, e la pagina dei job lo disegna in diretta mentre gira.
 
 I workflow seguono la sintassi e le regole di AWX, quindi un workflow esportato da AWX si legge allo stesso modo in AnsibleForms. Girano su un runner AnsibleForms, senza AWX: un nodo playbook è un job a sé, con l'inventario, le credenziali, il limite e i tag del nodo.
 
@@ -30,12 +30,12 @@ I workflow seguono la sintassi e le regole di AWX, quindi un workflow esportato 
 I nodi girano secondo le regole di AWX, e i rami che non dipendono l'uno dall'altro girano in parallelo.
 
 - **Un nodo senza genitore parte subito**, quando parte il workflow.
-- **Un collegamento scatta quando il suo nodo è terminato**: un collegamento *in caso di successo* dopo un successo, uno *in caso di errore* dopo un errore, uno *sempre* dopo l'uno o l'altro. Un nodo annullato non fa scattare nessuno dei suoi collegamenti.
+- **Un collegamento scatta quando il suo nodo è terminato**: un collegamento *in caso di successo* dopo un successo, uno *in caso di errore* dopo un errore, uno *sempre* dopo l'uno o l'altro. Un collegamento *su condizione*, dalla 7.12.0, richiede anche che [un valore passato dal suo nodo](file.html#conditional-links) corrisponda. Un nodo annullato non fa scattare nessuno dei suoi collegamenti.
 - **Un nodo parte appena scatta uno dei collegamenti verso di esso.** Con **Tutti i genitori devono convergere** attivo, attende finché ogni collegamento verso di esso è scattato.
 - **Un nodo che non può più partire viene contrassegnato come *non viene eseguito***, e lo stesso vale per i nodi che solo lui poteva far partire.
-- **Il workflow fallisce quando un nodo è fallito e nulla gestisce l'errore**: quel nodo non ha né un collegamento *in caso di errore* né uno *sempre*. Un errore gestito da un collegamento non fa fallire il workflow.
+- **Il workflow fallisce quando un nodo è fallito e nulla gestisce l'errore**: quel nodo non ha né un collegamento *in caso di errore* né uno *sempre*, e nessun suo collegamento *su condizione* è scattato. Un errore gestito da un collegamento non fa fallire il workflow.
 
-Un nodo con una condizione (`if_extra_var`) non soddisfatta viene saltato. Ciò che lo segue gira come dopo un successo. Un nodo di approvazione non accetta condizioni: attende sempre una risposta.
+Un nodo con una condizione propria (`if_extra_var`, sui valori del modulo) non soddisfatta viene saltato. Ciò che lo segue gira come dopo un successo. Un nodo di approvazione non accetta condizioni: attende sempre una risposta.
 
 ---
 
@@ -72,14 +72,3 @@ Le extra vars di un nodo provengono da quattro fonti. Una di queste, `extra_data
 - L'output di un nodo termina con le chiavi che ha passato, solo per nome, perché i loro valori possono essere segreti.
 - Il job del nodo conserva i suoi dati come artefatti (**Mostra artefatti** nella sua pagina), e il job di workflow conserva i dati di tutti i suoi nodi, così anche un workflow annidato li passa ai nodi successivi.
 - Un nodo che gira su un runner AWX passa avanti allo stesso modo gli artifact del suo job AWX.
----
-
-## In questa sezione
-
-Le pagine seguenti descrivono i workflow in dettaglio:
-
-| Pagina | Cosa tratta |
-|---|---|
-| [Il file di workflow](file.html) | La sintassi del file, i tipi di nodo e le impostazioni di esecuzione di ogni nodo |
-| [Modifica nel designer](designer.html) | La sezione Workflow del designer: il grafo, le finestre di dialogo di nodi e collegamenti e la prova a vuoto |
-| [Eseguire un workflow](running.html) | Il modulo che lo avvia, la pagina del job, gli output dei nodi, le approvazioni e l'interruzione |

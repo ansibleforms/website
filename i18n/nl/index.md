@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Home
+title: "Home"
 nav_order: 1
 description: "AnsibleForms: bouw dynamische, datagedreven formulieren voor automatisering met Ansible"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="Het dashboard van AnsibleForms">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -39,7 +39,7 @@ Wat AnsibleForms toevoegt aan je Ansible-omgeving, en wat één formulier kan do
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Toegangsbeheer</strong><span>Rollen en rolopties, met lokale, LDAP-, Entra ID- en OIDC-aanmeldingen</span></span>
+        <span class="af-feature-text"><strong>Toegangsbeheer</strong><span>Rollen en rolinstellingen, met lokale, LDAP-, Entra ID- en OIDC-aanmeldingen</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
@@ -51,7 +51,7 @@ Wat AnsibleForms toevoegt aan je Ansible-omgeving, en wat één formulier kan do
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-vault" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Inloggegevens en secrets</strong><span>Sla inloggegevens op, of lees ze uit Vault of CyberArk</span></span>
+        <span class="af-feature-text"><strong>Referenties en geheimen</strong><span>Sla referenties op, of lees ze uit Vault of CyberArk</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></span>
@@ -59,7 +59,7 @@ Wat AnsibleForms toevoegt aan je Ansible-omgeving, en wat één formulier kan do
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Ontwerper</strong><span>Bewerk formulieren als YAML, met validatie</span></span>
+        <span class="af-feature-text"><strong>Designer</strong><span>Bewerk formulieren als velden of als YAML, met validatie en een voorbeeld</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,7 +84,7 @@ Wat AnsibleForms toevoegt aan je Ansible-omgeving, en wat één formulier kan do
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Validatie</strong><span>Min, max, regex en meer, desgewenst gecontroleerd op de server</span></span>
+        <span class="af-feature-text"><strong>Validatie</strong><span>Min, max, regex en meer, opnieuw gecontroleerd op de server</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
@@ -113,9 +113,9 @@ Vragen, bugs en beveiligingsmeldingen hebben elk hun eigen plek:
 <div class="af-cards af-quick">
   <a class="af-card" href="troubleshooting.html">
     <span class="af-card-icon"><i class="fa-solid fa-stethoscope"></i></span>
-    <strong>Probleemoplossing</strong>
+    <strong>Problemen oplossen</strong>
     <span>Zoek een foutmelding op en lees hoe je die oplost</span>
-    <span class="af-card-more">Probleemoplossing &rarr;</span>
+    <span class="af-card-more">Problemen oplossen &rarr;</span>
   </a>
   <a class="af-card" href="https://github.com/ansibleforms/ansibleforms/discussions" target="_blank" rel="noopener">
     <span class="af-card-icon"><i class="fa-solid fa-comments"></i></span>

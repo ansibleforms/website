@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Il blocco del designer
-parent: Designer
+title: "Il blocco del designer"
+parent: "Designer"
 nav_order: 1
-translated_from: 72a8b20b9a9b7c182eec3cdc4a6e6115cd0155b7
+translated_from: 0c60ee1918a9ec6867389455e61eabe0bd2240a4
 ---
 
 # Il blocco del designer
@@ -19,7 +19,7 @@ Modifica una sola persona alla volta
 
 ## Prendere il blocco
 
-Il designer è disattivato finché non lo attivi, con l'interruttore in alto a destra del designer. Attivarlo prende il blocco: da quel momento sei l'unico che può salvare, finché non lo disattivi di nuovo.
+Il designer è disattivato finché non lo attivi, con **Avvia designer**, l'interruttore in alto a destra del designer. Attivarlo prende il blocco: da quel momento sei l'unico che può salvare, finché non lo disattivi di nuovo. Per prima cosa fa il pull dei repository dei moduli, così modifichi il loro stato più recente, e l'interruttore riporta allora **Bloccato da me**. Se lo disattivi con modifiche non salvate, ti chiede cosa farne.
 
 Senza il blocco il designer mostra **Il designer non è attivo**, e non si può modificare nulla.
 
@@ -29,7 +29,7 @@ I salvataggi non si sovrappongono mai: dalla 7.3.0, mentre è in corso un salvat
 
 ## Quando ce l'ha qualcun altro
 
-Mentre un altro utente detiene il blocco, il designer mostra **Il designer è in uso da** quell'utente, e nient'altro: nessuna sezione, nessun file.
+Mentre un altro utente detiene il blocco, il designer mostra **Il designer è in uso da** quell'utente, e nient'altro: nessun file, e le sezioni del menu a sinistra in grigio.
 
 L'interruttore appare attivo ma in grigio, con accanto **Bloccato da** e il nome dell'utente. Puoi prendere il blocco quando quell'utente disattiva il designer. Ogni designer aperto se ne accorge subito quando il blocco viene preso o liberato, senza ricaricare.
 

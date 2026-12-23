@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Microsoft 365
-parent: Canals de notificació
-nav_order: 1.5
-translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
+title: "Microsoft 365"
+parent: "Canals"
+nav_order: 2
+translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
 ---
 
 # Microsoft 365

@@ -48,6 +48,13 @@ controller_notifications:
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # a Slack incoming webhook
 
+  - name: dba-slack
+    type: slack
+    delivery: app                    # a Slack app, from 7.12.0
+    chat_id: C0123456789             # the ID of the Slack channel
+    token_credential: slack-bot      # an api credential whose password is the bot token
+    app_token_credential: slack-app  # an api credential whose password is the app-level token
+
   - name: ops-teams
     type: teams
     webhook_url: ${TEAMS_WEBHOOK}    # a Teams Workflows webhook

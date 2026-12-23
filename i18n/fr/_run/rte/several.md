@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Plusieurs runners
-parent: Runner AnsibleForms
+title: "Plusieurs runners"
+parent: "Runner AnsibleForms"
 nav_order: 5
-translated_from: 19d7eb119c2c76f4dfd5227527f42b865d3a1a67
+translated_from: 3f3bb9bf35ea9a2d5c4eb67b812d6b73a94008de
 ---
 
 # Plusieurs runners
@@ -27,7 +27,7 @@ Un runner exécute jusqu'à [`RTE_MAX_JOBS`](../customization/server.html#env_RT
 
 Le contrôleur ne répartit pas de lui-même les jobs entre les runners : chaque job va à un seul runner, celui que nomme le formulaire ou celui par défaut. Davantage de conteneurs de runner aident de deux façons :
 
-* **Comme runners à part entière** : chacun a son propre `RTE_NAME` et sa propre entrée dans **Connexions > Runners** : il demande à rejoindre et un admin l'approuve, ou il présente un jeton d'adhésion (voir [Demander à rejoindre](../runners/list.html#asking-to-join)). Un formulaire en choisit un avec `runner: <name>`, par exemple un runner avec les collections VMware, ou un dans une autre zone réseau ; les autres tournent sur le runner par défaut
+* **Comme runners à part entière** : chacun a son propre `RTE_NAME` et sa propre entrée dans **Connexions > Runners** : il demande à rejoindre l'instance et un admin l'approuve, ou il présente un jeton d'adhésion (voir [Demander à rejoindre](../runners/list.html#asking-to-join)). Un formulaire en choisit un avec `runner: <name>`, par exemple un runner avec les collections VMware, ou un dans une autre zone réseau ; les autres tournent sur le runner par défaut
 * **Comme répliques derrière une même adresse** (mode base de données uniquement) : plusieurs conteneurs de runner avec le même `RTE_URL` et le même `RTE_TOKEN`, comme les pods derrière un Service Kubernetes, partagent un runner, et l'adresse répartit les appels entre eux. Une réplique pleine répond `503`, et l'essai suivant peut tomber sur une autre. Le contrôleur suit un job via la base de données, peu importe donc quelle réplique répond à ses appels de statut
 
 En mode socket (voir [Modes](modes.html)), une entrée de **Connexions > Runners** détient un socket, vers un seul runner : un second runner qui se connecte avec le même `RTE_NAME` reprend le socket au premier. Donnez à chaque runner un nom à lui, et laissez les formulaires choisir entre eux avec `runner:`.
@@ -38,8 +38,12 @@ Chaque runner en mode base de données écrit un heartbeat dans la base de donn�
 
 ## Quand un runner s'arrête ou meurt
 
-**Quand un runner s'arrête.** Sur `SIGTERM` (`docker stop`, une mise à jour progressive, une réduction d'échelle), le runner cesse de prendre des jobs : `/ready` répond `503`, et un nouveau job est refusé comme occupé (`503` en mode base de données), si bien que le contrôleur attend, ou, en mode base de données, l'adresse l'envoie à une autre réplique. Les playbooks en cours disposent de [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) pour se terminer, 25 par défaut, puis le runner s'arrête. **Quand un runner meurt.** Un runner Node tué (mémoire épuisée, nœud perdu, fin du délai d'arrêt) emporte ses playbooks avec lui : rien ne les déplace vers un autre runner, et rien ne les exécute à nouveau. Leurs jobs sont terminés comme `abandoned`, par le runner lui-même ou par le contrôleur quand il revient sous le même id, qu'un conteneur redémarré conserve (`rte-<hostname>-<port>`), ou par le worker, une fois que le heartbeat du runner a deux minutes en mode base de données, ou [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) dans un mode socket (60 par défaut). Un playbook qui a gardé des [points de reprise](../jobs/pausing.html#resuming-after-a-runner-restart) est mis en pause à la place. Vérifiez sur les hôtes gérés ce qu'a fait le playbook avant de le relancer.
+Ce que deviennent les playbooks en cours dépend du runner. **Quand un runner Node s'arrête.** Sur `SIGTERM` (`docker stop`, une mise à jour progressive, une réduction d'échelle), il cesse de prendre des jobs : `/ready` répond `503`, et un nouveau job est refusé comme occupé (`503` en mode base de données), si bien que le contrôleur attend, ou, en mode base de données, l'adresse l'envoie à une autre réplique. Les playbooks en cours disposent de [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) pour se terminer, 25 par défaut, puis le runner s'arrête.
 
-Un [Runner](runner/) en Go exécute ses jobs dans des conteneurs à eux, qui continuent sans lui : redémarré, il les retrouve et reprend la lecture là où il s'était arrêté. Le conteneur d'un job qui est tué termine son job comme `abandoned` de la même façon.
+**Quand un runner Node meurt.** Un runner tué (mémoire épuisée, nœud perdu, fin du délai d'arrêt) emporte ses playbooks avec lui : rien ne les déplace vers un autre runner, et rien ne les exécute à nouveau. Leurs jobs sont terminés comme `abandoned`, par le runner lui-même ou par le contrôleur quand il revient sous le même id, qu'un conteneur redémarré conserve (`rte-<hostname>-<port>`), ou par le worker, une fois que le heartbeat du runner a deux minutes en mode base de données, ou [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) dans un mode socket (60 par défaut). Un playbook qui a gardé des [points de reprise](../jobs/pausing.html#resuming-after-a-runner-restart) est mis en pause à la place. Vérifiez sur les hôtes gérés ce qu'a fait le playbook avant de le relancer.
+
+**Quand un runner AnsibleForms s'arrête ou meurt.** Un [runner AnsibleForms](runner/) exécute ses jobs dans des conteneurs à part, qui continuent sans lui : il s'arrête donc immédiatement, sans les attendre. Redémarré, il les retrouve et reprend la lecture là où il s'était arrêté. Il les retrouve par son nom d'hôte et son port : un nouveau conteneur ou pod du runner a besoin du même nom d'hôte que le précédent, sinon leurs jobs se terminent comme `abandoned`, ou sont mis en pause s'ils ont des points de reprise, comme ci-dessus.
+
+Quand le conteneur d'un job est tué pendant que son runner tourne, son job se termine comme `failed`, avec *the job's container ended without the job's end*. Quand il a disparu au retour de son runner, son job se termine comme `abandoned`, ou est mis en pause s'il a des points de reprise.
 
 **Pendant qu'un runner est indisponible.** En mode socket, un nouveau job pour lui attend son socket, jusqu'à `RTE_QUEUE_MINUTES` plus une minute, puis échoue avec *no controller node holds a socket to runner '&lt;name&gt;' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?*. En mode base de données, il échoue immédiatement avec *the runner at ... is unreachable*, sauf si une autre réplique répond à son adresse.

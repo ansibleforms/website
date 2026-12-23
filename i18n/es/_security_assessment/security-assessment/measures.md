@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Medidas de seguridad
-nav_order: 2
-translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
+title: "Medidas de seguridad"
+nav_order: 3
+translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
 ---
 
 # Medidas de seguridad
@@ -31,6 +31,7 @@ Las partes y lo que guarda cada una:
 | Aplicación | La interfaz web, la API REST, el planificador | Ningún dato propio: todo está en la base de datos |
 | MySQL o MariaDB | La base de datos de la aplicación | Usuarios, grupos, credenciales (cifradas), trabajos con sus extravars y su salida, el registro de auditoría |
 | Runner de AnsibleForms | Ejecuta cada playbook en un contenedor propio, a partir de la imagen de un entorno de ejecución | Los archivos de los trabajos que ejecuta, los secretos de un trabajo solo mientras se ejecuta, y el socket o el acceso a la API del motor de contenedores |
+| Builder de AnsibleForms | Opcional: construye las imágenes de los entornos de ejecución y las sube a tu registro | El inicio de sesión del registro y la clave de firma de una compilación, solo mientras se ejecuta |
 | Carpeta persistente | La configuración, los formularios, los playbooks y los archivos subidos | Los archivos que usan los formularios y los playbooks |
 
 Consulta [Cómo funciona](../how-it-works.html) para ver el conjunto, y [El límite de seguridad](../rte/runner/#the-security-boundary) para el runner.
@@ -39,17 +40,18 @@ Consulta [Cómo funciona](../how-it-works.html) para ver el conjunto, y [El lím
 
 ## Inicio de sesión
 
-Toda página y llamada a la API que lee o cambia datos necesita un usuario con sesión iniciada. Los pocos endpoints abiertos sin ella sirven el propio inicio de sesión, la versión, el nombre y el logo de la instancia, la documentación de la API y la configuración de la base de datos del primer arranque, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` cierra:
+Toda página y llamada a la API que lee o cambia datos necesita un usuario con sesión iniciada. Los pocos endpoints abiertos sin ella sirven el propio inicio de sesión, las sondas de salud, la versión, el nombre y el logo de la instancia, la documentación de la API y la configuración de la base de datos del primer arranque, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` cierra:
 
 | Método | Cómo funciona |
 |---|---|
 | Cuentas locales | Contraseñas con hash bcrypt, una [longitud mínima](../security/hardening.html#sign-in-limits-and-passwords), y la contraseña de admin predeterminada pública debe cambiarse en el primer inicio de sesión |
 | LDAP / Active Directory | El directorio comprueba la contraseña, y sus grupos se asignan a roles. Consulta [LDAP](../authentication/ldap.html) |
 | OpenID Connect, Entra ID | Inicio de sesión único a través de tu proveedor de identidad, que además aporta su propia autenticación multifactor. Consulta [Autenticación](../authentication/) |
+| Autenticación JWT | Desde la 7.10.0, la API acepta los tokens que tu proveedor de OpenID Connect firmó para un usuario, una vez que un administrador añade el proveedor. Consulta [JWT](../authentication/jwt.html) |
 
 * Los inicios de sesión fallidos [bloquean la cuenta](../security/hardening.html#sign-in-limits-and-passwords), y el inicio de sesión tiene límite de peticiones.
 * Un inicio de sesión devuelve un token de acceso firmado válido 30 minutos y un token de renovación válido 24 horas.
-* Los tokens pueden terminarse antes de caducar: cerrar sesión, cambiar la contraseña, bloquear al usuario o revocar un token de API los termina en todos los nodos a la vez, consulta [Tokens](../security/secrets.html#tokens).
+* Los tokens pueden terminarse antes de caducar: cerrar sesión, cambiar la contraseña, bloquear al usuario o revocar un token de API los termina en todos los nodos a la vez, consulta [Terminarlos antes](../sessions-and-tokens/ending.html).
 * AnsibleForms no tiene autenticación multifactor propia: usa el inicio de sesión único donde se exija.
 
 ---
@@ -58,9 +60,9 @@ Toda página y llamada a la API que lee o cambia datos necesita un usuario con s
 
 Lo que puede hacer un usuario viene de los roles de sus grupos, y el servidor lo comprueba en cada petición:
 
-* Los [roles](../repositories/roles.html) se definen en git o en **Configuración > Acceso > Roles**: qué formularios ve un usuario y qué opciones tiene, como el diseñador, las páginas de ajustes o los trabajos de otros usuarios.
+* Los [roles](../repositories/roles.html) se definen en git o en **Configuración > Acceso > Roles**: qué formularios ve un usuario y qué opciones tiene, como el diseñador, las páginas de configuración o los trabajos de otros usuarios.
 * El servidor comprueba cada lanzamiento contra las reglas del formulario (sus campos, sus valores y el acceso del usuario), incluidos los lanzamientos por la API REST, consulta [Validación del lanzamiento](../launch-validation/).
-* El rol admin ejecuta cualquier playbook por diseño. Los demás roles solo obtienen lo concedido: un usuario con varios roles tiene una opción solo si ninguno de esos roles la deniega, así que basta un rol restrictivo para retirarla.
+* El rol admin ejecuta cualquier playbook por diseño. Los demás roles solo obtienen lo concedido: un usuario con varios roles tiene una opción solo si ninguno de esos roles la deniega, así que basta un rol restrictivo para retirarla. La opción `admin` es la excepción: basta un rol que la dé.
 
 ---
 
@@ -68,11 +70,11 @@ Lo que puede hacer un usuario viene de los roles de sus grupos, y el servidor lo
 
 Las contraseñas, los tokens y las claves se cifran antes de escribirse en la base de datos:
 
-* Todo secreto guardado (credenciales, la contraseña de enlace LDAP, los tokens de runner, los secretos de cliente del inicio de sesión único, las direcciones de webhook y las claves de API) se cifra con AES-256 y un vector de inicialización aleatorio por valor, con el [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que defines tú.
-* Ninguna llamada a la API ni página de ajustes muestra un secreto guardado, y las copias de seguridad omiten los secretos maestros.
+* Todo secreto guardado (credenciales, la contraseña de enlace LDAP, los tokens de runner, los secretos de cliente del inicio de sesión único, las direcciones de webhook y las claves de API) se cifra con AES-256 y un vector de inicialización aleatorio por valor, con el [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) que defines tú.
+* Ninguna llamada a la API ni página de configuración muestra un secreto guardado, y las copias de seguridad omiten los secretos maestros.
 * Los secretos pueden quedarse en tu almacén: [HashiCorp Vault y CyberArk](../secret-stores/) se leen cuando un trabajo los necesita.
 * Los secretos de un trabajo llegan al runner sellados con AES-256-GCM, con una clave derivada de su token.
-* Las extravars con nombre de secreto se enmascaran en la vista del trabajo, y los campos de contraseña siempre, consulta [Datos de los trabajos](../security/hardening.html#job-data).
+* Las extravars cuyo nombre parece el de un secreto se enmascaran en la vista del trabajo, y los campos de contraseña siempre, consulta [Datos de los trabajos](../security/hardening.html#job-data). Los secretos de las credenciales que usa un trabajo se enmascaran también en su salida.
 
 El resto de la base de datos (los trabajos, sus extravars y su salida) se guarda tal cual: protégelo con el cifrado en reposo y el control de acceso de la propia base de datos, consulta [La base de datos](../security/hardening.html#the-database).
 
@@ -123,13 +125,15 @@ AnsibleForms solo se conecta a lo que configura un administrador:
 
 | Conexión | Cuándo |
 |---|---|
-| LDAP, OpenID Connect, Entra ID (inicio de sesión de Microsoft y Graph) | Cuando se configura ese método de inicio de sesión |
+| Proveedores LDAP, OpenID Connect y JWT, Entra ID (inicio de sesión de Microsoft y Graph) | Cuando se configura ese método de inicio de sesión |
 | AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins | Cuando un formulario se ejecuta en ese runner |
+| Un runner de AnsibleForms en modo entrante | Cuando se añade uno; en el otro modo, el runner se conecta a la aplicación |
+| Registros de contenedores | Cuando un administrador prueba el inicio de sesión de uno |
 | Servidores git | Cuando se configura un repositorio |
 | Servidor de correo, Slack, Teams, Telegram, webhooks | Cuando se configura un canal de notificación |
 | HashiCorp Vault, CyberArk | Cuando se configura un almacén de secretos |
 | Un proveedor de modelos (Anthropic, OpenAI y otros) | Solo con el [asistente de chat](../chat/) activado, que está desactivado por defecto |
-| Hosts y APIs nombrados en los formularios | Cuando las expresiones de un formulario o un playbook los llaman |
+| Hosts, APIs y bases de datos nombrados en los formularios | Cuando las expresiones de un formulario, sus consultas o un playbook los llaman |
 | Servidores syslog | Cuando se configura el reenvío de la auditoría o de los logs |
 
 ---
@@ -138,7 +142,7 @@ AnsibleForms solo se conecta a lo que configura un administrador:
 
 Las imágenes se construyen para ejecutarse con el menor privilegio posible:
 
-* La aplicación, el runner y los contenedores de los trabajos se ejecutan como el usuario sin privilegios `node`, no como root.
+* La aplicación, el runner, el builder y los contenedores de los trabajos se ejecutan como el usuario sin privilegios `node`, no como root.
 * Se basan en imágenes Debian slim o Alpine fijadas por digest, consulta [Desarrollo seguro](development.html#code-analysis-and-dependencies).
 * La aplicación escucha en un solo puerto, el 8000.
 

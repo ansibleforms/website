@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Akcje na zadaniach
-parent: Zadania
-nav_order: 3
-translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
+title: "Akcje na zadaniach"
+parent: "Zadania"
+nav_order: 4
+translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
 ---
 
 # Akcje na zadaniach
@@ -19,7 +19,7 @@ Uruchamianie, przerywanie, ponowne uruchamianie, zatwierdzanie lub odrzucanie i 
 
 ## Uruchamianie zadania
 
-Każde zadanie zaczyna się od formularza. Otwórz go ze strony **Formularze**, wypełnij pola i naciśnij **Wyślij**:
+Każde zadanie zaczyna się od formularza. Otwórz go ze strony **Formularze**, wypełnij pola i naciśnij **Wyślij** (krok po kroku na stronie [Uruchamianie formularza](../launching-a-form.html)):
 
 1. Formularz jest walidowany w przeglądarce, a wartości pól są wysyłane do serwera.
 2. Serwer tworzy zadanie i zwraca jego numer; uruchamiają się akcje [`onSubmit`](../forms/job-status-action.html) formularza.
@@ -37,7 +37,7 @@ Pasek nad polami oferuje kilka narzędzi, każde widoczne tylko wtedy, gdy pozwa
 
 | Przycisk | Co robi | Opcja roli |
 |---|---|---|
-| **Pokaż extravars** | Podgląd extravars, które otrzyma zadanie, w trakcie wypełniania pól | `showExtraVars` |
+| **Pokaż extravars** | Podgląd extravars, które otrzyma zadanie, w trakcie wypełniania pól | `showExtravars` |
 | **verbose** | Uruchamia zadanie w trybie verbose | `allowVerboseMode` |
 | **Wczytaj z zapisanych** | Wypełnia pola z [zapisanego zadania](stored-jobs.html) | `allowStoredJobs` |
 | **Przeładuj ten formularz** | Ponownie ładuje formularz z wartościami domyślnymi | brak |
@@ -95,12 +95,12 @@ Formularz może też uruchomić zadanie bez naciskania **Wyślij** przez człowi
 
 ## Przerywanie zadania
 
-**Przerwij** w menu wiersza (⋮) listy lub **Przerwij zadanie** na stronie zadania zatrzymuje zadanie o stanie `running`. Po potwierdzeniu AnsibleForms oznacza zadanie do przerwania:
+**Przerwij** w menu wiersza (⋮) listy lub **Przerwij zadanie** na stronie zadania zatrzymuje zadanie o stanie `running` lub `paused`. Po potwierdzeniu AnsibleForms oznacza zadanie do przerwania:
 
-* **`ansible`**: [Runner](../rte/runner/) zatrzymuje kontener zadania, a runner Node proces playbooka z jego forkami, i zadanie kończy się jako `aborted` (`Playbook was aborted by the operator`). Zadanie, które wciąż czeka na runner, jest przerywane, zanim się uruchomi.
+* **Playbook**: [runner AnsibleForms](../rte/runner/) zatrzymuje kontener zadania, a runner Node proces playbooka z jego forkami, i zadanie kończy się jako `aborted` (`Playbook was aborted by the operator`). Zadanie, które wciąż czeka na runner, jest przerywane, zanim się uruchomi.
 * **Zadanie szablonu** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms prosi runner o anulowanie lub zatrzymanie zadania, a zadanie kończy się jako `aborted`. Gdy runner odmawia, wynik pokazuje `Abort request denied`, a po nim `reverting abort request`, i zadanie działa dalej. Build Jenkins, który wciąż jest w kolejce, zostaje z niej usunięty.
 * **`workflow`**: działające zadania węzłów są przerywane i nic więcej się nie uruchamia (zobacz [Uruchamianie workflow](../workflows/running.html#abort)).
-* **`multistep`**: kroki, które jeszcze się nie zaczęły, są pomijane (`skipping: [Abort is requested]`), a zadanie główne kończy się jako `aborted`. Krok, który już działa, jest osobnym zadaniem: otwórz go i przerwij, aby też go zatrzymać.
+* **`multistep`**: krok, który działa, też jest przerywany, kroki, które jeszcze się nie zaczęły, są pomijane (`skipping: [Abort is requested]`), a zadanie główne kończy się jako `aborted`.
 
 Możesz przerywać własne zadania; administrator lub, od wersji 7.3.0, użytkownik, którego rola ustawia `manageAllJobs`, może przerwać dowolne zadanie. `showAllJobLogs` pozwala użytkownikowi widzieć zadania innych użytkowników, ale nie przerywać ich.
 
@@ -108,7 +108,7 @@ Możesz przerywać własne zadania; administrator lub, od wersji 7.3.0, użytkow
 
 ## Ponowne uruchamianie zadania
 
-**Uruchom ponownie** w menu wiersza (⋮) listy lub **Uruchom zadanie ponownie** na stronie zadania uruchamia nowe zadanie na podstawie zakończonego. Jest dostępne dla każdego zadania, które nie ma stanu `running` ani nie czeka na zatwierdzenie, dla użytkowników, których rola ustawia opcję roli `allowJobRelaunch`. Na stronie zadania **Uruchom zadanie ponownie** jest zwykłym przyciskiem albo przyciskiem dzielonym ze strzałką, jak **Wyślij** formularza, gdy zadanie oferuje drugi wybór: [na jego nieudanych hostach](#relaunch-on-the-failed-hosts) lub [od jego nieudanego węzła](#relaunch-from-the-failed-node). Jego główna część to zawsze pełne ponowne uruchomienie, a menu wiersza listy oferuje tylko pełne ponowne uruchomienie.
+**Uruchom ponownie** w menu wiersza (⋮) listy lub **Uruchom zadanie ponownie** na stronie zadania uruchamia nowe zadanie na podstawie zakończonego. Jest dostępne dla każdego zadania, które nie ma stanu `running` ani `paused` i nie czeka na zatwierdzenie, dla użytkowników, których rola ustawia opcję roli `allowJobRelaunch`. Na stronie zadania **Uruchom zadanie ponownie** jest zwykłym przyciskiem albo przyciskiem dzielonym ze strzałką, jak **Wyślij** formularza, gdy zadanie oferuje drugi wybór: [na jego nieudanych hostach](#relaunch-on-the-failed-hosts) lub [od jego nieudanego węzła](#relaunch-from-the-failed-node). Jego główna część to zawsze pełne ponowne uruchomienie, a menu wiersza listy oferuje tylko pełne ponowne uruchomienie.
 
 Okno dialogowe oferuje:
 
@@ -116,7 +116,9 @@ Okno dialogowe oferuje:
 * **Tryb szczegółowy (verbose)**: uruchamia ponownie w trybie verbose; widoczne przy opcji roli `allowVerboseMode`.
 * **Edytuj wartości przed ponownym uruchomieniem**, a potem **Edytuj i uruchom ponownie**: otwiera formularz wstępnie wypełniony wartościami zadania, abyś mógł je zmienić przed wysłaniem.
 
-Ponowne uruchomienie wymaga też, aby formularz na nie pozwalał (`allowRelaunch`, domyślnie true), a zadanie było **twoje własne**, chyba że jesteś administratorem lub, od wersji 7.3.0, masz `manageAllJobs`; `showAllJobLogs`, które do wersji 7.2 pozwalało ponownie uruchamiać dowolne zadanie, już tego nie robi. Jak ponowne uruchomienie jest sprawdzane względem reguł formularza i dlaczego formularz z polem hasła może je odrzucić, opisano w [Ponowne uruchamianie](../launch-validation/relaunching.html).
+Budowanie środowiska wykonawczego uruchamia się ponownie tylko ze strony jego zadania i wymaga zamiast tego opcji roli `allowRteBuild`.
+
+Ponowne uruchomienie wymaga też, aby formularz na nie pozwalał (`allowRelaunch`, domyślnie true), a zadanie było **twoje własne**, chyba że jesteś administratorem lub, od wersji 7.3.0, masz `manageAllJobs`; `showAllJobLogs`, które do wersji 7.2 pozwalało ponownie uruchamiać dowolne zadanie, już tego nie robi. Od wersji 7.12.0 przycisk jest wyszarzony, gdy formularz na to nie pozwala, już nie istnieje lub nie masz do niego dostępu, i mówi o tym po najechaniu. Jak ponowne uruchomienie jest sprawdzane względem reguł formularza i dlaczego formularz z polem hasła może je odrzucić, opisano w [Ponowne uruchamianie](../launch-validation/relaunching.html).
 
 ### Ponowne uruchomienie na nieudanych hostach
 
@@ -136,7 +138,7 @@ Ponowienie to nowe zadanie z tymi samymi wartościami co zadanie, z którego poc
 * **Hosty**: tylko nieudane hosty, w obrębie własnego limitu zadania; ponowienie ponowienia zostaje w obrębie hostów poprzedniego.
 * **Sprawdzenia**: to samo zatwierdzenie, weryfikacja uruchomienia i uprawnienia co pełne ponowne uruchomienie.
 * **Okno dialogowe**: wymienia hosty przed potwierdzeniem, bez **Edytuj wartości przed ponownym uruchomieniem**.
-* **Strona zadania**: **ponowienie #N**, z *nieudane hosty* obok, prowadzi do zadania; fakt **hosty** playbooka wymienia hosty.
+* **Strona zadania**: **ponowienie** prowadzi do zadania, **uruchomione ponownie od** pokazuje **nieudane hosty**, a **ponownie uruchomione hosty** podaje ich liczbę; najedź, aby odczytać ich nazwy.
 * **Wynik**: zaczyna się od wiersza takiego jak `ok: [Re-run of job 42 on its 2 failed host(s): web07, web19]`.
 
 Nieudany host, którego nazwę Ansible odczytałby jako wzorzec, na przykład z `*`, `~` lub `[`, zostaje pominięty w ponowieniu, a wynik informuje o tym w wierszu `[WARNING]`. Na runnerze AnsibleForms hosty trafiają do `ansible-playbook` jako plik limitu, jeden host w wierszu, więc nazwa hosta z przecinkiem lub dwukropkiem pozostaje jednym hostem.
@@ -154,14 +156,14 @@ Strzałka **Uruchom zadanie ponownie** oferuje wtedy **Od pierwszego węzła**, 
 | Zadanie workflow AWX lub AAP | Niedostępne: tylko pełne ponowne uruchomienie |
 | Zadanie [wieloetapowe](../forms/multistep.html) (przestarzałe) | Niedostępne: tylko pełne ponowne uruchomienie |
 
-Nowe zadanie przechodzi to samo zatwierdzenie, weryfikację uruchomienia i uprawnienia co pełne ponowne uruchomienie, a jego strona pokazuje **ponowienie #N** z *nieudany węzeł* obok. Kiedy workflow AnsibleForms to oferuje i co jest przenoszone, opisano w [Uruchamianie workflow](../workflows/running.html#relaunch-from-the-failed-node).
+Nowe zadanie przechodzi to samo zatwierdzenie, weryfikację uruchomienia i uprawnienia co pełne ponowne uruchomienie, a jego strona pokazuje zadanie, którego jest to **ponowienie**, **Węzeł z błędem** jako **uruchomione ponownie od** oraz jego **oczekujące węzły**. Kiedy workflow AnsibleForms to oferuje i co jest przenoszone, opisano w [Uruchamianie workflow](../workflows/running.html#relaunch-from-the-failed-node).
 
 ### Ponowne uruchomienie ze wstępnie wypełnionymi danymi
 
 **Edytuj i uruchom ponownie** otwiera formularz z parametrem URL `prefillJobId`, którego możesz też użyć we własnym linku:
 
 ```text
-https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
+https://af.example.com/form/new-virtual-machine?prefillJobId=61
 ```
 
 Formularz ładuje wartości pól zapisane z zadaniem `61` i pokazuje `Formularz wypełniono danymi z poprzedniego zadania #61`. Wysłanie go uruchamia nowe zadanie, sprawdzane jak każde inne uruchomienie. Wstępne wypełnianie podlega tym samym zasadom co ponowne uruchomienie:
@@ -187,14 +189,16 @@ No saved form data found for job <id>. This job may have been created before the
 
 ## Zatwierdzanie lub odrzucanie zadania
 
-Zadanie z [punktem zatwierdzenia](../forms/approval.html) zatrzymuje się w stanie `approve` i czeka. Jest wyświetlane na stronie Zadania swoich zatwierdzających, czyli użytkowników z jedną z ról zatwierdzenia, aby mogli je znaleźć; od wersji 7.3.0 inni użytkownicy już go nie widzą. **Rozpatrz zatwierdzenie** jest dostępne dla administratorów i użytkowników, którzy mają jedną z ról zatwierdzenia: kliknięcie wiersza zadania, **Rozpatrz zatwierdzenie** w menu wiersza lub przycisk **Rozpatrz zatwierdzenie** na stronie zadania. Okno dialogowe pokazuje komunikat zatwierdzenia z wypełnionymi wartościami zadania (lub ogólny tekst, jeśli komunikatu nie ma) oraz formularz, id zadania, kto je uruchomił i kiedy, z linkiem do zadania; **Odrzuć** i **Zatwierdź** udzielają odpowiedzi:
+Zadanie z [punktem zatwierdzenia](../forms/approval.html) zatrzymuje się w stanie `approve` i czeka. Od wersji 7.3.0 na liście mają je tylko osoba, która je uruchomiła, jego zatwierdzający i użytkownicy, którzy mogą widzieć wszystkie zadania.
 
-* **Zatwierdź**: zadanie jest kontynuowane, a jego stan wraca do `running`.
-* **Odrzuć**: zadanie kończy się jako `rejected`, a jego wynik zapisuje `rejected by <username>`.
+Odpowiada się na nie przez **Rozpatrz zatwierdzenie**: kliknij wiersz zadania, użyj jego menu lub przycisku na stronie zadania. Opcja jest dostępna dla administratorów i zatwierdzających zadania: ról, które wskazuje zatwierdzenie, a od wersji 7.12.0 także jego grup, użytkowników i ich [delegatów](../profile/approvals/delegating.html). Okno pokazuje wiadomość zatwierdzenia z wypełnionymi wartościami zadania, formularz, ID zadania, kto i kiedy je uruchomił oraz, gdy ma to zastosowanie, dotychczasowe zatwierdzenia i termin wygaśnięcia.
+
+* **Zatwierdź**: zadanie jest kontynuowane, a jego stan wraca do `running`, chyba że potrzebuje jeszcze innych zatwierdzających lub ma następny etap.
+* **Odrzuć**: zadanie kończy się jako `rejected`, a jego wynik zapisuje `rejected by <username>`. W [workflow](../workflows/running.html#approvals) błędem kończy się tylko węzeł zatwierdzenia, a workflow działa dalej.
+
+Od wersji 7.12.0 możesz dodać komentarz i odpowiedzieć ze Slacka albo z wiadomości w Teams, Telegramie lub poczcie: zobacz [Odpowiadanie na prośbę o zatwierdzenie](../profile/approvals/answering.html), gdzie opisano też, kto nie może zatwierdzić własnego zadania.
 
 Zadania czekającego na zatwierdzenie nie można uruchomić ponownie ani usunąć ze strony Zadania; najpierw je zatwierdź lub odrzuć.
-
-Od wersji 7.3.0 użytkownik, który uruchomił zadanie, nie może go zatwierdzić, więc zawsze patrzy na nie druga osoba, choć nadal może je odrzucić, aby je wycofać. Administrator zawsze może zatwierdzać, łącznie z własnymi zadaniami. Formularz, którego punkt zatwierdzenia ustawia [`allowSelf: true`](../forms/approval.html#approving-your-own-job), pozwala uruchamiającemu także zatwierdzić własne zadanie.
 
 ---
 

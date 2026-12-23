@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ウィザード
-parent: "フォームの種類"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "ウィザード"
+parent: "フォームファイル"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # ウィザード
@@ -24,13 +24,13 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
 
 ## ウィザードとは
 
-**ウィザード** は、1 つのフォームを一連のページに変えます。各ページは [`subform`](subform.html) から表示され、ユーザーは **戻る** ボタンと **次へ** ボタンで移動します。検証はページごとに行われ、ステップに `optional` が付いていない限り、現在のステップが有効になるまで先に進めません。
+**ウィザード** は、1 つのフォームを一連のページに変えます。各ページは [`subform`](subform.html) から表示され、ユーザーは **戻る** ボタンと **次へ** ボタンで移動します。検証はページごとに行われ、 **次へ** で先に進めるのは現在のステップが有効なときだけです。 `optional` が付いたステップには **スキップ** ボタンもあります。スキップしたステップは値を送信しません。
 
 すべてのウィザードの最後には、読み取り専用の **確認ページ** が自動的に追加されます。各ステップと収集した値が一覧表示されるため、ユーザーは送信前に内容を確認できます。確認ページは YAML では宣言 **しません**。タイトルは現在のロケールから取得されます。
 
-送信すると、 **すべてのステップで収集した値が 1 つの extravars のペイロードにまとめられ**、ユーザーが 1 つの大きなフォームに入力した場合とまったく同じように、基になる playbook、テンプレート、ワークフローに送信されます。
+送信すると、 **すべてのステップで収集した値が 1 つの extravars のペイロードにまとめられ**、ユーザーが 1 つの大きなフォームに入力した場合とまったく同じように、基になるプレイブック、テンプレート、ワークフローに送信されます。
 
-`wizard` を持つフォームには独自の `fields` は不要ですが、 `enableForChat` は設定できません。また、 `subform` 自体が `wizard` を持つことはできません。 [起動時の検証](../launch-validation/rolling-it-out.html#wizard-forms) は、ウィザードの起動をステップごとにチェックします。
+`wizard` を持つフォームには独自の `fields` は不要です。また、 `subform` 自体が `wizard` を持つことはできません。7.4.0 からは MCP サーバーも、7.4.1 からは [チャットアシスタント](../chat/) もウィザードを起動できます。 [起動時の検証](../launch-validation/rolling-it-out.html#wizard-forms) は、ウィザードの起動をステップごとにチェックします。
 
 {: .note }
 > `wizard` とワークフローの違いと、両者の組み合わせ方については、FAQ の項目 [ウィザードとワークフローの違いは何ですか?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow) を参照してください。
@@ -53,7 +53,7 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">バージョン {{ wizard_prop.version }} で追加</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必須</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 一意</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">バージョン {{var.version}} で追加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (既定)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} (既定)</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -193,7 +193,7 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
 
 ## ウィザードとワークフローを組み合わせる
 
-ウィザードは [ワークフロー](workflow.html) フォームの上に重ねられます。ウィザードの各ステップの `defaultModel` が、対応するワークフローノードの [`extra_vars_key`](../workflows/file.html#ansibleforms-own-keys) と一致する場合、各 playbook やテンプレートは、それぞれのウィザードのページの値だけを受け取ります。
+ウィザードは [ワークフロー](workflow.html) フォームの上に重ねられます。ウィザードの各ステップの `defaultModel` が、対応するワークフローノードの [`extra_vars_key`](../workflows/file.html#ansibleforms-own-keys) と一致する場合、各プレイブックやテンプレートは、それぞれのウィザードのページの値だけを受け取ります。
 
 FAQ には、具体的な例と、まとめられた extravars の構成が記載されています: [ウィザードとワークフローの違いは何ですか?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow)（*組み合わせ（ワークフローの上にウィザード）* のセクション）。
 

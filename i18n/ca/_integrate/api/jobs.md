@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Tasques
-parent: API REST
+title: "Tasques"
+parent: "API REST"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # Tasques
@@ -43,7 +43,8 @@ La petició accepta aquestes propietats:
 | `extravars` | Les variables extra de la tasca. També s'accepta `payload` com a nom alternatiu. |
 | `rawFormData` | Els valors dels camps del formulari, tal com els té el navegador. La [validació del llançament](../launch-validation/) els comprova i construeix les extravars a partir d'ells. |
 | `credentials` | Credencials que es passen a la tasca, pel nom. |
-| `files` | Els fitxers pujats als camps de fitxer del formulari (consulta [Pujada de fitxers](../launch-validation/file-uploads.html)). |
+| `storedJobId` | Des de la 7.7.0, l'ID de la [tasca desada](../jobs/stored-jobs.html) d'on venen els valors, que compta com un ús d'aquesta tasca desada. Els valors mateixos continuen anant a la petició. |
+| `files` | Els fitxers pujats als camps de fitxer del formulari (consulta [Pujades de fitxers](../launch-validation/file-uploads.html)). |
 
 La resposta conté l'ID de la tasca nova:
 
@@ -71,7 +72,7 @@ La resposta descriu el fitxer desat:
   "destination": "<UPLOAD_PATH>", "filename": "3f9c...", "path": "<UPLOAD_PATH>/3f9c...", "size": 1048576 }
 ```
 
-Passa'l sense canvis al `files` del llançament, sota el nom del camp de fitxer: `"files": { "firmware": { ... } }`. El servidor el comprova amb el seu propi disc (consulta [Pujada de fitxers](../launch-validation/file-uploads.html)).
+Passa'l sense canvis al `files` del llançament, sota el nom del camp de fitxer: `"files": { "firmware": { ... } }`. El servidor el comprova amb el seu propi disc (consulta [Pujades de fitxers](../launch-validation/file-uploads.html)).
 
 ---
 
@@ -89,6 +90,8 @@ La tasca conté el seu `status`, les seves `extravars` (també com a `payload`, 
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+Des de la 7.10.0 `?output=false` omet la sortida, per a un script que només espera l'estat.
+
 El seu `status` és `running` mentre s'executa, `approve` mentre espera una aprovació, i `paused` mentre és [en pausa](#pause-and-resume).
 
 Una tasca acaba amb un d'aquests:
@@ -97,7 +100,7 @@ Una tasca acaba amb un d'aquests:
 |---|---|
 | `success` | La tasca ha acabat sense errors |
 | `failed` | La tasca ha fallat |
-| `warning` | Una tasca de diversos passos ha acabat, però un pas que té `continue` definit ha fallat pel camí |
+| `warning` | El playbook ha acabat però [necessita atenció](../jobs/statuses.html#a-job-that-needs-attention) (des de la 7.8.0, amb el motiu a `status_message`), o una tasca de diversos passos ha acabat, però un pas que té `continue` definit ha fallat pel camí |
 | `aborted` | La tasca s'ha avortat |
 | `rejected` | L'aprovació s'ha rebutjat, així que el que l'esperava no s'ha executat |
 | `abandoned` | El procés que seguia la tasca s'ha aturat (un reinici, un contenidor substituït) i s'ha abandonat la tasca |
@@ -128,14 +131,16 @@ Un registre de la llista de tasques també inclou `paused_at`, `paused_seconds` 
 | `records` | Quantes tasques, com a màxim. El valor predeterminat és [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), i 5000 el màxim tret que `JOBS_LIST_SIZE` sigui més alt. |
 | `user`, `user_type` | Només les tasques d'aquest usuari. `user_type` és `local` quan s'omet (`ldap`, `azuread`, `oidc` per als altres). |
 | `runner` | Només les tasques que s'han executat en aquest runner |
+| `stored_job` | Només les tasques llançades des de la tasca desada amb aquest ID (des de la 7.7.0) |
+| `schedule` | Només les tasques que ha iniciat la programació amb aquest ID (des de la 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Un usuari veu les seves pròpies tasques i les tasques que esperen una aprovació que pot donar un dels seus rols. Un administrador, o un rol amb l'opció `showAllJobLogs` o `manageAllJobs`, veu totes les tasques. Un registre conté el resum de la tasca (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); llegeix la tasca mateixa per obtenir-ne les extravars i la sortida.
+Un usuari veu les seves pròpies tasques i les tasques que esperen una aprovació que pot donar. Un administrador, o un rol amb l'opció `showAllJobLogs` o `manageAllJobs`, veu totes les tasques. Un registre conté el resum de la tasca (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); llegeix la tasca mateixa per obtenir-ne les extravars i la sortida.
 
-`GET /api/v2/job/approvals` respon amb un número: quantes tasques esperen una aprovació que l'usuari pot donar. Des de la 7.12.0 `GET /api/v2/job/paused` també respon amb un número: quantes tasques en pausa veu l'usuari a **Tasques > En pausa**.
+`GET /api/v2/job/approvals` respon amb un número: quantes tasques esperen una aprovació que l'usuari pot donar i que encara no ha votat. Des de la 7.12.0 `GET /api/v2/job/paused` també respon amb un número: quantes tasques en pausa veu l'usuari a **Tasques > En pausa**.
 
 ---
 
@@ -149,6 +154,7 @@ Aquests endpoints llegeixen més dades d'una tasca:
 | `GET /api/v2/job/{id}/events` | Els esdeveniments estructurats d'una tasca de playbook (des de la 7.3.0, per a un playbook en un runner d'AnsibleForms de la 7.3.0 o posterior): cada play, tasca, resultat per host i el resum, amb els seus `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Un d'aquests esdeveniments amb tot el seu `result`, tal com el mostra el diàleg **Resultat de la tasca**; `400` quan `order` no és un nombre enter, `404` quan la tasca no té aquest esdeveniment |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un node d'una tasca de workflow: `{ "node", "job", "extravars", "artifacts" }`, on `job` és l'ID de la tasca pròpia del node, o `null` quan el node no s'ha executat. |
+| `GET /api/v2/job/{id}/votes` | Des de la 7.12.0, els vots de les aprovacions de la tasca, els més antics primer: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at` i el `title` de l'aprovació |
 | `GET /api/v2/job/{id}/relaunch-options` | A partir de la 7.7.0, el que pot ser un rellançament a més del complet: `{ "failedHosts", "fromFailedNode" }` (vegeu més avall); `403` per a un usuari que no pot rellançar la tasca |
 
 ---
@@ -162,8 +168,8 @@ Aquests endpoints actuen sobre una tasca existent:
 | `POST /api/v2/job/{id}/abort` | Avorta una tasca en execució o en pausa |
 | `POST /api/v2/job/{id}/pause` | Posa en pausa una tasca de playbook o de workflow en execució després del pas actual (vegeu [Posar en pausa i reprendre](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Reprèn una tasca en pausa, o retira una pausa que encara no s'ha assolit |
-| `POST /api/v2/job/{id}/relaunch` | Rellança una tasca, tal com es va executar o amb canvis (consulta [Rellançar](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Aprova una tasca que espera aprovació; la teva pròpia tasca respon `403`, tret que la seva aprovació defineixi `allowSelf: true` o siguis administrador |
+| `POST /api/v2/job/{id}/relaunch` | Rellança una tasca, tal com es va executar o amb canvis (consulta [Rellançament](../launch-validation/relaunching.html)) |
+| `POST /api/v2/job/{id}/approve` | Aprova una tasca que espera aprovació (vegeu [Aprovar i rebutjar](#approve-and-reject)); la teva pròpia tasca respon `403`, tret que la seva aprovació defineixi `allowSelf: true` o siguis administrador |
 | `POST /api/v2/job/{id}/reject` | Rebutja una tasca que espera aprovació |
 | `GET /api/v2/job/{id}/download` | Baixa la sortida de la tasca |
 | `DELETE /api/v2/job/{id}` | Suprimeix una tasca |
@@ -175,6 +181,23 @@ Avortar, aprovar, rebutjar i suprimir responen amb un missatge, i un rellançame
 ```
 
 Afegeix `?verbose=true` a un rellançament per executar la tasca nova en mode detallat, amb l'opció de rol `allowVerboseMode`. Una tasca que és en un estat que no correspon a l'acció, per exemple avortar una tasca que ja ha acabat, respon `409`.
+
+### Aprovar i rebutjar
+
+Des de la 7.12.0 totes dues crides accepten un cos opcional, amb un comentari i, per a un [delegat](../profile/approvals/delegating.html) de diversos usuaris, en nom de qui és el vot:
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+Pot ser que una sola aprovació no sigui suficient. Mentre la tasca encara espera, la resposta conté `"waiting": true`:
+
+| L'aprovació | La resposta també conté |
+|---|---|
+| Necessita més aprovadors | `approvals`, quants l'han aprovada, i `required`, quants ho han de fer |
+| Té una etapa següent | `stage`, el número de l'etapa que comença, i `stages`, quantes n'hi ha |
+
+Un segon vot sobre la mateixa aprovació respon `409`, i un usuari que no és aprovador de l'etapa actual rep un `403`.
 
 ### Rellançar part d'una tasca
 

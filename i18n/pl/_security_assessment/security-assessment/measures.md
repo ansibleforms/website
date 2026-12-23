@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Zabezpieczenia
-nav_order: 2
-translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
+title: "Zabezpieczenia"
+nav_order: 3
+translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
 ---
 
 # Zabezpieczenia
@@ -31,6 +31,7 @@ Elementy i to, co każdy z nich przechowuje:
 | Aplikacja | Interfejs webowy, REST API, harmonogram | Żadnych własnych danych: wszystko jest w bazie danych |
 | MySQL lub MariaDB | Baza danych aplikacji | Użytkowników, grupy, poświadczenia (zaszyfrowane), zadania z ich extravars i wynikiem, dziennik audytu |
 | Runner AnsibleForms | Uruchamia każdy playbook w osobnym kontenerze, z obrazu środowiska wykonawczego | Pliki uruchamianych zadań, sekrety zadania tylko w czasie jego działania oraz dostęp do gniazda lub API silnika kontenerów |
+| Builder AnsibleForms | Opcjonalny: buduje obrazy środowisk wykonawczych i wypycha je do twojego rejestru | Login do rejestru i klucz podpisu danego buildu, tylko na czas jego trwania |
 | Folder trwały | Konfiguracja, formularze, playbooki i przesłane pliki | Pliki używane przez formularze i playbooki |
 
 Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis runnera w [Granica bezpieczeństwa](../rte/runner/#the-security-boundary).
@@ -39,17 +40,18 @@ Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis runnera
 
 ## Logowanie
 
-Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga zalogowanego użytkownika. Nieliczne punkty końcowe dostępne bez logowania obsługują samo logowanie, wersję, nazwę i logo instancji, dokumentację API oraz konfigurację bazy danych przy pierwszym starcie, którą wyłącza [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0`:
+Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga zalogowanego użytkownika. Nieliczne punkty końcowe dostępne bez logowania obsługują samo logowanie, sondy stanu, wersję, nazwę i logo instancji, dokumentację API oraz konfigurację bazy danych przy pierwszym starcie, którą wyłącza [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0`:
 
 | Metoda | Jak działa |
 |---|---|
 | Konta lokalne | Hasła haszowane bcrypt, [minimalna długość](../security/hardening.html#sign-in-limits-and-passwords), a publiczne domyślne hasło administratora trzeba zmienić przy pierwszym logowaniu |
 | LDAP / Active Directory | Katalog sprawdza hasło, a jego grupy są mapowane na role. Zobacz [LDAP](../authentication/ldap.html) |
 | OpenID Connect, Entra ID | Single sign-on przez twojego dostawcę tożsamości, który zapewnia też własne uwierzytelnianie wieloskładnikowe. Zobacz [Uwierzytelnianie](../authentication/) |
+| Uwierzytelnianie JWT | Od wersji 7.10.0 API przyjmuje tokeny, które twój dostawca OpenID Connect podpisał dla użytkownika, gdy administrator doda tego dostawcę. Zobacz [JWT](../authentication/jwt.html) |
 
 * Nieudane logowania [blokują konto](../security/hardening.html#sign-in-limits-and-passwords), a logowanie ma limit częstotliwości.
 * Logowanie zwraca podpisany token dostępu ważny 30 minut i token odświeżania ważny 24 godziny.
-* Tokeny można unieważnić przed wygaśnięciem: wylogowanie, zmiana hasła, zablokowanie użytkownika i odwołanie tokenu API unieważniają je na wszystkich węzłach jednocześnie, zobacz [Tokeny](../security/secrets.html#tokens).
+* Tokeny można unieważnić przed wygaśnięciem: wylogowanie, zmiana hasła, zablokowanie użytkownika i odwołanie tokenu API unieważniają je na wszystkich węzłach jednocześnie, zobacz [Wcześniejsze kończenie](../sessions-and-tokens/ending.html).
 * AnsibleForms nie ma własnego uwierzytelniania wieloskładnikowego: tam, gdzie jest wymagane, używaj single sign-on.
 
 ---
@@ -60,7 +62,7 @@ To, co użytkownik może robić, wynika z ról jego grup i jest sprawdzane przez
 
 * [Role](../repositories/roles.html) definiuje się w git lub w **Ustawienia > Dostęp > Role**: które formularze widzi użytkownik i jakie ma opcje, takie jak projektant, strony ustawień czy zadania innych użytkowników.
 * Serwer sprawdza każde uruchomienie względem reguł formularza (jego pól, ich wartości i dostępu użytkownika), także uruchomienia przez REST API, zobacz [Weryfikacja uruchomienia](../launch-validation/).
-* Rola administratora z założenia uruchamia dowolny playbook. Pozostałe role dostają tylko to, co zostało przyznane: użytkownik z kilkoma rolami otrzymuje opcję tylko wtedy, gdy żadna z tych ról jej nie odmawia, więc jedna restrykcyjna rola wystarczy, by ją wstrzymać.
+* Rola administratora z założenia uruchamia dowolny playbook. Pozostałe role dostają tylko to, co zostało przyznane: użytkownik z kilkoma rolami otrzymuje opcję tylko wtedy, gdy żadna z tych ról jej nie odmawia, więc jedna restrykcyjna rola wystarczy, by ją wstrzymać. Wyjątkiem jest opcja `admin`: wystarczy jedna rola, która ją daje.
 
 ---
 
@@ -68,11 +70,11 @@ To, co użytkownik może robić, wynika z ról jego grup i jest sprawdzane przez
 
 Hasła, tokeny i klucze są szyfrowane przed zapisaniem do bazy danych:
 
-* Każdy przechowywany sekret, czyli poświadczenia, hasło powiązania LDAP, tokeny runnerów, sekrety klientów single sign-on, adresy webhooków i klucze API, jest szyfrowany algorytmem AES-256 z losowym wektorem inicjalizującym dla każdej wartości, przy użyciu ustawionego przez ciebie [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets).
+* Każdy przechowywany sekret, czyli poświadczenia, hasło powiązania LDAP, tokeny runnerów, sekrety klientów single sign-on, adresy webhooków i klucze API, jest szyfrowany algorytmem AES-256 z losowym wektorem inicjalizującym dla każdej wartości, przy użyciu ustawionego przez ciebie [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html).
 * Żadne wywołanie API ani strona ustawień nie pokazuje przechowywanego sekretu, a kopie zapasowe pomijają sekrety główne.
 * Sekrety mogą zostać w twoim vaulcie: [HashiCorp Vault i CyberArk](../secret-stores/) są odczytywane wtedy, gdy zadanie ich potrzebuje.
 * Sekrety zadania docierają do runnera zapieczętowane AES-256-GCM, kluczem wyprowadzonym z jego tokenu.
-* Extravars, których nazwa wygląda na sekret, są maskowane w widoku zadania, a pola haseł zawsze, zobacz [Dane zadań](../security/hardening.html#job-data).
+* Extravars, których nazwa wygląda na sekret, są maskowane w widoku zadania, a pola haseł zawsze, zobacz [Dane zadań](../security/hardening.html#job-data). Sekrety poświadczeń, których używa zadanie, są maskowane także w jego wyniku.
 
 Reszta bazy danych, czyli zadania, ich extravars i wyniki, jest przechowywana bez zmian: chroń ją szyfrowaniem w spoczynku i kontrolą dostępu samej bazy danych, zobacz [Baza danych](../security/hardening.html#the-database).
 
@@ -123,13 +125,15 @@ AnsibleForms łączy się tylko z tym, co skonfiguruje administrator:
 
 | Połączenie | Kiedy |
 |---|---|
-| LDAP, OpenID Connect, Entra ID (logowanie Microsoft i Graph) | Gdy skonfigurowano tę metodę logowania |
+| LDAP, dostawcy OpenID Connect i JWT, Entra ID (logowanie Microsoft i Graph) | Gdy skonfigurowano tę metodę logowania |
 | AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins | Gdy formularz działa na tym runnerze |
+| Runner AnsibleForms w trybie przychodzącym | Gdy taki zostanie dodany; w drugim trybie to runner łączy się z aplikacją |
+| Rejestry kontenerów | Gdy administrator testuje logowanie do rejestru |
 | Serwery git | Gdy skonfigurowano repozytorium |
 | Serwer poczty, Slack, Teams, Telegram, webhooki | Gdy skonfigurowano kanał powiadomień |
 | HashiCorp Vault, CyberArk | Gdy skonfigurowano magazyn sekretów |
 | Dostawca modeli (Anthropic, OpenAI i inni) | Tylko przy włączonym [asystencie czatu](../chat/), który domyślnie jest wyłączony |
-| Hosty i API wskazane w formularzach | Gdy wywołują je wyrażenia formularza lub playbook |
+| Hosty, API i bazy danych wskazane w formularzach | Gdy wywołują je wyrażenia formularza, jego zapytania lub playbook |
 | Serwery syslog | Gdy skonfigurowano przekazywanie audytu lub logów |
 
 ---
@@ -138,7 +142,7 @@ AnsibleForms łączy się tylko z tym, co skonfiguruje administrator:
 
 Obrazy są budowane tak, aby działały z jak najmniejszymi uprawnieniami:
 
-* Aplikacja, runner i kontenery zadań działają jako nieuprzywilejowany użytkownik `node`, a nie jako root.
+* Aplikacja, runner, builder i kontenery zadań działają jako nieuprzywilejowany użytkownik `node`, a nie jako root.
 * Są zbudowane na odchudzonych obrazach Debiana lub Alpine przypiętych przez digest, zobacz [Bezpieczne wytwarzanie](development.html#code-analysis-and-dependencies).
 * Aplikacja nasłuchuje na jednym porcie, 8000.
 

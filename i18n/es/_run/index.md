@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Cómo se ejecuta un trabajo
+title: "Cómo se ejecuta un trabajo"
 nav_order: 1
 permalink: /run/
-translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
+translated_from: 1fbf2d6f955a38c88872060f6f68d8fab633df94
 ---
 
 # Cómo se ejecuta un trabajo
@@ -17,7 +17,7 @@ De un formulario lanzado a un contenedor con un entorno de ejecución
 
 ---
 
-Para administradores: dónde se ejecutan los trabajos de AnsibleForms, y las tres partes de esta sección que los llevan hasta allí.
+Para administradores: dónde se ejecutan los trabajos de AnsibleForms, y las partes que los llevan hasta allí.
 
 ---
 
@@ -26,16 +26,18 @@ Para administradores: dónde se ejecutan los trabajos de AnsibleForms, y las tre
 Un formulario lanzado se convierte en un trabajo, y el trabajo da tres pasos desde el controlador hasta el playbook que ejecuta:
 
 1. **El controlador** : comprueba el formulario, guarda el trabajo y lo entrega a un runner, el que nombra el formulario o el predeterminado de su tipo
-2. **El runner** : el runner propio de AnsibleForms para playbooks y workflows, o AWX, AAP, Ascender, Jenkins, Rundeck o Semaphore
+2. **El runner** : el runner de AnsibleForms para playbooks y workflows, o AWX, AAP, Ascender, Jenkins, Rundeck o Semaphore
 3. **El contenedor** : el runner de AnsibleForms arranca para el trabajo un contenedor de la imagen de un entorno de ejecución, que se elimina al terminar
 
-El controlador no ejecuta ningún playbook por sí mismo. El runner de Node, obsoleto, ejecuta en cambio cada playbook en su propio contenedor, cuya imagen es entonces el entorno de ejecución, y un runner de otro producto ejecuta sus plantillas y sus jobs como lo hace ese producto.
+El controlador no ejecuta ningún playbook por sí mismo, así que AnsibleForms siempre necesita un runner, incluso en un solo servidor. El [chart de Helm](../installation/kubernetes.html), el [proyecto de Docker Compose](../installation/docker-compose.html) y el [instalador](../installation/installer.html) montan uno junto al controlador; cuando arranques a mano el contenedor del controlador, añade tú mismo [un runner](../rte/runner/).
+
+El runner de Node, obsoleto, ejecuta en cambio cada playbook en su propio contenedor, cuya imagen es entonces el entorno de ejecución, y un runner de otro producto ejecuta sus plantillas y sus jobs como lo hace ese producto.
 
 ---
 
 ## En el runner de AnsibleForms
 
-Un trabajo de playbook en el runner de AnsibleForms, el Runner en Go, sigue estos pasos, numerados como en el diagrama:
+Un trabajo de playbook en el runner de AnsibleForms sigue estos pasos, numerados como en el diagrama:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 510" role="img" aria-labelledby="afg-title afg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -132,7 +134,7 @@ Un trabajo de playbook en el runner de AnsibleForms, el Runner en Go, sigue esto
 1. **Lanzamiento** : el navegador lanza un formulario, y el controlador lo comprueba con sus valores y guarda el trabajo
 2. **Elección y sellado** : el controlador toma el runner que nombra el formulario, si no el predeterminado de su tipo, y sella para él los secretos del trabajo
 3. **Entrega** : el nodo del controlador que tiene el socket del runner le envía el trabajo, con sus archivos y sus secretos sellados
-4. **Pull** : la imagen del trabajo, un entorno de ejecución, se descarga de su registro con el inicio de sesión de ese registro
+4. **Pull** : la imagen del trabajo, un entorno de ejecución, se descarga de su registro cuando el host no la tiene, con el inicio de sesión de ese registro o, en Kubernetes, con los pull secrets del runner
 5. **Arranque** : el runner arranca un contenedor nuevo de esa imagen, un pod en Kubernetes, y escribe el trabajo en su stdin
 6. **Ejecución** : en ese contenedor ansible-core ejecuta el playbook, que llega a los hosts gestionados por ssh, WinRM o sus API
 7. **Salida** : el runner lee las líneas del trabajo de los logs del contenedor, las guarda en su spool y las envía por el socket; el controlador guarda cada una una vez y la confirma
@@ -144,10 +146,11 @@ El runner nunca llega a la base de datos, y el controlador nunca habla con el mo
 
 ## En esta sección
 
-Cada grupo de esta sección trata una de esas partes:
+Cada parte tiene sus propias páginas:
 
-| Grupo | Qué trata |
+| Página | Qué cubre |
 |---|---|
-| [Runners](../runners.html) | Los tipos de runner, añadir uno y aprobar uno que pide unirse, y los ajustes de un runner |
-| [Runner de AnsibleForms](../rte/runner/) | El runner propio de AnsibleForms: sus modos y ajustes, en Docker, Podman o Kubernetes, y varios de ellos |
-| [Entornos de ejecución](../runtime-environments.html) | Qué contiene la imagen de un trabajo, definir una en el Diseñador, el builder, los registros |
+| [Conectar un runner](../runners.html) | Los tipos de runner, añadir uno y aprobar uno que pide unirse, y los ajustes de un runner |
+| [Runner de AnsibleForms](../rte/runner/) | El runner para playbooks y workflows: sus modos y ajustes, en Docker, Podman o Kubernetes, y varios de ellos |
+
+Las imágenes en las que se ejecutan los trabajos están en **Builders**: los [entornos de ejecución](../runtime-environments.html), el [builder](../rte/builder.html) que las crea y los [registros](../registries.html) que las guardan.

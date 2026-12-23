@@ -3,7 +3,7 @@ layout: default
 title: "Czym jest workflow"
 nav_order: 1
 permalink: /workflows/
-translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
+translated_from: 7658c2dc8d7a6bec1ed6f6ec3a9ea75d1283e80d
 ---
 
 # Czym jest workflow
@@ -19,7 +19,7 @@ translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
 
 Dla autorów formularzy: czym jest workflow, jak działają jego węzły i gdzie czytać dalej.
 
-Workflow to graf węzłów. Każdy węzeł coś uruchamia: jeden z playbooków projektanta, inny workflow, zatwierdzenie lub pull repozytorium. Połączenia między węzłami mówią, co uruchamia się potem: przy sukcesie, przy błędzie lub zawsze. Uruchamia go formularz [typu `workflow`](../forms/workflow.html), a strona zadań rysuje go na żywo w trakcie działania.
+Workflow to graf węzłów. Każdy węzeł coś uruchamia: jeden z playbooków projektanta, inny workflow, zatwierdzenie lub pull repozytorium. Połączenia między węzłami mówią, co uruchamia się potem: przy sukcesie, przy błędzie, zawsze lub przy warunku. Uruchamia go formularz [typu `workflow`](../forms/workflow.html), a strona zadań rysuje go na żywo w trakcie działania.
 
 Workflowy stosują składnię i zasady AWX, więc workflow wyeksportowany z AWX czyta się w AnsibleForms tak samo. Działają na runnerze AnsibleForms, bez AWX: węzeł playbooka to osobne zadanie, z inwentarzem, poświadczeniami, limitem i tagami węzła.
 
@@ -30,12 +30,12 @@ Workflowy stosują składnię i zasady AWX, więc workflow wyeksportowany z AWX 
 Węzły działają według zasad AWX, a gałęzie, które od siebie nie zależą, działają równolegle.
 
 - **Węzeł bez rodzica startuje od razu**, gdy startuje workflow.
-- **Połączenie zadziała, gdy jego węzeł się zakończy**: połączenie *przy sukcesie* po sukcesie, połączenie *przy błędzie* po błędzie, połączenie *zawsze* po jednym lub drugim. Anulowany węzeł nie uruchamia żadnego ze swoich połączeń.
+- **Połączenie zadziała, gdy jego węzeł się zakończy**: połączenie *przy sukcesie* po sukcesie, połączenie *przy błędzie* po błędzie, połączenie *zawsze* po jednym lub drugim. Połączenie *przy warunku*, od wersji 7.12.0, wymaga też, aby pasowała [wartość przekazana przez jego węzeł](file.html#conditional-links). Anulowany węzeł nie uruchamia żadnego ze swoich połączeń.
 - **Węzeł startuje, gdy tylko zadziała jedno prowadzące do niego połączenie.** Przy włączonym **Wszyscy rodzice muszą się zbiec** czeka, aż zadziałają wszystkie połączenia do niego.
 - **Węzeł, który nie może już wystartować, jest oznaczany jako *nie uruchamia się***, podobnie jak węzły, które tylko on mógł uruchomić.
-- **Workflow kończy się błędem, gdy węzeł zakończył się błędem i nic go nie obsługuje**: ten węzeł nie ma połączenia *przy błędzie* ani *zawsze*. Błąd obsłużony przez połączenie nie powoduje błędu workflow.
+- **Workflow kończy się błędem, gdy węzeł zakończył się błędem i nic go nie obsługuje**: ten węzeł nie ma połączenia *przy błędzie* ani *zawsze*, a żadne jego połączenie *przy warunku* nie zadziałało. Błąd obsłużony przez połączenie nie powoduje błędu workflow.
 
-Węzeł z niespełnionym warunkiem (`if_extra_var`) jest pomijany. To, co następuje po nim, działa jak po sukcesie. Węzeł zatwierdzenia nie przyjmuje warunku: zawsze czeka na odpowiedź.
+Węzeł z niespełnionym własnym warunkiem (`if_extra_var`, na wartościach formularza) jest pomijany. To, co następuje po nim, działa jak po sukcesie. Węzeł zatwierdzenia nie przyjmuje warunku: zawsze czeka na odpowiedź.
 
 ---
 
@@ -72,14 +72,3 @@ Extra vars węzła pochodzą z czterech miejsc. Jedno z nich, `extra_data`, to w
 - Wynik węzła kończy się kluczami, które przekazał dalej, tylko z nazwy, ponieważ ich wartości mogą być tajne.
 - Zadanie węzła zachowuje swoje dane jako artefakty (**Pokaż artefakty** na jego stronie), a zadanie workflow zachowuje dane wszystkich swoich węzłów, więc zagnieżdżony workflow również przekazuje je kolejnym węzłom.
 - Węzeł działający na runnerze AWX w ten sam sposób przekazuje dalej artefakty swojego zadania AWX.
----
-
-## W tej sekcji
-
-Na kolejnych stronach szczegółowo opisano workflowy:
-
-| Strona | Czego dotyczy |
-|---|---|
-| [Plik workflow](file.html) | Składnia pliku, typy węzłów i ustawienia uruchamiania każdego węzła |
-| [Edycja w projektancie](designer.html) | Sekcja Przepływy pracy w projektancie: graf, okna dialogowe węzłów i połączeń oraz próbne uruchomienie |
-| [Uruchamianie workflow](running.html) | Formularz, który go uruchamia, strona zadania, wyniki węzłów, zatwierdzenia i przerywanie |

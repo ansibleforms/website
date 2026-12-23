@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 列表行
-parent: 运行验证
+title: "列表行"
+parent: "运行验证"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # 列表行
@@ -28,7 +28,7 @@ list 字段的行如何验证
 
 验证失败的行会出现在 `rowErrors` 中，带有其 `index` （ `yaml` 字段没有），并在日志中显示为 `disks[1].size (maxValue)` 。
 
-一次运行在所有嵌套层级中最多可包含 **500 行**，因为每一行都会运行其子表单的查询。
+服务器每次运行在所有嵌套层级上最多解析 **500 行**，因为每一行都会运行其子表单的查询。未改动和已删除的行不计入。超过此数量的运行会被拒绝。
 
 ---
 

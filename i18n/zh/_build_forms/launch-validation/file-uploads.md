@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 文件上传
-parent: 运行验证
+title: "文件上传"
+parent: "运行验证"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # 文件上传
@@ -27,6 +27,8 @@ translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 
 1. 浏览器通过 `POST /api/v2/job/upload` 上传文件。服务器把它保存在 `UPLOAD_PATH` 中。
 2. 运行请求在其 `files` 部分描述这次上传。
+
+上传需要 `allowFileUploads` [角色选项](../repositories/role-options.html)，除非某个角色将其关闭，否则默认开启。
 
 随后运行验证会将该描述与磁盘进行核对：
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Typen runners
-parent: Runners
+title: "Typen runners"
+parent: "Een runner verbinden"
 nav_order: 1
-translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
+translated_from: a51f0cf8caa776f4ccfff84e89d4aef90d0bd6fb
 ---
 
 # Typen runners
@@ -12,7 +12,7 @@ translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
 De producten die een runner kan zijn, hun adres en aanmelding
 {: .fs-6 .fw-300 }
 
-De stap **Type** biedt één keuze per product, elk met een hint; die van AnsibleForms luidt *De eigen runner van AnsibleForms, voor playbooks en workflows*. AAP en Ascender worden opgeslagen als een runner van het type `awx` met een variant (`aap` of `ascender`), wat ook de configuratie-seed gebruikt:
+De stap **Type** biedt één keuze per product, elk met een hint; die van AnsibleForms luidt *De eigen runner van AnsibleForms, voor playbooks en workflows*. AAP en Ascender worden opgeslagen als een runner van het type `awx` met een variant (`aap` of `ascender`), wat ook de config seed gebruikt:
 
 | Type | Voorbeeld-uri | Project | Authenticatie |
 |---|---|---|---|
@@ -24,4 +24,4 @@ De stap **Type** biedt één keuze per product, elk met een hint; die van Ansibl
 | Rundeck | `https://rundeck.example.com` | De projectnaam | Het API-token van een gebruiker |
 | Semaphore | `https://semaphore.example.com` | Het project-id, het getal in `/project/<id>` | Het API-token van een gebruiker |
 
-Een adres van AWX, AAP of Ascender bevat het API-pad: `/api/v2`, of `/api/controller/v2` voor AAP 2.5 en later. Een AnsibleForms-runner, opgeslagen als type `rte`, is de eigen runner van AnsibleForms: de [Runner](../rte/runner/), geschreven in Go, die elke job in een eigen container draait, of de verouderde [Node-runner](../rte/run.html), de AnsibleForms-image gestart met `AF_ROLE=rte`.
+Een adres van AWX, AAP of Ascender bevat het API-pad: `/api/v2`, of `/api/controller/v2` voor AAP 2.5 en later. Een [AnsibleForms-runner](../rte/runner/) draait elke job in een eigen container; de verouderde [Node-runner](../rte/run.html), het AnsibleForms-image gestart met `AF_ROLE=rte`, draait ze allemaal in zijn eigen container.

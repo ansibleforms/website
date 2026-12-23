@@ -1,9 +1,9 @@
 ---
 layout: default
-title: REST-APIs
-parent: Ausdrücke
-nav_order: 3
-translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
+title: "REST-APIs"
+parent: "Ausdrücke"
+nav_order: 4
+translated_from: b1213e6c44aec9e149cb72cc076f6ca3e557a7a3
 ---
 
 # REST-APIs
@@ -99,8 +99,8 @@ fn.fnRestJwtSecure(
 // - body : in case of post and put
 // - credential_name : Encrypted credential will be looked up.  The password will be the token.
 // - jq-expression : an optional jq-expression (https://jqplay.org)
-// - sort-object : a sort object to sort the result   
-// - hasBigInt : a boolean indicating if it should convert Int64 to string 
+// - sort-object : a sort object to sort the result
+// - hasBigInt : a boolean indicating if it should convert Int64 to string
 // - tokenPrefix : a prefix, defaults to 'Bearer' (v5.0.0)
 ```
 
@@ -132,7 +132,7 @@ fn.fnRestAdvanced(
 // - jq-expression : an optional jq-expression (https://jqplay.org)
 // - sort-object : a sorting object to order the results
 // - hasBigInt : a boolean indicating if it should convert Int64 to string
-// - raw : return data and response_headers  
+// - raw : return data and response_headers
   
 // 3 function-placeholders are allowed in the headers:
 // - base64(credential_name) : will create a base64 encoded "username:password".  prefix with "basic" if required
@@ -150,5 +150,7 @@ Ab 7.3.0 prüft jede REST-Hilfsfunktion (`fnRestBasic`, `fnRestAdvanced`, `fnRes
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` überspringt die Zertifikatsprüfung. Bis 7.2.0 wurde nie geprüft; lassen Sie den Wert auf `0` und vertrauen Sie stattdessen einer privaten CA mit `NODE_EXTRA_CA_CERTS` |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Wie lange ein Aufruf auf eine Antwort wartet, standardmäßig 60 Sekunden; ein Endpunkt, der nie antwortet, lässt das Feld dann fehlschlagen, statt es zu blockieren |
+
+[`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) und [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) begrenzen die Hosts, die diese Funktionen aufrufen dürfen.
 
 Ab 7.3.0 schlägt ein Feld, dessen Endpunkt ein selbstsigniertes Zertifikat hat, mit einem Zertifikatsfehler fehl, bis eine der beiden Einstellungen gesetzt ist. [REST-Aufrufe und jq](../customization/security.html#rest-calls-and-jq) beschreibt beide und wie Sie einer privaten CA für alle REST-Aufrufe auf einmal vertrauen. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) ist keine REST-Hilfsfunktion: Sie ignoriert beide Einstellungen, prüft immer das Zertifikat und wartet höchstens 30 Sekunden.

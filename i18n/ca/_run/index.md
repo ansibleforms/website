@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Com s'executa una tasca
+title: "Com s'executa una tasca"
 nav_order: 1
 permalink: /run/
-translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
+translated_from: 1fbf2d6f955a38c88872060f6f68d8fab633df94
 ---
 
 # Com s'executa una tasca
@@ -17,7 +17,7 @@ D'un formulari llançat a un contenidor de la imatge d'un entorn d'execució
 
 ---
 
-Per a administradors: on s'executen les tasques d'AnsibleForms, i les tres parts d'aquesta secció que les hi porten.
+Per a administradors: on s'executen les tasques d'AnsibleForms, i les parts que les hi porten.
 
 ---
 
@@ -26,16 +26,18 @@ Per a administradors: on s'executen les tasques d'AnsibleForms, i les tres parts
 Un formulari llançat es converteix en una tasca, i la tasca fa tres passos des del controlador fins al playbook que executa:
 
 1. **El controlador** : comprova el formulari, desa la tasca i la lliura a un runner, el que nomena el formulari o el predeterminat del seu tipus
-2. **El runner** : el runner propi d'AnsibleForms per a playbooks i workflows, o AWX, AAP, Ascender, Jenkins, Rundeck o Semaphore
+2. **El runner** : el runner d'AnsibleForms per a playbooks i workflows, o AWX, AAP, Ascender, Jenkins, Rundeck o Semaphore
 3. **El contenidor** : el runner d'AnsibleForms inicia per a la tasca un contenidor de la imatge d'un entorn d'execució, que s'elimina en acabar
 
-El controlador no executa cap playbook ell mateix. El runner de Node, obsolet, executa en canvi cada playbook al seu propi contenidor, la imatge del qual és llavors l'entorn d'execució, i un runner d'un altre producte executa les seves plantilles i tasques com ho fa aquell producte.
+El controlador no executa cap playbook ell mateix, així que AnsibleForms sempre necessita un runner, fins i tot en un sol servidor. El [chart de Helm](../installation/kubernetes.html), el [projecte de Docker Compose](../installation/docker-compose.html) i l'[instal·lador](../installation/installer.html) en configuren un al costat del controlador; quan inicies a mà el contenidor del controlador, afegeix-hi tu mateix [un runner](../rte/runner/).
+
+El runner de Node, obsolet, executa en canvi cada playbook al seu propi contenidor, la imatge del qual és llavors l'entorn d'execució, i un runner d'un altre producte executa les seves plantilles i jobs com ho fa aquell producte.
 
 ---
 
 ## Al runner d'AnsibleForms
 
-Una tasca de playbook al runner d'AnsibleForms, el Runner en Go, segueix aquests passos, numerats com al diagrama:
+Una tasca de playbook al runner d'AnsibleForms segueix aquests passos, numerats com al diagrama:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 510" role="img" aria-labelledby="afg-title afg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -132,7 +134,7 @@ Una tasca de playbook al runner d'AnsibleForms, el Runner en Go, segueix aquests
 1. **Llançament** : el navegador llança un formulari, i el controlador el comprova amb els seus valors i desa la tasca
 2. **Elecció i segell** : el controlador pren el runner que el formulari anomena, si no el predeterminat del seu tipus, i hi segella els secrets de la tasca
 3. **Lliurament** : el node del controlador que té el socket del runner li envia la tasca, amb els seus fitxers i els seus secrets segellats
-4. **Pull** : la imatge de la tasca, un entorn d'execució, es baixa del seu registre amb l'inici de sessió d'aquest registre
+4. **Pull** : la imatge de la tasca, un entorn d'execució, es baixa del seu registre quan l'amfitrió no la té, amb l'inici de sessió d'aquest registre o, a Kubernetes, amb els pull secrets del runner
 5. **Arrencada** : el runner arrenca un contenidor nou d'aquesta imatge, un pod a Kubernetes, i escriu la tasca al seu stdin
 6. **Execució** : en aquest contenidor ansible-core executa el playbook, que arriba als hosts gestionats per ssh, WinRM o les seves API
 7. **Sortida** : el runner llegeix les línies de la tasca dels logs del contenidor, les guarda al seu spool i les envia pel socket; el controlador desa cadascuna un cop i la confirma
@@ -144,10 +146,11 @@ El runner no arriba mai a la base de dades, i el controlador no parla mai amb el
 
 ## En aquesta secció
 
-Cada grup d'aquesta secció tracta una d'aquestes parts:
+Cada part té les seves pròpies pàgines:
 
-| Grup | Què hi trobaràs |
+| Pàgina | Què tracta |
 |---|---|
-| [Runners](../runners.html) | Els tipus de runner, com afegir-ne un i aprovar-ne un que demana unir-se, i la configuració d'un runner |
-| [Runner d'AnsibleForms](../rte/runner/) | El runner propi d'AnsibleForms: els seus modes i la seva configuració, a Docker, Podman o Kubernetes, i diversos runners |
-| [Entorns d'execució](../runtime-environments.html) | Què conté la imatge d'una tasca, com definir-ne una al Dissenyador, el builder, els registres |
+| [Connectar un runner](../runners.html) | Els tipus de runner, com afegir-ne un i aprovar-ne un que demana unir-se, i la configuració d'un runner |
+| [Runner d'AnsibleForms](../rte/runner/) | El runner per a playbooks i workflows: els seus modes i la seva configuració, a Docker, Podman o Kubernetes, i diversos runners |
+
+Les imatges en què s'executen les tasques són a **Builders**: els [entorns d'execució](../runtime-environments.html), el [builder](../rte/builder.html) que les fa i els [registres](../registries.html) que les guarden.

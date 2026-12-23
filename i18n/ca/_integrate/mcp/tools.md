@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Eines
-parent: Servidor MCP
+title: "Eines"
+parent: "Servidor MCP"
 nav_order: 2
-translated_from: ede985c116078e770153ddcdd251d405c9df4530
+translated_from: 8fcae659af1cde4758c465a11f53328555477ece
 ---
 
 # Eines
@@ -32,10 +32,10 @@ El servidor MCP ofereix fins a 15 eines. Sis s'ofereixen a tots els usuaris; les
 | `list_schedules` | Les programacions que l'usuari pot veure: totes amb `allowScheduledJobs`, i si no, les execucions que ha planificat. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `get_schedule` | Una programació, amb les seves extra vars (les que semblen secrets, emmascarades) i la sortida de la seva darrera execució. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `delete_schedule` | Cancel·la una execució planificada o suprimeix una programació que l'usuari pot veure. | `allowPlannedJobs` o `allowScheduledJobs` |
-| `list_stored_jobs` | Les [tasques desades](../jobs/stored-jobs.html) que l'usuari pot veure, sense els seus valors. | `allowStoredJobs` |
+| `list_stored_jobs` | Les [tasques desades](../jobs/stored-jobs.html) que l'usuari pot veure, incloses les compartides, sense els seus valors. | `allowStoredJobs` |
 | `get_stored_job` | Una tasca desada amb els seus valors, per `id`, o per `form` i `name` entre les de l'usuari. | `allowStoredJobs` |
 | `store_job` | Desa valors d'un formulari amb un nom, com fa **Desa** al formulari. | `allowStoredJobs` |
-| `delete_stored_job` | Suprimeix una tasca desada que l'usuari pot veure. | `allowStoredJobs` |
+| `delete_stored_job` | Suprimeix una de les tasques desades de l'usuari mateix; amb `showSettings`, la de qualsevol. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` i `plan_job` accepten `verbose: true` per executar la tasca en mode detallat, cosa que necessita l'opció de rol `allowVerboseMode`. Amb [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) les eines que llancen, planifiquen o canvien coses (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` i `delete_stored_job`) no s'ofereixen.
 
@@ -58,13 +58,23 @@ Per a tot el formulari, `missing` i `invalid` llisten el que encara cal corregir
 
 La validació és el mateix codi del navegador, compartit amb la [validació del llançament](../launch-validation). Els camps ocults no es validen, i un camp opcional buit és vàlid.
 
+### Formularis d'assistent
+
+Des de la 7.4.0 un [formulari d'assistent](../forms/wizard.html) també es pot emplenar i llançar, pas a pas, tal com el recorre el navegador:
+
+- `get_form` llista els seus `steps` en ordre, cadascun amb el seu `name`, si és `optional`, el seu `when` i els seus camps.
+- `values` conté els valors per pas: `{ "<step>": { "<field>": "value" } }`. Els camps i els errors tornen amb el nom `<step>.<field>`.
+- `skipped` omet passos opcionals: `{ "<step>": true }`. Un pas que no s'omet ha de ser complet.
+
+`resolve_field`, `launch_job`, `plan_job` i `store_job` accepten tots dos; `relaunch_job` accepta els `values` que s'han de canviar, per pas.
+
 ---
 
 ## Programacions i execucions planificades
 
-`plan_job` accepta els mateixos `form`, `values` i `expectedPayloadHash` que `launch_job`, amb un `name` per a l'execució i `run_at`, una hora ISO 8601 amb el seu desplaçament o `Z` (`2026-10-15T22:00:00+02:00`); es rebutja una hora sense zona. Els valors es resolen i es validen ara, i es tornen a comprovar quan arriba l'execució, com en una [execució planificada](../jobs/schedules.html#planned-runs) al navegador. La resposta dona l'hora de l'execució en UTC i segons el rellotge de l'aplicació.
+`plan_job` accepta els mateixos `form`, `values` i `expectedPayloadHash` que `launch_job`, amb un `name` per a l'execució i `run_at`, una hora ISO 8601 amb el seu desplaçament o `Z` (`2026-10-15T22:00:00+02:00`); es rebutja una hora sense zona. Els valors es resolen i es validen ara, i es tornen a comprovar quan arriba l'execució, com en una [execució planificada](../jobs/schedules/planned-runs.html) al navegador. La resposta dona l'hora de l'execució en UTC i segons el rellotge de l'aplicació.
 
-`create_schedule` accepta un `form`, un `name`, exactament una temporització i les `extraVars` que rep la tasca. La temporització és `cron` (cinc camps, com ara `0 22 * * 1-5`), `rrule` (una [regla de recurrència](../jobs/schedules.html#recurrence-rules) en una sola línia) o `one_time_run` (el moment de la seva única execució, una hora ISO 8601 amb el seu desplaçament o `Z`); `run_at`, el seu nom d'abans de la 7.8.0, està obsolet i s'elimina a la 8. A partir de la 7.8.0 també accepta el [final](../jobs/schedules.html#the-end-of-a-schedule) de la programació: `ends` (`never`, `date` o `count`), `end_at`, `end_count` i `end_action` (`disable` o `remove`), o bé `remove_after_run` per a una programació d'una sola vegada. Una programació així s'executa com a `Schedule Service`, sense la validació del formulari; per executar un formulari una vegada com l'usuari, fes servir `plan_job`. Els noms de les programacions són únics.
+`create_schedule` accepta un `form`, un `name`, exactament una temporització i les `extraVars` que rep la tasca. La temporització és `cron` (cinc camps, com ara `0 22 * * 1-5`), `rrule` (una [regla de recurrència](../jobs/schedules/timing.html#recurrence-rules) en una sola línia) o `one_time_run` (el moment de la seva única execució, una hora ISO 8601 amb el seu desplaçament o `Z`); `run_at`, el seu nom d'abans de la 7.8.0, està obsolet i s'elimina a la 8. A partir de la 7.8.0 també accepta el [final](../jobs/schedules/timing.html#the-end-of-a-schedule) de la programació: `ends` (`never`, `date` o `count`), `end_at`, `end_count` i `end_action` (`disable` o `remove`), o bé `remove_after_run` per a una programació d'una sola vegada. Una programació així s'executa com a `Schedule Service`, sense la validació del formulari; per executar un formulari una vegada com l'usuari, fes servir `plan_job`. Els noms de les programacions són únics.
 
 ---
 
@@ -72,9 +82,9 @@ La validació és el mateix codi del navegador, compartit amb la [validació del
 
 Una tasca desada són els valors d'un formulari guardats amb un nom; les eines treballen amb les mateixes tasques desades que el navegador.
 
-`list_stored_jobs` llista les tasques desades de l'usuari, o les de tothom per a un usuari amb `showSettings`, amb el nom, la descripció, el formulari, la creació i la caducitat, i des de la 7.7.0 el seu últim ús (`lastUsedAt`) i els seus dies sense ús abans que s'elimini. Una de marcada com a `usable` (de l'usuari mateix, d'un formulari que pot llançar) es pot passar com a `storedJob` (`{ "id": 7 }`, o `{ "name": "..." }` entre les de l'usuari d'aquell formulari) a `resolve_field`, `launch_job` o `plan_job`: els seus valors són el punt de partida i `values` s'hi superposa. Els camps de contrasenya no es desen, així que proporciona'ls a `values`. `launch_job` i `plan_job` a partir d'una tasca desada necessiten l'`expectedPayloadHash` que `resolve_field` hi ha retornat, i `resolve_field` rebutja `storedJob` juntament amb `subform`.
+`list_stored_jobs` llista les tasques desades de l'usuari i, des de la 7.5.0, les que s'han compartit amb ell, o les de tothom per a un usuari amb `showSettings`, amb el nom, la descripció, el formulari, la creació i la caducitat, i des de la 7.7.0 el seu últim ús (`lastUsedAt`) i els seus dies sense ús abans que s'elimini. Una de marcada com a `usable` (de l'usuari mateix o compartida, d'un formulari que pot llançar) es pot passar com a `storedJob` (`{ "id": 7 }`, o `{ "name": "..." }` entre les de l'usuari mateix d'aquell formulari) a `resolve_field`, `launch_job` o `plan_job`: els seus valors són el punt de partida i `values` s'hi superposa. Els camps de contrasenya no es desen, així que proporciona'ls a `values`. `launch_job` i `plan_job` a partir d'una tasca desada necessiten l'`expectedPayloadHash` que `resolve_field` hi ha retornat, i `resolve_field` rebutja `storedJob` juntament amb `subform`.
 
-`store_job` accepta el `form`, un `name` únic entre les tasques desades de l'usuari d'aquell formulari, els `values` i, opcionalment, una `description`, un `expires_at` (ISO 8601 amb el seu desplaçament o `Z`) i, des de la 7.7.0, `unused_days` (com a màxim `STORED_JOB_UNUSED_DAYS` quan està definida). La resposta indica quins camps de contrasenya s'han deixat fora. Un `launch_job` o `plan_job` amb una tasca desada compta com un [ús](../jobs/stored-jobs.html#last-used-and-runs) d'aquesta.
+`store_job` accepta el `form`, un `name` únic entre les tasques desades de l'usuari d'aquell formulari, els `values` i, opcionalment, una `description`, un `expires_at` (ISO 8601 amb el seu desplaçament o `Z`) i, des de la 7.7.0, `unused_days` (com a màxim `STORED_JOB_UNUSED_DAYS` quan està definida). La resposta indica quins camps de contrasenya s'han deixat fora. Un `launch_job` o `plan_job` amb una tasca desada compta com un [ús](../jobs/stored-jobs/runs.html) d'aquesta.
 
 ---
 
@@ -108,7 +118,7 @@ Sense `values`, és un rellançament **tal com es va executar la tasca**: les se
 
 **Les contrasenyes mai es desen amb els valors dels camps**, així que un rellançament que passa per la comprovació es rebutja quan el formulari mostra un camp de contrasenya, al nivell superior o en una fila de llista (`unsupported`, amb els `passwordFields`). Un camp de contrasenya ocult per les seves dependències no bloqueja el rellançament. Consulta [Validació del llançament](../launch-validation).
 
-Crida-la primer amb `preview: true`: retorna `modeledExtravars` (contrasenyes emmascarades), `credentials` i un `payloadHash` sense llançar res. Confirma'ls amb l'usuari i després crida-la de nou amb `expectedPayloadHash`. S'apliquen els mateixos permisos que en un rellançament al navegador: el formulari ha de permetre rellançar i els teus rols necessiten l'opció `allowJobRelaunch`. Una tasca sense dades del formulari desades (llançada abans que existís el rellançament) i un formulari d'assistent no es poden rellançar amb canvis.
+Crida-la primer amb `preview: true`: retorna `modeledExtravars` (contrasenyes emmascarades), `credentials` i un `payloadHash` sense llançar res. Confirma'ls amb l'usuari i després crida-la de nou amb `expectedPayloadHash`. S'apliquen els mateixos permisos que en un rellançament al navegador: el formulari ha de permetre rellançar i els teus rols necessiten l'opció `allowJobRelaunch`. Una tasca sense dades del formulari desades (llançada abans que existís el rellançament, o per una programació) no es pot rellançar amb canvis, ni tampoc una tasca d'assistent que no va desar els seus passos (llançada abans de la versió 7).
 
 L'API REST ofereix el mateix a través de `POST /api/v2/job/{id}/relaunch` amb el cos `{ "values": { ... } }`; sense cos, torna a reproduir la tasca tal com es va executar.
 
@@ -120,11 +130,12 @@ Una crida rebutjada és un error d'eina el contingut estructurat del qual porta 
 
 | Codi | Quan |
 |---|---|
-| `form_incomplete` | `launch_job` o `relaunch_job` sobre un formulari que no és complet, amb `missing`, `invalid`, `waiting`, `validationErrors` i `rowErrors` |
+| `form_incomplete` | `launch_job`, `plan_job` o `relaunch_job` sobre un formulari que no és complet, amb `missing`, `invalid`, `waiting`, `validationErrors` i `rowErrors` |
 | `payload_mismatch` | el payload és diferent d'`expectedPayloadHash`, amb tots dos hashes |
 | `access_denied` | els rols de l'usuari no donen accés al formulari, la tasca, la programació o la tasca desada, o al mode detallat, o el servidor és de només lectura |
-| `not_found` | no existeix el formulari, el subform o la tasca |
-| `unsupported` | un formulari d'assistent, un subform sol, un camp de fitxer, o un `relaunch_job` que necessitaria un camp de contrasenya visible |
+| `not_found` | no existeix aquest formulari, subformulari, tasca, programació o tasca desada, o l'usuari no el pot veure |
+| `conflict` | el nom d'una programació o d'una tasca desada ja està agafat |
+| `unsupported` | un subformulari sol, un camp de fitxer, o un `relaunch_job` que necessitaria un camp de contrasenya visible o els passos d'una tasca d'assistent que no els va desar |
 | `no_form_data` | `relaunch_job` amb canvis per a una tasca que no va desar cap valor de formulari, com ara una que va llançar una programació; en aquest cas, rellança-la sense canvis |
 | `invalid_request` | una petició que el servidor rebutja per mal formada |
 | `internal_error` | qualsevol altra cosa |

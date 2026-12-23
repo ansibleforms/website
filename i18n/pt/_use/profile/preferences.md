@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Preferências
-parent: O seu perfil
+title: "Preferências"
+parent: "O seu perfil"
 nav_order: 2
-translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
+translated_from: 89502d773e4c3c8559cc71c6f8f4f4a1199408ec
 ---
 
 # Preferências
@@ -40,7 +40,7 @@ A partir da 7.11.0, a vista está em separadores, cada um no seu próprio endere
 
 A partir da 7.11.0, os menus da esquerda do Designer, das Definições, das Tarefas e do seu perfil, e a lista de categorias da página de formulários, podem ser redimensionados e ocultados.
 
-Arraste a borda direita de um menu da esquerda para lhe dar entre 16 e 32 rem de largura, 21 rem por predefinição: todos os menus da esquerda ficam com a nova largura. Um duplo clique na borda repõe a largura predefinida.
+Arraste a borda direita de um menu da esquerda para lhe dar entre 16 e 32 rem de largura, 21 rem a menos que o seu administrador tenha definido outra predefinição: todos os menus da esquerda ficam com a nova largura. Um duplo clique na borda repõe a largura predefinida.
 
 O botão do menu, três linhas antes do logótipo no cabeçalho, oculta o menu da esquerda e volta a mostrá-lo. Ao passar o rato, as linhas tornam-se uma seta que aponta para onde um clique leva o menu: para a esquerda enquanto está visível, para a direita enquanto está oculto. O botão só aparece nas páginas com um menu da esquerda, e a partir da largura de um tablet, pois num telemóvel o menu fica por cima da página.
 
@@ -50,15 +50,15 @@ A largura, e se o menu está oculto, ficam guardados neste navegador como as out
 
 ## Notificações no ambiente de trabalho
 
-A partir da 7.12.0 as notificações no ambiente de trabalho têm a sua própria vista, **Perfil > Notificações**, descrita em [Na aplicação](../notifications/in-the-app.html#desktop-notifications); antes eram um separador aqui.
+A partir da 7.12.0 as notificações no ambiente de trabalho têm a sua própria vista, **Perfil > Notificações**, descrita em [Notificações](notifications.html); antes eram um separador aqui.
 
 ---
 
 ## Fuso horário
 
-As datas e horas em todo o AnsibleForms são mostradas no fuso horário que selecionar. Isto inclui as horas de início e de fim das tarefas, o registo de auditoria, a página de estado, as cópias de segurança, as tarefas guardadas e a expiração de um token de API. Mudar o fuso horário atualiza de imediato todas as páginas, sem recarregar.
+As datas e horas em todo o AnsibleForms são mostradas no fuso horário que selecionar. Isto inclui as horas de início e de fim das tarefas, o registo de auditoria, a página de estado, as cópias de segurança, as tarefas guardadas e a expiração de um token de API. Depois de guardado, o novo fuso horário aplica-se de imediato em todas as páginas, sem recarregar. Uma hora mostra a seguir o nome curto do seu fuso, como `2026-10-12 09:00:00 CEST`.
 
-Até escolher um, aplica-se o fuso horário que o seu administrador definiu para todos (**Definições > Aparência > Predefinições**, ver [Aparência](../appearance.html)), **UTC** se não tiver sido alterado. **Este navegador** segue o fuso horário do seu computador, e a lista contém todos os fusos pelo nome, como `Europe/Madrid`. O cartão mostra a hora atual no fuso e formato selecionados.
+Até escolher um, aplica-se o fuso horário que o seu administrador definiu para todos (**Definições > Aparência > Predefinições**, consulte [Aparência](../appearance.html)), **UTC** se não tiver sido alterado. **Este navegador** segue o fuso horário do seu computador, e a lista contém todos os fusos pelo nome, como `Europe/Madrid`. O cartão mostra a hora atual no fuso e formato selecionados.
 
 ---
 

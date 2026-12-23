@@ -1,13 +1,13 @@
 ---
 layout: default
-title: 作业
-nav_order: 3
+title: "作业"
+nav_order: 2
 has_children: true
 has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
+translated_from: f5259bdaecfbd2e440b8cfa9f6cfb289a17992ea
 ---
 
 # 作业
@@ -27,7 +27,7 @@ translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
 作业是表单的一次运行：表单一经提交，AnsibleForms 就会记录它及其状态、extravars 和输出。每个作业保存：
 
 * 它运行的**表单**以及运行它的**用户**（包括用户类型，例如 `local` 或 `ldap` ）；
-* 它的**作业类型**和**状态**，以及**开始时间**和**结束时间**；
+* 它的[**作业类型**](types.html)和[**状态**](statuses.html)，以及**开始时间**和**结束时间**；
 * 它的**输出**、运行时使用的 extravars 和凭据，以及在表单中输入的字段值。
 
 多步骤表单会为表单创建一个作业，并为每个步骤各创建一个作业。各步骤关联到主作业，并列在其下方。
@@ -38,7 +38,7 @@ translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
 
 ## 作业页面
 
-标题栏中的**作业**链接会打开所有作业的列表，最新的排在最前（ `/jobs/all` ）。只有角色设置了 `showJobs` [角色选项](../repositories/roles.html#role-options)的用户才能看到该页面及其链接。
+页眉中的**作业**链接会打开所有作业的列表，最新的排在最前（ `/jobs/all` ）。只有角色设置了 `showJobs` [角色选项](../repositories/role-options.html)的用户才能看到该页面及其链接。
 
 ![作业列表](../assets/screenshots/job-log.jpg)
 
@@ -47,35 +47,38 @@ translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
 | 部分 | 菜单条目 | 显示内容 |
 |---|---|---|
 | **过去** | **成功** | 状态为 `success` 的作业 |
+|  | **需要关注** | 状态为 `warning` 的作业，从 7.8.0 起（参见[需要关注的作业](statuses.html#a-job-that-needs-attention)） |
 | | **失败** | 状态为 `failed` 的作业 |
 | | **已中止** | 状态为 `aborted` 的作业 |
 | | **已拒绝** | 状态为 `rejected` 的作业 |
 | | **已放弃** | 状态为 `abandoned` 的作业 |
 | **现在** | **运行中** | 状态为 `running` 的作业 |
 | | **已暂停** | 状态为 `paused` 的作业，从 7.10.0 起（参见[暂停作业](pausing.html)） |
-| | **等待审批** | 状态为 `approve` 的作业；有作业等待时计数变为橙色 |
+|  | **等待审批** | 状态为 `approve` 的作业 |
 | **未来** | **已计划** | [调度](schedules.html)页面（角色选项 `allowScheduledJobs` ） |
 | | **已保存** | [保存的作业](stored-jobs.html)页面（角色选项 `allowStoredJobs` ） |
 | | **系统** | [系统任务](system-tasks.html)页面，从 7.8.0 起（角色选项 `showSettings` ，管理员） |
 
-菜单中没有显示所有作业的条目：标题栏中的**作业**链接会显示所有作业，包括 `warning` 作业。
+**现在**下的条目只要有作业，其计数就会变为橙色。菜单中没有显示全部作业的条目：页眉的**作业**链接会显示所有作业。
 
 在表格上方的标题行上：
 
 * **搜索框**保留那些显示的列中包含该文本（不区分大小写）的作业，或者其某个步骤的 ID或目标包含该文本的作业；
+* **全选**会勾选所有页面上您可以删除的每个作业，**清除选择**则取消勾选；
 * **删除**（带有已勾选作业的数量）会一起删除第一列中勾选的作业；
-* **列**用于显示或隐藏 `id` 、 `form` 、 `job type` 、 `status` 、 `start time` 、 `end time` 、 `duration` 和 `user` 列；正在运行的作业的持续时间会不断增加；
+* **恢复**和**中止**（从 7.10.0 起）对已勾选作业中已暂停的作业起作用；
+* **列**用于显示或隐藏以下各列： **ID**、**表单**、**作业类型**、**开始时间**、**结束时间**、**耗时**、**状态**和**启动者**；正在运行的作业的耗时会持续增加；
 * **刷新**会重新加载列表。
 
-列表加载最新的作业，数量由 [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) 设置决定（**设置 > 系统 > 常规**，**作业**选项卡，默认 `1000` ）；其分页、搜索和筛选都只覆盖这些作业。
+列表加载最新的作业，数量由 [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) 设置决定（**设置 > 系统 > 常规**，**作业**选项卡，默认 `1000` ）；其分页、搜索和菜单计数都只覆盖这些作业。
 
-每一列都可以排序，并有自己的筛选字段。多步骤作业在其 `form` 前面有一个箭头，可展开其各个步骤；点击行的其余部分会打开该作业。
+点击列标题会按该列排序。多步骤作业在其表单前有一个箭头，用于展开其步骤；点击行的其他位置会打开作业，如果作业在等待您审批，则打开其审核。
 
 ---
 
 ## 铃铛
 
-页头的铃铛及其计数，见[应用内](../notifications/in-the-app.html#the-bell)。
+页眉的铃铛及其计数，见[应用内](../notifications/in-the-app.html#the-bell)。
 
 ---
 
@@ -88,7 +91,7 @@ translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
 | 管理员（ `admin` 角色） | 所有作业 |
 | 角色选项 `showAllJobLogs` | 所有作业 |
 | 角色选项 `manageAllJobs` （从 7.3.0 起） | 所有作业，并且可以中止、删除和重新运行它们 |
-| 其他任何用户 | 自己的作业，以及等待审批且审批指定了其某个角色的作业 |
+| 其他任何用户 | 自己的作业，以及等待他们审批的作业：按其角色，以及从 7.12.0 起按组、按用户或作为[代理人](../profile/approvals/delegating.html) |
 
 在 7.2 及之前，每个用户都可以打开任何等待审批的作业，包括其 extravars 和输出；从 7.3.0 起，只有其所有者和审批人才能打开。能看到作业并不意味着可以对它执行所有操作：中止、删除和重新运行其他用户的作业需要管理员或 `manageAllJobs` ，而 `showAllJobLogs` 只用于显示作业。删除还需要 `allowJobDeletion` ，重新运行还需要 `allowJobRelaunch` 。
 
@@ -100,10 +103,16 @@ translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
 
 | 页面 | 涵盖内容 |
 |---|---|
-| [状态和类型](statuses.html) | 作业可能具有的每种状态，以及作业的种类 |
+| [作业状态](statuses.html) | 作业可能具有的每种状态，以及处于该状态时可以做什么 |
+| [作业类型](types.html) | 作业的种类，以及每种作业运行的内容 |
 | [跟踪作业](following.html) | 实时输出、extravars、筛选和下载 |
 | [作业操作](actions.html) | 运行、中止、重新运行、批准或拒绝以及删除作业 |
 | [暂停作业](pausing.html) | 在两个步骤之间暂停正在运行的作业，稍后再让它继续 |
+
+相关页面：
+
+| 页面 | 涵盖内容 |
+|---|---|
 | [调度](schedules.html) | 稍后运行表单，或按 cron 或 rrule 运行，以及管理所有调度 |
 | [保存的作业](stored-jobs.html) | 保存表单的数据，以便以后再次加载 |
 | [清理](cleanup.html) | 因重启而中断的作业，以及已结束作业的保留时长 |

@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Weryfikacja uruchomienia
-nav_order: 4
+title: "Weryfikacja uruchomienia"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # Weryfikacja uruchomienia
@@ -50,6 +50,8 @@ Sposób weryfikacji uruchomienia zależy od tego, jak ono przychodzi, i od trybu
 | **Przeglądarka** lub **REST API**, weryfikacja uruchomienia `enforce` | na serwerze, odrzucane, gdy nieprawidłowe | **budowane przez serwer** |
 
 Przeglądarka, serwer MCP i weryfikacja uruchomienia używają tego samego kodu reguł (wspólnego silnika formularzy): tych samych reguł, w tej samej kolejności, z tymi samymi komunikatami. Błąd, który pokazuje przeglądarka, serwer odrzuca z tym samym tekstem.
+
+Uruchomienia asystenta czatu są sprawdzane tak samo jak uruchomienia serwera MCP. [Harmonogram](../jobs/schedules.html) uruchamia zapisane w nim extravars bez tego sprawdzenia; zadanie zaplanowane z formularza do jednorazowego uruchomienia jest sprawdzane, gdy się uruchamia.
 
 ---
 

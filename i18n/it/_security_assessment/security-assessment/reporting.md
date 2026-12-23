@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Segnalare una vulnerabilità
-nav_order: 4
-translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
+title: "Segnalare una vulnerabilità"
+nav_order: 5
+translated_from: 638293db9a6911d7c97ddada92f6be8b4a6f02ff
 ---
 
 # Segnalare una vulnerabilità
@@ -34,7 +34,7 @@ Più di queste informazioni contiene una segnalazione, più velocemente viene co
 * Cosa ottiene un attaccante: i dati di un altro utente, un playbook che non potrebbe eseguire, l'host, o diritti di amministratore.
 * La versione, e come è distribuita: Docker, Kubernetes, o installata in modo nativo.
 * Un modo per riprodurlo, o la richiesta che lo innesca.
-* Se richiede un utente autenticato, e con quali [opzioni di ruolo](../repositories/roles.html).
+* Se richiede un utente autenticato, e con quali [opzioni dei ruoli](../repositories/roles.html).
 
 ---
 

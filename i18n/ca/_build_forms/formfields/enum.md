@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: Camps de formulari
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "Camps"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Camp Enum
@@ -56,10 +56,10 @@ Les propietats disponibles per a un camp `enum`, agrupades per finalitat:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatori</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / únic</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">afegit a la versió {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ Les propietats disponibles per a un camp `enum`, agrupades per finalitat:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (per defecte)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ Les propietats disponibles per a un camp `enum`, agrupades per finalitat:
 
 ## Arbres
 
-Les files poden contenir files pròpies: un grup amb els seus jobs, un centre de dades amb els seus clústers i els seus hosts. Indiqueu la clau que les conté a `childrenColumn` i l'enum mostra un arbre desplegable, tan profund com arribin les dades. Amb una columna sembla un arbre, amb diverses una taula les files de la qual es despleguen.
+Des de la 7.9.0 les files poden contenir files pròpies: un grup amb les seves tasques, un centre de dades amb els seus clústers i els seus hosts. Indica la clau que les conté a `childrenColumn` i l'enum mostra un arbre desplegable, tan profund com arribin les dades. Amb una columna sembla un arbre, amb diverses una taula les files de la qual es despleguen.
 
 ```yaml
 - name: groups
@@ -132,7 +132,7 @@ Les files poden contenir files pròpies: un grup amb els seus jobs, un centre de
 ```
 
 - Una fletxa desplega o plega una fila; les files comencen plegades.
-- Les columnes són les de les files de tots els nivells: un job pot mostrar una columna que el seu grup no té. `columns` les continua triant i ordenant.
+- Les columnes són les de les files de tots els nivells: una tasca pot mostrar una columna que el seu grup no té. `columns` les continua triant i ordenant.
 - Escriure al quadre de cerca mostra les files que coincideixen, amb les files de sobre desplegades.
 - Una capçalera de columna ordena cada nivell per separat; els fills es queden sota el seu pare.
 - Una fila seleccionada s'envia tal com és, amb els seus fills. Feu servir `valueColumn` o `model` per enviar-ne només una part.
@@ -155,7 +155,7 @@ Les files solen venir d'una expressió o d'una consulta, `jq` les pot donar form
   expression: "fn.fnReadJsonFile('/app/dist/persistent/jobgroups.json')"
 ```
 
-Amb `multiple`, una fila que no es pot seleccionar rep una casella pròpia quan a sota hi ha files que sí que es poden: les selecciona totes, o cap quan ja ho estan totes, i mostra si n'hi ha totes, algunes o cap de seleccionades. A dalt, un clic a la casella de `nightly` selecciona tots els seus jobs; el valor conté els jobs, mai el grup. La casella de la capçalera selecciona totes les files seleccionables, desplegades o no.
+Amb `multiple`, una fila que no es pot seleccionar rep una casella pròpia quan a sota hi ha files que sí que es poden: les selecciona totes, o cap quan ja ho estan totes, i mostra si n'hi ha totes, algunes o cap de seleccionades. A dalt, un clic a la casella de `nightly` selecciona totes les seves tasques; el valor conté les tasques, mai el grup. La casella de la capçalera selecciona totes les files seleccionables, desplegades o no.
 
 Seleccionar una fila mai no selecciona els seus fills. Quan es poden seleccionar diversos nivells (`[0, 1]`), el valor pot contenir files de nivells diferents.
 
@@ -163,12 +163,12 @@ Seleccionar una fila mai no selecciona els seus fills. Quan es poden seleccionar
 
 ## Detalls
 
-Una fila pot mostrar més que les seves columnes. `detailView` indica on:
+Des de la 7.9.0 una fila pot mostrar més que les seves columnes. `detailView` indica on:
 
 - `row`: cada fila rep una icona d'informació al final, i un clic a sobre obre els detalls de la fila a sota d'ella.
 - `split`: les files a l'esquerra, els detalls de l'última fila clicada a la dreta. Per a un enum `sticky`; una llista desplegable els mostra com amb `row`.
 
-Sense res més, els detalls són la fila ajaguda: cada columna amb el seu valor. Una columna amb una llista d'objectes es mostra com una taula petita, així un grup mostra els seus jobs. `detailColumns` tria i ordena les columnes.
+Sense res més, els detalls són la fila ajaguda: cada columna amb el seu valor. Una columna amb una llista d'objectes es mostra com una taula petita, així un grup mostra les seves tasques. `detailColumns` tria i ordena les columnes.
 
 ```yaml
 - name: groups
@@ -222,7 +222,7 @@ Exemples de camps `enum`, en YAML:
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definició del camp, en YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

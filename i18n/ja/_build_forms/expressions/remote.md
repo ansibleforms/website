@@ -1,9 +1,9 @@
 ---
 layout: default
-title: リモート式
-parent: 式
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "リモート式"
+parent: "式"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # リモート式
@@ -17,10 +17,10 @@ translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 
 ---
 
-次の例は、フィールドのプロパティ `runLocal: false` (既定) で実行されます。  
+次の例は、フィールドのプロパティ `runLocal: false` (既定) で実行されます。
 サーバー側で評価されます。
 
-サーバーでコードを評価することはセキュリティ上のリスクになるため、式はサニタイズされ、AnsibleForms に付属する関数と [自分で追加した関数](#your-own-functions) に制限されます。  
+サーバーでコードを評価することはセキュリティ上のリスクになるため、式はサニタイズされ、AnsibleForms に付属する関数と [自分で追加した関数](#your-own-functions) に制限されます。
 サーバー側の式は、ファイル、REST API、SSH コマンドなどのデータソースから情報を取得するためのものです。
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## 連番付きの名前を取得する
 
-連番付きの文字列 (server001、server002 など) の配列から、次に使える名前を求める必要がある場合があります。  
+連番付きの文字列 (server001、server002 など) の配列から、次に使える名前を求める必要がある場合があります。
 この関数は、ローカル式としても ( `fn.` を付けずに) 使用できます。
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

@@ -3,6 +3,8 @@ layout: default
 title: Overview
 nav_order: 1
 permalink: /security-assessment/
+redirect_from:
+  - /security/
 ---
 
 # Security assessment
@@ -30,10 +32,11 @@ The pages answer the questions of a security review, from the design to the CVE 
 
 | Page | What it covers |
 |---|---|
+| [Hardening](../security/hardening.html) | Lock down an instance: the admin account, sign-in limits, expressions, job data and role options |
 | [Security measures](measures.html) | Sign-in, permissions, stored secrets, the audit trail, the browser, the server, connections and containers |
 | [Secure development](development.html) | How a change is reviewed and tested, code and dependency analysis, how images are built, supported versions |
 | [Reporting a vulnerability](reporting.html) | How to report a problem privately, and what happens next |
 | [Security advisories](advisories.html) | Every published vulnerability, with its CVE, severity and fixed version |
 | [Assessment FAQ](faq.html) | Short answers to the questions security questionnaires ask most |
 
-To secure an instance rather than assess it, see [Security](../security/) in the administrator's guide.
+To secure an instance rather than assess it, start with [Hardening](../security/hardening.html), then [HTTPS](../security/https.html) and [Encryption keys](../security/secrets.html).

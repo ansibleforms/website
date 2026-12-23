@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Webhook
-parent: Notification channels
-nav_order: 4
+parent: Channels
+nav_order: 6
 ---
 
 # Webhook
@@ -29,6 +29,8 @@ Under **Connections > Notifications**, **Add notification channel**, give it a n
 - **Credentials**: the **Bearer token**, an **api** credential of [Connections > Credentials](../credentials.html) whose password is sent as `Authorization: Bearer <password>`. Leave it empty when the endpoint needs no token.
 - **Endpoint**: the **Url** the request goes to, the **Method**, `POST` by default or `PUT`, and **Check the TLS certificate**, on by default. Turn the check off only for an endpoint with a self-signed certificate.
 - **Payload**: extra **Headers** as a JSON object, such as `{ "X-Source": "ansibleforms" }`, and the **Payload**, the JSON template of the body. Leave the payload empty to send the default one shown below.
+
+The endpoint has 10 seconds to answer with a success status; otherwise the log says why it failed, and the request is not sent again.
 
 ---
 

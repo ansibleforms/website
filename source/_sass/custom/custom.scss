@@ -171,7 +171,9 @@ body::before {
 
   .search-input-wrap {
     height: 2.5rem !important;
-    width: 100%;
+    // it is placed absolutely, so 100% counts the 1rem of padding on each side too, and the box
+    // ran into the header links
+    width: calc(100% - 2rem);
     overflow: visible;
     border-radius: 999px;
     box-shadow: none !important;
@@ -191,8 +193,9 @@ body::before {
 }
 
 // once the "On this page" list shows (right-toc.css, 90rem), the content column is the header
-// minus 2rem on the left and 23rem on the right : centre the box on that column, not on the bar
-@media (min-width: 90rem) {
+// minus 2rem on the left and 23rem on the right : centre the box on that column, not on the bar.
+// From 104rem only : on a narrower screen the box, centred there, would run into the header links
+@media (min-width: 104rem) {
   .main-header .search {
     position: absolute;
     top: 0;
@@ -1144,4 +1147,15 @@ a.af-prev-next-link {
 // Home in the grey of the group headings, its icon too, so it reads as one of them
 .site-nav > .nav-list:first-child > .nav-list-item:first-child > .nav-list-link {
   color: $af-muted;
+}
+
+// A numbered list inside a numbered list, such as a page's table of contents : 1.1, 1.2, 2.1…
+// where the theme writes a, b, c. The number is wider than a letter, so the list is indented more
+.main-content ol > li ol {
+  padding-left: 2.1em;
+
+  > li::before {
+    left: -2.8em;
+    content: counter(step-counter) "." counter(sub-counter);
+  }
 }

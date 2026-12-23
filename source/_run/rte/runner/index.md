@@ -12,7 +12,7 @@ redirect_from:
 # The AnsibleForms runner
 {: .no_toc }
 
-AnsibleForms' own runner, in Go: each job in a container of its own
+The runner of playbooks and workflows: each job in a container of its own
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ AnsibleForms' own runner, in Go: each job in a container of its own
 
 ---
 
-For administrators: what AnsibleForms' own runner is, where it runs, and what it may touch.
+For administrators: what the AnsibleForms runner is, where it runs, and what it may touch.
 
 | Page | What it covers |
 |---|---|
@@ -36,7 +36,7 @@ For administrators: what AnsibleForms' own runner is, where it runs, and what it
 
 ## What it is
 
-AnsibleForms runs no playbook in the controller container: the job of an `ansible` form or a workflow goes to a [runner](../../runners.html) of type AnsibleForms. That runner is the Runner, a product of its own, [ansibleforms/runner](https://github.com/ansibleforms/runner), written in Go. It joins the controller and runs the playbooks and workflows the controller hands it, each in a fresh container of its own, on Docker, Podman or Kubernetes, removed once the job ends. The container runs the image of a [execution environment](../../runtime-environments.html).
+AnsibleForms runs no playbook in the controller container: the job of an `ansible` form or a workflow goes to a [runner](../../runners.html) of type AnsibleForms. That runner is a product of its own, [ansibleforms/runner](https://github.com/ansibleforms/runner). It joins the controller and runs the playbooks and workflows the controller hands it, each in a fresh container of its own, on Docker, Podman or Kubernetes, removed once the job ends. The container runs the image of an [execution environment](../../runtime-environments.html).
 
 It talks to the controller over one WebSocket and holds no database credentials ([`RTE_MODE`](settings.html#the-controller) `outbound` or `inbound`, see [Modes](../modes.html)). The deprecated database mode stays on the [Node runner](../run.html) until 8.0: a runner still in database mode moves to a socket mode first, as [Database (deprecated)](../modes.html#database-deprecated) shows.
 
@@ -66,13 +66,13 @@ The controller hands each job to one of its runners, with the playbook's files a
 3. **The output** : the job's output, events and end come back as numbered lines, which the runner reads as the container's logs and sends to the controller, its secrets masked
 4. **The end** : the container is removed once the job ends. An abort stops the container
 
-Nothing is shared on the network or on a disk between the runner and its jobs. A restarted runner finds its jobs' containers and reads on where it stopped, and what the controller did not store yet is sent again after a reconnect.
+Nothing is shared on the network or on a disk between the runner and its jobs. A restarted runner with the same host name finds its jobs' containers and reads on where it stopped (see [When a runner stops or dies](../several.html#when-a-runner-stops-or-dies)), and what the controller did not store yet is sent again after a reconnect.
 
 ---
 
 ## Pause and resume
 
-From Runner 7.10.0 a playbook job can be paused and resumed on Docker, Podman and Kubernetes, as on the Node runner. A pause lets the playbook finish the task it runs and holds it before its next one, its process alive, until a resume lets it go on. The runner keeps its pauses over a restart, and a playbook whose container a restart lost resumes at its first unfinished task.
+From runner 7.10.0 a playbook job can be paused and resumed on Docker, Podman and Kubernetes, as on the Node runner. A pause lets the playbook finish the task it runs and holds it before its next one, its process alive, until a resume lets it go on. The runner keeps its pauses over a restart, and a playbook that kept [checkpoints](../../jobs/pausing.html#resuming-after-a-runner-restart) and whose container was lost in a restart is paused: a resume starts it again at its first unfinished task.
 
 A pause does not reach every job:
 
@@ -128,7 +128,7 @@ Treat its container, the engine socket it holds, its images and its environment 
 
 Both are runners of type AnsibleForms to the controller, and a controller may have some of each.
 
-| | Node runner | Runner |
+| | Node runner | AnsibleForms runner |
 |---|---|---|
 | Written in | Node.js, the controller with `AF_ROLE=rte` | Go, one static binary |
 | Modes | `outbound`, `inbound`, and `database` (deprecated) | `outbound` and `inbound` |

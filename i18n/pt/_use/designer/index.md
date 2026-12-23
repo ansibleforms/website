@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Designer
-nav_order: 1
+title: "Designer"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
+translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
 ---
 
 # Designer
@@ -21,7 +21,7 @@ Editar formulários, playbooks, inventários e workflows no navegador
 
 Para autores de formulários: as secções do designer, e o que mostra cada um dos seus separadores.
 
-O designer precisa da [opção de função](../repositories/roles.html#role-options) `showDesigner`. Edita um item de cada vez, um formulário, um playbook ou um ficheiro de workflow, com as suas secções no menu da esquerda. Cada tipo de ficheiro precisa também da sua própria opção, todas ligadas por predefinição: `allowPlaybookDesign` para os **Playbooks**, `allowWorkflowDesign` para os **Fluxos de trabalho**, `allowInventoryDesign` para os **Inventários** e `allowVarsFileDesign` para os **Ficheiros de variáveis**. Sem uma delas, a sua secção fica só de leitura e o servidor recusa-se a guardar, criar, remover ou enviar (push) os seus ficheiros; os formulários e os workflows continuam a poder escolhê-los. Os **Formulários**, as **Categorias** e as **Constantes** precisam de `allowFormDesign` da mesma forma: sem ela ficam só de leitura, e o servidor recusa-se a guardá-los, a fazer pull ou a enviá-los. Só uma pessoa edita de cada vez: ver [O bloqueio do designer](lock.html). Uma função também pode esconder os formulários, playbooks e workflows de outras equipas: ver [Designers limitados](#limited-designers).
+O designer precisa da [opção de função](../repositories/role-options.html) `showDesigner`. Edita um item de cada vez, um formulário, um playbook ou um ficheiro de workflow, com as suas secções no menu da esquerda. Cada tipo de ficheiro precisa também da sua própria opção, todas ligadas por predefinição: `allowPlaybookDesign` para os **Playbooks**, `allowWorkflowDesign` para os **Fluxos de trabalho**, `allowInventoryDesign` para os **Inventários**, `allowVarsFileDesign` para os **Ficheiros de variáveis** e `allowRteDesign` para os **Ambientes de execução** (compilar um precisa de `allowRteBuild`, reservada aos administradores a menos que uma função a dê). Sem uma delas, a sua secção fica só de leitura e o servidor recusa-se a guardar, criar, remover ou enviar (push) os seus ficheiros; os formulários e os workflows continuam a poder escolhê-los. Os **Formulários**, as **Categorias** e as **Constantes** precisam de `allowFormDesign` da mesma forma: sem ela ficam só de leitura, e o servidor recusa-se a guardá-los, a fazer pull ou a enviá-los. Uma função também pode esconder os formulários, playbooks e workflows de outras equipas: consulte [Designers limitados](#limited-designers). Só uma pessoa edita de cada vez: consulte [O bloqueio do designer](lock.html).
 
 ---
 
@@ -40,7 +40,7 @@ Cada secção edita um tipo de ficheiro, guardado localmente ou num [repositóri
 | **Fluxos de trabalho** | Os ficheiros de [workflow](../workflows/) |
 | **Ambientes de execução** | Os [ambientes de execução](../rte/designer.html#build-it-in-the-designer) que um builder compila, a partir da 7.9.0 |
 
-Cada secção lista os seus ficheiros num explorador de ficheiros ao lado do seu editor e abre o primeiro; uma secção ainda sem ficheiros indica-o.
+Cada secção lista os seus ficheiros num explorador de ficheiros ao lado do seu editor e abre o primeiro; uma secção ainda sem ficheiros indica-o. A partir da 7.10.0, o menu da esquerda conta os itens de cada secção enquanto o designer está ligado.
 
 ---
 
@@ -53,9 +53,10 @@ A partir da 7.9.0 o explorador de ficheiros de cada secção funciona da mesma f
 | **>** | Esconde o explorador, para dar espaço ao editor; o mesmo botão traz-o de volta |
 | **Recolher tudo** | Recolhe todas as pastas, e volta a expandi-las todas quando já estão todas recolhidas |
 | **Pesquisar** | A lupa abre uma caixa que filtra os ficheiros pelo nome |
-| **Nova pasta**, **Novo ficheiro** | Uma pasta ou um ficheiro no caminho que escrever. Nos Formulários, Categorias, Constantes, Playbooks, Ficheiros de variáveis e Fluxos de trabalho; nos Playbooks e Fluxos de trabalho com vários locais (ficheiros locais, repositórios) a caixa de diálogo também pergunta para onde vai |
+| **Nova pasta**, **Novo ficheiro** | Uma pasta ou um ficheiro no caminho que escrever; nos Inventários, dentro do inventário selecionado, nos Ambientes de execução, uma definição nova. Nas secções de ficheiros com vários locais (ficheiros locais, repositórios), a caixa de diálogo pergunta também para onde vai |
+| **Novo inventário** | Só nos Inventários: um novo [inventário local](#local-inventories) |
 
-O ficheiro clicado é o que o editor abre, e um ficheiro elimina-se com o **×** vermelho na sua linha, depois de uma pergunta que o nomeia. Uma pasta mantém-se depois de um ficheiro ser guardado nela. Um ficheiro novo aparece logo no explorador e é escrito com **Guardar**; o seu **×** vermelho ou **Reverter** descarta-o. Guardar sobre um ficheiro alterado entretanto, noutro separador ou por um pull, é recusado: recarregue-o antes. Os Inventários listam cada inventário com os seus ficheiros `group_vars` e `host_vars`, e os Ambientes de execução cada definição, com **Novo ambiente de execução** no cabeçalho.
+O ficheiro clicado é o que o editor abre, e um ficheiro elimina-se com o **×** vermelho na sua linha, depois de uma pergunta que o nomeia. Uma pasta mantém-se depois de um ficheiro ser guardado nela. Um ficheiro novo aparece logo no explorador e é escrito com **Guardar**; o seu **×** vermelho ou **Reverter** descarta-o. Nos Formulários, Categorias e Constantes, um ficheiro eliminado desaparece com o próximo **Guardar**; nas outras secções é eliminado de imediato. Guardar sobre um ficheiro alterado entretanto, noutro separador ou por um pull, é recusado: recarregue-o antes. Os Inventários listam cada inventário com os seus ficheiros `group_vars` e `host_vars`, e os Ambientes de execução cada definição. Nos Formulários, um clique com o botão direito numa pasta, num ficheiro ou num formulário abre um menu para o renomear, duplicar, mover, transferir ou eliminar, conforme se aplique; um formulário também pode ser arrastado para outro ficheiro.
 
 A caixa de pesquisa na linha do título encontra um texto no YAML que está aberto: marca todos os sítios onde aparece. Funciona no separador **YAML**, depois de o bloqueio do designer ser seu.
 
@@ -67,7 +68,7 @@ Todas as secções têm os mesmos três separadores, todos sobre o mesmo YAML: u
 
 - **YAML** é o ficheiro tal como está escrito.
 - **Visual** edita-o com campos. Só mudam as chaves em que uma edição toca, pelo que os comentários e o resto ficam como estavam escritos.
-- **Pré-visualização** mostra o que faz, e não edita nada.
+- **Pré-visualização** mostra o que faz, e não edita nada. Nos Ambientes de execução chama-se **Ficheiros**.
 
 O que mostram os separadores Visual e Pré-visualização, secção a secção:
 
@@ -80,6 +81,7 @@ O que mostram os separadores Visual e Pré-visualização, secção a secção:
 | **Playbooks** | Os plays: o nome, os hosts, **Become**, **Recolher facts** e as roles de cada play, e as suas tarefas, cada uma com o seu módulo e argumentos | A estrutura do playbook: os seus plays, com os seus hosts, roles e tarefas, e os playbooks que importa |
 | **Inventários** | Os grupos, os seus grupos filhos, os seus hosts e as variáveis que cada um define | O inventário como árvore, com os seus `group_vars` e `host_vars` |
 | **Fluxos de trabalho** | O grafo do workflow, para o [editar](../workflows/designer.html) | Um [ensaio](../workflows/designer.html#trying-it-out): clique num nó para o fazer falhar |
+| **Ambientes de execução** | Os campos da definição: imagem base, versões, coleções, pacotes, registo e chave de assinatura | **Ficheiros**: o Dockerfile a partir do qual compila, e os ficheiros que copia |
 
 Quando o YAML não pode ser lido, os separadores Visual e Pré-visualização dizem porquê, com **Ver em YAML** para abrir o YAML na linha.
 
@@ -97,11 +99,23 @@ A partir da 7.9.0 todas as secções têm a mesma barra de ferramentas: a mesma 
 | **Guardar** | Escreve as edições; **Guardar (local)** numa secção com um repositório |
 | **Push** | Faz commit e push do repositório, laranja enquanto há alterações guardadas à espera dele. Conteúdo ainda em nenhum repositório pergunta para onde vai, consulte [Enviar conteúdo local](../repositories/designer.html#pushing-local-content) |
 | **Restaurar** | Repõe uma versão anterior, consulte [Restaurar uma versão anterior](#restore-an-earlier-version) |
-| **Adicionar** | No separador Visual: um campo, uma categoria, uma constante, ou uma variável do ficheiro de variáveis aberto |
+| **Compilar** | Nos Ambientes de execução: compila o que está aberto num [builder](../rte/designer.html#build-it-in-the-designer), laranja enquanto tiver mudado desde a sua última compilação bem-sucedida |
+| **Adicionar** | No separador Visual: um campo, uma categoria, uma constante, ou uma variável do ficheiro de variáveis aberto. As Categorias e as Constantes têm-no também no separador YAML, com **Editar** para todas elas numa caixa de diálogo |
 | **Recarregar** | Um em todas as secções. Os Formulários, as Categorias e as Constantes fazem primeiro pull dos seus repositórios quando os há (**Carregar (repositório)**), senão são lidos de novo; as outras secções leem os seus ficheiros de novo |
+| **Alterações desde a última gravação** | O que as edições mudam, linha a linha |
+| **Transferir YAML** | O YAML aberto, como ficheiro |
 | **Reverter** | Volta ao ficheiro como foi guardado da última vez |
 
-O separador YAML acrescenta os botões do editor de texto em todas as secções, incluindo os Ambientes de execução: anular, refazer, cortar, copiar, colar, formatar, localizar e substituir, as alterações desde a última gravação, e **Transferir YAML**.
+O separador YAML acrescenta os botões do editor de texto em todas as secções: desfazer, refazer, cortar, copiar, colar, formatar, e localizar e substituir. Nos Ambientes de execução acrescenta também botões que definem a arquitetura, as versões, as coleções, os pacotes, o registo e a chave de assinatura.
+
+Os Formulários acrescentam botões para o formulário aberto. Num subformulário só funcionam as definições, as propriedades do campo e as constantes:
+
+| Botão | O que faz |
+|---|---|
+| **Definições do formulário**, **Propriedades do campo** | Abrem o separador **Visual** |
+| **Escolher ícone**, **Escolher fundo**, **Imagem do formulário** | O aspeto do seu mosaico na página Formulários |
+| **Atribuir categorias**, **Atribuir funções** | Onde é listado, e quem o pode usar |
+| **Inserir constante** | Põe a referência de uma constante no cursor |
 
 ---
 
@@ -120,7 +134,7 @@ A partir da 7.9.0 todas as secções têm um **Importar**, a cinzento enquanto a
 
 ## Restaurar uma versão anterior
 
-A partir da 7.9.0 todas as secções podem repor uma versão anterior do que está aberto, numa só caixa de diálogo.
+A partir da 7.9.0 todas as secções podem repor uma versão anterior do que está aberto.
 
 | Secção | As versões listadas |
 |---|---|
@@ -128,7 +142,7 @@ A partir da 7.9.0 todas as secções podem repor uma versão anterior do que est
 | **Ambientes de execução** | O histórico git do ficheiro com a definição, cada versão mostrando a entrada dessa definição |
 | **Formulários**, **Categorias**, **Constantes** | As cópias de segurança da configuração, como antes (só sem um repositório de formulários, ou com a configuração na base de dados) |
 
-**Restaurar uma versão anterior** lista as versões, a mais recente primeiro. Uma versão escolhida mostra como difere do texto aberto, sob **O que Restaurar muda**; **Restaurar** põe-na no editor, por guardar, pelo que **Guardar** a mantém e **Reverter** a descarta. Uma versão do ficheiro de um ambiente de execução sem a sua entrada mostra o ficheiro todo, e não pode ser restaurada. Os snapshots locais são guardados numa pasta escondida de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+Os Formulários, as Categorias e as Constantes restauram uma cópia de segurança inteira de uma vez, com **Fazer uma cópia de segurança antes de restaurar** para manter o que lá está agora. Nas outras secções, **Restaurar uma versão anterior** lista as versões, a mais recente primeiro. Uma versão escolhida mostra como difere do texto aberto, sob **O que Restaurar muda**; **Restaurar** põe-na no editor, por guardar, pelo que **Guardar** a mantém e **Reverter** a descarta. Uma versão do ficheiro de um ambiente de execução sem a sua entrada mostra o ficheiro todo, e não pode ser restaurada. Os snapshots locais são guardados numa pasta escondida de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -136,13 +150,13 @@ A partir da 7.9.0 todas as secções podem repor uma versão anterior do que est
 
 A partir da 7.9.0 **Novo inventário** cria o inventário primeiro na pasta de inventários locais, pelo que não é preciso nenhum repositório para começar um. Pede primeiro o nome do inventário, verificado à medida que escreve: letras, dígitos, pontos, hífens e sublinhados, e nenhum inventário com esse nome ainda. O inventário é então uma pasta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) com o seu `inventory.yaml` e `group_vars/all.yaml`, e um formulário nomeia-o com `inventory:` como qualquer outro.
 
-O seu **Push**, laranja depois de guardado, guarda-o no git: cada repositório de inventários é um inventário, pelo que vai sempre para um novo repositório. Abre-se a caixa **Novo** dos repositórios, com o nome do inventário e a utilização **Inventários** marcada; depois de o repositório ser clonado, o inventário move-se para ele e é enviado com push. Isto precisa de `allowInventoryDesign` e de acesso a **Definições > Repositórios**.
+O seu **Push**, laranja depois de guardado, guarda-o no git: cada repositório de inventários é um inventário, pelo que vai sempre para um novo repositório. O **Novo repositório** da sua caixa de diálogo abre a caixa **Novo** dos repositórios, com o nome do inventário e a utilização **Inventários** marcada; depois de o repositório ser clonado, o inventário move-se para ele e é enviado com push. Isto precisa de `allowInventoryDesign` e de acesso a **Definições > Ligações > Repositórios**.
 
 ---
 
 ## Designers limitados
 
-A partir da 7.5.0, três opções de função limitam que formulários, playbooks e workflows o designer mostra, para que cada equipa desenhe os seus. As três estão ligadas por predefinição e sempre ligadas para os admins:
+A partir da 7.5.0, três opções de função limitam que formulários, playbooks e workflows o designer mostra, para que cada equipa desenhe os seus. As três estão ligadas por predefinição e sempre ligadas para os administradores:
 
 | Opção | Desligada, o designer mostra só |
 |---|---|

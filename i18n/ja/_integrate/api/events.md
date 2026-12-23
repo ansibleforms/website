@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ライブイベント
-parent: REST API
+title: "ライブイベント"
+parent: "REST API"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # ライブイベント
@@ -48,6 +48,7 @@ data: {"name":"jobs"}
 | `appearance` | ヘッダーに表示される設定。テーマ、名前、お知らせ、環境変数 |
 | `designer` | デザイナーのロックの取得または解放 |
 | `runners` | ランナー（7.3.0 以降）。AnsibleForms ランナーの接続または切断、参加の要求、承認または拒否、モードや設定の変更 |
+| `repositories` | リポジトリ（7.11.0 から）：クローン、プル、プッシュなどでステータスが変わりました |
 
 名前を受け取ったら、表示しているものを通常の API（たとえば `GET /api/v2/job/42` ）で、自分の権限で読み直します。頻繁に変わる名前は、最大でも 1 秒に 1 回しか送られません。
 

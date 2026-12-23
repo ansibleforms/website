@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Obtenir de l'aide
-nav_order: 3
-translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
+title: "Obtenir de l'aide"
+nav_order: 4
+translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
 ---
 
 # Obtenir de l'aide
@@ -22,7 +22,7 @@ La plupart des réponses sont déjà écrites ; un rapide coup d'œil évite sou
 
 1. Cherchez sur ce site avec le champ de recherche en haut de chaque page.
 2. Cherchez le message d'erreur exact dans [Dépannage](troubleshooting.html), et parcourez la [FAQ](faq.html).
-3. Consultez le journal du serveur (**Paramètres**, puis **Journal du serveur**) et la page **Statut**, qui signalent la plupart des problèmes de configuration.
+3. Consultez **Paramètres > Journaux > Journal du serveur** et **Paramètres > Système > Statut**, qui signalent la plupart des problèmes de configuration.
 4. Consultez le [Changelog](changelog.html) : le problème est peut-être déjà corrigé dans une version plus récente.
 
 ---

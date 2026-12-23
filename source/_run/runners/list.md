@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Adding a runner
-parent: Runners
+parent: Connecting a runner
 nav_order: 2
 redirect_from:
   - /runners/registration.html
@@ -21,7 +21,7 @@ Who may add a runner, the list, and approving one that asks to join
 
 ## Who may add one
 
-A runner receives the credentials of every job it runs, so only the **admin** role manages the runners. An admin adds, changes, turns on or off and deletes runners, and approves or rejects a runner that asked to join. Users with settings access see them and can test them, but cannot change them. A runner declared in the [config seed](../seed/) is read only on its page: change it in the seed file instead.
+A runner receives the credentials of every job it runs, so only the **admin** role manages the runners. An admin adds, changes, turns on or off and deletes runners, and approves or rejects a runner that asked to join. Users with access to all settings, or to the connections only, see them and can test them, but cannot change them. A runner declared in the [config seed](../seed/) is read only on its page: change it in the seed file instead.
 
 ---
 
@@ -38,7 +38,7 @@ The page under **Connections > Runners** lists every runner with these columns:
 
 **Columns** adds two more, off by default: **Mode**, an AnsibleForms runner's mode (Outbound, Inbound or Database (deprecated), see [Modes](../rte/modes.html)), and **Connection**, whether a controller node holds a socket to a runner in a socket mode: **Connected** or **Not connected**.
 
-From 7.3.0 the runners waiting for approval are not in the list but in a notice above it, see [Approving a runner](#approving-a-runner). **Add runner** opens a dialog in steps: **Runner** (name and description), **Type** and **Credentials**. An AnsibleForms runner has two more after **Type**: **Mode** (Outbound, the default for a new one, Inbound or Database (deprecated)) and **Image**, the image its container runs, to start it from. In the **Type** step each product has a hint: AnsibleForms' reads *AnsibleForms' own runner, for playbooks and workflows*. A row opens the runner's own page, and its menu offers:
+From 7.3.0 the runners waiting for approval are not in the list but in a notice above it, see [Approving a runner](#approving-a-runner). **Add runner** opens a dialog in steps: **Runner** (name and description), **Type** and **Credentials**. An AnsibleForms runner has two more after **Type**: **Mode** (Outbound, the default, or Inbound) and **Image**, a note of the image its container runs, to start it from. In the **Type** step each product has a hint: AnsibleForms' reads *AnsibleForms' own runner, for playbooks and workflows*. A row opens the runner's own page, and its menu offers:
 
 | Action | What it does |
 |---|---|
@@ -91,7 +91,7 @@ The runners waiting for approval leave the list of **Connections > Runners** for
 
 | Field | What it shows |
 |---|---|
-| Fingerprint | The first 8 hexadecimal digits of the SHA-256 of its `RTE_TOKEN`, as `abcd-ef12`. The runner logs it at its start, and the [installer](../installation/installer.html#a-runner) prints it at the end. It must be the same |
+| Fingerprint | The first 8 hexadecimal digits of the SHA-256 of its `RTE_TOKEN`, as `abcd-ef12`. The runner logs it when it asks to join, a Node runner at each start too, and the [installer](../installation/installer.html#a-runner) prints it at the end. It must be the same |
 | Certificate fingerprint | In the dialog, for an inbound runner over HTTPS: the first 8 hexadecimal digits of the SHA-256 of the certificate the controller pins (its DER bytes), as `abcd-ef12`. The runner logs it at its start and the [installer](../installation/installer.html#a-runner) prints it at the end. It must be the same |
 | Host | The host it runs on |
 | IP address | The address it called the controller from |
@@ -144,4 +144,4 @@ A runner installed again with a new token therefore signs in with the token of i
 
 ## Registration in database mode
 
-A Node runner in database mode, deprecated since 7.3.0, registers itself by default, at its `RTE_URL` or else at its own address and port. The worker removes such a runner once it has written no heartbeat for 10 minutes. A runner added by hand, by the config seed or by a runner in a socket mode is never removed that way. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), which turns this registration on or off, is deprecated in 7.3.0 with database mode: a runner in a socket mode asks to join, or joins with a join token. To manage such runners yourself meanwhile, start the runner with `RTE_REGISTER=0` and add it here with type AnsibleForms, mode **Database (deprecated)**, and an AnsibleForms credential with its address and the same token. To move it to a socket mode, see [Modes](../rte/modes.html#database-deprecated).
+A Node runner in database mode, deprecated since 7.3.0, registers itself by default, at its `RTE_URL` or else at its own address and port. The worker removes such a runner once it has written no heartbeat for 10 minutes. A runner added by hand, by the config seed or by a runner in a socket mode is never removed that way. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), which turns this registration on or off, is deprecated in 7.3.0 with database mode: a runner in a socket mode asks to join, or joins with a join token. To manage such runners yourself meanwhile, start the runner with `RTE_REGISTER=0` and declare it in the [config seed](../seed/) with `rte_mode: database` and an AnsibleForms credential with its address and the same token: the dialog offers the socket modes only. To move it to a socket mode, see [Modes](../rte/modes.html#database-deprecated).

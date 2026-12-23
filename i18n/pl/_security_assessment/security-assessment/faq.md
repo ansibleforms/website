@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ oceny
-nav_order: 6
-translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
+title: "FAQ oceny"
+nav_order: 7
+translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 ---
 
 # FAQ oceny
@@ -36,7 +36,7 @@ Co jest szyfrowane i jakimi kluczami:
 
 | Pytanie | Odpowiedź |
 |---|---|
-| Czy dane są szyfrowane w trakcie przesyłania? | Przez [HTTPS](../security/https.html), obsługiwany przez aplikację lub twój reverse proxy, oraz `wss://` między aplikacją a jej środowiskami wykonawczymi. |
+| Czy dane są szyfrowane w trakcie przesyłania? | Przez [HTTPS](../security/https.html), obsługiwany przez aplikację lub twój reverse proxy, oraz `wss://` między aplikacją a jej runnerami. |
 | Czy dane są szyfrowane w spoczynku? | Każdy przechowywany sekret jest szyfrowany przez aplikację algorytmem AES-256. Zadania i ich wyniki są przechowywane bez zmian: użyj szyfrowania w spoczynku samej bazy danych. Zobacz [Przechowywane sekrety](measures.html#stored-secrets). |
 | Kto ma klucze? | Ty: [`ENCRYPTION_SECRET`](../security/secrets.html) ustawiasz sam, jest trzymany poza kopiami zapasowymi i można go rotować. |
 | Czy sekrety mogą zostać w naszym vaulcie? | Tak: [HashiCorp Vault i CyberArk](../secret-stores/) są odczytywane wtedy, gdy zadanie ich potrzebuje. |
@@ -53,7 +53,7 @@ Kto może się zalogować, co może robić i co jest rejestrowane:
 | Czy obsługuje uwierzytelnianie wieloskładnikowe? | Przez single sign-on: obowiązuje MFA twojego dostawcy tożsamości. Konta lokalne nie mają własnego. |
 | Jak zarządza się uprawnieniami? | Rolami mapowanymi na grupy, sprawdzanymi przez serwer przy każdym żądaniu. Zobacz [Uprawnienia](measures.html#permissions). |
 | Czy jest dziennik audytu? | Tak: każda zmiana i każda odrzucona próba, przechowywane domyślnie 365 dni, z możliwością przekazywania do syslog. Zobacz [Dziennik audytu](measures.html#audit-trail). |
-| Czy jest domyślne hasło? | Pierwsze konto administratora ma publiczne domyślne hasło, które trzeba zmienić przy pierwszym logowaniu. Zobacz [Konto administratora](../security/hardening.html#the-admin-account). |
+| Czy jest domyślne hasło? | Pierwsze konto administratora ma publiczne domyślne hasło, które trzeba zmienić przy pierwszym logowaniu. Zobacz [Konto admina](../security/hardening.html#the-admin-account). |
 
 ---
 
@@ -82,5 +82,5 @@ Skąd pochodzą obrazy i jak je sprawdzić:
 | Czy kontenery działają jako root? | Nie: jako nieuprzywilejowany użytkownik `node`. |
 | Czy obrazy są podpisane? | Jeszcze nie. Pobieraj je przez digest (`@sha256:...`), aby mieć pewność, że uruchamiasz przejrzany obraz. |
 | Czy jest SBOM? | Z obrazami nie jest jeszcze publikowany. Skaner taki jak Trivy lub Syft zbuduje go z obrazu. |
-| Czy obrazy są skanowane pod kątem podatności? | Nie w potoku wydań. Ich obrazy bazowe są przypięte przez digest i aktualizowane przez Dependabot; skanuj obrazy we własnym rejestrze, aby stosować własną politykę. |
+| Czy obrazy są skanowane pod kątem podatności? | Nie w potoku wydań. Ich obrazy bazowe są przypięte przez digest i aktualizowane przez Dependabot, a najnowsze wydanie jest co tydzień budowane od nowa z poprawkami bezpieczeństwa Debiana; skanuj obrazy we własnym rejestrze, aby stosować własną politykę. |
 | Na jakiej licencji jest udostępniany? | GPL-3.0, open source, bez gwarancji. |

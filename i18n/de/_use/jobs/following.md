@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Einen Job verfolgen
-parent: Jobs
-nav_order: 2
-translated_from: 0975084ad52e095d60ba510309e4531d075e4072
+title: "Einen Job verfolgen"
+parent: "Jobs"
+nav_order: 3
+translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
 ---
 
 # Einen Job verfolgen
@@ -19,7 +19,7 @@ Live-Ausgabe, Extravars, Filter und Downloads
 
 ## Einen Job verfolgen
 
-Ein Klick auf einen Job öffnet seine Seite: das Formular des Jobs als Titel, seine Aktionen im Kopfbereich und darunter seine Ausgabe.
+Ein Klick auf einen Job öffnet seine Seite: seine Nummer als Titel (**Job #73**), daneben seine Aktionen und darunter seine Ausgabe.
 
 ![Die Ausgabe eines Jobs](../assets/screenshots/job-output.jpg)
 
@@ -27,13 +27,13 @@ Ab 7.3.0 besteht die Seite aus Karten, und jede lässt sich unter ihrem Kopf ein
 
 | Karte | Was sie zeigt |
 |---|---|
-| **Zusammenfassung** | Name, Status und Typ des Jobs als Kopf, und darunter seine Angaben in einem Raster mit drei Spalten (zwei, dann eine, auf einer schmalen Seite) |
+| **Zusammenfassung** | Das Formular, der Status und der Typ des Jobs als Kopf, darunter seine Fakten: was auf welchen Hosts lief, wer ihn gestartet hat und wann. Ein Job mit einer Genehmigung hat hier auch seine [Stufen und Stimmen](../profile/approvals/answering.html#who-voted) |
 | **Workflow** | Bei einem Workflow-Job, auch einem Workflow-Job von AWX oder AAP, seinen Graph und seine Anzahl Knoten (siehe [Der Workflow-Graph](#the-workflow-graph)) |
 | **Ausgabe** | Die Ausgabe des Jobs und ihre Werkzeugleiste |
 
 Ein Job, der auf AWX, AAP, Ascender, Jenkins, Semaphore oder Rundeck lief, zeigt dort seine Nummer als Link zu seiner Seite in diesem Tool, geöffnet in einem neuen Tab. Der Link wird am Job gespeichert, sodass er auch funktioniert, wenn der Runner später umbenannt oder entfernt wird.
 
-Die Seite aktualisiert sich live: Der Server sendet jedes Mal ein Ereignis, wenn ein Job gestartet wird, seinen Status ändert, Ausgabe schreibt oder gelöscht wird, und die Seite liest den Job erneut, sodass die Ausgabe wächst, während der Job sie schreibt. Die Jobliste aktualisiert sich auf dieselbe Weise. **Aktualisieren** lädt den Job von Hand neu.
+Die Seite aktualisiert sich live: Der Server sendet jedes Mal ein Ereignis, wenn ein Job gestartet wird, seinen Status ändert, Ausgabe schreibt oder gelöscht wird, und die Seite liest den Job erneut, sodass die Ausgabe wächst, während der Job sie schreibt. Die Jobliste aktualisiert sich auf dieselbe Weise.
 
 Solange Sie am Ende der Ausgabe sind, folgt die Seite ihr nach unten, wenn neue Zeilen hinzukommen. Scrollen Sie nach oben, um eine frühere Zeile zu lesen, bleibt die Seite, wo Sie sind: **Zum Neuesten springen** erscheint dann über dem unteren Rand der Ausgabe und wird zu **Neue Zeilen**, sobald weitere hinzugekommen sind. Klicken Sie darauf oder scrollen Sie zurück ans Ende, um den neuen Zeilen wieder zu folgen. Die Ausgabe auf der Seite des Formulars nach **Senden** und das [Serverprotokoll](../production/logs.html) folgen ihren neuen Zeilen auf dieselbe Weise.
 
@@ -46,7 +46,6 @@ Die Werkzeugleiste der Ausgabe enthält:
 | **Parameter anzeigen** | Ersetzt bei einem Jenkins-Job **Extra-Variablen anzeigen**: die Werte, mit denen er lief, seine Build-Parameter |
 | **Payload anzeigen** | Ersetzt bei einem Rundeck-Job **Extra-Variablen anzeigen**: die Payload, die ihm gesendet wurde |
 | **Hosts und Tasks** | Zeigt die Hosts und Tasks eines Playbooks über seiner Ausgabe (siehe [Hosts und Tasks](#hosts-and-tasks)) |
-| **Aktualisieren** | Lädt die Ausgabe neu |
 | **Filter anwenden** | Blendet die Tasks aus, deren Name auf den Ausgabefilter passt; **Filter entfernen** zeigt sie wieder |
 | **Ausgabe kopieren** | Kopiert die Ausgabe als reinen Text, mit oder ohne angewendeten Filter |
 | **Ausgabe herunterladen** | Lädt die Ausgabe als `ansibleforms-job-<id>.txt` herunter |
@@ -55,7 +54,7 @@ Die Werkzeugleiste der Ausgabe enthält:
 
 Links in der Werkzeugleiste klappt die Schaltfläche **Alle einklappen** jeden Abschnitt der Ausgabe (jedes Play und jeden Task) ein und wird zu **Alle ausklappen**, das sie wieder aufklappt.
 
-**Extra-Variablen anzeigen** setzt die Rollenoption `showExtravars` voraus und **Artefakte anzeigen** die Rollenoption `showArtifacts` (siehe [Rollenoptionen](../repositories/roles.html#role-options)). Werte von Passwortfeldern und von Schlüsseln, die auf [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) passen, werden maskiert.
+**Extra-Variablen anzeigen** setzt die Rollenoption `showExtravars` voraus und **Artefakte anzeigen** die Rollenoption `showArtifacts` (siehe [Rollenoptionen](../repositories/role-options.html)). Werte von Passwortfeldern und von Schlüsseln, die auf [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) passen, werden maskiert.
 
 Der Filter wird über [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) gesetzt, standardmäßig `\[low\]`. Setzen Sie `[low]` in den Namen eines geschwätzigen Tasks, und **Filter anwenden** blendet diesen Task und seine Zeilen aus.
 
@@ -81,13 +80,13 @@ Ab 7.3.0 bietet eine lange Ausgabe, auf der Seite des Jobs und unter einem Formu
 | **2 fehlgeschlagen** | Zählt die fehlgeschlagenen Tasks, ohne die Fehler, die Ansible ignorieren sollte; jeder Klick springt zum nächsten, aufgeklappt und hervorgehoben. Ohne fehlgeschlagene Tasks zählt **1 Fehler** stattdessen die Fehlerzeilen |
 | Zeilennummern | Jede Zeilennummer verlinkt auf ihre Zeile, etwa `#L45` in der Adresse: Das Öffnen dieser Adresse scrollt zur Zeile und hebt sie hervor |
 | Schaltflächen nach oben und unten | Erscheinen unten rechts, sobald die Seite gescrollt ist, um zum Anfang oder ans Ende zu gelangen |
-| **Läuft** und **Abbrechen** | Während der Job läuft, bleibt die Leiste auf der Seite des Formulars am unteren Fensterrand, und **Abbrechen** dort stoppt den Job sofort |
+| **Läuft** und **Abbrechen** | Während der Job läuft, bleibt eine Leiste mit seinem Status am unteren Fensterrand. **Abbrechen** dort stoppt den Job sofort, während **Job abbrechen** oben erst nachfragt |
 
 ---
 
 ## Task-Ergebnisse
 
-Ab 7.3.0 öffnet die Ergebniszeile eines Hosts in der Ausgabe eines Playbooks dieses Ergebnis in einem Dialog **Ergebnis der Aufgabe**, wie in AWX. Die Zeile, der Ergebnisinhalt danach (`=> { ... }`) und der vor einem fehlgeschlagenen Ergebnis ausgegebene Fehler werden beim Darüberfahren als ein Block hervorgehoben, und ein Klick öffnet den Dialog. Das funktioniert auf der Seite des Jobs und unter einem Formular nach **Senden**, für ein Playbook, das auf einem AnsibleForms-Runner ab 7.3.0 lief, da das Ergebnis aus denselben Ereignissen stammt wie [Hosts und Tasks](#hosts-and-tasks). Der Dialog hat folgende Tabs:
+Ab 7.3.0 öffnet die Ergebniszeile eines Hosts in der Ausgabe eines Playbooks dieses Ergebnis in einem Dialog **Ergebnis der Aufgabe**, wie in AWX. Die Zeile, der Ergebnisinhalt danach (`=> { ... }`) und der vor einem fehlgeschlagenen Ergebnis ausgegebene Fehler werden beim Darüberfahren als ein Block hervorgehoben, und ein Klick öffnet den Dialog. Das funktioniert auf der Seite des Jobs und unter einem Formular nach **Senden**, für die Jobs, die [Hosts und Tasks](#hosts-and-tasks) haben, da das Ergebnis aus denselben Ereignissen stammt. Der Dialog hat folgende Tabs:
 
 | Tab | Was er zeigt |
 |---|---|
@@ -101,7 +100,7 @@ Ab 7.5.0 wird das gesamte Ergebnis, und damit die Tabs **JSON**, **YAML** und di
 
 ## Der Workflow-Graph
 
-Ab 7.3.0 verschiebt sich der Graph eines laufenden Workflows, um den laufenden Knoten im Blick zu behalten. Scrollen Sie den Graph weg, bleibt er, wo Sie ihn hingesetzt haben, mit einer Schaltfläche **Dem laufenden Knoten folgen**, um ihm wieder zu folgen. Das Darüberfahren über einen Knoten zeigt seine Karte mit dem vollständigen Namen und rückt den Knoten und seine Verbindungen in den Fokus, der Rest des Graphs wird abgeblendet. Der Graph hat die Schaltflächen **An Bildschirm anpassen** und **Vollbild**, und unter einem Formular nach **Senden** öffnet ein Klick auf einen Knoten seine Ausgabe wie auf der Seite des Jobs.
+Ab 7.3.0 verschiebt sich der Graph eines laufenden Workflows, um den laufenden Knoten im Blick zu behalten. Scrollen Sie den Graph weg, bleibt er, wo Sie ihn hingesetzt haben, mit einer Schaltfläche **Dem laufenden Knoten folgen**, um ihm wieder zu folgen. Das Darüberfahren über einen Knoten zeigt seine Karte mit dem vollständigen Namen und rückt den Knoten und seine Verbindungen in den Fokus, der Rest des Graphs wird abgeblendet. Der Graph lässt sich durch Ziehen verschieben und mit dem Mausrad oder seinen Schaltflächen **+** und **-** zoomen, hat die Schaltflächen **An Bildschirm anpassen** und **Vollbild**, und unter einem Formular nach **Senden** öffnet ein Klick auf einen Knoten seine Ausgabe wie auf der Seite des Jobs.
 
 Ein Knoten, den ein [Neustart ab dem fehlgeschlagenen Knoten](../workflows/running.html#relaunch-from-the-failed-node) übernommen hat, ist ausgegraut, mit *aus dem vorherigen Lauf* als Status: Er hat in diesem Lauf keinen Job ausgeführt und daher keine Ausgabe zum Öffnen.
 
@@ -118,11 +117,11 @@ Ab 7.7.0 zeigt ein Ascender-Workflow-Job auch, was Ascender seinen Knoten hinzuf
 
 ## Hosts und Tasks
 
-Seit 7.3.0 zeichnet ein Playbook-Job, der auf einem AnsibleForms-Runner ab 7.3.0 lief, neben seiner Textausgabe seine strukturierten Ereignisse auf: jedes Play, jeden Task und jedes Host-Ergebnis sowie das Recap. **Hosts und Tasks** in der Werkzeugleiste der Ausgabe zeigt sie in einem Bereich über der Ausgabe, auf der Seite des Jobs und unter einem Formular nach **Senden**. Es wird angeboten, sobald der Job Ereignisse hat, und der Bereich wird alle paar Sekunden neu gelesen, während der Job läuft:
+Seit 7.3.0 zeichnet ein Playbook-Job, der auf einem AnsibleForms-Runner ab 7.3.0 lief, neben seiner Textausgabe seine strukturierten Ereignisse auf: jedes Play, jeden Task und jedes Host-Ergebnis sowie das Recap. Ab 7.5.0 hat auch ein Job auf AWX, AAP oder Ascender sie. **Hosts und Tasks** in der Werkzeugleiste der Ausgabe zeigt sie in einem Bereich über der Ausgabe, auf der Seite des Jobs und unter einem Formular nach **Senden**. Es wird angeboten, sobald der Job Ereignisse hat, und der Bereich folgt dem Job, während er läuft:
 
 | Ansicht | Was sie zeigt |
 |---|---|
-| **Raster** | Das Recap pro Host (ok, geändert, fehlgeschlagen, nicht erreichbar, übersprungen, gerettet, ignoriert), dann ein Raster aus Hosts und Tasks: Jede Zelle ist nach dem Ergebnis des Hosts für diesen Task eingefärbt, mit Meldung und Zeit beim Darüberfahren, oder *nicht ausgeführt* |
+| **Task** | Die Hosts, jeder mit seinen Zählern (ok, changed, failed, unreachable, skipped, rescued, ignored), dann die Tasks nach Play, jeder mit seinen Ergebnissen und seiner Zeit oder *nicht ausgeführt*. Ein Klick auf einen Host zeigt nur seine Ergebnisse, ein Klick auf einen Task öffnet Ergebnis und Meldung jedes Hosts |
 | **Zeitleiste** | Jeden Task als Balken, so lang wie sein langsamster Host gebraucht hat, mit seiner Zeit in Sekunden und der Gesamtzeit |
 
-Die Textausgabe bleibt, wie sie ist. Die Ereignisse schreibt das eigene Callback-Plugin `af_events` des Runners, sodass das Playbook keine Änderung braucht.
+Die Textausgabe bleibt, wie sie ist. Auf einem AnsibleForms-Runner schreibt dessen eigenes Callback-Plugin `af_events` die Ereignisse, bei den anderen werden sie aus den eigenen Ereignissen des Jobs gelesen, sodass das Playbook keine Änderung braucht.

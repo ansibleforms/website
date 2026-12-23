@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Mesures de seguretat
-nav_order: 2
-translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
+title: "Mesures de seguretat"
+nav_order: 3
+translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
 ---
 
 # Mesures de seguretat
@@ -30,7 +30,8 @@ Les parts i què conté cadascuna:
 |---|---|---|
 | Aplicació | La interfície web, l'API REST, el planificador | Cap dada pròpia: tot és a la base de dades |
 | MySQL o MariaDB | La base de dades de l'aplicació | Usuaris, grups, credencials (xifrades), tasques amb les seves extravars i la seva sortida, el registre d'auditoria |
-| Runner d'AnsibleForms | Executa cada playbook en un contenidor propi, a partir de la imatge d'un entorn d'execució | Els fitxers de les tasques que executa, els secrets d'una tasca només mentre aquesta s'executa, i l'accés al sòcol o a l'API del motor de contenidors |
+| Runner d'AnsibleForms | Executa cada playbook en un contenidor propi, a partir de la imatge d'un entorn d'execució | Els fitxers de les tasques que executa, els secrets d'una tasca només mentre aquesta s'executa, i l'accés al socket o a l'API del motor de contenidors |
+| Builder d'AnsibleForms | Opcional: compila les imatges dels entorns d'execució i les envia al teu registre | L'inici de sessió al registre i la clau de signatura d'una compilació, només mentre s'executa |
 | Carpeta persistent | La configuració, els formularis, els playbooks i les pujades | Els fitxers que fan servir els formularis i els playbooks |
 
 Consulta [Com funciona](../how-it-works.html) per veure el conjunt, i [El límit de seguretat](../rte/runner/#the-security-boundary) per al runner.
@@ -39,17 +40,18 @@ Consulta [Com funciona](../how-it-works.html) per veure el conjunt, i [El límit
 
 ## Inici de sessió
 
-Cada pàgina i cada crida a l'API que llegeix o canvia dades necessita un usuari que hagi iniciat la sessió. Els pocs punts finals oberts sense sessió serveixen el mateix inici de sessió, la versió, el nom i el logotip de la instància, la documentació de l'API i la configuració de la base de dades d'una primera arrencada, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` tanca:
+Cada pàgina i cada crida a l'API que llegeix o canvia dades necessita un usuari amb la sessió iniciada. Els pocs endpoints oberts sense sessió serveixen el mateix inici de sessió, les sondes de salut, la versió, el nom i el logotip de la instància, la documentació de l'API i la configuració de la base de dades d'una primera arrencada, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` tanca:
 
 | Mètode | Com funciona |
 |---|---|
 | Comptes locals | Contrasenyes amb hash bcrypt, una [longitud mínima](../security/hardening.html#sign-in-limits-and-passwords), i la contrasenya per defecte pública de l'administrador s'ha de canviar al primer inici de sessió |
 | LDAP / Active Directory | El directori comprova la contrasenya, i els seus grups s'assignen a rols. Vegeu [LDAP](../authentication/ldap.html) |
 | OpenID Connect, Entra ID | Inici de sessió únic a través del teu proveïdor d'identitat, que també aporta la seva pròpia autenticació multifactor. Vegeu [Autenticació](../authentication/) |
+| Autenticació JWT | Des de la 7.10.0, l'API accepta els tokens que el teu proveïdor OpenID Connect ha signat per a un usuari, un cop un administrador hi ha afegit el proveïdor. Vegeu [JWT](../authentication/jwt.html) |
 
 * Els inicis de sessió fallits [bloquegen el compte](../security/hardening.html#sign-in-limits-and-passwords), i l'inici de sessió té un límit de freqüència.
 * Un inici de sessió retorna un token d'accés signat vàlid durant 30 minuts i un token de renovació vàlid durant 24 hores.
-* Els tokens es poden invalidar abans que caduquin: tancar la sessió, canviar la contrasenya, bloquejar un usuari i revocar un token d'API els invaliden a tots els nodes alhora, vegeu [Tokens](../security/secrets.html#tokens).
+* Els tokens es poden acabar abans que caduquin: tancar la sessió, canviar la contrasenya, bloquejar un usuari i revocar un token d'API els acaben a tots els nodes a l'instant, vegeu [Acabar-los abans d'hora](../sessions-and-tokens/ending.html).
 * AnsibleForms no té autenticació multifactor pròpia: fes servir l'inici de sessió únic allà on sigui necessària.
 
 ---
@@ -60,7 +62,7 @@ El que pot fer un usuari surt dels rols dels seus grups, i el servidor ho compro
 
 * Els [rols](../repositories/roles.html) es defineixen a git o a **Configuració > Accés > Rols**: quins formularis veu un usuari i quines opcions té, com ara el dissenyador, les pàgines de configuració o les tasques d'altres usuaris.
 * El servidor comprova cada llançament amb les regles del formulari (els seus camps, els seus valors i l'accés de l'usuari), inclosos els llançaments a través de l'API REST, vegeu [Validació del llançament](../launch-validation/).
-* Per disseny, el rol d'administrador executa qualsevol playbook. Els altres rols només obtenen el que se'ls concedeix: un usuari amb diversos rols obté una opció només quan cap d'aquests rols no la denega, de manera que n'hi ha prou amb un rol restrictiu per retirar-la.
+* Per disseny, el rol admin executa qualsevol playbook. Els altres rols només obtenen el que se'ls concedeix: un usuari amb diversos rols obté una opció només quan cap d'aquests rols no la denega, de manera que n'hi ha prou amb un rol restrictiu per retirar-la. L'opció `admin` n'és l'excepció: n'hi ha prou amb un rol que la doni.
 
 ---
 
@@ -68,11 +70,11 @@ El que pot fer un usuari surt dels rols dels seus grups, i el servidor ho compro
 
 Les contrasenyes, els tokens i les claus es xifren abans d'escriure's a la base de dades:
 
-* Tots els secrets desats (credencials, la contrasenya de vinculació LDAP, els tokens dels runners, els secrets de client de l'inici de sessió únic, les adreces dels webhooks i les claus d'API) es xifren amb AES-256 i un vector d'inicialització aleatori per a cada valor, sota el [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) que defineixes tu.
+* Tots els secrets desats (credencials, la contrasenya de vinculació LDAP, els tokens dels runners, els secrets de client de l'inici de sessió únic, les adreces dels webhooks i les claus d'API) es xifren amb AES-256 i un vector d'inicialització aleatori per a cada valor, sota el [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) que defineixes tu.
 * Cap crida a l'API ni cap pàgina de configuració no mostra un secret desat, i les còpies de seguretat ometen els secrets mestres.
 * Els secrets es poden quedar al teu vault: [HashiCorp Vault i CyberArk](../secret-stores/) es llegeixen quan una tasca els necessita.
 * Els secrets d'una tasca arriben al runner segellats amb AES-256-GCM, amb una clau derivada del seu token.
-* Les extravars el nom de les quals sembla un secret s'emmascaren a la vista de la tasca, i els camps de contrasenya sempre, vegeu [Dades de les tasques](../security/hardening.html#job-data).
+* Les extravars el nom de les quals sembla un secret s'emmascaren a la vista de la tasca, i els camps de contrasenya sempre, vegeu [Dades de les tasques](../security/hardening.html#job-data). Els secrets de les credencials que fa servir una tasca també s'emmascaren a la seva sortida.
 
 La resta de la base de dades (les tasques, les seves extravars i la seva sortida) es desa tal com és: protegeix-la amb el xifratge en repòs i el control d'accés de la mateixa base de dades, vegeu [La base de dades](../security/hardening.html#the-database).
 
@@ -123,13 +125,15 @@ AnsibleForms només es connecta al que configura un administrador:
 
 | Connexió | Quan |
 |---|---|
-| LDAP, OpenID Connect, Entra ID (inici de sessió de Microsoft i Graph) | Quan es configura aquest mètode d'inici de sessió |
+| LDAP, proveïdors d'OpenID Connect i JWT, Entra ID (inici de sessió de Microsoft i Graph) | Quan es configura aquest mètode d'inici de sessió |
 | AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins | Quan un formulari s'executa en aquest runner |
+| Un runner d'AnsibleForms en mode inbound | Quan se n'afegeix un; en l'altre mode és el runner qui es connecta a l'aplicació |
+| Registres de contenidors | Quan un administrador prova l'inici de sessió en un d'ells |
 | Servidors git | Quan es configura un repositori |
 | Servidor de correu, Slack, Teams, Telegram, webhooks | Quan es configura un canal de notificació |
 | HashiCorp Vault, CyberArk | Quan es configura un magatzem de secrets |
 | Un proveïdor de models (Anthropic, OpenAI i altres) | Només amb l'[assistent de xat](../chat/) activat, que per defecte està desactivat |
-| Amfitrions i API indicats als formularis | Quan les expressions d'un formulari o un playbook els criden |
+| Hosts, API i bases de dades indicats als formularis | Quan els criden les expressions d'un formulari, les seves consultes o un playbook |
 | Servidors syslog | Quan es configura el reenviament de l'auditoria o dels registres |
 
 ---
@@ -138,7 +142,7 @@ AnsibleForms només es connecta al que configura un administrador:
 
 Les imatges estan construïdes per funcionar amb els mínims privilegis possibles:
 
-* L'aplicació, el runner i els contenidors de les tasques s'executen com l'usuari sense privilegis `node`, no com a root.
+* L'aplicació, el runner, el builder i els contenidors de les tasques s'executen com l'usuari sense privilegis `node`, no com a root.
 * Es construeixen sobre imatges Debian o Alpine slim fixades per digest, vegeu [Desenvolupament segur](development.html#code-analysis-and-dependencies).
 * L'aplicació escolta en un sol port, el 8000.
 

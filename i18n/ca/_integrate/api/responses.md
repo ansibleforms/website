@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Respostes i errors
-parent: API REST
+title: "Respostes i errors"
+parent: "API REST"
 nav_order: 3
-translated_from: 70457075ade5df9fce61c3eceb61374057042d92
+translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
 ---
 
 # Respostes i errors
@@ -48,12 +48,14 @@ El codi d'estat indica què ha anat malament:
 | `401` | El token falta, és incorrecte o ha caducat: inicia sessió o renova'l |
 | `403` | Els rols de l'usuari no permeten la crida (inclòs aprovar la teva pròpia tasca, tret que la seva aprovació defineixi `allowSelf: true` o siguis administrador), o el compte ha de fer alguna cosa abans (vegeu més avall) |
 | `404` | L'objecte no existeix |
-| `409` | La petició està incompleta (un llançament sense dades), o l'objecte no és en un estat que permeti l'acció |
+| `409` | La petició està incompleta (un llançament sense dades), el nom ja està agafat, o l'objecte no és en un estat que permeti l'acció |
 | `422` | La [validació del llançament](../launch-validation/) ha rebutjat els valors del formulari; `details` en llista els motius |
 | `429` | Massa peticions als endpoints d'inici de sessió i de tokens, o massa inicis de sessió fallits (consulta [Autenticació](authentication.html)) |
 | `500` | El servidor ha fallat; el registre del servidor té el motiu |
 
-Per a una tasca, un `409` vol dir que és en un estat que no correspon a l'acció: avortar una tasca que no s'està executant (o que ja s'ha demanat avortar), rellançar una tasca que encara s'està executant, o aprovar o rebutjar una tasca que ja no espera cap aprovació.
+Per a una tasca, un `409` vol dir que és en un estat que no correspon a l'acció: avortar una tasca que no s'està executant (o que ja s'ha demanat avortar), rellançar una tasca que encara s'està executant, aprovar o rebutjar una tasca que ja no espera cap aprovació, o votar-hi dues vegades.
+
+Un llançament que falla per un motiu que no són els seus valors, com ara un formulari que no existeix o que els teus rols no obren, respon `500` amb el motiu a `details`.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Kubernetes
-parent: AnsibleForms-Runner
+title: "Kubernetes"
+parent: "AnsibleForms-Runner"
 nav_order: 4
-translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
+translated_from: 3297128585176583c8de3cdf04a2303885b0417e
 ---
 
 # Der Runner auf Kubernetes
@@ -19,7 +19,7 @@ Den Runner in einem Cluster betreiben, jeden Job in einem eigenen Pod
 
 ## Wie er läuft
 
-Auf Kubernetes ist jeder Job ein Pod im Namespace des Runners oder in dem, den `RTE_NAMESPACE` nennt. Der Runner legt den Pod des Jobs über die Kubernetes-API an, schreibt den Job auf das stdin des Pods und liest die Zeilen des Jobs aus dessen Log. Ein Init-Container kopiert die Binärdatei des Runners aus dessen eigenem Image (`RTE_RUNNER_IMAGE`, standardmäßig das Runner-Image seiner eigenen Version), und der Container des Jobs, von `RTE_IMAGE`, führt sie aus. In einem Pod wählt der Runner ohne `RTE_ENGINE` die Engine `kubernetes`.
+Auf Kubernetes ist jeder Job ein Pod im Namespace des Runners oder in dem, den `RTE_NAMESPACE` nennt. Der Runner legt den Pod des Jobs über die Kubernetes-API an, schreibt den Job auf das stdin des Pods und liest die Zeilen des Jobs aus dessen Log. Ein Init-Container kopiert die Binärdatei des Runners aus dessen eigenem Image (`RTE_RUNNER_IMAGE`, standardmäßig das Runner-Image seiner eigenen Version), und der Container des Jobs, aus `RTE_IMAGE`, führt sie aus. In einem Pod wählt der Runner ohne `RTE_ENGINE` die Engine `kubernetes`.
 
 Ab Runner 7.10.0 geht auch ein Pausieren oder Fortsetzen auf das stdin des Pods, das der Pod offen hält; es ist keine neue Berechtigung nötig. Ein von einem früheren Runner gestarteter Job hat das stdin seines Pods geschlossen, daher kann er nach dem Upgrade nicht pausiert werden: Er läuft weiter, und die Pause wird protokolliert.
 
@@ -29,11 +29,11 @@ Ab Runner 7.9.0 erfüllen die Pods der Jobs den Pod Security Standard restricted
 
 ## Mit Helm
 
-Das AnsibleForms-Chart betreibt den Runner standardmäßig, als Runner des Server-Pods und in seinem [Runner-Modus](../../installation/kubernetes.html#a-runner-on-kubernetes).
+Das AnsibleForms-Chart betreibt standardmäßig den AnsibleForms-Runner, als Runner des Server-Pods und in seinem [Runner-Modus](../../installation/kubernetes.html#a-runner-on-kubernetes).
 
 | Wert | Was er bewirkt |
 |---|---|
-| `containers.rte.podPerJob.enabled` | `true` (der Standard) betreibt den Runner, jeden Job in einem eigenen Pod; `false` den Node-Runner |
+| `containers.rte.podPerJob.enabled` | `true` (der Standard) betreibt den AnsibleForms-Runner, jeden Job in einem eigenen Pod; `false` den Node-Runner |
 | `containers.rte.podPerJob.image` | Das Image des Runners, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, in der Version der App |
 | `containers.rte.podPerJob.mounts` | Pfade der Volumes des Runners im Pod jedes Jobs: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Wo die Pods der Jobs laufen, wie [Die Pods der Jobs platzieren](#placing-the-jobs-pods) erklärt (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
@@ -66,13 +66,13 @@ containers:
   rte:
     podPerJob:
       mounts:
-        - path: /home/node/.ssh              # in the Runner's container
+        - path: /home/node/.ssh              # im Container des Runners
           mountPath: /home/node/.ssh         # in each job's pod
 ```
 
 Das Chart legt einen ServiceAccount `<release>-rte` an, sofern `containers.server.serviceAccountName` keinen nennt, mit [der Role](#the-role) unten und ihrem RoleBinding. Im Server-Pod erhält nur der Container des Runners das Token des Service-Accounts, nie die App. Die Pods der Jobs nehmen die `imagePullSecrets` des Releases. Das [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) des Charts enthält den Rest.
 
-**Was es bringt.** Jeder Job startet in einem sauberen Container, und ab 7.9.0 kann ein Formular das Image nennen, in dem seine Jobs laufen (`executionEnvironment`). Der Pod eines Jobs hängt kein Volume ein, außer `mounts` listet eines: Sein Playbook sieht die Dateien, die der Job mitbringt, und was sein Image enthält. Der SSH-Schlüssel oder die Vars-Dateien eines Volumes erreichen ihn über `mounts`, oder sie liegen im Image oder in den Anmeldedaten des Formulars.
+**Was es bringt.** Jeder Job startet in einem sauberen Container, und ab 7.9.0 kann ein Formular das Image nennen, in dem seine Jobs laufen (`executionEnvironment`). Der Pod eines Jobs hängt kein Volume ein, außer `mounts` listet eines: Sein Playbook sieht die Dateien, die der Job mitbringt, und was sein Image enthält. Der SSH-Schlüssel oder die Variablendateien eines Volumes erreichen ihn über `mounts`, oder sie liegen im Image oder in den Anmeldedaten des Formulars.
 
 **Upgrade vom Node-Runner.** Ein Chart bis 7.8.0 betrieb den Node-Runner, jeden Job in seinem Container auf dem Volume der App. Ein Playbook, das Dateien von diesem Volume außerhalb seines Repositorys las, braucht sie in seinem Repository oder Image oder in `mounts` gelistet. Setzen Sie `containers.rte.podPerJob.enabled: false` vor dem Upgrade, um den Node-Runner zu behalten.
 
@@ -109,14 +109,16 @@ metadata:
   name: af-runner
 spec:
   replicas: 1
+  strategy: { type: Recreate }           # nie zwei Runner desselben Namens zugleich
   selector:
     matchLabels: { app: af-runner }
   template:
     metadata:
       labels: { app: af-runner }
     spec:
+      hostname: af-runner                  # fest: ein neuer Pod findet die Job-Pods des vorherigen
       serviceAccountName: af-runner
-      securityContext: { fsGroup: 1000 }   # the Runner's user, uid 1000, writes the volume
+      securityContext: { fsGroup: 1000 }   # der Benutzer des Runners, uid 1000, schreibt auf das Volume
       containers:
         - name: runner
           image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
@@ -138,7 +140,9 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-Den Claim `af-runner` legen Sie selbst an. Das Volume enthält seinen Spool und seinen Datei-Cache, damit ein neu gestarteter Runner die Pods seiner Jobs findet und dort weiterliest, wo er aufgehört hat. Private Images nehmen `RTE_IMAGE_PULL_SECRETS`, die durch Kommas getrennten Namen der Image-Pull-Secrets der Jobs.
+Den Claim `af-runner` legen Sie selbst an. Das Volume enthält seinen Spool und seinen Datei-Cache, daher liest ein neu gestarteter Runner dort weiter, wo er aufgehört hat. Er findet die Pods seiner Jobs über seinen Hostnamen, das ist der Name des Pods, sofern `hostname` nicht gesetzt ist: Ohne diese Angabe findet ein ersetzter Pod sie nicht, und ihre Jobs enden als verwaist. Das Chart setzt keinen `hostname`, daher findet sie dort nur ein Container, der im selben Pod neu gestartet wird.
+
+Private Images brauchen `RTE_IMAGE_PULL_SECRETS`, die Namen der Image-Pull-Secrets der Jobs, durch Kommas getrennt. Der Login einer [Registry](../../registries.html), den der Controller mit einem Job sendet, wird auf Kubernetes nicht verwendet.
 
 ---
 
@@ -154,7 +158,7 @@ env:
     valueFrom: { fieldRef: { fieldPath: metadata.name } }
 ```
 
-Der Runner liest seinen eigenen Pod (`POD_NAME`, sonst seinen Hostnamen) und die Claims seiner Volumes einmal, beim ersten Job. Das Volume kann ein persistentVolumeClaim, ein Secret oder eine configMap sein, und davon hängt ab, was der Pod jedes Jobs erhält:
+Der Runner liest seinen eigenen Pod (`POD_NAME`, sonst seinen Hostnamen, der nicht der Name des Pods ist, wenn `hostname` gesetzt ist) und die Claims seiner Volumes einmal, beim ersten Job. Das Volume kann ein persistentVolumeClaim, ein Secret oder eine configMap sein, und davon hängt ab, was der Pod jedes Jobs erhält:
 
 | Volume | Was der Pod des Jobs erhält |
 |---|---|

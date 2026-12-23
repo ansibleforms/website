@@ -1,11 +1,11 @@
 ---
 layout: default
-title: 表达式
-nav_order: 1
+title: "表达式"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # 表达式
@@ -41,7 +41,7 @@ JavaScript 表达式要么在**服务器端**（默认）求值，要么在**客
 
 由于表达式通过 JavaScript 的 `eval` 函数求值，代码注入是一个潜在风险：
 
-- **服务器端表达式**会先经过清理器：每个调用都必须是 `fn.` 或 `fnc.` 函数，多行代码、 `;` 、模板字符串、 `process.env` 以及逃出 `eval` 的方式（ `import` 、 `require` 、 `constructor` ……）都会被拒绝。
+- **服务器端表达式**会先经过清理器：每个调用都必须是 `fn.` 或 `fnc.` 函数， `;` 、模板字符串、 `process.env` 以及逃出 `eval` 的方式（ `import` 、 `require` 、 `constructor` ……）都会被拒绝。从 7.0.0 起，浏览器只发送值：表达式本身由服务器从表单中获取。
 - **客户端表达式**在浏览器沙箱中求值，可以认为是安全的。
 
 清理器的严格程度取决于 [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER)：
@@ -54,6 +54,8 @@ JavaScript 表达式要么在**服务器端**（默认）求值，要么在**客
 | `legacy` | 6.2.1 的规则，允许任何已认证用户在服务器上运行代码；仅用于升级过渡，且只能在真实环境中设置（不能在设置页面中设置） |
 
 值为空或无法识别时视为 `strict` 。修改会在下一个表达式生效，无需重启。
+
+表达式在 YAML 中可以跨多行。换行会在运行前被移除，因此 `//` 注释会把其余部分也注释掉：请使用 `/* */` ，或不写注释。
 
 ---
 

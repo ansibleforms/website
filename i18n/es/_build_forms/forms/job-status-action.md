@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Acciones según el estado del trabajo
-parent: "Tipos de formulario"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "Acciones según el estado del trabajo"
+parent: "Archivos de formulario"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # Acciones según el estado del trabajo
@@ -29,6 +29,8 @@ Están disponibles los siguientes hooks:
 - `onFinish` - se activa cuando el trabajo finaliza, sea cual sea su estado
 - `onAbort` - se activa cuando el trabajo se aborta
 
+Un trabajo que termina con el estado `warning` o `rejected` solo dispara `onFinish`.
+
 ---
 
 ## Atributos
@@ -48,10 +50,10 @@ Los atributos de una acción según el estado del trabajo:
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">añadido en la versión {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ Ejemplos de acciones según el estado del trabajo, en YAML:
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definición, en YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

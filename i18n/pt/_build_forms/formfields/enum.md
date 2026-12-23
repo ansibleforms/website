@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: Campos de formulário
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "Campos"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Campo Enum
@@ -56,10 +56,10 @@ As propriedades disponíveis para um campo `enum`, agrupadas por finalidade:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obrigatório</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">adicionado na versão {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ As propriedades disponíveis para um campo `enum`, agrupadas por finalidade:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinido)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ As propriedades disponíveis para um campo `enum`, agrupadas por finalidade:
 
 ## Árvores
 
-As linhas podem conter linhas próprias: um grupo com os seus jobs, um datacenter com os seus clusters e os respetivos hosts. Indique a chave que as contém em `childrenColumn` e o enum mostra uma árvore expansível, tão funda quanto os dados. Com uma coluna parece uma árvore, com várias uma tabela cujas linhas se expandem.
+A partir da 7.9.0, as linhas podem conter linhas próprias: um grupo com os seus jobs, um datacenter com os seus clusters e os respetivos hosts. Indique a chave que as contém em `childrenColumn` e o enum mostra uma árvore expansível, tão funda quanto os dados. Com uma coluna parece uma árvore, com várias uma tabela cujas linhas se expandem.
 
 ```yaml
 - name: groups
@@ -163,7 +163,7 @@ Selecionar uma linha nunca seleciona os seus filhos. Quando vários níveis pode
 
 ## Detalhes
 
-Uma linha pode mostrar mais do que as suas colunas. `detailView` define onde:
+A partir da 7.9.0, uma linha pode mostrar mais do que as suas colunas. `detailView` define onde:
 
 - `row`: cada linha recebe um ícone de informação no fim, e um clique nele abre os detalhes da linha por baixo dela.
 - `split`: as linhas à esquerda, os detalhes da última linha clicada à direita. Para um enum `sticky`; uma lista pendente mostra-os como com `row`.
@@ -222,7 +222,7 @@ Exemplos de campos `enum`, em YAML:
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}A definição do campo, em YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

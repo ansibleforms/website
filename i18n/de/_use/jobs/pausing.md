@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Jobs pausieren
-parent: Jobs
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "Jobs pausieren"
+parent: "Jobs"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # Jobs pausieren
@@ -61,7 +61,7 @@ Ein pausierbarer Job zeigt eine orange Schaltfläche zwischen **Läuft** und **A
 * **Nach dem aktuellen Task pausieren** bei einem Playbook;
 * **Nach dem aktuellen Schritt pausieren** bei einem Workflow.
 
-Danach zeigt die Schaltfläche **Pause angefordert**, bis der Job seine Pause erreicht. Er hat dann den Status `paused`, seine Zeit steht still, und seine Seite öffnet sich am Ende der Ausgabe, mit **Fortsetzen** in Orange.
+Danach zeigt die Schaltfläche **Pause angefordert**, bis der Job seine Pause erreicht. Er hat dann den Status `paused`, seine Zeit steht still, und seine Seite öffnet sich am Ende der Ausgabe, mit **Fortsetzen** in Orange und einem Endfeld namens **Pausenzeit**.
 
 Die Titelzeile der Seite des Jobs bietet auch **Job pausieren** und **Job fortsetzen**. Über die API sind es `POST /api/v2/job/{id}/pause` und `POST /api/v2/job/{id}/resume`; ein Fortsetzen vor Erreichen der Pause nimmt sie zurück.
 
@@ -95,7 +95,7 @@ Kam der Runner ohne das Playbook wieder, wird es pausiert statt verwaist, und di
 Ein Playbook lässt sich gut fortsetzen, wenn:
 
 * jeder Task einen `name` ohne Jinja hat, den kein anderer Task des Playbooks trägt;
-* es `import_tasks` und `import_role` nutzt, kein `include_tasks`, `include_role`, `add_host` oder `group_by`;
+* es `import_tasks` und `import_role` nutzt, kein `include_tasks`, `include_role`, `add_host`, `group_by` oder `run_once`;
 * seine Tasks idempotent sind: Der beim Stopp laufende Task läuft auf jedem Host erneut;
 * seine Plays mit der Strategie `linear` laufen, ohne `serial` oder `vars_prompt`.
 
@@ -111,7 +111,7 @@ Das Pausieren erfordert einen Runner ab 7.10.0, die Checkpoints einen Runner in 
 |---|---|---|
 | [Node-Runner](../rte/run.html), Modus `outbound` oder `inbound` | Ja | Ja |
 | Node-Runner, veralteter Modus `database` | Ja | Nein: Der Job endet als verwaist |
-| [Runner](../rte/runner/#pause-and-resume), in Go | Ja, auf Docker, Podman und Kubernetes | Ja |
+| [AnsibleForms-Runner](../rte/runner/#pause-and-resume) | Ja, auf Docker, Podman und Kubernetes | Ja |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Nein | Nein |
 
-Auf Kubernetes lässt sich ein Job, den der Runner vor seinem Upgrade auf 7.10.0 startete, nicht pausieren: Er protokolliert die Pause, der Job läuft weiter. Ein Playbook von vor 7.10.0 hat keine Checkpoints.
+Auf Kubernetes lässt sich ein Job, den der Runner vor seinem Upgrade auf 7.10.0 startete, nicht pausieren: Er protokolliert die Pause, der Job läuft weiter. Ein vor 7.10.0 gestartetes Playbook hat keine Checkpoints aufbewahrt und lässt sich nach einem Neustart nicht fortsetzen.

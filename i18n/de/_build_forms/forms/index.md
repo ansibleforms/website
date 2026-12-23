@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Formulartypen"
-nav_order: 3
+title: "Formulardateien"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Formulartypen
+# Formulardateien
 {: .no_toc }
 
 Die Formulare definieren, die Ihre Benutzer ausfüllen
@@ -66,23 +66,25 @@ Ein Release Candidate zählt als sein Release: `7.9.0-rc.12` ist `7.9.0`.
 
 ### Dasselbe Formular, zweimal
 
-Ein Formularname darf mehrfach definiert werden, wenn jede Kopie für andere Versionen ist, so bedient ein Satz Formulare mehrere Versionen von AnsibleForms. Die Kopie für die laufende Version wird geladen, die anderen nicht. Eine Kopie mit `appVersion` gewinnt gegen eine ohne. Kopien, deren Bereiche eine Version teilen, sind Duplikate wie bisher: die zuerst gelesene wird verwendet.
+Ein Formularname darf mehrfach definiert werden, wenn jede Kopie für andere Versionen ist, so bedient ein Satz Formulare mehrere Versionen von AnsibleForms. Die Kopie für die laufende Version wird geladen, die anderen nicht. Eine Kopie mit `appVersion` gewinnt gegen eine ohne. Kopien, deren Bereiche eine Version teilen, sind Duplikate wie bisher: Die zuerst gelesene wird verwendet.
 
 ```yaml
 # zuerst : die Versionen vor 7.9 laden diese Kopie und überspringen die andere
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 und später : diese Kopie
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
 
-Versionen vor 7.9 kennen `appVersion` nicht und lehnen ein Formular damit ab. Behalten Sie für sie eine Kopie **ohne** `appVersion` und stellen Sie sie **an den Anfang**, in eine frühere Datei oder weiter oben in derselben Datei: sie laden diese und überspringen die andere Kopie als Duplikat.
+Versionen vor 7.9 kennen `appVersion` nicht und lehnen ein Formular damit ab. Behalten Sie für sie eine Kopie **ohne** `appVersion` und stellen Sie sie **an den Anfang**, in eine frühere Datei oder weiter oben in derselben Datei: Sie laden diese und überspringen die andere Kopie als Duplikat.
 
 Der Designer zeigt jede Kopie, mit ihrem Bereich neben dem Namen. Eine Kopie, die nicht für die laufende Version ist, wird von ihr nicht validiert, da sie nicht wissen kann, was eine andere Version akzeptiert: Sie können sie bearbeiten und speichern, mit einer Warnung, dass nichts sie prüft.
 
@@ -94,7 +96,7 @@ Der Typ eines Formulars bestimmt die Art von [Runner](../runners.html), auf dem 
 
 - `runner: <name>` am Formular wählt einen Runner dieses Typs nach Namen; ohne diese Angabe läuft der Job auf dem Standard-Runner des Typs.
 - Ein unter **Verbindungen > Runner** deaktivierter Runner lässt den Job fehlschlagen, egal ob das Formular ihn nennt oder er der Standard ist. Der Job weicht nie auf einen anderen Runner aus.
-- Wenn eine der [Rollen](../repositories/roles.html#role-fields) des Benutzers die Liste `runners` enthält, darf der Job nur auf einem Runner laufen, den eine solche Rolle aufführt, sonst wird er abgelehnt. Rollen ohne diese Liste begrenzen nichts, und ein Admin wird nie begrenzt.
+- Wenn eine der [Rollen](../repositories/roles/fields.html) des Benutzers die Liste `runners` enthält, darf der Job nur auf einem Runner laufen, den eine solche Rolle aufführt, sonst wird er abgelehnt. Rollen ohne diese Liste begrenzen nichts, und ein Admin wird nie begrenzt.
 
 ---
 
@@ -104,14 +106,10 @@ Die folgenden Seiten beschreiben die Formulareigenschaften im Detail:
 
 | Seite | Inhalt |
 |---|---|
-| [Gemeinsame Eigenschaften](common.html) | Eigenschaften, die für alle Formulartypen gelten (`name`, `description`, `help`, `type`, `fields`) |
-| [Ansible-Formulare](ansible.html) | Eigenschaften speziell für `type: ansible` |
-| [AWX-Formulare](awx.html) | Eigenschaften speziell für `type: awx` |
-| [Semaphore-Formulare](semaphore.html) | Eigenschaften speziell für `type: semaphore`, das eine Semaphore-Vorlage ausführt |
-| [Rundeck-Formulare](rundeck.html) | Eigenschaften speziell für `type: rundeck`, das einen Rundeck-Job ausführt |
-| [Jenkins-Formulare](jenkins.html) | Eigenschaften speziell für `type: jenkins`, das einen Jenkins-Job baut |
-| [Mehrstufige Formulare](multistep.html) | Eigenschaften speziell für `type: multistep`, veraltet zugunsten von `workflow` |
-| [Workflow-Formulare](workflow.html) | Eigenschaften speziell für `type: workflow`, das einen [Workflow](../workflows/) ausführt |
+| [Formulartypen](../form-types.html) | Die Eigenschaften jedes Formulartyps, von Ansible-Playbooks bis zu Workflows |
+| [Gemeinsame Eigenschaften](common.html) | Eigenschaften, die für alle Formulartypen gelten (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Kategorien](../repositories/categories.html) | Die Formulare auf der Seite Formulare gruppieren |
+| [Konstanten](../repositories/constants.html) | Werte, die jedes Formular wiederverwenden kann |
 | [Wizard](wizard.html) | Die Eingaben eines Formulars auf mehrere Seiten verteilen (funktioniert mit jedem ausführbaren Formulartyp) |
 | [Unterformular](subform.html) | Unterformulare verwenden nur die gemeinsamen Eigenschaften |
 | [Genehmigungspunkte](approval.html) | Einen Job anhalten, bis er genehmigt wird (`approval`) |

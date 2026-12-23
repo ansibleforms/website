@@ -15,22 +15,30 @@ gh_edit_source: i18n/ja
 
 just_the_docs:
   collections:
-    introduction:
-      name: "はじめに"
     get_started:
-      name: "クイックスタート"
-    configure:
-      name: "設定"
-    run:
-      name: "実行"
+      name: "はじめに"
+    install:
+      name: "インストール"
+    use:
+      name: "使い方"
     build_forms:
       name: "フォーム"
     workflows:
       name: "ワークフロー"
+    run:
+      name: "ランナー"
+    builders:
+      name: "ビルダー"
+    access:
+      name: "アクセス"
+    secrets:
+      name: "認証情報とシークレット"
     notifications:
-      name: 通知
-    use:
-      name: "ユーザーガイド"
+      name: "通知"
+    administer:
+      name: "管理"
+    git:
+      name: "コードとしての設定"
     integrate:
       name: "連携"
     security_assessment:

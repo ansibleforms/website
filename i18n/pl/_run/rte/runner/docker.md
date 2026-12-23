@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Docker i Podman
-parent: Runner AnsibleForms
+title: "Docker i Podman"
+parent: "Runner AnsibleForms"
 nav_order: 3
-translated_from: 88b67f424ae98b80c8a4097e735d8549ca637de9
+translated_from: 96fd7247e40270c8f0cc9201346d0a7668b37cab
 ---
 
 # Runner na Dockerze i Podmanie
 {: .no_toc }
 
-Uruchom Runnera na hoście kontenerów, a jego zadania w kontenerach obok niego
+Uruchom runner na hoście kontenerów, a jego zadania w kontenerach obok niego
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -22,7 +22,7 @@ Uruchom Runnera na hoście kontenerów, a jego zadania w kontenerach obok niego
 Runner uruchamia kontener na zadanie przez API silnika, więc potrzebuje gniazda silnika i niczego więcej z hosta.
 
 1. Wybierz dla niego token o co najmniej 16 znakach jako `RTE_TOKEN`: kontroler przechowa go dla niego, gdy dołączy.
-2. Opcjonalnie przygotuj [token dołączenia](../../runners/list.html#join-tokens) (`afj_...`) jako `RTE_JOIN_TOKEN`: zatwierdza on Runnera od razu, za pierwszym razem. Bez niego zatwierdza go admin w **Połączenia > Runnery** (zobacz [Zatwierdzanie runnera](../../runners/list.html#approving-a-runner)).
+2. Opcjonalnie przygotuj [token dołączenia](../../runners/list.html#join-tokens) (`afj_...`) jako `RTE_JOIN_TOKEN`: zatwierdza on runner od razu, za pierwszym razem. Bez niego zatwierdza go admin w **Połączenia > Runnery** (zobacz [Zatwierdzanie runnera](../../runners/list.html#approving-a-runner)).
 3. Nadaj mu nazwę przez `RTE_NAME`: bez niej nazywa się `rte-<hostname>-<port>`, co zmienia się z kontenerem.
 
 Kontener każdego zadania uruchamia obraz wskazany przez `RTE_IMAGE`, domyślnie `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: host pobiera go, gdy go nie ma.
@@ -31,10 +31,10 @@ Kontener każdego zadania uruchamia obraz wskazany przez `RTE_IMAGE`, domyślnie
 
 ## Docker
 
-Zamontuj gniazdo Dockera i daj użytkownikowi Runnera (uid 1000) grupę gniazda, aby mógł je otworzyć.
+Zamontuj gniazdo Dockera i daj użytkownikowi runnera (uid 1000) grupę gniazda, aby mógł je otworzyć.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_JOIN_TOKEN=<a join token, afj_...> \
@@ -43,7 +43,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Wolumen na `/app/dist/persistent` przechowuje jego spool i pamięć podręczną plików: zachowaj go, aby zrestartowany Runner czytał dalej od miejsca, w którym przerwał. Nic nie musi łączyć się z Runnerem wychodzącym: nie publikuj żadnego portu.
+Wolumen na `/app/dist/persistent` przechowuje jego spool i pamięć podręczną plików: zachowaj go, aby zrestartowany runner czytał dalej od miejsca, w którym przerwał. Zachowaj też nazwę hosta: runner odnajduje po niej kontenery swoich zadań, więc nowy kontener o innej nazwie porzuca działające zadania, a one kończą się jako abandoned. Nic nie musi łączyć się z runnerem wychodzącym: nie publikuj żadnego portu.
 
 ---
 
@@ -55,6 +55,7 @@ To samo jako usługa, ze stanem na nazwanym wolumenie.
 services:
   runner:
     image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+    hostname: af-runner         # stała: nowy kontener odnajduje zadania poprzedniego
     restart: unless-stopped
     environment:
       CONTROLLER_URL: https://forms.example.com
@@ -74,10 +75,10 @@ volumes:
 
 ## Podman
 
-Ustaw `RTE_ENGINE=podman` i zamontuj gniazdo Podmana tam, gdzie szuka go Runner, w `/run/podman/podman.sock`.
+Ustaw `RTE_ENGINE=podman` i zamontuj gniazdo Podmana tam, gdzie szuka go runner, w `/run/podman/podman.sock`.
 
 ```bash
-podman run -d --name af-runner --restart unless-stopped \
+podman run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_ENGINE=podman \
@@ -95,7 +96,7 @@ Runner działa jako uid 1000, więc ten użytkownik musi móc otworzyć gniazdo.
 Runner przychodzący nasłuchuje na swoim `PORT`, a kontroler łączy się z nim tam.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped -p 8000:8000 \
   -e RTE_MODE=inbound -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_URL=http://runner-1.example.com:8000 \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
@@ -106,19 +107,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 
 Z `CONTROLLER_URL` prosi o dołączenie, a `RTE_URL` to adres, z którym łączy się kontroler. Bez `CONTROLLER_URL` nie wykonuje żadnego wywołania: dodaj jego runner w **Połączenia > Runnery**, typ AnsibleForms, tryb **Przychodzący**, jak pokazuje [Przychodzący](../modes.html#inbound).
 
+Przez zwykły `http` token przechodzi przez sieć niezaszyfrowany, a runner przed tym ostrzega: trzymaj go w sieci prywatnej albo udostępnij gniazdo przez TLS z [`HTTPS=1`](settings.html#the-runner-itself).
+
 ---
 
 ## Foldery hosta w zadaniach
 
-Od 7.9.0, jak „Paths to expose to isolated jobs” w AWX, `RTE_JOB_MOUNTS` daje kontenerowi każdego zadania foldery lub pliki hosta. To lista `host:container[:ro|rw]` oddzielona przecinkami, obie ścieżki bezwzględne i tylko do odczytu, chyba że `rw`, dla `ansible.cfg`, ról, kolekcji lub pakietów pythona trzymanych na hoście. Runner z błędnym wpisem nie startuje i mówi, który to wpis:
+Od wersji 7.9.0, jak „Paths to expose to isolated jobs” w AWX, `RTE_JOB_MOUNTS` daje kontenerowi każdego zadania foldery lub pliki hosta. To lista `host:container[:ro|rw]` oddzielona przecinkami, obie ścieżki bezwzględne i tylko do odczytu, chyba że `rw`, dla `ansible.cfg`, ról, kolekcji lub pakietów pythona trzymanych na hoście. Runner z błędnym wpisem nie startuje i mówi, który to wpis:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-Pierwsza ścieżka jest ścieżką Runnera. W kontenerze tego samego silnika odnajduje on swoje montowania przy pierwszym zadaniu i daje zadaniu folder hosta za montowaniem, pod którym leży ta ścieżka: powyżej foldery wolumenu `af-runner`. Uruchomiony bezpośrednio na hoście, jak [binarka](#the-binary), Runner ma ścieżki hosta.
+Pierwsza ścieżka jest ścieżką runnera. W kontenerze tego samego silnika odnajduje on swoje montowania przy pierwszym zadaniu i daje zadaniu folder hosta za montowaniem, pod którym leży ta ścieżka: powyżej foldery wolumenu `af-runner`. Uruchomiony bezpośrednio na hoście, jak [binarka](#the-binary), runner ma ścieżki hosta.
 
-`PYTHONPATH`, gdy jest ustawiony na Runnerze, też dociera do każdego zadania, dla pakietów pythona zamontowanych w ten sposób. Na Kubernetesie to samo ustawienie montuje zamiast tego wolumeny poda Runnera (zobacz [Wolumeny Runnera w zadaniach](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH`, gdy jest ustawiony na runnerze, też dociera do każdego zadania, dla pakietów pythona zamontowanych w ten sposób. Na Kubernetes to samo ustawienie montuje zamiast tego wolumeny poda runnera (zobacz [Wolumeny runnera w zadaniach](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Moduli Ansible
+title: "Ansible"
 parent: "Tipi di modulo"
-nav_order: 2
-translated_from: d0007470982977b708bc28f316637d91b1cf09dd
+nav_order: 1
+translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
 ---
 
 # Moduli Ansible
@@ -55,14 +55,16 @@ Dalla 7.9.0 un modulo ansible può indicare l'immagine in cui girano i suoi job,
 ```yaml
 name: Create a volume
 type: ansible
+roles: [default]
 playbook: netapp/create-volume.yml
 runner: zone-a
 executionEnvironment: rte-netapp
+fields: []
 ```
 
-Richiede un runner che esegue ogni job in un container a sé, il [Runner](../rte/runner/) scritto in Go. Il [runner Node](../rte/run.html) esegue ogni job nella propria immagine: un job che indica un'immagine lì fallisce, dicendolo, e sotto il campo il Designer avverte `Runner <name> runs every job in its own image: name a runner written in Go.` Anche un nome che non è un'immagine in cui un job può girare, come un ambiente di esecuzione mai costruito, fa fallire il job.
+Richiede un runner che esegue ogni job in un container a sé, il [runner AnsibleForms](../rte/runner/). Il [runner Node](../rte/run.html) esegue ogni job nella propria immagine: un job che indica un'immagine lì fallisce, dicendolo, e sotto il campo il Designer avverte `Runner <name> runs every job in its own image: name a runner written in Go.` Anche un nome che non è un'immagine in cui un job può girare, come un ambiente di esecuzione mai costruito, fa fallire il job.
 
-Senza, il job gira nell'**Immagine predefinita** del runner, impostata nella scheda Impostazioni della [sua pagina](../runners/runner-page.html#the-settings-tab), altrimenti nell'`RTE_IMAGE` del Runner stesso. La pagina del job mostra l'immagine in cui è girato, come **Immagine**. Un campo chiamato `__executionEnvironment__` la imposta all'avvio, e un passo ansible di un [modulo a più passi](multistep.html) può indicare la propria.
+Senza, il job gira nell'**Immagine predefinita** del runner, impostata nella scheda Impostazioni della [sua pagina](../runners/runner-page.html#the-settings-tab), altrimenti nell'`RTE_IMAGE` del runner stesso. La pagina del job mostra l'immagine in cui è girato, come **Immagine**. Un campo chiamato `__executionEnvironment__` la imposta all'avvio, e un passo ansible di un [modulo a più passi](multistep.html) può indicare la propria.
 
 ---
 
@@ -92,9 +94,9 @@ Proprietà specifiche di `type: ansible`, in aggiunta alle [proprietà comuni de
       <td>
         <span id="ansible_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / obbligatorio</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">aggiunto nella versione {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -111,9 +113,9 @@ Proprietà specifiche di `type: ansible`, in aggiunta alle [proprietà comuni de
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinito)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

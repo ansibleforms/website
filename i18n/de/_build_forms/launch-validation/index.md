@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Start-Validierung
-nav_order: 4
+title: "Start-Validierung"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # Start-Validierung
@@ -50,6 +50,8 @@ Wie ein Start validiert wird, hängt davon ab, wie er ankommt, und vom Modus der
 | **Browser** oder **REST-API**, Start-Validierung `enforce` | auf dem Server, bei Ungültigkeit abgelehnt | **vom Server aufgebaut** |
 
 Der Browser, der MCP-Server und die Start-Validierung verwenden denselben Code für die Regeln (die gemeinsame Formular-Engine): dieselben Regeln, in derselben Reihenfolge, mit denselben Meldungen. Einen Fehler, den der Browser anzeigt, lehnt der Server mit demselben Text ab.
+
+Die Starts des Chat-Assistenten werden wie die des MCP-Servers geprüft. Ein [Zeitplan](../jobs/schedules.html) führt die mit ihm gespeicherten Extravars aus, ohne diese Prüfung; ein Job, der aus einem Formular für einen einmaligen Lauf geplant ist, wird geprüft, wenn er läuft.
 
 ---
 

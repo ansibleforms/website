@@ -1,9 +1,9 @@
 ---
 layout: default
-title: モード
-parent: AnsibleForms ランナー
+title: "モード"
+parent: "AnsibleForms ランナー"
 nav_order: 1
-translated_from: 12955b73e5cb5b84186bf7e0f8723c44d19fb898
+translated_from: 24cde7c97385d4cf06cf2cdb0410de7507f17909
 ---
 
 # ランナーとコントローラーの通信方法
@@ -23,7 +23,7 @@ translated_from: 12955b73e5cb5b84186bf7e0f8723c44d19fb898
 
 ## 三つのモード
 
-ランナーの [`RTE_MODE`](../customization/server.html#env_RTE_MODE) は、ランナーがコントローラーに到達する方法を示します。 **接続 > ランナー** のその項目にも同じ **モード** があります。
+ランナーの [`RTE_MODE`](../customization/server.html#env_RTE_MODE) は、ランナーがコントローラーに到達する方法を示します。 **接続 > ランナー** のその項目には同じ **モード** が表示されます。
 
 | モード | 接続を開く側 | ランナーが保持するもの | 用途 |
 |---|---|---|---|
@@ -31,7 +31,7 @@ translated_from: 12955b73e5cb5b84186bf7e0f8723c44d19fb898
 | `inbound` | コントローラーが認証情報のアドレスのランナーに接続し、WebSocket を一本開いたままにします | 自分の `RTE_TOKEN` 。データベースの認証情報はなし | 中央側がすべての接続を開くネットワーク、compose プロジェクト、Pod |
 | `database` （非推奨） | コントローラーが HTTP でランナーの API を呼び出し、ランナーはコントローラーのデータベースを自分で読み書きします | データベースの認証情報（ `DB_*` ）と `ENCRYPTION_SECRET` | 7.0 から 7.2 の動作。8.0.0 で削除されます |
 
-`RTE_MODE` のないランナーは 7.x の間ずっとデータベースモードで動作し、起動時に `[DEPRECATED] This runner runs in database mode` の警告をログに記録します。7.3.0 より前に追加したランナーのモードは **データベース (非推奨)** です。移行するときは、そのランナーが動作するモードに設定してください。
+`RTE_MODE` がなければ、 [AnsibleForms ランナー](runner/) はアウトバウンドです。データベースモードはなく、それを指定すると起動を拒否します。 [Node ランナー](run.html) は、その場合 7.x の間ずっとデータベースモードで動作し、起動時に `[DEPRECATED] This runner runs in database mode` という警告をログに記録します。7.3.0 より前に追加したランナーは、 [移行する](#database-deprecated) までモードが **データベース (非推奨)** のままです。
 
 ---
 
@@ -61,7 +61,7 @@ translated_from: 12955b73e5cb5b84186bf7e0f8723c44d19fb898
 
 Docker Compose プロジェクト、Helm チャート、インストーラーのコントローラーは、この方法で、シードで宣言したインバウンドの独自のランナーを実行します。
 
-**HTTPS の場合。** [`HTTPS=1`](../customization/server.html#env_HTTPS) では、ランナーは [`HTTPS_KEY`](../customization/server.html#env_HTTPS_KEY) と [`HTTPS_CERT`](../customization/server.html#env_HTTPS_CERT) のキーと証明書（既定では `certificates` フォルダーの `key.pem` と `cert.pem` ）を使い、TLS でソケットを提供します。 `https://` の `RTE_URL` を持つランナーは参加を申請するときにその証明書を送り、コントローラーはそれを固定します。同じ証明書を提示した場合にだけランナーに接続するので、自己署名証明書でも CA なしで動作します。ランナーは起動時に証明書のフィンガープリント（DER バイトの SHA-256 の先頭 16 進数 8 桁を `abcd-ef12` の形式で）をログに記録し、承認ダイアログにはコントローラーが受け取ったものが表示されます。承認する前に一致していることを確認してください。 [インストーラー](../installation/installer.html#a-runner) は、自分のアドレスの証明書を使って、この方法でインバウンドのランナーを構成します。
+**HTTPS の場合。** [`HTTPS=1`](../customization/server.html#env_HTTPS) では、ランナーは [`HTTPS_KEY`](../customization/server.html#env_HTTPS_KEY) と [`HTTPS_CERT`](../customization/server.html#env_HTTPS_CERT) のキーと証明書（既定では `certificates` フォルダーの `key.pem` と `cert.pem` ）を使い、TLS でソケットを提供します。 `https://` の `RTE_URL` を持つランナーは参加を求めるときにその証明書を送り、コントローラーはそれを固定します。同じ証明書を提示した場合にだけランナーに接続するので、自己署名証明書でも CA なしで動作します。ランナーは起動時に証明書のフィンガープリント（DER バイトの SHA-256 の先頭 16 進数 8 桁を `abcd-ef12` の形式で）をログに記録し、承認ダイアログにはコントローラーが受け取ったものが表示されます。承認する前に一致していることを確認してください。 [インストーラー](../installation/installer.html#a-runner) は、自分のアドレスの証明書を使って、この方法でインバウンドのランナーを構成します。
 
 ---
 
@@ -73,13 +73,13 @@ Docker Compose プロジェクト、Helm チャート、インストーラーの
 2. ランナーで、 `CONTROLLER_URL` とともに `RTE_MODE=outbound` を、または `RTE_MODE=inbound` （一度だけの登録の呼び出しを行うなら `CONTROLLER_URL` と `RTE_URL` も）を設定し、 [`RTE_NAME`](../customization/server.html#env_RTE_NAME) を **接続 > ランナー** でのランナーの名前に設定します。 `RTE_TOKEN` はそのままにします
 3. 環境から `DB_*` と `ENCRYPTION_SECRET` 、そしてデータベースモードだけが読み込む `RTE_REGISTER` を削除し、再起動します
 
-アップグレードしたランナーが項目の名前とトークンでサインインすると、コントローラーは承認なしにすぐにその項目をランナーのモードに移し、 *Runner '&lt;name&gt;' moved from database mode to outbound: its runner signed in with the runner's own token* とログに記録します。その項目はもはやランナーが登録した行ではないので、古いコンテナーが応答しなくなってもワーカーが削除することはありません。データベースモードのままの構成シードのランナーは、代わりに *runner '&lt;name&gt;' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed ..., then restart this runner* として拒否されます。これに参加トークンは使わないでください。参加トークンは、すでに承認されたランナーでは拒否されます。 `CONTROLLER_URL` のないインバウンドのランナーは呼び出しを行いません。代わりに **接続 > ランナー** でその **モード** を **インバウンド** に設定すると、コントローラーが接続します。 [インストーラー](../installation/installer.html#a-72-runner) は、この方法で 7.2 のランナーをアップグレードします。
+アップグレードしたランナーが項目の名前とトークンでサインインすると、コントローラーは承認なしにすぐにその項目をランナーのモードに移し、 *Runner '&lt;name&gt;' moved from database mode to outbound: its runner signed in with the runner's own token* とログに記録します。その項目はもはやランナーが登録した行ではないので、古いコンテナーが応答しなくなってもワーカーが削除することはありません。データベースモードのままの構成シードのランナーは、代わりに *runner '&lt;name&gt;' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed ..., then restart this runner* として拒否されます。これに参加トークンは使わないでください。参加トークンは、すでに承認されたランナーでは拒否されます。 `CONTROLLER_URL` のないインバウンドのランナーは呼び出しを行わないため、その項目はデータベースモードのままです。移行するには `CONTROLLER_URL` と `RTE_URL` を設定してください。項目のページにはモードが表示されますが、そこでは変更できません。 [インストーラー](../installation/installer.html#a-72-runner) は、この方法で 7.2 のランナーをアップグレードします。
 
 ---
 
 ## ソケットを流れるもの
 
-どちらのソケットモードでも、コントローラーはランナーがかつてデータベースで読み込んでいたものすべてを付けて各ジョブを送り、戻ってきたもの、つまり出力、イベント、ジョブログ、終了を、ちょうど一度だけ保存します。終了の通知もコントローラーが送ります。 **スプール。** 出力のバッチ、イベントのバッチ、ログ、開始、終了はそれぞれ番号が付けられ、送信前にジョブのスプールファイル（ [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) ）に書き込まれ、コントローラーが保存したと応答するまで保持されます。同じコントローラーノードまたは別のノードに再接続した後、ランナーは確認応答されていないものを再送し、コントローラーはすでに保存したものを飛ばします。何も失われず、二重に保存されることもありません。再起動したランナーが届けていなかったものを送れるよう、スプールはボリューム上に置いてください。ランナーの再起動時に実行中だったプレイブックは続行できず、そのジョブは放棄されたものとして終了します。
+どちらのソケットモードでも、コントローラーはランナーがかつてデータベースで読み込んでいたものすべてを付けて各ジョブを送り、戻ってきたもの、つまり出力、イベント、ジョブログ、終了を、ちょうど一度だけ保存します。終了の通知もコントローラーが送ります。 **スプール。** 出力のバッチ、イベントのバッチ、ログ、開始、終了はそれぞれ番号が付けられ、送信前にジョブのスプールファイル（ [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) ）に書き込まれ、コントローラーが保存したと応答するまで保持されます。同じコントローラーノードまたは別のノードに再接続した後、ランナーは確認応答されていないものを再送し、コントローラーはすでに保存したものを飛ばします。何も失われず、二重に保存されることもありません。再起動したランナーが届けていなかったものを送れるよう、スプールはボリューム上に置いてください。再起動が実行中のプレイブックに与える影響はランナーによって異なります。 [ランナーが停止または異常終了したとき](several.html#when-a-runner-stops-or-dies) を参照してください。
 
 **容量。** ランナーは最大 [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) 個、またはその [ランナーのページ](../runners/runner-page.html#the-settings-tab) で設定した数のプレイブックを同時に実行し、実行中の数を 20 秒ごとにコントローラーに伝えます。満杯のランナーへのジョブは、 [複数のランナー](several.html#several-jobs-on-one-runner) で説明しているように待機します。
 
@@ -88,9 +88,9 @@ Docker Compose プロジェクト、Helm チャート、インストーラーの
 | `RTE_FILES` | ファイルの取得元 |
 |---|---|
 | `transfer` （既定） | コントローラーがプレイブックのフォルダーとインベントリをジョブとともに送ります。それぞれパックされ、内容のハッシュで名前が付けられます。ランナーはそれらをパックしたまま [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) の下に、最近使ったものから [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) （既定は 1024 MB）まで保持し、持っていないハッシュだけを要求します。変更されていないフォルダーが二度送られることはありません。ランナーに共有ディスクもリポジトリへのアクセスも不要です |
-| `local` | データベースモードのランナーと同じく、ランナーは自分のフォルダーから実行します。プレイブック（ [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) ）とリポジトリ（ [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) ）をマウントしてください |
+| `local` | データベースモードのランナーと同じく、ランナーは自分のフォルダーから実行します。プレイブック（ [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) ）、インベントリ（ [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) ）、リポジトリ（ [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) ）をマウントしてください |
 
-`transfer` では、各ジョブはファイルを専用のプライベートなフォルダーに展開し、ジョブが終わると削除されます。どのジョブもほかのジョブが書いたものを見ることはなく、インベントリや extravars のファイルがランナーのディスクに展開されたまま残ることもありません。ランナーは一つの `RTE_CACHE_PATH` を共有できます。それぞれが自分のジョブを専用のフォルダーに保持し、停止したランナー（ジョブの途中で強制終了された、または別のホスト名で再作成された）のフォルダーは、10 分後にほかのランナーが削除します。 [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) （既定は 512。コントローラーが読み込み、再起動なしで反映されます）より大きいフォルダーは送られません。ジョブは失敗し、代わりにランナーにフォルダーをマウントするよう示します。ssh フォルダーは決して送られません。ランナーは自分の秘密鍵と `known_hosts` を `/home/node/.ssh` に保持します。
+`transfer` では、各ジョブはファイルを専用のプライベートなフォルダーに展開し、ジョブが終わると削除されます。どのジョブもほかのジョブが書いたものを見ることはなく、インベントリや extravars のファイルがランナーのディスクに展開されたまま残ることもありません。ランナーは一つの `RTE_CACHE_PATH` を共有できます。それぞれが自分のジョブを専用のフォルダーに保持し、停止したランナー（ジョブの途中で強制終了された、または別のホスト名で再作成された）のフォルダーは、10 分後にほかのランナーが削除します。 [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) （既定は 512。コントローラーが読み込み、再起動なしで反映されます）より大きいフォルダーは送られません。ジョブは失敗し、代わりにランナーにフォルダーをマウントするよう示します。ssh フォルダーは決して送られません。Node ランナーは自分の秘密鍵と `known_hosts` を `/home/node/.ssh` に保持します。AnsibleForms ランナーのジョブは、 [SSH 認証情報](../credentials/types.html#an-ssh-credentials-private-key) 、または [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) で渡すランナーのフォルダーから鍵を得ます。
 
 **ホストとタスク。** 7.3.0 からは、どのモードのランナーも、プレイブックの構造化されたイベントをテキスト出力と並べて記録します。各プレイ、タスク、ホストの結果、そしてリキャップで、 `af_events` コールバックプラグインが書き込みます。ジョブページでは **ホストとタスク** に表示されます（ [ジョブの追跡](../jobs/following.html#hosts-and-tasks) を参照）。
 
@@ -105,6 +105,6 @@ Docker Compose プロジェクト、Helm チャート、インストーラーの
 | アウトバウンド | ランナー | `CONTROLLER_URL` のコントローラー | コントローラーのポート（多くのプロキシの背後では `443` ） |
 | インバウンド | コントローラーノード | 認証情報のアドレスのランナー | ランナーの `PORT` （ `8000` ） |
 | データベース（非推奨） | ランナー、およびコントローラーノードとワーカー | データベース、およびランナー | `3306` とランナーの `PORT` |
-| すべてのモード | ランナー | 管理対象のホスト | ssh（ `22` ）、WinRM、それらの API |
+| すべてのモード | Node ランナー、または AnsibleForms ランナーのジョブのコンテナー | 管理対象のホスト | ssh（ `22` ）、WinRM、それらの API |
 
-ソケットモードでは、ランナーがデータベースに接続することはありません。その API が応答するのはソケットとプローブ（ `/live` 、 `/ready` 、 `/metrics` ）だけです。
+ソケットモードでは、ランナーがデータベースに接続することはありません。応答するのはソケットとプローブ（ `/live` と `/ready` 、Node ランナーではさらに `/metrics` ）だけです。

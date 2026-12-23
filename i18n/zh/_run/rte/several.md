@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 多个运行器
-parent: AnsibleForms 运行器
+title: "多个运行器"
+parent: "AnsibleForms 运行器"
 nav_order: 5
-translated_from: 19d7eb119c2c76f4dfd5227527f42b865d3a1a67
+translated_from: 3f3bb9bf35ea9a2d5c4eb67b812d6b73a94008de
 ---
 
 # 多个运行器
@@ -38,8 +38,12 @@ translated_from: 19d7eb119c2c76f4dfd5227527f42b865d3a1a67
 
 ## 运行器停止或宕机时
 
-**运行器停止时。** 收到 `SIGTERM`（`docker stop`、滚动更新、缩容）时，运行器停止接收作业：`/ready` 返回 `503`，新作业会以繁忙为由被拒绝（数据库模式下为 `503`），因此控制器会等待，或者在数据库模式下由该地址将其发往另一个副本。正在运行的 playbook 有 [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS)（默认 25）的时间来完成，然后运行器退出。 **运行器宕机时。** 被杀死的 Node 运行器（内存不足、节点丢失、停止超时到期）会带走其 playbook：不会有任何机制将它们移到另一个运行器，也不会重新运行它们。它们的作业会以 `abandoned` 结束：由运行器自己结束，或由控制器在运行器以相同 ID 回来时结束（重启后的容器会保留该 ID，即 `rte-<hostname>-<port>`），或由 worker 在运行器的心跳已过去一定时间后结束：数据库模式下为两分钟，套接字模式下为 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)（默认 60）。保留了[检查点](../jobs/pausing.html#resuming-after-a-runner-restart)的 playbook 则会被暂停。重新启动之前，请先在受管主机上检查该 playbook 做了什么。
+正在运行的 playbook 会怎样取决于运行器。**Node 运行器停止时。** 收到 `SIGTERM`（`docker stop`、滚动更新、缩容）时，它停止接收作业：`/ready` 返回 `503`，新作业会以繁忙为由被拒绝（数据库模式下为 `503`），因此控制器会等待，或者在数据库模式下由该地址将其发往另一个副本。正在运行的 playbook 有 [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS)（默认 25）的时间来完成，然后运行器退出。
 
-用 Go 编写的 [Runner](runner/) 在各自的容器中运行作业，这些容器没有它也会继续运行：重启后，它会找到它们，并从中断的地方继续读取。被杀死的作业容器同样会以 `abandoned` 结束其作业。
+**Node 运行器宕机时。** 被杀死的运行器（内存不足、节点丢失、停止超时到期）会带走其 playbook：不会有任何机制将它们移到另一个运行器，也不会重新运行它们。它们的作业会以 `abandoned` 结束：由运行器自己结束，或由控制器在运行器以相同 ID 回来时结束（重启后的容器会保留该 ID，即 `rte-<hostname>-<port>`），或由 worker 在运行器的心跳已过去一定时间后结束：数据库模式下为两分钟，套接字模式下为 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)（默认 60）。保留了[检查点](../jobs/pausing.html#resuming-after-a-runner-restart)的 playbook 则会被暂停。重新启动之前，请先在受管主机上检查该 playbook 做了什么。
+
+**AnsibleForms 运行器停止或宕机时。** [AnsibleForms 运行器](runner/)让作业在各自的容器中运行，这些容器没有它也会继续运行，因此它会立即停止，不等待作业。重启后，它会找到这些容器，并从停止处继续读取。它靠主机名和端口找到它们：运行器的新容器或 pod 需要与之前的主机名相同，否则其作业会以 `abandoned` 结束，有检查点时则会被暂停，与上文相同。
+
+如果作业的容器在其运行器运行期间被杀死，作业会以 `failed` 结束，并显示 *the job's container ended without the job's end*。如果运行器回来时容器已不存在，作业会以 `abandoned` 结束，有检查点时则会被暂停。
 
 **运行器停机期间。** 在套接字模式下，发给它的新作业会等待其套接字，最长为 `RTE_QUEUE_MINUTES` 再加一分钟，然后失败并显示 *no controller node holds a socket to runner '&lt;name&gt;' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?*。在数据库模式下，除非另一个副本在其地址上应答，否则它会立即失败，并显示 *the runner at ... is unreachable*。

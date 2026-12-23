@@ -1,19 +1,19 @@
 ---
 layout: default
-title: AnsibleForms-Runner
+title: "AnsibleForms-Runner"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # Der AnsibleForms-Runner
 {: .no_toc }
 
-Der eigene Runner von AnsibleForms, in Go: jeder Job im eigenen Container
+Der Runner für Playbooks und Workflows: jeder Job in einem eigenen Container
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ Der eigene Runner von AnsibleForms, in Go: jeder Job im eigenen Container
 
 ---
 
-Für Administratoren: was der eigene Runner von AnsibleForms ist, wo er läuft und worauf er zugreifen darf.
+Für Administratoren: was der AnsibleForms-Runner ist, wo er läuft und worauf er zugreifen darf.
 
 | Seite | Inhalt |
 |---|---|
@@ -37,7 +37,7 @@ Für Administratoren: was der eigene Runner von AnsibleForms ist, wo er läuft u
 
 ## Was er ist
 
-AnsibleForms führt kein Playbook im Controller-Container aus: Der Job eines `ansible`-Formulars oder eines Workflows geht an einen [Runner](../../runners.html) vom Typ AnsibleForms. Dieser Runner ist der Runner, ein eigenes Produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), in Go geschrieben. Er tritt dem Controller bei und führt die Playbooks und Workflows aus, die der Controller ihm übergibt, jeden in einem neuen, eigenen Container auf Docker, Podman oder Kubernetes, der nach dem Ende des Jobs entfernt wird. Der Container führt das Image einer [Ausführungsumgebung](../../runtime-environments.html) aus.
+AnsibleForms führt kein Playbook im Controller-Container aus: Der Job eines `ansible`-Formulars oder eines Workflows geht an einen [Runner](../../runners.html) vom Typ AnsibleForms. Dieser Runner ist ein eigenes Produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner). Er tritt dem Controller bei und führt die Playbooks und Workflows aus, die der Controller ihm übergibt, jeden in einem neuen, eigenen Container auf Docker, Podman oder Kubernetes, der nach dem Ende des Jobs entfernt wird. Der Container führt das Image einer [Ausführungsumgebung](../../runtime-environments.html) aus.
 
 Er spricht mit dem Controller über einen WebSocket und hält keine Datenbank-Anmeldedaten ([`RTE_MODE`](settings.html#the-controller) `outbound` oder `inbound`, siehe [Modi](../modes.html)). Der veraltete Datenbankmodus bleibt bis 8.0 beim [Node-Runner](../run.html): Ein Runner, der noch im Datenbankmodus läuft, wechselt zuerst in einen Socket-Modus, wie [Datenbank (veraltet)](../modes.html#database-deprecated) zeigt.
 
@@ -51,7 +51,7 @@ Der Runner ist ein langlebiger Container oder Dienst, den Sie selbst betreiben, 
 |---|---|
 | [Docker Compose](../../installation/docker-compose.html) | Der Dienst `rte` von `docker-compose.yml`, neben `app` und `mysqldb`. Sein Config-Seed deklariert ihn als Standard-Runner `rte`, eingehend, unter `http://rte:8000` |
 | [Helm-Chart](../../installation/kubernetes.html) | Kubernetes, im Pod des Controllers (`containers.rte`). Der Controller wählt sich unter `127.0.0.1` ein, eingehend, und der Seed des Charts deklariert ihn als Standard-Runner (siehe [Kubernetes](kubernetes.html#with-helm)) |
-| [Das Installationsprogramm](../../installation/installer.html) | Docker Compose oder das Helm-Chart wie oben, oder ein eigener Runner auf einem Server, der um Beitritt bittet und auf die Freigabe eines Admins wartet |
+| [Der Installer](../../installation/installer.html) | Docker Compose oder das Helm-Chart wie oben, oder ein eigener Runner auf einem Server, der um Beitritt bittet und auf die Freigabe eines Admins wartet |
 | `docker run` oder `podman run` | Sie, wie [Docker und Podman](docker.html) zeigt, auf einem beliebigen Host, der den Controller erreicht oder den der Controller erreicht |
 
 Die Container-Engine gehört Ihnen: Docker oder Podman auf dem Host oder Ihr Kubernetes-Cluster, von Ihnen installiert und aktuell gehalten. Der Controller spricht nie mit ihr: Nur der Runner tut das, über den Socket der Engine oder die Kubernetes-API, um die Container seiner Jobs zu starten.
@@ -67,13 +67,13 @@ Der Controller übergibt jeden Job einem seiner Runner, mit den Dateien des Play
 3. **Die Ausgabe** : Die Ausgabe, die Ereignisse und das Ende des Jobs kommen als nummerierte Zeilen zurück, die der Runner als Logs des Containers liest und mit maskierten Geheimnissen an den Controller sendet
 4. **Das Ende** : Der Container wird nach dem Ende des Jobs entfernt. Ein Abbruch stoppt den Container
 
-Zwischen dem Runner und seinen Jobs wird nichts im Netz oder auf einer Platte geteilt. Ein neu gestarteter Runner findet die Container seiner Jobs und liest dort weiter, wo er aufgehört hat, und was der Controller noch nicht gespeichert hat, wird nach einer Neuverbindung erneut gesendet.
+Zwischen dem Runner und seinen Jobs wird nichts im Netz oder auf einer Platte geteilt. Ein neu gestarteter Runner mit demselben Hostnamen findet die Container seiner Jobs und liest dort weiter, wo er aufgehört hat (siehe [Wenn ein Runner anhält oder ausfällt](../several.html#when-a-runner-stops-or-dies)), und was der Controller noch nicht gespeichert hat, wird nach einer Neuverbindung erneut gesendet.
 
 ---
 
 ## Pausieren und fortsetzen
 
-Ab Runner 7.10.0 lässt sich ein Playbook-Job auf Docker, Podman und Kubernetes pausieren und fortsetzen, wie beim Node-Runner. Eine Pause lässt das Playbook die laufende Aufgabe beenden und hält es vor der nächsten an, mit lebendem Prozess, bis ein Fortsetzen es weiterlaufen lässt. Der Runner behält seine Pausen über einen Neustart, und ein Playbook, dessen Container ein Neustart verloren hat, wird bei seiner ersten unvollendeten Aufgabe fortgesetzt.
+Ab Runner 7.10.0 lässt sich ein Playbook-Job auf Docker, Podman und Kubernetes pausieren und fortsetzen, wie beim Node-Runner. Eine Pause lässt das Playbook die laufende Aufgabe beenden und hält es vor der nächsten an, mit lebendem Prozess, bis ein Fortsetzen es weiterlaufen lässt. Der Runner behält seine Pausen über einen Neustart, und ein Playbook, das [Checkpoints](../../jobs/pausing.html#resuming-after-a-runner-restart) aufbewahrt hat und dessen Container bei einem Neustart verloren ging, wird pausiert: Ein Fortsetzen startet es bei seiner ersten unvollendeten Aufgabe erneut.
 
 Eine Pause erreicht nicht jeden Job:
 
@@ -101,7 +101,7 @@ Zwei Einstellungen prägen einen Runner: wie er den Controller trifft und was di
 
 Ohne `RTE_ENGINE` wählt er `kubernetes`, wenn er in einem Pod läuft, sonst `docker`.
 
-Ein Runner bittet um Beitritt und wartet auf die Freigabe eines Admins, oder ein [Beitrittstoken](../../runners/list.html#join-tokens) gibt ihn sofort frei (siehe [Um Beitritt bitten](../../runners/list.html#asking-to-join)).
+Ein Runner bittet um Beitritt und wartet auf die Freigabe eines Admins, oder ein [Beitritts-Token](../../runners/list.html#join-tokens) gibt ihn sofort frei (siehe [Um Beitritt bitten](../../runners/list.html#asking-to-join)).
 
 ---
 
@@ -117,7 +117,7 @@ Der Runner führt Code aus, den Formularautoren geschrieben haben, daher ist er 
 
 * **Nur sein Token** : Der Runner hält keine Datenbank-Anmeldedaten und kein `ENCRYPTION_SECRET`. Er nimmt keinen Aufruf an außer dem Socket des Controllers, mit seinem Token, und hat keine Benutzer, keine Anmeldung und keine Webseiten. Über den Socket kann er nur die Jobs ausführen, die der Controller ihm sendet, über sie berichten und nach ihren Dateien fragen: Er kann keinen Job anlegen, keinen anderen Job lesen und keine Anmeldedaten herausgeben
 * **Versiegelte Geheimnisse** : Der Runner liest nie die Tabelle der Anmeldedaten oder einen Secret Store. Er erhält die Geheimnisse der Jobs, die er ausführt, versiegelt nur für sein Token und diese Job-ID, sodass sich ein Bündel für einen anderen Runner oder einen anderen Job nicht öffnen lässt, und ein geändertes Byte wird abgewiesen
-* **Eine geprüfte Verbindung** : Ausgehend prüft der Runner das Zertifikat des Controllers. Eingehend über HTTPS pinnt der Controller beim Beitritt das eigene Zertifikat des Runners und wählt sich nur ein, wenn er dieses vorlegt (siehe [Modi](../modes.html#inbound)). Ein eingehender Runner über einfaches HTTP gehört in ein privates Netz, wie das des Docker Compose-Projekts
+* **Eine geprüfte Verbindung** : Ausgehend prüft der Runner das Zertifikat des Controllers. Eingehend über HTTPS pinnt der Controller beim Beitritt das eigene Zertifikat des Runners und wählt sich nur ein, wenn er dieses vorlegt (siehe [Modi](../modes.html#inbound)). Ein eingehender Runner über einfaches HTTP gehört in ein privates Netz, wie das des Docker-Compose-Projekts
 * **Keine Templates von Benutzern** : {% raw %}Ein Formularwert, der `{{`, `{%` oder `{#` enthält, erreicht das Playbook als unsicherer String,{% endraw %} den Ansible nie als Template auswertet, es sei denn, das Formular setzt `allowJinjaInExtravars`, und keine Shell führt je die Befehlszeile aus
 * **Nicht root** : Der Runner und seine Jobs laufen als uid 1000, sodass ein Playbook tun kann, was dieser Benutzer in seinem Container kann, und nicht mehr
 
@@ -129,7 +129,7 @@ Behandeln Sie seinen Container, den Engine-Socket, den er hält, seine Images un
 
 Für den Controller sind beide Runner vom Typ AnsibleForms, und ein Controller kann von beiden welche haben.
 
-| | Node-Runner | Runner |
+|  | Node-Runner | AnsibleForms-Runner |
 |---|---|---|
 | Geschrieben in | Node.js, der Controller mit `AF_ROLE=rte` | Go, eine statische Binärdatei |
 | Modi | `outbound`, `inbound` und `database` (veraltet) | `outbound` und `inbound` |

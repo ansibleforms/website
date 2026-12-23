@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Jobacties
-parent: Jobs
-nav_order: 3
-translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
+title: "Jobacties"
+parent: "Jobs"
+nav_order: 4
+translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
 ---
 
 # Jobacties
@@ -19,7 +19,7 @@ Een job starten, afbreken, herstarten, goedkeuren of afwijzen, en verwijderen
 
 ## Een job starten
 
-Elke job begint bij een formulier. Open het vanaf de pagina **Formulieren**, vul de velden in en druk op **Verzenden**:
+Elke job begint bij een formulier. Open het vanaf de pagina **Formulieren**, vul de velden in en druk op **Verzenden** (stap voor stap op [Een formulier starten](../launching-a-form.html)):
 
 1. Het formulier wordt in de browser gevalideerd, en de veldwaarden worden naar de server gestuurd.
 2. De server maakt de job aan en geeft zijn nummer terug; de [`onSubmit`](../forms/job-status-action.html)-acties van het formulier worden uitgevoerd.
@@ -35,9 +35,9 @@ Een formulier wordt getoond, en kan worden gestart, voor gebruikers die een van 
 
 De balk boven de velden biedt een paar hulpmiddelen, elk alleen zichtbaar als je rol het toestaat:
 
-| Knop | Wat het doet | Roloptie |
+| Knop | Wat het doet | Rolinstelling |
 |---|---|---|
-| **Toon extravars** | Toont vooraf de extravars die de job krijgt, terwijl je de velden invult | `showExtraVars` |
+| **Toon extravars** | Toont vooraf de extravars die de job krijgt, terwijl je de velden invult | `showExtravars` |
 | **verbose** | Voert de job uit in verbose-modus | `allowVerboseMode` |
 | **Laden uit opslag** | Vult de velden vanuit een [opgeslagen job](stored-jobs.html) | `allowStoredJobs` |
 | **Formulier herladen** | Laadt het formulier opnieuw, met de standaardwaarden | geen |
@@ -88,19 +88,19 @@ Een formulier kan ook een job starten zonder dat iemand op **Verzenden** drukt:
 | Later uitvoeren of een cron-schema | **Later uitvoeren (eenmalig)** of **Schedule (terugkerend)** naast **Verzenden** | [Planningen](schedules.html) |
 | Een script of een pipeline | `POST /api/v2/job` met een API-token | [Jobs in de REST API](../api/jobs.html) |
 | Een AI-agent | De tool `launch_job` van de MCP-server | [MCP-tools](../mcp/tools.html) |
-| Een gesprek | De chatassistent vult het formulier in en start het | [Chatassistent](../chat/) |
+| Een gesprek | De chatassistent vult het formulier in en start het | [Chat-assistent](../chat/) |
 | Een eerdere job | **Herstarten**, hieronder | [Een job herstarten](#relaunch-a-job) |
 
 ---
 
 ## Een job afbreken
 
-**Afbreken** in het menu van de rij (⋮) in de lijst, of **Job afbreken** op de pagina van de job, stopt een job met status `running`. Na je bevestiging markeert AnsibleForms de job om af te breken:
+**Afbreken** in het menu van de rij (⋮) in de lijst, of **Job afbreken** op de pagina van de job, stopt een job met status `running` of `paused`. Na je bevestiging markeert AnsibleForms de job om af te breken:
 
-* **`ansible`**: de [Runner](../rte/runner/) stopt de container van de job, de Node-runner het playbookproces met zijn forks, en de job eindigt als `aborted` (`Playbook was aborted by the operator`). Een job die nog op een runner wacht, wordt afgebroken voordat hij start.
+* **Een playbook**: de [AnsibleForms-runner](../rte/runner/) stopt de container van de job, de Node-runner het playbookproces met zijn forks, en de job eindigt als `aborted` (`Playbook was aborted by the operator`). Een job die nog op een runner wacht, wordt afgebroken voordat hij start.
 * **Een sjabloonjob** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms vraagt de runner de job te annuleren of te stoppen, en de job eindigt als `aborted`. Weigert de runner, dan toont de uitvoer `Abort request denied`, gevolgd door `reverting abort request`, en blijft de job draaien. Een Jenkins-build die nog in de wachtrij staat, wordt eruit gehaald.
 * **`workflow`**: de lopende jobs van knooppunten worden afgebroken en er start niets meer (zie [Een workflow uitvoeren](../workflows/running.html#abort)).
-* **`multistep`**: de stappen die nog niet zijn begonnen, worden overgeslagen (`skipping: [Abort is requested]`), en de hoofdjob eindigt als `aborted`. Een stap die al draait, is een eigen job: open hem en breek hem af om ook die te stoppen.
+* **`multistep`**: de stap die draait, wordt ook afgebroken, de stappen die nog niet zijn gestart worden overgeslagen (`skipping: [Abort is requested]`), en de hoofdjob eindigt als `aborted`.
 
 Je kunt je eigen jobs afbreken; een admin, of vanaf 7.3.0 een gebruiker van wie de rol `manageAllJobs` instelt, kan elke job afbreken. Met `showAllJobLogs` kan een gebruiker de jobs van andere gebruikers zien, niet afbreken.
 
@@ -108,15 +108,17 @@ Je kunt je eigen jobs afbreken; een admin, of vanaf 7.3.0 een gebruiker van wie 
 
 ## Een job herstarten
 
-**Herstarten** in het menu van de rij (⋮) in de lijst, of **Job herstarten** op de pagina van de job, start een nieuwe job vanuit een afgeronde job. Het wordt aangeboden bij elke job die niet `running` is en niet op goedkeuring wacht, aan gebruikers van wie de rol de roloptie `allowJobRelaunch` instelt. Op de pagina van de job is **Job herstarten** een gewone knop, of een gesplitste knop met een pijltje zoals **Verzenden** van het formulier, als de job een tweede keuze biedt: [op zijn mislukte hosts](#relaunch-on-the-failed-hosts) of [vanaf zijn mislukte knooppunt](#relaunch-from-the-failed-node). Het hoofddeel is altijd de volledige herstart, en het menu van de rij in de lijst biedt alleen de volledige herstart.
+**Herstarten** in het menu van de rij (⋮) in de lijst, of **Job herstarten** op de pagina van de job, start een nieuwe job vanuit een afgeronde job. Het wordt aangeboden bij elke job die niet `running` of `paused` is en niet op goedkeuring wacht, aan gebruikers van wie de rol de rolinstelling `allowJobRelaunch` instelt. Op de pagina van de job is **Job herstarten** een gewone knop, of een gesplitste knop met een pijltje zoals **Verzenden** van het formulier, als de job een tweede keuze biedt: [op zijn mislukte hosts](#relaunch-on-the-failed-hosts) of [vanaf zijn mislukte knooppunt](#relaunch-from-the-failed-node). Het hoofddeel is altijd de volledige herstart, en het menu van de rij in de lijst biedt alleen de volledige herstart.
 
 De dialoog biedt:
 
 * **Herstarten**: voert de job opnieuw uit met de waarden waarmee hij draaide, als een nieuwe job op jouw naam.
-* **Uitgebreide modus**: herstart in verbose-modus; getoond met de roloptie `allowVerboseMode`.
+* **Uitgebreide modus**: herstart in verbose-modus; getoond met de rolinstelling `allowVerboseMode`.
 * **Waarden bewerken voor herstarten**, en daarna **Bewerken & herstarten**: opent het formulier vooraf ingevuld met de waarden van de job, zodat je ze kunt wijzigen voordat je verzendt.
 
-Een herstart vereist ook dat het formulier het toestaat (`allowRelaunch`, standaard true) en dat de job **van jou** is, tenzij je admin bent of, vanaf 7.3.0, `manageAllJobs` hebt; `showAllJobLogs`, waarmee je tot en met 7.2 elke job kon herstarten, kan dat niet meer. Hoe een herstart tegen de regels van het formulier wordt gecontroleerd, en waarom een formulier met een wachtwoordveld hem kan weigeren, staat beschreven in [Opnieuw starten](../launch-validation/relaunching.html).
+De build van een uitvoeringsomgeving start je alleen opnieuw vanaf de pagina van zijn job, en vereist in plaats daarvan de rolinstelling `allowRteBuild`.
+
+Een herstart vereist ook dat het formulier het toestaat (`allowRelaunch`, standaard true) en dat de job **van jou** is, tenzij je admin bent of, vanaf 7.3.0, `manageAllJobs` hebt; `showAllJobLogs`, waarmee je tot en met 7.2 elke job kon herstarten, kan dat niet meer. Vanaf 7.12.0 is de knop grijs als het formulier het niet toestaat, of als het weg is of niet voor jou beschikbaar is, en zegt hij dat bij aanwijzen. Hoe een herstart tegen de regels van het formulier wordt gecontroleerd, en waarom een formulier met een wachtwoordveld hem kan weigeren, staat beschreven in [Opnieuw starten](../launch-validation/relaunching.html).
 
 ### Herstarten op de mislukte hosts
 
@@ -136,7 +138,7 @@ De herstart is een nieuwe job met dezelfde waarden als de job waar hij vandaan k
 * **Hosts**: alleen de mislukte hosts, binnen de eigen limit van de job; een herstart van een herstart blijft binnen de hosts van de vorige.
 * **Controles**: dezelfde goedkeuring, launch-validatie en rechten als de volledige herstart.
 * **Dialoog**: hij toont de hosts voordat je bevestigt, zonder **Waarden bewerken voor herstarten**.
-* **Pagina van de job**: **herstart van #N**, met *mislukte hosts* ernaast, linkt naar de job; het gegeven **hosts** van een playbook toont de hosts.
+* **Jobpagina**: **herstart van** linkt naar de job, **opnieuw vanaf** toont **Mislukte hosts**, en **opnieuw uitgevoerde hosts** telt ze; wijs het aan om hun namen te lezen.
 * **Uitvoer**: die begint met een regel zoals `ok: [Re-run of job 42 on its 2 failed host(s): web07, web19]`.
 
 Een mislukte host waarvan Ansible de naam als patroon zou lezen, met bijvoorbeeld een `*`, een `~` of een `[`, blijft buiten de herstart, en de uitvoer meldt dat in een `[WARNING]`-regel. Op een AnsibleForms-runner bereiken de hosts `ansible-playbook` als limitbestand, één host per regel, zodat een hostnaam met een komma of een dubbele punt één host blijft.
@@ -154,20 +156,20 @@ Het pijltje van **Job herstarten** biedt dan **Vanaf het eerste knooppunt**, de 
 | Een AWX- of AAP-workflowjob | Niet aangeboden: alleen de volledige herstart |
 | Een [multistep](../forms/multistep.html)-job (verouderd) | Niet aangeboden: alleen de volledige herstart |
 
-De nieuwe job doorloopt dezelfde goedkeuring, launch-validatie en rechten als de volledige herstart, en zijn pagina toont **herstart van #N** met *mislukt knooppunt* ernaast. Wanneer een AnsibleForms-workflow het aanbiedt, en wat wordt overgenomen, staat beschreven in [Een workflow uitvoeren](../workflows/running.html#relaunch-from-the-failed-node).
+De nieuwe job doorloopt dezelfde goedkeuring, launch-validatie en rechten als de volledige herstart, en zijn pagina toont de job waarvan hij een **herstart van** is, **Mislukte node** als **opnieuw vanaf**, en zijn **wachtende nodes**. Wanneer een AnsibleForms-workflow het aanbiedt, en wat wordt overgenomen, staat beschreven in [Een workflow uitvoeren](../workflows/running.html#relaunch-from-the-failed-node).
 
 ### Herstarten met vooraf ingevulde gegevens
 
 **Bewerken & herstarten** opent het formulier met de URL-parameter `prefillJobId`, die je ook in een eigen link kunt gebruiken:
 
 ```text
-https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
+https://af.example.com/form/new-virtual-machine?prefillJobId=61
 ```
 
 Het formulier laadt de veldwaarden die bij job `61` zijn opgeslagen, en toont `Formulier vooraf ingevuld met de gegevens van de vorige job #61`. Verzenden start een nieuwe job, gecontroleerd zoals elke andere start. Het vooraf invullen volgt dezelfde regels als een herstart:
 
 * **Wachtwoordvelden worden nooit opgeslagen**, dus ze worden nooit vooraf ingevuld: voer ze opnieuw in. Constanten worden ook niet opgeslagen.
-* De roloptie `allowJobRelaunch` is vereist, en de job moet van jou zijn (of je bent admin of hebt `manageAllJobs`).
+* De rolinstelling `allowJobRelaunch` is vereist, en de job moet van jou zijn (of je bent admin of hebt `manageAllJobs`).
 * Een formulier met `allowRelaunch: false` kan niet worden herstart of vooraf ingevuld:
 
 ```yaml
@@ -187,17 +189,19 @@ No saved form data found for job <id>. This job may have been created before the
 
 ## Een job goedkeuren of afwijzen
 
-Een job met een [goedkeuringspunt](../forms/approval.html) stopt in status `approve` en wacht. Hij staat op de pagina Jobs van zijn goedkeurders, de gebruikers met een van de rollen van de goedkeuring, zodat zij hem kunnen vinden; vanaf 7.3.0 zien andere gebruikers hem niet meer. **Goedkeuring beoordelen** wordt aangeboden aan admins en aan gebruikers met een van de rollen van de goedkeuring: een klik op de rij van de job, **Goedkeuring beoordelen** in het menu van de rij, of de knop **Goedkeuring beoordelen** op de pagina van de job. De dialoog toont het bericht van de goedkeuring, met de waarden van de job ingevuld (of een algemene regel als er geen bericht is), en het formulier, de job-id, wie hem startte en wanneer, met een link naar de job; **Afwijzen** en **Goedkeuren** beantwoorden hem:
+Een job met een [goedkeuringspunt](../forms/approval.html) stopt met status `approve` en wacht. Vanaf 7.3.0 hebben alleen wie hem startte, zijn goedkeurders en de gebruikers die elke job mogen zien, hem in hun lijst.
 
-* **Goedkeuren**: de job gaat verder en zijn status wordt weer `running`.
-* **Afwijzen**: de job eindigt als `rejected`, en zijn uitvoer vermeldt `rejected by <username>`.
+**Goedkeuring beoordelen** beantwoordt haar: klik op de rij van de job, gebruik het rijmenu, of de knop op de pagina van de job. Het wordt aangeboden aan admins en aan de goedkeurders van de job: de rollen die de goedkeuring noemt en, vanaf 7.12.0, haar groepen, haar gebruikers en hun [gedelegeerden](../profile/approvals/delegating.html). Het dialoogvenster toont het bericht van de goedkeuring met de waarden van de job ingevuld, het formulier, de job-ID, wie hem startte en wanneer, en als ze van toepassing zijn, de goedkeuringen tot nu toe en wanneer ze verloopt.
+
+* **Goedkeuren**: de job gaat verder en zijn status wordt weer `running`, tenzij hij nog andere goedkeurders nodig heeft of een volgende fase heeft.
+* **Afwijzen**: de job eindigt als `rejected`, en zijn uitvoer vermeldt `rejected by <username>`. In een [workflow](../workflows/running.html#approvals) mislukt alleen het goedkeuringsknooppunt, en gaat de workflow verder.
+
+Vanaf 7.12.0 kun je een opmerking toevoegen, en antwoorden vanuit Slack of vanuit een bericht in Teams, Telegram of je mail: zie [Een goedkeuring beantwoorden](../profile/approvals/answering.html), waar ook staat wie zijn eigen job niet mag goedkeuren.
 
 Een job die op goedkeuring wacht, kan vanaf de pagina Jobs niet worden herstart of verwijderd; keur hem eerst goed of wijs hem af.
-
-Vanaf 7.3.0 kan de gebruiker die een job startte hem niet goedkeuren, zodat er altijd een tweede persoon naar kijkt, al kan hij hem nog wel afwijzen om hem in te trekken. Een admin kan altijd goedkeuren, ook zijn eigen jobs. Een formulier waarvan het goedkeuringspunt [`allowSelf: true`](../forms/approval.html#approving-your-own-job) instelt, laat degene die het startte zijn eigen job ook goedkeuren.
 
 ---
 
 ## Een job verwijderen
 
-**Verwijderen** in het menu van de rij (⋮) in de lijst, of **Job verwijderen** op de pagina van de job, verwijdert na je bevestiging een job met zijn uitvoer. Een multistep-job verwijderen verwijdert ook zijn stappen. Om meerdere jobs tegelijk te verwijderen, vink je ze aan in de eerste kolom van de lijst en klik je op **Verwijderen (n)** erboven. Je kunt je eigen jobs verwijderen. Admins en, vanaf 7.3.0, gebruikers met de roloptie `manageAllJobs` kunnen elke job verwijderen; met `showAllJobLogs` kan dat niet meer. Een rol die `allowJobDeletion: false` instelt, verwijdert helemaal geen jobs, ook niet de eigen, zodat de jobgeschiedenis volledig blijft. Op de pagina van de job is de knop verborgen terwijl de job draait of wordt afgebroken (behalve voor admins en `manageAllJobs`) en terwijl hij op goedkeuring wacht; in de lijst zijn het menu-item en het selectievakje grijs voor een job die je niet kunt verwijderen.
+**Verwijderen** in het menu van de rij (⋮) in de lijst, of **Job verwijderen** op de pagina van de job, verwijdert na je bevestiging een job met zijn uitvoer. Een multistep-job verwijderen verwijdert ook zijn stappen. Om meerdere jobs tegelijk te verwijderen, vink je ze aan in de eerste kolom van de lijst en klik je op **Verwijderen (n)** erboven. Je kunt je eigen jobs verwijderen. Admins en, vanaf 7.3.0, gebruikers met de rolinstelling `manageAllJobs` kunnen elke job verwijderen; met `showAllJobLogs` kan dat niet meer. Een rol die `allowJobDeletion: false` instelt, verwijdert helemaal geen jobs, ook niet de eigen, zodat de jobgeschiedenis volledig blijft. Op de pagina van de job is de knop verborgen terwijl de job draait of wordt afgebroken (behalve voor admins en `manageAllJobs`) en terwijl hij op goedkeuring wacht; in de lijst zijn het menu-item en het selectievakje grijs voor een job die je niet kunt verwijderen.

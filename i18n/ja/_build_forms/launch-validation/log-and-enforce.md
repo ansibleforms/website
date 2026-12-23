@@ -1,9 +1,9 @@
 ---
 layout: default
-title: log と enforce
-parent: 起動時の検証
+title: "log と enforce"
+parent: "起動時の検証"
 nav_order: 2
-translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
+translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 ---
 
 # log と enforce
@@ -24,14 +24,14 @@ translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
 - 起動が **拒否されるはず** の場合。理由 (フィールド名とルールの種類だけで、値は含まれません) とともに記録されます。
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - クライアントが送信した extravars が、サーバーが作成するものと **異なる** 場合。異なる最上位のキーとともに記録されます。
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 

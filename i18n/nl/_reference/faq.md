@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "FAQ"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # Veelgestelde vragen
@@ -28,7 +28,7 @@ Om meerdere replica's achter een load balancer te draaien, splits je het proces 
 - een `worker` voert het achtergrondwerk uit: het schema en de upgrades ervan, de config seed, de planningen, de nachtelijke back-up, de synchronisatie van repositories en de opruimtaken. Er werkt één worker tegelijk, met een vergrendeling in de database; een tweede wacht en neemt het over als de eerste stopt
 - `rte` start de verouderde [Node-runner](rte/run.html); de [AnsibleForms-runner](rte/runner/) is een eigen image
 
-De controller-nodes en de worker delen de database, het persistente volume en `ENCRYPTION_SECRET`. Een runner in een socketmodus (uitgaand of inkomend, zie [Modi](rte/modes.html)) heeft de database noch `ENCRYPTION_SECRET` nodig. De chat-assistent heeft sticky sessions nodig, en elke node houdt zijn eigen log bij. Zie [Schalen](production/scaling.html) en de opzet in [scale](https://github.com/ansibleforms/docker/tree/main/scale).
+De controller-nodes en de worker delen de database, het persistente volume en `ENCRYPTION_SECRET`. Een runner in een socketmodus (uitgaand of inkomend, zie [Modi](rte/modes.html)) heeft de database noch `ENCRYPTION_SECRET` nodig. De chatassistent heeft sticky sessions nodig, en elke node houdt zijn eigen log bij. Zie [Schalen](production/scaling.html) en de opzet in [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
 ### Formulieren beheren over meerdere repositories
 
@@ -36,7 +36,7 @@ Formulieren uit elke Git-repository met het gebruikstype **Formulieren** worden 
 
 ### Over repositories
 
-AnsibleForms clonet en pullt Git-repositories onder het pad voor repositories (`REPO_PATH`), beheerd onder **Instellingen > Repositories**. De gebruikstypen van een repository bepalen wat hij bevat: formulieren, playbooks, rollen, inloggegevens en elke andere instelling die in git wordt bewaard. Zie [Git-repositories](repositories/).
+AnsibleForms clonet en pullt Git-repositories onder het pad voor repositories (`REPO_PATH`), beheerd onder **Instellingen > Verbindingen > Repositories**. De gebruikstypen van een repository bepalen wat ze bevat: formulieren, playbooks, rollen, referenties en elke andere instelling die in git wordt bewaard. Zie [Git-repositories](repositories/).
 
 ### VS Code-validatie voor formulierbestanden
 
@@ -70,7 +70,7 @@ VS Code markeert onbekende eigenschappen, ontbrekende verplichte velden en onjui
 
 ### Een job opnieuw starten met vooraf ingevulde gegevens
 
-De knop voor opnieuw starten opent het formulier, vooraf ingevuld met de waarden van de eerdere job; wachtwoordvelden worden nooit opgeslagen. Daarvoor is de rol-optie `allowJobRelaunch` nodig, en een formulier kan het uitschakelen met `allowRelaunch: false`. Zie [Een job opnieuw starten](jobs/actions.html#relaunch-a-job).
+De knop voor opnieuw starten opent het formulier, vooraf ingevuld met de waarden van de eerdere job; wachtwoordvelden worden nooit opgeslagen. Daarvoor is de rolinstelling `allowJobRelaunch` nodig, en een formulier kan het uitschakelen met `allowRelaunch: false`. Zie [Een job herstarten](jobs/actions.html#relaunch-a-job).
 
 ### Logbestand van een job
 
@@ -110,10 +110,10 @@ Geef deze variabele door aan elke rol of custom module die voortgang naar het be
 
 De runner verwijdert het bestand zodra het playbook eindigt en de laatste inhoud bij de job is opgeslagen.
 
-**ANSI-kleurcodes worden ondersteund.**  
+**ANSI-kleurcodes worden ondersteund.**
 Standaard ANSI-escapecodes (bijvoorbeeld `\033[92m` voor groen en `\033[91m` voor rood) in je logberichten worden in de UI als kleuren weergegeven, zodat je succes, waarschuwingen en fouten in één oogopslag onderscheidt.
 
-**Typisch gebruik:**  
+**Typisch gebruik:**
 Een custom Python-module voor Ansible die een lange reeks API-aanroepen of gegevensbewerkingen uitvoert (bijvoorbeeld een SnapMirror DR-workflow) kan per stap één regel aan het logbestand toevoegen. Een operator die de job in AnsibleForms volgt, ziet dan live voortgang in de sectie Logbestand terwijl de jobpagina de job volgt.
 
 ### AnsibleForms-informatie
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 Maak trapsgewijze keuzelijsten.
 
-Velden van het type `enum` (keuzelijsten) kunnen placeholders bevatten in hun eigenschap `query` of `expression`, in de vorm `$(another_field)` of `$(another_field[0].name)`.  
-Zodra het veld waarnaar wordt verwezen verandert, wordt het verwijzende veld opnieuw geëvalueerd, wat dynamische, trapsgewijze keuzelijsten oplevert.  
+Velden van het type `enum` (keuzelijsten) kunnen placeholders bevatten in hun eigenschap `query` of `expression`, in de vorm `$(another_field)` of `$(another_field[0].name)`.
+Zodra het veld waarnaar wordt verwezen verandert, wordt het verwijzende veld opnieuw geëvalueerd, wat dynamische, trapsgewijze keuzelijsten oplevert.
 De webapplicatie aan de clientkant evalueert velden elke 100 ms opnieuw; met de huidige processors en de Chromium-engine levert dat een naadloze ervaring op.
 
 {: .note }
-> Een verwijzing naar een ander enum-veld geeft de geselecteerde waarden terug, **niet** de volledige keuzelijst. Gebruik de eigenschap `placeholderColumn` of puntnotatie zoals `$(city.name)`.  
+> Een verwijzing naar een ander enum-veld geeft de geselecteerde waarden terug, **niet** de volledige keuzelijst. Gebruik de eigenschap `placeholderColumn` of puntnotatie zoals `$(city.name)`.
 > **Nieuw in v4.0.20**: als je placeholderColumn op "*" zet, wordt het hele record uitgevoerd in plaats van één kolom.
 
 De voorbeelden bevragen `CONN1`, een [database](databases.html) uit Verbindingen > Databases (vanaf 7.5.0) of een referentie van het type database.
@@ -242,8 +242,8 @@ De voorbeelden bevragen `CONN1`, een [database](databases.html) uit Verbindingen
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -260,14 +260,14 @@ De voorbeelden bevragen `CONN1`, een [database](databases.html) uit Verbindingen
 
 Verwijs naar de waarde van een ander veld.
 
-Placeholders zijn verwijzingen naar andere velden in het formulier.  
-Een placeholder heeft altijd de vorm `$(reference)`, en zowel expressies als queries kunnen placeholders bevatten.  
-Een placeholder die naar een eenvoudig veld (text, number, password) wijst, bevat de waarde van dat veld.  
-Een placeholder die naar een enum-veld op basis van objecten wijst, moet ofwel de eigenschap `placeholderColumn` gebruiken of puntnotatie zoals `$(city.name)`.  
+Placeholders zijn verwijzingen naar andere velden in het formulier.
+Een placeholder heeft altijd de vorm `$(reference)`, en zowel expressies als queries kunnen placeholders bevatten.
+Een placeholder die naar een eenvoudig veld (text, number, password) wijst, bevat de waarde van dat veld.
+Een placeholder die naar een enum-veld op basis van objecten wijst, moet ofwel de eigenschap `placeholderColumn` gebruiken of puntnotatie zoals `$(city.name)`.
 Een placeholder die naar een expressieveld wijst, geeft het volledige object terug, of je gebruikt een geavanceerde, JavaScript-achtige verwijzing zoals `$(myarray[0].name)`.
 
 {: .important }
-> De placeholder wordt vervangen **voordat** de expressie wordt geëvalueerd. Verwacht je een string als resultaat, dan moet je hem tussen aanhalingstekens zetten.  
+> De placeholder wordt vervangen **voordat** de expressie wordt geëvalueerd. Verwacht je een string als resultaat, dan moet je hem tussen aanhalingstekens zetten.
 > **Nieuw in v4.0.20**: als je placeholderColumn op "*" zet, wordt het hele record uitgevoerd in plaats van één kolom.
 
 ```yaml
@@ -281,11 +281,11 @@ Een placeholder die naar een expressieveld wijst, geeft het volledige object ter
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ Voor een dynamische standaardwaarde op basis van een expressie verplaats je het 
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -409,10 +409,10 @@ Een **wizard** en een **workflow** werken allebei in stappen, maar ze werken op 
 | | [`workflow`](forms/workflow.html) (Workflow) | [`wizard`](forms/wizard.html) |
 |---|---|---|
 | **Laag** | Uitvoering | Formulier / UI |
-| **Wat het opsplitst** | De job in nodes die na elkaar, of naast elkaar, draaien | De invoer van één formulier in meerdere pagina's |
-| **Resultaat** | 1 workflowjob, met een job per node (elk met een eigen playbook of template) | Aan het eind draait 1 job |
+| **Wat het opsplitst** | De job in knooppunten die na elkaar, of naast elkaar, draaien | De invoer van één formulier in meerdere pagina's |
+| **Resultaat** | 1 workflowjob, met een job per knooppunt (elk met een eigen playbook of template) | Aan het eind draait 1 job |
 | **`type` van het formulier** | Moet `workflow` zijn | Werkt met elk formuliertype behalve `subform` |
-| **Gedefinieerd door** | Een [workflowbestand](workflows/file.html) van de designer (`workflow:`) | Een lijst met verwijzingen naar [subforms](forms/subform.html) (`wizard:`) |
+| **Gedefinieerd door** | Een [workflowbestand](workflows/file.html) van de designer (`workflow:`) | Een lijst met verwijzingen naar [subformulieren](forms/subform.html) (`wizard:`) |
 | **Gebruik het als** | "Doe A, dan B, dan C als aparte jobs" | "Mijn formulier heeft te veel velden voor één pagina" |
 
 **Belangrijkste les:** een workflow gaat over *wat er draait en in welke volgorde*; `wizard` gaat over *hoe de gebruiker het formulier invult*.
@@ -423,7 +423,7 @@ Een **wizard** en een **workflow** werken allebei in stappen, maar ze werken op 
 #### Alleen een workflow
 {: .no_toc }
 
-Een formulier met `type: workflow` voert een van de workflows van de designer uit. De gebruiker vult één pagina met velden in en drukt op Verzenden, en de workflow voert zijn nodes uit, elk met de waarden van het formulier als extra vars:
+Een formulier met `type: workflow` voert een van de workflows van de designer uit. De gebruiker vult één pagina met velden in en drukt op Verzenden, en de workflow voert zijn knooppunten uit, elk met de waarden van het formulier als extra vars:
 
 ```yaml
 - name: Provision host
@@ -473,7 +473,7 @@ Een alleen-lezen controlepagina wordt automatisch als laatste wizardpagina toege
 #### Gecombineerd (een wizard boven op een workflow)
 {: .no_toc }
 
-Een wizard kan boven op een workflowformulier worden gelegd. De gebruiker vult de wizardpagina's in en drukt op Verzenden, en **daarna** start de workflow. Door de `defaultModel` van een wizardstap te laten overeenkomen met de [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) van een node, kun je **één wizardpagina naar één node** sturen:
+Een wizard kan boven op een workflowformulier worden gelegd. De gebruiker vult de wizardpagina's in en drukt op Verzenden, en **daarna** start de workflow. Door de `defaultModel` van een wizardstap te laten overeenkomen met de [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) van een knooppunt kun je **één wizardpagina naar één knooppunt** sturen:
 
 ```yaml
 - name: Provision and verify host
@@ -542,7 +542,7 @@ Alleen de pagina die bij de gekozen `kind` hoort, wordt getoond. Stappen na een 
 #### `optional: true`: een zichtbare stap laten overslaan
 {: .no_toc }
 
-De stap wordt **altijd getoond** in de stappenbalk, maar de gebruiker kan op **Volgende** drukken zonder hem in te vullen, en **Verzenden** mag ook als de pagina nooit is bezocht of afgerond:
+De stap staat in de stappenbalk met een knop **Overslaan** naast **Volgende**. Een overgeslagen stap wordt niet gevalideerd en stuurt geen waarden mee; elke andere zichtbare stap moet met **Volgende** worden afgerond voordat **Verzenden** is toegestaan:
 
 ```yaml
 wizard:
@@ -553,7 +553,7 @@ wizard:
     optional: true
 ```
 
-De gebruiker kan de pagina Advanced openen, leeg laten, op Volgende drukken en direct doorgaan naar de controlepagina.
+De gebruiker kan op de pagina Advanced op **Overslaan** klikken en direct naar de controlepagina gaan, die de stap als overgeslagen toont. **Volgende** controleert de pagina nog steeds, dus daarvoor moeten de verplichte velden ingevuld zijn.
 
 {: .note }
 > `when:` regelt de *zichtbaarheid*; `optional:` regelt *of de pagina moet worden afgerond*. Combineer ze niet: om een pagina te laten verdwijnen, gebruik je `when:`; om haar zichtbaar maar overslaanbaar te houden, gebruik je `optional:`.
@@ -592,7 +592,7 @@ De `name` van een wizardstap (standaard de naam van zijn `subform`) is de namesp
       default: $(__parent__.basics.hostname).local
 ```
 
-Dit is hetzelfde `__parent__`-mechanisme dat subforms van `list` en `yaml` gebruiken; zie [Hoe gebruik ik gegevens van het bovenliggende formulier in een subform?](#how-do-i-access-parent-form-data-inside-a-subform).
+Dit is hetzelfde `__parent__`-mechanisme dat subformulieren van `list` en `yaml` gebruiken; zie [Hoe gebruik ik gegevens van het bovenliggende formulier in een subformulier?](#how-do-i-access-parent-form-data-inside-a-subform).
 
 ---
 
@@ -603,7 +603,7 @@ Dit is hetzelfde `__parent__`-mechanisme dat subforms van `list` en `yaml` gebru
 Geef referenties door.
 
 Referenties kunnen op verschillende manieren worden doorgegeven:
-* met de veldeigenschap `asCredential`  
+* met de veldeigenschap `asCredential`
 * met de formuliereigenschap `credentials` (sleutel-waardeparen)
 * met een extravar met de naam `__credentials__`
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -720,7 +720,7 @@ Sinds 7.3.0 controleren de REST-helpers het TLS-certificaat van het endpoint, zo
 
 Referenties kunnen hun gebruiker en wachtwoord uit HashiCorp Vault lezen, ingesteld als **secret store**. Zie [Secret stores](secret-stores). De omgevingsvariabelen `VAULT_*` van eerdere versies worden bij de eerste start van 7.x één keer geïmporteerd als de store `vault`.
 
-Voor secrets die alleen binnen één playbook worden gebruikt, kun je ook de lookup-plugin `community.hashi_vault` gebruiken, die rechtstreeks uit Vault leest en AnsibleForms omzeilt.
+Voor geheimen die alleen binnen één playbook worden gebruikt, kun je ook de lookup-plugin `community.hashi_vault` gebruiken, die rechtstreeks uit Vault leest en AnsibleForms omzeilt.
 
 ---
 
@@ -802,9 +802,9 @@ fields:
 
 Pas AnsibleForms aan.
 
-AnsibleForms is een webapplicatie. Als je het native in Node.js draait, kun je de bestanden ervan vervangen of wijzigen.  
-De aanbevolen aanpak is echter om het als Docker-image te draaien en volume- of bestandskoppelingen toe te voegen. De Docker Compose-projecten koppelen al mappen om de database, playbooks, logs, certificaten en SSH-sleutels persistent te houden, en je kunt meer koppelingen toevoegen. Een eigen logo upload je op de instellingenpagina **Logo**.  
-Het bestand `custom.js` bevat je eigen JavaScript-functies voor gebruik in expressies. De ingebouwde functies gebruiken het voorvoegsel `fn.` (bijvoorbeeld fn.fnRestBasic); eigen functies gebruiken het voorvoegsel `fnc.`.  
+AnsibleForms is een webapplicatie. Als je het native in Node.js draait, kun je de bestanden ervan vervangen of wijzigen.
+De aanbevolen aanpak is echter om het als Docker-image te draaien en volume- of bestandskoppelingen toe te voegen. De Docker Compose-projecten koppelen al mappen om de database, playbooks, logs, certificaten en SSH-sleutels persistent te houden, en je kunt meer koppelingen toevoegen. Een eigen logo upload je onder **Instellingen > Uiterlijk > Huisstijl**.
+Het bestand `custom.js` bevat je eigen JavaScript-functies voor gebruik in expressies. De ingebouwde functies gebruiken het voorvoegsel `fn.` (bijvoorbeeld fn.fnRestBasic); eigen functies gebruiken het voorvoegsel `fnc.`.
 Op dezelfde manier kun je eigen jq-definities toevoegen in het bestand `jq.custom.definitions`.
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 Schakel ytt in.
 
-Om ytt te gebruiken, zet je `USE_YTT=1`.  
+Om ytt te gebruiken, zet je `USE_YTT=1`.
 Zie https://carvel.dev/ytt/ voor meer informatie over ytt.
 
 {: .important }  
-> Deze functie is niet uitgebreid getest, en sinds ze als verbetering is toegevoegd, is er geen feedback over binnengekomen.  
+> Deze functie is niet uitgebreid getest, en sinds ze als verbetering is toegevoegd, is er geen feedback over binnengekomen.
 > Als je ytt gebruikt, moet je de designer uitschakelen: de designer zet de YAML-bestanden om naar tussenliggende JSON en laat daarbij de ytt-syntaxis (die uit YAML-commentaar bestaat) vallen.
 
-Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt. Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:  
+Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt. Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -882,9 +882,9 @@ constants:
 
 ## Toegangsbeheer
 
-### Hoe beperk ik wat gebruikers kunnen doen (rol-opties)?
+### Hoe beperk ik wat gebruikers kunnen doen (rolinstellingen)?
 
-Naast het beperken van welke formulieren een rol kan zien, schakelen de `options` van een rol UI-functies aan of uit voor de leden ervan. Zie [Rol-opties](repositories/roles.html#role-options) voor elke optie, de standaardwaarde en hoe opties over rollen heen worden gecombineerd.
+Naast het beperken van welke formulieren een rol kan zien, schakelen de `options` van een rol UI-functies aan of uit voor de leden ervan. Zie [Rolinstellingen](repositories/role-options.html) voor elke optie, de standaardwaarde en hoe opties over rollen heen worden gecombineerd.
 
 ### Hoe bouw ik eigen RBAC-logica in mijn playbooks of formulieren?
 
@@ -908,7 +908,7 @@ __ansibleforms__:
       # ...all resolved role options
 ```
 
-Je playbook of een custom Ansible-module kan `__ansibleforms__.user` dus direct gebruiken voor fijnmazige beslissingen, bijvoorbeeld om alleen bepaalde groepen de productie-inventory te laten wijzigen, of om een audittrail met de gebruikersnaam van de indiener te schrijven.
+Je playbook of een custom Ansible-module kan `__ansibleforms__.user` dus direct gebruiken voor fijnmazige beslissingen, bijvoorbeeld om alleen bepaalde groepen de productie-inventaris te laten wijzigen, of om een audittrail met de gebruikersnaam van de indiener te schrijven.
 
 In de **frontend** is hetzelfde object beschikbaar via het speciale veld `__user__`:
 
@@ -949,7 +949,7 @@ De identiteit van de gebruiker maakt patronen als de volgende mogelijk:
 
 ### Hoe plan ik een formulier om automatisch te draaien?
 
-Open de keuzelijst naast **Verzenden** en kies **Schedule (terugkerend)** of **Later uitvoeren (eenmalig)**; daarvoor zijn de rol-opties `allowScheduledJobs` (beheerdersniveau) en `allowPlannedJobs` nodig. Zie [Planningen](jobs/schedules.html).
+Open de keuzelijst naast **Verzenden** en kies **Schedule (terugkerend)** of **Later uitvoeren (eenmalig)**; daarvoor zijn de rolinstellingen `allowScheduledJobs` (beheerdersniveau) en `allowPlannedJobs` nodig. Zie [Planningen](jobs/schedules.html).
 
 ### Welke cron-expressies kan ik gebruiken?
 
@@ -981,7 +981,7 @@ Op de pagina **Planner** beschrijft de cron-editor de expressie en toont hij een
 
 ### Hoe sla ik formuliergegevens op en laad ik ze opnieuw zonder een job uit te voeren?
 
-Kies **Store** in de keuzelijst naast **Verzenden** om de veldwaarden op te slaan, en daarna **Laden uit opslag** om ze later terug te zetten. Wachtwoordvelden worden nooit opgeslagen. Daarvoor is de rol-optie `allowStoredJobs` nodig. Zie [Opgeslagen jobs](jobs/stored-jobs.html).
+Kies **Store** in de keuzelijst naast **Verzenden** om de veldwaarden op te slaan, en daarna **Laden uit opslag** om ze later terug te zetten. Wachtwoordvelden worden nooit opgeslagen. Daarvoor is de rolinstelling `allowStoredJobs` nodig. Zie [Opgeslagen jobs](jobs/stored-jobs.html).
 
 ---
 
@@ -989,15 +989,15 @@ Kies **Store** in de keuzelijst naast **Verzenden** om de veldwaarden op te slaa
 
 ### Hoe verzamel ik gestructureerde of herhaalde gegevens in een formulier?
 
-Gebruik velden `list` en `yaml` met subforms (6.2.0+).
+Gebruik velden `list` en `yaml` met subformulieren (6.2.0+).
 
 Om complexe gestructureerde gegevens te verzamelen, zoals een lijst met servers, een set netwerkinterfaces of één genest object, gebruik je het veldtype `list` of `yaml` samen met een `subform`.
 
-Een **subform** is een herbruikbaar formulierfragment (gedefinieerd met `type: subform`) dat nooit als losse tegel wordt getoond. Het bestaat alleen om naar te verwijzen vanuit velden in andere formulieren. Zie de [documentatie over subforms](forms/subform.html) voor de volledige referentie.
+Een **subformulier** is een herbruikbaar formulierfragment (gedefinieerd met `type: subform`) dat nooit als losse tegel wordt getoond. Het bestaat alleen om naar te verwijzen vanuit velden in andere formulieren. Zie de [documentatie over subformulieren](forms/subform.html) voor de volledige referentie.
 
 **Een lijst met gestructureerde rijen verzamelen: het veld `list`:**
 
-Een veld `list` opent het subform waarnaar het verwijst één keer per rij:
+Een veld `list` opent het subformulier waarnaar het verwijst één keer per rij:
 
 ```yaml
 - name: Server
@@ -1033,7 +1033,7 @@ Het veld `yaml` heeft drie modi:
 |---|---|---|
 | **Editor** | standaard | Toont een volledige YAML-editor met syntaxiskleuring waarin de gebruiker direct kan typen |
 | **Alleen-lezen** | `readonly: true` | Toont de YAML-waarde als opgemaakte alleen-lezen tekst, zonder bewerken |
-| **Subform** | `subform: MySubform` | Verbergt de ruwe editor; opent bij een klik het subform als drilldown-editor |
+| **Subformulier** | `subform: MySubform` | Verbergt de ruwe editor; opent bij een klik het subformulier als drilldown-editor |
 
 ```yaml
 fields:
@@ -1073,13 +1073,13 @@ fields:
 {: .note }
 > Het veld `list` en het formuliertype `subform` vervangen het veld `table` en `tableFields`, die in 7.0.0 zijn verwijderd.
 
-### Hoe gebruik ik gegevens van het bovenliggende formulier in een subform?
+### Hoe gebruik ik gegevens van het bovenliggende formulier in een subformulier?
 
-Verwijs vanuit een subform naar veldwaarden van het bovenliggende formulier via `__parent__` (v6.3.0+).
+Verwijs vanuit een subformulier naar veldwaarden van het bovenliggende formulier via `__parent__` (v6.3.0+).
 
-Als een subform opent, vanuit een veld **`list`** (elke rij-editor) of een veld **`yaml`** in subformmodus, voegt AnsibleForms automatisch een speciaal alleen-lezen veld `__parent__` aan het subform toe. Het bevat een momentopname van **elke veldwaarde in het bovenliggende formulier op het moment dat het subform werd geopend**, inclusief constanten en vars.
+Als een subformulier opent, vanuit een veld **`list`** (elke rij-editor) of een veld **`yaml`** in subformmodus, voegt AnsibleForms automatisch een speciaal alleen-lezen veld `__parent__` aan het subformulier toe. Het bevat een momentopname van **elke veldwaarde in het bovenliggende formulier op het moment dat het subformulier werd geopend**, inclusief constanten en vars.
 
-Zo kunnen velden van een subform expressies gebruiken die naar gegevens van het bovenliggende formulier verwijzen, zonder extra configuratie.
+Zo kunnen velden van een subformulier expressies gebruiken die naar gegevens van het bovenliggende formulier verwijzen, zonder extra configuratie.
 
 #### Wat zit er in `__parent__`?
 {: .no_toc }
@@ -1099,9 +1099,9 @@ __parent__:
 ```
 
 {: .note }
-> `__parent__` wordt **niet naar Ansible gestuurd**; net als `__user__` wordt het uit de extravars gehaald. Het is puur een hulpmiddel in de frontend voor expressies binnen subforms.
+> `__parent__` wordt **niet naar Ansible gestuurd**; net als `__user__` wordt het uit de extravars gehaald. Het is puur een hulpmiddel in de frontend voor expressies binnen subformulieren.
 
-#### Waarden van het bovenliggende formulier gebruiken in expressies van een subform
+#### Waarden van het bovenliggende formulier gebruiken in expressies van een subformulier
 {: .no_toc }
 
 Verwijs naar waarden van het bovenliggende formulier met de standaard expressiesyntaxis `$(...)`:
@@ -1158,17 +1158,17 @@ Verwijs naar waarden van het bovenliggende formulier met de standaard expressies
       columns: [node_name, node_type]
 ```
 
-#### Geneste subforms
+#### Geneste subformulieren
 {: .no_toc }
 
-`__parent__` verwijst altijd naar het **direct bovenliggende** formulier. Als je een `list` nest in een subform dat zelf vanuit een bovenliggend formulier wordt geopend, bevat de `__parent__` van het binnenste subform de gegevens van het middelste subform. Om verdere niveaus te bereiken, keten je verwijzingen zoals `$(__parent__.__parent__.someField)`, als het middelste subform ook zijn eigen `__parent__` doorgeeft.
+`__parent__` verwijst altijd naar het **direct bovenliggende** formulier. Als je een `list` nest in een subformulier dat zelf vanuit een bovenliggend formulier wordt geopend, bevat de `__parent__` van het binnenste subformulier de gegevens van het middelste subformulier. Om verdere niveaus te bereiken, keten je verwijzingen zoals `$(__parent__.__parent__.someField)`, als het middelste subformulier ook zijn eigen `__parent__` doorgeeft.
 
 ### Hoe migreer ik van `table` / `tableFields` naar `list` / `subform`?
 
 Het veld `table` en de eigenschap `tableFields` zijn verouderd sinds 6.2.0 en verwijderd in 7.0.0, en een formulier dat ze nog gebruikt, komt niet door de validatie. Om te migreren:
 
 1. Haal de kolommen uit `tableFields` naar een nieuw formulier met `type: subform` en gewone `formfields`
-2. Vervang het veld `table` door een veld `list` dat via `subform: MySubformName` naar het subform verwijst
+2. Vervang het veld `table` door een veld `list` dat via `subform: MySubformName` naar het subformulier verwijst
 
 **Voor:**
 ```yaml
@@ -1238,7 +1238,7 @@ De eigenschap `from` van enum-kolommen in `tableFields` vulde de keuzes van een 
           type: text
 ```
 
-**Na: subform met een expressie op `__parent__`:**
+**Na: subformulier met een expressie op `__parent__`:**
 
 ```yaml
 - name: Member
@@ -1271,4 +1271,5 @@ De eigenschap `from` van enum-kolommen in `tableFields` vulde de keuzes van een 
 ```
 
 {: .note }
-> `$(__parent__.available_departments)` geeft de **huidige waarde** van dat veld terug, dus als dat veld zelf een dynamisch expressieveld is, ziet het subform altijd het laatst geëvalueerde resultaat van het bovenliggende formulier.
+> `$(__parent__.available_departments)` geeft de **huidige waarde** van dat veld terug, dus als dat veld zelf een dynamisch expressieveld is, ziet het subformulier altijd het laatst geëvalueerde resultaat van het bovenliggende formulier.
+

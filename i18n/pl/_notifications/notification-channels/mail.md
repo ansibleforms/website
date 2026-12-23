@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Poczta
-parent: Kanały powiadomień
+title: "Poczta"
+parent: "Kanały"
 nav_order: 1
-translated_from: 2fb38936c82366b19f36681671ff55d3e00213dc
+translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
 ---
 
 # Poczta
@@ -44,7 +44,7 @@ Pierwszy kanał pocztowy staje się domyślnym.
 
 Domyślny jest zawsze jeden kanał pocztowy, oznaczony na liście pigułką **Domyślny**. **Ustaw jako domyślny** w menu wiersza przenosi to na inny kanał, podobnie jak przełącznik **Domyślny** na karcie **Szczegóły** strony kanału.
 
-Od 7.6.0 aplikacja nie wysyła żadnej poczty, dopóki żaden kanał pocztowy nie jest domyślny lub dopóki domyślny jest wyłączony. Przed 7.6.0 ustawienia poczty były na stronie ustawień; aktualizacja zamieniła je w domyślny kanał pocztowy o nazwie `default`, z nowym poświadczeniem smtp `mail-login` do logowania.
+Od 7.6.0 aplikacja nie wysyła poczty, dopóki żaden kanał pocztowy nie jest domyślny lub dopóki domyślny jest wyłączony; tylko formularz, który wskazuje własny kanał pocztowy, nadal przez niego wysyła. Przed 7.6.0 ustawienia poczty były na stronie ustawień; aktualizacja zamieniła je w domyślny kanał pocztowy o nazwie `default`, z nowym poświadczeniem smtp `mail-login` do logowania.
 
 ---
 
@@ -56,7 +56,7 @@ Kanał utworzony, zanim poświadczenia zawierały serwer, zachowuje na swojej st
 
 ## Co wysyła
 
-Prośba o zatwierdzenie to mail z tytułem i wiadomością formularza oraz, od 7.12.0, trzema przyciskami: **Zatwierdź**, **Odrzuć** i **Otwórz zadanie**. Zatwierdź i Odrzuć otwierają przegląd zadania w AnsibleForms z gotowym wyborem; zatwierdzający wciąż potwierdza go tam. Powiadomienie o zadaniu to mail z tytułem, tekstem i przyciskiem do zadania. Bez **Publiczny główny adres URL** (**System > Ogólne**, karta **Serwer**) maile nie mają przycisków, bo nie ma adresu, do którego mogłyby prowadzić.
+Prośba o zatwierdzenie to mail z tytułem i wiadomością formularza oraz, od 7.12.0, trzema przyciskami: **Zatwierdź**, **Odrzuć** i **Otwórz zadanie**. Zatwierdź i Odrzuć otwierają przegląd zadania w AnsibleForms z gotowym wyborem; zatwierdzający wciąż potwierdza go tam. Powiadomienie o zadaniu to mail z tytułem, tekstem i przyciskiem do zadania; gdy zadanie się kończy, tekstem jest wynik zadania. Dopóki **Publiczny główny adres URL** (**System > Ogólne**, karta **Serwer**) jest pusty, żadne z nich nie jest wysyłane, a dziennik to odnotowuje, chociaż **Wyślij test** działa.
 
 ---
 

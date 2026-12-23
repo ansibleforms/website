@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Como código
+title: "Como código"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # Como código
 {: .no_toc }
 
-Los canales de notificación en un repositorio o en el config seed
+Los canales de notificación en un repositorio o en la semilla de configuración
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,7 +18,7 @@ Los canales de notificación en un repositorio o en el config seed
 
 ## Por qué guardarlos como código
 
-Los canales se suelen añadir a mano en **Conexiones > Notificaciones**. También pueden estar en archivos: en un repositorio git, revisados y versionados como los formularios, o en el config seed, que configura una instancia nueva de una vez. Un equipo que tiene un AnsibleForms de pruebas y otro de producción puede así dar a ambos los mismos canales, cada uno apuntando a su propio webhook mediante una variable de entorno.
+Los canales se suelen añadir a mano en **Conexiones > Notificaciones**. También pueden estar en archivos: en un repositorio git, revisados y versionados como los formularios, o en la semilla de configuración, que configura una instancia nueva de una vez. Un equipo que tiene un AnsibleForms de pruebas y otro de producción puede así dar a ambos los mismos canales, cada uno apuntando a su propio webhook mediante una variable de entorno.
 
 Los secretos nunca van en estos archivos. La dirección de un webhook es una referencia `${ENV}`, y una contraseña o un token es una credencial que el canal nombra.
 
@@ -49,6 +49,13 @@ controller_notifications:
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # un webhook entrante de Slack
 
+  - name: dba-slack
+    type: slack
+    delivery: app                    # una app de Slack, desde la 7.12.0
+    chat_id: C0123456789             # el ID del canal de Slack
+    token_credential: slack-bot      # una credencial api cuya contraseña es el token del bot
+    app_token_credential: slack-app  # una credencial api cuya contraseña es el token de nivel de app
+
   - name: ops-teams
     type: teams
     webhook_url: ${TEAMS_WEBHOOK}    # un webhook de Workflows de Teams
@@ -71,9 +78,9 @@ Cada entrada puede indicar también `enabled: false` para mantener un canal desa
 
 ---
 
-## En el config seed
+## En la semilla de configuración
 
-La [semilla de configuración](../seed/) declara las mismas entradas en su sección `notifications:`, bajo `items:` (`notification_channels` antes de la 7.8.0). Un canal que declara el seed es de solo lectura en su página de la aplicación. El [ejemplo de seed](../seed/example.html) muestra el archivo completo.
+La [semilla de configuración](../seed/) declara las mismas entradas en su sección `notifications:`, bajo `items:` (`notification_channels` antes de la 7.8.0). Un canal que declara la semilla es de solo lectura en su página de la aplicación. El [ejemplo de semilla](../seed/example.html) muestra el archivo completo.
 
 ```yaml
 notifications:

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Requêtes jq
-parent: Expressions
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "Requêtes jq"
+parent: "Expressions"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # Requêtes jq
@@ -38,8 +38,8 @@ Depuis la 7.3.0, un filtre jq s'exécute au maximum [`JQ_TIMEOUT_SECONDS`](../cu
 
 ## Fonctions jq intégrées
 
-Toutes les fonctions de récupération de données acceptent une requête JSON (jq), un langage pour manipuler des objets et des tableaux de données.  
-En manipulant des données, vous aurez peut-être besoin de convertir des octets en Ko, Mo ou Go, ou d'arrondir des nombres.  
+Les fonctions REST, de fichier, d'identifiant, de requête de base de données et SSH acceptent une requête JSON (jq), pour remodeler des objets et des tableaux.
+En manipulant des données, vous aurez peut-être besoin de convertir des octets en Ko, Mo ou Go, ou d'arrondir des nombres.
 Pour cela, AnsibleForms inclut quelques fonctions jq personnalisées :
 
 - **fn2KB** : octets en Ko
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+Vous pouvez aussi ajouter vos propres fonctions jq, voir [Vos propres fonctions](remote.html#your-own-functions). La propriété de champ `jq` ne remodèle que le résultat d'une `query` : sur un champ avec une `expression`, passez plutôt le jq à la fonction.

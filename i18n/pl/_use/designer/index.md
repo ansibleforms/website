@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Projektant
-nav_order: 1
+title: "Projektant"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
+translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
 ---
 
 # Projektant
@@ -21,7 +21,7 @@ Edycja formularzy, playbooków, inwentarzy i workflowów w przeglądarce
 
 Dla autorów formularzy: sekcje projektanta i to, co pokazuje każda z ich kart.
 
-Projektant wymaga [opcji roli](../repositories/roles.html#role-options) `showDesigner`. Edytuje jeden element naraz, formularz, playbook lub plik workflow, a jego sekcje są w lewym menu. Każdy rodzaj pliku wymaga też własnej opcji, wszystkie domyślnie włączone: `allowPlaybookDesign` dla **Playbooki**, `allowWorkflowDesign` dla **Przepływy pracy**, `allowInventoryDesign` dla **Inwentarze** i `allowVarsFileDesign` dla **Pliki zmiennych**. Bez niej sekcja jest tylko do odczytu, a serwer odmawia zapisywania, tworzenia, usuwania i wypychania jej plików; formularze i workflowy nadal mogą je wybierać. **Formularze**, **Kategorie** i **Stałe** w ten sam sposób wymagają `allowFormDesign`: bez niej są tylko do odczytu, a serwer odmawia ich zapisywania, pobierania (pull) i wypychania (push). Edytować może tylko jedna osoba naraz: zobacz [Blokada projektanta](lock.html). Rola może też ukryć formularze, playbooki i workflowy innych zespołów: zobacz [Ograniczeni projektanci](#limited-designers).
+Projektant wymaga [opcji roli](../repositories/role-options.html) `showDesigner`. Edytuje jeden element naraz, formularz, playbook lub plik workflow, a jego sekcje są w lewym menu. Każdy rodzaj pliku wymaga też własnej opcji, wszystkie domyślnie włączone: `allowPlaybookDesign` dla **Playbooki**, `allowWorkflowDesign` dla **Przepływy pracy**, `allowInventoryDesign` dla **Inwentarze**, `allowVarsFileDesign` dla **Pliki zmiennych** i `allowRteDesign` dla **Środowiska wykonawcze** (ich budowanie wymaga `allowRteBuild`, które ma admin, chyba że da je rola). Bez niej sekcja jest tylko do odczytu, a serwer odmawia zapisywania, tworzenia, usuwania i wypychania jej plików; formularze i workflowy nadal mogą je wybierać. **Formularze**, **Kategorie** i **Stałe** w ten sam sposób wymagają `allowFormDesign`: bez niej są tylko do odczytu, a serwer odmawia ich zapisywania, pobierania (pull) i wypychania (push). Rola może też ukryć formularze, playbooki i workflowy innych zespołów: zobacz [Ograniczeni projektanci](#limited-designers). Edytować może tylko jedna osoba naraz: zobacz [Blokada projektanta](lock.html).
 
 ---
 
@@ -40,7 +40,7 @@ Każda sekcja edytuje jeden rodzaj pliku, przechowywany lokalnie lub w [repozyto
 | **Przepływy pracy** | Pliki [workflow](../workflows/) |
 | **Środowiska wykonawcze** | [Środowiska wykonawcze](../rte/designer.html#build-it-in-the-designer), które buduje builder, od 7.9.0 |
 
-Każda sekcja wyświetla swoje pliki w eksploratorze plików obok edytora i otwiera pierwszy z nich; sekcja, która nie ma jeszcze plików, informuje o tym.
+Każda sekcja wyświetla swoje pliki w eksploratorze plików obok edytora i otwiera pierwszy z nich; sekcja, która nie ma jeszcze plików, informuje o tym. Od wersji 7.10.0 lewe menu pokazuje liczbę elementów każdej sekcji, gdy projektant jest włączony.
 
 ---
 
@@ -53,9 +53,10 @@ Od wersji 7.9.0 eksplorator plików każdej sekcji działa tak samo, z tymi samy
 | **>** | Zwija eksplorator, aby dać edytorowi miejsce; ten sam przycisk go przywraca |
 | **Zwiń wszystko** | Zwija każdy folder, a gdy wszystkie są zwinięte, rozwija je znowu |
 | **Szukaj** | Lupa otwiera pole, które filtruje pliki po nazwie |
-| **Nowy folder**, **Nowy plik** | Folder lub plik pod wpisaną ścieżką. W sekcjach Formularze, Kategorie, Stałe, Playbooki, Pliki zmiennych i Przepływy pracy; w Playbookach i Przepływach pracy z kilkoma miejscami (pliki lokalne, repozytoria) okno pyta też, gdzie ma trafić |
+| **Nowy folder**, **Nowy plik** | Folder lub plik pod wpisaną ścieżką; w Inwentarzach wewnątrz wybranego inwentarza, w Środowiskach wykonawczych nowa definicja. W sekcjach plików z kilkoma miejscami (pliki lokalne, repozytoria) okno pyta też, dokąd ma trafić |
+| **Nowy inwentarz** | Tylko w Inwentarzach: nowy [inwentarz lokalny](#local-inventories) |
 
-Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Nowy plik pojawia się od razu w eksploratorze i jest zapisywany przez **Zapisz**; jego czerwony **×** lub **Przywróć ostatni zapisany stan** go odrzuca. Zapis pliku zmienionego w międzyczasie, w innej karcie lub przez pull, jest odrzucany: najpierw go przeładuj. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska wykonawcze każdą definicję, z przyciskiem **Nowe środowisko wykonawcze** w nagłówku.
+Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Nowy plik pojawia się od razu w eksploratorze i jest zapisywany przez **Zapisz**; jego czerwony **×** lub **Przywróć ostatni zapisany stan** go odrzuca. W Formularzach, Kategoriach i Stałych usunięty plik znika przy następnym **Zapisz**; w pozostałych sekcjach jest usuwany od razu. Zapis pliku zmienionego w międzyczasie, w innej karcie lub przez pull, jest odrzucany: najpierw go przeładuj. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska wykonawcze każdą definicję. W Formularzach kliknięcie prawym przyciskiem folderu, pliku lub formularza otwiera menu, w którym można go, zależnie od elementu, przemianować, powielić, przenieść, pobrać lub usunąć; formularz można też przeciągnąć do innego pliku.
 
 Pole wyszukiwania w wierszu tytułu znajduje tekst w otwartym YAML: zaznacza każde miejsce, w którym się pojawia. Działa na karcie **YAML**, gdy blokada projektanta należy do ciebie.
 
@@ -67,7 +68,7 @@ Każda sekcja ma te same trzy karty, wszystkie na tym samym YAML: zmiana w jedne
 
 - **YAML** to plik w takiej postaci, w jakiej jest zapisany.
 - **Wizualny** edytuje go za pomocą pól. Zmieniają się tylko klucze, których dotyczy edycja, więc komentarze i reszta pozostają bez zmian.
-- **Podgląd** pokazuje, co plik robi, i niczego nie edytuje.
+- **Podgląd** pokazuje, co plik robi, i niczego nie edytuje. W Środowiskach wykonawczych nazywa się **Pliki**.
 
 Co pokazują karty Wizualny i Podgląd w poszczególnych sekcjach:
 
@@ -80,6 +81,7 @@ Co pokazują karty Wizualny i Podgląd w poszczególnych sekcjach:
 | **Playbooki** | Play: nazwa, hosty, **Become**, **Zbieraj fakty** i role każdego play oraz jego zadania, każde z modułem i argumentami | Konspekt playbooka: jego play z hostami, rolami i zadaniami oraz importowane przez niego playbooki |
 | **Inwentarze** | Grupy, ich grupy podrzędne, ich hosty i zmienne ustawiane przez każde z nich | Inwentarz jako drzewo, z jego `group_vars` i `host_vars` |
 | **Przepływy pracy** | Graf workflow, do [edycji](../workflows/designer.html) | [Próbne uruchomienie](../workflows/designer.html#trying-it-out): kliknij węzeł, aby zakończył się błędem |
+| **Środowiska wykonawcze** | Pola definicji: obraz bazowy, wersje, kolekcje, pakiety, rejestr i klucz podpisu | **Pliki**: Dockerfile, z którego buduje, i pliki, które kopiuje |
 
 Gdy YAML nie da się odczytać, karty Wizualny i Podgląd podają przyczynę, z przyciskiem **Pokaż w YAML**, który otwiera YAML w odpowiednim wierszu.
 
@@ -87,9 +89,7 @@ Gdy YAML nie da się odczytać, karty Wizualny i Podgląd podają przyczynę, z 
 
 ## Pasek narzędzi
 
-Od wersji 7.9.0 każda sekcja ma ten sam pasek narzędzi: ta sama akcja ma tę samą ikonę, w tym samym miejscu, w każdej sekcji.
-
-Przycisk, który sekcja ma, jest zawsze widoczny i wyszarzony, gdy nie może działać, np. **Push**, zanim jest cokolwiek do wypchnięcia.
+Od wersji 7.9.0 każda sekcja ma ten sam pasek narzędzi: ta sama akcja ma tę samą ikonę, w tym samym miejscu, w każdej sekcji. Przycisk, który sekcja ma, jest zawsze widoczny, a wyszarzony, gdy nie może zadziałać, np. **Push**, zanim jest co wypchnąć.
 
 | Przycisk | Co robi |
 |---|---|
@@ -99,11 +99,23 @@ Przycisk, który sekcja ma, jest zawsze widoczny i wyszarzony, gdy nie może dzi
 | **Zapisz** | Zapisuje zmiany; **Zapisz (lokalnie)** w sekcji z repozytorium |
 | **Push** | Commituje i wypycha repozytorium, pomarańczowy, gdy czekają na to zapisane zmiany. Treść jeszcze w żadnym repozytorium pyta, dokąd trafi, zobacz [Wypychanie treści lokalnej](../repositories/designer.html#pushing-local-content) |
 | **Przywróć** | Przywraca wcześniejszą wersję, zobacz [Przywróć wcześniejszą wersję](#restore-an-earlier-version) |
-| **Dodaj** | Na karcie Wizualny: pole, kategoria, stała lub zmienna otwartego pliku zmiennych |
+| **Zbuduj** | W Środowiskach wykonawczych: buduje otwarte środowisko na [builderze](../rte/designer.html#build-it-in-the-designer), pomarańczowy, gdy zmieniło się ono od ostatniego udanego buildu |
+| **Dodaj** | Na karcie Wizualny: pole, kategoria, stała lub zmienna otwartego pliku zmiennych. Kategorie i Stałe mają go także na karcie YAML, z **Edytuj** dla wszystkich naraz w oknie |
 | **Wczytaj ponownie** | Jeden w każdej sekcji. Formularze, Kategorie i Stałe najpierw wykonują pull swoich repozytoriów, gdy są (**Wczytaj (repozytorium)**), w przeciwnym razie czytają się od nowa; pozostałe sekcje czytają swoje pliki od nowa |
+| **Zmiany od ostatniego zapisu** | Co zmieniają edycje, wiersz po wierszu |
+| **Pobierz YAML** | Otwarty YAML jako plik |
 | **Przywróć ostatni zapisany stan** | Z powrotem do pliku, jaki był przy ostatnim zapisie |
 
-Karta YAML dodaje we wszystkich sekcjach, także w Środowiskach wykonawczych, przyciski edytora tekstu: cofnij, ponów, wytnij, kopiuj, wklej, formatuj, znajdź i zamień, zmiany od ostatniego zapisu oraz **Pobierz YAML**.
+Karta YAML dodaje w każdej sekcji przyciski edytora tekstu: cofnij, ponów, wytnij, kopiuj, wklej, formatuj oraz znajdź i zamień. W Środowiskach wykonawczych dodaje też przyciski, które ustawiają architekturę, wersje, kolekcje, pakiety, rejestr i klucz podpisu.
+
+Formularze dodają przyciski dla otwartego formularza. Dla podformularza działają tylko ustawienia, właściwości pól i stałe:
+
+| Przycisk | Co robi |
+|---|---|
+| **Ustawienia formularza**, **Właściwości pola** | Otwierają kartę **Wizualny** |
+| **Wybierz ikonę**, **Wybierz tło**, **Obraz formularza** | Wygląd jego kafelka na stronie Formularze |
+| **Przypisz kategorie**, **Przypisz role** | Gdzie jest wymieniony i kto może go używać |
+| **Wstaw stałą** | Wstawia odwołanie do stałej w miejscu kursora |
 
 ---
 
@@ -122,7 +134,7 @@ Od wersji 7.9.0 każda sekcja ma przycisk **Importuj**, wyszarzony, gdy sekcja n
 
 ## Przywróć wcześniejszą wersję
 
-Od wersji 7.9.0 każda sekcja może w jednym oknie przywrócić wcześniejszą wersję otwartej treści.
+Od wersji 7.9.0 każda sekcja może przywrócić wcześniejszą wersję otwartej treści.
 
 | Sekcja | Wyświetlane wersje |
 |---|---|
@@ -130,17 +142,15 @@ Od wersji 7.9.0 każda sekcja może w jednym oknie przywrócić wcześniejszą w
 | **Środowiska wykonawcze** | Historia git pliku z definicją, każda wersja pokazuje wpis tej definicji |
 | **Formularze**, **Kategorie**, **Stałe** | Kopie zapasowe konfiguracji, jak dawniej (tylko bez repozytorium formularzy lub z konfiguracją w bazie danych) |
 
-**Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod **Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku środowiska wykonawczego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Migawki lokalne są trzymane w ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+Formularze, Kategorie i Stałe przywracają całą kopię zapasową naraz, z opcją **Utworzyć kopię zapasową przed przywróceniem?**, która zachowuje to, co jest tam teraz. W pozostałych sekcjach **Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod **Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku środowiska wykonawczego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Migawki lokalne są trzymane w ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Inwentarze lokalne
 
-Od wersji 7.9.0 **Nowy inwentarz** tworzy inwentarz najpierw w lokalnym folderze inwentarzy, więc do rozpoczęcia nie trzeba repozytorium.
+Od wersji 7.9.0 **Nowy inwentarz** tworzy inwentarz najpierw w folderze lokalnych inwentarzy, więc do rozpoczęcia nie potrzeba repozytorium. Najpierw pyta o nazwę inwentarza, sprawdzaną w trakcie pisania: litery, cyfry, kropki, myślniki i podkreślenia oraz brak inwentarza o tej nazwie. Inwentarz jest wtedy folderem w [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) z jego `inventory.yaml` i `group_vars/all.yaml`, a formularz wskazuje go przez `inventory:` jak każdy inny.
 
-Najpierw pyta o nazwę inwentarza, sprawdzaną w trakcie pisania: litery, cyfry, kropki, myślniki i podkreślenia oraz brak inwentarza o tej nazwie. Inwentarz jest wtedy folderem w [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) z jego `inventory.yaml` i `group_vars/all.yaml`, a formularz wskazuje go przez `inventory:` jak każdy inny.
-
-Jego **Push**, pomarańczowy po zapisie, zapisuje go w git: każde repozytorium inwentarzy to jeden inwentarz, więc zawsze trafia do nowego repozytorium. Otwiera się okno **Nowe** repozytoriów, nazwane jak inwentarz i z zaznaczonym zastosowaniem **Inwentarze**; po sklonowaniu repozytorium inwentarz przechodzi do niego i jest wypychany. Wymaga to `allowInventoryDesign` i dostępu do **Ustawienia > Repozytoria**.
+Jego **Push**, pomarańczowy po zapisie, zapisuje go w git: każde repozytorium inwentarzy to jeden inwentarz, więc zawsze trafia do nowego repozytorium. Przycisk **Nowe repozytorium** w jego oknie otwiera okno **Nowe** repozytoriów, nazwane jak inwentarz i z zaznaczonym zastosowaniem **Inwentarze**; po sklonowaniu repozytorium inwentarz przechodzi do niego i jest wypychany. Wymaga to `allowInventoryDesign` i dostępu do **Ustawienia > Połączenia > Repozytoria**.
 
 ---
 

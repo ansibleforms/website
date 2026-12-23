@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 向导
-parent: "表单类型"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "向导"
+parent: "表单文件"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # 向导
@@ -24,13 +24,13 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
 
 ## 什么是向导？
 
-**向导**把单个表单变成一系列页面。每个页面都由一个 [`subform`](subform.html) 渲染，用户通过**返回**和**下一步**按钮浏览。校验按页面执行：在当前步骤有效之前，用户无法继续前进，除非该步骤标记为 `optional` 。
+**向导**把单个表单变成一系列页面。每个页面都由一个 [`subform`](subform.html) 渲染，用户通过**返回**和**下一步**按钮浏览。校验按页面执行：只有当前步骤有效时，**下一步**才会前进。标记为 `optional` 的步骤还有一个**跳过**按钮：被跳过的步骤不发送任何值。
 
 每个向导的末尾都会自动追加一个只读的**审阅页面**。它列出每个步骤及其收集到的值，方便用户在提交前确认。审阅页面**不**在 YAML 中声明；其标题取自当前使用的语言。
 
 提交时，**所有步骤收集到的值会合并成一份 extravars**，发送给底层的 playbook、模板或工作流，效果与用户填写了一个大表单完全相同。
 
-带有 `wizard` 的表单不需要自己的 `fields` ，但不能设置 `enableForChat` ，而且 `subform` 本身不能有 `wizard` 。[运行验证](../launch-validation/rolling-it-out.html#wizard-forms)会逐个步骤检查向导的运行。
+带有 `wizard` 的表单不需要自己的 `fields` ，而且 `subform` 本身不能有 `wizard` 。从 7.4.0 起 MCP 服务器也可以运行它，从 7.4.1 起[聊天助手](../chat/)也可以。[运行验证](../launch-validation/rolling-it-out.html#wizard-forms)会逐个步骤检查向导的运行。
 
 {: .note }
 > 关于 `wizard` 与工作流有何不同，以及二者如何结合，请参阅常见问题条目[向导和工作流有什么区别？](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow)。
@@ -53,7 +53,7 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">在版本 {{ wizard_prop.version }} 中添加</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必填</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 唯一</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{var.version}} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }}（默认）</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }}（默认）</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

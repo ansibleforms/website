@@ -16,7 +16,7 @@ From a launched form to a container of an execution environment's image
 
 ---
 
-For administrators: where the jobs of AnsibleForms run, and the three parts of this section that take them there.
+For administrators: where the jobs of AnsibleForms run, and the parts that take them there.
 
 ---
 
@@ -25,16 +25,18 @@ For administrators: where the jobs of AnsibleForms run, and the three parts of t
 A launched form becomes a job, and the job takes three steps from the controller to the playbook it runs:
 
 1. **The controller** : it checks the form, stores the job and hands it to a runner, the one the form names or its type's default
-2. **The runner** : AnsibleForms' own runner for playbooks and workflows, or AWX, AAP, Ascender, Jenkins, Rundeck or Semaphore
+2. **The runner** : the AnsibleForms runner for playbooks and workflows, or AWX, AAP, Ascender, Jenkins, Rundeck or Semaphore
 3. **The container** : AnsibleForms' runner starts a container of an execution environment's image for the job, removed at its end
 
-The controller runs no playbook itself. The Node runner, deprecated, runs every playbook in its own container instead, whose image is then the execution environment, and a runner of another product runs its templates and jobs as that product does.
+The controller runs no playbook itself, so AnsibleForms always needs a runner, even on a single server. The [Helm chart](../installation/kubernetes.html), the [Docker Compose project](../installation/docker-compose.html) and the [installer](../installation/installer.html) set one up next to the controller; when you start the controller's container by hand, add [a runner](../rte/runner/) yourself.
+
+The Node runner, deprecated, runs every playbook in its own container instead, whose image is then the execution environment, and a runner of another product runs its templates and jobs as that product does.
 
 ---
 
 ## On AnsibleForms' runner
 
-A playbook job on AnsibleForms' runner, the Runner in Go, takes these steps, numbered as in the diagram:
+A playbook job on the AnsibleForms runner takes these steps, numbered as in the diagram:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 510" role="img" aria-labelledby="afg-title afg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -131,7 +133,7 @@ A playbook job on AnsibleForms' runner, the Runner in Go, takes these steps, num
 1. **Launch** : the browser launches a form, and the controller checks it and its values and stores the job
 2. **Choose and seal** : the controller takes the runner the form names, else its type's default, and seals the job's secrets for it
 3. **Hand-over** : the controller node that holds the runner's socket sends it the job, with its files and its sealed secrets
-4. **Pull** : the job's image, an execution environment, is pulled from its registry with that registry's login
+4. **Pull** : the job's image, an execution environment, is pulled from its registry when the host lacks it, with that registry's login, or on Kubernetes the runner's pull secrets
 5. **Start** : the runner starts a fresh container of that image, a pod on Kubernetes, and writes the job on its stdin
 6. **Run** : in that container ansible-core runs the playbook, which reaches the managed hosts over ssh, WinRM or their APIs
 7. **Output** : the runner reads the job's lines from the container's logs, keeps them in its spool and sends them over the socket; the controller stores each once and acknowledges it
@@ -143,10 +145,11 @@ The runner never reaches the database, and the controller never talks to the con
 
 ## In this section
 
-Each group of this section covers one of those parts:
+Each part has pages of its own:
 
-| Group | What it covers |
+| Page | What it covers |
 |---|---|
-| [Runners](../runners.html) | The types of runner, adding one and approving one that asks to join, and a runner's settings |
-| [AnsibleForms runner](../rte/runner/) | AnsibleForms' own runner: its modes and settings, on Docker, Podman or Kubernetes, and several of them |
-| [Execution environments](../runtime-environments.html) | What a job's image holds, defining one in the Designer, the builder, the registries |
+| [Connecting a runner](../runners.html) | The types of runner, adding one and approving one that asks to join, and a runner's settings |
+| [AnsibleForms runner](../rte/runner/) | The runner for playbooks and workflows: its modes and settings, on Docker, Podman or Kubernetes, and several of them |
+
+The images the jobs run in are under **Builders**: the [execution environments](../runtime-environments.html), the [builder](../rte/builder.html) that makes them and the [registries](../registries.html) that keep them.

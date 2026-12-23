@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Aggiungere un runner
-parent: Runner
+title: "Aggiungere un runner"
+parent: "Collegare un runner"
 nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: f6118dd381f7707a46c9d858451051f6a62a843f
+translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
 ---
 
 # Aggiungere un runner
@@ -22,7 +22,7 @@ Chi può aggiungere un runner, la lista, e approvarne uno che chiede di unirsi
 
 ## Chi può aggiungerne uno
 
-Un runner riceve le credenziali di ogni job che esegue, quindi solo il ruolo **admin** gestisce i runner. Un admin aggiunge, modifica, attiva o disattiva ed elimina i runner, e approva o rifiuta un runner che ha chiesto di unirsi. Gli utenti con accesso alle impostazioni li vedono e possono provarli, ma non possono modificarli. Un runner dichiarato nel [config seed](../seed/) è in sola lettura nella sua pagina: modificalo invece nel file del seed.
+Un runner riceve le credenziali di ogni job che esegue, quindi solo il ruolo **admin** gestisce i runner. Un admin aggiunge, modifica, attiva o disattiva ed elimina i runner, e approva o rifiuta un runner che ha chiesto di unirsi. Gli utenti con accesso a tutte le impostazioni, o solo alle connessioni, li vedono e possono provarli, ma non possono modificarli. Un runner dichiarato nel [config seed](../seed/) è in sola lettura nella sua pagina: modificalo invece nel file del seed.
 
 ---
 
@@ -39,7 +39,7 @@ La pagina in **Connessioni > Runner** elenca ogni runner con queste colonne:
 
 **Colonne** ne aggiunge altre due, disattivate per impostazione predefinita: **Modalità**, la modalità di un runner AnsibleForms (In uscita, In entrata o Database (deprecato), vedi [Modalità](../rte/modes.html)), e **Connessione**, se un nodo del controller detiene un socket verso un runner in una modalità socket: **Connesso** o **Non connesso**.
 
-Dalla 7.3.0 i runner in attesa di approvazione non sono nella lista ma in un avviso sopra di essa, vedi [Approvare un runner](#approving-a-runner). **Aggiungi runner** apre una finestra di dialogo a passaggi: **Runner** (nome e descrizione), **Tipo** e **Credenziali**. Un runner AnsibleForms ne ha due in più dopo **Tipo**: **Modalità** (In uscita, il predefinito per uno nuovo, In entrata o Database (deprecato)) e **Immagine**, l'immagine eseguita dal suo container, da cui avviarlo. Nel passaggio **Tipo** ogni prodotto ha un suggerimento: quello di AnsibleForms dice *Il runner proprio di AnsibleForms, per playbook e workflow*. Una riga apre la pagina del runner, e il suo menu offre:
+Dalla 7.3.0 i runner in attesa di approvazione non sono nella lista ma in un avviso sopra di essa, vedi [Approvare un runner](#approving-a-runner). **Aggiungi runner** apre una finestra di dialogo a passaggi: **Runner** (nome e descrizione), **Tipo** e **Credenziali**. Un runner AnsibleForms ne ha due in più dopo **Tipo**: **Modalità** (In uscita, il predefinito, o In entrata) e **Immagine**, una nota dell'immagine eseguita dal suo container, da cui avviarlo. Nel passaggio **Tipo** ogni prodotto ha un suggerimento: quello di AnsibleForms dice *Il runner proprio di AnsibleForms, per playbook e workflow*. Una riga apre la pagina del runner, e il suo menu offre:
 
 | Azione | Cosa fa |
 |---|---|
@@ -71,7 +71,7 @@ Un runner disattivato resta nella lista con le sue impostazioni, ma nessun job v
 
 ## Chiedere di unirsi
 
-Dalla 7.3.0, un runner AnsibleForms in una modalità socket (`outbound` o `inbound`) che il controller non conosce ancora chiede di unirsi. Si presenta con il proprio `RTE_TOKEN` e il suo `RTE_NAME`: un runner in uscita quando contatta il controller la prima volta, uno in entrata nella sua unica chiamata di registrazione. Senza un join token, il controller allora:
+Dalla 7.3.0, un runner AnsibleForms in una modalità socket (`outbound` o `inbound`) che il controller non conosce ancora chiede di unirsi. Si presenta con il proprio `RTE_TOKEN` e il suo `RTE_NAME`: un runner in uscita quando contatta il controller la prima volta, uno in entrata nella sua unica chiamata di registrazione. Senza un token di adesione, il controller allora:
 
 1. Salva l'`RTE_TOKEN` del runner in una nuova credenziale di tipo AnsibleForms chiamata `<name>-rte` (con un numero aggiunto quando quel nome è già in uso), e per un runner in entrata il suo indirizzo, `RTE_URL`
 2. Aggiunge un runner chiamato come `RTE_NAME`, tipo AnsibleForms, nella sua modalità, che accede con quella credenziale, contrassegnato come **In attesa di approvazione** e disattivato. La sua descrizione indica l'host da cui ha fatto la richiesta
@@ -82,7 +82,7 @@ Un runner in entrata con un `RTE_URL` `https://` invia anche il suo certificato 
 
 Al massimo 20 runner possono attendere l'approvazione contemporaneamente: gli altri vengono rifiutati finché alcuni non vengono approvati o rifiutati. Una richiesta che nessuno gestisce entro 24 ore viene rimossa dal worker, con la sua credenziale.
 
-Un runner che porta il nome di uno che il controller conosce già, ma con un altro token, viene rifiutato e non chiede di unirsi. Dagli il token di quel runner, o elimina il runner così che chieda di unirsi. Un [join token](#join-tokens) aiuta solo finché quel runner attende ancora l'approvazione.
+Un runner che porta il nome di uno che il controller conosce già, ma con un altro token, viene rifiutato e non chiede di unirsi. Dagli il token di quel runner, o elimina il runner così che chieda di unirsi. Un [token di adesione](#join-tokens) aiuta solo finché quel runner attende ancora l'approvazione.
 
 ---
 
@@ -92,7 +92,7 @@ I runner in attesa di approvazione lasciano la lista di **Connessioni > Runner**
 
 | Campo | Cosa mostra |
 |---|---|
-| Impronta | Le prime 8 cifre esadecimali dello SHA-256 del suo `RTE_TOKEN`, come `abcd-ef12`. Il runner la registra al suo avvio, e l'[installer](../installation/installer.html#a-runner) la stampa alla fine. Deve essere la stessa |
+| Impronta | Le prime 8 cifre esadecimali dello SHA-256 del suo `RTE_TOKEN`, come `abcd-ef12`. Il runner la registra quando chiede di unirsi, un runner Node anche a ogni avvio, e l'[installer](../installation/installer.html#a-runner) la stampa alla fine. Deve essere la stessa |
 | Impronta del certificato | Nella finestra di dialogo, per un runner in entrata su HTTPS: le prime 8 cifre esadecimali dello SHA-256 del certificato che il controller fissa (i suoi byte DER), come `abcd-ef12`. Il runner la registra al suo avvio e l'[installer](../installation/installer.html#a-runner) la stampa alla fine. Deve essere la stessa |
 | Host | L'host su cui gira |
 | Indirizzo IP | L'indirizzo da cui ha chiamato il controller |
@@ -112,14 +112,14 @@ Solo un admin approva o rifiuta un runner.
 
 ---
 
-## Join token
+## Token di adesione
 
-Un join token approva subito un runner, per le installazioni non presidiate: un runner avviato con [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), o installato con il `--join` dell'installer, lo presenta una volta e viene aggiunto abilitato, senza attendere. I join token non hanno una pagina nell'interfaccia: un admin li crea tramite l'[API REST](../api/), sotto `/api/v2/runner`:
+Un token di adesione approva subito un runner, per le installazioni non presidiate: un runner avviato con [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN), o installato con il `--join` dell'installer, lo presenta una volta e viene aggiunto abilitato, senza attendere. I token di adesione non hanno una pagina nell'interfaccia: un admin li crea tramite l'[API REST](../api/), sotto `/api/v2/runner`:
 
 | Chiamata | Cosa fa |
 |---|---|
-| `POST /api/v2/runner/jointoken` | Crea un join token. Il corpo contiene il suo `name`, e facoltativamente `expiresInHours` (nessuno: non scade mai) e `maxUses` (nessuno: qualsiasi numero di runner) |
-| `GET /api/v2/runner/jointoken` | Elenca i join token, dal più recente, con i loro utilizzi e se sono ancora utilizzabili; mai i token stessi |
+| `POST /api/v2/runner/jointoken` | Crea un token di adesione. Il corpo contiene il suo `name`, e facoltativamente `expiresInHours` (nessuno: non scade mai) e `maxUses` (nessuno: qualsiasi numero di runner) |
+| `GET /api/v2/runner/jointoken` | Elenca i token di adesione, dal più recente, con i loro utilizzi e se sono ancora utilizzabili; mai i token stessi |
 | `POST /api/v2/runner/jointoken/<id>/revoke` | Lo revoca: non aggiunge più nessun runner, e resta nella lista |
 | `DELETE /api/v2/runner/jointoken/<id>` | Lo elimina |
 
@@ -129,14 +129,14 @@ curl -X POST https://forms.example.com/api/v2/runner/jointoken \
   -d '{ "name": "dmz-runners", "expiresInHours": 24, "maxUses": 5 }'
 ```
 
-La risposta contiene il token, che inizia con `afj_`, solo questa volta: viene salvato solo il suo SHA-256. Un runner che lo presenta riceve la stessa credenziale e lo stesso runner di uno che [chiede di unirsi](#asking-to-join), abilitato, e la sua descrizione indica il join token. Da quel momento il runner accede con il proprio token, quindi il join token può scadere o essere revocato senza effetti su di esso. Revocare o eliminare un join token lascia i runner che ha aggiunto.
+La risposta contiene il token, che inizia con `afj_`, solo questa volta: viene salvato solo il suo SHA-256. Un runner che lo presenta riceve la stessa credenziale e lo stesso runner di uno che [chiede di unirsi](#asking-to-join), abilitato, e la sua descrizione indica il token di adesione. Da quel momento il runner accede con il proprio token, quindi il token di adesione può scadere o essere revocato senza effetti su di esso. Revocare o eliminare un token di adesione lascia i runner che ha aggiunto.
 
-Un join token non dà mai un nuovo token a un runner approvato. Quando esiste già un runner AnsibleForms con quel nome:
+Un token di adesione non dà mai un nuovo token a un runner approvato. Quando esiste già un runner AnsibleForms con quel nome:
 
 | Il runner | Cosa succede |
 |---|---|
 | Attende l'approvazione | Riceve il nuovo token nella sua credenziale, e attende ancora l'approvazione di un admin |
-| È approvato | Rifiutato con `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. Il join token non viene consumato |
+| È approvato | Rifiutato con `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. Il token di adesione non viene consumato |
 | Viene dal [config seed](../seed/) | Rifiutato: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
 Un runner reinstallato con un nuovo token accede quindi con il token della sua credenziale, oppure un admin cambia quel token in **Connessioni > Credenziali**, o elimina il runner così che si unisca come nuovo.
@@ -145,4 +145,4 @@ Un runner reinstallato con un nuovo token accede quindi con il token della sua c
 
 ## Registrazione in modalità database
 
-Un runner Node in modalità database, deprecata dalla 7.3.0, si registra da solo per impostazione predefinita, al suo `RTE_URL` o altrimenti al proprio indirizzo e porta. Il worker rimuove un runner del genere quando non scrive un heartbeat da 10 minuti. Un runner aggiunto a mano, dal config seed o da un runner in una modalità socket non viene mai rimosso in quel modo. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), che attiva o disattiva questa registrazione, è deprecata nella 7.3.0 insieme alla modalità database: un runner in una modalità socket chiede di unirsi, o si unisce con un join token. Per gestire tu questi runner nel frattempo, avvia il runner con `RTE_REGISTER=0` e aggiungilo qui con tipo AnsibleForms, modalità **Database (deprecato)**, e una credenziale AnsibleForms con il suo indirizzo e lo stesso token. Per passarlo a una modalità socket, vedi [Modalità](../rte/modes.html#database-deprecated).
+Un runner Node in modalità database, deprecata dalla 7.3.0, si registra da solo per impostazione predefinita, al suo `RTE_URL` o altrimenti al proprio indirizzo e porta. Il worker rimuove un runner del genere quando non scrive un heartbeat da 10 minuti. Un runner aggiunto a mano, dal config seed o da un runner in una modalità socket non viene mai rimosso in quel modo. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), che attiva o disattiva questa registrazione, è deprecata nella 7.3.0 insieme alla modalità database: un runner in una modalità socket chiede di unirsi, o si unisce con un token di adesione. Per gestire tu questi runner nel frattempo, avvia il runner con `RTE_REGISTER=0` e dichiaralo nel [config seed](../seed/) con `rte_mode: database` e una credenziale AnsibleForms con il suo indirizzo e lo stesso token: la finestra di dialogo offre solo le modalità socket. Per passarlo a una modalità socket, vedi [Modalità](../rte/modes.html#database-deprecated).

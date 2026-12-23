@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Runners
+title: "Connectar un runner"
 nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
+translated_from: a00624bcf872fb00e4bf315ca3f8c91b944a3e54
 ---
 
 # Runners
@@ -25,6 +25,8 @@ Per a administradors: afegeix els runners on s'executen les teves tasques, tria 
 
 ## En aquesta secció
 
+Cada pas té la seva pròpia pàgina:
+
 | Pàgina | Què hi trobaràs |
 |---|---|
 | [Tipus de runner](runners/types.html) | Els productes que pot ser un runner, la seva adreça i el seu accés |
@@ -40,10 +42,14 @@ Des de la versió 7 l'aplicació no executa res ella mateixa: totes les tasques 
 | Tipus de formulari | S'executa en un runner de tipus | Què s'executa |
 |---|---|---|
 | `ansible` | AnsibleForms | Un playbook, en un contenidor d'un entorn d'execució |
-| `awx`, `aap`, `ascender` | AWX (les variants AWX, AAP i Ascender) | Una plantilla de tasca o de workflow |
+| `awx` | AWX, de qualsevol variant | Una plantilla de tasca o de workflow |
+| `aap` | AWX, de qualsevol variant | Una plantilla de tasca o de workflow |
+| `ascender` | AWX, de qualsevol variant | Una plantilla de tasca o de workflow |
 | `semaphore` | Semaphore | Una plantilla de Semaphore UI |
 | `rundeck` | Rundeck | Una tasca de Rundeck |
 | `jenkins` | Jenkins | Una tasca de Jenkins |
+
+AWX, AAP i Ascender són variants d'un mateix tipus de runner, amb un sol runner predeterminat entre totes: un formulari `aap` que no anomena cap runner s'executa en aquest predeterminat, sigui quina sigui la seva variant.
 
 Un formulari `workflow` o `subform` no té runner propi: cada node d'un [workflow](workflows/) tria el seu. Un node amb un `runner:` s'executa en aquell runner (el d'AnsibleForms, o una plantilla o una tasca a AWX, Semaphore, Rundeck o Jenkins), i qualsevol altre al runner d'AnsibleForms predeterminat, de manera que els nodes d'una mateixa tasca es poden executar en runners diferents. El formulari `multistep`, obsolet des de la 7 i substituït pels workflows, funciona igual: cadascun dels seus passos s'executa al runner que necessita el seu propi tipus.
 
@@ -53,5 +59,4 @@ Un formulari tria el seu runner d'una de dues maneres:
 - **Com a predeterminat**: un formulari que no nomena cap runner s'executa al runner predeterminat del seu tipus. Si no n'hi ha, la tasca falla amb un missatge que indica quin tipus de runner cal afegir.
 
 Un runner desactivat a **Connexions > Runners** no rep cap tasca, ni pel nom ni com a predeterminat: la tasca falla i diu que cal activar-lo o nomenar un altre runner (vegeu [Predeterminat i Activat](runners/list.html#default-and-enabled)).
-
 

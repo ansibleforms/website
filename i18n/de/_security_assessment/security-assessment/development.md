@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Sichere Entwicklung
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "Sichere Entwicklung"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # Sichere Entwicklung
@@ -43,13 +43,13 @@ Die Checks, die ein Pull Request bestehen muss:
 |---|---|
 | Client, Server | Die Unit-Tests der Weboberfläche und des Servers |
 | CodeQL | Die statische Analyse von GitHub für den JavaScript- und TypeScript-Code, auf Injection, Cross-Site-Scripting und andere Schwächen |
-| Public schema is up to date | Das Datenbankschema, das der Code erwartet, stimmt mit dem mitgelieferten überein |
+| Public schema is up to date | Das veröffentlichte JSON-Schema der Formulare, mit dem Editoren sie prüfen, entspricht dem, das der Server verwendet |
 | Title, Branch | Der Pull Request folgt den Namensregeln, damit das Changelog korrekt bleibt |
 
-Zwei weitere laufen bei jedem Pull Request und berichten darüber:
+Weitere laufen bei jedem Pull Request und berichten darüber:
 
 * **Database** testet den Server auf MySQL und MariaDB, und **Browser** bedient die Oberfläche in einem Browser.
-* **Dependency review** blockiert eine neue Abhängigkeit mit einer bekannten Schwachstelle der Stufe High oder Critical.
+* **Dependency review** schlägt bei einer neuen Abhängigkeit mit einer bekannten Schwachstelle der Stufe High oder Critical fehl.
 
 ---
 
@@ -69,6 +69,7 @@ Ein Release wird ausschließlich von GitHub Actions gebaut und veröffentlicht, 
 
 * Ein Release wird aus `main` (oder `release/6.x`) erstellt, mit einem Changelog, das aus seinen Pull Requests gebaut wird.
 * Die Images werden vom [Publish-Workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) gebaut und in die GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` gepusht, mit [den Images der Ausführungsumgebung](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) daneben. Der Workflow und seine Logs sind öffentlich, sodass jeder sehen kann, was in ein Image eingeflossen ist.
+* Die Images des neuesten Releases werden jede Woche neu gebaut, aus demselben Code und Basis-Image, um die Sicherheitskorrekturen von Debian aufzunehmen.
 * Die Images der Anwendung und der Ausführungsumgebung laufen als unprivilegierter Benutzer `node` (uid 1000), nie als root.
 
 ---
@@ -83,4 +84,4 @@ Sicherheitskorrekturen kommen in das neueste Release jeder unterstützten Linie:
 | 6.5.x | Ja |
 | Älter als 6.5 | Nein: Die Lösung ist ein Upgrade |
 
-Die [Upgrade-Anleitung](../upgrading/) beschreibt den Wechsel auf ein neueres Release, und [Upgrade auf v7](../upgrade-7.html) den Wechsel von 6.5.
+Die [Upgrade-Anleitung](../upgrading/) beschreibt den Wechsel auf ein neueres Release, und [Auf v7 aktualisieren](../upgrade-7.html) den Wechsel von 6.5.

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Expressões remotas
-parent: Expressões
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Expressões remotas"
+parent: "Expressões"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Expressões remotas
@@ -17,10 +17,10 @@ Funções do lado do servidor para datas, redes, ficheiros, SSH e nomes numerado
 
 ---
 
-Os exemplos seguintes são executados com a propriedade do campo `runLocal: false` (predefinição).  
+Os exemplos seguintes são executados com a propriedade do campo `runLocal: false` (predefinição).
 São avaliados no lado do servidor.
 
-Como avaliar código no servidor é um risco de segurança, a expressão é sanitizada e limitada às funções que vêm com o AnsibleForms e às [funções que acrescentar](#your-own-functions).  
+Como avaliar código no servidor é um risco de segurança, a expressão é sanitizada e limitada às funções que vêm com o AnsibleForms e às [funções que acrescentar](#your-own-functions).
 As expressões do lado do servidor destinam-se a obter informação de fontes de dados como ficheiros, APIs REST e comandos SSH.
 
 {: .important }
@@ -67,9 +67,9 @@ fn.fnCidr('172.16.0.1','255.255.0.0')
 
 ---
 
-## Obter o resultado de SSH
+## Obter a saída de SSH
 
-Execute um comando num host remoto por SSH e use o seu resultado:
+Execute um comando num host remoto por SSH e use a sua saída:
 
 ```javascript
 fn.fnSsh('root','172.16.0.1','ls -la')
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Obter um nome com numeração incremental
 
-Num array de strings com números incrementais (server001, server002, ...), pode ser necessário encontrar o nome seguinte disponível.  
+Num array de strings com números incrementais (server001, server002, ...), pode ser necessário encontrar o nome seguinte disponível.
 Esta função também está disponível como expressão local (sem o prefixo `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

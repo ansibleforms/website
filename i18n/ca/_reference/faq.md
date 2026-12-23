@@ -1,8 +1,8 @@
 ---
 layout: default
-title: PMF
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "PMF"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # Preguntes més freqüents
@@ -36,7 +36,7 @@ Els formularis de tots els repositoris git amb el tipus d'ús **Formularis** es 
 
 ### Sobre els repositoris
 
-AnsibleForms clona i fa pull dels repositoris git sota la ruta de repositoris (`REPO_PATH`), que es gestionen a **Configuració > Repositoris**. Els seus tipus d'ús defineixen què conté: formularis, playbooks, rols, credencials i qualsevol altre ajust guardat a git. Consulta [Repositoris git](repositories/).
+AnsibleForms clona i fa pull dels repositoris Git sota la ruta de repositoris (`REPO_PATH`), que es gestionen a **Configuració > Connexions > Repositoris**. Els seus tipus d'ús defineixen què conté cadascun: formularis, playbooks, rols, credencials i qualsevol altre ajust guardat a git. Consulta [Repositoris git](repositories/).
 
 ### Validació a VS Code dels fitxers de formulari
 
@@ -110,10 +110,10 @@ Passa aquesta variable a qualsevol rol o mòdul personalitzat que hagi d'escriur
 
 El runner suprimeix el fitxer un cop el playbook acaba i el darrer contingut s'ha desat a la tasca.
 
-**S'admeten els codis de color ANSI.**  
+**S'admeten els codis de color ANSI.**
 Els codis d'escapament ANSI estàndard (per exemple, `\033[92m` per al verd i `\033[91m` per al vermell) dels teus missatges de registre es mostren com a colors a la interfície, així que els estats d'èxit, avís i error es distingeixen d'un cop d'ull.
 
-**Cas d'ús típic:**  
+**Cas d'ús típic:**
 Un mòdul d'Ansible personalitzat en Python que fa una llarga seqüència de crides a API o d'operacions de dades (per exemple, un workflow de DR amb SnapMirror) pot afegir una línia per pas al fitxer de registre. Un operador que segueix la tasca a AnsibleForms veu aleshores el progrés en directe a la secció Fitxer de registre mentre la pàgina de la tasca la segueix.
 
 ### Informació d'AnsibleForms
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 Crear desplegables encadenats.
 
-Els camps `enum` (desplegables) poden contenir marcadors a la seva propietat `query` o `expression`, amb el format `$(another_field)` o `$(another_field[0].name)`.  
-Tan bon punt canvia el camp referenciat, el camp que el referencia es torna a avaluar, cosa que dona desplegables dinàmics i encadenats.  
+Els camps `enum` (desplegables) poden contenir marcadors a la seva propietat `query` o `expression`, amb el format `$(another_field)` o `$(another_field[0].name)`.
+Tan bon punt canvia el camp referenciat, el camp que el referencia es torna a avaluar, cosa que dona desplegables dinàmics i encadenats.
 L'aplicació web client torna a avaluar els camps cada 100 ms; amb els processadors actuals i el motor Chromium, això dona una experiència fluida.
 
 {: .note }
-> Una referència a un altre camp enum retorna els valors seleccionats, **no** la llista completa del desplegable. Fes servir la propietat `placeholderColumn` o la notació amb punts com ara `$(city.name)`.  
+> Una referència a un altre camp enum retorna els valors seleccionats, **no** la llista completa del desplegable. Fes servir la propietat `placeholderColumn` o la notació amb punts com ara `$(city.name)`.
 > **Novetat a la v4.0.20**: posar placeholderColumn a "*" retorna el registre complet en lloc d'una sola columna.
 
 Els exemples consulten `CONN1`, una [base de dades](databases.html) de Connexions > Bases de dades (des de la 7.5.0) o una credencial de tipus base de dades.
@@ -242,8 +242,8 @@ Els exemples consulten `CONN1`, una [base de dades](databases.html) de Connexion
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -260,14 +260,14 @@ Els exemples consulten `CONN1`, una [base de dades](databases.html) de Connexion
 
 Fer referència al valor d'un altre camp.
 
-Els marcadors són referències a altres camps del formulari.  
-Un marcador sempre té el format `$(reference)`, i tant les expressions com les consultes poden contenir marcadors.  
-Un marcador que apunta a un camp simple (text, número, contrasenya) conté el valor d'aquest camp.  
-Un marcador que apunta a un camp enum basat en objectes ha de fer servir la propietat `placeholderColumn` o la notació amb punts com ara `$(city.name)`.  
+Els marcadors són referències a altres camps del formulari.
+Un marcador sempre té el format `$(reference)`, i tant les expressions com les consultes poden contenir marcadors.
+Un marcador que apunta a un camp simple (text, número, contrasenya) conté el valor d'aquest camp.
+Un marcador que apunta a un camp enum basat en objectes ha de fer servir la propietat `placeholderColumn` o la notació amb punts com ara `$(city.name)`.
 Un marcador que apunta a un camp d'expressió retorna l'objecte complet, o pots fer servir una referència avançada, semblant a JavaScript, com ara `$(myarray[0].name)`.
 
 {: .important }
-> El marcador se substitueix **abans** que s'avaluï l'expressió. Si esperes que el resultat sigui una cadena, l'has d'envoltar amb cometes.  
+> El marcador se substitueix **abans** que s'avaluï l'expressió. Si esperes que el resultat sigui una cadena, l'has d'envoltar amb cometes.
 > **Novetat a la v4.0.20**: posar placeholderColumn a "*" retorna el registre complet en lloc d'una sola columna.
 
 ```yaml
@@ -281,11 +281,11 @@ Un marcador que apunta a un camp d'expressió retorna l'objecte complet, o pots 
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ Per a un valor predeterminat dinàmic basat en una expressió, mou l'element pre
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -542,7 +542,7 @@ Només es mostra la pàgina que correspon al `kind` triat. Els passos posteriors
 #### `optional: true`: permetre saltar-se un pas visible
 {: .no_toc }
 
-El pas **sempre es mostra** a l'indicador de passos, però l'usuari pot prémer **Següent** sense emplenar-lo, i **Envia** es permet encara que la pàgina no s'hagi visitat ni completat mai:
+El pas es mostra a la barra de passos amb un botó **Omet** al costat de **Següent**. Un pas omès no es valida i no envia cap valor; tots els altres passos visibles s'han de completar amb **Següent** abans que es permeti **Envia**:
 
 ```yaml
 wizard:
@@ -553,7 +553,7 @@ wizard:
     optional: true
 ```
 
-L'usuari pot obrir la pàgina Advanced, deixar-la buida, prémer Següent i anar directament a la pàgina de revisió.
+L'usuari pot prémer **Omet** a la pàgina Advanced i anar directament a la pàgina de revisió, que llista el pas com a omès. **Següent** continua comprovant la pàgina, així que per fer-lo servir cal emplenar-ne els camps obligatoris.
 
 {: .note }
 > `when:` controla la *visibilitat*; `optional:` controla *si la pàgina s'ha de completar*. No els combinis: per fer desaparèixer una pàgina, fes servir `when:`; per mantenir-la visible però opcional, fes servir `optional:`.
@@ -603,7 +603,7 @@ El `name` d'un pas del wizard (per defecte el nom del seu `subform`) és l'espai
 Passar credencials.
 
 Les credencials es poden passar de diverses maneres:
-* amb la propietat de camp `asCredential`  
+* amb la propietat de camp `asCredential`
 * amb la propietat de formulari `credentials` (parells clau-valor)
 * amb una extravar anomenada `__credentials__`
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -802,9 +802,9 @@ fields:
 
 Personalitzar AnsibleForms.
 
-AnsibleForms és una aplicació web. Quan l'executes de manera nativa amb Node.js, en pots substituir o canviar els fitxers.  
-Tanmateix, la manera recomanada és executar-la com una imatge de Docker i afegir-hi muntatges de volums o de fitxers. Els projectes de Docker Compose ja munten directoris per mantenir persistents la base de dades, els playbooks, els registres, els certificats i les claus SSH, i pots afegir-hi més muntatges. Un logotip propi es puja a la pàgina de configuració **Logotip**.  
-El fitxer `custom.js` conté les teves pròpies funcions de JavaScript per fer-les servir a les expressions. Les funcions integrades fan servir el prefix `fn.` (per exemple, fn.fnRestBasic); les funcions personalitzades fan servir el prefix `fnc.`.  
+AnsibleForms és una aplicació web. Quan l'executes de manera nativa amb Node.js, en pots substituir o canviar els fitxers.
+Tanmateix, la manera recomanada és executar-la com una imatge de Docker i afegir-hi muntatges de volums o de fitxers. Els projectes de Docker Compose ja munten directoris per mantenir persistents la base de dades, els playbooks, els registres, els certificats i les claus SSH, i pots afegir-hi més muntatges. Un logotip propi es puja a **Configuració > Aparença > Marca**.
+El fitxer `custom.js` conté les teves pròpies funcions de JavaScript per fer-les servir a les expressions. Les funcions integrades fan servir el prefix `fn.` (per exemple, fn.fnRestBasic); les funcions personalitzades fan servir el prefix `fnc.`.
 De la mateixa manera, pots afegir les teves pròpies definicions de jq al fitxer `jq.custom.definitions`.
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 Activar ytt.
 
-Per fer servir ytt, defineix `USE_YTT=1`.  
+Per fer servir ytt, defineix `USE_YTT=1`.
 Per a més informació sobre ytt, consulta https://carvel.dev/ytt/.
 
 {: .important }  
-> Aquesta funció no s'ha provat a fons, i no s'ha rebut cap comentari des que es va afegir com a millora.  
+> Aquesta funció no s'ha provat a fons, i no s'ha rebut cap comentari des que es va afegir com a millora.
 > Quan facis servir ytt, has de desactivar el dissenyador: el dissenyador converteix els fitxers YAML a JSON intermedi i elimina la sintaxi de ytt (que consisteix en comentaris YAML).
 
-Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt. Es poden proporcionar dades globalment definint variables d'entorn amb prefix:  
+Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt. Es poden proporcionar dades globalment definint variables d'entorn amb prefix:
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -884,7 +884,7 @@ constants:
 
 ### Com restringeixo el que poden fer els usuaris (opcions de rol)?
 
-A més de restringir quins formularis pot veure un rol, les `options` d'un rol activen o desactiven funcions de la interfície per als seus membres. Consulta [Opcions de rol](repositories/roles.html#role-options) per a cada opció, el seu valor predeterminat i com es combinen les opcions entre rols.
+A més de restringir quins formularis pot veure un rol, les `options` d'un rol activen o desactiven funcions de la interfície per als seus membres. Consulta [Opcions de rol](repositories/role-options.html) per a cada opció, el seu valor predeterminat i com es combinen les opcions entre rols.
 
 ### Com implemento una lògica RBAC pròpia als meus playbooks o formularis?
 
@@ -908,7 +908,7 @@ __ansibleforms__:
       # ...all resolved role options
 ```
 
-El teu playbook o qualsevol mòdul d'Ansible personalitzat pot, per tant, fer servir `__ansibleforms__.user` directament per a decisions detallades, per exemple per permetre només a certs grups modificar l'inventari de producció, o per escriure una traça d'auditoria amb el nom d'usuari de qui l'envia.
+El teu playbook o qualsevol mòdul d'Ansible personalitzat pot, per tant, fer servir `__ansibleforms__.user` directament per a decisions detallades, per exemple per permetre només a certs grups modificar l'inventari de producció, o per escriure un rastre d'auditoria amb el nom d'usuari de qui l'envia.
 
 Al **frontend**, el mateix objecte està disponible a través del camp especial `__user__`:
 

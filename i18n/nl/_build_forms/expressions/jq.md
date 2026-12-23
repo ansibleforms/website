@@ -1,9 +1,9 @@
 ---
 layout: default
-title: jq-query's
-parent: Expressies
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "jq-query's"
+parent: "Expressies"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # jq-query's
@@ -32,14 +32,14 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Vanaf 7.3.0 draait een jq-filter hooguit [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standaard 30) voordat hij wordt gestopt, en de uitvoer is begrensd op 64 MB. Dit geldt voor `fn.fnJq` en voor de jq-expressie van de functies voor REST, bestanden, inloggegevens en databasequery's.
+Vanaf 7.3.0 draait een jq-filter hooguit [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standaard 30) voordat hij wordt gestopt, en de uitvoer is begrensd op 64 MB. Dit geldt voor `fn.fnJq` en voor de jq-expressie van de functies voor REST, bestanden, referenties en databasequery's.
 
 ---
 
 ## Ingebouwde jq-functies
 
-Alle functies die gegevens ophalen, accepteren een JSON-query (jq), een taal om gegevensobjecten en arrays te bewerken.  
-Bij het bewerken van gegevens moet je soms bytes omrekenen naar KB, MB of GB, of getallen afronden.  
+De functies voor REST, bestanden, referenties, databasequery's en SSH accepteren een JSON-query (jq), om objecten en arrays om te vormen.
+Bij het bewerken van gegevens moet je soms bytes omrekenen naar KB, MB of GB, of getallen afronden.
 Daarvoor heeft AnsibleForms een paar eigen jq-functies:
 
 - **fn2KB**: bytes naar KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+Je kunt ook eigen jq-functies toevoegen, zie [Je eigen functies](remote.html#your-own-functions). De veldeigenschap `jq` vormt alleen het resultaat van een `query` om: geef bij een veld met een `expression` de jq in plaats daarvan aan de functie mee.

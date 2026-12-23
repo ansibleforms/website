@@ -1,9 +1,9 @@
 ---
 layout: default
-title: リストの行
-parent: 起動時の検証
+title: "リストの行"
+parent: "起動時の検証"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # リストの行
@@ -28,10 +28,10 @@ list フィールドの行がどのように検証されるか
 
 失敗した行は、 `rowErrors` に `index` とともに表示され ( `yaml` フィールドには index はありません)、ログには `disks[1].size (maxValue)` のように表示されます。
 
-各行がサブフォームのクエリを実行するため、1 回の起動に含められる行は、すべてのネストレベルを合わせて最大 **500 行** です。
+サーバーが起動ごとに解決するのは、すべてのネスト階層を合わせて最大 **500 行** です。各行がサブフォームのクエリを実行するためです。変更していない行と削除した行は数えません。これを超える起動は拒否されます。
 
 ---
 
 ## 行のマーカー
 
-リストが行に設定するマーカー ( `insertMarker`、 `updateMarker`、 `deleteMarker`。 `insertMarker` がない場合、リストが `allowDelete: false`、 `deleteMarker`、 `updateMarker` のいずれかを設定していれば、新しい行には `__inserted__` が付きます) は、マーカーを持つすべての行で playbook に届きます。削除された行は削除マーカー付きで送信されるため、playbook はその行を削除できます。6.4.1 より前は、リストの行がマーカーを持つのは、サブフォームがそれを (非表示の) フィールドとして宣言している場合だけでした。
+リストが行に設定するマーカー ( `insertMarker`、 `updateMarker`、 `deleteMarker`。 `insertMarker` がない場合、リストが `allowDelete: false`、 `deleteMarker`、 `updateMarker` のいずれかを設定していれば、新しい行には `__inserted__` が付きます) は、マーカーを持つすべての行でプレイブックに届きます。削除された行は削除マーカー付きで送信されるため、プレイブックはその行を削除できます。6.4.1 より前は、リストの行がマーカーを持つのは、サブフォームがそれを (非表示の) フィールドとして宣言している場合だけでした。

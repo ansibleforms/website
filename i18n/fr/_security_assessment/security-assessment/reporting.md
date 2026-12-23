@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Signaler une vulnérabilité
-nav_order: 4
-translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
+title: "Signaler une vulnérabilité"
+nav_order: 5
+translated_from: 638293db9a6911d7c97ddada92f6be8b4a6f02ff
 ---
 
 # Signaler une vulnérabilité

@@ -125,18 +125,15 @@ highlighter: rouge
 # (just_the_docs.collections below), led by a Font Awesome icon (_includes/components/site_nav.html).
 # nav_fold makes each group collapsible : they start closed, except the group of the current page.
 # The permalink keeps every page on the url it had before the groups existed :
-# _configure/seed/index.md is still /seed/, faq.md still /faq.html.
+# _git/seed/index.md is still /seed/, faq.md still /faq.html.
 collections:
-  introduction:
-    permalink: "/:path:output_ext"
-    output: true
   get_started:
     permalink: "/:path:output_ext"
     output: true
-  configure:
+  install:
     permalink: "/:path:output_ext"
     output: true
-  run:
+  use:
     permalink: "/:path:output_ext"
     output: true
   build_forms:
@@ -145,10 +142,25 @@ collections:
   workflows:
     permalink: "/:path:output_ext"
     output: true
+  run:
+    permalink: "/:path:output_ext"
+    output: true
+  builders:
+    permalink: "/:path:output_ext"
+    output: true
+  access:
+    permalink: "/:path:output_ext"
+    output: true
+  secrets:
+    permalink: "/:path:output_ext"
+    output: true
   notifications:
     permalink: "/:path:output_ext"
     output: true
-  use:
+  administer:
+    permalink: "/:path:output_ext"
+    output: true
+  git:
     permalink: "/:path:output_ext"
     output: true
   integrate:
@@ -163,21 +175,17 @@ collections:
 
 just_the_docs:
   collections:
-    introduction:
-      name: Introduction
-      icon: circle-info
-      nav_fold: true
     get_started:
       name: Get started
       icon: rocket
       nav_fold: true
-    configure:
-      name: Configure
-      icon: sliders
+    install:
+      name: Install
+      icon: download
       nav_fold: true
-    run:
-      name: Run
-      icon: play
+    use:
+      name: Use
+      icon: display
       nav_fold: true
     build_forms:
       name: Forms
@@ -187,13 +195,33 @@ just_the_docs:
       name: Workflows
       icon: diagram-project
       nav_fold: true
+    run:
+      name: Runners
+      icon: play
+      nav_fold: true
+    builders:
+      name: Builders
+      icon: hammer
+      nav_fold: true
+    access:
+      name: Access
+      icon: user-shield
+      nav_fold: true
+    secrets:
+      name: Credentials and secrets
+      icon: key
+      nav_fold: true
     notifications:
       name: Notifications
       icon: bell
       nav_fold: true
-    use:
-      name: User guide
-      icon: display
+    administer:
+      name: Administration
+      icon: sliders
+      nav_fold: true
+    git:
+      name: Config as code
+      icon: code-branch
       nav_fold: true
     integrate:
       name: Integrate

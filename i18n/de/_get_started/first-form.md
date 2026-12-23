@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Ihr erstes Formular
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "Ihr erstes Formular"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # Ihr erstes Formular
@@ -16,19 +16,11 @@ Schreiben Sie ein Playbook, bauen Sie im Designer ein Formular dafür, starten S
 
 ---
 
-Dieses Tutorial geht von einer frischen Installation aus, siehe [Installation](installation/). Es dauert etwa fünfzehn Minuten.
+Dieses Tutorial geht von einer frischen Installation aus, siehe [Installation](installation/). AnsibleForms zu installieren dauert etwa fünfzehn Minuten. Sie brauchen außerdem das Administratorkonto: `admin` / `AnsibleForms!123` bei einer frischen Installation oder Ihre eigenen Werte für [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME). Das Standardpasswort muss bei der ersten Anmeldung geändert werden.
 
 ---
 
-## 1. Anmelden
-
-Öffnen Sie AnsibleForms im Browser und melden Sie sich als Administrator an. Das Standardkonto ist `admin` / `AnsibleForms!123` (oder Ihre [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)-Werte); die Seite **Formulare** öffnet sich:
-
-![Die Seite Formulare mit Beispielformularen](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Das Ansible-Playbook schreiben
+## 1. Das Ansible-Playbook schreiben
 
 Ein `ansible`-Formular führt ein Playbook aus dem Playbook-Ordner aus, daher kommt das Playbook zuerst. Speichern Sie dies als `hello.yaml`:
 
@@ -67,7 +59,7 @@ cp hello.yaml /srv/apps/ansibleforms/persistent/playbooks/
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="compose" markdown="1" hidden>
 
-Der Ordner `data/playbooks` des docker-compose-Projekts:
+Der Ordner `data/playbooks` des Docker-Compose-Projekts:
 
 ```bash
 cp hello.yaml data/playbooks/
@@ -98,15 +90,15 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Wenn bei einem Git-Repository **Für Playbooks verwenden?** eingeschaltet ist, werden die Playbooks stattdessen aus diesem Repository ausgeführt: committen Sie `hello.yaml` dort. Siehe [Designer und Git](gui/designer-and-git.html).
+> Wenn ein Git-Repository den Verwendungstyp **Playbooks** hat, werden die Playbooks stattdessen aus diesem Repository ausgeführt: Committen Sie `hello.yaml` dort. Siehe [Designer und Git](gui/designer-and-git.html).
 
 ---
 
-## 3. Das Formular erstellen
+## 2. Das Formular erstellen
 
 Formulare sind YAML-Dateien im Formularordner. Der Designer bearbeitet sie im Browser und prüft sie vor dem Speichern.
 
-1. Klicken Sie im oberen Menü auf **Designer** und dann im linken Menü auf **Formulare**.
+1. Klicken Sie, als Administrator angemeldet, im oberen Menü auf **Designer** und dann im linken Menü auf **Formulare**.
 2. Klicken Sie auf den Schalter oben rechts (**Designer starten**). Er sperrt die Konfiguration, damit niemand anderes sie gleichzeitig bearbeitet, und zeigt danach **Von mir gesperrt**.
 3. Klicken Sie auf **Neue Datei**, die erste Schaltfläche der Werkzeugleiste, und geben Sie den Dateinamen `hello-world.yaml` ein. Der Designer fügt ihr ein Formular namens `New Form` hinzu.
 4. Ersetzen Sie das YAML im Editor durch dieses Formular:
@@ -172,15 +164,15 @@ Das Formular verwendet vier Feldtypen:
 
 ---
 
-## 4. Starten
+## 3. Das Formular starten
 
-Öffnen Sie das Formular über die Seite **Formulare**: klicken Sie im oberen Menü auf **Formulare** und wählen Sie **Hello world** in der Kategorie **Default**. Geben Sie Ihren Namen ein und ändern Sie die anderen Felder nach Belieben. Klicken Sie auf **Extra-Variablen anzeigen**, um zu sehen, was das Playbook erhält, und dann auf **Senden**:
+Öffnen Sie das Formular über die Seite **Formulare**: Klicken Sie im oberen Menü auf **Formulare** und wählen Sie **Hello world** in der Kategorie **Default**. Geben Sie Ihren Namen ein und ändern Sie die anderen Felder nach Belieben. Klicken Sie auf **Extra-Variablen anzeigen**, um zu sehen, was das Playbook erhält, und dann auf **Senden**:
 
 ![Ein Formular](assets/screenshots/form.jpg)
 
 ---
 
-## 5. Die Ausgabe verfolgen
+## 4. Die Ausgabe verfolgen
 
 Der Job startet sofort, und seine Ausgabe erscheint während der Ausführung unter dem Formular und endet mit einem Balken **Abgeschlossen**:
 
@@ -192,13 +184,13 @@ Die Warnung zum impliziten localhost ist ohne Inventar zu erwarten; ein echtes F
 
 ---
 
-## 6. In der Job-Historie finden
+## 5. Den Job im Jobverlauf finden
 
-Jeder Start wird als Job aufbewahrt. Klicken Sie im oberen Menü auf **Jobs**: der neue Job steht ganz oben unter **Alle Jobs**.
+Jeder Start wird als Job aufbewahrt. Klicken Sie im oberen Menü auf **Jobs**: Der neue Job steht ganz oben unter **Alle Jobs**.
 
-Klicken Sie auf den Job, um seine Ausgabe erneut zu sehen, und auf **Extra-Variablen anzeigen**, um zu sehen, was gesendet wurde. Die Symbole vor jedem Job starten ihn erneut oder löschen ihn:
+Klicken Sie auf den Job, um seine Ausgabe erneut zu sehen, und auf **Extra-Variablen anzeigen**, um zu sehen, was gesendet wurde. Das Menü (⋮) am Ende der Zeile jedes Jobs startet ihn erneut oder löscht ihn:
 
-![Die Job-Historie](assets/screenshots/job-output.jpg)
+![Ein Job und seine Ausgabe](assets/screenshots/job-output.jpg)
 
 ---
 

@@ -1,0 +1,26 @@
+# The titles and descriptions of the groups of source/_data/env_groups.yml, by their slug ; the
+# variables of each group are set there only, for every language.
+server:
+  title: "Server e database"
+  lead: "il server web, i proxy attendibili, la connessione a MySQL, l'account admin e ciò che esegue ogni processo (controller, worker o runner Node)"
+paths:
+  title: "Percorsi"
+  lead: "dove si trovano la configurazione, i moduli, i playbook, i workflow, i file caricati e i backup"
+retention:
+  title: "Backup e conservazione"
+  lead: "i comandi di backup, il backup prima di un aggiornamento e per quanto tempo si conservano backup, job e registri di audit"
+features:
+  title: "Funzionalità"
+  lead: "il designer, MCP, la chat, la convalida all'avvio, l'elenco dei job, le metriche, l'API di AWX e la registrazione delle query"
+configuration:
+  title: "Configurazione"
+  lead: "il seed di configurazione, dove è conservata la configurazione, git e ytt"
+security:
+  title: "Variabili di sicurezza"
+  lead: "limiti di accesso, password, single sign-on, token, crittografia, la policy del browser, limiti per REST in uscita e jq, mascheramento e le variabili VAULT_*, lette una volta per importare un archivio di segreti"
+logging:
+  title: "Registrazione"
+  lead: "i livelli di log, il formato, i file e per quanto tempo si conservano, syslog e i colori della console"
+system-tasks:
+  title: "Attività di sistema"
+  lead: "quando vengono eseguite le attività di sistema della pagina Job, dalle pulizie e dal backup notturni ai cicli dell'hub dei runner"

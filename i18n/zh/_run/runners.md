@@ -1,17 +1,17 @@
 ---
 layout: default
-title: 运行器
+title: "连接运行器"
 nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
+translated_from: a00624bcf872fb00e4bf315ca3f8c91b944a3e54
 ---
 
 # 运行器
 {: .no_toc }
 
-作业的运行位置：AnsibleForms 自带的运行器、AWX、AAP、Ascender 等
+作业的运行位置：AnsibleForms 运行器、AWX、AAP、Ascender 等
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -24,6 +24,8 @@ translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 ---
 
 ## 本节内容
+
+每个步骤都有单独的页面：
 
 | 页面 | 内容 |
 |---|---|
@@ -40,10 +42,14 @@ translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 | 表单类型 | 运行在以下类型的运行器上 | 运行的内容 |
 |---|---|---|
 | `ansible` | AnsibleForms | 在某个执行环境的容器中运行的 playbook |
-| `awx`、`aap`、`ascender` | AWX（包括 AWX、AAP 和 Ascender 几种产品） | 作业模板或工作流模板 |
+| `awx` | AWX，任一产品 | 作业模板或工作流模板 |
+| `aap` | AWX，任一产品 | 作业模板或工作流模板 |
+| `ascender` | AWX，任一产品 | 作业模板或工作流模板 |
 | `semaphore` | Semaphore | Semaphore UI 模板 |
 | `rundeck` | Rundeck | Rundeck 作业 |
 | `jenkins` | Jenkins | Jenkins 作业 |
+
+AWX、AAP 和 Ascender 是同一运行器类型的不同产品，共用一个默认运行器：未指定运行器的 `aap` 表单会在该默认运行器上运行，无论它是哪种产品。
 
 `workflow` 或 `subform` 表单没有自己的运行器：[工作流](workflows/) 的每个节点各自选择运行器。带有 `runner:` 的节点在该运行器上运行（AnsibleForms 的运行器，或 AWX、Semaphore、Rundeck 或 Jenkins 上的模板或作业），其他节点则在默认的 AnsibleForms 运行器上运行，因此同一个作业的各个节点可以在不同的运行器上运行。自 7 起已弃用、由工作流取代的 `multistep` 表单也是如此：它的每个步骤都在其自身类型所需的运行器上运行。
 

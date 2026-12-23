@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Propriedades comuns
-parent: "Tipos de formulário"
+title: "Propriedades comuns"
+parent: "Ficheiros de formulário"
 nav_order: 1
-translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
+translated_from: bcb574d0892262f689ed99e36ccdef6507768652
 ---
 
 # Propriedades comuns dos formulários
@@ -44,17 +44,17 @@ As propriedades partilhadas por todos os tipos de formulário:
       <td>
         <span id="common_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / obrigatório</span>{% endif %}
-        {% if var.unique == true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique == true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">adicionado na versão {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
           <strong>{{ var.short }}</strong><br>
           {% if var.docsObjectLink %}
           {% assign link_start = var.docsObjectLink | slice: 0 %}
-          <a href="{% if link_start == '/' %}{{ var.docsObjectLink | relative_url }}{% else %}{{ var.docsObjectLink }}{% endif %}">🔗 
+          <a href="{% if link_start == '/' %}{{ var.docsObjectLink | relative_url }}{% else %}{{ var.docsObjectLink }}{% endif %}">🔗
           {% endif %}
           {% if var.allowed != nil %}
           <span class="af-type">{{ var.allowed }}</span>
@@ -71,9 +71,9 @@ As propriedades partilhadas por todos os tipos de formulário:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinido)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

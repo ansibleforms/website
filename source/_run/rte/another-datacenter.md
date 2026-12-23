@@ -37,7 +37,7 @@ The controller, its worker and its database stay where they are, in datacenter 1
 |---|---|---|
 | Datacenter 1 | The controller nodes, the worker, the database (as today) | Nothing new: it takes the runner's socket on its usual HTTPS address |
 | Datacenter 2, the runner host | Docker or Podman, and the runner's container | The controller at `CONTROLLER_URL` over HTTPS, and the engine's socket on this host |
-| Datacenter 2, a job's container | One per job, from the image of a [execution environment](../runtime-environments.html), removed at its end | The managed hosts of datacenter 2 |
+| Datacenter 2, a job's container | One per job, from the image of an [execution environment](../runtime-environments.html), removed at its end | The managed hosts of datacenter 2 |
 
 The runner holds no database credentials and no `ENCRYPTION_SECRET`, only a token of its own. Nothing connects to it, so it needs no open port, no DNS name and no certificate. The controller sends the playbooks, the inventories and the job's credentials, sealed, with each job (`RTE_FILES=transfer`, the default), so the host needs no copy of them and no shared disk.
 
@@ -118,7 +118,7 @@ The runner and its jobs open every connection themselves. Nothing reaches the ho
 
 Open no incoming port for the runner. Its `PORT` (`8000`) serves only `/live` and `/ready`, for the probes on this host. The pulls are the engine's own, not the runner's: a proxy for them is set on Docker or Podman, not in the runner's settings.
 
-The runner dials `CONTROLLER_URL` with `/api/v2/rte/socket` added, as a WebSocket. A reverse proxy in front of the controller must pass the upgrade on for that path (see [Runner WebSockets](../production/reverse-proxy.html#runner-websockets)). Check from here that the controller answers:
+The runner dials `CONTROLLER_URL` with `/api/v2/rte/socket` added, as a WebSocket. A reverse proxy in front of the controller must pass the upgrade on for that path (see [runner WebSockets](../production/reverse-proxy.html#runner-websockets)). Check from here that the controller answers:
 
 ```bash
 curl -sS https://forms.example.com/api/v2/version
@@ -364,9 +364,9 @@ With a join token, the runner is approved at once and its description names the 
 The runner's entry under **Connections > Runners** shows whether it is connected and which images its jobs run in:
 
 1. **Connections > Runners** lists the runner `rte-dc2`, type AnsibleForms. Turn on **Columns > Connection** to see **Connected** in the list
-2. Open it. Its **Settings** tab shows **Mode** Outbound and the **Connection** badge **Connected**; on hover it names the controller node that holds the socket, the runner's release and how many of its jobs run
-3. On the same tab, **Default image** stays **Its own image (RTE_IMAGE)**, or names another image for the jobs of this runner
-4. Click **Test connection**: it says **Runner connection is OK**. It calls nothing: it reads which controller node holds the runner's socket (`runner_leases`) and checks the contract the runner spoke when it connected
+2. Open it. Its **Details** tab shows **Mode** Outbound and the **Connection** badge **Connected**; on hover it names the controller node that holds the socket, the runner's release and how many of its jobs run
+3. On its **Settings** tab, **Default image** stays **Its own image (RTE_IMAGE)**, or names another image for the jobs of this runner
+4. Click **Test connection**: it says **Runner connection is OK**, with the runner's release and the controller node. It calls nothing: it reads which controller node holds the runner's socket (`runner_leases`) and checks the contract the runner spoke when it connected
 5. Give it a description, such as *Datacenter 2*
 6. Leave **Default** on the runner of datacenter 1, unless every playbook form without a `runner:` should run in datacenter 2
 
@@ -418,7 +418,7 @@ runner: rte-dc2
 executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
-See [Runners](../runners.html) for the default runner and the other runner types.
+See [runners](../runners.html) for the default runner and the other runner types.
 
 ---
 

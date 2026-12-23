@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "FAQ"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # Najczęściej zadawane pytania
@@ -36,7 +36,7 @@ Formularze z każdego repozytorium Git z typem zastosowania **Formularze** są s
 
 ### O repozytoriach
 
-AnsibleForms klonuje i pobiera repozytoria Git w ścieżce repozytoriów (`REPO_PATH`), zarządzane w **Ustawienia > Repozytoria**. Jego typy zastosowania określają, co ono zawiera: formularze, playbooki, role, poświadczenia i wszystkie inne ustawienia przechowywane w git. Zobacz [Repozytoria git](repositories/).
+AnsibleForms klonuje i pobiera repozytoria Git w ścieżce repozytoriów (`REPO_PATH`), zarządzane w **Ustawienia > Połączenia > Repozytoria**. Typy zastosowania repozytorium określają, co ono zawiera: formularze, playbooki, role, poświadczenia i wszystkie inne ustawienia przechowywane w git. Zobacz [Repozytoria git](repositories/).
 
 ### Walidacja plików formularzy w VS Code
 
@@ -110,10 +110,10 @@ Przekaż tę zmienną do każdej roli lub modułu własnego, który ma zapisywa�
 
 Runner usuwa plik, gdy playbook się kończy, a ostatnia zawartość zostaje zapisana w zadaniu.
 
-**Kolorowanie ANSI jest obsługiwane.**  
+**Kolorowanie ANSI jest obsługiwane.**
 Standardowe sekwencje ucieczki ANSI (na przykład `\033[92m` dla zielonego i `\033[91m` dla czerwonego) w komunikatach dziennika są wyświetlane w interfejsie jako kolory, więc stany sukcesu, ostrzeżenia i błędu można odróżnić na pierwszy rzut oka.
 
-**Typowy przypadek użycia:**  
+**Typowy przypadek użycia:**
 Własny moduł Ansible w Pythonie, który wykonuje długą sekwencję wywołań API lub operacji na danych (na przykład workflow DR SnapMirror), może dopisywać do pliku dziennika jeden wiersz na każdy krok. Operator obserwujący zadanie w AnsibleForms widzi wtedy postęp na żywo w sekcji Plik dziennika, ponieważ strona zadania je śledzi.
 
 ### Informacje o AnsibleForms
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 Tworzenie kaskadowych list rozwijanych.
 
-Pola `enum` (listy rozwijane) mogą zawierać symbole zastępcze we właściwości `query` lub `expression`, w formacie `$(another_field)` lub `$(another_field[0].name)`.  
-Gdy tylko pole, do którego się odwołują, się zmieni, pole odwołujące się jest ponownie obliczane, co daje dynamiczne, kaskadowe listy rozwijane.  
+Pola `enum` (listy rozwijane) mogą zawierać symbole zastępcze we właściwości `query` lub `expression`, w formacie `$(another_field)` lub `$(another_field[0].name)`.
+Gdy tylko pole, do którego się odwołują, się zmieni, pole odwołujące się jest ponownie obliczane, co daje dynamiczne, kaskadowe listy rozwijane.
 Aplikacja webowa klienta ponownie oblicza pola co 100 ms; przy obecnych procesorach i silniku Chromium działa to zupełnie płynnie.
 
 {: .note }
-> Odwołanie do innego pola enum zwraca wybrane wartości, **a nie** całą listę rozwijaną. Użyj właściwości `placeholderColumn` lub notacji z kropką, na przykład `$(city.name)`.  
+> Odwołanie do innego pola enum zwraca wybrane wartości, **a nie** całą listę rozwijaną. Użyj właściwości `placeholderColumn` lub notacji z kropką, na przykład `$(city.name)`.
 > **Nowość w v4.0.20**: ustawienie placeholderColumn na "*" zwraca cały rekord zamiast jednej kolumny.
 
 Przykłady odpytują `CONN1`, [bazę danych](databases.html) z Połączenia > Bazy danych (od wersji 7.5.0) lub poświadczenie typu baza danych.
@@ -242,8 +242,8 @@ Przykłady odpytują `CONN1`, [bazę danych](databases.html) z Połączenia > Ba
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -260,14 +260,14 @@ Przykłady odpytują `CONN1`, [bazę danych](databases.html) z Połączenia > Ba
 
 Odwoływanie się do wartości innego pola.
 
-Symbole zastępcze to odwołania do innych pól formularza.  
-Symbol zastępczy ma zawsze format `$(reference)`, a symbole zastępcze mogą zawierać zarówno wyrażenia, jak i zapytania.  
-Symbol zastępczy wskazujący proste pole (text, number, password) zawiera wartość tego pola.  
-Symbol zastępczy wskazujący pole enum oparte na obiektach musi używać właściwości `placeholderColumn` lub notacji z kropką, na przykład `$(city.name)`.  
+Symbole zastępcze to odwołania do innych pól formularza.
+Symbol zastępczy ma zawsze format `$(reference)`, a symbole zastępcze mogą zawierać zarówno wyrażenia, jak i zapytania.
+Symbol zastępczy wskazujący proste pole (text, number, password) zawiera wartość tego pola.
+Symbol zastępczy wskazujący pole enum oparte na obiektach musi używać właściwości `placeholderColumn` lub notacji z kropką, na przykład `$(city.name)`.
 Symbol zastępczy wskazujący pole expression zwraca cały obiekt; możesz też użyć zaawansowanego odwołania w stylu JavaScript, na przykład `$(myarray[0].name)`.
 
 {: .important }
-> Symbol zastępczy jest podstawiany **przed** obliczeniem wyrażenia. Jeśli wynik ma być ciągiem znaków, musisz ująć go w cudzysłowy.  
+> Symbol zastępczy jest podstawiany **przed** obliczeniem wyrażenia. Jeśli wynik ma być ciągiem znaków, musisz ująć go w cudzysłowy.
 > **Nowość w v4.0.20**: ustawienie placeholderColumn na "*" zwraca cały rekord zamiast jednej kolumny.
 
 ```yaml
@@ -281,11 +281,11 @@ Symbol zastępczy wskazujący pole expression zwraca cały obiekt; możesz też 
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ Aby uzyskać dynamiczną wartość domyślną opartą na wyrażeniu, przenieś d
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -542,7 +542,7 @@ Pokazywana jest tylko strona pasująca do wybranego `kind`. Kroki po ukrytym kro
 #### `optional: true`: możliwość pominięcia widocznego kroku
 {: .no_toc }
 
-Krok jest **zawsze widoczny** w pasku kroków, ale użytkownik może nacisnąć **Dalej** bez jego wypełniania, a **Wyślij** jest dozwolone, nawet jeśli strona nie została odwiedzona ani ukończona:
+Krok jest pokazywany na pasku kroków z przyciskiem **Pomiń** obok **Dalej**. Pominięty krok nie jest sprawdzany i nie wysyła wartości; każdy inny widoczny krok trzeba ukończyć przyciskiem **Dalej**, zanim **Wyślij** będzie dostępne:
 
 ```yaml
 wizard:
@@ -553,7 +553,7 @@ wizard:
     optional: true
 ```
 
-Użytkownik może otworzyć stronę Advanced, zostawić ją pustą, nacisnąć Dalej i przejść bezpośrednio do strony przeglądu.
+Użytkownik może nacisnąć **Pomiń** na stronie Advanced i przejść od razu do strony podsumowania, która pokazuje krok jako pominięty. **Dalej** nadal sprawdza stronę, więc aby go użyć, trzeba wypełnić jej wymagane pola.
 
 {: .note }
 > `when:` steruje *widocznością*; `optional:` steruje tym, *czy stronę trzeba ukończyć*. Nie łącz ich: aby strona zniknęła, użyj `when:`; aby pozostała widoczna, ale możliwa do pominięcia, użyj `optional:`.
@@ -603,7 +603,7 @@ To ten sam mechanizm `__parent__`, którego używają podformularze `list` i `ya
 Przekazywanie poświadczeń.
 
 Poświadczenia można przekazywać na kilka sposobów:
-* za pomocą właściwości pola `asCredential`  
+* za pomocą właściwości pola `asCredential`
 * za pomocą właściwości formularza `credentials` (pary klucz-wartość)
 * za pomocą extravar o nazwie `__credentials__`
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -802,9 +802,9 @@ fields:
 
 Dostosowywanie AnsibleForms.
 
-AnsibleForms to aplikacja webowa. Gdy uruchamiasz ją natywnie w Node.js, możesz zastępować lub zmieniać jej pliki.  
-Zalecanym podejściem jest jednak uruchamianie jej jako obrazu Docker i dodawanie mapowań wolumenów lub plików. Projekty Docker Compose już mapują katalogi, aby baza danych, playbooki, dzienniki, certyfikaty i klucze SSH były trwałe, i możesz dodać kolejne mapowania. Własne logo przesyła się na stronie ustawień **Logo**.  
-Plik `custom.js` zawiera Twoje własne funkcje JavaScript do użycia w wyrażeniach. Funkcje wbudowane mają prefiks `fn.` (na przykład fn.fnRestBasic); funkcje własne mają prefiks `fnc.`.  
+AnsibleForms to aplikacja webowa. Gdy uruchamiasz ją natywnie w Node.js, możesz zastępować lub zmieniać jej pliki.
+Zalecanym podejściem jest jednak uruchamianie jej jako obrazu Docker i dodawanie mapowań wolumenów lub plików. Projekty Docker Compose już mapują katalogi, aby baza danych, playbooki, dzienniki, certyfikaty i klucze SSH były trwałe, i możesz dodać kolejne mapowania. Własne logo przesyła się w **Ustawienia > Wygląd > Branding**.
+Plik `custom.js` zawiera twoje własne funkcje JavaScript do użycia w wyrażeniach. Funkcje wbudowane mają prefiks `fn.` (na przykład fn.fnRestBasic); funkcje własne mają prefiks `fnc.`.
 W ten sam sposób możesz dodać własne definicje jq w pliku `jq.custom.definitions`.
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 Włączanie ytt.
 
-Aby używać ytt, ustaw `USE_YTT=1`.  
+Aby używać ytt, ustaw `USE_YTT=1`.
 Więcej informacji o ytt znajdziesz na https://carvel.dev/ytt/.
 
 {: .important }  
-> Ta funkcja nie została gruntownie przetestowana i od czasu dodania jej jako usprawnienia nie otrzymano żadnych opinii.  
+> Ta funkcja nie została gruntownie przetestowana i od czasu dodania jej jako usprawnienia nie otrzymano żadnych opinii.
 > Używając ytt, musisz wyłączyć projektanta: projektant konwertuje pliki YAML do pośredniego JSON i usuwa składnię ytt (która składa się z komentarzy YAML).
 
-W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt. Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:  
+W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt. Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -884,7 +884,7 @@ constants:
 
 ### Jak ograniczyć, co mogą robić użytkownicy (opcje ról)?
 
-Poza ograniczaniem tego, które formularze widzi rola, `options` roli włączają lub wyłączają funkcje interfejsu dla jej członków. Wszystkie opcje, ich wartości domyślne i sposób łączenia opcji z różnych ról opisuje [Opcje ról](repositories/roles.html#role-options).
+Poza ograniczaniem tego, które formularze widzi rola, `options` roli włączają lub wyłączają funkcje interfejsu dla jej członków. Wszystkie opcje, ich wartości domyślne i sposób łączenia opcji z różnych ról opisuje [Opcje ról](repositories/role-options.html).
 
 ### Jak zaimplementować własną logikę RBAC w playbookach lub formularzach?
 
@@ -973,7 +973,7 @@ Gdy ustawione są zarówno dzień miesiąca, jak i dzień tygodnia, harmonogram 
 Na stronie **Harmonogramy** edytor cron opisuje wyrażenie i pokazuje podgląd jego następnych uruchomień. Nie akceptuje skrótów takich jak `@daily`, symbolu wieloznacznego `?` ani modyfikatora `W` (najbliższy dzień roboczy), więc trzymaj się postaci z tabeli.
 
 {: .note }
-> **Strefa czasowa** Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (domyślnie `UTC`), a nie w strefie czasowej Twojego profilu lub przeglądarki. `0 2 * * *` z `LOG_TZ=Europe/Madrid` uruchamia się o 02:00 czasu madryckiego przez cały rok, z uwzględnieniem czasu letniego. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie. Harmonogramy pobierania repozytoriów używają tej samej strefy.
+> **Strefa czasowa** Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (domyślnie `UTC`), a nie w strefie czasowej twojego profilu lub przeglądarki. `0 2 * * *` z `LOG_TZ=Europe/Madrid` uruchamia się o 02:00 czasu madryckiego przez cały rok, z uwzględnieniem czasu letniego. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie. Harmonogramy pobierania repozytoriów używają tej samej strefy.
 
 ---
 
@@ -981,7 +981,7 @@ Na stronie **Harmonogramy** edytor cron opisuje wyrażenie i pokazuje podgląd j
 
 ### Jak zapisać i ponownie wczytać dane formularza bez uruchamiania zadania?
 
-Wybierz **Zapisz** z listy rozwijanej obok **Wyślij**, aby zapisać wartości pól, a później **Wczytaj zapisany formularz**, aby je przywrócić. Pola haseł nigdy nie są zapisywane. Wymaga to opcji roli `allowStoredJobs`. Zobacz [Zapisane zadania](jobs/stored-jobs.html).
+Wybierz **Zapisz** z listy rozwijanej obok **Wyślij**, aby zapisać wartości pól, a później **Wczytaj z zapisanych**, aby je przywrócić. Pola haseł nigdy nie są zapisywane. Wymaga to opcji roli `allowStoredJobs`. Zobacz [Zapisane zadania](jobs/stored-jobs.html).
 
 ---
 
@@ -1272,3 +1272,4 @@ Właściwość `from` kolumn enum w `tableFields` wypełniała opcje listy rozwi
 
 {: .note }
 > `$(__parent__.available_departments)` zwraca **bieżącą wartość** tego pola, więc jeśli samo to pole jest dynamicznym polem expression, podformularz zawsze widzi najnowszy obliczony wynik z formularza nadrzędnego.
+

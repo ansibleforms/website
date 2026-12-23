@@ -1,9 +1,9 @@
 ---
 layout: default
-title: API REST
-parent: Expressions
-nav_order: 3
-translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
+title: "API REST"
+parent: "Expressions"
+nav_order: 4
+translated_from: b1213e6c44aec9e149cb72cc076f6ca3e557a7a3
 ---
 
 # API REST
@@ -99,8 +99,8 @@ fn.fnRestJwtSecure(
 // - body : in case of post and put
 // - credential_name : Encrypted credential will be looked up.  The password will be the token.
 // - jq-expression : an optional jq-expression (https://jqplay.org)
-// - sort-object : a sort object to sort the result   
-// - hasBigInt : a boolean indicating if it should convert Int64 to string 
+// - sort-object : a sort object to sort the result
+// - hasBigInt : a boolean indicating if it should convert Int64 to string
 // - tokenPrefix : a prefix, defaults to 'Bearer' (v5.0.0)
 ```
 
@@ -132,7 +132,7 @@ fn.fnRestAdvanced(
 // - jq-expression : an optional jq-expression (https://jqplay.org)
 // - sort-object : a sorting object to order the results
 // - hasBigInt : a boolean indicating if it should convert Int64 to string
-// - raw : return data and response_headers  
+// - raw : return data and response_headers
   
 // 3 function-placeholders are allowed in the headers:
 // - base64(credential_name) : will create a base64 encoded "username:password".  prefix with "basic" if required
@@ -144,11 +144,13 @@ fn.fnRestAdvanced(
 
 ## Certificats et délais d'attente
 
-Depuis la 7.3.0, chaque fonction d'aide REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) vérifie le certificat TLS du point de terminaison et cesse d'attendre après un délai fixé :
+Depuis la 7.3.0, chaque fonction d'aide REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) vérifie le certificat TLS de l'endpoint et cesse d'attendre après un délai fixé :
 
 | Paramètre | Ce qu'il change |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` désactive la vérification du certificat. Jusqu'à la 7.2.0, il n'était jamais vérifié ; laissez-le à `0` et faites plutôt confiance à une CA privée avec `NODE_EXTRA_CA_CERTS` |
-| [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Combien de temps un appel attend une réponse, 60 secondes par défaut ; un point de terminaison qui ne répond jamais fait alors échouer le champ au lieu de le bloquer |
+| [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Combien de temps un appel attend une réponse, 60 secondes par défaut ; un endpoint qui ne répond jamais fait alors échouer le champ au lieu de le bloquer |
 
-Depuis la 7.3.0, un champ dont le point de terminaison a un certificat auto-signé échoue avec une erreur de certificat tant que l'un des deux n'est pas défini. [Appels REST et jq](../customization/security.html#rest-calls-and-jq) décrit les deux, et comment faire confiance à une CA privée pour tous les appels REST à la fois. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) n'est pas une fonction d'aide REST : elle ignore les deux paramètres, vérifie toujours le certificat et attend au maximum 30 secondes.
+[`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) et [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) limitent les hôtes que ces fonctions peuvent appeler.
+
+Depuis la 7.3.0, un champ dont l'endpoint a un certificat auto-signé échoue avec une erreur de certificat tant que l'un des deux n'est pas défini. [Appels REST et jq](../customization/security.html#rest-calls-and-jq) décrit les deux, et comment faire confiance à une CA privée pour tous les appels REST à la fois. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) n'est pas une fonction d'aide REST : elle ignore les deux paramètres, vérifie toujours le certificat et attend au maximum 30 secondes.

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Acties bij jobstatus
-parent: "Formuliertypen"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "Acties bij jobstatus"
+parent: "Formulierbestanden"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # Acties bij jobstatus
@@ -29,6 +29,8 @@ De volgende hooks zijn beschikbaar:
 - `onFinish` - gaat af wanneer de job eindigt, ongeacht zijn status
 - `onAbort` - gaat af wanneer de job wordt afgebroken
 
+Een job die eindigt met status `warning` of `rejected`, activeert alleen `onFinish`.
+
 ---
 
 ## Attributen
@@ -48,10 +50,10 @@ De attributen van een actie bij jobstatus:
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / verplicht</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / uniek</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ Voorbeelden van acties bij jobstatus, in YAML:
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}De definitie, in YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

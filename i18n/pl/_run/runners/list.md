@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Dodawanie runnera
-parent: Runnery
+title: "Dodawanie runnera"
+parent: "Podłączanie runnera"
 nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: f6118dd381f7707a46c9d858451051f6a62a843f
+translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
 ---
 
 # Dodawanie runnera
@@ -22,7 +22,7 @@ Kto może dodać runner, lista i zatwierdzanie runnera proszącego o dołączeni
 
 ## Kto może go dodać
 
-Runner otrzymuje poświadczenia każdego zadania, które uruchamia, więc runnerami zarządza tylko rola **admin**. Admin dodaje, zmienia, włącza, wyłącza i usuwa runnery oraz zatwierdza lub odrzuca runner, który poprosił o dołączenie. Użytkownicy z dostępem do ustawień je widzą i mogą je testować, ale nie mogą ich zmieniać. Runner zadeklarowany w [config seed](../seed/) jest na swojej stronie tylko do odczytu: zmień go zamiast tego w pliku seed.
+Runner otrzymuje poświadczenia każdego zadania, które uruchamia, więc runnerami zarządza tylko rola **admin**. Admin dodaje, zmienia, włącza, wyłącza i usuwa runnery oraz zatwierdza lub odrzuca runner, który poprosił o dołączenie. Użytkownicy z dostępem do wszystkich ustawień lub tylko do połączeń je widzą i mogą je testować, ale nie mogą ich zmieniać. Runner zadeklarowany w [config seedzie](../seed/) jest na swojej stronie tylko do odczytu: zmień go zamiast tego w pliku seeda.
 
 ---
 
@@ -39,7 +39,7 @@ Strona w **Połączenia > Runnery** wyświetla każdy runner z tymi kolumnami:
 
 **Kolumny** dodaje dwie kolejne, domyślnie wyłączone: **Tryb**, czyli tryb runnera AnsibleForms (Wychodzący, Przychodzący lub Baza danych (przestarzały), zobacz [Tryby](../rte/modes.html)), oraz **Połączenie**, czyli czy węzeł kontrolera trzyma gniazdo do runnera w trybie gniazda: **Połączony** lub **Niepołączony**.
 
-Od wersji 7.3.0 runnery czekające na zatwierdzenie nie są na liście, tylko w powiadomieniu nad nią, zobacz [Zatwierdzanie runnera](#approving-a-runner). **Dodaj runner** otwiera okno w krokach: **Runner** (nazwa i opis), **Typ** i **Poświadczenia**. Runner AnsibleForms ma po **Typ** dwa kolejne: **Tryb** (Wychodzący, domyślny dla nowego, Przychodzący lub Baza danych (przestarzały)) i **Obraz**, obraz, który uruchamia jego kontener, aby go z niego uruchomić. W kroku **Typ** każdy produkt ma podpowiedź: podpowiedź AnsibleForms brzmi *Własny runner AnsibleForms, dla playbooków i workflowów*. Wiersz otwiera własną stronę runnera, a jego menu oferuje:
+Od wersji 7.3.0 runnery czekające na zatwierdzenie nie są na liście, tylko w powiadomieniu nad nią, zobacz [Zatwierdzanie runnera](#approving-a-runner). **Dodaj runner** otwiera okno w krokach: **Runner** (nazwa i opis), **Typ** i **Poświadczenia**. Runner AnsibleForms ma po **Typ** dwa kolejne: **Tryb** (Wychodzący, domyślny, lub Przychodzący) i **Obraz**, czyli notatkę o obrazie, z którego uruchamia się jego kontener. W kroku **Typ** każdy produkt ma podpowiedź: podpowiedź AnsibleForms brzmi *Własny runner AnsibleForms, dla playbooków i workflowów*. Wiersz otwiera własną stronę runnera, a jego menu oferuje:
 
 | Akcja | Co robi |
 |---|---|
@@ -92,7 +92,7 @@ Runnery czekające na zatwierdzenie znikają z listy w **Połączenia > Runnery*
 
 | Pole | Co pokazuje |
 |---|---|
-| Odcisk | Pierwsze 8 cyfr szesnastkowych SHA-256 jego `RTE_TOKEN`, jako `abcd-ef12`. Runner zapisuje go przy starcie, a [instalator](../installation/installer.html#a-runner) wypisuje go na końcu. Musi być taki sam |
+| Odcisk | Pierwsze 8 cyfr szesnastkowych SHA-256 jego `RTE_TOKEN`, jako `abcd-ef12`. Runner zapisuje go w dzienniku, gdy prosi o dołączenie, a runner Node także przy każdym starcie, a [instalator](../installation/installer.html#a-runner) wypisuje go na końcu. Musi być taki sam |
 | Odcisk certyfikatu | W oknie, dla runnera przychodzącego przez HTTPS: pierwsze 8 cyfr szesnastkowych SHA-256 certyfikatu, który przypina kontroler (jego bajtów DER), jako `abcd-ef12`. Runner zapisuje go przy starcie, a [instalator](../installation/installer.html#a-runner) wypisuje go na końcu. Musi być taki sam |
 | Host | Host, na którym działa |
 | Adres IP | Adres, z którego wywołał kontroler |
@@ -114,7 +114,7 @@ Tylko admin zatwierdza lub odrzuca runner.
 
 ## Tokeny dołączenia
 
-Token dołączenia od razu zatwierdza runner, dla instalacji bez nadzoru: runner uruchomiony z [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) albo zainstalowany z opcją `--join` instalatora przedstawia go raz i jest dodawany jako włączony, bez czekania. Tokeny dołączenia nie mają strony w interfejsie: admin tworzy je przez [REST API](../api/), pod `/api/v2/runner`:
+Token dołączenia od razu zatwierdza runner, dla instalacji bez nadzoru: runner uruchomiony z [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) albo zainstalowany z opcją `--join` instalatora przedstawia go raz i jest dodawany jako włączony, bez czekania. Tokeny dołączenia nie mają strony w interfejsie: admin tworzy je przez [API REST](../api/), pod `/api/v2/runner`:
 
 | Wywołanie | Co robi |
 |---|---|
@@ -145,4 +145,4 @@ Runner zainstalowany ponownie z nowym tokenem loguje się więc tokenem ze swoje
 
 ## Rejestracja w trybie bazy danych
 
-Runner Node w trybie bazy danych, przestarzałym od wersji 7.3.0, domyślnie sam się rejestruje, pod swoim `RTE_URL`, a w przeciwnym razie pod własnym adresem i portem. Worker usuwa taki runner, gdy nie zapisał sygnału życia przez 10 minut. Runner dodany ręcznie, przez config seed lub przez runner w trybie gniazda nigdy nie jest usuwany w ten sposób. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), który włącza lub wyłącza tę rejestrację, jest przestarzały w 7.3.0 razem z trybem bazy danych: runner w trybie gniazda prosi o dołączenie albo dołącza tokenem dołączenia. Aby w międzyczasie samemu zarządzać takimi runnerami, uruchom runner z `RTE_REGISTER=0` i dodaj go tutaj z typem AnsibleForms, trybem **Baza danych (przestarzały)** i poświadczeniem AnsibleForms z jego adresem i tym samym tokenem. Aby przenieść go do trybu gniazda, zobacz [Tryby](../rte/modes.html#database-deprecated).
+Runner Node w trybie bazy danych, przestarzałym od wersji 7.3.0, domyślnie sam się rejestruje, pod swoim `RTE_URL`, a w przeciwnym razie pod własnym adresem i portem. Worker usuwa taki runner, gdy nie zapisał sygnału życia przez 10 minut. Runner dodany ręcznie, przez config seed lub przez runner w trybie gniazda nigdy nie jest usuwany w ten sposób. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), który włącza lub wyłącza tę rejestrację, jest przestarzały w 7.3.0 razem z trybem bazy danych: runner w trybie gniazda prosi o dołączenie albo dołącza tokenem dołączenia. Aby w międzyczasie samemu zarządzać takimi runnerami, uruchom runner z `RTE_REGISTER=0` i zadeklaruj go w [config seedzie](../seed/) z `rte_mode: database` i poświadczeniem AnsibleForms z jego adresem i tym samym tokenem: okno oferuje tylko tryby gniazda. Aby przenieść go do trybu gniazda, zobacz [Tryby](../rte/modes.html#database-deprecated).

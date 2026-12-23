@@ -1,11 +1,11 @@
 ---
 layout: default
-title: 作业通知
-nav_order: 3
+title: "作业通知"
+nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
 ---
 
 # 作业通知
@@ -39,13 +39,15 @@ notifications:
 
 `recipients` 是邮件地址：每个地址收到一封邮件。`channels` 是管理员在 **连接 > 通知** 下添加的[通知通道](../notification-channels.html)的名称：Slack、Microsoft Teams、Telegram 或 Webhook，每个都会收到一条简短的消息，写明表单、作业和发生的事，并带有指向作业的链接。表单需要两者之一，或两者都有。
 
-`channels` 中也可以写邮件通道。这样，发给 `recipients` 的邮件会通过该服务器而不是默认服务器发送，适合邮件必须经由特定中继发出的表单。
+`channels` 中也可以写邮件通道。这样，发给 `recipients` 的邮件会通过该服务器而不是默认服务器发送，适合邮件必须经由特定中继发出的表单。没有 `recipients` 时，邮件通道不发送任何内容。
+
+关于已结束作业的邮件包含作业的输出；聊天通道和 Webhook 只收到简短消息。
 
 ---
 
 ## 何时发送
 
-两个列表决定何时发送，表单至少需要其中一个。
+两个列表决定何时发送：`onStatus` 针对作业如何结束，`onEvent` 针对作业过程中发生的事情。没有 `onStatus` 时，每次结束都会发送，与 `any` 相同，即使表单设置了 `onEvent` 也是如此；空列表 `onStatus: []` 则都不发送。
 
 `onStatus` 在作业结束时触发：
 
@@ -78,7 +80,7 @@ notifications:
 
 ## 消息无法发送时
 
-不存在的通道名称，或已关闭的聊天或 Webhook 通道，会被跳过，服务器日志会记录这一点。已关闭的邮件通道不会被跳过：邮件改由默认邮件通道发送，日志同样会记录。无法发送的消息会写入日志，从不导致作业失败。
+不存在的通道名称，或已关闭的聊天或 Webhook 通道，会被跳过，服务器日志会记录这一点。已关闭的邮件通道不会被跳过：邮件改由默认邮件通道发送，日志同样会记录。**公共根 URL**（**系统 > 常规** 的 **服务器** 选项卡）为空时，不会发出任何邮件。无法发送的消息会写入日志，从不导致作业失败。
 
 邮件由 HTML 模板构建，您可以用自己的模板替换它们：见[邮件模板](#mail-templates)。
 
@@ -112,10 +114,10 @@ notifications:
       <td>
         <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必填</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 唯一</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{var.version}} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -134,9 +136,9 @@ notifications:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }}（默认）</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }}（默认）</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -163,7 +165,7 @@ notifications:
 {% for example in notifications_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}定义（YAML）：{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

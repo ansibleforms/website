@@ -1,0 +1,26 @@
+# The titles and descriptions of the groups of source/_data/env_groups.yml, by their slug ; the
+# variables of each group are set there only, for every language.
+server:
+  title: "Servidor y base de datos"
+  lead: "el servidor web, los proxies de confianza, la conexión a MySQL, la cuenta de admin y lo que ejecuta cada proceso (controlador, worker o runner de Node)"
+paths:
+  title: "Rutas"
+  lead: "dónde están la configuración, los formularios, los playbooks, los workflows, los archivos subidos y las copias de seguridad"
+retention:
+  title: "Copias de seguridad y retención"
+  lead: "los comandos de copia de seguridad, la copia antes de una actualización y cuánto tiempo se conservan las copias, los trabajos y los registros de auditoría"
+features:
+  title: "Funciones"
+  lead: "el diseñador, MCP, el chat, la validación del lanzamiento, la lista de trabajos, las métricas, la API de AWX y el registro de consultas"
+configuration:
+  title: "Configuración"
+  lead: "la semilla de configuración, dónde se guarda la configuración, git e ytt"
+security:
+  title: "Variables de seguridad"
+  lead: "límites de inicio de sesión, contraseñas, inicio de sesión único, tokens, cifrado, la política del navegador, límites de REST saliente y de jq, enmascaramiento y las variables VAULT_*, leídas una vez para importar un almacén de secretos"
+logging:
+  title: "Registro"
+  lead: "los niveles de log, el formato del log, los archivos y cuánto tiempo se conservan, syslog y los colores de la consola"
+system-tasks:
+  title: "Tareas del sistema"
+  lead: "cuándo se ejecutan las tareas del sistema de Trabajos, desde las limpiezas y la copia nocturnas hasta los bucles del hub de runners"

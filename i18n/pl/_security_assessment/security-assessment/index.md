@@ -1,9 +1,11 @@
 ---
 layout: default
-title: Przegląd
+title: "Przegląd"
 nav_order: 1
 permalink: /security-assessment/
-translated_from: 4357493c88da7b9bbd30f0a5ea185be3e6438abd
+redirect_from:
+  - /security/
+translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
 ---
 
 # Ocena bezpieczeństwa
@@ -31,10 +33,11 @@ Strony odpowiadają na pytania przeglądu bezpieczeństwa, od architektury po li
 
 | Strona | Czego dotyczy |
 |---|---|
+| [Utwardzanie](../security/hardening.html) | Zabezpiecz instancję: konto administratora, limity logowania, wyrażenia, dane zadań i opcje ról |
 | [Zabezpieczenia](measures.html) | Logowanie, uprawnienia, przechowywane sekrety, dziennik audytu, przeglądarka, serwer, połączenia i kontenery |
 | [Bezpieczne wytwarzanie](development.html) | Jak zmiana jest przeglądana i testowana, analiza kodu i zależności, jak budowane są obrazy, wspierane wersje |
 | [Zgłaszanie podatności](reporting.html) | Jak prywatnie zgłosić problem i co dzieje się potem |
 | [Biuletyny bezpieczeństwa](advisories.html) | Każda opublikowana podatność, z jej CVE, istotnością i wersją z poprawką |
 | [FAQ oceny](faq.html) | Krótkie odpowiedzi na pytania, które najczęściej zadają kwestionariusze bezpieczeństwa |
 
-Aby zabezpieczyć instancję, a nie ją ocenić, zobacz [Bezpieczeństwo](../security/) w przewodniku administratora.
+Aby zabezpieczyć instancję, a nie ją oceniać, zacznij od strony [Utwardzanie](../security/hardening.html), a potem przejdź do [HTTPS](../security/https.html) i [Klucze szyfrowania](../security/secrets.html).

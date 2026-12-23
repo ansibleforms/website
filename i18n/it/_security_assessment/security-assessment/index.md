@@ -1,9 +1,11 @@
 ---
 layout: default
-title: Panoramica
+title: "Panoramica"
 nav_order: 1
 permalink: /security-assessment/
-translated_from: 4357493c88da7b9bbd30f0a5ea185be3e6438abd
+redirect_from:
+  - /security/
+translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
 ---
 
 # Valutazione della sicurezza
@@ -31,10 +33,11 @@ Le pagine rispondono alle domande di una revisione di sicurezza, dalla progettaz
 
 | Pagina | Cosa tratta |
 |---|---|
-| [Misure di sicurezza](measures.html) | Accesso, permessi, segreti salvati, la traccia di audit, il browser, il server, le connessioni e i container |
+| [Hardening](../security/hardening.html) | Blindare un'istanza: l'account admin, i limiti di accesso, le espressioni, i dati dei job e le opzioni dei ruoli |
+| [Misure di sicurezza](measures.html) | Accesso, permessi, segreti salvati, il registro di audit, il browser, il server, le connessioni e i container |
 | [Sviluppo sicuro](development.html) | Come una modifica viene revisionata e testata, l'analisi del codice e delle dipendenze, come vengono costruite le immagini, le versioni supportate |
 | [Segnalare una vulnerabilità](reporting.html) | Come segnalare un problema in privato, e cosa succede dopo |
 | [Advisory di sicurezza](advisories.html) | Ogni vulnerabilità pubblicata, con la sua CVE, la gravità e la versione corretta |
 | [FAQ sulla valutazione](faq.html) | Risposte brevi alle domande più frequenti dei questionari di sicurezza |
 
-Per mettere in sicurezza un'istanza invece di valutarla, vedi [Sicurezza](../security/) nella guida per l'amministratore.
+Per mettere in sicurezza un'istanza invece di valutarla, inizia da [Hardening](../security/hardening.html), poi [HTTPS](../security/https.html) e [Chiavi di cifratura](../security/secrets.html).

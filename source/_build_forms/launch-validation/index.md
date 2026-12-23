@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Launch validation
-nav_order: 4
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
@@ -49,6 +49,8 @@ How a launch is validated depends on how it arrives and on the launch validation
 | **Browser** or **REST API**, launch validation `enforce` | on the server, refused when invalid | **built by the server** |
 
 The browser, the MCP server and launch validation use the same code for the rules (the shared form engine): the same rules, in the same order, with the same messages. An error the browser shows is refused by the server with the same text.
+
+The chat assistant's launches are checked as the MCP server's are. A [schedule](../jobs/schedules.html) runs the extravars stored with it, without this check; a job planned to run once from a form is checked when it runs.
 
 ---
 

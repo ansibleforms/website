@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ de l'évaluation
-nav_order: 6
-translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
+title: "FAQ de l'évaluation"
+nav_order: 7
+translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 ---
 
 # FAQ de l'évaluation
@@ -36,7 +36,7 @@ Ce qui est chiffré, et avec quelles clés :
 
 | Question | Réponse |
 |---|---|
-| Les données sont-elles chiffrées en transit ? | Avec [HTTPS](../security/https.html), servi par l'application ou par votre reverse proxy, et `wss://` entre l'application et ses environnements d'exécution. |
+| Les données sont-elles chiffrées en transit ? | Avec [HTTPS](../security/https.html), servi par l'application ou par votre reverse proxy, et `wss://` entre l'application et ses runners. |
 | Les données sont-elles chiffrées au repos ? | Chaque secret stocké est chiffré par l'application en AES-256. Les jobs et leur sortie sont stockés tels quels : utilisez le chiffrement au repos propre à la base de données. Voir [Secrets stockés](measures.html#stored-secrets). |
 | Qui détient les clés ? | Vous : le [`ENCRYPTION_SECRET`](../security/secrets.html) est défini par vous, tenu à l'écart des sauvegardes, et peut faire l'objet d'une rotation. |
 | Les secrets peuvent-ils rester dans notre coffre ? | Oui : [HashiCorp Vault et CyberArk](../secret-stores/) sont lus quand un job en a besoin. |
@@ -52,7 +52,7 @@ Qui peut se connecter, ce qu'il peut faire, et ce qui est enregistré :
 | Prend-il en charge l'authentification unique ? | Oui : LDAP / Active Directory, OpenID Connect et Entra ID. Voir [Authentification](../authentication/). |
 | Prend-il en charge l'authentification multifacteur ? | Via l'authentification unique : la MFA de votre fournisseur d'identité s'applique. Les comptes locaux n'en ont pas en propre. |
 | Comment les autorisations sont-elles gérées ? | Avec des rôles associés à des groupes, vérifiés par le serveur à chaque requête. Voir [Autorisations](measures.html#permissions). |
-| Y a-t-il un journal d'audit ? | Oui : chaque modification et chaque tentative refusée, conservées 365 jours par défaut et transférables vers syslog. Voir [Piste d'audit](measures.html#audit-trail). |
+| Y a-t-il un journal d'audit ? | Oui : chaque modification et chaque tentative refusée, conservées 365 jours par défaut et transférables vers syslog. Voir [Journal d'audit](measures.html#audit-trail). |
 | Y a-t-il un mot de passe par défaut ? | Le premier compte admin a un mot de passe par défaut public, qui doit être changé à la première connexion. Voir [Le compte admin](../security/hardening.html#the-admin-account). |
 
 ---
@@ -82,5 +82,5 @@ D'où viennent les images, et comment les vérifier :
 | Les conteneurs s'exécutent-ils en root ? | Non : avec l'utilisateur non privilégié `node`. |
 | Les images sont-elles signées ? | Pas encore. Récupérez-les par digest (`@sha256:...`) pour être sûr d'exécuter l'image que vous avez examinée. |
 | Y a-t-il un SBOM ? | Aucun n'est encore publié avec les images. Un scanner comme Trivy ou Syft en construit un à partir de l'image. |
-| Les images sont-elles analysées à la recherche de vulnérabilités ? | Pas dans le pipeline de release. Leurs images de base sont épinglées par digest et maintenues à jour par Dependabot ; analysez les images dans votre propre registre pour appliquer votre propre politique. |
+| Les images sont-elles analysées à la recherche de vulnérabilités ? | Pas dans le pipeline de release. Leurs images de base sont épinglées par digest et maintenues à jour par Dependabot, et la dernière version est reconstruite chaque semaine avec les correctifs de sécurité de Debian ; analysez les images dans votre propre registre pour appliquer votre propre politique. |
 | Sous quelle licence est-il distribué ? | GPL-3.0, open source, sans garantie. |

@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Statussen en typen
-parent: Jobs
+title: "Jobstatussen"
+parent: "Jobs"
 nav_order: 1
-translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
+translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
 ---
 
-# Statussen en typen
+# Jobstatussen
 {: .no_toc }
 
-Elke status die een job kan hebben, en de soorten jobs
+Elke status die een job kan hebben, en wat je met een job in die status kunt doen
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,23 +17,24 @@ Elke status die een job kan hebben, en de soorten jobs
 
 ---
 
-## Jobstatussen
+## De statussen
+{: #job-statuses }
 
 AnsibleForms zet de volgende statussen op een job. De lijst toont elke status als een gekleurd label:
 
 | Status | Betekenis | Wat je kunt doen |
 |---|---|---|
 | `running` | De job draait, of een goedgekeurde of gepauzeerde job is hervat | De uitvoer volgen, hem afbreken, een playbook of workflow pauzeren |
-| `approve` | De job wacht bij een [goedkeuringspunt](../forms/approval.html) voordat hij draait (of voordat een stap van een multistep draait) | Hem goedkeuren of afwijzen, als een van je rollen goedkeurder is |
+| `approve` | De job wacht bij een [goedkeuringspunt](../forms/approval.html) voordat hij draait, voor een stap van een multistep, of bij een goedkeuringsknooppunt van een workflow | Keur hem goed of wijs hem af, als je een van zijn goedkeurders bent |
 | `paused` | De job wacht tussen twee stappen: iemand heeft hem [gepauzeerd](pausing.html), of zijn runner herstartte onder een playbook | Hem hervatten, hem afbreken. Blijft hij langer dan [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (standaard 24 uur) gepauzeerd, dan wordt hij afgebroken |
 | `success` | Het playbook, de sjabloon of elke stap is zonder fouten afgerond | De uitvoer bekijken, herstarten, verwijderen |
 | `failed` | De job is met een fout geëindigd, of het starten zelf is mislukt | De uitvoer bekijken om te zien waarom, herstarten, verwijderen |
 | `warning` | Het playbook is afgerond maar [vraagt aandacht](#a-job-that-needs-attention): iemand moet het opvolgen. Of een multistep is afgerond, maar een stap met `continue` is mislukt | Op de jobpagina lezen waarom, het opvolgen, herstarten, verwijderen |
-| `aborted` | De job is vanuit AnsibleForms afgebroken, of de AWX- / AAP-job is geannuleerd | De uitvoer bekijken, herstarten, verwijderen |
-| `rejected` | Een goedkeurder heeft de job afgewezen; hij heeft nooit gedraaid | De uitvoer bekijken, herstarten, verwijderen |
+| `aborted` | De job is vanuit AnsibleForms afgebroken, hij bleef te lang gepauzeerd, of hij is geannuleerd op de runner waarop hij draaide, zoals AWX | De uitvoer bekijken, herstarten, verwijderen |
+| `rejected` | Een goedkeurder wees de job af, of vanaf 7.12.0 verliep de tijd van zijn goedkeuring; wat op de goedkeuring wachtte, is nooit uitgevoerd | De uitvoer bekijken, herstarten, verwijderen |
 | `abandoned` | AnsibleForms is gestopt met het volgen van de job (zie [Verlaten jobs](cleanup.html#abandoned-jobs)) | De beheerde hosts controleren, herstarten, verwijderen |
 
-`running` is blauw, `success` groen met de tekst **Geslaagd**, en `failed` rood. `approve` heeft de tekst **Wacht op goedkeuring**, en `paused` **Gepauzeerd**; beide zijn oranje, zodat een job die op een persoon wacht zich onderscheidt van de gestopte jobs; `warning` heeft de tekst **Vraagt aandacht**, en het is net als `aborted` en `rejected` amber. `abandoned` is grijs: niemand heeft hem gestopt, wat hem uitvoerde is weg.
+`running` is blauw, `success` groen met de tekst **Geslaagd**, en `failed` rood. `approve` heeft de tekst **Wacht op goedkeuring** en is net als `paused` oranje, zodat een job die op een persoon wacht zich onderscheidt van de gestopte jobs; `warning` heeft de tekst **Vraagt aandacht**, en het is net als `aborted` en `rejected` amber. `abandoned` is grijs: niemand heeft hem gestopt, wat hem uitvoerde is weg.
 
 ---
 
@@ -75,22 +76,3 @@ AnsibleForms geeft het job-id mee in de extravars (`__ansibleforms__.job.id`), z
 * In een multistep slaagt een stap die aandacht vraagt en draait de volgende stap; de multistep vraagt dan ook aandacht. In een [workflow](../workflows/) telt de job als geslaagd voor het volgende knooppunt
 
 Jobs van Semaphore, Rundeck en Jenkins kunnen niet eindigen als Vraagt aandacht.
-
----
-
-## Jobtypen
-
-Het jobtype volgt het `type` van het formulier dat de job startte, zoals de lijst en de pagina van de job het tonen:
-
-| Getoond type | Wat er draait |
-|---|---|
-| `ansible` | Een Ansible-playbook, uitgevoerd op een AnsibleForms-runner |
-| `awx`, `aap`, `ascender` | Een jobsjabloon of workflowsjabloon op AWX, AAP of Ascender |
-| `semaphore` | Een sjabloon op Semaphore UI |
-| `rundeck`, `jenkins` | Een job op Rundeck of Jenkins |
-| `workflow` | Een [workflow](../workflows/), waarvan de playbookknooppunten als eigen jobs eronder draaien |
-| `multistep` | Verouderd, gebruik `workflow`: een reeks stappen, elk vastgelegd als eigen job onder de hoofdjob |
-
-Een sjabloonjob wordt opgeslagen als `awx`-job (ook in de REST API) en getoond met het soort runner waarop hij draaide, hoe het formulier hem ook noemde: een formulier van type `awx` dat op een AAP-runner draait, toont `aap`.
-
-Zie [Ansible-formulieren](../forms/ansible.html), [AWX-formulieren](../forms/awx.html), [Workflowformulieren](../forms/workflow.html) en [Multistep-formulieren](../forms/multistep.html) voor de kant van het formulier.

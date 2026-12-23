@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Préférences
-parent: Votre profil
+title: "Préférences"
+parent: "Votre profil"
 nav_order: 2
-translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
+translated_from: 89502d773e4c3c8559cc71c6f8f4f4a1199408ec
 ---
 
 # Préférences
@@ -40,7 +40,7 @@ Depuis la 7.11.0, la vue est organisée en onglets, chacun à sa propre adresse 
 
 Depuis la 7.11.0, les menus de gauche du Designer, des Paramètres, des Jobs et de votre profil, et la liste des catégories de la page des formulaires, se redimensionnent et se masquent.
 
-Glissez le bord droit d'un menu de gauche pour lui donner une largeur de 16 à 32 rem, 21 rem par défaut : tous les menus de gauche prennent la nouvelle largeur. Un double-clic sur le bord rétablit la largeur par défaut.
+Glissez le bord droit d'un menu de gauche pour lui donner une largeur de 16 à 32 rem, 21 rem sauf si votre administrateur a défini une autre valeur par défaut : tous les menus de gauche prennent la nouvelle largeur. Un double-clic sur le bord rétablit la largeur par défaut.
 
 Le bouton du menu, trois traits avant le logo dans l'en-tête, masque le menu de gauche et l'affiche de nouveau. Au survol, ses traits deviennent une flèche qui pointe là où un clic emmène le menu : à gauche quand il est affiché, à droite quand il est masqué. Le bouton n'apparaît que sur les pages avec un menu de gauche, et à partir de la largeur d'une tablette, car sur un téléphone le menu se place au-dessus de la page.
 
@@ -50,13 +50,13 @@ La largeur, et le fait que le menu soit masqué, sont conservés dans ce navigat
 
 ## Notifications de bureau
 
-Depuis la 7.12.0, les notifications de bureau ont leur propre vue, **Profil > Notifications**, décrite dans [Dans l'application](../notifications/in-the-app.html#desktop-notifications) ; avant, c'était un onglet ici.
+Depuis la 7.12.0, les notifications de bureau ont leur propre vue, **Profil > Notifications**, décrite dans [Notifications](notifications.html) ; avant, c'était un onglet ici.
 
 ---
 
 ## Fuseau horaire
 
-Les dates et heures dans tout AnsibleForms sont affichées dans le fuseau horaire que vous sélectionnez. Cela inclut les heures de début et de fin des jobs, le journal d'audit, la page de statut, les sauvegardes, les jobs enregistrés, et l'expiration d'un jeton d'API. Changer de fuseau horaire met à jour chaque page immédiatement, sans rechargement.
+Les dates et heures dans tout AnsibleForms sont affichées dans le fuseau horaire que vous sélectionnez. Cela inclut les heures de début et de fin des jobs, le journal d'audit, la page de statut, les sauvegardes, les jobs enregistrés, et l'expiration d'un jeton d'API. Une fois enregistré, le nouveau fuseau horaire s'applique immédiatement sur toutes les pages, sans rechargement. Une heure est suivie du nom court de son fuseau, comme `2026-10-12 09:00:00 CEST`.
 
 Tant que vous n'en choisissez pas, c'est le fuseau horaire défini par votre administrateur pour tout le monde qui s'applique (**Paramètres > Apparence > Valeurs par défaut**, voir [Apparence](../appearance.html)), **UTC** sauf modification. **Ce navigateur** suit le fuseau horaire de votre ordinateur, et la liste contient tous les fuseaux par leur nom, comme `Europe/Madrid`. La carte affiche l'heure actuelle dans le fuseau et le format sélectionnés.
 

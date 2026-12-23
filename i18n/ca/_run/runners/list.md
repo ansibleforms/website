@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Afegir un runner
-parent: Runners
+title: "Afegir un runner"
+parent: "Connectar un runner"
 nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: f6118dd381f7707a46c9d858451051f6a62a843f
+translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
 ---
 
 # Afegir un runner
@@ -22,7 +22,7 @@ Qui pot afegir un runner, la llista, i aprovar-ne un que demana unir-se
 
 ## Qui en pot afegir un
 
-Un runner rep les credencials de totes les tasques que executa, així que només el rol **admin** gestiona els runners. Un admin afegeix, canvia, activa o desactiva i suprimeix runners, i aprova o rebutja un runner que ha demanat unir-se. Els usuaris amb accés a la configuració els veuen i els poden provar, però no els poden canviar. Un runner declarat a la [llavor de configuració](../seed/) és només de lectura a la seva pàgina: canvia'l al fitxer de la llavor.
+Un runner rep les credencials de totes les tasques que executa, així que només el rol **admin** gestiona els runners. Un admin afegeix, canvia, activa o desactiva i suprimeix runners, i aprova o rebutja un runner que ha demanat unir-se. Els usuaris amb accés a tota la configuració, o només a les connexions, els veuen i els poden provar, però no els poden canviar. Un runner declarat al [config seed](../seed/) és només de lectura a la seva pàgina: canvia'l al fitxer del seed.
 
 ---
 
@@ -37,9 +37,9 @@ La pàgina de **Connexions > Runners** llista tots els runners amb aquestes colu
 | Tipus | AnsibleForms, AWX, Ansible Automation Platform, Ascender, Semaphore UI, Rundeck o Jenkins. El runner predeterminat del seu tipus té una etiqueta **Predeterminat** al darrere. |
 | Descripció | Per a què serveix. |
 
-**Columnes** n'afegeix dues més, desactivades per defecte: **Mode**, el mode d'un runner d'AnsibleForms (Sortint, Entrant o Base de dades (obsolet), vegeu [Modes](../rte/modes.html)), i **Connexió**, si un node del controlador té un sòcol amb un runner en un mode de sòcol: **Connectat** o **No connectat**.
+**Columnes** n'afegeix dues més, desactivades per defecte: **Mode**, el mode d'un runner d'AnsibleForms (Sortint, Entrant o Base de dades (obsolet), vegeu [Modes](../rte/modes.html)), i **Connexió**, si un node del controlador té un socket amb un runner en un mode de socket: **Connectat** o **No connectat**.
 
-Des de la 7.3.0 els runners pendents d'aprovació no són a la llista sinó en un avís damunt seu, vegeu [Aprovar un runner](#approving-a-runner). **Afegeix un runner** obre un diàleg per passos: **Runner** (nom i descripció), **Tipus** i **Credencials**. Un runner d'AnsibleForms en té dos més després de **Tipus**: **Mode** (Sortint, el predeterminat per a un de nou, Entrant o Base de dades (obsolet)) i **Imatge**, la imatge que executa el seu contenidor, per iniciar-lo. Al pas **Tipus** cada producte té una pista: la d'AnsibleForms diu *El runner propi d'AnsibleForms, per a playbooks i workflows*. Una fila obre la pàgina pròpia del runner, i el seu menú ofereix:
+Des de la 7.3.0 els runners pendents d'aprovació no són a la llista sinó en un avís damunt seu, vegeu [Aprovar un runner](#approving-a-runner). **Afegeix un runner** obre un diàleg per passos: **Runner** (nom i descripció), **Tipus** i **Credencials**. Un runner d'AnsibleForms en té dos més després de **Tipus**: **Mode** (Sortint, el predeterminat, o Entrant) i **Imatge**, una nota de la imatge que executa el seu contenidor, per iniciar-lo. Al pas **Tipus** cada producte té una pista: la d'AnsibleForms diu *El runner propi d'AnsibleForms, per a playbooks i workflows*. Una fila obre la pàgina pròpia del runner, i el seu menú ofereix:
 
 | Acció | Què fa |
 |---|---|
@@ -65,13 +65,13 @@ El predeterminat de cada tipus és on s'executen els formularis d'aquest tipus q
 
 El primer runner d'un tipus passa a ser-ne el predeterminat, de manera que un sol runner per tipus no necessita cap pas addicional. Per fer que un altre runner sigui el predeterminat, activa l'interruptor **És el predeterminat** a la seva pàgina (vegeu [Configuració d'un runner](runner-page.html)).
 
-Un runner desactivat continua llistat amb els seus ajustos, però no hi va cap tasca, tampoc com a predeterminat del seu tipus. Una tasca per a ell falla amb *Runner '&lt;name&gt;' is disabled - enable it under Connections > Runners, or name another runner on the form with runner: &lt;name&gt;*. Activa'l o desactiva'l amb **Activa** o **Desactiva** al menú de la seva fila, o amb l'interruptor **Activat** a la seva pàgina. Un runner nou està activat, i els runners que existien abans de la 7.3.0 estan activats després de l'actualització. La [llavor de configuració](../seed/example.html) en pot desactivar un amb `enabled: false`.
+Un runner desactivat continua llistat amb els seus ajustos, però no hi va cap tasca, tampoc com a predeterminat del seu tipus. Una tasca per a ell falla amb *Runner '&lt;name&gt;' is disabled - enable it under Connections > Runners, or name another runner on the form with runner: &lt;name&gt;*. Activa'l o desactiva'l amb **Activa** o **Desactiva** al menú de la seva fila, o amb l'interruptor **Activat** a la seva pàgina. Un runner nou està activat, i els runners que existien abans de la 7.3.0 estan activats després de l'actualització. El [config seed](../seed/example.html) en pot desactivar un amb `enabled: false`.
 
 ---
 
 ## Demanar unir-se
 
-Des de la 7.3.0, un runner d'AnsibleForms en un mode de sòcol (`outbound` o `inbound`) que el controlador encara no coneix demana unir-se. Es presenta amb el seu propi `RTE_TOKEN` i el seu `RTE_NAME`: un runner sortint quan truca per primer cop al controlador, un d'entrant en la seva única crida de registre. Sense token d'unió, el controlador llavors:
+Des de la 7.3.0, un runner d'AnsibleForms en un mode de socket (`outbound` o `inbound`) que el controlador encara no coneix demana unir-se. Es presenta amb el seu propi `RTE_TOKEN` i el seu `RTE_NAME`: un runner sortint quan truca per primer cop al controlador, un d'entrant en la seva única crida de registre. Sense token d'unió, el controlador llavors:
 
 1. Desa l'`RTE_TOKEN` del runner en una credencial nova de tipus AnsibleForms anomenada `<name>-rte` (amb un número afegit quan aquest nom ja està agafat), i per a un runner entrant la seva adreça, `RTE_URL`
 2. Afegeix un runner amb el nom de l'`RTE_NAME`, de tipus AnsibleForms, en el seu mode, que inicia sessió amb aquesta credencial, marcat com a **Pendent d'aprovació** i desactivat. La seva descripció indica l'host des d'on ho ha demanat
@@ -92,7 +92,7 @@ Els runners pendents d'aprovació surten de la llista de **Connexions > Runners*
 
 | Camp | Què mostra |
 |---|---|
-| Empremta | Els 8 primers dígits hexadecimals del SHA-256 del seu `RTE_TOKEN`, com a `abcd-ef12`. El runner la registra en arrencar, i l'[instal·lador](../installation/installer.html#a-runner) la mostra al final. Ha de ser la mateixa |
+| Empremta | Els 8 primers dígits hexadecimals del SHA-256 del seu `RTE_TOKEN`, com a `abcd-ef12`. El runner la registra quan demana unir-se, i un runner de Node també a cada arrencada, i l'[instal·lador](../installation/installer.html#a-runner) la mostra al final. Ha de ser la mateixa |
 | Empremta del certificat | Al diàleg, per a un runner entrant per HTTPS: els 8 primers dígits hexadecimals del SHA-256 del certificat que fixa el controlador (els seus bytes DER), com a `abcd-ef12`. El runner la registra en arrencar i l'[instal·lador](../installation/installer.html#a-runner) la mostra al final. Ha de ser la mateixa |
 | Host | L'host on s'executa |
 | Adreça IP | L'adreça des d'on ha trucat al controlador |
@@ -106,7 +106,7 @@ Els runners pendents d'aprovació surten de la llista de **Connexions > Runners*
 | Acció | Què passa |
 |---|---|
 | Aprova | El runner s'activa i rep tasques a partir d'ara. Passa a ser el predeterminat del seu tipus quan no n'hi ha cap |
-| Rebutja | El runner s'elimina juntament amb la seva credencial, i el seu sòcol es tanca. Pot tornar a demanar unir-se; llavors torna a esperar aprovació |
+| Rebutja | El runner s'elimina juntament amb la seva credencial, i el seu socket es tanca. Pot tornar a demanar unir-se; llavors torna a esperar aprovació |
 
 Només un admin aprova o rebutja un runner.
 
@@ -137,7 +137,7 @@ Un token d'unió mai no dona un token nou a un runner aprovat. Quan ja existeix 
 |---|---|
 | Espera aprovació | Rep el token nou a la seva credencial, i continua esperant l'aprovació d'un admin |
 | Està aprovat | Es rebutja amb `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. El token d'unió no es gasta |
-| Ve de la [llavor de configuració](../seed/) | Es rebutja: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
+| Ve del [config seed](../seed/) | Es rebutja: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
 Per tant, un runner que s'ha tornat a instal·lar amb un token nou inicia sessió amb el token de la seva credencial, o bé un admin canvia aquest token a **Connexions > Credencials**, o suprimeix el runner perquè s'uneixi com a nou.
 
@@ -145,4 +145,4 @@ Per tant, un runner que s'ha tornat a instal·lar amb un token nou inicia sessi�
 
 ## Registre en mode base de dades
 
-Un runner de Node en mode base de dades, obsolet des de la 7.3.0, es registra ell mateix per defecte, al seu `RTE_URL` o, si no, a la seva pròpia adreça i port. El worker elimina un runner d'aquests quan fa 10 minuts que no escriu cap heartbeat. Un runner afegit a mà, per la llavor de configuració o per un runner en un mode de sòcol no s'elimina mai d'aquesta manera. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), que activa o desactiva aquest registre, és obsolet a la 7.3.0 juntament amb el mode base de dades: un runner en un mode de sòcol demana unir-se, o s'uneix amb un token d'unió. Per gestionar tu mateix aquests runners mentrestant, inicia el runner amb `RTE_REGISTER=0` i afegeix-lo aquí amb el tipus AnsibleForms, el mode **Base de dades (obsolet)**, i una credencial AnsibleForms amb la seva adreça i el mateix token. Per passar-lo a un mode de sòcol, vegeu [Modes](../rte/modes.html#database-deprecated).
+Un runner de Node en mode database, obsolet des de la 7.3.0, es registra ell mateix per defecte, al seu `RTE_URL` o, si no, a la seva pròpia adreça i port. El worker elimina un runner d'aquests quan fa 10 minuts que no escriu cap heartbeat. Un runner afegit a mà, pel config seed o per un runner en un mode de socket no s'elimina mai d'aquesta manera. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), que activa o desactiva aquest registre, és obsolet a la 7.3.0 juntament amb el mode database: un runner en un mode de socket demana unir-se, o s'uneix amb un token d'unió. Per gestionar tu mateix aquests runners mentrestant, inicia el runner amb `RTE_REGISTER=0` i declara'l al [config seed](../seed/) amb `rte_mode: database` i una credencial AnsibleForms amb la seva adreça i el mateix token: el diàleg només ofereix els modes de socket. Per passar-lo a un mode de socket, vegeu [Modes](../rte/modes.html#database-deprecated).

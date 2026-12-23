@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Beperkingen
-parent: MCP-server
+title: "Beperkingen"
+parent: "MCP-server"
 nav_order: 3
-translated_from: 871217e8a06e50d0541fc5be173c210e0d3b24d0
+translated_from: 5b58138e59cf3da21dc05824a78ba9147a0865ef
 ---
 
 # Beperkingen
@@ -33,8 +33,7 @@ Expressies aan de serverkant (zonder `runLocal`) doorlopen dezelfde [`EXPRESSION
 
 Sommige formulieren en velden kunnen nog niet via de MCP-server worden gebruikt:
 
-- **Wizardformulieren** kunnen nog niet worden gestart. Hun stappen kunnen wel met `subform` worden opgelost.
 - **Bestandsvelden** kunnen niet worden ingevuld; een formulier waarvan het bestandsveld een waarde heeft, wordt geweigerd.
-- **Lijstrijen** (en een veld `yaml` met een subform, wat zo'n rij is): elke rij die je stuurt, behalve een rij met de `deleteMarker` van de lijst, wordt opgelost via zijn subform met de waarden van het formulier als `__parent__` en daarna gevalideerd. Dat geldt ook voor geneste lijsten, waar `__parent__.__parent__` het formulier bereikt. Stuur gewone rijen, dat wil zeggen de ruwe veldwaarden van het subform. Rijen die falen worden per lijstveld opgesomd in `rowErrors` (`vms[1].disks[0].size (missing)` in het bericht). Per aanroep worden hooguit 500 rijen geaccepteerd, over alle niveaus samen.
+- **Lijstrijen** (en een veld `yaml` met een subformulier, wat zo'n rij is): elke rij die je stuurt, behalve een rij met de `deleteMarker` van de lijst, wordt opgelost via zijn subformulier met de waarden van het formulier als `__parent__` en daarna gevalideerd. Dat geldt ook voor geneste lijsten, waar `__parent__.__parent__` het formulier bereikt. Stuur gewone rijen, dat wil zeggen de ruwe veldwaarden van het subform. Rijen die falen worden per lijstveld opgesomd in `rowErrors` (`vms[1].disks[0].size (missing)` in het bericht). Per aanroep worden hooguit 500 rijen geaccepteerd, over alle niveaus samen.
 - Een enum die op `__auto__` blijft staan, wordt nooit met de eerste optie ingevuld; de aanroeper moet kiezen.
-- Elk MCP-verzoek maakt één regel in het auditlogboek (actie "MCP-verzoek (AI-agent)"); de job zelf wordt onder de gebruiker vastgelegd, zoals bij elke andere start.
+- Elk MCP-verzoek maakt één regel in het auditlogboek (actie "MCP-verzoek (AI-agent)"); de job zelf wordt onder de gebruiker vastgelegd, zoals bij elke andere start. Vanaf 7.6.0 voegt een tool die iets start, plant, opslaat of verwijdert, of een planning aanmaakt, een eigen regel toe, zoals "Job gestart (AI-agent)", met wat hij maakte of waarom dat werd geweigerd, nooit de waarden.

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 子表单
-parent: "表单类型"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "子表单"
+parent: "表单文件"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # 子表单
@@ -41,7 +41,7 @@ translated_from: 307b739f41b4652aca70da57b46962a459e1a913
 
 ## 属性
 
-子表单**没有特定于类型的属性**。它们只使用[通用表单属性](common.html)： `name` 、 `description` 、 `help` 、 `type` 和 `fields` 。
+子表单**没有特定于类型的属性**。它们只使用[通用表单属性](common.html)： `name` 、 `description` 、 `appVersion` （从 7.9.0 起）、 `help` 、 `type` 和 `fields` 。
 
 当子表单用作向导页面时，它的 `description` 和 `help` 为该步骤的 `title` 和 `help` 提供默认值。它还可以设置 `showHelp` ，在页面加载时展开该帮助。
 

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Tu primer formulario
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "Tu primer formulario"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # Tu primer formulario
@@ -16,21 +16,11 @@ Escribe un playbook, crea un formulario para él en el Diseñador, lánzalo y en
 
 ---
 
-Este tutorial parte de una instalación nueva, consulta [Instalación](installation/). Lleva unos quince minutos.
+Este tutorial parte de una instalación nueva, consulta [Instalación](installation/). Instalar AnsibleForms lleva unos quince minutos. También necesitas su cuenta de administrador: `admin` / `AnsibleForms!123` en una instalación nueva, o tus propios valores de [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME). La contraseña predeterminada se debe cambiar en el primer inicio de sesión.
 
 ---
 
-## 1. Inicia sesión
-
-Abre AnsibleForms en un navegador e inicia sesión como administrador.
-
-La cuenta predeterminada es `admin` / `AnsibleForms!123` (o tus valores de [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); se abre la página **Formularios**:
-
-![La página Formularios, con formularios de ejemplo](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Escribe el playbook de Ansible
+## 1. Escribe el playbook de Ansible
 
 Un formulario `ansible` ejecuta un playbook de la carpeta de playbooks, así que el playbook va primero. Guarda esto como `hello.yaml`:
 
@@ -100,15 +90,15 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Cuando un repositorio git tiene activado **¿Usar para playbooks?**, los playbooks se ejecutan desde ese repositorio: confirma `hello.yaml` allí. Consulta [Diseñador y git](gui/designer-and-git.html).
+> Cuando un repositorio git tiene el tipo de uso **Playbooks**, los playbooks se ejecutan desde ese repositorio: confirma `hello.yaml` allí. Consulta [Diseñador y git](gui/designer-and-git.html).
 
 ---
 
-## 3. Crea el formulario
+## 2. Crea el formulario
 
 Los formularios son archivos YAML de la carpeta de formularios. El Diseñador los edita en el navegador y los comprueba antes de guardar.
 
-1. Haz clic en **Diseñador** en el menú superior y después en **Formularios** en el menú de la izquierda.
+1. Con la sesión iniciada como administrador, haz clic en **Diseñador** en el menú superior y después en **Formularios** en el menú de la izquierda.
 2. Haz clic en el interruptor de arriba a la derecha (**Iniciar diseñador**). Bloquea la configuración para que nadie más la edite a la vez, y después muestra **Bloqueado por mí**.
 3. Haz clic en **Nuevo archivo**, el primer botón de la barra de herramientas, e introduce el nombre de archivo `hello-world.yaml`. El Diseñador le añade un formulario llamado `New Form`.
 4. Sustituye el YAML del editor por este formulario:
@@ -174,17 +164,15 @@ El formulario usa cuatro tipos de campo:
 
 ---
 
-## 4. Lánzalo
+## 3. Lánzalo
 
-Abre el formulario desde la página **Formularios**: haz clic en **Formularios** en el menú superior y elige **Hello world** en la categoría **Default**.
-
-Escribe tu nombre y cambia los otros campos si quieres. Haz clic en **Mostrar variables extra** para ver lo que recibirá el playbook y después haz clic en **Enviar**:
+Abre el formulario desde la página **Formularios**: haz clic en **Formularios** en el menú superior y elige **Hello world** en la categoría **Default**. Rellena tu nombre y cambia los demás campos si quieres. Haz clic en **Mostrar variables extra** para ver lo que recibirá el playbook, y después en **Enviar**:
 
 ![Un formulario](assets/screenshots/form.jpg)
 
 ---
 
-## 5. Mira la salida
+## 4. Mira la salida
 
 El trabajo empieza al instante y su salida aparece debajo del formulario mientras se ejecuta, terminando con una barra **Finalizado**:
 
@@ -196,13 +184,13 @@ El aviso del localhost implícito es normal sin un inventory; un formulario real
 
 ---
 
-## 6. Encuéntralo en el historial de trabajos
+## 5. Encuéntralo en el historial de trabajos
 
 Cada lanzamiento se guarda como un trabajo. Haz clic en **Trabajos** en el menú superior: el trabajo nuevo está arriba del todo en **Todos los jobs**.
 
-Haz clic en el trabajo para volver a ver su salida, y en **Mostrar variables extra** para ver lo que se envió. Los iconos delante de cada trabajo lo relanzan o lo eliminan:
+Haz clic en el trabajo para volver a ver su salida, y en **Mostrar variables extra** para ver lo que se envió. El menú (⋮) al final de la fila de cada trabajo lo relanza o lo elimina:
 
-![El historial de trabajos](assets/screenshots/job-output.jpg)
+![Un trabajo y su salida](assets/screenshots/job-output.jpg)
 
 ---
 

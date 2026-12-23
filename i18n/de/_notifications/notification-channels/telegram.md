@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Telegram
-parent: Benachrichtigungskanäle
-nav_order: 3
-translated_from: e5901e558d29fbb2fcd9d548dc4babcfe7c96fdd
+title: "Telegram"
+parent: "Kanäle"
+nav_order: 5
+translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
 ---
 
 # Telegram
@@ -29,9 +29,9 @@ Einen Bot und die ID des Chats, in den er postet:
 
 1. Schreiben Sie in Telegram an **@BotFather**, senden Sie `/newbot` und beantworten Sie seine Fragen. Er antwortet mit dem Token des Bots, etwa `123456789:AAE...`.
 2. Fügen Sie den Bot zu der Gruppe oder dem Kanal hinzu, in die er posten soll. In einem Kanal machen Sie ihn zum Admin, der Nachrichten posten darf.
-3. Finden Sie die ID des Chats: senden Sie eine Nachricht in die Gruppe, öffnen Sie dann `https://api.telegram.org/bot<token>/getUpdates` im Browser und lesen Sie `chat.id` in der Antwort. Die ID einer Gruppe oder eines Kanals ist negativ, etwa `-1001234567890`.
+3. Finden Sie die ID des Chats: Senden Sie eine Nachricht in die Gruppe, öffnen Sie dann `https://api.telegram.org/bot<token>/getUpdates` im Browser und lesen Sie `chat.id` in der Antwort. Die ID einer Gruppe oder eines Kanals ist negativ, etwa `-1001234567890`.
 
-In AnsibleForms legen Sie das Token in Anmeldedaten ab: unter [Verbindungen > Anmeldedaten](../credentials.html) erstellen Sie **api**-Anmeldedaten, deren Passwort das Bot-Token ist.
+In AnsibleForms legen Sie das Token in Anmeldedaten ab: Unter [Verbindungen > Anmeldedaten](../credentials.html) erstellen Sie **api**-Anmeldedaten, deren Passwort das Bot-Token ist.
 
 ---
 
@@ -50,7 +50,7 @@ Jede Nachricht hat ihren Titel fett, ihren Text und Links darunter:
 
 - Eine [Job-Benachrichtigung](../notifications/jobs.html) hat einen Link zum Job.
 - Eine [Genehmigungsanfrage](../notifications/approvals.html) hat ab 7.12.0 **Genehmigen**, **Ablehnen** und **Job öffnen** als Links im Text. Genehmigen und Ablehnen öffnen die Prüfung des Jobs in AnsibleForms mit dieser Wahl; der Genehmiger bestätigt dort. Es sind Links statt Schaltflächen, weil Telegram Schaltflächen zu Adressen ablehnt, die es für ungültig hält, etwa einem Intranet-Namen, und dann die ganze Nachricht verwirft.
-- Anders als bei Slack und Teams lässt sich eine Telegram-Nachricht bearbeiten: ab 7.12.0 wird die Genehmigungsanfrage selbst bei jeder Stimme aktualisiert, etwa "Approved by maria at 10:42. 1 of 2 approvals.", und verliert ihre Links Genehmigen und Ablehnen, sobald die Stufe entschieden ist.
+- Anders als bei Slack und Teams lässt sich eine Telegram-Nachricht bearbeiten: Ab 7.12.0 wird die Genehmigungsanfrage selbst bei jeder Stimme aktualisiert, etwa "Approved by maria at 10:42. 1 of 2 approvals.", und verliert ihre Links Genehmigen und Ablehnen, sobald die Stufe entschieden ist.
 
 Ohne **Öffentliche Root-URL** (**System > Allgemein**, Tab **Server**) tragen die Nachrichten keine Links.
 

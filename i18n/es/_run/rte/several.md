@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Varios runners
-parent: Runner de AnsibleForms
+title: "Varios runners"
+parent: "Runner de AnsibleForms"
 nav_order: 5
-translated_from: 19d7eb119c2c76f4dfd5227527f42b865d3a1a67
+translated_from: 3f3bb9bf35ea9a2d5c4eb67b812d6b73a94008de
 ---
 
 # Varios runners
@@ -38,8 +38,12 @@ Todo runner en modo base de datos escribe un heartbeat en la base de datos cada 
 
 ## Cuando un runner se detiene o muere
 
-**Cuando un runner se detiene.** Con `SIGTERM` (`docker stop`, una actualización progresiva, una reducción de escala) el runner deja de aceptar trabajos: `/ready` responde `503`, y un trabajo nuevo se rechaza por estar ocupado (`503` en modo base de datos), así que el controlador espera, o en modo base de datos la dirección lo envía a otra réplica. Los playbooks en ejecución tienen [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) para terminar, 25 por defecto, y luego el runner sale. **Cuando un runner muere.** Un runner de Node matado (sin memoria, un nodo perdido, el fin del tiempo de parada) se lleva sus playbooks con él: nada los mueve a otro runner, y nada los vuelve a ejecutar. Sus trabajos se dan por `abandoned`, por el propio runner o por el controlador cuando vuelve con el mismo id, que un contenedor reiniciado conserva (`rte-<hostname>-<port>`), o por el worker, cuando el heartbeat del runner tiene dos minutos de antigüedad en modo base de datos, o [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) en un modo de socket (60 por defecto). Un playbook que guardó [checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) se pausa en su lugar. Comprueba en los hosts gestionados qué hizo el playbook antes de volver a lanzarlo.
+Lo que ocurre con los playbooks en ejecución depende del runner. **Cuando un runner de Node se detiene.** Con `SIGTERM` (`docker stop`, una actualización progresiva, una reducción de escala) deja de aceptar trabajos: `/ready` responde `503`, y un trabajo nuevo se rechaza por estar ocupado (`503` en modo base de datos), así que el controlador espera, o en modo base de datos la dirección lo envía a otra réplica. Los playbooks en ejecución tienen [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) para terminar, 25 por defecto, y luego el runner sale.
 
-Un [Runner](runner/) en Go ejecuta sus trabajos en contenedores propios, que siguen sin él: al reiniciarse, los encuentra y sigue leyendo donde se detuvo. El contenedor de un trabajo que se mata termina su trabajo como `abandoned` de la misma forma.
+**Cuando un runner de Node muere.** Uno terminado a la fuerza (sin memoria, un nodo perdido, el fin del tiempo de parada) se lleva sus playbooks con él: nada los mueve a otro runner, y nada los vuelve a ejecutar. Sus trabajos se dan por `abandoned`, por el propio runner o por el controlador cuando vuelve con el mismo id, que un contenedor reiniciado conserva (`rte-<hostname>-<port>`), o por el worker, cuando el heartbeat del runner tiene dos minutos de antigüedad en modo base de datos, o [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) en un modo de socket (60 por defecto). Un playbook que guardó [puntos de control](../jobs/pausing.html#resuming-after-a-runner-restart) se pausa en su lugar. Comprueba en los hosts gestionados qué hizo el playbook antes de volver a lanzarlo.
+
+**Cuando un runner de AnsibleForms se detiene o muere.** Un [runner de AnsibleForms](runner/) ejecuta sus trabajos en contenedores propios, que siguen sin él, así que se detiene al momento, sin esperarlos. Al reiniciarse, los encuentra y sigue leyendo donde se detuvo. Los encuentra por su nombre de host y su puerto: un contenedor o pod nuevo del runner necesita el mismo nombre de host que el anterior, o sus trabajos terminan como `abandoned`, o en pausa si tienen puntos de control, como arriba.
+
+Si se mata el contenedor de un trabajo mientras su runner está en marcha, el trabajo termina como `failed`, con *the job's container ended without the job's end*. Si el contenedor ya no está cuando su runner vuelve, el trabajo termina como `abandoned`, o en pausa si tiene puntos de control.
 
 **Mientras un runner está caído.** En un modo de socket un trabajo nuevo para él espera a su socket, hasta `RTE_QUEUE_MINUTES` y un minuto más, y luego falla con *no controller node holds a socket to runner '&lt;name&gt;' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?*. En modo base de datos falla al momento con *the runner at ... is unreachable*, salvo que otra réplica responda en su dirección.

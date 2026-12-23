@@ -1,9 +1,11 @@
 ---
 layout: default
-title: 概要
+title: "概要"
 nav_order: 1
 permalink: /security-assessment/
-translated_from: 4357493c88da7b9bbd30f0a5ea185be3e6438abd
+redirect_from:
+  - /security/
+translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
 ---
 
 # セキュリティ評価
@@ -16,7 +18,7 @@ translated_from: 4357493c88da7b9bbd30f0a5ea185be3e6438abd
 
 ## 要約
 
-AnsibleForms は playbook を実行し、その認証情報を保持するため、信頼の連鎖の一部になります。
+AnsibleForms はプレイブックを実行し、その認証情報を保持するため、信頼の連鎖の一部になります。
 
 * **セルフホスト型** です。お使いのインフラストラクチャ上で動作し、データはお使いのデータベースに保存され、開発者には何も送信しません。
 * **オープンソース** (GPL-3.0) です。コード、パイプライン、すべてのアドバイザリが公開されています。
@@ -31,10 +33,11 @@ AnsibleForms は playbook を実行し、その認証情報を保持するため
 
 | ページ | 内容 |
 |---|---|
+| [セキュリティ強化](../security/hardening.html) | インスタンスの保護：admin アカウント、サインインの制限、式、ジョブのデータ、ロールオプション |
 | [セキュリティ対策](measures.html) | サインイン、権限、保存されたシークレット、監査証跡、ブラウザー、サーバー、接続、コンテナー |
 | [セキュアな開発](development.html) | 変更のレビューとテストの方法、コードと依存関係の分析、イメージのビルド方法、サポート対象のバージョン |
 | [脆弱性の報告](reporting.html) | 問題を非公開で報告する方法と、その後の流れ |
 | [セキュリティアドバイザリ](advisories.html) | 公開されたすべての脆弱性と、その CVE、深刻度、修正バージョン |
 | [評価に関する FAQ](faq.html) | セキュリティ質問票でよく聞かれる質問への簡潔な回答 |
 
-インスタンスを評価するのではなく保護したい場合は、管理者ガイドの [セキュリティ](../security/) を参照してください。
+インスタンスを評価するのではなく保護するには、 [セキュリティ強化](../security/hardening.html) から始め、次に [HTTPS](../security/https.html) と [暗号化キー](../security/secrets.html) に進んでください。

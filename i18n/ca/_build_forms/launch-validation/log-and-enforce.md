@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Registrar i aplicar
-parent: Validació del llançament
+title: "Registrar i aplicar"
+parent: "Validació del llançament"
 nav_order: 2
-translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
+translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 ---
 
 # Registrar i aplicar
@@ -24,14 +24,14 @@ Es comprova cada llançament, però per a l'usuari no canvia res. S'escriu un av
 - el llançament **es rebutjaria**, amb el motiu (només noms de camp i tipus de regla, mai valors):
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - les extravars que ha enviat el client **difereixen** de les que construeix el servidor, amb les claus de primer nivell que difereixen:
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Subform
-parent: "Tipos de formulário"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Subformulários"
+parent: "Ficheiros de formulário"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Subform
@@ -41,7 +41,7 @@ Um subformulário é um fragmento de formulário reutilizável. Não aparece na 
 
 ## Propriedades
 
-Os subformulários **não têm propriedades específicas do tipo**. Só usam as [propriedades comuns dos formulários](common.html): `name`, `description`, `help`, `type` e `fields`.
+Os subformulários **não têm propriedades específicas do tipo**. Só usam as [propriedades comuns dos formulários](common.html): `name`, `description`, `appVersion` (a partir da 7.9.0), `help`, `type` e `fields`.
 
 Quando um subformulário serve de página de um assistente, o seu `description` e o seu `help` fornecem os valores predefinidos do `title` e do `help` do passo. Também pode definir `showHelp` para expandir essa ajuda quando a página carrega.
 

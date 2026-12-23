@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Docker und Podman
-parent: AnsibleForms-Runner
+title: "Docker und Podman"
+parent: "AnsibleForms-Runner"
 nav_order: 3
-translated_from: 88b67f424ae98b80c8a4097e735d8549ca637de9
+translated_from: 96fd7247e40270c8f0cc9201346d0a7668b37cab
 ---
 
 # Der Runner auf Docker und Podman
@@ -22,7 +22,7 @@ Den Runner auf einem Container-Host betreiben, seine Jobs in Containern daneben
 Der Runner startet über die API der Engine einen Container pro Job, daher braucht er den Socket der Engine und sonst nichts vom Host.
 
 1. Wählen Sie ein Token für ihn, mindestens 16 Zeichen, als `RTE_TOKEN`: Der Controller bewahrt es für ihn auf, sobald er beitritt.
-2. Optional halten Sie ein [Beitrittstoken](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN` bereit: Es gibt den Runner beim ersten Mal sofort frei. Ohne eines gibt ihn ein Admin unter **Verbindungen > Runner** frei (siehe [Einen Runner freigeben](../../runners/list.html#approving-a-runner)).
+2. Optional halten Sie ein [Beitritts-Token](../../runners/list.html#join-tokens) (`afj_...`) als `RTE_JOIN_TOKEN` bereit: Es gibt den Runner beim ersten Mal sofort frei. Ohne eines gibt ihn ein Admin unter **Verbindungen > Runner** frei (siehe [Einen Runner freigeben](../../runners/list.html#approving-a-runner)).
 3. Geben Sie ihm mit `RTE_NAME` einen Namen: Ohne heißt er `rte-<hostname>-<port>`, was sich mit dem Container ändert.
 
 Der Container jedes Jobs führt das Image aus, das `RTE_IMAGE` nennt, standardmäßig `ghcr.io/ansibleforms/ansibleforms-rte-core:7`: Der Host zieht es, wenn er es nicht hat.
@@ -34,7 +34,7 @@ Der Container jedes Jobs führt das Image aus, das `RTE_IMAGE` nennt, standardm�
 Hängen Sie den Docker-Socket ein und geben Sie dem Benutzer des Runners (uid 1000) die Gruppe des Sockets, damit er ihn öffnen darf.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_JOIN_TOKEN=<a join token, afj_...> \
@@ -43,7 +43,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Das Volume auf `/app/dist/persistent` enthält seinen Spool und seinen Datei-Cache: Behalten Sie es, damit ein neu gestarteter Runner dort weiterliest, wo er aufgehört hat. Einen ausgehenden Runner muss nichts erreichen: Veröffentlichen Sie keinen Port.
+Das Volume auf `/app/dist/persistent` enthält seinen Spool und seinen Datei-Cache: Behalten Sie es, damit ein neu gestarteter Runner dort weiterliest, wo er aufgehört hat. Behalten Sie auch den Hostnamen: Der Runner findet die Container seiner Jobs darüber, daher lässt ein neuer Container mit einem anderen Namen die laufenden Jobs zurück, und sie enden als verwaist. Einen ausgehenden Runner muss nichts erreichen: Veröffentlichen Sie keinen Port.
 
 ---
 
@@ -55,6 +55,7 @@ Dasselbe als Dienst, sein Zustand auf einem benannten Volume.
 services:
   runner:
     image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+    hostname: af-runner         # fest: ein neuer Container findet die Jobs des vorherigen
     restart: unless-stopped
     environment:
       CONTROLLER_URL: https://forms.example.com
@@ -77,7 +78,7 @@ volumes:
 Setzen Sie `RTE_ENGINE=podman` und hängen Sie den Podman-Socket dort ein, wo der Runner ihn sucht: `/run/podman/podman.sock`.
 
 ```bash
-podman run -d --name af-runner --restart unless-stopped \
+podman run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_ENGINE=podman \
@@ -95,7 +96,7 @@ Der Runner läuft als uid 1000, daher muss dieser Benutzer den Socket öffnen k�
 Ein eingehender Runner lauscht auf seinem `PORT`, und der Controller verbindet sich dort zu ihm.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped -p 8000:8000 \
   -e RTE_MODE=inbound -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_URL=http://runner-1.example.com:8000 \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
@@ -105,6 +106,8 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 ```
 
 Mit `CONTROLLER_URL` bittet er um Beitritt, und `RTE_URL` ist die Adresse, zu der sich der Controller verbindet. Ohne `CONTROLLER_URL` ruft er nichts auf: Fügen Sie seinen Runner unter **Verbindungen > Runner** hinzu, Typ AnsibleForms, Modus **Eingehend**, wie [Eingehend](../modes.html#inbound) zeigt.
+
+Über einfaches `http` geht das Token unverschlüsselt durchs Netz, und der Runner warnt davor: Halten Sie es in einem privaten Netz, oder stellen Sie den Socket mit [`HTTPS=1`](settings.html#the-runner-itself) über TLS bereit.
 
 ---
 

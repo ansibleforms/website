@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ansible 表单
+title: "Ansible"
 parent: "表单类型"
-nav_order: 2
-translated_from: d0007470982977b708bc28f316637d91b1cf09dd
+nav_order: 1
+translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
 ---
 
 # Ansible 表单
@@ -55,14 +55,16 @@ translated_from: d0007470982977b708bc28f316637d91b1cf09dd
 ```yaml
 name: Create a volume
 type: ansible
+roles: [default]
 playbook: netapp/create-volume.yml
 runner: zone-a
 executionEnvironment: rte-netapp
+fields: []
 ```
 
-它需要让每个作业在各自容器中运行的运行器，即用 Go 编写的 [Runner](../rte/runner/)。[Node 运行器](../rte/run.html)让每个作业都在它自己的镜像中运行：在那里指定镜像的作业会失败并说明原因，设计器也会在字段下方警告 `Runner <name> runs every job in its own image: name a runner written in Go.` 指定的名称不是作业可以运行的镜像（例如从未构建过的执行环境）时，作业同样会失败。
+它需要让每个作业在各自容器中运行的运行器，即 [AnsibleForms 运行器](../rte/runner/)。[Node 运行器](../rte/run.html)让每个作业都在它自己的镜像中运行：在那里指定镜像的作业会失败并说明原因，设计器也会在字段下方警告 `Runner <name> runs every job in its own image: name a runner written in Go.` 指定的名称不是作业可以运行的镜像（例如从未构建过的执行环境）时，作业同样会失败。
 
-不指定时，作业在运行器的**默认镜像**中运行（在[其页面](../runners/runner-page.html#the-settings-tab)的**设置**选项卡上设置），否则在 Runner 自己的 `RTE_IMAGE` 中运行。作业页面会把它运行所用的镜像显示为**镜像**。名为 `__executionEnvironment__` 的字段会在启动时设置它，[多步骤表单](multistep.html)的 ansible 步骤也可以指定自己的。
+不指定时，作业在运行器的**默认镜像**中运行（在[其页面](../runners/runner-page.html#the-settings-tab)的设置选项卡上设置），否则在运行器自己的 `RTE_IMAGE` 中运行。作业页面会把它运行所用的镜像显示为**镜像**。名为 `__executionEnvironment__` 的字段会在启动时设置它，[多步骤表单](multistep.html)的 ansible 步骤也可以指定自己的。
 
 ---
 
@@ -92,9 +94,9 @@ executionEnvironment: rte-netapp
       <td>
         <span id="ansible_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / 必填</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{ var.version }} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -111,9 +113,9 @@ executionEnvironment: rte-netapp
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }}（默认）</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }}（默认）</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

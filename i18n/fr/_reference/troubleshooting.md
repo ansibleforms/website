@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Dépannage
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Dépannage"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # Dépannage
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **Pourquoi cela se produit**
 
-Le schéma `AnsibleForms` est absent ou incomplet. Une base de données *vide* est provisionnée automatiquement au démarrage, sauf si [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) vaut `0`. Si cela échoue, par exemple parce que l'utilisateur de base de données n'a pas le droit de créer un schéma, le journal indique `Failed to create the schema automatically : <reason>`. Un schéma qui existe mais auquel il manque des tables (`Table '<name>' is not present`) n'est jamais recréé automatiquement, car créer le schéma supprime d'abord toutes les tables. La page de base de données indique alors *It appears that you have an unuseable schema*.
+Le schéma `AnsibleForms` est absent ou incomplet. Une base de données *vide* est provisionnée automatiquement au démarrage, sauf si [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) vaut `0`. Si cela échoue, par exemple parce que l'utilisateur de base de données n'a pas le droit de créer un schéma, le journal indique `Failed to create the schema automatically: <reason>`. Un schéma qui existe mais auquel il manque des tables (`Table '<name>' is not present`) n'est jamais recréé automatiquement, car créer le schéma supprime d'abord toutes les tables. La page de base de données indique alors *It appears that you have an unusable schema*.
 
 **Comment le corriger**
 
@@ -181,13 +181,13 @@ La configuration de base (les rôles, les catégories et les constantes) n'a pas
 | `Error parsing the base config, it's not valid yaml. : <error>` | Une erreur de syntaxe YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un fichier vide, ou qui ne contient que des commentaires |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Le même rôle est défini deux fois |
-| `There is no config.yaml nor could one be created from template.` | Le fichier de la configuration de base est absent et son dossier n'est pas accessible en écriture |
+| `The roles and the categories of a new install could not be written.` | Une nouvelle installation ne peut pas écrire leurs fichiers, car le dossier n'est pas accessible en écriture |
 | `There is no forms directory nor could there be one created from template.` | Le dossier des formulaires est absent et ne peut pas être créé |
 | Toute autre ligne | La configuration enfreint le schéma, par exemple un rôle sans `groups` |
 
 **Comment le corriger**
 
-Corrigez le fichier qui donne la clé dans le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes**, ou dans son dossier local ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) quand aucun dépôt ne la contient, ou le fichier nommé par [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsolète depuis 7.11.0) pour ce qui s'y trouve encore. Quand des fichiers manquent, faites pointer [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) et [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) vers un emplacement persistant et accessible en écriture. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html) pour la structure.
+Corrigez le fichier qui donne la clé dans le dépôt ayant le type d'usage **Rôles**, **Catégories** ou **Constantes**, ou dans son dossier local ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)) quand aucun dépôt ne la contient, ou le fichier nommé par [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsolète depuis la 7.11.0) pour ce qui s'y trouve encore. Quand des fichiers ou des dossiers n'ont pas pu être écrits, faites pointer ces chemins et [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) vers un emplacement persistant et accessible en écriture. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html) pour la structure.
 
 ---
 
@@ -225,7 +225,7 @@ Form found with no name.
 
 **Comment le corriger**
 
-Ouvrez le panneau des avertissements et corrigez ce qu'il liste. Vérifiez les rôles de l'utilisateur sous [Permissions](profile/permissions.html) dans le profil, ainsi que les `roles` et les `categories` du formulaire. Voir [Rôles](repositories/roles.html) et [Catégories](repositories/categories.html). Quand deux fichiers définissent le même nom de formulaire, le premier chargé l'emporte.
+Ouvrez le panneau des avertissements et corrigez ce qu'il liste. Vérifiez les rôles de l'utilisateur sous [Autorisations](profile/permissions.html) dans le profil, ainsi que les `roles` et les `categories` du formulaire. Voir [Rôles](repositories/roles.html) et [Catégories](repositories/categories.html). Quand deux fichiers définissent le même nom de formulaire, le premier chargé l'emporte.
 
 ---
 
@@ -243,7 +243,7 @@ Failed to save forms
 
 **Pourquoi cela se produit**
 
-Le concepteur valide chaque formulaire selon le schéma avant d'écrire quoi que ce soit. Chaque ligne de `<messages>` nomme le formulaire et le champ qui enfreignent une règle. Les options supprimées en 7.0.0 ont leur propre message, par exemple `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+Le concepteur valide chaque formulaire selon le schéma avant d'écrire quoi que ce soit. Chaque ligne de `<messages>` nomme le formulaire et le champ qui enfreignent une règle. Les options supprimées en 7.0.0 ont leur propre message, par exemple `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Comment le corriger**
 
@@ -253,10 +253,10 @@ Corrigez les champs que nomment les messages. Pour les options supprimées en 7.
 
 ## The editor is read-only
 
-Le concepteur affiche **Verrouillé** avec le nom d'un autre utilisateur, et l'enregistrement échoue avec :
+Le concepteur affiche **Verrouillé par** un autre utilisateur, et l'enregistrement échoue avec :
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Pourquoi cela se produit**
@@ -265,7 +265,7 @@ Une seule personne à la fois peut modifier les formulaires. Le verrou est pris 
 
 **Comment le corriger**
 
-Demandez à `<username>` d'arrêter le concepteur. Si ce n'est pas possible, utilisez **Forcer le déverrouillage** dans le concepteur. Celui qui détient le verrou perd les modifications qu'il n'a pas enregistrées.
+Demandez à `<username>` de désactiver **Démarrer le designer**. Si ce n'est pas possible, un admin peut appuyer sur **Libérer** dans le concepteur. Celui qui détient le verrou perd les modifications qu'il n'a pas enregistrées.
 
 ---
 
@@ -430,7 +430,7 @@ Un job Ansible se termine en échec, et la dernière ligne de sa sortie est :
 
 **Pourquoi cela se produit**
 
-`ansible-playbook` s'est terminé avec un code non nul. Les lignes au-dessus contiennent l'erreur propre d'Ansible : le playbook est introuvable, un hôte était injoignable, une tâche a échoué, ou l'inventaire est erroné. Le playbook est cherché dans le dépôt qui a **Utiliser pour les playbooks ?** activé, ou dans [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) ; la ligne de journal `Running from directory: <path>` montre le dossier utilisé.
+`ansible-playbook` s'est terminé avec un code non nul. Les lignes au-dessus contiennent l'erreur propre d'Ansible : le playbook est introuvable, un hôte était injoignable, une tâche a échoué, ou l'inventaire est erroné. Le playbook est cherché dans les dépôts ayant le type d'usage **Playbooks**, ou dans [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) ; la ligne de journal `Running from directory: <path>` montre le dossier utilisé.
 
 **Comment le corriger**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Pourquoi cela se produit**
 
-Un job appartient au runner ou au nœud qui l'exécute ou le suit : un playbook à son runner, tout autre job (un job AWX, les étapes d'un formulaire multi-étapes) au nœud du contrôleur qui l'a démarré. Quand un nœud redémarre, il termine ses propres jobs inachevés. Quand il disparaît, un pod remplacé par exemple, le worker termine ses jobs dès qu'il ne répond plus depuis deux minutes. Le [runner AnsibleForms](rte/runner/) exécute chaque job dans un conteneur à part, qui continue sans lui : redémarré, il retrouve le conteneur et reprend la lecture, et seul un job dont le conteneur a disparu se termine comme abandonné. Le [runner Node](rte/run.html) exécute ses playbooks dans son propre conteneur : ils se terminent donc avec lui. Un runner en mode socket qui revient sans un job qu'il exécutait, un nouveau conteneur sans son spool par exemple, voit ce job se terminer comme abandonné. Un runner Node qui s'arrête attend d'abord [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pour ses playbooks. Toutes les heures, les jobs qui tournent depuis plus d'une journée sont aussi marqués comme abandonnés.
+Un job appartient au runner ou au nœud qui l'exécute ou le suit : un playbook à son runner, tout autre job (un job AWX, les étapes d'un formulaire multi-étapes) au nœud du contrôleur qui l'a démarré. Quand un nœud redémarre, il termine ses propres jobs inachevés. Quand il disparaît, un pod remplacé par exemple, le worker termine ses jobs dès qu'il ne répond plus depuis deux minutes. Le [runner AnsibleForms](rte/runner/) exécute chaque job dans un conteneur à part, qui continue sans lui : redémarré, il retrouve le conteneur et reprend la lecture, et seul un job dont le conteneur a disparu se termine comme abandonné. Le [runner Node](rte/run.html) exécute ses playbooks dans son propre conteneur : ils se terminent donc avec lui. Un runner en mode socket qui revient sans un job qu'il exécutait, un nouveau conteneur sans son spool par exemple, voit ce job se terminer comme abandonné. Un runner Node qui s'arrête attend d'abord [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pour ses playbooks. Toutes les heures, les jobs qu'aucun runner n'exécute, démarrés il y a plus d'un jour et sans sortie depuis un jour, sont aussi marqués comme abandonnés.
 
 Depuis la 7.3.0, un job sur AWX, AAP ou Ascender continue sur son runner : juste après qu'un redémarrage l'a abandonné, un nœud le suit à nouveau, s'il a démarré dans les dernières 24 heures, et il se termine avec ce qui s'est réellement passé là-bas. Le journal indique alors `Following <n> abandoned job(s) again on their runner`.
 
@@ -524,7 +524,7 @@ Un runner en mode socket communique avec le contrôleur via un WebSocket : en so
 | `Runner '<name>': cannot reach it at <address>: the runner refused the controller's token (HTTP 401): its RTE_TOKEN is not the token of its runner's credential` | Le contrôleur (entrant) | La même chose, vue depuis le contrôleur |
 | `Refused a runner socket from <address>: the token of runner '<name>' is not the one stored for its runner: check its RTE_TOKEN` | Le contrôleur (sortant ; `Refused a runner registration` pour un runner entrant qui s'inscrit) | Le runner s'authentifie avec un autre jeton que celui que le contrôleur garde pour son runner |
 | `Runner '<name>': cannot reach the controller at <address>: the controller refused this runner's token (HTTP 401: <reason>): check RTE_TOKEN against its runner's token, or RTE_JOIN_TOKEN for a first join` | Le runner (sortant), suivi de `: dialing again in <time>` | La même chose, vue depuis le runner |
-| `Runner '<name>': waiting for an admin to approve it in Connections > Runners (token <fingerprint>)` | Le runner AnsibleForms (sortant) | Il a demandé à rejoindre et attend une approbation ; le runner Node dit `under Connections > Runners (fingerprint <fingerprint>)` |
+| `Runner '<name>': waiting for an admin to approve it in Connections > Runners (token <fingerprint>)` | Le runner AnsibleForms (sortant) | Il a demandé à rejoindre l'instance et attend une approbation ; le runner Node dit `under Connections > Runners (fingerprint <fingerprint>)` |
 | `Runner '<name>': asked to join as inbound runner '<name>': the controller dials it once an admin approves it under Connections > Runners (fingerprint <fingerprint>)` | Le runner (entrant, avec `CONTROLLER_URL`) | La même chose, pour un runner entrant |
 | `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | Le contrôleur, et le runner refusé (`409`) | Le seed de configuration déclare le runner sans `rte_mode`, donc en mode base de données, et c'est le seed qui décide de son mode. Un runner entrant reçoit `rte_mode: inbound` et `(and its credential with the address the controller dials, RTE_URL)` |
 | `Runner: set RTE_URL, its own address the controller dials ; refusing to start` | Le runner AnsibleForms (entrant, avec `CONTROLLER_URL`) | Un runner entrant qui s'inscrit lui-même a besoin de l'adresse à laquelle le contrôleur l'appelle |
@@ -553,13 +553,13 @@ The form data is not valid
 
 **Pourquoi cela se produit**
 
-Le serveur a vérifié les valeurs des champs selon les règles du formulaire et a trouvé des champs manquants ou invalides ; la réponse les liste sous `details`. Un lancement sans `rawFormData` est refusé aussi. Un formulaire qui ne peut pas encore être vérifié, comme un assistant (wizard), est refusé avec `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+Le serveur a vérifié les valeurs des champs selon les règles du formulaire et a trouvé des champs manquants ou invalides ; la réponse les liste sous `details`. Un lancement sans `rawFormData` est refusé aussi. Un formulaire qui ne peut pas encore être vérifié, comme un assistant, est refusé avec `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 Depuis la 7.6.0, le message du formulaire nomme les champs par leurs libellés, ceux à remplir et ceux dont les valeurs sont encore en chargement : *Les données du formulaire ne sont pas valides. À remplir : Owner. Encore en chargement : Disks.*
 
 **Comment le corriger**
 
-Corrigez les champs que nomment les détails, ou les règles du formulaire si elles sont trop strictes. Passez d'abord par `log` : il journalise `Launch validation would refuse form '<name>' ...` sans rien refuser. Voir [Ce que fait enforce](launch-validation/log-and-enforce.html#what-enforce-does) et [Le déployer](launch-validation/rolling-it-out.html).
+Corrigez les champs que nomment les détails, ou les règles du formulaire si elles sont trop strictes. Passez d'abord par `log` : il journalise `Launch validation would refuse form '<name>' ...` sans rien refuser. Voir [Ce que fait enforce](launch-validation/log-and-enforce.html#what-enforce-does) et [Déploiement](launch-validation/rolling-it-out.html).
 
 ---
 
@@ -569,7 +569,7 @@ Un dépôt affiche un statut en échec, et sa sortie contient l'erreur de git, o
 
 **Pourquoi cela se produit**
 
-Git n'a pas pu joindre le dépôt distant ou s'y authentifier. Pour les URL SSH (`git@host:path`), le dépôt distant doit accepter la clé publique d'AnsibleForms ; pour HTTPS, le nom d'utilisateur et le jeton doivent être valides. Un pull est aussi refusé quand la copie de travail a des modifications, avec `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git n'a pas pu joindre le dépôt distant ou s'y authentifier. Pour les URL SSH (`git@host:path`), le dépôt distant doit accepter la clé publique d'AnsibleForms ; pour HTTPS, le nom d'utilisateur et le jeton doivent être valides. Un pull est aussi refusé quand la copie de travail a des modifications, avec `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Comment le corriger**
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Pourquoi cela se produit**
 
-Un dépôt qui a **Utiliser pour les formulaires ?** activé n'a pas encore de copie de travail, parce que le clonage n'a pas été lancé ou a échoué.
+Un dépôt ayant le type d'usage **Formulaires** n'a pas encore de copie de travail, parce que le clonage n'a pas été lancé ou a échoué.
 
 **Comment le corriger**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **Pourquoi cela se produit**
 
-La commande de dump, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), n'est pas installée, n'a pas réussi à se connecter, ou a produit un fichier vide. Une grosse base de données peut aussi prendre plus de temps que [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), une heure par défaut. Une sauvegarde échouée ne laisse aucun dossier derrière elle ; le journal indique `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+La commande de dump, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), n'est pas installée, n'a pas réussi à se connecter, ou a produit un fichier vide. Une grosse base de données peut aussi prendre plus de temps que [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), une heure par défaut. Une sauvegarde échouée ne laisse aucun dossier derrière elle ; le journal indique `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Comment le corriger**
 

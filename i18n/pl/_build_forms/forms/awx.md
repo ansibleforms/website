@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formularze AWX
+title: "AWX"
 parent: "Typy formularzy"
-nav_order: 3
-translated_from: 9efbffdd6167ae80f1398791035e126b8954c225
+nav_order: 2
+translated_from: 289752d4439449f97c86b01be1e4832c1d44bed2
 ---
 
 # Formularze AWX
@@ -59,9 +59,9 @@ Właściwości specyficzne dla `type: awx`, oprócz [wspólnych właściwości f
       <td>
         <span id="awx_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / wymagane</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,9 +78,9 @@ Właściwości specyficzne dla `type: awx`, oprócz [wspólnych właściwości f
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (domyślnie)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Jako kod
+title: "Jako kod"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # Jako kod
@@ -26,7 +26,7 @@ Sekrety nigdy nie trafiają do tych plików. Adres webhooka to odwołanie `${ENV
 
 ## W repozytorium
 
-Repozytorium z typem użycia **Powiadomienia** (`use_for_notifications`) trzyma kanały na liście `controller_notifications:`, w dowolnym ze swoich plików YAML. Każdy wpis jest znajdowany po swoim `name`, więc zmiana nazwy tworzy nowy kanał (zobacz [Konfiguracja w git](../repositories/config-as-code.html)).
+Repozytorium z typem zastosowania **Powiadomienia** (`use_for_notifications`) trzyma kanały na liście `controller_notifications:`, w dowolnym ze swoich plików YAML. Każdy wpis jest znajdowany po swoim `name`, więc zmiana nazwy tworzy nowy kanał (zobacz [Konfiguracja w git](../repositories/config-as-code.html)).
 
 Jeden przykład na typ:
 
@@ -48,6 +48,13 @@ controller_notifications:
   - name: ops-slack
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # przychodzący webhook Slack
+
+  - name: dba-slack
+    type: slack
+    delivery: app                    # aplikacja Slack, od wersji 7.12.0
+    chat_id: C0123456789             # ID kanału Slack
+    token_credential: slack-bot      # poświadczenie api, którego hasłem jest token bota
+    app_token_credential: slack-app  # poświadczenie api, którego hasłem jest token aplikacji
 
   - name: ops-teams
     type: teams

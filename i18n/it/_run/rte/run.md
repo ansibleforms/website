@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Il runner Node
-parent: Runner AnsibleForms
+title: "Il runner Node"
+parent: "Runner AnsibleForms"
 nav_order: 7
-translated_from: 2cf41d65248fc1715454f8cb132b3812c4618809
+translated_from: 2d6921c82ebbd85f1efb31db7928d5889c34b312
 ---
 
 # Il runner Node
@@ -17,7 +17,7 @@ Il runner in Node.js: deprecato, rimosso nella 8.0 con la modalità database
 
 ---
 
-Per gli amministratori: il runner Node gira per tutta la 7.x, ma un nuovo runner è il [Runner](runner/) in Go, ogni job in un container.
+Per gli amministratori: il runner Node gira per tutta la 7.x, ma un nuovo runner è un [runner AnsibleForms](runner/), ogni job in un container proprio.
 
 ---
 
@@ -128,7 +128,7 @@ Il diagramma mostra un socket per runner, qualunque sia il lato che lo ha aperto
 
 * **Il server** : lo stesso server Node.js del controller, avviato con `AF_ROLE=rte` (impostato nell'immagine) sotto `tini`
 * **Cosa è escluso** : l'interfaccia web, l'accesso, il pianificatore, il worker e ogni modulo del database, che questo ruolo non carica
-* **Su cosa è in ascolto** : la sua `PORT` (`8000`): `/live` e `/ready` per le probe e `/metrics` per Prometheus, e in entrata il socket che il controller contatta, `/rte/v1/socket`. Un runner in uscita non accetta connessioni dal controller
+* **Su cosa è in ascolto** : la sua `PORT` (`8000`): `/live` e `/ready` per le probe, `/metrics` per Prometheus una volta impostato `METRICS_TOKEN`, e in entrata il socket che il controller contatta, `/rte/v1/socket`. Un runner in uscita non accetta connessioni dal controller
 * **Python e ansible** : portati dal livello dell'immagine che scegli (vedi [Le immagini EE](images.html#the-ee-images))
 * **L'utente** : il server e ogni playbook girano come `node` (uid 1000), mai come root
 
@@ -148,10 +148,10 @@ Il runner non clona nulla: un repository gli arriva nei file di un job, o sul vo
 2. **Scelta del runner** : il controller prende il runner che il modulo indica con `runner: <name>`, altrimenti il runner AnsibleForms predefinito, e ne salva il nome sul job. Risolve le credenziali del job dal database o da un [archivio di segreti](../secret-stores/), il suo accesso ansible e la sua password vault, e le sigilla con AES-256-GCM con una chiave derivata dal token di quel runner e dall'id del job
 3. **Consegna** : il nodo del controller che detiene il socket del runner gli invia il job: le extravars, le opzioni del modulo, i segreti sigillati e gli hash dei file del job. Qualsiasi nodo del controller può avviare il job; quello che detiene il socket lo invia entro due secondi. Un runner pieno, o non connesso, fa attendere il job, fino a [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
 4. **Presa in carico** : il runner risponde `claimed`, o `refused` quando è pieno, si sta fermando, non riesce ad aprire i segreti, o il job arriva con un altro [contratto](images.html#the-contract) rispetto al suo. Con `RTE_FILES=transfer` prende i playbook e gli inventari dalla sua cache in base al loro hash, chiede al controller un hash che non ha, e li estrae in una cartella propria del job
-5. **Partenza** : dalla 7.11.0 scrive due file in una cartella privata propria del job (`af_job_<id>_*` nella cartella temporanea, modo 700), mai nella cartella del playbook: `extravars_<id>.json` con i valori del modulo e le credenziali, e uno nascosto con l'accesso ansible, accanto al file di limit di una riesecuzione. Poi avvia `ansible-playbook` come proprio processo figlio, senza shell, in un gruppo di processi proprio, nella cartella del playbook (più il `playbookSubPath` del modulo, che deve esistere), con `-e @` quei file con il loro percorso completo, un `-i` per inventario, e i tag, il limit, il check, il diff e la verbosità del modulo. La password vault entra da stdin, mai in un file o sulla riga di comando, e il processo gira come `node` con un ambiente filtrato (vedi sotto)
+5. **Inizio** : dalla 7.11.0 scrive due file in una cartella privata propria del job (`af_job_<id>_*` nella cartella temporanea, modo 700), mai nella cartella del playbook: `extravars_<id>.json` con i valori del modulo e le credenziali, e uno nascosto con l'accesso ansible, con accanto il file di limit di una riesecuzione. Poi avvia `ansible-playbook` come proprio processo figlio, senza shell, in un gruppo di processi proprio, nella cartella del playbook (più il `playbookSubPath` del modulo, che deve esistere), con `-e @` quei file con il loro percorso completo, un `-i` per inventario, e i tag, il limit, il check, il diff e la verbosità del modulo. La password vault entra da stdin, mai in un file o sulla riga di comando, e il processo gira come `node` con l'ambiente del runner meno le variabili che AnsibleForms legge da sé, come `RTE_TOKEN` o `DB_PASSWORD`
 6. **Esecuzione** : il playbook si connette agli host gestiti dal container del runner, via ssh con la chiave e il `known_hosts` di `/home/node/.ssh`, con `sshpass` per un accesso con password, o tramite le API che chiamano i suoi moduli. È il runner, non il controller, che deve raggiungerli
 7. **Output e fine** : il runner raggruppa stdout e stderr ogni mezzo secondo o 64 KB, con le credenziali mascherate, e numera ogni gruppo. Scrive ogni elemento nello spool del job sul suo disco prima di inviarlo: l'output, gli eventi, il log del job di `.joblogs/job_log_<id>.log` (ogni 2 secondi), l'inizio e la fine con lo stato finale (`success`, `failed` o `aborted`). Il controller salva ogni elemento una sola volta e ne conferma la ricezione, e il runner elimina lo spool una volta salvata la fine. Oltre [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) byte su un flusso (50 MB per impostazione predefinita) non invia altro, e il playbook continua. Il controller invia poi le [notifiche](../notifications/jobs.html) del modulo
-8. **Seguire** : il browser non parla mai con il runner: la pagina del modulo rilegge il job tramite il controller ogni 2 secondi, e la pagina Job lo segue in tempo reale man mano che il controller salva ogni elemento
+8. **Monitoraggio** : il browser non parla mai con il runner: la pagina del modulo rilegge il job tramite il controller ogni 2 secondi, e la pagina Job lo segue in tempo reale man mano che il controller salva ogni elemento
 
 **Un socket caduto.** Il playbook continua. Il runner ricontatta il controller (in uscita), o un nodo del controller lo ricontatta (in entrata), e reinvia ciò di cui il controller non aveva confermato la ricezione: il controller salta ciò che ha già salvato, quindi nessuna riga va persa o viene salvata due volte. Questo vale finché il socket torna entro [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 per impostazione predefinita: il controller scrive l'heartbeat del runner solo finché il suo socket è aperto, e una volta che quell'heartbeat è più vecchio di così il worker termina i job in esecuzione del runner come abbandonati, anche se i loro playbook stanno ancora girando, e mette in pausa quelli che hanno salvato dei [checkpoint](../jobs/pausing.html#resuming-after-a-runner-restart). Tieni lo spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) su un volume, così un runner riavviato invia ancora ciò che aveva conservato. Un playbook che era in esecuzione quando il suo runner si è riavviato non può continuare: il controller termina il suo job come abbandonato quando il runner torna senza di esso.
 
@@ -159,7 +159,7 @@ Il runner non clona nulla: un repository gli arriva nei file di un job, o sul vo
 
 **Pulizia.** Appena il processo termina, qualunque sia l'esito, il runner rimuove la cartella privata del job con entrambi i file delle extravars (un modulo con `keepExtravars` conserva quello visibile, spostato in `/tmp/ansibleforms-kept/`, leggibile solo dall'utente del runner; mai quello nascosto), il file degli artifact in `/tmp`, il file di log del job e la cartella dei file propria del job. La fine viene salvata una sola volta: un secondo scrittore, come il controller che fa fallire un job che il runner ha già terminato, non cambia nulla.
 
-**Un processo per job, non un container per job.** AWX e AAP avviano un nuovo pod o container da un'immagine di execution environment per ogni job. Il runner Node non avvia nulla: il suo container è già in esecuzione, e ogni job è un processo figlio al suo interno. Un job parte senza scaricare un'immagine né pianificare un pod, e AnsibleForms non ha bisogno di diritti sul tuo motore dei container o sul tuo cluster. In cambio, i playbook che girano su un runner Node ne condividono CPU, memoria, `/tmp`, cartella home e python: dai al container risorse sufficienti per `RTE_MAX_JOBS` playbook con i loro fork. Per cambiare ciò che un playbook può usare, cambia l'immagine, non il job.
+**Un processo per job, non un container per job.** AWX e AAP avviano un nuovo pod o container da un'immagine di ambiente di esecuzione per ogni job. Il runner Node non avvia nulla: il suo container è già in esecuzione, e ogni job è un processo figlio al suo interno. Un job parte senza scaricare un'immagine né pianificare un pod, e AnsibleForms non ha bisogno di diritti sul tuo motore dei container o sul tuo cluster. In cambio, i playbook che girano su un runner Node ne condividono CPU, memoria, `/tmp`, cartella home e python: dai al container risorse sufficienti per `RTE_MAX_JOBS` playbook con i loro fork. Per cambiare ciò che un playbook può usare, cambia l'immagine, non il job.
 
 ---
 
@@ -184,7 +184,7 @@ Un runner in una modalità socket, `outbound` o `inbound`, legge anche queste, e
 | [`CONTROLLER_URL`](../customization/server.html#env_CONTROLLER_URL) | L'indirizzo del controller come lo aprono le persone, come `https://forms.example.com`. In uscita: l'indirizzo che contatta. In entrata: l'indirizzo della sua unica chiamata di registrazione |
 | [`CONTROLLER_TLS_VERIFY`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) | `1` (predefinito): il certificato del controller deve essere valido. `0` accetta qualsiasi certificato, solo all'interno di una rete fidata |
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | Il nome del suo runner, che i moduli indicano con `runner:`. Se non è impostata: il suo id di nodo, `rte-<hostname>-<port>`, che cambia con il container: impostala in produzione |
-| [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | Facoltativa, solo la prima volta: un join token, creato tramite l'API, che approva subito il suo runner invece di attendere un admin (vedi [Join token](../runners/list.html#join-tokens)) |
+| [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | Facoltativa, solo la prima volta: un token di adesione, creato tramite l'API, che approva subito il suo runner invece di attendere un admin (vedi [Token di adesione](../runners/list.html#join-tokens)) |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | In entrata, quando chiede di unirsi: l'indirizzo che il controller contatta, come `http://rte-dmz.example.com:8000` |
 | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (predefinito): il controller invia i playbook e gli inventari con il job. `local`: gira dalle proprie cartelle montate |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | Dove l'output, gli eventi e la fine di ogni job attendono che il controller li abbia salvati, `<persistent>/rte-spool` per impostazione predefinita: tienilo su un volume |
@@ -202,7 +202,7 @@ Un runner in modalità database (deprecata) legge invece le impostazioni del dat
 |---|---|
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` | Gli stessi valori del controller: il runner legge i suoi job dal database e vi scrive il loro output |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | L'indirizzo su cui il controller chiama il runner, come `http://rte:8000`. Il runner prende il nome del suo host (`rte`), così i moduli possono usare `runner: rte` |
-| [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) | Deprecata nella 7.3.0, insieme alla modalità database: un runner in modalità socket si unisce invece con un join token. `1` (predefinito): il runner si aggiunge da solo in **Connessioni > Runner** al suo avvio, e il primo diventa il runner predefinito. `0`: aggiungilo tu lì, o nel [config seed](../seed/) |
+| [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER) | Deprecata nella 7.3.0, insieme alla modalità database: un runner in modalità socket si unisce invece con un token di adesione. `1` (predefinito): il runner si aggiunge da solo in **Connessioni > Runner** al suo avvio, e il primo diventa il runner predefinito. `0`: aggiungilo tu lì, o nel [config seed](../seed/) |
 | [`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) | Lo stesso valore del controller, necessario solo per registrarsi da solo (il token del runner viene salvato cifrato); lascialo fuori con `RTE_REGISTER=0` |
 
 In modalità database, senza `RTE_URL` il runner registra il suo indirizzo IP e la sua porta con il nome `rte-<hostname>-<port>`, che cambiano quando il container viene ricreato: imposta `RTE_URL` in produzione. Il worker rimuove un runner che si è registrato da solo 10 minuti dopo il suo ultimo heartbeat.
@@ -232,7 +232,7 @@ docker run -d --name rte-dmz --restart unless-stopped --stop-timeout 40 \
   ghcr.io/ansibleforms/ansibleforms-rte-full:7
 ```
 
-Contatta il controller e chiede di unirsi: **Connessioni > Runner** mostra il runner `rte-dmz` in attesa di approvazione, e il suo log mostra l'impronta del suo token. Verifica che la sua revisione mostri la stessa impronta, poi fai clic su **Approva** (vedi [Approvare un runner](../runners/list.html#approving-a-runner)): da quel momento riceve job, accedendo con il proprio `RTE_TOKEN`. Per un avvio non presidiato, aggiungi `-e RTE_JOIN_TOKEN=<a join token, afj_...>`, che lo approva subito. Nulla deve raggiungere questo host: non pubblicare nessuna porta. Sulla sua `PORT` sono in ascolto solo `/live`, `/ready` e `/metrics`, per le probe.
+Contatta il controller e chiede di unirsi: **Connessioni > Runner** mostra il runner `rte-dmz` in attesa di approvazione, e il suo log mostra l'impronta del suo token. Verifica che la sua richiesta di approvazione mostri la stessa impronta, poi fai clic su **Approva** (vedi [Approvare un runner](../runners/list.html#approving-a-runner)): da quel momento riceve job, accedendo con il proprio `RTE_TOKEN`. Per un avvio non presidiato, aggiungi `-e RTE_JOIN_TOKEN=<a join token, afj_...>`, che lo approva subito. Nulla deve raggiungere questo host: non pubblicare nessuna porta. Sulla sua `PORT` sono in ascolto solo `/live`, `/ready` e `/metrics`, per le probe.
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="inbound" markdown="1" hidden>
@@ -289,7 +289,7 @@ docker run -d --name rte --network ansibleforms \
 
 Tieni un runner in entrata fuori dalla rete pubblica: il suo socket risponde a chiunque abbia il token. `docker stop` attende solo 10 secondi prima di uccidere un container, quindi dai al runner un timeout di arresto più lungo (`--stop-timeout`, o `stop_grace_period` in compose) o abbassa `RTE_DRAIN_SECONDS`. Kubernetes attende 30 secondi per impostazione predefinita.
 
-L'[installer](../installation/installer.html) configura un runner su un server proprio, il [Runner](runner/) con Docker o Podman, o un runner Node [senza container](../installation/native.html), e stampa l'impronta con cui approvarlo. Per configurare a mano un runner in un altro datacenter, segui [Un altro datacenter](another-datacenter.html).
+L'[installer](../installation/installer.html) configura un runner su un server proprio, il [runner AnsibleForms](runner/) con Docker o Podman, o un runner Node [senza container](../installation/native.html), e stampa l'impronta con cui approvarlo. Per configurare a mano un runner in un altro datacenter, segui [Un altro datacenter](another-datacenter.html).
 
 ---
 

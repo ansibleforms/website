@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Log und Enforce
-parent: Start-Validierung
+title: "Log und Enforce"
+parent: "Start-Validierung"
 nav_order: 2
-translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
+translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 ---
 
 # Log und Enforce
@@ -24,14 +24,14 @@ Jeder Start wird geprüft, aber für den Benutzer ändert sich nichts. Eine Warn
 - der Start **abgelehnt würde**, mit dem Grund (nur Feldnamen und Regeltypen, nie Werte):
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - die Extravars, die der Client gesendet hat, sich von denen **unterscheiden**, die der Server aufbaut, mit den Schlüsseln der obersten Ebene, die sich unterscheiden:
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 

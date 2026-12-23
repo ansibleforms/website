@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Launch-validatie
-nav_order: 4
+title: "Launch-validatie"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # Launch-validatie
@@ -50,6 +50,8 @@ Hoe een start wordt gevalideerd, hangt af van hoe hij binnenkomt en van de modus
 | **Browser** of **REST API**, launch-validatie `enforce` | op de server, geweigerd als ongeldig | **door de server opgebouwd** |
 
 De browser, de MCP-server en launch-validatie gebruiken dezelfde code voor de regels (de gedeelde formulierengine): dezelfde regels, in dezelfde volgorde, met dezelfde meldingen. Een fout die de browser toont, weigert de server met dezelfde tekst.
+
+Starts door de chatassistent worden net zo gecontroleerd als die door de MCP-server. Een [planning](../jobs/schedules.html) voert de extravars uit die erbij zijn opgeslagen, zonder deze controle; een job die vanuit een formulier is gepland om één keer te draaien, wordt gecontroleerd wanneer hij draait.
 
 ---
 

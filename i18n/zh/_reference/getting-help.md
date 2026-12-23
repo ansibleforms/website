@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 获取帮助
-nav_order: 3
-translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
+title: "获取帮助"
+nav_order: 4
+translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
 ---
 
 # 获取帮助
@@ -22,7 +22,7 @@ translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 
 1. 使用每个页面顶部的搜索框搜索本站。
 2. 在 [故障排查](troubleshooting.html) 中查找确切的错误消息，并浏览一下 [常见问题](faq.html)。
-3. 查看服务器日志（**设置**，然后 **服务器日志**）和 **状态** 页面，它们会报告大多数配置问题。
+3. 查看 **设置 > 日志 > 服务器日志** 和 **设置 > 系统 > 状态**，它们会报告大多数配置问题。
 4. 查看 [更新日志](changelog.html)：问题可能已在更新的版本中修复。
 
 ---

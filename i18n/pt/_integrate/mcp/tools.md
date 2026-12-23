@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ferramentas
-parent: Servidor MCP
+title: "Ferramentas"
+parent: "Servidor MCP"
 nav_order: 2
-translated_from: ede985c116078e770153ddcdd251d405c9df4530
+translated_from: 8fcae659af1cde4758c465a11f53328555477ece
 ---
 
 # Ferramentas
@@ -32,10 +32,10 @@ O servidor MCP oferece até 15 ferramentas. Seis são oferecidas a todos os util
 | `list_schedules` | Os agendamentos que o utilizador pode ver: todos com `allowScheduledJobs`, caso contrário as execuções que planeou. | `allowPlannedJobs` ou `allowScheduledJobs` |
 | `get_schedule` | Um agendamento, com as suas extra vars (as que parecem segredos ficam mascaradas) e a saída da sua última execução. | `allowPlannedJobs` ou `allowScheduledJobs` |
 | `delete_schedule` | Cancela uma execução planeada ou elimina um agendamento que o utilizador pode ver. | `allowPlannedJobs` ou `allowScheduledJobs` |
-| `list_stored_jobs` | As [tarefas guardadas](../jobs/stored-jobs.html) que o utilizador pode ver, sem os seus valores. | `allowStoredJobs` |
+| `list_stored_jobs` | As [tarefas guardadas](../jobs/stored-jobs.html) que o utilizador pode ver, incluindo as partilhadas, sem os seus valores. | `allowStoredJobs` |
 | `get_stored_job` | Uma tarefa guardada com os seus valores, por `id`, ou por `form` e `name` entre as do próprio utilizador. | `allowStoredJobs` |
 | `store_job` | Guarda valores de um formulário com um nome, como faz **Guardar** no formulário. | `allowStoredJobs` |
-| `delete_stored_job` | Elimina uma tarefa guardada que o utilizador pode ver. | `allowStoredJobs` |
+| `delete_stored_job` | Elimina uma das tarefas guardadas do próprio utilizador; com `showSettings`, a de qualquer pessoa. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` e `plan_job` aceitam `verbose: true` para executar a tarefa em modo detalhado, o que exige a opção de função `allowVerboseMode`. Com [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do), as ferramentas que lançam, planeiam ou alteram (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` e `delete_stored_job`) não são oferecidas.
 
@@ -58,13 +58,23 @@ Para o formulário completo, `missing` e `invalid` listam o que ainda é preciso
 
 A validação é o próprio código do navegador, partilhado com a [validação do lançamento](../launch-validation). Os campos ocultos não são validados, e um campo opcional vazio é válido.
 
+### Formulários wizard
+
+A partir da 7.4.0, um [formulário wizard](../forms/wizard.html) também pode ser preenchido e lançado, passo a passo, tal como o navegador o percorre:
+
+- `get_form` lista os seus `steps` por ordem, cada um com o seu `name`, se é `optional`, o seu `when` e os seus campos.
+- `values` contém os valores por passo: `{ "<step>": { "<field>": "value" } }`. Os campos e os erros voltam com o nome `<step>.<field>`.
+- `skipped` deixa de fora passos opcionais: `{ "<step>": true }`. Um passo que não é saltado tem de estar completo.
+
+`resolve_field`, `launch_job`, `plan_job` e `store_job` aceitam ambos; `relaunch_job` aceita os `values` a alterar, por passo.
+
 ---
 
 ## Agendamentos e execuções planeadas
 
-`plan_job` aceita o mesmo `form`, `values` e `expectedPayloadHash` que `launch_job`, com um `name` para a execução e `run_at`, uma hora ISO 8601 com o seu desvio ou `Z` (`2026-10-15T22:00:00+02:00`); uma hora sem fuso horário é recusada. Os valores são resolvidos e validados agora, e verificados novamente quando a execução dispara, tal como numa [execução planeada](../jobs/schedules.html#planned-runs) no navegador. A resposta indica a hora da execução em UTC e no relógio da aplicação.
+`plan_job` aceita o mesmo `form`, `values` e `expectedPayloadHash` que `launch_job`, com um `name` para a execução e `run_at`, uma hora ISO 8601 com o seu desvio ou `Z` (`2026-10-15T22:00:00+02:00`); uma hora sem fuso horário é recusada. Os valores são resolvidos e validados agora, e verificados novamente quando a execução dispara, tal como numa [execução planeada](../jobs/schedules/planned-runs.html) no navegador. A resposta indica a hora da execução em UTC e no relógio da aplicação.
 
-`create_schedule` aceita um `form`, um `name`, exatamente uma temporização, e as `extraVars` que a tarefa recebe. A temporização é `cron` (cinco campos, como `0 22 * * 1-5`), `rrule` (uma [regra de recorrência](../jobs/schedules.html#recurrence-rules) numa linha) ou `one_time_run` (o momento da sua única execução, uma hora ISO 8601 com o seu desvio ou `Z`); `run_at`, o seu nome antes da 7.8.0, está obsoleto e é removido na 8. A partir da 7.8.0 aceita também o [fim](../jobs/schedules.html#the-end-of-a-schedule) do agendamento: `ends` (`never`, `date` ou `count`), `end_at`, `end_count` e `end_action` (`disable` ou `remove`), ou `remove_after_run` para um agendamento único. Um agendamento destes é executado como o `Schedule Service`, sem a validação do formulário; para executar um formulário uma vez como o utilizador, use `plan_job`. Os nomes dos agendamentos são únicos.
+`create_schedule` aceita um `form`, um `name`, exatamente uma temporização, e as `extraVars` que a tarefa recebe. A temporização é `cron` (cinco campos, como `0 22 * * 1-5`), `rrule` (uma [regra de recorrência](../jobs/schedules/timing.html#recurrence-rules) numa linha) ou `one_time_run` (o momento da sua única execução, uma hora ISO 8601 com o seu desvio ou `Z`); `run_at`, o seu nome antes da 7.8.0, está obsoleto e é removido na 8. A partir da 7.8.0 aceita também o [fim](../jobs/schedules/timing.html#the-end-of-a-schedule) do agendamento: `ends` (`never`, `date` ou `count`), `end_at`, `end_count` e `end_action` (`disable` ou `remove`), ou `remove_after_run` para um agendamento único. Um agendamento destes é executado como o `Schedule Service`, sem a validação do formulário; para executar um formulário uma vez como o utilizador, use `plan_job`. Os nomes dos agendamentos são únicos.
 
 ---
 
@@ -72,9 +82,9 @@ A validação é o próprio código do navegador, partilhado com a [validação 
 
 Uma tarefa guardada são os valores de um formulário guardados com um nome; as ferramentas trabalham sobre as mesmas tarefas guardadas que o navegador.
 
-`list_stored_jobs` lista as tarefas guardadas do próprio utilizador, ou as de toda a gente para um utilizador com `showSettings`, com o seu nome, descrição, formulário, criação e expiração, e a partir da 7.7.0 a sua última utilização (`lastUsedAt`) e os seus dias sem uso antes de ser removida. Uma marcada como `usable` (do próprio utilizador, de um formulário que pode lançar) pode ser passada como `storedJob` (`{ "id": 7 }`, ou `{ "name": "..." }` entre as do próprio utilizador desse formulário) a `resolve_field`, `launch_job` ou `plan_job`: os seus valores são o ponto de partida e os `values` são sobrepostos. Os campos de palavra-passe não são guardados, por isso forneça-os em `values`. `launch_job` e `plan_job` a partir de uma tarefa guardada precisam do `expectedPayloadHash` que `resolve_field` devolveu para ela, e `resolve_field` recusa `storedJob` em conjunto com `subform`.
+`list_stored_jobs` lista as tarefas guardadas do próprio utilizador e, a partir da 7.5.0, as partilhadas com ele, ou as de toda a gente para um utilizador com `showSettings`, com o seu nome, descrição, formulário, criação e expiração, e a partir da 7.7.0 a sua última utilização (`lastUsedAt`) e os seus dias sem uso antes de ser removida. Uma marcada como `usable` (do próprio utilizador ou partilhada, de um formulário que pode lançar) pode ser passada como `storedJob` (`{ "id": 7 }`, ou `{ "name": "..." }` entre as do próprio utilizador desse formulário) a `resolve_field`, `launch_job` ou `plan_job`: os seus valores são o ponto de partida e os `values` são sobrepostos. Os campos de palavra-passe não são guardados, por isso forneça-os em `values`. `launch_job` e `plan_job` a partir de uma tarefa guardada precisam do `expectedPayloadHash` que `resolve_field` devolveu para ela, e `resolve_field` recusa `storedJob` em conjunto com `subform`.
 
-`store_job` aceita o `form`, um `name` único entre as tarefas guardadas do utilizador para esse formulário, os `values` e, opcionalmente, uma `description`, um `expires_at` (ISO 8601 com o seu desvio ou `Z`) e, a partir da 7.7.0, `unused_days` (no máximo `STORED_JOB_UNUSED_DAYS` quando está definida). A sua resposta indica que campos de palavra-passe ficaram de fora. Um `launch_job` ou `plan_job` com uma tarefa guardada conta como uma [utilização](../jobs/stored-jobs.html#last-used-and-runs) dela.
+`store_job` aceita o `form`, um `name` único entre as tarefas guardadas do utilizador para esse formulário, os `values` e, opcionalmente, uma `description`, um `expires_at` (ISO 8601 com o seu desvio ou `Z`) e, a partir da 7.7.0, `unused_days` (no máximo `STORED_JOB_UNUSED_DAYS` quando está definida). A sua resposta indica que campos de palavra-passe ficaram de fora. Um `launch_job` ou `plan_job` com uma tarefa guardada conta como uma [utilização](../jobs/stored-jobs/runs.html) dela.
 
 ---
 
@@ -108,7 +118,7 @@ Sem `values`, é um relançamento **tal como a tarefa foi executada**: as suas e
 
 **As palavras-passe nunca são guardadas com os valores dos campos**, por isso um relançamento que passa pela verificação é recusado quando o formulário mostra um campo de palavra-passe, no nível de topo ou numa linha de lista (`unsupported`, com os `passwordFields`). Um campo de palavra-passe oculto pelas suas dependências não bloqueia o relançamento. Consulte [Validação do lançamento](../launch-validation).
 
-Chame-a primeiro com `preview: true`: devolve `modeledExtravars` (palavras-passe mascaradas), `credentials` e um `payloadHash` sem lançar. Confirme-os com o utilizador e depois chame-a novamente com `expectedPayloadHash`. Aplicam-se as mesmas permissões que num relançamento no navegador: o formulário tem de permitir o relançamento e as suas funções precisam da opção `allowJobRelaunch`. Uma tarefa sem dados de formulário guardados (lançada antes de existir o relançamento) e um formulário wizard não podem ser relançados com alterações.
+Chame-a primeiro com `preview: true`: devolve `modeledExtravars` (palavras-passe mascaradas), `credentials` e um `payloadHash` sem lançar. Confirme-os com o utilizador e depois chame-a novamente com `expectedPayloadHash`. Aplicam-se as mesmas permissões que num relançamento no navegador: o formulário tem de permitir o relançamento e as suas funções precisam da opção `allowJobRelaunch`. Uma tarefa sem dados de formulário guardados (lançada antes de existir o relançamento, ou por um agendamento) não pode ser relançada com alterações, nem uma tarefa wizard que não guardou os seus passos (lançada antes da versão 7).
 
 A API REST oferece o mesmo através de `POST /api/v2/job/{id}/relaunch` com o corpo `{ "values": { ... } }`; sem corpo, repete a tarefa tal como foi executada.
 
@@ -120,11 +130,12 @@ Uma chamada recusada é um erro de ferramenta cujo conteúdo estruturado traz um
 
 | Código | Quando |
 |---|---|
-| `form_incomplete` | `launch_job` ou `relaunch_job` num formulário que não está completo, com `missing`, `invalid`, `waiting`, `validationErrors` e `rowErrors` |
+| `form_incomplete` | `launch_job`, `plan_job` ou `relaunch_job` num formulário que não está completo, com `missing`, `invalid`, `waiting`, `validationErrors` e `rowErrors` |
 | `payload_mismatch` | o payload difere de `expectedPayloadHash`, com os dois hashes |
 | `access_denied` | as funções do utilizador não concedem o formulário, a tarefa, o agendamento ou a tarefa guardada, ou o modo detalhado, ou o servidor é só de leitura |
-| `not_found` | não existe esse formulário, subform ou tarefa |
-| `unsupported` | um formulário wizard, um subform isolado, um campo de ficheiro, ou um `relaunch_job` que precisaria de um campo de palavra-passe visível |
+| `not_found` | não existe esse formulário, subform, tarefa, agendamento ou tarefa guardada, ou é um que o utilizador não pode ver |
+| `conflict` | o nome de um agendamento ou de uma tarefa guardada já está ocupado |
+| `unsupported` | um subform isolado, um campo de ficheiro, ou um `relaunch_job` que precisaria de um campo de palavra-passe visível ou dos passos de uma tarefa wizard que não os guardou |
 | `no_form_data` | `relaunch_job` com alterações para uma tarefa que não guardou valores do formulário, como uma lançada por um agendamento; relance-a antes sem alterações |
 | `invalid_request` | um pedido que o servidor recusa por estar mal formado |
 | `internal_error` | qualquer outra situação |

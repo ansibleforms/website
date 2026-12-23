@@ -1,9 +1,9 @@
 ---
 layout: default
-title: El runner de Node
-parent: Runner de AnsibleForms
+title: "El runner de Node"
+parent: "Runner de AnsibleForms"
 nav_order: 7
-translated_from: 2cf41d65248fc1715454f8cb132b3812c4618809
+translated_from: 2d6921c82ebbd85f1efb31db7928d5889c34b312
 ---
 
 # El runner de Node
@@ -17,7 +17,7 @@ Runner en Node.js: obsoleto, se elimina en la 8.0 con el modo base de datos
 
 ---
 
-Para administradores: el runner de Node funciona durante toda la 7.x, pero un runner nuevo es el [Runner](runner/) en Go, cada trabajo en un contenedor.
+Para administradores: el runner de Node funciona durante toda la 7.x, pero un runner nuevo es un [runner de AnsibleForms](runner/), con cada trabajo en un contenedor propio.
 
 ---
 
@@ -77,8 +77,8 @@ El runner de Node es un contenedor que ejecutas tú, junto al controlador o en o
 <text class="afr-h" x="477" y="114" text-anchor="middle">Runner de Node</text>
 <text class="afr-s" x="477" y="131" text-anchor="middle">AF_ROLE=rte, uid 1000</text>
 <rect class="afr-inner" x="407" y="142" width="141" height="38" rx="8"/>
-<text class="afr-t" x="477" y="160" text-anchor="middle">Archivos del trabajo</text>
-<text class="afr-s" x="477" y="174" text-anchor="middle">en caché por hash</text>
+<text class="afr-t" x="469" y="160" text-anchor="middle">Archivos</text>
+<text class="afr-s" x="469" y="174" text-anchor="middle">en caché por hash</text>
 <rect class="afr-proc" x="407" y="206" width="141" height="28" rx="6"/>
 <text class="afr-p" x="477" y="224" text-anchor="middle">ansible-playbook</text>
 <rect class="afr-proc" x="407" y="242" width="141" height="28" rx="6"/>
@@ -113,7 +113,7 @@ El runner de Node es un contenedor que ejecutas tú, junto al controlador o en o
 <circle class="afr-n" cx="148" cy="124" r="9"/><text class="afr-nt" x="148" y="128" text-anchor="middle">1</text>
 <circle class="afr-n" cx="225" cy="405" r="9"/><text class="afr-nt" x="225" y="409" text-anchor="middle">2</text>
 <circle class="afr-n" cx="361" cy="161" r="9"/><text class="afr-nt" x="361" y="165" text-anchor="middle">3</text>
-<circle class="afr-n" cx="548" cy="142" r="9"/><text class="afr-nt" x="548" y="146" text-anchor="middle">4</text>
+<circle class="afr-n" cx="532" cy="161" r="9"/><text class="afr-nt" x="532" y="165" text-anchor="middle">4</text>
 <circle class="afr-n" cx="461" cy="192" r="9"/><text class="afr-nt" x="461" y="196" text-anchor="middle">5</text>
 <circle class="afr-n" cx="595" cy="220" r="9"/><text class="afr-nt" x="595" y="224" text-anchor="middle">6</text>
 <circle class="afr-n" cx="361" cy="338" r="9"/><text class="afr-nt" x="361" y="342" text-anchor="middle">7</text>
@@ -128,8 +128,8 @@ El diagrama muestra un socket por runner, lo abra quien lo abra: el controlador 
 
 * **El servidor** : el mismo servidor Node.js que el controlador, arrancado con `AF_ROLE=rte` (definido en la imagen) bajo `tini`
 * **Lo que se deja fuera** : la interfaz web, el inicio de sesión, el programador, el worker y todos los módulos de base de datos, que este rol no carga
-* **En qué escucha** : en su `PORT` (`8000`): `/live` y `/ready` para las sondas y `/metrics` para Prometheus, y en modo entrante el socket al que llama el controlador, `/rte/v1/socket`. Un runner saliente no acepta ninguna conexión del controlador
-* **Python y ansible** : los aporta la capa de imagen que elijas (consulta [Las imágenes del runner](images.html#the-ee-images))
+* **En qué escucha** : en su `PORT` (`8000`): `/live` y `/ready` para las sondas, `/metrics` para Prometheus una vez definido `METRICS_TOKEN`, y en modo entrante el socket al que llama el controlador, `/rte/v1/socket`. Un runner saliente no acepta ninguna conexión del controlador
+* **Python y ansible** : los aporta la capa de imagen que elijas (consulta [Las imágenes EE](images.html#the-ee-images))
 * **El usuario** : el servidor y todos los playbooks se ejecutan como `node` (uid 1000), nunca como root
 
 **Qué comparte con el controlador.** Su token, y con `RTE_FILES=local` los archivos del controlador. Con `RTE_FILES=transfer`, el predeterminado, los playbooks y los inventarios llegan con cada trabajo, y el runner no necesita ningún disco compartido:
@@ -138,7 +138,7 @@ El diagrama muestra un socket por runner, lo abra quien lo abra: el controlador 
 |---|---|
 | `RTE_TOKEN` | Lo presenta cuando llama al controlador (saliente), o lo comprueba cuando el controlador le llama (entrante). El controlador guarda el mismo valor en la credencial AnsibleForms del runner, y los secretos del trabajo se sellan con él |
 | El volumen persistente, `/app/dist/persistent`, solo con `RTE_FILES=local` | La carpeta de playbooks ([`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH)), o el repositorio de playbooks que el worker clonó en [`REPO_PATH`](../customization/paths.html#env_REPO_PATH), los inventarios ([`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) y los repositorios de inventario) y los archivos subidos. El runner escribe los archivos de extravars del trabajo en la carpeta del playbook, así que móntala en lectura y escritura |
-| La carpeta ssh, `/home/node/.ssh` | La clave privada y el `known_hosts` que usan las conexiones ssh del playbook: monta la del controlador, gestionada en sus páginas de ajustes, o dale al runner la suya propia |
+| La carpeta ssh, `/home/node/.ssh` | La clave privada y el `known_hosts` que usan las conexiones ssh del playbook: monta la del controlador, gestionada en sus páginas de configuración, o dale al runner la suya propia |
 
 El runner no clona nada: un repositorio le llega en los archivos de un trabajo, o en el volumen que comparte con el controlador. Las colecciones, los roles y `ansible.cfg` vienen de la imagen, de las carpetas `/etc/ansible/collections`, `/etc/ansible/roles` y `/etc/ansible/ansible.cfg` cuando las montas ahí (el proyecto de Docker Compose lo hace), o de un `ansible.cfg` junto a los playbooks.
 
@@ -148,12 +148,12 @@ El runner no clona nada: un repositorio le llega en los archivos de un trabajo, 
 2. **Elección del runner** : el controlador toma el runner que el formulario nombra con `runner: <name>`, o si no el runner AnsibleForms predeterminado, y guarda su nombre en el trabajo. Resuelve las credenciales del trabajo desde la base de datos o un [almacén de secretos](../secret-stores/), su login de ansible y su contraseña de vault, y las sella con AES-256-GCM con una clave derivada del token de ese runner y del id del trabajo
 3. **Entrega** : el nodo del controlador que tiene el socket del runner le envía el trabajo: las extravars, las opciones del formulario, los secretos sellados y los hashes de los archivos del trabajo. Cualquier nodo del controlador puede lanzar el trabajo; el que tiene el socket lo envía en dos segundos. Un runner lleno, o uno no conectado, hace esperar al trabajo, hasta [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
 4. **Reclamación** : el runner responde `claimed`, o `refused` cuando está lleno, se está deteniendo, no puede abrir los secretos o el trabajo llega con otro [contrato](images.html#the-contract) que el suyo. Con `RTE_FILES=transfer` toma los playbooks y los inventarios de su caché por su hash, pide al controlador un hash que no tiene y los desempaqueta en una carpeta propia del trabajo
-5. **Arranque** : desde la 7.11.0 escribe dos archivos en una carpeta privada propia del trabajo (`af_job_<id>_*` en la carpeta temporal, modo 700), nunca en la carpeta del playbook: `extravars_<id>.json` con los valores del formulario y las credenciales, y uno oculto con el login de ansible, junto al archivo de limit de una repetición. Luego arranca `ansible-playbook` como proceso hijo propio, sin shell, en un grupo de procesos propio, en la carpeta del playbook (más el `playbookSubPath` del formulario, que debe existir), con `-e @` esos archivos por su ruta completa, un `-i` por inventario, y los tags, el limit, el check, el diff y la verbosidad del formulario. La contraseña de vault entra por stdin, nunca en un archivo ni en la línea de comandos, y el proceso se ejecuta como `node` con un entorno filtrado (consulta más abajo)
+5. **Arranque** : desde la 7.11.0 escribe dos archivos en una carpeta privada propia del trabajo (`af_job_<id>_*` en la carpeta temporal, modo 700), nunca en la carpeta del playbook: `extravars_<id>.json` con los valores del formulario y las credenciales, y uno oculto con el login de ansible, junto al archivo de limit de una repetición. Luego arranca `ansible-playbook` como proceso hijo propio, sin shell, en un grupo de procesos propio, en la carpeta del playbook (más el `playbookSubPath` del formulario, que debe existir), con `-e @` esos archivos por su ruta completa, un `-i` por inventario, y los tags, el limit, el check, el diff y la verbosidad del formulario. La contraseña de vault entra por stdin, nunca en un archivo ni en la línea de comandos, y el proceso se ejecuta como `node` con el entorno del runner menos las variables que lee el propio AnsibleForms, como `RTE_TOKEN` o `DB_PASSWORD`
 6. **Ejecución** : el playbook se conecta a los hosts gestionados desde el contenedor del runner, por ssh con la clave y el `known_hosts` de `/home/node/.ssh`, con `sshpass` para un login con contraseña, o por las APIs a las que llaman sus módulos. Es el runner, no el controlador, quien necesita llegar a ellos
 7. **Salida y final** : el runner agrupa stdout y stderr cada medio segundo o cada 64 KB, con las credenciales enmascaradas, y numera cada lote. Escribe cada elemento en el spool del trabajo en su disco antes de enviarlo: la salida, los eventos, el log del trabajo de `.joblogs/job_log_<id>.log` (cada 2 segundos), el inicio y el final con el estado final (`success`, `failed` o `aborted`). El controlador guarda cada elemento una vez y confirma su recepción, y el runner descarta el spool una vez guardado el final. Pasados [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bytes en un flujo (50 MB por defecto) no envía nada más, y el playbook continúa. Después el controlador envía las [notificaciones](../notifications/jobs.html) del formulario
 8. **Seguimiento** : el navegador nunca habla con el runner: la página del formulario vuelve a leer el trabajo a través del controlador cada 2 segundos, y la página Trabajos lo sigue en directo a medida que el controlador guarda cada elemento
 
-**Un socket caído.** El playbook continúa. El runner vuelve a llamar (saliente), o un nodo del controlador vuelve a llamarle (entrante), y reenvía lo que el controlador no había confirmado: el controlador se salta lo que ya guardó, así que ninguna línea se pierde ni se guarda dos veces. Esto vale mientras el socket vuelva dentro de [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 por defecto: el controlador escribe el heartbeat del runner solo mientras su socket está abierto, y cuando ese heartbeat es más antiguo el worker da por abandonados los trabajos en ejecución del runner, aunque sus playbooks sigan corriendo, y pausa los que guardaron [checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart). Mantén el spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) en un volumen, para que un runner reiniciado siga enviando lo que había guardado. Un playbook que estaba en ejecución cuando su runner se reinició no puede continuar: el controlador da su trabajo por abandonado cuando el runner vuelve sin él.
+**Un socket caído.** El playbook continúa. El runner vuelve a llamar (saliente), o un nodo del controlador vuelve a llamarle (entrante), y reenvía lo que el controlador no había confirmado: el controlador se salta lo que ya guardó, así que ninguna línea se pierde ni se guarda dos veces. Esto vale mientras el socket vuelva dentro de [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES), 60 por defecto: el controlador escribe el heartbeat del runner solo mientras su socket está abierto, y cuando ese heartbeat es más antiguo el worker da por abandonados los trabajos en ejecución del runner, aunque sus playbooks sigan corriendo, y pausa los que guardaron [puntos de control](../jobs/pausing.html#resuming-after-a-runner-restart). Mantén el spool ([`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)) en un volumen, para que un runner reiniciado siga enviando lo que había guardado. Un playbook que estaba en ejecución cuando su runner se reinició no puede continuar: el controlador da su trabajo por abandonado cuando el runner vuelve sin él.
 
 **Abortar.** Abortar activa el indicador de aborto del trabajo, y el nodo del controlador que tiene el socket del runner envía `cancel` en dos segundos. El runner envía `SIGTERM` al grupo de procesos del playbook, de modo que `ansible-playbook` y todos los forks que arrancó se detienen juntos, y el trabajo termina `aborted`. Un cancel que llega antes que su trabajo se conserva durante un minuto, y el trabajo arranca entonces ya abortado.
 
@@ -169,13 +169,13 @@ Lo que necesita un runner depende de su modo (consulta [Modos](modes.html)). Tod
 
 | Variable | Significado |
 |---|---|
-| [`RTE_MODE`](../customization/server.html#env_RTE_MODE) | Desde 7.3.0: `outbound` (llama al controlador), `inbound` (el controlador le llama) o `database` (obsoleto, el predeterminado durante toda la 7.x) |
+| [`RTE_MODE`](../customization/server.html#env_RTE_MODE) | Desde la 7.3.0: `outbound` (llama al controlador), `inbound` (el controlador le llama) o `database` (obsoleto, el predeterminado durante toda la 7.x) |
 | [`RTE_TOKEN`](../customization/server.html#env_RTE_TOKEN) | El token entre el controlador y el runner, de al menos 16 caracteres; sin él, el runner se niega a arrancar |
 | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Cuántos playbooks ejecuta a la vez, `10` por defecto (`0` no pone límite). Un trabajo para un runner lleno espera hasta que termine un playbook |
 | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Al detenerse, cuánto espera a sus playbooks en ejecución, `25` por defecto; los que siguen en ejecución terminan entonces como abandonados |
 | [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) | La leen los nodos del controlador y el worker, no el runner: cuánto espera un trabajo a un runner lleno o que se está deteniendo, `60` por defecto |
 | [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH), `PROCESS_MAX_BUFFER` | La carpeta de playbooks y el límite de salida: las lee el runner, así que defínelas en su entorno |
-| `LISTEN_HOST` | Desde 7.3.0: la dirección en la que escuchan sus listeners, todas las interfaces por defecto; `127.0.0.1` cuando nada le llama desde fuera (un runner saliente) |
+| `LISTEN_HOST` | Desde la 7.3.0: la dirección en la que escuchan sus listeners, todas las interfaces por defecto; `127.0.0.1` cuando nada le llama desde fuera (un runner saliente) |
 
 Un runner en un modo de socket, `outbound` o `inbound`, lee además estas, y ninguna `DB_*` ni `ENCRYPTION_SECRET`:
 
@@ -272,7 +272,7 @@ O añade esos dos a mano: la credencial en **Conexiones > Credenciales**, tipo A
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>
 
-Obsoleto desde 7.3.0 y eliminado en 8.0.0. El runner ejecuta los playbooks desde su propio disco, así que monta también en él el volumen persistente del controlador (playbooks, repositorios, archivos subidos) y su carpeta ssh. Un ejemplo con Docker, con el controlador accesible como `ansibleforms` en la misma red:
+Obsoleto desde la 7.3.0 y eliminado en 8.0.0. El runner ejecuta los playbooks desde su propio disco, así que monta también en él el volumen persistente del controlador (playbooks, repositorios, archivos subidos) y su carpeta ssh. Un ejemplo con Docker, con el controlador accesible como `ansibleforms` en la misma red:
 
 ```bash
 docker run -d --name rte --network ansibleforms \
@@ -289,7 +289,7 @@ docker run -d --name rte --network ansibleforms \
 
 Mantén un runner entrante fuera de la red pública: su socket responde a cualquiera que tenga el token. `docker stop` solo espera 10 segundos antes de matar un contenedor, así que dale al runner un tiempo de parada más largo (`--stop-timeout`, o `stop_grace_period` en compose) o reduce `RTE_DRAIN_SECONDS`. Kubernetes espera 30 segundos por defecto.
 
-El [instalador](../installation/installer.html) configura un runner en un servidor propio, el [Runner](runner/) con Docker o Podman, o un runner de Node [sin contenedores](../installation/native.html), y muestra la huella con la que aprobarlo. Para montar a mano un runner en otro centro de datos, sigue [Otro centro de datos](another-datacenter.html).
+El [instalador](../installation/installer.html) configura un runner en un servidor propio, el [runner de AnsibleForms](runner/) con Docker o Podman, o un runner de Node [sin contenedores](../installation/native.html), y muestra la huella con la que aprobarlo. Para montar a mano un runner en otro centro de datos, sigue [Otro centro de datos](another-datacenter.html).
 
 ---
 

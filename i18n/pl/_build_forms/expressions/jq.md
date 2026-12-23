@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Zapytania jq
-parent: Wyrażenia
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "Zapytania jq"
+parent: "Wyrażenia"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # Zapytania jq
@@ -38,8 +38,8 @@ Od wersji 7.3.0 filtr jq działa najwyżej [`JQ_TIMEOUT_SECONDS`](../customizati
 
 ## Wbudowane funkcje JQ
 
-Wszystkie funkcje pobierające dane przyjmują zapytanie JSON (jq), czyli język do operacji na obiektach i tablicach danych.  
-Przy przetwarzaniu danych może być potrzebna zamiana bajtów na KB, MB lub GB albo zaokrąglanie liczb.  
+Funkcje REST, plików, poświadczeń, zapytań do bazy danych i SSH przyjmują zapytanie JSON (jq), które przekształca obiekty i tablice.
+Przy przetwarzaniu danych może być potrzebna zamiana bajtów na KB, MB lub GB albo zaokrąglanie liczb.
 Do tego celu AnsibleForms zawiera kilka własnych funkcji jq:
 
 - **fn2KB**: bajty na KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+Możesz też dodać własne funkcje jq, zobacz [Własne funkcje](remote.html#your-own-functions). Właściwość pola `jq` przekształca tylko wynik `query`: w polu z `expression` przekaż jq do funkcji.

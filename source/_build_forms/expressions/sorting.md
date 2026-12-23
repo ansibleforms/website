@@ -2,7 +2,7 @@
 layout: default
 title: Sorting
 parent: Expressions
-nav_order: 5
+nav_order: 6
 ---
 
 # Sorting

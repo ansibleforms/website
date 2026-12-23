@@ -45,7 +45,7 @@ Both are off by default: agents see every form the user's roles allow, and may l
 
 **Settings > Connections > MCP** holds the MCP server's settings in two tabs.
 
-- **General** has the three switches, `ENABLE_MCP`, `MCP_READ_ONLY` and `MCP_CHAT_FORMS_ONLY`, saved with **Save**. The two others can only be changed while the MCP server is on.
+- **General** has the three switches, `ENABLE_MCP`, `MCP_READ_ONLY` and `MCP_CHAT_FORMS_ONLY`, saved with **Save**. The two others can only be changed while the MCP server is on. A switch that the [config seed](../seed/) sets is read only here.
 - **Client configuration** shows the **Endpoint**, with a button to copy it, and a ready configuration for **Claude Code** (`.mcp.json`, or a `claude mcp add` command), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, which asks for the token when the server first starts) and **Codex** (`~/.codex/config.toml`, with the token in the `ANSIBLEFORMS_TOKEN` environment variable). Each has its copy button; replace `<your-token>` with a token of your own, made with the **Create a token** link.
 
 The endpoint is built from the app's URL (**Settings > URL**) when it is set, else from the address of the browser.
@@ -62,7 +62,7 @@ Authorization: Bearer <token>
 
 Obtain one in the usual way (`POST /api/v2/auth/login`, or the OIDC / Entra ID flows) and refresh it with `POST /api/v2/token`. There is deliberately **no login tool**: a password passed as a tool argument would end up in the language model's context and its chat history.
 
-The user's roles must also allow the MCP server, through the `allowMcp` [role option](../repositories/roles.html#role-options). When no role of the user sets it, it follows `allowChat`, which is on by default. A user it is denied to gets `403` on every request.
+The user's roles must also allow the MCP server, through the `allowMcp` [role option](../repositories/role-options.html). When no role of the user sets it, it follows `allowChat`, which is on by default. A user it is denied to gets `403` on every request.
 
 - **A chat backend** logs the user in itself, keeps the refresh token and passes the access token on every MCP call.
 - **An IDE client** needs a token that lasts long enough to be configured once. With a role that has the `allowApiTokens` option, create one under [Profile > API tokens](../profile/api-token.html), or log in with `?expiryDays=<n>` on the login URL for a token valid that many days.

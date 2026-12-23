@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Consultas jq
-parent: Expressões
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "Consultas jq"
+parent: "Expressões"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # Consultas jq
@@ -32,14 +32,14 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-A partir da 7.3.0, um filtro jq é executado no máximo durante [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 por predefinição) antes de ser parado, e o seu resultado está limitado a 64 MB. Isto aplica-se a `fn.fnJq` e à expressão jq das funções de REST, ficheiro, credencial e consulta à base de dados.
+A partir da 7.3.0, um filtro jq é executado no máximo durante [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 por predefinição) antes de ser parado, e a sua saída está limitada a 64 MB. Isto aplica-se a `fn.fnJq` e à expressão jq das funções de REST, ficheiro, credencial e consulta à base de dados.
 
 ---
 
 ## Funções jq incorporadas
 
-Todas as funções que obtêm dados aceitam uma consulta JSON (jq), uma linguagem para manipular objetos e arrays de dados.  
-Ao manipular dados, pode ser necessário converter bytes em KB, MB ou GB, ou arredondar números.  
+As funções de REST, ficheiros, credenciais, consultas a bases de dados e SSH aceitam uma consulta JSON (jq), para transformar objetos e arrays.
+Ao manipular dados, pode ser necessário converter bytes em KB, MB ou GB, ou arredondar números.
 Para isso, o AnsibleForms inclui algumas funções jq personalizadas:
 
 - **fn2KB**: Bytes para KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+Também pode adicionar funções jq próprias, consulte [As suas próprias funções](remote.html#your-own-functions). A propriedade de campo `jq` só transforma o resultado de uma `query`: num campo com uma `expression`, passe antes o jq à função.

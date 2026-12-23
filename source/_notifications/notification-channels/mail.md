@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Mail
-parent: Notification channels
+parent: Channels
 nav_order: 1
 ---
 
@@ -43,7 +43,7 @@ The first mail channel becomes the default.
 
 One mail channel at a time is the default, marked with a **Default** pill in the list. **Make default** in a row's menu moves it to another channel, as does the **Default** switch on the **Details** tab of a channel's page.
 
-From 7.6.0, the app sends no mail at all while no mail channel is the default, or while the default one is turned off. Before 7.6.0, mail settings lived on the settings page; the upgrade turned them into a default mail channel named `default`, with a new smtp credential `mail-login` for its login.
+From 7.6.0, the app sends no mail while no mail channel is the default, or while the default one is turned off; only a form that names a mail channel of its own still sends through that one. Before 7.6.0, mail settings lived on the settings page; the upgrade turned them into a default mail channel named `default`, with a new smtp credential `mail-login` for its login.
 
 ---
 
@@ -55,7 +55,7 @@ A channel made before credentials held a server keeps its own **Mail server**, *
 
 ## What it sends
 
-An approval request is a mail with the form's title and message and, from 7.12.0, three buttons: **Approve**, **Reject** and **Open the job**. Approve and Reject open the job's review in AnsibleForms with that choice ready; the approver still confirms there. A job notification is a mail with its title, its text and a button to the job. Without a **Public root URL** (**System > General**, **Server** tab) the mails carry no buttons, since there is no address to link to.
+An approval request is a mail with the form's title and message and, from 7.12.0, three buttons: **Approve**, **Reject** and **Open the job**. Approve and Reject open the job's review in AnsibleForms with that choice ready; the approver still confirms there. A job notification is a mail with its title, its text and a button to the job; when a job ends, the text is the job's output. While the **Public root URL** (**System > General**, **Server** tab) is empty, neither is sent and the log says so, although **Send test** works.
 
 ---
 

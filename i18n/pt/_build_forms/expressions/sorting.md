@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ordenação
-parent: Expressões
-nav_order: 5
-translated_from: 0194441d064058d6a4d9d607d1dd54bc279ecfd6
+title: "Ordenação"
+parent: "Expressões"
+nav_order: 6
+translated_from: 2691b6daaa18a9421d742baa71aba966bcfa9cf1
 ---
 
 # Ordenação

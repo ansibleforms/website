@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Formularfelder
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Felder"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # List-Feld
@@ -22,12 +22,13 @@ Ein list-Feld zeigt eine Tabelle aus Zeilen, die jeweils in einem eigenen **Unte
 
 Das list-Feld bietet folgende Möglichkeiten:
 
-- Jede Zeile wird in einem Unterformular im Vollbild bearbeitet, mit Zugriff auf alle Feldtypen, einschließlich verschachtelter Listen.
+- Jede Zeile wird in einem Unterformular bearbeitet, das den Platz des Formulars einnimmt, solange es offen ist, mit Zugriff auf alle Feldtypen, einschließlich verschachtelter Listen.
 - Das Unterformular ist ein eigenes Formular vom Typ `subform` und kann **in mehreren list-Feldern** verschiedener Formulare **wiederverwendet** werden (z. B. ein einziges Unterformular `Address`, das Kunden, Lieferanten, Bestellungen… gemeinsam nutzen).
 - Die Marker-Eigenschaften (`insertMarker`, `updateMarker`, `deleteMarker`) unterstützen idempotente Playbook-Muster.
 - Bei `allowDelete: false` sind bereits vorhandene Zeilen geschützt; nur in der aktuellen Sitzung hinzugefügte Zeilen (mit dem `insertMarker`) können gelöscht werden.
 - Die Eigenschaft `columns` steuert, welche Felder des Unterformulars als Spalten in der Übersichtstabelle erscheinen.
 - Ab 7.6.0 hält `readonlyColumns` ausgewählte Felder des Unterformulars auf vorhandenen Zeilen schreibgeschützt, neue Zeilen füllen sie weiterhin aus.
+- Ab 7.11.0 schützt `protectMarker` ausgewählte Zeilen vor dem Löschen, und `protectedColumns` hält einige ihrer Felder schreibgeschützt.
 - Die Ausgabe ist immer ein Array von Objekten. `model`, `output`, `outputObject` und `valueColumn`, die auf Feldern des Unterformulars deklariert sind, werden beim Erzeugen der Extravars berücksichtigt.
 
 ---
@@ -105,10 +106,10 @@ Die für ein `list`-Feld verfügbaren Eigenschaften, nach Zweck gruppiert:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / erforderlich</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / eindeutig</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">hinzugefügt in Version {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ Die für ein `list`-Feld verfügbaren Eigenschaften, nach Zweck gruppiert:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (Standard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ Ab 7.6.0 nennt eine Liste mit `readonlyColumns` die Felder des Unterformulars, d
 
 Beim Bearbeiten einer vorhandenen Zeile erscheinen diese Felder mit einem Schloss, deaktiviert, und die Zeile behält ihre Werte; eine neue Zeile füllt sie wie jedes andere Feld aus, und die Validierung gilt weiterhin. Die Eigenschaft steht auf der Liste, nicht auf dem Unterformular, sodass ein Unterformular in einer Liste schreibgeschützt und in einer anderen bearbeitbar sein kann. Sie ersetzt die `readonlyColumns` des alten `table`-Felds.
 
+### Geschützte Zeilen
+
+Ab 7.11.0 nennt `protectMarker` eine Spalte der Zeilen: Eine Zeile, in der sie wahr ist, lässt sich nicht löschen, und `protectedColumns` listet die Felder auf, die in ihr unverändert bleiben:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+Die Spalte stammt aus den eigenen Daten der Zeilen, nie aus der Liste, und bleibt in der Ausgabe, sodass das Playbook weiß, welche Zeilen geschützt sind.
+
 ### Zeilen vorab füllen
 
-Eine Liste kann aus drei Quellen vorab gefüllt werden. In jedem Fall müssen die entstehenden Zeilen Objekte sein, deren Schlüssel zu den Feldnamen des referenzierten Unterformulars passen.
+Eine Liste kann aus vier Quellen vorab gefüllt werden. In jedem Fall müssen die entstehenden Zeilen Objekte sein, deren Schlüssel zu den Feldnamen des referenzierten Unterformulars passen.
 
 #### Statisches `default`
 

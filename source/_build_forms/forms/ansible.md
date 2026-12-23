@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Ansible forms
-parent: "Form types"
-nav_order: 2
+title: Ansible
+parent: Form types
+nav_order: 1
 ---
 
 # Ansible Forms
@@ -54,14 +54,16 @@ Since 7.9.0 an ansible form may name the image its jobs run in, with `executionE
 ```yaml
 name: Create a volume
 type: ansible
+roles: [default]
 playbook: netapp/create-volume.yml
 runner: zone-a
 executionEnvironment: rte-netapp
+fields: []
 ```
 
-It needs a runner that runs each job in a container of its own, the [Runner](../rte/runner/) written in Go. The [Node runner](../rte/run.html) runs every job in its own image: a job that names an image there fails, saying so, and under the field the Designer warns `Runner <name> runs every job in its own image: name a runner written in Go.` A name that is no image a job may run in, such as an execution environment never built, fails the job too.
+It needs a runner that runs each job in a container of its own, the [AnsibleForms runner](../rte/runner/). The [Node runner](../rte/run.html) runs every job in its own image: a job that names an image there fails, saying so, and under the field the Designer warns `Runner <name> runs every job in its own image: name a runner written in Go.` A name that is no image a job may run in, such as an execution environment never built, fails the job too.
 
-Without it, the job runs in the runner's **Default image**, set on the Settings tab of [its page](../runners/runner-page.html#the-settings-tab), else in the Runner's own `RTE_IMAGE`. The job's page shows the image it ran in, as **Image**. A field named `__executionEnvironment__` sets it at launch, and an ansible step of a [multistep form](multistep.html) may name its own.
+Without it, the job runs in the runner's **Default image**, set on the Settings tab of [its page](../runners/runner-page.html#the-settings-tab), else in the runner's own `RTE_IMAGE`. The job's page shows the image it ran in, as **Image**. A field named `__executionEnvironment__` sets it at launch, and an ansible step of a [multistep form](multistep.html) may name its own.
 
 ---
 
@@ -110,9 +112,9 @@ Properties specific to `type: ansible`, in addition to the [common form properti
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (default)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

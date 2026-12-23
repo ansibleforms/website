@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Como corre uma tarefa
+title: "Como corre uma tarefa"
 nav_order: 1
 permalink: /run/
-translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
+translated_from: 1fbf2d6f955a38c88872060f6f68d8fab633df94
 ---
 
 # Como corre uma tarefa
@@ -17,7 +17,7 @@ De um formulário lançado ao contentor de um ambiente de execução
 
 ---
 
-Para administradores: onde correm as tarefas do AnsibleForms, e as três partes desta secção que as levam até lá.
+Para administradores: onde correm as tarefas do AnsibleForms, e as partes que as levam até lá.
 
 ---
 
@@ -26,16 +26,18 @@ Para administradores: onde correm as tarefas do AnsibleForms, e as três partes 
 Um formulário lançado torna-se uma tarefa, e a tarefa percorre três passos do controlador até ao playbook que corre:
 
 1. **O controlador** : verifica o formulário, guarda a tarefa e entrega-a a um runner, o que o formulário nomeia ou o predefinido do seu tipo
-2. **O runner** : o runner próprio do AnsibleForms para playbooks e workflows, ou AWX, AAP, Ascender, Jenkins, Rundeck ou Semaphore
+2. **O runner** : o runner AnsibleForms para playbooks e workflows, ou AWX, AAP, Ascender, Jenkins, Rundeck ou Semaphore
 3. **O contentor** : o runner do AnsibleForms inicia para a tarefa um contentor da imagem de um ambiente de execução, removido no fim
 
-O controlador não corre nenhum playbook ele próprio. O runner Node, obsoleto, corre cada playbook no seu próprio contentor, cuja imagem é então o ambiente de execução, e um runner de outro produto corre os seus templates e jobs como esse produto o faz.
+O controlador não corre nenhum playbook ele próprio, por isso o AnsibleForms precisa sempre de um runner, mesmo num único servidor. O [Helm chart](../installation/kubernetes.html), o [projeto Docker Compose](../installation/docker-compose.html) e o [instalador](../installation/installer.html) configuram um ao lado do controlador; quando arranca o contentor do controlador à mão, adicione [um runner](../rte/runner/) por si.
+
+O runner Node, obsoleto, corre antes cada playbook no seu próprio contentor, cuja imagem é então o ambiente de execução, e um runner de outro produto corre os seus templates e jobs como esse produto o faz.
 
 ---
 
 ## No runner AnsibleForms
 
-Uma tarefa de playbook no runner AnsibleForms, o Runner em Go, segue estes passos, numerados como no diagrama:
+Uma tarefa de playbook no runner AnsibleForms segue estes passos, numerados como no diagrama:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 510" role="img" aria-labelledby="afg-title afg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -132,7 +134,7 @@ Uma tarefa de playbook no runner AnsibleForms, o Runner em Go, segue estes passo
 1. **Lançamento** : o navegador lança um formulário, e o controlador verifica-o com os seus valores e guarda a tarefa
 2. **Escolha e selo** : o controlador toma o runner que o formulário nomeia, senão o predefinido do seu tipo, e sela para ele os segredos da tarefa
 3. **Entrega** : o nó do controlador que tem o socket do runner envia-lhe a tarefa, com os seus ficheiros e os seus segredos selados
-4. **Pull** : a imagem da tarefa, um ambiente de execução, é obtida do seu registo com o login desse registo
+4. **Pull** : a imagem da tarefa, um ambiente de execução, é obtida do seu registo quando o host não a tem, com o login desse registo, ou em Kubernetes com os pull secrets do runner
 5. **Arranque** : o runner arranca um contentor novo dessa imagem, um pod no Kubernetes, e escreve a tarefa no seu stdin
 6. **Execução** : nesse contentor o ansible-core corre o playbook, que chega aos hosts geridos por ssh, WinRM ou as suas APIs
 7. **Saída** : o runner lê as linhas da tarefa dos logs do contentor, guarda-as no seu spool e envia-as pelo socket; o controlador guarda cada uma uma vez e confirma-a
@@ -144,10 +146,11 @@ O runner nunca chega à base de dados, e o controlador nunca fala com o motor de
 
 ## Nesta secção
 
-Cada grupo desta secção trata de uma dessas partes:
+Cada parte tem as suas próprias páginas:
 
-| Grupo | O que abrange |
+| Página | O que abrange |
 |---|---|
-| [Runners](../runners.html) | Os tipos de runner, adicionar um e aprovar um que pede para aderir, e as definições de um runner |
-| [Runner AnsibleForms](../rte/runner/) | O runner próprio do AnsibleForms: os seus modos e definições, em Docker, Podman ou Kubernetes, e vários deles |
-| [Ambientes de execução](../runtime-environments.html) | O que contém a imagem de uma tarefa, defini-la no Designer, o builder, os registos |
+| [Ligar um runner](../runners.html) | Os tipos de runner, adicionar um e aprovar um que pede para aderir, e as definições de um runner |
+| [Runner AnsibleForms](../rte/runner/) | O runner para playbooks e workflows: os seus modos e definições, em Docker, Podman ou Kubernetes, e vários deles |
+
+As imagens em que correm as tarefas estão em **Builders**: os [ambientes de execução](../runtime-environments.html), o [builder](../rte/builder.html) que as faz e os [registos](../registries.html) que as guardam.

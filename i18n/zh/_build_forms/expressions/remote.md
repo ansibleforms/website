@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 远程表达式
-parent: 表达式
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "远程表达式"
+parent: "表达式"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # 远程表达式
@@ -17,10 +17,10 @@ translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 
 ---
 
-以下示例使用字段属性 `runLocal: false` （默认）运行。  
+以下示例使用字段属性 `runLocal: false` （默认）运行。
 它们在服务器端求值。
 
-由于在服务器上执行代码存在安全风险，表达式会经过清理，并且只能使用AnsibleForms 自带的函数以及[您自己添加的函数](#your-own-functions)。  
+由于在服务器上执行代码存在安全风险，表达式会经过清理，并且只能使用AnsibleForms 自带的函数以及[您自己添加的函数](#your-own-functions)。
 服务器端表达式用于从文件、REST API 和 SSH 命令等数据源获取信息。
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## 获取带递增编号的名称
 
-在一组带递增编号的字符串中（server001、server002……），您可能需要找出下一个可用的名称。  
+在一组带递增编号的字符串中（server001、server002……），您可能需要找出下一个可用的名称。
 此函数也可作为本地表达式使用（不带 `fn.` 前缀）。
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

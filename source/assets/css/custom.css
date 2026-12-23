@@ -6,11 +6,11 @@
 @media (min-width: 50rem) {
   /* the menu's width : as $nav-width in _sass/custom/setup.scss */
   .side-bar {
-    width: 19.5rem !important;
+    width: 21.5rem !important;
   }
   
   .main {
-    margin-left: 19.5rem !important;
+    margin-left: 21.5rem !important;
     max-width: none !important; /* Remove max-width restriction */
   }
 }
@@ -52,6 +52,14 @@ pre.highlight .language-treeview {
 /* Table should also use more space */
 .main-content table {
   max-width: 100% !important;
+}
+
+/* A table of terms (.terms, the glossary of the Concepts page) : a term stays on one line, the
+   column as wide as the longest one. On a phone the terms wrap, to leave room for the meanings */
+@media (min-width: 50rem) {
+    .main-content table.terms td:first-child {
+        white-space: nowrap;
+    }
 }
 
 /* Top-align table cells */

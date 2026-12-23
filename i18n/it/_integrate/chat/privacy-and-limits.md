@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Privacy e limiti
-parent: Assistente chat
+title: "Privacy e limiti"
+parent: "Assistente chat"
 nav_order: 3
-translated_from: 2c55a3588d22da1e5bee9d8430781d99222f056b
+translated_from: 781f025576e978d3678bd9d45630ffa4a76638dc
 ---
 
 # Privacy e limiti
@@ -22,12 +22,13 @@ Cosa esce dalla rete, e i limiti per utente
 Per i moduli che partecipano, al fornitore viene inviato quanto segue:
 
 - i nomi e le descrizioni dei moduli, le etichette dei campi, i testi di aiuto, le scelte e i valori che si stanno compilando;
-- la conversazione.
+- la conversazione;
+- quando l'utente chiede di un job, il suo ID, il modulo, lo stato, l'inizio e la fine, e chi l'ha avviato (solo mentre **Lascia che l'assistente segua i suoi job** è attivo nelle impostazioni).
 
 Quanto segue non viene mai inviato al fornitore, alla pagina né al log:
 
 - le password (l'utente le inserisce nel browser), le credenziali salvate e la chiave API;
-- l'output di un job, e le sue extravars salvate (l'assistente legge solo lo stato di un job, e solo quando **Lascia che l'assistente segua i suoi job** è attivo nelle impostazioni).
+- l'output di un job, e le sue extravars salvate.
 
 Tutto ciò che si trova sotto una chiave che sembra un segreto (`password`, `secret`, `token`, `api_key`, ...) viene mascherato prima che il modello o la pagina lo vedano.
 
@@ -37,7 +38,7 @@ Per tenere i dati dei moduli in casa, usa un tuo tenant (Azure OpenAI) o un mode
 
 ## Limiti
 
-I seguenti limiti si impostano nella pagina delle impostazioni:
+I seguenti limiti si impostano nella pagina delle impostazioni, nella scheda **Limiti**:
 
 - **Messaggi per conversazione** (20) - dopodiché l'utente deve iniziare una nuova conversazione.
 - **Cicli di strumenti per messaggio** (6) - quante volte il modello può chiamare uno strumento prima di rispondere.

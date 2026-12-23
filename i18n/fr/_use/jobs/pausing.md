@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Mettre des jobs en pause
-parent: Jobs
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "Mettre des jobs en pause"
+parent: "Jobs"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # Mettre des jobs en pause
@@ -32,7 +32,7 @@ Une pause n'arrête jamais un job à mi-chemin : ce qui s'exécute se termine, p
 
 Un workflow se met en pause en entier : un nœud qui exécute un playbook le termine, et aucun nœud ne s'arrête seul.
 
-Les autres jobs ne peuvent pas se mettre en pause et n'offrent que **Arrêter** :
+Les autres jobs ne peuvent pas se mettre en pause et n'offrent qu'**Interrompre** :
 
 * les jobs d'AWX, AAP et Ascender, et ceux de Semaphore, Rundeck et Jenkins ;
 * un job multistep (obsolète).
@@ -56,20 +56,20 @@ Mettre en pause et reprendre demandent les mêmes droits qu'un arrêt, sans opti
 
 ## Mettre en pause et reprendre
 
-Un job qui peut se mettre en pause a un bouton orange sur sa page, entre **En cours** et **Arrêter**, et sur le formulaire :
+Un job qui peut se mettre en pause a un bouton orange sur sa page, entre **En cours** et **Interrompre**, et sur le formulaire :
 
 * **Pause après la tâche Ansible en cours**, pour un playbook ;
 * **Pause après l'étape en cours**, pour un workflow.
 
 Une fois la pause demandée, le bouton indique **Pause demandée** jusqu'à ce qu'elle soit atteinte. Le job passe en `paused`, son temps s'arrête, et sa page s'ouvre à la fin de sa sortie, avec **Reprendre** en orange et la case **Heure de pause**.
 
-La ligne de titre de la page offre aussi **Mettre la tâche en pause** et **Reprendre la tâche**. Dans l'API, ce sont `POST /api/v2/job/{id}/pause` et `POST /api/v2/job/{id}/resume` ; une reprise avant la pause l'annule.
+La ligne de titre de la page offre aussi **Mettre le job en pause** et **Reprendre le job**. Dans l'API, ce sont `POST /api/v2/job/{id}/pause` et `POST /api/v2/job/{id}/resume` ; une reprise avant la pause l'annule.
 
 ---
 
 ## La liste En pause
 
-Le menu **Jobs** liste les jobs en pause sous **Présent**, comme **En pause** (`/jobs/paused`), le compteur en orange s'il y en a. Les jobs cochés sont repris ensemble avec **Reprendre**, ou arrêtés ensemble avec **Interrompre**, qui demande d'abord. Le menu de la ligne (⋮) d'un job en pause offre aussi **Reprendre** et **Arrêter**, et un clic ouvre sa page.
+Le menu **Jobs** liste les jobs en pause sous **Présent**, comme **En pause** (`/jobs/paused`), le compteur en orange s'il y en a. Les jobs cochés sont repris ensemble avec **Reprendre**, ou arrêtés ensemble avec **Interrompre**, qui demande d'abord. Le menu de la ligne (⋮) d'un job en pause offre aussi **Reprendre** et **Interrompre**, et un clic sur sa ligne ouvre sa page, là où il s'est arrêté.
 
 ---
 
@@ -95,11 +95,11 @@ Si son runner a redémarré sans lui, le playbook est mis en pause au lieu d'êt
 Un playbook reprend bien quand :
 
 * chaque tâche a un `name` sans Jinja, qu'aucune autre tâche du playbook ne porte ;
-* il utilise `import_tasks` et `import_role`, sans `include_tasks`, `include_role`, `add_host` ni `group_by` ;
+* il utilise `import_tasks` et `import_role`, sans `include_tasks`, `include_role`, `add_host`, `group_by` ni `run_once` ;
 * ses tâches sont idempotentes : la tâche en cours à l'arrêt du runner se relance sur chaque hôte ;
 * ses plays s'exécutent avec la stratégie `linear`, sans `serial` ni `vars_prompt`.
 
-Une reprise est refusée là où rien ne peut être restauré, par exemple dans un bloc avec `rescue` ou `always`, ou tant qu'un handler notifié n'a pas tourné. La page masque alors **Reprendre**, et sa sortie dit pourquoi.
+Une reprise est refusée là où rien ne peut être restauré, par exemple dans un bloc avec `rescue` ou `always`, ou tant qu'un handler notifié n'a pas tourné. La page du job masque alors **Reprendre**, sa sortie dit pourquoi, et il ne reste qu'**Interrompre**.
 
 ---
 
@@ -111,7 +111,7 @@ Mettre un playbook en pause demande un runner 7.10.0 ou plus, et ses points de r
 |---|---|---|
 | [Runner Node](../rte/run.html), mode `outbound` ou `inbound` | Oui | Oui |
 | Runner Node, mode `database` obsolète | Oui | Non : le job se termine en abandonné |
-| [Runner](../rte/runner/#pause-and-resume) en Go | Oui, sur Docker, Podman et Kubernetes | Oui |
+| [Runner AnsibleForms](../rte/runner/#pause-and-resume) | Oui, sur Docker, Podman et Kubernetes | Oui |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Non | Non |
 
-Sur Kubernetes, un job que le Runner a démarré avant sa mise à niveau en 7.10.0 ne peut pas être mis en pause : il journalise la pause et le job continue. Un playbook démarré avant la 7.10.0 n'a gardé aucun point de reprise et ne peut pas reprendre après un redémarrage.
+Sur Kubernetes, un job que le runner a démarré avant sa mise à niveau en 7.10.0 ne peut pas être mis en pause : il journalise la pause et le job continue. Un playbook démarré avant la 7.10.0 n'a gardé aucun point de reprise et ne peut pas reprendre après un redémarrage.

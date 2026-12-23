@@ -47,12 +47,14 @@ The status code tells what went wrong:
 | `401` | The token is missing, wrong or expired: log in or refresh it |
 | `403` | The user's roles do not allow the call (approving your own job included, unless its approval sets `allowSelf: true` or you are an admin), or the account must do something first (see below) |
 | `404` | The object does not exist |
-| `409` | The request is incomplete (a launch without data), or the object is not in a state that allows the action |
+| `409` | The request is incomplete (a launch without data), the name is taken already, or the object is not in a state that allows the action |
 | `422` | [Launch validation](../launch-validation/) refused the form's values; `details` lists why |
 | `429` | Too many requests to the login and token endpoints, or too many failed logins (see [Authentication](authentication.html)) |
 | `500` | The server failed; the server log has the reason |
 
-For a job, a `409` means it is in the wrong state for the action: aborting a job that is not running (or whose abort was already asked), relaunching a job that is still running, or approving or rejecting a job that no longer waits for an approval.
+For a job, a `409` means it is in the wrong state for the action: aborting a job that is not running (or whose abort was already asked), relaunching a job that is still running, approving or rejecting a job that no longer waits for an approval, or voting twice on one.
+
+A launch that fails for another reason than its values, such as a form that does not exist or that your roles do not open, answers `500` with the reason in `details`.
 
 ---
 

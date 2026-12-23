@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 审批请求
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "审批请求"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # 审批请求
@@ -94,7 +94,7 @@ approval:
 
 ### 链接需要什么
 
-链接由应用自己的地址构建，即 **系统 > 常规** 中 **服务器** 选项卡上的 **公共根 URL**（见[反向代理](../production/reverse-proxy.html)）。没有它时，请求不带按钮。
+链接由应用自己的地址构建，即 **系统 > 常规** 中 **服务器** 选项卡上的 **公共根 URL**（见[反向代理](../production/reverse-proxy.html)）。没有它时，不会发送审批邮件，Teams、Telegram 和 Slack 中的请求也不带链接。只有 [Slack 应用](../notification-channels/slack.html#voting-from-slack)会保留批准和拒绝按钮，它们直接在 Slack 中投票。
 
 ---
 

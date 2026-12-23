@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Mail
-parent: Canali di notifica
+title: "Mail"
+parent: "Canali"
 nav_order: 1
-translated_from: 2fb38936c82366b19f36681671ff55d3e00213dc
+translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
 ---
 
 # Mail
@@ -44,7 +44,7 @@ Il primo canale mail diventa il predefinito.
 
 Un solo canale mail alla volta è il predefinito, contrassegnato da una pillola **Predefinito** nell'elenco. **Imposta come predefinito** nel menu di una riga lo sposta su un altro canale, come fa l'interruttore **Predefinito** nella scheda **Dettagli** della pagina di un canale.
 
-Dalla 7.6.0, l'app non invia nessuna mail finché nessun canale mail è il predefinito, o finché quello predefinito è disattivato. Prima della 7.6.0, le impostazioni mail stavano nella pagina delle impostazioni; l'aggiornamento le ha trasformate in un canale mail predefinito chiamato `default`, con una nuova credenziale smtp `mail-login` per il suo accesso.
+Dalla 7.6.0, l'app non invia nessuna mail finché nessun canale mail è il predefinito, o finché quello predefinito è disattivato; solo un modulo che indica un proprio canale mail invia comunque tramite quello. Prima della 7.6.0, le impostazioni mail stavano nella pagina delle impostazioni; l'aggiornamento le ha trasformate in un canale mail predefinito chiamato `default`, con una nuova credenziale smtp `mail-login` per il suo accesso.
 
 ---
 
@@ -56,7 +56,7 @@ Un canale creato prima che le credenziali contenessero un server mantiene nella 
 
 ## Cosa invia
 
-Una richiesta di approvazione è una mail con il titolo e il messaggio del modulo e, dalla 7.12.0, tre pulsanti: **Approva**, **Rifiuta** e **Apri il job**. Approva e Rifiuta aprono la revisione del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì. Una notifica di job è una mail con il suo titolo, il suo testo e un pulsante verso il job. Senza **URL radice pubblica** (**Sistema > Generale**, scheda **Server**) le mail non hanno pulsanti, perché non c'è un indirizzo a cui puntare.
+Una richiesta di approvazione è una mail con il titolo e il messaggio del modulo e, dalla 7.12.0, tre pulsanti: **Approva**, **Rifiuta** e **Apri il job**. Approva e Rifiuta aprono l'esame del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì. Una notifica di job è una mail con il suo titolo, il suo testo e un pulsante verso il job; quando un job termina, il testo è l'output del job. Finché l'**URL radice pubblica** (**Sistema > Generale**, scheda **Server**) è vuoto, nessuna delle due viene inviata e il log lo dice, anche se **Invia prova** funziona.
 
 ---
 

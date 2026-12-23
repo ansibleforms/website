@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 作业操作
-parent: 作业
-nav_order: 3
-translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
+title: "作业操作"
+parent: "作业"
+nav_order: 4
+translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
 ---
 
 # 作业操作
@@ -19,7 +19,7 @@ translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 
 ## 运行作业
 
-每个作业都从表单开始。在**表单**页面打开表单，填写字段，然后按**提交**：
+每个作业都从表单开始。在**表单**页面打开表单，填写字段，然后按**提交**（分步说明参见[运行表单](../launching-a-form.html)）：
 
 1. 表单在浏览器中验证，字段值被提交到服务器。
 2. 服务器创建作业并返回其编号；表单的 [`onSubmit`](../forms/job-status-action.html) 动作随即运行。
@@ -37,7 +37,7 @@ translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
 
 | 按钮 | 作用 | 角色选项 |
 |---|---|---|
-| **显示 Extravars** | 在您填写字段时预览作业将收到的 extravars | `showExtraVars` |
+| **显示 Extravars** | 在您填写字段时预览作业将收到的 extravars | `showExtravars` |
 | **verbose** | 以详细模式运行作业 | `allowVerboseMode` |
 | **从已保存项加载** | 用[保存的作业](stored-jobs.html)填充字段 | `allowStoredJobs` |
 | **重新加载此表单** | 重新加载表单，恢复其默认值 | 无 |
@@ -95,12 +95,12 @@ fields:
 
 ## 中止作业
 
-在列表的行菜单（⋮）中点击**中止**，或在作业页面上点击**中止作业**，可以停止状态为 `running` 的作业。确认后，AnsibleForms 会把该作业标记为中止：
+在列表的行菜单（⋮）中点击**中止**，或在作业页面上点击**中止作业**，可以停止状态为 `running` 或 `paused` 的作业。确认后，AnsibleForms 会把该作业标记为中止：
 
-* **`ansible`**：[Runner](../rte/runner/) 会停止作业的容器，Node 运行器则停止 playbook 的进程及其 fork，作业以 `aborted` 结束（`Playbook was aborted by the operator`）。仍在等待运行器的作业会在开始前被中止。
+* **Playbook**：[AnsibleForms 运行器](../rte/runner/) 会停止作业的容器，Node 运行器则停止 playbook 的进程及其 fork，作业以 `aborted` 结束（`Playbook was aborted by the operator`）。仍在等待运行器的作业会在开始前被中止。
 * **模板作业**（AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins）：AnsibleForms 请求运行器取消或停止该作业，作业以 `aborted` 结束。当运行器拒绝时，输出会显示 `Abort request denied` ，随后是 `reverting abort request` ，作业继续运行。仍在队列中的 Jenkins 构建会被移出队列。
 * **`workflow`**：正在运行的节点作业会被中止，不再启动任何内容（参见 [运行工作流](../workflows/running.html#abort)）。
-* **`multistep`**：尚未开始的步骤会被跳过（ `skipping: [Abort is requested]` ），主作业以 `aborted` 结束。已经在运行的步骤是一个独立的作业：打开它并将其中止，才能同样停止它。
+* **`multistep`**：正在运行的步骤也会被中止，尚未开始的步骤会被跳过（`skipping: [Abort is requested]`），主作业以 `aborted` 结束。
 
 您可以中止自己的作业；管理员，或者从 7.3.0 起角色设置了 `manageAllJobs` 的用户，可以中止任何作业。 `showAllJobLogs` 只让用户能看到其他用户的作业，而不能中止它们。
 
@@ -108,7 +108,7 @@ fields:
 
 ## 重新运行作业
 
-在列表的行菜单（⋮）中点击**重新运行**，或在作业页面上点击**重新运行作业**，可以从已结束的作业启动一个新作业。对于任何既不是 `running` 也不在等待审批的作业，只要用户的角色设置了 `allowJobRelaunch` 角色选项，就会提供此操作。在作业页面上，**重新运行作业**是一个普通按钮；当作业提供第二种选择，即[在失败的主机上](#relaunch-on-the-failed-hosts)或 [从失败的节点](#relaunch-from-the-failed-node)重新运行时，它会像表单的**提交**一样，变成带下拉箭头的拆分按钮。按钮的主体部分始终是完整的重新运行，而列表的行菜单只提供完整的重新运行。
+在列表的行菜单（⋮）中点击**重新运行**，或在作业页面上点击**重新运行作业**，可以从已结束的作业启动一个新作业。对于任何不是 `running` 或 `paused` 、也不在等待审批的作业，只要用户的角色设置了 `allowJobRelaunch` 角色选项，就会提供此操作。在作业页面上，**重新运行作业**是一个普通按钮；当作业提供第二种选择，即[在失败的主机上](#relaunch-on-the-failed-hosts)或[从失败的节点](#relaunch-from-the-failed-node)重新运行时，它会像表单的**提交**一样，变成带下拉箭头的拆分按钮。按钮的主体部分始终是完整的重新运行，而列表的行菜单只提供完整的重新运行。
 
 对话框提供：
 
@@ -116,7 +116,9 @@ fields:
 * **详细模式**：以详细模式重新运行；拥有 `allowVerboseMode` 角色选项时显示。
 * **重新运行前编辑值**，然后点击**编辑并重新运行**：打开预填了作业值的表单，这样您可以在提交前修改它们。
 
-重新运行还要求表单允许重新运行（ `allowRelaunch` ，默认为 true），并且作业是**您自己的**，除非您是管理员，或者从 7.3.0 起拥有 `manageAllJobs` ；在 7.2 及之前可以重新运行任何作业的 `showAllJobLogs` ，现在已不再可以。重新运行如何根据表单规则进行检查，以及为什么带有密码字段的表单可能会拒绝重新运行，请参阅[重新运行](../launch-validation/relaunching.html)。
+执行环境的构建只能从其作业页面重新运行，并且需要的是 `allowRteBuild` 角色选项。
+
+重新运行还要求表单允许重新运行（ `allowRelaunch` ，默认为 true），并且作业是**您自己的**，除非您是管理员，或者从 7.3.0 起拥有 `manageAllJobs` ；在 7.2 及之前可以重新运行任何作业的 `showAllJobLogs` ，现在已不再可以。从 7.12.0 起，当表单不允许重新运行、已不存在或对您不可用时，按钮呈灰色，鼠标悬停时会说明原因。重新运行如何根据表单规则进行检查，以及为什么带有密码字段的表单可能会拒绝重新运行，请参阅[重新运行](../launch-validation/relaunching.html)。
 
 ### 在失败的主机上重新运行
 
@@ -134,9 +136,9 @@ fields:
 重新运行是一个新作业，其值与来源作业相同：
 
 * **主机**：仅限失败的主机，且在作业自身的 limit 范围内；对重新运行再次重新运行时，仍限于上一次的主机。
-* **检查**：与完整的重新运行相同的审批、启动验证和权限。
+* **检查**：与完整的重新运行相同的审批、运行验证和权限。
 * **对话框**：确认前会列出这些主机，不提供**重新运行前编辑值**。
-* **作业页面**：**重新运行自 #N** 旁边标有*失败的主机*，并链接到来源作业；playbook 的**主机**信息会列出这些主机。
+* **作业页面**：**重新运行自**链接到该作业，**重新运行起点**显示**失败的主机**，**重新运行的主机**显示其数量；将鼠标悬停在上面可查看主机名称。
 * **输出**：以类似 `ok: [Re-run of job 42 on its 2 failed host(s): web07, web19]` 的一行开头。
 
 名称会被 Ansible 当作模式解读的失败主机，例如含有 `*`、`~` 或 `[` 的名称，会被排除在重新运行之外，输出中会有一行 `[WARNING]` 说明这一点。在 AnsibleForms 运行器上，主机以 limit 文件的形式传给 `ansible-playbook`，每行一台主机，因此含有逗号或冒号的主机名仍然是一台主机。
@@ -154,14 +156,14 @@ fields:
 | AWX 或 AAP 工作流作业 | 不提供：只有完整的重新运行 |
 | [多步骤](../forms/multistep.html)作业（已弃用） | 不提供：只有完整的重新运行 |
 
-新作业经过与完整的重新运行相同的审批、启动验证和权限，其页面显示**重新运行自 #N**，旁边标有*失败的节点*。AnsibleForms 工作流何时提供此选项以及沿用哪些内容，请参阅[运行工作流](../workflows/running.html#relaunch-from-the-failed-node)。
+新作业经过与完整的重新运行相同的审批、运行验证和权限，其页面在**重新运行自**中显示原作业，在**重新运行起点**中显示**失败的节点**，并显示其**待处理的节点**。AnsibleForms 工作流何时提供此选项以及沿用哪些内容，请参阅[运行工作流](../workflows/running.html#relaunch-from-the-failed-node)。
 
 ### 使用预填数据重新运行
 
 **编辑并重新运行**会用 `prefillJobId` URL 参数打开表单，您也可以在自己的链接中使用该参数：
 
 ```text
-https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
+https://af.example.com/form/new-virtual-machine?prefillJobId=61
 ```
 
 表单会加载作业 `61` 保存的字段值，并显示 `Form pre-filled with data from previous job #61` 。提交后会启动一个新作业，和其他运行一样经过检查。预填遵循与重新运行相同的规则：
@@ -187,14 +189,16 @@ No saved form data found for job <id>. This job may have been created before the
 
 ## 批准或拒绝作业
 
-带有[审批点](../forms/approval.html)的作业会停在 `approve` 状态并等待。它会列在其审批人（拥有该审批某个角色的用户）的作业页面上，以便他们找到它；从 7.3.0 起，其他用户不再能看到它。 **审核审批**会提供给管理员以及拥有该审批某个角色的用户：点击作业所在的行、行菜单中的**审核审批**，或作业页面上的**审核审批**按钮。对话框会显示审批的消息，并填入作业的值（没有消息时显示一行通用文字），以及表单、作业 ID、运行者和运行时间，并附带指向该作业的链接；用**拒绝**和**批准**作出回应：
+带有[审批点](../forms/approval.html)的作业会停在 `approve` 状态并等待。从 7.3.0 起，只有其启动者、其审批人以及可以查看所有作业的用户才能在列表中看到它。
 
-* **批准**：作业继续执行，其状态恢复为 `running` 。
-* **拒绝**：作业以 `rejected` 结束，其输出记录 `rejected by <username>` 。
+用**审核审批**进行答复：点击作业所在的行、使用其行菜单，或使用作业页面上的按钮。它提供给管理员和该作业的审批人：审批所指定的角色，以及从 7.12.0 起所指定的组、用户及其[代理人](../profile/approvals/delegating.html)。对话框显示已填入作业值的审批消息、表单、作业 ID、启动者和启动时间，适用时还显示目前已有的批准和过期时间。
+
+* **批准**：作业继续，状态恢复为 `running` ，除非它还需要其他审批人批准或还有下一阶段。
+* **拒绝**：作业以 `rejected` 结束，其输出记录 `rejected by <username>` 。在[工作流](../workflows/running.html#approvals)中只有审批节点失败，工作流会继续。
+
+从 7.12.0 起，您可以添加备注，也可以从 Slack 或从 Teams、Telegram 或邮件中的消息答复：参见[答复审批](../profile/approvals/answering.html)，其中还说明了谁不能批准自己的作业。
 
 等待审批的作业不能在作业页面上重新运行或删除；请先批准或拒绝它。
-
-从 7.3.0 起，运行作业的用户不能批准该作业，因此总会有第二个人来审查，不过运行者仍然可以拒绝它以撤回作业。管理员始终可以批准，包括自己的作业。如果表单的审批点设置了 [`allowSelf: true`](../forms/approval.html#approving-your-own-job) ，其运行者也可以批准自己的作业。
 
 ---
 

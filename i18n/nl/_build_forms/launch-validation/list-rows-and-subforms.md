@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Lijstrijen
-parent: Launch-validatie
+title: "Lijstrijen"
+parent: "Launch-validatie"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Lijstrijen
@@ -28,7 +28,7 @@ Een gebruiker in de browser merkt dit maar in één geval: de gegevens van de br
 
 Rijen die niet slagen, verschijnen in `rowErrors` met hun `index` (een `yaml`-veld heeft er geen) en in het log als `disks[1].size (maxValue)`.
 
-Een start mag over alle nestingniveaus samen hooguit **500 rijen** bevatten, omdat elke rij de query's van haar subformulier uitvoert.
+De server verwerkt hoogstens **500 rijen** per start over alle nestniveaus samen, omdat elke rij de query's van haar subformulier uitvoert. Ongewijzigde en verwijderde rijen tellen niet mee. Een start met meer rijen wordt geweigerd.
 
 ---
 

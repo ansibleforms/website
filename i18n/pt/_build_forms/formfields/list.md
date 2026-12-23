@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Campos de formulário
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Campos"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # Campo List
@@ -22,12 +22,13 @@ Um campo list mostra uma tabela de linhas, cada uma criada e editada num painel 
 
 O campo list oferece as seguintes capacidades:
 
-- Cada linha é editada num subformulário em ecrã inteiro, com acesso a todos os tipos de campo, incluindo listas aninhadas.
+- Cada linha é editada num subformulário que ocupa o lugar do formulário enquanto está aberto, com acesso a todos os tipos de campo, incluindo listas aninhadas.
 - O subformulário é um formulário próprio, do tipo `subform`, e pode ser **reutilizado em vários campos list** de formulários diferentes (por exemplo, um único subformulário `Address` partilhado por clientes, fornecedores, encomendas…).
 - As propriedades de marcação (`insertMarker`, `updateMarker`, `deleteMarker`) suportam padrões de playbook idempotentes.
 - Com `allowDelete: false`, as linhas pré-existentes ficam protegidas; só as linhas adicionadas na sessão atual (que levam o `insertMarker`) podem ser eliminadas.
 - A propriedade `columns` controla que campos do subformulário aparecem como colunas na tabela de resumo.
 - A partir da 7.6.0, `readonlyColumns` mantém só de leitura os campos escolhidos do subformulário nas linhas existentes, e as linhas novas continuam a preenchê-los.
+- A partir da 7.11.0, `protectMarker` impede que as linhas escolhidas sejam eliminadas, e `protectedColumns` mantém alguns dos seus campos só de leitura.
 - O resultado é sempre um array de objetos. `model`, `output`, `outputObject` e `valueColumn` declarados nos campos do subformulário são respeitados quando as extravars são geradas.
 
 ---
@@ -105,10 +106,10 @@ As propriedades disponíveis para um campo `list`, agrupadas por finalidade:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obrigatório</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">adicionado na versão {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ As propriedades disponíveis para um campo `list`, agrupadas por finalidade:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinido)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ A partir da 7.6.0, uma lista indica com `readonlyColumns` os campos do subformul
 
 Ao editar uma linha existente, esses campos aparecem com um cadeado, desativados, e a linha mantém os seus valores; uma linha nova preenche-os como qualquer outro campo, e a validação continua a aplicar-se. A propriedade fica na lista, não no subformulário, por isso o mesmo subformulário pode ser só de leitura numa lista e editável noutra. Substitui o `readonlyColumns` do antigo campo `table`.
 
+### Linhas protegidas
+
+A partir da 7.11.0, `protectMarker` nomeia uma coluna das linhas: uma linha em que essa coluna é verdadeira não pode ser eliminada, e `protectedColumns` lista os campos que nela ficam como estão:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+A coluna vem dos próprios dados das linhas, nunca da lista, e mantém-se na saída, para que o playbook saiba que linhas estão protegidas.
+
 ### Preencher linhas antecipadamente
 
-Uma lista pode ser preenchida antecipadamente a partir de três fontes. Em todos os casos, as linhas resultantes têm de ser objetos cujas chaves correspondem aos nomes dos campos do subformulário referido.
+Uma lista pode ser preenchida antecipadamente a partir de quatro fontes. Em todos os casos, as linhas resultantes têm de ser objetos cujas chaves correspondem aos nomes dos campos do subformulário referido.
 
 #### `default` estático
 

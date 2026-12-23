@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Veelgestelde vragen bij een beoordeling
-nav_order: 6
-translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
+title: "Veelgestelde vragen bij een beoordeling"
+nav_order: 7
+translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 ---
 
 # Veelgestelde vragen bij een beoordeling
@@ -36,7 +36,7 @@ Wat er versleuteld is, en met welke sleutels:
 
 | Vraag | Antwoord |
 |---|---|
-| Zijn gegevens versleuteld tijdens transport? | Met [HTTPS](../security/https.html), aangeboden door de applicatie of door je reverse proxy, en `wss://` tussen de applicatie en haar uitvoeringsomgevingen. |
+| Zijn gegevens versleuteld tijdens transport? | Met [HTTPS](../security/https.html), aangeboden door de applicatie of door je reverse proxy, en `wss://` tussen de applicatie en haar runners. |
 | Zijn gegevens versleuteld in rust? | Elk opgeslagen geheim wordt door de applicatie versleuteld met AES-256. Jobs en hun uitvoer worden opgeslagen zoals ze zijn: gebruik de eigen versleuteling in rust van de database. Zie [Opgeslagen geheimen](measures.html#stored-secrets). |
 | Wie beheert de sleutels? | Jij: het [`ENCRYPTION_SECRET`](../security/secrets.html) stel je zelf in, het blijft buiten back-ups en kan worden geroteerd. |
 | Kunnen geheimen in onze eigen vault blijven? | Ja: [HashiCorp Vault en CyberArk](../secret-stores/) worden gelezen wanneer een job ze nodig heeft. |
@@ -80,7 +80,7 @@ Waar de images vandaan komen, en hoe je ze controleert:
 |---|---|
 | Waar worden de images gepubliceerd? | Op de GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, gebouwd door openbare GitHub Actions-workflows. Zie [Releases en images](development.html#releases-and-images). |
 | Draaien de containers als root? | Nee: als de niet-geprivilegieerde gebruiker `node`. |
-| Zijn de images ondertekend? | Nog niet. Haal ze op via digest (`@sha256:...`) om zeker te weten dat je de image draait die je hebt gereviewd. |
-| Is er een SBOM? | Er wordt nog geen SBOM met de images gepubliceerd. Een scanner zoals Trivy of Syft maakt er een op basis van de image. |
-| Worden de images gescand op kwetsbaarheden? | Niet in de releasepipeline. Hun basisimages zijn vastgepind op digest en worden door Dependabot actueel gehouden; scan de images in je eigen registry om je eigen beleid toe te passen. |
+| Zijn de images ondertekend? | Nog niet. Haal ze op via digest (`@sha256:...`) om zeker te weten dat je het image draait dat je hebt gereviewd. |
+| Is er een SBOM? | Er wordt nog geen SBOM met de images gepubliceerd. Een scanner zoals Trivy of Syft maakt er een op basis van het image. |
+| Worden de images gescand op kwetsbaarheden? | Niet in de releasepipeline. Hun basisimages zijn vastgepind op digest en worden door Dependabot actueel gehouden, en de nieuwste release wordt elke week opnieuw gebouwd met de beveiligingsfixes van Debian; scan de images in je eigen registry om je eigen beleid toe te passen. |
 | Onder welke licentie valt het? | GPL-3.0, open source, zonder garantie. |

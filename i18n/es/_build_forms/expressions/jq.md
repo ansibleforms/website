@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Consultas jq
-parent: Expresiones
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "Consultas jq"
+parent: "Expresiones"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # Consultas jq
@@ -32,14 +32,14 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Desde 7.3.0, un filtro jq se ejecuta como máximo [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 por defecto) antes de detenerse, y su salida se limita a 64 MB. Esto se aplica a `fn.fnJq` y a la expresión jq de las funciones de REST, archivo, credencial y consulta a base de datos.
+Desde la 7.3.0, un filtro jq se ejecuta como máximo [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 por defecto) antes de detenerse, y su salida se limita a 64 MB. Esto se aplica a `fn.fnJq` y a la expresión jq de las funciones de REST, archivo, credencial y consulta a base de datos.
 
 ---
 
 ## Funciones jq integradas
 
-Todas las funciones que obtienen datos aceptan una consulta JSON (jq), un lenguaje para manipular objetos y arrays de datos.  
-Al manipular datos, puede que necesites convertir bytes a KB, MB o GB, o redondear números.  
+Las funciones de REST, archivos, credenciales, consultas a bases de datos y SSH aceptan una consulta JSON (jq), para dar otra forma a objetos y arrays.
+Al manipular datos, puede que necesites convertir bytes a KB, MB o GB, o redondear números.
 Para ello, AnsibleForms incluye algunas funciones jq propias:
 
 - **fn2KB**: bytes a KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+También puedes añadir funciones jq propias, consulta [Tus propias funciones](remote.html#your-own-functions). La propiedad de campo `jq` solo transforma el resultado de una `query`: en un campo con una `expression`, pasa el jq a la función.

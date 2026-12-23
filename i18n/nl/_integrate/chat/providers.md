@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Providers
-parent: Chat-assistent
+title: "Providers"
+parent: "Chat-assistent"
 nav_order: 2
-translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
+translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 ---
 
 # Providers
@@ -17,7 +17,7 @@ Het taalmodel achter de assistent, en proxy's
 
 ---
 
-Kies de provider op de instellingenpagina. Dat vult de base URL, de authenticatie en de API-versie in, die allemaal te wijzigen blijven. Lege velden vallen terug op de standaardwaarden van de provider.
+Kies de provider op het tabblad **Modelaanbieder** van de instellingenpagina. Dat vult de base URL, de authenticatie en de API-versie in, die allemaal te wijzigen blijven. Lege velden vallen terug op de standaardwaarden van de provider.
 
 | Provider | Protocol | Base URL (standaard) | Sleutel verstuurd als |
 |---|---|---|---|
@@ -43,10 +43,10 @@ Voor lokale servers en proxy's die geen sleutel nodig hebben, is alleen een base
 
 De sleutel komt uit een referentie, dus hij wordt opgeslagen en geroteerd zoals elk ander secret:
 
-* Maak een referentie van het type **api** onder **Instellingen > Verbindingen > Inloggegevens** (zie [Referenties](../credentials.html)), met de sleutel als wachtwoord. Hij kan de sleutel ook uit een [secret store](../secret-stores/) lezen.
-* Kies hem in het veld **Referentie** van de chatinstellingen. De sleutel wordt bij elk bericht gelezen, dus een gewijzigd wachtwoord geldt vanaf het volgende bericht.
+* Maak een referentie van het type **api** onder **Instellingen > Verbindingen > Referenties** (zie [Referenties](../credentials.html)), met de sleutel als wachtwoord. Hij kan de sleutel ook uit een [secret store](../secret-stores/) lezen.
+* Kies hem in het veld **Referentie**, op het tabblad **Referenties** van de chatinstellingen. De sleutel wordt bij elk bericht gelezen, dus een gewijzigd wachtwoord geldt vanaf het volgende bericht.
 
-Een sleutel die op de instellingenpagina is opgeslagen voordat er referenties bestonden, blijft werken zolang er geen referentie is gekozen. De [config seed](../seed/) stelt de sleutel zelf in, als `api_key`.
+Een sleutel die op de instellingenpagina is opgeslagen voordat er referenties bestonden, blijft werken zolang er geen referentie is gekozen. De [config seed](../seed/) stelt de sleutel zelf in, als `api_key`, of noemt vanaf 7.8.0 een `credential`.
 
 ---
 
@@ -66,4 +66,4 @@ Een proxy of gateway voor het model kan deze instellingen nodig hebben:
 
 De chat gebruikt gewone uitgaande HTTPS vanuit de container van de controller. Achter een uitgaande bedrijfsproxy stel je `HTTPS_PROXY` **en** `NODE_USE_ENV_PROXY=1` in; zonder de tweede negeert de ingebouwde HTTP-client van Node `HTTPS_PROXY`. Een provider met een certificaat van een interne CA vereist dat Node die CA vertrouwt (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Met `NODE_USE_ENV_PROXY=1` moet een model of proxy binnen het netwerk in `NO_PROXY` staan, anders gaat de aanroep naar de uitgaande proxy, die het niet kan bereiken.
 
-Een mislukte verbindingstest noemt de host en de reden (DNS, geweigerde verbinding of niet-vertrouwd certificaat).
+**Verbinding testen** op de instellingenpagina stuurt één kort bericht naar de provider met wat er op de pagina staat. Een mislukte test noemt de host en de reden (DNS, geweigerde verbinding of niet-vertrouwd certificaat).

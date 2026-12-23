@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Marcadores
-parent: Expresiones
-nav_order: 0.5
-translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
+title: "Marcadores"
+parent: "Expresiones"
+nav_order: 1
+translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
 ---
 
 # Marcadores
@@ -21,7 +21,7 @@ Haz referencia a otro campo, una constante o el usuario actual con `$(...)`
 
 Un marcador es una referencia escrita como `$(reference)`. Se sustituye por un valor antes de usar el texto que lo contiene.
 
-Los marcadores funcionan en `expression`, `query` y `default` (evaluado con `evalDefault`) de un campo, y en su `label`, `help` y `placeholder`. Un campo que contiene un marcador depende del campo al que hace referencia: espera hasta que ese campo tenga un valor, y se vuelve a evaluar cada vez que ese valor cambia. Así se construyen los desplegables en cascada.
+Los marcadores funcionan en `expression`, `query` y `default` (con o sin `evalDefault`) de un campo, en sus límites (como `minValue` o `maxLength`), y en su `label`, `help` y `placeholder`. Un campo cuya `expression`, `query` o `default` contiene un marcador depende del campo al que hace referencia: espera hasta que ese campo tenga un valor, y se vuelve a evaluar cada vez que ese valor cambia. Así se construyen los desplegables en cascada.
 
 ```yaml
 - name: city
@@ -44,8 +44,8 @@ Un marcador nombra un campo del formulario, o uno de estos, que tiene todo formu
 | `$(field)` | el valor de otro campo del formulario |
 | `$(name)`, una constante | una [constante](../repositories/constants.html), o un valor de los `varsFiles` del formulario |
 | `$(__user__)` | el usuario que ha iniciado sesión: `username`, `type`, `groups`, `roles` |
-| `$(__repository__)` | el repositorio del que se lee el formulario (desde 7.8.0): su `name`, y su `path`, su carpeta en el servidor |
-| `$(__parent__.field)` | en un [subformulario](../forms/subform.html) (una fila de lista, un paso de un wizard), un valor del formulario padre |
+| `$(__repository__)` | el repositorio del que se lee el formulario (desde la 7.8.0): su `name`, y su `path`, su carpeta en el servidor |
+| `$(__parent__.field)` | en un [subformulario](../forms/subform.html) (una fila de lista, un paso de un asistente), un valor del formulario padre |
 
 ```yaml
 expression: "'$(__user__.username)'"
@@ -53,7 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Con `__repository__` un formulario lee un archivo guardado en su repositorio sin nombrar el repositorio ni su carpeta. Sus [subformularios](../forms/subform.html) (filas de lista, pasos de un wizard) leen el del formulario, y un formulario que no está en ningún repositorio (la carpeta local de formularios) lee `name` y `path` vacíos. Una expresión del servidor lo toma del formulario que cargó el servidor, nunca del navegador. `__user__` y `__repository__` están reservados: ningún campo de un formulario puede llevar esos nombres.
+Con `__repository__` un formulario lee un archivo guardado en su repositorio sin nombrar el repositorio ni su carpeta. Sus [subformularios](../forms/subform.html) (filas de lista, pasos de un asistente) leen el del formulario, y un formulario que no está en ningún repositorio (la carpeta local de formularios) lee `name` y `path` vacíos. Una expresión del servidor lo toma del formulario que cargó el servidor, nunca del navegador. No des a ningún campo uno de los nombres reservados `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` o `__ansibleforms__`: el formulario avisa de ello.
 
 ---
 
@@ -68,7 +68,9 @@ La notación de punto e índice lee una parte de un valor, siempre que la ruta s
 | `$(field.col)` | un enum de registros | esa columna del registro seleccionado |
 | `$(field)` | un enum con `multiple: true` | la columna elegida de cada registro seleccionado, como array |
 | `$(field)` | una expression, list o constante | el valor completo (una lista devuelve sus filas) |
-| `$(field.a.b)`, `$(f[0].x)` | una expression, list o constante | esa parte del objeto o array |
+| `$(field.a.b)`, `$(f[0].x)` | una expresión o una constante | esa parte del objeto o array |
+
+Una ruta sobre un campo `list` se ignora, `$(mylist[0].name)` da todas sus filas: escribe `$(mylist)[0].name` en una expresión.
 
 Si pones `placeholderColumn: "*"` en un enum, `$(field)` devuelve el registro seleccionado completo en lugar de una columna.
 
@@ -106,7 +108,7 @@ Un campo cuyos marcadores aún no se pueden resolver todos no se evalúa; con `i
 
 ### Backticks y `${` en un valor
 
-Desde 7.3.0, un valor de campo no puede ejecutarse como código cuando el servidor lo inserta en una expresión (expresiones remotas, validación del lanzamiento, MCP y chat). Un backtick o `${` en el valor se escribe como escape unicode (`\u0060`, `\u0024{`), así que sigue siendo texto incluso dentro de un template literal. Las expresiones del lado del servidor rechazan por completo los template literals; usa `runLocal` para ellos.
+Desde la 7.3.0, un valor de campo no puede ejecutarse como código cuando el servidor lo inserta en una expresión (expresiones remotas, validación del lanzamiento, MCP y chat). Un backtick o `${` en el valor se escribe como escape unicode (`\u0060`, `\u0024{`), así que sigue siendo texto incluso dentro de un template literal. Las expresiones del lado del servidor rechazan por completo los template literals; usa `runLocal` para ellos.
 
 Una expresión `runLocal` evaluada en el navegador inserta el valor como indica la tabla anterior, sin ese escape, así que no pongas un marcador dentro de un template literal en ese caso.
 

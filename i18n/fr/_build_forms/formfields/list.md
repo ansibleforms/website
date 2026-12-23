@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Champs de formulaire
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Champs"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # Champ List
@@ -22,12 +22,13 @@ Un champ list affiche un tableau de lignes, chacune créée et modifiée dans un
 
 Le champ list offre les possibilités suivantes :
 
-- Chaque ligne est modifiée dans un sous-formulaire plein écran, qui donne accès à tous les types de champ, y compris les listes imbriquées.
+- Chaque ligne est modifiée dans un sous-formulaire qui prend la place du formulaire tant qu'il est ouvert, et qui donne accès à tous les types de champ, y compris les listes imbriquées.
 - Le sous-formulaire est un formulaire à part entière, de type `subform`, et peut être **réutilisé par plusieurs champs list** dans différents formulaires (par ex. un seul sous-formulaire `Address` partagé par les clients, les fournisseurs, les commandes…).
 - Les propriétés de marqueur (`insertMarker`, `updateMarker`, `deleteMarker`) permettent des modèles de playbook idempotents.
 - Avec `allowDelete: false`, les lignes préexistantes sont protégées ; seules les lignes ajoutées pendant la session en cours (qui portent l'`insertMarker`) peuvent être supprimées.
 - La propriété `columns` contrôle quels champs du sous-formulaire apparaissent comme colonnes dans le tableau récapitulatif.
 - Depuis la 7.6.0, `readonlyColumns` garde certains champs du sous-formulaire en lecture seule sur les lignes existantes ; les nouvelles lignes les remplissent.
+- Depuis la 7.11.0, `protectMarker` empêche la suppression des lignes choisies, et `protectedColumns` garde certains de leurs champs en lecture seule.
 - La sortie est toujours un tableau d'objets. `model`, `output`, `outputObject` et `valueColumn` déclarés sur les champs du sous-formulaire sont respectés lors de la génération des extravars.
 
 ---
@@ -105,10 +106,10 @@ Les propriétés disponibles pour un champ `list`, regroupées par usage :
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
         {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ Les propriétés disponibles pour un champ `list`, regroupées par usage :
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (par défaut)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ Depuis la 7.6.0, une liste nomme avec `readonlyColumns` les champs du sous-formu
 
 La modification d'une ligne existante affiche ces champs avec un cadenas, désactivés, et la ligne garde leurs valeurs ; une nouvelle ligne les remplit comme n'importe quel autre champ, et la validation s'applique toujours. La propriété se trouve sur la liste, pas sur le sous-formulaire : un même sous-formulaire peut ainsi être en lecture seule dans une liste et modifiable dans une autre. Elle remplace le `readonlyColumns` de l'ancien champ `table`.
 
+### Lignes protégées
+
+Depuis la 7.11.0, `protectMarker` nomme une colonne des lignes : une ligne où elle est vraie ne peut pas être supprimée, et `protectedColumns` liste les champs qui y restent tels quels :
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+La colonne vient des données des lignes elles-mêmes, jamais de la liste, et reste dans la sortie, si bien que le playbook sait quelles lignes sont protégées.
+
 ### Pré-remplir les lignes
 
-Une liste peut être pré-remplie depuis trois sources. Dans tous les cas, les lignes obtenues doivent être des objets dont les clés correspondent aux noms des champs du sous-formulaire référencé.
+Une liste peut être pré-remplie depuis quatre sources. Dans tous les cas, les lignes obtenues doivent être des objets dont les clés correspondent aux noms des champs du sous-formulaire référencé.
 
 #### `default` statique
 

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Avisos de seguridad
-nav_order: 5
-translated_from: 0bcef573df66d21dc294bfe0bc5a000e99e876bd
+title: "Avisos de seguridad"
+nav_order: 6
+translated_from: 3b3fa576a923a3d78bbd5e61785c4b4abd4b308a
 ---
 
 # Avisos de seguridad

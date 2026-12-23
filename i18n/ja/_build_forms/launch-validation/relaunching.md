@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 再起動
-parent: 起動時の検証
+title: "再起動"
+parent: "起動時の検証"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # 再起動
@@ -33,6 +33,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
   -d '{ "values": { "vm_size": "large" } }'
 ```
+
+7.4.0 からは、 [ウィザード](../forms/wizard.html) への変更は `{ "values": { "network": { "vlan": "120" } } }` のようにステップごとに指定します。スキップされていたステップに変更を指定すると、スキップされなくなります。
 
 ---
 

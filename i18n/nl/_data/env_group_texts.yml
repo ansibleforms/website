@@ -1,0 +1,26 @@
+# The titles and descriptions of the groups of source/_data/env_groups.yml, by their slug ; the
+# variables of each group are set there only, for every language.
+server:
+  title: "Server en database"
+  lead: "de webserver, vertrouwde proxy's, de MySQL-verbinding, het beheerdersaccount en wat elk proces uitvoert (controller, worker of Node-runner)"
+paths:
+  title: "Paden"
+  lead: "waar de configuratie, formulieren, playbooks, workflows, uploads en back-ups staan"
+retention:
+  title: "Back-ups en bewaartermijn"
+  lead: "de back-upopdrachten, de back-up vóór een upgrade en hoelang back-ups, jobs en auditrecords worden bewaard"
+features:
+  title: "Functies"
+  lead: "de designer, MCP, chat, launch-validatie, de joblijst, metrics, de AWX-API en het loggen van query's"
+configuration:
+  title: "Configuratie"
+  lead: "de config seed, waar de configuratie wordt bewaard, git en ytt"
+security:
+  title: "Beveiligingsvariabelen"
+  lead: "aanmeldlimieten, wachtwoorden, single sign-on, tokens, versleuteling, het browserbeleid, limieten voor uitgaande REST en jq, maskering en de VAULT_*-variabelen, eenmalig gelezen om een geheimenkluis te importeren"
+logging:
+  title: "Logging"
+  lead: "logniveaus, het logformaat, bestanden en hoelang ze worden bewaard, syslog en consolekleuren"
+system-tasks:
+  title: "Systeemtaken"
+  lead: "wanneer de systeemtaken onder Jobs draaien, van de nachtelijke opschoningen en back-up tot de lussen van de runnerhub"

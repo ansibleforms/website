@@ -2,7 +2,7 @@
 layout: default
 title: Local expressions
 parent: Expressions
-nav_order: 1
+nav_order: 2
 ---
 
 # Local expressions
@@ -18,6 +18,8 @@ JavaScript that runs in the browser sandbox
 
 The following examples run with the field property `runLocal: true`.  
 They execute in the browser sandbox and can leverage the full JavaScript engine.
+
+The `//` comments below only explain the examples: leave them out of a form, where the line breaks of an expression are removed before it runs and a `//` would comment out all that follows.
 
 {: .note }
 > **Tip**: Use the type `local` as an alias for `type: expression, runLocal: true, hide: true, output: false`  

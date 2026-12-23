@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: Formuliervelden
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "Velden"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Veld Enum
@@ -56,10 +56,10 @@ De eigenschappen die beschikbaar zijn voor een `enum`-veld, gegroepeerd naar doe
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / verplicht</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / uniek</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ De eigenschappen die beschikbaar zijn voor een `enum`-veld, gegroepeerd naar doe
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (standaard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ De eigenschappen die beschikbaar zijn voor een `enum`-veld, gegroepeerd naar doe
 
 ## Bomen
 
-Rijen kunnen eigen rijen bevatten: een groep met zijn jobs, een datacenter met zijn clusters en hun hosts. Geef de sleutel die ze bevat op in `childrenColumn` en de enum toont een boom die openklapt, zo diep als de data gaat. Met één kolom ziet hij eruit als een boom, met meerdere als een tabel waarvan de rijen openklappen.
+Vanaf 7.9.0 kunnen rijen eigen rijen bevatten: een groep met zijn jobs, een datacenter met zijn clusters en hun hosts. Geef de sleutel die ze bevat op in `childrenColumn` en de enum toont een boom die openklapt, zo diep als de data gaat. Met één kolom ziet hij eruit als een boom, met meerdere als een tabel waarvan de rijen openklappen.
 
 ```yaml
 - name: groups
@@ -163,7 +163,7 @@ Een rij selecteren selecteert nooit haar kinderen. Wanneer meerdere niveaus gese
 
 ## Details
 
-Een rij kan meer tonen dan haar kolommen. `detailView` bepaalt waar:
+Vanaf 7.9.0 kan een rij meer tonen dan haar kolommen. `detailView` bepaalt waar:
 
 - `row`: elke rij krijgt een info-icoon aan het einde, en een klik erop opent de details van de rij onder de rij.
 - `split`: de rijen links, de details van de laatst aangeklikte rij rechts. Voor een `sticky` enum; een keuzelijst toont ze zoals bij `row`.
@@ -222,7 +222,7 @@ Voorbeelden van `enum`-velden, in YAML:
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}De velddefinitie, in YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

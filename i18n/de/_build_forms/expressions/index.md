@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Ausdrücke
-nav_order: 1
+title: "Ausdrücke"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # Ausdrücke
@@ -41,7 +41,7 @@ JavaScript-Ausdrücke werden entweder auf der **Serverseite** (Standard) oder au
 
 Da Ausdrücke mit der JavaScript-Funktion `eval` ausgewertet werden, ist Code-Injection ein mögliches Risiko:
 
-- **Serverseitige Ausdrücke** durchlaufen zuerst einen Sanitizer: Jeder Aufruf muss eine `fn.`- oder `fnc.`-Funktion sein, und mehrere Zeilen, `;`, Template-Literale, `process.env` und die Wege aus `eval` heraus (`import`, `require`, `constructor`, ...) werden abgelehnt.
+- **Serverseitige Ausdrücke** durchlaufen zuerst einen Sanitizer: Jeder Aufruf muss eine `fn.`- oder `fnc.`-Funktion sein, und `;`, Template-Literale, `process.env` und die Wege aus `eval` heraus (`import`, `require`, `constructor`, ...) werden abgelehnt. Ab 7.0.0 sendet der Browser nur die Werte: Den Ausdruck selbst nimmt der Server aus dem Formular.
 - **Clientseitige Ausdrücke** werden in der Sandbox des Browsers ausgewertet und können als sicher gelten.
 
 Wie streng der Sanitizer ist, hängt von [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) ab:
@@ -54,6 +54,8 @@ Wie streng der Sanitizer ist, hängt von [`EXPRESSION_SANITIZER`](../customizati
 | `legacy` | die Regeln von 6.2.1, die jeden angemeldeten Benutzer Code auf dem Server ausführen lassen; nur für ein Upgrade, und nur in der echten Umgebung (nicht über die Einstellungsseite) |
 
 Ein leerer oder unbekannter Wert bedeutet `strict`. Eine Änderung gilt ab dem nächsten Ausdruck, ohne Neustart.
+
+Ein Ausdruck darf sich im YAML über mehrere Zeilen erstrecken. Seine Zeilenumbrüche werden vor der Ausführung entfernt, sodass ein `//`-Kommentar den Rest auskommentieren würde: Verwenden Sie `/* */`, oder lassen Sie Kommentare weg.
 
 ---
 

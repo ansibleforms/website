@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Lignes de liste
-parent: Validation au lancement
+title: "Lignes de liste"
+parent: "Validation au lancement"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Lignes de liste
@@ -28,7 +28,7 @@ Un utilisateur du navigateur ne s'en aperçoit que dans un seul cas : les donné
 
 Les lignes en échec apparaissent dans `rowErrors` avec leur `index` (un champ `yaml` n'en a pas) et dans le journal sous la forme `disks[1].size (maxValue)`.
 
-Un lancement peut contenir au maximum **500 lignes** sur tous les niveaux d'imbrication, puisque chaque ligne exécute les requêtes de son sous-formulaire.
+Le serveur résout au plus **500 lignes** par lancement, tous niveaux d'imbrication confondus, car chacune exécute les requêtes de son sous-formulaire. Les lignes non touchées et supprimées ne comptent pas. Un lancement qui en a plus est refusé.
 
 ---
 

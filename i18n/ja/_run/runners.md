@@ -1,17 +1,17 @@
 ---
 layout: default
-title: ランナー
+title: "ランナーの接続"
 nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
+translated_from: a00624bcf872fb00e4bf315ca3f8c91b944a3e54
 ---
 
 # ランナー
 {: .no_toc }
 
-ジョブの実行場所：AnsibleForms 独自のランナー、AWX、AAP、Ascender など
+ジョブの実行場所：AnsibleForms ランナー、AWX、AAP、Ascender など
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -24,6 +24,8 @@ translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 ---
 
 ## このセクションの内容
+
+各手順はそれぞれのページで説明しています。
 
 | ページ | 内容 |
 |---|---|
@@ -40,10 +42,14 @@ translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 | フォームの種類 | 実行するランナーの種類 | 実行されるもの |
 |---|---|---|
 | `ansible` | AnsibleForms | 実行環境のイメージのコンテナー内のプレイブック |
-| `awx` 、 `aap` 、 `ascender` | AWX（AWX、AAP、Ascender の各フレーバー） | ジョブテンプレートまたはワークフローテンプレート |
+| `awx` | AWX（すべてのフレーバー） | ジョブテンプレートまたはワークフローテンプレート |
+| `aap` | AWX（すべてのフレーバー） | ジョブテンプレートまたはワークフローテンプレート |
+| `ascender` | AWX（すべてのフレーバー） | ジョブテンプレートまたはワークフローテンプレート |
 | `semaphore` | Semaphore | Semaphore UI のテンプレート |
 | `rundeck` | Rundeck | Rundeck のジョブ |
 | `jenkins` | Jenkins | Jenkins のジョブ |
+
+AWX、AAP、Ascender は一つの種類のランナーのフレーバーで、既定のランナーは三つ合わせて一つです。ランナーを指定しない `aap` フォームは、フレーバーに関係なくその既定のランナーで実行されます。
 
 `workflow` または `subform` のフォームには独自のランナーがありません。 [ワークフロー](workflows/) の各ノードがそれぞれ選びます。 `runner:` のあるノードはそのランナー（AnsibleForms のランナー、または AWX、Semaphore、Rundeck、Jenkins のテンプレートやジョブ）で、それ以外のノードは既定の AnsibleForms ランナーで実行されるので、一つのジョブのノードが異なるランナーで実行されることもあります。バージョン 7 から非推奨でワークフローに置き換えられた `multistep` フォームも同じように動作し、各ステップはその種類が必要とするランナーで実行されます。
 

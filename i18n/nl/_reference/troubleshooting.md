@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Probleemoplossing
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Problemen oplossen"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
-# Probleemoplossing
+# Problemen oplossen
 {: .no_toc }
 
 Foutmeldingen en symptomen, waarom ze optreden en hoe je ze oplost
@@ -33,7 +33,7 @@ Elk probleem hieronder heeft als titel de melding of het symptoom dat je ziet, g
 * [Abuse attempt of eval function](#abuse-attempt-of-eval-function)
 * [Destination is not in REST_ALLOWED_HOSTS](#destination-is-not-in-rest_allowed_hosts)
 
-**Aanmelden**
+**Aanmelding**
 
 * [Authentication failed: Invalid credentials](#authentication-failed-invalid-credentials)
 * [LDAP check failed](#ldap-check-failed)
@@ -54,7 +54,7 @@ Elk probleem hieronder heeft als titel de melding of het symptoom dat je ziet, g
 **Git-repositories en back-ups**
 
 * [Een clone of pull van een repository is mislukt](#a-repository-clone-or-pull-failed)
-* [De formulierenrepository is nog niet gecloned](#the-forms-repository-is-not-cloned-yet)
+* [De formulierenrepository is nog niet gekloond](#the-forms-repository-is-not-cloned-yet)
 * [Een back-up is mislukt](#a-backup-failed)
 
 De [FAQ](faq.html) behandelt twee verwante problemen uitgebreid: een [verloren beheerderswachtwoord](faq.html#recovering-a-lost-admin-password) en [het beperken van de bestemmingen van REST-helpers](faq.html#restricting-rest-helper-destinations-allowdeny-lists).
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **Waarom dit gebeurt**
 
-Het schema `AnsibleForms` ontbreekt of is onvolledig. Een *lege* database wordt bij het opstarten automatisch ingericht, tenzij [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) `0` is. Als dat mislukt, bijvoorbeeld omdat de databasegebruiker geen schema mag aanmaken, zegt het log `Failed to create the schema automatically : <reason>`. Een schema dat bestaat maar tabellen mist (`Table '<name>' is not present`) wordt nooit automatisch opnieuw aangemaakt, omdat het aanmaken van het schema eerst alle tabellen verwijdert. De databasepagina zegt dan *It appears that you have an unuseable schema*.
+Het schema `AnsibleForms` ontbreekt of is onvolledig. Een *lege* database wordt bij het opstarten automatisch ingericht, tenzij [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) `0` is. Als dat mislukt, bijvoorbeeld omdat de databasegebruiker geen schema mag aanmaken, zegt het log `Failed to create the schema automatically: <reason>`. Een schema dat bestaat maar tabellen mist (`Table '<name>' is not present`) wordt nooit automatisch opnieuw aangemaakt, omdat het aanmaken van het schema eerst alle tabellen verwijdert. De databasepagina zegt dan *Uw schema lijkt onbruikbaar*.
 
 **Hoe je het oplost**
 
@@ -152,11 +152,11 @@ Of de worker weigert te starten met:
 
 **Waarom dit gebeurt**
 
-Opgeslagen secrets worden versleuteld met [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET): sinds 7.3.0 staan ze in referenties (onder andere de wachtwoorden en tokens van LDAP-directory's, SSO-providers, runners en secret stores), naast de webhookadressen van Slack en Teams. Zonder deze variabele wordt een sleutel gebruikt die openbaar in de broncode staat. Sinds 7.3.0 versleutelt een start met een nieuwe `ENCRYPTION_SECRET` elk opgeslagen secret opnieuw daarmee, in één transactie: vanaf de standaardsleutel als hij voor het eerst wordt ingesteld, of vanaf [`ENCRYPTION_SECRET_PREVIOUS`](customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) als hij verandert. Als de opgeslagen secrets met geen van beide zijn versleuteld, wordt er niets gewijzigd en start AnsibleForms niet.
+Opgeslagen geheimen worden versleuteld met [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET): sinds 7.3.0 staan ze in referenties (onder andere de wachtwoorden en tokens van LDAP-directory's, SSO-providers, runners en secret stores), naast de webhookadressen van Slack en Teams. Zonder deze variabele wordt een sleutel gebruikt die openbaar in de broncode staat. Sinds 7.3.0 versleutelt een start met een nieuwe `ENCRYPTION_SECRET` elk opgeslagen secret opnieuw daarmee, in één transactie: vanaf de standaardsleutel als hij voor het eerst wordt ingesteld, of vanaf [`ENCRYPTION_SECRET_PREVIOUS`](customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) als hij verandert. Als de opgeslagen geheimen met geen van beide zijn versleuteld, wordt er niets gewijzigd en start AnsibleForms niet.
 
 **Hoe je het oplost**
 
-Stel `ENCRYPTION_SECRET` in, en bewaar hem bij je andere secrets: back-ups bevatten hem nooit. De volgende start logt `[SECURITY] Re-encrypted <n> stored secrets from the default key with ENCRYPTION_SECRET`. Om hem later te wijzigen, zet je de nieuwe waarde in `ENCRYPTION_SECRET` en de oude in `ENCRYPTION_SECRET_PREVIOUS` voor één start, en verwijder je daarna `ENCRYPTION_SECRET_PREVIOUS`. Als de worker weigert te starten, zet je `ENCRYPTION_SECRET_PREVIOUS` op de sleutel waarmee de secrets zijn versleuteld, of zet je de oude waarde terug.
+Stel `ENCRYPTION_SECRET` in, en bewaar hem bij je andere geheimen: back-ups bevatten hem nooit. De volgende start logt `[SECURITY] Re-encrypted <n> stored secrets from the default key with ENCRYPTION_SECRET`. Om hem later te wijzigen, zet je de nieuwe waarde in `ENCRYPTION_SECRET` en de oude in `ENCRYPTION_SECRET_PREVIOUS` voor één start, en verwijder je daarna `ENCRYPTION_SECRET_PREVIOUS`. Als de worker weigert te starten, zet je `ENCRYPTION_SECRET_PREVIOUS` op de sleutel waarmee de geheimen zijn versleuteld, of zet je de oude waarde terug.
 
 ---
 
@@ -181,13 +181,13 @@ De basisconfiguratie (de rollen, categorieën en constanten) kon niet worden gel
 | `Error parsing the base config, it's not valid yaml. : <error>` | Een YAML-syntaxfout |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Een leeg bestand, of een bestand met alleen commentaar |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Dezelfde rol is twee keer gedefinieerd |
-| `There is no config.yaml nor could one be created from template.` | Het bestand van de basisconfiguratie ontbreekt en de map ervan is niet beschrijfbaar |
+| `The roles and the categories of a new install could not be written.` | Een nieuwe installatie kan hun bestanden niet schrijven, omdat de map niet beschrijfbaar is |
 | `There is no forms directory nor could there be one created from template.` | De map met formulieren ontbreekt en kan niet worden aangemaakt |
 | Elke andere regel | De configuratie schendt het schema, bijvoorbeeld een rol zonder `groups` |
 
 **Hoe je het oplost**
 
-Corrigeer het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**, of in zijn lokale map ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) als geen repository de sleutel bevat, of het bestand dat [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) noemt (verouderd sinds 7.11.0) voor wat er nog in staat. Als er bestanden ontbreken, laat je [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) naar een beschrijfbare, persistente locatie wijzen. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html) voor de structuur.
+Corrigeer het bestand met de sleutel in de repository met het gebruikstype **Rollen**, **Categorieën** of **Constanten**, of in zijn lokale map ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)) als geen repository de sleutel bevat, of het bestand dat [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) noemt (verouderd sinds 7.11.0) voor wat er nog in staat. Als er bestanden of mappen niet konden worden geschreven, laat je deze paden en [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) naar een beschrijfbare, persistente locatie wijzen. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html) voor de structuur.
 
 ---
 
@@ -243,7 +243,7 @@ Failed to save forms
 
 **Waarom dit gebeurt**
 
-De designer valideert elk formulier tegen het schema voordat hij iets schrijft. Elke regel van `<messages>` noemt het formulier en het veld dat een regel schendt. Opties die in 7.0.0 zijn verwijderd, krijgen een eigen melding, bijvoorbeeld `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+De designer valideert elk formulier tegen het schema voordat hij iets schrijft. Elke regel van `<messages>` noemt het formulier en het veld dat een regel schendt. Opties die in 7.0.0 zijn verwijderd, krijgen een eigen melding, bijvoorbeeld `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Hoe je het oplost**
 
@@ -253,10 +253,10 @@ Corrigeer de velden die de meldingen noemen. Voor opties die 7.0.0 heeft verwijd
 
 ## The editor is read-only
 
-De designer toont **Vergrendeld door** met de naam van een andere gebruiker, en opslaan mislukt met:
+De designer toont **Vergrendeld door** een andere gebruiker, en opslaan mislukt met:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Waarom dit gebeurt**
@@ -265,7 +265,7 @@ Er kan maar één persoon tegelijk de formulieren bewerken. De vergrendeling wor
 
 **Hoe je het oplost**
 
-Vraag `<username>` de designer te stoppen. Als dat niet kan, gebruik je **Force Unlock** in de designer. Wie de vergrendeling heeft, verliest de wijzigingen die nog niet zijn opgeslagen.
+Vraag `<username>` om **Start designer** uit te zetten. Als dat niet kan, kan een admin in de designer op **Vrijgeven** klikken. Wie de vergrendeling heeft, verliest de wijzigingen die nog niet zijn opgeslagen.
 
 ---
 
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Waarom dit gebeurt**
 
-De bind-gebruiker of zijn wachtwoord is onjuist, de server of poort is niet bereikbaar, of, met TLS, het certificaat van de server kan niet worden geverifieerd tegen de CA-bundel. Sinds 7.3.0 staan deze op de ldap-referentie van de directory, onder **Verbindingen > Inloggegevens**. Een testgebruiker die niet bestaat, telt nog steeds als geslaagde test, omdat de verbinding en de bind werkten.
+De bind-gebruiker of zijn wachtwoord is onjuist, de server of poort is niet bereikbaar, of, met TLS, het certificaat van de server kan niet worden geverifieerd tegen de CA-bundel. Sinds 7.3.0 staan deze op de ldap-referentie van de directory, onder **Verbindingen > Referenties**. Een testgebruiker die niet bestaat, telt nog steeds als geslaagde test, omdat de verbinding en de bind werkten.
 
 **Hoe je het oplost**
 
-Open de referentie die de directory noemt (de standaarddirectory is `main`) onder **Verbindingen > Inloggegevens**, en corrigeer de bind- DN en het wachtwoord, de servers en de poort (meestal 389, of 636 voor LDAPS). Bij TLS-problemen plak je de CA-bundel die het certificaat van de LDAP-server heeft ondertekend; de certificaatcontrole overslaan is niet bedoeld voor productie. Zie [LDAP](authentication/ldap.html).
+Open de referentie die de directory noemt (de standaarddirectory is `main`) onder **Verbindingen > Referenties**, en corrigeer de bind- DN en het wachtwoord, de servers en de poort (meestal 389, of 636 voor LDAPS). Bij TLS-problemen plak je de CA-bundel die het certificaat van de LDAP-server heeft ondertekend; de certificaatcontrole overslaan is niet bedoeld voor productie. Zie [LDAP](authentication/ldap.html).
 
 ---
 
@@ -373,7 +373,7 @@ Not authenticated, login is not enabled for this user.
 
 **Waarom dit gebeurt**
 
-Een van de rollen van de gebruiker zet de rol-optie `allowLogin` op `false`. Het log zegt `Login is disabled for user '<username>' in the configuration (allowLogin option is set to false), please check your settings`.
+Een van de rollen van de gebruiker zet de rolinstelling `allowLogin` op `false`. Het log zegt `Login is disabled for user '<username>' in the configuration (allowLogin option is set to false), please check your settings`.
 
 **Hoe je het oplost**
 
@@ -416,7 +416,7 @@ Upgrade naar 7.1.0 of later: het aanmeldtoken bevat de groepen niet meer, dus de
 * een **Groepfilter** instellen op de provider onder **Toegang > SSO**, een reguliere expressie die alleen de groepen houdt die je rollen gebruiken, zie [Entra ID](authentication/entra-id.html) of [OIDC](authentication/oidc.html); de gebruiker meldt zich opnieuw aan om een kleiner token te krijgen
 * of de limiet van Node.js verhogen met de omgevingsvariabele `NODE_OPTIONS=--max-http-header-size=65536`, en AnsibleForms herstarten
 
-Vanaf 7.1.0 stelt [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) dezelfde limiet in, standaard 16384 bytes en gelezen bij de start, voor andere grote headers, zoals grote cookies die een single sign-on-gateway ervoor zet. Verhoog ook de headerlimieten van de proxy, zie [Grootte van requestheaders](production/reverse-proxy.html#request-header-size).
+Vanaf 7.1.0 stelt [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) dezelfde limiet in, standaard 16384 bytes en gelezen bij de start, voor andere grote headers, zoals grote cookies die een single sign-on-gateway ervoor zet. Verhoog ook de headerlimieten van de proxy, zie [Grootte van verzoekheaders](production/reverse-proxy.html#request-header-size).
 
 ---
 
@@ -430,7 +430,7 @@ Een Ansible-job eindigt als mislukt, en de laatste regel van de uitvoer is:
 
 **Waarom dit gebeurt**
 
-`ansible-playbook` is gestopt met een code die niet nul is. De regels erboven bevatten de eigen fout van Ansible: het playbook kon niet worden gevonden, een host was onbereikbaar, een taak is mislukt, of de inventory klopt niet. Het playbook wordt opgezocht in de repository waarbij **Gebruiken voor playbooks** aan staat, of in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); de logregel `Running from directory: <path>` toont de map die is gebruikt.
+`ansible-playbook` is gestopt met een code die niet nul is. De regels erboven bevatten de eigen fout van Ansible: het playbook kon niet worden gevonden, een host was onbereikbaar, een taak is mislukt, of de inventaris klopt niet. Het playbook wordt opgezocht in de repositories met het gebruikstype **Playbooks**, of in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); de logregel `Running from directory: <path>` toont de map die is gebruikt.
 
 **Hoe je het oplost**
 
@@ -470,7 +470,7 @@ De volgende regel geeft de reden. `Request failed with status code 401` betekent
 
 **Hoe je het oplost**
 
-Gebruik **Verbinding testen** op de runner (**Verbindingen > Runners**), die `Runner connection is OK` antwoordt als het werkt. Sinds 7.3.0 staan het token of de gebruiker en het wachtwoord, het adres en de **CA-bundel** op de referentie van de runner, onder **Verbindingen > Inloggegevens**: vernieuw daar het token of wachtwoord, en plak bij certificaatfouten de CA in de **CA-bundel** ervan. Controleer de naam en de rechten van de template. Voer het adres in zonder `/api/v2`: AnsibleForms voegt [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) zelf toe. Zie [AWX-formulieren](forms/awx.html).
+Gebruik **Verbinding testen** op de runner (**Verbindingen > Runners**), die `Runner connection is OK` antwoordt als het werkt. Sinds 7.3.0 staan het token of de gebruiker en het wachtwoord, het adres en de **CA-bundel** op de referentie van de runner, onder **Verbindingen > Referenties**: vernieuw daar het token of wachtwoord, en plak bij certificaatfouten de CA in de **CA-bundel** ervan. Controleer de naam en de rechten van de template. Voer het adres in zonder `/api/v2`: AnsibleForms voegt [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) zelf toe. Zie [AWX-formulieren](forms/awx.html).
 
 ---
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Waarom dit gebeurt**
 
-Een job hoort bij de runner of de node die hem uitvoert of volgt: een playbook bij zijn runner, elke andere job (een AWX-job, de stappen van een multistep-formulier) bij de controller-node die hem startte. Als een node herstart, beëindigt hij zijn eigen onvoltooide jobs. Als hij verdwijnt, bijvoorbeeld een vervangen pod, beëindigt de worker zijn jobs zodra hij twee minuten niet heeft geantwoord. De [AnsibleForms-runner](rte/runner/) draait elke job in een eigen container, die zonder hem doorloopt: herstart vindt hij de container terug en leest hij verder, en alleen een job waarvan de container weg is, eindigt als abandoned. De [Node-runner](rte/run.html) draait zijn playbooks in zijn eigen container, dus eindigen ze met hem. Bij een runner in een socketmodus die terugkomt zonder een job die hij uitvoerde, bijvoorbeeld een nieuwe container zonder zijn spool, eindigt die job als abandoned. Een Node-runner die stopt, wacht eerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) op zijn playbooks. Elk uur worden jobs die al langer dan een dag draaien ook als abandoned gemarkeerd.
+Een job hoort bij de runner of de node die hem uitvoert of volgt: een playbook bij zijn runner, elke andere job (een AWX-job, de stappen van een multistep-formulier) bij de controller-node die hem startte. Als een node herstart, beëindigt hij zijn eigen onvoltooide jobs. Als hij verdwijnt, bijvoorbeeld een vervangen pod, beëindigt de worker zijn jobs zodra hij twee minuten niet heeft geantwoord. De [AnsibleForms-runner](rte/runner/) draait elke job in een eigen container, die zonder hem doorloopt: herstart vindt hij de container terug en leest hij verder, en alleen een job waarvan de container weg is, eindigt als verlaten. De [Node-runner](rte/run.html) draait zijn playbooks in zijn eigen container, dus eindigen ze met hem. Bij een runner in een socketmodus die terugkomt zonder een job die hij uitvoerde, bijvoorbeeld een nieuwe container zonder zijn spool, eindigt die job als verlaten. Een Node-runner die stopt, wacht eerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) op zijn playbooks. Elk uur worden ook jobs als verlaten gemarkeerd die door geen enkele runner worden uitgevoerd, meer dan een dag geleden zijn gestart en al een dag geen uitvoer hebben.
 
 Sinds 7.3.0 loopt een job op AWX, AAP of Ascender door op zijn runner: direct nadat een herstart hem opgeeft, volgt een node hem opnieuw, als hij in de afgelopen 24 uur is gestart, en eindigt hij met wat daar echt is gebeurd. Het log zegt dan `Following <n> abandoned job(s) again on their runner`.
 
@@ -516,7 +516,7 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 
 **Waarom dit gebeurt**
 
-Een runner in een socketmodus praat met de controller over één WebSocket: uitgaand belt hij de controller aan, inkomend belt de controller hem aan (zie [Modi](rte/modes.html)). De logs van de controller en van de runner zeggen waarom de socket niet open is; de AnsibleForms-runner en de Node-runner tonen dezelfde regels, tenzij de tabel iets anders zegt:
+Een runner in een socketmodus praat met de controller over één WebSocket: uitgaand maakt hij verbinding met de controller, inkomend maakt de controller verbinding met hem (zie [Modi](rte/modes.html)). De logs van de controller en van de runner zeggen waarom de socket niet open is; de AnsibleForms-runner en de Node-runner tonen dezelfde regels, tenzij de tabel iets anders zegt:
 
 | Melding | Waar | Wat het betekent |
 |---|---|---|
@@ -527,25 +527,25 @@ Een runner in een socketmodus praat met de controller over één WebSocket: uitg
 | `Runner '<name>': waiting for an admin to approve it in Connections > Runners (token <fingerprint>)` | De AnsibleForms-runner (uitgaand) | Hij heeft gevraagd om aan te sluiten en wacht op goedkeuring; de Node-runner zegt `under Connections > Runners (fingerprint <fingerprint>)` |
 | `Runner '<name>': asked to join as inbound runner '<name>': the controller dials it once an admin approves it under Connections > Runners (fingerprint <fingerprint>)` | De runner (inkomend, met `CONTROLLER_URL`) | Hetzelfde, voor een inkomende runner |
 | `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | De controller, en de runner die wordt geweigerd (`409`) | De config seed declareert de runner zonder `rte_mode`, dus in databasemodus, en de seed bepaalt zijn modus. Een inkomende runner krijgt `rte_mode: inbound` en `(and its credential with the address the controller dials, RTE_URL)` |
-| `Runner: set RTE_URL, its own address the controller dials ; refusing to start` | De AnsibleForms-runner (inkomend, met `CONTROLLER_URL`) | Een inkomende runner die zichzelf registreert, heeft het adres nodig waarop de controller hem aanbelt |
+| `Runner: set RTE_URL, its own address the controller dials ; refusing to start` | De AnsibleForms-runner (inkomend, met `CONTROLLER_URL`) | Een inkomende runner die zichzelf registreert, heeft het adres nodig waarop de controller verbinding met hem maakt |
 | `runner: RTE_MODE=inbound with CONTROLLER_URL registers with the controller, which then dials RTE_URL : set RTE_URL (http://this-host:8000) ; refusing to start` | De Node-runner | Hetzelfde, voor de Node-runner |
 | `Runner '<name>': cannot reach it at <address>: <reason>` | De controller (inkomend) | De controller kan de socket niet openen, bijvoorbeeld omdat het certificaat van de runner niet het certificaat is dat voor zijn runner is gepind; elke poging verschijnt op niveau `debug` als `Runner '<name>': dialing <address>: <reason>` |
 | `[DEPRECATED] This runner runs in database mode (RTE_MODE is not set): it holds the database's credentials and reads and writes it itself. Set RTE_MODE=outbound (it dials the controller, CONTROLLER_URL) or RTE_MODE=inbound (the controller dials it, RTE_URL), and drop DB_* from its environment. Database mode is removed in 8.0.0.` | De Node-runner | Hij draait in databasemodus, en opent helemaal geen socket |
 
 **Hoe je het oplost**
 
-* **Een geweigerd token** : geef de runner het token van de referentie van zijn runner (**Verbindingen > Inloggegevens**), of andersom
+* **Een geweigerd token** : geef de runner het token van de referentie van zijn runner (**Verbindingen > Referenties**), of andersom
 * **Wacht op goedkeuring** : keur hem goed onder **Verbindingen > Runners**, nadat je hebt gecontroleerd dat de vingerafdruk die daar staat dezelfde is als die in zijn log (zie [Een runner goedkeuren](runners/list.html#approving-a-runner))
 * **Beheerd door de config seed in databasemodus** : zet `rte_mode` op de runner in de seed, met zijn referentie (voor inkomend met het adres ervan), en herstart daarna de runner
 * **Inkomend zonder `RTE_URL`** : zet `RTE_URL` op het adres waarop de controller de runner bereikt, of laat `CONTROLLER_URL` weg en declareer de runner in de seed of onder **Verbindingen > Runners**
-* **Een certificaat dat niet het gepinde is** : een inkomende runner over HTTPS stuurt zijn certificaat mee als hij zich registreert, en de controller belt hem alleen aan met dat certificaat. Na een nieuw certificaat stuurt de runner het opnieuw als hij zich registreert; als de CA-bundel van de referentie met de hand is ingesteld, houdt de controller die en logt hij `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
+* **Een certificaat dat niet het gepinde is** : een inkomende runner over HTTPS stuurt zijn certificaat mee als hij zich registreert, en de controller maakt alleen verbinding met hem als hij dat certificaat presenteert. Na een nieuw certificaat stuurt de runner het opnieuw als hij zich registreert; als de CA-bundel van de referentie met de hand is ingesteld, houdt de controller die en logt hij `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
 * **De waarschuwing [DEPRECATED]** : de Node-runner draait in databasemodus; zet `RTE_MODE` op hem, verwijder `DB_*` uit zijn omgeving, en zet zijn runner op die modus (zie [Modi](rte/modes.html)), of vervang hem door de [AnsibleForms-runner](rte/runner/)
 
 ---
 
 ## The form data is not valid
 
-Met startvalidatie op `enforce` wordt een start geweigerd met `422` en:
+Met launch-validatie op `enforce` wordt een start geweigerd met `422` en:
 
 ```
 The form data is not valid
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Waarom dit gebeurt**
 
-De server heeft de veldwaarden gecontroleerd tegen de regels van het formulier en ontbrekende of ongeldige velden gevonden; het antwoord somt ze op onder `details`. Een start zonder `rawFormData` wordt ook geweigerd. Een formulier dat nog niet kan worden gecontroleerd, zoals een wizard, wordt geweigerd met `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+De server heeft de veldwaarden gecontroleerd tegen de regels van het formulier en ontbrekende of ongeldige velden gevonden; het antwoord somt ze op onder `details`. Een start zonder `rawFormData` wordt ook geweigerd. Een formulier dat nog niet kan worden gecontroleerd, zoals een wizard, wordt geweigerd met `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 Vanaf 7.6.0 noemt de melding van het formulier de velden bij hun labels, de velden die je moet invullen en die waarvan de waarden nog laden: *De formuliergegevens zijn niet geldig. Invullen: Owner. Nog aan het laden: Disks.*
 
@@ -569,7 +569,7 @@ Een repository toont een mislukte status, en de uitvoer ervan bevat de fout van 
 
 **Waarom dit gebeurt**
 
-Git kon de remote niet bereiken of zich er niet bij authenticeren. Voor SSH-URL's (`git@host:path`) moet de remote de publieke sleutel van AnsibleForms accepteren; voor HTTPS moeten de gebruikersnaam en het token geldig zijn. Een pull wordt ook geweigerd als de working tree wijzigingen heeft, met `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git kon de remote niet bereiken of zich er niet bij authenticeren. Voor SSH-URL's (`git@host:path`) moet de remote de publieke sleutel van AnsibleForms accepteren; voor HTTPS moeten de gebruikersnaam en het token geldig zijn. Een pull wordt ook geweigerd als de werkmap wijzigingen heeft, met `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Hoe je het oplost**
 
@@ -577,7 +577,7 @@ Kopieer voor SSH de publieke sleutel uit het tabblad **Sleutel** van **Verbindin
 
 ---
 
-## De formulierenrepository is nog niet gecloned
+## De formulierenrepository is nog niet gekloond
 
 Formulieren opslaan in de designer mislukt met:
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Waarom dit gebeurt**
 
-Een repository waarbij **Gebruiken voor formulieren** aan staat, heeft nog geen working tree, omdat de clone niet heeft gedraaid of is mislukt.
+Een repository met het gebruikstype **Formulieren** heeft nog geen werkmap, omdat de clone niet heeft gedraaid of is mislukt.
 
 **Hoe je het oplost**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **Waarom dit gebeurt**
 
-Het dumpcommando, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), is niet geïnstalleerd, kon geen verbinding maken, of leverde een leeg bestand op. Een grote database kan ook langer duren dan [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), standaard één uur. Een mislukte back-up laat geen map achter; het log zegt `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+Het dumpcommando, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), is niet geïnstalleerd, kon geen verbinding maken, of leverde een leeg bestand op. Een grote database kan ook langer duren dan [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), standaard één uur. Een mislukte back-up laat geen map achter; het log zegt `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Hoe je het oplost**
 

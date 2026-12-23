@@ -1,0 +1,26 @@
+# The titles and descriptions of the groups of source/_data/env_groups.yml, by their slug ; the
+# variables of each group are set there only, for every language.
+server:
+  title: "サーバーとデータベース"
+  lead: "Web サーバー、信頼するプロキシ、MySQL 接続、管理者アカウント、各プロセスが実行するもの（コントローラー、ワーカー、Node ランナー）"
+paths:
+  title: "パス"
+  lead: "設定、フォーム、プレイブック、ワークフロー、アップロード、バックアップの保存場所"
+retention:
+  title: "バックアップと保持期間"
+  lead: "バックアップのコマンド、アップグレード前のバックアップ、バックアップ・ジョブ・監査記録の保持期間"
+features:
+  title: "機能"
+  lead: "デザイナー、MCP、チャット、起動時の検証、ジョブ一覧、メトリクス、AWX API、クエリのログ記録"
+configuration:
+  title: "設定"
+  lead: "構成シード、設定の保存場所、git、ytt"
+security:
+  title: "セキュリティの変数"
+  lead: "サインインの制限、パスワード、シングルサインオン、トークン、暗号化、ブラウザーポリシー、外向きの REST と jq の制限、マスク、シークレットストアのインポート時に一度だけ読み取られる VAULT_* 変数"
+logging:
+  title: "ログ"
+  lead: "ログレベル、ログの形式、ファイルとその保持期間、syslog、コンソールの色"
+system-tasks:
+  title: "システム処理"
+  lead: "ジョブページのシステム処理が実行される時刻（夜間のクリーンアップとバックアップからランナーハブのループまで）"

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Rozwiązywanie problemów
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Rozwiązywanie problemów"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # Rozwiązywanie problemów
@@ -92,11 +92,11 @@ Please create the schema via the /schema endpoint
 
 **Dlaczego tak się dzieje**
 
-Schematu `AnsibleForms` brakuje lub jest niekompletny. *Pusta* baza danych jest przygotowywana automatycznie przy uruchamianiu, chyba że [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) ma wartość `0`. Jeśli to się nie uda, na przykład dlatego, że użytkownik bazy danych nie może tworzyć schematu, dziennik zawiera `Failed to create the schema automatically : <reason>`. Schemat, który istnieje, ale brakuje mu tabel (`Table '<name>' is not present`), nigdy nie jest odtwarzany automatycznie, ponieważ tworzenie schematu najpierw usuwa wszystkie tabele. Strona bazy danych pokazuje wtedy *It appears that you have an unuseable schema*.
+Schematu `AnsibleForms` brakuje lub jest niekompletny. *Pusta* baza danych jest przygotowywana automatycznie przy uruchamianiu, chyba że [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) ma wartość `0`. Jeśli to się nie uda, na przykład dlatego, że użytkownik bazy danych nie może tworzyć schematu, dziennik zawiera `Failed to create the schema automatically: <reason>`. Schemat, który istnieje, ale brakuje mu tabel (`Table '<name>' is not present`), nigdy nie jest odtwarzany automatycznie, ponieważ tworzenie schematu najpierw usuwa wszystkie tabele. Strona bazy danych pokazuje wtedy *It appears that you have an unusable schema*.
 
 **Jak to naprawić**
 
-Przy świeżej instalacji nadaj użytkownikowi bazy danych prawo do tworzenia schematu `AnsibleForms` i uruchom ponownie albo naciśnij **Create** na stronie bazy danych. Przy częściowo istniejącym schemacie przywróć kopię zapasową lub usuń niekompletny schemat `AnsibleForms`, aby AnsibleForms mogło utworzyć go ponownie. Dziennik wymienia, które tabele i poprawki się nie powiodły.
+Przy świeżej instalacji nadaj użytkownikowi bazy danych prawo do tworzenia schematu `AnsibleForms` i uruchom ponownie albo naciśnij **Utwórz** na stronie bazy danych. Przy częściowo istniejącym schemacie przywróć kopię zapasową lub usuń niekompletny schemat `AnsibleForms`, aby AnsibleForms mogło utworzyć go ponownie. Dziennik wymienia, które tabele i poprawki się nie powiodły.
 
 ---
 
@@ -132,7 +132,7 @@ Pliku w [`CONFIG_SEED_PATH`](customization/configuration.html#env_CONFIG_SEED_PA
 
 **Jak to naprawić**
 
-Popraw to, co wskazuje `<reason>`, i uruchom ponownie. [Ponowne wczytywanie i uruchamianie](seed/reloading.html) opisuje, jak seed jest stosowany, a [Przykład](seed/example.html) pokazuje prawidłowy plik.
+Popraw to, co wskazuje `<reason>`, i uruchom ponownie. [Przeładowanie i start](seed/reloading.html) opisuje, jak seed jest stosowany, a [Przykład](seed/example.html) pokazuje prawidłowy plik.
 
 ---
 
@@ -181,13 +181,13 @@ Konfiguracji bazowej (ról, kategorii i stałych) nie dało się odczytać lub j
 | `Error parsing the base config, it's not valid yaml. : <error>` | Błąd składni YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Pusty plik lub plik zawierający tylko komentarze |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Ta sama rola jest zdefiniowana dwa razy |
-| `There is no config.yaml nor could one be created from template.` | Brakuje pliku konfiguracji bazowej, a jego folder nie jest zapisywalny |
+| `The roles and the categories of a new install could not be written.` | Nowa instalacja nie może zapisać ich plików, bo folder nie jest zapisywalny |
 | `There is no forms directory nor could there be one created from template.` | Brakuje folderu formularzy i nie da się go utworzyć |
 | Każdy inny wiersz | Konfiguracja narusza schemat, na przykład rola bez `groups` |
 
 **Jak to naprawić**
 
-Popraw plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** albo w jego lokalnym folderze ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)), gdy żadne repozytorium go nie zawiera, albo plik wskazany przez [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (przestarzały od 7.11.0) dla tego, co jeszcze w nim jest. Gdy brakuje plików, skieruj [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) na zapisywalne, trwałe miejsce. Strukturę opisują strony [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html).
+Popraw plik podający klucz w repozytorium z typem zastosowania **Role**, **Kategorie** lub **Stałe** albo w jego lokalnym folderze ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)), gdy żadne repozytorium go nie zawiera, albo plik wskazany przez [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (przestarzały od 7.11.0) dla tego, co jeszcze w nim jest. Gdy nie udało się zapisać plików lub folderów, skieruj te ścieżki i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) na zapisywalne, trwałe miejsce. Strukturę opisują strony [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html).
 
 ---
 
@@ -243,7 +243,7 @@ Failed to save forms
 
 **Dlaczego tak się dzieje**
 
-Projektant waliduje każdy formularz względem schematu, zanim cokolwiek zapisze. Każdy wiersz `<messages>` wskazuje formularz i pole, które naruszają regułę. Opcje usunięte w 7.0.0 mają własny komunikat, na przykład `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+Projektant waliduje każdy formularz względem schematu, zanim cokolwiek zapisze. Każdy wiersz `<messages>` wskazuje formularz i pole, które naruszają regułę. Opcje usunięte w 7.0.0 mają własny komunikat, na przykład `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Jak to naprawić**
 
@@ -256,7 +256,7 @@ Popraw pola wskazane w komunikatach. W przypadku opcji usuniętych w 7.0.0 post�
 Projektant pokazuje **Zablokowane przez** z nazwą innego użytkownika, a zapis kończy się błędem:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Dlaczego tak się dzieje**
@@ -265,7 +265,7 @@ Formularze może edytować tylko jedna osoba naraz. Blokada jest zakładana, gdy
 
 **Jak to naprawić**
 
-Poproś `<username>` o zatrzymanie projektanta. Jeśli to niemożliwe, użyj **Zwolnij** w projektancie. Osoba, która trzyma blokadę, traci niezapisane zmiany.
+Poproś `<username>` o wyłączenie przełącznika **Uruchom projektanta**. Jeśli to niemożliwe, administrator może nacisnąć **Zwolnij** w projektancie. Osoba, która trzyma blokadę, traci niezapisane zmiany.
 
 ---
 
@@ -413,10 +413,10 @@ Przed wersją 7.1.0 token logowania zawierał wszystkie grupy użytkownika, a gr
 
 Zaktualizuj do wersji 7.1.0 lub nowszej: token logowania nie zawiera już grup, więc jego rozmiar nie zależy już od liczby grup użytkownika, a interfejs informuje o odrzuceniu żądania kodem 431, zamiast pokazywać puste strony. Dopóki nie możesz zaktualizować, wybierz jedno z dwóch:
 
-* ustaw **Filtr grup** u dostawcy w **Dostęp > SSO**, wyrażenie regularne, które zachowuje tylko grupy używane przez Twoje role, zobacz [Entra ID](authentication/entra-id.html) lub [OIDC](authentication/oidc.html); użytkownik loguje się ponownie, aby dostać mniejszy token
+* ustaw **Filtr grup** u dostawcy w **Dostęp > SSO**, wyrażenie regularne, które zachowuje tylko grupy używane przez twoje role, zobacz [Entra ID](authentication/entra-id.html) lub [OIDC](authentication/oidc.html); użytkownik loguje się ponownie, aby dostać mniejszy token
 * albo zwiększ limit Node.js zmienną środowiskową `NODE_OPTIONS=--max-http-header-size=65536` i uruchom ponownie AnsibleForms
 
-Od wersji 7.1.0 [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) ustawia ten sam limit, domyślnie 16384 bajtów, odczytywany przy uruchomieniu, dla innych dużych nagłówków, na przykład dużych ciasteczek ustawianych przez bramę jednokrotnego logowania przed aplikacją. Zwiększ też limity nagłówków proxy, zobacz [Rozmiar nagłówka żądania](production/reverse-proxy.html#request-header-size).
+Od wersji 7.1.0 [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) ustawia ten sam limit, domyślnie 16384 bajtów, odczytywany przy uruchomieniu, dla innych dużych nagłówków, na przykład dużych ciasteczek ustawianych przez bramę jednokrotnego logowania przed aplikacją. Zwiększ też limity nagłówków proxy, zobacz [Rozmiar nagłówków żądania](production/reverse-proxy.html#request-header-size).
 
 ---
 
@@ -430,7 +430,7 @@ Zadanie Ansible kończy się błędem, a ostatni wiersz jego wyniku to:
 
 **Dlaczego tak się dzieje**
 
-`ansible-playbook` zakończył działanie z niezerowym kodem. Wiersze powyżej zawierają własny błąd Ansible: nie znaleziono playbooka, host był nieosiągalny, zadanie się nie powiodło lub inwentarz jest błędny. Playbook jest szukany w repozytorium z włączoną opcją **Używać do playbooków?** lub w [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); wiersz dziennika `Running from directory: <path>` pokazuje użyty folder.
+`ansible-playbook` zakończył działanie z niezerowym kodem. Wiersze powyżej zawierają własny błąd Ansible: nie znaleziono playbooka, host był nieosiągalny, task się nie powiódł lub inwentarz jest błędny. Playbook jest szukany w repozytoriach z typem zastosowania **Playbooki** lub w [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); wiersz dziennika `Running from directory: <path>` pokazuje użyty folder.
 
 **Jak to naprawić**
 
@@ -466,7 +466,7 @@ failed to launch awx template <name>
 
 **Dlaczego tak się dzieje**
 
-Następny wiersz podaje przyczynę. `Request failed with status code 401` oznacza, że token lub nazwa użytkownika i hasło w poświadczeniu runnera AWX są odrzucane. `could not find job template <name>` oznacza, że ani szablon joba, ani szablon workflow nie ma dokładnie takiej nazwy albo użytkownik połączenia go nie widzi. Błąd certyfikatu, taki jak `unable to verify the first certificate`, oznacza, że certyfikat AWX nie jest zaufany.
+Następny wiersz podaje przyczynę. `Request failed with status code 401` oznacza, że token lub nazwa użytkownika i hasło w poświadczeniu runnera AWX są odrzucane. `could not find job template <name>` oznacza, że ani szablon zadania, ani szablon workflow nie ma dokładnie takiej nazwy albo użytkownik połączenia go nie widzi. Błąd certyfikatu, taki jak `unable to verify the first certificate`, oznacza, że certyfikat AWX nie jest zaufany.
 
 **Jak to naprawić**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Dlaczego tak się dzieje**
 
-Zadanie należy do runnera lub węzła, który je uruchamia lub śledzi: playbook do swojego runnera, każde inne zadanie (zadanie AWX, kroki formularza wieloetapowego) do węzła kontrolera, który je uruchomił. Gdy węzeł się restartuje, kończy swoje niedokończone zadania. Gdy znika, na przykład zastąpiony pod, worker kończy jego zadania, gdy ten nie odpowiada przez dwie minuty. [Runner AnsibleForms](rte/runner/) uruchamia każde zadanie w osobnym kontenerze, który działa dalej bez niego: po restarcie runner odnajduje kontener i czyta dalej, a jako abandoned kończy się tylko zadanie, którego kontener zniknął. [Runner Node](rte/run.html) uruchamia swoje playbooki wewnątrz własnego kontenera, więc kończą się razem z nim. Jeśli runner w trybie gniazda wraca bez zadania, które uruchamiał, na przykład nowy kontener bez swojego spoola, to zadanie kończy się jako abandoned. Zatrzymywany runner Node najpierw czeka [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) na swoje playbooki. Co godzinę zadania działające dłużej niż dzień są również oznaczane jako abandoned.
+Zadanie należy do runnera lub węzła, który je uruchamia lub śledzi: playbook do swojego runnera, każde inne zadanie (zadanie AWX, kroki formularza wieloetapowego) do węzła kontrolera, który je uruchomił. Gdy węzeł się restartuje, kończy swoje niedokończone zadania. Gdy znika, na przykład zastąpiony pod, worker kończy jego zadania, gdy ten nie odpowiada przez dwie minuty. [Runner AnsibleForms](rte/runner/) uruchamia każde zadanie w osobnym kontenerze, który działa dalej bez niego: po restarcie runner odnajduje kontener i czyta dalej, a jako abandoned kończy się tylko zadanie, którego kontener zniknął. [Runner Node](rte/run.html) uruchamia swoje playbooki wewnątrz własnego kontenera, więc kończą się razem z nim. Jeśli runner w trybie gniazda wraca bez zadania, które uruchamiał, na przykład nowy kontener bez swojego spoola, to zadanie kończy się jako abandoned. Zatrzymywany runner Node najpierw czeka [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) na swoje playbooki. Co godzinę zadania, których nie uruchamia żaden runner, rozpoczęte ponad dzień temu i od dnia bez wyniku, są również oznaczane jako abandoned.
 
 Od wersji 7.3.0 zadanie w AWX, AAP lub Ascender trwa dalej na swoim runnerze: zaraz po tym, jak restart je porzuci, węzeł znów je śledzi, jeśli rozpoczęło się w ciągu ostatnich 24 godzin, i kończy się tym, co faktycznie się tam wydarzyło. Dziennik zawiera wtedy `Following <n> abandoned job(s) again on their runner`.
 
@@ -535,7 +535,7 @@ Runner w trybie gniazda komunikuje się z kontrolerem przez jeden WebSocket: w t
 **Jak to naprawić**
 
 * **Odrzucony token** : daj runnerowi token poświadczenia jego runnera (**Połączenia > Poświadczenia**) lub odwrotnie
-* **Oczekiwanie na zatwierdzenie** : zatwierdź go w **Połączenia > Runnery** po sprawdzeniu, że widoczny tam odcisk jest tym z jego dziennika (zobacz [Zatwierdzanie runnera](runners/list.html#approving-a-runner))
+* **Czeka na zatwierdzenie** : zatwierdź go w **Połączenia > Runnery** po sprawdzeniu, że widoczny tam odcisk jest tym z jego dziennika (zobacz [Zatwierdzanie runnera](runners/list.html#approving-a-runner))
 * **Zarządzany przez config seed w trybie bazy danych** : ustaw `rte_mode` dla runnera w seedzie, z jego poświadczeniem (dla przychodzącego z jego adresem), a potem uruchom ponownie runner
 * **Przychodzący bez `RTE_URL`** : ustaw `RTE_URL` na adres, pod którym kontroler sięga do runnera, albo pomiń `CONTROLLER_URL` i zadeklaruj runner w seedzie lub w **Połączenia > Runnery**
 * **Certyfikat, który nie jest przypięty** : przychodzący runner przez HTTPS wysyła swój certyfikat przy rejestracji, a kontroler łączy się z nim tylko z tym certyfikatem. Po zmianie certyfikatu runner wysyła go ponownie przy rejestracji; gdy pakiet CA poświadczenia został ustawiony ręcznie, kontroler go zachowuje i zapisuje w dzienniku `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
@@ -545,7 +545,7 @@ Runner w trybie gniazda komunikuje się z kontrolerem przez jeden WebSocket: w t
 
 ## The form data is not valid
 
-Przy walidacji przy uruchomieniu ustawionej na `enforce` uruchomienie jest odrzucane kodem `422` i komunikatem:
+Przy weryfikacji uruchomienia ustawionej na `enforce` uruchomienie jest odrzucane kodem `422` i komunikatem:
 
 ```
 The form data is not valid
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Dlaczego tak się dzieje**
 
-Serwer sprawdził wartości pól względem reguł formularza i znalazł brakujące lub nieprawidłowe pola; odpowiedź wymienia je pod `details`. Uruchomienie bez `rawFormData` również jest odrzucane. Formularz, którego nie da się jeszcze sprawdzić, na przykład kreator, jest odrzucany komunikatem `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+Serwer sprawdził wartości pól względem reguł formularza i znalazł brakujące lub nieprawidłowe pola; odpowiedź wymienia je pod `details`. Uruchomienie bez `rawFormData` również jest odrzucane. Formularz, którego nie da się jeszcze sprawdzić, na przykład kreator, jest odrzucany komunikatem `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 Od wersji 7.6.0 komunikat formularza wymienia pola po ich etykietach: te do wypełnienia i te, których wartości wciąż się wczytują: *Dane formularza są nieprawidłowe. Do wypełnienia: Owner. Nadal wczytywane: Disks.*
 
@@ -569,7 +569,7 @@ Repozytorium pokazuje stan błędu, a jego wynik zawiera błąd git, albo dzienn
 
 **Dlaczego tak się dzieje**
 
-Git nie mógł połączyć się ze zdalnym repozytorium lub się w nim uwierzytelnić. Dla adresów SSH (`git@host:path`) zdalne repozytorium musi akceptować klucz publiczny AnsibleForms; dla HTTPS nazwa użytkownika i token muszą być ważne. Pull jest też odrzucany, gdy drzewo robocze ma zmiany, komunikatem `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git nie mógł połączyć się ze zdalnym repozytorium lub się w nim uwierzytelnić. Dla adresów SSH (`git@host:path`) zdalne repozytorium musi akceptować klucz publiczny AnsibleForms; dla HTTPS nazwa użytkownika i token muszą być ważne. Pull jest też odrzucany, gdy drzewo robocze ma zmiany, komunikatem `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Jak to naprawić**
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Dlaczego tak się dzieje**
 
-Repozytorium z włączoną opcją **Używać do formularzy?** nie ma jeszcze drzewa roboczego, ponieważ klonowanie się nie odbyło lub nie powiodło.
+Repozytorium z typem zastosowania **Formularze** nie ma jeszcze drzewa roboczego, ponieważ klonowanie się nie odbyło lub nie powiodło.
 
 **Jak to naprawić**
 
@@ -607,8 +607,8 @@ The command timed out
 
 **Dlaczego tak się dzieje**
 
-Polecenie zrzutu, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), nie jest zainstalowane, nie mogło się połączyć lub utworzyło pusty plik. Duża baza danych może też wymagać więcej czasu niż [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), domyślnie jedna godzina. Nieudana kopia zapasowa nie pozostawia folderu; dziennik zawiera `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+Polecenie zrzutu, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), nie jest zainstalowane, nie mogło się połączyć lub utworzyło pusty plik. Duża baza danych może też wymagać więcej czasu niż [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), domyślnie jedna godzina. Nieudana kopia zapasowa nie pozostawia folderu; dziennik zawiera `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Jak to naprawić**
 
-Zainstaluj narzędzia klienckie MySQL lub MariaDB albo ustaw `MYSQLDUMP_COMMAND` (i `MYSQL_COMMAND` do przywracania) na polecenie, które działa na tym hoście i z wersją Twojego serwera. Zwiększ `BACKUP_COMMAND_TIMEOUT_SECONDS` dla dużej bazy danych. Zobacz [Kopie zapasowe](gui/administration.html#backups).
+Zainstaluj narzędzia klienckie MySQL lub MariaDB albo ustaw `MYSQLDUMP_COMMAND` (i `MYSQL_COMMAND` do przywracania) na polecenie, które działa na tym hoście i z wersją twojego serwera. Zwiększ `BACKUP_COMMAND_TIMEOUT_SECONDS` dla dużej bazy danych. Zobacz [Kopie zapasowe](gui/administration.html#backups).

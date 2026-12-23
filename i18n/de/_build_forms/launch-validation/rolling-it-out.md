@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Einführung
-parent: Start-Validierung
+title: "Einführung"
+parent: "Start-Validierung"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Einführung
@@ -32,7 +32,7 @@ Eine Instanz auf Enforce umstellen, und die bekannten Einschränkungen
 
 Die Start-Validierung deckt noch nicht alles ab:
 
-- **Wizard-Formulare** können nicht mit Änderungen neu gestartet werden, und ein Wizard-Job, der vor 7.0 gestartet wurde, kann unter `enforce` nicht neu gestartet werden (er hat seine Schrittwerte nicht gespeichert). Der MCP-Server kann keine Wizard-Formulare starten.
+- **Wizard-Jobs**, die vor 7.0 gestartet wurden, haben ihre Schrittwerte nicht gespeichert und lassen sich daher unter `enforce` nicht erneut starten, und auch nicht mit Änderungen.
 - Die **Auflösung von Platzhaltern** im Browser verwendet noch eine eigene Kopie des Servercodes; in seltenen Grenzfällen (`__undefined__`, Anführungszeichen in Ausdrücken) könnten beide einen Platzhalter unterschiedlich auflösen. `log` zeigt solche Unterschiede.
 - **`runLocal`**-Ausdrücke laufen im Browser in dessen JavaScript-Engine und auf dem Server in einer Sandbox; derselbe Code liefert dasselbe Ergebnis, außer wo er von Zeitzone oder Sprache des Browsers abhängt.
 

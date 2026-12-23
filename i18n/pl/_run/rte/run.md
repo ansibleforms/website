@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Runner Node
-parent: Runner AnsibleForms
+title: "Runner Node"
+parent: "Runner AnsibleForms"
 nav_order: 7
-translated_from: 2cf41d65248fc1715454f8cb132b3812c4618809
+translated_from: 2d6921c82ebbd85f1efb31db7928d5889c34b312
 ---
 
 # Runner Node
 {: .no_toc }
 
-Runner w Node.js: przestarzały, usunięty w 8.0 razem z trybem bazy danych
+Runner w Node.js: przestarzały, do usunięcia w 8.0 razem z trybem bazy danych
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,7 +17,7 @@ Runner w Node.js: przestarzały, usunięty w 8.0 razem z trybem bazy danych
 
 ---
 
-Dla administratorów: runner Node działa przez całą serię 7.x, ale nowy runner to [Runner](runner/) w Go, każde zadanie w kontenerze.
+Dla administratorów: runner Node działa przez całą serię 7.x, ale nowy runner to [runner AnsibleForms](runner/), każde zadanie we własnym kontenerze.
 
 ---
 
@@ -36,14 +36,29 @@ Runner Node to kontener, który uruchamiasz sam, obok kontrolera lub w innej sie
 <title id="afr-title">Jak runner Node uruchamia playbook</title>
 <desc id="afr-desc">Na hoście kontenerów lub w klastrze Kubernetes, oba zarządzane przez operatora, kontener kontrolera i jeden lub więcej kontenerów runnera Node utrzymują każdy po jednym WebSockecie między sobą, otwieranym przez kontroler (przychodzący) lub przez runner (wychodzący). Tylko kontroler rozmawia z bazą danych. 1: przeglądarka uruchamia formularz w kontrolerze. 2: kontroler zapisuje zadanie w bazie danych, wybiera runner i pieczętuje dla niego sekrety zadania. 3: kontroler wysyła zadanie przez gniazdo. 4: runner je przejmuje i pobiera pliki zadania, ze swojej pamięci podręcznej lub z kontrolera. 5: runner uruchamia ansible-playbook jako proces potomny, jeden na zadanie, do RTE_MAX_JOBS. 6: playbook łączy się z zarządzanymi hostami. 7: runner zapisuje wynik, zdarzenia i zakończenie w swoim spoolu i wysyła je przez gniazdo; kontroler zapisuje je w bazie danych i potwierdza odbiór. 8: przeglądarka śledzi zadanie przez kontroler. Wolumen kontrolera jest montowany w runnerze tylko przy RTE_FILES=local.</desc>
 <style>
-.afr-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2} .afr-main{fill:none;stroke:var(--link-color);stroke-width:1.8} .afr-solid{fill:var(--body-background-color)} .afr-back{stroke-opacity:.45} .afr-zone{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.3;stroke-dasharray:7 5} .afr-inner{fill:var(--body-background-color);stroke:currentColor;stroke-opacity:.35;stroke-width:1} .afr-proc{fill:var(--af-accent-soft);stroke:var(--link-color);stroke-opacity:.6;stroke-width:1} .afr-opt{stroke-dasharray:5 4} .afr-t{fill:currentColor;font-size:13px;font-weight:600} .afr-p{fill:currentColor;font-size:12px;font-weight:600} .afr-s{fill:var(--af-muted);font-size:11px} .afr-h{fill:var(--link-color);font-size:14px;font-weight:700} .afr-line{stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;fill:none} .afr-ws{stroke:var(--link-color);stroke-width:2;fill:none} .afr-n{fill:var(--link-color)} .afr-nt{fill:var(--body-background-color);font-size:11px;font-weight:700}
+.afr-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
+.afr-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
+.afr-solid{fill:var(--body-background-color)}
+.afr-back{stroke-opacity:.45}
+.afr-zone{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.3;stroke-dasharray:7 5}
+.afr-inner{fill:var(--body-background-color);stroke:currentColor;stroke-opacity:.35;stroke-width:1}
+.afr-proc{fill:var(--af-accent-soft);stroke:var(--link-color);stroke-opacity:.6;stroke-width:1}
+.afr-opt{stroke-dasharray:5 4}
+.afr-t{fill:currentColor;font-size:13px;font-weight:600}
+.afr-p{fill:currentColor;font-size:12px;font-weight:600}
+.afr-s{fill:var(--af-muted);font-size:11px}
+.afr-h{fill:var(--link-color);font-size:14px;font-weight:700}
+.afr-line{stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;fill:none}
+.afr-ws{stroke:var(--link-color);stroke-width:2;fill:none}
+.afr-n{fill:var(--link-color)}
+.afr-nt{fill:var(--body-background-color);font-size:11px;font-weight:700}
 </style>
 <defs>
 <marker id="afr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" fill-opacity=".7"/></marker>
 </defs>
 <rect class="afr-zone" x="165" y="20" width="425" height="380" rx="14"/>
 <text class="afr-h" x="181" y="44">Host kontenerów lub klaster Kubernetes</text>
-<text class="afr-s" x="181" y="61">zarządzany przez Ciebie; wychodzący runner może być w innej sieci</text>
+<text class="afr-s" x="181" y="61">zarządzany przez ciebie; wychodzący runner może być w innej sieci</text>
 <rect class="afr-box" x="12" y="106" width="118" height="64" rx="10"/>
 <text class="afr-t" x="71" y="133" text-anchor="middle">Przeglądarka</text>
 <text class="afr-s" x="71" y="151" text-anchor="middle">formularze, zadanie</text>
@@ -113,7 +128,7 @@ Diagram pokazuje jedno gniazdo na runner, niezależnie od tego, która strona je
 
 * **Serwer** : ten sam serwer Node.js co kontroler, uruchomiony z `AF_ROLE=rte` (ustawionym w obrazie) pod `tini`
 * **Pominięte** : interfejs WWW, logowanie, harmonogram, worker i wszystkie moduły bazy danych, których ta rola nie ładuje
-* **Na czym nasłuchuje** : na swoim `PORT` (`8000`): `/live` i `/ready` dla sond oraz `/metrics` dla Prometheus, a w trybie przychodzącym gniazdo, z którym łączy się kontroler, `/rte/v1/socket`. Runner wychodzący nie przyjmuje żadnego połączenia od kontrolera
+* **Na czym nasłuchuje** : na swoim `PORT` (`8000`): `/live` i `/ready` dla sond, `/metrics` dla Prometheus, gdy ustawiono `METRICS_TOKEN`, a w trybie przychodzącym gniazdo, z którym łączy się kontroler, `/rte/v1/socket`. Runner wychodzący nie przyjmuje żadnego połączenia od kontrolera
 * **Python i ansible** : dostarczane przez wybraną warstwę obrazu (zobacz [Obrazy RTE](images.html#the-ee-images))
 * **Użytkownik** : serwer i każdy playbook działają jako `node` (uid 1000), nigdy jako root
 
@@ -133,7 +148,7 @@ Runner niczego nie klonuje: repozytorium dociera do niego w plikach zadania lub 
 2. **Wybór runnera** : kontroler bierze runner, który formularz wskazuje przez `runner: <name>`, a w przeciwnym razie domyślny runner AnsibleForms, i zapisuje jego nazwę w zadaniu. Rozwiązuje poświadczenia zadania z bazy danych lub [magazynu sekretów](../secret-stores/), jego login ansible i hasło vault, i pieczętuje je algorytmem AES-256-GCM kluczem wyprowadzonym z tokenu tego runnera i id zadania
 3. **Przekazanie** : węzeł kontrolera, który trzyma gniazdo runnera, wysyła mu zadanie: extravars, opcje formularza, zapieczętowane sekrety i hashe plików zadania. Zadanie może uruchomić dowolny węzeł kontrolera; ten, który trzyma gniazdo, wysyła je w ciągu dwóch sekund. Pełny runner albo niepołączony sprawia, że zadanie czeka, do [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
 4. **Przejęcie** : runner odpowiada `claimed` albo `refused`, gdy jest pełny, się zatrzymuje, nie może otworzyć sekretów lub zadanie przychodzi z innym [kontraktem](images.html#the-contract) niż jego własny. Przy `RTE_FILES=transfer` bierze playbooki i inwentarze ze swojej pamięci podręcznej według hasha, prosi kontroler o hash, którego nie ma, i rozpakowuje je w osobnym folderze zadania
-5. **Start** : od wersji 7.11.0 zapisuje dwa pliki w prywatnym folderze zadania (`af_job_<id>_*` w folderze tymczasowym, tryb 700), nigdy w folderze playbooka: `extravars_<id>.json` z wartościami formularza i poświadczeniami oraz ukryty plik z loginem ansible, obok nich plik limitu ponownego uruchomienia. Następnie uruchamia `ansible-playbook` jako własny proces potomny, bez powłoki, we własnej grupie procesów, w folderze playbooka (plus `playbookSubPath` formularza, który musi istnieć), z `-e @` tymi plikami po ich pełnej ścieżce, jednym `-i` na każdy inwentarz oraz tagami, limitem, check, diff i szczegółowością formularza. Hasło vault trafia przez stdin, nigdy do pliku ani do wiersza poleceń, a proces działa jako `node` z odfiltrowanym środowiskiem (zobacz niżej)
+5. **Start** : od wersji 7.11.0 zapisuje dwa pliki w prywatnym folderze zadania (`af_job_<id>_*` w folderze tymczasowym, tryb 700), nigdy w folderze playbooka: `extravars_<id>.json` z wartościami formularza i poświadczeniami oraz ukryty plik z loginem ansible, obok nich plik limitu ponownego uruchomienia. Następnie uruchamia `ansible-playbook` jako własny proces potomny, bez powłoki, we własnej grupie procesów, w folderze playbooka (plus `playbookSubPath` formularza, który musi istnieć), z `-e @` tymi plikami po ich pełnej ścieżce, jednym `-i` na każdy inwentarz oraz tagami, limitem, check, diff i szczegółowością formularza. Hasło vault trafia przez stdin, nigdy do pliku ani do wiersza poleceń, a proces działa jako `node` ze środowiskiem runnera bez zmiennych, które czyta sam AnsibleForms, takich jak `RTE_TOKEN` czy `DB_PASSWORD`
 6. **Wykonanie** : playbook łączy się z zarządzanymi hostami z kontenera runnera, przez ssh z kluczem i `known_hosts` z `/home/node/.ssh`, z `sshpass` dla logowania hasłem, albo przez API wywoływane przez jego moduły. To runner, a nie kontroler, musi do nich docierać
 7. **Wynik i zakończenie** : runner grupuje stdout i stderr co pół sekundy lub co 64 KB, z zamaskowanymi poświadczeniami, i numeruje każdą paczkę. Każdy element zapisuje w spoolu zadania na swoim dysku, zanim go wyśle: wynik, zdarzenia, dziennik zadania z `.joblogs/job_log_<id>.log` (co 2 sekundy), start i zakończenie z końcowym statusem (`success`, `failed` lub `aborted`). Kontroler zapisuje każdy element raz i potwierdza go, a runner usuwa spool, gdy zakończenie zostanie zapisane. Po przekroczeniu [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bajtów na strumieniu (domyślnie 50 MB) nie wysyła już nic, a playbook działa dalej. Następnie kontroler wysyła [powiadomienia](../notifications/jobs.html) formularza
 8. **Śledzenie** : przeglądarka nigdy nie komunikuje się z runnerem: strona formularza co 2 sekundy ponownie odczytuje zadanie przez kontroler, a strona Zadania śledzi je na żywo, w miarę jak kontroler zapisuje kolejne elementy
@@ -144,7 +159,7 @@ Runner niczego nie klonuje: repozytorium dociera do niego w plikach zadania lub 
 
 **Sprzątanie.** Gdy tylko proces się zakończy, niezależnie od wyniku, runner usuwa prywatny folder zadania z oboma plikami extravars (formularz z `keepExtravars` zachowuje widoczny, przeniesiony do `/tmp/ansibleforms-kept/`, czytelny tylko dla użytkownika runnera; nigdy ukryty), plik artefaktów w `/tmp`, plik dziennika zadania i osobny folder plików zadania. Zakończenie jest zapisywane raz: drugi zapisujący, np. kontroler oznaczający jako nieudane zadanie, które runner już zakończył, niczego nie zmienia.
 
-**Jeden proces na zadanie, a nie jeden kontener na zadanie.** AWX i AAP przy każdym zadaniu uruchamiają nowy pod lub kontener z obrazu execution environment. Runner Node niczego nie uruchamia: jego kontener już działa, a każde zadanie jest w nim procesem potomnym. Zadanie startuje bez pobierania obrazu i planowania poda, a AnsibleForms nie potrzebuje żadnych uprawnień do Twojego silnika kontenerów ani klastra. W zamian playbooki działające na jednym runnerze Node dzielą jego CPU, pamięć, `/tmp`, folder domowy i pythona: daj kontenerowi wystarczająco zasobów na `RTE_MAX_JOBS` playbooków z ich forkami. Aby zmienić to, czego może używać playbook, zmień obraz, a nie zadanie.
+**Jeden proces na zadanie, a nie jeden kontener na zadanie.** AWX i AAP przy każdym zadaniu uruchamiają nowy pod lub kontener z obrazu execution environment. Runner Node niczego nie uruchamia: jego kontener już działa, a każde zadanie jest w nim procesem potomnym. Zadanie startuje bez pobierania obrazu i planowania poda, a AnsibleForms nie potrzebuje żadnych uprawnień do twojego silnika kontenerów ani klastra. W zamian playbooki działające na jednym runnerze Node dzielą jego CPU, pamięć, `/tmp`, folder domowy i pythona: daj kontenerowi wystarczająco zasobów na `RTE_MAX_JOBS` playbooków z ich forkami. Aby zmienić to, czego może używać playbook, zmień obraz, a nie zadanie.
 
 ---
 
@@ -257,7 +272,7 @@ Albo dodaj te same dwa elementy ręcznie: poświadczenie w **Połączenia > Poś
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>
 
-Przestarzałe od wersji 7.3.0 i usunięte w 8.0.0. Runner uruchamia playbooki z własnego dysku, więc zamontuj na nim też trwały wolumen kontrolera (playbooki, repozytoria, przesłane pliki) i jego folder ssh. Przykład Docker, z kontrolerem osiągalnym jako `ansibleforms` w tej samej sieci:
+Przestarzałe od wersji 7.3.0 i do usunięcia w 8.0.0. Runner uruchamia playbooki z własnego dysku, więc zamontuj na nim też trwały wolumen kontrolera (playbooki, repozytoria, przesłane pliki) i jego folder ssh. Przykład Docker, z kontrolerem osiągalnym jako `ansibleforms` w tej samej sieci:
 
 ```bash
 docker run -d --name rte --network ansibleforms \
@@ -274,7 +289,7 @@ docker run -d --name rte --network ansibleforms \
 
 Trzymaj runner przychodzący poza siecią publiczną: jego gniazdo odpowiada każdemu, kto ma token. `docker stop` czeka tylko 10 sekund, zanim zabije kontener, więc daj runnerowi dłuższy limit czasu zatrzymania (`--stop-timeout` lub `stop_grace_period` w compose) albo obniż `RTE_DRAIN_SECONDS`. Kubernetes domyślnie czeka 30 sekund.
 
-[Instalator](../installation/installer.html) konfiguruje runner na osobnym serwerze, [Runner](runner/) z Docker lub Podman albo runner Node [bez kontenerów](../installation/native.html), i wypisuje odcisk, po którym należy go zatwierdzić. Aby ręcznie skonfigurować runner w innym centrum danych, postępuj zgodnie z [Inne centrum danych](another-datacenter.html).
+[Instalator](../installation/installer.html) konfiguruje runner na osobnym serwerze, [runner AnsibleForms](runner/) z Dockerem lub Podmanem albo runner Node [bez kontenerów](../installation/native.html), i wypisuje odcisk, po którym należy go zatwierdzić. Aby ręcznie skonfigurować runner w innym centrum danych, postępuj zgodnie z [Inne centrum danych](another-datacenter.html).
 
 ---
 

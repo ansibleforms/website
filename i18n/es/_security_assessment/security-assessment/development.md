@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Desarrollo seguro
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "Desarrollo seguro"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # Desarrollo seguro
@@ -43,13 +43,13 @@ Las comprobaciones que debe pasar un pull request:
 |---|---|
 | Client, Server | Los tests unitarios de la interfaz web y del servidor |
 | CodeQL | El análisis estático de GitHub del código JavaScript y TypeScript, en busca de inyección, cross-site scripting y otras debilidades |
-| Public schema is up to date | El esquema de base de datos que espera el código coincide con el que incluye |
+| Public schema is up to date | El esquema JSON publicado de los formularios, con el que los comprueban los editores, coincide con el que usa el servidor |
 | Title, Branch | El pull request sigue las reglas de nombres, así el registro de cambios se mantiene exacto |
 
-Otras dos se ejecutan en cada pull request e informan sobre él:
+Otras más se ejecutan en cada pull request e informan sobre él:
 
 * **Database** prueba el servidor en MySQL y MariaDB, y **Browser** maneja la interfaz en un navegador.
-* **Dependency review** bloquea una dependencia nueva con una vulnerabilidad conocida alta o crítica.
+* **Dependency review** falla ante una dependencia nueva con una vulnerabilidad conocida alta o crítica.
 
 ---
 
@@ -69,6 +69,7 @@ Una versión solo la construye y publica GitHub Actions, nunca la máquina de un
 
 * Una versión se corta desde `main` (o `release/6.x`), con un registro de cambios generado a partir de sus pull requests.
 * Las imágenes las construye el [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) y se suben al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, junto a [las imágenes del entorno de ejecución](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). El workflow y sus logs son públicos, así que cualquiera puede ver qué entró en una imagen.
+* Las imágenes de la última versión se vuelven a construir cada semana, con el mismo código y la misma imagen base, para incorporar las correcciones de seguridad de Debian.
 * Las imágenes de la aplicación y del entorno de ejecución se ejecutan como el usuario sin privilegios `node` (uid 1000), nunca como root.
 
 ---
@@ -83,4 +84,4 @@ Las correcciones de seguridad van a la versión más reciente de cada línea con
 | 6.5.x | Sí |
 | Anterior a 6.5 | No: la corrección es actualizar |
 
-La [guía de actualización](../upgrading/) explica cómo pasar a una versión más reciente, y [Actualizar a la v7](../upgrade-7.html) el paso desde 6.5.
+La [guía de actualización](../upgrading/) explica cómo pasar a una versión más reciente, y [Actualizar a la v7](../upgrade-7.html) el paso desde la 6.5.

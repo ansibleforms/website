@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Approval requests
-nav_order: 4
+nav_order: 3
 ---
 
 # Approval requests
@@ -93,7 +93,7 @@ A link looks like `https://af.example.com/jobs/42?decide=approve&round=89c3...`.
 
 ### What the links need
 
-The links are built from the app's own address, the **Public root URL** under **System > General**, on the **Server** tab (see [Behind a reverse proxy](../production/reverse-proxy.html)). Without it, the requests carry no buttons.
+The links are built from the app's own address, the **Public root URL** under **System > General**, on the **Server** tab (see [Behind a reverse proxy](../production/reverse-proxy.html)). Without it, no approval mail is sent, and the requests in Teams, Telegram and Slack carry no links. Only a [Slack app](../notification-channels/slack.html#voting-from-slack) keeps its Approve and Reject, which vote in Slack.
 
 ---
 

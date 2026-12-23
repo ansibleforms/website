@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ograniczenia
-parent: Serwer MCP
+title: "Ograniczenia"
+parent: "Serwer MCP"
 nav_order: 3
-translated_from: 871217e8a06e50d0541fc5be173c210e0d3b24d0
+translated_from: 5b58138e59cf3da21dc05824a78ba9147a0865ef
 ---
 
 # Ograniczenia
@@ -33,8 +33,7 @@ Wyrażenia po stronie serwera (bez `runLocal`) podlegają tym samym regułom [`E
 
 Niektórych formularzy i pól nie można jeszcze używać przez serwer MCP:
 
-- **Formularzy typu kreator** nie można jeszcze uruchamiać. Ich kroki można rozwiązywać przez `subform`.
 - **Pól plików** nie można wypełniać; formularz, którego pole pliku ma wartość, jest odrzucany.
 - **Wiersze list** (oraz pole `yaml` z podformularzem, które jest jednym takim wierszem): każdy wysłany wiersz, z wyjątkiem tego, który zawiera `deleteMarker` listy, jest rozwiązywany przez swój podformularz z wartościami formularza jako `__parent__`, a następnie walidowany. Dotyczy to też list zagnieżdżonych, w których `__parent__.__parent__` sięga formularza. Wysyłaj zwykłe wiersze, czyli surowe wartości pól podformularza. Błędne wiersze są wymieniane dla każdego pola listy w `rowErrors` (`vms[1].disks[0].size (missing)` w komunikacie). Przyjmowanych jest najwyżej 500 wierszy na wywołanie, łącznie na wszystkich poziomach.
 - Enum pozostawiony na `__auto__` nigdy nie jest wypełniany pierwszą opcją; wywołujący musi wybrać.
-- Każde żądanie MCP tworzy jeden wpis w dzienniku audytu (akcja „Żądanie MCP (agent AI)”); samo zadanie jest zapisywane pod użytkownikiem, jak każde inne uruchomienie.
+- Każde żądanie MCP tworzy jeden wpis w dzienniku audytu (akcja „Żądanie MCP (agent AI)”); samo zadanie jest zapisywane pod użytkownikiem, jak każde inne uruchomienie. Od wersji 7.6.0 narzędzie, które uruchamia, planuje, tworzy harmonogram, zapisuje lub usuwa, dodaje własny wpis, na przykład „Zadanie uruchomione (agent AI)”, z tym, co utworzyło lub dlaczego zostało odrzucone, nigdy z wartościami.

@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Microsoft 365
-parent: Notification channels
-nav_order: 1.5
+parent: Channels
+nav_order: 2
 ---
 
 # Microsoft 365

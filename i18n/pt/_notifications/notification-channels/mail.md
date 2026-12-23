@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Email
-parent: Canais de notificação
+title: "Email"
+parent: "Canais"
 nav_order: 1
-translated_from: 2fb38936c82366b19f36681671ff55d3e00213dc
+translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
 ---
 
 # Email
@@ -33,7 +33,7 @@ O endereço e a porta do servidor de email, se usa TLS, e a conta com que inicia
 
 Em **Ligações > Notificações**, **Adicionar canal de notificação**, dê-lhe um nome como `mail-ops`, e escolha o tipo **Email**. Seguem-se dois passos:
 
-- **Credenciais**: a **Credencial** que criou, a smtp, ou uma Microsoft Entra ID para enviar através do Microsoft 365. Com Entra ID aparece também **Enviar através de**; ver [Microsoft 365](microsoft-365.html).
+- **Credenciais**: a **Credencial** que criou, a smtp, ou uma Microsoft Entra ID para enviar através do Microsoft 365. Com Entra ID aparece também **Enviar através de**; consulte [Microsoft 365](microsoft-365.html).
 - **Remetente**: o **Remetente**, o endereço de onde os destinatários veem chegar o email, como `ansibleforms@example.com`.
 
 O primeiro canal de email torna-se o predefinido.
@@ -44,7 +44,7 @@ O primeiro canal de email torna-se o predefinido.
 
 Um só canal de email de cada vez é o predefinido, marcado com uma pílula **Predefinido** na lista. **Tornar predefinido** no menu de uma linha passa-o para outro canal, tal como o interruptor **Predefinido** no separador **Detalhes** da página de um canal.
 
-A partir da 7.6.0, a aplicação não envia email nenhum enquanto nenhum canal de email for o predefinido, ou enquanto o predefinido estiver desligado. Antes da 7.6.0, as definições de email ficavam na página de definições; a atualização transformou-as num canal de email predefinido chamado `default`, com uma nova credencial smtp `mail-login` para o seu acesso.
+A partir da 7.6.0, a aplicação não envia email nenhum enquanto nenhum canal de email for o predefinido, ou enquanto o predefinido estiver desligado; só um formulário que indique um canal de email próprio continua a enviar através desse. Antes da 7.6.0, as definições de email ficavam na página de definições; a atualização transformou-as num canal de email predefinido chamado `default`, com uma nova credencial smtp `mail-login` para o seu acesso.
 
 ---
 
@@ -56,7 +56,7 @@ Um canal criado antes de as credenciais guardarem um servidor mantém o seu pró
 
 ## O que envia
 
-Um pedido de aprovação é um email com o título e a mensagem do formulário e, a partir da 7.12.0, três botões: **Aprovar**, **Rejeitar** e **Abrir o job**. Aprovar e Rejeitar abrem a revisão da tarefa no AnsibleForms com essa escolha pronta; o aprovador ainda confirma lá. Uma notificação de tarefa é um email com o seu título, o seu texto e um botão para a tarefa. Sem um **URL raiz público** (**Sistema > Geral**, separador **Servidor**) os emails não têm botões, porque não há endereço para onde ligar.
+Um pedido de aprovação é um email com o título e a mensagem do formulário e, a partir da 7.12.0, três botões: **Aprovar**, **Rejeitar** e **Abrir o job**. Aprovar e Rejeitar abrem a revisão da tarefa no AnsibleForms com essa escolha pronta; o aprovador ainda confirma lá. Uma notificação de tarefa é um email com o seu título, o seu texto e um botão para a tarefa; quando uma tarefa termina, o texto é a saída da tarefa. Enquanto o **URL raiz público** (**Sistema > Geral**, separador **Servidor**) estiver vazio, nenhum dos dois é enviado e o registo di-lo, embora **Enviar teste** funcione.
 
 ---
 
@@ -73,7 +73,7 @@ controller_notifications:
     is_active: true          # o canal de email predefinido
 ```
 
-No [config seed](../seed/), a mesma entrada vai em `notifications:` (`notification_channels:` antes da 7.8.0, ainda lido mas obsoleto); as antigas chaves `mail_*` em `settings:` continuam a funcionar, mas também estão obsoletas. Ver [Como código](../notifications/as-code.html).
+No [config seed](../seed/), a mesma entrada vai em `notifications:` (`notification_channels:` antes da 7.8.0, ainda lido mas obsoleto); as antigas chaves `mail_*` em `settings:` continuam a funcionar, mas também estão obsoletas. Consulte [Como código](../notifications/as-code.html).
 
 ---
 

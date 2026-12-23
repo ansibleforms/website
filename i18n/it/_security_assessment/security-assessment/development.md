@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Sviluppo sicuro
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "Sviluppo sicuro"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # Sviluppo sicuro
@@ -43,13 +43,13 @@ I controlli che una pull request deve superare:
 |---|---|
 | Client, Server | I test unitari dell'interfaccia web e del server |
 | CodeQL | L'analisi statica di GitHub del codice JavaScript e TypeScript, per injection, cross-site scripting e altre debolezze |
-| Public schema is up to date | Lo schema di database che il codice si aspetta corrisponde a quello che distribuisce |
+| Public schema is up to date | Lo schema JSON pubblicato dei moduli, con cui gli editor li controllano, corrisponde a quello che usa il server |
 | Title, Branch | La pull request rispetta le regole di denominazione, così il changelog resta accurato |
 
-Altri due girano su ogni pull request e ne riportano l'esito:
+Altri girano su ogni pull request e ne riportano l'esito:
 
 * **Database** testa il server su MySQL e MariaDB, e **Browser** pilota l'interfaccia in un browser.
-* **Dependency review** blocca una nuova dipendenza con una vulnerabilità nota di gravità alta o critica.
+* **Dependency review** fallisce per una nuova dipendenza con una vulnerabilità nota di gravità alta o critica.
 
 ---
 
@@ -69,6 +69,7 @@ Una release viene costruita e pubblicata solo da GitHub Actions, mai dal compute
 
 * Una release viene creata da `main` (o da `release/6.x`), con un changelog costruito dalle sue pull request.
 * Le immagini vengono costruite dal [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) e inviate al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, con accanto [le immagini dell'ambiente di esecuzione](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Il workflow e i suoi log sono pubblici, così chiunque può vedere cosa è entrato in un'immagine.
+* Le immagini dell'ultima release vengono ricostruite ogni settimana, dallo stesso codice e dalla stessa immagine base, per includere le correzioni di sicurezza di Debian.
 * Le immagini dell'applicazione e dell'ambiente di esecuzione girano con l'utente non privilegiato `node` (uid 1000), mai come root.
 
 ---

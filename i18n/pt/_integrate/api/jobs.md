@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Tarefas
-parent: API REST
+title: "Tarefas"
+parent: "API REST"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # Tarefas
@@ -41,8 +41,9 @@ O pedido aceita estas propriedades:
 |---|---|
 | `formName` | O nome do formulário a lançar. Obrigatório. |
 | `extravars` | As variáveis extra da tarefa. `payload` é aceite como outro nome para ela. |
-| `rawFormData` | Os valores dos campos do formulário, tal como o navegador os guarda. A [validação do lançamento](../launch-validation/) verifica-os e constrói as extravars a partir deles. |
+| `rawFormData` | Os valores dos campos do formulário, tal como o navegador os guarda. A [validação no lançamento](../launch-validation/) verifica-os e constrói as extravars a partir deles. |
 | `credentials` | Credenciais a passar à tarefa, pelo nome. |
+| `storedJobId` | A partir da 7.7.0, o ID da [tarefa guardada](../jobs/stored-jobs.html) de onde vieram os valores, o que conta como uma utilização dela. Os próprios valores continuam a ir no pedido. |
 | `files` | Os carregamentos dos campos de ficheiro do formulário (consulte [Carregamento de ficheiros](../launch-validation/file-uploads.html)). |
 
 A resposta contém o ID da nova tarefa:
@@ -89,6 +90,8 @@ A tarefa contém o seu `status`, as suas `extravars` (também como `payload`, o 
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+A partir da 7.10.0, `?output=false` deixa a saída de fora, para um script que só espera pelo estado.
+
 O seu `status` é `running` enquanto está em execução, `approve` enquanto aguarda uma aprovação, e `paused` enquanto está [em pausa](#pause-and-resume).
 
 Uma tarefa termina com um destes:
@@ -97,8 +100,8 @@ Uma tarefa termina com um destes:
 |---|---|
 | `success` | A tarefa terminou sem erros |
 | `failed` | A tarefa falhou |
-| `warning` | Uma tarefa multistep terminou, mas um passo com `continue` definido falhou pelo caminho |
-| `aborted` | A tarefa foi abortada |
+| `warning` | O playbook terminou mas [precisa de atenção](../jobs/statuses.html#a-job-that-needs-attention) (a partir da 7.8.0, com o motivo em `status_message`), ou uma tarefa multistep terminou, mas um passo com `continue` definido falhou pelo caminho |
+| `aborted` | A tarefa foi interrompida |
 | `rejected` | A aprovação foi recusada, por isso o que estava à espera dela não foi executado |
 | `abandoned` | O processo que acompanhava a tarefa parou (um reinício, um contentor substituído) e a tarefa foi abandonada |
 
@@ -113,7 +116,7 @@ A partir da 7.10.0 a tarefa contém também a sua pausa, que a página da tarefa
 | `paused_at` | Quando a tarefa alcançou a sua pausa, `null` depois de retomada |
 | `paused_seconds` | Os segundos das suas pausas anteriores, que a sua duração deixa de fora |
 | `ran_before_pause` | Os segundos que correu até à sua pausa, `null` enquanto `paused_at` o for |
-| `resume_refused` | Só numa tarefa `paused`: porque não pode continuar (resta apenas abortar), ou `null` quando pode |
+| `resume_refused` | Só numa tarefa `paused`: porque não pode continuar (resta apenas interromper), ou `null` quando pode |
 
 Um registo da lista de tarefas contém também `paused_at`, `paused_seconds` e `ran_before_pause`.
 
@@ -128,14 +131,16 @@ Um registo da lista de tarefas contém também `paused_at`, `paused_seconds` e `
 | `records` | Quantas tarefas, no máximo. A predefinição é [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), e 5000 no máximo, a menos que `JOBS_LIST_SIZE` seja maior. |
 | `user`, `user_type` | Apenas as tarefas deste utilizador. `user_type` é `local` quando omitido (`ldap`, `azuread`, `oidc` para os outros). |
 | `runner` | Apenas as tarefas executadas neste runner |
+| `stored_job` | Só as tarefas lançadas a partir da tarefa guardada com este ID (a partir da 7.7.0) |
+| `schedule` | Só as tarefas iniciadas pelo agendamento com este ID (a partir da 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Um utilizador vê as suas próprias tarefas e as tarefas que aguardam uma aprovação que uma das suas funções pode dar. Um administrador, ou uma função com a opção `showAllJobLogs` ou `manageAllJobs`, vê todas as tarefas. Um registo contém o resumo da tarefa (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leia a própria tarefa para obter as suas extravars e a sua saída.
+Um utilizador vê as suas próprias tarefas e as tarefas que aguardam uma aprovação que ele pode dar. Um administrador, ou uma função com a opção `showAllJobLogs` ou `manageAllJobs`, vê todas as tarefas. Um registo contém o resumo da tarefa (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leia a própria tarefa para obter as suas extravars e a sua saída.
 
-`GET /api/v2/job/approvals` responde com um número: quantas tarefas aguardam uma aprovação que o utilizador pode dar. A partir da 7.12.0 `GET /api/v2/job/paused` também responde com um número: quantas tarefas em pausa o utilizador vê em **Tarefas > Em pausa**.
+`GET /api/v2/job/approvals` responde com um número: quantas tarefas aguardam uma aprovação que o utilizador pode dar e em que ainda não votou. A partir da 7.12.0 `GET /api/v2/job/paused` também responde com um número: quantas tarefas em pausa o utilizador vê em **Tarefas > Em pausa**.
 
 ---
 
@@ -149,6 +154,7 @@ Estes endpoints leem mais informação de uma tarefa:
 | `GET /api/v2/job/{id}/events` | Os eventos estruturados de uma tarefa de playbook (a partir da 7.3.0, para um playbook num runner AnsibleForms da 7.3.0 ou posterior): cada play, tarefa, resultado por host e o recap, com o seu `order`, `type`, `play`, `task`, `host`, `duration` e `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Um desses eventos com o seu `result` completo, tal como a janela **Resultado da tarefa** o mostra; `400` quando `order` não é um número inteiro, `404` quando a tarefa não tem esse evento |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Um nó de uma tarefa de workflow: `{ "node", "job", "extravars", "artifacts" }`, em que `job` é o ID da tarefa própria do nó, ou `null` quando o nó não foi executado. |
+| `GET /api/v2/job/{id}/votes` | A partir da 7.12.0, os votos nas aprovações da tarefa, do mais antigo ao mais recente: `user`, `user_type`, `vote` (`approve` ou `reject`), `comment`, `created_at` e o `title` da aprovação |
 | `GET /api/v2/job/{id}/relaunch-options` | A partir da 7.7.0, o que um relançamento pode ser além do completo: `{ "failedHosts", "fromFailedNode" }` (ver abaixo); `403` para um utilizador que não pode relançar a tarefa |
 
 ---
@@ -160,10 +166,10 @@ Estes endpoints atuam sobre uma tarefa existente:
 | Chamada | Ação |
 |---|---|
 | `POST /api/v2/job/{id}/abort` | Abortar uma tarefa em execução ou em pausa |
-| `POST /api/v2/job/{id}/pause` | Pausar uma tarefa de playbook ou de workflow em execução após o seu passo atual (ver [Pausar e retomar](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/pause` | Pausar uma tarefa de playbook ou de workflow em execução após o seu passo atual (consulte [Pausar e retomar](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Retomar uma tarefa em pausa, ou retirar uma pausa ainda não alcançada |
 | `POST /api/v2/job/{id}/relaunch` | Relançar uma tarefa, tal como foi executada ou com alterações (consulte [Relançar](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Aprovar uma tarefa que aguarda aprovação; a sua própria tarefa responde `403`, a menos que a sua aprovação defina `allowSelf: true` ou que seja administrador |
+| `POST /api/v2/job/{id}/approve` | Aprovar uma tarefa que aguarda aprovação (consulte [Aprovar e rejeitar](#approve-and-reject)); a sua própria tarefa responde `403`, a menos que a sua aprovação defina `allowSelf: true` ou que seja administrador |
 | `POST /api/v2/job/{id}/reject` | Rejeitar uma tarefa que aguarda aprovação |
 | `GET /api/v2/job/{id}/download` | Descarregar a saída da tarefa |
 | `DELETE /api/v2/job/{id}` | Eliminar uma tarefa |
@@ -174,7 +180,24 @@ Abortar, aprovar, rejeitar e eliminar respondem com uma mensagem, e um relançam
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Adicione `?verbose=true` a um relançamento para executar a nova tarefa em modo detalhado, com a opção de função `allowVerboseMode`. Uma tarefa que esteja no estado errado para a ação, por exemplo abortar uma tarefa que já terminou, responde `409`.
+Adicione `?verbose=true` a um relançamento para executar a nova tarefa em modo detalhado, com a opção de função `allowVerboseMode`. Uma tarefa que esteja no estado errado para a ação, por exemplo interromper uma tarefa que já terminou, responde `409`.
+
+### Aprovar e rejeitar
+
+A partir da 7.12.0, ambas as chamadas aceitam um corpo opcional, com um comentário e, para um [delegado](../profile/approvals/delegating.html) de vários utilizadores, por quem é o voto:
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+Uma aprovação pode não bastar. Enquanto a tarefa continuar à espera, a resposta contém `"waiting": true`:
+
+| A aprovação | A resposta contém também |
+|---|---|
+| Precisa de mais aprovadores | `approvals`, quantos aprovaram, e `required`, quantos têm de aprovar |
+| Tem uma etapa seguinte | `stage`, o número da etapa que começa, e `stages`, quantas existem |
+
+Um segundo voto na mesma aprovação recebe `409`, e um utilizador que não é aprovador da etapa atual recebe `403`.
 
 ### Relançar parte de uma tarefa
 
@@ -182,8 +205,8 @@ A partir da 7.7.0, o corpo de um relançamento pode pedir só parte da tarefa, c
 
 | Corpo | A nova tarefa |
 |---|---|
-| `{ "failedHostsOnly": true }` | Corre só nos hosts em que a tarefa falhou, como faz **Nos hosts com falha** (ver [Relançar nos hosts com falha](../jobs/actions.html#relaunch-on-the-failed-hosts)) |
-| `{ "fromFailedNode": true }` | Relança uma tarefa de workflow que falhou a partir do seu nó com falha (ver [Relançar a partir do nó com falha](../workflows/running.html#relaunch-from-the-failed-node)) |
+| `{ "failedHostsOnly": true }` | Corre só nos hosts em que a tarefa falhou, como faz **Nos hosts com falha** (consulte [Relançar nos hosts com falha](../jobs/actions.html#relaunch-on-the-failed-hosts)) |
+| `{ "fromFailedNode": true }` | Relança uma tarefa de workflow que falhou a partir do seu nó com falha (consulte [Relançar a partir do nó com falha](../workflows/running.html#relaunch-from-the-failed-node)) |
 
 Qualquer das flags vai com ou sem `values`. Uma nova execução nos hosts com falha responde também com os hosts:
 
@@ -203,7 +226,7 @@ Para saber de antemão que flag uma tarefa aceita, `GET /api/v2/job/{id}/relaunc
 
 ### Pausar e retomar
 
-A partir da 7.10.0 duas chamadas sem corpo seguram uma tarefa entre dois passos e deixam-na continuar (ver [Pausar tarefas](../jobs/pausing.html)):
+A partir da 7.10.0 duas chamadas sem corpo seguram uma tarefa entre dois passos e deixam-na continuar (consulte [Pausar tarefas](../jobs/pausing.html)):
 
 ```bash
 curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
@@ -216,7 +239,7 @@ Uma pausa responde assim que é pedida: a tarefa termina a sua tarefa Ansible (u
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Ambas exigem os mesmos direitos que abortar: o dono da tarefa, um administrador, ou uma função com `manageAllJobs`, não só `showAllJobLogs`.
+Ambas exigem os mesmos direitos que interromper: o dono da tarefa, um administrador, ou uma função com `manageAllJobs`, não só `showAllJobLogs`.
 
 Recusam com estas respostas:
 
@@ -225,6 +248,6 @@ Recusam com estas respostas:
 | `403` | A tarefa é de outro utilizador, e não é administrador nem tem `manageAllJobs` |
 | `404` | Nenhuma tarefa tem este ID |
 | `409` numa pausa | A tarefa não pode ser pausada, não está em execução, ou já foi pedida uma pausa ou um aborto |
-| `409` num resume | A tarefa não está em pausa, ou não pode continuar: a mensagem diz porquê, e resta apenas abortar |
+| `409` num resume | A tarefa não está em pausa, ou não pode continuar: a mensagem diz porquê, e resta apenas interromper |
 
 Só um playbook num runner do AnsibleForms e uma tarefa de workflow própria podem ser pausados. Uma tarefa de AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins, um multistep e um workflow aninhado noutro respondem `409`: aborte-os em vez disso.

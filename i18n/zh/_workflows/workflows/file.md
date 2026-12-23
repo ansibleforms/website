@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 工作流文件
+title: "工作流文件"
 nav_order: 2
-translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
+translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
 ---
 
 # 工作流文件
@@ -23,7 +23,7 @@ translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
 - **本地文件夹**是 [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH) ，默认为持久化文件夹下的 `workflows` 。
 - 开启了**用于工作流?** 的**仓库**会被整体读取，因此其工作流文件可以放在任意文件夹中。设计器会把它们保存回该仓库，**推送**则把它们发送到远程仓库。
 
-每个包含 `controller_workflows` 或 `workflow_job_templates` 的 YAML 文件都会被读取，最深可达六层文件夹，并且一个文件可以包含多个工作流。表单通过 `name` 引用工作流，因此请保持名称唯一：当两个工作流同名时，运行它的作业会失败，并提示您重命名其中一个。
+每个包含 `controller_workflows` 或 `workflow_job_templates` 的 YAML 文件都会被读取，最深可达六层文件夹，并且一个文件可以包含多个工作流。每个文件只能使用这两个键中的一个：同时包含两者的文件不会被读取。表单通过 `name` 引用工作流，因此请保持名称唯一：当两个工作流同名时，运行它的作业会失败，并提示您重命名其中一个。
 
 ---
 
@@ -99,9 +99,44 @@ controller_workflows:
 | `related.success_nodes` | 当该节点成功时运行的节点 |
 | `related.failure_nodes` | 当该节点失败时运行的节点 |
 | `related.always_nodes` | 当该节点结束时运行的节点，无论成功与否 |
+| `related.condition_nodes` | 当此节点传出的值匹配时运行的节点：参见[条件连接](#conditional-links) |
 | `all_parents_must_converge` | `true` ：节点等待所有指向它的连接都触发，而不只是其中一个 |
 
 连接必须向前：连接形成循环的工作流不会运行。
+
+### 条件连接
+
+从 7.12.0 起，连接还可以取决于其节点用 `set_stats` 传出的内容，与 Ascender 的条件连接相同：
+
+```yaml
+- identifier: build
+  unified_job_template:
+    name: build.yaml
+    type: job_template
+  related:
+    condition_nodes:
+      - identifier: deploy-prod      # 当 build 传出 target_env: prod 时运行
+        trigger: success
+        artifact_key: target_env
+        operator: eq
+        expected_value: prod
+      - identifier: deploy-test      # 当它传出其他值时运行
+        artifact_key: target_env
+        operator: ne
+        expected_value: prod
+```
+
+每个条目指定它通向的节点及其条件：
+
+| 键 | 含义 |
+|---|---|
+| `identifier` | 连接通向的节点；一个节点到另一个节点最多只能有一个连接，无论是否带条件 |
+| `trigger` | 它等待的结果：`success`（默认）、`failure` 或 `always` |
+| `artifact_key` | 节点传出的键，必填。未传出的键永远不匹配，对 `ne` 也是如此 |
+| `operator` | `eq`，等于（默认），或 `ne`，不等于 |
+| `expected_value` | 值，首先按 JSON 读取，因此 `true`、`3` 或 `["a"]` 会连同类型一起匹配，否则按文本比较 |
+
+条件不满足的连接会在输出中其节点的下方说明原因，例如 `skipping: [deploy-prod] target_env ≠ prod`。没有任何连接到达的节点不会运行。
 
 ---
 
@@ -116,7 +151,16 @@ controller_workflows:
 | `workflow_approval_template` | 审批：工作流作业会等待，直到有人批准或拒绝 |
 | `project` | 拉取它所指定的仓库（即 AWX 的项目更新） |
 
-审批节点的 `unified_job_template.timeout` 以秒为单位。超时仍无人回应时，节点失败； `0` 或不设超时则无论多久都会等待回应。被拒绝的审批会使节点失败，工作流随后沿着其连接继续执行。
+审批节点在其 `unified_job_template` 下还可以使用几个键：
+
+| 键 | 含义 |
+|---|---|
+| `description` | 审批的消息 |
+| `timeout` | 等待多长时间，以秒为单位；`0` 或未设置时：使用表单审批的 `timeout`，如果也没有，则一直等待 |
+| `required_approvals` | 必须有多少个不同的用户批准（从 7.12.0 起）；未设置时：使用表单审批的 `required`，否则为一个 |
+| `on_timeout` | 超时后的处理（从 7.12.0 起）：`approve`，或 `deny`，后者会使节点失败；未设置时：使用表单审批的 `onTimeout` |
+
+一次拒绝就会使节点失败，工作流沿其连接继续。当表单的审批有阶段时，由阶段而不是这些键决定（参见[审批](running.html#approvals)）。
 
 ---
 
@@ -148,7 +192,7 @@ controller_workflows:
 |---|---|
 | `runner` | 在 `job_template` 节点上，运行该运行器的模板或作业，而不是设计器中的 playbook：AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。AnsibleForms 运行器则在该处运行节点的 playbook。一个工作流可以混用它们。 |
 | `playbook_repository` | 在 playbook 节点上，运行其 playbook 的仓库（从其根目录），与表单的 `playbookRepository` 相同（自 7.8.0 起）：节点的 playbook 随后从该根目录命名（`playbooks/site.yml`）。`__self__` 是工作流文件所在的仓库。参见[采用 Ansible 自己布局的仓库](../repositories/ansible-layout.html) |
-| `if_extra_var` | 只有当此 extra var 为 `true` 时节点才运行，与多步骤表单步骤的 `ifExtraVar` 相同。条件不满足时，节点被跳过，其后的内容按成功后的情况运行。不适用于审批节点，审批节点始终运行。 |
+| `if_extra_var` | 只有当作业的此 extra var（例如某个表单字段）为 `true` 时节点才运行，与多步骤表单步骤的 `ifExtraVar` 相同。条件不满足时，节点被跳过，其后的内容按成功后的情况运行。不适用于审批节点，审批节点始终运行。 |
 | `extra_vars_key` | 节点只收到 extra vars 中的这个键，并复制进用户信息，与多步骤表单步骤的 `key` 相同 |
 
 在模板运行器上， `unified_job_template.name` 是要运行的模板或作业，节点的 `limit` 、 `job_tags` 、检查模式和差异模式会像该运行器类型的表单那样传递。大于 `0` 的 `verbosity` 会开启表单的 `verbose` ，而 `skip_tags` 不会传递。只有 AWX 运行器（AWX、AAP 或 Ascender）会收到节点的清单，并把凭据作为其 AWX 凭据；Semaphore、Rundeck 和 Jenkins 则把凭据作为表单的 `credentials` 收到。

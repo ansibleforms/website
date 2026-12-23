@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Einschalten
-parent: Start-Validierung
+title: "Einschalten"
+parent: "Start-Validierung"
 nav_order: 1
 translated_from: e4bc6c9d0710c98a7e8e9382e2983463b20a915b
 ---

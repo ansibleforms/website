@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Typy formularzy"
-nav_order: 3
+title: "Pliki formularzy"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Typy formularzy
+# Pliki formularzy
 {: .no_toc }
 
 Definiowanie formularzy, które wypełniają twoi użytkownicy
@@ -72,12 +72,14 @@ Nazwę formularza można zdefiniować więcej niż raz, gdy każda kopia jest dl
 # najpierw : wersje przed 7.9 wczytują tę kopię i pomijają drugą
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 i nowsze : ta kopia
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -94,7 +96,7 @@ Typ formularza decyduje o rodzaju [runnera](../runners.html), na którym działa
 
 - `runner: <name>` w formularzu wybiera runner tego typu po nazwie; bez tego zadanie działa na domyślnym runnerze danego typu.
 - Runner wyłączony w **Połączenia > Runnery** powoduje błąd zadania, niezależnie od tego, czy formularz go wskazuje, czy jest on domyślny. Zadanie nigdy nie przechodzi na inny runner.
-- Gdy jedna z [ról](../repositories/roles.html#role-fields) użytkownika ma listę `runners`, zadanie może działać tylko na runnerze wymienionym przez taką rolę, w przeciwnym razie zostaje odrzucone. Role bez tej listy go nie ograniczają, a administrator nigdy nie jest ograniczony.
+- Gdy jedna z [ról](../repositories/roles/fields.html) użytkownika ma listę `runners`, zadanie może działać tylko na runnerze wymienionym przez taką rolę, w przeciwnym razie zostaje odrzucone. Role bez tej listy go nie ograniczają, a administrator nigdy nie jest ograniczony.
 
 ---
 
@@ -104,16 +106,12 @@ Na kolejnych stronach szczegółowo opisano właściwości formularzy:
 
 | Strona | Czego dotyczy |
 |---|---|
-| [Wspólne właściwości](common.html) | Właściwości dotyczące wszystkich typów formularzy (`name`, `description`, `help`, `type`, `fields`) |
-| [Formularze Ansible](ansible.html) | Właściwości specyficzne dla `type: ansible` |
-| [Formularze AWX](awx.html) | Właściwości specyficzne dla `type: awx` |
-| [Formularze Semaphore](semaphore.html) | Właściwości specyficzne dla `type: semaphore`, który uruchamia szablon Semaphore |
-| [Formularze Rundeck](rundeck.html) | Właściwości specyficzne dla `type: rundeck`, który uruchamia zadanie Rundeck |
-| [Formularze Jenkins](jenkins.html) | Właściwości specyficzne dla `type: jenkins`, który buduje zadanie Jenkins |
-| [Formularze wieloetapowe](multistep.html) | Właściwości specyficzne dla `type: multistep`, przestarzałego na rzecz `workflow` |
-| [Formularze workflow](workflow.html) | Właściwości specyficzne dla `type: workflow`, który uruchamia [workflow](../workflows/) |
+| [Typy formularzy](../form-types.html) | Właściwości każdego typu formularza, od playbooków Ansible po workflow |
+| [Wspólne właściwości](common.html) | Właściwości dotyczące wszystkich typów formularzy (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Kategorie](../repositories/categories.html) | Grupowanie formularzy na stronie Formularze |
+| [Stałe](../repositories/constants.html) | Wartości, których może użyć każdy formularz |
 | [Kreator](wizard.html) | Podział danych formularza na kilka stron (działa z każdym wykonywalnym typem formularza) |
 | [Podformularz](subform.html) | Podformularze używają tylko wspólnych właściwości |
 | [Punkty zatwierdzenia](approval.html) | Wstrzymanie zadania do czasu zatwierdzenia (`approval`) |
 | [Powiadomienia](../notifications/jobs.html) | Wysyłanie e-maili i wiadomości na kanały przy stanie zadania lub zdarzeniach (`notifications`), w sekcji Powiadomienia |
-| [Akcje stanu zadania](job-status-action.html) | Działania na formularzu, gdy zadanie zmienia stan (`onSubmit`, `onSuccess`, ...) |
+| [Akcje statusu zadania](job-status-action.html) | Działania na formularzu, gdy zadanie zmienia stan (`onSubmit`, `onSuccess`, ...) |

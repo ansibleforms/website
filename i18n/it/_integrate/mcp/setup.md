@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Configurazione
-parent: Server MCP
+title: "Configurazione"
+parent: "Server MCP"
 nav_order: 1
-translated_from: 33a77336b045c6584e6ab44a92376674eb923b8a
+translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
 ---
 
 # Configurazione
@@ -46,7 +46,7 @@ Entrambi sono disattivati per impostazione predefinita: gli agenti vedono ogni m
 
 **Impostazioni > Connessioni > MCP** contiene le impostazioni del server MCP in due schede.
 
-- **Generale** ha i tre interruttori, `ENABLE_MCP`, `MCP_READ_ONLY` e `MCP_CHAT_FORMS_ONLY`, salvati con **Salva**. Gli altri due si possono modificare solo mentre il server MCP è attivo.
+- **Generale** ha i tre interruttori, `ENABLE_MCP`, `MCP_READ_ONLY` e `MCP_CHAT_FORMS_ONLY`, salvati con **Salva**. Gli altri due si possono modificare solo mentre il server MCP è attivo. Un interruttore impostato dal [config seed](../seed/) qui è in sola lettura.
 - **Configurazione del client** mostra l'**Endpoint**, con un pulsante per copiarlo, e una configurazione pronta per **Claude Code** (`.mcp.json`, o un comando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, che chiede il token al primo avvio del server) e **Codex** (`~/.codex/config.toml`, con il token nella variabile d'ambiente `ANSIBLEFORMS_TOKEN`). Ognuna ha il suo pulsante di copia; sostituisci `<your-token>` con un tuo token, creato con il link **Crea un token**.
 
 L'endpoint è costruito dall'URL dell'app (**Impostazioni > URL**) quando è impostato, altrimenti dall'indirizzo del browser.
@@ -55,7 +55,7 @@ L'endpoint è costruito dall'URL dell'app (**Impostazioni > URL**) quando è imp
 
 ## Autenticazione
 
-Ogni richiesta ha bisogno di un access token di AnsibleForms:
+Ogni richiesta ha bisogno di un token di accesso di AnsibleForms:
 
 ```
 Authorization: Bearer <token>
@@ -63,9 +63,9 @@ Authorization: Bearer <token>
 
 Ottienine uno nel modo abituale (`POST /api/v2/auth/login`, o i flussi OIDC / Entra ID) e rinnovalo con `POST /api/v2/token`. Non c'è di proposito **nessuno strumento di login**: una password passata come argomento di uno strumento finirebbe nel contesto del modello linguistico e nella sua cronologia di chat.
 
-Anche i ruoli dell'utente devono consentire il server MCP, tramite l'[opzione di ruolo](../repositories/roles.html#role-options) `allowMcp`. Quando nessun ruolo dell'utente la imposta, segue `allowChat`, che è attiva per impostazione predefinita. Un utente a cui è negato riceve `403` su ogni richiesta.
+Anche i ruoli dell'utente devono consentire il server MCP, tramite l'[opzione di ruolo](../repositories/role-options.html) `allowMcp`. Quando nessun ruolo dell'utente la imposta, segue `allowChat`, che è attiva per impostazione predefinita. Un utente a cui è negato riceve `403` su ogni richiesta.
 
-- **Un backend di chat** fa accedere l'utente da sé, conserva il refresh token e passa l'access token a ogni chiamata MCP.
+- **Un backend di chat** fa accedere l'utente da sé, conserva il refresh token e passa il token di accesso a ogni chiamata MCP.
 - **Un client IDE** ha bisogno di un token che duri abbastanza da poter essere configurato una sola volta. Con un ruolo che ha l'opzione `allowApiTokens`, creane uno in [Profilo > Token API](../profile/api-token.html), o accedi con `?expiryDays=<n>` nell'URL di login per un token valido quel numero di giorni.
 
 Per collegare un agente di programmazione con un token del genere:

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Akcje stanu zadania
-parent: "Typy formularzy"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "Akcje statusu zadania"
+parent: "Pliki formularzy"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # Akcje stanu zadania
@@ -29,6 +29,8 @@ Dostępne są następujące hooki:
 - `onFinish` - wywoływany, gdy zadanie się kończy, niezależnie od jego stanu
 - `onAbort` - wywoływany, gdy zadanie zostaje przerwane
 
+Zadanie, które kończy się statusem `warning` lub `rejected`, wyzwala tylko `onFinish`.
+
 ---
 
 ## Atrybuty
@@ -48,10 +50,10 @@ Atrybuty akcji stanu zadania:
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / wymagane</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / unikalne</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ Przykładowe akcje stanu zadania w YAML:
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}Definicja w YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

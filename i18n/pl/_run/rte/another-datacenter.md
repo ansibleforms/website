@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Inne centrum danych
-parent: Runner AnsibleForms
+title: "Inne centrum danych"
+parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # Runner w innym centrum danych
@@ -365,9 +365,9 @@ Z tokenem dołączenia runner jest zatwierdzany od razu, a jego opis wskazuje to
 Wpis runnera w **Połączenia > Runnery** pokazuje, czy jest połączony i w jakich obrazach działają jego zadania:
 
 1. **Połączenia > Runnery** wyświetla runner `rte-dc2`, typ AnsibleForms. Włącz **Kolumny > Połączenie**, aby zobaczyć na liście **Połączony**
-2. Otwórz go. Jego karta **Ustawienia** pokazuje **Tryb** Wychodzący i plakietkę **Połączenie** z **Połączony**; po najechaniu pokazuje węzeł kontrolera, który trzyma gniazdo, wydanie runnera i ile jego zadań działa
-3. Na tej samej karcie **Obraz domyślny** pozostaje na **Własny obraz (RTE_IMAGE)** albo wskazuje inny obraz dla zadań tego runnera
-4. Kliknij **Testuj połączenie**: pokazuje **Połączenie z runnerem działa poprawnie**. Niczego nie wywołuje: odczytuje, który węzeł kontrolera trzyma gniazdo runnera (`runner_leases`), i sprawdza kontrakt, którym runner mówił przy połączeniu
+2. Otwórz go. Jego karta **Szczegóły** pokazuje **Tryb** Wychodzący i plakietkę **Połączenie** z **Połączony**; po najechaniu pokazuje węzeł kontrolera, który trzyma gniazdo, wydanie runnera i ile jego zadań działa
+3. Na jego karcie **Ustawienia** **Obraz domyślny** pozostaje na **Własny obraz (RTE_IMAGE)** albo wskazuje inny obraz dla zadań tego runnera
+4. Kliknij **Testuj połączenie**: pokazuje **Połączenie z runnerem działa poprawnie**, z wydaniem runnera i węzłem kontrolera. Niczego nie wywołuje: odczytuje, który węzeł kontrolera trzyma gniazdo runnera (`runner_leases`), i sprawdza kontrakt, którym runner mówił przy połączeniu
 5. Nadaj mu opis, np. *Centrum danych 2*
 6. Zostaw **Domyślne** na runnerze centrum danych 1, chyba że każdy formularz playbooka bez `runner:` ma działać w centrum danych 2
 
@@ -419,7 +419,7 @@ runner: rte-dc2
 executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
-Domyślny runner i pozostałe typy runnerów opisuje strona [Runnery](../runners.html).
+Domyślny runner i pozostałe typy runnerów opisuje strona [runnery](../runners.html).
 
 ---
 

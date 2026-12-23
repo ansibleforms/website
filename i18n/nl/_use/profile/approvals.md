@@ -1,96 +1,58 @@
 ---
 layout: default
-title: Goedkeuringen
-parent: Je profiel
-nav_order: 6
-translated_from: ee21a50a3e8e328c74d2ed11236047ca0b9ab300
+title: "Goedkeuringen"
+nav_order: 5
+has_children: true
+has_toc: false
+translated_from: ba18c917823bc7a7112f5147e4a48d3883fd4a74
 ---
 
 # Goedkeuringen
 {: .no_toc }
 
-Je goedkeuringen naar een gebruiker, groep of rol als je weg bent
+Keur de jobs die op je wachten goed of wijs ze af, en draag je goedkeuringen over als je weg bent
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+Voor iedereen die jobs goedkeurt: wat er op je wacht, en wie antwoordt als je weg bent.
 
 ---
 
-## Wat een delegatie doet
+## Hoe goedkeuringen werken
 
-Vanaf 7.12.0 geeft een delegatie je goedkeuringen een tijdje aan iemand anders, voor een vakantie bijvoorbeeld. Ze gaat naar een van drie:
+Een formulier kan om een goedkeuring vragen voordat het draait, of tussen twee van zijn stappen. De job ervan wacht dan tot de mensen die het formulier noemt, hebben geantwoord, en gaat met hun antwoord verder of eindigt.
 
-- **Een gebruiker**: die gebruiker stemt voor jou.
-- **Een groep**: elk lid van de groep stemt voor jou.
-- **Een rol**: iedereen met de rol stemt voor jou.
+Je kunt in de app antwoorden, of beginnen vanuit een bericht: vanaf 7.12.0 heeft een verzoek in Slack, Microsoft Teams, Telegram of je mail **Goedkeuren** en **Afwijzen**. Met een [Slack-app](../notification-channels/slack.html#voting-from-slack) stem je in Slack zelf; de andere openen de job in AnsibleForms, waar je bevestigt (zie [Waar je kunt antwoorden](approvals/answering.html#where-you-can-answer)).
 
-Van de eerste tot de laatste dag, beide inbegrepen, in de tijdzone van de app (**Instellingen > Uiterlijk > Standaardwaarden**), keurt je gedelegeerde voor jou goed of af in elke goedkeuringsfase die jou noemt: via een van je rollen, een van je groepen of je gebruiker. Zie [Delegatie](../forms/approval.html#delegation) op de pagina van de goedkeuring.
-
-- Een groep of rol wordt bij het stemmen gecontroleerd: wie er dan in zit, mag voor jou stemmen.
-- Je telt één keer mee in het quorum van de fase, wie er ook voor jou stemt.
-- De stemmen van de job zeggen wie stemde en voor wie: `approved by john, for ldap/maria`.
-- Via een groep of rol zeggen ze ook welke: `approved by john (ldap/DBAs), for ldap/maria`.
-- Je gedelegeerde stemt nooit voor jou op een job die je zelf startte, tenzij de goedkeuring `allowSelf` zet.
-- Je gedelegeerde kan niet doorgeven wat jij delegeerde, en een delegatie doet niets zolang een van jullie geblokkeerd is.
-- Je groepen zijn die van je laatste aanmelding: een directorygebruiker die zich nooit aanmeldde, heeft er nog geen.
+Als je weg bent, laat een delegatie iemand anders voor je antwoorden. Hoe een formulier om een goedkeuring vraagt, staat op [Goedkeuringspunten](../forms/approval.html), voor wie de formulieren bouwt.
 
 ---
 
-## De weergave
+## Wat een goedkeuring kan
 
-Vanaf 7.12.0 heeft **Profiel > Goedkeuringen** twee tabbladen, elk een tabel met het aantal naast de naam:
+Release 7.12.0 bracht dit allemaal. Het formulier bepaalt de goedkeurders, de fasen en de tijdslimiet; de rest is er voor elke goedkeuring:
 
-- **Mijn delegaties** (`/profile/approvals`): de delegaties die je gaf, met **Gedelegeerd aan**, de eerste en laatste dag en een opmerking.
-- **Aan mij gedelegeerd** (`/profile/approvals/to-me`): de delegaties die jou bereiken, met **Gedelegeerd door**, alleen-lezen.
+| Wat | Wat het voor jou betekent | Meer lezen |
+|---|---|---|
+| **Meerdere goedkeurders (quorum)** | De job wacht tot genoeg verschillende mensen hebben goedgekeurd, zoals 2 van de 3 | [Meerdere goedkeurders](../forms/approval.html#several-approvers) |
+| **Fasen** | De ene groep keurt na de andere goed, elke fase met eigen goedkeurders en een eigen quorum | [Goedkeurders en fasen](../forms/approval.html#approvers-and-stages) |
+| **Groepen en gebruikers** | Goedkeurders worden per groep of per gebruiker genoemd, naast per rol | [Goedkeurders en fasen](../forms/approval.html#approvers-and-stages) |
+| **Tijdslimiet** | Als niemand op tijd beslist, wordt de job vanzelf afgewezen, of goedgekeurd | [Een tijdslimiet](../forms/approval.html#a-time-limit) |
+| **Delegatie** | Een gebruiker, een groep of een rol antwoordt voor je als je weg bent | [Je goedkeuringen delegeren](approvals/delegating.html) |
+| **Antwoorden vanuit een bericht** | Slack, Teams, Telegram en mail bevatten **Goedkeuren** en **Afwijzen** | [Waar je kunt antwoorden](approvals/answering.html#where-you-can-answer) |
+| **Opmerkingen en stemmen** | Je zegt waarom, en de job toont wie heeft gestemd, wanneer en voor wie | [Wie heeft gestemd](approvals/answering.html#who-voted) |
 
-**Aan mij gedelegeerd** toont die je op naam kreeg, en die je bereiken via een van je groepen of rollen. De kolom **Gedelegeerd aan** laat zien welke. Elk tabblad heeft de gewone zoekfunctie, **Kolommen** en **Exporteer CSV** op de titelregel.
-
----
-
-## Een nieuwe delegatie
-
-**Nieuwe delegatie**, op de titelregel van **Mijn delegaties**, opent een dialoogvenster. Het eerste veld, **Delegeren aan**, kiest de soort: **Gebruiker**, **Groep** of **Rol**. Het veld eronder volgt de keuze:
-
-- **Gebruiker**: `ldap/maria`. Wie voor jou goedkeurt, als type/naam; een losse naam is lokaal.
-- **Groep**: `ldap/DBAs`. Elk lid van de groep mag voor jou goedkeuren.
-- **Rol**: `dba`. Iedereen met de rol mag voor jou goedkeuren.
-
-Tijdens het typen stelt het je eigen groepen en rollen voor, en alle gebruikers, groepen en rollen als je die in de instellingen mag zien. Een onbekende naam wordt toch aanvaard, zoals een directorygebruiker die nog niet heeft aangemeld.
-
-Dan **Begin** en **Einde**, de eerste en de laatste dag, en een optionele **Opmerking**, bijvoorbeeld de reden.
-
-- Een delegatie aan jezelf, een die eindigt voor ze begint, of een die overlapt met een andere van jou wordt geweigerd.
-- **Delegatie verwijderen**, in het menu van een rij, beëindigt er een.
-- Een delegatie die in een repository staat, toont in plaats daarvan een slot en wordt in haar bestanden gewijzigd.
+Twee regels zorgen dat een tweede persoon meekijkt: vanaf 7.3.0 keur je geen job goed die je zelf hebt gestart, en vanaf 7.12.0 keur je geen twee fasen van dezelfde job goed. Een formulier kan elk van beide opheffen.
 
 ---
 
-## Wie mag delegeren
+## In deze sectie
 
-Elke gebruiker mag dat, tenzij een van zijn rollen de roloptie `allowApprovalDelegation` uitzet (zie [Rolinstellingen](../repositories/roles.html#role-options)). Dan zegt de weergave dat en biedt geen **Nieuwe delegatie**.
+Elk onderwerp heeft een eigen pagina:
 
----
-
-## Alle delegaties, in de instellingen
-
-**Instellingen > Toegang > Delegaties** toont de delegaties van alle gebruikers, voor een admin, met het pictogram van een gebruiker, een groep of een rol voor elke gedelegeerde. **Nieuw** en **Bewerken** openen hetzelfde dialoogvenster, ook met **Gebruiker**. Een delegatie kan ook uit een repository komen met het gebruikstype **Delegaties**, in een lijst `controller_approval_delegations:` (zie [Configuratie in git](../repositories/config-as-code.html#approval-delegations)), of uit de sectie `approval_delegations:` van de seed:
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` is `user`, `group` of `role`, `user` als het ontbreekt, en zegt wat `delegate_to` noemt.
-
-Elk item wordt herkend aan zijn gebruiker en zijn eerste dag.
+| Pagina | Wat er aan bod komt |
+|---|---|
+| [Een goedkeuring beantwoorden](approvals/answering.html) | Keur een job goed of wijs hem af in de app, in Slack, of vanuit een bericht in Teams, Telegram of je mail |
+| [Je goedkeuringen delegeren](approvals/delegating.html) | Laat iemand anders voor je goedkeuren als je weg bent |
+| [Delegaties beheren](approvals/managing.html) | Wie mag delegeren, en de delegaties van elke gebruiker |

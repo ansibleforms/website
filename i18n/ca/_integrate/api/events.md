@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Esdeveniments en directe
-parent: API REST
+title: "Esdeveniments en directe"
+parent: "API REST"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # Esdeveniments en directe
@@ -48,6 +48,7 @@ Un esdeveniment només porta un nom, mai dades, així que no revela res que l'us
 | `appearance` | La configuració que mostra la capçalera: el tema, el nom, un anunci, una variable d'entorn |
 | `designer` | Un bloqueig del dissenyador, pres o alliberat |
 | `runners` | Un runner (des de la 7.3.0): un runner d'AnsibleForms s'ha connectat o desconnectat, ha demanat unir-se, s'ha aprovat o rebutjat, o ha canviat el seu mode o la seva configuració |
+| `repositories` | Un repositori (des de la 7.11.0): el seu estat ha canviat, per exemple per un clonatge, un pull o un push |
 
 En rebre un nom, torna a llegir el que mostres a través de l'API normal (per exemple `GET /api/v2/job/42`), amb els teus propis permisos. Un nom molt actiu s'envia com a màxim un cop per segon.
 
@@ -66,4 +67,4 @@ El flux està pensat per sobreviure a servidors intermediaris i balancejadors de
 
 ## Salut i mètriques
 
-Les sondes de liveness i readiness (`/api/v2/live`, `/api/v2/ready`) i les mètriques de Prometheus (`/api/v2/metrics`) estan pensades per a eines de monitoratge més que per a scripts que actuen com un usuari. Consulta [Monitoratge](../production/monitoring.html).
+Les sondes de liveness i readiness (`/api/v2/live`, `/api/v2/ready`) i les mètriques de Prometheus (`/api/v2/metrics`) estan pensades per a eines de monitoratge més que per a scripts que actuen com un usuari. Consulta [Supervisió](../production/monitoring.html).

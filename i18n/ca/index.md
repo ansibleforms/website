@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Inici
+title: "Inici"
 nav_order: 1
 description: "AnsibleForms: crea formularis dinàmics basats en dades per a l'automatització amb Ansible"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="El tauler d'AnsibleForms">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -59,7 +59,7 @@ Què aporta AnsibleForms a la teva instal·lació d'Ansible, i què pot fer un s
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Dissenyador</strong><span>Edita formularis en YAML, amb validació</span></span>
+        <span class="af-feature-text"><strong>Dissenyador</strong><span>Edita formularis com a camps o com a YAML, amb validació i previsualització</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,7 +84,7 @@ Què aporta AnsibleForms a la teva instal·lació d'Ansible, i què pot fer un s
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Validació</strong><span>Mínim, màxim, regex i més, opcionalment comprovats al servidor</span></span>
+        <span class="af-feature-text"><strong>Validació</strong><span>Mínim, màxim, regex i més, comprovats de nou al servidor</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>

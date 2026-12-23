@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Stati e tipi
-parent: Job
+title: "Stati dei job"
+parent: "Job"
 nav_order: 1
-translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
+translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
 ---
 
-# Stati e tipi
+# Stati dei job
 {: .no_toc }
 
-Tutti gli stati che un job può avere, e i tipi di job
+Ogni stato che un job può avere, e cosa puoi fare con un job in quello stato
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,23 +17,24 @@ Tutti gli stati che un job può avere, e i tipi di job
 
 ---
 
-## Stati dei job
+## Gli stati
+{: #job-statuses }
 
 AnsibleForms imposta su un job gli stati seguenti. L'elenco mostra ogni stato come un'etichetta colorata:
 
 | Stato | Significato | Cosa puoi fare |
 |---|---|---|
 | `running` | Il job è in esecuzione, oppure un job approvato o in pausa è ripartito | Seguirne l'output, interromperlo, mettere in pausa un playbook o un workflow |
-| `approve` | Il job attende a un [punto di approvazione](../forms/approval.html) prima di girare (o prima che giri un passo di un multistep) | Approvarlo o rifiutarlo, se uno dei tuoi ruoli è approvatore |
+| `approve` | Il job attende a un [punto di approvazione](../forms/approval.html) prima di girare, prima di un passo di un multistep, o a un nodo di approvazione di un workflow | Approvalo o rifiutalo, se sei uno dei suoi approvatori |
 | `paused` | Il job è fermo tra due passi: qualcuno l'ha [messo in pausa](pausing.html), oppure il suo runner si è riavviato sotto un playbook | Riprenderlo, interromperlo. Se resta in pausa più di [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 ore per impostazione predefinita), viene interrotto |
 | `success` | Il playbook, il template o ogni passo è terminato senza errori | Vedere l'output, rilanciarlo, eliminarlo |
 | `failed` | Il job è terminato con un errore, oppure è fallito l'avvio stesso | Vedere l'output per capire perché, rilanciarlo, eliminarlo |
 | `warning` | Il playbook è terminato ma [richiede attenzione](#a-job-that-needs-attention): qualcuno deve darvi seguito. Oppure un multistep è terminato, ma un passo con `continue` impostato è fallito | Leggere il motivo nella pagina del job, darvi seguito, rilanciarlo, eliminarlo |
-| `aborted` | Il job è stato interrotto da AnsibleForms, oppure il job AWX / AAP è stato annullato | Vedere l'output, rilanciarlo, eliminarlo |
-| `rejected` | Un approvatore ha rifiutato il job; non è mai stato eseguito | Vedere l'output, rilanciarlo, eliminarlo |
+| `aborted` | Il job è stato interrotto da AnsibleForms, è rimasto in pausa troppo a lungo, o è stato annullato sul runner su cui girava, come AWX | Vedere l'output, rilanciarlo, eliminarlo |
+| `rejected` | Un approvatore ha rifiutato il job, o dalla 7.12.0 il tempo della sua approvazione è scaduto; ciò che attendeva l'approvazione non è mai stato eseguito | Vedere l'output, rilanciarlo, eliminarlo |
 | `abandoned` | AnsibleForms ha smesso di seguire il job (vedi [Job abbandonati](cleanup.html#abandoned-jobs)) | Controllare gli host gestiti, rilanciarlo, eliminarlo |
 
-`running` è blu, `success` verde e si legge **Riuscito**, e `failed` rosso. `approve` si legge **In attesa di approvazione**, e lui e `paused` (**In pausa**) sono arancioni, così un job che attende una persona si distingue da quelli fermi; `warning` si legge **Richiede attenzione**, e come `aborted` e `rejected` è ambra. `abandoned` è grigio: nessuno l'ha fermato, ciò che lo eseguiva non c'è più.
+`running` è blu, `success` verde e si legge **Riuscito**, e `failed` rosso. `approve` si legge **In attesa di approvazione**, e questo e `paused` sono arancioni, così un job che attende una persona si distingue da quelli fermi; `warning` si legge **Richiede attenzione**, e come `aborted` e `rejected` è ambra. `abandoned` è grigio: nessuno l'ha fermato, ciò che lo eseguiva non c'è più.
 
 ---
 
@@ -75,22 +76,3 @@ AnsibleForms passa l'id del job nelle extravars (`__ansibleforms__.job.id`), cos
 * In un multistep, un passo che richiede attenzione viene superato e il passo successivo gira; il multistep allora richiede anch'esso attenzione. In un [workflow](../workflows/), il job conta come riuscito per il nodo successivo
 
 I job Semaphore, Rundeck e Jenkins non possono terminare come Richiede attenzione.
-
----
-
-## Tipi di job
-
-Il tipo di job segue il `type` del modulo che ha avviato il job, come lo mostrano l'elenco e la pagina del job:
-
-| Tipo mostrato | Cosa gira |
-|---|---|
-| `ansible` | Un playbook Ansible, eseguito su un runner AnsibleForms |
-| `awx`, `aap`, `ascender` | Un modello di job o di workflow su AWX, AAP o Ascender |
-| `semaphore` | Un template su Semaphore UI |
-| `rundeck`, `jenkins` | Un job su Rundeck o Jenkins |
-| `workflow` | Un [workflow](../workflows/), i cui nodi playbook girano come job a sé sotto di esso |
-| `multistep` | Deprecato, usa `workflow`: una sequenza di passi, ognuno registrato come job a sé sotto il job principale |
-
-Un job di template viene salvato come job `awx` (anche nella REST API) e mostrato con il tipo di runner su cui è girato, qualunque nome gli desse il modulo: un modulo di tipo `awx` che gira su un runner AAP mostra `aap`.
-
-Vedi [Moduli Ansible](../forms/ansible.html), [Moduli AWX](../forms/awx.html), [Moduli workflow](../forms/workflow.html) e [Moduli multistep](../forms/multistep.html) per la parte relativa ai moduli.

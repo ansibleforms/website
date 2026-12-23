@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Desplegar-la
-parent: Validació del llançament
+title: "Desplegar-la"
+parent: "Validació del llançament"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Desplegar-la
@@ -32,7 +32,7 @@ Passar una instància a enforce, i les limitacions conegudes
 
 La validació del llançament encara no ho cobreix tot:
 
-- Els **formularis amb assistent** no es poden rellançar amb canvis, i una tasca d'assistent llançada abans de la 7.0 no es pot rellançar amb `enforce` (no desava els valors dels passos). El servidor MCP no pot llançar formularis amb assistent.
+- **Les tasques d'assistent** llançades abans de la 7.0 no desaven els valors dels passos, així que no es poden rellançar amb `enforce`, ni amb canvis.
 - La **resolució de marcadors** al navegador encara fa servir la seva pròpia còpia del codi del servidor; en casos límit poc freqüents (`__undefined__`, cometes dins d'expressions) tots dos podrien resoldre un marcador de manera diferent. `log` posa de manifest aquestes diferències.
 - Les expressions **`runLocal`** s'executen al motor JavaScript del navegador quan és al navegador, i en un entorn aïllat al servidor; el mateix codi produeix el mateix resultat, excepte quan depèn de la zona horària o de l'idioma del navegador.
 

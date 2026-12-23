@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Pausar tarefas
-parent: Tarefas
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "Pausar tarefas"
+parent: "Tarefas"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # Pausar tarefas
@@ -95,11 +95,11 @@ Quando o seu runner reiniciou sem ele, o playbook fica em pausa em vez de abando
 Um playbook retoma bem quando:
 
 * cada tarefa tem um `name` sem Jinja, que nenhuma outra tarefa do playbook usa;
-* usa `import_tasks` e `import_role`, nenhum `include_tasks`, `include_role`, `add_host` ou `group_by`;
+* usa `import_tasks` e `import_role`, nenhum `include_tasks`, `include_role`, `add_host`, `group_by` ou `run_once`;
 * as suas tarefas são idempotentes: a que corria quando o runner parou corre de novo, em cada host;
 * os seus plays correm com a estratégia `linear`, sem `serial` nem `vars_prompt`.
 
-Uma retoma é recusada onde nada pode ser restaurado, por exemplo num bloco com `rescue` ou `always`, ou enquanto um handler notificado ainda não correu. A página esconde então **Retomar**, e a saída diz porquê.
+Uma retoma é recusada onde nada pode ser restaurado, por exemplo num bloco com `rescue` ou `always`, ou enquanto um handler notificado ainda não correu. A página da tarefa esconde então **Retomar**, a sua saída diz porquê, e só resta **Interromper**.
 
 ---
 
@@ -111,7 +111,7 @@ Pausar um playbook exige um runner 7.10.0 ou posterior, e os seus pontos de cont
 |---|---|---|
 | [Runner Node](../rte/run.html), modo `outbound` ou `inbound` | Sim | Sim |
 | Runner Node, modo `database` obsoleto | Sim | Não: a tarefa termina como abandonada |
-| [Runner](../rte/runner/#pause-and-resume), em Go | Sim, em Docker, Podman e Kubernetes | Sim |
+| [Runner AnsibleForms](../rte/runner/#pause-and-resume) | Sim, em Docker, Podman e Kubernetes | Sim |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Não | Não |
 
-No Kubernetes, uma tarefa que o Runner iniciou antes da atualização para 7.10.0 não pode ser pausada: regista a pausa e a tarefa continua. Um playbook iniciado antes da 7.10.0 não guardou pontos de controlo e não pode retomar após um reinício.
+No Kubernetes, uma tarefa que o runner iniciou antes da sua atualização para a 7.10.0 não pode ser pausada: regista a pausa e a tarefa continua. Um playbook iniciado antes da 7.10.0 não guardou pontos de controlo e não pode retomar após um reinício.

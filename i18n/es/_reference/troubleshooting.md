@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Resolución de problemas
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Resolución de problemas"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # Resolución de problemas
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **Por qué ocurre**
 
-El esquema `AnsibleForms` falta o está incompleto. Una base de datos *vacía* se aprovisiona automáticamente al arrancar, salvo que [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) sea `0`. Si eso falla, por ejemplo porque el usuario de la base de datos no puede crear un esquema, el registro dice `Failed to create the schema automatically : <reason>`. Un esquema que existe pero al que le faltan tablas (`Table '<name>' is not present`) nunca se recrea automáticamente, porque crear el esquema elimina antes todas las tablas. La página de base de datos dice entonces *It appears that you have an unuseable schema*.
+El esquema `AnsibleForms` falta o está incompleto. Una base de datos *vacía* se aprovisiona automáticamente al arrancar, salvo que [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) sea `0`. Si eso falla, por ejemplo porque el usuario de la base de datos no puede crear un esquema, el registro dice `Failed to create the schema automatically: <reason>`. Un esquema que existe pero al que le faltan tablas (`Table '<name>' is not present`) nunca se recrea automáticamente, porque crear el esquema elimina antes todas las tablas. La página de base de datos dice entonces *It appears that you have an unusable schema*.
 
 **Cómo corregirlo**
 
@@ -128,11 +128,11 @@ Config seed failed, refusing to start: <reason>
 
 **Por qué ocurre**
 
-El archivo de [`CONFIG_SEED_PATH`](customization/configuration.html#env_CONFIG_SEED_PATH) no se pudo aplicar: por ejemplo, no es YAML válido o incumple el esquema del seed; `<reason>` dice qué falló. AnsibleForms se niega a arrancar antes que funcionar con la mitad de sus objetos declarados. El motivo se escribe también en la salida de error estándar, así que `docker logs` y `kubectl logs` lo muestran.
+El archivo de [`CONFIG_SEED_PATH`](customization/configuration.html#env_CONFIG_SEED_PATH) no se pudo aplicar: por ejemplo, no es YAML válido o incumple el esquema de la semilla; `<reason>` dice qué falló. AnsibleForms se niega a arrancar antes que funcionar con la mitad de sus objetos declarados. El motivo se escribe también en la salida de error estándar, así que `docker logs` y `kubectl logs` lo muestran.
 
 **Cómo corregirlo**
 
-Corrige lo que indica `<reason>` y arranca de nuevo. Consulta [Recarga y arranque](seed/reloading.html) para ver cómo se aplica el seed, y [Ejemplo](seed/example.html) para un archivo válido.
+Corrige lo que indica `<reason>` y arranca de nuevo. Consulta [Recarga y arranque](seed/reloading.html) para ver cómo se aplica la semilla, y [Ejemplo](seed/example.html) para un archivo válido.
 
 ---
 
@@ -152,7 +152,7 @@ O el worker se niega a arrancar con:
 
 **Por qué ocurre**
 
-Los secretos guardados se cifran con [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET): desde 7.3.0 viven en credenciales (las contraseñas y tokens de directorios LDAP, proveedores SSO, runners y almacenes de secretos, entre otros), junto a las direcciones de webhook de Slack y Teams. Sin ella, se usa una clave que es pública en el código fuente. Desde 7.3.0, un arranque con un `ENCRYPTION_SECRET` nuevo vuelve a cifrar con ella todos los secretos guardados, en una sola transacción: desde la clave por defecto cuando se define por primera vez, o desde [`ENCRYPTION_SECRET_PREVIOUS`](customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) cuando cambia. Cuando los secretos guardados no se cifraron con ninguna de las dos, no se cambia nada y AnsibleForms no arranca.
+Los secretos guardados se cifran con [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET): desde la 7.3.0 viven en credenciales (las contraseñas y tokens de directorios LDAP, proveedores SSO, runners y almacenes de secretos, entre otros), junto a las direcciones de webhook de Slack y Teams. Sin ella, se usa una clave que es pública en el código fuente. Desde la 7.3.0, un arranque con un `ENCRYPTION_SECRET` nuevo vuelve a cifrar con ella todos los secretos guardados, en una sola transacción: desde la clave por defecto cuando se define por primera vez, o desde [`ENCRYPTION_SECRET_PREVIOUS`](customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) cuando cambia. Cuando los secretos guardados no se cifraron con ninguna de las dos, no se cambia nada y AnsibleForms no arranca.
 
 **Cómo corregirlo**
 
@@ -181,19 +181,19 @@ La configuración base (los roles, las categorías y las constantes) no se pudo 
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un error de sintaxis YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un archivo vacío, o con solo comentarios |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | El mismo rol está definido dos veces |
-| `There is no config.yaml nor could one be created from template.` | Falta el archivo de la configuración base y no se puede escribir en su carpeta |
+| `The roles and the categories of a new install could not be written.` | Una instalación nueva no puede escribir sus archivos, porque no se puede escribir en la carpeta |
 | `There is no forms directory nor could there be one created from template.` | Falta la carpeta de formularios y no se puede crear |
 | Cualquier otra línea | La configuración incumple el esquema, por ejemplo un rol sin `groups` |
 
 **Cómo corregirlo**
 
-Corrige el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**, o en su carpeta local ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) cuando ningún repositorio la contiene, o el archivo que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsoleto desde 7.11.0) para lo que aún contiene. Cuando faltan archivos, haz que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) y [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apunten a una ubicación persistente y con permiso de escritura. Consulta [Roles](repositories/roles.html), [Categorías](repositories/categories.html) y [Constantes](repositories/constants.html) para ver la estructura.
+Corrige el archivo que da la clave en el repositorio con el tipo de uso **Roles**, **Categorías** o **Constantes**, o en su carpeta local ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)) cuando ningún repositorio la contiene, o el archivo que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsoleto desde la 7.11.0) para lo que aún contiene. Cuando no se pudieron escribir archivos o carpetas, haz que estas rutas y [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apunten a una ubicación persistente y con permiso de escritura. Consulta [Roles](repositories/roles.html), [Categorías](repositories/categories.html) y [Constantes](repositories/constants.html) para ver la estructura.
 
 ---
 
 ## La configuración base tiene una sección forms
 
-Tras actualizar desde 6.x el panel está vacío, y el panel de advertencias muestra:
+Tras actualizar desde la 6.x el panel está vacío, y el panel de advertencias muestra:
 
 ```
 The base config has a 'forms' section. Since 7.0.0 forms are no longer read from the base config - move each form to its own file in the forms folder (FORMS_FOLDER_PATH).
@@ -201,7 +201,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **Por qué ocurre**
 
-Desde 7.0.0, cada formulario vive en su propio archivo en la carpeta de formularios. Los formularios que siguen listados en la configuración base se ignoran.
+Desde la 7.0.0, cada formulario vive en su propio archivo en la carpeta de formularios. Los formularios que siguen listados en la configuración base se ignoran.
 
 **Cómo corregirlo**
 
@@ -215,7 +215,7 @@ Existe un archivo de formulario, pero un usuario no ve el formulario en el panel
 
 **Por qué ocurre**
 
-Un usuario ve un formulario solo cuando uno de los `roles` del formulario es uno de sus roles; los administradores ven todos los formularios. Todos los usuarios tienen el rol `default`, así que un formulario con `roles: [default]` es visible para todos. Los roles de un usuario vienen de los grupos y usuarios que lista cada [rol](repositories/roles.html). Un formulario sin `categories` aparece bajo **Default**, así que falta en las demás categorías, aunque sigue listado bajo **Todos los formularios**. Por último, un formulario que no supera la validación se omite. El panel muestra entonces un botón **Esta configuración tiene** advertencias o errores, que abre mensajes como:
+Un usuario ve un formulario solo cuando uno de los `roles` del formulario es uno de sus roles; los administradores ven todos los formularios. Todos los usuarios tienen el rol `default`, así que un formulario con `roles: [default]` es visible para todos. Los roles de un usuario vienen de los grupos y usuarios que lista cada [rol](repositories/roles.html). Un formulario sin `categories` aparece bajo **Default**, así que falta en las demás categorías, aunque sigue listado bajo **Todos los formularios**. Por último, un formulario que no supera la validación se omite. El panel muestra entonces un botón **Esta configuración tiene Advertencias o errores**, que abre mensajes como:
 
 ```
 Failed to validate form '<name>'.
@@ -243,7 +243,7 @@ Failed to save forms
 
 **Por qué ocurre**
 
-El diseñador valida cada formulario frente al esquema antes de escribir nada. Cada línea de `<messages>` nombra el formulario y el campo que incumplen una regla. Las opciones eliminadas en 7.0.0 tienen un mensaje propio, por ejemplo `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+El diseñador valida cada formulario frente al esquema antes de escribir nada. Cada línea de `<messages>` nombra el formulario y el campo que incumplen una regla. Las opciones eliminadas en 7.0.0 tienen un mensaje propio, por ejemplo `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Cómo corregirlo**
 
@@ -253,10 +253,10 @@ Corrige los campos que nombran los mensajes. Para las opciones que eliminó 7.0.
 
 ## The editor is read-only
 
-El diseñador muestra **Bloqueado** con el nombre de otro usuario, y guardar falla con:
+El diseñador muestra **Bloqueado por** otro usuario, y guardar falla con:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Por qué ocurre**
@@ -265,7 +265,7 @@ Solo una persona a la vez puede editar los formularios. El bloqueo se toma cuand
 
 **Cómo corregirlo**
 
-Pide a `<username>` que detenga el diseñador. Si no es posible, usa **Force Unlock** en el diseñador. Quien tenga el bloqueo pierde los cambios que no haya guardado.
+Pide a `<username>` que desactive **Iniciar diseñador**. Si no es posible, un admin puede pulsar **Liberar** en el diseñador. Quien tenga el bloqueo pierde los cambios que no haya guardado.
 
 ---
 
@@ -319,7 +319,7 @@ La página de inicio de sesión da la misma respuesta para cualquier fallo, para
 
 **Cómo corregirlo**
 
-Lee el motivo en el registro. Para ver el motivo completo de cada inicio de sesión fallido, pon [`LOG_LEVEL`](customization/logging.html#env_LOG_LEVEL) a `debug`, que registra `Ldap authentication failed: <reason>`. Si se ha perdido la contraseña del administrador local, consulta [Recuperar una contraseña de administrador perdida](faq.html#recovering-a-lost-admin-password).
+Lee el motivo en el registro. Para ver el motivo completo de cada inicio de sesión fallido, pon [`LOG_LEVEL`](customization/logging.html#env_LOG_LEVEL) a `debug`, que registra `Ldap authentication failed: <reason>`. Si se ha perdido la contraseña del administrador local, consulta [Recuperar una contraseña de admin perdida](faq.html#recovering-a-lost-admin-password).
 
 ---
 
@@ -336,7 +336,7 @@ LDAP check failed: Error: Certificate is not valid
 
 **Por qué ocurre**
 
-El usuario de bind o su contraseña son incorrectos, no se puede llegar al servidor o al puerto, o, con TLS, el certificado del servidor no se puede verificar con el paquete CA. Desde 7.3.0 están en la credencial ldap del directorio, en **Conexiones > Credenciales**. Un usuario de prueba que no existe sigue contando como prueba correcta, porque la conexión y el bind funcionaron.
+El usuario de bind o su contraseña son incorrectos, no se puede llegar al servidor o al puerto, o, con TLS, el certificado del servidor no se puede verificar con el paquete CA. Desde la 7.3.0 están en la credencial ldap del directorio, en **Conexiones > Credenciales**. Un usuario de prueba que no existe sigue contando como prueba correcta, porque la conexión y el bind funcionaron.
 
 **Cómo corregirlo**
 
@@ -359,7 +359,7 @@ El proveedor de identidad devolvió al usuario, pero AnsibleForms no pudo comple
 
 **Cómo corregirlo**
 
-Activa el proveedor en **Acceso > SSO**, y registra la URL de retorno en el proveedor de identidad exactamente como la usa AnsibleForms: `https://<your host>/api/v2/auth/entraid/callback` para Entra ID (desde 7.3.0; `azureadoauth2` sigue funcionando), o `https://<your host>/api/v2/auth/oidc/callback` para OIDC. Una URL de retorno con `/api/v1/`, de antes de la 7 o de antes de 6.1.5, debe actualizarse: si no, la página de inicio de sesión se recarga sin iniciar sesión y sin error. Vuelve a intentar el inicio de sesión tras un traspaso caducado.
+Activa el proveedor en **Acceso > SSO**, y registra la URL de retorno en el proveedor de identidad exactamente como la usa AnsibleForms: `https://<your host>/api/v2/auth/entraid/callback` para Entra ID (desde la 7.3.0; `azureadoauth2` sigue funcionando), o `https://<your host>/api/v2/auth/oidc/callback` para OIDC. Una URL de retorno con `/api/v1/`, de antes de la 7 o de antes de 6.1.5, debe actualizarse: si no, la página de inicio de sesión se recarga sin iniciar sesión y sin error. Vuelve a intentar el inicio de sesión tras un traspaso caducado.
 
 ---
 
@@ -416,7 +416,7 @@ Actualiza a 7.1.0 o posterior: el token de inicio de sesión ya no lleva los gru
 * definir un **Filtro de grupo** en el proveedor, en **Acceso > SSO**, una expresión regular que conserve solo los grupos que usan tus roles, consulta [Entra ID](authentication/entra-id.html) u [OIDC](authentication/oidc.html); el usuario vuelve a iniciar sesión para obtener un token más pequeño
 * o aumentar el límite de Node.js con la variable de entorno `NODE_OPTIONS=--max-http-header-size=65536`, y reiniciar AnsibleForms
 
-Desde 7.1.0, [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) define el mismo límite, 16384 bytes por defecto y leído al arrancar, para otras cabeceras grandes, como cookies grandes que pone una pasarela de inicio de sesión único delante. Aumenta también los límites de cabecera del proxy, consulta [Tamaño de las cabeceras de petición](production/reverse-proxy.html#request-header-size).
+Desde la 7.1.0, [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) define el mismo límite, 16384 bytes por defecto y leído al arrancar, para otras cabeceras grandes, como cookies grandes que pone una pasarela de inicio de sesión único delante. Aumenta también los límites de cabecera del proxy, consulta [Tamaño de las cabeceras de petición](production/reverse-proxy.html#request-header-size).
 
 ---
 
@@ -430,7 +430,7 @@ Un trabajo de Ansible termina como fallido, y la última línea de su salida es:
 
 **Por qué ocurre**
 
-`ansible-playbook` salió con un código distinto de cero. Las líneas de encima contienen el error propio de Ansible: no se encontró el playbook, un host no era accesible, una tarea falló o el inventario es incorrecto. El playbook se busca en el repositorio con **¿Usar para playbooks?** activado, o en [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); la línea de registro `Running from directory: <path>` muestra la carpeta que se usó.
+`ansible-playbook` salió con un código distinto de cero. Las líneas de encima contienen el error propio de Ansible: no se encontró el playbook, un host no era accesible, una tarea falló o el inventario es incorrecto. El playbook se busca en los repositorios con el tipo de uso **Playbooks**, o en [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); la línea de registro `Running from directory: <path>` muestra la carpeta que se usó.
 
 **Cómo corregirlo**
 
@@ -448,7 +448,7 @@ Playbook was aborted by the main process.  Likely some buffer or memory error oc
 
 **Por qué ocurre**
 
-El proceso `ansible-playbook` se detuvo (`SIGTERM`), y nadie abortó el trabajo: en el [runner de AnsibleForms](rte/runner/) se detuvo el contenedor de su trabajo, por ejemplo al desalojar un pod o vaciar un nodo, y en el [runner de Node](rte/run.html) su propio contenedor. Desde 7.0.0 el tamaño de la salida ya no provoca esto: pasado [`PROCESS_MAX_BUFFER`](customization/server.html#env_PROCESS_MAX_BUFFER) (50 MB por flujo por defecto) el resto de la salida no se guarda, el trabajo muestra `[WARNING]: the stdout of this job passed PROCESS_MAX_BUFFER (<bytes> bytes): the rest is not stored, the playbook goes on`, y el playbook se ejecuta hasta el final. El contenedor de un trabajo que termina sin el final del trabajo, por ejemplo al matarlo por falta de memoria, termina en cambio su trabajo en el runner de AnsibleForms con `[ERROR]: the job's container ended without the job's end (status <code>)`.
+El proceso `ansible-playbook` se detuvo (`SIGTERM`), y nadie abortó el trabajo: en el [runner de AnsibleForms](rte/runner/) se detuvo el contenedor de su trabajo, por ejemplo al desalojar un pod o vaciar un nodo, y en el [runner de Node](rte/run.html) su propio contenedor. Desde la 7.0.0 el tamaño de la salida ya no provoca esto: pasado [`PROCESS_MAX_BUFFER`](customization/server.html#env_PROCESS_MAX_BUFFER) (50 MB por flujo por defecto) el resto de la salida no se guarda, el trabajo muestra `[WARNING]: the stdout of this job passed PROCESS_MAX_BUFFER (<bytes> bytes): the rest is not stored, the playbook goes on`, y el playbook se ejecuta hasta el final. El contenedor de un trabajo que termina sin el final del trabajo, por ejemplo al matarlo por falta de memoria, termina en cambio su trabajo en el runner de AnsibleForms con `[ERROR]: the job's container ended without the job's end (status <code>)`.
 
 **Cómo corregirlo**
 
@@ -470,7 +470,7 @@ La línea siguiente da el motivo. `Request failed with status code 401` signific
 
 **Cómo corregirlo**
 
-Usa **Probar conexión** en el runner (**Conexiones > Runners**), que responde `Runner connection is OK` cuando funciona. Desde 7.3.0 el token o el usuario y la contraseña, la dirección y el **Paquete CA** están en la credencial del runner, en **Conexiones > Credenciales**: renueva allí el token o la contraseña, y para errores de certificado pega la CA en su **Paquete CA**. Revisa el nombre y los permisos de la plantilla. Introduce la dirección sin `/api/v2`: AnsibleForms añade [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) por su cuenta. Consulta [Formularios de AWX](forms/awx.html).
+Usa **Probar conexión** en el runner (**Conexiones > Runners**), que responde `Runner connection is OK` cuando funciona. Desde la 7.3.0 el token o el usuario y la contraseña, la dirección y el **Paquete CA** están en la credencial del runner, en **Conexiones > Credenciales**: renueva allí el token o la contraseña, y para errores de certificado pega la CA en su **Paquete CA**. Revisa el nombre y los permisos de la plantilla. Introduce la dirección sin `/api/v2`: AnsibleForms añade [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) por su cuenta. Consulta [Formularios de AWX](forms/awx.html).
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-Un runner que se reinició mientras se ejecutaba un playbook termina su trabajo con `[ERROR]: the runner restarted while the playbook ran` en la salida del trabajo. Un runner de Node en modo database, obsoleto, registra los suyos:
+Un runner que se reinició mientras se ejecutaba un playbook termina su trabajo con `[ERROR]: the runner restarted while the playbook ran` en la salida del trabajo. Un runner de Node en modo base de datos, obsoleto, registra los suyos:
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,9 +495,9 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Por qué ocurre**
 
-Un trabajo pertenece al runner o al nodo que lo ejecuta o lo sigue: un playbook a su runner, cualquier otro trabajo (un trabajo en AWX, los pasos de un formulario multistep) al nodo del controlador que lo inició. Cuando un nodo se reinicia, termina sus propios trabajos sin acabar. Cuando desaparece, un pod sustituido por ejemplo, el worker termina sus trabajos una vez que lleva dos minutos sin responder. El [runner de AnsibleForms](rte/runner/) ejecuta cada trabajo en un contenedor propio, que sigue sin él: al reiniciarse, encuentra el contenedor y retoma la lectura, y solo un trabajo cuyo contenedor ha desaparecido termina como abandonado. El [runner de Node](rte/run.html) ejecuta sus playbooks dentro de su propio contenedor, así que terminan con él. Un runner en un modo de socket que vuelve sin un trabajo que estaba ejecutando, un contenedor nuevo sin su spool por ejemplo, hace que ese trabajo termine como abandonado. Un runner de Node que se detiene espera primero [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) a sus playbooks. Cada hora, los trabajos que llevan ejecutándose más de un día también se marcan como abandonados.
+Un trabajo pertenece al runner o al nodo que lo ejecuta o lo sigue: un playbook a su runner, cualquier otro trabajo (un trabajo en AWX, los pasos de un formulario de varios pasos) al nodo del controlador que lo inició. Cuando un nodo se reinicia, termina sus propios trabajos sin acabar. Cuando desaparece, un pod sustituido por ejemplo, el worker termina sus trabajos una vez que lleva dos minutos sin responder. El [runner de AnsibleForms](rte/runner/) ejecuta cada trabajo en un contenedor propio, que sigue sin él: al reiniciarse, encuentra el contenedor y retoma la lectura, y solo un trabajo cuyo contenedor ha desaparecido termina como abandonado. El [runner de Node](rte/run.html) ejecuta sus playbooks dentro de su propio contenedor, así que terminan con él. Un runner en un modo de socket que vuelve sin un trabajo que estaba ejecutando, un contenedor nuevo sin su spool por ejemplo, hace que ese trabajo termine como abandonado. Un runner de Node que se detiene espera primero [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) a sus playbooks. Cada hora, los trabajos que ningún runner ejecuta, iniciados hace más de un día y sin salida durante un día, también se marcan como abandonados.
 
-Desde 7.3.0 un trabajo en AWX, AAP o Ascender continúa en su runner: justo después de que un reinicio lo abandone, un nodo vuelve a seguirlo, si empezó en las últimas 24 horas, y termina con lo que realmente ocurrió allí. El registro dice entonces `Following <n> abandoned job(s) again on their runner`.
+Desde la 7.3.0 un trabajo en AWX, AAP o Ascender continúa en su runner: justo después de que un reinicio lo abandone, un nodo vuelve a seguirlo, si empezó en las últimas 24 horas, y termina con lo que realmente ocurrió allí. El registro dice entonces `Following <n> abandoned job(s) again on their runner`.
 
 **Cómo corregirlo**
 
@@ -526,20 +526,20 @@ Un runner en un modo de socket habla con el controlador por un único WebSocket:
 | `Runner '<name>': cannot reach the controller at <address>: the controller refused this runner's token (HTTP 401: <reason>): check RTE_TOKEN against its runner's token, or RTE_JOIN_TOKEN for a first join` | El runner (saliente), seguido de `: dialing again in <time>` | Lo mismo, visto desde el runner |
 | `Runner '<name>': waiting for an admin to approve it in Connections > Runners (token <fingerprint>)` | El runner de AnsibleForms (saliente) | Pidió unirse y espera una aprobación; el runner de Node dice `under Connections > Runners (fingerprint <fingerprint>)` |
 | `Runner '<name>': asked to join as inbound runner '<name>': the controller dials it once an admin approves it under Connections > Runners (fingerprint <fingerprint>)` | El runner (entrante, con `CONTROLLER_URL`) | Lo mismo, para un runner entrante |
-| `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | El controlador, y el runner rechazado (`409`) | El config seed declara el runner sin `rte_mode`, por tanto en modo database, y el seed decide su modo. Un runner entrante recibe `rte_mode: inbound` y `(and its credential with the address the controller dials, RTE_URL)` |
+| `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | El controlador, y el runner rechazado (`409`) | La semilla de configuración declara el runner sin `rte_mode`, por tanto en modo base de datos, y la semilla decide su modo. Un runner entrante recibe `rte_mode: inbound` y `(and its credential with the address the controller dials, RTE_URL)` |
 | `Runner: set RTE_URL, its own address the controller dials ; refusing to start` | El runner de AnsibleForms (entrante, con `CONTROLLER_URL`) | Un runner entrante que se registra solo necesita la dirección en la que el controlador lo llama |
 | `runner: RTE_MODE=inbound with CONTROLLER_URL registers with the controller, which then dials RTE_URL : set RTE_URL (http://this-host:8000) ; refusing to start` | El runner de Node | Lo mismo, para el runner de Node |
 | `Runner '<name>': cannot reach it at <address>: <reason>` | El controlador (entrante) | El controlador no puede abrir el socket, por ejemplo porque el certificado del runner no es el fijado para su runner; cada intento aparece en nivel `debug` como `Runner '<name>': dialing <address>: <reason>` |
-| `[DEPRECATED] This runner runs in database mode (RTE_MODE is not set): it holds the database's credentials and reads and writes it itself. Set RTE_MODE=outbound (it dials the controller, CONTROLLER_URL) or RTE_MODE=inbound (the controller dials it, RTE_URL), and drop DB_* from its environment. Database mode is removed in 8.0.0.` | El runner de Node | Funciona en modo database, y no abre ningún socket |
+| `[DEPRECATED] This runner runs in database mode (RTE_MODE is not set): it holds the database's credentials and reads and writes it itself. Set RTE_MODE=outbound (it dials the controller, CONTROLLER_URL) or RTE_MODE=inbound (the controller dials it, RTE_URL), and drop DB_* from its environment. Database mode is removed in 8.0.0.` | El runner de Node | Funciona en modo base de datos, y no abre ningún socket |
 
 **Cómo corregirlo**
 
 * **Un token rechazado** : da al runner el token de la credencial de su runner (**Conexiones > Credenciales**), o al revés
 * **Pendiente de aprobación** : apruébalo en **Conexiones > Runners**, tras comprobar que la huella que se muestra allí es la de su registro (consulta [Aprobar un runner](runners/list.html#approving-a-runner))
-* **Gestionado por el config seed en modo database** : define `rte_mode` en el runner en el seed, con su credencial (para entrante, su dirección), y luego reinicia el runner
-* **Entrante sin `RTE_URL`** : define `RTE_URL` con la dirección en la que el controlador llega al runner, o deja fuera `CONTROLLER_URL` y declara el runner en el seed o en **Conexiones > Runners**
+* **Gestionado por la semilla de configuración en modo base de datos** : define `rte_mode` en el runner en la semilla, con su credencial (para entrante, su dirección), y luego reinicia el runner
+* **Entrante sin `RTE_URL`** : define `RTE_URL` con la dirección en la que el controlador llega al runner, o deja fuera `CONTROLLER_URL` y declara el runner en la semilla o en **Conexiones > Runners**
 * **Un certificado que no es el fijado** : un runner entrante por HTTPS envía su certificado al registrarse, y el controlador lo llama solo con ese. Tras un certificado nuevo, el runner lo vuelve a enviar al registrarse; cuando el paquete CA de la credencial se definió a mano, el controlador lo conserva y registra `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **La advertencia [DEPRECATED]** : el runner de Node funciona en modo database; define `RTE_MODE` en él, quita `DB_*` de su entorno, y pon su runner en ese modo (consulta [Modos](rte/modes.html)), o sustitúyelo por el [runner de AnsibleForms](rte/runner/)
+* **La advertencia [DEPRECATED]** : el runner de Node funciona en modo base de datos; define `RTE_MODE` en él, quita `DB_*` de su entorno, y pon su runner en ese modo (consulta [Modos](rte/modes.html)), o sustitúyelo por el [runner de AnsibleForms](rte/runner/)
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Por qué ocurre**
 
-El servidor comprobó los valores de los campos frente a las reglas del formulario y encontró campos que faltan o no son válidos; la respuesta los lista bajo `details`. Un lanzamiento sin `rawFormData` también se rechaza. Un formulario que aún no se puede comprobar, como un wizard, se rechaza con `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+El servidor comprobó los valores de los campos frente a las reglas del formulario y encontró campos que faltan o no son válidos; la respuesta los lista bajo `details`. Un lanzamiento sin `rawFormData` también se rechaza. Un formulario que aún no se puede comprobar, como un asistente, se rechaza con `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 Desde la 7.6.0 el mensaje del formulario nombra los campos por sus etiquetas, los que hay que rellenar y aquellos cuyos valores aún se cargan: *Los datos del formulario no son válidos. Por rellenar: Owner. Todavía cargando: Disks.*
 
@@ -569,11 +569,11 @@ Un repositorio muestra un estado fallido, y su salida contiene el error de git, 
 
 **Por qué ocurre**
 
-Git no pudo llegar al remoto o autenticarse en él. Para URL SSH (`git@host:path`), el remoto debe aceptar la clave pública de AnsibleForms; para HTTPS, el nombre de usuario y el token deben ser válidos. Un pull también se rechaza cuando el árbol de trabajo tiene cambios, con `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git no pudo llegar al remoto o autenticarse en él. Para URL SSH (`git@host:path`), el remoto debe aceptar la clave pública de AnsibleForms; para HTTPS, el nombre de usuario y el token deben ser válidos. Un pull también se rechaza cuando el árbol de trabajo tiene cambios, con `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Cómo corregirlo**
 
-Para SSH, copia la clave pública de la pestaña **Clave** de **Conexiones > SSH** y añádela como deploy key, o a un usuario con acceso al repositorio. AnsibleForms añade el host remoto a los hosts conocidos al clonar; para otros hosts, usa la pestaña **Hosts conocidos** de la misma página. Para HTTPS, renueva el token. Consulta [Repositorios git](gui/designer-and-git.html#git-repositories) y [Acerca de los repositorios](faq.html#about-repositories).
+Para SSH, copia la clave pública de la pestaña **Clave** de **Conexiones > SSH** y añádela como deploy key, o a un usuario con acceso al repositorio. AnsibleForms añade el host remoto a los hosts conocidos al clonar; para otros hosts, usa la pestaña **Hosts conocidos** de la misma página. Para HTTPS, renueva el token. Consulta [Repositorios git](gui/designer-and-git.html#git-repositories) y [Sobre los repositorios](faq.html#about-repositories).
 
 ---
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Por qué ocurre**
 
-Un repositorio con **¿Usar para formularios?** activado aún no tiene árbol de trabajo, porque el clonado no se ha ejecutado o ha fallado.
+Un repositorio con el tipo de uso **Formularios** aún no tiene árbol de trabajo, porque el clonado no se ha ejecutado o ha fallado.
 
 **Cómo corregirlo**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **Por qué ocurre**
 
-El comando de volcado, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), no está instalado, no pudo conectarse o produjo un archivo vacío. Una base de datos grande también puede tardar más que [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), una hora por defecto. Una copia de seguridad fallida no deja ninguna carpeta; el registro dice `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+El comando de volcado, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), no está instalado, no pudo conectarse o produjo un archivo vacío. Una base de datos grande también puede tardar más que [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), una hora por defecto. Una copia de seguridad fallida no deja ninguna carpeta; el registro dice `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Cómo corregirlo**
 

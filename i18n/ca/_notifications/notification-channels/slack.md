@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Slack
-parent: Canals de notificació
-nav_order: 2
+title: "Slack"
+parent: "Canals"
+nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: eb85537be19112e648469023c1aa8eb48429dd1e
+translated_from: bfe1e7a09fb89a8eabaa7c04bcea1c40e961a4b7
 ---
 
 # Slack
@@ -42,7 +42,7 @@ Cada canal de Slack necessita el seu propi webhook: per a `#ops` i `#dba-approva
 
 ## Afegir-lo
 
-A **Connexions > Notificacions**, **Afegeix un canal de notificació**, posa-li un nom com ara `ops-slack` i tria el tipus **Slack**. El pas **Webhook** demana una sola cosa, el **Webhook**: enganxa-hi la URL que has copiat.
+A **Connexions > Notificacions**, **Afegeix un canal de notificació**, posa-li un nom com ara `ops-slack` i tria el tipus **Slack**. Al pas **Lliurament** (des de la 7.12.0), deixa **Webhook d'entrada**. El pas **Webhook** demana una sola cosa, el **Webhook**: enganxa-hi l'URL que has copiat.
 
 Qualsevol que tingui aquesta adreça pot publicar al teu canal, així que AnsibleForms la tracta com un secret: es desa xifrada i no es torna a mostrar un cop desada. Per canviar-la, enganxa'n una de nova.
 
@@ -52,11 +52,11 @@ Qualsevol que tingui aquesta adreça pot publicar al teu canal, així que Ansibl
 
 Cada missatge té el títol en negreta, el text i botons a sota:
 
-- Una [notificació de job](../notifications/jobs.html) té un botó, cap al job.
-- Una [sol·licitud d'aprovació](../notifications/approvals.html) té, des de la 7.12.0, **Aprova**, **Rebutja** i **Obre la tasca**. Aprova i Rebutja obren la revisió del job a AnsibleForms amb aquesta opció preparada; l'aprovador encara ho confirma allà, després d'iniciar la sessió si cal.
-- Quan es decideix una etapa d'aprovació, arriba un breu seguiment, com ara "Job 42: approved by maria at 10:42", amb un botó cap al job (des de la 7.12.0). Un missatge publicat mitjançant un webhook no es pot canviar després, així que el seguiment és com el canal s'assabenta del resultat.
+- Una [notificació de tasca](../notifications/jobs.html) té un botó, cap a la tasca.
+- Una [sol·licitud d'aprovació](../notifications/approvals.html) té, des de la 7.12.0, **Aprova**, **Rebutja** i **Obre la tasca**. Aprova i Rebutja obren la revisió de la tasca a AnsibleForms amb aquesta opció preparada; l'aprovador encara ho confirma allà, després d'iniciar la sessió si cal.
+- Quan es decideix una etapa d'aprovació, arriba un breu seguiment, com ara "Job 42: approved by maria at 10:42", amb un botó cap a la tasca (des de la 7.12.0). Un missatge publicat mitjançant un webhook no es pot canviar després, així que el seguiment és com el canal s'assabenta del resultat.
 
-Sense **URL arrel pública** (**Sistema > General**, pestanya **Servidor**) els missatges no porten botons, ja que no hi ha cap adreça a la qual enllaçar.
+Sense **URL arrel pública** (**Sistema > General**, pestanya **Servidor**) els missatges no porten botons, ja que no hi ha cap adreça a la qual enllaçar. Només es mantenen els botons Aprova i Rebutja d'una aplicació de Slack, perquè voten a Slack mateix.
 
 ---
 
@@ -83,7 +83,7 @@ Vegeu [Com a codi](../notifications/as-code.html).
 
 ## Votar des de Slack
 
-Des de la 7.12.0 un canal de Slack pot publicar mitjançant una app de Slack en lloc d'un webhook. Les seves sol·licituds d'aprovació porten llavors botons **Aprova** i **Rebutja** que voten des del mateix Slack, després que Slack demani a l'aprovador que ho confirmi. El missatge s'edita a cada vot, com ara "Approved by maria at 10:42 (1 of 2)", i perd els botons un cop decidida l'etapa.
+Des de la 7.12.0 un canal de Slack pot publicar mitjançant una aplicació de Slack en lloc d'un webhook. Les seves sol·licituds d'aprovació porten llavors botons **Aprova** i **Rebutja** que voten des del mateix Slack, després que Slack demani a l'aprovador que ho confirmi. El missatge s'edita a cada vot, com ara "Approved by maria at 10:42. 1 of 2 approvals.", i perd els botons un cop decidida l'etapa.
 
 Res d'internet no necessita arribar a AnsibleForms. AnsibleForms obre ell mateix una connexió cap a Slack (Slack en diu Socket Mode), i els clics tornen per aquesta connexió.
 
@@ -117,26 +117,28 @@ Crea una app de Slack per a cada instància d'AnsibleForms. Slack lliura cada cl
 
 ### Afegir-lo a AnsibleForms
 
-Primer guarda cada token en una credencial de tipus **api** a **Connexions > Credencials**, amb el token com a contrasenya: una per al token del bot, una per al token de l'app. Després afegeix el canal amb el tipus **Slack** i el lliurament **App de Slack**. Demana l'**ID del canal**, la credencial **Token del bot** i la credencial **Token de l'app**.
+Primer guarda cada token en una credencial de tipus **API** a **Connexions > Credencials**, amb el token com a contrasenya: una per al token del bot, una per al token de l'aplicació. Després afegeix el canal amb el tipus **Slack** i el lliurament **App de Slack**. Demana la credencial **Token del bot** i la credencial **Token de l'app**, i després l'**ID del canal**.
 
 Un cop desat, la pàgina del canal mostra la seva **Connexió**: connectat, o per què no. **Envia una prova** comprova tots dos tokens i publica un missatge de prova, així que un bot que no s'ha convidat al canal es veu de seguida.
 
 ### Qui vota
 
-Qui fa el clic és l'usuari d'AnsibleForms amb la mateixa adreça de correu que el seu compte de Slack, entre els usuaris que ja han iniciat sessió alguna vegada a AnsibleForms. El seu vot compta com un vot fet a l'aplicació: s'apliquen els aprovadors de l'aprovació, les delegacions, el nombre d'aprovacions necessàries i la regla que qui sol·licita no aprova el seu propi job. La sortida del job ho diu, com ara "approved by maria, in Slack".
+Qui fa el clic és l'usuari d'AnsibleForms amb la mateixa adreça de correu que el seu compte de Slack: un usuari local, o un usuari d'un directori o de l'inici de sessió únic que ja ha iniciat sessió alguna vegada a AnsibleForms. El seu vot compta com un vot fet a l'aplicació: s'apliquen els aprovadors de l'aprovació, les delegacions, el nombre d'aprovacions necessàries i la regla que qui sol·licita no aprova la seva pròpia tasca. La sortida de la tasca ho diu, com ara "approved by maria, in Slack".
 
-Quan un clic no pot comptar, només qui ha fet el clic veu el motiu a Slack: el seu correu no coincideix amb cap usuari, no és aprovador d'aquesta etapa, o l'etapa ja està decidida.
+Quan un clic no pot comptar, només qui ha fet el clic veu el motiu a Slack: el seu correu no coincideix amb cap usuari, el tenen diversos usuaris, no és aprovador d'aquesta etapa, o l'etapa ja està decidida.
 
 ### Com a codi
+
+Un canal amb una aplicació de Slack anomena les seves dues credencials, aquí declarades al costat, amb els tokens en variables d'entorn:
 
 ```yaml
 controller_credentials:
   - name: slack-bot
-    type: api
+    credential_type: api
     password: ${SLACK_BOT_TOKEN}
 
   - name: slack-app
-    type: api
+    credential_type: api
     password: ${SLACK_APP_TOKEN}
 controller_notifications:
   - name: dba-slack

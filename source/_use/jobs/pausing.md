@@ -2,7 +2,7 @@
 layout: default
 title: Pausing jobs
 parent: Jobs
-nav_order: 3.5
+nav_order: 5
 ---
 
 # Pausing jobs
@@ -94,7 +94,7 @@ When its runner restarted without it, the playbook is paused instead of abandone
 A playbook resumes well when:
 
 * every task has a `name` without Jinja, used by no other task of the playbook;
-* it uses `import_tasks` and `import_role`, no `include_tasks`, `include_role`, `add_host` or `group_by`;
+* it uses `import_tasks` and `import_role`, no `include_tasks`, `include_role`, `add_host`, `group_by` or `run_once`;
 * its tasks are idempotent: the task running when the runner stopped runs again, on every host;
 * its plays run with the `linear` strategy, without `serial` or `vars_prompt`.
 
@@ -110,7 +110,7 @@ Pausing a playbook needs a runner of 7.10.0 or later, and its checkpoints a runn
 |---|---|---|
 | [Node runner](../rte/run.html), `outbound` or `inbound` mode | Yes | Yes |
 | Node runner, deprecated `database` mode | Yes | No: the job ends as abandoned |
-| [Runner](../rte/runner/#pause-and-resume), in Go | Yes, on Docker, Podman and Kubernetes | Yes |
+| [AnsibleForms runner](../rte/runner/#pause-and-resume) | Yes, on Docker, Podman and Kubernetes | Yes |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | No | No |
 
-On Kubernetes, a job the Runner started before its upgrade to 7.10.0 cannot be paused: it logs the pause and the job runs on. A playbook started before 7.10.0 kept no checkpoints and cannot resume after a restart.
+On Kubernetes, a job the runner started before its upgrade to 7.10.0 cannot be paused: it logs the pause and the job runs on. A playbook started before 7.10.0 kept no checkpoints and cannot resume after a restart.

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: MCP 服务器
+title: "MCP 服务器"
 nav_order: 2
 has_children: true
 has_toc: false

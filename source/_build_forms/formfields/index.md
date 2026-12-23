@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Formfields
-nav_order: 2
+title: Fields
+nav_order: 3
 has_children: true
 has_toc: false
 permalink: /formfields/

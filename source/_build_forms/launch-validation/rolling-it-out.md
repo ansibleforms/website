@@ -31,7 +31,7 @@ Move an instance to enforce, and the known limitations
 
 Launch validation does not cover everything yet:
 
-- **Wizard forms** cannot be relaunched with changes, and a wizard job launched before 7.0 cannot be relaunched under `enforce` (it did not store its step values). The MCP server cannot launch wizard forms.
+- **Wizard jobs** launched before 7.0 did not store their step values, so they cannot be relaunched under `enforce`, nor with changes.
 - **Placeholder resolution** in the browser still uses its own copy of the server's code; in rare edge cases (`__undefined__`, quotes inside expressions) the two could resolve a placeholder differently. `log` reveals such differences.
 - **`runLocal`** expressions run in the browser's JavaScript engine in the browser and in a sandbox on the server; the same code produces the same result, except where it depends on the browser's timezone or locale.
 

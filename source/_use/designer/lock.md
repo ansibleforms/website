@@ -18,7 +18,7 @@ One person edits at a time
 
 ## Taking the lock
 
-The designer is off until you switch it on, with the switch at the top right of the designer. Switching it on takes the lock: from then on you are the only one who can save, until you switch it off again.
+The designer is off until you switch it on, with **Start designer**, the switch at the top right of the designer. Switching it on takes the lock: from then on you are the only one who can save, until you switch it off again. It first pulls the forms repositories, so you edit their latest state, and the switch then reads **Locked by me**. Switching it off with unsaved changes asks what to do with them.
 
 Without the lock the designer shows **Designer is not active**, and nothing can be edited.
 
@@ -28,7 +28,7 @@ Saves never overlap: from 7.3.0, while a save, a push or a load runs, a second *
 
 ## When someone else has it
 
-While another user holds the lock, the designer shows **Designer is in use by** that user, and nothing else: no sections, no files.
+While another user holds the lock, the designer shows **Designer is in use by** that user, and nothing else: no files, and the sections in the left menu greyed out.
 
 The switch shows on but greyed out, with **Locked by** and the user's name beside it. You can take the lock once they switch the designer off. Every designer open sees it at once when the lock is taken or freed, without a reload.
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Query jq
-parent: Espressioni
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "Query jq"
+parent: "Espressioni"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # Query jq
@@ -38,8 +38,8 @@ Dalla 7.3.0 un filtro jq gira al massimo per [`JQ_TIMEOUT_SECONDS`](../customiza
 
 ## Funzioni jq integrate
 
-Tutte le funzioni che recuperano dati accettano una JSON query (jq), un linguaggio per manipolare oggetti e array di dati.  
-Quando manipoli i dati, potresti dover convertire i byte in KB, MB o GB, o arrotondare i numeri.  
+Le funzioni REST, file, credenziali, query di database e SSH accettano una query JSON (jq), per rimodellare oggetti e array.
+Quando manipoli i dati, potresti dover convertire i byte in KB, MB o GB, o arrotondare i numeri.
 Per questo AnsibleForms include alcune funzioni jq personalizzate:
 
 - **fn2KB**: da byte a KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+Puoi anche aggiungere funzioni jq tue, vedi [Le tue funzioni](remote.html#your-own-functions). La proprietà di campo `jq` rimodella solo il risultato di una `query`: in un campo con una `expression`, passa invece il jq alla funzione.

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Limitações
-parent: Servidor MCP
+title: "Limitações"
+parent: "Servidor MCP"
 nav_order: 3
-translated_from: 871217e8a06e50d0541fc5be173c210e0d3b24d0
+translated_from: 5b58138e59cf3da21dc05824a78ba9147a0865ef
 ---
 
 # Limitações
@@ -33,8 +33,7 @@ As expressões do lado do servidor (sem `runLocal`) passam pelas mesmas regras d
 
 Alguns formulários e campos ainda não podem ser usados através do servidor MCP:
 
-- Os **formulários wizard** ainda não podem ser lançados. Os seus passos podem ser resolvidos com `subform`.
 - Os **campos de ficheiro** não podem ser preenchidos; um formulário cujo campo de ficheiro tenha um valor é recusado.
 - **Linhas de lista** (e um campo `yaml` com um subform, que é uma dessas linhas): cada linha que envia, exceto uma que tenha o `deleteMarker` da lista, é resolvida através do seu subform com os valores do formulário como `__parent__` e depois validada. Isto inclui listas aninhadas, onde `__parent__.__parent__` chega ao formulário. Envie linhas simples, ou seja, os valores brutos dos campos do subform. As linhas que falham são listadas por campo de lista em `rowErrors` (`vms[1].disks[0].size (missing)` na mensagem). São aceites no máximo 500 linhas por chamada, somando todos os níveis.
 - Um enum deixado em `__auto__` nunca é preenchido com a sua primeira opção; quem chama tem de escolher.
-- Cada pedido MCP cria uma entrada no registo de auditoria (ação "Pedido MCP (agente de IA)"); a tarefa propriamente dita é registada em nome do utilizador, como em qualquer outro lançamento.
+- Cada pedido MCP cria uma entrada no registo de auditoria (ação "Pedido MCP (agente de IA)"); a tarefa propriamente dita é registada em nome do utilizador, como em qualquer outro lançamento. A partir da 7.6.0, uma ferramenta que lança, planeia, agenda, guarda ou elimina acrescenta uma entrada própria, como "Tarefa iniciada (agente de IA)", com o que criou ou o motivo da recusa, nunca os valores.

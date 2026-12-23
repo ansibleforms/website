@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Śledzenie zadania
-parent: Zadania
-nav_order: 2
-translated_from: 0975084ad52e095d60ba510309e4531d075e4072
+title: "Śledzenie zadania"
+parent: "Zadania"
+nav_order: 3
+translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
 ---
 
 # Śledzenie zadania
@@ -19,7 +19,7 @@ Wynik na żywo, extravars, filtry i pobieranie
 
 ## Śledzenie zadania
 
-Kliknięcie zadania otwiera jego stronę: formularz zadania jako tytuł, jego akcje w nagłówku i jego wynik poniżej.
+Kliknięcie zadania otwiera jego stronę: jego numer jako tytuł (**Zadanie #73**), jego akcje obok i jego wynik poniżej.
 
 ![Wynik zadania](../assets/screenshots/job-output.jpg)
 
@@ -27,13 +27,13 @@ Od wersji 7.3.0 strona składa się z kart, a każdą można zwinąć pod jej na
 
 | Karta | Co pokazuje |
 |---|---|
-| **Podsumowanie** | Nazwę, stan i typ zadania jako nagłówek, a pod nim informacje o zadaniu w siatce z trzema kolumnami (dwiema, a potem jedną na wąskiej stronie) |
+| **Podsumowanie** | Formularz, stan i typ zadania jako nagłówek, a poniżej fakty o nim: co działało i na których hostach, kto je uruchomił i kiedy. Zadanie z zatwierdzeniem ma tu też swoje [etapy i głosy](../profile/approvals/answering.html#who-voted) |
 | **Workflow** | Dla zadania workflow, także zadania workflow AWX lub AAP, jego graf i liczbę węzłów (zobacz [Graf workflow](#the-workflow-graph)) |
 | **Wynik** | Wynik zadania i jego pasek narzędzi |
 
 Zadanie, które działało na AWX, AAP, Ascender, Jenkins, Semaphore lub Rundeck, pokazuje tam swój numer jako link do swojej strony w tym narzędziu, otwierany w nowej karcie. Link jest zapisany w zadaniu, więc działa nadal, gdy runner zostanie później przemianowany lub usunięty.
 
-Strona aktualizuje się na żywo: serwer wysyła zdarzenie za każdym razem, gdy zadanie zostaje uruchomione, zmienia stan, zapisuje wynik lub zostaje usunięte, a strona ponownie odczytuje zadanie, więc wynik rośnie w miarę jego zapisywania. Lista zadań aktualizuje się w ten sam sposób. **Odśwież** przeładowuje zadanie ręcznie.
+Strona aktualizuje się na żywo: serwer wysyła zdarzenie za każdym razem, gdy zadanie zostaje uruchomione, zmienia stan, zapisuje wynik lub zostaje usunięte, a strona ponownie odczytuje zadanie, więc wynik rośnie w miarę jego zapisywania. Lista zadań aktualizuje się w ten sam sposób.
 
 Gdy jesteś na końcu wyniku, strona przewija się za nim w dół, gdy przychodzą nowe wiersze. Przewiń w górę, aby przeczytać wcześniejszy wiersz, a strona zostanie tam, gdzie jesteś: nad dołem wyniku pojawi się wtedy **Przejdź do najnowszych**, które zmieni się w **Nowe wiersze**, gdy przyjdą kolejne. Kliknij je lub przewiń z powrotem na koniec, aby znów śledzić nowe wiersze. Wynik na stronie formularza po **Wyślij** i [log serwera](../production/logs.html) śledzą nowe wiersze w ten sam sposób.
 
@@ -46,7 +46,6 @@ Pasek narzędzi wyniku zawiera:
 | **Pokaż parametry** | Zastępuje **Pokaż extravars** dla zadania Jenkins: wartości, z którymi działało, czyli jego parametry builda |
 | **Pokaż payload** | Zastępuje **Pokaż extravars** dla zadania Rundeck: payload, który zostało mu wysłane |
 | **Hosty i zadania** | Pokazuje hosty i zadania playbooka nad jego wynikiem (zobacz [Hosty i zadania](#hosts-and-tasks)) |
-| **Odśwież** | Przeładowuje wynik |
 | **Zastosuj filtr** | Ukrywa zadania, których nazwa pasuje do filtra wyniku; **Usuń filtr** pokazuje je ponownie |
 | **Kopiuj wynik** | Kopiuje wynik jako zwykły tekst, z zastosowanym filtrem lub bez |
 | **Pobierz wynik** | Pobiera wynik jako `ansibleforms-job-<id>.txt` |
@@ -55,7 +54,7 @@ Pasek narzędzi wyniku zawiera:
 
 Po lewej stronie paska narzędzi przycisk **Zwiń wszystko** zwija każdą sekcję wyniku (każdy play i każde zadanie) i zmienia się w **Rozwiń wszystko**, który ponownie je rozwija.
 
-**Pokaż extravars** wymaga opcji roli `showExtravars`, a **Pokaż artefakty** opcji roli `showArtifacts` (zobacz [opcje ról](../repositories/roles.html#role-options)). Wartości pól haseł i kluczy pasujących do [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) są maskowane.
+**Pokaż extravars** wymaga opcji roli `showExtravars`, a **Pokaż artefakty** opcji roli `showArtifacts` (zobacz [opcje ról](../repositories/role-options.html)). Wartości pól haseł i kluczy pasujących do [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) są maskowane.
 
 Filtr ustawia [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), domyślnie `\[low\]`. Dodaj `[low]` do nazwy hałaśliwego zadania, a **Zastosuj filtr** ukryje to zadanie i jego wiersze.
 
@@ -81,13 +80,13 @@ Od wersji 7.3.0 długi wynik, na stronie zadania i pod formularzem po **Wyślij*
 | **2 nieudane** | Liczy nieudane zadania, pomijając błędy, które Ansible miał zignorować; każde kliknięcie przechodzi do następnego, rozwiniętego i podświetlonego. Bez nieudanych zadań **1 błąd** liczy zamiast tego wiersze błędów |
 | Numery wierszy | Każdy numer wiersza jest linkiem do swojego wiersza, np. `#L45` w adresie: otwarcie tego adresu przewija do wiersza i go podświetla |
 | Przyciski w górę i w dół | Wyświetlane w prawym dolnym rogu po przewinięciu strony, aby wrócić na górę lub przejść na koniec |
-| **Uruchomione** i **Przerwij** | Gdy zadanie działa, pasek strony formularza jest przytrzymywany na dole okna, a **Przerwij** w nim od razu zatrzymuje zadanie |
+| **Uruchomione** i **Przerwij** | Gdy zadanie działa, pasek z jego stanem jest przytrzymywany na dole okna. **Przerwij** w nim od razu zatrzymuje zadanie, natomiast **Przerwij zadanie** u góry najpierw pyta |
 
 ---
 
 ## Wyniki zadań
 
-Od wersji 7.3.0 wiersz wyniku hosta w wyniku playbooka otwiera ten wynik w oknie dialogowym **Wynik zadania**, tak jak w AWX. Wiersz, treść wyniku po nim (`=> { ... }`) i błąd wypisany przed nieudanym wynikiem są podświetlane jako jeden blok po najechaniu, a kliknięcie otwiera okno dialogowe. Działa to na stronie zadania i pod formularzem po **Wyślij**, dla playbooka, który działał na runnerze AnsibleForms w wersji 7.3.0 lub nowszej, ponieważ wynik pochodzi z tych samych zdarzeń co [Hosty i zadania](#hosts-and-tasks). Okno dialogowe ma następujące karty:
+Od wersji 7.3.0 wiersz wyniku hosta w wyniku playbooka otwiera ten wynik w oknie dialogowym **Wynik zadania**, tak jak w AWX. Wiersz, treść wyniku po nim (`=> { ... }`) i błąd wypisany przed nieudanym wynikiem są podświetlane jako jeden blok po najechaniu, a kliknięcie otwiera okno dialogowe. Działa to na stronie zadania i pod formularzem po **Wyślij**, dla zadań, które mają [Hosty i zadania](#hosts-and-tasks), ponieważ wynik pochodzi z tych samych zdarzeń. Okno dialogowe ma następujące karty:
 
 | Karta | Co pokazuje |
 |---|---|
@@ -101,7 +100,7 @@ Od wersji 7.5.0 cały wynik, a wraz z nim karty **JSON**, **YAML** i karty wyjś
 
 ## Graf workflow
 
-Od wersji 7.3.0 graf działającego workflow przesuwa się tak, aby działający węzeł był widoczny. Jeśli przewiniesz graf w inne miejsce, zostanie tam, gdzie go zostawiłeś, z przyciskiem **Śledź działający węzeł**, aby znów go śledzić. Najechanie na węzeł pokazuje jego kartę z pełną nazwą i wyróżnia węzeł oraz jego połączenia, a reszta grafu jest przygaszona. Graf ma przyciski **Dopasuj do ekranu** i **Pełny ekran**, a pod formularzem po **Wyślij** kliknięcie węzła otwiera jego wynik tak jak na stronie zadania.
+Od wersji 7.3.0 graf działającego workflow przesuwa się tak, aby działający węzeł był widoczny. Jeśli przewiniesz graf w inne miejsce, zostanie tam, gdzie go zostawiłeś, z przyciskiem **Śledź działający węzeł**, aby znów go śledzić. Najechanie na węzeł pokazuje jego kartę z pełną nazwą i wyróżnia węzeł oraz jego połączenia, a reszta grafu jest przygaszona. Graf przesuwa się przeciąganiem, a powiększa kółkiem myszy lub przyciskami **+** i **-**, ma przyciski **Dopasuj do ekranu** i **Pełny ekran**, a pod formularzem po **Wyślij** kliknięcie węzła otwiera jego wynik tak jak na stronie zadania.
 
 Węzeł przeniesiony przez [ponowne uruchomienie od nieudanego węzła](../workflows/running.html#relaunch-from-the-failed-node) jest wyszarzony, ze stanem *z poprzedniego uruchomienia*: w tym przebiegu nie uruchomił żadnego zadania, więc nie ma wyniku do otwarcia.
 
@@ -118,11 +117,11 @@ Od wersji 7.7.0 zadanie workflow Ascender pokazuje też to, co Ascender dodaje d
 
 ## Hosty i zadania
 
-Od wersji 7.3.0 zadanie playbooka, które działało na runnerze AnsibleForms w wersji 7.3.0 lub nowszej, zapisuje swoje zdarzenia strukturalne obok wyniku tekstowego: każdy play, zadanie i wynik hosta oraz podsumowanie. **Hosty i zadania** na pasku narzędzi wyniku pokazuje je w panelu nad wynikiem, na stronie zadania i pod formularzem po **Wyślij**. Przycisk jest dostępny, gdy zadanie ma zdarzenia, a panel jest odczytywany ponownie co kilka sekund, gdy zadanie działa:
+Od wersji 7.3.0 zadanie playbooka, które działało na runnerze AnsibleForms w wersji 7.3.0 lub nowszej, zapisuje swoje zdarzenia strukturalne obok wyniku tekstowego: każdy play, zadanie i wynik hosta oraz podsumowanie. Od wersji 7.5.0 ma je też zadanie na AWX, AAP lub Ascender. **Hosty i zadania** na pasku narzędzi wyniku pokazuje je w panelu nad wynikiem, na stronie zadania i pod formularzem po **Wyślij**. Przycisk jest dostępny, gdy zadanie ma zdarzenia, a panel śledzi zadanie, gdy ono działa:
 
 | Widok | Co pokazuje |
 |---|---|
-| **Siatka** | Podsumowanie dla każdego hosta (ok, changed, failed, unreachable, skipped, rescued, ignored), a potem siatkę hostów według zadań: każda komórka jest pokolorowana według wyniku hosta dla danego zadania, z komunikatem i czasem po najechaniu, albo *nie uruchomiono* |
+| **Zadanie** | Hosty, każdy ze swoimi licznikami (ok, changed, failed, unreachable, skipped, rescued, ignored), potem zadania według playów, każde z wynikami i czasem albo *nie uruchomiono*. Kliknięcie hosta pokazuje tylko jego wyniki, a kliknięcie zadania otwiera wynik i komunikat każdego hosta |
 | **Oś czasu** | Każde zadanie jako pasek o długości odpowiadającej najwolniejszemu hostowi, z czasem w sekundach i sumą |
 
-Wynik tekstowy pozostaje bez zmian. Zdarzenia zapisuje własna wtyczka callback runnera `af_events`, więc playbook nie wymaga żadnych zmian.
+Wynik tekstowy pozostaje bez zmian. Na runnerze AnsibleForms zdarzenia zapisuje jego własna wtyczka callback `af_events`, na pozostałych są odczytywane z własnych zdarzeń zadania, więc playbook nie wymaga żadnych zmian.

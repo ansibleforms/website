@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: Campos de formulario
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "Campos"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Campo Enum
@@ -56,10 +56,10 @@ Las propiedades disponibles para un campo `enum`, agrupadas por finalidad:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">añadido en la versión {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ Las propiedades disponibles para un campo `enum`, agrupadas por finalidad:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (por defecto)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ Las propiedades disponibles para un campo `enum`, agrupadas por finalidad:
 
 ## Árboles
 
-Las filas pueden contener sus propias filas: un grupo con sus jobs, un centro de datos con sus clústeres y sus hosts. Indique la clave que las contiene en `childrenColumn` y el enum muestra un árbol desplegable, tan profundo como lleguen los datos. Con una columna parece un árbol, con varias una tabla cuyas filas se despliegan.
+Desde la 7.9.0 las filas pueden contener sus propias filas: un grupo con sus trabajos, un centro de datos con sus clústeres y sus hosts. Indica la clave que las contiene en `childrenColumn` y el enum muestra un árbol desplegable, tan profundo como lleguen los datos. Con una columna parece un árbol, con varias una tabla cuyas filas se despliegan.
 
 ```yaml
 - name: groups
@@ -163,7 +163,7 @@ Seleccionar una fila nunca selecciona sus hijos. Cuando se pueden seleccionar va
 
 ## Detalles
 
-Una fila puede mostrar más que sus columnas. `detailView` indica dónde:
+Desde la 7.9.0 una fila puede mostrar más que sus columnas. `detailView` indica dónde:
 
 - `row`: cada fila recibe un icono de información al final, y un clic en él abre los detalles de la fila debajo de ella.
 - `split`: las filas a la izquierda, los detalles de la última fila pulsada a la derecha. Para un enum `sticky`; una lista desplegable los muestra como con `row`.
@@ -222,7 +222,7 @@ Ejemplos de campos `enum`, en YAML:
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definición del campo, en YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

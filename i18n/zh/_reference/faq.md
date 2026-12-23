@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 常见问题
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "常见问题"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # 常见问题
@@ -28,7 +28,7 @@ translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
 - 一个 `worker` 运行后台任务：schema 及其升级、配置种子、调度、每晚备份、仓库同步和清理。同一时间只有一个 worker 在工作，它持有一个数据库锁；第二个 worker 会等待，并在第一个停止时接管
 - `rte` 启动已弃用的 [Node 运行器](rte/run.html)；[AnsibleForms 运行器](rte/runner/)有它自己的镜像
 
-控制器节点和 worker 共享数据库、持久卷和 `ENCRYPTION_SECRET`。socket 模式（出站或入站，参见 [模式](rte/modes.html)）的运行器既不需要数据库也不需要 `ENCRYPTION_SECRET`。聊天助手需要会话保持，每个节点各自保存日志。参见 [扩展](production/scaling.html) 和 [scale](https://github.com/ansibleforms/docker/tree/main/scale) 示例配置。
+控制器节点和 worker 共享数据库、持久卷和 `ENCRYPTION_SECRET`。套接字模式（出站或入站，参见 [模式](rte/modes.html)）的运行器既不需要数据库也不需要 `ENCRYPTION_SECRET`。聊天助手需要会话保持，每个节点各自保存日志。参见 [扩展](production/scaling.html) 和 [scale](https://github.com/ansibleforms/docker/tree/main/scale) 示例配置。
 
 ### 多仓库表单管理
 
@@ -36,7 +36,7 @@ translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
 
 ### 关于仓库
 
-AnsibleForms 在仓库路径（`REPO_PATH`）下克隆和拉取 Git 仓库，在 **设置 > 仓库** 下管理。它的用途类型决定它包含什么：表单、playbook、角色、凭据以及保存在 git 中的其他所有设置。参见 [Git 仓库](repositories/)。
+AnsibleForms 在仓库路径（`REPO_PATH`）下克隆和拉取 Git 仓库，在 **设置 > 连接 > 仓库** 下管理。它的用途类型决定它包含什么：表单、playbook、角色、凭据以及保存在 git 中的其他所有设置。参见 [Git 仓库](repositories/)。
 
 ### VS Code 中表单文件的验证
 
@@ -110,10 +110,10 @@ job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.j
 
 playbook 结束、最后的内容保存到作业后，运行器会删除该文件。
 
-**支持 ANSI 颜色编码。**  
+**支持 ANSI 颜色编码。**
 日志消息中的标准 ANSI 转义码（例如绿色为 `\033[92m`，红色为 `\033[91m`）会在界面中渲染为颜色，因此成功、警告和错误状态一目了然。
 
-**典型用例：**  
+**典型用例：**
 一个执行一长串 API 调用或数据操作的自定义 Python Ansible 模块（例如 SnapMirror DR 工作流）可以每一步向日志文件追加一行。在 AnsibleForms 中查看该作业的操作人员会在作业页面跟踪作业时，于日志文件部分看到实时进度。
 
 ### AnsibleForms info
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 制作级联下拉框。
 
-`enum` 字段（下拉框）的 `query` 或 `expression` 属性中可以包含占位符，格式为 `$(another_field)` 或 `$(another_field[0].name)`。  
-一旦被引用的字段发生变化，引用它的字段就会重新求值，从而形成动态的级联下拉框。  
+`enum` 字段（下拉框）的 `query` 或 `expression` 属性中可以包含占位符，格式为 `$(another_field)` 或 `$(another_field[0].name)`。
+一旦被引用的字段发生变化，引用它的字段就会重新求值，从而形成动态的级联下拉框。
 客户端 Web 应用每 100 毫秒重新对字段求值一次；在当前的处理器和 Chromium 引擎上，体验非常流畅。
 
 {: .note }
-> 对另一个 enum 字段的引用返回的是所选的值，**而不是** 完整的下拉列表。请使用 `placeholderColumn` 属性或 `$(city.name)` 这样的点号写法。  
+> 对另一个 enum 字段的引用返回的是所选的值，**而不是** 完整的下拉列表。请使用 `placeholderColumn` 属性或 `$(city.name)` 这样的点号写法。
 > **v4.0.20 新增**：把 placeholderColumn 设为 "*" 会输出整条记录，而不是单独一列。
 
 示例查询 `CONN1`，它是 连接 > 数据库 中的 [数据库](databases.html)（从 7.5.0 起），或类型为数据库的凭据。
@@ -242,8 +242,8 @@ expression: $(__user__.roles)
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -260,14 +260,14 @@ expression: $(__user__.roles)
 
 引用另一个字段的值。
 
-占位符是对表单中其他字段的引用。  
-占位符的格式始终为 `$(reference)`，表达式和查询中都可以包含占位符。  
-指向简单字段（text、number、password）的占位符保存的是该字段的值。  
-指向基于对象的 enum 字段的占位符，必须使用 `placeholderColumn` 属性或 `$(city.name)` 这样的点号写法。  
+占位符是对表单中其他字段的引用。
+占位符的格式始终为 `$(reference)`，表达式和查询中都可以包含占位符。
+指向简单字段（text、number、password）的占位符保存的是该字段的值。
+指向基于对象的 enum 字段的占位符，必须使用 `placeholderColumn` 属性或 `$(city.name)` 这样的点号写法。
 指向 expression 字段的占位符会返回完整的对象，您也可以使用类似 JavaScript 的高级引用，例如 `$(myarray[0].name)`。
 
 {: .important }
-> 占位符在表达式求值 **之前** 被替换。如果您期望结果是字符串，必须用引号把它括起来。  
+> 占位符在表达式求值 **之前** 被替换。如果您期望结果是字符串，必须用引号把它括起来。
 > **v4.0.20 新增**：把 placeholderColumn 设为 "*" 会输出整条记录，而不是单独一列。
 
 ```yaml
@@ -281,11 +281,11 @@ expression: $(__user__.roles)
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ Enum 默认值。
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -542,7 +542,7 @@ wizard:
 #### `optional: true`：允许跳过可见的步骤
 {: .no_toc }
 
-该步骤在步骤条中 **始终显示**，但用户可以不填写就点击 **下一步**，即使从未访问或完成该页面，也允许 **提交**：
+该步骤显示在步骤条中，**下一步** 旁边有 **跳过** 按钮。跳过的步骤不会被验证，也不发送任何值；其他每个可见步骤都必须用 **下一步** 完成，才允许 **提交**：
 
 ```yaml
 wizard:
@@ -553,7 +553,7 @@ wizard:
     optional: true
 ```
 
-用户可以打开 Advanced 页面，保持为空，点击下一步，直接进入确认页面。
+用户可以在 Advanced 页面上按 **跳过**，直接进入审核页面，该页面会将此步骤列为已跳过。**下一步** 仍会检查该页面，因此要使用它，必须填写必填字段。
 
 {: .note }
 > `when:` 控制 *可见性*；`optional:` 控制 *该页面是否必须完成*。不要组合使用它们：要让页面消失，请使用 `when:`；要让它保持可见但可以跳过，请使用 `optional:`。
@@ -603,7 +603,7 @@ wizard:
 传递凭据。
 
 凭据可以通过以下几种方式传递：
-* 使用字段属性 `asCredential`  
+* 使用字段属性 `asCredential`
 * 使用 `credentials` 表单属性（键值对）
 * 使用名为 `__credentials__` 的 extravar
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -802,9 +802,9 @@ fields:
 
 自定义 AnsibleForms。
 
-AnsibleForms 是一个 Web 应用。在 Node.js 中原生运行时，您可以替换或修改它的文件。  
-不过，推荐的做法是以 Docker 镜像运行它，并添加卷或文件映射。Docker Compose 项目已经映射了一些目录，用于持久保存数据库、playbook、日志、证书和 SSH 密钥，您还可以添加更多映射。自定义徽标在 **徽标** 设置页面上传。  
-`custom.js` 文件存放您自己的 JavaScript 函数，供表达式使用。内置函数使用前缀 `fn.`（例如 fn.fnRestBasic）；自定义函数使用前缀 `fnc.`。  
+AnsibleForms 是一个 Web 应用。在 Node.js 中原生运行时，您可以替换或修改它的文件。
+不过，推荐的做法是以 Docker 镜像运行它，并添加卷或文件映射。Docker Compose 项目已经映射了一些目录，用于持久保存数据库、playbook、日志、证书和 SSH 密钥，您还可以添加更多映射。自定义徽标在 **设置 > 外观 > 品牌** 下上传。
+`custom.js` 文件存放您自己的 JavaScript 函数，供表达式使用。内置函数使用前缀 `fn.`（例如 fn.fnRestBasic）；自定义函数使用前缀 `fnc.`。
 同样，您可以在 `jq.custom.definitions` 文件中添加您自己的 jq 定义。
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 启用 ytt。
 
-要使用 ytt，请设置 `USE_YTT=1`。  
+要使用 ytt，请设置 `USE_YTT=1`。
 关于 ytt 的更多信息，请参见 https://carvel.dev/ytt/。
 
 {: .important }  
-> 此功能尚未经过广泛测试，自作为增强功能加入以来也没有收到任何反馈。  
+> 此功能尚未经过广泛测试，自作为增强功能加入以来也没有收到任何反馈。
 > 使用 ytt 时，必须禁用设计器：设计器会把 YAML 文件转换为中间 JSON，从而丢掉 ytt 语法（它由 YAML 注释构成）。
 
-根目录中必须存在一个 `lib` 目录；它会自动包含在 ytt 调用中。可以通过设置带前缀的环境变量来全局提供数据：  
+根目录中必须存在一个 `lib` 目录；它会自动包含在 ytt 调用中。可以通过设置带前缀的环境变量来全局提供数据：
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -884,7 +884,7 @@ constants:
 
 ### 如何限制用户能做的事（角色选项）？
 
-除了限制角色可以看到哪些表单之外，角色的 `options` 还可以为其成员开启或关闭界面功能。所有选项、其默认值以及选项在多个角色之间如何组合，请参见 [角色选项](repositories/roles.html#role-options)。
+除了限制角色可以看到哪些表单之外，角色的 `options` 还可以为其成员开启或关闭界面功能。所有选项、其默认值以及选项在多个角色之间如何组合，请参见 [角色选项](repositories/role-options.html)。
 
 ### 如何在 playbook 或表单中实现自定义 RBAC 逻辑？
 
@@ -1272,3 +1272,4 @@ __parent__:
 
 {: .note }
 > `$(__parent__.available_departments)` 返回该字段的 **当前值**，因此如果该字段本身是一个动态的 expression 字段，子表单看到的始终是父表单中最新的求值结果。
+

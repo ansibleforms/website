@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Einen Workflow ausführen
+title: "Einen Workflow ausführen"
 nav_order: 4
-translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
+translated_from: 8423fcb2d150bb0614e09623a8845761b3611fac
 ---
 
 # Einen Workflow ausführen
@@ -32,7 +32,7 @@ Ein Formular vom [Typ `workflow`](../forms/workflow.html) startet einen Workflow
       default: orders-api
 ```
 
-Die Felder des Formulars erreichen jeden Knoten als Extra-Vars, ebenso seine [`credentials`](../forms/workflow.html#workflow_credentials), unter den Namen, die das Formular ihnen gibt, so wie die eines mehrstufigen Formulars dessen Schritte erreichen:
+Die Felder des Formulars erreichen jeden Knoten als Extra-Vars, ebenso seine [`credentials`](../forms/workflow.html#workflow_credentials), unter den Namen, die das Formular ihnen gibt, so wie die eines Multistep-Formulars dessen Schritte erreichen:
 
 ```yaml
 - name: Provision NAS storage
@@ -42,21 +42,21 @@ Die Felder des Formulars erreichen jeden Knoten als Extra-Vars, ebenso seine [`c
     ontap: ontap_automation   # every node's playbook gets `ontap`
 ```
 
-Die eigenen Zugangsdaten eines Knotens, in der Workflow-Datei gesetzt, erreichen sein Playbook unter ihrem eigenen Namen und gewinnen bei einem Namen, den beide verwenden. Im Tab Visuell eines Formulars im Designer ist **Workflow** eine Liste der Workflow-Dateien des Designers.
+Die eigenen Anmeldedaten eines Knotens, in der Workflow-Datei gesetzt, erreichen sein Playbook unter ihrem eigenen Namen und gewinnen bei einem Namen, den beide verwenden. Im Tab Visuell eines Formulars im Designer ist **Workflow** eine Liste der Workflow-Dateien des Designers.
 
-Ein bloßer Dateiname wird auch in einem Unterordner gefunden, wenn nur eine Datei ihn trägt. Zwei Workflows mit demselben Namen stoppen ein Formular, das ihn über seinen Namen nennt, und der Designer warnt, wenn Sie den zweiten speichern: Benennen Sie einen um oder nennen Sie seine Datei. Ein Workflow, der nicht gefunden wird, beendet den Job als fehlgeschlagen, mit dem Grund in seiner Ausgabe.
+Ein bloßer Dateiname wird auch in einem Unterordner gefunden, wenn nur eine Datei ihn trägt. Zwei Workflows mit demselben Namen stoppen ein Formular, das ihn über seinen Namen nennt, und der Designer warnt, wenn Sie den zweiten speichern: Benennen Sie einen um oder nennen Sie seine Datei. Eine Datei, die mehrere Workflows enthält, kann selbst nicht genannt werden: Nennen Sie den auszuführenden Workflow. Ein Workflow, der nicht gefunden wird, beendet den Job als fehlgeschlagen, mit dem Grund in seiner Ausgabe.
 
 ---
 
 ## Der Job
 
-Ein Workflow-Job läuft auf dem Controller, und jeder Playbook-Knoten läuft als eigener Job, ein Kind des Workflow-Jobs, so wie die Schritte eines mehrstufigen Formulars: ein Playbook des Designers auf einem AnsibleForms-Runner oder, bei einem Knoten mit `runner:`, die Vorlage oder der Job dieses Runners auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins (siehe [Wo ein Knoten läuft](designer.html#where-a-node-runs)). Die Seite des Jobs zeichnet den Workflow live: jeden Knoten nach seinem Status eingefärbt, die Verbindungen, die ausgelöst haben, und die Knoten, die nicht laufen werden. Die Angaben oben nennen den Workflow anstelle eines Playbooks.
+Ein Workflow-Job läuft auf dem Controller, und jeder Playbook-Knoten läuft als eigener Job, ein Kind des Workflow-Jobs, so wie die Schritte eines Multistep-Formulars: ein Playbook des Designers auf einem AnsibleForms-Runner oder, bei einem Knoten mit `runner:`, die Vorlage oder der Job dieses Runners auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins (siehe [Wo ein Knoten läuft](designer.html#where-a-node-runs)). Die Seite des Jobs zeichnet den Workflow live: jeden Knoten nach seinem Status eingefärbt, die Verbindungen, die ausgelöst haben, und die Knoten, die nicht laufen werden. Die Angaben oben nennen den Workflow anstelle eines Playbooks.
 
 - **Klicken Sie auf einen beendeten Knoten**, um seine Ausgabe in einem Dialog zu öffnen.
-- **Die Ausgabe** enthält die Ausgabe jedes Knotens unter einem Banner `WORKFLOW NODE [identifier] (status)`, in der Reihenfolge, in der die Knoten beendet wurden.
+- **Die Ausgabe** enthält die Ausgabe jedes Knotens unter einem Banner `WORKFLOW NODE [identifier] (status) #n`, in der Reihenfolge, in der die Knoten beendet wurden. Darunter sagt eine bedingte Verbindung, die nicht genommen wurde, den Grund, etwa `skipping: [deploy-prod] target_env ≠ prod`.
 - **Extra-Variablen anzeigen** und **Artefakte anzeigen**, im Kopf jedes Knotens in der Ausgabe und im Dialog, der aus dem Graph geöffnet wird, zeigen die eigenen Extravars und Artefakte dieses Knotens (`{}`, wenn er keine hat), als JSON oder YAML, mit einer Schaltfläche Kopieren.
 
-Die Extravars eines Knotens enthalten, was die Knoten vor ihm weitergegeben haben, und seine Artefakte, was sein Playbook mit `set_stats` gesammelt hat. Die beiden Schaltflächen folgen den [Rollenoptionen](../repositories/roles.html#role-options) `showExtravars` und `showArtifacts`. Dieselben Daten liefert `GET /api/v2/job/{id}/node/{nodeId}`, für jeden, der den Job sehen darf.
+Die Extravars eines Knotens enthalten, was die Knoten vor ihm weitergegeben haben, und seine Artefakte, was sein Playbook mit `set_stats` gesammelt hat. Die beiden Schaltflächen folgen den [Rollenoptionen](../repositories/role-options.html) `showExtravars` und `showArtifacts`. Dieselben Daten liefert `GET /api/v2/job/{id}/node/{nodeId}`, für jeden, der den Job sehen darf.
 
 Der Job schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behandelt hat, nach der Regel von AWX; andernfalls ist er erfolgreich.
 
@@ -66,20 +66,22 @@ Der Job schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behande
 
 Ein Genehmigungsknoten hält den Workflow-Job an, bis jemand darauf antwortet. Erreicht der Workflow einen Genehmigungsknoten, wechselt der Status des Jobs zu **Wartet auf Genehmigung**: Das erscheint in der Glocke und auf der Seite des Jobs, wie bei einem [Genehmigungspunkt](../forms/approval.html) eines Formulars. Der Name des Knotens ist der Titel der Genehmigung und seine Beschreibung die Nachricht; der Rest kommt aus dem `approval` des Formulars:
 
-- seine `roles` entscheiden, wer genehmigen oder ablehnen kann, und `allowSelf`, ob der Starter auch genehmigen darf;
+- seine `roles` und ab 7.12.0 seine `groups` und `users` entscheiden, wer genehmigen oder ablehnen kann, und `allowSelf`, ob auch genehmigen darf, wer den Job gestartet hat;
+- sein `required`, sein `timeout` und sein `onTimeout` (ab 7.12.0) sagen, wie viele genehmigen müssen und wie lange er wartet, sofern der Knoten nicht seine eigenen `required_approvals`, `timeout` und `on_timeout` setzt (siehe [Knotentypen](file.html#node-types));
+- seine `stages` (ab 7.12.0) laufen an jedem Genehmigungsknoten, und Quorum und Frist des Knotens selbst werden dann nicht verwendet;
 - an seine `notifications` und `channels` wird die Anfrage gesendet.
 
-Ein Workflow-Formular ohne `approval` hält den Job an einem Genehmigungsknoten trotzdem an, aber dann kann nur ein Admin genehmigen.
+Ein Workflow-Formular ohne `approval` hält den Job an einem Genehmigungsknoten trotzdem an, aber dann kann nur ein Admin genehmigen. Ein Workflow-Job wartet immer nur auf eine Genehmigung: Andere inzwischen erreichte Genehmigungsknoten reihen sich dahinter ein, während die anderen Zweige weiterlaufen.
 
 - **Genehmigt**: Der Knoten ist erfolgreich, und der Workflow geht entlang seiner Verbindungen *bei Erfolg* weiter.
 - **Abgelehnt**: Der Knoten schlägt fehl, und der Workflow geht entlang seiner Verbindungen *bei Fehler* weiter.
-- **Zeitüberschreitung**: Nach Ablauf des Zeitlimits des Knotens ohne Antwort schlägt der Knoten ebenfalls fehl.
+- **Abgelaufen** ohne Antwort, schlägt der Knoten ebenfalls fehl, oder er gelingt, wenn der Ablauf genehmigt.
 
 ---
 
 ## Abbrechen
 
-**Abbrechen** bei einem laufenden Workflow-Job stoppt ihn: Die laufenden Knoten-Jobs werden abgebrochen, es startet nichts mehr, und eine Genehmigung, auf die er wartet, wird storniert. Auch ein Workflow-Job, der auf eine Genehmigung wartet, kann abgebrochen werden.
+**Abbrechen** bei einem laufenden Workflow-Job stoppt ihn: Die laufenden Knoten-Jobs werden abgebrochen, es startet nichts mehr, und eine Genehmigung, auf die er wartet, wird storniert. Auch ein Workflow-Job, der auf eine Genehmigung wartet, kann abgebrochen werden. Um einen Workflow anzuhalten statt zu stoppen, [pausieren Sie ihn](../jobs/pausing.html) (ab 7.10.0): Seine laufenden Knoten laufen zu Ende, und nichts weiter startet, bis er fortgesetzt wird.
 
 ---
 
@@ -90,7 +92,7 @@ Ab 7.7.0 kann ein fehlgeschlagener Workflow-Job ab seinem fehlgeschlagenen Knote
 - **Die erfolgreichen Knoten** führen nichts aus. Der Graph zeigt sie ausgegraut, *aus dem vorherigen Lauf*, und die Ausgabe hat für jeden ein Banner `WORKFLOW NODE [identifier] (successful) #n carried over`, ohne Knotenausgabe zum Öffnen.
 - **Was sie weitergaben**, erreicht weiterhin die Knoten danach: Ihre `set_stats`-Artefakte werden mit dem Job gespeichert und weitergereicht.
 - **Der Lauf beginnt** beim fehlgeschlagenen Knoten (oder den fehlgeschlagenen Knoten) und folgt den Links des Workflows wie ein erster Lauf.
-- **Die Seite des Jobs** zeigt **Neustart von #N** mit *fehlgeschlagener Knoten* daneben, und ihre Ausgabe beginnt mit `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **Die Seite des Jobs** zeigt bei **Neustart von** den Job, den er erneut ausgeführt hat, **Fehlgeschlagener Knoten** bei **erneut ab** und seine **ausstehenden Knoten**. Ihre Ausgabe beginnt mit `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Ein AnsibleForms-Workflow-Job bietet **Ab dem fehlgeschlagenen Knoten** nur an, wenn alle diese Bedingungen gelten; sonst ist **Job neu starten** die einfache Schaltfläche:
 

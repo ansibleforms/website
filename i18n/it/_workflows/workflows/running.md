@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Eseguire un workflow
+title: "Eseguire un workflow"
 nav_order: 4
-translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
+translated_from: 8423fcb2d150bb0614e09623a8845761b3611fac
 ---
 
 # Eseguire un workflow
@@ -44,7 +44,7 @@ I campi del modulo arrivano a ogni nodo come extra vars, e lo stesso vale per le
 
 Le credenziali proprie di un nodo, impostate nel file di workflow, arrivano al suo playbook con il proprio nome e prevalgono su un nome usato da entrambi. Nella scheda Visuale di un modulo nel designer, **Workflow** è un elenco dei file di workflow del designer.
 
-Un nome di file da solo viene trovato anche in una sottocartella, quando un solo file ha quel nome. Due workflow con lo stesso nome bloccano un modulo che lo indica per nome, e il designer avvisa quando salvi il secondo: rinominane uno, oppure indica il suo file. Un workflow che non si riesce a trovare termina il job come fallito, con il motivo nel suo output.
+Un nome di file da solo viene trovato anche in una sottocartella, quando un solo file ha quel nome. Due workflow con lo stesso nome bloccano un modulo che lo indica per nome, e il designer avvisa quando salvi il secondo: rinominane uno, oppure indica il suo file. Un file che contiene più workflow non si può indicare direttamente: indica il workflow da eseguire. Un workflow che non si riesce a trovare termina il job come fallito, con il motivo nel suo output.
 
 ---
 
@@ -53,10 +53,10 @@ Un nome di file da solo viene trovato anche in una sottocartella, quando un solo
 Un job di workflow gira sul controller, e ogni nodo playbook gira come job a sé, figlio del job di workflow come i passi di un modulo multistep: un playbook del designer su un runner AnsibleForms, oppure, per un nodo con un `runner:`, il template o job di quel runner su AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins (vedi [Dove gira un nodo](designer.html#where-a-node-runs)). La pagina del job disegna il workflow, in diretta: ogni nodo colorato in base al suo stato, i collegamenti scattati, e i nodi che non verranno eseguiti. I dati in alto indicano il workflow al posto di un playbook.
 
 - **Fai clic su un nodo** terminato per aprirne l'output in una finestra di dialogo.
-- **L'output** contiene l'output di ogni nodo sotto un'intestazione `WORKFLOW NODE [identifier] (status)`, nell'ordine in cui i nodi sono terminati.
+- **L'output** contiene l'output di ogni nodo sotto un'intestazione `WORKFLOW NODE [identifier] (status) #n`, nell'ordine in cui i nodi sono terminati. Sotto di essa, un collegamento condizionale non percorso dice perché, per esempio `skipping: [deploy-prod] target_env ≠ prod`.
 - **Mostra variabili extra** e **Mostra artefatti**, sull'intestazione di ogni nodo nell'output e nella finestra di dialogo aperta dal grafo, mostrano le extravars e gli artefatti propri di quel nodo (`{}` quando non ne ha), come JSON o YAML, con un pulsante Copia.
 
-Le extravars di un nodo contengono ciò che i nodi precedenti gli hanno passato, e i suoi artefatti ciò che il suo playbook ha raccolto con `set_stats`. I due pulsanti seguono le [opzioni di ruolo](../repositories/roles.html#role-options) `showExtravars` e `showArtifacts`. Gli stessi dati si ottengono da `GET /api/v2/job/{id}/node/{nodeId}`, per chiunque possa vedere il job.
+Le extravars di un nodo contengono ciò che i nodi precedenti gli hanno passato, e i suoi artefatti ciò che il suo playbook ha raccolto con `set_stats`. I due pulsanti seguono le [opzioni dei ruoli](../repositories/role-options.html) `showExtravars` e `showArtifacts`. Gli stessi dati si ottengono da `GET /api/v2/job/{id}/node/{nodeId}`, per chiunque possa vedere il job.
 
 Il job fallisce quando un nodo è fallito e nulla ha gestito l'errore, secondo la regola di AWX; altrimenti riesce.
 
@@ -66,20 +66,22 @@ Il job fallisce quando un nodo è fallito e nulla ha gestito l'errore, secondo l
 
 Un nodo di approvazione trattiene il job di workflow finché qualcuno non risponde. Quando il workflow raggiunge un nodo di approvazione, lo stato del job diventa **In attesa di approvazione**: compare nella campanella e nella pagina del job, come un [punto di approvazione](../forms/approval.html) di un modulo. Il nome del nodo è il titolo dell'approvazione e la sua descrizione il messaggio; il resto viene dall'`approval` del modulo:
 
-- i suoi `roles` decidono chi può approvarla o rifiutarla, e `allowSelf` se chi l'ha avviato può anche approvarla;
+- i suoi `roles`, e dalla 7.12.0 i suoi `groups` e `users`, decidono chi può approvarla o rifiutarla, e `allowSelf` se chi l'ha avviato può anche approvarla;
+- i suoi `required`, `timeout` e `onTimeout` (dalla 7.12.0) dicono quanti devono approvare e quanto attende, salvo che il nodo imposti i propri `required_approvals`, `timeout` e `on_timeout` (vedi [Tipi di nodo](file.html#node-types));
+- i suoi `stages` (dalla 7.12.0) si applicano a ogni nodo di approvazione, e il quorum e il timeout propri del nodo non vengono allora usati;
 - le sue `notifications` e i suoi `channels` ricevono la richiesta.
 
-Un modulo workflow senza `approval` trattiene comunque il job su un nodo di approvazione, ma in quel caso solo un amministratore può approvarlo.
+Un modulo workflow senza `approval` trattiene comunque il job su un nodo di approvazione, ma in quel caso solo un amministratore può approvarlo. Un job di workflow attende un'approvazione alla volta: gli altri nodi di approvazione raggiunti nel frattempo si accodano dietro di essa, mentre gli altri rami proseguono.
 
 - **Approvata**: il nodo riesce e il workflow prosegue lungo i suoi collegamenti *in caso di successo*.
 - **Rifiutata**: il nodo fallisce e il workflow prosegue lungo i suoi collegamenti *in caso di errore*.
-- **Scaduta**: dopo il timeout del nodo senza risposta, anche in questo caso il nodo fallisce.
+- **Scaduta** senza risposta: anche in questo caso il nodo fallisce, o riesce quando la sua scadenza approva.
 
 ---
 
 ## Interruzione
 
-**Interrompi** su un job di workflow in esecuzione lo ferma: i job dei nodi in esecuzione vengono interrotti, non parte più nulla, e un'approvazione in attesa viene annullata. Si può interrompere anche un job di workflow in attesa di un'approvazione.
+**Interrompi** su un job di workflow in esecuzione lo ferma: i job dei nodi in esecuzione vengono interrotti, non parte più nulla, e un'approvazione in attesa viene annullata. Si può interrompere anche un job di workflow in attesa di un'approvazione. Per trattenere un workflow invece di fermarlo, [mettilo in pausa](../jobs/pausing.html) (dalla 7.10.0): i suoi nodi in esecuzione terminano, e non parte più nulla finché non viene ripreso.
 
 ---
 
@@ -90,7 +92,7 @@ Dalla 7.7.0 un job di workflow fallito può essere rilanciato dal suo nodo falli
 - **I nodi riusciti** non eseguono nulla. Il grafo li mostra in grigio, *dall'esecuzione precedente*, e l'output ha un banner `WORKFLOW NODE [identifier] (successful) #n carried over` per ciascuno, senza output del nodo da aprire.
 - **Ciò che hanno passato** raggiunge ancora i nodi successivi: i loro artefatti `set_stats` sono conservati con il job e passati avanti.
 - **L'esecuzione parte** dal nodo o dai nodi falliti, e prosegue lungo i collegamenti del workflow come farebbe una prima esecuzione.
-- **La pagina del job** mostra **rilancio di #N**, con *nodo fallito* accanto, e il suo output inizia con `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **La pagina del job** mostra il job che ha rieseguito come **rilancio di**, **Nodo fallito** come **rieseguito da**, e i suoi **nodi in attesa**. Il suo output inizia con `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Un job di workflow di AnsibleForms offre **Dal nodo fallito** solo quando vale ciascuna di queste condizioni; altrimenti **Rilancia job** è il pulsante semplice:
 

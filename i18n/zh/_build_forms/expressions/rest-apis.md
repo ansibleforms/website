@@ -1,9 +1,9 @@
 ---
 layout: default
-title: REST API
-parent: 表达式
-nav_order: 3
-translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
+title: "REST API"
+parent: "表达式"
+nav_order: 4
+translated_from: b1213e6c44aec9e149cb72cc076f6ca3e557a7a3
 ---
 
 # REST API
@@ -99,8 +99,8 @@ fn.fnRestJwtSecure(
 // - body : in case of post and put
 // - credential_name : Encrypted credential will be looked up.  The password will be the token.
 // - jq-expression : an optional jq-expression (https://jqplay.org)
-// - sort-object : a sort object to sort the result   
-// - hasBigInt : a boolean indicating if it should convert Int64 to string 
+// - sort-object : a sort object to sort the result
+// - hasBigInt : a boolean indicating if it should convert Int64 to string
 // - tokenPrefix : a prefix, defaults to 'Bearer' (v5.0.0)
 ```
 
@@ -132,7 +132,7 @@ fn.fnRestAdvanced(
 // - jq-expression : an optional jq-expression (https://jqplay.org)
 // - sort-object : a sorting object to order the results
 // - hasBigInt : a boolean indicating if it should convert Int64 to string
-// - raw : return data and response_headers  
+// - raw : return data and response_headers
   
 // 3 function-placeholders are allowed in the headers:
 // - base64(credential_name) : will create a base64 encoded "username:password".  prefix with "basic" if required
@@ -150,5 +150,7 @@ fn.fnRestAdvanced(
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` 跳过证书校验。在 7.2.0 及之前从不校验证书；请保持为 `0` ，改用 `NODE_EXTRA_CA_CERTS` 信任私有 CA |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | 调用等待响应的时长，默认 60 秒；端点一直不响应时，字段会失败，而不是一直挂起 |
+
+[`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) 和 [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) 限制这些函数可以调用的主机。
 
 从 7.3.0 起，如果字段的端点使用自签名证书，在设置这两项之一之前，该字段会因证书错误而失败。 [REST 调用和 jq](../customization/security.html#rest-calls-and-jq) 介绍了这两项设置，以及如何一次性让所有 REST 调用信任私有 CA。 [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) 不是 REST 辅助函数：它忽略这两项设置，始终校验证书，最多等待 30 秒。

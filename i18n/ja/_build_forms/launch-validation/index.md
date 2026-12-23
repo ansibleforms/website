@@ -1,11 +1,11 @@
 ---
 layout: default
-title: 起動時の検証
-nav_order: 4
+title: "起動時の検証"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # 起動時の検証
@@ -30,7 +30,7 @@ translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
 フォームのルール ( `required`、 `regex`、 `minValue`、 `sameAs` など) は、これまでずっとブラウザーでチェックされてきました。その後、ブラウザーは `POST /api/v2/job` に 2 つのものを送信します。
 
 - `rawFormData`: ユーザーが入力したとおりのフィールドの値
-- `extravars`: playbook が受け取るもの。ブラウザーでそれらの値から作成されます
+- `extravars`: プレイブックが受け取るもの。ブラウザーでそれらの値から作成されます
 
 起動時の検証がない場合、サーバーはこの両方を信頼します。有効なトークンを持っていれば誰でもそのエンドポイントを直接呼び出し、regex、必須フィールド、リストのルールを一切適用されずに、任意の extravars を送信できます。ブラウザーでしか使われないフォームであれば、それでも許容できるかもしれません。しかし、ほかのシステムが REST で起動するフォームでは、フォームのルールがまったく適用されないことになります。
 
@@ -51,6 +51,8 @@ translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
 
 ブラウザー、MCP サーバー、起動時の検証は、ルールに同じコード (共有のフォームエンジン) を使います。同じルールを同じ順序で、同じメッセージとともに適用します。ブラウザーが表示するエラーは、サーバーでも同じテキストで拒否されます。
 
+チャットアシスタントによる起動も、MCP サーバーによる起動と同じように検証されます。 [スケジュール](../jobs/schedules.html) は、一緒に保存された extravars をこの検証なしで実行します。フォームから一度だけ実行するよう計画したジョブは、実行時に検証されます。
+
 ---
 
 ## このセクションの内容
@@ -65,4 +67,4 @@ translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
 | [ファイルのアップロード](file-uploads.html) | file フィールドがどのように検証されるか |
 | [パスワード](passwords.html) | password フィールドがどのように検証され、API から除外されるか |
 | [再起動](relaunching.html) | 再起動したジョブがどのように検証されるか |
-| [展開する](rolling-it-out.html) | インスタンスを enforce に移行する方法と、既知の制限 |
+| [段階的な導入](rolling-it-out.html) | インスタンスを enforce に移行する方法と、既知の制限 |

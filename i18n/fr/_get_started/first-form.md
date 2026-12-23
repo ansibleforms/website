@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Votre premier formulaire
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "Votre premier formulaire"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # Votre premier formulaire
@@ -16,19 +16,11 @@ translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 
 ---
 
-Ce tutoriel part d'une installation neuve, voir [Installation](installation/). Il prend environ un quart d'heure.
+Ce tutoriel part d'une installation neuve, voir [Installation](installation/). Il faut environ quinze minutes pour installer AnsibleForms. Vous avez aussi besoin de son compte administrateur : `admin` / `AnsibleForms!123` sur une installation neuve, ou vos propres valeurs [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME). Le mot de passe par défaut doit être changé à la première connexion.
 
 ---
 
-## 1. Se connecter
-
-Ouvrez AnsibleForms dans un navigateur et connectez-vous en tant qu'administrateur. Le compte par défaut est `admin` / `AnsibleForms!123` (ou vos valeurs [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)) ; la page **Formulaires** s'ouvre :
-
-![La page Formulaires, avec des formulaires d'exemple](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Écrire le playbook Ansible
+## 1. Écrire le playbook Ansible
 
 Un formulaire `ansible` exécute un playbook du dossier des playbooks, le playbook vient donc en premier. Enregistrez ceci sous `hello.yaml` :
 
@@ -98,16 +90,16 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quand un dépôt git a **Utiliser pour les playbooks ?** activé, les playbooks sont exécutés depuis ce dépôt à la place : commitez-y `hello.yaml`. Voir [Concepteur et git](gui/designer-and-git.html).
+> Quand un dépôt git a le type d'usage **Playbooks**, les playbooks sont exécutés depuis ce dépôt à la place : commitez-y `hello.yaml`. Voir [Concepteur et git](gui/designer-and-git.html).
 
 ---
 
-## 3. Créer le formulaire
+## 2. Créer le formulaire
 
 Les formulaires sont des fichiers YAML dans le dossier des formulaires. Le Concepteur les modifie dans le navigateur et les vérifie avant d'enregistrer.
 
-1. Cliquez sur **Concepteur** dans le menu du haut, puis sur **Formulaires** dans le menu de gauche.
-2. Cliquez sur l'interrupteur en haut à droite (**Démarrer le concepteur**). Il verrouille la configuration pour que personne d'autre ne la modifie en même temps, puis affiche **Verrouillé par moi**.
+1. Connecté en tant qu'administrateur, cliquez sur **Designer** dans le menu du haut, puis sur **Formulaires** dans le menu de gauche.
+2. Cliquez sur l'interrupteur en haut à droite (**Démarrer le designer**). Il verrouille la configuration pour que personne d'autre ne la modifie en même temps, puis affiche **Verrouillé par moi**.
 3. Cliquez sur **Nouveau fichier**, le premier bouton de la barre d'outils, et saisissez le nom de fichier `hello-world.yaml`. Le Concepteur y ajoute un formulaire appelé `New Form`.
 4. Remplacez le YAML de l'éditeur par ce formulaire :
 
@@ -172,7 +164,7 @@ Le formulaire utilise quatre types de champs :
 
 ---
 
-## 4. Le lancer
+## 3. Le lancer
 
 Ouvrez le formulaire depuis la page **Formulaires** : cliquez sur **Formulaires** dans le menu du haut et choisissez **Hello world** dans la catégorie **Default**. Saisissez votre nom et modifiez les autres champs si vous le souhaitez. Cliquez sur **Afficher les variables supplémentaires** pour voir ce que le playbook va recevoir, puis cliquez sur **Soumettre** :
 
@@ -180,7 +172,7 @@ Ouvrez le formulaire depuis la page **Formulaires** : cliquez sur **Formulaires*
 
 ---
 
-## 5. Suivre la sortie
+## 4. Suivre la sortie
 
 Le job démarre immédiatement, et sa sortie apparaît sous le formulaire pendant son exécution, pour se terminer par une barre **Terminé** :
 
@@ -192,13 +184,13 @@ L'avertissement sur le localhost implicite est normal sans inventaire ; un vrai 
 
 ---
 
-## 6. Le retrouver dans l'historique des jobs
+## 5. Le retrouver dans l'historique des jobs
 
 Chaque lancement est conservé comme un job. Cliquez sur **Jobs** dans le menu du haut : le nouveau job est en tête de **Tous les jobs**.
 
-Cliquez sur le job pour revoir sa sortie, et sur **Afficher les variables supplémentaires** pour voir ce qui a été envoyé. Les icônes devant chaque job le relancent ou le suppriment :
+Cliquez sur le job pour revoir sa sortie, et sur **Afficher les variables supplémentaires** pour voir ce qui a été envoyé. Le menu (⋮) au bout de la ligne de chaque job le relance ou le supprime :
 
-![L'historique des jobs](assets/screenshots/job-output.jpg)
+![Un job et sa sortie](assets/screenshots/job-output.jpg)
 
 ---
 

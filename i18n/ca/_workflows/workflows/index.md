@@ -3,7 +3,7 @@ layout: default
 title: "Què és un workflow"
 nav_order: 1
 permalink: /workflows/
-translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
+translated_from: 7658c2dc8d7a6bec1ed6f6ec3a9ea75d1283e80d
 ---
 
 # Què és un workflow
@@ -19,7 +19,7 @@ Encadena playbooks, aprovacions i altres workflows, com fa AWX
 
 Per als autors de formularis: què és un workflow, com s'executen els seus nodes i on continuar llegint.
 
-Un workflow és un graf de nodes. Cada node executa alguna cosa: un dels playbooks del dissenyador, un altre workflow, una aprovació o un pull d'un repositori. Els enllaços entre els nodes indiquen què s'executa després: si té èxit, si falla o sempre. Un formulari de [tipus `workflow`](../forms/workflow.html) el llança, i la pàgina de tasques el dibuixa en directe mentre s'executa.
+Un workflow és un graf de nodes. Cada node executa alguna cosa: un dels playbooks del dissenyador, un altre workflow, una aprovació o un pull d'un repositori. Els enllaços entre els nodes indiquen què s'executa després: si té èxit, si falla, sempre o segons una condició. Un formulari de [tipus `workflow`](../forms/workflow.html) el llança, i la pàgina de tasques el dibuixa en directe mentre s'executa.
 
 Els workflows segueixen la sintaxi i les regles d'AWX, de manera que un workflow exportat d'AWX es llegeix igual a AnsibleForms. S'executen en un runner d'AnsibleForms, sense AWX: un node de playbook és una tasca pròpia, amb l'inventari, les credencials, el límit i les etiquetes del node.
 
@@ -30,12 +30,12 @@ Els workflows segueixen la sintaxi i les regles d'AWX, de manera que un workflow
 Els nodes s'executen segons les regles d'AWX, i les branques que no depenen l'una de l'altra s'executen en paral·lel.
 
 - **Un node sense pare comença de seguida**, quan comença el workflow.
-- **Un enllaç s'activa quan el seu node ha acabat**: un enllaç *si té èxit* després d'un èxit, un enllaç *si falla* després d'una fallada, un enllaç *sempre* després de qualsevol dels dos. Un node cancel·lat no activa cap dels seus enllaços.
+- **Un enllaç s'activa quan el seu node ha acabat**: un enllaç *si té èxit* després d'un èxit, un enllaç *si falla* després d'una fallada, un enllaç *sempre* després de qualsevol dels dos. Un enllaç *segons condició*, des de la 7.12.0, també necessita que coincideixi [un valor que ha passat el seu node](file.html#conditional-links). Un node cancel·lat no activa cap dels seus enllaços.
 - **Un node comença tan bon punt s'activa un dels enllaços que hi arriben.** Amb **Tots els pares han de convergir** activat, espera fins que s'han activat tots els enllaços que hi arriben.
 - **Un node que ja no pot començar es marca com a *no s'executa***, igual que els nodes que només ell podia iniciar.
-- **El workflow falla quan un node ha fallat i res no ho gestiona**: aquest node no té cap enllaç *si falla* ni cap enllaç *sempre*. Una fallada que gestiona un enllaç no fa fallar el workflow.
+- **El workflow falla quan un node ha fallat i res no ho gestiona**: aquest node no té cap enllaç *si falla* ni cap enllaç *sempre*, i no se n'ha activat cap enllaç *segons condició*. Una fallada que gestiona un enllaç no fa fallar el workflow.
 
-Un node amb una condició (`if_extra_var`) que no es compleix s'omet. El que el segueix s'executa com després d'un èxit. Un node d'aprovació no admet condició: sempre espera una resposta.
+Un node amb una condició pròpia (`if_extra_var`, sobre els valors del formulari) que no es compleix s'omet. El que el segueix s'executa com després d'un èxit. Un node d'aprovació no admet condició: sempre espera una resposta.
 
 ---
 
@@ -72,14 +72,3 @@ Les extra vars d'un node provenen de quatre llocs. Un d'ells, `extra_data`, són
 - La sortida d'un node acaba amb les claus que ha passat endavant, només pel nom, ja que els seus valors poden ser secrets.
 - La tasca del node conserva les seves dades com a artefactes (**Mostra els artefactes** a la seva pàgina), i la tasca del workflow conserva les dades de tots els seus nodes, de manera que un workflow niat també les passa als nodes posteriors.
 - Un node que s'executa en un runner d'AWX passa endavant els artefactes de la seva tasca d'AWX de la mateixa manera.
----
-
-## En aquesta secció
-
-Les pàgines següents descriuen els workflows en detall:
-
-| Pàgina | Què tracta |
-|---|---|
-| [El fitxer de workflow](file.html) | La sintaxi del fitxer, els tipus de node i les opcions d'execució de cada node |
-| [Edició al dissenyador](designer.html) | La secció Fluxos de treball del dissenyador: el graf, els diàlegs de node i d'enllaç i la simulació |
-| [Executar un workflow](running.html) | El formulari que el llança, la pàgina de la tasca, les sortides dels nodes, les aprovacions i l'avortament |

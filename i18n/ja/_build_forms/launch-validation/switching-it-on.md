@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 有効にする
-parent: 起動時の検証
+title: "有効にする"
+parent: "起動時の検証"
 nav_order: 1
 translated_from: e4bc6c9d0710c98a7e8e9382e2983463b20a915b
 ---
@@ -32,7 +32,7 @@ translated_from: e4bc6c9d0710c98a7e8e9382e2983463b20a915b
 空の値や不明な値も `enforce` とみなされます。変更は再起動なしで反映されます。
 
 {: .warning }
-> **アップグレードで動作が変わります。** `LAUNCH_VALIDATION` を設定していないインスタンスでは、アップグレード後、すべての起動が強制的に検証されます。 `rawFormData` なしで、またはフォームのルールに反する値で `POST /api/v2/job` を呼び出すスクリプトは、 `422` で拒否されます。何が拒否されるかを確認するには、アップグレード前に `LAUNCH_VALIDATION=log` を設定してください。以前の動作を維持するには `off` を設定します ( [展開する](rolling-it-out.html) を参照)。
+> **アップグレードで動作が変わります。** `LAUNCH_VALIDATION` を設定していないインスタンスでは、アップグレード後、すべての起動が強制的に検証されます。 `rawFormData` なしで、またはフォームのルールに反する値で `POST /api/v2/job` を呼び出すスクリプトは、 `422` で拒否されます。何が拒否されるかを確認するには、アップグレード前に `LAUNCH_VALIDATION=log` を設定してください。以前の動作を維持するには `off` を設定します ( [段階的な導入](rolling-it-out.html) を参照)。
 
 ---
 

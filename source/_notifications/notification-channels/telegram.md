@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Telegram
-parent: Notification channels
-nav_order: 3
+parent: Channels
+nav_order: 5
 ---
 
 # Telegram

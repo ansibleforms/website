@@ -2,7 +2,7 @@
 layout: default
 title: Following a job
 parent: Jobs
-nav_order: 2
+nav_order: 3
 ---
 
 # Following a job
@@ -18,7 +18,7 @@ Live output, extravars, filters and downloads
 
 ## Follow a job
 
-Clicking a job opens its page: the job's form as the title, its actions in the header and its output below.
+Clicking a job opens its page: its number as the title (**Job #73**), its actions beside it and its output below.
 
 ![The output of a job](../assets/screenshots/job-output.jpg)
 
@@ -26,13 +26,13 @@ From 7.3.0 the page is made of cards, and each one folds away under its header:
 
 | Card | What it shows |
 |---|---|
-| **Summary** | The job's name, status and type as its header, and its facts below in a grid of three columns (two, then one, on a narrow page) |
+| **Summary** | The job's form, status and type as its header, and its facts below: what ran and on which hosts, who launched it, and when. A job with an approval also has its [stages and votes](../profile/approvals/answering.html#who-voted) here |
 | **Workflow** | For a workflow job, also an AWX or AAP workflow job, its graph and its number of nodes (see [The workflow graph](#the-workflow-graph)) |
 | **Output** | The job's output and its toolbar |
 
 A job that ran on AWX, AAP, Ascender, Jenkins, Semaphore or Rundeck shows its number there as a link to its page in that tool, opened in a new tab. The link is kept on the job, so it still works when the runner is renamed or removed later.
 
-The page updates live: the server sends an event each time a job is launched, changes status, writes output or is deleted, and the page reads the job again, so the output grows as the job writes it. The jobs list updates the same way. **Refresh** reloads the job by hand.
+The page updates live: the server sends an event each time a job is launched, changes status, writes output or is deleted, and the page reads the job again, so the output grows as the job writes it. The jobs list updates the same way.
 
 While you are at the end of the output, the page follows it down as new lines come in. Scroll up to read an earlier line and it stays where you are: **Jump to latest** then shows over the bottom of the output, and turns to **New lines** once more came in. Click it, or scroll back down to the end, to follow the new lines again. The output on the form's page, after **Submit**, and the [server log](../production/logs.html) follow their new lines the same way.
 
@@ -45,7 +45,6 @@ The output toolbar has:
 | **Show parameters** | Takes the place of **Show extravars** for a Jenkins job: the values it ran with, its build parameters |
 | **Show payload** | Takes the place of **Show extravars** for a Rundeck job: the payload it was sent |
 | **Hosts and tasks** | Shows a playbook's hosts and tasks over its output (see [Hosts and tasks](#hosts-and-tasks)) |
-| **Refresh** | Reloads the output |
 | **Apply filter** | Hides the tasks whose name matches the output filter; **Remove filter** shows them again |
 | **Copy output** | Copies the output as plain text, with the filter applied or not |
 | **Download output** | Downloads the output as `ansibleforms-job-<id>.txt` |
@@ -54,7 +53,7 @@ The output toolbar has:
 
 At the left of the toolbar, the **Collapse all** button folds every section of the output (each play and task) and turns to **Expand all**, which unfolds them again.
 
-**Show extravars** requires the `showExtravars` role option and **Show artifacts** the `showArtifacts` role option (see [role options](../repositories/roles.html#role-options)). Values of password fields and keys matching [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) are masked.
+**Show extravars** requires the `showExtravars` role option and **Show artifacts** the `showArtifacts` role option (see [role options](../repositories/role-options.html)). Values of password fields and keys matching [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) are masked.
 
 The filter is set by [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` by default. Put `[low]` in the name of a noisy task, and **Apply filter** hides that task and its lines.
 
@@ -80,13 +79,13 @@ From 7.3.0 a long output, on the job's page and under a form after **Submit**, h
 | **2 failed** | Counts the failed tasks, leaving out the failures Ansible was told to ignore; each click goes to the next one, unfolded and highlighted. Without failed tasks, **1 error** counts the error lines instead |
 | Line numbers | Each line number links to its line, such as `#L45` in the address: opening that address scrolls to the line and highlights it |
 | Up and down buttons | Shown at the bottom right once the page is scrolled, to go back to the top or to the end |
-| **Running** and **Abort** | While the job runs, the bar of the form's page is held at the bottom of the window, and **Abort** there stops the job at once |
+| **Running** and **Abort** | While the job runs, a bar with its status is held at the bottom of the window. **Abort** there stops the job at once, where **Abort job** at the top asks first |
 
 ---
 
 ## Task results
 
-From 7.3.0 a host's result line in a playbook's output opens that result in a **Task result** dialog, as AWX does. The line, the result body after it (`=> { ... }`) and the error printed before a failed result highlight as one block on hover, and a click opens the dialog. It works on the job's page and under a form after **Submit**, for a playbook that ran on an AnsibleForms runner of 7.3.0 or later, as the result comes from the same events as [Hosts and tasks](#hosts-and-tasks). The dialog has these tabs:
+From 7.3.0 a host's result line in a playbook's output opens that result in a **Task result** dialog, as AWX does. The line, the result body after it (`=> { ... }`) and the error printed before a failed result highlight as one block on hover, and a click opens the dialog. It works on the job's page and under a form after **Submit**, for the jobs that have [Hosts and tasks](#hosts-and-tasks), as the result comes from the same events. The dialog has these tabs:
 
 | Tab | What it shows |
 |---|---|
@@ -100,7 +99,7 @@ From 7.5.0 the whole result, and with it the **JSON**, **YAML** and output tabs,
 
 ## The workflow graph
 
-From 7.3.0 the graph of a running workflow slides to keep the running node in sight. Scroll the graph away and it stays where you put it, with a **Follow the running node** button to follow it again. Hovering a node shows its card with the whole name and brings the node and its links into focus, the rest of the graph faded. The graph has **Fit to screen** and **Full screen** buttons, and under a form after **Submit** a click on a node opens its output as on the job's page.
+From 7.3.0 the graph of a running workflow slides to keep the running node in sight. Scroll the graph away and it stays where you put it, with a **Follow the running node** button to follow it again. Hovering a node shows its card with the whole name and brings the node and its links into focus, the rest of the graph faded. The graph moves with a drag and zooms with the mouse wheel or its **+** and **-** buttons, has **Fit to screen** and **Full screen** buttons, and under a form after **Submit** a click on a node opens its output as on the job's page.
 
 A node carried over by a [relaunch from the failed node](../workflows/running.html#relaunch-from-the-failed-node) is greyed, with *from the previous run* as its status: it ran no job in this run, so it has no output to open.
 
@@ -117,11 +116,11 @@ From 7.7.0 an Ascender workflow job also shows what Ascender adds to its nodes (
 
 ## Hosts and tasks
 
-Since 7.3.0, a playbook job that ran on an AnsibleForms runner of 7.3.0 or later records its structured events next to its text output: each play, task and host result, and the recap. **Hosts and tasks**, in the output toolbar, shows them in a panel over the output, on the job's page and under a form after **Submit**. It is offered once the job has events, and the panel is read again every few seconds while the job runs:
+Since 7.3.0, a playbook job that ran on an AnsibleForms runner of 7.3.0 or later records its structured events next to its text output: each play, task and host result, and the recap. From 7.5.0 a job on AWX, AAP or Ascender has them too. **Hosts and tasks**, in the output toolbar, shows them in a panel over the output, on the job's page and under a form after **Submit**. It is offered once the job has events, and the panel follows the job while it runs:
 
 | View | What it shows |
 |---|---|
-| **Grid** | The recap per host (ok, changed, failed, unreachable, skipped, rescued, ignored), then a grid of hosts by tasks: each cell is coloured by the host's result for that task, with its message and time on hover, or *not run* |
+| **Task** | The hosts, each with its counts (ok, changed, failed, unreachable, skipped, rescued, ignored), then the tasks by play, each with its results and its time, or *not run*. A click on a host shows its results only, a click on a task opens each host's result and message |
 | **Timeline** | Each task as a bar, as long as its slowest host took, with its time in seconds and the total |
 
-The text output stays as it is. The events are written by the runner's own `af_events` callback plugin, so the playbook needs no change.
+The text output stays as it is. On an AnsibleForms runner the events are written by its own `af_events` callback plugin, on the others they are read from the job's own events, so the playbook needs no change.

@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Espressioni
-nav_order: 1
+title: "Espressioni"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # Espressioni
@@ -41,7 +41,7 @@ Le espressioni JavaScript vengono valutate **lato server** (predefinito) oppure 
 
 Poiché le espressioni vengono valutate con la funzione JavaScript `eval`, l'iniezione di codice è un rischio potenziale:
 
-- **Le espressioni lato server** passano prima da un sanitizzatore: ogni chiamata deve essere una funzione `fn.` o `fnc.`, e vengono rifiutati le righe multiple, `;`, i template literal, `process.env` e i modi per uscire da `eval` (`import`, `require`, `constructor`, ...).
+- **Le espressioni lato server** passano prima da un sanitizzatore: ogni chiamata deve essere una funzione `fn.` o `fnc.`, e vengono rifiutati `;`, i template literal, `process.env` e i modi per uscire da `eval` (`import`, `require`, `constructor`, ...). Dalla 7.0.0 il browser invia solo i valori: il server prende l'espressione stessa dal modulo.
 - **Le espressioni lato client** vengono valutate nella sandbox del browser e si possono considerare sicure.
 
 Quanto è severo il sanitizzatore dipende da [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
@@ -54,6 +54,8 @@ Quanto è severo il sanitizzatore dipende da [`EXPRESSION_SANITIZER`](../customi
 | `legacy` | le regole della 6.2.1, che permettevano a qualsiasi utente autenticato di eseguire codice sul server; solo per un aggiornamento, e solo nell'ambiente reale (non dalla pagina delle impostazioni) |
 
 Un valore vuoto o sconosciuto equivale a `strict`. Una modifica vale dalla prossima espressione, senza riavvio.
+
+Un'espressione può occupare più righe nello YAML. Gli a capo vengono rimossi prima che venga eseguita, quindi un commento `//` commenterebbe tutto il resto: usa `/* */`, o non mettere commenti.
 
 ---
 

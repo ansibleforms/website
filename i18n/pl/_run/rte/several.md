@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Kilka runnerów
-parent: Runner AnsibleForms
+title: "Kilka runnerów"
+parent: "Runner AnsibleForms"
 nav_order: 5
-translated_from: 19d7eb119c2c76f4dfd5227527f42b865d3a1a67
+translated_from: 3f3bb9bf35ea9a2d5c4eb67b812d6b73a94008de
 ---
 
 # Kilka runnerów
@@ -38,8 +38,12 @@ Każdy runner w trybie bazy danych zapisuje sygnał życia w bazie danych co 10 
 
 ## Gdy runner się zatrzyma lub padnie
 
-**Gdy runner się zatrzymuje.** Po `SIGTERM` (`docker stop`, aktualizacja krocząca, zmniejszenie skali) runner przestaje przyjmować zadania: `/ready` odpowiada `503`, a nowe zadanie jest odrzucane jako zajęte (`503` w trybie bazy danych), więc kontroler czeka albo, w trybie bazy danych, adres wysyła je do innej repliki. Działające playbooki dostają [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) na zakończenie, domyślnie 25, po czym runner kończy działanie. **Gdy runner pada.** Zabity runner Node (brak pamięci, utracony węzeł, koniec limitu czasu zatrzymania) zabiera ze sobą swoje playbooki: nic nie przenosi ich do innego runnera i nic nie uruchamia ich ponownie. Ich zadania są kończone jako `abandoned`, przez sam runner albo przez kontroler, gdy wraca pod tym samym id, które zrestartowany kontener zachowuje (`rte-<hostname>-<port>`), albo przez worker, gdy sygnał życia runnera ma dwie minuty w trybie bazy danych lub [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) w trybie gniazda (domyślnie 60). Playbook, który zachował [punkty kontrolne](../jobs/pausing.html#resuming-after-a-runner-restart), jest zamiast tego wstrzymywany. Zanim uruchomisz playbook ponownie, sprawdź na zarządzanych hostach, co zrobił.
+Co dzieje się z działającymi playbookami, zależy od runnera. **Gdy runner Node się zatrzymuje.** Po `SIGTERM` (`docker stop`, aktualizacja krocząca, zmniejszenie skali) przestaje przyjmować zadania: `/ready` odpowiada `503`, a nowe zadanie jest odrzucane jako zajęte (`503` w trybie bazy danych), więc kontroler czeka albo, w trybie bazy danych, adres wysyła je do innej repliki. Działające playbooki dostają [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) na zakończenie, domyślnie 25, po czym runner kończy działanie.
 
-[Runner](runner/) w Go uruchamia swoje zadania we własnych kontenerach, które działają dalej bez niego: po restarcie odnajduje je i czyta dalej tam, gdzie skończył. Zabity kontener zadania kończy swoje zadanie jako `abandoned` w ten sam sposób.
+**Gdy runner Node pada.** Zabity runner (brak pamięci, utracony węzeł, koniec limitu czasu zatrzymania) zabiera ze sobą swoje playbooki: nic nie przenosi ich do innego runnera i nic nie uruchamia ich ponownie. Ich zadania są kończone jako `abandoned`, przez sam runner albo przez kontroler, gdy wraca pod tym samym id, które zrestartowany kontener zachowuje (`rte-<hostname>-<port>`), albo przez worker, gdy sygnał życia runnera ma dwie minuty w trybie bazy danych lub [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) w trybie gniazda (domyślnie 60). Playbook, który zachował [punkty kontrolne](../jobs/pausing.html#resuming-after-a-runner-restart), jest zamiast tego wstrzymywany. Zanim uruchomisz playbook ponownie, sprawdź na zarządzanych hostach, co zrobił.
+
+**Gdy runner AnsibleForms się zatrzymuje lub pada.** [Runner AnsibleForms](runner/) uruchamia swoje zadania w ich własnych kontenerach, które działają dalej bez niego, więc zatrzymuje się od razu, nie czekając na nie. Po restarcie odnajduje je i czyta dalej od miejsca, w którym przerwał. Odnajduje je po swojej nazwie hosta i porcie: nowy kontener lub pod runnera potrzebuje tej samej nazwy hosta co poprzedni, inaczej ich zadania kończą się jako `abandoned` albo, z punktami kontrolnymi, zostają wstrzymane, jak wyżej.
+
+Kontener zadania zabity, gdy jego runner działa, kończy swoje zadanie jako `failed`, z *the job's container ended without the job's end*. Kontener, którego nie ma, gdy jego runner wraca, kończy swoje zadanie jako `abandoned` albo, z punktami kontrolnymi, zadanie zostaje wstrzymane.
 
 **Gdy runner nie działa.** W trybie gniazda nowe zadanie dla niego czeka na jego gniazdo, do `RTE_QUEUE_MINUTES` i jeszcze jednej minuty, a potem kończy się błędem *no controller node holds a socket to runner '&lt;name&gt;' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?*. W trybie bazy danych kończy się błędem od razu, z *the runner at ... is unreachable*, chyba że pod jego adresem odpowie inna replika.

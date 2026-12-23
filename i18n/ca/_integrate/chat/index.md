@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Assistent de xat
-nav_order: 1
+title: "Assistent de xat"
+nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
+translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
 ---
 
 # Assistent de xat
@@ -43,7 +43,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 
 - **Les crides al model surten del servidor**, mai del navegador, així que la clau d'API es queda al servidor (consulta [Proveïdors](providers.html)).
 - **El model no pot llançar res.** Prepara un resum d'un sol ús; Llança el torna a comprovar abans d'executar-lo.
-- **L'usuari tria els destins.** Les opcions i els noms obligatoris vénen de l'usuari, mai del model.
+- **L'usuari tria els destins.** Les opcions i els noms obligatoris venen de l'usuari, mai del model.
 - **Escriure "sí" o "llança" no fa res.** Només el botó llança una tasca.
 
 ---
@@ -57,4 +57,4 @@ Cada tema té la seva pròpia pàgina:
 | [Activar-lo](switching-it-on.html) | Activar l'assistent i oferir-hi formularis |
 | [Proveïdors](providers.html) | El model de llenguatge que hi ha darrere de l'assistent, i els proxies |
 | [Privadesa i límits](privacy-and-limits.html) | Què surt de la xarxa, i els límits per usuari |
-| [Rellançament i auditoria](relaunching-and-audit.html) | Rellançar des del xat, la traça d'auditoria i les limitacions |
+| [Rellançament i auditoria](relaunching-and-audit.html) | Rellançar des del xat, el rastre d'auditoria i les limitacions |

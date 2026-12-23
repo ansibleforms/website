@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Een ander datacenter
-parent: AnsibleForms-runner
+title: "Een ander datacenter"
+parent: "AnsibleForms-runner"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # Een runner in een ander datacenter
@@ -32,7 +32,7 @@ Voor beheerders: wanneer de beheerde hosts van een tweede datacenter vanuit een 
 
 ## Waar je mee eindigt
 
-De controller, de worker en de database blijven waar ze zijn, in datacenter 1. Datacenter 2 krijgt een host die de [AnsibleForms-runner](runner/) in uitgaande modus draait (`RTE_MODE=outbound`, zie [Modi](modes.html#outbound)): hij belt de controller via HTTPS, houdt één WebSocket open, wordt lid als eigen runner, en draait elke job van de formulieren die hem noemen in een eigen, verse container, tegen de beheerde hosts van datacenter 2.
+De controller, de worker en de database blijven waar ze zijn, in datacenter 1. Datacenter 2 krijgt een host die de [AnsibleForms-runner](runner/) in uitgaande modus draait (`RTE_MODE=outbound`, zie [Modi](modes.html#outbound)): hij maakt via HTTPS verbinding met de controller, houdt één WebSocket open, sluit aan als eigen runner, en draait elke job van de formulieren die hem noemen in een eigen, verse container, tegen de beheerde hosts van datacenter 2.
 
 | Waar | Wat daar draait | Praat met |
 |---|---|---|
@@ -40,7 +40,7 @@ De controller, de worker en de database blijven waar ze zijn, in datacenter 1. D
 | Datacenter 2, de runnerhost | Docker of Podman, en de container van de runner | De controller op `CONTROLLER_URL` via HTTPS, en de socket van de engine op deze host |
 | Datacenter 2, de container van een job | Eén per job, uit het image van een [uitvoeringsomgeving](../runtime-environments.html), aan het einde verwijderd | De beheerde hosts van datacenter 2 |
 
-De runner bevat geen databasereferenties en geen `ENCRYPTION_SECRET`, alleen een eigen token. Niets maakt er verbinding mee, dus hij heeft geen open poort, geen DNS-naam en geen certificaat nodig. De controller stuurt de playbooks, de inventories en de referenties van de job verzegeld met elke job mee (`RTE_FILES=transfer`, de standaard), dus de host heeft er geen kopie van nodig en geen gedeelde schijf.
+De runner bevat geen databasereferenties en geen `ENCRYPTION_SECRET`, alleen een eigen token. Niets maakt er verbinding mee, dus hij heeft geen open poort, geen DNS-naam en geen certificaat nodig. De controller stuurt de playbooks, de inventarissen en de referenties van de job verzegeld met elke job mee (`RTE_FILES=transfer`, de standaard), dus de host heeft er geen kopie van nodig en geen gedeelde schijf.
 
 Elke opdracht hieronder draait op de runnerhost als een gebruiker met `sudo`, tenzij anders vermeld. Het duurt ongeveer 20 minuten.
 
@@ -57,7 +57,7 @@ Verzamel het volgende:
 | Een proxy | De `HTTPS_PROXY` die dit datacenter gebruikt om datacenter 1 te bereiken, als die er is |
 | De naam van de runner | Zijn naam onder **Verbindingen > Runners**, die formulieren noemen met `runner:`, zoals `rte-dc2`: letters, cijfers en `_ . : @ -` |
 | Een jointoken | Optioneel: een [jointoken](../runners/list.html#join-tokens) (`afj_...`) keurt de runner meteen goed. Zonder jointoken keurt een admin hem goed (stap 8) |
-| De ssh-aanmelding | Een SSH-referentie onder **Verbindingen > Inloggegevens** met de sleutel waarmee de playbooks zich aanmelden (stap 3) |
+| De ssh-aanmelding | Een SSH-referentie onder **Verbindingen > Referenties** met de sleutel waarmee de playbooks zich aanmelden (stap 3) |
 | De images | Waar deze host ze vandaan haalt: `ghcr.io`, een eigen registry, of meegebrachte bestanden (stap 4) |
 
 Gebruik een controller op 7.9.0 of later: vanaf die release kiest hij het image van elke job (zie [Een image per job](job-image.html)). Om een jointoken voor deze ene runner te maken, roept een admin de API één keer aan (zie [Jointokens](../runners/list.html#join-tokens)):
@@ -119,7 +119,7 @@ De runner en zijn jobs openen elke verbinding zelf. Niets bereikt de host van bu
 
 Open geen inkomende poort voor de runner. Zijn `PORT` (`8000`) bedient alleen `/live` en `/ready`, voor de probes op deze host. De pulls zijn van de engine zelf, niet van de runner: een proxy daarvoor stel je in op Docker of Podman, niet in de instellingen van de runner.
 
-De runner belt `CONTROLLER_URL` met `/api/v2/rte/socket` erachter, als WebSocket. Een reverse proxy voor de controller moet de upgrade voor dat pad doorgeven (zie [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets)). Controleer vanaf hier of de controller antwoordt:
+De runner maakt verbinding met `CONTROLLER_URL`, met `/api/v2/rte/socket` erachter, als WebSocket. Een reverse proxy voor de controller moet de upgrade voor dat pad doorgeven (zie [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets)). Controleer vanaf hier of de controller antwoordt:
 
 ```bash
 curl -sS https://forms.example.com/api/v2/version
@@ -139,7 +139,7 @@ sudo mkdir -p /opt/af-rte/data/{ssh,certificates,ansible/roles,ansible/collectio
 |---|---|---|
 | `data/` | `/app/dist/persistent` | De spool (`rte-spool`: de uitvoer en het einde van elke job tot de controller ze heeft opgeslagen), de jobbestanden die de controller stuurde (`rte-files`), een private CA |
 | `data/ssh/` | `/home/node/.ssh` in elke job | De `known_hosts` van de playbooks, en een sleutelbestand als ze er een gebruiken |
-| `data/ansible/` | `/etc/ansible/roles` en `/etc/ansible/collections` in elke job | Eigen rollen en collecties, gekoppeld in plaats van in het image ingebouwd |
+| `data/ansible/` | `/etc/ansible/roles` en `/etc/ansible/collections` in elke job | Eigen rollen en collections, gekoppeld in plaats van in het image ingebouwd |
 
 Houd `data/` op de host: een herstarte runner verstuurt dan nog wat de controller nog niet had opgeslagen, en behoudt zijn cache van jobbestanden. De jobs krijgen de mappen `ssh` en `ansible` via [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs), ingesteld in stap 5.
 
@@ -172,7 +172,7 @@ De host heeft twee images nodig: dat van de runner zelf, en de uitvoeringsomgevi
 | Image | Wat het is |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` | De runner: één Go-binary op Alpine, zonder python of ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Een uitvoeringsomgeving: python, ansible-core en de collecties die de playbooks gebruiken (zie [Wat erin zit](images.html)) |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Een uitvoeringsomgeving: python, ansible-core en de collections die de playbooks gebruiken (zie [Wat erin zit](images.html)) |
 
 Voor elke job laat de runner de engine het image van de job pullen, alleen als de host het mist: een image dat al op de host staat, wordt gebruikt zoals het is. Het image van een job is dat wat zijn formulier noemt, anders de **Standaardimage** van zijn runnerpagina, anders de `RTE_IMAGE` van de runner (stap 5).
 
@@ -203,14 +203,14 @@ Laad ook elk image dat de formulieren van datacenter 2 noemen: de `rte-core` van
 ### Optie B: je eigen uitvoeringsomgeving
 {: .no_toc }
 
-Als de playbooks van datacenter 2 collecties of python-bibliotheken nodig hebben die de gepubliceerde images missen (bijvoorbeeld die van VMware voor de vCenter van dit datacenter), bouw dan een uitvoeringsomgeving en push die naar een registry die deze host bereikt. Dat kan op twee manieren:
+Als de playbooks van datacenter 2 collections of python-bibliotheken nodig hebben die de gepubliceerde images missen (bijvoorbeeld die van VMware voor de vCenter van dit datacenter), bouw dan een uitvoeringsomgeving en push die naar een registry die deze host bereikt. Dat kan op twee manieren:
 
 | Manier | Hoe | Hoe een job hem krijgt |
 |---|---|---|
 | In de Designer | Beschrijf hem onder **Uitvoeringsomgevingen**; een [builder](builder.html) bouwt hem en pusht hem naar een [registry](../registries.html) | Een formulier noemt hem met `executionEnvironment`, of de **Standaardimage** van de runnerpagina doet dat. De runner pullt hem met de aanmelding van de registry, verzegeld met de job meegestuurd |
 | Een Dockerfile | Bouw op `ansibleforms-rte-core:7`, zoals hieronder, en push naar je eigen registry | Zijn naam als `RTE_IMAGE` (stap 5), voor elke job van deze runner waarvan het formulier geen image noemt |
 
-Een Dockerfile met de collecties en python-bibliotheken van dit datacenter:
+Een Dockerfile met de collections en python-bibliotheken van dit datacenter:
 
 ```bash
 sudo mkdir -p /opt/af-rte/build
@@ -256,7 +256,7 @@ sudo chmod 600 /opt/af-rte/runner.env
 
 | Variabele | Betekenis |
 |---|---|
-| `RTE_MODE` | `outbound`, de standaard: de runner belt de controller |
+| `RTE_MODE` | `outbound`, de standaard: de runner maakt verbinding met de controller |
 | `CONTROLLER_URL` | Het adres van de controller, `http://` of `https://`, met het basispad als dat er is |
 | `RTE_NAME` | De naam van zijn runner. Niet ingesteld: `rte-<hostname>-<port>`, dat met de container verandert |
 | `RTE_TOKEN` | Zijn eigen token, minstens 16 tekens. Bewaar het: de runner meldt zich er vanaf nu mee aan |
@@ -337,7 +337,7 @@ docker logs -f af-runner-dc2              # Ctrl+C to stop following
 curl -s http://127.0.0.1:8000/ready       # {"status":"ready"} once the socket to the controller is open
 ```
 
-Het log toont hoe de runner start, de controller belt en verbinding maakt, elke regel na zijn tijd:
+Het log toont hoe de runner start, de controller benadert en verbinding krijgt, elke regel na zijn tijd:
 
 ```
 notice: Runner 'rte-dc2': its jobs run in containers of ghcr.io/ansibleforms/ansibleforms-rte-full:7, on docker (/var/run/docker.sock)
@@ -354,7 +354,7 @@ Zonder jointoken zegt nog een regel dat hij wacht, met de vingerafdruk van zijn 
 
 ## 8. Hem goedkeuren
 
-Zonder jointoken heeft de runner gevraagd om lid te worden: **Verbindingen > Runners** toont een oranje melding boven de lijst, **1 Runner wacht op goedkeuring**. Open die, controleer dat de **Vingerafdruk** die uit het log van de runner is en dat **Modus** Uitgaand zegt, en klik dan op **Goedkeuren** (zie [Een runner goedkeuren](../runners/list.html#approving-a-runner)). Een aanvraag die niemand binnen 24 uur afhandelt, wordt verwijderd, en de runner vraagt het opnieuw wanneer hij de controller de volgende keer belt.
+Zonder jointoken heeft de runner gevraagd om aan te sluiten: **Verbindingen > Runners** toont een oranje melding boven de lijst, **1 Runner wacht op goedkeuring**. Open die, controleer dat de **Vingerafdruk** die uit het log van de runner is en dat **Modus** Uitgaand zegt, en klik dan op **Goedkeuren** (zie [Een runner goedkeuren](../runners/list.html#approving-a-runner)). Een aanvraag die niemand binnen 24 uur afhandelt, wordt verwijderd, en de runner vraagt het opnieuw wanneer hij de volgende keer verbinding maakt met de controller.
 
 Met een jointoken wordt de runner meteen goedgekeurd en noemt zijn beschrijving het jointoken. In beide gevallen bewaart de controller het token van de runner in een nieuwe AnsibleForms-referentie, `rte-dc2-rte`, en meldt de runner zich vanaf dan aan met zijn eigen `RTE_TOKEN`: `RTE_JOIN_TOKEN` wordt niet meer gebruikt, en je kunt het uit `runner.env` verwijderen.
 
@@ -365,9 +365,9 @@ Met een jointoken wordt de runner meteen goedgekeurd en noemt zijn beschrijving 
 Het item van de runner onder **Verbindingen > Runners** laat zien of hij verbonden is en in welke images zijn jobs draaien:
 
 1. **Verbindingen > Runners** toont de runner `rte-dc2`, type AnsibleForms. Zet **Kolommen > Verbinding** aan om **Verbonden** in de lijst te zien
-2. Open hem. Het tabblad **Instellingen** toont **Modus** Uitgaand en de badge **Verbinding** **Verbonden**; bij aanwijzen noemt die de controller-node die de socket vasthoudt, de release van de runner en hoeveel van zijn jobs draaien
-3. Op hetzelfde tabblad blijft **Standaardimage** op **Zijn eigen image (RTE_IMAGE)**, of noemt een ander image voor de jobs van deze runner
-4. Klik op **Verbinding testen**: dat zegt **Runner verbinding is OK**. Het roept niets aan: het leest welke controller-node de socket van de runner vasthoudt (`runner_leases`) en controleert het contract dat de runner sprak toen hij verbinding maakte
+2. Open hem. Het tabblad **Details** toont **Modus** Uitgaand en de badge **Verbinding** **Verbonden**; bij aanwijzen noemt die de controller-node die de socket vasthoudt, de release van de runner en hoeveel van zijn jobs draaien
+3. Op zijn tabblad **Instellingen** blijft **Standaardimage** op **Zijn eigen image (RTE_IMAGE)**, of noemt een ander image voor de jobs van deze runner
+4. Klik op **Verbinding testen**: dat zegt **Runner verbinding is OK**, met de release van de runner en de controller-node. Het roept niets aan: het leest welke controller-node de socket van de runner vasthoudt (`runner_leases`) en controleert het contract dat de runner sprak toen hij verbinding maakte
 5. Geef hem een beschrijving, zoals *Datacenter 2*
 6. Laat **Standaard** aan bij de runner van datacenter 1, tenzij elk playbookformulier zonder `runner:` in datacenter 2 moet draaien
 
@@ -406,7 +406,7 @@ fields: []
 
 Start het. De uitvoer begint met `ok: [Running on runner rte-dc2 (outbound)]`, toont `pong` voor elke host, en de job eindigt met succes; zijn pagina toont het **Image** waarin hij draaide. Terwijl hij draait, toont `docker ps --filter label=ansibleforms.job` op de host de container van de job, en de runner verwijdert die container zodra de job is geëindigd.
 
-De controller stuurt de playbookmap en de inventory met de job mee, en de runner bewaart ze op hun hash, zodat een ongewijzigde map nooit twee keer wordt verstuurd. Een map die groter is dan [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (standaard 512) wordt niet verstuurd: de job mislukt en zegt dat.
+De controller stuurt de playbookmap en de inventaris met de job mee, en de runner bewaart ze op hun hash, zodat een ongewijzigde map nooit twee keer wordt verstuurd. Een map die groter is dan [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (standaard 512) wordt niet verstuurd: de job mislukt en zegt dat.
 
 ---
 
@@ -419,7 +419,7 @@ runner: rte-dc2
 executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
-Zie [Runners](../runners.html) voor de standaardrunner en de andere typen runners.
+Zie [runners](../runners.html) voor de standaardrunner en de andere typen runners.
 
 ---
 
@@ -437,7 +437,7 @@ De runner schrijft naar `docker logs` vanaf `notice`, ook een mislukte verbindin
 | `cannot reach the controller at wss://...: the controller's certificate is not trusted ...` | `docker logs` | Noem de private CA met `NODE_EXTRA_CA_CERTS` (stap 5) |
 | `no runner socket at this address (HTTP 404 ...)`, of `the socket was not let through (HTTP 400 ...)` | `docker logs` | Een reverse proxy geeft de WebSocket op `/api/v2/rte/socket` niet door, of `CONTROLLER_URL` mist het basispad van de controller |
 | `the proxy wants credentials (HTTP 407 ...)` | `docker logs` | Geef ze in `HTTPS_PROXY`: `http://user:password@proxy:port` |
-| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Er bestaat een runner `rte-dc2` met een ander token: geef de runner dat token (het wachtwoord van zijn referentie), of verwijder de runner zodat hij vraagt om lid te worden. Of het jointoken is onbekend, ingetrokken, verlopen of opgebruikt: maak een nieuw, of verwijder `RTE_JOIN_TOKEN` en keur de runner goed (stap 8) |
+| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Er bestaat een runner `rte-dc2` met een ander token: geef de runner dat token (het wachtwoord van zijn referentie), of verwijder de runner zodat hij vraagt om aan te sluiten. Of het jointoken is onbekend, ingetrokken, verlopen of opgebruikt: maak een nieuw, of verwijder `RTE_JOIN_TOKEN` en keur de runner goed (stap 8) |
 | `the controller refused this runner (HTTP 409: ...)` | `docker logs` | De runner `rte-dc2` bestaat en is goedgekeurd, en een jointoken kan hem geen nieuw token geven: gebruik het token van zijn referentie, of laat een admin het wijzigen |
 | `the controller refused this runner (4401): dialing again in 10 minute(s), or restart it once an admin acted` | `docker logs` | Volgt op een weigering. Los de oorzaak op, en doe dan `docker restart af-runner-dc2` in plaats van te wachten |
 | `waiting for an admin to approve it in Connections > Runners` | `docker logs` | Keur hem goed (stap 8). Hij is verbonden, maar krijgt tot dan geen job |
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-De socket sluit, en de runner toont meteen **Niet verbonden**: geen enkele controller-node houdt zijn socket nog vast (`runner_leases`). Een host die verdwijnt zonder hem te sluiten, toont binnen ongeveer een minuut **Niet verbonden**, zodra de controller-node niets meer op de socket hoort. De runner blijft: een runner die via een socket lid is geworden, wordt nooit vanzelf verwijderd. Verwijder hem onder **Verbindingen > Runners**, en zijn referentie `rte-dc2-rte` onder **Verbindingen > Inloggegevens**. Verwijder eerst de regel `runner:` uit de formulieren die hem noemden: tot dan wachten hun jobs op de runner, tot `RTE_QUEUE_MINUTES`, en mislukken ze.
+De socket sluit, en de runner toont meteen **Niet verbonden**: geen enkele controller-node houdt zijn socket nog vast (`runner_leases`). Een host die verdwijnt zonder hem te sluiten, toont binnen ongeveer een minuut **Niet verbonden**, zodra de controller-node niets meer op de socket hoort. De runner blijft: een runner die via een socket lid is geworden, wordt nooit vanzelf verwijderd. Verwijder hem onder **Verbindingen > Runners**, en zijn referentie `rte-dc2-rte` onder **Verbindingen > Referenties**. Verwijder eerst de regel `runner:` uit de formulieren die hem noemden: tot dan wachten hun jobs op de runner, tot `RTE_QUEUE_MINUTES`, en mislukken ze.
 
 ---
 

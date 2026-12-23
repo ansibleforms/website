@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Remote expressies
-parent: Expressies
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Remote expressies"
+parent: "Expressies"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Remote expressies
@@ -17,10 +17,10 @@ Functies aan de serverkant voor datums, netwerken, bestanden, SSH en genummerde 
 
 ---
 
-De volgende voorbeelden draaien met de veldeigenschap `runLocal: false` (standaard).  
+De volgende voorbeelden draaien met de veldeigenschap `runLocal: false` (standaard).
 Ze worden aan de serverkant geëvalueerd.
 
-Omdat het evalueren van code op de server een beveiligingsrisico is, wordt de expressie opgeschoond en beperkt tot de functies die met AnsibleForms worden meegeleverd en de [functies die je zelf toevoegt](#your-own-functions).  
+Omdat het evalueren van code op de server een beveiligingsrisico is, wordt de expressie opgeschoond en beperkt tot de functies die met AnsibleForms worden meegeleverd en de [functies die je zelf toevoegt](#your-own-functions).
 Expressies aan de serverkant zijn bedoeld om informatie op te halen uit gegevensbronnen zoals bestanden, REST API's en SSH-commando's.
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Een naam met oplopende nummering ophalen
 
-In een array van strings met oplopende nummers (server001, server002, ...) moet je soms de volgende vrije naam vinden.  
+In een array van strings met oplopende nummers (server001, server002, ...) moet je soms de volgende vrije naam vinden.
 Deze functie is ook beschikbaar als lokale expressie (zonder het voorvoegsel `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit
@@ -205,7 +205,7 @@ Op de server mislukt `fn.fnGetNumberedName` met een fout wanneer het eerste argu
 
 Voeg eigen JavaScript-functies toe aan `custom.js`, en roep ze in een serverexpressie aan met het voorvoegsel `fnc.`.
 
-Het bestand exporteert een object met functies. Het bestand dat met de image wordt meegeleverd, bevat twee voorbeelden:
+Het bestand exporteert een object met functies. Het bestand dat met het image wordt meegeleverd, bevat twee voorbeelden:
 
 ```javascript
 import logger from "../lib/logger.js";
@@ -233,7 +233,7 @@ export default {
 
 Op dezelfde manier bevat `jq.custom.definitions` je eigen jq-definities. Die worden vóór elke jq-query gezet die de server uitvoert, zodat de [jq-query's](jq.html) van elke functie ze kunnen gebruiken.
 
-Koppel in een container beide bestanden over die in de image heen, en herstart; ze worden gelezen wanneer de server start:
+Koppel in een container beide bestanden over die in het image heen, en herstart; ze worden gelezen wanneer de server start:
 
 ```yaml
 volumes:

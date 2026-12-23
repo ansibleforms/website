@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Strona główna
+title: "Strona główna"
 nav_order: 1
 description: "AnsibleForms: twórz dynamiczne formularze oparte na danych do automatyzacji z Ansible"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="Pulpit AnsibleForms">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -59,7 +59,7 @@ Co AnsibleForms wnosi do twojego środowiska Ansible i co potrafi pojedynczy for
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Projektant</strong><span>Edycja formularzy jako YAML, z walidacją</span></span>
+        <span class="af-feature-text"><strong>Projektant</strong><span>Edytuj formularze jako pola lub jako YAML, z walidacją i podglądem</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,7 +84,7 @@ Co AnsibleForms wnosi do twojego środowiska Ansible i co potrafi pojedynczy for
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Walidacja</strong><span>Min, max, regex i inne, opcjonalnie sprawdzane na serwerze</span></span>
+        <span class="af-feature-text"><strong>Walidacja</strong><span>Min, max, regex i inne, sprawdzane ponownie na serwerze</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formularios de varios pasos
+title: "Varios pasos"
 parent: "Tipos de formulario"
-nav_order: 5
-translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
+nav_order: 7
+translated_from: fa185910afbe4fc353d6c136e1dc8ecf79b20f17
 ---
 
 # Formularios de varios pasos
@@ -15,7 +15,7 @@ Ejecuta varios playbooks o plantillas en secuencia desde un solo formulario
 ---
 
 {: .warning }
-> `multistep` está obsoleto desde la 7 y se elimina en la 8: usa un [workflow](workflow.html) en su lugar. Un workflow hace todo lo que hace un multistep, con condiciones, valores propios por nodo, nodos de aprobación y ramas que se ejecutan en paralelo.
+> `multistep` está obsoleto desde la 7 y se elimina en la 8: usa un [workflow](workflow.html) en su lugar. Un workflow hace todo lo que hace un trabajo de varios pasos, con condiciones, valores propios por nodo, nodos de aprobación y ramas que se ejecutan en paralelo.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}
@@ -66,7 +66,7 @@ Un formulario de varios pasos define sus pasos en una única propiedad a nivel d
 {% assign multistep_props = form_object.items | where_exp: "p", "p.with_types contains 'multistep'" %}
 
 Además de `steps`, un formulario de varios pasos acepta estas propiedades a nivel de formulario, documentadas en la página [Formularios de Ansible](ansible.html):
-{% for p in multistep_props %}{% if p.name != "steps" %}[`{{ p.name }}`](ansible.html#ansible_{{ p.name }}){% if p.required == true %} (obligatoria){% endif %}{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}.
+{% for p in multistep_props %}{% if p.name != "steps" %}[`{{ p.name }}`](ansible.html#ansible_{{ p.name }}){% if p.required == true %} (obligatorio){% endif %}{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}.
 
 ---
 
@@ -97,10 +97,10 @@ Además de `steps`, un formulario de varios pasos acepta estas propiedades a niv
       <td>
         <span id="step_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">añadido en la versión {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -119,9 +119,9 @@ Además de `steps`, un formulario de varios pasos acepta estas propiedades a niv
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predeterminado)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

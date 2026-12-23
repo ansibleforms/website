@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Preferenze
-parent: Il tuo profilo
+title: "Preferenze"
+parent: "Il tuo profilo"
 nav_order: 2
-translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
+translated_from: 89502d773e4c3c8559cc71c6f8f4f4a1199408ec
 ---
 
 # Preferenze
@@ -40,7 +40,7 @@ Dalla 7.11.0 la vista è suddivisa in schede, ognuna con il proprio indirizzo (`
 
 Dalla 7.11.0 i menu a sinistra del Designer, delle Impostazioni, dei Job e del tuo profilo, e l'elenco delle categorie della pagina dei moduli, si possono ridimensionare e nascondere.
 
-Trascina il bordo destro di un menu a sinistra per renderlo largo tra 16 e 32 rem, 21 rem di default: tutti i menu a sinistra prendono la nuova larghezza. Un doppio clic sul bordo riporta la larghezza predefinita.
+Trascina il bordo destro di un menu a sinistra per renderlo largo tra 16 e 32 rem, 21 rem salvo che il tuo amministratore abbia impostato un altro valore predefinito: tutti i menu a sinistra prendono la nuova larghezza. Un doppio clic sul bordo riporta la larghezza predefinita.
 
 Il pulsante del menu, tre linee prima del logo nell'intestazione, nasconde il menu a sinistra e lo mostra di nuovo. Al passaggio del mouse le sue linee diventano una freccia che indica dove un clic porta il menu: a sinistra mentre è visibile, a destra mentre è nascosto. Il pulsante compare solo nelle pagine con un menu a sinistra, e dalla larghezza di un tablet in su, perché su un telefono il menu sta sopra la pagina.
 
@@ -50,13 +50,13 @@ La larghezza, e se il menu è nascosto, vengono salvate in questo browser come l
 
 ## Notifiche desktop
 
-Dalla 7.12.0 le notifiche desktop hanno una vista propria, **Profilo > Notifiche**, descritta in [Nell'app](../notifications/in-the-app.html#desktop-notifications); prima erano una scheda qui.
+Dalla 7.12.0 le notifiche desktop hanno una vista propria, **Profilo > Notifiche**, descritta in [Notifiche](notifications.html); prima erano una scheda qui.
 
 ---
 
 ## Fuso orario
 
-Date e orari in tutto AnsibleForms vengono mostrati nel fuso orario che selezioni. Questo comprende le ore di inizio e fine dei job, il registro di audit, la pagina di stato, i backup, i job salvati, e la scadenza di un token API. Cambiare il fuso orario aggiorna subito ogni pagina, senza ricaricare.
+Date e orari in tutto AnsibleForms vengono mostrati nel fuso orario che selezioni. Questo comprende le ore di inizio e fine dei job, il registro di audit, la pagina di stato, i backup, i job salvati, e la scadenza di un token API. Una volta salvato, il nuovo fuso orario si applica subito a ogni pagina, senza ricaricare. Un orario mostra dopo di sé il nome breve del suo fuso, come `2026-10-12 09:00:00 CEST`.
 
 Finché non ne scegli uno, vale il fuso orario impostato dal tuo amministratore per tutti (**Impostazioni > Aspetto > Valori predefiniti**, vedi [Aspetto](../appearance.html)), **UTC** se non è stato cambiato. **Questo browser** segue il fuso orario del tuo computer, e l'elenco contiene ogni fuso per nome, come `Europe/Madrid`. La scheda mostra l'ora corrente nel fuso e nel formato selezionati.
 
@@ -73,4 +73,4 @@ Il formato data stabilisce come si legge la parte data di ogni data, con ogni sc
 Due eccezioni mantengono gli orari propri del server:
 
 - **Il log del server e l'output dei job** sono testo che contiene gli orari che il server vi ha scritto.
-- **Gli orari che inserisci**, come quando deve girare un job programmato, e le pianificazioni cron, funzionano come prima.
+- **Gli orari che inserisci**, come quando deve girare un job pianificato, e le pianificazioni cron, funzionano come prima.

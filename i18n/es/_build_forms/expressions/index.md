@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Expresiones
-nav_order: 1
+title: "Expresiones"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # Expresiones
@@ -41,7 +41,7 @@ Las expresiones JavaScript se evalúan en el **lado del servidor** (por defecto)
 
 Como las expresiones se evalúan con la función `eval` de JavaScript, la inyección de código es un riesgo potencial:
 
-- **Las expresiones del lado del servidor** pasan antes por un saneador: cada llamada debe ser una función `fn.` o `fnc.`, y se rechazan las líneas múltiples, `;`, los template literals, `process.env` y las formas de escapar de `eval` (`import`, `require`, `constructor`, ...).
+- **Las expresiones del lado del servidor** pasan antes por un saneador: cada llamada debe ser una función `fn.` o `fnc.`, y se rechazan `;`, los template literals, `process.env` y las formas de escapar de `eval` (`import`, `require`, `constructor`, ...). Desde la 7.0.0 el navegador envía solo los valores: el servidor toma la propia expresión del formulario.
 - **Las expresiones del lado del cliente** se evalúan en el sandbox del navegador y se pueden considerar seguras.
 
 El grado de rigor del saneador depende de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
@@ -51,9 +51,11 @@ El grado de rigor del saneador depende de [`EXPRESSION_SANITIZER`](../customizat
 | `strict` (por defecto) | llamadas `fn.` y `fnc.`, y métodos sobre su resultado, como `fn.fnTime().format('YYYY')` |
 | `paranoid` | solo llamadas directas `fn.` y `fnc.`, sin métodos sobre su resultado |
 | `off` | se rechaza toda expresión del lado del servidor; solo funcionan las expresiones `runLocal` |
-| `legacy` | las reglas de 6.2.1, que permitían a cualquier usuario autenticado ejecutar código en el servidor; solo para una actualización, y solo en el entorno real (no desde la página de ajustes) |
+| `legacy` | las reglas de 6.2.1, que permitían a cualquier usuario autenticado ejecutar código en el servidor; solo para una actualización, y solo en el entorno real (no desde la página de configuración) |
 
 Un valor vacío o desconocido equivale a `strict`. Un cambio se aplica a la siguiente expresión, sin reiniciar.
+
+Una expresión puede ocupar varias líneas en el YAML. Sus saltos de línea se quitan antes de ejecutarla, así que un comentario `//` comentaría todo el resto: usa `/* */`, o no pongas comentarios.
 
 ---
 

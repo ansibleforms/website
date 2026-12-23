@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Designer
-nav_order: 1
+title: "Designer"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
+translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
 ---
 
 # Designer
@@ -21,7 +21,7 @@ Modificare moduli, playbook, inventari e workflow nel browser
 
 Per chi scrive i moduli: le sezioni del designer, e cosa mostra ciascuna delle loro schede.
 
-Il designer richiede l'[opzione di ruolo](../repositories/roles.html#role-options) `showDesigner`. Modifica un elemento alla volta, un modulo, un playbook o un file di workflow, con le sue sezioni nel menu a sinistra. Ogni tipo di file richiede anche una propria opzione, tutte attive per impostazione predefinita: `allowPlaybookDesign` per i **Playbook**, `allowWorkflowDesign` per i **Workflow**, `allowInventoryDesign` per gli **Inventari** e `allowVarsFileDesign` per i **File di variabili**. Senza, la sua sezione è in sola lettura e il server rifiuta di salvare, creare, rimuovere o inviare con push i suoi file; moduli e workflow possono comunque sceglierli. I **Moduli**, le **Categorie** e le **Costanti** richiedono allo stesso modo `allowFormDesign`: senza, sono in sola lettura, e il server rifiuta di salvarli, di farne il pull o il push. Modifica una sola persona alla volta: vedi [Il blocco del designer](lock.html). Un ruolo può anche nascondere i moduli, i playbook e i workflow degli altri team: vedi [Designer limitati](#limited-designers).
+Il designer richiede l'[opzione di ruolo](../repositories/role-options.html) `showDesigner`. Modifica un elemento alla volta, un modulo, un playbook o un file di workflow, con le sue sezioni nel menu a sinistra. Ogni tipo di file richiede anche una propria opzione, tutte attive per impostazione predefinita: `allowPlaybookDesign` per i **Playbook**, `allowWorkflowDesign` per i **Workflow**, `allowInventoryDesign` per gli **Inventari**, `allowVarsFileDesign` per i **File di variabili** e `allowRteDesign` per gli **Ambienti di esecuzione** (costruirne uno richiede `allowRteBuild`, solo degli admin salvo che un ruolo la dia). Senza, la sua sezione è in sola lettura e il server rifiuta di salvare, creare, rimuovere o inviare con push i suoi file; moduli e workflow possono comunque sceglierli. I **Moduli**, le **Categorie** e le **Costanti** richiedono allo stesso modo `allowFormDesign`: senza, sono in sola lettura, e il server rifiuta di salvarli, di farne il pull o il push. Un ruolo può anche nascondere i moduli, i playbook e i workflow degli altri team: vedi [Designer limitati](#limited-designers). Modifica una sola persona alla volta: vedi [Il blocco del designer](lock.html).
 
 ---
 
@@ -40,7 +40,7 @@ Ogni sezione modifica un tipo di file, conservato in locale o in un [repository]
 | **Workflow** | I file di [workflow](../workflows/) |
 | **Ambienti di esecuzione** | Gli [ambienti di esecuzione](../rte/designer.html#build-it-in-the-designer) che costruisce un builder, dalla 7.9.0 |
 
-Ogni sezione elenca i suoi file in un esploratore dei file accanto al suo editor e apre il primo; una sezione che non ha ancora file lo dice.
+Ogni sezione elenca i suoi file in un esploratore dei file accanto al suo editor e apre il primo; una sezione che non ha ancora file lo dice. Dalla 7.10.0 il menu a sinistra conta gli elementi di ogni sezione mentre il designer è attivo.
 
 ---
 
@@ -53,9 +53,10 @@ Dalla 7.9.0 l'esploratore dei file di ogni sezione funziona allo stesso modo, co
 | **>** | Chiude l'esploratore, per dare spazio all'editor; lo stesso pulsante lo riporta |
 | **Comprimi tutto** | Chiude ogni cartella, e le riapre tutte quando sono tutte chiuse |
 | **Cerca** | La lente d'ingrandimento apre una casella che filtra i file per nome |
-| **Nuova cartella**, **Nuovo file** | Una cartella o un file al percorso che digiti. In Moduli, Categorie, Costanti, Playbook, File di variabili e Workflow; in Playbook e Workflow con più posizioni (file locali, repository) la finestra chiede anche dove va |
+| **Nuova cartella**, **Nuovo file** | Una cartella o un file nel percorso che digiti; negli Inventari dentro l'inventario selezionato, negli Ambienti di esecuzione una nuova definizione. Nelle sezioni di file con più posizioni (file locali, repository) la finestra di dialogo chiede anche dove va |
+| **Nuovo inventario** | Solo negli Inventari: un nuovo [inventario locale](#local-inventories) |
 
-Il file su cui si fa clic è quello che apre l'editor, e un file si elimina con la **×** rossa sulla sua riga, dopo una domanda che lo nomina. Una cartella resta una volta salvato un file al suo interno. Un nuovo file compare subito nell'esplora file e si scrive con **Salva**; la sua **×** rossa o **Ripristina ultimo stato salvato** lo scarta. Il salvataggio su un file cambiato nel frattempo, in un'altra scheda o con un pull, è rifiutato: ricaricalo prima. Gli Inventari elencano ogni inventario con i suoi file `group_vars` e `host_vars`, e gli Ambienti di esecuzione ogni definizione, con **Nuovo ambiente di esecuzione** nell'intestazione.
+Il file su cui si fa clic è quello che apre l'editor, e un file si elimina con la **×** rossa sulla sua riga, dopo una domanda che lo nomina. Una cartella resta una volta salvato un file al suo interno. Un nuovo file compare subito nell'esploratore e si scrive con **Salva**; la sua **×** rossa o **Ripristina ultimo stato salvato** lo scarta. In Moduli, Categorie e Costanti un file eliminato sparisce con il successivo **Salva**; nelle altre sezioni viene eliminato subito. Il salvataggio su un file cambiato nel frattempo, in un'altra scheda o con un pull, è rifiutato: ricaricalo prima. Gli Inventari elencano ogni inventario con i suoi file `group_vars` e `host_vars`, e gli Ambienti di esecuzione ogni definizione. Nei Moduli, un clic destro su una cartella, un file o un modulo apre un menu per rinominarlo, duplicarlo, spostarlo, scaricarlo o eliminarlo, per quanto applicabile; un modulo si può anche trascinare in un altro file.
 
 La casella di ricerca sulla riga del titolo trova un testo nello YAML aperto: evidenzia ogni punto in cui compare. Funziona nella scheda **YAML**, una volta che il blocco del designer è tuo.
 
@@ -67,7 +68,7 @@ Ogni sezione ha le stesse tre schede, tutte sullo stesso YAML: una modifica in u
 
 - **YAML** è il file così com'è scritto.
 - **Visuale** lo modifica con dei campi. Cambiano solo le chiavi toccate da una modifica, così i commenti e il resto restano come sono scritti.
-- **Anteprima** mostra cosa fa, e non modifica nulla.
+- **Anteprima** mostra cosa fa, e non modifica nulla. Negli Ambienti di esecuzione si chiama **File**.
 
 Cosa mostrano le schede Visuale e Anteprima, sezione per sezione:
 
@@ -80,6 +81,7 @@ Cosa mostrano le schede Visuale e Anteprima, sezione per sezione:
 | **Playbook** | I play: per ogni play il nome, gli host, **Become**, **Raccogli facts** e i ruoli, e i suoi task, ognuno con il suo modulo e i suoi argomenti | La struttura del playbook: i suoi play, con host, ruoli e task, e i playbook che importa |
 | **Inventari** | I gruppi, i loro gruppi figli, i loro host, e le variabili impostate da ciascuno | L'inventario come albero, con i suoi `group_vars` e `host_vars` |
 | **Workflow** | Il grafo del workflow, per [modificarlo](../workflows/designer.html) | Una [prova a vuoto](../workflows/designer.html#trying-it-out): fai clic su un nodo per farlo fallire |
+| **Ambienti di esecuzione** | I campi della definizione: immagine di base, versioni, collection, pacchetti, registro e chiave di firma | **File**: il Dockerfile da cui si costruisce, e i file che copia |
 
 Quando lo YAML non si riesce a leggere, le schede Visuale e Anteprima dicono perché, con **Mostra in YAML** per aprire lo YAML alla riga.
 
@@ -97,11 +99,23 @@ Dalla 7.9.0 ogni sezione ha la stessa barra degli strumenti: la stessa azione ha
 | **Salva** | Scrive le modifiche; **Salva (locale)** in una sezione con un repository |
 | **Push** | Fa il commit e il push del repository, arancione finché le modifiche salvate lo aspettano. Il contenuto ancora in nessun repository chiede dove va, vedi [Inviare il contenuto locale](../repositories/designer.html#pushing-local-content) |
 | **Ripristina** | Rimette una versione precedente, vedi [Ripristinare una versione precedente](#restore-an-earlier-version) |
-| **Aggiungi** | Nella scheda Visuale: un campo, una categoria, una costante, o una variabile del file di variabili aperto |
+| **Build** | Negli Ambienti di esecuzione: costruisce quello aperto su un [builder](../rte/designer.html#build-it-in-the-designer), arancione quando è cambiato dalla sua ultima build riuscita |
+| **Aggiungi** | Nella scheda Visuale: un campo, una categoria, una costante, o una variabile del file di variabili aperto. Categorie e Costanti ce l'hanno anche nella scheda YAML, con **Modifica** per tutte insieme in una finestra di dialogo |
 | **Ricarica** | Uno in ogni sezione. Moduli, Categorie e Costanti prima fanno il pull dei loro repository quando ce ne sono (**Carica (repository)**), altrimenti rileggono; le altre sezioni rileggono i loro file |
+| **Modifiche dall'ultimo salvataggio** | Ciò che cambiano le modifiche, riga per riga |
+| **Scarica YAML** | Lo YAML aperto, come file |
 | **Ripristina ultimo stato salvato** | Torna al file com'era all'ultimo salvataggio |
 
-La scheda YAML aggiunge in ogni sezione i pulsanti dell'editor di testo, anche negli Ambienti di esecuzione: annulla, ripeti, taglia, copia, incolla, formatta, trova e sostituisci, le modifiche dall'ultimo salvataggio, e **Scarica YAML**.
+La scheda YAML aggiunge in ogni sezione i pulsanti dell'editor di testo: annulla, ripeti, taglia, copia, incolla, formatta, e trova e sostituisci. Negli Ambienti di esecuzione aggiunge anche i pulsanti che impostano l'architettura, le versioni, le collection, i pacchetti, il registro e la chiave di firma.
+
+I Moduli aggiungono pulsanti per il modulo aperto. Per un sottomodulo funzionano solo le impostazioni, le proprietà dei campi e le costanti:
+
+| Pulsante | Cosa fa |
+|---|---|
+| **Impostazioni modulo**, **Proprietà dei campi** | Aprono la scheda **Visuale** |
+| **Scegli icona**, **Scegli sfondo**, **Immagine modulo** | L'aspetto del suo riquadro nella pagina Moduli |
+| **Assegna categorie**, **Assegna ruoli** | Dove viene elencato, e chi può usarlo |
+| **Inserisci costante** | Mette il riferimento a una costante nella posizione del cursore |
 
 ---
 
@@ -120,7 +134,7 @@ Dalla 7.9.0 ogni sezione ha un **Importa**, disattivato finché la sezione non p
 
 ## Ripristinare una versione precedente
 
-Dalla 7.9.0 ogni sezione può rimettere una versione precedente di ciò che è aperto, in un'unica finestra di dialogo.
+Dalla 7.9.0 ogni sezione può rimettere una versione precedente di ciò che è aperto.
 
 | Sezione | Le versioni elencate |
 |---|---|
@@ -128,7 +142,7 @@ Dalla 7.9.0 ogni sezione può rimettere una versione precedente di ciò che è a
 | **Ambienti di esecuzione** | La cronologia git del file che contiene la definizione, ogni versione con la voce di quella definizione |
 | **Moduli**, **Categorie**, **Costanti** | I backup della configurazione, come prima (solo senza un repository di moduli, o con la configurazione nel database) |
 
-**Ripristina una versione precedente** elenca le versioni, la più recente per prima. Una versione scelta mostra come differisce dal testo aperto, sotto **Cosa cambia Ripristina**; **Ripristina** la mette nell'editor, non salvata, così **Salva** la conserva e **Ripristina ultimo stato salvato** la scarta. Una versione del file di un ambiente di esecuzione senza la sua voce mostra l'intero file, e non si può ripristinare. Le istantanee locali sono conservate in una cartella nascosta di [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+Moduli, Categorie e Costanti ripristinano un intero backup in una volta, con **Creare un backup prima del ripristino** per conservare ciò che c'è ora. Nelle altre sezioni **Ripristina una versione precedente** elenca le versioni, la più recente per prima. Una versione scelta mostra come differisce dal testo aperto, sotto **Cosa cambia Ripristina**; **Ripristina** la mette nell'editor, non salvata, così **Salva** la conserva e **Ripristina ultimo stato salvato** la scarta. Una versione del file di un ambiente di esecuzione senza la sua voce mostra l'intero file, e non si può ripristinare. Le istantanee locali sono conservate in una cartella nascosta di [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -136,7 +150,7 @@ Dalla 7.9.0 ogni sezione può rimettere una versione precedente di ciò che è a
 
 Dalla 7.9.0 **Nuovo inventario** crea l'inventario prima nella cartella degli inventari locali, quindi non serve un repository per iniziarne uno. Chiede prima il nome dell'inventario, controllato mentre lo digiti: lettere, cifre, punti, trattini e trattini bassi, e nessun inventario con quel nome. L'inventario è poi una cartella di [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con il suo `inventory.yaml` e `group_vars/all.yaml`, e un modulo lo nomina con `inventory:` come ogni altro.
 
-Il suo **Push**, arancione una volta salvato, lo salva in git: ogni repository di inventari è un inventario, quindi va sempre in un nuovo repository. Si apre la finestra **Nuovo** dei repository, con il nome dell'inventario e l'utilizzo **Inventari** spuntato; una volta clonato il repository, l'inventario vi si sposta e ne viene fatto il push. Servono `allowInventoryDesign` e l'accesso a **Impostazioni > Repository**.
+Il suo **Push**, arancione una volta salvato, lo salva in git: ogni repository di inventari è un inventario, quindi va sempre in un nuovo repository. Il **Nuovo repository** della sua finestra apre la finestra **Nuovo** dei repository, con il nome dell'inventario e l'utilizzo **Inventari** spuntato; una volta clonato il repository, l'inventario vi si sposta e ne viene fatto il push. Servono `allowInventoryDesign` e l'accesso a **Impostazioni > Connessioni > Repository**.
 
 ---
 

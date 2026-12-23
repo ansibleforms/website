@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Notificações de jobs
-nav_order: 3
+title: "Notificações de jobs"
+nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
 ---
 
 # Notificações de jobs
@@ -37,15 +37,17 @@ notifications:
 
 ## Quem fica a saber
 
-`recipients` são endereços de email: cada um recebe um email. `channels` são os nomes de [canais de notificação](../notification-channels.html) que um admin adicionou em **Ligações > Notificações**: Slack, Microsoft Teams, Telegram ou um webhook, e cada um recebe uma breve mensagem que indica o formulário, a tarefa e o que aconteceu, com uma ligação para a tarefa. Um formulário precisa de um dos dois, ou de ambos.
+`recipients` são endereços de email: cada um recebe um email. `channels` são os nomes de [canais de notificação](../notification-channels.html) que um administrador adicionou em **Ligações > Notificações**: Slack, Microsoft Teams, Telegram ou um webhook, e cada um recebe uma breve mensagem que indica o formulário, a tarefa e o que aconteceu, com uma ligação para a tarefa. Um formulário precisa de um dos dois, ou de ambos.
 
-Um canal de email também pode ser indicado em `channels`. O email para os `recipients` passa então por esse servidor em vez do predefinido, o que convém a um formulário cujos emails têm de sair por um relay específico.
+Um canal de email também pode ser indicado em `channels`. O email para os `recipients` passa então por esse servidor em vez do predefinido, o que convém a um formulário cujos emails têm de sair por um relay específico. Sem `recipients`, um canal de email não envia nada.
+
+O email sobre uma tarefa terminada traz a saída da tarefa; os canais de chat e os webhooks recebem só a mensagem curta.
 
 ---
 
 ## Quando é enviado
 
-Duas listas dizem quando, e um formulário precisa de pelo menos uma delas.
+Duas listas dizem quando: `onStatus` para como uma tarefa termina, `onEvent` para o que lhe acontece pelo caminho. Sem `onStatus`, todos os fins são enviados, como com `any`, mesmo quando o formulário define `onEvent`; uma lista vazia, `onStatus: []`, não envia nenhum.
 
 `onStatus` dispara quando uma tarefa termina:
 
@@ -78,9 +80,9 @@ notifications:
 
 ## Quando uma mensagem não pode sair
 
-Um nome de canal que não existe, ou um canal de chat ou de webhook desligado, é ignorado, e o registo do servidor di-lo. Um canal de email desligado não é ignorado: o email sai antes pelo canal de email predefinido, e o registo também o diz. Uma mensagem que não pode ser enviada é escrita no registo e nunca faz falhar a tarefa.
+Um nome de canal que não existe, ou um canal de chat ou de webhook desligado, é ignorado, e o registo do servidor di-lo. Um canal de email desligado não é ignorado: o email sai antes pelo canal de email predefinido, e o registo também o diz. Nenhum email sai enquanto o **URL raiz público** (**Sistema > Geral**, separador **Servidor**) estiver vazio. Uma mensagem que não pode ser enviada é escrita no registo e nunca faz falhar a tarefa.
 
-Os emails são construídos a partir de templates HTML que pode substituir pelos seus: ver [Templates de email](#mail-templates).
+Os emails são construídos a partir de templates HTML que pode substituir pelos seus: consulte [Templates de email](#mail-templates).
 
 ---
 
@@ -112,10 +114,10 @@ Os atributos do objeto `notifications`:
       <td>
         <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obrigatório</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">adicionado na versão {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -134,9 +136,9 @@ Os atributos do objeto `notifications`:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinido)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -163,7 +165,7 @@ Exemplos de notificações, em YAML:
 {% for example in notifications_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}A definição, em YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Validação no lançamento
-nav_order: 4
+title: "Validação no lançamento"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # Validação no lançamento
@@ -50,6 +50,8 @@ A forma como um lançamento é validado depende de como chega e do modo de valid
 | **Navegador** ou **API REST**, validação no lançamento `enforce` | no servidor, recusado quando inválido | **construídas pelo servidor** |
 
 O navegador, o servidor MCP e a validação no lançamento usam o mesmo código para as regras (o motor de formulários partilhado): as mesmas regras, pela mesma ordem, com as mesmas mensagens. Um erro que o navegador mostra é recusado pelo servidor com o mesmo texto.
+
+Os lançamentos do assistente de chat são verificados como os do servidor MCP. Um [agendamento](../jobs/schedules.html) corre as extravars guardadas com ele, sem esta verificação; uma tarefa planeada para correr uma vez a partir de um formulário é verificada quando corre.
 
 ---
 

@@ -1,0 +1,34 @@
+---
+layout: default
+title: "Opslaan en laden"
+parent: "Opgeslagen jobs"
+nav_order: 1
+translated_from: 58c5817381de39fe62259b9f2d44f098e41dc0fc
+---
+
+# Opslaan en laden
+{: .no_toc }
+
+Sla de waarden van een formulier op, en vul het er later weer mee in
+{: .fs-6 .fw-300 }
+
+---
+
+Voor iedereen van wie de rol `allowStoredJobs` heeft: sla de waarden van een formulier op, en laad ze.
+
+Opgeslagen jobs bewaren de waarden van een formulier, zodat je ze opnieuw kunt laden in plaats van elke keer dezelfde velden in te vullen.
+
+Om op te slaan vul je het formulier in, open je de keuzelijst naast **Verzenden** en kies je **Store**. Vul in **Formuliergegevens opslaan** een **Naam** en een optionele **Beschrijving** in, kies bij **Verwijderd** wanneer hij verwijderd wordt (zie [Wanneer hij verwijderd wordt](removal.html)), en sla op. Wachtwoord- en constante velden worden nooit opgeslagen. Het dialoogvenster van een subformulier, zoals een rij van een lijst, heeft een eigen **Laden uit opslag** en **Opslaan in opslag**, en bewaart onvoltooide waarden zonder ze te valideren.
+
+Om te laden kies je **Laden uit opslag** bovenaan het formulier. **Opgeslagen formulier laden** toont je opgeslagen jobs voor dat formulier, met hun aanmaak- en vervaldatum; kies er een om het formulier met de waarden ervan te vullen. Er draait niets tot je verzendt.
+
+Vanaf 7.5.0 kan een opgeslagen job worden gedeeld. Hij blijft van jou: de anderen kunnen hem laden, en alleen jij, of een gebruiker met `showSettings`, kan hem wijzigen of verwijderen. Beide kanten hebben een rolinstelling nodig:
+
+| Rolinstelling | Wat ze toestaat |
+|---|---|
+| `allowStoredJobsShare` | **Delen met andere gebruikers** aanzetten in **Formuliergegevens opslaan**, of op de pagina van de opgeslagen job |
+| `allowStoredJobsViewAll` | De gedeelde van andere gebruikers zien onder **Laden uit opslag**, elk met de naam van zijn eigenaar |
+
+Standaard hebben alleen admins ze. De anderen zien een opgeslagen job alleen als hij hoort bij een formulier dat ze mogen openen, zonder zijn wachtwoordwaarden, en een formulier met `allowStoredJobSharing: false` schakelt het delen voor zijn opgeslagen jobs uit.
+
+Opgeslagen jobs worden bewaard in de database van AnsibleForms (tabel `stored_jobs`), met de naam van het formulier, je gebruiker als `<type>/<username>` (bijvoorbeeld `local/admin`) en de waarden als JSON. Een naam moet uniek zijn per gebruiker en formulier; een tweede met dezelfde naam opslaan mislukt met "Er bestaat al een opgeslagen formulier met deze naam."

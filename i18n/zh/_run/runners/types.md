@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 运行器类型
-parent: 运行器
+title: "运行器类型"
+parent: "连接运行器"
 nav_order: 1
-translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
+translated_from: a51f0cf8caa776f4ccfff84e89d4aef90d0bd6fb
 ---
 
 # 运行器类型
@@ -24,4 +24,4 @@ translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
 | Rundeck | `https://rundeck.example.com` | 项目名称 | 用户的 API 令牌 |
 | Semaphore | `https://semaphore.example.com` | 项目 ID，即 `/project/<id>` 中的数字 | 用户的 API 令牌 |
 
-AWX、AAP 或 Ascender 的地址包含其 API 路径：`/api/v2`，AAP 2.5 及更高版本为 `/api/controller/v2`。AnsibleForms 运行器以类型 `rte` 保存，是 AnsibleForms 自带的运行器：要么是用 Go 编写的 [Runner](../rte/runner/)，它在各自的容器中运行每个作业；要么是已弃用的 [Node 运行器](../rte/run.html)，即以 `AF_ROLE=rte` 启动的 AnsibleForms 镜像。
+AWX、AAP 或 Ascender 的地址包含其 API 路径：`/api/v2`，AAP 2.5 及更高版本为 `/api/controller/v2`。[AnsibleForms 运行器](../rte/runner/) 让每个作业在各自的容器中运行；已弃用的 [Node 运行器](../rte/run.html)，即以 `AF_ROLE=rte` 启动的 AnsibleForms 镜像，则在它自己的容器中运行所有作业。

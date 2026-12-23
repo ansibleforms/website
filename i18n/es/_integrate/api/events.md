@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Eventos en directo
-parent: API REST
+title: "Eventos en directo"
+parent: "API REST"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # Eventos en directo
@@ -48,6 +48,7 @@ Un evento solo lleva un nombre, nunca datos, así que no revela nada que el usua
 | `appearance` | Los ajustes que muestra la cabecera: el tema, el nombre, un anuncio, una variable de entorno |
 | `designer` | Un bloqueo del diseñador, tomado o liberado |
 | `runners` | Un runner (desde la 7.3.0): un runner de AnsibleForms se ha conectado o desconectado, ha pedido unirse, ha sido aprobado o rechazado, o ha cambiado su modo o sus ajustes |
+| `repositories` | Un repositorio (desde la 7.11.0): su estado cambió, como en un clone, un pull o un push |
 
 Al recibir un nombre, vuelve a leer lo que muestras a través de la API normal (por ejemplo `GET /api/v2/job/42`), con tus propios permisos. Un nombre con mucha actividad se envía como máximo una vez por segundo.
 

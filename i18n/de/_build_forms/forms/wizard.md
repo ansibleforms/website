@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wizard
-parent: "Formulartypen"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "Wizard"
+parent: "Formulardateien"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # Wizard
@@ -24,13 +24,13 @@ Die Eingaben eines Formulars mit Zurück und Weiter auf Seiten verteilen
 
 ## Was ist ein Wizard?
 
-Ein **Wizard** macht aus einem einzelnen Formular eine Folge von Seiten. Jede Seite wird aus einem [`subform`](subform.html) dargestellt, und der Benutzer navigiert mit den Schaltflächen **Zurück** und **Weiter**. Die Validierung gilt pro Seite: Der Benutzer kann erst weitergehen, wenn der aktuelle Schritt gültig ist, es sei denn, der Schritt ist als `optional` markiert.
+Ein **Wizard** macht aus einem einzelnen Formular eine Folge von Seiten. Jede Seite wird aus einem [`subform`](subform.html) dargestellt, und der Benutzer navigiert mit den Schaltflächen **Zurück** und **Weiter**. Die Validierung gilt pro Seite: **Weiter** geht nur weiter, wenn der aktuelle Schritt gültig ist. Ein als `optional` markierter Schritt hat außerdem eine Schaltfläche **Überspringen**: Ein übersprungener Schritt sendet keine Werte.
 
 Am Ende jedes Wizards wird automatisch eine schreibgeschützte **Übersichtsseite** angehängt. Sie listet jeden Schritt mit den gesammelten Werten auf, damit der Benutzer sie vor dem Absenden bestätigen kann. Die Übersichtsseite wird **nicht** in YAML deklariert; ihr Titel stammt aus der aktiven Sprache.
 
 Beim Absenden werden die **gesammelten Werte aller Schritte zu einer einzigen Extravars-Payload zusammengeführt** und an das zugrunde liegende Playbook, die Vorlage oder den Workflow gesendet, genau so, als hätte der Benutzer ein einziges großes Formular ausgefüllt.
 
-Ein Formular mit `wizard` braucht keine eigenen `fields`, kann aber `enableForChat` nicht setzen, und ein `subform` kann selbst keinen `wizard` haben. Die [Start-Validierung](../launch-validation/rolling-it-out.html#wizard-forms) prüft den Start eines Wizards Schritt für Schritt.
+Ein Formular mit `wizard` braucht keine eigenen `fields`, und ein `subform` kann selbst keinen `wizard` haben. Ab 7.4.0 kann auch der MCP-Server es starten, ab 7.4.1 der [Chat-Assistent](../chat/). Die [Start-Validierung](../launch-validation/rolling-it-out.html#wizard-forms) prüft den Start eines Wizards Schritt für Schritt.
 
 {: .note }
 > Wie sich ein `wizard` von einem Workflow unterscheidet und wie sich beide kombinieren lassen, steht im FAQ-Eintrag [Was ist der Unterschied zwischen einem Wizard und einem Workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
@@ -53,7 +53,7 @@ Ein Wizard wird mit einer einzigen Eigenschaft auf Formularebene aktiviert:
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">hinzugefügt in Version {{ wizard_prop.version }}</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ Ein Wizard wird mit einer einzigen Eigenschaft auf Formularebene aktiviert:
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / erforderlich</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / eindeutig</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">hinzugefügt in Version {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ Ein Wizard wird mit einer einzigen Eigenschaft auf Formularebene aktiviert:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (Standard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

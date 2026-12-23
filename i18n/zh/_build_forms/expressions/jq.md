@@ -1,9 +1,9 @@
 ---
 layout: default
-title: jq 查询
-parent: 表达式
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "jq 查询"
+parent: "表达式"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # jq 查询
@@ -38,8 +38,8 @@ fn.fnJq($(settings),'.mapping | keys')
 
 ## 内置 JQ 函数
 
-所有获取数据的函数都接受 JSON 查询（jq），这是一种处理数据对象和数组的语言。  
-处理数据时，您可能需要把字节转换为 KB、MB 或 GB，或者对数字取整。  
+REST、文件、凭据、数据库查询和 SSH 函数接受 JSON 查询（jq），用于重塑对象和数组。
+处理数据时，您可能需要把字节转换为 KB、MB 或 GB，或者对数字取整。
 为此，AnsibleForms 提供了几个自定义 jq 函数：
 
 - **fn2KB**：字节转 KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+您也可以添加自己的 jq 函数，参见[您自己的函数](remote.html#your-own-functions)。字段属性 `jq` 只重塑 `query` 的结果：对于带有 `expression` 的字段，请改为把 jq 传给函数。

@@ -32,8 +32,7 @@ Server-side expressions (without `runLocal`) go through the same [`EXPRESSION_SA
 
 Some forms and fields cannot be used through the MCP server yet:
 
-- **Wizard forms** cannot be launched yet. Their steps can be resolved with `subform`.
 - **File fields** cannot be filled in; a form whose file field has a value is refused.
 - **List rows** (and a `yaml` field with a subform, which is one such row): every row you send, except one carrying the list's `deleteMarker`, is resolved through its subform with the form's values as `__parent__` and then validated. This includes nested lists, where `__parent__.__parent__` reaches the form. Send plain rows, that is, the raw subform field values. Failing rows are listed per list field in `rowErrors` (`vms[1].disks[0].size (missing)` in the message). At most 500 rows are accepted per call, across all levels.
 - An enum left on `__auto__` is never filled in with its first option; the caller must choose.
-- Every MCP request creates one entry in the audit log (action "MCP request (AI agent)"); the job itself is recorded under the user, as for any other launch.
+- Every MCP request creates one entry in the audit log (action "MCP request (AI agent)"); the job itself is recorded under the user, as for any other launch. From 7.6.0 a tool that launches, plans, schedules, stores or deletes adds an entry of its own, such as "Job launched (AI agent)", with what it made or why it was refused, never the values.

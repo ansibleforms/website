@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Mail
-parent: Canaux de notification
+title: "Mail"
+parent: "Canaux"
 nav_order: 1
-translated_from: 2fb38936c82366b19f36681671ff55d3e00213dc
+translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
 ---
 
 # Mail
@@ -44,7 +44,7 @@ Le premier canal mail devient celui par défaut.
 
 Un seul canal mail à la fois est celui par défaut, marqué d'une pastille **Par défaut** dans la liste. **Définir par défaut** dans le menu d'une ligne le déplace vers un autre canal, tout comme l'interrupteur **Par défaut** de l'onglet **Détails** de la page d'un canal.
 
-Depuis la 7.6.0, l'application n'envoie aucun mail tant qu'aucun canal mail n'est celui par défaut, ou tant que celui par défaut est désactivé. Avant la 7.6.0, les paramètres mail se trouvaient sur la page des paramètres ; la mise à jour les a transformés en un canal mail par défaut nommé `default`, avec un nouvel identifiant smtp `mail-login` pour son accès.
+Depuis la 7.6.0, l'application n'envoie aucun mail tant qu'aucun canal mail n'est celui par défaut, ou tant que celui par défaut est désactivé ; seul un formulaire qui nomme son propre canal mail envoie encore par celui-là. Avant la 7.6.0, les paramètres mail se trouvaient sur la page des paramètres ; la mise à jour les a transformés en un canal mail par défaut nommé `default`, avec un nouvel identifiant smtp `mail-login` pour son accès.
 
 ---
 
@@ -56,7 +56,7 @@ Un canal créé avant que les identifiants contiennent un serveur garde sur sa p
 
 ## Ce qu'il envoie
 
-Une demande d'approbation est un mail avec le titre et le message du formulaire et, depuis la 7.12.0, trois boutons : **Approuver**, **Rejeter** et **Ouvrir la tâche**. Approuver et Rejeter ouvrent la revue du job dans AnsibleForms avec ce choix prêt ; l'approbateur confirme encore là-bas. Une notification de job est un mail avec son titre, son texte et un bouton vers le job. Sans **URL racine publique** (**Système > Général**, onglet **Serveur**), les mails n'ont pas de boutons, faute d'adresse vers laquelle pointer.
+Une demande d'approbation est un mail avec le titre et le message du formulaire et, depuis la 7.12.0, trois boutons : **Approuver**, **Rejeter** et **Ouvrir la tâche**. Approuver et Rejeter ouvrent la revue du job dans AnsibleForms avec ce choix prêt ; l'approbateur confirme encore là-bas. Une notification de job est un mail avec son titre, son texte et un bouton vers le job ; quand un job se termine, le texte est la sortie du job. Tant que l'**URL racine publique** (**Système > Général**, onglet **Serveur**) est vide, aucun des deux n'est envoyé et le journal le dit, bien qu'**Envoyer un test** fonctionne.
 
 ---
 
@@ -73,7 +73,7 @@ controller_notifications:
     is_active: true          # le canal mail par défaut
 ```
 
-Dans le [seed de configuration](../seed/), la même entrée va sous `notifications:` (`notification_channels:` avant la 7.8.0, toujours lu mais déprécié) ; les anciennes clés `mail_*` sous `settings:` fonctionnent toujours mais sont dépréciées elles aussi. Voir [En code](../notifications/as-code.html).
+Dans le [seed de configuration](../seed/), la même entrée va sous `notifications:` (`notification_channels:` avant la 7.8.0, toujours lu mais obsolète) ; les anciennes clés `mail_*` sous `settings:` fonctionnent toujours mais sont obsolètes elles aussi. Voir [En code](../notifications/as-code.html).
 
 ---
 

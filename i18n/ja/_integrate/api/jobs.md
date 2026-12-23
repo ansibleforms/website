@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ジョブ
-parent: REST API
+title: "ジョブ"
+parent: "REST API"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # ジョブ
@@ -43,6 +43,7 @@ curl -X POST https://af.example.com/api/v2/job \
 | `extravars` | ジョブの追加変数。別名として `payload` も受け付けます。 |
 | `rawFormData` | ブラウザーが保持しているとおりの、フォームのフィールドの値。 [起動時の検証](../launch-validation/) はこれをチェックし、そこから extravars を組み立てます。 |
 | `credentials` | ジョブに渡す認証情報。名前で指定します。 |
+| `storedJobId` | 7.7.0 から。値の取得元である [保存済みジョブ](../jobs/stored-jobs.html) の ID です。その保存済みジョブの使用として数えられます。値自体は引き続きリクエストに含めます。 |
 | `files` | フォームのファイルフィールドのアップロード（ [ファイルのアップロード](../launch-validation/file-uploads.html) を参照）。 |
 
 レスポンスには新しいジョブの ID が含まれます。
@@ -51,7 +52,7 @@ curl -X POST https://af.example.com/api/v2/job \
 { "id": 42 }
 ```
 
-ジョブを詳細モードで実行するには、extravars に `"__verbose__": true` を追加します。これにはロールのオプション `allowVerboseMode` が必要で、ない場合は起動が `403` を返します。
+ジョブを詳細モードで実行するには、extravars に `"__verbose__": true` を追加します。これにはロールオプション `allowVerboseMode` が必要で、ない場合は起動が `403` を返します。
 
 ---
 
@@ -89,6 +90,8 @@ curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+7.10.0 からは、 `?output=false` を付けると出力が省かれます。ステータスを待つだけのスクリプトに向いています。
+
 `status` は、実行中は `running` 、承認待ちの間は `approve` 、 [一時停止](#pause-and-resume) 中は `paused` です。
 
 ジョブは次のいずれかで終了します。
@@ -97,7 +100,7 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 |---|---|
 | `success` | ジョブがエラーなしで終了しました |
 | `failed` | ジョブが失敗しました |
-| `warning` | マルチステップのジョブは終了しましたが、途中で `continue` が設定されたステップが失敗しました |
+| `warning` | プレイブックは終了しましたが、 [対応が必要です](../jobs/statuses.html#a-job-that-needs-attention) （7.8.0 から。理由は `status_message` にあります）。または、マルチステップのジョブは終了しましたが、途中で `continue` が設定されたステップが失敗しました |
 | `aborted` | ジョブが中止されました |
 | `rejected` | 承認が拒否されたため、それを待っていたものは実行されませんでした |
 | `abandoned` | ジョブを追跡していたプロセスが停止し（再起動、コンテナーの置き換え）、ジョブが放棄されました |
@@ -128,14 +131,16 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 | `records` | 返すジョブの最大数。既定は [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) （1000）で、 `JOBS_LIST_SIZE` がそれより大きくない限り最大は 5000 です。 |
 | `user`, `user_type` | このユーザーのジョブだけ。 `user_type` は省略すると `local` です（それ以外は `ldap` 、 `azuread` 、 `oidc` ）。 |
 | `runner` | このランナーで実行されたジョブだけ |
+| `stored_job` | この ID の保存済みジョブから起動されたジョブだけ（7.7.0 から） |
+| `schedule` | この ID のスケジュールが開始したジョブだけ（7.8.0 から） |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-ユーザーに見えるのは、自分のジョブと、自分のロールのいずれかで承認できる承認待ちのジョブです。管理者、または `showAllJobLogs` か `manageAllJobs` のオプションを持つロールには、すべてのジョブが見えます。レコードにはジョブの概要（ `id` 、 `form` 、 `status` 、 `start` 、 `end` 、 `user` 、 `runner` など）が含まれます。extravars と出力を見るには、ジョブ自体を読み取ってください。
+ユーザーに見えるのは、自分のジョブと、自分が承認できる承認待ちのジョブです。管理者、または `showAllJobLogs` か `manageAllJobs` のオプションを持つロールには、すべてのジョブが見えます。レコードにはジョブの概要（ `id` 、 `form` 、 `status` 、 `start` 、 `end` 、 `user` 、 `runner` など）が含まれます。extravars と出力を見るには、ジョブ自体を読み取ってください。
 
-`GET /api/v2/job/approvals` は数値を返します。ユーザーが承認できる、承認待ちのジョブの数です。 7.12.0 からは、 `GET /api/v2/job/paused` も数値を返します。ユーザーが **ジョブ > 一時停止中** で見る、一時停止中のジョブの数です。
+`GET /api/v2/job/approvals` は数値を返します。ユーザーが承認でき、まだ投票していない、承認待ちのジョブの数です。7.12.0 からは、 `GET /api/v2/job/paused` も数値を返します。ユーザーが **ジョブ > 一時停止中** で見る、一時停止中のジョブの数です。
 
 ---
 
@@ -145,10 +150,11 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 | 呼び出し | 返すもの |
 |---|---|
-| `GET /api/v2/job/{id}/rawformdata` | ジョブを起動したときのフィールドの値。フォームが保持していたとおりのものです。再起動と同じ権限が必要です。自分のジョブ（管理者や `manageAllJobs` を持つロールならすべてのジョブ）であること、再起動を許可するフォームであること、ロールのオプション `allowJobRelaunch` があることです。 |
+| `GET /api/v2/job/{id}/rawformdata` | ジョブを起動したときのフィールドの値。フォームが保持していたとおりのものです。再起動と同じ権限が必要です。自分のジョブ（管理者や `manageAllJobs` を持つロールならすべてのジョブ）であること、再起動を許可するフォームであること、ロールオプション `allowJobRelaunch` があることです。 |
 | `GET /api/v2/job/{id}/events` | プレイブックのジョブの構造化されたイベント（7.3.0 以降、7.3.0 以降の AnsibleForms ランナー上のプレイブックの場合）。各プレイ、タスク、ホストの結果、まとめを、 `order` 、 `type` 、 `play` 、 `task` 、 `host` 、 `duration` 、 `time` とともに返します |
 | `GET /api/v2/job/{id}/events/{order}` | それらのイベントの 1 つを、 **タスクの結果** ダイアログと同じく `result` 全体とともに返します。 `order` が整数でない場合は `400` 、そのイベントがジョブにない場合は `404` です |
 | `GET /api/v2/job/{id}/node/{nodeId}` | ワークフローのジョブの 1 つのノード。 `{ "node", "job", "extravars", "artifacts" }` を返します。 `job` はノード自身のジョブの ID で、ノードが実行されなかった場合は `null` です。 |
+| `GET /api/v2/job/{id}/votes` | 7.12.0 から。ジョブの承認に対する投票で、古い順です。 `user` 、 `user_type` 、 `vote` （ `approve` または `reject` ）、 `comment` 、 `created_at` 、承認の `title` |
 | `GET /api/v2/job/{id}/relaunch-options` | 7.7.0 以降、完全な再起動以外に可能な再起動: `{ "failedHosts", "fromFailedNode" }` (下記参照)。ジョブを再起動できないユーザーには `403` |
 
 ---
@@ -160,10 +166,10 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 | 呼び出し | 操作 |
 |---|---|
 | `POST /api/v2/job/{id}/abort` | 実行中または一時停止中のジョブを中止します |
-| `POST /api/v2/job/{id}/pause` | 実行中の Playbook またはワークフローのジョブを、現在のステップの後で一時停止します ( [一時停止と再開](#pause-and-resume) を参照) |
+| `POST /api/v2/job/{id}/pause` | 実行中のプレイブックまたはワークフローのジョブを、現在のステップの後で一時停止します ( [一時停止と再開](#pause-and-resume) を参照) |
 | `POST /api/v2/job/{id}/resume` | 一時停止中のジョブを再開します。まだ達していない一時停止を取り消すこともできます |
 | `POST /api/v2/job/{id}/relaunch` | ジョブを、実行したとおりに、または変更を加えて再起動します（ [再起動](../launch-validation/relaunching.html) を参照） |
-| `POST /api/v2/job/{id}/approve` | 承認待ちのジョブを承認します。自分のジョブは、その承認で `allowSelf: true` が設定されているか管理者でない限り `403` を返します |
+| `POST /api/v2/job/{id}/approve` | 承認待ちのジョブを承認します（ [承認と却下](#approve-and-reject) を参照）。自分のジョブは、その承認で `allowSelf: true` が設定されているか管理者でない限り `403` を返します |
 | `POST /api/v2/job/{id}/reject` | 承認待ちのジョブを拒否します |
 | `GET /api/v2/job/{id}/download` | ジョブの出力をダウンロードします |
 | `DELETE /api/v2/job/{id}` | ジョブを削除します |
@@ -174,7 +180,24 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-再起動に `?verbose=true` を追加すると、ロールのオプション `allowVerboseMode` がある場合、新しいジョブを詳細モードで実行します。操作に対してジョブの状態が正しくない場合、たとえばすでに終了したジョブを中止しようとした場合は、 `409` が返されます。
+再起動に `?verbose=true` を追加すると、ロールオプション `allowVerboseMode` がある場合、新しいジョブを詳細モードで実行します。操作に対してジョブの状態が正しくない場合、たとえばすでに終了したジョブを中止しようとした場合は、 `409` が返されます。
+
+### 承認と却下
+
+7.12.0 からは、どちらの呼び出しにも任意のボディを付けられます。コメントと、複数のユーザーの [委任先](../profile/approvals/delegating.html) の場合は誰のための投票かを指定します。
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+一つの承認では足りないことがあります。ジョブがまだ待機している間、応答には `"waiting": true` が含まれます。
+
+| 承認の状態 | 応答にさらに含まれるもの |
+|---|---|
+| さらに承認者が必要 | `approvals` （承認した人数）と `required` （必要な人数） |
+| 次の段階がある | `stage` （開始する段階の番号）と `stages` （段階の総数） |
+
+同じ承認に対する 2 回目の投票には `409` が、現在の段階の承認者ではないユーザーには `403` が返されます。
 
 ### ジョブの一部を再起動する
 
@@ -210,7 +233,7 @@ curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Beare
 curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
 ```
 
-一時停止は要求した時点で応答します。ジョブは現在のタスク (Playbook) または実行中のノード (ワークフロー) を終えてから、 `status` が `paused` になります。それより前に送った再開は一時停止を取り消し、その応答は `withdrawn` でそれを示します。
+一時停止は要求した時点で応答します。ジョブは現在のタスク (プレイブック) または実行中のノード (ワークフロー) を終えてから、 `status` が `paused` になります。それより前に送った再開は一時停止を取り消し、その応答は `withdrawn` でそれを示します。
 
 ```json
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
@@ -227,4 +250,4 @@ curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bear
 | 一時停止での `409` | ジョブが一時停止できない、実行中でない、または一時停止か中止がすでに要求されている |
 | 再開での `409` | ジョブが一時停止中でない、または続行できない。メッセージに理由が示され、中止だけが残ります |
 
-一時停止できるのは、AnsibleForms のランナー上の Playbook と、ほかに含まれない単独のワークフロージョブだけです。AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のジョブ、マルチステップ、ほかのワークフローに入れ子になったワークフローは `409` を返します。代わりに中止してください。
+一時停止できるのは、AnsibleForms のランナー上のプレイブックと、ほかに含まれない単独のワークフロージョブだけです。AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のジョブ、マルチステップ、ほかのワークフローに入れ子になったワークフローは `409` を返します。代わりに中止してください。

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Respuestas y errores
-parent: API REST
+title: "Respuestas y errores"
+parent: "API REST"
 nav_order: 3
-translated_from: 70457075ade5df9fce61c3eceb61374057042d92
+translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
 ---
 
 # Respuestas y errores
@@ -48,12 +48,14 @@ El código de estado indica qué ha ido mal:
 | `401` | El token falta, es incorrecto o ha caducado: inicia sesión o renuévalo |
 | `403` | Los roles del usuario no permiten la llamada (incluido aprobar tu propio trabajo, salvo que su aprobación tenga `allowSelf: true` o seas administrador), o la cuenta tiene que hacer algo primero (ver más abajo) |
 | `404` | El objeto no existe |
-| `409` | La petición está incompleta (un lanzamiento sin datos), o el objeto no está en un estado que permita la acción |
+| `409` | La petición está incompleta (un lanzamiento sin datos), el nombre ya está en uso, o el objeto no está en un estado que permita la acción |
 | `422` | La [validación del lanzamiento](../launch-validation/) rechazó los valores del formulario; `details` indica por qué |
 | `429` | Demasiadas peticiones a los endpoints de inicio de sesión y de tokens, o demasiados inicios de sesión fallidos (consulta [Autenticación](authentication.html)) |
-| `500` | El servidor ha fallado; el log del servidor tiene el motivo |
+| `500` | El servidor ha fallado; el registro del servidor tiene el motivo |
 
-Para un trabajo, un `409` significa que está en un estado que no admite la acción: abortar un trabajo que no se está ejecutando (o cuyo aborto ya se pidió), relanzar un trabajo que todavía se está ejecutando, o aprobar o rechazar un trabajo que ya no espera una aprobación.
+Para un trabajo, un `409` significa que está en un estado que no admite la acción: abortar un trabajo que no se está ejecutando (o cuyo aborto ya se pidió), relanzar un trabajo que todavía se está ejecutando, aprobar o rechazar un trabajo que ya no espera una aprobación, o votar dos veces sobre uno.
+
+Un lanzamiento que falla por un motivo distinto de sus valores, como un formulario que no existe o que tus roles no abren, responde `500` con el motivo en `details`.
 
 ---
 

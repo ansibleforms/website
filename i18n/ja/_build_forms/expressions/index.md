@@ -1,11 +1,11 @@
 ---
 layout: default
-title: 式
-nav_order: 1
+title: "式"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # 式
@@ -41,7 +41,7 @@ JavaScript の式は、フィールドのプロパティ `runLocal` の設定に
 
 式は JavaScript の `eval` 関数で評価されるため、コードインジェクションが懸念されます。
 
-- **サーバー側の式** は、まずサニタイザーを通ります。すべての呼び出しは `fn.` または `fnc.` の関数である必要があり、複数行、 `;`、テンプレートリテラル、 `process.env`、 `eval` から抜け出す手段 ( `import`、 `require`、 `constructor` など) は拒否されます。
+- **サーバー側の式** は、まずサニタイザーを通ります。すべての呼び出しは `fn.` または `fnc.` の関数である必要があり、 `;`、テンプレートリテラル、 `process.env`、 `eval` から抜け出す手段 ( `import`、 `require`、 `constructor` など) は拒否されます。7.0.0 からは、ブラウザーは値だけを送信し、サーバーは式そのものをフォームから取得します。
 - **クライアント側の式** はブラウザーのサンドボックスで評価されるため、安全とみなせます。
 
 サニタイザーの厳しさは [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) で決まります。
@@ -54,6 +54,8 @@ JavaScript の式は、フィールドのプロパティ `runLocal` の設定に
 | `legacy` | 6.2.1 のルール。認証済みのユーザーなら誰でもサーバー上でコードを実行できます。アップグレード時専用で、実際の環境変数でのみ設定できます (設定ページからは不可) |
 
 空の値や不明な値は `strict` とみなされます。変更は再起動なしで、次の式から適用されます。
+
+YAML では、式を複数行にわたって書けます。改行は実行前に取り除かれるため、 `//` コメントを書くとそれ以降がすべてコメントになります。 `/* */` を使うか、コメントを書かないでください。
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Placeholders
 parent: Expressions
-nav_order: 0.5
+nav_order: 1
 ---
 
 # Placeholders
@@ -20,7 +20,7 @@ Reference another field, a constant or the current user with `$(...)`
 
 A placeholder is a reference written as `$(reference)`. It is replaced by a value before the text that holds it is used.
 
-Placeholders work in a field's `expression`, `query` and `default` (evaluated with `evalDefault`), and in its `label`, `help` and `placeholder`. A field that holds a placeholder depends on the field it names: it waits until that field has a value, and is evaluated again each time that value changes. This is how cascaded dropdowns are built.
+Placeholders work in a field's `expression`, `query` and `default` (with or without `evalDefault`), in its limits (such as `minValue` or `maxLength`), and in its `label`, `help` and `placeholder`. A field whose `expression`, `query` or `default` holds a placeholder depends on the field it names: it waits until that field has a value, and is evaluated again each time that value changes. This is how cascaded dropdowns are built.
 
 ```yaml
 - name: city
@@ -52,7 +52,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-With `__repository__` a form reads a file kept in its repository without naming the repository or its folder. Its [subforms](../forms/subform.html) (list rows, wizard steps) read the form's, and a form in no repository (the local forms folder) reads both `name` and `path` empty. A server expression takes it from the form the server loaded, never from the browser. `__user__` and `__repository__` are reserved: no field of a form may take either name.
+With `__repository__` a form reads a file kept in its repository without naming the repository or its folder. Its [subforms](../forms/subform.html) (list rows, wizard steps) read the form's, and a form in no repository (the local forms folder) reads both `name` and `path` empty. A server expression takes it from the form the server loaded, never from the browser. Give no field one of the reserved names `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` or `__ansibleforms__`: the form warns about it.
 
 ---
 
@@ -67,7 +67,9 @@ Dot and index notation read part of a value, as long as the path holds only lett
 | `$(field.col)` | an enum of records | that column of the selected record |
 | `$(field)` | an enum with `multiple: true` | the chosen column of every selected record, as an array |
 | `$(field)` | an expression, list or constant | the whole value (a list gives its rows) |
-| `$(field.a.b)`, `$(f[0].x)` | an expression, list or constant | that part of the object or array |
+| `$(field.a.b)`, `$(f[0].x)` | an expression or constant | that part of the object or array |
+
+A path on a `list` field is ignored, `$(mylist[0].name)` gives all its rows: write `$(mylist)[0].name` in an expression.
 
 Setting `placeholderColumn: "*"` on an enum makes `$(field)` give the whole selected record instead of one column.
 

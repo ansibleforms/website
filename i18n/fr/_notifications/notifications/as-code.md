@@ -1,8 +1,8 @@
 ---
 layout: default
-title: En code
+title: "En code"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # En code
@@ -48,6 +48,13 @@ controller_notifications:
   - name: ops-slack
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # un webhook entrant Slack
+
+  - name: dba-slack
+    type: slack
+    delivery: app                    # une app Slack, depuis la 7.12.0
+    chat_id: C0123456789             # l'ID du canal Slack
+    token_credential: slack-bot      # un identifiant api dont le mot de passe est le jeton du bot
+    app_token_credential: slack-app  # un identifiant api dont le mot de passe est le jeton d'app
 
   - name: ops-teams
     type: teams

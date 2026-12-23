@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Azioni sullo stato del job
-parent: "Tipi di modulo"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "Azioni sullo stato del job"
+parent: "File dei moduli"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # Azioni sullo stato del job
@@ -29,6 +29,8 @@ Sono disponibili i seguenti hook:
 - `onFinish`: scatta quando il job termina, qualunque sia il suo stato
 - `onAbort`: scatta quando il job viene interrotto
 
+Un job che termina con lo stato `warning` o `rejected` attiva solo `onFinish`.
+
 ---
 
 ## Attributi
@@ -48,10 +50,10 @@ Gli attributi di un'azione sullo stato del job:
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obbligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / univoco</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">aggiunto nella versione {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ Esempi di azioni sullo stato del job, in YAML:
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definizione, in YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Otro centro de datos
-parent: Runner de AnsibleForms
+title: "Otro centro de datos"
+parent: "Runner de AnsibleForms"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # Un runner en otro centro de datos
@@ -76,7 +76,7 @@ El runner arranca un contenedor por trabajo a través del socket del motor, así
 
 | Requisito | Por qué |
 |---|---|
-| Linux en **x86_64** (amd64) o **aarch64** (arm64) | La imagen del runner y las imágenes del RTE se publican para ambas |
+| Linux en **x86_64** (amd64) o **aarch64** (arm64) | La imagen del runner y las imágenes EE se publican para ambas |
 | 2 CPU y 4 GB de memoria, o más | Se ejecutan a la vez hasta [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) trabajos (10), cada uno un contenedor con sus forks: dimensiónalo para ellos |
 | 20 GB de disco libre | La imagen `-rte-full` ocupa unos 3,3 GB, más otra durante las actualizaciones, los archivos de trabajos que envía el controlador y los contenedores de los trabajos |
 | Docker, o Podman con su socket | El runner arranca a través de él los contenedores de los trabajos |
@@ -365,9 +365,9 @@ Con un token de unión, el runner se aprueba al momento y su descripción nombra
 La entrada del runner en **Conexiones > Runners** muestra si está conectado y en qué imágenes corren sus trabajos:
 
 1. **Conexiones > Runners** lista el runner `rte-dc2`, de tipo AnsibleForms. Activa **Columnas > Conexión** para ver **Conectado** en la lista
-2. Ábrelo. Su pestaña **Configuración** muestra **Modo** Saliente y el distintivo **Conexión** en **Conectado**; al pasar el ratón nombra el nodo del controlador que tiene el socket, la versión del runner y cuántos de sus trabajos se están ejecutando
-3. En la misma pestaña, **Imagen predeterminada** se queda en **Su propia imagen (RTE_IMAGE)**, o nombra otra imagen para los trabajos de este runner
-4. Pulsa **Probar conexión**: dice **La conexión con el runner es correcta**. No llama a nada: lee qué nodo del controlador tiene el socket del runner (`runner_leases`) y comprueba el contrato que habló el runner al conectarse
+2. Ábrelo. Su pestaña **Detalles** muestra **Modo** Saliente y la insignia **Conexión** en **Conectado**; al pasar el ratón nombra el nodo del controlador que tiene el socket, la versión del runner y cuántos de sus trabajos se están ejecutando
+3. En su pestaña **Configuración**, **Imagen predeterminada** se queda en **Su propia imagen (RTE_IMAGE)**, o nombra otra imagen para los trabajos de este runner
+4. Pulsa **Probar conexión**: dice **La conexión con el runner es correcta**, con la versión del runner y el nodo del controlador. No llama a nada: lee qué nodo del controlador tiene el socket del runner (`runner_leases`) y comprueba el contrato que habló el runner al conectarse
 5. Dale una descripción, como *Centro de datos 2*
 6. Deja **Predeterminado** en el runner del centro de datos 1, salvo que todos los formularios de playbook sin `runner:` deban ejecutarse en el centro de datos 2
 
@@ -419,7 +419,7 @@ runner: rte-dc2
 executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
-Consulta [Runners](../runners.html) para el runner predeterminado y los demás tipos de runner.
+Consulta [runners](../runners.html) para el runner predeterminado y los demás tipos de runner.
 
 ---
 

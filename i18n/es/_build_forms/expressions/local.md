@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Expresiones locales
-parent: Expresiones
-nav_order: 1
-translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
+title: "Expresiones locales"
+parent: "Expresiones"
+nav_order: 2
+translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
 ---
 
 # Expresiones locales
@@ -17,12 +17,14 @@ JavaScript que se ejecuta en el sandbox del navegador
 
 ---
 
-Los siguientes ejemplos se ejecutan con la propiedad de campo `runLocal: true`.  
+Los siguientes ejemplos se ejecutan con la propiedad de campo `runLocal: true`.
 Se ejecutan en el sandbox del navegador y pueden aprovechar todo el motor JavaScript.
 
+Los comentarios `//` de abajo solo explican los ejemplos: no los pongas en un formulario, donde los saltos de línea de una expresión se quitan antes de ejecutarla y un `//` comentaría todo lo que sigue.
+
 {: .note }
-> **Consejo**: usa el tipo `local` como alias de `type: expression, runLocal: true, hide: true, output: false`  
-> **Consejo**: usa el tipo `local_out` como alias de `type: expression, runLocal: true, hide: true`  
+> **Consejo**: usa el tipo `local` como alias de `type: expression, runLocal: true, hide: true, output: false`
+> **Consejo**: usa el tipo `local_out` como alias de `type: expression, runLocal: true, hide: true`
 
 ---
 
@@ -76,7 +78,7 @@ fnToTable($(my_array_field),{
 
 ## Obtener un nombre con numeración incremental
 
-Con la numeración automática, puede que necesites encontrar el siguiente nombre en un array de cadenas numeradas.  
+Con la numeración automática, puede que necesites encontrar el siguiente nombre en un array de cadenas numeradas.
 Esta función también está disponible como expresión del lado del servidor (con el prefijo `fn.`).
 
 ```javascript
@@ -90,7 +92,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit
@@ -104,7 +106,7 @@ Cuando el primer argumento no es un array, la función local devuelve el valor p
 
 ## Manipulación de arrays de objetos
 
-Los arrays de objetos a menudo hay que filtrarlos, modificarlos y ordenarlos.  
+Los arrays de objetos a menudo hay que filtrarlos, modificarlos y ordenarlos.
 AnsibleForms incluye una ayuda propia que mantiene este código conciso.
 
 ```javascript
@@ -219,7 +221,7 @@ $(mylist).reduce((sum,x) => sum+x.age,0) // calculate sum of ages
     .map(x => {
       var preview=`${x.name} (${x.age})`; // make preview string
       return {...x,preview:preview} })    // add new preview property
-})($(mylist),20)                          // feed function with mylist and 20       
+})($(mylist),20)                          // feed function with mylist and 20
 /* result:
 [
   {name:'Paul',age:30,preview:'Paul (30)'},

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Rilancio
-parent: Validazione all'avvio
+title: "Rilancio"
+parent: "Validazione all'avvio"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # Rilancio
@@ -33,6 +33,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
   -d '{ "values": { "vm_size": "large" } }'
 ```
+
+Dalla 7.4.0 un [wizard](../forms/wizard.html) riceve le sue modifiche passo per passo, come `{ "values": { "network": { "vlan": "120" } } }`. Un passo che era stato saltato e riceve modifiche non è più saltato.
 
 ---
 

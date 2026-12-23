@@ -1,18 +1,18 @@
 ---
 layout: default
-title: El teu perfil
-nav_order: 4
-description: El teu compte, preferències, contrasenya, permisos, aprovacions i tokens d'API
+title: "El teu perfil"
+nav_order: 7
 has_children: true
 has_toc: false
+description: "El teu compte, preferències, notificacions, contrasenya, permisos, aprovacions i tokens d'API"
 permalink: /profile/
-translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
+translated_from: d9704a397d1d0b9e30bbd3e9813cdeb5a2ab9aff
 ---
 
 # El teu perfil
 {: .no_toc }
 
-El teu compte, les preferències, la contrasenya, els permisos, les aprovacions i els tokens d'API
+El teu compte, les preferències, les notificacions, la contrasenya, els permisos, les aprovacions i els tokens d'API
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ El teu compte, les preferències, la contrasenya, els permisos, les aprovacions 
 
 ---
 
-Per a tots els usuaris: el teu propi compte, les preferències, la contrasenya, els permisos, les aprovacions i els tokens d'API.
+Per a tots els usuaris: el teu propi compte, les preferències, les notificacions, la contrasenya, els permisos, les aprovacions i els tokens d'API.
 
 Obre el teu perfil des de l'avatar de la part superior dreta: **Perfil**.
 
@@ -35,13 +35,14 @@ El menú de l'esquerra mostra les vistes del perfil per ordre alfabètic. Cada v
 | Compte | `/profile/account` |
 | Tokens d'API | `/profile/token` |
 | Aprovacions | `/profile/approvals` |
+| Notificacions | `/profile/notifications` |
 | Contrasenya | `/profile/password` |
 | Permisos | `/profile/permissions` |
 | Preferències | `/profile/preferences` |
 
-`/profile` sol obre la primera vista del menú. Les vistes que els teus rols no permeten estan amagades; la seva adreça obre la primera vista. **Tokens d'API** només es mostra quan un dels teus rols té l'opció de rol `allowApiTokens`.
+`/profile` sol obre la primera vista del menú. Les vistes que els teus rols no permeten estan amagades; la seva adreça obre la primera vista. **Tokens d'API** només es mostra quan un dels teus rols té l'opció de rol `allowApiTokens`, i **Notificacions** només quan un té `showJobs`.
 
-Des de la 7.12.0 **Aprovacions** cedeix les teves aprovacions a un altre usuari mentre no hi ets: vegeu [Aprovacions](approvals.html).
+**Aprovacions** i **Notificacions** són noves a la 7.12.0. **Aprovacions** passa les teves aprovacions a algú altre mentre ets fora: vegeu [Delegar les teves aprovacions](approvals/delegating.html).
 
 ---
 
@@ -51,8 +52,9 @@ Cada tema es descriu a la seva pròpia pàgina:
 
 | Pàgina | Què tracta |
 |---|---|
-| [Compte](account.html) | Amb quin usuari has iniciat la sessió |
-| [Preferències](preferences.html) | Idioma, tema, dates, amplada del menú i notificacions d'escriptori |
-| [Contrasenya](password.html) | Canviar la contrasenya d'un compte local |
+| [Compte i contrasenya](account.html) | Amb quin usuari has iniciat la sessió, i com canviar la contrasenya d'un compte local |
+| [Preferències](preferences.html) | Idioma, tema, dates i amplada del menú |
+| [Notificacions](notifications.html) | Notificacions d'escriptori sobre les teves tasques, i quines tasques en generen una |
 | [Permisos](permissions.html) | Què et permeten fer els teus rols |
-| [Tokens d'API](api-token.html) | Crear un token per a scripts i agents d'IA |
+| [Aprovacions](approvals.html) | Aprova tasques, i passa les teves aprovacions a algú altre mentre ets fora |
+| [Token d'API](api-token.html) | Crear un token per a scripts i agents d'IA |

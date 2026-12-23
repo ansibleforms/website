@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Blokada projektanta
-parent: Projektant
+title: "Blokada projektanta"
+parent: "Projektant"
 nav_order: 1
-translated_from: 72a8b20b9a9b7c182eec3cdc4a6e6115cd0155b7
+translated_from: 0c60ee1918a9ec6867389455e61eabe0bd2240a4
 ---
 
 # Blokada projektanta
@@ -19,7 +19,7 @@ Edytuje tylko jedna osoba naraz
 
 ## Przejęcie blokady
 
-Projektant jest wyłączony, dopóki go nie włączysz przełącznikiem w prawym górnym rogu projektanta. Włączenie go przejmuje blokadę: od tej chwili tylko ty możesz zapisywać, dopóki go znowu nie wyłączysz.
+Projektant jest wyłączony, dopóki go nie włączysz przez **Uruchom projektanta**, przełącznik w prawym górnym rogu projektanta. Włączenie go przejmuje blokadę: od tej chwili tylko ty możesz zapisywać, dopóki go znowu nie wyłączysz. Najpierw pobiera on (pull) repozytoria formularzy, więc edytujesz ich najnowszy stan, a przełącznik pokazuje potem **Zablokowany przeze mnie**. Wyłączenie go z niezapisanymi zmianami pyta, co z nimi zrobić.
 
 Bez blokady projektant pokazuje **Projektant nie jest aktywny** i niczego nie można edytować.
 
@@ -29,7 +29,7 @@ Zapisy nigdy się nie nakładają: od wersji 7.3.0, gdy trwa zapis, push lub ła
 
 ## Gdy ma ją ktoś inny
 
-Gdy blokadę trzyma inny użytkownik, projektant pokazuje **Projektant jest używany przez** tego użytkownika i nic poza tym: żadnych sekcji, żadnych plików.
+Gdy blokadę trzyma inny użytkownik, projektant pokazuje **Projektant jest używany przez** tego użytkownika i nic poza tym: żadnych plików, a sekcje w lewym menu są wyszarzone.
 
 Przełącznik jest włączony, ale wyszarzony, a obok niego widnieje **Zablokowane przez** z nazwą użytkownika. Blokadę możesz przejąć, gdy ten użytkownik wyłączy projektant. Każdy otwarty projektant od razu widzi przejęcie lub zwolnienie blokady, bez przeładowania.
 

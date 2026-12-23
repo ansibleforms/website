@@ -1,11 +1,11 @@
 ---
 layout: default
-title: ジョブ通知
-nav_order: 3
+title: "ジョブ通知"
+nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
 ---
 
 # ジョブ通知
@@ -37,27 +37,29 @@ notifications:
 
 ## 誰が知るか
 
-`recipients` はメールアドレスで、それぞれにメールが届きます。`channels` は、管理者が **接続 > 通知** で追加した[通知チャネル](../notification-channels.html)の名前です。Slack、Microsoft Teams、Telegram、Webhook のいずれかで、それぞれにフォーム、ジョブ、起きたことを伝える短いメッセージが、ジョブへのリンク付きで届きます。フォームには 2 つのうちどちらか、または両方が必要です。
+`recipients` はメールアドレスで、それぞれにメールが届きます。 `channels` は、管理者が **接続 > 通知** で追加した [通知チャネル](../notification-channels.html) の名前です。Slack、Microsoft Teams、Telegram、Webhook のいずれかで、それぞれにフォーム、ジョブ、起きたことを伝える短いメッセージが、ジョブへのリンク付きで届きます。フォームには 2 つのうちどちらか、または両方が必要です。
 
-メールチャネルを `channels` で指定することもできます。その場合、`recipients` へのメールは既定のサーバーではなくそのサーバーを通ります。特定のリレーからメールを出す必要があるフォームに向いています。
+メールチャネルを `channels` で指定することもできます。その場合、 `recipients` へのメールは既定のサーバーではなくそのサーバーを通ります。特定のリレーからメールを出す必要があるフォームに向いています。 `recipients` がなければ、メールチャネルは何も送りません。
+
+終了したジョブのメールにはジョブの出力が含まれます。チャットのチャネルと Webhook に届くのは短いメッセージだけです。
 
 ---
 
 ## 送信のタイミング
 
-いつ送るかは 2 つのリストで決め、フォームには少なくとも一方が必要です。
+いつ送るかは 2 つのリストで決めます。 `onStatus` はジョブの終わり方、 `onEvent` は途中で起きることです。 `onStatus` がなければ、 `any` と同じく、すべての終了が送られます。フォームが `onEvent` を設定していても同じです。空のリスト `onStatus: []` では、終了は送られません。
 
 `onStatus` は、ジョブが終わったときに働きます。
 
-- `success`、`failed`、`aborted`：ジョブの結果。
-- `warning`：終わったものの[対応が必要](../jobs/statuses.html#a-job-that-needs-attention)なジョブ。
+- `success`、 `failed`、 `aborted`：ジョブの結果。
+- `warning`：終わったものの [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ。
 - `changed`（7.12.0 から）：success、warning、failed で終わり、ホスト上で何かを変更したジョブ。メッセージには変更したホストが示されます。
 - `any`：すべての終了。
 
 `onEvent` は、途中でジョブに何かが起きたときに働きます。
 
 - `launch` と `relaunch`：開始したとき、または再び開始したとき。
-- `approve` と `reject`：承認が決まったとき。`timeout`：承認のタイムアウトで決まったとき。
+- `approve` と `reject`：承認が決まったとき。 `timeout`：承認のタイムアウトで決まったとき。
 - `delete`：ジョブが削除されたとき。
 - `any`：これらすべて。
 
@@ -78,9 +80,9 @@ notifications:
 
 ## メッセージを送れないとき
 
-存在しないチャネル名、またはオフのチャットや Webhook のチャネルはスキップされ、サーバーのログにその旨が書かれます。オフのメールチャネルはスキップされず、代わりに既定のメールチャネルでメールが送られ、そのこともログに書かれます。送れなかったメッセージはログに書かれ、ジョブを失敗させることはありません。
+存在しないチャネル名、またはオフのチャットや Webhook のチャネルはスキップされ、サーバーのログにその旨が書かれます。オフのメールチャネルはスキップされず、代わりに既定のメールチャネルでメールが送られ、そのこともログに書かれます。 **公開ルート URL**（**システム > 全般** の **サーバー** タブ）が空の間、メールは送信されません。送れなかったメッセージはログに書かれ、ジョブを失敗させることはありません。
 
-メールは HTML テンプレートから作られ、独自のものに置き換えられます。[メールテンプレート](#mail-templates)を参照してください。
+メールは HTML テンプレートから作られ、独自のものに置き換えられます。[メールテンプレート](#mail-templates) を参照してください。
 
 ---
 
@@ -112,10 +114,10 @@ notifications:
       <td>
         <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必須</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 一意</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">バージョン {{var.version}} で追加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -134,9 +136,9 @@ notifications:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (既定)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} (既定)</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -163,7 +165,7 @@ notifications:
 {% for example in notifications_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}YAML での定義です。{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Solicitudes de aprobación
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Solicitudes de aprobación"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Solicitudes de aprobación
@@ -94,7 +94,7 @@ Un enlace tiene este aspecto: `https://af.example.com/jobs/42?decide=approve&rou
 
 ### Qué necesitan los enlaces
 
-Los enlaces se construyen a partir de la dirección propia de la aplicación, la **URL raíz pública** en **Sistema > General**, en la pestaña **Servidor** (consulta [Detrás de un proxy inverso](../production/reverse-proxy.html)). Sin ella, las solicitudes no llevan botones.
+Los enlaces se construyen a partir de la dirección propia de la aplicación, la **URL raíz pública** en **Sistema > General**, en la pestaña **Servidor** (consulta [Detrás de un proxy inverso](../production/reverse-proxy.html)). Sin ella, no se envía ningún correo de aprobación, y las solicitudes en Teams, Telegram y Slack no llevan enlaces. Solo una [app de Slack](../notification-channels/slack.html#voting-from-slack) conserva sus botones Aprobar y Rechazar, que votan en Slack.
 
 ---
 

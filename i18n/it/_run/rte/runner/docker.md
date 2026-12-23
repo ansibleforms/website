@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Docker e Podman
-parent: Runner AnsibleForms
+title: "Docker e Podman"
+parent: "Runner AnsibleForms"
 nav_order: 3
-translated_from: 88b67f424ae98b80c8a4097e735d8549ca637de9
+translated_from: 96fd7247e40270c8f0cc9201346d0a7668b37cab
 ---
 
 # Il runner su Docker e Podman
 {: .no_toc }
 
-Esegui il Runner su un host di container, i suoi job in container accanto
+Esegui il runner su un host di container, i suoi job in container accanto
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,10 +19,10 @@ Esegui il Runner su un host di container, i suoi job in container accanto
 
 ## Prima di iniziare
 
-Il Runner avvia un container per job tramite l'API del motore, quindi ha bisogno del socket del motore e di nient'altro dell'host.
+Il runner avvia un container per job tramite l'API del motore, quindi ha bisogno del socket del motore e di nient'altro dell'host.
 
 1. Scegli per lui un token di almeno 16 caratteri, come `RTE_TOKEN`: il controller lo conserva per lui una volta che si è unito.
-2. Facoltativamente, procurati un [join token](../../runners/list.html#join-tokens) (`afj_...`) come `RTE_JOIN_TOKEN`: approva il Runner subito, la prima volta. Senza, un admin lo approva in **Connessioni > Runner** (vedi [Approvare un runner](../../runners/list.html#approving-a-runner)).
+2. Facoltativamente, procurati un [token di adesione](../../runners/list.html#join-tokens) (`afj_...`) come `RTE_JOIN_TOKEN`: approva il runner subito, la prima volta. Senza, un admin lo approva in **Connessioni > Runner** (vedi [Approvare un runner](../../runners/list.html#approving-a-runner)).
 3. Dagli un nome con `RTE_NAME`: senza, si chiama `rte-<hostname>-<port>`, che cambia con il container.
 
 Il container di ogni job esegue l'immagine che nomina `RTE_IMAGE`, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` per impostazione predefinita: l'host la scarica quando non ce l'ha.
@@ -31,10 +31,10 @@ Il container di ogni job esegue l'immagine che nomina `RTE_IMAGE`, `ghcr.io/ansi
 
 ## Docker
 
-Monta il socket di Docker, e dai all'utente del Runner (uid 1000) il gruppo del socket, così può aprirlo.
+Monta il socket di Docker, e dai all'utente del runner (uid 1000) il gruppo del socket, così può aprirlo.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_JOIN_TOKEN=<a join token, afj_...> \
@@ -43,7 +43,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Il volume su `/app/dist/persistent` contiene il suo spool e la sua cache dei file: conservalo, così un Runner riavviato riprende da dove si era fermato. Nulla deve raggiungere un Runner outbound: non pubblicare nessuna porta.
+Il volume su `/app/dist/persistent` contiene il suo spool e la sua cache dei file: conservalo, così un runner riavviato riprende da dove si era fermato. Conserva anche il nome host: il runner ritrova con esso i container dei suoi job, quindi un nuovo container con un altro nome lascia indietro i job in esecuzione, che terminano come abandoned. Nulla deve raggiungere un runner in uscita: non pubblicare nessuna porta.
 
 ---
 
@@ -55,6 +55,7 @@ Lo stesso come servizio, con il suo stato su un volume con nome.
 services:
   runner:
     image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+    hostname: af-runner         # fisso: un nuovo container ritrova i job di quello precedente
     restart: unless-stopped
     environment:
       CONTROLLER_URL: https://forms.example.com
@@ -74,10 +75,10 @@ volumes:
 
 ## Podman
 
-Imposta `RTE_ENGINE=podman` e monta il socket di Podman dove il Runner lo cerca, `/run/podman/podman.sock`.
+Imposta `RTE_ENGINE=podman` e monta il socket di Podman dove il runner lo cerca, `/run/podman/podman.sock`.
 
 ```bash
-podman run -d --name af-runner --restart unless-stopped \
+podman run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_ENGINE=podman \
@@ -86,16 +87,16 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Il Runner gira come uid 1000, quindi quell'utente deve poter aprire il socket. Il socket di un Podman rootless si trova in `$XDG_RUNTIME_DIR/podman/podman.sock`: monta invece quello. Un socket montato altrove si nomina con `RTE_ENGINE_SOCKET`.
+Il runner gira come uid 1000, quindi quell'utente deve poter aprire il socket. Il socket di un Podman rootless si trova in `$XDG_RUNTIME_DIR/podman/podman.sock`: monta invece quello. Un socket montato altrove si nomina con `RTE_ENGINE_SOCKET`.
 
 ---
 
 ## Inbound
 
-Un Runner inbound è in ascolto sulla sua `PORT`, e il controller lo chiama lì.
+Un runner in entrata è in ascolto sulla sua `PORT`, e il controller lo contatta lì.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped -p 8000:8000 \
   -e RTE_MODE=inbound -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_URL=http://runner-1.example.com:8000 \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
@@ -106,19 +107,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 
 Con `CONTROLLER_URL` chiede di unirsi, e `RTE_URL` è l'indirizzo che il controller chiama. Senza `CONTROLLER_URL` non fa nessuna chiamata: aggiungi il suo runner in **Connessioni > Runner**, tipo AnsibleForms, modalità **In entrata**, come mostra [In entrata](../modes.html#inbound).
 
+Su semplice `http` il token attraversa la rete non cifrato, e il runner lo segnala con un avviso: tienilo su una rete privata, o servi il socket su TLS con [`HTTPS=1`](settings.html#the-runner-itself).
+
 ---
 
 ## Cartelle dell'host nei job
 
-Dalla 7.9.0, come i "Paths to expose to isolated jobs" di AWX, `RTE_JOB_MOUNTS` dà al container di ogni job cartelle o file dell'host. È un elenco separato da virgole di `host:container[:ro|rw]`, entrambi i percorsi assoluti e in sola lettura salvo `rw`, per un `ansible.cfg`, ruoli, collection o pacchetti python tenuti sull'host. Un Runner con una voce errata non si avvia, e dice quale:
+Dalla 7.9.0, come i "Paths to expose to isolated jobs" di AWX, `RTE_JOB_MOUNTS` dà al container di ogni job cartelle o file dell'host. È un elenco separato da virgole di `host:container[:ro|rw]`, entrambi i percorsi assoluti e in sola lettura salvo `rw`, per un `ansible.cfg`, ruoli, collection o pacchetti python tenuti sull'host. Un runner con una voce errata non si avvia, e dice quale:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-Il primo percorso è quello del Runner stesso. In un container dello stesso motore, trova i propri mount al primo job e dà al job la cartella dell'host dietro il mount sotto cui si trova quel percorso: sopra, le cartelle del volume `af-runner`. Eseguito direttamente su un host, come [il binario](#the-binary), i percorsi del Runner sono quelli dell'host.
+Il primo percorso è quello del runner stesso. In un container dello stesso motore, trova i propri mount al primo job e dà al job la cartella dell'host dietro il mount sotto cui si trova quel percorso: sopra, le cartelle del volume `af-runner`. Eseguito direttamente su un host, come [il binario](#the-binary), i percorsi del runner sono quelli dell'host.
 
-`PYTHONPATH`, quando è impostato sul Runner, raggiunge anche ogni job, per i pacchetti python montati in questo modo. Su Kubernetes la stessa impostazione monta invece volumi del pod del Runner (vedi [I volumi del Runner nei job](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH`, quando è impostato sul runner, raggiunge anche ogni job, per i pacchetti python montati in questo modo. Su Kubernetes la stessa impostazione monta invece volumi del pod del runner (vedi [I volumi del runner nei job](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 

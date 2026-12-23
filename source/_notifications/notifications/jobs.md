@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Job notifications
-nav_order: 3
+nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
@@ -38,13 +38,15 @@ notifications:
 
 `recipients` are mail addresses: each gets a mail. `channels` are the names of [notification channels](../notification-channels.html) an admin added under **Connections > Notifications**: Slack, Microsoft Teams, Telegram or a webhook, each of which gets a short message naming the form, the job and what happened, with a link to the job. A form needs one of the two, or both.
 
-A mail channel may be named in `channels` too. The mail to the `recipients` then goes through that server instead of the default one, which suits a form whose mails must leave through a particular relay.
+A mail channel may be named in `channels` too. The mail to the `recipients` then goes through that server instead of the default one, which suits a form whose mails must leave through a particular relay. Without `recipients`, a mail channel sends nothing.
+
+The mail about an ended job carries the job's output; the chat channels and webhooks get only the short message.
 
 ---
 
 ## When it is sent
 
-Two lists say when, and a form needs at least one of them.
+Two lists say when: `onStatus` for how a job ends, `onEvent` for what happens to it along the way. Without `onStatus`, every ending is sent, as with `any`, also when the form sets `onEvent`; an empty list, `onStatus: []`, sends none.
 
 `onStatus` fires when a job ends:
 
@@ -77,7 +79,7 @@ notifications:
 
 ## When a message cannot go
 
-A channel name that does not exist, or a chat or webhook channel that is turned off, is skipped, and the server log says so. A mail channel that is turned off is not skipped: the mail goes through the default mail channel instead, and the log says that too. A message that cannot be sent is written to the log and never fails the job.
+A channel name that does not exist, or a chat or webhook channel that is turned off, is skipped, and the server log says so. A mail channel that is turned off is not skipped: the mail goes through the default mail channel instead, and the log says that too. No mail goes out while the **Public root URL** (**System > General**, **Server** tab) is empty. A message that cannot be sent is written to the log and never fails the job.
 
 The mails are built from HTML templates you can replace with your own: see [Mail templates](#mail-templates).
 
@@ -133,9 +135,9 @@ The attributes of the `notifications` object:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (default)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

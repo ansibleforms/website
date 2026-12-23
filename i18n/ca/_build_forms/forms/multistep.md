@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formularis multipas
+title: "Multipas"
 parent: "Tipus de formulari"
-nav_order: 5
-translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
+nav_order: 7
+translated_from: fa185910afbe4fc353d6c136e1dc8ecf79b20f17
 ---
 
 # Formularis multipas
@@ -66,7 +66,7 @@ Un formulari multipas defineix els seus passos en una única propietat a nivell 
 {% assign multistep_props = form_object.items | where_exp: "p", "p.with_types contains 'multistep'" %}
 
 A més de `steps`, un formulari multipas accepta aquestes propietats a nivell de formulari, documentades a la pàgina [Formularis d'Ansible](ansible.html):
-{% for p in multistep_props %}{% if p.name != "steps" %}[`{{ p.name }}`](ansible.html#ansible_{{ p.name }}){% if p.required == true %} (obligatòria){% endif %}{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}.
+{% for p in multistep_props %}{% if p.name != "steps" %}[`{{ p.name }}`](ansible.html#ansible_{{ p.name }}){% if p.required == true %} (obligatori){% endif %}{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}.
 
 ---
 
@@ -97,10 +97,10 @@ A més de `steps`, un formulari multipas accepta aquestes propietats a nivell de
       <td>
         <span id="step_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatori</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / únic</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">afegit a la versió {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -119,9 +119,9 @@ A més de `steps`, un formulari multipas accepta aquestes propietats a nivell de
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (per defecte)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

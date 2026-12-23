@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ zur Bewertung
-nav_order: 6
-translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
+title: "FAQ zur Bewertung"
+nav_order: 7
+translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 ---
 
 # FAQ zur Bewertung
@@ -36,7 +36,7 @@ Was verschlüsselt wird und mit welchen Schlüsseln:
 
 | Frage | Antwort |
 |---|---|
-| Werden Daten bei der Übertragung verschlüsselt? | Mit [HTTPS](../security/https.html), bereitgestellt von der Anwendung oder Ihrem Reverse Proxy, und `wss://` zwischen der Anwendung und ihren Ausführungsumgebungen. |
+| Werden Daten bei der Übertragung verschlüsselt? | Mit [HTTPS](../security/https.html), bereitgestellt von der Anwendung oder Ihrem Reverse Proxy, und `wss://` zwischen der Anwendung und ihren Runnern. |
 | Werden Daten im Ruhezustand verschlüsselt? | Jedes gespeicherte Secret wird von der Anwendung mit AES-256 verschlüsselt. Jobs und ihre Ausgabe werden so gespeichert, wie sie sind: Verwenden Sie die Verschlüsselung im Ruhezustand der Datenbank selbst. Siehe [Gespeicherte Secrets](measures.html#stored-secrets). |
 | Wer hält die Schlüssel? | Sie: Das [`ENCRYPTION_SECRET`](../security/secrets.html) setzen Sie selbst, es bleibt aus Backups heraus und kann rotiert werden. |
 | Können Secrets in unserem Vault bleiben? | Ja: [HashiCorp Vault und CyberArk](../secret-stores/) werden gelesen, wenn ein Job sie braucht. |
@@ -82,5 +82,5 @@ Woher die Images kommen und wie man sie prüft:
 | Laufen die Container als root? | Nein: als unprivilegierter Benutzer `node`. |
 | Sind die Images signiert? | Noch nicht. Ziehen Sie sie per Digest (`@sha256:...`), um sicherzugehen, dass Sie das geprüfte Image ausführen. |
 | Gibt es eine SBOM? | Mit den Images wird noch keine veröffentlicht. Ein Scanner wie Trivy oder Syft erstellt eine aus dem Image. |
-| Werden die Images auf Schwachstellen gescannt? | Nicht in der Release-Pipeline. Ihre Basis-Images sind per Digest fixiert und werden von Dependabot aktuell gehalten; scannen Sie die Images in Ihrer eigenen Registry, um Ihre eigene Richtlinie anzuwenden. |
+| Werden die Images auf Schwachstellen gescannt? | Nicht in der Release-Pipeline. Ihre Basis-Images sind per Digest fixiert und werden von Dependabot aktuell gehalten, und das neueste Release wird jede Woche mit den Sicherheitskorrekturen von Debian neu gebaut; scannen Sie die Images in Ihrer eigenen Registry, um Ihre eigene Richtlinie anzuwenden. |
 | Unter welcher Lizenz steht es? | GPL-3.0, Open Source, ohne Gewährleistung. |

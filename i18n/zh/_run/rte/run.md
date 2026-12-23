@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Node 运行器
-parent: AnsibleForms 运行器
+title: "Node 运行器"
+parent: "AnsibleForms 运行器"
 nav_order: 7
-translated_from: 2cf41d65248fc1715454f8cb132b3812c4618809
+translated_from: 2d6921c82ebbd85f1efb31db7928d5889c34b312
 ---
 
 # Node 运行器
@@ -17,7 +17,7 @@ translated_from: 2cf41d65248fc1715454f8cb132b3812c4618809
 
 ---
 
-面向管理员：Node 运行器在整个 7.x 中都可以运行，但新的运行器应使用用 Go 编写的 [Runner](runner/)，每个作业一个容器。
+面向管理员：Node 运行器在整个 7.x 中都可以运行，但新的运行器应使用 [AnsibleForms 运行器](runner/)，每个作业在各自的容器中运行。
 
 ---
 
@@ -128,7 +128,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 
 * **服务器**：与控制器相同的 Node.js 服务器，在 `tini` 下以 `AF_ROLE=rte`（在镜像中设置）启动
 * **省略的部分**：Web 界面、登录、调度器、worker 以及所有数据库模块，此角色不会加载它们
-* **监听的内容**：其 `PORT`（`8000`）：用于探针的 `/live` 和 `/ready`、用于 Prometheus 的 `/metrics`，入站模式下还有控制器连接的套接字 `/rte/v1/socket`。出站运行器不接受来自控制器的连接
+* **监听的内容**：其 `PORT`（`8000`）：用于探针的 `/live` 和 `/ready`、设置了 `METRICS_TOKEN` 后用于 Prometheus 的 `/metrics`，入站模式下还有控制器连接的套接字 `/rte/v1/socket`。出站运行器不接受来自控制器的连接
 * **Python 和 ansible**：由您选择的镜像层提供（参见 [EE 镜像](images.html#the-ee-images)）
 * **用户**：服务器和每个 playbook 都以 `node`（uid 1000）运行，从不以 root 运行
 
@@ -148,7 +148,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 2. **选择运行器**：控制器使用表单以 `runner: <name>` 指定的运行器，否则使用默认的 AnsibleForms 运行器，并将其名称保存在作业上。它从数据库或 [密钥库](../secret-stores/) 解析作业的凭据、ansible 登录信息和vault 密码，并用 AES-256-GCM 以从该运行器令牌和作业 ID 派生的密钥将其密封
 3. **交接**：持有该运行器套接字的控制器节点将作业发给它：extravars、表单的选项、密封的密钥以及作业文件的哈希。任何控制器节点都可以启动作业；持有套接字的节点会在两秒内发送。运行器已满或未连接时，作业会等待，最长为 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
 4. **认领**：运行器回复 `claimed`；当它已满、正在停止、无法打开密钥，或作业带有与其自身不同的 [协议约定](images.html#the-contract) 时，回复 `refused`。使用 `RTE_FILES=transfer` 时，它按哈希从缓存中获取 playbook 和清单，向控制器请求它没有的哈希，并将它们解压到作业专属的文件夹中
-5. **开始**：从 7.11.0 起，它把两个文件写入作业专属的私有文件夹（临时文件夹中的 `af_job_<id>_*`，权限 700），从不写入 playbook 文件夹：包含表单值和凭据的 `extravars_<id>.json`，以及一个包含 ansible 登录信息的隐藏文件，重新运行时的 limit 文件也放在旁边。然后它以自己的子进程启动 `ansible-playbook`，不经过 shell，位于独立的进程组中，在 playbook 文件夹（加上表单的 `playbookSubPath`，该路径必须存在）中运行，使用 `-e @` 按完整路径指向这些文件，每个清单一个 `-i`，并带上表单的 tags、limit、check、diff 和详细级别。vault 密码通过 stdin 传入，从不写入文件或命令行，进程以 `node` 身份在经过过滤的环境中运行（见下文）
+5. **开始**：从 7.11.0 起，它把两个文件写入作业专属的私有文件夹（临时文件夹中的 `af_job_<id>_*`，权限 700），从不写入 playbook 文件夹：包含表单值和凭据的 `extravars_<id>.json`，以及一个包含 ansible 登录信息的隐藏文件，重新运行时的 limit 文件也放在旁边。然后它以自己的子进程启动 `ansible-playbook`，不经过 shell，位于独立的进程组中，在 playbook 文件夹（加上表单的 `playbookSubPath`，该路径必须存在）中运行，使用 `-e @` 按完整路径指向这些文件，每个清单一个 `-i`，并带上表单的 tags、limit、check、diff 和详细级别。vault 密码通过 stdin 传入，从不写入文件或命令行；进程以 `node` 身份运行，使用运行器的环境，但去掉 AnsibleForms 自己读取的变量，例如 `RTE_TOKEN` 或 `DB_PASSWORD`
 6. **运行**：playbook 从运行器的容器连接受管主机，通过 ssh 使用 `/home/node/.ssh` 中的密钥和 `known_hosts`，密码登录时使用 `sshpass`，或者通过其模块调用的 API。需要能访问这些主机的是运行器，而不是控制器
 7. **输出与结束**：运行器每半秒或每 64 KB 将 stdout 和 stderr 打包一次，掩码凭据，并为每批编号。它在发送之前会把每一项写入其磁盘上作业的 spool：输出、事件、 `.joblogs/job_log_<id>.log` 中的作业日志（每 2 秒）、开始以及带有最终状态（`success`、`failed` 或 `aborted`）的结束。控制器每一项只保存一次并确认收到，结束状态保存后，运行器会丢弃该 spool。某个流超过 [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) 字节（默认 50 MB）后，它不再发送更多内容，playbook 继续运行。然后控制器发送表单的 [通知](../notifications/jobs.html)
 8. **跟踪**：浏览器从不与运行器通信：表单页面每 2 秒通过控制器重新读取作业，作业页面则在控制器保存每一项时实时跟踪
@@ -289,7 +289,7 @@ docker run -d --name rte --network ansibleforms \
 
 请让入站运行器远离公共网络：任何持有令牌的调用方都能得到其套接字的应答。`docker stop` 在杀死容器之前只等待 10 秒，因此请为运行器设置更长的停止超时（`--stop-timeout`，或 compose 中的 `stop_grace_period`），或者降低 `RTE_DRAIN_SECONDS`。Kubernetes 默认等待 30 秒。
 
-[安装程序](../installation/installer.html) 可以在单独的服务器上设置运行器：使用 Docker 或 Podman 的 [Runner](runner/)，或 [不使用容器](../installation/native.html) 的 Node 运行器，并打印用于批准它的指纹。要手动在另一个数据中心设置运行器，请按照 [另一个数据中心](another-datacenter.html) 操作。
+[安装程序](../installation/installer.html) 可以在单独的服务器上设置运行器：使用 Docker 或 Podman 的 [AnsibleForms 运行器](runner/)，或 [不使用容器](../installation/native.html) 的 Node 运行器，并打印用于批准它的指纹。要手动在另一个数据中心设置运行器，请按照 [另一个数据中心](another-datacenter.html) 操作。
 
 ---
 

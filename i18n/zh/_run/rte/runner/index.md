@@ -1,19 +1,19 @@
 ---
 layout: default
-title: AnsibleForms 运行器
+title: "AnsibleForms 运行器"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # AnsibleForms 运行器
 {: .no_toc }
 
-AnsibleForms 自带的运行器，用 Go 编写：每个作业在自己的容器中
+playbook 和工作流的运行器：每个作业在各自的容器中运行
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ AnsibleForms 自带的运行器，用 Go 编写：每个作业在自己的容器
 
 ---
 
-面向管理员：AnsibleForms 自带的运行器是什么、它在哪里运行，以及它可以接触哪些内容。
+面向管理员：AnsibleForms 运行器是什么、它在哪里运行，以及它可以接触哪些内容。
 
 | 页面 | 内容 |
 |---|---|
@@ -37,7 +37,7 @@ AnsibleForms 自带的运行器，用 Go 编写：每个作业在自己的容器
 
 ## 它是什么
 
-AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或工作流的作业会交给类型为 AnsibleForms 的 [运行器](../../runners.html)。这个运行器就是 Runner，一个独立的产品 [ansibleforms/runner](https://github.com/ansibleforms/runner)，用 Go 编写。它加入控制器，并运行控制器交给它的 playbook 和工作流，每个作业都在 Docker、Podman 或 Kubernetes 上一个全新的专属容器中运行，作业结束后即被删除。该容器运行某个 [执行环境](../../runtime-environments.html) 的镜像。
+AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或工作流的作业会交给类型为 AnsibleForms 的 [运行器](../../runners.html)。这个运行器是一个独立的产品 [ansibleforms/runner](https://github.com/ansibleforms/runner)。它加入控制器，并运行控制器交给它的 playbook 和工作流，每个作业都在 Docker、Podman 或 Kubernetes 上一个全新的专属容器中运行，作业结束后即被删除。该容器运行某个 [执行环境](../../runtime-environments.html) 的镜像。
 
 它通过一个 WebSocket 与控制器通信，不持有任何数据库凭据（[`RTE_MODE`](settings.html#the-controller) 为 `outbound` 或 `inbound`，参见 [模式](../modes.html)）。已弃用的数据库模式在 8.0 之前仍保留在 [Node 运行器](../run.html) 上：仍处于数据库模式的运行器需先迁移到套接字模式，如 [数据库（已弃用）](../modes.html#database-deprecated) 所示。
 
@@ -67,13 +67,13 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
 3. **输出**：作业的输出、事件和结束状态以编号的行返回，运行器将其作为容器日志读取，屏蔽其中的密钥后发送给控制器
 4. **结束**：作业结束后删除容器。中止作业会停止容器
 
-运行器与它的作业之间不在网络或磁盘上共享任何内容。重启后的运行器会找到其作业的容器，从停止处继续读取，控制器尚未保存的内容会在重新连接后再次发送。
+运行器与它的作业之间不在网络或磁盘上共享任何内容。以相同主机名重启的运行器会找到其作业的容器，从停止处继续读取（参见 [运行器停止或宕机时](../several.html#when-a-runner-stops-or-dies)），控制器尚未保存的内容会在重新连接后再次发送。
 
 ---
 
 ## 暂停和恢复
 
-从 Runner 7.10.0 起，playbook 作业可以在 Docker、Podman 和 Kubernetes 上暂停和恢复，与 Node 运行器相同。暂停会让 playbook 完成正在运行的任务，并在下一个任务之前将其挂起，进程保持存活，直到恢复后继续。运行器在重启后保留其暂停状态，容器因重启而丢失的 playbook 会从其第一个未完成的任务处恢复。
+从运行器 7.10.0 起，playbook 作业可以在 Docker、Podman 和 Kubernetes 上暂停和恢复，与 Node 运行器相同。暂停会让 playbook 完成正在运行的任务，并在下一个任务之前将其挂起，进程保持存活，直到恢复后继续。运行器在重启后保留其暂停状态；保存了[检查点](../../jobs/pausing.html#resuming-after-a-runner-restart)且其容器因重启而丢失的 playbook 会被暂停：恢复时会从其第一个未完成的任务处重新启动。
 
 暂停并非对每个作业都有效：
 
@@ -129,7 +129,7 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
 
 对控制器而言，两者都是 AnsibleForms 类型的运行器，一个控制器可以同时拥有这两种运行器。
 
-| | Node 运行器 | Runner |
+|  | Node 运行器 | AnsibleForms 运行器 |
 |---|---|---|
 | 编写语言 | Node.js，即以 `AF_ROLE=rte` 运行的 控制器 | Go，一个静态二进制文件 |
 | 模式 | `outbound`、`inbound` 和 `database`（已弃用） | `outbound` 和 `inbound` |

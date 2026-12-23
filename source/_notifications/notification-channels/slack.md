@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Slack
-parent: Notification channels
-nav_order: 2
+parent: Channels
+nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
 ---
@@ -41,7 +41,7 @@ Each Slack channel needs its own webhook: for `#ops` and `#dba-approvals`, add t
 
 ## Adding it
 
-Under **Connections > Notifications**, **Add notification channel**, give it a name such as `ops-slack`, and choose the type **Slack**. The **Webhook** step asks for one thing, the **Webhook**: paste the URL you copied.
+Under **Connections > Notifications**, **Add notification channel**, give it a name such as `ops-slack`, and choose the type **Slack**. On the **Delivery** step (from 7.12.0), keep **Incoming webhook**. The **Webhook** step asks for one thing, the **Webhook**: paste the URL you copied.
 
 Anyone who has that address can post in your channel, so AnsibleForms treats it as a secret: it is stored encrypted and never shown again once saved. To change it, paste a new one.
 
@@ -55,7 +55,7 @@ Each message has its title in bold, its text, and buttons under it:
 - An [approval request](../notifications/approvals.html) has, from 7.12.0, **Approve**, **Reject** and **Open the job**. Approve and Reject open the job's review in AnsibleForms with that choice ready; the approver still confirms there, after signing in if needed.
 - When an approval stage is decided, a short follow-up arrives, such as "Job 42: approved by maria at 10:42", with a button to the job (from 7.12.0). A message posted through a webhook cannot be changed afterwards, so the follow-up is how the channel learns the outcome.
 
-Without a **Public root URL** (**System > General**, **Server** tab) the messages carry no buttons, since there is no address to link to.
+Without a **Public root URL** (**System > General**, **Server** tab) the messages carry no buttons, since there is no address to link to. Only the Approve and Reject of a Slack app stay, as they vote in Slack.
 
 ---
 
@@ -82,7 +82,7 @@ See [As code](../notifications/as-code.html).
 
 ## Voting from Slack
 
-From 7.12.0 a Slack channel can post through a Slack app instead of a webhook. Its approval requests then carry **Approve** and **Reject** buttons that vote in Slack itself, after Slack asks the approver to confirm. The message is edited on every vote, such as "Approved by maria at 10:42 (1 of 2)", and loses its buttons once the stage is decided.
+From 7.12.0 a Slack channel can post through a Slack app instead of a webhook. Its approval requests then carry **Approve** and **Reject** buttons that vote in Slack itself, after Slack asks the approver to confirm. The message is edited on every vote, such as "Approved by maria at 10:42. 1 of 2 approvals.", and loses its buttons once the stage is decided.
 
 Nothing on the internet needs to reach AnsibleForms. AnsibleForms opens a connection to Slack itself (Slack calls it Socket Mode), and the clicks come back over it.
 
@@ -116,26 +116,28 @@ Make one Slack app for each AnsibleForms instance. Slack hands each click to onl
 
 ### Adding it in AnsibleForms
 
-First keep each token in a credential of type **api** under **Connections > Credentials**, the token as its password: one for the bot token, one for the app-level token. Then add the channel with the type **Slack** and the delivery **Slack app**. It asks for the **Channel ID**, the **Bot token** credential and the **App-level token** credential.
+First keep each token in a credential of type **api** under **Connections > Credentials**, the token as its password: one for the bot token, one for the app-level token. Then add the channel with the type **Slack** and the delivery **Slack app**. It asks for the **Bot token** credential and the **App-level token** credential, then for the **Channel ID**.
 
 Once saved, the channel's page shows its **Connection**: connected, or why not. **Send test** checks both tokens and posts a test message, so a bot that was not invited to the channel shows at once.
 
 ### Who votes
 
-The person who clicks is the AnsibleForms user with the same email address as their Slack account, among users who signed in to AnsibleForms before. Their vote counts as one given in the app: the approval's approvers, delegations, the number of approvals needed and the rule that a requester does not approve their own job all apply. The job's output says so, such as "approved by maria, in Slack".
+The person who clicks is the AnsibleForms user with the same email address as their Slack account: a local user, or a user of a directory or single sign-on who signed in to AnsibleForms before. Their vote counts as one given in the app: the approval's approvers, delegations, the number of approvals needed and the rule that a requester does not approve their own job all apply. The job's output says so, such as "approved by maria, in Slack".
 
-When a click cannot count, only the person who clicked sees why in Slack: their email matches no user, they are not an approver of this stage, or the stage is already decided.
+When a click cannot count, only the person who clicked sees why in Slack: their email matches no user, several users have it, they are not an approver of this stage, or the stage is already decided.
 
 ### As code
+
+A Slack app channel names its two credentials, here declared next to it, with the tokens in environment variables:
 
 ```yaml
 controller_credentials:
   - name: slack-bot
-    type: api
+    credential_type: api
     password: ${SLACK_BOT_TOKEN}
 
   - name: slack-app
-    type: api
+    credential_type: api
     password: ${SLACK_APP_TOKEN}
 controller_notifications:
   - name: dba-slack

@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Zadania
-nav_order: 3
+title: "Zadania"
+nav_order: 2
 has_children: true
 has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 9a7a56c91734a77f2832f19f057165e4ef1ffde4
+translated_from: f5259bdaecfbd2e440b8cfa9f6cfb289a17992ea
 ---
 
 # Zadania
@@ -27,7 +27,7 @@ Dla każdego, kto uruchamia formularze: czym jest zadanie, gdzie je znaleźć i 
 Zadanie to jedno uruchomienie formularza: AnsibleForms rejestruje je wraz ze stanem, extravars i wynikiem, gdy tylko formularz zostanie wysłany. Każde zadanie przechowuje:
 
 * **formularz**, który uruchomiło, i **użytkownika**, który je uruchomił (z typem użytkownika, np. `local` lub `ldap`);
-* swój **typ zadania** i **stan** oraz **czas rozpoczęcia** i **czas zakończenia**;
+* swój [**typ zadania**](types.html) i [**stan**](statuses.html) oraz **czas rozpoczęcia** i **czas zakończenia**;
 * swój **wynik**, extravars i poświadczenia, z którymi działało, oraz wartości pól wprowadzone w formularzu.
 
 Formularz wieloetapowy tworzy jedno zadanie dla formularza i po jednym zadaniu na każdy krok. Kroki są powiązane z zadaniem głównym i wyświetlane pod nim.
@@ -38,7 +38,7 @@ Tymi samymi zadaniami można uruchamiać, śledzić i zarządzać przez [REST AP
 
 ## Strona Zadania
 
-Link **Zadania** w nagłówku otwiera listę wszystkich zadań, od najnowszych (`/jobs/all`). Strona i jej link są widoczne dla użytkowników, których rola ustawia [opcję roli](../repositories/roles.html#role-options) `showJobs`.
+Link **Zadania** w nagłówku otwiera listę wszystkich zadań, od najnowszych (`/jobs/all`). Strona i jej link są widoczne dla użytkowników, których rola ustawia [opcję roli](../repositories/role-options.html) `showJobs`.
 
 ![Lista zadań](../assets/screenshots/job-log.jpg)
 
@@ -47,29 +47,32 @@ Lewe menu porządkuje zadania w czasie, z liczbą zadań przy każdej pozycji; p
 | Sekcja | Pozycja menu | Pokazuje |
 |---|---|---|
 | **Przeszłe** | **Zakończone powodzeniem** | Zadania o stanie `success` |
+|  | **Wymaga uwagi** | Zadania o stanie `warning`, od wersji 7.8.0 (zobacz [Zadanie wymagające uwagi](statuses.html#a-job-that-needs-attention)) |
 | | **Nieudane** | Zadania o stanie `failed` |
 | | **Przerwane** | Zadania o stanie `aborted` |
 | | **Odrzucone** | Zadania o stanie `rejected` |
 | | **Porzucone** | Zadania o stanie `abandoned` |
 | **Bieżące** | **Uruchomione** | Zadania o stanie `running` |
 | | **Wstrzymane** | Zadania o stanie `paused`, od wersji 7.10.0 (zobacz [Wstrzymywanie zadań](pausing.html)) |
-| | **Oczekuje na zatwierdzenie** | Zadania o stanie `approve`; licznik zmienia kolor na pomarańczowy, gdy któreś czeka |
+|  | **Oczekuje na zatwierdzenie** | Zadania o stanie `approve` |
 | **Przyszłe** | **Zaplanowane** | Strona [Harmonogramy](schedules.html) (opcja roli `allowScheduledJobs`) |
 | | **Zapisane** | Strona [Zapisane zadania](stored-jobs.html) (opcja roli `allowStoredJobs`) |
 | | **System** | Strona [Procesy systemowe](system-tasks.html), od wersji 7.8.0 (opcja roli `showSettings`, administratorzy) |
 
-Menu nie ma pozycji dla wszystkich zadań: link **Zadania** w nagłówku pokazuje je wszystkie, łącznie z zadaniami `warning`.
+Licznik wpisu w grupie **Bieżące** zmienia kolor na pomarańczowy, gdy jest w nim jakieś zadanie. Menu nie ma wpisu dla wszystkich zadań: pokazuje je link **Zadania** w nagłówku.
 
 Nad tabelą, w wierszu tytułu:
 
 * **pole wyszukiwania** zostawia zadania, których widoczne kolumny zawierają tekst (bez rozróżniania wielkości liter) lub których jeden z kroków ma go jako id albo cel;
+* **Zaznacz wszystkie** zaznacza wszystkie zadania, które możesz usunąć, na wszystkich stronach, a **Wyczyść zaznaczenie** je odznacza;
 * **Usuń** (z liczbą zaznaczonych zadań) usuwa razem zadania zaznaczone w pierwszej kolumnie;
-* **Kolumny** pokazuje lub ukrywa kolumny `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` i `user`; czas trwania działającego zadania odlicza się na bieżąco;
+* **Wznów** i **Przerwij**, od wersji 7.10.0, działają na wstrzymane zadania spośród zaznaczonych;
+* **Kolumny** pokazuje lub ukrywa kolumny **ID**, **Formularz**, **Typ zadania**, **Czas rozpoczęcia**, **Czas zakończenia**, **Czas trwania**, **Stan** i **Uruchomione przez**; czas trwania działającego zadania rośnie na bieżąco;
 * **Odśwież** przeładowuje listę.
 
-Lista ładuje najnowsze zadania, tyle, ile określa ustawienie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Ustawienia > System > Ogólne**, karta **Zadania**, domyślnie `1000`); jej strony, wyszukiwanie i filtry obejmują te zadania.
+Lista ładuje najnowsze zadania, tyle, ile określa ustawienie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Ustawienia > System > Ogólne**, karta **Zadania**, domyślnie `1000`); jej strony, wyszukiwanie i liczniki menu obejmują te zadania.
 
-Każdą kolumnę można sortować i każda ma własne pole filtra. Zadanie wieloetapowe ma strzałkę tuż przed swoim `form`, która rozwija jego kroki; kliknięcie w pozostałą część wiersza otwiera zadanie.
+Kliknięcie nagłówka kolumny sortuje według niej. Zadanie wieloetapowe ma tuż przed formularzem strzałkę, która rozwija jego kroki; kliknięcie pozostałej części wiersza otwiera zadanie albo jego przegląd, gdy czeka na twoje zatwierdzenie.
 
 ---
 
@@ -88,7 +91,7 @@ Zadania widoczne dla użytkownika zależą od jego ról:
 | Administrator (rola `admin`) | Każde zadanie |
 | Opcja roli `showAllJobLogs` | Każde zadanie |
 | Opcja roli `manageAllJobs` (od 7.3.0) | Każde zadanie i może je przerwać, usunąć i uruchomić ponownie |
-| Każdy inny użytkownik | Własne zadania oraz zadania czekające na zatwierdzenie, które wskazuje jedną z jego ról |
+| Każdy inny użytkownik | Własne zadania oraz zadania czekające na zatwierdzenie, którego mogą udzielić: przez swoją rolę, a od wersji 7.12.0 także przez grupę, jako użytkownik lub jako [delegat](../profile/approvals/delegating.html) |
 
 Do wersji 7.2 każdy użytkownik mógł otworzyć dowolne zadanie czekające na zatwierdzenie, łącznie z jego extravars i wynikiem; od wersji 7.3.0 mogą to tylko jego właściciel i zatwierdzający. Widzenie zadania nie daje prawa do każdej akcji na nim: przerwanie, usunięcie i ponowne uruchomienie zadania innego użytkownika wymaga administratora lub `manageAllJobs`, a `showAllJobLogs` tylko pokazuje zadania. Usuwanie wymaga też `allowJobDeletion`, a ponowne uruchamianie `allowJobRelaunch`.
 
@@ -100,10 +103,16 @@ Każdy temat ma własną stronę:
 
 | Strona | Czego dotyczy |
 |---|---|
-| [Stany i typy](statuses.html) | Każdy stan, jaki może mieć zadanie, i rodzaje zadań |
+| [Stany zadań](statuses.html) | Każdy stan, jaki może mieć zadanie, i co można z nim wtedy zrobić |
+| [Typy zadań](types.html) | Rodzaje zadań i co każdy z nich uruchamia |
 | [Śledzenie zadania](following.html) | Wynik na żywo, extravars, filtry i pobieranie |
 | [Akcje na zadaniach](actions.html) | Uruchamianie, przerywanie, ponowne uruchamianie, zatwierdzanie lub odrzucanie i usuwanie zadania |
 | [Wstrzymywanie zadań](pausing.html) | Zatrzymaj działające zadanie między dwoma krokami i pozwól mu działać dalej później |
+
+Powiązane strony:
+
+| Strona | Czego dotyczy |
+|---|---|
 | [Harmonogramy](schedules.html) | Uruchamianie formularza później, według crona lub reguły rrule, i zarządzanie wszystkimi harmonogramami |
 | [Zapisane zadania](stored-jobs.html) | Przechowywanie danych formularza, aby wczytać je później |
 | [Czyszczenie](cleanup.html) | Zadania przerwane przez restart i jak długo przechowywane są zakończone zadania |

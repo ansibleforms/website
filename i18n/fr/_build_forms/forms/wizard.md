@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Assistant
-parent: "Types de formulaire"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "Assistant"
+parent: "Fichiers de formulaire"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # Assistant
@@ -24,13 +24,13 @@ Répartir la saisie d'un formulaire sur plusieurs pages avec Retour et Suivant
 
 ## Qu'est-ce qu'un assistant ?
 
-Un **assistant** (`wizard`) transforme un formulaire unique en une suite de pages. Chaque page est rendue à partir d'un [`subform`](subform.html) et l'utilisateur navigue avec les boutons **Retour** et **Suivant**. La validation s'applique page par page : l'utilisateur ne peut pas avancer tant que l'étape en cours n'est pas valide, sauf si l'étape est marquée `optional`.
+Un **assistant** (wizard) transforme un formulaire unique en une suite de pages. Chaque page est rendue à partir d'un [`subform`](subform.html) et l'utilisateur navigue avec les boutons **Retour** et **Suivant**. La validation s'applique page par page : **Suivant** n'avance que lorsque l'étape en cours est valide. Une étape marquée `optional` a aussi un bouton **Passer** : une étape passée n'envoie aucune valeur.
 
 Une **page de récapitulatif** en lecture seule est ajoutée automatiquement à la fin de chaque assistant. Elle liste chaque étape avec les valeurs recueillies pour que l'utilisateur puisse les confirmer avant de soumettre. La page de récapitulatif n'est **pas** déclarée en YAML ; son titre provient de la langue active.
 
 À la soumission, les **valeurs recueillies à toutes les étapes sont fusionnées en un seul ensemble d'extravars** et envoyées au playbook, au template ou au workflow sous-jacent, exactement comme si l'utilisateur avait rempli un seul grand formulaire.
 
-Un formulaire avec un `wizard` n'a pas besoin de ses propres `fields`, mais il ne peut pas définir `enableForChat`, et un `subform` ne peut pas avoir lui-même de `wizard`. La [validation au lancement](../launch-validation/rolling-it-out.html#wizard-forms) vérifie le lancement d'un assistant étape par étape.
+Un formulaire avec un `wizard` n'a pas besoin de ses propres `fields`, et un `subform` ne peut pas avoir lui-même de `wizard`. Le serveur MCP peut aussi le lancer depuis la 7.4.0, et l'[assistant de chat](../chat/) depuis la 7.4.1. La [validation au lancement](../launch-validation/rolling-it-out.html#wizard-forms) vérifie le lancement d'un assistant étape par étape.
 
 {: .note }
 > Pour savoir en quoi un `wizard` diffère d'un workflow, et comment combiner les deux, consultez l'entrée de FAQ [Quelle est la différence entre un assistant et un workflow ?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
@@ -53,7 +53,7 @@ Un assistant s'active avec une seule propriété au niveau du formulaire :
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">ajouté dans la version {{ wizard_prop.version }}</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ Un assistant s'active avec une seule propriété au niveau du formulaire :
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
         {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ Un assistant s'active avec une seule propriété au niveau du formulaire :
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (par défaut)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Stany i typy
-parent: Zadania
+title: "Stany zadań"
+parent: "Zadania"
 nav_order: 1
-translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
+translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
 ---
 
-# Stany i typy
+# Stany zadań
 {: .no_toc }
 
-Każdy stan, jaki może mieć zadanie, i rodzaje zadań
+Każdy stan, jaki może mieć zadanie, i co można z nim wtedy zrobić
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,23 +17,24 @@ Każdy stan, jaki może mieć zadanie, i rodzaje zadań
 
 ---
 
-## Stany zadań
+## Stany
+{: #job-statuses }
 
 AnsibleForms ustawia na zadaniu następujące stany. Lista pokazuje każdy stan jako kolorową etykietę:
 
 | Stan | Znaczenie | Co możesz zrobić |
 |---|---|---|
 | `running` | Zadanie działa lub zatwierdzone albo wstrzymane zadanie zostało wznowione | Śledzić jego wynik, przerwać je, wstrzymać playbook lub workflow |
-| `approve` | Zadanie czeka w [punkcie zatwierdzenia](../forms/approval.html), zanim się uruchomi (lub zanim uruchomi się krok formularza wieloetapowego) | Zatwierdzić je lub odrzucić, jeśli jedna z twoich ról jest zatwierdzająca |
+| `approve` | Zadanie czeka w [punkcie zatwierdzenia](../forms/approval.html), zanim się uruchomi, przed krokiem formularza wieloetapowego lub w węźle zatwierdzenia workflow | Zatwierdź je lub odrzuć, jeśli jesteś jednym z zatwierdzających |
 | `paused` | Zadanie czeka między dwoma krokami: ktoś je [wstrzymał](pausing.html) albo jego runner zrestartował się w trakcie playbooka | Wznowić je, przerwać je. Wstrzymane dłużej niż [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (domyślnie 24 godziny) jest przerywane |
 | `success` | Playbook, szablon lub każdy krok zakończył się bez błędów | Wyświetlić wynik, uruchomić ponownie, usunąć |
 | `failed` | Zadanie zakończyło się błędem lub samo uruchomienie się nie powiodło | Wyświetlić wynik, aby sprawdzić przyczynę, uruchomić ponownie, usunąć |
 | `warning` | Playbook się zakończył, ale [wymaga uwagi](#a-job-that-needs-attention): ktoś musi się nim zająć. Albo formularz wieloetapowy się zakończył, ale krok z ustawionym `continue` zakończył się błędem | Przeczytać przyczynę na stronie zadania, zająć się nim, uruchomić ponownie, usunąć |
-| `aborted` | Zadanie zostało przerwane z AnsibleForms lub zadanie AWX / AAP zostało anulowane | Wyświetlić wynik, uruchomić ponownie, usunąć |
-| `rejected` | Zatwierdzający odrzucił zadanie; nigdy się nie uruchomiło | Wyświetlić wynik, uruchomić ponownie, usunąć |
+| `aborted` | Zadanie przerwano z AnsibleForms, zbyt długo pozostawało wstrzymane albo anulowano je na runnerze, na którym działało, na przykład AWX | Wyświetlić wynik, uruchomić ponownie, usunąć |
+| `rejected` | Zatwierdzający odrzucił zadanie albo, od wersji 7.12.0, upłynął limit czasu jego zatwierdzenia; to, co czekało na zatwierdzenie, nigdy się nie uruchomiło | Wyświetlić wynik, uruchomić ponownie, usunąć |
 | `abandoned` | AnsibleForms przestał śledzić zadanie (zobacz [Porzucone zadania](cleanup.html#abandoned-jobs)) | Sprawdzić zarządzane hosty, uruchomić ponownie, usunąć |
 
-`running` jest niebieski, `success` zielony i brzmi **Zakończone powodzeniem**, a `failed` czerwony. `approve` brzmi **Oczekuje na zatwierdzenie**, a `paused` **Wstrzymane**, i oba są pomarańczowe, więc zadanie czekające na człowieka odróżnia się od zatrzymanych; `warning` brzmi **Wymaga uwagi** i, podobnie jak `aborted` i `rejected`, jest bursztynowy. `abandoned` jest szary: nikt go nie zatrzymał, ale to, co je uruchamiało, zniknęło.
+`running` jest niebieski, `success` zielony i brzmi **Zakończone powodzeniem**, a `failed` czerwony. `approve` brzmi **Oczekuje na zatwierdzenie** i tak jak `paused` jest pomarańczowy, więc zadanie czekające na człowieka odróżnia się od zatrzymanych; `warning` brzmi **Wymaga uwagi** i, podobnie jak `aborted` i `rejected`, jest bursztynowy. `abandoned` jest szary: nikt go nie zatrzymał, ale to, co je uruchamiało, zniknęło.
 
 ---
 
@@ -75,22 +76,3 @@ AnsibleForms przekazuje id zadania w extravars (`__ansibleforms__.job.id`), wię
 * W formularzu wieloetapowym krok, który wymaga uwagi, zostaje zaliczony i uruchamia się następny krok; cały formularz wieloetapowy również wymaga wtedy uwagi. W [workflow](../workflows/) zadanie liczy się jako zakończone powodzeniem dla następnego węzła
 
 Zadania Semaphore, Rundeck i Jenkins nie mogą zakończyć się jako Wymaga uwagi.
-
----
-
-## Typy zadań
-
-Typ zadania wynika z `type` formularza, który uruchomił zadanie, tak jak pokazuje go lista i strona zadania:
-
-| Wyświetlany typ | Co działa |
-|---|---|
-| `ansible` | Playbook Ansible uruchamiany na runnerze AnsibleForms |
-| `awx`, `aap`, `ascender` | Szablon zadania lub szablon workflow na AWX, AAP lub Ascender |
-| `semaphore` | Szablon na Semaphore UI |
-| `rundeck`, `jenkins` | Zadanie na Rundeck lub Jenkins |
-| `workflow` | [Workflow](../workflows/), którego węzły playbooków działają pod nim jako osobne zadania |
-| `multistep` | Przestarzały, używaj `workflow`: sekwencja kroków, z których każdy jest rejestrowany jako osobne zadanie pod zadaniem głównym |
-
-Zadanie szablonu jest zapisywane jako zadanie `awx` (także w REST API) i wyświetlane z rodzajem runnera, na którym działało, niezależnie od tego, jak nazwał je formularz: formularz typu `awx`, który działa na runnerze AAP, pokazuje `aap`.
-
-Stronę formularzy opisują [Formularze Ansible](../forms/ansible.html), [Formularze AWX](../forms/awx.html), [Formularze workflow](../forms/workflow.html) i [Formularze wieloetapowe](../forms/multistep.html).

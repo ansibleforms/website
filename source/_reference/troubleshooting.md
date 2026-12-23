@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Troubleshooting
-nav_order: 4
+nav_order: 2
 ---
 
 # Troubleshooting
@@ -91,7 +91,7 @@ Please create the schema via the /schema endpoint
 
 **Why this happens**
 
-The `AnsibleForms` schema is missing or incomplete. An *empty* database is provisioned automatically at startup, unless [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) is `0`. If that fails, for example because the database user may not create a schema, the log says `Failed to create the schema automatically : <reason>`. A schema that exists but misses tables (`Table '<name>' is not present`) is never recreated automatically, because creating the schema drops every table first. The database page then says *It appears that you have an unuseable schema*.
+The `AnsibleForms` schema is missing or incomplete. An *empty* database is provisioned automatically at startup, unless [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) is `0`. If that fails, for example because the database user may not create a schema, the log says `Failed to create the schema automatically: <reason>`. A schema that exists but misses tables (`Table '<name>' is not present`) is never recreated automatically, because creating the schema drops every table first. The database page then says *It appears that you have an unusable schema*.
 
 **How to fix it**
 
@@ -180,13 +180,13 @@ The base configuration (the roles, categories and constants) could not be read o
 | `Error parsing the base config, it's not valid yaml. : <error>` | A YAML syntax error |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | An empty file, or one with only comments |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | The same role is defined twice |
-| `There is no config.yaml nor could one be created from template.` | The base configuration file is missing and its folder is not writable |
+| `The roles and the categories of a new install could not be written.` | A new install cannot write their files, because the folder is not writable |
 | `There is no forms directory nor could there be one created from template.` | The forms folder is missing and cannot be created |
 | Any other line | The configuration breaks the schema, for example a role without `groups` |
 
 **How to fix it**
 
-Correct the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type, or in its local folder ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) when no repository holds it, or the file named by [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (deprecated since 7.11.0) for what is still in it. When files are missing, make [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) and [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) point at a writable, persistent location. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html) for the structure.
+Correct the file giving the key in the repository with the **Roles**, **Categories** or **Constants** usage type, or in its local folder ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)) when no repository holds it, or the file named by [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (deprecated since 7.11.0) for what is still in it. When files or folders could not be written, make these paths and [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) point at a writable, persistent location. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html) for the structure.
 
 ---
 
@@ -214,7 +214,7 @@ A form file exists, but a user does not see the form on the dashboard.
 
 **Why this happens**
 
-A user sees a form only when one of the form's `roles` is one of the user's roles; admins see every form. Every user has the `default` role, so a form with `roles: [default]` is visible to all. A user's roles come from the groups and users each [role](repositories/roles.html) lists. A form without `categories` appears under **Default**, so it is missing from the other categories, though still listed under **All Forms**. Finally, a form that fails validation is skipped. The dashboard then shows a **This config has Warnings or Errors** button, which opens messages such as:
+A user sees a form only when one of the form's `roles` is one of the user's roles; admins see every form. Every user has the `default` role, so a form with `roles: [default]` is visible to all. A user's roles come from the groups and users each [role](repositories/roles.html) lists. A form without `categories` appears under **Default**, so it is missing from the other categories, though still listed under **All forms**. Finally, a form that fails validation is skipped. The dashboard then shows a **This config has Warnings or errors** button, which opens messages such as:
 
 ```
 Failed to validate form '<name>'.
@@ -242,7 +242,7 @@ Failed to save forms
 
 **Why this happens**
 
-The designer validates every form against the schema before it writes anything. Each line of `<messages>` names the form and the field that break a rule. Options removed in 7.0.0 get a message of their own, for example `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+The designer validates every form against the schema before it writes anything. Each line of `<messages>` names the form and the field that break a rule. Options removed in 7.0.0 get a message of their own, for example `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **How to fix it**
 
@@ -252,10 +252,10 @@ Correct the fields that the messages name. For options that 7.0.0 removed, follo
 
 ## The editor is read-only
 
-The designer shows **Locked** with another user's name, and saving fails with:
+The designer shows **Locked by** another user, and saving fails with:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Why this happens**
@@ -264,7 +264,7 @@ Only one person at a time can edit the forms. The lock is taken when someone sta
 
 **How to fix it**
 
-Ask `<username>` to stop the designer. If that is not possible, use **Force Unlock** in the designer. Whoever holds the lock loses the changes they have not saved.
+Ask `<username>` to turn off **Start designer**. If that is not possible, an admin can press **Release** in the designer. Whoever holds the lock loses the changes they have not saved.
 
 ---
 
@@ -429,7 +429,7 @@ An Ansible job ends as failed, and the last line of its output is:
 
 **Why this happens**
 
-`ansible-playbook` exited with a non-zero code. The lines above it hold Ansible's own error: the playbook could not be found, a host was unreachable, a task failed, or the inventory is wrong. The playbook is looked up in the repository with **use for playbooks** enabled, or in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); the log line `Running from directory: <path>` shows the folder that was used.
+`ansible-playbook` exited with a non-zero code. The lines above it hold Ansible's own error: the playbook could not be found, a host was unreachable, a task failed, or the inventory is wrong. The playbook is looked up in the repositories with the **Playbooks** usage type, or in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); the log line `Running from directory: <path>` shows the folder that was used.
 
 **How to fix it**
 
@@ -494,7 +494,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Why this happens**
 
-A job belongs to the runner or the node that runs or follows it: a playbook to its runner, any other job (an AWX job, the steps of a multistep form) to the controller node that started it. When a node restarts, it ends its own unfinished jobs. When it disappears, a replaced pod for example, the worker ends its jobs once it has not answered for two minutes. The [AnsibleForms runner](rte/runner/) runs each job in a container of its own, which goes on without it: restarted, it finds the container and reads on, and only a job whose container is gone ends as abandoned. The [Node runner](rte/run.html) runs its playbooks inside its own container, so they end with it. A runner in a socket mode that comes back without a job it was running, a new container without its spool for example, has that job end as abandoned. A stopping Node runner waits [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) for its playbooks first. Each hour, jobs that have been running for more than a day are marked abandoned too.
+A job belongs to the runner or the node that runs or follows it: a playbook to its runner, any other job (an AWX job, the steps of a multistep form) to the controller node that started it. When a node restarts, it ends its own unfinished jobs. When it disappears, a replaced pod for example, the worker ends its jobs once it has not answered for two minutes. The [AnsibleForms runner](rte/runner/) runs each job in a container of its own, which goes on without it: restarted, it finds the container and reads on, and only a job whose container is gone ends as abandoned. The [Node runner](rte/run.html) runs its playbooks inside its own container, so they end with it. A runner in a socket mode that comes back without a job it was running, a new container without its spool for example, has that job end as abandoned. A stopping Node runner waits [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) for its playbooks first. Each hour, jobs that no runner runs, started more than a day ago and without output for a day, are marked abandoned too.
 
 Since 7.3.0 a job on AWX, AAP or Ascender carries on on its runner: right after a restart abandons it, a node follows it again, when it started within the last 24 hours, and it ends with what really happened there. The log then says `Following <n> abandoned job(s) again on their runner`.
 
@@ -552,7 +552,7 @@ The form data is not valid
 
 **Why this happens**
 
-The server checked the field values against the form's rules and found missing or invalid fields; the response lists them under `details`. A launch without `rawFormData` is refused too. A form that cannot be checked yet, such as a wizard, is refused with `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+The server checked the field values against the form's rules and found missing or invalid fields; the response lists them under `details`. A launch without `rawFormData` is refused too. A form that cannot be checked yet, such as a wizard, is refused with `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 From 7.6.0 the form's message names the fields by their labels, those to fill in and those whose values are still loading: *The form data is not valid. Fill in: Owner. Still loading: Disks.*
 
@@ -568,7 +568,7 @@ A repository shows a failed status, and its output holds git's error, or the log
 
 **Why this happens**
 
-Git could not reach or authenticate to the remote. For SSH URLs (`git@host:path`), the remote must accept the public key of AnsibleForms; for HTTPS, the user name and token must be valid. A pull is also refused when the working tree has changes, with `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git could not reach or authenticate to the remote. For SSH URLs (`git@host:path`), the remote must accept the public key of AnsibleForms; for HTTPS, the user name and token must be valid. A pull is also refused when the working tree has changes, with `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **How to fix it**
 
@@ -586,7 +586,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Why this happens**
 
-A repository with **use for forms** enabled has no working tree yet, because the clone has not run or failed.
+A repository with the **Forms** usage type has no working tree yet, because the clone has not run or failed.
 
 **How to fix it**
 
@@ -606,7 +606,7 @@ The command timed out
 
 **Why this happens**
 
-The dump command, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), is not installed, failed to connect, or produced an empty file. A large database can also take longer than [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), one hour by default. A failed backup leaves no folder behind; the log says `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+The dump command, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), is not installed, failed to connect, or produced an empty file. A large database can also take longer than [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), one hour by default. A failed backup leaves no folder behind; the log says `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **How to fix it**
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Privacy en limieten
-parent: Chat-assistent
+title: "Privacy en limieten"
+parent: "Chat-assistent"
 nav_order: 3
-translated_from: 2c55a3588d22da1e5bee9d8430781d99222f056b
+translated_from: 781f025576e978d3678bd9d45630ffa4a76638dc
 ---
 
 # Privacy en limieten
@@ -22,12 +22,13 @@ Wat het netwerk verlaat, en de limieten per gebruiker
 Voor de formulieren die meedoen, wordt het volgende naar de provider gestuurd:
 
 - de namen en beschrijvingen van de formulieren, de veldlabels, helpteksten, keuzes en de waarden die worden ingevuld;
-- het gesprek.
+- het gesprek;
+- als de gebruiker naar een job vraagt: de ID, het formulier, de status, de start en het einde ervan, en wie hem startte (alleen zolang **De assistent zijn jobs laten volgen** in de instellingen aan staat).
 
 Het volgende wordt nooit naar de provider, de pagina of het log gestuurd:
 
 - wachtwoorden (die voert de gebruiker in de browser in), opgeslagen referenties en de API-sleutel;
-- de uitvoer van een job, en de opgeslagen extravars ervan (de assistent leest alleen de status van een job, en alleen als **De assistent zijn jobs laten volgen** aan staat in de instellingen).
+- de uitvoer van een job, en zijn opgeslagen extravars.
 
 Alles onder een sleutel die op een secret lijkt (`password`, `secret`, `token`, `api_key`, ...) wordt gemaskeerd voordat het model of de pagina het ziet.
 
@@ -37,7 +38,7 @@ Om formuliergegevens binnenshuis te houden, gebruik je je eigen tenant (Azure Op
 
 ## Limieten
 
-De volgende limieten worden op de instellingenpagina ingesteld:
+De volgende limieten worden op de instellingenpagina ingesteld, op het tabblad **Limieten**:
 
 - **Berichten per gesprek** (20) - waarna de gebruiker een nieuw gesprek moet beginnen.
 - **Tool-rondes per bericht** (6) - hoe vaak het model een tool mag aanroepen voordat het antwoordt.

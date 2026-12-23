@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Microsoft Teams
-parent: Canales de notificación
-nav_order: 2.5
-translated_from: 745271bd6fa254e117784569f7599d25c5d5011c
+title: "Microsoft Teams"
+parent: "Canales"
+nav_order: 4
+translated_from: 2f925084e9927c555812bd909b3a3f6fd2caa024
 ---
 
 # Microsoft Teams
@@ -57,7 +57,7 @@ Sin **URL raíz pública** (**Sistema > General**, pestaña **Servidor**) las ta
 
 ## Como código
 
-En un repositorio o en el config seed, el webhook sale de una variable de entorno, así que nunca está en git:
+En un repositorio o en la semilla de configuración, el webhook sale de una variable de entorno, así que nunca está en git:
 
 ```yaml
 controller_notifications:

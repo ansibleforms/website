@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Runner AnsibleForms
+title: "Runner AnsibleForms"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # O runner AnsibleForms
 {: .no_toc }
 
-O runner próprio do AnsibleForms, em Go: cada tarefa num contentor próprio
+O runner de playbooks e workflows: cada tarefa num contentor próprio
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ O runner próprio do AnsibleForms, em Go: cada tarefa num contentor próprio
 
 ---
 
-Para administradores: o que é o runner próprio do AnsibleForms, onde corre, e em que pode tocar.
+Para administradores: o que é o runner AnsibleForms, onde corre, e em que pode tocar.
 
 | Página | O que abrange |
 |---|---|
@@ -37,7 +37,7 @@ Para administradores: o que é o runner próprio do AnsibleForms, onde corre, e 
 
 ## O que é
 
-O AnsibleForms não corre nenhum playbook no contentor do controlador: a tarefa de um formulário `ansible` ou de um workflow vai para um [runner](../../runners.html) do tipo AnsibleForms. Esse runner é o Runner, um produto próprio, [ansibleforms/runner](https://github.com/ansibleforms/runner), escrito em Go. Adere ao controlador e executa os playbooks e workflows que o controlador lhe entrega, cada um num contentor novo e próprio, em Docker, Podman ou Kubernetes, removido quando a tarefa termina. O contentor executa a imagem de um [ambiente de execução](../../runtime-environments.html).
+O AnsibleForms não corre nenhum playbook no contentor do controlador: a tarefa de um formulário `ansible` ou de um workflow vai para um [runner](../../runners.html) do tipo AnsibleForms. Esse runner é um produto próprio, [ansibleforms/runner](https://github.com/ansibleforms/runner). Adere ao controlador e executa os playbooks e workflows que o controlador lhe entrega, cada um num contentor novo e próprio, em Docker, Podman ou Kubernetes, removido quando a tarefa termina. O contentor executa a imagem de um [ambiente de execução](../../runtime-environments.html).
 
 Fala com o controlador por um WebSocket e não tem credenciais da base de dados ([`RTE_MODE`](settings.html#the-controller) `outbound` ou `inbound`, consulte [Modos](../modes.html)). O modo base de dados, obsoleto, fica no [runner Node](../run.html) até à 8.0: um runner ainda em modo base de dados passa primeiro para um modo socket, como mostra [Base de dados (obsoleto)](../modes.html#database-deprecated).
 
@@ -45,13 +45,13 @@ Fala com o controlador por um WebSocket e não tem credenciais da base de dados 
 
 ## Quem o arranca
 
-O runner é um contentor ou serviço de longa duração que corre você mesmo, ao lado do controlador ou noutra rede.
+O runner é um contentor ou serviço de longa duração que o próprio utilizador põe a correr, ao lado do controlador ou noutra rede.
 
 | Como corre o AnsibleForms | Quem arranca o runner |
 |---|---|
 | [Docker Compose](../../installation/docker-compose.html) | O serviço `rte` do `docker-compose.yml`, ao lado de `app` e `mysqldb`. O seu config seed declara-o como o runner predefinido `rte`, de entrada, em `http://rte:8000` |
 | [Helm chart](../../installation/kubernetes.html) | O Kubernetes, no pod do controlador (`containers.rte`). O controlador liga-se a ele em `127.0.0.1`, de entrada, e o seed do chart declara-o como o runner predefinido (consulte [Kubernetes](kubernetes.html#with-helm)) |
-| [O instalador](../../installation/installer.html) | O Docker Compose ou o Helm chart como acima, ou um runner próprio num servidor, que pede para aderir e espera pela aprovação de um admin |
+| [O instalador](../../installation/installer.html) | O Docker Compose ou o Helm chart como acima, ou um runner próprio num servidor, que pede para aderir e espera pela aprovação de um administrador |
 | `docker run` ou `podman run` | Você, como mostra [Docker e Podman](docker.html), em qualquer host que chegue ao controlador, ou a que o controlador chegue |
 
 O motor de contentores é seu: Docker ou Podman no host, ou o seu cluster Kubernetes, instalado e mantido atualizado por si. O controlador nunca fala com ele: só o runner o faz, pelo socket do motor ou pela API do Kubernetes, para arrancar os contentores das suas tarefas.
@@ -67,13 +67,13 @@ O controlador entrega cada tarefa a um dos seus runners, com os ficheiros do pla
 3. **A saída** : a saída, os eventos e o fim da tarefa voltam como linhas numeradas, que o runner lê como os logs do contentor e envia ao controlador, com os segredos mascarados
 4. **O fim** : o contentor é removido quando a tarefa termina. Uma interrupção para o contentor
 
-Nada é partilhado na rede nem num disco entre o runner e as suas tarefas. Um runner reiniciado encontra os contentores das suas tarefas e continua a ler onde parou, e o que o controlador ainda não guardou é enviado de novo depois de uma religação.
+Nada é partilhado na rede nem num disco entre o runner e as suas tarefas. Um runner reiniciado com o mesmo nome de host encontra os contentores das suas tarefas e continua a ler onde parou (consulte [Quando um runner para ou morre](../several.html#when-a-runner-stops-or-dies)), e o que o controlador ainda não guardou é enviado de novo depois de uma religação.
 
 ---
 
 ## Pausa e retoma
 
-A partir do Runner 7.10.0 uma tarefa de playbook pode ser pausada e retomada em Docker, Podman e Kubernetes, como no runner Node. Uma pausa deixa o playbook terminar a task que está a executar e retém-no antes da seguinte, com o processo vivo, até uma retoma o deixar continuar. O runner mantém as suas pausas através de um reinício, e um playbook cujo contentor um reinício perdeu retoma na sua primeira task por terminar.
+A partir do runner 7.10.0 uma tarefa de playbook pode ser pausada e retomada em Docker, Podman e Kubernetes, como no runner Node. Uma pausa deixa o playbook terminar a task que está a executar e retém-no antes da seguinte, com o processo vivo, até uma retoma o deixar continuar. O runner mantém as suas pausas através de um reinício, e um playbook que guardou [pontos de controlo](../../jobs/pausing.html#resuming-after-a-runner-restart) e cujo contentor se perdeu num reinício fica em pausa: uma retoma arranca-o de novo na sua primeira task por terminar.
 
 Uma pausa não chega a todas as tarefas:
 
@@ -101,7 +101,7 @@ Duas definições moldam um runner: como se encontra com o controlador, e o que 
 
 Sem `RTE_ENGINE` escolhe `kubernetes` quando corre num pod, senão `docker`.
 
-Um runner pede para aderir e espera pela aprovação de um admin, ou um [join token](../../runners/list.html#join-tokens) aprova-o de imediato (consulte [Pedir para aderir](../../runners/list.html#asking-to-join)).
+Um runner pede para aderir e espera pela aprovação de um administrador, ou um [token de adesão](../../runners/list.html#join-tokens) aprova-o de imediato (consulte [Pedir para aderir](../../runners/list.html#asking-to-join)).
 
 ---
 
@@ -129,7 +129,7 @@ Trate o seu contentor, o socket do motor que tem, as suas imagens e o seu ambien
 
 Ambos são runners do tipo AnsibleForms para o controlador, e um controlador pode ter alguns de cada.
 
-| | Runner Node | Runner |
+|  | Runner Node | Runner AnsibleForms |
 |---|---|---|
 | Escrito em | Node.js, o controlador com `AF_ROLE=rte` | Go, um binário estático |
 | Modos | `outbound`, `inbound` e `database` (obsoleto) | `outbound` e `inbound` |

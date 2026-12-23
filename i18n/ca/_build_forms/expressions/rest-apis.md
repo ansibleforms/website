@@ -1,9 +1,9 @@
 ---
 layout: default
-title: API REST
-parent: Expressions
-nav_order: 3
-translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
+title: "API REST"
+parent: "Expressions"
+nav_order: 4
+translated_from: b1213e6c44aec9e149cb72cc076f6ca3e557a7a3
 ---
 
 # API REST
@@ -99,8 +99,8 @@ fn.fnRestJwtSecure(
 // - body : in case of post and put
 // - credential_name : Encrypted credential will be looked up.  The password will be the token.
 // - jq-expression : an optional jq-expression (https://jqplay.org)
-// - sort-object : a sort object to sort the result   
-// - hasBigInt : a boolean indicating if it should convert Int64 to string 
+// - sort-object : a sort object to sort the result
+// - hasBigInt : a boolean indicating if it should convert Int64 to string
 // - tokenPrefix : a prefix, defaults to 'Bearer' (v5.0.0)
 ```
 
@@ -132,7 +132,7 @@ fn.fnRestAdvanced(
 // - jq-expression : an optional jq-expression (https://jqplay.org)
 // - sort-object : a sorting object to order the results
 // - hasBigInt : a boolean indicating if it should convert Int64 to string
-// - raw : return data and response_headers  
+// - raw : return data and response_headers
   
 // 3 function-placeholders are allowed in the headers:
 // - base64(credential_name) : will create a base64 encoded "username:password".  prefix with "basic" if required
@@ -150,5 +150,7 @@ A partir de la 7.3.0, totes les funcions auxiliars REST (`fnRestBasic`, `fnRestA
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` omet la comprovació del certificat. Fins a la 7.2.0 no es comprovava mai; deixa-ho a `0` i, en lloc d'això, confia en una CA privada amb `NODE_EXTRA_CA_CERTS` |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Quant de temps espera una crida una resposta, 60 segons per defecte; així, un punt final que no respon mai fa fallar el camp en lloc de deixar-lo bloquejat |
+
+[`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) i [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) limiten els amfitrions que aquestes funcions poden cridar.
 
 A partir de la 7.3.0, un camp el punt final del qual té un certificat autosignat falla amb un error de certificat fins que es defineix una de les dues opcions. [Crides REST i jq](../customization/security.html#rest-calls-and-jq) descriu totes dues, i com confiar en una CA privada per a totes les crides REST alhora. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) no és una funció auxiliar REST: ignora totes dues opcions, sempre comprova el certificat i espera com a màxim 30 segons.

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: Canais de notificação
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "Canais"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -30,6 +30,8 @@ Em **Ligações > Notificações**, **Adicionar canal de notificação**, dê-lh
 - **Credenciais**: o **Token bearer**, uma credencial **api** de [Ligações > Credenciais](../credentials.html) cuja palavra-passe é enviada como `Authorization: Bearer <password>`. Deixe-o vazio quando o endpoint não precisa de token.
 - **Endpoint**: o **Url** para onde vai o pedido, o **Método**, `POST` por predefinição ou `PUT`, e **Verificar o certificado TLS**, ligado por predefinição. Desligue a verificação só para um endpoint com um certificado autoassinado.
 - **Conteúdo**: **Cabeçalhos** adicionais como um objeto JSON, como `{ "X-Source": "ansibleforms" }`, e o **Conteúdo**, o template JSON do corpo. Deixe o conteúdo vazio para enviar o predefinido mostrado abaixo.
+
+O endpoint tem 10 segundos para responder com um estado de sucesso; caso contrário, o registo diz porque falhou, e o pedido não é enviado de novo.
 
 ---
 

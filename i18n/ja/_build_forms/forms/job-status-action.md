@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ジョブステータスアクション
-parent: "フォームの種類"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "ジョブステータスアクション"
+parent: "フォームファイル"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # ジョブステータスアクション
@@ -29,6 +29,8 @@ translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
 - `onFinish`: ステータスにかかわらず、ジョブが終了したときに実行されます
 - `onAbort`: ジョブが中止されたときに実行されます
 
+ステータス `warning` または `rejected` で終了したジョブは、 `onFinish` だけをトリガーします。
+
 ---
 
 ## 属性
@@ -48,10 +50,10 @@ translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必須</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 一意</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">バージョン {{var.version}} で追加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}YAML での定義です。{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

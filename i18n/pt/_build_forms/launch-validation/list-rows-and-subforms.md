@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Linhas de listas
-parent: Validação no lançamento
+title: "Linhas de listas"
+parent: "Validação no lançamento"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Linhas de listas
@@ -28,7 +28,7 @@ Um utilizador do navegador só nota isto num caso: os dados da fonte mudaram ent
 
 As linhas que falham aparecem em `rowErrors` com o seu `index` (um campo `yaml` não tem) e no registo como `disks[1].size (maxValue)`.
 
-Um lançamento pode conter no máximo **500 linhas** em todos os níveis de aninhamento, já que cada linha executa as consultas do seu subformulário.
+O servidor resolve no máximo **500 linhas** por lançamento em todos os níveis de aninhamento, pois cada uma executa as consultas do seu subformulário. As linhas não alteradas e as eliminadas não contam. Um lançamento com mais é recusado.
 
 ---
 

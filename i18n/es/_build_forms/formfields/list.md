@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Campos de formulario
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Campos"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # Campo List
@@ -22,12 +22,13 @@ Un campo list muestra una tabla de filas, cada una creada y editada en un panel 
 
 El campo list ofrece las siguientes capacidades:
 
-- Cada fila se edita en un subformulario a pantalla completa, con acceso a todos los tipos de campo, incluidas las listas anidadas.
+- Cada fila se edita en un subformulario que ocupa el lugar del formulario mientras está abierto, con acceso a todos los tipos de campo, incluidas las listas anidadas.
 - El subformulario es un formulario propio, de tipo `subform`, y se puede **reutilizar en varios campos list** de distintos formularios (p. ej., un único subformulario `Address` compartido por clientes, proveedores, pedidos…).
 - Las propiedades de marcador (`insertMarker`, `updateMarker`, `deleteMarker`) permiten patrones de playbook idempotentes.
 - Con `allowDelete: false`, las filas preexistentes están protegidas; solo se pueden eliminar las filas añadidas en la sesión actual (las que llevan el `insertMarker`).
 - La propiedad `columns` controla qué campos del subformulario aparecen como columnas en la tabla resumen.
 - Desde la 7.6.0, `readonlyColumns` deja de solo lectura los campos del subformulario elegidos en las filas existentes, mientras que las filas nuevas los siguen rellenando.
+- Desde la 7.11.0, `protectMarker` impide que se eliminen las filas elegidas, y `protectedColumns` deja algunos de sus campos en solo lectura.
 - La salida es siempre un array de objetos. `model`, `output`, `outputObject` y `valueColumn` declarados en los campos del subformulario se respetan al generar las extravars.
 
 ---
@@ -105,10 +106,10 @@ Las propiedades disponibles para un campo `list`, agrupadas por finalidad:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">añadido en la versión {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ Las propiedades disponibles para un campo `list`, agrupadas por finalidad:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (por defecto)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ Desde la 7.6.0 una lista nombra con `readonlyColumns` los campos del subformular
 
 Al editar una fila existente, esos campos aparecen desactivados con un candado, y la fila conserva sus valores; una fila nueva los rellena como cualquier otro campo, y la validación se sigue aplicando. La propiedad está en la lista, no en el subformulario, así que un mismo subformulario puede ser de solo lectura en una lista y editable en otra. Sustituye a la `readonlyColumns` del antiguo campo `table`.
 
+### Filas protegidas
+
+Desde la 7.11.0 `protectMarker` nombra una columna de las filas: una fila donde vale true no se puede eliminar, y `protectedColumns` lista los campos que en ella se quedan como están:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+La columna viene de los datos de las propias filas, nunca de la lista, y se queda en la salida, así que el playbook sabe qué filas están protegidas.
+
 ### Rellenar filas de antemano
 
-Una lista se puede rellenar de antemano desde tres fuentes. En todos los casos, las filas resultantes deben ser objetos cuyas claves coincidan con los nombres de campo del subformulario referenciado.
+Una lista se puede rellenar de antemano desde cuatro fuentes. En todos los casos, las filas resultantes deben ser objetos cuyas claves coincidan con los nombres de campo del subformulario referenciado.
 
 #### `default` estático
 

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: MCP サーバー
+title: "MCP サーバー"
 nav_order: 2
 has_children: true
 has_toc: false

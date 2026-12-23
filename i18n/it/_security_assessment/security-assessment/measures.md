@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Misure di sicurezza
-nav_order: 2
-translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
+title: "Misure di sicurezza"
+nav_order: 3
+translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
 ---
 
 # Misure di sicurezza
@@ -31,6 +31,7 @@ Le componenti e cosa contiene ciascuna:
 | Applicazione | L'interfaccia web, la REST API, lo scheduler | Nessun dato proprio: è tutto nel database |
 | MySQL o MariaDB | Il database dell'applicazione | Utenti, gruppi, credenziali (cifrate), job con le loro extravars e il loro output, il registro di audit |
 | Runner AnsibleForms | Esegue ogni playbook in un container proprio, dall'immagine di un ambiente di esecuzione | I file dei job che esegue, i segreti di un job solo mentre quel job gira, e il socket o l'accesso API del motore dei container |
+| Builder AnsibleForms | Facoltativo: costruisce le immagini degli ambienti di esecuzione e ne fa il push nel tuo registro | Il login del registro e la chiave di firma di una build, solo mentre questa gira |
 | Cartella persistente | La configurazione, i moduli, i playbook e i file caricati | I file usati dai moduli e dai playbook |
 
 Vedi [Come funziona](../how-it-works.html) per il quadro completo, e [Il confine di sicurezza](../rte/runner/#the-security-boundary) per il runner.
@@ -39,17 +40,18 @@ Vedi [Come funziona](../how-it-works.html) per il quadro completo, e [Il confine
 
 ## Accesso
 
-Ogni pagina e chiamata API che legge o modifica dati richiede un utente autenticato. I pochi endpoint aperti senza autenticazione servono l'accesso stesso, la versione, il nome e il logo dell'istanza, la documentazione delle API, e la configurazione del database al primo avvio, che [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` chiude:
+Ogni pagina e chiamata API che legge o modifica dati richiede un utente autenticato. I pochi endpoint aperti senza autenticazione servono l'accesso stesso, i controlli di salute, la versione, il nome e il logo dell'istanza, la documentazione delle API, e la configurazione del database al primo avvio, che [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` chiude:
 
 | Metodo | Come funziona |
 |---|---|
 | Account locali | Password con hash bcrypt, una [lunghezza minima](../security/hardening.html#sign-in-limits-and-passwords), e la password admin predefinita pubblica va cambiata al primo accesso |
 | LDAP / Active Directory | La directory verifica la password, e i suoi gruppi vengono associati ai ruoli. Vedi [LDAP](../authentication/ldap.html) |
 | OpenID Connect, Entra ID | Single sign-on tramite il tuo provider di identità, che porta con sé anche la propria autenticazione a più fattori. Vedi [Autenticazione](../authentication/) |
+| Autenticazione JWT | Dalla 7.10.0, l'API accetta i token che il tuo provider OpenID Connect ha firmato per un utente, una volta che un amministratore aggiunge il provider. Vedi [JWT](../authentication/jwt.html) |
 
 * Gli accessi falliti [bloccano l'account](../security/hardening.html#sign-in-limits-and-passwords), e l'accesso ha un limite di frequenza.
-* Un accesso restituisce un access token firmato valido 30 minuti e un refresh token valido 24 ore.
-* I token si possono terminare prima della scadenza: l'uscita, un cambio di password, un utente bloccato e un token API revocato li terminano su tutti i nodi contemporaneamente, vedi [Token](../security/secrets.html#tokens).
+* Un accesso restituisce un token di accesso firmato valido 30 minuti e un refresh token valido 24 ore.
+* I token si possono terminare prima della scadenza: la disconnessione, un cambio di password, un utente bloccato e un token API revocato li terminano su tutti i nodi contemporaneamente, vedi [Terminarli prima](../sessions-and-tokens/ending.html).
 * AnsibleForms non ha un'autenticazione a più fattori propria: usa il single sign-on dove è richiesta.
 
 ---
@@ -60,7 +62,7 @@ Ciò che un utente può fare deriva dai ruoli dei suoi gruppi, controllati dal s
 
 * I [ruoli](../repositories/roles.html) si definiscono in git o in **Impostazioni > Accesso > Ruoli**: quali moduli vede un utente, e quali opzioni ha, come il designer, le pagine delle impostazioni o i job degli altri utenti.
 * Il server controlla ogni avvio rispetto alle regole del modulo (i suoi campi, i loro valori e l'accesso dell'utente), compresi gli avvii tramite la REST API, vedi [Validazione all'avvio](../launch-validation/).
-* Il ruolo admin esegue qualsiasi playbook per progettazione. Gli altri ruoli ottengono solo ciò che viene concesso: un utente con più ruoli ottiene un'opzione solo quando nessuno di quei ruoli la rifiuta, quindi basta un ruolo restrittivo per negarla.
+* Il ruolo admin esegue qualsiasi playbook per progettazione. Gli altri ruoli ottengono solo ciò che viene concesso: un utente con più ruoli ottiene un'opzione solo quando nessuno di quei ruoli la rifiuta, quindi basta un ruolo restrittivo per negarla. L'opzione `admin` è l'eccezione: basta un ruolo che la conceda.
 
 ---
 
@@ -68,17 +70,17 @@ Ciò che un utente può fare deriva dai ruoli dei suoi gruppi, controllati dal s
 
 Password, token e chiavi vengono cifrati prima di essere scritti nel database:
 
-* Ogni segreto salvato, credenziali, la password di bind LDAP, i token dei runner, i client secret del single sign-on, gli indirizzi dei webhook e le chiavi API, viene cifrato con AES-256 e un vettore di inizializzazione casuale per ogni valore, con l'[`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) che imposti tu.
+* Ogni segreto salvato, credenziali, la password di bind LDAP, i token dei runner, i client secret del single sign-on, gli indirizzi dei webhook e le chiavi API, viene cifrato con AES-256 e un vettore di inizializzazione casuale per ogni valore, con l'[`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) che imposti tu.
 * Nessuna chiamata API o pagina delle impostazioni mostra un segreto salvato, e i backup omettono i segreti principali.
 * I segreti possono restare nel tuo vault: [HashiCorp Vault e CyberArk](../secret-stores/) vengono letti quando un job ne ha bisogno.
 * I segreti di un job arrivano al runner sigillati con AES-256-GCM, con una chiave derivata dal suo token.
-* Le extravars il cui nome sembra quello di un segreto vengono mascherate nella vista del job, e i campi password lo sono sempre, vedi [Dati dei job](../security/hardening.html#job-data).
+* Le extravars il cui nome sembra quello di un segreto vengono mascherate nella vista del job, e i campi password lo sono sempre, vedi [Dati dei job](../security/hardening.html#job-data). Anche i segreti delle credenziali che un job usa vengono mascherati nel suo output.
 
 Il resto del database, i job, le loro extravars e il loro output, viene salvato così com'è: proteggilo con la cifratura a riposo e il controllo degli accessi del database stesso, vedi [Il database](../security/hardening.html#the-database).
 
 ---
 
-## Traccia di audit
+## Registro di audit
 
 Ogni modifica, e ogni tentativo rifiutato, viene registrato:
 
@@ -123,13 +125,15 @@ AnsibleForms si connette solo a ciò che configura un amministratore:
 
 | Connessione | Quando |
 |---|---|
-| LDAP, OpenID Connect, Entra ID (login Microsoft e Graph) | Quando quel metodo di accesso è configurato |
+| Provider LDAP, OpenID Connect e JWT, Entra ID (login Microsoft e Graph) | Quando quel metodo di accesso è configurato |
 | AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins | Quando un modulo gira su quel runner |
+| Un runner AnsibleForms in modalità in entrata | Quando ne viene aggiunto uno; nell'altra modalità è il runner a connettersi all'applicazione |
+| Registri di container | Quando un amministratore prova il login di uno di essi |
 | Server Git | Quando è configurato un repository |
 | Server di posta, Slack, Teams, Telegram, webhook | Quando è configurato un canale di notifica |
 | HashiCorp Vault, CyberArk | Quando è configurato un archivio di segreti |
 | Un fornitore di modelli (Anthropic, OpenAI e altri) | Solo con l'[assistente chat](../chat/) attivo, che per impostazione predefinita è disattivato |
-| Host e API indicati nei moduli | Quando le espressioni di un modulo o un playbook li chiamano |
+| Host, API e database nominati nei moduli | Quando le espressioni di un modulo, le sue query o un playbook li chiamano |
 | Server syslog | Quando è configurato l'inoltro dell'audit o dei log |
 
 ---
@@ -138,7 +142,7 @@ AnsibleForms si connette solo a ciò che configura un amministratore:
 
 Le immagini sono costruite per girare con il minimo dei privilegi possibile:
 
-* L'applicazione, il runner e i container dei job girano con l'utente non privilegiato `node`, non come root.
+* L'applicazione, il runner, il builder e i container dei job girano con l'utente non privilegiato `node`, non come root.
 * Sono costruiti su immagini Debian slim o Alpine fissate per digest, vedi [Sviluppo sicuro](development.html#code-analysis-and-dependencies).
 * L'applicazione resta in ascolto su una sola porta, la 8000.
 

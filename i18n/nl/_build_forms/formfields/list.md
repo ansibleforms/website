@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Formuliervelden
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Velden"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # Veld List
@@ -22,12 +22,13 @@ Een list-veld toont een tabel met rijen, die elk worden aangemaakt en bewerkt in
 
 Het list-veld biedt de volgende mogelijkheden:
 
-- Elke rij wordt bewerkt in een subformulier op volledig scherm, met toegang tot elk veldtype, geneste lijsten inbegrepen.
+- Elke rij wordt bewerkt in een subformulier dat de plaats van het formulier inneemt zolang het open is, met toegang tot elk veldtype, geneste lijsten inbegrepen.
 - Het subformulier is een eigen formulier, van type `subform`, en kan worden **hergebruikt in meerdere list-velden** in verschillende formulieren (bijvoorbeeld één subformulier `Address` dat klanten, leveranciers, orders… delen).
 - Markeringseigenschappen (`insertMarker`, `updateMarker`, `deleteMarker`) ondersteunen idempotente playbookpatronen.
 - Met `allowDelete: false` zijn bestaande rijen beschermd; alleen rijen die in de huidige sessie zijn toegevoegd (met de `insertMarker`) kunnen worden verwijderd.
 - De eigenschap `columns` bepaalt welke velden van het subformulier als kolommen in de overzichtstabel verschijnen.
 - Vanaf 7.6.0 houdt `readonlyColumns` gekozen velden van het subformulier alleen-lezen op bestaande rijen, terwijl nieuwe rijen ze nog invullen.
+- Vanaf 7.11.0 voorkomt `protectMarker` dat gekozen rijen worden verwijderd, en houdt `protectedColumns` sommige van hun velden alleen-lezen.
 - De uitvoer is altijd een array van objecten. `model`, `output`, `outputObject` en `valueColumn` die op velden van het subformulier zijn gedeclareerd, worden gerespecteerd wanneer de extravars worden gegenereerd.
 
 ---
@@ -105,10 +106,10 @@ De eigenschappen die beschikbaar zijn voor een `list`-veld, gegroepeerd naar doe
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / verplicht</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / uniek</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ De eigenschappen die beschikbaar zijn voor een `list`-veld, gegroepeerd naar doe
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (standaard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ Vanaf 7.6.0 noemt een lijst met `readonlyColumns` de velden van het subformulier
 
 Bij het bewerken van een bestaande rij staan die velden uitgeschakeld met een slotje, en houdt de rij hun waarden; een nieuwe rij vult ze in zoals elk ander veld, en de validatie blijft gelden. De eigenschap staat op de lijst, niet op het subformulier, zodat één subformulier in de ene lijst alleen-lezen en in een andere bewerkbaar kan zijn. Ze vervangt de `readonlyColumns` van het oude veld `table`.
 
+### Beschermde rijen
+
+Vanaf 7.11.0 noemt `protectMarker` een kolom van de rijen: een rij waarin die waar is, kan niet worden verwijderd, en `protectedColumns` somt de velden op die daarin blijven zoals ze zijn:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+De kolom komt uit de eigen gegevens van de rijen, nooit uit de lijst, en blijft in de uitvoer staan, zodat het playbook weet welke rijen beschermd zijn.
+
 ### Rijen vooraf vullen
 
-Een lijst kan vanuit drie bronnen vooraf worden gevuld. In elk geval moeten de resulterende rijen objecten zijn waarvan de sleutels overeenkomen met de veldnamen van het subformulier waarnaar wordt verwezen.
+Een lijst kan vanuit vier bronnen vooraf worden gevuld. In elk geval moeten de resulterende rijen objecten zijn waarvan de sleutels overeenkomen met de veldnamen van het subformulier waarnaar wordt verwezen.
 
 #### Statische `default`
 

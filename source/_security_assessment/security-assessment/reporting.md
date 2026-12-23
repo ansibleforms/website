@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Reporting a vulnerability
-nav_order: 4
+nav_order: 5
 ---
 
 # Reporting a vulnerability

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Genehmigungsanfragen
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Genehmigungsanfragen"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Genehmigungsanfragen
@@ -94,7 +94,7 @@ Ein Link sieht so aus: `https://af.example.com/jobs/42?decide=approve&round=89c3
 
 ### Was die Links brauchen
 
-Die Links werden aus der eigenen Adresse der App gebaut, der **Öffentlichen Root-URL** unter **System > Allgemein**, auf dem Tab **Server** (siehe [Hinter einem Reverse Proxy](../production/reverse-proxy.html)). Ohne sie tragen die Anfragen keine Schaltflächen.
+Die Links werden aus der eigenen Adresse der App gebaut, der **Öffentlichen Root-URL** unter **System > Allgemein**, auf dem Tab **Server** (siehe [Hinter einem Reverse Proxy](../production/reverse-proxy.html)). Ohne sie wird keine Genehmigungsmail gesendet, und die Anfragen in Teams, Telegram und Slack enthalten keine Links. Nur eine [Slack-App](../notification-channels/slack.html#voting-from-slack) behält ihr Genehmigen und Ablehnen, die in Slack abstimmen.
 
 ---
 
@@ -103,8 +103,8 @@ Die Links werden aus der eigenen Adresse der App gebaut, der **Öffentlichen Roo
 Ab 7.12.0 erfahren die Kanäle auch, wie jede Stufe endete, sodass niemand eine Anfrage öffnet, die jemand anders schon beantwortet hat.
 
 - **Microsoft Teams und Slack**: eine kurze Folgenachricht, wenn die Stufe endet.
-- **Telegram**: seine Nachricht wird bei jeder Stimme bearbeitet und verliert am Ende ihre Links.
-- **Slack-App**: ihre Nachricht wird bei jeder Stimme bearbeitet und verliert am Ende ihre Schaltflächen.
+- **Telegram**: Seine Nachricht wird bei jeder Stimme bearbeitet und verliert am Ende ihre Links.
+- **Slack-App**: Ihre Nachricht wird bei jeder Stimme bearbeitet und verliert am Ende ihre Schaltflächen.
 - **Mail und Webhooks**: nach der Anfrage nichts mehr.
 
 Eine Folgenachricht sagt, wie die Stufe endete und wer entschied:

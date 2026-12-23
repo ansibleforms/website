@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 作业状态动作
-parent: "表单类型"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "作业状态动作"
+parent: "表单文件"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # 作业状态动作
@@ -29,6 +29,8 @@ translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
 - `onFinish` ：作业结束时触发，无论其状态如何
 - `onAbort` ：作业被中止时触发
 
+以状态 `warning` 或 `rejected` 结束的作业只触发 `onFinish` 。
+
 ---
 
 ## 属性
@@ -48,10 +50,10 @@ translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必填</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 唯一</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{var.version}} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}定义（YAML）：{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

@@ -39,7 +39,7 @@ From 7.11.0 the view is in tabs, each at its own address (`/profile/preferences/
 
 From 7.11.0 the left menus of the Designer, Settings, Jobs and your profile, and the forms page's category list, can be resized and hidden.
 
-Drag a left menu's right edge to make it between 16 and 32 rem wide, 21 rem by default: every left menu takes the new width. A double-click on the edge brings back the default width.
+Drag a left menu's right edge to make it between 16 and 32 rem wide, 21 rem unless your administrator set another default: every left menu takes the new width. A double-click on the edge brings back the default width.
 
 The menu button, three lines before the logo in the header, hides the left menu and shows it again. Hovered, its lines turn into an arrow pointing where a click takes the menu: left while it shows, right while it is hidden. The button shows only on a page with a left menu, and from tablet width up, as on a phone the menu sits above the page.
 
@@ -49,13 +49,13 @@ The width, and whether the menu is hidden, are kept in this browser like the oth
 
 ## Desktop notifications
 
-From 7.12.0 desktop notifications have their own view, **Profile > Notifications**, described under [In the app](../notifications/in-the-app.html#desktop-notifications); before, they were a tab here.
+From 7.12.0 desktop notifications have their own view, **Profile > Notifications**, described on [Notifications](notifications.html); before, they were a tab here.
 
 ---
 
 ## Time zone
 
-Dates and times across AnsibleForms are shown in the time zone you select. This includes job start and end times, the audit log, the status page, backups, stored jobs, and the expiry of an API token. Changing the time zone updates every page immediately, without a reload.
+Dates and times across AnsibleForms are shown in the time zone you select. This includes job start and end times, the audit log, the status page, backups, stored jobs, and the expiry of an API token. Once saved, the new time zone applies on every page at once, without a reload. A time shows its zone's short name after it, such as `2026-10-12 09:00:00 CEST`.
 
 Until you pick one, the time zone your administrator set for everyone applies (**Settings > Appearance > Defaults**, see [Appearance](../appearance.html)), **UTC** unless changed. **This browser** follows the time zone of your computer, and the list contains every zone by name, such as `Europe/Madrid`. The card shows the current time in the selected zone and format.
 

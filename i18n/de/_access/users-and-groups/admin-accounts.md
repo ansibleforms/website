@@ -1,0 +1,19 @@
+---
+layout: default
+title: "Konten, die Admin-Rechte geben"
+parent: "Benutzer und Gruppen"
+nav_order: 5
+translated_from: 039d1fab585d306325f61d6f7fa1457f82a0a9a4
+---
+
+# Konten, die Admin-Rechte geben
+{: .no_toc }
+
+Die Benutzer und Gruppen, die nur ein Admin ändern darf
+{: .fs-6 .fw-300 }
+
+---
+
+Für Administratoren, die `showSettings` an Benutzer ohne die Rolle admin vergeben.
+
+Die [Rolle admin](../repositories/roles/admin-and-default.html#the-admin-role) nennt lokale Gruppen und Benutzer, daher darf nur ein Admin die Konten und Gruppen ändern, die sie nennt. Ab 7.6.0 gilt dasselbe für jede andere Rolle mit der [Option `admin`](../repositories/role-options.html): Im Folgenden steht die Rolle admin für sie alle. Ein Benutzer mit `showSettings`, aber ohne die Rolle admin kann ein lokales Konto, das die Rolle admin nennt (direkt oder über eine seiner Gruppen), weder ändern noch sperren, umgruppieren oder löschen, noch sein Passwort setzen oder seine API-Token widerrufen. Ebenso wenig kann er eine Gruppe, die die Rolle admin nennt, anlegen, umbenennen oder löschen oder einen Benutzer in eine solche aufnehmen. Dasselbe gilt für einen LDAP- oder SSO-Benutzer, der der Rolle admin zugeordnet ist: Ihn zu sperren, seine Sitzungen zu beenden, ihn zu vergessen und seine API-Token zu widerrufen, ist Sache eines Admins. Der Server beantwortet eine solche Anfrage mit `403`.
