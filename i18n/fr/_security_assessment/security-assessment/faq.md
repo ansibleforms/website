@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ de l'évaluation"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # FAQ de l'évaluation
@@ -66,7 +66,7 @@ Comment les problèmes sont trouvés, corrigés et annoncés :
 | Des vulnérabilités ont-elles été trouvées ? | Oui. Chacune de celles publiées est listée dans [Avis de sécurité](advisories.html), avec la version qui l'a corrigée. |
 | Comment en signaler une ? | En privé, via GitHub : voir [Signaler une vulnérabilité](reporting.html). |
 | Comment le code est-il vérifié ? | Analyse statique CodeQL et revue des dépendances sur chaque pull request, tests automatisés et mises à jour Dependabot. Voir [Développement sécurisé](development.html). |
-| Quelles versions reçoivent des correctifs de sécurité ? | 7.x et 6.5.x. Voir [Versions prises en charge](development.html#supported-versions). |
+| Quelles versions reçoivent des correctifs de sécurité ? | 7.x. Voir [Versions prises en charge](development.html#supported-versions). |
 | Comment apprendre la publication d'un nouvel avis ? | Suivez les alertes de sécurité du dépôt sur GitHub. Voir [Être informé des nouveaux avis](advisories.html#being-told-of-new-advisories). |
 | A-t-il fait l'objet d'un test d'intrusion ? | Aucun rapport de test d'intrusion tiers n'est publié. Le code est public : votre propre équipe ou votre testeur peut donc l'évaluer, et les découvertes sont signalées comme indiqué ci-dessus. |
 

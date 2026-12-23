@@ -2,7 +2,7 @@
 layout: default
 title: "Bezpieczne wytwarzanie"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # Bezpieczne wytwarzanie
@@ -67,7 +67,7 @@ Kod i jego zależności są sprawdzane ponownie po scaleniu:
 
 Wydanie jest budowane i publikowane wyłącznie przez GitHub Actions, nigdy z maszyny programisty:
 
-* Wydanie powstaje z `main` (lub `release/6.x`), z dziennikiem zmian zbudowanym z jego pull requestów.
+* Wydanie powstaje z `main`, z dziennikiem zmian zbudowanym z jego pull requestów.
 * Obrazy są budowane przez [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) i wypychane do GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, wraz z [obrazami środowiska wykonawczego](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Workflow i jego logi są publiczne, więc każdy może zobaczyć, co trafiło do obrazu.
 * Obrazy najnowszego wydania są co tydzień budowane od nowa, z tego samego kodu i obrazu bazowego, aby uwzględnić poprawki bezpieczeństwa Debiana.
 * Obrazy aplikacji i środowiska wykonawczego działają jako nieuprzywilejowany użytkownik `node` (uid 1000), nigdy jako root.
@@ -76,12 +76,11 @@ Wydanie jest budowane i publikowane wyłącznie przez GitHub Actions, nigdy z ma
 
 ## Wspierane wersje
 
-Poprawki bezpieczeństwa trafiają do najnowszego wydania każdej wspieranej linii:
+Poprawki bezpieczeństwa trafiają do najnowszego wydania wersji 7:
 
 | Wersja | Otrzymuje poprawki bezpieczeństwa |
 |---|---|
 | 7.x | Tak |
-| 6.5.x | Tak |
-| Starsze niż 6.5 | Nie: poprawką jest aktualizacja |
+| 6.x i starsze | Nie: poprawką jest aktualizacja |
 
 [Przewodnik aktualizacji](../upgrading/) opisuje przejście na nowsze wydanie, a [Aktualizacja do v7](../upgrade-7.html) przejście z 6.5.

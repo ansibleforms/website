@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ sulla valutazione"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # FAQ sulla valutazione
@@ -66,7 +66,7 @@ Come i problemi vengono trovati, corretti e annunciati:
 | Sono state trovate vulnerabilità? | Sì. Ognuna di quelle pubblicate è elencata in [Advisory di sicurezza](advisories.html), con la versione che l'ha corretta. |
 | Come ne segnaliamo una? | In privato, tramite GitHub: vedi [Segnalare una vulnerabilità](reporting.html). |
 | Come viene controllato il codice? | Analisi statica con CodeQL e revisione delle dipendenze su ogni pull request, test automatici, e aggiornamenti con Dependabot. Vedi [Sviluppo sicuro](development.html). |
-| Quali versioni ricevono correzioni di sicurezza? | 7.x e 6.5.x. Vedi [Versioni supportate](development.html#supported-versions). |
+| Quali versioni ricevono correzioni di sicurezza? | 7.x. Vedi [Versioni supportate](development.html#supported-versions). |
 | Come veniamo a sapere di un nuovo advisory? | Segui gli avvisi di sicurezza del repository su GitHub. Vedi [Essere avvisati dei nuovi advisory](advisories.html#being-told-of-new-advisories). |
 | È stato sottoposto a penetration test? | Non è pubblicato alcun report di penetration test di terze parti. Il codice è pubblico, quindi il tuo team o il tuo tester può valutarlo, e i risultati si segnalano come descritto sopra. |
 

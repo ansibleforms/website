@@ -2,7 +2,7 @@
 layout: default
 title: "Veilige ontwikkeling"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # Veilige ontwikkeling
@@ -67,7 +67,7 @@ De code en waarvan die afhangt, worden na het mergen opnieuw gecontroleerd:
 
 Een release wordt uitsluitend door GitHub Actions gebouwd en gepubliceerd, nooit vanaf de machine van een ontwikkelaar:
 
-* Een release wordt gemaakt vanaf `main` (of `release/6.x`), met een changelog die uit de pull requests wordt opgebouwd.
+* Een release wordt gemaakt vanaf `main`, met een changelog die uit de pull requests wordt opgebouwd.
 * De images worden gebouwd door de [Publish-workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) en gepusht naar de GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, met [de images van de uitvoeringsomgeving](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) ernaast. De workflow en zijn logs zijn openbaar, dus iedereen kan zien wat er in een image is gegaan.
 * De images van de nieuwste release worden elke week opnieuw gebouwd, uit dezelfde code en hetzelfde basisimage, om de beveiligingsfixes van Debian op te nemen.
 * De images van de applicatie en de uitvoeringsomgeving draaien als de niet-geprivilegieerde gebruiker `node` (uid 1000), nooit als root.
@@ -76,12 +76,11 @@ Een release wordt uitsluitend door GitHub Actions gebouwd en gepubliceerd, nooit
 
 ## Ondersteunde versies
 
-Beveiligingsoplossingen komen in de nieuwste release van elke ondersteunde lijn:
+Beveiligingsoplossingen komen in de nieuwste release van 7:
 
 | Versie | Krijgt beveiligingsoplossingen |
 |---|---|
 | 7.x | Ja |
-| 6.5.x | Ja |
-| Ouder dan 6.5 | Nee: upgraden is de oplossing |
+| 6.x en ouder | Nee: upgraden is de oplossing |
 
 De [upgradehandleiding](../upgrading/) behandelt de overstap naar een nieuwere release, en [Upgraden naar v7](../upgrade-7.html) de overstap vanaf 6.5.

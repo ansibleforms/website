@@ -2,7 +2,7 @@
 layout: default
 title: "PMF de l'avaluació"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # PMF de l'avaluació
@@ -66,7 +66,7 @@ Com es troben, es corregeixen i s'anuncien els problemes:
 | S'hi han trobat vulnerabilitats? | Sí. Totes les publicades apareixen a [Avisos de seguretat](advisories.html), amb la versió que les va corregir. |
 | Com en comuniquem una? | En privat, a través de GitHub: vegeu [Comunicar una vulnerabilitat](reporting.html). |
 | Com es comprova el codi? | Anàlisi estàtica amb CodeQL i revisió de dependències a cada pull request, proves automatitzades i actualitzacions de Dependabot. Vegeu [Desenvolupament segur](development.html). |
-| Quines versions reben correccions de seguretat? | 7.x i 6.5.x. Vegeu [Versions amb suport](development.html#supported-versions). |
+| Quines versions reben correccions de seguretat? | 7.x. Vegeu [Versions amb suport](development.html#supported-versions). |
 | Com ens assabentem d'un avís nou? | Seguint les alertes de seguretat del repositori a GitHub. Vegeu [Rebre avís dels nous avisos](advisories.html#being-told-of-new-advisories). |
 | S'hi ha fet una prova de penetració? | No hi ha publicat cap informe de prova de penetració de tercers. El codi és públic, de manera que el teu propi equip o auditor el pot avaluar, i les troballes es comuniquen com s'ha dit més amunt. |
 

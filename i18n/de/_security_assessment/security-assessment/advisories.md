@@ -2,7 +2,7 @@
 layout: default
 title: "Security Advisories"
 nav_order: 6
-translated_from: 3b3fa576a923a3d78bbd5e61785c4b4abd4b308a
+translated_from: f1ca71bef992d3b17539553a6329bef10efc870a
 ---
 
 # Security Advisories
@@ -65,7 +65,7 @@ Jedes Advisory auf GitHub nennt die Details: die Auswirkung, die Bedingungen, de
 
 ## Was das für Ihre Version bedeutet
 
-Ein Advisory nennt die betroffenen Versionen und die erste behobene Version. Die Behebung erscheint in den unterstützten Releases, [7.x und 6.5.x](development.html#supported-versions), ältere Releases werden nicht gepatcht: Die Lösung ist ein Upgrade.
+Ein Advisory nennt die betroffenen Versionen und die erste behobene Version. Die Behebung erscheint in den unterstützten Releases, [7.x](development.html#supported-versions), ältere Releases werden nicht gepatcht: Die Lösung ist ein Upgrade.
 
 Vergleichen Sie die Version einer Instanz (**Info** im Hilfemenü oder `GET /api/v2/version`) mit **Betroffen**.
 

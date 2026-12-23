@@ -2,7 +2,7 @@
 layout: default
 title: "评估常见问题"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # 评估常见问题
@@ -66,7 +66,7 @@ translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 | 是否发现过漏洞？ | 是的。每个已公布的漏洞都列在[安全公告](advisories.html)中，并附有修复它的版本。 |
 | 我们如何报告漏洞？ | 通过 GitHub 私下报告：参见[报告漏洞](reporting.html)。 |
 | 代码如何检查？ | 每个拉取请求都会经过 CodeQL 静态分析和依赖审查，此外还有自动化测试和 Dependabot 更新。参见[安全开发](development.html)。 |
-| 哪些版本会获得安全修复？ | 7.x 和 6.5.x。参见[受支持的版本](development.html#supported-versions)。 |
+| 哪些版本会获得安全修复？ | 7.x。参见[受支持的版本](development.html#supported-versions)。 |
 | 我们如何得知新公告？ | 在 GitHub 上关注该仓库的安全警报。参见[获取新公告的通知](advisories.html#being-told-of-new-advisories)。 |
 | 是否做过渗透测试？ | 没有公布第三方渗透测试报告。代码是公开的，因此您自己的团队或测试人员可以对其进行评估，发现的问题按上述方式报告。 |
 

@@ -65,7 +65,7 @@ How problems are found, fixed and announced:
 | Have vulnerabilities been found? | Yes. Every published one is listed in [Security advisories](advisories.html), with the version that fixed it. |
 | How do we report one? | Privately, through GitHub: see [Reporting a vulnerability](reporting.html). |
 | How is the code checked? | CodeQL static analysis and dependency review on every pull request, automated tests, and Dependabot updates. See [Secure development](development.html). |
-| Which versions get security fixes? | 7.x and 6.5.x. See [Supported versions](development.html#supported-versions). |
+| Which versions get security fixes? | 7.x. See [Supported versions](development.html#supported-versions). |
 | How do we hear of a new advisory? | Watch the repository's security alerts on GitHub. See [Being told of new advisories](advisories.html#being-told-of-new-advisories). |
 | Has it been penetration tested? | No third-party penetration test report is published. The code is public, so your own team or tester can assess it, and findings are reported as above. |
 

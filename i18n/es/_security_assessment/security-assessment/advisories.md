@@ -2,7 +2,7 @@
 layout: default
 title: "Avisos de seguridad"
 nav_order: 6
-translated_from: 3b3fa576a923a3d78bbd5e61785c4b4abd4b308a
+translated_from: f1ca71bef992d3b17539553a6329bef10efc870a
 ---
 
 # Avisos de seguridad
@@ -65,7 +65,7 @@ Cada aviso en GitHub da los detalles: el impacto, las condiciones, el vector CVS
 
 ## Qué significa para tu versión
 
-Un aviso indica las versiones afectadas y la primera versión corregida. La corrección llega a las versiones con soporte, [7.x y 6.5.x](development.html#supported-versions), y las versiones anteriores no se parchean: la corrección es actualizar.
+Un aviso indica las versiones afectadas y la primera versión corregida. La corrección llega a las versiones con soporte, [7.x](development.html#supported-versions), y las versiones anteriores no se parchean: la corrección es actualizar.
 
 Compara la versión de una instancia (**Acerca de** en el menú de ayuda, o `GET /api/v2/version`) con **Afectadas**.
 

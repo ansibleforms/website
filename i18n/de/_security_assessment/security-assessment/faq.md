@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ zur Bewertung"
 nav_order: 7
-translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
+translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
 ---
 
 # FAQ zur Bewertung
@@ -66,7 +66,7 @@ Wie Probleme gefunden, behoben und angekündigt werden:
 | Wurden Schwachstellen gefunden? | Ja. Jede veröffentlichte steht in [Security Advisories](advisories.html), mit der Version, die sie behoben hat. |
 | Wie melden wir eine? | Vertraulich, über GitHub: siehe [Eine Schwachstelle melden](reporting.html). |
 | Wie wird der Code geprüft? | Statische Analyse mit CodeQL und Dependency Review bei jedem Pull Request, automatisierte Tests und Updates durch Dependabot. Siehe [Sichere Entwicklung](development.html). |
-| Welche Versionen erhalten Sicherheitskorrekturen? | 7.x und 6.5.x. Siehe [Unterstützte Versionen](development.html#supported-versions). |
+| Welche Versionen erhalten Sicherheitskorrekturen? | 7.x. Siehe [Unterstützte Versionen](development.html#supported-versions). |
 | Wie erfahren wir von einem neuen Advisory? | Beobachten Sie die Security Alerts des Repositorys auf GitHub. Siehe [Über neue Advisories informiert werden](advisories.html#being-told-of-new-advisories). |
 | Wurde ein Penetrationstest durchgeführt? | Es ist kein Bericht eines externen Penetrationstests veröffentlicht. Der Code ist öffentlich, sodass Ihr eigenes Team oder Ihr Tester ihn bewerten kann, und Befunde werden wie oben gemeldet. |
 

@@ -2,7 +2,7 @@
 layout: default
 title: "Desenvolupament segur"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # Desenvolupament segur
@@ -67,7 +67,7 @@ El codi i allò de què depèn es tornen a comprovar després d'integrar-se:
 
 Una versió només la construeix i la publica GitHub Actions, mai la màquina d'un desenvolupador:
 
-* Una versió es crea a partir de `main` (o de `release/6.x`), amb un registre de canvis construït a partir de les seves pull requests.
+* Una versió es crea a partir de `main`, amb un registre de canvis construït a partir de les seves pull requests.
 * Les imatges les construeix el [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) i es publiquen al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, amb [les imatges de l'entorn d'execució](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) al costat. El workflow i els seus registres són públics, de manera que qualsevol pot veure què ha entrat en una imatge.
 * Les imatges de l'última versió es tornen a construir cada setmana, amb el mateix codi i la mateixa imatge base, per incorporar les correccions de seguretat de Debian.
 * Les imatges de l'aplicació i de l'entorn d'execució s'executen com l'usuari sense privilegis `node` (uid 1000), mai com a root.
@@ -76,12 +76,11 @@ Una versió només la construeix i la publica GitHub Actions, mai la màquina d'
 
 ## Versions amb suport
 
-Les correccions de seguretat van a la versió més recent de cada línia amb suport:
+Les correccions de seguretat van a la versió més recent de la 7:
 
 | Versió | Rep correccions de seguretat |
 |---|---|
 | 7.x | Sí |
-| 6.5.x | Sí |
-| Anterior a la 6.5 | No: la solució és actualitzar |
+| 6.x i anteriors | No: la solució és actualitzar |
 
 La [guia d'actualització](../upgrading/) explica com passar a una versió més nova, i [Actualitzar a la v7](../upgrade-7.html), el pas des de la 6.5.

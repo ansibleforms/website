@@ -2,7 +2,7 @@
 layout: default
 title: "Sviluppo sicuro"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # Sviluppo sicuro
@@ -67,7 +67,7 @@ Il codice e ciò da cui dipende vengono controllati di nuovo dopo l'integrazione
 
 Una release viene costruita e pubblicata solo da GitHub Actions, mai dal computer di uno sviluppatore:
 
-* Una release viene creata da `main` (o da `release/6.x`), con un changelog costruito dalle sue pull request.
+* Una release viene creata da `main`, con un changelog costruito dalle sue pull request.
 * Le immagini vengono costruite dal [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) e inviate al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, con accanto [le immagini dell'ambiente di esecuzione](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Il workflow e i suoi log sono pubblici, così chiunque può vedere cosa è entrato in un'immagine.
 * Le immagini dell'ultima release vengono ricostruite ogni settimana, dallo stesso codice e dalla stessa immagine base, per includere le correzioni di sicurezza di Debian.
 * Le immagini dell'applicazione e dell'ambiente di esecuzione girano con l'utente non privilegiato `node` (uid 1000), mai come root.
@@ -76,12 +76,11 @@ Una release viene costruita e pubblicata solo da GitHub Actions, mai dal compute
 
 ## Versioni supportate
 
-Le correzioni di sicurezza vanno nella release più recente di ogni linea supportata:
+Le correzioni di sicurezza vanno nella release più recente della 7:
 
 | Versione | Riceve correzioni di sicurezza |
 |---|---|
 | 7.x | Sì |
-| 6.5.x | Sì |
-| Precedenti alla 6.5 | No: la correzione è aggiornare |
+| 6.x e precedenti | No: la correzione è aggiornare |
 
 La [guida all'aggiornamento](../upgrading/) spiega come passare a una release più recente, e [Aggiornare alla v7](../upgrade-7.html) il passaggio dalla 6.5.

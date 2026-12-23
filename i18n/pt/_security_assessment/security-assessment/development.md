@@ -2,7 +2,7 @@
 layout: default
 title: "Desenvolvimento seguro"
 nav_order: 4
-translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
+translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
 ---
 
 # Desenvolvimento seguro
@@ -67,7 +67,7 @@ O código e aquilo de que depende são verificados de novo depois de integrados:
 
 Uma versão é construída e publicada apenas pelo GitHub Actions, nunca a partir da máquina de um programador:
 
-* Uma versão é criada a partir de `main` (ou de `release/6.x`), com um registo de alterações construído a partir dos seus pull requests.
+* Uma versão é criada a partir de `main`, com um registo de alterações construído a partir dos seus pull requests.
 * As imagens são construídas pelo [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) e enviadas para o GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, com [as imagens do ambiente de execução](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) ao lado. O workflow e os seus registos são públicos, pelo que qualquer pessoa pode ver o que entrou numa imagem.
 * As imagens da versão mais recente são compiladas de novo todas as semanas, a partir do mesmo código e da mesma imagem base, para incluir as correções de segurança do Debian.
 * As imagens da aplicação e do ambiente de execução correm como o utilizador sem privilégios `node` (uid 1000), nunca como root.
@@ -76,12 +76,11 @@ Uma versão é construída e publicada apenas pelo GitHub Actions, nunca a parti
 
 ## Versões suportadas
 
-As correções de segurança entram na versão mais recente de cada linha suportada:
+As correções de segurança entram na versão mais recente da 7:
 
 | Versão | Recebe correções de segurança |
 |---|---|
 | 7.x | Sim |
-| 6.5.x | Sim |
-| Anterior à 6.5 | Não: a correção é atualizar |
+| 6.x e anteriores | Não: a correção é atualizar |
 
 O [guia de atualização](../upgrading/) explica como passar para uma versão mais recente, e [Atualizar para a v7](../upgrade-7.html) a passagem a partir da 6.5.
