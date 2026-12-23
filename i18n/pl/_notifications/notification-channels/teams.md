@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Microsoft Teams
-parent: Kanały powiadomień
-nav_order: 2.5
-translated_from: 745271bd6fa254e117784569f7599d25c5d5011c
+title: "Microsoft Teams"
+parent: "Kanały"
+nav_order: 4
+translated_from: 2f925084e9927c555812bd909b3a3f6fd2caa024
 ---
 
 # Microsoft Teams

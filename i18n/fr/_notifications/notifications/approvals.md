@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Demandes d'approbation
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Demandes d'approbation"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Demandes d'approbation
@@ -94,7 +94,7 @@ Un lien ressemble à `https://af.example.com/jobs/42?decide=approve&round=89c3..
 
 ### Ce dont les liens ont besoin
 
-Les liens sont construits à partir de l'adresse de l'application elle-même, l'**URL racine publique** sous **Système > Général**, dans l'onglet **Serveur** (voir [Reverse proxy](../production/reverse-proxy.html)). Sans elle, les demandes n'ont pas de boutons.
+Les liens sont construits à partir de l'adresse de l'application elle-même, l'**URL racine publique** sous **Système > Général**, dans l'onglet **Serveur** (voir [Reverse proxy](../production/reverse-proxy.html)). Sans elle, aucun mail d'approbation n'est envoyé, et les demandes dans Teams, Telegram et Slack ne portent aucun lien. Seule une [app Slack](../notification-channels/slack.html#voting-from-slack) garde ses boutons Approuver et Rejeter, qui votent dans Slack.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: Benachrichtigungskanäle
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "Kanäle"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -30,6 +30,8 @@ Unter **Verbindungen > Benachrichtigungen**, **Benachrichtigungskanal hinzufüge
 - **Anmeldedaten**: das **Bearer-Token**, **api**-Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html), deren Passwort als `Authorization: Bearer <password>` gesendet wird. Leer lassen, wenn der Endpunkt kein Token braucht.
 - **Endpunkt**: die **Url**, an die die Anfrage geht, die **Methode**, standardmäßig `POST` oder `PUT`, und **TLS-Zertifikat prüfen**, standardmäßig ein. Schalten Sie die Prüfung nur für einen Endpunkt mit selbstsigniertem Zertifikat aus.
 - **Payload**: zusätzliche **Header** als JSON-Objekt, etwa `{ "X-Source": "ansibleforms" }`, und der **Payload**, die JSON-Vorlage des Bodys. Lassen Sie den Payload leer, um den unten gezeigten Standard zu senden.
+
+Der Endpunkt hat 10 Sekunden Zeit, mit einem Erfolgsstatus zu antworten; andernfalls sagt das Protokoll, warum es fehlgeschlagen ist, und die Anfrage wird nicht erneut gesendet.
 
 ---
 

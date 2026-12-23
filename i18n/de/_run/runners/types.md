@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Runner-Typen
-parent: Runner
+title: "Runner-Typen"
+parent: "Einen Runner verbinden"
 nav_order: 1
-translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
+translated_from: a51f0cf8caa776f4ccfff84e89d4aef90d0bd6fb
 ---
 
 # Runner-Typen
@@ -24,4 +24,4 @@ Der Schritt **Typ** bietet eine Auswahl pro Produkt, jede mit einem Hinweis; der
 | Rundeck | `https://rundeck.example.com` | Der Projektname | Das API-Token eines Benutzers |
 | Semaphore | `https://semaphore.example.com` | Die Projekt-ID, die Zahl in `/project/<id>` | Das API-Token eines Benutzers |
 
-Eine Adresse von AWX, AAP oder Ascender trägt ihren API-Pfad: `/api/v2` oder `/api/controller/v2` für AAP 2.5 und neuer. Ein AnsibleForms-Runner, als Typ `rte` gespeichert, ist der eigene von AnsibleForms: der [Runner](../rte/runner/), in Go geschrieben, der jeden Job in einem eigenen Container ausführt, oder der veraltete [Node-Runner](../rte/run.html), das AnsibleForms-Image, gestartet mit `AF_ROLE=rte`.
+Eine Adresse von AWX, AAP oder Ascender trägt ihren API-Pfad: `/api/v2` oder `/api/controller/v2` für AAP 2.5 und neuer. Ein [AnsibleForms-Runner](../rte/runner/) führt jeden Job in einem eigenen Container aus; der veraltete [Node-Runner](../rte/run.html), das AnsibleForms-Image, gestartet mit `AF_ROLE=rte`, führt sie alle in seinem eigenen aus.

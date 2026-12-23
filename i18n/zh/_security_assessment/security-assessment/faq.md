@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 评估常见问题
-nav_order: 6
-translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
+title: "评估常见问题"
+nav_order: 7
+translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 ---
 
 # 评估常见问题
@@ -36,7 +36,7 @@ translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 
 | 问题 | 回答 |
 |---|---|
-| 数据在传输中是否加密？ | 通过 [HTTPS](../security/https.html) 加密，由应用程序或您的反向代理提供，应用程序与其执行环境之间使用 `wss://` 。 |
+| 数据在传输中是否加密？ | 通过 [HTTPS](../security/https.html) 加密，由应用程序或您的反向代理提供，应用程序与其运行器之间使用 `wss://` 。 |
 | 数据在静态存储时是否加密？ | 应用程序用 AES-256 加密每一个存储的机密。作业及其输出按原样存储：请使用数据库自身的静态加密。参见[存储的机密](measures.html#stored-secrets)。 |
 | 密钥由谁持有？ | 由您持有： [`ENCRYPTION_SECRET`](../security/secrets.html) 由您设置，不包含在备份中，并且可以轮换。 |
 | 机密可以留在我们自己的 vault 中吗？ | 可以：作业需要时会读取 [HashiCorp Vault 和 CyberArk](../secret-stores/)。 |
@@ -49,10 +49,10 @@ translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 
 | 问题 | 回答 |
 |---|---|
-| 是否支持单点登录？ | 支持：LDAP / Active Directory、OpenID Connect 和 Entra ID。参见[认证](../authentication/)。 |
+| 是否支持单点登录？ | 支持：LDAP / Active Directory、OpenID Connect 和 Entra ID。参见[身份验证](../authentication/)。 |
 | 是否支持多因素认证？ | 通过单点登录支持：适用您的身份提供商的 MFA。本地账户本身没有 MFA。 |
 | 权限如何管理？ | 通过映射到组的角色管理，服务器会在每个请求上检查。参见[权限](measures.html#permissions)。 |
-| 是否有审计日志？ | 有：记录每项变更和每次被拒绝的尝试，默认保留 365 天，并可转发到 syslog。参见[审计跟踪](measures.html#audit-trail)。 |
+| 是否有审计日志？ | 有：记录每项变更和每次被拒绝的尝试，默认保留 365 天，并可转发到 syslog。参见[审计记录](measures.html#audit-trail)。 |
 | 是否有默认密码？ | 第一个管理员账户有一个公开的默认密码，必须在首次登录时修改。参见[管理员账户](../security/hardening.html#the-admin-account)。 |
 
 ---
@@ -82,5 +82,5 @@ translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 | 容器是否以 root 运行？ | 不是：以非特权用户 `node` 运行。 |
 | 镜像是否签名？ | 尚未签名。请按摘要（ `@sha256:...` ）拉取镜像，以确保运行的是您审查过的镜像。 |
 | 是否有 SBOM？ | 目前尚未随镜像发布 SBOM。Trivy 或 Syft 之类的扫描工具可以根据镜像生成一份。 |
-| 镜像是否经过漏洞扫描？ | 发布流水线中没有扫描。其基础镜像通过摘要固定，并由 Dependabot 保持更新；请在您自己的镜像仓库中扫描镜像，以执行您自己的策略。 |
+| 镜像是否经过漏洞扫描？ | 发布流水线中没有扫描。其基础镜像通过摘要固定，并由 Dependabot 保持更新，最新版本每周都会重新构建以纳入 Debian 的安全修复；请在您自己的镜像仓库中扫描镜像，以执行您自己的策略。 |
 | 它采用什么许可证？ | GPL-3.0，开源，不提供任何担保。 |

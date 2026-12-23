@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Goedkeuringsverzoeken
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Goedkeuringsverzoeken"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Goedkeuringsverzoeken
@@ -94,7 +94,7 @@ Een link ziet eruit als `https://af.example.com/jobs/42?decide=approve&round=89c
 
 ### Wat de links nodig hebben
 
-De links worden opgebouwd uit het eigen adres van de app, de **Publieke root URL** onder **Systeem > Algemeen**, op het tabblad **Server** (zie [Achter een reverse proxy](../production/reverse-proxy.html)). Zonder dat adres hebben de verzoeken geen knoppen.
+De links worden opgebouwd uit het eigen adres van de app, de **Publieke root URL** onder **Systeem > Algemeen**, op het tabblad **Server** (zie [Achter een reverse proxy](../production/reverse-proxy.html)). Zonder dat adres wordt geen goedkeuringsmail verstuurd en hebben de verzoeken in Teams, Telegram en Slack geen links. Alleen een [Slack-app](../notification-channels/slack.html#voting-from-slack) behoudt zijn Goedkeuren en Afwijzen, die in Slack stemmen.
 
 ---
 

@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Wyrażenia
-nav_order: 1
+title: "Wyrażenia"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # Wyrażenia
@@ -41,7 +41,7 @@ Wyrażenia JavaScript są obliczane albo **po stronie serwera** (domyślnie), al
 
 Ponieważ wyrażenia są obliczane funkcją JavaScript `eval`, wstrzyknięcie kodu jest potencjalnym zagrożeniem:
 
-- **Wyrażenia po stronie serwera** najpierw przechodzą przez sanitizer: każde wywołanie musi być funkcją `fn.` lub `fnc.`, a wiele wierszy, `;`, literały szablonowe, `process.env` i sposoby wyjścia z `eval` (`import`, `require`, `constructor`, ...) są odrzucane.
+- **Wyrażenia po stronie serwera** najpierw przechodzą przez sanitizer: każde wywołanie musi być funkcją `fn.` lub `fnc.`, a `;`, literały szablonowe, `process.env` i sposoby wyjścia z `eval` (`import`, `require`, `constructor`, ...) są odrzucane. Od wersji 7.0.0 przeglądarka wysyła tylko wartości: samo wyrażenie serwer bierze z formularza.
 - **Wyrażenia po stronie klienta** są obliczane w piaskownicy przeglądarki i można je uznać za bezpieczne.
 
 To, jak restrykcyjny jest sanitizer, zależy od [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
@@ -54,6 +54,8 @@ To, jak restrykcyjny jest sanitizer, zależy od [`EXPRESSION_SANITIZER`](../cust
 | `legacy` | zasady z wersji 6.2.1, które pozwalały każdemu uwierzytelnionemu użytkownikowi uruchamiać kod na serwerze; tylko na czas aktualizacji i tylko w rzeczywistym środowisku (nie ze strony ustawień) |
 
 Pusta lub nieznana wartość oznacza `strict`. Zmiana obowiązuje od następnego wyrażenia, bez restartu.
+
+Wyrażenie może zajmować w YAML kilka wierszy. Przed wykonaniem podziały wierszy są usuwane, więc komentarz `//` wykomentowałby całą resztę: użyj `/* */` albo zrezygnuj z komentarzy.
 
 ---
 

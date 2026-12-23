@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Relanzar
-parent: Validación del lanzamiento
+title: "Relanzar"
+parent: "Validación del lanzamiento"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # Relanzar
@@ -34,6 +34,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -d '{ "values": { "vm_size": "large" } }'
 ```
 
+Desde la 7.4.0 un [asistente](../forms/wizard.html) toma sus cambios por paso, como `{ "values": { "network": { "vlan": "120" } } }`. Un paso que se omitió y recibe cambios deja de estar omitido.
+
 ---
 
 ## Cómo se comprueba cada uno
@@ -49,7 +51,7 @@ Una excepción con `enforce`: un trabajo lanzado por una programación de nivel 
 
 Un relanzamiento comprobado (consulta [Registrar e imponer](log-and-enforce.html)) inicia un trabajo nuevo a nombre de quien llama.
 
-Desde 7.7.0 un relanzamiento [en los hosts fallidos](../jobs/actions.html#relaunch-on-the-failed-hosts) o [desde el nodo fallido](../jobs/actions.html#relaunch-from-the-failed-node) se comprueba según su tipo, tal como se ejecutó o con cambios. El servidor añade los hosts, o los nodos que conservar, después de la comprobación.
+Desde la 7.7.0 un relanzamiento [en los hosts fallidos](../jobs/actions.html#relaunch-on-the-failed-hosts) o [desde el nodo fallido](../jobs/actions.html#relaunch-from-the-failed-node) se comprueba según su tipo, tal como se ejecutó o con cambios. El servidor añade los hosts, o los nodos que conservar, después de la comprobación.
 
 ---
 

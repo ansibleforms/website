@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Symbole zastępcze
-parent: Wyrażenia
-nav_order: 0.5
-translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
+title: "Symbole zastępcze"
+parent: "Wyrażenia"
+nav_order: 1
+translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
 ---
 
 # Symbole zastępcze
@@ -21,7 +21,7 @@ Odwołanie do innego pola, stałej lub bieżącego użytkownika przez `$(...)`
 
 Symbol zastępczy to odwołanie zapisane jako `$(reference)`. Zanim tekst, który go zawiera, zostanie użyty, symbol jest zastępowany wartością.
 
-Symbole zastępcze działają we właściwościach pola `expression`, `query` i `default` (obliczanej przy `evalDefault`), a także w `label`, `help` i `placeholder`. Pole, które zawiera symbol zastępczy, zależy od pola, które ten symbol wskazuje: czeka, aż tamto pole będzie miało wartość, i jest obliczane ponownie przy każdej zmianie tej wartości. W ten sposób buduje się kaskadowe listy rozwijane.
+Symbole zastępcze działają we właściwościach pola `expression`, `query` i `default` (z `evalDefault` lub bez), w jego ograniczeniach (takich jak `minValue` lub `maxLength`), a także w `label`, `help` i `placeholder`. Pole, którego `expression`, `query` lub `default` zawiera symbol zastępczy, zależy od pola, które ten symbol wskazuje: czeka, aż tamto pole będzie miało wartość, i jest obliczane ponownie przy każdej zmianie tej wartości. W ten sposób buduje się kaskadowe listy rozwijane.
 
 ```yaml
 - name: city
@@ -53,7 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Dzięki `__repository__` formularz czyta plik trzymany w swoim repozytorium bez podawania repozytorium ani jego folderu. Jego [podformularze](../forms/subform.html) (wiersze listy, kroki wizarda) czytają wartość formularza, a formularz spoza repozytoriów (z lokalnego folderu formularzy) czyta puste `name` i `path`. Wyrażenie po stronie serwera bierze ją z formularza wczytanego przez serwer, nigdy z przeglądarki. `__user__` i `__repository__` są zarezerwowane: żadne pole formularza nie może mieć takiej nazwy.
+Dzięki `__repository__` formularz czyta plik trzymany w swoim repozytorium bez podawania repozytorium ani jego folderu. Jego [podformularze](../forms/subform.html) (wiersze listy, kroki kreatora) czytają wartość formularza, a formularz spoza repozytoriów (z lokalnego folderu formularzy) czyta puste `name` i `path`. Wyrażenie po stronie serwera bierze ją z formularza wczytanego przez serwer, nigdy z przeglądarki. Nie nadawaj żadnemu polu jednej z zarezerwowanych nazw `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` ani `__ansibleforms__`: formularz przed tym ostrzega.
 
 ---
 
@@ -68,7 +68,9 @@ Notacja kropkowa i indeksowa odczytuje część wartości, o ile ścieżka zawie
 | `$(field.col)` | polu enum z rekordami | tę kolumnę wybranego rekordu |
 | `$(field)` | polu enum z `multiple: true` | wybraną kolumnę każdego zaznaczonego rekordu, jako tablicę |
 | `$(field)` | wyrażeniu, liście lub stałej | całą wartość (lista daje swoje wiersze) |
-| `$(field.a.b)`, `$(f[0].x)` | wyrażeniu, liście lub stałej | tę część obiektu lub tablicy |
+| `$(field.a.b)`, `$(f[0].x)` | wyrażenie lub stała | tę część obiektu lub tablicy |
+
+Ścieżka przy polu `list` jest ignorowana, `$(mylist[0].name)` daje wszystkie jego wiersze: w wyrażeniu napisz `$(mylist)[0].name`.
 
 Ustawienie `placeholderColumn: "*"` w polu enum sprawia, że `$(field)` daje cały wybrany rekord zamiast jednej kolumny.
 

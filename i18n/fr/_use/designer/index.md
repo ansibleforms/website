@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Concepteur
-nav_order: 1
+title: "Concepteur"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
+translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
 ---
 
 # Concepteur
@@ -21,7 +21,7 @@ Modifier des formulaires, des playbooks, des inventaires et des workflows dans l
 
 Pour les auteurs de formulaires : les sections du concepteur, et ce que montre chacun de leurs onglets.
 
-Le concepteur nécessite l'[option de rôle](../repositories/roles.html#role-options) `showDesigner`. Il modifie un élément à la fois, un formulaire, un playbook ou un fichier de workflow, avec ses sections dans le menu de gauche. Chaque type de fichier nécessite aussi sa propre option, toutes activées par défaut : `allowPlaybookDesign` pour les **Playbooks**, `allowWorkflowDesign` pour les **Workflows**, `allowInventoryDesign` pour les **Inventaires** et `allowVarsFileDesign` pour les **Fichiers de variables**. Sans elle, sa section est en lecture seule et le serveur refuse d'enregistrer, créer, supprimer ou pousser ses fichiers ; les formulaires et les workflows peuvent toujours les choisir. Les sections **Formulaires**, **Catégories** et **Constantes** nécessitent de la même façon `allowFormDesign` : sans elle, elles sont en lecture seule, et le serveur refuse de les enregistrer, de les tirer ou de les pousser. Une seule personne modifie à la fois : voir [Le verrou du concepteur](lock.html). Un rôle peut aussi masquer les formulaires, playbooks et workflows des autres équipes : voir [Concepteurs limités](#limited-designers).
+Le concepteur nécessite l'[option de rôle](../repositories/role-options.html) `showDesigner`. Il modifie un élément à la fois, un formulaire, un playbook ou un fichier de workflow, avec ses sections dans le menu de gauche. Chaque type de fichier nécessite aussi sa propre option, toutes activées par défaut : `allowPlaybookDesign` pour les **Playbooks**, `allowWorkflowDesign` pour les **Workflows**, `allowInventoryDesign` pour les **Inventaires**, `allowVarsFileDesign` pour les **Fichiers de variables** et `allowRteDesign` pour les **Environnements d'exécution** (en construire un nécessite `allowRteBuild`, réservée aux admins sauf si un rôle la donne). Sans elle, sa section est en lecture seule et le serveur refuse d'enregistrer, créer, supprimer ou pousser ses fichiers ; les formulaires et les workflows peuvent toujours les choisir. Les sections **Formulaires**, **Catégories** et **Constantes** nécessitent de la même façon `allowFormDesign` : sans elle, elles sont en lecture seule, et le serveur refuse de les enregistrer, de les tirer ou de les pousser. Un rôle peut aussi masquer les formulaires, playbooks et workflows des autres équipes : voir [Concepteurs limités](#limited-designers). Une seule personne modifie à la fois : voir [Le verrou du concepteur](lock.html).
 
 ---
 
@@ -40,7 +40,7 @@ Chaque section modifie un type de fichier, conservé localement ou dans un [dép
 | **Workflows** | Les fichiers de [workflow](../workflows/) |
 | **Environnements d'exécution** | Les [environnements d'exécution](../rte/designer.html#build-it-in-the-designer) qu'un builder construit, depuis la 7.9.0 |
 
-Chaque section liste ses fichiers dans un explorateur de fichiers à côté de son éditeur et ouvre le premier ; une section qui n'a pas encore de fichiers l'indique.
+Chaque section liste ses fichiers dans un explorateur de fichiers à côté de son éditeur et ouvre le premier ; une section qui n'a pas encore de fichiers l'indique. Depuis la 7.10.0, le menu de gauche compte les éléments de chaque section tant que le concepteur est activé.
 
 ---
 
@@ -53,9 +53,10 @@ Depuis la 7.9.0, l'explorateur de fichiers de chaque section fonctionne de la m�
 | **>** | Replie l'explorateur pour laisser la place à l'éditeur ; le même bouton le ramène |
 | **Tout réduire** | Replie tous les dossiers, et les déplie tous de nouveau une fois qu'ils sont tous repliés |
 | **Rechercher** | La loupe ouvre une zone qui filtre les fichiers par nom |
-| **Nouveau dossier**, **Nouveau fichier** | Un dossier ou un fichier au chemin que vous saisissez. Dans Formulaires, Catégories, Constantes, Playbooks, Fichiers de variables et Workflows ; dans Playbooks et Workflows avec plusieurs emplacements (fichiers locaux, dépôts), la boîte de dialogue demande aussi où il va |
+| **Nouveau dossier**, **Nouveau fichier** | Un dossier ou un fichier au chemin que vous saisissez ; dans les Inventaires, à l'intérieur de l'inventaire sélectionné, dans les Environnements d'exécution, une nouvelle définition. Dans les sections de fichiers qui ont plusieurs emplacements (fichiers locaux, dépôts), la boîte de dialogue demande aussi où il va |
+| **Nouvel inventaire** | Dans les Inventaires seulement : un nouvel [inventaire local](#local-inventories) |
 
-Le fichier cliqué est celui que l'éditeur ouvre, et un fichier se supprime avec la croix rouge **×** de sa ligne, après une question qui le nomme. Un dossier est conservé une fois qu'un fichier y est enregistré. Un nouveau fichier apparaît aussitôt dans l'explorateur et s'écrit avec **Enregistrer** ; sa **×** rouge ou **Revenir** l'abandonne. L'enregistrement d'un fichier modifié entre-temps, dans un autre onglet ou par un pull, est refusé : rechargez-le d'abord. Les Inventaires listent chaque inventaire avec ses fichiers `group_vars` et `host_vars`, et les Environnements d'exécution chaque définition, avec **Nouvel environnement d'exécution** dans l'en-tête.
+Le fichier cliqué est celui que l'éditeur ouvre, et un fichier se supprime avec la croix rouge **×** de sa ligne, après une question qui le nomme. Un dossier est conservé une fois qu'un fichier y est enregistré. Un nouveau fichier apparaît immédiatement dans l'explorateur et s'écrit avec **Enregistrer** ; sa **×** rouge ou **Revenir** l'abandonne. Dans les Formulaires, Catégories et Constantes, un fichier supprimé part avec le prochain **Enregistrer** ; dans les autres sections, il est supprimé immédiatement. L'enregistrement d'un fichier modifié entre-temps, dans un autre onglet ou par un pull, est refusé : rechargez-le d'abord. Les Inventaires listent chaque inventaire avec ses fichiers `group_vars` et `host_vars`, et les Environnements d'exécution chaque définition. Dans les Formulaires, un clic droit sur un dossier, un fichier ou un formulaire ouvre un menu pour le renommer, le dupliquer, le déplacer, le télécharger ou le supprimer, selon ce qui s'applique ; un formulaire peut aussi être glissé vers un autre fichier.
 
 La zone de recherche de la ligne de titre trouve un texte dans le YAML ouvert : elle marque chaque endroit où il apparaît. Elle fonctionne dans l'onglet **YAML**, une fois que le verrou du concepteur est à vous.
 
@@ -67,7 +68,7 @@ Chaque section a les trois mêmes onglets, tous sur le même YAML : une modifica
 
 - **YAML** est le fichier tel qu'il est écrit.
 - **Visuel** le modifie avec des champs. Seules les clés touchées par une modification changent : les commentaires et le reste restent tels qu'ils sont écrits.
-- **Aperçu** montre ce qu'il fait, et ne modifie rien.
+- **Aperçu** montre ce qu'il fait, et ne modifie rien. Dans les Environnements d'exécution, il s'appelle **Fichiers**.
 
 Ce que montrent les onglets Visuel et Aperçu, section par section :
 
@@ -80,6 +81,7 @@ Ce que montrent les onglets Visuel et Aperçu, section par section :
 | **Playbooks** | Les plays : le nom, les hosts, **Become**, **Collecter les facts** et les rôles de chaque play, et ses tâches, chacune avec son module et ses arguments | Le plan du playbook : ses plays, avec leurs hosts, rôles et tâches, et les playbooks qu'il importe |
 | **Inventaires** | Les groupes, leurs groupes enfants, leurs hôtes, et les variables que chacun définit | L'inventaire sous forme d'arbre, avec ses `group_vars` et `host_vars` |
 | **Workflows** | Le graphe du workflow, pour le [modifier](../workflows/designer.html) | Une [exécution à blanc](../workflows/designer.html#trying-it-out) : cliquez sur un nœud pour le faire échouer |
+| **Environnements d'exécution** | Les champs de la définition : image de base, versions, collections, paquets, registre et clé de signature | **Fichiers** : le Dockerfile à partir duquel il est construit, et les fichiers qu'il copie |
 
 Quand le YAML ne peut pas être lu, les onglets Visuel et Aperçu en indiquent la raison, avec **Voir en YAML** pour ouvrir le YAML à la ligne concernée.
 
@@ -97,11 +99,23 @@ Depuis la 7.9.0, chaque section a la même barre d'outils : la même action a la
 | **Enregistrer** | Écrit les modifications ; **Enregistrer (local)** dans une section avec un dépôt |
 | **Pousser** | Committe et pousse le dépôt, en orange tant que des modifications enregistrées l'attendent. Un contenu qui n'est encore dans aucun dépôt demande où il va, voir [Pousser un contenu local](../repositories/designer.html#pushing-local-content) |
 | **Restaurer** | Remet une version antérieure, voir [Restaurer une version antérieure](#restore-an-earlier-version) |
-| **Ajouter** | Dans l'onglet Visuel : un champ, une catégorie, une constante, ou une variable du fichier de variables ouvert |
+| **Construire** | Dans les Environnements d'exécution : construit celui qui est ouvert sur un [builder](../rte/designer.html#build-it-in-the-designer), en orange tant qu'il a changé depuis sa dernière construction réussie |
+| **Ajouter** | Dans l'onglet Visuel : un champ, une catégorie, une constante, ou une variable du fichier de variables ouvert. Les Catégories et Constantes l'ont aussi dans l'onglet YAML, avec **Modifier** pour les modifier toutes dans une boîte de dialogue |
 | **Recharger** | Un dans chaque section. Formulaires, Catégories et Constantes font d'abord un pull de leurs dépôts quand il y en a (**Charger (dépôt)**), sinon sont relus ; les autres sections relisent leurs fichiers |
+| **Modifications depuis la dernière sauvegarde** | Ce que changent les modifications, ligne par ligne |
+| **Télécharger YAML** | Le YAML ouvert, sous forme de fichier |
 | **Revenir** | Au fichier tel qu'il a été enregistré en dernier |
 
-L'onglet YAML ajoute les boutons de l'éditeur de texte dans chaque section, Environnements d'exécution compris : annuler, rétablir, couper, copier, coller, formater, chercher et remplacer, les modifications depuis le dernier enregistrement, et **Télécharger YAML**.
+L'onglet YAML ajoute les boutons de l'éditeur de texte dans chaque section : annuler, rétablir, couper, copier, coller, mettre en forme, et rechercher et remplacer. Dans les Environnements d'exécution, il ajoute aussi des boutons qui définissent l'architecture, les versions, les collections, les paquets, le registre et la clé de signature.
+
+Les Formulaires ajoutent des boutons pour le formulaire ouvert. Pour un sous-formulaire, seuls les paramètres, les propriétés des champs et les constantes fonctionnent :
+
+| Bouton | Ce qu'il fait |
+|---|---|
+| **Paramètres du formulaire**, **Propriétés des champs** | Ouvrent l'onglet **Visuel** |
+| **Choisir une icône**, **Choisir un arrière-plan**, **Image du formulaire** | L'aspect de sa tuile sur la page Formulaires |
+| **Attribuer des catégories**, **Attribuer des rôles** | Où il est listé, et qui peut l'utiliser |
+| **Insérer une constante** | Place la référence d'une constante à la position du curseur |
 
 ---
 
@@ -120,7 +134,7 @@ Depuis la 7.9.0, chaque section a un bouton **Importer**, grisé tant que la sec
 
 ## Restaurer une version antérieure
 
-Depuis la 7.9.0, chaque section peut remettre une version antérieure de ce qui est ouvert, dans une seule boîte de dialogue.
+Depuis la 7.9.0, chaque section peut remettre une version antérieure de ce qui est ouvert.
 
 | Section | Les versions listées |
 |---|---|
@@ -128,7 +142,7 @@ Depuis la 7.9.0, chaque section peut remettre une version antérieure de ce qui 
 | **Environnements d'exécution** | L'historique git du fichier qui contient la définition, chaque version montrant l'entrée de cette définition |
 | **Formulaires**, **Catégories**, **Constantes** | Les sauvegardes de la configuration, comme avant (seulement sans dépôt de formulaires, ou avec la configuration en base de données) |
 
-**Restaurer une version antérieure** liste les versions, la plus récente d'abord. Une version choisie montre en quoi elle diffère du texte ouvert, sous **Ce que Restaurer change** ; **Restaurer** la met dans l'éditeur, non enregistrée, si bien qu'**Enregistrer** la garde et **Revenir** l'abandonne. Une version du fichier d'un environnement d'exécution sans son entrée montre le fichier entier, et ne peut pas être restaurée. Les instantanés locaux sont gardés dans un dossier caché de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+Les Formulaires, Catégories et Constantes restaurent une sauvegarde entière d'un coup, avec **Faire une sauvegarde avant la restauration** pour garder ce qui s'y trouve maintenant. Dans les autres sections, **Restaurer une version antérieure** liste les versions, la plus récente d'abord. Une version choisie montre en quoi elle diffère du texte ouvert, sous **Ce que Restaurer change** ; **Restaurer** la met dans l'éditeur, non enregistrée, si bien qu'**Enregistrer** la garde et **Revenir** l'abandonne. Une version du fichier d'un environnement d'exécution sans son entrée montre le fichier entier, et ne peut pas être restaurée. Les instantanés locaux sont gardés dans un dossier caché de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -136,7 +150,7 @@ Depuis la 7.9.0, chaque section peut remettre une version antérieure de ce qui 
 
 Depuis la 7.9.0, **Nouvel inventaire** crée l'inventaire d'abord dans le dossier des inventaires locaux, si bien qu'aucun dépôt n'est nécessaire pour en commencer un. Il demande d'abord le nom de l'inventaire, vérifié pendant la saisie : lettres, chiffres, points, tirets et tirets bas, et aucun inventaire de ce nom pour l'instant. L'inventaire est alors un dossier de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) avec son `inventory.yaml` et son `group_vars/all.yaml`, et un formulaire le nomme avec `inventory:` comme n'importe quel autre.
 
-Son bouton **Pousser**, orange une fois qu'il est enregistré, l'enregistre dans git : chaque dépôt d'inventaires est un inventaire, il va donc toujours dans un nouveau dépôt. La boîte de dialogue **Nouveau** des dépôts s'ouvre, nommée d'après l'inventaire et avec l'usage **Inventaires** coché ; une fois le dépôt cloné, l'inventaire y est déplacé et poussé. Cela demande `allowInventoryDesign` et l'accès à **Paramètres > Dépôts**.
+Son bouton **Pousser**, orange une fois qu'il est enregistré, l'enregistre dans git : chaque dépôt d'inventaires est un inventaire, il va donc toujours dans un nouveau dépôt. Le **Nouveau dépôt** de sa boîte de dialogue ouvre la boîte **Nouveau** des dépôts, nommée d'après l'inventaire et avec l'usage **Inventaires** coché ; une fois le dépôt cloné, l'inventaire y est déplacé et poussé. Cela demande `allowInventoryDesign` et l'accès à **Paramètres > Connexions > Dépôts**.
 
 ---
 

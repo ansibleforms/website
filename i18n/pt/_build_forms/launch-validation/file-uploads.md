@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Carregamento de ficheiros
-parent: Validação no lançamento
+title: "Carregamento de ficheiros"
+parent: "Validação no lançamento"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # Carregamento de ficheiros
@@ -27,6 +27,8 @@ Um ficheiro é carregado antes de o formulário ser lançado, em dois passos:
 
 1. O navegador carrega o ficheiro com `POST /api/v2/job/upload`. O servidor guarda-o em `UPLOAD_PATH`.
 2. O pedido de lançamento descreve esse carregamento na sua parte `files`.
+
+O carregamento precisa da [opção de função](../repositories/role-options.html) `allowFileUploads`, ligada a menos que uma função a desligue.
 
 A validação no lançamento compara depois a descrição com o disco:
 

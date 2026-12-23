@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Approval Points
-parent: "Form types"
-nav_order: 8
+title: Approval points
+parent: Form files
+nav_order: 6
 ---
 
 # Approval Points
@@ -31,7 +31,7 @@ An approval point pauses the job at its place in the form until an approver answ
 
 ## Approving your own job
 
-From 7.3.0 the user who launched a job cannot approve it, even with one of the approval's roles, so it takes a second person; an admin can always approve, their own jobs too. The launcher can still reject (withdraw) their own job. Set `allowSelf: true` when they may approve it too, for example in a test form:
+From 7.3.0 the user who launched a job cannot approve it, even with one of the approval's roles, so it takes a second person; an admin can always approve, their own jobs too. A launcher who is one of its approvers can still reject their own job, to withdraw it. Set `allowSelf: true` when they may approve it too, for example in a test form:
 
 ```yaml
 approval:
@@ -46,7 +46,7 @@ approval:
 
 ## Approvers and stages
 
-From 7.12.0 an approval names its approvers by `roles`, local `groups` (`local/<group>`) and `users` (`<type>/<username>`, a bare name being local), any of the three. With `stages`, the approval runs in order: each stage has its own approvers, `required`, `timeout` and `onTimeout`, and an optional `title`. The next stage starts when one is approved; a reject at any stage ends the job. A team lead, then 2 of 3 DBAs:
+From 7.12.0 an approval names its approvers by `roles`, `groups` (`<type>/<group>`) and `users` (`<type>/<username>`), any of the three. The type is `local`, `ldap`, `entraid` or `oidc`, and a bare name is local. An approval that names none waits for an admin. With `stages`, the approval runs in order: each stage has its own approvers, `required`, `timeout` and `onTimeout`, and optionally a `title`, `notifications` and `channels` of its own. The next stage starts when one is approved; a reject at any stage ends the job. A team lead, then 2 of 3 DBAs:
 
 ```yaml
 approval:
@@ -64,9 +64,89 @@ approval:
       onTimeout: reject
 ```
 
-Someone who approved one stage cannot approve a later one, so each stage takes another person; set `allowSameApprover: true` to let them. The job page shows the stages in a chain, with the votes of the stage running and who still has to decide. A form with a single approval and no `stages` works as before, as one stage.
+Someone who approved one stage cannot approve a later one, so each stage takes another person; set `allowSameApprover: true` to let them. An admin always can. The job page shows the stages in a chain, with the votes of the stage running and who still has to decide. A form with a single approval and no `stages` works as before, as one stage.
 
 In the designer, the **Ask for approval** section of a form's **Visual** tab edits the stages: **Add stage** adds one, and each has its title, roles, groups, users, quorum and timeout.
+
+---
+
+## Several approvers
+
+From 7.12.0 `required` says how many different people must approve before the job runs, 1 by default. Here two of the DBAs must agree:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  required: 2
+```
+
+- The job keeps waiting until then, and its output counts the votes: `approved by alice, 1 of 2`.
+- Each person votes once. A delegate's vote counts for the person they stand in for.
+- One reject refuses it, however many approved before.
+- An admin counts as one approver.
+- A `required` above the number of `users`, with no roles nor groups, is refused when the form is saved: it could never pass.
+
+With `stages`, each stage has a `required` of its own.
+
+---
+
+## A time limit
+
+From 7.12.0 `timeout` says how many seconds the job waits for its approval, and `onTimeout` what happens then: `reject`, the default, or `approve`. This one is rejected after a day:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  timeout: 86400
+  onTimeout: reject
+```
+
+- Without a `timeout`, or with `0`, the job waits until someone decides.
+- With `required` above 1, `onTimeout` decides however many approved by then.
+- With `stages`, each stage has its own; one approved by its timeout starts the next stage.
+- The job's output says so, `expired after 86400 seconds` or `automatically approved after 86400 seconds`. It is not a vote.
+- A [notification](../notifications/jobs.html) with `onEvent: [timeout]` tells you about it.
+
+The **End expired approvals** [system task](../jobs/system-tasks.html) checks this every minute.
+
+---
+
+## Who voted
+
+From 7.12.0 every vote is kept: who approved or rejected, when, for whom, and an optional comment. The job's page shows them under **Votes**, and they stay after the job is cleaned up. See [Who voted](../profile/approvals/answering.html#who-voted).
+
+---
+
+## In a workflow
+
+A [workflow](../workflows/running.html#approvals) asks for an approval at its approval nodes, with the approvers, stages and channels of its form's `approval`. A node can set its own quorum and time limit.
+
+---
+
+## Asking in Slack, Teams, Telegram or by mail
+
+An approval sends its request to the mail addresses in `notifications` and to the [notification channels](../notification-channels.html) in `channels`:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  notifications:
+    - dba-team@example.com
+  channels:
+    - dba-slack
+    - dba-teams
+```
+
+From 7.12.0 the message has **Approve** and **Reject**. They vote in Slack itself when the channel uses a [Slack app](../notification-channels/slack.html#voting-from-slack), and open the job's review in AnsibleForms from a Slack webhook, Microsoft Teams, Telegram and mail. See [Approval requests](../notifications/approvals.html).
 
 ---
 

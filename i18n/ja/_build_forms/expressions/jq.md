@@ -1,9 +1,9 @@
 ---
 layout: default
-title: jq クエリ
-parent: 式
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "jq クエリ"
+parent: "式"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # jq クエリ
@@ -38,8 +38,8 @@ fn.fnJq($(settings),'.mapping | keys')
 
 ## 組み込みの jq 関数
 
-データを取得する関数はすべて、データオブジェクトや配列を操作するための言語である JSON クエリ (jq) を受け付けます。  
-データを操作するときには、バイトを KB、MB、GB に変換したり、数値を丸めたりする必要がある場合があります。  
+REST、ファイル、認証情報、データベースクエリ、SSH の関数は JSON クエリ (jq) を受け付け、オブジェクトや配列の形を変えられます。
+データを操作するときには、バイトを KB、MB、GB に変換したり、数値を丸めたりする必要がある場合があります。
 そのために、AnsibleForms にはいくつかのカスタム jq 関数が用意されています。
 
 - **fn2KB**: バイトを KB に変換
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+独自の jq 関数を追加することもできます。 [独自の関数](remote.html#your-own-functions) を参照してください。フィールドのプロパティ `jq` が形を変えるのは `query` の結果だけです。 `expression` を持つフィールドでは、代わりに jq を関数に渡します。

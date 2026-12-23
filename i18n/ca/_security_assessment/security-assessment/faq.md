@@ -1,8 +1,8 @@
 ---
 layout: default
-title: PMF de l'avaluació
-nav_order: 6
-translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
+title: "PMF de l'avaluació"
+nav_order: 7
+translated_from: 60ce9c417cadce9c0f562b8c97d55b87781d3e8a
 ---
 
 # PMF de l'avaluació
@@ -36,7 +36,7 @@ Què es xifra, i amb quines claus:
 
 | Pregunta | Resposta |
 |---|---|
-| Les dades es xifren en trànsit? | Amb [HTTPS](../security/https.html), servit per l'aplicació o pel teu proxy invers, i amb `wss://` entre l'aplicació i els seus entorns d'execució. |
+| Les dades es xifren en trànsit? | Amb [HTTPS](../security/https.html), servit per l'aplicació o pel teu proxy invers, i amb `wss://` entre l'aplicació i els seus runners. |
 | Les dades es xifren en repòs? | L'aplicació xifra tots els secrets desats amb AES-256. Les tasques i la seva sortida es desen tal com són: fes servir el xifratge en repòs de la mateixa base de dades. Vegeu [Secrets desats](measures.html#stored-secrets). |
 | Qui té les claus? | Tu: el [`ENCRYPTION_SECRET`](../security/secrets.html) el defineixes tu, es manté fora de les còpies de seguretat i es pot rotar. |
 | Els secrets es poden quedar al nostre vault? | Sí: [HashiCorp Vault i CyberArk](../secret-stores/) es llegeixen quan una tasca els necessita. |
@@ -53,7 +53,7 @@ Qui pot iniciar la sessió, què pot fer i què queda registrat:
 | Admet l'autenticació multifactor? | A través de l'inici de sessió únic: s'aplica l'MFA del teu proveïdor d'identitat. Els comptes locals no en tenen de pròpia. |
 | Com es gestionen els permisos? | Amb rols assignats a grups, que el servidor comprova a cada petició. Vegeu [Permisos](measures.html#permissions). |
 | Hi ha un registre d'auditoria? | Sí: cada canvi i cada intent rebutjat, conservats 365 dies per defecte i reenviables a syslog. Vegeu [Registre d'auditoria](measures.html#audit-trail). |
-| Hi ha una contrasenya per defecte? | El primer compte d'administrador té una contrasenya per defecte pública, que s'ha de canviar al primer inici de sessió. Vegeu [El compte d'administrador](../security/hardening.html#the-admin-account). |
+| Hi ha una contrasenya per defecte? | El primer compte d'administrador té una contrasenya per defecte pública, que s'ha de canviar al primer inici de sessió. Vegeu [El compte d'admin](../security/hardening.html#the-admin-account). |
 
 ---
 
@@ -82,5 +82,5 @@ D'on surten les imatges, i com comprovar-les:
 | Els contenidors s'executen com a root? | No: com l'usuari sense privilegis `node`. |
 | Les imatges estan signades? | Encara no. Descarrega-les per digest (`@sha256:...`) per assegurar-te que executes la imatge que has revisat. |
 | Hi ha un SBOM? | Encara no se'n publica cap amb les imatges. Un escàner com Trivy o Syft en construeix un a partir de la imatge. |
-| Les imatges s'analitzen per detectar vulnerabilitats? | No al pipeline de publicació. Les seves imatges base estan fixades per digest i Dependabot les manté al dia; analitza les imatges al teu propi registre per aplicar la teva pròpia política. |
+| Les imatges s'analitzen per detectar vulnerabilitats? | No al pipeline de publicació. Les seves imatges base estan fixades per digest i Dependabot les manté al dia, i l'última versió es torna a construir cada setmana amb les correccions de seguretat de Debian; analitza les imatges al teu propi registre per aplicar la teva pròpia política. |
 | Amb quina llicència es distribueix? | GPL-3.0, codi obert, sense garantia. |

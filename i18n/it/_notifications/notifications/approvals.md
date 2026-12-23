@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Richieste di approvazione
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Richieste di approvazione"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Richieste di approvazione
@@ -94,7 +94,7 @@ Un link è fatto come `https://af.example.com/jobs/42?decide=approve&round=89c3.
 
 ### Cosa serve ai link
 
-I link sono costruiti dall'indirizzo dell'app stessa, l'**URL radice pubblica** in **Sistema > Generale**, nella scheda **Server** (vedi [Dietro un reverse proxy](../production/reverse-proxy.html)). Senza di esso, le richieste non hanno pulsanti.
+I link sono costruiti dall'indirizzo dell'app stessa, l'**URL radice pubblica** in **Sistema > Generale**, nella scheda **Server** (vedi [Dietro un reverse proxy](../production/reverse-proxy.html)). Senza di esso, non viene inviata nessuna mail di approvazione, e le richieste in Teams, Telegram e Slack non hanno link. Solo un'[app Slack](../notification-channels/slack.html#voting-from-slack) conserva i suoi Approva e Rifiuta, che votano in Slack.
 
 ---
 

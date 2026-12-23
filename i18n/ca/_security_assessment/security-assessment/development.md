@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Desenvolupament segur
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "Desenvolupament segur"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # Desenvolupament segur
@@ -43,13 +43,13 @@ Les comprovacions que ha de passar una pull request:
 |---|---|
 | Client, Server | Les proves unitàries de la interfície web i del servidor |
 | CodeQL | L'anàlisi estàtica de GitHub del codi JavaScript i TypeScript, per detectar injeccions, cross-site scripting i altres debilitats |
-| Public schema is up to date | L'esquema de base de dades que espera el codi coincideix amb el que porta |
+| Public schema is up to date | L'esquema JSON publicat dels formularis, amb què els comproven els editors, coincideix amb el que fa servir el servidor |
 | Title, Branch | La pull request segueix les regles de nomenclatura, perquè el registre de canvis sigui exacte |
 
-N'hi ha dues més que s'executen a cada pull request i n'informen:
+N'hi ha més que s'executen a cada pull request i n'informen:
 
 * **Database** prova el servidor amb MySQL i MariaDB, i **Browser** fa funcionar la interfície en un navegador.
-* **Dependency review** bloqueja una dependència nova amb una vulnerabilitat coneguda alta o crítica.
+* **Dependency review** falla amb una dependència nova que té una vulnerabilitat coneguda alta o crítica.
 
 ---
 
@@ -69,6 +69,7 @@ Una versió només la construeix i la publica GitHub Actions, mai la màquina d'
 
 * Una versió es crea a partir de `main` (o de `release/6.x`), amb un registre de canvis construït a partir de les seves pull requests.
 * Les imatges les construeix el [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) i es publiquen al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, amb [les imatges de l'entorn d'execució](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) al costat. El workflow i els seus registres són públics, de manera que qualsevol pot veure què ha entrat en una imatge.
+* Les imatges de l'última versió es tornen a construir cada setmana, amb el mateix codi i la mateixa imatge base, per incorporar les correccions de seguretat de Debian.
 * Les imatges de l'aplicació i de l'entorn d'execució s'executen com l'usuari sense privilegis `node` (uid 1000), mai com a root.
 
 ---

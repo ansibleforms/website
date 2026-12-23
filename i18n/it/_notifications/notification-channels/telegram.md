@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Telegram
-parent: Canali di notifica
-nav_order: 3
-translated_from: e5901e558d29fbb2fcd9d548dc4babcfe7c96fdd
+title: "Telegram"
+parent: "Canali"
+nav_order: 5
+translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
 ---
 
 # Telegram
@@ -49,7 +49,7 @@ In **Connessioni > Notifiche**, **Aggiungi canale di notifica**, dagli un nome c
 Ogni messaggio ha il suo titolo in grassetto, il suo testo, e dei link sotto:
 
 - Una [notifica di job](../notifications/jobs.html) ha un link al job.
-- Una [richiesta di approvazione](../notifications/approvals.html) ha, dalla 7.12.0, **Approva**, **Rifiuta** e **Apri il job** come link nel testo. Approva e Rifiuta aprono la revisione del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì. Sono link e non pulsanti perché Telegram rifiuta i pulsanti verso indirizzi che ritiene non validi, come un nome di intranet, e scarterebbe l'intero messaggio.
+- Una [richiesta di approvazione](../notifications/approvals.html) ha, dalla 7.12.0, **Approva**, **Rifiuta** e **Apri il job** come link nel testo. Approva e Rifiuta aprono l'esame del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì. Sono link e non pulsanti perché Telegram rifiuta i pulsanti verso indirizzi che ritiene non validi, come un nome di intranet, e scarterebbe l'intero messaggio.
 - A differenza di Slack e Teams, un messaggio Telegram si può modificare: dalla 7.12.0 la richiesta di approvazione stessa viene aggiornata a ogni voto, come "Approved by maria at 10:42. 1 of 2 approvals.", e perde i suoi link Approva e Rifiuta una volta decisa la fase.
 
 Senza **URL radice pubblica** (**Sistema > Generale**, scheda **Server**) i messaggi non hanno link.

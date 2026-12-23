@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 多步骤表单
+title: "多步骤"
 parent: "表单类型"
-nav_order: 5
-translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
+nav_order: 7
+translated_from: fa185910afbe4fc353d6c136e1dc8ecf79b20f17
 ---
 
 # 多步骤表单
@@ -66,7 +66,7 @@ translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 {% assign multistep_props = form_object.items | where_exp: "p", "p.with_types contains 'multistep'" %}
 
 除 `steps` 之外，多步骤表单还接受以下表单级属性，它们记录在 [Ansible 表单](ansible.html)页面中：
-{% for p in multistep_props %}{% if p.name != "steps" %}[`{{ p.name }}`](ansible.html#ansible_{{ p.name }}){% if p.required == true %}（必填）{% endif %}{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}.
+{% for p in multistep_props %}{% if p.name != "steps" %}[`{{ p.name }}`](ansible.html#ansible_{{ p.name }}){% if p.required == true %} (必填){% endif %}{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}.
 
 ---
 
@@ -97,10 +97,10 @@ translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
       <td>
         <span id="step_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必填</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 唯一</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{var.version}} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -119,9 +119,9 @@ translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }}（默认）</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }}（默认）</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Live events
-parent: REST API
+title: "Live events"
+parent: "REST API"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # Live events
@@ -48,6 +48,7 @@ Een event bevat alleen een naam, nooit gegevens, dus het verraadt niets wat de g
 | `appearance` | De instellingen die de kopbalk toont: het thema, de naam, een aankondiging, een omgevingsvariabele |
 | `designer` | Een vergrendeling van de designer, genomen of vrijgegeven |
 | `runners` | Een runner (vanaf 7.3.0): een AnsibleForms-runner heeft verbinding gemaakt of verbroken, gevraagd om aan te sluiten, is goedgekeurd of afgewezen, of heeft zijn modus of instellingen gewijzigd |
+| `repositories` | Een repository (vanaf 7.11.0): haar status is gewijzigd, zoals bij een clone, een pull of een push |
 
 Als je een naam hoort, lees je wat je toont opnieuw via de normale API (bijvoorbeeld `GET /api/v2/job/42`), met je eigen rechten. Een drukke naam wordt hooguit één keer per seconde verstuurd.
 

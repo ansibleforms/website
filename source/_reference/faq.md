@@ -1,7 +1,7 @@
 ---
 layout: default
 title: FAQ
-nav_order: 2
+nav_order: 3
 ---
 
 # Frequently Asked Questions
@@ -35,7 +35,7 @@ Forms from every Git repository with the **Forms** usage type are merged automat
 
 ### About Repositories
 
-AnsibleForms clones and pulls Git repositories under the repositories path (`REPO_PATH`), managed under **Settings > Repositories**. Its usage types set what it holds: forms, playbooks, roles, credentials and every other setting kept in git. See [Git repositories](repositories/).
+AnsibleForms clones and pulls Git repositories under the repositories path (`REPO_PATH`), managed under **Settings > Connections > Repositories**. Its usage types set what it holds: forms, playbooks, roles, credentials and every other setting kept in git. See [Git repositories](repositories/).
 
 ### VS Code Validation for Form Files
 
@@ -541,7 +541,7 @@ Only the page matching the chosen `kind` is shown. Steps after a hidden one are 
 #### `optional: true`: allow skipping a visible step
 {: .no_toc }
 
-The step is **always shown** in the stepper, but the user can press **Next** without filling it in, and **Submit** is allowed even if the page was never visited or completed:
+The step is shown in the stepper with a **Skip** button next to **Next**. A skipped step is not validated and sends no values; every other visible step must be completed with **Next** before **Submit** is allowed:
 
 ```yaml
 wizard:
@@ -552,7 +552,7 @@ wizard:
     optional: true
 ```
 
-The user can open the Advanced page, leave it empty, press Next and proceed directly to the review page.
+The user can press **Skip** on the Advanced page and go straight to the review page, which lists the step as skipped. **Next** still checks the page, so its required fields must be filled in to use it.
 
 {: .note }
 > `when:` controls *visibility*; `optional:` controls *whether the page must be completed*. Do not combine them: to make a page disappear, use `when:`; to keep it visible but skippable, use `optional:`.
@@ -802,7 +802,7 @@ fields:
 Customize AnsibleForms.
 
 AnsibleForms is a web application. When you run it natively in Node.js, you can replace or change its files.  
-The recommended approach, however, is to run it as a Docker image and add volume or file mappings. The Docker Compose projects already map directories to keep the database, playbooks, logs, certificates and SSH keys persistent, and you can add more mappings. A custom logo is uploaded on the **Logo** settings page.  
+The recommended approach, however, is to run it as a Docker image and add volume or file mappings. The Docker Compose projects already map directories to keep the database, playbooks, logs, certificates and SSH keys persistent, and you can add more mappings. A custom logo is uploaded under **Settings > Appearance > Branding**.  
 The `custom.js` file holds your own JavaScript functions for use in expressions. The built-in functions use the prefix `fn.` (for example, fn.fnRestBasic); custom functions use the prefix `fnc.`.  
 In the same way, you can add your own jq definitions in the `jq.custom.definitions` file.
 
@@ -883,7 +883,7 @@ constants:
 
 ### How do I restrict what users can do (role options)?
 
-Beyond restricting which forms a role can see, the `options` of a role switch UI features on or off for its members. See [Role options](repositories/roles.html#role-options) for every option, its default and how options combine across roles.
+Beyond restricting which forms a role can see, the `options` of a role switch UI features on or off for its members. See [Role options](repositories/role-options.html) for every option, its default and how options combine across roles.
 
 ### How do I implement custom RBAC logic in my playbooks or forms?
 
@@ -948,7 +948,7 @@ The user identity supports patterns such as the following:
 
 ### How do I schedule a form to run automatically?
 
-Open the dropdown next to **Submit** and choose **Schedule (Recurring)** or **Run Later (One-time)**; they require the role options `allowScheduledJobs` (admin-level) and `allowPlannedJobs`. See [Schedules](jobs/schedules.html).
+Open the dropdown next to **Submit** and choose **Schedule (recurring)** or **Run later (one-time)**; they require the role options `allowScheduledJobs` (admin-level) and `allowPlannedJobs`. See [Schedules](jobs/schedules.html).
 
 ### Which cron expressions can I use?
 
@@ -980,7 +980,7 @@ On the **Schedules** page, the cron editor describes the expression and previews
 
 ### How do I save and reload form data without running a job?
 
-Select **Store** in the dropdown next to **Submit** to save the field values, then **Load from Store** to restore them later. Password fields are never stored. It requires the role option `allowStoredJobs`. See [Stored jobs](jobs/stored-jobs.html).
+Select **Store** in the dropdown next to **Submit** to save the field values, then **Load from store** to restore them later. Password fields are never stored. It requires the role option `allowStoredJobs`. See [Stored jobs](jobs/stored-jobs.html).
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Jobs
-parent: API REST
+title: "Jobs"
+parent: "API REST"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # Jobs
@@ -43,6 +43,7 @@ La requête accepte ces propriétés :
 | `extravars` | Les variables supplémentaires du job. `payload` est accepté comme autre nom. |
 | `rawFormData` | Les valeurs des champs du formulaire, telles que le navigateur les détient. La [validation au lancement](../launch-validation/) les vérifie, et construit les extravars à partir d'elles. |
 | `credentials` | Les identifiants à transmettre au job, par nom. |
+| `storedJobId` | Depuis la 7.7.0, l'ID du [job enregistré](../jobs/stored-jobs.html) d'où viennent les valeurs, ce qui compte comme une utilisation de celui-ci. Les valeurs elles-mêmes vont toujours dans la requête. |
 | `files` | Les fichiers téléversés des champs fichier du formulaire (voir [Téléversement de fichiers](../launch-validation/file-uploads.html)). |
 
 La réponse contient l'ID du nouveau job :
@@ -89,6 +90,8 @@ Le job contient son `status`, ses `extravars` (aussi sous `payload`, le même ob
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+Depuis la 7.10.0, `?output=false` omet la sortie, pour un script qui n'attend que le statut.
+
 Son `status` vaut `running` pendant son exécution, `approve` pendant qu'il attend une approbation, et `paused` quand il est [en pause](#pause-and-resume).
 
 Un job se termine avec l'un de ces statuts :
@@ -97,7 +100,7 @@ Un job se termine avec l'un de ces statuts :
 |---|---|
 | `success` | Le job s'est terminé sans erreur |
 | `failed` | Le job a échoué |
-| `warning` | Un job multi-étapes s'est terminé, mais une étape qui a `continue` défini a échoué en cours de route |
+| `warning` | Le playbook s'est terminé mais [demande votre attention](../jobs/statuses.html#a-job-that-needs-attention) (depuis la 7.8.0, avec la raison dans `status_message`), ou un job multi-étapes s'est terminé, mais une étape qui a `continue` défini a échoué en cours de route |
 | `aborted` | Le job a été interrompu |
 | `rejected` | L'approbation a été refusée, ce qui l'attendait ne s'est donc pas exécuté |
 | `abandoned` | Le processus qui suivait le job s'est arrêté (un redémarrage, un conteneur remplacé) et le job a été abandonné |
@@ -128,14 +131,16 @@ Un enregistrement de la liste des jobs contient aussi `paused_at`, `paused_secon
 | `records` | Le nombre maximal de jobs. La valeur par défaut est [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), et 5000 au maximum sauf si `JOBS_LIST_SIZE` est plus élevé. |
 | `user`, `user_type` | Seulement les jobs de cet utilisateur. `user_type` vaut `local` quand il est omis (`ldap`, `azuread`, `oidc` pour les autres). |
 | `runner` | Seulement les jobs exécutés sur ce runner |
+| `stored_job` | Seulement les jobs lancés depuis le job enregistré qui a cet ID (depuis la 7.7.0) |
+| `schedule` | Seulement les jobs démarrés par la planification qui a cet ID (depuis la 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Un utilisateur voit ses propres jobs et les jobs qui attendent une approbation que l'un de ses rôles peut donner. Un admin, ou un rôle avec l'option `showAllJobLogs` ou `manageAllJobs`, voit tous les jobs. Un enregistrement contient le résumé du job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...) ; lisez le job lui-même pour ses extravars et sa sortie.
+Un utilisateur voit ses propres jobs et les jobs qui attendent une approbation qu'il peut donner. Un admin, ou un rôle avec l'option `showAllJobLogs` ou `manageAllJobs`, voit tous les jobs. Un enregistrement contient le résumé du job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...) ; lisez le job lui-même pour ses extravars et sa sortie.
 
-`GET /api/v2/job/approvals` répond par un nombre : combien de jobs attendent une approbation que l'utilisateur peut donner. Depuis la 7.12.0, `GET /api/v2/job/paused` répond aussi par un nombre : combien de jobs en pause l'utilisateur voit sous **Jobs > En pause**.
+`GET /api/v2/job/approvals` répond par un nombre : combien de jobs attendent une approbation que l'utilisateur peut donner et sur laquelle il n'a pas encore voté. Depuis la 7.12.0, `GET /api/v2/job/paused` répond aussi par un nombre : combien de jobs en pause l'utilisateur voit sous **Jobs > En pause**.
 
 ---
 
@@ -149,6 +154,7 @@ Ces endpoints lisent davantage d'informations sur un job :
 | `GET /api/v2/job/{id}/events` | Les événements structurés d'un job de playbook (depuis la 7.3.0, pour un playbook sur un runner AnsibleForms 7.3.0 ou ultérieur) : chaque play, tâche, résultat d'hôte et le récapitulatif, avec leurs `order`, `type`, `play`, `task`, `host`, `duration` et `time` |
 | `GET /api/v2/job/{id}/events/{order}` | L'un de ces événements avec son `result` complet, tel que l'affiche la boîte de dialogue **Résultat de la tâche** ; `400` quand `order` n'est pas un nombre entier, `404` quand le job n'a pas cet événement |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un nœud d'un job de workflow : `{ "node", "job", "extravars", "artifacts" }`, où `job` est l'ID du job propre au nœud, ou `null` quand le nœud ne s'est pas exécuté. |
+| `GET /api/v2/job/{id}/votes` | Depuis la 7.12.0, les votes sur les approbations du job, les plus anciens en premier : `user`, `user_type`, `vote` (`approve` ou `reject`), `comment`, `created_at` et le `title` de l'approbation |
 | `GET /api/v2/job/{id}/relaunch-options` | Depuis la 7.7.0, ce qu'une relance peut être en plus de la complète : `{ "failedHosts", "fromFailedNode" }` (voir ci-dessous) ; `403` pour un utilisateur qui ne peut pas relancer le job |
 
 ---
@@ -163,7 +169,7 @@ Ces endpoints agissent sur un job existant :
 | `POST /api/v2/job/{id}/pause` | Mettre en pause un job de playbook ou de workflow en cours après son étape actuelle (voir [Mettre en pause et reprendre](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Reprendre un job en pause, ou annuler une pause pas encore atteinte |
 | `POST /api/v2/job/{id}/relaunch` | Relancer un job, tel qu'il s'est exécuté ou avec des changements (voir [Relancer](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Approuver un job qui attend une approbation ; votre propre job répond `403`, sauf si son approbation définit `allowSelf: true` ou si vous êtes admin |
+| `POST /api/v2/job/{id}/approve` | Approuver un job qui attend une approbation (voir [Approuver et rejeter](#approve-and-reject)) ; votre propre job répond `403`, sauf si son approbation définit `allowSelf: true` ou si vous êtes admin |
 | `POST /api/v2/job/{id}/reject` | Rejeter un job qui attend une approbation |
 | `GET /api/v2/job/{id}/download` | Télécharger la sortie du job |
 | `DELETE /api/v2/job/{id}` | Supprimer un job |
@@ -175,6 +181,23 @@ L'interruption, l'approbation, le rejet et la suppression répondent par un mess
 ```
 
 Ajoutez `?verbose=true` à une relance pour exécuter le nouveau job en mode verbeux, avec l'option de rôle `allowVerboseMode`. Un job qui n'est pas dans le bon état pour l'action, par exemple l'interruption d'un job déjà terminé, répond `409`.
+
+### Approuver et rejeter
+
+Depuis la 7.12.0, les deux appels acceptent un corps facultatif, avec un commentaire et, pour un [délégué](../profile/approvals/delegating.html) de plusieurs utilisateurs, la personne pour qui est le vote :
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+Une seule approbation peut ne pas suffire. Tant que le job attend encore, la réponse contient `"waiting": true` :
+
+| L'approbation | La réponse contient aussi |
+|---|---|
+| A besoin d'autres approbateurs | `approvals`, combien ont approuvé, et `required`, combien doivent le faire |
+| A une étape suivante | `stage`, le numéro de l'étape qui commence, et `stages`, combien il y en a |
+
+Un second vote sur la même approbation répond `409`, et un utilisateur qui n'est pas approbateur de l'étape en cours reçoit `403`.
 
 ### Relancer une partie d'un job
 

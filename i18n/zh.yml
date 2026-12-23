@@ -15,22 +15,30 @@ gh_edit_source: i18n/zh
 
 just_the_docs:
   collections:
-    introduction:
-      name: "简介"
     get_started:
       name: "快速入门"
-    configure:
-      name: "配置"
-    run:
-      name: "运行"
+    install:
+      name: "安装"
+    use:
+      name: "使用"
     build_forms:
       name: "表单"
     workflows:
       name: "工作流"
+    run:
+      name: "运行器"
+    builders:
+      name: "构建器"
+    access:
+      name: "访问"
+    secrets:
+      name: "凭据和密钥"
     notifications:
-      name: 通知
-    use:
-      name: "用户指南"
+      name: "通知"
+    administer:
+      name: "管理"
+    git:
+      name: "配置即代码"
     integrate:
       name: "集成"
     security_assessment:

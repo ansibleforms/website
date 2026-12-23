@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Files de llista
-parent: Validació del llançament
+title: "Files de llista"
+parent: "Validació del llançament"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Files de llista
@@ -28,7 +28,7 @@ Un usuari del navegador només ho nota en un cas: les dades de la font han canvi
 
 Les files que fallen apareixen a `rowErrors` amb el seu `index` (un camp `yaml` no en té) i al registre com a `disks[1].size (maxValue)`.
 
-Un llançament pot contenir com a màxim **500 files** sumant tots els nivells de niament, ja que cada fila executa les consultes del seu subformulari.
+El servidor resol com a màxim **500 files** per llançament entre tots els nivells de niament, perquè cadascuna executa les consultes del seu subformulari. Les files no modificades i les suprimides no compten. Un llançament amb més files es rebutja.
 
 ---
 

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Je eerste formulier
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "Je eerste formulier"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # Je eerste formulier
@@ -16,21 +16,11 @@ Schrijf een playbook, bouw er in de Designer een formulier voor, start het en zo
 
 ---
 
-Deze tutorial gaat uit van een verse installatie, zie [Installatie](installation/). Reken op ongeveer een kwartier.
+Deze tutorial begint met een verse installatie, zie [Installatie](installation/). AnsibleForms installeren duurt ongeveer een kwartier. Je hebt ook het beheerdersaccount nodig: `admin` / `AnsibleForms!123` op een verse installatie, of je eigen [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)-waarden. Het standaardwachtwoord moet bij de eerste aanmelding worden gewijzigd.
 
 ---
 
-## 1. Meld je aan
-
-Open AnsibleForms in een browser en meld je aan als beheerder.
-
-Het standaardaccount is `admin` / `AnsibleForms!123` (of je eigen [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)-waarden); de pagina **Formulieren** gaat open:
-
-![De pagina Formulieren, met voorbeeldformulieren](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Schrijf het Ansible-playbook
+## 1. Schrijf het Ansible-playbook
 
 Een `ansible`-formulier voert een playbook uit de map met playbooks uit, dus het playbook komt eerst. Sla dit op als `hello.yaml`:
 
@@ -100,15 +90,15 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Als bij een git-repository **Gebruiken voor playbooks** aan staat, worden playbooks in plaats daarvan uit die repository uitgevoerd: commit `hello.yaml` daar. Zie [Designer en git](gui/designer-and-git.html).
+> Als een git-repository het gebruikstype **Playbooks** heeft, worden playbooks in plaats daarvan uit die repository uitgevoerd: commit `hello.yaml` daar. Zie [Designer en git](gui/designer-and-git.html).
 
 ---
 
-## 3. Maak het formulier
+## 2. Maak het formulier
 
 Formulieren zijn YAML-bestanden in de map met formulieren. De Designer bewerkt ze in de browser en controleert ze voordat hij ze opslaat.
 
-1. Klik op **Ontwerper** in het bovenste menu en daarna op **Formulieren** in het linkermenu.
+1. Klik, aangemeld als de beheerder, op **Ontwerper** in het bovenste menu en daarna op **Formulieren** in het linkermenu.
 2. Klik op de schakelaar rechtsboven (**Start designer**). Die vergrendelt de configuratie zodat niemand anders haar tegelijk bewerkt, en toont daarna **Vergrendeld door mij**.
 3. Klik op **Nieuw bestand**, de eerste knop van de werkbalk, en geef de bestandsnaam `hello-world.yaml` op. De Designer voegt er een formulier met de naam `New Form` aan toe.
 4. Vervang de YAML in de editor door dit formulier:
@@ -174,17 +164,15 @@ Met `roles: [default]` mag elke aangemelde gebruiker het formulier uitvoeren, en
 
 ---
 
-## 4. Start het
+## 3. Start het
 
-Open het formulier vanaf de pagina **Formulieren**: klik op **Formulieren** in het bovenste menu en kies **Hello world** in de categorie **Default**.
-
-Vul je naam in en pas de andere velden aan als je wilt. Klik op **Toon extravars** om te zien wat het playbook ontvangt, en klik daarna op **Verzenden**:
+Open het formulier vanaf de pagina **Formulieren**: klik op **Formulieren** in het bovenste menu en kies **Hello world** in de categorie **Default**. Vul je naam in en wijzig de andere velden als je wilt. Klik op **Toon extravars** om te zien wat het playbook ontvangt, en klik dan op **Verzenden**:
 
 ![Een formulier](assets/screenshots/form.jpg)
 
 ---
 
-## 5. Bekijk de uitvoer
+## 4. Bekijk de uitvoer
 
 De job start meteen, en de uitvoer verschijnt onder het formulier terwijl hij loopt, met aan het eind een balk **Voltooid**:
 
@@ -192,17 +180,17 @@ De job start meteen, en de uitvoer verschijnt onder het formulier terwijl hij lo
 
 De debug-taak toont je waarden, bijvoorbeeld `Hello Alice: a small machine in development (dry run: True)`.
 
-De waarschuwing over de impliciete localhost is normaal zonder inventory; een echt formulier stelt [`inventory`](forms/ansible.html) in.
+De waarschuwing over de impliciete localhost is normaal zonder inventaris; een echt formulier stelt [`inventory`](forms/ansible.html) in.
 
 ---
 
-## 6. Vind het terug in de jobgeschiedenis
+## 5. Vind het terug in de jobgeschiedenis
 
 Elke start wordt bewaard als job. Klik op **Jobs** in het bovenste menu: de nieuwe job staat bovenaan in **Alle jobs**.
 
-Klik op de job om de uitvoer opnieuw te zien, en op **Toon extravars** om te zien wat er verstuurd is. Met de pictogrammen vóór elke job start je hem opnieuw of verwijder je hem:
+Klik op de job om de uitvoer opnieuw te zien, en op **Toon extravars** om te zien wat er verstuurd is. Met het menu (⋮) aan het einde van de rij van elke job start je hem opnieuw of verwijder je hem:
 
-![De jobgeschiedenis](assets/screenshots/job-output.jpg)
+![Een job en zijn uitvoer](assets/screenshots/job-output.jpg)
 
 ---
 

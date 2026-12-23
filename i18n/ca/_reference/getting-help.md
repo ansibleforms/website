@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Obtenir ajuda
-nav_order: 3
-translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
+title: "Obtenir ajuda"
+nav_order: 4
+translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
 ---
 
 # Obtenir ajuda
@@ -22,7 +22,7 @@ La majoria de respostes ja estan escrites; una ullada ràpida sovint estalvia an
 
 1. Cerca en aquest lloc amb el quadre de cerca de la part superior de cada pàgina.
 2. Busca el missatge d'error exacte a [Resolució de problemes](troubleshooting.html), i fes una ullada a les [PMF](faq.html).
-3. Comprova el registre del servidor (**Configuració**, i després **Registre del servidor**) i la pàgina **Estat**, que informen de la majoria de problemes de configuració.
+3. Mira **Configuració > Registres > Registre del servidor** i **Configuració > Sistema > Estat**, que informen de la majoria de problemes de configuració.
 4. Consulta el [Registre de canvis](changelog.html): potser el problema ja està corregit en una versió més nova.
 
 ---

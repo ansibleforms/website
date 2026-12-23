@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Slack
-parent: Canali di notifica
-nav_order: 2
+title: "Slack"
+parent: "Canali"
+nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: eb85537be19112e648469023c1aa8eb48429dd1e
+translated_from: bfe1e7a09fb89a8eabaa7c04bcea1c40e961a4b7
 ---
 
 # Slack
@@ -42,7 +42,7 @@ Ogni canale Slack ha bisogno di un webhook proprio: per `#ops` e `#dba-approvals
 
 ## Aggiungerlo
 
-In **Connessioni > Notifiche**, **Aggiungi canale di notifica**, dagli un nome come `ops-slack` e scegli il tipo **Slack**. Il passaggio **Webhook** chiede una cosa, il **Webhook**: incolla l'URL che hai copiato.
+In **Connessioni > Notifiche**, **Aggiungi canale di notifica**, dagli un nome come `ops-slack` e scegli il tipo **Slack**. Nel passaggio **Consegna** (dalla 7.12.0) lascia **Webhook in entrata**. Il passaggio **Webhook** chiede una cosa, il **Webhook**: incolla l'URL che hai copiato.
 
 Chiunque abbia quell'indirizzo può pubblicare nel tuo canale, quindi AnsibleForms lo tratta come un segreto: è salvato cifrato e non viene più mostrato una volta salvato. Per cambiarlo, incollane uno nuovo.
 
@@ -53,10 +53,10 @@ Chiunque abbia quell'indirizzo può pubblicare nel tuo canale, quindi AnsibleFor
 Ogni messaggio ha il suo titolo in grassetto, il suo testo, e dei pulsanti sotto:
 
 - Una [notifica di job](../notifications/jobs.html) ha un pulsante, verso il job.
-- Una [richiesta di approvazione](../notifications/approvals.html) ha, dalla 7.12.0, **Approva**, **Rifiuta** e **Apri il job**. Approva e Rifiuta aprono la revisione del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì, dopo aver eseguito l'accesso se serve.
+- Una [richiesta di approvazione](../notifications/approvals.html) ha, dalla 7.12.0, **Approva**, **Rifiuta** e **Apri il job**. Approva e Rifiuta aprono l'esame del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì, dopo aver eseguito l'accesso se serve.
 - Quando una fase di approvazione è decisa, arriva un breve seguito, come "Job 42: approved by maria at 10:42", con un pulsante verso il job (dalla 7.12.0). Un messaggio pubblicato tramite un webhook non si può cambiare in seguito, quindi il seguito è il modo in cui il canale viene a sapere l'esito.
 
-Senza **URL radice pubblica** (**Sistema > Generale**, scheda **Server**) i messaggi non hanno pulsanti, perché non c'è un indirizzo a cui puntare.
+Senza **URL radice pubblica** (**Sistema > Generale**, scheda **Server**) i messaggi non hanno pulsanti, perché non c'è un indirizzo a cui puntare. Restano solo Approva e Rifiuta di un'app Slack, perché votano in Slack.
 
 ---
 
@@ -83,7 +83,7 @@ Vedi [Come codice](../notifications/as-code.html).
 
 ## Votare da Slack
 
-Dalla 7.12.0 un canale Slack può pubblicare tramite un'app Slack invece di un webhook. Le sue richieste di approvazione portano allora i pulsanti **Approva** e **Rifiuta** che votano in Slack stesso, dopo che Slack chiede all'approvatore di confermare. Il messaggio viene modificato a ogni voto, come "Approved by maria at 10:42 (1 of 2)", e perde i suoi pulsanti una volta decisa la fase.
+Dalla 7.12.0 un canale Slack può pubblicare tramite un'app Slack invece di un webhook. Le sue richieste di approvazione portano allora i pulsanti **Approva** e **Rifiuta** che votano in Slack stesso, dopo che Slack chiede all'approvatore di confermare. Il messaggio viene modificato a ogni voto, come "Approved by maria at 10:42. 1 of 2 approvals.", e perde i suoi pulsanti una volta decisa la fase.
 
 Nulla su internet ha bisogno di raggiungere AnsibleForms. È AnsibleForms ad aprire una connessione verso Slack (Slack la chiama Socket Mode), e i clic tornano attraverso di essa.
 
@@ -117,26 +117,28 @@ Crea un'app Slack per ogni istanza di AnsibleForms. Slack consegna ogni clic a u
 
 ### Aggiungerlo in AnsibleForms
 
-Prima tieni ogni token in una credenziale di tipo **api** in **Connessioni > Credenziali**, con il token come password: una per il token del bot, una per il token a livello di app. Poi aggiungi il canale con il tipo **Slack** e la consegna **App Slack**. Chiede l'**ID del canale**, la credenziale **Token del bot** e la credenziale **Token dell'app**.
+Prima salva ogni token in una credenziale di tipo **api** in **Connessioni > Credenziali**, con il token come password: una per il token del bot, una per il token dell'app. Poi aggiungi il canale con il tipo **Slack** e la consegna **App Slack**. Chiede la credenziale **Token del bot** e la credenziale **Token dell'app**, poi l'**ID del canale**.
 
 Una volta salvato, la pagina del canale mostra la sua **Connessione**: connesso, o perché no. **Invia prova** verifica entrambi i token e pubblica un messaggio di prova, così un bot che non è stato invitato nel canale si nota subito.
 
 ### Chi vota
 
-Chi clicca è l'utente di AnsibleForms con lo stesso indirizzo email del suo account Slack, tra gli utenti che hanno già eseguito l'accesso ad AnsibleForms. Il suo voto conta come uno dato nell'app: valgono gli approvatori dell'approvazione, le deleghe, il numero di approvazioni necessarie e la regola per cui un richiedente non approva il proprio job. L'output del job lo dice, come "approved by maria, in Slack".
+Chi clicca è l'utente di AnsibleForms con lo stesso indirizzo email del suo account Slack: un utente locale, o un utente di una directory o del single sign-on che ha già eseguito l'accesso ad AnsibleForms. Il suo voto conta come uno dato nell'app: valgono gli approvatori dell'approvazione, le deleghe, il numero di approvazioni necessarie e la regola per cui un richiedente non approva il proprio job. L'output del job lo dice, come "approved by maria, in Slack".
 
-Quando un clic non può contare, solo chi ha cliccato vede il perché in Slack: la sua email non corrisponde a nessun utente, non è un approvatore di questa fase, o la fase è già decisa.
+Quando un clic non può contare, solo chi ha cliccato vede il perché in Slack: la sua email non corrisponde a nessun utente, più utenti hanno la stessa, non è un approvatore di questa fase, o la fase è già decisa.
 
 ### Come codice
+
+Un canale con app Slack nomina le sue due credenziali, qui dichiarate accanto a esso, con i token in variabili d'ambiente:
 
 ```yaml
 controller_credentials:
   - name: slack-bot
-    type: api
+    credential_type: api
     password: ${SLACK_BOT_TOKEN}
 
   - name: slack-app
-    type: api
+    credential_type: api
     password: ${SLACK_APP_TOKEN}
 controller_notifications:
   - name: dba-slack

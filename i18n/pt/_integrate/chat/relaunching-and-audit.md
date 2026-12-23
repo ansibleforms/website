@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Relançamento e auditoria
-parent: Assistente de chat
+title: "Relançamento e auditoria"
+parent: "Assistente de chat"
 nav_order: 4
-translated_from: 1c0ecae5db0a4714ba032903de7ad2d71832586c
+translated_from: fb24fe9417e868ce469a94f6e1fdf322c340b4b7
 ---
 
 # Relançamento e auditoria
@@ -19,13 +19,13 @@ Relançar a partir do chat, o registo de auditoria e as limitações
 
 ## Relançamento
 
-Um pedido como "Executa novamente a tarefa 1234" (o utilizador tem de escrever o ID da tarefa) pré-visualiza um relançamento com as mesmas regras que o `relaunch_job` do servidor MCP, incluindo a regra das palavras-passe da [validação do lançamento](../launch-validation), e mostra um resumo **Relançar**; o botão lança-o uma vez. "Executa novamente a tarefa 1234 com o servidor web02" altera apenas esse campo.
+Um pedido como "Executa novamente a tarefa 1234" (o utilizador tem de escrever o ID da tarefa, a menos que o próprio chat a tenha lançado), para uma tarefa de um formulário que participa, pré-visualiza um relançamento com as mesmas regras que o `relaunch_job` do servidor MCP, incluindo a regra das palavras-passe da [validação no lançamento](../launch-validation), e mostra um resumo **Relançar**; o botão lança-o uma vez. "Executa novamente a tarefa 1234 com o servidor web02" altera apenas esse campo.
 
 ---
 
 ## Auditoria
 
-Cada lançamento a partir do chat é registado como **chat.launch** com o utilizador, a tarefa, o formulário, o fornecedor e o hash do payload do resumo que foi aprovado. As alterações às definições do chat são registadas como qualquer outra alteração de definições.
+Cada lançamento a partir do chat é registado como **chat.launch** com o utilizador, a tarefa, o formulário, o fornecedor, o hash do payload do resumo que foi aprovado e, num relançamento, a tarefa que volta a executar. As alterações às definições do chat são registadas como qualquer outra alteração de definições.
 
 ---
 
@@ -33,6 +33,7 @@ Cada lançamento a partir do chat é registado como **chat.launch** com o utiliz
 
 O assistente de chat ainda não faz tudo o que um navegador faz:
 
-- Os **formulários wizard** não podem participar (`enableForChat` é recusado neles), nem os campos que o assistente não preenche: palavras-passe e carregamentos de ficheiros.
+- As palavras-passe e os carregamentos de ficheiros não são preenchidos: um formulário que precise de um deles é lançado a partir do navegador.
+- **Os formulários wizard** só participam a partir da 7.4.1. Um passo opcional a que o utilizador não responde é saltado, e o assistente di-lo.
 - As respostas chegam de uma só vez; o streaming ainda não é suportado.
 - O modelo pode compreender mal um pedido. O cartão de resumo mostra exatamente o que vai ser enviado; reveja-o antes de clicar em **Iniciar**.

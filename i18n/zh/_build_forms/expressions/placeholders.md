@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 占位符
-parent: 表达式
-nav_order: 0.5
-translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
+title: "占位符"
+parent: "表达式"
+nav_order: 1
+translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
 ---
 
 # 占位符
@@ -21,7 +21,7 @@ translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 
 占位符是写成 `$(reference)` 形式的引用。在使用包含它的文本之前，它会被替换成一个值。
 
-占位符可用于字段的 `expression` 、 `query` 和 `default` （通过 `evalDefault` 求值），也可用于其 `label` 、 `help` 和 `placeholder` 。包含占位符的字段依赖于它所引用的字段：它会等到那个字段有了值才求值，并且每次那个值变化时都会重新求值。级联下拉框就是这样构建的。
+占位符可用于字段的 `expression` 、 `query` 和 `default` （无论是否使用 `evalDefault` ）、其限制（例如 `minValue` 或 `maxLength` ），以及其 `label` 、 `help` 和 `placeholder` 。如果字段的 `expression` 、 `query` 或 `default` 包含占位符，该字段就依赖于它所引用的字段：它会等到那个字段有了值才求值，并且每次那个值变化时都会重新求值。级联下拉框就是这样构建的。
 
 ```yaml
 - name: city
@@ -53,7 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-借助 `__repository__`，表单无需指定仓库或其文件夹即可读取保存在其仓库中的文件。其[子表单](../forms/subform.html)（列表行、向导步骤）读取的是表单的值，不在任何仓库中的表单（本地表单文件夹）读取到的 `name` 和 `path` 均为空。服务器端表达式从服务器加载的表单中获取它，从不取自浏览器。`__user__` 和 `__repository__` 是保留名称：表单的任何字段都不能使用这两个名称。
+借助 `__repository__`，表单无需指定仓库或其文件夹即可读取保存在其仓库中的文件。其[子表单](../forms/subform.html)（列表行、向导步骤）读取的是表单的值，不在任何仓库中的表单（本地表单文件夹）读取到的 `name` 和 `path` 均为空。服务器端表达式从服务器加载的表单中获取它，从不取自浏览器。请勿将保留名称 `__user__`、`__repository__`、`__parent__`、`__output__`、`__jobid__` 或 `__ansibleforms__` 用作字段名：表单会对此发出警告。
 
 ---
 
@@ -68,7 +68,9 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 | `$(field.col)` | 记录型 enum | 所选记录的该列 |
 | `$(field)` | 带 `multiple: true` 的 enum | 每条所选记录的选定列，以数组形式给出 |
 | `$(field)` | 表达式、列表或常量 | 整个值（列表给出其所有行） |
-| `$(field.a.b)` 、 `$(f[0].x)` | 表达式、列表或常量 | 对象或数组的那一部分 |
+| `$(field.a.b)`, `$(f[0].x)` | 表达式或常量 | 对象或数组的那一部分 |
+
+`list` 字段上的路径会被忽略， `$(mylist[0].name)` 会给出它的所有行：请在表达式中写 `$(mylist)[0].name` 。
 
 在 enum 上设置 `placeholderColumn: "*"` ，会让 `$(field)` 给出整条所选记录，而不是某一列。
 

@@ -33,6 +33,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -d '{ "values": { "vm_size": "large" } }'
 ```
 
+From 7.4.0 a [wizard](../forms/wizard.html) takes its changes per step, such as `{ "values": { "network": { "vlan": "120" } } }`. A step that was skipped and gets changes is no longer skipped.
+
 ---
 
 ## How each is checked

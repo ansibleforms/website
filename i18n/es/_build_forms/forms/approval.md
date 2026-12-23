@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Puntos de aprobación
-parent: "Tipos de formulario"
-nav_order: 8
-translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
+title: "Puntos de aprobación"
+parent: "Archivos de formulario"
+nav_order: 6
+translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
 ---
 
 # Puntos de aprobación
@@ -32,7 +32,7 @@ Un punto de aprobación pausa el trabajo en su posición dentro del formulario h
 
 ## Aprobar tu propio trabajo
 
-Desde 7.3.0, el usuario que lanzó un trabajo no puede aprobarlo, aunque tenga uno de los roles de la aprobación, así que hace falta una segunda persona; un administrador siempre puede aprobar, también sus propios trabajos. Quien lo lanzó sí puede rechazar (retirar) su propio trabajo. Pon `allowSelf: true` cuando también pueda aprobarlo, por ejemplo en un formulario de prueba:
+Desde la 7.3.0, el usuario que lanzó un trabajo no puede aprobarlo, aunque tenga uno de los roles de la aprobación, así que hace falta una segunda persona; un administrador siempre puede aprobar, también sus propios trabajos. Quien lo lanzó y es uno de sus aprobadores sí puede rechazar su propio trabajo, para retirarlo. Pon `allowSelf: true` cuando también pueda aprobarlo, por ejemplo en un formulario de prueba:
 
 ```yaml
 approval:
@@ -47,7 +47,7 @@ approval:
 
 ## Aprobadores y etapas
 
-Desde la 7.12.0 una aprobación nombra a sus aprobadores por `roles`, `groups` locales (`local/<group>`) y `users` (`<type>/<username>`, un nombre solo es local), cualquiera de los tres. Con `stages`, la aprobación avanza en orden: cada etapa tiene sus propios aprobadores, `required`, `timeout` y `onTimeout`, y un `title` opcional. La siguiente etapa empieza cuando una se aprueba; un rechazo en cualquier etapa termina el trabajo. Un jefe de equipo, luego 2 de 3 DBA:
+Desde la 7.12.0 una aprobación nombra a sus aprobadores por `roles`, `groups` (`<type>/<group>`) y `users` (`<type>/<username>`), cualquiera de los tres. El tipo es `local`, `ldap`, `entraid` u `oidc`, y un nombre solo es local. Una aprobación que no nombra a nadie espera a un admin. Con `stages`, la aprobación avanza en orden: cada etapa tiene sus propios aprobadores, `required`, `timeout` y `onTimeout`, y opcionalmente un `title`, `notifications` y `channels` propios. La siguiente etapa empieza cuando una se aprueba; un rechazo en cualquier etapa termina el trabajo. Un jefe de equipo, luego 2 de 3 DBA:
 
 ```yaml
 approval:
@@ -65,9 +65,89 @@ approval:
       onTimeout: reject
 ```
 
-Quien aprobó una etapa no puede aprobar una posterior, así que cada etapa requiere otra persona; pon `allowSameApprover: true` para permitirlo. La página del trabajo muestra las etapas en cadena, con los votos de la etapa en curso y quién falta por decidir. Un formulario con una sola aprobación y sin `stages` funciona como antes, como una etapa.
+Quien aprobó una etapa no puede aprobar una posterior, así que cada etapa requiere otra persona; pon `allowSameApprover: true` para permitirlo. Un admin siempre puede. La página del trabajo muestra las etapas en cadena, con los votos de la etapa en curso y quién falta por decidir. Un formulario con una sola aprobación y sin `stages` funciona como antes, como una etapa.
 
 En el diseñador, la sección **Pedir aprobación** de la pestaña **Visual** de un formulario edita las etapas: **Añadir etapa** añade una, y cada una tiene su título, roles, grupos, usuarios, quórum y tiempo límite.
+
+---
+
+## Varios aprobadores
+
+Desde la 7.12.0 `required` dice cuántas personas distintas deben aprobar antes de que se ejecute el trabajo, 1 por defecto. Aquí deben estar de acuerdo dos de los DBA:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  required: 2
+```
+
+- El trabajo sigue esperando hasta entonces, y su salida cuenta los votos: `approved by alice, 1 of 2`.
+- Cada persona vota una vez. El voto de un delegado cuenta por la persona a la que sustituye.
+- Un solo rechazo lo deniega, por muchos que hayan aprobado antes.
+- Un admin cuenta como un aprobador.
+- Un `required` mayor que el número de `users`, sin roles ni grupos, se rechaza al guardar el formulario: nunca se podría alcanzar.
+
+Con `stages`, cada etapa tiene un `required` propio.
+
+---
+
+## Un límite de tiempo
+
+Desde la 7.12.0 `timeout` dice cuántos segundos espera el trabajo su aprobación, y `onTimeout` qué pasa entonces: `reject`, el valor por defecto, o `approve`. Este se rechaza al cabo de un día:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  timeout: 86400
+  onTimeout: reject
+```
+
+- Sin un `timeout`, o con `0`, el trabajo espera hasta que alguien decida.
+- Con `required` mayor que 1, `onTimeout` decide, sin importar cuántos hayan aprobado hasta entonces.
+- Con `stages`, cada etapa tiene el suyo; una aprobada por su límite de tiempo inicia la siguiente etapa.
+- La salida del trabajo lo dice, `expired after 86400 seconds` o `automatically approved after 86400 seconds`. No es un voto.
+- Una [notificación](../notifications/jobs.html) con `onEvent: [timeout]` te avisa de ello.
+
+La [tarea del sistema](../jobs/system-tasks.html) **Terminar aprobaciones expiradas** lo comprueba cada minuto.
+
+---
+
+## Quién votó
+
+Desde la 7.12.0 se guarda cada voto: quién aprobó o rechazó, cuándo, por quién y un comentario opcional. La página del trabajo los muestra en **Votos**, y se conservan después de que se limpie el trabajo. Consulta [Quién votó](../profile/approvals/answering.html#who-voted).
+
+---
+
+## En un workflow
+
+Un [workflow](../workflows/running.html#approvals) pide una aprobación en sus nodos de aprobación, con los aprobadores, las etapas y los canales del `approval` de su formulario. Un nodo puede fijar su propio quórum y su propio límite de tiempo.
+
+---
+
+## Pedirla en Slack, Teams, Telegram o por correo
+
+Una aprobación envía su solicitud a las direcciones de correo de `notifications` y a los [canales de notificación](../notification-channels.html) de `channels`:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  notifications:
+    - dba-team@example.com
+  channels:
+    - dba-slack
+    - dba-teams
+```
+
+Desde la 7.12.0 el mensaje tiene **Aprobar** y **Rechazar**. Votan en el propio Slack cuando el canal usa una [app de Slack](../notification-channels/slack.html#voting-from-slack), y abren la revisión del trabajo en AnsibleForms desde un webhook de Slack, Microsoft Teams, Telegram y el correo. Consulta [Solicitudes de aprobación](../notifications/approvals.html).
 
 ---
 
@@ -100,10 +180,10 @@ Los atributos de un punto de aprobación:
       <td>
         <span id="approval_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">añadido en la versión {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -130,7 +210,7 @@ Ejemplos de puntos de aprobación, en YAML:
 {% for example in approval_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definición, en YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

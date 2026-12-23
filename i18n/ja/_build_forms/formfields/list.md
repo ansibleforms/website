@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: フォームフィールド
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "フィールド"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # List フィールド
@@ -22,13 +22,14 @@ list フィールドは行の表を表示し、各行は専用の **サブフォ
 
 list フィールドには次の機能があります。
 
-- 各行は全画面のサブフォームで編集するため、ネストしたリストを含むすべてのフィールドの種類を使用できます。
+- 各行はサブフォームで編集します。サブフォームは開いている間フォームの代わりに表示され、ネストしたリストを含むすべてのフィールドの種類を使用できます。
 - サブフォームは `subform` 型の独立したフォームであり、別々のフォームにある **複数の list フィールドで再利用** できます (たとえば、顧客、仕入先、注文などで 1 つの `Address` サブフォームを共有できます)。
-- マーカープロパティ (`insertMarker`、`updateMarker`、`deleteMarker`) により、冪等な playbook のパターンを実現できます。
+- マーカープロパティ (`insertMarker`、 `updateMarker`、 `deleteMarker`) により、冪等なプレイブックのパターンを実現できます。
 - `allowDelete: false` の場合、既存の行は保護されます。削除できるのは、現在のセッションで追加された行 ( `insertMarker` が付いた行) だけです。
 - `columns` プロパティで、サブフォームのどのフィールドを一覧表の列として表示するかを指定します。
 - 7.6.0 からは、 `readonlyColumns` で、選んだサブフォームのフィールドを既存の行では読み取り専用にできます。新しい行では引き続き入力できます。
-- 出力は常にオブジェクトの配列です。サブフォームのフィールドで宣言した `model`、`output`、`outputObject`、`valueColumn` は、extravars の生成時に反映されます。
+- 7.11.0 からは、 `protectMarker` で選んだ行を削除できないようにし、 `protectedColumns` でその一部のフィールドを読み取り専用にできます。
+- 出力は常にオブジェクトの配列です。サブフォームのフィールドで宣言した `model`、 `output`、 `outputObject`、 `valueColumn` は、extravars の生成時に反映されます。
 
 ---
 
@@ -105,10 +106,10 @@ list フィールドには次の機能があります。
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / 必須</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 一意</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">バージョン {{ var.version }} で追加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ list フィールドには次の機能があります。
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (既定)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} (既定)</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -214,7 +215,7 @@ list フィールドには次の機能があります。
 
 ### マーカーによる追跡 (冪等性に対応)
 
-事前に読み込まれた行は保護され、どの行が新規、変更、削除なのかをマーカーで playbook に伝えます。
+事前に読み込まれた行は保護され、どの行が新規、変更、削除なのかをマーカーでプレイブックに伝えます。
 
 ```yaml
 - name: people
@@ -246,9 +247,30 @@ list フィールドには次の機能があります。
 
 既存の行を編集すると、これらのフィールドは鍵のアイコン付きで無効になり、行はその値を保ちます。新しい行では他のフィールドと同じように入力でき、検証も適用されます。このプロパティはサブフォームではなく list に置くので、一つのサブフォームを、ある list では読み取り専用、別の list では編集可能にできます。これは古い `table` フィールドの `readonlyColumns` に代わるものです。
 
+### 保護された行
+
+7.11.0 からは、 `protectMarker` で行の列を一つ指定します。その列が true の行は削除できません。 `protectedColumns` には、その行で変更できないままにするフィールドを並べます。
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+この列はリストからではなく、必ず行自身のデータから取得され、出力にも残るので、プレイブックはどの行が保護されているかを判別できます。
+
 ### 行を事前に入力する
 
-list には 3 種類のソースから事前に値を入れられます。いずれの場合も、結果の行は、参照先サブフォームのフィールド名と一致するキーを持つオブジェクトである必要があります。
+list には 4 種類のソースから事前に値を入れられます。いずれの場合も、結果の行は、参照先サブフォームのフィールド名と一致するキーを持つオブジェクトである必要があります。
 
 #### 静的な `default`
 
@@ -411,5 +433,5 @@ list には 3 種類のソースから事前に値を入れられます。いず
 ```
 
 {: .note }
-> `__parent__` は **フロントエンド専用** のヘルパーです。Ansible の extravars からは取り除かれ、playbook に送られることはありません。
+> `__parent__` は **フロントエンド専用** のヘルパーです。Ansible の extravars からは取り除かれ、プレイブックに送られることはありません。
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Confidentialité et limites
-parent: Assistant de chat
+title: "Confidentialité et limites"
+parent: "Assistant de chat"
 nav_order: 3
-translated_from: 2c55a3588d22da1e5bee9d8430781d99222f056b
+translated_from: 781f025576e978d3678bd9d45630ffa4a76638dc
 ---
 
 # Confidentialité et limites
@@ -22,12 +22,13 @@ Ce qui sort du réseau, et les limites par utilisateur
 Pour les formulaires qui participent, ceci est envoyé au fournisseur :
 
 - les noms et descriptions des formulaires, les libellés des champs, les textes d'aide, les choix et les valeurs en cours de saisie ;
-- la conversation.
+- la conversation ;
+- quand l'utilisateur pose une question sur un job, son ID, son formulaire, son statut, son début et sa fin, et qui l'a lancé (seulement tant que **Laisser l'assistant suivre ses jobs** est activé dans les paramètres).
 
 Ceci n'est jamais envoyé au fournisseur, à la page ni au journal :
 
 - les mots de passe (l'utilisateur les saisit dans le navigateur), les identifiants stockés et la clé d'API ;
-- la sortie d'un job, et ses extravars stockées (l'assistant ne lit que le statut d'un job, et seulement quand **Laisser l'assistant suivre ses jobs** est activé dans les paramètres).
+- la sortie d'un job, et ses extravars enregistrées.
 
 Tout ce qui se trouve sous une clé qui ressemble à un secret (`password`, `secret`, `token`, `api_key`, ...) est masqué avant que le modèle ou la page ne le voie.
 
@@ -37,7 +38,7 @@ Pour garder les données des formulaires en interne, utilisez votre propre tenan
 
 ## Limites
 
-Les limites suivantes se règlent sur la page des paramètres :
+Les limites suivantes se règlent sur la page des paramètres, dans son onglet **Limites** :
 
 - **Messages par conversation** (20) : après quoi l'utilisateur doit commencer une nouvelle conversation.
 - **Tours d'outils par message** (6) : combien de fois le modèle peut appeler un outil avant de répondre.

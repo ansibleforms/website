@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Mail
-parent: Meldingskanalen
+title: "Mail"
+parent: "Kanalen"
 nav_order: 1
-translated_from: 2fb38936c82366b19f36681671ff55d3e00213dc
+translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
 ---
 
 # Mail
@@ -44,7 +44,7 @@ Het eerste mailkanaal wordt de standaard.
 
 Er is steeds één mailkanaal de standaard, in de lijst gemarkeerd met een pilletje **Standaard**. **Als standaard instellen** in het menu van een rij verplaatst dat naar een ander kanaal, net als de schakelaar **Standaard** op het tabblad **Details** van de pagina van een kanaal.
 
-Vanaf 7.6.0 verstuurt de app helemaal geen mail zolang geen enkel mailkanaal de standaard is, of zolang het standaardkanaal is uitgeschakeld. Vóór 7.6.0 stonden de mailinstellingen op de instellingenpagina; de upgrade maakte er een standaardmailkanaal `default` van, met een nieuwe smtp-referentie `mail-login` voor zijn aanmelding.
+Vanaf 7.6.0 verstuurt de app geen mail zolang geen enkel mailkanaal de standaard is, of zolang het standaardkanaal is uitgeschakeld; alleen een formulier dat een eigen mailkanaal noemt, verstuurt nog via dat kanaal. Vóór 7.6.0 stonden de mailinstellingen op de instellingenpagina; de upgrade maakte er een standaardmailkanaal `default` van, met een nieuwe smtp-referentie `mail-login` voor zijn aanmelding.
 
 ---
 
@@ -56,7 +56,7 @@ Een kanaal dat gemaakt is voordat referenties een server bevatten, houdt zijn ei
 
 ## Wat het verstuurt
 
-Een goedkeuringsverzoek is een mail met de titel en het bericht van het formulier en, vanaf 7.12.0, drie knoppen: **Goedkeuren**, **Afwijzen** en **Job openen**. Goedkeuren en Afwijzen openen de beoordeling van de job in AnsibleForms met die keuze klaar; de goedkeurder bevestigt daar nog. Een jobmelding is een mail met haar titel, haar tekst en een knop naar de job. Zonder **Publieke root URL** (**Systeem > Algemeen**, tabblad **Server**) hebben de mails geen knoppen, omdat er geen adres is om naar te linken.
+Een goedkeuringsverzoek is een mail met de titel en het bericht van het formulier en, vanaf 7.12.0, drie knoppen: **Goedkeuren**, **Afwijzen** en **Job openen**. Goedkeuren en Afwijzen openen de beoordeling van de job in AnsibleForms met die keuze klaar; de goedkeurder bevestigt daar nog. Een jobmelding is een mail met haar titel, haar tekst en een knop naar de job; als een job eindigt, is de tekst de uitvoer van de job. Zolang de **Publieke root URL** (**Systeem > Algemeen**, tabblad **Server**) leeg is, wordt geen van beide verstuurd en meldt het log dat, al werkt **Test versturen** wel.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Le verrou du concepteur
-parent: Concepteur
+title: "Le verrou du concepteur"
+parent: "Concepteur"
 nav_order: 1
-translated_from: 72a8b20b9a9b7c182eec3cdc4a6e6115cd0155b7
+translated_from: 0c60ee1918a9ec6867389455e61eabe0bd2240a4
 ---
 
 # Le verrou du concepteur
@@ -19,7 +19,7 @@ Une seule personne modifie à la fois
 
 ## Prendre le verrou
 
-Le concepteur est désactivé tant que vous ne l'activez pas, avec l'interrupteur en haut à droite du concepteur. L'activer prend le verrou : dès lors, vous êtes le seul à pouvoir enregistrer, jusqu'à ce que vous le désactiviez de nouveau.
+Le concepteur est désactivé tant que vous ne l'activez pas, avec **Démarrer le designer**, l'interrupteur en haut à droite du concepteur. L'activer prend le verrou : dès lors, vous seul pouvez enregistrer, jusqu'à ce que vous le désactiviez de nouveau. Le concepteur tire d'abord les dépôts de formulaires, pour que vous modifiiez leur dernier état, et l'interrupteur indique alors **Verrouillé par moi**. Le désactiver avec des modifications non enregistrées demande quoi en faire.
 
 Sans le verrou, le concepteur affiche **Le designer n'est pas actif**, et rien ne peut être modifié.
 
@@ -29,7 +29,7 @@ Les enregistrements ne se chevauchent jamais : depuis la 7.3.0, pendant qu'un en
 
 ## Quand quelqu'un d'autre l'a
 
-Pendant qu'un autre utilisateur détient le verrou, le concepteur affiche **Le designer est utilisé par** cet utilisateur, et rien d'autre : ni sections, ni fichiers.
+Pendant qu'un autre utilisateur détient le verrou, le concepteur affiche **Le designer est utilisé par** cet utilisateur, et rien d'autre : aucun fichier, et les sections du menu de gauche grisées.
 
 L'interrupteur apparaît activé mais grisé, avec **Verrouillé par** et le nom de l'utilisateur à côté. Vous pouvez prendre le verrou dès qu'il désactive le concepteur. Chaque concepteur ouvert le voit aussitôt quand le verrou est pris ou libéré, sans rechargement.
 

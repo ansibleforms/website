@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Camps de formulari
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Camps"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # Camp List
@@ -22,12 +22,13 @@ Un camp list mostra una taula de files, cadascuna creada i editada en un panell 
 
 El camp list ofereix les possibilitats següents:
 
-- Cada fila s'edita en un subformulari a pantalla completa, amb accés a tots els tipus de camp, incloses les llistes niades.
+- Cada fila s'edita en un subformulari que ocupa el lloc del formulari mentre és obert, amb accés a tots els tipus de camp, incloses les llistes niades.
 - El subformulari és un formulari en si mateix, de tipus `subform`, i es pot **reutilitzar en diversos camps list** de formularis diferents (p. ex. un sol subformulari `Address` compartit per clients, proveïdors, comandes…).
 - Les propietats de marcatge (`insertMarker`, `updateMarker`, `deleteMarker`) permeten patrons de playbook idempotents.
 - Amb `allowDelete: false`, les files que ja existien estan protegides; només es poden eliminar les files afegides a la sessió actual (les que porten l'`insertMarker`).
 - La propietat `columns` controla quins camps del subformulari apareixen com a columnes a la taula de resum.
 - Des de la 7.6.0, `readonlyColumns` manté de només lectura els camps del subformulari triats a les files existents, i les files noves els continuen emplenant.
+- Des de la 7.11.0, `protectMarker` impedeix suprimir les files que triïs, i `protectedColumns` en manté alguns camps només de lectura.
 - La sortida és sempre una matriu d'objectes. Quan es generen les extravars, es respecten els `model`, `output`, `outputObject` i `valueColumn` declarats als camps del subformulari.
 
 ---
@@ -105,10 +106,10 @@ Les propietats disponibles per a un camp `list`, agrupades per finalitat:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatori</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / únic</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">afegit a la versió {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ Les propietats disponibles per a un camp `list`, agrupades per finalitat:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (per defecte)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ Des de la 7.6.0 una llista indica, amb `readonlyColumns`, els camps del subformu
 
 En editar una fila existent, aquests camps es mostren amb un cadenat, desactivats, i la fila en conserva els valors; una fila nova els emplena com qualsevol altre camp, i la validació continua aplicant-se. La propietat va a la llista, no al subformulari, així que un subformulari pot ser de només lectura en una llista i editable en una altra. Substitueix el `readonlyColumns` de l'antic `table`.
 
+### Files protegides
+
+Des de la 7.11.0 `protectMarker` nomena una columna de les files: una fila on és certa no es pot suprimir, i `protectedColumns` llista els camps que hi queden tal com estan:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+La columna ve de les dades de les mateixes files, mai de la llista, i es conserva a la sortida, de manera que el playbook sap quines files estan protegides.
+
 ### Emplenar les files per endavant
 
-Una llista es pot emplenar per endavant des de tres fonts. En tots els casos, les files resultants han de ser objectes les claus dels quals coincideixin amb els noms dels camps del subformulari referenciat.
+Una llista es pot emplenar per endavant des de quatre fonts. En tots els casos, les files resultants han de ser objectes les claus dels quals coincideixin amb els noms dels camps del subformulari referenciat.
 
 #### `default` estàtic
 

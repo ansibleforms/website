@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formularze Ansible
+title: "Ansible"
 parent: "Typy formularzy"
-nav_order: 2
-translated_from: d0007470982977b708bc28f316637d91b1cf09dd
+nav_order: 1
+translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
 ---
 
 # Formularze Ansible
@@ -55,14 +55,16 @@ Od wersji 7.9.0 formularz ansible może wskazać obraz, w którym działają jeg
 ```yaml
 name: Create a volume
 type: ansible
+roles: [default]
 playbook: netapp/create-volume.yml
 runner: zone-a
 executionEnvironment: rte-netapp
+fields: []
 ```
 
-Wymaga runnera, który uruchamia każde zadanie w osobnym kontenerze, czyli [Runnera](../rte/runner/) napisanego w Go. [Runner Node](../rte/run.html) uruchamia każde zadanie we własnym obrazie: zadanie, które tam wskazuje obraz, kończy się błędem z tą informacją, a pod polem Projektant ostrzega `Runner <name> runs every job in its own image: name a runner written in Go.` Nazwa, która nie jest obrazem, w którym zadanie może działać, np. środowisko wykonawcze, którego nigdy nie zbudowano, też kończy zadanie błędem.
+Wymaga runnera, który uruchamia każde zadanie w osobnym kontenerze, czyli [runnera AnsibleForms](../rte/runner/). [Runner Node](../rte/run.html) uruchamia każde zadanie we własnym obrazie: zadanie, które tam wskazuje obraz, kończy się błędem z tą informacją, a pod polem Projektant ostrzega `Runner <name> runs every job in its own image: name a runner written in Go.` Nazwa, która nie jest obrazem, w którym zadanie może działać, np. środowisko wykonawcze, którego nigdy nie zbudowano, też kończy zadanie błędem.
 
-Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie Ustawienia [jego strony](../runners/runner-page.html#the-settings-tab), a w przeciwnym razie we własnym `RTE_IMAGE` Runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie `__executionEnvironment__` ustawia go przy uruchomieniu, a krok ansible [formularza wieloetapowego](multistep.html) może wskazać własny.
+Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie Ustawienia [jego strony](../runners/runner-page.html#the-settings-tab), a w przeciwnym razie we własnym `RTE_IMAGE` runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie `__executionEnvironment__` ustawia go przy uruchomieniu, a krok ansible [formularza wieloetapowego](multistep.html) może wskazać własny.
 
 ---
 
@@ -92,9 +94,9 @@ Właściwości specyficzne dla `type: ansible`, oprócz [wspólnych właściwoś
       <td>
         <span id="ansible_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / wymagane</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -111,9 +113,9 @@ Właściwości specyficzne dla `type: ansible`, oprócz [wspólnych właściwoś
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (domyślnie)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Filas de una lista
-parent: Validación del lanzamiento
+title: "Filas de una lista"
+parent: "Validación del lanzamiento"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Filas de una lista
@@ -28,7 +28,7 @@ Un usuario del navegador solo lo nota en un caso: los datos de la fuente cambiar
 
 Las filas que fallan aparecen en `rowErrors` con su `index` (un campo `yaml` no tiene) y en el log como `disks[1].size (maxValue)`.
 
-Un lanzamiento puede contener como máximo **500 filas** entre todos los niveles de anidamiento, ya que cada fila ejecuta las consultas de su subformulario.
+El servidor resuelve como mucho **500 filas** por lanzamiento entre todos los niveles de anidamiento, ya que cada una ejecuta las consultas de su subformulario. Las filas sin tocar y las eliminadas no cuentan. Un lanzamiento con más se rechaza.
 
 ---
 

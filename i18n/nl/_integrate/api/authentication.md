@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Authenticatie
-parent: REST API
+title: "Authenticatie"
+parent: "REST API"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # Authenticatie
@@ -56,7 +56,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-Het antwoord bevat een nieuw paar, in dezelfde vorm als bij het aanmelden. Een refresh token werkt één keer: bewaar het nieuwe voor de volgende vernieuwing.
+Het antwoord bevat een nieuw paar, in dezelfde vorm als bij het aanmelden. Een refresh-token werkt één keer: bewaar het nieuwe voor de volgende vernieuwing. Vanaf 7.2.0 krijgt een tweede vernieuwing met hetzelfde token vlak na de eerste, van een script dat twee keer tegelijk draait, `409` als antwoord met de code `refresh_token_replaced`: gebruik het paar dat de andere kreeg.
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }
@@ -66,7 +66,7 @@ Het antwoord bevat een nieuw paar, in dezelfde vorm als bij het aanmelden. Een r
 
 ## Langlevende tokens
 
-Een script dat zonder toezicht draait, kan een token gebruiken dat langer meegaat. Vanaf 7.3.0 is daarvoor de rol-optie `allowApiTokens` nodig:
+Een script dat zonder toezicht draait, kan een token gebruiken dat langer meegaat. Vanaf 7.3.0 is daarvoor de rolinstelling `allowApiTokens` nodig:
 
 * Maak er een aan onder [Profiel > API-tokens](../profile/api-token.html).
 * Of meld je aan met de queryparameter `expiryDays`, voor een token dat zoveel dagen geldig is:

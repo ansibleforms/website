@@ -1,15 +1,15 @@
 ---
 layout: default
-title: マルチステップフォーム
+title: "マルチステップ"
 parent: "フォームの種類"
-nav_order: 5
-translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
+nav_order: 7
+translated_from: fa185910afbe4fc353d6c136e1dc8ecf79b20f17
 ---
 
 # マルチステップフォーム
 {: .no_toc }
 
-1 つのフォームから複数の playbook やテンプレートを順に実行する
+1 つのフォームから複数のプレイブックやテンプレートを順に実行する
 {: .fs-6 .fw-300 }
 
 ---
@@ -97,10 +97,10 @@ translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
       <td>
         <span id="step_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / 必須</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 一意</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">バージョン {{var.version}} で追加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -119,9 +119,9 @@ translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (既定)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} (既定)</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -194,7 +194,7 @@ translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 
 ## 例
 
-マルチステップフォームは複数のジョブを順に実行し、各ステップが独自の playbook または AWX テンプレートを起動します。すべてのステップはフォームのフィールドを共有します。既定では各ステップが extravars 全体を受け取り、ステップの `key` を指定するとその部分だけに限定されます。
+マルチステップフォームは複数のジョブを順に実行し、各ステップが独自のプレイブックまたは AWX テンプレートを起動します。すべてのステップはフォームのフィールドを共有します。既定では各ステップが extravars 全体を受け取り、ステップの `key` を指定するとその部分だけに限定されます。
 
 ### サーバーを作成して設定する
 

@@ -1,96 +1,58 @@
 ---
 layout: default
-title: Genehmigungen
-parent: Ihr Profil
-nav_order: 6
-translated_from: ee21a50a3e8e328c74d2ed11236047ca0b9ab300
+title: "Genehmigungen"
+nav_order: 5
+has_children: true
+has_toc: false
+translated_from: ba18c917823bc7a7112f5147e4a48d3883fd4a74
 ---
 
 # Genehmigungen
 {: .no_toc }
 
-Genehmigungen in Ihrer Abwesenheit an Benutzer, Gruppe oder Rolle
+Die Jobs genehmigen oder ablehnen, die auf Sie warten, und Ihre Genehmigungen in Ihrer Abwesenheit übertragen
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+Für alle, die Jobs genehmigen: was auf Sie wartet und wer antwortet, während Sie abwesend sind.
 
 ---
 
-## Was eine Vertretung bewirkt
+## Wie Genehmigungen funktionieren
 
-Ab 7.12.0 übergibt eine Vertretung Ihre Genehmigungen für eine Weile an jemand anderen, etwa für einen Urlaub. Sie geht an eines von dreien:
+Ein Formular kann eine Genehmigung verlangen, bevor es läuft, oder zwischen zwei seiner Schritte. Sein Job wartet dann, bis die im Formular genannten Personen geantwortet haben, und läuft je nach Antwort weiter oder endet.
 
-- **Einen Benutzer**: Dieser Benutzer stimmt für Sie ab.
-- **Eine Gruppe**: Jedes Mitglied der Gruppe stimmt für Sie ab.
-- **Eine Rolle**: Jeder mit der Rolle stimmt für Sie ab.
+Sie können in der App antworten oder von einer Nachricht aus beginnen: Ab 7.12.0 hat eine Anfrage in Slack, Microsoft Teams, Telegram oder Ihrer Mail **Genehmigen** und **Ablehnen**. Mit einer [Slack-App](../notification-channels/slack.html#voting-from-slack) stimmen Sie in Slack selbst ab; die anderen öffnen den Job in AnsibleForms, wo Sie bestätigen (siehe [Wo Sie antworten können](approvals/answering.html#where-you-can-answer)).
 
-Vom ersten bis zum letzten Tag, beide eingeschlossen, in der Zeitzone der App (**Einstellungen > Erscheinungsbild > Standardwerte**), genehmigt oder lehnt Ihre Vertretung für Sie in jeder Genehmigungsstufe ab, die Sie nennt: über eine Ihrer Rollen, eine Ihrer Gruppen oder Ihren Benutzer. Siehe [Vertretung](../forms/approval.html#delegation) auf der Seite der Genehmigung.
-
-- Eine Gruppe oder Rolle wird bei der Abstimmung geprüft: Wer dann darin ist, darf für Sie abstimmen.
-- Sie zählen einmal im Quorum der Stufe, wer auch immer für Sie abstimmt.
-- Die Stimmen des Jobs sagen, wer für wen abgestimmt hat: `approved by john, for ldap/maria`.
-- Über eine Gruppe oder Rolle sagen sie auch, welche: `approved by john (ldap/DBAs), for ldap/maria`.
-- Ihre Vertretung stimmt nie für Sie bei einem Job ab, den Sie selbst gestartet haben, außer die Genehmigung setzt `allowSelf`.
-- Ihre Vertretung kann nicht weitergeben, was Sie übertragen haben, und eine Vertretung wirkt nicht, solange einer von Ihnen gesperrt ist.
-- Ihre Gruppen sind die Ihrer letzten Anmeldung: Ein Verzeichnisbenutzer, der sich nie angemeldet hat, hat noch keine.
+Während Ihrer Abwesenheit kann dank einer Vertretung jemand anderes für Sie antworten. Wie ein Formular eine Genehmigung verlangt, steht unter [Genehmigungspunkte](../forms/approval.html), für alle, die Formulare bauen.
 
 ---
 
-## Die Ansicht
+## Was eine Genehmigung kann
 
-Ab 7.12.0 hat **Profil > Genehmigungen** zwei Tabs, jeder eine Tabelle mit ihrer Anzahl neben dem Namen:
+Release 7.12.0 hat all das gebracht. Das Formular legt die Genehmiger, die Stufen und die Frist fest; der Rest steht bei jeder Genehmigung bereit:
 
-- **Meine Vertretungen** (`/profile/approvals`): die Vertretungen, die Sie vergeben haben, mit **Delegiert an**, dem ersten und letzten Tag und einem Kommentar.
-- **An mich übertragen** (`/profile/approvals/to-me`): die Vertretungen, die Sie erreichen, mit **Delegiert von**, schreibgeschützt.
+| Was | Was es für Sie bedeutet | Mehr lesen |
+|---|---|---|
+| **Mehrere Genehmiger (Quorum)** | Der Job wartet, bis genügend verschiedene Personen genehmigt haben, etwa 2 von 3 | [Mehrere Genehmiger](../forms/approval.html#several-approvers) |
+| **Stufen** | Eine Gruppe genehmigt nach der anderen, jede Stufe mit eigenen Genehmigern und eigenem Quorum | [Genehmiger und Stufen](../forms/approval.html#approvers-and-stages) |
+| **Gruppen und Benutzer** | Genehmiger werden außer über eine Rolle auch über eine Gruppe oder als Benutzer genannt | [Genehmiger und Stufen](../forms/approval.html#approvers-and-stages) |
+| **Frist** | Entscheidet niemand rechtzeitig, wird der Job von selbst abgelehnt oder genehmigt | [Eine Frist](../forms/approval.html#a-time-limit) |
+| **Vertretung** | Ein Benutzer, eine Gruppe oder eine Rolle antwortet für Sie, während Sie abwesend sind | [Ihre Genehmigungen übertragen](approvals/delegating.html) |
+| **Aus einer Nachricht antworten** | Slack, Teams, Telegram und Mail enthalten **Genehmigen** und **Ablehnen** | [Wo Sie antworten können](approvals/answering.html#where-you-can-answer) |
+| **Kommentare und Stimmen** | Sie sagen, warum, und der Job zeigt, wer wann und für wen abgestimmt hat | [Wer abgestimmt hat](approvals/answering.html#who-voted) |
 
-**An mich übertragen** listet die, die Ihnen namentlich gegeben wurden, und die, die Sie über eine Ihrer Gruppen oder Rollen erreichen. Seine Spalte **Delegiert an** zeigt, welche. Jeder Tab hat die übliche Suche, **Spalten** und **CSV exportieren** in der Titelzeile.
-
----
-
-## Eine neue Vertretung
-
-**Neue Vertretung** in der Titelzeile von **Meine Vertretungen** öffnet einen Dialog. Sein erstes Feld, **Vertreten durch**, wählt die Art: **Benutzer**, **Gruppe** oder **Rolle**. Das Feld darunter folgt der Wahl:
-
-- **Benutzer**: `ldap/maria`. Wer für Sie genehmigt, als Typ/Benutzername; ein bloßer Name ist lokal.
-- **Gruppe**: `ldap/DBAs`. Jedes Mitglied der Gruppe darf für Sie genehmigen.
-- **Rolle**: `dba`. Jeder mit der Rolle darf für Sie genehmigen.
-
-Beim Tippen schlägt es Ihre eigenen Gruppen und Rollen vor, und alle Benutzer, Gruppen und Rollen, wenn Sie diese in den Einstellungen sehen dürfen. Ein unbekannter Name wird trotzdem angenommen, etwa ein Verzeichnisbenutzer, der sich noch nicht angemeldet hat.
-
-Dann **Beginn** und **Ende**, der erste und der letzte Tag, und ein optionaler **Kommentar**, etwa der Grund.
-
-- Eine Vertretung an sich selbst, eine, die vor ihrem Beginn endet, oder eine, die sich mit einer anderen Ihrer Vertretungen überschneidet, wird abgelehnt.
-- **Vertretung entfernen** im Menü einer Zeile beendet eine.
-- Eine in einem Repository gehaltene Vertretung zeigt stattdessen ein Schloss und wird in ihren Dateien geändert.
+Zwei Regeln sorgen dafür, dass eine zweite Person hinsieht: Ab 7.3.0 genehmigen Sie keinen Job, den Sie gestartet haben, und ab 7.12.0 genehmigen Sie nicht zwei Stufen desselben Jobs. Ein Formular kann jede der beiden aufheben.
 
 ---
 
-## Wer übertragen darf
+## In diesem Abschnitt
 
-Jeder Benutzer darf, außer eine seiner Rollen schaltet die Rollenoption `allowApprovalDelegation` aus (siehe [Rollenoptionen](../repositories/roles.html#role-options)). Dann sagt die Ansicht es und bietet keine **Neue Vertretung** an.
+Jedes Thema hat eine eigene Seite:
 
----
-
-## Alle Vertretungen, in den Einstellungen
-
-**Einstellungen > Zugriff > Vertretungen** listet für einen Admin die Vertretungen aller Benutzer auf, mit dem Symbol eines Benutzers, einer Gruppe oder einer Rolle vor jeder Vertretung. **Neu** und **Bearbeiten** öffnen denselben Dialog, zusätzlich mit **Benutzer**. Eine Vertretung kann auch aus einem Repository mit dem Verwendungstyp **Vertretungen** kommen, in einer Liste `controller_approval_delegations:` (siehe [Konfiguration in git](../repositories/config-as-code.html#approval-delegations)), oder aus dem Abschnitt `approval_delegations:` des Config-Seeds:
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` ist `user`, `group` oder `role`, `user`, wenn es fehlt, und sagt, was `delegate_to` nennt.
-
-Jeder Eintrag wird an seinem Benutzer und seinem ersten Tag erkannt.
+| Seite | Inhalt |
+|---|---|
+| [Eine Genehmigung beantworten](approvals/answering.html) | Einen Job in der App, in Slack oder aus einer Nachricht in Teams, Telegram oder Ihrer Mail genehmigen oder ablehnen |
+| [Ihre Genehmigungen übertragen](approvals/delegating.html) | Jemand anderen für Sie genehmigen lassen, während Sie abwesend sind |
+| [Vertretungen verwalten](approvals/managing.html) | Wer übertragen darf und die Vertretungen aller Benutzer |

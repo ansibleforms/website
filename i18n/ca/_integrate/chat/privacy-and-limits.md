@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Privadesa i límits
-parent: Assistent de xat
+title: "Privadesa i límits"
+parent: "Assistent de xat"
 nav_order: 3
-translated_from: 2c55a3588d22da1e5bee9d8430781d99222f056b
+translated_from: 781f025576e978d3678bd9d45630ffa4a76638dc
 ---
 
 # Privadesa i límits
@@ -22,12 +22,13 @@ Què surt de la xarxa, i els límits per usuari
 Dels formularis que hi participen, s'envia al proveïdor el següent:
 
 - els noms i les descripcions dels formularis, les etiquetes dels camps, els textos d'ajuda, les opcions i els valors que s'estan emplenant;
-- la conversa.
+- la conversa;
+- quan l'usuari pregunta per una tasca, el seu ID, formulari, estat, inici i final, i qui l'ha llançada (només mentre **Deixa que l'assistent segueixi les seves tasques** està activat a la configuració).
 
 El següent no s'envia mai al proveïdor, a la pàgina ni al registre:
 
 - les contrasenyes (l'usuari les introdueix al navegador), les credencials desades i la clau d'API;
-- la sortida d'una tasca, i les seves extravars desades (l'assistent només llegeix l'estat d'una tasca, i només quan **Deixa que l'assistent segueixi els seus jobs** està activat a la configuració).
+- la sortida d'una tasca, i les extravars que té desades.
 
 Tot el que hi ha sota una clau que sembla un secret (`password`, `secret`, `token`, `api_key`, ...) s'emmascara abans que el model o la pàgina ho vegin.
 
@@ -37,7 +38,7 @@ Per mantenir les dades dels formularis a casa, fes servir el teu propi tenant (A
 
 ## Límits
 
-Els límits següents es defineixen a la pàgina de configuració:
+Els límits següents es defineixen a la pàgina de configuració, a la pestanya **Límits**:
 
 - **Missatges per conversa** (20) - després dels quals l'usuari ha de començar una conversa nova.
 - **Rondes d'eines per missatge** (6) - quantes vegades pot cridar el model una eina abans de respondre.

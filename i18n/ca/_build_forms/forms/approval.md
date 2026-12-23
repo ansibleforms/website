@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Punts d'aprovació
-parent: "Tipus de formulari"
-nav_order: 8
-translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
+title: "Punts d'aprovació"
+parent: "Fitxers de formulari"
+nav_order: 6
+translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
 ---
 
 # Punts d'aprovació
@@ -32,7 +32,7 @@ Un punt d'aprovació atura la tasca en el lloc que ocupa al formulari fins que u
 
 ## Aprovar la teva pròpia tasca
 
-A partir de la 7.3.0, l'usuari que ha llançat una tasca no la pot aprovar, encara que tingui un dels rols de l'aprovació, de manera que cal una segona persona; un administrador sempre pot aprovar, també les seves pròpies tasques. Qui l'ha llançada encara pot rebutjar (retirar) la seva pròpia tasca. Posa `allowSelf: true` quan també la pugui aprovar, per exemple en un formulari de proves:
+A partir de la 7.3.0, l'usuari que ha llançat una tasca no la pot aprovar, encara que tingui un dels rols de l'aprovació, de manera que cal una segona persona; un administrador sempre pot aprovar, també les seves pròpies tasques. Qui l'ha llançada i n'és un dels aprovadors encara pot rebutjar la seva pròpia tasca, per retirar-la. Posa `allowSelf: true` quan també la pugui aprovar, per exemple en un formulari de proves:
 
 ```yaml
 approval:
@@ -47,7 +47,7 @@ approval:
 
 ## Aprovadors i etapes
 
-Des de la 7.12.0 una aprovació anomena els seus aprovadors per `roles`, `groups` locals (`local/<group>`) i `users` (`<type>/<username>`, un nom sol és local), qualsevol dels tres. Amb `stages`, l'aprovació avança en ordre: cada etapa té els seus aprovadors, `required`, `timeout` i `onTimeout`, i un `title` opcional. La següent etapa comença quan una s'aprova; un rebuig a qualsevol etapa acaba la tasca. Un cap d'equip, després 2 de 3 DBA:
+Des de la 7.12.0 una aprovació anomena els seus aprovadors per `roles`, `groups` (`<type>/<group>`) i `users` (`<type>/<username>`), qualsevol dels tres. El tipus és `local`, `ldap`, `entraid` o `oidc`, i un nom sol és local. Una aprovació que no n'anomena cap espera un administrador. Amb `stages`, l'aprovació avança en ordre: cada etapa té els seus aprovadors, `required`, `timeout` i `onTimeout`, i opcionalment un `title`, `notifications` i `channels` propis. La següent etapa comença quan una s'aprova; un rebuig a qualsevol etapa acaba la tasca. Un cap d'equip, després 2 de 3 DBA:
 
 ```yaml
 approval:
@@ -65,9 +65,89 @@ approval:
       onTimeout: reject
 ```
 
-Qui ha aprovat una etapa no pot aprovar-ne una de posterior, així que cada etapa demana una altra persona; posa `allowSameApprover: true` per permetre-ho. La pàgina de la tasca mostra les etapes en cadena, amb els vots de l'etapa en curs i qui ha de decidir encara. Un formulari amb una sola aprovació i sense `stages` funciona com abans, com una etapa.
+Qui ha aprovat una etapa no pot aprovar-ne una de posterior, així que cada etapa demana una altra persona; posa `allowSameApprover: true` per permetre-ho. Un administrador sempre pot. La pàgina de la tasca mostra les etapes en cadena, amb els vots de l'etapa en curs i qui ha de decidir encara. Un formulari amb una sola aprovació i sense `stages` funciona com abans, com una etapa.
 
 Al dissenyador, la secció **Demanar aprovació** de la pestanya **Visual** d'un formulari edita les etapes: **Afegir etapa** n'afegeix una, i cadascuna té el seu títol, rols, grups, usuaris, quòrum i temps límit.
+
+---
+
+## Diversos aprovadors
+
+Des de la 7.12.0 `required` diu quantes persones diferents han d'aprovar abans que la tasca s'executi, 1 per defecte. Aquí s'hi han d'avenir dos dels DBA:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  required: 2
+```
+
+- La tasca continua esperant fins llavors, i la seva sortida compta els vots: `approved by alice, 1 of 2`.
+- Cada persona vota una vegada. El vot d'un delegat compta per a la persona que substitueix.
+- Un sol rebuig la rebutja, per moltes persones que l'hagin aprovada abans.
+- Un administrador compta com un aprovador.
+- Un `required` més gran que el nombre de `users`, sense rols ni grups, es rebutja en desar el formulari: no es podria complir mai.
+
+Amb `stages`, cada etapa té el seu propi `required`.
+
+---
+
+## Un temps límit
+
+Des de la 7.12.0 `timeout` diu quants segons espera la tasca la seva aprovació, i `onTimeout` què passa llavors: `reject`, el valor per defecte, o `approve`. Aquesta es rebutja al cap d'un dia:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  timeout: 86400
+  onTimeout: reject
+```
+
+- Sense un `timeout`, o amb `0`, la tasca espera fins que algú decideixi.
+- Amb un `required` superior a 1, `onTimeout` decideix sigui quin sigui el nombre d'aprovacions fins llavors.
+- Amb `stages`, cada etapa té el seu; una etapa aprovada pel seu temps límit inicia la següent.
+- La sortida de la tasca ho diu, `expired after 86400 seconds` o `automatically approved after 86400 seconds`. No és un vot.
+- Una [notificació](../notifications/jobs.html) amb `onEvent: [timeout]` te n'informa.
+
+El [procés del sistema](../jobs/system-tasks.html) **Acabar aprovacions caducades** ho comprova cada minut.
+
+---
+
+## Qui ha votat
+
+Des de la 7.12.0 es conserva cada vot: qui ha aprovat o rebutjat, quan, en nom de qui, i un comentari opcional. La pàgina de la tasca els mostra a **Vots**, i es conserven després de netejar la tasca. Vegeu [Qui ha votat](../profile/approvals/answering.html#who-voted).
+
+---
+
+## En un workflow
+
+Un [workflow](../workflows/running.html#approvals) demana una aprovació als seus nodes d'aprovació, amb els aprovadors, les etapes i els canals de l'`approval` del seu formulari. Un node pot definir el seu propi quòrum i temps límit.
+
+---
+
+## Demanar-la per Slack, Teams, Telegram o correu
+
+Una aprovació envia la seva sol·licitud a les adreces de correu de `notifications` i als [canals de notificació](../notification-channels.html) de `channels`:
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  notifications:
+    - dba-team@example.com
+  channels:
+    - dba-slack
+    - dba-teams
+```
+
+Des de la 7.12.0 el missatge té **Aprova** i **Rebutja**. Voten des del mateix Slack quan el canal fa servir una [aplicació de Slack](../notification-channels/slack.html#voting-from-slack), i obren la revisió de la tasca a AnsibleForms des d'un webhook de Slack, Microsoft Teams, Telegram i el correu. Vegeu [Sol·licituds d'aprovació](../notifications/approvals.html).
 
 ---
 
@@ -100,10 +180,10 @@ Els atributs d'un punt d'aprovació:
       <td>
         <span id="approval_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatori</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / únic</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">afegit a la versió {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -130,7 +210,7 @@ Exemples de punts d'aprovació, en YAML:
 {% for example in approval_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definició, en YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

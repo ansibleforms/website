@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Remote-Ausdrücke
-parent: Ausdrücke
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Remote-Ausdrücke"
+parent: "Ausdrücke"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Remote-Ausdrücke
@@ -17,10 +17,10 @@ Serverseitige Funktionen für Datumswerte, Netzwerke, Dateien, SSH und nummerier
 
 ---
 
-Die folgenden Beispiele laufen mit der Feldeigenschaft `runLocal: false` (Standard).  
+Die folgenden Beispiele laufen mit der Feldeigenschaft `runLocal: false` (Standard).
 Sie werden auf der Serverseite ausgewertet.
 
-Da das Auswerten von Code auf dem Server ein Sicherheitsrisiko ist, wird der Ausdruck bereinigt und auf die Funktionen beschränkt, die AnsibleForms mitbringt, sowie auf die [Funktionen, die Sie selbst hinzufügen](#your-own-functions).  
+Da das Auswerten von Code auf dem Server ein Sicherheitsrisiko ist, wird der Ausdruck bereinigt und auf die Funktionen beschränkt, die AnsibleForms mitbringt, sowie auf die [Funktionen, die Sie selbst hinzufügen](#your-own-functions).
 Serverseitige Ausdrücke sind dafür gedacht, Informationen aus Datenquellen wie Dateien, REST-APIs und SSH-Befehlen abzurufen.
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Einen Namen mit fortlaufender Nummerierung ermitteln
 
-In einem Array von Zeichenketten mit fortlaufenden Nummern (server001, server002, ...) müssen Sie eventuell den nächsten freien Namen finden.  
+In einem Array von Zeichenketten mit fortlaufenden Nummern (server001, server002, ...) müssen Sie eventuell den nächsten freien Namen finden.
 Diese Funktion gibt es auch als lokalen Ausdruck (ohne das Präfix `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

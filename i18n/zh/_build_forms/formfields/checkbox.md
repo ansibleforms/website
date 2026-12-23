@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Checkbox
-parent: 表单字段
-nav_order: 8
-translated_from: 6dac54ad9b2bf8aed718b116f4a9d9be4a8184e6
+title: "Checkbox"
+parent: "字段"
+nav_order: 6
+translated_from: b55c010d99c8eaeae33c7bd2f9854f6014ab75d3
 ---
 
 # Checkbox 字段
@@ -56,10 +56,10 @@ translated_from: 6dac54ad9b2bf8aed718b116f4a9d9be4a8184e6
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / 必填</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 唯一</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{ var.version }} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ translated_from: 6dac54ad9b2bf8aed718b116f4a9d9be4a8184e6
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }}（默认）</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }}（默认）</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -119,7 +119,7 @@ translated_from: 6dac54ad9b2bf8aed718b116f4a9d9be4a8184e6
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}字段定义（YAML）：{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

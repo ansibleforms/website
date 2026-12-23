@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Accions sobre les tasques
-parent: Tasques
-nav_order: 3
-translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
+title: "Accions sobre les tasques"
+parent: "Tasques"
+nav_order: 4
+translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
 ---
 
 # Accions sobre les tasques
@@ -19,7 +19,7 @@ Llança, avorta, rellança, aprova o rebutja, i suprimeix una tasca
 
 ## Llançar una tasca
 
-Cada tasca comença amb un formulari. Obre'l des de la pàgina **Formularis**, omple els camps i prem **Envia**:
+Cada tasca comença amb un formulari. Obre'l des de la pàgina **Formularis**, omple els camps i prem **Envia** (pas a pas a [Llançar un formulari](../launching-a-form.html)):
 
 1. El formulari es valida al navegador, i els valors dels camps s'envien al servidor.
 2. El servidor crea la tasca i en retorna el número; s'executen les accions [`onSubmit`](../forms/job-status-action.html) del formulari.
@@ -37,7 +37,7 @@ La barra que hi ha a sobre dels camps ofereix unes quantes eines, cadascuna visi
 
 | Botó | Què fa | Opció de rol |
 |---|---|---|
-| **Mostra les extravars** | Previsualitza les extravars que rebrà la tasca, a mesura que omples els camps | `showExtraVars` |
+| **Mostra les extravars** | Previsualitza les extravars que rebrà la tasca, a mesura que omples els camps | `showExtravars` |
 | **verbose** | Executa la tasca en mode detallat | `allowVerboseMode` |
 | **Carrega des de les desades** | Omple els camps a partir d'una [tasca desada](stored-jobs.html) | `allowStoredJobs` |
 | **Torna a carregar aquest formulari** | Torna a carregar el formulari, amb els seus valors per defecte | cap |
@@ -95,12 +95,12 @@ Un formulari també pot iniciar una tasca sense que cap persona premi **Envia**:
 
 ## Avortar una tasca
 
-**Avorta** al menú de la fila (⋮) de la llista, o **Avorta la tasca** a la pàgina de la tasca, atura una tasca amb l'estat `running`. Després que ho confirmis, AnsibleForms marca la tasca perquè s'avorti:
+**Avorta** al menú de la fila (⋮) de la llista, o **Avorta la tasca** a la pàgina de la tasca, atura una tasca amb l'estat `running` o `paused`. Després que ho confirmis, AnsibleForms marca la tasca perquè s'avorti:
 
-* **`ansible`**: el [Runner](../rte/runner/) atura el contenidor de la tasca, el runner de Node el procés del playbook amb els seus forks, i la tasca acaba `aborted` (`Playbook was aborted by the operator`). Una tasca que encara espera un runner s'avorta abans de començar.
+* **Un playbook**: el [runner d'AnsibleForms](../rte/runner/) atura el contenidor de la tasca, el runner de Node el procés del playbook amb els seus forks, i la tasca acaba `aborted` (`Playbook was aborted by the operator`). Una tasca que encara espera un runner s'avorta abans de començar.
 * **Una tasca de plantilla** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms demana al runner que cancel·li o aturi el job, i la tasca acaba com a `aborted`. Quan el runner s'hi nega, la sortida mostra `Abort request denied`, seguit de `reverting abort request`, i la tasca continua executant-se. Un build de Jenkins que encara és a la cua se'n treu.
 * **`workflow`**: les tasques dels nodes en curs s'avorten i no comença res més (vegeu [Executar un workflow](../workflows/running.html#abort)).
-* **`multistep`**: els passos que encara no han començat s'ometen (`skipping: [Abort is requested]`), i la tasca principal acaba com a `aborted`. Un pas que ja s'està executant és una tasca pròpia: obre-la i avorta-la per aturar-la també.
+* **`multistep`**: el pas que s'està executant també s'avorta, els passos que encara no han començat s'ometen (`skipping: [Abort is requested]`), i la tasca principal acaba com a `aborted`.
 
 Pots avortar les teves pròpies tasques; un administrador, o a partir de la 7.3.0 un usuari el rol del qual defineix `manageAllJobs`, pot avortar qualsevol tasca. `showAllJobLogs` permet a un usuari veure les tasques d'altres usuaris, no avortar-les.
 
@@ -108,7 +108,7 @@ Pots avortar les teves pròpies tasques; un administrador, o a partir de la 7.3.
 
 ## Rellançar una tasca
 
-**Rellança** al menú de la fila (⋮) de la llista, o **Rellança la tasca** a la pàgina de la tasca, inicia una tasca nova a partir d'una d'acabada. S'ofereix en qualsevol tasca que no estigui en `running` ni esperant aprovació, als usuaris el rol dels quals defineix l'opció de rol `allowJobRelaunch`. A la pàgina de la tasca, **Rellança la tasca** és un botó simple, o un botó dividit amb un desplegable, com l'**Envia** del formulari, quan la tasca ofereix una segona opció: [en els seus hosts fallits](#relaunch-on-the-failed-hosts) o [des del seu node fallit](#relaunch-from-the-failed-node). La seva part principal és sempre el rellançament complet, i el menú de la fila de la llista només ofereix el rellançament complet.
+**Rellança** al menú de la fila (⋮) de la llista, o **Rellança la tasca** a la pàgina de la tasca, inicia una tasca nova a partir d'una d'acabada. S'ofereix en qualsevol tasca que no estigui en `running`, en `paused` ni esperant aprovació, als usuaris el rol dels quals defineix l'opció de rol `allowJobRelaunch`. A la pàgina de la tasca, **Rellança la tasca** és un botó simple, o un botó dividit amb un desplegable, com l'**Envia** del formulari, quan la tasca ofereix una segona opció: [en els seus hosts fallits](#relaunch-on-the-failed-hosts) o [des del seu node fallit](#relaunch-from-the-failed-node). La seva part principal és sempre el rellançament complet, i el menú de la fila de la llista només ofereix el rellançament complet.
 
 El diàleg ofereix:
 
@@ -116,7 +116,9 @@ El diàleg ofereix:
 * **Mode detallat**: rellança en mode detallat; es mostra amb l'opció de rol `allowVerboseMode`.
 * **Edita els valors abans de rellançar**, i després **Edita i rellança**: obre el formulari emplenat amb els valors de la tasca, perquè els puguis canviar abans d'enviar.
 
-Un rellançament també requereix que el formulari ho permeti (`allowRelaunch`, true per defecte) i que la tasca sigui **teva**, tret que siguis administrador o, a partir de la 7.3.0, tinguis `manageAllJobs`; `showAllJobLogs`, que fins a la 7.2 permetia rellançar qualsevol tasca, ja no ho permet. Com es comprova un rellançament amb les regles del formulari, i per què un formulari amb un camp de contrasenya el pot rebutjar, es descriu a [Rellançament](../launch-validation/relaunching.html).
+La compilació d'un entorn d'execució només es rellança des de la pàgina de la seva tasca, i necessita en canvi l'opció de rol `allowRteBuild`.
+
+Un rellançament també requereix que el formulari ho permeti (`allowRelaunch`, true per defecte) i que la tasca sigui **teva**, tret que siguis administrador o, des de la 7.3.0, tinguis `manageAllJobs`; `showAllJobLogs`, que fins a la 7.2 permetia rellançar qualsevol tasca, ja no ho permet. Des de la 7.12.0 el botó es mostra en gris quan el formulari no ho permet, ja no existeix o no el tens disponible, i ho diu en passar-hi el ratolí. Com es comprova un rellançament amb les regles del formulari, i per què un formulari amb un camp de contrasenya el pot rebutjar, es descriu a [Rellançament](../launch-validation/relaunching.html).
 
 ### Rellançar en els hosts fallits
 
@@ -136,7 +138,7 @@ La nova execució és una tasca nova amb els mateixos valors que la tasca d'on v
 * **Hosts**: només els hosts fallits, dins del límit propi de la tasca; un rellançament d'un rellançament es queda en els hosts de l'anterior.
 * **Comprovacions**: la mateixa aprovació, validació de llançament i permisos que el rellançament complet.
 * **Diàleg**: llista els hosts abans que confirmis, sense **Edita els valors abans de rellançar**.
-* **Pàgina de la tasca**: **rellançament de #N**, amb *hosts fallits* al costat, enllaça a la tasca; la dada **hosts** d'un playbook els llista.
+* **Pàgina de la tasca**: **rellançament de** enllaça a la tasca, **reexecutat des de** diu **Hosts fallits**, i **hosts reexecutats** els compta; passa-hi el ratolí per llegir-ne els noms.
 * **Sortida**: comença amb una línia com `ok: [Re-run of job 42 on its 2 failed host(s): web07, web19]`.
 
 Un host fallit el nom del qual Ansible llegiria com un patró, amb un `*`, un `~` o un `[` per exemple, queda fora de la nova execució, i la sortida ho diu en una línia `[WARNING]`. En un runner d'AnsibleForms els hosts arriben a `ansible-playbook` com un fitxer de límit, un host per línia, de manera que un nom de host amb una coma o dos punts continua sent un sol host.
@@ -154,14 +156,14 @@ El desplegable de **Rellança la tasca** ofereix llavors **Des del primer node**
 | Una tasca de workflow d'AWX o AAP | No s'ofereix: només el rellançament complet |
 | Una tasca [multistep](../forms/multistep.html) (obsoleta) | No s'ofereix: només el rellançament complet |
 
-La tasca nova passa per la mateixa aprovació, validació de llançament i permisos que el rellançament complet, i la seva pàgina mostra **rellançament de #N** amb *node fallit* al costat. Quan ho ofereix un workflow d'AnsibleForms, i què es conserva, es descriu a [Executar un workflow](../workflows/running.html#relaunch-from-the-failed-node).
+La tasca nova passa per la mateixa aprovació, validació de llançament i permisos que el rellançament complet, i la seva pàgina mostra la tasca de la qual és **rellançament de**, **Node fallit** com a **reexecutat des de**, i els seus **nodes pendents**. Quan ho ofereix un workflow d'AnsibleForms, i què es conserva, es descriu a [Executar un workflow](../workflows/running.html#relaunch-from-the-failed-node).
 
 ### Rellançar amb dades emplenades
 
 **Edita i rellança** obre el formulari amb el paràmetre d'URL `prefillJobId`, que també pots fer servir en un enllaç propi:
 
 ```text
-https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
+https://af.example.com/form/new-virtual-machine?prefillJobId=61
 ```
 
 El formulari carrega els valors dels camps desats amb la tasca `61` i mostra `Formulari emplenat amb les dades de la tasca anterior #61`. En enviar-lo s'inicia una tasca nova, comprovada com qualsevol altre llançament. L'emplenament segueix les mateixes regles que un rellançament:
@@ -187,14 +189,16 @@ No saved form data found for job <id>. This job may have been created before the
 
 ## Aprovar o rebutjar una tasca
 
-Una tasca amb un [punt d'aprovació](../forms/approval.html) s'atura amb l'estat `approve` i espera. Apareix a la pàgina Tasques dels seus aprovadors, els usuaris amb un dels rols de l'aprovació, perquè la puguin trobar; a partir de la 7.3.0, els altres usuaris ja no la veuen. **Revisar l'aprovació** s'ofereix als administradors i als usuaris que tenen un dels rols de l'aprovació: un clic a la fila de la tasca, **Revisar l'aprovació** al menú de la fila, o el botó **Revisar l'aprovació** a la pàgina de la tasca. El diàleg mostra el missatge de l'aprovació, amb els valors de la tasca inserits (o una línia genèrica si no en té), i el formulari, l'id de la tasca, qui l'ha llançada i quan, amb un enllaç a la tasca; **Rebutja** i **Aprova** hi responen:
+Una tasca amb un [punt d'aprovació](../forms/approval.html) s'atura en l'estat `approve` i espera. Des de la 7.3.0 només la tenen a la llista qui l'ha llançada, els seus aprovadors i els usuaris que poden veure totes les tasques.
 
-* **Aprova**: la tasca continua i el seu estat torna a `running`.
-* **Rebutja**: la tasca acaba com a `rejected`, i la seva sortida registra `rejected by <username>`.
+**Revisar l'aprovació** hi respon: fes clic a la fila de la tasca, fes servir el menú de la fila, o el botó de la pàgina de la tasca. S'ofereix als admins i als aprovadors de la tasca: els rols que indica l'aprovació i, des de la 7.12.0, els seus grups, els seus usuaris i els seus [delegats](../profile/approvals/delegating.html). El diàleg mostra el missatge de l'aprovació amb els valors de la tasca ja emplenats, el formulari, l'id de la tasca, qui l'ha llançada i quan i, quan correspon, les aprovacions fins ara i quan caduca.
+
+* **Aprova**: la tasca continua i el seu estat torna a `running`, tret que encara necessiti altres aprovadors o tingui una etapa següent.
+* **Rebutja**: la tasca acaba com a `rejected`, i la seva sortida registra `rejected by <username>`. En un [workflow](../workflows/running.html#approvals) només falla el node d'aprovació, i el workflow continua.
+
+Des de la 7.12.0 pots afegir un comentari, i respondre des de Slack o des d'un missatge a Teams, Telegram o el teu correu: vegeu [Respondre una aprovació](../profile/approvals/answering.html), que també diu qui no pot aprovar la seva pròpia tasca.
 
 Una tasca que espera aprovació no es pot rellançar ni suprimir des de la pàgina Tasques; primer aprova-la o rebutja-la.
-
-A partir de la 7.3.0, l'usuari que ha llançat una tasca no la pot aprovar, de manera que sempre la mira una segona persona, tot i que encara la pot rebutjar per retirar-la. Un administrador sempre pot aprovar, també les seves pròpies tasques. Un formulari el punt d'aprovació del qual defineix [`allowSelf: true`](../forms/approval.html#approving-your-own-job) permet que qui el llança també aprovi la seva pròpia tasca.
 
 ---
 

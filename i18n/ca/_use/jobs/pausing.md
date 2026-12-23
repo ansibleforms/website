@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Posar tasques en pausa
-parent: Tasques
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "Posar tasques en pausa"
+parent: "Tasques"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # Posar tasques en pausa
@@ -95,7 +95,7 @@ Si el runner s'ha reiniciat sense ell, el playbook queda en pausa en lloc d'aban
 Un playbook es reprèn bé quan:
 
 * cada tasca té un `name` sense Jinja, que cap altra tasca del playbook fa servir;
-* fa servir `import_tasks` i `import_role`, cap `include_tasks`, `include_role`, `add_host` ni `group_by`;
+* fa servir `import_tasks` i `import_role`, cap `include_tasks`, `include_role`, `add_host`, `group_by` ni `run_once`;
 * les tasques són idempotents: la que corria en aturar-se el runner torna a córrer, a cada host;
 * els seus plays s'executen amb l'estratègia `linear`, sense `serial` ni `vars_prompt`.
 
@@ -111,7 +111,7 @@ Posar un playbook en pausa requereix un runner 7.10.0 o posterior, i els punts d
 |---|---|---|
 | [Runner de Node](../rte/run.html), mode `outbound` o `inbound` | Sí | Sí |
 | Runner de Node, mode `database` obsolet | Sí | No: la tasca acaba com a abandonada |
-| [Runner](../rte/runner/#pause-and-resume), en Go | Sí, a Docker, Podman i Kubernetes | Sí |
+| [Runner d'AnsibleForms](../rte/runner/#pause-and-resume) | Sí, a Docker, Podman i Kubernetes | Sí |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | No | No |
 
-A Kubernetes, una tasca que el Runner va iniciar abans d'actualitzar-se a la 7.10.0 no es pot posar en pausa: registra la pausa i la tasca continua. Un playbook iniciat abans de la 7.10.0 no té punts de control i no es pot reprendre després d'un reinici.
+A Kubernetes, una tasca que el runner va iniciar abans d'actualitzar-se a la 7.10.0 no es pot posar en pausa: registra la pausa i la tasca continua. Un playbook iniciat abans de la 7.10.0 no té punts de control i no es pot reprendre després d'un reinici.

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Opnieuw starten
-parent: Launch-validatie
+title: "Opnieuw starten"
+parent: "Launch-validatie"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # Opnieuw starten
@@ -34,6 +34,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -d '{ "values": { "vm_size": "large" } }'
 ```
 
+Vanaf 7.4.0 neemt een [wizard](../forms/wizard.html) zijn wijzigingen per stap, zoals `{ "values": { "network": { "vlan": "120" } } }`. Een stap die was overgeslagen en wijzigingen krijgt, is niet langer overgeslagen.
+
 ---
 
 ## Hoe elk wordt gecontroleerd
@@ -45,7 +47,7 @@ De modus van launch-validatie bepaalt of een herstart opnieuw wordt afgespeeld o
 | **Zoals hij draaide** | speelt de opgeslagen extravars van de job opnieuw af, wachtwoorden inbegrepen | de volledige controle, vanuit de opgeslagen veldwaarden |
 | **Met wijzigingen** | de volledige controle, op de opgeslagen waarden met de wijzigingen eroverheen | de volledige controle, op dezelfde manier |
 
-Eén uitzondering onder `enforce`: een job die door een planning op adminniveau is gestart, heeft geen eigen veldwaarden, dus een herstart zoals hij draaide speelt de opgeslagen extravars van de planning opnieuw af, voor een admin of een gebruiker met de roloptie `allowScheduledJobs`.
+Eén uitzondering onder `enforce`: een job die door een planning op adminniveau is gestart, heeft geen eigen veldwaarden, dus een herstart zoals hij draaide speelt de opgeslagen extravars van de planning opnieuw af, voor een admin of een gebruiker met de rolinstelling `allowScheduledJobs`.
 
 Een gecontroleerde herstart (zie [Log en enforce](log-and-enforce.html)) start een nieuwe job op naam van de aanroeper.
 
@@ -70,7 +72,7 @@ Onder `enforce` geldt dit ook voor de knop Herstarten.
 Beide soorten herstart vereisen:
 
 * dat het formulier herstarten toestaat (`allowRelaunch`, standaard true);
-* de roloptie `allowJobRelaunch`;
-* dat de gebruiker **de eigenaar van de job** is, een admin, of een gebruiker met de roloptie `manageAllJobs`.
+* de rolinstelling `allowJobRelaunch`;
+* dat de gebruiker **de eigenaar van de job** is, een admin, of een gebruiker met de rolinstelling `manageAllJobs`.
 
 Elke job kunnen zien (`showAllJobLogs`) is niet genoeg om de job van een andere gebruiker opnieuw te starten. Goedkeurders kunnen een job zien die op hun goedkeuring wacht, maar kunnen hem ook niet opnieuw starten.

@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Envois de fichiers
-parent: Validation au lancement
+title: "Téléversement de fichiers"
+parent: "Validation au lancement"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
-# Envois de fichiers
+# Téléversement de fichiers
 {: .no_toc }
 
 Comment les champs fichier sont validés
@@ -27,6 +27,8 @@ Un fichier est envoyé avant le lancement du formulaire, en deux étapes :
 
 1. Le navigateur envoie le fichier avec `POST /api/v2/job/upload`. Le serveur le stocke dans `UPLOAD_PATH`.
 2. La requête de lancement décrit cet envoi dans sa partie `files`.
+
+Le téléversement a besoin de l'[option de rôle](../repositories/role-options.html) `allowFileUploads`, activée sauf si un rôle la désactive.
 
 La validation au lancement compare ensuite la description au disque :
 

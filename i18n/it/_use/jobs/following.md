@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Seguire un job
-parent: Job
-nav_order: 2
-translated_from: 0975084ad52e095d60ba510309e4531d075e4072
+title: "Seguire un job"
+parent: "Job"
+nav_order: 3
+translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
 ---
 
 # Seguire un job
@@ -19,7 +19,7 @@ Output in diretta, extravars, filtri e download
 
 ## Seguire un job
 
-Facendo clic su un job si apre la sua pagina: il modulo del job come titolo, le sue azioni nell'intestazione e il suo output sotto.
+Facendo clic su un job si apre la sua pagina: il suo numero come titolo (**Job #73**), le sue azioni accanto e il suo output sotto.
 
 ![L'output di un job](../assets/screenshots/job-output.jpg)
 
@@ -27,13 +27,13 @@ Dalla 7.3.0 la pagina è fatta di schede, e ognuna si richiude sotto la propria 
 
 | Scheda | Cosa mostra |
 |---|---|
-| **Riepilogo** | Il nome, lo stato e il tipo del job come intestazione, e sotto i suoi dati in una griglia di tre colonne (due, poi una, su una pagina stretta) |
+| **Riepilogo** | Il modulo, lo stato e il tipo del job come intestazione, e sotto i suoi dati: cosa ha eseguito e su quali host, chi l'ha avviato, e quando. Un job con un'approvazione ha qui anche le sue [fasi e i suoi voti](../profile/approvals/answering.html#who-voted) |
 | **Workflow** | Per un job di workflow, anche un job di workflow AWX o AAP, il suo grafo e il numero dei suoi nodi (vedi [Il grafo del workflow](#the-workflow-graph)) |
 | **Output** | L'output del job e la sua barra degli strumenti |
 
 Un job girato su AWX, AAP, Ascender, Jenkins, Semaphore o Rundeck mostra lì il suo numero come link alla sua pagina in quello strumento, aperta in una nuova scheda. Il link resta salvato sul job, quindi funziona ancora quando il runner viene rinominato o rimosso in seguito.
 
-La pagina si aggiorna in diretta: il server invia un evento ogni volta che un job viene avviato, cambia stato, scrive output o viene eliminato, e la pagina rilegge il job, così l'output cresce man mano che il job lo scrive. L'elenco dei job si aggiorna allo stesso modo. **Aggiorna** ricarica il job a mano.
+La pagina si aggiorna in diretta: il server invia un evento ogni volta che un job viene avviato, cambia stato, scrive output o viene eliminato, e la pagina rilegge il job, così l'output cresce man mano che il job lo scrive. L'elenco dei job si aggiorna allo stesso modo.
 
 Mentre sei alla fine dell'output, la pagina lo segue verso il basso man mano che arrivano nuove righe. Scorri verso l'alto per leggere una riga precedente e la pagina resta dove sei: compare allora **Vai alle ultime** sopra la parte bassa dell'output, che diventa **Nuove righe** quando ne sono arrivate altre. Fai clic, o scorri di nuovo fino alla fine, per seguire di nuovo le nuove righe. L'output nella pagina del modulo, dopo **Invia**, e il [log del server](../production/logs.html) seguono le loro nuove righe allo stesso modo.
 
@@ -46,7 +46,6 @@ La barra degli strumenti dell'output contiene:
 | **Mostra i parametri** | Prende il posto di **Mostra variabili extra** per un job Jenkins: i valori con cui è girato, i suoi parametri di build |
 | **Mostra payload** | Prende il posto di **Mostra variabili extra** per un job Rundeck: il payload che gli è stato inviato |
 | **Host e task** | Mostra gli host e i task di un playbook sopra il suo output (vedi [Host e task](#hosts-and-tasks)) |
-| **Aggiorna** | Ricarica l'output |
 | **Applica filtro** | Nasconde i task il cui nome corrisponde al filtro dell'output; **Rimuovi filtro** li mostra di nuovo |
 | **Copia l'output** | Copia l'output come testo semplice, con o senza il filtro applicato |
 | **Scarica l'output** | Scarica l'output come `ansibleforms-job-<id>.txt` |
@@ -55,7 +54,7 @@ La barra degli strumenti dell'output contiene:
 
 A sinistra della barra degli strumenti, il pulsante **Comprimi tutto** richiude ogni sezione dell'output (ogni play e task) e diventa **Espandi tutto**, che le riapre.
 
-**Mostra variabili extra** richiede l'opzione di ruolo `showExtravars` e **Mostra artefatti** l'opzione di ruolo `showArtifacts` (vedi [opzioni di ruolo](../repositories/roles.html#role-options)). I valori dei campi password e delle chiavi che corrispondono a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) vengono mascherati.
+**Mostra variabili extra** richiede l'opzione di ruolo `showExtravars` e **Mostra artefatti** l'opzione di ruolo `showArtifacts` (vedi [opzioni dei ruoli](../repositories/role-options.html)). I valori dei campi password e delle chiavi che corrispondono a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) vengono mascherati.
 
 Il filtro si imposta con [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` per impostazione predefinita. Metti `[low]` nel nome di un task rumoroso, e **Applica filtro** nasconde quel task e le sue righe.
 
@@ -81,13 +80,13 @@ Dalla 7.3.0 un output lungo, nella pagina del job e sotto un modulo dopo **Invia
 | **2 falliti** | Conta i task falliti, escludendo gli errori che ad Ansible è stato detto di ignorare; ogni clic va al successivo, riaperto ed evidenziato. Senza task falliti, **1 errore** conta invece le righe di errore |
 | Numeri di riga | Ogni numero di riga è un link alla sua riga, come `#L45` nell'indirizzo: aprire quell'indirizzo scorre fino alla riga e la evidenzia |
 | Pulsanti su e giù | Compaiono in basso a destra quando la pagina è stata fatta scorrere, per tornare in cima o andare alla fine |
-| **In esecuzione** e **Interrompi** | Mentre il job gira, la barra della pagina del modulo resta fissa in fondo alla finestra, e **Interrompi** lì ferma subito il job |
+| **In esecuzione** e **Interrompi** | Mentre il job gira, una barra con il suo stato resta fissa in fondo alla finestra. **Interrompi** lì ferma subito il job, mentre **Interrompi job** in alto chiede prima conferma |
 
 ---
 
 ## Risultati dei task
 
-Dalla 7.3.0 la riga del risultato di un host nell'output di un playbook apre quel risultato in una finestra di dialogo **Risultato del task**, come fa AWX. La riga, il corpo del risultato che la segue (`=> { ... }`) e l'errore stampato prima di un risultato fallito si evidenziano come un unico blocco al passaggio del mouse, e un clic apre la finestra di dialogo. Funziona nella pagina del job e sotto un modulo dopo **Invia**, per un playbook girato su un runner AnsibleForms 7.3.0 o successivo, perché il risultato viene dagli stessi eventi di [Host e task](#hosts-and-tasks). La finestra di dialogo ha queste schede:
+Dalla 7.3.0 la riga del risultato di un host nell'output di un playbook apre quel risultato in una finestra di dialogo **Risultato del task**, come fa AWX. La riga, il corpo del risultato che la segue (`=> { ... }`) e l'errore stampato prima di un risultato fallito si evidenziano come un unico blocco al passaggio del mouse, e un clic apre la finestra di dialogo. Funziona nella pagina del job e sotto un modulo dopo **Invia**, per i job che hanno [Host e task](#hosts-and-tasks), perché il risultato viene dagli stessi eventi. La finestra di dialogo ha queste schede:
 
 | Scheda | Cosa mostra |
 |---|---|
@@ -101,7 +100,7 @@ Dalla 7.5.0 l'intero risultato, e con esso le schede **JSON**, **YAML** e di out
 
 ## Il grafo del workflow
 
-Dalla 7.3.0 il grafo di un workflow in esecuzione scorre per tenere in vista il nodo in esecuzione. Se sposti il grafo, resta dove l'hai messo, con un pulsante **Segui il nodo in esecuzione** per seguirlo di nuovo. Passando il mouse su un nodo compare la sua scheda con il nome completo e il nodo e i suoi collegamenti vengono messi in risalto, con il resto del grafo sfumato. Il grafo ha i pulsanti **Adatta allo schermo** e **Schermo intero**, e sotto un modulo dopo **Invia** un clic su un nodo ne apre l'output come nella pagina del job.
+Dalla 7.3.0 il grafo di un workflow in esecuzione scorre per tenere in vista il nodo in esecuzione. Se sposti il grafo, resta dove l'hai messo, con un pulsante **Segui il nodo in esecuzione** per seguirlo di nuovo. Passando il mouse su un nodo compare la sua scheda con il nome completo e il nodo e i suoi collegamenti vengono messi in risalto, con il resto del grafo sfumato. Il grafo si sposta trascinandolo e si ingrandisce o riduce con la rotellina del mouse o con i suoi pulsanti **+** e **-**, ha i pulsanti **Adatta allo schermo** e **Schermo intero**, e sotto un modulo dopo **Invia** un clic su un nodo ne apre l'output come nella pagina del job.
 
 Un nodo ripreso da un [rilancio dal nodo fallito](../workflows/running.html#relaunch-from-the-failed-node) è in grigio, con *dall'esecuzione precedente* come stato: in questa esecuzione non ha eseguito alcun job, quindi non ha output da aprire.
 
@@ -118,11 +117,11 @@ Dalla 7.7.0 un job di workflow Ascender mostra anche ciò che Ascender aggiunge 
 
 ## Host e task
 
-Dalla 7.3.0, un job di playbook girato su un runner AnsibleForms 7.3.0 o successivo registra i suoi eventi strutturati accanto all'output testuale: ogni play, task e risultato per host, e il riepilogo finale. **Host e task**, nella barra degli strumenti dell'output, li mostra in un pannello sopra l'output, nella pagina del job e sotto un modulo dopo **Invia**. Viene proposto quando il job ha degli eventi, e il pannello viene riletto ogni pochi secondi mentre il job gira:
+Dalla 7.3.0, un job di playbook girato su un runner AnsibleForms 7.3.0 o successivo registra i suoi eventi strutturati accanto all'output testuale: ogni play, task e risultato per host, e il riepilogo finale. Dalla 7.5.0 li ha anche un job su AWX, AAP o Ascender. **Host e task**, nella barra degli strumenti dell'output, li mostra in un pannello sopra l'output, nella pagina del job e sotto un modulo dopo **Invia**. Viene proposto quando il job ha degli eventi, e il pannello segue il job mentre gira:
 
 | Vista | Cosa mostra |
 |---|---|
-| **Griglia** | Il riepilogo per host (ok, modificati, falliti, irraggiungibili, saltati, recuperati, ignorati), poi una griglia di host per task: ogni cella è colorata in base al risultato dell'host per quel task, con il messaggio e il tempo al passaggio del mouse, oppure *non eseguito* |
+| **Task** | Gli host, ognuno con i suoi conteggi (ok, changed, failed, unreachable, skipped, rescued, ignored), poi i task per play, ognuno con i suoi risultati e il suo tempo, o *non eseguito*. Un clic su un host mostra solo i suoi risultati, un clic su un task apre il risultato e il messaggio di ogni host |
 | **Cronologia** | Ogni task come una barra, lunga quanto il tempo impiegato dall'host più lento, con il suo tempo in secondi e il totale |
 
-L'output testuale resta così com'è. Gli eventi vengono scritti dal plugin di callback `af_events` del runner stesso, quindi il playbook non richiede modifiche.
+L'output testuale resta così com'è. Su un runner AnsibleForms gli eventi vengono scritti dal suo plugin di callback `af_events`, sugli altri vengono letti dagli eventi propri del job, quindi il playbook non richiede modifiche.

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Een workflow uitvoeren
+title: "Een workflow uitvoeren"
 nav_order: 4
-translated_from: 5aec503d666d1b399e068158a6d9360df79b0b43
+translated_from: 8423fcb2d150bb0614e09623a8845761b3611fac
 ---
 
 # Een workflow uitvoeren
@@ -42,21 +42,21 @@ De velden van het formulier komen als extra vars bij elk knooppunt aan, en dat g
     ontap: ontap_automation   # every node's playbook gets `ontap`
 ```
 
-De eigen referenties van een knooppunt, ingesteld in het workflowbestand, komen onder hun eigen naam bij zijn playbook aan en winnen als beide dezelfde naam gebruiken. In het tabblad Visueel van een formulier in de ontwerper is **Workflow** een lijst van de workflowbestanden van de ontwerper.
+De eigen referenties van een knooppunt, ingesteld in het workflowbestand, komen onder hun eigen naam bij zijn playbook aan en winnen als beide dezelfde naam gebruiken. In het tabblad Visueel van een formulier in de designer is **Workflow** een lijst van de workflowbestanden van de designer.
 
-Een bestandsnaam alleen wordt ook in een submap gevonden, zolang maar één bestand die naam heeft. Twee workflows met dezelfde naam houden een formulier tegen dat de workflow op naam aanduidt, en de ontwerper waarschuwt wanneer je de tweede opslaat: hernoem er een, of verwijs naar het bestand. Een workflow die niet gevonden wordt, laat de job mislukken, met de reden in de uitvoer.
+Een bestandsnaam alleen wordt ook in een submap gevonden, zolang maar één bestand die naam heeft. Twee workflows met dezelfde naam houden een formulier tegen dat de workflow op naam aanduidt, en de designer waarschuwt wanneer je de tweede opslaat: hernoem er een, of verwijs naar het bestand. Naar een bestand met meerdere workflows kun je niet verwijzen: noem de workflow die moet draaien. Een workflow die niet gevonden wordt, laat de job mislukken, met de reden in de uitvoer.
 
 ---
 
 ## De job
 
-Een workflowjob draait op de controller, en elk playbookknooppunt draait als een eigen job, een kind van de workflowjob, zoals de stappen van een multistep-formulier: een playbook uit de ontwerper op een AnsibleForms-runner, of, bij een knooppunt met een `runner:`, de sjabloon of job van die runner op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins (zie [Waar een knooppunt draait](designer.html#where-a-node-runs)). De pagina van de job tekent de workflow, live: elk knooppunt gekleurd naar zijn status, de koppelingen die afgingen en de knooppunten die niet zullen draaien. De gegevens bovenaan noemen de workflow in plaats van een playbook.
+Een workflowjob draait op de controller, en elk playbookknooppunt draait als een eigen job, een kind van de workflowjob, zoals de stappen van een multistep-formulier: een playbook uit de designer op een AnsibleForms-runner, of, bij een knooppunt met een `runner:`, de sjabloon of job van die runner op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins (zie [Waar een knooppunt draait](designer.html#where-a-node-runs)). De pagina van de job tekent de workflow, live: elk knooppunt gekleurd naar zijn status, de koppelingen die afgingen en de knooppunten die niet zullen draaien. De gegevens bovenaan noemen de workflow in plaats van een playbook.
 
 - **Klik op een knooppunt** dat klaar is om de uitvoer in een dialoog te openen.
-- **De uitvoer** bevat de uitvoer van elk knooppunt onder een banner `WORKFLOW NODE [identifier] (status)`, in de volgorde waarin de knooppunten klaar waren.
+- **De uitvoer** bevat de uitvoer van elk knooppunt onder een banner `WORKFLOW NODE [identifier] (status) #n`, in de volgorde waarin de knooppunten klaar waren. Eronder zegt een voorwaardelijke koppeling die niet is gevolgd waarom, zoals `skipping: [deploy-prod] target_env ≠ prod`.
 - **Toon extravars** en **Toon artifacts**, in de kop van elk knooppunt in de uitvoer en in de dialoog die je vanuit de graaf opent, tonen de eigen extravars en artifacts van dat knooppunt (`{}` als er geen zijn), als JSON of YAML, met een knop Kopiëren.
 
-De extravars van een knooppunt bevatten wat de knooppunten ervoor doorgaven, en zijn artifacts wat zijn playbook met `set_stats` verzamelde. De twee knoppen volgen de [rolopties](../repositories/roles.html#role-options) `showExtravars` en `showArtifacts`. Dezelfde gegevens komen uit `GET /api/v2/job/{id}/node/{nodeId}`, voor iedereen die de job mag zien.
+De extravars van een knooppunt bevatten wat de knooppunten ervoor doorgaven, en zijn artifacts wat zijn playbook met `set_stats` verzamelde. De twee knoppen volgen de [rolinstellingen](../repositories/role-options.html) `showExtravars` en `showArtifacts`. Dezelfde gegevens komen uit `GET /api/v2/job/{id}/node/{nodeId}`, voor iedereen die de job mag zien.
 
 De job mislukt wanneer een knooppunt mislukte en niets dat opving, volgens de regel van AWX; anders slaagt hij.
 
@@ -64,22 +64,24 @@ De job mislukt wanneer een knooppunt mislukte en niets dat opving, volgens de re
 
 ## Goedkeuringen
 
-Een goedkeuringsknooppunt houdt de workflowjob vast tot iemand antwoordt. Bereikt de workflow een goedkeuringsknooppunt, dan wordt de status van de job **Wacht op goedkeuring**: dat zie je bij de bel en op de pagina van de job, zoals bij een [goedkeuringspunt](../forms/approval.html) van een formulier. De naam van het knooppunt is de titel van de goedkeuring en de beschrijving het bericht; de rest komt uit `approval` van het formulier:
+Een goedkeuringsknooppunt houdt de workflowjob vast tot iemand antwoordt. Bereikt de workflow een goedkeuringsknooppunt, dan wordt de status van de job **Wacht op goedkeuring**: dat zie je bij de bel en op de pagina van de job, net als bij een [goedkeuringspunt](../forms/approval.html) van een formulier. De naam van het knooppunt is de titel van de goedkeuring en de beschrijving het bericht; de rest komt uit `approval` van het formulier:
 
-- zijn `roles` bepalen wie hem kan goedkeuren of afwijzen, en `allowSelf` of degene die de job startte hem ook mag goedkeuren;
+- haar `roles`, en vanaf 7.12.0 haar `groups` en `users`, bepalen wie hem kan goedkeuren of afwijzen, en `allowSelf` of degene die de job startte hem ook mag goedkeuren;
+- haar `required`, `timeout` en `onTimeout` (vanaf 7.12.0) zeggen hoeveel er moeten goedkeuren en hoelang ze wacht, tenzij het knooppunt een eigen `required_approvals`, `timeout` en `on_timeout` instelt (zie [Soorten knooppunten](file.html#node-types));
+- haar `stages` (vanaf 7.12.0) worden bij elk goedkeuringsknooppunt doorlopen, en het eigen quorum en de eigen time-out van het knooppunt worden dan niet gebruikt;
 - naar zijn `notifications` en `channels` wordt het verzoek gestuurd.
 
-Een workflowformulier zonder `approval` houdt de job nog steeds vast bij een goedkeuringsknooppunt, maar dan kan alleen een admin hem goedkeuren.
+Een workflowformulier zonder `approval` houdt de job nog steeds vast bij een goedkeuringsknooppunt, maar dan kan alleen een admin hem goedkeuren. Een workflowjob wacht op één goedkeuring tegelijk: andere goedkeuringsknooppunten die intussen worden bereikt, sluiten erachter aan in de rij, terwijl de andere takken doorlopen.
 
 - **Goedgekeurd**: het knooppunt slaagt en de workflow gaat verder langs zijn *bij succes*-koppelingen.
 - **Afgewezen**: het knooppunt mislukt en de workflow gaat verder langs zijn *bij fout*-koppelingen.
-- **Verlopen**, na de time-out van het knooppunt zonder antwoord: ook dan mislukt het knooppunt.
+- **Verlopen** zonder antwoord: ook dan mislukt het knooppunt, of het slaagt als de time-out ervan goedkeurt.
 
 ---
 
 ## Afbreken
 
-**Afbreken** op een lopende workflowjob stopt hem: de lopende jobs van knooppunten worden afgebroken, er start niets meer, en een goedkeuring waarop hij wacht wordt geannuleerd. Ook een workflowjob die op een goedkeuring wacht, kun je afbreken.
+**Afbreken** op een lopende workflowjob stopt hem: de lopende jobs van knooppunten worden afgebroken, er start niets meer, en een goedkeuring waarop hij wacht wordt geannuleerd. Ook een workflowjob die op een goedkeuring wacht, kun je afbreken. Wil je een workflow vasthouden in plaats van stoppen, [pauzeer hem](../jobs/pausing.html) dan (vanaf 7.10.0): zijn lopende knooppunten lopen af, en er start niets meer tot hij wordt hervat.
 
 ---
 
@@ -90,7 +92,7 @@ Vanaf 7.7.0 kan een mislukte workflowjob worden herstart vanaf zijn mislukte kno
 - **De geslaagde knooppunten** voeren niets uit. De graaf toont ze grijs, *uit de vorige run*, en de uitvoer heeft voor elk een banner `WORKFLOW NODE [identifier] (successful) #n carried over`, zonder uitvoer van het knooppunt om te openen.
 - **Wat ze doorgaven** bereikt nog steeds de knooppunten erna: hun `set_stats`-artefacten worden bij de job bewaard en doorgegeven.
 - **De run begint** bij het mislukte knooppunt (of de mislukte knooppunten) en gaat verder langs de links van de workflow, zoals een eerste run.
-- **De pagina van de job** toont **herstart van #N**, met *mislukt knooppunt* ernaast, en de uitvoer begint met `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
+- **De pagina van de job** toont de job die hij opnieuw uitvoerde als **herstart van**, **Mislukte node** als **opnieuw vanaf**, en zijn **wachtende nodes**. Zijn uitvoer begint met `ok: [Relaunch of job N from its failed node: 2 node(s) carried over]`.
 
 Een AnsibleForms-workflowjob biedt **Vanaf het mislukte knooppunt** alleen aan als aan elk van deze voorwaarden is voldaan; anders is **Job herstarten** de gewone knop:
 

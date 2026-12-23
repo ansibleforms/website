@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Hoe een job draait
+title: "Hoe een job draait"
 nav_order: 1
 permalink: /run/
-translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
+translated_from: 1fbf2d6f955a38c88872060f6f68d8fab633df94
 ---
 
 # Hoe een job draait
@@ -17,7 +17,7 @@ Van een gestart formulier tot een container van een uitvoeringsomgeving
 
 ---
 
-Voor beheerders: waar de jobs van AnsibleForms draaien, en de drie delen van deze sectie die ze daarheen brengen.
+Voor beheerders: waar de jobs van AnsibleForms draaien, en de onderdelen die ze daarheen brengen.
 
 ---
 
@@ -26,16 +26,18 @@ Voor beheerders: waar de jobs van AnsibleForms draaien, en de drie delen van dez
 Een gestart formulier wordt een job, en de job zet drie stappen van de controller naar het playbook dat hij draait:
 
 1. **De controller** : hij controleert het formulier, slaat de job op en geeft hem aan een runner, die het formulier noemt of de standaard van zijn type
-2. **De runner** : de eigen runner van AnsibleForms voor playbooks en workflows, of AWX, AAP, Ascender, Jenkins, Rundeck of Semaphore
+2. **De runner** : de AnsibleForms-runner voor playbooks en workflows, of AWX, AAP, Ascender, Jenkins, Rundeck of Semaphore
 3. **De container** : de runner van AnsibleForms start voor de job een container met het image van een uitvoeringsomgeving, verwijderd aan het einde
 
-De controller draait zelf geen playbook. De Node-runner, verouderd, draait in plaats daarvan elk playbook in zijn eigen container, waarvan het image dan de uitvoeringsomgeving is, en een runner van een ander product draait zijn templates en jobs zoals dat product dat doet.
+De controller draait zelf geen playbook, dus AnsibleForms heeft altijd een runner nodig, zelfs op één server. De [Helm-chart](../installation/kubernetes.html), het [Docker Compose-project](../installation/docker-compose.html) en het [installatieprogramma](../installation/installer.html) zetten er een naast de controller; start je de container van de controller met de hand, voeg dan zelf [een runner](../rte/runner/) toe.
+
+De Node-runner, verouderd, draait in plaats daarvan elk playbook in zijn eigen container, waarvan het image dan de uitvoeringsomgeving is, en een runner van een ander product draait zijn templates en jobs zoals dat product dat doet.
 
 ---
 
 ## Op de AnsibleForms-runner
 
-Een playbookjob op de AnsibleForms-runner, de Runner in Go, doorloopt deze stappen, genummerd zoals in het diagram:
+Een playbookjob op de AnsibleForms-runner doorloopt deze stappen, genummerd zoals in het diagram:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 510" role="img" aria-labelledby="afg-title afg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
@@ -95,7 +97,7 @@ Een playbookjob op de AnsibleForms-runner, de Runner in Go, doorloopt deze stapp
 <rect class="afg-proc" x="402" y="313" width="140" height="28" rx="6"/>
 <text class="afg-p" x="472" y="331" text-anchor="middle">ansible-playbook</text>
 <text class="afg-s" x="472" y="358" text-anchor="middle">Python, ansible-core,</text>
-<text class="afg-s" x="472" y="372" text-anchor="middle">collecties</text>
+<text class="afg-s" x="472" y="372" text-anchor="middle">collections</text>
 <text class="afg-s" x="472" y="389" text-anchor="middle">weg als hij klaar is</text>
 <rect class="afg-box" x="600" y="236" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="261" text-anchor="middle">Registry</text>
@@ -132,8 +134,8 @@ Een playbookjob op de AnsibleForms-runner, de Runner in Go, doorloopt deze stapp
 1. **Start** : de browser start een formulier, en de controller controleert het met zijn waarden en slaat de job op
 2. **Keuze en zegel** : de controller neemt de runner die het formulier noemt, anders de standaard van zijn type, en verzegelt de geheimen van de job voor hem
 3. **Overdracht** : de controllernode die de socket van de runner houdt, stuurt hem de job, met zijn bestanden en zijn verzegelde geheimen
-4. **Pull** : de image van de job, een uitvoeringsomgeving, wordt uit zijn registry gehaald met de login van die registry
-5. **Container** : de runner start een nieuwe container van die image, een pod op Kubernetes, en schrijft de job op zijn stdin
+4. **Pull** : het image van de job, een uitvoeringsomgeving, wordt uit zijn registry gehaald als de host het niet heeft, met de aanmelding van die registry, of op Kubernetes met de pull-secrets van de runner
+5. **Container** : de runner start een nieuwe container van dat image, een pod op Kubernetes, en schrijft de job op zijn stdin
 6. **Uitvoering** : in die container voert ansible-core het playbook uit, dat de beheerde hosts bereikt via ssh, WinRM of hun API's
 7. **Uitvoer** : de runner leest de regels van de job uit de logs van de container, houdt ze in zijn spool en stuurt ze over de socket; de controller slaat elke regel één keer op en bevestigt hem
 8. **Volgen** : de browser volgt de job via de controller, en de container wordt verwijderd zodra de job eindigt
@@ -144,10 +146,11 @@ De runner bereikt nooit de database, en de controller praat nooit met de contain
 
 ## In deze sectie
 
-Elke groep van deze sectie behandelt een van die delen:
+Elk onderdeel heeft eigen pagina's:
 
-| Groep | Wat er aan bod komt |
+| Pagina | Wat er aan bod komt |
 |---|---|
-| [Runners](../runners.html) | De typen runners, er een toevoegen en er een goedkeuren die vraagt om lid te worden, en de instellingen van een runner |
-| [AnsibleForms-runner](../rte/runner/) | De eigen runner van AnsibleForms: zijn modi en instellingen, op Docker, Podman of Kubernetes, en meerdere ervan |
-| [Uitvoeringsomgevingen](../runtime-environments.html) | Wat het image van een job bevat, er een definiëren in de Designer, de builder, de registries |
+| [Een runner verbinden](../runners.html) | De typen runners, er een toevoegen en er een goedkeuren die vraagt om aan te sluiten, en de instellingen van een runner |
+| [AnsibleForms-runner](../rte/runner/) | De runner voor playbooks en workflows: zijn modi en instellingen, op Docker, Podman of Kubernetes, en meerdere ervan |
+
+De images waarin de jobs draaien, staan onder **Builders**: de [uitvoeringsomgevingen](../runtime-environments.html), de [builder](../rte/builder.html) die ze maakt en de [registries](../registries.html) die ze bewaren.

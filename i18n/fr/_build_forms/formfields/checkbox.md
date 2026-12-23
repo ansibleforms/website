@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Checkbox
-parent: Champs de formulaire
-nav_order: 8
-translated_from: 6dac54ad9b2bf8aed718b116f4a9d9be4a8184e6
+title: "Checkbox"
+parent: "Champs"
+nav_order: 6
+translated_from: b55c010d99c8eaeae33c7bd2f9854f6014ab75d3
 ---
 
 # Champ Checkbox
@@ -56,10 +56,10 @@ Les propriétés disponibles pour un champ `checkbox`, regroupées par usage :
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
         {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ Les propriétés disponibles pour un champ `checkbox`, regroupées par usage :
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (par défaut)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -119,7 +119,7 @@ Exemples de champs `checkbox`, en YAML :
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La définition du champ, en YAML :{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

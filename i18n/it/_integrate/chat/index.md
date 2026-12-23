@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Assistente chat
-nav_order: 1
+title: "Assistente chat"
+nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
+translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
 ---
 
 # Assistente chat
@@ -54,7 +54,7 @@ Ogni argomento ha la sua pagina:
 
 | Pagina | Cosa tratta |
 |---|---|
-| [Attivarlo](switching-it-on.html) | Abilita l'assistente e offri dei moduli al suo interno |
+| [Attivarla](switching-it-on.html) | Abilita l'assistente e offri dei moduli al suo interno |
 | [Fornitori](providers.html) | Il modello linguistico dietro l'assistente, e i proxy |
 | [Privacy e limiti](privacy-and-limits.html) | Cosa esce dalla rete, e i limiti per utente |
-| [Rilancio e audit](relaunching-and-audit.html) | Il rilancio dalla chat, la traccia di audit e le limitazioni |
+| [Rilancio e audit](relaunching-and-audit.html) | Il rilancio dalla chat, il registro di audit e le limitazioni |

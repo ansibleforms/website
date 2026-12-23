@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wizard
-parent: "Tipi di modulo"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "Wizard"
+parent: "File dei moduli"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # Wizard
@@ -24,13 +24,13 @@ Suddividere l'input di un modulo su più pagine con Indietro e Avanti
 
 ## Che cos'è un wizard?
 
-Un **wizard** trasforma un singolo modulo in una sequenza di pagine. Ogni pagina viene generata da un [`subform`](subform.html) e l'utente si sposta con i pulsanti **Indietro** e **Avanti**. La convalida avviene pagina per pagina: l'utente non può andare avanti finché il passo corrente non è valido, a meno che il passo non sia contrassegnato come `optional`.
+Un **wizard** trasforma un singolo modulo in una sequenza di pagine. Ogni pagina viene generata da un [`subform`](subform.html) e l'utente si sposta con i pulsanti **Indietro** e **Avanti**. La validazione avviene pagina per pagina: **Avanti** prosegue solo quando il passo corrente è valido. Un passo contrassegnato come `optional` ha anche un pulsante **Salta**: un passo saltato non invia valori.
 
 Alla fine di ogni wizard viene aggiunta automaticamente una **pagina di riepilogo** in sola lettura. Elenca ogni passo con i valori raccolti, così l'utente può confermarli prima dell'invio. La pagina di riepilogo **non** si dichiara in YAML; il suo titolo viene preso dalla lingua attiva.
 
 All'invio, i **valori raccolti in tutti i passi vengono uniti in un unico payload di extravars** e inviati al playbook, template o workflow sottostante, esattamente come se l'utente avesse compilato un unico grande modulo.
 
-Un modulo con un `wizard` non ha bisogno di `fields` propri, ma non può impostare `enableForChat`, e un `subform` non può avere a sua volta un `wizard`. La [validazione all'avvio](../launch-validation/rolling-it-out.html#wizard-forms) controlla l'avvio di un wizard passo per passo.
+Un modulo con un `wizard` non ha bisogno di `fields` propri, e un `subform` non può avere a sua volta un `wizard`. Può avviarlo anche il server MCP dalla 7.4.0, e l'[assistente chat](../chat/) dalla 7.4.1. La [validazione all'avvio](../launch-validation/rolling-it-out.html#wizard-forms) controlla l'avvio di un wizard passo per passo.
 
 {: .note }
 > Per capire in cosa un `wizard` si differenzia da un workflow, e come si combinano, vedi la voce delle FAQ [Qual è la differenza tra un wizard e un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
@@ -103,10 +103,10 @@ Un wizard si attiva con una sola proprietà a livello di modulo:
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obbligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / univoco</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">aggiunto nella versione {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ Un wizard si attiva con una sola proprietà a livello di modulo:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predefinito)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Como código
+title: "Como código"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # Como código
@@ -26,7 +26,7 @@ Os segredos nunca vão nestes ficheiros. O endereço de um webhook é uma refer�
 
 ## Num repositório
 
-Um repositório com o tipo de uso **Notificações** (`use_for_notifications`) guarda os canais numa lista `controller_notifications:`, em qualquer dos seus ficheiros YAML. Cada entrada é encontrada pelo seu `name`, por isso mudar-lhe o nome cria um canal novo (ver [Configuração em git](../repositories/config-as-code.html)).
+Um repositório com o tipo de uso **Notificações** (`use_for_notifications`) guarda os canais numa lista `controller_notifications:`, em qualquer dos seus ficheiros YAML. Cada entrada é encontrada pelo seu `name`, por isso mudar-lhe o nome cria um canal novo (consulte [Configuração em git](../repositories/config-as-code.html)).
 
 Um exemplo de cada tipo:
 
@@ -48,6 +48,13 @@ controller_notifications:
   - name: ops-slack
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # um webhook de entrada do Slack
+
+  - name: dba-slack
+    type: slack
+    delivery: app                    # uma aplicação do Slack, a partir da 7.12.0
+    chat_id: C0123456789             # o ID do canal do Slack
+    token_credential: slack-bot      # uma credencial api cuja palavra-passe é o token do bot
+    app_token_credential: slack-app  # uma credencial api cuja palavra-passe é o token da aplicação
 
   - name: ops-teams
     type: teams

@@ -42,6 +42,7 @@ The request takes these properties:
 | `extravars` | The extra variables for the job. `payload` is accepted as another name for it. |
 | `rawFormData` | The values of the form's fields, as the browser holds them. [Launch validation](../launch-validation/) checks these, and builds the extravars from them. |
 | `credentials` | Credentials to pass to the job, by name. |
+| `storedJobId` | From 7.7.0, the ID of the [stored job](../jobs/stored-jobs.html) the values came from, which counts as a use of it. The values themselves still go in the request. |
 | `files` | The uploads of the form's file fields (see [File uploads](../launch-validation/file-uploads.html)). |
 
 The response holds the new job's ID:
@@ -88,6 +89,8 @@ The job holds its `status`, its `extravars` (also as `payload`, the same object)
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+From 7.10.0 `?output=false` leaves the output out, for a script that only waits for the status.
+
 Its `status` is `running` while it runs, `approve` while it waits for an approval, and `paused` while it is [paused](#pause-and-resume).
 
 A job ends with one of these:
@@ -96,7 +99,7 @@ A job ends with one of these:
 |---|---|
 | `success` | The job finished without errors |
 | `failed` | The job failed |
-| `warning` | A multistep job finished, but a step that has `continue` set failed on the way |
+| `warning` | The playbook finished but [needs attention](../jobs/statuses.html#a-job-that-needs-attention) (from 7.8.0, with the reason in `status_message`), or a multistep job finished, but a step that has `continue` set failed on the way |
 | `aborted` | The job was aborted |
 | `rejected` | The approval was refused, so what waited for it did not run |
 | `abandoned` | The process that followed the job stopped (a restart, a container replaced) and the job was given up |
@@ -127,14 +130,16 @@ A record of the job list holds `paused_at`, `paused_seconds` and `ran_before_pau
 | `records` | How many jobs, at most. The default is [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), and 5000 the most unless `JOBS_LIST_SIZE` is higher. |
 | `user`, `user_type` | Only the jobs of this user. `user_type` is `local` when left out (`ldap`, `azuread`, `oidc` for the others). |
 | `runner` | Only the jobs that ran on this runner |
+| `stored_job` | Only the jobs launched from the stored job with this ID (from 7.7.0) |
+| `schedule` | Only the jobs the schedule with this ID started (from 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-A user sees their own jobs and the jobs that wait for an approval one of their roles may give. An admin, or a role with the `showAllJobLogs` or `manageAllJobs` option, sees every job. A record holds the job's summary (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); read the job itself for its extravars and output.
+A user sees their own jobs and the jobs that wait for an approval they may give. An admin, or a role with the `showAllJobLogs` or `manageAllJobs` option, sees every job. A record holds the job's summary (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); read the job itself for its extravars and output.
 
-`GET /api/v2/job/approvals` answers with a number: how many jobs wait for an approval the user may give. From 7.12.0 `GET /api/v2/job/paused` answers with a number too: how many paused jobs the user sees under **Jobs > Paused**.
+`GET /api/v2/job/approvals` answers with a number: how many jobs wait for an approval the user may give and has not voted on yet. From 7.12.0 `GET /api/v2/job/paused` answers with a number too: how many paused jobs the user sees under **Jobs > Paused**.
 
 ---
 
@@ -148,6 +153,7 @@ These endpoints read more of one job:
 | `GET /api/v2/job/{id}/events` | A playbook job's structured events (from 7.3.0, for a playbook on an AnsibleForms runner of 7.3.0 or later): each play, task, host result and the recap, with their `order`, `type`, `play`, `task`, `host`, `duration` and `time` |
 | `GET /api/v2/job/{id}/events/{order}` | One of those events with its whole `result`, as the **Task result** dialog shows it; `400` when `order` is not a whole number, `404` when the job has no such event |
 | `GET /api/v2/job/{id}/node/{nodeId}` | One node of a workflow job: `{ "node", "job", "extravars", "artifacts" }`, where `job` is the ID of the node's own job, or `null` when the node did not run. |
+| `GET /api/v2/job/{id}/votes` | From 7.12.0, the votes on the job's approvals, oldest first: `user`, `user_type`, `vote` (`approve` or `reject`), `comment`, `created_at` and the approval's `title` |
 | `GET /api/v2/job/{id}/relaunch-options` | From 7.7.0, what a relaunch can be besides the full one: `{ "failedHosts", "fromFailedNode" }` (see below); `403` for a user who may not relaunch the job |
 
 ---
@@ -162,7 +168,7 @@ These endpoints act on an existing job:
 | `POST /api/v2/job/{id}/pause` | Pause a running playbook or workflow job after its current step (see [Pause and resume](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Resume a paused job, or take back a pause not reached yet |
 | `POST /api/v2/job/{id}/relaunch` | Relaunch a job, as it ran or with changes (see [Relaunching](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Approve a job that waits for approval; your own job answers `403`, unless its approval sets `allowSelf: true` or you are an admin |
+| `POST /api/v2/job/{id}/approve` | Approve a job that waits for approval (see [Approve and reject](#approve-and-reject)); your own job answers `403`, unless its approval sets `allowSelf: true` or you are an admin |
 | `POST /api/v2/job/{id}/reject` | Reject a job that waits for approval |
 | `GET /api/v2/job/{id}/download` | Download the job's output |
 | `DELETE /api/v2/job/{id}` | Delete a job |
@@ -174,6 +180,23 @@ Abort, approve, reject and delete answer with a message, and a relaunch also wit
 ```
 
 Add `?verbose=true` to a relaunch to run the new job in verbose mode, with the `allowVerboseMode` role option. A job that is in the wrong state for the action, for example an abort of a job that already ended, answers `409`.
+
+### Approve and reject
+
+From 7.12.0 both calls take an optional body, with a comment and, for a [delegate](../profile/approvals/delegating.html) of several users, who the vote is for:
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+One approval may not be enough. While the job still waits, the answer holds `"waiting": true`:
+
+| The approval | The answer also holds |
+|---|---|
+| Needs more approvers | `approvals`, how many approved, and `required`, how many must |
+| Has a next stage | `stage`, the number of the stage that starts, and `stages`, how many there are |
+
+A second vote on the same approval answers `409`, and `403` answers a user who is no approver of the current stage.
 
 ### Relaunch part of a job
 

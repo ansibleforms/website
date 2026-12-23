@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Your first form
-nav_order: 2
+nav_order: 4
 ---
 
 # Your first form
@@ -15,19 +15,11 @@ Write a playbook, build a form for it in the Designer, launch it and find the jo
 
 ---
 
-This tutorial starts from a fresh installation, see [Installation](installation/). It takes about fifteen minutes.
+This tutorial starts from a fresh installation, see [Installation](installation/). It takes about fifteen minutes to install AnsibleForms. You also need its administrator account: `admin` / `AnsibleForms!123` on a fresh installation, or your own [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) values. The default password has to be changed at the first sign-in.
 
 ---
 
-## 1. Log in
-
-Open AnsibleForms in a browser and log in as the administrator. The default account is `admin` / `AnsibleForms!123` (or your [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) values); the **Forms** page opens:
-
-![The Forms page, with sample forms](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Write the Ansible playbook
+## 1. Write the Ansible playbook
 
 An `ansible` form runs a playbook from the playbooks folder, so the playbook comes first. Save this as `hello.yaml`:
 
@@ -97,16 +89,16 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> When a git repository has **Use for playbooks** switched on, playbooks are run from that repository instead: commit `hello.yaml` there. See [Designer and git](gui/designer-and-git.html).
+> When a git repository has the **Playbooks** usage type, playbooks are run from that repository instead: commit `hello.yaml` there. See [Designer and git](gui/designer-and-git.html).
 
 ---
 
-## 3. Create the form
+## 2. Create the form
 
 Forms are YAML files in the forms folder. The Designer edits them in the browser and checks them before it saves.
 
-1. Click **Designer** in the top menu, then **Forms** in the left menu.
-2. Click the switch at the top right (**Start Designer**). It locks the configuration so nobody else edits it at the same time, and then reads **Locked by me**.
+1. Signed in as the administrator, click **Designer** in the top menu, then **Forms** in the left menu.
+2. Click the switch at the top right (**Start designer**). It locks the configuration so nobody else edits it at the same time, and then reads **Locked by me**.
 3. Click **New file**, the first button of the toolbar, and enter the filename `hello-world.yaml`. The Designer adds a form called `New Form` to it.
 4. Replace the YAML in the editor with this form:
 
@@ -171,15 +163,15 @@ The form uses four field types:
 
 ---
 
-## 4. Launch it
+## 3. Launch it
 
-Open the form from the **Forms** page: click **Forms** in the top menu and pick **Hello world** in the **Default** category. Fill in your name and change the other fields if you like. Click **Show Extravars** to see what the playbook will receive, then click **Submit**:
+Open the form from the **Forms** page: click **Forms** in the top menu and pick **Hello world** in the **Default** category. Fill in your name and change the other fields if you like. Click **Show extravars** to see what the playbook will receive, then click **Submit**:
 
 ![A form](assets/screenshots/form.jpg)
 
 ---
 
-## 5. Watch the output
+## 4. Watch the output
 
 The job starts at once, and its output appears below the form while it runs, ending with a **Finished** bar:
 
@@ -191,13 +183,13 @@ The implicit localhost warning is expected without an inventory; a real form set
 
 ---
 
-## 6. Find it in the job history
+## 5. Find it in the job history
 
 Every launch is kept as a job. Click **Jobs** in the top menu: the new job is at the top of **All jobs**.
 
-Click the job to see its output again, and **Show Extravars** to see what was sent. The icons in front of each job relaunch or delete it:
+Click the job to see its output again, and **Show extravars** to see what was sent. The menu (⋮) at the end of each job's row relaunches or deletes it:
 
-![The job history](assets/screenshots/job-output.jpg)
+![A job and its output](assets/screenshots/job-output.jpg)
 
 ---
 

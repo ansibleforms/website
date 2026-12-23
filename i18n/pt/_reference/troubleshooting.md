@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Resolução de problemas
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Resolução de problemas"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # Resolução de problemas
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **Porque acontece**
 
-O esquema `AnsibleForms` falta ou está incompleto. Uma base de dados *vazia* é aprovisionada automaticamente no arranque, a menos que [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) seja `0`. Se isso falhar, por exemplo porque o utilizador da base de dados não pode criar um esquema, o registo diz `Failed to create the schema automatically : <reason>`. Um esquema que existe mas a que faltam tabelas (`Table '<name>' is not present`) nunca é recriado automaticamente, porque criar o esquema elimina primeiro todas as tabelas. A página da base de dados diz então *It appears that you have an unuseable schema*.
+O esquema `AnsibleForms` falta ou está incompleto. Uma base de dados *vazia* é aprovisionada automaticamente no arranque, a menos que [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) seja `0`. Se isso falhar, por exemplo porque o utilizador da base de dados não pode criar um esquema, o registo diz `Failed to create the schema automatically: <reason>`. Um esquema que existe mas a que faltam tabelas (`Table '<name>' is not present`) nunca é recriado automaticamente, porque criar o esquema elimina primeiro todas as tabelas. A página da base de dados diz então *It appears that you have an unusable schema*.
 
 **Como corrigir**
 
@@ -181,13 +181,13 @@ A configuração base (as funções, as categorias e as constantes) não pôde s
 | `Error parsing the base config, it's not valid yaml. : <error>` | Um erro de sintaxe YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Um ficheiro vazio, ou só com comentários |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | A mesma função está definida duas vezes |
-| `There is no config.yaml nor could one be created from template.` | Falta o ficheiro da configuração base e a sua pasta não permite escrita |
+| `The roles and the categories of a new install could not be written.` | Uma instalação nova não consegue escrever os respetivos ficheiros, porque a pasta não tem permissão de escrita |
 | `There is no forms directory nor could there be one created from template.` | Falta a pasta de formulários e não pode ser criada |
 | Qualquer outra linha | A configuração viola o esquema, por exemplo uma função sem `groups` |
 
 **Como corrigir**
 
-Corrija o ficheiro que dá a chave no repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes**, ou na sua pasta local ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) quando nenhum repositório a contém, ou o ficheiro indicado por [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsoleto desde 7.11.0) para o que ainda lá está. Quando faltam ficheiros, faça com que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apontem para um local persistente com permissão de escrita. Consulte [Funções](repositories/roles.html), [Categorias](repositories/categories.html) e [Constantes](repositories/constants.html) para a estrutura.
+Corrija o ficheiro que dá a chave no repositório com o tipo de utilização **Funções**, **Categorias** ou **Constantes**, ou na sua pasta local ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)) quando nenhum repositório a contém, ou o ficheiro indicado por [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsoleto desde a 7.11.0) para o que ainda lá está. Quando não foi possível escrever ficheiros ou pastas, faça com que estes caminhos e [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apontem para um local persistente com permissão de escrita. Consulte [Funções](repositories/roles.html), [Categorias](repositories/categories.html) e [Constantes](repositories/constants.html) para a estrutura.
 
 ---
 
@@ -215,7 +215,7 @@ Existe um ficheiro de formulário, mas um utilizador não vê o formulário no p
 
 **Porque acontece**
 
-Um utilizador só vê um formulário quando uma das `roles` do formulário é uma das funções do utilizador; os administradores veem todos os formulários. Todos os utilizadores têm a função `default`, por isso um formulário com `roles: [default]` é visível para todos. As funções de um utilizador vêm dos grupos e dos utilizadores que cada [função](repositories/roles.html) lista. Um formulário sem `categories` aparece em **Default**, por isso falta nas outras categorias, embora continue listado em **Todos os formulários**. Por fim, um formulário que falha a validação é ignorado. O painel mostra então um botão **This config has Warnings or Errors**, que abre mensagens como:
+Um utilizador só vê um formulário quando uma das `roles` do formulário é uma das funções do utilizador; os administradores veem todos os formulários. Todos os utilizadores têm a função `default`, por isso um formulário com `roles: [default]` é visível para todos. As funções de um utilizador vêm dos grupos e dos utilizadores que cada [função](repositories/roles.html) lista. Um formulário sem `categories` aparece em **Default**, por isso falta nas outras categorias, embora continue listado em **Todos os formulários**. Por fim, um formulário que falha a validação é ignorado. O painel mostra então um botão **This config has Warnings or errors**, que abre mensagens como:
 
 ```
 Failed to validate form '<name>'.
@@ -243,7 +243,7 @@ Failed to save forms
 
 **Porque acontece**
 
-O designer valida todos os formulários contra o esquema antes de escrever o que quer que seja. Cada linha de `<messages>` indica o formulário e o campo que violam uma regra. As opções removidas na 7.0.0 têm uma mensagem própria, por exemplo `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+O designer valida todos os formulários contra o esquema antes de escrever o que quer que seja. Cada linha de `<messages>` indica o formulário e o campo que violam uma regra. As opções removidas na 7.0.0 têm uma mensagem própria, por exemplo `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Como corrigir**
 
@@ -253,10 +253,10 @@ Corrija os campos que as mensagens indicam. Para as opções que a 7.0.0 removeu
 
 ## The editor is read-only
 
-O designer mostra **Bloqueado** com o nome de outro utilizador, e guardar falha com:
+O designer mostra **Bloqueado por** outro utilizador, e guardar falha com:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Porque acontece**
@@ -265,7 +265,7 @@ Só uma pessoa de cada vez pode editar os formulários. O bloqueio é obtido qua
 
 **Como corrigir**
 
-Peça a `<username>` que pare o designer. Se isso não for possível, use **Force Unlock** no designer. Quem detém o bloqueio perde as alterações que ainda não guardou.
+Peça a `<username>` que desligue **Iniciar designer**. Se isso não for possível, um administrador pode premir **Libertar** no designer. Quem detém o bloqueio perde as alterações que ainda não guardou.
 
 ---
 
@@ -430,7 +430,7 @@ Uma tarefa Ansible termina como falhada, e a última linha da sua saída é:
 
 **Porque acontece**
 
-O `ansible-playbook` terminou com um código diferente de zero. As linhas acima contêm o próprio erro do Ansible: o playbook não foi encontrado, um host estava inacessível, uma tarefa falhou, ou o inventário está errado. O playbook é procurado no repositório com **Usar para playbooks ?** ativado, ou em [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); a linha do registo `Running from directory: <path>` mostra a pasta que foi usada.
+O `ansible-playbook` terminou com um código diferente de zero. As linhas acima contêm o próprio erro do Ansible: o playbook não foi encontrado, um host estava inacessível, uma tarefa falhou, ou o inventário está errado. O playbook é procurado nos repositórios com o tipo de utilização **Playbooks**, ou em [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); a linha do registo `Running from directory: <path>` mostra a pasta que foi usada.
 
 **Como corrigir**
 
@@ -448,7 +448,7 @@ Playbook was aborted by the main process.  Likely some buffer or memory error oc
 
 **Porque acontece**
 
-O processo `ansible-playbook` foi parado (`SIGTERM`), e ninguém abortou a tarefa: no [runner AnsibleForms](rte/runner/) o contentor da sua tarefa foi parado, um pod despejado ou um nó drenado, por exemplo, e no [runner Node](rte/run.html) foi o seu próprio contentor. Desde a 7.0.0 o tamanho da saída já não provoca isto: acima de [`PROCESS_MAX_BUFFER`](customization/server.html#env_PROCESS_MAX_BUFFER) (50 MB por stream por predefinição) o resto da saída não é guardado, a tarefa mostra `[WARNING]: the stdout of this job passed PROCESS_MAX_BUFFER (<bytes> bytes): the rest is not stored, the playbook goes on`, e o playbook corre até ao fim. Um contentor de tarefa que termina sem o fim da tarefa, morto por falta de memória por exemplo, termina antes a sua tarefa no runner AnsibleForms com `[ERROR]: the job's container ended without the job's end (status <code>)`.
+O processo `ansible-playbook` foi parado (`SIGTERM`), e ninguém interrompeu a tarefa: no [runner AnsibleForms](rte/runner/) o contentor da sua tarefa foi parado, um pod despejado ou um nó drenado, por exemplo, e no [runner Node](rte/run.html) foi o seu próprio contentor. Desde a 7.0.0 o tamanho da saída já não provoca isto: acima de [`PROCESS_MAX_BUFFER`](customization/server.html#env_PROCESS_MAX_BUFFER) (50 MB por stream por predefinição) o resto da saída não é guardado, a tarefa mostra `[WARNING]: the stdout of this job passed PROCESS_MAX_BUFFER (<bytes> bytes): the rest is not stored, the playbook goes on`, e o playbook corre até ao fim. Um contentor de tarefa que termina sem o fim da tarefa, morto por falta de memória por exemplo, termina antes a sua tarefa no runner AnsibleForms com `[ERROR]: the job's container ended without the job's end (status <code>)`.
 
 **Como corrigir**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Porque acontece**
 
-Uma tarefa pertence ao runner ou ao nó que a executa ou acompanha: um playbook ao seu runner, qualquer outra tarefa (uma tarefa AWX, os passos de um formulário multistep) ao nó do controlador que a iniciou. Quando um nó reinicia, termina as suas próprias tarefas por concluir. Quando desaparece, um pod substituído por exemplo, o worker termina as suas tarefas assim que deixa de responder durante dois minutos. O [runner AnsibleForms](rte/runner/) executa cada tarefa num contentor próprio, que continua sem ele: depois de reiniciar, encontra o contentor e continua a ler, e só uma tarefa cujo contentor desapareceu termina como abandonada. O [runner Node](rte/run.html) executa os seus playbooks dentro do seu próprio contentor, por isso terminam com ele. Um runner num modo socket que volta sem uma tarefa que estava a executar, um contentor novo sem o seu spool por exemplo, faz com que essa tarefa termine como abandonada. Um runner Node que está a parar espera [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pelos seus playbooks primeiro. A cada hora, as tarefas que estão em execução há mais de um dia também são marcadas como abandonadas.
+Uma tarefa pertence ao runner ou ao nó que a executa ou acompanha: um playbook ao seu runner, qualquer outra tarefa (um job AWX, os passos de um formulário multistep) ao nó do controlador que a iniciou. Quando um nó reinicia, termina as suas próprias tarefas por concluir. Quando desaparece, um pod substituído por exemplo, o worker termina as suas tarefas assim que deixa de responder durante dois minutos. O [runner AnsibleForms](rte/runner/) executa cada tarefa num contentor próprio, que continua sem ele: depois de reiniciar, encontra o contentor e continua a ler, e só uma tarefa cujo contentor desapareceu termina como abandonada. O [runner Node](rte/run.html) executa os seus playbooks dentro do seu próprio contentor, por isso terminam com ele. Um runner num modo socket que volta sem uma tarefa que estava a executar, um contentor novo sem o seu spool por exemplo, faz com que essa tarefa termine como abandonada. Um runner Node que está a parar espera [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pelos seus playbooks primeiro. A cada hora, as tarefas que nenhum runner executa, iniciadas há mais de um dia e sem saída há um dia, também são marcadas como abandonadas.
 
 Desde a 7.3.0 uma tarefa no AWX, AAP ou Ascender continua no seu runner: logo depois de um reinício a abandonar, um nó volta a acompanhá-la, se tiver começado nas últimas 24 horas, e termina com o que realmente aconteceu lá. O registo diz então `Following <n> abandoned job(s) again on their runner`.
 
@@ -553,13 +553,13 @@ The form data is not valid
 
 **Porque acontece**
 
-O servidor verificou os valores dos campos contra as regras do formulário e encontrou campos em falta ou inválidos; a resposta lista-os em `details`. Um lançamento sem `rawFormData` também é recusado. Um formulário que ainda não pode ser verificado, como um wizard, é recusado com `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+O servidor verificou os valores dos campos contra as regras do formulário e encontrou campos em falta ou inválidos; a resposta lista-os em `details`. Um lançamento sem `rawFormData` também é recusado. Um formulário que ainda não pode ser verificado, como um assistente, é recusado com `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 A partir da 7.6.0, a mensagem do formulário indica os campos pelas suas etiquetas, os que faltam preencher e aqueles cujos valores ainda estão a carregar: *Os dados do formulário não são válidos. Por preencher: Owner. Ainda a carregar: Disks.*
 
 **Como corrigir**
 
-Corrija os campos que os detalhes indicam, ou as regras do formulário se forem demasiado restritivas. Execute primeiro com `log`: regista `Launch validation would refuse form '<name>' ...` sem recusar nada. Consulte [O que faz o enforce](launch-validation/log-and-enforce.html#what-enforce-does) e [Implementá-la](launch-validation/rolling-it-out.html).
+Corrija os campos que os detalhes indicam, ou as regras do formulário se forem demasiado restritivas. Execute primeiro com `log`: regista `Launch validation would refuse form '<name>' ...` sem recusar nada. Consulte [O que faz `enforce`](launch-validation/log-and-enforce.html#what-enforce-does) e [Implementação gradual](launch-validation/rolling-it-out.html).
 
 ---
 
@@ -569,7 +569,7 @@ Um repositório mostra um estado de falha, e a sua saída contém o erro do git,
 
 **Porque acontece**
 
-O git não conseguiu chegar ao remoto ou autenticar-se nele. Para URLs SSH (`git@host:path`), o remoto tem de aceitar a chave pública do AnsibleForms; para HTTPS, o nome de utilizador e o token têm de ser válidos. Um pull também é recusado quando a árvore de trabalho tem alterações, com `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+O git não conseguiu chegar ao remoto ou autenticar-se nele. Para URLs SSH (`git@host:path`), o remoto tem de aceitar a chave pública do AnsibleForms; para HTTPS, o nome de utilizador e o token têm de ser válidos. Um pull também é recusado quando a cópia de trabalho tem alterações, com `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Como corrigir**
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Porque acontece**
 
-Um repositório com **Usar para formulários ?** ativado ainda não tem árvore de trabalho, porque o clone não foi executado ou falhou.
+Um repositório com o tipo de utilização **Formulários** ainda não tem cópia de trabalho, porque o clone não foi executado ou falhou.
 
 **Como corrigir**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **Porque acontece**
 
-O comando de dump, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), não está instalado, não conseguiu ligar-se, ou produziu um ficheiro vazio. Uma base de dados grande também pode demorar mais do que [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), uma hora por predefinição. Uma cópia de segurança falhada não deixa nenhuma pasta para trás; o registo diz `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+O comando de dump, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), não está instalado, não conseguiu ligar-se, ou produziu um ficheiro vazio. Uma base de dados grande também pode demorar mais do que [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), uma hora por predefinição. Uma cópia de segurança falhada não deixa nenhuma pasta para trás; o registo diz `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Como corrigir**
 

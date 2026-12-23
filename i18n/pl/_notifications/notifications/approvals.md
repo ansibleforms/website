@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Prośby o zatwierdzenie
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Prośby o zatwierdzenie"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Prośby o zatwierdzenie
@@ -94,7 +94,7 @@ Link wygląda tak: `https://af.example.com/jobs/42?decide=approve&round=89c3...`
 
 ### Czego potrzebują linki
 
-Linki są budowane z własnego adresu aplikacji, **Publiczny główny adres URL** w **System > Ogólne**, na karcie **Serwer** (zobacz [Za reverse proxy](../production/reverse-proxy.html)). Bez niego prośby nie mają przycisków.
+Linki są budowane z własnego adresu aplikacji, **Publiczny główny adres URL** w **System > Ogólne**, na karcie **Serwer** (zobacz [Za reverse proxy](../production/reverse-proxy.html)). Bez niego nie są wysyłane maile z prośbą o zatwierdzenie, a prośby w Teams, Telegramie i Slacku nie mają linków. Tylko [aplikacja Slack](../notification-channels/slack.html#voting-from-slack) zachowuje przyciski zatwierdzania i odrzucania, które głosują w Slacku.
 
 ---
 

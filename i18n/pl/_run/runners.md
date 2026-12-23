@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Runnery
+title: "Podłączanie runnera"
 nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
+translated_from: a00624bcf872fb00e4bf315ca3f8c91b944a3e54
 ---
 
 # Runnery
@@ -19,11 +19,13 @@ Gdzie działają zadania: runner AnsibleForms, AWX, AAP, Ascender i inne
 
 ---
 
-Dla administratorów: dodaj runnery, na których działają Twoje zadania, wybierz domyślny dla każdego typu, zatwierdzaj runnery, które proszą o dołączenie, i testuj je.
+Dla administratorów: dodaj runnery, na których działają twoje zadania, wybierz domyślny dla każdego typu, zatwierdzaj runnery, które proszą o dołączenie, i testuj je.
 
 ---
 
 ## W tej sekcji
+
+Każdy krok ma własną stronę:
 
 | Strona | Czego dotyczy |
 |---|---|
@@ -40,10 +42,14 @@ Od wersji 7 aplikacja sama niczego nie uruchamia: każde zadanie działa na **ru
 | Typ formularza | Działa na runnerze typu | Co jest uruchamiane |
 |---|---|---|
 | `ansible` | AnsibleForms | Playbook, w kontenerze środowiska wykonawczego |
-| `awx`, `aap`, `ascender` | AWX (odmiany AWX, AAP i Ascender) | Szablon zadania lub workflow |
+| `awx` | AWX, w każdej odmianie | Szablon zadania lub workflow |
+| `aap` | AWX, w każdej odmianie | Szablon zadania lub workflow |
+| `ascender` | AWX, w każdej odmianie | Szablon zadania lub workflow |
 | `semaphore` | Semaphore | Szablon Semaphore UI |
 | `rundeck` | Rundeck | Zadanie Rundeck |
 | `jenkins` | Jenkins | Zadanie Jenkins |
+
+AWX, AAP i Ascender to odmiany jednego typu runnera, ze wspólnym runnerem domyślnym: formularz `aap`, który nie wskazuje runnera, działa na tym domyślnym, niezależnie od jego odmiany.
 
 Formularz `workflow` lub `subform` nie ma własnego runnera: każdy węzeł [workflow](workflows/) wybiera własny. Węzeł z `runner:` działa na tym runnerze (runnerze AnsibleForms albo szablon lub zadanie na AWX, Semaphore, Rundeck lub Jenkins), każdy inny na domyślnym runnerze AnsibleForms, więc węzły jednego zadania mogą działać na różnych runnerach. Formularz `multistep`, przestarzały od wersji 7 i zastąpiony przez workflowy, działa tak samo: każdy jego krok działa na runnerze, którego potrzebuje jego własny typ.
 

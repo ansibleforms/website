@@ -1,8 +1,8 @@
 ---
 layout: default
-title: O seu primeiro formulário
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "O seu primeiro formulário"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # O seu primeiro formulário
@@ -16,19 +16,11 @@ Escreva um playbook, crie um formulário para ele no Designer, lance-o e encontr
 
 ---
 
-Este tutorial parte de uma instalação nova, consulte [Instalação](installation/). Demora cerca de quinze minutos.
+Este tutorial parte de uma instalação nova, consulte [Instalação](installation/). Instalar o AnsibleForms demora cerca de quinze minutos. Também precisa da sua conta de administrador: `admin` / `AnsibleForms!123` numa instalação nova, ou os seus próprios valores [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME). A palavra-passe predefinida tem de ser alterada no primeiro início de sessão.
 
 ---
 
-## 1. Inicie sessão
-
-Abra o AnsibleForms num navegador e inicie sessão como administrador. A conta predefinida é `admin` / `AnsibleForms!123` (ou os seus valores de [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); abre-se a página **Formulários**:
-
-![A página Formulários, com formulários de exemplo](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Escreva o playbook Ansible
+## 1. Escrever o playbook de Ansible
 
 Um formulário `ansible` executa um playbook da pasta de playbooks, por isso o playbook vem primeiro. Guarde isto como `hello.yaml`:
 
@@ -98,15 +90,15 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quando um repositório git tem **Usar para playbooks ?** ativado, os playbooks são executados a partir desse repositório: faça commit de `hello.yaml` nesse repositório. Consulte [Designer e git](gui/designer-and-git.html).
+> Quando um repositório git tem o tipo de utilização **Playbooks**, os playbooks são executados a partir desse repositório: faça commit de `hello.yaml` nesse repositório. Consulte [Designer e git](gui/designer-and-git.html).
 
 ---
 
-## 3. Crie o formulário
+## 2. Criar o formulário
 
 Os formulários são ficheiros YAML na pasta de formulários. O Designer edita-os no navegador e verifica-os antes de guardar.
 
-1. Clique em **Designer** no menu superior e depois em **Formulários** no menu da esquerda.
+1. Com a sessão iniciada como administrador, clique em **Designer** no menu superior e depois em **Formulários** no menu da esquerda.
 2. Clique no interruptor no canto superior direito (**Iniciar designer**). Bloqueia a configuração para que mais ninguém a edite ao mesmo tempo e passa a mostrar **Bloqueado por mim**.
 3. Clique em **Novo ficheiro**, o primeiro botão da barra de ferramentas, e introduza o nome de ficheiro `hello-world.yaml`. O Designer adiciona-lhe um formulário chamado `New Form`.
 4. Substitua o YAML no editor por este formulário:
@@ -172,7 +164,7 @@ O formulário usa quatro tipos de campo:
 
 ---
 
-## 4. Lance-o
+## 3. Lançá-lo
 
 Abra o formulário a partir da página **Formulários**: clique em **Formulários** no menu superior e escolha **Hello world** na categoria **Default**. Preencha o seu nome e altere os outros campos, se quiser. Clique em **Mostrar extravars** para ver o que o playbook vai receber e depois clique em **Submeter**:
 
@@ -180,7 +172,7 @@ Abra o formulário a partir da página **Formulários**: clique em **Formulário
 
 ---
 
-## 5. Acompanhe a saída
+## 4. Ver a saída
 
 A tarefa começa de imediato e a sua saída aparece por baixo do formulário enquanto é executada, terminando com uma barra **Terminada**:
 
@@ -192,13 +184,13 @@ O aviso sobre o localhost implícito é normal sem um inventário; um formulári
 
 ---
 
-## 6. Encontre-a no histórico de tarefas
+## 5. Encontrá-lo no histórico de tarefas
 
 Cada lançamento é guardado como uma tarefa. Clique em **Tarefas** no menu superior: a nova tarefa está no topo de **Todas as tarefas**.
 
-Clique na tarefa para voltar a ver a sua saída, e em **Mostrar extravars** para ver o que foi enviado. Os ícones à frente de cada tarefa relançam-na ou eliminam-na:
+Clique na tarefa para voltar a ver a sua saída, e em **Mostrar extravars** para ver o que foi enviado. O menu (⋮) no fim da linha de cada tarefa relança-a ou elimina-a:
 
-![O histórico de tarefas](assets/screenshots/job-output.jpg)
+![Uma tarefa e a sua saída](assets/screenshots/job-output.jpg)
 
 ---
 

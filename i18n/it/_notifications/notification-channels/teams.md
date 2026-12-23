@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Microsoft Teams
-parent: Canali di notifica
-nav_order: 2.5
-translated_from: 745271bd6fa254e117784569f7599d25c5d5011c
+title: "Microsoft Teams"
+parent: "Canali"
+nav_order: 4
+translated_from: 2f925084e9927c555812bd909b3a3f6fd2caa024
 ---
 
 # Microsoft Teams
@@ -48,7 +48,7 @@ Chiunque abbia quell'indirizzo può pubblicare nel tuo canale, quindi AnsibleFor
 Ogni messaggio è un'Adaptive Card con il suo titolo in grassetto, il suo testo, e dei pulsanti sotto:
 
 - Una [notifica di job](../notifications/jobs.html) ha un pulsante, verso il job.
-- Una [richiesta di approvazione](../notifications/approvals.html) ha, dalla 7.12.0, **Approva**, **Rifiuta** e **Apri il job**. Approva e Rifiuta aprono la revisione del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì, dopo aver eseguito l'accesso se serve. Teams non può raccogliere un voto dentro la scheda stessa senza un bot che Microsoft chiama su un indirizzo pubblico, di cui AnsibleForms non ha bisogno.
+- Una [richiesta di approvazione](../notifications/approvals.html) ha, dalla 7.12.0, **Approva**, **Rifiuta** e **Apri il job**. Approva e Rifiuta aprono l'esame del job in AnsibleForms con quella scelta pronta; l'approvatore conferma comunque lì, dopo aver eseguito l'accesso se serve. Teams non può raccogliere un voto dentro la scheda stessa senza un bot che Microsoft chiama su un indirizzo pubblico, di cui AnsibleForms non ha bisogno.
 - Quando una fase di approvazione è decisa, arriva una breve scheda di seguito, come "Job 42: approved by maria at 10:42", con un pulsante verso il job (dalla 7.12.0). Una scheda pubblicata non si può cambiare, quindi il seguito è il modo in cui il canale viene a sapere l'esito.
 
 Senza **URL radice pubblica** (**Sistema > Generale**, scheda **Server**) le schede non hanno pulsanti, perché non c'è un indirizzo a cui puntare.

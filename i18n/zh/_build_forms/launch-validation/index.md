@@ -1,11 +1,11 @@
 ---
 layout: default
-title: 运行验证
-nav_order: 4
+title: "运行验证"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # 运行验证
@@ -50,6 +50,8 @@ translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
 | **浏览器**或 **REST API**，运行验证为 `enforce` | 在服务器上验证，无效时拒绝 | **由服务器构建** |
 
 浏览器、MCP 服务器和运行验证使用同一套规则代码（共享的表单引擎）：相同的规则、相同的顺序、相同的消息。浏览器显示的错误，服务器会以相同的文本拒绝。
+
+聊天助手的运行与 MCP 服务器的运行一样会被检查。[调度](../jobs/schedules.html)运行与其一起保存的 extravars，不经过此检查；从表单计划运行一次的作业会在运行时检查。
 
 ---
 

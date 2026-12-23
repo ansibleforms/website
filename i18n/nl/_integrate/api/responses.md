@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Antwoorden en fouten
-parent: REST API
+title: "Antwoorden en fouten"
+parent: "REST API"
 nav_order: 3
-translated_from: 70457075ade5df9fce61c3eceb61374057042d92
+translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
 ---
 
 # Antwoorden en fouten
@@ -48,12 +48,14 @@ De statuscode vertelt wat er misging:
 | `401` | Het token ontbreekt, is onjuist of is verlopen: meld je aan of vernieuw het |
 | `403` | De rollen van de gebruiker staan de aanroep niet toe (inclusief het goedkeuren van je eigen job, tenzij de goedkeuring ervan `allowSelf: true` zet of je beheerder bent), of het account moet eerst iets doen (zie hieronder) |
 | `404` | Het object bestaat niet |
-| `409` | Het verzoek is onvolledig (een start zonder gegevens), of het object is niet in een toestand die de actie toestaat |
-| `422` | [Startvalidatie](../launch-validation/) heeft de waarden van het formulier geweigerd; `details` vertelt waarom |
+| `409` | Het verzoek is onvolledig (een start zonder gegevens), de naam is al in gebruik, of het object is niet in een toestand die de actie toestaat |
+| `422` | [Launch-validatie](../launch-validation/) heeft de waarden van het formulier geweigerd; `details` vertelt waarom |
 | `429` | Te veel verzoeken naar de endpoints voor aanmelden en tokens, of te veel mislukte aanmeldingen (zie [Authenticatie](authentication.html)) |
 | `500` | De server is mislukt; het serverlog bevat de reden |
 
-Bij een job betekent een `409` dat hij in de verkeerde toestand is voor de actie: een job afbreken die niet draait (of waarvan het afbreken al gevraagd is), een job opnieuw starten die nog draait, of een job goedkeuren of afwijzen die niet meer op goedkeuring wacht.
+Bij een job betekent een `409` dat hij in de verkeerde toestand is voor de actie: een job afbreken die niet draait (of waarvan het afbreken al gevraagd is), een job opnieuw starten die nog draait, een job goedkeuren of afwijzen die niet meer op goedkeuring wacht, of er twee keer over stemmen.
+
+Een start die om een andere reden dan zijn waarden mislukt, zoals een formulier dat niet bestaat of dat je rollen niet openstellen, krijgt `500` als antwoord met de reden in `details`.
 
 ---
 

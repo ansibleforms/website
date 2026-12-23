@@ -1,96 +1,58 @@
 ---
 layout: default
-title: 审批
-parent: 个人资料
-nav_order: 6
-translated_from: ee21a50a3e8e328c74d2ed11236047ca0b9ab300
+title: "审批"
+nav_order: 5
+has_children: true
+has_toc: false
+translated_from: ba18c917823bc7a7112f5147e4a48d3883fd4a74
 ---
 
 # 审批
 {: .no_toc }
 
-外出期间，将您的审批交给某个用户、组或角色
+批准或拒绝等待您处理的作业，并在您不在时将审批交给他人
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+面向所有审批作业的人：哪些内容在等待您，以及您不在时由谁答复。
 
 ---
 
-## 委托的作用
+## 审批如何运作
 
-从 7.12.0 开始，委托会在一段时间内把您的审批交给别人，例如休假期间。委托对象是以下三种之一：
+表单可以在运行之前或在两个步骤之间请求审批。此时其作业会等待，直到表单指定的人员作出答复，然后根据其答复继续或结束。
 
-- **用户**：该用户代您投票。
-- **组**：该组的任何成员都可代您投票。
-- **角色**：拥有该角色的任何人都可代您投票。
+您可以在应用中答复，也可以从消息开始：从 7.12.0 起，Slack、Microsoft Teams、Telegram 或邮件中的请求带有**批准**和**拒绝**。使用 [Slack 应用](../notification-channels/slack.html#voting-from-slack)时，您直接在 Slack 中投票；其他方式会在 AnsibleForms 中打开作业，由您在那里确认（参见[可以在哪里答复](approvals/answering.html#where-you-can-answer)）。
 
-从第一天到最后一天（含两端，按应用的时区，见 **设置 > 外观 > 默认值**），您的受托人在每个指定您的审批阶段代您批准或拒绝：无论是通过您的某个角色、某个组还是您的用户。参见审批页面上的 [委托](../forms/approval.html#delegation)。
-
-- 组或角色在投票时匹配：当时属于其中的人可以代您投票。
-- 无论谁代您投票，您在该阶段的法定票数中只计一次。
-- 作业的投票会记录谁为谁投了票：`approved by john, for ldap/maria`。
-- 通过组或角色投票时，还会记录是哪一个：`approved by john (ldap/DBAs), for ldap/maria`。
-- 除非审批设置了 `allowSelf`，受托人从不在您自己发起的作业上代您投票。
-- 受托人不能把您委托的审批再转交他人，只要你们中有一人被封禁，委托就不起作用。
-- 您的组是您最近一次登录时的组：从未登录过的目录用户还没有组。
+您不在时，委托可以让其他人代您答复。表单如何请求审批，参见面向表单制作者的[审批点](../forms/approval.html)。
 
 ---
 
-## 视图
+## 审批能做什么
 
-从 7.12.0 开始，**个人资料 > 审批** 分为两个选项卡，每个都是一个表格，名称旁显示数量：
+以下功能都是 7.12.0 版本带来的。审批人、阶段和时间限制由表单设置；其余功能适用于每个审批：
 
-- **我的委托**（`/profile/approvals`）：您发出的委托，包括 **委托给**、第一天和最后一天以及备注。
-- **委托给我的**（`/profile/approvals/to-me`）：到达您的委托，包括 **委托人**，只读。
+| 内容 | 对您意味着什么 | 了解更多 |
+|---|---|---|
+| **多个审批人（法定人数）** | 作业会等待，直到有足够多的不同人员批准，例如 3 人中的 2 人 | [多个审批人](../forms/approval.html#several-approvers) |
+| **阶段** | 各组依次审批，每个阶段都有自己的审批人和法定人数 | [审批人和阶段](../forms/approval.html#approvers-and-stages) |
+| **组和用户** | 除了按角色，还可以按组或按用户指定审批人 | [审批人和阶段](../forms/approval.html#approvers-and-stages) |
+| **时间限制** | 如果无人及时作出决定，作业会自动被拒绝或批准 | [时间限制](../forms/approval.html#a-time-limit) |
+| **委托** | 您不在时，由某个用户、组或角色代您答复 | [委托您的审批](approvals/delegating.html) |
+| **从消息中答复** | Slack、Teams、Telegram 和邮件带有**批准**和**拒绝** | [可以在哪里答复](approvals/answering.html#where-you-can-answer) |
+| **备注和投票** | 您可以说明原因，作业会显示谁投了票、何时投票以及代表谁投票 | [谁投了票](approvals/answering.html#who-voted) |
 
-**委托给我的** 列出按名字委托给您的，以及通过您的某个组或角色到达您的。其 **委托给** 列显示是哪一个。每个选项卡的标题行都有常用的搜索、**列** 和 **导出 CSV**。
-
----
-
-## 新建委托
-
-**我的委托** 标题行上的 **新建委托** 会打开一个对话框。第一个字段 **委托给** 选择类型：**用户**、**组** 或 **角色**。下面的字段随选择而变：
-
-- **用户**： `ldap/maria`。代你审批的用户，写成 类型/用户名；仅名称表示本地用户。
-- **组**： `ldap/DBAs`。该组的任何成员都可代你审批。
-- **角色**： `dba`。拥有该角色的任何人都可代你审批。
-
-输入时，它会建议您自己的组和角色；如果您能在设置中看到，还会建议所有用户、组和角色。未知的名称也会被接受，例如尚未登录过的目录用户。
-
-然后是 **开始** 和 **结束**（第一天和最后一天），以及可选的 **备注**，例如原因。
-
-- 委托给自己、在开始之前结束、或与您的另一个委托重叠的委托会被拒绝。
-- 行菜单中的 **删除委托** 会结束一个委托。
-- 保存在仓库中的委托会显示一把锁，需要在其文件中修改。
+有两条规则确保由第二个人把关：从 7.3.0 起，您不能批准自己启动的作业；从 7.12.0 起，您不能批准同一作业的两个阶段。表单可以取消其中任何一条。
 
 ---
 
-## 谁可以委托
+## 本节内容
 
-每位用户都可以，除非其某个角色关闭了 `allowApprovalDelegation` 角色选项（参见 [角色选项](../repositories/roles.html#role-options)）。这时视图会说明原因，并且不提供 **新建委托**。
+每个主题都有单独的页面：
 
----
-
-## 在设置中查看所有委托
-
-**设置 > 访问 > 委托** 为管理员列出所有用户的委托，每个受托人前带有用户、组或角色的图标。**新建** 和 **编辑** 会打开同一个对话框，并多出 **用户** 字段。委托也可以来自具有 **委托** 用途类型的仓库，写在 `controller_approval_delegations:` 列表中（参见 [git 中的配置](../repositories/config-as-code.html#approval-delegations)），或来自 config seed 的 `approval_delegations:` 部分：
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` 取值为 `user`、`group` 或 `role`，省略时为 `user`，表示 `delegate_to` 指的是什么。
-
-每个条目由其用户和第一天确定。
+| 页面 | 涵盖内容 |
+|---|---|
+| [答复审批](approvals/answering.html) | 在应用中、在 Slack 中，或从 Teams、Telegram 或邮件中的消息批准或拒绝作业 |
+| [委托您的审批](approvals/delegating.html) | 您不在时，让其他人代您批准 |
+| [管理委托](approvals/managing.html) | 谁可以委托，以及所有用户的委托 |

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "FAQ"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # よくある質問
@@ -25,7 +25,7 @@ AnsibleForms についてよくある質問と回答
 ロードバランサーの背後で複数のレプリカを動かすには、 `AF_ROLE` でプロセスを分割します。
 
 - `controller` ノード（7.8.0 より前は `app` 。8.0 まではまだ読み込まれます）は Web インターフェースと API を提供します。いくつでも動かせますが、それぞれに同じ `ACCESS_TOKEN_SECRET` が必要です
-- `worker` はバックグラウンド処理を実行します。スキーマとそのアップグレード、設定シード、スケジュール、夜間のバックアップ、リポジトリの同期、クリーンアップです。データベースのロックを保持して同時に動くワーカーは 1 つだけで、2 つ目は待機し、1 つ目が停止すると引き継ぎます
+- `worker` はバックグラウンド処理を実行します。スキーマとそのアップグレード、構成シード、スケジュール、夜間バックアップ、リポジトリの同期、クリーンアップです。データベースのロックを保持して同時に動くワーカーは 1 つだけで、2 つ目は待機し、1 つ目が停止すると引き継ぎます
 - `rte` は非推奨の [Node ランナー](rte/run.html) を起動します。 [AnsibleForms ランナー](rte/runner/) は専用のイメージです
 
 コントローラーノードとワーカーは、データベース、永続ボリューム、 `ENCRYPTION_SECRET` を共有します。ソケットモード（アウトバウンドまたはインバウンド、 [モード](rte/modes.html) を参照）のランナーには、データベースも `ENCRYPTION_SECRET` も必要ありません。チャットアシスタントにはスティッキーセッションが必要で、各ノードはそれぞれのログを持ちます。 [スケーリング](production/scaling.html) と [scale](https://github.com/ansibleforms/docker/tree/main/scale) の構成を参照してください。
@@ -36,7 +36,7 @@ AnsibleForms についてよくある質問と回答
 
 ### リポジトリについて
 
-AnsibleForms は、リポジトリのパス（ `REPO_PATH` ）の下に Git リポジトリをクローンして pull し、それらは **設定 > リポジトリ** で管理します。用途の種類で、そのリポジトリが何を持つか（フォーム、プレイブック、ロール、認証情報、そのほか git で管理するすべての設定）を設定します。 [Git リポジトリ](repositories/) を参照してください。
+AnsibleForms は、リポジトリのパス（ `REPO_PATH` ）の下に Git リポジトリをクローンして pull し、それらは **設定 > 接続 > リポジトリ** で管理します。用途の種類で、そのリポジトリが何を持つか（フォーム、プレイブック、ロール、認証情報、そのほか git で管理するすべての設定）を設定します。 [Git リポジトリ](repositories/) を参照してください。
 
 ### フォームファイルの VS Code での検証
 
@@ -70,7 +70,7 @@ AnsibleForms は、リポジトリのパス（ `REPO_PATH` ）の下に Git リ�
 
 ### 入力済みのデータでジョブを再起動する
 
-再起動ボタンは、以前のジョブの値を入力した状態でフォームを開きます。パスワードフィールドは決して保存されません。これにはロールのオプション `allowJobRelaunch` が必要で、フォームでは `allowRelaunch: false` で無効にできます。 [ジョブを再起動する](jobs/actions.html#relaunch-a-job) を参照してください。
+再起動ボタンは、以前のジョブの値を入力した状態でフォームを開きます。パスワードフィールドは決して保存されません。これにはロールオプション `allowJobRelaunch` が必要で、フォームでは `allowRelaunch: false` で無効にできます。 [ジョブを再起動する](jobs/actions.html#relaunch-a-job) を参照してください。
 
 ### ジョブのログファイル
 
@@ -110,10 +110,10 @@ job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.j
 
 ランナーは、プレイブックが終了して最後の内容がジョブに保存されると、ファイルを削除します。
 
-**ANSI カラーコードに対応しています。**  
+**ANSI カラーコードに対応しています。**
 ログメッセージ内の標準の ANSI エスケープコード（たとえば緑の `\033[92m` 、赤の `\033[91m` ）は UI で色として表示されるため、成功、警告、エラーの状態をひと目で見分けられます。
 
-**典型的な使い方:**  
+**典型的な使い方:**
 API 呼び出しやデータ操作を長く続けて実行するカスタムの Python Ansible モジュール（たとえば SnapMirror の DR ワークフロー）は、ステップごとに 1 行をログファイルに追記できます。AnsibleForms でジョブを見ているオペレーターには、ジョブのページがジョブを追跡するにつれて、ログファイルのセクションに進捗がライブで表示されます。
 
 ### AnsibleForms 情報
@@ -145,7 +145,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` はジョブがどのように開始されたかを示します： `form` (フォームから起動)、 `stored` (保存済みジョブから)、 `schedule` 、`relaunch` 、 `mcp` (AI アシスタントが MCP サーバー経由で起動) 、または `step` (マルチステップやワークフローのステップで、親のフォームとユーザーを引き継ぎます)。
+`job.launch` はジョブがどのように開始されたかを示します： `form` (フォームから起動)、 `stored` (保存済みジョブから)、 `schedule` 、 `relaunch` 、 `mcp` (AI アシスタントが MCP サーバー経由で起動) 、または `step` (マルチステップやワークフローのステップで、親のフォームとユーザーを引き継ぎます)。
 
 ### Jobid
 
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 連動するドロップダウンを作ります。
 
-`enum` フィールド（ドロップダウンボックス）の `query` または `expression` プロパティには、 `$(another_field)` や `$(another_field[0].name)` の形式でプレースホルダーを含められます。  
-参照先のフィールドが変わるとすぐに参照元のフィールドが再評価され、動的に連動するドロップダウンボックスになります。  
+`enum` フィールド（ドロップダウンボックス）の `query` または `expression` プロパティには、 `$(another_field)` や `$(another_field[0].name)` の形式でプレースホルダーを含められます。
+参照先のフィールドが変わるとすぐに参照元のフィールドが再評価され、動的に連動するドロップダウンボックスになります。
 クライアントの Web アプリケーションは 100 ms ごとにフィールドを再評価します。現在のプロセッサーと Chromium エンジンなら、これで途切れのない操作感になります。
 
 {: .note }
-> ほかの enum フィールドを参照すると、ドロップダウンの一覧全体では **なく** 、選択された値が返されます。 `placeholderColumn` プロパティか、 `$(city.name)` のようなドット記法を使ってください。  
+> ほかの enum フィールドを参照すると、ドロップダウンの一覧全体では **なく** 、選択された値が返されます。 `placeholderColumn` プロパティか、 `$(city.name)` のようなドット記法を使ってください。
 > **v4.0.20 の新機能**: placeholderColumn を "*" に設定すると、1 つの列ではなくレコード全体が出力されます。
 
 例では `CONN1` を照会します。これは接続 > データベース の [データベース](databases.html) （7.5.0 から）、または種類がデータベースの認証情報です。
@@ -242,8 +242,8 @@ expression: $(__user__.roles)
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -260,14 +260,14 @@ expression: $(__user__.roles)
 
 ほかのフィールドの値を参照します。
 
-プレースホルダーは、フォーム内のほかのフィールドへの参照です。  
-プレースホルダーの形式は常に `$(reference)` で、式とクエリのどちらにもプレースホルダーを含められます。  
-単純なフィールド（text、number、password）を指すプレースホルダーは、そのフィールドの値を持ちます。  
-オブジェクトベースの enum フィールドを指すプレースホルダーでは、 `placeholderColumn` プロパティか、 `$(city.name)` のようなドット記法を使う必要があります。  
+プレースホルダーは、フォーム内のほかのフィールドへの参照です。
+プレースホルダーの形式は常に `$(reference)` で、式とクエリのどちらにもプレースホルダーを含められます。
+単純なフィールド（text、number、password）を指すプレースホルダーは、そのフィールドの値を持ちます。
+オブジェクトベースの enum フィールドを指すプレースホルダーでは、 `placeholderColumn` プロパティか、 `$(city.name)` のようなドット記法を使う必要があります。
 expression フィールドを指すプレースホルダーはオブジェクト全体を返します。または `$(myarray[0].name)` のような、JavaScript に似た高度な参照も使えます。
 
 {: .important }
-> プレースホルダーは、式が評価される **前** に置き換えられます。結果を文字列として扱いたい場合は、引用符で囲む必要があります。  
+> プレースホルダーは、式が評価される **前** に置き換えられます。結果を文字列として扱いたい場合は、引用符で囲む必要があります。
 > **v4.0.20 の新機能**: placeholderColumn を "*" に設定すると、1 つの列ではなくレコード全体が出力されます。
 
 ```yaml
@@ -281,11 +281,11 @@ expression フィールドを指すプレースホルダーはオブジェクト
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ enum の既定値です。
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -542,7 +542,7 @@ wizard:
 #### `optional: true` : 表示されているステップのスキップを許可する
 {: .no_toc }
 
-ステップはステッパーに **常に表示** されますが、ユーザーは入力せずに **次へ** を押せます。また、そのページを開かなかった場合や完了しなかった場合でも **送信** できます。
+このステップはステッパーに表示され、 **次へ** の隣に **スキップ** ボタンが付きます。スキップしたステップは検証されず、値も送られません。表示されているほかのステップは、すべて **次へ** で完了しないと **送信** できません。
 
 ```yaml
 wizard:
@@ -553,7 +553,7 @@ wizard:
     optional: true
 ```
 
-ユーザーは「詳細」ページを開いて空のままにし、「次へ」を押して確認ページに直接進めます。
+ユーザーは Advanced ページで **スキップ** を押して、そのまま確認ページに進めます。確認ページには、このステップがスキップされたものとして表示されます。 **次へ** はこのページも検証するので、使うには必須フィールドを入力する必要があります。
 
 {: .note }
 > `when:` は *表示* を制御し、 `optional:` は *ページを完了しなければならないかどうか* を制御します。組み合わせないでください。ページを消すには `when:` を、表示したままスキップできるようにするには `optional:` を使います。
@@ -603,7 +603,7 @@ wizard:
 認証情報を渡します。
 
 認証情報はいくつかの方法で渡せます。
-* フィールドのプロパティ `asCredential` を使う  
+* フィールドのプロパティ `asCredential` を使う
 * フォームのプロパティ `credentials` （キーと値のペア）を使う
 * `__credentials__` という extravar を使う
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -802,9 +802,9 @@ fields:
 
 AnsibleForms をカスタマイズします。
 
-AnsibleForms は Web アプリケーションです。Node.js でネイティブに実行している場合は、そのファイルを置き換えたり変更したりできます。  
-ただし推奨されるのは、Docker イメージとして実行し、ボリュームやファイルのマッピングを追加する方法です。Docker Compose プロジェクトでは、データベース、プレイブック、ログ、証明書、SSH キーを永続化するためのディレクトリがすでにマッピングされており、さらにマッピングを追加できます。独自のロゴは設定の **ロゴ** ページでアップロードします。  
-`custom.js` ファイルには、式で使う独自の JavaScript 関数を記述します。組み込みの関数は接頭辞 `fn.` を使い（たとえば fn.fnRestBasic）、カスタム関数は接頭辞 `fnc.` を使います。  
+AnsibleForms は Web アプリケーションです。Node.js でネイティブに実行している場合は、そのファイルを置き換えたり変更したりできます。
+ただし推奨されるのは、Docker イメージとして実行し、ボリュームやファイルのマッピングを追加する方法です。Docker Compose プロジェクトでは、データベース、プレイブック、ログ、証明書、SSH キーを永続化するためのディレクトリがすでにマッピングされており、さらにマッピングを追加できます。独自のロゴは **設定 > 外観 > ブランディング** でアップロードします。
+`custom.js` ファイルには、式で使う独自の JavaScript 関数を記述します。組み込みの関数は接頭辞 `fn.` を使い（たとえば fn.fnRestBasic）、カスタム関数は接頭辞 `fnc.` を使います。
 同じように、 `jq.custom.definitions` ファイルに独自の jq の定義を追加できます。
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 ytt を有効にします。
 
-ytt を使うには、 `USE_YTT=1` を設定します。  
+ytt を使うには、 `USE_YTT=1` を設定します。
 ytt について詳しくは https://carvel.dev/ytt/ を参照してください。
 
 {: .important }  
-> この機能は十分にテストされておらず、機能強化として追加されて以来、フィードバックも寄せられていません。  
+> この機能は十分にテストされておらず、機能強化として追加されて以来、フィードバックも寄せられていません。
 > ytt を使う場合は、デザイナーを無効にする必要があります。デザイナーは YAML ファイルを中間の JSON に変換し、ytt の構文（YAML のコメントで構成されています）を落としてしまいます。
 
-ルートディレクトリに `lib` ディレクトリが存在する必要があり、これは ytt の呼び出しに自動的に含まれます。データは、接頭辞付きの環境変数を設定することでグローバルに提供できます。  
+ルートディレクトリに `lib` ディレクトリが存在する必要があり、これは ytt の呼び出しに自動的に含まれます。データは、接頭辞付きの環境変数を設定することでグローバルに提供できます。
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -882,9 +882,9 @@ constants:
 
 ## アクセス制御
 
-### ユーザーにできることを制限するには（ロールのオプション）?
+### ユーザーにできることを制限するには（ロールオプション）?
 
-ロールが見られるフォームを制限するだけでなく、ロールの `options` で、そのメンバーに対して UI の機能をオンまたはオフにできます。すべてのオプション、その既定値、ロールをまたいだオプションの組み合わせ方については、 [ロールのオプション](repositories/roles.html#role-options) を参照してください。
+ロールが見られるフォームを制限するだけでなく、ロールの `options` で、そのメンバーに対して UI の機能をオンまたはオフにできます。すべてのオプション、その既定値、ロールをまたいだオプションの組み合わせ方については、 [ロールオプション](repositories/role-options.html) を参照してください。
 
 ### プレイブックやフォームで独自の RBAC ロジックを実装するには?
 
@@ -949,7 +949,7 @@ fields:
 
 ### フォームを自動的に実行するようにスケジュールするには?
 
-**送信** の横のドロップダウンを開き、 **スケジュール (定期実行)** または **後で実行 (1 回限り)** を選びます。これにはロールのオプション `allowScheduledJobs` （管理者レベル）と `allowPlannedJobs` が必要です。 [スケジュール](jobs/schedules.html) を参照してください。
+**送信** の横のドロップダウンを開き、 **スケジュール (定期実行)** または **後で実行 (1 回限り)** を選びます。これにはロールオプション `allowScheduledJobs` （管理者レベル）と `allowPlannedJobs` が必要です。 [スケジュール](jobs/schedules.html) を参照してください。
 
 ### どのような cron 式を使えますか?
 
@@ -981,7 +981,7 @@ fields:
 
 ### ジョブを実行せずにフォームのデータを保存して読み込み直すには?
 
-**送信** の横のドロップダウンで **データを保存** を選んでフィールドの値を保存し、後で **保存済みデータから読み込む** で元に戻します。パスワードフィールドは決して保存されません。これにはロールのオプション `allowStoredJobs` が必要です。 [保存済みジョブ](jobs/stored-jobs.html) を参照してください。
+**送信** の横のドロップダウンで **データを保存** を選んでフィールドの値を保存し、後で **保存済みデータから読み込む** で元に戻します。パスワードフィールドは決して保存されません。これにはロールオプション `allowStoredJobs` が必要です。 [保存済みジョブ](jobs/stored-jobs.html) を参照してください。
 
 ---
 
@@ -1272,3 +1272,4 @@ __parent__:
 
 {: .note }
 > `$(__parent__.available_departments)` はそのフィールドの **現在の値** を返すため、そのフィールド自体が動的な expression フィールドであっても、サブフォームには常に親で最後に評価された結果が見えます。
+

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: セットアップ
-parent: MCP サーバー
+title: "セットアップ"
+parent: "MCP サーバー"
 nav_order: 1
-translated_from: 33a77336b045c6584e6ab44a92376674eb923b8a
+translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
 ---
 
 # セットアップ
@@ -46,7 +46,7 @@ POST <your url>/api/v2/mcp
 
 **設定 > 接続 > MCP** には、MCP サーバーの設定が 2 つのタブにまとめられています。
 
-- **一般** には 3 つのスイッチ `ENABLE_MCP` 、 `MCP_READ_ONLY` 、 `MCP_CHAT_FORMS_ONLY` があり、 **保存** で保存します。ほかの 2 つはMCP サーバーがオンの間だけ変更できます。
+- **一般** には 3 つのスイッチ `ENABLE_MCP` 、 `MCP_READ_ONLY` 、 `MCP_CHAT_FORMS_ONLY` があり、 **保存** で保存します。ほかの 2 つは MCP サーバーがオンの間だけ変更できます。 [構成シード](../seed/) が設定するスイッチは、ここでは読み取り専用です。
 - **クライアントの構成** には、コピー用のボタン付きの **エンドポイント** と、 **Claude Code** （ `.mcp.json` 、または `claude mcp add` コマンド）、 **Cursor** （ `~/.cursor/mcp.json` ）、 **VS Code** （ `.vscode/mcp.json` 。サーバーの初回起動時にトークンを尋ねます）、 **Codex** （ `~/.codex/config.toml` 。トークンは環境変数 `ANSIBLEFORMS_TOKEN` に入れます）用のすぐに使える構成が表示されます。それぞれにコピーボタンがあります。 `<your-token>` は、 **トークンを作成** リンクで作成した自分のトークンに置き換えてください。
 
 エンドポイントは、アプリの URL（ **設定 > URL** ）が設定されていればそこから、なければブラウザーのアドレスから組み立てられます。
@@ -63,7 +63,7 @@ Authorization: Bearer <token>
 
 通常の方法（ `POST /api/v2/auth/login` 、または OIDC / Entra ID のフロー）で取得し、 `POST /api/v2/token` で更新します。 **ログイン用のツールは意図的に用意していません。** ツールの引数として渡したパスワードは、言語モデルのコンテキストとチャット履歴に残ってしまうためです。
 
-ユーザーのロールでも、 `allowMcp` [ロールのオプション](../repositories/roles.html#role-options) で MCP サーバーが許可されている必要があります。ユーザーのどのロールにもこれが設定されていない場合は、既定でオンの `allowChat` に従います。許可されていないユーザーは、すべてのリクエストで `403` を受け取ります。
+ユーザーのロールでも、 `allowMcp` [ロールオプション](../repositories/role-options.html) で MCP サーバーが許可されている必要があります。ユーザーのどのロールにもこれが設定されていない場合は、既定でオンの `allowChat` に従います。許可されていないユーザーは、すべてのリクエストで `403` を受け取ります。
 
 - **チャットのバックエンド** は自分でユーザーをログインさせ、リフレッシュトークンを保持し、すべての MCP 呼び出しでアクセストークンを渡します。
 - **IDE のクライアント** には、一度設定すれば済むだけの長さで有効なトークンが必要です。 `allowApiTokens` オプションを持つロールがあれば、 [プロフィール > API トークン](../profile/api-token.html) で作成するか、ログイン URL に `?expiryDays=<n>` を付けてログインし、その日数だけ有効なトークンを取得します。

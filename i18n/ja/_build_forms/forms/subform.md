@@ -1,9 +1,9 @@
 ---
 layout: default
-title: サブフォーム
-parent: "フォームの種類"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "サブフォーム"
+parent: "フォームファイル"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # サブフォーム
@@ -41,7 +41,7 @@ list フィールド、yaml フィールド、ウィザードのページで使�
 
 ## プロパティ
 
-サブフォームには **種類に固有のプロパティはありません**。 [フォームの共通プロパティ](common.html) である `name`、 `description`、 `help`、 `type`、 `fields` だけを使います。
+サブフォームには **種類に固有のプロパティはありません**。 [フォームの共通プロパティ](common.html) である `name`、 `description`、 `appVersion` (7.9.0 から)、 `help`、 `type`、 `fields` だけを使います。
 
 サブフォームをウィザードのページとして使う場合、その `description` と `help` がステップの `title` と `help` の既定値になります。 `showHelp` を設定して、ページの読み込み時にそのヘルプを展開することもできます。
 

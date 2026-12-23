@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "FAQ"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # Domande frequenti
@@ -36,7 +36,7 @@ I moduli di ogni repository Git con il tipo di utilizzo **Moduli** vengono uniti
 
 ### Sui repository
 
-AnsibleForms clona e aggiorna i repository Git nel percorso dei repository (`REPO_PATH`), gestiti in **Impostazioni > Repository**. I suoi tipi di utilizzo stabiliscono cosa contiene: moduli, playbook, ruoli, credenziali e ogni altra impostazione tenuta in git. Vedi [Repository Git](repositories/).
+AnsibleForms clona e aggiorna i repository Git nel percorso dei repository (`REPO_PATH`), gestiti in **Impostazioni > Connessioni > Repository**. I suoi tipi di utilizzo stabiliscono cosa contiene: moduli, playbook, ruoli, credenziali e ogni altra impostazione tenuta in git. Vedi [Repository Git](repositories/).
 
 ### Validazione in VS Code dei file dei moduli
 
@@ -110,10 +110,10 @@ Passa questa variabile a qualsiasi ruolo o modulo personalizzato che debba scriv
 
 Il runner elimina il file quando il playbook termina e l'ultimo contenuto è stato salvato nel job.
 
-**La codifica a colori ANSI è supportata.**  
+**La codifica a colori ANSI è supportata.**
 I codici di escape ANSI standard (per esempio `\033[92m` per il verde e `\033[91m` per il rosso) nei tuoi messaggi di log vengono resi come colori nell'interfaccia, così gli stati di successo, avviso ed errore si distinguono a colpo d'occhio.
 
-**Caso d'uso tipico:**  
+**Caso d'uso tipico:**
 Un modulo Ansible personalizzato in Python che esegue una lunga sequenza di chiamate API o operazioni sui dati (per esempio un workflow di DR con SnapMirror) può aggiungere una riga per ogni passo al file di log. Un operatore che guarda il job in AnsibleForms vede allora l'avanzamento in tempo reale nella sezione Log file, mentre la pagina del job segue il job.
 
 ### Informazioni su AnsibleForms
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 Crea menu a tendina a cascata.
 
-I campi `enum` (menu a tendina) possono contenere placeholder nella loro proprietà `query` o `expression`, nel formato `$(another_field)` o `$(another_field[0].name)`.  
-Non appena il campo referenziato cambia, il campo che lo referenzia viene rivalutato, il che produce menu a tendina dinamici e a cascata.  
+I campi `enum` (menu a tendina) possono contenere segnaposto nella loro proprietà `query` o `expression`, nel formato `$(another_field)` o `$(another_field[0].name)`.
+Non appena il campo referenziato cambia, il campo che lo referenzia viene rivalutato, il che produce menu a tendina dinamici e a cascata.
 L'applicazione web client rivaluta i campi ogni 100 ms; con i processori attuali e il motore Chromium, l'esperienza risulta fluida.
 
 {: .note }
-> Un riferimento a un altro campo enum restituisce i valori selezionati, **non** l'intero elenco del menu a tendina. Usa la proprietà `placeholderColumn` o la notazione a punti come `$(city.name)`.  
+> Un riferimento a un altro campo enum restituisce i valori selezionati, **non** l'intero elenco del menu a tendina. Usa la proprietà `placeholderColumn` o la notazione a punti come `$(city.name)`.
 > **Novità della v4.0.20**: impostare placeholderColumn su "*" restituisce l'intero record invece di una singola colonna.
 
 Gli esempi interrogano `CONN1`, un [database](databases.html) di Connessioni > Database (dalla 7.5.0) o una credenziale di tipo database.
@@ -242,8 +242,8 @@ Gli esempi interrogano `CONN1`, un [database](databases.html) di Connessioni > D
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -256,18 +256,18 @@ Gli esempi interrogano `CONN1`, un [database](databases.html) di Connessioni > D
   group: CMDB
 ```
 
-### Placeholder dei campi
+### Segnaposto dei campi
 
 Fai riferimento al valore di un altro campo.
 
-I placeholder sono riferimenti ad altri campi del modulo.  
-Un placeholder ha sempre il formato `$(reference)`, e sia le espressioni sia le query possono contenere placeholder.  
-Un placeholder che punta a un campo semplice (text, number, password) contiene il valore di quel campo.  
-Un placeholder che punta a un campo enum basato su oggetti deve usare o la proprietà `placeholderColumn` o la notazione a punti come `$(city.name)`.  
-Un placeholder che punta a un campo expression restituisce l'intero oggetto, oppure puoi usare un riferimento avanzato, simile a JavaScript, come `$(myarray[0].name)`.
+I segnaposto sono riferimenti ad altri campi del modulo.
+Un segnaposto ha sempre il formato `$(reference)`, e sia le espressioni sia le query possono contenere segnaposto.
+Un segnaposto che punta a un campo semplice (text, number, password) contiene il valore di quel campo.
+Un segnaposto che punta a un campo enum basato su oggetti deve usare o la proprietà `placeholderColumn` o la notazione a punti come `$(city.name)`.
+Un segnaposto che punta a un campo expression restituisce l'intero oggetto, oppure puoi usare un riferimento avanzato, simile a JavaScript, come `$(myarray[0].name)`.
 
 {: .important }
-> Il placeholder viene sostituito **prima** che l'espressione venga valutata. Se ti aspetti che il risultato sia una stringa, devi racchiuderlo tra virgolette.  
+> Il segnaposto viene sostituito **prima** che l'espressione venga valutata. Se ti aspetti che il risultato sia una stringa, devi racchiuderlo tra virgolette.
 > **Novità della v4.0.20**: impostare placeholderColumn su "*" restituisce l'intero record invece di una singola colonna.
 
 ```yaml
@@ -281,11 +281,11 @@ Un placeholder che punta a un campo expression restituisce l'intero oggetto, opp
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ Per un valore predefinito dinamico basato su un'espressione, sposta l'elemento p
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -542,7 +542,7 @@ Viene mostrata solo la pagina corrispondente al `kind` scelto. I passi dopo uno 
 #### `optional: true`: permettere di saltare un passo visibile
 {: .no_toc }
 
-Il passo è **sempre mostrato** nella barra dei passi, ma l'utente può premere **Avanti** senza compilarlo, e **Invia** è consentito anche se la pagina non è mai stata visitata o completata:
+Il passo compare nell'indicatore dei passi con un pulsante **Salta** accanto ad **Avanti**. Un passo saltato non viene validato e non invia valori; ogni altro passo visibile va completato con **Avanti** prima che **Invia** sia consentito:
 
 ```yaml
 wizard:
@@ -553,7 +553,7 @@ wizard:
     optional: true
 ```
 
-L'utente può aprire la pagina Advanced, lasciarla vuota, premere Avanti e passare direttamente alla pagina di riepilogo.
+L'utente può premere **Salta** nella pagina Advanced e andare direttamente alla pagina di riepilogo, che elenca il passo come saltato. **Avanti** controlla comunque la pagina, quindi per usarlo i suoi campi obbligatori vanno compilati.
 
 {: .note }
 > `when:` controlla la *visibilità*; `optional:` controlla *se la pagina deve essere completata*. Non combinarli: per far sparire una pagina, usa `when:`; per tenerla visibile ma saltabile, usa `optional:`.
@@ -603,7 +603,7 @@ Il `name` di un passo del wizard (per impostazione predefinita il nome del suo `
 Passa le credenziali.
 
 Le credenziali si possono passare in diversi modi:
-* usando la proprietà di campo `asCredential`  
+* usando la proprietà di campo `asCredential`
 * usando la proprietà di modulo `credentials` (coppie chiave-valore)
 * usando un'extravar chiamata `__credentials__`
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -802,9 +802,9 @@ fields:
 
 Personalizza AnsibleForms.
 
-AnsibleForms è un'applicazione web. Quando la esegui in modo nativo in Node.js, puoi sostituirne o modificarne i file.  
-L'approccio consigliato, però, è eseguirla come immagine Docker e aggiungere mappature di volumi o file. I progetti Docker Compose mappano già delle directory per rendere persistenti il database, i playbook, i log, i certificati e le chiavi SSH, e puoi aggiungere altre mappature. Un logo personalizzato si carica nella pagina delle impostazioni **Logo**.  
-Il file `custom.js` contiene le tue funzioni JavaScript da usare nelle espressioni. Le funzioni integrate usano il prefisso `fn.` (per esempio fn.fnRestBasic); le funzioni personalizzate usano il prefisso `fnc.`.  
+AnsibleForms è un'applicazione web. Quando la esegui in modo nativo in Node.js, puoi sostituirne o modificarne i file.
+L'approccio consigliato, però, è eseguirla come immagine Docker e aggiungere mappature di volumi o file. I progetti Docker Compose mappano già delle directory per rendere persistenti il database, i playbook, i log, i certificati e le chiavi SSH, e puoi aggiungere altre mappature. Un logo personalizzato si carica in **Impostazioni > Aspetto > Branding**.
+Il file `custom.js` contiene le tue funzioni JavaScript da usare nelle espressioni. Le funzioni integrate usano il prefisso `fn.` (per esempio fn.fnRestBasic); le funzioni personalizzate usano il prefisso `fnc.`.
 Allo stesso modo, puoi aggiungere le tue definizioni jq nel file `jq.custom.definitions`.
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 Attiva ytt.
 
-Per usare ytt, imposta `USE_YTT=1`.  
+Per usare ytt, imposta `USE_YTT=1`.
 Per maggiori informazioni su ytt, vedi https://carvel.dev/ytt/.
 
 {: .important }  
-> Questa funzione non è stata testata a fondo, e non è arrivato nessun riscontro da quando è stata aggiunta come miglioramento.  
+> Questa funzione non è stata testata a fondo, e non è arrivato nessun riscontro da quando è stata aggiunta come miglioramento.
 > Quando usi ytt, devi disattivare il designer: il designer converte i file YAML in JSON intermedio e scarta la sintassi di ytt (che consiste di commenti YAML).
 
-Nella directory radice deve esistere una directory `lib`; viene inclusa automaticamente nella chiamata a ytt. I dati si possono fornire globalmente impostando variabili d'ambiente con un prefisso:  
+Nella directory radice deve esistere una directory `lib`; viene inclusa automaticamente nella chiamata a ytt. I dati si possono fornire globalmente impostando variabili d'ambiente con un prefisso:
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -884,7 +884,7 @@ constants:
 
 ### Come limito ciò che gli utenti possono fare (opzioni di ruolo)?
 
-Oltre a limitare quali moduli un ruolo può vedere, le `options` di un ruolo attivano o disattivano funzioni dell'interfaccia per i suoi membri. Vedi [Opzioni di ruolo](repositories/roles.html#role-options) per ogni opzione, il suo valore predefinito e come si combinano le opzioni tra i ruoli.
+Oltre a limitare quali moduli un ruolo può vedere, le `options` di un ruolo attivano o disattivano funzioni dell'interfaccia per i suoi membri. Vedi [Opzioni dei ruoli](repositories/role-options.html) per ogni opzione, il suo valore predefinito e come si combinano le opzioni tra i ruoli.
 
 ### Come implemento una logica RBAC personalizzata nei miei playbook o moduli?
 
@@ -936,7 +936,7 @@ fields:
 L'identità dell'utente consente schemi come i seguenti:
 
 - **Incrociare un file di configurazione RBAC o un database**: carica un file YAML o JSON (con `fn.fnReadYamlFile` o un'espressione) che associa i gruppi alle risorse consentite, poi filtra su `$(__user__.groups)`
-- **Traccia di audit**: passa `__ansibleforms__.user.username` come variabile extra per registrare chi ha avviato il job
+- **Registro di audit**: passa `__ansibleforms__.user.username` come variabile extra per registrare chi ha avviato il job
 - **Valori dinamici dei campi**: mostra un insieme diverso di scelte enum, precompila campi o nascondi sezioni in base ai gruppi o ai ruoli dell'utente
 - **Autorizzazione lato playbook**: verifica che `__ansibleforms__.user.groups` contenga un gruppo richiesto prima che il playbook prosegua, come controllo di difesa in profondità indipendente dall'elenco `roles` del modulo
 
@@ -1272,3 +1272,4 @@ La proprietà `from` delle colonne enum di `tableFields` riempiva le scelte del 
 
 {: .note }
 > `$(__parent__.available_departments)` restituisce il **valore attuale** di quel campo, quindi se quel campo è a sua volta un campo expression dinamico, il subform vede sempre l'ultimo risultato valutato dal padre.
+

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Autenticazione
-parent: API REST
+title: "Autenticazione"
+parent: "API REST"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # Autenticazione
@@ -17,7 +17,7 @@ Accedi, rinnova il token, o usa un token di lunga durata
 
 ---
 
-Ogni chiamata ha bisogno di un access token nell'header `Authorization`. Un token si ottiene accedendo, e si mantiene valido con il refresh token.
+Ogni chiamata ha bisogno di un token di accesso nell'intestazione `Authorization`. Un token si ottiene accedendo, e si mantiene valido con il refresh token.
 
 ---
 
@@ -29,7 +29,7 @@ Accedi con l'autenticazione basic, con il nome e la password dell'utente:
 curl -X POST https://af.example.com/api/v2/auth/login -u admin:<password>
 ```
 
-La risposta contiene due token, l'access token e il refresh token:
+La risposta contiene due token, il token di accesso e il refresh token:
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }
@@ -39,7 +39,7 @@ La risposta contiene due token, l'access token e il refresh token:
 
 ## Chiama l'API
 
-Invia l'access token come bearer token con ogni chiamata:
+Invia il token di accesso come bearer token con ogni chiamata:
 
 ```bash
 curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
@@ -49,14 +49,14 @@ curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 
 ## Rinnova il token
 
-L'access token scade (`ACCESS_TOKEN_EXPIRATION`, 30 minuti per impostazione predefinita). Ottienine uno nuovo con il refresh token, senza la password:
+Il token di accesso scade (`ACCESS_TOKEN_EXPIRATION`, 30 minuti per impostazione predefinita). Ottienine uno nuovo con il refresh token, senza la password:
 
 ```bash
 curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-La risposta contiene una nuova coppia, nella stessa forma del login. Un refresh token funziona una volta sola: conserva quello nuovo per il rinnovo successivo.
+La risposta contiene una nuova coppia, nella stessa forma del login. Un refresh token funziona una volta sola: conserva quello nuovo per il prossimo rinnovo. Dalla 7.2.0 un secondo rinnovo con lo stesso token subito dopo il primo, da uno script che gira due volte insieme, risponde `409` con il codice `refresh_token_replaced`: usa la coppia che ha ricevuto l'altro.
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }

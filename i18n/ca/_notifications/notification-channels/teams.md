@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Microsoft Teams
-parent: Canals de notificació
-nav_order: 2.5
-translated_from: 745271bd6fa254e117784569f7599d25c5d5011c
+title: "Microsoft Teams"
+parent: "Canals"
+nav_order: 4
+translated_from: 2f925084e9927c555812bd909b3a3f6fd2caa024
 ---
 
 # Microsoft Teams
@@ -47,9 +47,9 @@ Qualsevol que tingui aquesta adreça pot publicar al teu canal, així que Ansibl
 
 Cada missatge és una Adaptive Card amb el títol en negreta, el text i botons a sota:
 
-- Una [notificació de job](../notifications/jobs.html) té un botó, cap al job.
-- Una [sol·licitud d'aprovació](../notifications/approvals.html) té, des de la 7.12.0, **Aprova**, **Rebutja** i **Obre la tasca**. Aprova i Rebutja obren la revisió del job a AnsibleForms amb aquesta opció preparada; l'aprovador encara ho confirma allà, després d'iniciar la sessió si cal. Teams no pot recollir un vot dins de la mateixa targeta sense un bot al qual Microsoft truqui en una adreça pública, cosa que AnsibleForms no necessita.
-- Quan es decideix una etapa d'aprovació, arriba una breu targeta de seguiment, com ara "Job 42: approved by maria at 10:42", amb un botó cap al job (des de la 7.12.0). Una targeta publicada no es pot canviar, així que el seguiment és com el canal s'assabenta del resultat.
+- Una [notificació de tasca](../notifications/jobs.html) té un botó, cap a la tasca.
+- Una [sol·licitud d'aprovació](../notifications/approvals.html) té, des de la 7.12.0, **Aprova**, **Rebutja** i **Obre la tasca**. Aprova i Rebutja obren la revisió de la tasca a AnsibleForms amb aquesta opció preparada; l'aprovador encara ho confirma allà, després d'iniciar la sessió si cal. Teams no pot recollir un vot dins de la mateixa targeta sense un bot al qual Microsoft truqui en una adreça pública, cosa que AnsibleForms no necessita.
+- Quan es decideix una etapa d'aprovació, arriba una breu targeta de seguiment, com ara "Job 42: approved by maria at 10:42", amb un botó cap a la tasca (des de la 7.12.0). Una targeta publicada no es pot canviar, així que el seguiment és com el canal s'assabenta del resultat.
 
 Sense **URL arrel pública** (**Sistema > General**, pestanya **Servidor**) les targetes no porten botons, ja que no hi ha cap adreça a la qual enllaçar.
 

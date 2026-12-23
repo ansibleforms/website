@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Início
+title: "Início"
 nav_order: 1
 description: "AnsibleForms: crie formulários dinâmicos baseados em dados para a automação com Ansible"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="O painel do AnsibleForms">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -59,7 +59,7 @@ O que o AnsibleForms traz ao seu ambiente Ansible, e o que um só formulário co
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Designer</strong><span>Editar formulários em YAML, com validação</span></span>
+        <span class="af-feature-text"><strong>Designer</strong><span>Editar formulários como campos ou em YAML, com validação e uma pré-visualização</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,7 +84,7 @@ O que o AnsibleForms traz ao seu ambiente Ansible, e o que um só formulário co
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Validação</strong><span>Mínimo, máximo, regex e mais, opcionalmente verificados no servidor</span></span>
+        <span class="af-feature-text"><strong>Validação</strong><span>Mínimo, máximo, regex e mais, verificados de novo no servidor</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>

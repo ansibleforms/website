@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Strumenti
-parent: Server MCP
+title: "Strumenti"
+parent: "Server MCP"
 nav_order: 2
-translated_from: ede985c116078e770153ddcdd251d405c9df4530
+translated_from: 8fcae659af1cde4758c465a11f53328555477ece
 ---
 
 # Strumenti
@@ -32,10 +32,10 @@ Il server MCP offre fino a 15 strumenti. Sei sono offerti a ogni utente; gli alt
 | `list_schedules` | Le pianificazioni che l'utente può vedere: tutte con `allowScheduledJobs`, altrimenti le esecuzioni che ha pianificato. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `get_schedule` | Una pianificazione, con le sue extra vars (quelle che sembrano segreti mascherate) e l'output della sua ultima esecuzione. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `delete_schedule` | Annulla un'esecuzione pianificata o elimina una pianificazione che l'utente può vedere. | `allowPlannedJobs` o `allowScheduledJobs` |
-| `list_stored_jobs` | I [job salvati](../jobs/stored-jobs.html) che l'utente può vedere, senza i loro valori. | `allowStoredJobs` |
+| `list_stored_jobs` | I [job salvati](../jobs/stored-jobs.html) che l'utente può vedere, compresi quelli condivisi, senza i loro valori. | `allowStoredJobs` |
 | `get_stored_job` | Un job salvato con i suoi valori, per `id`, o per `form` e `name` tra quelli dell'utente. | `allowStoredJobs` |
 | `store_job` | Salva i valori di un modulo con un nome, come fa **Salva** sul modulo. | `allowStoredJobs` |
-| `delete_stored_job` | Elimina un job salvato che l'utente può vedere. | `allowStoredJobs` |
+| `delete_stored_job` | Elimina uno dei job salvati dell'utente stesso; con `showSettings`, di chiunque. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` e `plan_job` accettano `verbose: true` per eseguire il job in modalità verbose, che richiede l'opzione di ruolo `allowVerboseMode`. Con [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) gli strumenti che avviano, pianificano o modificano (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` e `delete_stored_job`) non vengono offerti.
 
@@ -58,13 +58,23 @@ Per l'intero modulo, `missing` e `invalid` elencano ciò che resta da correggere
 
 La validazione è il codice stesso del browser, condiviso con la [validazione all'avvio](../launch-validation). I campi nascosti non vengono validati, e un campo facoltativo vuoto è valido.
 
+### Moduli wizard
+
+Dalla 7.4.0 anche un [modulo wizard](../forms/wizard.html) si può compilare e avviare, passo per passo come lo percorre il browser:
+
+- `get_form` elenca i suoi `steps` in ordine, ciascuno con il suo `name`, se è `optional`, il suo `when` e i suoi campi.
+- `values` contiene i valori per ogni passo: `{ "<step>": { "<field>": "value" } }`. I campi e gli errori tornano con il nome `<step>.<field>`.
+- `skipped` esclude i passi facoltativi: `{ "<step>": true }`. Un passo non saltato deve essere completo.
+
+`resolve_field`, `launch_job`, `plan_job` e `store_job` accettano entrambi; `relaunch_job` accetta i `values` da cambiare, per ogni passo.
+
 ---
 
 ## Pianificazioni ed esecuzioni pianificate
 
-`plan_job` accetta gli stessi `form`, `values` e `expectedPayloadHash` di `launch_job`, con un `name` per l'esecuzione e `run_at`, un orario ISO 8601 con il suo offset o `Z` (`2026-10-15T22:00:00+02:00`); un orario senza fuso viene rifiutato. I valori vengono risolti e validati subito, e controllati di nuovo quando l'esecuzione parte, come per un'[esecuzione pianificata](../jobs/schedules.html#planned-runs) nel browser. La risposta indica l'orario dell'esecuzione in UTC e sull'orologio dell'app.
+`plan_job` accetta gli stessi `form`, `values` e `expectedPayloadHash` di `launch_job`, con un `name` per l'esecuzione e `run_at`, un orario ISO 8601 con il suo offset o `Z` (`2026-10-15T22:00:00+02:00`); un orario senza fuso viene rifiutato. I valori vengono risolti e validati subito, e controllati di nuovo quando l'esecuzione parte, come per un'[esecuzione pianificata](../jobs/schedules/planned-runs.html) nel browser. La risposta indica l'orario dell'esecuzione in UTC e sull'orologio dell'app.
 
-`create_schedule` accetta un `form`, un `name`, esattamente una tempistica, e le `extraVars` che riceve il job. La tempistica è `cron` (cinque campi, come `0 22 * * 1-5`), `rrule` (una [regola di ricorrenza](../jobs/schedules.html#recurrence-rules) su una riga) o `one_time_run` (il momento della sua unica esecuzione, un orario ISO 8601 con il suo offset o `Z`); `run_at`, il suo nome prima della 7.8.0, è deprecato e rimosso nella 8. Dalla 7.8.0 accetta anche la [fine](../jobs/schedules.html#the-end-of-a-schedule) della pianificazione: `ends` (`never`, `date` o `count`), `end_at`, `end_count` e `end_action` (`disable` o `remove`), oppure `remove_after_run` per una pianificazione singola. Una pianificazione del genere gira come `Schedule Service`, senza la validazione del modulo; per eseguire un modulo una volta come l'utente, usa `plan_job`. I nomi delle pianificazioni sono univoci.
+`create_schedule` accetta un `form`, un `name`, esattamente una tempistica, e le `extraVars` che riceve il job. La tempistica è `cron` (cinque campi, come `0 22 * * 1-5`), `rrule` (una [regola di ricorrenza](../jobs/schedules/timing.html#recurrence-rules) su una riga) o `one_time_run` (il momento della sua unica esecuzione, un orario ISO 8601 con il suo offset o `Z`); `run_at`, il suo nome prima della 7.8.0, è deprecato e rimosso nella 8. Dalla 7.8.0 accetta anche la [fine](../jobs/schedules/timing.html#the-end-of-a-schedule) della pianificazione: `ends` (`never`, `date` o `count`), `end_at`, `end_count` e `end_action` (`disable` o `remove`), oppure `remove_after_run` per una pianificazione singola. Una pianificazione del genere gira come `Schedule Service`, senza la validazione del modulo; per eseguire un modulo una volta come l'utente, usa `plan_job`. I nomi delle pianificazioni sono univoci.
 
 ---
 
@@ -72,9 +82,9 @@ La validazione è il codice stesso del browser, condiviso con la [validazione al
 
 Un job salvato sono i valori di un modulo salvati con un nome; gli strumenti lavorano sugli stessi job salvati del browser.
 
-`list_stored_jobs` elenca i job salvati dell'utente, o quelli di tutti per un utente con `showSettings`, con il loro nome, descrizione, modulo, creazione e scadenza, e dalla 7.7.0 il loro ultimo uso (`lastUsedAt`) e i giorni senza uso prima della rimozione. Uno contrassegnato come `usable` (dell'utente stesso, di un modulo che può avviare) si può passare come `storedJob` (`{ "id": 7 }`, o `{ "name": "..." }` tra quelli dell'utente per quel modulo) a `resolve_field`, `launch_job` o `plan_job`: i suoi valori sono il punto di partenza e `values` vi si sovrappongono. I campi password non vengono salvati, quindi forniscili in `values`. `launch_job` e `plan_job` da un job salvato richiedono l'`expectedPayloadHash` che `resolve_field` ha restituito per esso, e `resolve_field` rifiuta `storedJob` insieme a `subform`.
+`list_stored_jobs` elenca i job salvati dell'utente e, dalla 7.5.0, quelli condivisi con lui, o quelli di tutti per un utente con `showSettings`, con il loro nome, descrizione, modulo, creazione e scadenza, e dalla 7.7.0 il loro ultimo uso (`lastUsedAt`) e i giorni senza uso prima della rimozione. Uno contrassegnato come `usable` (dell'utente stesso o condiviso, di un modulo che può avviare) si può passare come `storedJob` (`{ "id": 7 }`, o `{ "name": "..." }` tra quelli dell'utente per quel modulo) a `resolve_field`, `launch_job` o `plan_job`: i suoi valori sono il punto di partenza e `values` vi si sovrappongono. I campi password non vengono salvati, quindi forniscili in `values`. `launch_job` e `plan_job` da un job salvato richiedono l'`expectedPayloadHash` che `resolve_field` ha restituito per esso, e `resolve_field` rifiuta `storedJob` insieme a `subform`.
 
-`store_job` accetta il `form`, un `name` univoco tra i job salvati dell'utente per quel modulo, i `values`, e facoltativamente una `description`, un `expires_at` (ISO 8601 con il suo offset o `Z`) e, dalla 7.7.0, `unused_days` (al massimo `STORED_JOB_UNUSED_DAYS` quando è impostata). La sua risposta dice quali campi password sono stati esclusi. Un `launch_job` o `plan_job` con un job salvato conta come un [uso](../jobs/stored-jobs.html#last-used-and-runs) di esso.
+`store_job` accetta il `form`, un `name` univoco tra i job salvati dell'utente per quel modulo, i `values`, e facoltativamente una `description`, un `expires_at` (ISO 8601 con il suo offset o `Z`) e, dalla 7.7.0, `unused_days` (al massimo `STORED_JOB_UNUSED_DAYS` quando è impostata). La sua risposta dice quali campi password sono stati esclusi. Un `launch_job` o `plan_job` con un job salvato conta come un [uso](../jobs/stored-jobs/runs.html) di esso.
 
 ---
 
@@ -108,7 +118,7 @@ Senza `values`, è un rilancio **così come il job è stato eseguito**: le sue e
 
 **Le password non vengono mai salvate con i valori dei campi**, quindi un rilancio che passa per il controllo viene rifiutato quando il modulo mostra un campo password, al livello principale o in una riga di lista (`unsupported`, con i `passwordFields`). Un campo password nascosto dalle sue dipendenze non blocca il rilancio. Vedi [Validazione all'avvio](../launch-validation).
 
-Chiamalo prima con `preview: true`: restituisce `modeledExtravars` (password mascherate), `credentials` e un `payloadHash` senza avviare nulla. Confermali con l'utente, poi chiamalo di nuovo con `expectedPayloadHash`. Valgono gli stessi permessi di un rilancio nel browser: il modulo deve consentire il rilancio e i tuoi ruoli devono avere l'opzione `allowJobRelaunch`. Un job senza dati del modulo salvati (avviato prima che esistesse il rilancio) e un modulo wizard non si possono rilanciare con modifiche.
+Chiamalo prima con `preview: true`: restituisce `modeledExtravars` (password mascherate), `credentials` e un `payloadHash` senza avviare nulla. Confermali con l'utente, poi chiamalo di nuovo con `expectedPayloadHash`. Valgono gli stessi permessi di un rilancio nel browser: il modulo deve consentire il rilancio e i tuoi ruoli devono avere l'opzione `allowJobRelaunch`. Un job senza dati del modulo salvati (avviato prima che esistesse il rilancio, o da una pianificazione) non si può rilanciare con modifiche, e nemmeno un job di wizard che non ha salvato i suoi passi (avviato prima della versione 7).
 
 L'API REST offre lo stesso tramite `POST /api/v2/job/{id}/relaunch` con il body `{ "values": { ... } }`; senza body, riproduce il job così come è stato eseguito.
 
@@ -120,11 +130,12 @@ Una chiamata rifiutata è un errore dello strumento il cui contenuto strutturato
 
 | Codice | Quando |
 |---|---|
-| `form_incomplete` | `launch_job` o `relaunch_job` su un modulo non completo, con `missing`, `invalid`, `waiting`, `validationErrors` e `rowErrors` |
+| `form_incomplete` | `launch_job`, `plan_job` o `relaunch_job` su un modulo non completo, con `missing`, `invalid`, `waiting`, `validationErrors` e `rowErrors` |
 | `payload_mismatch` | il payload è diverso da `expectedPayloadHash`, con entrambi gli hash |
 | `access_denied` | i ruoli dell'utente non concedono il modulo, il job, la pianificazione o il job salvato, o la modalità verbose, o il server è in sola lettura |
-| `not_found` | nessun modulo, subform o job del genere |
-| `unsupported` | un modulo wizard, un subform da solo, un campo file, o un `relaunch_job` che richiederebbe un campo password visibile |
+| `not_found` | modulo, sottomodulo, job, pianificazione o job salvato inesistente, o che l'utente non può vedere |
+| `conflict` | il nome di una pianificazione o di un job salvato è già in uso |
+| `unsupported` | un sottomodulo da solo, un campo file, o un `relaunch_job` che richiederebbe un campo password visibile o i passi di un job di wizard che non li ha salvati |
 | `no_form_data` | `relaunch_job` con modifiche per un job che non ha salvato valori del modulo, come uno avviato da una pianificazione; rilancialo invece senza modifiche |
 | `invalid_request` | una richiesta che il server rifiuta perché malformata |
 | `internal_error` | qualsiasi altra cosa |

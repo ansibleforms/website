@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Jenkins forms
-parent: "Form types"
-nav_order: 3.3
+title: Jenkins
+parent: Form types
+nav_order: 5
 ---
 
 # Jenkins Forms
@@ -77,9 +77,9 @@ Properties specific to `type: jenkins`, in addition to the [common form properti
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (default)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

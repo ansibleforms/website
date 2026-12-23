@@ -1,9 +1,9 @@
 ---
 layout: default
-title: El bloqueig del dissenyador
-parent: Dissenyador
+title: "El bloqueig del dissenyador"
+parent: "Dissenyador"
 nav_order: 1
-translated_from: 72a8b20b9a9b7c182eec3cdc4a6e6115cd0155b7
+translated_from: 0c60ee1918a9ec6867389455e61eabe0bd2240a4
 ---
 
 # El bloqueig del dissenyador
@@ -19,7 +19,7 @@ Només edita una persona alhora
 
 ## Obtenir el bloqueig
 
-El dissenyador està desactivat fins que l'actives, amb l'interruptor de l'extrem superior dret del dissenyador. En activar-lo, obtens el bloqueig: a partir d'aquell moment ets l'única persona que pot desar, fins que el tornis a desactivar.
+El dissenyador està desactivat fins que l'actives, amb **Inicia el dissenyador**, l'interruptor de l'extrem superior dret del dissenyador. En activar-lo, obtens el bloqueig: a partir d'aquell moment ets l'única persona que pot desar, fins que el tornis a desactivar. Primer fa pull dels repositoris de formularis, perquè n'editis l'últim estat, i llavors l'interruptor diu **Bloquejat per mi**. Desactivar-lo amb canvis sense desar pregunta què se n'ha de fer.
 
 Sense el bloqueig, el dissenyador mostra **El dissenyador no està actiu**, i no es pot editar res.
 
@@ -29,7 +29,7 @@ Els desaments no se superposen mai: a partir de la 7.3.0, mentre s'executa un de
 
 ## Quan el té una altra persona
 
-Mentre un altre usuari té el bloqueig, el dissenyador mostra **{user} està fent servir el dissenyador** amb el nom d'aquest usuari, i res més: ni seccions ni fitxers.
+Mentre un altre usuari té el bloqueig, el dissenyador diu que aquest usuari **està fent servir el dissenyador**, i no mostra res més: cap fitxer, i les seccions del menú de l'esquerra en gris.
 
 L'interruptor apareix activat però en gris, amb **Bloquejat per** i el nom de l'usuari al costat. Pots obtenir el bloqueig quan aquella persona desactivi el dissenyador. Tots els dissenyadors oberts ho veuen immediatament quan el bloqueig s'obté o s'allibera, sense recarregar.
 

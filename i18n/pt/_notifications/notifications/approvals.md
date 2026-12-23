@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Pedidos de aprovação
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Pedidos de aprovação"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Pedidos de aprovação
@@ -94,7 +94,7 @@ Uma ligação tem o aspeto `https://af.example.com/jobs/42?decide=approve&round=
 
 ### Do que as ligações precisam
 
-As ligações são construídas a partir do endereço da própria aplicação, o **URL raiz público** em **Sistema > Geral**, no separador **Servidor** (ver [Atrás de um reverse proxy](../production/reverse-proxy.html)). Sem ele, os pedidos não têm botões.
+As ligações são construídas a partir do endereço da própria aplicação, o **URL raiz público** em **Sistema > Geral**, no separador **Servidor** (consulte [Atrás de um reverse proxy](../production/reverse-proxy.html)). Sem ele, nenhum email de aprovação é enviado, e os pedidos no Teams, no Telegram e no Slack não têm ligações. Só uma [aplicação do Slack](../notification-channels/slack.html#voting-from-slack) mantém os seus Aprovar e Rejeitar, que votam no Slack.
 
 ---
 
@@ -111,6 +111,6 @@ Um seguimento diz como terminou a etapa e quem decidiu:
 
 - "Job 42: approved by maria at 10:42"
 - "Job 42: rejected by tom at 11:05"
-- o mesmo para uma etapa que expirou, foi abortada, ou cuja tarefa foi eliminada.
+- o mesmo para uma etapa que expirou, foi interrompida, ou cuja tarefa foi eliminada.
 
-Chega uma vez por etapa, votem quantos votarem, por isso uma etapa que precisa de três aprovações não enche o canal. As horas estão no fuso horário da aplicação (**Definições > Aparência > Predefinições**). O voto de um delegado diz por quem: "approved by john, for ldap/maria" (ver [Delegação](../forms/approval.html)).
+Chega uma vez por etapa, votem quantos votarem, por isso uma etapa que precisa de três aprovações não enche o canal. As horas estão no fuso horário da aplicação (**Definições > Aparência > Predefinições**). O voto de um delegado diz por quem: "approved by john, for ldap/maria" (consulte [Delegação](../forms/approval.html)).

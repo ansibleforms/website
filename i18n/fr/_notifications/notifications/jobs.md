@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Notifications de jobs
-nav_order: 3
+title: "Notifications de jobs"
+nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
 ---
 
 # Notifications de jobs
@@ -39,13 +39,15 @@ notifications:
 
 `recipients` sont des adresses mail : chacune reçoit un mail. `channels` sont les noms de [canaux de notification](../notification-channels.html) qu'un admin a ajoutés sous **Connexions > Notifications** : Slack, Microsoft Teams, Telegram ou un webhook, dont chacun reçoit un court message nommant le formulaire, le job et ce qui s'est passé, avec un lien vers le job. Un formulaire a besoin de l'un des deux, ou des deux.
 
-Un canal mail peut aussi être nommé dans `channels`. Le mail aux `recipients` passe alors par ce serveur au lieu de celui par défaut, ce qui convient à un formulaire dont les mails doivent partir par un relais particulier.
+Un canal mail peut aussi être nommé dans `channels`. Le mail aux `recipients` passe alors par ce serveur au lieu de celui par défaut, ce qui convient à un formulaire dont les mails doivent partir par un relais particulier. Sans `recipients`, un canal mail n'envoie rien.
+
+Le mail sur un job terminé contient la sortie du job ; les canaux de chat et les webhooks ne reçoivent que le message court.
 
 ---
 
 ## Quand c'est envoyé
 
-Deux listes disent quand, et un formulaire a besoin d'au moins l'une d'elles.
+Deux listes disent quand : `onStatus` pour la façon dont un job se termine, `onEvent` pour ce qui lui arrive en cours de route. Sans `onStatus`, chaque fin est envoyée, comme avec `any`, même quand le formulaire définit `onEvent` ; une liste vide, `onStatus: []`, n'en envoie aucune.
 
 `onStatus` se déclenche quand un job se termine :
 
@@ -78,7 +80,7 @@ notifications:
 
 ## Quand un message ne peut pas partir
 
-Un nom de canal qui n'existe pas, ou un canal de chat ou webhook désactivé, est ignoré, et le journal du serveur l'indique. Un canal mail désactivé n'est pas ignoré : le mail passe à la place par le canal mail par défaut, et le journal l'indique aussi. Un message qui ne peut pas être envoyé est écrit dans le journal et ne fait jamais échouer le job.
+Un nom de canal qui n'existe pas, ou un canal de chat ou webhook désactivé, est ignoré, et le journal du serveur l'indique. Un canal mail désactivé n'est pas ignoré : le mail passe à la place par le canal mail par défaut, et le journal l'indique aussi. Aucun mail ne part tant que l'**URL racine publique** (**Système > Général**, onglet **Serveur**) est vide. Un message qui ne peut pas être envoyé est écrit dans le journal et ne fait jamais échouer le job.
 
 Les mails sont construits à partir de modèles HTML que vous pouvez remplacer par les vôtres : voir [Modèles de mail](#mail-templates).
 
@@ -112,10 +114,10 @@ Les attributs de l'objet `notifications` :
       <td>
         <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
         {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -134,9 +136,9 @@ Les attributs de l'objet `notifications` :
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (par défaut)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -163,7 +165,7 @@ Exemples de notifications, en YAML :
 {% for example in notifications_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La définition, en YAML :{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Pujades de fitxers
-parent: Validació del llançament
+title: "Pujades de fitxers"
+parent: "Validació del llançament"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # Pujades de fitxers
@@ -27,6 +27,8 @@ Un fitxer es puja abans de llançar el formulari, en dos passos:
 
 1. El navegador puja el fitxer amb `POST /api/v2/job/upload`. El servidor el desa a `UPLOAD_PATH`.
 2. La petició de llançament descriu aquesta pujada a la seva part `files`.
+
+La pujada necessita l'[opció de rol](../repositories/role-options.html) `allowFileUploads`, activada tret que un rol la desactivi.
 
 Després, la validació del llançament compara la descripció amb el disc:
 

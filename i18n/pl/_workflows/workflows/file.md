@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Plik workflow
+title: "Plik workflow"
 nav_order: 2
-translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
+translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
 ---
 
 # Plik workflow
@@ -23,7 +23,7 @@ Pliki workflow to pliki YAML w lokalnym folderze workflow i w każdym repozytori
 - **Folder lokalny** to [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), domyślnie `workflows` w folderze trwałym.
 - **Repozytorium** z włączonym **Używać do workflowów?** jest odczytywane w całości, więc jego pliki workflow mogą leżeć w dowolnym folderze. Projektant zapisuje je z powrotem do repozytorium, a **Push** wysyła je do repozytorium zdalnego.
 
-Odczytywany jest każdy plik YAML zawierający `controller_workflows` lub `workflow_job_templates`, do sześciu poziomów folderów w głąb, a jeden plik może zawierać kilka workflowów. Formularz wskazuje workflow po jego `name`, więc nazwy muszą być unikalne: gdy dwa workflowy mają tę samą nazwę, zadanie, które go uruchamia, kończy się błędem z informacją, by zmienić nazwę jednego z nich.
+Odczytywany jest każdy plik YAML zawierający `controller_workflows` lub `workflow_job_templates`, do sześciu poziomów folderów w głąb, a jeden plik może zawierać kilka workflowów. Plik podaje jeden z tych dwóch kluczy: plik z oboma nie jest odczytywany. Formularz wskazuje workflow po jego `name`, więc nazwy muszą być unikalne: gdy dwa workflowy mają tę samą nazwę, zadanie, które go uruchamia, kończy się błędem z informacją, by zmienić nazwę jednego z nich.
 
 ---
 
@@ -99,9 +99,44 @@ Każdy węzeł ma identyfikator, to, co uruchamia, i swoje połączenia:
 | `related.success_nodes` | Węzły uruchamiane, gdy ten zakończy się sukcesem |
 | `related.failure_nodes` | Węzły uruchamiane, gdy ten zakończy się błędem |
 | `related.always_nodes` | Węzły uruchamiane, gdy ten się zakończy, w dowolny sposób |
+| `related.condition_nodes` | Węzły, które działają, gdy pasuje wartość przekazana przez ten węzeł: zobacz [połączenia warunkowe](#conditional-links) |
 | `all_parents_must_converge` | `true`: węzeł czeka, aż zadziałają wszystkie prowadzące do niego połączenia, a nie tylko jedno |
 
 Połączenia muszą prowadzić do przodu: workflow, którego połączenia tworzą pętlę, nie zostanie uruchomiony.
+
+### Połączenia warunkowe
+
+Od wersji 7.12.0 połączenie może też zależeć od tego, co jego węzeł przekazał przez `set_stats`, tak jak połączenia warunkowe Ascender:
+
+```yaml
+- identifier: build
+  unified_job_template:
+    name: build.yaml
+    type: job_template
+  related:
+    condition_nodes:
+      - identifier: deploy-prod      # działa, gdy build przekazał target_env: prod
+        trigger: success
+        artifact_key: target_env
+        operator: eq
+        expected_value: prod
+      - identifier: deploy-test      # działa, gdy przekazał inną wartość
+        artifact_key: target_env
+        operator: ne
+        expected_value: prod
+```
+
+Każdy wpis wskazuje węzeł, do którego prowadzi, i swój warunek:
+
+| Klucz | Co to jest |
+|---|---|
+| `identifier` | Węzeł, do którego prowadzi połączenie; węzeł ma najwyżej jedno połączenie z danym innym węzłem, warunkowe lub nie |
+| `trigger` | Wynik, na który czeka: `success` (domyślnie), `failure` lub `always` |
+| `artifact_key` | Klucz przekazany przez węzeł, wymagany. Klucz, którego nie przekazał, nigdy nie pasuje, także przy `ne` |
+| `operator` | `eq`, równe (domyślnie), lub `ne`, różne |
+| `expected_value` | Wartość, odczytywana najpierw jako JSON, więc `true`, `3` lub `["a"]` pasują wraz z typem, a w przeciwnym razie porównywana jako tekst |
+
+Połączenie, którego warunek nie jest spełniony, podaje przyczynę pod swoim węzłem w wyniku, na przykład `skipping: [deploy-prod] target_env ≠ prod`. Węzeł, do którego nie dociera żadne połączenie, się nie uruchamia.
 
 ---
 
@@ -116,7 +151,16 @@ Węzeł uruchamia jedną z czterech rzeczy, nazwanych tak jak w AWX:
 | `workflow_approval_template` | Zatwierdzenie: zadanie workflow czeka, aż ktoś je zatwierdzi lub odrzuci |
 | `project` | Pull wskazanego repozytorium (aktualizacja projektu w AWX) |
 
-`unified_job_template.timeout` węzła zatwierdzenia podaje się w sekundach. Gdy upłynie bez odpowiedzi, węzeł kończy się błędem; `0` lub brak limitu czasu oznacza czekanie na odpowiedź bez względu na to, jak długo to potrwa. Odrzucone zatwierdzenie kończy węzeł błędem, a workflow idzie dalej swoimi połączeniami.
+Węzeł zatwierdzenia przyjmuje kilka dodatkowych kluczy, w swoim `unified_job_template`:
+
+| Klucz | Co to jest |
+|---|---|
+| `description` | Wiadomość zatwierdzenia |
+| `timeout` | Jak długo czeka, w sekundach; `0` lub brak: `timeout` z zatwierdzenia formularza, a bez niego czeka tak długo, jak trzeba |
+| `required_approvals` | Ilu różnych użytkowników musi zatwierdzić (od wersji 7.12.0); brak: `required` z zatwierdzenia formularza, w przeciwnym razie jeden |
+| `on_timeout` | Co robi upływ limitu czasu (od wersji 7.12.0): `approve` albo `deny`, które kończy węzeł błędem; brak: `onTimeout` z zatwierdzenia formularza |
+
+Jedno odrzucenie kończy węzeł błędem, a workflow działa dalej po jego połączeniach. Gdy zatwierdzenie formularza ma etapy, decydują one zamiast tych kluczy (zobacz [Zatwierdzenia](running.html#approvals)).
 
 ---
 
@@ -148,7 +192,7 @@ Cztery klucze węzła należą do AnsibleForms, a AWX je ignoruje, dzięki czemu
 |---|---|
 | `runner` | W węźle `job_template` uruchamia szablon lub zadanie tego runnera zamiast playbooka projektanta: AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins. Runner AnsibleForms uruchamia tam playbook węzła. Jeden workflow może je łączyć. |
 | `playbook_repository` | W węźle playbooka repozytorium, z którego działa jego playbook, z katalogu głównego, jak `playbookRepository` formularza (od 7.8.0): playbook węzła podaje się wtedy od tego katalogu głównego (`playbooks/site.yml`). `__self__` to repozytorium, w którym jest plik workflowu. Zobacz [Repozytorium we własnym układzie Ansible](../repositories/ansible-layout.html) |
-| `if_extra_var` | Węzeł uruchamia się tylko wtedy, gdy ta extra var ma wartość `true`, jak `ifExtraVar` kroku formularza wieloetapowego. Gdy warunek nie jest spełniony, węzeł jest pomijany, a to, co następuje po nim, działa jak po sukcesie. Nie dotyczy węzła zatwierdzenia, który zawsze działa. |
+| `if_extra_var` | Węzeł uruchamia się tylko wtedy, gdy ta extra var zadania, na przykład pole formularza, ma wartość `true`, jak `ifExtraVar` kroku formularza wieloetapowego. Gdy warunek nie jest spełniony, węzeł jest pomijany, a to, co następuje po nim, działa jak po sukcesie. Nie dotyczy węzła zatwierdzenia, który zawsze działa. |
 | `extra_vars_key` | Węzeł otrzymuje tylko ten klucz extra vars, ze skopiowanym użytkownikiem, jak `key` kroku formularza wieloetapowego |
 
 Na runnerze szablonów `unified_job_template.name` to szablon lub zadanie do uruchomienia, a `limit`, `job_tags`, tryb check i tryb diff węzła są przekazywane tak, jak przekazałby je formularz typu tego runnera. `verbosity` powyżej `0` włącza `verbose` formularza, a `skip_tags` nie jest przekazywany. Tylko runner AWX (AWX, AAP lub Ascender) otrzymuje inwentarz węzła, a poświadczenia jako swoje poświadczenia AWX; Semaphore, Rundeck i Jenkins otrzymują poświadczenia jako `credentials` formularza.

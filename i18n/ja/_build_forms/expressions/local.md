@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ローカル式
-parent: 式
-nav_order: 1
-translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
+title: "ローカル式"
+parent: "式"
+nav_order: 2
+translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
 ---
 
 # ローカル式
@@ -17,12 +17,14 @@ translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
 
 ---
 
-次の例は、フィールドのプロパティ `runLocal: true` で実行されます。  
+次の例は、フィールドのプロパティ `runLocal: true` で実行されます。
 ブラウザーのサンドボックスで実行され、完全な JavaScript エンジンを利用できます。
 
+以下の `//` コメントは例を説明するためだけのものです。フォームには書かないでください。フォームでは式の改行が実行前に取り除かれるため、 `//` があるとそれ以降がすべてコメントになります。
+
 {: .note }
-> **ヒント**: 種類 `local` は `type: expression, runLocal: true, hide: true, output: false` の別名として使えます  
-> **ヒント**: 種類 `local_out` は `type: expression, runLocal: true, hide: true` の別名として使えます  
+> **ヒント**: 種類 `local` は `type: expression, runLocal: true, hide: true, output: false` の別名として使えます
+> **ヒント**: 種類 `local_out` は `type: expression, runLocal: true, hide: true` の別名として使えます
 
 ---
 
@@ -76,7 +78,7 @@ fnToTable($(my_array_field),{
 
 ## 連番付きの名前を取得する
 
-自動採番では、番号付きの文字列の配列から次の名前を求める必要がある場合があります。  
+自動採番では、番号付きの文字列の配列から次の名前を求める必要がある場合があります。
 この関数は、サーバー側の式としても ( `fn.` を付けて) 使用できます。
 
 ```javascript
@@ -90,7 +92,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit
@@ -104,7 +106,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 
 ## オブジェクトの配列の操作
 
-オブジェクトの配列は、絞り込み、変更、並べ替えが必要になることがよくあります。  
+オブジェクトの配列は、絞り込み、変更、並べ替えが必要になることがよくあります。
 AnsibleForms には、このコードを簡潔に保つためのカスタムヘルパーがあります。
 
 ```javascript
@@ -219,7 +221,7 @@ $(mylist).reduce((sum,x) => sum+x.age,0) // calculate sum of ages
     .map(x => {
       var preview=`${x.name} (${x.age})`; // make preview string
       return {...x,preview:preview} })    // add new preview property
-})($(mylist),20)                          // feed function with mylist and 20       
+})($(mylist),20)                          // feed function with mylist and 20
 /* result:
 [
   {name:'Paul',age:30,preview:'Paul (30)'},

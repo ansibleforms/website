@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Secure development
-nav_order: 3
+nav_order: 4
 ---
 
 # Secure development
@@ -42,13 +42,13 @@ The checks a pull request must pass:
 |---|---|
 | Client, Server | The unit tests of the web interface and of the server |
 | CodeQL | GitHub's static analysis of the JavaScript and TypeScript code, for injection, cross-site scripting and other weaknesses |
-| Public schema is up to date | The database schema the code expects matches the one it ships |
+| Public schema is up to date | The published JSON schema of the forms, which editors check them with, matches the one the server uses |
 | Title, Branch | The pull request follows the naming rules, so the changelog stays accurate |
 
-Two more run on every pull request and report on it:
+More run on every pull request and report on it:
 
 * **Database** tests the server on MySQL and MariaDB, and **Browser** drives the interface in a browser.
-* **Dependency review** blocks a new dependency with a known high or critical vulnerability.
+* **Dependency review** fails for a new dependency with a known high or critical vulnerability.
 
 ---
 
@@ -68,6 +68,7 @@ A release is built and published by GitHub Actions only, never from a developer'
 
 * A release is cut from `main` (or `release/6.x`), with a changelog built from its pull requests.
 * The images are built by the [Publish workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) and pushed to the GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, with [the execution environment images](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) next to it. The workflow and its logs are public, so anyone can see what went into an image.
+* The images of the latest release are built again every week, from the same code and base image, to take in Debian's security fixes.
 * The application and execution environment images run as the unprivileged `node` user (uid 1000), never as root.
 
 ---

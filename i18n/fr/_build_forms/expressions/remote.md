@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Expressions distantes
-parent: Expressions
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Expressions distantes"
+parent: "Expressions"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Expressions distantes
@@ -17,10 +17,10 @@ Fonctions côté serveur pour les dates, réseaux, fichiers, SSH et noms numéro
 
 ---
 
-Les exemples suivants s'exécutent avec la propriété de champ `runLocal: false` (par défaut).  
+Les exemples suivants s'exécutent avec la propriété de champ `runLocal: false` (par défaut).
 Ils sont évalués côté serveur.
 
-Comme évaluer du code sur le serveur présente un risque de sécurité, l'expression est filtrée et limitée aux fonctions fournies avec AnsibleForms et aux [fonctions que vous ajoutez vous-même](#your-own-functions).  
+Comme évaluer du code sur le serveur présente un risque de sécurité, l'expression est filtrée et limitée aux fonctions fournies avec AnsibleForms et aux [fonctions que vous ajoutez vous-même](#your-own-functions).
 Les expressions côté serveur servent à récupérer des informations depuis des sources de données comme des fichiers, des API REST et des commandes SSH.
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Obtenir un nom avec une numérotation incrémentale
 
-Dans un tableau de chaînes à numéros incrémentaux (server001, server002, ...), vous aurez peut-être besoin de trouver le prochain nom disponible.  
+Dans un tableau de chaînes à numéros incrémentaux (server001, server002, ...), vous aurez peut-être besoin de trouver le prochain nom disponible.
 Cette fonction est aussi disponible comme expression locale (sans le préfixe `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

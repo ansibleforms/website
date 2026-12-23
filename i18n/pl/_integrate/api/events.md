@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Zdarzenia na żywo
-parent: API REST
+title: "Zdarzenia na żywo"
+parent: "API REST"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # Zdarzenia na żywo
@@ -48,6 +48,7 @@ Zdarzenie zawiera tylko nazwę, nigdy dane, więc nie ujawnia niczego, czego uż
 | `appearance` | Ustawienia widoczne w nagłówku: motyw, nazwa, ogłoszenie, zmienna środowiskowa |
 | `designer` | Blokada projektanta, założona lub zwolniona |
 | `runners` | Runner (od wersji 7.3.0): runner AnsibleForms połączył się lub rozłączył, poprosił o dołączenie, został zatwierdzony lub odrzucony albo zmienił tryb lub ustawienia |
+| `repositories` | Repozytorium (od wersji 7.11.0): zmienił się jego status, na przykład przez klonowanie, pull lub push |
 
 Po otrzymaniu nazwy odczytaj ponownie to, co wyświetlasz, przez zwykłe API (na przykład `GET /api/v2/job/42`), z własnymi uprawnieniami. Często zmieniająca się nazwa jest wysyłana najwyżej raz na sekundę.
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: プレースホルダー
-parent: 式
-nav_order: 0.5
-translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
+title: "プレースホルダー"
+parent: "式"
+nav_order: 1
+translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
 ---
 
 # プレースホルダー
@@ -21,7 +21,7 @@ translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 
 プレースホルダーは `$(reference)` の形式で書く参照です。それを含むテキストが使われる前に、値に置き換えられます。
 
-プレースホルダーは、フィールドの `expression`、 `query`、 `default` ( `evalDefault` で評価される場合) と、 `label`、 `help`、 `placeholder` で使えます。プレースホルダーを含むフィールドは、そこで指定したフィールドに依存します。そのフィールドに値が入るまで待ち、その値が変わるたびに再評価されます。連動するドロップダウンはこのしくみで作ります。
+プレースホルダーは、フィールドの `expression`、 `query`、 `default` ( `evalDefault` の有無にかかわらず)、制限 ( `minValue` や `maxLength` など)、そして `label`、 `help`、 `placeholder` で使えます。 `expression`、 `query`、 `default` にプレースホルダーを含むフィールドは、そこで指定したフィールドに依存します。そのフィールドに値が入るまで待ち、その値が変わるたびに再評価されます。連動するドロップダウンはこの仕組みで作ります。
 
 ```yaml
 - name: city
@@ -53,7 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-`__repository__` を使うと、フォームはリポジトリやそのフォルダーを名前で指定せずに、自分のリポジトリにあるファイルを読めます。 [サブフォーム](../forms/subform.html) (リストの行、ウィザードのステップ) はフォームのものを読み、どのリポジトリにもないフォーム(ローカルのフォームフォルダー) では `name` と `path` は空です。サーバー側の式は、ブラウザーからではなく、サーバーが読み込んだフォームからこれを取ります。 `__user__` と `__repository__` は予約名で、フォームのフィールドにこれらの名前は付けられません。
+`__repository__` を使うと、フォームはリポジトリやそのフォルダーを名前で指定せずに、自分のリポジトリにあるファイルを読めます。 [サブフォーム](../forms/subform.html) (リストの行、ウィザードのステップ) はフォームのものを読み、どのリポジトリにもないフォーム (ローカルのフォームフォルダー) では `name` と `path` は空です。サーバー側の式は、ブラウザーからではなく、サーバーが読み込んだフォームからこれを取ります。フィールドには予約名 `__user__`、 `__repository__`、 `__parent__`、 `__output__`、 `__jobid__`、 `__ansibleforms__` を付けないでください。付けるとフォームが警告します。
 
 ---
 
@@ -68,7 +68,9 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 | `$(field.col)` | レコードの enum | 選択したレコードのその列 |
 | `$(field)` | `multiple: true` の enum | 選択したすべてのレコードの選択された列を配列で |
 | `$(field)` | expression、list、定数 | 値全体 (list の場合はその行) |
-| `$(field.a.b)`、 `$(f[0].x)` | expression、list、定数 | オブジェクトまたは配列のその部分 |
+| `$(field.a.b)`, `$(f[0].x)` | 式または定数 | オブジェクトまたは配列のその部分 |
+
+`list` フィールドではパスが無視され、 `$(mylist[0].name)` はすべての行を返します。式の中では `$(mylist)[0].name` と書いてください。
 
 enum に `placeholderColumn: "*"` を設定すると、 `$(field)` は 1 つの列ではなく、選択したレコード全体を返します。
 

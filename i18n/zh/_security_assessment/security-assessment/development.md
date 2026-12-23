@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 安全开发
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "安全开发"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # 安全开发
@@ -43,13 +43,13 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 |---|---|
 | Client、Server | 网页界面和服务器的单元测试 |
 | CodeQL | GitHub 对 JavaScript 和 TypeScript 代码的静态分析，用于发现注入、跨站脚本和其他弱点 |
-| Public schema is up to date | 代码所期望的数据库架构与其附带的架构一致 |
+| Public schema is up to date | 公开发布的表单 JSON schema（编辑器用它检查表单）与服务器使用的一致 |
 | Title、Branch | 拉取请求遵循命名规则，以保证更新日志准确 |
 
-另外还有两项会在每个拉取请求上运行并报告结果：
+还有更多检查会在每个拉取请求上运行并报告结果：
 
 * **Database** 在 MySQL 和 MariaDB 上测试服务器， **Browser** 在浏览器中操作界面。
-* **Dependency review** 会阻止引入存在已知高危或严重漏洞的新依赖。
+* **Dependency review** 会在新依赖存在已知高危或严重漏洞时失败。
 
 ---
 
@@ -69,6 +69,7 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 
 * 版本从 `main` （或 `release/6.x` ）切出，附带根据其拉取请求生成的更新日志。
 * 镜像由 [Publish 工作流](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)构建，并推送到 GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` ，[执行环境镜像](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) 也在旁边。该工作流及其日志都是公开的，因此任何人都可以看到镜像中包含了什么。
+* 最新版本的镜像每周会用相同的代码和基础镜像重新构建一次，以纳入 Debian 的安全修复。
 * 应用程序和执行环境镜像以非特权用户 `node` （uid 1000）运行，从不以 root 运行。
 
 ---

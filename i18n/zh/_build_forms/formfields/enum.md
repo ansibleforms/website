@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: 表单字段
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "字段"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Enum 字段
@@ -56,10 +56,10 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / 必填</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 唯一</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{ var.version }} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }}（默认）</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }}（默认）</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 ## 树
 
-行可以包含自己的行:一个组及其作业,一个数据中心及其集群和主机。在 `childrenColumn` 中指定存放它们的键,enum 就会显示一棵可展开的树,数据有多深就有多深。只有一列时它看起来像树,有多列时像一张行可以展开的表格。
+从 7.9.0 起，行可以包含自己的行：一个组及其作业，一个数据中心及其集群和主机。在 `childrenColumn` 中指定存放它们的键，enum 就会显示一棵可展开的树，数据有多深就有多深。只有一列时它看起来像树，有多列时像一张行可以展开的表格。
 
 ```yaml
 - name: groups
@@ -163,7 +163,7 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 ## 详情
 
-一行可以显示比其列更多的内容。`detailView` 决定显示位置:
+从 7.9.0 起，一行可以显示比其列更多的内容。`detailView` 决定显示位置：
 
 - `row`:每一行末尾有一个信息图标,点击后会在该行下方打开其详情。
 - `split`:左侧是各行,右侧是最后点击的那一行的详情。适用于 `sticky` 的 enum;下拉列表会像 `row` 一样显示。
@@ -222,7 +222,7 @@ translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}字段定义（YAML）：{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

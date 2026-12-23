@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Tipos de formulario"
-nav_order: 3
+title: "Archivos de formulario"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Tipos de formulario
+# Archivos de formulario
 {: .no_toc }
 
 Define los formularios que rellenan tus usuarios
@@ -59,7 +59,7 @@ Un formulario puede indicar para qué versiones de AnsibleForms es, con `appVers
 | `<8` | versiones anteriores a 8.0 (un formulario que se retira) |
 | `7.9.x` | cualquier 7.9 |
 | `7.9.2` | exactamente 7.9.2 |
-| `>=7.5 <7.9` | desde 7.5, antes de 7.9 |
+| `>=7.5 <7.9` | desde la 7.5, antes de 7.9 |
 | `7.8.x \|\| >=7.10` | una u otra |
 
 Una release candidate cuenta como su versión: `7.9.0-rc.12` es `7.9.0`.
@@ -72,12 +72,14 @@ Un nombre de formulario puede definirse más de una vez si cada copia es para ot
 # primero : las versiones anteriores a 7.9 cargan esta copia y omiten la otra
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 y posteriores : esta copia
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -94,7 +96,7 @@ El tipo de un formulario decide en qué clase de [runner](../runners.html) se ej
 
 - `runner: <name>` en el formulario elige por nombre un runner de ese tipo; sin él, el trabajo se ejecuta en el runner predeterminado del tipo.
 - Un runner desactivado en **Conexiones > Runners** hace fallar el trabajo, tanto si el formulario lo nombra como si es el predeterminado. El trabajo nunca recurre a otro runner.
-- Cuando uno de los [roles](../repositories/roles.html#role-fields) del usuario enumera `runners`, el trabajo solo puede ejecutarse en un runner que enumere uno de esos roles, o se rechaza. Los roles sin esa lista no lo limitan, y un administrador nunca está limitado.
+- Cuando uno de los [roles](../repositories/roles/fields.html) del usuario enumera `runners`, el trabajo solo puede ejecutarse en un runner que enumere uno de esos roles, o se rechaza. Los roles sin esa lista no lo limitan, y un administrador nunca está limitado.
 
 ---
 
@@ -104,14 +106,10 @@ Las siguientes páginas describen en detalle las propiedades de los formularios:
 
 | Página | Qué cubre |
 |---|---|
-| [Propiedades comunes](common.html) | Propiedades que se aplican a todos los tipos de formulario (`name`, `description`, `help`, `type`, `fields`) |
-| [Formularios de Ansible](ansible.html) | Propiedades específicas de `type: ansible` |
-| [Formularios de AWX](awx.html) | Propiedades específicas de `type: awx` |
-| [Formularios de Semaphore](semaphore.html) | Propiedades específicas de `type: semaphore`, que ejecuta una plantilla de Semaphore |
-| [Formularios de Rundeck](rundeck.html) | Propiedades específicas de `type: rundeck`, que ejecuta un job de Rundeck |
-| [Formularios de Jenkins](jenkins.html) | Propiedades específicas de `type: jenkins`, que ejecuta un build de un job de Jenkins |
-| [Formularios de varios pasos](multistep.html) | Propiedades específicas de `type: multistep`, obsoleto en favor de `workflow` |
-| [Formularios de workflow](workflow.html) | Propiedades específicas de `type: workflow`, que ejecuta un [workflow](../workflows/) |
+| [Tipos de formulario](../form-types.html) | Las propiedades de cada tipo de formulario, desde los playbooks de Ansible hasta los workflows |
+| [Propiedades comunes](common.html) | Propiedades que se aplican a todos los tipos de formulario (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Categorías](../repositories/categories.html) | Agrupa los formularios en la página Formularios |
+| [Constantes](../repositories/constants.html) | Valores que puede reutilizar cualquier formulario |
 | [Asistente](wizard.html) | Reparte los datos de un formulario en varias páginas (funciona sobre cualquier tipo de formulario ejecutable) |
 | [Subform](subform.html) | Los subformularios solo usan las propiedades comunes |
 | [Puntos de aprobación](approval.html) | Pausa un trabajo hasta que se apruebe (`approval`) |

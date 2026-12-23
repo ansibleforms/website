@@ -1,8 +1,8 @@
 ---
 layout: default
 title: List
-parent: Formfields
-nav_order: 13
+parent: Fields
+nav_order: 9
 ---
 
 # List Formfield
@@ -21,12 +21,13 @@ A list field displays a table of rows, each created and edited in a dedicated **
 
 The list field offers the following capabilities:
 
-- Each row is edited in a full-screen subform, giving access to every field type including nested lists.
+- Each row is edited in a subform that takes the place of the form while it is open, giving access to every field type including nested lists.
 - The subform is a form of its own, of type `subform`, and can be **reused across multiple list fields** in different forms (e.g. a single `Address` subform shared by customers, suppliers, orders…).
 - Marker properties (`insertMarker`, `updateMarker`, `deleteMarker`) support idempotent playbook patterns.
 - When `allowDelete: false`, pre-existing rows are protected; only rows added in the current session (carrying the `insertMarker`) can be deleted.
 - The `columns` property controls which subform fields appear as columns in the summary table.
 - From 7.6.0, `readonlyColumns` keeps chosen subform fields read only on existing rows, while new rows still fill them in.
+- From 7.11.0, `protectMarker` keeps chosen rows from being deleted, and `protectedColumns` keeps some of their fields read only.
 - The output is always an array of objects. `model`, `output`, `outputObject` and `valueColumn` declared on subform fields are honored when the extravars are generated.
 
 ---
@@ -131,9 +132,9 @@ The properties available to a `list` field, grouped by purpose:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (default)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -245,9 +246,30 @@ From 7.6.0 a list names the subform fields that rows it already holds keep as th
 
 Editing an existing row shows those fields with a lock, disabled, and the row keeps their values; a new row fills them in like any other field, and validation still applies. The property sits on the list, not on the subform, so one subform can be read only in one list and editable in another. It replaces the `readonlyColumns` of the old `table` field.
 
+### Protected rows
+
+From 7.11.0 `protectMarker` names a column of the rows: a row where it is true cannot be deleted, and `protectedColumns` lists the fields that stay as they are on it:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+The column comes from the rows' own data, never from the list, and stays in the output, so the playbook knows which rows are protected.
+
 ### Pre-populating rows
 
-A list can be pre-filled from three sources. In every case, the resulting rows must be objects whose keys match the field names of the referenced subform.
+A list can be pre-filled from four sources. In every case, the resulting rows must be objects whose keys match the field names of the referenced subform.
 
 #### Static `default`
 

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: O ficheiro do workflow
+title: "O ficheiro do workflow"
 nav_order: 2
-translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
+translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
 ---
 
 # O ficheiro do workflow
@@ -23,7 +23,7 @@ Os ficheiros de workflow são ficheiros YAML na pasta local de workflows e em to
 - **A pasta local** é [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), por predefinição `workflows` dentro da pasta persistente.
 - **Um repositório** com **Usar para workflows?** ligado é lido por inteiro, pelo que os seus ficheiros de workflow podem estar em qualquer pasta. O designer guarda-os de volta no repositório, e **Push** envia-os para o remoto.
 
-É lido todo o ficheiro YAML que contenha `controller_workflows` ou `workflow_job_templates`, até seis pastas de profundidade, e um ficheiro pode conter vários workflows. Um formulário indica um workflow pelo seu `name`, por isso mantenha os nomes únicos: quando dois workflows partilham um nome, uma tarefa que o execute falha e pede para mudar o nome de um deles.
+É lido todo o ficheiro YAML que contenha `controller_workflows` ou `workflow_job_templates`, até seis pastas de profundidade, e um ficheiro pode conter vários workflows. Um ficheiro usa uma das duas chaves: um com ambas não é lido. Um formulário indica um workflow pelo seu `name`, por isso mantenha os nomes únicos: quando dois workflows partilham um nome, uma tarefa que o execute falha e pede para mudar o nome de um deles.
 
 ---
 
@@ -94,14 +94,49 @@ Cada nó tem um identificador, o que executa e as suas ligações:
 | Chave | O que é |
 |---|---|
 | `identifier` | O id do nó: letras, dígitos, pontos, hífenes, dois pontos e underscores, único no workflow |
-| `unified_job_template.type` | O que o nó executa: ver [tipos de nó](#node-types) |
+| `unified_job_template.type` | O que o nó executa: consulte [tipos de nó](#node-types) |
 | `unified_job_template.name` | O playbook, workflow, aprovação ou repositório que executa |
 | `related.success_nodes` | Os nós que correm quando este tem sucesso |
 | `related.failure_nodes` | Os nós que correm quando este falha |
 | `related.always_nodes` | Os nós que correm quando este terminou, seja como for |
+| `related.condition_nodes` | Os nós que correm quando um valor passado por este nó corresponde: consulte [ligações condicionais](#conditional-links) |
 | `all_parents_must_converge` | `true`: o nó espera que todas as ligações para ele disparem, não só uma |
 
 As ligações têm de seguir para a frente: um workflow cujas ligações formem um ciclo não corre.
+
+### Ligações condicionais
+
+A partir da 7.12.0 uma ligação também pode depender do que o seu nó passou com `set_stats`, como as ligações condicionais do Ascender:
+
+```yaml
+- identifier: build
+  unified_job_template:
+    name: build.yaml
+    type: job_template
+  related:
+    condition_nodes:
+      - identifier: deploy-prod      # corre quando build passou target_env: prod
+        trigger: success
+        artifact_key: target_env
+        operator: eq
+        expected_value: prod
+      - identifier: deploy-test      # corre quando passou outro valor
+        artifact_key: target_env
+        operator: ne
+        expected_value: prod
+```
+
+Cada entrada indica o nó a que leva e a sua condição:
+
+| Chave | O que é |
+|---|---|
+| `identifier` | O nó a que a ligação leva; um nó tem no máximo uma ligação para outro, condicional ou não |
+| `trigger` | O desfecho por que espera: `success` (a predefinição), `failure` ou `always` |
+| `artifact_key` | A chave que o nó passou, obrigatória. Uma que não passou nunca corresponde, nem com `ne` |
+| `operator` | `eq`, igual (a predefinição), ou `ne`, diferente |
+| `expected_value` | O valor, lido primeiro como JSON, para que `true`, `3` ou `["a"]` correspondam com o seu tipo, senão comparado como texto |
+
+Uma ligação cuja condição não se cumpre diz porquê sob o seu nó na saída, como `skipping: [deploy-prod] target_env ≠ prod`. Um nó a que nenhuma ligação chega não corre.
 
 ---
 
@@ -116,7 +151,16 @@ Um nó executa uma de quatro coisas, com os nomes que o AWX lhes dá:
 | `workflow_approval_template` | Uma aprovação: a tarefa do workflow espera até alguém a aprovar ou rejeitar |
 | `project` | Um pull do repositório que indica (a atualização de projeto do AWX) |
 
-O `unified_job_template.timeout` de um nó de aprovação é em segundos. Quando passa sem resposta, o nó falha; `0` ou sem tempo limite, espera por uma resposta o tempo que for preciso. Uma aprovação rejeitada faz falhar o nó, e o workflow continua pelas suas ligações.
+Um nó de aprovação aceita mais algumas chaves, no seu `unified_job_template`:
+
+| Chave | O que é |
+|---|---|
+| `description` | A mensagem da aprovação |
+| `timeout` | Quanto tempo espera, em segundos; `0` ou nenhum: o `timeout` da aprovação do formulário, e sem ele espera o tempo que for preciso |
+| `required_approvals` | Quantos utilizadores diferentes têm de aprovar (a partir da 7.12.0); nenhum: o `required` da aprovação do formulário, senão um |
+| `on_timeout` | O que faz um tempo limite esgotado (a partir da 7.12.0): `approve`, ou `deny`, que faz falhar o nó; nenhum: o `onTimeout` da aprovação do formulário |
+
+Uma rejeição faz falhar o nó, e o workflow continua pelas suas ligações. Quando a aprovação do formulário tem etapas, são elas que decidem em vez destas chaves (consulte [Aprovações](running.html#approvals)).
 
 ---
 
@@ -147,8 +191,8 @@ Quatro chaves de um nó são próprias do AnsibleForms, e o AWX ignora-as, para 
 | Chave | O que faz |
 |---|---|
 | `runner` | Num nó `job_template`, executa o modelo ou job desse runner em vez de um playbook do designer: AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Um runner AnsibleForms executa aí o playbook do nó. Um mesmo workflow pode misturá-los. |
-| `playbook_repository` | Num nó de playbook, o repositório a partir do qual corre o seu playbook, na sua raiz, como o `playbookRepository` de um formulário (desde 7.8.0): o playbook do nó indica-se então a partir dessa raiz (`playbooks/site.yml`). `__self__` é o repositório em que está o ficheiro do workflow. Ver [Um repositório na estrutura própria do Ansible](../repositories/ansible-layout.html) |
-| `if_extra_var` | O nó só corre quando esta extra var é `true`, como o `ifExtraVar` de um passo multistep. Se não se cumprir, o nó é saltado, e o que vem a seguir corre como depois de um sucesso. Não se aplica a um nó de aprovação, que corre sempre. |
+| `playbook_repository` | Num nó de playbook, o repositório a partir do qual corre o seu playbook, na sua raiz, como o `playbookRepository` de um formulário (desde 7.8.0): o playbook do nó indica-se então a partir dessa raiz (`playbooks/site.yml`). `__self__` é o repositório em que está o ficheiro do workflow. Consulte [Um repositório na estrutura própria do Ansible](../repositories/ansible-layout.html) |
+| `if_extra_var` | O nó só corre quando esta extra var da tarefa, como um campo do formulário, é `true`, como o `ifExtraVar` de um passo multistep. Se não se cumprir, o nó é saltado, e o que vem a seguir corre como depois de um sucesso. Não se aplica a um nó de aprovação, que corre sempre. |
 | `extra_vars_key` | O nó recebe só esta chave das extra vars, com o utilizador copiado, como a `key` de um passo multistep |
 
 Num runner de modelos, `unified_job_template.name` é o modelo ou job a executar, e o `limit`, os `job_tags`, o modo check e o modo diff do nó são passados como os passaria um formulário do tipo desse runner. Uma `verbosity` acima de `0` ativa o `verbose` do formulário, e `skip_tags` não é passado. Só um runner AWX (AWX, AAP ou Ascender) recebe o inventário do nó, e as credenciais como as suas credenciais AWX; Semaphore, Rundeck e Jenkins recebem as credenciais como as `credentials` de um formulário.

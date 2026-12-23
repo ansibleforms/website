@@ -1,9 +1,11 @@
 ---
 layout: default
-title: Resumen
+title: "Resumen"
 nav_order: 1
 permalink: /security-assessment/
-translated_from: 4357493c88da7b9bbd30f0a5ea185be3e6438abd
+redirect_from:
+  - /security/
+translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
 ---
 
 # Evaluación de seguridad
@@ -31,10 +33,11 @@ Las páginas responden a las preguntas de una revisión de seguridad, desde el d
 
 | Página | Qué cubre |
 |---|---|
+| [Bastionado](../security/hardening.html) | Protege una instancia: la cuenta de administrador, los límites de inicio de sesión, las expresiones, los datos de los trabajos y las opciones de rol |
 | [Medidas de seguridad](measures.html) | Inicio de sesión, permisos, secretos guardados, la auditoría, el navegador, el servidor, las conexiones y los contenedores |
 | [Desarrollo seguro](development.html) | Cómo se revisa y prueba un cambio, el análisis del código y las dependencias, cómo se construyen las imágenes, las versiones con soporte |
 | [Informar de una vulnerabilidad](reporting.html) | Cómo informar de un problema en privado, y qué ocurre después |
 | [Avisos de seguridad](advisories.html) | Cada vulnerabilidad publicada, con su CVE, su gravedad y la versión que la corrige |
 | [Preguntas de evaluación](faq.html) | Respuestas breves a las preguntas más habituales de los cuestionarios de seguridad |
 
-Para proteger una instancia en lugar de evaluarla, consulta [Seguridad](../security/) en la guía del administrador.
+Para proteger una instancia en lugar de evaluarla, empieza por [Bastionado](../security/hardening.html), y sigue con [HTTPS](../security/https.html) y [Claves de cifrado](../security/secrets.html).

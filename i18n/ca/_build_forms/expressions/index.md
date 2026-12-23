@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Expressions
-nav_order: 1
+title: "Expressions"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # Expressions
@@ -41,7 +41,7 @@ Les expressions JavaScript s'avaluen al **costat del servidor** (per defecte) o 
 
 Com que les expressions s'avaluen amb la funció `eval` de JavaScript, la injecció de codi és un risc potencial:
 
-- **Les expressions del costat del servidor** passen primer per un sanejador: cada crida ha de ser una funció `fn.` o `fnc.`, i es rebutgen les línies múltiples, el `;`, les plantilles literals, `process.env` i les maneres de sortir d'`eval` (`import`, `require`, `constructor`, ...).
+- **Les expressions del costat del servidor** passen primer per un sanejador: cada crida ha de ser una funció `fn.` o `fnc.`, i es rebutgen el `;`, les plantilles literals, `process.env` i les maneres de sortir d'`eval` (`import`, `require`, `constructor`, ...). Des de la 7.0.0 el navegador només envia els valors: l'expressió mateixa, el servidor la pren del formulari.
 - **Les expressions del costat del client** s'avaluen dins de l'entorn aïllat del navegador i es poden considerar segures.
 
 El nivell d'exigència del sanejador depèn de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
@@ -54,6 +54,8 @@ El nivell d'exigència del sanejador depèn de [`EXPRESSION_SANITIZER`](../custo
 | `legacy` | les regles de la 6.2.1, que permeten a qualsevol usuari autenticat executar codi al servidor; només per a una actualització, i només a l'entorn real (no des de la pàgina de configuració) |
 
 Un valor buit o desconegut equival a `strict`. Un canvi s'aplica a la següent expressió, sense reiniciar.
+
+Una expressió pot ocupar diverses línies al YAML. Els salts de línia es treuen abans d'executar-la, així que un comentari `//` en comentaria la resta: fes servir `/* */`, o no hi posis comentaris.
 
 ---
 

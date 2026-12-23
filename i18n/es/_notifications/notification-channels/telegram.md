@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Telegram
-parent: Canales de notificación
-nav_order: 3
-translated_from: e5901e558d29fbb2fcd9d548dc4babcfe7c96fdd
+title: "Telegram"
+parent: "Canales"
+nav_order: 5
+translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
 ---
 
 # Telegram
@@ -58,7 +58,7 @@ Sin **URL raíz pública** (**Sistema > General**, pestaña **Servidor**) los me
 
 ## Como código
 
-En un repositorio o en el config seed, el canal nombra su credencial:
+En un repositorio o en la semilla de configuración, el canal nombra su credencial:
 
 ```yaml
 controller_notifications:

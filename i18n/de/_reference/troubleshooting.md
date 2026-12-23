@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Fehlerbehebung
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Fehlerbehebung"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # Fehlerbehebung
@@ -40,7 +40,7 @@ Jedes der folgenden Probleme ist mit der Meldung oder dem Symptom überschrieben
 * [Die Authentifizierung über Azure AD oder OIDC schlägt fehl](#azure-ad-or-oidc-authentication-failed)
 * [Not authenticated, login is not enabled for this user](#not-authenticated-login-is-not-enabled-for-this-user)
 * [Abgemeldet nach einem Neustart oder nach einem Tag](#logged-out-after-a-restart-or-after-a-day)
-* [Leere Formulare und Jobs nach einem Single Sign-On (HTTP 431)](#empty-forms-and-jobs-after-a-single-sign-on-http-431)
+* [Leere Formulare und Jobs nach einem Single Sign-on (HTTP 431)](#empty-forms-and-jobs-after-a-single-sign-on-http-431)
 
 **Jobs**
 
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **Warum das passiert**
 
-Das Schema `AnsibleForms` fehlt oder ist unvollständig. Eine *leere* Datenbank wird beim Start automatisch eingerichtet, sofern [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) nicht `0` ist. Scheitert das, zum Beispiel weil der Datenbankbenutzer kein Schema anlegen darf, meldet das Protokoll `Failed to create the schema automatically : <reason>`. Ein Schema, das existiert, aber dem Tabellen fehlen (`Table '<name>' is not present`), wird nie automatisch neu angelegt, denn das Anlegen des Schemas löscht zuerst jede Tabelle. Die Datenbankseite sagt dann *It appears that you have an unuseable schema*.
+Das Schema `AnsibleForms` fehlt oder ist unvollständig. Eine *leere* Datenbank wird beim Start automatisch eingerichtet, sofern [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) nicht `0` ist. Scheitert das, zum Beispiel weil der Datenbankbenutzer kein Schema anlegen darf, meldet das Protokoll `Failed to create the schema automatically: <reason>`. Ein Schema, das existiert, aber dem Tabellen fehlen (`Table '<name>' is not present`), wird nie automatisch neu angelegt, denn das Anlegen des Schemas löscht zuerst jede Tabelle. Die Datenbankseite sagt dann *Ihr Schema scheint unbrauchbar zu sein*.
 
 **Wie Sie es beheben**
 
@@ -128,11 +128,11 @@ Config seed failed, refusing to start: <reason>
 
 **Warum das passiert**
 
-Die Datei in [`CONFIG_SEED_PATH`](customization/configuration.html#env_CONFIG_SEED_PATH) ließ sich nicht anwenden: sie ist zum Beispiel kein gültiges YAML oder verletzt das Seed-Schema; `<reason>` sagt, was schiefgelaufen ist. AnsibleForms verweigert lieber den Start, als mit der Hälfte seiner deklarierten Objekte zu laufen. Der Grund wird auch auf die Standardfehlerausgabe geschrieben, daher zeigen ihn `docker logs` und `kubectl logs`.
+Die Datei in [`CONFIG_SEED_PATH`](customization/configuration.html#env_CONFIG_SEED_PATH) ließ sich nicht anwenden: Sie ist zum Beispiel kein gültiges YAML oder verletzt das Seed-Schema; `<reason>` sagt, was schiefgelaufen ist. AnsibleForms verweigert lieber den Start, als mit der Hälfte seiner deklarierten Objekte zu laufen. Der Grund wird auch auf die Standardfehlerausgabe geschrieben, daher zeigen ihn `docker logs` und `kubectl logs`.
 
 **Wie Sie es beheben**
 
-Korrigieren Sie, was `<reason>` nennt, und starten Sie erneut. Siehe [Neu laden und Start](seed/reloading.html) dazu, wie der Seed angewendet wird, und [Beispiel](seed/example.html) für eine gültige Datei.
+Korrigieren Sie, was `<reason>` nennt, und starten Sie erneut. Siehe [Neuladen und Start](seed/reloading.html) dazu, wie der Seed angewendet wird, und [Beispiel](seed/example.html) für eine gültige Datei.
 
 ---
 
@@ -181,13 +181,13 @@ Die Basiskonfiguration (die Rollen, Kategorien und Konstanten) ließ sich nicht 
 | `Error parsing the base config, it's not valid yaml. : <error>` | Ein YAML-Syntaxfehler |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Eine leere Datei oder eine mit nur Kommentaren |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | Dieselbe Rolle ist zweimal definiert |
-| `There is no config.yaml nor could one be created from template.` | Die Datei der Basiskonfiguration fehlt, und ihr Ordner ist nicht beschreibbar |
+| `The roles and the categories of a new install could not be written.` | Eine neue Installation kann ihre Dateien nicht schreiben, weil der Ordner nicht beschreibbar ist |
 | `There is no forms directory nor could there be one created from template.` | Der Formularordner fehlt und lässt sich nicht anlegen |
 | Jede andere Zeile | Die Konfiguration verletzt das Schema, zum Beispiel eine Rolle ohne `groups` |
 
 **Wie Sie es beheben**
 
-Korrigieren Sie die Datei mit dem Schlüssel im Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten**, oder in seinem lokalen Ordner ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)), wenn kein Repository ihn hält, oder die Datei, die [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) nennt (veraltet seit 7.11.0), für das, was noch darin steht. Wenn Dateien fehlen, lassen Sie [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) und [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) auf einen beschreibbaren, persistenten Ort zeigen. Siehe [Rollen](repositories/roles.html), [Kategorien](repositories/categories.html) und [Konstanten](repositories/constants.html) für die Struktur.
+Korrigieren Sie die Datei mit dem Schlüssel im Repository mit dem Verwendungstyp **Rollen**, **Kategorien** oder **Konstanten**, oder in ihrem lokalen Ordner ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)), wenn kein Repository sie enthält, oder die Datei, die [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) nennt (veraltet seit 7.11.0), für das, was noch darin steht. Wenn Dateien oder Ordner nicht geschrieben werden konnten, lassen Sie diese Pfade und [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) auf einen beschreibbaren, persistenten Ort zeigen. Siehe [Rollen](repositories/roles.html), [Kategorien](repositories/categories.html) und [Konstanten](repositories/constants.html) für die Struktur.
 
 ---
 
@@ -243,7 +243,7 @@ Failed to save forms
 
 **Warum das passiert**
 
-Der Designer validiert jedes Formular gegen das Schema, bevor er irgendetwas schreibt. Jede Zeile von `<messages>` nennt das Formular und das Feld, die eine Regel verletzen. Für in 7.0.0 entfernte Optionen gibt es eine eigene Meldung, zum Beispiel `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+Der Designer validiert jedes Formular gegen das Schema, bevor er irgendetwas schreibt. Jede Zeile von `<messages>` nennt das Formular und das Feld, die eine Regel verletzen. Für in 7.0.0 entfernte Optionen gibt es eine eigene Meldung, zum Beispiel `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Wie Sie es beheben**
 
@@ -253,10 +253,10 @@ Korrigieren Sie die Felder, die die Meldungen nennen. Für Optionen, die 7.0.0 e
 
 ## The editor is read-only
 
-Der Designer zeigt **Gesperrt** mit dem Namen eines anderen Benutzers, und das Speichern schlägt fehl mit:
+Der Designer zeigt **Gesperrt von** und einen anderen Benutzer, und das Speichern schlägt fehl mit:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Warum das passiert**
@@ -265,7 +265,7 @@ Nur eine Person gleichzeitig kann die Formulare bearbeiten. Die Sperre wird gese
 
 **Wie Sie es beheben**
 
-Bitten Sie `<username>`, den Designer zu stoppen. Wenn das nicht möglich ist, verwenden Sie **Force Unlock** im Designer. Wer die Sperre hält, verliert die Änderungen, die er noch nicht gespeichert hat.
+Bitten Sie `<username>`, **Designer starten** auszuschalten. Wenn das nicht möglich ist, kann ein Admin im Designer auf **Freigeben** klicken. Wer die Sperre hält, verliert die Änderungen, die er noch nicht gespeichert hat.
 
 ---
 
@@ -315,7 +315,7 @@ Authentication failed: Invalid credentials
 
 **Warum das passiert**
 
-Die Anmeldeseite gibt bei jedem Fehlschlag dieselbe Antwort, damit sie nicht verrät, ob ein Benutzer existiert. AnsibleForms versucht zuerst die lokalen Benutzer und danach LDAP: bei mehreren Verzeichnissen wird ein Benutzername in deren Reihenfolge unter **Zugriff > LDAP** gesucht, sofern er kein Verzeichnis (`corp\jane`) oder eine seiner Anmeldedomänen (`jane@corp.example`) nennt. Der echte Grund geht ins Protokoll. LDAP-Fehlschläge werden als `Error connecting to ldap: <reason>` protokolliert, mit Gründen wie `Wrong binding credentials` oder `Unable to verify the certificate`; Active-Directory-Codes werden übersetzt in `Wrong password`, `User not found`, `Account disabled`, `Account locked` oder `Password expired`.
+Die Anmeldeseite gibt bei jedem Fehlschlag dieselbe Antwort, damit sie nicht verrät, ob ein Benutzer existiert. AnsibleForms versucht zuerst die lokalen Benutzer und danach LDAP: Bei mehreren Verzeichnissen wird ein Benutzername in deren Reihenfolge unter **Zugriff > LDAP** gesucht, sofern er kein Verzeichnis (`corp\jane`) oder eine seiner Anmeldedomänen (`jane@corp.example`) nennt. Der echte Grund geht ins Protokoll. LDAP-Fehlschläge werden als `Error connecting to ldap: <reason>` protokolliert, mit Gründen wie `Wrong binding credentials` oder `Unable to verify the certificate`; Active-Directory-Codes werden übersetzt in `Wrong password`, `User not found`, `Account disabled`, `Account locked` oder `Password expired`.
 
 **Wie Sie es beheben**
 
@@ -395,7 +395,7 @@ Setzen Sie `ACCESS_TOKEN_SECRET` auf einen festen, geheimen Wert. Erhöhen Sie `
 
 ---
 
-## Leere Formulare und Jobs nach einem Single Sign-On (HTTP 431)
+## Leere Formulare und Jobs nach einem Single Sign-on (HTTP 431)
 
 Ein Benutzer meldet sich ohne Fehler mit Entra ID oder OIDC an, aber die Seiten Formulare und Jobs bleiben leer. Der Netzwerk-Tab des Browsers zeigt die API-Aufrufe beantwortet mit:
 
@@ -416,7 +416,7 @@ Aktualisieren Sie auf 7.1.0 oder neuer: das Anmelde-Token trägt die Gruppen nic
 * setzen Sie einen **Gruppenfilter** beim Anbieter unter **Zugriff > SSO**, einen regulären Ausdruck, der nur die Gruppen behält, die Ihre Rollen verwenden, siehe [Entra ID](authentication/entra-id.html) oder [OIDC](authentication/oidc.html); der Benutzer meldet sich erneut an, um ein kleineres Token zu erhalten
 * oder erhöhen Sie die Grenze von Node.js mit der Umgebungsvariable `NODE_OPTIONS=--max-http-header-size=65536` und starten Sie AnsibleForms neu
 
-Ab 7.1.0 setzt [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) dieselbe Grenze, standardmäßig 16384 Bytes und beim Start gelesen, für andere große Header, etwa große Cookies, die ein vorgeschaltetes Single-Sign-On-Gateway setzt. Erhöhen Sie auch die Header-Grenzen des Proxys, siehe [Größe der Request-Header](production/reverse-proxy.html#request-header-size).
+Ab 7.1.0 setzt [`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) dieselbe Grenze, standardmäßig 16384 Bytes und beim Start gelesen, für andere große Header, etwa große Cookies, die ein vorgeschaltetes Single-Sign-On-Gateway setzt. Erhöhen Sie auch die Header-Grenzen des Proxys, siehe [Größe der Anfrage-Header](production/reverse-proxy.html#request-header-size).
 
 ---
 
@@ -430,7 +430,7 @@ Ein Ansible-Job endet als fehlgeschlagen, und die letzte Zeile seiner Ausgabe is
 
 **Warum das passiert**
 
-`ansible-playbook` hat sich mit einem Code ungleich null beendet. Die Zeilen darüber enthalten den eigenen Fehler von Ansible: das Playbook wurde nicht gefunden, ein Host war nicht erreichbar, ein Task ist fehlgeschlagen oder das Inventar ist falsch. Das Playbook wird im Repository mit eingeschaltetem **Für Playbooks verwenden?** gesucht oder in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); die Protokollzeile `Running from directory: <path>` zeigt den verwendeten Ordner.
+`ansible-playbook` hat sich mit einem Code ungleich null beendet. Die Zeilen darüber enthalten den eigenen Fehler von Ansible: Das Playbook wurde nicht gefunden, ein Host war nicht erreichbar, ein Task ist fehlgeschlagen oder das Inventar ist falsch. Das Playbook wird in den Repositories mit dem Verwendungstyp **Playbooks** gesucht oder in [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); die Protokollzeile `Running from directory: <path>` zeigt den verwendeten Ordner.
 
 **Wie Sie es beheben**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Warum das passiert**
 
-Ein Job gehört zu dem Runner oder Knoten, der ihn ausführt oder verfolgt: ein Playbook zu seinem Runner, jeder andere Job (ein AWX-Job, die Schritte eines Multistep-Formulars) zu dem Controller-Knoten, der ihn gestartet hat. Wenn ein Knoten neu startet, beendet er seine eigenen unfertigen Jobs. Wenn er verschwindet, etwa ein ersetzter Pod, beendet der Worker seine Jobs, sobald er zwei Minuten lang nicht geantwortet hat. Der [AnsibleForms-Runner](rte/runner/) führt jeden Job in einem eigenen Container aus, der ohne ihn weiterläuft: Neu gestartet, findet er den Container und liest weiter, und nur ein Job, dessen Container verschwunden ist, endet als abandoned. Der [Node-Runner](rte/run.html) führt seine Playbooks in seinem eigenen Container aus, sodass sie mit ihm enden. Kommt ein Runner in einem Socket-Modus ohne einen Job zurück, den er ausführte, zum Beispiel ein neuer Container ohne seinen Spool, endet dieser Job als abandoned. Ein stoppender Node-Runner wartet zuerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) auf seine Playbooks. Jede Stunde werden außerdem Jobs, die seit mehr als einem Tag laufen, als abandoned markiert.
+Ein Job gehört zu dem Runner oder Knoten, der ihn ausführt oder verfolgt: ein Playbook zu seinem Runner, jeder andere Job (ein AWX-Job, die Schritte eines Multistep-Formulars) zu dem Controller-Knoten, der ihn gestartet hat. Wenn ein Knoten neu startet, beendet er seine eigenen unfertigen Jobs. Wenn er verschwindet, etwa ein ersetzter Pod, beendet der Worker seine Jobs, sobald er zwei Minuten lang nicht geantwortet hat. Der [AnsibleForms-Runner](rte/runner/) führt jeden Job in einem eigenen Container aus, der ohne ihn weiterläuft: Neu gestartet, findet er den Container und liest weiter, und nur ein Job, dessen Container verschwunden ist, endet als verwaist. Der [Node-Runner](rte/run.html) führt seine Playbooks in seinem eigenen Container aus, sodass sie mit ihm enden. Kommt ein Runner in einem Socket-Modus ohne einen Job zurück, den er ausführte, zum Beispiel ein neuer Container ohne seinen Spool, endet dieser Job als verwaist. Ein stoppender Node-Runner wartet zuerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) auf seine Playbooks. Jede Stunde werden außerdem Jobs, die kein Runner ausführt, die vor mehr als einem Tag gestartet wurden und seit einem Tag keine Ausgabe haben, als verwaist markiert.
 
 Seit 7.3.0 läuft ein Job auf AWX, AAP oder Ascender auf seinem Runner weiter: gleich nachdem ein Neustart ihn aufgegeben hat, verfolgt ein Knoten ihn erneut, wenn er in den letzten 24 Stunden gestartet wurde, und er endet mit dem, was dort tatsächlich passiert ist. Das Protokoll sagt dann `Following <n> abandoned job(s) again on their runner`.
 
@@ -526,7 +526,7 @@ Ein Runner in einem Socket-Modus spricht über einen WebSocket mit dem Controlle
 | `Runner '<name>': cannot reach the controller at <address>: the controller refused this runner's token (HTTP 401: <reason>): check RTE_TOKEN against its runner's token, or RTE_JOIN_TOKEN for a first join` | Der Runner (ausgehend), gefolgt von `: dialing again in <time>` | Dasselbe, vom Runner aus gesehen |
 | `Runner '<name>': waiting for an admin to approve it in Connections > Runners (token <fingerprint>)` | Der AnsibleForms-Runner (ausgehend) | Er hat um Beitritt gebeten und wartet auf eine Freigabe; der Node-Runner sagt `under Connections > Runners (fingerprint <fingerprint>)` |
 | `Runner '<name>': asked to join as inbound runner '<name>': the controller dials it once an admin approves it under Connections > Runners (fingerprint <fingerprint>)` | Der Runner (eingehend, mit `CONTROLLER_URL`) | Dasselbe, für einen eingehenden Runner |
-| `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | Der Controller und der abgelehnte Runner (`409`) | Der Konfigurations-Seed deklariert den Runner ohne `rte_mode`, also im Datenbankmodus, und der Seed bestimmt seinen Modus. Ein eingehender Runner erhält `rte_mode: inbound` und `(and its credential with the address the controller dials, RTE_URL)` |
+| `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | Der Controller und der abgelehnte Runner (`409`) | Der Config-Seed deklariert den Runner ohne `rte_mode`, also im Datenbankmodus, und der Seed bestimmt seinen Modus. Ein eingehender Runner erhält `rte_mode: inbound` und `(and its credential with the address the controller dials, RTE_URL)` |
 | `Runner: set RTE_URL, its own address the controller dials ; refusing to start` | Der AnsibleForms-Runner (eingehend, mit `CONTROLLER_URL`) | Ein eingehender Runner, der sich selbst registriert, braucht die Adresse, unter der der Controller ihn erreicht |
 | `runner: RTE_MODE=inbound with CONTROLLER_URL registers with the controller, which then dials RTE_URL : set RTE_URL (http://this-host:8000) ; refusing to start` | Der Node-Runner | Dasselbe, für den Node-Runner |
 | `Runner '<name>': cannot reach it at <address>: <reason>` | Der Controller (eingehend) | Der Controller kann den Socket nicht öffnen, zum Beispiel weil das Zertifikat des Runners nicht das für seinen Runner gepinnte ist; jeder Versuch erscheint auf Stufe `debug` als `Runner '<name>': dialing <address>: <reason>` |
@@ -536,7 +536,7 @@ Ein Runner in einem Socket-Modus spricht über einen WebSocket mit dem Controlle
 
 * **Ein abgelehntes Token** : geben Sie dem Runner das Token der Anmeldedaten seines Runners (**Verbindungen > Anmeldedaten**), oder umgekehrt
 * **Wartet auf Freigabe** : geben Sie ihn unter **Verbindungen > Runner** frei, nachdem Sie geprüft haben, dass der dort angezeigte Fingerabdruck der in seinem Protokoll ist (siehe [Einen Runner freigeben](runners/list.html#approving-a-runner))
-* **Vom Konfigurations-Seed im Datenbankmodus verwaltet** : setzen Sie `rte_mode` beim Runner im Seed, mit seinen Anmeldedaten (bei eingehend mit seiner Adresse), und starten Sie dann den Runner neu
+* **Vom Config-Seed im Datenbankmodus verwaltet** : setzen Sie `rte_mode` beim Runner im Seed, mit seinen Anmeldedaten (bei eingehend mit seiner Adresse), und starten Sie dann den Runner neu
 * **Eingehend ohne `RTE_URL`** : setzen Sie `RTE_URL` auf die Adresse, unter der der Controller den Runner erreicht, oder lassen Sie `CONTROLLER_URL` weg und deklarieren Sie den Runner im Seed oder unter **Verbindungen > Runner**
 * **Ein Zertifikat, das nicht das gepinnte ist** : ein eingehender Runner über HTTPS sendet sein Zertifikat, wenn er sich registriert, und der Controller verbindet sich nur mit diesem. Nach einem neuen Zertifikat sendet der Runner es bei der Registrierung erneut; wurde das CA-Bundle der Anmeldedaten von Hand gesetzt, behält der Controller es und protokolliert `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
 * **Die Warnung [DEPRECATED]** : der Node-Runner läuft im Datenbankmodus; setzen Sie `RTE_MODE` auf ihm, entfernen Sie `DB_*` aus seiner Umgebung und setzen Sie seinen Runner auf diesen Modus (siehe [Modi](rte/modes.html)), oder ersetzen Sie ihn durch den [AnsibleForms-Runner](rte/runner/)
@@ -545,7 +545,7 @@ Ein Runner in einem Socket-Modus spricht über einen WebSocket mit dem Controlle
 
 ## The form data is not valid
 
-Mit der Startvalidierung auf `enforce` wird ein Start mit `422` abgelehnt und:
+Mit der Start-Validierung auf `enforce` wird ein Start mit `422` abgelehnt und:
 
 ```
 The form data is not valid
@@ -553,13 +553,13 @@ The form data is not valid
 
 **Warum das passiert**
 
-Der Server hat die Feldwerte gegen die Regeln des Formulars geprüft und fehlende oder ungültige Felder gefunden; die Antwort listet sie unter `details` auf. Ein Start ohne `rawFormData` wird ebenfalls abgelehnt. Ein Formular, das sich noch nicht prüfen lässt, etwa ein Wizard, wird mit `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>` abgelehnt.
+Der Server hat die Feldwerte gegen die Regeln des Formulars geprüft und fehlende oder ungültige Felder gefunden; die Antwort listet sie unter `details` auf. Ein Start ohne `rawFormData` wird ebenfalls abgelehnt. Ein Formular, das sich noch nicht prüfen lässt, etwa ein Wizard, wird mit `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>` abgelehnt.
 
 Ab 7.6.0 nennt die Meldung des Formulars die Felder bei ihren Beschriftungen, die auszufüllenden und die, deren Werte noch laden: *Die Formulardaten sind ungültig. Ausfüllen: Owner. Wird noch geladen: Disks.*
 
 **Wie Sie es beheben**
 
-Korrigieren Sie die Felder, die die Details nennen, oder die Regeln des Formulars, wenn sie zu streng sind. Lassen Sie es zuerst unter `log` laufen: das protokolliert `Launch validation would refuse form '<name>' ...`, ohne etwas abzulehnen. Siehe [Was enforce tut](launch-validation/log-and-enforce.html#what-enforce-does) und [Einführung](launch-validation/rolling-it-out.html).
+Korrigieren Sie die Felder, die die Details nennen, oder die Regeln des Formulars, wenn sie zu streng sind. Lassen Sie es zuerst unter `log` laufen: das protokolliert `Launch validation would refuse form '<name>' ...`, ohne etwas abzulehnen. Siehe [Was `enforce` macht](launch-validation/log-and-enforce.html#what-enforce-does) und [Einführung](launch-validation/rolling-it-out.html).
 
 ---
 
@@ -569,11 +569,11 @@ Ein Repository zeigt einen fehlgeschlagenen Status, und seine Ausgabe enthält d
 
 **Warum das passiert**
 
-Git konnte das Remote nicht erreichen oder sich dort nicht authentifizieren. Bei SSH-URLs (`git@host:path`) muss das Remote den öffentlichen Schlüssel von AnsibleForms akzeptieren; bei HTTPS müssen Benutzername und Token gültig sein. Ein Pull wird auch abgelehnt, wenn der Arbeitsbaum Änderungen hat, mit `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git konnte das Remote nicht erreichen oder sich dort nicht authentifizieren. Bei SSH-URLs (`git@host:path`) muss das Remote den öffentlichen Schlüssel von AnsibleForms akzeptieren; bei HTTPS müssen Benutzername und Token gültig sein. Ein Pull wird auch abgelehnt, wenn der Arbeitsbaum Änderungen hat, mit `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Wie Sie es beheben**
 
-Bei SSH kopieren Sie den öffentlichen Schlüssel aus dem Reiter **Schlüssel** von **Verbindungen > SSH** und fügen ihn als Deploy Key hinzu oder einem Benutzer mit Zugriff auf das Repository. AnsibleForms fügt den Remote-Host beim Klonen zu den bekannten Hosts hinzu; für andere Hosts verwenden Sie den Reiter **Bekannte Hosts** derselben Seite. Bei HTTPS erneuern Sie das Token. Siehe [Git-Repositories](gui/designer-and-git.html#git-repositories) und [Über Repositories](faq.html#about-repositories).
+Bei SSH kopieren Sie den öffentlichen Schlüssel aus dem Tab **Schlüssel** von **Verbindungen > SSH** und fügen ihn als Deploy Key hinzu oder einem Benutzer mit Zugriff auf das Repository. AnsibleForms fügt den Remote-Host beim Klonen zu den bekannten Hosts hinzu; für andere Hosts verwenden Sie den Tab **Bekannte Hosts** derselben Seite. Bei HTTPS erneuern Sie das Token. Siehe [Git-Repositories](gui/designer-and-git.html#git-repositories) und [Über Repositories](faq.html#about-repositories).
 
 ---
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Warum das passiert**
 
-Ein Repository mit eingeschaltetem **Für Formulare verwenden?** hat noch keinen Arbeitsbaum, weil das Klonen noch nicht gelaufen oder fehlgeschlagen ist.
+Ein Repository mit dem Verwendungstyp **Formulare** hat noch keinen Arbeitsbaum, weil das Klonen noch nicht gelaufen oder fehlgeschlagen ist.
 
 **Wie Sie es beheben**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **Warum das passiert**
 
-Der Dump-Befehl, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), ist nicht installiert, konnte sich nicht verbinden oder hat eine leere Datei erzeugt. Eine große Datenbank kann auch länger brauchen als [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), standardmäßig eine Stunde. Ein fehlgeschlagenes Backup hinterlässt keinen Ordner; das Protokoll sagt `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+Der Dump-Befehl, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), ist nicht installiert, konnte sich nicht verbinden oder hat eine leere Datei erzeugt. Eine große Datenbank kann auch länger brauchen als [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), standardmäßig eine Stunde. Ein fehlgeschlagenes Backup hinterlässt keinen Ordner; das Protokoll sagt `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Wie Sie es beheben**
 

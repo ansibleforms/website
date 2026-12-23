@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Asistente
-parent: "Tipos de formulario"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "Asistente"
+parent: "Archivos de formulario"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # Asistente
@@ -24,16 +24,16 @@ Reparte los datos de un formulario en páginas con Atrás y Siguiente
 
 ## ¿Qué es un asistente?
 
-Un **asistente** (`wizard`) convierte un único formulario en una secuencia de páginas. Cada página se genera a partir de un [`subform`](subform.html) y el usuario navega con los botones **Atrás** y **Siguiente**. La validación se aplica por página: el usuario no puede avanzar hasta que el paso actual sea válido, salvo que el paso esté marcado como `optional`.
+Un **asistente** (wizard) convierte un único formulario en una secuencia de páginas. Cada página se genera a partir de un [`subform`](subform.html) y el usuario navega con los botones **Atrás** y **Siguiente**. La validación se aplica por página: **Siguiente** solo avanza cuando el paso actual es válido. Un paso marcado como `optional` tiene además un botón **Omitir**: un paso omitido no envía ningún valor.
 
 Al final de cada asistente se añade automáticamente una **página de revisión** de solo lectura. Muestra cada paso con los valores recogidos para que el usuario los confirme antes de enviar. La página de revisión **no** se declara en YAML; su título se toma del idioma activo.
 
 Al enviar, los **valores recogidos en todos los pasos se combinan en un único conjunto de extravars** y se envían al playbook, plantilla o workflow subyacente, exactamente como si el usuario hubiera rellenado un único formulario grande.
 
-Un formulario con `wizard` no necesita `fields` propios, pero no puede definir `enableForChat`, y un `subform` no puede tener a su vez un `wizard`. La [validación del lanzamiento](../launch-validation/rolling-it-out.html#wizard-forms) comprueba el lanzamiento de un asistente paso a paso.
+Un formulario con `wizard` no necesita `fields` propios, y un `subform` no puede tener a su vez un `wizard`. El servidor MCP también puede lanzarlo desde la 7.4.0, y el [asistente de chat](../chat/) desde la 7.4.1. La [validación del lanzamiento](../launch-validation/rolling-it-out.html#wizard-forms) comprueba el lanzamiento de un asistente paso a paso.
 
 {: .note }
-> Para ver en qué se diferencia un `wizard` de un workflow y cómo se combinan, consulta la entrada de las preguntas frecuentes [¿Qué diferencia hay entre un wizard y un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
+> Para ver en qué se diferencia un `wizard` de un workflow y cómo se combinan, consulta la entrada de las preguntas frecuentes [¿Qué diferencia hay entre un asistente (wizard) y un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
 
 ---
 
@@ -53,7 +53,7 @@ Un asistente se activa con una única propiedad a nivel de formulario:
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">añadido en la versión {{ wizard_prop.version }}</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ Un asistente se activa con una única propiedad a nivel de formulario:
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatorio</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">añadido en la versión {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ Un asistente se activa con una única propiedad a nivel de formulario:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (predeterminado)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -195,7 +195,7 @@ Un asistente se activa con una única propiedad a nivel de formulario:
 
 Un asistente puede ir sobre un formulario de [workflow](workflow.html). Cuando el `defaultModel` de cada paso del asistente coincide con la [`extra_vars_key`](../workflows/file.html#ansibleforms-own-keys) del nodo correspondiente del workflow, cada playbook o plantilla recibe solo los valores de su propia página del asistente.
 
-Las preguntas frecuentes incluyen un ejemplo completo y la estructura de las extravars combinadas: [¿Qué diferencia hay entre un wizard y un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow) (sección *Combinado (asistente sobre un workflow)*).
+Las preguntas frecuentes incluyen un ejemplo completo y la estructura de las extravars combinadas: [¿Qué diferencia hay entre un asistente (wizard) y un workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow) (sección *Combinado (asistente sobre un workflow)*).
 
 Un asistente sobre un formulario [`multistep`](multistep.html), que está obsoleto, funciona igual, con la [`key`](multistep.html#step_key) del paso en lugar de `extra_vars_key`.
 

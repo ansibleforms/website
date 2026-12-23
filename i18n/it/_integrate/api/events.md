@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Eventi in tempo reale
-parent: API REST
+title: "Eventi in tempo reale"
+parent: "API REST"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # Eventi in tempo reale
@@ -48,6 +48,7 @@ Un evento porta solo un nome, mai dati, quindi non rivela nulla che l'utente non
 | `appearance` | Le impostazioni mostrate dall'intestazione: il tema, il nome, un annuncio, una variabile d'ambiente |
 | `designer` | Un blocco del designer, preso o rilasciato |
 | `runners` | Un runner (dalla 7.3.0): un runner AnsibleForms si è connesso o disconnesso, ha chiesto di unirsi, è stato approvato o rifiutato, o ha cambiato modalità o impostazioni |
+| `repositories` | Un repository (dalla 7.11.0): il suo stato è cambiato, come per un clone, un pull o un push |
 
 Quando ricevi un nome, rileggi ciò che mostri tramite la normale API (per esempio `GET /api/v2/job/42`), con i tuoi permessi. Un nome molto frequente viene inviato al massimo una volta al secondo.
 

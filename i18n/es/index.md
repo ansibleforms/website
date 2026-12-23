@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Inicio
+title: "Inicio"
 nav_order: 1
 description: "AnsibleForms: crea formularios dinámicos basados en datos para la automatización con Ansible"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="El panel de AnsibleForms">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -59,7 +59,7 @@ Lo que AnsibleForms aporta a tu entorno de Ansible, y lo que puede hacer un solo
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Diseñador</strong><span>Edita formularios en YAML, con validación</span></span>
+        <span class="af-feature-text"><strong>Diseñador</strong><span>Edita formularios como campos o como YAML, con validación y vista previa</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,11 +84,11 @@ Lo que AnsibleForms aporta a tu entorno de Ansible, y lo que puede hacer un solo
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Validación</strong><span>Mínimo, máximo, regex y más, opcionalmente comprobados en el servidor</span></span>
+        <span class="af-feature-text"><strong>Validación</strong><span>Mínimo, máximo, regex y más, comprobados de nuevo en el servidor</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Workflows y formularios wizard</strong><span>Encadena playbooks y aprobaciones, o reparte la entrada en varias páginas</span></span>
+        <span class="af-feature-text"><strong>Workflows y formularios con asistente</strong><span>Encadena playbooks y aprobaciones, o reparte la entrada en varias páginas</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
@@ -136,3 +136,4 @@ Las preguntas, los bugs y los informes de seguridad tienen cada uno su sitio:
     <span class="af-card-more">Obtener ayuda &rarr;</span>
   </a>
 </div>
+

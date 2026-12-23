@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Limitaciones
-parent: Servidor MCP
+title: "Limitaciones"
+parent: "Servidor MCP"
 nav_order: 3
-translated_from: 871217e8a06e50d0541fc5be173c210e0d3b24d0
+translated_from: 5b58138e59cf3da21dc05824a78ba9147a0865ef
 ---
 
 # Limitaciones
@@ -33,8 +33,7 @@ Las expresiones del servidor (sin `runLocal`) pasan por las mismas reglas de [`E
 
 Algunos formularios y campos aún no se pueden usar a través del servidor MCP:
 
-- **Los formularios Wizard** aún no se pueden lanzar. Sus pasos se pueden resolver con `subform`.
 - **Los campos File** no se pueden rellenar; se rechaza un formulario cuyo campo File tenga un valor.
 - **Las filas de una lista** (y un campo `yaml` con un subform, que es una de esas filas): cada fila que envías, salvo la que lleva el `deleteMarker` de la lista, se resuelve a través de su subform con los valores del formulario como `__parent__` y después se valida. Esto incluye las listas anidadas, donde `__parent__.__parent__` llega al formulario. Envía filas planas, es decir, los valores en bruto de los campos del subform. Las filas que fallan se listan por campo de lista en `rowErrors` (`vms[1].disks[0].size (missing)` en el mensaje). Se aceptan como mucho 500 filas por llamada, sumando todos los niveles.
 - Un enum que se queda en `__auto__` nunca se rellena con su primera opción; quien llama debe elegir.
-- Cada petición MCP crea una entrada en el registro de auditoría (acción "Solicitud MCP (agente de IA)"); el trabajo en sí se registra a nombre del usuario, como cualquier otro lanzamiento.
+- Cada petición MCP crea una entrada en el registro de auditoría (acción "Solicitud MCP (agente de IA)"); el trabajo en sí se registra a nombre del usuario, como cualquier otro lanzamiento. Desde la 7.6.0 una herramienta que lanza, planifica, programa, guarda o elimina añade una entrada propia, como "Trabajo lanzado (agente de IA)", con lo que creó o por qué se rechazó, nunca los valores.

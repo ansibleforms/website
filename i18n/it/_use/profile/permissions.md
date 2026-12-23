@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Permessi
-parent: Il tuo profilo
+title: "Permessi"
+parent: "Il tuo profilo"
 nav_order: 4
-translated_from: 4b4c3615347ecd60a833486e25a20b81cae729d8
+translated_from: 9ed2f29b8c402e95e84944d94f95ced2a96dd901
 ---
 
 # Permessi
@@ -18,12 +18,12 @@ Le opzioni di ruolo sono raggruppate in schede, ognuna con il numero di opzioni 
 
 | Scheda | Opzioni relative a |
 |---|---|
-| **Accesso e integrazioni** | L'accesso, l'assistente chat, il server MCP, il caricamento di file e i token API |
-| **Designer** | Aprire il designer, e modificare moduli, playbook, workflow, inventari e file di variabili |
-| **Job** | Vedere i job e le loro extravars o artefatti, rilanciare, eliminare, pianificare e salvare job |
+| **Accesso e integrazioni** | Essere admin, l'accesso, l'assistente chat, il server MCP e i token API |
+| **Designer** | Aprire il designer, modificare moduli, playbook, workflow, inventari, file di variabili e ambienti di esecuzione, e gestire i builder |
+| **Job** | Vedere i job e le loro extravars o artefatti, rilanciare, eliminare, pianificare e salvare job, caricare file, e delegare le tue approvazioni |
 | **Impostazioni** | Le pagine delle impostazioni, i log, il registro di audit e i backup |
 | **Altro** | Un'opzione impostata a mano in un ruolo che non rientra in nessun'altra scheda; sempre l'ultima scheda |
 
 Le altre schede sono in ordine alfabetico. Ogni scheda è una tabella con le colonne **Impostazione** (l'opzione), **Descrizione** (cosa fa) e **Il tuo accesso**: **Consentito** o **Non consentito**. Un'opzione che vale a causa di un'altra lo dice sotto la sua descrizione: **Incluso in** un'opzione che hai la attiva, e **Richiede** un'opzione che non hai la tiene disattivata.
 
-Le opzioni vengono dalle `options` dei tuoi ruoli; la pagina [Ruoli](../repositories/roles.html#role-options) spiega come si combinano.
+Le opzioni vengono dalle `options` dei tuoi ruoli; la pagina [Ruoli](../repositories/role-options.html) spiega come si combinano.

@@ -15,22 +15,30 @@ gh_edit_source: i18n/de
 
 just_the_docs:
   collections:
-    introduction:
-      name: "Einführung"
     get_started:
       name: "Erste Schritte"
-    configure:
-      name: "Konfigurieren"
-    run:
-      name: "Ausführen"
+    install:
+      name: "Installieren"
+    use:
+      name: "Verwenden"
     build_forms:
       name: "Formulare"
     workflows:
       name: "Workflows"
+    run:
+      name: "Runner"
+    builders:
+      name: "Builder"
+    access:
+      name: "Zugriff"
+    secrets:
+      name: "Anmeldedaten und Secrets"
     notifications:
-      name: Benachrichtigungen
-    use:
-      name: "Benutzerhandbuch"
+      name: "Benachrichtigungen"
+    administer:
+      name: "Administration"
+    git:
+      name: "Konfiguration als Code"
     integrate:
       name: "Integrieren"
     security_assessment:

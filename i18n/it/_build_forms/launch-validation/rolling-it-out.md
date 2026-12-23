@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Messa in produzione
-parent: Validazione all'avvio
+title: "Messa in produzione"
+parent: "Validazione all'avvio"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Messa in produzione
@@ -32,7 +32,7 @@ Portare un'istanza in enforce, e le limitazioni note
 
 La validazione all'avvio non copre ancora tutto:
 
-- I **moduli wizard** non si possono rilanciare con modifiche, e un job wizard avviato prima della 7.0 non si può rilanciare con `enforce` (non salvava i valori dei suoi passi). Il server MCP non può avviare moduli wizard.
+- **I job dei wizard** avviati prima della 7.0 non salvavano i valori dei loro passi, quindi non si possono rilanciare con `enforce`, né con modifiche.
 - La **risoluzione dei segnaposto** nel browser usa ancora una propria copia del codice del server; in rari casi limite (`__undefined__`, apici dentro le espressioni) i due potrebbero risolvere un segnaposto in modo diverso. `log` rivela queste differenze.
 - Le espressioni **`runLocal`** girano nel motore JavaScript del browser nel browser e in una sandbox sul server; lo stesso codice produce lo stesso risultato, tranne quando dipende dal fuso orario o dalle impostazioni locali del browser.
 

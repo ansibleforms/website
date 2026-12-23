@@ -1,9 +1,9 @@
 ---
 layout: default
-title: jq-Abfragen
-parent: Ausdrücke
-nav_order: 6
-translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
+title: "jq-Abfragen"
+parent: "Ausdrücke"
+nav_order: 7
+translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
 ---
 
 # jq-Abfragen
@@ -38,8 +38,8 @@ Ab 7.3.0 läuft ein jq-Filter höchstens [`JQ_TIMEOUT_SECONDS`](../customization
 
 ## Integrierte jq-Funktionen
 
-Alle Funktionen, die Daten abrufen, akzeptieren eine JSON-Abfrage (jq), eine Sprache zum Bearbeiten von Datenobjekten und Arrays.  
-Beim Bearbeiten von Daten müssen Sie eventuell Bytes in KB, MB oder GB umrechnen oder Zahlen runden.  
+Die REST-, Datei-, Anmeldedaten-, Datenbankabfrage- und SSH-Funktionen akzeptieren eine JSON-Abfrage (jq), um Objekte und Arrays umzuformen.
+Beim Bearbeiten von Daten müssen Sie eventuell Bytes in KB, MB oder GB umrechnen oder Zahlen runden.
 Dafür bringt AnsibleForms einige eigene jq-Funktionen mit:
 
 - **fn2KB**: Bytes in KB
@@ -55,3 +55,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+Sie können auch eigene jq-Funktionen hinzufügen, siehe [Eigene Funktionen](remote.html#your-own-functions). Die Feldeigenschaft `jq` formt nur das Ergebnis einer `query` um: Bei einem Feld mit einer `expression` übergeben Sie das jq stattdessen der Funktion.

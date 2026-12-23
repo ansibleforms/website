@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Microsoft 365
-parent: Canais de notificação
-nav_order: 1.5
-translated_from: d76e2b412476b46bd58d2895e9339fc79a0da4d5
+title: "Microsoft 365"
+parent: "Canais"
+nav_order: 2
+translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
 ---
 
 # Microsoft 365
@@ -35,7 +35,7 @@ Em ambos os casos, o **Remetente** no passo **Remetente** é a caixa de correio 
 As duas formas começam com um registo de aplicação no Microsoft Entra admin center, e uma credencial que o guarda:
 
 1. **App registrations > New registration**, single tenant. Anote o seu **Application (client) ID** e o **Directory (tenant) ID**.
-2. **Certificates & secrets**: um novo client secret (copie o seu *Value*, não o seu ID), ou um certificado, ver [Um certificado em vez de um segredo](#a-certificate-instead-of-a-secret).
+2. **Certificates & secrets**: um novo client secret (copie o seu *Value*, não o seu ID), ou um certificado, consulte [Um certificado em vez de um segredo](#a-certificate-instead-of-a-secret).
 3. No AnsibleForms, em **Ligações > Credenciais**, uma credencial do tipo **Microsoft Entra ID** com o **Tenant ID** e o **Client ID**, e **Iniciar sessão com** definido como **Segredo** (depois o valor do segredo como **Client secret**) ou **Certificado**.
 4. No canal de email, escolha essa credencial e o **Enviar através de**.
 

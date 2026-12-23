@@ -1,0 +1,34 @@
+---
+layout: default
+title: "Enregistrer et charger"
+parent: "Jobs enregistrés"
+nav_order: 1
+translated_from: 58c5817381de39fe62259b9f2d44f098e41dc0fc
+---
+
+# Enregistrer et charger
+{: .no_toc }
+
+Enregistrer les valeurs d'un formulaire, et le remplir à nouveau avec elles
+{: .fs-6 .fw-300 }
+
+---
+
+Pour tous ceux dont le rôle a `allowStoredJobs` : enregistrer les valeurs d'un formulaire, et les charger.
+
+Les jobs enregistrés conservent les valeurs d'un formulaire pour que vous puissiez les recharger, au lieu de remplir les mêmes champs à chaque fois.
+
+Pour enregistrer, remplissez le formulaire, ouvrez la liste déroulante à côté de **Soumettre** et choisissez **Enregistrer**. Dans **Enregistrer les données du formulaire**, saisissez un **Nom**, une **Description** facultative et quand il est **Supprimé** (voir [Quand il est supprimé](removal.html)), puis enregistrez. Les champs mot de passe et constantes ne sont jamais enregistrés. La boîte de dialogue d'un sous-formulaire, comme la ligne d'une liste, a ses propres **Charger depuis le stockage** et **Enregistrer dans le stockage**, et conserve des valeurs inachevées sans les valider.
+
+Pour charger, sélectionnez **Charger depuis le stockage** en haut du formulaire. **Charger le formulaire enregistré** liste vos jobs enregistrés pour ce formulaire, avec leurs dates de création et d'expiration ; sélectionnez-en un pour remplir le formulaire avec ses valeurs. Rien ne s'exécute tant que vous ne soumettez pas.
+
+Depuis la 7.5.0, un job enregistré peut être partagé. Il reste à vous : les autres peuvent le charger, et seuls vous et les utilisateurs avec `showSettings` pouvez le modifier ou le supprimer. Les deux côtés ont besoin d'une option de rôle :
+
+| Option de rôle | Ce qu'elle permet |
+|---|---|
+| `allowStoredJobsShare` | Activer **Partager avec d'autres utilisateurs** dans **Enregistrer les données du formulaire**, ou sur la page du job enregistré |
+| `allowStoredJobsViewAll` | Voir ceux que d'autres utilisateurs partagent sous **Charger depuis le stockage**, chacun avec le nom de son propriétaire |
+
+Seuls les admins les ont par défaut. Les autres ne voient un job enregistré que pour un formulaire qu'ils peuvent ouvrir, sans ses valeurs de mot de passe, et un formulaire avec `allowStoredJobSharing: false` désactive le partage de ses jobs enregistrés.
+
+Les jobs enregistrés sont conservés dans la base de données d'AnsibleForms (table `stored_jobs`), avec le nom du formulaire, votre utilisateur sous la forme `<type>/<username>` (par exemple `local/admin`) et les valeurs en JSON. Un nom doit être unique par utilisateur et par formulaire ; enregistrer un second job portant le même nom échoue avec « Un formulaire enregistré portant ce nom existe déjà. »

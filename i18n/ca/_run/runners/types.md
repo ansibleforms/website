@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Tipus de runner
-parent: Runners
+title: "Tipus de runner"
+parent: "Connectar un runner"
 nav_order: 1
-translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
+translated_from: a51f0cf8caa776f4ccfff84e89d4aef90d0bd6fb
 ---
 
 # Tipus de runner
@@ -12,7 +12,7 @@ translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
 Els productes que pot ser un runner, la seva adreça i el seu accés
 {: .fs-6 .fw-300 }
 
-El pas **Tipus** ofereix una opció per producte, cadascuna amb una pista; la d'AnsibleForms diu *El runner propi d'AnsibleForms, per a playbooks i workflows*. AAP i Ascender es desen com un runner de tipus `awx` amb una variant (`aap` o `ascender`), que també fa servir la llavor de configuració:
+El pas **Tipus** ofereix una opció per producte, cadascuna amb una pista; la d'AnsibleForms diu *El runner propi d'AnsibleForms, per a playbooks i workflows*. AAP i Ascender es desen com un runner de tipus `awx` amb una variant (`aap` o `ascender`), que també fa servir el config seed:
 
 | Tipus | Exemple d'URI | Projecte | Autenticació |
 |---|---|---|---|
@@ -24,4 +24,4 @@ El pas **Tipus** ofereix una opció per producte, cadascuna amb una pista; la d'
 | Rundeck | `https://rundeck.example.com` | El nom del projecte | El token d'API d'un usuari |
 | Semaphore | `https://semaphore.example.com` | L'id del projecte, el número de `/project/<id>` | El token d'API d'un usuari |
 
-Una adreça d'AWX, AAP o Ascender porta el seu camí d'API: `/api/v2`, o `/api/controller/v2` per a AAP 2.5 i posteriors. Un runner d'AnsibleForms, desat com a tipus `rte`, és el propi d'AnsibleForms: el [Runner](../rte/runner/), escrit en Go, que executa cada tasca en un contenidor propi, o l'obsolet [runner de Node](../rte/run.html), la imatge d'AnsibleForms iniciada amb `AF_ROLE=rte`.
+Una adreça d'AWX, AAP o Ascender porta el seu camí d'API: `/api/v2`, o `/api/controller/v2` per a AAP 2.5 i posteriors. Un [runner d'AnsibleForms](../rte/runner/) executa cada tasca en un contenidor propi; l'obsolet [runner de Node](../rte/run.html), la imatge d'AnsibleForms iniciada amb `AF_ROLE=rte`, les executa totes en el seu.

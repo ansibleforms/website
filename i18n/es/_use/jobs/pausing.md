@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Pausar trabajos
-parent: Trabajos
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "Pausar trabajos"
+parent: "Trabajos"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # Pausar trabajos
@@ -17,7 +17,7 @@ Detener un trabajo en ejecución entre dos pasos, y dejar que siga más tarde
 
 ---
 
-Desde 7.10.0 un trabajo se puede pausar y reanudar, y un playbook sobrevive al reinicio de su runner.
+Desde la 7.10.0 un trabajo se puede pausar y reanudar, y un playbook sobrevive al reinicio de su runner.
 
 ---
 
@@ -35,7 +35,7 @@ Un workflow se pausa entero: un nodo que ejecuta un playbook lo termina, y un no
 Los demás trabajos no se pueden pausar y solo ofrecen **Abortar**:
 
 * los trabajos de AWX, AAP y Ascender, y los de Semaphore, Rundeck y Jenkins;
-* un trabajo multistep (obsoleto).
+* un trabajo de varios pasos (obsoleto).
 
 La salida indica `Paused by` y `Resumed by` con el usuario, y la duración no cuenta el tiempo en pausa.
 
@@ -95,11 +95,11 @@ Cuando su runner se reinició sin él, el playbook queda en pausa en vez de aban
 Un playbook se reanuda bien cuando:
 
 * cada tarea tiene un `name` sin Jinja, que ninguna otra tarea del playbook usa;
-* usa `import_tasks` e `import_role`, ningún `include_tasks`, `include_role`, `add_host` ni `group_by`;
+* usa `import_tasks` e `import_role`, ningún `include_tasks`, `include_role`, `add_host`, `group_by` ni `run_once`;
 * sus tareas son idempotentes: la tarea en curso al detenerse el runner se repite, en cada host;
 * sus plays se ejecutan con la estrategia `linear`, sin `serial` ni `vars_prompt`.
 
-Una reanudación se rechaza donde nada se puede restaurar, como en un bloque con `rescue` o `always`, o mientras un handler notificado no se ha ejecutado. La página oculta entonces **Reanudar**, y la salida dice por qué.
+Una reanudación se rechaza donde nada se puede restaurar, como en un bloque con `rescue` o `always`, o mientras un handler notificado no se ha ejecutado. La página del trabajo oculta entonces **Reanudar**, su salida dice por qué, y solo queda **Abortar**.
 
 ---
 
@@ -111,7 +111,7 @@ Pausar un playbook requiere un runner 7.10.0 o posterior, y sus puntos de contro
 |---|---|---|
 | [Runner de Node](../rte/run.html), modo `outbound` o `inbound` | Sí | Sí |
 | Runner de Node, modo `database` obsoleto | Sí | No: el trabajo termina como abandonado |
-| [Runner](../rte/runner/#pause-and-resume) en Go | Sí, en Docker, Podman y Kubernetes | Sí |
+| [Runner de AnsibleForms](../rte/runner/#pause-and-resume) | Sí, en Docker, Podman y Kubernetes | Sí |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | No | No |
 
-En Kubernetes, un trabajo que el Runner inició antes de actualizarse a 7.10.0 no se puede pausar: registra la pausa y el trabajo sigue. Un playbook iniciado antes de 7.10.0 no tiene puntos de control.
+En Kubernetes, un trabajo que el runner inició antes de actualizarse a la 7.10.0 no se puede pausar: registra la pausa y el trabajo sigue. Un playbook iniciado antes de la 7.10.0 no guardó puntos de control y no se puede reanudar tras un reinicio.

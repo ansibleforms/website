@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Voorkeuren
-parent: Je profiel
+title: "Voorkeuren"
+parent: "Je profiel"
 nav_order: 2
-translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
+translated_from: 89502d773e4c3c8559cc71c6f8f4f4a1199408ec
 ---
 
 # Voorkeuren
@@ -40,7 +40,7 @@ Vanaf 7.11.0 bestaat de weergave uit tabbladen, elk met een eigen adres (`/profi
 
 Vanaf 7.11.0 kun je de linkermenu's van de Designer, Instellingen, Jobs en je profiel, en de categorielijst van de formulierenpagina, breder of smaller maken en verbergen.
 
-Sleep de rechterrand van een linkermenu om het tussen 16 en 32 rem breed te maken, standaard 21 rem: alle linkermenu's krijgen de nieuwe breedte. Een dubbelklik op de rand zet de standaardbreedte terug.
+Sleep de rechterrand van een linkermenu om het tussen 16 en 32 rem breed te maken, 21 rem tenzij je beheerder een andere standaard heeft ingesteld: alle linkermenu's krijgen de nieuwe breedte. Een dubbelklik op de rand zet de standaardbreedte terug.
 
 De menuknop, drie streepjes voor het logo in de kopbalk, verbergt het linkermenu en toont het weer. Beweeg je erover, dan worden de streepjes een pijl die wijst waar een klik het menu heen brengt: naar links zolang het zichtbaar is, naar rechts zolang het verborgen is. De knop staat alleen op pagina's met een linkermenu, en pas vanaf tabletbreedte, want op een telefoon staat het menu boven de pagina.
 
@@ -50,13 +50,13 @@ De breedte, en of het menu verborgen is, worden net als de andere voorkeuren in 
 
 ## Bureaubladmeldingen
 
-Vanaf 7.12.0 hebben bureaubladmeldingen een eigen weergave, **Profiel > Meldingen**, beschreven onder [In de app](../notifications/in-the-app.html#desktop-notifications); daarvoor waren ze een tabblad hier.
+Vanaf 7.12.0 hebben bureaubladmeldingen een eigen weergave, **Profiel > Meldingen**, beschreven op [Meldingen](notifications.html); daarvoor waren ze een tabblad hier.
 
 ---
 
 ## Tijdzone
 
-Datums en tijden in heel AnsibleForms worden getoond in de tijdzone die je kiest. Dat geldt ook voor de start- en eindtijden van jobs, het auditlogboek, de statuspagina, back-ups, opgeslagen jobs en het verlopen van een API-token. Een andere tijdzone kiezen werkt elke pagina meteen bij, zonder herladen.
+Datums en tijden in heel AnsibleForms worden getoond in de tijdzone die je kiest. Dat geldt ook voor de start- en eindtijden van jobs, het auditlogboek, de statuspagina, back-ups, opgeslagen jobs en het verlopen van een API-token. Eenmaal opgeslagen geldt de nieuwe tijdzone meteen op elke pagina, zonder herladen. Een tijd toont de korte naam van zijn zone erachter, zoals `2026-10-12 09:00:00 CEST`.
 
 Tot je er een kiest, geldt de tijdzone die je beheerder voor iedereen heeft ingesteld (**Instellingen > Uiterlijk > Standaardwaarden**, zie [Uiterlijk](../appearance.html)), **UTC** tenzij gewijzigd. **Deze browser** volgt de tijdzone van je computer, en de lijst bevat elke zone op naam, zoals `Europe/Madrid`. De kaart toont de huidige tijd in de gekozen zone en notatie.
 

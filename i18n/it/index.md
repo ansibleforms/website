@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Home
+title: "Home"
 nav_order: 1
 description: "AnsibleForms: crea moduli dinamici basati sui dati per l'automazione con Ansible"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="La dashboard di AnsibleForms">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -59,7 +59,7 @@ Cosa porta AnsibleForms al tuo ambiente Ansible, e cosa può fare un singolo mod
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Designer</strong><span>Modifica i moduli in YAML, con validazione</span></span>
+        <span class="af-feature-text"><strong>Designer</strong><span>Modifica i moduli come campi o come YAML, con validazione e anteprima</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,7 +84,7 @@ Cosa porta AnsibleForms al tuo ambiente Ansible, e cosa può fare un singolo mod
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Validazione</strong><span>Min, max, regex e altro, facoltativamente controllati sul server</span></span>
+        <span class="af-feature-text"><strong>Validazione</strong><span>Min, max, regex e altro, controllati di nuovo sul server</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>

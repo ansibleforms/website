@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Añadir un runner
-parent: Runners
+title: "Añadir un runner"
+parent: "Conectar un runner"
 nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: f6118dd381f7707a46c9d858451051f6a62a843f
+translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
 ---
 
 # Añadir un runner
@@ -22,7 +22,7 @@ Quién puede añadir un runner, la lista, y aprobar uno que pide unirse
 
 ## Quién puede añadir uno
 
-Un runner recibe las credenciales de cada trabajo que ejecuta, así que solo el rol **admin** gestiona los runners. Un admin añade, cambia, activa o desactiva y elimina runners, y aprueba o rechaza un runner que pidió unirse. Los usuarios con acceso a los ajustes los ven y pueden probarlos, pero no cambiarlos. Un runner declarado en la [semilla de configuración](../seed/) es de solo lectura en su página: cámbialo en el archivo de la semilla.
+Un runner recibe las credenciales de cada trabajo que ejecuta, así que solo el rol **admin** gestiona los runners. Un admin añade, cambia, activa o desactiva y elimina runners, y aprueba o rechaza un runner que pidió unirse. Los usuarios con acceso a todos los ajustes, o solo a las conexiones, los ven y pueden probarlos, pero no cambiarlos. Un runner declarado en la [semilla de configuración](../seed/) es de solo lectura en su página: cámbialo en el archivo de la semilla.
 
 ---
 
@@ -39,7 +39,7 @@ La página de **Conexiones > Runners** lista cada runner con estas columnas:
 
 **Columnas** añade dos más, ocultas por defecto: **Modo**, el modo de un runner AnsibleForms (Saliente, Entrante o Base de datos (obsoleto), consulta [Modos](../rte/modes.html)), y **Conexión**, si un nodo del controlador tiene un socket con un runner en modo de socket: **Conectado** o **No conectado**.
 
-Desde 7.3.0 los runners pendientes de aprobación no aparecen en la lista sino en un aviso encima de ella, consulta [Aprobar un runner](#approving-a-runner). **Añadir Runner** abre un diálogo por pasos: **Runner** (nombre y descripción), **Tipo** y **Credenciales**. Un runner AnsibleForms tiene dos más después de **Tipo**: **Modo** (Saliente, el predeterminado para uno nuevo, Entrante o Base de datos (obsoleto)) e **Imagen**, la imagen que ejecuta su contenedor, para arrancarlo. En el paso **Tipo** cada producto tiene una indicación: la de AnsibleForms dice *El runner propio de AnsibleForms, para playbooks y workflows*. Una fila abre la página propia del runner, y su menú ofrece:
+Desde la 7.3.0 los runners pendientes de aprobación no aparecen en la lista sino en un aviso encima de ella, consulta [Aprobar un runner](#approving-a-runner). **Añadir runner** abre un diálogo por pasos: **Runner** (nombre y descripción), **Tipo** y **Credenciales**. Un runner AnsibleForms tiene dos más después de **Tipo**: **Modo** (Saliente, el predeterminado, o Entrante) e **Imagen**, una nota de la imagen que ejecuta su contenedor, para arrancarlo con ella. En el paso **Tipo** cada producto tiene una indicación: la de AnsibleForms dice *El runner propio de AnsibleForms, para playbooks y workflows*. Una fila abre la página propia del runner, y su menú ofrece:
 
 | Acción | Qué hace |
 |---|---|
@@ -71,7 +71,7 @@ Un runner desactivado sigue en la lista con sus ajustes, pero no le llega ningú
 
 ## Pedir unirse
 
-Desde 7.3.0, un runner AnsibleForms en un modo de socket (`outbound` o `inbound`) que el controlador aún no conoce pide unirse. Se presenta con su propio `RTE_TOKEN` y su `RTE_NAME`: un runner saliente cuando llama por primera vez al controlador, uno entrante en su única llamada de registro. Sin token de unión, el controlador entonces:
+Desde la 7.3.0, un runner AnsibleForms en un modo de socket (`outbound` o `inbound`) que el controlador aún no conoce pide unirse. Se presenta con su propio `RTE_TOKEN` y su `RTE_NAME`: un runner saliente cuando llama por primera vez al controlador, uno entrante en su única llamada de registro. Sin token de unión, el controlador entonces:
 
 1. Guarda el `RTE_TOKEN` del runner en una nueva credencial de tipo AnsibleForms llamada `<name>-rte` (con un número añadido si ese nombre está ocupado), y para un runner entrante su dirección, `RTE_URL`
 2. Añade un runner con el nombre de `RTE_NAME`, tipo AnsibleForms, en su modo, que inicia sesión con esa credencial, marcado como **Pendiente de aprobación** y desactivado. Su descripción indica el host desde el que lo pidió
@@ -92,7 +92,7 @@ Los runners pendientes de aprobación salen de la lista de **Conexiones > Runner
 
 | Campo | Qué muestra |
 |---|---|
-| Huella | Los primeros 8 dígitos hexadecimales del SHA-256 de su `RTE_TOKEN`, como `abcd-ef12`. El runner la escribe en el log al arrancar, y el [instalador](../installation/installer.html#a-runner) la muestra al final. Debe ser la misma |
+| Huella | Los primeros 8 dígitos hexadecimales del SHA-256 de su `RTE_TOKEN`, como `abcd-ef12`. El runner la escribe en el log cuando pide unirse, y un runner de Node también en cada arranque, y el [instalador](../installation/installer.html#a-runner) la muestra al final. Debe ser la misma |
 | Huella del certificado | En el diálogo, para un runner entrante sobre HTTPS: los primeros 8 dígitos hexadecimales del SHA-256 del certificado que fija el controlador (sus bytes DER), como `abcd-ef12`. El runner la escribe en el log al arrancar y el [instalador](../installation/installer.html#a-runner) la muestra al final. Debe ser la misma |
 | Host | El host en el que se ejecuta |
 | Dirección IP | La dirección desde la que llamó al controlador |
@@ -145,4 +145,4 @@ Por eso un runner instalado de nuevo con un token nuevo inicia sesión con el to
 
 ## Registro en modo base de datos
 
-Un runner de Node en modo base de datos, obsoleto desde 7.3.0, se registra a sí mismo por defecto, en su `RTE_URL` o si no en su propia dirección y puerto. El worker elimina ese runner cuando lleva 10 minutos sin escribir ningún heartbeat. Un runner añadido a mano, por la semilla de configuración o por un runner en modo de socket nunca se elimina de esa forma. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), que activa o desactiva este registro, está obsoleta en 7.3.0 junto con el modo base de datos: un runner en modo de socket pide unirse, o se une con un token de unión. Para gestionar tú esos runners mientras tanto, arranca el runner con `RTE_REGISTER=0` y añádelo aquí con tipo AnsibleForms, modo **Base de datos (obsoleto)**, y una credencial AnsibleForms con su dirección y el mismo token. Para pasarlo a un modo de socket, consulta [Modos](../rte/modes.html#database-deprecated).
+Un runner de Node en modo base de datos, obsoleto desde la 7.3.0, se registra a sí mismo por defecto, en su `RTE_URL` o si no en su propia dirección y puerto. El worker elimina ese runner cuando lleva 10 minutos sin escribir ningún heartbeat. Un runner añadido a mano, por la semilla de configuración o por un runner en modo de socket nunca se elimina de esa forma. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), que activa o desactiva este registro, está obsoleta en la 7.3.0 junto con el modo base de datos: un runner en modo de socket pide unirse, o se une con un token de unión. Para gestionar tú esos runners mientras tanto, arranca el runner con `RTE_REGISTER=0` y decláralo en la [semilla de configuración](../seed/) con `rte_mode: database` y una credencial AnsibleForms con su dirección y el mismo token: el diálogo solo ofrece los modos de socket. Para pasarlo a un modo de socket, consulta [Modos](../rte/modes.html#database-deprecated).

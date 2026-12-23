@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Kreator
-parent: "Typy formularzy"
-nav_order: 7
-translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
+title: "Kreator"
+parent: "Pliki formularzy"
+nav_order: 4
+translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
 ---
 
 # Kreator
@@ -24,16 +24,16 @@ Podział danych formularza na strony z przyciskami Wstecz i Dalej
 
 ## Czym jest kreator?
 
-**Kreator** zamienia pojedynczy formularz w sekwencję stron. Każda strona jest wyświetlana z [`subform`](subform.html), a użytkownik przechodzi między nimi przyciskami **Wstecz** i **Dalej**. Walidacja odbywa się dla każdej strony osobno: użytkownik nie może przejść dalej, dopóki bieżący krok nie jest poprawny, chyba że krok jest oznaczony jako `optional`.
+**Kreator** zamienia pojedynczy formularz w sekwencję stron. Każda strona jest wyświetlana z [`subform`](subform.html), a użytkownik przechodzi między nimi przyciskami **Wstecz** i **Dalej**. Walidacja odbywa się dla każdej strony osobno: **Dalej** przechodzi dalej tylko wtedy, gdy bieżący krok jest poprawny. Krok oznaczony jako `optional` ma też przycisk **Pomiń**: pominięty krok nie wysyła żadnych wartości.
 
 Na końcu każdego kreatora automatycznie dodawana jest **strona podsumowania** tylko do odczytu. Wyświetla każdy krok z zebranymi wartościami, aby użytkownik mógł je potwierdzić przed wysłaniem. Strony podsumowania **nie** deklaruje się w YAML; jej tytuł pochodzi z aktywnego języka.
 
 Przy wysyłaniu **wartości zebrane ze wszystkich kroków są scalane w jeden zestaw extravars** i przekazywane do docelowego playbooka, szablonu lub workflow, dokładnie tak, jakby użytkownik wypełnił jeden duży formularz.
 
-Formularz z `wizard` nie potrzebuje własnych `fields`, ale nie może ustawić `enableForChat`, a `subform` sam nie może mieć `wizard`. [Weryfikacja uruchomienia](../launch-validation/rolling-it-out.html#wizard-forms) sprawdza uruchomienie kreatora krok po kroku.
+Formularz z `wizard` nie potrzebuje własnych `fields`, a `subform` sam nie może mieć `wizard`. Może go też uruchomić serwer MCP od wersji 7.4.0 i [asystent czatu](../chat/) od wersji 7.4.1. [Weryfikacja uruchomienia](../launch-validation/rolling-it-out.html#wizard-forms) sprawdza uruchomienie kreatora krok po kroku.
 
 {: .note }
-> Czym `wizard` różni się od workflow i jak je połączyć, opisuje wpis FAQ [Jaka jest różnica między kreatorem a workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
+> Czym `wizard` różni się od workflow i jak je połączyć, opisuje wpis FAQ [Czym różni się kreator (wizard) od workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
 
 ---
 
@@ -53,7 +53,7 @@ Kreator włącza się jedną właściwością na poziomie formularza:
       <td>
         <strong>{{ wizard_prop.name }}</strong><br>
         <span class="af-type">{{ wizard_prop.type }}</span>
-        {% if wizard_prop.version %}<br><span class="af-version">dodano w wersji {{ wizard_prop.version }}</span>{% endif %}
+        {% if wizard_prop.version %}<br><span class="af-version">added in version {{ wizard_prop.version }}</span>{% endif %}
       </td>
       <td>
         <p><strong>{{ wizard_prop.short }}</strong></p>
@@ -103,10 +103,10 @@ Kreator włącza się jedną właściwością na poziomie formularza:
       <td>
         <span id="wizard_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / wymagane</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / unikalne</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -125,9 +125,9 @@ Kreator włącza się jedną właściwością na poziomie formularza:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (domyślnie)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -195,7 +195,7 @@ Kreator włącza się jedną właściwością na poziomie formularza:
 
 Kreator można nałożyć na formularz [workflow](workflow.html). Gdy `defaultModel` każdego kroku kreatora odpowiada [`extra_vars_key`](../workflows/file.html#ansibleforms-own-keys) odpowiedniego węzła workflow, każdy playbook lub szablon otrzymuje tylko wartości z własnej strony kreatora.
 
-FAQ zawiera rozpracowany przykład i układ scalonych extravars: [Jaka jest różnica między kreatorem a workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow) (sekcja *Połączenie (kreator na workflow)*).
+FAQ zawiera rozpracowany przykład i układ scalonych extravars: [Czym różni się kreator (wizard) od workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow) (sekcja *Połączenie (kreator na workflow)*).
 
 Kreator na przestarzałym formularzu [`multistep`](multistep.html) działa tak samo, z [`key`](multistep.html#step_key) kroku zamiast `extra_vars_key`.
 

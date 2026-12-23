@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Subformulari
-parent: "Tipus de formulari"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Subformularis"
+parent: "Fitxers de formulari"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Subformulari
@@ -41,7 +41,7 @@ Un subformulari és un fragment de formulari reutilitzable. No apareix a la vist
 
 ## Propietats
 
-Els subformularis **no tenen propietats específiques del tipus**. Només fan servir les [propietats comunes dels formularis](common.html): `name`, `description`, `help`, `type` i `fields`.
+Els subformularis **no tenen propietats específiques del tipus**. Només fan servir les [propietats comunes dels formularis](common.html): `name`, `description`, `appVersion` (des de la 7.9.0), `help`, `type` i `fields`.
 
 Quan un subformulari fa de pàgina d'un assistent, el seu `description` i el seu `help` proporcionen els valors per defecte del `title` i el `help` del pas. També pot definir `showHelp` per desplegar aquesta ajuda quan es carrega la pàgina.
 

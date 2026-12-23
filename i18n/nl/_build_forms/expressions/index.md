@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Expressies
-nav_order: 1
+title: "Expressies"
+nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
+translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
 ---
 
 # Expressies
@@ -41,7 +41,7 @@ JavaScript-expressies worden geëvalueerd aan de **serverkant** (standaard) of a
 
 Omdat expressies worden geëvalueerd met de JavaScript-functie `eval`, is code-injectie een mogelijk risico:
 
-- **Expressies aan de serverkant** gaan eerst door een sanitizer: elke aanroep moet een `fn.`- of `fnc.`-functie zijn, en meerdere regels, `;`, template literals, `process.env` en de uitwegen uit `eval` (`import`, `require`, `constructor`, ...) worden geweigerd.
+- **Expressies aan de serverkant** gaan eerst door een sanitizer: elke aanroep moet een `fn.`- of `fnc.`-functie zijn, en `;`, template literals, `process.env` en de uitwegen uit `eval` (`import`, `require`, `constructor`, ...) worden geweigerd. Vanaf 7.0.0 stuurt de browser alleen de waarden: de server neemt de expressie zelf uit het formulier.
 - **Expressies aan de clientkant** worden geëvalueerd in de sandbox van de browser en kunnen als veilig worden beschouwd.
 
 Hoe streng de sanitizer is, hangt af van [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
@@ -55,6 +55,8 @@ Hoe streng de sanitizer is, hangt af van [`EXPRESSION_SANITIZER`](../customizati
 
 Een lege of onbekende waarde betekent `strict`. Een wijziging geldt voor de volgende expressie, zonder herstart.
 
+Een expressie mag in de YAML over meerdere regels lopen. Haar regeleinden worden verwijderd voordat ze draait, dus een `//`-commentaar zou de rest uitcommentariëren: gebruik `/* */`, of laat commentaar weg.
+
 ---
 
 ## In deze sectie
@@ -67,6 +69,6 @@ Elk onderwerp heeft een eigen pagina:
 | [Lokale expressies](local.html) | JavaScript dat in de sandbox van de browser draait |
 | [Remote expressies](remote.html) | Functies aan de serverkant voor datums, netwerken, bestanden, SSH en genummerde namen |
 | [REST API's](rest-apis.html) | REST API's aanroepen met basic-, token- of eigen authenticatie |
-| [Inloggegevens](credentials.html) | Opgeslagen inloggegevens lezen |
+| [Referenties](credentials.html) | Een opgeslagen referentie lezen |
 | [Sorteren](sorting.html) | Arrays sorteren met een sorteerobject |
 | [jq-query's](jq.html) | Gegevens omvormen met jq |

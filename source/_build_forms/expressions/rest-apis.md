@@ -2,7 +2,7 @@
 layout: default
 title: REST APIs
 parent: Expressions
-nav_order: 3
+nav_order: 4
 ---
 
 # REST APIs
@@ -149,5 +149,7 @@ From 7.3.0 every REST helper function (`fnRestBasic`, `fnRestAdvanced`, `fnRestJ
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` skips the certificate check. Up to 7.2.0 it was never checked; keep it at `0` and trust a private CA with `NODE_EXTRA_CA_CERTS` instead |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | How long a call waits for an answer, 60 seconds by default; an endpoint that never answers then fails the field instead of holding it |
+
+[`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) and [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) limit the hosts these functions may call.
 
 From 7.3.0 a field whose endpoint has a self-signed certificate fails with a certificate error until one of the two is set. [REST calls and jq](../customization/security.html#rest-calls-and-jq) describes both, and how to trust a private CA for every REST call at once. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) is not a REST helper: it ignores both settings, always checks the certificate and waits at most 30 seconds.

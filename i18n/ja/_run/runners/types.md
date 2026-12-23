@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ランナーの種類
-parent: ランナー
+title: "ランナーの種類"
+parent: "ランナーの接続"
 nav_order: 1
-translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
+translated_from: a51f0cf8caa776f4ccfff84e89d4aef90d0bd6fb
 ---
 
 # ランナーの種類
@@ -24,4 +24,4 @@ translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
 | Rundeck | `https://rundeck.example.com` | プロジェクト名 | ユーザーの API トークン |
 | Semaphore | `https://semaphore.example.com` | プロジェクト ID。 `/project/<id>` の数字 | ユーザーの API トークン |
 
-AWX、AAP、Ascender のアドレスには API パスを含めます。 `/api/v2` 、AAP 2.5 以降では `/api/controller/v2` です。種類 `rte` として保存される AnsibleForms ランナーは AnsibleForms 独自のもので、ジョブごとに専用のコンテナーで実行する Go で書かれた [ランナー](../rte/runner/) か、 `AF_ROLE=rte` で起動した AnsibleForms のイメージである非推奨の [Node ランナー](../rte/run.html) です。
+AWX、AAP、Ascender のアドレスには API パスを含めます。 `/api/v2` 、AAP 2.5 以降では `/api/controller/v2` です。 [AnsibleForms ランナー](../rte/runner/) は各ジョブを専用のコンテナーで実行します。非推奨の [Node ランナー](../rte/run.html) は `AF_ROLE=rte` で起動した AnsibleForms のイメージで、すべてのジョブを自身のコンテナーで実行します。

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Événements en direct
-parent: API REST
+title: "Événements en direct"
+parent: "API REST"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # Événements en direct
@@ -47,7 +47,8 @@ Un événement ne porte qu'un nom, jamais de données, il ne révèle donc rien 
 | `jobs` | Un job : lancé, son statut ou sa sortie, supprimé |
 | `appearance` | Les paramètres qu'affiche l'en-tête : le thème, le nom, une annonce, une variable d'environnement |
 | `designer` | Un verrou du concepteur, pris ou libéré |
-| `runners` | Un runner (depuis la 7.3.0) : un runner AnsibleForms connecté ou déconnecté, qui a demandé à rejoindre, a été approuvé ou rejeté, ou a changé de mode ou de paramètres |
+| `runners` | Un runner (depuis la 7.3.0) : un runner AnsibleForms connecté ou déconnecté, qui a demandé à rejoindre l'instance, a été approuvé ou rejeté, ou a changé de mode ou de paramètres |
+| `repositories` | Un dépôt (depuis la 7.11.0) : son statut a changé, par exemple un clonage, un pull ou un push |
 
 En recevant un nom, relisez ce que vous affichez via l'API normale (par exemple `GET /api/v2/job/42`), avec vos propres permissions. Un nom très actif est envoyé au plus une fois par seconde.
 

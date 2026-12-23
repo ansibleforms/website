@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 实时事件
-parent: REST API
+title: "实时事件"
+parent: "REST API"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # 实时事件
@@ -48,6 +48,7 @@ data: {"name":"jobs"}
 | `appearance` | 页眉显示的设置：主题、名称、公告、环境变量 |
 | `designer` | 设计器的锁被获取或释放 |
 | `runners` | 运行器（从 7.3.0 起）：AnsibleForms 运行器连接或断开、请求加入、被批准或拒绝，或者改变了其模式或设置 |
+| `repositories` | 仓库（从 7.11.0 起）：其状态已改变，例如克隆、拉取或推送 |
 
 收到某个名称后，请通过常规 API 以您自己的权限重新读取您显示的内容（例如 `GET /api/v2/job/42`）。频繁变化的名称每秒最多发送一次。
 

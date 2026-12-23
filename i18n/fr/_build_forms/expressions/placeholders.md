@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Espaces réservés
-parent: Expressions
-nav_order: 0.5
-translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
+title: "Espaces réservés"
+parent: "Expressions"
+nav_order: 1
+translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
 ---
 
 # Espaces réservés
@@ -21,7 +21,7 @@ Faire référence à un autre champ, à une constante ou à l'utilisateur actuel
 
 Un espace réservé est une référence écrite sous la forme `$(reference)`. Il est remplacé par une valeur avant que le texte qui le contient soit utilisé.
 
-Les espaces réservés fonctionnent dans `expression`, `query` et `default` (évalué avec `evalDefault`) d'un champ, ainsi que dans son `label`, son `help` et son `placeholder`. Un champ qui contient un espace réservé dépend du champ qu'il nomme : il attend que ce champ ait une valeur, et il est réévalué chaque fois que cette valeur change. C'est ainsi que l'on construit des listes déroulantes en cascade.
+Les espaces réservés fonctionnent dans `expression`, `query` et `default` (avec ou sans `evalDefault`) d'un champ, dans ses limites (comme `minValue` ou `maxLength`), ainsi que dans son `label`, son `help` et son `placeholder`. Un champ dont l'`expression`, la `query` ou le `default` contient un espace réservé dépend du champ qu'il nomme : il attend que ce champ ait une valeur, et il est réévalué chaque fois que cette valeur change. C'est ainsi que l'on construit des listes déroulantes en cascade.
 
 ```yaml
 - name: city
@@ -53,7 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Avec `__repository__`, un formulaire lit un fichier gardé dans son dépôt sans nommer le dépôt ni son dossier. Ses [sous-formulaires](../forms/subform.html) (lignes de liste, étapes d'un wizard) lisent celui du formulaire, et un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) lit `name` et `path` vides. Une expression côté serveur le prend du formulaire que le serveur a chargé, jamais du navigateur. `__user__` et `__repository__` sont réservés : aucun champ d'un formulaire ne peut porter ces noms.
+Avec `__repository__`, un formulaire lit un fichier gardé dans son dépôt sans nommer le dépôt ni son dossier. Ses [sous-formulaires](../forms/subform.html) (lignes de liste, étapes d'un assistant) lisent celui du formulaire, et un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) lit `name` et `path` vides. Une expression côté serveur le prend du formulaire que le serveur a chargé, jamais du navigateur. Ne donnez à aucun champ l'un des noms réservés `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` ou `__ansibleforms__` : le formulaire affiche un avertissement à ce sujet.
 
 ---
 
@@ -68,7 +68,9 @@ La notation par point et par index lit une partie d'une valeur, tant que le chem
 | `$(field.col)` | un enum d'enregistrements | cette colonne de l'enregistrement sélectionné |
 | `$(field)` | un enum avec `multiple: true` | la colonne choisie de chaque enregistrement sélectionné, sous forme de tableau |
 | `$(field)` | une expression, une liste ou une constante | la valeur entière (une liste donne ses lignes) |
-| `$(field.a.b)`, `$(f[0].x)` | une expression, une liste ou une constante | cette partie de l'objet ou du tableau |
+| `$(field.a.b)`, `$(f[0].x)` | une expression ou une constante | cette partie de l'objet ou du tableau |
+
+Un chemin sur un champ `list` est ignoré, `$(mylist[0].name)` donne toutes ses lignes : écrivez `$(mylist)[0].name` dans une expression.
 
 Définir `placeholderColumn: "*"` sur un enum fait que `$(field)` donne tout l'enregistrement sélectionné au lieu d'une seule colonne.
 

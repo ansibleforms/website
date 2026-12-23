@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Wizard
-parent: "Form types"
-nav_order: 7
+parent: Form files
+nav_order: 4
 ---
 
 # Wizard
@@ -23,13 +23,13 @@ Split a form's input across pages with Back and Next
 
 ## What is a wizard?
 
-A **wizard** turns a single form into a sequence of pages. Each page is rendered from a [`subform`](subform.html) and the user navigates with **Back** and **Next** buttons. Validation is enforced per page: the user cannot move forward until the current step is valid, unless the step is marked `optional`.
+A **wizard** turns a single form into a sequence of pages. Each page is rendered from a [`subform`](subform.html) and the user navigates with **Back** and **Next** buttons. Validation is enforced per page: **Next** only moves on when the current step is valid. A step marked `optional` has a **Skip** button too: a skipped step sends no values.
 
 A read-only **review page** is appended automatically to the end of every wizard. It lists each step with its collected values so that the user can confirm them before submitting. The review page is **not** declared in YAML; its title is taken from the active locale.
 
 On submission, the **collected values from all steps are merged into a single extravars payload** and sent to the underlying playbook, template or workflow, exactly as if the user had filled in a single large form.
 
-A form with a `wizard` does not need its own `fields`, but it cannot set `enableForChat`, and a `subform` cannot have a `wizard` itself. [Launch validation](../launch-validation/rolling-it-out.html#wizard-forms) checks a wizard launch step by step.
+A form with a `wizard` does not need its own `fields`, and a `subform` cannot have a `wizard` itself. The MCP server can launch it too from 7.4.0, and the [chat assistant](../chat/) from 7.4.1. [Launch validation](../launch-validation/rolling-it-out.html#wizard-forms) checks a wizard launch step by step.
 
 {: .note }
 > For how a `wizard` differs from a workflow, and how the two combine, see the FAQ entry [What is the difference between a wizard and a workflow?](../faq.html#what-is-the-difference-between-a-wizard-and-a-workflow).
@@ -124,9 +124,9 @@ A wizard is enabled with a single form-level property:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (default)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

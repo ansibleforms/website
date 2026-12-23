@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Datei-Uploads
-parent: Start-Validierung
+title: "Datei-Uploads"
+parent: "Start-Validierung"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # Datei-Uploads
@@ -27,6 +27,8 @@ Eine Datei wird hochgeladen, bevor das Formular gestartet wird, in zwei Schritte
 
 1. Der Browser lädt die Datei mit `POST /api/v2/job/upload` hoch. Der Server speichert sie in `UPLOAD_PATH`.
 2. Die Startanfrage beschreibt diesen Upload in ihrem Teil `files`.
+
+Der Upload braucht die [Rollenoption](../repositories/role-options.html) `allowFileUploads`, die an ist, sofern keine Rolle sie ausschaltet.
 
 Die Start-Validierung prüft dann die Beschreibung gegen die Festplatte:
 

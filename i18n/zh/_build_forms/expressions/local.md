@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 本地表达式
-parent: 表达式
-nav_order: 1
-translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
+title: "本地表达式"
+parent: "表达式"
+nav_order: 2
+translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
 ---
 
 # 本地表达式
@@ -17,12 +17,14 @@ translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
 
 ---
 
-以下示例使用字段属性 `runLocal: true` 运行。  
+以下示例使用字段属性 `runLocal: true` 运行。
 它们在浏览器沙箱中执行，可以使用完整的 JavaScript 引擎。
 
+下面的 `//` 注释只用于解释示例：请不要把它们写进表单，因为表达式的换行会在运行前被移除， `//` 会把其后的所有内容都注释掉。
+
 {: .note }
-> **提示**：类型 `local` 可作为 `type: expression, runLocal: true, hide: true, output: false` 的别名  
-> **提示**：类型 `local_out` 可作为 `type: expression, runLocal: true, hide: true` 的别名  
+> **提示**：类型 `local` 可作为 `type: expression, runLocal: true, hide: true, output: false` 的别名
+> **提示**：类型 `local_out` 可作为 `type: expression, runLocal: true, hide: true` 的别名
 
 ---
 
@@ -76,7 +78,7 @@ fnToTable($(my_array_field),{
 
 ## 获取带递增编号的名称
 
-使用自动编号时，您可能需要在一组带编号的字符串中找出下一个名称。  
+使用自动编号时，您可能需要在一组带编号的字符串中找出下一个名称。
 此函数也可作为服务器端表达式使用（加前缀 `fn.` ）。
 
 ```javascript
@@ -90,7 +92,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit
@@ -104,7 +106,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 
 ## 对象数组处理
 
-对象数组经常需要筛选、修改和排序。  
+对象数组经常需要筛选、修改和排序。
 AnsibleForms 提供了一个自定义辅助工具，让这类代码保持简洁。
 
 ```javascript
@@ -219,7 +221,7 @@ $(mylist).reduce((sum,x) => sum+x.age,0) // calculate sum of ages
     .map(x => {
       var preview=`${x.name} (${x.age})`; // make preview string
       return {...x,preview:preview} })    // add new preview property
-})($(mylist),20)                          // feed function with mylist and 20       
+})($(mylist),20)                          // feed function with mylist and 20
 /* result:
 [
   {name:'Paul',age:30,preview:'Paul (30)'},

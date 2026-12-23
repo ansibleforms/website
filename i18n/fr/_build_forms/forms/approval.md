@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Points d'approbation
-parent: "Types de formulaire"
-nav_order: 8
-translated_from: 068e14af25fe0725e85a756a167801c307ecf3ef
+title: "Points d'approbation"
+parent: "Fichiers de formulaire"
+nav_order: 6
+translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
 ---
 
 # Points d'approbation
@@ -32,7 +32,7 @@ Un point d'approbation met le job en pause à son emplacement dans le formulaire
 
 ## Approuver son propre job
 
-Depuis la 7.3.0, l'utilisateur qui a lancé un job ne peut pas l'approuver, même avec l'un des rôles de l'approbation : il faut donc une deuxième personne ; un admin peut toujours approuver, y compris ses propres jobs. Celui qui l'a lancé peut toujours rejeter (retirer) son propre job. Définissez `allowSelf: true` s'il peut aussi l'approuver, par exemple dans un formulaire de test :
+Depuis la 7.3.0, l'utilisateur qui a lancé un job ne peut pas l'approuver, même avec l'un des rôles de l'approbation : il faut donc une deuxième personne ; un admin peut toujours approuver, y compris ses propres jobs. Celui qui l'a lancé et qui fait partie de ses approbateurs peut toujours rejeter son propre job, pour le retirer. Définissez `allowSelf: true` s'il peut aussi l'approuver, par exemple dans un formulaire de test :
 
 ```yaml
 approval:
@@ -47,7 +47,7 @@ approval:
 
 ## Approbateurs et étapes
 
-Depuis la 7.12.0, une approbation désigne ses approbateurs par `roles`, `groups` locaux (`local/<group>`) et `users` (`<type>/<username>`, un nom seul étant local), l'un des trois ou plusieurs. Avec `stages`, l'approbation se déroule dans l'ordre : chaque étape a ses propres approbateurs, `required`, `timeout` et `onTimeout`, et un `title` facultatif. L'étape suivante commence quand une étape est approuvée ; un refus à n'importe quelle étape termine le job. Un chef d'équipe, puis 2 DBA sur 3 :
+Depuis la 7.12.0, une approbation désigne ses approbateurs par `roles`, `groups` (`<type>/<group>`) et `users` (`<type>/<username>`), un ou plusieurs des trois. Le type est `local`, `ldap`, `entraid` ou `oidc`, et un nom seul est local. Une approbation qui n'en désigne aucun attend un admin. Avec `stages`, l'approbation se déroule dans l'ordre : chaque étape a ses propres approbateurs, `required`, `timeout` et `onTimeout`, et, en option, ses propres `title`, `notifications` et `channels`. L'étape suivante commence quand une étape est approuvée ; un rejet à n'importe quelle étape termine le job. Un chef d'équipe, puis 2 DBA sur 3 :
 
 ```yaml
 approval:
@@ -65,9 +65,89 @@ approval:
       onTimeout: reject
 ```
 
-Qui a approuvé une étape ne peut pas approuver une étape suivante, chaque étape demande donc une autre personne ; mettez `allowSameApprover: true` pour le permettre. La page du job montre les étapes en chaîne, avec les votes de l'étape en cours et qui doit encore décider. Un formulaire avec une seule approbation et sans `stages` fonctionne comme avant, comme une seule étape.
+Qui a approuvé une étape ne peut pas approuver une étape suivante, chaque étape demande donc une autre personne ; mettez `allowSameApprover: true` pour le permettre. Un admin le peut toujours. La page du job montre les étapes en chaîne, avec les votes de l'étape en cours et qui doit encore décider. Un formulaire avec une seule approbation et sans `stages` fonctionne comme avant, comme une seule étape.
 
 Dans le designer, la section **Demander une approbation** de l'onglet **Visuel** d'un formulaire modifie les étapes : **Ajouter une étape** en ajoute une, et chacune a son titre, ses rôles, groupes, utilisateurs, son quorum et son délai.
+
+---
+
+## Plusieurs approbateurs
+
+Depuis la 7.12.0, `required` dit combien de personnes différentes doivent approuver avant que le job ne s'exécute, 1 par défaut. Ici, deux des DBA doivent être d'accord :
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  required: 2
+```
+
+- Le job continue d'attendre d'ici là, et sa sortie compte les votes : `approved by alice, 1 of 2`.
+- Chaque personne vote une fois. Le vote d'un délégué compte pour la personne qu'il remplace.
+- Un seul rejet le refuse, quel que soit le nombre d'approbations déjà données.
+- Un admin compte comme un seul approbateur.
+- Un `required` supérieur au nombre d'`users`, sans rôles ni groupes, est refusé à l'enregistrement du formulaire : il ne pourrait jamais être atteint.
+
+Avec `stages`, chaque étape a son propre `required`.
+
+---
+
+## Un délai
+
+Depuis la 7.12.0, `timeout` dit combien de secondes le job attend son approbation, et `onTimeout` ce qui se passe ensuite : `reject`, la valeur par défaut, ou `approve`. Celle-ci est rejetée au bout d'un jour :
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  timeout: 86400
+  onTimeout: reject
+```
+
+- Sans `timeout`, ou avec `0`, le job attend que quelqu'un décide.
+- Avec un `required` supérieur à 1, `onTimeout` décide quel que soit le nombre d'approbations à ce moment-là.
+- Avec `stages`, chaque étape a le sien ; une étape approuvée par son délai démarre l'étape suivante.
+- La sortie du job le dit, `expired after 86400 seconds` ou `automatically approved after 86400 seconds`. Ce n'est pas un vote.
+- Une [notification](../notifications/jobs.html) avec `onEvent: [timeout]` vous en informe.
+
+La [tâche système](../jobs/system-tasks.html) **Terminer les approbations expirées** vérifie cela toutes les minutes.
+
+---
+
+## Qui a voté
+
+Depuis la 7.12.0, chaque vote est conservé : qui a approuvé ou rejeté, quand, pour qui, et un commentaire facultatif. La page du job les montre sous **Votes**, et ils restent après le nettoyage du job. Voir [Qui a voté](../profile/approvals/answering.html#who-voted).
+
+---
+
+## Dans un workflow
+
+Un [workflow](../workflows/running.html#approvals) demande une approbation à ses nœuds d'approbation, avec les approbateurs, les étapes et les canaux de l'`approval` de son formulaire. Un nœud peut définir son propre quorum et son propre délai.
+
+---
+
+## Demander dans Slack, Teams, Telegram ou par mail
+
+Une approbation envoie sa demande aux adresses mail de `notifications` et aux [canaux de notification](../notification-channels.html) de `channels` :
+
+```yaml
+approval:
+  title: Production database change
+  message: Please approve this change
+  roles:
+    - dba
+  notifications:
+    - dba-team@example.com
+  channels:
+    - dba-slack
+    - dba-teams
+```
+
+Depuis la 7.12.0, le message propose **Approuver** et **Rejeter**. Ils votent directement dans Slack quand le canal utilise une [app Slack](../notification-channels/slack.html#voting-from-slack), et ouvrent la revue du job dans AnsibleForms depuis un webhook Slack, Microsoft Teams, Telegram et un mail. Voir [Demandes d'approbation](../notifications/approvals.html).
 
 ---
 
@@ -100,10 +180,10 @@ Les attributs d'un point d'approbation :
       <td>
         <span id="approval_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
         {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -130,7 +210,7 @@ Exemples de points d'approbation, en YAML :
 {% for example in approval_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La définition, en YAML :{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

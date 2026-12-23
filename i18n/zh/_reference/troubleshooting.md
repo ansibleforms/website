@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 故障排查
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "故障排查"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # 故障排查
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **原因**
 
-`AnsibleForms` schema 缺失或不完整。*空* 数据库会在启动时自动初始化，除非 [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) 为 `0`。如果初始化失败，例如因为数据库用户无权创建 schema，日志会显示 `Failed to create the schema automatically : <reason>`。已存在但缺少表的 schema（`Table '<name>' is not present`）永远不会被自动重建，因为创建 schema 会先删除所有表。此时数据库页面会显示 *It appears that you have an unuseable schema*。
+`AnsibleForms` schema 缺失或不完整。*空* 数据库会在启动时自动初始化，除非 [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) 为 `0`。如果初始化失败，例如因为数据库用户无权创建 schema，日志会显示 `Failed to create the schema automatically: <reason>`。已存在但缺少表的 schema（`Table '<name>' is not present`）永远不会被自动重建，因为创建 schema 会先删除所有表。此时数据库页面会显示 *It appears that you have an unusable schema*。
 
 **解决方法**
 
@@ -132,7 +132,7 @@ Config seed failed, refusing to start: <reason>
 
 **解决方法**
 
-修正 `<reason>` 指出的问题后重新启动。种子如何应用，参见 [重新加载和启动](seed/reloading.html)；有效的文件，参见 [示例](seed/example.html)。
+修正 `<reason>` 指出的问题后重新启动。种子如何应用，参见 [重新加载与启动](seed/reloading.html)；有效的文件，参见 [示例](seed/example.html)。
 
 ---
 
@@ -152,7 +152,7 @@ Config seed failed, refusing to start: <reason>
 
 **原因**
 
-存储的密钥用 [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) 加密：从 7.3.0 起，它们保存在凭据中（包括 LDAP 目录、SSO 提供方、运行器和密钥库等的密码和令牌），与 Slack 和 Teams webhook 地址放在一起。没有它时，会使用一个在源代码中公开的密钥。从 7.3.0 起，使用新的 `ENCRYPTION_SECRET` 启动时，会在一个事务中用它重新加密所有存储的密钥：首次设置时从默认密钥重新加密，修改时从 [`ENCRYPTION_SECRET_PREVIOUS`](customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) 重新加密。如果存储的密钥既不是用前者也不是用后者加密的，则不做任何更改，AnsibleForms 也不会启动。
+存储的密钥用 [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) 加密：从 7.3.0 起，它们保存在凭据中（包括 LDAP 目录、SSO 提供商、运行器和密钥库等的密码和令牌），与 Slack 和 Teams Webhook 地址放在一起。没有它时，会使用一个在源代码中公开的密钥。从 7.3.0 起，使用新的 `ENCRYPTION_SECRET` 启动时，会在一个事务中用它重新加密所有存储的密钥：首次设置时从默认密钥重新加密，修改时从 [`ENCRYPTION_SECRET_PREVIOUS`](customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) 重新加密。如果存储的密钥既不是用前者也不是用后者加密的，则不做任何更改，AnsibleForms 也不会启动。
 
 **解决方法**
 
@@ -181,13 +181,13 @@ Failed to get forms list
 | `Error parsing the base config, it's not valid yaml. : <error>` | YAML 语法错误 |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | 文件为空，或只有注释 |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | 同一个角色定义了两次 |
-| `There is no config.yaml nor could one be created from template.` | 基础配置文件缺失，且其文件夹不可写 |
+| `The roles and the categories of a new install could not be written.` | 全新安装无法写入这些文件，因为文件夹不可写 |
 | `There is no forms directory nor could there be one created from template.` | 表单文件夹缺失且无法创建 |
 | 其他任何内容 | 配置违反了 schema，例如角色没有 `groups` |
 
 **解决方法**
 
-修正具有 **角色**、**类别** 或 **常量** 用途类型的仓库中给出该键的文件，没有仓库保存该键时则修正其本地文件夹（[`ROLES_PATH`](customization/#env_ROLES_PATH)、[`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH)、[`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)）中的文件，仍留在其中的内容则修正 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH)（自 7.11.0 起已弃用）所指的文件。如果缺少文件，请让 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) 和 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 指向一个可写的持久化位置。结构参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。
+修正具有 **角色**、**类别** 或 **常量** 用途类型的仓库中给出该键的文件，没有仓库保存该键时则修正其本地文件夹（[`ROLES_PATH`](customization/paths.html#env_ROLES_PATH)、[`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH)、[`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)）中的文件，仍留在其中的内容则修正 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH)（自 7.11.0 起已弃用）所指的文件。如果无法写入文件或文件夹，请让这些路径和 [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) 指向一个可写的持久化位置。结构参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。
 
 ---
 
@@ -215,7 +215,7 @@ The base config has a 'forms' section. Since 7.0.0 forms are no longer read from
 
 **原因**
 
-只有当表单的某个 `roles` 是用户的角色之一时，用户才能看到该表单；管理员可以看到所有表单。每个用户都有 `default` 角色，因此 `roles: [default]` 的表单对所有人可见。用户的角色来自每个[角色](repositories/roles.html)所列出的组和用户。没有 `categories` 的表单显示在 **Default** 下，因此在其他类别中看不到它，但它仍列在 **所有表单** 下。最后，验证失败的表单会被跳过。此时仪表板会显示一个 **此配置有警告或错误** 按钮，点击后会显示如下消息：
+只有当表单的某个 `roles` 是用户的角色之一时，用户才能看到该表单；管理员可以看到所有表单。每个用户都有 `default` 角色，因此 `roles: [default]` 的表单对所有人可见。用户的角色来自每个[角色](repositories/roles.html)所列出的组和用户。没有 `categories` 的表单显示在 **默认** 下，因此在其他类别中看不到它，但它仍列在 **所有表单** 下。最后，验证失败的表单会被跳过。此时仪表板会显示一个 **此配置有警告或错误** 按钮，点击后会显示如下消息：
 
 ```
 Failed to validate form '<name>'.
@@ -243,7 +243,7 @@ Failed to save forms
 
 **原因**
 
-设计器在写入任何内容之前，会按照 schema 验证每个表单。`<messages>` 的每一行都指出了违反规则的表单和字段。7.0.0 中移除的选项会有专门的消息，例如 `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`。
+设计器在写入任何内容之前，会按照 schema 验证每个表单。`<messages>` 的每一行都指出了违反规则的表单和字段。7.0.0 中移除的选项会有专门的消息，例如 `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`。
 
 **解决方法**
 
@@ -253,10 +253,10 @@ Failed to save forms
 
 ## The editor is read-only
 
-设计器显示 **已被锁定** 及另一个用户的名称，保存时失败，显示：
+设计器显示 **已被锁定** 及锁定它的另一个用户，保存时失败，显示：
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **原因**
@@ -265,7 +265,7 @@ The editor is read-only
 
 **解决方法**
 
-请 `<username>` 停止设计器。如果无法做到，请在设计器中使用 **强制解锁**。持有锁的人会丢失尚未保存的更改。
+请 `<username>` 关闭 **启动设计器**。如果无法做到，管理员可以在设计器中点击 **释放**。持有锁的人会丢失尚未保存的更改。
 
 ---
 
@@ -355,11 +355,11 @@ OIDC authentication failed: <reason>
 
 **原因**
 
-身份提供方已把用户送回，但 AnsibleForms 无法完成登录。常见原因有 `azuread login is not enabled` 或 `oidc login is not enabled`（提供方已关闭），以及 `jwt expired`，因为来自提供方的交接只在 5 分钟内有效。来自提供方的回调期间发生的错误也会显示在登录页面上，并写入日志。
+身份提供商已把用户送回，但 AnsibleForms 无法完成登录。常见原因有 `azuread login is not enabled` 或 `oidc login is not enabled`（提供商已关闭），以及 `jwt expired`，因为来自提供商的交接只在 5 分钟内有效。来自提供商的回调期间发生的错误也会显示在登录页面上，并写入日志。
 
 **解决方法**
 
-在 **访问 > SSO** 下启用提供方，并在身份提供方中注册与 AnsibleForms 所用完全一致的回调 URL：Entra ID 为 `https://<your host>/api/v2/auth/entraid/callback`（从 7.3.0 起；`azureadoauth2` 仍然可用），OIDC 为 `https://<your host>/api/v2/auth/oidc/callback`。来自 7 之前或 6.1.5 之前、包含 `/api/v1/` 的回调 URL 必须更新：否则登录页面会重新加载，既不登录也不报错。交接过期后请重试登录。
+在 **访问 > SSO** 下启用提供商，并在身份提供商中注册与 AnsibleForms 所用完全一致的回调 URL：Entra ID 为 `https://<your host>/api/v2/auth/entraid/callback`（从 7.3.0 起；`azureadoauth2` 仍然可用），OIDC 为 `https://<your host>/api/v2/auth/oidc/callback`。来自 7 之前或 6.1.5 之前、包含 `/api/v1/` 的回调 URL 必须更新：否则登录页面会重新加载，既不登录也不报错。交接过期后请重试登录。
 
 ---
 
@@ -413,7 +413,7 @@ AnsibleForms 重启后，或使用一天后，所有用户都会被送回登录�
 
 升级到 7.1.0 或更高版本：登录令牌不再携带组，因此其大小不再取决于用户所属组的数量，并且当请求以 431 被拒绝时，界面会给出提示而不是显示空页面。在能够升级之前，可以：
 
-* 在 **访问 > SSO** 下为提供方设置 **组筛选**，即一个只保留您的角色所用组的正则表达式，参见 [Entra ID](authentication/entra-id.html) 或 [OIDC](authentication/oidc.html)；用户重新登录后即可获得更小的令牌
+* 在 **访问 > SSO** 下为提供商设置 **组筛选**，即一个只保留您的角色所用组的正则表达式，参见 [Entra ID](authentication/entra-id.html) 或 [OIDC](authentication/oidc.html)；用户重新登录后即可获得更小的令牌
 * 或者用环境变量 `NODE_OPTIONS=--max-http-header-size=65536` 提高 Node.js 的限制，然后重启 AnsibleForms
 
 从 7.1.0 起，[`MAX_HTTP_HEADER_SIZE`](customization/server.html#env_MAX_HTTP_HEADER_SIZE) 设置同样的限制，默认 16384 字节，在启动时读取，用于其他较大的请求头，例如前面的单点登录网关设置的大型 cookie。同时也要提高代理的请求头限制，参见 [请求头大小](production/reverse-proxy.html#request-header-size)。
@@ -430,7 +430,7 @@ Ansible 作业以失败结束，其输出的最后一行为：
 
 **原因**
 
-`ansible-playbook` 以非零代码退出。上面几行是 Ansible 自身的错误：找不到 playbook、主机不可达、某个任务失败，或者清单有误。playbook 会在启用了 **用于 playbook** 的仓库中查找，或在 [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) 中查找；日志行 `Running from directory: <path>` 显示了所用的文件夹。
+`ansible-playbook` 以非零代码退出。上面几行是 Ansible 自身的错误：找不到 playbook、主机不可达、某个任务失败，或者清单有误。playbook 会在具有 **Playbook** 用途类型的仓库中查找，或在 [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) 中查找；日志行 `Running from directory: <path>` 显示了所用的文件夹。
 
 **解决方法**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **原因**
 
-作业属于运行或跟踪它的运行器或节点：playbook 属于其运行器，其他任何作业（AWX 作业、多步骤表单的步骤）属于启动它的控制器节点。当某个节点重启时，它会结束自己未完成的作业。当它消失时，例如 pod 被替换，worker 会在它两分钟没有响应后结束其作业。[AnsibleForms 运行器](rte/runner/)让每个作业在各自的容器中运行，即使运行器不在，容器也会继续运行：运行器重启后会找到该容器并继续读取，只有容器已经不在的作业才会以 abandoned 结束。[Node 运行器](rte/run.html)在它自己的容器内运行 playbook，因此 playbook 会随容器一起结束。socket 模式的运行器回来时如果没有它原先运行的某个作业，例如新容器没有其 spool，该作业会以 abandoned 结束。正在停止的 Node 运行器会先等待 [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) 让其 playbook 结束。每小时，运行超过一天的作业也会被标记为 abandoned。
+作业属于运行或跟踪它的运行器或节点：playbook 属于其运行器，其他任何作业（AWX 作业、多步骤表单的步骤）属于启动它的控制器节点。当某个节点重启时，它会结束自己未完成的作业。当它消失时，例如 pod 被替换，worker 会在它两分钟没有响应后结束其作业。[AnsibleForms 运行器](rte/runner/)让每个作业在各自的容器中运行，即使运行器不在，容器也会继续运行：运行器重启后会找到该容器并继续读取，只有容器已经不在的作业才会以 abandoned 结束。[Node 运行器](rte/run.html)在它自己的容器内运行 playbook，因此 playbook 会随容器一起结束。套接字模式的运行器回来时如果没有它原先运行的某个作业，例如新容器没有其 spool，该作业会以 abandoned 结束。正在停止的 Node 运行器会先等待 [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) 让其 playbook 结束。此外，每小时会把没有任何运行器在运行、启动已超过一天且一天内没有输出的作业也标记为 abandoned。
 
 从 7.3.0 起，AWX、AAP 或 Ascender 上的作业会在其运行器上继续运行：重启使其被放弃之后，节点会立即再次跟踪它（如果它是在过去 24 小时内启动的），并以它在那里的实际结果结束。日志随后会显示 `Following <n> abandoned job(s) again on their runner`。
 
@@ -516,7 +516,7 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 
 **原因**
 
-socket 模式的运行器通过一条 WebSocket 与控制器通信：出站时由它连接控制器，入站时由控制器连接它（参见 [模式](rte/modes.html)）。控制器和运行器的日志会说明 socket 为什么没有打开；除非表中另有说明，AnsibleForms 运行器和 Node 运行器输出的消息相同：
+套接字模式的运行器通过一条 WebSocket 与控制器通信：出站时由它连接控制器，入站时由控制器连接它（参见 [模式](rte/modes.html)）。控制器和运行器的日志会说明套接字为什么没有打开；除非表中另有说明，AnsibleForms 运行器和 Node 运行器输出的消息相同：
 
 | 消息 | 位置 | 含义 |
 |---|---|---|
@@ -529,8 +529,8 @@ socket 模式的运行器通过一条 WebSocket 与控制器通信：出站时�
 | `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | 控制器，以及被拒绝的运行器（`409`） | 配置种子声明该运行器时没有 `rte_mode`，因此处于数据库模式，而它的模式由种子决定。入站运行器会看到 `rte_mode: inbound` 和 `(and its credential with the address the controller dials, RTE_URL)` |
 | `Runner: set RTE_URL, its own address the controller dials ; refusing to start` | AnsibleForms 运行器（入站，带 `CONTROLLER_URL`） | 自行注册的入站运行器需要控制器连接它所用的地址 |
 | `runner: RTE_MODE=inbound with CONTROLLER_URL registers with the controller, which then dials RTE_URL : set RTE_URL (http://this-host:8000) ; refusing to start` | Node 运行器 | 同上，针对 Node 运行器 |
-| `Runner '<name>': cannot reach it at <address>: <reason>` | 控制器（入站） | 控制器无法打开 socket，例如因为运行器的证书不是为其运行器固定的那张；每次尝试都会在 `debug` 级别显示为 `Runner '<name>': dialing <address>: <reason>` |
-| `[DEPRECATED] This runner runs in database mode (RTE_MODE is not set): it holds the database's credentials and reads and writes it itself. Set RTE_MODE=outbound (it dials the controller, CONTROLLER_URL) or RTE_MODE=inbound (the controller dials it, RTE_URL), and drop DB_* from its environment. Database mode is removed in 8.0.0.` | Node 运行器 | 它以数据库模式运行，根本不打开 socket |
+| `Runner '<name>': cannot reach it at <address>: <reason>` | 控制器（入站） | 控制器无法打开套接字，例如因为运行器的证书不是为其运行器固定的那张；每次尝试都会在 `debug` 级别显示为 `Runner '<name>': dialing <address>: <reason>` |
+| `[DEPRECATED] This runner runs in database mode (RTE_MODE is not set): it holds the database's credentials and reads and writes it itself. Set RTE_MODE=outbound (it dials the controller, CONTROLLER_URL) or RTE_MODE=inbound (the controller dials it, RTE_URL), and drop DB_* from its environment. Database mode is removed in 8.0.0.` | Node 运行器 | 它以数据库模式运行，根本不打开套接字 |
 
 **解决方法**
 
@@ -553,13 +553,13 @@ The form data is not valid
 
 **原因**
 
-服务器按照表单的规则检查了字段值，发现有缺失或无效的字段；响应在 `details` 下列出了它们。没有 `rawFormData` 的启动也会被拒绝。尚无法检查的表单，例如向导，会被拒绝并显示 `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`。
+服务器按照表单的规则检查了字段值，发现有缺失或无效的字段；响应在 `details` 下列出了它们。没有 `rawFormData` 的启动也会被拒绝。尚无法检查的表单，例如向导，会被拒绝并显示 `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`。
 
 从 7.6.0 起，表单的消息会按标签列出字段，包括需要填写的字段和值仍在加载的字段： *表单数据无效。请填写：Owner。仍在加载：Disks。*
 
 **解决方法**
 
-修正 details 中指出的字段，如果表单的规则过于严格则修改规则。请先以 `log` 运行：它会记录 `Launch validation would refuse form '<name>' ...`，但不拒绝任何东西。参见 [enforce 做什么](launch-validation/log-and-enforce.html#what-enforce-does) 和 [推广上线](launch-validation/rolling-it-out.html)。
+修正 details 中指出的字段，如果表单的规则过于严格则修改规则。请先以 `log` 运行：它会记录 `Launch validation would refuse form '<name>' ...`，但不拒绝任何东西。参见 [`enforce` 的作用](launch-validation/log-and-enforce.html#what-enforce-does) 和 [推广上线](launch-validation/rolling-it-out.html)。
 
 ---
 
@@ -569,7 +569,7 @@ The form data is not valid
 
 **原因**
 
-Git 无法访问远程仓库或无法通过身份验证。对于 SSH URL（`git@host:path`），远程仓库必须接受 AnsibleForms 的公钥；对于 HTTPS，用户名和令牌必须有效。如果工作树有更改，拉取也会被拒绝，显示 `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git 无法访问远程仓库或无法通过身份验证。对于 SSH URL（`git@host:path`），远程仓库必须接受 AnsibleForms 的公钥；对于 HTTPS，用户名和令牌必须有效。如果工作树有更改，拉取也会被拒绝，显示 `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`。
 
 **解决方法**
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **原因**
 
-启用了 **用于表单** 的仓库还没有工作树，因为克隆尚未运行或已失败。
+具有 **表单** 用途类型的仓库还没有工作树，因为克隆尚未运行或已失败。
 
 **解决方法**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **原因**
 
-转储命令 [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND) 没有安装、无法连接，或生成了空文件。大型数据库也可能耗时超过 [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS)，默认一小时。失败的备份不会留下文件夹；日志会显示 `Backup failed, removing the incomplete folder '<folder>' : <reason>`。
+转储命令 [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND) 没有安装、无法连接，或生成了空文件。大型数据库也可能耗时超过 [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS)，默认一小时。失败的备份不会留下文件夹；日志会显示 `Backup failed, removing the incomplete folder '<folder>': <reason>`。
 
 **解决方法**
 

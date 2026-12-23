@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Fournisseurs
-parent: Assistant de chat
+title: "Fournisseurs"
+parent: "Assistant de chat"
 nav_order: 2
-translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
+translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 ---
 
 # Fournisseurs
@@ -17,7 +17,7 @@ Le modèle de langage derrière l'assistant, et les proxys
 
 ---
 
-Choisissez le fournisseur sur la page des paramètres. Cela remplit l'URL de base, l'authentification et la version d'API, qui restent toutes modifiables. Les champs vides reprennent les valeurs par défaut du fournisseur.
+Choisissez le fournisseur dans l'onglet **Fournisseur du modèle** de la page des paramètres. Cela remplit l'URL de base, l'authentification et la version d'API, qui restent toutes modifiables. Les champs vides reprennent les valeurs par défaut du fournisseur.
 
 | Fournisseur | Protocole | URL de base (par défaut) | Clé envoyée comme |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Pour les serveurs locaux et les proxys qui n'ont besoin d'aucune clé, une URL d
 La clé vient d'un identifiant, elle est donc stockée et renouvelée comme tout autre secret :
 
 * Créez un identifiant de type **api** sous **Paramètres > Connexions > Identifiants** (voir [Identifiants](../credentials.html)), avec la clé comme mot de passe. Il peut aussi lire la clé depuis un [coffre de secrets](../secret-stores/).
-* Choisissez-le dans le champ **Identifiant** des paramètres du chat. La clé est lue à chaque message, un mot de passe modifié s'applique donc au message suivant.
+* Choisissez-le dans le champ **Identifiant**, dans l'onglet **Identifiants** des paramètres du chat. La clé est lue à chaque message, un mot de passe modifié s'applique donc au message suivant.
 
-Une clé enregistrée sur la page des paramètres avant l'existence des identifiants continue de fonctionner tant qu'aucun identifiant n'est choisi. Le [seed de configuration](../seed/) définit la clé lui-même, sous `api_key`.
+Une clé enregistrée sur la page des paramètres avant l'existence des identifiants continue de fonctionner tant qu'aucun identifiant n'est choisi. Le [seed de configuration](../seed/) définit la clé elle-même, sous `api_key`, ou nomme un `credential` depuis la 7.8.0.
 
 ---
 
@@ -66,4 +66,4 @@ Un proxy ou une passerelle devant le modèle peut avoir besoin de ces paramètre
 
 Le chat utilise du HTTPS sortant simple depuis le conteneur du contrôleur. Derrière un proxy de sortie d'entreprise, définissez `HTTPS_PROXY` **et** `NODE_USE_ENV_PROXY=1` ; sans le second, le client HTTP intégré de Node ignore `HTTPS_PROXY`. Un fournisseur avec un certificat émis par une CA interne exige que Node fasse confiance à cette CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Avec `NODE_USE_ENV_PROXY=1`, un modèle ou un proxy à l'intérieur du réseau doit être listé dans `NO_PROXY`, sinon l'appel part vers le proxy de sortie, qui ne peut pas l'atteindre.
 
-Un test de connexion qui échoue nomme l'hôte et la raison (DNS, connexion refusée ou certificat non approuvé).
+**Tester la connexion** sur la page des paramètres envoie un court message au fournisseur avec ce qui est sur la page. Un test échoué nomme l'hôte et la raison (DNS, connexion refusée ou certificat non approuvé).

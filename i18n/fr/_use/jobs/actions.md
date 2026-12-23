@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Actions sur les jobs
-parent: Jobs
-nav_order: 3
-translated_from: 9af2a630e7e7337e03fdbe76d13cebb933abc905
+title: "Actions sur les jobs"
+parent: "Jobs"
+nav_order: 4
+translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
 ---
 
 # Actions sur les jobs
@@ -19,7 +19,7 @@ Lancer, arrêter, relancer, approuver ou rejeter, et supprimer un job
 
 ## Lancer un job
 
-Chaque job part d'un formulaire. Ouvrez-le depuis la page **Formulaires**, remplissez les champs et cliquez sur **Soumettre** :
+Chaque job part d'un formulaire. Ouvrez-le depuis la page **Formulaires**, remplissez les champs et cliquez sur **Soumettre** (pas à pas dans [Lancer un formulaire](../launching-a-form.html)) :
 
 1. Le formulaire est validé dans le navigateur, et les valeurs des champs sont envoyées au serveur.
 2. Le serveur crée le job et renvoie son numéro ; les actions [`onSubmit`](../forms/job-status-action.html) du formulaire s'exécutent.
@@ -37,7 +37,7 @@ La barre au-dessus des champs propose quelques outils, chacun affiché uniquemen
 
 | Bouton | Ce qu'il fait | Option de rôle |
 |---|---|---|
-| **Afficher les variables supplémentaires** | Affiche un aperçu des extravars que recevra le job, au fur et à mesure que vous remplissez les champs | `showExtraVars` |
+| **Afficher les variables supplémentaires** | Affiche un aperçu des extravars que recevra le job, au fur et à mesure que vous remplissez les champs | `showExtravars` |
 | **Verbeux** | Exécute le job en mode verbeux | `allowVerboseMode` |
 | **Charger depuis le stockage** | Remplit les champs à partir d'un [job enregistré](stored-jobs.html) | `allowStoredJobs` |
 | **Recharger ce formulaire** | Recharge le formulaire, avec ses valeurs par défaut | aucune |
@@ -95,12 +95,12 @@ Un formulaire peut aussi démarrer un job sans que personne ne clique sur **Soum
 
 ## Arrêter un job
 
-**Arrêter** dans le menu de la ligne (⋮) de la liste, ou **Arrêter le job** sur la page du job, arrête un job au statut `running`. Après votre confirmation, AnsibleForms marque le job pour l'arrêt :
+**Interrompre** dans le menu de la ligne (⋮) de la liste, ou **Interrompre le job** sur la page du job, arrête un job au statut `running` ou `paused`. Après votre confirmation, AnsibleForms marque le job pour l'interruption :
 
-* **`ansible`** : le [Runner](../rte/runner/) arrête le conteneur du job, le runner Node le processus du playbook avec ses forks, et le job se termine en `aborted` (`Playbook was aborted by the operator`). Un job qui attend encore un runner est arrêté avant de démarrer.
+* **Un playbook** : le [runner AnsibleForms](../rte/runner/) arrête le conteneur du job, le runner Node le processus du playbook avec ses forks, et le job se termine en `aborted` (`Playbook was aborted by the operator`). Un job qui attend encore un runner est interrompu avant de démarrer.
 * **Un job de template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins) : AnsibleForms demande au runner d'annuler ou d'arrêter le job, et le job se termine en `aborted`. Quand le runner refuse, la sortie affiche `Abort request denied`, suivi de `reverting abort request`, et le job continue de s'exécuter. Un build Jenkins encore en file d'attente en est retiré.
 * **`workflow`** : les jobs des nœuds en cours sont arrêtés et plus rien ne démarre (voir [Exécuter un workflow](../workflows/running.html#abort)).
-* **`multistep`** : les étapes qui n'ont pas encore démarré sont ignorées (`skipping: [Abort is requested]`), et le job principal se termine en `aborted`. Une étape déjà en cours est un job à part entière : ouvrez-la et arrêtez-la pour l'arrêter elle aussi.
+* **`multistep`** : l'étape en cours est interrompue aussi, les étapes qui n'ont pas encore commencé sont ignorées (`skipping: [Abort is requested]`), et le job principal se termine en `aborted`.
 
 Vous pouvez arrêter vos propres jobs ; un admin, ou depuis la 7.3.0 un utilisateur dont le rôle définit `manageAllJobs`, peut arrêter n'importe quel job. `showAllJobLogs` permet à un utilisateur de voir les jobs des autres utilisateurs, pas de les arrêter.
 
@@ -108,7 +108,7 @@ Vous pouvez arrêter vos propres jobs ; un admin, ou depuis la 7.3.0 un utilisat
 
 ## Relancer un job
 
-**Relancer** dans le menu de la ligne (⋮) de la liste, ou **Relancer le job** sur la page du job, démarre un nouveau job à partir d'un job terminé. C'est proposé sur tout job qui n'est ni `running` ni en attente d'approbation, aux utilisateurs dont le rôle définit l'option de rôle `allowJobRelaunch`. Sur la page du job, **Relancer le job** est un bouton simple, ou un bouton divisé avec un caret, comme le **Soumettre** du formulaire, quand le job offre un second choix : [sur ses hôtes en échec](#relaunch-on-the-failed-hosts) ou [depuis son nœud en échec](#relaunch-from-the-failed-node). Sa partie principale est toujours la relance complète, et le menu de la ligne de la liste ne propose que la relance complète.
+**Relancer** dans le menu de la ligne (⋮) de la liste, ou **Relancer le job** sur la page du job, démarre un nouveau job à partir d'un job terminé. C'est proposé sur tout job qui n'est ni `running`, ni `paused`, ni en attente d'approbation, aux utilisateurs dont le rôle définit l'option de rôle `allowJobRelaunch`. Sur la page du job, **Relancer le job** est un bouton simple, ou un bouton divisé avec un caret, comme le **Soumettre** du formulaire, quand le job offre un second choix : [sur ses hôtes en échec](#relaunch-on-the-failed-hosts) ou [depuis son nœud en échec](#relaunch-from-the-failed-node). Sa partie principale est toujours la relance complète, et le menu de la ligne de la liste ne propose que la relance complète.
 
 La boîte de dialogue propose :
 
@@ -116,7 +116,9 @@ La boîte de dialogue propose :
 * **Mode verbeux** : relance en mode verbeux ; affiché avec l'option de rôle `allowVerboseMode`.
 * **Modifier les valeurs avant de relancer**, puis **Modifier et relancer** : ouvre le formulaire pré-rempli avec les valeurs du job, pour que vous puissiez les changer avant de soumettre.
 
-Une relance exige aussi que le formulaire l'autorise (`allowRelaunch`, true par défaut) et que le job soit **le vôtre**, sauf si vous êtes admin ou, depuis la 7.3.0, disposez de `manageAllJobs` ; `showAllJobLogs`, qui permettait de relancer n'importe quel job jusqu'à la 7.2, ne le permet plus. La façon dont une relance est vérifiée au regard des règles du formulaire, et pourquoi un formulaire avec un champ mot de passe peut la refuser, est décrite dans [Relancer](../launch-validation/relaunching.html).
+La construction d'un environnement d'exécution se relance uniquement depuis la page de son job, et demande à la place l'option de rôle `allowRteBuild`.
+
+Une relance exige aussi que le formulaire l'autorise (`allowRelaunch`, true par défaut) et que le job soit **le vôtre**, sauf si vous êtes admin ou, depuis la 7.3.0, disposez de `manageAllJobs` ; `showAllJobLogs`, qui permettait de relancer n'importe quel job jusqu'à la 7.2, ne le permet plus. Depuis la 7.12.0, le bouton est grisé quand le formulaire ne l'autorise pas, n'existe plus ou ne vous est pas accessible, et l'indique au survol. La façon dont une relance est vérifiée au regard des règles du formulaire, et pourquoi un formulaire avec un champ mot de passe peut la refuser, est décrite dans [Relancer](../launch-validation/relaunching.html).
 
 ### Relancer sur les hôtes en échec
 
@@ -136,7 +138,7 @@ La réexécution est un nouveau job avec les mêmes valeurs que le job dont elle
 * **Hôtes** : les hôtes en échec seulement, dans la limite du job lui-même ; une réexécution d'une réexécution reste dans les hôtes de la précédente.
 * **Contrôles** : la même approbation, la même validation au lancement et les mêmes permissions que la relance complète.
 * **Boîte de dialogue** : elle liste les hôtes avant que vous confirmiez, sans **Modifier les valeurs avant de relancer**.
-* **Page du job** : **relance de #N**, avec *hôtes en échec* à côté, renvoie au job ; le fait **hôtes** d'un playbook liste les hôtes.
+* **Page du job** : **relance de** renvoie au job, **relancé depuis** indique **hôtes en échec**, et **hôtes relancés** les compte ; survolez-le pour lire leurs noms.
 * **Sortie** : elle commence par une ligne comme `ok: [Re-run of job 42 on its 2 failed host(s): web07, web19]`.
 
 Un hôte en échec dont Ansible lirait le nom comme un motif, avec un `*`, un `~` ou un `[` par exemple, est laissé hors de la réexécution, et la sortie le dit dans une ligne `[WARNING]`. Sur un runner AnsibleForms, les hôtes parviennent à `ansible-playbook` sous forme de fichier de limite, un hôte par ligne, de sorte qu'un nom d'hôte avec une virgule ou un deux-points reste un seul hôte.
@@ -152,16 +154,16 @@ Le caret de **Relancer le job** propose alors **Depuis le premier nœud**, la re
 | Un [workflow](../workflows/) AnsibleForms | Les nœuds réussis sont repris, et l'exécution commence au(x) nœud(s) en échec |
 | Un job de workflow Ascender | La relance des nœuds en échec d'Ascender lui-même, sur le runner où le job s'est exécuté |
 | Un job de workflow AWX ou AAP | Non proposé : la relance complète seulement |
-| Un job [multistep](../forms/multistep.html) (déprécié) | Non proposé : la relance complète seulement |
+| Un job [multistep](../forms/multistep.html) (obsolète) | Non proposé : la relance complète seulement |
 
-Le nouveau job passe par la même approbation, la même validation au lancement et les mêmes permissions que la relance complète, et sa page affiche **relance de #N** avec *nœud en échec* à côté. Quand un workflow AnsibleForms le propose, et ce qui est repris, est décrit dans [Exécuter un workflow](../workflows/running.html#relaunch-from-the-failed-node).
+Le nouveau job passe par la même approbation, la même validation au lancement et les mêmes permissions que la relance complète, et sa page affiche le job d'origine sous **relance de**, **Nœud en échec** sous **relancé depuis**, et ses **nœuds en attente**. Quand un workflow AnsibleForms le propose, et ce qui est repris, est décrit dans [Exécuter un workflow](../workflows/running.html#relaunch-from-the-failed-node).
 
 ### Relancer avec des données pré-remplies
 
 **Modifier et relancer** ouvre le formulaire avec le paramètre d'URL `prefillJobId`, que vous pouvez aussi utiliser dans un lien à vous :
 
 ```text
-https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
+https://af.example.com/form/new-virtual-machine?prefillJobId=61
 ```
 
 Le formulaire charge les valeurs de champ stockées avec le job `61` et affiche `Formulaire prérempli avec les données du job précédent #61`. Le soumettre démarre un nouveau job, vérifié comme tout autre lancement. Le pré-remplissage suit les mêmes règles qu'une relance :
@@ -187,14 +189,16 @@ No saved form data found for job <id>. This job may have been created before the
 
 ## Approuver ou rejeter un job
 
-Un job avec un [point d'approbation](../forms/approval.html) s'arrête au statut `approve` et attend. Il est listé sur la page Jobs de ses approbateurs, les utilisateurs qui ont l'un des rôles de l'approbation, pour qu'ils puissent le trouver ; depuis la 7.3.0, les autres utilisateurs ne le voient plus. **Examiner l'approbation** est proposé aux admins et aux utilisateurs qui ont l'un des rôles de l'approbation : un clic sur la ligne du job, **Examiner l'approbation** dans le menu de la ligne, ou le bouton **Examiner l'approbation** sur la page du job. La boîte de dialogue affiche le message de l'approbation, avec les valeurs du job insérées (ou une ligne générique s'il n'y en a pas), ainsi que le formulaire, l'id du job, qui l'a lancé et quand, avec un lien vers le job ; **Rejeter** et **Approuver** y répondent :
+Un job avec un [point d'approbation](../forms/approval.html) s'arrête au statut `approve` et attend. Depuis la 7.3.0, seuls la personne qui l'a lancé, ses approbateurs et les utilisateurs qui peuvent voir tous les jobs l'ont dans leur liste.
 
-* **Approuver** : le job continue et son statut repasse à `running`.
-* **Rejeter** : le job se termine en `rejected`, et sa sortie enregistre `rejected by <username>`.
+**Examiner l'approbation** permet d'y répondre : cliquez sur la ligne du job, utilisez le menu de sa ligne, ou le bouton sur la page du job. C'est proposé aux admins et aux approbateurs du job : les rôles que nomme l'approbation et, depuis la 7.12.0, ses groupes, ses utilisateurs et leurs [délégués](../profile/approvals/delegating.html). La boîte de dialogue affiche le message de l'approbation complété avec les valeurs du job, le formulaire, l'id du job, qui l'a lancé et quand, et, le cas échéant, les approbations déjà données et son expiration.
+
+* **Approuver** : le job continue et son statut redevient `running`, sauf s'il a encore besoin d'autres approbateurs ou a une étape suivante.
+* **Rejeter** : le job se termine en `rejected`, et sa sortie enregistre `rejected by <username>`. Dans un [workflow](../workflows/running.html#approvals), seul le nœud d'approbation échoue, et le workflow continue.
+
+Depuis la 7.12.0, vous pouvez ajouter un commentaire, et répondre depuis Slack ou depuis un message dans Teams, Telegram ou votre messagerie : voir [Répondre à une approbation](../profile/approvals/answering.html), qui dit aussi qui ne peut pas approuver son propre job.
 
 Un job en attente d'approbation ne peut être ni relancé ni supprimé depuis la page Jobs ; approuvez-le ou rejetez-le d'abord.
-
-Depuis la 7.3.0, l'utilisateur qui a lancé un job ne peut pas l'approuver : une deuxième personne l'examine donc toujours, mais il peut toujours le rejeter pour le retirer. Un admin peut toujours approuver, y compris ses propres jobs. Un formulaire dont le point d'approbation définit [`allowSelf: true`](../forms/approval.html#approving-your-own-job) permet aussi à celui qui l'a lancé d'approuver son propre job.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Un altro datacenter
-parent: Runner AnsibleForms
+title: "Un altro datacenter"
+parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # Un runner in un altro datacenter
@@ -56,11 +56,11 @@ Raccogli queste informazioni:
 | Il certificato del controller | Firmato da una CA pubblica, da una CA privata (ti serve il suo certificato, passaggio 5), o autofirmato |
 | Un proxy | L'`HTTPS_PROXY` che questo datacenter usa per raggiungere il datacenter 1, se c'è |
 | Il nome del runner | Il suo nome in **Connessioni > Runner**, che i moduli indicano con `runner:`, come `rte-dc2`: lettere, cifre e `_ . : @ -` |
-| Un join token | Facoltativo: un [join token](../runners/list.html#join-tokens) (`afj_...`) approva subito il runner. Senza, lo approva un admin (passaggio 8) |
+| Un token di adesione | Facoltativo: un [token di adesione](../runners/list.html#join-tokens) (`afj_...`) approva subito il runner. Senza, lo approva un admin (passaggio 8) |
 | L'accesso ssh | Una credenziale SSH in **Connessioni > Credenziali** con la chiave con cui i playbook accedono (passaggio 3) |
-| Le immagini | Da dove le prende questo host: `ghcr.io`, un tuo registry, o file portati qui (passaggio 4) |
+| Le immagini | Da dove le prende questo host: `ghcr.io`, un tuo registro, o file portati qui (passaggio 4) |
 
-Usa un controller alla 7.9.0 o successiva: da quella versione sceglie l'immagine di ogni job (vedi [Un'immagine per job](job-image.html)). Per creare un join token per questo solo runner, un admin chiama l'API una volta (vedi [Join token](../runners/list.html#join-tokens)):
+Usa un controller alla 7.9.0 o successiva: da quella versione sceglie l'immagine di ogni job (vedi [Un'immagine per job](job-image.html)). Per creare un token di adesione per questo solo runner, un admin chiama l'API una volta (vedi [Token di adesione](../runners/list.html#join-tokens)):
 
 ```bash
 curl -X POST https://forms.example.com/api/v2/runner/jointoken \
@@ -78,7 +78,7 @@ Il runner avvia un container per ogni job tramite il socket del motore, quindi l
 |---|---|
 | Linux su **x86_64** (amd64) o **aarch64** (arm64) | L'immagine del runner e le immagini EE sono pubblicate per entrambe |
 | 2 CPU e 4 GB di memoria, o di più | Fino a [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) job (10) girano insieme, ognuno un container con i suoi fork: dimensionalo per quelli |
-| 20 GB di disco libero | L'immagine `-rte-full` occupa circa 3,3 GB, più una nuova durante gli aggiornamenti, i file dei job che il controller invia e i container dei job |
+| 20 GB di disco libero | L'immagine `-rte-full` occupa circa 3.3 GB, più una nuova durante gli aggiornamenti, i file dei job che il controller invia e i container dei job |
 | Docker, o Podman con il suo socket | Il runner avvia tramite esso i container dei job |
 | L'ora impostata via NTP | Gli orari dei job vengono confrontati con quelli del controller |
 
@@ -115,7 +115,7 @@ Il runner e i suoi job aprono da soli ogni connessione. Nulla raggiunge l'host d
 |---|---|---|---|
 | Il container del runner | Il controller, in `CONTROLLER_URL` (tramite `HTTPS_PROXY` se impostato) | La porta del controller, `443` dietro la maggior parte dei proxy | Il socket su cui passano i job, i loro file e il loro output |
 | I container dei job, tramite l'host | Gli host gestiti del datacenter 2 | ssh (`22`), WinRM, le loro API | I playbook girano da qui |
-| Docker o Podman sull'host | `ghcr.io`, o il tuo registry | `443` | Per scaricare le immagini, a meno che non arrivino da un file (passaggio 4) |
+| Docker o Podman sull'host | `ghcr.io`, o il tuo registro | `443` | Per scaricare le immagini, a meno che non arrivino da un file (passaggio 4) |
 
 Non aprire nessuna porta in entrata per il runner. La sua `PORT` (`8000`) serve solo `/live` e `/ready`, per le probe su questo host. I pull sono del motore, non del runner: un proxy per essi si imposta su Docker o Podman, non nelle impostazioni del runner.
 
@@ -198,17 +198,17 @@ docker save ghcr.io/ansibleforms/ansibleforms-rte-runner:7 \
 docker load < af-runner-7.tar.gz
 ```
 
-Carica anche ogni immagine che indicano i moduli del datacenter 2: l'`rte-core` di un modulo è `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, e un job la cui immagine manca all'host fallisce quando il motore non riesce a scaricarla. Oppure carica le immagini una volta nel tuo registry con `docker tag` e `docker push`, e usa quei nomi nei passaggi successivi.
+Carica anche ogni immagine che indicano i moduli del datacenter 2: l'`rte-core` di un modulo è `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, e un job la cui immagine manca all'host fallisce quando il motore non riesce a scaricarla. Oppure carica le immagini una volta nel tuo registro con `docker tag` e `docker push`, e usa quei nomi nei passaggi successivi.
 
 ### Opzione B: il tuo ambiente di esecuzione
 {: .no_toc }
 
-Quando i playbook del datacenter 2 hanno bisogno di collection o librerie python che mancano alle immagini pubblicate (quelle VMware per il vCenter di questo datacenter, per esempio), costruisci un ambiente di esecuzione e caricalo in un registry che questo host raggiunge. Ci sono due modi:
+Quando i playbook del datacenter 2 hanno bisogno di collection o librerie python che mancano alle immagini pubblicate (quelle VMware per il vCenter di questo datacenter, per esempio), costruisci un ambiente di esecuzione e caricalo in un registro che questo host raggiunge. Ci sono due modi:
 
 | Modo | Come | Come lo riceve un job |
 |---|---|---|
-| Nel Designer | Descrivilo in **Ambienti di esecuzione**; un [builder](builder.html) lo costruisce e lo carica in un [registry](../registries.html) | Un modulo lo indica con `executionEnvironment`, o lo fa l'**Immagine predefinita** della pagina del runner. Il runner lo scarica con l'accesso del registry, inviato sigillato con il job |
-| Un Dockerfile | Costruisci su `ansibleforms-rte-core:7`, come qui sotto, e caricalo nel tuo registry | Il suo nome come `RTE_IMAGE` (passaggio 5), per ogni job di questo runner il cui modulo non indica un'immagine |
+| Nel Designer | Descrivilo in **Ambienti di esecuzione**; un [builder](builder.html) lo costruisce e lo carica in un [registro](../registries.html) | Un modulo lo indica con `executionEnvironment`, o lo fa l'**Immagine predefinita** della pagina del runner. Il runner lo scarica con l'accesso del registro, inviato sigillato con il job |
+| Un Dockerfile | Costruisci su `ansibleforms-rte-core:7`, come qui sotto, e caricalo nel tuo registro | Il suo nome come `RTE_IMAGE` (passaggio 5), per ogni job di questo runner il cui modulo non indica un'immagine |
 
 Un Dockerfile con le collection e le librerie python di questo datacenter:
 
@@ -224,7 +224,7 @@ docker build --pull -t registry.dc2.example.com/af/rte-dc2:7 /opt/af-rte/build
 docker push registry.dc2.example.com/af/rte-dc2:7
 ```
 
-Il runner scarica `RTE_IMAGE` senza un accesso proprio: da un registry privato, esegui `docker login` e `docker pull` su questo host una volta, e di nuovo dopo ogni ricostruzione. Offline, usa `docker save` e `docker load` come nell'opzione A. Vedi [Nel Designer](designer.html) e [Immagini private](job-image.html#private-images) per il resto.
+Il runner scarica `RTE_IMAGE` senza un accesso proprio: da un registro privato, esegui `docker login` e `docker pull` su questo host una volta, e di nuovo dopo ogni ricostruzione. Offline, usa `docker save` e `docker load` come nell'opzione A. Vedi [Nel Designer](designer.html) e [Immagini private](job-image.html#private-images) per il resto.
 
 ---
 
@@ -260,7 +260,7 @@ sudo chmod 600 /opt/af-rte/runner.env
 | `CONTROLLER_URL` | L'indirizzo del controller, `http://` o `https://`, con il suo percorso di base se c'è |
 | `RTE_NAME` | Il nome del suo runner. Se non è impostata: `rte-<hostname>-<port>`, che cambia con il container |
 | `RTE_TOKEN` | Il suo token, di almeno 16 caratteri. Conservalo: d'ora in poi il runner accede con esso |
-| `RTE_JOIN_TOKEN` | Facoltativa: un join token, usato solo finché il suo runner non esiste ancora o attende l'approvazione |
+| `RTE_JOIN_TOKEN` | Facoltativa: un token di adesione, usato solo finché il suo runner non esiste ancora o attende l'approvazione |
 | `RTE_IMAGE` | L'immagine di un job il cui modulo e la cui pagina del runner non ne indicano una. Se non è impostata: `ghcr.io/ansibleforms/ansibleforms-rte-core:7` |
 | `RTE_IMAGES_ALLOWED` | I modelli delle immagini che un job può indicare, separati da virgole. Vuota: qualsiasi immagine invii il controller |
 | `RTE_JOB_MOUNTS` | Cartelle che riceve ogni job, `runner path:job path`, in sola lettura salvo `:rw`. Il runner trova la cartella dell'host dietro il suo percorso |
@@ -346,7 +346,7 @@ notice: Runner 'rte-dc2': dialing the controller at wss://forms.example.com/api/
 notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 ```
 
-Senza un join token, un'altra riga dice che è in attesa, con l'impronta del suo token. Annota quell'impronta: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
+Senza un token di adesione, un'altra riga dice che è in attesa, con l'impronta del suo token. Annota quell'impronta: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
 
 `/ready` risponde `503` con `not connected to the controller` finché il socket non è aperto. L'healthcheck dice solo che il processo è in ascolto.
 
@@ -354,9 +354,9 @@ Senza un join token, un'altra riga dice che è in attesa, con l'impronta del suo
 
 ## 8. Approvarlo
 
-Senza un join token, il runner ha chiesto di unirsi: **Connessioni > Runner** mostra un avviso arancione sopra la lista, **1 Runner attende l'approvazione**. Aprilo, verifica che l'**Impronta** sia quella del log del runner e che **Modalità** dica In uscita, poi fai clic su **Approva** (vedi [Approvare un runner](../runners/list.html#approving-a-runner)). Una richiesta che nessuno gestisce entro 24 ore viene rimossa, e il runner chiede di nuovo la prossima volta che contatta il controller.
+Senza un token di adesione, il runner ha chiesto di unirsi: **Connessioni > Runner** mostra un avviso arancione sopra la lista, **1 Runner attende l'approvazione**. Aprilo, verifica che l'**Impronta** sia quella del log del runner e che **Modalità** dica In uscita, poi fai clic su **Approva** (vedi [Approvare un runner](../runners/list.html#approving-a-runner)). Una richiesta che nessuno gestisce entro 24 ore viene rimossa, e il runner chiede di nuovo la prossima volta che contatta il controller.
 
-Con un join token, il runner viene approvato subito e la sua descrizione indica il join token. In entrambi i casi il controller conserva il token del runner in una nuova credenziale AnsibleForms, `rte-dc2-rte`, e da quel momento il runner accede con il proprio `RTE_TOKEN`: `RTE_JOIN_TOKEN` non viene più usato, e puoi rimuoverlo da `runner.env`.
+Con un token di adesione, il runner viene approvato subito e la sua descrizione indica il token di adesione. In entrambi i casi il controller conserva il token del runner in una nuova credenziale AnsibleForms, `rte-dc2-rte`, e da quel momento il runner accede con il proprio `RTE_TOKEN`: `RTE_JOIN_TOKEN` non viene più usato, e puoi rimuoverlo da `runner.env`.
 
 ---
 
@@ -365,9 +365,9 @@ Con un join token, il runner viene approvato subito e la sua descrizione indica 
 La voce del runner in **Connessioni > Runner** mostra se è connesso e in quali immagini girano i suoi job:
 
 1. **Connessioni > Runner** elenca il runner `rte-dc2`, tipo AnsibleForms. Attiva **Colonne > Connessione** per vedere **Connesso** nella lista
-2. Aprilo. La sua scheda **Impostazioni** mostra **Modalità** In uscita e il badge **Connessione** **Connesso**; al passaggio del puntatore indica il nodo del controller che detiene il socket, la versione del runner e quanti dei suoi job sono in esecuzione
-3. Nella stessa scheda, **Immagine predefinita** resta **La sua immagine (RTE_IMAGE)**, o indica un'altra immagine per i job di questo runner
-4. Fai clic su **Testa connessione**: dice **La connessione al runner è OK**. Non chiama nulla: legge quale nodo del controller detiene il socket del runner (`runner_leases`) e verifica il contratto che il runner ha parlato quando si è connesso
+2. Aprilo. La sua scheda **Dettagli** mostra **Modalità** In uscita e il badge **Connessione** **Connesso**; al passaggio del puntatore indica il nodo del controller che detiene il socket, la versione del runner e quanti dei suoi job sono in esecuzione
+3. Nella sua scheda **Impostazioni**, **Immagine predefinita** resta **La sua immagine (RTE_IMAGE)**, o indica un'altra immagine per i job di questo runner
+4. Fai clic su **Testa connessione**: dice **La connessione al runner è OK**, con la release del runner e il nodo del controller. Non chiama nulla: legge quale nodo del controller detiene il socket del runner (`runner_leases`) e verifica il contratto che il runner ha parlato quando si è connesso
 5. Dagli una descrizione, come *Datacenter 2*
 6. Lascia **Predefinito** sul runner del datacenter 1, a meno che ogni modulo di playbook senza `runner:` non debba girare nel datacenter 2
 
@@ -419,7 +419,7 @@ runner: rte-dc2
 executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
-Vedi [Runner](../runners.html) per il runner predefinito e gli altri tipi di runner.
+Vedi [runner](../runners.html) per il runner predefinito e gli altri tipi di runner.
 
 ---
 
@@ -437,15 +437,15 @@ Il runner scrive in `docker logs` da `notice` in su, compresa una connessione fa
 | `cannot reach the controller at wss://...: the controller's certificate is not trusted ...` | `docker logs` | Indica la CA privata con `NODE_EXTRA_CA_CERTS` (passaggio 5) |
 | `no runner socket at this address (HTTP 404 ...)`, o `the socket was not let through (HTTP 400 ...)` | `docker logs` | Un reverse proxy non fa passare il WebSocket su `/api/v2/rte/socket`, o ad `CONTROLLER_URL` manca il percorso di base del controller |
 | `the proxy wants credentials (HTTP 407 ...)` | `docker logs` | Indicale in `HTTPS_PROXY`: `http://user:password@proxy:port` |
-| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Esiste un runner `rte-dc2` con un altro token: dai al runner quel token (la password della sua credenziale), o elimina il runner così che chieda di unirsi. Oppure il join token è sconosciuto, revocato, scaduto o esaurito: creane uno nuovo, o rimuovi `RTE_JOIN_TOKEN` e approva il runner (passaggio 8) |
-| `the controller refused this runner (HTTP 409: ...)` | `docker logs` | Il runner `rte-dc2` esiste ed è approvato, e un join token non può dargli un nuovo token: usa il token della sua credenziale, o fallo cambiare a un admin |
+| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Esiste un runner `rte-dc2` con un altro token: dai al runner quel token (la password della sua credenziale), o elimina il runner così che chieda di unirsi. Oppure il token di adesione è sconosciuto, revocato, scaduto o esaurito: creane uno nuovo, o rimuovi `RTE_JOIN_TOKEN` e approva il runner (passaggio 8) |
+| `the controller refused this runner (HTTP 409: ...)` | `docker logs` | Il runner `rte-dc2` esiste ed è approvato, e un token di adesione non può dargli un nuovo token: usa il token della sua credenziale, o fallo cambiare a un admin |
 | `the controller refused this runner (4401): dialing again in 10 minute(s), or restart it once an admin acted` | `docker logs` | Segue un rifiuto. Correggine la causa, poi `docker restart af-runner-dc2` invece di aspettare |
 | `waiting for an admin to approve it in Connections > Runners` | `docker logs` | Approvalo (passaggio 8). È connesso, ma fino ad allora non riceve job |
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | Il controller e il runner eseguono versioni con un altro [contratto](images.html#the-contract): aggiorna il runner alla versione del controller (vedi Aggiornarlo) |
 | **Non connesso**, o **Testa connessione** dice *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | Il controller | Nessun nodo del controller detiene il suo socket: il runner è fermo, o non riesce a raggiungere il controller. Leggi i suoi `docker logs` |
 | Un job attende, poi fallisce con *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* | L'output del job | Il runner non era connesso mentre il job attendeva |
 | `[ERROR]: the job's container could not start: ... permission denied` | L'output del job | Il runner non riesce ad aprire il socket del motore: dagli il gruppo del socket (`DOCKER_GID`, passaggio 6) |
-| `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | L'output del job | Il motore non raggiunge il registry: carica l'immagine sull'host (passaggio 4), imposta il proxy del motore, o accedi al registry |
+| `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | L'output del job | Il motore non raggiunge il registro: carica l'immagine sull'host (passaggio 4), imposta il proxy del motore, o accedi al registro |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | L'output del job | Aggiungi un modello per quell'immagine a `RTE_IMAGES_ALLOWED`, o indica un'immagine che consente |
 | `[ERROR]: Failed to get ansible credentials` | L'output del job | Gli `ansibleCredentials` del modulo indicano una credenziale che non esiste, o che l'utente non può usare |
 | `UNREACHABLE` per gli host gestiti | L'output del job | ssh da questo host: la chiave della credenziale sugli host, `known_hosts` in `data/ssh` (passaggio 3), il firewall verso gli host |

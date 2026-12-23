@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Relancer
-parent: Validation au lancement
+title: "Relancer"
+parent: "Validation au lancement"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # Relancer
@@ -33,6 +33,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
   -d '{ "values": { "vm_size": "large" } }'
 ```
+
+Depuis la 7.4.0, un [assistant](../forms/wizard.html) prend ses modifications par étape, par exemple `{ "values": { "network": { "vlan": "120" } } }`. Une étape qui avait été passée et qui reçoit des modifications n'est plus passée.
 
 ---
 

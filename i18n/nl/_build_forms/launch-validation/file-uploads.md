@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Bestandsuploads
-parent: Launch-validatie
+title: "Bestandsuploads"
+parent: "Launch-validatie"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # Bestandsuploads
@@ -27,6 +27,8 @@ Een bestand wordt geüpload voordat het formulier wordt gestart, in twee stappen
 
 1. De browser uploadt het bestand met `POST /api/v2/job/upload`. De server slaat het op in `UPLOAD_PATH`.
 2. Het startverzoek beschrijft die upload in zijn deel `files`.
+
+De upload vereist de [rolinstelling](../repositories/role-options.html) `allowFileUploads`, die aan is tenzij een rol haar uitschakelt.
 
 Launch-validatie controleert daarna de beschrijving tegen de schijf:
 

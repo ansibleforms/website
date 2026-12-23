@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ansible-formulieren
+title: "Ansible"
 parent: "Formuliertypen"
-nav_order: 2
-translated_from: d0007470982977b708bc28f316637d91b1cf09dd
+nav_order: 1
+translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
 ---
 
 # Ansible-formulieren
@@ -55,14 +55,16 @@ Sinds 7.9.0 mag een ansible-formulier met `executionEnvironment` (**Uitvoeringso
 ```yaml
 name: Create a volume
 type: ansible
+roles: [default]
 playbook: netapp/create-volume.yml
 runner: zone-a
 executionEnvironment: rte-netapp
+fields: []
 ```
 
-Het vraagt een runner die elke job in een eigen container draait, de [Runner](../rte/runner/) in Go. De [Node-runner](../rte/run.html) draait elke job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, en onder het veld waarschuwt de Designer `Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een uitvoeringsomgeving die nooit is gebouwd, laat de job ook mislukken.
+Het vraagt een runner die elke job in een eigen container draait, de [AnsibleForms-runner](../rte/runner/). De [Node-runner](../rte/run.html) draait elke job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, en onder het veld waarschuwt de Designer `Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een uitvoeringsomgeving die nooit is gebouwd, laat de job ook mislukken.
 
-Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het tabblad Instellingen van [zijn pagina](../runners/runner-page.html#the-settings-tab), anders in de eigen `RTE_IMAGE` van de Runner. De pagina van de job toont het image waarin hij draaide, als **Image**. Een veld met de naam `__executionEnvironment__` stelt het in bij het starten, en een ansible-stap van een [multistep-formulier](multistep.html) mag zijn eigen noemen.
+Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het tabblad Instellingen van [zijn pagina](../runners/runner-page.html#the-settings-tab), anders in de eigen `RTE_IMAGE` van de runner. De pagina van de job toont het image waarin hij draaide, als **Image**. Een veld met de naam `__executionEnvironment__` stelt het in bij het starten, en een ansible-stap van een [multistep-formulier](multistep.html) mag zijn eigen noemen.
 
 ---
 
@@ -92,9 +94,9 @@ Eigenschappen specifiek voor `type: ansible`, naast de [gemeenschappelijke eigen
       <td>
         <span id="ansible_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / verplicht</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -111,9 +113,9 @@ Eigenschappen specifiek voor `type: ansible`, naast de [gemeenschappelijke eigen
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (standaard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

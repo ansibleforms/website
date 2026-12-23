@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Trabajos
-parent: API REST
+title: "Trabajos"
+parent: "API REST"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # Trabajos
@@ -43,6 +43,7 @@ La petición admite estas propiedades:
 | `extravars` | Las variables extra del trabajo. También se acepta `payload` como otro nombre para ella. |
 | `rawFormData` | Los valores de los campos del formulario, tal como los tiene el navegador. La [validación del lanzamiento](../launch-validation/) los comprueba y construye a partir de ellos las extravars. |
 | `credentials` | Credenciales que se pasan al trabajo, por nombre. |
+| `storedJobId` | Desde la 7.7.0, el ID del [trabajo almacenado](../jobs/stored-jobs.html) del que vienen los valores, lo que cuenta como un uso de él. Los propios valores siguen yendo en la petición. |
 | `files` | Las subidas de los campos de archivo del formulario (consulta [Subida de archivos](../launch-validation/file-uploads.html)). |
 
 La respuesta contiene el ID del nuevo trabajo:
@@ -89,6 +90,8 @@ El trabajo contiene su `status`, sus `extravars` (también como `payload`, el mi
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+Desde la 7.10.0 `?output=false` omite la salida, para un script que solo espera el estado.
+
 Su `status` es `running` mientras se ejecuta, `approve` mientras espera una aprobación, y `paused` mientras está [en pausa](#pause-and-resume).
 
 Un trabajo termina con uno de estos:
@@ -97,14 +100,14 @@ Un trabajo termina con uno de estos:
 |---|---|
 | `success` | El trabajo terminó sin errores |
 | `failed` | El trabajo falló |
-| `warning` | Un trabajo de varios pasos terminó, pero por el camino falló un paso que tiene `continue` |
+| `warning` | El playbook terminó pero [requiere atención](../jobs/statuses.html#a-job-that-needs-attention) (desde la 7.8.0, con el motivo en `status_message`), o un trabajo de varios pasos terminó, pero por el camino falló un paso que tiene `continue` |
 | `aborted` | El trabajo se abortó |
 | `rejected` | La aprobación se denegó, así que lo que la esperaba no se ejecutó |
 | `abandoned` | El proceso que seguía el trabajo se detuvo (un reinicio, un contenedor sustituido) y el trabajo se dio por perdido |
 
 Un trabajo que se ejecutaba en un runner cuando se abandonó todavía puede terminar con su resultado real, si ese runner lo acaba al final.
 
-Desde 7.10.0 el trabajo también incluye su pausa, que lee la página del trabajo:
+Desde la 7.10.0 el trabajo también incluye su pausa, que lee la página del trabajo:
 
 | Campo | Significado |
 |---|---|
@@ -128,14 +131,16 @@ Un registro de la lista de trabajos incluye también `paused_at`, `paused_second
 | `records` | Cuántos trabajos, como máximo. El valor predeterminado es [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), y 5000 el máximo salvo que `JOBS_LIST_SIZE` sea mayor. |
 | `user`, `user_type` | Solo los trabajos de este usuario. `user_type` es `local` si se omite (`ldap`, `azuread`, `oidc` para los demás). |
 | `runner` | Solo los trabajos que se ejecutaron en este runner |
+| `stored_job` | Solo los trabajos lanzados desde el trabajo almacenado con este ID (desde la 7.7.0) |
+| `schedule` | Solo los trabajos que inició la programación con este ID (desde la 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Un usuario ve sus propios trabajos y los trabajos que esperan una aprobación que puede dar alguno de sus roles. Un administrador, o un rol con la opción `showAllJobLogs` o `manageAllJobs`, ve todos los trabajos. Un registro contiene el resumen del trabajo (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lee el propio trabajo para obtener sus extravars y su salida.
+Un usuario ve sus propios trabajos y los trabajos que esperan una aprobación que puede dar. Un administrador, o un rol con la opción `showAllJobLogs` o `manageAllJobs`, ve todos los trabajos. Un registro contiene el resumen del trabajo (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lee el propio trabajo para obtener sus extravars y su salida.
 
-`GET /api/v2/job/approvals` responde con un número: cuántos trabajos esperan una aprobación que puede dar el usuario. Desde 7.12.0 `GET /api/v2/job/paused` también responde con un número: cuántos trabajos en pausa ve el usuario en **Trabajos > En pausa**.
+`GET /api/v2/job/approvals` responde con un número: cuántos trabajos esperan una aprobación que el usuario puede dar y sobre la que aún no ha votado. Desde la 7.12.0 `GET /api/v2/job/paused` también responde con un número: cuántos trabajos en pausa ve el usuario en **Trabajos > En pausa**.
 
 ---
 
@@ -149,7 +154,8 @@ Estos endpoints leen más datos de un trabajo:
 | `GET /api/v2/job/{id}/events` | Los eventos estructurados de un trabajo de playbook (desde la 7.3.0, para un playbook en un runner de AnsibleForms de la 7.3.0 o posterior): cada play, tarea, resultado de host y el resumen final, con su `order`, `type`, `play`, `task`, `host`, `duration` y `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Uno de esos eventos con todo su `result`, tal como lo muestra el diálogo **Resultado de la tarea**; `400` si `order` no es un número entero, `404` si el trabajo no tiene ese evento |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un nodo de un trabajo de workflow: `{ "node", "job", "extravars", "artifacts" }`, donde `job` es el ID del propio trabajo del nodo, o `null` si el nodo no se ejecutó. |
-| `GET /api/v2/job/{id}/relaunch-options` | Desde 7.7.0, lo que puede ser un relanzamiento además del completo: `{ "failedHosts", "fromFailedNode" }` (ver abajo); `403` para un usuario que no puede relanzar el trabajo |
+| `GET /api/v2/job/{id}/votes` | Desde la 7.12.0, los votos de las aprobaciones del trabajo, del más antiguo al más reciente: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at` y el `title` de la aprobación |
+| `GET /api/v2/job/{id}/relaunch-options` | Desde la 7.7.0, lo que puede ser un relanzamiento además del completo: `{ "failedHosts", "fromFailedNode" }` (ver abajo); `403` para un usuario que no puede relanzar el trabajo |
 
 ---
 
@@ -163,7 +169,7 @@ Estos endpoints actúan sobre un trabajo existente:
 | `POST /api/v2/job/{id}/pause` | Pausar un trabajo de playbook o de workflow en ejecución tras su paso actual (consulta [Pausar y reanudar](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Reanudar un trabajo en pausa, o retirar una pausa que aún no se ha alcanzado |
 | `POST /api/v2/job/{id}/relaunch` | Relanzar un trabajo, tal como se ejecutó o con cambios (consulta [Relanzar](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Aprobar un trabajo que espera aprobación; tu propio trabajo responde `403`, salvo que su aprobación tenga `allowSelf: true` o seas administrador |
+| `POST /api/v2/job/{id}/approve` | Aprobar un trabajo que espera aprobación (consulta [Aprobar y rechazar](#approve-and-reject)); tu propio trabajo responde `403`, salvo que su aprobación tenga `allowSelf: true` o seas administrador |
 | `POST /api/v2/job/{id}/reject` | Rechazar un trabajo que espera aprobación |
 | `GET /api/v2/job/{id}/download` | Descargar la salida del trabajo |
 | `DELETE /api/v2/job/{id}` | Eliminar un trabajo |
@@ -176,9 +182,26 @@ Abortar, aprobar, rechazar y eliminar responden con un mensaje, y un relanzamien
 
 Añade `?verbose=true` a un relanzamiento para ejecutar el nuevo trabajo en modo detallado, con la opción de rol `allowVerboseMode`. Un trabajo que está en un estado que no admite la acción, por ejemplo abortar un trabajo que ya ha terminado, responde `409`.
 
+### Aprobar y rechazar
+
+Desde la 7.12.0 las dos llamadas aceptan un cuerpo opcional, con un comentario y, para un [delegado](../profile/approvals/delegating.html) de varios usuarios, por quién es el voto:
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+Puede que una aprobación no baste. Mientras el trabajo siga esperando, la respuesta contiene `"waiting": true`:
+
+| La aprobación | La respuesta contiene además |
+|---|---|
+| Necesita más aprobadores | `approvals`, cuántos han aprobado, y `required`, cuántos deben hacerlo |
+| Tiene una etapa siguiente | `stage`, el número de la etapa que empieza, y `stages`, cuántas hay |
+
+Un segundo voto sobre la misma aprobación responde `409`, y un usuario que no es aprobador de la etapa actual recibe `403`.
+
 ### Relanzar parte de un trabajo
 
-Desde 7.7.0 el cuerpo de un relanzamiento puede pedir solo una parte del trabajo, con uno de dos indicadores, nunca ambos:
+Desde la 7.7.0 el cuerpo de un relanzamiento puede pedir solo una parte del trabajo, con uno de dos indicadores, nunca ambos:
 
 | Cuerpo | El trabajo nuevo |
 |---|---|
@@ -203,7 +226,7 @@ Para saber de antemano qué indicador acepta un trabajo, `GET /api/v2/job/{id}/r
 
 ### Pausar y reanudar
 
-Desde 7.10.0 dos llamadas sin cuerpo detienen un trabajo entre dos pasos y lo dejan continuar (consulta [Pausar trabajos](../jobs/pausing.html)):
+Desde la 7.10.0 dos llamadas sin cuerpo detienen un trabajo entre dos pasos y lo dejan continuar (consulta [Pausar trabajos](../jobs/pausing.html)):
 
 ```bash
 curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
@@ -227,4 +250,4 @@ Se rechazan con estas respuestas:
 | `409` en una pausa | El trabajo no puede pausarse, no está en ejecución, o ya se pidió una pausa o un aborto |
 | `409` en una reanudación | El trabajo no está en pausa, o no puede continuar: el mensaje dice por qué, y solo queda abortarlo |
 
-Solo un playbook en un runner de AnsibleForms y un trabajo de workflow propio pueden pausarse. Un trabajo de AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins, un multistep y un workflow anidado en otro responden `409`: abórtalos en su lugar.
+Solo un playbook en un runner de AnsibleForms y un trabajo de workflow propio pueden pausarse. Un trabajo de AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins, un trabajo de varios pasos y un workflow anidado en otro responden `409`: abórtalos en su lugar.

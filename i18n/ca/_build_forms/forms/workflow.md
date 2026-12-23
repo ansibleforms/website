@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formularis de workflow
+title: "Workflow"
 parent: "Tipus de formulari"
 nav_order: 6
-translated_from: 0d3dd9cc2928910d50f82f5171e20d880c6d676b
+translated_from: 823ae4563160fa912c34ce75fdc85b18c929ef3d
 ---
 
 # Formularis de workflow
@@ -59,9 +59,9 @@ Propietats específiques de `type: workflow`, a més de les [propietats comunes 
       <td>
         <span id="workflow_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / obligatori</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">afegit a la versió {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,9 +78,9 @@ Propietats específiques de `type: workflow`, a més de les [propietats comunes 
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (per defecte)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

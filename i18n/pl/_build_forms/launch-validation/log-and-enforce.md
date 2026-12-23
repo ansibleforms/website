@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Log i enforce
-parent: Weryfikacja uruchomienia
+title: "Log i enforce"
+parent: "Weryfikacja uruchomienia"
 nav_order: 2
-translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
+translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 ---
 
 # Log i enforce
@@ -24,14 +24,14 @@ Każde uruchomienie jest sprawdzane, ale dla użytkownika nic się nie zmienia. 
 - uruchomienie **zostałoby odrzucone**, wraz z powodem (tylko nazwy pól i typy reguł, nigdy wartości):
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - extravars wysłane przez klienta **różnią się** od tych, które buduje serwer, wraz z kluczami najwyższego poziomu, które się różnią:
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 

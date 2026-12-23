@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Respostas e erros
-parent: API REST
+title: "Respostas e erros"
+parent: "API REST"
 nav_order: 3
-translated_from: 70457075ade5df9fce61c3eceb61374057042d92
+translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
 ---
 
 # Respostas e erros
@@ -48,12 +48,14 @@ O código de estado indica o que correu mal:
 | `401` | O token falta, está errado ou expirou: inicie sessão ou renove-o |
 | `403` | As funções do utilizador não permitem a chamada (incluindo aprovar a sua própria tarefa, a menos que a sua aprovação defina `allowSelf: true` ou que seja administrador), ou a conta tem primeiro de fazer algo (ver abaixo) |
 | `404` | O objeto não existe |
-| `409` | O pedido está incompleto (um lançamento sem dados), ou o objeto não está num estado que permita a ação |
-| `422` | A [validação do lançamento](../launch-validation/) recusou os valores do formulário; `details` indica porquê |
+| `409` | O pedido está incompleto (um lançamento sem dados), o nome já está ocupado, ou o objeto não está num estado que permita a ação |
+| `422` | A [validação no lançamento](../launch-validation/) recusou os valores do formulário; `details` indica porquê |
 | `429` | Demasiados pedidos aos endpoints de início de sessão e de token, ou demasiados inícios de sessão falhados (consulte [Autenticação](authentication.html)) |
 | `500` | O servidor falhou; o registo do servidor tem o motivo |
 
-Numa tarefa, um `409` significa que está no estado errado para a ação: abortar uma tarefa que não está em execução (ou cujo abortar já foi pedido), relançar uma tarefa que ainda está em execução, ou aprovar ou rejeitar uma tarefa que já não aguarda uma aprovação.
+Numa tarefa, um `409` significa que está no estado errado para a ação: interromper uma tarefa que não está em execução (ou cuja interrupção já foi pedida), relançar uma tarefa que ainda está em execução, aprovar ou rejeitar uma tarefa que já não aguarda uma aprovação, ou votar duas vezes numa.
+
+Um lançamento que falha por outro motivo que não os seus valores, como um formulário que não existe ou que as suas funções não abrem, responde `500` com o motivo em `details`.
 
 ---
 

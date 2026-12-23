@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Proveedores
-parent: Asistente de chat
+title: "Proveedores"
+parent: "Asistente de chat"
 nav_order: 2
-translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
+translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 ---
 
 # Proveedores
@@ -17,7 +17,7 @@ El modelo de lenguaje detrás del asistente, y los proxies
 
 ---
 
-Selecciona el proveedor en la página de ajustes. Esto rellena la URL base, la autenticación y la versión de API, que siguen siendo editables. Los campos vacíos usan los valores predeterminados del proveedor.
+Selecciona el proveedor en la pestaña **Proveedor del modelo** de la página de configuración. Esto rellena la URL base, la autenticación y la versión de API, que siguen siendo editables. Los campos vacíos usan los valores predeterminados del proveedor.
 
 | Proveedor | Protocolo | URL base (predeterminada) | Clave enviada como |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Para servidores locales y proxies que no necesitan clave, basta con una URL base
 La clave viene de una credencial, así que se guarda y se rota como cualquier otro secreto:
 
 * Crea una credencial de tipo **api** en **Configuración > Conexiones > Credenciales** (consulta [Credenciales](../credentials.html)), con la clave como contraseña. También puede leer la clave de un [almacén de secretos](../secret-stores/).
-* Elígela en el campo **Credencial** de los ajustes del chat. La clave se lee en cada mensaje, así que una contraseña cambiada se aplica al siguiente mensaje.
+* Elígela en el campo **Credencial**, en la pestaña **Credenciales** de los ajustes del chat. La clave se lee en cada mensaje, así que una contraseña cambiada se aplica al siguiente mensaje.
 
-Una clave guardada en la página de ajustes antes de que existieran las credenciales sigue funcionando mientras no se elija ninguna credencial. La [semilla de configuración](../seed/) define la propia clave, como `api_key`.
+Una clave guardada en la página de configuración antes de que existieran las credenciales sigue funcionando mientras no se elija ninguna credencial. La [semilla de configuración](../seed/) define la propia clave, como `api_key`, o desde la 7.8.0 nombra una `credential`.
 
 ---
 
@@ -66,4 +66,4 @@ Un proxy o gateway delante del modelo puede necesitar estos ajustes:
 
 El chat usa HTTPS saliente simple desde el contenedor del controlador. Detrás de un proxy de salida corporativo, define `HTTPS_PROXY` **y** `NODE_USE_ENV_PROXY=1`; sin lo segundo, el cliente HTTP integrado de Node ignora `HTTPS_PROXY`. Un proveedor con un certificado de una CA interna requiere que Node confíe en esa CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Con `NODE_USE_ENV_PROXY=1`, un modelo o proxy dentro de la red debe figurar en `NO_PROXY`, o la llamada va al proxy de salida, que no puede llegar a él.
 
-Una prueba de conexión fallida indica el host y el motivo (DNS, conexión rechazada o certificado no fiable).
+**Probar conexión** en la página de configuración envía un mensaje corto al proveedor con lo que hay en la página. Una prueba fallida indica el host y el motivo (DNS, conexión rechazada o certificado no fiable).

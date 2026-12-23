@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 重新运行
-parent: 运行验证
+title: "重新运行"
+parent: "运行验证"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # 重新运行
@@ -33,6 +33,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
   -d '{ "values": { "vm_size": "large" } }'
 ```
+
+从 7.4.0 起，[向导](../forms/wizard.html)按步骤接收更改，例如 `{ "values": { "network": { "vlan": "120" } } }` 。曾被跳过的步骤如果收到更改，就不再被跳过。
 
 ---
 

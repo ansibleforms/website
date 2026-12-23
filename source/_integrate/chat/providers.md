@@ -16,7 +16,7 @@ The language model behind the assistant, and proxies
 
 ---
 
-Select the provider on the settings page. This fills in the base URL, the authentication and the API version, all of which remain editable. Empty fields fall back to the provider's defaults.
+Select the provider on the **Model provider** tab of the settings page. This fills in the base URL, the authentication and the API version, all of which remain editable. Empty fields fall back to the provider's defaults.
 
 | Provider | Protocol | Base URL (default) | Key sent as |
 |---|---|---|---|
@@ -43,9 +43,9 @@ For local servers and proxies that need no key, a base URL alone is enough; no a
 The key comes from a credential, so it is stored and rotated like every other secret:
 
 * Create a credential of type **api** under **Settings > Connections > Credentials** (see [Credentials](../credentials.html)), with the key as its password. It can also read the key from a [secret store](../secret-stores/).
-* Choose it in the **Credential** field of the chat settings. The key is read for every message, so a changed password applies to the next message.
+* Choose it in the **Credential** field, on the **Credentials** tab of the chat settings. The key is read for every message, so a changed password applies to the next message.
 
-A key saved on the settings page before credentials existed keeps working while no credential is chosen. The [config seed](../seed/) sets the key itself, as `api_key`.
+A key saved on the settings page before credentials existed keeps working while no credential is chosen. The [config seed](../seed/) sets the key itself, as `api_key`, or from 7.8.0 names a `credential`.
 
 ---
 
@@ -65,4 +65,4 @@ A proxy or gateway in front of the model may need these settings:
 
 The chat uses plain outbound HTTPS from the controller's container. Behind a corporate egress proxy, set `HTTPS_PROXY` **and** `NODE_USE_ENV_PROXY=1`; without the second, Node's built-in HTTP client ignores `HTTPS_PROXY`. A provider with a certificate from an internal CA requires Node to trust that CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). With `NODE_USE_ENV_PROXY=1`, a model or proxy inside the network must be listed in `NO_PROXY`, or the call goes to the egress proxy, which cannot reach it.
 
-A failed connection test names the host and the reason (DNS, refused connection or untrusted certificate).
+**Test connection** on the settings page sends one short message to the provider with what is on the page. A failed test names the host and the reason (DNS, refused connection or untrusted certificate).

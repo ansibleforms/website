@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Righe delle liste
-parent: Validazione all'avvio
+title: "Righe delle liste"
+parent: "Validazione all'avvio"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Righe delle liste
@@ -28,7 +28,7 @@ Un utente del browser se ne accorge in un solo caso: i dati della sorgente sono 
 
 Le righe che falliscono compaiono in `rowErrors` con il loro `index` (un campo `yaml` non ne ha) e nel log come `disks[1].size (maxValue)`.
 
-Un avvio può contenere al massimo **500 righe** su tutti i livelli di annidamento, perché ogni riga esegue le query del suo sottomodulo.
+Il server risolve al massimo **500 righe** per avvio su tutti i livelli di annidamento, perché ognuna esegue le query del suo sottomodulo. Le righe non toccate ed eliminate non contano. Un avvio che ne ha di più viene rifiutato.
 
 ---
 

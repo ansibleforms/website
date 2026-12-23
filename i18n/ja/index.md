@@ -1,10 +1,10 @@
 ---
 layout: default
-title: ホーム
+title: "ホーム"
 nav_order: 1
 description: "AnsibleForms: Ansible による自動化のための、データ駆動型の動的なフォームを作成できます"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="AnsibleForms のダッシュボード">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -35,7 +35,7 @@ AnsibleForms が Ansible 環境にもたらすものと、1 つのフォーム�
     <ul class="af-feature-list">
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>自動化プラットフォーム</strong><span>コンテナーでの playbook、Ascender や Semaphore などでのテンプレート</span></span>
+        <span class="af-feature-text"><strong>自動化プラットフォーム</strong><span>コンテナーでのプレイブック、Ascender や Semaphore などでのテンプレート</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
@@ -55,11 +55,11 @@ AnsibleForms が Ansible 環境にもたらすものと、1 つのフォーム�
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Git リポジトリ</strong><span>フォーム、playbook、設定を Git で管理</span></span>
+        <span class="af-feature-text"><strong>Git リポジトリ</strong><span>フォーム、プレイブック、設定を Git で管理</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>デザイナー</strong><span>検証付きで、フォームを YAML として編集</span></span>
+        <span class="af-feature-text"><strong>デザイナー</strong><span>フォームをフィールドまたは YAML で編集。検証とプレビュー付き</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,11 +84,11 @@ AnsibleForms が Ansible 環境にもたらすものと、1 つのフォーム�
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>検証</strong><span>最小値、最大値、正規表現など。必要に応じてサーバー側でもチェック</span></span>
+        <span class="af-feature-text"><strong>検証</strong><span>最小値、最大値、正規表現など。サーバー側でも再チェック</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>ワークフローとウィザードフォーム</strong><span>playbook と承認をつなげたり、入力を複数のページに分けたりする</span></span>
+        <span class="af-feature-text"><strong>ワークフローとウィザードフォーム</strong><span>プレイブックと承認をつなげたり、入力を複数のページに分けたりする</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>

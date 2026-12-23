@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Autenticación
-parent: API REST
+title: "Autenticación"
+parent: "API REST"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # Autenticación
@@ -56,7 +56,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-La respuesta contiene un nuevo par, con la misma forma que el inicio de sesión. Un token de renovación sirve una sola vez: guarda el nuevo para la siguiente renovación.
+La respuesta contiene un par nuevo, con la misma forma que la del inicio de sesión. Un token de refresco sirve una sola vez: guarda el nuevo para el siguiente refresco. Desde la 7.2.0, un segundo refresco con el mismo token justo después del primero, de un script que se ejecuta dos veces a la vez, responde `409` con el código `refresh_token_replaced`: usa el par que recibió el otro.
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }

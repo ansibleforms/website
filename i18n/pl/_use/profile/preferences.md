@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Preferencje
-parent: Twój profil
+title: "Preferencje"
+parent: "Twój profil"
 nav_order: 2
-translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
+translated_from: 89502d773e4c3c8559cc71c6f8f4f4a1199408ec
 ---
 
 # Preferencje
@@ -40,7 +40,7 @@ Od wersji 7.11.0 widok jest podzielony na karty, każda pod własnym adresem (`/
 
 Od wersji 7.11.0 lewe menu Projektanta, Ustawień, Zadań i profilu oraz lista kategorii na stronie formularzy można poszerzać, zwężać i ukrywać.
 
-Przeciągnij prawą krawędź lewego menu, aby nadać mu szerokość od 16 do 32 rem, domyślnie 21 rem: każde lewe menu przyjmuje nową szerokość. Dwukrotne kliknięcie krawędzi przywraca szerokość domyślną.
+Przeciągnij prawą krawędź lewego menu, aby nadać mu szerokość od 16 do 32 rem, 21 rem, chyba że administrator ustawił inną wartość domyślną: każde lewe menu przyjmuje nową szerokość. Dwukrotne kliknięcie krawędzi przywraca szerokość domyślną.
 
 Przycisk menu, trzy kreski przed logo w nagłówku, ukrywa lewe menu i pokazuje je z powrotem. Po najechaniu jego kreski zmieniają się w strzałkę wskazującą, dokąd kliknięcie przeniesie menu: w lewo, gdy jest widoczne, w prawo, gdy jest ukryte. Przycisk pojawia się tylko na stronach z lewym menu i od szerokości tabletu wzwyż, bo na telefonie menu jest nad stroną.
 
@@ -50,13 +50,13 @@ Szerokość oraz to, czy menu jest ukryte, są zapisywane w tej przeglądarce, t
 
 ## Powiadomienia na pulpicie
 
-Od 7.12.0 powiadomienia na pulpicie mają własny widok, **Profil > Powiadomienia**, opisany w [W aplikacji](../notifications/in-the-app.html#desktop-notifications); wcześniej były tu kartą.
+Od wersji 7.12.0 powiadomienia na pulpicie mają własny widok, **Profil > Powiadomienia**, opisany na stronie [Powiadomienia](notifications.html); wcześniej były tu kartą.
 
 ---
 
 ## Strefa czasowa
 
-Daty i godziny w całym AnsibleForms są wyświetlane w wybranej przez ciebie strefie czasowej. Dotyczy to czasu rozpoczęcia i zakończenia zadań, dziennika audytu, strony stanu, kopii zapasowych, zapisanych zadań i wygaśnięcia tokenu API. Zmiana strefy czasowej od razu aktualizuje każdą stronę, bez przeładowania.
+Daty i godziny w całym AnsibleForms są wyświetlane w wybranej przez ciebie strefie czasowej. Dotyczy to czasu rozpoczęcia i zakończenia zadań, dziennika audytu, strony stanu, kopii zapasowych, zapisanych zadań i wygaśnięcia tokenu API. Po zapisaniu nowa strefa czasowa od razu obowiązuje na każdej stronie, bez przeładowania. Po godzinie widać krótką nazwę strefy, na przykład `2026-10-12 09:00:00 CEST`.
 
 Dopóki jej nie wybierzesz, obowiązuje strefa czasowa ustawiona przez administratora dla wszystkich (**Ustawienia > Wygląd > Wartości domyślne**, zobacz [Wygląd](../appearance.html)), czyli **UTC**, jeśli jej nie zmieniono. **Ta przeglądarka** podąża za strefą czasową twojego komputera, a lista zawiera każdą strefę według nazwy, np. `Europe/Madrid`. Karta pokazuje bieżący czas w wybranej strefie i formacie.
 

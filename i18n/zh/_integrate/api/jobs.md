@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 作业
-parent: REST API
+title: "作业"
+parent: "REST API"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # 作业
@@ -43,6 +43,7 @@ curl -X POST https://af.example.com/api/v2/job \
 | `extravars` | 作业的额外变量。也接受 `payload` 作为它的别名。 |
 | `rawFormData` | 表单字段的值，与浏览器中保存的一致。[运行验证](../launch-validation/) 会检查这些值，并据此构建 extravars。 |
 | `credentials` | 按名称传给作业的凭据。 |
+| `storedJobId` | 从 7.7.0 起，值所来自的[保存的作业](../jobs/stored-jobs.html)的 ID，会计为对它的一次使用。值本身仍需放在请求中。 |
 | `files` | 表单文件字段的上传内容（参见 [文件上传](../launch-validation/file-uploads.html)）。 |
 
 响应包含新作业的 ID：
@@ -89,6 +90,8 @@ curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+从 7.10.0 起，`?output=false` 会省略输出，适用于只等待状态的脚本。
+
 作业运行时其 `status` 为 `running`，等待批准时为 `approve`，[暂停](#pause-and-resume)时为 `paused`。
 
 作业以下列状态之一结束：
@@ -97,7 +100,7 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 |---|---|
 | `success` | 作业已完成，没有错误 |
 | `failed` | 作业失败 |
-| `warning` | 多步骤作业已完成，但途中某个设置了 `continue` 的步骤失败 |
+| `warning` | playbook 已完成，但[需要关注](../jobs/statuses.html#a-job-that-needs-attention)（从 7.8.0 起，原因在 `status_message` 中）；或者多步骤作业已完成，但途中某个设置了 `continue` 的步骤失败 |
 | `aborted` | 作业已被中止 |
 | `rejected` | 批准被拒绝，因此等待批准的内容没有运行 |
 | `abandoned` | 跟踪该作业的进程停止了（重启、容器被替换），作业被放弃 |
@@ -128,14 +131,16 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 | `records` | 最多返回多少个作业。默认为 [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE)（1000），最多为 5000，除非 `JOBS_LIST_SIZE` 更高。 |
 | `user`, `user_type` | 只返回该用户的作业。省略 `user_type` 时为 `local`（其他类型为 `ldap`、`azuread`、`oidc`）。 |
 | `runner` | 只返回在该运行器上运行的作业 |
+| `stored_job` | 仅限从具有此 ID 的保存的作业启动的作业（从 7.7.0 起） |
+| `schedule` | 仅限由具有此 ID 的调度启动的作业（从 7.8.0 起） |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-用户可以看到自己的作业，以及等待其某个角色可给予的批准的作业。管理员，或带有 `showAllJobLogs` 或 `manageAllJobs` 选项的角色，可以看到所有作业。每条记录包含作业的摘要（`id`、`form`、`status`、`start`、`end`、`user`、`runner` 等）；要获取 extravars 和输出，请读取作业本身。
+用户可以看到自己的作业，以及等待其可给予的批准的作业。管理员，或带有 `showAllJobLogs` 或 `manageAllJobs` 选项的角色，可以看到所有作业。每条记录包含作业的摘要（`id`、`form`、`status`、`start`、`end`、`user`、`runner` 等）；要获取 extravars 和输出，请读取作业本身。
 
-`GET /api/v2/job/approvals` 返回一个数字：有多少个作业在等待该用户可给予的批准。从 7.12.0 起，`GET /api/v2/job/paused` 也返回一个数字：该用户在**作业 > 已暂停**下看到的已暂停作业数量。
+`GET /api/v2/job/approvals` 返回一个数字：有多少个作业在等待该用户可给予且尚未投票的批准。从 7.12.0 起，`GET /api/v2/job/paused` 也返回一个数字：该用户在**作业 > 已暂停**下看到的已暂停作业数量。
 
 ---
 
@@ -149,6 +154,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 | `GET /api/v2/job/{id}/events` | playbook 作业的结构化事件（从 7.3.0 起，适用于在 7.3.0 或更高版本的 AnsibleForms 运行器上运行的 playbook）：每个 play、任务、主机结果和汇总，带有其 `order`、`type`、`play`、`task`、`host`、`duration` 和 `time` |
 | `GET /api/v2/job/{id}/events/{order}` | 其中一个事件及其完整的 `result`，与 **任务结果** 对话框中显示的一致；`order` 不是整数时返回 `400`，作业没有该事件时返回 `404` |
 | `GET /api/v2/job/{id}/node/{nodeId}` | 工作流作业的一个节点：`{ "node", "job", "extravars", "artifacts" }`，其中 `job` 是该节点自身作业的 ID，节点未运行时为 `null`。 |
+| `GET /api/v2/job/{id}/votes` | 从 7.12.0 起，对作业审批的投票，最早的在前：`user`、`user_type`、`vote`（`approve` 或 `reject`）、`comment`、`created_at` 以及审批的 `title` |
 | `GET /api/v2/job/{id}/relaunch-options` | 从 7.7.0 起，除完整重新运行外还可以进行的重新运行：`{ "failedHosts", "fromFailedNode" }`（见下文）；对不能重新运行该作业的用户返回 `403` |
 
 ---
@@ -163,7 +169,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 | `POST /api/v2/job/{id}/pause` | 在当前步骤之后暂停正在运行的 Playbook 或工作流作业（参见[暂停和恢复](#pause-and-resume)） |
 | `POST /api/v2/job/{id}/resume` | 恢复已暂停的作业，或撤回尚未到达的暂停 |
 | `POST /api/v2/job/{id}/relaunch` | 重新运行作业，按原样或带修改（参见 [重新运行](../launch-validation/relaunching.html)） |
-| `POST /api/v2/job/{id}/approve` | 批准等待批准的作业；您自己的作业会返回 `403`，除非其批准设置了 `allowSelf: true` 或您是管理员 |
+| `POST /api/v2/job/{id}/approve` | 批准等待批准的作业（参见[批准和拒绝](#approve-and-reject)）；您自己的作业会返回 `403`，除非其审批设置了 `allowSelf: true` 或您是管理员 |
 | `POST /api/v2/job/{id}/reject` | 拒绝等待批准的作业 |
 | `GET /api/v2/job/{id}/download` | 下载作业的输出 |
 | `DELETE /api/v2/job/{id}` | 删除作业 |
@@ -175,6 +181,23 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 在重新运行时添加 `?verbose=true` 可让新作业以详细模式运行，这需要 `allowVerboseMode` 角色选项。如果作业处于不适合该操作的状态，例如中止一个已经结束的作业，会返回 `409`。
+
+### 批准和拒绝
+
+从 7.12.0 起，两个调用都接受可选的请求体，其中包含备注；对于代表多个用户的[代理人](../profile/approvals/delegating.html)，还包含该投票代表谁：
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+一次批准可能不够。作业仍在等待时，响应包含 `"waiting": true`：
+
+| 审批的情况 | 响应还包含 |
+|---|---|
+| 需要更多审批人 | `approvals`，已批准的人数；以及 `required`，必须批准的人数 |
+| 有下一个阶段 | `stage`，即将开始的阶段的编号；以及 `stages`，阶段总数 |
+
+对同一审批再次投票会返回 `409`；不是当前阶段审批人的用户会收到 `403`。
 
 ### 重新运行作业的一部分
 

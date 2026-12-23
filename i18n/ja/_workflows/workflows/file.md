@@ -1,8 +1,8 @@
 ---
 layout: default
-title: ワークフローファイル
+title: "ワークフローファイル"
 nav_order: 2
-translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
+translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
 ---
 
 # ワークフローファイル
@@ -23,7 +23,7 @@ translated_from: 010be805aa14a7a10f093bd9cfe94995c9f603da
 - **ローカルフォルダー** は [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH) で、既定では永続フォルダー配下の `workflows` です。
 - **ワークフローに使用しますか?** がオンの **リポジトリ** は全体が読み込まれるため、ワークフローファイルはどのフォルダーに置いてもかまいません。デザイナーはファイルをリポジトリに保存し、 **プッシュ** でリモートに送信します。
 
-`controller_workflows` または `workflow_job_templates` を含む YAML ファイルは、6 階層の深さまですべて読み込まれ、1 つのファイルに複数のワークフローを含めることができます。フォームはワークフローを `name` で指定するため、名前は一意にしてください。2 つのワークフローが同じ名前を持つ場合、それを実行するジョブは失敗し、どちらかの名前を変更するよう表示されます。
+`controller_workflows` または `workflow_job_templates` を含む YAML ファイルは、6 階層の深さまですべて読み込まれ、1 つのファイルに複数のワークフローを含めることができます。1 つのファイルで使うキーは、2 つのうちどちらか一方です。両方を含むファイルは読み込まれません。フォームはワークフローを `name` で指定するため、名前は一意にしてください。2 つのワークフローが同じ名前を持つ場合、それを実行するジョブは失敗し、どちらかの名前を変更するよう表示されます。
 
 ---
 
@@ -95,13 +95,48 @@ controller_workflows:
 |---|---|
 | `identifier` | ノードの ID。英字、数字、ドット、ハイフン、コロン、アンダースコアが使え、ワークフロー内で一意です |
 | `unified_job_template.type` | ノードが実行するもの。 [ノードの種類](#node-types) を参照してください |
-| `unified_job_template.name` | 実行する playbook、ワークフロー、承認、リポジトリ |
+| `unified_job_template.name` | 実行するプレイブック、ワークフロー、承認、リポジトリ |
 | `related.success_nodes` | このノードが成功したときに実行されるノード |
 | `related.failure_nodes` | このノードが失敗したときに実行されるノード |
 | `related.always_nodes` | このノードが終了したときに、結果にかかわらず実行されるノード |
+| `related.condition_nodes` | このノードが渡した値が一致したときに実行するノード: [条件付きリンク](#conditional-links) を参照 |
 | `all_parents_must_converge` | `true`: ノードは、1 つだけでなく、そこに入るすべてのリンクが発火するのを待ちます |
 
 リンクは先に進む方向でなければなりません。リンクがループするワークフローは実行されません。
+
+### 条件付きリンク
+
+7.12.0 から、Ascender の条件付きリンクと同じように、ノードが `set_stats` で渡したものにリンクを依存させることもできます。
+
+```yaml
+- identifier: build
+  unified_job_template:
+    name: build.yaml
+    type: job_template
+  related:
+    condition_nodes:
+      - identifier: deploy-prod      # build が target_env: prod を渡したときに実行
+        trigger: success
+        artifact_key: target_env
+        operator: eq
+        expected_value: prod
+      - identifier: deploy-test      # 別の値を渡したときに実行
+        artifact_key: target_env
+        operator: ne
+        expected_value: prod
+```
+
+各項目では、つなぎ先のノードと条件を指定します。
+
+| キー | 内容 |
+|---|---|
+| `identifier` | リンクのつなぎ先のノード。条件付きかどうかに関係なく、あるノードから別のノードへのリンクは 1 つまでです |
+| `trigger` | 待つ結果: `success` (既定)、 `failure`、 `always` |
+| `artifact_key` | ノードが渡したキー。必須。渡されていないキーは、 `ne` の場合も含めて決して一致しません |
+| `operator` | `eq` は等しい (既定)、 `ne` は等しくない |
+| `expected_value` | 値。まず JSON として読み取られるので、 `true`、 `3`、 `["a"]` は型も含めて比較されます。JSON でなければテキストとして比較されます |
+
+条件が満たされないリンクについては、出力のそのノードの下に `skipping: [deploy-prod] target_env ≠ prod` のように理由が表示されます。どのリンクも到達しないノードは実行されません。
 
 ---
 
@@ -111,12 +146,21 @@ controller_workflows:
 
 | 種類 | ノードが実行するもの |
 |---|---|
-| `job_template` | デザイナーの playbook の 1 つを、AnsibleForms ランナー上の個別のジョブとして実行します。 `runner:` がある場合は、そのランナーのテンプレートまたはジョブです |
+| `job_template` | デザイナーのプレイブックの 1 つを、AnsibleForms ランナー上の個別のジョブとして実行します。 `runner:` がある場合は、そのランナーのテンプレートまたはジョブです |
 | `workflow_job_template` | 別のワークフローを、子のワークフロージョブとして実行します。ワークフローは 5 階層までネストできます |
 | `workflow_approval_template` | 承認です。誰かが承認または却下するまで、ワークフロージョブは待機します |
 | `project` | 指定したリポジトリのプルです (AWX のプロジェクトの更新) |
 
-承認ノードの `unified_job_template.timeout` は秒単位です。応答がないままその時間が過ぎると、ノードは失敗します。 `0` またはタイムアウトなしの場合は、どれだけ時間がかかっても応答を待ちます。承認が却下されるとノードは失敗し、ワークフローはそのリンクに沿って続行します。
+承認ノードでは、 `unified_job_template` の下でさらにいくつかのキーを使えます。
+
+| キー | 内容 |
+|---|---|
+| `description` | 承認のメッセージ |
+| `timeout` | 待機する時間 (秒)。 `0` または指定なしの場合は、フォームの承認の `timeout` を使います。それもなければ、いつまでも待機します |
+| `required_approvals` | 承認が必要な異なるユーザーの数 (7.12.0 から)。指定なしの場合は、フォームの承認の `required`、それもなければ 1 人 |
+| `on_timeout` | タイムアウト時の動作 (7.12.0 から): `approve`、またはノードを失敗させる `deny`。指定なしの場合は、フォームの承認の `onTimeout` |
+
+1 人でも却下するとノードは失敗し、ワークフローはそのリンクに沿って続行します。フォームの承認に段階がある場合は、これらのキーではなく段階で決まります ( [承認](running.html#approvals) を参照)。
 
 ---
 
@@ -126,8 +170,8 @@ controller_workflows:
 
 | キー | 内容 |
 |---|---|
-| `inventory` | playbook を実行する対象のインベントリ。フォームの `inventory:` と同じく名前で指定します |
-| `related.credentials` | 認証情報。それぞれ独自の名前で playbook に渡され、最初の *SSH* の認証情報は ansible が接続に使うログインにもなります。Vault の認証情報は Vault を開くだけです |
+| `inventory` | プレイブックを実行する対象のインベントリ。フォームの `inventory:` と同じく名前で指定します |
+| `related.credentials` | 認証情報。それぞれ独自の名前でプレイブックに渡され、最初の *SSH* の認証情報は ansible が接続に使うログインにもなります。Vault の認証情報は Vault を開くだけです |
 | `limit` | これらのホストでのみ実行します ( `--limit` ) |
 | `job_tags` | これらのタグを持つタスクだけを実行します ( `--tags` ) |
 | `skip_tags` | これらのタグを持つタスクをスキップします ( `--skip-tags` ) |
@@ -146,9 +190,9 @@ controller_workflows:
 
 | キー | 内容 |
 |---|---|
-| `runner` | `job_template` ノードで、デザイナーの playbook の代わりに、そのランナーのテンプレートまたはジョブを実行します: AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins。AnsibleForms ランナーの場合は、ノードの playbook をそこで実行します。1 つのワークフローでこれらを混在させられます。 |
-| `playbook_repository` | playbook ノードで、playbook を実行するリポジトリ (そのルートから)。フォームの `playbookRepository` と同じです (7.8.0 以降)。ノードの playbook はそのルートからの名前で指定します (`playbooks/site.yml`)。 `__self__` はワークフローファイルがあるリポジトリです。 [Ansible 標準のレイアウトのリポジトリ](../repositories/ansible-layout.html) を参照してください |
-| `if_extra_var` | マルチステップのステップの `ifExtraVar` と同じく、この extra var が `true` の場合にだけノードを実行します。満たされない場合、ノードはスキップされ、その後に続くものは成功の後と同じように実行されます。常に実行される承認ノードには使えません。 |
+| `runner` | `job_template` ノードで、デザイナーのプレイブックの代わりに、そのランナーのテンプレートまたはジョブを実行します: AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins。AnsibleForms ランナーの場合は、ノードのプレイブックをそこで実行します。1 つのワークフローでこれらを混在させられます。 |
+| `playbook_repository` | プレイブックノードで、プレイブックを実行するリポジトリ (そのルートから)。フォームの `playbookRepository` と同じです (7.8.0 以降)。ノードのプレイブックはそのルートからの名前で指定します (`playbooks/site.yml`)。 `__self__` はワークフローファイルがあるリポジトリです。 [Ansible 標準のレイアウトのリポジトリ](../repositories/ansible-layout.html) を参照してください |
+| `if_extra_var` | マルチステップのステップの `ifExtraVar` と同じく、フォームのフィールドなど、ジョブのこの extra var が `true` の場合にだけノードを実行します。満たされない場合、ノードはスキップされ、その後に続くものは成功の後と同じように実行されます。常に実行される承認ノードには使えません。 |
 | `extra_vars_key` | マルチステップのステップの `key` と同じく、ノードは extra vars のこのキーだけを、ユーザー情報をコピーした状態で受け取ります |
 
 テンプレートのランナーでは、 `unified_job_template.name` が実行するテンプレートまたはジョブで、ノードの `limit`、 `job_tags`、チェックモード、差分モードは、そのランナーの種類のフォームと同じように渡されます。 `verbosity` が `0` より大きい場合はフォームの `verbose` がオンになり、 `skip_tags` は渡されません。ノードのインベントリを受け取るのは AWX ランナー (AWX、AAP、Ascender) だけで、認証情報も AWX の認証情報として受け取ります。Semaphore、Rundeck、Jenkins は、認証情報をフォームの `credentials` として受け取ります。

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Un altre centre de dades
-parent: Runner d'AnsibleForms
+title: "Un altre centre de dades"
+parent: "Runner d'AnsibleForms"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # Un runner en un altre centre de dades
@@ -36,8 +36,8 @@ El controlador, el seu worker i la seva base de dades es queden on són, al cent
 
 | On | Què s'hi executa | Parla amb |
 |---|---|---|
-| Centre de dades 1 | Els nodes del controlador, el worker, la base de dades (com fins ara) | Res de nou: rep el sòcol del runner a la seva adreça HTTPS habitual |
-| Centre de dades 2, l'host del runner | Docker o Podman, i el contenidor del runner | El controlador a `CONTROLLER_URL` per HTTPS, i el sòcol del motor en aquest host |
+| Centre de dades 1 | Els nodes del controlador, el worker, la base de dades (com fins ara) | Res de nou: rep el socket del runner a la seva adreça HTTPS habitual |
+| Centre de dades 2, l'host del runner | Docker o Podman, i el contenidor del runner | El controlador a `CONTROLLER_URL` per HTTPS, i el socket del motor en aquest host |
 | Centre de dades 2, el contenidor d'una tasca | Un per tasca, de la imatge d'un [entorn d'execució](../runtime-environments.html), eliminat en acabar | Els hosts gestionats del centre de dades 2 |
 
 El runner no té cap credencial de base de dades ni cap `ENCRYPTION_SECRET`, només un token propi. Res no s'hi connecta, així que no necessita cap port obert, ni cap nom DNS, ni cap certificat. El controlador envia els playbooks, els inventaris i les credencials de la tasca, segellats, amb cada tasca (`RTE_FILES=transfer`, el predeterminat), així que l'host no en necessita cap còpia ni cap disc compartit.
@@ -72,14 +72,14 @@ curl -X POST https://forms.example.com/api/v2/runner/jointoken \
 
 ## 1. Preparar l'host
 
-El runner inicia un contenidor per tasca a través del sòcol del motor, així que l'host necessita un motor de contenidors i res més.
+El runner inicia un contenidor per tasca a través del socket del motor, així que l'host necessita un motor de contenidors i res més.
 
 | Cal | Per què |
 |---|---|
-| Linux en **x86_64** (amd64) o **aarch64** (arm64) | La imatge del runner i les imatges de l'RTE es publiquen per a totes dues |
+| Linux en **x86_64** (amd64) o **aarch64** (arm64) | La imatge del runner i les imatges EE es publiquen per a totes dues |
 | 2 CPU i 4 GB de memòria, o més | S'executen alhora fins a [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) tasques (10), cadascuna un contenidor amb els seus forks: dimensiona'l per a elles |
 | 20 GB de disc lliure | La imatge `-rte-full` fa uns 3,3 GB, més una de nova durant les actualitzacions, els fitxers de tasca que envia el controlador i els contenidors de les tasques |
-| Docker, o Podman amb el seu sòcol | El runner hi inicia els contenidors de les tasques |
+| Docker, o Podman amb el seu socket | El runner hi inicia els contenidors de les tasques |
 | L'hora sincronitzada per NTP | Les hores de les tasques es comparen amb les del controlador |
 
 L'host no necessita python ni ansible: són a la imatge de l'entorn d'execució, i el runner és un sol binari de Go.
@@ -95,7 +95,7 @@ docker run --rm hello-world
 docker compose version
 ```
 
-**Podman**, a RHEL, Rocky o Alma Linux, amb el sòcol amb què parla el runner:
+**Podman**, a RHEL, Rocky o Alma Linux, amb el socket amb què parla el runner:
 
 ```bash
 sudo dnf install -y podman podman-compose chrony
@@ -113,7 +113,7 @@ El runner i les seves tasques obren elles mateixes totes les connexions. Res no 
 
 | Des de | Cap a | Port | Per què |
 |---|---|---|---|
-| El contenidor del runner | El controlador, a `CONTROLLER_URL` (a través d'`HTTPS_PROXY` si està definit) | El port del controlador, `443` darrere de la majoria de proxies | El sòcol per on passen les tasques, els seus fitxers i la seva sortida |
+| El contenidor del runner | El controlador, a `CONTROLLER_URL` (a través d'`HTTPS_PROXY` si està definit) | El port del controlador, `443` darrere de la majoria de proxies | El socket per on passen les tasques, els seus fitxers i la seva sortida |
 | Els contenidors de les tasques, a través de l'host | Els hosts gestionats del centre de dades 2 | ssh (`22`), WinRM, les seves API | Els playbooks s'executen des d'aquí |
 | Docker o Podman a l'host | `ghcr.io`, o el teu propi registre | `443` | Per descarregar les imatges, tret que vinguin d'un fitxer (pas 4) |
 
@@ -280,7 +280,7 @@ Tots els ajustos que llegeix el runner són a [Configuració](runner/settings.ht
 
 ## 6. Iniciar-lo
 
-Un fitxer compose manté tota la definició al costat dels ajustos. El runner rep el sòcol de Docker, i el seu grup per obrir-lo:
+Un fitxer compose manté tota la definició al costat dels ajustos. El runner rep el socket de Docker, i el seu grup per obrir-lo:
 
 ```bash
 echo "DOCKER_GID=$(stat -c %g /var/run/docker.sock)" | sudo tee /opt/af-rte/.env
@@ -305,15 +305,15 @@ EOF
 cd /opt/af-rte && docker compose up -d
 ```
 
-Docker el torna a iniciar després d'un reinici (`unless-stopped`), i la imatge es comprova ella mateixa amb `ansibleforms-rte-runner health`. El sòcol dona al runner els drets de Docker en aquest host: tracta el contenidor del runner amb la mateixa cura que el del controlador.
+Docker el torna a iniciar després d'un reinici (`unless-stopped`), i la imatge es comprova ella mateixa amb `ansibleforms-rte-runner health`. El socket dona al runner els drets de Docker en aquest host: tracta el contenidor del runner amb la mateixa cura que el del controlador.
 
 Amb Podman, el mateix fitxer amb aquests canvis (vegeu [Podman](runner/docker.html#podman)):
 
 - `RTE_ENGINE=podman` a `runner.env`
-- `/run/podman/podman.sock:/run/podman/podman.sock` en lloc del sòcol de Docker
+- `/run/podman/podman.sock:/run/podman/podman.sock` en lloc del socket de Docker
 - `DOCKER_GID` a partir de `stat -c %g /run/podman/podman.sock`
 - `sudo systemctl enable --now podman-restart`: Podman no té cap dimoni que l'iniciï després d'un reinici
-- Amb SELinux en mode enforcing: `:Z` a `./data`, i `security_opt: [label=disable]` per al sòcol
+- Amb SELinux en mode enforcing: `:Z` a `./data`, i `security_opt: [label=disable]` per al socket
 
 Sense compose, el mateix contenidor amb una sola ordre:
 
@@ -348,7 +348,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 Sense token d'unió, una línia més indica que espera, amb l'empremta del seu token. Anota't aquesta empremta: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
 
-`/ready` respon `503` amb `not connected to the controller` fins que el sòcol està obert. El healthcheck només indica que el procés escolta.
+`/ready` respon `503` amb `not connected to the controller` fins que el socket està obert. El healthcheck només indica que el procés escolta.
 
 ---
 
@@ -365,9 +365,9 @@ Amb un token d'unió, el runner s'aprova a l'instant i la seva descripció nomen
 L'entrada del runner a **Connexions > Runners** mostra si està connectat i en quines imatges corren les seves tasques:
 
 1. **Connexions > Runners** llista el runner `rte-dc2`, de tipus AnsibleForms. Activa **Columnes > Connexió** per veure **Connectat** a la llista
-2. Obre'l. La seva pestanya **Configuració** mostra el **Mode** Sortint i la insígnia de **Connexió** **Connectat**; en passar-hi el punter nomena el node del controlador que té el sòcol, la versió del runner i quantes de les seves tasques s'executen
-3. A la mateixa pestanya, **Imatge per defecte** es queda a **La seva pròpia imatge (RTE_IMAGE)**, o nomena una altra imatge per a les tasques d'aquest runner
-4. Fes clic a **Prova la connexió**: diu **La connexió amb el runner és correcta**. No crida res: llegeix quin node del controlador té el sòcol del runner (`runner_leases`) i comprova el contracte que el runner ha parlat en connectar-se
+2. Obre'l. La seva pestanya **Detalls** mostra el **Mode** Sortint i la insígnia de **Connexió** **Connectat**; en passar-hi el punter indica el node del controlador que té el socket, la versió del runner i quantes de les seves tasques s'executen
+3. A la seva pestanya **Configuració**, **Imatge per defecte** es queda a **La seva pròpia imatge (RTE_IMAGE)**, o indica una altra imatge per a les tasques d'aquest runner
+4. Fes clic a **Prova la connexió**: diu **La connexió amb el runner és correcta**, amb la versió del runner i el node del controlador. No crida res: llegeix quin node del controlador té el socket del runner (`runner_leases`) i comprova el contracte que el runner ha parlat en connectar-se
 5. Dona-li una descripció, com ara *Centre de dades 2*
 6. Deixa **És el predeterminat** al runner del centre de dades 1, tret que tots els formularis de playbook sense `runner:` s'hagin d'executar al centre de dades 2
 
@@ -419,7 +419,7 @@ runner: rte-dc2
 executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
-Vegeu [Runners](../runners.html) per al runner predeterminat i els altres tipus de runner.
+Vegeu [runners](../runners.html) per al runner predeterminat i els altres tipus de runner.
 
 ---
 
@@ -442,9 +442,9 @@ El runner escriu a `docker logs` a partir de `notice`, una trucada fallida inclo
 | `the controller refused this runner (4401): dialing again in 10 minute(s), or restart it once an admin acted` | `docker logs` | Ve després d'un rebuig. Corregeix-ne la causa, i després `docker restart af-runner-dc2` en lloc d'esperar |
 | `waiting for an admin to approve it in Connections > Runners` | `docker logs` | Aprova'l (pas 8). Està connectat, però fins aleshores no rep cap tasca |
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | El controlador i el runner executen versions d'un altre [contracte](images.html#the-contract): actualitza el runner a la versió del controlador (vegeu Actualitzar-lo) |
-| **No connectat**, o **Prova la connexió** diu *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | El controlador | Cap node del controlador no té el seu sòcol: el runner està aturat, o no arriba al controlador. Llegeix els seus `docker logs` |
+| **No connectat**, o **Prova la connexió** diu *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | El controlador | Cap node del controlador no té el seu socket: el runner està aturat, o no arriba al controlador. Llegeix els seus `docker logs` |
 | Una tasca espera i després falla amb *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* | La sortida de la tasca | El runner no estava connectat mentre la tasca esperava |
-| `[ERROR]: the job's container could not start: ... permission denied` | La sortida de la tasca | El runner no pot obrir el sòcol del motor: dona-li el grup del sòcol (`DOCKER_GID`, pas 6) |
+| `[ERROR]: the job's container could not start: ... permission denied` | La sortida de la tasca | El runner no pot obrir el socket del motor: dona-li el grup del socket (`DOCKER_GID`, pas 6) |
 | `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | La sortida de la tasca | El motor no arriba al registre: carrega la imatge a l'host (pas 4), defineix el proxy del motor o inicia sessió al registre |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | La sortida de la tasca | Afegeix un patró per a aquella imatge a `RTE_IMAGES_ALLOWED`, o nomena una imatge que permeti |
 | `[ERROR]: Failed to get ansible credentials` | La sortida de la tasca | L'`ansibleCredentials` del formulari nomena una credencial que no existeix, o que l'usuari no pot fer servir |
@@ -479,13 +479,13 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-El sòcol es tanca, i el runner mostra **No connectat** a l'instant: cap node del controlador no té ja el seu sòcol (`runner_leases`). Un host que desapareix sense tancar-lo mostra **No connectat** en un minut aproximadament, quan el node del controlador no sent res pel sòcol. El runner es queda: un runner que s'ha unit per un sòcol no s'elimina mai tot sol. Suprimeix-lo a **Connexions > Runners**, i la seva credencial `rte-dc2-rte` a **Connexions > Credencials**. Primer treu la línia `runner:` dels formularis que el nomenaven: fins aleshores les seves tasques esperen el runner, fins a `RTE_QUEUE_MINUTES`, i fallen.
+El socket es tanca, i el runner mostra **No connectat** a l'instant: cap node del controlador no té ja el seu socket (`runner_leases`). Un host que desapareix sense tancar-lo mostra **No connectat** en un minut aproximadament, quan el node del controlador no sent res pel socket. El runner es queda: un runner que s'ha unit per un socket no s'elimina mai tot sol. Suprimeix-lo a **Connexions > Runners**, i la seva credencial `rte-dc2-rte` a **Connexions > Credencials**. Primer treu la línia `runner:` dels formularis que el nomenaven: fins aleshores les seves tasques esperen el runner, fins a `RTE_QUEUE_MINUTES`, i fallen.
 
 ---
 
 ## Més capacitat al centre de dades 2
 
-Repeteix els passos de l'1 al 9 en més hosts del centre de dades 2, cadascun amb el seu propi `RTE_NAME` i `RTE_TOKEN`, com ara `rte-dc2-b`: cadascun s'uneix com a runner propi i executa fins a [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) tasques al seu propi motor. Un formulari en tria un amb `runner:`. Dos runners amb el mateix `RTE_NAME` no es reparteixen la feina: el segon pren el sòcol al primer (vegeu [Diversos runners](several.html#several-runners)).
+Repeteix els passos de l'1 al 9 en més hosts del centre de dades 2, cadascun amb el seu propi `RTE_NAME` i `RTE_TOKEN`, com ara `rte-dc2-b`: cadascun s'uneix com a runner propi i executa fins a [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) tasques al seu propi motor. Un formulari en tria un amb `runner:`. Dos runners amb el mateix `RTE_NAME` no es reparteixen la feina: el segon pren el socket al primer (vegeu [Diversos runners](several.html#several-runners)).
 
 ---
 

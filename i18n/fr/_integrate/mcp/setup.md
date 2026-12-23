@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Configuration
-parent: Serveur MCP
+title: "Configuration"
+parent: "Serveur MCP"
 nav_order: 1
-translated_from: 33a77336b045c6584e6ab44a92376674eb923b8a
+translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
 ---
 
 # Configuration
@@ -46,7 +46,7 @@ Les deux sont désactivés par défaut : les agents voient chaque formulaire que
 
 **Paramètres > Connexions > MCP** contient les paramètres du serveur MCP dans deux onglets.
 
-- **Général** a les trois interrupteurs, `ENABLE_MCP`, `MCP_READ_ONLY` et `MCP_CHAT_FORMS_ONLY`, enregistrés avec **Enregistrer**. Les deux autres ne peuvent être modifiés que lorsque le serveur MCP est activé.
+- **Général** a les trois interrupteurs, `ENABLE_MCP`, `MCP_READ_ONLY` et `MCP_CHAT_FORMS_ONLY`, enregistrés avec **Enregistrer**. Les deux autres ne peuvent être modifiés que lorsque le serveur MCP est activé. Un interrupteur que définit le [seed de configuration](../seed/) est en lecture seule ici.
 - **Configuration du client** affiche le **Point de terminaison**, avec un bouton pour le copier, et une configuration prête pour **Claude Code** (`.mcp.json`, ou une commande `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, qui demande le jeton au premier démarrage du serveur) et **Codex** (`~/.codex/config.toml`, avec le jeton dans la variable d'environnement `ANSIBLEFORMS_TOKEN`). Chacune a son bouton de copie ; remplacez `<your-token>` par un jeton à vous, créé avec le lien **Créer un jeton**.
 
 L'endpoint est construit à partir de l'URL de l'application (**Paramètres > URL**) quand elle est définie, sinon à partir de l'adresse du navigateur.
@@ -63,7 +63,7 @@ Authorization: Bearer <token>
 
 Obtenez-en un de la manière habituelle (`POST /api/v2/auth/login`, ou les flux OIDC / Entra ID) et rafraîchissez-le avec `POST /api/v2/token`. Il n'y a délibérément **aucun outil de connexion** : un mot de passe passé comme argument d'outil finirait dans le contexte du modèle de langage et dans son historique de chat.
 
-Les rôles de l'utilisateur doivent aussi autoriser le serveur MCP, via l'[option de rôle](../repositories/roles.html#role-options) `allowMcp`. Quand aucun rôle de l'utilisateur ne la définit, elle suit `allowChat`, activée par défaut. Un utilisateur à qui il est refusé reçoit `403` à chaque requête.
+Les rôles de l'utilisateur doivent aussi autoriser le serveur MCP, via l'[option de rôle](../repositories/role-options.html) `allowMcp`. Quand aucun rôle de l'utilisateur ne la définit, elle suit `allowChat`, activée par défaut. Un utilisateur à qui il est refusé reçoit `403` à chaque requête.
 
 - **Un backend de chat** connecte lui-même l'utilisateur, garde le jeton de rafraîchissement et transmet le jeton d'accès à chaque appel MCP.
 - **Un client d'IDE** a besoin d'un jeton qui dure assez longtemps pour n'être configuré qu'une fois. Avec un rôle qui a l'option `allowApiTokens`, créez-en un sous [Profil > Jetons d'API](../profile/api-token.html), ou connectez-vous avec `?expiryDays=<n>` sur l'URL de connexion pour un jeton valable ce nombre de jours.

@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Mehrstufige Formulare
+title: "Multistep"
 parent: "Formulartypen"
-nav_order: 5
-translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
+nav_order: 7
+translated_from: fa185910afbe4fc353d6c136e1dc8ecf79b20f17
 ---
 
-# Mehrstufige Formulare
+# Multistep-Formulare
 {: .no_toc }
 
 Mehrere Playbooks oder Vorlagen nacheinander aus einem Formular ausführen
@@ -40,7 +40,7 @@ Mehrere Playbooks oder Vorlagen nacheinander aus einem Formular ausführen
 
 ## Eigenschaft auf Formularebene
 
-Ein mehrstufiges Formular definiert seine Schritte in einer einzigen Eigenschaft auf Formularebene:
+Ein Multistep-Formular definiert seine Schritte in einer einzigen Eigenschaft auf Formularebene:
 
 <table>
   <thead>
@@ -65,7 +65,7 @@ Ein mehrstufiges Formular definiert seine Schritte in einer einzigen Eigenschaft
 
 {% assign multistep_props = form_object.items | where_exp: "p", "p.with_types contains 'multistep'" %}
 
-Neben `steps` akzeptiert ein mehrstufiges Formular folgende Eigenschaften auf Formularebene, die auf der Seite [Ansible-Formulare](ansible.html) dokumentiert sind:
+Neben `steps` akzeptiert ein Multistep-Formular folgende Eigenschaften auf Formularebene, die auf der Seite [Ansible-Formulare](ansible.html) dokumentiert sind:
 {% for p in multistep_props %}{% if p.name != "steps" %}[`{{ p.name }}`](ansible.html#ansible_{{ p.name }}){% if p.required == true %} (erforderlich){% endif %}{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}.
 
 ---
@@ -97,10 +97,10 @@ Neben `steps` akzeptiert ein mehrstufiges Formular folgende Eigenschaften auf Fo
       <td>
         <span id="step_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / erforderlich</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / eindeutig</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">hinzugefügt in Version {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -119,9 +119,9 @@ Neben `steps` akzeptiert ein mehrstufiges Formular folgende Eigenschaften auf Fo
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (Standard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -194,7 +194,7 @@ Neben `steps` akzeptiert ein mehrstufiges Formular folgende Eigenschaften auf Fo
 
 ## Beispiel
 
-Ein mehrstufiges Formular führt mehrere Jobs nacheinander aus, wobei jeder Schritt sein eigenes Playbook oder seine eigene AWX-Vorlage startet. Alle Schritte teilen sich die Felder des Formulars: Standardmäßig erhält jeder Schritt die vollständigen Extravars, und der `key` eines Schritts beschränkt ihn auf diesen Teil davon.
+Ein Multistep-Formular führt mehrere Jobs nacheinander aus, wobei jeder Schritt sein eigenes Playbook oder seine eigene AWX-Vorlage startet. Alle Schritte teilen sich die Felder des Formulars: Standardmäßig erhält jeder Schritt die vollständigen Extravars, und der `key` eines Schritts beschränkt ihn auf diesen Teil davon.
 
 ### Einen Server erstellen und konfigurieren
 

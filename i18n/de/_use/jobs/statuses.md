@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Status und Typen
-parent: Jobs
+title: "Jobstatus"
+parent: "Jobs"
 nav_order: 1
-translated_from: 48155de4ab3842bcd8fc88c0cd7d5e090acb541b
+translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
 ---
 
-# Status und Typen
+# Jobstatus
 {: .no_toc }
 
-Jeder Status, den ein Job haben kann, und die Arten von Jobs
+Jeder Status, den ein Job haben kann, und was Sie mit einem Job darin tun können
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,23 +17,24 @@ Jeder Status, den ein Job haben kann, und die Arten von Jobs
 
 ---
 
-## Jobstatus
+## Die Status
+{: #job-statuses }
 
-AnsibleForms setzt folgende Status auf einem Job. Die Liste zeigt jeden Status als farbiges Badge:
+AnsibleForms setzt folgende Status auf einem Job. Die Liste zeigt jeden Status als farbige Plakette:
 
 | Status | Bedeutung | Was Sie tun können |
 |---|---|---|
 | `running` | Der Job läuft, oder ein genehmigter oder pausierter Job wurde fortgesetzt | Seine Ausgabe verfolgen, ihn abbrechen, ein Playbook oder einen Workflow pausieren |
-| `approve` | Der Job wartet an einem [Genehmigungspunkt](../forms/approval.html), bevor er läuft (oder bevor ein Schritt eines Multistep läuft) | Ihn genehmigen oder ablehnen, wenn eine Ihrer Rollen ein Genehmiger ist |
+| `approve` | Der Job wartet an einem [Genehmigungspunkt](../forms/approval.html), bevor er läuft, vor einem Schritt eines Multistep oder an einem Genehmigungsknoten eines Workflows | Genehmigen Sie ihn oder lehnen Sie ihn ab, wenn Sie zu seinen Genehmigern gehören |
 | `paused` | Der Job hält zwischen zwei Schritten: Jemand hat ihn [pausiert](pausing.html), oder sein Runner startete unter einem Playbook neu | Ihn fortsetzen, ihn abbrechen. Bleibt er länger als [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) pausiert (standardmäßig 24 Stunden), wird er abgebrochen |
 | `success` | Das Playbook, die Vorlage oder jeder Schritt wurde ohne Fehler beendet | Ausgabe ansehen, neu starten, löschen |
 | `failed` | Der Job endete mit einem Fehler, oder der Start selbst schlug fehl | Ausgabe ansehen, um den Grund zu sehen, neu starten, löschen |
 | `warning` | Das Playbook wurde beendet, [erfordert aber Aufmerksamkeit](#a-job-that-needs-attention): Jemand muss es nachverfolgen. Oder ein Multistep wurde beendet, aber ein Schritt mit gesetztem `continue` schlug fehl | Auf der Job-Seite lesen, warum, es nachverfolgen, neu starten, löschen |
-| `aborted` | Der Job wurde aus AnsibleForms abgebrochen, oder der AWX-/AAP-Job wurde abgebrochen | Ausgabe ansehen, neu starten, löschen |
-| `rejected` | Ein Genehmiger hat den Job abgelehnt; er lief nie | Ausgabe ansehen, neu starten, löschen |
+| `aborted` | Der Job wurde aus AnsibleForms abgebrochen, er blieb zu lange pausiert, oder er wurde auf dem Runner storniert, auf dem er lief, etwa AWX | Ausgabe ansehen, neu starten, löschen |
+| `rejected` | Ein Genehmiger hat den Job abgelehnt, oder ab 7.12.0 ist die Frist seiner Genehmigung abgelaufen; was auf die Genehmigung wartete, lief nie | Ausgabe ansehen, neu starten, löschen |
 | `abandoned` | AnsibleForms hat aufgehört, den Job zu verfolgen (siehe [Verwaiste Jobs](cleanup.html#abandoned-jobs)) | Die verwalteten Hosts prüfen, neu starten, löschen |
 
-`running` ist blau, `success` grün und lautet **Erfolgreich**, und `failed` rot. `approve` lautet **Wartet auf Genehmigung**, und es und `paused` (**Pausiert**) sind orange, sodass sich ein Job, der auf eine Person wartet, von den gestoppten abhebt; `warning` lautet **Erfordert Aufmerksamkeit** und ist, wie `aborted` und `rejected`, bernsteinfarben. `abandoned` ist grau: Niemand hat ihn gestoppt, was ihn ausführte, ist weg.
+`running` ist blau, `success` grün und lautet **Erfolgreich**, und `failed` rot. `approve` lautet **Wartet auf Genehmigung**, und es und `paused` (**Pausiert**) sind orange, sodass sich ein Job, der auf eine Person wartet, von den gestoppten abhebt; `warning` lautet **Erfordert Aufmerksamkeit** und ist, wie `aborted` und `rejected`, gelb. `abandoned` ist grau: Niemand hat ihn gestoppt, was ihn ausführte, ist weg.
 
 ---
 
@@ -70,27 +71,8 @@ AnsibleForms übergibt die Job-ID in den Extravars (`__ansibleforms__.job.id`), 
 
 * Nur ein **erfolgreiches** Playbook kann als Erfordert Aufmerksamkeit enden: Ein fehlgeschlagener Job bleibt `failed` und ein abgebrochener `aborted`, egal was in der Datei steht
 * Eine ungültige Datei (keine Meldung, ein anderer Status, fehlerhaftes YAML) wird ignoriert: Der Job bleibt erfolgreich, und seine Ausgabe nennt den Grund in einer `[WARNING]`-Zeile
-* Die Meldung erscheint auf der Job-Seite in einem bernsteinfarbenen Kasten, mit dem Detail darunter als YAML eingeklappt, als Tooltip des Status in der Liste und in der letzten Ausgabezeile des Jobs. **Erfordert Aufmerksamkeit** unter **Vergangenheit** im Jobs-Menü listet diese Jobs auf
+* Die Meldung erscheint auf der Job-Seite in einem gelben Kasten, mit dem Detail darunter als YAML eingeklappt, als Tooltip des Status in der Liste und in der letzten Ausgabezeile des Jobs. **Erfordert Aufmerksamkeit** unter **Vergangenheit** im Jobs-Menü listet diese Jobs auf
 * [Benachrichtigungen](../notifications/jobs.html) mit `onStatus: [warning]` werden für sie gesendet; die Mail und die Kanäle enthalten die Meldung, ein Webhook als [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
 * In einem Multistep gilt ein Schritt, der Aufmerksamkeit erfordert, als bestanden, und der nächste Schritt läuft; der Multistep erfordert dann ebenfalls Aufmerksamkeit. In einem [Workflow](../workflows/) zählt der Job für den nächsten Knoten als erfolgreich
 
 Jobs von Semaphore, Rundeck und Jenkins können nicht als Erfordert Aufmerksamkeit enden.
-
----
-
-## Job-Typen
-
-Der Job-Typ folgt dem `type` des Formulars, das den Job gestartet hat, wie die Liste und die Seite des Jobs ihn anzeigen:
-
-| Angezeigter Typ | Was läuft |
-|---|---|
-| `ansible` | Ein Ansible-Playbook, auf einem AnsibleForms-Runner ausgeführt |
-| `awx`, `aap`, `ascender` | Eine Job-Vorlage oder Workflow-Vorlage auf AWX, AAP oder Ascender |
-| `semaphore` | Eine Vorlage auf Semaphore UI |
-| `rundeck`, `jenkins` | Ein Job auf Rundeck oder Jenkins |
-| `workflow` | Ein [Workflow](../workflows/), dessen Playbook-Knoten als eigene Jobs darunter laufen |
-| `multistep` | Veraltet, verwenden Sie `workflow`: eine Folge von Schritten, jeder als eigener Job unter dem Hauptjob aufgezeichnet |
-
-Ein Vorlagen-Job wird als `awx`-Job gespeichert (auch in der REST-API) und mit der Art des Runners angezeigt, auf dem er lief, egal wie das Formular ihn nannte: Ein Formular vom Typ `awx`, das auf einem AAP-Runner läuft, zeigt `aap`.
-
-Siehe [Ansible-Formulare](../forms/ansible.html), [AWX-Formulare](../forms/awx.html), [Workflow-Formulare](../forms/workflow.html) und [Mehrstufige Formulare](../forms/multistep.html) für die Seite der Formulare.

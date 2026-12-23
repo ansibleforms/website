@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Un autre datacenter
-parent: Runner AnsibleForms
+title: "Un autre datacenter"
+parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # Un runner dans un autre datacenter
@@ -354,7 +354,7 @@ Sans jeton d'adhésion, une ligne de plus indique qu'il attend, avec l'empreinte
 
 ## 8. L'approuver
 
-Sans jeton d'adhésion, le runner a demandé à rejoindre : **Connexions > Runners** affiche un avis orange au-dessus de la liste, **1 Runner attend l'approbation**. Ouvrez-le, vérifiez que l'**Empreinte** est celle du journal du runner et que **Mode** indique Sortant, puis **Approuver** (voir [Approuver un runner](../runners/list.html#approving-a-runner)). Une demande que personne ne traite dans les 24 heures est supprimée, et le runner redemande à son prochain contact avec le contrôleur.
+Sans jeton d'adhésion, le runner a demandé à rejoindre l'instance : **Connexions > Runners** affiche un avis orange au-dessus de la liste, **1 Runner attend l'approbation**. Ouvrez-le, vérifiez que l'**Empreinte** est celle du journal du runner et que **Mode** indique Sortant, puis **Approuver** (voir [Approuver un runner](../runners/list.html#approving-a-runner)). Une demande que personne ne traite dans les 24 heures est supprimée, et le runner redemande à son prochain contact avec le contrôleur.
 
 Avec un jeton d'adhésion, le runner est approuvé immédiatement et sa description nomme le jeton d'adhésion. Dans les deux cas, le contrôleur conserve le jeton du runner dans un nouvel identifiant AnsibleForms, `rte-dc2-rte`, et le runner se connecte avec son propre `RTE_TOKEN` à partir de là : `RTE_JOIN_TOKEN` n'est plus utilisé, et vous pouvez le retirer de `runner.env`.
 
@@ -365,9 +365,9 @@ Avec un jeton d'adhésion, le runner est approuvé immédiatement et sa descript
 L'entrée du runner dans **Connexions > Runners** montre s'il est connecté et dans quelles images tournent ses jobs :
 
 1. **Connexions > Runners** liste le runner `rte-dc2`, de type AnsibleForms. Activez **Colonnes > Connexion** pour voir **Connecté** dans la liste
-2. Ouvrez-le. Son onglet **Paramètres** montre **Mode** Sortant et le badge **Connexion** **Connecté** ; au survol, il nomme le nœud du contrôleur qui détient le socket, la version du runner et combien de ses jobs tournent
-3. Sur le même onglet, **Image par défaut** reste à **Sa propre image (RTE_IMAGE)**, ou nomme une autre image pour les jobs de ce runner
-4. Cliquez sur **Tester la connexion** : il indique **La connexion au runner est OK**. Il n'appelle rien : il lit quel nœud du contrôleur détient le socket du runner (`runner_leases`) et vérifie le contrat qu'a parlé le runner à sa connexion
+2. Ouvrez-le. Son onglet **Détails** montre **Mode** Sortant et le badge **Connexion** **Connecté** ; au survol, il nomme le nœud du contrôleur qui détient le socket, la version du runner et combien de ses jobs tournent
+3. Dans son onglet **Paramètres**, **Image par défaut** reste à **Sa propre image (RTE_IMAGE)**, ou nomme une autre image pour les jobs de ce runner
+4. Cliquez sur **Tester la connexion** : il indique **La connexion au runner est OK**, avec la version du runner et le nœud du contrôleur. Il n'appelle rien : il lit quel nœud du contrôleur détient le socket du runner (`runner_leases`) et vérifie le contrat qu'a parlé le runner à sa connexion
 5. Donnez-lui une description, comme *Datacenter 2*
 6. Laissez **Par défaut** sur le runner du datacenter 1, sauf si chaque formulaire de playbook sans `runner:` doit s'exécuter dans le datacenter 2
 
@@ -419,7 +419,7 @@ runner: rte-dc2
 executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
-Voir [Runners](../runners.html) pour le runner par défaut et les autres types de runners.
+Voir les [runners](../runners.html) pour le runner par défaut et les autres types de runners.
 
 ---
 
@@ -437,7 +437,7 @@ Le runner écrit dans `docker logs` à partir de `notice`, y compris un échec d
 | `cannot reach the controller at wss://...: the controller's certificate is not trusted ...` | `docker logs` | Nommez la CA privée avec `NODE_EXTRA_CA_CERTS` (étape 5) |
 | `no runner socket at this address (HTTP 404 ...)`, ou `the socket was not let through (HTTP 400 ...)` | `docker logs` | Un reverse proxy ne transmet pas le WebSocket sur `/api/v2/rte/socket`, ou il manque à `CONTROLLER_URL` le chemin de base du contrôleur |
 | `the proxy wants credentials (HTTP 407 ...)` | `docker logs` | Donnez-les dans `HTTPS_PROXY` : `http://user:password@proxy:port` |
-| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Un runner `rte-dc2` existe avec un autre jeton : donnez ce jeton au runner (le mot de passe de son identifiant), ou supprimez le runner pour qu'il demande à rejoindre. Ou le jeton d'adhésion est inconnu, révoqué, expiré ou épuisé : créez-en un nouveau, ou retirez `RTE_JOIN_TOKEN` et approuvez le runner (étape 8) |
+| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Un runner `rte-dc2` existe avec un autre jeton : donnez ce jeton au runner (le mot de passe de son identifiant), ou supprimez le runner pour qu'il demande à rejoindre l'instance. Ou le jeton d'adhésion est inconnu, révoqué, expiré ou épuisé : créez-en un nouveau, ou retirez `RTE_JOIN_TOKEN` et approuvez le runner (étape 8) |
 | `the controller refused this runner (HTTP 409: ...)` | `docker logs` | Le runner `rte-dc2` existe et est approuvé, et un jeton d'adhésion ne peut pas lui donner un nouveau jeton : utilisez le jeton de son identifiant, ou faites-le changer par un admin |
 | `the controller refused this runner (4401): dialing again in 10 minute(s), or restart it once an admin acted` | `docker logs` | Suit un refus. Corrigez-en la cause, puis faites `docker restart af-runner-dc2` au lieu d'attendre |
 | `waiting for an admin to approve it in Connections > Runners` | `docker logs` | Approuvez-le (étape 8). Il est connecté, mais ne prend aucun job d'ici là |

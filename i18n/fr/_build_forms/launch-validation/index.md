@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Validation au lancement
-nav_order: 4
+title: "Validation au lancement"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # Validation au lancement
@@ -32,9 +32,9 @@ Les règles d'un formulaire (`required`, `regex`, `minValue`, `sameAs`, ...) ont
 - `rawFormData` : les valeurs des champs telles que l'utilisateur les a saisies ;
 - `extravars` : ce que reçoit le playbook, construit à partir de ces valeurs dans le navigateur.
 
-Sans validation au lancement, le serveur fait confiance aux deux. N'importe qui disposant d'un jeton valide peut appeler ce point de terminaison directement et envoyer n'importe quelles extravars, sans qu'aucune regex, aucun champ obligatoire ni aucune règle de liste ne s'applique. Pour un formulaire utilisé uniquement dans le navigateur, cela peut être acceptable ; pour un formulaire que d'autres systèmes lancent via REST, cela signifie que les règles du formulaire ne sont pas du tout appliquées.
+Sans validation au lancement, le serveur fait confiance aux deux. N'importe qui disposant d'un jeton valide peut appeler cet endpoint directement et envoyer n'importe quelles extravars, sans qu'aucune regex, aucun champ obligatoire ni aucune règle de liste ne s'applique. Pour un formulaire utilisé uniquement dans le navigateur, cela peut être acceptable ; pour un formulaire que d'autres systèmes lancent via REST, cela signifie que les règles du formulaire ne sont pas du tout appliquées.
 
-Le serveur n'a pas non plus de moyen de distinguer une requête du navigateur d'une requête envoyée par un script : les deux utilisent le même point de terminaison, le même jeton et le même corps, et les utilisateurs peuvent modifier toute requête que leur propre navigateur envoie. Une vérification n'est fiable que sur le serveur, et la validation au lancement est cette vérification.
+Le serveur n'a pas non plus de moyen de distinguer une requête du navigateur d'une requête envoyée par un script : les deux utilisent le même endpoint, le même jeton et le même corps, et les utilisateurs peuvent modifier toute requête que leur propre navigateur envoie. Une vérification n'est fiable que sur le serveur, et la validation au lancement est cette vérification.
 
 ---
 
@@ -51,6 +51,8 @@ La manière dont un lancement est validé dépend de son origine et du mode de v
 
 Le navigateur, le serveur MCP et la validation au lancement utilisent le même code pour les règles (le moteur de formulaire partagé) : les mêmes règles, dans le même ordre, avec les mêmes messages. Une erreur affichée par le navigateur est refusée par le serveur avec le même texte.
 
+Les lancements de l'assistant de chat sont vérifiés comme ceux du serveur MCP. Une [planification](../jobs/schedules.html) exécute les extravars enregistrées avec elle, sans cette vérification ; un job prévu pour s'exécuter une fois depuis un formulaire est vérifié au moment de son exécution.
+
 ---
 
 ## Dans cette section
@@ -62,7 +64,7 @@ Chaque sujet a sa propre page :
 | [L'activer](switching-it-on.html) | Pour toute l'instance, ou pour un seul formulaire |
 | [Log et enforce](log-and-enforce.html) | Ce que fait chaque mode d'un lancement qui enfreint les règles |
 | [Lignes de liste](list-rows-and-subforms.html) | Comment les lignes des champs list sont validées |
-| [Envois de fichiers](file-uploads.html) | Comment les champs fichier sont validés |
+| [Téléversement de fichiers](file-uploads.html) | Comment les champs fichier sont validés |
 | [Mots de passe](passwords.html) | Comment les champs mot de passe sont validés et tenus à l'écart des API |
 | [Relancer](relaunching.html) | Comment un job relancé est validé |
 | [Déploiement](rolling-it-out.html) | Faire passer une instance en enforce, et les limitations connues |

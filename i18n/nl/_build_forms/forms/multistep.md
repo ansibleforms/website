@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Multistep-formulieren
+title: "Multistep"
 parent: "Formuliertypen"
-nav_order: 5
-translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
+nav_order: 7
+translated_from: fa185910afbe4fc353d6c136e1dc8ecf79b20f17
 ---
 
 # Multistep-formulieren
@@ -97,10 +97,10 @@ Naast `steps` accepteert een multistep-formulier deze eigenschappen op formulier
       <td>
         <span id="step_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / verplicht</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / uniek</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -119,9 +119,9 @@ Naast `steps` accepteert een multistep-formulier deze eigenschappen op formulier
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (standaard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

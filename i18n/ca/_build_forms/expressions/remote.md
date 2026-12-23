@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Expressions remotes
-parent: Expressions
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Expressions remotes"
+parent: "Expressions"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Expressions remotes
@@ -17,10 +17,10 @@ Funcions del costat del servidor per a dates, xarxes, fitxers, SSH i noms numera
 
 ---
 
-Els exemples següents s'executen amb la propietat del camp `runLocal: false` (per defecte).  
+Els exemples següents s'executen amb la propietat del camp `runLocal: false` (per defecte).
 S'avaluen al costat del servidor.
 
-Com que avaluar codi al servidor és un risc de seguretat, l'expressió se saneja i es limita a les funcions que porta AnsibleForms i a les [funcions que hi afegeixis tu](#your-own-functions).  
+Com que avaluar codi al servidor és un risc de seguretat, l'expressió se saneja i es limita a les funcions que porta AnsibleForms i a les [funcions que hi afegeixis tu](#your-own-functions).
 Les expressions del costat del servidor estan pensades per obtenir informació de fonts de dades com ara fitxers, API REST i ordres SSH.
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Obtenir un nom amb numeració incremental
 
-En una matriu de cadenes amb números incrementals (server001, server002, ...), potser necessites trobar el següent nom disponible.  
+En una matriu de cadenes amb números incrementals (server001, server002, ...), potser necessites trobar el següent nom disponible.
 Aquesta funció també està disponible com a expressió local (sense el prefix `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

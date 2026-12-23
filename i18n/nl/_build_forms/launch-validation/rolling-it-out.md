@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Uitrollen
-parent: Launch-validatie
+title: "Uitrollen"
+parent: "Launch-validatie"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Uitrollen
@@ -32,7 +32,7 @@ Een instantie naar enforce brengen, en de bekende beperkingen
 
 Launch-validatie dekt nog niet alles:
 
-- **Wizardformulieren** kunnen niet met wijzigingen opnieuw worden gestart, en een wizardjob die vóór 7.0 is gestart, kan onder `enforce` niet opnieuw worden gestart (hij sloeg zijn stapwaarden niet op). De MCP-server kan geen wizardformulieren starten.
+- **Wizardjobs** die vóór 7.0 zijn gestart, bewaarden hun stapwaarden niet, dus ze kunnen onder `enforce` niet opnieuw worden gestart, en ook niet met wijzigingen.
 - **Het oplossen van placeholders** in de browser gebruikt nog een eigen kopie van de code van de server; in zeldzame randgevallen (`__undefined__`, aanhalingstekens binnen expressies) kunnen de twee een placeholder verschillend oplossen. `log` brengt zulke verschillen aan het licht.
 - **`runLocal`**-expressies draaien in de browser in de JavaScript-engine van de browser, en op de server in een sandbox; dezelfde code geeft hetzelfde resultaat, behalve waar die afhangt van de tijdzone of de locale van de browser.
 

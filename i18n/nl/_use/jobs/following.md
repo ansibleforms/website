@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Een job volgen
-parent: Jobs
-nav_order: 2
-translated_from: 0975084ad52e095d60ba510309e4531d075e4072
+title: "Een job volgen"
+parent: "Jobs"
+nav_order: 3
+translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
 ---
 
 # Een job volgen
@@ -19,7 +19,7 @@ Live uitvoer, extravars, filters en downloads
 
 ## Een job volgen
 
-Klik je op een job, dan opent zijn pagina: het formulier van de job als titel, de acties in de kop en de uitvoer eronder.
+Klik je op een job, dan opent zijn pagina: zijn nummer als titel (**Job #73**), zijn acties ernaast en zijn uitvoer eronder.
 
 ![De uitvoer van een job](../assets/screenshots/job-output.jpg)
 
@@ -27,13 +27,13 @@ Vanaf 7.3.0 bestaat de pagina uit kaarten, en elke kaart klapt in onder haar kop
 
 | Kaart | Wat ze toont |
 |---|---|
-| **Overzicht** | De naam, status en het type van de job als kop, en de gegevens eronder in een raster van drie kolommen (twee, en dan één, op een smalle pagina) |
+| **Overzicht** | Het formulier, de status en het type van de job als kop, en zijn feiten eronder: wat er draaide en op welke hosts, wie hem startte, en wanneer. Een job met een goedkeuring heeft hier ook zijn [fasen en stemmen](../profile/approvals/answering.html#who-voted) |
 | **Workflow** | Bij een workflowjob, ook een workflowjob van AWX of AAP, de graaf en het aantal knooppunten (zie [De workflowgraaf](#the-workflow-graph)) |
 | **Uitvoer** | De uitvoer van de job en de werkbalk ervan |
 
 Een job die op AWX, AAP, Ascender, Jenkins, Semaphore of Rundeck draaide, toont daar zijn nummer als link naar zijn pagina in die tool, geopend in een nieuw tabblad. De link wordt bij de job bewaard, dus hij blijft werken wanneer de runner later wordt hernoemd of verwijderd.
 
-De pagina wordt live bijgewerkt: de server stuurt een gebeurtenis telkens als een job wordt gestart, van status verandert, uitvoer schrijft of wordt verwijderd, en de pagina leest de job opnieuw, zodat de uitvoer groeit terwijl de job schrijft. De lijst met jobs wordt op dezelfde manier bijgewerkt. **Vernieuwen** laadt de job handmatig opnieuw.
+De pagina wordt live bijgewerkt: de server stuurt een event telkens als een job wordt gestart, van status verandert, uitvoer schrijft of wordt verwijderd, en de pagina leest de job opnieuw, zodat de uitvoer groeit terwijl de job schrijft. De lijst met jobs wordt op dezelfde manier bijgewerkt.
 
 Zolang je aan het eind van de uitvoer staat, volgt de pagina die naar beneden terwijl er nieuwe regels binnenkomen. Scrol omhoog om een eerdere regel te lezen, en de pagina blijft waar je bent: **Naar nieuwste** verschijnt dan onderaan over de uitvoer, en wordt **Nieuwe regels** zodra er meer zijn binnengekomen. Klik erop, of scrol terug naar het eind, om de nieuwe regels weer te volgen. De uitvoer op de pagina van het formulier, na **Verzenden**, en het [serverlog](../production/logs.html) volgen hun nieuwe regels op dezelfde manier.
 
@@ -46,7 +46,6 @@ De werkbalk van de uitvoer heeft:
 | **Parameters tonen** | Neemt bij een Jenkins-job de plaats in van **Toon extravars**: de waarden waarmee hij draaide, zijn buildparameters |
 | **Payload tonen** | Neemt bij een Rundeck-job de plaats in van **Toon extravars**: de payload die hem werd gestuurd |
 | **Hosts en taken** | Toont de hosts en taken van een playbook over de uitvoer (zie [Hosts en taken](#hosts-and-tasks)) |
-| **Vernieuwen** | Laadt de uitvoer opnieuw |
 | **Filter toepassen** | Verbergt de taken waarvan de naam overeenkomt met het uitvoerfilter; **Filter verwijderen** toont ze weer |
 | **Uitvoer kopiëren** | Kopieert de uitvoer als platte tekst, met of zonder het filter |
 | **Uitvoer downloaden** | Downloadt de uitvoer als `ansibleforms-job-<id>.txt` |
@@ -55,7 +54,7 @@ De werkbalk van de uitvoer heeft:
 
 Links in de werkbalk klapt de knop **Alles samenvouwen** elke sectie van de uitvoer in (elke play en taak) en wordt dan **Alles uitvouwen**, waarmee je ze weer uitklapt.
 
-**Toon extravars** vereist de roloptie `showExtravars` en **Toon artifacts** de roloptie `showArtifacts` (zie [rolopties](../repositories/roles.html#role-options)). Waarden van wachtwoordvelden en sleutels die overeenkomen met [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX), worden gemaskeerd.
+**Toon extravars** vereist de rolinstelling `showExtravars` en **Toon artifacts** de rolinstelling `showArtifacts` (zie [rolinstellingen](../repositories/role-options.html)). Waarden van wachtwoordvelden en sleutels die overeenkomen met [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX), worden gemaskeerd.
 
 Het filter wordt ingesteld met [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), standaard `\[low\]`. Zet `[low]` in de naam van een taak die veel ruis geeft, en **Filter toepassen** verbergt die taak en haar regels.
 
@@ -81,13 +80,13 @@ Vanaf 7.3.0 heeft een lange uitvoer, op de pagina van de job en onder een formul
 | **2 mislukt** | Telt de mislukte taken, zonder de fouten die Ansible moest negeren; elke klik gaat naar de volgende, uitgeklapt en gemarkeerd. Zonder mislukte taken telt **1 fout** in plaats daarvan de foutregels |
 | Regelnummers | Elk regelnummer linkt naar zijn regel, zoals `#L45` in het adres: wie dat adres opent, scrolt naar de regel en ziet hem gemarkeerd |
 | Knoppen omhoog en omlaag | Verschijnen rechtsonder zodra de pagina is gescrold, om terug te gaan naar het begin of naar het eind |
-| **Bezig** en **Afbreken** | Terwijl de job draait, blijft de balk van de pagina van het formulier onderaan het venster staan, en **Afbreken** daar stopt de job meteen |
+| **Bezig** en **Afbreken** | Terwijl de job draait, blijft onderaan het venster een balk met zijn status staan. **Afbreken** daar stopt de job meteen, terwijl **Job afbreken** bovenaan het eerst vraagt |
 
 ---
 
 ## Resultaten van taken
 
-Vanaf 7.3.0 opent een resultaatregel van een host in de uitvoer van een playbook dat resultaat in een dialoog **Resultaat van de taak**, zoals AWX dat doet. De regel, de body van het resultaat erna (`=> { ... }`) en de fout die vóór een mislukt resultaat is afgedrukt, lichten bij hover op als één blok, en een klik opent de dialoog. Het werkt op de pagina van de job en onder een formulier na **Verzenden**, voor een playbook dat op een AnsibleForms-runner van 7.3.0 of later draaide, omdat het resultaat uit dezelfde gebeurtenissen komt als [Hosts en taken](#hosts-and-tasks). De dialoog heeft deze tabbladen:
+Vanaf 7.3.0 opent een resultaatregel van een host in de uitvoer van een playbook dat resultaat in een dialoogvenster **Resultaat van de taak**, zoals AWX dat doet. De regel, de body van het resultaat erna (`=> { ... }`) en de fout die vóór een mislukt resultaat is afgedrukt, lichten bij hover op als één blok, en een klik opent het dialoogvenster. Het werkt op de pagina van de job en onder een formulier na **Verzenden**, voor de jobs die [Hosts en taken](#hosts-and-tasks) hebben, omdat het resultaat uit dezelfde events komt. Het dialoogvenster heeft deze tabbladen:
 
 | Tabblad | Wat het toont |
 |---|---|
@@ -101,7 +100,7 @@ Vanaf 7.5.0 wordt het volledige resultaat, en daarmee de tabbladen **JSON**, **Y
 
 ## De workflowgraaf
 
-Vanaf 7.3.0 schuift de graaf van een lopende workflow mee om het lopende knooppunt in beeld te houden. Scrol je de graaf weg, dan blijft hij waar je hem neerzet, met een knop **Lopende node volgen** om weer te volgen. Beweeg je over een knooppunt, dan verschijnt zijn kaart met de volledige naam en komen het knooppunt en zijn koppelingen op de voorgrond, met de rest van de graaf vervaagd. De graaf heeft de knoppen **Aanpassen aan scherm** en **Volledig scherm**, en onder een formulier na **Verzenden** opent een klik op een knooppunt de uitvoer ervan, net als op de pagina van de job.
+Vanaf 7.3.0 schuift de graaf van een lopende workflow mee om het lopende knooppunt in beeld te houden. Scrol je de graaf weg, dan blijft hij waar je hem neerzet, met een knop **Lopende node volgen** om weer te volgen. Beweeg je over een knooppunt, dan verschijnt zijn kaart met de volledige naam en komen het knooppunt en zijn koppelingen op de voorgrond, met de rest van de graaf vervaagd. De graaf beweegt mee als je sleept, zoomt met het muiswiel of zijn knoppen **+** en **-**, heeft de knoppen **Aanpassen aan scherm** en **Volledig scherm**, en onder een formulier na **Verzenden** opent een klik op een knooppunt de uitvoer ervan, net als op de pagina van de job.
 
 Een knooppunt dat een [herstart vanaf het mislukte knooppunt](../workflows/running.html#relaunch-from-the-failed-node) heeft overgenomen, is grijs, met *uit de vorige run* als status: het voerde in deze run geen job uit, dus het heeft geen uitvoer om te openen.
 
@@ -118,11 +117,11 @@ Vanaf 7.7.0 toont een Ascender-workflowjob ook wat Ascender aan zijn knooppunten
 
 ## Hosts en taken
 
-Sinds 7.3.0 legt een playbookjob die op een AnsibleForms-runner van 7.3.0 of later draaide, zijn gestructureerde gebeurtenissen vast naast zijn tekstuitvoer: elke play, taak en elk hostresultaat, en de recap. **Hosts en taken**, in de werkbalk van de uitvoer, toont ze in een paneel over de uitvoer, op de pagina van de job en onder een formulier na **Verzenden**. Het wordt aangeboden zodra de job gebeurtenissen heeft, en het paneel wordt om de paar seconden opnieuw gelezen terwijl de job draait:
+Sinds 7.3.0 legt een playbookjob die op een AnsibleForms-runner van 7.3.0 of later draaide, zijn gestructureerde events vast naast zijn tekstuitvoer: elke play, taak en elk hostresultaat, en de recap. Vanaf 7.5.0 heeft een job op AWX, AAP of Ascender ze ook. **Hosts en taken**, in de werkbalk van de uitvoer, toont ze in een paneel over de uitvoer, op de pagina van de job en onder een formulier na **Verzenden**. Het wordt aangeboden zodra de job events heeft, en het paneel volgt de job terwijl hij draait:
 
 | Weergave | Wat ze toont |
 |---|---|
-| **Raster** | De recap per host (ok, gewijzigd, mislukt, onbereikbaar, overgeslagen, gered, genegeerd), en daarna een raster van hosts tegen taken: elke cel is gekleurd naar het resultaat van de host voor die taak, met bericht en tijd bij hover, of *niet uitgevoerd* |
+| **Taak** | De hosts, elk met zijn aantallen (ok, changed, failed, unreachable, skipped, rescued, ignored), daarna de taken per play, elk met haar resultaten en haar tijd, of *niet uitgevoerd*. Een klik op een host toont alleen zijn resultaten, een klik op een taak opent het resultaat en het bericht van elke host |
 | **Tijdlijn** | Elke taak als balk, zo lang als de traagste host erover deed, met de tijd in seconden en het totaal |
 
-De tekstuitvoer blijft zoals hij is. De gebeurtenissen worden geschreven door de eigen callback-plugin `af_events` van de runner, dus het playbook hoeft niet te veranderen.
+De tekstuitvoer blijft zoals hij is. Op een AnsibleForms-runner worden de events geschreven door zijn eigen callback-plugin `af_events`, op de andere worden ze uit de eigen events van de job gelezen, dus het playbook hoeft niet te veranderen.

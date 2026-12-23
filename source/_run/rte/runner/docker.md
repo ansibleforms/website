@@ -8,7 +8,7 @@ nav_order: 3
 # The runner on Docker and Podman
 {: .no_toc }
 
-Run the Runner on a container host, its jobs in containers next to it
+Run the runner on a container host, its jobs in containers next to it
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,10 +18,10 @@ Run the Runner on a container host, its jobs in containers next to it
 
 ## Before you start
 
-The Runner starts a container per job through the engine's API, so it needs the engine's socket and nothing else of the host.
+The runner starts a container per job through the engine's API, so it needs the engine's socket and nothing else of the host.
 
 1. Pick a token for it, at least 16 characters, as `RTE_TOKEN`: the controller keeps it for it once it joins.
-2. Optionally, have a [join token](../../runners/list.html#join-tokens) (`afj_...`) as `RTE_JOIN_TOKEN`: it approves the Runner at once, the first time. Without one, an admin approves it under **Connections > Runners** (see [Approving a runner](../../runners/list.html#approving-a-runner)).
+2. Optionally, have a [join token](../../runners/list.html#join-tokens) (`afj_...`) as `RTE_JOIN_TOKEN`: it approves the runner at once, the first time. Without one, an admin approves it under **Connections > Runners** (see [Approving a runner](../../runners/list.html#approving-a-runner)).
 3. Give it a name with `RTE_NAME`: without one it is called `rte-<hostname>-<port>`, which changes with the container.
 
 Each job's container runs the image `RTE_IMAGE` names, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` by default: the host pulls it when it does not have it.
@@ -30,10 +30,10 @@ Each job's container runs the image `RTE_IMAGE` names, `ghcr.io/ansibleforms/ans
 
 ## Docker
 
-Mount the Docker socket, and give the Runner's user (uid 1000) the socket's group so it may open it.
+Mount the Docker socket, and give the runner's user (uid 1000) the socket's group so it may open it.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_JOIN_TOKEN=<a join token, afj_...> \
@@ -42,7 +42,7 @@ docker run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-The volume on `/app/dist/persistent` holds its spool and its files cache: keep it, so a restarted Runner reads on where it stopped. Nothing needs to reach an outbound Runner: publish no port.
+The volume on `/app/dist/persistent` holds its spool and its files cache: keep it, so a restarted runner reads on where it stopped. Keep the host name too: the runner finds its jobs' containers by it, so a new container with another name leaves the running jobs behind, and they end as abandoned. Nothing needs to reach an outbound runner: publish no port.
 
 ---
 
@@ -54,6 +54,7 @@ The same as a service, its state on a named volume.
 services:
   runner:
     image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+    hostname: af-runner         # fixed: a new container finds the jobs of the one before
     restart: unless-stopped
     environment:
       CONTROLLER_URL: https://forms.example.com
@@ -73,10 +74,10 @@ volumes:
 
 ## Podman
 
-Set `RTE_ENGINE=podman` and mount the Podman socket where the Runner looks for it, `/run/podman/podman.sock`.
+Set `RTE_ENGINE=podman` and mount the Podman socket where the runner looks for it, `/run/podman/podman.sock`.
 
 ```bash
-podman run -d --name af-runner --restart unless-stopped \
+podman run -d --name af-runner --hostname af-runner --restart unless-stopped \
   -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
   -e RTE_ENGINE=podman \
@@ -85,16 +86,16 @@ podman run -d --name af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-The Runner runs as uid 1000, so that user must be able to open the socket. A rootless Podman's socket is under `$XDG_RUNTIME_DIR/podman/podman.sock`: mount that one instead. A socket mounted elsewhere is named with `RTE_ENGINE_SOCKET`.
+The runner runs as uid 1000, so that user must be able to open the socket. A rootless Podman's socket is under `$XDG_RUNTIME_DIR/podman/podman.sock`: mount that one instead. A socket mounted elsewhere is named with `RTE_ENGINE_SOCKET`.
 
 ---
 
 ## Inbound
 
-An inbound Runner listens on its `PORT`, and the controller dials it there.
+An inbound runner listens on its `PORT`, and the controller dials it there.
 
 ```bash
-docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
+docker run -d --name af-runner --hostname af-runner --restart unless-stopped -p 8000:8000 \
   -e RTE_MODE=inbound -e CONTROLLER_URL=https://forms.example.com \
   -e RTE_URL=http://runner-1.example.com:8000 \
   -e RTE_NAME=runner-1 -e RTE_TOKEN=<at least 16 characters> \
@@ -105,19 +106,21 @@ docker run -d --name af-runner --restart unless-stopped -p 8000:8000 \
 
 With `CONTROLLER_URL` it asks to join, and `RTE_URL` is the address the controller dials. Without `CONTROLLER_URL` it makes no call: add its runner under **Connections > Runners**, type AnsibleForms, mode **Inbound**, as [Inbound](../modes.html#inbound) shows.
 
+Over plain `http` the token crosses the network unencrypted, and the runner warns about it: keep it on a private network, or serve the socket over TLS with [`HTTPS=1`](settings.html#the-runner-itself).
+
 ---
 
 ## Host folders in the jobs
 
-From 7.9.0, like AWX's "Paths to expose to isolated jobs", `RTE_JOB_MOUNTS` gives every job's container folders or files of the host. It is a comma separated list of `host:container[:ro|rw]`, both paths absolute and read-only unless `rw`, for an `ansible.cfg`, roles, collections or python packages kept on the host. A Runner with a wrong entry does not start, and says which one:
+From 7.9.0, like AWX's "Paths to expose to isolated jobs", `RTE_JOB_MOUNTS` gives every job's container folders or files of the host. It is a comma separated list of `host:container[:ro|rw]`, both paths absolute and read-only unless `rw`, for an `ansible.cfg`, roles, collections or python packages kept on the host. A runner with a wrong entry does not start, and says which one:
 
 ```bash
 -e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
 ```
 
-The first path is the Runner's own. In a container of the same engine, it finds its own mounts on the first job and gives the job the host's folder behind the mount that path is under: above, the folders of the `af-runner` volume. Run directly on a host, as [the binary](#the-binary) is, the Runner's paths are the host's.
+The first path is the runner's own. In a container of the same engine, it finds its own mounts on the first job and gives the job the host's folder behind the mount that path is under: above, the folders of the `af-runner` volume. Run directly on a host, as [the binary](#the-binary) is, the runner's paths are the host's.
 
-`PYTHONPATH`, when it is set on the Runner, reaches every job too, for python packages mounted this way. On Kubernetes the same setting mounts volumes of the Runner's pod instead (see [The Runner's volumes in the jobs](kubernetes.html#the-runners-volumes-in-the-jobs)).
+`PYTHONPATH`, when it is set on the runner, reaches every job too, for python packages mounted this way. On Kubernetes the same setting mounts volumes of the runner's pod instead (see [The runner's volumes in the jobs](kubernetes.html#the-runners-volumes-in-the-jobs)).
 
 ---
 

@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Tipos de formulário"
-nav_order: 3
+title: "Ficheiros de formulário"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Tipos de formulário
+# Ficheiros de formulário
 {: .no_toc }
 
 Definir os formulários que os seus utilizadores preenchem
@@ -72,12 +72,14 @@ Um nome de formulário pode ser definido mais de uma vez quando cada cópia é p
 # primeiro : as versões anteriores à 7.9 carregam esta cópia e ignoram a outra
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 e posteriores : esta cópia
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -94,7 +96,7 @@ O tipo de um formulário decide o tipo de [runner](../runners.html) em que a sua
 
 - `runner: <name>` no formulário escolhe um runner desse tipo pelo nome; sem ele, a tarefa é executada no runner predefinido do tipo.
 - Um runner desativado em **Ligações > Runners** faz falhar a tarefa, quer o formulário o indique, quer seja o predefinido. A tarefa nunca recorre a outro runner.
-- Quando uma das [funções](../repositories/roles.html#role-fields) do utilizador enumera `runners`, a tarefa só pode ser executada num runner que essa função enumere, caso contrário é recusada. As funções sem essa lista não a limitam, e um administrador nunca é limitado.
+- Quando uma das [funções](../repositories/roles/fields.html) do utilizador enumera `runners`, a tarefa só pode ser executada num runner que essa função enumere, caso contrário é recusada. As funções sem essa lista não a limitam, e um administrador nunca é limitado.
 
 ---
 
@@ -104,14 +106,10 @@ As páginas seguintes descrevem em detalhe as propriedades dos formulários:
 
 | Página | O que abrange |
 |---|---|
-| [Propriedades comuns](common.html) | Propriedades que se aplicam a todos os tipos de formulário (`name`, `description`, `help`, `type`, `fields`) |
-| [Formulários de Ansible](ansible.html) | Propriedades específicas de `type: ansible` |
-| [Formulários de AWX](awx.html) | Propriedades específicas de `type: awx` |
-| [Formulários de Semaphore](semaphore.html) | Propriedades específicas de `type: semaphore`, que executa um template de Semaphore |
-| [Formulários de Rundeck](rundeck.html) | Propriedades específicas de `type: rundeck`, que executa um job de Rundeck |
-| [Formulários de Jenkins](jenkins.html) | Propriedades específicas de `type: jenkins`, que executa um build de um job de Jenkins |
-| [Formulários de vários passos](multistep.html) | Propriedades específicas de `type: multistep`, obsoleto em favor de `workflow` |
-| [Formulários de workflow](workflow.html) | Propriedades específicas de `type: workflow`, que executa um [workflow](../workflows/) |
+| [Tipos de formulário](../form-types.html) | As propriedades de cada tipo de formulário, dos playbooks de Ansible aos workflows |
+| [Propriedades comuns](common.html) | Propriedades que se aplicam a todos os tipos de formulário (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Categorias](../repositories/categories.html) | Agrupar os formulários na página Formulários |
+| [Constantes](../repositories/constants.html) | Valores que todos os formulários podem reutilizar |
 | [Assistente](wizard.html) | Dividir os dados de um formulário por várias páginas (funciona sobre qualquer tipo de formulário executável) |
 | [Subform](subform.html) | Os subformulários só usam as propriedades comuns |
 | [Pontos de aprovação](approval.html) | Colocar uma tarefa em pausa até ser aprovada (`approval`) |

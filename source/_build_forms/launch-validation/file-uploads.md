@@ -27,6 +27,8 @@ A file is uploaded before the form is launched, in two steps:
 1. The browser uploads the file with `POST /api/v2/job/upload`. The server stores it in `UPLOAD_PATH`.
 2. The launch request describes that upload in its `files` part.
 
+The upload needs the `allowFileUploads` [role option](../repositories/role-options.html), on unless a role turns it off.
+
 Launch validation then checks the description against the disk:
 
 * The file must exist inside `UPLOAD_PATH`.

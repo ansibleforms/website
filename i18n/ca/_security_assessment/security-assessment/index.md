@@ -1,9 +1,11 @@
 ---
 layout: default
-title: Visió general
+title: "Visió general"
 nav_order: 1
 permalink: /security-assessment/
-translated_from: 4357493c88da7b9bbd30f0a5ea185be3e6438abd
+redirect_from:
+  - /security/
+translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
 ---
 
 # Avaluació de seguretat
@@ -31,10 +33,11 @@ Les pàgines responen les preguntes d'una revisió de seguretat, des del disseny
 
 | Pàgina | Què tracta |
 |---|---|
+| [Enduriment](../security/hardening.html) | Protegeix una instància: el compte d'administrador, els límits d'inici de sessió, les expressions, les dades de les tasques i les opcions de rol |
 | [Mesures de seguretat](measures.html) | Inici de sessió, permisos, secrets desats, el registre d'auditoria, el navegador, el servidor, les connexions i els contenidors |
 | [Desenvolupament segur](development.html) | Com es revisa i es prova un canvi, l'anàlisi del codi i de les dependències, com es construeixen les imatges, les versions amb suport |
 | [Comunicar una vulnerabilitat](reporting.html) | Com comunicar un problema en privat, i què passa després |
 | [Avisos de seguretat](advisories.html) | Totes les vulnerabilitats publicades, amb el seu CVE, la seva gravetat i la versió que les corregeix |
 | [PMF de l'avaluació](faq.html) | Respostes breus a les preguntes que més fan els qüestionaris de seguretat |
 
-Per protegir una instància en lloc d'avaluar-la, consulta [Seguretat](../security/) a la guia de l'administrador.
+Per protegir una instància en lloc d'avaluar-la, comença per [Enduriment](../security/hardening.html), i després [HTTPS](../security/https.html) i [Claus de xifratge](../security/secrets.html).

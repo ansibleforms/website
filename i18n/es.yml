@@ -15,28 +15,36 @@ gh_edit_source: i18n/es
 
 just_the_docs:
   collections:
-    introduction:
-      name: Introducción
     get_started:
-      name: Primeros pasos
-    configure:
-      name: Configurar
-    run:
-      name: Ejecutar
+      name: "Primeros pasos"
+    install:
+      name: "Instalar"
+    use:
+      name: "Usar"
     build_forms:
       name: "Formularios"
     workflows:
       name: "Workflows"
+    run:
+      name: "Runners"
+    builders:
+      name: "Builders"
+    access:
+      name: "Acceso"
+    secrets:
+      name: "Credenciales y secretos"
     notifications:
-      name: Notificaciones
-    use:
-      name: Guía de usuario
+      name: "Notificaciones"
+    administer:
+      name: "Administración"
+    git:
+      name: "Configuración como código"
     integrate:
-      name: Integrar
+      name: "Integrar"
     security_assessment:
-      name: Seguridad
+      name: "Seguridad"
     reference:
-      name: Referencia
+      name: "Referencia"
 
 # The version selector (_includes/version_select.html) : a list is replaced, not merged
 docs_versions:

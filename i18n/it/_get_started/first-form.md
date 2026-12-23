@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Il tuo primo modulo
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "Il tuo primo modulo"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # Il tuo primo modulo
@@ -16,19 +16,11 @@ Scrivi un playbook, crea un modulo per esso nel Designer, avvialo e ritrova il j
 
 ---
 
-Questo tutorial parte da un'installazione nuova, vedi [Installazione](installation/). Richiede circa quindici minuti.
+Questo tutorial parte da un'installazione nuova, vedi [Installazione](installation/). Installare AnsibleForms richiede circa quindici minuti. Ti serve anche il suo account amministratore: `admin` / `AnsibleForms!123` in una nuova installazione, o i tuoi valori [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME). La password predefinita va cambiata al primo accesso.
 
 ---
 
-## 1. Accedi
-
-Apri AnsibleForms in un browser e accedi come amministratore. L'account predefinito è `admin` / `AnsibleForms!123` (o i tuoi valori [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); si apre la pagina **Moduli**:
-
-![La pagina Moduli, con moduli di esempio](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Scrivi il playbook Ansible
+## 1. Scrivere il playbook Ansible
 
 Un modulo `ansible` esegue un playbook dalla cartella dei playbook, quindi il playbook viene prima. Salva questo come `hello.yaml`:
 
@@ -98,15 +90,15 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quando un repository git ha **Usare per playbook?** attivato, i playbook vengono eseguiti da quel repository: fai il commit di `hello.yaml` lì. Vedi [Designer e git](gui/designer-and-git.html).
+> Quando un repository git ha il tipo di utilizzo **Playbook**, i playbook vengono eseguiti da quel repository: fai il commit di `hello.yaml` lì. Vedi [Designer e git](gui/designer-and-git.html).
 
 ---
 
-## 3. Crea il modulo
+## 2. Creare il modulo
 
 I moduli sono file YAML nella cartella dei moduli. Il Designer li modifica nel browser e li controlla prima di salvarli.
 
-1. Fai clic su **Designer** nel menu in alto, poi su **Moduli** nel menu a sinistra.
+1. Con l'accesso effettuato come amministratore, fai clic su **Designer** nel menu in alto, poi su **Moduli** nel menu a sinistra.
 2. Fai clic sull'interruttore in alto a destra (**Avvia designer**). Blocca la configurazione in modo che nessun altro la modifichi nello stesso momento, e poi mostra **Bloccato da me**.
 3. Fai clic su **Nuovo file**, il primo pulsante della barra degli strumenti, e inserisci il nome file `hello-world.yaml`. Il Designer vi aggiunge un modulo chiamato `New Form`.
 4. Sostituisci lo YAML nell'editor con questo modulo:
@@ -172,7 +164,7 @@ Il modulo usa quattro tipi di campo:
 
 ---
 
-## 4. Avvialo
+## 3. Avviarlo
 
 Apri il modulo dalla pagina **Moduli**: fai clic su **Moduli** nel menu in alto e scegli **Hello world** nella categoria **Default**. Inserisci il tuo nome e cambia gli altri campi se vuoi. Fai clic su **Mostra variabili extra** per vedere cosa riceverà il playbook, poi fai clic su **Invia**:
 
@@ -180,7 +172,7 @@ Apri il modulo dalla pagina **Moduli**: fai clic su **Moduli** nel menu in alto 
 
 ---
 
-## 5. Segui l'output
+## 4. Seguire l'output
 
 Il job parte subito, e il suo output compare sotto il modulo mentre viene eseguito, terminando con una barra **Completato**:
 
@@ -192,13 +184,13 @@ L'avviso sul localhost implicito è normale senza un inventario; un modulo reale
 
 ---
 
-## 6. Ritrovalo nella cronologia dei job
+## 5. Ritrovarlo nella cronologia dei job
 
 Ogni avvio viene conservato come job. Fai clic su **Job** nel menu in alto: il nuovo job è in cima a **Tutti i job**.
 
-Fai clic sul job per rivederne l'output, e su **Mostra variabili extra** per vedere cosa è stato inviato. Le icone davanti a ogni job lo rilanciano o lo eliminano:
+Fai clic sul job per rivederne l'output, e su **Mostra variabili extra** per vedere cosa è stato inviato. Il menu (⋮) alla fine della riga di ogni job lo rilancia o lo elimina:
 
-![La cronologia dei job](assets/screenshots/job-output.jpg)
+![Un job e il suo output](assets/screenshots/job-output.jpg)
 
 ---
 

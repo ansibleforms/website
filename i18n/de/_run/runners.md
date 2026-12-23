@@ -1,17 +1,17 @@
 ---
 layout: default
-title: Runner
+title: "Einen Runner verbinden"
 nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
+translated_from: a00624bcf872fb00e4bf315ca3f8c91b944a3e54
 ---
 
 # Runner
 {: .no_toc }
 
-Wo Jobs laufen: der Runner von AnsibleForms, AWX, AAP, Ascender und andere
+Wo Jobs laufen: der AnsibleForms-Runner, AWX, AAP, Ascender und andere
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -24,6 +24,8 @@ Für Administratoren: Fügen Sie die Runner hinzu, auf denen Ihre Jobs laufen, w
 ---
 
 ## In diesem Abschnitt
+
+Jeder Schritt hat eine eigene Seite:
 
 | Seite | Inhalt |
 |---|---|
@@ -40,10 +42,14 @@ Seit Version 7 führt die App selbst nichts aus: Jeder Job läuft auf einem **Ru
 | Formulartyp | Läuft auf einem Runner vom Typ | Was läuft |
 |---|---|---|
 | `ansible` | AnsibleForms | Ein Playbook, in einem Container einer Ausführungsumgebung |
-| `awx`, `aap`, `ascender` | AWX (die Varianten AWX, AAP und Ascender) | Ein Job- oder Workflow-Template |
+| `awx` | AWX, in jeder Variante | Ein Job- oder Workflow-Template |
+| `aap` | AWX, in jeder Variante | Ein Job- oder Workflow-Template |
+| `ascender` | AWX, in jeder Variante | Ein Job- oder Workflow-Template |
 | `semaphore` | Semaphore | Ein Semaphore UI-Template |
 | `rundeck` | Rundeck | Ein Rundeck-Job |
 | `jenkins` | Jenkins | Ein Jenkins-Job |
+
+AWX, AAP und Ascender sind Varianten eines einzigen Runner-Typs mit einem gemeinsamen Standard-Runner: Ein `aap`-Formular, das keinen Runner nennt, läuft auf diesem Standard, unabhängig von dessen Variante.
 
 Ein Formular vom Typ `workflow` oder `subform` hat keinen eigenen Runner: Jeder Knoten eines [Workflows](workflows/) wählt seinen eigenen. Ein Knoten mit `runner:` läuft auf diesem Runner (dem von AnsibleForms oder einem Template oder Job auf AWX, Semaphore, Rundeck oder Jenkins), jeder andere auf dem Standard-Runner vom Typ AnsibleForms, sodass die Knoten eines Jobs auf verschiedenen Runnern laufen können. Das Formular `multistep`, seit 7 veraltet und durch Workflows ersetzt, funktioniert genauso: Jeder seiner Schritte läuft auf dem Runner, den sein eigener Typ braucht.
 

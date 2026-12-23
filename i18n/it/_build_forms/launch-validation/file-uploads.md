@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Caricamento di file
-parent: Validazione all'avvio
+title: "Caricamento di file"
+parent: "Validazione all'avvio"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # Caricamento di file
@@ -27,6 +27,8 @@ Un file viene caricato prima che il modulo venga avviato, in due passi:
 
 1. Il browser carica il file con `POST /api/v2/job/upload`. Il server lo salva in `UPLOAD_PATH`.
 2. La richiesta di avvio descrive quel caricamento nella sua parte `files`.
+
+Il caricamento richiede l'[opzione di ruolo](../repositories/role-options.html) `allowFileUploads`, attiva a meno che un ruolo non la disattivi.
 
 La validazione all'avvio confronta poi la descrizione con il disco:
 

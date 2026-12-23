@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Eine Schwachstelle melden
-nav_order: 4
-translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
+title: "Eine Schwachstelle melden"
+nav_order: 5
+translated_from: 638293db9a6911d7c97ddada92f6be8b4a6f02ff
 ---
 
 # Eine Schwachstelle melden
@@ -18,7 +18,7 @@ Wie Sie ein Sicherheitsproblem vertraulich melden und was danach passiert
 
 ## Vertraulich melden
 
-AnsibleForms verwahrt Zugangsdaten und Vault-Tokens, melden Sie ein Sicherheitsproblem also nie in einem öffentlichen Issue:
+AnsibleForms verwahrt Anmeldedaten und Vault-Tokens, melden Sie ein Sicherheitsproblem also nie in einem öffentlichen Issue:
 
 1. Öffnen Sie **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: ein privates Advisory, das nur die Maintainer sehen.
 2. Steht Ihnen diese Seite nicht zur Verfügung, öffnen Sie ein normales Issue, das nur sagt, dass Sie eine Sicherheitsmeldung haben, und um einen privaten Kanal bittet: keine Details, kein Reproduktionsbeispiel, keine Versionsnummern. Ein Maintainer öffnet ein privates Advisory und lädt Sie dazu ein.
@@ -60,5 +60,5 @@ Die Richtlinie zieht die Grenze dort, wo das Rollenmodell sie zieht:
 |---|---|
 | Alles, was ein angemeldeter Benutzer über das hinaus erreicht, was seine Rolle erlaubt | Befunde, die ein bereits kompromittiertes Admin-Konto voraussetzen: Ein Admin, der beliebige Playbooks ausführt, ist das Produkt |
 | Alles, was ohne Anmeldung erreichbar ist | Scannerberichte ohne nachgewiesene Auswirkung |
-| Gespeicherte Zugangsdaten, die lesbar werden oder in ein Protokoll geschrieben werden | |
+| Gespeicherte Anmeldedaten, die lesbar werden oder in ein Protokoll geschrieben werden | |
 | Injection in die Shell, die Datenbank oder den Browser | |

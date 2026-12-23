@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: 表单字段
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "字段"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # List 字段
@@ -22,12 +22,13 @@ list 字段显示一个由多行组成的表格，每一行都在专用的**子�
 
 list 字段提供以下功能：
 
-- 每一行都在全屏子表单中编辑，可以使用所有字段类型，包括嵌套列表。
+- 每一行都在子表单中编辑，子表单打开时会取代表单，可以使用所有字段类型，包括嵌套列表。
 - 子表单本身就是一个类型为 `subform` 的独立表单，可以在不同表单的**多个 list 字段中复用**（例如客户、供应商、订单……共用同一个 `Address` 子表单）。
 - 标记属性（ `insertMarker` 、 `updateMarker` 、 `deleteMarker` ）支持幂等的 playbook 模式。
 - 当 `allowDelete: false` 时，已有的行受到保护；只有在当前会话中添加的行（带有 `insertMarker` ）才能删除。
 - `columns` 属性控制哪些子表单字段作为列显示在汇总表格中。
 - 从 7.6.0 起， `readonlyColumns` 让选定的子表单字段在已有行上保持只读，而新行仍可填写这些字段。
+- 从 7.11.0 起， `protectMarker` 可防止选定的行被删除， `protectedColumns` 可让这些行的部分字段保持只读。
 - 输出始终是一个对象数组。生成 extravars 时，会遵循子表单字段上声明的 `model` 、 `output` 、 `outputObject` 和 `valueColumn` 。
 
 ---
@@ -105,10 +106,10 @@ list 字段提供以下功能：
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / 必填</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / 唯一</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">在版本 {{ var.version }} 中添加</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ list 字段提供以下功能：
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }}（默认）</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }}（默认）</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ list 字段提供以下功能：
 
 编辑已有行时，这些字段显示一把锁并处于禁用状态，该行保留其原有值；新行则像其他字段一样填写这些字段，校验照常进行。该属性设在列表上而不是子表单上，因此同一个子表单可以在一个列表中只读，在另一个列表中可编辑。它取代了旧 `table` 字段的 `readonlyColumns` 。
 
+### 受保护的行
+
+从 7.11.0 起， `protectMarker` 指定行中的一个列：该列为 true 的行不能删除， `protectedColumns` 则列出这些行中保持不变的字段：
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+该列来自行自身的数据，而不是来自列表，并会保留在输出中，因此 playbook 知道哪些行受到保护。
+
 ### 预填充行
 
-列表可以从三种来源预先填充。无论哪种情况，得到的行都必须是对象，其键与所引用子表单的字段名一致。
+列表可以从四种来源预先填充。无论哪种情况，得到的行都必须是对象，其键与所引用子表单的字段名一致。
 
 #### 静态 `default`
 

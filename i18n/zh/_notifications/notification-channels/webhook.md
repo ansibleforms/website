@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: 通知通道
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "通道"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -30,6 +30,8 @@ Webhook 通道向任意网址发送 JSON 请求：工单工具、Slack 或 Teams
 - **凭据**：**Bearer 令牌**，即 [连接 > 凭据](../credentials.html) 中的一个 **api** 凭据，其密码以 `Authorization: Bearer <password>` 发送。端点不需要令牌时留空。
 - **端点**：请求发往的 **URL**、**方法**（默认 `POST`，或 `PUT`），以及默认开启的 **校验 TLS 证书**。仅对使用自签名证书的端点关闭校验。
 - **内容**：以 JSON 对象表示的额外 **请求头**，例如 `{ "X-Source": "ansibleforms" }`，以及 **内容**，即请求体的 JSON 模板。内容留空时发送下方所示的默认模板。
+
+端点须在 10 秒内以成功状态应答；否则日志会说明失败原因，且请求不会重新发送。
 
 ---
 

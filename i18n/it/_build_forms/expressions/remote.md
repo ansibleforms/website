@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Espressioni remote
-parent: Espressioni
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Espressioni remote"
+parent: "Espressioni"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Espressioni remote
@@ -17,10 +17,10 @@ Funzioni lato server per date, reti, file, SSH e nomi numerati
 
 ---
 
-Gli esempi seguenti girano con la proprietà del campo `runLocal: false` (predefinita).  
+Gli esempi seguenti girano con la proprietà del campo `runLocal: false` (predefinita).
 Vengono valutati lato server.
 
-Poiché valutare codice sul server è un rischio per la sicurezza, l'espressione viene sanitizzata e limitata alle funzioni fornite con AnsibleForms e alle [funzioni che aggiungi tu](#your-own-functions).  
+Poiché valutare codice sul server è un rischio per la sicurezza, l'espressione viene sanitizzata e limitata alle funzioni fornite con AnsibleForms e alle [funzioni che aggiungi tu](#your-own-functions).
 Le espressioni lato server servono a recuperare informazioni da sorgenti di dati come file, API REST e comandi SSH.
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Ottenere un nome con numerazione incrementale
 
-In un array di stringhe con numeri incrementali (server001, server002, ...), potresti dover trovare il prossimo nome disponibile.  
+In un array di stringhe con numeri incrementali (server001, server002, ...), potresti dover trovare il prossimo nome disponibile.
 Questa funzione è disponibile anche come espressione locale (senza il prefisso `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

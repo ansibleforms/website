@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Runner AnsibleForms
+title: "Runner AnsibleForms"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # Le runner AnsibleForms
 {: .no_toc }
 
-Le runner propre à AnsibleForms, en Go : chaque job dans un conteneur à lui
+Le runner des playbooks et des workflows : chaque job dans un conteneur à lui
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ Le runner propre à AnsibleForms, en Go : chaque job dans un conteneur à lui
 
 ---
 
-Pour les administrateurs : ce qu'est le runner propre à AnsibleForms, où il tourne, et ce à quoi il peut toucher.
+Pour les administrateurs : ce qu'est le runner AnsibleForms, où il tourne, et ce à quoi il peut toucher.
 
 | Page | Ce qu'elle couvre |
 |---|---|
@@ -37,7 +37,7 @@ Pour les administrateurs : ce qu'est le runner propre à AnsibleForms, où il to
 
 ## Ce qu'il est
 
-AnsibleForms n'exécute aucun playbook dans le conteneur du contrôleur : le job d'un formulaire `ansible` ou d'un workflow est confié à un [runner](../../runners.html) de type AnsibleForms. Ce runner est le Runner, un produit à part, [ansibleforms/runner](https://github.com/ansibleforms/runner), écrit en Go. Il rejoint le contrôleur et exécute les playbooks et les workflows que le contrôleur lui confie, chacun dans un nouveau conteneur à lui, sur Docker, Podman ou Kubernetes, supprimé une fois le job terminé. Le conteneur exécute l'image d'un [environnement d'exécution](../../runtime-environments.html).
+AnsibleForms n'exécute aucun playbook dans le conteneur du contrôleur : le job d'un formulaire `ansible` ou d'un workflow est confié à un [runner](../../runners.html) de type AnsibleForms. Ce runner est un produit à part, [ansibleforms/runner](https://github.com/ansibleforms/runner). Il rejoint le contrôleur et exécute les playbooks et les workflows que le contrôleur lui confie, chacun dans un nouveau conteneur à lui, sur Docker, Podman ou Kubernetes, supprimé une fois le job terminé. Le conteneur exécute l'image d'un [environnement d'exécution](../../runtime-environments.html).
 
 Il parle au contrôleur via un seul WebSocket et ne détient aucun identifiant de base de données ([`RTE_MODE`](settings.html#the-controller) `outbound` ou `inbound`, voir [Modes](../modes.html)). Le mode base de données, obsolète, reste sur le [runner Node](../run.html) jusqu'à la 8.0 : un runner encore en mode base de données passe d'abord à un mode socket, comme le montre [Base de données (obsolète)](../modes.html#database-deprecated).
 
@@ -51,7 +51,7 @@ Le runner est un conteneur ou un service de longue durée que vous exécutez vou
 |---|---|
 | [Docker Compose](../../installation/docker-compose.html) | Le service `rte` de `docker-compose.yml`, à côté de `app` et `mysqldb`. Son seed de configuration le déclare comme runner par défaut `rte`, entrant, à `http://rte:8000` |
 | [Chart Helm](../../installation/kubernetes.html) | Kubernetes, dans le pod du contrôleur (`containers.rte`). Le contrôleur le contacte sur `127.0.0.1`, en entrant, et le seed du chart le déclare comme runner par défaut (voir [Kubernetes](kubernetes.html#with-helm)) |
-| [L'installateur](../../installation/installer.html) | Docker Compose ou le chart Helm comme ci-dessus, ou un runner à part sur un serveur, qui demande à rejoindre et attend l'approbation d'un admin |
+| [L'installateur](../../installation/installer.html) | Docker Compose ou le chart Helm comme ci-dessus, ou un runner à part sur un serveur, qui demande à rejoindre l'instance et attend l'approbation d'un admin |
 | `docker run` ou `podman run` | Vous, comme le montre [Docker et Podman](docker.html), sur n'importe quel hôte qui joint le contrôleur, ou que le contrôleur joint |
 
 Le moteur de conteneurs est le vôtre : Docker ou Podman sur l'hôte, ou votre cluster Kubernetes, installé et tenu à jour par vous. Le contrôleur ne lui parle jamais : seul le runner le fait, via le socket du moteur ou l'API Kubernetes, pour démarrer les conteneurs de ses jobs.
@@ -62,18 +62,18 @@ Le moteur de conteneurs est le vôtre : Docker ou Podman sur l'hôte, ou votre c
 
 Le contrôleur confie chaque job à l'un de ses runners, avec les fichiers du playbook et les identifiants du job scellés pour lui.
 
-1. **Le conteneur du job** : le runner démarre un conteneur de l'image du job (voir [Une image par job](#an-image-per-job)), et écrit le job sur son stdin : ses fichiers, ses extra vars et ses secrets
-2. **L'exécution** : dans ce conteneur, le propre binaire du runner exécute le playbook avec l'ansible-core de l'image, avec son inventaire, ses identifiants, sa limite et ses extra vars
+1. **Le conteneur du job** : le runner démarre un conteneur de l'image du job (voir [Une image par job](#an-image-per-job)), et écrit le job sur son stdin : ses fichiers, ses extravars et ses secrets
+2. **L'exécution** : dans ce conteneur, le propre binaire du runner exécute le playbook avec l'ansible-core de l'image, avec son inventaire, ses identifiants, sa limite et ses extravars
 3. **La sortie** : la sortie du job, ses événements et sa fin reviennent sous forme de lignes numérotées, que le runner lit comme les logs du conteneur et envoie au contrôleur, ses secrets masqués
 4. **La fin** : le conteneur est supprimé une fois le job terminé. Un abandon arrête le conteneur
 
-Rien n'est partagé sur le réseau ni sur un disque entre le runner et ses jobs. Un runner redémarré retrouve les conteneurs de ses jobs et reprend la lecture là où il s'était arrêté, et ce que le contrôleur n'avait pas encore enregistré est renvoyé après une reconnexion.
+Rien n'est partagé sur le réseau ni sur un disque entre le runner et ses jobs. Un runner redémarré avec le même nom d'hôte retrouve les conteneurs de ses jobs et reprend la lecture là où il s'était arrêté (voir [Quand un runner s'arrête ou meurt](../several.html#when-a-runner-stops-or-dies)), et ce que le contrôleur n'avait pas encore enregistré est renvoyé après une reconnexion.
 
 ---
 
 ## Pause et reprise
 
-Depuis le Runner 7.10.0, un job de playbook peut être mis en pause et repris sur Docker, Podman et Kubernetes, comme sur le runner Node. Une pause laisse le playbook finir la tâche en cours et le retient avant la suivante, son processus vivant, jusqu'à ce qu'une reprise le laisse continuer. Le runner garde ses pauses après un redémarrage, et un playbook dont un redémarrage a perdu le conteneur reprend à sa première tâche non terminée.
+Depuis le runner 7.10.0, un job de playbook peut être mis en pause et repris sur Docker, Podman et Kubernetes, comme sur le runner Node. Une pause laisse le playbook finir la tâche en cours et le retient avant la suivante, son processus vivant, jusqu'à ce qu'une reprise le laisse continuer. Le runner garde ses pauses après un redémarrage, et un playbook qui gardait des [points de reprise](../../jobs/pausing.html#resuming-after-a-runner-restart) et dont le conteneur a été perdu lors d'un redémarrage est mis en pause : une reprise le relance à sa première tâche non terminée.
 
 Une pause n'atteint pas tous les jobs :
 
@@ -101,7 +101,7 @@ Deux paramètres façonnent un runner : la façon dont il rejoint le contrôleur
 
 Sans `RTE_ENGINE`, il choisit `kubernetes` quand il tourne dans un pod, sinon `docker`.
 
-Un runner demande à rejoindre et attend l'approbation d'un admin, ou un [jeton d'adhésion](../../runners/list.html#join-tokens) l'approuve aussitôt (voir [Demander à rejoindre](../../runners/list.html#asking-to-join)).
+Un runner demande à rejoindre l'instance et attend l'approbation d'un admin, ou un [jeton d'adhésion](../../runners/list.html#join-tokens) l'approuve aussitôt (voir [Demander à rejoindre](../../runners/list.html#asking-to-join)).
 
 ---
 
@@ -129,7 +129,7 @@ Traitez son conteneur, le socket du moteur qu'il détient, ses images et son env
 
 Pour le contrôleur, tous deux sont des runners de type AnsibleForms, et un contrôleur peut avoir des deux.
 
-| | Runner Node | Runner |
+|  | Runner Node | Runner AnsibleForms |
 |---|---|---|
 | Écrit en | Node.js, le contrôleur avec `AF_ROLE=rte` | Go, un seul binaire statique |
 | Modes | `outbound`, `inbound`, et `database` (obsolète) | `outbound` et `inbound` |

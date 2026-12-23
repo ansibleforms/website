@@ -1,18 +1,18 @@
 ---
 layout: default
-title: Ihr Profil
-nav_order: 4
-description: Ihr Konto, Ihre Einstellungen, Ihr Passwort, Ihre Berechtigungen, Ihre Genehmigungen und Ihre API-Tokens
+title: "Ihr Profil"
+nav_order: 7
 has_children: true
 has_toc: false
+description: "Ihr Konto, Ihre Einstellungen, Ihre Benachrichtigungen, Ihr Passwort, Ihre Berechtigungen, Ihre Genehmigungen und Ihre API-Token"
 permalink: /profile/
-translated_from: 39a0cb71e45ba689dc18f3b0baac828be95222cb
+translated_from: d9704a397d1d0b9e30bbd3e9813cdeb5a2ab9aff
 ---
 
 # Ihr Profil
 {: .no_toc }
 
-Ihr Konto, Ihre Einstellungen, Ihr Passwort, Ihre Berechtigungen, Ihre Genehmigungen und Ihre API-Tokens
+Ihr Konto, Ihre Einstellungen, Ihre Benachrichtigungen, Ihr Passwort, Ihre Berechtigungen, Ihre Genehmigungen und Ihre API-Token
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -20,7 +20,7 @@ Ihr Konto, Ihre Einstellungen, Ihr Passwort, Ihre Berechtigungen, Ihre Genehmigu
 
 ---
 
-Für jeden Benutzer: Ihr eigenes Konto, Ihre Einstellungen, Ihr Passwort, Ihre Berechtigungen, Ihre Genehmigungen und Ihre API-Tokens.
+Für jeden Benutzer: Ihr eigenes Konto, Ihre Einstellungen, Ihre Benachrichtigungen, Ihr Passwort, Ihre Berechtigungen, Ihre Genehmigungen und Ihre API-Token.
 
 Öffnen Sie Ihr Profil über den Avatar oben rechts: **Profil**.
 
@@ -33,15 +33,16 @@ Das linke Menü listet die Ansichten des Profils in alphabetischer Reihenfolge a
 | Ansicht | Adresse |
 |---|---|
 | Konto | `/profile/account` |
-| API-Tokens | `/profile/token` |
+| API-Token | `/profile/token` |
 | Genehmigungen | `/profile/approvals` |
+| Benachrichtigungen | `/profile/notifications` |
 | Passwort | `/profile/password` |
 | Berechtigungen | `/profile/permissions` |
 | Einstellungen | `/profile/preferences` |
 
-`/profile` allein öffnet die erste Ansicht des Menüs. Ansichten, die Ihre Rollen nicht erlauben, sind ausgeblendet; ihre Adresse öffnet stattdessen die erste Ansicht. **API-Tokens** wird nur angezeigt, wenn eine Ihrer Rollen die Rollenoption `allowApiTokens` hat.
+`/profile` allein öffnet die erste Ansicht des Menüs. Ansichten, die Ihre Rollen nicht erlauben, sind ausgeblendet; ihre Adresse öffnet stattdessen die erste Ansicht. **API-Token** wird nur angezeigt, wenn eine Ihrer Rollen die Rollenoption `allowApiTokens` hat, und **Benachrichtigungen** nur, wenn eine `showJobs` hat.
 
-Ab 7.12.0 übergibt **Genehmigungen** Ihre Genehmigungen an einen anderen Benutzer, während Sie abwesend sind: siehe [Genehmigungen](approvals.html).
+**Genehmigungen** und **Benachrichtigungen** sind neu in 7.12.0. **Genehmigungen** überträgt Ihre Genehmigungen jemand anderem, während Sie abwesend sind: siehe [Ihre Genehmigungen übertragen](approvals/delegating.html).
 
 ---
 
@@ -51,8 +52,9 @@ Jedes Thema ist auf einer eigenen Seite beschrieben:
 
 | Seite | Inhalt |
 |---|---|
-| [Konto](account.html) | Als wer Sie angemeldet sind |
-| [Einstellungen](preferences.html) | Sprache, Design, Datum, Menübreite und Desktop-Benachrichtigungen |
-| [Passwort](password.html) | Das Passwort eines lokalen Kontos ändern |
+| [Konto und Passwort](account.html) | Als wer Sie angemeldet sind und wie Sie das Passwort eines lokalen Kontos ändern |
+| [Einstellungen](preferences.html) | Sprache, Design, Datum und Menübreite |
+| [Benachrichtigungen](notifications.html) | Desktop-Benachrichtigungen zu Ihren Jobs und welche Jobs eine auslösen |
 | [Berechtigungen](permissions.html) | Was Ihre Rollen Ihnen erlauben |
-| [API-Tokens](api-token.html) | Ein Token für Skripte und KI-Agenten erstellen |
+| [Genehmigungen](approvals.html) | Jobs genehmigen und Ihre Genehmigungen in Ihrer Abwesenheit übertragen |
+| [API-Token](api-token.html) | Ein Token für Skripte und KI-Agenten erstellen |

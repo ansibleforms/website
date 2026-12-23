@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: Canals de notificació
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "Canals"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -31,6 +31,8 @@ A **Connexions > Notificacions**, **Afegeix un canal de notificació**, posa-li 
 - **Endpoint**: la **Url** on va la petició, el **Mètode**, `POST` per defecte o `PUT`, i **Comprova el certificat TLS**, activat per defecte. Desactiva la comprovació només per a un endpoint amb un certificat autosignat.
 - **Contingut**: **Capçaleres** addicionals com un objecte JSON, com ara `{ "X-Source": "ansibleforms" }`, i el **Contingut**, la plantilla JSON del cos. Deixa el contingut buit per enviar el predeterminat que es mostra més avall.
 
+L'endpoint té 10 segons per respondre amb un estat d'èxit; si no, el registre diu per què ha fallat, i la petició no es torna a enviar.
+
 ---
 
 ## La plantilla
@@ -39,10 +41,10 @@ A **Connexions > Notificacions**, **Afegeix un canal de notificació**, posa-li 
 El contingut és JSON amb marcadors entre claus dobles, que s'omplen per a cada missatge:
 
 - `{{title}}` i `{{text}}`: el títol i el text de la notificació.
-- `{{status}}` i `{{event}}`: l'estat del job, com ara `failed`, i l'esdeveniment, com ara `approval`.
-- `{{statusMessage}}`: per què el job [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention) quan el seu estat és `warning`; buit en cas contrari (des de la 7.8.0).
-- `{{jobId}}`, `{{form}}` i `{{user}}`: l'id del job, el seu formulari i l'usuari que l'ha iniciat.
-- `{{link}}`: l'enllaç al job.
+- `{{status}}` i `{{event}}`: l'estat de la tasca, com ara `failed`, i l'esdeveniment, com ara `approval`.
+- `{{statusMessage}}`: per què la tasca [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention) quan el seu estat és `warning`; buit en cas contrari (des de la 7.8.0).
+- `{{jobId}}`, `{{form}}` i `{{user}}`: l'id de la tasca, el seu formulari i l'usuari que l'ha iniciada.
+- `{{link}}`: l'enllaç a la tasca.
 - `{{approveLink}}` i `{{rejectLink}}`: per a una sol·licitud d'aprovació, els [enllaços Aprova i Rebutja](../notifications/approvals.html#deciding-from-the-message); buits en cas contrari (des de la 7.12.0).
 
 Un marcador que és tota una cadena JSON, com ara `"{{text}}"`, se substitueix pel valor com a JSON. Dins d'una cadena més llarga, el seu text s'escapa per a JSON. Un marcador que l'aplicació no coneix es deixa tal com està escrit. Un contingut buit envia aquesta plantilla:

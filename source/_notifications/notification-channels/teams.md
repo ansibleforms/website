@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Microsoft Teams
-parent: Notification channels
-nav_order: 2.5
+parent: Channels
+nav_order: 4
 ---
 
 # Microsoft Teams

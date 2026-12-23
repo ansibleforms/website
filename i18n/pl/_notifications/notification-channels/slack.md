@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Slack
-parent: Kanały powiadomień
-nav_order: 2
+title: "Slack"
+parent: "Kanały"
+nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: eb85537be19112e648469023c1aa8eb48429dd1e
+translated_from: bfe1e7a09fb89a8eabaa7c04bcea1c40e961a4b7
 ---
 
 # Slack
@@ -42,7 +42,7 @@ Każdy kanał Slack potrzebuje własnego webhooka: dla `#ops` i `#dba-approvals`
 
 ## Dodawanie
 
-W **Połączenia > Powiadomienia** wybierz **Dodaj kanał powiadomień**, nadaj mu nazwę, na przykład `ops-slack`, i wybierz typ **Slack**. Krok **Webhook** pyta o jedno, pole **Webhook**: wklej skopiowany URL.
+W **Połączenia > Powiadomienia** wybierz **Dodaj kanał powiadomień**, nadaj mu nazwę, na przykład `ops-slack`, i wybierz typ **Slack**. W kroku **Dostarczanie** (od wersji 7.12.0) pozostaw **Webhook przychodzący**. Krok **Webhook** pyta o jedno, pole **Webhook**: wklej skopiowany URL.
 
 Każdy, kto zna ten adres, może publikować na twoim kanale, więc AnsibleForms traktuje go jako sekret: jest przechowywany zaszyfrowany i po zapisaniu nigdy więcej nie jest pokazywany. Aby go zmienić, wklej nowy.
 
@@ -56,7 +56,7 @@ Każda wiadomość ma pogrubiony tytuł, tekst i przyciski pod nim:
 - [Prośba o zatwierdzenie](../notifications/approvals.html) ma, od 7.12.0, **Zatwierdź**, **Odrzuć** i **Otwórz zadanie**. Zatwierdź i Odrzuć otwierają przegląd zadania w AnsibleForms z gotowym wyborem; zatwierdzający wciąż potwierdza go tam, po zalogowaniu, jeśli trzeba.
 - Gdy etap zatwierdzenia zostanie rozstrzygnięty, przychodzi krótka wiadomość uzupełniająca, na przykład "Job 42: approved by maria at 10:42", z przyciskiem do zadania (od 7.12.0). Wiadomości opublikowanej przez webhook nie da się potem zmienić, więc z wiadomości uzupełniającej kanał dowiaduje się o wyniku.
 
-Bez **Publiczny główny adres URL** (**System > Ogólne**, karta **Serwer**) wiadomości nie mają przycisków, bo nie ma adresu, do którego mogłyby prowadzić.
+Bez wartości w polu **Publiczny główny adres URL** (**System > Ogólne**, karta **Serwer**) wiadomości nie mają przycisków, bo nie ma adresu, do którego mogłyby prowadzić. Pozostają tylko przyciski zatwierdzania i odrzucania z aplikacji Slack, bo głosują w Slacku.
 
 ---
 
@@ -83,7 +83,7 @@ Zobacz [Jako kod](../notifications/as-code.html).
 
 ## Głosowanie ze Slacka
 
-Od 7.12.0 kanał Slack może publikować przez aplikację Slack zamiast przez webhook. Jego prośby o zatwierdzenie mają wtedy przyciski **Zatwierdź** i **Odrzuć**, które głosują w samym Slacku, gdy Slack poprosi zatwierdzającego o potwierdzenie. Wiadomość jest zmieniana przy każdym głosie, na przykład "Approved by maria at 10:42 (1 of 2)", i traci przyciski, gdy etap zostanie rozstrzygnięty.
+Od wersji 7.12.0 kanał Slack może publikować przez aplikację Slack zamiast przez webhook. Jego prośby o zatwierdzenie mają wtedy przyciski **Zatwierdź** i **Odrzuć**, które głosują w samym Slacku, gdy Slack poprosi zatwierdzającego o potwierdzenie. Wiadomość jest zmieniana przy każdym głosie, na przykład "Approved by maria at 10:42. 1 of 2 approvals.", i traci przyciski, gdy etap zostanie rozstrzygnięty.
 
 Nic z internetu nie musi łączyć się z AnsibleForms. To AnsibleForms otwiera połączenie ze Slackiem (Slack nazywa to Socket Mode), a kliknięcia wracają przez nie.
 
@@ -117,26 +117,28 @@ Utwórz jedną aplikację Slack dla każdej instancji AnsibleForms. Slack przeka
 
 ### Dodawanie w AnsibleForms
 
-Najpierw zapisz każdy token w poświadczeniu typu **api** w **Połączenia > Poświadczenia**, z tokenem jako hasłem: jedno dla tokenu bota, jedno dla tokenu na poziomie aplikacji. Potem dodaj kanał z typem **Slack** i dostarczaniem **Aplikacja Slack**. Pyta on o **ID kanału**, poświadczenie **Token bota** i poświadczenie **Token aplikacji**.
+Najpierw zapisz każdy token w poświadczeniu typu **api** w **Połączenia > Poświadczenia**, z tokenem jako hasłem: jedno dla tokenu bota, jedno dla tokenu aplikacji. Potem dodaj kanał z typem **Slack** i dostarczaniem **Aplikacja Slack**. Pyta on o poświadczenie **Token bota** i poświadczenie **Token aplikacji**, a potem o **ID kanału**.
 
 Po zapisaniu strona kanału pokazuje jego **Połączenie**: nawiązane albo powód, dla którego go nie ma. **Wyślij test** sprawdza oba tokeny i publikuje wiadomość testową, więc bot, którego nie zaproszono na kanał, od razu wychodzi na jaw.
 
 ### Kto głosuje
 
-Osoba, która klika, to użytkownik AnsibleForms z tym samym adresem e-mail co jej konto Slack, spośród użytkowników, którzy już kiedyś zalogowali się do AnsibleForms. Jej głos liczy się jak oddany w aplikacji: obowiązują zatwierdzający danego zatwierdzenia, delegowania, wymagana liczba zatwierdzeń i zasada, że zgłaszający nie zatwierdza własnego zadania. Mówi o tym wynik zadania, na przykład "approved by maria, in Slack".
+Osoba, która klika, to użytkownik AnsibleForms z tym samym adresem e-mail co jej konto Slack: użytkownik lokalny albo użytkownik z katalogu lub jednokrotnego logowania, który już kiedyś zalogował się do AnsibleForms. Jej głos liczy się jak oddany w aplikacji: obowiązują zatwierdzający danego zatwierdzenia, delegacje, wymagana liczba zatwierdzeń i zasada, że zgłaszający nie zatwierdza własnego zadania. Mówi o tym wynik zadania, na przykład "approved by maria, in Slack".
 
-Gdy kliknięcie nie może zostać policzone, tylko osoba, która kliknęła, widzi w Slacku dlaczego: jej e-mail nie pasuje do żadnego użytkownika, nie jest zatwierdzającym tego etapu albo etap jest już rozstrzygnięty.
+Gdy kliknięcie nie może zostać policzone, tylko osoba, która kliknęła, widzi w Slacku dlaczego: jej e-mail nie pasuje do żadnego użytkownika, ma go kilku użytkowników, osoba nie jest zatwierdzającym tego etapu albo etap jest już rozstrzygnięty.
 
 ### Jako kod
+
+Kanał aplikacji Slack wskazuje swoje dwa poświadczenia, tutaj zadeklarowane obok niego, z tokenami w zmiennych środowiskowych:
 
 ```yaml
 controller_credentials:
   - name: slack-bot
-    type: api
+    credential_type: api
     password: ${SLACK_BOT_TOKEN}
 
   - name: slack-app
-    type: api
+    credential_type: api
     password: ${SLACK_APP_TOKEN}
 controller_notifications:
   - name: dba-slack

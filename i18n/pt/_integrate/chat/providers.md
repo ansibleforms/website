@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Fornecedores
-parent: Assistente de chat
+title: "Fornecedores"
+parent: "Assistente de chat"
 nav_order: 2
-translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
+translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 ---
 
 # Fornecedores
@@ -17,7 +17,7 @@ O modelo de linguagem por trás do assistente, e proxies
 
 ---
 
-Selecione o fornecedor na página de definições. Isto preenche o URL base, a autenticação e a versão da API, que continuam todos editáveis. Os campos vazios usam as predefinições do fornecedor.
+Selecione o fornecedor no separador **Fornecedor do modelo** da página de definições. Isto preenche o URL base, a autenticação e a versão da API, que continuam todos editáveis. Os campos vazios usam as predefinições do fornecedor.
 
 | Fornecedor | Protocolo | URL base (predefinido) | Chave enviada como |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Para servidores locais e proxies que não precisam de chave, basta um URL base; 
 A chave vem de uma credencial, por isso é guardada e rodada como qualquer outro segredo:
 
 * Crie uma credencial do tipo **api** em **Definições > Ligações > Credenciais** (consulte [Credenciais](../credentials.html)), com a chave como palavra-passe. Também pode ler a chave a partir de um [cofre de segredos](../secret-stores/).
-* Escolha-a no campo **Credencial** das definições do chat. A chave é lida em cada mensagem, por isso uma palavra-passe alterada aplica-se à mensagem seguinte.
+* Escolha-a no campo **Credencial**, no separador **Credenciais** das definições do chat. A chave é lida em cada mensagem, por isso uma palavra-passe alterada aplica-se à mensagem seguinte.
 
-Uma chave guardada na página de definições antes de existirem credenciais continua a funcionar enquanto não for escolhida nenhuma credencial. O [config seed](../seed/) define a própria chave, como `api_key`.
+Uma chave guardada na página de definições antes de existirem credenciais continua a funcionar enquanto não for escolhida nenhuma credencial. O [config seed](../seed/) define a própria chave, como `api_key`, ou, a partir da 7.8.0, indica uma `credential`.
 
 ---
 
@@ -66,4 +66,4 @@ Um proxy ou gateway à frente do modelo pode precisar destas definições:
 
 O chat usa HTTPS de saída simples a partir do contentor do controlador. Por trás de um proxy de saída empresarial, defina `HTTPS_PROXY` **e** `NODE_USE_ENV_PROXY=1`; sem a segunda, o cliente HTTP incorporado do Node ignora `HTTPS_PROXY`. Um fornecedor com um certificado de uma CA interna exige que o Node confie nessa CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Com `NODE_USE_ENV_PROXY=1`, um modelo ou proxy dentro da rede tem de constar em `NO_PROXY`, caso contrário a chamada vai para o proxy de saída, que não o consegue alcançar.
 
-Um teste de ligação falhado indica o host e o motivo (DNS, ligação recusada ou certificado não fidedigno).
+**Testar ligação** na página de definições envia uma mensagem curta ao fornecedor com o que está na página. Um teste falhado indica o host e o motivo (DNS, ligação recusada ou certificado não fidedigno).

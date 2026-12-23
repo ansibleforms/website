@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formulaires Ansible
+title: "Ansible"
 parent: "Types de formulaire"
-nav_order: 2
-translated_from: d0007470982977b708bc28f316637d91b1cf09dd
+nav_order: 1
+translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
 ---
 
 # Formulaires Ansible
@@ -45,24 +45,26 @@ Depuis la 7.9.0, le playbook reçoit le nom du formulaire qui l'a lancé dans `_
 
 ## Son environnement d'exécution
 
-Depuis la 7.9.0, un formulaire ansible peut nommer l'image dans laquelle ses tâches s'exécutent, avec `executionEnvironment` (**Environnement d'exécution** dans le Designer). Il prend l'un de ces noms, que propose la liste déroulante du Designer :
+Depuis la 7.9.0, un formulaire ansible peut nommer l'image dans laquelle ses jobs s'exécutent, avec `executionEnvironment` (**Environnement d'exécution** dans le Designer). Il prend l'un de ces noms, que propose la liste déroulante du Designer :
 
 | Nom | L'image |
 |---|---|
-| `rte-full`, `rte-core` | L'[image RTE](../rte/images.html) publiée de la version majeure de l'application, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| `rte-full`, `rte-core` | L'[image EE](../rte/images.html) publiée de la version majeure de l'application, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
 | Un environnement d'exécution du Designer | L'image de sa dernière construction réussie, tirée de son [registre](../registries.html) avec la connexion de ce registre |
 
 ```yaml
 name: Create a volume
 type: ansible
+roles: [default]
 playbook: netapp/create-volume.yml
 runner: zone-a
 executionEnvironment: rte-netapp
+fields: []
 ```
 
-Il faut un runner qui exécute chaque tâche dans un conteneur à part, le [Runner](../rte/runner/) écrit en Go. Le [runner Node](../rte/run.html) exécute chaque tâche dans sa propre image : une tâche qui y nomme une image échoue, en le disant, et sous le champ le Designer avertit `Runner <name> runs every job in its own image: name a runner written in Go.` Un nom qui n'est pas une image où une tâche peut s'exécuter, comme un environnement d'exécution jamais construit, fait aussi échouer la tâche.
+Il faut un runner qui exécute chaque job dans un conteneur à part, le [runner AnsibleForms](../rte/runner/). Le [runner Node](../rte/run.html) exécute chaque job dans sa propre image : un job qui y nomme une image échoue, en le disant, et sous le champ le concepteur avertit `Runner <name> runs every job in its own image: name a runner written in Go.` Un nom qui n'est pas une image où un job peut s'exécuter, comme un environnement d'exécution jamais construit, fait aussi échouer le job.
 
-Sans lui, la tâche s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet Paramètres de [sa page](../runners/runner-page.html#the-settings-tab), sinon dans le `RTE_IMAGE` du Runner lui-même. La page de la tâche affiche l'image dans laquelle elle s'est exécutée, comme **Image**. Un champ nommé `__executionEnvironment__` la définit au lancement, et une étape ansible d'un [formulaire multi-étapes](multistep.html) peut nommer la sienne.
+Sans lui, le job s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet Paramètres de [sa page](../runners/runner-page.html#the-settings-tab), sinon dans le `RTE_IMAGE` du runner lui-même. La page du job affiche l'image dans laquelle il s'est exécuté, comme **Image**. Un champ nommé `__executionEnvironment__` la définit au lancement, et une étape ansible d'un [formulaire multi-étapes](multistep.html) peut nommer la sienne.
 
 ---
 
@@ -92,9 +94,9 @@ Propriétés propres à `type: ansible`, en plus des [propriétés communes des 
       <td>
         <span id="ansible_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -111,9 +113,9 @@ Propriétés propres à `type: ansible`, en plus des [propriétés communes des 
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (par défaut)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

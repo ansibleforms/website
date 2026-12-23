@@ -16,7 +16,7 @@ The runner in Node.js: deprecated, removed in 8.0 with database mode
 
 ---
 
-For administrators: the Node runner runs all through 7.x, but a new runner is the [Runner](runner/) in Go, each job in a container.
+For administrators: the Node runner runs all through 7.x, but a new runner is an [AnsibleForms runner](runner/), each job in a container of its own.
 
 ---
 
@@ -127,7 +127,7 @@ The diagram shows one socket per runner whichever side opened it: the controller
 
 * **The server** : the same Node.js server as the controller, started with `AF_ROLE=rte` (set in the image) under `tini`
 * **Left out** : the web interface, the login, the scheduler, the worker and every database module, which this role does not load
-* **What it listens on** : its `PORT` (`8000`): `/live` and `/ready` for probes and `/metrics` for Prometheus, and inbound the socket the controller dials, `/rte/v1/socket`. An outbound runner takes no connection from the controller
+* **What it listens on** : its `PORT` (`8000`): `/live` and `/ready` for probes, `/metrics` for Prometheus once `METRICS_TOKEN` is set, and inbound the socket the controller dials, `/rte/v1/socket`. An outbound runner takes no connection from the controller
 * **Python and ansible** : brought by the image layer you pick (see [The EE images](images.html#the-ee-images))
 * **The user** : the server and every playbook run as `node` (uid 1000), never as root
 
@@ -147,7 +147,7 @@ The runner clones nothing: a repository reaches it in a job's files, or on the v
 2. **Choose the runner** : the controller takes the runner the form names with `runner: <name>`, else the default AnsibleForms runner, and stores its name on the job. It resolves the job's credentials from the database or a [secret store](../secret-stores/), its ansible login and its vault password, and seals them with AES-256-GCM under a key derived from that runner's token and the job id
 3. **Hand-over** : the controller node that holds the runner's socket sends it the job: the extravars, the form's options, the sealed secrets and the hashes of the job's files. Any controller node may launch the job; the one holding the socket sends it within two seconds. A full runner, or one not connected, makes the job wait, up to [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)
 4. **Claim** : the runner answers `claimed`, or `refused` when it is full, stopping, cannot open the secrets, or the job comes with another [contract](images.html#the-contract) than its own. With `RTE_FILES=transfer` it takes the playbooks and the inventories from its cache by their hash, asks the controller for a hash it does not have, and unpacks them in a folder of the job's own
-5. **Start** : from 7.11.0 it writes two files into a private folder of the job's own (`af_job_<id>_*` in the temporary folder, mode 700), never into the playbook folder: `extravars_<id>.json` with the form's values and the credentials, and a hidden one with the ansible login, with a re-run's limit file beside them. Then it starts `ansible-playbook` as its own child process, without a shell, in a process group of its own, in the playbook folder (plus the form's `playbookSubPath`, which must exist), with `-e @` those files by their full path, one `-i` per inventory, and the tags, limit, check, diff and verbosity of the form. The vault password goes in on stdin, never in a file or on the command line, and the process runs as `node` with a filtered environment (see below)
+5. **Start** : from 7.11.0 it writes two files into a private folder of the job's own (`af_job_<id>_*` in the temporary folder, mode 700), never into the playbook folder: `extravars_<id>.json` with the form's values and the credentials, and a hidden one with the ansible login, with a re-run's limit file beside them. Then it starts `ansible-playbook` as its own child process, without a shell, in a process group of its own, in the playbook folder (plus the form's `playbookSubPath`, which must exist), with `-e @` those files by their full path, one `-i` per inventory, and the tags, limit, check, diff and verbosity of the form. The vault password goes in on stdin, never in a file or on the command line, and the process runs as `node` with the runner's environment less the variables AnsibleForms reads itself, such as `RTE_TOKEN` or `DB_PASSWORD`
 6. **Run** : the playbook connects to the managed hosts from the runner's container, over ssh with the key and the `known_hosts` of `/home/node/.ssh`, with `sshpass` for a password login, or over the APIs its modules call. The runner, not the controller, needs to reach them
 7. **Output and end** : the runner batches stdout and stderr every half second or 64 KB, with the credentials masked, and numbers each batch. It writes every item to the job's spool on its disk before it sends it: the output, the events, the job log of `.joblogs/job_log_<id>.log` (every 2 seconds), the start and the end with the final status (`success`, `failed` or `aborted`). The controller stores each item once and acknowledges it, and the runner drops the spool once the end is stored. Past [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) bytes on a stream (50 MB by default) it sends no more, and the playbook goes on. The controller then sends the form's [notifications](../notifications/jobs.html)
 8. **Follow** : the browser never talks to the runner: the form page re-reads the job through the controller every 2 seconds, and the Jobs page follows it live as the controller stores each item
@@ -288,7 +288,7 @@ docker run -d --name rte --network ansibleforms \
 
 Keep an inbound runner off the public network: its socket answers any caller that has the token. `docker stop` waits only 10 seconds before it kills a container, so give the runner a longer stop timeout (`--stop-timeout`, or `stop_grace_period` in compose) or lower `RTE_DRAIN_SECONDS`. Kubernetes waits 30 seconds by default.
 
-The [installer](../installation/installer.html) sets up a runner on a server of its own, the [Runner](runner/) with Docker or Podman, or a Node runner [without containers](../installation/native.html), and prints the fingerprint to approve it by. To set up a runner in another datacenter by hand, follow [Another datacenter](another-datacenter.html).
+The [installer](../installation/installer.html) sets up a runner on a server of its own, the [AnsibleForms runner](runner/) with Docker or Podman, or a Node runner [without containers](../installation/native.html), and prints the fingerprint to approve it by. To set up a runner in another datacenter by hand, follow [Another datacenter](another-datacenter.html).
 
 ---
 

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Come codice
+title: "Come codice"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # Come codice
@@ -48,6 +48,13 @@ controller_notifications:
   - name: ops-slack
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # un webhook in entrata di Slack
+
+  - name: dba-slack
+    type: slack
+    delivery: app                    # un'app Slack, dalla 7.12.0
+    chat_id: C0123456789             # l'ID del canale Slack
+    token_credential: slack-bot      # una credenziale api la cui password è il token del bot
+    app_token_credential: slack-app  # una credenziale api la cui password è il token dell'app
 
   - name: ops-teams
     type: teams

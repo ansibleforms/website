@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Fornitori
-parent: Assistente chat
+title: "Fornitori"
+parent: "Assistente chat"
 nav_order: 2
-translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
+translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 ---
 
 # Fornitori
@@ -17,7 +17,7 @@ Il modello linguistico dietro l'assistente, e i proxy
 
 ---
 
-Seleziona il fornitore nella pagina delle impostazioni. Questo compila l'URL di base, l'autenticazione e la versione API, che restano tutti modificabili. I campi vuoti ricadono sui valori predefiniti del fornitore.
+Seleziona il fornitore nella scheda **Fornitore del modello** della pagina delle impostazioni. Questo compila l'URL di base, l'autenticazione e la versione API, che restano tutti modificabili. I campi vuoti ricadono sui valori predefiniti del fornitore.
 
 | Fornitore | Protocollo | URL di base (predefinito) | Chiave inviata come |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Per i server locali e i proxy che non richiedono una chiave, basta un URL di bas
 La chiave proviene da una credenziale, quindi viene salvata e ruotata come ogni altro segreto:
 
 * Crea una credenziale di tipo **api** in **Impostazioni > Connessioni > Credenziali** (vedi [Credenziali](../credentials.html)), con la chiave come password. Può anche leggere la chiave da un [archivio di segreti](../secret-stores/).
-* Sceglila nel campo **Credenziale** delle impostazioni della chat. La chiave viene letta per ogni messaggio, quindi una password cambiata si applica dal messaggio successivo.
+* Sceglila nel campo **Credenziale**, nella scheda **Credenziali** delle impostazioni della chat. La chiave viene letta per ogni messaggio, quindi una password cambiata si applica dal messaggio successivo.
 
-Una chiave salvata nella pagina delle impostazioni prima che esistessero le credenziali continua a funzionare finché non viene scelta nessuna credenziale. Il [config seed](../seed/) imposta la chiave stessa, come `api_key`.
+Una chiave salvata nella pagina delle impostazioni prima che esistessero le credenziali continua a funzionare finché non viene scelta nessuna credenziale. Il [config seed](../seed/) imposta la chiave stessa, come `api_key`, o dalla 7.8.0 indica una `credential`.
 
 ---
 
@@ -58,7 +58,7 @@ Un proxy o un gateway davanti al modello può aver bisogno di queste impostazion
 - **Versione API** - l'header `anthropic-version`, o `?api-version=` nell'URL per i compatibili OpenAI (Azure).
 - **Utente** - inviato con ogni chiamata come `user` (compatibili OpenAI) o `metadata.user_id` (Anthropic). Alcuni proxy lo richiedono. Vuoto non invia nulla.
 - **Ignora errori del certificato** - non sicuro; fai invece considerare attendibile la CA del proxy con `NODE_EXTRA_CA_CERTS`.
-- **Header aggiuntivi** - un oggetto JSON, es. `{"X-Org": "ops"}`. Valori di testo su una riga, al massimo 20; gli header della chiave e del contenuto non possono essere sostituiti.
+- **Header aggiuntivi** - un oggetto JSON, es. `{"X-Org": "ops"}`. Valori di testo su una riga, al massimo 20; le intestazioni della chiave e del contenuto non possono essere sostituite.
 
 ---
 
@@ -66,4 +66,4 @@ Un proxy o un gateway davanti al modello può aver bisogno di queste impostazion
 
 La chat usa semplice HTTPS in uscita dal container del controller. Dietro un proxy di uscita aziendale, imposta `HTTPS_PROXY` **e** `NODE_USE_ENV_PROXY=1`; senza il secondo, il client HTTP integrato di Node ignora `HTTPS_PROXY`. Un fornitore con un certificato di una CA interna richiede che Node consideri attendibile quella CA (`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`). Con `NODE_USE_ENV_PROXY=1`, un modello o un proxy dentro la rete deve essere elencato in `NO_PROXY`, altrimenti la chiamata va al proxy di uscita, che non può raggiungerlo.
 
-Un test di connessione fallito indica l'host e il motivo (DNS, connessione rifiutata o certificato non attendibile).
+**Testa connessione** nella pagina delle impostazioni invia un breve messaggio al fornitore con ciò che è sulla pagina. Un test fallito indica l'host e il motivo (DNS, connessione rifiutata o certificato non attendibile).

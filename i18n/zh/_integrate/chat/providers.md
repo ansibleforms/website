@@ -1,12 +1,12 @@
 ---
 layout: default
-title: 提供方
-parent: 聊天助手
+title: "提供商"
+parent: "聊天助手"
 nav_order: 2
-translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
+translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 ---
 
-# 提供方
+# 提供商
 {: .no_toc }
 
 助手背后的语言模型，以及代理
@@ -17,9 +17,9 @@ translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 
 ---
 
-在设置页面上选择提供方。这会填入基础 URL、身份验证方式和API 版本，它们都可以继续编辑。留空的字段使用提供方的默认值。
+在设置页面的 **模型提供商** 选项卡上选择提供商。这会填入基础 URL、身份验证方式和 API 版本，它们都可以继续编辑。留空的字段使用提供商的默认值。
 
-| 提供方 | 协议 | 基础 URL（默认） | 密钥发送方式 |
+| 提供商 | 协议 | 基础 URL（默认） | 密钥发送方式 |
 |---|---|---|---|
 | **Anthropic** | Anthropic | `https://api.anthropic.com` | `x-api-key` |
 | **OpenAI** | OpenAI | `https://api.openai.com/v1` | `Authorization: Bearer` |
@@ -33,7 +33,7 @@ translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 | **Ollama** | OpenAI | `http://localhost:11434/v1` | 无 |
 | **其他兼容 OpenAI 的服务**（LiteLLM、网关、vLLM、LM Studio 等） | OpenAI | 必填，通常以 `/v1` 结尾 | Bearer |
 
-模型 ID 即提供方或代理所使用的 ID（`claude-opus-5-5`、`gpt-5`、`llama3.3` 等）。助手需要支持 **工具调用** 的模型；小型本地模型对此的支持程度不一。
+模型 ID 即提供商或代理所使用的 ID（`claude-opus-5-5`、`gpt-5`、`llama3.3` 等）。助手需要支持 **工具调用** 的模型；小型本地模型对此的支持程度不一。
 
 对于不需要密钥的本地服务器和代理，只填基础 URL 即可；不会发送任何授权头。
 
@@ -44,9 +44,9 @@ translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 密钥来自一个凭据，因此它像其他所有密钥一样存储和轮换：
 
 * 在 **设置 > 连接 > 凭据** 下创建一个 **api** 类型的凭据（参见 [凭据](../credentials.html)），以密钥作为其密码。它也可以从 [密钥库](../secret-stores/) 读取密钥。
-* 在聊天设置的 **凭据** 字段中选择它。每条消息都会重新读取密钥，因此修改后的密码会在下一条消息时生效。
+* 在聊天设置的 **凭据** 选项卡上的 **凭据** 字段中选择它。每条消息都会重新读取密钥，因此修改后的密码会在下一条消息时生效。
 
-在凭据功能出现之前保存在设置页面上的密钥，在未选择凭据时仍然有效。 [配置种子](../seed/) 直接以 `api_key` 设置密钥本身。
+在凭据功能出现之前保存在设置页面上的密钥，在未选择凭据时仍然有效。[配置种子](../seed/) 直接以 `api_key` 设置密钥本身，或从 7.8.0 起指定一个 `credential`。
 
 ---
 
@@ -54,7 +54,7 @@ translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 
 模型前面的代理或网关可能需要以下设置：
 
-- **身份验证**：密钥的发送方式：`Authorization: Bearer`、`api-key`、`x-api-key`，或者不发送。留空则使用提供方的默认值。
+- **身份验证**：密钥的发送方式：`Authorization: Bearer`、`api-key`、`x-api-key`，或者不发送。留空则使用提供商的默认值。
 - **API 版本**：`anthropic-version` 头，对于兼容 OpenAI 的服务（Azure）则是 URL 中的 `?api-version=`。
 - **用户**：每次调用时作为 `user`（兼容 OpenAI）或 `metadata.user_id` （Anthropic）发送。有些代理需要它。留空则不发送。
 - **忽略证书错误**：不安全；请改用 `NODE_EXTRA_CA_CERTS` 信任代理的 CA。
@@ -64,6 +64,6 @@ translated_from: d578d3cc3db36d87a2a5461a84b214bbb4865aeb
 
 ## 在容器中、位于代理之后
 
-聊天功能从 控制器容器发起普通的出站 HTTPS 连接。如果位于企业出口代理之后，请设置 `HTTPS_PROXY` **以及** `NODE_USE_ENV_PROXY=1`；缺少后者时，Node 内置的 HTTP 客户端会忽略 `HTTPS_PROXY`。如果提供方使用由内部 CA 签发的证书，则需要让 Node 信任该 CA（`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`）。设置 `NODE_USE_ENV_PROXY=1` 后，位于网络内部的模型或代理必须列在 `NO_PROXY` 中，否则调用会发往出口代理，而出口代理无法访问它。
+聊天功能从 控制器容器发起普通的出站 HTTPS 连接。如果位于企业出口代理之后，请设置 `HTTPS_PROXY` **以及** `NODE_USE_ENV_PROXY=1`；缺少后者时，Node 内置的 HTTP 客户端会忽略 `HTTPS_PROXY`。如果提供商使用由内部 CA 签发的证书，则需要让 Node 信任该 CA（`NODE_EXTRA_CA_CERTS=/path/to/ca.pem`）。设置 `NODE_USE_ENV_PROXY=1` 后，位于网络内部的模型或代理必须列在 `NO_PROXY` 中，否则调用会发往出口代理，而出口代理无法访问它。
 
-连接测试失败时会给出主机名和原因（DNS、连接被拒绝或证书不受信任）。
+设置页面上的 **测试连接** 会使用页面上的内容向提供商发送一条简短的消息。测试失败时会指出主机和原因（DNS、连接被拒绝或证书不受信任）。

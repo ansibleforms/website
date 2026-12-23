@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "Form types"
-nav_order: 3
+title: Form files
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
 ---
 
-# Form types
+# Form files
 {: .no_toc }
 
 Define the forms your users fill in
@@ -71,12 +71,14 @@ A form name can be defined more than once when each copy is for other versions, 
 # first : the versions before 7.9 load this copy, and skip the other
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 and later : this copy
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -93,7 +95,7 @@ A form's type decides the kind of [runner](../runners.html) its job runs on: an 
 
 - `runner: <name>` on the form picks a runner of that type by name; without it, the job runs on the default runner of the type.
 - A runner disabled under **Connections > Runners** fails the job, whether the form names it or it is the default. The job never falls back to another runner.
-- When one of the user's [roles](../repositories/roles.html#role-fields) lists `runners`, the job may only run on a runner such a role lists, or it is refused. Roles without the list do not limit it, and an admin is never limited.
+- When one of the user's [roles](../repositories/roles/fields.html) lists `runners`, the job may only run on a runner such a role lists, or it is refused. Roles without the list do not limit it, and an admin is never limited.
 
 ---
 
@@ -103,14 +105,10 @@ The following pages describe the form properties in detail:
 
 | Page | What it covers |
 |---|---|
-| [Common properties](common.html) | Properties that apply to all form types (`name`, `description`, `help`, `type`, `fields`) |
-| [Ansible forms](ansible.html) | Properties specific to `type: ansible` |
-| [AWX forms](awx.html) | Properties specific to `type: awx` |
-| [Semaphore forms](semaphore.html) | Properties specific to `type: semaphore`, which runs a Semaphore template |
-| [Rundeck forms](rundeck.html) | Properties specific to `type: rundeck`, which runs a Rundeck job |
-| [Jenkins forms](jenkins.html) | Properties specific to `type: jenkins`, which builds a Jenkins job |
-| [Multistep forms](multistep.html) | Properties specific to `type: multistep`, deprecated in favour of `workflow` |
-| [Workflow forms](workflow.html) | Properties specific to `type: workflow`, which runs a [workflow](../workflows/) |
+| [Form types](../form-types.html) | The properties of each form type, from Ansible playbooks to workflows |
+| [Common properties](common.html) | Properties that apply to all form types (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Categories](../repositories/categories.html) | Group the forms on the Forms page |
+| [Constants](../repositories/constants.html) | Values every form can reuse |
 | [Wizard](wizard.html) | Split a form's input across multiple pages (works on top of any executable form type) |
 | [Subform](subform.html) | Subforms use only the common properties |
 | [Approval Points](approval.html) | Pause a job until it is approved (`approval`) |

@@ -1,0 +1,26 @@
+# The titles and descriptions of the groups of source/_data/env_groups.yml, by their slug ; the
+# variables of each group are set there only, for every language.
+server:
+  title: "服务器与数据库"
+  lead: "Web 服务器、受信任的代理、MySQL 连接、管理员账户，以及每个进程运行的内容（控制器、worker 或 Node 运行器）"
+paths:
+  title: "路径"
+  lead: "配置、表单、playbook、工作流、上传文件和备份的存放位置"
+retention:
+  title: "备份与保留"
+  lead: "备份命令、升级前的备份，以及备份、作业和审计记录的保留时间"
+features:
+  title: "功能"
+  lead: "设计器、MCP、聊天、运行验证、作业列表、指标、AWX API 和查询日志"
+configuration:
+  title: "配置"
+  lead: "配置种子、配置的存放位置、git 和 ytt"
+security:
+  title: "安全变量"
+  lead: "登录限制、密码、单点登录、令牌、加密、浏览器策略、出站 REST 和 jq 限制、遮盖，以及只读取一次以导入密钥库的 VAULT_* 变量"
+logging:
+  title: "日志"
+  lead: "日志级别、日志格式、文件及其保留时间、syslog 和控制台颜色"
+system-tasks:
+  title: "系统任务"
+  lead: "作业页面中的系统任务何时运行，从每晚的清理和备份到运行器中心的循环"

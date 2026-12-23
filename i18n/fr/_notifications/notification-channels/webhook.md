@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: Canaux de notification
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "Canaux"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -30,6 +30,8 @@ Sous **Connexions > Notifications**, **Ajouter un canal de notification**, donne
 - **Identifiants** : le **Jeton bearer**, un identifiant **api** de [Connexions > Identifiants](../credentials.html) dont le mot de passe est envoyé sous la forme `Authorization: Bearer <password>`. Laissez-le vide quand l'endpoint n'a besoin d'aucun jeton.
 - **Point de terminaison** : l'**Url** vers laquelle part la requête, la **Méthode**, `POST` par défaut ou `PUT`, et **Vérifier le certificat TLS**, activé par défaut. Ne désactivez la vérification que pour un endpoint avec un certificat auto-signé.
 - **Contenu** : des **En-têtes** supplémentaires sous forme d'objet JSON, comme `{ "X-Source": "ansibleforms" }`, et le **Contenu**, le modèle JSON du corps. Laissez le contenu vide pour envoyer celui par défaut montré ci-dessous.
+
+L'endpoint a 10 secondes pour répondre avec un statut de succès ; sinon, le journal indique la raison de l'échec, et la requête n'est pas renvoyée.
 
 ---
 

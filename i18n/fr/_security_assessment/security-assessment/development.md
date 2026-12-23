@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Développement sécurisé
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "Développement sécurisé"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # Développement sécurisé
@@ -43,13 +43,13 @@ Les vérifications qu'une pull request doit passer :
 |---|---|
 | Client, Server | Les tests unitaires de l'interface web et du serveur |
 | CodeQL | L'analyse statique de GitHub sur le code JavaScript et TypeScript, à la recherche d'injections, de cross-site scripting et d'autres faiblesses |
-| Public schema is up to date | Le schéma de base de données attendu par le code correspond à celui qu'il livre |
+| Public schema is up to date | Le schéma JSON publié des formulaires, avec lequel les éditeurs les vérifient, correspond à celui qu'utilise le serveur |
 | Title, Branch | La pull request suit les règles de nommage, pour que le journal des modifications reste exact |
 
-Deux autres s'exécutent sur chaque pull request et en rendent compte :
+D'autres s'exécutent sur chaque pull request et en rendent compte :
 
 * **Database** teste le serveur sur MySQL et MariaDB, et **Browser** pilote l'interface dans un navigateur.
-* **Dependency review** bloque une nouvelle dépendance présentant une vulnérabilité connue de gravité élevée ou critique.
+* **Dependency review** échoue pour une nouvelle dépendance présentant une vulnérabilité connue de gravité élevée ou critique.
 
 ---
 
@@ -69,6 +69,7 @@ Une version est construite et publiée uniquement par GitHub Actions, jamais dep
 
 * Une version est créée à partir de `main` (ou de `release/6.x`), avec un journal des modifications construit à partir de ses pull requests.
 * Les images sont construites par le [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) et poussées vers le GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, avec [les images de l'environnement d'exécution](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) à côté. Le workflow et ses journaux sont publics : chacun peut voir ce qui est entré dans une image.
+* Les images de la dernière version sont reconstruites chaque semaine, à partir du même code et de la même image de base, pour intégrer les correctifs de sécurité de Debian.
 * Les images de l'application et de l'environnement d'exécution s'exécutent avec l'utilisateur non privilégié `node` (uid 1000), jamais en root.
 
 ---

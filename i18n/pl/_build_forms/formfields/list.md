@@ -1,9 +1,9 @@
 ---
 layout: default
-title: List
-parent: Pola formularza
-nav_order: 13
-translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
+title: "List"
+parent: "Pola"
+nav_order: 9
+translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
 ---
 
 # Pole List
@@ -22,12 +22,13 @@ Pole list wyświetla tabelę wierszy, z których każdy tworzy się i edytuje w 
 
 Pole list oferuje następujące możliwości:
 
-- Każdy wiersz edytuje się w pełnoekranowym podformularzu, który daje dostęp do wszystkich typów pól, łącznie z zagnieżdżonymi listami.
+- Każdy wiersz edytuje się w podformularzu, który na czas otwarcia zajmuje miejsce formularza i daje dostęp do wszystkich typów pól, łącznie z zagnieżdżonymi listami.
 - Podformularz to osobny formularz typu `subform` i można go **używać ponownie w wielu polach list** w różnych formularzach (np. jeden podformularz `Address` wspólny dla klientów, dostawców, zamówień…).
 - Właściwości znaczników (`insertMarker`, `updateMarker`, `deleteMarker`) wspierają idempotentne wzorce playbooków.
 - Przy `allowDelete: false` istniejące wcześniej wiersze są chronione; usunąć można tylko wiersze dodane w bieżącej sesji (oznaczone `insertMarker`).
 - Właściwość `columns` określa, które pola podformularza pojawiają się jako kolumny w tabeli podsumowania.
 - Od wersji 7.6.0 `readonlyColumns` zostawia wybrane pola podformularza tylko do odczytu w istniejących wierszach, a nowe wiersze nadal je wypełniają.
+- Od wersji 7.11.0 `protectMarker` chroni wybrane wiersze przed usunięciem, a `protectedColumns` pozostawia niektóre ich pola tylko do odczytu.
 - Wynikiem jest zawsze tablica obiektów. Właściwości `model`, `output`, `outputObject` i `valueColumn` zadeklarowane w polach podformularza są respektowane przy generowaniu extravars.
 
 ---
@@ -105,10 +106,10 @@ Właściwości dostępne dla pola `list`, pogrupowane według przeznaczenia:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / wymagane</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / unikalne</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">dodano w wersji {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -132,9 +133,9 @@ Właściwości dostępne dla pola `list`, pogrupowane według przeznaczenia:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (domyślnie)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -246,9 +247,30 @@ Od wersji 7.6.0 lista wskazuje w `readonlyColumns` pola podformularza, które wi
 
 Edycja istniejącego wiersza pokazuje te pola z kłódką, wyłączone, a wiersz zachowuje ich wartości; nowy wiersz wypełnia je jak każde inne pole, a walidacja nadal obowiązuje. Właściwość jest ustawiana na liście, nie w podformularzu, więc ten sam podformularz może być tylko do odczytu w jednej liście i edytowalny w innej. Zastępuje ona `readonlyColumns` dawnego pola `table`.
 
+### Chronione wiersze
+
+Od wersji 7.11.0 `protectMarker` wskazuje kolumnę wierszy: wiersza, w którym ma ona wartość true, nie można usunąć, a `protectedColumns` wymienia pola, które pozostają w nim bez zmian:
+
+```yaml
+- name: operations
+  type: list
+  label: Operations
+  subform: Operation
+  protectMarker: protected
+  protectedColumns:
+    - operation
+  default:
+    - operation: create
+      protected: true
+    - operation: delete
+      protected: true
+```
+
+Kolumna pochodzi z danych samych wierszy, nigdy z listy, i pozostaje w wyniku, więc playbook wie, które wiersze są chronione.
+
 ### Wstępne wypełnianie wierszy
 
-Listę można wstępnie wypełnić z trzech źródeł. W każdym przypadku wynikowe wiersze muszą być obiektami, których klucze odpowiadają nazwom pól wskazanego podformularza.
+Listę można wstępnie wypełnić z czterech źródeł. W każdym przypadku wynikowe wiersze muszą być obiektami, których klucze odpowiadają nazwom pól wskazanego podformularza.
 
 #### Statyczny `default`
 

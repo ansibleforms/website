@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Einstellungen
-parent: AnsibleForms-Runner
+title: "Einstellungen"
+parent: "AnsibleForms-Runner"
 nav_order: 2
-translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
+translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
 ---
 
 # Die Einstellungen des Runners
@@ -19,7 +19,7 @@ Jede Umgebungsvariable, die der Runner liest, und ihr Standardwert
 
 ## Der Controller
 
-Diese legen fest, wie der Runner den Controller trifft; nur `RTE_TOKEN` ist immer Pflicht.
+Diese legen fest, wie der Runner den Controller erreicht; nur `RTE_TOKEN` ist immer Pflicht.
 
 | Variable | Was sie festlegt |
 |---|---|
@@ -27,11 +27,13 @@ Diese legen fest, wie der Runner den Controller trifft; nur `RTE_TOKEN` ist imme
 | `CONTROLLER_URL` | Die Adresse des Controllers, wie die Benutzer ihn öffnen: zu der er sich verbindet (ausgehend) oder bei der er sich registriert (eingehend) |
 | `CONTROLLER_TLS_VERIFY` | `1` (Standard) prüft das Zertifikat des Controllers. `0` akzeptiert ein selbstsigniertes, nur in einem vertrauenswürdigen Netz |
 | `RTE_TOKEN` | Sein eigenes Token, mindestens 16 Zeichen: Der Controller bewahrt es für ihn auf, sobald er beitritt |
-| `RTE_JOIN_TOKEN` | Ein [Beitrittstoken](../../runners/list.html#join-tokens) (`afj_...`), das ihn beim ersten Mal sofort freigibt; sonst gibt ihn ein Admin frei |
+| `RTE_JOIN_TOKEN` | Ein [Beitritts-Token](../../runners/list.html#join-tokens) (`afj_...`), das ihn beim ersten Mal sofort freigibt; sonst gibt ihn ein Admin frei |
 | `RTE_NAME` | Sein Name unter den Runnern des Controllers (Standard `rte-<hostname>-<port>`) |
 | `RTE_URL` | Eingehend: seine eigene Adresse, zu der sich der Controller verbindet |
+| `HTTPS_PROXY`, `NO_PROXY` | Der Proxy, über den er den Controller erreicht, und die Hosts, mit denen er sich direkt verbindet (durch Kommas getrennt, `.example.com` für eine Domain) |
+| `NODE_EXTRA_CA_CERTS` | Eine Datei mit dem Zertifikat einer privaten CA, der für das Zertifikat des Controllers vertraut wird |
 
-Ein ausgehender Runner braucht `CONTROLLER_URL`. Ein eingehender mit `CONTROLLER_URL` bittet um Beitritt und braucht auch `RTE_URL`; ohne `CONTROLLER_URL` wartet er, bis der Controller sich zu ihm verbindet.
+Ein ausgehender Runner braucht `CONTROLLER_URL`. Ein eingehender mit `CONTROLLER_URL` bittet um Beitritt und braucht auch `RTE_URL`; ohne `CONTROLLER_URL` wartet er, bis der Controller sich zu ihm verbindet. `APP_URL` und `APP_TLS_VERIFY`, die Namen vor 7.8.0, werden noch gelesen, wenn die neuen nicht gesetzt sind.
 
 ---
 
@@ -43,6 +45,7 @@ Diese legen fest, wo und wie seine Jobs laufen.
 |---|---|
 | `RTE_MAX_JOBS` | Wie viele Jobs er gleichzeitig ausführt, standardmäßig `10` (`0`: keine Grenze) |
 | `RTE_FILES` | `transfer` (Standard): Der Controller sendet die Dateien jedes Jobs. `local`: Sie sind auf dem Runner eingehängt |
+| `ANSIBLE_PATH`, `INVENTORY_PATH`, `REPO_PATH` | Mit `RTE_FILES=local`: seine Ordner für Playbooks, Inventare und Repositories (Standard `playbooks`, `inventories` und `repositories` unter `/app/dist/persistent`) |
 | `RTE_CACHE_MB` | Wie viel sein Cache der Job-Dateien höchstens auf der Platte belegt, in MB, standardmäßig `1024` (`0`: kein Cache) |
 | `RTE_DRAIN_SECONDS` | Standardmäßig `25`. Angenommen, weil die Runner-Seite ihn setzt, und ungenutzt: Der Container eines Jobs läuft über einen Neustart weiter |
 | `RTE_IMAGE` | Das Image, das der Container jedes Jobs ausführt, mit Python und ansible-core darin (Standard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
@@ -50,7 +53,10 @@ Diese legen fest, wo und wie seine Jobs laufen.
 | `RTE_ENGINE_SOCKET` | Der Socket der Engine (Standard `DOCKER_HOST` oder `CONTAINER_HOST`, sonst `/var/run/docker.sock` oder `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | Die Images, die ein Job nennen darf, Muster durch Kommas getrennt, `*` für beliebigen Text (leer: jedes, das der Controller sendet; siehe [Ein Image pro Job](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Ordner oder Dateien, die der Container jedes Jobs erhält, `source:container[:ro\|rw]` durch Kommas getrennt, schreibgeschützt außer mit `rw`. Die Quelle ist der Pfad des Runners: siehe [Host-Ordner in den Jobs](docker.html#host-folders-in-the-jobs) und auf Kubernetes [Die Volumes des Runners in den Jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
+| `PROCESS_MAX_BUFFER` | Wie viel Ausgabe eines Jobs er höchstens pro Stream sendet, in Bytes, standardmäßig `52428800` (50 MB) |
+| `MASK_EXTRAVARS_REGEX` | Die Schlüssel, deren Werte in den Ereignissen eines Jobs maskiert werden, ein regulärer Ausdruck, standardmäßig `password\|secret\|token` |
 | `PYTHONPATH` | Auf dem Runner gesetzt, erreicht es auch jeden Job: für Python-Bibliotheken, die mit `RTE_JOB_MOUNTS` eingehängt sind |
+| `TZ` | Die Zeitzone, die auch jeden Job erreicht |
 
 `RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` und `RTE_DRAIN_SECONDS` lassen sich auch auf der Runner-Seite im Tab Einstellungen setzen, wie beim Node-Runner: Ein Wert dort hat Vorrang vor der Variable (siehe [Der Tab Einstellungen](../../runners/runner-page.html#the-settings-tab)).
 
@@ -85,6 +91,9 @@ Diese legen seine Ordner, seinen Port und sein Log fest.
 | `RTE_SPOOL_PATH` | Wo die Zeilen jedes Jobs warten, bis der Controller sie gespeichert hat (Standard `/app/dist/persistent/rte-spool`) |
 | `RTE_CACHE_PATH` | Wo die Dateien aufbewahrt werden, die der Controller gesendet hat (Standard `/app/dist/persistent/rte-files`) |
 | `PORT` | Sein `/live` und `/ready` sowie der Socket des Controllers im eingehenden Modus (Standard `8000`) |
+| `LISTEN_HOST` | Die Adresse, auf der er lauscht, standardmäßig jede Schnittstelle |
+| `HTTPS` | `1` stellt seinen Port über TLS bereit, für einen eingehenden Runner (Standard: einfaches `http`) |
+| `HTTPS_CERT`, `HTTPS_KEY` | Das Zertifikat und der Schlüssel, die er dann verwendet (Standard `cert.pem` und `key.pem` in `/app/dist/persistent/certificates`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (Standard), `warning` oder `error` |
 
-Die [.env.example](https://github.com/ansibleforms/runner/blob/main/.env.example) des Runners listet diese Einstellungen mit einem Beispielwert auf.
+Die [.env.example](https://github.com/ansibleforms/runner/blob/main/.env.example) des Runners listet die meisten dieser Einstellungen mit einem Beispielwert auf.

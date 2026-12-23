@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 認証
-parent: REST API
+title: "認証"
+parent: "REST API"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # 認証
@@ -56,7 +56,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-レスポンスには、ログインと同じ形式で新しいペアが含まれます。リフレッシュトークンは 1 回しか使えないので、次の更新のために新しいものを保存してください。
+レスポンスには、ログインと同じ形式で新しい組が含まれます。リフレッシュトークンは一度しか使えません。次の更新のために新しいものを保存してください。7.2.0 からは、同時に 2 回実行されるスクリプトなどが、最初の更新の直後に同じトークンで 2 回目の更新を行うと、 `409` とコード `refresh_token_replaced` が返されます。その場合は、もう一方が受け取った組を使ってください。
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }
@@ -66,7 +66,7 @@ curl -X POST https://af.example.com/api/v2/token \
 
 ## 長期間有効なトークン
 
-無人で実行するスクリプトでは、より長く有効なトークンを使えます。7.3.0 以降は、ロールのオプション `allowApiTokens` が必要です。
+無人で実行するスクリプトでは、より長く有効なトークンを使えます。7.3.0 以降は、ロールオプション `allowApiTokens` が必要です。
 
 * [プロフィール > API トークン](../profile/api-token.html) で作成します。
 * または、クエリパラメーター `expiryDays` を付けてログインし、その日数だけ有効なトークンを取得します。

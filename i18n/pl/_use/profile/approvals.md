@@ -1,96 +1,58 @@
 ---
 layout: default
-title: Zatwierdzenia
-parent: Twój profil
-nav_order: 6
-translated_from: ee21a50a3e8e328c74d2ed11236047ca0b9ab300
+title: "Zatwierdzenia"
+nav_order: 5
+has_children: true
+has_toc: false
+translated_from: ba18c917823bc7a7112f5147e4a48d3883fd4a74
 ---
 
 # Zatwierdzenia
 {: .no_toc }
 
-Twoje zatwierdzenia dla użytkownika, grupy lub roli, gdy cię nie ma
+Zatwierdzaj lub odrzucaj zadania, które na ciebie czekają, i przekazuj swoje zatwierdzenia, gdy cię nie ma
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+Dla każdego, kto zatwierdza zadania: co na ciebie czeka i kto odpowiada, gdy cię nie ma.
 
 ---
 
-## Co robi delegacja
+## Jak działają zatwierdzenia
 
-Od 7.12.0 delegacja przekazuje twoje zatwierdzenia komuś innemu na jakiś czas, na przykład na urlop. Trafia do jednego z trzech:
+Formularz może prosić o zatwierdzenie przed uruchomieniem lub między dwoma krokami. Jego zadanie czeka wtedy, aż odpowiedzą osoby wskazane w formularzu, i zależnie od ich odpowiedzi działa dalej lub się kończy.
 
-- **Użytkownik**: ten użytkownik głosuje za ciebie.
-- **Grupa**: każdy członek grupy głosuje za ciebie.
-- **Rola**: każdy z tą rolą głosuje za ciebie.
+Możesz odpowiedzieć w aplikacji albo zacząć od wiadomości: od wersji 7.12.0 prośba w Slacku, Microsoft Teams, Telegramie lub poczcie ma **Zatwierdź** i **Odrzuć**. Z [aplikacją Slack](../notification-channels/slack.html#voting-from-slack) głosujesz w samym Slacku; pozostałe otwierają zadanie w AnsibleForms, gdzie potwierdzasz (zobacz [Gdzie możesz odpowiedzieć](approvals/answering.html#where-you-can-answer)).
 
-Od pierwszego do ostatniego dnia, oba włącznie, w strefie czasowej aplikacji (**Ustawienia > Wygląd > Wartości domyślne**), twój delegat zatwierdza lub odrzuca za ciebie na każdym etapie zatwierdzenia, który cię wskazuje: przez jedną z twoich ról, jedną z twoich grup lub twojego użytkownika. Zobacz [Delegacja](../forms/approval.html#delegation) na stronie zatwierdzenia.
-
-- Grupa lub rola jest sprawdzana w chwili głosowania: kto wtedy do niej należy, może głosować za ciebie.
-- Liczysz się raz w kworum etapu, ktokolwiek za ciebie głosuje.
-- Głosy joba mówią, kto głosował i za kogo: `approved by john, for ldap/maria`.
-- Przez grupę lub rolę mówią też, przez którą: `approved by john (ldap/DBAs), for ldap/maria`.
-- Twój delegat nigdy nie głosuje za ciebie przy zadaniu, które sam uruchomiłeś, chyba że zatwierdzenie ustawia `allowSelf`.
-- Twój delegat nie może przekazać dalej tego, co mu delegowałeś, a delegacja nie działa, dopóki któreś z was jest zablokowane.
-- Twoje grupy to grupy z twojego ostatniego logowania: użytkownik katalogu, który nigdy się nie zalogował, nie ma jeszcze żadnych.
+Gdy cię nie ma, delegacja pozwala komuś innemu odpowiadać za ciebie. Jak formularz prosi o zatwierdzenie, opisuje strona [Punkty zatwierdzenia](../forms/approval.html), dla osób, które tworzą formularze.
 
 ---
 
-## Widok
+## Co potrafi zatwierdzenie
 
-Od 7.12.0 **Profil > Zatwierdzenia** ma dwie karty, każda to tabela z liczbą obok nazwy:
+Wszystko to wprowadziło wydanie 7.12.0. Formularz ustawia zatwierdzających, etapy i limit czasu; reszta jest dostępna dla każdego zatwierdzenia:
 
-- **Moje delegacje** (`/profile/approvals`): delegacje, które dałeś, z **Delegowano do**, pierwszym i ostatnim dniem oraz komentarzem.
-- **Delegowane do mnie** (`/profile/approvals/to-me`): delegacje, które do ciebie trafiają, z **Delegujący**, tylko do odczytu.
+| Co | Co to oznacza dla ciebie | Więcej informacji |
+|---|---|---|
+| **Kilku zatwierdzających (wymagana liczba głosów)** | Zadanie czeka, aż zatwierdzi je wystarczająco wiele różnych osób, na przykład 2 z 3 | [Kilku zatwierdzających](../forms/approval.html#several-approvers) |
+| **Etapy** | Grupy zatwierdzają jedna po drugiej, a każdy etap ma własnych zatwierdzających i wymaganą liczbę głosów | [Zatwierdzający i etapy](../forms/approval.html#approvers-and-stages) |
+| **Grupy i użytkownicy** | Zatwierdzających wskazuje się przez grupę lub użytkownika, a nie tylko przez rolę | [Zatwierdzający i etapy](../forms/approval.html#approvers-and-stages) |
+| **Limit czasu** | Gdy nikt nie zdecyduje na czas, zadanie jest samo odrzucane lub zatwierdzane | [Limit czasu](../forms/approval.html#a-time-limit) |
+| **Delegacja** | Gdy cię nie ma, za ciebie odpowiada użytkownik, grupa lub rola | [Delegowanie zatwierdzeń](approvals/delegating.html) |
+| **Odpowiadanie z wiadomości** | Wiadomości w Slacku, Teams, Telegramie i poczcie mają **Zatwierdź** i **Odrzuć** | [Gdzie możesz odpowiedzieć](approvals/answering.html#where-you-can-answer) |
+| **Komentarze i głosy** | Podajesz powód, a zadanie pokazuje, kto głosował, kiedy i za kogo | [Kto głosował](approvals/answering.html#who-voted) |
 
-**Delegowane do mnie** pokazuje te dane ci z imienia i te, które trafiają do ciebie przez jedną z twoich grup lub ról. Jej kolumna **Delegowano do** pokazuje, która. Każda karta ma zwykłe wyszukiwanie, **Kolumny** i **Eksportuj CSV** w wierszu tytułu.
-
----
-
-## Nowa delegacja
-
-**Nowa delegacja**, w wierszu tytułu **Moje delegacje**, otwiera okno dialogowe. Jego pierwsze pole, **Deleguj do**, wybiera rodzaj: **Użytkownik**, **Grupa** lub **Rola**. Pole pod nim podąża za wyborem:
-
-- **Użytkownik**: `ldap/maria`. Kto zatwierdza za Ciebie, jako typ/nazwa; sama nazwa jest lokalna.
-- **Grupa**: `ldap/DBAs`. Każdy członek grupy może zatwierdzać za Ciebie.
-- **Rola**: `dba`. Każdy z tą rolą może zatwierdzać za Ciebie.
-
-Podczas pisania podpowiada twoje własne grupy i role, a także wszystkich użytkowników, grupy i role, gdy możesz je widzieć w ustawieniach. Nieznana nazwa i tak jest przyjmowana, na przykład użytkownik katalogu, który jeszcze się nie zalogował.
-
-Potem **Początek** i **Koniec**, pierwszy i ostatni dzień, oraz opcjonalny **Komentarz**, na przykład powód.
-
-- Delegacja do samego siebie, taka, która kończy się przed początkiem, lub taka, która nakłada się na inną twoją, jest odrzucana.
-- **Usuń delegację**, w menu wiersza, kończy ją.
-- Delegacja przechowywana w repozytorium pokazuje zamiast tego kłódkę i zmienia się ją w jej plikach.
+Dwie zasady zapewniają, że spojrzy na to druga osoba: od wersji 7.3.0 nie zatwierdzasz zadania uruchomionego przez ciebie, a od wersji 7.12.0 nie zatwierdzasz dwóch etapów tego samego zadania. Formularz może znieść każdą z nich.
 
 ---
 
-## Kto może delegować
+## W tej sekcji
 
-Każdy użytkownik może, chyba że jedna z jego ról wyłącza opcję roli `allowApprovalDelegation` (zobacz [Opcje ról](../repositories/roles.html#role-options)). Wtedy widok o tym mówi i nie oferuje **Nowa delegacja**.
+Każdy temat ma własną stronę:
 
----
-
-## Wszystkie delegacje, w ustawieniach
-
-**Ustawienia > Dostęp > Delegacje** pokazuje delegacje wszystkich użytkowników, dla admina, z ikoną użytkownika, grupy lub roli przed każdym delegatem. **Nowy** i **Edytuj** otwierają to samo okno, także z polem **Użytkownik**. Delegacja może też pochodzić z repozytorium z typem użycia **Delegacje**, z listy `controller_approval_delegations:` (zobacz [Konfiguracja w git](../repositories/config-as-code.html#approval-delegations)), lub z sekcji `approval_delegations:` seeda:
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` to `user`, `group` lub `role`, `user`, gdy go brak, i mówi, co nazywa `delegate_to`.
-
-Każdy wpis jest rozpoznawany po swoim użytkowniku i pierwszym dniu.
+| Strona | Czego dotyczy |
+|---|---|
+| [Odpowiadanie na prośbę o zatwierdzenie](approvals/answering.html) | Zatwierdź lub odrzuć zadanie w aplikacji, w Slacku albo z wiadomości w Teams, Telegramie lub poczcie |
+| [Delegowanie zatwierdzeń](approvals/delegating.html) | Pozwól komuś innemu zatwierdzać za ciebie, gdy cię nie ma |
+| [Zarządzanie delegacjami](approvals/managing.html) | Kto może delegować i delegacje wszystkich użytkowników |

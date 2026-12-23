@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Telegram
-parent: Canals de notificació
-nav_order: 3
-translated_from: e5901e558d29fbb2fcd9d548dc4babcfe7c96fdd
+title: "Telegram"
+parent: "Canals"
+nav_order: 5
+translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
 ---
 
 # Telegram
@@ -48,8 +48,8 @@ A **Connexions > Notificacions**, **Afegeix un canal de notificació**, posa-li 
 
 Cada missatge té el títol en negreta, el text i enllaços a sota:
 
-- Una [notificació de job](../notifications/jobs.html) té un enllaç al job.
-- Una [sol·licitud d'aprovació](../notifications/approvals.html) té, des de la 7.12.0, **Aprova**, **Rebutja** i **Obre la tasca** com a enllaços al text. Aprova i Rebutja obren la revisió del job a AnsibleForms amb aquesta opció preparada; l'aprovador encara ho confirma allà. Són enllaços i no botons perquè Telegram rebutja els botons cap a adreces que considera no vàlides, com ara un nom d'intranet, i descartaria tot el missatge.
+- Una [notificació de tasca](../notifications/jobs.html) té un enllaç a la tasca.
+- Una [sol·licitud d'aprovació](../notifications/approvals.html) té, des de la 7.12.0, **Aprova**, **Rebutja** i **Obre la tasca** com a enllaços al text. Aprova i Rebutja obren la revisió de la tasca a AnsibleForms amb aquesta opció preparada; l'aprovador encara ho confirma allà. Són enllaços i no botons perquè Telegram rebutja els botons cap a adreces que considera no vàlides, com ara un nom d'intranet, i descartaria tot el missatge.
 - A diferència de Slack i Teams, un missatge de Telegram es pot editar: des de la 7.12.0 la mateixa sol·licitud d'aprovació s'actualitza a cada vot, com ara "Approved by maria at 10:42. 1 of 2 approvals.", i perd els enllaços Aprova i Rebutja un cop decidida l'etapa.
 
 Sense **URL arrel pública** (**Sistema > General**, pestanya **Servidor**) els missatges no porten enllaços.

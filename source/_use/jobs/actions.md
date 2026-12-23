@@ -2,7 +2,7 @@
 layout: default
 title: Job actions
 parent: Jobs
-nav_order: 3
+nav_order: 4
 ---
 
 # Job actions
@@ -18,7 +18,7 @@ Launch, abort, relaunch, approve or reject, and delete a job
 
 ## Launch a job
 
-Every job starts from a form. Open it from the **Forms** page, fill in the fields and press **Submit**:
+Every job starts from a form. Open it from the **Forms** page, fill in the fields and press **Submit** (step by step on [Launching a form](../launching-a-form.html)):
 
 1. The form is validated in the browser, and the field values are posted to the server.
 2. The server creates the job and returns its number; the form's [`onSubmit`](../forms/job-status-action.html) actions run.
@@ -36,7 +36,7 @@ The bar above the fields offers a few tools, each shown only when your role allo
 
 | Button | What it does | Role option |
 |---|---|---|
-| **Show extravars** | Previews the extravars the job will receive, as you fill in the fields | `showExtraVars` |
+| **Show extravars** | Previews the extravars the job will receive, as you fill in the fields | `showExtravars` |
 | **verbose** | Runs the job in verbose mode | `allowVerboseMode` |
 | **Load from store** | Fills the fields from a [stored job](stored-jobs.html) | `allowStoredJobs` |
 | **Reload this form** | Loads the form again, with its default values | none |
@@ -94,12 +94,12 @@ A form can also start a job without a person pressing **Submit**:
 
 ## Abort a job
 
-**Abort** in the row's menu (⋮) of the list, or **Abort job** on the job's page, stops a job with status `running`. After you confirm, AnsibleForms marks the job for abort:
+**Abort** in the row's menu (⋮) of the list, or **Abort job** on the job's page, stops a job with status `running` or `paused`. After you confirm, AnsibleForms marks the job for abort:
 
-* **`ansible`**: the [Runner](../rte/runner/) stops the job's container, the Node runner the playbook's process with its forks, and the job ends `aborted` (`Playbook was aborted by the operator`). A job still waiting for a runner is aborted before it starts.
+* **A playbook**: the [AnsibleForms runner](../rte/runner/) stops the job's container, the Node runner the playbook's process with its forks, and the job ends `aborted` (`Playbook was aborted by the operator`). A job still waiting for a runner is aborted before it starts.
 * **A template job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms asks the runner to cancel or stop the job, and the job ends as `aborted`. When the runner refuses, the output shows `Abort request denied`, followed by `reverting abort request`, and the job keeps running. A Jenkins build still in the queue is taken out of it.
 * **`workflow`**: the running node jobs are aborted and nothing more starts (see [Running a workflow](../workflows/running.html#abort)).
-* **`multistep`**: the steps that have not started yet are skipped (`skipping: [Abort is requested]`), and the main job ends as `aborted`. A step that is already running is a job of its own: open it and abort it to stop it as well.
+* **`multistep`**: the step that is running is aborted too, the steps that have not started yet are skipped (`skipping: [Abort is requested]`), and the main job ends as `aborted`.
 
 You can abort your own jobs; an admin, or from 7.3.0 a user whose role sets `manageAllJobs`, can abort any job. `showAllJobLogs` lets a user see other users' jobs, not abort them.
 
@@ -107,7 +107,7 @@ You can abort your own jobs; an admin, or from 7.3.0 a user whose role sets `man
 
 ## Relaunch a job
 
-**Relaunch** in the row's menu (⋮) of the list, or **Relaunch job** on the job's page, starts a new job from a finished one. It is offered on any job that is neither `running` nor waiting for approval, to users whose role sets the `allowJobRelaunch` role option. On the job's page, **Relaunch job** is a plain button, or a split button with a caret, like the form's **Submit**, when the job offers a second choice: [on its failed hosts](#relaunch-on-the-failed-hosts) or [from its failed node](#relaunch-from-the-failed-node). Its main part is always the full relaunch, and the list's row menu offers the full relaunch only.
+**Relaunch** in the row's menu (⋮) of the list, or **Relaunch job** on the job's page, starts a new job from a finished one. It is offered on any job that is not `running`, `paused` or waiting for approval, to users whose role sets the `allowJobRelaunch` role option. On the job's page, **Relaunch job** is a plain button, or a split button with a caret, like the form's **Submit**, when the job offers a second choice: [on its failed hosts](#relaunch-on-the-failed-hosts) or [from its failed node](#relaunch-from-the-failed-node). Its main part is always the full relaunch, and the list's row menu offers the full relaunch only.
 
 The dialog offers:
 
@@ -115,7 +115,9 @@ The dialog offers:
 * **Verbose mode**: relaunches in verbose mode; shown with the `allowVerboseMode` role option.
 * **Edit values before relaunching**, then **Edit & relaunch**: opens the form pre-filled with the job's values, so you can change them before you submit.
 
-A relaunch also requires the form to allow it (`allowRelaunch`, true by default) and the job to be **your own**, unless you are an admin or, from 7.3.0, have `manageAllJobs`; `showAllJobLogs`, which relaunched any job up to 7.2, no longer does. How a relaunch is checked against the form's rules, and why a form with a password field may refuse it, is described in [Relaunching](../launch-validation/relaunching.html).
+The build of an execution environment is relaunched from its job's page only, and takes the `allowRteBuild` role option instead.
+
+A relaunch also requires the form to allow it (`allowRelaunch`, true by default) and the job to be **your own**, unless you are an admin or, from 7.3.0, have `manageAllJobs`; `showAllJobLogs`, which relaunched any job up to 7.2, no longer does. From 7.12.0 the button is greyed out when the form does not allow it, or is gone or not available to you, and says so when hovered. How a relaunch is checked against the form's rules, and why a form with a password field may refuse it, is described in [Relaunching](../launch-validation/relaunching.html).
 
 ### Relaunch on the failed hosts
 
@@ -135,7 +137,7 @@ The re-run is a new job with the same values as the job it comes from:
 * **Hosts**: the failed hosts only, within the job's own limit; a re-run of a re-run stays within the hosts of the one before.
 * **Checks**: the same approval, launch validation and permissions as the full relaunch.
 * **Dialog**: it lists the hosts before you confirm, without **Edit values before relaunching**.
-* **Job page**: **re-run of #N**, with *failed hosts* beside it, links to the job; a playbook's **Hosts** fact lists the hosts.
+* **Job page**: **re-run of** links to the job, **re-run from** says **Failed hosts**, and **re-ran hosts** counts them; hover it to read their names.
 * **Output**: it starts with a line such as `ok: [Re-run of job 42 on its 2 failed host(s): web07, web19]`.
 
 A failed host whose name Ansible would read as a pattern, with a `*`, a `~` or a `[` for example, is left out of the re-run, and the output says so in a `[WARNING]` line. On an AnsibleForms runner the hosts reach `ansible-playbook` as a limit file, one host per line, so a host name with a comma or a colon stays one host.
@@ -153,14 +155,14 @@ The caret of **Relaunch job** then offers **From the first node**, the full rela
 | An AWX or AAP workflow job | Not offered: the full relaunch only |
 | A [multistep](../forms/multistep.html) job (deprecated) | Not offered: the full relaunch only |
 
-The new job goes through the same approval, launch validation and permissions as the full relaunch, and its page shows **re-run of #N** with *failed node* beside it. When an AnsibleForms workflow offers it, and what is carried over, is described in [Running a workflow](../workflows/running.html#relaunch-from-the-failed-node).
+The new job goes through the same approval, launch validation and permissions as the full relaunch, and its page shows the job it is a **re-run of**, **Failed node** as **re-run from**, and its **pending nodes**. When an AnsibleForms workflow offers it, and what is carried over, is described in [Running a workflow](../workflows/running.html#relaunch-from-the-failed-node).
 
 ### Relaunch with pre-filled data
 
 **Edit & relaunch** opens the form with the `prefillJobId` URL parameter, which you can also use in a link of your own:
 
 ```text
-https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
+https://af.example.com/form/new-virtual-machine?prefillJobId=61
 ```
 
 The form loads the field values stored with job `61` and shows `Form pre-filled with data from previous job #61`. Submitting it starts a new job, checked like any other launch. The pre-fill follows the same rules as a relaunch:
@@ -186,14 +188,16 @@ No saved form data found for job <id>. This job may have been created before the
 
 ## Approve or reject a job
 
-A job with an [approval point](../forms/approval.html) stops in status `approve` and waits. It is listed on the Jobs page of its approvers, the users with one of the approval's roles, so they can find it; from 7.3.0 other users no longer see it. **Review approval** is offered to admins and to users who have one of the approval's roles: a click on the job's row, **Review approval** in the row menu, or the **Review approval** button on the job's page. The dialog shows the approval's message, with the job's values filled in (or a generic line without one), and the form, the job id, who launched it and when, with a link to the job; **Reject** and **Approve** answer it:
+A job with an [approval point](../forms/approval.html) stops in status `approve` and waits. From 7.3.0 only its launcher, its approvers and the users who may see every job have it in their list.
 
-* **Approve**: the job continues and its status returns to `running`.
-* **Reject**: the job ends as `rejected`, and its output records `rejected by <username>`.
+**Review approval** answers it: click the job's row, use its row menu, or the button on the job's page. It is offered to admins and to the job's approvers: the roles the approval names and, from 7.12.0, its groups, its users and their [delegates](../profile/approvals/delegating.html). The dialog shows the approval's message with the job's values filled in, the form, the job id, who launched it and when, and when they apply, the approvals so far and when it expires.
+
+* **Approve**: the job continues and its status returns to `running`, unless it still needs other approvers or has a next stage.
+* **Reject**: the job ends as `rejected`, and its output records `rejected by <username>`. In a [workflow](../workflows/running.html#approvals) only the approval node fails, and the workflow goes on.
+
+From 7.12.0 you can add a comment, and answer from Slack or from a message in Teams, Telegram or your mail: see [Answering an approval](../profile/approvals/answering.html), which also says who may not approve their own job.
 
 A job waiting for approval cannot be relaunched or deleted from the Jobs page; approve or reject it first.
-
-From 7.3.0 the user who launched a job cannot approve it, so a second person always looks at it, though they can still reject it to withdraw it. An admin can always approve, their own jobs included. A form whose approval point sets [`allowSelf: true`](../forms/approval.html#approving-your-own-job) lets its launcher approve their own job too.
 
 ---
 

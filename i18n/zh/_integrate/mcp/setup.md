@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 设置
-parent: MCP 服务器
+title: "设置"
+parent: "MCP 服务器"
 nav_order: 1
-translated_from: 33a77336b045c6584e6ab44a92376674eb923b8a
+translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
 ---
 
 # 设置
@@ -46,7 +46,7 @@ POST <your url>/api/v2/mcp
 
 **设置 > 连接 > MCP** 在两个选项卡中保存 MCP 服务器的设置。
 
-- **常规** 包含三个开关 `ENABLE_MCP`、`MCP_READ_ONLY` 和 `MCP_CHAT_FORMS_ONLY`，用 **保存** 保存。后两个只能在 MCP 服务器开启时修改。
+- **常规** 包含三个开关 `ENABLE_MCP`、`MCP_READ_ONLY` 和 `MCP_CHAT_FORMS_ONLY`，用 **保存** 保存。后两个只能在 MCP 服务器开启时修改。由 [配置种子](../seed/) 设置的开关在这里为只读。
 - **客户端配置** 显示 **端点** 及一个复制按钮，并为 **Claude Code** （`.mcp.json`，或 `claude mcp add` 命令）、**Cursor**（`~/.cursor/mcp.json`）、**VS Code**（`.vscode/mcp.json`，在服务器首次启动时询问令牌）和 **Codex**（`~/.codex/config.toml`，令牌放在 `ANSIBLEFORMS_TOKEN` 环境变量中）提供现成的配置。每个配置都有复制按钮；请把 `<your-token>` 替换为您自己的令牌，可通过 **创建令牌** 链接生成。
 
 如果设置了应用的 URL（**设置 > URL**），端点就根据它构建，否则根据浏览器的地址构建。
@@ -63,7 +63,7 @@ Authorization: Bearer <token>
 
 按通常的方式获取令牌（`POST /api/v2/auth/login`，或 OIDC / Entra ID 流程），并用 `POST /api/v2/token` 刷新它。这里特意 **没有登录工具**：作为工具参数传入的密码会进入语言模型的上下文及其聊天记录中。
 
-用户的角色还必须通过 `allowMcp` [角色选项](../repositories/roles.html#role-options) 允许使用 MCP 服务器。当用户的任何角色都没有设置它时，它跟随 `allowChat`，后者默认开启。被拒绝的用户在每个请求上都会收到 `403`。
+用户的角色还必须通过 `allowMcp` [角色选项](../repositories/role-options.html) 允许使用 MCP 服务器。当用户的任何角色都没有设置它时，它跟随 `allowChat`，后者默认开启。被拒绝的用户在每个请求上都会收到 `403`。
 
 - **聊天后端** 自行为用户登录，保存刷新令牌，并在每次 MCP 调用时传递访问令牌。
 - **IDE 客户端** 需要一个有效期足够长的令牌，以便只配置一次。如果角色带有 `allowApiTokens` 选项，可在 [个人资料 > API 令牌](../profile/api-token.html) 下创建一个，或在登录 URL 上加上 `?expiryDays=<n>` 登录，获得有效期为指定天数的令牌。

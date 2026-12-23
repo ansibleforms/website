@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Contraseñas
-parent: Validación del lanzamiento
+title: "Contraseñas"
+parent: "Validación del lanzamiento"
 nav_order: 5
 translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 ---

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Implementação gradual
-parent: Validação no lançamento
+title: "Implementação gradual"
+parent: "Validação no lançamento"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Implementação gradual
@@ -32,7 +32,7 @@ Passar uma instância para enforce, e as limitações conhecidas
 
 A validação no lançamento ainda não abrange tudo:
 
-- **Os formulários com assistente** não podem ser relançados com alterações, e uma tarefa de assistente lançada antes da 7.0 não pode ser relançada com `enforce` (não guardava os valores dos seus passos). O servidor MCP não pode lançar formulários com assistente.
+- **As tarefas de assistente** lançadas antes da 7.0 não guardaram os valores dos seus passos, por isso não podem ser relançadas com `enforce`, nem com alterações.
 - **A resolução de marcadores** no navegador ainda usa a sua própria cópia do código do servidor; em casos-limite raros (`__undefined__`, aspas dentro de expressões) os dois podem resolver um marcador de forma diferente. `log` revela essas diferenças.
 - **As expressões `runLocal`** são executadas no motor JavaScript do navegador, no navegador, e numa sandbox no servidor; o mesmo código produz o mesmo resultado, exceto quando depende do fuso horário ou do idioma do navegador.
 

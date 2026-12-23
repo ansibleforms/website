@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wiersze list
-parent: Weryfikacja uruchomienia
+title: "Wiersze list"
+parent: "Weryfikacja uruchomienia"
 nav_order: 3
-translated_from: 1be56d8775f6511f3664444d589ac4e5c07fd8ee
+translated_from: 1d272c3dec632a3d3318c1905c59c898d88b725b
 ---
 
 # Wiersze list
@@ -28,7 +28,7 @@ Użytkownik przeglądarki zauważy to tylko w jednym przypadku: dane źródła z
 
 Błędne wiersze pojawiają się w `rowErrors` ze swoim `index` (pole `yaml` go nie ma) oraz w logu jako `disks[1].size (maxValue)`.
 
-Uruchomienie może zawierać najwyżej **500 wierszy** na wszystkich poziomach zagnieżdżenia, ponieważ każdy wiersz uruchamia zapytania swojego podformularza.
+Serwer rozwiązuje najwyżej **500 wierszy** na uruchomienie, łącznie na wszystkich poziomach zagnieżdżenia, bo każdy wykonuje zapytania swojego podformularza. Wiersze nietknięte i usunięte się nie liczą. Uruchomienie z większą liczbą jest odrzucane.
 
 ---
 

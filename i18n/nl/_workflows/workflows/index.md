@@ -3,7 +3,7 @@ layout: default
 title: "Wat een workflow is"
 nav_order: 1
 permalink: /workflows/
-translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
+translated_from: 7658c2dc8d7a6bec1ed6f6ec3a9ea75d1283e80d
 ---
 
 # Wat een workflow is
@@ -19,9 +19,9 @@ Koppel playbooks, goedkeuringen en andere workflows aan elkaar, zoals AWX dat do
 
 Voor formulierauteurs: wat een workflow is, hoe de knooppunten draaien en waar je verder kunt lezen.
 
-Een workflow is een graaf van knooppunten. Elk knooppunt voert iets uit: een van de playbooks uit de ontwerper, een andere workflow, een goedkeuring of een pull van een repository. Koppelingen tussen de knooppunten bepalen wat daarna draait, bij succes, bij fout of altijd. Een formulier van [type `workflow`](../forms/workflow.html) start de workflow, en de jobspagina tekent hem live terwijl hij draait.
+Een workflow is een graaf van knooppunten. Elk knooppunt voert iets uit: een van de playbooks uit de designer, een andere workflow, een goedkeuring of een pull van een repository. Koppelingen tussen de knooppunten bepalen wat daarna draait, bij succes, bij fout, altijd of bij een voorwaarde. Een formulier van [type `workflow`](../forms/workflow.html) start de workflow, en de jobspagina tekent hem live terwijl hij draait.
 
-Workflows volgen de syntax en de regels van AWX, dus een workflow die je uit AWX exporteert, leest in AnsibleForms precies hetzelfde. Ze draaien op een AnsibleForms-runner, zonder AWX: een playbookknooppunt is een eigen job, met de inventaris, inloggegevens, limit en tags van dat knooppunt.
+Workflows volgen de syntax en de regels van AWX, dus een workflow die je uit AWX exporteert, leest in AnsibleForms precies hetzelfde. Ze draaien op een AnsibleForms-runner, zonder AWX: een playbookknooppunt is een eigen job, met de inventaris, referenties, limit en tags van dat knooppunt.
 
 ---
 
@@ -30,12 +30,12 @@ Workflows volgen de syntax en de regels van AWX, dus een workflow die je uit AWX
 De knooppunten draaien volgens de regels van AWX, en takken die niet van elkaar afhangen draaien naast elkaar.
 
 - **Een knooppunt zonder ouder start meteen**, zodra de workflow start.
-- **Een koppeling gaat af wanneer haar knooppunt klaar is**: een *bij succes*-koppeling na een succes, een *bij fout*-koppeling na een fout, een *altijd*-koppeling na allebei. Een geannuleerd knooppunt laat geen enkele koppeling afgaan.
+- **Een koppeling gaat af wanneer haar knooppunt klaar is**: een *bij succes*-koppeling na een succes, een *bij fout*-koppeling na een fout, een *altijd*-koppeling na allebei. Een *bij voorwaarde*-koppeling, vanaf 7.12.0, vereist ook dat [een waarde die haar knooppunt doorgaf](file.html#conditional-links) klopt. Een geannuleerd knooppunt laat geen enkele koppeling afgaan.
 - **Een knooppunt start zodra één koppeling ernaartoe afgaat.** Staat **Alle ouders moeten samenkomen** aan, dan wacht het tot elke koppeling ernaartoe is afgegaan.
 - **Een knooppunt dat niet meer kan starten, krijgt de markering *draait niet***, net als de knooppunten die alleen door dat knooppunt gestart konden worden.
-- **De workflow mislukt wanneer een knooppunt mislukte en niets dat opvangt**: dat knooppunt heeft geen *bij fout*- en geen *altijd*-koppeling. Een fout die door een koppeling wordt opgevangen, laat de workflow niet mislukken.
+- **De workflow mislukt wanneer een knooppunt mislukte en niets dat opvangt**: dat knooppunt heeft geen *bij fout*- en geen *altijd*-koppeling, en geen *bij voorwaarde*-koppeling ervan ging af. Een fout die door een koppeling wordt opgevangen, laat de workflow niet mislukken.
 
-Een knooppunt met een voorwaarde (`if_extra_var`) waaraan niet wordt voldaan, wordt overgeslagen. Wat erna komt draait als na een succes. Een goedkeuringsknooppunt neemt geen voorwaarde: het wacht altijd op een antwoord.
+Een knooppunt met een eigen voorwaarde (`if_extra_var`, op de waarden van het formulier) waaraan niet wordt voldaan, wordt overgeslagen. Wat erna komt draait als na een succes. Een goedkeuringsknooppunt neemt geen voorwaarde: het wacht altijd op een antwoord.
 
 ---
 
@@ -72,14 +72,3 @@ De extra vars van een knooppunt komen van vier plekken. Een daarvan, `extra_data
 - De uitvoer van een knooppunt eindigt met de sleutels die het doorgaf, alleen op naam, omdat de waarden geheim kunnen zijn.
 - De job van het knooppunt bewaart zijn gegevens als artifacts (**Toon artifacts** op zijn pagina), en de workflowjob bewaart de gegevens van al zijn knooppunten, zodat een geneste workflow ze ook doorgeeft aan de knooppunten erna.
 - Een knooppunt dat op een AWX-runner draait, geeft de artifacts van zijn AWX-job op dezelfde manier door.
----
-
-## In deze sectie
-
-De volgende pagina's beschrijven workflows in detail:
-
-| Pagina | Wat er aan bod komt |
-|---|---|
-| [Het workflowbestand](file.html) | De syntax van het bestand, de soorten knooppunten en de uitvoeringsinstellingen van elk knooppunt |
-| [Bewerken in de ontwerper](designer.html) | De sectie Workflows van de ontwerper: de graaf, de dialogen voor knooppunten en koppelingen en de proefrun |
-| [Een workflow uitvoeren](running.html) | Het formulier dat hem start, de jobpagina, de uitvoer van knooppunten, goedkeuringen en afbreken |

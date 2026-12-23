@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "FAQ"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # Questions fréquentes
@@ -26,7 +26,7 @@ Pour faire tourner plusieurs réplicas derrière un répartiteur de charge, sép
 
 - les nœuds `controller` (`app` avant la 7.8.0, encore lu jusqu'à la 8.0) servent l'interface web et l'API : faites-en tourner autant que vous voulez, chacun avec le même `ACCESS_TOKEN_SECRET`
 - un `worker` s'occupe du travail en arrière-plan : le schéma et ses mises à niveau, le seed de configuration, les planifications, la sauvegarde nocturne, les synchronisations des dépôts et les nettoyages. Un seul worker travaille à la fois, en détenant un verrou de base de données ; un second attend et prend le relais quand le premier s'arrête
-- `rte` démarre le [runner Node](rte/run.html), déprécié ; le [runner AnsibleForms](rte/runner/) est une image à part
+- `rte` démarre le [runner Node](rte/run.html), obsolète ; le [runner AnsibleForms](rte/runner/) est une image à part
 
 Les nœuds du contrôleur et le worker partagent la base de données, le volume persistant et `ENCRYPTION_SECRET`. Un runner dans un mode socket (sortant ou entrant, voir [Modes](rte/modes.html)) n'a besoin ni de la base de données ni d'`ENCRYPTION_SECRET`. L'assistant de chat a besoin de sessions persistantes (sticky sessions), et chaque nœud garde son propre journal. Voir [Mise à l'échelle](production/scaling.html) et la configuration [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
@@ -36,7 +36,7 @@ Les formulaires de chaque dépôt Git ayant le type d'usage **Formulaires** sont
 
 ### À propos des dépôts
 
-AnsibleForms clone et met à jour les dépôts Git sous le chemin des dépôts (`REPO_PATH`), gérés sous **Paramètres > Dépôts**. Ses types d'usage définissent ce qu'il contient : formulaires, playbooks, rôles, identifiants et tout autre paramètre conservé dans git. Voir [Dépôts git](repositories/).
+AnsibleForms clone et met à jour les dépôts Git sous le chemin des dépôts (`REPO_PATH`), gérés sous **Paramètres > Connexions > Dépôts**. Les types d'usage d'un dépôt définissent ce qu'il contient : formulaires, playbooks, rôles, identifiants et tout autre paramètre conservé dans git. Voir [Dépôts git](repositories/).
 
 ### Validation VS Code des fichiers de formulaires
 
@@ -110,17 +110,17 @@ Transmettez cette variable à tout rôle ou module personnalisé qui doit écrir
 
 Le runner supprime le fichier une fois que le playbook se termine et que le dernier contenu est stocké sur le job.
 
-**Les couleurs ANSI sont prises en charge.**  
+**Les couleurs ANSI sont prises en charge.**
 Les codes d'échappement ANSI standard (par exemple `\033[92m` pour le vert et `\033[91m` pour le rouge) de vos messages de journal s'affichent en couleur dans l'interface, si bien que les états de succès, d'avertissement et d'erreur se distinguent d'un coup d'œil.
 
-**Cas d'usage typique :**  
+**Cas d'usage typique :**
 Un module Ansible personnalisé en Python qui effectue une longue suite d'appels API ou d'opérations sur des données (par exemple un workflow de reprise SnapMirror) peut ajouter une ligne par étape au fichier journal. Un opérateur qui suit le job dans AnsibleForms voit alors la progression en direct dans la section Fichier journal à mesure que la page du job suit le job.
 
 ### AnsibleForms info
 
 Ce qu'AnsibleForms dit au playbook sur le job.
 
-Depuis la 7.9.0, chaque job reçoit `__ansibleforms__` dans ses extravars ; aucune configuration n'est nécessaire. Le serveur le construit toujours lui-même : une valeur de ce nom dans le formulaire, dans la requête ou dans les extra vars d'une planification est remplacée.
+Depuis la 7.9.0, chaque job reçoit `__ansibleforms__` dans ses extravars ; aucune configuration n'est nécessaire. Le serveur le construit toujours lui-même : une valeur de ce nom dans le formulaire, dans la requête ou dans les extravars d'une planification est remplacée.
 
 {% raw %}
 ```yaml
@@ -154,7 +154,7 @@ Transmettre l'ID du job courant.
 AnsibleForms envoie automatiquement l'ID du job courant dans les extravars sous `__ansibleforms__.job.id` ; aucune configuration n'est nécessaire.
 
 {: .note }
-> `__jobid__` est toujours envoyé et est déprécié : lisez `__ansibleforms__.job.id`.
+> `__jobid__` est toujours envoyé et est obsolète : lisez `__ansibleforms__.job.id`.
 
 ### Userinfo
 
@@ -163,7 +163,7 @@ Transmettre l'utilisateur courant.
 AnsibleForms envoie automatiquement les informations de l'utilisateur dans les extravars sous `__ansibleforms__.user` ; aucune configuration n'est nécessaire. Une relance conserve l'utilisateur qui a soumis le job.
 
 {: .note }
-> `ansibleforms_user` est toujours envoyé et est déprécié : lisez `__ansibleforms__.user`.
+> `ansibleforms_user` est toujours envoyé et est obsolète : lisez `__ansibleforms__.user`.
 
 Vous pouvez choisir la quantité d'informations envoyées. `EXTRAVARS_USER_FIELDS` accepte une liste de clés de premier niveau séparées par des virgules (`username,email,type`), ou `none` pour ne rien envoyer ; un formulaire peut la remplacer par sa propre propriété `userExtravars`. Par défaut, c'est l'objet entier, comme avant. Le `__user__` côté formulaire décrit plus bas vient du jeton de connexion et n'est jamais concerné.
 
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 Créer des listes déroulantes en cascade.
 
-Les champs `enum` (listes déroulantes) peuvent contenir des placeholders dans leur propriété `query` ou `expression`, au format `$(another_field)` ou `$(another_field[0].name)`.  
-Dès que le champ référencé change, le champ qui le référence est réévalué, ce qui donne des listes déroulantes dynamiques en cascade.  
+Les champs `enum` (listes déroulantes) peuvent contenir des espaces réservés dans leur propriété `query` ou `expression`, au format `$(another_field)` ou `$(another_field[0].name)`.
+Dès que le champ référencé change, le champ qui le référence est réévalué, ce qui donne des listes déroulantes dynamiques en cascade.
 L'application web cliente réévalue les champs toutes les 100 ms ; avec les processeurs actuels et le moteur Chromium, l'expérience est fluide.
 
 {: .note }
-> Une référence à un autre champ enum renvoie les valeurs sélectionnées, **pas** la liste déroulante complète. Utilisez la propriété `placeholderColumn` ou la notation pointée comme `$(city.name)`.  
+> Une référence à un autre champ enum renvoie les valeurs sélectionnées, **pas** la liste déroulante complète. Utilisez la propriété `placeholderColumn` ou la notation pointée comme `$(city.name)`.
 > **Nouveau en v4.0.20** : mettre placeholderColumn à "*" renvoie l'enregistrement entier au lieu d'une seule colonne.
 
 Les exemples interrogent `CONN1`, une [base de données](databases.html) de Connexions > Bases de données (depuis la 7.5.0) ou un identifiant de type base de données.
@@ -242,8 +242,8 @@ Les exemples interrogent `CONN1`, une [base de données](databases.html) de Conn
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -256,18 +256,18 @@ Les exemples interrogent `CONN1`, une [base de données](databases.html) de Conn
   group: CMDB
 ```
 
-### Placeholders de champ
+### Espaces réservés de champ
 
 Référencer la valeur d'un autre champ.
 
-Les placeholders sont des références à d'autres champs du formulaire.  
-Un placeholder a toujours le format `$(reference)`, et les expressions comme les requêtes peuvent contenir des placeholders.  
-Un placeholder qui pointe vers un champ simple (text, number, password) contient la valeur de ce champ.  
-Un placeholder qui pointe vers un champ enum basé sur des objets doit utiliser soit la propriété `placeholderColumn`, soit la notation pointée comme `$(city.name)`.  
-Un placeholder qui pointe vers un champ expression renvoie l'objet complet, ou vous pouvez utiliser une référence avancée, de type JavaScript, comme `$(myarray[0].name)`.
+Les espaces réservés sont des références à d'autres champs du formulaire.
+Un espace réservé a toujours le format `$(reference)`, et les expressions comme les requêtes peuvent contenir des espaces réservés.
+Un espace réservé qui pointe vers un champ simple (text, number, password) contient la valeur de ce champ.
+Un espace réservé qui pointe vers un champ enum basé sur des objets doit utiliser soit la propriété `placeholderColumn`, soit la notation pointée comme `$(city.name)`.
+Un espace réservé qui pointe vers un champ expression renvoie l'objet complet, ou vous pouvez utiliser une référence avancée, de type JavaScript, comme `$(myarray[0].name)`.
 
 {: .important }
-> Le placeholder est remplacé **avant** l'évaluation de l'expression. Si vous attendez une chaîne comme résultat, vous devez l'entourer de guillemets.  
+> L'espace réservé est remplacé **avant** l'évaluation de l'expression. Si vous attendez une chaîne comme résultat, vous devez l'entourer de guillemets.
 > **Nouveau en v4.0.20** : mettre placeholderColumn à "*" renvoie l'enregistrement entier au lieu d'une seule colonne.
 
 ```yaml
@@ -281,11 +281,11 @@ Un placeholder qui pointe vers un champ expression renvoie l'objet complet, ou v
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ Pour une valeur par défaut dynamique basée sur une expression, placez l'élém
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -542,7 +542,7 @@ Seule la page qui correspond au `kind` choisi est affichée. Les étapes qui sui
 #### `optional: true` : permettre de sauter une étape visible
 {: .no_toc }
 
-L'étape est **toujours affichée** dans la barre des étapes, mais l'utilisateur peut appuyer sur **Suivant** sans la remplir, et **Soumettre** est permis même si la page n'a jamais été visitée ni complétée :
+L'étape s'affiche dans l'indicateur d'étapes avec un bouton **Passer** à côté de **Suivant**. Une étape passée n'est pas validée et n'envoie aucune valeur ; toute autre étape visible doit être complétée avec **Suivant** avant que **Soumettre** soit permis :
 
 ```yaml
 wizard:
@@ -553,7 +553,7 @@ wizard:
     optional: true
 ```
 
-L'utilisateur peut ouvrir la page Advanced, la laisser vide, appuyer sur Suivant et passer directement à la page de relecture.
+L'utilisateur peut appuyer sur **Passer** à la page Advanced et aller directement à la page de vérification, qui liste l'étape comme passée. **Suivant** contrôle quand même la page : ses champs obligatoires doivent donc être remplis pour l'utiliser.
 
 {: .note }
 > `when:` contrôle la *visibilité* ; `optional:` contrôle *si la page doit être complétée*. Ne les combinez pas : pour faire disparaître une page, utilisez `when:` ; pour la garder visible mais facultative, utilisez `optional:`.
@@ -603,7 +603,7 @@ C'est le même mécanisme `__parent__` qu'utilisent les sous-formulaires `list` 
 Transmettre des identifiants.
 
 Les identifiants peuvent être transmis de plusieurs façons :
-* avec la propriété de champ `asCredential`  
+* avec la propriété de champ `asCredential`
 * avec la propriété de formulaire `credentials` (paires clé-valeur)
 * avec une extravar appelée `__credentials__`
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -802,9 +802,9 @@ fields:
 
 Personnaliser AnsibleForms.
 
-AnsibleForms est une application web. Quand vous la faites tourner nativement dans Node.js, vous pouvez remplacer ou modifier ses fichiers.  
-L'approche recommandée reste toutefois de la faire tourner comme image Docker et d'ajouter des montages de volumes ou de fichiers. Les projets Docker Compose montent déjà des répertoires pour rendre persistants la base de données, les playbooks, les journaux, les certificats et les clés SSH, et vous pouvez ajouter d'autres montages. Un logo personnalisé se téléverse sur la page de paramètres **Logo**.  
-Le fichier `custom.js` contient vos propres fonctions JavaScript à utiliser dans les expressions. Les fonctions intégrées utilisent le préfixe `fn.` (par exemple fn.fnRestBasic) ; les fonctions personnalisées utilisent le préfixe `fnc.`.  
+AnsibleForms est une application web. Quand vous la faites tourner nativement dans Node.js, vous pouvez remplacer ou modifier ses fichiers.
+L'approche recommandée reste toutefois de la faire tourner comme image Docker et d'ajouter des montages de volumes ou de fichiers. Les projets Docker Compose montent déjà des répertoires pour rendre persistants la base de données, les playbooks, les journaux, les certificats et les clés SSH, et vous pouvez ajouter d'autres montages. Un logo personnalisé se téléverse sous **Paramètres > Apparence > Image de marque**.
+Le fichier `custom.js` contient vos propres fonctions JavaScript à utiliser dans les expressions. Les fonctions intégrées utilisent le préfixe `fn.` (par exemple fn.fnRestBasic) ; les fonctions personnalisées utilisent le préfixe `fnc.`.
 De la même façon, vous pouvez ajouter vos propres définitions jq dans le fichier `jq.custom.definitions`.
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 Activer ytt.
 
-Pour utiliser ytt, définissez `USE_YTT=1`.  
+Pour utiliser ytt, définissez `USE_YTT=1`.
 Pour plus d'informations sur ytt, voir https://carvel.dev/ytt/.
 
 {: .important }  
-> Cette fonctionnalité n'a pas été testée en profondeur, et aucun retour n'a été reçu depuis son ajout comme amélioration.  
+> Cette fonctionnalité n'a pas été testée en profondeur, et aucun retour n'a été reçu depuis son ajout comme amélioration.
 > Avec ytt, vous devez désactiver le concepteur : le concepteur convertit les fichiers YAML en JSON intermédiaire et perd la syntaxe ytt (qui se compose de commentaires YAML).
 
-Un répertoire `lib` doit exister dans le répertoire racine ; il est inclus automatiquement dans l'appel à ytt. Des données peuvent être fournies globalement en définissant des variables d'environnement préfixées :  
+Un répertoire `lib` doit exister dans le répertoire racine ; il est inclus automatiquement dans l'appel à ytt. Des données peuvent être fournies globalement en définissant des variables d'environnement préfixées :
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -884,7 +884,7 @@ constants:
 
 ### Comment restreindre ce que les utilisateurs peuvent faire (options de rôle) ?
 
-Au-delà de la restriction des formulaires qu'un rôle peut voir, les `options` d'un rôle activent ou désactivent des fonctions de l'interface pour ses membres. Voir [Options de rôle](repositories/roles.html#role-options) pour chaque option, sa valeur par défaut et la façon dont les options se combinent entre rôles.
+Au-delà de la restriction des formulaires qu'un rôle peut voir, les `options` d'un rôle activent ou désactivent des fonctions de l'interface pour ses membres. Voir [Options de rôle](repositories/role-options.html) pour chaque option, sa valeur par défaut et la façon dont les options se combinent entre rôles.
 
 ### Comment mettre en place une logique RBAC personnalisée dans mes playbooks ou formulaires ?
 
@@ -908,7 +908,7 @@ __ansibleforms__:
       # ...all resolved role options
 ```
 
-Votre playbook ou tout module Ansible personnalisé peut donc utiliser `__ansibleforms__.user` directement pour des décisions fines, par exemple pour n'autoriser que certains groupes à modifier l'inventaire de production, ou pour écrire une piste d'audit avec le nom d'utilisateur de l'auteur de la soumission.
+Votre playbook ou tout module Ansible personnalisé peut donc utiliser `__ansibleforms__.user` directement pour des décisions fines, par exemple pour n'autoriser que certains groupes à modifier l'inventaire de production, ou pour écrire un journal d'audit avec le nom d'utilisateur de l'auteur de la soumission.
 
 Dans le **frontend**, le même objet est disponible via le champ spécial `__user__` :
 
@@ -936,12 +936,12 @@ fields:
 L'identité de l'utilisateur permet des schémas comme les suivants :
 
 - **Croiser avec un fichier de configuration RBAC ou une base de données** : chargez un fichier YAML ou JSON (avec `fn.fnReadYamlFile` ou une expression) qui associe des groupes à des ressources autorisées, puis filtrez sur `$(__user__.groups)`
-- **Piste d'audit** : passez `__ansibleforms__.user.username` comme variable supplémentaire pour enregistrer qui a déclenché le job
+- **Journal d'audit** : passez `__ansibleforms__.user.username` comme variable supplémentaire pour enregistrer qui a déclenché le job
 - **Valeurs de champ dynamiques** : affichez un autre ensemble de choix enum, préremplissez des champs ou masquez des sections selon les groupes ou les rôles de l'utilisateur
 - **Autorisation côté playbook** : vérifiez que `__ansibleforms__.user.groups` contient un groupe requis avant que le playbook continue, comme contrôle de défense en profondeur indépendant de la liste `roles` du formulaire
 
 {: .note }
-> L'objet ci-dessus est ce qui est envoyé par défaut. Si l'instance définit `EXTRAVARS_USER_FIELDS`, ou si le formulaire définit `userExtravars`, seules les clés qui y sont nommées sont envoyées, si bien qu'un playbook qui vérifie `__ansibleforms__.user.groups` a besoin que `groups` en fasse partie. Avant la 7.9.0, l'objet est `ansibleforms_user`, toujours envoyé et déprécié. Le champ frontend `__user__` vient du jeton de connexion et n'est jamais réduit par aucun de ces deux paramètres.
+> L'objet ci-dessus est ce qui est envoyé par défaut. Si l'instance définit `EXTRAVARS_USER_FIELDS`, ou si le formulaire définit `userExtravars`, seules les clés qui y sont nommées sont envoyées, si bien qu'un playbook qui vérifie `__ansibleforms__.user.groups` a besoin que `groups` en fasse partie. Avant la 7.9.0, l'objet est `ansibleforms_user`, toujours envoyé et obsolète. Le champ frontend `__user__` vient du jeton de connexion et n'est jamais réduit par aucun de ces deux paramètres.
 
 ---
 

@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Ajouter un runner
-parent: Runners
+title: "Ajouter un runner"
+parent: "Connecter un runner"
 nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: f6118dd381f7707a46c9d858451051f6a62a843f
+translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
 ---
 
 # Ajouter un runner
@@ -22,7 +22,7 @@ Qui peut ajouter un runner, la liste, et approuver celui qui veut rejoindre
 
 ## Qui peut en ajouter un
 
-Un runner reçoit les identifiants de chaque job qu'il exécute, c'est pourquoi seul le rôle **admin** gère les runners. Un admin ajoute, modifie, active ou désactive et supprime des runners, et approuve ou refuse un runner qui a demandé à rejoindre. Les utilisateurs ayant accès aux paramètres les voient et peuvent les tester, mais pas les modifier. Un runner déclaré dans le [seed de configuration](../seed/) est en lecture seule sur sa page : modifiez-le plutôt dans le fichier seed.
+Un runner reçoit les identifiants de chaque job qu'il exécute, c'est pourquoi seul le rôle **admin** gère les runners. Un admin ajoute, modifie, active ou désactive et supprime des runners, et approuve ou refuse un runner qui a demandé à rejoindre l'instance. Les utilisateurs ayant accès à tous les paramètres, ou aux seules connexions, les voient et peuvent les tester, mais pas les modifier. Un runner déclaré dans le [seed de configuration](../seed/) est en lecture seule sur sa page : modifiez-le plutôt dans le fichier seed.
 
 ---
 
@@ -39,7 +39,7 @@ La page **Connexions > Runners** liste chaque runner avec ces colonnes :
 
 **Colonnes** en ajoute deux autres, masquées par défaut : **Mode**, le mode d'un runner AnsibleForms (Sortant, Entrant ou Base de données (obsolète), voir [Modes](../rte/modes.html)), et **Connexion**, si un nœud du contrôleur détient un socket vers un runner en mode socket : **Connecté** ou **Non connecté**.
 
-Depuis la 7.3.0, les runners en attente d'approbation ne figurent pas dans la liste mais dans un avis au-dessus, voir [Approuver un runner](#approving-a-runner). **Ajouter un runner** ouvre une boîte de dialogue en étapes : **Runner** (nom et description), **Type** et **Identifiants**. Un runner AnsibleForms en a deux de plus après **Type** : **Mode** (Sortant, la valeur par défaut pour un nouveau, Entrant ou Base de données (obsolète)) et **Image**, l'image qu'exécute son conteneur, pour le démarrer. Dans l'étape **Type**, chaque produit a une indication : celle d'AnsibleForms dit *Le runner propre à AnsibleForms, pour les playbooks et workflows*. Une ligne ouvre la page du runner, et son menu propose :
+Depuis la 7.3.0, les runners en attente d'approbation ne figurent pas dans la liste mais dans un avis au-dessus, voir [Approuver un runner](#approving-a-runner). **Ajouter un runner** ouvre une boîte de dialogue en étapes : **Runner** (nom et description), **Type** et **Identifiants**. Un runner AnsibleForms en a deux de plus après **Type** : **Mode** (Sortant, la valeur par défaut, ou Entrant) et **Image**, une note de l'image qu'exécute son conteneur, pour le démarrer à partir d'elle. Dans l'étape **Type**, chaque produit a une indication : celle d'AnsibleForms dit *Le runner propre à AnsibleForms, pour les playbooks et workflows*. Une ligne ouvre la page du runner, et son menu propose :
 
 | Action | Ce qu'elle fait |
 |---|---|
@@ -71,18 +71,18 @@ Un runner désactivé reste listé avec ses paramètres, mais aucun job ne lui e
 
 ## Demander à rejoindre
 
-Depuis la 7.3.0, un runner AnsibleForms en mode socket (`outbound` ou `inbound`) que le contrôleur ne connaît pas encore demande à rejoindre. Il se présente avec son propre `RTE_TOKEN` et son `RTE_NAME` : un runner sortant lors de son premier contact avec le contrôleur, un runner entrant lors de son unique appel d'enregistrement. Sans jeton d'adhésion, le contrôleur alors :
+Depuis la 7.3.0, un runner AnsibleForms en mode socket (`outbound` ou `inbound`) que le contrôleur ne connaît pas encore demande à rejoindre l'instance. Il se présente avec son propre `RTE_TOKEN` et son `RTE_NAME` : un runner sortant lors de son premier contact avec le contrôleur, un runner entrant lors de son unique appel d'enregistrement. Sans jeton d'adhésion, le contrôleur alors :
 
 1. Stocke le `RTE_TOKEN` du runner dans un nouvel identifiant de type AnsibleForms nommé `<name>-rte` (avec un numéro ajouté quand ce nom est pris), et pour un runner entrant son adresse, `RTE_URL`
 2. Ajoute un runner nommé d'après `RTE_NAME`, de type AnsibleForms, dans son mode, qui se connecte avec cet identifiant, marqué **En attente d'approbation** et désactivé. Sa description indique l'hôte depuis lequel il a fait la demande
 
 Un runner sortant reste connecté pendant qu'il attend, mais ne reçoit aucun job. Le contrôleur ne contacte pas un runner entrant tant qu'il n'est pas approuvé. Les deux journalisent qu'ils attendent qu'un admin les approuve dans **Connexions > Runners**, avec l'empreinte de leur jeton.
 
-Un runner entrant avec un `RTE_URL` en `https://` envoie aussi son certificat quand il demande à rejoindre, et le contrôleur l'épingle : à partir de là, le contrôleur ne contacte ce runner que s'il présente le même certificat, si bien qu'un certificat auto-signé fonctionne sans CA (voir [Entrant](../rte/modes.html#inbound)).
+Un runner entrant avec un `RTE_URL` en `https://` envoie aussi son certificat quand il demande à rejoindre l'instance, et le contrôleur l'épingle : à partir de là, le contrôleur ne contacte ce runner que s'il présente le même certificat, si bien qu'un certificat auto-signé fonctionne sans CA (voir [Entrant](../rte/modes.html#inbound)).
 
 Au plus 20 runners attendent l'approbation en même temps : les suivants sont refusés jusqu'à ce que certains soient approuvés ou refusés. Une demande que personne ne traite dans les 24 heures est supprimée par le worker, avec son identifiant.
 
-Un runner nommé d'après un runner que le contrôleur connaît déjà, mais avec un autre jeton, est refusé et ne demande pas à rejoindre. Donnez-lui le jeton de ce runner, ou supprimez le runner pour qu'il demande à rejoindre. Un [jeton d'adhésion](#join-tokens) n'aide que tant que ce runner attend encore l'approbation.
+Un runner nommé d'après un runner que le contrôleur connaît déjà, mais avec un autre jeton, est refusé et ne demande pas à rejoindre l'instance. Donnez-lui le jeton de ce runner, ou supprimez le runner pour qu'il demande à rejoindre l'instance. Un [jeton d'adhésion](#join-tokens) n'aide que tant que ce runner attend encore l'approbation.
 
 ---
 
@@ -92,14 +92,14 @@ Les runners en attente d'approbation quittent la liste de **Connexions > Runners
 
 | Champ | Ce qu'il montre |
 |---|---|
-| Empreinte | Les 8 premiers chiffres hexadécimaux du SHA-256 de son `RTE_TOKEN`, sous la forme `abcd-ef12`. Le runner la journalise à son démarrage, et l'[installateur](../installation/installer.html#a-runner) l'affiche à la fin. Elle doit être identique |
+| Empreinte | Les 8 premiers chiffres hexadécimaux du SHA-256 de son `RTE_TOKEN`, sous la forme `abcd-ef12`. Le runner la journalise quand il demande à rejoindre l'instance, un runner Node aussi à chaque démarrage, et l'[installateur](../installation/installer.html#a-runner) l'affiche à la fin. Elle doit être identique |
 | Empreinte du certificat | Dans la boîte de dialogue, pour un runner entrant en HTTPS : les 8 premiers chiffres hexadécimaux du SHA-256 du certificat qu'épingle le contrôleur (ses octets DER), sous la forme `abcd-ef12`. Le runner la journalise à son démarrage et l'[installateur](../installation/installer.html#a-runner) l'affiche à la fin. Elle doit être identique |
 | Hôte | L'hôte sur lequel il tourne |
 | Adresse IP | L'adresse depuis laquelle il a appelé le contrôleur |
 | Mode | Sortant ou Entrant |
 | URI | L'adresse d'un runner entrant, là où le contrôleur le contacte |
 | Version | Sa version |
-| Demandé le | Quand il a demandé à rejoindre |
+| Demandé le | Quand il a demandé à rejoindre l'instance |
 
 **Approuver** et **Refuser**, dans la boîte de dialogue ou dans l'encadré de sa page, décident :
 
@@ -129,7 +129,7 @@ curl -X POST https://forms.example.com/api/v2/runner/jointoken \
   -d '{ "name": "dmz-runners", "expiresInHours": 24, "maxUses": 5 }'
 ```
 
-La réponse contient le jeton, qui commence par `afj_`, cette seule fois : seul son SHA-256 est stocké. Un runner qui le présente reçoit le même identifiant et le même runner qu'un runner qui [demande à rejoindre](#asking-to-join), activé, et sa description nomme le jeton d'adhésion. À partir de là, le runner se connecte avec son propre jeton, si bien que le jeton d'adhésion peut expirer ou être révoqué sans l'affecter. Révoquer ou supprimer un jeton d'adhésion laisse les runners qu'il a ajoutés.
+La réponse contient le jeton, qui commence par `afj_`, cette seule fois : seul son SHA-256 est stocké. Un runner qui le présente reçoit le même identifiant et le même runner qu'un runner qui [demande à rejoindre l'instance](#asking-to-join), activé, et sa description nomme le jeton d'adhésion. À partir de là, le runner se connecte avec son propre jeton, si bien que le jeton d'adhésion peut expirer ou être révoqué sans l'affecter. Révoquer ou supprimer un jeton d'adhésion laisse les runners qu'il a ajoutés.
 
 Un jeton d'adhésion ne donne jamais un nouveau jeton à un runner approuvé. Quand un runner AnsibleForms de ce nom existe déjà :
 
@@ -145,4 +145,4 @@ Un runner réinstallé avec un nouveau jeton se connecte donc avec le jeton de s
 
 ## Enregistrement en mode base de données
 
-Un runner Node en mode base de données, déprécié depuis la 7.3.0, s'enregistre lui-même par défaut, à son `RTE_URL` ou sinon à sa propre adresse et son propre port. Le worker supprime un tel runner dès qu'il n'a écrit aucun heartbeat pendant 10 minutes. Un runner ajouté à la main, par le seed de configuration ou par un runner en mode socket n'est jamais supprimé de cette façon. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), qui active ou désactive cet enregistrement, est dépréciée dans la 7.3.0 avec le mode base de données : un runner en mode socket demande à rejoindre, ou rejoint avec un jeton d'adhésion. Pour gérer vous-même de tels runners en attendant, démarrez le runner avec `RTE_REGISTER=0` et ajoutez-le ici avec le type AnsibleForms, le mode **Base de données (obsolète)**, et un identifiant AnsibleForms avec son adresse et le même jeton. Pour le passer à un mode socket, voir [Modes](../rte/modes.html#database-deprecated).
+Un runner Node en mode base de données, obsolète depuis la 7.3.0, s'enregistre lui-même par défaut, à son `RTE_URL` ou sinon à sa propre adresse et son propre port. Le worker supprime un tel runner dès qu'il n'a écrit aucun heartbeat pendant 10 minutes. Un runner ajouté à la main, par le seed de configuration ou par un runner en mode socket n'est jamais supprimé de cette façon. [`RTE_REGISTER`](../customization/server.html#env_RTE_REGISTER), qui active ou désactive cet enregistrement, est obsolète depuis la 7.3.0 avec le mode base de données : un runner en mode socket demande à rejoindre l'instance, ou rejoint avec un jeton d'adhésion. Pour gérer vous-même de tels runners en attendant, démarrez le runner avec `RTE_REGISTER=0` et déclarez-le dans le [seed de configuration](../seed/) avec `rte_mode: database` et un identifiant AnsibleForms avec son adresse et le même jeton : la boîte de dialogue ne propose que les modes socket. Pour le passer à un mode socket, voir [Modes](../rte/modes.html#database-deprecated).

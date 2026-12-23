@@ -1,10 +1,10 @@
 ---
 layout: default
-title: 首页
+title: "首页"
 nav_order: 1
 description: "AnsibleForms：为 Ansible 自动化构建动态的、数据驱动的表单"
 permalink: /
-translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
+translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
 ---
 
 <div class="af-hero">
@@ -21,7 +21,7 @@ translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
     </div>
   </div>
   <div class="af-hero-shot">
-    <img src="assets/screenshots/dashboard.jpg" alt="AnsibleForms 仪表板">
+    <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
   </div>
 </div>
 
@@ -59,7 +59,7 @@ AnsibleForms 能为您的 Ansible 环境带来什么，以及单个表单能做�
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>设计器</strong><span>以 YAML 编辑表单，并进行校验</span></span>
+        <span class="af-feature-text"><strong>设计器</strong><span>以字段或 YAML 编辑表单，带有验证和预览</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -84,7 +84,7 @@ AnsibleForms 能为您的 Ansible 环境带来什么，以及单个表单能做�
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>校验</strong><span>最小值、最大值、正则表达式等，可选择在服务器上检查</span></span>
+        <span class="af-feature-text"><strong>校验</strong><span>最小值、最大值、正则表达式等，并在服务器上再次检查</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
@@ -100,7 +100,7 @@ AnsibleForms 能为您的 Ansible 环境带来什么，以及单个表单能做�
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>通知</strong><span>在作业事件发生时通过邮件、Slack、Teams、Telegram 或 webhook 通知</span></span>
+        <span class="af-feature-text"><strong>通知</strong><span>在作业事件发生时通过邮件、Slack、Teams、Telegram 或 Webhook 通知</span></span>
       </li>
     </ul>
   </div>
@@ -113,9 +113,9 @@ AnsibleForms 能为您的 Ansible 环境带来什么，以及单个表单能做�
 <div class="af-cards af-quick">
   <a class="af-card" href="troubleshooting.html">
     <span class="af-card-icon"><i class="fa-solid fa-stethoscope"></i></span>
-    <strong>故障排除</strong>
+    <strong>故障排查</strong>
     <span>查找错误消息及其解决方法</span>
-    <span class="af-card-more">故障排除 &rarr;</span>
+    <span class="af-card-more">故障排查 &rarr;</span>
   </a>
   <a class="af-card" href="https://github.com/ansibleforms/ansibleforms/discussions" target="_blank" rel="noopener">
     <span class="af-card-icon"><i class="fa-solid fa-comments"></i></span>

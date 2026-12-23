@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Wachtwoorden
-parent: Launch-validatie
+title: "Wachtwoorden"
+parent: "Launch-validatie"
 nav_order: 5
 translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 ---

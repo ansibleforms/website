@@ -58,7 +58,7 @@ What AnsibleForms brings to your Ansible setup, and what a single form can do:
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Designer</strong><span>Edit forms as YAML, with validation</span></span>
+        <span class="af-feature-text"><strong>Designer</strong><span>Edit forms as fields or as YAML, with validation and a preview</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
@@ -83,7 +83,7 @@ What AnsibleForms brings to your Ansible setup, and what a single form can do:
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-check-double" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Validation</strong><span>Min, max, regex and more, optionally checked on the server</span></span>
+        <span class="af-feature-text"><strong>Validation</strong><span>Min, max, regex and more, checked again on the server</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>

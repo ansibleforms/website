@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 您的第一个表单
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "您的第一个表单"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # 您的第一个表单
@@ -16,19 +16,11 @@ translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 
 ---
 
-本教程从一个全新的安装开始，参见 [安装](installation/)。大约需要十五分钟。
+本教程从全新安装开始，参见 [安装](installation/)。安装 AnsibleForms 大约需要十五分钟。您还需要其管理员账户：全新安装时为 `admin` / `AnsibleForms!123`，或您自己的 [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) 值。首次登录时必须修改默认密码。
 
 ---
 
-## 1. 登录
-
-在浏览器中打开 AnsibleForms，并以管理员身份登录。默认账户为 `admin` / `AnsibleForms!123`（或您设置的 [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) 值）；随后会打开 **表单** 页面：
-
-![表单页面，带有示例表单](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. 编写 Ansible playbook
+## 1. 编写 Ansible playbook
 
 `ansible` 表单会运行 playbooks 文件夹中的某个 playbook，所以先写 playbook。将下面的内容保存为 `hello.yaml`：
 
@@ -98,15 +90,15 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> 当某个 git 仓库开启了 **用于 playbook？** 时，playbook 会改为从该仓库运行：请把 `hello.yaml` 提交到那里。参见 [设计器和 git](gui/designer-and-git.html)。
+> 当某个 git 仓库具有用途类型 **Playbook** 时，playbook 会改为从该仓库运行：请把 `hello.yaml` 提交到那里。参见 [设计器和 git](gui/designer-and-git.html)。
 
 ---
 
-## 3. 创建表单
+## 2. 创建表单
 
 表单是表单文件夹中的 YAML 文件。设计器在浏览器中编辑它们，并在保存前进行检查。
 
-1. 点击顶部菜单中的 **设计器**，然后点击左侧菜单中的 **表单**。
+1. 以管理员身份登录后，点击顶部菜单中的 **设计器**，然后点击左侧菜单中的 **表单**。
 2. 点击右上角的开关（**启动设计器**）。它会锁定配置，以免其他人同时编辑，随后开关显示 **由我锁定**。
 3. 点击工具栏的第一个按钮 **新建文件**，输入文件名 `hello-world.yaml`。设计器会在其中添加一个名为 `New Form` 的表单。
 4. 用下面这个表单替换编辑器中的 YAML：
@@ -172,15 +164,15 @@ fields:
 
 ---
 
-## 4. 启动表单
+## 3. 启动表单
 
-从 **表单** 页面打开表单：点击顶部菜单中的 **表单**，在 **Default** 类别中选择 **Hello world**。填写您的名字，按需修改其他字段。点击 **显示 Extravars** 查看 playbook 将会收到的内容，然后点击 **提交**：
+从 **表单** 页面打开表单：点击顶部菜单中的 **表单**，在 **默认** 类别中选择 **Hello world**。填写您的名字，按需修改其他字段。点击 **显示 Extravars** 查看 playbook 将会收到的内容，然后点击 **提交**：
 
 ![一个表单](assets/screenshots/form.jpg)
 
 ---
 
-## 5. 查看输出
+## 4. 查看输出
 
 作业会立即启动，运行期间其输出显示在表单下方，最后以一条 **已完成** 栏结束：
 
@@ -192,13 +184,13 @@ debug 任务会打印您填写的值，例如 `Hello Alice: a small machine in d
 
 ---
 
-## 6. 在作业历史中找到它
+## 5. 在作业历史中找到它
 
 每次启动都会保存为一个作业。点击顶部菜单中的 **作业**：新作业位于 **所有作业** 的最上方。
 
-点击该作业可再次查看其输出，点击 **显示 Extravars** 可查看发送了什么。每个作业前面的图标用于重新运行或删除它：
+点击该作业可再次查看其输出，点击 **显示 Extravars** 可查看发送了什么。每个作业行末尾的菜单（⋮）用于重新运行或删除它：
 
-![作业历史](assets/screenshots/job-output.jpg)
+![作业及其输出](assets/screenshots/job-output.jpg)
 
 ---
 

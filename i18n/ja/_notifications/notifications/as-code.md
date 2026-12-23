@@ -1,8 +1,8 @@
 ---
 layout: default
-title: コードとして
+title: "コードとして"
 nav_order: 6
-translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
+translated_from: a82965520c949836e80abd4f2c8a4b373adfd442
 ---
 
 # コードとして
@@ -18,7 +18,7 @@ translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
 
 ## コードとして保つ理由
 
-チャネルは通常、**接続 > 通知** で手作業で追加します。ファイルに置くこともできます。フォームと同じくレビューされバージョン管理される git リポジトリ、または新しいインスタンスを一度にセットアップする構成シードです。テスト用と本番用の AnsibleForms を運用するチームは、両方に同じチャネルを持たせ、それぞれ環境変数で自分の Webhook を指すようにできます。
+チャネルは通常、 **接続 > 通知** で手作業で追加します。ファイルに置くこともできます。フォームと同じくレビューされバージョン管理される git リポジトリ、または新しいインスタンスを一度にセットアップする構成シードです。テスト用と本番用の AnsibleForms を運用するチームは、両方に同じチャネルを持たせ、それぞれ環境変数で自分の Webhook を指すようにできます。
 
 シークレットはこれらのファイルに書きません。Webhook のアドレスは `${ENV}` 参照で、パスワードやトークンはチャネルが指定する認証情報です。
 
@@ -26,7 +26,7 @@ translated_from: 74b57ba6627d2bb4002b082db37a0c2d0b206e21
 
 ## リポジトリ内
 
-用途 **通知**（`use_for_notifications`）のリポジトリは、任意の YAML ファイルの `controller_notifications:` リストにチャネルを持ちます。各エントリは `name` で特定されるので、名前を変えると新しいチャネルになります（[git での設定](../repositories/config-as-code.html)を参照）。
+用途 **通知**（`use_for_notifications`）のリポジトリは、任意の YAML ファイルの `controller_notifications:` リストにチャネルを持ちます。各エントリは `name` で特定されるので、名前を変えると新しいチャネルになります（[git での設定](../repositories/config-as-code.html) を参照）。
 
 種類ごとの例です。
 
@@ -49,6 +49,13 @@ controller_notifications:
     type: slack
     webhook_url: ${SLACK_WEBHOOK}    # Slack の受信 Webhook
 
+  - name: dba-slack
+    type: slack
+    delivery: app                    # Slack アプリ、7.12.0 から
+    chat_id: C0123456789             # Slack チャンネルの ID
+    token_credential: slack-bot      # パスワードがボットトークンである api 認証情報
+    app_token_credential: slack-app  # パスワードがアプリレベルトークンである api 認証情報
+
   - name: ops-teams
     type: teams
     webhook_url: ${TEAMS_WEBHOOK}    # Teams の Workflows の Webhook
@@ -67,13 +74,13 @@ controller_notifications:
 ```
 {% endraw %}
 
-各エントリには、チャネルをオフのままにする `enabled: false` や、説明を 1 行書く `description` も指定できます。`is_active` にできるメールチャネルは 1 つだけです。
+各エントリには、チャネルをオフのままにする `enabled: false` や、説明を 1 行書く `description` も指定できます。 `is_active` にできるメールチャネルは 1 つだけです。
 
 ---
 
 ## 構成シード内
 
-[構成シード](../seed/)は、同じエントリを `notifications:` セクションの `items:` の下に宣言します（7.8.0 より前は `notification_channels`）。シードが宣言したチャネルは、アプリのそのページでは読み取り専用です。ファイル全体は[シードの例](../seed/example.html)を参照してください。
+[構成シード](../seed/) は、同じエントリを `notifications:` セクションの `items:` の下に宣言します（7.8.0 より前は `notification_channels`）。シードが宣言したチャネルは、アプリのそのページでは読み取り専用です。ファイル全体は [シードの例](../seed/example.html) を参照してください。
 
 ```yaml
 notifications:

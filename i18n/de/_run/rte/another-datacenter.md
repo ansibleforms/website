@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Anderes Rechenzentrum
-parent: AnsibleForms-Runner
+title: "Anderes Rechenzentrum"
+parent: "AnsibleForms-Runner"
 nav_order: 6
-translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
+translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
 ---
 
 # Ein Runner in einem anderen Rechenzentrum
@@ -20,7 +20,7 @@ Ein Runbook: vom leeren Host im zweiten Rechenzentrum zum ersten Job
 Für Administratoren: wenn die verwalteten Hosts eines zweiten Rechenzentrums von einem Runner in diesem Rechenzentrum aus erreicht werden sollen, nicht vom ersten aus.
 
 {: .note }
-> **Der einfache Weg.** Das [Installationsprogramm](../installation/installer.html#a-runner) erledigt jeden der folgenden Schritte auf dem Runner-Host mit einem Befehl:
+> **Der einfache Weg.** Der [Installer](../installation/installer.html#a-runner) erledigt jeden der folgenden Schritte auf dem Runner-Host mit einem Befehl:
 >
 > ```bash
 > curl -fsSL https://ansibleforms.com/install | sh -s -- install --role runner
@@ -56,11 +56,11 @@ Sammeln Sie Folgendes:
 | Das Zertifikat des Controllers | Von einer öffentlichen CA signiert, von einer privaten CA (Sie brauchen deren Zertifikat, Schritt 5) oder selbstsigniert |
 | Ein Proxy | Der `HTTPS_PROXY`, über den dieses Rechenzentrum Rechenzentrum 1 erreicht, falls vorhanden |
 | Der Name des Runners | Sein Name unter **Verbindungen > Runner**, den Formulare mit `runner:` nennen, etwa `rte-dc2`: Buchstaben, Ziffern und `_ . : @ -` |
-| Ein Beitrittstoken | Optional: Ein [Beitrittstoken](../runners/list.html#join-tokens) (`afj_...`) gibt den Runner sofort frei. Ohne eines gibt ein Admin ihn frei (Schritt 8) |
+| Ein Beitritts-Token | Optional: Ein [Beitritts-Token](../runners/list.html#join-tokens) (`afj_...`) gibt den Runner sofort frei. Ohne eines gibt ein Admin ihn frei (Schritt 8) |
 | Die SSH-Anmeldung | SSH-Anmeldedaten unter **Verbindungen > Anmeldedaten** mit dem Schlüssel, mit dem sich die Playbooks anmelden (Schritt 3) |
 | Die Images | Woher dieser Host sie bekommt: `ghcr.io`, eine eigene Registry oder mitgebrachte Dateien (Schritt 4) |
 
-Verwenden Sie einen Controller ab 7.9.0: Ab diesem Release wählt er das Image jedes Jobs (siehe [Ein Image pro Job](job-image.html)). Um ein Beitrittstoken für genau diesen Runner zu erstellen, ruft ein Admin einmal die API auf (siehe [Beitrittstoken](../runners/list.html#join-tokens)):
+Verwenden Sie einen Controller ab 7.9.0: Ab diesem Release wählt er das Image jedes Jobs (siehe [Ein Image pro Job](job-image.html)). Um ein Beitritts-Token für genau diesen Runner zu erstellen, ruft ein Admin einmal die API auf (siehe [Beitritts-Token](../runners/list.html#join-tokens)):
 
 ```bash
 curl -X POST https://forms.example.com/api/v2/runner/jointoken \
@@ -119,7 +119,7 @@ Der Runner und seine Jobs öffnen jede Verbindung selbst. Von außen erreicht de
 
 Öffnen Sie keinen eingehenden Port für den Runner. Sein `PORT` (`8000`) bedient nur `/live` und `/ready`, für die Probes auf diesem Host. Die Pulls macht die Engine selbst, nicht der Runner: Ein Proxy dafür wird bei Docker oder Podman gesetzt, nicht in den Einstellungen des Runners.
 
-Der Runner wählt `CONTROLLER_URL` mit angehängtem `/api/v2/rte/socket` an, als WebSocket. Ein Reverse Proxy vor dem Controller muss das Upgrade für diesen Pfad weiterreichen (siehe [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets)). Prüfen Sie von hier, dass der Controller antwortet:
+Der Runner verbindet sich als WebSocket mit `CONTROLLER_URL`, ergänzt um `/api/v2/rte/socket`. Ein Reverse Proxy vor dem Controller muss das Upgrade für diesen Pfad weiterreichen (siehe [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets)). Prüfen Sie von hier, dass der Controller antwortet:
 
 ```bash
 curl -sS https://forms.example.com/api/v2/version
@@ -260,7 +260,7 @@ sudo chmod 600 /opt/af-rte/runner.env
 | `CONTROLLER_URL` | Die Adresse des Controllers, `http://` oder `https://`, mit ihrem Basispfad, falls vorhanden |
 | `RTE_NAME` | Der Name seines Runners. Nicht gesetzt: `rte-<hostname>-<port>`, was sich mit dem Container ändert |
 | `RTE_TOKEN` | Sein eigenes Token, mindestens 16 Zeichen. Bewahren Sie es auf: Der Runner meldet sich ab jetzt damit an |
-| `RTE_JOIN_TOKEN` | Optional: ein Beitrittstoken, nur verwendet, solange sein Runner noch nicht existiert oder auf Freigabe wartet |
+| `RTE_JOIN_TOKEN` | Optional: ein Beitritts-Token, nur verwendet, solange sein Runner noch nicht existiert oder auf Freigabe wartet |
 | `RTE_IMAGE` | Das Image eines Jobs, dessen Formular und Runner-Seite keines nennen. Nicht gesetzt: `ghcr.io/ansibleforms/ansibleforms-rte-core:7` |
 | `RTE_IMAGES_ALLOWED` | Muster der Images, die ein Job nennen darf, durch Kommas getrennt. Leer: jedes Image, das der Controller sendet |
 | `RTE_JOB_MOUNTS` | Ordner, die jeder Job erhält, `runner path:job path`, schreibgeschützt außer mit `:rw`. Der Runner findet den Host-Ordner hinter seinem eigenen Pfad |
@@ -346,7 +346,7 @@ notice: Runner 'rte-dc2': dialing the controller at wss://forms.example.com/api/
 notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 ```
 
-Ohne Beitrittstoken sagt eine weitere Zeile, dass er wartet, mit dem Fingerabdruck seines Tokens. Notieren Sie diesen Fingerabdruck: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
+Ohne Beitritts-Token sagt eine weitere Zeile, dass er wartet, mit dem Fingerabdruck seines Tokens. Notieren Sie diesen Fingerabdruck: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
 
 `/ready` antwortet mit `503` und `not connected to the controller`, bis der Socket offen ist. Der Healthcheck sagt nur, dass der Prozess lauscht.
 
@@ -354,9 +354,9 @@ Ohne Beitrittstoken sagt eine weitere Zeile, dass er wartet, mit dem Fingerabdru
 
 ## 8. Freigeben
 
-Ohne Beitrittstoken hat der Runner um Beitritt gebeten: **Verbindungen > Runner** zeigt über der Liste einen orangefarbenen Hinweis, **1 Runner wartet auf Freigabe**. Öffnen Sie ihn, prüfen Sie, dass der **Fingerabdruck** der aus dem Protokoll des Runners ist und dass **Modus** Ausgehend lautet, und klicken Sie dann auf **Freigeben** (siehe [Einen Runner freigeben](../runners/list.html#approving-a-runner)). Eine Anfrage, die niemand innerhalb von 24 Stunden bearbeitet, wird entfernt, und der Runner fragt erneut, wenn er sich das nächste Mal beim Controller einwählt.
+Ohne Beitritts-Token hat der Runner um Beitritt gebeten: **Verbindungen > Runner** zeigt über der Liste einen orangefarbenen Hinweis, **1 Runner wartet auf Freigabe**. Öffnen Sie ihn, prüfen Sie, dass der **Fingerabdruck** der aus dem Protokoll des Runners ist und dass **Modus** Ausgehend lautet, und klicken Sie dann auf **Freigeben** (siehe [Einen Runner freigeben](../runners/list.html#approving-a-runner)). Eine Anfrage, die niemand innerhalb von 24 Stunden bearbeitet, wird entfernt, und der Runner fragt erneut, wenn er sich das nächste Mal beim Controller einwählt.
 
-Mit einem Beitrittstoken wird der Runner sofort freigegeben, und seine Beschreibung nennt das Beitrittstoken. In beiden Fällen bewahrt der Controller das Token des Runners in neuen AnsibleForms-Anmeldedaten auf, `rte-dc2-rte`, und der Runner meldet sich ab dann mit seinem eigenen `RTE_TOKEN` an: `RTE_JOIN_TOKEN` wird nicht mehr verwendet, und Sie können es aus `runner.env` entfernen.
+Mit einem Beitritts-Token wird der Runner sofort freigegeben, und seine Beschreibung nennt das Beitritts-Token. In beiden Fällen bewahrt der Controller das Token des Runners in neuen AnsibleForms-Anmeldedaten auf, `rte-dc2-rte`, und der Runner meldet sich ab dann mit seinem eigenen `RTE_TOKEN` an: `RTE_JOIN_TOKEN` wird nicht mehr verwendet, und Sie können es aus `runner.env` entfernen.
 
 ---
 
@@ -365,9 +365,9 @@ Mit einem Beitrittstoken wird der Runner sofort freigegeben, und seine Beschreib
 Der Eintrag des Runners unter **Verbindungen > Runner** zeigt, ob er verbunden ist und in welchen Images seine Jobs laufen:
 
 1. **Verbindungen > Runner** listet den Runner `rte-dc2`, Typ AnsibleForms. Schalten Sie **Spalten > Verbindung** ein, um **Verbunden** in der Liste zu sehen
-2. Öffnen Sie ihn. Sein Tab **Einstellungen** zeigt **Modus** Ausgehend und die Plakette **Verbindung** mit **Verbunden**; beim Überfahren nennt sie den Controller-Knoten, der den Socket hält, das Release des Runners und wie viele seiner Jobs laufen
-3. Auf demselben Tab bleibt **Standard-Image** bei **Sein eigenes Image (RTE_IMAGE)** oder nennt ein anderes Image für die Jobs dieses Runners
-4. Klicken Sie auf **Verbindung testen**: Es meldet **Runner-Verbindung ist OK**. Es ruft nichts auf: Es liest, welcher Controller-Knoten den Socket des Runners hält (`runner_leases`), und prüft den Vertrag, den der Runner beim Verbinden gesprochen hat
+2. Öffnen Sie ihn. Sein Tab **Details** zeigt **Modus** Ausgehend und die Plakette **Verbindung** mit **Verbunden**; beim Überfahren nennt sie den Controller-Knoten, der den Socket hält, das Release des Runners und wie viele seiner Jobs laufen
+3. Auf seinem Tab **Einstellungen** bleibt **Standard-Image** bei **Sein eigenes Image (RTE_IMAGE)** oder nennt ein anderes Image für die Jobs dieses Runners
+4. Klicken Sie auf **Verbindung testen**: Es meldet **Runner-Verbindung ist OK**, mit dem Release des Runners und dem Controller-Knoten. Es ruft nichts auf: Es liest, welcher Controller-Knoten den Socket des Runners hält (`runner_leases`), und prüft den Vertrag, den der Runner beim Verbinden gesprochen hat
 5. Geben Sie ihm eine Beschreibung, etwa *Rechenzentrum 2*
 6. Lassen Sie **Standard** auf dem Runner von Rechenzentrum 1, es sei denn, jedes Playbook-Formular ohne `runner:` soll in Rechenzentrum 2 laufen
 
@@ -437,8 +437,8 @@ Der Runner schreibt ab `notice` in `docker logs`, auch eine fehlgeschlagene Einw
 | `cannot reach the controller at wss://...: the controller's certificate is not trusted ...` | `docker logs` | Nennen Sie die private CA mit `NODE_EXTRA_CA_CERTS` (Schritt 5) |
 | `no runner socket at this address (HTTP 404 ...)`, oder `the socket was not let through (HTTP 400 ...)` | `docker logs` | Ein Reverse Proxy reicht den WebSocket auf `/api/v2/rte/socket` nicht weiter, oder `CONTROLLER_URL` fehlt der Basispfad des Controllers |
 | `the proxy wants credentials (HTTP 407 ...)` | `docker logs` | Geben Sie sie in `HTTPS_PROXY` an: `http://user:password@proxy:port` |
-| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Ein Runner `rte-dc2` existiert mit einem anderen Token: Geben Sie dem Runner dieses Token (das Passwort seiner Anmeldedaten) oder löschen Sie den Runner, damit er um Beitritt bittet. Oder das Beitrittstoken ist unbekannt, widerrufen, abgelaufen oder aufgebraucht: Erstellen Sie ein neues oder entfernen Sie `RTE_JOIN_TOKEN` und geben Sie den Runner frei (Schritt 8) |
-| `the controller refused this runner (HTTP 409: ...)` | `docker logs` | Der Runner `rte-dc2` existiert und ist freigegeben, und ein Beitrittstoken kann ihm kein neues Token geben: Verwenden Sie das Token seiner Anmeldedaten oder lassen Sie es von einem Admin ändern |
+| `the controller refused this runner's token (HTTP 401: ...)` | `docker logs` | Ein Runner `rte-dc2` existiert mit einem anderen Token: Geben Sie dem Runner dieses Token (das Passwort seiner Anmeldedaten) oder löschen Sie den Runner, damit er um Beitritt bittet. Oder das Beitritts-Token ist unbekannt, widerrufen, abgelaufen oder aufgebraucht: Erstellen Sie ein neues oder entfernen Sie `RTE_JOIN_TOKEN` und geben Sie den Runner frei (Schritt 8) |
+| `the controller refused this runner (HTTP 409: ...)` | `docker logs` | Der Runner `rte-dc2` existiert und ist freigegeben, und ein Beitritts-Token kann ihm kein neues Token geben: Verwenden Sie das Token seiner Anmeldedaten oder lassen Sie es von einem Admin ändern |
 | `the controller refused this runner (4401): dialing again in 10 minute(s), or restart it once an admin acted` | `docker logs` | Folgt auf eine Ablehnung. Beheben Sie die Ursache und führen Sie dann `docker restart af-runner-dc2` aus, statt zu warten |
 | `waiting for an admin to approve it in Connections > Runners` | `docker logs` | Geben Sie ihn frei (Schritt 8). Er ist verbunden, nimmt aber bis dahin keinen Job an |
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | Der Controller und der Runner führen Releases eines anderen [Vertrags](images.html#the-contract) aus: Aktualisieren Sie den Runner auf das Release des Controllers (siehe Aktualisieren) |

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 暂停作业
-parent: 作业
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "暂停作业"
+parent: "作业"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # 暂停作业
@@ -95,7 +95,7 @@ Playbook 在运行时会保存检查点，因此运行器重启不会让它以�
 满足以下条件时，Playbook 可以顺利恢复：
 
 * 每个任务都有不含 Jinja 的 `name` ，且与 Playbook 中其他任务不重复；
-* 使用 `import_tasks` 和 `import_role` ，不使用 `include_tasks` 、 `include_role` 、 `add_host` 或 `group_by` ；
+* 使用 `import_tasks` 和 `import_role` ，不使用 `include_tasks` 、 `include_role` 、 `add_host` 、 `group_by` 或 `run_once` ；
 * 任务是幂等的：运行器停止时正在运行的任务会在每台主机上再次运行；
 * 其 play 使用 `linear` 策略运行，没有 `serial` 或 `vars_prompt` 。
 
@@ -111,7 +111,7 @@ Playbook 在运行时会保存检查点，因此运行器重启不会让它以�
 |---|---|---|
 | [Node 运行器](../rte/run.html)， `outbound` 或 `inbound` 模式 | 是 | 是 |
 | Node 运行器，已弃用的 `database` 模式 | 是 | 否：作业以已放弃结束 |
-| 用 Go 编写的 [Runner](../rte/runner/#pause-and-resume) | 是，在 Docker、Podman 和 Kubernetes 上 | 是 |
+| [AnsibleForms 运行器](../rte/runner/#pause-and-resume) | 是，在 Docker、Podman 和 Kubernetes 上 | 是 |
 | AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins | 否 | 否 |
 
-在 Kubernetes 上，Runner 在升级到 7.10.0 之前启动的作业无法暂停：它会在日志中记录该暂停，作业继续运行。7.10.0 之前启动的 Playbook 没有检查点，重启后无法恢复。
+在 Kubernetes 上，运行器在升级到 7.10.0 之前启动的作业无法暂停：它会在日志中记录该暂停，作业继续运行。7.10.0 之前启动的 Playbook 没有检查点，重启后无法恢复。

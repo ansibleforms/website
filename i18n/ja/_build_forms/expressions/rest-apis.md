@@ -1,9 +1,9 @@
 ---
 layout: default
-title: REST API
-parent: 式
-nav_order: 3
-translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
+title: "REST API"
+parent: "式"
+nav_order: 4
+translated_from: b1213e6c44aec9e149cb72cc076f6ca3e557a7a3
 ---
 
 # REST API
@@ -99,8 +99,8 @@ fn.fnRestJwtSecure(
 // - body : in case of post and put
 // - credential_name : Encrypted credential will be looked up.  The password will be the token.
 // - jq-expression : an optional jq-expression (https://jqplay.org)
-// - sort-object : a sort object to sort the result   
-// - hasBigInt : a boolean indicating if it should convert Int64 to string 
+// - sort-object : a sort object to sort the result
+// - hasBigInt : a boolean indicating if it should convert Int64 to string
 // - tokenPrefix : a prefix, defaults to 'Bearer' (v5.0.0)
 ```
 
@@ -132,7 +132,7 @@ fn.fnRestAdvanced(
 // - jq-expression : an optional jq-expression (https://jqplay.org)
 // - sort-object : a sorting object to order the results
 // - hasBigInt : a boolean indicating if it should convert Int64 to string
-// - raw : return data and response_headers  
+// - raw : return data and response_headers
   
 // 3 function-placeholders are allowed in the headers:
 // - base64(credential_name) : will create a base64 encoded "username:password".  prefix with "basic" if required
@@ -151,4 +151,6 @@ fn.fnRestAdvanced(
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` で証明書のチェックをスキップします。7.2.0 までは一度もチェックされていませんでした。 `0` のままにして、代わりに `NODE_EXTRA_CA_CERTS` でプライベート CA を信頼させてください |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | 呼び出しが応答を待つ時間。既定は 60 秒です。応答しないエンドポイントは、フィールドを止めたままにせず、フィールドを失敗させます |
 
-7.3.0 以降、エンドポイントが自己署名証明書を使うフィールドは、どちらかの設定を行うまで証明書エラーで失敗します。 [REST 呼び出しと jq](../customization/security.html#rest-calls-and-jq) では、両方の設定と、すべての REST 呼び出しでまとめてプライベート CA を信頼させる方法を説明しています。 [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) は REST ヘルパーではありません。両方の設定を無視し、常に証明書をチェックし、最大 30 秒待ちます。
+[`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) と [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) は、これらの関数が呼び出せるホストを制限します。
+
+7.3.0 以降、エンドポイントが自己署名証明書を使うフィールドは、どちらかの設定を行うまで証明書エラーで失敗します。 [REST の呼び出しと jq](../customization/security.html#rest-calls-and-jq) では、両方の設定と、すべての REST 呼び出しでまとめてプライベート CA を信頼させる方法を説明しています。 [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) は REST ヘルパーではありません。両方の設定を無視し、常に証明書をチェックし、最大 30 秒待ちます。

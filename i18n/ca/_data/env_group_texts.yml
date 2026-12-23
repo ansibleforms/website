@@ -1,0 +1,26 @@
+# The titles and descriptions of the groups of source/_data/env_groups.yml, by their slug ; the
+# variables of each group are set there only, for every language.
+server:
+  title: "Servidor i base de dades"
+  lead: "el servidor web, els proxies de confiança, la connexió a MySQL, el compte d'administrador i què executa cada procés (controlador, worker o runner de Node)"
+paths:
+  title: "Camins"
+  lead: "on són la configuració, els formularis, els playbooks, els workflows, els fitxers pujats i les còpies de seguretat"
+retention:
+  title: "Còpies de seguretat i retenció"
+  lead: "les ordres de còpia de seguretat, la còpia abans d'una actualització i quant de temps es conserven les còpies, les tasques i els registres d'auditoria"
+features:
+  title: "Funcions"
+  lead: "el dissenyador, MCP, el xat, la validació de llançament, la llista de tasques, les mètriques, l'API d'AWX i el registre de consultes"
+configuration:
+  title: "Configuració"
+  lead: "el config seed, on es guarda la configuració, git i ytt"
+security:
+  title: "Variables de seguretat"
+  lead: "límits d'inici de sessió, contrasenyes, inici de sessió únic, tokens, xifratge, la política del navegador, límits de REST de sortida i de jq, emmascarament i les variables VAULT_*, llegides una vegada per importar un magatzem de secrets"
+logging:
+  title: "Registre"
+  lead: "els nivells de registre, el format, els fitxers i quant de temps es conserven, syslog i els colors de la consola"
+system-tasks:
+  title: "Processos del sistema"
+  lead: "quan s'executen els processos del sistema de Tasques, des de les neteges i la còpia nocturnes fins als bucles del hub de runners"

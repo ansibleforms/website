@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Types de formulaire"
-nav_order: 3
+title: "Fichiers de formulaire"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Types de formulaire
+# Fichiers de formulaire
 {: .no_toc }
 
 Définir les formulaires que remplissent vos utilisateurs
@@ -72,12 +72,14 @@ Un nom de formulaire peut être défini plusieurs fois si chaque copie vise d'au
 # d'abord : les versions avant 7.9 chargent cette copie et ignorent l'autre
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 et suivantes : cette copie
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -94,7 +96,7 @@ Le type d'un formulaire décide du genre de [runner](../runners.html) sur lequel
 
 - `runner: <name>` sur le formulaire choisit un runner de ce type par son nom ; sans cela, le job s'exécute sur le runner par défaut du type.
 - Un runner désactivé dans **Connexions > Runners** fait échouer le job, que le formulaire le nomme ou qu'il soit celui par défaut. Le job ne se rabat jamais sur un autre runner.
-- Lorsque l'un des [rôles](../repositories/roles.html#role-fields) de l'utilisateur liste `runners`, le job ne peut s'exécuter que sur un runner listé par un tel rôle, sinon il est refusé. Les rôles sans cette liste ne le limitent pas, et un administrateur n'est jamais limité.
+- Lorsque l'un des [rôles](../repositories/roles/fields.html) de l'utilisateur liste `runners`, le job ne peut s'exécuter que sur un runner listé par un tel rôle, sinon il est refusé. Les rôles sans cette liste ne le limitent pas, et un administrateur n'est jamais limité.
 
 ---
 
@@ -104,14 +106,10 @@ Les pages suivantes décrivent en détail les propriétés des formulaires :
 
 | Page | Contenu |
 |---|---|
-| [Propriétés communes](common.html) | Les propriétés qui s'appliquent à tous les types de formulaire (`name`, `description`, `help`, `type`, `fields`) |
-| [Formulaires Ansible](ansible.html) | Les propriétés propres à `type: ansible` |
-| [Formulaires AWX](awx.html) | Les propriétés propres à `type: awx` |
-| [Formulaires Semaphore](semaphore.html) | Les propriétés propres à `type: semaphore`, qui exécute un template Semaphore |
-| [Formulaires Rundeck](rundeck.html) | Les propriétés propres à `type: rundeck`, qui exécute un job Rundeck |
-| [Formulaires Jenkins](jenkins.html) | Les propriétés propres à `type: jenkins`, qui lance le build d'un job Jenkins |
-| [Formulaires multistep](multistep.html) | Les propriétés propres à `type: multistep`, obsolète au profit de `workflow` |
-| [Formulaires workflow](workflow.html) | Les propriétés propres à `type: workflow`, qui exécute un [workflow](../workflows/) |
+| [Types de formulaire](../form-types.html) | Les propriétés de chaque type de formulaire, des playbooks Ansible aux workflows |
+| [Propriétés communes](common.html) | Les propriétés qui s'appliquent à tous les types de formulaire (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Catégories](../repositories/categories.html) | Regrouper les formulaires de la page Formulaires |
+| [Constantes](../repositories/constants.html) | Des valeurs que tous les formulaires peuvent réutiliser |
 | [Assistant](wizard.html) | Répartir la saisie d'un formulaire sur plusieurs pages (fonctionne avec tout type de formulaire exécutable) |
 | [Sous-formulaire](subform.html) | Les sous-formulaires n'utilisent que les propriétés communes |
 | [Points d'approbation](approval.html) | Mettre un job en pause jusqu'à son approbation (`approval`) |

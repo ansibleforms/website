@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Formulaires Rundeck
+title: "Rundeck"
 parent: "Types de formulaire"
-nav_order: 3.2
-translated_from: ae6299446d10766a5de191773413648d760bee93
+nav_order: 4
+translated_from: 406139ad23c9faf99929275c7f976cd7020cfdeb
 ---
 
 # Formulaires Rundeck
@@ -59,9 +59,9 @@ Propriétés propres à `type: rundeck`, en plus des [propriétés communes des 
       <td>
         <span id="rundeck_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required == true %}<span class="af-required"> / obligatoire</span>{% endif %}
+        {% if var.required == true %}<span class="af-required"> / required</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">ajouté dans la version {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,9 +78,9 @@ Propriétés propres à `type: rundeck`, en plus des [propriétés communes des 
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (par défaut)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}

@@ -3,7 +3,7 @@ layout: default
 title: "Qué es un workflow"
 nav_order: 1
 permalink: /workflows/
-translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
+translated_from: 7658c2dc8d7a6bec1ed6f6ec3a9ea75d1283e80d
 ---
 
 # Qué es un workflow
@@ -19,7 +19,7 @@ Encadena playbooks, aprobaciones y otros workflows, como hace AWX
 
 Para autores de formularios: qué es un workflow, cómo se ejecutan sus nodos y dónde seguir leyendo.
 
-Un workflow es un grafo de nodos. Cada nodo ejecuta algo: uno de los playbooks del diseñador, otro workflow, una aprobación o un pull de repositorio. Los enlaces entre los nodos indican qué se ejecuta después: si tiene éxito, si falla o siempre. Un formulario de [tipo `workflow`](../forms/workflow.html) lo lanza, y la página de trabajos lo dibuja en directo mientras se ejecuta.
+Un workflow es un grafo de nodos. Cada nodo ejecuta algo: uno de los playbooks del diseñador, otro workflow, una aprobación o un pull de repositorio. Los enlaces entre los nodos indican qué se ejecuta después: si tiene éxito, si falla, siempre o según una condición. Un formulario de [tipo `workflow`](../forms/workflow.html) lo lanza, y la página de trabajos lo dibuja en directo mientras se ejecuta.
 
 Los workflows siguen la sintaxis y las reglas de AWX, así que un workflow exportado de AWX se lee igual en AnsibleForms. Se ejecutan en un runner de AnsibleForms, sin AWX: un nodo de playbook es un trabajo propio, con el inventario, las credenciales, el limit y los tags del nodo.
 
@@ -30,12 +30,12 @@ Los workflows siguen la sintaxis y las reglas de AWX, así que un workflow expor
 Los nodos se ejecutan según las reglas de AWX, y las ramas que no dependen unas de otras se ejecutan en paralelo.
 
 - **Un nodo sin padre arranca enseguida**, cuando arranca el workflow.
-- **Un enlace se dispara cuando su nodo ha terminado**: un enlace *si tiene éxito* tras un éxito, un enlace *si falla* tras un fallo, un enlace *siempre* tras cualquiera de los dos. Un nodo cancelado no dispara ninguno de sus enlaces.
+- **Un enlace se dispara cuando su nodo ha terminado**: un enlace *si tiene éxito* tras un éxito, un enlace *si falla* tras un fallo, un enlace *siempre* tras cualquiera de los dos. Un enlace *según condición*, desde la 7.12.0, necesita además que coincida [un valor que transmitió su nodo](file.html#conditional-links). Un nodo cancelado no dispara ninguno de sus enlaces.
 - **Un nodo arranca en cuanto se dispara uno de los enlaces que llegan a él.** Con **Todos los padres deben converger** activado, espera hasta que se hayan disparado todos los enlaces que llegan a él.
 - **Un nodo que ya no puede arrancar se marca como *no se ejecuta***, igual que los nodos que solo él podía arrancar.
-- **El workflow falla cuando un nodo ha fallado y nada lo gestiona**: ese nodo no tiene ningún enlace *si falla* ni *siempre*. Un fallo que gestiona un enlace no hace fallar el workflow.
+- **El workflow falla cuando un nodo ha fallado y nada lo gestiona**: ese nodo no tiene ningún enlace *si falla* ni *siempre*, y no se ha disparado ningún enlace suyo *según condición*. Un fallo que gestiona un enlace no hace fallar el workflow.
 
-Un nodo con una condición (`if_extra_var`) que no se cumple se omite. Lo que va después se ejecuta como tras un éxito. Un nodo de aprobación no admite condición: siempre espera una respuesta.
+Un nodo con una condición propia (`if_extra_var`, sobre los valores del formulario) que no se cumple se omite. Lo que va después se ejecuta como tras un éxito. Un nodo de aprobación no admite condición: siempre espera una respuesta.
 
 ---
 
@@ -72,14 +72,3 @@ Las extra vars de un nodo vienen de cuatro sitios. Uno de ellos, `extra_data`, s
 - La salida de un nodo termina con las claves que transmitió, solo por nombre, ya que sus valores pueden ser secretos.
 - El trabajo del nodo guarda sus datos como artefactos (**Mostrar artefactos** en su página), y el trabajo del workflow guarda los datos de todos sus nodos, así que un workflow anidado también los transmite a los nodos posteriores.
 - Un nodo que se ejecuta en un runner de AWX transmite del mismo modo los artefactos de su trabajo en AWX.
----
-
-## En esta sección
-
-Las siguientes páginas describen los workflows en detalle:
-
-| Página | Qué cubre |
-|---|---|
-| [El archivo del workflow](file.html) | La sintaxis del archivo, los tipos de nodo y los ajustes de ejecución de cada nodo |
-| [Editar en el diseñador](designer.html) | La sección Workflows del diseñador: el grafo, los diálogos de nodo y de enlace y la simulación |
-| [Ejecutar un workflow](running.html) | El formulario que lo lanza, la página del trabajo, las salidas de los nodos, las aprobaciones y el aborto |

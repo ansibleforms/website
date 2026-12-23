@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wyrażenia lokalne
-parent: Wyrażenia
-nav_order: 1
-translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
+title: "Wyrażenia lokalne"
+parent: "Wyrażenia"
+nav_order: 2
+translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
 ---
 
 # Wyrażenia lokalne
@@ -17,12 +17,14 @@ JavaScript wykonywany w piaskownicy przeglądarki
 
 ---
 
-Poniższe przykłady działają z właściwością pola `runLocal: true`.  
+Poniższe przykłady działają z właściwością pola `runLocal: true`.
 Wykonują się w piaskownicy przeglądarki i mogą korzystać z pełnego silnika JavaScript.
 
+Komentarze `//` poniżej tylko objaśniają przykłady: nie umieszczaj ich w formularzu, bo podziały wierszy wyrażenia są usuwane przed jego wykonaniem i `//` wykomentowałoby wszystko, co po nim następuje.
+
 {: .note }
-> **Wskazówka**: typu `local` używaj jako aliasu dla `type: expression, runLocal: true, hide: true, output: false`  
-> **Wskazówka**: typu `local_out` używaj jako aliasu dla `type: expression, runLocal: true, hide: true`  
+> **Wskazówka**: typu `local` używaj jako aliasu dla `type: expression, runLocal: true, hide: true, output: false`
+> **Wskazówka**: typu `local_out` używaj jako aliasu dla `type: expression, runLocal: true, hide: true`
 
 ---
 
@@ -76,7 +78,7 @@ fnToTable($(my_array_field),{
 
 ## Nazwa z kolejnym numerem
 
-Przy automatycznej numeracji może być potrzebne znalezienie następnej nazwy w tablicy numerowanych ciągów.  
+Przy automatycznej numeracji może być potrzebne znalezienie następnej nazwy w tablicy numerowanych ciągów.
 Ta funkcja jest dostępna także jako wyrażenie po stronie serwera (z prefiksem `fn.`).
 
 ```javascript
@@ -90,7 +92,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit
@@ -104,7 +106,7 @@ Gdy pierwszy argument nie jest tablicą, funkcja lokalna zwraca wartość domyś
 
 ## Operacje na tablicach obiektów
 
-Tablice obiektów często trzeba filtrować, modyfikować i sortować.  
+Tablice obiektów często trzeba filtrować, modyfikować i sortować.
 AnsibleForms zawiera własną funkcję pomocniczą, dzięki której ten kod pozostaje zwięzły.
 
 ```javascript
@@ -219,7 +221,7 @@ $(mylist).reduce((sum,x) => sum+x.age,0) // calculate sum of ages
     .map(x => {
       var preview=`${x.name} (${x.age})`; // make preview string
       return {...x,preview:preview} })    // add new preview property
-})($(mylist),20)                          // feed function with mylist and 20       
+})($(mylist),20)                          // feed function with mylist and 20
 /* result:
 [
   {name:'Paul',age:30,preview:'Paul (30)'},

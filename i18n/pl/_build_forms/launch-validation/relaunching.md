@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ponowne uruchamianie
-parent: Weryfikacja uruchomienia
+title: "Ponowne uruchamianie"
+parent: "Weryfikacja uruchomienia"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # Ponowne uruchamianie
@@ -33,6 +33,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
   -d '{ "values": { "vm_size": "large" } }'
 ```
+
+Od wersji 7.4.0 [kreator](../forms/wizard.html) przyjmuje swoje zmiany według kroków, na przykład `{ "values": { "network": { "vlan": "120" } } }`. Krok, który był pominięty, a dostaje zmiany, nie jest już pomijany.
 
 ---
 

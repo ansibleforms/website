@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 安全措施
-nav_order: 2
-translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
+title: "安全措施"
+nav_order: 3
+translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
 ---
 
 # 安全措施
@@ -31,6 +31,7 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 | 应用程序 | 网页界面、REST API、调度器 | 本身不保存数据：一切都在数据库中 |
 | MySQL 或 MariaDB | 应用程序的数据库 | 用户、组、凭据（已加密）、作业及其 extravars 和输出、审计日志 |
 | AnsibleForms 运行器 | 在各自的容器中运行每个 playbook，容器使用某个执行环境的镜像 | 它运行的作业的文件、仅在作业运行期间存在的该作业的机密，以及对容器引擎套接字或 API 的访问 |
+| AnsibleForms 构建器 | 可选：构建执行环境的镜像，并将其推送到您的镜像仓库 | 构建所用的镜像仓库登录信息和签名密钥，仅在构建运行期间持有 |
 | 持久化文件夹 | 配置、表单、playbook 和上传的文件 | 表单和 playbook 使用的文件 |
 
 完整的介绍请参阅[工作原理](../how-it-works.html)，运行器请参阅[安全边界](../rte/runner/#the-security-boundary)。
@@ -39,17 +40,18 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 
 ## 登录
 
-每个读取或修改数据的页面和 API 调用都需要已登录的用户。少数无需登录即可访问的端点用于登录本身、版本、实例的名称和徽标、API 文档以及首次启动时的数据库设置，最后一项可以用 [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` 关闭：
+每个读取或修改数据的页面和 API 调用都需要已登录的用户。少数无需登录即可访问的端点用于登录本身、健康探针、版本、实例的名称和徽标、API 文档以及首次启动时的数据库设置，最后一项可以用 [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` 关闭：
 
 | 方式 | 工作原理 |
 |---|---|
 | 本地账户 | 密码用 bcrypt 哈希，有[最小长度](../security/hardening.html#sign-in-limits-and-passwords)要求，公开的默认管理员密码必须在首次登录时修改 |
 | LDAP / Active Directory | 由目录检查密码，其组映射到角色。参见 [LDAP](../authentication/ldap.html) |
-| OpenID Connect、Entra ID | 通过您的身份提供商单点登录，同时也带来其自身的多因素认证。参见[认证](../authentication/) |
+| OpenID Connect、Entra ID | 通过您的身份提供商单点登录，同时也带来其自身的多因素认证。参见[身份验证](../authentication/) |
+| JWT 身份验证 | 从 7.10.0 起，管理员添加您的 OpenID Connect 提供商之后，API 会接受该提供商为用户签名的令牌。参见 [JWT](../authentication/jwt.html) |
 
 * 登录失败会[锁定账户](../security/hardening.html#sign-in-limits-and-passwords)，并且登录受速率限制。
 * 登录会返回一个有效期 30 分钟的签名访问令牌，以及一个有效期 24 小时的刷新令牌。
-* 令牌可以在过期前终止：退出登录、修改密码、用户被封禁以及 API 令牌被撤销，都会在所有节点上同时终止令牌，参见[令牌](../security/secrets.html#tokens)。
+* 令牌可以在过期前终止：退出登录、修改密码、用户被阻止以及 API 令牌被撤销，都会在所有节点上同时终止令牌，参见[提前结束](../sessions-and-tokens/ending.html)。
 * AnsibleForms 本身没有多因素认证：在需要的场合请使用单点登录。
 
 ---
@@ -60,7 +62,7 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 
 * [角色](../repositories/roles.html)在 git 中或 **设置 > 访问 > 角色** 下定义：用户能看到哪些表单，以及拥有哪些选项，例如设计器、设置页面或其他用户的作业。
 * 服务器会根据表单的规则（其字段、字段的值以及用户的访问权限）检查每次运行，包括通过 REST API 的运行，参见[运行验证](../launch-validation/)。
-* 按照设计，管理员角色可以运行任何 playbook。其他角色只获得被授予的权限：拥有多个角色的用户，只有在这些角色都不拒绝某个选项时才能获得该选项，因此只要有一个限制性角色就足以收回它。
+* 按照设计，管理员角色可以运行任何 playbook。其他角色只获得被授予的权限：拥有多个角色的用户，只有在这些角色都不拒绝某个选项时才能获得该选项，因此只要有一个限制性角色就足以收回它。 `admin` 选项是例外：只要有一个角色授予它就足够了。
 
 ---
 
@@ -68,17 +70,17 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 
 密码、令牌和密钥在写入数据库之前都会加密：
 
-* 每个存储的机密，包括凭据、LDAP 绑定密码、运行器令牌、单点登录客户端密钥、webhook地址和 API 密钥，都用 AES-256 加密，每个值使用随机的初始化向量，并基于您设置的 [`ENCRYPTION_SECRET`](../security/secrets.html#the-two-master-secrets) 。
+* 每个存储的机密，包括凭据、LDAP 绑定密码、运行器令牌、单点登录客户端密钥、webhook地址和 API 密钥，都用 AES-256 加密，每个值使用随机的初始化向量，并基于您设置的 [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) 。
 * 任何 API 调用或设置页面都不会显示存储的机密，备份也不包含主密钥。
 * 机密可以留在您的 vault 中：作业需要时会读取 [HashiCorp Vault 和 CyberArk](../secret-stores/)。
 * 作业的机密以 AES-256-GCM 加密封装后传给运行器，密钥由其令牌派生。
-* 名称看起来像机密的 extravars 会在作业视图中被掩码，密码字段则始终被掩码，参见[作业数据](../security/hardening.html#job-data)。
+* 名称看起来像机密的 extravars 会在作业视图中被掩码，密码字段则始终被掩码，参见[作业数据](../security/hardening.html#job-data)。作业所用凭据的机密在其输出中也会被掩码。
 
 数据库的其余部分，即作业、其 extravars 和输出，按原样存储：请用数据库自身的静态加密和访问控制来保护它，参见[数据库](../security/hardening.html#the-database)。
 
 ---
 
-## 审计跟踪
+## 审计记录
 
 每项变更以及每次被拒绝的尝试都会被记录：
 
@@ -123,13 +125,15 @@ AnsibleForms 只连接管理员配置的对象：
 
 | 连接 | 时机 |
 |---|---|
-| LDAP、OpenID Connect、Entra ID（Microsoft 登录和 Graph） | 设置了该登录方式时 |
+| LDAP、OpenID Connect 和 JWT 提供商、Entra ID（Microsoft 登录和 Graph） | 设置了该登录方式时 |
 | AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins | 表单在该运行器上运行时 |
+| 入站模式的 AnsibleForms 运行器 | 添加了这样的运行器时；在另一种模式下，由运行器连接到应用程序 |
+| 容器镜像仓库 | 管理员测试某个镜像仓库的登录时 |
 | Git 服务器 | 设置了仓库时 |
-| 邮件服务器、Slack、Teams、Telegram、webhook | 设置了通知通道时 |
+| 邮件服务器、Slack、Teams、Telegram、Webhook | 设置了通知通道时 |
 | HashiCorp Vault、CyberArk | 设置了密钥库时 |
 | 模型提供商（Anthropic、OpenAI 等） | 仅在开启[聊天助手](../chat/)时，该功能默认关闭 |
-| 表单中指定的主机和 API | 表单的表达式或 playbook 调用它们时 |
+| 表单中指定的主机、API 和数据库 | 表单的表达式、查询或 playbook 调用它们时 |
 | Syslog 服务器 | 设置了审计或日志转发时 |
 
 ---
@@ -138,7 +142,7 @@ AnsibleForms 只连接管理员配置的对象：
 
 镜像在构建时尽可能以最少的权限运行：
 
-* 应用程序、运行器和作业的容器以非特权用户 `node` 运行，而不是 root。
+* 应用程序、运行器、构建器和作业的容器以非特权用户 `node` 运行，而不是 root。
 * 它们基于通过摘要固定的精简 Debian 或 Alpine 镜像构建，参见[安全开发](development.html#code-analysis-and-dependencies)。
 * 应用程序只监听一个端口：8000。
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Antworten und Fehler
-parent: REST-API
+title: "Antworten und Fehler"
+parent: "REST-API"
 nav_order: 3
-translated_from: 70457075ade5df9fce61c3eceb61374057042d92
+translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
 ---
 
 # Antworten und Fehler
@@ -45,15 +45,17 @@ Der Statuscode sagt, was schiefgelaufen ist:
 |---|---|
 | `200` | Der Aufruf war erfolgreich |
 | `400` | Die Anfrage ist fehlerhaft, zum Beispiel eine Token-Erneuerung ohne Refresh Token oder ein Upload ohne Datei |
-| `401` | Das Token fehlt, ist falsch oder abgelaufen: melden Sie sich an oder erneuern Sie es |
+| `401` | Das Token fehlt, ist falsch oder abgelaufen: Melden Sie sich an oder erneuern Sie es |
 | `403` | Die Rollen des Benutzers erlauben den Aufruf nicht (einschließlich des Genehmigens des eigenen Jobs, sofern seine Genehmigung nicht `allowSelf: true` setzt oder Sie Admin sind), oder das Konto muss zuerst etwas tun (siehe unten) |
 | `404` | Das Objekt existiert nicht |
-| `409` | Die Anfrage ist unvollständig (ein Start ohne Daten), oder das Objekt ist nicht in einem Zustand, der die Aktion erlaubt |
-| `422` | Die [Startvalidierung](../launch-validation/) hat die Werte des Formulars abgelehnt; `details` listet die Gründe auf |
+| `409` | Die Anfrage ist unvollständig (ein Start ohne Daten), der Name ist bereits vergeben, oder das Objekt ist nicht in einem Zustand, der die Aktion erlaubt |
+| `422` | Die [Start-Validierung](../launch-validation/) hat die Werte des Formulars abgelehnt; `details` listet die Gründe auf |
 | `429` | Zu viele Anfragen an die Endpunkte für Anmeldung und Tokens oder zu viele fehlgeschlagene Anmeldungen (siehe [Authentifizierung](authentication.html)) |
 | `500` | Der Server ist gescheitert; das Serverprotokoll enthält den Grund |
 
-Bei einem Job bedeutet `409`, dass er im falschen Zustand für die Aktion ist: einen Job abbrechen, der nicht läuft (oder dessen Abbruch bereits angefordert wurde), einen Job erneut starten, der noch läuft, oder einen Job genehmigen oder ablehnen, der nicht mehr auf eine Genehmigung wartet.
+Bei einem Job bedeutet `409`, dass er im falschen Zustand für die Aktion ist: einen Job abbrechen, der nicht läuft (oder dessen Abbruch bereits angefordert wurde), einen Job erneut starten, der noch läuft, oder einen Job genehmigen oder ablehnen, der nicht mehr auf eine Genehmigung wartet, oder zweimal über eine abstimmen.
+
+Ein Start, der aus einem anderen Grund als seinen Werten fehlschlägt, etwa wegen eines Formulars, das nicht existiert oder das Ihre Rollen nicht öffnen, antwortet mit `500` und dem Grund in `details`.
 
 ---
 
@@ -68,6 +70,6 @@ Einige `403`-Antworten tragen einen `code`, für etwas, das der Benutzer im Brow
 | Code | Was zu tun ist |
 |---|---|
 | `password_change_required` | Der Benutzer hat sich mit dem öffentlichen Standardpasswort angemeldet: ändern Sie es zuerst im Profil |
-| `disclaimer_required` | Der Haftungsausschluss ist eingeschaltet, und der Benutzer hat seine aktuelle Version noch nicht akzeptiert: akzeptieren Sie ihn im Browser |
+| `disclaimer_required` | Der Haftungsausschluss ist eingeschaltet, und der Benutzer hat seine aktuelle Version noch nicht akzeptiert: Akzeptieren Sie ihn im Browser |
 
 Ein langlebiges API-Token (siehe [Authentifizierung](authentication.html#long-lived-tokens)) wird vom Haftungsausschluss nie aufgehalten.

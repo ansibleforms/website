@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Assistant de chat
-nav_order: 1
+title: "Assistant de chat"
+nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
+translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
 ---
 
 # Assistant de chat
@@ -57,4 +57,4 @@ Chaque sujet a sa propre page :
 | [L'activer](switching-it-on.html) | Activer l'assistant et y proposer des formulaires |
 | [Fournisseurs](providers.html) | Le modèle de langage derrière l'assistant, et les proxys |
 | [Confidentialité et limites](privacy-and-limits.html) | Ce qui sort du réseau, et les limites par utilisateur |
-| [Relance et audit](relaunching-and-audit.html) | La relance depuis le chat, la piste d'audit et les limitations |
+| [Relance et audit](relaunching-and-audit.html) | La relance depuis le chat, le journal d'audit et les limitations |

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: Canales de notificación
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "Canales"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -30,6 +30,8 @@ En **Conexiones > Notificaciones**, **Añadir canal de notificación**, ponle un
 - **Credenciales**: el **Token bearer**, una credencial **api** de [Conexiones > Credenciales](../credentials.html) cuya contraseña se envía como `Authorization: Bearer <password>`. Déjalo vacío cuando el endpoint no necesita token.
 - **Endpoint**: la **Url** a la que va la petición, el **Método**, `POST` por defecto o `PUT`, y **Comprobar el certificado TLS**, activado por defecto. Desactiva la comprobación solo para un endpoint con un certificado autofirmado.
 - **Contenido**: **Cabeceras** adicionales como un objeto JSON, como `{ "X-Source": "ansibleforms" }`, y el **Contenido**, la plantilla JSON del cuerpo. Deja el contenido vacío para enviar el predeterminado que se muestra abajo.
+
+El endpoint tiene 10 segundos para responder con un estado de éxito; si no, el registro indica por qué falló, y la solicitud no se vuelve a enviar.
 
 ---
 
@@ -63,7 +65,7 @@ Un marcador que ocupa una cadena JSON entera, como `"{{text}}"`, se sustituye po
 
 ## Como código
 
-En un repositorio o en el config seed, el canal nombra su credencial:
+En un repositorio o en la semilla de configuración, el canal nombra su credencial:
 
 ```yaml
 controller_notifications:

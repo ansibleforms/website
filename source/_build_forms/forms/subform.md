@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Subform
-parent: "Form types"
-nav_order: 4
+title: Subforms
+parent: Form files
+nav_order: 5
 ---
 
 # Subform
@@ -40,7 +40,7 @@ A subform is a reusable form fragment. It does not appear in the tile view and c
 
 ## Properties
 
-Subforms have **no type-specific properties**. They use only the [common form properties](common.html): `name`, `description`, `help`, `type`, and `fields`.
+Subforms have **no type-specific properties**. They use only the [common form properties](common.html): `name`, `description`, `appVersion` (from 7.9.0), `help`, `type` and `fields`.
 
 When a subform serves as a wizard page, its `description` and `help` provide the defaults for the step's `title` and `help`. It can also set `showHelp` to expand that help when the page loads.
 

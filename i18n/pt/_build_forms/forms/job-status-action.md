@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Ações conforme o estado da tarefa
-parent: "Tipos de formulário"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "Ações conforme o estado da tarefa"
+parent: "Ficheiros de formulário"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # Ações conforme o estado da tarefa
@@ -29,6 +29,8 @@ Estão disponíveis os seguintes hooks:
 - `onFinish` - disparado quando a tarefa termina, seja qual for o seu estado
 - `onAbort` - disparado quando a tarefa é interrompida
 
+Uma tarefa que termina com o estado `warning` ou `rejected` aciona só `onFinish`.
+
 ---
 
 ## Atributos
@@ -48,10 +50,10 @@ Os atributos de uma ação conforme o estado da tarefa:
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obrigatório</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / único</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">adicionado na versão {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ Exemplos de ações conforme o estado da tarefa, em YAML:
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}A definição, em YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

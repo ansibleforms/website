@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Microsoft Teams
-parent: Benachrichtigungskanäle
-nav_order: 2.5
-translated_from: 745271bd6fa254e117784569f7599d25c5d5011c
+title: "Microsoft Teams"
+parent: "Kanäle"
+nav_order: 4
+translated_from: 2f925084e9927c555812bd909b3a3f6fd2caa024
 ---
 
 # Microsoft Teams
@@ -31,15 +31,15 @@ Der Webhook ist ein Workflow des Kanals:
 2. Wählen Sie **Post to a channel when a webhook request is received**, geben Sie ihm einen Namen und bestätigen Sie Team und Kanal.
 3. Kopieren Sie die URL, die der Workflow nach dem Erstellen zeigt.
 
-Jeder Teams-Kanal braucht seinen eigenen Workflow: für zwei Kanäle legen Sie zwei Workflows und zwei Kanäle in AnsibleForms an.
+Jeder Teams-Kanal braucht seinen eigenen Workflow: Für zwei Kanäle legen Sie zwei Workflows und zwei Kanäle in AnsibleForms an.
 
 ---
 
 ## Ihn anlegen
 
-Unter **Verbindungen > Benachrichtigungen**, **Benachrichtigungskanal hinzufügen**, geben Sie ihm einen Namen wie `ops-teams` und wählen den Typ **Microsoft Teams**. Der Schritt **Webhook** fragt nach einer Sache, dem **Webhook**: fügen Sie die kopierte URL ein.
+Unter **Verbindungen > Benachrichtigungen**, **Benachrichtigungskanal hinzufügen**, geben Sie ihm einen Namen wie `ops-teams` und wählen den Typ **Microsoft Teams**. Der Schritt **Webhook** fragt nach einer Sache, dem **Webhook**: Fügen Sie die kopierte URL ein.
 
-Wer diese Adresse hat, kann in Ihren Kanal posten, daher behandelt AnsibleForms sie als Geheimnis: sie wird verschlüsselt gespeichert und nach dem Speichern nie wieder angezeigt. Um sie zu ändern, fügen Sie eine neue ein.
+Wer diese Adresse hat, kann in Ihren Kanal posten, daher behandelt AnsibleForms sie als Geheimnis: Sie wird verschlüsselt gespeichert und nach dem Speichern nie wieder angezeigt. Um sie zu ändern, fügen Sie eine neue ein.
 
 ---
 
@@ -57,7 +57,7 @@ Ohne **Öffentliche Root-URL** (**System > Allgemein**, Tab **Server**) tragen d
 
 ## Als Code
 
-In einem Repository oder im Config-Seed kommt der Webhook aus einer Umgebungsvariablen, sodass er nie in git steht:
+In einem Repository oder im Config-Seed kommt der Webhook aus einer Umgebungsvariablen, sodass er nie in Git steht:
 
 ```yaml
 controller_notifications:

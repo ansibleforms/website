@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Registrar e imponer
-parent: Validación del lanzamiento
+title: "Registrar e imponer"
+parent: "Validación del lanzamiento"
 nav_order: 2
-translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
+translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 ---
 
 # Registrar e imponer
@@ -24,14 +24,14 @@ Se comprueba cada lanzamiento, pero para el usuario no cambia nada. Se escribe u
 - el lanzamiento **se rechazaría**, con el motivo (solo nombres de campos y tipos de regla, nunca valores):
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - las extravars que envió el cliente **difieren** de las que construye el servidor, con las claves de primer nivel que difieren:
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 

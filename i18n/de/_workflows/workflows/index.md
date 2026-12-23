@@ -3,7 +3,7 @@ layout: default
 title: "Was ein Workflow ist"
 nav_order: 1
 permalink: /workflows/
-translated_from: 1d96f87c67a014a7d3dead9ad3f85e893570ff25
+translated_from: 7658c2dc8d7a6bec1ed6f6ec3a9ea75d1283e80d
 ---
 
 # Was ein Workflow ist
@@ -19,9 +19,9 @@ Playbooks, Genehmigungen und andere Workflows verketten, wie AWX es tut
 
 Für Formularautoren: was ein Workflow ist, wie seine Knoten laufen und wo Sie weiterlesen.
 
-Ein Workflow ist ein Graph aus Knoten. Jeder Knoten führt etwas aus: eines der Playbooks des Designers, einen anderen Workflow, eine Genehmigung oder einen Repository-Pull. Verbindungen zwischen den Knoten sagen, was als Nächstes läuft, bei Erfolg, bei Fehler oder immer. Ein Formular vom [Typ `workflow`](../forms/workflow.html) startet ihn, und die Jobs-Seite zeichnet ihn live, während er läuft.
+Ein Workflow ist ein Graph aus Knoten. Jeder Knoten führt etwas aus: eines der Playbooks des Designers, einen anderen Workflow, eine Genehmigung oder einen Repository-Pull. Verbindungen zwischen den Knoten sagen, was als Nächstes läuft, bei Erfolg, bei Fehler, immer oder bei einer Bedingung. Ein Formular vom [Typ `workflow`](../forms/workflow.html) startet ihn, und die Jobs-Seite zeichnet ihn live, während er läuft.
 
-Workflows folgen der Syntax und den Regeln von AWX, sodass ein aus AWX exportierter Workflow in AnsibleForms gleich gelesen wird. Sie laufen auf einem AnsibleForms-Runner, ohne AWX: Ein Playbook-Knoten ist ein eigener Job, mit Inventar, Zugangsdaten, Limit und Tags des Knotens.
+Workflows folgen der Syntax und den Regeln von AWX, sodass ein aus AWX exportierter Workflow in AnsibleForms gleich gelesen wird. Sie laufen auf einem AnsibleForms-Runner, ohne AWX: Ein Playbook-Knoten ist ein eigener Job, mit Inventar, Anmeldedaten, Limit und Tags des Knotens.
 
 ---
 
@@ -30,12 +30,12 @@ Workflows folgen der Syntax und den Regeln von AWX, sodass ein aus AWX exportier
 Die Knoten laufen nach den Regeln von AWX, und Zweige, die nicht voneinander abhängen, laufen parallel.
 
 - **Ein Knoten ohne Eltern startet sofort**, wenn der Workflow startet.
-- **Eine Verbindung löst aus, wenn ihr Knoten beendet ist**: eine Verbindung *bei Erfolg* nach einem Erfolg, eine Verbindung *bei Fehler* nach einem Fehler, eine Verbindung *immer* nach beidem. Ein abgebrochener Knoten löst keine seiner Verbindungen aus.
+- **Eine Verbindung löst aus, wenn ihr Knoten beendet ist**: eine Verbindung *bei Erfolg* nach einem Erfolg, eine Verbindung *bei Fehler* nach einem Fehler, eine Verbindung *immer* nach beidem. Eine Verbindung *bei Bedingung*, ab 7.12.0, braucht außerdem [einen von ihrem Knoten weitergegebenen Wert](file.html#conditional-links), der zutrifft. Ein abgebrochener Knoten löst keine seiner Verbindungen aus.
 - **Ein Knoten startet, sobald eine Verbindung in ihn hinein auslöst.** Mit eingeschaltetem **Alle Eltern müssen zusammenlaufen** wartet er, bis jede Verbindung in ihn hinein ausgelöst hat.
 - **Ein Knoten, der nicht mehr starten kann, wird als *läuft nicht* markiert**, ebenso die Knoten, die nur er starten könnte.
-- **Der Workflow schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behandelt**: Dieser Knoten hat keine Verbindung *bei Fehler* und keine *immer*. Ein Fehler, den eine Verbindung behandelt, lässt den Workflow nicht fehlschlagen.
+- **Der Workflow schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behandelt**: Dieser Knoten hat keine Verbindung *bei Fehler* und keine *immer*, und keine seiner Verbindungen *bei Bedingung* hat ausgelöst. Ein Fehler, den eine Verbindung behandelt, lässt den Workflow nicht fehlschlagen.
 
-Ein Knoten mit einer nicht erfüllten Bedingung (`if_extra_var`) wird übersprungen. Was ihm folgt, läuft wie nach einem Erfolg. Ein Genehmigungsknoten nimmt keine Bedingung: Er wartet immer auf eine Antwort.
+Ein Knoten mit einer nicht erfüllten eigenen Bedingung (`if_extra_var`, auf die Werte des Formulars) wird übersprungen. Was ihm folgt, läuft wie nach einem Erfolg. Ein Genehmigungsknoten nimmt keine Bedingung: Er wartet immer auf eine Antwort.
 
 ---
 
@@ -72,14 +72,3 @@ Die Extra-Vars eines Knotens kommen aus vier Quellen. Eine davon, `extra_data`, 
 - Die Ausgabe eines Knotens endet mit den Schlüsseln, die er weitergegeben hat, nur mit Namen, da ihre Werte geheim sein können.
 - Der Job des Knotens behält seine Daten als seine Artefakte (**Artefakte anzeigen** auf seiner Seite), und der Workflow-Job behält die Daten aller seiner Knoten, sodass auch ein verschachtelter Workflow sie an die nachfolgenden Knoten weitergibt.
 - Ein Knoten, der auf einem AWX-Runner läuft, gibt die Artefakte seines AWX-Jobs auf dieselbe Weise weiter.
----
-
-## In diesem Abschnitt
-
-Die folgenden Seiten beschreiben Workflows im Detail:
-
-| Seite | Inhalt |
-|---|---|
-| [Die Workflow-Datei](file.html) | Die Syntax der Datei, die Knotentypen und die Ausführungseinstellungen jedes Knotens |
-| [Im Designer bearbeiten](designer.html) | Der Bereich Workflows des Designers: der Graph, die Dialoge für Knoten und Verbindungen und der Probelauf |
-| [Einen Workflow ausführen](running.html) | Das Formular, das ihn startet, die Job-Seite, Knotenausgaben, Genehmigungen und Abbruch |

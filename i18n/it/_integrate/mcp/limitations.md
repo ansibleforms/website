@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Limitazioni
-parent: Server MCP
+title: "Limitazioni"
+parent: "Server MCP"
 nav_order: 3
-translated_from: 871217e8a06e50d0541fc5be173c210e0d3b24d0
+translated_from: 5b58138e59cf3da21dc05824a78ba9147a0865ef
 ---
 
 # Limitazioni
@@ -33,8 +33,7 @@ Le espressioni lato server (senza `runLocal`) passano per le stesse regole di [`
 
 Alcuni moduli e campi non si possono ancora usare tramite il server MCP:
 
-- I **moduli wizard** non si possono ancora avviare. I loro passi si possono risolvere con `subform`.
 - I **campi file** non si possono compilare; un modulo il cui campo file ha un valore viene rifiutato.
 - **Righe di lista** (e un campo `yaml` con un subform, che è una riga del genere): ogni riga che invii, tranne una che porta il `deleteMarker` della lista, viene risolta tramite il suo subform con i valori del modulo come `__parent__` e poi validata. Questo vale anche per le liste annidate, dove `__parent__.__parent__` raggiunge il modulo. Invia righe semplici, cioè i valori grezzi dei campi del subform. Le righe che falliscono sono elencate per campo lista in `rowErrors` (`vms[1].disks[0].size (missing)` nel messaggio). Sono accettate al massimo 500 righe per chiamata, su tutti i livelli.
 - Un enum lasciato su `__auto__` non viene mai compilato con la sua prima opzione; il chiamante deve scegliere.
-- Ogni richiesta MCP crea una voce nel registro di audit (azione "Richiesta MCP (agente IA)"); il job stesso viene registrato sotto l'utente, come per qualsiasi altro avvio.
+- Ogni richiesta MCP crea una voce nel registro di audit (azione "Richiesta MCP (agente IA)"); il job stesso viene registrato sotto l'utente, come per qualsiasi altro avvio. Dalla 7.6.0 uno strumento che avvia, pianifica, salva o elimina aggiunge una voce propria, come "Job avviato (agente IA)", con ciò che ha creato o il motivo per cui è stato rifiutato, mai i valori.

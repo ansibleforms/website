@@ -1,96 +1,58 @@
 ---
 layout: default
-title: Approbations
-parent: Votre profil
-nav_order: 6
-translated_from: ee21a50a3e8e328c74d2ed11236047ca0b9ab300
+title: "Approbations"
+nav_order: 5
+has_children: true
+has_toc: false
+translated_from: ba18c917823bc7a7112f5147e4a48d3883fd4a74
 ---
 
 # Approbations
 {: .no_toc }
 
-Vos approbations à un utilisateur, groupe ou rôle en votre absence
+Approuver ou rejeter les jobs qui vous attendent, et confier vos approbations en votre absence
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+Pour tous ceux qui approuvent des jobs : ce qui vous attend, et qui répond en votre absence.
 
 ---
 
-## Ce que fait une délégation
+## Comment fonctionnent les approbations
 
-À partir de 7.12.0, une délégation confie vos approbations à quelqu'un d'autre pour un temps, pour des vacances par exemple. Elle va à l'un des trois :
+Un formulaire peut demander une approbation avant de s'exécuter, ou entre deux de ses étapes. Son job attend alors que les personnes nommées par le formulaire aient répondu, puis continue ou se termine selon leur réponse.
 
-- **Un utilisateur** : cet utilisateur vote à votre place.
-- **Un groupe** : tout membre du groupe vote à votre place.
-- **Un rôle** : toute personne ayant le rôle vote à votre place.
+Vous pouvez répondre dans l'application, ou partir d'un message : depuis la 7.12.0, une demande dans Slack, Microsoft Teams, Telegram ou votre messagerie porte **Approuver** et **Rejeter**. Avec une [app Slack](../notification-channels/slack.html#voting-from-slack), vous votez dans Slack même ; les autres ouvrent le job dans AnsibleForms, où vous confirmez (voir [Où vous pouvez répondre](approvals/answering.html#where-you-can-answer)).
 
-Du premier au dernier jour, tous deux inclus, dans le fuseau horaire de l'app (**Paramètres > Apparence > Valeurs par défaut**), votre délégué approuve ou refuse à votre place à chaque étape d'approbation qui vous désigne : par l'un de vos rôles, l'un de vos groupes ou votre utilisateur. Voir [Délégation](../forms/approval.html#delegation) sur la page de l'approbation.
-
-- Un groupe ou un rôle est vérifié au moment du vote : qui en fait partie alors peut voter à votre place.
-- Vous comptez une fois dans le quorum de l'étape, quel que soit celui qui vote pour vous.
-- Les votes du job disent qui a voté et pour qui : `approved by john, for ldap/maria`.
-- Par un groupe ou un rôle, ils disent aussi lequel : `approved by john (ldap/DBAs), for ldap/maria`.
-- Votre délégué ne vote jamais pour vous sur un job que vous avez lancé vous-même, sauf si l'approbation définit `allowSelf`.
-- Votre délégué ne peut pas transmettre ce que vous lui avez délégué, et une délégation est sans effet tant que l'un de vous deux est bloqué.
-- Vos groupes sont ceux de votre dernière connexion : un utilisateur d'annuaire qui ne s'est jamais connecté n'en a pas encore.
+En votre absence, une délégation permet à quelqu'un d'autre de répondre pour vous. La façon dont un formulaire demande une approbation est décrite dans [Points d'approbation](../forms/approval.html), pour ceux qui construisent les formulaires.
 
 ---
 
-## La vue
+## Ce qu'une approbation peut faire
 
-À partir de 7.12.0, **Profil > Approbations** a deux onglets, chacun un tableau avec son nombre à côté de son nom :
+La version 7.12.0 a apporté tout ceci. Le formulaire définit les approbateurs, les étapes et le délai ; le reste est disponible pour toute approbation :
 
-- **Mes délégations** (`/profile/approvals`) : les délégations que vous avez données, avec **Délégué à**, le premier et le dernier jour et un commentaire.
-- **Déléguées à moi** (`/profile/approvals/to-me`) : les délégations qui vous parviennent, avec **Délégué par**, en lecture seule.
+| Quoi | Ce que cela signifie pour vous | En savoir plus |
+|---|---|---|
+| **Plusieurs approbateurs (quorum)** | Le job attend qu'assez de personnes différentes aient approuvé, par exemple 2 sur 3 | [Plusieurs approbateurs](../forms/approval.html#several-approvers) |
+| **Étapes** | Un groupe approuve après l'autre, chaque étape avec ses propres approbateurs et son quorum | [Approbateurs et étapes](../forms/approval.html#approvers-and-stages) |
+| **Groupes et utilisateurs** | Les approbateurs sont nommés par groupe ou par utilisateur, en plus du rôle | [Approbateurs et étapes](../forms/approval.html#approvers-and-stages) |
+| **Délai** | Quand personne ne décide à temps, le job est rejeté, ou approuvé, automatiquement | [Un délai](../forms/approval.html#a-time-limit) |
+| **Délégation** | Un utilisateur, un groupe ou un rôle répond pour vous en votre absence | [Déléguer vos approbations](approvals/delegating.html) |
+| **Répondre depuis un message** | Slack, Teams, Telegram et les mails portent **Approuver** et **Rejeter** | [Où vous pouvez répondre](approvals/answering.html#where-you-can-answer) |
+| **Commentaires et votes** | Vous dites pourquoi, et le job montre qui a voté, quand et pour qui | [Qui a voté](approvals/answering.html#who-voted) |
 
-**Déléguées à moi** liste celles qui vous sont données par votre nom, et celles qui vous parviennent par l'un de vos groupes ou rôles. Sa colonne **Délégué à** montre lequel. Chaque onglet a la recherche habituelle, **Colonnes** et **Exporter en CSV** sur la ligne de titre.
-
----
-
-## Une nouvelle délégation
-
-**Nouvelle délégation**, sur la ligne de titre de **Mes délégations**, ouvre une boîte de dialogue. Son premier champ, **Déléguer à**, choisit le type : **Utilisateur**, **Groupe** ou **Rôle**. Le champ en dessous suit ce choix :
-
-- **Utilisateur** : `ldap/maria`. Qui approuve à votre place, en type/nom ; un nom seul est local.
-- **Groupe** : `ldap/DBAs`. Tout membre du groupe peut approuver à votre place.
-- **Rôle** : `dba`. Toute personne ayant le rôle peut approuver à votre place.
-
-Pendant la saisie, il propose vos propres groupes et rôles, et tous les utilisateurs, groupes et rôles quand vous pouvez les voir dans les paramètres. Un nom inconnu est quand même accepté, comme un utilisateur d'annuaire qui ne s'est pas encore connecté.
-
-Puis **Début** et **Fin**, le premier et le dernier jour, et un **Commentaire** facultatif, par exemple la raison.
-
-- Une délégation à soi-même, une qui finit avant de commencer, ou une qui chevauche une autre des vôtres est refusée.
-- **Supprimer la délégation**, dans le menu d'une ligne, en termine une.
-- Une délégation conservée dans un dépôt affiche un cadenas à la place et se modifie dans ses fichiers.
+Deux règles garantissent qu'une deuxième personne regarde : depuis la 7.3.0, vous n'approuvez pas un job que vous avez lancé, et depuis la 7.12.0, vous n'approuvez pas deux étapes du même job. Un formulaire peut lever l'une ou l'autre.
 
 ---
 
-## Qui peut déléguer
+## Dans cette section
 
-Tout utilisateur le peut, sauf si l'un de ses rôles désactive l'option de rôle `allowApprovalDelegation` (voir [Options de rôle](../repositories/roles.html#role-options)). La vue l'indique alors et ne propose pas **Nouvelle délégation**.
+Chaque sujet a sa propre page :
 
----
-
-## Toutes les délégations, dans les paramètres
-
-**Paramètres > Accès > Délégations** liste les délégations de tous les utilisateurs, pour un admin, avec l'icône d'un utilisateur, d'un groupe ou d'un rôle devant chaque délégué. **Nouveau** et **Modifier** ouvrent la même boîte de dialogue, avec aussi **Utilisateur**. Une délégation peut aussi venir d'un dépôt avec le type d'usage **Délégations**, dans une liste `controller_approval_delegations:` (voir [Configuration dans git](../repositories/config-as-code.html#approval-delegations)), ou de la section `approval_delegations:` du seed :
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` vaut `user`, `group` ou `role`, `user` s'il est omis, et dit ce que `delegate_to` désigne.
-
-Chaque entrée est retrouvée par son utilisateur et son premier jour.
+| Page | Contenu |
+|---|---|
+| [Répondre à une approbation](approvals/answering.html) | Approuver ou rejeter un job dans l'application, dans Slack, ou depuis un message dans Teams, Telegram ou votre messagerie |
+| [Déléguer vos approbations](approvals/delegating.html) | Laisser quelqu'un d'autre approuver pour vous en votre absence |
+| [Gérer les délégations](approvals/managing.html) | Qui peut déléguer, et les délégations de tous les utilisateurs |

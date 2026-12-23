@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ファイルのアップロード
-parent: 起動時の検証
+title: "ファイルのアップロード"
+parent: "起動時の検証"
 nav_order: 4
-translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
+translated_from: b00aa5e365cde4d86574a8a6da908334d22fb0a3
 ---
 
 # ファイルのアップロード
@@ -27,6 +27,8 @@ file フィールドは、起動リクエストがファイルについて述べ
 
 1. ブラウザーが `POST /api/v2/job/upload` でファイルをアップロードします。サーバーはそれを `UPLOAD_PATH` に保存します。
 2. 起動リクエストの `files` 部分で、そのアップロードについて記述します。
+
+アップロードには [ロールオプション](../repositories/role-options.html) `allowFileUploads` が必要です。ロールがオフにしない限りオンです。
 
 その後、起動時の検証がその記述をディスクと照合します。
 

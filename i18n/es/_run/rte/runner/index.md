@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Runner de AnsibleForms
+title: "Runner de AnsibleForms"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # El runner de AnsibleForms
 {: .no_toc }
 
-El runner propio de AnsibleForms, en Go: cada trabajo en su contenedor
+El runner de playbooks y workflows: cada trabajo en un contenedor propio
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ El runner propio de AnsibleForms, en Go: cada trabajo en su contenedor
 
 ---
 
-Para administradores: qué es el runner propio de AnsibleForms, dónde se ejecuta y a qué puede acceder.
+Para administradores: qué es el runner de AnsibleForms, dónde se ejecuta y a qué puede acceder.
 
 | Página | Qué trata |
 |---|---|
@@ -37,7 +37,7 @@ Para administradores: qué es el runner propio de AnsibleForms, dónde se ejecut
 
 ## Qué es
 
-AnsibleForms no ejecuta ningún playbook en el contenedor del controlador: el trabajo de un formulario `ansible` o de un workflow va a un [runner](../../runners.html) de tipo AnsibleForms. Ese runner es el Runner, un producto propio, [ansibleforms/runner](https://github.com/ansibleforms/runner), escrito en Go. Se une al controlador y ejecuta los playbooks y workflows que el controlador le entrega, cada uno en un contenedor nuevo y propio, en Docker, Podman o Kubernetes, que se elimina cuando termina el trabajo. El contenedor ejecuta la imagen de un [entorno de ejecución](../../runtime-environments.html).
+AnsibleForms no ejecuta ningún playbook en el contenedor del controlador: el trabajo de un formulario `ansible` o de un workflow va a un [runner](../../runners.html) de tipo AnsibleForms. Ese runner es un producto aparte, [ansibleforms/runner](https://github.com/ansibleforms/runner). Se une al controlador y ejecuta los playbooks y workflows que el controlador le entrega, cada uno en un contenedor nuevo y propio, en Docker, Podman o Kubernetes, que se elimina cuando termina el trabajo. El contenedor ejecuta la imagen de un [entorno de ejecución](../../runtime-environments.html).
 
 Habla con el controlador por un único WebSocket y no tiene credenciales de base de datos ([`RTE_MODE`](settings.html#the-controller) `outbound` o `inbound`, consulta [Modos](../modes.html)). El modo base de datos, obsoleto, sigue en el [runner de Node](../run.html) hasta la 8.0: un runner aún en modo base de datos pasa antes a un modo socket, como muestra [Base de datos (obsoleto)](../modes.html#database-deprecated).
 
@@ -67,13 +67,13 @@ El controlador entrega cada trabajo a uno de sus runners, con los archivos del p
 3. **La salida** : la salida, los eventos y el final del trabajo vuelven como líneas numeradas, que el runner lee como los logs del contenedor y envía al controlador, con sus secretos enmascarados
 4. **El final** : el contenedor se elimina cuando termina el trabajo. Un aborto detiene el contenedor
 
-El runner y sus trabajos no comparten nada en la red ni en un disco. Un runner reiniciado encuentra los contenedores de sus trabajos y sigue leyendo donde se detuvo, y lo que el controlador aún no había guardado se envía de nuevo tras una reconexión.
+El runner y sus trabajos no comparten nada en la red ni en un disco. Un runner reiniciado con el mismo nombre de host encuentra los contenedores de sus trabajos y sigue leyendo donde se detuvo (consulta [Cuando un runner se detiene o muere](../several.html#when-a-runner-stops-or-dies)), y lo que el controlador aún no había guardado se envía de nuevo tras una reconexión.
 
 ---
 
 ## Pausa y reanudación
 
-Desde el Runner 7.10.0 un trabajo de playbook se puede pausar y reanudar en Docker, Podman y Kubernetes, como en el runner de Node. Una pausa deja que el playbook termine la tarea en curso y lo retiene antes de la siguiente, con su proceso vivo, hasta que una reanudación lo deja seguir. El runner conserva sus pausas tras un reinicio, y un playbook cuyo contenedor se perdió en un reinicio se reanuda en su primera tarea no terminada.
+Desde el runner 7.10.0 un trabajo de playbook se puede pausar y reanudar en Docker, Podman y Kubernetes, como en el runner de Node. Una pausa deja que el playbook termine la tarea en curso y lo retiene antes de la siguiente, con su proceso vivo, hasta que una reanudación lo deja seguir. El runner conserva sus pausas tras un reinicio, y un playbook que guardó [puntos de control](../../jobs/pausing.html#resuming-after-a-runner-restart) y cuyo contenedor se perdió en un reinicio queda en pausa: una reanudación lo vuelve a iniciar en su primera tarea no terminada.
 
 Una pausa no llega a todos los trabajos:
 
@@ -129,7 +129,7 @@ Trata su contenedor, el socket del motor que tiene, sus imágenes y su entorno c
 
 Para el controlador ambos son runners de tipo AnsibleForms, y un controlador puede tener algunos de cada uno.
 
-| | Runner de Node | Runner |
+|  | Runner de Node | Runner de AnsibleForms |
 |---|---|---|
 | Escrito en | Node.js, el controlador con `AF_ROLE=rte` | Go, un único binario estático |
 | Modos | `outbound`, `inbound` y `database` (obsoleto) | `outbound` e `inbound` |
@@ -144,6 +144,6 @@ El runner de Node está obsoleto, y se elimina en la 8.0 junto con el modo base 
 
 ## Versiones
 
-La versión del runner sigue la de AnsibleForms: cada versión de la app tiene un runner de la misma versión, desde la 7.8.0. Cada versión publica la imagen `ghcr.io/ansibleforms/ansibleforms-rte-runner` para amd64 y arm64, y binarios estáticos de Linux para amd64 y arm64 con sus `SHA256SUMS`, en las [releases](https://github.com/ansibleforms/runner/releases) de ansibleforms/runner. Sus cambios están en su [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
+La versión del runner sigue la de AnsibleForms: cada versión de la aplicación tiene un runner de la misma versión, desde la 7.8.0. Cada versión publica la imagen `ghcr.io/ansibleforms/ansibleforms-rte-runner` para amd64 y arm64, y binarios estáticos de Linux para amd64 y arm64 con sus `SHA256SUMS`, en las [releases](https://github.com/ansibleforms/runner/releases) de ansibleforms/runner. Sus cambios están en su [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
 
 Un runner funciona con cualquier controlador del mismo contrato de socket, sea cual sea su versión.

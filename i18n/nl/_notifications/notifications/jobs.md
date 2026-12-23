@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Jobmeldingen
-nav_order: 3
+title: "Jobmeldingen"
+nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 3d9a2cbe6c19b1cc023a11194db461216b4162ba
+translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
 ---
 
 # Jobmeldingen
@@ -39,13 +39,15 @@ notifications:
 
 `recipients` zijn mailadressen: elk krijgt een mail. `channels` zijn de namen van [meldingskanalen](../notification-channels.html) die een admin toevoegde onder **Verbindingen > Meldingen**: Slack, Microsoft Teams, Telegram of een webhook, die elk een kort bericht krijgen met het formulier, de job en wat er gebeurde, en een link naar de job. Een formulier heeft een van de twee nodig, of beide.
 
-Een mailkanaal mag ook in `channels` staan. De mail aan de `recipients` gaat dan via die server in plaats van de standaardserver, wat past bij een formulier waarvan de mails via een bepaalde relay moeten vertrekken.
+Een mailkanaal mag ook in `channels` staan. De mail aan de `recipients` gaat dan via die server in plaats van de standaardserver, wat past bij een formulier waarvan de mails via een bepaalde relay moeten vertrekken. Zonder `recipients` verstuurt een mailkanaal niets.
+
+De mail over een beëindigde job bevat de uitvoer van de job; de chatkanalen en webhooks krijgen alleen het korte bericht.
 
 ---
 
 ## Wanneer het verstuurd wordt
 
-Twee lijsten zeggen wanneer, en een formulier heeft er minstens één nodig.
+Twee lijsten zeggen wanneer: `onStatus` voor hoe een job eindigt, `onEvent` voor wat er onderweg mee gebeurt. Zonder `onStatus` wordt elk einde verstuurd, zoals bij `any`, ook als het formulier `onEvent` instelt; een lege lijst, `onStatus: []`, verstuurt er geen.
 
 `onStatus` gaat af als een job eindigt:
 
@@ -78,7 +80,7 @@ notifications:
 
 ## Als een bericht niet weg kan
 
-Een kanaalnaam die niet bestaat, of een chat- of webhookkanaal dat uitgeschakeld is, wordt overgeslagen, en de serverlog meldt het. Een mailkanaal dat uitgeschakeld is, wordt niet overgeslagen: de mail gaat in plaats daarvan via het standaardmailkanaal, en ook dat meldt de log. Een bericht dat niet verstuurd kan worden, wordt in de log geschreven en laat de job nooit mislukken.
+Een kanaalnaam die niet bestaat, of een chat- of webhookkanaal dat uitgeschakeld is, wordt overgeslagen, en het serverlog meldt het. Een mailkanaal dat uitgeschakeld is, wordt niet overgeslagen: de mail gaat in plaats daarvan via het standaardmailkanaal, en ook dat meldt het log. Er gaat geen mail uit zolang de **Publieke root URL** (**Systeem > Algemeen**, tabblad **Server**) leeg is. Een bericht dat niet verstuurd kan worden, wordt in het log geschreven en laat de job nooit mislukken.
 
 De mails worden opgebouwd uit HTML-templates die je door eigen templates kunt vervangen: zie [Mailtemplates](#mail-templates).
 
@@ -112,10 +114,10 @@ De attributen van het object `notifications`:
       <td>
         <span id="{{notifications_object.name}}_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / verplicht</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / uniek</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">toegevoegd in versie {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -134,9 +136,9 @@ De attributen van het object `notifications`:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (standaard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -163,7 +165,7 @@ Voorbeelden van meldingen, in YAML:
 {% for example in notifications_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}De definitie, in YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

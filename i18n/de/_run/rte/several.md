@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Mehrere Runner
-parent: AnsibleForms-Runner
+title: "Mehrere Runner"
+parent: "AnsibleForms-Runner"
 nav_order: 5
-translated_from: 19d7eb119c2c76f4dfd5227527f42b865d3a1a67
+translated_from: 3f3bb9bf35ea9a2d5c4eb67b812d6b73a94008de
 ---
 
 # Mehrere Runner
@@ -27,7 +27,7 @@ Ein Runner führt bis zu [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_M
 
 Der Controller verteilt Jobs nicht selbst auf Runner: Jeder Job geht an einen Runner, den, den das Formular nennt, oder den Standard-Runner. Mehr Runner-Container helfen auf zwei Arten:
 
-* **Als eigene Runner** : Jeder hat seinen eigenen `RTE_NAME` und seinen eigenen Eintrag unter **Verbindungen > Runner**: Er bittet um Beitritt und ein Admin gibt ihn frei, oder er legt ein Beitrittstoken vor (siehe [Um Beitritt bitten](../runners/list.html#asking-to-join)). Ein Formular wählt einen mit `runner: <name>`, zum Beispiel einen Runner mit den VMware-Collections oder einen in einer anderen Netzwerkzone; die anderen laufen auf dem Standard-Runner
+* **Als eigene Runner** : Jeder hat seinen eigenen `RTE_NAME` und seinen eigenen Eintrag unter **Verbindungen > Runner**: Er bittet um Beitritt und ein Admin gibt ihn frei, oder er legt ein Beitritts-Token vor (siehe [Um Beitritt bitten](../runners/list.html#asking-to-join)). Ein Formular wählt einen mit `runner: <name>`, zum Beispiel einen Runner mit den VMware-Collections oder einen in einer anderen Netzwerkzone; die anderen laufen auf dem Standard-Runner
 * **Als Replikate hinter einer Adresse** (nur Datenbankmodus) : Mehrere Runner-Container mit derselben `RTE_URL` und demselben `RTE_TOKEN`, etwa die Pods hinter einem Kubernetes-Service, teilen sich einen Runner, und die Adresse verteilt die Aufrufe auf sie. Ein volles Replikat antwortet mit `503`, und der nächste Versuch landet vielleicht bei einem anderen. Der Controller verfolgt einen Job über die Datenbank, daher spielt es keine Rolle, welches Replikat ihre Statusaufrufe beantwortet
 
 In einem Socket-Modus (siehe [Modi](modes.html)) hält ein Eintrag unter **Verbindungen > Runner** einen Socket, zu einem Runner: Ein zweiter Runner, der sich mit demselben `RTE_NAME` anmeldet, übernimmt den Socket vom ersten. Geben Sie jedem Runner einen eigenen Namen, und lassen Sie Formulare mit `runner:` zwischen ihnen wählen.
@@ -38,8 +38,12 @@ Jeder Runner im Datenbankmodus schreibt alle 10 Sekunden einen Heartbeat in die 
 
 ## Wenn ein Runner anhält oder ausfällt
 
-**Wenn ein Runner anhält.** Bei `SIGTERM` (`docker stop`, ein Rolling Update, ein Herunterskalieren) nimmt der Runner keine Jobs mehr an: `/ready` antwortet mit `503`, und ein neuer Job wird als ausgelastet abgewiesen (`503` im Datenbankmodus), sodass der Controller wartet oder im Datenbankmodus die Adresse ihn an ein anderes Replikat sendet. Die laufenden Playbooks erhalten [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS), um fertig zu werden, standardmäßig 25, dann beendet sich der Runner. **Wenn ein Runner ausfällt.** Ein beendeter Node-Runner (Speicher erschöpft, ein verlorener Knoten, das Ende des Stop-Timeouts) nimmt seine Playbooks mit: Nichts verschiebt sie auf einen anderen Runner, und nichts führt sie erneut aus. Ihre Jobs werden als `abandoned` beendet, vom Runner selbst oder vom Controller, wenn er unter derselben ID zurückkommt, die ein neu gestarteter Container behält (`rte-<hostname>-<port>`), oder vom Worker, sobald der Heartbeat des Runners im Datenbankmodus zwei Minuten alt ist, oder in einem Socket-Modus [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) alt (standardmäßig 60). Ein Playbook, das [Checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) aufbewahrt hat, wird stattdessen pausiert. Prüfen Sie auf den verwalteten Hosts, was das Playbook getan hat, bevor Sie es erneut starten.
+Was mit den laufenden Playbooks geschieht, hängt vom Runner ab. **Wenn ein Node-Runner anhält.** Bei `SIGTERM` (`docker stop`, ein Rolling Update, ein Herunterskalieren) nimmt er keine Jobs mehr an: `/ready` antwortet mit `503`, und ein neuer Job wird als ausgelastet abgewiesen (`503` im Datenbankmodus), sodass der Controller wartet oder im Datenbankmodus die Adresse ihn an ein anderes Replikat sendet. Die laufenden Playbooks erhalten [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS), um fertig zu werden, standardmäßig 25, dann beendet sich der Runner.
 
-Ein [Runner](runner/) in Go führt seine Jobs in eigenen Containern aus, die ohne ihn weiterlaufen: Neu gestartet findet er sie und liest dort weiter, wo er aufgehört hat. Ein Container eines Jobs, der beendet wird, beendet seinen Job auf dieselbe Weise als `abandoned`.
+**Wenn ein Node-Runner ausfällt.** Ein gewaltsam beendeter (Speicher erschöpft, ein verlorener Knoten, das Ende des Stop-Timeouts) nimmt seine Playbooks mit: Nichts verschiebt sie auf einen anderen Runner, und nichts führt sie erneut aus. Ihre Jobs werden als `abandoned` beendet, vom Runner selbst oder vom Controller, wenn der Runner unter derselben ID zurückkommt, die ein neu gestarteter Container behält (`rte-<hostname>-<port>`), oder vom Worker, sobald der Heartbeat des Runners im Datenbankmodus zwei Minuten alt ist, oder in einem Socket-Modus [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) alt (standardmäßig 60). Ein Playbook, das [Checkpoints](../jobs/pausing.html#resuming-after-a-runner-restart) aufbewahrt hat, wird stattdessen pausiert. Prüfen Sie auf den verwalteten Hosts, was das Playbook getan hat, bevor Sie es erneut starten.
+
+**Wenn ein AnsibleForms-Runner anhält oder ausfällt.** Ein [AnsibleForms-Runner](runner/) führt seine Jobs in eigenen Containern aus, die ohne ihn weiterlaufen, daher hält er sofort an, ohne auf sie zu warten. Neu gestartet, findet er sie und liest dort weiter, wo er aufgehört hat. Er findet sie über seinen Hostnamen und Port: Ein neuer Container oder Pod des Runners braucht denselben Hostnamen wie der vorherige, sonst enden ihre Jobs als `abandoned` oder mit Checkpoints pausiert, wie oben.
+
+Wird der Container eines Jobs gewaltsam beendet, während sein Runner läuft, endet der Job als `failed`, mit *the job's container ended without the job's end*. Ist er verschwunden, wenn sein Runner zurückkommt, endet der Job als `abandoned` oder mit Checkpoints pausiert.
 
 **Solange ein Runner ausgefallen ist.** In einem Socket-Modus wartet ein neuer Job für ihn auf seinen Socket, bis zu `RTE_QUEUE_MINUTES` und eine weitere Minute, und schlägt dann fehl mit *no controller node holds a socket to runner '&lt;name&gt;' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?*. Im Datenbankmodus schlägt er sofort fehl mit *the runner at ... is unreachable*, es sei denn, ein anderes Replikat antwortet unter seiner Adresse.

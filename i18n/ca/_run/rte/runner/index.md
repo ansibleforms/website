@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Runner d'AnsibleForms
+title: "Runner d'AnsibleForms"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # El runner d'AnsibleForms
 {: .no_toc }
 
-El runner propi d'AnsibleForms, en Go: cada tasca en un contenidor propi
+El runner de playbooks i workflows: cada tasca en un contenidor propi
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ El runner propi d'AnsibleForms, en Go: cada tasca en un contenidor propi
 
 ---
 
-Per a administradors: què és el runner propi d'AnsibleForms, on s'executa, i què pot tocar.
+Per a administradors: què és el runner d'AnsibleForms, on s'executa, i què pot tocar.
 
 | Pàgina | Què hi trobaràs |
 |---|---|
@@ -37,9 +37,9 @@ Per a administradors: què és el runner propi d'AnsibleForms, on s'executa, i q
 
 ## Què és
 
-AnsibleForms no executa cap playbook al contenidor del controlador: la tasca d'un formulari `ansible` o d'un workflow va a un [runner](../../runners.html) de tipus AnsibleForms. Aquest runner és el Runner, un producte propi, [ansibleforms/runner](https://github.com/ansibleforms/runner), escrit en Go. S'uneix al controlador i executa els playbooks i els workflows que el controlador li passa, cadascun en un contenidor nou i propi, a Docker, Podman o Kubernetes, que s'elimina quan acaba la tasca. El contenidor executa la imatge d'un [entorn d'execució](../../runtime-environments.html).
+AnsibleForms no executa cap playbook al contenidor del controlador: la tasca d'un formulari `ansible` o d'un workflow va a un [runner](../../runners.html) de tipus AnsibleForms. Aquest runner és un producte propi, [ansibleforms/runner](https://github.com/ansibleforms/runner). S'uneix al controlador i executa els playbooks i els workflows que el controlador li passa, cadascun en un contenidor nou i propi, a Docker, Podman o Kubernetes, que s'elimina quan acaba la tasca. El contenidor executa la imatge d'un [entorn d'execució](../../runtime-environments.html).
 
-Parla amb el controlador per un sol WebSocket i no té cap credencial de base de dades ([`RTE_MODE`](settings.html#the-controller) `outbound` o `inbound`, vegeu [Modes](../modes.html)). El mode base de dades, obsolet, es queda al [runner de Node](../run.html) fins a la 8.0: un runner encara en mode base de dades passa primer a un mode de sòcol, com mostra [Base de dades (obsolet)](../modes.html#database-deprecated).
+Parla amb el controlador per un sol WebSocket i no té cap credencial de base de dades ([`RTE_MODE`](settings.html#the-controller) `outbound` o `inbound`, vegeu [Modes](../modes.html)). El mode base de dades, obsolet, es queda al [runner de Node](../run.html) fins a la 8.0: un runner encara en mode base de dades passa primer a un mode de socket, com mostra [Base de dades (obsolet)](../modes.html#database-deprecated).
 
 ---
 
@@ -49,12 +49,12 @@ El runner és un contenidor o un servei de llarga durada que executes tu mateix,
 
 | Com executes AnsibleForms | Qui inicia el runner |
 |---|---|
-| [Docker Compose](../../installation/docker-compose.html) | El servei `rte` de `docker-compose.yml`, al costat d'`app` i `mysqldb`. La seva llavor de configuració el declara com el runner predeterminat `rte`, entrant, a `http://rte:8000` |
-| [Chart de Helm](../../installation/kubernetes.html) | Kubernetes, al pod del controlador (`containers.rte`). El controlador hi truca a `127.0.0.1`, entrant, i la llavor del chart el declara com el runner predeterminat (vegeu [Kubernetes](kubernetes.html#with-helm)) |
+| [Docker Compose](../../installation/docker-compose.html) | El servei `rte` de `docker-compose.yml`, al costat d'`app` i `mysqldb`. El seu config seed el declara com el runner predeterminat `rte`, entrant, a `http://rte:8000` |
+| [Chart de Helm](../../installation/kubernetes.html) | Kubernetes, al pod del controlador (`containers.rte`). El controlador hi truca a `127.0.0.1`, entrant, i el seed del chart el declara com el runner predeterminat (vegeu [Kubernetes](kubernetes.html#with-helm)) |
 | [L'instal·lador](../../installation/installer.html) | Docker Compose o el chart de Helm com més amunt, o un runner propi en un servidor, que demana unir-se i espera l'aprovació d'un admin |
 | `docker run` o `podman run` | Tu, com mostra [Docker i Podman](docker.html), en qualsevol host que arribi al controlador, o al qual arribi el controlador |
 
-El motor de contenidors és teu: Docker o Podman a l'amfitrió, o el teu clúster de Kubernetes, instal·lat i mantingut al dia per tu. El controlador mai no hi parla: només ho fa el runner, pel sòcol del motor o per l'API de Kubernetes, per iniciar els contenidors de les seves tasques.
+El motor de contenidors és teu: Docker o Podman a l'amfitrió, o el teu clúster de Kubernetes, instal·lat i mantingut al dia per tu. El controlador mai no hi parla: només ho fa el runner, pel socket del motor o per l'API de Kubernetes, per iniciar els contenidors de les seves tasques.
 
 ---
 
@@ -67,20 +67,20 @@ El controlador passa cada tasca a un dels seus runners, amb els fitxers del play
 3. **La sortida** : la sortida de la tasca, els esdeveniments i el final tornen com a línies numerades, que el runner llegeix com els logs del contenidor i envia al controlador, amb els secrets emmascarats
 4. **El final** : el contenidor s'elimina quan acaba la tasca. Avortar la tasca atura el contenidor
 
-Entre el runner i les seves tasques no es comparteix res, ni a la xarxa ni en un disc. Un runner reiniciat troba els contenidors de les seves tasques i continua llegint on s'havia aturat, i el que el controlador encara no havia desat es torna a enviar després de reconnectar-se.
+Entre el runner i les seves tasques no es comparteix res, ni a la xarxa ni en un disc. Un runner reiniciat amb el mateix nom d'amfitrió troba els contenidors de les seves tasques i continua llegint on s'havia aturat (vegeu [Quan un runner s'atura o mor](../several.html#when-a-runner-stops-or-dies)), i el que el controlador encara no havia desat es torna a enviar després de reconnectar-se.
 
 ---
 
 ## Pausar i reprendre
 
-Des del Runner 7.10.0 una tasca de playbook es pot pausar i reprendre a Docker, Podman i Kubernetes, com al runner de Node. Una pausa deixa que el playbook acabi la task d'Ansible en curs i el reté abans de la següent, amb el procés viu, fins que un reprendre el deixa continuar. El runner conserva les pauses després d'un reinici, i un playbook el contenidor del qual s'ha perdut en un reinici es reprèn a la primera task inacabada.
+Des del runner 7.10.0 una tasca de playbook es pot posar en pausa i reprendre a Docker, Podman i Kubernetes, com al runner de Node. Una pausa deixa que el playbook acabi la task d'Ansible en curs i el reté abans de la següent, amb el procés viu, fins que una represa el deixa continuar. El runner conserva les pauses després d'un reinici, i un playbook que ha desat [punts de control](../../jobs/pausing.html#resuming-after-a-runner-restart) i el contenidor del qual s'ha perdut en un reinici es posa en pausa: una represa el torna a iniciar a la primera task inacabada.
 
 Una pausa no arriba a totes les tasques:
 
-- A Kubernetes, una tasca iniciada abans d'actualitzar el runner a la 7.10.0 no es pot pausar
+- A Kubernetes, una tasca iniciada abans d'actualitzar el runner a la 7.10.0 no es pot posar en pausa
 - Una pausa que no pot arribar a una tasca queda al log del runner, i la tasca continua
 
-Qui pot pausar una tasca, i què fa una pausa a un workflow, es descriu a [Posar tasques en pausa](../../jobs/pausing.html).
+Qui pot posar en pausa una tasca, i què fa una pausa a un workflow, es descriu a [Posar tasques en pausa](../../jobs/pausing.html).
 
 ---
 
@@ -90,13 +90,13 @@ Dos ajustos donen forma a un runner: com es troba amb el controlador, i què exe
 
 | `RTE_MODE` | Com s'uneix |
 |---|---|
-| `outbound` (per defecte) | Truca al controlador i manté un sòcol obert: cap port per obrir a la banda del runner |
+| `outbound` (per defecte) | Truca al controlador i manté un socket obert: cap port per obrir a la banda del runner |
 | `inbound` | El controlador li truca: per a un runner al qual el controlador pot arribar, però no a l'inrevés |
 
 | `RTE_ENGINE` | Què necessita el runner |
 |---|---|
-| `docker` | El sòcol de Docker muntat (`RTE_ENGINE_SOCKET` o `DOCKER_HOST` quan és en un altre lloc) |
-| `podman` | El sòcol de Podman muntat (`RTE_ENGINE_SOCKET` o `CONTAINER_HOST` quan és en un altre lloc) |
+| `docker` | El socket de Docker muntat (`RTE_ENGINE_SOCKET` o `DOCKER_HOST` quan és en un altre lloc) |
+| `podman` | El socket de Podman muntat (`RTE_ENGINE_SOCKET` o `CONTAINER_HOST` quan és en un altre lloc) |
 | `kubernetes` | Un pod el compte de servei del qual té el [Role](kubernetes.html#the-role) que necessita |
 
 Sense `RTE_ENGINE` tria `kubernetes` quan s'executa en un pod, i si no `docker`.
@@ -115,13 +115,13 @@ Una tasca s'executa a la imatge d'un entorn d'execució, `RTE_IMAGE` tret que el
 
 El runner executa codi que han escrit els autors dels formularis, així que està fet per contenir tan poc com sigui possible:
 
-* **Només el seu token** : el runner no té cap credencial de base de dades ni cap `ENCRYPTION_SECRET`. No accepta cap crida tret del sòcol del controlador, amb el seu token, i no té usuaris, ni inici de sessió, ni pàgines web. Pel sòcol només pot executar les tasques que li envia el controlador, informar-ne i demanar-ne els fitxers: no pot crear cap tasca, llegir-ne una altra ni repartir credencials
+* **Només el seu token** : el runner no té cap credencial de base de dades ni cap `ENCRYPTION_SECRET`. No accepta cap crida tret del socket del controlador, amb el seu token, i no té usuaris, ni inici de sessió, ni pàgines web. Pel socket només pot executar les tasques que li envia el controlador, informar-ne i demanar-ne els fitxers: no pot crear cap tasca, llegir-ne una altra ni repartir credencials
 * **Secrets segellats** : el runner mai no llegeix la taula de credencials ni cap magatzem de secrets. Rep els secrets de les tasques que executa, segellats només per al seu token i aquell id de tasca, de manera que un paquet pensat per a un altre runner o una altra tasca no s'obre, i un byte canviat es rebutja
 * **Una connexió comprovada** : en mode sortint, el runner comprova el certificat del controlador. En mode entrant per HTTPS, el controlador fixa el certificat propi del runner quan s'uneix, i només hi truca quan presenta aquest certificat (vegeu [Modes](../modes.html#inbound)). Un runner entrant per HTTP sense xifrar ha de ser en una xarxa privada, com la del projecte Docker Compose
 * **Cap plantilla dels usuaris** : {% raw %}un valor de formulari que conté `{{`, `{%` o `{#` arriba al playbook com a cadena unsafe{% endraw %} que ansible mai no processa com a plantilla, tret que el formulari defineixi `allowJinjaInExtravars`, i cap shell no executa mai la línia d'ordres
 * **No root** : el runner i les seves tasques s'executen com a uid 1000, de manera que un playbook pot fer el que pot fer aquest usuari al seu contenidor, i res més
 
-Tracta el seu contenidor, el sòcol del motor que té, les seves imatges i el seu entorn amb la mateixa cura que els del controlador.
+Tracta el seu contenidor, el socket del motor que té, les seves imatges i el seu entorn amb la mateixa cura que els del controlador.
 
 ---
 
@@ -129,12 +129,12 @@ Tracta el seu contenidor, el sòcol del motor que té, les seves imatges i el se
 
 Tots dos són runners de tipus AnsibleForms per al controlador, i un controlador en pot tenir de tots dos.
 
-| | Runner de Node | Runner |
+|  | Runner de Node | Runner d'AnsibleForms |
 |---|---|---|
 | Escrit en | Node.js, el controlador amb `AF_ROLE=rte` | Go, un sol binari estàtic |
 | Modes | `outbound`, `inbound` i `database` (obsolet) | `outbound` i `inbound` |
 | On s'executa un playbook | Al contenidor mateix del runner, com a procés fill | En un contenidor nou per tasca, de la imatge de la tasca |
-| Què necessita | python i ansible a la seva pròpia imatge | Un sòcol de Docker o Podman, o un Role a Kubernetes |
+| Què necessita | python i ansible a la seva pròpia imatge | Un socket de Docker o Podman, o un Role a Kubernetes |
 | Pausar i reprendre | Sí | Sí, des de la 7.10.0, a Docker, Podman i Kubernetes |
 | Imatge | `ansibleforms-rte-base`, `-core` o `-full` | `ghcr.io/ansibleforms/ansibleforms-rte-runner` |
 
@@ -146,4 +146,4 @@ El runner de Node és obsolet, i s'elimina a la 8.0 amb el mode base de dades: [
 
 La versió del runner segueix la d'AnsibleForms: cada versió de l'aplicació té un runner de la mateixa versió, a partir de la 7.8.0. Cada versió publica la imatge `ghcr.io/ansibleforms/ansibleforms-rte-runner` per a amd64 i arm64, i binaris estàtics de Linux per a amd64 i arm64 amb els seus `SHA256SUMS`, a les [releases](https://github.com/ansibleforms/runner/releases) d'ansibleforms/runner. Els seus canvis són al seu [changelog](https://github.com/ansibleforms/runner/blob/main/CHANGELOG.md).
 
-Un runner funciona amb qualsevol controlador del mateix contracte de sòcol, sigui quina sigui la seva versió.
+Un runner funciona amb qualsevol controlador del mateix contracte de socket, sigui quina sigui la seva versió.

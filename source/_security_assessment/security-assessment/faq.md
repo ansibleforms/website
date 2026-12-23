@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Assessment FAQ
-nav_order: 6
+nav_order: 7
 ---
 
 # Assessment FAQ
@@ -35,7 +35,7 @@ What is encrypted, and with which keys:
 
 | Question | Answer |
 |---|---|
-| Is data encrypted in transit? | With [HTTPS](../security/https.html), served by the application or by your reverse proxy, and `wss://` between the application and its execution environments. |
+| Is data encrypted in transit? | With [HTTPS](../security/https.html), served by the application or by your reverse proxy, and `wss://` between the application and its runners. |
 | Is data encrypted at rest? | Every stored secret is encrypted by the application with AES-256. Jobs and their output are stored as they are: use the database's own encryption at rest. See [Stored secrets](measures.html#stored-secrets). |
 | Who holds the keys? | You do: the [`ENCRYPTION_SECRET`](../security/secrets.html) is set by you, kept out of backups, and can be rotated. |
 | Can secrets stay in our vault? | Yes: [HashiCorp Vault and CyberArk](../secret-stores/) are read when a job needs them. |
@@ -81,5 +81,5 @@ Where the images come from, and how to check them:
 | Do the containers run as root? | No: as the unprivileged `node` user. |
 | Are the images signed? | Not yet. Pull them by digest (`@sha256:...`) to be sure you run the image you reviewed. |
 | Is there an SBOM? | None is published with the images yet. A scanner such as Trivy or Syft builds one from the image. |
-| Are the images scanned for vulnerabilities? | Not in the release pipeline. Their base images are pinned by digest and kept current by Dependabot; scan the images in your own registry to apply your own policy. |
+| Are the images scanned for vulnerabilities? | Not in the release pipeline. Their base images are pinned by digest and kept current by Dependabot, and the latest release is rebuilt every week with Debian's security fixes; scan the images in your own registry to apply your own policy. |
 | What license is it under? | GPL-3.0, open source, without warranty. |

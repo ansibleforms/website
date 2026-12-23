@@ -1,9 +1,9 @@
 ---
 layout: default
-title: El bloqueo del diseñador
-parent: Diseñador
+title: "El bloqueo del diseñador"
+parent: "Diseñador"
 nav_order: 1
-translated_from: 72a8b20b9a9b7c182eec3cdc4a6e6115cd0155b7
+translated_from: 0c60ee1918a9ec6867389455e61eabe0bd2240a4
 ---
 
 # El bloqueo del diseñador
@@ -19,21 +19,21 @@ Una persona edita a la vez
 
 ## Tomar el bloqueo
 
-El diseñador está desactivado hasta que lo activas, con el interruptor de la parte superior derecha del diseñador. Activarlo toma el bloqueo: a partir de ese momento eres el único que puede guardar, hasta que lo vuelvas a desactivar.
+El diseñador está desactivado hasta que lo activas con **Iniciar diseñador**, el interruptor de la parte superior derecha del diseñador. Activarlo toma el bloqueo: a partir de ese momento eres el único que puede guardar, hasta que lo vuelvas a desactivar. Primero hace pull de los repositorios de formularios, para que edites su último estado, y el interruptor dice entonces **Bloqueado por mí**. Desactivarlo con cambios sin guardar pregunta qué hacer con ellos.
 
 Sin el bloqueo, el diseñador muestra **El diseñador no está activo** y no se puede editar nada.
 
-Los guardados nunca se solapan: desde 7.3.0, mientras se ejecuta un guardado, un push o una carga, un segundo **Guardar** (un doble clic, o Ctrl+S mantenido) se ignora, de modo que no puede escribir una segunda copia de seguridad ni un segundo commit compitiendo con el primero.
+Los guardados nunca se solapan: desde la 7.3.0, mientras se ejecuta un guardado, un push o una carga, un segundo **Guardar** (un doble clic, o Ctrl+S mantenido) se ignora, de modo que no puede escribir una segunda copia de seguridad ni un segundo commit compitiendo con el primero.
 
 ---
 
 ## Cuando lo tiene otra persona
 
-Mientras otro usuario tiene el bloqueo, el diseñador muestra el nombre de ese usuario seguido de **está usando el diseñador**, y nada más: ni secciones, ni archivos.
+Mientras otro usuario tiene el bloqueo, el diseñador muestra el nombre de ese usuario seguido de **está usando el diseñador**, y nada más: ningún archivo, y las secciones del menú de la izquierda en gris.
 
 El interruptor aparece activado pero en gris, con **Bloqueado por** y el nombre del usuario al lado. Puedes tomar el bloqueo en cuanto desactive el diseñador. Todos los diseñadores abiertos lo ven al instante cuando el bloqueo se toma o se libera, sin recargar.
 
-Cuando dos usuarios activan el diseñador en el mismo momento, uno de ellos obtiene el bloqueo. Desde 7.3.0 el otro ve quién lo tiene y todos los editores siguen en solo lectura, para que no se pueda escribir nada que luego no se pueda guardar.
+Cuando dos usuarios activan el diseñador en el mismo momento, uno de ellos obtiene el bloqueo. Desde la 7.3.0 el otro ve quién lo tiene y todos los editores siguen en solo lectura, para que no se pueda escribir nada que luego no se pueda guardar.
 
 ---
 
@@ -43,7 +43,7 @@ Un administrador puede liberar un bloqueo que tiene otra persona, por ejemplo cu
 
 **Liberar**, junto a **Bloqueado por**, solo se muestra a los administradores. Pide confirmación antes: los cambios del usuario que no se guardaron se pierden.
 
-Desde 7.3.0 se avisa al usuario cuyo bloqueo se liberó, y de quién lo hizo: el nombre del administrador seguido de **ha liberado tu bloqueo del diseñador.**, y de **Los cambios sin guardar ya no se pueden guardar.** Su diseñador no vuelve a tomar el bloqueo por sí solo; lo activa de nuevo cuando quiere seguir.
+Desde la 7.3.0 se avisa al usuario cuyo bloqueo se liberó, y de quién lo hizo: el nombre del administrador seguido de **ha liberado tu bloqueo del diseñador.**, y de **Los cambios sin guardar ya no se pueden guardar.** Su diseñador no vuelve a tomar el bloqueo por sí solo; lo activa de nuevo cuando quiere seguir.
 
 ---
 

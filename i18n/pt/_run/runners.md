@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Runners
+title: "Ligar um runner"
 nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
+translated_from: a00624bcf872fb00e4bf315ca3f8c91b944a3e54
 ---
 
 # Runners
@@ -25,6 +25,8 @@ Para administradores: adicione os runners onde as suas tarefas correm, escolha o
 
 ## Nesta secção
 
+Cada passo tem a sua própria página:
+
 | Página | O que abrange |
 |---|---|
 | [Tipos de runner](runners/types.html) | Os produtos que um runner pode ser, o seu endereço e o seu acesso |
@@ -40,10 +42,14 @@ Desde a versão 7, a aplicação não corre nada ela própria: cada tarefa corre
 | Tipo de formulário | Corre num runner do tipo | O que corre |
 |---|---|---|
 | `ansible` | AnsibleForms | Um playbook, num contentor de um ambiente de execução |
-| `awx`, `aap`, `ascender` | AWX (as variantes AWX, AAP e Ascender) | Um job template ou workflow template |
+| `awx` | AWX, de qualquer variante | Um job template ou workflow template |
+| `aap` | AWX, de qualquer variante | Um job template ou workflow template |
+| `ascender` | AWX, de qualquer variante | Um job template ou workflow template |
 | `semaphore` | Semaphore | Um template do Semaphore UI |
 | `rundeck` | Rundeck | Um job do Rundeck |
 | `jenkins` | Jenkins | Um job do Jenkins |
+
+AWX, AAP e Ascender são variantes de um mesmo tipo de runner, com um só runner predefinido para todas: um formulário `aap` que não indica nenhum runner corre nesse predefinido, qualquer que seja a sua variante.
 
 Um formulário `workflow` ou `subform` não tem runner próprio: cada nó de um [workflow](workflows/) escolhe o seu. Um nó com um `runner:` corre nesse runner (o do AnsibleForms, ou um template ou job no AWX, Semaphore, Rundeck ou Jenkins), qualquer outro no runner AnsibleForms predefinido, por isso os nós de uma tarefa podem correr em runners diferentes. O formulário `multistep`, obsoleto desde a 7 e substituído pelos workflows, funciona da mesma forma: cada um dos seus passos corre no runner de que o seu próprio tipo precisa.
 

@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Dissenyador
-nav_order: 1
+title: "Dissenyador"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
+translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
 ---
 
 # Dissenyador
@@ -21,7 +21,7 @@ Edita formularis, playbooks, inventaris i workflows al navegador
 
 Per als autors de formularis: les seccions del dissenyador, i què mostra cadascuna de les seves pestanyes.
 
-El dissenyador necessita l'[opció de rol](../repositories/roles.html#role-options) `showDesigner`. Edita un element alhora, un formulari, un playbook o un fitxer de workflow, amb les seves seccions al menú de l'esquerra. Cada tipus de fitxer també necessita la seva pròpia opció, totes activades per defecte: `allowPlaybookDesign` per als **Playbooks**, `allowWorkflowDesign` per als **Fluxos de treball**, `allowInventoryDesign` per als **Inventaris** i `allowVarsFileDesign` per als **Fitxers de variables**. Sense l'opció, la seva secció és de només lectura i el servidor es nega a desar, crear, treure o fer push dels seus fitxers; els formularis i els workflows encara els poden triar. Els **Formularis**, les **Categories** i les **Constants** necessiten `allowFormDesign` de la mateixa manera: sense aquesta opció són de només lectura, i el servidor es nega a desar-los, fer-ne pull o fer-ne push. Només edita una persona alhora: vegeu [El bloqueig del dissenyador](lock.html). Un rol també pot amagar els formularis, playbooks i workflows d'altres equips: vegeu [Dissenyadors limitats](#limited-designers).
+El dissenyador necessita l'[opció de rol](../repositories/role-options.html) `showDesigner`. Edita un element alhora, un formulari, un playbook o un fitxer de workflow, amb les seves seccions al menú de l'esquerra. Cada tipus de fitxer també necessita la seva pròpia opció, totes activades per defecte: `allowPlaybookDesign` per als **Playbooks**, `allowWorkflowDesign` per als **Workflows**, `allowInventoryDesign` per als **Inventaris**, `allowVarsFileDesign` per als **Fitxers de variables** i `allowRteDesign` per als **Entorns d'execució** (per compilar-ne un cal `allowRteBuild`, reservada als admins tret que un rol la doni). Sense l'opció, la seva secció és només de lectura i el servidor es nega a desar, crear, treure o fer push dels seus fitxers; els formularis i els workflows encara els poden triar. Els **Formularis**, les **Categories** i les **Constants** necessiten `allowFormDesign` de la mateixa manera: sense aquesta opció són només de lectura, i el servidor es nega a desar-los, fer-ne pull o fer-ne push. Un rol també pot amagar els formularis, playbooks i workflows d'altres equips: vegeu [Dissenyadors limitats](#limited-designers). Només edita una persona alhora: vegeu [El bloqueig del dissenyador](lock.html).
 
 ---
 
@@ -40,7 +40,7 @@ Cada secció edita un tipus de fitxer, desat localment o en un [repositori](../r
 | **Fluxos de treball** | Els fitxers de [workflow](../workflows/) |
 | **Entorns d'execució** | Els [entorns d'execució](../rte/designer.html#build-it-in-the-designer) que construeix un builder, des de la 7.9.0 |
 
-Cada secció mostra els seus fitxers en un explorador de fitxers al costat del seu editor i obre el primer; una secció que encara no té fitxers ho indica.
+Cada secció mostra els seus fitxers en un explorador de fitxers al costat del seu editor i obre el primer; una secció que encara no té fitxers ho indica. Des de la 7.10.0 el menú de l'esquerra compta els elements de cada secció mentre el dissenyador està activat.
 
 ---
 
@@ -53,9 +53,10 @@ Des de la 7.9.0 l'explorador de fitxers de cada secció funciona igual, amb els 
 | **>** | Plega l'explorador per donar espai a l'editor; el mateix botó el torna a mostrar |
 | **Plega-ho tot** | Plega totes les carpetes, i les desplega totes de nou quan ja estan plegades |
 | **Cerca** | La lupa obre un quadre que filtra els fitxers pel nom |
-| **Carpeta nova**, **Fitxer nou** | Una carpeta o un fitxer al camí que escriguis. A Formularis, Categories, Constants, Playbooks, Fitxers de variables i Fluxos de treball; a Playbooks i Fluxos de treball amb diversos llocs (fitxers locals, repositoris) el diàleg també pregunta on va |
+| **Carpeta nova**, **Fitxer nou** | Una carpeta o un fitxer al camí que escrius; als Inventaris, dins de l'inventari seleccionat; als Entorns d'execució, una definició nova. A les seccions de fitxers amb diversos llocs (fitxers locals, repositoris) el diàleg també pregunta on va |
+| **Inventari nou** | Només als Inventaris: un [inventari local](#local-inventories) nou |
 
-El fitxer clicat és el que obre l'editor, i un fitxer se suprimeix amb la **×** vermella de la seva fila, després d'una pregunta que el nomena. Una carpeta es conserva un cop s'hi desa un fitxer. Un fitxer nou apareix al moment a l'explorador i s'escriu amb **Desa**; la seva **×** vermella o **Reverteix** el descarta. Desar sobre un fitxer canviat mentrestant, en una altra pestanya o per un pull, es rebutja: torneu-lo a carregar abans. Els Inventaris llisten cada inventari amb els seus fitxers `group_vars` i `host_vars`, i els Entorns d'execució cada definició, amb **Nou entorn d'execució** a la capçalera.
+El fitxer clicat és el que obre l'editor, i un fitxer se suprimeix amb la **×** vermella de la seva fila, després d'una pregunta que l'anomena. Una carpeta es conserva un cop s'hi desa un fitxer. Un fitxer nou apareix a l'instant a l'explorador i s'escriu amb **Desa**; la seva **×** vermella o **Reverteix** el descarta. Als Formularis, les Categories i les Constants, un fitxer suprimit desapareix amb el proper **Desa**; a les altres seccions se suprimeix a l'instant. Desar sobre un fitxer canviat mentrestant, en una altra pestanya o per un pull, es rebutja: torna'l a carregar abans. Els Inventaris llisten cada inventari amb els seus fitxers `group_vars` i `host_vars`, i els Entorns d'execució cada definició. Als Formularis, un clic dret en una carpeta, un fitxer o un formulari obre un menú per reanomenar-lo, duplicar-lo, moure'l, baixar-lo o suprimir-lo, segons el que hi sigui aplicable; un formulari també es pot arrossegar a un altre fitxer.
 
 El quadre de cerca de la línia del títol troba un text al YAML que està obert: marca tots els llocs on apareix. Funciona a la pestanya **YAML**, un cop tens el bloqueig del dissenyador.
 
@@ -67,7 +68,7 @@ Totes les seccions tenen les mateixes tres pestanyes, totes sobre el mateix YAML
 
 - **YAML** és el fitxer tal com està escrit.
 - **Visual** l'edita amb camps. Només canvien les claus que toca una edició, de manera que els comentaris i la resta queden tal com estaven escrits.
-- **Previsualització** mostra què fa, i no edita res.
+- **Previsualització** mostra què fa, i no edita res. Als Entorns d'execució s'anomena **Fitxers**.
 
 Què mostren les pestanyes Visual i Previsualització, secció per secció:
 
@@ -80,6 +81,7 @@ Què mostren les pestanyes Visual i Previsualització, secció per secció:
 | **Playbooks** | Els plays: el nom de cada play, els hosts, **Become**, **Recollir facts** i els rols, i les seves tasques, cadascuna amb el seu mòdul i els seus arguments | L'esquema del playbook: els seus plays, amb els hosts, els rols i les tasques, i els playbooks que importa |
 | **Inventaris** | Els grups, els seus grups fills, els seus hosts i les variables que defineix cadascun | L'inventari en forma d'arbre, amb els seus `group_vars` i `host_vars` |
 | **Fluxos de treball** | El graf del workflow, per [editar-lo](../workflows/designer.html) | Una [simulació](../workflows/designer.html#trying-it-out): fes clic en un node perquè falli |
+| **Entorns d'execució** | Els camps de la definició: imatge base, versions, col·leccions, paquets, registre i clau de signatura | **Fitxers**: el Dockerfile a partir del qual es compila, i els fitxers que copia |
 
 Quan el YAML no es pot llegir, les pestanyes Visual i Previsualització diuen per què, amb **Mostra en YAML** per obrir el YAML a la línia.
 
@@ -97,11 +99,23 @@ Des de la 7.9.0 totes les seccions tenen la mateixa barra d'eines: la mateixa ac
 | **Desa** | Escriu les edicions; **Desa (local)** en una secció amb un repositori |
 | **Push** | Fa commit i push del repositori, en taronja mentre hi ha canvis desats pendents. El contingut que encara no és en cap repositori pregunta on va, vegeu [Enviar contingut local](../repositories/designer.html#pushing-local-content) |
 | **Restaura** | Torna una versió anterior, vegeu [Restaura una versió anterior](#restore-an-earlier-version) |
-| **Afegeix** | A la pestanya Visual: un camp, una categoria, una constant, o una variable del fitxer de variables obert |
+| **Compila** | Als Entorns d'execució: compila el que hi ha obert en un [builder](../rte/designer.html#build-it-in-the-designer), en taronja mentre ha canviat des de la seva última compilació correcta |
+| **Afegeix** | A la pestanya Visual: un camp, una categoria, una constant, o una variable del fitxer de variables obert. Les Categories i les Constants també el tenen a la pestanya YAML, amb **Edita** per a totes en un diàleg |
 | **Torna a carregar** | Un a cada secció. Formularis, Categories i Constants fan primer pull dels seus repositoris quan en tenen (**Carrega (repositori)**), si no es tornen a llegir; les altres seccions tornen a llegir els seus fitxers |
+| **Canvis des de l'últim desament** | El que canvien les edicions, línia per línia |
+| **Baixa el YAML** | El YAML obert, com a fitxer |
 | **Reverteix** | Torna al fitxer tal com es va desar per última vegada |
 
-La pestanya YAML afegeix els botons de l'editor de text a cada secció, també als Entorns d'execució: desfés, refés, retalla, copia, enganxa, format, cerca i substitueix, els canvis des de l'últim desat, i **Baixa el YAML**.
+La pestanya YAML afegeix els botons de l'editor de text a cada secció: desfer, refer, retallar, copiar, enganxar, formatar, i cercar i substituir. Als Entorns d'execució també afegeix botons que defineixen l'arquitectura, les versions, les col·leccions, els paquets, el registre i la clau de signatura.
+
+Els Formularis afegeixen botons per al formulari obert. Per a un subformulari només funcionen la configuració, les propietats del camp i les constants:
+
+| Botó | Què fa |
+|---|---|
+| **Configuració del formulari**, **Propietats del camp** | Obren la pestanya **Visual** |
+| **Tria una icona**, **Tria un fons**, **Imatge del formulari** | L'aspecte del seu mosaic a la pàgina Formularis |
+| **Assigna categories**, **Assigna rols** | On es llista, i qui el pot fer servir |
+| **Insereix una constant** | Posa la referència d'una constant al cursor |
 
 ---
 
@@ -120,7 +134,7 @@ Des de la 7.9.0 cada secció té un botó **Importa**, en gris mentre la secció
 
 ## Restaura una versió anterior
 
-Des de la 7.9.0 cada secció pot tornar una versió anterior del que està obert, en un sol diàleg.
+Des de la 7.9.0 cada secció pot tornar una versió anterior del que està obert.
 
 | Secció | Les versions llistades |
 |---|---|
@@ -128,7 +142,7 @@ Des de la 7.9.0 cada secció pot tornar una versió anterior del que està obert
 | **Entorns d'execució** | L'historial de git del fitxer que conté la definició, cada versió amb l'entrada d'aquesta definició |
 | **Formularis**, **Categories**, **Constants** | Les còpies de seguretat de la configuració, com abans (només sense repositori de formularis, o amb la configuració a la base de dades) |
 
-**Restaura una versió anterior** llista les versions, la més nova primer. Una versió triada mostra en què difereix del text obert, sota **El que canvia Restaura**; **Restaura** la posa a l'editor, sense desar, de manera que **Desa** la conserva i **Reverteix** la descarta. Una versió del fitxer d'un entorn d'execució sense la seva entrada mostra tot el fitxer, i no es pot restaurar. Les instantànies locals es guarden en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+Els Formularis, les Categories i les Constants restauren tota una còpia de seguretat de cop, amb **Vols fer una còpia de seguretat abans de restaurar ?** per conservar el que hi ha ara. A les altres seccions, **Restaura una versió anterior** llista les versions, la més nova primer. Una versió triada mostra en què difereix del text obert, sota **El que canvia Restaura**; **Restaura** la posa a l'editor, sense desar, de manera que **Desa** la conserva i **Reverteix** la descarta. Una versió del fitxer d'un entorn d'execució sense la seva entrada mostra tot el fitxer, i no es pot restaurar. Les instantànies locals es guarden en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -136,7 +150,7 @@ Des de la 7.9.0 cada secció pot tornar una versió anterior del que està obert
 
 Des de la 7.9.0 **Inventari nou** crea l'inventari primer a la carpeta d'inventaris locals, de manera que no cal cap repositori per començar-ne un. Primer demana el nom de l'inventari, comprovat mentre s'escriu: lletres, xifres, punts, guions i guions baixos, i que encara no hi hagi cap inventari amb aquest nom. L'inventari és llavors una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) amb el seu `inventory.yaml` i `group_vars/all.yaml`, i un formulari el nomena amb `inventory:` com qualsevol altre.
 
-El seu **Push**, en taronja un cop desat, el desa a git: cada repositori d'inventaris és un inventari, de manera que sempre va a un repositori nou. S'obre el diàleg **Nou** dels repositoris, amb el nom de l'inventari i l'ús **Inventaris** marcat; un cop clonat el repositori, l'inventari s'hi mou i se n'envia. Cal `allowInventoryDesign` i accés a **Configuració > Repositoris**.
+El seu **Push**, en taronja un cop desat, el desa a git: cada repositori d'inventaris és un inventari, de manera que sempre va a un repositori nou. L'opció **Repositori nou** del seu diàleg obre el diàleg **Nou** dels repositoris, amb el nom de l'inventari i l'ús **Inventaris** marcat; un cop clonat el repositori, l'inventari s'hi mou i se'n fa push. Cal `allowInventoryDesign` i accés a **Configuració > Connexions > Repositoris**.
 
 ---
 

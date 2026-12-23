@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Limitations
-parent: Serveur MCP
+title: "Limitations"
+parent: "Serveur MCP"
 nav_order: 3
-translated_from: 871217e8a06e50d0541fc5be173c210e0d3b24d0
+translated_from: 5b58138e59cf3da21dc05824a78ba9147a0865ef
 ---
 
 # Limitations
@@ -33,8 +33,7 @@ Les expressions côté serveur (sans `runLocal`) passent par les mêmes règles 
 
 Certains formulaires et champs ne peuvent pas encore être utilisés via le serveur MCP :
 
-- **Les formulaires assistant (wizard)** ne peuvent pas encore être lancés. Leurs étapes peuvent être résolues avec `subform`.
 - **Les champs fichier** ne peuvent pas être remplis ; un formulaire dont le champ fichier a une valeur est refusé.
 - **Les lignes de liste** (et un champ `yaml` avec un sous-formulaire, qui est une telle ligne) : chaque ligne que vous envoyez, sauf une ligne portant le `deleteMarker` de la liste, est résolue via son sous-formulaire avec les valeurs du formulaire comme `__parent__`, puis validée. Cela inclut les listes imbriquées, où `__parent__.__parent__` atteint le formulaire. Envoyez des lignes simples, c'est-à-dire les valeurs brutes des champs du sous-formulaire. Les lignes en échec sont listées par champ de liste dans `rowErrors` (`vms[1].disks[0].size (missing)` dans le message). Au plus 500 lignes sont acceptées par appel, tous niveaux confondus.
 - Un enum laissé sur `__auto__` n'est jamais rempli avec sa première option ; l'appelant doit choisir.
-- Chaque requête MCP crée une entrée dans le journal d'audit (action « Requête MCP (agent IA) ») ; le job lui-même est enregistré au nom de l'utilisateur, comme pour tout autre lancement.
+- Chaque requête MCP crée une entrée dans le journal d'audit (action « Requête MCP (agent IA) ») ; le job lui-même est enregistré au nom de l'utilisateur, comme pour tout autre lancement. Depuis la 7.6.0, un outil qui lance, prévoit, planifie, enregistre ou supprime ajoute sa propre entrée, comme « Job lancé (agent IA) », avec ce qu'il a créé ou la raison du refus, jamais les valeurs.

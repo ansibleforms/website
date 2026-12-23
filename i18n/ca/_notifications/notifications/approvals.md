@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Sol·licituds d'aprovació
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "Sol·licituds d'aprovació"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # Sol·licituds d'aprovació
@@ -18,13 +18,13 @@ Demanar una aprovació per correu o xat, i decidir des del missatge
 
 ## Com funciona
 
-Quan un job arriba a un [punt d'aprovació](../forms/approval.html), s'atura i espera una decisió. Llavors AnsibleForms envia una sol·licitud d'aprovació a les persones que poden decidir, per correu, en un xat o totes dues coses. Llegeixen què vol fer el job i responen des del mateix missatge.
+Quan una tasca arriba a un [punt d'aprovació](../forms/approval.html), s'atura i espera una decisió. Llavors AnsibleForms envia una sol·licitud d'aprovació a les persones que poden decidir, per correu, en un xat o totes dues coses. Llegeixen què vol fer la tasca i responen des del mateix missatge.
 
 Un canvi en una base de dades de producció, per exemple:
 
-1. L'Ann llança el formulari; el job s'atura a la seva aprovació.
+1. L'Ann llança el formulari; la tasca s'atura a la seva aprovació.
 2. L'equip de DBA rep un correu i un missatge al seu canal de Teams.
-3. La Maria toca **Aprova** al mòbil, ho confirma, i el job s'executa.
+3. La Maria toca **Aprova** al mòbil, ho confirma, i la tasca s'executa.
 4. El canal de Teams rep una nota breu: "Job 42: approved by maria at 10:42".
 
 ---
@@ -71,9 +71,9 @@ Així es pot preguntar per correu al cap d'equip, i més tard als DBA al seu pro
 
 Des de la 7.12.0 cada sol·licitud porta tres botons:
 
-- **Aprova**: obre la revisió del job amb Aprova preparat.
-- **Rebutja**: obre la revisió del job amb Rebutja preparat.
-- **Obre la tasca**: obre la pàgina del job.
+- **Aprova**: obre la revisió de la tasca amb Aprova preparat.
+- **Rebutja**: obre la revisió de la tasca amb Rebutja preparat.
+- **Obre la tasca**: obre la pàgina de la tasca.
 
 On apareixen:
 
@@ -94,7 +94,7 @@ Un enllaç és com `https://af.example.com/jobs/42?decide=approve&round=89c3...`
 
 ### Què necessiten els enllaços
 
-Els enllaços es construeixen amb l'adreça de la mateixa aplicació, la **URL arrel pública** de **Sistema > General**, a la pestanya **Servidor** (vegeu [Darrere d'un proxy invers](../production/reverse-proxy.html)). Sense ella, les sol·licituds no porten botons.
+Els enllaços es construeixen amb l'adreça de la mateixa aplicació, l'**URL arrel pública** de **Sistema > General**, a la pestanya **Servidor** (vegeu [Darrere d'un proxy invers](../production/reverse-proxy.html)). Sense ella no s'envia cap correu d'aprovació, i les sol·licituds a Teams, Telegram i Slack no porten enllaços. Només una [aplicació de Slack](../notification-channels/slack.html#voting-from-slack) conserva els botons Aprova i Rebutja, que voten a Slack.
 
 ---
 
@@ -111,6 +111,6 @@ Un seguiment diu com ha acabat l'etapa i qui l'ha decidida:
 
 - "Job 42: approved by maria at 10:42"
 - "Job 42: rejected by tom at 11:05"
-- el mateix per a una etapa que ha caducat, s'ha avortat o el job de la qual s'ha eliminat.
+- el mateix per a una etapa que ha caducat, s'ha avortat o la tasca de la qual s'ha eliminat.
 
 Arriba un cop per etapa, per molta gent que voti, així que una etapa que necessita tres aprovacions no omple el canal. Les hores són a la zona horària de l'aplicació (**Configuració > Aparença > Valors predeterminats**). El vot d'un delegat diu per a qui: "approved by john, for ldap/maria" (vegeu [Delegació](../forms/approval.html)).

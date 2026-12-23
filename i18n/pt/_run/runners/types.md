@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Tipos de runner
-parent: Runners
+title: "Tipos de runner"
+parent: "Ligar um runner"
 nav_order: 1
-translated_from: 409524a9a00e8a60fc9d439b2ced32c792c1f722
+translated_from: a51f0cf8caa776f4ccfff84e89d4aef90d0bd6fb
 ---
 
 # Tipos de runner
@@ -24,4 +24,4 @@ O passo **Tipo** oferece uma opção por produto, cada uma com uma dica; a do An
 | Rundeck | `https://rundeck.example.com` | O nome do projeto | O token de API de um utilizador |
 | Semaphore | `https://semaphore.example.com` | O id do projeto, o número em `/project/<id>` | O token de API de um utilizador |
 
-Um endereço de AWX, AAP ou Ascender leva o seu caminho de API: `/api/v2`, ou `/api/controller/v2` para o AAP 2.5 e posteriores. Um runner AnsibleForms, guardado com o tipo `rte`, é o do próprio AnsibleForms: o [Runner](../rte/runner/), escrito em Go, que corre cada tarefa num contentor próprio, ou o [runner Node](../rte/run.html) obsoleto, a imagem do AnsibleForms arrancada com `AF_ROLE=rte`.
+Um endereço de AWX, AAP ou Ascender leva o seu caminho de API: `/api/v2`, ou `/api/controller/v2` para o AAP 2.5 e posteriores. Um [runner AnsibleForms](../rte/runner/) corre cada tarefa num contentor próprio; o [runner Node](../rte/run.html) obsoleto, a imagem do AnsibleForms arrancada com `AF_ROLE=rte`, corre-as todas no seu.

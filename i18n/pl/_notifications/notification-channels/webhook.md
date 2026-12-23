@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: Kanały powiadomień
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "Kanały"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -30,6 +30,8 @@ W **Połączenia > Powiadomienia** wybierz **Dodaj kanał powiadomień**, nadaj 
 - **Poświadczenia**: **Token bearer**, poświadczenie **api** z [Połączenia > Poświadczenia](../credentials.html), którego hasło jest wysyłane jako `Authorization: Bearer <password>`. Zostaw puste, gdy endpoint nie potrzebuje tokenu.
 - **Endpoint**: **Url**, na który idzie żądanie, **Metoda**, domyślnie `POST`, lub `PUT`, oraz **Sprawdzaj certyfikat TLS**, domyślnie włączone. Wyłącz sprawdzanie tylko dla endpointu z certyfikatem samopodpisanym.
 - **Treść**: dodatkowe **Nagłówki** jako obiekt JSON, na przykład `{ "X-Source": "ansibleforms" }`, oraz **Treść**, szablon JSON ciała żądania. Zostaw treść pustą, aby wysłać domyślną, pokazaną niżej.
+
+Endpoint ma 10 sekund na odpowiedź ze statusem powodzenia; w przeciwnym razie dziennik podaje, dlaczego się nie udało, a żądanie nie jest wysyłane ponownie.
 
 ---
 

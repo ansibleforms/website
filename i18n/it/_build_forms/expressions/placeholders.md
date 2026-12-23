@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Segnaposto
-parent: Espressioni
-nav_order: 0.5
-translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
+title: "Segnaposto"
+parent: "Espressioni"
+nav_order: 1
+translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
 ---
 
 # Segnaposto
@@ -21,7 +21,7 @@ Fare riferimento a un altro campo, a una costante o all'utente corrente con `$(.
 
 Un segnaposto è un riferimento scritto come `$(reference)`. Viene sostituito da un valore prima che il testo che lo contiene venga usato.
 
-I segnaposto funzionano in `expression`, `query` e `default` di un campo (valutato con `evalDefault`), e in `label`, `help` e `placeholder`. Un campo che contiene un segnaposto dipende dal campo che nomina: attende finché quel campo ha un valore, e viene valutato di nuovo ogni volta che quel valore cambia. È così che si costruiscono i menu a tendina a cascata.
+I segnaposto funzionano in `expression`, `query` e `default` di un campo (con o senza `evalDefault`), nei suoi limiti (come `minValue` o `maxLength`), e in `label`, `help` e `placeholder`. Un campo la cui `expression`, `query` o `default` contiene un segnaposto dipende dal campo che nomina: attende finché quel campo ha un valore, e viene valutato di nuovo ogni volta che quel valore cambia. È così che si costruiscono i menu a tendina a cascata.
 
 ```yaml
 - name: city
@@ -53,7 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Con `__repository__` un modulo legge un file tenuto nel suo repository senza indicare il repository né la sua cartella. I suoi [sottomoduli](../forms/subform.html) (righe di una lista, passi di un wizard) leggono quello del modulo, e un modulo che non si trova in nessun repository (la cartella locale dei moduli) legge `name` e `path` vuoti. Un'espressione lato server lo prende dal modulo caricato dal server, mai dal browser. `__user__` e `__repository__` sono riservati: nessun campo di un modulo può avere questi nomi.
+Con `__repository__` un modulo legge un file tenuto nel suo repository senza indicare il repository né la sua cartella. I suoi [sottomoduli](../forms/subform.html) (righe di una lista, passi di un wizard) leggono quello del modulo, e un modulo che non si trova in nessun repository (la cartella locale dei moduli) legge `name` e `path` vuoti. Un'espressione lato server lo prende dal modulo caricato dal server, mai dal browser. Non dare a nessun campo uno dei nomi riservati `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` o `__ansibleforms__`: il modulo lo segnala con un avviso.
 
 ---
 
@@ -68,7 +68,9 @@ La notazione a punti e a indici legge una parte di un valore, purché il percors
 | `$(field.col)` | un enum di record | quella colonna del record selezionato |
 | `$(field)` | un enum con `multiple: true` | la colonna scelta di ogni record selezionato, come array |
 | `$(field)` | un'espressione, una lista o una costante | l'intero valore (una lista restituisce le sue righe) |
-| `$(field.a.b)`, `$(f[0].x)` | un'espressione, una lista o una costante | quella parte dell'oggetto o dell'array |
+| `$(field.a.b)`, `$(f[0].x)` | un'espressione o una costante | quella parte dell'oggetto o dell'array |
+
+Un percorso su un campo `list` viene ignorato, `$(mylist[0].name)` dà tutte le sue righe: scrivi `$(mylist)[0].name` in un'espressione.
 
 Impostando `placeholderColumn: "*"` su un enum, `$(field)` restituisce l'intero record selezionato invece di una colonna.
 

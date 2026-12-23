@@ -1,96 +1,58 @@
 ---
 layout: default
-title: Aprovacions
-parent: El teu perfil
-nav_order: 6
-translated_from: ee21a50a3e8e328c74d2ed11236047ca0b9ab300
+title: "Aprovacions"
+nav_order: 5
+has_children: true
+has_toc: false
+translated_from: ba18c917823bc7a7112f5147e4a48d3883fd4a74
 ---
 
 # Aprovacions
 {: .no_toc }
 
-Les teves aprovacions a un usuari, grup o rol mentre no hi ets
+Aprova o rebutja les tasques que t'esperen, i passa les teves aprovacions a algú altre mentre ets fora
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+Per a tothom que aprova tasques: què t'espera, i qui respon mentre ets fora.
 
 ---
 
-## Què fa una delegació
+## Com funcionen les aprovacions
 
-Des de la 7.12.0 una delegació passa les teves aprovacions a una altra persona durant un temps, per unes vacances per exemple. Va a un de tres:
+Un formulari pot demanar una aprovació abans d'executar-se, o entre dos dels seus passos. La seva tasca espera llavors fins que han respost les persones que indica el formulari, i continua o acaba segons la seva resposta.
 
-- **Un usuari**: aquest usuari vota per tu.
-- **Un grup**: qualsevol membre del grup vota per tu.
-- **Un rol**: qualsevol amb el rol vota per tu.
+Pots respondre a l'aplicació, o començar des d'un missatge: des de la 7.12.0 una sol·licitud a Slack, Microsoft Teams, Telegram o el teu correu té **Aprova** i **Rebutja**. Amb una [aplicació de Slack](../notification-channels/slack.html#voting-from-slack) votes a Slack mateix; els altres obren la tasca a AnsibleForms, on ho confirmes (vegeu [On pots respondre](approvals/answering.html#where-you-can-answer)).
 
-Del primer a l'últim dia, tots dos inclosos, en la zona horària de l'app (**Configuració > Aparença > Valors predeterminats**), el teu delegat aprova o rebutja per tu a cada etapa d'aprovació que t'anomena: per un dels teus rols, un dels teus grups o el teu usuari. Vegeu [Delegació](../forms/approval.html#delegation) a la pàgina de l'aprovació.
-
-- Un grup o un rol es comprova en votar: qui hi sigui llavors pot votar per tu.
-- Comptes una vegada en el quòrum de l'etapa, voti qui voti per tu.
-- Els vots del job diuen qui ha votat i per qui: `approved by john, for ldap/maria`.
-- A través d'un grup o un rol diuen també quin: `approved by john (ldap/DBAs), for ldap/maria`.
-- El teu delegat mai vota per tu en una tasca que vas llançar tu, tret que l'aprovació defineixi `allowSelf`.
-- El teu delegat no pot passar a un altre el que li vas delegar, i una delegació no té efecte mentre qualsevol dels dos estigui bloquejat.
-- Els teus grups són els del teu últim inici de sessió: un usuari de directori que mai ha iniciat sessió encara no en té cap.
+Mentre ets fora, una delegació permet que algú altre respongui per tu. Com demana una aprovació un formulari s'explica a [Punts d'aprovació](../forms/approval.html), per a qui crea els formularis.
 
 ---
 
-## La vista
+## Què pot fer una aprovació
 
-Des de la 7.12.0 **Perfil > Aprovacions** té dues pestanyes, cadascuna una taula amb el seu recompte al costat del nom:
+La versió 7.12.0 va portar tot això. El formulari defineix els aprovadors, les etapes i el temps límit; la resta hi és per a totes les aprovacions:
 
-- **Les meves delegacions** (`/profile/approvals`): les delegacions que has donat, amb **Delegat a**, el primer i l'últim dia i un comentari.
-- **Delegades a mi** (`/profile/approvals/to-me`): les delegacions que t'arriben, amb **Delegat per**, només de lectura.
+| Què | Què vol dir per a tu | Més informació |
+|---|---|---|
+| **Diversos aprovadors (quòrum)** | La tasca espera fins que han aprovat prou persones diferents, com ara 2 de 3 | [Diversos aprovadors](../forms/approval.html#several-approvers) |
+| **Etapes** | Un grup aprova després d'un altre, cada etapa amb els seus propis aprovadors i el seu quòrum | [Aprovadors i etapes](../forms/approval.html#approvers-and-stages) |
+| **Grups i usuaris** | Els aprovadors s'indiquen per grup o per usuari, a més de per rol | [Aprovadors i etapes](../forms/approval.html#approvers-and-stages) |
+| **Temps límit** | Quan ningú no decideix a temps, la tasca es rebutja, o s'aprova, tota sola | [Un temps límit](../forms/approval.html#a-time-limit) |
+| **Delegació** | Un usuari, un grup o un rol respon per tu mentre ets fora | [Delegar les teves aprovacions](approvals/delegating.html) |
+| **Respondre des d'un missatge** | Slack, Teams, Telegram i el correu porten **Aprova** i **Rebutja** | [On pots respondre](approvals/answering.html#where-you-can-answer) |
+| **Comentaris i vots** | Dius per què, i la tasca mostra qui ha votat, quan i en nom de qui | [Qui ha votat](approvals/answering.html#who-voted) |
 
-**Delegades a mi** llista les que t'han donat pel teu nom, i les que t'arriben per un dels teus grups o rols. La seva columna **Delegat a** mostra quin. Cada pestanya té la cerca habitual, **Columnes** i **Exporta a CSV** a la línia del títol.
-
----
-
-## Una nova delegació
-
-**Nova delegació**, a la línia del títol de **Les meves delegacions**, obre un diàleg. El seu primer camp, **Delegar a**, tria el tipus: **Usuari**, **Grup** o **Rol**. El camp de sota segueix la tria:
-
-- **Usuari**: `ldap/maria`. Qui aprova per tu, com a tipus/usuari; un nom sol és local.
-- **Grup**: `ldap/DBAs`. Qualsevol membre del grup pot aprovar per tu.
-- **Rol**: `dba`. Qualsevol amb el rol pot aprovar per tu.
-
-Mentre escrius suggereix els teus propis grups i rols, i tots els usuaris, grups i rols quan els pots veure a la configuració. Un nom desconegut s'accepta igualment, com un usuari de directori que encara no ha iniciat sessió.
-
-Després **Inici** i **Fi**, el primer i l'últim dia, i un **Comentari** opcional, per exemple el motiu.
-
-- Es rebutja una delegació a un mateix, una que acaba abans de començar o una que se solapa amb una altra de teva.
-- **Eliminar delegació**, al menú d'una fila, n'acaba una.
-- Una delegació desada en un repositori mostra un cadenat al seu lloc i es canvia als seus fitxers.
+Dues regles asseguren que s'ho miri una segona persona: des de la 7.3.0 no aproves una tasca que has llançat, i des de la 7.12.0 no aproves dues etapes de la mateixa tasca. Un formulari pot treure qualsevol de les dues.
 
 ---
 
-## Qui pot delegar
+## En aquesta secció
 
-Tot usuari pot, tret que un dels seus rols desactivi l'opció de rol `allowApprovalDelegation` (vegeu [Opcions de rol](../repositories/roles.html#role-options)). Llavors la vista ho diu i no ofereix **Nova delegació**.
+Cada tema té la seva pròpia pàgina:
 
----
-
-## Totes les delegacions, a la configuració
-
-**Configuració > Accés > Delegacions** llista les delegacions de tots els usuaris, per a un admin, amb la icona d'un usuari, un grup o un rol davant de cada delegat. **Nou** i **Edita** obren el mateix diàleg, també amb **Usuari**. Una delegació també pot venir d'un repositori amb el tipus d'ús **Delegacions**, en una llista `controller_approval_delegations:` (vegeu [Configuració a git](../repositories/config-as-code.html#approval-delegations)), o de la secció `approval_delegations:` del seed:
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` és `user`, `group` o `role`, `user` si s'omet, i diu què anomena `delegate_to`.
-
-Cada entrada s'identifica pel seu usuari i el seu primer dia.
+| Pàgina | Què tracta |
+|---|---|
+| [Respondre una aprovació](approvals/answering.html) | Aprova o rebutja una tasca a l'aplicació, a Slack, o des d'un missatge a Teams, Telegram o el teu correu |
+| [Delegar les teves aprovacions](approvals/delegating.html) | Deixa que algú altre aprovi per tu mentre ets fora |
+| [Gestionar les delegacions](approvals/managing.html) | Qui pot delegar, i les delegacions de tots els usuaris |

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wyrażenia zdalne
-parent: Wyrażenia
-nav_order: 2
-translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
+title: "Wyrażenia zdalne"
+parent: "Wyrażenia"
+nav_order: 3
+translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
 ---
 
 # Wyrażenia zdalne
@@ -17,10 +17,10 @@ Funkcje po stronie serwera do dat, sieci, plików, SSH i numerowanych nazw
 
 ---
 
-Poniższe przykłady działają z właściwością pola `runLocal: false` (domyślnie).  
+Poniższe przykłady działają z właściwością pola `runLocal: false` (domyślnie).
 Są obliczane po stronie serwera.
 
-Ponieważ wykonywanie kodu na serwerze stanowi zagrożenie bezpieczeństwa, wyrażenie jest oczyszczane i ograniczone do funkcji dostarczanych z AnsibleForms oraz [funkcji dodanych przez ciebie](#your-own-functions).  
+Ponieważ wykonywanie kodu na serwerze stanowi zagrożenie bezpieczeństwa, wyrażenie jest oczyszczane i ograniczone do funkcji dostarczanych z AnsibleForms oraz [funkcji dodanych przez ciebie](#your-own-functions).
 Wyrażenia po stronie serwera służą do pobierania informacji ze źródeł danych, takich jak pliki, REST API i polecenia SSH.
 
 {: .important }
@@ -175,7 +175,7 @@ fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
 
 ## Nazwa z kolejnym numerem
 
-W tablicy ciągów z kolejnymi numerami (server001, server002, ...) może być potrzebne znalezienie następnej wolnej nazwy.  
+W tablicy ciągów z kolejnymi numerami (server001, server002, ...) może być potrzebne znalezienie następnej wolnej nazwy.
 Ta funkcja jest dostępna także jako wyrażenie lokalne (bez prefiksu `fn.`).
 
 ```javascript
@@ -189,7 +189,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // use another expression field as input for the array
 
 // fn.fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string, 
+// This function searches for a numbered pattern in a list of string,
 // increases the highest number and returns a name like the pattern
 // - array : an array object, you can use a placeholder to an expression where you know it's an array
 // - pattern : a string that hold the # as a digit

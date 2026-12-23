@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Telegram
-parent: 通知チャネル
-nav_order: 3
-translated_from: e5901e558d29fbb2fcd9d548dc4babcfe7c96fdd
+title: "Telegram"
+parent: "チャネル"
+nav_order: 5
+translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
 ---
 
 # Telegram
@@ -27,17 +27,17 @@ Telegram チャネルは、あなたのボットに Telegram のチャット、�
 
 ボットと、ボットが投稿するチャットの ID です。
 
-1. Telegram で **@BotFather** と会話し、`/newbot` を送って質問に答えます。`123456789:AAE...` のようなボットのトークンが返されます。
+1. Telegram で **@BotFather** と会話し、 `/newbot` を送って質問に答えます。 `123456789:AAE...` のようなボットのトークンが返されます。
 2. 投稿先のグループやチャネルにボットを追加します。チャネルでは、メッセージを投稿できる管理者にします。
 3. チャットの ID を調べます。グループでメッセージを送り、ブラウザーで `https://api.telegram.org/bot<token>/getUpdates` を開いて、応答の `chat.id` を読みます。グループやチャネルの ID は `-1001234567890` のような負の数です。
 
-AnsibleForms では、トークンを認証情報に保存します。[接続 > 認証情報](../credentials.html)で、パスワードがボットトークンである **api** 認証情報を作成します。
+AnsibleForms では、トークンを認証情報に保存します。[接続 > 認証情報](../credentials.html) で、パスワードがボットトークンである **api** 認証情報を作成します。
 
 ---
 
 ## 追加
 
-**接続 > 通知** で **通知チャネルを追加** を押し、`oncall-telegram` などの名前を付けて種類 **Telegram** を選びます。続くステップは 2 つです。
+**接続 > 通知** で **通知チャネルを追加** を押し、 `oncall-telegram` などの名前を付けて種類 **Telegram** を選びます。続くステップは 2 つです。
 
 - **認証情報**：作成した api 認証情報である **ボットトークン**。
 - **ボット**：ボットが投稿する **チャット ID** と **Bot API アドレス**。Bot API アドレスは、独自の Bot API サーバーを運用していない限り空のままにします。空の場合は `api.telegram.org` です。
@@ -48,8 +48,8 @@ AnsibleForms では、トークンを認証情報に保存します。[接続 > 
 
 各メッセージには、太字のタイトル、本文、その下のリンクがあります。
 
-- [ジョブ通知](../notifications/jobs.html)には、ジョブへのリンクがあります。
-- [承認依頼](../notifications/approvals.html)には、7.12.0 から **承認**、**却下**、**ジョブを開く** がテキスト内のリンクとして付きます。承認と却下は、その選択を入れたジョブのレビューを AnsibleForms で開き、承認者はそこで確定します。ボタンではなくリンクなのは、Telegram がイントラネットの名前など無効とみなすアドレスへのボタンを拒否し、メッセージ全体を破棄してしまうためです。
+- [ジョブ通知](../notifications/jobs.html) には、ジョブへのリンクがあります。
+- [承認依頼](../notifications/approvals.html) には、7.12.0 から **承認**、 **却下**、 **ジョブを開く** がテキスト内のリンクとして付きます。承認と却下は、その選択を入れたジョブのレビューを AnsibleForms で開き、承認者はそこで確定します。ボタンではなくリンクなのは、Telegram がイントラネットの名前など無効とみなすアドレスへのボタンを拒否し、メッセージ全体を破棄してしまうためです。
 - Slack や Teams と違い、Telegram のメッセージは編集できます。7.12.0 から、承認依頼そのものが投票のたびに「Approved by maria at 10:42. 1 of 2 approvals.」のように更新され、段階が決まると承認と却下のリンクが消えます。
 
 **公開ルート URL**（**システム > 全般** の **サーバー** タブ）がなければ、メッセージにリンクは付きません。
@@ -68,7 +68,7 @@ controller_notifications:
     chat_id: "-1001234567890"
 ```
 
-[コードとして](../notifications/as-code.html)を参照してください。
+[コードとして](../notifications/as-code.html) を参照してください。
 
 ---
 

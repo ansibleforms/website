@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "表单类型"
-nav_order: 3
+title: "表单文件"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# 表单类型
+# 表单文件
 {: .no_toc }
 
 定义用户要填写的表单
@@ -72,12 +72,14 @@ AnsibleForms 从以下位置加载表单：
 # 第一个:7.9 之前的版本加载这个副本,并跳过另一个
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 及以后:这个副本
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -94,7 +96,7 @@ Designer 会显示每个副本,名称旁标出其范围。不适用于当前运�
 
 - 在表单上设置 `runner: <name>` ，可按名称选择该类型的某个运行器；不设置时，作业在该类型的默认运行器上运行。
 - 如果运行器在**连接 > 运行器**中被禁用，作业就会失败，无论是表单指定了它，还是它是默认运行器。作业永远不会退回到其他运行器。
-- 当用户的某个[角色](../repositories/roles.html#role-fields)列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被拒绝。没有该列表的角色不做限制，管理员也从不受限。
+- 当用户的某个[角色](../repositories/roles/fields.html)列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被拒绝。没有该列表的角色不做限制，管理员也从不受限。
 
 ---
 
@@ -104,14 +106,10 @@ Designer 会显示每个副本,名称旁标出其范围。不适用于当前运�
 
 | 页面 | 涵盖内容 |
 |---|---|
-| [通用属性](common.html) | 适用于所有表单类型的属性（ `name` 、 `description` 、 `help` 、 `type` 、 `fields` ） |
-| [Ansible 表单](ansible.html) | `type: ansible` 特有的属性 |
-| [AWX 表单](awx.html) | `type: awx` 特有的属性 |
-| [Semaphore 表单](semaphore.html) | `type: semaphore` 特有的属性，用于运行 Semaphore 模板 |
-| [Rundeck 表单](rundeck.html) | `type: rundeck` 特有的属性，用于运行 Rundeck 作业 |
-| [Jenkins 表单](jenkins.html) | `type: jenkins` 特有的属性，用于构建 Jenkins 作业 |
-| [多步骤表单](multistep.html) | `type: multistep` 特有的属性，已弃用，建议改用 `workflow` |
-| [工作流表单](workflow.html) | `type: workflow` 特有的属性，用于运行[工作流](../workflows/) |
+| [表单类型](../form-types.html) | 每种表单类型的属性，从 Ansible playbook 到工作流 |
+| [通用属性](common.html) | 适用于所有表单类型的属性（ `name` 、 `description` 、 `appVersion` 、 `help` 、 `type` 、 `fields` ） |
+| [类别](../repositories/categories.html) | 在表单页面上对表单分组 |
+| [常量](../repositories/constants.html) | 所有表单都可以重复使用的值 |
 | [向导](wizard.html) | 把表单的输入拆分到多个页面（适用于任何可执行的表单类型） |
 | [子表单](subform.html) | 子表单只使用通用属性 |
 | [审批点](approval.html) | 暂停作业，直到获得批准（ `approval` ） |

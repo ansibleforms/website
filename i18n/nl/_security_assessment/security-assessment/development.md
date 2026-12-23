@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Veilige ontwikkeling
-nav_order: 3
-translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
+title: "Veilige ontwikkeling"
+nav_order: 4
+translated_from: 9ade95262a9f002bbabc3e734e0829479e59d588
 ---
 
 # Veilige ontwikkeling
@@ -43,13 +43,13 @@ De checks waaraan een pull request moet voldoen:
 |---|---|
 | Client, Server | De unittests van de webinterface en van de server |
 | CodeQL | De statische analyse van GitHub op de JavaScript- en TypeScript-code, op injectie, cross-site scripting en andere zwakheden |
-| Public schema is up to date | Het databaseschema dat de code verwacht, komt overeen met het schema dat wordt meegeleverd |
+| Public schema is up to date | Het gepubliceerde JSON-schema van de formulieren, waarmee editors ze controleren, komt overeen met het schema dat de server gebruikt |
 | Title, Branch | De pull request volgt de naamgevingsregels, zodat de changelog klopt |
 
-Nog twee draaien op elke pull request en rapporteren daarover:
+Er draaien er meer op elke pull request, die daarover rapporteren:
 
 * **Database** test de server op MySQL en MariaDB, en **Browser** bedient de interface in een browser.
-* **Dependency review** blokkeert een nieuwe afhankelijkheid met een bekende kwetsbaarheid van hoge of kritieke ernst.
+* **Dependency review** mislukt bij een nieuwe afhankelijkheid met een bekende kwetsbaarheid van hoge of kritieke ernst.
 
 ---
 
@@ -59,7 +59,7 @@ De code en waarvan die afhangt, worden na het mergen opnieuw gecontroleerd:
 
 * **CodeQL** analyseert ook elke push naar `main` en naar de releasebranches, en elke week de hele codebase: een nieuwe CodeQL-regel controleert dan ook de code die eerder is gemerged.
 * **Dependabot** opent een pull request voor elke nieuwe versie van een afhankelijkheid: de npm-pakketten van de server en de interface, de Python-pakketten van de uitvoeringsomgeving en de GitHub Actions van de pipelines elke week, en de basisimages van de containers elke dag.
-* De basisimages zijn vastgepind op digest (`node:26-trixie-slim@sha256:...`), zodat een build precies de gereviewde image gebruikt. Dependabot verplaatst de digest wanneer de image upstream opnieuw wordt gebouwd.
+* De basisimages zijn vastgepind op digest (`node:26-trixie-slim@sha256:...`), zodat een build precies het gereviewde image gebruikt. Dependabot verplaatst de digest wanneer het image upstream opnieuw wordt gebouwd.
 
 ---
 
@@ -69,6 +69,7 @@ Een release wordt uitsluitend door GitHub Actions gebouwd en gepubliceerd, nooit
 
 * Een release wordt gemaakt vanaf `main` (of `release/6.x`), met een changelog die uit de pull requests wordt opgebouwd.
 * De images worden gebouwd door de [Publish-workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) en gepusht naar de GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, met [de images van de uitvoeringsomgeving](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) ernaast. De workflow en zijn logs zijn openbaar, dus iedereen kan zien wat er in een image is gegaan.
+* De images van de nieuwste release worden elke week opnieuw gebouwd, uit dezelfde code en hetzelfde basisimage, om de beveiligingsfixes van Debian op te nemen.
 * De images van de applicatie en de uitvoeringsomgeving draaien als de niet-geprivilegieerde gebruiker `node` (uid 1000), nooit als root.
 
 ---

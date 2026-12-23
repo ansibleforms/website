@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Mettere in pausa i job
-parent: Job
-nav_order: 3.5
-translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
+title: "Mettere in pausa i job"
+parent: "Job"
+nav_order: 5
+translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 ---
 
 # Mettere in pausa i job
@@ -95,7 +95,7 @@ Se il runner si è riavviato senza di lui, il playbook va in pausa invece di ess
 Un playbook riprende bene quando:
 
 * ogni task ha un `name` senza Jinja, che nessun altro task del playbook usa;
-* usa `import_tasks` e `import_role`, nessun `include_tasks`, `include_role`, `add_host` o `group_by`;
+* usa `import_tasks` e `import_role`, nessun `include_tasks`, `include_role`, `add_host`, `group_by` o `run_once`;
 * i suoi task sono idempotenti: il task in corso all'arresto del runner gira di nuovo, su ogni host;
 * i suoi play girano con la strategia `linear`, senza `serial` né `vars_prompt`.
 
@@ -111,7 +111,7 @@ Mettere in pausa un playbook richiede un runner 7.10.0 o successivo, e i suoi ch
 |---|---|---|
 | [Runner Node](../rte/run.html), modalità `outbound` o `inbound` | Sì | Sì |
 | Runner Node, modalità `database` deprecata | Sì | No: il job finisce come abbandonato |
-| [Runner](../rte/runner/#pause-and-resume) in Go | Sì, su Docker, Podman e Kubernetes | Sì |
+| [Runner AnsibleForms](../rte/runner/#pause-and-resume) | Sì, su Docker, Podman e Kubernetes | Sì |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | No | No |
 
-Su Kubernetes, un job che il Runner ha avviato prima del suo aggiornamento alla 7.10.0 non può andare in pausa: registra la pausa e il job prosegue. Un playbook avviato prima della 7.10.0 non ha salvato checkpoint e non può riprendere dopo un riavvio.
+Su Kubernetes, un job che il runner ha avviato prima del suo aggiornamento alla 7.10.0 non può andare in pausa: registra la pausa e il job prosegue. Un playbook avviato prima della 7.10.0 non ha salvato checkpoint e non può riprendere dopo un riavvio.

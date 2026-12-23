@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Ottenere aiuto
-nav_order: 3
-translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
+title: "Ottenere aiuto"
+nav_order: 4
+translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
 ---
 
 # Ottenere aiuto
@@ -22,7 +22,7 @@ La maggior parte delle risposte è già scritta da qualche parte; una rapida occ
 
 1. Cerca in questo sito con la casella di ricerca in cima a ogni pagina.
 2. Cerca il messaggio di errore esatto in [Risoluzione dei problemi](troubleshooting.html), e dai un'occhiata alle [FAQ](faq.html).
-3. Controlla il log del server (**Impostazioni**, poi **Log del server**) e la pagina **Stato**, che segnalano la maggior parte dei problemi di configurazione.
+3. Controlla **Impostazioni > Log > Log del server** e **Impostazioni > Sistema > Stato**, che segnalano la maggior parte dei problemi di configurazione.
 4. Controlla il [Changelog](changelog.html): il problema potrebbe essere già risolto in una release più recente.
 
 ---

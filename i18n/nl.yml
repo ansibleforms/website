@@ -15,22 +15,30 @@ gh_edit_source: i18n/nl
 
 just_the_docs:
   collections:
-    introduction:
-      name: "Introductie"
     get_started:
       name: "Aan de slag"
-    configure:
-      name: "Configureren"
-    run:
-      name: "Uitvoeren"
+    install:
+      name: "Installeren"
+    use:
+      name: "Gebruiken"
     build_forms:
       name: "Formulieren"
     workflows:
       name: "Workflows"
+    run:
+      name: "Runners"
+    builders:
+      name: "Builders"
+    access:
+      name: "Toegang"
+    secrets:
+      name: "Referenties en geheimen"
     notifications:
-      name: Meldingen
-    use:
-      name: "Gebruikershandleiding"
+      name: "Meldingen"
+    administer:
+      name: "Beheer"
+    git:
+      name: "Configuratie als code"
     integrate:
       name: "Integreren"
     security_assessment:

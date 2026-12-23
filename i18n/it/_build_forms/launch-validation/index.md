@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Validazione all'avvio
-nav_order: 4
+title: "Validazione all'avvio"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # Validazione all'avvio
@@ -50,6 +50,8 @@ Il modo in cui un avvio viene validato dipende da come arriva e dalla modalità 
 | **Browser** o **REST API**, validazione all'avvio `enforce` | sul server, rifiutato se non valido | **costruite dal server** |
 
 Il browser, il server MCP e la validazione all'avvio usano lo stesso codice per le regole (il motore dei moduli condiviso): le stesse regole, nello stesso ordine, con gli stessi messaggi. Un errore che il browser mostra viene rifiutato dal server con lo stesso testo.
+
+Gli avvii dell'assistente chat vengono controllati come quelli del server MCP. Una [pianificazione](../jobs/schedules.html) esegue le extravars salvate con essa, senza questo controllo; un job pianificato da un modulo per essere eseguito una volta viene controllato quando gira.
 
 ---
 

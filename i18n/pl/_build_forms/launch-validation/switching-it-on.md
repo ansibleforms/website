@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Włączanie
-parent: Weryfikacja uruchomienia
+title: "Włączanie"
+parent: "Weryfikacja uruchomienia"
 nav_order: 1
 translated_from: e4bc6c9d0710c98a7e8e9382e2983463b20a915b
 ---

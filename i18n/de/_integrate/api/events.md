@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Live-Ereignisse
-parent: REST-API
+title: "Live-Ereignisse"
+parent: "REST-API"
 nav_order: 4
-translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
+translated_from: 81dff9774efe5fb66f1db47ada09baf31a8edff2
 ---
 
 # Live-Ereignisse
@@ -47,7 +47,8 @@ Ein Ereignis trägt nur einen Namen, nie Daten, daher verrät es nichts, was der
 | `jobs` | Ein Job: gestartet, sein Status oder seine Ausgabe, gelöscht |
 | `appearance` | Die Einstellungen, die die Kopfzeile zeigt: das Theme, der Name, eine Ankündigung, eine Umgebungsvariable |
 | `designer` | Eine Sperre des Designers, gesetzt oder freigegeben |
-| `runners` | Ein Runner (ab 7.3.0): ein AnsibleForms-Runner hat sich verbunden oder getrennt, um Beitritt gebeten, wurde freigegeben oder abgelehnt, oder hat seinen Modus oder seine Einstellungen geändert |
+| `runners` | Ein Runner (ab 7.3.0): Ein AnsibleForms-Runner hat sich verbunden oder getrennt, um Beitritt gebeten, wurde freigegeben oder abgelehnt, oder hat seinen Modus oder seine Einstellungen geändert |
+| `repositories` | Ein Repository (ab 7.11.0): Sein Status hat sich geändert, etwa durch einen Clone, einen Pull oder einen Push |
 
 Wenn Sie einen Namen empfangen, lesen Sie das, was Sie anzeigen, über die normale API neu (zum Beispiel `GET /api/v2/job/42`), mit Ihren eigenen Berechtigungen. Ein häufiger Name wird höchstens einmal pro Sekunde gesendet.
 
@@ -60,10 +61,10 @@ Der Stream ist darauf ausgelegt, Proxys und Load Balancer zu überstehen, und ei
 * Beim Verbinden sendet der Server ein Ereignis `hello` und bittet den Client, 3 Sekunden zu warten, bevor er sich neu verbindet.
 * Alle 15 Sekunden sendet er eine Kommentarzeile (`: ping`), damit eine untätige Verbindung nicht geschlossen wird. Ignorieren Sie Zeilen, die mit `:` beginnen.
 * Ereignisse von jedem App-Knoten erreichen jeden Stream, egal mit welchem Knoten der Client verbunden ist.
-* Lesen Sie nach einer Neuverbindung das, was Sie anzeigen, neu: ein Ereignis, das gesendet wurde, während der Stream unterbrochen war, wird nicht erneut gesendet.
+* Lesen Sie nach einer Neuverbindung das, was Sie anzeigen, neu: Ein Ereignis, das gesendet wurde, während der Stream unterbrochen war, wird nicht erneut gesendet.
 
 ---
 
 ## Health und Metriken
 
-Die Liveness- und Readiness-Probes (`/api/v2/live`, `/api/v2/ready`) und die Prometheus-Metriken (`/api/v2/metrics`) sind für Monitoring-Werkzeuge gedacht, nicht für Skripte, die als Benutzer handeln. Siehe [Monitoring](../production/monitoring.html).
+Die Liveness- und Readiness-Probes (`/api/v2/live`, `/api/v2/ready`) und die Prometheus-Metriken (`/api/v2/metrics`) sind für Monitoring-Werkzeuge gedacht, nicht für Skripte, die als Benutzer handeln. Siehe [Überwachung](../production/monitoring.html).

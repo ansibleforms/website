@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Enum
-parent: Formularfelder
-nav_order: 10
-translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
+title: "Enum"
+parent: "Felder"
+nav_order: 8
+translated_from: 0aa4ee8fde163c101bf11a9c834f3beeb2eb2463
 ---
 
 # Enum-Feld
@@ -56,10 +56,10 @@ Die für ein `enum`-Feld verfügbaren Eigenschaften, nach Zweck gruppiert:
       <td>
         <span id="formfield_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type }}</span>
-        {% if var.required==true %}<span class="af-required"> / erforderlich</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / eindeutig</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">hinzugefügt in Version {{ var.version }}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{ var.version }}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -83,9 +83,9 @@ Die für ein `enum`-Feld verfügbaren Eigenschaften, nach Zweck gruppiert:
             {% for c in var.choices %}
             <li>
               {% if c.name == var.default %}
-              <span title="{{ c.description }}" class="af-default-choice">{{ c.name }} (Standard)</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}" class="af-default-choice">{{ c.name }} {{ site.data.ui[site.docs_language].default_choice }}</span>
               {% else %}
-              <span title="{{ c.description }}">{{ c.name }}</span>
+              <span title="{{ c.description | normalize_whitespace | escape_once }}">{{ c.name }}</span>
               {% endif %}
             </li>
             {% endfor %}
@@ -109,7 +109,7 @@ Die für ein `enum`-Feld verfügbaren Eigenschaften, nach Zweck gruppiert:
 
 ## Bäume
 
-Zeilen können eigene Zeilen enthalten: eine Gruppe mit ihren Jobs, ein Rechenzentrum mit seinen Clustern und deren Hosts. Geben Sie den Schlüssel, der sie enthält, in `childrenColumn` an, und das Enum zeigt einen aufklappbaren Baum, so tief wie die Daten reichen. Mit einer Spalte sieht er wie ein Baum aus, mit mehreren wie eine Tabelle, deren Zeilen aufklappen.
+Ab 7.9.0 können Zeilen eigene Zeilen enthalten: eine Gruppe mit ihren Jobs, ein Rechenzentrum mit seinen Clustern und deren Hosts. Geben Sie den Schlüssel, der sie enthält, in `childrenColumn` an, und das Enum zeigt einen aufklappbaren Baum, so tief wie die Daten reichen. Mit einer Spalte sieht er wie ein Baum aus, mit mehreren wie eine Tabelle, deren Zeilen aufklappen.
 
 ```yaml
 - name: groups
@@ -132,7 +132,7 @@ Zeilen können eigene Zeilen enthalten: eine Gruppe mit ihren Jobs, ein Rechenze
 ```
 
 - Ein Pfeil klappt eine Zeile auf oder zu; die Zeilen beginnen zugeklappt.
-- Die Spalten sind die der Zeilen aller Ebenen: ein Job kann eine Spalte zeigen, die seine Gruppe nicht hat. `columns` wählt und ordnet sie weiterhin.
+- Die Spalten sind die der Zeilen aller Ebenen: Ein Job kann eine Spalte zeigen, die seine Gruppe nicht hat. `columns` wählt und ordnet sie weiterhin.
 - Eine Eingabe im Suchfeld zeigt die passenden Zeilen, mit den Zeilen darüber aufgeklappt.
 - Ein Spaltenkopf sortiert jede Ebene für sich; die Kinder bleiben unter ihrem Elternteil.
 - Eine ausgewählte Zeile wird so gesendet, wie sie ist, mitsamt ihren Kindern. Verwenden Sie `valueColumn` oder `model`, um nur einen Teil davon zu senden.
@@ -155,7 +155,7 @@ Die Zeilen kommen meist aus einem Ausdruck oder einer Abfrage, `jq` kann sie for
   expression: "fn.fnReadJsonFile('/app/dist/persistent/jobgroups.json')"
 ```
 
-Mit `multiple` erhält eine Zeile, die nicht ausgewählt werden kann, ein eigenes Kästchen, wenn darunter Zeilen liegen, die es können: es wählt sie alle aus, oder keine, wenn schon alle ausgewählt sind, und zeigt, ob alle, einige oder keine ausgewählt sind. Oben wählt ein Klick auf das Kästchen von `nightly` alle seine Jobs aus; der Wert enthält die Jobs, nie die Gruppe. Das Kästchen im Kopf wählt jede auswählbare Zeile aus, aufgeklappt oder nicht.
+Mit `multiple` erhält eine Zeile, die nicht ausgewählt werden kann, ein eigenes Kästchen, wenn darunter Zeilen liegen, die es können: Es wählt sie alle aus, oder keine, wenn schon alle ausgewählt sind, und zeigt, ob alle, einige oder keine ausgewählt sind. Oben wählt ein Klick auf das Kästchen von `nightly` alle seine Jobs aus; der Wert enthält die Jobs, nie die Gruppe. Das Kästchen im Kopf wählt jede auswählbare Zeile aus, aufgeklappt oder nicht.
 
 Eine Zeile auszuwählen wählt nie ihre Kinder aus. Wenn mehrere Ebenen ausgewählt werden können (`[0, 1]`), kann der Wert Zeilen verschiedener Ebenen enthalten.
 
@@ -163,9 +163,9 @@ Eine Zeile auszuwählen wählt nie ihre Kinder aus. Wenn mehrere Ebenen ausgewä
 
 ## Details
 
-Eine Zeile kann mehr als ihre Spalten zeigen. `detailView` legt fest, wo:
+Ab 7.9.0 kann eine Zeile mehr als ihre Spalten zeigen. `detailView` legt fest, wo:
 
-- `row`: jede Zeile erhält am Ende ein Info-Symbol, und ein Klick darauf öffnet die Details der Zeile unter ihr.
+- `row`: Jede Zeile erhält am Ende ein Info-Symbol, und ein Klick darauf öffnet die Details der Zeile unter ihr.
 - `split`: die Zeilen links, die Details der zuletzt angeklickten Zeile rechts. Für ein `sticky` Enum; eine Dropdown-Liste zeigt sie wie bei `row`.
 
 Ohne Weiteres sind die Details die Zeile auf der Seite liegend: jede Spalte mit ihrem Wert. Eine Spalte mit einer Liste von Objekten wird als kleine Tabelle gezeigt, so zeigt eine Gruppe ihre Jobs. `detailColumns` wählt und ordnet die Spalten.
@@ -206,7 +206,7 @@ Ohne Weiteres sind die Details die Zeile auf der Seite liegend: jede Spalte mit 
 
 Die Werte der Zeile werden kodiert und das Ergebnis bereinigt: Daten werden nie zu HTML, und die Vorlage behält nur, was sicher ist, keine Skripte und keine Event-Handler.
 
-Bäume und Details passen zusammen: mit `childrenColumn` und `detailView` hat jede Zeile auf jeder Ebene ihre Details.
+Bäume und Details passen zusammen: Mit `childrenColumn` und `detailView` hat jede Zeile auf jeder Ebene ihre Details.
 
 ---
 
@@ -222,7 +222,7 @@ Beispiele für `enum`-Felder, in YAML:
 
 ### {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}Die Felddefinition, in YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The field definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

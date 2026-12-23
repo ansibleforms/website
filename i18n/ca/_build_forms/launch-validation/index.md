@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Validació del llançament
-nav_order: 4
+title: "Validació del llançament"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
+translated_from: d7ac3699d6289f1f993fcd451726ec9b7a726845
 ---
 
 # Validació del llançament
@@ -50,6 +50,8 @@ La manera com es valida un llançament depèn de per on arriba i del mode de val
 | **Navegador** o **API REST**, validació del llançament `enforce` | al servidor, es rebutja si no és vàlid | **construïdes pel servidor** |
 
 El navegador, el servidor MCP i la validació del llançament fan servir el mateix codi per a les regles (el motor de formularis compartit): les mateixes regles, en el mateix ordre i amb els mateixos missatges. Un error que mostra el navegador, el servidor el rebutja amb el mateix text.
+
+Els llançaments de l'assistent de xat es comproven igual que els del servidor MCP. Una [programació](../jobs/schedules.html) executa les extravars que té desades, sense aquesta comprovació; una tasca planificada des d'un formulari per executar-se una vegada es comprova quan s'executa.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Sous-formulaire
-parent: "Types de formulaire"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Sous-formulaires"
+parent: "Fichiers de formulaire"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Sous-formulaire
@@ -41,7 +41,7 @@ Un sous-formulaire est un fragment de formulaire réutilisable. Il n'apparaît p
 
 ## Propriétés
 
-Les sous-formulaires n'ont **aucune propriété propre à leur type**. Ils n'utilisent que les [propriétés communes des formulaires](common.html) : `name`, `description`, `help`, `type` et `fields`.
+Les sous-formulaires n'ont **aucune propriété propre à leur type**. Ils n'utilisent que les [propriétés communes des formulaires](common.html) : `name`, `description`, `appVersion` (depuis la 7.9.0), `help`, `type` et `fields`.
 
 Quand un sous-formulaire sert de page d'assistant, sa `description` et son `help` fournissent les valeurs par défaut du `title` et du `help` de l'étape. Il peut aussi définir `showHelp` pour déplier cette aide au chargement de la page.
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Risposte ed errori
-parent: API REST
+title: "Risposte ed errori"
+parent: "API REST"
 nav_order: 3
-translated_from: 70457075ade5df9fce61c3eceb61374057042d92
+translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
 ---
 
 # Risposte ed errori
@@ -48,12 +48,14 @@ Il codice di stato dice cosa è andato storto:
 | `401` | Il token manca, è sbagliato o è scaduto: accedi o rinnovalo |
 | `403` | I ruoli dell'utente non consentono la chiamata (compreso approvare un proprio job, a meno che la sua approvazione non imposti `allowSelf: true` o tu sia un admin), o l'account deve prima fare qualcosa (vedi sotto) |
 | `404` | L'oggetto non esiste |
-| `409` | La richiesta è incompleta (un avvio senza dati), o l'oggetto non è in uno stato che consente l'azione |
+| `409` | La richiesta è incompleta (un avvio senza dati), il nome è già in uso, o l'oggetto non è in uno stato che consente l'azione |
 | `422` | La [validazione all'avvio](../launch-validation/) ha rifiutato i valori del modulo; `details` elenca il perché |
 | `429` | Troppe richieste agli endpoint di login e dei token, o troppi login falliti (vedi [Autenticazione](authentication.html)) |
 | `500` | Il server ha avuto un errore; il log del server riporta il motivo |
 
-Per un job, un `409` significa che è nello stato sbagliato per l'azione: interrompere un job che non è in esecuzione (o di cui è già stata chiesta l'interruzione), rilanciare un job ancora in esecuzione, o approvare o rifiutare un job che non attende più un'approvazione.
+Per un job, un `409` significa che è nello stato sbagliato per l'azione: interrompere un job che non è in esecuzione (o di cui è già stata chiesta l'interruzione), rilanciare un job ancora in esecuzione, approvare o rifiutare un job che non attende più un'approvazione, o votare due volte sulla stessa.
+
+Un avvio che fallisce per un motivo diverso dai suoi valori, come un modulo che non esiste o che i tuoi ruoli non aprono, risponde `500` con il motivo in `details`.
 
 ---
 

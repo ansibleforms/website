@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Sottomodulo
-parent: "Tipi di modulo"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Sottomoduli"
+parent: "File dei moduli"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Sottomodulo
@@ -41,7 +41,7 @@ Un sottomodulo è un frammento di modulo riutilizzabile. Non compare nella vista
 
 ## Proprietà
 
-I sottomoduli **non hanno proprietà specifiche del tipo**. Usano solo le [proprietà comuni dei moduli](common.html): `name`, `description`, `help`, `type` e `fields`.
+I sottomoduli **non hanno proprietà specifiche del tipo**. Usano solo le [proprietà comuni dei moduli](common.html): `name`, `description`, `appVersion` (dalla 7.9.0), `help`, `type` e `fields`.
 
 Quando un sottomodulo fa da pagina di un wizard, `description` e `help` forniscono i valori predefiniti per `title` e `help` del passo. Può anche impostare `showHelp` per espandere quell'aiuto al caricamento della pagina.
 

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Resolució de problemes
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "Resolució de problemes"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # Resolució de problemes
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **Per què passa**
 
-Falta l'esquema `AnsibleForms` o està incomplet. Una base de dades *buida* s'aprovisiona automàticament en iniciar-se, tret que [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) sigui `0`. Si això falla, per exemple perquè l'usuari de la base de dades no pot crear un esquema, el registre diu `Failed to create the schema automatically : <reason>`. Un esquema que existeix però al qual falten taules (`Table '<name>' is not present`) mai es torna a crear automàticament, perquè crear l'esquema primer elimina totes les taules. Aleshores la pàgina de base de dades diu *It appears that you have an unuseable schema*.
+Falta l'esquema `AnsibleForms` o està incomplet. Una base de dades *buida* s'aprovisiona automàticament en arrencar, tret que [`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) sigui `0`. Si això falla, per exemple perquè l'usuari de la base de dades no pot crear un esquema, el registre diu `Failed to create the schema automatically: <reason>`. Un esquema que existeix però al qual falten taules (`Table '<name>' is not present`) mai es torna a crear automàticament, perquè crear l'esquema primer elimina totes les taules. Aleshores la pàgina de base de dades diu *It appears that you have an unusable schema*.
 
 **Com corregir-ho**
 
@@ -132,7 +132,7 @@ El fitxer de [`CONFIG_SEED_PATH`](customization/configuration.html#env_CONFIG_SE
 
 **Com corregir-ho**
 
-Corregeix el que indica `<reason>` i torna a iniciar. Consulta [Recàrrega i inici](seed/reloading.html) per veure com s'aplica el seed, i [Exemple](seed/example.html) per a un fitxer vàlid.
+Corregeix el que indica `<reason>` i torna a iniciar. Consulta [Recàrrega i arrencada](seed/reloading.html) per veure com s'aplica el seed, i [Exemple](seed/example.html) per a un fitxer vàlid.
 
 ---
 
@@ -181,13 +181,13 @@ La configuració base (els rols, les categories i les constants) no s'ha pogut l
 | `Error parsing the base config, it's not valid yaml. : <error>` | Un error de sintaxi YAML |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | Un fitxer buit, o un amb només comentaris |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | El mateix rol està definit dues vegades |
-| `There is no config.yaml nor could one be created from template.` | Falta el fitxer de configuració base i la seva carpeta no té permisos d'escriptura |
+| `The roles and the categories of a new install could not be written.` | Una instal·lació nova no pot escriure els seus fitxers, perquè la carpeta no té permisos d'escriptura |
 | `There is no forms directory nor could there be one created from template.` | Falta la carpeta de formularis i no es pot crear |
 | Qualsevol altra línia | La configuració incompleix l'esquema, per exemple un rol sense `groups` |
 
 **Com corregir-ho**
 
-Corregeix el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**, o a la seva carpeta local ([`ROLES_PATH`](customization/#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH)) quan cap repositori no la conté, o el fitxer que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsolet des de 7.11.0) per al que encara hi ha. Quan falten fitxers, fes que [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apuntin a una ubicació persistent amb permisos d'escriptura. Consulta [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html) per a l'estructura.
+Corregeix el fitxer que dona la clau al repositori amb el tipus d'ús **Rols**, **Categories** o **Constants**, o a la seva carpeta local ([`ROLES_PATH`](customization/paths.html#env_ROLES_PATH), [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH), [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH)) quan cap repositori no la conté, o el fitxer que indica [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) (obsolet des de la 7.11.0) per al que encara hi ha. Quan no s'han pogut escriure fitxers o carpetes, fes que aquests camins i [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) apuntin a una ubicació persistent amb permisos d'escriptura. Consulta [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html) per a l'estructura.
 
 ---
 
@@ -215,7 +215,7 @@ Existeix un fitxer de formulari, però un usuari no veu el formulari al tauler.
 
 **Per què passa**
 
-Un usuari només veu un formulari quan un dels `roles` del formulari és un dels rols de l'usuari; els administradors veuen tots els formularis. Tots els usuaris tenen el rol `default`, així que un formulari amb `roles: [default]` és visible per a tothom. Els rols d'un usuari vénen dels grups i els usuaris que llista cada [rol](repositories/roles.html). Un formulari sense `categories` apareix a **Default**, així que no surt a les altres categories, tot i que continua llistat a **Tots els formularis**. Finalment, un formulari que no supera la validació s'omet. Aleshores el tauler mostra un botó **Aquesta configuració té Avisos o errors**, que obre missatges com ara:
+Un usuari només veu un formulari quan un dels `roles` del formulari és un dels rols de l'usuari; els admins veuen tots els formularis. Tots els usuaris tenen el rol `default`, així que un formulari amb `roles: [default]` és visible per a tothom. Els rols d'un usuari venen dels grups i els usuaris que llista cada [rol](repositories/roles.html). Un formulari sense `categories` apareix a **Default**, així que no surt a les altres categories, tot i que continua llistat a **Tots els formularis**. Finalment, un formulari que no supera la validació s'omet. Aleshores el tauler mostra un botó **Aquesta configuració té Avisos o errors**, que obre missatges com ara:
 
 ```
 Failed to validate form '<name>'.
@@ -243,20 +243,20 @@ Failed to save forms
 
 **Per què passa**
 
-El dissenyador valida cada formulari amb l'esquema abans d'escriure res. Cada línia de `<messages>` indica el formulari i el camp que incompleixen una regla. Les opcions eliminades a la 7.0.0 tenen un missatge propi, per exemple `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
+El dissenyador valida cada formulari amb l'esquema abans d'escriure res. Cada línia de `<messages>` indica el formulari i el camp que incompleixen una regla. Les opcions eliminades a la 7.0.0 tenen un missatge propi, per exemple `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform`.
 
 **Com corregir-ho**
 
-Corregeix els camps que indiquen els missatges. Per a les opcions que la 7.0.0 ha eliminat, segueix [Actualitzar a la 7.x](upgrade-7.html). Per validar els fitxers de formulari abans que arribin a AnsibleForms, consulta [Validació a VS Code per als fitxers de formulari](faq.html#vs-code-validation-for-form-files) a les PMF.
+Corregeix els camps que indiquen els missatges. Per a les opcions que la 7.0.0 ha eliminat, segueix [Actualitzar a la 7.x](upgrade-7.html). Per validar els fitxers de formulari abans que arribin a AnsibleForms, consulta [Validació a VS Code dels fitxers de formulari](faq.html#vs-code-validation-for-form-files) a les PMF.
 
 ---
 
 ## The editor is read-only
 
-El dissenyador mostra **Bloquejat per** amb el nom d'un altre usuari, i desar falla amb:
+El dissenyador mostra **Bloquejat per** un altre usuari, i desar falla amb:
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **Per què passa**
@@ -265,7 +265,7 @@ Només una persona alhora pot editar els formularis. El bloqueig es pren quan al
 
 **Com corregir-ho**
 
-Demana a `<username>` que aturi el dissenyador. Si no és possible, fes servir **Force Unlock** al dissenyador. Qui té el bloqueig perd els canvis que no hagi desat.
+Demana a `<username>` que desactivi **Inicia el dissenyador**. Si no és possible, un admin pot prémer **Alliberar** al dissenyador. Qui té el bloqueig perd els canvis que no hagi desat.
 
 ---
 
@@ -430,7 +430,7 @@ Una tasca d'Ansible acaba com a fallida, i la darrera línia de la seva sortida 
 
 **Per què passa**
 
-`ansible-playbook` ha sortit amb un codi diferent de zero. Les línies de sobre contenen l'error del mateix Ansible: no s'ha pogut trobar el playbook, un host no era accessible, una tasca ha fallat o l'inventari és incorrecte. El playbook es busca al repositori amb **Utilitzar per als playbooks ?** activat, o a [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); la línia del registre `Running from directory: <path>` mostra la carpeta que s'ha fet servir.
+`ansible-playbook` ha sortit amb un codi diferent de zero. Les línies de sobre contenen l'error del mateix Ansible: no s'ha pogut trobar el playbook, un host no era accessible, una task ha fallat o l'inventari és incorrecte. El playbook es busca als repositoris amb el tipus d'ús **Playbooks**, o a [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH); la línia del registre `Running from directory: <path>` mostra la carpeta que s'ha fet servir.
 
 **Com corregir-ho**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Per què passa**
 
-Una tasca pertany al runner o al node que l'executa o la segueix: un playbook al seu runner, qualsevol altra tasca (una tasca d'AWX, els passos d'un formulari de diversos passos) al node del controlador que la va iniciar. Quan un node es reinicia, acaba les seves pròpies tasques no acabades. Quan desapareix, un pod substituït per exemple, el worker acaba les seves tasques un cop fa dos minuts que no respon. El [runner d'AnsibleForms](rte/runner/) executa cada tasca en un contenidor propi, que continua sense ell: un cop reiniciat, troba el contenidor i continua llegint, i només acaba com a abandonada una tasca el contenidor de la qual ha desaparegut. El [runner de Node](rte/run.html) executa els seus playbooks dins del seu propi contenidor, així que acaben amb ell. Un runner en un mode de socket que torna sense una tasca que estava executant, un contenidor nou sense el seu spool per exemple, fa que aquesta tasca acabi com a abandonada. Un runner de Node que s'atura espera primer [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) els seus playbooks. Cada hora, les tasques que fa més d'un dia que s'executen també es marquen com a abandonades.
+Una tasca pertany al runner o al node que l'executa o la segueix: un playbook al seu runner, qualsevol altra tasca (una tasca d'AWX, els passos d'un formulari multipas) al node del controlador que la va iniciar. Quan un node es reinicia, acaba les seves pròpies tasques inacabades. Quan desapareix, un pod substituït per exemple, el worker acaba les seves tasques un cop fa dos minuts que no respon. El [runner d'AnsibleForms](rte/runner/) executa cada tasca en un contenidor propi, que continua sense ell: un cop reiniciat, troba el contenidor i continua llegint, i només acaba com a abandonada una tasca el contenidor de la qual ha desaparegut. El [runner de Node](rte/run.html) executa els seus playbooks dins del seu propi contenidor, així que acaben amb ell. Un runner en un mode de socket que torna sense una tasca que estava executant, un contenidor nou sense el seu spool per exemple, fa que aquesta tasca acabi com a abandonada. Un runner de Node que s'atura espera primer [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) els seus playbooks. Cada hora també es marquen com a abandonades les tasques que cap runner executa, iniciades fa més d'un dia i sense sortida des de fa un dia.
 
 Des de la 7.3.0 una tasca a AWX, AAP o Ascender continua al seu runner: just després que un reinici l'abandoni, un node la torna a seguir, si s'ha iniciat en les darreres 24 hores, i acaba amb el que realment hi ha passat. Aleshores el registre diu `Following <n> abandoned job(s) again on their runner`.
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Per què passa**
 
-El servidor ha comprovat els valors dels camps amb les regles del formulari i ha trobat camps que falten o que no són vàlids; la resposta els llista a `details`. També es rebutja un llançament sense `rawFormData`. Un formulari que encara no es pot comprovar, com ara un assistent, es rebutja amb `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>`.
+El servidor ha comprovat els valors dels camps amb les regles del formulari i ha trobat camps que falten o que no són vàlids; la resposta els llista a `details`. També es rebutja un llançament sense `rawFormData`. Un formulari que encara no es pot comprovar, com ara un assistent, es rebutja amb `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
 
 Des de la 7.6.0 el missatge del formulari nomena els camps per les seves etiquetes, els que cal emplenar i aquells els valors dels quals encara s'estan carregant: *Les dades del formulari no són vàlides. Per omplir: Owner. Encara carregant: Disks.*
 
@@ -569,7 +569,7 @@ Un repositori mostra un estat fallit, i la seva sortida conté l'error de git, o
 
 **Per què passa**
 
-Git no ha pogut arribar al remot o autenticar-s'hi. Per als URL SSH (`git@host:path`), el remot ha d'acceptar la clau pública d'AnsibleForms; per a HTTPS, el nom d'usuari i el token han de ser vàlids. També es rebutja un pull quan l'arbre de treball té canvis, amb `Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git no ha pogut arribar al remot o autenticar-s'hi. Per als URL SSH (`git@host:path`), el remot ha d'acceptar la clau pública d'AnsibleForms; per a HTTPS, el nom d'usuari i el token han de ser vàlids. També es rebutja un pull quan la còpia de treball té canvis, amb `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`.
 
 **Com corregir-ho**
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **Per què passa**
 
-Un repositori amb **Utilitzar per als formularis ?** activat encara no té arbre de treball, perquè el clonatge no s'ha executat o ha fallat.
+Un repositori amb el tipus d'ús **Formularis** encara no té còpia de treball, perquè el clonatge no s'ha executat o ha fallat.
 
 **Com corregir-ho**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **Per què passa**
 
-L'ordre de bolcat, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), no està instal·lada, no s'ha pogut connectar, o ha generat un fitxer buit. Una base de dades gran també pot trigar més de [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), una hora per defecte. Una còpia de seguretat fallida no deixa cap carpeta; el registre diu `Backup failed, removing the incomplete folder '<folder>' : <reason>`.
+L'ordre de bolcat, [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND), no està instal·lada, no s'ha pogut connectar, o ha generat un fitxer buit. Una base de dades gran també pot trigar més de [`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS), una hora per defecte. Una còpia de seguretat fallida no deixa cap carpeta; el registre diu `Backup failed, removing the incomplete folder '<folder>': <reason>`.
 
 **Com corregir-ho**
 

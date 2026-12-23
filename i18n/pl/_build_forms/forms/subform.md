@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Podformularz
-parent: "Typy formularzy"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Podformularze"
+parent: "Pliki formularzy"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Podformularz
@@ -41,7 +41,7 @@ Podformularz to fragment formularza wielokrotnego użytku. Nie pojawia się w wi
 
 ## Właściwości
 
-Podformularze **nie mają właściwości specyficznych dla typu**. Używają tylko [wspólnych właściwości formularzy](common.html): `name`, `description`, `help`, `type` i `fields`.
+Podformularze **nie mają właściwości specyficznych dla typu**. Używają tylko [wspólnych właściwości formularzy](common.html): `name`, `description`, `appVersion` (od wersji 7.9.0), `help`, `type` i `fields`.
 
 Gdy podformularz służy jako strona kreatora, jego `description` i `help` dostarczają wartości domyślnych dla `title` i `help` kroku. Może też ustawić `showHelp`, aby ta pomoc była rozwinięta po załadowaniu strony.
 

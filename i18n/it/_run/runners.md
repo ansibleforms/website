@@ -1,17 +1,17 @@
 ---
 layout: default
-title: Runner
+title: "Collegare un runner"
 nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
+translated_from: a00624bcf872fb00e4bf315ca3f8c91b944a3e54
 ---
 
 # Runner
 {: .no_toc }
 
-Dove girano i job: il runner di AnsibleForms, AWX, AAP, Ascender e altri
+Dove girano i job: il runner AnsibleForms, AWX, AAP, Ascender e altri
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -24,6 +24,8 @@ Per gli amministratori: aggiungi i runner su cui girano i tuoi job, scegli il pr
 ---
 
 ## In questa sezione
+
+Ogni passo ha una pagina dedicata:
 
 | Pagina | Cosa tratta |
 |---|---|
@@ -40,10 +42,14 @@ Dalla versione 7 l'app non esegue nulla da sola: ogni job gira su un **runner**,
 | Tipo di modulo | Gira su un runner di tipo | Cosa gira |
 |---|---|---|
 | `ansible` | AnsibleForms | Un playbook, in un container di un ambiente di esecuzione |
-| `awx`, `aap`, `ascender` | AWX (le varianti AWX, AAP e Ascender) | Un job template o un workflow template |
+| `awx` | AWX, in qualsiasi variante | Un job template o un workflow template |
+| `aap` | AWX, in qualsiasi variante | Un job template o un workflow template |
+| `ascender` | AWX, in qualsiasi variante | Un job template o un workflow template |
 | `semaphore` | Semaphore | Un template di Semaphore UI |
 | `rundeck` | Rundeck | Un job di Rundeck |
 | `jenkins` | Jenkins | Un job di Jenkins |
+
+AWX, AAP e Ascender sono varianti di un solo tipo di runner, con un unico runner predefinito fra tutte: un modulo `aap` che non nomina nessun runner gira su quel predefinito, qualunque sia la sua variante.
 
 Un modulo `workflow` o `subform` non ha un runner proprio: ogni nodo di un [workflow](workflows/) sceglie il suo. Un nodo con un `runner:` gira su quel runner (quello di AnsibleForms, o un template o un job su AWX, Semaphore, Rundeck o Jenkins), ogni altro sul runner AnsibleForms predefinito, quindi i nodi di uno stesso job possono girare su runner diversi. Il modulo `multistep`, deprecato dalla 7 e sostituito dai workflow, funziona allo stesso modo: ognuno dei suoi passaggi gira sul runner richiesto dal proprio tipo.
 
@@ -53,3 +59,4 @@ Un modulo sceglie il suo runner in uno di due modi:
 - **Come predefinito**: un modulo che non indica nessun runner gira sul runner predefinito del suo tipo. Senza, il job fallisce con un messaggio che dice quale tipo di runner aggiungere.
 
 Un runner disattivato in **Connessioni > Runner** non riceve nessun job, né per nome né come predefinito: il job fallisce e dice di attivarlo o di indicare un altro runner (vedi [Predefinito e Abilitato](runners/list.html#default-and-enabled)).
+

@@ -1,11 +1,11 @@
 ---
 layout: default
-title: チャットアシスタント
-nav_order: 1
+title: "チャットアシスタント"
+nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
+translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
 ---
 
 # チャットアシスタント

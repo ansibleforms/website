@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Subform
-parent: "Tipos de formulario"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Subformularios"
+parent: "Archivos de formulario"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Subform
@@ -41,7 +41,7 @@ Un subformulario es un fragmento de formulario reutilizable. No aparece en la vi
 
 ## Propiedades
 
-Los subformularios **no tienen propiedades específicas de tipo**. Solo usan las [propiedades comunes de los formularios](common.html): `name`, `description`, `help`, `type` y `fields`.
+Los subformularios **no tienen propiedades específicas de tipo**. Solo usan las [propiedades comunes de los formularios](common.html): `name`, `description`, `appVersion` (desde la 7.9.0), `help`, `type` y `fields`.
 
 Cuando un subformulario sirve como página de un asistente, su `description` y su `help` dan los valores predeterminados del `title` y el `help` del paso. También puede definir `showHelp` para desplegar esa ayuda al cargar la página.
 

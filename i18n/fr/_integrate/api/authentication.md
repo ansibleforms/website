@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Authentification
-parent: API REST
+title: "Authentification"
+parent: "API REST"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # Authentification
@@ -56,7 +56,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-La réponse contient une nouvelle paire, sous la même forme que la connexion. Un jeton de rafraîchissement ne sert qu'une fois : gardez le nouveau pour le prochain rafraîchissement.
+La réponse contient une nouvelle paire, de la même forme que celle de la connexion. Un jeton de rafraîchissement ne sert qu'une fois : gardez le nouveau pour le rafraîchissement suivant. Depuis la 7.2.0, un second rafraîchissement avec le même jeton juste après le premier, par un script lancé deux fois en même temps, répond `409` avec le code `refresh_token_replaced` : utilisez la paire que l'autre a obtenue.
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }

@@ -2,7 +2,7 @@
 layout: default
 title: jq queries
 parent: Expressions
-nav_order: 6
+nav_order: 7
 ---
 
 # jq queries
@@ -37,7 +37,7 @@ From 7.3.0 a jq filter runs at most [`JQ_TIMEOUT_SECONDS`](../customization/secu
 
 ## Built-in JQ Functions
 
-All data-fetching functions accept a JSON query (jq), a language to manipulate data objects and arrays.  
+The REST, file, credential, database query and SSH functions accept a JSON query (jq), to reshape objects and arrays.  
 When manipulating data, you may need to convert bytes to KB, MB or GB, or to round numbers.  
 For this purpose, AnsibleForms includes a few custom jq functions:
 
@@ -54,3 +54,5 @@ fn.fnRestBasic('get','https://youruri','','CREDS',
   '[.records[] | {"Available Capacity":.storage_capacity.available | fn2GB | fnRound }]')
 // note you need to pipe into the functions
 ```
+
+You can add jq functions of your own too, see [Your own functions](remote.html#your-own-functions). The field property `jq` reshapes the result of a `query` only: on a field with an `expression`, pass the jq to the function instead.

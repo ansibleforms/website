@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Tipi di modulo"
-nav_order: 3
+title: "File dei moduli"
+nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: af235b9cb41642b54020d771bd906f371d3b2ddf
+translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 ---
 
-# Tipi di modulo
+# File dei moduli
 {: .no_toc }
 
 Definire i moduli che i tuoi utenti compilano
@@ -72,12 +72,14 @@ Un nome di modulo può essere definito più volte se ogni copia è per altre ver
 # prima : le versioni precedenti alla 7.9 caricano questa copia e saltano l'altra
 - name: Create VM
   type: ansible
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 # 7.9 e successive : questa copia
 - name: Create VM
   type: ansible
   appVersion: ">=7.9"
+  roles: [default]
   playbook: create_vm.yaml
   fields: []
 ```
@@ -94,7 +96,7 @@ Il tipo di un modulo decide il tipo di [runner](../runners.html) su cui gira il 
 
 - `runner: <name>` sul modulo sceglie per nome un runner di quel tipo; senza, il job gira sul runner predefinito del tipo.
 - Un runner disattivato in **Connessioni > Runner** fa fallire il job, che il modulo lo nomini o che sia quello predefinito. Il job non ripiega mai su un altro runner.
-- Quando uno dei [ruoli](../repositories/roles.html#role-fields) dell'utente elenca `runners`, il job può girare solo su un runner elencato da un ruolo del genere, altrimenti viene rifiutato. I ruoli senza l'elenco non lo limitano, e un amministratore non è mai limitato.
+- Quando uno dei [ruoli](../repositories/roles/fields.html) dell'utente elenca `runners`, il job può girare solo su un runner elencato da un ruolo del genere, altrimenti viene rifiutato. I ruoli senza l'elenco non lo limitano, e un amministratore non è mai limitato.
 
 ---
 
@@ -104,14 +106,10 @@ Le pagine seguenti descrivono in dettaglio le proprietà dei moduli:
 
 | Pagina | Cosa tratta |
 |---|---|
-| [Proprietà comuni](common.html) | Proprietà valide per tutti i tipi di modulo (`name`, `description`, `help`, `type`, `fields`) |
-| [Moduli Ansible](ansible.html) | Proprietà specifiche di `type: ansible` |
-| [Moduli AWX](awx.html) | Proprietà specifiche di `type: awx` |
-| [Moduli Semaphore](semaphore.html) | Proprietà specifiche di `type: semaphore`, che esegue un template di Semaphore |
-| [Moduli Rundeck](rundeck.html) | Proprietà specifiche di `type: rundeck`, che esegue un job Rundeck |
-| [Moduli Jenkins](jenkins.html) | Proprietà specifiche di `type: jenkins`, che esegue la build di un job Jenkins |
-| [Moduli multistep](multistep.html) | Proprietà specifiche di `type: multistep`, deprecato a favore di `workflow` |
-| [Moduli workflow](workflow.html) | Proprietà specifiche di `type: workflow`, che esegue un [workflow](../workflows/) |
+| [Tipi di modulo](../form-types.html) | Le proprietà di ogni tipo di modulo, dai playbook Ansible ai workflow |
+| [Proprietà comuni](common.html) | Proprietà valide per tutti i tipi di modulo (`name`, `description`, `appVersion`, `help`, `type`, `fields`) |
+| [Categorie](../repositories/categories.html) | Raggruppare i moduli nella pagina Moduli |
+| [Costanti](../repositories/constants.html) | Valori che ogni modulo può riutilizzare |
 | [Wizard](wizard.html) | Suddividere l'input di un modulo su più pagine (funziona sopra qualsiasi tipo di modulo eseguibile) |
 | [Sottomodulo](subform.html) | I sottomoduli usano solo le proprietà comuni |
 | [Punti di approvazione](approval.html) | Mettere in pausa un job finché non viene approvato (`approval`) |

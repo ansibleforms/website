@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Runner AnsibleForms
+title: "Runner AnsibleForms"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # Il runner AnsibleForms
 {: .no_toc }
 
-Il runner proprio di AnsibleForms, in Go: ogni job in un container proprio
+Il runner di playbook e workflow: ogni job in un container proprio
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ Il runner proprio di AnsibleForms, in Go: ogni job in un container proprio
 
 ---
 
-Per gli amministratori: cos'è il runner proprio di AnsibleForms, dove gira, e cosa può toccare.
+Per gli amministratori: cos'è il runner AnsibleForms, dove gira, e cosa può toccare.
 
 | Pagina | Cosa tratta |
 |---|---|
@@ -37,7 +37,7 @@ Per gli amministratori: cos'è il runner proprio di AnsibleForms, dove gira, e c
 
 ## Cos'è
 
-AnsibleForms non esegue nessun playbook nel container del controller: il job di un modulo `ansible` o di un workflow va a un [runner](../../runners.html) di tipo AnsibleForms. Quel runner è il Runner, un prodotto a sé, [ansibleforms/runner](https://github.com/ansibleforms/runner), scritto in Go. Si unisce al controller ed esegue i playbook e i workflow che il controller gli affida, ognuno in un container nuovo e proprio, su Docker, Podman o Kubernetes, rimosso alla fine del job. Il container esegue l'immagine di un [ambiente di esecuzione](../../runtime-environments.html).
+AnsibleForms non esegue nessun playbook nel container del controller: il job di un modulo `ansible` o di un workflow va a un [runner](../../runners.html) di tipo AnsibleForms. Quel runner è un prodotto a sé, [ansibleforms/runner](https://github.com/ansibleforms/runner). Si unisce al controller ed esegue i playbook e i workflow che il controller gli affida, ognuno in un container nuovo e proprio, su Docker, Podman o Kubernetes, rimosso alla fine del job. Il container esegue l'immagine di un [ambiente di esecuzione](../../runtime-environments.html).
 
 Parla con il controller tramite un unico WebSocket e non contiene credenziali del database ([`RTE_MODE`](settings.html#the-controller) `outbound` o `inbound`, vedi [Modalità](../modes.html)). La modalità database deprecata resta sul [runner Node](../run.html) fino alla 8.0: un runner ancora in modalità database passa prima a una modalità socket, come mostra [Database (deprecata)](../modes.html#database-deprecated).
 
@@ -67,13 +67,13 @@ Il controller affida ogni job a uno dei suoi runner, con i file del playbook e l
 3. **L'output** : l'output, gli eventi e la fine del job tornano come righe numerate, che il runner legge come log del container e invia al controller, con i segreti mascherati
 4. **La fine** : il container viene rimosso alla fine del job. Un'interruzione ferma il container
 
-Nulla è condiviso in rete o su disco tra il runner e i suoi job. Un runner riavviato ritrova i container dei suoi job e riprende a leggere da dove si era fermato, e ciò che il controller non aveva ancora salvato viene inviato di nuovo dopo una riconnessione.
+Nulla è condiviso in rete o su disco tra il runner e i suoi job. Un runner riavviato con lo stesso nome host ritrova i container dei suoi job e riprende a leggere da dove si era fermato (vedi [Quando un runner si ferma o muore](../several.html#when-a-runner-stops-or-dies)), e ciò che il controller non aveva ancora salvato viene inviato di nuovo dopo una riconnessione.
 
 ---
 
 ## Pausa e ripresa
 
-Dal Runner 7.10.0 un job di playbook può essere messo in pausa e ripreso su Docker, Podman e Kubernetes, come sul runner Node. Una pausa lascia che il playbook finisca il task in corso e lo trattiene prima del successivo, con il processo vivo, finché una ripresa lo lascia proseguire. Il runner conserva le pause attraverso un riavvio, e un playbook il cui container è andato perso in un riavvio riprende dal suo primo task non finito.
+Dal runner 7.10.0 un job di playbook può essere messo in pausa e ripreso su Docker, Podman e Kubernetes, come sul runner Node. Una pausa lascia che il playbook finisca il task in corso e lo trattiene prima del successivo, con il processo vivo, finché una ripresa lo lascia proseguire. Il runner conserva le pause attraverso un riavvio, e un playbook che ha salvato dei [checkpoint](../../jobs/pausing.html#resuming-after-a-runner-restart) e il cui container è andato perso in un riavvio viene messo in pausa: una ripresa lo riavvia dal suo primo task non finito.
 
 Una pausa non raggiunge ogni job:
 
@@ -101,7 +101,7 @@ Due impostazioni danno forma a un runner: come incontra il controller, e cosa es
 
 Senza `RTE_ENGINE` sceglie `kubernetes` quando gira in un pod, altrimenti `docker`.
 
-Un runner chiede di unirsi e attende l'approvazione di un admin, oppure un [join token](../../runners/list.html#join-tokens) lo approva subito (vedi [Chiedere di unirsi](../../runners/list.html#asking-to-join)).
+Un runner chiede di unirsi e attende l'approvazione di un admin, oppure un [token di adesione](../../runners/list.html#join-tokens) lo approva subito (vedi [Chiedere di unirsi](../../runners/list.html#asking-to-join)).
 
 ---
 
@@ -129,7 +129,7 @@ Tratta il suo container, il socket del motore che detiene, le sue immagini e il 
 
 Per il controller entrambi sono runner di tipo AnsibleForms, e un controller può averne alcuni di ciascuno.
 
-| | Runner Node | Runner |
+|  | Runner Node | Runner AnsibleForms |
 |---|---|---|
 | Scritto in | Node.js, il controller con `AF_ROLE=rte` | Go, un unico binario statico |
 | Modalità | `outbound`, `inbound` e `database` (deprecata) | `outbound` e `inbound` |

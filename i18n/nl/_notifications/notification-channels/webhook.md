@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Webhook
-parent: Meldingskanalen
-nav_order: 4
-translated_from: b00fd3b81133303efff2893d1de2b8b9b2c6e210
+title: "Webhook"
+parent: "Kanalen"
+nav_order: 6
+translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
 ---
 
 # Webhook
@@ -30,6 +30,8 @@ Onder **Verbindingen > Meldingen**, **Meldingskanaal toevoegen**, geef je het ee
 - **Referenties**: het **Bearer-token**, een **api**-referentie uit [Verbindingen > Referenties](../credentials.html) waarvan het wachtwoord wordt verstuurd als `Authorization: Bearer <password>`. Laat het leeg als het endpoint geen token nodig heeft.
 - **Endpoint**: de **Url** waarheen het verzoek gaat, de **Methode**, standaard `POST` of `PUT`, en **Het TLS-certificaat controleren**, standaard aan. Zet de controle alleen uit voor een endpoint met een zelfondertekend certificaat.
 - **Inhoud**: extra **Headers** als JSON-object, zoals `{ "X-Source": "ansibleforms" }`, en de **Inhoud**, de JSON-template van de body. Laat de inhoud leeg om de standaardinhoud hieronder te versturen.
+
+Het endpoint heeft 10 seconden om met een successtatus te antwoorden; anders zegt het log waarom het mislukte, en het verzoek wordt niet opnieuw verstuurd.
 
 ---
 

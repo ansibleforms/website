@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Uwierzytelnianie
-parent: API REST
+title: "Uwierzytelnianie"
+parent: "API REST"
 nav_order: 1
-translated_from: 797926d7159802cc41687249dbd60d3797636d0a
+translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
 ---
 
 # Uwierzytelnianie
@@ -56,7 +56,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-Odpowiedź zawiera nową parę, w tej samej postaci co przy logowaniu. Token odświeżania działa raz: zachowaj nowy na następne odświeżenie.
+Odpowiedź zawiera nową parę, w tej samej postaci co przy logowaniu. Token odświeżania działa raz: zachowaj nowy na następne odświeżenie. Od wersji 7.2.0 drugie odświeżenie tym samym tokenem zaraz po pierwszym, ze skryptu działającego dwa razy jednocześnie, zwraca `409` z kodem `refresh_token_replaced`: użyj pary, którą dostało to pierwsze.
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }
@@ -86,7 +86,7 @@ Widok **Tokeny API** w profilu korzysta z tych endpointów, które działają dl
 | Wywołanie | Co robi |
 |---|---|
 | `GET /api/v2/profile/tokens` | Wyświetla listę Twoich tokenów API, z ich `sid`, `name`, datą utworzenia, wygaśnięcia i ostatniego użycia |
-| `POST /api/v2/profile/tokens` | Tworzy token z Twojej sesji; treść zawiera `expiryDays` (liczbę lub `never`) i opcjonalnie `name` |
+| `POST /api/v2/profile/tokens` | Tworzy token z twojej sesji; treść zawiera `expiryDays` (liczbę lub `never`) i opcjonalnie `name` |
 | `DELETE /api/v2/profile/tokens/{sid}` | Unieważnia jeden z Twoich tokenów |
 
 `POST` odpowiada `403`, gdy zostanie wywołany tokenem API (token nie może utworzyć kolejnego), bez `allowApiTokens` lub gdy sesja zalogowała się ponad 10 minut temu (kod `sign_in_again`): najpierw zaloguj się ponownie. Czas życia powyżej maksimum daje odpowiedź `400`.

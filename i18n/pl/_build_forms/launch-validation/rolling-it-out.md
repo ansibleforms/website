@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Wdrażanie
-parent: Weryfikacja uruchomienia
+title: "Wdrażanie"
+parent: "Weryfikacja uruchomienia"
 nav_order: 7
-translated_from: dec70193e58fa4d8bdc88b40a8655cdfec121f1c
+translated_from: ab7bcb72b1fa63867ac1a1e0c20c1128d78c8773
 ---
 
 # Wdrażanie
@@ -32,7 +32,7 @@ Przejście instancji na enforce i znane ograniczenia
 
 Weryfikacja uruchomienia nie obejmuje jeszcze wszystkiego:
 
-- **Formularzy kreatora** nie można uruchomić ponownie ze zmianami, a zadania kreatora uruchomionego przed wersją 7.0 nie można uruchomić ponownie w trybie `enforce` (nie zapisywało wartości kroków). Serwer MCP nie może uruchamiać formularzy kreatora.
+- **Zadania kreatora** uruchomione przed wersją 7.0 nie zapisywały wartości swoich kroków, więc nie można ich uruchomić ponownie przy `enforce` ani ze zmianami.
 - **Rozwiązywanie symboli zastępczych** w przeglądarce nadal używa własnej kopii kodu serwera; w rzadkich przypadkach brzegowych (`__undefined__`, cudzysłowy wewnątrz wyrażeń) oba mogą rozwiązać symbol zastępczy inaczej. `log` ujawnia takie różnice.
 - Wyrażenia **`runLocal`** działają w silniku JavaScript przeglądarki, gdy są w przeglądarce, a na serwerze w piaskownicy; ten sam kod daje ten sam wynik, z wyjątkiem sytuacji, gdy zależy od strefy czasowej lub ustawień regionalnych przeglądarki.
 

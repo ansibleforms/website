@@ -1,93 +1,57 @@
 ---
 layout: default
 title: Approvals
-parent: Your profile
-nav_order: 6
+nav_order: 5
+has_children: true
+has_toc: false
 ---
 
 # Approvals
 {: .no_toc }
 
-Hand your approvals to a user, a group or a role while you are away
+Approve or reject the jobs that wait for you, and hand your approvals on while you are away
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+For everyone who approves jobs: what waits for you, and who answers while you are away.
 
 ---
 
-## What a delegation does
+## How approvals work
 
-From 7.12.0 a delegation hands your approvals to someone else for a while, for a holiday for instance. It goes to one of three:
+A form can ask for an approval before it runs, or between two of its steps. Its job then waits until the people the form names have answered, and goes on or ends with their answer.
 
-- **A user**: that user votes for you.
-- **A group**: any member of the group votes for you.
-- **A role**: anyone with the role votes for you.
+You can answer in the app, or start from a message: from 7.12.0 a request in Slack, Microsoft Teams, Telegram or your mail has **Approve** and **Reject**. With a [Slack app](../notification-channels/slack.html#voting-from-slack) you vote in Slack itself; the others open the job in AnsibleForms, where you confirm (see [Where you can answer](approvals/answering.html#where-you-can-answer)).
 
-From its first day to its last, both included, in the app's time zone (**Settings > Appearance > Defaults**), your delegate approves or rejects for you on every approval stage that names you: by one of your roles, one of your groups or your user. See [Delegation](../forms/approval.html#delegation) on the approval page.
-
-- A group or a role is matched when the vote is cast: whoever is in it then may vote for you.
-- You count once in the stage's quorum, whoever votes for you.
-- The job's votes say who voted and for whom: `approved by john, for ldap/maria`.
-- Through a group or a role they say which one too: `approved by john (ldap/DBAs), for ldap/maria`.
-- Your delegate never votes for you on a job you launched yourself, unless the approval sets `allowSelf`.
-- Your delegate cannot hand on what you delegated, and a delegation does nothing while either of you is blocked.
-- Groups are those of the last sign-in: a directory user who never signed in has none yet.
+While you are away, a delegation lets someone else answer for you. How a form asks for an approval is on [Approval points](../forms/approval.html), for whoever builds the forms.
 
 ---
 
-## The view
+## What an approval can do
 
-From 7.12.0 **Profile > Approvals** is in two tabs, each a table with its count beside its name:
+Release 7.12.0 brought all of these. The form sets the approvers, the stages and the time limit; the rest is there for every approval:
 
-- **My delegations** (`/profile/approvals`): the delegations you gave, with **Delegated to**, the first and last day and a comment.
-- **Delegated to me** (`/profile/approvals/to-me`): the delegations that reach you, with **Delegated by**, read only.
+| What | What it means for you | Read more |
+|---|---|---|
+| **Several approvers (quorum)** | The job waits until enough different people approved, such as 2 of 3 | [Several approvers](../forms/approval.html#several-approvers) |
+| **Stages** | One group approves after another, each stage with its own approvers and quorum | [Approvers and stages](../forms/approval.html#approvers-and-stages) |
+| **Groups and users** | Approvers are named by group or by user, besides by role | [Approvers and stages](../forms/approval.html#approvers-and-stages) |
+| **Time limit** | When nobody decides in time, the job is rejected, or approved, by itself | [A time limit](../forms/approval.html#a-time-limit) |
+| **Delegation** | A user, a group or a role answers for you while you are away | [Delegating your approvals](approvals/delegating.html) |
+| **Answering from a message** | Slack, Teams, Telegram and mail carry **Approve** and **Reject** | [Where you can answer](approvals/answering.html#where-you-can-answer) |
+| **Comments and votes** | You say why, and the job shows who voted, when and for whom | [Who voted](approvals/answering.html#who-voted) |
 
-**Delegated to me** lists those given to you by name, and those that reach you through one of your groups or roles. Its **Delegated to** column shows which. Each tab has the usual search, **Columns** and **Export CSV** on the title line.
-
----
-
-## A new delegation
-
-**New delegation**, on the title line of **My delegations**, opens a dialog. Its first field, **Delegate to**, picks the kind: **User**, **Group** or **Role**. The field under it follows the choice:
-
-- **User**: `ldap/maria`. Who approves for you, as type/username; a bare name is a local user.
-- **Group**: `ldap/DBAs`. Any member of the group may approve for you.
-- **Role**: `dba`. Anyone with the role may approve for you.
-
-While you type, it suggests your own groups and roles, and every user, group and role when you may see them in Settings. A name it does not know is still accepted, such as a directory user who has not signed in yet.
-
-Then **Start** and **End**, the first and the last day, and an optional **Comment**, for instance why.
-
-- A delegation to yourself, one that ends before it starts, or one that overlaps another of yours is refused.
-- **Remove delegation**, in a row's menu, ends one.
-- A delegation kept in a repository shows a lock instead, and is changed in its files.
+Two rules make sure a second person looks: from 7.3.0 you do not approve a job you launched, and from 7.12.0 you do not approve two stages of the same job. A form can lift either one.
 
 ---
 
-## Who may delegate
+## In this section
 
-Every user may, unless one of their roles turns the `allowApprovalDelegation` role option off (see [Role options](../repositories/roles.html#role-options)). Then the view says so and offers no **New delegation**.
+Each topic has a page of its own:
 
----
-
-## Every delegation, in Settings
-
-**Settings > Access > Delegations** lists the delegations of every user, for an admin, with the icon of a user, a group or a role before each delegate. **New** and **Edit** open the same dialog, with **User** as well. A delegation can also come from a repository with the **Delegations** usage type, in a `controller_approval_delegations:` list (see [Config as code](../repositories/config-as-code.html#approval-delegations)), or from the config seed's `approval_delegations:` section:
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` is `user`, `group` or `role`, `user` when left out, and says what `delegate_to` names. Each entry is found by its user and first day.
+| Page | What it covers |
+|---|---|
+| [Answering an approval](approvals/answering.html) | Approve or reject a job in the app, in Slack, or from a message in Teams, Telegram or your mail |
+| [Delegating your approvals](approvals/delegating.html) | Let someone else approve for you while you are away |
+| [Managing delegations](approvals/managing.html) | Who may delegate, and the delegations of every user |

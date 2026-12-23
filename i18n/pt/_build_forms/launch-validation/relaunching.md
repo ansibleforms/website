@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Relançar
-parent: Validação no lançamento
+title: "Relançar"
+parent: "Validação no lançamento"
 nav_order: 6
-translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
+translated_from: 954af039f7654ae953435a2e5f03aaf4ffbce26a
 ---
 
 # Relançar
@@ -34,6 +34,8 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
   -d '{ "values": { "vm_size": "large" } }'
 ```
 
+A partir da 7.4.0, um [assistente](../forms/wizard.html) recebe as suas alterações por passo, como `{ "values": { "network": { "vlan": "120" } } }`. Um passo que foi saltado e recebe alterações deixa de estar saltado.
+
 ---
 
 ## Como cada um é verificado
@@ -47,7 +49,7 @@ O modo de validação no lançamento decide se um relançamento é repetido tal 
 
 Uma exceção com `enforce`: uma tarefa lançada por um agendamento de nível de administrador não tem valores de campos próprios, por isso relançá-la tal como foi executada repete as extravars guardadas do agendamento, para um administrador ou para um utilizador com a opção de função `allowScheduledJobs`.
 
-Um relançamento verificado (ver [Registar e impor](log-and-enforce.html)) inicia uma nova tarefa em nome de quem chama.
+Um relançamento verificado (consulte [Registar e impor](log-and-enforce.html)) inicia uma nova tarefa em nome de quem chama.
 
 A partir da 7.7.0, um relançamento [nos hosts com falha](../jobs/actions.html#relaunch-on-the-failed-hosts) ou [a partir do nó com falha](../jobs/actions.html#relaunch-from-the-failed-node) é verificado como o tipo que é, tal como correu ou com alterações. O servidor acrescenta os hosts, ou os nós a manter, depois da verificação.
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Tools
-parent: MCP-Server
+title: "Tools"
+parent: "MCP-Server"
 nav_order: 2
-translated_from: ede985c116078e770153ddcdd251d405c9df4530
+translated_from: 8fcae659af1cde4758c465a11f53328555477ece
 ---
 
 # Tools
@@ -32,10 +32,10 @@ Der MCP-Server bietet bis zu 15 Tools an. Sechs werden jedem Benutzer angeboten;
 | `list_schedules` | Die Zeitpläne, die der Benutzer sehen darf: alle mit `allowScheduledJobs`, sonst die Läufe, die er geplant hat. | `allowPlannedJobs` oder `allowScheduledJobs` |
 | `get_schedule` | Ein Zeitplan, mit seinen Extra-Variablen (geheim aussehende maskiert) und der Ausgabe seines letzten Laufs. | `allowPlannedJobs` oder `allowScheduledJobs` |
 | `delete_schedule` | Bricht einen geplanten Lauf ab oder löscht einen Zeitplan, den der Benutzer sehen darf. | `allowPlannedJobs` oder `allowScheduledJobs` |
-| `list_stored_jobs` | Die [gespeicherten Jobs](../jobs/stored-jobs.html), die der Benutzer sehen darf, ohne ihre Werte. | `allowStoredJobs` |
+| `list_stored_jobs` | Die [gespeicherten Jobs](../jobs/stored-jobs.html), die der Benutzer sehen darf, geteilte eingeschlossen, ohne ihre Werte. | `allowStoredJobs` |
 | `get_stored_job` | Ein gespeicherter Job mit seinen Werten, über `id` oder über `form` und `name` unter den eigenen des Benutzers. | `allowStoredJobs` |
 | `store_job` | Speichert Werte eines Formulars unter einem Namen, wie **Speichern** im Formular. | `allowStoredJobs` |
-| `delete_stored_job` | Löscht einen gespeicherten Job, den der Benutzer sehen darf. | `allowStoredJobs` |
+| `delete_stored_job` | Löscht einen der eigenen gespeicherten Jobs des Benutzers; mit `showSettings` den eines beliebigen Benutzers. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` und `plan_job` nehmen `verbose: true`, um den Job im ausführlichen Modus laufen zu lassen, was die Rollenoption `allowVerboseMode` braucht. Mit [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) werden die Tools, die starten, planen oder ändern (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` und `delete_stored_job`), nicht angeboten.
 
@@ -56,15 +56,25 @@ Rufen Sie `resolve_field` mit dem Formularnamen und den bisherigen Werten auf, u
 
 Für das ganze Formular listen `missing` und `invalid` auf, was noch zu beheben ist; `launch_job` lehnt es ab, bis `complete` true ist.
 
-Die Validierung ist der eigene Code des Browsers, geteilt mit der [Startvalidierung](../launch-validation). Versteckte Felder werden nicht validiert, und ein leeres optionales Feld ist gültig.
+Die Validierung ist der eigene Code des Browsers, geteilt mit der [Start-Validierung](../launch-validation). Versteckte Felder werden nicht validiert, und ein leeres optionales Feld ist gültig.
+
+### Wizard-Formulare
+
+Ab 7.4.0 lässt sich auch ein [Wizard-Formular](../forms/wizard.html) ausfüllen und starten, Schritt für Schritt, wie der Browser es durchläuft:
+
+- `get_form` listet seine `steps` der Reihe nach auf, jeden mit seinem `name`, ob er `optional` ist, seinem `when` und seinen Feldern.
+- `values` enthält die Werte pro Schritt: `{ "<step>": { "<field>": "value" } }`. Felder und Fehler kommen als `<step>.<field>` benannt zurück.
+- `skipped` lässt optionale Schritte aus: `{ "<step>": true }`. Ein nicht übersprungener Schritt muss vollständig sein.
+
+`resolve_field`, `launch_job`, `plan_job` und `store_job` nehmen beide an; `relaunch_job` nimmt die zu ändernden `values` an, pro Schritt.
 
 ---
 
 ## Zeitpläne und geplante Läufe
 
-`plan_job` nimmt dieselben `form`, `values` und `expectedPayloadHash` wie `launch_job`, mit einem `name` für den Lauf und `run_at`, einer ISO-8601-Zeit mit ihrem Offset oder `Z` (`2026-10-15T22:00:00+02:00`); eine Zeit ohne Zone wird abgelehnt. Die Werte werden jetzt aufgelöst und validiert und beim Auslösen des Laufs erneut geprüft, wie bei einem [geplanten Lauf](../jobs/schedules.html#planned-runs) im Browser. Die Antwort gibt die Laufzeit in UTC und nach der Uhr der App an.
+`plan_job` nimmt dieselben `form`, `values` und `expectedPayloadHash` wie `launch_job`, mit einem `name` für den Lauf und `run_at`, einer ISO-8601-Zeit mit ihrem Offset oder `Z` (`2026-10-15T22:00:00+02:00`); eine Zeit ohne Zone wird abgelehnt. Die Werte werden jetzt aufgelöst und validiert und beim Auslösen des Laufs erneut geprüft, wie bei einem [geplanten Lauf](../jobs/schedules/planned-runs.html) im Browser. Die Antwort gibt die Laufzeit in UTC und nach der Uhr der App an.
 
-`create_schedule` nimmt ein `form`, einen `name`, genau eine Zeitsteuerung und die `extraVars`, die der Job bekommt. Die Zeitsteuerung ist `cron` (fünf Felder, etwa `0 22 * * 1-5`), `rrule` (eine [Wiederholungsregel](../jobs/schedules.html#recurrence-rules) in einer Zeile) oder `one_time_run` (der Zeitpunkt seines einzigen Laufs, eine ISO-8601-Zeit mit Offset oder `Z`); `run_at`, sein Name vor 7.8.0, ist veraltet und wird in 8 entfernt. Ab 7.8.0 nimmt es auch das [Ende](../jobs/schedules.html#the-end-of-a-schedule) des Zeitplans: `ends` (`never`, `date` oder `count`), `end_at`, `end_count` und `end_action` (`disable` oder `remove`), oder `remove_after_run` für einen einmaligen Zeitplan. Ein solcher Zeitplan läuft als `Schedule Service`, ohne die Validierung des Formulars; um ein Formular einmal als der Benutzer auszuführen, verwenden Sie `plan_job`. Zeitplannamen sind eindeutig.
+`create_schedule` nimmt ein `form`, einen `name`, genau eine Zeitsteuerung und die `extraVars`, die der Job bekommt. Die Zeitsteuerung ist `cron` (fünf Felder, etwa `0 22 * * 1-5`), `rrule` (eine [Wiederholungsregel](../jobs/schedules/timing.html#recurrence-rules) in einer Zeile) oder `one_time_run` (der Zeitpunkt seines einzigen Laufs, eine ISO-8601-Zeit mit Offset oder `Z`); `run_at`, sein Name vor 7.8.0, ist veraltet und wird in 8 entfernt. Ab 7.8.0 nimmt es auch das [Ende](../jobs/schedules/timing.html#the-end-of-a-schedule) des Zeitplans: `ends` (`never`, `date` oder `count`), `end_at`, `end_count` und `end_action` (`disable` oder `remove`), oder `remove_after_run` für einen einmaligen Zeitplan. Ein solcher Zeitplan läuft als `Schedule Service`, ohne die Validierung des Formulars; um ein Formular einmal als der Benutzer auszuführen, verwenden Sie `plan_job`. Zeitplannamen sind eindeutig.
 
 ---
 
@@ -72,9 +82,9 @@ Die Validierung ist der eigene Code des Browsers, geteilt mit der [Startvalidier
 
 Ein gespeicherter Job sind die unter einem Namen gespeicherten Werte eines Formulars; die Tools arbeiten auf denselben gespeicherten Jobs wie der Browser.
 
-`list_stored_jobs` listet die eigenen gespeicherten Jobs des Benutzers auf, oder die aller für einen Benutzer mit `showSettings`, mit ihrem Namen, ihrer Beschreibung, ihrem Formular, ihrer Erstellung und ihrem Ablauf, und ab 7.7.0 mit ihrer letzten Verwendung (`lastUsedAt`) und ihren Tagen ohne Nutzung bis zur Entfernung. Einer, der als `usable` markiert ist (ein eigener des Benutzers, zu einem Formular, das er starten darf), lässt sich als `storedJob` (`{ "id": 7 }` oder `{ "name": "..." }` unter den eigenen des Benutzers für dieses Formular) an `resolve_field`, `launch_job` oder `plan_job` übergeben: seine Werte sind der Ausgangspunkt, und `values` werden darübergelegt. Passwortfelder werden nicht gespeichert, geben Sie sie daher in `values` an. `launch_job` und `plan_job` aus einem gespeicherten Job brauchen den `expectedPayloadHash`, den `resolve_field` dafür zurückgegeben hat, und `resolve_field` lehnt `storedJob` zusammen mit `subform` ab.
+`list_stored_jobs` listet die eigenen gespeicherten Jobs des Benutzers und ab 7.5.0 die mit ihm geteilten auf, oder die aller für einen Benutzer mit `showSettings`, mit ihrem Namen, ihrer Beschreibung, ihrem Formular, ihrer Erstellung und ihrem Ablauf, und ab 7.7.0 mit ihrer letzten Verwendung (`lastUsedAt`) und ihren Tagen ohne Nutzung bis zur Entfernung. Einer, der als `usable` markiert ist (ein eigener des Benutzers oder ein geteilter, zu einem Formular, das er starten darf), lässt sich als `storedJob` (`{ "id": 7 }` oder `{ "name": "..." }` unter den eigenen des Benutzers für dieses Formular) an `resolve_field`, `launch_job` oder `plan_job` übergeben: Seine Werte sind der Ausgangspunkt, und `values` werden darübergelegt. Passwortfelder werden nicht gespeichert, geben Sie sie daher in `values` an. `launch_job` und `plan_job` aus einem gespeicherten Job brauchen den `expectedPayloadHash`, den `resolve_field` dafür zurückgegeben hat, und `resolve_field` lehnt `storedJob` zusammen mit `subform` ab.
 
-`store_job` nimmt das `form`, einen `name`, der unter den gespeicherten Jobs des Benutzers für dieses Formular eindeutig ist, die `values` und optional eine `description`, ein `expires_at` (ISO 8601 mit seinem Offset oder `Z`) und ab 7.7.0 `unused_days` (höchstens `STORED_JOB_UNUSED_DAYS`, wenn es gesetzt ist). Seine Antwort sagt, welche Passwortfelder weggelassen wurden. Ein `launch_job` oder `plan_job` mit einem gespeicherten Job zählt als [Verwendung](../jobs/stored-jobs.html#last-used-and-runs) davon.
+`store_job` nimmt das `form`, einen `name`, der unter den gespeicherten Jobs des Benutzers für dieses Formular eindeutig ist, die `values` und optional eine `description`, ein `expires_at` (ISO 8601 mit seinem Offset oder `Z`) und ab 7.7.0 `unused_days` (höchstens `STORED_JOB_UNUSED_DAYS`, wenn es gesetzt ist). Seine Antwort sagt, welche Passwortfelder weggelassen wurden. Ein `launch_job` oder `plan_job` mit einem gespeicherten Job zählt als [Verwendung](../jobs/stored-jobs/runs.html) davon.
 
 ---
 
@@ -104,11 +114,11 @@ Zeigen Sie `modeledExtravars` dem Bediener und übergeben Sie den `payloadHash`,
 
 `relaunch_job` nimmt eine Job-`id` und `values`: nur die zu ändernden Felder, als Rohwerte. `values` wird über die Werte gelegt, mit denen der Job ursprünglich gestartet wurde, und das Ergebnis wird genau wie bei `launch_job` aufgelöst und validiert, Listenzeilen eingeschlossen, und dann als neuer Job von Ihnen gestartet (`ansibleforms_user` sind Sie, nicht der ursprüngliche Absender). Datei-Uploads aus dem ursprünglichen Job werden wiederverwendet.
 
-Ohne `values` ist es ein erneuter Start **so, wie der Job lief**: seine gespeicherten Extravars werden auf dem Server wieder abgespielt, Passwörter eingeschlossen (die Vorschau maskiert sie). Steht das Formular jedoch unter der Startvalidierung `enforce`, durchläuft der erneute Start dieselbe Prüfung wie ein erneuter Start mit Änderungen.
+Ohne `values` ist es ein erneuter Start **so, wie der Job lief**: Seine gespeicherten Extravars werden auf dem Server wieder abgespielt, Passwörter eingeschlossen (die Vorschau maskiert sie). Steht das Formular jedoch unter der Start-Validierung `enforce`, durchläuft der erneute Start dieselbe Prüfung wie ein erneuter Start mit Änderungen.
 
-**Passwörter werden nie mit den Feldwerten gespeichert**, daher wird ein erneuter Start, der die Prüfung durchläuft, abgelehnt, wenn das Formular ein Passwortfeld zeigt, auf oberster Ebene oder in einer Listenzeile (`unsupported`, mit den `passwordFields`). Ein Passwortfeld, das durch seine Abhängigkeiten verborgen ist, blockiert den erneuten Start nicht. Siehe [Startvalidierung](../launch-validation).
+**Passwörter werden nie mit den Feldwerten gespeichert**, daher wird ein erneuter Start, der die Prüfung durchläuft, abgelehnt, wenn das Formular ein Passwortfeld zeigt, auf oberster Ebene oder in einer Listenzeile (`unsupported`, mit den `passwordFields`). Ein Passwortfeld, das durch seine Abhängigkeiten verborgen ist, blockiert den erneuten Start nicht. Siehe [Start-Validierung](../launch-validation).
 
-Rufen Sie es zuerst mit `preview: true` auf: es gibt `modeledExtravars` (Passwörter maskiert), `credentials` und einen `payloadHash` zurück, ohne zu starten. Bestätigen Sie sie mit dem Benutzer und rufen Sie es dann erneut mit `expectedPayloadHash` auf. Es gelten dieselben Berechtigungen wie für einen erneuten Start im Browser: das Formular muss den erneuten Start erlauben, und Ihre Rollen brauchen die Option `allowJobRelaunch`. Ein Job ohne gespeicherte Formulardaten (gestartet, bevor es den erneuten Start gab) und ein Wizard-Formular lassen sich nicht mit Änderungen erneut starten.
+Rufen Sie es zuerst mit `preview: true` auf: Es gibt `modeledExtravars` (Passwörter maskiert), `credentials` und einen `payloadHash` zurück, ohne zu starten. Bestätigen Sie sie mit dem Benutzer und rufen Sie es dann erneut mit `expectedPayloadHash` auf. Es gelten dieselben Berechtigungen wie für einen erneuten Start im Browser: Das Formular muss den erneuten Start erlauben, und Ihre Rollen brauchen die Option `allowJobRelaunch`. Ein Job ohne gespeicherte Formulardaten (gestartet, bevor es den erneuten Start gab, oder von einem Zeitplan) lässt sich nicht mit Änderungen erneut starten, ebenso wenig ein Wizard-Job, der seine Schritte nicht gespeichert hat (gestartet vor Version 7).
 
 Die REST-API bietet dasselbe über `POST /api/v2/job/{id}/relaunch` mit dem Body `{ "values": { ... } }`; ohne Body spielt sie den Job so ab, wie er lief.
 
@@ -120,11 +130,12 @@ Ein abgelehnter Aufruf ist ein Tool-Fehler, dessen strukturierter Inhalt einen `
 
 | Code | Wann |
 |---|---|
-| `form_incomplete` | `launch_job` oder `relaunch_job` bei einem Formular, das nicht vollständig ist, mit `missing`, `invalid`, `waiting`, `validationErrors` und `rowErrors` |
+| `form_incomplete` | `launch_job`, `plan_job` oder `relaunch_job` bei einem Formular, das nicht vollständig ist, mit `missing`, `invalid`, `waiting`, `validationErrors` und `rowErrors` |
 | `payload_mismatch` | die Payload weicht von `expectedPayloadHash` ab, mit beiden Hashes |
 | `access_denied` | die Rollen des Benutzers gewähren das Formular, den Job, den Zeitplan oder den gespeicherten Job nicht, oder den ausführlichen Modus, oder der Server ist schreibgeschützt |
-| `not_found` | kein solches Formular, Subform oder Job |
-| `unsupported` | ein Wizard-Formular, ein Subform für sich allein, ein Dateifeld oder ein `relaunch_job`, das ein angezeigtes Passwortfeld bräuchte |
+| `not_found` | kein solches Formular oder Unterformular, kein solcher Job, Zeitplan oder gespeicherter Job, oder einer, den der Benutzer nicht sehen darf |
+| `conflict` | der Name eines Zeitplans oder eines gespeicherten Jobs ist bereits vergeben |
+| `unsupported` | ein Unterformular für sich allein, ein Dateifeld oder ein `relaunch_job`, das ein angezeigtes Passwortfeld bräuchte oder die Schritte eines Wizard-Jobs, der sie nicht gespeichert hat |
 | `no_form_data` | `relaunch_job` mit Änderungen für einen Job, der keine Formularwerte gespeichert hat, etwa einen von einem Zeitplan gestarteten; starten Sie ihn stattdessen ohne Änderungen erneut |
 | `invalid_request` | eine Anfrage, die der Server als fehlerhaft ablehnt |
 | `internal_error` | alles andere |

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: トラブルシューティング
-nav_order: 4
-translated_from: cd9e03a8a53613f2fd82141195ad30a590e41e22
+title: "トラブルシューティング"
+nav_order: 2
+translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
 ---
 
 # トラブルシューティング
@@ -73,7 +73,7 @@ Mysql not ready yet
 
 **原因**
 
-起動時、AnsibleForms はデータベースがクエリに応答するまで待ち、応答しない限り待ち続けます。`<reason>` はデータベースドライバー自身のメッセージです。接続の拒否やタイムアウトはホストやポートを、アクセス拒否のメッセージはユーザー名やパスワードを示しています。
+起動時、AnsibleForms はデータベースがクエリに応答するまで待ち、応答しない限り待ち続けます。 `<reason>` はデータベースドライバー自身のメッセージです。接続の拒否やタイムアウトはホストやポートを、アクセス拒否のメッセージはユーザー名やパスワードを示しています。
 
 **解決方法**
 
@@ -92,7 +92,7 @@ Please create the schema via the /schema endpoint
 
 **原因**
 
-`AnsibleForms` スキーマがないか、不完全です。 *空の* データベースは、[`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) が `0` でない限り、起動時に自動的に準備されます。たとえばデータベースユーザーにスキーマを作成する権限がないなどの理由でこれに失敗すると、ログに `Failed to create the schema automatically : <reason>` と出力されます。存在するもののテーブルが欠けているスキーマ（ `Table '<name>' is not present` ）が自動的に作り直されることはありません。スキーマを作成するとまずすべてのテーブルが削除されるためです。その場合、データベースのページには *It appears that you have an unuseable schema* と表示されます。
+`AnsibleForms` スキーマがないか、不完全です。 *空の* データベースは、[`ALLOW_SCHEMA_CREATION`](customization/server.html#env_ALLOW_SCHEMA_CREATION) が `0` でない限り、起動時に自動的に準備されます。たとえばデータベースユーザーにスキーマを作成する権限がないなどの理由でこれに失敗すると、ログに `Failed to create the schema automatically: <reason>` と出力されます。存在するもののテーブルが欠けているスキーマ（ `Table '<name>' is not present` ）が自動的に作り直されることはありません。スキーマを作成するとまずすべてのテーブルが削除されるためです。その場合、データベースのページには *It appears that you have an unusable schema* と表示されます。
 
 **解決方法**
 
@@ -181,13 +181,13 @@ Failed to get forms list
 | `Error parsing the base config, it's not valid yaml. : <error>` | YAML の構文エラー |
 | `The base config has no content. It must be a yaml mapping holding at least 'categories' and 'roles'.` | 空のファイル、またはコメントだけのファイル |
 | `Duplicate role name(s) : <names>. Each role must appear once.` | 同じロールが 2 回定義されている |
-| `There is no config.yaml nor could one be created from template.` | 基本設定ファイルがなく、そのフォルダーに書き込めない |
+| `The roles and the categories of a new install could not be written.` | フォルダーが書き込み可能でないため、新規インストールがファイルを書き込めません |
 | `There is no forms directory nor could there be one created from template.` | フォームフォルダーがなく、作成もできない |
 | その他の行 | 設定がスキーマに違反している。たとえば `groups` のないロール |
 
 **解決方法**
 
-用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリでそのキーを持つファイルを修正するか、どのリポジトリもそのキーを保持しない場合はそのローカルフォルダー（ [`ROLES_PATH`](customization/#env_ROLES_PATH) 、 [`CATEGORIES_PATH`](customization/#env_CATEGORIES_PATH) 、 [`CONSTANTS_PATH`](customization/#env_CONSTANTS_PATH) ）のファイルを、まだ残っているものについては [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) （ 7.11.0 から非推奨）が指すファイルを修正します。ファイルがない場合は、 [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) と [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) が書き込み可能な永続的な場所を指すようにします。構造については [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。
+用途の種類 **ロール** 、 **カテゴリ** 、 **定数** を持つリポジトリでそのキーを持つファイルを修正するか、どのリポジトリもそのキーを保持しない場合はそのローカルフォルダー（ [`ROLES_PATH`](customization/paths.html#env_ROLES_PATH) 、 [`CATEGORIES_PATH`](customization/paths.html#env_CATEGORIES_PATH) 、 [`CONSTANTS_PATH`](customization/paths.html#env_CONSTANTS_PATH) ）のファイルを、まだ残っているものについては [`CONFIG_PATH`](customization/paths.html#env_CONFIG_PATH) （7.11.0 から非推奨）が指すファイルを修正します。ファイルやフォルダーを書き込めなかった場合は、これらのパスと [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) が書き込み可能な永続的な場所を指すようにします。構造については [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。
 
 ---
 
@@ -243,7 +243,7 @@ Failed to save forms
 
 **原因**
 
-デザイナーは、何かを書き込む前にすべてのフォームをスキーマに照らして検証します。 `<messages>` の各行は、ルールに違反しているフォームとフィールドを示します。7.0.0 で削除されたオプションには専用のメッセージがあります。たとえば `Field '<name>' : the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform` です。
+デザイナーは、何かを書き込む前にすべてのフォームをスキーマに照らして検証します。 `<messages>` の各行は、ルールに違反しているフォームとフィールドを示します。7.0.0 で削除されたオプションには専用のメッセージがあります。たとえば `Field '<name>': the table field was removed in 7.0.0, see https://ansibleforms.com/upgrade-7 - use a list field with a subform` です。
 
 **解決方法**
 
@@ -256,7 +256,7 @@ Failed to save forms
 デザイナーに別のユーザーの名前とともに **ロック中** と表示され、保存が次のエラーで失敗します。
 
 ```
-The editor is read-only
+The editor is read-only.
 ```
 
 **原因**
@@ -265,7 +265,7 @@ The editor is read-only
 
 **解決方法**
 
-`<username>` にデザイナーを停止するよう依頼します。それができない場合は、デザイナーの **解除** を使います。ロックを持っていた人は、保存していない変更を失います。
+`<username>` に **デザイナーを開始** をオフにするよう依頼します。それができない場合は、管理者がデザイナーで **解除** を押せます。ロックを持っていた人は、保存していない変更を失います。
 
 ---
 
@@ -283,7 +283,7 @@ Error in expression: Error: Abuse attempt of eval function, using custom functio
 
 **解決方法**
 
-式を 1 つの `fn.` 呼び出しか単純な演算に書き直すか、 `runLocal: true` でブラウザーで実行します。[式](expressions/) と [ローカルの式](expressions/local.html) を参照してください。
+式を 1 つの `fn.` 呼び出しか単純な演算に書き直すか、 `runLocal: true` でブラウザーで実行します。[式](expressions/) と [ローカル式](expressions/local.html) を参照してください。
 
 ---
 
@@ -315,7 +315,7 @@ Authentication failed: Invalid credentials
 
 **原因**
 
-ユーザーが存在するかどうかを明かさないよう、ログインページはどの失敗にも同じ応答を返します。AnsibleForms はまずローカルユーザーを、次に LDAP を試します。ディレクトリが複数ある場合、ユーザー名は **アクセス > LDAP** の順序で検索されます。ただし、ディレクトリ（ `corp\jane` ）やそのサインインドメインのいずれか（ `jane@corp.example` ）を指定した場合は別です。本当の理由はログに出力されます。LDAP の失敗は `Error connecting to ldap: <reason>` としてログに出力され、理由には `Wrong binding credentials` や `Unable to verify the certificate` などがあります。Active Directory のコードは `Wrong password` 、 `User not found` 、`Account disabled` 、 `Account locked` 、 `Password expired` に変換されます。
+ユーザーが存在するかどうかを明かさないよう、ログインページはどの失敗にも同じ応答を返します。AnsibleForms はまずローカルユーザーを、次に LDAP を試します。ディレクトリが複数ある場合、ユーザー名は **アクセス > LDAP** の順序で検索されます。ただし、ディレクトリ（ `corp\jane` ）やそのサインインドメインのいずれか（ `jane@corp.example` ）を指定した場合は別です。本当の理由はログに出力されます。LDAP の失敗は `Error connecting to ldap: <reason>` としてログに出力され、理由には `Wrong binding credentials` や `Unable to verify the certificate` などがあります。Active Directory のコードは `Wrong password` 、 `User not found` 、 `Account disabled` 、 `Account locked` 、 `Password expired` に変換されます。
 
 **解決方法**
 
@@ -373,7 +373,7 @@ Not authenticated, login is not enabled for this user.
 
 **原因**
 
-ユーザーのロールのいずれかで、ロールのオプション `allowLogin` が `false` に設定されています。ログには `Login is disabled for user '<username>' in the configuration (allowLogin option is set to false), please check your settings` と出力されます。
+ユーザーのロールのいずれかで、ロールオプション `allowLogin` が `false` に設定されています。ログには `Login is disabled for user '<username>' in the configuration (allowLogin option is set to false), please check your settings` と出力されます。
 
 **解決方法**
 
@@ -387,7 +387,7 @@ AnsibleForms の再起動後、または 1 日使った後に、すべてのユ�
 
 **原因**
 
-[`ACCESS_TOKEN_SECRET`](customization/security.html#env_ACCESS_TOKEN_SECRET) が設定されていないと、起動のたびに新しい署名鍵が生成され、次のメッセージがログに出力されます。`[SECURITY] JWT signing secret was auto-generated. All tokens will be invalidated on restart. Set the ACCESS_TOKEN_SECRET environment variable for persistent token signing.` その結果、再起動前のトークンは受け付けられなくなります。これとは別に、セッションはリフレッシュトークンの期限が切れると終了します（ `Refresh token is expired` ）。期限は [`ACCESS_TOKEN_REFRESH_EXPIRATION`](customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) で、既定は 24 時間です。
+[`ACCESS_TOKEN_SECRET`](customization/security.html#env_ACCESS_TOKEN_SECRET) が設定されていないと、起動のたびに新しい署名鍵が生成され、次のメッセージがログに出力されます。 `[SECURITY] JWT signing secret was auto-generated. All tokens will be invalidated on restart. Set the ACCESS_TOKEN_SECRET environment variable for persistent token signing.` その結果、再起動前のトークンは受け付けられなくなります。これとは別に、セッションはリフレッシュトークンの期限が切れると終了します（ `Refresh token is expired` ）。期限は [`ACCESS_TOKEN_REFRESH_EXPIRATION`](customization/security.html#env_ACCESS_TOKEN_REFRESH_EXPIRATION) で、既定は 24 時間です。
 
 **解決方法**
 
@@ -430,7 +430,7 @@ Ansible のジョブが失敗で終わり、その出力の最後の行が次の
 
 **原因**
 
-`ansible-playbook` が 0 以外のコードで終了しました。その上の行に Ansible 自身のエラーがあります。プレイブックが見つからなかった、ホストに到達できなかった、タスクが失敗した、インベントリが間違っている、などです。プレイブックは **playbook に使用しますか?** を有効にしたリポジトリ、または [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) で探されます。ログの行 `Running from directory: <path>` で、使われたフォルダーがわかります。
+`ansible-playbook` が 0 以外のコードで終了しました。その上の行に Ansible 自身のエラーがあります。プレイブックが見つからなかった、ホストに到達できなかった、タスクが失敗した、インベントリが間違っている、などです。プレイブックは用途の種類 **Playbook** を持つリポジトリ、または [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) で探されます。ログの行 `Running from directory: <path>` で、使われたフォルダーがわかります。
 
 **解決方法**
 
@@ -495,7 +495,7 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **原因**
 
-ジョブは、それを実行または追跡するランナーまたはノードに属します。プレイブックはそのランナーに、それ以外のジョブ（AWX のジョブ、マルチステップフォームのステップ）はそれを開始したコントローラーノードに属します。ノードが再起動すると、自分の未完了のジョブを終了させます。たとえば Pod が置き換えられてノードがなくなった場合は、2 分間応答がなければワーカーがそのジョブを終了させます。 [AnsibleForms ランナー](rte/runner/) は各ジョブを専用のコンテナーで実行し、そのコンテナーはランナーなしでも動き続けます。再起動したランナーはコンテナーを見つけて読み続け、コンテナーがなくなったジョブだけが abandoned で終わります。 [Node ランナー](rte/run.html) はプレイブックを自身のコンテナー内で実行するため、プレイブックはコンテナーとともに終わります。ソケットモードのランナーが、実行中だったジョブを持たずに戻ってきた場合（たとえばスプールのない新しいコンテナー）は、そのジョブは abandoned で終わります。停止する Node ランナーは、まず [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) の間、プレイブックの終了を待ちます。また 1 時間ごとに、1 日以上実行中のままのジョブも abandoned とマークされます。
+ジョブは、それを実行または追跡するランナーまたはノードに属します。プレイブックはそのランナーに、それ以外のジョブ（AWX のジョブ、マルチステップフォームのステップ）はそれを開始したコントローラーノードに属します。ノードが再起動すると、自分の未完了のジョブを終了させます。たとえば Pod が置き換えられてノードがなくなった場合は、2 分間応答がなければワーカーがそのジョブを終了させます。 [AnsibleForms ランナー](rte/runner/) は各ジョブを専用のコンテナーで実行し、そのコンテナーはランナーなしでも動き続けます。再起動したランナーはコンテナーを見つけて読み続け、コンテナーがなくなったジョブだけが abandoned で終わります。 [Node ランナー](rte/run.html) はプレイブックを自身のコンテナー内で実行するため、プレイブックはコンテナーとともに終わります。ソケットモードのランナーが、実行中だったジョブを持たずに戻ってきた場合（たとえばスプールのない新しいコンテナー）は、そのジョブは abandoned で終わります。停止する Node ランナーは、まず [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) の間、プレイブックの終了を待ちます。また 1 時間ごとに、どのランナーも実行しておらず、開始から 1 日以上たち、1 日間出力のないジョブも abandoned とマークされます。
 
 7.3.0 以降、AWX、AAP、Ascender 上のジョブはそのランナーで続行されます。再起動でジョブが放棄された直後に、それが過去 24 時間以内に開始されたものであればノードがもう一度追跡し、ジョブはそこで実際に起きた結果で終わります。その場合、ログには `Following <n> abandoned job(s) again on their runner` と出力されます。
 
@@ -526,7 +526,7 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 | `Runner '<name>': cannot reach the controller at <address>: the controller refused this runner's token (HTTP 401: <reason>): check RTE_TOKEN against its runner's token, or RTE_JOIN_TOKEN for a first join` | ランナー（アウトバウンド）。続けて `: dialing again in <time>` | 同じことをランナー側から見たもの |
 | `Runner '<name>': waiting for an admin to approve it in Connections > Runners (token <fingerprint>)` | AnsibleForms ランナー（アウトバウンド） | 参加を求めて承認を待っている。Node ランナーでは `under Connections > Runners (fingerprint <fingerprint>)` |
 | `Runner '<name>': asked to join as inbound runner '<name>': the controller dials it once an admin approves it under Connections > Runners (fingerprint <fingerprint>)` | ランナー（インバウンド、 `CONTROLLER_URL` あり） | インバウンドのランナーで同じ状況 |
-| `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | コントローラーと、拒否されたランナー（ `409` ） | 設定シードがランナーを `rte_mode` なし、つまりデータベースモードで宣言しており、そのモードはシードが決める。インバウンドのランナーには `rte_mode: inbound` と `(and its credential with the address the controller dials, RTE_URL)` が表示される |
+| `runner '<name>' is managed by the config seed in database mode: set rte_mode: outbound for it in the seed (and its credential), then restart this runner` | コントローラーと、拒否されたランナー（ `409` ） | 構成シードがランナーを `rte_mode` なし、つまりデータベースモードで宣言しており、そのモードはシードが決める。インバウンドのランナーには `rte_mode: inbound` と `(and its credential with the address the controller dials, RTE_URL)` が表示される |
 | `Runner: set RTE_URL, its own address the controller dials ; refusing to start` | AnsibleForms ランナー（インバウンド、 `CONTROLLER_URL` あり） | 自分自身を登録するインバウンドのランナーには、コントローラーが接続するアドレスが必要 |
 | `runner: RTE_MODE=inbound with CONTROLLER_URL registers with the controller, which then dials RTE_URL : set RTE_URL (http://this-host:8000) ; refusing to start` | Node ランナー | Node ランナーで同じ状況 |
 | `Runner '<name>': cannot reach it at <address>: <reason>` | コントローラー（インバウンド） | コントローラーがソケットを開けない。たとえばランナーの証明書が、そのランナーにピン留めされたものと違う。各試行は `debug` レベルで `Runner '<name>': dialing <address>: <reason>` と表示される |
@@ -536,7 +536,7 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 
 * **トークンが拒否される** : ランナーに、そのランナーの認証情報（ **接続 > 認証情報** ）のトークンを与えます。またはその逆を行います
 * **承認待ち** : **接続 > ランナー** で、そこに表示されるフィンガープリントがログのものと同じであることを確認してから承認します（ [ランナーの承認](runners/list.html#approving-a-runner) を参照）
-* **データベースモードの設定シードで管理されている** : シードのランナーに、その認証情報（インバウンドの場合はそのアドレス付き）とともに `rte_mode` を設定し、ランナーを再起動します
+* **データベースモードの構成シードで管理されている** : シードのランナーに、その認証情報（インバウンドの場合はそのアドレス付き）とともに `rte_mode` を設定し、ランナーを再起動します
 * **`RTE_URL` のないインバウンド** : `RTE_URL` にコントローラーがランナーに到達するアドレスを設定するか、 `CONTROLLER_URL` を外して、ランナーをシードまたは **接続 > ランナー** で宣言します
 * **ピン留めされたものと違う証明書** : HTTPS のインバウンドのランナーは登録時に証明書を送り、コントローラーはその証明書でのみ接続します。証明書を新しくすると、ランナーは登録時にもう一度それを送ります。認証情報の CA バンドルが手動で設定されていた場合、コントローラーはそれを維持し、次のログを出力します。 `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
 * **[DEPRECATED] の警告** : Node ランナーはデータベースモードで動いています。そのランナーに `RTE_MODE` を設定し、その環境から `DB_*` を削除して、ランナーをそのモードに設定します（ [モード](rte/modes.html) を参照）。または [AnsibleForms ランナー](rte/runner/) に置き換えます
@@ -553,7 +553,7 @@ The form data is not valid
 
 **原因**
 
-サーバーがフィールドの値をフォームのルールに照らしてチェックし、欠けているフィールドや無効なフィールドを見つけました。それらは応答の `details` に列挙されます。 `rawFormData` のない起動も拒否されます。ウィザードなど、まだチェックできないフォームは `Form '<name>' cannot be launched with launch validation 'enforce' yet : <reason>` で拒否されます。
+サーバーがフィールドの値をフォームのルールに照らしてチェックし、欠けているフィールドや無効なフィールドを見つけました。それらは応答の `details` に列挙されます。 `rawFormData` のない起動も拒否されます。ウィザードなど、まだチェックできないフォームは `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>` で拒否されます。
 
 7.6.0 からは、フォームのメッセージはフィールドをそのラベルで示します。入力が必要なものと、値をまだ読み込み中のものです。*フォームのデータが無効です。入力が必要: Owner。読み込み中: Disks。*
 
@@ -569,7 +569,7 @@ The form data is not valid
 
 **原因**
 
-Git がリモートに到達できないか、認証できませんでした。SSH の URL（ `git@host:path` ）では、リモートが AnsibleForms の公開鍵を受け入れる必要があります。HTTPS では、ユーザー名とトークンが有効である必要があります。作業ツリーに変更がある場合も pull は拒否され、次のメッセージが出ます。`Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.`
+Git がリモートに到達できないか、認証できませんでした。SSH の URL（ `git@host:path` ）では、リモートが AnsibleForms の公開鍵を受け入れる必要があります。HTTPS では、ユーザー名とトークンが有効である必要があります。作業ツリーに変更がある場合も pull は拒否され、次のメッセージが出ます。 `Repository '<name>' has changes not pushed yet: push them first (Push), or reset the repository to discard them`
 
 **解決方法**
 
@@ -587,7 +587,7 @@ The forms repository '<name>' is not cloned yet ; clone it from the repositories
 
 **原因**
 
-**フォームに使用しますか?** を有効にしたリポジトリに、まだ作業ツリーがありません。クローンが実行されていないか、失敗しています。
+用途の種類 **フォーム** を持つリポジトリに、まだ作業ツリーがありません。クローンが実行されていないか、失敗しています。
 
 **解決方法**
 
@@ -607,7 +607,7 @@ The command timed out
 
 **原因**
 
-ダンプのコマンド [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND) がインストールされていない、接続に失敗した、または空のファイルを生成しました。大きなデータベースでは、[`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) （既定は 1 時間）より長くかかることもあります。失敗したバックアップはフォルダーを残しません。ログには `Backup failed, removing the incomplete folder '<folder>' : <reason>` と出力されます。
+ダンプのコマンド [`MYSQLDUMP_COMMAND`](customization/retention.html#env_MYSQLDUMP_COMMAND) がインストールされていない、接続に失敗した、または空のファイルを生成しました。大きなデータベースでは、[`BACKUP_COMMAND_TIMEOUT_SECONDS`](customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) （既定は 1 時間）より長くかかることもあります。失敗したバックアップはフォルダーを残しません。ログには `Backup failed, removing the incomplete folder '<folder>': <reason>` と出力されます。
 
 **解決方法**
 

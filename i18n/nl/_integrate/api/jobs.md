@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Jobs
-parent: REST API
+title: "Jobs"
+parent: "REST API"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # Jobs
@@ -41,8 +41,9 @@ Het verzoek neemt deze eigenschappen:
 |---|---|
 | `formName` | De naam van het formulier om te starten. Verplicht. |
 | `extravars` | De extra variabelen voor de job. `payload` wordt geaccepteerd als andere naam ervoor. |
-| `rawFormData` | De waarden van de velden van het formulier, zoals de browser ze bijhoudt. [Startvalidatie](../launch-validation/) controleert deze, en bouwt er de extravars uit op. |
+| `rawFormData` | De waarden van de velden van het formulier, zoals de browser ze bijhoudt. [Launch-validatie](../launch-validation/) controleert deze, en bouwt er de extravars uit op. |
 | `credentials` | Referenties om aan de job door te geven, op naam. |
+| `storedJobId` | Vanaf 7.7.0 de ID van de [opgeslagen job](../jobs/stored-jobs.html) waar de waarden vandaan komen, wat telt als een gebruik ervan. De waarden zelf stuur je nog steeds mee in het verzoek. |
 | `files` | De uploads van de bestandsvelden van het formulier (zie [Bestandsuploads](../launch-validation/file-uploads.html)). |
 
 Het antwoord bevat het ID van de nieuwe job:
@@ -51,7 +52,7 @@ Het antwoord bevat het ID van de nieuwe job:
 { "id": 42 }
 ```
 
-Om de job in verbose-modus te draaien, voeg je `"__verbose__": true` toe aan de extravars. Daarvoor is de rol-optie `allowVerboseMode` nodig, anders antwoordt de start `403`.
+Om de job in verbose-modus te draaien, voeg je `"__verbose__": true` toe aan de extravars. Daarvoor is de rolinstelling `allowVerboseMode` nodig, anders antwoordt de start `403`.
 
 ---
 
@@ -89,6 +90,8 @@ De job bevat zijn `status`, zijn `extravars` (ook als `payload`, hetzelfde objec
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+Vanaf 7.10.0 laat `?output=false` de uitvoer weg, voor een script dat alleen op de status wacht.
+
 De `status` is `running` terwijl hij draait, `approve` terwijl hij op goedkeuring wacht, en `paused` terwijl hij [gepauzeerd](#pause-and-resume) is.
 
 Een job eindigt met een van deze:
@@ -97,7 +100,7 @@ Een job eindigt met een van deze:
 |---|---|
 | `success` | De job is zonder fouten voltooid |
 | `failed` | De job is mislukt |
-| `warning` | Een multistep-job is voltooid, maar onderweg is een stap met `continue` mislukt |
+| `warning` | Het playbook is voltooid maar [vraagt aandacht](../jobs/statuses.html#a-job-that-needs-attention) (vanaf 7.8.0, met de reden in `status_message`), of een multistep-job is voltooid, maar onderweg is een stap met `continue` mislukt |
 | `aborted` | De job is afgebroken |
 | `rejected` | De goedkeuring is geweigerd, dus wat erop wachtte is niet uitgevoerd |
 | `abandoned` | Het proces dat de job volgde is gestopt (een herstart, een vervangen container) en de job is opgegeven |
@@ -128,14 +131,16 @@ Een record van de jobslijst bevat ook `paused_at`, `paused_seconds` en `ran_befo
 | `records` | Hoeveel jobs, hooguit. De standaard is [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), en 5000 het maximum tenzij `JOBS_LIST_SIZE` hoger is. |
 | `user`, `user_type` | Alleen de jobs van deze gebruiker. `user_type` is `local` als je het weglaat (`ldap`, `azuread`, `oidc` voor de andere). |
 | `runner` | Alleen de jobs die op deze runner draaiden |
+| `stored_job` | Alleen de jobs die vanuit de opgeslagen job met deze ID zijn gestart (vanaf 7.7.0) |
+| `schedule` | Alleen de jobs die de planning met deze ID heeft gestart (vanaf 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Een gebruiker ziet zijn eigen jobs en de jobs die wachten op een goedkeuring die een van zijn rollen mag geven. Een beheerder, of een rol met de optie `showAllJobLogs` of `manageAllJobs`, ziet elke job. Een record bevat de samenvatting van de job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lees de job zelf voor de extravars en de uitvoer.
+Een gebruiker ziet zijn eigen jobs en de jobs die wachten op een goedkeuring die hij mag geven. Een beheerder, of een rol met de instelling `showAllJobLogs` of `manageAllJobs`, ziet elke job. Een record bevat de samenvatting van de job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lees de job zelf voor de extravars en de uitvoer.
 
-`GET /api/v2/job/approvals` antwoordt met een getal: hoeveel jobs wachten op een goedkeuring die de gebruiker mag geven. Vanaf 7.12.0 antwoordt `GET /api/v2/job/paused` ook met een getal: hoeveel gepauzeerde jobs de gebruiker onder **Jobs > Gepauzeerd** ziet.
+`GET /api/v2/job/approvals` antwoordt met een getal: hoeveel jobs wachten op een goedkeuring die de gebruiker mag geven en waarover hij nog niet heeft gestemd. Vanaf 7.12.0 antwoordt `GET /api/v2/job/paused` ook met een getal: hoeveel gepauzeerde jobs de gebruiker onder **Jobs > Gepauzeerd** ziet.
 
 ---
 
@@ -145,10 +150,11 @@ Deze endpoints lezen meer van één job:
 
 | Aanroep | Wat hij teruggeeft |
 |---|---|
-| `GET /api/v2/job/{id}/rawformdata` | De veldwaarden waarmee de job is gestart, zoals het formulier ze bijhield. Dezelfde rechten als bij opnieuw starten gelden: je eigen job (of elke job voor een beheerder of een rol met `manageAllJobs`), een formulier dat opnieuw starten toestaat, en de rol-optie `allowJobRelaunch`. |
+| `GET /api/v2/job/{id}/rawformdata` | De veldwaarden waarmee de job is gestart, zoals het formulier ze bijhield. Dezelfde rechten als bij opnieuw starten gelden: je eigen job (of elke job voor een beheerder of een rol met `manageAllJobs`), een formulier dat opnieuw starten toestaat, en de rolinstelling `allowJobRelaunch`. |
 | `GET /api/v2/job/{id}/events` | De gestructureerde events van een playbookjob (vanaf 7.3.0, voor een playbook op een AnsibleForms-runner van 7.3.0 of later): elke play, taak, hostresultaat en de recap, met hun `order`, `type`, `play`, `task`, `host`, `duration` en `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Een van die events met zijn volledige `result`, zoals het venster **Resultaat van de taak** het toont; `400` als `order` geen geheel getal is, `404` als de job zo'n event niet heeft |
-| `GET /api/v2/job/{id}/node/{nodeId}` | Eén node van een workflowjob: `{ "node", "job", "extravars", "artifacts" }`, waarbij `job` het ID is van de eigen job van de node, of `null` als de node niet is uitgevoerd. |
+| `GET /api/v2/job/{id}/node/{nodeId}` | Eén knooppunt van een workflowjob: `{ "node", "job", "extravars", "artifacts" }`, waarbij `job` het ID is van de eigen job van de node, of `null` als de node niet is uitgevoerd. |
+| `GET /api/v2/job/{id}/votes` | Vanaf 7.12.0 de stemmen over de goedkeuringen van de job, de oudste eerst: `user`, `user_type`, `vote` (`approve` of `reject`), `comment`, `created_at` en de `title` van de goedkeuring |
 | `GET /api/v2/job/{id}/relaunch-options` | Vanaf 7.7.0, wat een herstart naast de volledige kan zijn: `{ "failedHosts", "fromFailedNode" }` (zie hieronder); `403` voor een gebruiker die de job niet mag herstarten |
 
 ---
@@ -163,7 +169,7 @@ Deze endpoints werken op een bestaande job:
 | `POST /api/v2/job/{id}/pause` | Een lopende playbook- of workflowjob pauzeren na zijn huidige stap (zie [Pauzeren en hervatten](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Een gepauzeerde job hervatten, of een nog niet bereikte pauze intrekken |
 | `POST /api/v2/job/{id}/relaunch` | Een job opnieuw starten, zoals hij draaide of met wijzigingen (zie [Opnieuw starten](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Een job goedkeuren die op goedkeuring wacht; je eigen job antwoordt `403`, tenzij de goedkeuring ervan `allowSelf: true` zet of je beheerder bent |
+| `POST /api/v2/job/{id}/approve` | Een job goedkeuren die op goedkeuring wacht (zie [Goedkeuren en afwijzen](#approve-and-reject)); je eigen job antwoordt `403`, tenzij de goedkeuring ervan `allowSelf: true` zet of je beheerder bent |
 | `POST /api/v2/job/{id}/reject` | Een job afwijzen die op goedkeuring wacht |
 | `GET /api/v2/job/{id}/download` | De uitvoer van de job downloaden |
 | `DELETE /api/v2/job/{id}` | Een job verwijderen |
@@ -174,7 +180,24 @@ Afbreken, goedkeuren, afwijzen en verwijderen antwoorden met een bericht, en opn
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Voeg `?verbose=true` toe aan het opnieuw starten om de nieuwe job in verbose-modus te draaien, met de rol-optie `allowVerboseMode`. Een job die in de verkeerde toestand is voor de actie, bijvoorbeeld bij het afbreken van een job die al is geëindigd, antwoordt `409`.
+Voeg `?verbose=true` toe aan het opnieuw starten om de nieuwe job in verbose-modus te draaien, met de rolinstelling `allowVerboseMode`. Een job die in de verkeerde toestand is voor de actie, bijvoorbeeld bij het afbreken van een job die al is geëindigd, antwoordt `409`.
+
+### Goedkeuren en afwijzen
+
+Vanaf 7.12.0 nemen beide aanroepen een optionele body, met een opmerking en, voor een [gedelegeerde](../profile/approvals/delegating.html) van meerdere gebruikers, voor wie de stem is:
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+Eén goedkeuring is mogelijk niet genoeg. Zolang de job nog wacht, bevat het antwoord `"waiting": true`:
+
+| De goedkeuring | Het antwoord bevat ook |
+|---|---|
+| Heeft meer goedkeurders nodig | `approvals`, hoeveel er hebben goedgekeurd, en `required`, hoeveel er moeten goedkeuren |
+| Heeft een volgende fase | `stage`, het nummer van de fase die begint, en `stages`, hoeveel er zijn |
+
+Een tweede stem over dezelfde goedkeuring krijgt `409` als antwoord, en een gebruiker die geen goedkeurder van de huidige fase is, krijgt `403`.
 
 ### Een deel van een job herstarten
 
@@ -183,7 +206,7 @@ Vanaf 7.7.0 kan de body van een herstart om een deel van de job vragen, met een 
 | Body | De nieuwe job |
 |---|---|
 | `{ "failedHostsOnly": true }` | Draait alleen op de hosts waarop de job mislukte, zoals **Op mislukte hosts** (zie [Herstarten op de mislukte hosts](../jobs/actions.html#relaunch-on-the-failed-hosts)) |
-| `{ "fromFailedNode": true }` | Herstart een mislukte workflowjob vanaf zijn mislukte node (zie [Herstarten vanaf het mislukte knooppunt](../workflows/running.html#relaunch-from-the-failed-node)) |
+| `{ "fromFailedNode": true }` | Herstart een mislukte workflowjob vanaf zijn mislukte knooppunt (zie [Herstarten vanaf het mislukte knooppunt](../workflows/running.html#relaunch-from-the-failed-node)) |
 
 Elke flag werkt met of zonder `values`. Een herstart op de mislukte hosts antwoordt ook met de hosts:
 
@@ -191,7 +214,7 @@ Elke flag werkt met of zonder `values`. Een herstart op de mislukte hosts antwoo
 { "message": "Job 44 re-runs the 2 failed host(s)", "id": 44, "failedHosts": ["web07", "web19"] }
 ```
 
-Een job zonder mislukte hosts om te herstarten, of een die niet vanaf zijn mislukte node kan worden herstart, antwoordt `400` met de reden. Beide flags samen antwoorden ook `400`.
+Een job zonder mislukte hosts om te herstarten, of een die niet vanaf zijn mislukte knooppunt kan worden herstart, antwoordt `400` met de reden. Beide flags samen antwoorden ook `400`.
 
 Om vooraf te weten welke flag een job aanneemt, antwoordt `GET /api/v2/job/{id}/relaunch-options` zoals de pagina van de job het leest:
 
@@ -199,7 +222,7 @@ Om vooraf te weten welke flag een job aanneemt, antwoordt `GET /api/v2/job/{id}/
 { "failedHosts": ["web07", "web19"], "fromFailedNode": false }
 ```
 
-`failedHosts` is `null` als de job geen herstart op zijn mislukte hosts biedt, ook als hij op elke host mislukte, en `fromFailedNode` is `true` voor een mislukte workflowjob die opnieuw kan draaien vanaf zijn mislukte node. `GET /api/v2/job/{id}` bevat hetzelfde antwoord als `relaunchOptions` voor een geëindigde job, `null` voor een gebruiker die hem niet mag herstarten.
+`failedHosts` is `null` als de job geen herstart op zijn mislukte hosts biedt, ook als hij op elke host mislukte, en `fromFailedNode` is `true` voor een mislukte workflowjob die opnieuw kan draaien vanaf zijn mislukte knooppunt. `GET /api/v2/job/{id}` bevat hetzelfde antwoord als `relaunchOptions` voor een geëindigde job, `null` voor een gebruiker die hem niet mag herstarten.
 
 ### Pauzeren en hervatten
 

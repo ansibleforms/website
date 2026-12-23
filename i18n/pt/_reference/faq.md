@@ -1,8 +1,8 @@
 ---
 layout: default
-title: FAQ
-nav_order: 2
-translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
+title: "FAQ"
+nav_order: 3
+translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
 ---
 
 # Perguntas frequentes
@@ -28,7 +28,7 @@ Para executar várias réplicas por trás de um balanceador de carga, divida o p
 - um `worker` executa o trabalho em segundo plano: o esquema e as suas atualizações, o config seed, os agendamentos, a cópia de segurança noturna, as sincronizações dos repositórios e as limpezas. Trabalha um worker de cada vez, que detém um bloqueio na base de dados; um segundo espera e assume quando o primeiro para
 - `rte` arranca o [runner Node](rte/run.html) obsoleto; o [runner AnsibleForms](rte/runner/) é uma imagem própria
 
-Os nós do controlador e o worker partilham a base de dados, o volume persistente e o `ENCRYPTION_SECRET`. Um runner num modo socket (outbound ou inbound, consulte [Modos](rte/modes.html)) não precisa nem da base de dados nem do `ENCRYPTION_SECRET`. O assistente de chat precisa de sessões persistentes (sticky sessions), e cada nó mantém o seu próprio registo. Consulte [Escalar](production/scaling.html) e a configuração [scale](https://github.com/ansibleforms/docker/tree/main/scale).
+Os nós do controlador e o worker partilham a base de dados, o volume persistente e o `ENCRYPTION_SECRET`. Um runner num modo socket (outbound ou inbound, consulte [Modos](rte/modes.html)) não precisa nem da base de dados nem do `ENCRYPTION_SECRET`. O assistente de chat precisa de sessões persistentes (sticky sessions), e cada nó mantém o seu próprio registo. Consulte [Escalabilidade](production/scaling.html) e a configuração [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
 ### Gestão de formulários em vários repositórios
 
@@ -36,7 +36,7 @@ Os formulários de todos os repositórios Git com o tipo de utilização **Formu
 
 ### Sobre os repositórios
 
-O AnsibleForms clona e atualiza repositórios Git no caminho dos repositórios (`REPO_PATH`), geridos em **Definições > Repositórios**. Os seus tipos de utilização definem o que ele contém: formulários, playbooks, funções, credenciais e todas as outras definições guardadas em git. Consulte [Repositórios git](repositories/).
+O AnsibleForms clona e atualiza repositórios Git no caminho dos repositórios (`REPO_PATH`), geridos em **Definições > Ligações > Repositórios**. Os tipos de utilização de um repositório definem o que ele contém: formulários, playbooks, funções, credenciais e todas as outras definições guardadas em git. Consulte [Repositórios git](repositories/).
 
 ### Validação no VS Code para ficheiros de formulários
 
@@ -110,10 +110,10 @@ Passe esta variável a qualquer role ou módulo personalizado que deva escrever 
 
 O runner elimina o ficheiro assim que o playbook termina e o último conteúdo fica guardado na tarefa.
 
-**A codificação de cores ANSI é suportada.**  
+**A codificação de cores ANSI é suportada.**
 Os códigos de escape ANSI padrão (por exemplo, `\033[92m` para verde e `\033[91m` para vermelho) nas suas mensagens de registo são apresentados como cores na interface, para que os estados de sucesso, aviso e erro se distingam num relance.
 
-**Caso de utilização típico:**  
+**Caso de utilização típico:**
 Um módulo Ansible personalizado em Python que executa uma longa sequência de chamadas à API ou de operações sobre dados (por exemplo, um workflow de DR com SnapMirror) pode acrescentar uma linha por passo ao ficheiro de registo. Um operador que acompanhe a tarefa no AnsibleForms vê então o progresso em direto na secção Arquivo de log, à medida que a página da tarefa a acompanha.
 
 ### Informação do AnsibleForms
@@ -188,12 +188,12 @@ expression: $(__user__.roles)
 
 Crie listas pendentes encadeadas.
 
-Os campos `enum` (listas pendentes) podem conter placeholders na sua propriedade `query` ou `expression`, no formato `$(another_field)` ou `$(another_field[0].name)`.  
-Assim que o campo referenciado muda, o campo que o referencia é avaliado novamente, o que resulta em listas pendentes dinâmicas e encadeadas.  
+Os campos `enum` (listas pendentes) podem conter marcadores na sua propriedade `query` ou `expression`, no formato `$(another_field)` ou `$(another_field[0].name)`.
+Assim que o campo referenciado muda, o campo que o referencia é avaliado novamente, o que resulta em listas pendentes dinâmicas e encadeadas.
 A aplicação web do cliente reavalia os campos a cada 100 ms; com os processadores atuais e o motor Chromium, a experiência é fluida.
 
 {: .note }
-> Uma referência a outro campo enum devolve os valores selecionados, **e não** a lista pendente completa. Use a propriedade `placeholderColumn` ou a notação de ponto, como `$(city.name)`.  
+> Uma referência a outro campo enum devolve os valores selecionados, **e não** a lista pendente completa. Use a propriedade `placeholderColumn` ou a notação de ponto, como `$(city.name)`.
 > **Novo na v4.0.20**: definir placeholderColumn como "*" devolve o registo completo em vez de uma única coluna.
 
 Os exemplos consultam `CONN1`, uma [base de dados](databases.html) de Ligações > Bases de dados (a partir da 7.5.0) ou uma credencial do tipo base de dados.
@@ -242,8 +242,8 @@ Os exemplos consultam `CONN1`, uma [base de dados](databases.html) de Ligações
   dbConfig: CONN1
   query: select name, capacity_pct from cmdb.datacenter where datacenter.city_id=$(city)
 # this cascaded dropdown will react using "id" as placeholder
-# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",  
-# or reference the column in the placeholder                            
+# or "query":"select name from cmdb.datacenter where datacenter.city_id=$(city.id)",
+# or reference the column in the placeholder
   name: datacenter_name
   label: Select a datacenter
   default: __auto__         # default can be "__auto__" (first item) or "__all__" (all items) or "__none__" (no default)
@@ -256,18 +256,18 @@ Os exemplos consultam `CONN1`, uma [base de dados](databases.html) de Ligações
   group: CMDB
 ```
 
-### Placeholders de campos
+### Marcadores de campos
 
 Referencie o valor de outro campo.
 
-Os placeholders são referências a outros campos do formulário.  
-Um placeholder tem sempre o formato `$(reference)`, e tanto as expressões como as consultas podem conter placeholders.  
-Um placeholder que aponta para um campo simples (text, number, password) contém o valor desse campo.  
-Um placeholder que aponta para um campo enum baseado em objetos tem de usar a propriedade `placeholderColumn` ou a notação de ponto, como `$(city.name)`.  
-Um placeholder que aponta para um campo de expressão devolve o objeto completo, ou pode usar uma referência avançada, ao estilo de JavaScript, como `$(myarray[0].name)`.
+Os marcadores são referências a outros campos do formulário.
+Um marcador tem sempre o formato `$(reference)`, e tanto as expressões como as consultas podem conter marcadores.
+Um marcador que aponta para um campo simples (text, number, password) contém o valor desse campo.
+Um marcador que aponta para um campo enum baseado em objetos tem de usar a propriedade `placeholderColumn` ou a notação de ponto, como `$(city.name)`.
+Um marcador que aponta para um campo de expressão devolve o objeto completo, ou pode usar uma referência avançada, ao estilo de JavaScript, como `$(myarray[0].name)`.
 
 {: .important }
-> O placeholder é substituído **antes** de a expressão ser avaliada. Se espera que o resultado seja uma string, tem de o envolver em aspas.  
+> O marcador é substituído **antes** de a expressão ser avaliada. Se espera que o resultado seja uma string, tem de o envolver em aspas.
 > **Novo na v4.0.20**: definir placeholderColumn como "*" devolve o registo completo em vez de uma única coluna.
 
 ```yaml
@@ -281,11 +281,11 @@ Um placeholder que aponta para um campo de expressão devolve o objeto completo,
   runLocal: true
 - name: field3
   type: expression
-  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'  
+  expression: "$(field1)[0].name"  # result : {name: 'foo'}.name => 'foo'
   runLocal: true    
 - name: field4
   type: expression
-  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible' 
+  expression: "$(field1).slice(-1)[0].name"  # result : {name: 'ansible'}.name => 'ansible'
   runLocal: true
 - name: field5
   type: enum
@@ -344,8 +344,8 @@ Para uma predefinição dinâmica baseada numa expressão, mova o item predefini
   runLocal: true
   default: __auto__     
 
-# explained : 
-# we take our default and merge it with the source where we filter out the default (to avoid doubles)    
+# explained :
+# we take our default and merge it with the source where we filter out the default (to avoid doubles)
 # the default is thus shifted to the first element, which we can now select with the default `__auto__`
 ```
 
@@ -400,11 +400,11 @@ Para tornar a predefinição dinâmica, baseada numa expressão, use uma de duas
 
 ---
 
-## Wizard e workflows
+## Assistente e workflows
 
-### Qual é a diferença entre um wizard e um workflow?
+### Qual é a diferença entre um assistente e um workflow?
 
-Um **wizard** e um **workflow** funcionam ambos por passos, mas atuam em camadas diferentes e podem ser combinados.
+Um **assistente** (wizard) e um **workflow** funcionam ambos por passos, mas atuam em camadas diferentes e podem ser combinados.
 
 | | [`workflow`](forms/workflow.html) (Workflow) | [`wizard`](forms/wizard.html) |
 |---|---|---|
@@ -418,7 +418,7 @@ Um **wizard** e um **workflow** funcionam ambos por passos, mas atuam em camadas
 **Ideia principal:** um workflow trata de *o que é executado e por que ordem*; `wizard` trata de *como o utilizador preenche o formulário*.
 
 {: .note }
-> O tipo de formulário `multistep`, com os seus `steps`, fazia a parte da execução antes da 7. Está descontinuado desde a 7 e é removido na 8: um workflow faz tudo o que um multistep faz, consulte [Formulários multistep](forms/multistep.html).
+> O tipo de formulário `multistep`, com os seus `steps`, fazia a parte da execução antes da 7. Está obsoleto desde a 7 e é removido na 8: um workflow faz tudo o que um multistep faz, consulte [Formulários multistep](forms/multistep.html).
 
 #### Só workflow
 {: .no_toc }
@@ -436,7 +436,7 @@ Um formulário `type: workflow` executa um dos workflows do designer. O utilizad
       type: text
 ```
 
-#### Só wizard
+#### Só assistente
 {: .no_toc }
 
 Um bloco `wizard:` num formulário distribui a recolha de dados por várias páginas. Só **uma** tarefa é executada no fim: as extravars juntadas de todas as páginas são enviadas para um único playbook, template ou workflow.
@@ -468,12 +468,12 @@ Um bloco `wizard:` num formulário distribui a recolha de dados por várias pág
       type: text
 ```
 
-Uma página de revisão só de leitura é acrescentada automaticamente como última página do wizard; não a declara no YAML.
+Uma página de revisão só de leitura é acrescentada automaticamente como última página do assistente; não a declara no YAML.
 
-#### Combinados (wizard sobre um workflow)
+#### Combinados (assistente por cima de um workflow)
 {: .no_toc }
 
-Um wizard pode ser colocado por cima de um formulário de workflow. O utilizador preenche as páginas do wizard e carrega em Submeter, e **só então** o workflow começa. Fazendo corresponder o `defaultModel` de um passo do wizard com o [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) de um nó, pode encaminhar **uma página do wizard para um nó**:
+Um assistente pode ser colocado por cima de um formulário de workflow. O utilizador preenche as páginas do assistente e carrega em Submeter, e **só então** o workflow começa. Fazendo corresponder o `defaultModel` de um passo do assistente com o [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) de um nó, pode encaminhar **uma página do assistente para um nó**:
 
 ```yaml
 - name: Provision and verify host
@@ -514,9 +514,9 @@ controller_workflows:
 
 `extra_vars_key` é uma procura de um só nível, por isso use um nome simples em `defaultModel` (por exemplo, `defaultModel: basics`, e não `defaultModel: input.basics`) quando quiser que correspondam.
 
-Consulte a [página Wizard](forms/wizard.html) para a referência completa das propriedades.
+Consulte a [página Assistente](forms/wizard.html) para a referência completa das propriedades.
 
-### Como mostro ou salto passos do wizard consoante uma condição?
+### Como mostro ou salto passos do assistente consoante uma condição?
 
 Use `when:` para **ocultar** um passo por completo, ou `optional: true` para deixar o utilizador **saltar** um passo visível. Os dois são independentes e, em geral, não devem ser combinados.
 
@@ -542,7 +542,7 @@ Só é mostrada a página que corresponde ao `kind` escolhido. Os passos a segui
 #### `optional: true`: permitir saltar um passo visível
 {: .no_toc }
 
-O passo é **sempre mostrado** no indicador de passos, mas o utilizador pode carregar em **Seguinte** sem o preencher, e **Submeter** é permitido mesmo que a página nunca tenha sido visitada ou concluída:
+O passo aparece no indicador de passos com um botão **Saltar** ao lado de **Seguinte**. Um passo saltado não é validado e não envia valores; todos os outros passos visíveis têm de ser concluídos com **Seguinte** antes de **Submeter** ser permitido:
 
 ```yaml
 wizard:
@@ -553,16 +553,16 @@ wizard:
     optional: true
 ```
 
-O utilizador pode abrir a página Advanced, deixá-la vazia, carregar em Seguinte e passar diretamente para a página de revisão.
+O utilizador pode premir **Saltar** na página Advanced e ir diretamente para a página de revisão, que lista o passo como saltado. **Seguinte** continua a verificar a página, por isso é preciso preencher os seus campos obrigatórios para o usar.
 
 {: .note }
 > `when:` controla a *visibilidade*; `optional:` controla *se a página tem de ser concluída*. Não os combine: para fazer desaparecer uma página, use `when:`; para a manter visível mas dispensável, use `optional:`.
 
-### Como faço referência a valores de um passo anterior do wizard?
+### Como faço referência a valores de um passo anterior do assistente?
 
 Use `$(__parent__.<stepname>.<field>)` dentro de qualquer campo de um passo posterior.
 
-O `name` de um passo do wizard (por predefinição o nome do seu `subform`) é o espaço de nomes sob o qual os seus valores são expostos aos passos seguintes:
+O `name` de um passo do assistente (por predefinição o nome do seu `subform`) é o espaço de nomes sob o qual os seus valores são expostos aos passos seguintes:
 
 ```yaml
 - name: Provision host
@@ -603,7 +603,7 @@ O `name` de um passo do wizard (por predefinição o nome do seu `subform`) é o
 Passe credenciais.
 
 As credenciais podem ser passadas de várias formas:
-* usando a propriedade de campo `asCredential`  
+* usando a propriedade de campo `asCredential`
 * usando a propriedade de formulário `credentials` (pares chave-valor)
 * usando uma extravar chamada `__credentials__`
 
@@ -629,7 +629,7 @@ fields:
   asCredential: true
   expression: "'ad'"
 
-# Method 2 : using credentials form-property   
+# Method 2 : using credentials form-property
 name: myplaybook
 type: ansible
 playbook: myplaybook.yaml
@@ -802,9 +802,9 @@ fields:
 
 Personalize o AnsibleForms.
 
-O AnsibleForms é uma aplicação web. Quando o executa de forma nativa em Node.js, pode substituir ou alterar os seus ficheiros.  
-A abordagem recomendada, no entanto, é executá-lo como imagem Docker e adicionar mapeamentos de volumes ou de ficheiros. Os projetos Docker Compose já mapeiam diretórios para manter persistentes a base de dados, os playbooks, os registos, os certificados e as chaves SSH, e pode adicionar mais mapeamentos. Um logótipo personalizado é carregado na página de definições **Logótipo**.  
-O ficheiro `custom.js` contém as suas próprias funções JavaScript para usar nas expressões. As funções incorporadas usam o prefixo `fn.` (por exemplo, fn.fnRestBasic); as funções personalizadas usam o prefixo `fnc.`.  
+O AnsibleForms é uma aplicação web. Quando o executa de forma nativa em Node.js, pode substituir ou alterar os seus ficheiros.
+A abordagem recomendada, no entanto, é executá-lo como imagem Docker e adicionar mapeamentos de volumes ou de ficheiros. Os projetos Docker Compose já mapeiam diretórios para manter persistentes a base de dados, os playbooks, os registos, os certificados e as chaves SSH, e pode adicionar mais mapeamentos. Um logótipo personalizado é carregado em **Definições > Aparência > Marca**.
+O ficheiro `custom.js` contém as suas próprias funções JavaScript para usar nas expressões. As funções incorporadas usam o prefixo `fn.` (por exemplo, fn.fnRestBasic); as funções personalizadas usam o prefixo `fnc.`.
 Da mesma forma, pode adicionar as suas próprias definições jq no ficheiro `jq.custom.definitions`.
 
 ```yaml
@@ -823,14 +823,14 @@ volumes:
 
 Ative o ytt.
 
-Para usar o ytt, defina `USE_YTT=1`.  
+Para usar o ytt, defina `USE_YTT=1`.
 Para mais informação sobre o ytt, consulte https://carvel.dev/ytt/.
 
 {: .important }  
-> Esta funcionalidade não foi testada de forma extensiva, e não foi recebido nenhum feedback desde que foi adicionada como melhoria.  
+> Esta funcionalidade não foi testada de forma extensiva, e não foi recebido nenhum feedback desde que foi adicionada como melhoria.
 > Ao usar o ytt, tem de desativar o designer: o designer converte os ficheiros YAML em JSON intermédio e descarta a sintaxe do ytt (que consiste em comentários YAML).
 
-Tem de existir um diretório `lib` no diretório raiz; é incluído automaticamente na chamada ao ytt. Os dados podem ser fornecidos globalmente definindo variáveis de ambiente com prefixo:  
+Tem de existir um diretório `lib` no diretório raiz; é incluído automaticamente na chamada ao ytt. Os dados podem ser fornecidos globalmente definindo variáveis de ambiente com prefixo:
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -884,7 +884,7 @@ constants:
 
 ### Como restrinjo o que os utilizadores podem fazer (opções de função)?
 
-Para além de restringir que formulários uma função pode ver, as `options` de uma função ativam ou desativam funcionalidades da interface para os seus membros. Consulte [Opções de função](repositories/roles.html#role-options) para conhecer cada opção, a sua predefinição e a forma como as opções se combinam entre funções.
+Para além de restringir que formulários uma função pode ver, as `options` de uma função ativam ou desativam funcionalidades da interface para os seus membros. Consulte [Opções de função](repositories/role-options.html) para conhecer cada opção, a sua predefinição e a forma como as opções se combinam entre funções.
 
 ### Como implemento uma lógica RBAC própria nos meus playbooks ou formulários?
 
@@ -1165,7 +1165,7 @@ Referencie os valores do pai com a sintaxe de expressão padrão `$(...)`:
 
 ### Como migro de `table` / `tableFields` para `list` / `subform`?
 
-O campo `table` e a propriedade `tableFields` foram descontinuados na 6.2.0 e removidos na 7.0.0, e um formulário que ainda os use falha a validação. Para migrar:
+O campo `table` e a propriedade `tableFields` ficaram obsoletos na 6.2.0 e foram removidos na 7.0.0, e um formulário que ainda os use falha a validação. Para migrar:
 
 1. Extraia as colunas de `tableFields` para um novo formulário `type: subform` com `formfields` normais
 2. Substitua o campo `table` por um campo `list` que referencie o subform através de `subform: MySubformName`
@@ -1272,3 +1272,4 @@ A propriedade `from` das colunas enum de `tableFields` preenchia as opções das
 
 {: .note }
 > `$(__parent__.available_departments)` devolve o **valor atual** desse campo, por isso, se esse campo for ele próprio um campo de expressão dinâmico, o subform vê sempre o resultado mais recente avaliado no pai.
+

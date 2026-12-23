@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Runner AnsibleForms
+title: "Runner AnsibleForms"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 858da0c23524425d32845356861b035336d071eb
+translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
 ---
 
 # Runner AnsibleForms
 {: .no_toc }
 
-Własny runner AnsibleForms, w Go: każde zadanie we własnym kontenerze
+Runner playbooków i workflowów: każde zadanie we własnym kontenerze
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ Własny runner AnsibleForms, w Go: każde zadanie we własnym kontenerze
 
 ---
 
-Dla administratorów: czym jest własny runner AnsibleForms, gdzie działa i czego może dotykać.
+Dla administratorów: czym jest runner AnsibleForms, gdzie działa i czego może dotykać.
 
 | Strona | Co omawia |
 |---|---|
@@ -31,13 +31,13 @@ Dla administratorów: czym jest własny runner AnsibleForms, gdzie działa i cze
 | [Kubernetes](kubernetes.html) | Uruchamianie go w klastrze, każde zadanie we własnym podzie, i Role, której potrzebuje |
 | [Kilka runnerów](../several.html) | Pojemność, kilka runnerów i co się dzieje, gdy któryś się zatrzyma lub padnie |
 | [Inne centrum danych](../another-datacenter.html) | Runbook: dodanie runnera w drugim centrum danych, od pustego hosta do pierwszego zadania |
-| [Runner Node](../run.html) | Pierwszy runner, napisany w Node.js: przestarzały i usunięty w 8.0 |
+| [Runner Node](../run.html) | Pierwszy runner, napisany w Node.js: przestarzały i do usunięcia w 8.0 |
 
 ---
 
 ## Czym jest
 
-AnsibleForms nie uruchamia żadnego playbooka w kontenerze kontrolera: zadanie formularza `ansible` lub workflow trafia do [runnera](../../runners.html) typu AnsibleForms. Tym runnerem jest Runner, osobny produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), napisany w Go. Dołącza do kontrolera i uruchamia playbooki i workflowy, które przekazuje mu kontroler, każde w nowym, własnym kontenerze, na Dockerze, Podmanie lub Kubernetesie, usuwanym po zakończeniu zadania. Kontener uruchamia obraz [środowiska wykonawczego](../../runtime-environments.html).
+AnsibleForms nie uruchamia żadnego playbooka w kontenerze kontrolera: zadanie formularza `ansible` lub workflow trafia do [runnera](../../runners.html) typu AnsibleForms. Ten runner to osobny produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner). Dołącza do kontrolera i uruchamia playbooki i workflowy, które przekazuje mu kontroler, każde w nowym, własnym kontenerze, na Dockerze, Podmanie lub Kubernetes, usuwanym po zakończeniu zadania. Kontener uruchamia obraz [środowiska wykonawczego](../../runtime-environments.html).
 
 Komunikuje się z kontrolerem przez jeden WebSocket i nie ma żadnych poświadczeń do bazy danych ([`RTE_MODE`](settings.html#the-controller) `outbound` lub `inbound`, zobacz [Tryby](../modes.html)). Przestarzały tryb bazy danych zostaje na [runnerze Node](../run.html) do 8.0: runner wciąż w trybie bazy danych najpierw przechodzi na tryb gniazda, jak pokazuje [Baza danych (przestarzały)](../modes.html#database-deprecated).
 
@@ -54,7 +54,7 @@ Runner to długo działający kontener lub usługa, którą uruchamiasz sam, obo
 | [Instalator](../../installation/installer.html) | Docker Compose lub chart Helm jak wyżej albo własny runner na serwerze, który prosi o dołączenie i czeka na zatwierdzenie przez admina |
 | `docker run` lub `podman run` | Ty, jak pokazuje [Docker i Podman](docker.html), na dowolnym hoście, który dociera do kontrolera albo do którego dociera kontroler |
 
-Silnik kontenerów należy do Ciebie: Docker lub Podman na hoście albo Twój klaster Kubernetes, instalowane i aktualizowane przez Ciebie. Kontroler nigdy się z nim nie komunikuje: robi to tylko runner, przez gniazdo silnika lub API Kubernetes, aby uruchamiać kontenery swoich zadań.
+Silnik kontenerów należy do ciebie: Docker lub Podman na hoście albo twój klaster Kubernetes, instalowane i aktualizowane przez ciebie. Kontroler nigdy się z nim nie komunikuje: robi to tylko runner, przez gniazdo silnika lub API Kubernetes, aby uruchamiać kontenery swoich zadań.
 
 ---
 
@@ -67,13 +67,13 @@ Kontroler przekazuje każde zadanie jednemu ze swoich runnerów, z plikami playb
 3. **Wynik** : wynik, zdarzenia i zakończenie zadania wracają jako numerowane linie, które runner czyta jako logi kontenera i wysyła do kontrolera, z zamaskowanymi sekretami
 4. **Koniec** : kontener jest usuwany po zakończeniu zadania. Przerwanie zatrzymuje kontener
 
-Runner i jego zadania nie współdzielą niczego w sieci ani na dysku. Zrestartowany runner odnajduje kontenery swoich zadań i czyta dalej od miejsca, w którym przerwał, a to, czego kontroler jeszcze nie zapisał, jest wysyłane ponownie po ponownym połączeniu.
+Runner i jego zadania nie współdzielą niczego w sieci ani na dysku. Zrestartowany runner z tą samą nazwą hosta odnajduje kontenery swoich zadań i czyta dalej od miejsca, w którym przerwał (zobacz [Gdy runner się zatrzyma lub padnie](../several.html#when-a-runner-stops-or-dies)), a to, czego kontroler jeszcze nie zapisał, jest wysyłane ponownie po ponownym połączeniu.
 
 ---
 
 ## Wstrzymanie i wznowienie
 
-Od Runnera 7.10.0 zadanie playbooka można wstrzymać i wznowić na Dockerze, Podmanie i Kubernetesie, tak jak na runnerze Node. Wstrzymanie pozwala playbookowi dokończyć bieżący task i zatrzymuje go przed następnym, z żywym procesem, aż wznowienie pozwoli mu działać dalej. Runner zachowuje wstrzymania przez restart, a playbook, którego kontener restart utracił, wznawia się od pierwszego niedokończonego taska.
+Od runnera 7.10.0 zadanie playbooka można wstrzymać i wznowić na Dockerze, Podmanie i Kubernetes, tak jak na runnerze Node. Wstrzymanie pozwala playbookowi dokończyć bieżący task i zatrzymuje go przed następnym, z żywym procesem, aż wznowienie pozwoli mu działać dalej. Runner zachowuje wstrzymania przez restart, a playbook, który zapisywał [punkty kontrolne](../../jobs/pausing.html#resuming-after-a-runner-restart) i którego kontener przepadł przy restarcie, jest wstrzymany: wznowienie uruchamia go ponownie od pierwszego niedokończonego taska.
 
 Wstrzymanie nie dociera do każdego zadania:
 
@@ -129,7 +129,7 @@ Traktuj jego kontener, gniazdo silnika, które trzyma, jego obrazy i środowisko
 
 Dla kontrolera oba są runnerami typu AnsibleForms, a kontroler może mieć po kilka każdego z nich.
 
-| | Runner Node | Runner |
+|  | Runner Node | Runner AnsibleForms |
 |---|---|---|
 | Napisany w | Node.js, kontroler z `AF_ROLE=rte` | Go, jedna statyczna binarka |
 | Tryby | `outbound`, `inbound` i `database` (przestarzały) | `outbound` i `inbound` |

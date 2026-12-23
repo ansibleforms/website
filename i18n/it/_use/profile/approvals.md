@@ -1,96 +1,58 @@
 ---
 layout: default
-title: Approvazioni
-parent: Il tuo profilo
-nav_order: 6
-translated_from: ee21a50a3e8e328c74d2ed11236047ca0b9ab300
+title: "Approvazioni"
+nav_order: 5
+has_children: true
+has_toc: false
+translated_from: ba18c917823bc7a7112f5147e4a48d3883fd4a74
 ---
 
 # Approvazioni
 {: .no_toc }
 
-Le tue approvazioni a un utente, gruppo o ruolo mentre sei via
+Approvare o rifiutare i job che ti attendono, e passare ad altri le tue approvazioni mentre sei via
 {: .fs-6 .fw-300 }
 
-1. TOC
-{:toc}
+---
+
+Per chiunque approvi job: cosa ti attende, e chi risponde mentre sei via.
 
 ---
 
-## Cosa fa una delega
+## Come funzionano le approvazioni
 
-Dalla 7.12.0 una delega affida le tue approvazioni a qualcun altro per un periodo, per una vacanza per esempio. Va a uno dei tre:
+Un modulo può chiedere un'approvazione prima di essere eseguito, o tra due dei suoi passi. Il suo job attende allora che le persone nominate dal modulo abbiano risposto, e prosegue o termina secondo la loro risposta.
 
-- **Un utente**: quell'utente vota al tuo posto.
-- **Un gruppo**: qualsiasi membro del gruppo vota al tuo posto.
-- **Un ruolo**: chiunque abbia il ruolo vota al tuo posto.
+Puoi rispondere nell'app, o partire da un messaggio: dalla 7.12.0 una richiesta in Slack, Microsoft Teams, Telegram o nella tua mail ha **Approva** e **Rifiuta**. Con un'[app Slack](../notification-channels/slack.html#voting-from-slack) voti in Slack stesso; gli altri aprono il job in AnsibleForms, dove confermi (vedi [Dove puoi rispondere](approvals/answering.html#where-you-can-answer)).
 
-Dal primo all'ultimo giorno, entrambi inclusi, nel fuso orario dell'app (**Impostazioni > Aspetto > Valori predefiniti**), il tuo delegato approva o rifiuta al tuo posto in ogni fase di approvazione che ti indica: tramite uno dei tuoi ruoli, uno dei tuoi gruppi o il tuo utente. Vedi [Delega](../forms/approval.html#delegation) nella pagina dell'approvazione.
-
-- Un gruppo o un ruolo viene verificato al momento del voto: chi ne fa parte allora può votare al tuo posto.
-- Conti una volta nel quorum della fase, chiunque voti per te.
-- I voti del job dicono chi ha votato e per chi: `approved by john, for ldap/maria`.
-- Tramite un gruppo o un ruolo dicono anche quale: `approved by john (ldap/DBAs), for ldap/maria`.
-- Il tuo delegato non vota mai per te su un job che hai avviato tu, a meno che l'approvazione non imposti `allowSelf`.
-- Il tuo delegato non può passare ad altri ciò che gli hai delegato, e una delega non ha effetto finché uno di voi è bloccato.
-- I tuoi gruppi sono quelli del tuo ultimo accesso: un utente di directory che non ha mai effettuato l'accesso non ne ha ancora.
+Mentre sei via, una delega permette a qualcun altro di rispondere per te. Come un modulo chiede un'approvazione è descritto in [Punti di approvazione](../forms/approval.html), per chi crea i moduli.
 
 ---
 
-## La vista
+## Cosa può fare un'approvazione
 
-Dalla 7.12.0 **Profilo > Approvazioni** ha due schede, ognuna una tabella con il suo conteggio accanto al nome:
+La release 7.12.0 ha introdotto tutto questo. Il modulo imposta gli approvatori, le fasi e il limite di tempo; il resto vale per ogni approvazione:
 
-- **Le mie deleghe** (`/profile/approvals`): le deleghe che hai dato, con **Delegato a**, il primo e l'ultimo giorno e un commento.
-- **Delegate a me** (`/profile/approvals/to-me`): le deleghe che ti raggiungono, con **Delegato da**, in sola lettura.
+| Cosa | Cosa significa per te | Per saperne di più |
+|---|---|---|
+| **Più approvatori (quorum)** | Il job attende che abbia approvato un numero sufficiente di persone diverse, per esempio 2 su 3 | [Più approvatori](../forms/approval.html#several-approvers) |
+| **Fasi** | Un gruppo approva dopo l'altro, ogni fase con i propri approvatori e il proprio quorum | [Approvatori e fasi](../forms/approval.html#approvers-and-stages) |
+| **Gruppi e utenti** | Gli approvatori si nominano per gruppo o per utente, oltre che per ruolo | [Approvatori e fasi](../forms/approval.html#approvers-and-stages) |
+| **Limite di tempo** | Quando nessuno decide in tempo, il job viene rifiutato, o approvato, da solo | [Un limite di tempo](../forms/approval.html#a-time-limit) |
+| **Delega** | Un utente, un gruppo o un ruolo risponde per te mentre sei via | [Delegare le tue approvazioni](approvals/delegating.html) |
+| **Rispondere da un messaggio** | Slack, Teams, Telegram e la mail portano **Approva** e **Rifiuta** | [Dove puoi rispondere](approvals/answering.html#where-you-can-answer) |
+| **Commenti e voti** | Tu dici perché, e il job mostra chi ha votato, quando e per chi | [Chi ha votato](approvals/answering.html#who-voted) |
 
-**Delegate a me** elenca quelle date a te per nome, e quelle che ti raggiungono tramite uno dei tuoi gruppi o ruoli. La sua colonna **Delegato a** mostra quale. Ogni scheda ha la solita ricerca, **Colonne** ed **Esporta CSV** sulla riga del titolo.
-
----
-
-## Una nuova delega
-
-**Nuova delega**, sulla riga del titolo di **Le mie deleghe**, apre una finestra di dialogo. Il suo primo campo, **Delega a**, sceglie il tipo: **Utente**, **Gruppo** o **Ruolo**. Il campo sotto segue la scelta:
-
-- **Utente**: `ldap/maria`. Chi approva al tuo posto, come tipo/nome; un nome semplice è locale.
-- **Gruppo**: `ldap/DBAs`. Qualsiasi membro del gruppo può approvare al tuo posto.
-- **Ruolo**: `dba`. Chiunque abbia il ruolo può approvare al tuo posto.
-
-Mentre scrivi suggerisce i tuoi gruppi e ruoli, e tutti gli utenti, gruppi e ruoli quando puoi vederli nelle impostazioni. Un nome sconosciuto è comunque accettato, come un utente di directory che non ha ancora fatto l'accesso.
-
-Poi **Inizio** e **Fine**, il primo e l'ultimo giorno, e un **Commento** facoltativo, per esempio il motivo.
-
-- Una delega a se stessi, una che finisce prima di iniziare o una che si sovrappone a un'altra delle tue viene rifiutata.
-- **Rimuovi delega**, nel menu di una riga, ne termina una.
-- Una delega conservata in un repository mostra invece un lucchetto e si modifica nei suoi file.
+Due regole garantiscono che guardi anche una seconda persona: dalla 7.3.0 non approvi un job che hai avviato tu, e dalla 7.12.0 non approvi due fasi dello stesso job. Un modulo può togliere l'una o l'altra.
 
 ---
 
-## Chi può delegare
+## In questa sezione
 
-Ogni utente può farlo, a meno che uno dei suoi ruoli non disattivi l'opzione di ruolo `allowApprovalDelegation` (vedi [Opzioni di ruolo](../repositories/roles.html#role-options)). In quel caso la vista lo dice e non offre **Nuova delega**.
+Ogni argomento ha una pagina dedicata:
 
----
-
-## Tutte le deleghe, nelle impostazioni
-
-**Impostazioni > Accesso > Deleghe** elenca le deleghe di tutti gli utenti, per un admin, con l'icona di un utente, di un gruppo o di un ruolo davanti a ogni delegato. **Nuovo** e **Modifica** aprono la stessa finestra, anche con **Utente**. Una delega può anche venire da un repository con il tipo di utilizzo **Deleghe**, in un elenco `controller_approval_delegations:` (vedi [Configurazione in git](../repositories/config-as-code.html#approval-delegations)), o dalla sezione `approval_delegations:` del seed:
-
-```yaml
-controller_approval_delegations:
-  - user: ldap/maria
-    delegate_to: ldap/john
-    start: 2026-12-24
-    end: 2027-01-06
-    comment: Christmas holidays
-
-  - user: ldap/tom
-    delegate_type: group
-    delegate_to: ldap/DBAs
-    start: 2027-02-01
-    end: 2027-02-14
-```
-
-`delegate_type` è `user`, `group` o `role`, `user` se omesso, e dice cosa indica `delegate_to`.
-
-Ogni voce è trovata dal suo utente e dal suo primo giorno.
+| Pagina | Cosa tratta |
+|---|---|
+| [Rispondere a un'approvazione](approvals/answering.html) | Approvare o rifiutare un job nell'app, in Slack, o da un messaggio in Teams, Telegram o nella tua mail |
+| [Delegare le tue approvazioni](approvals/delegating.html) | Far approvare qualcun altro per te mentre sei via |
+| [Gestire le deleghe](approvals/managing.html) | Chi può delegare, e le deleghe di ogni utente |

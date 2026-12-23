@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Een kwetsbaarheid melden
-nav_order: 4
-translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
+title: "Een kwetsbaarheid melden"
+nav_order: 5
+translated_from: 638293db9a6911d7c97ddada92f6be8b4a6f02ff
 ---
 
 # Een kwetsbaarheid melden
@@ -18,7 +18,7 @@ Hoe je een beveiligingsprobleem vertrouwelijk meldt, en wat er daarna gebeurt
 
 ## Meld het vertrouwelijk
 
-AnsibleForms bewaart inloggegevens en vault-tokens, dus meld een beveiligingsprobleem nooit in een openbaar issue:
+AnsibleForms bewaart referenties en vault-tokens, dus meld een beveiligingsprobleem nooit in een openbaar issue:
 
 1. Open **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: een vertrouwelijke advisory die alleen de maintainers zien.
 2. Is die pagina voor jou niet beschikbaar, open dan een gewoon issue waarin je alleen zegt dat je een beveiligingsmelding hebt en vraagt om een vertrouwelijk kanaal: geen details, geen reproductie, geen versienummers. Een maintainer opent een vertrouwelijke advisory en nodigt je daarvoor uit.
@@ -34,7 +34,7 @@ Hoe meer hiervan een melding bevat, hoe sneller het wordt opgelost:
 * Wat een aanvaller wint: de gegevens van een andere gebruiker, een playbook dat hij niet mag uitvoeren, de host, of adminrechten.
 * De versie, en hoe die is uitgerold: Docker, Kubernetes, of native geïnstalleerd.
 * Een reproductie, of het verzoek dat het probleem veroorzaakt.
-* Of er een aangemelde gebruiker voor nodig is, en met welke [rolopties](../repositories/roles.html).
+* Of er een aangemelde gebruiker voor nodig is, en met welke [rolinstellingen](../repositories/roles.html).
 
 ---
 
@@ -60,5 +60,5 @@ Het beleid trekt de grens waar het rollenmodel die trekt:
 |---|---|
 | Alles wat een aangemelde gebruiker kan bereiken buiten wat zijn rol toestaat | Bevindingen waarvoor het adminaccount al gecompromitteerd moet zijn: een admin die elk playbook kan uitvoeren, is het product |
 | Alles wat bereikbaar is zonder aan te melden | Scannerrapporten zonder aangetoonde impact |
-| Opgeslagen inloggegevens die leesbaar worden, of in een log terechtkomen | |
+| Een opgeslagen referentie die leesbaar wordt, of in een log terechtkomt | |
 | Injectie in de shell, de database of de browser | |

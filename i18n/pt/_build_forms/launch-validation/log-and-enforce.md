@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Registar e impor
-parent: Validação no lançamento
+title: "Registar e impor"
+parent: "Validação no lançamento"
 nav_order: 2
-translated_from: fce4ebc944f0dccc07f34d1f02e31742c4b0135a
+translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 ---
 
 # Registar e impor
@@ -24,14 +24,14 @@ Cada lançamento é verificado, mas para o utilizador nada muda. É escrito um a
 - o lançamento **seria recusado**, com o motivo (só nomes de campos e tipos de regras, nunca valores):
 
   ```
-  Launch validation would refuse form 'Create VM' for alice (launch validation 'log') :
-  failing rules : hostname (regex) ; failing rows : disks[1].size (maxValue)
+  Launch validation would refuse form 'Create VM' for alice (launch validation 'log'):
+  failing rules: hostname (regex) ; failing rows: disks[1].size (maxValue)
   ```
 
 - as extravars que o cliente enviou **diferem** das que o servidor constrói, com as chaves de primeiro nível que diferem:
 
   ```
-  Launch of form 'Create VM' : the extravars differ from the ones the server builds for
+  Launch of form 'Create VM': the extravars differ from the ones the server builds for
   created_at, vm (launch validation 'log' ; 'enforce' would run the server's)
   ```
 
@@ -69,7 +69,7 @@ Com `enforce`, um lançamento inválido é recusado, e um válido é executado c
 - `invalid` - campos que violam uma regra, escolhas que não são uma das opções, e campos list com uma linha que falha;
 - `waiting` - campos que não puderam ser avaliados (um campo de que precisam nunca recebeu valor);
 - `validationErrors` - por campo, cada regra que falha com a mensagem que o navegador mostra;
-- `rowErrors` - por campo list, as linhas que falham (ver [Linhas de listas](list-rows-and-subforms.html));
+- `rowErrors` - por campo list, as linhas que falham (consulte [Linhas de listas](list-rows-and-subforms.html));
 - `uploads` - campos de ficheiro cujo carregamento não pôde ser verificado.
 
 Um lançamento **sem `rawFormData`** também é recusado: os seus valores não podem ser verificados.

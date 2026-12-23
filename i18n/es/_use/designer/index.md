@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Diseñador
-nav_order: 1
+title: "Diseñador"
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 66d2d24bbc2020d2aa740c630c75cb8400acee12
+translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
 ---
 
 # Diseñador
@@ -21,7 +21,7 @@ Edita formularios, playbooks, inventarios y workflows en el navegador
 
 Para autores de formularios: las secciones del diseñador y lo que muestra cada una de sus pestañas.
 
-El diseñador necesita la [opción de rol](../repositories/roles.html#role-options) `showDesigner`. Edita un elemento cada vez, un formulario, un playbook o un archivo de workflow, con sus secciones en el menú de la izquierda. Cada tipo de archivo necesita además su propia opción, todas activadas por defecto: `allowPlaybookDesign` para los **Playbooks**, `allowWorkflowDesign` para los **Flujos de trabajo**, `allowInventoryDesign` para los **Inventarios** y `allowVarsFileDesign` para los **Archivos de variables**. Sin ella, su sección es de solo lectura y el servidor se niega a guardar, crear, eliminar o hacer push de sus archivos; los formularios y workflows aún pueden elegirlos. Los **Formularios**, las **Categorías** y las **Constantes** necesitan `allowFormDesign` del mismo modo: sin ella son de solo lectura, y el servidor se niega a guardarlos, hacer pull o hacer push de ellos. Solo una persona edita a la vez: consulta [El bloqueo del diseñador](lock.html). Un rol también puede ocultar los formularios, playbooks y workflows de otros equipos: consulta [Diseñadores limitados](#limited-designers).
+El diseñador necesita la [opción de rol](../repositories/role-options.html) `showDesigner`. Edita un elemento cada vez, un formulario, un playbook o un archivo de workflow, con sus secciones en el menú de la izquierda. Cada tipo de archivo necesita además su propia opción, todas activadas por defecto: `allowPlaybookDesign` para los **Playbooks**, `allowWorkflowDesign` para los **Flujos de trabajo**, `allowInventoryDesign` para los **Inventarios**, `allowVarsFileDesign` para los **Archivos de variables** y `allowRteDesign` para los **Entornos de ejecución** (compilar uno necesita `allowRteBuild`, propia de un admin salvo que un rol la dé). Sin ella, su sección es de solo lectura y el servidor se niega a guardar, crear, eliminar o hacer push de sus archivos; los formularios y workflows aún pueden elegirlos. Los **Formularios**, las **Categorías** y las **Constantes** necesitan `allowFormDesign` del mismo modo: sin ella son de solo lectura, y el servidor se niega a guardarlos, hacer pull o hacer push de ellos. Un rol también puede ocultar los formularios, playbooks y workflows de otros equipos: consulta [Diseñadores limitados](#limited-designers). Solo una persona edita a la vez: consulta [El bloqueo del diseñador](lock.html).
 
 ---
 
@@ -40,7 +40,7 @@ Cada sección edita un tipo de archivo, guardado en local o en un [repositorio](
 | **Flujos de trabajo** | Los archivos de [workflow](../workflows/) |
 | **Entornos de ejecución** | Los [entornos de ejecución](../rte/designer.html#build-it-in-the-designer) que compila un builder, desde la 7.9.0 |
 
-Cada sección lista sus archivos en un explorador de archivos junto a su editor y abre el primero; una sección que aún no tiene archivos lo indica.
+Cada sección lista sus archivos en un explorador de archivos junto a su editor y abre el primero; una sección que aún no tiene archivos lo indica. Desde la 7.10.0, el menú de la izquierda cuenta los elementos de cada sección mientras el diseñador está activado.
 
 ---
 
@@ -53,9 +53,10 @@ Desde la 7.9.0 el explorador de archivos de cada sección funciona igual, con lo
 | **>** | Pliega el explorador para dar sitio al editor; el mismo botón lo vuelve a mostrar |
 | **Contraer todo** | Pliega todas las carpetas, y las despliega todas de nuevo cuando ya están todas plegadas |
 | **Buscar** | La lupa abre un cuadro que filtra los archivos por nombre |
-| **Nueva carpeta**, **Nuevo archivo** | Una carpeta o un archivo en la ruta que escribes. En Formularios, Categorías, Constantes, Playbooks, Archivos de variables y Flujos de trabajo; en Playbooks y Flujos de trabajo con varios lugares (archivos locales, repositorios) el diálogo también pregunta dónde va |
+| **Nueva carpeta**, **Nuevo archivo** | Una carpeta o un archivo en la ruta que escribas; en los Inventarios, dentro del inventario seleccionado; en los Entornos de ejecución, una definición nueva. En las secciones de archivos con varios lugares (archivos locales, repositorios), el diálogo pregunta también dónde va |
+| **Nuevo inventario** | Solo en los Inventarios: un nuevo [inventario local](#local-inventories) |
 
-El archivo en el que se hace clic es el que abre el editor, y un archivo se elimina con la **×** roja de su fila, tras una pregunta que lo nombra. Una carpeta se conserva cuando se guarda un archivo en ella. Un archivo nuevo aparece al momento en el explorador y se escribe con **Guardar**; su **×** roja o **Revertir** lo descarta. Guardar sobre un archivo cambiado entretanto, en otra pestaña o por un pull, se rechaza: recárguelo antes. Los Inventarios listan cada inventario con sus archivos `group_vars` y `host_vars`, y los Entornos de ejecución cada definición, con **Nuevo entorno de ejecución** en la cabecera.
+El archivo en el que se hace clic es el que abre el editor, y un archivo se elimina con la **×** roja de su fila, tras una pregunta que lo nombra. Una carpeta se conserva cuando se guarda un archivo en ella. Un archivo nuevo aparece al momento en el explorador y se escribe con **Guardar**; su **×** roja o **Revertir** lo descarta. En los Formularios, las Categorías y las Constantes, un archivo eliminado desaparece con el próximo **Guardar**; en las demás secciones se elimina al momento. Guardar sobre un archivo cambiado entretanto, en otra pestaña o por un pull, se rechaza: recárgalo antes. Los Inventarios listan cada inventario con sus archivos `group_vars` y `host_vars`, y los Entornos de ejecución cada definición. En los Formularios, un clic derecho en una carpeta, un archivo o un formulario abre un menú para renombrarlo, duplicarlo, moverlo, descargarlo o eliminarlo, según corresponda; un formulario también se puede arrastrar a otro archivo.
 
 El cuadro de búsqueda de la línea del título busca un texto en el YAML abierto: marca cada lugar donde aparece. Funciona en la pestaña **YAML**, una vez que el bloqueo del diseñador es tuyo.
 
@@ -67,7 +68,7 @@ Todas las secciones tienen las mismas tres pestañas, todas sobre el mismo YAML:
 
 - **YAML** es el archivo tal como está escrito.
 - **Visual** lo edita con campos. Solo cambian las claves que toca una edición, así que los comentarios y el resto quedan como estaban escritos.
-- **Vista previa** muestra lo que hace, y no edita nada.
+- **Vista previa** muestra lo que hace, y no edita nada. En los Entornos de ejecución se llama **Archivos**.
 
 Lo que muestran las pestañas Visual y Vista previa, sección por sección:
 
@@ -80,6 +81,7 @@ Lo que muestran las pestañas Visual y Vista previa, sección por sección:
 | **Playbooks** | Los plays: el nombre de cada play, sus hosts, **Become**, **Recoger facts** y roles, y sus tareas, cada una con su módulo y argumentos | El esquema del playbook: sus plays, con sus hosts, roles y tareas, y los playbooks que importa |
 | **Inventarios** | Los grupos, sus grupos hijos, sus hosts y las variables que define cada uno | El inventario como árbol, con sus `group_vars` y `host_vars` |
 | **Flujos de trabajo** | El grafo del workflow, para [editarlo](../workflows/designer.html) | Una [ejecución de prueba](../workflows/designer.html#trying-it-out): haz clic en un nodo para que falle |
+| **Entornos de ejecución** | Los campos de la definición: imagen base, versiones, colecciones, paquetes, registro y clave de firma | **Archivos**: el Dockerfile con el que se compila, y los archivos que copia |
 
 Cuando el YAML no se puede leer, las pestañas Visual y Vista previa dicen por qué, con **Ver en YAML** para abrir el YAML en esa línea.
 
@@ -87,9 +89,7 @@ Cuando el YAML no se puede leer, las pestañas Visual y Vista previa dicen por q
 
 ## La barra de herramientas
 
-Desde la 7.9.0 cada sección tiene la misma barra de herramientas: la misma acción tiene el mismo icono, en el mismo sitio, en todas las secciones.
-
-Un botón que tiene una sección se muestra siempre, y se atenúa mientras no puede actuar, como **Push** antes de que haya algo que enviar.
+Desde la 7.9.0 cada sección tiene la misma barra de herramientas: la misma acción tiene el mismo icono, en el mismo sitio, en todas las secciones. Un botón que tiene una sección se muestra siempre, y atenuado mientras no puede actuar, como **Push** antes de que haya algo que enviar.
 
 | Botón | Qué hace |
 |---|---|
@@ -99,11 +99,23 @@ Un botón que tiene una sección se muestra siempre, y se atenúa mientras no pu
 | **Guardar** | Escribe las ediciones; **Guardar (local)** en una sección con un repositorio |
 | **Push** | Hace commit y push del repositorio, naranja mientras esperan cambios guardados. El contenido que aún no está en ningún repositorio pregunta adónde va, consulta [Enviar contenido local](../repositories/designer.html#pushing-local-content) |
 | **Restaurar** | Recupera una versión anterior, consulta [Restaurar una versión anterior](#restore-an-earlier-version) |
-| **Añadir** | En la pestaña Visual: un campo, una categoría, una constante, o una variable del archivo de variables abierto |
+| **Compilar** | En los Entornos de ejecución: compila el que está abierto en un [builder](../rte/designer.html#build-it-in-the-designer), naranja mientras haya cambiado desde su última compilación correcta |
+| **Añadir** | En la pestaña Visual: un campo, una categoría, una constante o una variable del archivo de variables abierto. Las Categorías y las Constantes lo tienen también en la pestaña YAML, con **Editar** para todas ellas en un diálogo |
 | **Recargar** | Uno en cada sección. Formularios, Categorías y Constantes hacen antes pull de sus repositorios cuando los hay (**Cargar (repositorio)**), y si no se leen de nuevo; las demás secciones vuelven a leer sus archivos |
+| **Cambios desde el último guardado** | Lo que cambian las ediciones, línea a línea |
+| **Descargar YAML** | El YAML abierto, como archivo |
 | **Revertir** | Vuelve al archivo tal como se guardó por última vez |
 
-La pestaña YAML añade los botones del editor de texto en cada sección, también en Entornos de ejecución: deshacer, rehacer, cortar, copiar, pegar, formatear, buscar y reemplazar, los cambios desde el último guardado y **Descargar YAML**.
+La pestaña YAML añade los botones del editor de texto en todas las secciones: deshacer, rehacer, cortar, copiar, pegar, formatear, y buscar y reemplazar. En los Entornos de ejecución añade además botones que definen la arquitectura, las versiones, las colecciones, los paquetes, el registro y la clave de firma.
+
+Los Formularios añaden botones para el formulario abierto. Para un subformulario solo funcionan la configuración, las propiedades de campos y las constantes:
+
+| Botón | Qué hace |
+|---|---|
+| **Configuración del formulario**, **Propiedades de campos** | Abren la pestaña **Visual** |
+| **Elegir icono**, **Elegir fondo**, **Imagen del formulario** | El aspecto de su mosaico en la página Formularios |
+| **Asignar categorías**, **Asignar roles** | Dónde aparece, y quién puede usarlo |
+| **Insertar constante** | Pone la referencia de una constante en el cursor |
 
 ---
 
@@ -122,7 +134,7 @@ Desde la 7.9.0 cada sección tiene un botón **Importar**, atenuado mientras la 
 
 ## Restaurar una versión anterior
 
-Desde la 7.9.0 cada sección puede recuperar una versión anterior de lo que está abierto, en un solo diálogo.
+Desde la 7.9.0 cada sección puede recuperar una versión anterior de lo que está abierto.
 
 | Sección | Las versiones listadas |
 |---|---|
@@ -130,17 +142,15 @@ Desde la 7.9.0 cada sección puede recuperar una versión anterior de lo que est
 | **Entornos de ejecución** | El historial de git del archivo que contiene la definición, y cada versión muestra la entrada de esa definición |
 | **Formularios**, **Categorías**, **Constantes** | Las copias de seguridad de la configuración, como antes (solo sin un repositorio de formularios, o con la configuración en la base de datos) |
 
-**Restaurar una versión anterior** lista las versiones, la más reciente primero. Una versión elegida muestra en qué se diferencia del texto abierto, bajo **Lo que cambia Restaurar**; **Restaurar** la pone en el editor, sin guardar, así que **Guardar** la conserva y **Revertir** la descarta. Una versión del archivo de un entorno de ejecución sin su entrada muestra el archivo entero, y no se puede restaurar. Las instantáneas locales se guardan en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+Los Formularios, las Categorías y las Constantes restauran una copia de seguridad completa de una vez, con **¿Hacer una copia de seguridad antes de restaurar?** para conservar lo que hay ahora. En las demás secciones, **Restaurar una versión anterior** lista las versiones, la más reciente primero. Una versión elegida muestra en qué se diferencia del texto abierto, bajo **Lo que cambia Restaurar**; **Restaurar** la pone en el editor, sin guardar, así que **Guardar** la conserva y **Revertir** la descarta. Una versión del archivo de un entorno de ejecución sin su entrada muestra el archivo entero, y no se puede restaurar. Las instantáneas locales se guardan en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Inventarios locales
 
-Desde la 7.9.0 **Nuevo inventario** crea el inventario primero en la carpeta de inventarios locales, así que no hace falta ningún repositorio para empezar uno.
+Desde la 7.9.0 **Nuevo inventario** crea el inventario primero en la carpeta de inventarios locales, así que no hace falta un repositorio para empezar uno. Pide primero el nombre del inventario, comprobado mientras se escribe: letras, dígitos, puntos, guiones y guiones bajos, y que no exista ya un inventario con ese nombre. El inventario es entonces una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con su `inventory.yaml` y `group_vars/all.yaml`, y un formulario lo nombra con `inventory:` como cualquier otro.
 
-Pide primero el nombre del inventario, comprobado mientras se escribe: letras, dígitos, puntos, guiones y guiones bajos, y que no exista ya un inventario con ese nombre. El inventario es entonces una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con su `inventory.yaml` y `group_vars/all.yaml`, y un formulario lo nombra con `inventory:` como cualquier otro.
-
-Su **Push**, naranja una vez guardado, lo guarda en git: cada repositorio de inventarios es un inventario, así que siempre va a un repositorio nuevo. Se abre el diálogo **Nuevo** de los repositorios, con el nombre del inventario y el uso **Inventarios** marcado; cuando el repositorio está clonado, el inventario pasa a él y se hace push. Esto necesita `allowInventoryDesign` y acceso a **Configuración > Conexiones > Repositorios**.
+Su **Push**, naranja una vez guardado, lo guarda en git: cada repositorio de inventarios es un inventario, así que siempre va a un repositorio nuevo. **Nuevo repositorio**, en su diálogo, abre el diálogo **Nuevo** de los repositorios, con el nombre del inventario y el uso **Inventarios** marcado; cuando el repositorio está clonado, el inventario pasa a él y se hace push. Esto necesita `allowInventoryDesign` y acceso a **Configuración > Conexiones > Repositorios**.
 
 ---
 
@@ -154,7 +164,7 @@ Desde la 7.5.0 tres opciones de rol limitan qué formularios, playbooks y workfl
 | `designAllPlaybooks` (**Editar Todos los Playbooks**) | Los playbooks que ejecutan los formularios del usuario, y los que ningún formulario usa aún |
 | `designAllWorkflows` (**Editar Todos los Flujos de trabajo**) | Los archivos de workflow que ejecutan los formularios del usuario, anidados incluidos, y los que ningún formulario usa aún |
 
-Un formulario ejecuta un playbook mediante su `playbook`, sus pasos de ansible y los workflows que ejecuta, contado con el repositorio que nombra (`playbookRepository`, desde 7.8.0, siendo `__self__` aquel en el que está el formulario): `playbooks/site.yml` de un repositorio no es `site.yml` de otro. Consulta [Un repositorio con la estructura propia de Ansible](../repositories/ansible-layout.html). Lo que un diseñador limitado no puede hacer:
+Un formulario ejecuta un playbook mediante su `playbook`, sus pasos de ansible y los workflows que ejecuta, contado con el repositorio que nombra (`playbookRepository`, desde la 7.8.0, siendo `__self__` aquel en el que está el formulario): `playbooks/site.yml` de un repositorio no es `site.yml` de otro. Consulta [Un repositorio con la estructura propia de Ansible](../repositories/ansible-layout.html). Lo que un diseñador limitado no puede hacer:
 
 - **Ver un archivo oculto.** Nunca se lista ni se nombra: abrir uno responde como un archivo que no existe, y un archivo nuevo con su nombre como un archivo que ya existe.
 - **Apuntar a uno.** Un formulario que nombra un formulario oculto como subformulario no muestra nada de él, y se rechaza un formulario o un archivo de workflow que nombra un playbook o un workflow oculto.

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Twój pierwszy formularz
-nav_order: 2
-translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
+title: "Twój pierwszy formularz"
+nav_order: 4
+translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
 ---
 
 # Twój pierwszy formularz
@@ -16,21 +16,11 @@ Napisz playbook, zbuduj dla niego formularz w Projektancie, uruchom go i znajdź
 
 ---
 
-Ten samouczek zaczyna się od świeżej instalacji, zobacz [Instalacja](installation/). Zajmuje około piętnastu minut.
+Ten samouczek zaczyna się od świeżej instalacji, zobacz [Instalacja](installation/). Instalacja AnsibleForms zajmuje około piętnastu minut. Potrzebujesz też jego konta administratora: `admin` / `AnsibleForms!123` przy świeżej instalacji albo własnych wartości [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME). Domyślne hasło trzeba zmienić przy pierwszym logowaniu.
 
 ---
 
-## 1. Zaloguj się
-
-Otwórz AnsibleForms w przeglądarce i zaloguj się jako administrator.
-
-Domyślne konto to `admin` / `AnsibleForms!123` (lub Twoje wartości [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)); otwiera się strona **Formularze**:
-
-![Strona Formularze z przykładowymi formularzami](assets/screenshots/dashboard.jpg)
-
----
-
-## 2. Napisz playbook Ansible
+## 1. Napisz playbook Ansible
 
 Formularz `ansible` uruchamia playbook z folderu playbooków, więc najpierw potrzebny jest playbook. Zapisz to jako `hello.yaml`:
 
@@ -100,15 +90,15 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Gdy repozytorium git ma włączoną opcję **Używać do playbooków?**, playbooki są uruchamiane z tego repozytorium: zatwierdź (commit) tam `hello.yaml`. Zobacz [Projektant i git](gui/designer-and-git.html).
+> Gdy repozytorium git ma typ zastosowania **Playbooki**, playbooki są uruchamiane z tego repozytorium: zatwierdź (commit) tam `hello.yaml`. Zobacz [Projektant i git](gui/designer-and-git.html).
 
 ---
 
-## 3. Utwórz formularz
+## 2. Utwórz formularz
 
 Formularze to pliki YAML w folderze formularzy. Projektant edytuje je w przeglądarce i sprawdza przed zapisem.
 
-1. Kliknij **Projektant** w górnym menu, a potem **Formularze** w menu po lewej.
+1. Po zalogowaniu jako administrator kliknij **Projektant** w górnym menu, a potem **Formularze** w menu po lewej.
 2. Kliknij przełącznik w prawym górnym rogu (**Uruchom projektanta**). Blokuje on konfigurację, aby nikt inny nie edytował jej w tym samym czasie, i wtedy pokazuje **Zablokowany przeze mnie**.
 3. Kliknij **Nowy plik**, pierwszy przycisk paska narzędzi, i wpisz nazwę pliku `hello-world.yaml`. Projektant dodaje do niego formularz o nazwie `New Form`.
 4. Zastąp YAML w edytorze tym formularzem:
@@ -174,35 +164,33 @@ Formularz używa czterech typów pól:
 
 ---
 
-## 4. Uruchom go
+## 3. Uruchom go
 
-Otwórz formularz ze strony **Formularze**: kliknij **Formularze** w górnym menu i wybierz **Hello world** w kategorii **Default**.
-
-Wpisz swoje imię i, jeśli chcesz, zmień pozostałe pola. Kliknij **Pokaż extravars**, aby zobaczyć, co otrzyma playbook, a potem kliknij **Wyślij**:
+Otwórz formularz ze strony **Formularze**: kliknij **Formularze** w górnym menu i wybierz **Hello world** w kategorii **Default**. Wpisz swoje imię i, jeśli chcesz, zmień pozostałe pola. Kliknij **Pokaż extravars**, aby zobaczyć, co otrzyma playbook, a potem kliknij **Wyślij**:
 
 ![Formularz](assets/screenshots/form.jpg)
 
 ---
 
-## 5. Obserwuj wynik
+## 4. Obserwuj wynik
 
 Zadanie rozpoczyna się od razu, a jego wynik pojawia się pod formularzem w trakcie działania i kończy się paskiem **Zakończone**:
 
 ![Wynik zadania](assets/screenshots/run.jpg)
 
-Zadanie debug wypisuje Twoje wartości, na przykład `Hello Alice: a small machine in development (dry run: True)`.
+Zadanie debug wypisuje twoje wartości, na przykład `Hello Alice: a small machine in development (dry run: True)`.
 
 Ostrzeżenie o niejawnym localhost jest spodziewane, gdy nie ma inwentarza; prawdziwy formularz ustawia [`inventory`](forms/ansible.html).
 
 ---
 
-## 6. Znajdź je w historii zadań
+## 5. Znajdź go w historii zadań
 
 Każde uruchomienie jest zapisywane jako zadanie. Kliknij **Zadania** w górnym menu: nowe zadanie jest na górze listy **Wszystkie zadania**.
 
-Kliknij zadanie, aby ponownie zobaczyć jego wynik, a **Pokaż extravars**, aby zobaczyć, co zostało wysłane. Ikony przed każdym zadaniem uruchamiają je ponownie lub je usuwają:
+Kliknij zadanie, aby ponownie zobaczyć jego wynik, a **Pokaż extravars**, aby zobaczyć, co zostało wysłane. Menu (⋮) na końcu wiersza każdego zadania uruchamia je ponownie lub je usuwa:
 
-![Historia zadań](assets/screenshots/job-output.jpg)
+![Zadanie i jego wynik](assets/screenshots/job-output.jpg)
 
 ---
 

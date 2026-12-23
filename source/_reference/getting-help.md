@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Getting help
-nav_order: 3
+nav_order: 4
 ---
 
 # Getting help
@@ -21,7 +21,7 @@ Most answers are already written down; a quick look often saves a round trip:
 
 1. Search this site with the search box at the top of every page.
 2. Look up the exact error message in [Troubleshooting](troubleshooting.html), and skim the [FAQ](faq.html).
-3. Check the server log (**Settings**, then **Server log**) and the **Status** page, which report most configuration problems.
+3. Check **Settings > Logs > Server log** and **Settings > System > Status**, which report most configuration problems.
 4. Check the [Changelog](changelog.html): the problem may already be fixed in a newer release.
 
 ---

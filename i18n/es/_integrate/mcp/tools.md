@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Herramientas
-parent: Servidor MCP
+title: "Herramientas"
+parent: "Servidor MCP"
 nav_order: 2
-translated_from: ede985c116078e770153ddcdd251d405c9df4530
+translated_from: 8fcae659af1cde4758c465a11f53328555477ece
 ---
 
 # Herramientas
@@ -32,10 +32,10 @@ El servidor MCP ofrece hasta 15 herramientas. Seis se ofrecen a todos los usuari
 | `list_schedules` | Las programaciones que el usuario puede ver: todas con `allowScheduledJobs`, y si no, las ejecuciones que ha planificado. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `get_schedule` | Una programación, con sus extra vars (las que parecen secretos, enmascaradas) y la salida de su última ejecución. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `delete_schedule` | Cancela una ejecución planificada o elimina una programación que el usuario puede ver. | `allowPlannedJobs` o `allowScheduledJobs` |
-| `list_stored_jobs` | Los [trabajos guardados](../jobs/stored-jobs.html) que el usuario puede ver, sin sus valores. | `allowStoredJobs` |
-| `get_stored_job` | Un trabajo guardado con sus valores, por `id`, o por `form` y `name` entre los del propio usuario. | `allowStoredJobs` |
+| `list_stored_jobs` | Los [trabajos almacenados](../jobs/stored-jobs.html) que el usuario puede ver, incluidos los compartidos, sin sus valores. | `allowStoredJobs` |
+| `get_stored_job` | Un trabajo almacenado con sus valores, por `id`, o por `form` y `name` entre los del propio usuario. | `allowStoredJobs` |
 | `store_job` | Guarda valores de un formulario con un nombre, como hace **Almacén** en el formulario. | `allowStoredJobs` |
-| `delete_stored_job` | Elimina un trabajo guardado que el usuario puede ver. | `allowStoredJobs` |
+| `delete_stored_job` | Elimina uno de los trabajos almacenados del propio usuario; con `showSettings`, el de cualquiera. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` y `plan_job` aceptan `verbose: true` para ejecutar el trabajo en modo detallado, lo que requiere la opción de rol `allowVerboseMode`. Con [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) no se ofrecen las herramientas que lanzan, planifican o modifican (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` y `delete_stored_job`).
 
@@ -58,23 +58,33 @@ Para el formulario completo, `missing` e `invalid` listan lo que aún hay que co
 
 La validación es el propio código del navegador, compartido con la [validación del lanzamiento](../launch-validation). Los campos ocultos no se validan, y un campo opcional vacío es válido.
 
+### Formularios con asistente
+
+Desde la 7.4.0 un [formulario con asistente](../forms/wizard.html) también se puede rellenar y lanzar, paso a paso como lo recorre el navegador:
+
+- `get_form` lista sus `steps` en orden, cada uno con su `name`, si es `optional`, su `when` y sus campos.
+- `values` contiene los valores por paso: `{ "<step>": { "<field>": "value" } }`. Los campos y los errores vuelven con el nombre `<step>.<field>`.
+- `skipped` omite pasos opcionales: `{ "<step>": true }`. Un paso que no se omite debe estar completo.
+
+`resolve_field`, `launch_job`, `plan_job` y `store_job` aceptan ambos; `relaunch_job` acepta los `values` que cambiar, por paso.
+
 ---
 
 ## Programaciones y ejecuciones planificadas
 
-`plan_job` acepta los mismos `form`, `values` y `expectedPayloadHash` que `launch_job`, con un `name` para la ejecución y `run_at`, una hora ISO 8601 con su desfase o `Z` (`2026-10-15T22:00:00+02:00`); se rechaza una hora sin zona. Los valores se resuelven y validan en ese momento, y se vuelven a comprobar cuando se dispara la ejecución, como en una [ejecución planificada](../jobs/schedules.html#planned-runs) en el navegador. La respuesta da la hora de ejecución en UTC y en el reloj de la aplicación.
+`plan_job` acepta los mismos `form`, `values` y `expectedPayloadHash` que `launch_job`, con un `name` para la ejecución y `run_at`, una hora ISO 8601 con su desfase o `Z` (`2026-10-15T22:00:00+02:00`); se rechaza una hora sin zona. Los valores se resuelven y validan en ese momento, y se vuelven a comprobar cuando se dispara la ejecución, como en una [ejecución planificada](../jobs/schedules/planned-runs.html) en el navegador. La respuesta da la hora de ejecución en UTC y en el reloj de la aplicación.
 
-`create_schedule` acepta un `form`, un `name`, exactamente una temporización, y las `extraVars` que recibe el trabajo. La temporización es `cron` (cinco campos, como `0 22 * * 1-5`), `rrule` (una [regla de recurrencia](../jobs/schedules.html#recurrence-rules) en una línea) o `one_time_run` (el momento de su única ejecución, una hora ISO 8601 con su desfase o `Z`); `run_at`, su nombre antes de 7.8.0, está obsoleto y se elimina en 8. Desde 7.8.0 acepta también el [fin](../jobs/schedules.html#the-end-of-a-schedule) de la programación: `ends` (`never`, `date` o `count`), `end_at`, `end_count` y `end_action` (`disable` o `remove`), o `remove_after_run` para una programación de una sola vez. Una programación así se ejecuta como el `Schedule Service`, sin la validación del formulario; para ejecutar un formulario una vez como el usuario, usa `plan_job`. Los nombres de las programaciones son únicos.
+`create_schedule` acepta un `form`, un `name`, exactamente una temporización, y las `extraVars` que recibe el trabajo. La temporización es `cron` (cinco campos, como `0 22 * * 1-5`), `rrule` (una [regla de recurrencia](../jobs/schedules/timing.html#recurrence-rules) en una línea) o `one_time_run` (el momento de su única ejecución, una hora ISO 8601 con su desfase o `Z`); `run_at`, su nombre antes de 7.8.0, está obsoleto y se elimina en 8. Desde la 7.8.0 acepta también el [fin](../jobs/schedules/timing.html#the-end-of-a-schedule) de la programación: `ends` (`never`, `date` o `count`), `end_at`, `end_count` y `end_action` (`disable` o `remove`), o `remove_after_run` para una programación de una sola vez. Una programación así se ejecuta como el `Schedule Service`, sin la validación del formulario; para ejecutar un formulario una vez como el usuario, usa `plan_job`. Los nombres de las programaciones son únicos.
 
 ---
 
-## Trabajos guardados
+## Trabajos almacenados
 
-Un trabajo guardado son los valores de un formulario guardados con un nombre; las herramientas actúan sobre los mismos trabajos guardados que el navegador.
+Un trabajo almacenado son los valores de un formulario guardados con un nombre; las herramientas actúan sobre los mismos trabajos almacenados que el navegador.
 
-`list_stored_jobs` lista los trabajos guardados del propio usuario, o los de todos para un usuario con `showSettings`, con su nombre, descripción, formulario, creación y caducidad, y desde la 7.7.0 su último uso (`lastUsedAt`) y sus días sin uso antes de eliminarse. Uno marcado como `usable` (del propio usuario, de un formulario que puede lanzar) se puede pasar como `storedJob` (`{ "id": 7 }`, o `{ "name": "..." }` entre los del propio usuario para ese formulario) a `resolve_field`, `launch_job` o `plan_job`: sus valores son el punto de partida y `values` se aplican encima. Los campos Password no se guardan, así que proporciónalos en `values`. `launch_job` y `plan_job` a partir de un trabajo guardado necesitan el `expectedPayloadHash` que devolvió `resolve_field` para él, y `resolve_field` rechaza `storedJob` junto con `subform`.
+`list_stored_jobs` lista los trabajos almacenados del propio usuario y, desde la 7.5.0, los compartidos con él, o los de todos para un usuario con `showSettings`, con su nombre, descripción, formulario, creación y caducidad, y desde la 7.7.0 su último uso (`lastUsedAt`) y sus días sin uso antes de eliminarse. Uno marcado como `usable` (del propio usuario o compartido, de un formulario que puede lanzar) se puede pasar como `storedJob` (`{ "id": 7 }`, o `{ "name": "..." }` entre los del propio usuario para ese formulario) a `resolve_field`, `launch_job` o `plan_job`: sus valores son el punto de partida y `values` se aplican encima. Los campos Password no se guardan, así que proporciónalos en `values`. `launch_job` y `plan_job` a partir de un trabajo almacenado necesitan el `expectedPayloadHash` que devolvió `resolve_field` para él, y `resolve_field` rechaza `storedJob` junto con `subform`.
 
-`store_job` acepta el `form`, un `name` único entre los trabajos guardados del usuario para ese formulario, los `values` y, opcionalmente, una `description`, un `expires_at` (ISO 8601 con su desfase o `Z`) y, desde la 7.7.0, `unused_days` (como mucho `STORED_JOB_UNUSED_DAYS` cuando está definido). Su respuesta indica qué campos Password se han dejado fuera. Un `launch_job` o `plan_job` con un trabajo guardado cuenta como un [uso](../jobs/stored-jobs.html#last-used-and-runs) de ese trabajo guardado.
+`store_job` acepta el `form`, un `name` único entre los trabajos almacenados del usuario para ese formulario, los `values` y, opcionalmente, una `description`, un `expires_at` (ISO 8601 con su desfase o `Z`) y, desde la 7.7.0, `unused_days` (como mucho `STORED_JOB_UNUSED_DAYS` cuando está definido). Su respuesta indica qué campos Password se han dejado fuera. Un `launch_job` o `plan_job` con un trabajo almacenado cuenta como un [uso](../jobs/stored-jobs/runs.html) de ese trabajo almacenado.
 
 ---
 
@@ -108,7 +118,7 @@ Sin `values`, es un relanzamiento **tal como se ejecutó el trabajo**: sus extra
 
 **Las contraseñas nunca se guardan con los valores de los campos**, así que un relanzamiento que pasa por la comprobación se rechaza cuando el formulario muestra un campo Password, en el nivel superior o en una fila de lista (`unsupported`, con los `passwordFields`). Un campo Password oculto por sus dependencias no bloquea el relanzamiento. Consulta [Validación del lanzamiento](../launch-validation).
 
-Llámala primero con `preview: true`: devuelve `modeledExtravars` (con las contraseñas enmascaradas), `credentials` y un `payloadHash` sin lanzar nada. Confírmalos con el usuario y después llámala otra vez con `expectedPayloadHash`. Se aplican los mismos permisos que a un relanzamiento en el navegador: el formulario debe permitir el relanzamiento y tus roles necesitan la opción `allowJobRelaunch`. Un trabajo sin datos de formulario guardados (lanzado antes de que existiera el relanzamiento) y un formulario Wizard no se pueden relanzar con cambios.
+Llámala primero con `preview: true`: devuelve `modeledExtravars` (con las contraseñas enmascaradas), `credentials` y un `payloadHash` sin lanzar nada. Confírmalos con el usuario y después llámala otra vez con `expectedPayloadHash`. Se aplican los mismos permisos que a un relanzamiento en el navegador: el formulario debe permitir el relanzamiento y tus roles necesitan la opción `allowJobRelaunch`. Un trabajo sin datos de formulario guardados (lanzado antes de que existiera el relanzamiento, o por una programación) no se puede relanzar con cambios, ni tampoco un trabajo de asistente que no guardó sus pasos (lanzado antes de la versión 7).
 
 La API REST ofrece lo mismo mediante `POST /api/v2/job/{id}/relaunch` con el cuerpo `{ "values": { ... } }`; sin cuerpo, reproduce el trabajo tal como se ejecutó.
 
@@ -120,11 +130,12 @@ Una llamada rechazada es un error de la herramienta cuyo contenido estructurado 
 
 | Código | Cuándo |
 |---|---|
-| `form_incomplete` | `launch_job` o `relaunch_job` sobre un formulario que no está completo, con `missing`, `invalid`, `waiting`, `validationErrors` y `rowErrors` |
+| `form_incomplete` | `launch_job`, `plan_job` o `relaunch_job` sobre un formulario que no está completo, con `missing`, `invalid`, `waiting`, `validationErrors` y `rowErrors` |
 | `payload_mismatch` | el payload es distinto de `expectedPayloadHash`, con ambos hashes |
-| `access_denied` | los roles del usuario no le dan acceso al formulario, trabajo, programación o trabajo guardado, o al modo detallado, o el servidor es de solo lectura |
-| `not_found` | no existe ese formulario, subform o trabajo |
-| `unsupported` | un formulario Wizard, un subform por sí solo, un campo File, o un `relaunch_job` que necesitaría un campo Password visible |
+| `access_denied` | los roles del usuario no le dan acceso al formulario, trabajo, programación o trabajo almacenado, o al modo detallado, o el servidor es de solo lectura |
+| `not_found` | no existe ese formulario, subform, trabajo, programación o trabajo almacenado, o es uno que el usuario no puede ver |
+| `conflict` | el nombre de una programación o de un trabajo almacenado ya está en uso |
+| `unsupported` | un subform por sí solo, un campo File, o un `relaunch_job` que necesitaría un campo Password visible o los pasos de un trabajo de asistente que no los guardó |
 | `no_form_data` | `relaunch_job` con cambios para un trabajo que no guardó valores de formulario, como uno lanzado por una programación; relánzalo sin cambios |
 | `invalid_request` | una petición que el servidor rechaza por estar mal formada |
 | `internal_error` | cualquier otra cosa |

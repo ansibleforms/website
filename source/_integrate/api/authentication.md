@@ -55,7 +55,7 @@ curl -X POST https://af.example.com/api/v2/token \
   -H "Content-Type: application/json" -d '{ "refreshtoken": "<refreshtoken>" }'
 ```
 
-The response holds a new pair, in the same shape as the login. A refresh token works once: keep the new one for the next refresh.
+The response holds a new pair, in the same shape as the login. A refresh token works once: keep the new one for the next refresh. From 7.2.0 a second refresh with the same token right after the first, from a script that runs twice at once, answers `409` with the code `refresh_token_replaced`: use the pair the other one got.
 
 ```json
 { "token": "eyJ...", "refreshtoken": "eyJ..." }

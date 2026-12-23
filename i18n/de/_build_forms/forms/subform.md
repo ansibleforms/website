@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Unterformular
-parent: "Formulartypen"
-nav_order: 4
-translated_from: 307b739f41b4652aca70da57b46962a459e1a913
+title: "Unterformulare"
+parent: "Formulardateien"
+nav_order: 5
+translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 ---
 
 # Unterformular
@@ -41,7 +41,7 @@ Ein Unterformular ist ein wiederverwendbarer Formularbaustein. Es erscheint nich
 
 ## Eigenschaften
 
-Unterformulare haben **keine typspezifischen Eigenschaften**. Sie verwenden nur die [gemeinsamen Formulareigenschaften](common.html): `name`, `description`, `help`, `type` und `fields`.
+Unterformulare haben **keine typspezifischen Eigenschaften**. Sie verwenden nur die [gemeinsamen Formulareigenschaften](common.html): `name`, `description`, `appVersion` (ab 7.9.0), `help`, `type` und `fields`.
 
 Dient ein Unterformular als Wizard-Seite, liefern seine `description` und `help` die Standardwerte für `title` und `help` des Schritts. Es kann außerdem `showHelp` setzen, um diese Hilfe beim Laden der Seite aufzuklappen.
 

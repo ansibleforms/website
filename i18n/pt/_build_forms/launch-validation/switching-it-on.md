@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Ativá-la
-parent: Validação no lançamento
+title: "Ativá-la"
+parent: "Validação no lançamento"
 nav_order: 1
 translated_from: e4bc6c9d0710c98a7e8e9382e2983463b20a915b
 ---
@@ -32,7 +32,7 @@ A variável de ambiente [`LAUNCH_VALIDATION`](../customization/features.html#env
 Um valor vazio ou desconhecido também equivale a `enforce`. As alterações têm efeito sem reiniciar.
 
 {: .warning }
-> **A atualização muda o comportamento.** Uma instância que não define `LAUNCH_VALIDATION` impõe a validação a todos os lançamentos depois da atualização. Os scripts que chamam `POST /api/v2/job` sem `rawFormData`, ou com valores que violam as regras de um formulário, são recusados com um `422`. Defina `LAUNCH_VALIDATION=log` antes de atualizar para ver o que seria recusado, ou `off` para manter o comportamento antigo (ver [Implementação gradual](rolling-it-out.html)).
+> **A atualização muda o comportamento.** Uma instância que não define `LAUNCH_VALIDATION` impõe a validação a todos os lançamentos depois da atualização. Os scripts que chamam `POST /api/v2/job` sem `rawFormData`, ou com valores que violam as regras de um formulário, são recusados com um `422`. Defina `LAUNCH_VALIDATION=log` antes de atualizar para ver o que seria recusado, ou `off` para manter o comportamento antigo (consulte [Implementação gradual](rolling-it-out.html)).
 
 ---
 
@@ -57,4 +57,4 @@ Use esta definição numa instância que funciona com `off` ou `log`, para um fo
 
 **Um formulário pode ser tornado mais rigoroso do que a instância, nunca mais permissivo.** Com `LAUNCH_VALIDATION` em `enforce`, o `launchValidation: off` de um formulário não tem efeito: um formulário não pode sobrepor-se à decisão de um operador.
 
-Os formulários com assistente também a usam: o lançamento de um assistente é verificado passo a passo, cada passo com o seu próprio subformulário (ver [Formulários com assistente](rolling-it-out.html#wizard-forms)).
+Os formulários com assistente também a usam: o lançamento de um assistente é verificado passo a passo, cada passo com o seu próprio subformulário (consulte [Formulários com assistente](rolling-it-out.html#wizard-forms)).

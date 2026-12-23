@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Jobs
-parent: REST-API
+title: "Jobs"
+parent: "REST-API"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # Jobs
@@ -41,8 +41,9 @@ Die Anfrage nimmt diese Eigenschaften:
 |---|---|
 | `formName` | Der Name des zu startenden Formulars. Pflichtangabe. |
 | `extravars` | Die Extra-Variablen für den Job. `payload` wird als anderer Name dafür akzeptiert. |
-| `rawFormData` | Die Werte der Formularfelder, wie der Browser sie hält. Die [Startvalidierung](../launch-validation/) prüft diese und baut daraus die Extravars auf. |
+| `rawFormData` | Die Werte der Formularfelder, wie der Browser sie hält. Die [Start-Validierung](../launch-validation/) prüft diese und baut daraus die Extravars auf. |
 | `credentials` | Anmeldedaten, die dem Job übergeben werden, nach Namen. |
+| `storedJobId` | Ab 7.7.0 die ID des [gespeicherten Jobs](../jobs/stored-jobs.html), aus dem die Werte stammen, was als seine Verwendung zählt. Die Werte selbst gehören weiterhin in die Anfrage. |
 | `files` | Die Uploads der Dateifelder des Formulars (siehe [Datei-Uploads](../launch-validation/file-uploads.html)). |
 
 Die Antwort enthält die ID des neuen Jobs:
@@ -89,6 +90,8 @@ Der Job enthält seinen `status`, seine `extravars` (auch als `payload`, dasselb
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+Ab 7.10.0 lässt `?output=false` die Ausgabe weg, für ein Skript, das nur auf den Status wartet.
+
 Sein `status` ist `running`, solange er läuft, `approve`, solange er auf eine Genehmigung wartet, und `paused`, solange er [pausiert](#pause-and-resume) ist.
 
 Ein Job endet mit einem dieser Werte:
@@ -97,7 +100,7 @@ Ein Job endet mit einem dieser Werte:
 |---|---|
 | `success` | Der Job wurde ohne Fehler beendet |
 | `failed` | Der Job ist fehlgeschlagen |
-| `warning` | Ein Multistep-Job wurde beendet, aber ein Schritt mit gesetztem `continue` ist unterwegs fehlgeschlagen |
+| `warning` | Das Playbook wurde beendet, [braucht aber Aufmerksamkeit](../jobs/statuses.html#a-job-that-needs-attention) (ab 7.8.0, mit dem Grund in `status_message`), oder ein Multistep-Job wurde beendet, aber ein Schritt mit gesetztem `continue` ist unterwegs fehlgeschlagen |
 | `aborted` | Der Job wurde abgebrochen |
 | `rejected` | Die Genehmigung wurde verweigert, daher lief nicht, was darauf wartete |
 | `abandoned` | Der Prozess, der den Job verfolgte, wurde gestoppt (ein Neustart, ein ersetzter Container), und der Job wurde aufgegeben |
@@ -128,14 +131,16 @@ Ein Eintrag der Jobliste enthält ebenfalls `paused_at`, `paused_seconds` und `r
 | `records` | Wie viele Jobs höchstens. Der Standard ist [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), und 5000 das Maximum, sofern `JOBS_LIST_SIZE` nicht höher ist. |
 | `user`, `user_type` | Nur die Jobs dieses Benutzers. `user_type` ist `local`, wenn es weggelassen wird (`ldap`, `azuread`, `oidc` für die anderen). |
 | `runner` | Nur die Jobs, die auf diesem Runner liefen |
+| `stored_job` | Nur die aus dem gespeicherten Job mit dieser ID gestarteten Jobs (ab 7.7.0) |
+| `schedule` | Nur die Jobs, die der Zeitplan mit dieser ID gestartet hat (ab 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Ein Benutzer sieht seine eigenen Jobs und die Jobs, die auf eine Genehmigung warten, die eine seiner Rollen erteilen darf. Ein Admin oder eine Rolle mit der Option `showAllJobLogs` oder `manageAllJobs` sieht jeden Job. Ein Datensatz enthält die Zusammenfassung des Jobs (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lesen Sie den Job selbst für seine Extravars und seine Ausgabe.
+Ein Benutzer sieht seine eigenen Jobs und die Jobs, die auf eine Genehmigung warten, die er erteilen darf. Ein Admin oder eine Rolle mit der Option `showAllJobLogs` oder `manageAllJobs` sieht jeden Job. Ein Datensatz enthält die Zusammenfassung des Jobs (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lesen Sie den Job selbst für seine Extravars und seine Ausgabe.
 
-`GET /api/v2/job/approvals` antwortet mit einer Zahl: wie viele Jobs auf eine Genehmigung warten, die der Benutzer erteilen darf. Ab 7.12.0 antwortet `GET /api/v2/job/paused` ebenfalls mit einer Zahl: wie viele pausierte Jobs der Benutzer unter **Jobs > Pausiert** sieht.
+`GET /api/v2/job/approvals` antwortet mit einer Zahl: wie viele Jobs auf eine Genehmigung warten, die der Benutzer erteilen darf und über die er noch nicht abgestimmt hat. Ab 7.12.0 antwortet `GET /api/v2/job/paused` ebenfalls mit einer Zahl: wie viele pausierte Jobs der Benutzer unter **Jobs > Pausiert** sieht.
 
 ---
 
@@ -149,6 +154,7 @@ Diese Endpunkte lesen mehr von einem Job:
 | `GET /api/v2/job/{id}/events` | Die strukturierten Ereignisse eines Playbook-Jobs (ab 7.3.0, für ein Playbook auf einem AnsibleForms-Runner ab 7.3.0): jedes Play, jeder Task, jedes Host-Ergebnis und die Zusammenfassung, mit ihren `order`, `type`, `play`, `task`, `host`, `duration` und `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Eines dieser Ereignisse mit seinem ganzen `result`, wie der Dialog **Ergebnis der Aufgabe** es zeigt; `400`, wenn `order` keine ganze Zahl ist, `404`, wenn der Job kein solches Ereignis hat |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Ein Knoten eines Workflow-Jobs: `{ "node", "job", "extravars", "artifacts" }`, wobei `job` die ID des eigenen Jobs des Knotens ist, oder `null`, wenn der Knoten nicht lief. |
+| `GET /api/v2/job/{id}/votes` | Ab 7.12.0 die Stimmen zu den Genehmigungen des Jobs, die älteste zuerst: `user`, `user_type`, `vote` (`approve` oder `reject`), `comment`, `created_at` und der `title` der Genehmigung |
 | `GET /api/v2/job/{id}/relaunch-options` | Ab 7.7.0, was ein Neustart neben dem vollständigen sein kann: `{ "failedHosts", "fromFailedNode" }` (siehe unten); `403` für einen Benutzer, der den Job nicht neu starten darf |
 
 ---
@@ -162,8 +168,8 @@ Diese Endpunkte wirken auf einen bestehenden Job:
 | `POST /api/v2/job/{id}/abort` | Einen laufenden oder pausierten Job abbrechen |
 | `POST /api/v2/job/{id}/pause` | Einen laufenden Playbook- oder Workflow-Job nach seinem aktuellen Schritt pausieren (siehe [Pausieren und fortsetzen](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Einen pausierten Job fortsetzen, oder eine noch nicht erreichte Pause zurücknehmen |
-| `POST /api/v2/job/{id}/relaunch` | Einen Job erneut starten, wie er lief oder mit Änderungen (siehe [Erneut starten](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Einen Job genehmigen, der auf Genehmigung wartet; Ihr eigener Job antwortet `403`, sofern seine Genehmigung nicht `allowSelf: true` setzt oder Sie Admin sind |
+| `POST /api/v2/job/{id}/relaunch` | Einen Job erneut starten, wie er lief oder mit Änderungen (siehe [Neustarten](../launch-validation/relaunching.html)) |
+| `POST /api/v2/job/{id}/approve` | Einen Job genehmigen, der auf Genehmigung wartet (siehe [Genehmigen und ablehnen](#approve-and-reject)); Ihr eigener Job antwortet `403`, sofern seine Genehmigung nicht `allowSelf: true` setzt oder Sie Admin sind |
 | `POST /api/v2/job/{id}/reject` | Einen Job ablehnen, der auf Genehmigung wartet |
 | `GET /api/v2/job/{id}/download` | Die Ausgabe des Jobs herunterladen |
 | `DELETE /api/v2/job/{id}` | Einen Job löschen |
@@ -175,6 +181,23 @@ Abbrechen, Genehmigen, Ablehnen und Löschen antworten mit einer Meldung, ein er
 ```
 
 Fügen Sie einem erneuten Start `?verbose=true` hinzu, um den neuen Job im ausführlichen Modus laufen zu lassen, mit der Rollenoption `allowVerboseMode`. Ein Job, der sich im falschen Zustand für die Aktion befindet, zum Beispiel beim Abbrechen eines bereits beendeten Jobs, antwortet `409`.
+
+### Genehmigen und ablehnen
+
+Ab 7.12.0 nehmen beide Aufrufe einen optionalen Body an, mit einem Kommentar und, bei einem [Vertreter](../profile/approvals/delegating.html) mehrerer Benutzer, für wen die Stimme gilt:
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+Eine Genehmigung genügt womöglich nicht. Solange der Job noch wartet, enthält die Antwort `"waiting": true`:
+
+| Die Genehmigung | Die Antwort enthält außerdem |
+|---|---|
+| Braucht weitere Genehmiger | `approvals`, wie viele genehmigt haben, und `required`, wie viele es müssen |
+| Hat eine nächste Stufe | `stage`, die Nummer der Stufe, die beginnt, und `stages`, wie viele es gibt |
+
+Eine zweite Stimme zur selben Genehmigung antwortet mit `409`, und `403` erhält ein Benutzer, der kein Genehmiger der aktuellen Stufe ist.
 
 ### Einen Teil eines Jobs neu starten
 

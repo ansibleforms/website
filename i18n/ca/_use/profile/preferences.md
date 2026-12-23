@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Preferències
-parent: El teu perfil
+title: "Preferències"
+parent: "El teu perfil"
 nav_order: 2
-translated_from: c8caaef38d490af2bc8da2ff849f4690b22e87b7
+translated_from: 89502d773e4c3c8559cc71c6f8f4f4a1199408ec
 ---
 
 # Preferències
@@ -40,7 +40,7 @@ A partir de la 7.11.0, la vista està en pestanyes, cadascuna amb la seva pròpi
 
 A partir de la 7.11.0, els menús de l'esquerra del Dissenyador, de Configuració, de Tasques i del teu perfil, i la llista de categories de la pàgina de formularis, es poden redimensionar i amagar.
 
-Arrossega la vora dreta d'un menú de l'esquerra per fer-lo d'entre 16 i 32 rem d'ample, 21 rem per defecte: tots els menús de l'esquerra prenen la nova amplada. Un doble clic a la vora torna a l'amplada per defecte.
+Arrossega la vora dreta d'un menú de l'esquerra per fer-lo d'entre 16 i 32 rem d'ample, 21 rem si l'administrador no ha definit un altre valor per defecte: tots els menús de l'esquerra prenen la nova amplada. Un doble clic a la vora torna a l'amplada per defecte.
 
 El botó del menú, tres línies abans del logotip a la capçalera, amaga el menú de l'esquerra i el torna a mostrar. En passar-hi el ratolí, les línies es tornen una fletxa que apunta cap on el clic porta el menú: a l'esquerra mentre es veu, a la dreta mentre està amagat. El botó només surt a les pàgines amb menú a l'esquerra, i a partir de l'amplada d'una tauleta, ja que en un mòbil el menú queda damunt la pàgina.
 
@@ -50,13 +50,13 @@ L'amplada, i si el menú està amagat, es desen en aquest navegador com les altr
 
 ## Notificacions d'escriptori
 
-Des de la 7.12.0 les notificacions d'escriptori tenen la seva pròpia vista, **Perfil > Notificacions**, descrita a [A l'aplicació](../notifications/in-the-app.html#desktop-notifications); abans eren una pestanya aquí.
+Des de la 7.12.0 les notificacions d'escriptori tenen la seva pròpia vista, **Perfil > Notificacions**, descrita a [Notificacions](notifications.html); abans eren una pestanya aquí.
 
 ---
 
 ## Zona horària
 
-Les dates i les hores de tot AnsibleForms es mostren a la zona horària que seleccionis. Això inclou les hores d'inici i de finalització de les tasques, el registre d'auditoria, la pàgina d'estat, les còpies de seguretat, les tasques desades i la caducitat d'un token d'API. En canviar la zona horària s'actualitzen totes les pàgines immediatament, sense recarregar.
+Les dates i les hores de tot AnsibleForms es mostren a la zona horària que seleccionis. Això inclou les hores d'inici i de finalització de les tasques, el registre d'auditoria, la pàgina d'estat, les còpies de seguretat, les tasques desades i la caducitat d'un token d'API. Un cop desada, la nova zona horària s'aplica a totes les pàgines a l'instant, sense recarregar. Una hora mostra al darrere el nom curt de la seva zona, com ara `2026-10-12 09:00:00 CEST`.
 
 Fins que en triïs una, s'aplica la zona horària que el teu administrador ha definit per a tothom (**Configuració > Aparença > Valors predeterminats**, vegeu [Aparença](../appearance.html)), **UTC** si no s'ha canviat. **Aquest navegador** segueix la zona horària del teu ordinador, i la llista conté totes les zones pel nom, com ara `Europe/Madrid`. La targeta mostra l'hora actual a la zona i el format seleccionats.
 

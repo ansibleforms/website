@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Zadania
-parent: API REST
+title: "Zadania"
+parent: "API REST"
 nav_order: 2
-translated_from: 751289307126d1f6eee45c348419f81e5ca6a7ee
+translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
 ---
 
 # Zadania
@@ -41,8 +41,9 @@ curl -X POST https://af.example.com/api/v2/job \
 |---|---|
 | `formName` | Nazwa formularza do uruchomienia. Wymagana. |
 | `extravars` | Dodatkowe zmienne zadania. `payload` jest akceptowany jako inna nazwa tej właściwości. |
-| `rawFormData` | Wartości pól formularza, tak jak przechowuje je przeglądarka. [Walidacja przy uruchomieniu](../launch-validation/) sprawdza je i buduje z nich extravars. |
+| `rawFormData` | Wartości pól formularza, tak jak przechowuje je przeglądarka. [Weryfikacja uruchomienia](../launch-validation/) sprawdza je i buduje z nich extravars. |
 | `credentials` | Poświadczenia przekazywane do zadania, według nazwy. |
+| `storedJobId` | Od wersji 7.7.0 identyfikator [zapisanego zadania](../jobs/stored-jobs.html), z którego pochodzą wartości; liczy się to jako jego użycie. Same wartości nadal trafiają do żądania. |
 | `files` | Pliki przesłane przez pola plików formularza (zobacz [Przesyłanie plików](../launch-validation/file-uploads.html)). |
 
 Odpowiedź zawiera ID nowego zadania:
@@ -89,6 +90,8 @@ Zadanie zawiera swój `status`, swoje `extravars` (także jako `payload`, ten sa
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
+Od wersji 7.10.0 `?output=false` pomija wynik, dla skryptu, który czeka tylko na status.
+
 Jego `status` to `running`, dopóki działa, `approve`, gdy czeka na zatwierdzenie, i `paused`, gdy jest [wstrzymane](#pause-and-resume).
 
 Zadanie kończy się jednym z tych stanów:
@@ -97,7 +100,7 @@ Zadanie kończy się jednym z tych stanów:
 |---|---|
 | `success` | Zadanie zakończyło się bez błędów |
 | `failed` | Zadanie zakończyło się błędem |
-| `warning` | Zadanie wieloetapowe zakończyło się, ale po drodze nie powiódł się etap z ustawionym `continue` |
+| `warning` | Playbook się zakończył, ale [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention) (od wersji 7.8.0, z przyczyną w `status_message`), albo zadanie wieloetapowe zakończyło się, ale po drodze nie powiódł się krok z ustawionym `continue` |
 | `aborted` | Zadanie zostało przerwane |
 | `rejected` | Zatwierdzenie zostało odrzucone, więc to, co na nie czekało, nie zostało uruchomione |
 | `abandoned` | Proces śledzący zadanie zatrzymał się (restart, wymiana kontenera) i zadanie zostało porzucone |
@@ -128,14 +131,16 @@ Rekord listy zadań również zawiera `paused_at`, `paused_seconds` i `ran_befor
 | `records` | Maksymalna liczba zadań. Domyślnie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), a najwyżej 5000, chyba że `JOBS_LIST_SIZE` jest większe. |
 | `user`, `user_type` | Tylko zadania tego użytkownika. `user_type` ma wartość `local`, gdy zostanie pominięty (`ldap`, `azuread`, `oidc` dla pozostałych). |
 | `runner` | Tylko zadania, które działały na tym runnerze |
+| `stored_job` | Tylko zadania uruchomione z zapisanego zadania o tym ID (od wersji 7.7.0) |
+| `schedule` | Tylko zadania uruchomione przez harmonogram o tym ID (od wersji 7.8.0) |
 
 ```bash
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Użytkownik widzi własne zadania oraz zadania czekające na zatwierdzenie, którego może udzielić jedna z jego ról. Administrator lub rola z opcją `showAllJobLogs` albo `manageAllJobs` widzi wszystkie zadania. Rekord zawiera podsumowanie zadania (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); aby poznać jego extravars i wynik, odczytaj samo zadanie.
+Użytkownik widzi własne zadania oraz zadania czekające na zatwierdzenie, którego może udzielić. Administrator lub rola z opcją `showAllJobLogs` albo `manageAllJobs` widzi wszystkie zadania. Rekord zawiera podsumowanie zadania (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); aby poznać jego extravars i wynik, odczytaj samo zadanie.
 
-`GET /api/v2/job/approvals` odpowiada liczbą: ile zadań czeka na zatwierdzenie, którego użytkownik może udzielić. Od wersji 7.12.0 `GET /api/v2/job/paused` również odpowiada liczbą: ile wstrzymanych zadań użytkownik widzi w **Zadania > Wstrzymane**.
+`GET /api/v2/job/approvals` odpowiada liczbą: ile zadań czeka na zatwierdzenie, którego użytkownik może udzielić i w którym jeszcze nie głosował. Od wersji 7.12.0 `GET /api/v2/job/paused` również odpowiada liczbą: ile wstrzymanych zadań użytkownik widzi w **Zadania > Wstrzymane**.
 
 ---
 
@@ -149,6 +154,7 @@ Te endpointy odczytują więcej informacji o jednym zadaniu:
 | `GET /api/v2/job/{id}/events` | Ustrukturyzowane zdarzenia zadania playbooka (od wersji 7.3.0, dla playbooka na runnerze AnsibleForms w wersji 7.3.0 lub nowszej): każdy play, task, wynik hosta i podsumowanie (recap), z ich `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Jedno z tych zdarzeń z całym jego `result`, tak jak pokazuje je okno **Wynik zadania**; `400`, gdy `order` nie jest liczbą całkowitą, `404`, gdy zadanie nie ma takiego zdarzenia |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Jeden węzeł zadania workflow: `{ "node", "job", "extravars", "artifacts" }`, gdzie `job` to ID własnego zadania węzła albo `null`, gdy węzeł się nie uruchomił. |
+| `GET /api/v2/job/{id}/votes` | Od wersji 7.12.0 głosy w zatwierdzeniach zadania, od najstarszych: `user`, `user_type`, `vote` (`approve` lub `reject`), `comment`, `created_at` i `title` zatwierdzenia |
 | `GET /api/v2/job/{id}/relaunch-options` | Od wersji 7.7.0: czym może być ponowne uruchomienie poza pełnym: `{ "failedHosts", "fromFailedNode" }` (zobacz niżej); `403` dla użytkownika, który nie może ponownie uruchomić zadania |
 
 ---
@@ -163,7 +169,7 @@ Te endpointy działają na istniejącym zadaniu:
 | `POST /api/v2/job/{id}/pause` | Wstrzymanie działającego zadania playbooka lub workflow po bieżącym kroku (zobacz [Wstrzymywanie i wznawianie](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Wznowienie wstrzymanego zadania lub cofnięcie wstrzymania jeszcze nieosiągniętego |
 | `POST /api/v2/job/{id}/relaunch` | Ponowne uruchomienie zadania, tak jak działało lub ze zmianami (zobacz [Ponowne uruchamianie](../launch-validation/relaunching.html)) |
-| `POST /api/v2/job/{id}/approve` | Zatwierdzenie zadania czekającego na zatwierdzenie; Twoje własne zadanie odpowiada `403`, chyba że jego zatwierdzenie ustawia `allowSelf: true` lub jesteś administratorem |
+| `POST /api/v2/job/{id}/approve` | Zatwierdzenie zadania czekającego na zatwierdzenie (zobacz [Zatwierdzanie i odrzucanie](#approve-and-reject)); twoje własne zadanie odpowiada `403`, chyba że jego zatwierdzenie ustawia `allowSelf: true` lub jesteś administratorem |
 | `POST /api/v2/job/{id}/reject` | Odrzucenie zadania czekającego na zatwierdzenie |
 | `GET /api/v2/job/{id}/download` | Pobranie wyniku zadania |
 | `DELETE /api/v2/job/{id}` | Usunięcie zadania |
@@ -175,6 +181,23 @@ Przerwanie, zatwierdzenie, odrzucenie i usunięcie odpowiadają komunikatem, a p
 ```
 
 Dodaj `?verbose=true` do ponownego uruchomienia, aby nowe zadanie działało w trybie szczegółowym, z opcją roli `allowVerboseMode`. Zadanie, które jest w niewłaściwym stanie dla danej akcji, na przykład przerwanie zadania, które już się zakończyło, odpowiada `409`.
+
+### Zatwierdzanie i odrzucanie
+
+Od wersji 7.12.0 oba wywołania przyjmują opcjonalną treść, z komentarzem i, w przypadku [delegata](../profile/approvals/delegating.html) kilku użytkowników, z informacją, za kogo jest głos:
+
+```json
+{ "comment": "Checked with the network team", "onBehalfOf": "local/jane" }
+```
+
+Jedno zatwierdzenie może nie wystarczyć. Dopóki zadanie czeka, odpowiedź zawiera `"waiting": true`:
+
+| Zatwierdzenie | Odpowiedź zawiera też |
+|---|---|
+| Wymaga więcej zatwierdzających | `approvals`, ile osób zatwierdziło, i `required`, ile musi zatwierdzić |
+| Ma następny etap | `stage`, numer etapu, który się zaczyna, i `stages`, liczbę wszystkich etapów |
+
+Drugi głos w tym samym zatwierdzeniu zwraca `409`, a użytkownik, który nie jest zatwierdzającym bieżącego etapu, dostaje `403`.
 
 ### Ponowne uruchomienie części zadania
 
@@ -222,7 +245,7 @@ Odmawiają tymi odpowiedziami:
 
 | Odpowiedź | Kiedy |
 |---|---|
-| `403` | Zadanie należy do innego użytkownika, a Ty nie jesteś administratorem i nie masz `manageAllJobs` |
+| `403` | Zadanie należy do innego użytkownika, a ty nie jesteś administratorem i nie masz `manageAllJobs` |
 | `404` | Żadne zadanie nie ma tego ID |
 | `409` przy wstrzymaniu | Zadania nie można wstrzymać, nie działa lub już zażądano wstrzymania albo przerwania |
 | `409` przy wznowieniu | Zadanie nie jest wstrzymane lub nie może działać dalej: komunikat mówi dlaczego, zostaje tylko przerwanie |

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Accions segons l'estat de la tasca
-parent: "Tipus de formulari"
-nav_order: 10
-translated_from: 2a331b8d77b209d1cf4a425d78febedd99584cc5
+title: "Accions segons l'estat de la tasca"
+parent: "Fitxers de formulari"
+nav_order: 7
+translated_from: 8a032ff20263f169bdc630ca0cf17e7f435389c5
 ---
 
 # Accions segons l'estat de la tasca
@@ -29,6 +29,8 @@ Hi ha disponibles els ganxos següents:
 - `onFinish`: s'activa quan la tasca acaba, sigui quin sigui el seu estat
 - `onAbort`: s'activa quan s'avorta la tasca
 
+Una tasca que acaba amb l'estat `warning` o `rejected` només activa `onFinish`.
+
 ---
 
 ## Atributs
@@ -48,10 +50,10 @@ Els atributs d'una acció segons l'estat de la tasca:
       <td>
         <span id="jobstatus_{{ var.name }}"><strong>{{ var.name }}</strong></span><br>
         <span class="af-type">{{ var.type}}</span>
-        {% if var.required==true %}<span class="af-required"> / obligatori</span>{% endif %}
-        {% if var.unique==true %}<span class="af-unique"> / únic</span>{% endif %}
+        {% if var.required==true %}<span class="af-required"> / required</span>{% endif %}
+        {% if var.unique==true %}<span class="af-unique"> / unique</span>{% endif %}
         <br>
-        {% if var.version %}<span class="af-version">afegit a la versió {{var.version}}</span>{% endif %}
+        {% if var.version %}<span class="af-version">added in version {{var.version}}</span>{% endif %}
       </td>
       <td>
         <p>
@@ -78,7 +80,7 @@ Exemples d'accions segons l'estat de la tasca, en YAML:
 {% for example in jobstatus_object.examples %}
 ### {{ forloop.index }}) {{ example.name }}
 
-{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}La definició, en YAML:{% endif %}
+{% if example.description %}{{ example.description | markdownify }}{% elsif example.short %}{{ example.short }}{% else %}The definition, in YAML:{% endif %}
 
 ```yaml
 {{ example.code }}

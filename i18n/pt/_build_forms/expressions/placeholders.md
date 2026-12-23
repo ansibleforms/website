@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Marcadores
-parent: Expressões
-nav_order: 0.5
-translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
+title: "Marcadores"
+parent: "Expressões"
+nav_order: 1
+translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
 ---
 
 # Marcadores
@@ -21,7 +21,7 @@ Referir outro campo, uma constante ou o utilizador atual com `$(...)`
 
 Um marcador é uma referência escrita como `$(reference)`. É substituído por um valor antes de o texto que o contém ser usado.
 
-Os marcadores funcionam no `expression`, no `query` e no `default` (avaliado com `evalDefault`) de um campo, e no seu `label`, `help` e `placeholder`. Um campo que contém um marcador depende do campo que este indica: espera até esse campo ter um valor e é avaliado de novo sempre que esse valor muda. É assim que se constroem as listas pendentes em cascata.
+Os marcadores funcionam no `expression`, no `query` e no `default` de um campo (com ou sem `evalDefault`), nos seus limites (como `minValue` ou `maxLength`), e no seu `label`, `help` e `placeholder`. Um campo cujo `expression`, `query` ou `default` contém um marcador depende do campo que este indica: espera até esse campo ter um valor e é avaliado de novo sempre que esse valor muda. É assim que se constroem as listas pendentes em cascata.
 
 ```yaml
 - name: city
@@ -45,7 +45,7 @@ Um marcador indica um campo do formulário, ou um destes, que todos os formulár
 | `$(name)`, uma constante | uma [constante](../repositories/constants.html), ou um valor dos `varsFiles` do formulário |
 | `$(__user__)` | o utilizador com sessão iniciada: `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | o repositório a partir do qual o formulário é lido (desde 7.8.0): o seu `name`, e o seu `path`, a sua pasta no servidor |
-| `$(__parent__.field)` | num [subformulário](../forms/subform.html) (uma linha de lista, um passo de um wizard), um valor do formulário pai |
+| `$(__parent__.field)` | num [subformulário](../forms/subform.html) (uma linha de lista, um passo de um assistente), um valor do formulário pai |
 
 ```yaml
 expression: "'$(__user__.username)'"
@@ -53,7 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Com `__repository__` um formulário lê um ficheiro guardado no seu repositório sem indicar o repositório nem a sua pasta. Os seus [subformulários](../forms/subform.html) (linhas de uma lista, passos de um wizard) leem o do formulário, e um formulário que não está em nenhum repositório (a pasta local de formulários) lê `name` e `path` vazios. Uma expressão do servidor obtém-no do formulário que o servidor carregou, nunca do navegador. `__user__` e `__repository__` são reservados: nenhum campo de um formulário pode ter esses nomes.
+Com `__repository__` um formulário lê um ficheiro guardado no seu repositório sem indicar o repositório nem a sua pasta. Os seus [subformulários](../forms/subform.html) (linhas de uma lista, passos de um assistente) leem o do formulário, e um formulário que não está em nenhum repositório (a pasta local de formulários) lê `name` e `path` vazios. Uma expressão do servidor obtém-no do formulário que o servidor carregou, nunca do navegador. Não dê a nenhum campo um dos nomes reservados `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` ou `__ansibleforms__`: o formulário avisa disso.
 
 ---
 
@@ -68,7 +68,9 @@ A notação de ponto e de índice lê uma parte de um valor, desde que o caminho
 | `$(field.col)` | um enum de registos | essa coluna do registo selecionado |
 | `$(field)` | um enum com `multiple: true` | a coluna escolhida de cada registo selecionado, como array |
 | `$(field)` | uma expression, list ou constante | o valor completo (uma lista devolve as suas linhas) |
-| `$(field.a.b)`, `$(f[0].x)` | uma expression, list ou constante | essa parte do objeto ou do array |
+| `$(field.a.b)`, `$(f[0].x)` | uma expressão ou constante | essa parte do objeto ou do array |
+
+Um caminho num campo `list` é ignorado, `$(mylist[0].name)` dá todas as suas linhas: escreva `$(mylist)[0].name` numa expressão.
 
 Definir `placeholderColumn: "*"` num enum faz com que `$(field)` devolva o registo selecionado completo em vez de uma coluna.
 

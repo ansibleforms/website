@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 承認依頼
-nav_order: 4
-translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
+title: "承認依頼"
+nav_order: 3
+translated_from: 7141b3c80d8dfe51f975d9fc7707a3d260a313f5
 ---
 
 # 承認依頼
@@ -18,7 +18,7 @@ translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
 
 ## 仕組み
 
-ジョブは[承認ポイント](../forms/approval.html)に達すると止まり、決定を待ちます。AnsibleForms は、決定できる人にメール、チャット、またはその両方で承認依頼を送ります。受け取った人はジョブが何をしようとしているかを読み、メッセージから直接答えます。
+ジョブは [承認ポイント](../forms/approval.html) に達すると止まり、決定を待ちます。AnsibleForms は、決定できる人にメール、チャット、またはその両方で承認依頼を送ります。受け取った人はジョブが何をしようとしているかを読み、メッセージから直接答えます。
 
 例えば本番データベースの変更では、次のようになります。
 
@@ -34,7 +34,7 @@ translated_from: 0f3392b858973533070ad1c32eac10ae393422a0
 承認は、依頼の送り先を 2 つのリストで指定します。
 
 - `notifications`：承認メールを受け取るメールアドレス。
-- `channels`：メッセージとして受け取る[通知チャネル](../notification-channels.html)。
+- `channels`：メッセージとして受け取る [通知チャネル](../notification-channels.html)。
 
 ```yaml
 approval:
@@ -52,12 +52,12 @@ approval:
 いくつかの補足です。
 
 - `channels` 内のメールチャネルは、そのサーバーで承認メールを送ります。
-- 誰が決定できるかは、これらのリストではなく `roles`、`groups`、`users` で決まります。
+- 誰が決定できるかは、これらのリストではなく `roles`、 `groups`、 `users` で決まります。
 - 依頼を送っても、その人が承認者になるわけではありません。
 
 ### 段階がある場合
 
-承認に[段階](../forms/approval.html)がある場合、各段階は開始時に依頼します。
+承認に [段階](../forms/approval.html) がある場合、各段階は開始時に依頼します。
 
 - タイトルでどの段階かがわかります：「Production database change: DBAs (stage 2 of 2)」。
 - 段階は独自の `notifications` と `channels` を指定できます。
@@ -81,7 +81,7 @@ approval:
 - **Telegram**：テキスト内のリンクとして。
 - **Webhook**：ペイロード用の {% raw %}`{{approveLink}}`{% endraw %} と {% raw %}`{{rejectLink}}`{% endraw %} として。
 
-承認と却下は AnsibleForms に移動し、承認者は 1 クリックで確定します。サインインしていない人は、シングルサインオンも含めて先にサインインし、同じダイアログに戻ります。[Slack アプリ](../notification-channels/slack.html#voting-from-slack)では、承認者は代わりに Slack 上で投票します。
+承認と却下は AnsibleForms に移動し、承認者は 1 クリックで確定します。サインインしていない人は、シングルサインオンも含めて先にサインインし、同じダイアログに戻ります。[Slack アプリ](../notification-channels/slack.html#voting-from-slack) では、承認者は代わりに Slack 上で投票します。
 
 ### リンクが安全な理由
 
@@ -94,7 +94,7 @@ approval:
 
 ### リンクに必要なもの
 
-リンクはアプリ自身のアドレス、つまり **システム > 全般** の **サーバー** タブにある **公開ルート URL** から作られます（[リバースプロキシ](../production/reverse-proxy.html)を参照）。これがなければ、依頼にボタンは付きません。
+リンクはアプリ自身のアドレス、つまり **システム > 全般** の **サーバー** タブにある **公開ルート URL** から作られます（[リバースプロキシ](../production/reverse-proxy.html) を参照）。これがなければ、承認のメールは送信されず、Teams、Telegram、Slack の依頼にリンクは付きません。[Slack アプリ](../notification-channels/slack.html#voting-from-slack) だけは、Slack 上で投票する「承認」と「却下」が残ります。
 
 ---
 
@@ -113,4 +113,4 @@ approval:
 - 「Job 42: rejected by tom at 11:05」
 - タイムアウトした段階、中止された段階、ジョブが削除された段階も同様です。
 
-投票者の数に関係なく段階ごとに 1 回なので、3 つの承認が必要な段階でもチャネルが埋まることはありません。時刻はアプリのタイムゾーン（**設定 > 外観 > 既定値**）です。代理の投票は誰の代わりかを示します：「approved by john, for ldap/maria」（[委任](../forms/approval.html)を参照）。
+投票者の数に関係なく段階ごとに 1 回なので、3 つの承認が必要な段階でもチャネルが埋まることはありません。時刻はアプリのタイムゾーン（**設定 > 外観 > 既定値**）です。代理の投票は誰の代わりかを示します：「approved by john, for ldap/maria」（[委任](../forms/approval.html) を参照）。
