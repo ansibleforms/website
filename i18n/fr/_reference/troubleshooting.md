@@ -2,7 +2,7 @@
 layout: default
 title: "Dépannage"
 nav_order: 2
-translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
+translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
 ---
 
 # Dépannage
@@ -470,7 +470,7 @@ La ligne suivante donne la raison. `Request failed with status code 401` signifi
 
 **Comment le corriger**
 
-Utilisez **Tester la connexion** sur le runner (**Connexions > Runners**), qui répond `Runner connection is OK` quand tout fonctionne. Depuis la 7.3.0, le jeton ou l'utilisateur et le mot de passe, l'adresse et le **Bundle CA** se trouvent sur l'identifiant du runner, sous **Connexions > Identifiants** : renouvelez-y le jeton ou le mot de passe, et pour les erreurs de certificat collez la CA dans son **Bundle CA**. Vérifiez le nom et les permissions du modèle. Saisissez l'adresse sans `/api/v2` : AnsibleForms ajoute [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) lui-même. Voir [Formulaires AWX](forms/awx.html).
+Utilisez **Tester la connexion** sur le runner (**Connexions > Runners**), qui répond `Runner connection is OK` quand tout fonctionne. Depuis la 7.3.0, le jeton ou l'utilisateur et le mot de passe, l'adresse et le **Bundle CA** se trouvent sur l'identifiant du runner, sous **Connexions > Identifiants** : renouvelez-y le jeton ou le mot de passe, et pour les erreurs de certificat collez la CA dans son **Bundle CA**. Vérifiez le nom et les permissions du modèle. Une adresse sans chemin d'API reçoit en plus [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` par défaut ; AAP 2.5 et les versions suivantes ont besoin du leur dans l'adresse, comme `https://aap.example.com/api/controller/v2`. Voir [Formulaires AWX](forms/awx.html).
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-Un runner qui a redémarré pendant l'exécution d'un playbook termine son job avec `[ERROR]: the runner restarted while the playbook ran` dans la sortie du job. Un runner Node en mode base de données, obsolète, journalise les siens :
+Un runner qui a redémarré et perdu un playbook termine son job avec `[ERROR]: the runner restarted while the playbook ran` dans la sortie du job. Depuis la 7.10.0, un playbook qui a gardé des points de reprise n'est pas abandonné mais `paused`, avec `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`. Un runner Node en mode base de données, obsolète, journalise les siens :
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,13 +495,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Pourquoi cela se produit**
 
-Un job appartient au runner ou au nœud qui l'exécute ou le suit : un playbook à son runner, tout autre job (un job AWX, les étapes d'un formulaire multi-étapes) au nœud du contrôleur qui l'a démarré. Quand un nœud redémarre, il termine ses propres jobs inachevés. Quand il disparaît, un pod remplacé par exemple, le worker termine ses jobs dès qu'il ne répond plus depuis deux minutes. Le [runner AnsibleForms](rte/runner/) exécute chaque job dans un conteneur à part, qui continue sans lui : redémarré, il retrouve le conteneur et reprend la lecture, et seul un job dont le conteneur a disparu se termine comme abandonné. Le [runner Node](rte/run.html) exécute ses playbooks dans son propre conteneur : ils se terminent donc avec lui. Un runner en mode socket qui revient sans un job qu'il exécutait, un nouveau conteneur sans son spool par exemple, voit ce job se terminer comme abandonné. Un runner Node qui s'arrête attend d'abord [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pour ses playbooks. Toutes les heures, les jobs qu'aucun runner n'exécute, démarrés il y a plus d'un jour et sans sortie depuis un jour, sont aussi marqués comme abandonnés.
+Un job appartient au runner ou au nœud qui l'exécute ou le suit : un playbook à son runner, tout autre job (un job AWX, les étapes d'un formulaire multi-étapes) au nœud du contrôleur qui l'a démarré. Quand un nœud redémarre, il termine ses propres jobs inachevés. Quand il disparaît, un pod remplacé par exemple, le worker termine ses jobs dès qu'il ne répond plus depuis deux minutes. Le [runner AnsibleForms](rte/runner/) exécute chaque job dans un conteneur à part, qui continue sans lui : redémarré, il retrouve le conteneur et reprend la lecture, et seul un job dont le conteneur a disparu se termine comme abandonné, ou en pause avec des points de reprise. Le [runner Node](rte/run.html) exécute ses playbooks dans son propre conteneur : ils s'arrêtent donc avec lui. Un runner en mode socket qui revient sans un job qu'il exécutait, un nouveau conteneur sans son spool par exemple, voit ce job se terminer de la même façon. Un runner Node qui s'arrête attend d'abord [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pour ses playbooks. Toutes les heures, les jobs qu'aucun runner n'exécute, démarrés il y a plus d'un jour et sans sortie depuis un jour, sont aussi marqués comme abandonnés.
 
 Depuis la 7.3.0, un job sur AWX, AAP ou Ascender continue sur son runner : juste après qu'un redémarrage l'a abandonné, un nœud le suit à nouveau, s'il a démarré dans les dernières 24 heures, et il se termine avec ce qui s'est réellement passé là-bas. Le journal indique alors `Following <n> abandoned job(s) again on their runner`.
 
 **Comment le corriger**
 
-Relancez un job de playbook. Redémarrez ou mettez à niveau les runners Node et les nœuds du contrôleur quand aucun job ne tourne, et laissez assez de temps à un runner Node qui s'arrête (voir [Quand un runner s'arrête ou meurt](rte/several.html#when-a-runner-stops-or-dies)). Vérifiez si le playbook s'est vraiment terminé sur les hôtes gérés avant de relancer, car il a pu s'exécuter en partie.
+Relancez un job de playbook abandonné, et choisissez **Reprendre** pour un job en pause (voir [Reprise après un redémarrage du runner](jobs/pausing.html#resuming-after-a-runner-restart)). Redémarrez ou mettez à niveau les runners Node et les nœuds du contrôleur quand aucun job ne tourne, et laissez assez de temps à un runner Node qui s'arrête (voir [Quand un runner s'arrête ou meurt](rte/several.html#when-a-runner-stops-or-dies)). Vérifiez si le playbook s'est vraiment terminé sur les hôtes gérés avant de relancer, car il a pu s'exécuter en partie.
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Pourquoi cela se produit**
 
-Le serveur a vérifié les valeurs des champs selon les règles du formulaire et a trouvé des champs manquants ou invalides ; la réponse les liste sous `details`. Un lancement sans `rawFormData` est refusé aussi. Un formulaire qui ne peut pas encore être vérifié, comme un assistant, est refusé avec `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
+Le serveur a vérifié les valeurs des champs selon les règles du formulaire et a trouvé des champs manquants ou invalides ; la réponse les liste sous `details`. Un lancement sans `rawFormData` est refusé aussi. Un [assistant](launch-validation/rolling-it-out.html#wizard-forms) est vérifié étape par étape, et refusé quand son lancement n'envoie pas les valeurs de ses étapes.
 
 Depuis la 7.6.0, le message du formulaire nomme les champs par leurs libellés, ceux à remplir et ceux dont les valeurs sont encore en chargement : *Les données du formulaire ne sont pas valides. À remplir : Owner. Encore en chargement : Disks.*
 

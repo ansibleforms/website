@@ -3,7 +3,7 @@ layout: default
 title: "Una imagen por trabajo"
 parent: "Entornos de ejecución"
 nav_order: 4
-translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
+translated_from: 02c60d7317cd54ed549831cb9646320aefd0e195
 ---
 
 # Una imagen por trabajo
@@ -24,6 +24,8 @@ Para administradores: desde la 7.9.0 el [runner](runner/) ejecuta cada trabajo e
 ## La imagen de los trabajos
 
 Un trabajo se ejecuta en la imagen que nombra `RTE_IMAGE`, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por defecto, salvo que su formulario nombre otra. La imagen trae python y ansible-core, y las colecciones y librerías que usan los playbooks. El runner no trae ninguno de los dos: es un único binario pequeño, sin Node.js ni Python. Otra de las [imágenes publicadas](images.html), o una tuya con python y ansible-core, también sirve: constrúyela como muestra [Construir tu propia imagen](images.html#build-your-own-rte), o en el [Diseñador](designer.html).
+
+Un runner solo hace pull de una imagen cuando su host no la tiene, así que una imagen recompilada con la misma etiqueta no se vuelve a descargar: haz `docker pull` de ella en el host del runner, o compílala con una etiqueta nueva. En Kubernetes lo mismo vale para cada nodo, salvo para la etiqueta `latest`, que siempre se descarga.
 
 ---
 

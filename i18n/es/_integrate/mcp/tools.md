@@ -3,7 +3,7 @@ layout: default
 title: "Herramientas"
 parent: "Servidor MCP"
 nav_order: 2
-translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
+translated_from: 59b89ee86e8600d66e8b6d9433741ed9199b3848
 ---
 
 # Herramientas
@@ -33,7 +33,7 @@ El servidor MCP ofrece hasta 15 herramientas. Seis se ofrecen a todos los usuari
 | `get_schedule` | Una programación, con sus extra vars (las que parecen secretos, enmascaradas) y la salida de su última ejecución. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `delete_schedule` | Cancela una ejecución planificada o elimina una programación que el usuario puede ver. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `list_stored_jobs` | Los [trabajos almacenados](../jobs/stored-jobs.html) que el usuario puede ver, incluidos los compartidos, sin sus valores. | `allowStoredJobs` |
-| `get_stored_job` | Un trabajo almacenado con sus valores, por `id`, o por `form` y `name` entre los del propio usuario. | `allowStoredJobs` |
+| `get_stored_job` | Un trabajo almacenado con sus valores, por `id`, o por `form` y `name` entre los del propio usuario. Los campos de contraseña del formulario se omiten, y los valores que parecen secretos se enmascaran. | `allowStoredJobs` |
 | `store_job` | Guarda valores de un formulario con un nombre, como hace **Almacén** en el formulario. | `allowStoredJobs` |
 | `delete_stored_job` | Elimina uno de los trabajos almacenados del propio usuario; con `showSettings`, el de cualquiera. | `allowStoredJobs` |
 

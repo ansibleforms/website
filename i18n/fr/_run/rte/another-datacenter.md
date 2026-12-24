@@ -3,7 +3,7 @@ layout: default
 title: "Un autre datacenter"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
+translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
 ---
 
 # Un runner dans un autre datacenter
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Un job en cours continue entre-temps dans son conteneur : le nouveau conteneur du runner, avec le même nom d'hôte, le retrouve et le suit à nouveau (`job <n>'s container is still there: following it again`). Hors ligne, faites `docker load` des nouvelles images (étape 4) avant `docker compose up -d`. Reconstruisez aussi à chaque version un environnement d'exécution à vous : **Les reconstruire** dans le concepteur, ou à nouveau `docker build` et `docker push`.
+Un job en cours continue entre-temps dans son conteneur : le nouveau conteneur du runner, avec le même nom d'hôte, le retrouve et le suit à nouveau (`job <n>'s container is still there: following it again`). Hors ligne, faites `docker load` des nouvelles images (étape 4) avant `docker compose up -d`. Reconstruisez aussi à chaque version un environnement d'exécution à vous : **Reconstruire** dans le concepteur, ou à nouveau `docker build` et `docker push`.
 
 ---
 

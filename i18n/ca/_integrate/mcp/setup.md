@@ -3,7 +3,7 @@ layout: default
 title: "Configuració"
 parent: "Servidor MCP"
 nav_order: 1
-translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
+translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
 ---
 
 # Configuració
@@ -49,7 +49,7 @@ Tots dos estan desactivats per defecte: els agents veuen tots els formularis que
 - **General** té els tres interruptors, `ENABLE_MCP`, `MCP_READ_ONLY` i `MCP_CHAT_FORMS_ONLY`, que es desen amb **Desa**. Els altres dos només es poden canviar mentre el servidor MCP està activat. Un interruptor que defineix el [config seed](../seed/) és aquí només de lectura.
 - **Configuració del client** mostra el **Punt final**, amb un botó per copiar-lo, i una configuració a punt per a **Claude Code** (`.mcp.json`, o una ordre `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, que demana el token la primera vegada que s'inicia el servidor) i **Codex** (`~/.codex/config.toml`, amb el token a la variable d'entorn `ANSIBLEFORMS_TOKEN`). Cadascuna té el seu botó de copiar; substitueix `<your-token>` per un token propi, creat amb l'enllaç **Crea un testimoni**.
 
-El punt final es construeix a partir de l'URL de l'aplicació (**Configuració > URL**) quan està definit, i si no, a partir de l'adreça del navegador.
+El punt final es construeix a partir de l'**URL arrel pública** (**Configuració > Sistema > General**, pestanya **Servidor**) quan està definida, i si no, a partir de l'adreça del navegador.
 
 ---
 

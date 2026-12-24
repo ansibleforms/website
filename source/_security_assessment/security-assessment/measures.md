@@ -28,7 +28,7 @@ The parts and what each one holds:
 | Part | What it does | What it holds |
 |---|---|---|
 | Application | The web interface, the REST API, the scheduler | No data of its own: everything is in the database |
-| MySQL or MariaDB | The application's database | Users, groups, credentials (encrypted), jobs with their extravars and output, the audit log |
+| MySQL or MariaDB | The application's database | Users, groups, credentials (encrypted), jobs with their extravars (password fields encrypted) and output, the audit log |
 | AnsibleForms runner | Runs each playbook in a container of its own, from an execution environment's image | The files of the jobs it runs, a job's secrets only while that job runs, and the container engine's socket or API access |
 | AnsibleForms builder | Optional: builds the execution environments' images and pushes them to your registry | The registry login and the signing key of a build only while it runs |
 | Persistent folder | The configuration, forms, playbooks and uploads | The files the forms and playbooks use |
@@ -39,7 +39,7 @@ See [How it works](../how-it-works.html) for the full picture, and [The security
 
 ## Signing in
 
-Every page and API call that reads or changes data needs a signed-in user. The few endpoints open without one serve the sign-in itself, the health probes, the version, the name and logo of the instance, the API documentation, and the database setup of a first start, which [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` closes:
+Every page and API call that reads or changes data needs a signed-in user. The few endpoints open without one serve the sign-in itself, the health probes, the version, the instance's look (name, logo, icon, labels, announcements and defaults), the API documentation, and the database setup of a first start, which [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` closes. The metrics and the runners' own endpoints check a token of their own instead:
 
 | Method | How it works |
 |---|---|
@@ -72,10 +72,11 @@ Passwords, tokens and keys are encrypted before they are written to the database
 * Every stored secret, credentials, the LDAP bind password, runner tokens, single sign-on client secrets, webhook addresses and API keys, is encrypted with AES-256 and a random initialisation vector per value, under the [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) you set.
 * No API call or settings page shows a stored secret, and backups omit the master secrets.
 * Secrets can stay in your vault: [HashiCorp Vault and CyberArk](../secret-stores/) are read when a job needs them.
+* From 7.13.0 the password fields of a job's form are encrypted with AES-256-GCM in the stored job too, under a key derived from `ENCRYPTION_SECRET`.
 * A job's secrets reach the runner sealed with AES-256-GCM, under a key derived from its token.
 * Extravars whose name looks like a secret are masked in the job view, and password fields always are, see [Job data](../security/hardening.html#job-data). The secrets of the credentials a job uses are masked in its output too.
 
-The rest of the database, jobs, their extravars and their output, is stored as it is: protect it with the database's own encryption at rest and access control, see [The database](../security/hardening.html#the-database).
+The rest of the database, the jobs' other extravars and their output included, is stored as it is: protect it with the database's own encryption at rest and access control, see [The database](../security/hardening.html#the-database).
 
 ---
 
@@ -131,6 +132,7 @@ AnsibleForms connects only to what an administrator configures:
 | Git servers | When a repository is set up |
 | Mail server, Slack, Teams, Telegram, webhooks | When a notification channel is set up |
 | HashiCorp Vault, CyberArk | When a secret store is set up |
+| OpenTelemetry trace collectors, from 7.13.0 | When one is set up, under [Tracing](../production/tracing.html) or in the environment |
 | A model provider (Anthropic, OpenAI and others) | Only with the [chat assistant](../chat/) on, which is off by default |
 | Hosts, APIs and databases named in forms | When a form's expressions, its queries or a playbook call them |
 | Syslog servers | When audit or log forwarding is set up |

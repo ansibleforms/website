@@ -2,7 +2,7 @@
 layout: default
 title: "Recursos"
 nav_order: 4
-translated_from: ad74fca748b99897dac1115aa617bda76a16b406
+translated_from: e789236997fd4e8fbc98a4a5aac6cef7e023ff63
 ---
 
 # Recursos
@@ -24,7 +24,7 @@ O servidor mede-se a cada 5 segundos, e a página acompanha:
 |---|---|
 | **CPU** | Quanto dos seus núcleos o servidor usa, agora e nos últimos 10 minutos |
 | **Memória** | A memória em uso, agora e nos últimos 10 minutos; a cache de ficheiros do sistema não conta |
-| **Disco** | Quão cheio está o disco da pasta de dados, e o que está livre |
+| **Disco** | Quão cheio está o disco da pasta de dados, o que contém [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH), e o que está livre |
 
 Um cartão é assinalado como **Alto** a partir de 85% e **Muito alto** a partir de 95%.
 

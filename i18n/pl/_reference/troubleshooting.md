@@ -2,7 +2,7 @@
 layout: default
 title: "Rozwiązywanie problemów"
 nav_order: 2
-translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
+translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
 ---
 
 # Rozwiązywanie problemów
@@ -470,7 +470,7 @@ Następny wiersz podaje przyczynę. `Request failed with status code 401` oznacz
 
 **Jak to naprawić**
 
-Użyj **Testuj połączenie** na runnerze (**Połączenia > Runnery**), który odpowiada `Runner connection is OK`, gdy wszystko działa. Od wersji 7.3.0 token lub użytkownik i hasło, adres i **Pakiet CA** są w poświadczeniu runnera, w **Połączenia > Poświadczenia**: tam odnów token lub hasło, a w przypadku błędów certyfikatu wklej CA do jego **Pakiet CA**. Sprawdź nazwę szablonu i uprawnienia. Wpisz adres bez `/api/v2`: AnsibleForms samo dodaje [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX). Zobacz [Formularze AWX](forms/awx.html).
+Użyj **Testuj połączenie** na runnerze (**Połączenia > Runnery**), który odpowiada `Runner connection is OK`, gdy wszystko działa. Od wersji 7.3.0 token lub użytkownik i hasło, adres i **Pakiet CA** są w poświadczeniu runnera, w **Połączenia > Poświadczenia**: tam odnów token lub hasło, a w przypadku błędów certyfikatu wklej CA do jego **Pakiet CA**. Sprawdź nazwę szablonu i uprawnienia. Do adresu bez ścieżki API dodawany jest [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), domyślnie `/api/v2`; AAP 2.5 i nowsze wymagają swojej ścieżki w adresie, np. `https://aap.example.com/api/controller/v2`. Zobacz [Formularze AWX](forms/awx.html).
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-Runner, który zrestartował się podczas działania playbooka, kończy jego zadanie komunikatem `[ERROR]: the runner restarted while the playbook ran` w wyniku zadania. Runner Node w trybie bazy danych, przestarzałym, zapisuje własne:
+Runner, który zrestartował się i stracił playbook, kończy jego zadanie komunikatem `[ERROR]: the runner restarted while the playbook ran` w wyniku zadania. Od wersji 7.10.0 playbook, który zachował punkty kontrolne, nie jest porzucany, lecz ma status `paused`, z komunikatem `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`. Runner Node w trybie bazy danych, przestarzałym, zapisuje własne:
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,13 +495,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Dlaczego tak się dzieje**
 
-Zadanie należy do runnera lub węzła, który je uruchamia lub śledzi: playbook do swojego runnera, każde inne zadanie (zadanie AWX, kroki formularza wieloetapowego) do węzła kontrolera, który je uruchomił. Gdy węzeł się restartuje, kończy swoje niedokończone zadania. Gdy znika, na przykład zastąpiony pod, worker kończy jego zadania, gdy ten nie odpowiada przez dwie minuty. [Runner AnsibleForms](rte/runner/) uruchamia każde zadanie w osobnym kontenerze, który działa dalej bez niego: po restarcie runner odnajduje kontener i czyta dalej, a jako abandoned kończy się tylko zadanie, którego kontener zniknął. [Runner Node](rte/run.html) uruchamia swoje playbooki wewnątrz własnego kontenera, więc kończą się razem z nim. Jeśli runner w trybie gniazda wraca bez zadania, które uruchamiał, na przykład nowy kontener bez swojego spoola, to zadanie kończy się jako abandoned. Zatrzymywany runner Node najpierw czeka [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) na swoje playbooki. Co godzinę zadania, których nie uruchamia żaden runner, rozpoczęte ponad dzień temu i od dnia bez wyniku, są również oznaczane jako abandoned.
+Zadanie należy do runnera lub węzła, który je uruchamia lub śledzi: playbook do swojego runnera, każde inne zadanie (zadanie AWX, kroki formularza wieloetapowego) do węzła kontrolera, który je uruchomił. Gdy węzeł się restartuje, kończy swoje niedokończone zadania. Gdy znika, na przykład zastąpiony pod, worker kończy jego zadania, gdy ten nie odpowiada przez dwie minuty. [Runner AnsibleForms](rte/runner/) uruchamia każde zadanie w osobnym kontenerze, który działa dalej bez niego: po restarcie runner odnajduje kontener i czyta dalej, a jako abandoned, lub wstrzymane przy punktach kontrolnych, kończy się tylko zadanie, którego kontener zniknął. [Runner Node](rte/run.html) uruchamia swoje playbooki wewnątrz własnego kontenera, więc zatrzymują się razem z nim. Jeśli runner w trybie gniazda wraca bez zadania, które uruchamiał, na przykład nowy kontener bez swojego spoola, to zadanie kończy się tak samo. Zatrzymywany runner Node najpierw czeka [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) na swoje playbooki. Co godzinę zadania, których nie uruchamia żaden runner, rozpoczęte ponad dzień temu i od dnia bez wyniku, są również oznaczane jako abandoned.
 
 Od wersji 7.3.0 zadanie w AWX, AAP lub Ascender trwa dalej na swoim runnerze: zaraz po tym, jak restart je porzuci, węzeł znów je śledzi, jeśli rozpoczęło się w ciągu ostatnich 24 godzin, i kończy się tym, co faktycznie się tam wydarzyło. Dziennik zawiera wtedy `Following <n> abandoned job(s) again on their runner`.
 
 **Jak to naprawić**
 
-Uruchom ponownie zadanie playbooka. Restartuj lub aktualizuj runnery Node i węzły kontrolera, gdy żadne zadanie nie działa, i dawaj zatrzymywanemu runnerowi Node wystarczająco dużo czasu (zobacz [Gdy runner się zatrzyma lub padnie](rte/several.html#when-a-runner-stops-or-dies)). Przed ponownym uruchomieniem sprawdź, czy playbook naprawdę zakończył się na zarządzanych hostach, ponieważ mógł wykonać się częściowo.
+Uruchom ponownie porzucone zadanie playbooka, a wstrzymane wznów przyciskiem **Wznów** (zobacz [Wznawianie po restarcie runnera](jobs/pausing.html#resuming-after-a-runner-restart)). Restartuj lub aktualizuj runnery Node i węzły kontrolera, gdy żadne zadanie nie działa, i dawaj zatrzymywanemu runnerowi Node wystarczająco dużo czasu (zobacz [Gdy runner się zatrzyma lub padnie](rte/several.html#when-a-runner-stops-or-dies)). Przed ponownym uruchomieniem sprawdź, czy playbook naprawdę zakończył się na zarządzanych hostach, ponieważ mógł wykonać się częściowo.
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Dlaczego tak się dzieje**
 
-Serwer sprawdził wartości pól względem reguł formularza i znalazł brakujące lub nieprawidłowe pola; odpowiedź wymienia je pod `details`. Uruchomienie bez `rawFormData` również jest odrzucane. Formularz, którego nie da się jeszcze sprawdzić, na przykład kreator, jest odrzucany komunikatem `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
+Serwer sprawdził wartości pól względem reguł formularza i znalazł brakujące lub nieprawidłowe pola; odpowiedź wymienia je pod `details`. Uruchomienie bez `rawFormData` również jest odrzucane. [Kreator](launch-validation/rolling-it-out.html#wizard-forms) jest sprawdzany krok po kroku i odrzucany, gdy jego uruchomienie nie wysyła wartości jego kroków.
 
 Od wersji 7.6.0 komunikat formularza wymienia pola po ich etykietach: te do wypełnienia i te, których wartości wciąż się wczytują: *Dane formularza są nieprawidłowe. Do wypełnienia: Owner. Nadal wczytywane: Disks.*
 

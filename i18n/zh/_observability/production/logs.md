@@ -2,7 +2,7 @@
 layout: default
 title: "服务器日志"
 nav_order: 7
-translated_from: 476f998ba40b882d52e030a48d17f11b0140f871
+translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
 ---
 
 # 服务器日志
@@ -43,6 +43,7 @@ AnsibleForms 向 [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) （`%P
 | `level` | 日志级别 |
 | `message` | 消息 |
 | `requestId` | 该行所属的请求（在处理请求期间写入时） |
+| `traceId` | 该行所属作业的[追踪](tracing.html)，出现在被追踪作业的启动日志行上（从 7.13.0 起） |
 | `role` | 进程的角色 [`AF_ROLE`](scaling.html)，未设置时为 `all` |
 | `host` | 进程所在机器或容器的主机名 |
 
@@ -61,11 +62,11 @@ Syslog 服务器在 **设置 > 连接 > Syslog** 下管理，这样 syslog 服�
 | 主机和端口 | 发送目标服务器，默认端口为 `514`；`unix` 协议则使用套接字路径 |
 | 接收内容 | 服务器日志、审计条目，或两者都接收（新服务器的默认值） |
 | 级别 | 接收的服务器日志的最低级别，默认为 `info`；审计条目总是会发送 |
-| 类型 | `BSD`（RFC 3164，默认）或 `RFC 5424` |
+| 格式 | `BSD`（RFC 3164，默认）或 `RFC 5424` |
 | 应用名称 | 日志行所带的名称，默认为 `AnsibleForms` |
-| 来源 | 日志行所带的主机名，默认为 `localhost` |
+| 来源主机 | 日志行所带的主机名，默认为 `localhost` |
 
-修改无需重启即可在每个节点上生效，服务器页面上的 **发送测试** 按钮可以向其发送测试消息。无法访问的服务器永远不会导致应用停止：错误会写入控制台。
+修改无需重启即可在每个节点上生效，服务器页面上的 **发送测试消息** 按钮可以向其发送测试消息。无法访问的服务器永远不会导致应用停止：错误会写入控制台。
 
 从 7.3.0 起，syslog 服务器需要完整的设置权限，即 [`showSettings`](../repositories/role-options.html) 角色选项：仅能访问连接设置是不够的，因为 syslog 服务器会接收服务器日志和审计条目。
 

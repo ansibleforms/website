@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: f5259bdaecfbd2e440b8cfa9f6cfb289a17992ea
+translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
 ---
 
 # Tarefas
@@ -64,7 +64,7 @@ A contagem de uma entrada de **Presente** fica laranja enquanto tiver alguma tar
 Por cima da tabela, na linha do título:
 
 * a **caixa de pesquisa** mantém as tarefas cujas colunas visíveis contêm o texto (sem distinguir maiúsculas de minúsculas), ou que tenham um passo com esse texto como id ou destino;
-* **Selecionar todos** marca todas as tarefas que pode eliminar, em todas as páginas, e **Limpar seleção** desmarca-as;
+* **Selecionar todos** marca todas as tarefas que pode eliminar, e as que estão em pausa e pode retomar ou interromper, em todas as páginas, e **Limpar seleção** desmarca-as;
 * **Eliminar** (com o número de tarefas marcadas) elimina em conjunto as tarefas marcadas na primeira coluna;
 * **Retomar** e **Interromper**, a partir da 7.10.0, atuam sobre as tarefas em pausa entre as marcadas;
 * **Colunas** mostra ou esconde as colunas **ID**, **Formulário**, **Tipo de tarefa**, **Hora de início**, **Hora de fim**, **Duração**, **Estado** e **Iniciado por**; a duração de uma tarefa em execução vai aumentando;

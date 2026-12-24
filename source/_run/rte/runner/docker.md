@@ -42,7 +42,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-The volume on `/app/dist/persistent` holds its spool and its files cache: keep it, so a restarted runner reads on where it stopped. Keep the host name too: the runner finds its jobs' containers by it, so a new container with another name leaves the running jobs behind, and they end as abandoned. Nothing needs to reach an outbound runner: publish no port.
+The volume on `/app/dist/persistent` holds its spool and its files cache: keep it, so a restarted runner reads on where it stopped. Keep the host name too: the runner finds its jobs' containers by it, so a new container with another name leaves the running jobs behind, and they end as abandoned, or paused with [checkpoints](../../jobs/pausing.html#resuming-after-a-runner-restart). Nothing needs to reach an outbound runner: publish no port.
+
+The jobs' containers run on the engine's default network, not on the runner's own: a playbook does not reach the other services of a Compose project by their names.
 
 ---
 

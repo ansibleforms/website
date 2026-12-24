@@ -5,7 +5,7 @@ parent: "File dei moduli"
 nav_order: 2
 redirect_from:
   - /config/categories.html
-translated_from: ab00cb8b8f20b8a31cd130d0f799cac6ac4ffbb7
+translated_from: 1ea44155dfbcdd77140eee2d306637d7d176af53
 ---
 
 # Categorie
@@ -84,7 +84,7 @@ La sezione **Categorie** del Designer modifica le categorie, con l'[opzione di r
 
 | Scheda | Cosa mostra |
 |---|---|
-| **Visuale** | Le categorie come tabella: **Aggiungi categoria**, **Aggiungi sottocategoria**, sposta su o giù, annida sotto la categoria sopra o esci dal suo genitore |
+| **Visuale** | Le categorie come tabella: **Aggiungi categoria**, sposta su o giù, annida sotto la categoria sopra o esci dal suo genitore. **Aggiungi sottocategoria** è in **Modifica categorie** della barra degli strumenti |
 | **YAML** | Il file così com'è, con i suoi commenti, con la sola chiave principale `controller_categories:` |
 | **Anteprima** | Il menu della pagina Moduli, costruito a partire da esse |
 

@@ -3,7 +3,7 @@ layout: default
 title: "Trabajos"
 parent: "API REST"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # Trabajos
@@ -158,7 +158,7 @@ Estos endpoints leen más datos de un trabajo:
 | `GET /api/v2/job/{id}/events` | Los eventos estructurados de un trabajo de playbook (desde la 7.3.0, para un playbook en un runner de AnsibleForms de la 7.3.0 o posterior): cada play, tarea, resultado de host y el resumen final, con su `order`, `type`, `play`, `task`, `host`, `duration` y `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Uno de esos eventos con todo su `result`, tal como lo muestra el diálogo **Resultado de la tarea**; `400` si `order` no es un número entero, `404` si el trabajo no tiene ese evento |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un nodo de un trabajo de workflow: `{ "node", "job", "extravars", "artifacts" }`, donde `job` es el ID del propio trabajo del nodo, o `null` si el nodo no se ejecutó. |
-| `GET /api/v2/job/{id}/votes` | Desde la 7.12.0, los votos de las aprobaciones del trabajo, del más antiguo al más reciente: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at` y el `title` de la aprobación |
+| `GET /api/v2/job/{id}/votes` | Desde la 7.12.0, los votos de las aprobaciones del trabajo, del más antiguo al más reciente: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at`, el `title` de la aprobación y `round` (un id que comparten los votos de una misma aprobación). Un voto de un [delegado](../profile/approvals/delegating.html) tiene además `on_behalf_of`, el usuario por el que cuenta, y `on_behalf_via`, el grupo o el rol por el que llegó |
 | `GET /api/v2/job/{id}/relaunch-options` | Desde la 7.7.0, lo que puede ser un relanzamiento además del completo: `{ "failedHosts", "fromFailedNode" }` (ver abajo); `403` para un usuario que no puede relanzar el trabajo |
 
 ---

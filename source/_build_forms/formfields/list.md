@@ -13,7 +13,7 @@ A table of rows, each edited in a subform
 
 ---
 
-A list field displays a table of rows, each created and edited in a dedicated **subform** pane (a drilldown pattern). It replaces the `table` field, which was removed in 7.0.0.
+A list field displays a table of rows, each created and edited in a **subform** of its own, which opens in a dialog from 7.11.0. It replaces the `table` field, which was removed in 7.0.0.
 
 ---
 
@@ -21,7 +21,7 @@ A list field displays a table of rows, each created and edited in a dedicated **
 
 The list field offers the following capabilities:
 
-- Each row is edited in a subform that takes the place of the form while it is open, giving access to every field type including nested lists.
+- Each row is edited in a subform that opens in a dialog over the form, giving access to every field type including nested lists.
 - The subform is a form of its own, of type `subform`, and can be **reused across multiple list fields** in different forms (e.g. a single `Address` subform shared by customers, suppliers, orders…).
 - Marker properties (`insertMarker`, `updateMarker`, `deleteMarker`) support idempotent playbook patterns.
 - When `allowDelete: false`, pre-existing rows are protected; only rows added in the current session (carrying the `insertMarker`) can be deleted.

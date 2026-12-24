@@ -3,7 +3,7 @@ layout: default
 title: "Authentification"
 parent: "API REST"
 nav_order: 1
-translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
+translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
 ---
 
 # Authentification
@@ -89,7 +89,7 @@ La vue **Jetons d'API** du profil utilise ces endpoints, qui fonctionnent pour t
 | `POST /api/v2/profile/tokens` | Crée un jeton à partir de votre session ; le corps contient `expiryDays` (un nombre, ou `never`) et un `name` facultatif |
 | `DELETE /api/v2/profile/tokens/{sid}` | Révoque l'un de vos jetons |
 
-`POST` répond `403` quand il est appelé avec un jeton d'API (un jeton ne peut pas en créer un autre), sans `allowApiTokens`, ou quand la session s'est connectée il y a plus de 10 minutes (code `sign_in_again`) : reconnectez-vous d'abord. Une durée de vie au-delà du maximum répond `400`.
+`POST` répond `403` quand il est appelé avec un jeton d'API (un jeton ne peut pas en créer un autre), sans `allowApiTokens`, ou quand la session s'est connectée il y a plus de 10 minutes (code `sign_in_again`) : reconnectez-vous d'abord. Une durée de vie au-delà du maximum y est ramenée. Une durée absente, ou qui n'est pas un nombre d'au moins 1, répond `400`, tout comme `never` sans `extendedTokenExpiration`.
 
 ---
 

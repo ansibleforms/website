@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 3e88afc52252131b75521b0e2920b7b87ad690ac
+translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 ---
 
 # Magazyny sekretów
@@ -108,6 +108,10 @@ Bez wiersza poświadczenia sekret bazy danych potrzebuje co najmniej `db_type` i
 ```
 
 Bez `db_type` sekret jest zwykłym poświadczeniem (użytkownik, hasło i dowolne inne klucze), a zapytanie na nim zakłada `mysql`.
+
+### Kto może odczytywać bezpośrednio
+
+Użytkownik, którego żadna [rola](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) nie podaje `secretStores` ani `credentials`, może odczytywać każdy magazyn. `secretStores` ogranicza to do wskazanych magazynów. Gdy role podają `credentials`, ale nie `secretStores`, całe odwołanie, np. `vault:secret/myapp/prod`, musi pasować do jednego z wyrażeń `credentials`.
 
 ### Nazwy kluczy
 

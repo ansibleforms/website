@@ -2,7 +2,7 @@
 layout: default
 title: "Beveiligingsmaatregelen"
 nav_order: 3
-translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
+translated_from: 2c56c99793b821f4d262f1030ac392d6909437df
 ---
 
 # Beveiligingsmaatregelen
@@ -29,7 +29,7 @@ De onderdelen en wat elk ervan bevat:
 | Onderdeel | Wat het doet | Wat het bevat |
 |---|---|---|
 | Applicatie | De webinterface, de REST API, de planner | Geen eigen gegevens: alles staat in de database |
-| MySQL of MariaDB | De database van de applicatie | Gebruikers, groepen, referenties (versleuteld), jobs met hun extravars en uitvoer, het auditlogboek |
+| MySQL of MariaDB | De database van de applicatie | Gebruikers, groepen, referenties (versleuteld), jobs met hun extravars (wachtwoordvelden versleuteld) en uitvoer, het auditlogboek |
 | AnsibleForms-runner | Voert elk playbook uit in een eigen container, van het image van een uitvoeringsomgeving | De bestanden van de jobs die hij uitvoert, de geheimen van een job alleen zolang die job draait, en de toegang tot de socket of API van de container-engine |
 | AnsibleForms-builder | Optioneel: bouwt de images van de uitvoeringsomgevingen en pusht ze naar je registry | De aanmelding van de registry en de ondertekeningssleutel van een build, alleen zolang die draait |
 | Persistente map | De configuratie, formulieren, playbooks en uploads | De bestanden die de formulieren en playbooks gebruiken |
@@ -40,7 +40,7 @@ Zie [Hoe het werkt](../how-it-works.html) voor het volledige plaatje, en [De bev
 
 ## Aanmelden
 
-Elke pagina en API-aanroep die gegevens leest of wijzigt, vereist een aangemelde gebruiker. De paar endpoints die zonder aanmelding openstaan, dienen het aanmelden zelf, de health-probes, de versie, de naam en het logo van de instantie, de API-documentatie en de database-installatie bij een eerste start, die [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` afsluit:
+Elke pagina en API-aanroep die gegevens leest of wijzigt, vereist een aangemelde gebruiker. De paar endpoints die zonder aanmelding openstaan, dienen het aanmelden zelf, de health-probes, de versie, het uiterlijk van de instantie (naam, logo, pictogram, labels, aankondigingen en standaardwaarden), de API-documentatie en de database-installatie bij een eerste start, die [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` afsluit. De metrics en de eigen endpoints van de runners controleren in plaats daarvan een eigen token:
 
 | Methode | Hoe het werkt |
 |---|---|
@@ -73,10 +73,11 @@ Wachtwoorden, tokens en sleutels worden versleuteld voordat ze in de database wo
 * Elk opgeslagen geheim, referenties, het bind-wachtwoord van LDAP, runnertokens, client secrets voor single sign-on, webhook-adressen en API-sleutels, wordt versleuteld met AES-256 en een willekeurige initialisatievector per waarde, onder het [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) dat je instelt.
 * Geen enkele API-aanroep of instellingenpagina toont een opgeslagen geheim, en back-ups laten de hoofdgeheimen weg.
 * Geheimen kunnen in je vault blijven: [HashiCorp Vault en CyberArk](../secret-stores/) worden gelezen wanneer een job ze nodig heeft.
+* Vanaf 7.13.0 worden de wachtwoordvelden van het formulier van een job ook in de opgeslagen job versleuteld met AES-256-GCM, onder een sleutel die is afgeleid van `ENCRYPTION_SECRET`.
 * De geheimen van een job komen bij de runner aan verzegeld met AES-256-GCM, onder een sleutel die van zijn token is afgeleid.
 * Extravars waarvan de naam op een geheim lijkt, worden in de jobweergave gemaskeerd, en wachtwoordvelden altijd, zie [Jobgegevens](../security/hardening.html#job-data). De geheimen van de referenties die een job gebruikt, worden ook in zijn uitvoer gemaskeerd.
 
-De rest van de database, jobs, hun extravars en hun uitvoer, wordt opgeslagen zoals het is: bescherm die met de eigen versleuteling in rust en het toegangsbeheer van de database, zie [De database](../security/hardening.html#the-database).
+De rest van de database, inclusief de overige extravars van de jobs en hun uitvoer, wordt opgeslagen zoals het is: bescherm die met de eigen versleuteling in rust en het toegangsbeheer van de database, zie [De database](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms maakt alleen verbinding met wat een beheerder configureert:
 | Git-servers | Wanneer een repository is ingesteld |
 | Mailserver, Slack, Teams, Telegram, webhooks | Wanneer een meldingskanaal is ingesteld |
 | HashiCorp Vault, CyberArk | Wanneer een secret store is ingesteld |
+| OpenTelemetry-trace-collectors, vanaf 7.13.0 | Wanneer er een is ingesteld, onder [Tracing](../production/tracing.html) of in de omgeving |
 | Een modelprovider (Anthropic, OpenAI en andere) | Alleen als de [chatassistent](../chat/) aanstaat, en die staat standaard uit |
 | Hosts, API's en databases die in formulieren worden genoemd | Wanneer de expressies of query's van een formulier, of een playbook, ze aanroepen |
 | Syslog-servers | Wanneer het doorsturen van audit of logs is ingesteld |

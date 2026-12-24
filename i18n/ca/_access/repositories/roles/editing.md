@@ -3,7 +3,7 @@ layout: default
 title: "Editar els rols a l'aplicació"
 parent: "Rols"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # Editar els rols a l'aplicació
@@ -40,7 +40,7 @@ Els rols s'editen a **Configuració > Accés > Rols**, i un desament els torna a
 
 ## Qui els pot canviar
 
-Un usuari amb accés a la configuració canvia els rols, però només un administrador canvia qui és administrador, a través del rol `admin` o d'un rol amb l'opció `admin`, o treu una opció als administradors. Cap desament no pot treure l'administració, l'inici de sessió (`allowLogin`) ni la configuració (`showSettings`) a l'administrador que desa. Es rebutja un desament mentre algú té el [bloqueig del dissenyador](../../designer/lock.html).
+Un usuari amb l'opció de rol `showSettings` canvia els rols; només amb `showAccessSettings`, des de la 7.13.0, són de només lectura. Només un administrador canvia qui és administrador, a través del rol `admin` o d'un rol amb l'opció `admin`, o treu una opció als administradors. Cap desament no pot treure l'administració, l'inici de sessió (`allowLogin`) ni la configuració (`showSettings`) a l'administrador que desa. Es rebutja un desament mentre algú té el [bloqueig del dissenyador](../../designer/lock.html).
 
 ---
 

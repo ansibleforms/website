@@ -3,7 +3,7 @@ layout: default
 title: "Dodawanie repozytorium"
 parent: "Repozytoria git"
 nav_order: 1
-translated_from: 17ec06903b7e6a7ccf99d031ad2d5d97bd7cf639
+translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
 ---
 
 # Dodawanie repozytorium
@@ -39,7 +39,7 @@ Od wersji 7.11.0 repozytorium, którego ostatni pull lub push się nie powiódł
 | **Edytuj** | Zmiana poniższych pól |
 | **Pull** | Klonuje repozytorium albo wykonuje jego pull, gdy drzewo robocze już istnieje; odrzucane, dopóki ma ono niewypchnięte zmiany, zobacz [Zmiany lokalne](pulling.html#local-changes) |
 | **Push** | Commituje i wypycha kopię roboczą; tylko w repozytoriach z zaznaczonym typem zastosowania i aktywne tylko wtedy, gdy są jeszcze niewypchnięte zmiany |
-| **Resetuj** | Usuwa kopię roboczą i klonuje ją ponownie, co odrzuca lokalne zmiany |
+| **Resetuj** | Usuwa kopię roboczą i klonuje ją ponownie, co odrzuca lokalne zmiany. Obiekt utworzony w aplikacji i nigdy niewypchnięty zostaje w aplikacji, [odłączony](config-as-code.html#both-ways-git-and-the-app) |
 | **Zmień poświadczenia** | Otwiera kartę **Poświadczenia** repozytorium, aby wybrać poświadczenie używane przez git |
 | **Włącz** lub **Wyłącz** | Włącza lub wyłącza go od razu, zależnie od stanu (od 7.9.0), zobacz [Wyłączanie repozytorium](#turning-a-repository-off) |
 | **Pokaż wynik ostatniego pull** | Pokazuje wynik git z ostatniego klonowania, pull lub resetu, z zamaskowanym hasłem |

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /disclaimer/general.html
 permalink: /disclaimer.html
-translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
+translated_from: e29360765b7817d93acb2a390364ad265990e848
 ---
 
 # Avís legal
@@ -18,7 +18,7 @@ Condicions que cada usuari accepta una vegada abans d'utilitzar l'aplicació, re
 
 ---
 
-Per a administradors: demana a tots els usuaris que acceptin unes condicions d'ús, a **Configuració > Accés > Avís legal**, amb l'opció de rol `showSettings`.
+Per a administradors: demana a tots els usuaris que acceptin unes condicions d'ús, a **Configuració > Accés > Avís legal**, amb l'opció de rol `showSettings` o, des de la 7.13.0, `showAccessSettings`.
 
 ---
 

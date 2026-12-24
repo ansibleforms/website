@@ -3,7 +3,7 @@ layout: default
 title: "Einrichtung"
 parent: "MCP-Server"
 nav_order: 1
-translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
+translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
 ---
 
 # Einrichtung
@@ -49,7 +49,7 @@ Beide sind standardmäßig aus: Agenten sehen jedes Formular, das die Rollen des
 - **Allgemein** hat die drei Schalter, `ENABLE_MCP`, `MCP_READ_ONLY` und `MCP_CHAT_FORMS_ONLY`, gespeichert mit **Speichern**. Die beiden anderen lassen sich nur ändern, solange der MCP-Server eingeschaltet ist. Ein Schalter, den der [Config-Seed](../seed/) setzt, ist hier schreibgeschützt.
 - **Client-Konfiguration** zeigt den **Endpunkt**, mit einer Schaltfläche zum Kopieren, und eine fertige Konfiguration für **Claude Code** (`.mcp.json` oder ein Befehl `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, das beim ersten Start des Servers nach dem Token fragt) und **Codex** (`~/.codex/config.toml`, mit dem Token in der Umgebungsvariable `ANSIBLEFORMS_TOKEN`). Jede hat ihre Kopierschaltfläche; ersetzen Sie `<your-token>` durch ein eigenes Token, erstellt über den Link **Token erstellen**.
 
-Der Endpunkt wird aus der URL der App (**Einstellungen > URL**) gebildet, wenn sie gesetzt ist, sonst aus der Adresse des Browsers.
+Der Endpunkt wird aus der **Öffentlichen Root-URL** (**Einstellungen > System > Allgemein**, Tab **Server**) gebildet, wenn sie gesetzt ist, sonst aus der Adresse des Browsers.
 
 ---
 

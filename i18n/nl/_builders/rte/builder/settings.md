@@ -3,7 +3,7 @@ layout: default
 title: "Instellingen"
 parent: "AnsibleForms-builder"
 nav_order: 5
-translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
+translated_from: 892ba19db2e160deaaf7f0c6f017df9a380b299a
 ---
 
 # Instellingen
@@ -37,7 +37,7 @@ Elke instelling is een omgevingsvariabele van de container van de builder; allee
 | `BUILDKIT_SNAPSHOTTER` | Alleen onder rootless Podman: de snapshotter van zijn buildkitd (`overlayfs`), `native` of `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Zijn spool, de bestanden van zijn builds en de cache van BuildKit (`/home/node/work`) |
 | `BUILDER_MAX_JOBS` | Hoeveel builds hij tegelijk draait (1), zolang **Max. gelijktijdige builds** op zijn pagina ongewijzigd blijft |
-| `HTTPS_PROXY`, `NO_PROXY` | De proxy waarlangs hij verbinding maakt met de controller |
+| `HTTPS_PROXY`, `NO_PROXY` | De proxy waarlangs hij verbinding maakt met de controller. De stappen van een build (`apt-get`, `pip`, `ansible-galaxy`) krijgen hem niet: die hebben een eigen uitweg nodig |
 | `PORT` | Zijn `/live` en `/ready` (8000) |
 | `LISTEN_HOST` | Het adres waarop `/live` en `/ready` luisteren (alle adressen, `0.0.0.0`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (standaard), `warning` of `error` |

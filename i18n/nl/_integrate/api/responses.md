@@ -3,7 +3,7 @@ layout: default
 title: "Antwoorden en fouten"
 parent: "REST API"
 nav_order: 3
-translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
+translated_from: c1edd7d2d8ce7a9cb48d6d3a88afbf95f07fbcd6
 ---
 
 # Antwoorden en fouten
@@ -44,6 +44,7 @@ De statuscode vertelt wat er misging:
 | Code | Betekenis |
 |---|---|
 | `200` | De aanroep is geslaagd |
+| `201` | Het object is aangemaakt: het antwoord van de meeste aanroepen die er een aanmaken, zoals een planning, een opgeslagen job, een runner of een secret store. Een job starten en een gebruiker, een groep, een referentie, een repository of een API-token aanmaken antwoorden `200` |
 | `400` | Het verzoek is onjuist opgebouwd, bijvoorbeeld een tokenvernieuwing zonder refresh token, of een upload zonder bestand |
 | `401` | Het token ontbreekt, is onjuist of is verlopen: meld je aan of vernieuw het |
 | `403` | De rollen van de gebruiker staan de aanroep niet toe (inclusief het goedkeuren van je eigen job, tenzij de goedkeuring ervan `allowSelf: true` zet of je beheerder bent), of het account moet eerst iets doen (zie hieronder) |

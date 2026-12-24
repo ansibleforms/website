@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: c15f20cd26a116941913f8a9f532b25fb25d9503
+translated_from: d1f1559f8c0326e162e5cef1a611e26fff2ed5ba
 ---
 
 # Benutzer und Gruppen
@@ -16,7 +16,7 @@ Die lokalen Benutzer und Gruppen, die aus LDAP und Single Sign-on daneben und da
 
 ---
 
-Für Administratoren: Verwalten Sie unter **Einstellungen > Zugriff > Benutzer** und **Gruppen**, wer sich anmelden darf, mit der Rollenoption `showSettings`.
+Für Administratoren: Verwalten Sie unter **Einstellungen > Zugriff > Benutzer** und **Gruppen**, wer sich anmelden darf, mit der Rollenoption `showSettings`. Ab 7.13.0 genügt die [Option](repositories/role-options.html) `showAccessSettings` allein, für die Konten und Gruppen, die nicht mehr Rechte haben als Sie selbst.
 
 Der integrierte Admin, die Anmeldereihenfolge und die Rollenzuordnung lokaler Konten stehen unter [Lokale Konten](authentication/local.html).
 

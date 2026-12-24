@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: c15f20cd26a116941913f8a9f532b25fb25d9503
+translated_from: d1f1559f8c0326e162e5cef1a611e26fff2ed5ba
 ---
 
 # Utenti e gruppi
@@ -16,7 +16,7 @@ Gli utenti e i gruppi locali, quelli LDAP e single sign-on accanto a loro, e com
 
 ---
 
-Per gli amministratori: gestisci chi può accedere in **Impostazioni > Accesso > Utenti** e **Gruppi**, con l'opzione di ruolo `showSettings`.
+Per gli amministratori: gestisci chi può accedere in **Impostazioni > Accesso > Utenti** e **Gruppi**, con l'opzione di ruolo `showSettings`. Dalla 7.13.0 basta la sola [opzione](repositories/role-options.html) `showAccessSettings`, per gli account e i gruppi che non hanno più diritti dei tuoi.
 
 L'admin integrato, l'ordine di accesso e la corrispondenza con i ruoli degli account locali sono in [Account locali](authentication/local.html).
 

@@ -157,7 +157,7 @@ From 7.12.0 a user who is away hands their approvals to another user, a group or
 - To a group or a role, any member of the group or holder of the role may vote, matched when the vote is cast.
 - Its vote says which one: `approved by john (ldap/DBAs), for ldap/maria`.
 - A user counts once in a stage's `required`, whether they or their delegate votes.
-- The delegate never votes for the user who launched the job, unless `allowSelf` is set.
+- The delegate never approves for the user who launched the job, unless `allowSelf` is set, but may reject it for them.
 - A delegate cannot hand on what was delegated to them, and a blocked user neither delegates nor is a delegate.
 
 ---

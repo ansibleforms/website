@@ -2,7 +2,7 @@
 layout: default
 title: "故障排查"
 nav_order: 2
-translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
+translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
 ---
 
 # 故障排查
@@ -470,7 +470,7 @@ failed to launch awx template <name>
 
 **解决方法**
 
-在运行器上（**连接 > 运行器**）使用 **测试连接**，成功时会返回 `Runner connection is OK`。从 7.3.0 起，令牌或用户名和密码、地址以及 **CA 证书包** 都位于运行器的凭据中，在 **连接 > 凭据** 下：请在那里更新令牌或密码；对于证书错误，请把 CA 粘贴到其 **CA 证书包** 中。检查模板的名称和权限。输入地址时不要带 `/api/v2`：AnsibleForms 会自行添加 [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX)。参见 [AWX 表单](forms/awx.html)。
+在运行器上（**连接 > 运行器**）使用 **测试连接**，成功时会返回 `Runner connection is OK`。从 7.3.0 起，令牌或用户名和密码、地址以及 **CA 证书包** 都位于运行器的凭据中，在 **连接 > 凭据** 下：请在那里更新令牌或密码；对于证书错误，请把 CA 粘贴到其 **CA 证书包** 中。检查模板的名称和权限。不带 API 路径的地址会自动加上 [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX)，默认为 `/api/v2`；AAP 2.5 及更高版本需要在地址中写明自己的路径，例如 `https://aap.example.com/api/controller/v2`。参见 [AWX 表单](forms/awx.html)。
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-在 playbook 运行期间重启的运行器，会在作业输出中以 `[ERROR]: the runner restarted while the playbook ran` 结束其作业。已弃用的数据库模式 Node 运行器会记录它自己的消息：
+重启并丢失了 playbook 的运行器，会在作业输出中以 `[ERROR]: the runner restarted while the playbook ran` 结束其作业。从 7.10.0 起，保留了检查点的 playbook 不会被放弃，而是变为 `paused`，并显示 `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`。已弃用的数据库模式 Node 运行器会记录它自己的消息：
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,13 +495,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **原因**
 
-作业属于运行或跟踪它的运行器或节点：playbook 属于其运行器，其他任何作业（AWX 作业、多步骤表单的步骤）属于启动它的控制器节点。当某个节点重启时，它会结束自己未完成的作业。当它消失时，例如 pod 被替换，worker 会在它两分钟没有响应后结束其作业。[AnsibleForms 运行器](rte/runner/)让每个作业在各自的容器中运行，即使运行器不在，容器也会继续运行：运行器重启后会找到该容器并继续读取，只有容器已经不在的作业才会以 abandoned 结束。[Node 运行器](rte/run.html)在它自己的容器内运行 playbook，因此 playbook 会随容器一起结束。套接字模式的运行器回来时如果没有它原先运行的某个作业，例如新容器没有其 spool，该作业会以 abandoned 结束。正在停止的 Node 运行器会先等待 [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) 让其 playbook 结束。此外，每小时会把没有任何运行器在运行、启动已超过一天且一天内没有输出的作业也标记为 abandoned。
+作业属于运行或跟踪它的运行器或节点：playbook 属于其运行器，其他任何作业（AWX 作业、多步骤表单的步骤）属于启动它的控制器节点。当某个节点重启时，它会结束自己未完成的作业。当它消失时，例如 pod 被替换，worker 会在它两分钟没有响应后结束其作业。[AnsibleForms 运行器](rte/runner/)让每个作业在各自的容器中运行，即使运行器不在，容器也会继续运行：运行器重启后会找到该容器并继续读取，只有容器已经不在的作业才会以 abandoned 结束，有检查点时则会暂停。[Node 运行器](rte/run.html)在它自己的容器内运行 playbook，因此 playbook 会随容器一起停止。套接字模式的运行器回来时如果没有它原先运行的某个作业，例如新容器没有其 spool，该作业会以同样的方式结束。正在停止的 Node 运行器会先等待 [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) 让其 playbook 结束。此外，每小时会把没有任何运行器在运行、启动已超过一天且一天内没有输出的作业也标记为 abandoned。
 
 从 7.3.0 起，AWX、AAP 或 Ascender 上的作业会在其运行器上继续运行：重启使其被放弃之后，节点会立即再次跟踪它（如果它是在过去 24 小时内启动的），并以它在那里的实际结果结束。日志随后会显示 `Following <n> abandoned job(s) again on their runner`。
 
 **解决方法**
 
-重新运行 playbook 作业。请在没有作业运行时重启或升级 Node 运行器和控制器节点，并给正在停止的 Node 运行器留出足够时间（参见[运行器停止或宕机时](rte/several.html#when-a-runner-stops-or-dies)）。重新运行之前，请检查 playbook 是否真的在受管主机上完成了，因为它可能只运行了一部分。
+重新运行被放弃的 playbook 作业，对已暂停的作业则使用 **恢复**（参见[运行器重启后恢复](jobs/pausing.html#resuming-after-a-runner-restart)）。请在没有作业运行时重启或升级 Node 运行器和控制器节点，并给正在停止的 Node 运行器留出足够时间（参见[运行器停止或宕机时](rte/several.html#when-a-runner-stops-or-dies)）。重新运行之前，请检查 playbook 是否真的在受管主机上完成了，因为它可能只运行了一部分。
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **原因**
 
-服务器按照表单的规则检查了字段值，发现有缺失或无效的字段；响应在 `details` 下列出了它们。没有 `rawFormData` 的启动也会被拒绝。尚无法检查的表单，例如向导，会被拒绝并显示 `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`。
+服务器按照表单的规则检查了字段值，发现有缺失或无效的字段；响应在 `details` 下列出了它们。没有 `rawFormData` 的启动也会被拒绝。[向导](launch-validation/rolling-it-out.html#wizard-forms)会逐步检查，如果其启动没有发送各步骤的值，则会被拒绝。
 
 从 7.6.0 起，表单的消息会按标签列出字段，包括需要填写的字段和值仍在加载的字段： *表单数据无效。请填写：Owner。仍在加载：Disks。*
 

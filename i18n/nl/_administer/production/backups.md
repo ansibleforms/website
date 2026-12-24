@@ -4,7 +4,7 @@ title: "Back-ups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
+translated_from: cceb34e2e749b0568946a890def2541bbde831de
 ---
 
 # Back-ups
@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-De dump wordt gemaakt met `--no-tablespaces`, zodat het serverbrede recht `PROCESS` niet nodig is, en slaat de tabellen over die de draaiende processen beschrijven (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). Het terugzetten speelt hem af als dezelfde gebruiker. De pagina **Status** toont een waarschuwing bij de controle **Databasegebruiker** als de gebruiker rechten heeft op elke database, zoals `root`.
+De dump wordt gemaakt met `--no-tablespaces`, zodat het serverbrede recht `PROCESS` niet nodig is, en slaat de tabellen over die de draaiende processen beschrijven (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). Het terugzetten speelt hem af als dezelfde gebruiker. De pagina **Status** toont een waarschuwing bij de controle **Databasegebruiker** als de gebruiker rechten heeft op elke database, zoals `root`.
 
 ---
 

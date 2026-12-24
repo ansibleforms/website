@@ -3,7 +3,7 @@ layout: default
 title: "设置"
 parent: "MCP 服务器"
 nav_order: 1
-translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
+translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
 ---
 
 # 设置
@@ -49,7 +49,7 @@ POST <your url>/api/v2/mcp
 - **常规** 包含三个开关 `ENABLE_MCP`、`MCP_READ_ONLY` 和 `MCP_CHAT_FORMS_ONLY`，用 **保存** 保存。后两个只能在 MCP 服务器开启时修改。由 [配置种子](../seed/) 设置的开关在这里为只读。
 - **客户端配置** 显示 **端点** 及一个复制按钮，并为 **Claude Code** （`.mcp.json`，或 `claude mcp add` 命令）、**Cursor**（`~/.cursor/mcp.json`）、**VS Code**（`.vscode/mcp.json`，在服务器首次启动时询问令牌）和 **Codex**（`~/.codex/config.toml`，令牌放在 `ANSIBLEFORMS_TOKEN` 环境变量中）提供现成的配置。每个配置都有复制按钮；请把 `<your-token>` 替换为您自己的令牌，可通过 **创建令牌** 链接生成。
 
-如果设置了应用的 URL（**设置 > URL**），端点就根据它构建，否则根据浏览器的地址构建。
+如果设置了**公共根 URL**（**设置 > 系统 > 常规**，**服务器**选项卡），端点就根据它构建，否则根据浏览器的地址构建。
 
 ---
 

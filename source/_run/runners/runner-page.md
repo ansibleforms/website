@@ -30,6 +30,8 @@ A runner's page shows its fields in tabs, plus what runs on it:
 
 Each tab has its own address, such as `/settings/runners/<id>/rte` for Settings, so a link or a bookmark opens it. A runner without that tab opens on Details.
 
+**Name** is the name the runner signs in with, its `RTE_NAME`. After a rename here, set `RTE_NAME` to the new name where the runner runs and restart it, or a runner with a `CONTROLLER_URL` asks to join as a new one under the old name. Change the `runner:` of the forms that name it too.
+
 **Type** and **Mode** are read only: a runner keeps its type, and its mode is the one it joined with. **Version** is an AnsibleForms runner's release, a dash until it connects; for another product, the version its last connection test read.
 
 **Connection** is a badge, **Connected** or **Not connected**. On hover, **Connected** shows the controller node that holds its socket, the runner's release, and how many of its jobs run. **Not connected** means no controller node holds a socket to it: check that the runner runs, its address or `CONTROLLER_URL`, and its token.
@@ -48,9 +50,9 @@ The Settings tab manages an AnsibleForms runner from the controller, without edi
 
 | Setting | The same as | What it does |
 |---|---|---|
-| Max concurrent jobs | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | How many playbooks it runs at once, `10` by default; `0` sets no limit |
-| Job files cache | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | How much of the job files the controller sent it keeps, in MB, `1024` by default; `0` keeps none |
-| Drain time on stop | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | How long a stopping [Node runner](../rte/run.html) waits for its running playbooks, `25` seconds by default. The AnsibleForms runner does not use it: its jobs' containers go on while it restarts |
+| Max concurrent jobs | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | How many playbooks it runs at once, `10` by default and `10000` at most; `0` sets no limit |
+| Job files cache | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | How much of the job files the controller sent it keeps, in MB, `1024` by default and `1048576` at most; `0` keeps none |
+| Drain time on stop | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | How long a stopping [Node runner](../rte/run.html) waits for its running playbooks, `25` seconds by default and `86400` at most. The AnsibleForms runner does not use it: its jobs' containers go on while it restarts |
 | Job files | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **Transfer**: the controller sends a job's files with the job. **Local**: it runs from its own mounted folders |
 
 **Which value wins.** A value on the page wins over the same variable set on the runner. A field left empty uses the runner's own variable, else the default. Under each field the page says which: **Overrides RTE_MAX_JOBS set on the runner (3)**, or **Empty: the runner uses its own RTE_MAX_JOBS, 3**; the placeholder shows the value an empty field stands for.

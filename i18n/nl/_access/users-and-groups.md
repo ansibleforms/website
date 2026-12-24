@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: c15f20cd26a116941913f8a9f532b25fb25d9503
+translated_from: d1f1559f8c0326e162e5cef1a611e26fff2ed5ba
 ---
 
 # Gebruikers en groepen
@@ -16,7 +16,7 @@ De lokale gebruikers en groepen, de LDAP- en single sign-on-gebruikers en -groep
 
 ---
 
-Voor beheerders: beheer wie zich mag aanmelden onder **Instellingen > Toegang > Gebruikers** en **Groepen**, met de rolinstelling `showSettings`.
+Voor beheerders: beheer wie zich mag aanmelden onder **Instellingen > Toegang > Gebruikers** en **Groepen**, met de rolinstelling `showSettings`. Vanaf 7.13.0 is de [instelling](repositories/role-options.html) `showAccessSettings` alleen al genoeg, voor de accounts en groepen met niet meer rechten dan jijzelf.
 
 De ingebouwde admin, de aanmeldvolgorde en de rolkoppeling van lokale accounts staan op [Lokale accounts](authentication/local.html).
 

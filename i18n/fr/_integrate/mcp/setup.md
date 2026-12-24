@@ -3,7 +3,7 @@ layout: default
 title: "Configuration"
 parent: "Serveur MCP"
 nav_order: 1
-translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
+translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
 ---
 
 # Configuration
@@ -49,7 +49,7 @@ Les deux sont désactivés par défaut : les agents voient chaque formulaire que
 - **Général** a les trois interrupteurs, `ENABLE_MCP`, `MCP_READ_ONLY` et `MCP_CHAT_FORMS_ONLY`, enregistrés avec **Enregistrer**. Les deux autres ne peuvent être modifiés que lorsque le serveur MCP est activé. Un interrupteur que définit le [seed de configuration](../seed/) est en lecture seule ici.
 - **Configuration du client** affiche le **Point de terminaison**, avec un bouton pour le copier, et une configuration prête pour **Claude Code** (`.mcp.json`, ou une commande `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, qui demande le jeton au premier démarrage du serveur) et **Codex** (`~/.codex/config.toml`, avec le jeton dans la variable d'environnement `ANSIBLEFORMS_TOKEN`). Chacune a son bouton de copie ; remplacez `<your-token>` par un jeton à vous, créé avec le lien **Créer un jeton**.
 
-L'endpoint est construit à partir de l'URL de l'application (**Paramètres > URL**) quand elle est définie, sinon à partir de l'adresse du navigateur.
+L'endpoint est construit à partir de l'**URL racine publique** (**Paramètres > Système > Général**, onglet **Serveur**) quand elle est définie, sinon à partir de l'adresse du navigateur.
 
 ---
 

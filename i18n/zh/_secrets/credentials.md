@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
+translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 ---
 
 # 凭据
@@ -50,6 +50,7 @@ translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
 | 连接类型：`rte`、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault` 和 `cyberark` | 运行器或密钥库从中获取地址和密钥 |
 | 登录类型：`oidc`、`entraid` 和 `ldap` | SSO 提供商或 LDAP 目录用它让用户登录 |
 | `registry`，自 7.9.0 起 | [镜像仓库](registries.html)会把它发送到其地址：谁指定它，谁就决定登录信息发往哪里 |
+| `tracing`，自 7.13.0 起 | [追踪收集器](production/tracing.html)会在其地址收到它，与镜像仓库一样 |
 | `signing_key`，自 7.9.0 起 | 构建器用它以团队名义对执行环境的镜像签名 |
 | 运行器引用的任何凭据 | 运行器用它登录，而修改运行器本身也需要管理员 |
 | [CyberArk 存储](secret-stores/cyberark.html#writing-credentials) 的 PVWA 凭据，从 7.6.0 起 | 对该保管库的每次写入都通过它进行 |

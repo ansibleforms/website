@@ -3,7 +3,7 @@ layout: default
 title: "Notificaciones"
 parent: "Tu perfil"
 nav_order: 3
-translated_from: 0c0a78f481f285877b81ca554bc2f7f54db22cd4
+translated_from: 533df0ecd868c3e1420048b360d755e080281c56
 ---
 
 # Notificaciones
@@ -40,8 +40,8 @@ Cada evento tiene su propia opción, y está en **Desactivado**, para tus trabaj
 
 | Evento | Cuándo | Opciones | Al principio |
 |---|---|---|---|
-| **Fin de los trabajos** | Termina un trabajo, sea cual sea su resultado | **Mis trabajos**, **Trabajos de todos** | **Mis trabajos** |
-| **Trabajos fallidos** | Un trabajo falla, se aborta o rechaza, o termina con un aviso | **Mis trabajos**, **Trabajos de todos** | **Desactivado** |
+| **Fin de los trabajos** | Termina un trabajo que no lanzó una programación ni **Ejecutar más tarde**, sea cual sea su resultado | **Mis trabajos**, **Trabajos de todos** | **Mis trabajos** |
+| **Trabajos fallidos** | Un trabajo, también uno programado, falla, se aborta, se rechaza o se abandona, o termina con un aviso | **Mis trabajos**, **Trabajos de todos** | **Desactivado** |
 | **Inicio de los trabajos programados** | Una programación o **Ejecutar más tarde** lanza un trabajo | **Mis programaciones**, **Todas las programaciones** | **Desactivado** |
 | **Fin de los trabajos programados** | Termina un trabajo que lanzó una programación o **Ejecutar más tarde** | **Mis programaciones**, **Todas las programaciones** | **Desactivado** |
 | **Trabajos pendientes de aprobación** | Un trabajo se detiene para una aprobación | **Por aprobar por mí**, **De todos** | **Por aprobar por mí** |

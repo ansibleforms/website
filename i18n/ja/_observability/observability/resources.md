@@ -2,7 +2,7 @@
 layout: default
 title: "リソース"
 nav_order: 4
-translated_from: ad74fca748b99897dac1115aa617bda76a16b406
+translated_from: e789236997fd4e8fbc98a4a5aac6cef7e023ff63
 ---
 
 # リソース
@@ -24,7 +24,7 @@ translated_from: ad74fca748b99897dac1115aa617bda76a16b406
 |---|---|
 | **CPU** | サーバーがコアをどれだけ使っているか。現在と直近 10 分間 |
 | **メモリ** | 使用中のメモリ。現在と直近 10 分間。システムのファイルキャッシュは含みません |
-| **ディスク** | データフォルダーのディスクの使用率と空き容量 |
+| **ディスク** | データフォルダーのディスク（ [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) があるディスク）の使用率と空き容量 |
 
 カードには、85% から **高い** 、95% から **非常に高い** と表示されます。
 

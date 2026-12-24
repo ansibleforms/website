@@ -2,7 +2,7 @@
 layout: default
 title: "Resumo"
 nav_order: 2
-translated_from: ea2b80f0d8caded6fb55c3ad712aa66a3fbde961
+translated_from: cf57ed44d8b43264c2ae84fe82597df53a21ef73
 ---
 
 # Resumo
@@ -43,4 +43,4 @@ Cada grupo abaixo tem um cartão com o seu número, e um clique no cartão abre 
 * **Tarefas concluídas hoje**
 * **Tarefas falhadas hoje**
 
-Hoje começa à meia-noite no fuso horário do seu navegador. A página mostra as tarefas que pode ver em **Tarefas**, e as agendadas só se puder ver os agendamentos. Atualiza-se a cada 30 segundos, e de imediato quando uma tarefa, um runner ou um repositório muda.
+Hoje começa à meia-noite no fuso horário do seu navegador. A página mostra as tarefas que pode ver em **Tarefas**, e as agendadas só se puder ver os agendamentos. Atualiza-se a cada 30 segundos, e de imediato quando uma tarefa, um runner ou um repositório muda. As verificações da página **Estado** perguntam a outros sistemas, por isso correm com menos frequência: quando a página abre, a cada 5 minutos depois disso, e com **Atualizar**.

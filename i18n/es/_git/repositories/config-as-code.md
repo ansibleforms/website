@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: 5a2e63122113be7f2f85d893db3169b7c2efd404
+translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
 ---
 
 # Configuración en git
@@ -78,8 +78,13 @@ Un repositorio usado para un tipo se mantiene sincronizado con la aplicación en
 
 | Sentido | Qué ocurre |
 |---|---|
-| De git a la aplicación | Tras cada pull, clone o reset del repositorio, y al iniciar el servidor, se leen sus archivos: un nombre nuevo crea un objeto, una entrada cambiada lo cambia, una entrada eliminada lo elimina |
+| De git a la aplicación | Tras cada pull, clone o reset del repositorio, y al iniciar el servidor, se leen sus archivos: un nombre nuevo crea un objeto, una entrada cambiada lo cambia, una entrada eliminada lo elimina. Tras un reset, en cambio, un objeto sin entrada se conserva en la aplicación, desvinculado del repositorio |
 | De la aplicación a git | Un guardado en la aplicación se escribe de vuelta en el archivo de la entrada: solo los campos que cambió, conservando los comentarios del archivo, las demás claves y las demás entradas. Un objeto nuevo va al final del primer archivo que da la clave del tipo, y si no a un archivo con el nombre del tipo en la raíz (`credentials.yaml`, `delegations.yaml`), que se crea; un borrado elimina su entrada. Queda a la espera del **Push** del repositorio |
+
+Lo que una entrada omite, o elimina a propósito, sigue dos reglas, aparte de los roles, las categorías y los entornos de ejecución:
+
+- **Una clave eliminada** de una entrada de una lista vuelve al valor que recibe un objeto nuevo; solo se conserva un secreto. En un tipo que es un único mapa, como `controller_defaults:`, lo que el archivo omite se queda como lo tiene la aplicación.
+- **`state: absent`** en una entrada de una lista elimina su objeto, igual que al eliminar la entrada, también tras un reset. La semilla de configuración no lo admite.
 
 Algunas entradas no se aplican tal cual, y la salida del pull lo dice:
 

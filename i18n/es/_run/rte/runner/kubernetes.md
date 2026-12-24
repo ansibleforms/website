@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Runner de AnsibleForms"
 nav_order: 4
-translated_from: 3297128585176583c8de3cdf04a2303885b0417e
+translated_from: eed6de61a717994d9a5df52611a8c2d63deb5537
 ---
 
 # El runner en Kubernetes
@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-El claim `af-runner` lo creas tú. El volumen guarda su spool y su caché de archivos, así que un runner reiniciado sigue leyendo donde se detuvo. Encuentra los pods de sus trabajos por su nombre de host, que es el nombre del pod salvo que se defina `hostname`: sin él, un pod sustituido no los encuentra, y sus trabajos terminan como abandonados. El chart no define ningún `hostname`, así que ahí solo los encuentra un contenedor reiniciado en el mismo pod.
+El claim `af-runner` lo creas tú. El volumen guarda su spool y su caché de archivos, así que un runner reiniciado sigue leyendo donde se detuvo. Encuentra los pods de sus trabajos por su nombre de host, que es el nombre del pod salvo que se defina `hostname`: sin él, un pod sustituido no los encuentra, y sus trabajos terminan como abandonados, o en pausa si tienen [puntos de control](../../jobs/pausing.html#resuming-after-a-runner-restart). El chart no define ningún `hostname`, así que ahí solo los encuentra un contenedor reiniciado en el mismo pod.
 
 Las imágenes privadas usan `RTE_IMAGE_PULL_SECRETS`, los nombres de los image pull secrets de los trabajos separados por comas. El inicio de sesión de un [registro](../../registries.html), que el controlador envía con un trabajo, no se usa en Kubernetes.
 

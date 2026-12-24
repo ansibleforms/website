@@ -3,7 +3,7 @@ layout: default
 title: "设置"
 parent: "AnsibleForms 构建器"
 nav_order: 5
-translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
+translated_from: 892ba19db2e160deaaf7f0c6f017df9a380b299a
 ---
 
 # 设置
@@ -37,7 +37,7 @@ translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
 | `BUILDKIT_SNAPSHOTTER` | 仅在 rootless Podman 下：其 buildkitd 的快照器（`overlayfs`）、`native` 或 `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | 它的 spool、构建的文件和 BuildKit 的缓存（`/home/node/work`） |
 | `BUILDER_MAX_JOBS` | 同时运行的构建数（1），在其页面的 **最大并发构建数** 保持不变时生效 |
-| `HTTPS_PROXY`、`NO_PROXY` | 它连接控制器时使用的代理 |
+| `HTTPS_PROXY`、`NO_PROXY` | 它连接控制器时使用的代理。构建的步骤（`apt-get`、`pip`、`ansible-galaxy`）不会获得它：它们需要自己的对外访问途径 |
 | `PORT` | 它的 `/live` 和 `/ready`（8000） |
 | `LISTEN_HOST` | `/live` 和 `/ready` 监听的地址（所有地址，`0.0.0.0`） |
 | `LOG_LEVEL` | `debug`、`info`、`notice`（默认）、`warning` 或 `error` |

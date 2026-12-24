@@ -3,7 +3,7 @@ layout: default
 title: "Lokale Konten"
 parent: "Anmeldung"
 nav_order: 1
-translated_from: 35a1cc6b752487bf497f91374da451f77a5acf0e
+translated_from: ee653cded66aa089dfddabd5523de9b8cace4bb4
 ---
 
 # Lokale Konten
@@ -63,7 +63,7 @@ Eine Gruppe, die noch Benutzer hat, kann nicht gelöscht werden: Entfernen Sie z
 Der Tab **Details** der Benutzerseite hat einen Schalter **Anmeldung erlauben**, der auch als **Anmeldung sperren** und **Anmeldung erlauben** im Menü der Zeile in der Benutzerliste angeboten wird. Er existiert gleichermaßen für lokale Benutzer und für LDAP- und SSO-Benutzer:
 
 - **Ein**: Der Benutzer meldet sich wie gewohnt an.
-- **Aus**: Die Sitzungen des Benutzers enden sofort und jede Anmeldung wird abgewiesen, bis ein Admin den Schalter wieder einschaltet. Auf der Seite schreibt ihn **Speichern**, nach einer Bestätigung; das Zeilenmenü wirkt sofort.
+- **Aus**: Die Sitzungen des Benutzers enden sofort und jede Anmeldung wird abgewiesen, bis ein Admin den Schalter wieder einschaltet. Auf der Seite schreibt ihn **Speichern**, nach einer Bestätigung. Im Zeilenmenü fragt auch **Anmeldung sperren** nach einer, und **Anmeldung erlauben** wirkt sofort.
 
 Der Schalter lässt sich für den Benutzer `admin`, den Weg zurück ins System, nicht ausschalten, und ein Admin kann ihn auch nicht für sein eigenes Konto ausschalten. Die Seite eines LDAP- oder SSO-Benutzers hat außerdem **Sitzungen beenden**, das den Benutzer überall abmeldet, ohne ihn zu sperren.
 

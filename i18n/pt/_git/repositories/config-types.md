@@ -3,7 +3,7 @@ layout: default
 title: "Todos os tipos, com um exemplo"
 parent: "Configuração em git"
 nav_order: 1
-translated_from: 1177d284a13b6c488a3178030b5a3ffcf9d194ae
+translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
 ---
 
 # Todos os tipos, com um exemplo
@@ -210,6 +210,8 @@ controller_users:
 
 A `password` de um utilizador local é só uma referência `${ENV}`, convertida em hash ao ser lida. Um utilizador externo (`ldap`, `entraid`, `oidc`) dá só a sua `description` e `blocked`. O admin incorporado nunca é lido do git nem escrito nele.
 
+Um utilizador local novo precisa de um grupo: a sua entrada é recusada até a entrada de um grupo o listar em `users`. Remover a entrada de um utilizador externo bloqueado levanta o bloqueio: ele pode voltar a iniciar sessão, por isso mantenha a entrada de quem saiu.
+
 ---
 
 ## Delegações de aprovação
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-O repositório que os contém nunca está nos seus próprios ficheiros, uma entrada nunca define `use_for_repositories`, e um utilizador ou um token no `uri` é recusado: indique uma credencial em vez disso. Uma entrada removida elimina o seu repositório, a não ser que tenha alterações ainda não enviadas.
+O repositório que os contém nunca está nos seus próprios ficheiros, uma entrada nunca define `use_for_repositories`, e um utilizador ou um token no `uri` é recusado: indique uma credencial em vez disso. Uma entrada removida elimina o seu repositório, a não ser que tenha alterações ainda não enviadas. Quando nenhum ficheiro dá já `controller_repositories:`, os repositórios ficam na aplicação, desligados dele. Uma utilização que outro repositório já tem é recusada, e o resto da entrada é aplicado.
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## Notificações e syslog
 
-Os canais de notificação e os servidores syslog são listas de entradas; uma aplicação do Slack, a partir da 7.12.0, nomeia uma credencial para cada um dos seus dois tokens.
+Os canais de notificação, os servidores syslog e, a partir da 7.13.0, os coletores de rastreios são listas de entradas; uma aplicação do Slack, a partir da 7.12.0, nomeia uma credencial para cada um dos seus dois tokens.
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # os coletores de Ligações > Rastreio
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # uma credencial do tipo tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` e as chaves de MCP são nomes de variáveis de ambiente em minúsculas. Uma variável definida no ambiente real nunca é escrita, e um mapa que a dá é recusado. `api_key` é só uma referência `${ENV}`, ou é omitida.
+`enable_chat` e as chaves de MCP são nomes de variáveis de ambiente em minúsculas. Uma variável definida no ambiente real nunca é escrita, e um mapa que a dá é recusado. `api_key` é só uma referência `${ENV}`, ou é omitida. Um ficheiro que altera o fornecedor, o endereço ou a verificação do certificado do chat sem dar a sua chave ou credencial limpa as guardadas, para que a chave nunca vá para outro servidor.

@@ -2,7 +2,7 @@
 layout: default
 title: "Topología"
 nav_order: 3
-translated_from: 85cc3a83b0dcca59edbc839dab8af85219276037
+translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
 ---
 
 # Topología
@@ -18,7 +18,7 @@ Los nodos controladores, los runners y los builders, y cómo está conectado cad
 
 ## El grafo
 
-Los nodos controladores están a la izquierda, los builders a la derecha y los runners debajo de ellos. La línea hacia cada uno es continua mientras está conectado y discontinua cuando no lo está. El grafo se arrastra, se amplía y se abre a pantalla completa. Se actualiza cada 10 segundos, y **Actualizar** vuelve a preguntar a cada runner.
+Los nodos controladores están a la izquierda, los builders a la derecha y los runners debajo de ellos. La línea hacia cada uno es continua mientras está conectado y discontinua cuando no lo está. El grafo se arrastra, se amplía y se abre a pantalla completa. Se actualiza cada 10 segundos, y **Actualizar** vuelve a preguntar a cada runner. El cuadro de búsqueda deja los runners y los builders cuya tarjeta contiene el texto, como un nombre o un estado.
 
 ---
 
@@ -29,6 +29,7 @@ Un clic en una tarjeta muestra lo que se sabe de ella:
 * Su estado, y el motivo cuando no está conectado
 * Su versión, marcada cuando es más antigua que la del controlador
 * Los trabajos que ejecuta ahora
+* **Activado** para un runner o un builder, que lo activa o desactiva al instante; uno declarado en la [semilla de configuración](../seed/) se cambia allí
 * **Probar conexión** y un botón a su página, para un usuario que pueda abrir esa página
 
 Un runner o un builder que espera aprobación se aprueba o se rechaza allí, por un usuario que pueda hacerlo.

@@ -3,7 +3,7 @@ layout: default
 title: "Attività di sistema"
 parent: "Manutenzione"
 nav_order: 1
-translated_from: 199e9a424d3c2e36a8b791569f760827389b178b
+translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
 ---
 
 # Attività di sistema
@@ -176,6 +176,7 @@ Prima della 7.8.0 il config seed veniva controllato ogni [`CONFIG_SEED_RELOAD_SE
 |---|---|
 | `60` | `* * * * *`, ogni minuto |
 | Un multiplo di 60 fino a `3600` | Ogni tanti minuti, ad esempio `*/5 * * * *` per `300` (`3600` si legge `0 * * * *`) |
+| Da `7200` a `86400`, un numero di ore che divide un giorno | Ogni tante ore, ad esempio `0 */6 * * *` per `21600` (`86400` si legge `0 0 * * *`) |
 | Un numero sotto 60 che divide 60 | Ogni tanti secondi |
 | `0` | La ricarica è disattivata |
 | Qualsiasi altro numero | Il più vicino di questi, che il log indica |

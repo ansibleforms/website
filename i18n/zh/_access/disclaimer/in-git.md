@@ -3,7 +3,7 @@ layout: default
 title: "在 git 中"
 parent: "免责声明"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # 在 git 中
@@ -52,7 +52,7 @@ controller_disclaimer:
 | 字段 | 含义 |
 |---|---|
 | `version` | 版本的编号，从 1 开始。必填 |
-| `title`, `text`, `checkbox_label` | 对话框显示的内容 |
+| `title`, `text`, `checkbox_label` | 对话框显示的内容：标题和标签最多 200 个字符，文本最多 20000 个字符 |
 | `enabled` | 用户是否需要接受此版本；最多一个版本 |
 | `ask_again` | 标题、正文或复选框文字有改动时，`true` 会请所有已接受的人再次接受 |
 

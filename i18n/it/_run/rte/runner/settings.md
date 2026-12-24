@@ -3,7 +3,7 @@ layout: default
 title: "Impostazioni"
 parent: "Runner AnsibleForms"
 nav_order: 2
-translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
+translated_from: 87210c374add844c2550d3474bb1d9a0bda82437
 ---
 
 # Le impostazioni del runner
@@ -50,7 +50,7 @@ Queste dicono dove e come girano i suoi job.
 | `RTE_DRAIN_SECONDS` | `25` per impostazione predefinita. Accettata perché la pagina del runner la imposta, e non usata: il container di un job prosegue attraverso un riavvio |
 | `RTE_IMAGE` | L'immagine che esegue il container di ogni job, con python e ansible-core (predefinita `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` o `kubernetes`: cosa esegue i container dei job (predefinito `kubernetes` in un pod, altrimenti `docker`) |
-| `RTE_ENGINE_SOCKET` | Il socket del motore (predefinito `DOCKER_HOST` o `CONTAINER_HOST`, altrimenti `/var/run/docker.sock` o `/run/podman/podman.sock`) |
+| `RTE_ENGINE_SOCKET` | Il socket unix del motore (predefinito `DOCKER_HOST` o `CONTAINER_HOST` quando è un indirizzo `unix://`, qualsiasi altro viene ignorato, altrimenti `/var/run/docker.sock` o `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | Le immagini che un job può nominare, pattern separati da virgole, `*` per qualsiasi testo (vuoto: qualsiasi invii il controller; vedi [Un'immagine per job](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Cartelle o file che riceve il container di ogni job, `source:container[:ro\|rw]` separati da virgole, in sola lettura salvo `rw`. La sorgente è il percorso del runner stesso: vedi [Cartelle dell'host nei job](docker.html#host-folders-in-the-jobs), e su Kubernetes [I volumi del runner nei job](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PROCESS_MAX_BUFFER` | La quantità massima di output di un job che invia per stream, in byte, `52428800` (50 MB) per impostazione predefinita |
@@ -58,7 +58,7 @@ Queste dicono dove e come girano i suoi job.
 | `PYTHONPATH` | Impostata sul runner, raggiunge anche ogni job: per le librerie python montate con `RTE_JOB_MOUNTS` |
 | `TZ` | Il fuso orario, che raggiunge anche ogni job |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` si possono impostare anche nella pagina del runner, nella scheda Impostazioni, come per il runner Node: un valore lì ha la precedenza sulla variabile (vedi [La scheda Impostazioni](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` si possono impostare anche nella pagina del runner, nella scheda Impostazioni, come per il runner Node: un valore lì ha la precedenza sulla variabile (vedi [La scheda Impostazioni](../../runners/runner-page.html#the-settings-tab)). Una variabile fuori dai [suoi limiti](../../runners/runner-page.html#the-settings-tab), o che non è un numero intero, non viene usata: si usa il valore predefinito, con un avviso nel log.
 
 ---
 

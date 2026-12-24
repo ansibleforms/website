@@ -3,7 +3,7 @@ layout: default
 title: "子表单"
 parent: "表单文件"
 nav_order: 5
-translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
+translated_from: ac24aa8e97adf9b9af58e5eacfa250784817e498
 ---
 
 # 子表单
@@ -16,8 +16,8 @@ translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
 
 子表单是一个可复用的表单片段。它不会出现在磁贴视图中，也不能直接提交。它由以下方式引用：
 
-- [`list`](../formfields/list.html) 字段：为每一行打开子表单作为下钻编辑器
-- 带有 `subform` 属性的 [`yaml`](../formfields/yaml.html) 字段：为单个对象打开子表单作为下钻编辑器
+- [`list`](../formfields/list.html) 字段：为每一行在对话框中打开子表单
+- 带有 `subform` 属性的 [`yaml`](../formfields/yaml.html) 字段：为单个对象在对话框中打开子表单
 - [`wizard`](wizard.html) 步骤：把子表单渲染为向导的一个页面
 
 {% assign help = site.data.help %}

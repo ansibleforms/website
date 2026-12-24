@@ -3,7 +3,7 @@ layout: default
 title: "Runnerinstellingen"
 parent: "Een runner verbinden"
 nav_order: 3
-translated_from: b74585c0ec8da756791bf6741b16c4be0f06416d
+translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 ---
 
 # De instellingen van een runner
@@ -31,6 +31,8 @@ De pagina van een runner toont zijn velden in tabbladen, plus wat erop draait:
 
 Elk tabblad heeft een eigen adres, zoals `/settings/runners/<id>/rte` voor Instellingen, zodat een link of een bladwijzer het opent. Een runner zonder dat tabblad opent op Details.
 
+**Naam** is de naam waarmee de runner zich aanmeldt, zijn `RTE_NAME`. Zet na een hernoeming hier `RTE_NAME` op de nieuwe naam waar de runner draait en herstart hem, anders vraagt een runner met een `CONTROLLER_URL` om als nieuwe runner aan te sluiten onder de oude naam. Wijzig ook de `runner:` van de formulieren die hem noemen.
+
 **Type** en **Modus** zijn alleen-lezen: een runner houdt zijn type, en zijn modus is die waarmee hij is aangesloten. **Versie** is de release van een AnsibleForms-runner, een streepje tot hij verbinding maakt; bij een ander product de versie die de laatste verbindingstest las.
 
 **Verbinding** is een badge, **Verbonden** of **Niet verbonden**. Bij aanwijzen toont **Verbonden** de controller-node die zijn socket vasthoudt, de release van de runner, en hoeveel van zijn jobs draaien. **Niet verbonden** betekent dat geen enkele controller-node een socket naar hem vasthoudt: controleer of de runner draait, zijn adres of `CONTROLLER_URL`, en zijn token.
@@ -49,9 +51,9 @@ Het tabblad Instellingen beheert een AnsibleForms-runner vanuit de controller, z
 
 | Instelling | Hetzelfde als | Wat ze doet |
 |---|---|---|
-| Max. gelijktijdige jobs | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Hoeveel playbooks hij tegelijk draait, standaard `10`; `0` stelt geen limiet in |
-| Cache voor jobbestanden | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Hoeveel van de jobbestanden die de controller hem stuurde hij bewaart, in MB, standaard `1024`; `0` bewaart niets |
-| Wachttijd bij stoppen | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Hoelang een stoppende [Node-runner](../rte/run.html) op zijn lopende playbooks wacht, standaard `25` seconden. De AnsibleForms-runner gebruikt dit niet: de containers van zijn jobs lopen door terwijl hij herstart |
+| Max. gelijktijdige jobs | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Hoeveel playbooks hij tegelijk draait, standaard `10` en hooguit `10000`; `0` stelt geen limiet in |
+| Cache voor jobbestanden | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Hoeveel van de jobbestanden die de controller hem stuurde hij bewaart, in MB, standaard `1024` en hooguit `1048576`; `0` bewaart niets |
+| Wachttijd bij stoppen | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Hoelang een stoppende [Node-runner](../rte/run.html) op zijn lopende playbooks wacht, standaard `25` seconden en hooguit `86400`. De AnsibleForms-runner gebruikt dit niet: de containers van zijn jobs lopen door terwijl hij herstart |
 | Jobbestanden | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **Overdracht**: de controller stuurt de bestanden van een job met de job mee. **Lokaal**: hij draait vanuit zijn eigen gekoppelde mappen |
 
 **Welke waarde wint.** Een waarde op de pagina wint van dezelfde variabele die op de runner is ingesteld. Een veld dat leeg blijft, gebruikt de eigen variabele van de runner, anders de standaard. Onder elk veld zegt de pagina welke: **Overschrijft RTE_MAX_JOBS op de runner (3).**, of **Leeg: de runner gebruikt zijn eigen RTE_MAX_JOBS, 3.**; de placeholder toont de waarde waarvoor een leeg veld staat.

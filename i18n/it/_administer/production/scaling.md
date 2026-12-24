@@ -2,7 +2,7 @@
 layout: default
 title: "Scalabilità"
 nav_order: 5
-translated_from: 733030d431f7279392689cca46881f6185592122
+translated_from: 0dd5d430a90fa0f2e22713fa388b740b6942d9c0
 ---
 
 # Scalabilità
@@ -94,11 +94,11 @@ Il repository docker ha un punto di partenza completo in [scale](https://github.
 
 | Servizio | Immagine | Ruolo |
 |---|---|---|
-| `db` | `mariadb:11` | Il database, con un utente che ha diritti solo sullo schema `AnsibleForms` |
+| `db` | `mariadb`, 12.3 LTS dalla 7.13.0 | Il database, con un utente che ha diritti solo sullo schema `AnsibleForms` |
 | `controller1`, `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`, dietro il load balancer |
 | `worker1`, `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker`: il secondo attende e subentra |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Il [runner Node](../rte/run.html), con `RTE_MODE=inbound` e `RTE_FILES=local`: il controller lo contatta |
-| `lb` | `nginx:stable` | Termina l'HTTPS sulla porta 8443 e distribuisce i browser sui nodi del controller con `ip_hash` |
+| `lb` | `nginx` | Termina l'HTTPS sulla porta 8443 e distribuisce i browser sui nodi del controller con `ip_hash` |
 
 Il runner `rte` e la credenziale con cui accede (il suo indirizzo `http://rte:8000` e `RTE_TOKEN`) sono dichiarati nel [config seed](../seed/) `seed.yaml`, che il worker applica a ogni avvio; il runner non imposta nessun `RTE_URL` e non è pubblicato sull'host.
 
@@ -110,5 +110,9 @@ Metti il certificato del load balancer e la sua chiave privata in una cartella `
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+L'esempio non imposta nessun [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY): aggiungi `TRUST_PROXY=1` a `.env`, altrimenti ogni client ha l'indirizzo del load balancer nel registro di audit e nei limiti di accesso.
+
+Prima di spostare un database esistente su una MariaDB più recente, [fanne un backup](backups.html): MariaDB aggiorna i suoi file quando si avvia, e la release più vecchia non può più avviarsi su di essi.
 
 Il servizio `rte` dell'esempio è ancora il runner Node deprecato. Per usare invece il runner AnsibleForms, dagli l'immagine `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` e il socket del motore dei container, come mostra [Docker e Podman](../rte/runner/docker.html#docker-compose).

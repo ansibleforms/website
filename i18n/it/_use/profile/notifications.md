@@ -3,7 +3,7 @@ layout: default
 title: "Notifiche"
 parent: "Il tuo profilo"
 nav_order: 3
-translated_from: 0c0a78f481f285877b81ca554bc2f7f54db22cd4
+translated_from: 533df0ecd868c3e1420048b360d755e080281c56
 ---
 
 # Notifiche
@@ -40,8 +40,8 @@ Ogni evento ha una propria scelta, ed è **Disattivato**, per i tuoi job, o per 
 
 | Evento | Quando | Scelte | All'inizio |
 |---|---|---|---|
-| **Fine dei job** | Un job termina, comunque sia finito | **I miei job**, **Job di tutti** | **I miei job** |
-| **Job non riusciti** | Un job fallisce, è interrotto o rifiutato, o termina con un avviso | **I miei job**, **Job di tutti** | **Disattivato** |
+| **Fine dei job** | Un job non avviato da una pianificazione o da **Esegui più tardi** termina, comunque sia finito | **I miei job**, **Job di tutti** | **I miei job** |
+| **Job non riusciti** | Un job, anche pianificato, fallisce, è interrotto, rifiutato o abbandonato, o termina con un avviso | **I miei job**, **Job di tutti** | **Disattivato** |
 | **Avvio dei job pianificati** | Una pianificazione o **Esegui più tardi** avvia un job | **Le mie pianificazioni**, **Tutte le pianificazioni** | **Disattivato** |
 | **Fine dei job pianificati** | Termina un job avviato da una pianificazione o da **Esegui più tardi** | **Le mie pianificazioni**, **Tutte le pianificazioni** | **Disattivato** |
 | **Job in attesa di approvazione** | Un job si ferma per un'approvazione | **Da approvare da me**, **Di tutti** | **Da approvare da me** |

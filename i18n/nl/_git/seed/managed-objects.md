@@ -3,7 +3,7 @@ layout: default
 title: "Beheerde objecten"
 parent: "Config seed"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # Beheerde objecten
@@ -51,7 +51,7 @@ Referenties kunnen ook een [secret store](../secret-stores) gebruiken (`secret_s
 
 ## Beheerde objecten
 
-Een object van de lijstsecties (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` en `labels`) of van een sectie van één rij dat uit de seed komt, wordt gemarkeerd als **beheerd**:
+Een object van de lijstsecties (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` en `labels`) of van een sectie van één rij dat uit de seed komt, wordt gemarkeerd als **beheerd**:
 
 - Het wordt bij **elke** start afgedwongen, zodat het bestand leidend blijft.
 - Het is alleen-lezen: de API antwoordt met **403**, de interface schakelt Bewerken en Verwijderen uit, en de eigen pagina zegt dat het uit het config seedbestand komt en alleen-lezen is.
@@ -91,7 +91,7 @@ Een `CONFIG_SEED_PATH` waarvan het bestand ontbreekt, geeft niets vrij: de serve
 
 ## Instellingen die de seed declareert
 
-De seed is op twee manieren minder strikt eigenaar van de secties die sinds 7.8.0 zijn toegevoegd, `registries` uitgezonderd, dan van de beheerde objecten.
+De seed is op twee manieren minder strikt eigenaar van de secties die sinds 7.8.0 zijn toegevoegd, `registries` en `tracing` uitgezonderd, dan van de beheerde objecten.
 
 | Secties | Hoe de seed eigenaar is |
 |---|---|

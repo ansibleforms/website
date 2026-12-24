@@ -80,7 +80,7 @@ Before 7.10.0 the key was `runner_rte:`, and it is still read: the Designer rena
 | `python` | The python the image runs, from 3.11 to 3.15; 3.15 when left out |
 | `ansible_core` | An ansible-core release (`2.22`) or version (`2.22.0`) that runs on that python; the newest one that does when left out |
 | `ansible_collections` | The collections, each its `name` (namespace.name), an optional `version`, the latest when left out, and an optional `source`, the Galaxy server it comes from. What each collection needs itself, its `requirements.txt` and `bindep.txt` (or its `meta/execution-environment.yml`), is installed with it, as ansible-builder does |
-| `python_packages` | Python packages, as lines of a `requirements.txt` |
+| `python_packages` | Python packages, as lines of a `requirements.txt`; a line that starts with `-`, an option such as `-r` or `--index-url`, is refused |
 | `os_packages` | Debian 13 (trixie) packages |
 | `registry` | `name`: a registry of [Connections > Registries](../registries.html), which holds its address, its TLS check and its login; `path`: the image's path in it, its name when left out; `tag`: `app`, the app's release (`7.9.0`), so a rebuild follows each upgrade, or a tag of your own |
 | `sbom` | Pushes a software bill of materials with the image; on when left out, `false` for none |

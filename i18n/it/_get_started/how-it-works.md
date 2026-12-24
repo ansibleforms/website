@@ -2,7 +2,7 @@
 layout: default
 title: "Come funziona"
 nav_order: 2
-translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
+translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
 ---
 
 # Come funziona
@@ -23,7 +23,7 @@ Il controller è un server Node.js che serve l'applicazione web e un'API REST, a
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architettura di AnsibleForms</title>
-<desc id="afd-desc">Il browser e un client MCP facoltativo comunicano con il controller. Il controller salva i suoi dati in MySQL e nella cartella persistente, e si collega a origini dati, archivi di segreti, repository git, provider di accesso, canali di notifica, server syslog e un fornitore di modelli facoltativo. Passa ogni job a un runner: un playbook a uno di uno o più runner AnsibleForms, ciascuno tramite un WebSocket, che eseguono ansible-playbook in un container per job e rimandano l'output, il container dall'immagine di un ambiente di esecuzione, e un template o un job ad AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un builder AnsibleForms facoltativo, a cui il controller affida le build, costruisce le immagini degli ambienti di esecuzione.</desc>
+<desc id="afd-desc">Il browser e un client MCP facoltativo comunicano con il controller. Il controller salva i suoi dati in MySQL e nella cartella persistente, e si collega a origini dati, archivi di segreti, repository git, provider di accesso, canali di notifica, server syslog, collettori di tracce e un fornitore di modelli facoltativo. Passa ogni job a un runner: un playbook a uno di uno o più runner AnsibleForms, ciascuno tramite un WebSocket, che eseguono ansible-playbook in un container per job e rimandano l'output, il container dall'immagine di un ambiente di esecuzione, e un template o un job ad AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un builder AnsibleForms facoltativo, a cui il controller affida le build, costruisce le immagini degli ambienti di esecuzione.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ Il controller è un server Node.js che serve l'applicazione web e un'API REST, a
 <text class="afd-t" x="655" y="217" text-anchor="middle">Canali di notifica</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">mail, Slack, Teams, webhook</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Server syslog</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">il log, il registro di audit</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, tracciamento</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">log, registro di audit, tracce</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Fornitore di modelli</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">facoltativo, assistente chat</text>
@@ -155,6 +155,7 @@ I componenti del diagramma hanno ognuno un ruolo proprio:
 | **Provider di accesso** | Fanno accedere gli utenti: [LDAP, Entra ID e OIDC](authentication/), accanto agli utenti locali |
 | **Canali di notifica** | Portano le [notifiche](notifications/jobs.html) e le richieste di approvazione: [mail, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
 | **Server syslog** | Ricevono il log e il registro di audit man mano che vengono scritti, vedi [Syslog](production/logs.html#syslog) |
+| **Collettori di tracce** | Facoltativi, dalla 7.13.0: ricevono una traccia OpenTelemetry di ogni job, vedi [Tracciamento](production/tracing.html) |
 | **Client MCP, chat** | Facoltativi, entrambi disattivati per impostazione predefinita: il [server MCP](mcp/) e l'[assistente chat](chat/), che ha bisogno di un fornitore di modelli |
 
 Per impostazione predefinita un solo container esegue il controller, con l'app web e il lavoro in background, accanto a un runner AnsibleForms. Per più nodi dell'app dietro un load balancer e un worker che esegue il lavoro in background, vedi [Scalabilità](production/scaling.html), e per più runner [Più runner](rte/several.html).
@@ -184,7 +185,7 @@ Un avvio passa per gli stessi passi sia che arrivi dal browser sia dall'[API RES
 5. **Approvazione** : un modulo con un punto di [`approval`](forms/approval.html) aspetta finché un approvatore non accetta il job
 6. **Credenziali** : per un playbook, il controller (mai il runner) legge le credenziali del modulo dal database o da un [archivio di segreti](secret-stores/)
 7. **Esecuzione** : il job va al suo runner, quello che il modulo nomina con `runner:` o il predefinito del suo tipo. Per un playbook, il controller invia il job al suo runner AnsibleForms tramite il WebSocket del runner, con le credenziali sigillate per esso, e il runner esegue `ansible-playbook` in un nuovo container (vedi [Come gira un job](run/)), e AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins esegue un template o un job. Un [workflow](workflows/) esegue i suoi nodi, ognuno come job a sé sul proprio runner
-8. **Monitoraggio** : il controller salva l'output nel database man mano che arriva, inviato dal runner tramite il suo socket per un playbook, o letto dagli altri runner. La pagina del modulo rilegge il job ogni due secondi, e la pagina Job lo segue in tempo reale man mano che il controller annuncia ogni cambiamento
+8. **Monitoraggio** : il controller salva l'output nel database man mano che arriva, inviato dal runner tramite il suo socket per un playbook, o letto dagli altri runner. Dalla 7.12.0, con [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) attivo (è disattivato per impostazione predefinita), AWX, AAP e Ascender inviano ogni cambiamento tramite il loro websocket invece di essere interrogati. La pagina del modulo rilegge il job ogni due secondi, e la pagina Job lo segue in tempo reale man mano che il controller annuncia ogni cambiamento
 9. **Fine** : il job riceve il suo stato finale, e le sue [`notifications`](notifications/jobs.html) partono via mail e verso i suoi [canali di notifica](notification-channels.html) quando il modulo le richiede
 
 ---
@@ -221,7 +222,7 @@ Git non contiene mai un segreto: un file nomina una variabile, come `${LDAP_BIND
 | **Pianificazioni** | Le [pianificazioni](jobs/schedules.html), con la loro ultima esecuzione e il loro stato | Sì, senza l'ultima esecuzione e lo stato |
 | **Utenti e gruppi** | Gli [utenti e gruppi](users-and-groups.html) locali, con le password salvate come hash, e gli utenti LDAP e SSO come visti l'ultima volta | Sì, senza le loro password; di un utente LDAP o SSO, solo la descrizione e un accesso bloccato |
 | **Credenziali** | Le [credenziali](credentials.html), con i segreti cifrati con [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Sì, senza i loro segreti |
-| **Connessioni** | I runner, gli archivi di segreti, i database, i registri, i repository, i canali di notifica e i server syslog | Sì, senza i loro segreti |
+| **Connessioni** | I runner, gli archivi di segreti, i database, i registri, i repository, i canali di notifica, i server syslog e i collettori di tracce | Sì, senza i loro segreti |
 | **Accessi** | Le impostazioni [LDAP e SSO](authentication/) | Sì, senza i loro segreti |
 | **Aspetto** | Le impostazioni dell'[aspetto](appearance.html), le etichette e gli annunci | Sì |
 | **Disclaimer** | Le versioni del [disclaimer](disclaimer.html), e chi le ha accettate | Sì, le versioni |

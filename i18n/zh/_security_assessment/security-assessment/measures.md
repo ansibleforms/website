@@ -2,7 +2,7 @@
 layout: default
 title: "安全措施"
 nav_order: 3
-translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
+translated_from: 2c56c99793b821f4d262f1030ac392d6909437df
 ---
 
 # 安全措施
@@ -29,7 +29,7 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 | 组成部分 | 作用 | 保存的内容 |
 |---|---|---|
 | 应用程序 | 网页界面、REST API、调度器 | 本身不保存数据：一切都在数据库中 |
-| MySQL 或 MariaDB | 应用程序的数据库 | 用户、组、凭据（已加密）、作业及其 extravars 和输出、审计日志 |
+| MySQL 或 MariaDB | 应用程序的数据库 | 用户、组、凭据（已加密）、作业及其 extravars（密码字段已加密）和输出、审计日志 |
 | AnsibleForms 运行器 | 在各自的容器中运行每个 playbook，容器使用某个执行环境的镜像 | 它运行的作业的文件、仅在作业运行期间存在的该作业的机密，以及对容器引擎套接字或 API 的访问 |
 | AnsibleForms 构建器 | 可选：构建执行环境的镜像，并将其推送到您的镜像仓库 | 构建所用的镜像仓库登录信息和签名密钥，仅在构建运行期间持有 |
 | 持久化文件夹 | 配置、表单、playbook 和上传的文件 | 表单和 playbook 使用的文件 |
@@ -40,7 +40,7 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 
 ## 登录
 
-每个读取或修改数据的页面和 API 调用都需要已登录的用户。少数无需登录即可访问的端点用于登录本身、健康探针、版本、实例的名称和徽标、API 文档以及首次启动时的数据库设置，最后一项可以用 [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` 关闭：
+每个读取或修改数据的页面和 API 调用都需要已登录的用户。少数无需登录即可访问的端点用于登录本身、健康探针、版本、实例的外观（名称、徽标、图标、标签、公告和默认值）、API 文档以及首次启动时的数据库设置，最后一项可以用 [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` 关闭。指标以及运行器自己的端点则改为检查各自的令牌：
 
 | 方式 | 工作原理 |
 |---|---|
@@ -73,10 +73,11 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 * 每个存储的机密，包括凭据、LDAP 绑定密码、运行器令牌、单点登录客户端密钥、webhook地址和 API 密钥，都用 AES-256 加密，每个值使用随机的初始化向量，并基于您设置的 [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) 。
 * 任何 API 调用或设置页面都不会显示存储的机密，备份也不包含主密钥。
 * 机密可以留在您的 vault 中：作业需要时会读取 [HashiCorp Vault 和 CyberArk](../secret-stores/)。
+* 从 7.13.0 起，作业表单的密码字段在存储的作业中也用 AES-256-GCM 加密，密钥由 `ENCRYPTION_SECRET` 派生。
 * 作业的机密以 AES-256-GCM 加密封装后传给运行器，密钥由其令牌派生。
 * 名称看起来像机密的 extravars 会在作业视图中被掩码，密码字段则始终被掩码，参见[作业数据](../security/hardening.html#job-data)。作业所用凭据的机密在其输出中也会被掩码。
 
-数据库的其余部分，即作业、其 extravars 和输出，按原样存储：请用数据库自身的静态加密和访问控制来保护它，参见[数据库](../security/hardening.html#the-database)。
+数据库的其余部分，包括作业的其他 extravars 及其输出，按原样存储：请用数据库自身的静态加密和访问控制来保护它，参见[数据库](../security/hardening.html#the-database)。
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms 只连接管理员配置的对象：
 | Git 服务器 | 设置了仓库时 |
 | 邮件服务器、Slack、Teams、Telegram、Webhook | 设置了通知通道时 |
 | HashiCorp Vault、CyberArk | 设置了密钥库时 |
+| OpenTelemetry 追踪收集器，从 7.13.0 起 | 在[追踪](../production/tracing.html)下或在环境中设置了收集器时 |
 | 模型提供商（Anthropic、OpenAI 等） | 仅在开启[聊天助手](../chat/)时，该功能默认关闭 |
 | 表单中指定的主机、API 和数据库 | 表单的表达式、查询或 playbook 调用它们时 |
 | Syslog 服务器 | 设置了审计或日志转发时 |

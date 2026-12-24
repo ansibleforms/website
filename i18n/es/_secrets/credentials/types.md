@@ -3,7 +3,7 @@ layout: default
 title: "Tipos de credencial"
 parent: "Credenciales"
 nav_order: 1
-translated_from: def92a613735b575592179286e45fc6063289f55
+translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
 ---
 
 # Tipos de credencial
@@ -47,7 +47,7 @@ El tipo indica para qué sirve una credencial. Decide qué campos pide el diálo
 
 Una credencial de base de datos puede ser de tipo MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Desde la 7.5.0 la elige una base de datos de [Conexiones > Bases de datos](../databases.html), y la actualización a la 7.5.0 crea una base de datos para cada una, con el mismo nombre.
 
-En la API y en la [semilla de configuración](../seed/), los tipos son `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, y desde la 7.9.0 `registry` y `signing_key`, y desde la 7.13.0 `tracing`. La actualización desde la 6 da a cada credencial el tipo `userpass`, o `database` a una de base de datos: un formulario la usa como en la 6. Cámbiala a SSH para un acceso con el que se conecta el playbook de un nodo de workflow, o a API para una API REST.
+En la API y en la [semilla de configuración](../seed/), los tipos son `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, y desde la 7.9.0 `registry` y `signing_key`, y desde la 7.13.0 `tracing`. La actualización desde la 6 da a cada credencial el tipo `userpass`, o `database` a una de base de datos: un formulario la usa como en la 6. Una credencial conserva el tipo con el que se creó: para un acceso con el que se conecta el playbook de un nodo de workflow, o para una API REST, crea una credencial nueva de tipo SSH o API.
 
 ---
 
@@ -67,7 +67,7 @@ Desde la 7.6.0 el paso **Acceso** de estos tipos pregunta primero cómo inicia s
 
 Una credencial guarda solo lo que pide su opción: una SSH nunca tiene a la vez una contraseña y una clave, la otra se descarta al guardar. Con **Escribir en una clave** en el paso **Almacén**, solo se ofrecen las opciones con contraseña, no **Clave privada**, **Sin inicio de sesión** ni **Certificado**.
 
-Los demás tipos inician sesión de una sola forma. Una credencial Usuario y contraseña o API tiene el interruptor **Añadir un host y un puerto** tras su contraseña, consulta [Host y puerto de un acceso](#host-and-port-of-a-login). El diálogo llama **Contraseña** a la contraseña de vinculación de LDAP, **Token** al token del runner de AnsibleForms y **Motor** al tipo de una base de datos.
+Los demás tipos inician sesión de una sola forma. Una credencial Usuario y contraseña o API tiene el interruptor **Añadir un host y un puerto** tras su contraseña, consulta [Host y puerto de un acceso](#host-and-port-of-a-login). El diálogo llama **Contraseña del usuario de enlace** a la contraseña de vinculación de LDAP, **Token** al token de un runner de AnsibleForms o de un colector de trazas, y **Motor** al tipo de una base de datos.
 
 ---
 

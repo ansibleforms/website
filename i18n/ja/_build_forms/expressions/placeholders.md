@@ -3,7 +3,7 @@ layout: default
 title: "プレースホルダー"
 parent: "式"
 nav_order: 1
-translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
+translated_from: aa265320dc2490f7185948581aa9176e6559de8c
 ---
 
 # プレースホルダー
@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 `__repository__` を使うと、フォームはリポジトリやそのフォルダーを名前で指定せずに、自分のリポジトリにあるファイルを読めます。 [サブフォーム](../forms/subform.html) (リストの行、ウィザードのステップ) はフォームのものを読み、どのリポジトリにもないフォーム (ローカルのフォームフォルダー) では `name` と `path` は空です。サーバー側の式は、ブラウザーからではなく、サーバーが読み込んだフォームからこれを取ります。フィールドには予約名 `__user__`、 `__repository__`、 `__parent__`、 `__output__`、 `__jobid__`、 `__ansibleforms__` を付けないでください。付けるとフォームが警告します。
 
+`__` で始まるそのほかの名前にも、次のものを除いてフォームが警告します。これらのいずれかの名前のフィールドは、起動時にジョブのそのオプションを設定し、フォーム自身のプロパティより優先されます (`__runner__` は `runner` より優先)。
+
+- **何をどこで実行するか**: `__runner__`、 `__awx__`、 `__template__`、 `__playbook__`、 `__playbookRepository__`、 `__playbookSubPath__`、 `__executionEnvironment__`、 `__instanceGroups__`、 `__scmBranch__`
+- **どのように実行するか**: `__inventory__`、 `__limit__`、 `__tags__`、 `__skipTags__`、 `__check__`、 `__diff__`、 `__verbose__`、 `__verbosity__`、 `__keepExtravars__`、 `__allowJinjaInExtravars__`
+- **認証情報**: `__credentials__`、 `__ansibleCredentials__`、 `__vaultCredentials__`、 `__awxCredentials__`
+
 ---
 
 ## 値の一部を参照する
@@ -103,6 +109,8 @@ enum に `placeholderColumn: "*"` を設定すると、 `$(field)` は 1 つの�
 | 式の中、引用符で囲まれた文字列全体 | `fn.fnLs('$(dir)')` | 引用符を含めて同じリテラルになるため、引用符を含む値でも文字列から抜け出せません |
 | 式の中、より長い文字列の内部 | `'$(dir)/vars'` | その文字列用にエスケープされたテキスト |
 | クエリ、ラベル、ヘルプテキスト | `where city='$(city)'` | テキスト |
+
+`$(__user__)` やマップの定数のように、オブジェクト全体のプレースホルダーだけの式は、 `runLocal: true` で機能します。サーバー側では、 `($(__user__))` のように丸括弧で囲まない限り、構文エラーで失敗します。
 
 プレースホルダーをまだすべて解決できないフィールドは評価されません。 `ignoreIncomplete: true` の場合は、代わりに不足している値が `undefined` として埋め込まれます。
 

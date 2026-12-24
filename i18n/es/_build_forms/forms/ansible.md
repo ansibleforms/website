@@ -3,7 +3,7 @@ layout: default
 title: "Ansible"
 parent: "Tipos de formulario"
 nav_order: 1
-translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
+translated_from: b6731c91fbc44c6fe969016b805507dd0734294a
 ---
 
 # Formularios de Ansible
@@ -64,7 +64,7 @@ fields: []
 
 Necesita un runner que ejecute cada trabajo en un contenedor propio, el [runner de AnsibleForms](../rte/runner/). El [runner de Node](../rte/run.html) ejecuta cada trabajo en su propia imagen: un trabajo que nombra una imagen allí falla, y lo dice, y bajo el campo el diseñador avisa `Runner <name> runs every job in its own image: name a runner written in Go.` Un nombre que no es una imagen en la que pueda ejecutarse un trabajo, como un entorno de ejecución nunca compilado, también hace fallar el trabajo.
 
-Sin él, el trabajo se ejecuta en la **Imagen predeterminada** del runner, fijada en la pestaña Configuración de [su página](../runners/runner-page.html#the-settings-tab), o si no en el `RTE_IMAGE` del propio runner. La página del trabajo muestra la imagen en la que se ejecutó, como **Imagen**. Un campo llamado `__executionEnvironment__` la fija al lanzar, y un paso ansible de un [formulario de varios pasos](multistep.html) puede nombrar la suya.
+Sin él, el trabajo se ejecuta en la **Imagen predeterminada** del runner, fijada en la pestaña Configuración de [su página](../runners/runner-page.html#the-settings-tab), o si no en el `RTE_IMAGE` del propio runner. La página del trabajo muestra la imagen en la que se ejecutó, como **Imagen**. Un campo llamado `__executionEnvironment__` la fija al lanzar. Un paso de un [formulario de varios pasos](multistep.html) no acepta `executionEnvironment`.
 
 ---
 

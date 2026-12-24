@@ -40,7 +40,7 @@ Password guessing is slowed down by three limits. The failures are counted in th
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | How long an account stays locked, and the window in which failures are counted. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Requests a minute from one address, per app node, on the login, sign-out, token refresh and single sign-on callbacks. |
 
-A locked account or a held-back address gets `429` with a `Retry-After` header, before any password is checked and whether the account exists or not; above `AUTH_RATE_LIMIT` the answer is `429` as well. A successful login clears the account's count, and so does an admin setting the user's password. `0` turns a limit off; `LOGIN_LOCKOUT_MINUTES=0` turns off both the lockout and the per-address limit.
+A locked account or a held-back address gets `429` with a `Retry-After` header, before any password is checked and whether the account exists or not; above `AUTH_RATE_LIMIT` the answer is `429` as well. A wrong current password, when users change their own, counts as a failed login. A successful login clears the account's count, and so does an admin setting the user's password. `0` turns a limit off; `LOGIN_LOCKOUT_MINUTES=0` turns off both the lockout and the per-address limit.
 
 `LOGIN_MAX_FAILURES_PER_IP` and `AUTH_RATE_LIMIT` count per client address: behind a reverse proxy, set `TRUST_PROXY` so the address is the client's and not the proxy's, see [Client addresses](../production/reverse-proxy.html#client-addresses).
 
@@ -83,7 +83,7 @@ From 7.3.0 the REST helper functions check the certificate of the endpoint, as e
 
 Job extravars and output are stored in the database and shown to everyone who can see the job:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars whose key matches are shown as `********`. The default is `password|secret|token`; password fields are always masked. Extend it with the names your forms use, for example `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars whose key matches are shown as `********`. The default is `password|secret|token`; password fields are always masked, and from 7.13.0 [encrypted](secrets/encryption-secret.html#what-it-encrypts) in the database. Extend it with the names your forms use, for example `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : trims the `ansibleforms_user` object sent with every job, which otherwise holds the user's whole group membership.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) only hides noisy tasks; hide secrets with `no_log`. The secrets of the credentials a job uses are masked in its output, but not what a playbook reads or makes itself.
 
@@ -130,6 +130,7 @@ Some [role options](../repositories/role-options.html) give more than their name
 | `allowScheduledJobs` | A user with it sees and can change every schedule, and a schedule runs with admin rights, for any form. Treat it as admin-level. |
 | `allowBackupOps` | Includes **restore**, which replaces the whole database. |
 | `showSettings` | Opens the administration pages. Without the admin role, it cannot change the accounts and groups that grant admin, see [Users and groups](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | From 7.13.0, manages the users, groups, delegations and the disclaimer without the other settings. It can only change accounts and groups with no more rights than the user's own. |
 | `showLogs` | Shows the server log, which can contain host names, user names and error details. |
 | `showConnectionsSettings` | Opens the connections pages: credentials, runners, notification channels and more. Adding, changing and deleting runners and secret stores stay an admin's, and so do the credentials of connections and sign-ins. Of a repository, adding or deleting it and changing its address, branch or `use_for_*` flags stay an admin's. |
 | `showAllJobLogs` | Shows the jobs of every user, not only the user's own. |

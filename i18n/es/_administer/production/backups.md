@@ -4,7 +4,7 @@ title: "Copias de seguridad"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
+translated_from: cceb34e2e749b0568946a890def2541bbde831de
 ---
 
 # Copias de seguridad
@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-El volcado se hace con `--no-tablespaces`, así que no hace falta el permiso `PROCESS` de todo el servidor, y omite las tablas que describen los procesos en ejecución (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). La restauración lo reproduce con el mismo usuario. La página **Estado** muestra un aviso en su comprobación **Usuario de la base de datos** cuando el usuario tiene permisos sobre todas las bases de datos, como `root`.
+El volcado se hace con `--no-tablespaces`, así que no hace falta el permiso `PROCESS` de todo el servidor, y omite las tablas que describen los procesos en ejecución (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). La restauración lo reproduce con el mismo usuario. La página **Estado** muestra un aviso en su comprobación **Usuario de la base de datos** cuando el usuario tiene permisos sobre todas las bases de datos, como `root`.
 
 ---
 

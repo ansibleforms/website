@@ -51,7 +51,7 @@ A version is found by its number, so never change the number of one already in u
 | Field | Meaning |
 |---|---|
 | `version` | Its number, from 1. Required |
-| `title`, `text`, `checkbox_label` | What the dialog shows |
+| `title`, `text`, `checkbox_label` | What the dialog shows: a title and a label of at most 200 characters, a text of at most 20000 |
 | `enabled` | Whether users accept this one; one version at most |
 | `ask_again` | With a changed title, text or label, `true` asks everyone who accepted it again |
 

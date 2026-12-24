@@ -42,6 +42,7 @@ For a log collector such as Loki, ELK or Splunk, set [`LOG_FORMAT`](../customiza
 | `level` | The log level |
 | `message` | The message |
 | `requestId` | The request the line belongs to, when it was written while serving one |
+| `traceId` | The [trace](tracing.html) of the job the line belongs to, on the lines of a traced job's launch (from 7.13.0) |
 | `role` | The role of the process, [`AF_ROLE`](scaling.html), or `all` when it is not set |
 | `host` | The host name of the machine or container the process runs in |
 
@@ -60,11 +61,11 @@ Syslog servers are managed under **Settings > Connections > Syslog**, so a syslo
 | Host and port | The server to send to, port `514` by default; a `unix` protocol takes a socket path instead |
 | Receives | The server log, the audit entries, or both (the default for a new server) |
 | Level | The lowest level of the server log it gets, `info` by default; audit entries are always sent |
-| Type | `BSD` (RFC 3164, the default) or `RFC 5424` |
-| Application name | The name the lines carry, `AnsibleForms` by default |
-| Source | The host name the lines carry, `localhost` by default |
+| Format | `BSD` (RFC 3164, the default) or `RFC 5424` |
+| App name | The name the lines carry, `AnsibleForms` by default |
+| Source host | The host name the lines carry, `localhost` by default |
 
-A change applies on every node without a restart, and the server's page has a **Send test** button that sends it a test message. A server that cannot be reached never stops the application: the error is written to the console.
+A change applies on every node without a restart, and the server's page has a **Send test message** button that sends it a test message. A server that cannot be reached never stops the application: the error is written to the console.
 
 From 7.3.0 the syslog servers need the full settings rights, the [`showSettings`](../repositories/role-options.html) role option: access to the connections settings alone is not enough, as a syslog server receives the server log and the audit entries.
 

@@ -3,7 +3,7 @@ layout: default
 title: "托管对象"
 parent: "配置种子"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # 托管对象
@@ -51,7 +51,7 @@ Config seed failed, refusing to start: Seed file validation failed: /settings mu
 
 ## 托管对象
 
-列表部分（`runners`、`secret_stores`、`credentials`、`registries`、`databases`、`sso`、`repositories`、`syslog`、 `notifications` 和 `labels`）或单行部分中来自种子的对象会被标记为 **托管**：
+列表部分（`runners`、`secret_stores`、`credentials`、`registries`、`databases`、`sso`、`repositories`、`syslog`、`tracing`、`notifications` 和 `labels`）或单行部分中来自种子的对象会被标记为 **托管**：
 
 - 它在 **每次** 启动时都会被强制应用，因此文件始终是权威来源。
 - 它是只读的：API 返回 **403**，界面会禁用编辑和删除，其页面会说明它来自配置种子文件且为只读。
@@ -91,7 +91,7 @@ credentials:
 
 ## 种子声明的设置
 
-自 7.8.0 起新增的部分（`registries` 除外）不像托管对象那样被严格拥有，方式有两种。
+自 7.8.0 起新增的部分（`registries` 和 `tracing` 除外）不像托管对象那样被严格拥有，方式有两种。
 
 | 部分 | 种子如何拥有它们 |
 |---|---|

@@ -3,7 +3,7 @@ layout: default
 title: "In de Designer"
 parent: "Uitvoeringsomgevingen"
 nav_order: 2
-translated_from: 93e399aefa33edc46ef10f9aecff933c6eaf03e8
+translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 ---
 
 # Uitvoeringsomgevingen in de Designer
@@ -81,7 +81,7 @@ Vóór 7.10.0 was de sleutel `runner_rte:`, en die wordt nog steeds gelezen: de 
 | `python` | De python van het image, van 3.11 tot 3.15; 3.15 als hij ontbreekt |
 | `ansible_core` | Een ansible-core-release (`2.22`) of -versie (`2.22.0`) die op die python draait; de nieuwste die dat doet als hij ontbreekt |
 | `ansible_collections` | De collections, elk met zijn `name` (namespace.name), een optionele `version`, de nieuwste als die ontbreekt, en een optionele `source`, de Galaxy-server waar hij vandaan komt. Wat elke collection zelf nodig heeft, zijn `requirements.txt` en `bindep.txt` (of zijn `meta/execution-environment.yml`), wordt ermee geïnstalleerd, zoals ansible-builder doet |
-| `python_packages` | Python-pakketten, als regels van een `requirements.txt` |
+| `python_packages` | Python-pakketten, als regels van een `requirements.txt`; een regel die met `-` begint, een optie zoals `-r` of `--index-url`, wordt geweigerd |
 | `os_packages` | Pakketten van Debian 13 (trixie) |
 | `registry` | `name`: een registry uit [Verbindingen > Registries](../registries.html), met haar adres, haar TLS-controle en haar login; `path`: het pad van het image daarin, zijn naam als het ontbreekt; `tag`: `app`, de release van de app (`7.9.0`), zodat een nieuwe build elke upgrade volgt, of een eigen tag |
 | `sbom` | Pusht een software bill of materials met het image mee; aan als de sleutel ontbreekt, `false` voor geen |

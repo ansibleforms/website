@@ -3,7 +3,7 @@ layout: default
 title: "Procesy systemowe"
 parent: "Konserwacja"
 nav_order: 1
-translated_from: 199e9a424d3c2e36a8b791569f760827389b178b
+translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
 ---
 
 # Procesy systemowe
@@ -176,6 +176,7 @@ Przed wersją 7.8.0 config seed był sprawdzany co [`CONFIG_SEED_RELOAD_SECONDS`
 |---|---|
 | `60` | `* * * * *`, co minutę |
 | Wielokrotność 60 do `3600` | Co określoną liczbę minut, np. `*/5 * * * *` dla `300` (`3600` jako `0 * * * *`) |
+| Od `7200` do `86400`, liczba godzin, która dzieli dobę | Co określoną liczbę godzin, np. `0 */6 * * *` dla `21600` (`86400` jako `0 0 * * *`) |
 | Liczba poniżej 60, która dzieli 60 | Co określoną liczbę sekund |
 | `0` | Ponowne wczytanie jest wyłączone |
 | Każda inna liczba | Najbliższa z powyższych, co podaje log |

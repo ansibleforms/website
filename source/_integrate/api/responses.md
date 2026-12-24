@@ -43,6 +43,7 @@ The status code tells what went wrong:
 | Code | Meaning |
 |---|---|
 | `200` | The call succeeded |
+| `201` | The object was made: the answer of most calls that create one, such as a schedule, a stored job, a runner or a secret store. Launching a job and making a user, a group, a credential, a repository or an API token answer `200` |
 | `400` | The request is malformed, for example a token refresh without a refresh token, or an upload without a file |
 | `401` | The token is missing, wrong or expired: log in or refresh it |
 | `403` | The user's roles do not allow the call (approving your own job included, unless its approval sets `allowSelf: true` or you are an admin), or the account must do something first (see below) |

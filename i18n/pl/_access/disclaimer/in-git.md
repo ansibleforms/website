@@ -3,7 +3,7 @@ layout: default
 title: "W git"
 parent: "Zastrzeżenie"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # W git
@@ -52,7 +52,7 @@ Wersję rozpoznaje się po numerze, więc nigdy nie zmieniaj numeru wersji, któ
 | Pole | Znaczenie |
 |---|---|
 | `version` | Jej numer, od 1. Wymagane |
-| `title`, `text`, `checkbox_label` | Co pokazuje okno dialogowe |
+| `title`, `text`, `checkbox_label` | Co pokazuje okno dialogowe: tytuł i etykieta mają najwyżej 200 znaków, tekst najwyżej 20000 |
 | `enabled` | Czy użytkownicy akceptują tę wersję; najwyżej jedna wersja |
 | `ask_again` | Przy zmienionym tytule, tekście lub etykiecie `true` pyta ponownie każdego, kto ją zaakceptował |
 

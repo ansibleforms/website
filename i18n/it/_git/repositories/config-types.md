@@ -3,7 +3,7 @@ layout: default
 title: "Ogni tipo, con un esempio"
 parent: "Configurazione in git"
 nav_order: 1
-translated_from: 1177d284a13b6c488a3178030b5a3ffcf9d194ae
+translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
 ---
 
 # Ogni tipo, con un esempio
@@ -210,6 +210,8 @@ controller_users:
 
 La `password` di un utente locale è solo un riferimento `${ENV}`, sottoposto a hash alla lettura. Un utente esterno (`ldap`, `entraid`, `oidc`) dà solo la sua `description` e `blocked`. L'amministratore integrato non viene mai letto da git né scritto in git.
 
+Un nuovo utente locale ha bisogno di un gruppo: la sua voce viene rifiutata finché la voce di un gruppo non lo elenca in `users`. Rimuovere la voce di un utente esterno bloccato toglie il blocco: può accedere di nuovo, quindi conserva la voce di chi se n'è andato.
+
 ---
 
 ## Deleghe di approvazione
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-Il repository che li contiene non è mai nei propri file, una voce non imposta mai `use_for_repositories`, e un utente o un token nell'`uri` viene rifiutato: indica invece una credenziale. Una voce rimossa elimina il suo repository, a meno che abbia modifiche non ancora inviate.
+Il repository che li contiene non è mai nei propri file, una voce non imposta mai `use_for_repositories`, e un utente o un token nell'`uri` viene rifiutato: indica invece una credenziale. Una voce rimossa elimina il suo repository, a meno che abbia modifiche non ancora inviate. Quando nessun file dà più `controller_repositories:`, i repository restano nell'app, scollegati. Un utilizzo che un altro repository ha già viene rifiutato, e il resto della voce applicato.
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## Notifiche e syslog
 
-I canali di notifica e i server syslog sono liste di voci; un'app Slack, dalla 7.12.0, nomina una credenziale per ciascuno dei suoi due token.
+I canali di notifica, i server syslog e, dalla 7.13.0, i collettori di tracce sono liste di voci; un'app Slack, dalla 7.12.0, nomina una credenziale per ciascuno dei suoi due token.
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # i collettori di Connessioni > Tracciamento
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # una credenziale di tipo tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` e le chiavi MCP sono nomi di variabili d'ambiente in minuscolo. Una variabile impostata nell'ambiente reale non viene mai scritta, e una mappa che la dà viene rifiutata. `api_key` è solo un riferimento `${ENV}`, oppure viene omessa.
+`enable_chat` e le chiavi MCP sono nomi di variabili d'ambiente in minuscolo. Una variabile impostata nell'ambiente reale non viene mai scritta, e una mappa che la dà viene rifiutata. `api_key` è solo un riferimento `${ENV}`, oppure viene omessa. Un file che cambia il fornitore, l'indirizzo o la verifica del certificato della chat senza dare la sua chiave o credenziale cancella quelle salvate, così la chiave non va mai a un altro server.

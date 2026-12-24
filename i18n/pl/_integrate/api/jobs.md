@@ -3,7 +3,7 @@ layout: default
 title: "Zadania"
 parent: "API REST"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # Zadania
@@ -158,7 +158,7 @@ Te endpointy odczytują więcej informacji o jednym zadaniu:
 | `GET /api/v2/job/{id}/events` | Ustrukturyzowane zdarzenia zadania playbooka (od wersji 7.3.0, dla playbooka na runnerze AnsibleForms w wersji 7.3.0 lub nowszej): każdy play, task, wynik hosta i podsumowanie (recap), z ich `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Jedno z tych zdarzeń z całym jego `result`, tak jak pokazuje je okno **Wynik zadania**; `400`, gdy `order` nie jest liczbą całkowitą, `404`, gdy zadanie nie ma takiego zdarzenia |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Jeden węzeł zadania workflow: `{ "node", "job", "extravars", "artifacts" }`, gdzie `job` to ID własnego zadania węzła albo `null`, gdy węzeł się nie uruchomił. |
-| `GET /api/v2/job/{id}/votes` | Od wersji 7.12.0 głosy w zatwierdzeniach zadania, od najstarszych: `user`, `user_type`, `vote` (`approve` lub `reject`), `comment`, `created_at` i `title` zatwierdzenia |
+| `GET /api/v2/job/{id}/votes` | Od wersji 7.12.0 głosy w zatwierdzeniach zadania, od najstarszych: `user`, `user_type`, `vote` (`approve` lub `reject`), `comment`, `created_at`, `title` zatwierdzenia i `round` (identyfikator wspólny dla głosów jednego zatwierdzenia). Głos [delegata](../profile/approvals/delegating.html) ma też `on_behalf_of`, użytkownika, za którego się liczy, i `on_behalf_via`, grupę lub rolę, przez którą został oddany |
 | `GET /api/v2/job/{id}/relaunch-options` | Od wersji 7.7.0: czym może być ponowne uruchomienie poza pełnym: `{ "failedHosts", "fromFailedNode" }` (zobacz niżej); `403` dla użytkownika, który nie może ponownie uruchomić zadania |
 
 ---

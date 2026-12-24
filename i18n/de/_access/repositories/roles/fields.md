@@ -3,7 +3,7 @@ layout: default
 title: "Rollenfelder"
 parent: "Rollen"
 nav_order: 3
-translated_from: 82c0140d333e5426a2644fe15d6fb04abe87c11a
+translated_from: 62bc4bd4c867ab38c3896cfb6f93887bc5e82293
 ---
 
 # Rollenfelder
@@ -36,8 +36,10 @@ Jeder Eintrag von `controller_roles:` hat diese Felder; eine Rolle nennt mindest
 | `secretStores` | Die Secret Stores, die die Benutzer der Rolle inline lesen dürfen, nach Name (ab 7.0.0) |
 | `runners` | Die Runner, auf denen die Jobs der Rolle laufen dürfen, nach Name (ab 7.0.0) |
 
+Die Rolle `default` nimmt nur `name`, `description` und `options` an, ohne die Option `admin`: Eine Gruppe, ein Benutzer oder eine Einschränkung darin wird abgelehnt.
+
 ---
 
 ## Einschränkungen für Anmeldedaten, Secret Stores und Runner
 
-Ein Benutzer, von dessen Rollen keine `credentials` auflistet, darf alle Anmeldedaten verwenden. Sobald eine seiner Rollen sie auflistet, darf er verwenden, was irgendeine der Rollen erlaubt, die sie auflisten, und die Rolle `admin` ist nie eingeschränkt; `__self__` ist die eigene Datenbank von AnsibleForms. Ein Start, der Anmeldedaten braucht, die die Rollen nicht erlauben, wird abgelehnt, bevor der Job angelegt wird. `secretStores` und `runners` werden über die Rollen auf dieselbe Weise kombiniert: `runners` begrenzt den `runner` des Formulars oder den Standard-Runner, wenn es keinen nennt.
+Ein Benutzer, von dessen Rollen keine `credentials` auflistet, darf alle Anmeldedaten verwenden. Sobald eine seiner Rollen sie auflistet, darf er verwenden, was irgendeine der Rollen erlaubt, die sie auflisten, und die Rolle `admin` ist nie eingeschränkt; `__self__` ist die eigene Datenbank von AnsibleForms. Ein Start, der Anmeldedaten braucht, die die Rollen nicht erlauben, wird abgelehnt, bevor der Job angelegt wird. Wenn die Rollen `credentials`, aber keine `secretStores` auflisten, muss ein inline gelesenes Secret ebenfalls zu `credentials` passen, mit seinem ganzen Verweis, etwa `vault:secret/myapp/.*`. `secretStores` und `runners` werden über die Rollen auf dieselbe Weise kombiniert: `runners` begrenzt den `runner` des Formulars oder den Standard-Runner, wenn es keinen nennt.

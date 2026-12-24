@@ -2,7 +2,7 @@
 layout: default
 title: "Log del server"
 nav_order: 7
-translated_from: 476f998ba40b882d52e030a48d17f11b0140f871
+translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
 ---
 
 # Log del server
@@ -43,6 +43,7 @@ Per un raccoglitore di log come Loki, ELK o Splunk, imposta [`LOG_FORMAT`](../cu
 | `level` | Il livello di log |
 | `message` | Il messaggio |
 | `requestId` | La richiesta a cui appartiene la riga, quando è stata scritta mentre se ne serviva una |
+| `traceId` | La [traccia](tracing.html) del job a cui appartiene la riga, nelle righe dell'avvio di un job tracciato (dalla 7.13.0) |
 | `role` | Il ruolo del processo, [`AF_ROLE`](scaling.html), o `all` quando non è impostato |
 | `host` | Il nome host della macchina o del container in cui gira il processo |
 
@@ -61,11 +62,11 @@ I server syslog si gestiscono in **Impostazioni > Connessioni > Syslog**, così 
 | Host e porta | Il server a cui inviare, porta `514` per impostazione predefinita; un protocollo `unix` richiede invece il percorso di un socket |
 | Riceve | Il log del server, le voci di audit, o entrambi (il predefinito per un nuovo server) |
 | Livello | Il livello più basso del log del server che riceve, `info` per impostazione predefinita; le voci di audit vengono sempre inviate |
-| Tipo | `BSD` (RFC 3164, il predefinito) o `RFC 5424` |
-| Nome dell'applicazione | Il nome che portano le righe, `AnsibleForms` per impostazione predefinita |
-| Fonte | Il nome host che portano le righe, `localhost` per impostazione predefinita |
+| Formato | `BSD` (RFC 3164, il predefinito) o `RFC 5424` |
+| Nome dell'app | Il nome che portano le righe, `AnsibleForms` per impostazione predefinita |
+| Host di origine | Il nome host che portano le righe, `localhost` per impostazione predefinita |
 
-Una modifica si applica su ogni nodo senza riavvio, e la pagina del server ha un pulsante **Invia prova** che gli invia un messaggio di prova. Un server non raggiungibile non ferma mai l'applicazione: l'errore viene scritto nella console.
+Una modifica si applica su ogni nodo senza riavvio, e la pagina del server ha un pulsante **Invia messaggio di prova** che gli invia un messaggio di prova. Un server non raggiungibile non ferma mai l'applicazione: l'errore viene scritto nella console.
 
 Dalla 7.3.0 i server syslog richiedono i diritti completi sulle impostazioni, l'opzione di ruolo [`showSettings`](../repositories/role-options.html): l'accesso alle sole impostazioni delle connessioni non basta, perché un server syslog riceve il log del server e le voci di audit.
 

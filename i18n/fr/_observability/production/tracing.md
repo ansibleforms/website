@@ -2,7 +2,7 @@
 layout: default
 title: "Traçage"
 nav_order: 9
-translated_from: 0f7710090579ac30f3e9ebbeca41d4597e2eaa8d
+translated_from: c18c941ce6be724fe7e2bc07d9f7f0f259c0ceb0
 ---
 
 # Traçage
@@ -99,6 +99,8 @@ tracing:
 
 ## Ce qui est envoyé
 
-Une trace contient l'id, le formulaire, le type, le statut et le runner du job, ainsi que les noms de ses tâches. Elle ne contient jamais l'utilisateur, les valeurs des champs, les identifiants, les hôtes ni la sortie : dans le nom d'une tâche, les hôtes et les valeurs du job de 3 caractères ou plus sont remplacés par `***`.
+Une trace contient l'id, le formulaire, le type, le statut et le runner du job, sa planification et s'il a tourné en mode check, la méthode, la route et le statut de la requête qui l'a lancé, ainsi que les noms de ses tâches. Elle ne contient jamais l'utilisateur, les valeurs des champs, les identifiants, les hôtes ni la sortie : dans le nom d'une tâche, les hôtes et les valeurs du job de 3 caractères ou plus sont remplacés par `***`. Un nom entier devient `***` quand il a 500 caractères ou plus, ou quand le job a plus de 5 000 valeurs et hôtes à masquer.
+
+Un long playbook ne montre que ses premières tâches : les 1 000 premiers événements, ses plays, ses tâches et ses échecs confondus.
 
 Une requête de lancement avec un en-tête `traceparent` fait entrer le job dans la trace de l'appelant : un pipeline qui lance un formulaire le montre dans sa propre trace.

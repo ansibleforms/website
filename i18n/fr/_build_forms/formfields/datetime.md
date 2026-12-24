@@ -3,7 +3,7 @@ layout: default
 title: "Datetime"
 parent: "Champs"
 nav_order: 5
-translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
+translated_from: 60379eb388d25ddb93e4c3062d3f0d03365f8c9c
 ---
 
 # Champ Datetime
@@ -104,6 +104,21 @@ Les propriétés disponibles pour un champ `datetime`, regroupées par usage :
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Ce qu'il envoie
+
+La forme de l'extravar dépend du `dateType` du champ :
+
+| `dateType` | L'extravar |
+|---|---|
+| `datetime` (par défaut) | Un texte, `2026-03-09T13:01:00`, sans fuseau horaire |
+| `date` | Un texte, `2026-03-09` |
+| `year` | Un texte, `2026` |
+| `month` | Un objet, `{ month: 3, year: 2026 }`, janvier valant 1 |
+| `time` | Un objet, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Une liste de deux horodatages, le premier et le dernier jour de la semaine |
 
 ---
 

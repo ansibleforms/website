@@ -3,7 +3,7 @@ layout: default
 title: "En el Diseñador"
 parent: "Entornos de ejecución"
 nav_order: 2
-translated_from: 93e399aefa33edc46ef10f9aecff933c6eaf03e8
+translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 ---
 
 # Entornos de ejecución en el Diseñador
@@ -81,7 +81,7 @@ Antes de la 7.10.0 la clave era `runner_rte:`, y se sigue leyendo: el Diseñador
 | `python` | El python que ejecuta la imagen, de 3.11 a 3.15; 3.15 si se omite |
 | `ansible_core` | Una release de ansible-core (`2.22`) o una versión (`2.22.0`) que funcione con ese python; la más reciente que lo haga si se omite |
 | `ansible_collections` | Las colecciones, cada una con su `name` (namespace.name), una `version` opcional, la última si se omite, y un `source` opcional, el servidor Galaxy del que viene. Lo que cada colección necesita, su `requirements.txt` y `bindep.txt` (o su `meta/execution-environment.yml`), se instala con ella, como hace ansible-builder |
-| `python_packages` | Paquetes de python, como líneas de un `requirements.txt` |
+| `python_packages` | Paquetes de python, como líneas de un `requirements.txt`; una línea que empieza por `-`, una opción como `-r` o `--index-url`, se rechaza |
 | `os_packages` | Paquetes de Debian 13 (trixie) |
 | `registry` | `name`: un registro de [Conexiones > Registros](../registries.html), que guarda su dirección, su comprobación TLS y su login; `path`: la ruta de la imagen en él, su nombre si se omite; `tag`: `app`, la versión de la aplicación (`7.9.0`), para que una recompilación siga cada actualización, o una etiqueta propia |
 | `sbom` | Sube una lista de componentes de software (SBOM) con la imagen; activado si se omite, `false` para ninguna |

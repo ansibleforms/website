@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
+translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
 ---
 
 # Dodawanie runnera
@@ -47,7 +47,7 @@ Od wersji 7.3.0 runnery czekające na zatwierdzenie nie są na liście, tylko w 
 | Testuj połączenie | Sprawdza, czy odpowiada i akceptuje swoje poświadczenie, zobacz [Testuj połączenie](runner-page.html#test-connection) |
 | Włącz, Wyłącz | Włącza go lub wyłącza, zależnie od stanu |
 | Zmień poświadczenia | Otwiera kartę Poświadczenia na jego stronie |
-| Usuń | Usuwa go |
+| Usuń | Usuwa go. Jego poświadczenie zostaje, w **Połączenia > Poświadczenia** |
 
 ---
 
@@ -81,6 +81,8 @@ Runner wychodzący pozostaje połączony, gdy czeka, ale nie dostaje żadnych za
 Runner przychodzący z `RTE_URL` w postaci `https://` wysyła też swój certyfikat, gdy prosi o dołączenie, a kontroler go przypina: od tej pory kontroler łączy się z tym runnerem tylko wtedy, gdy przedstawia on ten sam certyfikat, więc samopodpisany działa bez CA (zobacz [Przychodzący](../rte/modes.html#inbound)).
 
 Naraz na zatwierdzenie może czekać najwyżej 20 runnerów: kolejne są odrzucane, dopóki część nie zostanie zatwierdzona lub odrzucona. Prośbę, której nikt nie obsłuży w ciągu 24 godzin, worker usuwa razem z jej poświadczeniem.
+
+Odrzucone połączenia runnera lub buildera są ograniczone do [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) na minutę z jednego adresu (domyślnie 120): powyżej tego kontroler odpowiada `429`.
 
 Runner nazwany tak jak runner, który kontroler już zna, ale z innym tokenem, jest odrzucany i nie prosi o dołączenie. Daj mu token tego runnera albo usuń runner, żeby poprosił o dołączenie. [Token dołączenia](#join-tokens) pomaga tylko wtedy, gdy ten runner nadal czeka na zatwierdzenie.
 

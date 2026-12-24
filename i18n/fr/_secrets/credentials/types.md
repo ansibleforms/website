@@ -3,7 +3,7 @@ layout: default
 title: "Types d'identifiants"
 parent: "Identifiants"
 nav_order: 1
-translated_from: def92a613735b575592179286e45fc6063289f55
+translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
 ---
 
 # Types d'identifiants
@@ -47,7 +47,7 @@ Le type indique à quoi sert un identifiant. Il décide des champs que demande l
 
 Un identifiant de base de données peut être de type MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB. Depuis la 7.5.0, il est choisi par une base de données de [Connexions > Bases de données](../databases.html), et la mise à jour vers la 7.5.0 crée une base de données pour chacun, avec le même nom.
 
-Dans l'API et le [seed de configuration](../seed/), les types sont `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, et depuis la 7.9.0 `registry` et `signing_key`, et depuis la 7.13.0 `tracing`. La mise à jour depuis la 6 donne à chaque identifiant le type `userpass`, ou `database` pour un identifiant de base de données : un formulaire l'utilise comme dans la 6. Passez-le en SSH pour un accès avec lequel se connecte le playbook d'un nœud de workflow, ou en API pour une API REST.
+Dans l'API et le [seed de configuration](../seed/), les types sont `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, et depuis la 7.9.0 `registry` et `signing_key`, et depuis la 7.13.0 `tracing`. La mise à jour depuis la 6 donne à chaque identifiant le type `userpass`, ou `database` pour un identifiant de base de données : un formulaire l'utilise comme dans la 6. Un identifiant garde le type avec lequel il a été créé : pour un accès avec lequel se connecte le playbook d'un nœud de workflow, ou pour une API REST, créez un nouvel identifiant de type SSH ou API.
 
 ---
 
@@ -67,7 +67,7 @@ Depuis la 7.6.0, l'étape **Connexion** de ces types demande d'abord comment l'i
 
 Un identifiant ne garde que ce que son choix demande : un identifiant SSH n'a jamais à la fois un mot de passe et une clé, l'autre est supprimé à l'enregistrement. Avec **Écrire dans une clé** à l'étape **Stockage**, seuls les choix avec un mot de passe sont proposés, pas **Clé privée**, **Sans connexion** ni **Certificat**.
 
-Les autres types se connectent d'une seule façon. Un identifiant Utilisateur et mot de passe ou API a l'interrupteur **Ajouter un hôte et un port** après son mot de passe, voir [Hôte et port d'un accès](#host-and-port-of-a-login). La boîte de dialogue nomme **Mot de passe** le mot de passe de bind LDAP, **Jeton** le jeton d'un runner AnsibleForms, et **Moteur** le type d'une base de données.
+Les autres types se connectent d'une seule façon. Un identifiant Utilisateur et mot de passe ou API a l'interrupteur **Ajouter un hôte et un port** après son mot de passe, voir [Hôte et port d'un accès](#host-and-port-of-a-login). La boîte de dialogue nomme **Mot de passe de l'utilisateur de liaison** le mot de passe de bind LDAP, **Jeton** le jeton d'un runner AnsibleForms ou d'un collecteur de traces, et **Moteur** le type d'une base de données.
 
 ---
 

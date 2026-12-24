@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 3e88afc52252131b75521b0e2920b7b87ad690ac
+translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 ---
 
 # Cofres de segredos
@@ -108,6 +108,10 @@ Sem linha de credencial, um segredo de base de dados precisa de pelo menos um `d
 ```
 
 Sem `db_type`, o segredo é uma credencial simples (utilizador, palavra-passe e quaisquer outras chaves), e uma consulta sobre ele assume `mysql`.
+
+### Quem pode ler um diretamente
+
+Um utilizador em que nenhuma das [funções](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) lista `secretStores` ou `credentials` pode ler todos os cofres. `secretStores` limita-o aos cofres nomeados. Quando as funções listam `credentials` mas não `secretStores`, a referência completa, como `vault:secret/myapp/prod`, tem de corresponder a uma das expressões de `credentials`.
 
 ### Nomes das chaves
 

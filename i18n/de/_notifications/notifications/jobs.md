@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
+translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
 ---
 
 # Job-Benachrichtigungen
@@ -54,7 +54,9 @@ Zwei Listen sagen, wann: `onStatus` dafür, wie ein Job endet, `onEvent` dafür,
 - `success`, `failed` oder `aborted`, das Ergebnis des Jobs;
 - `warning`, ein Job, der endete, aber [Aufmerksamkeit braucht](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (ab 7.12.0), ein Job, der mit success, warning oder failed endete und auf einem Host etwas änderte; die Nachricht nennt die geänderten Hosts;
-- `any`, jedes Ende.
+- `any`, jedes dieser Enden.
+
+Ein abgelehnter Job ist hier kein Ende, sondern das Ereignis `reject` unten, oder `timeout`, wenn seine Genehmigung abgelaufen ist. Ein verwaister Job (`abandoned`) sendet nichts.
 
 `onEvent` greift, wenn einem Job unterwegs etwas geschieht:
 
@@ -62,6 +64,8 @@ Zwei Listen sagen, wann: `onStatus` dafür, wie ein Job endet, `onEvent` dafür,
 - `approve` und `reject`, wenn über seine Genehmigung entschieden wird, und `timeout`, wenn das Timeout der Genehmigung entschied;
 - `delete`, wenn der Job gelöscht wird;
 - `any`, jedes davon.
+
+Eine Genehmigung in mehreren [Stufen](../forms/approval.html#approvers-and-stages) sendet `approve` einmal, wenn ihre letzte Stufe genehmigt ist. Ein Schritt eines Multistep-Formulars kann eigene `notifications` haben: Sie senden sein `launch` und wie er endete, während sich die Ereignisse seiner Genehmigung nach den `notifications` des Formulars richten.
 
 Ein Formular, das jede Entscheidung über seine Genehmigungen und jeden Fehlschlag erfahren will, kombiniert beide:
 

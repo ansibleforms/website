@@ -5,7 +5,7 @@ parent: "Formulierbestanden"
 nav_order: 2
 redirect_from:
   - /config/categories.html
-translated_from: ab00cb8b8f20b8a31cd130d0f799cac6ac4ffbb7
+translated_from: 1ea44155dfbcdd77140eee2d306637d7d176af53
 ---
 
 # Categorieën
@@ -84,7 +84,7 @@ De sectie **Categorieën** van de Designer bewerkt de categorieën, met de [roli
 
 | Tabblad | Wat het toont |
 |---|---|
-| **Visueel** | De categorieën als tabel: **Categorie toevoegen**, **Subcategorie toevoegen**, omhoog of omlaag verplaatsen, onder de categorie erboven nesten of uit de ouder halen |
+| **Visueel** | De categorieën als tabel: **Categorie toevoegen**, omhoog of omlaag verplaatsen, onder de categorie erboven nesten of uit de ouder halen. **Subcategorie toevoegen** staat in **Categorieën bewerken** op de werkbalk |
 | **YAML** | Het bestand zoals het is, met behoud van de commentaren, met alleen `controller_categories:` als bovenste sleutel |
 | **Voorbeeld** | Het menu van de pagina Formulieren, daaruit opgebouwd |
 

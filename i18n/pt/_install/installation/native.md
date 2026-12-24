@@ -3,7 +3,7 @@ layout: default
 title: "Nativa"
 parent: "Instalação"
 nav_order: 5
-translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
+translated_from: b554835a379735fc9ee02ecd03c6dc18f8b250b8
 ---
 
 # Instalação nativa
@@ -56,7 +56,7 @@ Depois, para a pasta de instalação, com o pacote de versão, o Node.js e o uv 
 * **Python e Ansible** : o uv, e depois com ele o Python das imagens EE e um ambiente virtual com o Ansible e as bibliotecas da imagem EE full, e depois as suas coleções Ansible (consulte [As imagens EE](../rte/images.html)). Isto demora alguns minutos
 * **Os ficheiros iniciais** : os formulários, playbooks e definições da pasta `data` do [projeto docker-compose](https://github.com/ansibleforms/docker), tal como uma nova instalação Docker Compose os recebe. Um runner mantém apenas a sua configuração do Ansible, ssh e git
 
-Para um controlador, cria depois o esquema `AnsibleForms` no MariaDB, e um utilizador da base de dados com o nome da instância, com todos os direitos sobre esse esquema e nenhum noutro sítio, que inicia sessão apenas a partir deste servidor.
+Para um controlador, cria depois o esquema `AnsibleForms` no MariaDB, e um utilizador da base de dados com o nome da instância, com todos os direitos sobre esse esquema e nenhum noutro sítio, que inicia sessão apenas a partir deste servidor. O root do MariaDB não recebe nenhuma palavra-passe do instalador, que inicia sessão como root através do socket do MariaDB: num servidor cujo MariaDB pede uma palavra-passe ao root, a instalação para aí.
 
 ---
 
@@ -124,7 +124,7 @@ Serviços nativos com a estrutura do instalador sem nenhum `installer.json` ao l
 
 ## Desinstalar
 
-`sudo /usr/local/bin/ansibleforms-installer uninstall` para e remove os serviços. Mantém a pasta e a base de dados, a menos que opte por eliminar os dados (ou passe `--purge`) e escreva o nome da instância para confirmar. Nesse caso também elimina a base de dados e o seu utilizador (num controlador), apaga a pasta e remove o utilizador de sistema. Os pacotes continuam instalados, incluindo o MariaDB: outro software pode usá-los.
+`sudo /usr/local/bin/ansibleforms-installer uninstall` para e remove os serviços. Mantém a pasta e a base de dados, a menos que opte por eliminar os dados (ou passe `--purge`) e escreva o nome da instância para confirmar; com `--purge --yes` não pergunta nada. Nesse caso também elimina a base de dados e o seu utilizador (num controlador), apaga a pasta e remove o utilizador de sistema. Os pacotes continuam instalados, incluindo o MariaDB: outro software pode usá-los.
 
 ---
 
@@ -136,6 +136,6 @@ Serviços nativos com a estrutura do instalador sem nenhum `installer.json` ao l
 sudo /usr/local/bin/ansibleforms-installer install --mode native --bundle /tmp/ansibleforms-7.12.0-linux-amd64.tar.gz
 ```
 
-`upgrade` também aceita `--bundle`.
+`upgrade` também aceita `--bundle`. O instalador não verifica a soma de verificação de um ficheiro dado com `--bundle`: verifique-a você mesmo com a que é publicada com a release.
 
 `--source` faz o mesmo para os ficheiros iniciais, a partir de uma cópia local do repositório [ansibleforms/docker](https://github.com/ansibleforms/docker). O Node.js, o Python com os seus pacotes e as coleções Ansible continuam a ser descarregados durante a instalação.

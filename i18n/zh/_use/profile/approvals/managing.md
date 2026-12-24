@@ -3,7 +3,7 @@ layout: default
 title: "管理委托"
 parent: "审批"
 nav_order: 3
-translated_from: b6a61579849e54a912aabcead639f8cedcee1329
+translated_from: 0e7e776d5522db6be72a855a9b4ad8e997202376
 ---
 
 # 管理委托
@@ -29,7 +29,7 @@ translated_from: b6a61579849e54a912aabcead639f8cedcee1329
 
 ## 在设置中查看所有委托
 
-**设置 > 访问 > 委托** 为管理员列出所有用户的委托，每个代理人前带有用户、组或角色的图标。**添加委托** 和 **编辑** 会打开同一个对话框，并多出 **用户** 字段。委托也可以来自具有 **委托** 用途类型的仓库，写在 `controller_approval_delegations:` 列表中（参见 [配置即代码](../../repositories/config-types.html#approval-delegations)），或来自配置种子的 `approval_delegations:` 部分：
+**设置 > 访问 > 委托** 为拥有 `showSettings` 或（从 7.13.0 起）`showAccessSettings` 角色选项的用户列出所有用户的委托，每个代理人前带有用户、组或角色的图标。**添加委托** 和 **编辑** 会打开同一个对话框，并多出 **用户** 字段。委托也可以来自具有 **委托** 用途类型的仓库，写在 `controller_approval_delegations:` 列表中（参见 [配置即代码](../../repositories/config-types.html#approval-delegations)），或来自配置种子的 `approval_delegations:` 部分：
 
 ```yaml
 controller_approval_delegations:

@@ -3,7 +3,7 @@ layout: default
 title: "Datetime"
 parent: "Velden"
 nav_order: 5
-translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
+translated_from: 60379eb388d25ddb93e4c3062d3f0d03365f8c9c
 ---
 
 # Veld Datetime
@@ -104,6 +104,21 @@ De eigenschappen die beschikbaar zijn voor een `datetime`-veld, gegroepeerd naar
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Wat het verstuurt
+
+De vorm van de extravar hangt af van het `dateType` van het veld:
+
+| `dateType` | De extravar |
+|---|---|
+| `datetime` (standaard) | Een tekst, `2026-03-09T13:01:00`, zonder tijdzone |
+| `date` | Een tekst, `2026-03-09` |
+| `year` | Een tekst, `2026` |
+| `month` | Een object, `{ month: 3, year: 2026 }`, waarbij januari 1 is |
+| `time` | Een object, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Een lijst van twee tijdstempels, de eerste en de laatste dag van de week |
 
 ---
 

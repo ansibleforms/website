@@ -3,7 +3,7 @@ layout: default
 title: "运行器的设置"
 parent: "连接运行器"
 nav_order: 3
-translated_from: b74585c0ec8da756791bf6741b16c4be0f06416d
+translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 ---
 
 # 运行器的设置
@@ -31,6 +31,8 @@ translated_from: b74585c0ec8da756791bf6741b16c4be0f06416d
 
 每个选项卡都有自己的地址，例如设置选项卡的 `/settings/runners/<id>/rte`，因此链接或书签可以直接打开它。没有该选项卡的运行器会打开详情选项卡。
 
+**名称** 是运行器登录时使用的名称，即其 `RTE_NAME`。在此处重命名后，请在运行器运行的地方将 `RTE_NAME` 设为新名称并重启它，否则带有 `CONTROLLER_URL` 的运行器会以旧名称作为新运行器请求加入。指定了它的表单的 `runner:` 也要一并修改。
+
 **类型** 和 **模式** 为只读：运行器的类型保持不变，其模式就是它加入时的模式。**版本** 是 AnsibleForms 运行器的版本，在它连接之前显示短横线；对于其他产品，则是上次连接测试读取到的版本。
 
 **连接** 是一个标记：**已连接** 或 **未连接**。悬停在 **已连接** 上时会显示持有其套接字的控制器节点、运行器的版本以及其正在运行的作业数量。**未连接** 表示没有任何控制器节点持有到它的套接字：请检查运行器是否在运行、其地址或 `CONTROLLER_URL`，以及其令牌。
@@ -49,9 +51,9 @@ translated_from: b74585c0ec8da756791bf6741b16c4be0f06416d
 
 | 设置 | 等同于 | 作用 |
 |---|---|---|
-| 最大并发作业数 | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | 它同时运行多少个 playbook，默认为 `10`；`0` 表示不限制 |
-| 作业文件缓存 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | 它保留多少控制器发来的作业文件，单位为 MB，默认为 `1024`；`0` 表示不保留 |
-| 停止时的等待时间 | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | 正在停止的 [Node 运行器](../rte/run.html) 等待其正在运行的 playbook 的时长，默认 `25` 秒。AnsibleForms 运行器不使用它：重启期间，其作业的容器会继续运行 |
+| 最大并发作业数 | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | 它同时运行多少个 playbook，默认为 `10`，最多 `10000`；`0` 表示不限制 |
+| 作业文件缓存 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | 它保留多少控制器发来的作业文件，单位为 MB，默认为 `1024`，最多 `1048576`；`0` 表示不保留 |
+| 停止时的等待时间 | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | 正在停止的 [Node 运行器](../rte/run.html) 等待其正在运行的 playbook 的时长，默认 `25` 秒，最多 `86400` 秒。AnsibleForms 运行器不使用它：重启期间，其作业的容器会继续运行 |
 | 作业文件 | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **传输**：控制器随作业发送作业的文件。**本地**：它从自己挂载的文件夹运行 |
 
 **哪个值优先。** 页面上的值优先于运行器上设置的同名变量。留空的字段使用运行器自身的变量，否则使用默认值。页面会在每个字段下方说明是哪一种：**覆盖运行器上设置的 RTE_MAX_JOBS（3）**，或 **留空：运行器使用其自身的RTE_MAX_JOBS，3**；占位符显示留空字段所代表的值。

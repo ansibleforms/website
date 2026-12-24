@@ -3,7 +3,7 @@ layout: default
 title: "Aggiungere un repository"
 parent: "Repository Git"
 nav_order: 1
-translated_from: 17ec06903b7e6a7ccf99d031ad2d5d97bd7cf639
+translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
 ---
 
 # Aggiungere un repository
@@ -39,7 +39,7 @@ Dalla 7.11.0 un repository il cui ultimo pull o push non è riuscito conta anche
 | **Modifica** | Cambia i campi qui sotto |
 | **Pull** | Clona il repository, o ne fa il pull quando la copia di lavoro esiste già; rifiutato finché contiene modifiche non ancora inviate, vedi [Modifiche locali](pulling.html#local-changes) |
 | **Push** | Fa il commit e il push della copia di lavoro; solo sui repository con un tipo di utilizzo spuntato, e attivo solo finché ci sono modifiche non ancora inviate |
-| **Reimposta** | Elimina la copia di lavoro e la clona di nuovo, scartando le modifiche locali |
+| **Reimposta** | Elimina la copia di lavoro e la clona di nuovo, scartando le modifiche locali. Un oggetto creato nell'app e mai inviato con un push resta nell'app, [scollegato](config-as-code.html#both-ways-git-and-the-app) |
 | **Modifica credenziali** | Apre la scheda **Credenziali** del repository, per scegliere la credenziale che usa git |
 | **Attiva** o **Disattiva** | Lo attiva o lo disattiva subito, a seconda di com'è (dalla 7.9.0), vedi [Disattivare un repository](#turning-a-repository-off) |
 | **Mostra output dell'ultimo pull** | Mostra l'output di git dell'ultimo clone, pull o reset, con la password mascherata |

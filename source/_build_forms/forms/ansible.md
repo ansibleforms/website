@@ -63,7 +63,7 @@ fields: []
 
 It needs a runner that runs each job in a container of its own, the [AnsibleForms runner](../rte/runner/). The [Node runner](../rte/run.html) runs every job in its own image: a job that names an image there fails, saying so, and under the field the Designer warns `Runner <name> runs every job in its own image: name a runner written in Go.` A name that is no image a job may run in, such as an execution environment never built, fails the job too.
 
-Without it, the job runs in the runner's **Default image**, set on the Settings tab of [its page](../runners/runner-page.html#the-settings-tab), else in the runner's own `RTE_IMAGE`. The job's page shows the image it ran in, as **Image**. A field named `__executionEnvironment__` sets it at launch, and an ansible step of a [multistep form](multistep.html) may name its own.
+Without it, the job runs in the runner's **Default image**, set on the Settings tab of [its page](../runners/runner-page.html#the-settings-tab), else in the runner's own `RTE_IMAGE`. The job's page shows the image it ran in, as **Image**. A field named `__executionEnvironment__` sets it at launch. A step of a [multistep form](multistep.html) does not accept `executionEnvironment`.
 
 ---
 

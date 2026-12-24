@@ -2,7 +2,7 @@
 layout: default
 title: "Biuletyny bezpieczeństwa"
 nav_order: 6
-translated_from: f1ca71bef992d3b17539553a6329bef10efc870a
+translated_from: 5511b9dc7a2fa09af29eb40ed5f0b72330dad7d4
 ---
 
 # Biuletyny bezpieczeństwa
@@ -65,7 +65,7 @@ Każdy biuletyn na GitHubie podaje szczegóły: wpływ, warunki, wektor CVSS i p
 
 ## Co to oznacza dla twojej wersji
 
-Biuletyn wymienia wersje, których dotyczy, i pierwszą wersję z poprawką. Poprawka trafia do wspieranych wydań, [7.x](development.html#supported-versions), a starsze wydania nie są łatane: poprawką jest aktualizacja.
+Biuletyn wymienia wersje, których dotyczy, i pierwszą wersję z poprawką. Poprawka trafia do najnowszego [wydania 7](development.html#supported-versions), a starsze wydania nie są łatane: poprawką jest aktualizacja.
 
 Porównaj wersję instancji (**O programie** w menu pomocy lub `GET /api/v2/version`) z kolumną **Podatne wersje**.
 

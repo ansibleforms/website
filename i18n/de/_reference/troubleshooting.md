@@ -2,7 +2,7 @@
 layout: default
 title: "Fehlerbehebung"
 nav_order: 2
-translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
+translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
 ---
 
 # Fehlerbehebung
@@ -470,7 +470,7 @@ Die nächste Zeile nennt den Grund. `Request failed with status code 401` bedeut
 
 **Wie Sie es beheben**
 
-Verwenden Sie **Verbindung testen** beim Runner (**Verbindungen > Runner**), das `Runner connection is OK` antwortet, wenn es funktioniert. Seit 7.3.0 liegen das Token oder Benutzer und Passwort, die Adresse und das **CA-Bundle** in den Anmeldedaten des Runners, unter **Verbindungen > Anmeldedaten**: erneuern Sie dort das Token oder Passwort, und fügen Sie bei Zertifikatsfehlern die CA in sein **CA-Bundle** ein. Prüfen Sie den Namen und die Berechtigungen der Vorlage. Geben Sie die Adresse ohne `/api/v2` ein: AnsibleForms fügt [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) selbst hinzu. Siehe [AWX-Formulare](forms/awx.html).
+Verwenden Sie **Verbindung testen** beim Runner (**Verbindungen > Runner**), das `Runner connection is OK` antwortet, wenn es funktioniert. Seit 7.3.0 liegen das Token oder Benutzer und Passwort, die Adresse und das **CA-Bundle** in den Anmeldedaten des Runners, unter **Verbindungen > Anmeldedaten**: erneuern Sie dort das Token oder Passwort, und fügen Sie bei Zertifikatsfehlern die CA in sein **CA-Bundle** ein. Prüfen Sie den Namen und die Berechtigungen der Vorlage. Einer Adresse ohne API-Pfad wird [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) angehängt, standardmäßig `/api/v2`; AAP ab 2.5 braucht seinen in der Adresse, etwa `https://aap.example.com/api/controller/v2`. Siehe [AWX-Formulare](forms/awx.html).
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-Ein Runner, der neu gestartet wurde, während ein Playbook lief, beendet seinen Job mit `[ERROR]: the runner restarted while the playbook ran` in der Ausgabe des Jobs. Ein Node-Runner im Datenbankmodus, veraltet, protokolliert seine eigene:
+Ein Runner, der neu gestartet wurde und dabei ein Playbook verloren hat, beendet dessen Job mit `[ERROR]: the runner restarted while the playbook ran` in der Ausgabe des Jobs. Ab 7.10.0 endet ein Playbook, das Checkpoints aufbewahrt hat, nicht als verwaist, sondern ist `paused`, mit `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`. Ein Node-Runner im Datenbankmodus, veraltet, protokolliert seine eigene:
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,13 +495,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Warum das passiert**
 
-Ein Job gehört zu dem Runner oder Knoten, der ihn ausführt oder verfolgt: ein Playbook zu seinem Runner, jeder andere Job (ein AWX-Job, die Schritte eines Multistep-Formulars) zu dem Controller-Knoten, der ihn gestartet hat. Wenn ein Knoten neu startet, beendet er seine eigenen unfertigen Jobs. Wenn er verschwindet, etwa ein ersetzter Pod, beendet der Worker seine Jobs, sobald er zwei Minuten lang nicht geantwortet hat. Der [AnsibleForms-Runner](rte/runner/) führt jeden Job in einem eigenen Container aus, der ohne ihn weiterläuft: Neu gestartet, findet er den Container und liest weiter, und nur ein Job, dessen Container verschwunden ist, endet als verwaist. Der [Node-Runner](rte/run.html) führt seine Playbooks in seinem eigenen Container aus, sodass sie mit ihm enden. Kommt ein Runner in einem Socket-Modus ohne einen Job zurück, den er ausführte, zum Beispiel ein neuer Container ohne seinen Spool, endet dieser Job als verwaist. Ein stoppender Node-Runner wartet zuerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) auf seine Playbooks. Jede Stunde werden außerdem Jobs, die kein Runner ausführt, die vor mehr als einem Tag gestartet wurden und seit einem Tag keine Ausgabe haben, als verwaist markiert.
+Ein Job gehört zu dem Runner oder Knoten, der ihn ausführt oder verfolgt: ein Playbook zu seinem Runner, jeder andere Job (ein AWX-Job, die Schritte eines Multistep-Formulars) zu dem Controller-Knoten, der ihn gestartet hat. Wenn ein Knoten neu startet, beendet er seine eigenen unfertigen Jobs. Wenn er verschwindet, etwa ein ersetzter Pod, beendet der Worker seine Jobs, sobald er zwei Minuten lang nicht geantwortet hat. Der [AnsibleForms-Runner](rte/runner/) führt jeden Job in einem eigenen Container aus, der ohne ihn weiterläuft: Neu gestartet, findet er den Container und liest weiter, und nur ein Job, dessen Container verschwunden ist, endet als verwaist, oder pausiert, wenn er Checkpoints hat. Der [Node-Runner](rte/run.html) führt seine Playbooks in seinem eigenen Container aus, sodass sie mit ihm stoppen. Kommt ein Runner in einem Socket-Modus ohne einen Job zurück, den er ausführte, zum Beispiel ein neuer Container ohne seinen Spool, endet dieser Job genauso. Ein stoppender Node-Runner wartet zuerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) auf seine Playbooks. Jede Stunde werden außerdem Jobs, die kein Runner ausführt, die vor mehr als einem Tag gestartet wurden und seit einem Tag keine Ausgabe haben, als verwaist markiert.
 
 Seit 7.3.0 läuft ein Job auf AWX, AAP oder Ascender auf seinem Runner weiter: gleich nachdem ein Neustart ihn aufgegeben hat, verfolgt ein Knoten ihn erneut, wenn er in den letzten 24 Stunden gestartet wurde, und er endet mit dem, was dort tatsächlich passiert ist. Das Protokoll sagt dann `Following <n> abandoned job(s) again on their runner`.
 
 **Wie Sie es beheben**
 
-Starten Sie einen Playbook-Job erneut. Starten oder aktualisieren Sie Node-Runner und Controller-Knoten, während kein Job läuft, und geben Sie einem stoppenden Node-Runner genug Zeit (siehe [Wenn ein Runner anhält oder ausfällt](rte/several.html#when-a-runner-stops-or-dies)). Prüfen Sie, ob das Playbook auf den verwalteten Hosts wirklich fertig wurde, bevor Sie es erneut starten, denn es kann teilweise gelaufen sein.
+Starten Sie einen verwaisten Playbook-Job erneut, und wählen Sie bei einem pausierten **Fortsetzen** (siehe [Fortsetzen nach einem Neustart des Runners](jobs/pausing.html#resuming-after-a-runner-restart)). Starten oder aktualisieren Sie Node-Runner und Controller-Knoten, während kein Job läuft, und geben Sie einem stoppenden Node-Runner genug Zeit (siehe [Wenn ein Runner anhält oder ausfällt](rte/several.html#when-a-runner-stops-or-dies)). Prüfen Sie, ob das Playbook auf den verwalteten Hosts wirklich fertig wurde, bevor Sie es erneut starten, denn es kann teilweise gelaufen sein.
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Warum das passiert**
 
-Der Server hat die Feldwerte gegen die Regeln des Formulars geprüft und fehlende oder ungültige Felder gefunden; die Antwort listet sie unter `details` auf. Ein Start ohne `rawFormData` wird ebenfalls abgelehnt. Ein Formular, das sich noch nicht prüfen lässt, etwa ein Wizard, wird mit `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>` abgelehnt.
+Der Server hat die Feldwerte gegen die Regeln des Formulars geprüft und fehlende oder ungültige Felder gefunden; die Antwort listet sie unter `details` auf. Ein Start ohne `rawFormData` wird ebenfalls abgelehnt. Ein [Wizard](launch-validation/rolling-it-out.html#wizard-forms) wird Schritt für Schritt geprüft und abgelehnt, wenn sein Start die Werte seiner Schritte nicht sendet.
 
 Ab 7.6.0 nennt die Meldung des Formulars die Felder bei ihren Beschriftungen, die auszufüllenden und die, deren Werte noch laden: *Die Formulardaten sind ungültig. Ausfüllen: Owner. Wird noch geladen: Disks.*
 

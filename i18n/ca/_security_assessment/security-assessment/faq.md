@@ -2,7 +2,7 @@
 layout: default
 title: "PMF de l'avaluació"
 nav_order: 7
-translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
+translated_from: f587cb89ebabc6a1dfd15425d2f714ef436ee5a6
 ---
 
 # PMF de l'avaluació
@@ -37,7 +37,7 @@ Què es xifra, i amb quines claus:
 | Pregunta | Resposta |
 |---|---|
 | Les dades es xifren en trànsit? | Amb [HTTPS](../security/https.html), servit per l'aplicació o pel teu proxy invers, i amb `wss://` entre l'aplicació i els seus runners. |
-| Les dades es xifren en repòs? | L'aplicació xifra tots els secrets desats amb AES-256. Les tasques i la seva sortida es desen tal com són: fes servir el xifratge en repòs de la mateixa base de dades. Vegeu [Secrets desats](measures.html#stored-secrets). |
+| Les dades es xifren en repòs? | L'aplicació xifra tots els secrets desats amb AES-256, i des de la 7.13.0 també els camps de contrasenya del formulari d'una tasca. La resta d'una tasca i la seva sortida es desen tal com són: fes servir el xifratge en repòs de la mateixa base de dades. Vegeu [Secrets desats](measures.html#stored-secrets). |
 | Qui té les claus? | Tu: el [`ENCRYPTION_SECRET`](../security/secrets.html) el defineixes tu, es manté fora de les còpies de seguretat i es pot rotar. |
 | Els secrets es poden quedar al nostre vault? | Sí: [HashiCorp Vault i CyberArk](../secret-stores/) es llegeixen quan una tasca els necessita. |
 
@@ -66,7 +66,7 @@ Com es troben, es corregeixen i s'anuncien els problemes:
 | S'hi han trobat vulnerabilitats? | Sí. Totes les publicades apareixen a [Avisos de seguretat](advisories.html), amb la versió que les va corregir. |
 | Com en comuniquem una? | En privat, a través de GitHub: vegeu [Comunicar una vulnerabilitat](reporting.html). |
 | Com es comprova el codi? | Anàlisi estàtica amb CodeQL i revisió de dependències a cada pull request, proves automatitzades i actualitzacions de Dependabot. Vegeu [Desenvolupament segur](development.html). |
-| Quines versions reben correccions de seguretat? | 7.x. Vegeu [Versions amb suport](development.html#supported-versions). |
+| Quines versions reben correccions de seguretat? | La versió més nova de la 7. Vegeu [Versions amb suport](development.html#supported-versions). |
 | Com ens assabentem d'un avís nou? | Seguint les alertes de seguretat del repositori a GitHub. Vegeu [Rebre avís dels nous avisos](advisories.html#being-told-of-new-advisories). |
 | S'hi ha fet una prova de penetració? | No hi ha publicat cap informe de prova de penetració de tercers. El codi és públic, de manera que el teu propi equip o auditor el pot avaluar, i les troballes es comuniquen com s'ha dit més amunt. |
 

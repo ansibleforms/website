@@ -3,7 +3,7 @@ layout: default
 title: "Docker と Podman"
 parent: "AnsibleForms ランナー"
 nav_order: 3
-translated_from: 96fd7247e40270c8f0cc9201346d0a7668b37cab
+translated_from: 3cd05c461383f074e4575c82d91b1d093266f622
 ---
 
 # Docker と Podman 上のランナー
@@ -43,7 +43,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-`/app/dist/persistent` のボリュームにはスプールとファイルのキャッシュが入ります。再起動したランナーが中断した所から読み続けられるよう、残してください。ホスト名も変えないでください。ランナーはホスト名でジョブのコンテナーを見つけるので、別の名前の新しいコンテナーでは実行中のジョブが置き去りになり、abandoned で終わります。アウトバウンドのランナーには外部から到達するものがないので、ポートは公開しません。
+`/app/dist/persistent` のボリュームにはスプールとファイルのキャッシュが入ります。再起動したランナーが中断した所から読み続けられるよう、残してください。ホスト名も変えないでください。ランナーはホスト名でジョブのコンテナーを見つけるので、別の名前の新しいコンテナーでは実行中のジョブが置き去りになり、abandoned で終わるか、 [チェックポイント](../../jobs/pausing.html#resuming-after-a-runner-restart) があれば一時停止になります。アウトバウンドのランナーには外部から到達するものがないので、ポートは公開しません。
+
+ジョブのコンテナーは、ランナー自身のネットワークではなく、エンジンの既定のネットワークで動きます。プレイブックは、Compose プロジェクトのほかのサービスに名前では到達できません。
 
 ---
 

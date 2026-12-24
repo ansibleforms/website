@@ -3,7 +3,7 @@ layout: default
 title: "Zarządzanie delegacjami"
 parent: "Zatwierdzenia"
 nav_order: 3
-translated_from: b6a61579849e54a912aabcead639f8cedcee1329
+translated_from: 0e7e776d5522db6be72a855a9b4ad8e997202376
 ---
 
 # Zarządzanie delegacjami
@@ -29,7 +29,7 @@ Każdy użytkownik może, chyba że jedna z jego ról wyłącza opcję roli `all
 
 ## Wszystkie delegacje, w ustawieniach
 
-**Ustawienia > Dostęp > Delegacje** pokazuje delegacje wszystkich użytkowników, dla admina, z ikoną użytkownika, grupy lub roli przed każdym delegatem. **Dodaj delegację** i **Edytuj** otwierają to samo okno, także z polem **Użytkownik**. Delegacja może też pochodzić z repozytorium z typem zastosowania **Delegacje**, z listy `controller_approval_delegations:` (zobacz [Konfiguracja jako kod](../../repositories/config-types.html#approval-delegations)), lub z sekcji `approval_delegations:` config seeda:
+**Ustawienia > Dostęp > Delegacje** pokazuje delegacje wszystkich użytkowników, dla osób z opcją roli `showSettings` lub, od wersji 7.13.0, `showAccessSettings`, z ikoną użytkownika, grupy lub roli przed każdym delegatem. **Dodaj delegację** i **Edytuj** otwierają to samo okno, także z polem **Użytkownik**. Delegacja może też pochodzić z repozytorium z typem zastosowania **Delegacje**, z listy `controller_approval_delegations:` (zobacz [Konfiguracja jako kod](../../repositories/config-types.html#approval-delegations)), lub z sekcji `approval_delegations:` config seeda:
 
 ```yaml
 controller_approval_delegations:

@@ -3,7 +3,7 @@ layout: default
 title: "Dans git"
 parent: "Avertissement"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # Dans git
@@ -52,7 +52,7 @@ Comme une version est retrouvée par son numéro, ne changez jamais celui d'une 
 | Champ | Signification |
 |---|---|
 | `version` | Son numéro, à partir de 1. Obligatoire |
-| `title`, `text`, `checkbox_label` | Ce qu'affiche la boîte de dialogue |
+| `title`, `text`, `checkbox_label` | Ce qu'affiche la boîte de dialogue : un titre et un libellé de 200 caractères au maximum, un texte de 20000 au maximum |
 | `enabled` | Si les utilisateurs acceptent celle-ci ; une seule version au plus |
 | `ask_again` | Avec un titre, un texte ou un libellé modifié, `true` redemande à tous ceux qui l'ont acceptée |
 

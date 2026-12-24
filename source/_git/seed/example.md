@@ -89,6 +89,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -147,6 +150,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -340,6 +352,28 @@ From 7.5.0 the `databases` section declares the [databases](../databases.html) f
 From 7.9.0 the `registries` section declares the [registries](../registries.html) the execution environments are pushed to. An item has a `name` and a `url`, and an optional `description`, `credential` of type registry and `tls_verify` (on unless said); the seed applies it after the credentials, and refuses a credential of another type.
 
 From 7.9.0 a repository, a credential, a secret store, a database and a registry take `enabled: false` to be turned off: kept, but not used (see [Turning a repository off](../repositories/adding.html#turning-a-repository-off)). A new one without `enabled` is on.
+
+---
+
+## Secret stores, credentials and notifications
+
+Besides those in the file above, items of these sections take the keys of their pages in the app:
+
+| Section | Keys | What they set |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) or `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | A Vault's namespace, KV version (`1` or `2`) and default mount |
+| | `cache_ttl_seconds`, `extra` | How long a secret is cached (60 by default), and the store's extra options, a mapping |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | The address and login of a store that names no `credential` |
+| `credentials` | `secret_store`, `secret_ref` | The [secret store](../secret-stores/) the user and password are read from, and the reference in it |
+| | `tenant_id`, `issuer`, `redirect_uri` | An `entraid` credential's tenant, an `oidc` one's issuer, and the redirect URI of both |
+| | `client_cert`, `client_key`, `key_passphrase` | A client certificate and its key; an `ssh` or `signing_key` one's private key is its `client_key`, with its passphrase |
+| | `url`, `ignore_certs`, `ca_bundle` | The address a runner's or a secret store's credential logs in to, and its TLS |
+| | `token_header` | The header a `tracing` credential's token is sent in |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | A `telegram` channel's chat, bot token and Bot API address; a Slack app's too |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | A `webhook` channel's address, `POST` or `PUT`, headers and body (both JSON as text), and certificate check |
+
+A secret among them is an `${ENV}` reference, as in the file.
 
 ---
 

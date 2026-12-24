@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
+translated_from: fe5a35521985cf7f74a7a30949e4fceea97e8487
 ---
 
 # Expresiones
@@ -41,7 +41,7 @@ Las expresiones JavaScript se evalúan en el **lado del servidor** (por defecto)
 
 Como las expresiones se evalúan con la función `eval` de JavaScript, la inyección de código es un riesgo potencial:
 
-- **Las expresiones del lado del servidor** pasan antes por un saneador: cada llamada debe ser una función `fn.` o `fnc.`, y se rechazan `;`, los template literals, `process.env` y las formas de escapar de `eval` (`import`, `require`, `constructor`, ...). Desde la 7.0.0 el navegador envía solo los valores: el servidor toma la propia expresión del formulario.
+- **Las expresiones del lado del servidor** pasan antes por un saneador: cada llamada debe ser una función `fn.` o `fnc.`, o un método sobre su resultado, y se rechazan `;`, los template literals, las asignaciones, `new`, `process.env` y las formas de escapar de `eval` (`import`, `require`, `constructor`, ...). Desde la 7.0.0 el navegador envía solo los valores: el servidor toma la propia expresión del formulario.
 - **Las expresiones del lado del cliente** se evalúan en el sandbox del navegador y se pueden considerar seguras.
 
 El grado de rigor del saneador depende de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):

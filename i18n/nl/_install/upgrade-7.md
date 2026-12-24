@@ -3,7 +3,7 @@ layout: default
 title: "Upgraden naar v7"
 parent: "Upgraden"
 nav_order: 1
-translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
+translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
 ---
 
 # Upgraden naar v7
@@ -140,13 +140,13 @@ De images van de uitvoeringsomgeving komen in drie lagen, elk gebouwd op de vori
 | Image | Inhoud |
 |---|---|
 | `ansibleforms-rte-full` | De standaard van het Docker Compose-project en de Helm-chart. Ansible 15 met ansible-core 2.22 (Ansible 14 vóór 7.8.0), en de collections en python-bibliotheken die het 6.5-image had. |
-| `ansibleforms-rte-core` | Python 3.15, ansible-core en een paar gangbare bibliotheken, zonder collections. Voeg je eigen toe in een image dat erop is gebouwd. |
+| `ansibleforms-rte-core` | Python 3.15 (3.14 vóór 7.13.0), ansible-core en een paar gangbare bibliotheken, zonder collections. Voeg je eigen toe in een image dat erop is gebouwd. |
 | `ansibleforms-rte-base` | Alleen Node.js en de controller (de Node-runner), zonder python of ansible, om een image met je eigen versies te bouwen. |
 
 De overstap van 6.5 (ansible 12 met ansible-core 2.19) verandert voor je playbooks ook het volgende:
 
 - **ansible-core 2.22:** lees de [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) voor 2.20, 2.21 en 2.22.
-- **Python 3.15:** de images van de uitvoeringsomgeving draaien python 3.15.
+- **Python 3.15:** de images van de uitvoeringsomgeving draaien python 3.15 vanaf 7.13.0, en 3.14 daarvoor.
 - **Geen `boto` meer:** de oude bibliotheek `boto` 2 is weg. De collection `amazon.aws` gebruikt `boto3`, dat erin zit.
 
 Twee omgevingsvariabelen horen nu bij de runner, dus stel ze daar in:
@@ -260,6 +260,8 @@ Deze werken nog in 7, maar elk logt een waarschuwing als het wordt gebruikt. Sta
 | `RTE_REGISTER`, sinds 7.3.0 (alleen databasemodus) | Een jointoken (`RTE_JOIN_TOKEN`): de runner voegt zichzelf toe en meldt zich aan met een AnsibleForms-referentie. |
 | Een referentie `api` of `userpass` op een runner van de config seed, sinds 7.3.0 | Een referentie van het soort van de runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` of `jenkins`), met de server in `url`. |
 | Een runner van de config seed met een eigen `token`, of `username` en `password`, sinds 7.3.0 | Een referentie van het soort van de runner in de sectie `credentials`, met de server in `url`, die de runner noemt met `credential:`. De seed maakt intussen een referentie met de naam van de runner. |
+| `AZURE_AUTHORITY_URI` en `AZURE_GRAPH_URI`, sinds 7.3.0 | `ENTRA_AUTHORITY_URI` en `ENTRA_GRAPH_URI` |
+| `azuread/` voor een groep of een gebruiker in een rol, sinds 7.3.0 | `entraid/` |
 | De mailsleutels van `settings:` van de config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), sinds 7.6.0 | Een mailkanaal onder `notifications:` (`notification_channels:` vóór 7.8.0), met een smtp-referentie uit de sectie `credentials`, of met een eigen `server`, `port` en `secure` voor een relay. De seed maakt er intussen het mailkanaal `default` van. Zie [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` en `PUT /api/v2/settings/config`, sinds 7.6.0 | `config_yaml`. Een `PUT` met `forms_yaml` werkt nog en logt een waarschuwing. |
 | `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE` en `config.yaml`, in een bestand of in de database, sinds 7.11.0 | De rollen, categorieën en constanten in eigen bestanden, of in een repository die ervoor wordt gebruikt. De eerste start verplaatst ze daar eenmalig heen, na een herstelpunt. Een ytt-template of een alleen-lezen bestand blijft zoals het is, en wordt nog gelezen tot 8.0. |
@@ -271,6 +273,7 @@ Deze werken nog in 7, maar elk logt een waarschuwing als het wordt gebruikt. Sta
 | `use_for_config` op een repository (API, config seed), sinds 7.8.0 | `use_for_roles`, `use_for_categories` en `use_for_constants` |
 | `provider: azuread` op een SSO-provider van de config seed of een repository, sinds 7.8.0 | `provider: entraid` |
 | `run_at` op een planning, met of zonder `one_time_run: true` (API), sinds 7.8.0 | `one_time_run` met het moment van de run, een ISO 8601-tijd met de offset of `Z` |
+| `schedule.run_at` in de extra vars van een geplande job, sinds 7.8.0 | `schedule.one_time_run`, hetzelfde moment |
 | De velden `mail_*` van `PUT /api/v2/settings`, en `POST /api/v2/settings/mailcheck`, sinds 7.6.0 | Een mailkanaal, en `POST /api/v2/notificationchannel/{id}/test` om het te testen |
 | Het gecombineerde bestand van vroeger van een repository met `roles:`, `categories:` of `constants:`, sinds 7.8.0 | Elke sleutel in een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`. 7.x leest hem nog voor een sleutel die geen bestand geeft, met een waarschuwing; 8.0 niet meer. Zie [Rollen](repositories/roles.html), [Categorieën](repositories/categories.html) en [Constanten](repositories/constants.html). |
 

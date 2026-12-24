@@ -3,7 +3,7 @@ layout: default
 title: "Una imatge per tasca"
 parent: "Entorns d'execució"
 nav_order: 4
-translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
+translated_from: 02c60d7317cd54ed549831cb9646320aefd0e195
 ---
 
 # Una imatge per tasca
@@ -24,6 +24,8 @@ Per a administradors: des de la 7.9.0 el [runner](runner/) executa cada tasca a 
 ## La imatge de les tasques
 
 Una tasca s'executa a la imatge que nomena `RTE_IMAGE`, per defecte `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, tret que el formulari en nomeni una altra. La imatge porta python i ansible-core, i les col·leccions i biblioteques que fan servir els playbooks. El runner mateix no porta cap de les dues coses: és un petit binari, sense Node.js ni Python. Una altra de les [imatges publicades](images.html), o una de pròpia amb python i ansible-core, també funciona: construeix-la com mostra [Construir la teva pròpia imatge](images.html#build-your-own-rte), o al [Dissenyador](designer.html).
+
+Un runner només descarrega una imatge quan el seu host no la té, així que una imatge recompilada amb la mateixa etiqueta no es torna a descarregar: fes-ne `docker pull` al host del runner, o compila-la amb una etiqueta nova. A Kubernetes passa el mateix a cada node, tret de l'etiqueta `latest`, que es descarrega sempre.
 
 ---
 

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: f5259bdaecfbd2e440b8cfa9f6cfb289a17992ea
+translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
 ---
 
 # Jobs
@@ -64,7 +64,7 @@ Le compteur d'une entrée de **Présent** devient orange tant qu'elle contient u
 Au-dessus du tableau, sur la ligne de titre :
 
 * la **zone de recherche** garde les jobs dont les colonnes affichées contiennent le texte (sans tenir compte de la casse), ou dont l'une des étapes l'a comme id ou comme cible ;
-* **Tout sélectionner** coche tous les jobs que vous pouvez supprimer, sur toutes les pages, et **Effacer la sélection** les décoche ;
+* **Tout sélectionner** coche tous les jobs que vous pouvez supprimer, et ceux en pause que vous pouvez reprendre ou interrompre, sur toutes les pages, et **Effacer la sélection** les décoche ;
 * **Supprimer** (avec le nombre de jobs cochés) supprime ensemble les jobs cochés dans la première colonne ;
 * **Reprendre** et **Interrompre**, depuis la 7.10.0, agissent sur les jobs en pause parmi ceux qui sont cochés ;
 * **Colonnes** affiche ou masque les colonnes **ID**, **Formulaire**, **Type de job**, **Heure de début**, **Heure de fin**, **Durée**, **Statut** et **Lancé par** ; la durée d'un job en cours augmente en direct ;

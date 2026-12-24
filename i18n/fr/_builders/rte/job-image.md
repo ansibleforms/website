@@ -3,7 +3,7 @@ layout: default
 title: "Une image par job"
 parent: "Environnements d'exécution"
 nav_order: 4
-translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
+translated_from: 02c60d7317cd54ed549831cb9646320aefd0e195
 ---
 
 # Une image par job
@@ -24,6 +24,8 @@ Pour les administrateurs : depuis la 7.9.0, le [runner](runner/) exécute chaque
 ## L'image des jobs
 
 Un job tourne dans l'image que nomme `RTE_IMAGE`, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` par défaut, sauf si son formulaire en nomme une autre. L'image apporte python et ansible-core, ainsi que les collections et les bibliothèques qu'utilisent les playbooks. Le runner lui-même n'apporte ni l'un ni l'autre : c'est un petit binaire, sans Node.js ni Python. Une autre des [images publiées](images.html), ou l'une des vôtres avec python et ansible-core, convient aussi : construisez-la comme le montre [Construire votre propre image](images.html#build-your-own-rte), ou dans le [concepteur](designer.html).
+
+Un runner ne télécharge une image que si son hôte ne l'a pas : une image reconstruite sous le même tag n'est donc pas téléchargée de nouveau. Faites-en un `docker pull` sur l'hôte du runner, ou construisez-la sous un nouveau tag. Sur Kubernetes, il en va de même pour chaque nœud, sauf pour le tag `latest`, qui est toujours téléchargé.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Rollen in der App bearbeiten"
 parent: "Rollen"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # Rollen in der App bearbeiten
@@ -40,7 +40,7 @@ Die Rollen werden unter **Einstellungen > Zugriff > Rollen** bearbeitet, und ein
 
 ## Wer sie ändern darf
 
-Ein Benutzer mit Zugriff auf die Einstellungen ändert die Rollen, aber nur ein Admin ändert, wer Admin ist, über die Rolle `admin` oder eine Rolle mit der Option `admin`, oder nimmt den Admins eine Option weg. Kein Speichern darf dem speichernden Admin die Admin-Rechte, die Anmeldung (`allowLogin`) oder die Einstellungen (`showSettings`) nehmen. Ein Speichern wird abgelehnt, solange jemand die [Designer-Sperre](../../designer/lock.html) hält.
+Ein Benutzer mit der Rollenoption `showSettings` ändert die Rollen; mit `showAccessSettings` allein, ab 7.13.0, sind sie schreibgeschützt. Nur ein Admin ändert, wer Admin ist, über die Rolle `admin` oder eine Rolle mit der Option `admin`, oder nimmt den Admins eine Option weg. Kein Speichern darf dem speichernden Admin die Admin-Rechte, die Anmeldung (`allowLogin`) oder die Einstellungen (`showSettings`) nehmen. Ein Speichern wird abgelehnt, solange jemand die [Designer-Sperre](../../designer/lock.html) hält.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Typen von Anmeldedaten"
 parent: "Anmeldedaten"
 nav_order: 1
-translated_from: def92a613735b575592179286e45fc6063289f55
+translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
 ---
 
 # Typen von Anmeldedaten
@@ -47,7 +47,7 @@ Der Typ sagt, wofür Anmeldedaten sind. Er bestimmt, welche Felder der Dialog ab
 
 Datenbank-Anmeldedaten können vom Typ MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB sein. Ab 7.5.0 wählt sie eine Datenbank unter [Verbindungen > Datenbanken](../databases.html), und das Upgrade auf 7.5.0 legt für jeden Eintrag eine Datenbank mit demselben Namen an.
 
-In der API und im [Config-Seed](../seed/) heißen die Typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, und ab 7.9.0 `registry` und `signing_key`, und ab 7.13.0 `tracing`. Das Upgrade von 6 gibt allen Anmeldedaten den Typ `userpass`, oder `database` für Datenbank-Anmeldedaten: Ein Formular verwendet sie wie in 6. Ändern Sie ihn auf SSH für eine Anmeldung, mit der sich das Playbook eines Workflow-Knotens verbindet, oder auf API für eine REST-API.
+In der API und im [Config-Seed](../seed/) heißen die Typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, und ab 7.9.0 `registry` und `signing_key`, und ab 7.13.0 `tracing`. Das Upgrade von 6 gibt allen Anmeldedaten den Typ `userpass`, oder `database` für Datenbank-Anmeldedaten: Ein Formular verwendet sie wie in 6. Anmeldedaten behalten den Typ, mit dem sie angelegt wurden: Für eine Anmeldung, mit der sich das Playbook eines Workflow-Knotens verbindet, oder für eine REST-API legen Sie neue Anmeldedaten vom Typ SSH oder API an.
 
 ---
 
@@ -67,7 +67,7 @@ Ab 7.6.0 fragt der Schritt **Anmeldung** dieser Typen zuerst, wie sich die Anmel
 
 Anmeldedaten behalten nur, was ihre Auswahl braucht: SSH-Anmeldedaten halten nie Passwort und Schlüssel zugleich, das andere wird beim Speichern entfernt. Mit **In einen Schlüssel schreiben** im Schritt **Speicher** gibt es nur die Auswahlen mit Passwort, nicht **Privater Schlüssel**, **Keine Anmeldung** oder **Zertifikat**.
 
-Die anderen Typen melden sich auf eine Weise an. Anmeldedaten vom Typ Benutzer und Passwort oder API haben nach dem Passwort den Schalter **Host und Port hinzufügen**, siehe [Host und Port einer Anmeldung](#host-and-port-of-a-login). Der Dialog nennt das LDAP-Bind-Passwort **Passwort**, das Token des AnsibleForms-Runners **Token** und den Typ einer Datenbank **Engine**.
+Die anderen Typen melden sich auf eine Weise an. Anmeldedaten vom Typ Benutzer und Passwort oder API haben nach dem Passwort den Schalter **Host und Port hinzufügen**, siehe [Host und Port einer Anmeldung](#host-and-port-of-a-login). Der Dialog nennt das LDAP-Bind-Passwort **Passwort des Bind-Benutzers**, das Token eines AnsibleForms-Runners oder eines Trace-Collectors **Token** und den Typ einer Datenbank **Engine**.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Delegar les teves aprovacions"
 parent: "Aprovacions"
 nav_order: 2
-translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
+translated_from: d0d7990c4217b9e8c59d9414565dba717b41ff6a
 ---
 
 # Delegar les teves aprovacions
@@ -35,7 +35,7 @@ Del primer a l'últim dia, tots dos inclosos, en la zona horària de l'app (**Co
 - Comptes una vegada en el quòrum de l'etapa, voti qui voti per tu.
 - Els vots de la tasca diuen qui ha votat i per qui: `approved by john, for ldap/maria`.
 - A través d'un grup o un rol diuen també quin: `approved by john (ldap/DBAs), for ldap/maria`.
-- El teu delegat mai vota per tu en una tasca que vas llançar tu, tret que l'aprovació defineixi `allowSelf`.
+- El teu delegat mai aprova per tu una tasca que vas llançar tu, tret que l'aprovació defineixi `allowSelf`, però la pot rebutjar.
 - El teu delegat no pot passar a un altre el que li vas delegar, i una delegació no té efecte mentre qualsevol dels dos estigui bloquejat.
 - La campana i **Tasques > Esperant aprovació** mostren al teu delegat les tasques que t'esperen. Un missatge continua anant només a les adreces i els canals que indica el formulari, així que avisa el teu delegat, o fes servir un canal compartit.
 - El teu delegat també pot votar des de Slack: allà el vot compta en nom teu igual que a l'aplicació.
@@ -70,3 +70,4 @@ Després **Inici** i **Fi**, el primer i l'últim dia, i un **Comentari** opcion
 - **Eliminar delegació**, al menú d'una fila, n'acaba una.
 - Una delegació guardada en un repositori o al config seed mostra un cadenat al seu lloc, i es canvia allà.
 - Una delegació que ha acabat ja no es llista.
+- Amb l'[opció de rol](../../repositories/role-options.html) `allowApprovalDelegation` desactivada no pots delegar, i les delegacions que ja havies fet deixen de comptar.

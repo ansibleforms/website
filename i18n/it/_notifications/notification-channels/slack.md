@@ -5,7 +5,7 @@ parent: "Canali"
 nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: bfe1e7a09fb89a8eabaa7c04bcea1c40e961a4b7
+translated_from: 8d2f2ee8ce1f454f4a39fa11bc06d3116e03c9e8
 ---
 
 # Slack
@@ -148,3 +148,5 @@ controller_notifications:
     token_credential: slack-bot
     app_token_credential: slack-app
 ```
+
+Un canale con un'app Slack chiama `https://slack.com/api`. Per un altro Slack, come GovSlack, imposta su di esso `api_url` sull'indirizzo della sua Web API: non ha un campo nell'app.

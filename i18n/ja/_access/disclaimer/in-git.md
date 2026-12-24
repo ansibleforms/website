@@ -3,7 +3,7 @@ layout: default
 title: "git での管理"
 parent: "免責事項"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # git での管理
@@ -52,7 +52,7 @@ controller_disclaimer:
 | フィールド | 意味 |
 |---|---|
 | `version` | 版の番号。1 から始まります。必須 |
-| `title`, `text`, `checkbox_label` | ダイアログに表示される内容 |
+| `title`, `text`, `checkbox_label` | ダイアログに表示される内容。タイトルとラベルは最大 200 文字、本文は最大 20000 文字 |
 | `enabled` | ユーザーがこの版に同意するかどうか。最大一つの版 |
 | `ask_again` | タイトル、本文、ラベルを変更したときに `true` にすると、同意済みの全員に再同意を求めます |
 

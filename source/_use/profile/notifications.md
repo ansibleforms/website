@@ -39,8 +39,8 @@ Each event has a choice of its own, and is **Off**, for your jobs, or for anyone
 
 | Event | When | Choices | At first |
 |---|---|---|---|
-| **Jobs end** | A job ends, however it ended | **My jobs**, **Anyone's jobs** | **My jobs** |
-| **Jobs fail** | A job fails, is aborted or rejected, or ends with a warning | **My jobs**, **Anyone's jobs** | **Off** |
+| **Jobs end** | A job that no schedule or **Run later** launched ends, however it ended | **My jobs**, **Anyone's jobs** | **My jobs** |
+| **Jobs fail** | A job, a scheduled one too, fails, is aborted, rejected or abandoned, or ends with a warning | **My jobs**, **Anyone's jobs** | **Off** |
 | **Scheduled jobs start** | A schedule or **Run later** launches a job | **My schedules**, **Anyone's schedules** | **Off** |
 | **Scheduled jobs end** | A job that a schedule or **Run later** launched ends | **My schedules**, **Anyone's schedules** | **Off** |
 | **Jobs waiting for approval** | A job stops for an approval | **Mine to approve**, **Anyone's** | **Mine to approve** |

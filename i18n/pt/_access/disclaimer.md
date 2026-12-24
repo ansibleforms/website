@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /disclaimer/general.html
 permalink: /disclaimer.html
-translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
+translated_from: e29360765b7817d93acb2a390364ad265990e848
 ---
 
 # Aviso legal
@@ -18,7 +18,7 @@ Condições que cada utilizador aceita uma vez antes de usar a aplicação, regi
 
 ---
 
-Para administradores: peça a todos os utilizadores que aceitem condições de utilização, em **Definições > Acesso > Aviso legal**, com a opção de função `showSettings`.
+Para administradores: peça a todos os utilizadores que aceitem condições de utilização, em **Definições > Acesso > Aviso legal**, com a opção de função `showSettings` ou, a partir da 7.13.0, `showAccessSettings`.
 
 ---
 

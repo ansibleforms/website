@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 3e88afc52252131b75521b0e2920b7b87ad690ac
+translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 ---
 
 # Magatzems de secrets
@@ -108,6 +108,10 @@ Sense fila de credencial, un secret de base de dades necessita com a mínim un `
 ```
 
 Sense `db_type`, el secret és una credencial normal (usuari, contrasenya i qualsevol altra clau), i una consulta sobre ell suposa `mysql`.
+
+### Qui en pot llegir un en línia
+
+Un usuari que no té cap [rol](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) que inclogui `secretStores` o `credentials` pot llegir tots els magatzems. `secretStores` ho limita als magatzems indicats. Quan els rols inclouen `credentials` però cap `secretStores`, la referència sencera, com ara `vault:secret/myapp/prod`, ha de coincidir amb una de les expressions de `credentials`.
 
 ### Noms de les claus
 

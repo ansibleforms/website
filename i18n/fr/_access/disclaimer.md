@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /disclaimer/general.html
 permalink: /disclaimer.html
-translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
+translated_from: e29360765b7817d93acb2a390364ad265990e848
 ---
 
 # Avertissement
@@ -18,7 +18,7 @@ Des conditions que chaque utilisateur accepte une fois avant d'utiliser l'applic
 
 ---
 
-Pour les administrateurs : demandez à chaque utilisateur d'accepter des conditions d'utilisation, dans **Paramètres > Accès > Avertissement**, avec l'option de rôle `showSettings`.
+Pour les administrateurs : demandez à chaque utilisateur d'accepter des conditions d'utilisation, dans **Paramètres > Accès > Avertissement**, avec l'option de rôle `showSettings` ou, depuis la 7.13.0, `showAccessSettings`.
 
 ---
 

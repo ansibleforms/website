@@ -2,7 +2,7 @@
 layout: default
 title: "Topologia"
 nav_order: 3
-translated_from: 85cc3a83b0dcca59edbc839dab8af85219276037
+translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
 ---
 
 # Topologia
@@ -18,7 +18,7 @@ Węzły kontrolera, runnery i buildery oraz sposób połączenia każdego z nich
 
 ## Graf
 
-Węzły kontrolera są po lewej, buildery po prawej, a runnery pod nimi. Linia do każdego jest ciągła, gdy jest połączony, i przerywana, gdy nie jest. Graf można przeciągać, powiększać i otworzyć na pełnym ekranie. Odświeża się co 10 sekund, a **Odśwież** ponownie odpytuje każdy runner.
+Węzły kontrolera są po lewej, buildery po prawej, a runnery pod nimi. Linia do każdego jest ciągła, gdy jest połączony, i przerywana, gdy nie jest. Graf można przeciągać, powiększać i otworzyć na pełnym ekranie. Odświeża się co 10 sekund, a **Odśwież** ponownie odpytuje każdy runner. Pole wyszukiwania zostawia runnery i buildery, których karta zawiera tekst, na przykład nazwę lub stan.
 
 ---
 
@@ -29,6 +29,7 @@ Kliknięcie karty pokazuje, co o niej wiadomo:
 * Jej stan i powód, gdy nie ma połączenia
 * Jej wersja, oznaczona, gdy jest starsza niż wersja kontrolera
 * Zadania, które teraz wykonuje
+* **Włączony** dla runnera lub buildera, który włącza go lub wyłącza od razu; zadeklarowany w [config seedzie](../seed/) zmienia się tam
 * **Testuj połączenie** i przycisk do jej strony, dla użytkownika, który może tę stronę otworzyć
 
 Runner lub builder oczekujący na zatwierdzenie jest tam zatwierdzany lub odrzucany przez użytkownika, który może to zrobić.

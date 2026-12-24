@@ -3,7 +3,7 @@ layout: default
 title: "Typy poświadczeń"
 parent: "Poświadczenia"
 nav_order: 1
-translated_from: def92a613735b575592179286e45fc6063289f55
+translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
 ---
 
 # Typy poświadczeń
@@ -47,7 +47,7 @@ Typ mówi, do czego służy poświadczenie. Decyduje, o które pola pyta okno i 
 
 Poświadczenie bazy danych może być typu MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB. Od wersji 7.5.0 wybiera je baza danych z [Połączenia > Bazy danych](../databases.html), a aktualizacja do 7.5.0 tworzy jedną bazę danych dla każdego z nich, o tej samej nazwie.
 
-W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0 `registry` i `signing_key`, a od 7.13.0 `tracing`. Aktualizacja z wersji 6 nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Zmień go na SSH dla logowania, którym łączy się playbook węzła workflow, albo na API dla API REST.
+W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0 `registry` i `signing_key`, a od 7.13.0 `tracing`. Aktualizacja z wersji 6 nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Poświadczenie zachowuje typ, z którym zostało utworzone: dla logowania, którym łączy się playbook węzła workflow, albo dla API REST utwórz nowe poświadczenie typu SSH lub API.
 
 ---
 
@@ -67,7 +67,7 @@ Od wersji 7.6.0 krok **Logowanie** tych typów najpierw pyta, jak poświadczenie
 
 Poświadczenie zachowuje tylko to, czego wymaga jego wybór: poświadczenie SSH nigdy nie ma jednocześnie hasła i klucza, drugie jest usuwane przy zapisie. Przy **Zapisz w kluczu** w kroku **Magazyn** oferowane są tylko wybory z hasłem, bez **Klucz prywatny**, **Bez logowania** i **Certyfikat**.
 
-Pozostałe typy logują się w jeden sposób. Poświadczenie typu Użytkownik i hasło lub API ma po haśle przełącznik **Dodaj host i port**, zobacz [Host i port logowania](#host-and-port-of-a-login). Okno nazywa hasło bind LDAP **Hasło**, token runnera AnsibleForms **Token**, a typ bazy danych **Silnik**.
+Pozostałe typy logują się w jeden sposób. Poświadczenie typu Użytkownik i hasło lub API ma po haśle przełącznik **Dodaj host i port**, zobacz [Host i port logowania](#host-and-port-of-a-login). Okno nazywa hasło bind LDAP **Hasło użytkownika powiązania**, token runnera AnsibleForms lub kolektora śladów **Token**, a typ bazy danych **Silnik**.
 
 ---
 

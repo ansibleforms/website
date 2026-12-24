@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: 5a2e63122113be7f2f85d893db3169b7c2efd404
+translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
 ---
 
 # Configuratie in git
@@ -78,8 +78,13 @@ Een repository die voor een type wordt gebruikt, blijft in beide richtingen geli
 
 | Richting | Wat er gebeurt |
 |---|---|
-| Van git naar de app | Na elke pull, clone of reset van de repository, en bij het starten van de server, worden de bestanden ingelezen: een nieuwe naam maakt een object, een gewijzigd item wijzigt het, een verwijderd item verwijdert het |
+| Van git naar de app | Na elke pull, clone of reset van de repository, en bij het starten van de server, worden de bestanden ingelezen: een nieuwe naam maakt een object, een gewijzigd item wijzigt het, een verwijderd item verwijdert het. Na een reset wordt een object zonder item in plaats daarvan in de app gehouden, losgekoppeld van de repository |
 | Van de app naar git | Opslaan in de app schrijft terug in het bestand van het item: alleen de gewijzigde velden, met behoud van de commentaren, andere sleutels en andere items van het bestand. Een nieuw object komt aan het einde van het eerste bestand met de sleutel van het type, anders in een nieuw bestand in de root met de naam van het type (`credentials.yaml`, `delegations.yaml`); verwijderen haalt zijn item weg. Het wacht op de **Push** van de repository |
+
+Wat een item weglaat, of bewust verwijdert, volgt twee regels, de rollen, categorieën en uitvoeringsomgevingen daargelaten:
+
+- **Een sleutel die is verwijderd** uit een item van een lijst krijgt weer de waarde die een nieuw object krijgt; alleen een geheim blijft bewaard. Bij een type dat één map is, zoals `controller_defaults:`, blijft wat het bestand weglaat zoals de app het heeft.
+- **`state: absent`** in een item van een lijst verwijdert het object ervan, net als het verwijderen van het item, ook na een reset. De config seed accepteert het niet.
 
 Sommige items worden niet toegepast zoals ze zijn, en de pull-uitvoer meldt dat:
 

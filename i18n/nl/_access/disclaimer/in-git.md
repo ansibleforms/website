@@ -3,7 +3,7 @@ layout: default
 title: "In git"
 parent: "Disclaimer"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # In git
@@ -52,7 +52,7 @@ Een versie wordt gevonden op haar nummer, dus wijzig nooit het nummer van een ve
 | Veld | Betekenis |
 |---|---|
 | `version` | Het nummer, vanaf 1. Verplicht |
-| `title`, `text`, `checkbox_label` | Wat het dialoogvenster toont |
+| `title`, `text`, `checkbox_label` | Wat het dialoogvenster toont: een titel en een label van hooguit 200 tekens, een tekst van hooguit 20000 |
 | `enabled` | Of gebruikers deze versie accepteren; hoogstens één versie |
 | `ask_again` | Met een gewijzigde titel, tekst of label vraagt `true` iedereen die haar accepteerde opnieuw |
 

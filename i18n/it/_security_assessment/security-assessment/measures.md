@@ -2,7 +2,7 @@
 layout: default
 title: "Misure di sicurezza"
 nav_order: 3
-translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
+translated_from: 2c56c99793b821f4d262f1030ac392d6909437df
 ---
 
 # Misure di sicurezza
@@ -29,7 +29,7 @@ Le componenti e cosa contiene ciascuna:
 | Componente | Cosa fa | Cosa contiene |
 |---|---|---|
 | Applicazione | L'interfaccia web, la REST API, lo scheduler | Nessun dato proprio: è tutto nel database |
-| MySQL o MariaDB | Il database dell'applicazione | Utenti, gruppi, credenziali (cifrate), job con le loro extravars e il loro output, il registro di audit |
+| MySQL o MariaDB | Il database dell'applicazione | Utenti, gruppi, credenziali (cifrate), job con le loro extravars (i campi password cifrati) e il loro output, il registro di audit |
 | Runner AnsibleForms | Esegue ogni playbook in un container proprio, dall'immagine di un ambiente di esecuzione | I file dei job che esegue, i segreti di un job solo mentre quel job gira, e il socket o l'accesso API del motore dei container |
 | Builder AnsibleForms | Facoltativo: costruisce le immagini degli ambienti di esecuzione e ne fa il push nel tuo registro | Il login del registro e la chiave di firma di una build, solo mentre questa gira |
 | Cartella persistente | La configurazione, i moduli, i playbook e i file caricati | I file usati dai moduli e dai playbook |
@@ -40,7 +40,7 @@ Vedi [Come funziona](../how-it-works.html) per il quadro completo, e [Il confine
 
 ## Accesso
 
-Ogni pagina e chiamata API che legge o modifica dati richiede un utente autenticato. I pochi endpoint aperti senza autenticazione servono l'accesso stesso, i controlli di salute, la versione, il nome e il logo dell'istanza, la documentazione delle API, e la configurazione del database al primo avvio, che [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` chiude:
+Ogni pagina e chiamata API che legge o modifica dati richiede un utente autenticato. I pochi endpoint aperti senza autenticazione servono l'accesso stesso, i controlli di salute, la versione, l'aspetto dell'istanza (nome, logo, icona, etichette, annunci e valori predefiniti), la documentazione delle API, e la configurazione del database al primo avvio, che [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` chiude. Le metriche e gli endpoint propri dei runner controllano invece un proprio token:
 
 | Metodo | Come funziona |
 |---|---|
@@ -73,10 +73,11 @@ Password, token e chiavi vengono cifrati prima di essere scritti nel database:
 * Ogni segreto salvato, credenziali, la password di bind LDAP, i token dei runner, i client secret del single sign-on, gli indirizzi dei webhook e le chiavi API, viene cifrato con AES-256 e un vettore di inizializzazione casuale per ogni valore, con l'[`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) che imposti tu.
 * Nessuna chiamata API o pagina delle impostazioni mostra un segreto salvato, e i backup omettono i segreti principali.
 * I segreti possono restare nel tuo vault: [HashiCorp Vault e CyberArk](../secret-stores/) vengono letti quando un job ne ha bisogno.
+* Dalla 7.13.0 i campi password del modulo di un job vengono cifrati con AES-256-GCM anche nel job salvato, con una chiave derivata da `ENCRYPTION_SECRET`.
 * I segreti di un job arrivano al runner sigillati con AES-256-GCM, con una chiave derivata dal suo token.
 * Le extravars il cui nome sembra quello di un segreto vengono mascherate nella vista del job, e i campi password lo sono sempre, vedi [Dati dei job](../security/hardening.html#job-data). Anche i segreti delle credenziali che un job usa vengono mascherati nel suo output.
 
-Il resto del database, i job, le loro extravars e il loro output, viene salvato così com'è: proteggilo con la cifratura a riposo e il controllo degli accessi del database stesso, vedi [Il database](../security/hardening.html#the-database).
+Il resto del database, comprese le altre extravars dei job e il loro output, viene salvato così com'è: proteggilo con la cifratura a riposo e il controllo degli accessi del database stesso, vedi [Il database](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms si connette solo a ciò che configura un amministratore:
 | Server Git | Quando è configurato un repository |
 | Server di posta, Slack, Teams, Telegram, webhook | Quando è configurato un canale di notifica |
 | HashiCorp Vault, CyberArk | Quando è configurato un archivio di segreti |
+| Collettori di tracce OpenTelemetry, dalla 7.13.0 | Quando ne è configurato uno, in [Tracciamento](../production/tracing.html) o nell'ambiente |
 | Un fornitore di modelli (Anthropic, OpenAI e altri) | Solo con l'[assistente chat](../chat/) attivo, che per impostazione predefinita è disattivato |
 | Host, API e database nominati nei moduli | Quando le espressioni di un modulo, le sue query o un playbook li chiamano |
 | Server syslog | Quando è configurato l'inoltro dell'audit o dei log |

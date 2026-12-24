@@ -2,7 +2,7 @@
 layout: default
 title: "Comment ça marche"
 nav_order: 2
-translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
+translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
 ---
 
 # Comment ça marche
@@ -23,7 +23,7 @@ Le contrôleur est un serveur Node.js qui sert l'application web et une API REST
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architecture d'AnsibleForms</title>
-<desc id="afd-desc">Le navigateur et un client MCP optionnel communiquent avec le contrôleur. Le contrôleur stocke ses données dans MySQL et dans le dossier persistant, et se connecte aux sources de données, aux coffres de secrets, aux dépôts git, aux fournisseurs de connexion, aux canaux de notification, aux serveurs syslog et à un fournisseur de modèles optionnel. Il confie chaque job à un runner : un playbook à l'un d'un ou plusieurs runners AnsibleForms, chacun via un WebSocket, qui exécutent ansible-playbook dans un conteneur par job et renvoient la sortie, le conteneur depuis l'image d'un environnement d'exécution, et un modèle ou un job à AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Un builder AnsibleForms optionnel, à qui le contrôleur confie ses constructions, construit les images des environnements d'exécution.</desc>
+<desc id="afd-desc">Le navigateur et un client MCP optionnel communiquent avec le contrôleur. Le contrôleur stocke ses données dans MySQL et dans le dossier persistant, et se connecte aux sources de données, aux coffres de secrets, aux dépôts git, aux fournisseurs de connexion, aux canaux de notification, aux serveurs syslog, aux collecteurs de traces et à un fournisseur de modèles optionnel. Il confie chaque job à un runner : un playbook à l'un d'un ou plusieurs runners AnsibleForms, chacun via un WebSocket, qui exécutent ansible-playbook dans un conteneur par job et renvoient la sortie, le conteneur depuis l'image d'un environnement d'exécution, et un modèle ou un job à AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Un builder AnsibleForms optionnel, à qui le contrôleur confie ses constructions, construit les images des environnements d'exécution.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ Le contrôleur est un serveur Node.js qui sert l'application web et une API REST
 <text class="afd-t" x="655" y="217" text-anchor="middle">Canaux de notification</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">mail, Slack, Teams, webhooks</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Serveurs syslog</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">journaux du serveur et d'audit</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, collecteurs</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">journal, audit et traces</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Fournisseur de modèles</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">optionnel, assistant de chat</text>
@@ -155,6 +155,7 @@ Chaque composant du schéma a son propre rôle :
 | **Fournisseurs de connexion** | Connectent les utilisateurs : [LDAP, Entra ID et OIDC](authentication/), en plus des utilisateurs locaux |
 | **Canaux de notification** | Transportent les [notifications](notifications/jobs.html) et les demandes d'approbation : [mail, Slack, Microsoft Teams, Telegram ou un webhook](notification-channels.html) |
 | **Serveurs syslog** | Reçoivent le journal du serveur et le journal d'audit au fur et à mesure de leur écriture, voir [Syslog](production/logs.html#syslog) |
+| **Collecteurs de traces** | Optionnels, depuis la 7.13.0 : reçoivent une trace OpenTelemetry de chaque job, voir [Traçage](production/tracing.html) |
 | **Client MCP, chat** | Optionnels, tous deux désactivés par défaut : le [serveur MCP](mcp/) et l'[assistant de chat](chat/), qui a besoin d'un fournisseur de modèles |
 
 Par défaut, un seul conteneur fait tourner le contrôleur, avec l'application web et le travail en arrière-plan, à côté d'un runner AnsibleForms. Pour plusieurs nœuds d'application derrière un répartiteur de charge et un worker qui s'occupe du travail en arrière-plan, voir [Mise à l'échelle](production/scaling.html), et pour davantage de runners [Plusieurs runners](rte/several.html).
@@ -184,7 +185,7 @@ Un lancement passe par les mêmes étapes, qu'il vienne du navigateur ou de l'[A
 5. **Approbation** : un formulaire avec un point d'[`approval`](forms/approval.html) attend qu'un approbateur accepte le job
 6. **Identifiants** : pour un playbook, le contrôleur (jamais le runner) lit les identifiants du formulaire dans la base de données ou dans un [coffre de secrets](secret-stores/)
 7. **Exécution** : le job part vers son runner, celui que le formulaire nomme avec `runner:` ou celui par défaut de son type. Pour un playbook, le contrôleur envoie le job à son runner AnsibleForms via le WebSocket du runner, avec ses identifiants scellés pour lui, et le runner exécute `ansible-playbook` dans un nouveau conteneur (voir [Comment s'exécute un job](run/)), et AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins exécute un modèle ou un job. Un [workflow](workflows/) exécute ses nœuds, chacun comme un job à part sur son propre runner
-8. **Suivi** : le contrôleur enregistre la sortie dans la base de données au fur et à mesure qu'elle arrive, envoyée par le runner via son socket pour un playbook, ou lue depuis les autres runners. La page du formulaire relit le job toutes les deux secondes, et la page Jobs le suit en direct à mesure que le contrôleur annonce chaque changement
+8. **Suivi** : le contrôleur enregistre la sortie dans la base de données au fur et à mesure qu'elle arrive, envoyée par le runner via son socket pour un playbook, ou lue depuis les autres runners. Depuis la 7.12.0, avec [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) activé (il est désactivé par défaut), AWX, AAP et Ascender envoient chaque changement par leur websocket au lieu d'être interrogés régulièrement. La page du formulaire relit le job toutes les deux secondes, et la page Jobs le suit en direct à mesure que le contrôleur annonce chaque changement
 9. **Fin** : le job reçoit son statut final, et ses [`notifications`](notifications/jobs.html) partent par mail et vers ses [canaux de notification](notification-channels.html) quand le formulaire les demande
 
 ---
@@ -221,7 +222,7 @@ C'est la base de données MySQL `AnsibleForms`, créée au premier démarrage sa
 | **Planifications** | Les [planifications](jobs/schedules.html), avec leur dernière exécution et leur statut | Oui, sans la dernière exécution ni le statut |
 | **Utilisateurs et groupes** | Les [utilisateurs et groupes](users-and-groups.html) locaux, leurs mots de passe hachés, et les utilisateurs LDAP et SSO tels qu'ils ont été vus la dernière fois | Oui, sans leurs mots de passe ; d'un utilisateur LDAP ou SSO, seulement la description et une connexion bloquée |
 | **Identifiants** | Les [identifiants](credentials.html), leurs secrets chiffrés avec [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Oui, sans leurs secrets |
-| **Connexions** | Les runners, coffres de secrets, bases de données, registres, dépôts, canaux de notification et serveurs syslog | Oui, sans leurs secrets |
+| **Connexions** | Les runners, coffres de secrets, bases de données, registres, dépôts, canaux de notification, serveurs syslog et collecteurs de traces | Oui, sans leurs secrets |
 | **Connexions des utilisateurs** | Les paramètres [LDAP et SSO](authentication/) | Oui, sans leurs secrets |
 | **Apparence** | Les paramètres d'[apparence](appearance.html), les étiquettes et les annonces | Oui |
 | **Avertissement** | Les versions de l'[avertissement](disclaimer.html), et qui les a acceptées | Oui, les versions |

@@ -40,7 +40,7 @@ JavaScript expressions are evaluated either on the **server side** (default) or 
 
 Because expressions are evaluated with the JavaScript `eval` function, code injection is a potential concern:
 
-- **Server-side expressions** pass a sanitizer first: every call must be a `fn.` or `fnc.` function, and `;`, template literals, `process.env` and the ways out of `eval` (`import`, `require`, `constructor`, ...) are refused. From 7.0.0 the browser sends only the values: the server takes the expression itself from the form.
+- **Server-side expressions** pass a sanitizer first: every call must be a `fn.` or `fnc.` function, or a method on its result, and `;`, template literals, assignments, `new`, `process.env` and the ways out of `eval` (`import`, `require`, `constructor`, ...) are refused. From 7.0.0 the browser sends only the values: the server takes the expression itself from the form.
 - **Client-side expressions** are evaluated in the browser sandbox and can be considered safe.
 
 How strict the sanitizer is depends on [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):

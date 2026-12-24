@@ -3,7 +3,7 @@ layout: default
 title: "Instellingen"
 parent: "AnsibleForms-runner"
 nav_order: 2
-translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
+translated_from: 87210c374add844c2550d3474bb1d9a0bda82437
 ---
 
 # De instellingen van de runner
@@ -50,7 +50,7 @@ Deze bepalen waar en hoe zijn jobs draaien.
 | `RTE_DRAIN_SECONDS` | Standaard `25`. Aangenomen omdat de runnerpagina het instelt, en ongebruikt: de container van een job loopt door een herstart heen door |
 | `RTE_IMAGE` | Het image dat de container van elke job draait, met python en ansible-core erin (standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` of `kubernetes`: wat de containers van de jobs draait (standaard `kubernetes` in een pod, anders `docker`) |
-| `RTE_ENGINE_SOCKET` | De socket van de engine (standaard `DOCKER_HOST` of `CONTAINER_HOST`, anders `/var/run/docker.sock` of `/run/podman/podman.sock`) |
+| `RTE_ENGINE_SOCKET` | De unix-socket van de engine (standaard `DOCKER_HOST` of `CONTAINER_HOST` als dat een `unix://`-adres is, elk ander wordt genegeerd, anders `/var/run/docker.sock` of `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | De images die een job mag noemen, patronen gescheiden door komma's, `*` voor elke tekst (leeg: elk image dat de controller stuurt; zie [Een image per job](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Mappen of bestanden die de container van elke job krijgt, `source:container[:ro\|rw]` gescheiden door komma's, alleen-lezen tenzij `rw`. De bron is het eigen pad van de runner: zie [Hostmappen in de jobs](docker.html#host-folders-in-the-jobs), en op Kubernetes [De volumes van de runner in de jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PROCESS_MAX_BUFFER` | De maximale uitvoer van een job die hij per stream verstuurt, in bytes, standaard `52428800` (50 MB) |
@@ -58,7 +58,7 @@ Deze bepalen waar en hoe zijn jobs draaien.
 | `PYTHONPATH` | Ingesteld op de runner bereikt het ook elke job: voor python-bibliotheken die met `RTE_JOB_MOUNTS` gekoppeld zijn |
 | `TZ` | De tijdzone, die ook elke job bereikt |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` en `RTE_DRAIN_SECONDS` kunnen ook op de runnerpagina ingesteld worden, op het tabblad Instellingen, zoals voor de Node-runner: een waarde daar wint van de variabele (zie [Het tabblad Instellingen](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` en `RTE_DRAIN_SECONDS` kunnen ook op de runnerpagina ingesteld worden, op het tabblad Instellingen, zoals voor de Node-runner: een waarde daar wint van de variabele (zie [Het tabblad Instellingen](../../runners/runner-page.html#the-settings-tab)). Een variabele buiten [hun grenzen](../../runners/runner-page.html#the-settings-tab), of die geen geheel getal is, wordt niet gebruikt: de standaardwaarde wel, met een waarschuwing in het log.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ oceny"
 nav_order: 7
-translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
+translated_from: f587cb89ebabc6a1dfd15425d2f714ef436ee5a6
 ---
 
 # FAQ oceny
@@ -37,7 +37,7 @@ Co jest szyfrowane i jakimi kluczami:
 | Pytanie | Odpowiedź |
 |---|---|
 | Czy dane są szyfrowane w trakcie przesyłania? | Przez [HTTPS](../security/https.html), obsługiwany przez aplikację lub twój reverse proxy, oraz `wss://` między aplikacją a jej runnerami. |
-| Czy dane są szyfrowane w spoczynku? | Każdy przechowywany sekret jest szyfrowany przez aplikację algorytmem AES-256. Zadania i ich wyniki są przechowywane bez zmian: użyj szyfrowania w spoczynku samej bazy danych. Zobacz [Przechowywane sekrety](measures.html#stored-secrets). |
+| Czy dane są szyfrowane w spoczynku? | Każdy przechowywany sekret jest szyfrowany przez aplikację algorytmem AES-256, a od wersji 7.13.0 także pola haseł formularza zadania. Reszta zadania i jego wynik są przechowywane bez zmian: użyj szyfrowania w spoczynku samej bazy danych. Zobacz [Przechowywane sekrety](measures.html#stored-secrets). |
 | Kto ma klucze? | Ty: [`ENCRYPTION_SECRET`](../security/secrets.html) ustawiasz sam, jest trzymany poza kopiami zapasowymi i można go rotować. |
 | Czy sekrety mogą zostać w naszym vaulcie? | Tak: [HashiCorp Vault i CyberArk](../secret-stores/) są odczytywane wtedy, gdy zadanie ich potrzebuje. |
 
@@ -66,7 +66,7 @@ Jak problemy są znajdowane, naprawiane i ogłaszane:
 | Czy znaleziono podatności? | Tak. Każda opublikowana jest wymieniona w [Biuletynach bezpieczeństwa](advisories.html), z wersją, która ją naprawiła. |
 | Jak zgłosić podatność? | Prywatnie, przez GitHub: zobacz [Zgłaszanie podatności](reporting.html). |
 | Jak sprawdzany jest kod? | Analiza statyczna CodeQL i dependency review przy każdym pull requeście, testy automatyczne i aktualizacje Dependabot. Zobacz [Bezpieczne wytwarzanie](development.html). |
-| Które wersje otrzymują poprawki bezpieczeństwa? | 7.x. Zobacz [Wspierane wersje](development.html#supported-versions). |
+| Które wersje otrzymują poprawki bezpieczeństwa? | Najnowsze wydanie 7. Zobacz [Wspierane wersje](development.html#supported-versions). |
 | Jak dowiedzieć się o nowym biuletynie? | Obserwuj alerty bezpieczeństwa repozytorium na GitHubie. Zobacz [Powiadomienia o nowych biuletynach](advisories.html#being-told-of-new-advisories). |
 | Czy przeprowadzono testy penetracyjne? | Nie opublikowano raportu z testów penetracyjnych przeprowadzonych przez stronę trzecią. Kod jest publiczny, więc twój zespół lub tester może go ocenić, a ustalenia zgłasza się jak wyżej. |
 

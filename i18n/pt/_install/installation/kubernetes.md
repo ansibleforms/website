@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Instalação"
 nav_order: 4
-translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
+translated_from: 1e7c9f627b643b39ea438296a41fe36320f37c76
 ---
 
 # Kubernetes
@@ -288,6 +288,19 @@ ingress:
     enabled: true
 ```
 
+Com o ingress-nginx podem ser precisas mais duas anotações. Recusa um pedido acima de 1 MB, e portanto um carregamento de ficheiro maior, a não ser que `proxy-body-size` permita mais. O chart também define `rewrite-target: /`, o que quebra um subcaminho: com `ingress.path` e [`BASE_URL`](../customization/server.html#env_BASE_URL) definidos com um, como `/ansibleforms`, remova-a com `null`:
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+Com o ingress e um serviço `ClusterIP`, o chart define [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, para o único controlador de ingress que está à frente. Com outro proxy antes dele, defina o seu próprio valor em `applications.server.env`.
+
 O [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) do chart trata do TLS por trás de um ingress, incluindo a definição de backend de que o HTTPS no servidor precisa.
 
 </div>
@@ -411,6 +424,9 @@ O [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansiblef
 
 * **A sua própria base de dados** : defina `mysql.enabled: false` e aponte o AnsibleForms para um servidor MySQL existente
 * **Formulários a partir de ConfigMaps** : forneça os ficheiros de formulário e o `custom.js` através de ConfigMaps. `forms.configMap`, para `config.yaml`, está obsoleto a partir da 7.11.0 e é removido na 8.0: guarde as funções, as categorias e as constantes num repositório
+* **Páginas de definições só de leitura** : o chart define [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, por isso as variáveis de ambiente alteram-se nos valores, em `applications.server.env`
+* **Políticas de rede** : `networkPolicy.enabled` só deixa o servidor chegar ao MySQL do chart, e `networkPolicy.server` limita quem chega ao servidor. Ambas estão desligadas por predefinição, e precisam de um plugin de rede que as faça cumprir
+* **Reinícios após uma alteração** : `rollOnChange.enabled`, ligado por predefinição, reinicia os pods quando uma atualização altera o Secret do chart ou o `my.cnf` do MySQL; `rollOnChange.external` faz o mesmo para um Secret ou ConfigMaps de formulários seus
 * **HTTPS por trás de um ingress**, recursos, colocação nos nós e registos privados
 * **O runner ao lado da aplicação** : o seu token, um ambiente de execução próprio, ou nenhum
 

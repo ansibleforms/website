@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # Formulaires et jobs
@@ -40,6 +40,10 @@ La page d'authentification des utilisateurs, avec la prise en charge de l'authen
 Le tableau de bord principal affiche tous les formulaires disponibles, rangés par catégorie.
 
 ![Tableau de bord](../assets/screenshots/dashboard.jpg)
+
+La loupe dans l'en-tête, `/` ou `Ctrl+K` (`Cmd+K` sur un Mac) ouvre une recherche dans les formulaires et les pages que vous pouvez ouvrir : les touches fléchées parcourent les résultats et `Enter` en ouvre un.
+
+Après une mise à niveau, un onglet déjà ouvert affiche *Une version plus récente d'AnsibleForms est disponible.* sous l'en-tête. **Recharger** charge la nouvelle version ; rien ne se recharge tout seul : enregistrez donc d'abord ce que vous avez saisi dans un formulaire.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Wersje"
 parent: "Zastrzeżenie"
 nav_order: 2
-translated_from: e1005be5280055be5157552984ddfeb270d12560
+translated_from: 66d7c98c1172f84b9672c6ce1d9c295b3d5338e7
 ---
 
 # Wersje
@@ -44,9 +44,9 @@ Kliknięcie wiersza albo **Edytuj** w menu wiersza otwiera [stronę wersji](#a-v
 
 | Pole | Znaczenie |
 |---|---|
-| **Tytuł** | Tytuł okna, np. Warunki korzystania |
+| **Tytuł** | Tytuł okna, np. Warunki korzystania, najwyżej 200 znaków |
 | **Tekst** | Na co zgadzają się użytkownicy, najwyżej 20000 znaków. Zwykły tekst: podziały wierszy są zachowane |
-| **Pole wyboru** | Co użytkownicy zaznaczają, zanim mogą zaakceptować, na początku "Przeczytałem i akceptuję te warunki." |
+| **Pole wyboru** | Co użytkownicy zaznaczają, zanim mogą zaakceptować, na początku "Przeczytałem i akceptuję te warunki.", najwyżej 200 znaków |
 
 Wszystkie trzy są wymagane. Wersja włączona do tej pory pozostaje tą, którą akceptują użytkownicy, więc nowy tekst można przygotować z wyprzedzeniem.
 

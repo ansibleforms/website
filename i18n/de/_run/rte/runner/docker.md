@@ -3,7 +3,7 @@ layout: default
 title: "Docker und Podman"
 parent: "AnsibleForms-Runner"
 nav_order: 3
-translated_from: 96fd7247e40270c8f0cc9201346d0a7668b37cab
+translated_from: 3cd05c461383f074e4575c82d91b1d093266f622
 ---
 
 # Der Runner auf Docker und Podman
@@ -43,7 +43,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Das Volume auf `/app/dist/persistent` enthält seinen Spool und seinen Datei-Cache: Behalten Sie es, damit ein neu gestarteter Runner dort weiterliest, wo er aufgehört hat. Behalten Sie auch den Hostnamen: Der Runner findet die Container seiner Jobs darüber, daher lässt ein neuer Container mit einem anderen Namen die laufenden Jobs zurück, und sie enden als verwaist. Einen ausgehenden Runner muss nichts erreichen: Veröffentlichen Sie keinen Port.
+Das Volume auf `/app/dist/persistent` enthält seinen Spool und seinen Datei-Cache: Behalten Sie es, damit ein neu gestarteter Runner dort weiterliest, wo er aufgehört hat. Behalten Sie auch den Hostnamen: Der Runner findet die Container seiner Jobs darüber, daher lässt ein neuer Container mit einem anderen Namen die laufenden Jobs zurück, und sie enden als verwaist, oder pausiert, wenn sie [Checkpoints](../../jobs/pausing.html#resuming-after-a-runner-restart) haben. Einen ausgehenden Runner muss nichts erreichen: Veröffentlichen Sie keinen Port.
+
+Die Container der Jobs laufen im Standardnetzwerk der Engine, nicht in dem des Runners: Ein Playbook erreicht die anderen Dienste eines Compose-Projekts nicht über ihre Namen.
 
 ---
 

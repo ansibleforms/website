@@ -115,7 +115,7 @@ fn.fnRestAdvanced(
   'https://resturl/api/',
   '',
   {'a_custom_http_header':'your_value','Authorization':'basic base64(my_rest_credential)'},
-  '.records[].name',
+  '[.records[] | {name:.name}]',
   {name:{ignoreCase:true,direction:'desc'}},
   false,
   false

@@ -62,9 +62,9 @@ Every form has every constant, named as a field is named, in a [placeholder](../
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-A placeholder reaches into a constant as it reaches into an expression field: `$(VCENTER)` gives the whole map, `$(VCENTER.fqdn)` one of its values, `$(DATACENTERS[0])` the first of a list. A value of the form's `varsFiles` is named the same way, so keep their names apart from the constants'.
+A placeholder reaches into a constant as it reaches into an expression field: `$(VCENTER)` gives the whole map (as a whole expression, only with `runLocal: true`), `$(VCENTER.fqdn)` one of its values, `$(DATACENTERS[0])` the first of a list. A value of the form's `varsFiles` is named the same way, so keep their names apart from the constants'.
 
-A constant is not an extravar by itself: the playbook gets the form's fields, not its constants. To pass one, give it to a field, as the `local_out` field `vcenter` above does (see [Local expressions](../expressions/local.html)). A relaunch and a stored job never keep a constant, and read the one of the moment.
+A constant is not an extravar by itself: the playbook gets the form's fields, not its constants. To pass one, give it to a field, as the `local_out` field `vcenter` above does (see [Local expressions](../expressions/local.html)). A stored job never keeps a constant, and reads the one of the moment. So does a relaunch with changes, or under launch validation `enforce`; any other relaunch [as it ran](../launch-validation/relaunching.html#two-kinds-of-relaunch) sends the values of the first run again.
 
 ---
 
@@ -74,7 +74,7 @@ The Designer's **Constants** section edits the constants, with the `allowFormDes
 
 | Tab | What it shows |
 |---|---|
-| **Visual** | The constants as an outline: **Add constant**, **Add subkey**, a key put under the key above or taken out from under its key |
+| **Visual** | The constants as an outline: **Add constant**, a key moved up or down, put under the key above or taken out from under its key. **Add subkey** is in the toolbar's **Edit constants** |
 | **YAML** | The file as it is, its comments kept, its top key `controller_constants:` only |
 | **Preview** | Each constant with its reference, `$(NAME)`, to copy, and the forms that use it |
 

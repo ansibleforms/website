@@ -3,7 +3,7 @@ layout: default
 title: "Delegare le tue approvazioni"
 parent: "Approvazioni"
 nav_order: 2
-translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
+translated_from: d0d7990c4217b9e8c59d9414565dba717b41ff6a
 ---
 
 # Delegare le tue approvazioni
@@ -35,7 +35,7 @@ Dal primo all'ultimo giorno, entrambi inclusi, nel fuso orario dell'app (**Impos
 - Conti una volta nel quorum della fase, chiunque voti per te.
 - I voti del job dicono chi ha votato e per chi: `approved by john, for ldap/maria`.
 - Tramite un gruppo o un ruolo dicono anche quale: `approved by john (ldap/DBAs), for ldap/maria`.
-- Il tuo delegato non vota mai per te su un job che hai avviato tu, a meno che l'approvazione non imposti `allowSelf`.
+- Il tuo delegato non approva mai per te un job che hai avviato tu, a meno che l'approvazione non imposti `allowSelf`, ma può rifiutarlo.
 - Il tuo delegato non può passare ad altri ciò che gli hai delegato, e una delega non ha effetto finché uno di voi è bloccato.
 - La campanella e **Job > In attesa di approvazione** mostrano al tuo delegato i job che ti attendono. Un messaggio va comunque solo agli indirizzi e ai canali che il modulo nomina, quindi avvisa il tuo delegato, o usa un canale condiviso.
 - Il tuo delegato può votare anche da Slack: lì il voto conta per te come nell'app.
@@ -70,3 +70,4 @@ Poi **Inizio** e **Fine**, il primo e l'ultimo giorno, e un **Commento** facolta
 - **Rimuovi delega**, nel menu di una riga, ne termina una.
 - Una delega conservata in un repository o nel config seed mostra invece un lucchetto, e si modifica lì.
 - Una delega terminata non viene più elencata.
+- Con l'[opzione di ruolo](../../repositories/role-options.html) `allowApprovalDelegation` disattivata non puoi delegare, e le deleghe che hai già creato non contano più.

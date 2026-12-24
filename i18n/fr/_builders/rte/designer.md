@@ -3,7 +3,7 @@ layout: default
 title: "Dans le concepteur"
 parent: "Environnements d'exécution"
 nav_order: 2
-translated_from: 93e399aefa33edc46ef10f9aecff933c6eaf03e8
+translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 ---
 
 # Les environnements d'exécution dans le concepteur
@@ -81,7 +81,7 @@ Avant la 7.10.0, la clé était `runner_rte:`, et elle est toujours lue : le con
 | `python` | Le python de l'image, de 3.11 à 3.15 ; 3.15 si omis |
 | `ansible_core` | Une release d'ansible-core (`2.22`) ou une version (`2.22.0`) qui tourne sur ce python ; la plus récente qui le fait si omis |
 | `ansible_collections` | Les collections, chacune avec son `name` (namespace.name), une `version` facultative, la dernière si omise, et une `source` facultative, le serveur Galaxy d'où elle vient. Ce dont chaque collection a besoin elle-même, son `requirements.txt` et son `bindep.txt` (ou son `meta/execution-environment.yml`), est installé avec elle, comme le fait ansible-builder |
-| `python_packages` | Des paquets python, comme les lignes d'un `requirements.txt` |
+| `python_packages` | Des paquets python, comme les lignes d'un `requirements.txt` ; une ligne qui commence par `-`, une option comme `-r` ou `--index-url`, est refusée |
 | `os_packages` | Des paquets Debian 13 (trixie) |
 | `registry` | `name` : un registre de [Connexions > Registres](../registries.html), qui contient son adresse, sa vérification TLS et son login ; `path` : le chemin de l'image dans celui-ci, son nom si omis ; `tag` : `app`, la version de l'app (`7.9.0`), pour qu'une reconstruction suive chaque mise à jour, ou un tag à vous |
 | `sbom` | Pousse une nomenclature logicielle (SBOM) avec l'image ; activé si omis, `false` pour ne pas en pousser |

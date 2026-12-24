@@ -2,7 +2,7 @@
 layout: default
 title: "Rastreio"
 nav_order: 9
-translated_from: 0f7710090579ac30f3e9ebbeca41d4597e2eaa8d
+translated_from: c18c941ce6be724fe7e2bc07d9f7f0f259c0ceb0
 ---
 
 # Rastreio
@@ -99,6 +99,8 @@ tracing:
 
 ## O que é enviado
 
-Um rastreio contém o id, o formulário, o tipo, o estado e o runner do job, e os nomes das suas tarefas. Nunca contém o utilizador, os valores dos campos, as credenciais, os hosts nem a saída: no nome de uma tarefa, os hosts e os valores do job com 3 ou mais caracteres são substituídos por `***`.
+Um rastreio contém o id, o formulário, o tipo, o estado e o runner do job, o seu agendamento e se correu em modo de verificação, o método, a rota e o estado do pedido que o lançou, e os nomes das suas tarefas. Nunca contém o utilizador, os valores dos campos, as credenciais, os hosts nem a saída: no nome de uma tarefa, os hosts e os valores do job com 3 ou mais caracteres são substituídos por `***`. Um nome inteiro passa a `***` quando tem 500 caracteres ou mais, ou quando o job tem mais de 5000 valores e hosts a ocultar.
+
+Um playbook longo mostra só as suas primeiras tarefas: os primeiros 1000 eventos, contando em conjunto os seus plays, tarefas e falhas.
 
 Um pedido de lançamento com um cabeçalho `traceparent` torna o job parte do rastreio de quem o chamou: um pipeline que lança um formulário mostra-o no seu próprio rastreio.

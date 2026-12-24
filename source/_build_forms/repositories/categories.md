@@ -83,7 +83,7 @@ The Designer's **Categories** section edits the categories, with the `allowFormD
 
 | Tab | What it shows |
 |---|---|
-| **Visual** | The categories as a table: **Add category**, **Add subcategory**, move up or down, nest under the category above or move out of its parent |
+| **Visual** | The categories as a table: **Add category**, move up or down, nest under the category above or move out of its parent. **Add subcategory** is in the toolbar's **Edit categories** |
 | **YAML** | The file as it is, its comments kept, its top key `controller_categories:` only |
 | **Preview** | The Forms page's menu, built from them |
 

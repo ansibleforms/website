@@ -5,7 +5,7 @@ parent: "Fichiers de formulaire"
 nav_order: 3
 redirect_from:
   - /config/constants.html
-translated_from: 555d7384632ae126f9b65af03feadf590834a207
+translated_from: 8fd8db19654800dd11e73ed66ca364f927b2d479
 ---
 
 # Constantes
@@ -63,9 +63,9 @@ Chaque formulaire a toutes les constantes, nommées comme on nomme un champ, dan
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Un espace réservé entre dans une constante comme il entre dans un champ expression : `$(VCENTER)` donne toute la map, `$(VCENTER.fqdn)` l'une de ses valeurs, `$(DATACENTERS[0])` le premier élément d'une liste. Une valeur des `varsFiles` du formulaire se nomme de la même façon : gardez donc leurs noms distincts de ceux des constantes.
+Un espace réservé entre dans une constante comme il entre dans un champ expression : `$(VCENTER)` donne toute la map (comme expression entière, seulement avec `runLocal: true`), `$(VCENTER.fqdn)` l'une de ses valeurs, `$(DATACENTERS[0])` le premier élément d'une liste. Une valeur des `varsFiles` du formulaire se nomme de la même façon : gardez donc leurs noms distincts de ceux des constantes.
 
-Une constante n'est pas une extravar en soi : le playbook reçoit les champs du formulaire, pas ses constantes. Pour en transmettre une, donnez-la à un champ, comme le fait plus haut le champ `local_out` `vcenter` (voir [Expressions locales](../expressions/local.html)). Une relance et un job enregistré ne gardent jamais une constante, et lisent celle du moment.
+Une constante n'est pas une extravar en soi : le playbook reçoit les champs du formulaire, pas ses constantes. Pour en transmettre une, donnez-la à un champ, comme le fait plus haut le champ `local_out` `vcenter` (voir [Expressions locales](../expressions/local.html)). Un job enregistré ne garde jamais une constante, et lit celle du moment. Il en va de même pour une relance avec changements, ou sous la validation au lancement `enforce` ; toute autre relance, [à l'identique](../launch-validation/relaunching.html#two-kinds-of-relaunch), envoie de nouveau les valeurs de la première exécution.
 
 ---
 
@@ -75,7 +75,7 @@ La section **Constantes** du concepteur modifie les constantes, avec l'[option d
 
 | Onglet | Ce qu'il montre |
 |---|---|
-| **Visuel** | Les constantes sous forme d'arborescence : **Ajouter une constante**, **Ajouter une sous-clé**, une clé placée sous la clé du dessus ou sortie de sous sa clé |
+| **Visuel** | Les constantes sous forme d'arborescence : **Ajouter une constante**, une clé montée ou descendue, placée sous la clé du dessus ou sortie de sous sa clé. **Ajouter une sous-clé** se trouve dans **Modifier les constantes** de la barre d'outils |
 | **YAML** | Le fichier tel qu'il est, ses commentaires gardés, avec sa seule clé de premier niveau `controller_constants:` |
 | **Aperçu** | Chaque constante avec sa référence, `$(NAME)`, à copier, et les formulaires qui l'utilisent |
 

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: f5259bdaecfbd2e440b8cfa9f6cfb289a17992ea
+translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
 ---
 
 # Tasques
@@ -64,7 +64,7 @@ El recompte d'una entrada de **Present** es torna taronja mentre té alguna tasc
 A sobre de la taula, a la línia del títol:
 
 * el **quadre de cerca** conserva les tasques les columnes visibles de les quals contenen el text (sense distingir majúscules i minúscules), o un dels passos de les quals el té com a id o destinació;
-* **Selecciona'ls tots** marca totes les tasques que pots suprimir, a totes les pàgines, i **Esborra la selecció** les desmarca;
+* **Selecciona'ls tots** marca totes les tasques que pots suprimir, i les que estan en pausa i pots reprendre o avortar, a totes les pàgines, i **Esborra la selecció** les desmarca;
 * **Suprimeix** (amb el nombre de tasques marcades) suprimeix juntes les tasques marcades a la primera columna;
 * **Reprèn** i **Avorta**, des de la 7.10.0, actuen sobre les tasques en pausa d'entre les marcades;
 * **Columnes** mostra o amaga les columnes **ID**, **Formulari**, **Tipus de tasca**, **Hora d'inici**, **Hora de finalització**, **Durada**, **Estat** i **Llançat per**; la durada d'una tasca en execució va augmentant;

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
+translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 ---
 
 # Credencials
@@ -50,6 +50,7 @@ Des de la 7.3.0, una credencial de la qual depèn una connexió o un inici de se
 | Tipus de connexió: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` i `cyberark` | Un runner o un magatzem de secrets en pren l'adreça i el secret |
 | Tipus d'inici de sessió: `oidc`, `entraid` i `ldap` | Un proveïdor SSO o un directori LDAP hi inicia la sessió dels usuaris |
 | `registry`, des de la 7.9.0 | Un [registre](registries.html) li envia: qui la nomena tria on va l'inici de sessió |
+| `tracing`, des de la 7.13.0 | Un [col·lector de traces](production/tracing.html) la rep a la seva adreça, com un registre |
 | `signing_key`, des de la 7.9.0 | Un builder signa amb ella les imatges dels entorns d'execució, com a equip |
 | Qualsevol credencial que nomeni un runner | El runner hi inicia sessió, i un canvi del mateix runner també necessita un admin |
 | La credencial PVWA d'un [magatzem CyberArk](secret-stores/cyberark.html#writing-credentials), des de la 7.6.0 | Cada escriptura a aquest vault passa per ella |

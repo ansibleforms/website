@@ -45,6 +45,9 @@ Open the form and fill in its fields. A field may depend on another one: a list 
 - **Search**, above the fields, highlights the fields whose name has the text you type; **Enter** goes to the next one.
 - **Load from store**, above the fields when your role has it, fills the form with values you [stored](jobs/stored-jobs.html) before.
 - **Show extravars**, when your role has it, previews what the job will receive.
+- **A link with values**: `/form/<name>?field=value` opens the form with that field filled in, in place of its default. Join several with `&`, and repeat a field that takes several values: `?env=dev&env=test`.
+- **The warnings panel**: an orange triangle above the fields shows that the form has a problem, such as a query that fails or a reference to an unknown field; click it to read them.
+- **The debug buttons**, with the [role option](repositories/role-options.html) `showDebugButtons`: the magnifying glass above the fields shows the hidden fields, the one beside a field its expression, and the eye its raw value.
 
 ---
 

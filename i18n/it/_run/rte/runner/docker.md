@@ -3,7 +3,7 @@ layout: default
 title: "Docker e Podman"
 parent: "Runner AnsibleForms"
 nav_order: 3
-translated_from: 96fd7247e40270c8f0cc9201346d0a7668b37cab
+translated_from: 3cd05c461383f074e4575c82d91b1d093266f622
 ---
 
 # Il runner su Docker e Podman
@@ -43,7 +43,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Il volume su `/app/dist/persistent` contiene il suo spool e la sua cache dei file: conservalo, così un runner riavviato riprende da dove si era fermato. Conserva anche il nome host: il runner ritrova con esso i container dei suoi job, quindi un nuovo container con un altro nome lascia indietro i job in esecuzione, che terminano come abandoned. Nulla deve raggiungere un runner in uscita: non pubblicare nessuna porta.
+Il volume su `/app/dist/persistent` contiene il suo spool e la sua cache dei file: conservalo, così un runner riavviato riprende da dove si era fermato. Conserva anche il nome host: il runner ritrova con esso i container dei suoi job, quindi un nuovo container con un altro nome lascia indietro i job in esecuzione, che terminano come abandoned, o in pausa se hanno dei [checkpoint](../../jobs/pausing.html#resuming-after-a-runner-restart). Nulla deve raggiungere un runner in uscita: non pubblicare nessuna porta.
+
+I container dei job girano sulla rete predefinita del motore, non su quella del runner: un playbook non raggiunge gli altri servizi di un progetto Compose con i loro nomi.
 
 ---
 

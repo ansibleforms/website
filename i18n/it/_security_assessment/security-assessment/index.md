@@ -5,7 +5,7 @@ nav_order: 1
 permalink: /security-assessment/
 redirect_from:
   - /security/
-translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
+translated_from: c4ed422927867bd75bfba5813a6ef21e4008845c
 ---
 
 # Valutazione della sicurezza
@@ -23,7 +23,7 @@ AnsibleForms esegue playbook e ne custodisce le credenziali, quindi fa parte del
 * È **self-hosted**: gira sulla tua infrastruttura, conserva i suoi dati nel tuo database, e non invia nulla a chi lo sviluppa.
 * È **open source** (GPL-3.0): il codice, le sue pipeline e ogni advisory sono pubblici.
 * Ogni segreto salvato è **cifrato**, ogni modifica **registrata nell'audit**, e i **ruoli** vengono controllati a ogni richiesta.
-* Le vulnerabilità vengono **segnalate in privato**, corrette in ogni release supportata, e **pubblicate**.
+* Le vulnerabilità vengono **segnalate in privato**, corrette nella release più recente, e **pubblicate**.
 
 ---
 

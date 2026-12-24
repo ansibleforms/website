@@ -2,7 +2,7 @@
 layout: default
 title: "Estat"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Estat
@@ -43,6 +43,8 @@ Cada comprovació és verda (correcta), ambre (requereix atenció) o vermella (u
 | Emmagatzematge de tasques | La mida de les taules de tasques, ambre per sobre d'1 GB quan no hi ha cap retenció de tasques definida |
 | Carpetes amb permís d'escriptura | Es pot escriure a totes les carpetes configurades |
 | Espai en disc | El disc que conté les còpies de seguretat, ambre a partir d'un 85% d'ús i vermell a partir d'un 95% |
+
+Des de la 7.13.0 no es comprova un repositori, un magatzem de secrets ni un runner desactivat: els detalls de la seva fila l'anomenen.
 
 ---
 

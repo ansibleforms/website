@@ -3,7 +3,7 @@ layout: default
 title: "Speichern und laden"
 parent: "Gespeicherte Jobs"
 nav_order: 1
-translated_from: 58c5817381de39fe62259b9f2d44f098e41dc0fc
+translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
 ---
 
 # Speichern und laden
@@ -18,15 +18,15 @@ Für alle, deren Rolle `allowStoredJobs` hat: die Werte eines Formulars speicher
 
 Gespeicherte Jobs bewahren die Werte eines Formulars auf, damit Sie sie wieder laden können, statt jedes Mal dieselben Felder auszufüllen.
 
-Zum Speichern füllen Sie das Formular aus, öffnen das Dropdown neben **Senden** und wählen **Speichern**. Geben Sie in **Formulardaten speichern** einen **Namen** und eine optionale **Beschreibung** ein, legen Sie unter **Entfernt** fest, wann er entfernt wird (siehe [Wann er entfernt wird](removal.html)), und speichern Sie. Passwort- und Konstantenfelder werden nie gespeichert. Der Dialog eines Unterformulars, etwa bei der Zeile einer Liste, hat sein eigenes **Aus Speicher laden** und **Im Speicher sichern** und bewahrt unfertige Werte auf, ohne sie zu validieren.
+Zum Speichern füllen Sie das Formular aus, öffnen das Dropdown neben **Senden** und wählen **Speichern**. Geben Sie in dem Bereich, der sich öffnet, betitelt **Speichern** mit dem Namen des Formulars, einen **Namen** und eine optionale **Beschreibung** ein, legen Sie unter **Entfernt** fest, wann er entfernt wird (siehe [Wann er entfernt wird](removal.html)), und klicken Sie auf **Speichern**. Passwort- und Konstantenfelder werden nie gespeichert. Der Dialog eines Unterformulars, etwa bei der Zeile einer Liste, hat sein eigenes **Aus Speicher laden** und **Im Speicher sichern** und bewahrt unfertige Werte auf, ohne sie zu validieren.
 
-Zum Laden wählen Sie oben im Formular **Aus Speicher laden**. **Gespeichertes Formular laden** listet Ihre gespeicherten Jobs für dieses Formular auf, mit ihrem Erstellungs- und Ablaufdatum; wählen Sie einen aus, um das Formular mit seinen Werten zu füllen. Es läuft nichts, bis Sie absenden.
+Zum Laden wählen Sie oben im Formular **Aus Speicher laden**. Der Bereich listet Ihre gespeicherten Jobs für dieses Formular auf, mit ihrem Erstellungs- und Ablaufdatum; wählen Sie einen aus, um das Formular mit seinen Werten zu füllen. Es läuft nichts, bis Sie absenden.
 
 Ab 7.5.0 lässt sich ein gespeicherter Job teilen. Er bleibt Ihrer: Die anderen können ihn laden, und nur Sie oder ein Benutzer mit `showSettings` können ihn ändern oder löschen. Beide Seiten brauchen eine Rollenoption:
 
 | Rollenoption | Was sie erlaubt |
 |---|---|
-| `allowStoredJobsShare` | **Mit anderen Benutzern teilen** einschalten, in **Formulardaten speichern** oder auf der Seite des gespeicherten Jobs |
+| `allowStoredJobsShare` | **Mit anderen Benutzern teilen** einschalten, beim Speichern oder auf der Seite des gespeicherten Jobs |
 | `allowStoredJobsViewAll` | Die geteilten Jobs anderer Benutzer unter **Aus Speicher laden** sehen, jeden mit dem Namen seines Besitzers |
 
 Standardmäßig haben sie nur Admins. Die anderen sehen einen gespeicherten Job nur bei einem Formular, das sie öffnen dürfen, und ohne seine Passwortwerte, und ein Formular mit `allowStoredJobSharing: false` schaltet das Teilen für seine gespeicherten Jobs aus.

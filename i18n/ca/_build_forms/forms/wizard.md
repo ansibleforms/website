@@ -3,7 +3,7 @@ layout: default
 title: "Assistent"
 parent: "Fitxers de formulari"
 nav_order: 4
-translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
+translated_from: d51975394b5cf2e375ba5054d091b6a9fa7fc98f
 ---
 
 # Assistent
@@ -26,7 +26,7 @@ Reparteix les dades d'un formulari en diverses pàgines amb Enrere i Següent
 
 Un **assistent** (wizard) converteix un sol formulari en una seqüència de pàgines. Cada pàgina es genera a partir d'un [`subform`](subform.html) i l'usuari hi navega amb els botons **Enrere** i **Següent**. La validació s'aplica pàgina per pàgina: **Següent** només avança quan el pas actual és vàlid. Un pas marcat com a `optional` també té un botó **Omet**: un pas omès no envia cap valor.
 
-Al final de cada assistent s'hi afegeix automàticament una **pàgina de revisió** de només lectura. Mostra cada pas amb els valors recollits perquè l'usuari els pugui confirmar abans d'enviar. La pàgina de revisió **no** es declara en YAML; el seu títol surt de l'idioma actiu.
+Al final de cada assistent s'hi afegeix automàticament una **pàgina de revisió** de només lectura. Mostra l'estat de cada pas, completat, no completat, omès o no aplicable, perquè l'usuari els pugui comprovar abans d'enviar; no en mostra els valors. La pàgina de revisió **no** es declara en YAML; el seu títol surt de l'idioma actiu.
 
 En enviar, els **valors recollits de tots els passos es fusionen en un sol conjunt d'extravars** i s'envien al playbook, la plantilla o el workflow subjacent, exactament com si l'usuari hagués omplert un únic formulari gran.
 

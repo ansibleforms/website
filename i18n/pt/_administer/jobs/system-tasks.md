@@ -3,7 +3,7 @@ layout: default
 title: "Processos do sistema"
 parent: "Manutenção"
 nav_order: 1
-translated_from: 199e9a424d3c2e36a8b791569f760827389b178b
+translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
 ---
 
 # Processos do sistema
@@ -176,6 +176,7 @@ Antes da 7.8.0 o config seed era verificado a cada [`CONFIG_SEED_RELOAD_SECONDS`
 |---|---|
 | `60` | `* * * * *`, a cada minuto |
 | Um múltiplo de 60 até `3600` | A cada tantos minutos, como `*/5 * * * *` para `300` (`3600` lê-se como `0 * * * *`) |
+| `7200` a `86400`, um número de horas que divide um dia | A cada tantas horas, como `0 */6 * * *` para `21600` (`86400` lê-se como `0 0 * * *`) |
 | Um número abaixo de 60 que divide 60 | A cada tantos segundos |
 | `0` | A recarga fica desativada |
 | Qualquer outro número | O mais próximo destes, que o registo indica |

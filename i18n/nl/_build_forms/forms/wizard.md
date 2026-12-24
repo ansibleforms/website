@@ -3,7 +3,7 @@ layout: default
 title: "Wizard"
 parent: "Formulierbestanden"
 nav_order: 4
-translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
+translated_from: d51975394b5cf2e375ba5054d091b6a9fa7fc98f
 ---
 
 # Wizard
@@ -26,7 +26,7 @@ Verdeel de invoer van een formulier over pagina's met Terug en Volgende
 
 Een **wizard** maakt van één formulier een reeks pagina's. Elke pagina wordt opgebouwd uit een [`subform`](subform.html), en de gebruiker navigeert met de knoppen **Terug** en **Volgende**. Validatie wordt per pagina afgedwongen: **Volgende** gaat pas verder als de huidige stap geldig is. Een stap die als `optional` is gemarkeerd, heeft ook een knop **Overslaan**: een overgeslagen stap stuurt geen waarden.
 
-Aan het eind van elke wizard wordt automatisch een alleen-lezen **controlepagina** toegevoegd. Die toont elke stap met de verzamelde waarden, zodat de gebruiker ze kan bevestigen voordat hij verzendt. De controlepagina wordt **niet** in YAML gedeclareerd; de titel komt uit de actieve taal.
+Aan het eind van elke wizard wordt automatisch een alleen-lezen **controlepagina** toegevoegd. Die toont de status van elke stap, voltooid, niet voltooid, overgeslagen of niet van toepassing, zodat de gebruiker ze kan controleren voordat hij verzendt; de waarden toont hij niet. De controlepagina wordt **niet** in YAML gedeclareerd; de titel komt uit de actieve taal.
 
 Bij het verzenden worden **de verzamelde waarden van alle stappen samengevoegd tot één set extravars** en naar het onderliggende playbook, sjabloon of de onderliggende workflow gestuurd, precies alsof de gebruiker één groot formulier had ingevuld.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Impostazioni di un runner"
 parent: "Collegare un runner"
 nav_order: 3
-translated_from: b74585c0ec8da756791bf6741b16c4be0f06416d
+translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 ---
 
 # Impostazioni di un runner
@@ -31,6 +31,8 @@ La pagina di un runner mostra i suoi campi in schede, più ciò che gira su di e
 
 Ogni scheda ha il suo indirizzo, come `/settings/runners/<id>/rte` per Impostazioni, così un collegamento o un segnalibro la apre. Un runner senza quella scheda si apre su Dettagli.
 
+**Nome** è il nome con cui il runner accede, il suo `RTE_NAME`. Dopo averlo cambiato qui, imposta `RTE_NAME` sul nuovo nome dove gira il runner e riavvialo, altrimenti un runner con un `CONTROLLER_URL` chiede di unirsi come nuovo con il vecchio nome. Cambia anche il `runner:` dei moduli che lo nominano.
+
 **Tipo** e **Modalità** sono in sola lettura: un runner mantiene il suo tipo, e la sua modalità è quella con cui si è unito. **Versione** è la release di un runner AnsibleForms, un trattino finché non si connette; per un altro prodotto, la versione letta dal suo ultimo test di connessione.
 
 **Connessione** è un badge, **Connesso** o **Non connesso**. Al passaggio del puntatore, **Connesso** mostra il nodo del controller che detiene il suo socket, la versione del runner, e quanti dei suoi job sono in esecuzione. **Non connesso** significa che nessun nodo del controller detiene un socket verso di esso: verifica che il runner sia in esecuzione, il suo indirizzo o `CONTROLLER_URL`, e il suo token.
@@ -49,9 +51,9 @@ La scheda Impostazioni gestisce un runner AnsibleForms dal controller, senza mod
 
 | Impostazione | Equivale a | Cosa fa |
 |---|---|---|
-| Job simultanei max | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Quanti playbook esegue insieme, `10` per impostazione predefinita; `0` non imposta alcun limite |
-| Cache dei file | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Quanto dei file dei job inviati dal controller conserva, in MB, `1024` per impostazione predefinita; `0` non ne conserva nessuno |
-| Attesa allo stop | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Quanto un [runner Node](../rte/run.html) che si ferma attende i suoi playbook in esecuzione, `25` secondi per impostazione predefinita. Il runner AnsibleForms non la usa: i container dei suoi job proseguono mentre si riavvia |
+| Job simultanei max | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Quanti playbook esegue insieme, `10` per impostazione predefinita e al massimo `10000`; `0` non imposta alcun limite |
+| Cache dei file | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Quanto dei file dei job inviati dal controller conserva, in MB, `1024` per impostazione predefinita e al massimo `1048576`; `0` non ne conserva nessuno |
+| Attesa allo stop | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Quanto un [runner Node](../rte/run.html) che si ferma attende i suoi playbook in esecuzione, `25` secondi per impostazione predefinita e al massimo `86400`. Il runner AnsibleForms non la usa: i container dei suoi job proseguono mentre si riavvia |
 | File dei job | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **Trasferimento**: il controller invia i file di un job con il job. **Locale**: gira dalle proprie cartelle montate |
 
 **Quale valore vince.** Un valore nella pagina vince sulla stessa variabile impostata sul runner. Un campo lasciato vuoto usa la variabile propria del runner, altrimenti il valore predefinito. Sotto ogni campo la pagina dice quale: **Sostituisce RTE_MAX_JOBS impostata sul runner (3)**, o **Vuoto: il runner usa la propria RTE_MAX_JOBS, 3**; il segnaposto mostra il valore che rappresenta un campo vuoto.

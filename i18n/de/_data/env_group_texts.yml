@@ -11,7 +11,7 @@ retention:
   lead: "die Backup-Befehle, das Backup vor einem Upgrade und wie lange Backups, Jobs und Audit-Einträge aufbewahrt werden"
 features:
   title: "Funktionen"
-  lead: "der Designer, MCP, Chat, Start-Validierung, die Jobliste, Metriken, die AWX-API und das Protokollieren von Abfragen"
+  lead: "der Designer, MCP, Chat, Start-Validierung, die Jobliste, Metriken, Tracing, die AWX-API und das Protokollieren von Abfragen"
 configuration:
   title: "Konfiguration"
   lead: "der Config-Seed, wo die Konfiguration liegt, Git und ytt"

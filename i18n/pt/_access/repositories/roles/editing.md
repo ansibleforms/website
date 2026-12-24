@@ -3,7 +3,7 @@ layout: default
 title: "Editar funções na aplicação"
 parent: "Funções"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # Editar funções na aplicação
@@ -40,7 +40,7 @@ As funções editam-se em **Definições > Acesso > Funções**, e uma gravaçã
 
 ## Quem as pode alterar
 
-Um utilizador com acesso às definições altera as funções, mas só um administrador altera quem é administrador, através da função `admin` ou de uma função com a opção `admin`, ou tira uma opção aos administradores. Nenhuma gravação pode tirar a administração, o início de sessão (`allowLogin`) ou as definições (`showSettings`) ao administrador que a faz. Uma gravação é recusada enquanto alguém detém o [bloqueio do designer](../../designer/lock.html).
+Um utilizador com a opção de função `showSettings` altera as funções; só com `showAccessSettings`, a partir da 7.13.0, são só de leitura. Só um administrador altera quem é administrador, através da função `admin` ou de uma função com a opção `admin`, ou tira uma opção aos administradores. Nenhuma gravação pode tirar a administração, o início de sessão (`allowLogin`) ou as definições (`showSettings`) ao administrador que a faz. Uma gravação é recusada enquanto alguém detém o [bloqueio do designer](../../designer/lock.html).
 
 ---
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8e48cbdfd99737efce6489df13935121190c646a
+translated_from: 263d14a83b0008d610840048514439361942a046
 ---
 
 # Administración
@@ -33,7 +33,7 @@ El menú Configuración: el sistema, su apariencia, el acceso y las conexiones, 
 |---|---|
 | `showAppearanceSettings` | Las páginas de **Apariencia** |
 | `showAccessSettings` | Las páginas de **Acceso**, salvo **LDAP** y **SSO**, desde la 7.13.0; solo se puede cambiar lo que no tiene más permisos que el propio usuario |
-| `showConnectionsSettings` | Las páginas de **Conexiones**, salvo **Syslog**; los repositorios, los almacenes de secretos y las credenciales protegidas solo los puede cambiar un administrador |
+| `showConnectionsSettings` | Las páginas de **Conexiones**, salvo **Syslog** y **Trazas**; los repositorios, los almacenes de secretos y las credenciales protegidas solo los puede cambiar un administrador |
 
 Consulta [Roles](../repositories/role-options.html) para ver las opciones de rol.
 
@@ -47,11 +47,13 @@ Desde la 7.3.0, las listas de configuración y las páginas de cada registro com
 |---|---|
 | Cuadro de búsqueda | El primero de esa fila en todas las páginas de configuración y de registro. Una palabra filtra todas las pestañas a la vez: los campos, filas o líneas que coinciden se muestran bajo el nombre de su pestaña |
 | Tamaño de página | Una tabla muestra tantas filas como caben en la pantalla hasta que se elige un tamaño de página: 10, 20, 50 o 100 |
-| Columnas | Todas las columnas con nombre se pueden ordenar, y una celda vacía muestra `–` |
+| Columnas | Todas las columnas con nombre se pueden ordenar, y una celda vacía muestra `–`. Desde la 7.1.0, arrastra la línea a la derecha del encabezado de una columna para cambiar su ancho; un doble clic le devuelve el suyo |
+| Botón **Columnas** | Muestra u oculta columnas. **Guardar ajuste** conserva la elección con un nombre, en este navegador |
+| **Exportar CSV** | Guarda las filas marcadas, o todas las que deja la búsqueda cuando no hay ninguna marcada, con todas sus columnas |
 | Casillas | Las filas solo las tienen donde se puede hacer algo con las filas marcadas, y el menú de la fila (⋮) ofrece la misma acción |
 | Menú de la fila | Etiquetas cortas, como **Editar** y **Eliminar**. Una lista con una columna **Activado** la tiene en primer lugar, y ofrece **Activar** o **Desactivar** en el menú de cada fila, según corresponda |
 
-Las listas con una columna **Activado** son los proveedores de SSO, los directorios LDAP, los runners, las programaciones, los canales de notificación, los servidores syslog, los anuncios, las etiquetas y las versiones del aviso legal, y desde la 7.9.0 los repositorios, los registros, las credenciales, los almacenes de secretos, las bases de datos y los builders.
+Las listas con una columna **Activado** son los proveedores de SSO, los directorios LDAP, los runners, las programaciones, los canales de notificación, los servidores syslog, los anuncios, las etiquetas y las versiones del aviso legal, y desde la 7.9.0 los repositorios, los registros, las credenciales, los almacenes de secretos, las bases de datos y los builders, y desde la 7.13.0 los colectores de trazas.
 
 ---
 
@@ -61,7 +63,7 @@ La propia instancia: su configuración, su estado de salud y sus copias de segur
 
 | Página | Para qué sirve |
 |---|---|
-| **General** | Las variables de entorno, en pestañas de Servidor a Registro. Consulta [Variables de entorno](../customization/). |
+| **General** | Las variables de entorno del servidor, en pestañas de Servidor a Registro, salvo las que cambia otra página (**MCP**, **Asistente de chat**, las [tareas del sistema](../jobs/system-tasks.html)) o las que solo define el entorno, como `OTEL_*`. Consulta [Variables de entorno](../customization/). |
 | **Copias de seguridad** | Hacer, restaurar y eliminar copias de seguridad de la base de datos y las carpetas locales del Diseñador. Consulta [Copias de seguridad](../production/backups.html). |
 
 ![Configuración > General](../assets/screenshots/settings.jpg)

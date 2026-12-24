@@ -5,7 +5,7 @@ parent: "表单文件"
 nav_order: 3
 redirect_from:
   - /config/constants.html
-translated_from: 555d7384632ae126f9b65af03feadf590834a207
+translated_from: 8fd8db19654800dd11e73ed66ca364f927b2d479
 ---
 
 # 常量
@@ -63,9 +63,9 @@ controller_constants:
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-占位符深入常量的方式与深入表达式字段相同：`$(VCENTER)` 给出整个映射，`$(VCENTER.fqdn)` 给出其中一个值，`$(DATACENTERS[0])` 给出列表的第一项。表单 `varsFiles` 中的值也以同样方式引用，因此请让它们的名称与常量的名称区分开。
+占位符深入常量的方式与深入表达式字段相同：`$(VCENTER)` 给出整个映射（作为整个表达式时，仅限 `runLocal: true`），`$(VCENTER.fqdn)` 给出其中一个值，`$(DATACENTERS[0])` 给出列表的第一项。表单 `varsFiles` 中的值也以同样方式引用，因此请让它们的名称与常量的名称区分开。
 
-常量本身不是 extravar：playbook 获得的是表单的字段，而不是常量。要传递常量，请把它交给一个字段，如上面的 `local_out` 字段 `vcenter` 那样（参见 [本地表达式](../expressions/local.html)）。重新运行和保存的作业从不保留常量，而是读取当时的常量。
+常量本身不是 extravar：playbook 获得的是表单的字段，而不是常量。要传递常量，请把它交给一个字段，如上面的 `local_out` 字段 `vcenter` 那样（参见 [本地表达式](../expressions/local.html)）。保存的作业从不保留常量，而是读取当时的常量。带更改的重新运行，或运行验证为 `enforce` 时的重新运行也是如此；其他任何[按原样](../launch-validation/relaunching.html#two-kinds-of-relaunch)的重新运行都会再次发送首次运行时的值。
 
 ---
 
@@ -75,7 +75,7 @@ controller_constants:
 
 | 选项卡 | 显示的内容 |
 |---|---|
-| **可视化** | 以大纲显示常量：**添加常量**、**添加子键**，把键放到上方的键下，或从所属键中移出 |
+| **可视化** | 以大纲显示常量：**添加常量**，把键上移或下移、放到上方的键下，或从所属键中移出。**添加子键** 位于工具栏的 **编辑常量** 中 |
 | **YAML** | 文件的原样，保留其注释，顶层键只有 `controller_constants:` |
 | **预览** | 每个常量及其可复制的引用 `$(NAME)`，以及使用它的表单 |
 

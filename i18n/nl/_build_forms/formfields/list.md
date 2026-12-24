@@ -3,7 +3,7 @@ layout: default
 title: "List"
 parent: "Velden"
 nav_order: 9
-translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
+translated_from: ba2ee63cc065dd248522d43df4bad13bd3a02eaa
 ---
 
 # Veld List
@@ -14,7 +14,7 @@ Een tabel met rijen, elk bewerkt in een subformulier
 
 ---
 
-Een list-veld toont een tabel met rijen, die elk worden aangemaakt en bewerkt in een eigen paneel met een **subformulier** (een drilldownpatroon). Het vervangt het veld `table`, dat in 7.0.0 is verwijderd.
+Een list-veld toont een tabel met rijen, die elk worden aangemaakt en bewerkt in een eigen **subformulier**, dat vanaf 7.11.0 in een dialoogvenster opent. Het vervangt het veld `table`, dat in 7.0.0 is verwijderd.
 
 ---
 
@@ -22,7 +22,7 @@ Een list-veld toont een tabel met rijen, die elk worden aangemaakt en bewerkt in
 
 Het list-veld biedt de volgende mogelijkheden:
 
-- Elke rij wordt bewerkt in een subformulier dat de plaats van het formulier inneemt zolang het open is, met toegang tot elk veldtype, geneste lijsten inbegrepen.
+- Elke rij wordt bewerkt in een subformulier dat in een dialoogvenster boven het formulier opent, met toegang tot elk veldtype, geneste lijsten inbegrepen.
 - Het subformulier is een eigen formulier, van type `subform`, en kan worden **hergebruikt in meerdere list-velden** in verschillende formulieren (bijvoorbeeld één subformulier `Address` dat klanten, leveranciers, orders… delen).
 - Markeringseigenschappen (`insertMarker`, `updateMarker`, `deleteMarker`) ondersteunen idempotente playbookpatronen.
 - Met `allowDelete: false` zijn bestaande rijen beschermd; alleen rijen die in de huidige sessie zijn toegevoegd (met de `insertMarker`) kunnen worden verwijderd.

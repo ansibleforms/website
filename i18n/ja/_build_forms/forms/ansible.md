@@ -3,7 +3,7 @@ layout: default
 title: "Ansible"
 parent: "フォームの種類"
 nav_order: 1
-translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
+translated_from: b6731c91fbc44c6fe969016b805507dd0734294a
 ---
 
 # Ansible フォーム
@@ -64,7 +64,7 @@ fields: []
 
 各ジョブを専用のコンテナーで実行するランナー、つまり [AnsibleForms ランナー](../rte/runner/) が必要です。 [Node ランナー](../rte/run.html) はすべてのジョブを自身のイメージで実行するため、そこでイメージを指定したジョブはその旨を示して失敗し、デザイナーはフィールドの下に `Runner <name> runs every job in its own image: name a runner written in Go.` と警告します。ビルドされていない実行環境のように、ジョブが実行できるイメージではない名前を指定した場合も、ジョブは失敗します。
 
-指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#the-settings-tab) の設定タブで設定）で実行され、それもなければランナー自身の `RTE_IMAGE` で実行されます。ジョブのページには、実行したイメージが **イメージ** として表示されます。 `__executionEnvironment__` という名前のフィールドで起動時に指定でき、 [マルチステップフォーム](multistep.html) の ansible ステップはそれぞれ独自に指定できます。
+指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#the-settings-tab) の設定タブで設定）で実行され、それもなければランナー自身の `RTE_IMAGE` で実行されます。ジョブのページには、実行したイメージが **イメージ** として表示されます。 `__executionEnvironment__` という名前のフィールドで起動時に指定できます。 [マルチステップフォーム](multistep.html) のステップは `executionEnvironment` を受け付けません。
 
 ---
 

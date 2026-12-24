@@ -3,7 +3,7 @@ layout: default
 title: "Obiekty zarządzane"
 parent: "Config seed"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # Obiekty zarządzane
@@ -51,7 +51,7 @@ Poświadczenia mogą też używać [magazynu sekretów](../secret-stores) (`secr
 
 ## Obiekty zarządzane
 
-Obiekt sekcji listowych (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` i `labels`) lub sekcji jednowierszowej, który pochodzi z seeda, jest oznaczony jako **zarządzany**:
+Obiekt sekcji listowych (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` i `labels`) lub sekcji jednowierszowej, który pochodzi z seeda, jest oznaczony jako **zarządzany**:
 
 - Jest wymuszany przy **każdym** starcie, więc plik pozostaje źródłem prawdy.
 - Jest tylko do odczytu: API odpowiada **403**, interfejs wyłącza Edytuj i Usuń, a jego własna strona mówi, że pochodzi z pliku config seed i jest tylko do odczytu.
@@ -91,7 +91,7 @@ Usunięcie `CONFIG_SEED_PATH` wyłącza seed: następny start zwalnia każdy rek
 
 ## Ustawienia deklarowane przez seed
 
-Sekcje dodane od wersji 7.8.0, poza `registries`, seed przejmuje mniej ściśle niż obiekty zarządzane, na dwa sposoby.
+Sekcje dodane od wersji 7.8.0, poza `registries` i `tracing`, seed przejmuje mniej ściśle niż obiekty zarządzane, na dwa sposoby.
 
 | Sekcje | Jak seed je przejmuje |
 |---|---|

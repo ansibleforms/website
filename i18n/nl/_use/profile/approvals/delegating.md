@@ -3,7 +3,7 @@ layout: default
 title: "Je goedkeuringen delegeren"
 parent: "Goedkeuringen"
 nav_order: 2
-translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
+translated_from: d0d7990c4217b9e8c59d9414565dba717b41ff6a
 ---
 
 # Je goedkeuringen delegeren
@@ -35,7 +35,7 @@ Van de eerste tot de laatste dag, beide inbegrepen, in de tijdzone van de app (*
 - Je telt één keer mee in het quorum van de fase, wie er ook voor jou stemt.
 - De stemmen van de job zeggen wie stemde en voor wie: `approved by john, for ldap/maria`.
 - Via een groep of rol zeggen ze ook welke: `approved by john (ldap/DBAs), for ldap/maria`.
-- Je gedelegeerde stemt nooit voor jou op een job die je zelf startte, tenzij de goedkeuring `allowSelf` zet.
+- Je gedelegeerde keurt nooit namens jou een job goed die je zelf startte, tenzij de goedkeuring `allowSelf` zet, maar mag hem wel afwijzen.
 - Je gedelegeerde kan niet doorgeven wat jij delegeerde, en een delegatie doet niets zolang een van jullie geblokkeerd is.
 - De bel en **Jobs > Wacht op goedkeuring** tonen je gedelegeerde de jobs die op jou wachten. Een bericht gaat nog steeds alleen naar de adressen en kanalen die het formulier noemt, dus vertel het je gedelegeerde, of gebruik een gedeeld kanaal.
 - Je gedelegeerde kan ook vanuit Slack stemmen: de stem telt daar voor jou zoals in de app.
@@ -70,3 +70,4 @@ Dan **Begin** en **Einde**, de eerste en de laatste dag, en een optionele **Opme
 - **Delegatie verwijderen**, in het menu van een rij, beëindigt er een.
 - Een delegatie die in een repository of in de config seed staat, toont in plaats daarvan een slot en wordt daar gewijzigd.
 - Een delegatie die is afgelopen, staat niet meer in de lijst.
+- Met de [rolinstelling](../../repositories/role-options.html) `allowApprovalDelegation` uitgeschakeld kun je niet delegeren, en tellen de delegaties die je al hebt gemaakt niet meer.

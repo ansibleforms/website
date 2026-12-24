@@ -3,7 +3,7 @@ layout: default
 title: "Datetime"
 parent: "Felder"
 nav_order: 5
-translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
+translated_from: 60379eb388d25ddb93e4c3062d3f0d03365f8c9c
 ---
 
 # Datetime-Feld
@@ -104,6 +104,21 @@ Die für ein `datetime`-Feld verfügbaren Eigenschaften, nach Zweck gruppiert:
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Was es sendet
+
+Die Form der Extravar hängt vom `dateType` des Felds ab:
+
+| `dateType` | Die Extravar |
+|---|---|
+| `datetime` (Standard) | Ein Text, `2026-03-09T13:01:00`, ohne Zeitzone |
+| `date` | Ein Text, `2026-03-09` |
+| `year` | Ein Text, `2026` |
+| `month` | Ein Objekt, `{ month: 3, year: 2026 }`, wobei Januar 1 ist |
+| `time` | Ein Objekt, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Eine Liste mit zwei Zeitstempeln, dem ersten und dem letzten Tag der Woche |
 
 ---
 

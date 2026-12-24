@@ -3,7 +3,7 @@ layout: default
 title: "jq クエリ"
 parent: "式"
 nav_order: 7
-translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
+translated_from: 593475949e2149e9437ec5e2778a69a6693835d0
 ---
 
 # jq クエリ
@@ -33,6 +33,13 @@ fn.fnJq($(settings),'.mapping | keys')
 ```
 
 7.3.0 以降、jq フィルターは最大 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (既定は 30) 秒実行されると停止され、出力は 64 MB までに制限されます。これは `fn.fnJq` と、REST、ファイル、認証情報、データベースクエリの各関数のjq 式に適用されます。
+
+フィルターは値を 1 つだけ返す必要があります。 `.[].name` は複数の値を返し、それらは 1 つのテキストとして返されます。 `[.[].name]` のように配列で囲んでください。
+
+7.13.0 から、イメージは jq 1.8.2 を実行し、いくつかの関数が変わります。
+
+- **新しい関数**: `trim`、 `ltrim`、 `rtrim` はテキストの前後の空白を取り除き、 `trimstr("x")` は両端からテキストを取り除き、 `toboolean` は `"true"` または `"false"` をブール値に変えます。
+- **より厳格に**: `tonumber` は数値の前後に空白があるテキストを拒否するので、 `trim | tonumber` と書いてください。 `ltrimstr` と `rtrimstr` は、テキストではない値では失敗します。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "設定"
 parent: "AnsibleForms ランナー"
 nav_order: 2
-translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
+translated_from: 87210c374add844c2550d3474bb1d9a0bda82437
 ---
 
 # ランナーの設定
@@ -50,7 +50,7 @@ translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
 | `RTE_DRAIN_SECONDS` | 既定は `25` 。ランナーのページで設定するので受け付けますが、使いません。ジョブのコンテナーは再起動をまたいで動き続けます |
 | `RTE_IMAGE` | 各ジョブのコンテナーが動かすイメージ。python と ansible-core を含みます（既定は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` ） |
 | `RTE_ENGINE` | `docker` 、 `podman` または `kubernetes` ：ジョブのコンテナーを動かすもの（既定は Pod の中なら `kubernetes` 、それ以外は `docker` ） |
-| `RTE_ENGINE_SOCKET` | エンジンのソケット（既定は `DOCKER_HOST` または `CONTAINER_HOST` 、なければ `/var/run/docker.sock` または `/run/podman/podman.sock` ） |
+| `RTE_ENGINE_SOCKET` | エンジンの unix ソケット（既定は、 `unix://` のアドレスである場合の `DOCKER_HOST` または `CONTAINER_HOST` で、それ以外のアドレスは無視されます。なければ `/var/run/docker.sock` または `/run/podman/podman.sock` ） |
 | `RTE_IMAGES_ALLOWED` | ジョブが指定できるイメージ。カンマ区切りのパターンで、 `*` は任意の文字列（空：コントローラーが送るすべて。 [ジョブごとのイメージ](../job-image.html) を参照） |
 | `RTE_JOB_MOUNTS` | 各ジョブのコンテナーが得るフォルダーやファイル。カンマ区切りの `source:container[:ro\|rw]` で、 `rw` でない限り読み取り専用。source はランナー自身のパスです。 [ジョブ内のホストのフォルダー](docker.html#host-folders-in-the-jobs) と、Kubernetes では [ジョブ内のランナーのボリューム](kubernetes.html#the-runners-volumes-in-the-jobs) を参照 |
 | `PROCESS_MAX_BUFFER` | ジョブの出力をストリームごとに送る上限（バイト）。既定は `52428800` （50 MB） |
@@ -58,7 +58,7 @@ translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
 | `PYTHONPATH` | ランナーに設定すると各ジョブにも届きます。 `RTE_JOB_MOUNTS` でマウントした python ライブラリのためです |
 | `TZ` | タイムゾーン。各ジョブにも届きます |
 
-`RTE_MAX_JOBS` 、 `RTE_FILES` 、 `RTE_CACHE_MB` 、 `RTE_DRAIN_SECONDS` は、Node ランナーと同じくランナーのページの設定タブでも設定できます。そこでの値が変数より優先されます（ [設定タブ](../../runners/runner-page.html#the-settings-tab) を参照）。
+`RTE_MAX_JOBS` 、 `RTE_FILES` 、 `RTE_CACHE_MB` 、 `RTE_DRAIN_SECONDS` は、Node ランナーと同じくランナーのページの設定タブでも設定できます。そこでの値が変数より優先されます（ [設定タブ](../../runners/runner-page.html#the-settings-tab) を参照）。 [その制限](../../runners/runner-page.html#the-settings-tab) を外れた変数や整数でない変数は使われず、ログに警告を出して既定値が使われます。
 
 ---
 

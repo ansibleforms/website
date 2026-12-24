@@ -3,7 +3,7 @@ layout: default
 title: "Un altro datacenter"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
+translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
 ---
 
 # Un runner in un altro datacenter
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Un job in esecuzione prosegue nel frattempo nel suo container: il nuovo container del runner, con lo stesso nome host, lo trova e torna a seguirlo (`job <n>'s container is still there: following it again`). Offline, esegui `docker load` delle nuove immagini (passaggio 4) prima di `docker compose up -d`. Ricostruisci anche a ogni versione un tuo ambiente di esecuzione: **Ricreali** nel Designer, o di nuovo `docker build` e `docker push`.
+Un job in esecuzione prosegue nel frattempo nel suo container: il nuovo container del runner, con lo stesso nome host, lo trova e torna a seguirlo (`job <n>'s container is still there: following it again`). Offline, esegui `docker load` delle nuove immagini (passaggio 4) prima di `docker compose up -d`. Ricostruisci anche a ogni versione un tuo ambiente di esecuzione: **Ricrea** nel Designer, o di nuovo `docker build` e `docker push`.
 
 ---
 

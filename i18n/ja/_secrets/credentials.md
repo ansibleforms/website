@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
+translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 ---
 
 # 認証情報
@@ -50,6 +50,7 @@ translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
 | 接続の種類： `rte` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `vault` 、 `cyberark` | ランナーやシークレットストアが、アドレスとシークレットをそこから取得します |
 | サインインの種類： `oidc` 、 `entraid` 、 `ldap` | SSO プロバイダーや LDAP ディレクトリが、それを使ってユーザーをサインインさせます |
 | `registry` （7.9.0 から） | [レジストリ](registries.html) がそのアドレスに送ります。これを指定する人が、ログインの送り先を決めます |
+| `tracing` （7.13.0 から） | [トレースコレクター](production/tracing.html) が、レジストリと同じく、そのアドレスで受け取ります |
 | `signing_key` （7.9.0 から） | ビルダーが、チームとして実行環境のイメージに署名するために使います |
 | ランナーが指定しているすべての認証情報 | ランナーはそれを使ってサインインし、ランナー自体の変更にも管理者が必要です |
 | [CyberArk ストア](secret-stores/cyberark.html#writing-credentials) の PVWA 認証情報（7.6.0 から） | その vault への書き込みはすべてこれを通ります |

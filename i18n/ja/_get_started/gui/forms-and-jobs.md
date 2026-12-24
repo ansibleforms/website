@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # フォームとジョブ
@@ -40,6 +40,10 @@ translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
 メインのダッシュボードには、利用できるすべてのフォームがカテゴリ別に表示されます。
 
 ![ダッシュボード](../assets/screenshots/dashboard.jpg)
+
+ヘッダーの虫眼鏡、 `/` 、または `Ctrl+K` （Mac では `Cmd+K` ）で、自分が開けるフォームとページの検索が開きます。矢印キーで結果の間を移動し、 `Enter` で開きます。
+
+アップグレードの後、すでに開いていたタブでは、ヘッダーの下に *AnsibleForms の新しいバージョンが利用可能です。* と表示されます。 **再読み込み** で新しいバージョンが読み込まれます。自動では再読み込みされないので、先にフォームに入力した内容を保存してください。
 
 ---
 

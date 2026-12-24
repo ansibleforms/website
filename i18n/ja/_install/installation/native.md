@@ -3,7 +3,7 @@ layout: default
 title: "ネイティブ"
 parent: "インストール"
 nav_order: 5
-translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
+translated_from: b554835a379735fc9ee02ecd03c6dc18f8b250b8
 ---
 
 # ネイティブインストール
@@ -56,7 +56,7 @@ translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 * **Python と Ansible** : まず uv を入れ、それを使って EE イメージと同じ Python と、Ansible およびfull EE イメージのライブラリを含む仮想環境を用意し、その Ansible コレクションを入れます（ [EE イメージ](../rte/images.html) を参照）。数分かかります
 * **初期ファイル** : [docker-compose プロジェクト](https://github.com/ansibleforms/docker) の `data` フォルダーにあるフォーム、プレイブック、設定です。新規の Docker Compose インストールと同じものです。ランナーは Ansible の設定、ssh と git の設定だけを残します
 
-コントローラーの場合は、さらに MariaDB に `AnsibleForms` スキーマを作成し、インスタンス名を付けたデータベースユーザーを作成します。このユーザーはそのスキーマに対するすべての権限を持ち、それ以外には権限を持たず、このサーバーからのみサインインできます。
+コントローラーの場合は、さらに MariaDB に `AnsibleForms` スキーマを作成し、インスタンス名を付けたデータベースユーザーを作成します。このユーザーはそのスキーマに対するすべての権限を持ち、それ以外には権限を持たず、このサーバーからのみサインインできます。インストーラーは MariaDB の root にパスワードを設定せず、MariaDB のソケットを通じて root としてサインインします。MariaDB が root にパスワードを求めるサーバーでは、インストールはそこで停止します。
 
 ---
 
@@ -124,7 +124,7 @@ sudo journalctl -u ansibleforms-rte -f
 
 ## アンインストール
 
-`sudo /usr/local/bin/ansibleforms-installer uninstall` はサービスを停止して削除します。データの削除を選び（または `--purge` を指定し）、確認のためにインスタンス名を入力しない限り、フォルダーとデータベースは残ります。削除を選んだ場合は、データベースとそのユーザー（コントローラー）も削除し、フォルダーを削除し、システムユーザーも削除します。パッケージは MariaDB も含めてインストールされたまま残ります。ほかのソフトウェアが使っている可能性があるためです。
+`sudo /usr/local/bin/ansibleforms-installer uninstall` はサービスを停止して削除します。データの削除を選び（または `--purge` を指定し）、確認のためにインスタンス名を入力しない限り、フォルダーとデータベースは残ります。 `--purge --yes` を付けると何も質問しません。削除を選んだ場合は、データベースとそのユーザー（コントローラー）も削除し、フォルダーを削除し、システムユーザーも削除します。パッケージは MariaDB も含めてインストールされたまま残ります。ほかのソフトウェアが使っている可能性があるためです。
 
 ---
 
@@ -136,6 +136,6 @@ sudo journalctl -u ansibleforms-rte -f
 sudo /usr/local/bin/ansibleforms-installer install --mode native --bundle /tmp/ansibleforms-7.12.0-linux-amd64.tar.gz
 ```
 
-`upgrade` でも `--bundle` を使えます。
+`upgrade` でも `--bundle` を使えます。インストーラーは `--bundle` で指定したファイルのチェックサムを確認しません。リリースとともに公開されているものと自分で照合してください。
 
 `--source` は初期ファイルについて同じことを行い、 [ansibleforms/docker](https://github.com/ansibleforms/docker) リポジトリのローカルコピーを使います。Node.js、Python とそのパッケージ、Ansible コレクションは、インストール中に引き続きダウンロードされます。

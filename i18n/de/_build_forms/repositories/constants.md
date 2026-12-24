@@ -5,7 +5,7 @@ parent: "Formulardateien"
 nav_order: 3
 redirect_from:
   - /config/constants.html
-translated_from: 555d7384632ae126f9b65af03feadf590834a207
+translated_from: 8fd8db19654800dd11e73ed66ca364f927b2d479
 ---
 
 # Konstanten
@@ -63,9 +63,9 @@ Jedes Formular hat jede Konstante, genannt wie ein Feld, in einem [Platzhalter](
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Ein Platzhalter greift in eine Konstante wie in ein Ausdrucksfeld: `$(VCENTER)` liefert die ganze Map, `$(VCENTER.fqdn)` einen ihrer Werte, `$(DATACENTERS[0])` den ersten einer Liste. Ein Wert aus den `varsFiles` des Formulars wird genauso genannt, halten Sie ihre Namen daher von denen der Konstanten getrennt.
+Ein Platzhalter greift in eine Konstante wie in ein Ausdrucksfeld: `$(VCENTER)` liefert die ganze Map (als ganzer Ausdruck nur mit `runLocal: true`), `$(VCENTER.fqdn)` einen ihrer Werte, `$(DATACENTERS[0])` den ersten einer Liste. Ein Wert aus den `varsFiles` des Formulars wird genauso genannt, halten Sie ihre Namen daher von denen der Konstanten getrennt.
 
-Eine Konstante ist für sich keine Extravar: Das Playbook erhält die Felder des Formulars, nicht seine Konstanten. Um eine zu übergeben, geben Sie sie einem Feld, wie es das `local_out`-Feld `vcenter` oben tut (siehe [Lokale Ausdrücke](../expressions/local.html)). Ein Neustart und ein gespeicherter Job behalten nie eine Konstante und lesen die aktuelle.
+Eine Konstante ist für sich keine Extravar: Das Playbook erhält die Felder des Formulars, nicht seine Konstanten. Um eine zu übergeben, geben Sie sie einem Feld, wie es das `local_out`-Feld `vcenter` oben tut (siehe [Lokale Ausdrücke](../expressions/local.html)). Ein gespeicherter Job behält nie eine Konstante und liest die aktuelle. Das tut auch ein Neustart mit Änderungen oder unter der Start-Validierung `enforce`; jeder andere Neustart [wie gelaufen](../launch-validation/relaunching.html#two-kinds-of-relaunch) sendet die Werte des ersten Laufs erneut.
 
 ---
 
@@ -75,7 +75,7 @@ Der Bereich **Konstanten** des Designers bearbeitet die Konstanten, mit der [Rol
 
 | Tab | Was er zeigt |
 |---|---|
-| **Visuell** | Die Konstanten als Gliederung: **Konstante hinzufügen**, **Unterschlüssel hinzufügen**, ein Schlüssel unter den darüber eingerückt oder unter seinem Schlüssel herausgenommen |
+| **Visuell** | Die Konstanten als Gliederung: **Konstante hinzufügen**, ein Schlüssel nach oben oder unten verschoben, unter den darüber eingerückt oder unter seinem Schlüssel herausgenommen. **Unterschlüssel hinzufügen** steht unter **Konstanten bearbeiten** in der Symbolleiste |
 | **YAML** | Die Datei, wie sie ist, mit ihren Kommentaren, nur mit dem obersten Schlüssel `controller_constants:` |
 | **Vorschau** | Jede Konstante mit ihrem Verweis `$(NAME)` zum Kopieren und den Formularen, die sie verwenden |
 

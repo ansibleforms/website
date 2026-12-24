@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /disclaimer/general.html
 permalink: /disclaimer.html
-translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
+translated_from: e29360765b7817d93acb2a390364ad265990e848
 ---
 
 # 免責事項
@@ -18,7 +18,7 @@ translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
 
 ---
 
-管理者向けです。 **設定 > アクセス > 免責事項** で、ロールオプション `showSettings` を使い、すべてのユーザーに利用規約への同意を求めます。
+管理者向けです。 **設定 > アクセス > 免責事項** で、ロールオプション `showSettings` 、または 7.13.0 からは `showAccessSettings` を使い、すべてのユーザーに利用規約への同意を求めます。
 
 ---
 

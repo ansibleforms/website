@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 3e88afc52252131b75521b0e2920b7b87ad690ac
+translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 ---
 
 # Archivi di segreti
@@ -108,6 +108,10 @@ Senza una riga di credenziale, un segreto di database richiede almeno un `db_typ
 ```
 
 Senza `db_type`, il segreto è una credenziale semplice (utente, password e qualsiasi altra chiave), e una query su di esso presume `mysql`.
+
+### Chi può leggerne uno in linea
+
+Un utente nessuno dei cui [ruoli](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) elenca `secretStores` o `credentials` può leggere ogni archivio. `secretStores` lo limita agli archivi indicati. Quando i ruoli elencano `credentials` ma nessun `secretStores`, il riferimento completo, come `vault:secret/myapp/prod`, deve corrispondere a una delle espressioni di `credentials`.
 
 ### Nomi delle chiavi
 

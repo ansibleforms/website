@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
+translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 ---
 
 # Referenties
@@ -50,6 +50,7 @@ Vanaf 7.3.0 kan een referentie waarvan een verbinding of een aanmelding afhangt 
 | Verbindingstypen: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` en `cyberark` | Een runner of een secret store haalt er zijn adres en zijn geheim uit |
 | Aanmeldtypen: `oidc`, `entraid` en `ldap` | Een SSO-provider of een LDAP-directory meldt er gebruikers mee aan |
 | `registry`, vanaf 7.9.0 | Een [registry](registries.html) stuurt haar naar zijn adres: wie haar noemt, kiest waar de login naartoe gaat |
+| `tracing`, vanaf 7.13.0 | Een [trace-collector](production/tracing.html) krijgt haar op zijn adres, zoals een registry |
 | `signing_key`, vanaf 7.9.0 | Een builder ondertekent de images van de uitvoeringsomgevingen ermee, als het team |
 | Elke referentie die een runner noemt | De runner meldt zich ermee aan, en voor een wijziging van de runner zelf is ook een admin nodig |
 | De PVWA-referentie van een [CyberArk-kluis](secret-stores/cyberark.html#writing-credentials), vanaf 7.6.0 | Elke schrijfactie naar die kluis gaat via deze referentie |

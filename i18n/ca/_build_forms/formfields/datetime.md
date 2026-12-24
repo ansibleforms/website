@@ -3,7 +3,7 @@ layout: default
 title: "Datetime"
 parent: "Camps"
 nav_order: 5
-translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
+translated_from: 60379eb388d25ddb93e4c3062d3f0d03365f8c9c
 ---
 
 # Camp Datetime
@@ -104,6 +104,21 @@ Les propietats disponibles per a un camp `datetime`, agrupades per finalitat:
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Què envia
+
+La forma de l'extravar depèn del `dateType` del camp:
+
+| `dateType` | L'extravar |
+|---|---|
+| `datetime` (per defecte) | Un text, `2026-03-09T13:01:00`, sense zona horària |
+| `date` | Un text, `2026-03-09` |
+| `year` | Un text, `2026` |
+| `month` | Un objecte, `{ month: 3, year: 2026 }`, en què gener és 1 |
+| `time` | Un objecte, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Una llista de dues marques de temps, el primer i l'últim dia de la setmana |
 
 ---
 

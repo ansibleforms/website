@@ -5,7 +5,7 @@ nav_order: 1
 permalink: /security-assessment/
 redirect_from:
   - /security/
-translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
+translated_from: c4ed422927867bd75bfba5813a6ef21e4008845c
 ---
 
 # Sicherheitsbewertung
@@ -23,7 +23,7 @@ AnsibleForms führt Playbooks aus und verwahrt deren Anmeldedaten, ist also Teil
 * Es ist **selbst gehostet**: Es läuft auf Ihrer Infrastruktur, speichert seine Daten in Ihrer Datenbank und sendet nichts an seine Entwickler.
 * Es ist **Open Source** (GPL-3.0): Der Code, seine Pipelines und jedes Advisory sind öffentlich.
 * Jedes gespeicherte Secret ist **verschlüsselt**, jede Änderung wird **auditiert**, und **Rollen** werden bei jeder Anfrage geprüft.
-* Schwachstellen werden **vertraulich gemeldet**, in jeder unterstützten Version behoben und **veröffentlicht**.
+* Schwachstellen werden **vertraulich gemeldet**, im neuesten Release behoben und **veröffentlicht**.
 
 ---
 

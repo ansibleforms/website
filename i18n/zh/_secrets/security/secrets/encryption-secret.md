@@ -3,7 +3,7 @@ layout: default
 title: "数据加密密钥"
 parent: "加密密钥"
 nav_order: 1
-translated_from: 7b50556f4e7e5fe2339245933369396d4add8247
+translated_from: 98557f4c081f8acaa6321aed4fbfc051df9f45b6
 ---
 
 # 数据加密密钥
@@ -31,6 +31,9 @@ translated_from: 7b50556f4e7e5fe2339245933369396d4add8247
 | Slack 和 Teams 的 Webhook 地址 | [通知通道](../../notification-channels.html) |
 | 模型的 API 密钥（未使用凭据提供时） | 配置种子或仓库中的[聊天助手](../../chat/)；应用则要求使用凭据 |
 | 已暂停的 playbook 的 facts 和变量，直到其作业结束 | 无需输入：由[检查点](../../jobs/pausing.html)保存 |
+| 已启动作业的密码字段，从 7.13.0 起 | 表单 |
+
+[密钥更改](changing.html)时，作业的密码字段不会重新加密。此后，重新运行用旧密钥创建的作业会被拒绝，除非 [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) 仍保存着该密钥：请重新启动表单并输入密码。
 
 以下内容不依赖于它：
 

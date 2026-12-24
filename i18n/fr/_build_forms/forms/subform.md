@@ -3,7 +3,7 @@ layout: default
 title: "Sous-formulaires"
 parent: "Fichiers de formulaire"
 nav_order: 5
-translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
+translated_from: ac24aa8e97adf9b9af58e5eacfa250784817e498
 ---
 
 # Sous-formulaire
@@ -16,8 +16,8 @@ Un fragment de formulaire réutilisable pour les champs list, les champs yaml et
 
 Un sous-formulaire est un fragment de formulaire réutilisable. Il n'apparaît pas dans la vue en tuiles et ne peut pas être soumis directement. Il est référencé par :
 
-- Un champ [`list`](../formfields/list.html) : ouvre le sous-formulaire comme éditeur détaillé pour chaque ligne
-- Un champ [`yaml`](../formfields/yaml.html) avec la propriété `subform` : ouvre le sous-formulaire comme éditeur détaillé pour un seul objet
+- Un champ [`list`](../formfields/list.html) : ouvre le sous-formulaire dans une boîte de dialogue pour chaque ligne
+- Un champ [`yaml`](../formfields/yaml.html) avec la propriété `subform` : ouvre le sous-formulaire dans une boîte de dialogue pour un seul objet
 - Une étape d'[`wizard`](wizard.html) : affiche le sous-formulaire comme une page de l'assistant
 
 {% assign help = site.data.help %}

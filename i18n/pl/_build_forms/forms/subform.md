@@ -3,7 +3,7 @@ layout: default
 title: "Podformularze"
 parent: "Pliki formularzy"
 nav_order: 5
-translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
+translated_from: ac24aa8e97adf9b9af58e5eacfa250784817e498
 ---
 
 # Podformularz
@@ -16,8 +16,8 @@ Fragment formularza wielokrotnego użytku dla pól list, pól yaml i stron kreat
 
 Podformularz to fragment formularza wielokrotnego użytku. Nie pojawia się w widoku kafelków i nie można go wysłać bezpośrednio. Odwołują się do niego:
 
-- Pole [`list`](../formfields/list.html): otwiera podformularz jako edytor drilldown dla każdego wiersza
-- Pole [`yaml`](../formfields/yaml.html) z właściwością `subform`: otwiera podformularz jako edytor drilldown dla pojedynczego obiektu
+- Pole [`list`](../formfields/list.html): otwiera podformularz w oknie dialogowym dla każdego wiersza
+- Pole [`yaml`](../formfields/yaml.html) z właściwością `subform`: otwiera podformularz w oknie dialogowym dla pojedynczego obiektu
 - Krok [`wizard`](wizard.html): wyświetla podformularz jako jedną stronę kreatora
 
 {% assign help = site.data.help %}

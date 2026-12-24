@@ -5,7 +5,7 @@ parent: "Pliki formularzy"
 nav_order: 2
 redirect_from:
   - /config/categories.html
-translated_from: ab00cb8b8f20b8a31cd130d0f799cac6ac4ffbb7
+translated_from: 1ea44155dfbcdd77140eee2d306637d7d176af53
 ---
 
 # Kategorie
@@ -84,7 +84,7 @@ Sekcja **Kategorie** projektanta edytuje kategorie, z [opcją roli](role-options
 
 | Karta | Co pokazuje |
 |---|---|
-| **Wizualny** | Kategorie jako tabelę: **Dodaj kategorię**, **Dodaj podkategorię**, przesuwanie w górę lub w dół, zagnieżdżanie pod kategorią powyżej lub wyjmowanie z rodzica |
+| **Wizualny** | Kategorie jako tabelę: **Dodaj kategorię**, przesuwanie w górę lub w dół, zagnieżdżanie pod kategorią powyżej lub wyjmowanie z rodzica. **Dodaj podkategorię** jest w **Edytuj kategorie** na pasku narzędzi |
 | **YAML** | Plik taki, jaki jest, z zachowaniem komentarzy, z samym kluczem najwyższego poziomu `controller_categories:` |
 | **Podgląd** | Menu strony Formularze zbudowane z nich |
 

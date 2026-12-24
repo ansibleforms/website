@@ -3,7 +3,7 @@ layout: default
 title: "List"
 parent: "Campos"
 nav_order: 9
-translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
+translated_from: ba2ee63cc065dd248522d43df4bad13bd3a02eaa
 ---
 
 # Campo List
@@ -14,7 +14,7 @@ Uma tabela de linhas, cada uma editada num subformulário
 
 ---
 
-Um campo list mostra uma tabela de linhas, cada uma criada e editada num painel próprio de **subformulário** (um padrão de drilldown). Substitui o campo `table`, que foi removido na 7.0.0.
+Um campo list mostra uma tabela de linhas, cada uma criada e editada num **subformulário** próprio, que abre numa caixa de diálogo a partir da 7.11.0. Substitui o campo `table`, que foi removido na 7.0.0.
 
 ---
 
@@ -22,7 +22,7 @@ Um campo list mostra uma tabela de linhas, cada uma criada e editada num painel 
 
 O campo list oferece as seguintes capacidades:
 
-- Cada linha é editada num subformulário que ocupa o lugar do formulário enquanto está aberto, com acesso a todos os tipos de campo, incluindo listas aninhadas.
+- Cada linha é editada num subformulário que abre numa caixa de diálogo sobre o formulário, com acesso a todos os tipos de campo, incluindo listas aninhadas.
 - O subformulário é um formulário próprio, do tipo `subform`, e pode ser **reutilizado em vários campos list** de formulários diferentes (por exemplo, um único subformulário `Address` partilhado por clientes, fornecedores, encomendas…).
 - As propriedades de marcação (`insertMarker`, `updateMarker`, `deleteMarker`) suportam padrões de playbook idempotentes.
 - Com `allowDelete: false`, as linhas pré-existentes ficam protegidas; só as linhas adicionadas na sessão atual (que levam o `insertMarker`) podem ser eliminadas.

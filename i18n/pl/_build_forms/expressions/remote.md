@@ -3,7 +3,7 @@ layout: default
 title: "Wyrażenia zdalne"
 parent: "Wyrażenia"
 nav_order: 3
-translated_from: 0e47d3c0d313eb50dbdc4866b0839a24d25b6b74
+translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
 ---
 
 # Wyrażenia zdalne
@@ -150,11 +150,11 @@ fn.fnDnsResolve('ansibleguy.com','A')
 Odczytaj plik JSON na serwerze, opcjonalnie z filtrem jq:
 
 ```javascript
-fn.fnReadJsonFile('/tmp/file.json','.[].name')
+fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 
 // fn.fnReadJsonFile(path,jq-expression)
 // - path : path to json file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---
@@ -164,11 +164,11 @@ fn.fnReadJsonFile('/tmp/file.json','.[].name')
 Odczytaj plik YAML na serwerze, opcjonalnie z filtrem jq:
 
 ```javascript
-fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
+fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 
 // fn.fnReadYamlFile(path,jq-expression)
 // - path : path to yaml file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---

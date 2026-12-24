@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
+translated_from: 5f9e2b8dd0243955e6370eb148ef759aaa1c8e99
 ---
 
 # Designer
@@ -149,6 +149,8 @@ Os Formulários, as Categorias e as Constantes restauram uma cópia de seguranç
 ## Inventários locais
 
 A partir da 7.9.0 **Novo inventário** cria o inventário primeiro na pasta de inventários locais, pelo que não é preciso nenhum repositório para começar um. Pede primeiro o nome do inventário, verificado à medida que escreve: letras, dígitos, pontos, hífens e sublinhados, e nenhum inventário com esse nome ainda. O inventário é então uma pasta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) com o seu `inventory.yaml` e `group_vars/all.yaml`, e um formulário nomeia-o com `inventory:` como qualquer outro.
+
+No explorador, dois botões na linha de um inventário, **Novo ficheiro de variáveis de grupo** e **Novo ficheiro de variáveis de host**, pedem o nome de um grupo ou de um host e criam o seu ficheiro, `group_vars/<name>.yaml` ou `host_vars/<name>.yaml`. Um inventário dinâmico, um ficheiro YAML com um `plugin:`, não mostra grupos nem hosts: os separadores **Visual** e **Pré-visualização** dizem que plugin lê os seus hosts quando o playbook corre, e edita-se no separador **YAML**.
 
 O seu **Push**, laranja depois de guardado, guarda-o no git: cada repositório de inventários é um inventário, pelo que vai sempre para um novo repositório. O **Novo repositório** da sua caixa de diálogo abre a caixa **Novo** dos repositórios, com o nome do inventário e a utilização **Inventários** marcada; depois de o repositório ser clonado, o inventário move-se para ele e é enviado com push. Isto precisa de `allowInventoryDesign` e de acesso a **Definições > Ligações > Repositórios**.
 

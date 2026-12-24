@@ -3,7 +3,7 @@ layout: default
 title: "Odpowiedzi i błędy"
 parent: "API REST"
 nav_order: 3
-translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
+translated_from: c1edd7d2d8ce7a9cb48d6d3a88afbf95f07fbcd6
 ---
 
 # Odpowiedzi i błędy
@@ -44,6 +44,7 @@ Kod stanu mówi, co poszło nie tak:
 | Kod | Znaczenie |
 |---|---|
 | `200` | Wywołanie się powiodło |
+| `201` | Obiekt został utworzony: odpowiedź większości wywołań, które coś tworzą, na przykład harmonogram, zapisane zadanie, runner lub magazyn sekretów. Uruchomienie zadania oraz utworzenie użytkownika, grupy, poświadczenia, repozytorium lub tokenu API odpowiada `200` |
 | `400` | Żądanie jest nieprawidłowe, na przykład odświeżenie tokenu bez tokenu odświeżania lub przesłanie bez pliku |
 | `401` | Brak tokenu, token jest błędny lub wygasł: zaloguj się albo go odśwież |
 | `403` | Role użytkownika nie pozwalają na to wywołanie (łącznie z zatwierdzaniem własnego zadania, chyba że jego zatwierdzenie ustawia `allowSelf: true` lub jesteś administratorem) albo konto musi najpierw coś zrobić (zobacz niżej) |

@@ -3,7 +3,7 @@ layout: default
 title: "In git"
 parent: "Disclaimer"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # In git
@@ -52,7 +52,7 @@ Una versione viene trovata dal suo numero, quindi non cambiare mai il numero di 
 | Campo | Significato |
 |---|---|
 | `version` | Il suo numero, a partire da 1. Obbligatorio |
-| `title`, `text`, `checkbox_label` | Ciò che mostra la finestra di dialogo |
+| `title`, `text`, `checkbox_label` | Ciò che mostra la finestra di dialogo: un titolo e un'etichetta di al massimo 200 caratteri, un testo di al massimo 20000 |
 | `enabled` | Se gli utenti accettano questa; una versione al massimo |
 | `ask_again` | Con un titolo, un testo o un'etichetta modificati, `true` chiede di nuovo a tutti quelli che l'avevano accettata |
 

@@ -3,7 +3,7 @@ layout: default
 title: "Otro centro de datos"
 parent: "Runner de AnsibleForms"
 nav_order: 6
-translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
+translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
 ---
 
 # Un runner en otro centro de datos
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Un trabajo en ejecución sigue en su contenedor mientras tanto: el nuevo contenedor del runner, con el mismo nombre de host, lo encuentra y vuelve a seguirlo (`job <n>'s container is still there: following it again`). Sin conexión, haz `docker load` de las nuevas imágenes (paso 4) antes de `docker compose up -d`. Reconstruye también en cada versión un entorno de ejecución propio: **Recompilarlos** en el Diseñador, o de nuevo `docker build` y `docker push`.
+Un trabajo en ejecución sigue en su contenedor mientras tanto: el nuevo contenedor del runner, con el mismo nombre de host, lo encuentra y vuelve a seguirlo (`job <n>'s container is still there: following it again`). Sin conexión, haz `docker load` de las nuevas imágenes (paso 4) antes de `docker compose up -d`. Reconstruye también en cada versión un entorno de ejecución propio: **Recompilar** en el Diseñador, o de nuevo `docker build` y `docker push`.
 
 ---
 

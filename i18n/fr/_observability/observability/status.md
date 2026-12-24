@@ -2,7 +2,7 @@
 layout: default
 title: "Statut"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Statut
@@ -43,6 +43,8 @@ Chaque vérification est verte (sain), orange (attention requise) ou rouge (un p
 | Stockage des jobs | La taille des tables de jobs, orange au-delà de 1 Go quand aucune conservation des jobs n'est définie |
 | Dossiers accessibles en écriture | Chaque dossier configuré est accessible en écriture |
 | Espace disque | Le disque qui contient les sauvegardes, orange à partir de 85 % d'occupation et rouge à partir de 95 % |
+
+Un dépôt, un coffre de secrets ou un runner désactivé n'est pas vérifié, depuis la 7.13.0 : les détails de sa ligne le nomment.
 
 ---
 

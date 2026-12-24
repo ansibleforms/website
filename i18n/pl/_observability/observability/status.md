@@ -2,7 +2,7 @@
 layout: default
 title: "Stan"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Stan
@@ -43,6 +43,8 @@ Każdy test jest zielony (w porządku), bursztynowy (wymaga uwagi) lub czerwony 
 | Magazyn zadań | Rozmiar tabel zadań, bursztynowy powyżej 1 GB, gdy nie ustawiono retencji zadań |
 | Foldery z prawem zapisu | Do każdego skonfigurowanego folderu można zapisywać |
 | Miejsce na dysku | Dysk z kopiami zapasowymi, bursztynowy od 85% zajętości i czerwony od 95% |
+
+Wyłączone repozytorium, magazyn sekretów lub runner nie jest sprawdzany, od wersji 7.13.0: wymieniają go szczegóły jego wiersza.
 
 ---
 

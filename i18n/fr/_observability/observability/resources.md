@@ -2,7 +2,7 @@
 layout: default
 title: "Ressources"
 nav_order: 4
-translated_from: ad74fca748b99897dac1115aa617bda76a16b406
+translated_from: e789236997fd4e8fbc98a4a5aac6cef7e023ff63
 ---
 
 # Ressources
@@ -24,7 +24,7 @@ Le serveur se mesure toutes les 5 secondes, et la page suit :
 |---|---|
 | **Processeur** | La part de ses cœurs que le serveur utilise, maintenant et sur les 10 dernières minutes |
 | **Mémoire** | La mémoire utilisée, maintenant et sur les 10 dernières minutes ; le cache de fichiers du système ne compte pas |
-| **Disque** | Le remplissage du disque du dossier de données, et ce qui reste libre |
+| **Disque** | Le remplissage du disque du dossier de données, celui qui contient [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH), et ce qui reste libre |
 
 Une carte porte la mention **Élevé** à partir de 85 %, et **Très élevé** à partir de 95 %.
 

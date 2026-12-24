@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 311a1e1bf98078954143999c63ebb4e320f704d1
+translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 ---
 
 # Apparence
@@ -105,7 +105,7 @@ Choisissez un fichier, regardez son aperçu sous **Nouvelle icône**, puis cliqu
 | Champ | Signification |
 |---|---|
 | **Icône** | L'icône avant le libellé, choisie dans une liste |
-| **Libellé** | Le texte du lien |
+| **Libellé** | Le texte du lien, 30 caractères au maximum |
 | **Adresse** | Un site (`https://…`) ou une page de l'application (`/forms/all`) |
 | **Nouvel onglet** | Ouvre le lien dans un nouvel onglet du navigateur |
 
@@ -138,7 +138,7 @@ L'en-tête et la page de connexion affichent les étiquettes activées dans leur
 
 | Champ | Signification |
 |---|---|
-| **Étiquette** | Le texte de l'étiquette, comme PRODUCTION |
+| **Étiquette** | Le texte de l'étiquette, comme PRODUCTION, 40 caractères au maximum |
 | **Couleur** | Bleu, vert, ambre, orange, rouge ou gris, sous forme de pastilles rondes ; rouge au départ |
 
 Un aperçu montre l'en-tête avec toutes les étiquettes activées et la nouvelle au fil de la saisie. Une nouvelle étiquette est activée et vient après les autres. Sa page a un seul onglet, **Détails**, avec les mêmes champs, son **Ordre** parmi les étiquettes (la plus petite valeur en premier), l'interrupteur **Activée** et l'aperçu, tous écrits par **Enregistrer**.

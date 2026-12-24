@@ -3,7 +3,7 @@ layout: default
 title: "Edytowanie ról w aplikacji"
 parent: "Role"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # Edytowanie ról w aplikacji
@@ -40,7 +40,7 @@ Role edytuje się w **Ustawienia > Dostęp > Role**, a przy zapisie trafiają z 
 
 ## Kto może je zmieniać
 
-Użytkownik z dostępem do ustawień zmienia role, ale tylko administrator zmienia to, kto jest administratorem, przez rolę `admin` lub rolę z opcją `admin`, albo odbiera opcję administratorom. Żaden zapis nie może odebrać zapisującemu go administratorowi uprawnień administratora, logowania (`allowLogin`) ani ustawień (`showSettings`). Zapis jest odrzucany, dopóki ktoś trzyma [blokadę projektanta](../../designer/lock.html).
+Użytkownik z opcją roli `showSettings` zmienia role; z samą `showAccessSettings`, od wersji 7.13.0, są one tylko do odczytu. Tylko administrator zmienia to, kto jest administratorem, przez rolę `admin` lub rolę z opcją `admin`, albo odbiera opcję administratorom. Żaden zapis nie może odebrać zapisującemu go administratorowi uprawnień administratora, logowania (`allowLogin`) ani ustawień (`showSettings`). Zapis jest odrzucany, dopóki ktoś trzyma [blokadę projektanta](../../designer/lock.html).
 
 ---
 

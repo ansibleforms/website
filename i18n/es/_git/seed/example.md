@@ -3,7 +3,7 @@ layout: default
 title: "Ejemplo"
 parent: "Semilla de configuración"
 nav_order: 1
-translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
+translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
 ---
 
 # Ejemplo
@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ Desde la 7.5.0 la sección `databases` declara las [bases de datos](../databases
 Desde la 7.9.0 la sección `registries` declara los [registros](../registries.html) a los que se envían los entornos de ejecución. Una entrada tiene un `name` y una `url`, y una `description`, una `credential` de tipo registro y un `tls_verify` opcionales (activado salvo que se diga otra cosa); la semilla la aplica después de las credenciales, y rechaza una credencial de otro tipo.
 
 Desde la 7.9.0 un repositorio, una credencial, un almacén de secretos, una base de datos y un registro aceptan `enabled: false` para desactivarlos: se conservan, pero no se usan (consulta [Desactivar un repositorio](../repositories/adding.html#turning-a-repository-off)). Uno nuevo sin `enabled` está activado.
+
+---
+
+## Almacenes de secretos, credenciales y notificaciones
+
+Además de las del archivo anterior, los elementos de estas secciones admiten las claves de sus páginas en la aplicación:
+
+| Sección | Claves | Qué definen |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) o `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | El namespace de un Vault, su versión de KV (`1` o `2`) y su punto de montaje predeterminado |
+| | `cache_ttl_seconds`, `extra` | Cuánto tiempo se guarda un secreto en caché (60 por defecto), y las opciones adicionales del almacén, un mapa |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | La dirección y el acceso de un almacén que no nombra ninguna `credential` |
+| `credentials` | `secret_store`, `secret_ref` | El [almacén de secretos](../secret-stores/) del que se leen el usuario y la contraseña, y la referencia en él |
+| | `tenant_id`, `issuer`, `redirect_uri` | El inquilino de una credencial `entraid`, el emisor de una `oidc`, y la URI de redirección de ambas |
+| | `client_cert`, `client_key`, `key_passphrase` | Un certificado de cliente y su clave; la clave privada de una `ssh` o `signing_key` es su `client_key`, con su frase de contraseña |
+| | `url`, `ignore_certs`, `ca_bundle` | La dirección en la que inicia sesión la credencial de un runner o de un almacén de secretos, y su TLS |
+| | `token_header` | La cabecera en la que se envía el token de una credencial `tracing` |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | El chat, el token del bot y la dirección de la Bot API de un canal `telegram`; también los de una app de Slack |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | La dirección de un canal `webhook`, `POST` o `PUT`, las cabeceras y el cuerpo (ambos JSON como texto), y la comprobación del certificado |
+
+Un secreto entre ellas es una referencia `${ENV}`, como en el archivo.
 
 ---
 

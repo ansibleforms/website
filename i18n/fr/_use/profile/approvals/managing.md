@@ -3,7 +3,7 @@ layout: default
 title: "Gérer les délégations"
 parent: "Approbations"
 nav_order: 3
-translated_from: b6a61579849e54a912aabcead639f8cedcee1329
+translated_from: 0e7e776d5522db6be72a855a9b4ad8e997202376
 ---
 
 # Gérer les délégations
@@ -29,7 +29,7 @@ Tout utilisateur le peut, sauf si l'un de ses rôles désactive l'option de rôl
 
 ## Toutes les délégations, dans les paramètres
 
-**Paramètres > Accès > Délégations** liste les délégations de tous les utilisateurs, pour un admin, avec l'icône d'un utilisateur, d'un groupe ou d'un rôle devant chaque délégué. **Ajouter une délégation** et **Modifier** ouvrent la même boîte de dialogue, avec aussi **Utilisateur**. Une délégation peut aussi venir d'un dépôt avec le type d'usage **Délégations**, dans une liste `controller_approval_delegations:` (voir [Configuration en tant que code](../../repositories/config-types.html#approval-delegations)), ou de la section `approval_delegations:` du seed de configuration :
+**Paramètres > Accès > Délégations** liste les délégations de tous les utilisateurs, pour ceux qui ont l'option de rôle `showSettings` ou, depuis la 7.13.0, `showAccessSettings`, avec l'icône d'un utilisateur, d'un groupe ou d'un rôle devant chaque délégué. **Ajouter une délégation** et **Modifier** ouvrent la même boîte de dialogue, avec aussi **Utilisateur**. Une délégation peut aussi venir d'un dépôt avec le type d'usage **Délégations**, dans une liste `controller_approval_delegations:` (voir [Configuration en tant que code](../../repositories/config-types.html#approval-delegations)), ou de la section `approval_delegations:` du seed de configuration :
 
 ```yaml
 controller_approval_delegations:

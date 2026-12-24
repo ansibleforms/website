@@ -3,7 +3,7 @@ layout: default
 title: "Il segreto di cifratura"
 parent: "Chiavi di cifratura"
 nav_order: 1
-translated_from: 7b50556f4e7e5fe2339245933369396d4add8247
+translated_from: 98557f4c081f8acaa6321aed4fbfc051df9f45b6
 ---
 
 # Il segreto di cifratura
@@ -31,6 +31,9 @@ Ogni segreto salvato è cifrato con AES-256, con un proprio valore iniziale casu
 | Indirizzi dei webhook di Slack e Teams | [Canali di notifica](../../notification-channels.html) |
 | La chiave API del modello, quando è stata data senza una credenziale | L'[assistente chat](../../chat/) nel config seed o in un repository; l'app chiede una credenziale |
 | I fact e le variabili di un playbook in pausa, finché il suo job non termina | In nessun posto: li conservano i [checkpoint](../../jobs/pausing.html) |
+| I campi password di un job avviato, dalla 7.13.0 | Il modulo |
+
+I campi password dei job non vengono cifrati di nuovo quando [la chiave cambia](changing.html). Il rilancio di un job creato con la vecchia chiave viene allora rifiutato, a meno che [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) non contenga ancora quella chiave: avvia di nuovo il modulo e inserisci la password.
 
 Questi non ne dipendono:
 

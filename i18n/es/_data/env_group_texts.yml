@@ -11,7 +11,7 @@ retention:
   lead: "los comandos de copia de seguridad, la copia antes de una actualización y cuánto tiempo se conservan las copias, los trabajos y los registros de auditoría"
 features:
   title: "Funciones"
-  lead: "el diseñador, MCP, el chat, la validación del lanzamiento, la lista de trabajos, las métricas, la API de AWX y el registro de consultas"
+  lead: "el diseñador, MCP, el chat, la validación del lanzamiento, la lista de trabajos, las métricas, las trazas, la API de AWX y el registro de consultas"
 configuration:
   title: "Configuración"
   lead: "la semilla de configuración, dónde se guarda la configuración, git e ytt"

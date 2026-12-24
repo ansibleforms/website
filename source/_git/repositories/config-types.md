@@ -209,6 +209,8 @@ controller_users:
 
 A local user's `password` is only an `${ENV}` reference, hashed when read. An external user (`ldap`, `entraid`, `oidc`) gives only its `description` and `blocked`. The built-in admin is never read from nor written to git.
 
+A new local user needs a group: its entry is refused until a group's entry lists it in `users`. Removing the entry of a blocked external user lifts the block: they can sign in again, so keep the entry of a leaver.
+
 ---
 
 ## Approval delegations
@@ -284,7 +286,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-The repository holding them is never in its own files, an entry never sets `use_for_repositories`, and a user or a token in the `uri` is refused: name a credential instead. An entry removed deletes its repository, unless it has changes not pushed yet.
+The repository holding them is never in its own files, an entry never sets `use_for_repositories`, and a user or a token in the `uri` is refused: name a credential instead. An entry removed deletes its repository, unless it has changes not pushed yet. When no file gives `controller_repositories:` any more, the repositories stay in the app, unlinked. A usage another repository already holds is refused, and the rest of the entry applied.
 
 ---
 
@@ -382,7 +384,7 @@ controller_ssh:
 
 ## Notifications and syslog
 
-The notification channels and the syslog servers are lists of entries; a Slack app, from 7.12.0, names a credential for each of its two tokens.
+The notification channels, the syslog servers and, from 7.13.0, the trace collectors are lists of entries; a Slack app, from 7.12.0, names a credential for each of its two tokens.
 
 ```yaml
 controller_notifications:
@@ -406,6 +408,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # the collectors of Connections > Tracing
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # a credential of type tracing
+    sample_percent: 50
 ```
 
 ---
@@ -427,4 +434,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` and the MCP keys are environment variable names in lower case. A variable set in the real environment is never written, and a map giving it is refused. `api_key` is only an `${ENV}` reference, or left out.
+`enable_chat` and the MCP keys are environment variable names in lower case. A variable set in the real environment is never written, and a map giving it is refused. `api_key` is only an `${ENV}` reference, or left out. A file that changes the chat's provider, address or certificate check without giving its key or credential clears the stored ones, so the key never goes to another server.

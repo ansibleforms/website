@@ -3,7 +3,7 @@ layout: default
 title: "Docker i Podman"
 parent: "Runner d'AnsibleForms"
 nav_order: 3
-translated_from: 96fd7247e40270c8f0cc9201346d0a7668b37cab
+translated_from: 3cd05c461383f074e4575c82d91b1d093266f622
 ---
 
 # El runner a Docker i Podman
@@ -43,7 +43,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-El volum a `/app/dist/persistent` conté el seu spool i la seva memòria cau de fitxers: conserva'l, perquè un runner reiniciat continuï llegint on s'havia aturat. Conserva també el nom d'amfitrió: el runner fa servir aquest nom per trobar els contenidors de les seves tasques, així que un contenidor nou amb un altre nom deixa enrere les tasques en execució, i acaben com a abandonades. Res no ha d'arribar a un runner sortint: no publiquis cap port.
+El volum a `/app/dist/persistent` conté el seu spool i la seva memòria cau de fitxers: conserva'l, perquè un runner reiniciat continuï llegint on s'havia aturat. Conserva també el nom d'amfitrió: el runner fa servir aquest nom per trobar els contenidors de les seves tasques, així que un contenidor nou amb un altre nom deixa enrere les tasques en execució, i acaben com a abandonades, o en pausa si tenen [punts de control](../../jobs/pausing.html#resuming-after-a-runner-restart). Res no ha d'arribar a un runner sortint: no publiquis cap port.
+
+Els contenidors de les tasques s'executen a la xarxa per defecte del motor, no a la del runner: un playbook no arriba als altres serveis d'un projecte de Compose pel seu nom.
 
 ---
 

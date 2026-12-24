@@ -24,6 +24,8 @@ For administrators: from 7.9.0 the [runner](runner/) runs each job in the image 
 
 A job runs in the image `RTE_IMAGE` names, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` by default, unless its form names another. The image brings python and ansible-core, and the collections and libraries the playbooks use. The runner itself brings neither: it is one small binary, without Node.js or Python. Another of the [published images](images.html), or one of your own with python and ansible-core, works too: build it as [Build your own image](images.html#build-your-own-rte) shows, or in the [Designer](designer.html).
 
+A runner pulls an image only when its host does not have it, so an image rebuilt under the same tag is not pulled again: `docker pull` it on the runner's host, or build it under a new tag. On Kubernetes the same holds for each node, except for the tag `latest`, which is always pulled.
+
 ---
 
 ## Which image

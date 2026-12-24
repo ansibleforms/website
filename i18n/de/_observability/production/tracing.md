@@ -2,7 +2,7 @@
 layout: default
 title: "Tracing"
 nav_order: 9
-translated_from: 0f7710090579ac30f3e9ebbeca41d4597e2eaa8d
+translated_from: c18c941ce6be724fe7e2bc07d9f7f0f259c0ceb0
 ---
 
 # Tracing
@@ -99,6 +99,8 @@ tracing:
 
 ## Was gesendet wird
 
-Ein Trace enthält ID, Formular, Typ, Status und Runner des Jobs sowie die Namen seiner Tasks. Er enthält nie den Benutzer, die Feldwerte, die Anmeldedaten, die Hosts oder die Ausgabe: Im Namen eines Tasks werden die Hosts und die Werte des Jobs ab 3 Zeichen durch `***` ersetzt.
+Ein Trace enthält ID, Formular, Typ, Status und Runner des Jobs, seinen Zeitplan und ob er im Check-Modus lief, Methode, Route und Status der Anfrage, die ihn gestartet hat, sowie die Namen seiner Tasks. Er enthält nie den Benutzer, die Feldwerte, die Anmeldedaten, die Hosts oder die Ausgabe: Im Namen eines Tasks werden die Hosts und die Werte des Jobs ab 3 Zeichen durch `***` ersetzt. Ein ganzer Name wird zu `***`, wenn er 500 Zeichen oder mehr hat oder wenn der Job mehr als 5.000 zu verbergende Werte und Hosts hat.
+
+Ein langes Playbook zeigt nur seine ersten Tasks: die ersten 1.000 Ereignisse, seine Plays, Tasks und Fehlschläge zusammen.
 
 Eine Startanfrage mit einem `traceparent`-Header macht den Job zu einem Teil des Traces des Aufrufers. Eine Pipeline, die ein Formular startet, zeigt ihn so in ihrem eigenen Trace.

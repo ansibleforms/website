@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
+translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 ---
 
 # Credenziali
@@ -50,6 +50,7 @@ Dalla 7.3.0 una credenziale da cui dipende una connessione o un accesso può ess
 | Tipi di connessione: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` e `cyberark` | Un runner o un archivio di segreti ne prende l'indirizzo e il segreto |
 | Tipi di accesso: `oidc`, `entraid` e `ldap` | Un provider SSO o una directory LDAP fa accedere gli utenti con essa |
 | `registry`, dalla 7.9.0 | Un [registro](registries.html) le invia al suo indirizzo: chi la indica sceglie dove va l'accesso |
+| `tracing`, dalla 7.13.0 | Un [collettore di tracce](production/tracing.html) la riceve al suo indirizzo, come un registro |
 | `signing_key`, dalla 7.9.0 | Un builder firma con essa le immagini degli ambienti di esecuzione, come il team |
 | Qualsiasi credenziale indicata da un runner | Il runner accede con essa, e anche una modifica del runner stesso richiede un admin |
 | La credenziale PVWA di un [archivio CyberArk](secret-stores/cyberark.html#writing-credentials), dalla 7.6.0 | Ogni scrittura in quel vault passa da essa |

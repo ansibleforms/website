@@ -3,7 +3,7 @@ layout: default
 title: "Een image per job"
 parent: "Uitvoeringsomgevingen"
 nav_order: 4
-translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
+translated_from: 02c60d7317cd54ed549831cb9646320aefd0e195
 ---
 
 # Een image per job
@@ -24,6 +24,8 @@ Voor beheerders: vanaf 7.9.0 draait de [runner](runner/) elke job in het image v
 ## Het image van de jobs
 
 Een job draait in het image dat `RTE_IMAGE` noemt, standaard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, tenzij zijn formulier een ander noemt. Het image brengt python en ansible-core mee, en de collections en bibliotheken die de playbooks gebruiken. De runner zelf brengt geen van beide: hij is één kleine binary, zonder Node.js of Python. Een ander van de [gepubliceerde images](images.html), of een eigen image met python en ansible-core, werkt ook: bouw het zoals [Je eigen image bouwen](images.html#build-your-own-rte) laat zien, of in de [Designer](designer.html).
+
+Een runner pullt een image alleen als zijn host het niet heeft, dus een image dat onder dezelfde tag opnieuw is gebouwd, wordt niet opnieuw gepulld: voer `docker pull` ervoor uit op de host van de runner, of bouw het onder een nieuwe tag. Op Kubernetes geldt hetzelfde voor elke node, behalve voor de tag `latest`, die altijd wordt gepulld.
 
 ---
 

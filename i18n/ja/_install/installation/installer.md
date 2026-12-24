@@ -3,7 +3,7 @@ layout: default
 title: "インストーラー"
 parent: "インストール"
 nav_order: 1
-translated_from: 5d769e968604190bcca1e5af6119039d928875ea
+translated_from: 6eb06775551299af0cbcc6525a5aca02bd2857a7
 ---
 
 # インストーラー
@@ -117,7 +117,7 @@ Docker または Podman の場合、フォルダーには compose ファイル�
 
 **管理者。** `admin` ユーザーのパスワードです。入力ミスで締め出されないよう 2 回入力します。空のままにすると、インストーラーが強力なパスワードを生成します。
 
-**完了。** インストーラーはデータベースのパスワードとシークレットを生成し、AnsibleForms を起動して応答するまで待ちます。その後、開くアドレス、ユーザー、パスワード、フォルダーを表示します。このコントローラー用にインストールしたランナーは参加を求めるので、管理者が **接続 > ランナー** で承認します（ [ランナー](#a-runner) を参照）。
+**完了。** インストーラーはデータベースのパスワードとシークレットを生成し（Docker と Podman では、MySQL の root のパスワードはフォルダーの `.env` にある `MYSQLDB_ROOT_PASSWORD` です）、AnsibleForms を起動して応答するまで待ちます。その後、開くアドレス、ユーザー、パスワード、フォルダーを表示します。このコントローラー用にインストールしたランナーは参加を求めるので、管理者が **接続 > ランナー** で承認します（ [ランナー](#a-runner) を参照）。
 
 ---
 
@@ -204,7 +204,7 @@ root で *このサーバーに直接* （ `--mode native` ）を選ぶと、Doc
 | 対象 | 動き方 |
 |---|---|
 | builder | アプリのバージョンの [ビルダーのリリース](https://github.com/ansibleforms/builder/releases) にある静的バイナリで、その `SHA256SUMS` と照合します。サービス `ansibleforms-builder` として、同じ名前のシステムユーザーで動きます |
-| BuildKit | インストーラーが固定する [moby/buildkit](https://github.com/moby/buildkit) のリリース `v0.35.1` で、インストーラーが同じく固定する SHA-256 と照合します。root のサービス `ansibleforms-buildkitd` として動き、builder のサービスはこれを必要とします |
+| BuildKit | インストーラーが固定する [moby/buildkit](https://github.com/moby/buildkit) のリリースで、インストーラーが同じく固定する SHA-256 と照合します。root のサービス `ansibleforms-buildkitd` として動き、builder のサービスはこれを必要とします |
 
 `builder.env` にはビルダーの `.env` のキーに加えて、フォルダーの `data/` を指す `BUILDER_WORK_PATH` と、BuildKit のソケット `unix:///run/buildkit/buildkitd.sock` を指す `BUILDKIT_HOST` が入ります。このソケットを開けるのはビルダーのグループだけです。ビルドのステップはサーバーのネットワークを共有します。
 
@@ -273,7 +273,7 @@ sudo /usr/local/bin/ansibleforms-installer backup
 sudo /usr/local/bin/ansibleforms-installer upgrade
 ```
 
-`uninstall` は **データ (データベース、フォーム、プレイブック、ログ) も削除しますか?** と質問します。削除するには、インスタンス名（Kubernetes では Helm リリース）を入力します。それ以外の場合は、コンテナー、Pod、サービスを削除してデータは残します。
+`uninstall` は **データ (データベース、フォーム、プレイブック、ログ) も削除しますか?** と質問します。削除するには、インスタンス名（Kubernetes では Helm リリース）を入力します。それ以外の場合は、コンテナー、Pod、サービスを削除してデータは残します。 `--yes` を付けるか端末がない場合、名前は尋ねません。 `uninstall --yes` はデータを残し、 `uninstall --purge --yes` はすぐに削除します。端末がなく `--yes` もない場合は、何も削除しません。
 
 {: .warning }
 > **Kubernetes では、データを削除すると Namespace 全体が削除されます** 。AnsibleForms 以外のものも含め、その中のすべてが対象です。データを残すとボリュームと Secret が残り、インストーラーは後でそれらを削除するためのコマンドを表示します。
@@ -327,7 +327,7 @@ Docker と Podman では、次の環境変数で、レジストリミラー上�
 
 ## 無人実行
 
-`--yes` を付けるか端末がない場合、インストーラーは何も質問しません。フラグがそれぞれの質問に答え、残りは既定値で答えます。言語、リリースノート、管理者のパスワード（ `--admin-password` で指定しない限り生成されます）、確認を省略し、代わりにリリースノートへのリンクを表示します。Docker や Podman がない場合にインストールするのは `--install-runtime` または `--yes` があるときだけで、ランナーとビルダーには `--app-url` が必要です。 `--join` がなければ参加を求めて管理者の承認を待ち、あればすぐに承認されます。Docker 上のコントローラーで、Docker がなければインストールする例です。
+`--yes` を付けるか端末がない場合、インストーラーは何も質問しません。フラグがそれぞれの質問に答え、残りは既定値で答えます。言語、リリースノート、管理者のパスワード（ `--admin-password` で指定しない限り生成されます）、確認を省略し、代わりにリリースノートへのリンクを表示します。Docker や Podman がない場合にインストールするのは `--install-runtime` または `--yes` があるときだけで、ランナーとビルダーには `--app-url` が必要です。そのアドレスの自己署名証明書を信頼するのは `--yes` があるときだけで、なければ停止します。 `--join` がなければ参加を求めて管理者の承認を待ち、あればすぐに承認されます。Docker 上のコントローラーで、Docker がなければインストールする例です。
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \

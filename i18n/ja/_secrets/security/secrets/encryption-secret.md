@@ -3,7 +3,7 @@ layout: default
 title: "暗号化シークレット"
 parent: "暗号化キー"
 nav_order: 1
-translated_from: 7b50556f4e7e5fe2339245933369396d4add8247
+translated_from: 98557f4c081f8acaa6321aed4fbfc051df9f45b6
 ---
 
 # 暗号化シークレット
@@ -31,6 +31,9 @@ translated_from: 7b50556f4e7e5fe2339245933369396d4add8247
 | Slack と Teams の Webhook アドレス | [通知チャネル](../../notification-channels.html) |
 | モデルの API キー（認証情報なしで指定した場合） | 構成シードまたはリポジトリの [チャットアシスタント](../../chat/) 。アプリでは認証情報を指定します |
 | 一時停止中のプレイブックのファクトと変数（ジョブが終わるまで） | なし。 [チェックポイント](../../jobs/pausing.html) が保存します |
+| 起動したジョブのパスワードフィールド（7.13.0 から） | フォーム |
+
+[キーを変更](changing.html) しても、ジョブのパスワードフィールドは再暗号化されません。その場合、古いキーで作成されたジョブの再起動は、 [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) がまだそのキーを保持していない限り拒否されます。フォームをもう一度起動して、パスワードを入力してください。
 
 次のものは、このキーに依存しません。
 

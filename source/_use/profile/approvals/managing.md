@@ -28,7 +28,7 @@ Every user may, unless one of their roles turns the `allowApprovalDelegation` ro
 
 ## Every delegation, in Settings
 
-**Settings > Access > Delegations** lists the delegations of every user, for an admin, with the icon of a user, a group or a role before each delegate. **Add delegation** and **Edit** open the same dialog, with **User** as well. A delegation can also come from a repository with the **Delegations** usage type, in a `controller_approval_delegations:` list (see [Config as code](../../repositories/config-types.html#approval-delegations)), or from the config seed's `approval_delegations:` section:
+**Settings > Access > Delegations** lists the delegations of every user, for those with the `showSettings` or, from 7.13.0, the `showAccessSettings` role option, with the icon of a user, a group or a role before each delegate. **Add delegation** and **Edit** open the same dialog, with **User** as well. A delegation can also come from a repository with the **Delegations** usage type, in a `controller_approval_delegations:` list (see [Config as code](../../repositories/config-types.html#approval-delegations)), or from the config seed's `approval_delegations:` section:
 
 ```yaml
 controller_approval_delegations:

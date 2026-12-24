@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /disclaimer/general.html
 permalink: /disclaimer.html
-translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
+translated_from: e29360765b7817d93acb2a390364ad265990e848
 ---
 
 # 免责声明
@@ -18,7 +18,7 @@ translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
 
 ---
 
-面向管理员：在 **设置 > 访问 > 免责声明** 中要求每位用户接受使用条款，需要 `showSettings` 角色选项。
+面向管理员：在 **设置 > 访问 > 免责声明** 中要求每位用户接受使用条款，需要 `showSettings` 或（从 7.13.0 起）`showAccessSettings` 角色选项。
 
 ---
 

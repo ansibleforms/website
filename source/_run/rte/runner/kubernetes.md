@@ -139,7 +139,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-The claim `af-runner` is yours to make. The volume holds its spool and its files cache, so a restarted runner reads on where it stopped. It finds its jobs' pods by its host name, which is the pod's name unless `hostname` is set: without it a replaced pod does not find them, and their jobs end as abandoned. The chart sets no `hostname`, so there only a container restarted in the same pod finds them.
+The claim `af-runner` is yours to make. The volume holds its spool and its files cache, so a restarted runner reads on where it stopped. It finds its jobs' pods by its host name, which is the pod's name unless `hostname` is set: without it a replaced pod does not find them, and their jobs end as abandoned, or paused with [checkpoints](../../jobs/pausing.html#resuming-after-a-runner-restart). The chart sets no `hostname`, so there only a container restarted in the same pod finds them.
 
 Private images take `RTE_IMAGE_PULL_SECRETS`, the names of the jobs' image pull secrets separated by commas. A [registry](../../registries.html)'s login, which the controller sends with a job, is not used on Kubernetes.
 

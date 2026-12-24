@@ -3,7 +3,7 @@ layout: default
 title: "Respostas e erros"
 parent: "API REST"
 nav_order: 3
-translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
+translated_from: c1edd7d2d8ce7a9cb48d6d3a88afbf95f07fbcd6
 ---
 
 # Respostas e erros
@@ -44,6 +44,7 @@ O código de estado indica o que correu mal:
 | Código | Significado |
 |---|---|
 | `200` | A chamada teve sucesso |
+| `201` | O objeto foi criado: a resposta da maioria das chamadas que criam um, como um agendamento, uma tarefa guardada, um runner ou um cofre de segredos. Lançar uma tarefa e criar um utilizador, um grupo, uma credencial, um repositório ou um token de API respondem `200` |
 | `400` | O pedido está mal formado, por exemplo uma renovação de token sem refresh token, ou um carregamento sem ficheiro |
 | `401` | O token falta, está errado ou expirou: inicie sessão ou renove-o |
 | `403` | As funções do utilizador não permitem a chamada (incluindo aprovar a sua própria tarefa, a menos que a sua aprovação defina `allowSelf: true` ou que seja administrador), ou a conta tem primeiro de fazer algo (ver abaixo) |

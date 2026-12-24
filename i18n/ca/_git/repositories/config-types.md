@@ -3,7 +3,7 @@ layout: default
 title: "Tots els tipus, amb un exemple"
 parent: "Configuració a git"
 nav_order: 1
-translated_from: 1177d284a13b6c488a3178030b5a3ffcf9d194ae
+translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
 ---
 
 # Tots els tipus, amb un exemple
@@ -210,6 +210,8 @@ controller_users:
 
 La `password` d'un usuari local és només una referència `${ENV}`, amb hash en llegir-la. Un usuari extern (`ldap`, `entraid`, `oidc`) només dona la seva `description` i `blocked`. L'admin integrat mai no es llegeix de git ni s'hi escriu.
 
+Un usuari local nou necessita un grup: la seva entrada es rebutja fins que l'entrada d'un grup l'inclou a `users`. Eliminar l'entrada d'un usuari extern bloquejat aixeca el bloqueig: pot tornar a iniciar sessió, així que conserva l'entrada de qui ha marxat.
+
 ---
 
 ## Delegacions d'aprovació
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-El repositori que els conté mai no és als seus propis fitxers, una entrada mai no defineix `use_for_repositories`, i un usuari o un token a la `uri` es rebutja: anomena una credencial en lloc seu. Una entrada eliminada suprimeix el seu repositori, tret que tingui canvis que encara no s'han enviat.
+El repositori que els conté mai no és als seus propis fitxers, una entrada mai no defineix `use_for_repositories`, i un usuari o un token a la `uri` es rebutja: anomena una credencial en lloc seu. Una entrada eliminada suprimeix el seu repositori, tret que tingui canvis que encara no s'han enviat. Quan cap fitxer ja no dona `controller_repositories:`, els repositoris es queden a l'aplicació, desvinculats. Un ús que ja té un altre repositori es rebutja, i la resta de l'entrada s'aplica.
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## Notificacions i syslog
 
-Els canals de notificació i els servidors syslog són llistes d'entrades; una aplicació de Slack, des de la 7.12.0, anomena una credencial per a cadascun dels seus dos tokens.
+Els canals de notificació, els servidors syslog i, des de la 7.13.0, els col·lectors de traces són llistes d'entrades; una aplicació de Slack, des de la 7.12.0, anomena una credencial per a cadascun dels seus dos tokens.
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # els col·lectors de Connexions > Traces
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # una credencial de tipus tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` i les claus de MCP són noms de variable d'entorn en minúscules. Una variable definida a l'entorn real mai no s'escriu, i un mapa que la dona es rebutja. `api_key` és només una referència `${ENV}`, o s'omet.
+`enable_chat` i les claus de MCP són noms de variable d'entorn en minúscules. Una variable definida a l'entorn real mai no s'escriu, i un mapa que la dona es rebutja. `api_key` és només una referència `${ENV}`, o s'omet. Un fitxer que canvia el proveïdor, l'adreça o la comprovació del certificat del xat sense donar-ne la clau o la credencial esborra les desades, de manera que la clau mai no va a un altre servidor.

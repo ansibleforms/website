@@ -3,7 +3,7 @@ layout: default
 title: "Objets gérés"
 parent: "Seed de configuration"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # Objets gérés
@@ -51,7 +51,7 @@ Les identifiants peuvent aussi utiliser un [coffre de secrets](../secret-stores)
 
 ## Objets gérés
 
-Un objet des sections de liste (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` et `labels`) ou d'une section à une seule ligne qui vient du seed est marqué **géré** :
+Un objet des sections de liste (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` et `labels`) ou d'une section à une seule ligne qui vient du seed est marqué **géré** :
 
 - Il est imposé à **chaque** démarrage, si bien que le fichier fait toujours foi.
 - Il est en lecture seule : l'API répond **403**, l'interface désactive Modifier et Supprimer, et sa propre page indique qu'il provient du fichier de seed de configuration et est en lecture seule.
@@ -91,7 +91,7 @@ Un `CONFIG_SEED_PATH` dont le fichier manque ne libère rien : le serveur refuse
 
 ## Paramètres que déclare le seed
 
-Les sections ajoutées depuis la 7.8.0, sauf `registries`, sont possédées moins strictement que les objets gérés, de deux façons.
+Les sections ajoutées depuis la 7.8.0, sauf `registries` et `tracing`, sont possédées moins strictement que les objets gérés, de deux façons.
 
 | Sections | Comment le seed les possède |
 |---|---|

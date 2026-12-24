@@ -3,7 +3,7 @@ layout: default
 title: "Uwierzytelnianie"
 parent: "API REST"
 nav_order: 1
-translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
+translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
 ---
 
 # Uwierzytelnianie
@@ -89,7 +89,7 @@ Widok **Tokeny API** w profilu korzysta z tych endpointów, które działają dl
 | `POST /api/v2/profile/tokens` | Tworzy token z twojej sesji; treść zawiera `expiryDays` (liczbę lub `never`) i opcjonalnie `name` |
 | `DELETE /api/v2/profile/tokens/{sid}` | Unieważnia jeden z Twoich tokenów |
 
-`POST` odpowiada `403`, gdy zostanie wywołany tokenem API (token nie może utworzyć kolejnego), bez `allowApiTokens` lub gdy sesja zalogowała się ponad 10 minut temu (kod `sign_in_again`): najpierw zaloguj się ponownie. Czas życia powyżej maksimum daje odpowiedź `400`.
+`POST` odpowiada `403`, gdy zostanie wywołany tokenem API (token nie może utworzyć kolejnego), bez `allowApiTokens` lub gdy sesja zalogowała się ponad 10 minut temu (kod `sign_in_again`): najpierw zaloguj się ponownie. Czas życia powyżej maksimum jest do niego skracany. Brakujący albo niebędący liczbą co najmniej 1 daje odpowiedź `400`, tak samo jak `never` bez `extendedTokenExpiration`.
 
 ---
 

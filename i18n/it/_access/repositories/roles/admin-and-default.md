@@ -3,7 +3,7 @@ layout: default
 title: "I ruoli admin e default"
 parent: "Ruoli"
 nav_order: 2
-translated_from: c9733aa5cdd64305272f60730d82841c6891ce53
+translated_from: 4883dd859e8747ec73cb9744254e9de5de555c0a
 ---
 
 # I ruoli admin e default
@@ -31,7 +31,7 @@ I membri di `admin` sono amministratori: ogni modulo, il designer, le impostazio
 
 ## Il ruolo default
 
-Ogni utente che ha effettuato l'accesso ha il ruolo `default`, quindi un modulo con `roles: [default]` è aperto a chiunque possa accedere. Non esiste un accesso anonimo: nessuno riceve questo ruolo senza accedere. Non indica gruppi né utenti, perché si applica già a tutti, e le sue `options` sono i valori predefiniti di tutti, come descritto in [Opzioni dei ruoli](../role-options.html).
+Ogni utente che ha effettuato l'accesso ha il ruolo `default`, quindi un modulo con `roles: [default]` è aperto a chiunque possa accedere. Non esiste un accesso anonimo: nessuno riceve questo ruolo senza accedere. Non indica gruppi né utenti, perché si applica già a tutti, né può impostare l'opzione `admin` o limitare le credenziali, gli archivi di segreti o i runner. Le sue `options` sono i valori predefiniti di tutti, come descritto in [Opzioni dei ruoli](../role-options.html).
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
+translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
 ---
 
 # Notificacions de tasques
@@ -54,7 +54,9 @@ Dues llistes diuen quan: `onStatus` per a com acaba una tasca, `onEvent` per al 
 - `success`, `failed` o `aborted`, el resultat de la tasca;
 - `warning`, una tasca que ha acabat però [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (des de la 7.12.0), una tasca que ha acabat amb success, warning o failed i ha canviat alguna cosa en un host; el missatge indica els hosts que ha canviat;
-- `any`, qualsevol final.
+- `any`, qualsevol d'aquests finals.
+
+Una tasca rebutjada no és aquí un final, sinó l'esdeveniment `reject` de més avall, o `timeout` quan la seva aprovació ha caducat. Una tasca `abandoned` no envia res.
 
 `onEvent` es dispara quan li passa alguna cosa a una tasca pel camí:
 
@@ -62,6 +64,8 @@ Dues llistes diuen quan: `onStatus` per a com acaba una tasca, `onEvent` per al 
 - `approve` i `reject`, quan es decideix la seva aprovació, i `timeout`, quan l'ha decidida el temps d'espera de l'aprovació;
 - `delete`, quan s'elimina la tasca;
 - `any`, qualsevol d'aquests.
+
+Una aprovació en diverses [etapes](../forms/approval.html#approvers-and-stages) envia `approve` una sola vegada, quan se n'aprova l'última etapa. Un pas d'un formulari multipas pot tenir `notifications` pròpies: envien el seu `launch` i com ha acabat, mentre que els esdeveniments de la seva aprovació segueixen les `notifications` del formulari.
 
 Un formulari que vol saber cada decisió sobre les seves aprovacions, i les fallades, combina totes dues:
 

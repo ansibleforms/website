@@ -3,7 +3,7 @@ layout: default
 title: "Ansible"
 parent: "Tipos de formulário"
 nav_order: 1
-translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
+translated_from: b6731c91fbc44c6fe969016b805507dd0734294a
 ---
 
 # Formulários de Ansible
@@ -64,7 +64,7 @@ fields: []
 
 Precisa de um runner que execute cada tarefa num contentor próprio, o [runner AnsibleForms](../rte/runner/). O [runner Node](../rte/run.html) executa cada tarefa na sua própria imagem: uma tarefa que indique uma imagem aí falha, dizendo-o, e sob o campo o Designer avisa `Runner <name> runs every job in its own image: name a runner written in Go.` Um nome que não é uma imagem em que uma tarefa possa correr, como um ambiente de execução nunca compilado, também faz a tarefa falhar.
 
-Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador Definições da [sua página](../runners/runner-page.html#the-settings-tab), senão no `RTE_IMAGE` do próprio runner. A página da tarefa mostra a imagem em que correu, como **Imagem**. Um campo chamado `__executionEnvironment__` define-a no lançamento, e um passo ansible de um [formulário multistep](multistep.html) pode indicar o seu.
+Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador Definições da [sua página](../runners/runner-page.html#the-settings-tab), senão no `RTE_IMAGE` do próprio runner. A página da tarefa mostra a imagem em que correu, como **Imagem**. Um campo chamado `__executionEnvironment__` define-a no lançamento. Um passo de um [formulário multistep](multistep.html) não aceita `executionEnvironment`.
 
 ---
 

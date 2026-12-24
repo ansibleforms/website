@@ -2,7 +2,7 @@
 layout: default
 title: "Samenvatting"
 nav_order: 2
-translated_from: ea2b80f0d8caded6fb55c3ad712aa66a3fbde961
+translated_from: cf57ed44d8b43264c2ae84fe82597df53a21ef73
 ---
 
 # Samenvatting
@@ -43,4 +43,4 @@ Elke groep hieronder heeft een kaart met het aantal, en een klik op de kaart ope
 * **Geslaagde jobs vandaag**
 * **Mislukte jobs vandaag**
 
-Vandaag begint om middernacht in de tijdzone van je browser. De pagina toont de jobs die je onder **Jobs** mag zien, en de geplande alleen als je de planningen mag zien. Ze ververst elke 30 seconden, en meteen wanneer een job, een runner of een repository verandert.
+Vandaag begint om middernacht in de tijdzone van je browser. De pagina toont de jobs die je onder **Jobs** mag zien, en de geplande alleen als je de planningen mag zien. Ze ververst elke 30 seconden, en meteen wanneer een job, een runner of een repository verandert. De controles van de pagina **Status** bevragen andere systemen, dus die draaien minder vaak: wanneer de pagina opent, daarna elke 5 minuten, en met **Vernieuwen**.

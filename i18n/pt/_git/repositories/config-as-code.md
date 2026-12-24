@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: 5a2e63122113be7f2f85d893db3169b7c2efd404
+translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
 ---
 
 # Configuração em git
@@ -78,8 +78,13 @@ Um repositório usado para um tipo é mantido em sintonia com a aplicação nos 
 
 | Sentido | O que acontece |
 |---|---|
-| Do git para a aplicação | Depois de cada pull, clone ou reposição do repositório, e quando o servidor arranca, os seus ficheiros são lidos: um nome novo cria um objeto, uma entrada alterada altera-o, uma entrada removida remove-o |
+| Do git para a aplicação | Depois de cada pull, clone ou reposição do repositório, e quando o servidor arranca, os seus ficheiros são lidos: um nome novo cria um objeto, uma entrada alterada altera-o, uma entrada removida remove-o. Depois de uma reposição, um objeto sem entrada é antes mantido na aplicação, desligado do repositório |
 | Da aplicação para o git | Guardar na aplicação escreve de volta no ficheiro da entrada: só os campos alterados, mantendo os comentários do ficheiro, as outras chaves e as outras entradas. Um objeto novo vai para o fim do primeiro ficheiro que dá a chave do tipo, senão para um ficheiro na raiz com o nome do tipo (`credentials.yaml`, `delegations.yaml`), criado para isso; eliminar remove a sua entrada. Fica à espera do **Push** do repositório |
+
+O que uma entrada omite, ou remove de propósito, segue duas regras, à parte as funções, as categorias e os ambientes de execução:
+
+- **Uma chave removida** de uma entrada de uma lista volta ao valor que um objeto novo recebe; só um segredo é mantido. Num tipo que é um único mapa, como `controller_defaults:`, o que o ficheiro omite fica como a aplicação o tem.
+- **`state: absent`** numa entrada de uma lista remove o seu objeto, tal como remover a entrada, também depois de uma reposição. O config seed não o aceita.
 
 Algumas entradas não são aplicadas tal como estão, e a saída do pull di-lo:
 

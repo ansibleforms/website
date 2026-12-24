@@ -2,7 +2,7 @@
 layout: default
 title: "Executar un workflow"
 nav_order: 4
-translated_from: 8423fcb2d150bb0614e09623a8845761b3611fac
+translated_from: 64703da6570549e206ec39fc8084f797500d3224
 ---
 
 # Executar un workflow
@@ -81,7 +81,7 @@ Un formulari de workflow sense `approval` també reté la tasca en un node d'apr
 
 ## Avortar
 
-**Avorta** en una tasca de workflow en execució l'atura: les tasques dels nodes en curs s'avorten, no comença res més, i l'aprovació que estigui esperant es cancel·la. Una tasca de workflow que espera una aprovació també es pot avortar. Per retenir un workflow en lloc d'aturar-lo, [posa'l en pausa](../jobs/pausing.html) (des de la 7.10.0): els seus nodes en curs acaben, i no comença res més fins que es reprèn.
+**Avorta** en una tasca de workflow en execució l'atura: les tasques dels nodes en curs s'avorten, no comença res més, i l'aprovació que estigui esperant es cancel·la. Una tasca de workflow que espera una aprovació no té cap botó **Avorta**: fes que es rebutgi l'aprovació, o avorta la tasca a través de l'[API](../api/jobs.html). Per retenir un workflow en lloc d'aturar-lo, [posa'l en pausa](../jobs/pausing.html) (des de la 7.10.0): els seus nodes en curs acaben, i no comença res més fins que es reprèn.
 
 ---
 

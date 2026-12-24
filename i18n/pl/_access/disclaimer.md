@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /disclaimer/general.html
 permalink: /disclaimer.html
-translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
+translated_from: e29360765b7817d93acb2a390364ad265990e848
 ---
 
 # Zastrzeżenie
@@ -18,7 +18,7 @@ Warunki, które każdy użytkownik akceptuje raz przed użyciem aplikacji, zapis
 
 ---
 
-Dla administratorów: poproś każdego użytkownika o akceptację warunków korzystania w **Ustawienia > Dostęp > Zastrzeżenie**, z opcją roli `showSettings`.
+Dla administratorów: poproś każdego użytkownika o akceptację warunków korzystania w **Ustawienia > Dostęp > Zastrzeżenie**, z opcją roli `showSettings` lub, od wersji 7.13.0, `showAccessSettings`.
 
 ---
 

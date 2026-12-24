@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # Formulare und Jobs
@@ -40,6 +40,10 @@ Die Seite zur Benutzerauthentifizierung, mit Unterstützung für lokale, LDAP-, 
 Das Haupt-Dashboard zeigt alle verfügbaren Formulare, nach Kategorie geordnet.
 
 ![Dashboard](../assets/screenshots/dashboard.jpg)
+
+Die Lupe in der Kopfzeile, `/` oder `Ctrl+K` (`Cmd+K` auf einem Mac) öffnet eine Suche über die Formulare und Seiten, die Sie öffnen dürfen: Die Pfeiltasten bewegen durch die Ergebnisse, und `Enter` öffnet eines.
+
+Nach einem Upgrade zeigt ein bereits offener Tab unter der Kopfzeile *Eine neuere Version von AnsibleForms ist verfügbar.* **Neu laden** lädt die neue Version; nichts lädt von selbst neu, speichern Sie also zuerst, was Sie in ein Formular eingegeben haben.
 
 ---
 

@@ -4,7 +4,7 @@ title: "Hardening"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
+translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
 ---
 
 # Hardening
@@ -41,7 +41,7 @@ Het raden van wachtwoorden wordt door drie limieten afgeremd. De mislukte poging
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Hoe lang een account geblokkeerd blijft, en het venster waarin mislukte pogingen worden geteld. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Verzoeken per minuut van één adres, per app-node, op de callbacks voor aanmelden, afmelden, tokenvernieuwing en single sign-on. |
 
-Een geblokkeerd account of een tegengehouden adres krijgt `429` met een header `Retry-After`, voordat er een wachtwoord wordt gecontroleerd en ongeacht of het account bestaat; boven `AUTH_RATE_LIMIT` is het antwoord ook `429`. Een geslaagde aanmelding wist de telling van het account, en dat doet ook een admin die het wachtwoord van de gebruiker instelt. `0` schakelt een limiet uit; `LOGIN_LOCKOUT_MINUTES=0` schakelt zowel de blokkering als de limiet per adres uit.
+Een geblokkeerd account of een tegengehouden adres krijgt `429` met een header `Retry-After`, voordat er een wachtwoord wordt gecontroleerd en ongeacht of het account bestaat; boven `AUTH_RATE_LIMIT` is het antwoord ook `429`. Een onjuist huidig wachtwoord, wanneer gebruikers hun eigen wachtwoord wijzigen, telt als een mislukte aanmelding. Een geslaagde aanmelding wist de telling van het account, en dat doet ook een admin die het wachtwoord van de gebruiker instelt. `0` schakelt een limiet uit; `LOGIN_LOCKOUT_MINUTES=0` schakelt zowel de blokkering als de limiet per adres uit.
 
 `LOGIN_MAX_FAILURES_PER_IP` en `AUTH_RATE_LIMIT` tellen per clientadres: stel achter een reverse proxy `TRUST_PROXY` in, zodat het adres dat van de client is en niet dat van de proxy, zie [Clientadressen](../production/reverse-proxy.html#client-addresses).
 
@@ -84,7 +84,7 @@ Vanaf 7.3.0 controleren de REST-hulpfuncties het certificaat van het endpoint, z
 
 De extravars en uitvoer van jobs worden in de database opgeslagen en getoond aan iedereen die de job kan zien:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars waarvan de sleutel overeenkomt, worden getoond als `********`. De standaard is `password|secret|token`; wachtwoordvelden worden altijd gemaskeerd. Breid het uit met de namen die je formulieren gebruiken, bijvoorbeeld `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars waarvan de sleutel overeenkomt, worden getoond als `********`. De standaard is `password|secret|token`; wachtwoordvelden worden altijd gemaskeerd, en vanaf 7.13.0 [versleuteld](secrets/encryption-secret.html#what-it-encrypts) in de database. Breid het uit met de namen die je formulieren gebruiken, bijvoorbeeld `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : beperkt het object `ansibleforms_user` dat met elke job wordt meegestuurd, dat anders het hele groepslidmaatschap van de gebruiker bevat.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) verbergt alleen taken die ruis geven; verberg geheimen met `no_log`. De geheimen van de referenties die een job gebruikt, worden in zijn uitvoer gemaskeerd, maar niet wat een playbook zelf leest of maakt.
 
@@ -131,6 +131,7 @@ Sommige [rolinstellingen](../repositories/role-options.html) geven meer dan hun 
 | `allowScheduledJobs` | Een gebruiker met deze instelling ziet elke planning en kan ze wijzigen, en een planning draait met adminrechten, voor elk formulier. Behandel haar als instelling op adminniveau. |
 | `allowBackupOps` | Omvat **terugzetten**, wat de hele database vervangt. |
 | `showSettings` | Opent de beheerpagina's. Zonder de rol admin kan ze de accounts en groepen die admin toekennen niet wijzigen, zie [Gebruikers en groepen](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | Beheert vanaf 7.13.0 de gebruikers, groepen, delegaties en de disclaimer zonder de andere instellingen. Ze kan alleen accounts en groepen wijzigen met niet meer rechten dan die van de gebruiker zelf. |
 | `showLogs` | Toont het serverlog, dat hostnamen, gebruikersnamen en foutdetails kan bevatten. |
 | `showConnectionsSettings` | Opent de verbindingspagina's: referenties, runners, meldingskanalen en meer. Runners en secret stores toevoegen, wijzigen en verwijderen blijft voorbehouden aan een admin, net als de referenties van verbindingen en aanmeldingen. Bij een repository blijven toevoegen of verwijderen en het wijzigen van het adres, de branch of de vlaggen `use_for_*` voorbehouden aan een admin. |
 | `showAllJobLogs` | Toont de jobs van elke gebruiker, niet alleen de eigen. |

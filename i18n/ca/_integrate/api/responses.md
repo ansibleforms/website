@@ -3,7 +3,7 @@ layout: default
 title: "Respostes i errors"
 parent: "API REST"
 nav_order: 3
-translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
+translated_from: c1edd7d2d8ce7a9cb48d6d3a88afbf95f07fbcd6
 ---
 
 # Respostes i errors
@@ -44,6 +44,7 @@ El codi d'estat indica què ha anat malament:
 | Codi | Significat |
 |---|---|
 | `200` | La crida ha tingut èxit |
+| `201` | S'ha creat l'objecte: la resposta de la majoria de crides que en creen un, com ara una programació, una tasca desada, un runner o un magatzem de secrets. Llançar una tasca i crear un usuari, un grup, una credencial, un repositori o un token d'API responen `200` |
 | `400` | La petició està mal formada, per exemple una renovació de token sense token de renovació, o una pujada sense fitxer |
 | `401` | El token falta, és incorrecte o ha caducat: inicia sessió o renova'l |
 | `403` | Els rols de l'usuari no permeten la crida (inclòs aprovar la teva pròpia tasca, tret que la seva aprovació defineixi `allowSelf: true` o siguis administrador), o el compte ha de fer alguna cosa abans (vegeu més avall) |

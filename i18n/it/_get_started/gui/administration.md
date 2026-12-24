@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8e48cbdfd99737efce6489df13935121190c646a
+translated_from: 263d14a83b0008d610840048514439361942a046
 ---
 
 # Amministrazione
@@ -33,7 +33,7 @@ Il menu Impostazioni: il sistema, il suo aspetto, l'accesso e le connessioni, e 
 |---|---|
 | `showAppearanceSettings` | Le pagine di **Aspetto** |
 | `showAccessSettings` | Le pagine di **Accesso**, tranne **LDAP** e **SSO**, dalla 7.13.0; si può modificare solo ciò che non ha più diritti dell'utente stesso |
-| `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog**; repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
+| `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog** e **Tracciamento**; repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
 
 Vedi [Ruoli](../repositories/role-options.html) per le opzioni di ruolo.
 
@@ -47,11 +47,13 @@ Dalla 7.3.0 gli elenchi delle impostazioni e le pagine dei record condividono un
 |---|---|
 | Casella di ricerca | La prima di quella riga in ogni pagina delle impostazioni e pagina di record. Una parola restringe tutte le schede insieme: i campi, le righe o le linee corrispondenti compaiono sotto il nome della loro scheda |
 | Righe per pagina | Una tabella mostra tante righe quante ne entrano nello schermo finché non si sceglie un numero di righe per pagina: 10, 20, 50 o 100 |
-| Colonne | Ogni colonna con un nome si può ordinare, e una cella vuota mostra `–` |
+| Colonne | Ogni colonna con un nome si può ordinare, e una cella vuota mostra `–`. Dalla 7.1.0, trascina la linea a destra dell'intestazione di una colonna per ridimensionarla; un doppio clic le ridà la sua larghezza |
+| Pulsante **Colonne** | Mostra o nasconde le colonne. **Salva come preimpostazione** conserva la scelta con un nome, in questo browser |
+| **Esporta CSV** | Salva le righe spuntate, o tutte le righe che la ricerca mantiene quando nessuna è spuntata, con tutte le loro colonne |
 | Caselle di controllo | Le righe le hanno solo dove si può fare qualcosa con le righe spuntate, e il menu della riga (⋮) offre la stessa azione |
 | Menu della riga | Etichette brevi, come **Modifica** ed **Elimina**. Un elenco con una colonna **Abilitato** la mette per prima, e offre **Attiva** o **Disattiva** nel menu di ogni riga, a seconda dei casi |
 
-Gli elenchi con una colonna **Abilitato** sono i provider SSO, le directory LDAP, i runner, le pianificazioni, i canali di notifica, i server syslog, gli annunci, le etichette e le versioni del disclaimer, e dalla 7.9.0 i repository, i registri, le credenziali, gli archivi di segreti, i database e i builder.
+Gli elenchi con una colonna **Abilitato** sono i provider SSO, le directory LDAP, i runner, le pianificazioni, i canali di notifica, i server syslog, gli annunci, le etichette e le versioni del disclaimer, e dalla 7.9.0 i repository, i registri, le credenziali, gli archivi di segreti, i database e i builder, e dalla 7.13.0 i collettori di tracce.
 
 ---
 
@@ -61,7 +63,7 @@ L'istanza stessa: le sue impostazioni, il suo stato di salute e i suoi backup.
 
 | Pagina | A cosa serve |
 |---|---|
-| **Generale** | Le variabili d'ambiente, in schede da Server a Registrazione. Vedi [Variabili d'ambiente](../customization/). |
+| **Generale** | Le variabili d'ambiente del server, in schede da Server a Registrazione, tranne quelle che si modificano in un'altra pagina (**MCP**, **Assistente chat**, le [attività di sistema](../jobs/system-tasks.html)) o che solo l'ambiente imposta, come `OTEL_*`. Vedi [Variabili d'ambiente](../customization/). |
 | **Backup** | Crea, ripristina ed elimina i backup del database e delle cartelle locali del Designer. Vedi [Backup](../production/backups.html). |
 
 ![Impostazioni > Generale](../assets/screenshots/settings.jpg)

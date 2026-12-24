@@ -3,7 +3,7 @@ layout: default
 title: "Risposte ed errori"
 parent: "API REST"
 nav_order: 3
-translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
+translated_from: c1edd7d2d8ce7a9cb48d6d3a88afbf95f07fbcd6
 ---
 
 # Risposte ed errori
@@ -44,6 +44,7 @@ Il codice di stato dice cosa è andato storto:
 | Codice | Significato |
 |---|---|
 | `200` | La chiamata è riuscita |
+| `201` | L'oggetto è stato creato: la risposta della maggior parte delle chiamate che ne creano uno, come una pianificazione, un job salvato, un runner o un archivio di segreti. Avviare un job e creare un utente, un gruppo, una credenziale, un repository o un token API rispondono `200` |
 | `400` | La richiesta è malformata, per esempio un rinnovo del token senza refresh token, o un upload senza file |
 | `401` | Il token manca, è sbagliato o è scaduto: accedi o rinnovalo |
 | `403` | I ruoli dell'utente non consentono la chiamata (compreso approvare un proprio job, a meno che la sua approvazione non imposti `allowSelf: true` o tu sia un admin), o l'account deve prima fare qualcosa (vedi sotto) |

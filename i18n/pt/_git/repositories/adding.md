@@ -3,7 +3,7 @@ layout: default
 title: "Adicionar um repositório"
 parent: "Repositórios git"
 nav_order: 1
-translated_from: 17ec06903b7e6a7ccf99d031ad2d5d97bd7cf639
+translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
 ---
 
 # Adicionar um repositório
@@ -39,7 +39,7 @@ A partir da 7.11.0 um repositório cujo último pull ou push falhou também cont
 | **Editar** | Alterar os campos abaixo |
 | **Pull** | Clona o repositório, ou faz pull quando a cópia de trabalho já existe; recusado enquanto tiver alterações ainda não enviadas, consulte [Alterações locais](pulling.html#local-changes) |
 | **Push** | Fazer commit e push da cópia de trabalho; só nos repositórios com um tipo de utilização marcado, e ativo só enquanto há alterações por enviar |
-| **Repor** | Eliminar a cópia de trabalho e cloná-la de novo, o que descarta as alterações locais |
+| **Repor** | Eliminar a cópia de trabalho e cloná-la de novo, o que descarta as alterações locais. Um objeto criado na aplicação e nunca enviado com push fica na aplicação, [desligado do repositório](config-as-code.html#both-ways-git-and-the-app) |
 | **Alterar credenciais** | Abrir o separador **Credenciais** do repositório, para escolher a credencial que o git usa |
 | **Ativar** ou **Desativar** | Liga-o ou desliga-o de imediato, conforme o caso (a partir da 7.9.0), consulte [Desativar um repositório](#turning-a-repository-off) |
 | **Mostrar saída do último pull** | Mostrar a saída do git do último clone, pull ou reposição, com a palavra-passe oculta |

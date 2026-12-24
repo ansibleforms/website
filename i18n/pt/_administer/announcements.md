@@ -7,7 +7,7 @@ redirect_from:
   - /announcements/list.html
   - /announcements/adding-one.html
 permalink: /announcements.html
-translated_from: 733d2819d52ad170352850b845826cf1c451ef28
+translated_from: 8bfb4768c120cf007b3a09deeb002b32f51fa2cf
 ---
 
 # Anúncios
@@ -31,7 +31,7 @@ A página precisa da opção de função `showSettings` ou `showAppearanceSettin
 
 Os anúncios aparecem como uma linha sob o cabeçalho de todas as páginas, para todos os utilizadores com sessão iniciada, cada um na cor do seu tipo.
 
-Podem aparecer vários ativados ao mesmo tempo, o mais recente primeiro. A página de início de sessão e um formulário incorporado noutro site não mostram nenhum.
+Podem aparecer vários ativados ao mesmo tempo, o mais recente primeiro. A página de início de sessão não mostra nenhum.
 
 Cada um tem um botão de fechar. Um anúncio fechado continua fechado nesse separador do navegador até o separador ser fechado, ou até a sua mensagem ou a sua data de fim mudarem. Um anúncio guardado chega de imediato a todos os navegadores abertos; um que atinge a sua data de início ou de fim aparece ou desaparece neles em menos de um minuto.
 

@@ -3,7 +3,7 @@ layout: default
 title: "W Projektancie"
 parent: "Środowiska wykonawcze"
 nav_order: 2
-translated_from: 93e399aefa33edc46ef10f9aecff933c6eaf03e8
+translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 ---
 
 # Środowiska wykonawcze w Projektancie
@@ -81,7 +81,7 @@ Przed 7.10.0 klucz nazywał się `runner_rte:` i nadal jest odczytywany: Projekt
 | `python` | Python obrazu, od 3.11 do 3.15; 3.15, gdy pominięty |
 | `ansible_core` | Wydanie ansible-core (`2.22`) lub wersja (`2.22.0`) działająca na tym pythonie; najnowsze pasujące, gdy pominięty |
 | `ansible_collections` | Kolekcje, każda ze swoim `name` (namespace.name), opcjonalną `version` (najnowsza, gdy pominięta) i opcjonalnym `source`, czyli serwerem Galaxy, z którego pochodzi. To, czego każda kolekcja potrzebuje, jej `requirements.txt` i `bindep.txt` (lub jej `meta/execution-environment.yml`), jest instalowane razem z nią, jak robi to ansible-builder |
-| `python_packages` | Pakiety pythona, jako wiersze pliku `requirements.txt` |
+| `python_packages` | Pakiety pythona, jako wiersze pliku `requirements.txt`; wiersz zaczynający się od `-`, czyli opcja taka jak `-r` lub `--index-url`, jest odrzucany |
 | `os_packages` | Pakiety Debiana 13 (trixie) |
 | `registry` | `name`: rejestr z [Połączenia > Rejestry](../registries.html), który zawiera jego adres, sprawdzanie TLS i login; `path`: ścieżka obrazu w nim, jego nazwa, gdy pominięta; `tag`: `app`, wydanie aplikacji (`7.9.0`), aby ponowne budowanie podążało za każdą aktualizacją, albo własny tag |
 | `sbom` | Wypycha razem z obrazem wykaz składników oprogramowania (SBOM); włączone, gdy pominięte, `false` go wyłącza |

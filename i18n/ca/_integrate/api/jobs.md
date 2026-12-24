@@ -3,7 +3,7 @@ layout: default
 title: "Tasques"
 parent: "API REST"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # Tasques
@@ -158,7 +158,7 @@ Aquests endpoints llegeixen més dades d'una tasca:
 | `GET /api/v2/job/{id}/events` | Els esdeveniments estructurats d'una tasca de playbook (des de la 7.3.0, per a un playbook en un runner d'AnsibleForms de la 7.3.0 o posterior): cada play, tasca, resultat per host i el resum, amb els seus `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Un d'aquests esdeveniments amb tot el seu `result`, tal com el mostra el diàleg **Resultat de la tasca**; `400` quan `order` no és un nombre enter, `404` quan la tasca no té aquest esdeveniment |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un node d'una tasca de workflow: `{ "node", "job", "extravars", "artifacts" }`, on `job` és l'ID de la tasca pròpia del node, o `null` quan el node no s'ha executat. |
-| `GET /api/v2/job/{id}/votes` | Des de la 7.12.0, els vots de les aprovacions de la tasca, els més antics primer: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at` i el `title` de l'aprovació |
+| `GET /api/v2/job/{id}/votes` | Des de la 7.12.0, els vots de les aprovacions de la tasca, els més antics primer: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at`, el `title` de l'aprovació i `round` (un id que comparteixen els vots d'una mateixa aprovació). El vot d'un [delegat](../profile/approvals/delegating.html) també té `on_behalf_of`, l'usuari per a qui compta, i `on_behalf_via`, el grup o el rol a través del qual ha arribat |
 | `GET /api/v2/job/{id}/relaunch-options` | A partir de la 7.7.0, el que pot ser un rellançament a més del complet: `{ "failedHosts", "fromFailedNode" }` (vegeu més avall); `403` per a un usuari que no pot rellançar la tasca |
 
 ---

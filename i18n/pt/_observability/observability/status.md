@@ -2,7 +2,7 @@
 layout: default
 title: "Estado"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Estado
@@ -43,6 +43,8 @@ Cada verificação está verde (saudável), âmbar (requer atenção) ou vermelh
 | Armazenamento de tarefas | O tamanho das tabelas de tarefas, âmbar acima de 1 GB quando não há retenção de tarefas definida |
 | Pastas com permissão de escrita | Todas as pastas configuradas podem ser escritas |
 | Espaço em disco | O disco que contém as cópias de segurança, âmbar a partir de 85% de uso e vermelho a partir de 95% |
+
+Um repositório, um cofre de segredos ou um runner desativado não é verificado, a partir da 7.13.0: os detalhes da sua linha nomeiam-no.
 
 ---
 

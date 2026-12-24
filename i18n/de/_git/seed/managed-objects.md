@@ -3,7 +3,7 @@ layout: default
 title: "Verwaltete Objekte"
 parent: "Config-Seed"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # Verwaltete Objekte
@@ -51,7 +51,7 @@ Anmeldedaten können auch einen [Secret Store](../secret-stores) verwenden (`sec
 
 ## Verwaltete Objekte
 
-Ein Objekt der Listenabschnitte (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` und `labels`) oder eines einzeiligen Abschnitts, das aus dem Seed stammt, wird als **verwaltet** markiert:
+Ein Objekt der Listenabschnitte (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` und `labels`) oder eines einzeiligen Abschnitts, das aus dem Seed stammt, wird als **verwaltet** markiert:
 
 - Es wird bei **jedem** Start durchgesetzt, sodass die Datei maßgeblich bleibt.
 - Es ist schreibgeschützt: Die API antwortet mit **403**, die Oberfläche deaktiviert Bearbeiten und Löschen, und seine eigene Seite sagt, dass es aus der Config-Seed-Datei stammt und schreibgeschützt ist.
@@ -91,7 +91,7 @@ Ein `CONFIG_SEED_PATH`, dessen Datei fehlt, gibt nichts frei: Der Server verweig
 
 ## Einstellungen, die der Seed deklariert
 
-Die seit 7.8.0 hinzugekommenen Abschnitte, außer `registries`, gehören dem Seed weniger streng als die verwalteten Objekte, auf zwei Arten.
+Die seit 7.8.0 hinzugekommenen Abschnitte, außer `registries` und `tracing`, gehören dem Seed weniger streng als die verwalteten Objekte, auf zwei Arten.
 
 | Abschnitte | Wie der Seed sie besitzt |
 |---|---|

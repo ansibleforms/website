@@ -32,6 +32,8 @@ spec:
       labels: { app: ansibleforms }
     spec:
       terminationGracePeriodSeconds: 120
+      securityContext:
+        fsGroup: 1000   # the app runs as uid 1000 and writes the persistent volume
       containers:
         - name: ansibleforms
           image: ghcr.io/ansibleforms/ansibleforms:7

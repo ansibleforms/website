@@ -5,7 +5,7 @@ parent: "表单文件"
 nav_order: 2
 redirect_from:
   - /config/categories.html
-translated_from: ab00cb8b8f20b8a31cd130d0f799cac6ac4ffbb7
+translated_from: 1ea44155dfbcdd77140eee2d306637d7d176af53
 ---
 
 # 类别
@@ -84,7 +84,7 @@ categories:
 
 | 选项卡 | 显示的内容 |
 |---|---|
-| **可视化** | 以表格显示类别：**添加类别**、**添加子类别**、上移或下移、嵌套到上方类别下或移出其父类别 |
+| **可视化** | 以表格显示类别：**添加类别**、上移或下移、嵌套到上方类别下或移出其父类别。**添加子类别** 位于工具栏的 **编辑类别** 中 |
 | **YAML** | 文件的原样，保留其注释，顶层键只有 `controller_categories:` |
 | **预览** | 由类别构建的表单页面菜单 |
 

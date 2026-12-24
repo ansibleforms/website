@@ -2,7 +2,7 @@
 layout: default
 title: "Een formulier starten"
 nav_order: 1
-translated_from: 8ac01d69e3b63d003648a43c5649ccd27bab632a
+translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
 ---
 
 # Een formulier starten
@@ -46,6 +46,9 @@ Open het formulier en vul de velden in. Een veld kan van een ander afhangen: een
 - **Zoeken**, boven de velden, markeert de velden waarvan de naam de getypte tekst bevat; **Enter** gaat naar het volgende.
 - **Laden uit opslag**, boven de velden als je rol het heeft, vult het formulier met waarden die je eerder hebt [opgeslagen](jobs/stored-jobs.html).
 - **Toon extravars**, als je rol het heeft, laat vooraf zien wat de job zal ontvangen.
+- **Een link met waarden**: `/form/<name>?field=value` opent het formulier met dat veld ingevuld, in plaats van de standaardwaarde ervan. Combineer er meerdere met `&`, en herhaal een veld dat meerdere waarden aanneemt: `?env=dev&env=test`.
+- **Het waarschuwingenpaneel**: een oranje driehoek boven de velden geeft aan dat het formulier een probleem heeft, zoals een query die mislukt of een verwijzing naar een onbekend veld; klik erop om ze te lezen.
+- **De debugknoppen**, met de [rolinstelling](repositories/role-options.html) `showDebugButtons`: het vergrootglas boven de velden toont de verborgen velden, dat naast een veld de expressie ervan, en het oog de ruwe waarde.
 
 ---
 

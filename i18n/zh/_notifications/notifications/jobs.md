@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
+translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
 ---
 
 # 作业通知
@@ -54,7 +54,9 @@ notifications:
 - `success`、`failed` 或 `aborted`，作业的结果；
 - `warning`，已结束但[需要关注](../jobs/statuses.html#a-job-that-needs-attention)的作业；
 - `changed`（从 7.12.0 起），以成功、警告或失败结束并在某台主机上做了更改的作业；消息会写明它更改了哪些主机；
-- `any`，每一种结束。
+- `any`，以上每一种结束。
+
+被拒绝的作业在这里不算结束，而是下面的事件 `reject`；如果其审批超时，则为 `timeout`。`abandoned` 作业不发送任何内容。
 
 `onEvent` 在作业运行过程中发生某事时触发：
 
@@ -62,6 +64,8 @@ notifications:
 - `approve` 和 `reject`，在其审批被决定时，以及 `timeout`，在审批超时做出决定时；
 - `delete`，在作业被删除时；
 - `any`，以上每一种。
+
+分多个[阶段](../forms/approval.html#approvers-and-stages)的审批只发送一次 `approve`，即在最后一个阶段获得批准时。多步骤表单的步骤可以有自己的 `notifications`：它们会发送该步骤的 `launch` 及其结束方式，而其审批的事件则遵循表单的 `notifications`。
 
 想要得知其审批的每个决定以及失败情况的表单，可以将两者结合：
 

@@ -149,6 +149,8 @@ The Forms, Categories and Constants restore a whole backup at once, with **Make 
 
 From 7.9.0 **New inventory** makes the inventory in the local inventories folder first, so no repository is needed to start one. It asks the inventory's name first, checked as it is typed: letters, digits, dots, dashes and underscores, and no inventory of that name yet. The inventory is then a folder of [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) with its `inventory.yaml` and `group_vars/all.yaml`, and a form names it with `inventory:` as any other.
 
+In the explorer, two buttons on an inventory's row, **New group vars file** and **New host vars file**, ask the name of a group or a host and make its file, `group_vars/<name>.yaml` or `host_vars/<name>.yaml`. A dynamic inventory, a YAML file with a `plugin:`, shows no groups or hosts: the **Visual** and **Preview** tabs say which plugin reads its hosts when the playbook runs, and it is edited on the **YAML** tab.
+
 Its **Push**, orange once it is saved, saves it in git: each inventories repository is one inventory, so it always goes into a new repository. Its dialog's **New repository** opens the repositories' **New** dialog, named after the inventory and with the **Inventories** usage ticked; once the repository is cloned, the inventory moves into it and is pushed. This needs `allowInventoryDesign` and access to **Settings > Connections > Repositories**.
 
 ---

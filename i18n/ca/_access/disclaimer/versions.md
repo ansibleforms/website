@@ -3,7 +3,7 @@ layout: default
 title: "Versions"
 parent: "Avís legal"
 nav_order: 2
-translated_from: e1005be5280055be5157552984ddfeb270d12560
+translated_from: 66d7c98c1172f84b9672c6ce1d9c295b3d5338e7
 ---
 
 # Versions
@@ -44,9 +44,9 @@ Un clic en una fila, o **Edita** al menú de la fila, obre la [pàgina de la ver
 
 | Camp | Significat |
 |---|---|
-| **Títol** | El títol del diàleg, com ara Condicions d'ús |
+| **Títol** | El títol del diàleg, com ara Condicions d'ús, de 200 caràcters com a màxim |
 | **Text** | El que accepten els usuaris, com a màxim 20000 caràcters. Text pla: es conserven els salts de línia |
-| **Casella** | El que marquen els usuaris abans de poder acceptar, al principi "He llegit i accepto aquestes condicions." |
+| **Casella** | El que marquen els usuaris abans de poder acceptar, al principi "He llegit i accepto aquestes condicions.", de 200 caràcters com a màxim |
 
 Tots tres són obligatoris. La versió activada fins aleshores continua sent la que accepten els usuaris, així que pots preparar un text nou per endavant.
 

@@ -38,6 +38,8 @@ For an SSH remote, AnsibleForms authenticates with its own key pair, which it ge
 
 The key pair lives in `.ssh/id_rsa` under [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), so keep that folder on persistent storage, or the key changes when the container is recreated.
 
+To use another key, paste it in **Private key** on the same tab and click **Save**. It replaces the current one, which cannot be read back, and its public key is made from it: add that one on the git servers.
+
 On a clone with a `user@host:path` Uri, AnsibleForms first runs `ssh-keyscan` on the host and adds its key to the known hosts. For other remotes, add the host on the **Known hosts** tab of **Settings > Connections > SSH** before the first clone.
 
 ### Custom git commands

@@ -3,7 +3,7 @@ layout: default
 title: "Oggetti gestiti"
 parent: "Config seed"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # Oggetti gestiti
@@ -51,7 +51,7 @@ Le credenziali possono anche usare un [archivio di segreti](../secret-stores) (`
 
 ## Oggetti gestiti
 
-Un oggetto delle sezioni a lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` e `labels`) o di una sezione a riga singola che viene dal seed è contrassegnato come **gestito**:
+Un oggetto delle sezioni a lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` e `labels`) o di una sezione a riga singola che viene dal seed è contrassegnato come **gestito**:
 
 - Viene imposto a **ogni** avvio, così il file resta la fonte autorevole.
 - È in sola lettura: l'API risponde **403**, l'interfaccia disabilita Modifica ed Elimina, e la sua pagina dice che viene dal file del config seed ed è in sola lettura.
@@ -91,7 +91,7 @@ Un `CONFIG_SEED_PATH` il cui file manca non rilascia nulla: il server invece si 
 
 ## Impostazioni che il seed dichiara
 
-Le sezioni aggiunte dalla 7.8.0 in poi, tranne `registries`, sono possedute in modo meno rigido degli oggetti gestiti, in due modi.
+Le sezioni aggiunte dalla 7.8.0 in poi, tranne `registries` e `tracing`, sono possedute in modo meno rigido degli oggetti gestiti, in due modi.
 
 | Sezioni | Come il seed le possiede |
 |---|---|

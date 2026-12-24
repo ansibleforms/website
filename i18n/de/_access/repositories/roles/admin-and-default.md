@@ -3,7 +3,7 @@ layout: default
 title: "Die Rollen admin und default"
 parent: "Rollen"
 nav_order: 2
-translated_from: c9733aa5cdd64305272f60730d82841c6891ce53
+translated_from: 4883dd859e8747ec73cb9744254e9de5de555c0a
 ---
 
 # Die Rollen admin und default
@@ -31,7 +31,7 @@ Die Mitglieder von `admin` sind Admins: jedes Formular, der Designer, die Einste
 
 ## Die Rolle default
 
-Jeder angemeldete Benutzer hat die Rolle `default`, daher steht ein Formular mit `roles: [default]` jedem offen, der sich anmelden kann. Es gibt keinen anonymen Zugriff: Niemand erhält diese Rolle, ohne sich anzumelden. Sie nennt keine Gruppen und keine Benutzer, da sie bereits für alle gilt, und ihre `options` sind die Standardwerte für alle, wie unter [Rollenoptionen](../role-options.html) beschrieben.
+Jeder angemeldete Benutzer hat die Rolle `default`, daher steht ein Formular mit `roles: [default]` jedem offen, der sich anmelden kann. Es gibt keinen anonymen Zugriff: Niemand erhält diese Rolle, ohne sich anzumelden. Sie nennt keine Gruppen und keine Benutzer, da sie bereits für alle gilt, und sie kann weder die Option `admin` setzen noch die Anmeldedaten, Secret Stores oder Runner einschränken. Ihre `options` sind die Standardwerte für alle, wie unter [Rollenoptionen](../role-options.html) beschrieben.
 
 ---
 

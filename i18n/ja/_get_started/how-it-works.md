@@ -2,7 +2,7 @@
 layout: default
 title: "仕組み"
 nav_order: 2
-translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
+translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
 ---
 
 # 仕組み
@@ -23,7 +23,7 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms のアーキテクチャ</title>
-<desc id="afd-desc">ブラウザーと任意の MCP クライアントがコントローラーと通信します。コントローラーはデータを MySQL と永続フォルダーに保存し、データソース、シークレットストア、Git リポジトリ、ログインプロバイダー、通知チャネル、Syslog サーバー、任意のモデルプロバイダーに接続します。各ジョブはランナーに渡します。プレイブックは 1 つ以上ある AnsibleForms ランナーのいずれかにそれぞれ 1 本の WebSocket で渡し、ランナーはジョブごとのコンテナーで ansible-playbook を実行して出力を返します。コンテナーは実行環境のイメージから作られます。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡します。任意の AnsibleForms ビルダーは、コントローラーからビルドを受け取り、実行環境のイメージをビルドします。</desc>
+<desc id="afd-desc">ブラウザーと任意の MCP クライアントがコントローラーと通信します。コントローラーはデータを MySQL と永続フォルダーに保存し、データソース、シークレットストア、Git リポジトリ、ログインプロバイダー、通知チャネル、Syslog サーバー、トレースコレクター、任意のモデルプロバイダーに接続します。各ジョブはランナーに渡します。プレイブックは 1 つ以上ある AnsibleForms ランナーのいずれかにそれぞれ 1 本の WebSocket で渡し、ランナーはジョブごとのコンテナーで ansible-playbook を実行して出力を返します。コンテナーは実行環境のイメージから作られます。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡します。任意の AnsibleForms ビルダーは、コントローラーからビルドを受け取り、実行環境のイメージをビルドします。</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 <text class="afd-t" x="655" y="217" text-anchor="middle">通知チャネル</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">メール、Slack、Teams など</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog サーバー</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">ログ、監査証跡</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog、トレース収集</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">ログ、監査証跡、トレース</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">モデルプロバイダー</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">任意、チャットアシスタント</text>
@@ -155,6 +155,7 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 | **ログインプロバイダー** | ローカルユーザーに加えて、 [LDAP、Entra ID、OIDC](authentication/) でユーザーをサインインさせます |
 | **通知チャネル** | [通知](notifications/jobs.html) と承認依頼を運びます。 [メール、Slack、Microsoft Teams、Telegram、Webhook](notification-channels.html) です |
 | **Syslog サーバー** | ログと監査証跡を書き込まれるそばから受け取ります。 [Syslog](production/logs.html#syslog) を参照してください |
+| **トレースコレクター** | 任意で、7.13.0 から。各ジョブの OpenTelemetry トレースを受け取ります。 [トレース](production/tracing.html) を参照してください |
 | **MCP クライアント、チャット** | 任意で、どちらも既定ではオフです。 [MCP サーバー](mcp/) と [チャットアシスタント](chat/) で、チャットアシスタントにはモデルプロバイダーが必要です |
 
 既定では、1 つのコンテナーがコントローラーを Web アプリとバックグラウンド処理とともに実行し、その隣で 1 つの AnsibleForms ランナーが動きます。ロードバランサーの背後に複数のアプリノードを置く構成とバックグラウンド処理を実行するワーカーについては [スケーリング](production/scaling.html) を、ランナーの追加については [複数のランナー](rte/several.html) を参照してください。
@@ -184,7 +185,7 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 5. **承認** : [`approval`](forms/approval.html) ポイントを持つフォームは、承認者がジョブを受け入れるまで待ちます
 6. **認証情報** : プレイブックの場合、コントローラー（ランナーではありません）がフォームの認証情報をデータベースまたは [シークレットストア](secret-stores/) から読み取ります
 7. **実行** : ジョブはそのランナー、つまりフォームが `runner:` で指定したもの、またはその種類の既定のランナーに渡されます。プレイブックの場合、コントローラーはその AnsibleForms ランナー用に封をした認証情報とともに、ランナーの WebSocket 経由でジョブを送り、ランナーが新しいコンテナーで `ansible-playbook` を実行します（ [ジョブの実行の流れ](run/) を参照）。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins が実行します。 [ワークフロー](workflows/) はそのノードを、それぞれ専用のランナー上の個別のジョブとして実行します
-8. **追跡** : コントローラーは届いた出力をデータベースに保存します。プレイブックの場合はランナーがソケット経由で送り、それ以外はほかのランナーから読み取ります。フォームのページは 2 秒ごとにジョブを読み直し、「ジョブ」ページはコントローラーが変更を通知するたびにライブで追従します
+8. **追跡** : コントローラーは届いた出力をデータベースに保存します。プレイブックの場合はランナーがソケット経由で送り、それ以外はほかのランナーから読み取ります。7.12.0 からは、 [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) がオン（既定ではオフ）の場合、AWX、AAP、Ascender はポーリングされる代わりに、変更のたびに自分の WebSocket でプッシュします。フォームのページは 2 秒ごとにジョブを読み直し、「ジョブ」ページはコントローラーが変更を通知するたびにライブで追従します
 9. **終了** : ジョブは最終的なステータスになり、フォームが求めていれば、その [`notifications`](notifications/jobs.html) がメールと [通知チャネル](notification-channels.html) に送られます
 
 ---
@@ -221,7 +222,7 @@ MySQL データベース `AnsibleForms` です。 `ALLOW_SCHEMA_CREATION` が `0
 | **スケジュール** | [スケジュール](jobs/schedules.html) と、その最終実行とステータス | はい。最終実行とステータスは除きます |
 | **ユーザーとグループ** | ローカルの [ユーザーとグループ](users-and-groups.html) （パスワードはハッシュ化）と、最後に確認された時点の LDAP と SSO のユーザー | はい。パスワードは除きます。LDAP または SSO のユーザーについては、説明とサインインのブロックだけです |
 | **認証情報** | [認証情報](credentials.html) 。シークレットは [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) で暗号化されます | はい。シークレットは除きます |
-| **接続** | ランナー、シークレットストア、データベース、レジストリ、リポジトリ、通知チャネル、Syslog サーバー | はい。シークレットは除きます |
+| **接続** | ランナー、シークレットストア、データベース、レジストリ、リポジトリ、通知チャネル、Syslog サーバー、トレースコレクター | はい。シークレットは除きます |
 | **サインイン** | [LDAP と SSO](authentication/) の設定 | はい。シークレットは除きます |
 | **外観** | [外観](appearance.html) の設定、ラベル、お知らせ | はい |
 | **免責事項** | [免責事項](disclaimer.html) の版と、それらに同意した人 | はい（版） |

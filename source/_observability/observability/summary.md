@@ -42,4 +42,4 @@ Each group below has a card with its count, and a click on the card opens its ta
 * **Successful jobs today**
 * **Failed jobs today**
 
-Today starts at midnight in your browser's timezone. The page shows the jobs you may see under **Jobs**, and the scheduled ones only when you may see the schedules. It refreshes every 30 seconds, and at once when a job, a runner or a repository changes.
+Today starts at midnight in your browser's timezone. The page shows the jobs you may see under **Jobs**, and the scheduled ones only when you may see the schedules. It refreshes every 30 seconds, and at once when a job, a runner or a repository changes. The checks of the **Status** page ask other systems, so they run less often: when the page opens, every 5 minutes after that, and with **Refresh**.

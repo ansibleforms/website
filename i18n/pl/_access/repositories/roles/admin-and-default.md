@@ -3,7 +3,7 @@ layout: default
 title: "Role admin i default"
 parent: "Role"
 nav_order: 2
-translated_from: c9733aa5cdd64305272f60730d82841c6891ce53
+translated_from: 4883dd859e8747ec73cb9744254e9de5de555c0a
 ---
 
 # Role admin i default
@@ -31,7 +31,7 @@ Członkowie roli `admin` są administratorami: każdy formularz, projektant, ust
 
 ## Rola default
 
-Każdy zalogowany użytkownik ma rolę `default`, więc formularz z `roles: [default]` jest dostępny dla każdego, kto może się zalogować. Nie ma dostępu anonimowego: nikt nie dostaje tej roli bez zalogowania. Nie wskazuje grup ani użytkowników, bo i tak obowiązuje wszystkich, a jej `options` są wartościami domyślnymi dla wszystkich, jak opisano w [Opcje ról](../role-options.html).
+Każdy zalogowany użytkownik ma rolę `default`, więc formularz z `roles: [default]` jest dostępny dla każdego, kto może się zalogować. Nie ma dostępu anonimowego: nikt nie dostaje tej roli bez zalogowania. Nie wskazuje grup ani użytkowników, bo i tak obowiązuje wszystkich, nie może też ustawiać opcji `admin` ani ograniczać poświadczeń, magazynów sekretów czy runnerów. Jej `options` są wartościami domyślnymi dla wszystkich, jak opisano w [Opcje ról](../role-options.html).
 
 ---
 

@@ -4,7 +4,7 @@ title: "セキュリティ強化"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
+translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
 ---
 
 # セキュリティ強化
@@ -41,7 +41,7 @@ translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | アカウントがロックされる時間と、失敗を数える期間。 |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | ログイン、サインアウト、トークンの更新、シングルサインオンのコールバックについて、アプリノードごとに一つのアドレスから受け付ける 1 分あたりのリクエスト数。 |
 
-ロックされたアカウントや止められたアドレスには、パスワードを確認する前に、アカウントが存在するかどうかにかかわらず、 `Retry-After` ヘッダー付きの `429` が返されます。 `AUTH_RATE_LIMIT` を超えた場合も `429` が返されます。ログインに成功するとアカウントのカウントは消去され、管理者がユーザーのパスワードを設定した場合も同様です。 `0` で制限をオフにします。 `LOGIN_LOCKOUT_MINUTES=0` では、ロックアウトとアドレスごとの制限の両方がオフになります。
+ロックされたアカウントや止められたアドレスには、パスワードを確認する前に、アカウントが存在するかどうかにかかわらず、 `Retry-After` ヘッダー付きの `429` が返されます。 `AUTH_RATE_LIMIT` を超えた場合も `429` が返されます。ユーザーが自分のパスワードを変更するときに現在のパスワードを間違えると、ログインの失敗として数えられます。ログインに成功するとアカウントのカウントは消去され、管理者がユーザーのパスワードを設定した場合も同様です。 `0` で制限をオフにします。 `LOGIN_LOCKOUT_MINUTES=0` では、ロックアウトとアドレスごとの制限の両方がオフになります。
 
 `LOGIN_MAX_FAILURES_PER_IP` と `AUTH_RATE_LIMIT` はクライアントのアドレスごとに数えます。リバースプロキシの背後では、アドレスがプロキシのものではなくクライアントのものになるよう `TRUST_PROXY` を設定してください。 [クライアントのアドレス](../production/reverse-proxy.html#client-addresses) を参照してください。
 
@@ -84,7 +84,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 
 ジョブの extravars と出力はデータベースに保存され、そのジョブを見られる全員に表示されます。
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) ：キーが一致する extravars は `********` と表示されます。既定は `password|secret|token` で、パスワードフィールドは常にマスクされます。フォームで使っている名前で拡張してください。たとえば `password|secret|token|apikey|passphrase` です。
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) ：キーが一致する extravars は `********` と表示されます。既定は `password|secret|token` で、パスワードフィールドは常にマスクされ、7.13.0 からはデータベースで [暗号化](secrets/encryption-secret.html#what-it-encrypts) されます。フォームで使っている名前で拡張してください。たとえば `password|secret|token|apikey|passphrase` です。
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) ：すべてのジョブとともに送られる `ansibleforms_user` オブジェクトを絞り込みます。これがないと、ユーザーのグループのメンバーシップがすべて含まれます。
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) は余分なタスクを隠すだけです。シークレットは `no_log` で隠してください。ジョブが使う認証情報のシークレットは出力でマスクされますが、プレイブック自身が読み取ったり作成したりするものはマスクされません。
 
@@ -131,6 +131,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 | `allowScheduledJobs` | これを持つユーザーはすべてのスケジュールを表示、変更でき、スケジュールはどのフォームでも管理者権限で実行されます。管理者レベルとして扱ってください。 |
 | `allowBackupOps` | データベース全体を置き換える **復元** を含みます。 |
 | `showSettings` | 管理ページを開きます。admin ロールがない場合、管理者権限を与えるアカウントとグループは変更できません。 [ユーザーとグループ](../users-and-groups/admin-accounts.html) を参照してください。 |
+| `showAccessSettings` | 7.13.0 から、ほかの設定なしで、ユーザー、グループ、委任、免責事項を管理します。変更できるのは、自分より多くの権限を持たないアカウントとグループだけです。 |
 | `showLogs` | ホスト名、ユーザー名、エラーの詳細を含むことがあるサーバーログを表示します。 |
 | `showConnectionsSettings` | 接続のページ（認証情報、ランナー、通知チャネルなど）を開きます。ランナーとシークレットストアの追加、変更、削除は管理者のものであり、接続とサインインの認証情報も同様です。リポジトリについては、追加、削除、アドレス、ブランチ、 `use_for_*` フラグの変更は管理者のものです。 |
 | `showAllJobLogs` | ユーザー自身のジョブだけでなく、すべてのユーザーのジョブを表示します。 |

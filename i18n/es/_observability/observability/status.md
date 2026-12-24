@@ -2,7 +2,7 @@
 layout: default
 title: "Estado"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Estado
@@ -43,6 +43,8 @@ Cada comprobación está en verde (correcta), ámbar (requiere atención) o rojo
 | Almacenamiento de trabajos | El tamaño de las tablas de trabajos, en ámbar por encima de 1 GB cuando no hay retención de trabajos definida |
 | Carpetas con permiso de escritura | Se puede escribir en todas las carpetas configuradas |
 | Espacio en disco | El disco que contiene las copias de seguridad, en ámbar desde el 85% de uso y en rojo desde el 95% |
+
+Un repositorio, un almacén de secretos o un runner desactivado no se comprueba, desde la 7.13.0: los detalles de su fila lo nombran.
 
 ---
 

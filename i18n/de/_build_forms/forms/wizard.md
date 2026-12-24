@@ -3,7 +3,7 @@ layout: default
 title: "Wizard"
 parent: "Formulardateien"
 nav_order: 4
-translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
+translated_from: d51975394b5cf2e375ba5054d091b6a9fa7fc98f
 ---
 
 # Wizard
@@ -26,7 +26,7 @@ Die Eingaben eines Formulars mit Zurück und Weiter auf Seiten verteilen
 
 Ein **Wizard** macht aus einem einzelnen Formular eine Folge von Seiten. Jede Seite wird aus einem [`subform`](subform.html) dargestellt, und der Benutzer navigiert mit den Schaltflächen **Zurück** und **Weiter**. Die Validierung gilt pro Seite: **Weiter** geht nur weiter, wenn der aktuelle Schritt gültig ist. Ein als `optional` markierter Schritt hat außerdem eine Schaltfläche **Überspringen**: Ein übersprungener Schritt sendet keine Werte.
 
-Am Ende jedes Wizards wird automatisch eine schreibgeschützte **Übersichtsseite** angehängt. Sie listet jeden Schritt mit den gesammelten Werten auf, damit der Benutzer sie vor dem Absenden bestätigen kann. Die Übersichtsseite wird **nicht** in YAML deklariert; ihr Titel stammt aus der aktiven Sprache.
+Am Ende jedes Wizards wird automatisch eine schreibgeschützte **Übersichtsseite** angehängt. Sie zeigt den Status jedes Schritts, abgeschlossen, nicht abgeschlossen, übersprungen oder nicht zutreffend, damit der Benutzer sie vor dem Absenden prüfen kann; die Werte zeigt sie nicht. Die Übersichtsseite wird **nicht** in YAML deklariert; ihr Titel stammt aus der aktiven Sprache.
 
 Beim Absenden werden die **gesammelten Werte aller Schritte zu einer einzigen Extravars-Payload zusammengeführt** und an das zugrunde liegende Playbook, die Vorlage oder den Workflow gesendet, genau so, als hätte der Benutzer ein einziges großes Formular ausgefüllt.
 

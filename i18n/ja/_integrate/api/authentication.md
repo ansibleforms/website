@@ -3,7 +3,7 @@ layout: default
 title: "認証"
 parent: "REST API"
 nav_order: 1
-translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
+translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
 ---
 
 # 認証
@@ -89,7 +89,7 @@ curl -X POST "https://af.example.com/api/v2/auth/login?expiryDays=90" -u automat
 | `POST /api/v2/profile/tokens` | 現在のセッションからトークンを作成します。本文には `expiryDays` （数値または `never` ）と、省略可能な `name` を指定します |
 | `DELETE /api/v2/profile/tokens/{sid}` | 自分のトークンの 1 つを取り消します |
 
-`POST` は、API トークンで呼び出した場合（トークンで別のトークンは作れません）、 `allowApiTokens` がない場合、またはセッションのサインインから10 分以上経っている場合（コード `sign_in_again` ）に `403` を返します。その場合は先にもう一度サインインしてください。最大値を超える有効期間には `400` を返します。
+`POST` は、API トークンで呼び出した場合（トークンで別のトークンは作れません）、 `allowApiTokens` がない場合、またはセッションのサインインから10 分以上経っている場合（コード `sign_in_again` ）に `403` を返します。その場合は先にもう一度サインインしてください。最大値を超える有効期間は最大値に切り詰められます。有効期間がない場合や 1 以上の数でない場合は `400` を返し、 `extendedTokenExpiration` がない場合の `never` も同様です。
 
 ---
 

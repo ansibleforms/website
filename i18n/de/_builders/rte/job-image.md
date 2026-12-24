@@ -3,7 +3,7 @@ layout: default
 title: "Ein Image pro Job"
 parent: "Ausführungsumgebungen"
 nav_order: 4
-translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
+translated_from: 02c60d7317cd54ed549831cb9646320aefd0e195
 ---
 
 # Ein Image pro Job
@@ -24,6 +24,8 @@ Für Administratoren: Ab 7.9.0 führt der [Runner](runner/) jeden Job im Image e
 ## Das Image der Jobs
 
 Ein Job läuft in dem Image, das `RTE_IMAGE` nennt, standardmäßig `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, sofern sein Formular kein anderes nennt. Das Image bringt Python und ansible-core mit, dazu die Collections und Bibliotheken, die die Playbooks verwenden. Der Runner selbst bringt nichts davon mit: Er ist eine kleine Binärdatei, ohne Node.js oder Python. Ein anderes der [veröffentlichten Images](images.html) oder ein eigenes mit Python und ansible-core funktioniert ebenso: Bauen Sie es, wie [Ein eigenes Image bauen](images.html#build-your-own-rte) zeigt, oder im [Designer](designer.html).
+
+Ein Runner zieht ein Image nur, wenn sein Host es nicht hat, daher wird ein unter demselben Tag neu gebautes Image nicht erneut gezogen: Führen Sie auf dem Host des Runners `docker pull` dafür aus, oder bauen Sie es unter einem neuen Tag. Auf Kubernetes gilt dasselbe für jeden Knoten, außer beim Tag `latest`, der immer gezogen wird.
 
 ---
 

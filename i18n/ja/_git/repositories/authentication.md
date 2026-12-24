@@ -3,7 +3,7 @@ layout: default
 title: "認証"
 parent: "Git リポジトリ"
 nav_order: 2
-translated_from: dc489d9d59632ab3402edd7ad34bd03e3d6f4c3e
+translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
 ---
 
 # 認証
@@ -38,6 +38,8 @@ SSH リモートの場合、AnsibleForms は初回起動時に生成する独自
 3. `git@git.example.com:team/forms.git` のような SSH の **URI** でリポジトリを追加し、認証情報は選びません。
 
 鍵ペアは [`HOME_PATH`](../customization/paths.html#env_HOME_PATH) 配下の `.ssh/id_rsa` に置かれます。このフォルダーは永続ストレージに置いてください。そうしないと、コンテナーを再作成したときに鍵が変わってしまいます。
+
+別の鍵を使うには、同じタブの **秘密鍵** に貼り付けて **保存** をクリックします。現在の鍵は置き換えられ、読み戻すことはできません。公開鍵は新しい鍵から作られるので、それを git サーバーに追加してください。
 
 `user@host:path` 形式の URI でクローンする場合、AnsibleForms はまずそのホストに対して `ssh-keyscan` を実行し、ホストの鍵を既知のホストに追加します。それ以外のリモートでは、最初のクローンの前に **設定 > 接続 > SSH** の **既知のホスト** タブでホストを追加してください。
 

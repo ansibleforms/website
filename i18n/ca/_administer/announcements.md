@@ -7,7 +7,7 @@ redirect_from:
   - /announcements/list.html
   - /announcements/adding-one.html
 permalink: /announcements.html
-translated_from: 733d2819d52ad170352850b845826cf1c451ef28
+translated_from: 8bfb4768c120cf007b3a09deeb002b32f51fa2cf
 ---
 
 # Anuncis
@@ -31,7 +31,7 @@ La pàgina necessita l'opció de rol `showSettings` o `showAppearanceSettings`. 
 
 Els anuncis es mostren com una línia sota la capçalera de cada pàgina, per a tots els usuaris que han iniciat sessió, cadascun amb el color del seu tipus.
 
-Se'n poden mostrar diversos d'activats alhora, el més recent primer. La pàgina d'inici de sessió i un formulari incrustat en un altre lloc web no en mostren cap.
+Se'n poden mostrar diversos d'activats alhora, el més recent primer. La pàgina d'inici de sessió no en mostra cap.
 
 Cadascun té un botó per tancar-lo. Un anunci tancat continua tancat en aquella pestanya del navegador fins que es tanca la pestanya, o fins que canvia el seu missatge o la seva data de final. Un anunci desat arriba alhora a tots els navegadors oberts; un que arriba a la seva data d'inici o de final s'hi mostra o s'hi amaga en menys d'un minut.
 

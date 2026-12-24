@@ -3,7 +3,7 @@ layout: default
 title: "Comptes locaux"
 parent: "Connexion"
 nav_order: 1
-translated_from: 35a1cc6b752487bf497f91374da451f77a5acf0e
+translated_from: ee653cded66aa089dfddabd5523de9b8cace4bb4
 ---
 
 # Comptes locaux
@@ -63,7 +63,7 @@ Un groupe qui a encore des utilisateurs ne peut pas être supprimé : retirez d'
 L'onglet **Détails** de la page d'un utilisateur a un interrupteur **Autoriser la connexion**, proposé aussi comme **Bloquer la connexion** et **Autoriser la connexion** dans le menu de ligne de la liste des utilisateurs. Il existe aussi bien pour les utilisateurs locaux que pour les utilisateurs LDAP et SSO :
 
 - **Activé** : l'utilisateur se connecte normalement.
-- **Désactivé** : les sessions de l'utilisateur se terminent immédiatement et toute connexion est refusée, jusqu'à ce qu'un admin le réactive. Sur la page, c'est **Enregistrer** qui l'écrit, après une confirmation ; le menu de la ligne agit immédiatement.
+- **Désactivé** : les sessions de l'utilisateur se terminent immédiatement et toute connexion est refusée, jusqu'à ce qu'un admin le réactive. Sur la page, c'est **Enregistrer** qui l'écrit, après une confirmation. Dans le menu de la ligne, **Bloquer la connexion** en demande une aussi, et **Autoriser la connexion** agit immédiatement.
 
 L'interrupteur ne peut pas être désactivé pour l'utilisateur `admin`, le moyen de revenir, ni par un admin pour son propre compte. La page d'un utilisateur LDAP ou SSO a aussi **Terminer les sessions**, qui déconnecte l'utilisateur partout sans le bloquer.
 

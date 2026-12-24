@@ -2,7 +2,7 @@
 layout: default
 title: "常见问题"
 nav_order: 3
-translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
+translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
 ---
 
 # 常见问题
@@ -174,7 +174,7 @@ AnsibleForms 会自动在 extravars 中以 `__ansibleforms__.user` 发送用户�
 字段 `__user__` 会自动添加到表单中，并可在表达式中引用：
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ volumes:
 
 {: .important }  
 > 此功能尚未经过广泛测试，自作为增强功能加入以来也没有收到任何反馈。
-> 使用 ytt 时，必须禁用设计器：设计器会把 YAML 文件转换为中间 JSON，从而丢掉 ytt 语法（它由 YAML 注释构成）。
+> 当基础配置，或仓库中保存类别、常量或角色的文件是 ytt 模板时，设计器会以只读方式显示表单、类别和常量。带有 ytt 语法的表单文件不会被识别：在设计器中保存它会用模板的结果替换模板，因此请在保存它的地方修改它。
 
 根目录中必须存在一个 `lib` 目录；它会自动包含在 ytt 调用中。可以通过设置带前缀的环境变量来全局提供数据：
 
@@ -1020,7 +1020,7 @@ fields:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 发送给 Ansible 的 `servers` extravar 是一个对象数组：`[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ fields:
 |---|---|---|
 | **编辑器** | 默认 | 显示完整的带 YAML 语法高亮的编辑器，用户可以直接输入 |
 | **只读** | `readonly: true` | 把 YAML 值渲染为格式化的只读文本，不能编辑 |
-| **子表单** | `subform: MySubform` | 隐藏原始编辑器；点击时以下钻编辑器的形式打开子表单 |
+| **子表单** | `subform: MySubform` | 隐藏原始编辑器；点击时在对话框中打开子表单 |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **上传和下载：`list` 和 `yaml` 字段：**

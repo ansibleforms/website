@@ -116,7 +116,7 @@ With Docker or Podman, the folder holds the compose file and its `.env` with the
 
 **Admin.** The password of the `admin` user, typed twice so that a typo does not lock you out. Left empty, the installer generates a strong one.
 
-**The end.** The installer generates the database password and the secrets, starts AnsibleForms and waits until it answers. It then shows the address to open, the user and the password, and the folder. Runners installed for it ask to join, and an admin approves them under **Connections > Runners** (see [A runner](#a-runner)).
+**The end.** The installer generates the database passwords and the secrets (on Docker and Podman, MySQL's root password is `MYSQLDB_ROOT_PASSWORD` in the folder's `.env`), starts AnsibleForms and waits until it answers. It then shows the address to open, the user and the password, and the folder. Runners installed for it ask to join, and an admin approves them under **Connections > Runners** (see [A runner](#a-runner)).
 
 ---
 
@@ -203,7 +203,7 @@ As root, *Directly on this server* (`--mode native`) installs a builder without 
 | What | How it runs |
 |---|---|
 | The builder | Its static binary from the [builder's release](https://github.com/ansibleforms/builder/releases) at the app's version, checked against its `SHA256SUMS`. It runs as the service `ansibleforms-builder`, under a system user of the same name |
-| BuildKit | The release of [moby/buildkit](https://github.com/moby/buildkit) the installer pins, `v0.35.1`, checked against the SHA-256 the installer pins too. It runs as the root service `ansibleforms-buildkitd`, which the builder's service requires |
+| BuildKit | The release of [moby/buildkit](https://github.com/moby/buildkit) the installer pins, checked against the SHA-256 it pins too. It runs as the root service `ansibleforms-buildkitd`, which the builder's service requires |
 
 `builder.env` holds the keys of a builder's `.env`, with `BUILDER_WORK_PATH`, the folder's `data/`, and `BUILDKIT_HOST`, BuildKit's socket `unix:///run/buildkit/buildkitd.sock`, which only the builder's group may open. The builds' steps share the server's network.
 
@@ -272,7 +272,7 @@ sudo /usr/local/bin/ansibleforms-installer backup
 sudo /usr/local/bin/ansibleforms-installer upgrade
 ```
 
-`uninstall` asks **Also delete its data (database, forms, playbooks, logs)?**. To delete it, type the instance's name (the Helm release on Kubernetes); otherwise it removes the containers, pods or services and keeps the data.
+`uninstall` asks **Also delete its data (database, forms, playbooks, logs)?**. To delete it, type the instance's name (the Helm release on Kubernetes); otherwise it removes the containers, pods or services and keeps the data. With `--yes`, or without a terminal, it asks no name: `uninstall --yes` keeps the data, and `uninstall --purge --yes` deletes it at once. Without a terminal and without `--yes`, it removes nothing.
 
 {: .warning }
 > **On Kubernetes, deleting the data deletes the whole namespace** with everything in it, also what is not AnsibleForms. Keeping the data keeps the volumes and the Secrets, and the installer prints the command that deletes them later.
@@ -326,7 +326,7 @@ On Docker and Podman, these environment variables name another image to install,
 
 ## Unattended
 
-With `--yes`, or without a terminal, the installer asks nothing: the flags answer their questions and the defaults answer the rest. It skips the language, the release notes, the admin password (generated, unless `--admin-password` gives one) and the review, and prints the link to the release notes instead. It installs a missing Docker or Podman only with `--install-runtime` or `--yes`, and a runner or a builder needs `--app-url`. Without `--join`, it asks to join and waits for an admin's approval; with it, it is approved at once. A controller on Docker, installing Docker when it is missing:
+With `--yes`, or without a terminal, the installer asks nothing: the flags answer their questions and the defaults answer the rest. It skips the language, the release notes, the admin password (generated, unless `--admin-password` gives one) and the review, and prints the link to the release notes instead. It installs a missing Docker or Podman only with `--install-runtime` or `--yes`, and a runner or a builder needs `--app-url`. It trusts a self-signed certificate of that address only with `--yes`, and stops without it. Without `--join`, it asks to join and waits for an admin's approval; with it, it is approved at once. A controller on Docker, installing Docker when it is missing:
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \

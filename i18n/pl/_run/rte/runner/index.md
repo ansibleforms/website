@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
+translated_from: 44fa9008def081d15bb0897e51b7a20f8783e833
 ---
 
 # Runner AnsibleForms
@@ -95,8 +95,8 @@ Dwa ustawienia kształtują runner: jak spotyka się z kontrolerem i co uruchami
 
 | `RTE_ENGINE` | Czego potrzebuje runner |
 |---|---|
-| `docker` | Zamontowanego gniazda Dockera (`RTE_ENGINE_SOCKET` lub `DOCKER_HOST`, gdy jest gdzie indziej) |
-| `podman` | Zamontowanego gniazda Podmana (`RTE_ENGINE_SOCKET` lub `CONTAINER_HOST`, gdy jest gdzie indziej) |
+| `docker` | Zamontowanego gniazda Dockera (`RTE_ENGINE_SOCKET` lub `DOCKER_HOST` w postaci `unix://`, gdy jest gdzie indziej) |
+| `podman` | Zamontowanego gniazda Podmana (`RTE_ENGINE_SOCKET` lub `CONTAINER_HOST` w postaci `unix://`, gdy jest gdzie indziej) |
 | `kubernetes` | Poda, którego konto usługi ma [Role](kubernetes.html#the-role), której potrzebuje |
 
 Bez `RTE_ENGINE` wybiera `kubernetes`, gdy działa w podzie, a w przeciwnym razie `docker`.

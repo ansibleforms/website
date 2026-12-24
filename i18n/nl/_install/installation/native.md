@@ -3,7 +3,7 @@ layout: default
 title: "Native"
 parent: "Installatie"
 nav_order: 5
-translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
+translated_from: b554835a379735fc9ee02ecd03c6dc18f8b250b8
 ---
 
 # Native installatie
@@ -56,7 +56,7 @@ Daarna, in de installatiemap, met de bundel, Node.js en uv gecontroleerd tegen h
 * **Python en Ansible** : uv, en daarmee de Python van de EE-images en een virtuele omgeving met Ansible en de bibliotheken van het volledige EE-image, en daarna de Ansible-collections ervan (zie [De EE-images](../rte/images.html)). Dit duurt een paar minuten
 * **De startbestanden** : de formulieren, playbooks en instellingen uit de map `data` van het [docker-compose-project](https://github.com/ansibleforms/docker), zoals een nieuwe Docker Compose-installatie ze krijgt. Een runner houdt alleen zijn Ansible-configuratie en ssh- en git-instellingen
 
-Voor een controller maakt het daarna het schema `AnsibleForms` in MariaDB aan, en een databasegebruiker met de naam van de instantie, met alle rechten op dat schema en nergens anders, die zich alleen vanaf deze server aanmeldt.
+Voor een controller maakt het daarna het schema `AnsibleForms` in MariaDB aan, en een databasegebruiker met de naam van de instantie, met alle rechten op dat schema en nergens anders, die zich alleen vanaf deze server aanmeldt. De root van MariaDB krijgt geen wachtwoord van het installatieprogramma, dat zich als root aanmeldt via de socket van MariaDB: op een server waar MariaDB root om een wachtwoord vraagt, stopt de installatie daar.
 
 ---
 
@@ -124,7 +124,7 @@ Native services in de indeling van het installatieprogramma zonder `installer.js
 
 ## Verwijderen
 
-`sudo /usr/local/bin/ansibleforms-installer uninstall` stopt en verwijdert de services. Het houdt de map en de database, tenzij je ervoor kiest de gegevens te verwijderen (of `--purge` meegeeft), en de naam van de instantie typt om te bevestigen. Dan verwijdert het ook de database en de gebruiker ervan (bij een controller), wist het de map en verwijdert het de systeemgebruiker. De pakketten blijven geïnstalleerd, MariaDB ook: andere software kan ze gebruiken.
+`sudo /usr/local/bin/ansibleforms-installer uninstall` stopt en verwijdert de services. Het houdt de map en de database, tenzij je ervoor kiest de gegevens te verwijderen (of `--purge` meegeeft), en de naam van de instantie typt om te bevestigen; met `--purge --yes` vraagt het niets. Dan verwijdert het ook de database en de gebruiker ervan (bij een controller), wist het de map en verwijdert het de systeemgebruiker. De pakketten blijven geïnstalleerd, MariaDB ook: andere software kan ze gebruiken.
 
 ---
 
@@ -136,6 +136,6 @@ Native services in de indeling van het installatieprogramma zonder `installer.js
 sudo /usr/local/bin/ansibleforms-installer install --mode native --bundle /tmp/ansibleforms-7.12.0-linux-amd64.tar.gz
 ```
 
-`upgrade` accepteert ook `--bundle`.
+`upgrade` accepteert ook `--bundle`. Het installatieprogramma controleert de checksum van een met `--bundle` opgegeven bestand niet: vergelijk die zelf met de checksum die bij de release is gepubliceerd.
 
 `--source` doet hetzelfde voor de startbestanden, vanuit een lokale kopie van de repository [ansibleforms/docker](https://github.com/ansibleforms/docker). Node.js, Python met de pakketten en de Ansible-collections worden tijdens de installatie nog steeds gedownload.

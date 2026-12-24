@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
+translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
 ---
 
 # Domande frequenti
@@ -174,7 +174,7 @@ Accedi alle informazioni sull'utente corrente nel modulo (v4.0.2).
 Il campo `__user__` viene aggiunto automaticamente al modulo e si può usare nelle espressioni:
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ Per maggiori informazioni su ytt, vedi https://carvel.dev/ytt/.
 
 {: .important }  
 > Questa funzione non è stata testata a fondo, e non è arrivato nessun riscontro da quando è stata aggiunta come miglioramento.
-> Quando usi ytt, devi disattivare il designer: il designer converte i file YAML in JSON intermedio e scarta la sintassi di ytt (che consiste di commenti YAML).
+> Quando la configurazione di base, o il file di categorie, costanti o ruoli di un repository, è un template ytt, il Designer mostra i moduli, le categorie e le costanti in sola lettura. Un file di modulo con sintassi ytt non viene riconosciuto: salvarlo nel Designer sostituisce il template con il suo risultato, quindi modificalo dove è conservato.
 
 Nella directory radice deve esistere una directory `lib`; viene inclusa automaticamente nella chiamata a ytt. I dati si possono fornire globalmente impostando variabili d'ambiente con un prefisso:
 
@@ -1020,7 +1020,7 @@ Un campo `list` apre il subform referenziato una volta per riga:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 L'extravar `servers` inviata ad Ansible è un array di oggetti: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ Il campo `yaml` ha tre modalità:
 |---|---|---|
 | **Editor** | predefinita | Mostra un editor YAML completo con evidenziazione della sintassi in cui l'utente può scrivere direttamente |
 | **Sola lettura** | `readonly: true` | Mostra il valore YAML come testo formattato in sola lettura, senza modifica |
-| **Subform** | `subform: MySubform` | Nasconde l'editor grezzo; al clic apre il subform come editor di dettaglio |
+| **Subform** | `subform: MySubform` | Nasconde l'editor grezzo; al clic apre il subform in una finestra di dialogo |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Upload e download: campi `list` e `yaml`:**

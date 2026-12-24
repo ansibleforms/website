@@ -2,7 +2,7 @@
 layout: default
 title: "Zusammenfassung"
 nav_order: 2
-translated_from: ea2b80f0d8caded6fb55c3ad712aa66a3fbde961
+translated_from: cf57ed44d8b43264c2ae84fe82597df53a21ef73
 ---
 
 # Zusammenfassung
@@ -43,4 +43,4 @@ Jede Gruppe unten hat eine Karte mit ihrer Anzahl, und ein Klick auf die Karte �
 * **Erfolgreiche Jobs heute**
 * **Fehlerhafte Jobs heute**
 
-Heute beginnt um Mitternacht in der Zeitzone Ihres Browsers. Die Seite zeigt die Jobs, die Sie unter **Jobs** sehen dürfen, und die geplanten nur, wenn Sie die Zeitpläne sehen dürfen. Sie aktualisiert sich alle 30 Sekunden und sofort, wenn sich ein Job, ein Runner oder ein Repository ändert.
+Heute beginnt um Mitternacht in der Zeitzone Ihres Browsers. Die Seite zeigt die Jobs, die Sie unter **Jobs** sehen dürfen, und die geplanten nur, wenn Sie die Zeitpläne sehen dürfen. Sie aktualisiert sich alle 30 Sekunden und sofort, wenn sich ein Job, ein Runner oder ein Repository ändert. Die Prüfungen der Seite **Status** fragen andere Systeme ab, daher laufen sie seltener: beim Öffnen der Seite, danach alle 5 Minuten und mit **Aktualisieren**.

@@ -2,7 +2,7 @@
 layout: default
 title: "Medidas de seguridad"
 nav_order: 3
-translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
+translated_from: 2c56c99793b821f4d262f1030ac392d6909437df
 ---
 
 # Medidas de seguridad
@@ -29,7 +29,7 @@ Las partes y lo que guarda cada una:
 | Parte | Qué hace | Qué guarda |
 |---|---|---|
 | Aplicación | La interfaz web, la API REST, el planificador | Ningún dato propio: todo está en la base de datos |
-| MySQL o MariaDB | La base de datos de la aplicación | Usuarios, grupos, credenciales (cifradas), trabajos con sus extravars y su salida, el registro de auditoría |
+| MySQL o MariaDB | La base de datos de la aplicación | Usuarios, grupos, credenciales (cifradas), trabajos con sus extravars (campos de contraseña cifrados) y su salida, el registro de auditoría |
 | Runner de AnsibleForms | Ejecuta cada playbook en un contenedor propio, a partir de la imagen de un entorno de ejecución | Los archivos de los trabajos que ejecuta, los secretos de un trabajo solo mientras se ejecuta, y el socket o el acceso a la API del motor de contenedores |
 | Builder de AnsibleForms | Opcional: construye las imágenes de los entornos de ejecución y las sube a tu registro | El inicio de sesión del registro y la clave de firma de una compilación, solo mientras se ejecuta |
 | Carpeta persistente | La configuración, los formularios, los playbooks y los archivos subidos | Los archivos que usan los formularios y los playbooks |
@@ -40,7 +40,7 @@ Consulta [Cómo funciona](../how-it-works.html) para ver el conjunto, y [El lím
 
 ## Inicio de sesión
 
-Toda página y llamada a la API que lee o cambia datos necesita un usuario con sesión iniciada. Los pocos endpoints abiertos sin ella sirven el propio inicio de sesión, las sondas de salud, la versión, el nombre y el logo de la instancia, la documentación de la API y la configuración de la base de datos del primer arranque, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` cierra:
+Toda página y llamada a la API que lee o cambia datos necesita un usuario con sesión iniciada. Los pocos endpoints abiertos sin ella sirven el propio inicio de sesión, las sondas de salud, la versión, el aspecto de la instancia (nombre, logo, icono, etiquetas, anuncios y valores predeterminados), la documentación de la API y la configuración de la base de datos del primer arranque, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` cierra. Las métricas y los endpoints propios de los runners comprueban en su lugar un token propio:
 
 | Método | Cómo funciona |
 |---|---|
@@ -73,10 +73,11 @@ Las contraseñas, los tokens y las claves se cifran antes de escribirse en la ba
 * Todo secreto guardado (credenciales, la contraseña de enlace LDAP, los tokens de runner, los secretos de cliente del inicio de sesión único, las direcciones de webhook y las claves de API) se cifra con AES-256 y un vector de inicialización aleatorio por valor, con el [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) que defines tú.
 * Ninguna llamada a la API ni página de configuración muestra un secreto guardado, y las copias de seguridad omiten los secretos maestros.
 * Los secretos pueden quedarse en tu almacén: [HashiCorp Vault y CyberArk](../secret-stores/) se leen cuando un trabajo los necesita.
+* Desde la 7.13.0 los campos de contraseña del formulario de un trabajo se cifran con AES-256-GCM también en el trabajo guardado, con una clave derivada de `ENCRYPTION_SECRET`.
 * Los secretos de un trabajo llegan al runner sellados con AES-256-GCM, con una clave derivada de su token.
 * Las extravars cuyo nombre parece el de un secreto se enmascaran en la vista del trabajo, y los campos de contraseña siempre, consulta [Datos de los trabajos](../security/hardening.html#job-data). Los secretos de las credenciales que usa un trabajo se enmascaran también en su salida.
 
-El resto de la base de datos (los trabajos, sus extravars y su salida) se guarda tal cual: protégelo con el cifrado en reposo y el control de acceso de la propia base de datos, consulta [La base de datos](../security/hardening.html#the-database).
+El resto de la base de datos (las demás extravars de los trabajos y su salida incluidas) se guarda tal cual: protégelo con el cifrado en reposo y el control de acceso de la propia base de datos, consulta [La base de datos](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms solo se conecta a lo que configura un administrador:
 | Servidores git | Cuando se configura un repositorio |
 | Servidor de correo, Slack, Teams, Telegram, webhooks | Cuando se configura un canal de notificación |
 | HashiCorp Vault, CyberArk | Cuando se configura un almacén de secretos |
+| Colectores de trazas de OpenTelemetry, desde la 7.13.0 | Cuando se configura uno, en [Trazas](../production/tracing.html) o en el entorno |
 | Un proveedor de modelos (Anthropic, OpenAI y otros) | Solo con el [asistente de chat](../chat/) activado, que está desactivado por defecto |
 | Hosts, APIs y bases de datos nombrados en los formularios | Cuando las expresiones de un formulario, sus consultas o un playbook los llaman |
 | Servidores syslog | Cuando se configura el reenvío de la auditoría o de los logs |

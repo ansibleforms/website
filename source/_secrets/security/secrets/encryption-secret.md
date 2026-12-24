@@ -30,6 +30,9 @@ Each stored secret is encrypted with AES-256, with a random start value of its o
 | Slack and Teams webhook addresses | [Notification channels](../../notification-channels.html) |
 | The API key of the model, when it was given without a credential | The [chat assistant](../../chat/) in the config seed or a repository; the app asks for a credential |
 | The facts and variables of a paused playbook, until its job ends | Nowhere: the [checkpoints](../../jobs/pausing.html) keep them |
+| The password fields of a launched job, from 7.13.0 | The form |
+
+The jobs' password fields are not re-encrypted when [the key changes](changing.html). A relaunch of a job made with the old key is then refused, unless [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) still holds that key: launch the form again and enter the password.
 
 These do not depend on it:
 

@@ -3,7 +3,7 @@ layout: default
 title: "認証情報の種類"
 parent: "認証情報"
 nav_order: 1
-translated_from: def92a613735b575592179286e45fc6063289f55
+translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
 ---
 
 # 認証情報の種類
@@ -47,7 +47,7 @@ translated_from: def92a613735b575592179286e45fc6063289f55
 
 データベースの認証情報の種類には、MySQL、MSSQL、PostgreSQL、Oracle、MongoDB があります。7.5.0 からは [接続 > データベース](../databases.html) のデータベースがそれを選び、7.5.0 へのアップグレードでは、それぞれに同じ名前のデータベースが一つ作られます。
 
-API と [構成シード](../seed/) では、種類は `userpass` 、 `ssh` 、 `git` 、 `api` 、 `database` 、 `cyberark` 、 `smtp` 、 `ldap` 、 `entraid` 、 `oidc` 、 `rte` （AnsibleForms）、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `vault` 、そして 7.9.0 からは `registry` と `signing_key`、7.13.0 からは `tracing` です。バージョン 6 からのアップグレードでは、すべての認証情報に種類 `userpass` 、データベースのものには `database` が付与されます。フォームでは 6 と同じように使われます。ワークフローノードのプレイブックが接続に使うログインは SSH に、REST API 用のものは API に変更してください。
+API と [構成シード](../seed/) では、種類は `userpass` 、 `ssh` 、 `git` 、 `api` 、 `database` 、 `cyberark` 、 `smtp` 、 `ldap` 、 `entraid` 、 `oidc` 、 `rte` （AnsibleForms）、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `vault` 、そして 7.9.0 からは `registry` と `signing_key`、7.13.0 からは `tracing` です。バージョン 6 からのアップグレードでは、すべての認証情報に種類 `userpass` 、データベースのものには `database` が付与されます。フォームでは 6 と同じように使われます。認証情報の種類は作成時のまま変わりません。ワークフローノードのプレイブックが接続に使うログインや REST API には、種類が SSH または API の新しい認証情報を作成してください。
 
 ---
 
@@ -67,7 +67,7 @@ API と [構成シード](../seed/) では、種類は `userpass` 、 `ssh` 、 
 
 認証情報は選択に必要なものだけを保持します。SSH 認証情報がパスワードと鍵の両方を持つことはなく、もう一方は保存時に破棄されます。 **保存先** ステップで **キーに書き込む** を選ぶと、パスワードを使う選択だけが表示され、 **秘密鍵** 、 **ログインなし** 、 **証明書** は表示されません。
 
-その他の種類のサインイン方法は一つだけです。ユーザーとパスワードまたは API の認証情報には、パスワードの後に **ホストとポートを追加** スイッチがあります。[ログインのホストとポート](#host-and-port-of-a-login) を参照してください。ダイアログでは、LDAP のバインドパスワードは **パスワード** 、AnsibleForms ランナーのトークンは **トークン** 、データベースの種類は **エンジン** と表示されます。
+その他の種類のサインイン方法は一つだけです。ユーザーとパスワードまたは API の認証情報には、パスワードの後に **ホストとポートを追加** スイッチがあります。[ログインのホストとポート](#host-and-port-of-a-login) を参照してください。ダイアログでは、LDAP のバインドパスワードは **バインドユーザーのパスワード** 、AnsibleForms ランナーまたはトレースコレクターのトークンは **トークン** 、データベースの種類は **エンジン** と表示されます。
 
 ---
 

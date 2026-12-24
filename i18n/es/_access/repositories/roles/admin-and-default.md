@@ -3,7 +3,7 @@ layout: default
 title: "Los roles admin y default"
 parent: "Roles"
 nav_order: 2
-translated_from: c9733aa5cdd64305272f60730d82841c6891ce53
+translated_from: 4883dd859e8747ec73cb9744254e9de5de555c0a
 ---
 
 # Los roles admin y default
@@ -31,7 +31,7 @@ Los miembros de `admin` son administradores: todos los formularios, el diseñado
 
 ## El rol default
 
-Todo usuario con sesión iniciada tiene el rol `default`, así que un formulario con `roles: [default]` está abierto a todos los que pueden iniciar sesión. No hay acceso anónimo: nadie recibe este rol sin iniciar sesión. No nombra grupos ni usuarios, ya que se aplica a todos, y sus `options` son los valores predeterminados de todos, como se describe en [Opciones de rol](../role-options.html).
+Todo usuario con sesión iniciada tiene el rol `default`, así que un formulario con `roles: [default]` está abierto a todos los que pueden iniciar sesión. No hay acceso anónimo: nadie recibe este rol sin iniciar sesión. No nombra grupos ni usuarios, ya que se aplica a todos, ni puede definir la opción `admin` ni limitar las credenciales, los almacenes de secretos o los runners. Sus `options` son los valores predeterminados de todos, como se describe en [Opciones de rol](../role-options.html).
 
 ---
 

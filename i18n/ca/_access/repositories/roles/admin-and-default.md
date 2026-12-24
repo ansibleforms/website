@@ -3,7 +3,7 @@ layout: default
 title: "Els rols admin i default"
 parent: "Rols"
 nav_order: 2
-translated_from: c9733aa5cdd64305272f60730d82841c6891ce53
+translated_from: 4883dd859e8747ec73cb9744254e9de5de555c0a
 ---
 
 # Els rols admin i default
@@ -31,7 +31,7 @@ Els membres d'`admin` són administradors: tots els formularis, el dissenyador, 
 
 ## El rol default
 
-Tots els usuaris que han iniciat sessió tenen el rol `default`, de manera que un formulari amb `roles: [default]` està obert a tothom qui pot iniciar sessió. No hi ha accés anònim: ningú no rep aquest rol sense iniciar sessió. No nomena cap grup ni cap usuari, perquè ja s'aplica a tothom, i les seves `options` són els valors predeterminats de tothom, tal com es descriu a [Opcions de rol](../role-options.html).
+Tots els usuaris que han iniciat sessió tenen el rol `default`, de manera que un formulari amb `roles: [default]` està obert a tothom qui pot iniciar sessió. No hi ha accés anònim: ningú no rep aquest rol sense iniciar sessió. No nomena cap grup ni cap usuari, perquè ja s'aplica a tothom, i tampoc no pot definir l'opció `admin` ni limitar les credencials, els magatzems de secrets o els runners. Les seves `options` són els valors predeterminats de tothom, tal com es descriu a [Opcions de rol](../role-options.html).
 
 ---
 

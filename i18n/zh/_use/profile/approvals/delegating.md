@@ -3,7 +3,7 @@ layout: default
 title: "委托您的审批"
 parent: "审批"
 nav_order: 2
-translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
+translated_from: d0d7990c4217b9e8c59d9414565dba717b41ff6a
 ---
 
 # 委托您的审批
@@ -35,7 +35,7 @@ translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
 - 无论谁代您投票，您在该阶段的法定票数中只计一次。
 - 作业的投票会记录谁为谁投了票：`approved by john, for ldap/maria`。
 - 通过组或角色投票时，还会记录是哪一个：`approved by john (ldap/DBAs), for ldap/maria`。
-- 除非审批设置了 `allowSelf`，代理人从不在您自己发起的作业上代您投票。
+- 除非审批设置了 `allowSelf`，代理人从不代您批准您自己发起的作业，但可以拒绝它。
 - 代理人不能把您委托的审批再转交他人，只要你们中有一人被阻止，委托就不起作用。
 - 铃铛和**作业 > 等待审批**会向您的代理人显示等待您处理的作业。消息仍只发送到表单指定的地址和通道，因此请告知您的代理人，或使用共享通道。
 - 您的代理人也可以从 Slack 投票：与在应用中一样，该票代表您计入。
@@ -70,3 +70,4 @@ translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
 - 行菜单中的 **删除委托** 会结束一个委托。
 - 保存在仓库或配置种子中的委托会改为显示一把锁，需要在那里修改。
 - 已结束的委托不再列出。
+- 当[角色选项](../../repositories/role-options.html) `allowApprovalDelegation` 关闭时，您无法委托，您已创建的委托也不再有效。

@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "安装"
 nav_order: 4
-translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
+translated_from: 1e7c9f627b643b39ea438296a41fe36320f37c76
 ---
 
 # Kubernetes
@@ -288,6 +288,19 @@ ingress:
     enabled: true
 ```
 
+使用 ingress-nginx 时，可能还需要两个注解。它会拒绝超过 1 MB 的请求，因此也会拒绝较大的文件上传，除非 `proxy-body-size` 允许更大的值。chart 还会设置 `rewrite-target: /`，这会使子路径失效：当 `ingress.path` 和 [`BASE_URL`](../customization/server.html#env_BASE_URL) 设为子路径（例如 `/ansibleforms`）时，请用 `null` 移除它：
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+使用 ingress 和 `ClusterIP` 服务时，chart 会设置 [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`，对应前面的那一个 ingress controller。如果它前面还有另一个代理，请在 `applications.server.env` 下设置您自己的值。
+
 chart 的 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) 介绍了 ingress 后面的 TLS，包括 server 上启用 HTTPS 时所需的后端设置。
 
 </div>
@@ -411,6 +424,9 @@ chart 的 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/
 
 * **您自己的数据库**：设置 `mysql.enabled: false`，并让 AnsibleForms 指向已有的 MySQL 服务器
 * **来自 ConfigMap 的表单**：通过 ConfigMap 提供表单文件和 `custom.js`。用于 `config.yaml` 的 `forms.configMap` 自 7.11.0 起已弃用，并将在 8.0 中移除：请将角色、类别和常量保存在仓库中
+* **只读的设置页面**：chart 会设置 [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`，因此环境变量在 values 的 `applications.server.env` 下修改
+* **网络策略**：`networkPolicy.enabled` 只允许 server 访问 chart 的 MySQL，`networkPolicy.server` 限制谁可以访问 server。两者默认都关闭，并且需要一个能执行它们的网络插件
+* **更改时重启**：`rollOnChange.enabled` 默认开启，当升级更改了 chart 的 Secret 或 MySQL 的 `my.cnf` 时会重启 pod；`rollOnChange.external` 则针对您自己的 Secret 或表单 ConfigMap 这样做
 * **ingress 后面的 HTTPS**、资源、节点调度和私有 registry
 * **应用旁边的运行器**：其令牌、您自己的执行环境，或完全不使用
 

@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
+translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
 ---
 
 # Notifiche dei job
@@ -54,7 +54,9 @@ Due elenchi dicono quando: `onStatus` per come termina un job, `onEvent` per ci�
 - `success`, `failed` o `aborted`, l'esito del job;
 - `warning`, un job che è terminato ma [richiede attenzione](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (dalla 7.12.0), un job terminato in success, warning o failed che ha cambiato qualcosa su un host; il messaggio indica gli host che ha cambiato;
-- `any`, ogni conclusione.
+- `any`, ognuna di queste conclusioni.
+
+Un job rifiutato qui non è una conclusione ma l'evento `reject` qui sotto, o `timeout` quando la sua approvazione è scaduta. Un job `abandoned` non invia nulla.
 
 `onEvent` scatta quando succede qualcosa a un job lungo il percorso:
 
@@ -62,6 +64,8 @@ Due elenchi dicono quando: `onStatus` per come termina un job, `onEvent` per ci�
 - `approve` e `reject`, quando la sua approvazione viene decisa, e `timeout`, quando l'ha decisa il timeout dell'approvazione;
 - `delete`, quando il job viene eliminato;
 - `any`, ognuno di questi.
+
+Un'approvazione in più [fasi](../forms/approval.html#approvers-and-stages) invia `approve` una volta sola, quando viene approvata la sua ultima fase. Un passo di un modulo multistep può avere `notifications` proprie: inviano il suo `launch` e come è terminato, mentre gli eventi della sua approvazione seguono le `notifications` del modulo.
 
 Un modulo che vuole sapere di ogni decisione sulle sue approvazioni, e dei fallimenti, combina le due:
 

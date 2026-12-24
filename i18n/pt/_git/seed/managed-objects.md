@@ -3,7 +3,7 @@ layout: default
 title: "Objetos geridos"
 parent: "Config seed"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # Objetos geridos
@@ -51,7 +51,7 @@ As credenciais também podem usar um [cofre de segredos](../secret-stores) (`sec
 
 ## Objetos geridos
 
-Um objeto das secções de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` e `labels`) ou de uma secção de linha única que vem do seed fica marcado como **gerido**:
+Um objeto das secções de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` e `labels`) ou de uma secção de linha única que vem do seed fica marcado como **gerido**:
 
 - É imposto em **cada** arranque, para que o ficheiro continue a ser a referência.
 - É só de leitura: a API responde **403**, a interface desativa Editar e Eliminar, e a sua própria página diz que vem do ficheiro de config seed e é só de leitura.
@@ -91,7 +91,7 @@ Um `CONFIG_SEED_PATH` cujo ficheiro falta não liberta nada: o servidor recusa-s
 
 ## Definições que o seed declara
 
-As secções acrescentadas desde a 7.8.0, exceto `registries`, são detidas de forma menos estrita do que os objetos geridos, de duas maneiras.
+As secções acrescentadas desde a 7.8.0, exceto `registries` e `tracing`, são detidas de forma menos estrita do que os objetos geridos, de duas maneiras.
 
 | Secções | Como o seed é dono delas |
 |---|---|

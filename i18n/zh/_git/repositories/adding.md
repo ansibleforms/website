@@ -3,7 +3,7 @@ layout: default
 title: "添加仓库"
 parent: "Git 仓库"
 nav_order: 1
-translated_from: 17ec06903b7e6a7ccf99d031ad2d5d97bd7cf639
+translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
 ---
 
 # 添加仓库
@@ -39,7 +39,7 @@ translated_from: 17ec06903b7e6a7ccf99d031ad2d5d97bd7cf639
 | **编辑** | 修改下面的字段 |
 | **拉取** | 克隆仓库，或在工作树已存在时拉取它；存在尚未推送的更改时会被拒绝，参见[本地更改](pulling.html#local-changes) |
 | **推送** | 提交并推送工作树；仅适用于勾选了用途类型的仓库，并且只在有尚未推送的更改时才可用 |
-| **重置** | 删除工作树并重新克隆，这会丢弃本地更改 |
+| **重置** | 删除工作树并重新克隆，这会丢弃本地更改。在应用中创建且从未推送的对象会留在应用中，但[不再关联](config-as-code.html#both-ways-git-and-the-app) |
 | **更改凭据** | 打开仓库的**凭据**选项卡，以选择 git 使用的凭据 |
 | **启用**或**禁用** | 立即开启或关闭，视当前状态而定（自 7.9.0 起），参见[停用仓库](#turning-a-repository-off) |
 | **显示上次拉取的输出** | 显示最近一次克隆、拉取或重置的 git 输出，密码会被掩码 |

@@ -3,7 +3,7 @@ layout: default
 title: "身份验证"
 parent: "Git 仓库"
 nav_order: 2
-translated_from: dc489d9d59632ab3402edd7ad34bd03e3d6f4c3e
+translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
 ---
 
 # 身份验证
@@ -38,6 +38,8 @@ AnsibleForms 的身份验证方式取决于 **URI** 的形式。
 3. 用 SSH **URI** 添加仓库，例如 `git@git.example.com:team/forms.git` ，并且不选择凭据。
 
 密钥对位于 [`HOME_PATH`](../customization/paths.html#env_HOME_PATH) 下的 `.ssh/id_rsa` 中，因此请把该文件夹放在持久化存储上，否则重新创建容器时密钥会改变。
+
+要使用另一个密钥，请将其粘贴到同一选项卡的**私钥**中并点击**保存**。它会替换当前的私钥（无法再读回），并由它生成公钥：请把该公钥添加到 git 服务器上。
 
 对于使用 `user@host:path` 形式 URI 的克隆，AnsibleForms 会先对该主机运行 `ssh-keyscan` ，并把其密钥添加到已知主机中。对于其他远程仓库，请在首次克隆之前，在**设置 > 连接 > SSH** 的**已知主机**选项卡上添加该主机。
 

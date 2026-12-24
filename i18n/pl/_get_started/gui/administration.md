@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8e48cbdfd99737efce6489df13935121190c646a
+translated_from: 263d14a83b0008d610840048514439361942a046
 ---
 
 # Administracja
@@ -33,7 +33,7 @@ Menu Ustawienia: system, wygląd, dostęp i połączenia, oraz strony obserwowal
 |---|---|
 | `showAppearanceSettings` | Strony **Wygląd** |
 | `showAccessSettings` | Strony **Dostęp**, z wyjątkiem **LDAP** i **SSO**, od wersji 7.13.0; można zmieniać tylko to, co nie ma więcej uprawnień niż sam użytkownik |
-| `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog**; repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
+| `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog** i **Śledzenie**; repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
 
 Opcje ról opisuje strona [Role](../repositories/role-options.html).
 
@@ -47,11 +47,13 @@ Od wersji 7.3.0 listy ustawień i strony rekordów mają wspólny układ, z elem
 |---|---|
 | Pole wyszukiwania | Pierwsze w tym wierszu na każdej stronie ustawień i stronie rekordu. Słowo zawęża od razu wszystkie karty: pasujące pola, wiersze lub linie są pokazywane pod nazwą swojej karty |
 | Rozmiar strony | Tabela pokazuje tyle wierszy, ile mieści się na ekranie, dopóki nie zostanie wybrany rozmiar strony: 10, 20, 50 lub 100 |
-| Kolumny | Każda nazwana kolumna sortuje, a pusta komórka pokazuje `–` |
+| Kolumny | Każda nazwana kolumna sortuje, a pusta komórka pokazuje `–`. Od wersji 7.1.0 szerokość kolumny zmienia się, przeciągając linię po prawej stronie jej nagłówka; podwójne kliknięcie przywraca jej własną szerokość |
+| Przycisk **Kolumny** | Pokazuje lub ukrywa kolumny. **Zapisz jako ustawienie wstępne** zachowuje wybór pod nazwą, w tej przeglądarce |
+| **Eksportuj CSV** | Zapisuje zaznaczone wiersze, a gdy żaden nie jest zaznaczony, wszystkie wiersze pasujące do wyszukiwania, ze wszystkimi ich kolumnami |
 | Pola wyboru | Wiersze mają je tylko tam, gdzie z zaznaczonymi wierszami można coś zrobić, a menu wiersza (⋮) oferuje tę samą akcję |
 | Menu wiersza | Krótkie etykiety, takie jak **Edytuj** i **Usuń**. Lista z kolumną **Włączony** ma ją na pierwszym miejscu i w menu każdego wiersza oferuje **Włącz** lub **Wyłącz**, w zależności od stanu |
 
-Listy z kolumną **Włączony** to dostawcy SSO, katalogi LDAP, runnery, harmonogramy, kanały powiadomień, serwery syslog, ogłoszenia, etykiety i wersje zastrzeżenia, a od 7.9.0 repozytoria, rejestry, poświadczenia, magazyny sekretów, bazy danych i buildery.
+Listy z kolumną **Włączony** to dostawcy SSO, katalogi LDAP, runnery, harmonogramy, kanały powiadomień, serwery syslog, ogłoszenia, etykiety i wersje zastrzeżenia, a od 7.9.0 repozytoria, rejestry, poświadczenia, magazyny sekretów, bazy danych i buildery, a od 7.13.0 kolektory śladów.
 
 ---
 
@@ -61,7 +63,7 @@ Sama instancja: jej ustawienia, jej stan i jej kopie zapasowe.
 
 | Strona | Do czego służy |
 |---|---|
-| **Ogólne** | Zmienne środowiskowe, w kartach od Serwer do Rejestrowanie. Zobacz [Zmienne środowiskowe](../customization/). |
+| **Ogólne** | Zmienne środowiskowe serwera, w kartach od Serwer do Rejestrowanie, z wyjątkiem tych, które zmienia inna strona (**MCP**, **Asystent czatu**, [zadania systemowe](../jobs/system-tasks.html)) lub które ustawia tylko środowisko, np. `OTEL_*`. Zobacz [Zmienne środowiskowe](../customization/). |
 | **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych i lokalnych folderów Projektanta. Zobacz [Kopie zapasowe](../production/backups.html). |
 
 ![Ustawienia > Ogólne](../assets/screenshots/settings.jpg)

@@ -3,7 +3,7 @@ layout: default
 title: "De rollen in de app bewerken"
 parent: "Rollen"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # De rollen in de app bewerken
@@ -40,7 +40,7 @@ De rollen worden bewerkt onder **Instellingen > Toegang > Rollen**, en opslaan s
 
 ## Wie ze mag wijzigen
 
-Een gebruiker met toegang tot de instellingen wijzigt de rollen, maar alleen een beheerder wijzigt wie beheerder is, via de rol `admin` of een rol met de instelling `admin`, of neemt de beheerders een instelling af. Geen enkele opslag mag de beheerder die opslaat zijn beheerdersrechten, de aanmelding (`allowLogin`) of de instellingen (`showSettings`) afnemen. Opslaan wordt geweigerd zolang iemand het [designer-slot](../../designer/lock.html) heeft.
+Een gebruiker met de rolinstelling `showSettings` wijzigt de rollen; met alleen `showAccessSettings`, vanaf 7.13.0, zijn ze alleen-lezen. Alleen een beheerder wijzigt wie beheerder is, via de rol `admin` of een rol met de instelling `admin`, of neemt de beheerders een instelling af. Geen enkele opslag mag de beheerder die opslaat zijn beheerdersrechten, de aanmelding (`allowLogin`) of de instellingen (`showSettings`) afnemen. Opslaan wordt geweigerd zolang iemand het [designer-slot](../../designer/lock.html) heeft.
 
 ---
 

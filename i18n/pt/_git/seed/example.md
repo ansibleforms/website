@@ -3,7 +3,7 @@ layout: default
 title: "Exemplo"
 parent: "Config seed"
 nav_order: 1
-translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
+translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
 ---
 
 # Exemplo
@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # o token de um coletor de rastreios (a partir da 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # a partir da 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # o endereço OTLP/HTTP do coletor
+      credential: tempo-login    # uma credencial tracing ; nenhuma para um coletor sem token
+      service_name: ansibleforms # o nome com que aparecem os seus rastreios
+      sample_percent: 50         # a parte das tarefas que recebe, de 1 a 100 (100 por predefinição)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ A partir da 7.5.0, a secção `databases` declara as [bases de dados](../databas
 A partir da 7.9.0, a secção `registries` declara os [registos](../registries.html) para onde são enviados os ambientes de execução. Um item tem um `name` e um `url`, e uma `description`, uma `credential` do tipo registry e um `tls_verify` opcionais (ligado, salvo indicação em contrário); o seed aplica-o depois das credenciais, e recusa uma credencial de outro tipo.
 
 A partir da 7.9.0, um repositório, uma credencial, um cofre de segredos, uma base de dados e um registo aceitam `enabled: false` para ficarem desligados: mantidos, mas não usados (consulte [Desativar um repositório](../repositories/adding.html#turning-a-repository-off)). Um novo sem `enabled` fica ligado.
+
+---
+
+## Cofres de segredos, credenciais e notificações
+
+Além das que estão no ficheiro acima, os itens destas secções aceitam as chaves das suas páginas na aplicação:
+
+| Secção | Chaves | O que definem |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) ou `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | O namespace de um Vault, a versão KV (`1` ou `2`) e o mount predefinido |
+| | `cache_ttl_seconds`, `extra` | Durante quanto tempo um segredo fica em cache (60 por predefinição), e as opções adicionais do cofre, um mapa |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | O endereço e o acesso de um cofre que não nomeia nenhuma `credential` |
+| `credentials` | `secret_store`, `secret_ref` | O [cofre de segredos](../secret-stores/) de onde são lidos o utilizador e a palavra-passe, e a referência nele |
+| | `tenant_id`, `issuer`, `redirect_uri` | O tenant de uma credencial `entraid`, o emissor de uma `oidc`, e o URI de redirecionamento de ambas |
+| | `client_cert`, `client_key`, `key_passphrase` | Um certificado de cliente e a sua chave; a chave privada de uma `ssh` ou `signing_key` é a sua `client_key`, com a sua frase-passe |
+| | `url`, `ignore_certs`, `ca_bundle` | O endereço em que a credencial de um runner ou de um cofre de segredos inicia sessão, e o seu TLS |
+| | `token_header` | O cabeçalho em que é enviado o token de uma credencial `tracing` |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | O chat, o token do bot e o endereço da Bot API de um canal `telegram`; também os de uma aplicação do Slack |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | O endereço de um canal `webhook`, `POST` ou `PUT`, os cabeçalhos e o corpo (ambos JSON como texto), e a verificação do certificado |
+
+Um segredo entre elas é uma referência `${ENV}`, como no ficheiro.
 
 ---
 

@@ -4,7 +4,7 @@ title: "Còpies de seguretat"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
+translated_from: cceb34e2e749b0568946a890def2541bbde831de
 ---
 
 # Còpies de seguretat
@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-El bolcat es fa amb `--no-tablespaces`, de manera que no cal el permís `PROCESS` de tot el servidor, i omet les taules que descriuen els processos en execució (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). La restauració el reprodueix amb el mateix usuari. La pàgina **Estat** mostra un avís a la comprovació **Usuari de la base de dades** quan l'usuari té permisos sobre totes les bases de dades, com en té `root`.
+El bolcat es fa amb `--no-tablespaces`, de manera que no cal el permís `PROCESS` de tot el servidor, i omet les taules que descriuen els processos en execució (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). La restauració el reprodueix amb el mateix usuari. La pàgina **Estat** mostra un avís a la comprovació **Usuari de la base de dades** quan l'usuari té permisos sobre totes les bases de dades, com en té `root`.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Subformulieren"
 parent: "Formulierbestanden"
 nav_order: 5
-translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
+translated_from: ac24aa8e97adf9b9af58e5eacfa250784817e498
 ---
 
 # Subformulier
@@ -16,8 +16,8 @@ Een herbruikbaar formulierfragment voor list-velden, yaml-velden en wizardpagina
 
 Een subformulier is een herbruikbaar formulierfragment. Het verschijnt niet in de tegelweergave en kan niet rechtstreeks worden verzonden. In plaats daarvan wordt ernaar verwezen door:
 
-- Een [`list`](../formfields/list.html)-veld: opent het subformulier als drilldown-editor voor elke rij
-- Een [`yaml`](../formfields/yaml.html)-veld met de eigenschap `subform`: opent het subformulier als drilldown-editor voor één object
+- Een [`list`](../formfields/list.html)-veld: opent het subformulier in een dialoogvenster voor elke rij
+- Een [`yaml`](../formfields/yaml.html)-veld met de eigenschap `subform`: opent het subformulier in een dialoogvenster voor één object
 - Een stap van een [`wizard`](wizard.html): toont het subformulier als één pagina van de wizard
 
 {% assign help = site.data.help %}

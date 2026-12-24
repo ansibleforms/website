@@ -4,7 +4,7 @@ title: "Sauvegardes"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
+translated_from: cceb34e2e749b0568946a890def2541bbde831de
 ---
 
 # Sauvegardes
@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-Le dump est fait avec `--no-tablespaces`, si bien que le droit `PROCESS` au niveau du serveur n'est pas nécessaire, et il ignore les tables qui décrivent les processus en cours (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). La restauration le rejoue avec le même utilisateur. La page **Statut** affiche un avertissement sur sa vérification **Utilisateur de la base de données** quand l'utilisateur a des droits sur toutes les bases, comme `root`.
+Le dump est fait avec `--no-tablespaces`, si bien que le droit `PROCESS` au niveau du serveur n'est pas nécessaire, et il ignore les tables qui décrivent les processus en cours (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). La restauration le rejoue avec le même utilisateur. La page **Statut** affiche un avertissement sur sa vérification **Utilisateur de la base de données** quand l'utilisateur a des droits sur toutes les bases, comme `root`.
 
 ---
 

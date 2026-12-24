@@ -38,7 +38,7 @@ From 7.11.0 a repository whose last pull or push failed also counts in the heade
 | **Edit** | Change the fields below |
 | **Pull** | Clone the repository, or pull it when the working tree already exists; refused while it has changes not pushed yet, see [Local changes](pulling.html#local-changes) |
 | **Push** | Commit and push the working tree; only on repositories with a usage type ticked, and enabled only while there are changes not pushed yet |
-| **Reset** | Delete the working tree and clone it again, which discards local changes |
+| **Reset** | Delete the working tree and clone it again, which discards local changes. An object made in the app and never pushed stays in the app, [unlinked](config-as-code.html#both-ways-git-and-the-app) |
 | **Change credentials** | Open the repository's **Credentials** tab, to pick the credential git uses |
 | **Enable** or **Disable** | Turn it on or off at once, whichever applies (from 7.9.0), see [Turning a repository off](#turning-a-repository-off) |
 | **Show last pull output** | Show git's output of the last clone, pull or reset, with the password masked |

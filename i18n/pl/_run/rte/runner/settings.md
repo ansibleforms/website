@@ -3,7 +3,7 @@ layout: default
 title: "Ustawienia"
 parent: "Runner AnsibleForms"
 nav_order: 2
-translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
+translated_from: 87210c374add844c2550d3474bb1d9a0bda82437
 ---
 
 # Ustawienia runnera
@@ -50,7 +50,7 @@ Te zmienne mówią, gdzie i jak działają jego zadania.
 | `RTE_DRAIN_SECONDS` | Domyślnie `25`. Przyjmowane, bo ustawia je strona runnera, i nieużywane: kontener zadania działa dalej przez restart |
 | `RTE_IMAGE` | Obraz, który uruchamia kontener każdego zadania, z pythonem i ansible-core (domyślnie `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` lub `kubernetes`: co uruchamia kontenery zadań (domyślnie `kubernetes` w podzie, w przeciwnym razie `docker`) |
-| `RTE_ENGINE_SOCKET` | Gniazdo silnika (domyślnie `DOCKER_HOST` lub `CONTAINER_HOST`, w przeciwnym razie `/var/run/docker.sock` lub `/run/podman/podman.sock`) |
+| `RTE_ENGINE_SOCKET` | Gniazdo unix silnika (domyślnie `DOCKER_HOST` lub `CONTAINER_HOST`, gdy to adres `unix://`, każdy inny jest ignorowany, w przeciwnym razie `/var/run/docker.sock` lub `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | Obrazy, które zadanie może wskazać, wzorce oddzielone przecinkami, `*` dla dowolnego tekstu (puste: każdy, który wysyła kontroler; zobacz [Obraz dla zadania](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Foldery lub pliki, które dostaje kontener każdego zadania, `source:container[:ro\|rw]` oddzielone przecinkami, tylko do odczytu, chyba że `rw`. Źródło to własna ścieżka runnera: zobacz [Foldery hosta w zadaniach](docker.html#host-folders-in-the-jobs), a na Kubernetes [Wolumeny runnera w zadaniach](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PROCESS_MAX_BUFFER` | Maksymalna ilość wyniku zadania wysyłana na strumień, w bajtach, domyślnie `52428800` (50 MB) |
@@ -58,7 +58,7 @@ Te zmienne mówią, gdzie i jak działają jego zadania.
 | `PYTHONPATH` | Ustawiony na runnerze, dociera też do każdego zadania: dla bibliotek pythona zamontowanych przez `RTE_JOB_MOUNTS` |
 | `TZ` | Strefa czasowa, która dociera też do każdego zadania |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` i `RTE_DRAIN_SECONDS` można też ustawić na stronie runnera, na karcie Ustawienia, tak jak dla runnera Node: wartość tam wygrywa ze zmienną (zobacz [Karta Ustawienia](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` i `RTE_DRAIN_SECONDS` można też ustawić na stronie runnera, na karcie Ustawienia, tak jak dla runnera Node: wartość tam wygrywa ze zmienną (zobacz [Karta Ustawienia](../../runners/runner-page.html#the-settings-tab)). Zmienna poza [swoimi limitami](../../runners/runner-page.html#the-settings-tab) lub niebędąca liczbą całkowitą nie jest używana: obowiązuje wartość domyślna, z ostrzeżeniem w dzienniku.
 
 ---
 

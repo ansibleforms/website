@@ -2,7 +2,7 @@
 layout: default
 title: "Resolució de problemes"
 nav_order: 2
-translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
+translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
 ---
 
 # Resolució de problemes
@@ -470,7 +470,7 @@ La línia següent dona el motiu. `Request failed with status code 401` vol dir 
 
 **Com corregir-ho**
 
-Fes servir **Prova la connexió** al runner (**Connexions > Runners**), que respon `Runner connection is OK` quan funciona. Des de la 7.3.0 el token o l'usuari i la contrasenya, l'adreça i el **Paquet de CA** són a la credencial del runner, a **Connexions > Credencials**: renova-hi el token o la contrasenya, i per als errors de certificat enganxa la CA al seu **Paquet de CA**. Comprova el nom i els permisos de la plantilla. Introdueix l'adreça sense `/api/v2`: AnsibleForms hi afegeix [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) ell mateix. Consulta [Formularis d'AWX](forms/awx.html).
+Fes servir **Prova la connexió** al runner (**Connexions > Runners**), que respon `Runner connection is OK` quan funciona. Des de la 7.3.0 el token o l'usuari i la contrasenya, l'adreça i el **Paquet de CA** són a la credencial del runner, a **Connexions > Credencials**: renova-hi el token o la contrasenya, i per als errors de certificat enganxa la CA al seu **Paquet de CA**. Comprova el nom i els permisos de la plantilla. A una adreça sense camí d'API s'hi afegeix [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` per defecte; AAP 2.5 i posteriors necessiten el seu a l'adreça, com ara `https://aap.example.com/api/controller/v2`. Consulta [Formularis d'AWX](forms/awx.html).
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-Un runner que s'ha reiniciat mentre s'executava un playbook acaba la seva tasca amb `[ERROR]: the runner restarted while the playbook ran` a la sortida de la tasca. Un runner de Node en mode database, obsolet, registra els seus propis:
+Un runner que s'ha reiniciat i ha perdut un playbook acaba la seva tasca amb `[ERROR]: the runner restarted while the playbook ran` a la sortida de la tasca. Des de la 7.10.0, un playbook que ha desat punts de control no s'abandona, sinó que queda `paused`, amb `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`. Un runner de Node en mode database, obsolet, registra els seus propis:
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,13 +495,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Per què passa**
 
-Una tasca pertany al runner o al node que l'executa o la segueix: un playbook al seu runner, qualsevol altra tasca (una tasca d'AWX, els passos d'un formulari multipas) al node del controlador que la va iniciar. Quan un node es reinicia, acaba les seves pròpies tasques inacabades. Quan desapareix, un pod substituït per exemple, el worker acaba les seves tasques un cop fa dos minuts que no respon. El [runner d'AnsibleForms](rte/runner/) executa cada tasca en un contenidor propi, que continua sense ell: un cop reiniciat, troba el contenidor i continua llegint, i només acaba com a abandonada una tasca el contenidor de la qual ha desaparegut. El [runner de Node](rte/run.html) executa els seus playbooks dins del seu propi contenidor, així que acaben amb ell. Un runner en un mode de socket que torna sense una tasca que estava executant, un contenidor nou sense el seu spool per exemple, fa que aquesta tasca acabi com a abandonada. Un runner de Node que s'atura espera primer [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) els seus playbooks. Cada hora també es marquen com a abandonades les tasques que cap runner executa, iniciades fa més d'un dia i sense sortida des de fa un dia.
+Una tasca pertany al runner o al node que l'executa o la segueix: un playbook al seu runner, qualsevol altra tasca (una tasca d'AWX, els passos d'un formulari multipas) al node del controlador que la va iniciar. Quan un node es reinicia, acaba les seves pròpies tasques inacabades. Quan desapareix, un pod substituït per exemple, el worker acaba les seves tasques un cop fa dos minuts que no respon. El [runner d'AnsibleForms](rte/runner/) executa cada tasca en un contenidor propi, que continua sense ell: un cop reiniciat, troba el contenidor i continua llegint, i només acaba com a abandonada una tasca el contenidor de la qual ha desaparegut, o en pausa si té punts de control. El [runner de Node](rte/run.html) executa els seus playbooks dins del seu propi contenidor, així que s'aturen amb ell. Un runner en un mode de socket que torna sense una tasca que estava executant, un contenidor nou sense el seu spool per exemple, fa que aquesta tasca acabi de la mateixa manera. Un runner de Node que s'atura espera primer [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) els seus playbooks. Cada hora també es marquen com a abandonades les tasques que cap runner executa, iniciades fa més d'un dia i sense sortida des de fa un dia.
 
 Des de la 7.3.0 una tasca a AWX, AAP o Ascender continua al seu runner: just després que un reinici l'abandoni, un node la torna a seguir, si s'ha iniciat en les darreres 24 hores, i acaba amb el que realment hi ha passat. Aleshores el registre diu `Following <n> abandoned job(s) again on their runner`.
 
 **Com corregir-ho**
 
-Rellança una tasca de playbook. Reinicia o actualitza els runners de Node i els nodes del controlador mentre no s'executi cap tasca, i dona prou temps a un runner de Node que s'atura (consulta [Quan un runner s'atura o mor](rte/several.html#when-a-runner-stops-or-dies)). Comprova si el playbook realment ha acabat als hosts gestionats abans de rellançar, perquè pot haver-se executat en part.
+Rellança una tasca de playbook abandonada, i fes servir **Reprèn** en una en pausa (consulta [Reprendre després de reiniciar el runner](jobs/pausing.html#resuming-after-a-runner-restart)). Reinicia o actualitza els runners de Node i els nodes del controlador mentre no s'executi cap tasca, i dona prou temps a un runner de Node que s'atura (consulta [Quan un runner s'atura o mor](rte/several.html#when-a-runner-stops-or-dies)). Comprova si el playbook realment ha acabat als hosts gestionats abans de rellançar, perquè pot haver-se executat en part.
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Per què passa**
 
-El servidor ha comprovat els valors dels camps amb les regles del formulari i ha trobat camps que falten o que no són vàlids; la resposta els llista a `details`. També es rebutja un llançament sense `rawFormData`. Un formulari que encara no es pot comprovar, com ara un assistent, es rebutja amb `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
+El servidor ha comprovat els valors dels camps amb les regles del formulari i ha trobat camps que falten o que no són vàlids; la resposta els llista a `details`. També es rebutja un llançament sense `rawFormData`. Un [assistent](launch-validation/rolling-it-out.html#wizard-forms) es comprova pas a pas, i es rebutja quan el seu llançament no envia els valors dels seus passos.
 
 Des de la 7.6.0 el missatge del formulari nomena els camps per les seves etiquetes, els que cal emplenar i aquells els valors dels quals encara s'estan carregant: *Les dades del formulari no són vàlides. Per omplir: Owner. Encara carregant: Disks.*
 

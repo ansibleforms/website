@@ -3,7 +3,7 @@ layout: default
 title: "De pagina van een referentie"
 parent: "Referenties"
 nav_order: 3
-translated_from: bb8842a910ec91e2d7bf628e0f87b78da819a09a
+translated_from: 15ff3e45003e1bf40dd04340828f35dc04a62527
 ---
 
 # De pagina van een referentie
@@ -17,10 +17,10 @@ De pagina van een referentie toont de stappen van haar dialoogvenster als tabbla
 | Tabblad | Wat het bevat |
 |---|---|
 | Details | Naam en beschrijving, en vanaf 7.9.0 aan het eind de schakelaar **Ingeschakeld**, die door **Opslaan** wordt weggeschreven (zie [Een referentie uitschakelen](../credentials.html#turning-a-credential-off)). |
-| Type | Waarvoor de referentie dient. |
+| Type | Waarvoor de referentie dient. Het wordt gekozen als de referentie wordt gemaakt en kan niet worden gewijzigd: maak voor een ander type een nieuwe referentie. |
 | Aanmelding | Elk veld van haar type, zoals in de stap **Aanmelding** van het dialoogvenster: de gebruiker, het wachtwoord, en waar ze zich aanmeldt (host en poort, de database, de mailserver, de servers van de directory, de tenant of issuer, het adres van de server en de TLS ervan). Voor een CyberArk-referentie de AppID, het clientcertificaat en de sleutel. Vanaf 7.6.0 de keuze hoe ze zich aanmeldt, en voor een SSH-referentie de privésleutel en de wachtwoordzin. De privésleutel van een ondertekeningssleutel wordt hier niet getoond: om die te wijzigen, voeg je een nieuwe ondertekeningssleutel toe en kies je die in de plaats. |
 | Opslag | Database of Geheimenkluis, en de store en de referentie. Niet voor CyberArk of HashiCorp Vault. |
-| Gebruikt door | Alles wat deze referentie noemt: secret stores, meldingskanalen, repositories, LDAP-directory's, SSO-providers, runners, [databases](../databases.html) (vanaf 7.5.0), [registries](../registries.html) (vanaf 7.9.0), de chatassistent, formulieren en de workflows van de designer. Vanaf 7.10.0 ook de formulieren die tijdens het draaien een naam opbouwen die op deze past, zoals `$(env)-db`. Een rij opent het. |
+| Gebruikt door | Alles wat deze referentie noemt: secret stores, meldingskanalen, repositories, LDAP-directory's, SSO-providers, runners, [databases](../databases.html) (vanaf 7.5.0), [registries](../registries.html) (vanaf 7.9.0), [trace-collectors](../production/tracing.html) (vanaf 7.13.0), de chatassistent, formulieren en de workflows van de designer. Vanaf 7.10.0 ook de formulieren die tijdens het draaien een naam opbouwen die op deze past, zoals `$(env)-db`. Een rij opent het. |
 
 Het wachtwoord wordt in het tabblad **Aanmelding** getypt en wordt na het opslaan nooit meer getoond: leeg gelaten blijft het opgeslagen wachtwoord staan. Hetzelfde geldt voor de clientsleutel van een CyberArk-referentie, en vanaf 7.6.0 voor de privésleutel en de wachtwoordzin van een SSH-referentie.
 
@@ -28,7 +28,7 @@ Vanaf 7.6.0 geldt dat alleen zolang de aanmeldkeuze gelijk blijft. Gewijzigd (ee
 
 Rechtsboven staan **Verbinding testen** (alleen voor databasereferenties), **Verwijderen** en **Opslaan**.
 
-Een referentie heeft een beschrijving nodig om op deze pagina te worden opgeslagen.
+De beschrijving is vanaf 7.13.0 optioneel; daarvoor vroeg deze pagina erom.
 
 Vanaf 7.3.0 worden **Verwijderen** en een nieuwe naam geweigerd zolang **Gebruikt door** iets anders dan formulieren en workflows toont, zie [Referenties in gebruik](../credentials.html#credentials-in-use).
 

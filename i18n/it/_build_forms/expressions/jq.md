@@ -3,7 +3,7 @@ layout: default
 title: "Query jq"
 parent: "Espressioni"
 nav_order: 7
-translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
+translated_from: 593475949e2149e9437ec5e2778a69a6693835d0
 ---
 
 # Query jq
@@ -33,6 +33,13 @@ fn.fnJq($(settings),'.mapping | keys')
 ```
 
 Dalla 7.3.0 un filtro jq gira al massimo per [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 per impostazione predefinita) prima di essere fermato, e il suo output è limitato a 64 MB. Questo vale per `fn.fnJq` e per l'espressione jq delle funzioni di query REST, su file, su credenziali e su database.
+
+Un filtro deve dare un solo valore: `.[].name` ne dà diversi, che tornano come un unico testo. Racchiudili in un array, `[.[].name]`.
+
+Dalla 7.13.0 l'immagine esegue jq 1.8.2, che cambia alcune funzioni:
+
+- **Nuove**: `trim`, `ltrim` e `rtrim` tolgono gli spazi attorno a un testo, `trimstr("x")` toglie un testo da entrambe le estremità, e `toboolean` trasforma `"true"` o `"false"` in un booleano.
+- **Più severe**: `tonumber` rifiuta un testo con spazi attorno al numero, quindi scrivi `trim | tonumber`. `ltrimstr` e `rtrimstr` falliscono su un valore che non è un testo.
 
 ---
 

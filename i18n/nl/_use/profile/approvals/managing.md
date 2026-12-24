@@ -3,7 +3,7 @@ layout: default
 title: "Delegaties beheren"
 parent: "Goedkeuringen"
 nav_order: 3
-translated_from: b6a61579849e54a912aabcead639f8cedcee1329
+translated_from: 0e7e776d5522db6be72a855a9b4ad8e997202376
 ---
 
 # Delegaties beheren
@@ -29,7 +29,7 @@ Elke gebruiker mag dat, tenzij een van zijn rollen de rolinstelling `allowApprov
 
 ## Alle delegaties, in de instellingen
 
-**Instellingen > Toegang > Delegaties** toont de delegaties van alle gebruikers, voor een admin, met het pictogram van een gebruiker, een groep of een rol voor elke gedelegeerde. **Delegatie toevoegen** en **Bewerken** openen hetzelfde dialoogvenster, ook met **Gebruiker**. Een delegatie kan ook uit een repository komen met het gebruikstype **Delegaties**, in een lijst `controller_approval_delegations:` (zie [Configuratie als code](../../repositories/config-types.html#approval-delegations)), of uit de sectie `approval_delegations:` van de config seed:
+**Instellingen > Toegang > Delegaties** toont de delegaties van alle gebruikers, voor wie de rolinstelling `showSettings` of, vanaf 7.13.0, `showAccessSettings` heeft, met het pictogram van een gebruiker, een groep of een rol voor elke gedelegeerde. **Delegatie toevoegen** en **Bewerken** openen hetzelfde dialoogvenster, ook met **Gebruiker**. Een delegatie kan ook uit een repository komen met het gebruikstype **Delegaties**, in een lijst `controller_approval_delegations:` (zie [Configuratie als code](../../repositories/config-types.html#approval-delegations)), of uit de sectie `approval_delegations:` van de config seed:
 
 ```yaml
 controller_approval_delegations:

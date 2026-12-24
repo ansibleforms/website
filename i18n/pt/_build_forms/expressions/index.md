@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
+translated_from: fe5a35521985cf7f74a7a30949e4fceea97e8487
 ---
 
 # Expressões
@@ -41,7 +41,7 @@ As expressões JavaScript são avaliadas no **lado do servidor** (predefinição
 
 Como as expressões são avaliadas com a função JavaScript `eval`, a injeção de código é uma preocupação a ter em conta:
 
-- **As expressões do lado do servidor** passam primeiro por um sanitizador: cada chamada tem de ser uma função `fn.` ou `fnc.`, e são recusados `;`, os template literals, `process.env` e as formas de escapar de `eval` (`import`, `require`, `constructor`, ...). A partir da 7.0.0 o navegador envia só os valores: o servidor obtém a própria expressão do formulário.
+- **As expressões do lado do servidor** passam primeiro por um sanitizador: cada chamada tem de ser uma função `fn.` ou `fnc.`, ou um método sobre o seu resultado, e são recusados `;`, os template literals, as atribuições, `new`, `process.env` e as formas de escapar de `eval` (`import`, `require`, `constructor`, ...). A partir da 7.0.0 o navegador envia só os valores: o servidor obtém a própria expressão do formulário.
 - **As expressões do lado do cliente** são avaliadas na sandbox do navegador e podem ser consideradas seguras.
 
 O rigor do sanitizador depende de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):

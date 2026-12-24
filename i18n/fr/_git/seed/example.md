@@ -3,7 +3,7 @@ layout: default
 title: "Exemple"
 parent: "Seed de configuration"
 nav_order: 1
-translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
+translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
 ---
 
 # Exemple
@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ Depuis la 7.5.0, la section `databases` déclare les [bases de données](../data
 Depuis la 7.9.0, la section `registries` déclare les [registres](../registries.html) où les environnements d'exécution sont poussés. Un élément a un `name` et une `url`, et une `description`, un `credential` de type registry et un `tls_verify` facultatifs (activé sauf indication contraire) ; le seed l'applique après les identifiants, et refuse un identifiant d'un autre type.
 
 Depuis la 7.9.0, un dépôt, un identifiant, un coffre de secrets, une base de données et un registre acceptent `enabled: false` pour être désactivés : conservés, mais non utilisés (voir [Désactiver un dépôt](../repositories/adding.html#turning-a-repository-off)). Un nouvel objet sans `enabled` est activé.
+
+---
+
+## Coffres de secrets, identifiants et notifications
+
+En plus de celles du fichier ci-dessus, les entrées de ces sections acceptent les clés de leurs pages dans l'application :
+
+| Section | Clés | Ce qu'elles définissent |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) ou `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | Le namespace, la version KV (`1` ou `2`) et le point de montage par défaut d'un Vault |
+| | `cache_ttl_seconds`, `extra` | La durée de mise en cache d'un secret (60 par défaut), et les options supplémentaires du coffre, une map |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | L'adresse et l'accès d'un coffre qui ne nomme pas de `credential` |
+| `credentials` | `secret_store`, `secret_ref` | Le [coffre de secrets](../secret-stores/) où sont lus l'utilisateur et le mot de passe, et la référence dans celui-ci |
+| | `tenant_id`, `issuer`, `redirect_uri` | Le tenant d'un identifiant `entraid`, l'émetteur d'un identifiant `oidc`, et l'URI de redirection des deux |
+| | `client_cert`, `client_key`, `key_passphrase` | Un certificat client et sa clé ; la clé privée d'un identifiant `ssh` ou `signing_key` est son `client_key`, avec sa phrase secrète |
+| | `url`, `ignore_certs`, `ca_bundle` | L'adresse à laquelle se connecte l'identifiant d'un runner ou d'un coffre de secrets, et son TLS |
+| | `token_header` | L'en-tête dans lequel est envoyé le jeton d'un identifiant `tracing` |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | Le chat, le jeton du bot et l'adresse de l'API Bot d'un canal `telegram` ; ceux d'une app Slack aussi |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | L'adresse, `POST` ou `PUT`, les en-têtes et le corps (tous deux du JSON sous forme de texte) et la vérification du certificat d'un canal `webhook` |
+
+Un secret parmi elles est une référence `${ENV}`, comme dans le fichier.
 
 ---
 

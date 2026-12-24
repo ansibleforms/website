@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
+translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 ---
 
 # Identifiants
@@ -50,6 +50,7 @@ Depuis la 7.3.0, un identifiant dont dépend une connexion ou une authentificati
 | Types de connexion : `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` et `cyberark` | Un runner ou un coffre de secrets en tire son adresse et son secret |
 | Types d'authentification : `oidc`, `entraid` et `ldap` | Un fournisseur SSO ou un annuaire LDAP connecte les utilisateurs avec lui |
 | `registry`, depuis la 7.9.0 | Un [registre](registries.html) lui envoie son adresse : celui qui le nomme choisit où va la connexion |
+| `tracing`, depuis la 7.13.0 | Un [collecteur de traces](production/tracing.html) le reçoit à son adresse, comme un registre |
 | `signing_key`, depuis la 7.9.0 | Un builder signe avec lui les images des environnements d'exécution, au nom de l'équipe |
 | Tout identifiant que nomme un runner | Le runner se connecte avec lui, et la modification du runner lui-même nécessite aussi un admin |
 | L'identifiant PVWA d'un [coffre CyberArk](secret-stores/cyberark.html#writing-credentials), depuis la 7.6.0 | Chaque écriture dans ce coffre passe par lui |

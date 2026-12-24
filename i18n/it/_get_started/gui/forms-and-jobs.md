@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # Moduli e job
@@ -40,6 +40,10 @@ La pagina di autenticazione degli utenti, con supporto per l'autenticazione loca
 La dashboard principale mostra tutti i moduli disponibili organizzati per categoria.
 
 ![Dashboard](../assets/screenshots/dashboard.jpg)
+
+La lente d'ingrandimento nell'intestazione, `/` o `Ctrl+K` (`Cmd+K` su un Mac) apre una ricerca tra i moduli e le pagine che puoi aprire: i tasti freccia scorrono i risultati e `Invio` ne apre uno.
+
+Dopo un aggiornamento, una scheda del browser già aperta mostra *È disponibile una versione più recente di AnsibleForms.* sotto l'intestazione. **Ricarica** carica la nuova versione; nulla si ricarica da solo, quindi salva prima ciò che hai digitato in un modulo.
 
 ---
 

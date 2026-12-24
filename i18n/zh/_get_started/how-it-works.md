@@ -2,7 +2,7 @@
 layout: default
 title: "工作原理"
 nav_order: 2
-translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
+translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
 ---
 
 # 工作原理
@@ -23,7 +23,7 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms 架构</title>
-<desc id="afd-desc">浏览器和可选的 MCP 客户端与控制器通信。控制器把数据存储在 MySQL 和持久化文件夹中，并连接数据源、密钥库、git 仓库、登录提供商、通知通道、syslog 服务器以及可选的模型提供商。它把每个作业交给一个运行器：playbook 交给一个或多个 AnsibleForms 运行器之一，每个运行器各通过一条 WebSocket 连接，运行器在每个作业一个的容器中运行 ansible-playbook 并把输出发回，容器来自某个执行环境的镜像；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。可选的 AnsibleForms 构建器从控制器接收构建任务，并构建执行环境的镜像。</desc>
+<desc id="afd-desc">浏览器和可选的 MCP 客户端与控制器通信。控制器把数据存储在 MySQL 和持久化文件夹中，并连接数据源、密钥库、git 仓库、登录提供商、通知通道、syslog 服务器、追踪收集器以及可选的模型提供商。它把每个作业交给一个运行器：playbook 交给一个或多个 AnsibleForms 运行器之一，每个运行器各通过一条 WebSocket 连接，运行器在每个作业一个的容器中运行 ansible-playbook 并把输出发回，容器来自某个执行环境的镜像；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。可选的 AnsibleForms 构建器从控制器接收构建任务，并构建执行环境的镜像。</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 <text class="afd-t" x="655" y="217" text-anchor="middle">通知通道</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">邮件、Slack、Teams、Webhook</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog 服务器</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">日志、审计记录</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog、追踪收集器</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">日志、审计记录、追踪</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">模型提供商</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">可选，聊天助手</text>
@@ -155,6 +155,7 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 | **登录提供商** | 让用户登录：[LDAP、Entra ID 和 OIDC](authentication/)，以及本地用户 |
 | **通知通道** | 传递 [通知](notifications/jobs.html) 和审批请求：[邮件、Slack、Microsoft Teams、Telegram 或 Webhook](notification-channels.html) |
 | **Syslog 服务器** | 在日志和审计记录写入时接收它们，参见 [Syslog](production/logs.html#syslog) |
+| **追踪收集器** | 可选，自 7.13.0 起：接收每个作业的 OpenTelemetry 追踪，参见 [追踪](production/tracing.html) |
 | **MCP 客户端、聊天** | 可选，默认都关闭：[MCP 服务器](mcp/) 和 [聊天助手](chat/)，后者需要模型提供商 |
 
 默认情况下，一个容器运行控制器，连同 Web 应用和后台任务，旁边是一个 AnsibleForms 运行器。如需在负载均衡器后面运行多个应用节点并由一个 worker 运行后台任务，请参见[扩展](production/scaling.html)；如需更多运行器，请参见[多个运行器](rte/several.html)。
@@ -184,7 +185,7 @@ translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 5. **审批**：带有 [`approval`](forms/approval.html) 点的表单会等待审批人接受该作业
 6. **凭据**：对于 playbook，由控制器（而不是运行器）从数据库或 [密钥库](secret-stores/) 读取表单的凭据
 7. **运行**：作业交给其运行器，即表单用 `runner:` 指定的运行器或其类型的默认运行器。对于 playbook，控制器通过运行器的 WebSocket 把作业发送给其 AnsibleForms 运行器，凭据以只有该运行器能打开的方式密封，由运行器在一个新容器中运行 `ansible-playbook`（参见[作业如何运行](run/)）；模板或作业则由 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 运行。[工作流](workflows/) 会运行其节点，每个节点都作为一个独立的作业在其自己的运行器上运行
-8. **跟踪**：控制器在输出到达时把它保存到数据库中，对于 playbook 由运行器通过其套接字发送，对于其他运行器则从它们那里读取。表单页面每两秒重新读取一次作业，作业页面则在控制器通知每次变化时实时跟踪
+8. **跟踪**：控制器在输出到达时把它保存到数据库中，对于 playbook 由运行器通过其套接字发送，对于其他运行器则从它们那里读取。自 7.12.0 起，开启 [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET)（默认关闭）后，AWX、AAP 和 Ascender 会通过其 websocket 推送每次变化，而无需轮询。表单页面每两秒重新读取一次作业，作业页面则在控制器通知每次变化时实时跟踪
 9. **结束**：作业获得最终状态，如果表单有要求，其 [`notifications`](notifications/jobs.html) 会通过邮件以及 [通知通道](notification-channels.html) 发出
 
 ---
@@ -221,7 +222,7 @@ git 从不保存密钥：文件指定一个变量，例如 `${LDAP_BIND_PASSWORD
 | **调度** | [调度](jobs/schedules.html)，及其上次运行和状态 | 是，不含上次运行和状态 |
 | **用户和组** | 本地 [用户和组](users-and-groups.html)（密码已哈希），以及上次所见的 LDAP 和 SSO 用户 | 是，不含其密码；对于 LDAP 或 SSO 用户，仅包含描述和被阻止的登录 |
 | **凭据** | [凭据](credentials.html)，其密钥使用 [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) 加密 | 是，不含其密钥 |
-| **连接** | 运行器、密钥库、数据库、镜像仓库、仓库、通知通道和 syslog 服务器 | 是，不含其密钥 |
+| **连接** | 运行器、密钥库、数据库、镜像仓库、仓库、通知通道、syslog 服务器和追踪收集器 | 是，不含其密钥 |
 | **登录方式** | [LDAP 和 SSO](authentication/) 设置 | 是，不含其密钥 |
 | **外观** | [外观](appearance.html) 设置、标签和公告 | 是 |
 | **免责声明** | [免责声明](disclaimer.html) 的各个版本，以及谁接受了它们 | 是，各个版本 |

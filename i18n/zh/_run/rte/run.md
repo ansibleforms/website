@@ -3,7 +3,7 @@ layout: default
 title: "Node 运行器"
 parent: "AnsibleForms 运行器"
 nav_order: 7
-translated_from: 2d6921c82ebbd85f1efb31db7928d5889c34b312
+translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
 ---
 
 # Node 运行器
@@ -153,7 +153,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 7. **输出与结束**：运行器每半秒或每 64 KB 将 stdout 和 stderr 打包一次，掩码凭据，并为每批编号。它在发送之前会把每一项写入其磁盘上作业的 spool：输出、事件、 `.joblogs/job_log_<id>.log` 中的作业日志（每 2 秒）、开始以及带有最终状态（`success`、`failed` 或 `aborted`）的结束。控制器每一项只保存一次并确认收到，结束状态保存后，运行器会丢弃该 spool。某个流超过 [`PROCESS_MAX_BUFFER`](../customization/server.html#env_PROCESS_MAX_BUFFER) 字节（默认 50 MB）后，它不再发送更多内容，playbook 继续运行。然后控制器发送表单的 [通知](../notifications/jobs.html)
 8. **跟踪**：浏览器从不与运行器通信：表单页面每 2 秒通过控制器重新读取作业，作业页面则在控制器保存每一项时实时跟踪
 
-**套接字断开。** playbook 继续运行。运行器重新连接（出站），或某个控制器节点再次连接它（入站），并重新发送控制器尚未确认的内容：控制器会跳过已经保存的内容，因此不会丢失任何一行，也不会重复保存。前提是套接字在 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)（默认 60）内恢复：控制器只在套接字打开时写入运行器的心跳，一旦该心跳超过这个时间，worker 就会将该运行器正在运行的作业作为已放弃作业结束，即使其 playbook 仍在运行，而保留了[检查点](../jobs/pausing.html#resuming-after-a-runner-restart)的作业则会被暂停。请将 spool（[`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)）放在卷上，这样重启后的运行器仍能发送它保留的内容。其运行器重启时正在运行的 playbook 无法继续：当运行器回来时没有它，控制器会将其作业作为已放弃作业结束。
+**套接字断开。** playbook 继续运行。运行器重新连接（出站），或某个控制器节点再次连接它（入站），并重新发送控制器尚未确认的内容：控制器会跳过已经保存的内容，因此不会丢失任何一行，也不会重复保存。前提是套接字在 [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES)（默认 60）内恢复：控制器只在套接字打开时写入运行器的心跳，一旦该心跳超过这个时间，worker 就会将该运行器正在运行的作业作为已放弃作业结束，即使其 playbook 仍在运行，而保留了[检查点](../jobs/pausing.html#resuming-after-a-runner-restart)的作业则会被暂停。请将 spool（[`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH)）放在卷上，这样重启后的运行器仍能发送它保留的内容。其运行器重启时正在运行的 playbook 无法继续：当运行器回来时没有它，如果作业保留了检查点，控制器会将其暂停，否则将其作为已放弃作业结束。
 
 **中止。** 中止会设置作业的中止标志，持有该运行器套接字的控制器节点会在两秒内发送 `cancel`。运行器向 playbook 的进程组发送 `SIGTERM`，因此 `ansible-playbook` 及其启动的每个分支进程会一起停止，作业以 `aborted` 结束。早于作业到达的取消请求会保留一分钟，作业随后以中止状态开始。
 
@@ -172,7 +172,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 | [`RTE_MODE`](../customization/server.html#env_RTE_MODE) | 从 7.3.0 起：`outbound`（它主动连接控制器）、`inbound`（控制器主动连接它）或 `database`（已弃用，在整个 7.x 中为默认值） |
 | [`RTE_TOKEN`](../customization/server.html#env_RTE_TOKEN) | 控制器与运行器之间的令牌，至少 16 个字符；没有它，运行器会拒绝启动 |
 | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | 它同时运行多少个 playbook，默认为 `10`（`0` 表示不限制）。发给已满运行器的作业会等待，直到某个 playbook 结束 |
-| [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | 停止时，它等待正在运行的 playbook 的时长，默认为 `25`；届时仍在运行的会作为已放弃作业结束 |
+| [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | 停止时，它等待正在运行的 playbook 的时长，默认为 `25`；届时仍在运行的会作为已放弃作业结束，如果保留了检查点则会被暂停 |
 | [`RTE_QUEUE_MINUTES`](../customization/server.html#env_RTE_QUEUE_MINUTES) | 由控制器节点和 worker 读取，而不是运行器：作业等待已满或正在停止的运行器的时长，默认为 `60` |
 | [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH)、`PROCESS_MAX_BUFFER` | playbook 文件夹和输出上限：由运行器读取，因此请在其环境中设置 |
 | `LISTEN_HOST` | 从 7.3.0 起：其监听器绑定的地址，默认为所有接口；当外部没有任何东西连接它时（出站运行器）设为 `127.0.0.1` |

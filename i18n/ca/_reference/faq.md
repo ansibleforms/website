@@ -2,7 +2,7 @@
 layout: default
 title: "PMF"
 nav_order: 3
-translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
+translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
 ---
 
 # Preguntes més freqüents
@@ -174,7 +174,7 @@ Accedir a la informació de l'usuari actual al formulari (v4.0.2).
 El camp `__user__` s'afegeix automàticament al formulari i es pot referenciar a les expressions:
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ Per a més informació sobre ytt, consulta https://carvel.dev/ytt/.
 
 {: .important }  
 > Aquesta funció no s'ha provat a fons, i no s'ha rebut cap comentari des que es va afegir com a millora.
-> Quan facis servir ytt, has de desactivar el dissenyador: el dissenyador converteix els fitxers YAML a JSON intermedi i elimina la sintaxi de ytt (que consisteix en comentaris YAML).
+> Quan la configuració base, o el fitxer de categories, constants o rols d'un repositori, és una plantilla de ytt, el Dissenyador mostra els formularis, les categories i les constants en mode de només lectura. Un fitxer de formulari amb sintaxi de ytt no es reconeix: desar-lo al Dissenyador substitueix la plantilla pel seu resultat, així que canvia'l allà on es guarda.
 
 Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt. Es poden proporcionar dades globalment definint variables d'entorn amb prefix:
 
@@ -1020,7 +1020,7 @@ Un camp `list` obre el subform referenciat una vegada per fila:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 L'extravar `servers` que s'envia a Ansible és un array d'objectes: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ El camp `yaml` té tres modes:
 |---|---|---|
 | **Editor** | per defecte | Mostra un editor YAML complet amb ressaltat de sintaxi on l'usuari pot escriure directament |
 | **Només lectura** | `readonly: true` | Mostra el valor YAML com a text formatat de només lectura, sense edició |
-| **Subform** | `subform: MySubform` | Amaga l'editor en brut; en fer-hi clic, obre el subform com un editor desplegable |
+| **Subform** | `subform: MySubform` | Amaga l'editor en brut; en fer-hi clic, obre el subform en un diàleg |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Pujada i baixada: camps `list` i `yaml`:**

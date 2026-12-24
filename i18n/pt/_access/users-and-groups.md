@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: c15f20cd26a116941913f8a9f532b25fb25d9503
+translated_from: d1f1559f8c0326e162e5cef1a611e26fff2ed5ba
 ---
 
 # Utilizadores e grupos
@@ -16,7 +16,7 @@ Os utilizadores e grupos locais, os de LDAP e de início de sessão único ao la
 
 ---
 
-Para administradores: gira quem pode iniciar sessão em **Definições > Acesso > Utilizadores** e **Grupos**, com a opção de função `showSettings`.
+Para administradores: gira quem pode iniciar sessão em **Definições > Acesso > Utilizadores** e **Grupos**, com a opção de função `showSettings`. A partir da 7.13.0 basta a [opção](repositories/role-options.html) `showAccessSettings`, para as contas e os grupos que não têm mais direitos do que os seus.
 
 O administrador integrado, a ordem de início de sessão e o mapeamento para funções das contas locais estão em [Contas locais](authentication/local.html).
 

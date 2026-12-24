@@ -2,7 +2,7 @@
 layout: default
 title: "スケーリング"
 nav_order: 5
-translated_from: 733030d431f7279392689cca46881f6185592122
+translated_from: 0dd5d430a90fa0f2e22713fa388b740b6942d9c0
 ---
 
 # スケーリング
@@ -94,11 +94,11 @@ docker リポジトリには、 [scale](https://github.com/ansibleforms/docker/t
 
 | サービス | イメージ | ロール |
 |---|---|---|
-| `db` | `mariadb:11` | データベース。 `AnsibleForms` スキーマにだけ権限を持つユーザー付き |
+| `db` | `mariadb` 、7.13.0 からは 12.3 LTS | データベース。 `AnsibleForms` スキーマにだけ権限を持つユーザー付き |
 | `controller1` 、 `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller` 。ロードバランサーの背後 |
 | `worker1` 、 `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker` 。二つ目は待機して引き継ぎます |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | [Node ランナー](../rte/run.html) 。 `RTE_MODE=inbound` と `RTE_FILES=local` 。コントローラーがそこに接続します |
-| `lb` | `nginx:stable` | ポート 8443 で HTTPS を終端し、 `ip_hash` でブラウザーをコントローラーノードに振り分けます |
+| `lb` | `nginx` | ポート 8443 で HTTPS を終端し、 `ip_hash` でブラウザーをコントローラーノードに振り分けます |
 
 ランナー `rte` と、それがサインインに使う認証情報（アドレス `http://rte:8000` と `RTE_TOKEN` ）は、ワーカーが起動のたびに適用する [構成シード](../seed/) `seed.yaml` で宣言されています。ランナーは `RTE_URL` を設定せず、ホストには公開されません。
 
@@ -110,5 +110,9 @@ docker リポジトリには、 [scale](https://github.com/ansibleforms/docker/t
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+この例では [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY) を設定していません。 `.env` に `TRUST_PROXY=1` を追加してください。追加しないと、監査ログとサインインの制限で、すべてのクライアントがロードバランサーのアドレスになります。
+
+既存のデータベースを新しい MariaDB に移す前に、 [バックアップ](backups.html) してください。MariaDB は起動時に自分のファイルをアップグレードし、その後は古いリリースをそのファイルで起動できません。
 
 この例の `rte` サービスは、まだ非推奨の Node ランナーです。代わりに AnsibleForms ランナーを使うには、 [Docker と Podman](../rte/runner/docker.html#docker-compose) のとおり、イメージ `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` とコンテナーエンジンのソケットを与えます。

@@ -3,7 +3,7 @@ layout: default
 title: "Das Verschlüsselungs-Secret"
 parent: "Verschlüsselungsschlüssel"
 nav_order: 1
-translated_from: 7b50556f4e7e5fe2339245933369396d4add8247
+translated_from: 98557f4c081f8acaa6321aed4fbfc051df9f45b6
 ---
 
 # Das Verschlüsselungs-Secret
@@ -31,6 +31,9 @@ Jedes gespeicherte Secret wird mit AES-256 verschlüsselt, mit einem eigenen zuf
 | Webhook-Adressen von Slack und Teams | [Benachrichtigungskanäle](../../notification-channels.html) |
 | Der API-Schlüssel des Modells, wenn er ohne Anmeldedaten angegeben wurde | Der [Chat-Assistent](../../chat/) im Config-Seed oder in einem Repository; die App verlangt Anmeldedaten |
 | Die Facts und Variablen eines pausierten Playbooks, bis sein Job endet | Nirgends: Die [Checkpoints](../../jobs/pausing.html) bewahren sie auf |
+| Die Passwortfelder eines gestarteten Jobs, ab 7.13.0 | Das Formular |
+
+Die Passwortfelder der Jobs werden nicht neu verschlüsselt, wenn [sich der Schlüssel ändert](changing.html). Der Neustart eines Jobs, der mit dem alten Schlüssel angelegt wurde, wird dann abgelehnt, außer [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) enthält diesen Schlüssel noch: Starten Sie das Formular erneut und geben Sie das Passwort ein.
 
 Diese hängen nicht von ihm ab:
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8e48cbdfd99737efce6489df13935121190c646a
+translated_from: 263d14a83b0008d610840048514439361942a046
 ---
 
 # Administration
@@ -33,7 +33,7 @@ Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff und Verbindu
 |---|---|
 | `showAppearanceSettings` | Die Seiten unter **Erscheinungsbild** |
 | `showAccessSettings` | Die Seiten unter **Zugriff**, außer **LDAP** und **SSO**, ab 7.13.0; ändern lässt sich nur, was nicht mehr Rechte hat als der Benutzer selbst |
-| `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog**; Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
+| `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog** und **Tracing**; Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
 
 Siehe [Rollen](../repositories/role-options.html) für die Rollenoptionen.
 
@@ -47,11 +47,13 @@ Ab 7.3.0 teilen sich die Einstellungslisten und Datensatzseiten ein Layout, mit 
 |---|---|
 | Suchfeld | Auf jeder Einstellungs- und Datensatzseite das Erste in dieser Zeile. Ein Wort grenzt alle Tabs auf einmal ein: die passenden Felder, Zeilen oder Einträge erscheinen unter dem Namen ihres Tabs |
 | Seitengröße | Eine Tabelle zeigt so viele Zeilen, wie auf den Bildschirm passen, bis eine Seitengröße gewählt wird: 10, 20, 50 oder 100 |
-| Spalten | Jede benannte Spalte sortiert, und eine leere Zelle zeigt `–` |
+| Spalten | Jede benannte Spalte sortiert, und eine leere Zelle zeigt `–`. Ab 7.1.0 ändert das Ziehen der Linie rechts an einer Spaltenüberschrift die Breite der Spalte; ein Doppelklick gibt ihr die eigene Breite zurück |
+| Schaltfläche **Spalten** | Blendet Spalten ein oder aus. **Als Vorlage speichern** behält die Auswahl unter einem Namen, in diesem Browser |
+| **CSV exportieren** | Speichert die angehakten Zeilen, oder jede Zeile, die die Suche behält, wenn keine angehakt ist, mit all ihren Spalten |
 | Kontrollkästchen | Zeilen haben sie nur dort, wo sich mit den angehakten Zeilen etwas tun lässt, und das Zeilenmenü (⋮) bietet dieselbe Aktion an |
 | Zeilenmenü | Kurze Beschriftungen, etwa **Bearbeiten** und **Löschen**. Eine Liste mit einer Spalte **Aktiviert** hat sie an erster Stelle und bietet in jedem Zeilenmenü **Aktivieren** oder **Deaktivieren** an, je nachdem, was zutrifft |
 
-Die Listen mit einer Spalte **Aktiviert** sind die SSO-Anbieter, die LDAP-Verzeichnisse, die Runner, die Zeitpläne, die Benachrichtigungskanäle, die Syslog-Server, die Ankündigungen, die Labels und die Versionen des Haftungsausschlusses und ab 7.9.0 die Repositories, die Registries, die Anmeldedaten, die Secret Stores, die Datenbanken und die Builder.
+Die Listen mit einer Spalte **Aktiviert** sind die SSO-Anbieter, die LDAP-Verzeichnisse, die Runner, die Zeitpläne, die Benachrichtigungskanäle, die Syslog-Server, die Ankündigungen, die Labels und die Versionen des Haftungsausschlusses und ab 7.9.0 die Repositories, die Registries, die Anmeldedaten, die Secret Stores, die Datenbanken und die Builder und ab 7.13.0 die Trace-Collectors.
 
 ---
 
@@ -61,7 +63,7 @@ Die Instanz selbst: ihre Einstellungen, ihr Zustand und ihre Backups.
 
 | Seite | Wofür sie da ist |
 |---|---|
-| **Allgemein** | Die Umgebungsvariablen, in Tabs von Server bis Protokollierung. Siehe [Umgebungsvariablen](../customization/). |
+| **Allgemein** | Die Umgebungsvariablen des Servers, in Tabs von Server bis Protokollierung, außer denen, die eine andere Seite ändert (**MCP**, **Chat-Assistent**, die [Systemaufgaben](../jobs/system-tasks.html)) oder die nur die Umgebung setzt, etwa `OTEL_*`. Siehe [Umgebungsvariablen](../customization/). |
 | **Backups** | Backups der Datenbank und der lokalen Ordner des Designers erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
 
 ![Einstellungen > Allgemein](../assets/screenshots/settings.jpg)

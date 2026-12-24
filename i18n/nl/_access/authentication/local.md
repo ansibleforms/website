@@ -3,7 +3,7 @@ layout: default
 title: "Lokale accounts"
 parent: "Aanmelding"
 nav_order: 1
-translated_from: 35a1cc6b752487bf497f91374da451f77a5acf0e
+translated_from: ee653cded66aa089dfddabd5523de9b8cace4bb4
 ---
 
 # Lokale accounts
@@ -63,7 +63,7 @@ Een groep die nog gebruikers heeft, kan niet worden verwijderd: verwijder eerst 
 Het tabblad **Details** van de pagina van een gebruiker heeft een schakelaar **Aanmelden toestaan**, ook beschikbaar als **Aanmelden blokkeren** en **Aanmelden toestaan** in het rijmenu van de gebruikerslijst. Hij bestaat voor lokale gebruikers en evengoed voor LDAP- en SSO-gebruikers:
 
 - **Aan**: de gebruiker meldt zich zoals gewoonlijk aan.
-- **Uit**: de sessies van de gebruiker eindigen meteen en elke aanmelding wordt geweigerd, totdat een admin hem weer inschakelt. Op de pagina legt **Opslaan** dit vast, na een bevestiging; het rijmenu werkt meteen.
+- **Uit**: de sessies van de gebruiker eindigen meteen en elke aanmelding wordt geweigerd, totdat een admin hem weer inschakelt. Op de pagina legt **Opslaan** dit vast, na een bevestiging. In het rijmenu vraagt ook **Aanmelden blokkeren** erom, en werkt **Aanmelden toestaan** meteen.
 
 De schakelaar kan niet worden uitgezet voor de gebruiker `admin`, de weg terug naar binnen, en ook niet door een admin voor zijn eigen account. De pagina van een LDAP- of SSO-gebruiker heeft ook **Sessies beëindigen**, waarmee de gebruiker overal wordt afgemeld zonder hem te blokkeren.
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: c15f20cd26a116941913f8a9f532b25fb25d9503
+translated_from: d1f1559f8c0326e162e5cef1a611e26fff2ed5ba
 ---
 
 # ユーザーとグループ
@@ -16,7 +16,7 @@ translated_from: c15f20cd26a116941913f8a9f532b25fb25d9503
 
 ---
 
-管理者向けです。ロールオプション `showSettings` を使い、 **設定 > アクセス > ユーザー** と **グループ** で、サインインできるユーザーを管理します。
+管理者向けです。ロールオプション `showSettings` を使い、 **設定 > アクセス > ユーザー** と **グループ** で、サインインできるユーザーを管理します。7.13.0 からは、 `showAccessSettings` [オプション](repositories/role-options.html) だけでも、自分より多くの権限を持たないアカウントとグループを管理できます。
 
 組み込みの管理者、ログインの順序、ローカルアカウントのロールへの対応付けは [ローカルアカウント](authentication/local.html) にあります。
 

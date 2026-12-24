@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "インストール"
 nav_order: 4
-translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
+translated_from: 1e7c9f627b643b39ea438296a41fe36320f37c76
 ---
 
 # Kubernetes
@@ -288,6 +288,19 @@ ingress:
     enabled: true
 ```
 
+ingress-nginx では、さらに 2 つのアノテーションが必要になることがあります。ingress-nginx は 1 MB を超えるリクエストを、つまりそれより大きいファイルのアップロードを、 `proxy-body-size` でより大きな値を許可しない限り拒否します。また、チャートは `rewrite-target: /` を設定しますが、これはサブパスでは正しく動作しません。 `ingress.path` と [`BASE_URL`](../customization/server.html#env_BASE_URL) に `/ansibleforms` などのサブパスを設定する場合は、 `null` で取り除いてください。
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+Ingress と `ClusterIP` のサービスを使う場合、チャートは前段にある 1 つの Ingress コントローラーのために [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1` を設定します。その前に別のプロキシがある場合は、 `applications.server.env` で独自の値を設定してください。
+
 Ingress の背後での TLS については、サーバーで HTTPS を使う場合に必要なバックエンドの設定も含め、チャートの [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) で説明しています。
 
 </div>
@@ -411,6 +424,9 @@ Namespace を削除すると、その中のものもすべて削除されます�
 
 * **独自のデータベース** : `mysql.enabled: false` を設定し、AnsibleForms を既存の MySQL サーバーに向けます
 * **ConfigMap からのフォーム** : フォームファイルと `custom.js` を ConfigMap で提供します。 `config.yaml` 用の `forms.configMap` は 7.11.0 から非推奨で、8.0 で削除されます。ロール、カテゴリ、定数はリポジトリに保持してください
+* **読み取り専用の設定ページ** : チャートは [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` を設定するので、環境変数は values の `applications.server.env` で変更します
+* **ネットワークポリシー** : `networkPolicy.enabled` は、チャートの MySQL に到達できるのをサーバーだけにし、 `networkPolicy.server` はサーバーに到達できるものを制限します。どちらも既定ではオフで、ポリシーを適用するネットワークプラグインが必要です
+* **変更時の再起動** : 既定でオンの `rollOnChange.enabled` は、アップグレードでチャートの Secret または MySQL の `my.cnf` が変わると Pod を再起動します。 `rollOnChange.external` は、独自の Secret やフォームの ConfigMap について同じことをします
 * **Ingress の背後での HTTPS** 、リソース、ノードの配置、プライベートレジストリ
 * **アプリの隣のランナー** : そのトークン、独自の実行環境、またはランナーをまったく使わない構成
 

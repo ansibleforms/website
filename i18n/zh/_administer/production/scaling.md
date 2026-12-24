@@ -2,7 +2,7 @@
 layout: default
 title: "扩展"
 nav_order: 5
-translated_from: 733030d431f7279392689cca46881f6185592122
+translated_from: 0dd5d430a90fa0f2e22713fa388b740b6942d9c0
 ---
 
 # 扩展
@@ -94,11 +94,11 @@ docker 仓库在 [scale](https://github.com/ansibleforms/docker/tree/main/scale)
 
 | 服务 | 镜像 | 角色 |
 |---|---|---|
-| `db` | `mariadb:11` | 数据库，其用户只对 `AnsibleForms` schema 有权限 |
+| `db` | `mariadb`，从 7.13.0 起为 12.3 LTS | 数据库，其用户只对 `AnsibleForms` schema 有权限 |
 | `controller1`、`controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`，位于负载均衡器之后 |
 | `worker1`、`worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker`：第二个等待并接管 |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | [Node 运行器](../rte/run.html)，`RTE_MODE=inbound` 和 `RTE_FILES=local`：由控制器连接它 |
-| `lb` | `nginx:stable` | 在 8443 端口上终止 HTTPS，并用 `ip_hash` 将浏览器分配到各控制器节点 |
+| `lb` | `nginx` | 在 8443 端口上终止 HTTPS，并用 `ip_hash` 将浏览器分配到各控制器节点 |
 
 运行器 `rte` 及其登录所用的凭据（其地址 `http://rte:8000` 和 `RTE_TOKEN`）在 [配置种子](../seed/) `seed.yaml` 中声明，worker 每次启动时都会应用它；运行器不设置 `RTE_URL`，也不在主机上发布。
 
@@ -110,5 +110,9 @@ docker 仓库在 [scale](https://github.com/ansibleforms/docker/tree/main/scale)
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+该示例没有设置 [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)：请在 `.env` 中添加 `TRUST_PROXY=1`，否则在审计日志和登录限制中，每个客户端的地址都是负载均衡器的地址。
+
+在把已有数据库迁移到更新的 MariaDB 之前，请先[备份它](backups.html)：MariaDB 启动时会升级其文件，此后旧版本无法再用这些文件启动。
 
 示例中的 `rte` 服务仍是已弃用的 Node 运行器。要改用 AnsibleForms 运行器，请像 [Docker 和 Podman](../rte/runner/docker.html#docker-compose) 中那样，为它指定镜像 `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` 和容器引擎的套接字。

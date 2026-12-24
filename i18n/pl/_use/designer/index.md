@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
+translated_from: 5f9e2b8dd0243955e6370eb148ef759aaa1c8e99
 ---
 
 # Projektant
@@ -149,6 +149,8 @@ Formularze, Kategorie i Stałe przywracają całą kopię zapasową naraz, z opc
 ## Inwentarze lokalne
 
 Od wersji 7.9.0 **Nowy inwentarz** tworzy inwentarz najpierw w folderze lokalnych inwentarzy, więc do rozpoczęcia nie potrzeba repozytorium. Najpierw pyta o nazwę inwentarza, sprawdzaną w trakcie pisania: litery, cyfry, kropki, myślniki i podkreślenia oraz brak inwentarza o tej nazwie. Inwentarz jest wtedy folderem w [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) z jego `inventory.yaml` i `group_vars/all.yaml`, a formularz wskazuje go przez `inventory:` jak każdy inny.
+
+W eksploratorze dwa przyciski w wierszu inwentarza, **Nowy plik zmiennych grupy** i **Nowy plik zmiennych hosta**, pytają o nazwę grupy lub hosta i tworzą jego plik, `group_vars/<name>.yaml` lub `host_vars/<name>.yaml`. Inwentarz dynamiczny, plik YAML z `plugin:`, nie pokazuje grup ani hostów: karty **Wizualny** i **Podgląd** mówią, która wtyczka odczytuje jego hosty, gdy playbook działa, a edytuje się go na karcie **YAML**.
 
 Jego **Push**, pomarańczowy po zapisie, zapisuje go w git: każde repozytorium inwentarzy to jeden inwentarz, więc zawsze trafia do nowego repozytorium. Przycisk **Nowe repozytorium** w jego oknie otwiera okno **Nowe** repozytoriów, nazwane jak inwentarz i z zaznaczonym zastosowaniem **Inwentarze**; po sklonowaniu repozytorium inwentarz przechodzi do niego i jest wypychany. Wymaga to `allowInventoryDesign` i dostępu do **Ustawienia > Połączenia > Repozytoria**.
 

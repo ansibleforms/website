@@ -34,7 +34,7 @@ From its first day to its last, both included, in the app's time zone (**Setting
 - You count once in the stage's quorum, whoever votes for you.
 - The job's votes say who voted and for whom: `approved by john, for ldap/maria`.
 - Through a group or a role they say which one too: `approved by john (ldap/DBAs), for ldap/maria`.
-- Your delegate never votes for you on a job you launched yourself, unless the approval sets `allowSelf`.
+- Your delegate never approves for you a job you launched yourself, unless the approval sets `allowSelf`, but may reject it.
 - Your delegate cannot hand on what you delegated, and a delegation does nothing while either of you is blocked.
 - The bell and **Jobs > Waiting for approval** show your delegate the jobs that wait for you. A message still goes only to the addresses and channels the form names, so tell your delegate, or use a shared channel.
 - Your delegate can vote from Slack too: the vote counts for you there as in the app.
@@ -69,3 +69,4 @@ Then **Start** and **End**, the first and the last day, and an optional **Commen
 - **Remove delegation**, in a row's menu, ends one.
 - A delegation kept in a repository or in the config seed shows a lock instead, and is changed there.
 - A delegation that has ended is no longer listed.
+- With the [role option](../../repositories/role-options.html) `allowApprovalDelegation` turned off you cannot delegate, and the delegations you already made no longer count.

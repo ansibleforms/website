@@ -27,6 +27,8 @@ The server stores the password with the job, in its extravars:
 * An **approval** can then continue the job with the password the user entered.
 * A **relaunch as it ran** can replay it, when launch validation is not `enforce`.
 
+From 7.13.0 the password is stored encrypted, with [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html), and decrypted only when the job goes to its runner. A job stored before keeps its password as it was. When a password can no longer be decrypted, because the secret changed, the job's relaunch as it ran is refused: launch the form again and enter it.
+
 The stored password is only used on the server.
 
 ---
@@ -37,6 +39,7 @@ No API ever returns a password:
 
 * A job read through the REST API or the MCP server's `get_job` masks every `password` field of its form, also inside list rows and YAML subforms.
 * `MASK_EXTRAVARS_REGEX` (default `password|secret|token`) also masks every extravar whose name matches, for secrets that are not password fields.
+* From 7.13.0 an approval's title or message that names a password field, `$(field)`, shows its mask in the approval request.
 
 ---
 

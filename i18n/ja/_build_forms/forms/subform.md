@@ -3,7 +3,7 @@ layout: default
 title: "サブフォーム"
 parent: "フォームファイル"
 nav_order: 5
-translated_from: ce31c2ad6d2f4c58c2350564151da0219d4e9da6
+translated_from: ac24aa8e97adf9b9af58e5eacfa250784817e498
 ---
 
 # サブフォーム
@@ -16,8 +16,8 @@ list フィールド、yaml フィールド、ウィザードのページで使�
 
 サブフォームは、再利用可能なフォームの断片です。タイル表示には表示されず、直接送信することもできません。代わりに、次のものから参照されます。
 
-- [`list`](../formfields/list.html) フィールド: 各行のドリルダウンエディターとしてサブフォームを開きます
-- `subform` プロパティを持つ [`yaml`](../formfields/yaml.html) フィールド: 1 つのオブジェクトのドリルダウンエディターとしてサブフォームを開きます
+- [`list`](../formfields/list.html) フィールド: 行ごとにサブフォームをダイアログで開きます
+- `subform` プロパティを持つ [`yaml`](../formfields/yaml.html) フィールド: 1 つのオブジェクトのサブフォームをダイアログで開きます
 - [`wizard`](wizard.html) のステップ: サブフォームをウィザードの 1 ページとして表示します
 
 {% assign help = site.data.help %}

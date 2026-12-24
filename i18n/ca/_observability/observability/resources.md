@@ -2,7 +2,7 @@
 layout: default
 title: "Recursos"
 nav_order: 4
-translated_from: ad74fca748b99897dac1115aa617bda76a16b406
+translated_from: e789236997fd4e8fbc98a4a5aac6cef7e023ff63
 ---
 
 # Recursos
@@ -24,7 +24,7 @@ El servidor es mesura cada 5 segons, i la pàgina el segueix:
 |---|---|
 | **CPU** | Quina part dels seus nuclis fa servir el servidor, ara i en els últims 10 minuts |
 | **Memòria** | La memòria en ús, ara i en els últims 10 minuts; la memòria cau de fitxers del sistema no compta |
-| **Disc** | Com de ple és el disc de la carpeta de dades, i què queda lliure |
+| **Disc** | Com de ple és el disc de la carpeta de dades, el que conté [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH), i què queda lliure |
 
 Una targeta es marca com a **Alt** a partir del 85% i **Molt alt** a partir del 95%.
 

@@ -2,7 +2,7 @@
 layout: default
 title: "Risorse"
 nav_order: 4
-translated_from: ad74fca748b99897dac1115aa617bda76a16b406
+translated_from: e789236997fd4e8fbc98a4a5aac6cef7e023ff63
 ---
 
 # Risorse
@@ -24,7 +24,7 @@ Il server si misura ogni 5 secondi, e la pagina lo segue:
 |---|---|
 | **CPU** | Quanto dei suoi core usa il server, ora e negli ultimi 10 minuti |
 | **Memoria** | La memoria in uso, ora e negli ultimi 10 minuti; la cache dei file del sistema non conta |
-| **Disco** | Quanto è pieno il disco della cartella dei dati, e quanto è libero |
+| **Disco** | Quanto è pieno il disco della cartella dei dati, quello che contiene [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH), e quanto è libero |
 
 Una scheda è segnalata come **Alto** dall'85% e **Molto alto** dal 95%.
 

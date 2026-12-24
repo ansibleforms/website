@@ -5,7 +5,7 @@ nav_order: 1
 permalink: /security-assessment/
 redirect_from:
   - /security/
-translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
+translated_from: c4ed422927867bd75bfba5813a6ef21e4008845c
 ---
 
 # 安全评估
@@ -23,7 +23,7 @@ AnsibleForms 运行 playbook 并保管其凭据，因此它是您信任链的一
 * 它是**自托管**的：运行在您的基础设施上，数据保存在您的数据库中，不向开发者发送任何内容。
 * 它是**开源**的（GPL-3.0）：代码、其流水线以及每条公告都是公开的。
 * 每个存储的机密都经过**加密**，每项变更都经过**审计**，每个请求都会检查**角色**。
-* 漏洞**私下报告**，在每个受支持的版本中修复，并**公开发布**。
+* 漏洞**私下报告**，在最新版本中修复，并**公开发布**。
 
 ---
 

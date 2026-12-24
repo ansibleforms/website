@@ -3,7 +3,7 @@ layout: default
 title: "Actualitzar a la v7"
 parent: "Actualització"
 nav_order: 1
-translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
+translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
 ---
 
 # Actualitzar a la v7
@@ -140,13 +140,13 @@ Les imatges dels entorns d'execució es presenten en tres capes, cadascuna const
 | Imatge | Contingut |
 |---|---|
 | `ansibleforms-rte-full` | La predeterminada del projecte de Docker Compose i del chart de Helm. Ansible 15 amb ansible-core 2.22 (Ansible 14 abans de la 7.8.0), i les col·leccions i les biblioteques de python que tenia la imatge de la 6.5. |
-| `ansibleforms-rte-core` | Python 3.15, ansible-core i unes quantes biblioteques habituals, sense col·leccions. Afegeix-hi les teves en una imatge construïda a sobre. |
+| `ansibleforms-rte-core` | Python 3.15 (3.14 abans de la 7.13.0), ansible-core i unes quantes biblioteques habituals, sense col·leccions. Afegeix-hi les teves en una imatge construïda a sobre. |
 | `ansibleforms-rte-base` | Només Node.js i el controlador (el runner de Node), sense python ni ansible, per construir una imatge amb les teves pròpies versions. |
 
 Passar de la 6.5 (ansible 12 amb ansible-core 2.19) també canvia això per als teus playbooks:
 
 - **ansible-core 2.22:** llegeix les [guies de migració](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) de la 2.20, la 2.21 i la 2.22.
-- **Python 3.15:** les imatges dels entorns d'execució s'executen amb python 3.15.
+- **Python 3.15:** les imatges dels entorns d'execució s'executen amb python 3.15 des de la 7.13.0, i amb 3.14 abans.
 - **Ja no hi ha `boto`:** l'antiga biblioteca `boto` 2 ha desaparegut. La col·lecció `amazon.aws` fa servir `boto3`, que s'inclou.
 
 Dues variables d'entorn ara són del runner, així que defineix-les allà:
@@ -260,6 +260,8 @@ Això encara funciona a la 7, però cada element registra un avís quan es fa se
 | `RTE_REGISTER`, des de la 7.3.0 (només mode database) | Un token d'unió (`RTE_JOIN_TOKEN`): el runner s'afegeix ell mateix, i s'autentica amb una credencial AnsibleForms. |
 | Una credencial `api` o `userpass` en un runner del config seed, des de la 7.3.0 | Una credencial del tipus del runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` o `jenkins`), amb el seu servidor a `url`. |
 | Un runner del config seed amb el seu propi `token`, o `username` i `password`, des de la 7.3.0 | Una credencial del tipus del runner a la secció `credentials`, amb el seu servidor a `url`, que el runner anomena amb `credential:`. Mentrestant, el seed en crea una amb el nom del runner. |
+| `AZURE_AUTHORITY_URI` i `AZURE_GRAPH_URI`, des de la 7.3.0 | `ENTRA_AUTHORITY_URI` i `ENTRA_GRAPH_URI` |
+| `azuread/` davant d'un grup o d'un usuari en un rol, des de la 7.3.0 | `entraid/` |
 | Les claus de correu de `settings:` del config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), des de la 7.6.0 | Un canal de correu a `notifications:` (`notification_channels:` abans de la 7.8.0), amb una credencial smtp de la secció `credentials`, o amb els seus propis `server`, `port` i `secure` per a un relay. Mentrestant, el seed els converteix en el canal de correu `default`. Consulta [Correu](notification-channels/mail.html). |
 | `forms_yaml` a `GET` i `PUT /api/v2/settings/config`, des de la 7.6.0 | `config_yaml`. Un `PUT` amb `forms_yaml` encara funciona i registra un avís. |
 | `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE` i `config.yaml`, en un fitxer o a la base de dades, des de la 7.11.0 | Els rols, les categories i les constants en fitxers propis, o en un repositori que es faci servir per a ells. La primera arrencada els hi mou una vegada, després d'un punt de restauració. Una plantilla ytt o un fitxer només de lectura es deixa com està, i encara es llegeix fins a la 8.0. |
@@ -271,6 +273,7 @@ Això encara funciona a la 7, però cada element registra un avís quan es fa se
 | `use_for_config` en un repositori (API, config seed), des de la 7.8.0 | `use_for_roles`, `use_for_categories` i `use_for_constants` |
 | `provider: azuread` en un proveïdor SSO del config seed o d'un repositori, des de la 7.8.0 | `provider: entraid` |
 | `run_at` en una programació, amb `one_time_run: true` o sense (API), des de la 7.8.0 | `one_time_run` amb el moment de l'execució, una hora ISO 8601 amb el seu desplaçament o `Z` |
+| `schedule.run_at` a les extravars d'una tasca programada, des de la 7.8.0 | `schedule.one_time_run`, el mateix moment |
 | Els camps `mail_*` de `PUT /api/v2/settings`, i `POST /api/v2/settings/mailcheck`, des de la 7.6.0 | Un canal de correu, i `POST /api/v2/notificationchannel/{id}/test` per provar-lo |
 | El fitxer combinat d'abans d'un repositori amb `roles:`, `categories:` o `constants:`, des de la 7.8.0 | Cada clau en un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`. La 7.x encara el llegeix per a una clau que cap fitxer no dona, amb un avís; la 8.0 ja no. Vegeu [Rols](repositories/roles.html), [Categories](repositories/categories.html) i [Constants](repositories/constants.html). |
 

@@ -2,7 +2,7 @@
 layout: default
 title: "Status"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Status
@@ -43,6 +43,8 @@ Jede Prüfung ist grün (in Ordnung), gelb (braucht Aufmerksamkeit) oder rot (ei
 | Job-Speicher | Die Größe der Job-Tabellen, gelb über 1 GB, wenn keine Job-Aufbewahrung gesetzt ist |
 | Beschreibbare Ordner | In jeden konfigurierten Ordner lässt sich schreiben |
 | Speicherplatz | Die Festplatte mit den Backups, gelb ab 85 % Belegung und rot ab 95 % |
+
+Ein ausgeschaltetes Repository, ein ausgeschalteter Secret Store oder ein ausgeschalteter Runner wird ab 7.13.0 nicht geprüft: Die Details der Zeile nennen es.
 
 ---
 

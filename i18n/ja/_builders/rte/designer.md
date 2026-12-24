@@ -3,7 +3,7 @@ layout: default
 title: "デザイナーで"
 parent: "実行環境"
 nav_order: 2
-translated_from: 93e399aefa33edc46ef10f9aecff933c6eaf03e8
+translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 ---
 
 # デザイナーの実行環境
@@ -81,7 +81,7 @@ runner_execution_environments:
 | `python` | イメージで実行する python。3.11 から 3.15 まで。省略時は 3.15 |
 | `ansible_core` | その python で動く ansible-core のリリース（ `2.22` ）またはバージョン（ `2.22.0` ）。省略時は動く中で最新のもの |
 | `ansible_collections` | コレクション。それぞれ `name` （namespace.name）と、任意の `version` （省略時は最新）、任意の `source` （取得元の Galaxy サーバー）。各コレクション自体が必要とするもの、その `requirements.txt` と `bindep.txt` （または `meta/execution-environment.yml` ）は、ansible-builder と同じく一緒にインストールされます |
-| `python_packages` | Python パッケージ。 `requirements.txt` の行として記述します |
+| `python_packages` | Python パッケージ。 `requirements.txt` の行として記述します。 `-r` や `--index-url` のようなオプション、つまり `-` で始まる行は拒否されます |
 | `os_packages` | Debian 13（trixie）のパッケージ |
 | `registry` | `name` ： [接続 > レジストリ](../registries.html) のレジストリで、そのアドレス、TLS の確認、ログインを保持します。 `path` ：その中のイメージのパス、省略時はその名前。 `tag` ： `app` はアプリのリリース（ `7.9.0` ）で、再ビルドが各アップグレードに追従します。または独自のタグ |
 | `sbom` | ソフトウェア部品表（SBOM）をイメージとともにプッシュします。省略時はオンで、不要な場合は `false` にします |

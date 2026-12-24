@@ -3,7 +3,7 @@ layout: default
 title: "Instellen"
 parent: "MCP-server"
 nav_order: 1
-translated_from: f1d2ade895398f32b1bf4b7068014694d71e9ce0
+translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
 ---
 
 # Instellen
@@ -49,7 +49,7 @@ Beide staan standaard uit: agents zien elk formulier dat de rollen van de gebrui
 - **Algemeen** heeft de drie schakelaars, `ENABLE_MCP`, `MCP_READ_ONLY` en `MCP_CHAT_FORMS_ONLY`, opgeslagen met **Opslaan**. De twee andere kunnen alleen worden gewijzigd zolang de MCP-server aan staat. Een schakelaar die de [config seed](../seed/) instelt, is hier alleen-lezen.
 - **Clientconfiguratie** toont het **Eindpunt**, met een knop om het te kopiëren, en een kant-en-klare configuratie voor **Claude Code** (`.mcp.json`, of een commando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, dat om het token vraagt als de server voor het eerst start) en **Codex** (`~/.codex/config.toml`, met het token in de omgevingsvariabele `ANSIBLEFORMS_TOKEN`). Elk heeft een kopieerknop; vervang `<your-token>` door een eigen token, gemaakt met de link **Token maken**.
 
-Het endpoint wordt opgebouwd uit de URL van de app (**Instellingen > URL**) als die is ingesteld, en anders uit het adres van de browser.
+Het endpoint wordt opgebouwd uit de **Publieke root URL** (**Instellingen > Systeem > Algemeen**, tabblad **Server**) als die is ingesteld, en anders uit het adres van de browser.
 
 ---
 

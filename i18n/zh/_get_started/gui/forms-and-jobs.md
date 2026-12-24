@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # 表单和作业
@@ -40,6 +40,10 @@ translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
 主仪表板按类别显示所有可用的表单。
 
 ![仪表板](../assets/screenshots/dashboard.jpg)
+
+标题栏中的放大镜、`/` 或 `Ctrl+K`（Mac 上为 `Cmd+K`）会打开搜索，查找您可以打开的表单和页面：用方向键在结果间移动，按 `Enter` 打开其中一个。
+
+升级之后，之前已打开的标签页会在标题栏下方显示 *AnsibleForms 有新版本可用。* **重新加载** 会加载新版本；页面不会自行重新加载，因此请先保存您在表单中输入的内容。
 
 ---
 

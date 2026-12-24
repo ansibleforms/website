@@ -4,7 +4,7 @@ title: "Härtung"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
+translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
 ---
 
 # Härtung
@@ -41,7 +41,7 @@ Das Erraten von Passwörtern wird durch drei Grenzen gebremst. Die Fehlschläge 
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Wie lange ein Konto gesperrt bleibt, und das Zeitfenster, in dem Fehlschläge gezählt werden. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Anfragen pro Minute von einer Adresse, pro App-Knoten, an Anmeldung, Abmeldung, Token-Erneuerung und die Single-Sign-on-Callbacks. |
 
-Ein gesperrtes Konto oder eine zurückgehaltene Adresse erhält `429` mit einem Header `Retry-After`, bevor ein Passwort geprüft wird, und unabhängig davon, ob das Konto existiert; über `AUTH_RATE_LIMIT` lautet die Antwort ebenfalls `429`. Eine erfolgreiche Anmeldung setzt den Zähler des Kontos zurück, ebenso ein Admin, der das Passwort des Benutzers setzt. `0` schaltet eine Grenze ab; `LOGIN_LOCKOUT_MINUTES=0` schaltet sowohl die Sperre als auch die adressbezogene Grenze ab.
+Ein gesperrtes Konto oder eine zurückgehaltene Adresse erhält `429` mit einem Header `Retry-After`, bevor ein Passwort geprüft wird, und unabhängig davon, ob das Konto existiert; über `AUTH_RATE_LIMIT` lautet die Antwort ebenfalls `429`. Ein falsches aktuelles Passwort, wenn Benutzer ihr eigenes ändern, zählt als fehlgeschlagene Anmeldung. Eine erfolgreiche Anmeldung setzt den Zähler des Kontos zurück, ebenso ein Admin, der das Passwort des Benutzers setzt. `0` schaltet eine Grenze ab; `LOGIN_LOCKOUT_MINUTES=0` schaltet sowohl die Sperre als auch die adressbezogene Grenze ab.
 
 `LOGIN_MAX_FAILURES_PER_IP` und `AUTH_RATE_LIMIT` zählen pro Client-Adresse: Setzen Sie hinter einem Reverse Proxy `TRUST_PROXY`, damit die Adresse die des Clients und nicht die des Proxys ist, siehe [Client-Adressen](../production/reverse-proxy.html#client-addresses).
 
@@ -84,7 +84,7 @@ Ab 7.3.0 prüfen die REST-Hilfsfunktionen das Zertifikat des Endpunkts, wie jede
 
 Extravars und Ausgabe von Jobs werden in der Datenbank gespeichert und jedem angezeigt, der den Job sehen kann:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : Extravars, deren Schlüssel passt, werden als `********` angezeigt. Der Standard ist `password|secret|token`; Passwortfelder werden immer maskiert. Erweitern Sie ihn um die Namen, die Ihre Formulare verwenden, zum Beispiel `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : Extravars, deren Schlüssel passt, werden als `********` angezeigt. Der Standard ist `password|secret|token`; Passwortfelder werden immer maskiert und ab 7.13.0 in der Datenbank [verschlüsselt](secrets/encryption-secret.html#what-it-encrypts). Erweitern Sie ihn um die Namen, die Ihre Formulare verwenden, zum Beispiel `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : kürzt das Objekt `ansibleforms_user`, das mit jedem Job gesendet wird und sonst alle Gruppenmitgliedschaften des Benutzers enthält.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) blendet nur störende Tasks aus; verbergen Sie Secrets mit `no_log`. Die Secrets der Anmeldedaten, die ein Job verwendet, werden in seiner Ausgabe maskiert, nicht aber, was ein Playbook selbst liest oder erzeugt.
 
@@ -131,6 +131,7 @@ Einige [Rollenoptionen](../repositories/role-options.html) gewähren mehr, als i
 | `allowScheduledJobs` | Ein Benutzer mit ihr sieht jeden Zeitplan und kann ihn ändern, und ein Zeitplan läuft mit Admin-Rechten, für jedes Formular. Behandeln Sie sie als Option auf Admin-Ebene. |
 | `allowBackupOps` | Umfasst die **Wiederherstellung**, die die gesamte Datenbank ersetzt. |
 | `showSettings` | Öffnet die Administrationsseiten. Ohne die Rolle admin kann sie die Konten und Gruppen, die Admin-Rechte geben, nicht ändern, siehe [Benutzer und Gruppen](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | Verwaltet ab 7.13.0 die Benutzer, Gruppen, Vertretungen und den Haftungsausschluss ohne die übrigen Einstellungen. Sie kann nur Konten und Gruppen ändern, die nicht mehr Rechte haben als der Benutzer selbst. |
 | `showLogs` | Zeigt das Serverprotokoll, das Hostnamen, Benutzernamen und Fehlerdetails enthalten kann. |
 | `showConnectionsSettings` | Öffnet die Verbindungsseiten: Anmeldedaten, Runner, Benachrichtigungskanäle und mehr. Das Hinzufügen, Ändern und Löschen von Runnern und Secret Stores bleibt Sache eines Admins, ebenso die Anmeldedaten von Verbindungen und Anmeldungen. Bei einem Repository bleiben das Hinzufügen oder Löschen sowie das Ändern seiner Adresse, seines Branches oder seiner `use_for_*`-Flags Sache eines Admins. |
 | `showAllJobLogs` | Zeigt die Jobs jedes Benutzers, nicht nur die eigenen. |

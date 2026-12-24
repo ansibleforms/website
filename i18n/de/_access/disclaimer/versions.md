@@ -3,7 +3,7 @@ layout: default
 title: "Versionen"
 parent: "Haftungsausschluss"
 nav_order: 2
-translated_from: e1005be5280055be5157552984ddfeb270d12560
+translated_from: 66d7c98c1172f84b9672c6ce1d9c295b3d5338e7
 ---
 
 # Versionen
@@ -44,9 +44,9 @@ Ein Klick auf eine Zeile oder **Bearbeiten** im Menü der Zeile öffnet die [Sei
 
 | Feld | Bedeutung |
 |---|---|
-| **Titel** | Der Titel des Dialogs, etwa Nutzungsbedingungen |
+| **Titel** | Der Titel des Dialogs, etwa Nutzungsbedingungen, höchstens 200 Zeichen |
 | **Text** | Der Text, dem die Benutzer zustimmen, höchstens 20000 Zeichen. Reiner Text: Zeilenumbrüche bleiben erhalten |
-| **Kontrollkästchen** | Was Benutzer anhaken, bevor sie akzeptieren können, anfangs „Ich habe diese Bedingungen gelesen und stimme ihnen zu.“ |
+| **Kontrollkästchen** | Was Benutzer anhaken, bevor sie akzeptieren können, anfangs „Ich habe diese Bedingungen gelesen und stimme ihnen zu.“, höchstens 200 Zeichen |
 
 Alle drei sind erforderlich. Die bis dahin aktivierte Version bleibt die, die Benutzer akzeptieren, sodass sich ein neuer Text im Voraus vorbereiten lässt.
 

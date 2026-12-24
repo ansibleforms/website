@@ -3,7 +3,7 @@ layout: default
 title: "Editar roles en la aplicación"
 parent: "Roles"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # Editar roles en la aplicación
@@ -40,7 +40,7 @@ Los roles se editan en **Configuración > Acceso > Roles**, y un guardado los es
 
 ## Quién puede cambiarlos
 
-Un usuario con acceso a la configuración cambia los roles, pero solo un administrador cambia quién es administrador, mediante el rol `admin` o un rol con la opción `admin`, o quita una opción a los administradores. Ningún guardado puede quitar la administración, el inicio de sesión (`allowLogin`) ni la configuración (`showSettings`) al administrador que guarda. Un guardado se rechaza mientras alguien tiene el [bloqueo del diseñador](../../designer/lock.html).
+Un usuario con la opción de rol `showSettings` cambia los roles; solo con `showAccessSettings`, desde la 7.13.0, son de solo lectura. Solo un administrador cambia quién es administrador, mediante el rol `admin` o un rol con la opción `admin`, o quita una opción a los administradores. Ningún guardado puede quitar la administración, el inicio de sesión (`allowLogin`) ni la configuración (`showSettings`) al administrador que guarda. Un guardado se rechaza mientras alguien tiene el [bloqueo del diseñador](../../designer/lock.html).
 
 ---
 

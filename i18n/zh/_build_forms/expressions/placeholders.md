@@ -3,7 +3,7 @@ layout: default
 title: "占位符"
 parent: "表达式"
 nav_order: 1
-translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
+translated_from: aa265320dc2490f7185948581aa9176e6559de8c
 ---
 
 # 占位符
@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 借助 `__repository__`，表单无需指定仓库或其文件夹即可读取保存在其仓库中的文件。其[子表单](../forms/subform.html)（列表行、向导步骤）读取的是表单的值，不在任何仓库中的表单（本地表单文件夹）读取到的 `name` 和 `path` 均为空。服务器端表达式从服务器加载的表单中获取它，从不取自浏览器。请勿将保留名称 `__user__`、`__repository__`、`__parent__`、`__output__`、`__jobid__` 或 `__ansibleforms__` 用作字段名：表单会对此发出警告。
 
+对于其他任何以 `__` 开头的名称，表单也会发出警告，但以下名称除外。使用其中某个名称的字段会在启动时设置作业的相应选项，并优先于表单自身的属性（`__runner__` 优先于 `runner`）：
+
+- **运行什么、在哪里运行**：`__runner__`、`__awx__`、`__template__`、`__playbook__`、`__playbookRepository__`、`__playbookSubPath__`、`__executionEnvironment__`、`__instanceGroups__`、`__scmBranch__`
+- **如何运行**：`__inventory__`、`__limit__`、`__tags__`、`__skipTags__`、`__check__`、`__diff__`、`__verbose__`、`__verbosity__`、`__keepExtravars__`、`__allowJinjaInExtravars__`
+- **凭据**：`__credentials__`、`__ansibleCredentials__`、`__vaultCredentials__`、`__awxCredentials__`
+
 ---
 
 ## 深入读取值的一部分
@@ -103,6 +109,8 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 | 表达式中，构成整个带引号的字符串 | `fn.fnLs('$(dir)')` | 同样的字面量，连同引号一起，因此值中含有引号也无法逃逸 |
 | 表达式中，位于更长的字符串内 | `'$(dir)/vars'` | 文本，并按该字符串进行转义 |
 | 查询、标签、帮助文本 | `where city='$(city)'` | 文本 |
+
+如果表达式只是一个代表整个对象的占位符，例如 `$(__user__)` 或值为映射的常量，它可以配合 `runLocal: true` 使用。在服务器上它会因语法错误而失败，除非放在圆括号中：`($(__user__))`。
 
 如果字段中的占位符尚未全部解析，该字段不会被求值；设置 `ignoreIncomplete: true` 后，缺失的值会以 `undefined` 写入。
 

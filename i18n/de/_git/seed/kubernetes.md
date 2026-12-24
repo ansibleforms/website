@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Config-Seed"
 nav_order: 4
-translated_from: aa33b474b23153123de5ba137078c3294d2e4128
+translated_from: c0a28af10188113cc152dcbab650c9e2d1d366f9
 ---
 
 # Kubernetes
@@ -33,6 +33,8 @@ spec:
       labels: { app: ansibleforms }
     spec:
       terminationGracePeriodSeconds: 120
+      securityContext:
+        fsGroup: 1000   # the app runs as uid 1000 and writes the persistent volume
       containers:
         - name: ansibleforms
           image: ghcr.io/ansibleforms/ansibleforms:7

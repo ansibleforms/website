@@ -11,7 +11,7 @@ retention:
   lead: "de back-upopdrachten, de back-up vóór een upgrade en hoelang back-ups, jobs en auditrecords worden bewaard"
 features:
   title: "Functies"
-  lead: "de designer, MCP, chat, launch-validatie, de joblijst, metrics, de AWX-API en het loggen van query's"
+  lead: "de designer, MCP, chat, launch-validatie, de joblijst, metrics, tracing, de AWX-API en het loggen van query's"
 configuration:
   title: "Configuratie"
   lead: "de config seed, waar de configuratie wordt bewaard, git en ytt"

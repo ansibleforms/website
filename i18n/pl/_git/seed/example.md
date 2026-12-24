@@ -3,7 +3,7 @@ layout: default
 title: "Przykład"
 parent: "Config seed"
 nav_order: 1
-translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
+translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
 ---
 
 # Przykład
@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ Od wersji 7.5.0 sekcja `databases` deklaruje [bazy danych](../databases.html), k
 Od wersji 7.9.0 sekcja `registries` deklaruje [rejestry](../registries.html), do których wypychane są środowiska wykonawcze. Element ma `name` i `url` oraz opcjonalne `description`, `credential` typu registry i `tls_verify` (domyślnie włączone); seed stosuje go po poświadczeniach i odrzuca poświadczenie innego typu.
 
 Od wersji 7.9.0 repozytorium, poświadczenie, magazyn sekretów, baza danych i rejestr przyjmują `enabled: false`, aby je wyłączyć: zostają, ale nie są używane (zobacz [Wyłączanie repozytorium](../repositories/adding.html#turning-a-repository-off)). Nowy element bez `enabled` jest włączony.
+
+---
+
+## Magazyny sekretów, poświadczenia i powiadomienia
+
+Poza kluczami z pliku powyżej elementy tych sekcji przyjmują klucze swoich stron w aplikacji:
+
+| Sekcja | Klucze | Co ustawiają |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) lub `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | Przestrzeń nazw Vaulta, wersję KV (`1` lub `2`) i domyślny mount |
+| | `cache_ttl_seconds`, `extra` | Jak długo sekret jest trzymany w pamięci podręcznej (domyślnie 60) oraz dodatkowe opcje magazynu, jako mapę |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | Adres i logowanie magazynu, który nie wskazuje `credential` |
+| `credentials` | `secret_store`, `secret_ref` | [Magazyn sekretów](../secret-stores/), z którego odczytywani są użytkownik i hasło, oraz odwołanie w nim |
+| | `tenant_id`, `issuer`, `redirect_uri` | Tenant poświadczenia `entraid`, wystawcę poświadczenia `oidc` i redirect URI obu |
+| | `client_cert`, `client_key`, `key_passphrase` | Certyfikat klienta i jego klucz; klucz prywatny poświadczenia `ssh` lub `signing_key` to jego `client_key`, z jego hasłem |
+| | `url`, `ignore_certs`, `ca_bundle` | Adres, pod którym loguje się poświadczenie runnera lub magazynu sekretów, i jego TLS |
+| | `token_header` | Nagłówek, w którym wysyłany jest token poświadczenia `tracing` |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | Czat, token bota i adres Bot API kanału `telegram`; także aplikacji Slack |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | Adres kanału `webhook`, `POST` lub `PUT`, nagłówki i treść (oba to JSON jako tekst) oraz sprawdzanie certyfikatu |
+
+Sekret wśród nich to odwołanie `${ENV}`, tak jak w pliku.
 
 ---
 

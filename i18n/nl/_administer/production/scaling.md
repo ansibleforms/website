@@ -2,7 +2,7 @@
 layout: default
 title: "Schalen"
 nav_order: 5
-translated_from: 733030d431f7279392689cca46881f6185592122
+translated_from: 0dd5d430a90fa0f2e22713fa388b740b6942d9c0
 ---
 
 # Schalen
@@ -94,11 +94,11 @@ De docker-repository heeft een compleet startpunt in [scale](https://github.com/
 
 | Service | Image | Rol |
 |---|---|---|
-| `db` | `mariadb:11` | De database, met een gebruiker die alleen rechten heeft op het schema `AnsibleForms` |
+| `db` | `mariadb`, 12.3 LTS vanaf 7.13.0 | De database, met een gebruiker die alleen rechten heeft op het schema `AnsibleForms` |
 | `controller1`, `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`, achter de load balancer |
 | `worker1`, `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker`: de tweede wacht en neemt het over |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | De [Node-runner](../rte/run.html), `RTE_MODE=inbound` en `RTE_FILES=local`: de controller maakt verbinding met hem |
-| `lb` | `nginx:stable` | Handelt HTTPS af op poort 8443 en verdeelt de browsers over de controller-nodes met `ip_hash` |
+| `lb` | `nginx` | Handelt HTTPS af op poort 8443 en verdeelt de browsers over de controller-nodes met `ip_hash` |
 
 De runner `rte` en de referentie waarmee hij zich aanmeldt (zijn adres `http://rte:8000` en `RTE_TOKEN`) worden gedeclareerd in de [config seed](../seed/) `seed.yaml`, die de worker bij elke start toepast; de runner stelt geen `RTE_URL` in en wordt niet op de host gepubliceerd.
 
@@ -110,5 +110,9 @@ Zet het certificaat van de load balancer en de bijbehorende privésleutel in een
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+Het voorbeeld zet geen [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY): voeg `TRUST_PROXY=1` toe aan `.env`, anders heeft elke client in het auditlogboek en bij de aanmeldlimieten het adres van de load balancer.
+
+Maak een [back-up](backups.html) voordat je een bestaande database naar een nieuwere MariaDB verhuist: MariaDB werkt zijn bestanden bij wanneer het start, en de oudere release kan er daarna niet meer op starten.
 
 De service `rte` van het voorbeeld is nog de verouderde Node-runner. Om in plaats daarvan de AnsibleForms-runner te gebruiken, geef je hem het image `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` en de socket van de container-engine, zoals [Docker en Podman](../rte/runner/docker.html#docker-compose) laat zien.

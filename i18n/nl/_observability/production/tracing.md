@@ -2,7 +2,7 @@
 layout: default
 title: "Tracing"
 nav_order: 9
-translated_from: 0f7710090579ac30f3e9ebbeca41d4597e2eaa8d
+translated_from: c18c941ce6be724fe7e2bc07d9f7f0f259c0ceb0
 ---
 
 # Tracing
@@ -99,6 +99,8 @@ tracing:
 
 ## Wat er wordt verstuurd
 
-Een trace bevat het id, het formulier, het type, de status en de runner van de job, en de namen van zijn taken. Hij bevat nooit de gebruiker, de veldwaarden, de inloggegevens, de hosts of de uitvoer: in de naam van een taak worden de hosts en de waarden van de job van 3 tekens of meer vervangen door `***`.
+Een trace bevat het id, het formulier, het type, de status en de runner van de job, zijn planning en of hij in check-modus draaide, de methode, de route en de status van het verzoek dat hem startte, en de namen van zijn taken. Hij bevat nooit de gebruiker, de veldwaarden, de inloggegevens, de hosts of de uitvoer: in de naam van een taak worden de hosts en de waarden van de job van 3 tekens of meer vervangen door `***`. Een hele naam wordt `***` als hij 500 tekens of meer heeft, of als de job meer dan 5.000 waarden en hosts te verbergen heeft.
+
+Een lang playbook toont alleen zijn eerste taken: de eerste 1.000 gebeurtenissen, zijn plays, taken en mislukkingen samen.
 
 Een startverzoek met een `traceparent`-header maakt de job deel van de trace van de aanroeper: een pipeline die een formulier start, toont hem in zijn eigen trace.

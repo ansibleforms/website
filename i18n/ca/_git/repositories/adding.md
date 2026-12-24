@@ -3,7 +3,7 @@ layout: default
 title: "Afegir un repositori"
 parent: "Repositoris Git"
 nav_order: 1
-translated_from: 17ec06903b7e6a7ccf99d031ad2d5d97bd7cf639
+translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
 ---
 
 # Afegir un repositori
@@ -39,7 +39,7 @@ Des de la 7.11.0 un repositori l'últim pull o push del qual ha fallat també co
 | **Edita** | Canvia els camps de més avall |
 | **Pull** | Clona el repositori, o en fa pull quan la còpia de treball ja existeix; es rebutja mentre té canvis sense push, vegeu [Canvis locals](pulling.html#local-changes) |
 | **Push** | Fa commit i push de la còpia de treball; només en els repositoris amb algun tipus d'ús marcat, i només està activat quan hi ha canvis que encara no s'han enviat |
-| **Restableix** | Esborra la còpia de treball i la torna a clonar, cosa que descarta els canvis locals |
+| **Restableix** | Esborra la còpia de treball i la torna a clonar, cosa que descarta els canvis locals. Un objecte creat a l'aplicació i mai enviat amb push es queda a l'aplicació, [desvinculat](config-as-code.html#both-ways-git-and-the-app) |
 | **Canvia les credencials** | Obre la pestanya **Credencials** del repositori, per triar la credencial que fa servir git |
 | **Activa** o **Desactiva** | L'activa o la desactiva a l'instant, segons el cas (des de la 7.9.0), vegeu [Desactivar un repositori](#turning-a-repository-off) |
 | **Mostra la sortida de l'últim pull** | Mostra la sortida de git de l'últim clonatge, pull o restabliment, amb la contrasenya emmascarada |

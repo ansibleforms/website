@@ -2,7 +2,7 @@
 layout: default
 title: "Registo do servidor"
 nav_order: 7
-translated_from: 476f998ba40b882d52e030a48d17f11b0140f871
+translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
 ---
 
 # Registo do servidor
@@ -43,6 +43,7 @@ Para um coletor de registos como Loki, ELK ou Splunk, defina [`LOG_FORMAT`](../c
 | `level` | O nível de registo |
 | `message` | A mensagem |
 | `requestId` | O pedido a que a linha pertence, quando foi escrita enquanto servia um |
+| `traceId` | O [rastreio](tracing.html) da tarefa a que a linha pertence, nas linhas do lançamento de uma tarefa rastreada (a partir da 7.13.0) |
 | `role` | A função do processo, [`AF_ROLE`](scaling.html), ou `all` quando não está definida |
 | `host` | O nome do host da máquina ou do contentor onde o processo corre |
 
@@ -63,9 +64,9 @@ Os servidores syslog gerem-se em **Definições > Ligações > Syslog**, para qu
 | Nível | O nível mais baixo do registo do servidor que recebe, `info` por predefinição; as entradas de auditoria são sempre enviadas |
 | Formato | `BSD` (RFC 3164, a predefinição) ou `RFC 5424` |
 | Nome da aplicação | O nome que as linhas levam, `AnsibleForms` por predefinição |
-| Origem | O nome do host que as linhas levam, `localhost` por predefinição |
+| Host de origem | O nome do host que as linhas levam, `localhost` por predefinição |
 
-Uma alteração aplica-se em todos os nós sem reiniciar, e a página do servidor tem um botão **Enviar teste** que lhe envia uma mensagem de teste. Um servidor que não está acessível nunca para a aplicação: o erro é escrito na consola.
+Uma alteração aplica-se em todos os nós sem reiniciar, e a página do servidor tem um botão **Enviar mensagem de teste** que lhe envia uma mensagem de teste. Um servidor que não está acessível nunca para a aplicação: o erro é escrito na consola.
 
 A partir da 7.3.0, os servidores syslog precisam dos direitos completos de definições, a opção de função [`showSettings`](../repositories/role-options.html): o acesso só às definições de ligações não chega, já que um servidor syslog recebe o registo do servidor e as entradas de auditoria.
 

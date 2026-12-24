@@ -28,8 +28,8 @@ The **Login** step holds every field of the type, the address included; there is
 
 | Types | Fields of the Login step |
 |---|---|
-| Every type but CyberArk and Signing key | The password, or what stands for it: the **Password** of LDAP (its bind password), the **Client secret** of Entra ID and Open ID, the **Token** of HashiCorp Vault and AnsibleForms, the **API token** of Semaphore, Rundeck and Jenkins, the **Token** or **Password** of AWX, AAP, Ascender and Git, the **Password or token** of a container registry. None for an SSH private key or an SMTP relay; optional with an Entra ID certificate |
-| Every type but HashiCorp Vault, AnsibleForms, Semaphore, Rundeck and Signing key | The user: the AppID of CyberArk, the bind DN of LDAP, the client ID of Entra ID and Open ID; required for a container registry. None with a **Token** (AWX, AAP, Ascender, Git) or **No login** (SMTP) |
+| Every type but CyberArk and Signing key | The password, or what stands for it: the **Bind user's password** of LDAP, the **Client secret** of Entra ID and Open ID, the **Token** of HashiCorp Vault, AnsibleForms and Trace collector, the **API token** of Semaphore, Rundeck and Jenkins, the **Token** or **Password** of AWX, AAP, Ascender and Git, the **Password or token** of a container registry. None for an SSH private key or an SMTP relay; optional with an Entra ID certificate |
+| Every type but HashiCorp Vault, AnsibleForms, Semaphore, Rundeck and Signing key | The user: the AppID of CyberArk, the bind DN of LDAP, the client ID of Entra ID and Open ID; required for a container registry, optional for a trace collector. None with a **Token** (AWX, AAP, Ascender, Git) or **No login** (SMTP) |
 | SSH, Database | **Host** and **Port**; for a database also its **Engine** and **Database** |
 | SSH | From 7.6.0 **Log in with**: **Password**, or **Private key** with the **Private key** and its optional **Passphrase** |
 | AWX, AAP, Ascender, Git | From 7.6.0 **Sign in with**: **Token** (no user) or **Password** (a user and its password) |
@@ -40,9 +40,10 @@ The **Login** step holds every field of the type, the address included; there is
 | Open ID | **Issuer** (required) and **Redirect URI** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Server**, the address it logs in to, required, with **Skip certificate verification** and the **CA bundle** |
 | CyberArk | **Client certificate** and **Client key** |
+| Trace collector | **Token header**, the header that carries the token, `Authorization` when empty |
 | Signing key | The cosign **Private key** (required) and its password, the **Passphrase** |
 
-With **Point to a key**, the user and password are not asked: the store gives them. The **Login** step then keeps only the address fields of the type (SSH, database, mail and directory servers, a server address, the optional host and port of User and password and API from 7.6.0), and a Git or Container registry login has no **Login** step at all: it is saved from the **Store** step.
+With **Point to a key**, the user and password are not asked: the store gives them. The **Login** step then keeps only the address fields of the type (SSH, database, mail and directory servers, a server address, the optional host and port of User and password and API from 7.6.0, the user and token header of a trace collector), and a Git or Container registry login has no **Login** step at all: it is saved from the **Store** step.
 
 With **Write to a key** (from 7.6.0), the **Login** step asks the user and password, offering only the sign-in choices with a password (see [How a credential signs in](types.html#how-a-credential-signs-in)), and **Save** writes them to the store at the **Reference**; AnsibleForms keeps only the store and the reference. Only the stores that allow writing are offered, and **Add secret store** makes one with writing already on. A key that already holds a secret is replaced only when **Overwrite a secret already there** is ticked, see [Writing credentials](../secret-stores/#writing-credentials).
 

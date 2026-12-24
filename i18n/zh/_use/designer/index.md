@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
+translated_from: 5f9e2b8dd0243955e6370eb148ef759aaa1c8e99
 ---
 
 # 设计器
@@ -149,6 +149,8 @@ YAML 选项卡在每个部分中都增加了文本编辑器的按钮：撤销、
 ## 本地清单
 
 自 7.9.0 起，**新建清单**先在本地清单文件夹中创建清单，因此开始时不需要仓库。它先询问清单的名称，输入时即检查：字母、数字、点、短横线和下划线，且尚无同名清单。该清单随后是 [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) 下的一个文件夹，含其 `inventory.yaml` 和 `group_vars/all.yaml`，表单像使用其他清单一样用 `inventory:` 指定它。
+
+在文件浏览器中，清单所在行上的两个按钮**新建组变量文件**和**新建主机变量文件**会询问组或主机的名称，并创建其文件 `group_vars/<name>.yaml` 或 `host_vars/<name>.yaml`。动态清单，即带有 `plugin:` 的 YAML 文件，不显示组或主机：**可视化**和**预览**选项卡会说明 playbook 运行时由哪个插件读取其主机，并在 **YAML** 选项卡上编辑它。
 
 它的**推送**在保存后为橙色，用于把它保存到 git：每个清单仓库就是一个清单，因此它总是进入一个新仓库。其对话框中的**新建仓库**会打开仓库的**新建**对话框，以该清单命名，并勾选**清单**用途；仓库克隆完成后，清单移入其中并被推送。这需要 `allowInventoryDesign`，以及对 **设置 > 连接 > 仓库** 的访问权限。
 

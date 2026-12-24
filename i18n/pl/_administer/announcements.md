@@ -7,7 +7,7 @@ redirect_from:
   - /announcements/list.html
   - /announcements/adding-one.html
 permalink: /announcements.html
-translated_from: 733d2819d52ad170352850b845826cf1c451ef28
+translated_from: 8bfb4768c120cf007b3a09deeb002b32f51fa2cf
 ---
 
 # Ogłoszenia
@@ -31,7 +31,7 @@ Strona wymaga opcji roli `showSettings` lub `showAppearanceSettings`. Od wersji 
 
 Ogłoszenia wyświetlają się jako wiersz pod nagłówkiem każdej strony, każdemu zalogowanemu użytkownikowi, każde w kolorze swojego typu.
 
-Kilka włączonych ogłoszeń może być widocznych naraz, najnowsze na górze. Strona logowania i formularz osadzony w innej witrynie nie pokazują żadnego.
+Kilka włączonych ogłoszeń może być widocznych naraz, najnowsze na górze. Strona logowania nie pokazuje żadnego.
 
 Każde ma przycisk zamknięcia. Zamknięte ogłoszenie pozostaje zamknięte w tej karcie przeglądarki, dopóki karta nie zostanie zamknięta albo dopóki nie zmieni się jego treść lub data zakończenia. Zapisane ogłoszenie od razu trafia do wszystkich otwartych przeglądarek; ogłoszenie, które osiąga datę rozpoczęcia lub zakończenia, pojawia się w nich lub znika w ciągu minuty.
 

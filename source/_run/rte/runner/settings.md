@@ -49,7 +49,7 @@ These say where and how its jobs run.
 | `RTE_DRAIN_SECONDS` | `25` by default. Taken because the runner's page sets it, and unused: a job's container goes on through a restart |
 | `RTE_IMAGE` | The image each job's container runs, with python and ansible-core in it (default `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` or `kubernetes`: what runs the jobs' containers (default `kubernetes` in a pod, else `docker`) |
-| `RTE_ENGINE_SOCKET` | The engine's socket (default `DOCKER_HOST` or `CONTAINER_HOST`, else `/var/run/docker.sock` or `/run/podman/podman.sock`) |
+| `RTE_ENGINE_SOCKET` | The engine's unix socket (default `DOCKER_HOST` or `CONTAINER_HOST` when it is a `unix://` address, any other is ignored, else `/var/run/docker.sock` or `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | The images a job may name, patterns separated by commas, `*` for any text (empty: any the controller sends; see [An image per job](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Folders or files every job's container gets, `source:container[:ro\|rw]` separated by commas, read-only unless `rw`. The source is the runner's own path: see [Host folders in the jobs](docker.html#host-folders-in-the-jobs), and on Kubernetes [The runner's volumes in the jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PROCESS_MAX_BUFFER` | The most output of a job it sends per stream, in bytes, `52428800` (50 MB) by default |
@@ -57,7 +57,7 @@ These say where and how its jobs run.
 | `PYTHONPATH` | Set on the runner, it reaches every job too: for python libraries mounted with `RTE_JOB_MOUNTS` |
 | `TZ` | The time zone, which reaches every job too |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` and `RTE_DRAIN_SECONDS` can also be set on the runner's page, under the Settings tab, as for the Node runner: a value there wins over the variable (see [The Settings tab](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` and `RTE_DRAIN_SECONDS` can also be set on the runner's page, under the Settings tab, as for the Node runner: a value there wins over the variable (see [The Settings tab](../../runners/runner-page.html#the-settings-tab)). A variable out of [their limits](../../runners/runner-page.html#the-settings-tab), or not a whole number, is not used: the default is, with a warning in the log.
 
 ---
 

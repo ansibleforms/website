@@ -3,7 +3,7 @@ layout: default
 title: "Elk type, met een voorbeeld"
 parent: "Configuratie in git"
 nav_order: 1
-translated_from: 1177d284a13b6c488a3178030b5a3ffcf9d194ae
+translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
 ---
 
 # Elk type, met een voorbeeld
@@ -210,6 +210,8 @@ controller_users:
 
 Het `password` van een lokale gebruiker is alleen een `${ENV}`-verwijzing, gehasht bij het lezen. Een externe gebruiker (`ldap`, `entraid`, `oidc`) geeft alleen zijn `description` en `blocked`. De ingebouwde admin wordt nooit uit git gelezen of naar git geschreven.
 
+Een nieuwe lokale gebruiker heeft een groep nodig: zijn item wordt geweigerd totdat het item van een groep hem in `users` noemt. Het item van een geblokkeerde externe gebruiker verwijderen heft de blokkering op: hij kan zich weer aanmelden, dus houd het item van iemand die vertrekt.
+
 ---
 
 ## Goedkeuringsdelegaties
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-De repository die ze bevat, staat nooit in haar eigen bestanden, een item zet nooit `use_for_repositories`, en een gebruiker of een token in de `uri` wordt geweigerd: noem in plaats daarvan een referentie. Een verwijderd item verwijdert zijn repository, tenzij die nog niet gepushte wijzigingen heeft.
+De repository die ze bevat, staat nooit in haar eigen bestanden, een item zet nooit `use_for_repositories`, en een gebruiker of een token in de `uri` wordt geweigerd: noem in plaats daarvan een referentie. Een verwijderd item verwijdert zijn repository, tenzij die nog niet gepushte wijzigingen heeft. Als geen enkel bestand meer `controller_repositories:` geeft, blijven de repositories in de app, losgekoppeld. Een gebruik dat een andere repository al heeft, wordt geweigerd, en de rest van het item wordt toegepast.
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## Meldingen en syslog
 
-De meldingskanalen en de syslogservers zijn lijsten van items; een Slack-app, vanaf 7.12.0, noemt een referentie voor elk van haar twee tokens.
+De meldingskanalen, de syslogservers en, vanaf 7.13.0, de trace-collectors zijn lijsten van items; een Slack-app, vanaf 7.12.0, noemt een referentie voor elk van haar twee tokens.
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # de collectors van Verbindingen > Tracing
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # een referentie van het type tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` en de MCP-sleutels zijn namen van omgevingsvariabelen in kleine letters. Een variabele die in de echte omgeving is ingesteld, wordt nooit geschreven, en een map die haar geeft, wordt geweigerd. `api_key` is alleen een `${ENV}`-verwijzing, of ontbreekt.
+`enable_chat` en de MCP-sleutels zijn namen van omgevingsvariabelen in kleine letters. Een variabele die in de echte omgeving is ingesteld, wordt nooit geschreven, en een map die haar geeft, wordt geweigerd. `api_key` is alleen een `${ENV}`-verwijzing, of ontbreekt. Een bestand dat de provider, het adres of de certificaatcontrole van de chat wijzigt zonder de sleutel of de referentie ervan te geven, wist de opgeslagen, zodat de sleutel nooit naar een andere server gaat.

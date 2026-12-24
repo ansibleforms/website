@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 8db7523a3a98c7fd836c67594334da4d1c4744a9
+translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 ---
 
 # Credenciais
@@ -50,6 +50,7 @@ A partir da 7.3.0, uma credencial de que depende uma ligação ou um início de 
 | Tipos de ligação: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` e `cyberark` | Um runner ou um cofre de segredos obtém dela o seu endereço e o seu segredo |
 | Tipos de início de sessão: `oidc`, `entraid` e `ldap` | Um fornecedor SSO ou um diretório LDAP inicia a sessão dos utilizadores com ela |
 | `registry`, a partir da 7.9.0 | Um [registo](registries.html) envia-a para o seu endereço: quem a nomeia escolhe para onde vai o login |
+| `tracing`, a partir da 7.13.0 | Um [coletor de rastreios](production/tracing.html) recebe-a no seu endereço, tal como um registo |
 | `signing_key`, a partir da 7.9.0 | Um builder assina com ela as imagens dos ambientes de execução, em nome da equipa |
 | Qualquer credencial que um runner nomeie | O runner inicia sessão com ela, e uma alteração do próprio runner também precisa de um administrador |
 | A credencial PVWA de um [cofre CyberArk](secret-stores/cyberark.html#writing-credentials), a partir da 7.6.0 | Todas as escritas nesse cofre passam por ela |

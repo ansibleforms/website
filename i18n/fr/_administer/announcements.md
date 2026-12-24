@@ -7,7 +7,7 @@ redirect_from:
   - /announcements/list.html
   - /announcements/adding-one.html
 permalink: /announcements.html
-translated_from: 733d2819d52ad170352850b845826cf1c451ef28
+translated_from: 8bfb4768c120cf007b3a09deeb002b32f51fa2cf
 ---
 
 # Annonces
@@ -31,7 +31,7 @@ La page nécessite l'option de rôle `showSettings` ou `showAppearanceSettings`.
 
 Les annonces s'affichent sous forme de ligne sous l'en-tête de chaque page, pour chaque utilisateur connecté, chacune dans la couleur de son type.
 
-Plusieurs annonces activées peuvent s'afficher en même temps, la plus récente en premier. La page de connexion et un formulaire intégré dans un autre site n'en affichent aucune.
+Plusieurs annonces activées peuvent s'afficher en même temps, la plus récente en premier. La page de connexion n'en affiche aucune.
 
 Chacune a un bouton de fermeture. Une annonce fermée reste fermée dans cet onglet du navigateur jusqu'à la fermeture de l'onglet, ou jusqu'à ce que son message ou sa date de fin change. Une annonce enregistrée atteint tous les navigateurs ouverts en même temps ; celle qui atteint sa date de début ou de fin s'y affiche ou s'y masque en moins d'une minute.
 

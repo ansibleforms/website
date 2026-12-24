@@ -3,7 +3,7 @@ layout: default
 title: "Camps d'un rol"
 parent: "Rols"
 nav_order: 3
-translated_from: 82c0140d333e5426a2644fe15d6fb04abe87c11a
+translated_from: 62bc4bd4c867ab38c3896cfb6f93887bc5e82293
 ---
 
 # Camps d'un rol
@@ -36,8 +36,10 @@ Cada entrada de `controller_roles:` té aquests camps; un rol nomena almenys un 
 | `secretStores` | Els magatzems de secrets que els usuaris del rol poden llegir directament, pel nom (des de la 7.0.0) |
 | `runners` | Els runners on es poden executar les tasques del rol, pel nom (des de la 7.0.0) |
 
+El rol `default` només accepta `name`, `description` i `options`, sense l'opció `admin`: s'hi rebutja un grup, un usuari o un límit.
+
 ---
 
 ## Límits sobre credencials, magatzems de secrets i runners
 
-Un usuari que no té cap rol que inclogui `credentials` pot fer servir totes les credencials. Quan un dels seus rols les inclou, pot fer servir el que permet qualsevol dels rols que les inclouen, i el rol `admin` no està mai limitat; `__self__` és la base de dades pròpia d'AnsibleForms. Un llançament que necessita una credencial que els rols no permeten es rebutja abans de crear la tasca. `secretStores` i `runners` es combinen entre rols de la mateixa manera: `runners` limita el `runner` del formulari, o el runner predeterminat quan no n'indica cap.
+Un usuari que no té cap rol que inclogui `credentials` pot fer servir totes les credencials. Quan un dels seus rols les inclou, pot fer servir el que permet qualsevol dels rols que les inclouen, i el rol `admin` no està mai limitat; `__self__` és la base de dades pròpia d'AnsibleForms. Un llançament que necessita una credencial que els rols no permeten es rebutja abans de crear la tasca. Quan els rols inclouen `credentials` però cap `secretStores`, un secret llegit en línia també ha de coincidir amb `credentials`, amb la referència sencera, com ara `vault:secret/myapp/.*`. `secretStores` i `runners` es combinen entre rols de la mateixa manera: `runners` limita el `runner` del formulari, o el runner predeterminat quan no n'indica cap.

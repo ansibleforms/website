@@ -3,7 +3,7 @@ layout: default
 title: "ジョブ"
 parent: "REST API"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # ジョブ
@@ -158,7 +158,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 | `GET /api/v2/job/{id}/events` | プレイブックのジョブの構造化されたイベント（7.3.0 以降、7.3.0 以降の AnsibleForms ランナー上のプレイブックの場合）。各プレイ、タスク、ホストの結果、まとめを、 `order` 、 `type` 、 `play` 、 `task` 、 `host` 、 `duration` 、 `time` とともに返します |
 | `GET /api/v2/job/{id}/events/{order}` | それらのイベントの 1 つを、 **タスクの結果** ダイアログと同じく `result` 全体とともに返します。 `order` が整数でない場合は `400` 、そのイベントがジョブにない場合は `404` です |
 | `GET /api/v2/job/{id}/node/{nodeId}` | ワークフローのジョブの 1 つのノード。 `{ "node", "job", "extravars", "artifacts" }` を返します。 `job` はノード自身のジョブの ID で、ノードが実行されなかった場合は `null` です。 |
-| `GET /api/v2/job/{id}/votes` | 7.12.0 から。ジョブの承認に対する投票で、古い順です。 `user` 、 `user_type` 、 `vote` （ `approve` または `reject` ）、 `comment` 、 `created_at` 、承認の `title` |
+| `GET /api/v2/job/{id}/votes` | 7.12.0 から。ジョブの承認に対する投票で、古い順です。 `user` 、 `user_type` 、 `vote` （ `approve` または `reject` ）、 `comment` 、 `created_at` 、承認の `title` と `round` （1 つの承認の投票が共有する ID）。 [委任先](../profile/approvals/delegating.html) の投票には、誰の投票として数えるかを示す `on_behalf_of` と、委任が届いたグループまたはロールである `on_behalf_via` もあります |
 | `GET /api/v2/job/{id}/relaunch-options` | 7.7.0 以降、完全な再起動以外に可能な再起動: `{ "failedHosts", "fromFailedNode" }` (下記参照)。ジョブを再起動できないユーザーには `403` |
 
 ---

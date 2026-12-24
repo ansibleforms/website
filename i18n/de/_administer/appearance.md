@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 311a1e1bf98078954143999c63ebb4e320f704d1
+translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 ---
 
 # Erscheinungsbild
@@ -105,7 +105,7 @@ Wählen Sie eine Datei aus, sehen Sie sich ihre Vorschau unter **Neues Symbol** 
 | Feld | Bedeutung |
 |---|---|
 | **Symbol** | Das Symbol vor der Bezeichnung, aus einer Liste gewählt |
-| **Bezeichnung** | Der Text des Links |
+| **Bezeichnung** | Der Text des Links, höchstens 30 Zeichen |
 | **Adresse** | Eine Website (`https://…`) oder eine Seite der App (`/forms/all`) |
 | **Neuer Tab** | Öffnet den Link in einem neuen Browser-Tab |
 
@@ -138,7 +138,7 @@ Die Kopfzeile und die Anmeldeseite zeigen die aktivierten Labels in ihrer Reihen
 
 | Feld | Bedeutung |
 |---|---|
-| **Label** | Der Text des Labels, etwa PRODUCTION |
+| **Label** | Der Text des Labels, etwa PRODUCTION, höchstens 40 Zeichen |
 | **Farbe** | Blau, Grün, Bernstein, Orange, Rot oder Grau, als runde Farbfelder; anfangs Rot |
 
 Eine Vorschau zeigt die Kopfzeile mit jedem aktivierten Label und dem neuen, während es eingegeben wird. Ein neues Label ist aktiviert und kommt nach den anderen. Seine Seite hat einen Tab, **Details**, mit denselben Feldern, seiner **Reihenfolge** unter den Labels (niedrigste zuerst), dem Schalter **Aktiviert** und der Vorschau, alle durch **Speichern** geschrieben.

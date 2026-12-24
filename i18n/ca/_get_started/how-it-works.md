@@ -2,7 +2,7 @@
 layout: default
 title: "Com funciona"
 nav_order: 2
-translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
+translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
 ---
 
 # Com funciona
@@ -23,7 +23,7 @@ El controlador és un servidor Node.js que serveix l'aplicació web i una API RE
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Arquitectura d'AnsibleForms</title>
-<desc id="afd-desc">El navegador i un client MCP opcional es comuniquen amb el controlador. El controlador desa les seves dades a MySQL i a la carpeta persistent, i es connecta a fonts de dades, magatzems de secrets, repositoris git, proveïdors d'inici de sessió, canals de notificació, servidors syslog i un proveïdor de models opcional. Lliura cada tasca a un runner: un playbook a un d'un o diversos runners d'AnsibleForms, cadascun a través d'un WebSocket, que executen ansible-playbook en un contenidor per tasca i en retornen la sortida, el contenidor a partir de la imatge d'un entorn d'execució, i una plantilla o un job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un builder d'AnsibleForms opcional, que rep les compilacions del controlador, compila les imatges dels entorns d'execució.</desc>
+<desc id="afd-desc">El navegador i un client MCP opcional es comuniquen amb el controlador. El controlador desa les seves dades a MySQL i a la carpeta persistent, i es connecta a fonts de dades, magatzems de secrets, repositoris git, proveïdors d'inici de sessió, canals de notificació, servidors syslog, col·lectors de traces i un proveïdor de models opcional. Lliura cada tasca a un runner: un playbook a un d'un o diversos runners d'AnsibleForms, cadascun a través d'un WebSocket, que executen ansible-playbook en un contenidor per tasca i en retornen la sortida, el contenidor a partir de la imatge d'un entorn d'execució, i una plantilla o un job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un builder d'AnsibleForms opcional, que rep les compilacions del controlador, compila les imatges dels entorns d'execució.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ El controlador és un servidor Node.js que serveix l'aplicació web i una API RE
 <text class="afd-t" x="655" y="217" text-anchor="middle">Notificacions</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">correu, Slack, Teams, etc.</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Servidors syslog</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">el registre, l'auditoria</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog i col·lectors</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">registre, auditoria, traces</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Proveïdor de models</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">opcional, assistent de xat</text>
@@ -155,6 +155,7 @@ Cada component del diagrama té el seu propi paper:
 | **Proveïdors d'inici de sessió** | Inicien la sessió dels usuaris: [LDAP, Entra ID i OIDC](authentication/), a més dels usuaris locals |
 | **Canals de notificació** | Porten les [notificacions](notifications/jobs.html) i les sol·licituds d'aprovació: [correu, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
 | **Servidors syslog** | Reben el registre i la traça d'auditoria a mesura que s'escriuen, consulta [Syslog](production/logs.html#syslog) |
+| **Col·lectors de traces** | Opcionals, des de la 7.13.0: reben una traça d'OpenTelemetry de cada tasca, consulta [Traces](production/tracing.html) |
 | **Client MCP, xat** | Opcionals, tots dos desactivats per defecte: el [servidor MCP](mcp/) i l'[assistent de xat](chat/), que necessita un proveïdor de models |
 
 Per defecte, un contenidor executa el controlador, amb l'aplicació web i la feina en segon pla, al costat d'un runner d'AnsibleForms. Per a diversos nodes d'aplicació darrere d'un balancejador de càrrega i un worker que executa la feina en segon pla, consulta [Escalat](production/scaling.html), i per a més runners [Diversos runners](rte/several.html).
@@ -184,7 +185,7 @@ Un llançament passa pels mateixos passos tant si ve del navegador com de l'[API
 5. **Aprovació** : un formulari amb un punt d'[`approval`](forms/approval.html) espera fins que un aprovador accepta la tasca
 6. **Credencials** : per a un playbook, el controlador (mai el runner) llegeix les credencials del formulari de la base de dades o d'un [magatzem de secrets](secret-stores/)
 7. **Execució** : la tasca va al seu runner, el que el formulari anomena amb `runner:` o el predeterminat del seu tipus. Per a un playbook, el controlador envia la tasca al seu runner d'AnsibleForms pel WebSocket del runner, amb les credencials segellades per a ell, i el runner executa `ansible-playbook` en un contenidor nou (consulta [Com s'executa una tasca](run/)), i AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins executa una plantilla o un job. Un [workflow](workflows/) executa els seus nodes, cadascun com una tasca pròpia al seu propi runner
-8. **Seguiment** : el controlador desa la sortida a la base de dades a mesura que arriba, enviada pel runner a través del seu socket en el cas d'un playbook, o llegida dels altres runners. La pàgina del formulari torna a llegir la tasca cada dos segons, i la pàgina Tasques la segueix en directe a mesura que el controlador anuncia cada canvi
+8. **Seguiment** : el controlador desa la sortida a la base de dades a mesura que arriba, enviada pel runner a través del seu socket en el cas d'un playbook, o llegida dels altres runners. Des de la 7.12.0, amb [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) activat (està desactivat per defecte), AWX, AAP i Ascender envien cada canvi pel seu websocket, en lloc que se'ls consulti periòdicament. La pàgina del formulari torna a llegir la tasca cada dos segons, i la pàgina Tasques la segueix en directe a mesura que el controlador anuncia cada canvi
 9. **Final** : la tasca rep el seu estat final, i les seves [`notifications`](notifications/jobs.html) s'envien per correu i als seus [canals de notificació](notification-channels.html) quan el formulari les demana
 
 ---
@@ -221,7 +222,7 @@ Git no conté mai cap secret: un fitxer anomena una variable, com ara `${LDAP_BI
 | **Programacions** | Les [programacions](jobs/schedules.html), amb la seva darrera execució i el seu estat | Sí, sense la darrera execució ni l'estat |
 | **Usuaris i grups** | Els [usuaris i grups](users-and-groups.html) locals, amb les contrasenyes en forma de hash, i els usuaris LDAP i SSO tal com es van veure per última vegada | Sí, sense les contrasenyes; d'un usuari LDAP o SSO, només la descripció i si té l'inici de sessió bloquejat |
 | **Credencials** | Les [credencials](credentials.html), amb els secrets xifrats amb [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Sí, sense els secrets |
-| **Connexions** | Els runners, els magatzems de secrets, les bases de dades, els registres d'imatges, els repositoris, els canals de notificació i els servidors syslog | Sí, sense els secrets |
+| **Connexions** | Els runners, els magatzems de secrets, les bases de dades, els registres d'imatges, els repositoris, els canals de notificació, els servidors syslog i els col·lectors de traces | Sí, sense els secrets |
 | **Inicis de sessió** | La configuració de [LDAP i SSO](authentication/) | Sí, sense els secrets |
 | **Aparença** | La configuració d'[aparença](appearance.html), les etiquetes i els anuncis | Sí |
 | **Avís legal** | Les versions de l'[avís legal](disclaimer.html), i qui les ha acceptat | Sí, les versions |

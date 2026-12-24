@@ -3,7 +3,7 @@ layout: default
 title: "No git"
 parent: "Aviso legal"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # No git
@@ -52,7 +52,7 @@ Uma versão é encontrada pelo seu número, por isso nunca altere o número de u
 | Campo | Significado |
 |---|---|
 | `version` | O seu número, a partir de 1. Obrigatório |
-| `title`, `text`, `checkbox_label` | O que a caixa de diálogo mostra |
+| `title`, `text`, `checkbox_label` | O que a caixa de diálogo mostra: um título e uma etiqueta de 200 caracteres no máximo, um texto de 20000 no máximo |
 | `enabled` | Se é esta que os utilizadores aceitam; uma versão no máximo |
 | `ask_again` | Com o título, o texto ou a etiqueta alterados, `true` volta a pedir a todos os que a aceitaram |
 

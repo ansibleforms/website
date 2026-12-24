@@ -3,7 +3,7 @@ layout: default
 title: "Modificare i ruoli nell'app"
 parent: "Ruoli"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # Modificare i ruoli nell'app
@@ -40,7 +40,7 @@ I ruoli si modificano in **Impostazioni > Accesso > Ruoli**, e un salvataggio li
 
 ## Chi può modificarli
 
-Un utente con accesso alle impostazioni modifica i ruoli, ma solo un amministratore cambia chi è amministratore, tramite il ruolo `admin` o un ruolo con l'opzione `admin`, o toglie un'opzione agli amministratori. Nessun salvataggio può togliere l'amministrazione, l'accesso (`allowLogin`) o le impostazioni (`showSettings`) all'amministratore che salva. Un salvataggio viene rifiutato finché qualcuno tiene il [blocco del designer](../../designer/lock.html).
+Un utente con l'opzione di ruolo `showSettings` modifica i ruoli; con la sola `showAccessSettings`, dalla 7.13.0, sono in sola lettura. Solo un amministratore cambia chi è amministratore, tramite il ruolo `admin` o un ruolo con l'opzione `admin`, o toglie un'opzione agli amministratori. Nessun salvataggio può togliere l'amministrazione, l'accesso (`allowLogin`) o le impostazioni (`showSettings`) all'amministratore che salva. Un salvataggio viene rifiutato finché qualcuno tiene il [blocco del designer](../../designer/lock.html).
 
 ---
 

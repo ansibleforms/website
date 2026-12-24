@@ -35,8 +35,10 @@ Each entry of `controller_roles:` has these fields; a role names at least one gr
 | `secretStores` | The secret stores the role's users may read inline, by name (from 7.0.0) |
 | `runners` | The runners the role's jobs may run on, by name (from 7.0.0) |
 
+The `default` role takes only `name`, `description` and `options`, without the `admin` option: a group, a user or a limit in it is refused.
+
 ---
 
 ## Limits on credentials, secret stores and runners
 
-A user none of whose roles lists `credentials` may use every credential. Once one of their roles lists them, they may use what any of the roles that list them allows, and the `admin` role is never limited; `__self__` is AnsibleForms' own database. A launch that needs a credential the roles do not allow is refused before the job is created. `secretStores` and `runners` combine across roles the same way: `runners` limits the form's `runner`, or the default runner when it names none.
+A user none of whose roles lists `credentials` may use every credential. Once one of their roles lists them, they may use what any of the roles that list them allows, and the `admin` role is never limited; `__self__` is AnsibleForms' own database. A launch that needs a credential the roles do not allow is refused before the job is created. When the roles list `credentials` but no `secretStores`, a secret read inline has to match `credentials` too, with its whole reference, such as `vault:secret/myapp/.*`. `secretStores` and `runners` combine across roles the same way: `runners` limits the form's `runner`, or the default runner when it names none.

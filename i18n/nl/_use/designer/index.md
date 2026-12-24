@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
+translated_from: 5f9e2b8dd0243955e6370eb148ef759aaa1c8e99
 ---
 
 # Designer
@@ -149,6 +149,8 @@ De Formulieren, Categorieën en Constanten zetten een hele back-up in één keer
 ## Lokale inventarissen
 
 Vanaf 7.9.0 maakt **Nieuwe inventaris** de inventaris eerst in de map met lokale inventarissen, dus er is geen repository nodig om er een te beginnen. Het vraagt eerst de naam van de inventaris, gecontroleerd terwijl je typt: letters, cijfers, punten, streepjes en underscores, en nog geen inventaris met die naam. De inventaris is dan een map van [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) met haar `inventory.yaml` en `group_vars/all.yaml`, en een formulier noemt haar met `inventory:` zoals elke andere.
+
+In de verkenner vragen twee knoppen op de rij van een inventaris, **Nieuw groepsvariabelenbestand** en **Nieuw hostvariabelenbestand**, de naam van een groep of een host en maken ze het bestand ervan, `group_vars/<name>.yaml` of `host_vars/<name>.yaml`. Een dynamische inventaris, een YAML-bestand met een `plugin:`, toont geen groepen of hosts: de tabbladen **Visueel** en **Voorbeeld** zeggen welke plugin de hosts leest wanneer het playbook draait, en je bewerkt haar op het tabblad **YAML**.
 
 Haar **Push**, oranje zodra ze is opgeslagen, bewaart haar in git: elke inventarissenrepository is één inventaris, dus ze gaat altijd in een nieuwe repository. **Nieuwe repository** in het dialoogvenster ervan opent het dialoogvenster **Nieuw** van de repositories, met de naam van de inventaris en het gebruik **Inventarissen** aangevinkt; zodra de repository is gekloond, verhuist de inventaris erheen en wordt gepusht. Dit vraagt `allowInventoryDesign` en toegang tot **Instellingen > Verbindingen > Repositories**.
 

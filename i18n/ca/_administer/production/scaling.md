@@ -2,7 +2,7 @@
 layout: default
 title: "Escalat"
 nav_order: 5
-translated_from: 733030d431f7279392689cca46881f6185592122
+translated_from: 0dd5d430a90fa0f2e22713fa388b740b6942d9c0
 ---
 
 # Escalat
@@ -94,11 +94,11 @@ El repositori docker té un punt de partida complet a [scale](https://github.com
 
 | Servei | Imatge | Rol |
 |---|---|---|
-| `db` | `mariadb:11` | La base de dades, amb un usuari que només té permisos sobre l'esquema `AnsibleForms` |
+| `db` | `mariadb`, 12.3 LTS des de la 7.13.0 | La base de dades, amb un usuari que només té permisos sobre l'esquema `AnsibleForms` |
 | `controller1`, `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`, darrere del balancejador de càrrega |
 | `worker1`, `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker`: el segon espera i pren el relleu |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | El [runner de Node](../rte/run.html), `RTE_MODE=inbound` i `RTE_FILES=local`: el controlador hi truca |
-| `lb` | `nginx:stable` | Termina l'HTTPS al port 8443 i reparteix els navegadors entre els nodes del controlador amb `ip_hash` |
+| `lb` | `nginx` | Termina l'HTTPS al port 8443 i reparteix els navegadors entre els nodes del controlador amb `ip_hash` |
 
 El runner `rte` i la credencial amb què s'hi inicia sessió (la seva adreça `http://rte:8000` i `RTE_TOKEN`) es declaren al [config seed](../seed/) `seed.yaml`, que el worker aplica a cada arrencada; el runner no defineix cap `RTE_URL` i no es publica a l'amfitrió.
 
@@ -110,5 +110,9 @@ Posa el certificat del balancejador de càrrega i la seva clau privada en una ca
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+L'exemple no defineix [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY): afegeix `TRUST_PROXY=1` a `.env`, o tots els clients tindran l'adreça del balancejador de càrrega al registre d'auditoria i als límits d'inici de sessió.
+
+Abans de passar una base de dades existent a una MariaDB més nova, [fes-ne una còpia de seguretat](backups.html): MariaDB actualitza els seus fitxers quan arrenca, i després la versió més antiga ja no hi pot arrencar.
 
 El servei `rte` de l'exemple encara és el runner de Node obsolet. Per fer servir en canvi el runner d'AnsibleForms, dona-li la imatge `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` i el socket del motor de contenidors, com mostra [Docker i Podman](../rte/runner/docker.html#docker-compose).

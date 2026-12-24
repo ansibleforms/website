@@ -3,7 +3,7 @@ layout: default
 title: "作业"
 parent: "REST API"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # 作业
@@ -158,7 +158,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 | `GET /api/v2/job/{id}/events` | playbook 作业的结构化事件（从 7.3.0 起，适用于在 7.3.0 或更高版本的 AnsibleForms 运行器上运行的 playbook）：每个 play、任务、主机结果和汇总，带有其 `order`、`type`、`play`、`task`、`host`、`duration` 和 `time` |
 | `GET /api/v2/job/{id}/events/{order}` | 其中一个事件及其完整的 `result`，与 **任务结果** 对话框中显示的一致；`order` 不是整数时返回 `400`，作业没有该事件时返回 `404` |
 | `GET /api/v2/job/{id}/node/{nodeId}` | 工作流作业的一个节点：`{ "node", "job", "extravars", "artifacts" }`，其中 `job` 是该节点自身作业的 ID，节点未运行时为 `null`。 |
-| `GET /api/v2/job/{id}/votes` | 从 7.12.0 起，对作业审批的投票，最早的在前：`user`、`user_type`、`vote`（`approve` 或 `reject`）、`comment`、`created_at` 以及审批的 `title` |
+| `GET /api/v2/job/{id}/votes` | 从 7.12.0 起，对作业审批的投票，最早的在前：`user`、`user_type`、`vote`（`approve` 或 `reject`）、`comment`、`created_at`、审批的 `title` 以及 `round`（同一审批的各个投票共有的 ID）。[代理人](../profile/approvals/delegating.html)的投票还包含 `on_behalf_of`，即该投票所代表的用户，以及 `on_behalf_via`，即它所经由的组或角色 |
 | `GET /api/v2/job/{id}/relaunch-options` | 从 7.7.0 起，除完整重新运行外还可以进行的重新运行：`{ "failedHosts", "fromFailedNode" }`（见下文）；对不能重新运行该作业的用户返回 `403` |
 
 ---

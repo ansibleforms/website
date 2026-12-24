@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 311a1e1bf98078954143999c63ebb4e320f704d1
+translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 ---
 
 # Aspetto
@@ -105,7 +105,7 @@ Scegli un file, guardane l'anteprima in **Nuova icona**, poi fai clic su **Caric
 | Campo | Significato |
 |---|---|
 | **Icona** | L'icona prima dell'etichetta, scelta da un elenco |
-| **Etichetta** | Il testo del collegamento |
+| **Etichetta** | Il testo del collegamento, al massimo 30 caratteri |
 | **Indirizzo** | Un sito (`https://…`) o una pagina dell'app (`/forms/all`) |
 | **Nuova scheda** | Apre il collegamento in una nuova scheda del browser |
 
@@ -138,7 +138,7 @@ L'intestazione e la pagina di accesso mostrano le etichette abilitate nel loro o
 
 | Campo | Significato |
 |---|---|
-| **Etichetta** | Il testo dell'etichetta, come PRODUCTION |
+| **Etichetta** | Il testo dell'etichetta, come PRODUCTION, al massimo 40 caratteri |
 | **Colore** | Blu, verde, ambra, arancione, rosso o grigio, come campioni rotondi; rosso all'inizio |
 
 Un'anteprima mostra l'intestazione con tutte le etichette abilitate e quella nuova mentre la scrivi. Una nuova etichetta è abilitata e viene dopo le altre. La sua pagina ha una sola scheda, **Dettagli**, con gli stessi campi, il suo **Ordine** tra le etichette (prima il più basso), l'interruttore **Abilitato** e l'anteprima, tutti scritti da **Salva**.

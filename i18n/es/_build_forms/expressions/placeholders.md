@@ -3,7 +3,7 @@ layout: default
 title: "Marcadores"
 parent: "Expresiones"
 nav_order: 1
-translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
+translated_from: aa265320dc2490f7185948581aa9176e6559de8c
 ---
 
 # Marcadores
@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Con `__repository__` un formulario lee un archivo guardado en su repositorio sin nombrar el repositorio ni su carpeta. Sus [subformularios](../forms/subform.html) (filas de lista, pasos de un asistente) leen el del formulario, y un formulario que no está en ningún repositorio (la carpeta local de formularios) lee `name` y `path` vacíos. Una expresión del servidor lo toma del formulario que cargó el servidor, nunca del navegador. No des a ningún campo uno de los nombres reservados `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` o `__ansibleforms__`: el formulario avisa de ello.
 
+El formulario también avisa de cualquier otro nombre que empiece por `__`, salvo los siguientes. Un campo con uno de estos nombres define esa opción del trabajo al lanzarlo, por encima de la propiedad del propio formulario (`__runner__` por encima de `runner`):
+
+- **Qué se ejecuta, y dónde**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Cómo se ejecuta**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Credenciales**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Acceder a una parte de un valor
@@ -103,6 +109,8 @@ La forma en que un valor se inserta en el texto depende de dónde esté el marca
 | una expresión, toda una cadena entre comillas | `fn.fnLs('$(dir)')` | el mismo literal, comillas incluidas, de modo que un valor con una comilla no puede escaparse |
 | una expresión, dentro de una cadena más larga | `'$(dir)/vars'` | el texto, escapado para esa cadena |
 | una consulta, una etiqueta, un texto de ayuda | `where city='$(city)'` | el texto |
+
+Una expresión que es solo un marcador de un objeto entero, como `$(__user__)` o una constante que es un mapa, funciona con `runLocal: true`. En el servidor falla con un error de sintaxis, salvo que vaya entre paréntesis: `($(__user__))`.
 
 Un campo cuyos marcadores aún no se pueden resolver todos no se evalúa; con `ignoreIncomplete: true`, un valor que falta se inserta en cambio como `undefined`.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Versions"
 parent: "Avertissement"
 nav_order: 2
-translated_from: e1005be5280055be5157552984ddfeb270d12560
+translated_from: 66d7c98c1172f84b9672c6ce1d9c295b3d5338e7
 ---
 
 # Versions
@@ -44,9 +44,9 @@ Un clic sur une ligne, ou **Modifier** dans le menu de sa ligne, ouvre la [page 
 
 | Champ | Signification |
 |---|---|
-| **Titre** | Le titre de la boîte de dialogue, comme Conditions d'utilisation |
+| **Titre** | Le titre de la boîte de dialogue, comme Conditions d'utilisation, 200 caractères au maximum |
 | **Texte** | Ce que les utilisateurs acceptent, 20000 caractères au plus. Texte brut : les retours à la ligne sont conservés |
-| **Case** | Ce que les utilisateurs cochent avant de pouvoir accepter, au départ « J'ai lu et j'accepte ces conditions. » |
+| **Case** | Ce que les utilisateurs cochent avant de pouvoir accepter, au départ « J'ai lu et j'accepte ces conditions. », 200 caractères au maximum |
 
 Les trois sont obligatoires. La version activée jusque-là reste celle qu'acceptent les utilisateurs, si bien qu'un nouveau texte peut être préparé à l'avance.
 

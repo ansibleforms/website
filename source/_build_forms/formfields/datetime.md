@@ -106,6 +106,21 @@ The properties available to a `datetime` field, grouped by purpose:
 
 ---
 
+## What it sends
+
+The extravar's shape depends on the field's `dateType`:
+
+| `dateType` | The extravar |
+|---|---|
+| `datetime` (default) | A text, `2026-03-09T13:01:00`, with no time zone |
+| `date` | A text, `2026-03-09` |
+| `year` | A text, `2026` |
+| `month` | An object, `{ month: 3, year: 2026 }`, January being 1 |
+| `time` | An object, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | A list of two timestamps, the first and the last day of the week |
+
+---
+
 ## Examples
 
 Example `datetime` fields, in YAML:

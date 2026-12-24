@@ -2,7 +2,7 @@
 layout: default
 title: "Dziennik serwera"
 nav_order: 7
-translated_from: 476f998ba40b882d52e030a48d17f11b0140f871
+translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
 ---
 
 # Dziennik serwera
@@ -43,6 +43,7 @@ Dla kolektora logów takiego jak Loki, ELK czy Splunk ustaw [`LOG_FORMAT`](../cu
 | `level` | Poziom logowania |
 | `message` | Komunikat |
 | `requestId` | Żądanie, do którego należy wiersz, gdy został zapisany podczas jego obsługi |
+| `traceId` | [Ślad](tracing.html) zadania, do którego należy wiersz, w wierszach uruchomienia śledzonego zadania (od 7.13.0) |
 | `role` | Rola procesu, [`AF_ROLE`](scaling.html), lub `all`, gdy nie jest ustawiona |
 | `host` | Nazwa hosta maszyny lub kontenera, w którym działa proces |
 
@@ -61,11 +62,11 @@ Serwerami syslog zarządza się w **Ustawienia > Połączenia > Syslog**, dzięk
 | Host i port | Serwer docelowy, domyślnie port `514`; protokół `unix` przyjmuje zamiast tego ścieżkę gniazda |
 | Otrzymuje | Dziennik serwera, wpisy audytu lub oba (domyślnie dla nowego serwera) |
 | Poziom | Najniższy poziom dziennika serwera, który otrzymuje, domyślnie `info`; wpisy audytu są wysyłane zawsze |
-| Typ | `BSD` (RFC 3164, domyślnie) lub `RFC 5424` |
+| Format | `BSD` (RFC 3164, domyślnie) lub `RFC 5424` |
 | Nazwa aplikacji | Nazwa, którą noszą wiersze, domyślnie `AnsibleForms` |
-| Źródło | Nazwa hosta, którą noszą wiersze, domyślnie `localhost` |
+| Host źródłowy | Nazwa hosta, którą noszą wiersze, domyślnie `localhost` |
 
-Zmiana działa na każdym węźle bez restartu, a strona serwera ma przycisk **Wyślij test**, który wysyła do niego komunikat testowy. Nieosiągalny serwer nigdy nie zatrzymuje aplikacji: błąd jest zapisywany na konsoli.
+Zmiana działa na każdym węźle bez restartu, a strona serwera ma przycisk **Wyślij komunikat testowy**, który wysyła do niego taki komunikat. Nieosiągalny serwer nigdy nie zatrzymuje aplikacji: błąd jest zapisywany na konsoli.
 
 Od wersji 7.3.0 serwery syslog wymagają pełnych uprawnień do ustawień, czyli opcji roli [`showSettings`](../repositories/role-options.html): sam dostęp do ustawień połączeń nie wystarcza, bo serwer syslog otrzymuje dziennik serwera i wpisy audytu.
 

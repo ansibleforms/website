@@ -4,7 +4,7 @@ title: "バックアップ"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
+translated_from: cceb34e2e749b0568946a890def2541bbde831de
 ---
 
 # バックアップ
@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-ダンプは `--no-tablespaces` で取られるため、サーバー全体の `PROCESS` 権限は不要です。また、実行中のプロセスを表すテーブル（ `nodes` 、 `cache_epochs` 、 `designer_lock` 、 `runner_leases` ）はスキップされます。復元は同じユーザーで再生されます。ユーザーが `root` のようにすべてのデータベースに対する権限を持っている場合、 **ステータス** ページの **データベースユーザー** チェックに警告が表示されます。
+ダンプは `--no-tablespaces` で取られるため、サーバー全体の `PROCESS` 権限は不要です。また、実行中のプロセスを表すテーブル（ `nodes` 、 `cache_epochs` 、 `designer_lock` 、 `runner_leases` 、 `runner_checks` ）はスキップされます。復元は同じユーザーで再生されます。ユーザーが `root` のようにすべてのデータベースに対する権限を持っている場合、 **ステータス** ページの **データベースユーザー** チェックに警告が表示されます。
 
 ---
 

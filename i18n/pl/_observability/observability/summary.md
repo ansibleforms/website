@@ -2,7 +2,7 @@
 layout: default
 title: "Podsumowanie"
 nav_order: 2
-translated_from: ea2b80f0d8caded6fb55c3ad712aa66a3fbde961
+translated_from: cf57ed44d8b43264c2ae84fe82597df53a21ef73
 ---
 
 # Podsumowanie
@@ -43,4 +43,4 @@ Każda z poniższych grup ma kartę z liczbą, a kliknięcie karty otwiera jej t
 * **Udane zadania dziś**
 * **Nieudane zadania dziś**
 
-Dzień zaczyna się o północy w strefie czasowej przeglądarki. Strona pokazuje zadania, które możesz zobaczyć w **Zadania**, a zaplanowane tylko wtedy, gdy możesz zobaczyć harmonogramy. Odświeża się co 30 sekund oraz od razu, gdy zmieni się zadanie, runner lub repozytorium.
+Dzień zaczyna się o północy w strefie czasowej przeglądarki. Strona pokazuje zadania, które możesz zobaczyć w **Zadania**, a zaplanowane tylko wtedy, gdy możesz zobaczyć harmonogramy. Odświeża się co 30 sekund oraz od razu, gdy zmieni się zadanie, runner lub repozytorium. Sprawdzenia strony **Stan** odpytują inne systemy, więc działają rzadziej: przy otwarciu strony, potem co 5 minut oraz po kliknięciu **Odśwież**.

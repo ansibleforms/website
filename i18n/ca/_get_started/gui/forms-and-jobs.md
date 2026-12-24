@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # Formularis i tasques
@@ -40,6 +40,10 @@ La pàgina d'autenticació d'usuaris, compatible amb autenticació local, LDAP, 
 El tauler principal mostra tots els formularis disponibles, organitzats per categoria.
 
 ![Tauler principal](../assets/screenshots/dashboard.jpg)
+
+La lupa de la capçalera, `/` o `Ctrl+K` (`Cmd+K` en un Mac) obre una cerca entre els formularis i les pàgines que pots obrir: les fletxes es mouen pels resultats i `Enter` n'obre un.
+
+Després d'una actualització, una pestanya que ja era oberta mostra *Hi ha disponible una versió més nova d'AnsibleForms.* sota la capçalera. **Torna a carregar** carrega la versió nova; res no es torna a carregar tot sol, així que desa primer el que hagis escrit en un formulari.
 
 ---
 

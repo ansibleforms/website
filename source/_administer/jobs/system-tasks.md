@@ -175,6 +175,7 @@ Before 7.8.0 the config seed was checked every [`CONFIG_SEED_RELOAD_SECONDS`](..
 |---|---|
 | `60` | `* * * * *`, every minute |
 | A multiple of 60 up to `3600` | Every so many minutes, such as `*/5 * * * *` for `300` (`3600` reads as `0 * * * *`) |
+| `7200` to `86400`, a number of hours that divides a day | Every so many hours, such as `0 */6 * * *` for `21600` (`86400` reads as `0 0 * * *`) |
 | A number under 60 that divides 60 | Every so many seconds |
 | `0` | The reload is off |
 | Any other number | The nearest of these, which the log says |

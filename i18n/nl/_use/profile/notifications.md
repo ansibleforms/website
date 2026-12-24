@@ -3,7 +3,7 @@ layout: default
 title: "Meldingen"
 parent: "Je profiel"
 nav_order: 3
-translated_from: 0c0a78f481f285877b81ca554bc2f7f54db22cd4
+translated_from: 533df0ecd868c3e1420048b360d755e080281c56
 ---
 
 # Meldingen
@@ -40,8 +40,8 @@ Elke gebeurtenis heeft een eigen keuze, en staat op **Uit**, op jouw jobs, of op
 
 | Gebeurtenis | Wanneer | Keuzes | Aanvankelijk |
 |---|---|---|---|
-| **Jobs eindigen** | Een job eindigt, hoe dan ook | **Mijn jobs**, **Jobs van iedereen** | **Mijn jobs** |
-| **Jobs mislukken** | Een job mislukt, wordt afgebroken of afgewezen, of eindigt met een waarschuwing | **Mijn jobs**, **Jobs van iedereen** | **Uit** |
+| **Jobs eindigen** | Een job die niet door een planning of **Later uitvoeren** is gestart, eindigt, hoe dan ook | **Mijn jobs**, **Jobs van iedereen** | **Mijn jobs** |
+| **Jobs mislukken** | Een job, ook een geplande, mislukt, wordt afgebroken, afgewezen of verlaten, of eindigt met een waarschuwing | **Mijn jobs**, **Jobs van iedereen** | **Uit** |
 | **Geplande jobs starten** | Een planning of **Later uitvoeren** start een job | **Mijn planners**, **Planners van iedereen** | **Uit** |
 | **Geplande jobs eindigen** | Een job die een planning of **Later uitvoeren** startte, eindigt | **Mijn planners**, **Planners van iedereen** | **Uit** |
 | **Jobs die op goedkeuring wachten** | Een job stopt voor een goedkeuring | **Door mij goed te keuren**, **Van iedereen** | **Door mij goed te keuren** |

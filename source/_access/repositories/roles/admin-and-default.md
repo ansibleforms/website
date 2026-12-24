@@ -30,7 +30,7 @@ The members of `admin` are admins: every form, the designer, the settings and th
 
 ## The default role
 
-Every signed-in user has the `default` role, so a form with `roles: [default]` is open to everyone who can sign in. There is no anonymous access: nobody gets this role without signing in. It names no groups and no users, since it already applies to everyone, and its `options` are everyone's defaults, as described under [Role options](../role-options.html).
+Every signed-in user has the `default` role, so a form with `roles: [default]` is open to everyone who can sign in. There is no anonymous access: nobody gets this role without signing in. It names no groups and no users, since it already applies to everyone, nor can it set the `admin` option or limit the credentials, secret stores or runners. Its `options` are everyone's defaults, as described under [Role options](../role-options.html).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Datetime"
 parent: "Pola"
 nav_order: 5
-translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
+translated_from: 60379eb388d25ddb93e4c3062d3f0d03365f8c9c
 ---
 
 # Pole Datetime
@@ -104,6 +104,21 @@ Właściwości dostępne dla pola `datetime`, pogrupowane według przeznaczenia:
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Co wysyła
+
+Postać extravar zależy od `dateType` pola:
+
+| `dateType` | Extravar |
+|---|---|
+| `datetime` (domyślnie) | Tekst, `2026-03-09T13:01:00`, bez strefy czasowej |
+| `date` | Tekst, `2026-03-09` |
+| `year` | Tekst, `2026` |
+| `month` | Obiekt, `{ month: 3, year: 2026 }`, gdzie styczeń to 1 |
+| `time` | Obiekt, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Lista dwóch znaczników czasu, pierwszego i ostatniego dnia tygodnia |
 
 ---
 

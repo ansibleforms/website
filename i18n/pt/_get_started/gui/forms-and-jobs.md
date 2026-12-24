@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # Formulários e tarefas
@@ -40,6 +40,10 @@ A página de autenticação do utilizador, com suporte para autenticação local
 O painel principal mostra todos os formulários disponíveis organizados por categoria.
 
 ![Painel](../assets/screenshots/dashboard.jpg)
+
+A lupa no cabeçalho, `/` ou `Ctrl+K` (`Cmd+K` num Mac) abre uma pesquisa nos formulários e nas páginas que pode abrir: as setas percorrem os resultados e `Enter` abre um.
+
+Depois de uma atualização, um separador do navegador que já estava aberto mostra *Está disponível uma versão mais recente do AnsibleForms.* por baixo do cabeçalho. **Recarregar** carrega a nova versão; nada se recarrega sozinho, por isso guarde primeiro o que escreveu num formulário.
 
 ---
 

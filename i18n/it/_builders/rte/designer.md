@@ -3,7 +3,7 @@ layout: default
 title: "Nel Designer"
 parent: "Ambienti di esecuzione"
 nav_order: 2
-translated_from: 93e399aefa33edc46ef10f9aecff933c6eaf03e8
+translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 ---
 
 # Ambienti di esecuzione nel Designer
@@ -81,7 +81,7 @@ Prima della 7.10.0 la chiave era `runner_rte:`, ed è ancora letta: il Designer 
 | `python` | Il python dell'immagine, da 3.11 a 3.15; 3.15 se omessa |
 | `ansible_core` | Una release di ansible-core (`2.22`) o una versione (`2.22.0`) che giri su quel python; la più recente che lo fa se omessa |
 | `ansible_collections` | Le collection, ognuna con il suo `name` (namespace.name), una `version` facoltativa, l'ultima se omessa, e una `source` facoltativa, il server Galaxy da cui proviene. Ciò che ogni collection richiede, il suo `requirements.txt` e `bindep.txt` (o il suo `meta/execution-environment.yml`), viene installato con essa, come fa ansible-builder |
-| `python_packages` | Pacchetti python, come righe di un `requirements.txt` |
+| `python_packages` | Pacchetti python, come righe di un `requirements.txt`; una riga che inizia con `-`, un'opzione come `-r` o `--index-url`, viene rifiutata |
 | `os_packages` | Pacchetti di Debian 13 (trixie) |
 | `registry` | `name`: un registro di [Connessioni > Registri](../registries.html), con il suo indirizzo, il suo controllo TLS e il suo login; `path`: il percorso dell'immagine al suo interno, il suo nome se omesso; `tag`: `app`, la release dell'app (`7.9.0`), così una nuova build segue ogni aggiornamento, o un tag tuo |
 | `sbom` | Invia con l'immagine una distinta dei componenti software (SBOM); attivo se omesso, `false` per non inviarla |

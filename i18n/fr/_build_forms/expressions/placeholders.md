@@ -3,7 +3,7 @@ layout: default
 title: "Espaces réservés"
 parent: "Expressions"
 nav_order: 1
-translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
+translated_from: aa265320dc2490f7185948581aa9176e6559de8c
 ---
 
 # Espaces réservés
@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Avec `__repository__`, un formulaire lit un fichier gardé dans son dépôt sans nommer le dépôt ni son dossier. Ses [sous-formulaires](../forms/subform.html) (lignes de liste, étapes d'un assistant) lisent celui du formulaire, et un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) lit `name` et `path` vides. Une expression côté serveur le prend du formulaire que le serveur a chargé, jamais du navigateur. Ne donnez à aucun champ l'un des noms réservés `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` ou `__ansibleforms__` : le formulaire affiche un avertissement à ce sujet.
 
+Le formulaire affiche aussi un avertissement pour tout autre nom qui commence par `__`, sauf les noms ci-dessous. Un champ qui porte l'un d'eux définit cette option du job au lancement, à la place de la propriété du formulaire (`__runner__` à la place de `runner`) :
+
+- **Ce qui s'exécute, et où** : `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Comment il s'exécute** : `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Identifiants** : `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Accéder à une partie d'une valeur
@@ -103,6 +109,8 @@ La manière dont une valeur est insérée dans le texte dépend de l'endroit où
 | une expression, une chaîne entre guillemets entière | `fn.fnLs('$(dir)')` | le même littéral, guillemets compris, pour qu'une valeur contenant un guillemet ne puisse pas en sortir |
 | une expression, à l'intérieur d'une chaîne plus longue | `'$(dir)/vars'` | le texte, échappé pour cette chaîne |
 | une requête, un libellé, un texte d'aide | `where city='$(city)'` | le texte |
+
+Une expression qui n'est qu'un espace réservé pour un objet entier, comme `$(__user__)` ou une constante qui est une map, fonctionne avec `runLocal: true`. Sur le serveur, elle échoue avec une erreur de syntaxe, sauf si elle est entre parenthèses : `($(__user__))`.
 
 Un champ dont les espaces réservés ne peuvent pas encore tous être résolus n'est pas évalué ; avec `ignoreIncomplete: true`, une valeur manquante est insérée sous la forme `undefined` à la place.
 

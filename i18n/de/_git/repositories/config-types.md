@@ -3,7 +3,7 @@ layout: default
 title: "Jeder Typ, mit einem Beispiel"
 parent: "Konfiguration in Git"
 nav_order: 1
-translated_from: 1177d284a13b6c488a3178030b5a3ffcf9d194ae
+translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
 ---
 
 # Jeder Typ, mit einem Beispiel
@@ -210,6 +210,8 @@ controller_users:
 
 Das `password` eines lokalen Benutzers ist nur ein `${ENV}`-Verweis, beim Lesen gehasht. Ein externer Benutzer (`ldap`, `entraid`, `oidc`) liefert nur seine `description` und `blocked`. Der eingebaute Admin wird weder aus Git gelesen noch nach Git geschrieben.
 
+Ein neuer lokaler Benutzer braucht eine Gruppe: Sein Eintrag wird abgelehnt, bis der Eintrag einer Gruppe ihn in `users` auflistet. Wird der Eintrag eines gesperrten externen Benutzers entfernt, hebt das die Sperre auf: Er kann sich wieder anmelden, behalten Sie also den Eintrag eines ausgeschiedenen Benutzers.
+
 ---
 
 ## Genehmigungsvertretungen
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-Das Repository, das sie enthält, steht nie in seinen eigenen Dateien, ein Eintrag setzt nie `use_for_repositories`, und ein Benutzer oder ein Token in der `uri` wird abgelehnt: Nennen Sie stattdessen Anmeldedaten. Ein entfernter Eintrag löscht sein Repository, außer es hat noch nicht gepushte Änderungen.
+Das Repository, das sie enthält, steht nie in seinen eigenen Dateien, ein Eintrag setzt nie `use_for_repositories`, und ein Benutzer oder ein Token in der `uri` wird abgelehnt: Nennen Sie stattdessen Anmeldedaten. Ein entfernter Eintrag löscht sein Repository, außer es hat noch nicht gepushte Änderungen. Liefert keine Datei mehr `controller_repositories:`, bleiben die Repositories in der App, nicht mehr verknüpft. Eine Verwendung, die schon ein anderes Repository hat, wird abgelehnt, und der Rest des Eintrags wird angewendet.
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## Benachrichtigungen und Syslog
 
-Die Benachrichtigungskanäle und die Syslog-Server sind Listen von Einträgen; eine Slack-App, ab 7.12.0, nennt für jedes ihrer zwei Token Anmeldedaten.
+Die Benachrichtigungskanäle, die Syslog-Server und, ab 7.13.0, die Trace-Collectors sind Listen von Einträgen; eine Slack-App, ab 7.12.0, nennt für jedes ihrer zwei Token Anmeldedaten.
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # die Collectors von Verbindungen > Tracing
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # Anmeldedaten vom Typ tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` und die MCP-Schlüssel sind Namen von Umgebungsvariablen in Kleinbuchstaben. Eine in der echten Umgebung gesetzte Variable wird nie geschrieben, und eine Map, die sie liefert, wird abgelehnt. `api_key` ist nur ein `${ENV}`-Verweis oder wird weggelassen.
+`enable_chat` und die MCP-Schlüssel sind Namen von Umgebungsvariablen in Kleinbuchstaben. Eine in der echten Umgebung gesetzte Variable wird nie geschrieben, und eine Map, die sie liefert, wird abgelehnt. `api_key` ist nur ein `${ENV}`-Verweis oder wird weggelassen. Eine Datei, die Anbieter, Adresse oder Zertifikatsprüfung des Chats ändert, ohne seinen Schlüssel oder seine Anmeldedaten anzugeben, löscht die gespeicherten, sodass der Schlüssel nie an einen anderen Server geht.

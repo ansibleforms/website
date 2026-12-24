@@ -3,7 +3,7 @@ layout: default
 title: "List"
 parent: "Felder"
 nav_order: 9
-translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
+translated_from: ba2ee63cc065dd248522d43df4bad13bd3a02eaa
 ---
 
 # List-Feld
@@ -14,7 +14,7 @@ Eine Tabelle aus Zeilen, jede in einem Unterformular bearbeitet
 
 ---
 
-Ein list-Feld zeigt eine Tabelle aus Zeilen, die jeweils in einem eigenen **Unterformular**-Bereich erstellt und bearbeitet werden (ein Drilldown-Muster). Es ersetzt das Feld `table`, das in 7.0.0 entfernt wurde.
+Ein list-Feld zeigt eine Tabelle aus Zeilen, die jeweils in einem eigenen **Unterformular** erstellt und bearbeitet werden, das sich ab 7.11.0 in einem Dialog öffnet. Es ersetzt das Feld `table`, das in 7.0.0 entfernt wurde.
 
 ---
 
@@ -22,7 +22,7 @@ Ein list-Feld zeigt eine Tabelle aus Zeilen, die jeweils in einem eigenen **Unte
 
 Das list-Feld bietet folgende Möglichkeiten:
 
-- Jede Zeile wird in einem Unterformular bearbeitet, das den Platz des Formulars einnimmt, solange es offen ist, mit Zugriff auf alle Feldtypen, einschließlich verschachtelter Listen.
+- Jede Zeile wird in einem Unterformular bearbeitet, das sich in einem Dialog über dem Formular öffnet, mit Zugriff auf alle Feldtypen, einschließlich verschachtelter Listen.
 - Das Unterformular ist ein eigenes Formular vom Typ `subform` und kann **in mehreren list-Feldern** verschiedener Formulare **wiederverwendet** werden (z. B. ein einziges Unterformular `Address`, das Kunden, Lieferanten, Bestellungen… gemeinsam nutzen).
 - Die Marker-Eigenschaften (`insertMarker`, `updateMarker`, `deleteMarker`) unterstützen idempotente Playbook-Muster.
 - Bei `allowDelete: false` sind bereits vorhandene Zeilen geschützt; nur in der aktuellen Sitzung hinzugefügte Zeilen (mit dem `insertMarker`) können gelöscht werden.

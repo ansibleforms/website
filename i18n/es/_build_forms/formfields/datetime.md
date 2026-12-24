@@ -3,7 +3,7 @@ layout: default
 title: "Datetime"
 parent: "Campos"
 nav_order: 5
-translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
+translated_from: 60379eb388d25ddb93e4c3062d3f0d03365f8c9c
 ---
 
 # Campo Datetime
@@ -104,6 +104,21 @@ Las propiedades disponibles para un campo `datetime`, agrupadas por finalidad:
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Qué envía
+
+La forma de la extravar depende del `dateType` del campo:
+
+| `dateType` | La extravar |
+|---|---|
+| `datetime` (predeterminado) | Un texto, `2026-03-09T13:01:00`, sin zona horaria |
+| `date` | Un texto, `2026-03-09` |
+| `year` | Un texto, `2026` |
+| `month` | Un objeto, `{ month: 3, year: 2026 }`, donde enero es 1 |
+| `time` | Un objeto, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Una lista de dos marcas de tiempo, el primer y el último día de la semana |
 
 ---
 

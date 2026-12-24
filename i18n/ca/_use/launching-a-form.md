@@ -2,7 +2,7 @@
 layout: default
 title: "Llançar un formulari"
 nav_order: 1
-translated_from: 8ac01d69e3b63d003648a43c5649ccd27bab632a
+translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
 ---
 
 # Llançar un formulari
@@ -46,6 +46,9 @@ Obre el formulari i omple'n els camps. Un camp pot dependre d'un altre: una llis
 - **Cerca**, a sobre dels camps, ressalta els camps el nom dels quals conté el text que escrius; **Retorn** va al següent.
 - **Carrega des de les desades**, a sobre dels camps quan el teu rol ho té, omple el formulari amb valors que has [desat](jobs/stored-jobs.html) abans.
 - **Mostra les extravars**, quan el teu rol ho té, previsualitza el que rebrà la tasca.
+- **Un enllaç amb valors**: `/form/<name>?field=value` obre el formulari amb aquell camp omplert, en lloc del seu valor per defecte. Uneix-ne diversos amb `&`, i repeteix un camp que accepta diversos valors: `?env=dev&env=test`.
+- **El panell d'avisos**: un triangle taronja a sobre dels camps indica que el formulari té un problema, com ara una consulta que falla o una referència a un camp desconegut; fes-hi clic per llegir els avisos.
+- **Els botons de depuració**, amb l'[opció de rol](repositories/role-options.html) `showDebugButtons`: la lupa de sobre dels camps mostra els camps ocults, la del costat d'un camp la seva expressió, i l'ull el seu valor en brut.
 
 ---
 

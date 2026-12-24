@@ -3,7 +3,7 @@ layout: default
 title: "Punts d'aprovació"
 parent: "Fitxers de formulari"
 nav_order: 6
-translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
+translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
 ---
 
 # Punts d'aprovació
@@ -158,7 +158,7 @@ Des de la 7.12.0 un usuari absent cedeix les seves aprovacions a un altre usuari
 - A un grup o un rol, pot votar qualsevol membre del grup o qui tingui el rol, comprovat en votar.
 - El seu vot diu quin: `approved by john (ldap/DBAs), for ldap/maria`.
 - Un usuari compta una vegada al `required` d'una etapa, voti ell o el seu delegat.
-- El delegat mai vota per l'usuari que va llançar la tasca, tret que es defineixi `allowSelf`.
+- El delegat mai aprova per l'usuari que va llançar la tasca, tret que es defineixi `allowSelf`, però la pot rebutjar en nom seu.
 - Un delegat no pot passar a un altre el que li han delegat, i un usuari bloquejat ni delega ni és delegat.
 
 ---

@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ da avaliação"
 nav_order: 7
-translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
+translated_from: f587cb89ebabc6a1dfd15425d2f714ef436ee5a6
 ---
 
 # FAQ da avaliação
@@ -37,7 +37,7 @@ O que é cifrado, e com que chaves:
 | Pergunta | Resposta |
 |---|---|
 | Os dados são cifrados em trânsito? | Com [HTTPS](../security/https.html), servido pela aplicação ou pelo seu reverse proxy, e `wss://` entre a aplicação e os seus runners. |
-| Os dados são cifrados em repouso? | Todos os segredos guardados são cifrados pela aplicação com AES-256. As tarefas e a sua saída são guardados tal como são: use a cifragem em repouso da própria base de dados. Consulte [Segredos guardados](measures.html#stored-secrets). |
+| Os dados são cifrados em repouso? | Todos os segredos guardados são cifrados pela aplicação com AES-256, e a partir da 7.13.0 também os campos de palavra-passe do formulário de uma tarefa. O resto de uma tarefa e a sua saída são guardados tal como são: use a cifragem em repouso da própria base de dados. Consulte [Segredos guardados](measures.html#stored-secrets). |
 | Quem tem as chaves? | O utilizador: o [`ENCRYPTION_SECRET`](../security/secrets.html) é definido por si, fica fora das cópias de segurança e pode ser rodado. |
 | Os segredos podem ficar no nosso cofre? | Sim: o [HashiCorp Vault e o CyberArk](../secret-stores/) são lidos quando uma tarefa precisa deles. |
 
@@ -66,7 +66,7 @@ Como os problemas são encontrados, corrigidos e anunciados:
 | Foram encontradas vulnerabilidades? | Sim. Todas as publicadas estão enumeradas em [Avisos de segurança](advisories.html), com a versão que as corrigiu. |
 | Como reportamos uma? | Em privado, através do GitHub: consulte [Reportar uma vulnerabilidade](reporting.html). |
 | Como é verificado o código? | Análise estática CodeQL e revisão de dependências em cada pull request, testes automáticos e atualizações do Dependabot. Consulte [Desenvolvimento seguro](development.html). |
-| Que versões recebem correções de segurança? | 7.x. Consulte [Versões suportadas](development.html#supported-versions). |
+| Que versões recebem correções de segurança? | A versão mais recente da 7. Consulte [Versões suportadas](development.html#supported-versions). |
 | Como ficamos a saber de um aviso novo? | Siga os alertas de segurança do repositório no GitHub. Consulte [Ser avisado dos novos avisos](advisories.html#being-told-of-new-advisories). |
 | Foi alvo de testes de intrusão? | Não está publicado nenhum relatório de testes de intrusão de terceiros. O código é público, pelo que a sua própria equipa ou o seu auditor o pode avaliar, e as conclusões reportam-se como acima. |
 

@@ -3,7 +3,7 @@ layout: default
 title: "Points d'approbation"
 parent: "Fichiers de formulaire"
 nav_order: 6
-translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
+translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
 ---
 
 # Points d'approbation
@@ -158,7 +158,7 @@ Depuis la 7.12.0, un utilisateur absent confie ses approbations à un autre util
 - À un groupe ou un rôle, tout membre du groupe ou toute personne ayant le rôle peut voter, vérifié au moment du vote.
 - Son vote dit lequel : `approved by john (ldap/DBAs), for ldap/maria`.
 - Un utilisateur compte une fois dans le `required` d'une étape, qu'il vote lui-même ou que son délégué vote.
-- Le délégué ne vote jamais pour l'utilisateur qui a lancé le job, sauf si `allowSelf` est défini.
+- Le délégué n'approuve jamais pour l'utilisateur qui a lancé le job, sauf si `allowSelf` est défini, mais peut le rejeter pour lui.
 - Un délégué ne peut pas transmettre ce qui lui a été délégué, et un utilisateur bloqué ne délègue pas et n'est pas délégué.
 
 ---

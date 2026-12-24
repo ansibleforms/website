@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
+translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
 ---
 
 # Adicionar um runner
@@ -47,7 +47,7 @@ A partir da 7.3.0, os runners a aguardar aprovação não estão na lista mas nu
 | Testar ligação | Verifica que responde e aceita a sua credencial, consulte [Testar ligação](runner-page.html#test-connection) |
 | Ativar, Desativar | Ativa-o ou desativa-o, conforme não esteja |
 | Alterar credenciais | Abre o separador Credenciais da sua página |
-| Eliminar | Remove-o |
+| Eliminar | Remove-o. A sua credencial fica, em **Ligações > Credenciais** |
 
 ---
 
@@ -81,6 +81,8 @@ Um runner de saída fica ligado enquanto espera, mas não recebe nenhuma tarefa.
 Um runner de entrada com um `RTE_URL` `https://` envia também o seu certificado quando pede para aderir, e o controlador fixa-o: a partir daí o controlador só se liga a esse runner quando ele apresenta o mesmo certificado, por isso um autoassinado funciona sem CA (consulte [Entrada](../rte/modes.html#inbound)).
 
 No máximo 20 runners aguardam aprovação ao mesmo tempo: os seguintes são recusados até alguns serem aprovados ou rejeitados. Um pedido que ninguém trate em 24 horas é removido pelo worker, com a sua credencial.
+
+As ligações recusadas de um runner ou de um builder estão limitadas a [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) por minuto a partir de um mesmo endereço (120 por predefinição): acima disso, o controlador responde `429`.
 
 Um runner com o nome de um que o controlador já conhece, mas com outro token, é recusado e não pede para aderir. Dê-lhe o token desse runner, ou elimine o runner para que ele peça para aderir. Um [token de adesão](#join-tokens) só ajuda enquanto esse runner ainda aguarda aprovação.
 

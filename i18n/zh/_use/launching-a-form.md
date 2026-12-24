@@ -2,7 +2,7 @@
 layout: default
 title: "运行表单"
 nav_order: 1
-translated_from: 8ac01d69e3b63d003648a43c5649ccd27bab632a
+translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
 ---
 
 # 运行表单
@@ -46,6 +46,9 @@ translated_from: 8ac01d69e3b63d003648a43c5649ccd27bab632a
 - 字段上方的**搜索**会突出显示名称中包含您所输入文本的字段；按 **Enter** 可转到下一个。
 - **从已保存项加载**（您的角色拥有此功能时显示在字段上方）会用您之前[保存](jobs/stored-jobs.html)的值填充表单。
 - **显示 Extravars**（您的角色拥有此功能时）会预览作业将收到的内容。
+- **带值的链接**：`/form/<name>?field=value` 会打开表单并填好该字段，取代其默认值。用 `&` 连接多个字段，对于接受多个值的字段则重复写出：`?env=dev&env=test`。
+- **警告面板**：字段上方的橙色三角形表示表单存在问题，例如查询失败或引用了未知字段；点击它即可查看。
+- **调试按钮**，需要[角色选项](repositories/role-options.html) `showDebugButtons`：字段上方的放大镜显示隐藏字段，字段旁的放大镜显示其表达式，眼睛图标显示其原始值。
 
 ---
 

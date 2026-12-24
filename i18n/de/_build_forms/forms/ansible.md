@@ -3,7 +3,7 @@ layout: default
 title: "Ansible"
 parent: "Formulartypen"
 nav_order: 1
-translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
+translated_from: b6731c91fbc44c6fe969016b805507dd0734294a
 ---
 
 # Ansible-Formulare
@@ -64,7 +64,7 @@ fields: []
 
 Es braucht einen Runner, der jeden Job in einem eigenen Container ausführt, den [AnsibleForms-Runner](../rte/runner/). Der [Node-Runner](../rte/run.html) führt jeden Job in seinem eigenen Image aus: Ein Job, der dort ein Image nennt, schlägt fehl und sagt das, und unter dem Feld warnt der Designer `Runner <name> runs every job in its own image: name a runner written in Go.` Ein Name, der kein Image ist, in dem ein Job laufen darf, etwa eine nie gebaute Ausführungsumgebung, lässt den Job ebenfalls fehlschlagen.
 
-Ohne diese Angabe läuft der Job im **Standard-Image** des Runners, eingestellt im Tab Einstellungen [seiner Seite](../runners/runner-page.html#the-settings-tab), sonst in der eigenen `RTE_IMAGE` des Runners. Die Seite des Jobs zeigt das Image, in dem er lief, als **Image**. Ein Feld namens `__executionEnvironment__` setzt es beim Start, und ein Ansible-Schritt eines [Multistep-Formulars](multistep.html) kann ein eigenes nennen.
+Ohne diese Angabe läuft der Job im **Standard-Image** des Runners, eingestellt im Tab Einstellungen [seiner Seite](../runners/runner-page.html#the-settings-tab), sonst in der eigenen `RTE_IMAGE` des Runners. Die Seite des Jobs zeigt das Image, in dem er lief, als **Image**. Ein Feld namens `__executionEnvironment__` setzt es beim Start. Ein Schritt eines [Multistep-Formulars](multistep.html) akzeptiert `executionEnvironment` nicht.
 
 ---
 

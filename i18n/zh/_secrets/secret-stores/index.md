@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 3e88afc52252131b75521b0e2920b7b87ad690ac
+translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 ---
 
 # 密钥库
@@ -108,6 +108,10 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
 ```
 
 没有 `db_type` 时，该密钥是一个普通凭据（用户、密码以及其他任何键），对其进行的查询默认为 `mysql`。
+
+### 谁可以内联读取密钥
+
+如果用户的所有[角色](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners)都没有列出 `secretStores` 或 `credentials`，该用户可以读取每个密钥库。`secretStores` 将其限制为所列出的密钥库。当角色列出了 `credentials` 但没有列出 `secretStores` 时，完整的引用（例如 `vault:secret/myapp/prod`）必须匹配其中一个 `credentials` 表达式。
 
 ### 键名
 

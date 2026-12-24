@@ -2,7 +2,7 @@
 layout: default
 title: "Journal du serveur"
 nav_order: 7
-translated_from: 476f998ba40b882d52e030a48d17f11b0140f871
+translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
 ---
 
 # Journal du serveur
@@ -43,6 +43,7 @@ Pour un collecteur de journaux comme Loki, ELK ou Splunk, mettez [`LOG_FORMAT`](
 | `level` | Le niveau de journalisation |
 | `message` | Le message |
 | `requestId` | La requête à laquelle appartient la ligne, quand elle a été écrite pendant le traitement d'une requête |
+| `traceId` | La [trace](tracing.html) du job auquel appartient la ligne, sur les lignes du lancement d'un job tracé (depuis la 7.13.0) |
 | `role` | Le rôle du processus, [`AF_ROLE`](scaling.html), ou `all` quand il n'est pas défini |
 | `host` | Le nom d'hôte de la machine ou du conteneur où tourne le processus |
 
@@ -61,11 +62,11 @@ Les serveurs syslog se gèrent dans **Paramètres > Connexions > Syslog**, afin 
 | Hôte et port | Le serveur de destination, port `514` par défaut ; un protocole `unix` prend à la place un chemin de socket |
 | Reçoit | Le journal du serveur, les entrées d'audit, ou les deux (par défaut pour un nouveau serveur) |
 | Niveau | Le niveau le plus bas du journal du serveur qu'il reçoit, `info` par défaut ; les entrées d'audit sont toujours envoyées |
-| Type | `BSD` (RFC 3164, par défaut) ou `RFC 5424` |
+| Format | `BSD` (RFC 3164, par défaut) ou `RFC 5424` |
 | Nom de l'application | Le nom que portent les lignes, `AnsibleForms` par défaut |
-| Source | Le nom d'hôte que portent les lignes, `localhost` par défaut |
+| Hôte source | Le nom d'hôte que portent les lignes, `localhost` par défaut |
 
-Une modification s'applique sur chaque nœud sans redémarrage, et la page du serveur a un bouton **Envoyer un test** qui lui envoie un message de test. Un serveur injoignable n'arrête jamais l'application : l'erreur est écrite sur la console.
+Une modification s'applique sur chaque nœud sans redémarrage, et la page du serveur a un bouton **Envoyer un message de test** qui lui envoie un message de test. Un serveur injoignable n'arrête jamais l'application : l'erreur est écrite sur la console.
 
 Depuis la 7.3.0, les serveurs syslog nécessitent les droits complets sur les paramètres, l'option de rôle [`showSettings`](../repositories/role-options.html) : l'accès aux seuls paramètres de connexions ne suffit pas, car un serveur syslog reçoit le journal du serveur et les entrées d'audit.
 

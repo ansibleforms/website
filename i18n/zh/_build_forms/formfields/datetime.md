@@ -3,7 +3,7 @@ layout: default
 title: "Datetime"
 parent: "字段"
 nav_order: 5
-translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
+translated_from: 60379eb388d25ddb93e4c3062d3f0d03365f8c9c
 ---
 
 # Datetime 字段
@@ -104,6 +104,21 @@ translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## 发送的内容
+
+extravar 的形式取决于字段的 `dateType`：
+
+| `dateType` | extravar |
+|---|---|
+| `datetime`（默认） | 文本 `2026-03-09T13:01:00`，不带时区 |
+| `date` | 文本 `2026-03-09` |
+| `year` | 文本 `2026` |
+| `month` | 对象 `{ month: 3, year: 2026 }`，一月为 1 |
+| `time` | 对象 `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | 由两个时间戳组成的列表，即该周的第一天和最后一天 |
 
 ---
 

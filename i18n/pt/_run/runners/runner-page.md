@@ -3,7 +3,7 @@ layout: default
 title: "Definições de um runner"
 parent: "Ligar um runner"
 nav_order: 3
-translated_from: b74585c0ec8da756791bf6741b16c4be0f06416d
+translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 ---
 
 # Definições de um runner
@@ -31,6 +31,8 @@ A página de um runner mostra os seus campos em separadores, mais o que corre ne
 
 Cada separador tem o seu próprio endereço, como `/settings/runners/<id>/rte` para Definições, por isso uma ligação ou um marcador abre-o. Um runner sem esse separador abre em Detalhes.
 
+**Nome** é o nome com que o runner inicia sessão, o seu `RTE_NAME`. Depois de o mudar aqui, defina `RTE_NAME` com o novo nome onde o runner corre e reinicie-o, senão um runner com um `CONTROLLER_URL` pede para aderir como um novo com o nome antigo. Altere também o `runner:` dos formulários que o nomeiam.
+
 **Tipo** e **Modo** são só de leitura: um runner mantém o seu tipo, e o seu modo é aquele com que aderiu. **Versão** é a versão de um runner AnsibleForms, um traço até ele se ligar; para outro produto, a versão que o seu último teste de ligação leu.
 
 **Ligação** é um distintivo, **Ligado** ou **Não ligado**. Ao passar o ponteiro, **Ligado** mostra o nó do controlador que tem o seu socket, a versão do runner, e quantas das suas tarefas estão a correr. **Não ligado** significa que nenhum nó do controlador tem um socket para ele: verifique se o runner está a correr, o seu endereço ou `CONTROLLER_URL`, e o seu token.
@@ -49,9 +51,9 @@ O separador Definições gere um runner AnsibleForms a partir do controlador, se
 
 | Definição | Equivale a | O que faz |
 |---|---|---|
-| Máximo de tarefas em simultâneo | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Quantos playbooks corre ao mesmo tempo, `10` por predefinição; `0` significa sem limite |
-| Cache de ficheiros | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Quanto dos ficheiros de tarefas que o controlador lhe enviou guarda, em MB, `1024` por predefinição; `0` não guarda nada |
-| Tempo de espera ao parar | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Quanto tempo um [runner Node](../rte/run.html) que está a parar espera pelos seus playbooks em execução, `25` segundos por predefinição. O runner AnsibleForms não a usa: os contentores das suas tarefas continuam enquanto ele reinicia |
+| Máximo de tarefas em simultâneo | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Quantos playbooks corre ao mesmo tempo, `10` por predefinição e `10000` no máximo; `0` significa sem limite |
+| Cache de ficheiros | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Quanto dos ficheiros de tarefas que o controlador lhe enviou guarda, em MB, `1024` por predefinição e `1048576` no máximo; `0` não guarda nada |
+| Tempo de espera ao parar | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Quanto tempo um [runner Node](../rte/run.html) que está a parar espera pelos seus playbooks em execução, `25` segundos por predefinição e `86400` no máximo. O runner AnsibleForms não a usa: os contentores das suas tarefas continuam enquanto ele reinicia |
 | Ficheiros de tarefas | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **Transferência**: o controlador envia os ficheiros de uma tarefa com a tarefa. **Local**: corre a partir das suas próprias pastas montadas |
 
 **Que valor prevalece.** Um valor na página prevalece sobre a mesma variável definida no runner. Um campo deixado vazio usa a variável própria do runner, senão a predefinição. Por baixo de cada campo a página diz qual: **Substitui RTE_MAX_JOBS definida no runner (3).**, ou **Vazio: o runner usa a sua própria RTE_MAX_JOBS, 3.**; o texto de exemplo mostra o valor que um campo vazio representa.

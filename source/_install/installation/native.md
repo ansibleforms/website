@@ -55,7 +55,7 @@ Then, into the installation folder, with the bundle, Node.js and uv checked agai
 * **Python and Ansible** : uv, then with it the Python of the EE images and a virtual environment with Ansible and the libraries of the full EE image, then its Ansible collections (see [The EE images](../rte/images.html)). This takes a few minutes
 * **The starting files** : the forms, playbooks and settings of the [docker-compose project](https://github.com/ansibleforms/docker)'s `data` folder, as a new Docker Compose install gets them. A runner keeps only its Ansible configuration, ssh and git settings
 
-For a controller it then makes the `AnsibleForms` schema in MariaDB, and a database user named after the instance with all rights on that schema and none elsewhere, signing in from this server only.
+For a controller it then makes the `AnsibleForms` schema in MariaDB, and a database user named after the instance with all rights on that schema and none elsewhere, signing in from this server only. MariaDB's root gets no password from the installer, which signs in as root through MariaDB's socket: on a server whose MariaDB asks root for a password, the installation stops there.
 
 ---
 
@@ -123,7 +123,7 @@ Native services in the installer's layout with no `installer.json` beside them, 
 
 ## Uninstall
 
-`sudo /usr/local/bin/ansibleforms-installer uninstall` stops and removes the services. It keeps the folder and the database, unless you choose to delete the data (or pass `--purge`), and type the instance's name to confirm. Then it also drops the database and its user (a controller), deletes the folder and removes the system user. The packages stay installed, MariaDB among them: other software may use them.
+`sudo /usr/local/bin/ansibleforms-installer uninstall` stops and removes the services. It keeps the folder and the database, unless you choose to delete the data (or pass `--purge`), and type the instance's name to confirm; with `--purge --yes` it asks nothing. Then it also drops the database and its user (a controller), deletes the folder and removes the system user. The packages stay installed, MariaDB among them: other software may use them.
 
 ---
 
@@ -135,6 +135,6 @@ Native services in the installer's layout with no `installer.json` beside them, 
 sudo /usr/local/bin/ansibleforms-installer install --mode native --bundle /tmp/ansibleforms-7.12.0-linux-amd64.tar.gz
 ```
 
-`upgrade` takes `--bundle` too.
+`upgrade` takes `--bundle` too. The installer does not check the checksum of a file given with `--bundle`: check it yourself against the one published with the release.
 
 `--source` does the same for the starting files, from a local copy of the [ansibleforms/docker](https://github.com/ansibleforms/docker) repository. Node.js, Python with its packages and the Ansible collections are still downloaded during the install.

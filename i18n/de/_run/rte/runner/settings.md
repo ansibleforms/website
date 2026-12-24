@@ -3,7 +3,7 @@ layout: default
 title: "Einstellungen"
 parent: "AnsibleForms-Runner"
 nav_order: 2
-translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
+translated_from: 87210c374add844c2550d3474bb1d9a0bda82437
 ---
 
 # Die Einstellungen des Runners
@@ -50,7 +50,7 @@ Diese legen fest, wo und wie seine Jobs laufen.
 | `RTE_DRAIN_SECONDS` | Standardmäßig `25`. Angenommen, weil die Runner-Seite ihn setzt, und ungenutzt: Der Container eines Jobs läuft über einen Neustart weiter |
 | `RTE_IMAGE` | Das Image, das der Container jedes Jobs ausführt, mit Python und ansible-core darin (Standard `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` oder `kubernetes`: was die Container der Jobs ausführt (Standard `kubernetes` in einem Pod, sonst `docker`) |
-| `RTE_ENGINE_SOCKET` | Der Socket der Engine (Standard `DOCKER_HOST` oder `CONTAINER_HOST`, sonst `/var/run/docker.sock` oder `/run/podman/podman.sock`) |
+| `RTE_ENGINE_SOCKET` | Der Unix-Socket der Engine (Standard `DOCKER_HOST` oder `CONTAINER_HOST`, wenn es eine `unix://`-Adresse ist, jede andere wird ignoriert, sonst `/var/run/docker.sock` oder `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | Die Images, die ein Job nennen darf, Muster durch Kommas getrennt, `*` für beliebigen Text (leer: jedes, das der Controller sendet; siehe [Ein Image pro Job](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Ordner oder Dateien, die der Container jedes Jobs erhält, `source:container[:ro\|rw]` durch Kommas getrennt, schreibgeschützt außer mit `rw`. Die Quelle ist der Pfad des Runners: siehe [Host-Ordner in den Jobs](docker.html#host-folders-in-the-jobs) und auf Kubernetes [Die Volumes des Runners in den Jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PROCESS_MAX_BUFFER` | Wie viel Ausgabe eines Jobs er höchstens pro Stream sendet, in Bytes, standardmäßig `52428800` (50 MB) |
@@ -58,7 +58,7 @@ Diese legen fest, wo und wie seine Jobs laufen.
 | `PYTHONPATH` | Auf dem Runner gesetzt, erreicht es auch jeden Job: für Python-Bibliotheken, die mit `RTE_JOB_MOUNTS` eingehängt sind |
 | `TZ` | Die Zeitzone, die auch jeden Job erreicht |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` und `RTE_DRAIN_SECONDS` lassen sich auch auf der Runner-Seite im Tab Einstellungen setzen, wie beim Node-Runner: Ein Wert dort hat Vorrang vor der Variable (siehe [Der Tab Einstellungen](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` und `RTE_DRAIN_SECONDS` lassen sich auch auf der Runner-Seite im Tab Einstellungen setzen, wie beim Node-Runner: Ein Wert dort hat Vorrang vor der Variable (siehe [Der Tab Einstellungen](../../runners/runner-page.html#the-settings-tab)). Eine Variable außerhalb [ihrer Grenzen](../../runners/runner-page.html#the-settings-tab), oder die keine ganze Zahl ist, wird nicht verwendet: Es gilt der Standard, mit einer Warnung im Protokoll.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "In Git"
 parent: "Haftungsausschluss"
 nav_order: 4
-translated_from: 4e2fe204af1656830a6e4334185ea5497beedb22
+translated_from: 8e9960b1f3abd3b45a3576a3ef1ca7db07a10c89
 ---
 
 # In Git
@@ -52,7 +52,7 @@ Eine Version wird über ihre Nummer gefunden, ändern Sie also nie die Nummer ei
 | Feld | Bedeutung |
 |---|---|
 | `version` | Ihre Nummer, ab 1. Erforderlich |
-| `title`, `text`, `checkbox_label` | Was der Dialog zeigt |
+| `title`, `text`, `checkbox_label` | Was der Dialog zeigt: einen Titel und eine Beschriftung mit höchstens 200 Zeichen, einen Text mit höchstens 20000 |
 | `enabled` | Ob Benutzer diese akzeptieren; höchstens eine Version |
 | `ask_again` | Bei geändertem Titel, Text oder geänderter Beschriftung fragt `true` alle erneut, die sie akzeptiert haben |
 

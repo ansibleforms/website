@@ -40,6 +40,10 @@ The main dashboard displays all available forms organized by category.
 
 ![Dashboard](../assets/screenshots/dashboard.jpg)
 
+The magnifying glass in the header, `/` or `Ctrl+K` (`Cmd+K` on a Mac) opens a search over the forms and pages you may open: the arrow keys move through the results and `Enter` opens one.
+
+After an upgrade, a tab that was already open shows *A newer version of AnsibleForms is available.* under the header. **Reload** loads the new version; nothing reloads by itself, so save what you typed in a form first.
+
 ---
 
 ## A Form

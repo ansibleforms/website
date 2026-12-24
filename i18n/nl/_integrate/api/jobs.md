@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST API"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # Jobs
@@ -158,7 +158,7 @@ Deze endpoints lezen meer van één job:
 | `GET /api/v2/job/{id}/events` | De gestructureerde events van een playbookjob (vanaf 7.3.0, voor een playbook op een AnsibleForms-runner van 7.3.0 of later): elke play, taak, hostresultaat en de recap, met hun `order`, `type`, `play`, `task`, `host`, `duration` en `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Een van die events met zijn volledige `result`, zoals het venster **Resultaat van de taak** het toont; `400` als `order` geen geheel getal is, `404` als de job zo'n event niet heeft |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Eén knooppunt van een workflowjob: `{ "node", "job", "extravars", "artifacts" }`, waarbij `job` het ID is van de eigen job van de node, of `null` als de node niet is uitgevoerd. |
-| `GET /api/v2/job/{id}/votes` | Vanaf 7.12.0 de stemmen over de goedkeuringen van de job, de oudste eerst: `user`, `user_type`, `vote` (`approve` of `reject`), `comment`, `created_at` en de `title` van de goedkeuring |
+| `GET /api/v2/job/{id}/votes` | Vanaf 7.12.0 de stemmen over de goedkeuringen van de job, de oudste eerst: `user`, `user_type`, `vote` (`approve` of `reject`), `comment`, `created_at`, de `title` van de goedkeuring en `round` (een id dat de stemmen van één goedkeuring delen). Een stem van een [gedelegeerde](../profile/approvals/delegating.html) heeft ook `on_behalf_of`, de gebruiker voor wie hij telt, en `on_behalf_via`, de groep of rol waarlangs hij kwam |
 | `GET /api/v2/job/{id}/relaunch-options` | Vanaf 7.7.0, wat een herstart naast de volledige kan zijn: `{ "failedHosts", "fromFailedNode" }` (zie hieronder); `403` voor een gebruiker die de job niet mag herstarten |
 
 ---

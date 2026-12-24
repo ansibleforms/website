@@ -3,7 +3,7 @@ layout: default
 title: "原生安装"
 parent: "安装"
 nav_order: 5
-translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
+translated_from: b554835a379735fc9ee02ecd03c6dc18f8b250b8
 ---
 
 # 原生安装
@@ -56,7 +56,7 @@ translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 * **Python 和 Ansible**：先安装 uv，再用它安装 EE 镜像所用的 Python，以及一个包含 Ansible 和full EE 镜像所含库的虚拟环境，然后安装其 Ansible 集合（参见 [EE 镜像](../rte/images.html)）。这需要几分钟
 * **初始文件**：[docker-compose 项目](https://github.com/ansibleforms/docker) 的 `data` 文件夹中的表单、playbook 和设置，与全新的 Docker Compose 安装得到的相同。运行器只保留其 Ansible 配置、ssh 和 git 设置
 
-对于控制器，它随后会在 MariaDB 中创建 `AnsibleForms` schema，以及一个以实例命名的数据库用户，该用户对该 schema 拥有全部权限，对其他内容没有任何权限，并且只能从此服务器登录。
+对于控制器，它随后会在 MariaDB 中创建 `AnsibleForms` schema，以及一个以实例命名的数据库用户，该用户对该 schema 拥有全部权限，对其他内容没有任何权限，并且只能从此服务器登录。安装程序不会为 MariaDB 的 root 设置密码，而是通过 MariaDB 的套接字以 root 身份登录：如果服务器上的 MariaDB 要求 root 输入密码，安装会在此处停止。
 
 ---
 
@@ -124,7 +124,7 @@ sudo journalctl -u ansibleforms-rte -f
 
 ## 卸载
 
-`sudo /usr/local/bin/ansibleforms-installer uninstall` 会停止并删除服务。它会保留文件夹和数据库，除非您选择删除数据（或传入 `--purge`）并输入实例名称进行确认。这种情况下，它还会删除数据库及其用户（控制器）、删除文件夹并移除系统用户。软件包仍保持安装状态，包括 MariaDB：其他软件可能在使用它们。
+`sudo /usr/local/bin/ansibleforms-installer uninstall` 会停止并删除服务。它会保留文件夹和数据库，除非您选择删除数据（或传入 `--purge`）并输入实例名称进行确认；使用 `--purge --yes` 时不会询问任何内容。这种情况下，它还会删除数据库及其用户（控制器）、删除文件夹并移除系统用户。软件包仍保持安装状态，包括 MariaDB：其他软件可能在使用它们。
 
 ---
 
@@ -136,6 +136,6 @@ sudo journalctl -u ansibleforms-rte -f
 sudo /usr/local/bin/ansibleforms-installer install --mode native --bundle /tmp/ansibleforms-7.12.0-linux-amd64.tar.gz
 ```
 
-`upgrade` 也接受 `--bundle`。
+`upgrade` 也接受 `--bundle`。安装程序不会检查用 `--bundle` 给出的文件的校验和：请自行与随版本发布的校验和核对。
 
 `--source` 对初始文件起同样的作用，使用 [ansibleforms/docker](https://github.com/ansibleforms/docker) 仓库的本地副本。Node.js、Python 及其软件包以及 Ansible 集合仍会在安装过程中下载。

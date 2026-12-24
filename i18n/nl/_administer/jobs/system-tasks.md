@@ -3,7 +3,7 @@ layout: default
 title: "Systeemtaken"
 parent: "Onderhoud"
 nav_order: 1
-translated_from: 199e9a424d3c2e36a8b791569f760827389b178b
+translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
 ---
 
 # Systeemtaken
@@ -176,6 +176,7 @@ Vóór 7.8.0 werd de config seed elke [`CONFIG_SEED_RELOAD_SECONDS`](../customiz
 |---|---|
 | `60` | `* * * * *`, elke minuut |
 | Een veelvoud van 60 tot `3600` | Om de zoveel minuten, zoals `*/5 * * * *` voor `300` (`3600` wordt `0 * * * *`) |
+| `7200` tot `86400`, een aantal uren waardoor een dag deelbaar is | Om de zoveel uur, zoals `0 */6 * * *` voor `21600` (`86400` wordt `0 0 * * *`) |
 | Een getal onder 60 waarop 60 deelbaar is | Om de zoveel seconden |
 | `0` | Het herladen staat uit |
 | Elk ander getal | Het dichtstbijzijnde hiervan, wat het log vermeldt |

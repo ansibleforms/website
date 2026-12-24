@@ -2,7 +2,7 @@
 layout: default
 title: "Stato"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Stato
@@ -43,6 +43,8 @@ Ogni controllo è verde (sano), ambra (richiede attenzione) o rosso (un problema
 | Archiviazione job | La dimensione delle tabelle dei job, ambra oltre 1 GB quando non è impostata nessuna conservazione dei job |
 | Cartelle scrivibili | Ogni cartella configurata è scrivibile |
 | Spazio su disco | Il disco che contiene i backup, ambra dall'85% di uso e rosso dal 95% |
+
+Dalla 7.13.0 un repository, un archivio di segreti o un runner disattivato non viene controllato: lo indicano i dettagli della sua riga.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: "Lancer un formulaire"
 nav_order: 1
-translated_from: 8ac01d69e3b63d003648a43c5649ccd27bab632a
+translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
 ---
 
 # Lancer un formulaire
@@ -46,6 +46,9 @@ Ouvrez le formulaire et remplissez ses champs. Un champ peut dépendre d'un autr
 - **Rechercher**, au-dessus des champs, met en évidence les champs dont le nom contient le texte que vous saisissez ; **Entrée** passe au suivant.
 - **Charger depuis le stockage**, au-dessus des champs quand votre rôle l'a, remplit le formulaire avec des valeurs que vous avez [enregistrées](jobs/stored-jobs.html) auparavant.
 - **Afficher les variables supplémentaires**, quand votre rôle l'a, donne un aperçu de ce que recevra le job.
+- **Un lien avec des valeurs** : `/form/<name>?field=value` ouvre le formulaire avec ce champ rempli, à la place de sa valeur par défaut. Joignez-en plusieurs avec `&`, et répétez un champ qui accepte plusieurs valeurs : `?env=dev&env=test`.
+- **Le panneau des avertissements** : un triangle orange au-dessus des champs indique que le formulaire a un problème, comme une requête qui échoue ou une référence à un champ inconnu ; cliquez dessus pour les lire.
+- **Les boutons de débogage**, avec l'[option de rôle](repositories/role-options.html) `showDebugButtons` : la loupe au-dessus des champs affiche les champs masqués, celle à côté d'un champ son expression, et l'œil sa valeur brute.
 
 ---
 

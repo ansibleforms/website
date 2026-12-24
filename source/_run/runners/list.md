@@ -46,7 +46,7 @@ From 7.3.0 the runners waiting for approval are not in the list but in a notice 
 | Test connection | Checks that it answers and accepts its credential, see [Test connection](runner-page.html#test-connection) |
 | Enable, Disable | Turns it on or off, whichever it is not |
 | Change credentials | Opens the Credentials tab of its page |
-| Delete | Removes it |
+| Delete | Removes it. Its credential stays, under **Connections > Credentials** |
 
 ---
 
@@ -80,6 +80,8 @@ An outbound runner stays connected while it waits, but gets no job. The controll
 An inbound runner with an `https://` `RTE_URL` also sends its certificate when it asks to join, and the controller pins it: from then on the controller dials that runner only when it presents the same certificate, so a self-signed one works without a CA (see [Inbound](../rte/modes.html#inbound)).
 
 At most 20 runners wait for approval at once: more are refused until some are approved or rejected. A request nobody handles within 24 hours is removed by the worker, with its credential.
+
+The refused connections of a runner or a builder are limited to [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) a minute from one address (120 by default): above it, the controller answers `429`.
 
 A runner named after one the controller knows already, but with another token, is refused and does not ask to join. Give it that runner's token, or delete the runner so that it asks to join. A [join token](#join-tokens) helps only while that runner still waits for approval.
 

@@ -3,7 +3,7 @@ layout: default
 title: "A página de credenciais"
 parent: "Credenciais"
 nav_order: 2
-translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
+translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 ---
 
 # A página de credenciais
@@ -29,8 +29,8 @@ O passo **Acesso** contém todos os campos do tipo, incluindo o endereço; não 
 
 | Tipos | Campos do passo Acesso |
 |---|---|
-| Todos os tipos exceto CyberArk e Chave de assinatura | A palavra-passe, ou o que a substitui: a **Palavra-passe** do LDAP (a sua palavra-passe de bind), o **Client secret** do Entra ID e do Open ID, o **Token** do HashiCorp Vault e do AnsibleForms, o **Token de API** do Semaphore, do Rundeck e do Jenkins, o **Token** ou a **Palavra-passe** de AWX, AAP, Ascender e Git, a **Palavra-passe ou token** de um registo de contentores. Nenhuma para uma chave privada SSH ou um relay SMTP; opcional com um certificado Entra ID |
-| Todos os tipos exceto HashiCorp Vault, AnsibleForms, Semaphore, Rundeck e Chave de assinatura | O utilizador: o AppID do CyberArk, o bind DN do LDAP, o client ID do Entra ID e do Open ID; obrigatório para um registo de contentores. Nenhum com **Token** (AWX, AAP, Ascender, Git) ou **Sem autenticação** (SMTP) |
+| Todos os tipos exceto CyberArk e Chave de assinatura | A palavra-passe, ou o que a substitui: a **Palavra-passe do utilizador de ligação** do LDAP, o **Client secret** do Entra ID e do Open ID, o **Token** do HashiCorp Vault, do AnsibleForms e do Coletor de rastreios, o **Token de API** do Semaphore, do Rundeck e do Jenkins, o **Token** ou a **Palavra-passe** de AWX, AAP, Ascender e Git, a **Palavra-passe ou token** de um registo de contentores. Nenhuma para uma chave privada SSH ou um relay SMTP; opcional com um certificado Entra ID |
+| Todos os tipos exceto HashiCorp Vault, AnsibleForms, Semaphore, Rundeck e Chave de assinatura | O utilizador: o AppID do CyberArk, o bind DN do LDAP, o client ID do Entra ID e do Open ID; obrigatório para um registo de contentores, opcional para um coletor de rastreios. Nenhum com **Token** (AWX, AAP, Ascender, Git) ou **Sem autenticação** (SMTP) |
 | SSH, Base de dados | **Host** e **Porta**; para uma base de dados também o seu **Motor** e a **Base de dados** |
 | SSH | A partir da 7.6.0, **Iniciar sessão com**: **Palavra-passe**, ou **Chave privada** com a **Chave privada** e a sua **Frase-passe** opcional |
 | AWX, AAP, Ascender, Git | A partir da 7.6.0, **Iniciar sessão com**: **Token** (sem utilizador) ou **Palavra-passe** (um utilizador e a sua palavra-passe) |
@@ -41,9 +41,10 @@ O passo **Acesso** contém todos os campos do tipo, incluindo o endereço; não 
 | Open ID | **Emissor** (obrigatório) e **URI de redirecionamento** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Servidor**, o endereço em que inicia sessão, obrigatório, com **Ignorar a verificação do certificado** e o **CA bundle** |
 | CyberArk | **Certificado de cliente** e **Chave de cliente** |
+| Coletor de rastreios | **Cabeçalho do token**, o cabeçalho que leva o token, `Authorization` quando está vazio |
 | Chave de assinatura | A **Chave privada** cosign (obrigatória) e a sua palavra-passe, a **Frase-passe** |
 
-Com **Apontar para uma chave**, o utilizador e a palavra-passe não são pedidos: o cofre dá-os. O passo **Acesso** mantém então só os campos de endereço do tipo (SSH, base de dados, servidores de correio e de diretório, o endereço de um servidor, o host e a porta opcionais de Utilizador e palavra-passe e de API a partir da 7.6.0), e um acesso Git ou de Registo de contentores não tem passo **Acesso**: é guardado a partir do passo **Armazenamento**.
+Com **Apontar para uma chave**, o utilizador e a palavra-passe não são pedidos: o cofre dá-os. O passo **Acesso** mantém então só os campos de endereço do tipo (SSH, base de dados, servidores de correio e de diretório, o endereço de um servidor, o host e a porta opcionais de Utilizador e palavra-passe e de API a partir da 7.6.0, o utilizador e o cabeçalho do token de um coletor de rastreios), e um acesso Git ou de Registo de contentores não tem passo **Acesso**: é guardado a partir do passo **Armazenamento**.
 
 Com **Escrever numa chave** (desde 7.6.0), o passo **Acesso** pede o utilizador e a palavra-passe, oferecendo só as escolhas de início de sessão com palavra-passe (consulte [Como uma credencial inicia sessão](types.html#how-a-credential-signs-in)), e **Guardar** escreve-os no cofre na **Referência**; o AnsibleForms guarda apenas o cofre e a referência. Só são oferecidos os cofres que permitem escrita, e **Adicionar cofre de segredos** cria um com a escrita já ligada. Uma chave que já tem um segredo só é substituída se **Substituir um segredo que já lá esteja** estiver marcado, consulte [Escrever credenciais](../secret-stores/#writing-credentials).
 

@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # Formulieren en jobs
@@ -40,6 +40,10 @@ De aanmeldpagina, met ondersteuning voor lokale authenticatie, LDAP, Entra ID en
 Het hoofddashboard toont alle beschikbare formulieren, geordend per categorie.
 
 ![Dashboard](../assets/screenshots/dashboard.jpg)
+
+Het vergrootglas in de kopbalk, `/` of `Ctrl+K` (`Cmd+K` op een Mac) opent een zoekvenster over de formulieren en pagina's die je mag openen: met de pijltjestoetsen loop je door de resultaten en `Enter` opent er een.
+
+Na een upgrade toont een tabblad dat al open was *Er is een nieuwere versie van AnsibleForms beschikbaar.* onder de kopbalk. **Herladen** laadt de nieuwe versie; niets herlaadt vanzelf, dus sla eerst op wat je in een formulier hebt getypt.
 
 ---
 

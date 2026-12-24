@@ -3,7 +3,7 @@ layout: default
 title: "Tarefas"
 parent: "API REST"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # Tarefas
@@ -158,7 +158,7 @@ Estes endpoints leem mais informação de uma tarefa:
 | `GET /api/v2/job/{id}/events` | Os eventos estruturados de uma tarefa de playbook (a partir da 7.3.0, para um playbook num runner AnsibleForms da 7.3.0 ou posterior): cada play, tarefa, resultado por host e o recap, com o seu `order`, `type`, `play`, `task`, `host`, `duration` e `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Um desses eventos com o seu `result` completo, tal como a janela **Resultado da tarefa** o mostra; `400` quando `order` não é um número inteiro, `404` quando a tarefa não tem esse evento |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Um nó de uma tarefa de workflow: `{ "node", "job", "extravars", "artifacts" }`, em que `job` é o ID da tarefa própria do nó, ou `null` quando o nó não foi executado. |
-| `GET /api/v2/job/{id}/votes` | A partir da 7.12.0, os votos nas aprovações da tarefa, do mais antigo ao mais recente: `user`, `user_type`, `vote` (`approve` ou `reject`), `comment`, `created_at` e o `title` da aprovação |
+| `GET /api/v2/job/{id}/votes` | A partir da 7.12.0, os votos nas aprovações da tarefa, do mais antigo ao mais recente: `user`, `user_type`, `vote` (`approve` ou `reject`), `comment`, `created_at`, o `title` da aprovação e `round` (um id que os votos de uma mesma aprovação partilham). Um voto de um [delegado](../profile/approvals/delegating.html) tem também `on_behalf_of`, o utilizador por quem conta, e `on_behalf_via`, o grupo ou a função através de que chegou |
 | `GET /api/v2/job/{id}/relaunch-options` | A partir da 7.7.0, o que um relançamento pode ser além do completo: `{ "failedHosts", "fromFailedNode" }` (ver abaixo); `403` para um utilizador que não pode relançar a tarefa |
 
 ---

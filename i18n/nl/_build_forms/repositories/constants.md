@@ -5,7 +5,7 @@ parent: "Formulierbestanden"
 nav_order: 3
 redirect_from:
   - /config/constants.html
-translated_from: 555d7384632ae126f9b65af03feadf590834a207
+translated_from: 8fd8db19654800dd11e73ed66ca364f927b2d479
 ---
 
 # Constanten
@@ -63,9 +63,9 @@ Elk formulier kent elke constante, genoemd zoals een veld wordt genoemd, in een 
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Een placeholder reikt in een constante zoals in een expressieveld: `$(VCENTER)` geeft de hele map, `$(VCENTER.fqdn)` een van haar waarden, `$(DATACENTERS[0])` het eerste item van een lijst. Een waarde uit de `varsFiles` van het formulier wordt op dezelfde manier genoemd, dus houd hun namen gescheiden van die van de constanten.
+Een placeholder reikt in een constante zoals in een expressieveld: `$(VCENTER)` geeft de hele map (als hele expressie alleen met `runLocal: true`), `$(VCENTER.fqdn)` een van haar waarden, `$(DATACENTERS[0])` het eerste item van een lijst. Een waarde uit de `varsFiles` van het formulier wordt op dezelfde manier genoemd, dus houd hun namen gescheiden van die van de constanten.
 
-Een constante is op zichzelf geen extravar: het playbook krijgt de velden van het formulier, niet zijn constanten. Om er een door te geven, geef je haar aan een veld, zoals het `local_out`-veld `vcenter` hierboven doet (zie [Lokale expressies](../expressions/local.html)). Een herstart en een opgeslagen job bewaren nooit een constante, en lezen die van het moment.
+Een constante is op zichzelf geen extravar: het playbook krijgt de velden van het formulier, niet zijn constanten. Om er een door te geven, geef je haar aan een veld, zoals het `local_out`-veld `vcenter` hierboven doet (zie [Lokale expressies](../expressions/local.html)). Een opgeslagen job bewaart nooit een constante, en leest die van het moment. Dat doet ook een herstart met wijzigingen, of onder launch-validatie `enforce`; elke andere herstart [zoals hij draaide](../launch-validation/relaunching.html#two-kinds-of-relaunch) stuurt de waarden van de eerste run opnieuw.
 
 ---
 
@@ -75,7 +75,7 @@ De sectie **Constanten** van de Designer bewerkt de constanten, met de [rolinste
 
 | Tabblad | Wat het toont |
 |---|---|
-| **Visueel** | De constanten als overzicht: **Constante toevoegen**, **Subsleutel toevoegen**, een sleutel onder de sleutel erboven zetten of onder haar sleutel uit halen |
+| **Visueel** | De constanten als overzicht: **Constante toevoegen**, een sleutel omhoog of omlaag verplaatsen, onder de sleutel erboven zetten of onder haar sleutel uit halen. **Subsleutel toevoegen** staat in **Constanten bewerken** op de werkbalk |
 | **YAML** | Het bestand zoals het is, met behoud van de commentaren, met alleen `controller_constants:` als bovenste sleutel |
 | **Voorbeeld** | Elke constante met haar verwijzing, `$(NAME)`, om te kopiëren, en de formulieren die haar gebruiken |
 

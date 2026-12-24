@@ -5,7 +5,7 @@ parent: "Fichiers de formulaire"
 nav_order: 2
 redirect_from:
   - /config/categories.html
-translated_from: ab00cb8b8f20b8a31cd130d0f799cac6ac4ffbb7
+translated_from: 1ea44155dfbcdd77140eee2d306637d7d176af53
 ---
 
 # Catégories
@@ -84,7 +84,7 @@ La section **Catégories** du concepteur modifie les catégories, avec l'[option
 
 | Onglet | Ce qu'il montre |
 |---|---|
-| **Visuel** | Les catégories sous forme de tableau : **Ajouter une catégorie**, **Ajouter une sous-catégorie**, monter ou descendre, imbriquer sous la catégorie du dessus ou sortir de son parent |
+| **Visuel** | Les catégories sous forme de tableau : **Ajouter une catégorie**, monter ou descendre, imbriquer sous la catégorie du dessus ou sortir de son parent. **Ajouter une sous-catégorie** se trouve dans **Modifier les catégories** de la barre d'outils |
 | **YAML** | Le fichier tel qu'il est, ses commentaires gardés, avec sa seule clé de premier niveau `controller_categories:` |
 | **Aperçu** | Le menu de la page Formulaires, construit à partir d'elles |
 

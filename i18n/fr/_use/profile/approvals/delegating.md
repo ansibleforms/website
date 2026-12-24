@@ -3,7 +3,7 @@ layout: default
 title: "Déléguer vos approbations"
 parent: "Approbations"
 nav_order: 2
-translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
+translated_from: d0d7990c4217b9e8c59d9414565dba717b41ff6a
 ---
 
 # Déléguer vos approbations
@@ -35,7 +35,7 @@ Du premier au dernier jour, tous deux inclus, dans le fuseau horaire de l'app (*
 - Vous comptez une fois dans le quorum de l'étape, quel que soit celui qui vote pour vous.
 - Les votes du job disent qui a voté et pour qui : `approved by john, for ldap/maria`.
 - Par un groupe ou un rôle, ils disent aussi lequel : `approved by john (ldap/DBAs), for ldap/maria`.
-- Votre délégué ne vote jamais pour vous sur un job que vous avez lancé vous-même, sauf si l'approbation définit `allowSelf`.
+- Votre délégué n'approuve jamais pour vous un job que vous avez lancé vous-même, sauf si l'approbation définit `allowSelf`, mais peut le rejeter.
 - Votre délégué ne peut pas transmettre ce que vous lui avez délégué, et une délégation est sans effet tant que l'un de vous deux est bloqué.
 - La cloche et **Jobs > En attente d'approbation** montrent à votre délégué les jobs qui vous attendent. Un message ne va toujours qu'aux adresses et aux canaux que nomme le formulaire : prévenez donc votre délégué, ou utilisez un canal partagé.
 - Votre délégué peut aussi voter depuis Slack : le vote y compte pour vous comme dans l'application.
@@ -70,3 +70,4 @@ Puis **Début** et **Fin**, le premier et le dernier jour, et un **Commentaire**
 - **Supprimer la délégation**, dans le menu d'une ligne, en termine une.
 - Une délégation conservée dans un dépôt ou dans le seed de configuration affiche un cadenas à la place et se modifie là.
 - Une délégation terminée n'est plus listée.
+- Avec l'[option de rôle](../../repositories/role-options.html) `allowApprovalDelegation` désactivée, vous ne pouvez pas déléguer, et les délégations que vous avez déjà faites ne comptent plus.

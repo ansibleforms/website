@@ -108,6 +108,10 @@ Without a credential row, a database secret needs at least a `db_type` and a hos
 
 Without `db_type`, the secret is a plain credential (user, password and any other keys), and a query on it assumes `mysql`.
 
+### Who may read one inline
+
+A user none of whose [roles](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) lists `secretStores` or `credentials` may read every store. `secretStores` limits it to the stores named. When the roles list `credentials` but no `secretStores`, the whole reference, such as `vault:secret/myapp/prod`, has to match one of the `credentials` expressions.
+
 ### Key names
 
 A secret is mapped to a credential with these aliases. Other keys are passed through.

@@ -3,7 +3,7 @@ layout: default
 title: "設定"
 parent: "AnsibleForms ビルダー"
 nav_order: 5
-translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
+translated_from: 892ba19db2e160deaaf7f0c6f017df9a380b299a
 ---
 
 # 設定
@@ -37,7 +37,7 @@ translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
 | `BUILDKIT_SNAPSHOTTER` | rootless の Podman のみ：buildkitd のスナップショッター（ `overlayfs` ）、 `native` または `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | スプール、ビルドのファイル、BuildKit のキャッシュ（ `/home/node/work` ） |
 | `BUILDER_MAX_JOBS` | 同時に実行するビルドの数（1）。ページの **最大同時ビルド数** を変更しない間に使われます |
-| `HTTPS_PROXY` 、 `NO_PROXY` | コントローラーへの接続に使うプロキシ |
+| `HTTPS_PROXY` 、 `NO_PROXY` | コントローラーへの接続に使うプロキシ。ビルドのステップ（ `apt-get` 、 `pip` 、 `ansible-galaxy` ）には渡されないので、それらには外部への独自の経路が必要です |
 | `PORT` | `/live` と `/ready` （8000） |
 | `LISTEN_HOST` | `/live` と `/ready` が待ち受けるアドレス（すべて。 `0.0.0.0` ） |
 | `LOG_LEVEL` | `debug` 、 `info` 、 `notice` （既定）、 `warning` または `error` |

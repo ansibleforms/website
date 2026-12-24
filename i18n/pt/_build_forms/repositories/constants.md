@@ -5,7 +5,7 @@ parent: "Ficheiros de formulário"
 nav_order: 3
 redirect_from:
   - /config/constants.html
-translated_from: 555d7384632ae126f9b65af03feadf590834a207
+translated_from: 8fd8db19654800dd11e73ed66ca364f927b2d479
 ---
 
 # Constantes
@@ -63,9 +63,9 @@ Todos os formulários têm todas as constantes, indicadas como se indica um camp
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Um marcador entra numa constante como entra num campo expression: `$(VCENTER)` dá o mapa inteiro, `$(VCENTER.fqdn)` um dos seus valores, `$(DATACENTERS[0])` o primeiro de uma lista. Um valor dos `varsFiles` do formulário é indicado da mesma forma, por isso mantenha os seus nomes distintos dos das constantes.
+Um marcador entra numa constante como entra num campo expression: `$(VCENTER)` dá o mapa inteiro (como expressão completa, só com `runLocal: true`), `$(VCENTER.fqdn)` um dos seus valores, `$(DATACENTERS[0])` o primeiro de uma lista. Um valor dos `varsFiles` do formulário é indicado da mesma forma, por isso mantenha os seus nomes distintos dos das constantes.
 
-Uma constante não é por si só um extravar: o playbook recebe os campos do formulário, não as suas constantes. Para passar uma, dê-a a um campo, como faz o campo `local_out` `vcenter` acima (consulte [Expressões locais](../expressions/local.html)). Um relançamento e uma tarefa guardada nunca mantêm uma constante, e leem a do momento.
+Uma constante não é por si só um extravar: o playbook recebe os campos do formulário, não as suas constantes. Para passar uma, dê-a a um campo, como faz o campo `local_out` `vcenter` acima (consulte [Expressões locais](../expressions/local.html)). Uma tarefa guardada nunca mantém uma constante, e lê a do momento. O mesmo faz um relançamento com alterações, ou com a validação no lançamento em `enforce`; qualquer outro relançamento [tal como foi executado](../launch-validation/relaunching.html#two-kinds-of-relaunch) volta a enviar os valores da primeira execução.
 
 ---
 
@@ -75,7 +75,7 @@ A secção **Constantes** do Designer edita as constantes, com a [opção de fun
 
 | Separador | O que mostra |
 |---|---|
-| **Visual** | As constantes como estrutura em árvore: **Adicionar constante**, **Adicionar subchave**, uma chave posta sob a chave de cima ou tirada da sua chave |
+| **Visual** | As constantes como estrutura em árvore: **Adicionar constante**, uma chave movida para cima ou para baixo, posta sob a chave de cima ou tirada da sua chave. **Adicionar subchave** está em **Editar constantes**, na barra de ferramentas |
 | **YAML** | O ficheiro tal como está, com os seus comentários, com apenas a chave de topo `controller_constants:` |
 | **Pré-visualização** | Cada constante com a sua referência, `$(NAME)`, para copiar, e os formulários que a usam |
 

@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "AnsibleForms ランナー"
 nav_order: 4
-translated_from: 3297128585176583c8de3cdf04a2303885b0417e
+translated_from: eed6de61a717994d9a5df52611a8c2d63deb5537
 ---
 
 # Kubernetes 上のランナー
@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-クレーム `af-runner` は自分で作成します。ボリュームにはスプールとファイルのキャッシュが入るので、再起動したランナーは中断した所から読み続けます。ランナーはジョブの Pod を自分のホスト名で見つけます。 `hostname` を設定しなければ、ホスト名は Pod の名前です。その場合、置き換えられた Pod はジョブの Pod を見つけられず、そのジョブは abandoned で終わります。チャートは `hostname` を設定しないので、チャートでジョブの Pod を見つけられるのは、同じ Pod の中で再起動したコンテナーだけです。
+クレーム `af-runner` は自分で作成します。ボリュームにはスプールとファイルのキャッシュが入るので、再起動したランナーは中断した所から読み続けます。ランナーはジョブの Pod を自分のホスト名で見つけます。 `hostname` を設定しなければ、ホスト名は Pod の名前です。その場合、置き換えられた Pod はジョブの Pod を見つけられず、そのジョブは abandoned で終わるか、 [チェックポイント](../../jobs/pausing.html#resuming-after-a-runner-restart) があれば一時停止になります。チャートは `hostname` を設定しないので、チャートでジョブの Pod を見つけられるのは、同じ Pod の中で再起動したコンテナーだけです。
 
 プライベートなイメージには `RTE_IMAGE_PULL_SECRETS` を使います。ジョブのイメージプルシークレットの名前をカンマで区切ったものです。コントローラーがジョブとともに送る [レジストリ](../../registries.html) のログインは、Kubernetes では使われません。
 

@@ -3,7 +3,7 @@ layout: default
 title: "Champs d'un rôle"
 parent: "Rôles"
 nav_order: 3
-translated_from: 82c0140d333e5426a2644fe15d6fb04abe87c11a
+translated_from: 62bc4bd4c867ab38c3896cfb6f93887bc5e82293
 ---
 
 # Champs d'un rôle
@@ -36,8 +36,10 @@ Chaque entrée de `controller_roles:` a ces champs ; un rôle nomme au moins un 
 | `secretStores` | Les coffres de secrets que les utilisateurs du rôle peuvent lire en ligne, par nom (depuis la 7.0.0) |
 | `runners` | Les runners sur lesquels les jobs du rôle peuvent s'exécuter, par nom (depuis la 7.0.0) |
 
+Le rôle `default` n'accepte que `name`, `description` et `options`, sans l'option `admin` : un groupe, un utilisateur ou une limite y est refusé.
+
 ---
 
 ## Limites sur les identifiants, les coffres de secrets et les runners
 
-Un utilisateur dont aucun rôle ne liste `credentials` peut utiliser tous les identifiants. Dès que l'un de ses rôles les liste, il peut utiliser ce qu'autorise l'un des rôles qui les listent, et le rôle `admin` n'est jamais limité ; `__self__` est la base de données propre à AnsibleForms. Un lancement qui a besoin d'un identifiant que les rôles n'autorisent pas est refusé avant la création du job. `secretStores` et `runners` se combinent entre rôles de la même façon : `runners` limite le `runner` du formulaire, ou le runner par défaut quand il n'en nomme aucun.
+Un utilisateur dont aucun rôle ne liste `credentials` peut utiliser tous les identifiants. Dès que l'un de ses rôles les liste, il peut utiliser ce qu'autorise l'un des rôles qui les listent, et le rôle `admin` n'est jamais limité ; `__self__` est la base de données propre à AnsibleForms. Un lancement qui a besoin d'un identifiant que les rôles n'autorisent pas est refusé avant la création du job. Quand les rôles listent `credentials` mais aucun `secretStores`, un secret lu directement dans une expression doit lui aussi correspondre à `credentials`, avec sa référence entière, comme `vault:secret/myapp/.*`. `secretStores` et `runners` se combinent entre rôles de la même façon : `runners` limite le `runner` du formulaire, ou le runner par défaut quand il n'en nomme aucun.

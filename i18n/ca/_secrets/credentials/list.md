@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina de credencials"
 parent: "Credencials"
 nav_order: 2
-translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
+translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 ---
 
 # La pàgina de credencials
@@ -29,8 +29,8 @@ El pas **Accés** conté tots els camps del tipus, l'adreça inclosa; no hi ha c
 
 | Tipus | Camps del pas Accés |
 |---|---|
-| Tots els tipus excepte CyberArk i Clau de signatura | La contrasenya, o el que en fa les funcions: la **Contrasenya** de LDAP (la seva contrasenya de bind), el **Secret del client** d'Entra ID i Open ID, el **Token** d'HashiCorp Vault i d'AnsibleForms, el **Token d'API** de Semaphore, Rundeck i Jenkins, el **Token** o la **Contrasenya** d'AWX, AAP, Ascender i Git, la **Contrasenya o token** d'un registre de contenidors. Cap per a una clau privada SSH o un relay SMTP; opcional amb un certificat d'Entra ID |
-| Tots els tipus excepte HashiCorp Vault, AnsibleForms, Semaphore, Rundeck i Clau de signatura | L'usuari: l'AppID de CyberArk, el DN de bind de LDAP, l'ID de client d'Entra ID i Open ID; obligatori per a un registre de contenidors. Cap amb **Token** (AWX, AAP, Ascender, Git) o **Sense inici de sessió** (SMTP) |
+| Tots els tipus excepte CyberArk i Clau de signatura | La contrasenya, o el que en fa les funcions: la **Contrasenya de l'usuari d'enllaç** de LDAP, el **Secret del client** d'Entra ID i Open ID, el **Token** d'HashiCorp Vault, d'AnsibleForms i de Col·lector de traces, el **Token d'API** de Semaphore, Rundeck i Jenkins, el **Token** o la **Contrasenya** d'AWX, AAP, Ascender i Git, la **Contrasenya o token** d'un registre de contenidors. Cap per a una clau privada SSH o un relay SMTP; opcional amb un certificat d'Entra ID |
+| Tots els tipus excepte HashiCorp Vault, AnsibleForms, Semaphore, Rundeck i Clau de signatura | L'usuari: l'AppID de CyberArk, el DN de bind de LDAP, l'ID de client d'Entra ID i Open ID; obligatori per a un registre de contenidors, opcional per a un col·lector de traces. Cap amb **Token** (AWX, AAP, Ascender, Git) o **Sense inici de sessió** (SMTP) |
 | SSH, Base de dades | **Amfitrió** i **Port**; per a una base de dades també el seu **Motor** i la **Base de dades** |
 | SSH | Des de la 7.6.0 **Inicia la sessió amb**: **Contrasenya**, o **Clau privada** amb la **Clau privada** i la seva **Frase de pas** opcional |
 | AWX, AAP, Ascender, Git | Des de la 7.6.0 **Inicia la sessió amb**: **Token** (sense usuari) o **Contrasenya** (un usuari i la seva contrasenya) |
@@ -41,9 +41,10 @@ El pas **Accés** conté tots els camps del tipus, l'adreça inclosa; no hi ha c
 | Open ID | **Emissor** (obligatori) i **URI de redirecció** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Servidor**, l'adreça on inicia sessió, obligatori, amb **Omet la verificació del certificat** i el **Paquet de CA** |
 | CyberArk | **Certificat de client** i **Clau del client** |
+| Col·lector de traces | **Capçalera del token**, la capçalera que porta el token, `Authorization` si és buida |
 | Clau de signatura | La **Clau privada** de cosign (obligatòria) i la seva contrasenya, la **Frase de pas** |
 
-Amb **Apunta a una clau**, no es demanen l'usuari ni la contrasenya: els dona el magatzem. El pas **Accés** només conserva llavors els camps d'adreça del tipus (SSH, base de dades, servidors de correu i de directori, l'adreça d'un servidor, l'amfitrió i el port opcionals d'Usuari i contrasenya i d'API des de la 7.6.0), i un accés Git o de registre de contenidors no té pas **Accés**: es desa des del pas **Magatzem**.
+Amb **Apunta a una clau**, no es demanen l'usuari ni la contrasenya: els dona el magatzem. El pas **Accés** només conserva llavors els camps d'adreça del tipus (SSH, base de dades, servidors de correu i de directori, l'adreça d'un servidor, l'amfitrió i el port opcionals d'Usuari i contrasenya i d'API des de la 7.6.0, l'usuari i la capçalera del token d'un col·lector de traces), i un accés Git o de registre de contenidors no té pas **Accés**: es desa des del pas **Magatzem**.
 
 Amb **Escriu a una clau** (des de 7.6.0), el pas **Accés** demana l'usuari i la contrasenya, i només ofereix les tries d'inici de sessió amb contrasenya (vegeu [Com inicia la sessió una credencial](types.html#how-a-credential-signs-in)), i **Desa** els escriu al magatzem a la **Referència**; AnsibleForms només en conserva el magatzem i la referència. Només s'ofereixen els magatzems que permeten escriure, i **Afegeix un magatzem de secrets** en crea un amb l'escriptura ja activada. Una clau que ja té un secret només es reemplaça si **Sobreescriu un secret que ja hi sigui** està marcat, vegeu [Escriure credencials](../secret-stores/#writing-credentials).
 

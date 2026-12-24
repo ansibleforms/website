@@ -17,7 +17,7 @@ The controller nodes, the runners and the builders, and how each one is connecte
 
 ## The graph
 
-The controller nodes are on the left, the builders on the right and the runners below them. The line to each one is solid while it is connected and dashed while it is not. Drag the graph, zoom it or open it in full screen. It refreshes every 10 seconds, and **Refresh** asks every runner again.
+The controller nodes are on the left, the builders on the right and the runners below them. The line to each one is solid while it is connected and dashed while it is not. Drag the graph, zoom it or open it in full screen. It refreshes every 10 seconds, and **Refresh** asks every runner again. The search box keeps the runners and the builders whose card has the text, such as a name or a state.
 
 ---
 
@@ -28,6 +28,7 @@ A click on a card shows what is known of it:
 * Its state, and the reason when it is not connected
 * Its version, marked when it is older than the controller's
 * The jobs it runs now
+* **Enabled** for a runner or a builder, which turns it on or off at once; one declared in the [config seed](../seed/) is changed there
 * **Test connection** and a button to its page, for a user who may open that page
 
 A runner or a builder that waits for approval is approved or rejected there, by a user who may do so.

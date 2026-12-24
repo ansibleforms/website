@@ -2,7 +2,7 @@
 layout: default
 title: "Topologia"
 nav_order: 3
-translated_from: 85cc3a83b0dcca59edbc839dab8af85219276037
+translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
 ---
 
 # Topologia
@@ -18,7 +18,7 @@ Els nodes controladors, els runners i els builders, i com està connectat cadasc
 
 ## El graf
 
-Els nodes controladors són a l'esquerra, els builders a la dreta i els runners a sota. La línia cap a cadascun és contínua mentre està connectat i discontínua quan no ho està. El graf es pot arrossegar, ampliar i obrir a pantalla completa. S'actualitza cada 10 segons, i **Actualitza** torna a preguntar a cada runner.
+Els nodes controladors són a l'esquerra, els builders a la dreta i els runners a sota. La línia cap a cadascun és contínua mentre està connectat i discontínua quan no ho està. El graf es pot arrossegar, ampliar i obrir a pantalla completa. S'actualitza cada 10 segons, i **Actualitza** torna a preguntar a cada runner. El quadre de cerca conserva els runners i els builders la targeta dels quals conté el text, com ara un nom o un estat.
 
 ---
 
@@ -29,6 +29,7 @@ Un clic en una targeta mostra què se'n sap:
 * El seu estat, i el motiu quan no està connectat
 * La seva versió, marcada quan és més antiga que la del controlador
 * Les tasques que executa ara
+* **Activat**, per a un runner o un builder, que l'activa o el desactiva a l'instant; un de declarat al [config seed](../seed/) es canvia allà
 * **Prova la connexió** i un botó cap a la seva pàgina, per a un usuari que pugui obrir aquesta pàgina
 
 Un runner o un builder que espera aprovació s'hi aprova o s'hi rebutja, per un usuari que pugui fer-ho.

@@ -11,7 +11,7 @@ retention:
   lead: "备份命令、升级前的备份，以及备份、作业和审计记录的保留时间"
 features:
   title: "功能"
-  lead: "设计器、MCP、聊天、运行验证、作业列表、指标、AWX API 和查询日志"
+  lead: "设计器、MCP、聊天、运行验证、作业列表、指标、追踪、AWX API 和查询日志"
 configuration:
   title: "配置"
   lead: "配置种子、配置的存放位置、git 和 ytt"

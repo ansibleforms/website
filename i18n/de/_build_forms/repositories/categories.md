@@ -5,7 +5,7 @@ parent: "Formulardateien"
 nav_order: 2
 redirect_from:
   - /config/categories.html
-translated_from: ab00cb8b8f20b8a31cd130d0f799cac6ac4ffbb7
+translated_from: 1ea44155dfbcdd77140eee2d306637d7d176af53
 ---
 
 # Kategorien
@@ -84,7 +84,7 @@ Der Bereich **Kategorien** des Designers bearbeitet die Kategorien, mit der [Rol
 
 | Tab | Was er zeigt |
 |---|---|
-| **Visuell** | Die Kategorien als Tabelle: **Kategorie hinzufügen**, **Unterkategorie hinzufügen**, nach oben oder unten verschieben, unter die Kategorie darüber einrücken oder aus der übergeordneten herausnehmen |
+| **Visuell** | Die Kategorien als Tabelle: **Kategorie hinzufügen**, nach oben oder unten verschieben, unter die Kategorie darüber einrücken oder aus der übergeordneten herausnehmen. **Unterkategorie hinzufügen** steht unter **Kategorien bearbeiten** in der Symbolleiste |
 | **YAML** | Die Datei, wie sie ist, mit ihren Kommentaren, nur mit dem obersten Schlüssel `controller_categories:` |
 | **Vorschau** | Das daraus gebaute Menü der Seite Formulare |
 

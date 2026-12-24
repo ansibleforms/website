@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
+translated_from: fe5a35521985cf7f74a7a30949e4fceea97e8487
 ---
 
 # 式
@@ -41,7 +41,7 @@ JavaScript の式は、フィールドのプロパティ `runLocal` の設定に
 
 式は JavaScript の `eval` 関数で評価されるため、コードインジェクションが懸念されます。
 
-- **サーバー側の式** は、まずサニタイザーを通ります。すべての呼び出しは `fn.` または `fnc.` の関数である必要があり、 `;`、テンプレートリテラル、 `process.env`、 `eval` から抜け出す手段 ( `import`、 `require`、 `constructor` など) は拒否されます。7.0.0 からは、ブラウザーは値だけを送信し、サーバーは式そのものをフォームから取得します。
+- **サーバー側の式** は、まずサニタイザーを通ります。すべての呼び出しは `fn.` または `fnc.` の関数、またはその結果のメソッドである必要があり、 `;`、テンプレートリテラル、代入、 `new`、 `process.env`、 `eval` から抜け出す手段 ( `import`、 `require`、 `constructor` など) は拒否されます。7.0.0 からは、ブラウザーは値だけを送信し、サーバーは式そのものをフォームから取得します。
 - **クライアント側の式** はブラウザーのサンドボックスで評価されるため、安全とみなせます。
 
 サニタイザーの厳しさは [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) で決まります。

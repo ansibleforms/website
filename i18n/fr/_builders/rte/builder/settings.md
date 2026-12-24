@@ -3,7 +3,7 @@ layout: default
 title: "Paramètres"
 parent: "Builder AnsibleForms"
 nav_order: 5
-translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
+translated_from: 892ba19db2e160deaaf7f0c6f017df9a380b299a
 ---
 
 # Paramètres
@@ -37,7 +37,7 @@ Chaque paramètre est une variable d'environnement du conteneur du builder ; seu
 | `BUILDKIT_SNAPSHOTTER` | Sous Podman rootless uniquement : le snapshotter de son buildkitd (`overlayfs`), `native` ou `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Son spool, les fichiers de ses constructions et le cache de BuildKit (`/home/node/work`) |
 | `BUILDER_MAX_JOBS` | Combien de constructions il exécute à la fois (1), tant que **Nombre max. de builds simultanés** de sa page reste inchangé |
-| `HTTPS_PROXY`, `NO_PROXY` | Le proxy par lequel il appelle le contrôleur |
+| `HTTPS_PROXY`, `NO_PROXY` | Le proxy par lequel il appelle le contrôleur. Les étapes d'une construction (`apt-get`, `pip`, `ansible-galaxy`) ne le reçoivent pas : il leur faut leur propre accès vers l'extérieur |
 | `PORT` | Son `/live` et son `/ready` (8000) |
 | `LISTEN_HOST` | L'adresse sur laquelle écoutent `/live` et `/ready` (toutes, `0.0.0.0`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (par défaut), `warning` ou `error` |

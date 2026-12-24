@@ -3,7 +3,7 @@ layout: default
 title: "Ustawienia"
 parent: "Builder AnsibleForms"
 nav_order: 5
-translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
+translated_from: 892ba19db2e160deaaf7f0c6f017df9a380b299a
 ---
 
 # Ustawienia
@@ -37,7 +37,7 @@ Każde ustawienie to zmienna środowiskowa kontenera buildera; wymagane są tylk
 | `BUILDKIT_SNAPSHOTTER` | Tylko pod Podmanem bez roota: snapshotter jego buildkitd (`overlayfs`), `native` lub `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Jego spool, pliki jego budowań i pamięć podręczna BuildKit (`/home/node/work`) |
 | `BUILDER_MAX_JOBS` | Ile budowań wykonuje naraz (1), dopóki **Maks. równoczesnych buildów** na jego stronie pozostaje bez zmian |
-| `HTTPS_PROXY`, `NO_PROXY` | Proxy, przez które łączy się z kontrolerem |
+| `HTTPS_PROXY`, `NO_PROXY` | Proxy, przez które łączy się z kontrolerem. Kroki budowania (`apt-get`, `pip`, `ansible-galaxy`) go nie dostają: potrzebują własnego wyjścia na zewnątrz |
 | `PORT` | Jego `/live` i `/ready` (8000) |
 | `LISTEN_HOST` | Adres, na którym nasłuchują `/live` i `/ready` (każdy, `0.0.0.0`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (domyślnie), `warning` lub `error` |

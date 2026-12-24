@@ -23,7 +23,7 @@ The server measures itself every 5 seconds, and the page follows:
 |---|---|
 | **CPU** | How much of its cores the server uses, now and over the last 10 minutes |
 | **Memory** | The memory in use, now and over the last 10 minutes; the file cache of the system does not count |
-| **Disk** | How full the disk of the data folder is, and what is free |
+| **Disk** | How full the disk of the data folder is, the one that holds [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH), and what is free |
 
 A card is marked **High** from 85% and **Very high** from 95%.
 

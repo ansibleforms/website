@@ -3,13 +3,13 @@ layout: default
 title: "Funcions"
 parent: "Variables d'entorn"
 nav_order: 4
-translated_from: 1a5f621c057550df8e1647ae7eda30b40748d0e1
+translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
 ---
 
 # Funcions
 {: .no_toc }
 
-El dissenyador, MCP, el xat, la validació del llançament, la llista de tasques, les mètriques, l'API d'AWX i el registre de consultes
+El dissenyador, MCP, el xat, la validació del llançament, la llista de tasques, les mètriques, les traces, l'API d'AWX i el registre de consultes
 {: .fs-6 .fw-300 }
 
 1. TOC

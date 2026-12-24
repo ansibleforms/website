@@ -3,7 +3,7 @@ layout: default
 title: "Tools"
 parent: "MCP-server"
 nav_order: 2
-translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
+translated_from: 59b89ee86e8600d66e8b6d9433741ed9199b3848
 ---
 
 # Tools
@@ -33,7 +33,7 @@ De MCP-server biedt tot 15 tools. Zes worden aan elke gebruiker aangeboden; de a
 | `get_schedule` | Eén planning, met de extra vars (die op geheimen lijken gemaskeerd) en de uitvoer van de laatste run. | `allowPlannedJobs` of `allowScheduledJobs` |
 | `delete_schedule` | Annuleert een geplande run of verwijdert een planning die de gebruiker mag zien. | `allowPlannedJobs` of `allowScheduledJobs` |
 | `list_stored_jobs` | De [opgeslagen jobs](../jobs/stored-jobs.html) die de gebruiker mag zien, gedeelde inbegrepen, zonder hun waarden. | `allowStoredJobs` |
-| `get_stored_job` | Eén opgeslagen job met zijn waarden, op `id`, of op `form` en `name` onder de eigen jobs van de gebruiker. | `allowStoredJobs` |
+| `get_stored_job` | Eén opgeslagen job met zijn waarden, op `id`, of op `form` en `name` onder de eigen jobs van de gebruiker. De wachtwoordvelden van het formulier worden weggelaten, en waarden die er geheim uitzien, worden gemaskeerd. | `allowStoredJobs` |
 | `store_job` | Slaat waarden van een formulier op onder een naam, zoals **Store** op het formulier doet. | `allowStoredJobs` |
 | `delete_stored_job` | Verwijdert een van de eigen opgeslagen jobs van de gebruiker; met `showSettings` die van iedereen. | `allowStoredJobs` |
 

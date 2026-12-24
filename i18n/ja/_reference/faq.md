@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
+translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
 ---
 
 # よくある質問
@@ -174,7 +174,7 @@ AnsibleForms は、ユーザーの情報を extravars の `__ansibleforms__.user
 フィールド `__user__` はフォームに自動的に追加され、式から参照できます。
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ ytt について詳しくは https://carvel.dev/ytt/ を参照してください
 
 {: .important }  
 > この機能は十分にテストされておらず、機能強化として追加されて以来、フィードバックも寄せられていません。
-> ytt を使う場合は、デザイナーを無効にする必要があります。デザイナーは YAML ファイルを中間の JSON に変換し、ytt の構文（YAML のコメントで構成されています）を落としてしまいます。
+> 基本構成、またはカテゴリ、定数、ロールを持つリポジトリのファイルが ytt テンプレートの場合、デザイナーはフォーム、カテゴリ、定数を読み取り専用で表示します。ytt の構文を含むフォームファイルは認識されません。デザイナーで保存するとテンプレートがその結果に置き換わるので、ファイルの保管場所で変更してください。
 
 ルートディレクトリに `lib` ディレクトリが存在する必要があり、これは ytt の呼び出しに自動的に含まれます。データは、接頭辞付きの環境変数を設定することでグローバルに提供できます。
 
@@ -1020,7 +1020,7 @@ fields:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 Ansible に送られる extravar `servers` は、オブジェクトの配列です: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ Ansible に送られる extravar `servers` は、オブジェクトの配列で�
 |---|---|---|
 | **エディター** | 既定 | YAML の構文を強調表示する完全なエディターを表示し、ユーザーが直接入力できます |
 | **読み取り専用** | `readonly: true` | YAML の値を整形された読み取り専用のテキストとして表示し、編集はできません |
-| **サブフォーム** | `subform: MySubform` | 生のエディターを隠し、クリックするとサブフォームをドリルダウンのエディターとして開きます |
+| **サブフォーム** | `subform: MySubform` | 生のエディターを隠し、クリックするとサブフォームをダイアログで開きます |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **アップロードとダウンロード: `list` と `yaml` のフィールド:**

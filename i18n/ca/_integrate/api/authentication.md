@@ -3,7 +3,7 @@ layout: default
 title: "Autenticació"
 parent: "API REST"
 nav_order: 1
-translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
+translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
 ---
 
 # Autenticació
@@ -89,7 +89,7 @@ La vista **Tokens d'API** del perfil fa servir aquests endpoints, que funcionen 
 | `POST /api/v2/profile/tokens` | Crea un token a partir de la teva sessió; el cos conté `expiryDays` (un número, o `never`) i un `name` opcional |
 | `DELETE /api/v2/profile/tokens/{sid}` | Revoca un dels teus tokens |
 
-`POST` respon `403` quan es crida amb un token d'API (un token no en pot crear un altre), sense `allowApiTokens`, o quan la sessió es va iniciar fa més de 10 minuts (codi `sign_in_again`): torna a iniciar sessió primer. Una durada per sobre del màxim respon `400`.
+`POST` respon `403` quan es crida amb un token d'API (un token no en pot crear un altre), sense `allowApiTokens`, o quan la sessió es va iniciar fa més de 10 minuts (codi `sign_in_again`): torna a iniciar sessió primer. Una durada per sobre del màxim es retalla al màxim. Una que falta o que no és un número d'1 com a mínim respon `400`, i també `never` sense `extendedTokenExpiration`.
 
 ---
 

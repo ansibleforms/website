@@ -5,7 +5,7 @@ parent: "Pliki formularzy"
 nav_order: 3
 redirect_from:
   - /config/constants.html
-translated_from: 555d7384632ae126f9b65af03feadf590834a207
+translated_from: 8fd8db19654800dd11e73ed66ca364f927b2d479
 ---
 
 # Stałe
@@ -63,9 +63,9 @@ Każdy formularz ma każdą stałą, podawaną tak jak pole, w [symbolu zastępc
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Symbol zastępczy sięga do stałej tak, jak sięga do pola wyrażenia: `$(VCENTER)` daje całą mapę, `$(VCENTER.fqdn)` jedną z jej wartości, `$(DATACENTERS[0])` pierwszy element listy. Wartość z `varsFiles` formularza jest podawana tak samo, więc nadawaj im nazwy różne od nazw stałych.
+Symbol zastępczy sięga do stałej tak, jak sięga do pola wyrażenia: `$(VCENTER)` daje całą mapę (jako całe wyrażenie tylko z `runLocal: true`), `$(VCENTER.fqdn)` jedną z jej wartości, `$(DATACENTERS[0])` pierwszy element listy. Wartość z `varsFiles` formularza jest podawana tak samo, więc nadawaj im nazwy różne od nazw stałych.
 
-Stała sama w sobie nie jest extravar: playbook dostaje pola formularza, nie jego stałe. Aby ją przekazać, przypisz ją do pola, jak robi to powyżej pole `local_out` `vcenter` (zobacz [Wyrażenia lokalne](../expressions/local.html)). Ponowne uruchomienie i zapisane zadanie nigdy nie zachowują stałej i odczytują jej bieżącą wartość.
+Stała sama w sobie nie jest extravar: playbook dostaje pola formularza, nie jego stałe. Aby ją przekazać, przypisz ją do pola, jak robi to powyżej pole `local_out` `vcenter` (zobacz [Wyrażenia lokalne](../expressions/local.html)). Zapisane zadanie nigdy nie zachowuje stałej i odczytuje jej bieżącą wartość. Tak samo działa ponowne uruchomienie ze zmianami lub przy weryfikacji uruchomienia `enforce`; każde inne ponowne uruchomienie [w pierwotnej postaci](../launch-validation/relaunching.html#two-kinds-of-relaunch) wysyła ponownie wartości pierwszego uruchomienia.
 
 ---
 
@@ -75,7 +75,7 @@ Sekcja **Stałe** projektanta edytuje stałe, z [opcją roli](role-options.html)
 
 | Karta | Co pokazuje |
 |---|---|
-| **Wizualny** | Stałe jako konspekt: **Dodaj stałą**, **Dodaj podklucz**, klucz umieszczany pod kluczem powyżej lub wyjmowany spod swojego klucza |
+| **Wizualny** | Stałe jako konspekt: **Dodaj stałą**, klucz przesuwany w górę lub w dół, umieszczany pod kluczem powyżej lub wyjmowany spod swojego klucza. **Dodaj podklucz** jest w **Edytuj stałe** na pasku narzędzi |
 | **YAML** | Plik taki, jaki jest, z zachowaniem komentarzy, z samym kluczem najwyższego poziomu `controller_constants:` |
 | **Podgląd** | Każda stała z odwołaniem do skopiowania, `$(NAME)`, i formularze, które jej używają |
 

@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
+translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
 ---
 
 # Einen Runner hinzufügen
@@ -47,7 +47,7 @@ Ab 7.3.0 stehen die auf Freigabe wartenden Runner nicht in der Liste, sondern in
 | Verbindung testen | Prüft, dass er antwortet und seine Anmeldedaten akzeptiert, siehe [Verbindung testen](runner-page.html#test-connection) |
 | Aktivieren, Deaktivieren | Schaltet ihn ein oder aus, je nachdem, was er nicht ist |
 | Anmeldeinformationen ändern | Öffnet den Tab Anmeldedaten seiner Seite |
-| Löschen | Entfernt ihn |
+| Löschen | Entfernt ihn. Seine Anmeldedaten bleiben, unter **Verbindungen > Anmeldedaten** |
 
 ---
 
@@ -81,6 +81,8 @@ Ein ausgehender Runner bleibt verbunden, während er wartet, erhält aber keinen
 Ein eingehender Runner mit einer `https://`-`RTE_URL` sendet beim Bitten um Beitritt außerdem sein Zertifikat, und der Controller pinnt es: Ab dann wählt sich der Controller bei diesem Runner nur ein, wenn er dasselbe Zertifikat vorlegt, daher funktioniert ein selbstsigniertes ohne CA (siehe [Eingehend](../rte/modes.html#inbound)).
 
 Höchstens 20 Runner warten gleichzeitig auf Freigabe: Weitere werden abgewiesen, bis einige freigegeben oder abgelehnt sind. Eine Anfrage, die niemand innerhalb von 24 Stunden bearbeitet, wird vom Worker entfernt, samt ihren Anmeldedaten.
+
+Die abgewiesenen Verbindungen eines Runners oder eines Builders sind auf [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) pro Minute von einer Adresse begrenzt (standardmäßig 120): Darüber antwortet der Controller `429`.
 
 Ein Runner, der nach einem Runner benannt ist, den der Controller bereits kennt, aber ein anderes Token hat, wird abgewiesen und bittet nicht um Beitritt. Geben Sie ihm das Token dieses Runners oder löschen Sie den Runner, damit er um Beitritt bittet. Ein [Beitritts-Token](#join-tokens) hilft nur, solange dieser Runner noch auf Freigabe wartet.
 

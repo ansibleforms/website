@@ -3,7 +3,7 @@ layout: default
 title: "Strona poświadczenia"
 parent: "Poświadczenia"
 nav_order: 3
-translated_from: bb8842a910ec91e2d7bf628e0f87b78da819a09a
+translated_from: 15ff3e45003e1bf40dd04340828f35dc04a62527
 ---
 
 # Strona poświadczenia
@@ -17,10 +17,10 @@ Strona poświadczenia pokazuje kroki jego okna jako karty, a do tego to, co go u
 | Karta | Co zawiera |
 |---|---|
 | Szczegóły | Nazwa i opis, a od 7.9.0 przełącznik **Włączone** na końcu, zapisywany przez **Zapisz** (zobacz [Wyłączanie poświadczenia](../credentials.html#turning-a-credential-off)). |
-| Typ | Do czego służy poświadczenie. |
+| Typ | Do czego służy poświadczenie. Wybiera się go przy tworzeniu poświadczenia i nie można go zmienić: dla innego typu utwórz nowe poświadczenie. |
 | Logowanie | Każde pole jego typu, jak w kroku **Logowanie** okna: użytkownik, hasło i miejsce logowania (host i port, baza danych, serwer poczty, serwery katalogu, dzierżawa lub wystawca, adres serwera i jego TLS). W poświadczeniu CyberArk: AppID, certyfikat klienta i klucz. Od wersji 7.6.0 wybór sposobu logowania, a w poświadczeniu SSH klucz prywatny i jego hasło. Klucz prywatny klucza podpisu nie jest tu pokazywany: aby go zmienić, dodaj nowy klucz podpisu i wybierz go zamiast starego. |
 | Magazyn | Baza danych lub Magazyn sekretów oraz magazyn i odwołanie. Nie dotyczy CyberArk ani HashiCorp Vault. |
-| Używane przez | Wszystko, co wskazuje to poświadczenie: magazyny sekretów, kanały powiadomień, repozytoria, katalogi LDAP, dostawcy SSO, runnery, [bazy danych](../databases.html) (od wersji 7.5.0), [rejestry](../registries.html) (od wersji 7.9.0), asystent czatu, formularze i workflowy projektanta. Od wersji 7.10.0 także formularze, które przy uruchomieniu budują pasującą do niego nazwę, na przykład `$(env)-db`. Wiersz je otwiera. |
+| Używane przez | Wszystko, co wskazuje to poświadczenie: magazyny sekretów, kanały powiadomień, repozytoria, katalogi LDAP, dostawcy SSO, runnery, [bazy danych](../databases.html) (od wersji 7.5.0), [rejestry](../registries.html) (od wersji 7.9.0), [kolektory śladów](../production/tracing.html) (od wersji 7.13.0), asystent czatu, formularze i workflowy projektanta. Od wersji 7.10.0 także formularze, które przy uruchomieniu budują pasującą do niego nazwę, na przykład `$(env)-db`. Wiersz je otwiera. |
 
 Hasło wpisuje się na karcie **Logowanie** i po zapisaniu nigdy nie jest już pokazywane: pozostawione puste, zapisane hasło zostaje. To samo dotyczy klucza klienta poświadczenia CyberArk, a od wersji 7.6.0 klucza prywatnego i hasła klucza poświadczenia SSH.
 
@@ -28,7 +28,7 @@ Od wersji 7.6.0 obowiązuje to tylko, dopóki wybór logowania się nie zmienia.
 
 W prawym górnym rogu są **Testuj połączenie** (tylko poświadczenia bazy danych), **Usuń** i **Zapisz**.
 
-Aby zapisać poświadczenie na tej stronie, trzeba podać jego opis.
+Opis jest opcjonalny od wersji 7.13.0; wcześniej ta strona go wymagała.
 
 Od wersji 7.3.0 **Usuń** i nowa nazwa są odrzucane, dopóki **Używane przez** wymienia cokolwiek poza formularzami i workflowami, zobacz [Poświadczenia w użyciu](../credentials.html#credentials-in-use).
 

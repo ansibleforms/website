@@ -2,7 +2,7 @@
 layout: default
 title: "Skalierung"
 nav_order: 5
-translated_from: 733030d431f7279392689cca46881f6185592122
+translated_from: 0dd5d430a90fa0f2e22713fa388b740b6942d9c0
 ---
 
 # Skalierung
@@ -94,11 +94,11 @@ Das Docker-Repository hat einen vollständigen Ausgangspunkt in [scale](https://
 
 | Dienst | Image | Rolle |
 |---|---|---|
-| `db` | `mariadb:11` | Die Datenbank, mit einem Benutzer, der nur Rechte auf das Schema `AnsibleForms` hat |
+| `db` | `mariadb`, 12.3 LTS ab 7.13.0 | Die Datenbank, mit einem Benutzer, der nur Rechte auf das Schema `AnsibleForms` hat |
 | `controller1`, `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`, hinter dem Load Balancer |
 | `worker1`, `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker`: der zweite wartet und übernimmt |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Der [Node-Runner](../rte/run.html), `RTE_MODE=inbound` und `RTE_FILES=local`: der Controller wählt sich bei ihm ein |
-| `lb` | `nginx:stable` | Terminiert HTTPS auf Port 8443 und verteilt die Browser mit `ip_hash` auf die Controller-Knoten |
+| `lb` | `nginx` | Terminiert HTTPS auf Port 8443 und verteilt die Browser mit `ip_hash` auf die Controller-Knoten |
 
 Der Runner `rte` und die Anmeldedaten, mit denen er sich anmeldet (seine Adresse `http://rte:8000` und `RTE_TOKEN`), sind im [Config-Seed](../seed/) `seed.yaml` deklariert, den der Worker bei jedem Start anwendet; der Runner setzt kein `RTE_URL` und wird auf dem Host nicht veröffentlicht.
 
@@ -110,5 +110,9 @@ Legen Sie das Zertifikat des Load Balancers und seinen privaten Schlüssel in ei
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+Das Beispiel setzt kein [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY): Fügen Sie `TRUST_PROXY=1` zu `.env` hinzu, sonst hat jeder Client im Audit-Protokoll und bei den Anmeldegrenzen die Adresse des Load Balancers.
+
+Bevor Sie eine bestehende Datenbank auf ein neueres MariaDB umziehen, [sichern Sie sie](backups.html): MariaDB aktualisiert seine Dateien beim Start, und das ältere Release kann danach nicht mehr mit ihnen starten.
 
 Der Dienst `rte` des Beispiels ist noch der veraltete Node-Runner. Um stattdessen den AnsibleForms-Runner zu verwenden, geben Sie ihm das Image `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` und den Socket der Container-Engine, wie [Docker und Podman](../rte/runner/docker.html#docker-compose) zeigt.

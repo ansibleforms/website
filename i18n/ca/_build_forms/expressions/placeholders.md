@@ -3,7 +3,7 @@ layout: default
 title: "Marcadors"
 parent: "Expressions"
 nav_order: 1
-translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
+translated_from: aa265320dc2490f7185948581aa9176e6559de8c
 ---
 
 # Marcadors
@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Amb `__repository__` un formulari llegeix un fitxer desat al seu repositori sense indicar el repositori ni la seva carpeta. Els seus [subformularis](../forms/subform.html) (files d'una llista, passos d'un assistent) llegeixen el del formulari, i un formulari que no és a cap repositori (la carpeta local de formularis) llegeix `name` i `path` buits. Una expressió del servidor el pren del formulari que ha carregat el servidor, mai del navegador. No donis a cap camp un dels noms reservats `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` o `__ansibleforms__`: el formulari n'avisa.
 
+El formulari també avisa de qualsevol altre nom que comenci per `__`, tret dels noms de sota. Un camp amb un d'aquests noms defineix aquella opció de la tasca en llançar-la, per sobre de la propietat del mateix formulari (`__runner__` per sobre de `runner`):
+
+- **Què s'executa, i on**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Com s'executa**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Credencials**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Accedir a una part d'un valor
@@ -103,6 +109,8 @@ La manera com s'insereix un valor al text depèn d'on es troba el marcador.
 | una expressió, tota una cadena entre cometes | `fn.fnLs('$(dir)')` | el mateix literal, cometes incloses, de manera que un valor amb una cometa no se'n pot escapar |
 | una expressió, dins d'una cadena més llarga | `'$(dir)/vars'` | el text, escapat per a aquesta cadena |
 | una consulta, una etiqueta, un text d'ajuda | `where city='$(city)'` | el text |
+
+Una expressió que només és un marcador d'un objecte sencer, com ara `$(__user__)` o una constant que és un mapa, funciona amb `runLocal: true`. Al servidor falla amb un error de sintaxi, tret que estigui entre parèntesis: `($(__user__))`.
 
 Un camp els marcadors del qual encara no es poden resoldre tots no s'avalua; amb `ignoreIncomplete: true`, un valor que falta s'insereix com a `undefined`.
 

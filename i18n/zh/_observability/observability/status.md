@@ -2,7 +2,7 @@
 layout: default
 title: "状态"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # 状态
@@ -43,6 +43,8 @@ translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
 | 作业存储 | 作业表的大小，未设置作业保留且超过 1 GB 时显示琥珀色 |
 | 可写文件夹 | 每个已配置的文件夹都可以写入 |
 | 磁盘空间 | 保存备份的磁盘，使用率达到 85% 时显示琥珀色，达到 95% 时显示红色 |
+
+从 7.13.0 起，已关闭的仓库、密钥库或运行器不会被检查：相应行的详细信息会列出它。
 
 ---
 

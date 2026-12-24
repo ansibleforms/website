@@ -3,7 +3,7 @@ layout: default
 title: "每种类型及示例"
 parent: "git 中的配置"
 nav_order: 1
-translated_from: 1177d284a13b6c488a3178030b5a3ffcf9d194ae
+translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
 ---
 
 # 每种类型及示例
@@ -210,6 +210,8 @@ controller_users:
 
 本地用户的 `password` 只能是 `${ENV}` 引用，读取时进行哈希。外部用户（`ldap`、`entraid`、`oidc`）只给出其 `description` 和 `blocked`。内置的 admin 从不从 git 读取，也从不写入 git。
 
+新的本地用户需要一个组：在某个组的条目将其列入 `users` 之前，其条目会被拒绝。删除被阻止的外部用户的条目会解除阻止：该用户又可以登录，因此请保留离职人员的条目。
+
 ---
 
 ## 审批委托
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-包含它们的仓库从不出现在它自己的文件中，条目从不设置 `use_for_repositories`，`uri` 中的用户或令牌会被拒绝：请改为指定凭据。删除的条目会删除其仓库，除非该仓库有尚未推送的更改。
+包含它们的仓库从不出现在它自己的文件中，条目从不设置 `use_for_repositories`，`uri` 中的用户或令牌会被拒绝：请改为指定凭据。删除的条目会删除其仓库，除非该仓库有尚未推送的更改。当不再有任何文件给出 `controller_repositories:` 时，仓库会留在应用中，但不再关联。另一个仓库已占用的用途会被拒绝，条目的其余部分照常应用。
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## 通知和 Syslog
 
-通知通道和 syslog 服务器都是条目列表；Slack 应用（从 7.12.0 起）为其两个令牌各指定一个凭据。
+通知通道、syslog 服务器以及（从 7.13.0 起）追踪收集器都是条目列表；Slack 应用（从 7.12.0 起）为其两个令牌各指定一个凭据。
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # the collectors of Connections > Tracing
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # a credential of type tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` 和 MCP 的键是环境变量名的小写形式。在真实环境中已设置的变量从不写入，给出它的映射会被拒绝。`api_key` 只能是 `${ENV}` 引用，或者省略。
+`enable_chat` 和 MCP 的键是环境变量名的小写形式。在真实环境中已设置的变量从不写入，给出它的映射会被拒绝。`api_key` 只能是 `${ENV}` 引用，或者省略。如果文件更改了聊天的提供商、地址或证书检查，却没有给出其密钥或凭据，则会清除已存储的密钥和凭据，因此密钥绝不会发往另一台服务器。

@@ -4,7 +4,7 @@ title: "Backups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
+translated_from: cceb34e2e749b0568946a890def2541bbde831de
 ---
 
 # Backups
@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-Der Dump wird mit `--no-tablespaces` erstellt, daher ist das serverweite Recht `PROCESS` nicht nötig, und er überspringt die Tabellen, die die laufenden Prozesse beschreiben (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). Die Wiederherstellung spielt ihn als derselbe Benutzer ein. Die Seite **Status** zeigt bei ihrer Prüfung **Datenbankbenutzer** eine Warnung, wenn der Benutzer Rechte auf jede Datenbank hat, wie `root`.
+Der Dump wird mit `--no-tablespaces` erstellt, daher ist das serverweite Recht `PROCESS` nicht nötig, und er überspringt die Tabellen, die die laufenden Prozesse beschreiben (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). Die Wiederherstellung spielt ihn als derselbe Benutzer ein. Die Seite **Status** zeigt bei ihrer Prüfung **Datenbankbenutzer** eine Warnung, wenn der Benutzer Rechte auf jede Datenbank hat, wie `root`.
 
 ---
 

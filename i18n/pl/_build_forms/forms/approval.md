@@ -3,7 +3,7 @@ layout: default
 title: "Punkty zatwierdzenia"
 parent: "Pliki formularzy"
 nav_order: 6
-translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
+translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
 ---
 
 # Punkty zatwierdzenia
@@ -158,7 +158,7 @@ Od 7.12.0 nieobecny użytkownik przekazuje swoje zatwierdzenia innemu użytkowni
 - Przy grupie lub roli głosować może każdy członek grupy lub każdy z rolą, sprawdzane w chwili głosowania.
 - Jego głos mówi, przez którą: `approved by john (ldap/DBAs), for ldap/maria`.
 - Użytkownik liczy się raz w `required` etapu, niezależnie od tego, czy głosuje on, czy jego delegat.
-- Delegat nigdy nie głosuje za użytkownika, który uruchomił zadanie, chyba że ustawiono `allowSelf`.
+- Delegat nigdy nie zatwierdza za użytkownika, który uruchomił zadanie, chyba że ustawiono `allowSelf`, ale może je za niego odrzucić.
 - Delegat nie może przekazać dalej tego, co mu delegowano, a zablokowany użytkownik ani nie deleguje, ani nie jest delegatem.
 
 ---

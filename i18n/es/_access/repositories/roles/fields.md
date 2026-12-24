@@ -3,7 +3,7 @@ layout: default
 title: "Campos de un rol"
 parent: "Roles"
 nav_order: 3
-translated_from: 82c0140d333e5426a2644fe15d6fb04abe87c11a
+translated_from: 62bc4bd4c867ab38c3896cfb6f93887bc5e82293
 ---
 
 # Campos de un rol
@@ -36,8 +36,10 @@ Cada entrada de `controller_roles:` tiene estos campos; un rol nombra al menos u
 | `secretStores` | Los almacenes de secretos que los usuarios del rol pueden leer en línea, por nombre (desde la 7.0.0) |
 | `runners` | Los runners en los que pueden ejecutarse los trabajos del rol, por nombre (desde la 7.0.0) |
 
+El rol `default` solo admite `name`, `description` y `options`, sin la opción `admin`: un grupo, un usuario o un límite en él se rechaza.
+
 ---
 
 ## Límites sobre credenciales, almacenes de secretos y runners
 
-Un usuario sin ningún rol que liste `credentials` puede usar todas las credenciales. En cuanto uno de sus roles las lista, puede usar lo que permita cualquiera de los roles que las listan, y el rol `admin` nunca está limitado; `__self__` es la propia base de datos de AnsibleForms. Un lanzamiento que necesita una credencial que los roles no permiten se rechaza antes de crear el trabajo. `secretStores` y `runners` se combinan entre roles de la misma forma: `runners` limita el `runner` del formulario, o el runner predeterminado cuando no nombra ninguno.
+Un usuario sin ningún rol que liste `credentials` puede usar todas las credenciales. En cuanto uno de sus roles las lista, puede usar lo que permita cualquiera de los roles que las listan, y el rol `admin` nunca está limitado; `__self__` es la propia base de datos de AnsibleForms. Un lanzamiento que necesita una credencial que los roles no permiten se rechaza antes de crear el trabajo. Cuando los roles listan `credentials` pero no `secretStores`, un secreto leído en línea también tiene que encajar con `credentials`, con su referencia completa, como `vault:secret/myapp/.*`. `secretStores` y `runners` se combinan entre roles de la misma forma: `runners` limita el `runner` del formulario, o el runner predeterminado cuando no nombra ninguno.

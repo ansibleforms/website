@@ -3,7 +3,7 @@ layout: default
 title: "Ajustes"
 parent: "Builder de AnsibleForms"
 nav_order: 5
-translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
+translated_from: 892ba19db2e160deaaf7f0c6f017df9a380b299a
 ---
 
 # Ajustes
@@ -37,7 +37,7 @@ Cada ajuste es una variable de entorno del contenedor del builder; solo `CONTROL
 | `BUILDKIT_SNAPSHOTTER` | Solo con Podman rootless: el snapshotter de su buildkitd (`overlayfs`), `native` o `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Su spool, los archivos de sus compilaciones y la caché de BuildKit (`/home/node/work`) |
 | `BUILDER_MAX_JOBS` | Cuántas compilaciones ejecuta a la vez (1), mientras **Máximo de compilaciones simultáneas** de su página no se cambie |
-| `HTTPS_PROXY`, `NO_PROXY` | El proxy a través del cual llama al controlador |
+| `HTTPS_PROXY`, `NO_PROXY` | El proxy a través del cual llama al controlador. Los pasos de una compilación (`apt-get`, `pip`, `ansible-galaxy`) no lo reciben: necesitan una salida propia |
 | `PORT` | Su `/live` y su `/ready` (8000) |
 | `LISTEN_HOST` | La dirección en la que escuchan `/live` y `/ready` (todas, `0.0.0.0`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (por defecto), `warning` o `error` |

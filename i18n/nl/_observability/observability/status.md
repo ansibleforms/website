@@ -2,7 +2,7 @@
 layout: default
 title: "Status"
 nav_order: 5
-translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
+translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 ---
 
 # Status
@@ -43,6 +43,8 @@ Elke controle is groen (gezond), oranjegeel (vraagt aandacht) of rood (een probl
 | Jobopslag | De grootte van de jobtabellen, oranjegeel boven 1 GB als er geen bewaartermijn voor jobs is ingesteld |
 | Schrijfbare mappen | Naar elke geconfigureerde map kan worden geschreven |
 | Schijfruimte | De schijf met de back-ups, oranjegeel vanaf 85% gebruikt en rood vanaf 95% |
+
+Een repository, een secret store of een runner die is uitgeschakeld, wordt vanaf 7.13.0 niet gecontroleerd: de details van de rij noemen hem.
 
 ---
 

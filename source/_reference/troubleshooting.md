@@ -469,7 +469,7 @@ The next line gives the reason. `Request failed with status code 401` means the 
 
 **How to fix it**
 
-Use **Test connection** on the runner (**Connections > Runners**), which answers `Runner connection is OK` when it works. Since 7.3.0 the token or user and password, the address and the **CA bundle** are on the runner's credential, under **Connections > Credentials**: renew the token or password there, and for certificate errors paste the CA into its **CA bundle**. Check the template's name and permissions. Enter the address without `/api/v2`: AnsibleForms adds [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) itself. See [AWX forms](forms/awx.html).
+Use **Test connection** on the runner (**Connections > Runners**), which answers `Runner connection is OK` when it works. Since 7.3.0 the token or user and password, the address and the **CA bundle** are on the runner's credential, under **Connections > Credentials**: renew the token or password there, and for certificate errors paste the CA into its **CA bundle**. Check the template's name and permissions. An address without an API path gets [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) added, `/api/v2` by default; AAP 2.5 and later need theirs in the address, such as `https://aap.example.com/api/controller/v2`. See [AWX forms](forms/awx.html).
 
 ---
 
@@ -485,7 +485,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-A runner that restarted while a playbook ran ends its job with `[ERROR]: the runner restarted while the playbook ran` in the job's output. A Node runner in database mode, deprecated, logs its own:
+A runner that restarted and lost a playbook ends its job with `[ERROR]: the runner restarted while the playbook ran` in the job's output. From 7.10.0 a playbook that kept checkpoints is not abandoned but `paused`, with `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`. A Node runner in database mode, deprecated, logs its own:
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -494,13 +494,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Why this happens**
 
-A job belongs to the runner or the node that runs or follows it: a playbook to its runner, any other job (an AWX job, the steps of a multistep form) to the controller node that started it. When a node restarts, it ends its own unfinished jobs. When it disappears, a replaced pod for example, the worker ends its jobs once it has not answered for two minutes. The [AnsibleForms runner](rte/runner/) runs each job in a container of its own, which goes on without it: restarted, it finds the container and reads on, and only a job whose container is gone ends as abandoned. The [Node runner](rte/run.html) runs its playbooks inside its own container, so they end with it. A runner in a socket mode that comes back without a job it was running, a new container without its spool for example, has that job end as abandoned. A stopping Node runner waits [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) for its playbooks first. Each hour, jobs that no runner runs, started more than a day ago and without output for a day, are marked abandoned too.
+A job belongs to the runner or the node that runs or follows it: a playbook to its runner, any other job (an AWX job, the steps of a multistep form) to the controller node that started it. When a node restarts, it ends its own unfinished jobs. When it disappears, a replaced pod for example, the worker ends its jobs once it has not answered for two minutes. The [AnsibleForms runner](rte/runner/) runs each job in a container of its own, which goes on without it: restarted, it finds the container and reads on, and only a job whose container is gone ends as abandoned, or paused with checkpoints. The [Node runner](rte/run.html) runs its playbooks inside its own container, so they stop with it. A runner in a socket mode that comes back without a job it was running, a new container without its spool for example, has that job end the same way. A stopping Node runner waits [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) for its playbooks first. Each hour, jobs that no runner runs, started more than a day ago and without output for a day, are marked abandoned too.
 
 Since 7.3.0 a job on AWX, AAP or Ascender carries on on its runner: right after a restart abandons it, a node follows it again, when it started within the last 24 hours, and it ends with what really happened there. The log then says `Following <n> abandoned job(s) again on their runner`.
 
 **How to fix it**
 
-Relaunch a playbook job. Restart or upgrade Node runners and controller nodes while no job is running, and give a stopping Node runner enough time (see [When a runner stops or dies](rte/several.html#when-a-runner-stops-or-dies)). Check whether the playbook really finished on the managed hosts before you relaunch, because it may have run partly.
+Relaunch an abandoned playbook job, and **Resume** a paused one (see [Resuming after a runner restart](jobs/pausing.html#resuming-after-a-runner-restart)). Restart or upgrade Node runners and controller nodes while no job is running, and give a stopping Node runner enough time (see [When a runner stops or dies](rte/several.html#when-a-runner-stops-or-dies)). Check whether the playbook really finished on the managed hosts before you relaunch, because it may have run partly.
 
 ---
 
@@ -552,7 +552,7 @@ The form data is not valid
 
 **Why this happens**
 
-The server checked the field values against the form's rules and found missing or invalid fields; the response lists them under `details`. A launch without `rawFormData` is refused too. A form that cannot be checked yet, such as a wizard, is refused with `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
+The server checked the field values against the form's rules and found missing or invalid fields; the response lists them under `details`. A launch without `rawFormData` is refused too. A [wizard](launch-validation/rolling-it-out.html#wizard-forms) is checked step by step, and refused when its launch does not send the values of its steps.
 
 From 7.6.0 the form's message names the fields by their labels, those to fill in and those whose values are still loading: *The form data is not valid. Fill in: Owner. Still loading: Disks.*
 

@@ -3,7 +3,7 @@ layout: default
 title: "Opslaan en laden"
 parent: "Opgeslagen jobs"
 nav_order: 1
-translated_from: 58c5817381de39fe62259b9f2d44f098e41dc0fc
+translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
 ---
 
 # Opslaan en laden
@@ -18,15 +18,15 @@ Voor iedereen van wie de rol `allowStoredJobs` heeft: sla de waarden van een for
 
 Opgeslagen jobs bewaren de waarden van een formulier, zodat je ze opnieuw kunt laden in plaats van elke keer dezelfde velden in te vullen.
 
-Om op te slaan vul je het formulier in, open je de keuzelijst naast **Verzenden** en kies je **Store**. Vul in **Formuliergegevens opslaan** een **Naam** en een optionele **Beschrijving** in, kies bij **Verwijderd** wanneer hij verwijderd wordt (zie [Wanneer hij verwijderd wordt](removal.html)), en sla op. Wachtwoord- en constante velden worden nooit opgeslagen. Het dialoogvenster van een subformulier, zoals een rij van een lijst, heeft een eigen **Laden uit opslag** en **Opslaan in opslag**, en bewaart onvoltooide waarden zonder ze te valideren.
+Om op te slaan vul je het formulier in, open je de keuzelijst naast **Verzenden** en kies je **Store**. Vul in het paneel dat opent, met als titel **Opslaan** en de naam van het formulier, een **Naam** en een optionele **Beschrijving** in, kies bij **Verwijderd** wanneer hij verwijderd wordt (zie [Wanneer hij verwijderd wordt](removal.html)), en klik op **Opslaan**. Wachtwoord- en constante velden worden nooit opgeslagen. Het dialoogvenster van een subformulier, zoals een rij van een lijst, heeft een eigen **Laden uit opslag** en **Opslaan in opslag**, en bewaart onvoltooide waarden zonder ze te valideren.
 
-Om te laden kies je **Laden uit opslag** bovenaan het formulier. **Opgeslagen formulier laden** toont je opgeslagen jobs voor dat formulier, met hun aanmaak- en vervaldatum; kies er een om het formulier met de waarden ervan te vullen. Er draait niets tot je verzendt.
+Om te laden kies je **Laden uit opslag** bovenaan het formulier. Het paneel toont je opgeslagen jobs voor dat formulier, met hun aanmaak- en vervaldatum; kies er een om het formulier met de waarden ervan te vullen. Er draait niets tot je verzendt.
 
 Vanaf 7.5.0 kan een opgeslagen job worden gedeeld. Hij blijft van jou: de anderen kunnen hem laden, en alleen jij, of een gebruiker met `showSettings`, kan hem wijzigen of verwijderen. Beide kanten hebben een rolinstelling nodig:
 
 | Rolinstelling | Wat ze toestaat |
 |---|---|
-| `allowStoredJobsShare` | **Delen met andere gebruikers** aanzetten in **Formuliergegevens opslaan**, of op de pagina van de opgeslagen job |
+| `allowStoredJobsShare` | **Delen met andere gebruikers** aanzetten bij het opslaan, of op de pagina van de opgeslagen job |
 | `allowStoredJobsViewAll` | De gedeelde van andere gebruikers zien onder **Laden uit opslag**, elk met de naam van zijn eigenaar |
 
 Standaard hebben alleen admins ze. De anderen zien een opgeslagen job alleen als hij hoort bij een formulier dat ze mogen openen, zonder zijn wachtwoordwaarden, en een formulier met `allowStoredJobSharing: false` schakelt het delen voor zijn opgeslagen jobs uit.

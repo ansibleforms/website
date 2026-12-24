@@ -5,7 +5,7 @@ nav_order: 1
 permalink: /security-assessment/
 redirect_from:
   - /security/
-translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
+translated_from: c4ed422927867bd75bfba5813a6ef21e4008845c
 ---
 
 # Avaliação de segurança
@@ -23,7 +23,7 @@ O AnsibleForms executa playbooks e guarda as respetivas credenciais, pelo que fa
 * É **auto-alojado**: corre na sua infraestrutura, guarda os seus dados na sua base de dados e não envia nada a quem o faz.
 * É **open source** (GPL-3.0): o código, os seus pipelines e todos os avisos são públicos.
 * Todos os segredos guardados são **cifrados**, todas as alterações **auditadas**, e as **funções** são verificadas em cada pedido.
-* As vulnerabilidades são **reportadas em privado**, corrigidas em todas as versões suportadas e **publicadas**.
+* As vulnerabilidades são **reportadas em privado**, corrigidas na versão mais recente e **publicadas**.
 
 ---
 

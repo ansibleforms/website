@@ -3,7 +3,7 @@ layout: default
 title: "Strumenti"
 parent: "Server MCP"
 nav_order: 2
-translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
+translated_from: 59b89ee86e8600d66e8b6d9433741ed9199b3848
 ---
 
 # Strumenti
@@ -33,7 +33,7 @@ Il server MCP offre fino a 15 strumenti. Sei sono offerti a ogni utente; gli alt
 | `get_schedule` | Una pianificazione, con le sue extra vars (quelle che sembrano segreti mascherate) e l'output della sua ultima esecuzione. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `delete_schedule` | Annulla un'esecuzione pianificata o elimina una pianificazione che l'utente può vedere. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `list_stored_jobs` | I [job salvati](../jobs/stored-jobs.html) che l'utente può vedere, compresi quelli condivisi, senza i loro valori. | `allowStoredJobs` |
-| `get_stored_job` | Un job salvato con i suoi valori, per `id`, o per `form` e `name` tra quelli dell'utente. | `allowStoredJobs` |
+| `get_stored_job` | Un job salvato con i suoi valori, per `id`, o per `form` e `name` tra quelli dell'utente. I campi password del modulo vengono omessi, e i valori che sembrano segreti vengono mascherati. | `allowStoredJobs` |
 | `store_job` | Salva i valori di un modulo con un nome, come fa **Salva** sul modulo. | `allowStoredJobs` |
 | `delete_stored_job` | Elimina uno dei job salvati dell'utente stesso; con `showSettings`, di chiunque. | `allowStoredJobs` |
 

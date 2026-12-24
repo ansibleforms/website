@@ -3,7 +3,7 @@ layout: default
 title: "Gerir delegações"
 parent: "Aprovações"
 nav_order: 3
-translated_from: b6a61579849e54a912aabcead639f8cedcee1329
+translated_from: 0e7e776d5522db6be72a855a9b4ad8e997202376
 ---
 
 # Gerir delegações
@@ -29,7 +29,7 @@ Qualquer utilizador pode, salvo se uma das suas funções desligar a opção de 
 
 ## Todas as delegações, nas definições
 
-**Definições > Acesso > Delegações** lista as delegações de todos os utilizadores, para um administrador, com o ícone de um utilizador, um grupo ou uma função antes de cada delegado. **Adicionar delegação** e **Editar** abrem a mesma caixa de diálogo, também com **Utilizador**. Uma delegação pode também vir de um repositório com o tipo de utilização **Delegações**, numa lista `controller_approval_delegations:` (consulte [Configuração como código](../../repositories/config-types.html#approval-delegations)), ou da secção `approval_delegations:` do config seed:
+**Definições > Acesso > Delegações** lista as delegações de todos os utilizadores, para quem tem a opção de função `showSettings` ou, a partir da 7.13.0, `showAccessSettings`, com o ícone de um utilizador, um grupo ou uma função antes de cada delegado. **Adicionar delegação** e **Editar** abrem a mesma caixa de diálogo, também com **Utilizador**. Uma delegação pode também vir de um repositório com o tipo de utilização **Delegações**, numa lista `controller_approval_delegations:` (consulte [Configuração como código](../../repositories/config-types.html#approval-delegations)), ou da secção `approval_delegations:` do config seed:
 
 ```yaml
 controller_approval_delegations:

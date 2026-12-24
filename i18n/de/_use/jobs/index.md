@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: f5259bdaecfbd2e440b8cfa9f6cfb289a17992ea
+translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
 ---
 
 # Jobs
@@ -64,7 +64,7 @@ Die Zahl eines Eintrags unter **Gegenwart** wird orange, solange er einen Job en
 Über der Tabelle, in der Titelzeile:
 
 * das **Suchfeld** behält die Jobs, deren angezeigte Spalten den Text enthalten (ohne Beachtung der Groß- und Kleinschreibung), oder bei denen einer der Schritte ihn als ID oder Ziel hat;
-* **Alle auswählen** wählt jeden Job aus, den Sie löschen dürfen, auf allen Seiten, und **Auswahl aufheben** hebt das wieder auf;
+* **Alle auswählen** wählt jeden Job aus, den Sie löschen dürfen, und die pausierten, die Sie fortsetzen oder abbrechen dürfen, auf allen Seiten, und **Auswahl aufheben** hebt das wieder auf;
 * **Löschen** (mit der Anzahl der markierten Jobs) löscht die in der ersten Spalte markierten Jobs gemeinsam;
 * **Fortsetzen** und **Abbrechen**, ab 7.10.0, wirken auf die pausierten unter den ausgewählten Jobs;
 * **Spalten** blendet die Spalten **ID**, **Formular**, **Job-Typ**, **Startzeit**, **Endzeit**, **Dauer**, **Status** und **Gestartet von** ein oder aus; die Dauer eines laufenden Jobs zählt hoch;

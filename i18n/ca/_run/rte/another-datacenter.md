@@ -3,7 +3,7 @@ layout: default
 title: "Un altre centre de dades"
 parent: "Runner d'AnsibleForms"
 nav_order: 6
-translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
+translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
 ---
 
 # Un runner en un altre centre de dades
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Mentrestant, una tasca en execució continua al seu contenidor: el contenidor nou del runner, amb el mateix nom d'host, la troba i la torna a seguir (`job <n>'s container is still there: following it again`). Sense connexió, fes `docker load` de les imatges noves (pas 4) abans de `docker compose up -d`. Torna a construir també a cada versió un entorn d'execució propi: **Recompila-los** al Dissenyador, o de nou `docker build` i `docker push`.
+Mentrestant, una tasca en execució continua al seu contenidor: el contenidor nou del runner, amb el mateix nom d'host, la troba i la torna a seguir (`job <n>'s container is still there: following it again`). Sense connexió, fes `docker load` de les imatges noves (pas 4) abans de `docker compose up -d`. Torna a construir també a cada versió un entorn d'execució propi: **Recompila** al Dissenyador, o de nou `docker build` i `docker push`.
 
 ---
 

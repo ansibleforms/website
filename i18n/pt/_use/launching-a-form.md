@@ -2,7 +2,7 @@
 layout: default
 title: "Lançar um formulário"
 nav_order: 1
-translated_from: 8ac01d69e3b63d003648a43c5649ccd27bab632a
+translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
 ---
 
 # Lançar um formulário
@@ -46,6 +46,9 @@ Abra o formulário e preencha os seus campos. Um campo pode depender de outro: u
 - **Pesquisar**, acima dos campos, destaca os campos cujo nome tem o texto que escrever; **Enter** passa ao seguinte.
 - **Carregar dos guardados**, acima dos campos quando a sua função o tem, preenche o formulário com valores que [guardou](jobs/stored-jobs.html) antes.
 - **Mostrar extravars**, quando a sua função o tem, mostra previamente o que a tarefa vai receber.
+- **Uma ligação com valores**: `/form/<name>?field=value` abre o formulário com esse campo preenchido, em vez da sua predefinição. Junte vários com `&`, e repita um campo que aceita vários valores: `?env=dev&env=test`.
+- **O painel de avisos**: um triângulo laranja acima dos campos mostra que o formulário tem um problema, como uma consulta que falha ou uma referência a um campo desconhecido; clique nele para os ler.
+- **Os botões de depuração**, com a [opção de função](repositories/role-options.html) `showDebugButtons`: a lupa acima dos campos mostra os campos ocultos, a que está ao lado de um campo a sua expressão, e o olho o seu valor em bruto.
 
 ---
 

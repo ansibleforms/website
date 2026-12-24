@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
+translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
 ---
 
 # Notificaciones de trabajos
@@ -54,7 +54,9 @@ Dos listas dicen cuándo: `onStatus` para cómo termina un trabajo, `onEvent` pa
 - `success`, `failed` o `aborted`, el resultado del trabajo;
 - `warning`, un trabajo que terminó pero [requiere atención](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (desde la 7.12.0), un trabajo que terminó en éxito, aviso o fallo y cambió algo en un host; el mensaje nombra los hosts que cambió;
-- `any`, cualquier final.
+- `any`, cualquiera de estos finales.
+
+Un trabajo rechazado no es aquí un final, sino el evento `reject` de más abajo, o `timeout` cuando se agotó el tiempo de su aprobación. Un trabajo `abandoned` no envía nada.
 
 `onEvent` se dispara cuando le pasa algo a un trabajo por el camino:
 
@@ -62,6 +64,8 @@ Dos listas dicen cuándo: `onStatus` para cómo termina un trabajo, `onEvent` pa
 - `approve` y `reject`, cuando se decide su aprobación, y `timeout`, cuando la decidió el tiempo de espera de la aprobación;
 - `delete`, cuando se elimina el trabajo;
 - `any`, cualquiera de ellos.
+
+Una aprobación en varias [etapas](../forms/approval.html#approvers-and-stages) envía `approve` una sola vez, cuando se aprueba su última etapa. Un paso de un formulario multistep puede tener sus propias `notifications`: envían su `launch` y cómo terminó, mientras que los eventos de su aprobación siguen las `notifications` del formulario.
 
 Un formulario que quiere enterarse de cada decisión sobre sus aprobaciones, y de los fallos, combina las dos:
 

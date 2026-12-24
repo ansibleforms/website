@@ -3,7 +3,7 @@ layout: default
 title: "Versiones"
 parent: "Aviso legal"
 nav_order: 2
-translated_from: e1005be5280055be5157552984ddfeb270d12560
+translated_from: 66d7c98c1172f84b9672c6ce1d9c295b3d5338e7
 ---
 
 # Versiones
@@ -44,9 +44,9 @@ Un clic en una fila, o **Editar** en su menú, abre la [página de la versión](
 
 | Campo | Significado |
 |---|---|
-| **Título** | El título del diálogo, como Condiciones de uso |
+| **Título** | El título del diálogo, como Condiciones de uso, de 200 caracteres como máximo |
 | **Texto** | Lo que aceptan los usuarios, como mucho 20000 caracteres. Texto plano: se conservan los saltos de línea |
-| **Casilla** | Lo que marcan los usuarios antes de poder aceptar, al principio "He leído y acepto estas condiciones." |
+| **Casilla** | Lo que marcan los usuarios antes de poder aceptar, al principio "He leído y acepto estas condiciones.", de 200 caracteres como máximo |
 
 Los tres son obligatorios. La versión habilitada hasta entonces sigue siendo la que aceptan los usuarios, así que puedes preparar un texto nuevo con antelación.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Narzędzia"
 parent: "Serwer MCP"
 nav_order: 2
-translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
+translated_from: 59b89ee86e8600d66e8b6d9433741ed9199b3848
 ---
 
 # Narzędzia
@@ -33,7 +33,7 @@ Serwer MCP oferuje do 15 narzędzi. Sześć jest oferowanych każdemu użytkowni
 | `get_schedule` | Jeden harmonogram, z jego extra vars (te wyglądające na sekrety są maskowane) i wynikiem ostatniego uruchomienia. | `allowPlannedJobs` lub `allowScheduledJobs` |
 | `delete_schedule` | Anuluje zaplanowane uruchomienie lub usuwa harmonogram, który użytkownik może widzieć. | `allowPlannedJobs` lub `allowScheduledJobs` |
 | `list_stored_jobs` | [Zapisane zadania](../jobs/stored-jobs.html), które użytkownik może widzieć, łącznie z udostępnionymi, bez ich wartości. | `allowStoredJobs` |
-| `get_stored_job` | Jedno zapisane zadanie z jego wartościami, według `id` albo według `form` i `name` spośród własnych zadań użytkownika. | `allowStoredJobs` |
+| `get_stored_job` | Jedno zapisane zadanie z jego wartościami, według `id` albo według `form` i `name` spośród własnych zadań użytkownika. Pola haseł formularza są pomijane, a wartości wyglądające na sekrety maskowane. | `allowStoredJobs` |
 | `store_job` | Zapisuje wartości formularza pod nazwą, tak jak robi to **Zapisz** w formularzu. | `allowStoredJobs` |
 | `delete_stored_job` | Usuwa jedno z własnych zapisanych zadań użytkownika; z `showSettings` zadanie dowolnej osoby. | `allowStoredJobs` |
 

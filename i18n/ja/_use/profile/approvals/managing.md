@@ -3,7 +3,7 @@ layout: default
 title: "委任の管理"
 parent: "承認"
 nav_order: 3
-translated_from: b6a61579849e54a912aabcead639f8cedcee1329
+translated_from: 0e7e776d5522db6be72a855a9b4ad8e997202376
 ---
 
 # 委任の管理
@@ -29,7 +29,7 @@ translated_from: b6a61579849e54a912aabcead639f8cedcee1329
 
 ## 設定ですべての委任
 
-**設定 > アクセス > 委任** には、管理者向けにすべてのユーザーの委任が、委任先の前にユーザー、グループ、ロールのアイコン付きで表示されます。 **委任を追加** と **編集** で同じダイアログが開き、 **ユーザー** も入力できます。委任は、用途の種類 **委任** を持つリポジトリの `controller_approval_delegations:` リスト（[コードとしての設定](../../repositories/config-types.html#approval-delegations) を参照）や、構成シードの `approval_delegations:` セクションからも作成できます。
+**設定 > アクセス > 委任** には、ロールオプション `showSettings` 、または 7.13.0 からは `showAccessSettings` を持つユーザー向けに、すべてのユーザーの委任が、委任先の前にユーザー、グループ、ロールのアイコン付きで表示されます。 **委任を追加** と **編集** で同じダイアログが開き、 **ユーザー** も入力できます。委任は、用途の種類 **委任** を持つリポジトリの `controller_approval_delegations:` リスト（[コードとしての設定](../../repositories/config-types.html#approval-delegations) を参照）や、構成シードの `approval_delegations:` セクションからも作成できます。
 
 ```yaml
 controller_approval_delegations:
