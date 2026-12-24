@@ -3,7 +3,7 @@ layout: default
 title: "Einen Job verfolgen"
 parent: "Jobs"
 nav_order: 3
-translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
+translated_from: b864657b77cc2094e7694b747a6db15019901799
 ---
 
 # Einen Job verfolgen

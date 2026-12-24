@@ -3,7 +3,7 @@ layout: default
 title: "ジョブの操作"
 parent: "ジョブ"
 nav_order: 4
-translated_from: 4feede281d705b9efc75686065efa838cb7613f4
+translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
 ---
 
 # ジョブの操作

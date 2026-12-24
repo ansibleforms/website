@@ -3,7 +3,7 @@ layout: default
 title: "模式"
 parent: "AnsibleForms 运行器"
 nav_order: 1
-translated_from: 24cde7c97385d4cf06cf2cdb0410de7507f17909
+translated_from: 2c4651b85c2288d12177626880466aae60ad68f3
 ---
 
 # 运行器如何与控制器通信
