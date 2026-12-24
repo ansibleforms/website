@@ -29,5 +29,5 @@ Cada grupo de pantallas tiene su propia página:
 |---|---|
 | [Formularios y trabajos](forms-and-jobs.html) | Iniciar sesión, el panel principal, rellenar un formulario y seguir sus trabajos |
 | [Diseñador y git](designer-and-git.html) | Editar formularios y guardarlos en git |
-| [Administración](administration.html) | El menú Configuración: el sistema, su apariencia, el acceso, las conexiones y los registros |
+| [Administración](administration.html) | El menú Configuración: el sistema, su apariencia, el acceso y las conexiones, y las páginas de observabilidad |
 | [Ajustes personales](personal-settings.html) | Tu perfil y el tema oscuro |

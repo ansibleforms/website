@@ -29,5 +29,5 @@ Ogni gruppo di schermate ha la sua pagina:
 |---|---|
 | [Moduli e job](forms-and-jobs.html) | L'accesso, la dashboard, la compilazione di un modulo e il monitoraggio dei suoi job |
 | [Designer e git](designer-and-git.html) | Modificare i moduli e tenerli in git |
-| [Amministrazione](administration.html) | Il menu Impostazioni: il sistema, il suo aspetto, l'accesso, le connessioni e i log |
+| [Amministrazione](administration.html) | Il menu Impostazioni: il sistema, il suo aspetto, l'accesso e le connessioni, e le pagine di osservabilità |
 | [Impostazioni personali](personal-settings.html) | Il tuo profilo e il tema scuro |

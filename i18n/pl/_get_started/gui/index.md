@@ -29,5 +29,5 @@ Każda grupa widoków ma własną stronę:
 |---|---|
 | [Formularze i zadania](forms-and-jobs.html) | Logowanie, pulpit, wypełnianie formularza i śledzenie jego zadań |
 | [Projektant i git](designer-and-git.html) | Edycja formularzy i przechowywanie ich w git |
-| [Administracja](administration.html) | Menu Ustawienia: system, wygląd, dostęp, połączenia i dzienniki |
+| [Administracja](administration.html) | Menu Ustawienia: system, wygląd, dostęp i połączenia, oraz strony obserwowalności |
 | [Ustawienia osobiste](personal-settings.html) | Twój profil i ciemny motyw |

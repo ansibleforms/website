@@ -29,5 +29,5 @@ Jede Gruppe von Bildschirmen hat eine eigene Seite:
 |---|---|
 | [Formulare und Jobs](forms-and-jobs.html) | Die Anmeldung, das Dashboard, das Ausfüllen eines Formulars und das Verfolgen seiner Jobs |
 | [Designer und Git](designer-and-git.html) | Formulare bearbeiten und in Git aufbewahren |
-| [Administration](administration.html) | Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff, Verbindungen und Protokolle |
+| [Administration](administration.html) | Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff und Verbindungen, und die Seiten unter Observability |
 | [Persönliche Einstellungen](personal-settings.html) | Ihr Profil und das dunkle Theme |

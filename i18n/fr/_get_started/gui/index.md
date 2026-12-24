@@ -29,5 +29,5 @@ Chaque groupe d'écrans a sa propre page :
 |---|---|
 | [Formulaires et jobs](forms-and-jobs.html) | La connexion, le tableau de bord, remplir un formulaire et suivre ses jobs |
 | [Concepteur et git](designer-and-git.html) | Modifier des formulaires et les garder dans git |
-| [Administration](administration.html) | Le menu Paramètres : le système, son apparence, les accès, les connexions et les journaux |
+| [Administration](administration.html) | Le menu Paramètres : le système, son apparence, les accès et les connexions, et les pages d'observabilité |
 | [Paramètres personnels](personal-settings.html) | Votre profil et le thème sombre |
