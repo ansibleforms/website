@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-O dump é feito com `--no-tablespaces`, por isso não é necessária a permissão `PROCESS` ao nível do servidor, e salta as tabelas que descrevem os processos em execução (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). O restauro reprodu-lo com o mesmo utilizador. A página **Estado** mostra um aviso na sua verificação **Utilizador da base de dados** quando o utilizador tem permissões em todas as bases de dados, como tem o `root`.
+O dump é feito com `--no-tablespaces`, por isso não é necessária a permissão `PROCESS` ao nível do servidor, e salta as tabelas que descrevem os processos em execução (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). O restauro reprodu-lo com o mesmo utilizador. A página **Estado** mostra um aviso na sua verificação **Utilizador da base de dados** quando o utilizador tem permissões em todas as bases de dados, como tem o `root`.
 
 ---
 

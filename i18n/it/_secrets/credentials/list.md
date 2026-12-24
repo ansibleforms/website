@@ -29,8 +29,8 @@ Il passaggio **Accesso** contiene ogni campo del tipo, indirizzo compreso; non c
 
 | Tipi | Campi del passaggio Accesso |
 |---|---|
-| Tutti i tipi tranne CyberArk e Chiave di firma | La password, o ciò che ne fa le veci: la **Password** di LDAP (la sua password di bind), il **Client secret** di Entra ID e Open ID, il **Token** di HashiCorp Vault e AnsibleForms, il **Token API** di Semaphore, Rundeck e Jenkins, il **Token** o la **Password** di AWX, AAP, Ascender e Git, la **Password o token** di un registro di container. Nessuna per una chiave privata SSH o un relay SMTP; facoltativa con un certificato Entra ID |
-| Tutti i tipi tranne HashiCorp Vault, AnsibleForms, Semaphore, Rundeck e Chiave di firma | L'utente: l'AppID di CyberArk, il bind DN di LDAP, il client ID di Entra ID e Open ID; obbligatorio per un registro di container. Nessuno con **Token** (AWX, AAP, Ascender, Git) o **Nessun accesso** (SMTP) |
+| Tutti i tipi tranne CyberArk e Chiave di firma | La password, o ciò che ne fa le veci: la **Password dell'utente di bind** di LDAP, il **Client secret** di Entra ID e Open ID, il **Token** di HashiCorp Vault, AnsibleForms e Collettore di tracce, il **Token API** di Semaphore, Rundeck e Jenkins, il **Token** o la **Password** di AWX, AAP, Ascender e Git, la **Password o token** di un registro di container. Nessuna per una chiave privata SSH o un relay SMTP; facoltativa con un certificato Entra ID |
+| Tutti i tipi tranne HashiCorp Vault, AnsibleForms, Semaphore, Rundeck e Chiave di firma | L'utente: l'AppID di CyberArk, il bind DN di LDAP, il client ID di Entra ID e Open ID; obbligatorio per un registro di container, facoltativo per un collettore di tracce. Nessuno con **Token** (AWX, AAP, Ascender, Git) o **Nessun accesso** (SMTP) |
 | SSH, Database | **Host** e **Porta**; per un database anche il suo **Motore** e il **Database** |
 | SSH | Dalla 7.6.0 **Accedi con**: **Password**, o **Chiave privata** con la **Chiave privata** e la sua **Passphrase** facoltativa |
 | AWX, AAP, Ascender, Git | Dalla 7.6.0 **Accedi con**: **Token** (nessun utente) o **Password** (un utente e la sua password) |
@@ -41,9 +41,10 @@ Il passaggio **Accesso** contiene ogni campo del tipo, indirizzo compreso; non c
 | Open ID | **Issuer** (obbligatorio) e **URI di reindirizzamento** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Server**, l'indirizzo a cui accede, obbligatorio, con **Salta la verifica del certificato** e il **Bundle CA** |
 | CyberArk | **Certificato client** e **Chiave client** |
+| Collettore di tracce | **Header del token**, l'intestazione che porta il token, `Authorization` se vuoto |
 | Chiave di firma | La **Chiave privata** cosign (obbligatoria) e la sua password, la **Passphrase** |
 
-Con **Punta a una chiave**, utente e password non vengono chiesti: li fornisce l'archivio. Il passaggio **Accesso** mantiene allora solo i campi di indirizzo del tipo (SSH, database, server di posta e di directory, l'indirizzo di un server, l'host e la porta facoltativi di Utente e password e API dalla 7.6.0), e un accesso Git o Registro di container non ha alcun passaggio **Accesso**: si salva dal passaggio **Archivio**.
+Con **Punta a una chiave**, utente e password non vengono chiesti: li fornisce l'archivio. Il passaggio **Accesso** mantiene allora solo i campi di indirizzo del tipo (SSH, database, server di posta e di directory, l'indirizzo di un server, l'host e la porta facoltativi di Utente e password e API dalla 7.6.0, l'utente e l'header del token di un collettore di tracce), e un accesso Git o Registro di container non ha alcun passaggio **Accesso**: si salva dal passaggio **Archivio**.
 
 Con **Scrivi in una chiave** (da 7.6.0), il passaggio **Accesso** chiede utente e password, offrendo solo le scelte con una password (vedi [Come accede una credenziale](types.html#how-a-credential-signs-in)), e **Salva** li scrive nell'archivio al **Riferimento**; AnsibleForms conserva solo l'archivio e il riferimento. Vengono offerti solo gli archivi che consentono la scrittura, e **Aggiungi archivio di segreti** ne crea uno con la scrittura già attiva. Una chiave che contiene già un segreto viene sostituita solo se **Sovrascrivi un segreto già presente** è spuntato, vedi [Scrivere le credenziali](../secret-stores/#writing-credentials).
 

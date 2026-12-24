@@ -18,7 +18,7 @@ Condicions que cada usuari accepta una vegada abans d'utilitzar l'aplicació, re
 
 ---
 
-Per a administradors: demana a tots els usuaris que acceptin unes condicions d'ús, a **Configuració > Accés > Avís legal**, amb l'opció de rol `showSettings`.
+Per a administradors: demana a tots els usuaris que acceptin unes condicions d'ús, a **Configuració > Accés > Avís legal**, amb l'opció de rol `showSettings` o, des de la 7.13.0, `showAccessSettings`.
 
 ---
 

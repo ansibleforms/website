@@ -33,7 +33,7 @@ Le menu Paramètres : le système, son apparence, les accès et les connexions, 
 |---|---|
 | `showAppearanceSettings` | Les pages **Apparence** |
 | `showAccessSettings` | Les pages **Accès**, sauf **LDAP** et **SSO**, depuis la 7.13.0 ; seul ce qui n'a pas plus de droits que l'utilisateur lui-même peut être modifié |
-| `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
+| `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** et **Traçage** ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
 
 Voir [Rôles](../repositories/role-options.html) pour les options de rôle.
 
@@ -47,11 +47,13 @@ Depuis la 7.3.0, les listes des paramètres et les pages d'enregistrement partag
 |---|---|
 | Champ de recherche | En premier sur cette ligne dans chaque page de paramètres et chaque page d'enregistrement. Un mot filtre tous les onglets à la fois : les champs, lignes ou entrées qui correspondent s'affichent sous le nom de leur onglet |
 | Taille de page | Un tableau affiche autant de lignes que l'écran en contient tant qu'aucune taille de page n'est choisie : 10, 20, 50 ou 100 |
-| Colonnes | Chaque colonne nommée se trie, et une cellule vide affiche `–` |
+| Colonnes | Chaque colonne nommée se trie, et une cellule vide affiche `–`. Faites glisser le trait à droite de l'en-tête d'une colonne pour la redimensionner, depuis la 7.1.0 ; un double-clic lui rend sa propre largeur |
+| Bouton **Colonnes** | Affiche ou masque des colonnes. **Enregistrer le préréglage** garde le choix sous un nom, dans ce navigateur |
+| **Exporter en CSV** | Enregistre les lignes cochées, ou toutes celles que garde la recherche quand aucune n'est cochée, avec toutes leurs colonnes |
 | Cases à cocher | Les lignes n'en ont que là où l'on peut faire quelque chose avec les lignes cochées, et le menu de ligne (⋮) propose la même action |
 | Menu de ligne | Des libellés courts, comme **Modifier** et **Supprimer**. Une liste avec une colonne **Activé** la met en premier, et propose **Activer** ou **Désactiver** dans chaque menu de ligne, selon le cas |
 
-Les listes avec une colonne **Activé** sont les fournisseurs SSO, les annuaires LDAP, les runners, les planifications, les canaux de notification, les serveurs syslog, les annonces, les étiquettes et les versions de l'avertissement, et depuis la 7.9.0 les dépôts, les registres, les identifiants, les coffres de secrets, les bases de données et les builders.
+Les listes avec une colonne **Activé** sont les fournisseurs SSO, les annuaires LDAP, les runners, les planifications, les canaux de notification, les serveurs syslog, les annonces, les étiquettes et les versions de l'avertissement, et depuis la 7.9.0 les dépôts, les registres, les identifiants, les coffres de secrets, les bases de données et les builders, et depuis la 7.13.0 les collecteurs de traces.
 
 ---
 
@@ -61,7 +63,7 @@ L'instance elle-même : ses paramètres, son état de santé et ses sauvegardes.
 
 | Page | À quoi elle sert |
 |---|---|
-| **Général** | Les variables d'environnement, en onglets de Serveur à Journalisation. Voir [Variables d'environnement](../customization/). |
+| **Général** | Les variables d'environnement du serveur, en onglets de Serveur à Journalisation, sauf celles que modifie une autre page (**MCP**, **Assistant de chat**, les [tâches système](../jobs/system-tasks.html)) ou que seul l'environnement définit, comme `OTEL_*`. Voir [Variables d'environnement](../customization/). |
 | **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données et des dossiers locaux du concepteur. Voir [Sauvegardes](../production/backups.html). |
 
 ![Paramètres > Général](../assets/screenshots/settings.jpg)

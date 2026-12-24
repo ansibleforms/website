@@ -95,8 +95,8 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
 
 | `RTE_ENGINE` | 运行器需要什么 |
 |---|---|
-| `docker` | 挂载 Docker 套接字（位于其他位置时用 `RTE_ENGINE_SOCKET` 或 `DOCKER_HOST`） |
-| `podman` | 挂载 Podman 套接字（位于其他位置时用 `RTE_ENGINE_SOCKET` 或 `CONTAINER_HOST`） |
+| `docker` | 挂载 Docker 套接字（位于其他位置时用 `RTE_ENGINE_SOCKET` 或 `unix://` 形式的 `DOCKER_HOST`） |
+| `podman` | 挂载 Podman 套接字（位于其他位置时用 `RTE_ENGINE_SOCKET` 或 `unix://` 形式的 `CONTAINER_HOST`） |
 | `kubernetes` | 一个 pod，其服务账号拥有所需的 [Role](kubernetes.html#the-role) |
 
 未设置 `RTE_ENGINE` 时，它在 pod 中运行则选择 `kubernetes`，否则选择 `docker`。

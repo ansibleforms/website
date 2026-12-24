@@ -174,7 +174,7 @@ Gebruik de informatie van de huidige gebruiker in het formulier (v4.0.2).
 Het veld `__user__` wordt automatisch aan het formulier toegevoegd en kan in expressies worden gebruikt:
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ Zie https://carvel.dev/ytt/ voor meer informatie over ytt.
 
 {: .important }  
 > Deze functie is niet uitgebreid getest, en sinds ze als verbetering is toegevoegd, is er geen feedback over binnengekomen.
-> Als je ytt gebruikt, moet je de designer uitschakelen: de designer zet de YAML-bestanden om naar tussenliggende JSON en laat daarbij de ytt-syntaxis (die uit YAML-commentaar bestaat) vallen.
+> Als de basisconfiguratie, of het bestand van een repository met categorieën, constanten of rollen, een ytt-template is, toont de Designer de formulieren, categorieën en constanten alleen-lezen. Een formulierbestand met ytt-syntaxis wordt niet herkend: het opslaan in de Designer vervangt de template door het resultaat ervan, dus wijzig het waar het wordt bewaard.
 
 Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt. Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:
 
@@ -1020,7 +1020,7 @@ Een veld `list` opent het subformulier waarnaar het verwijst één keer per rij:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 De extravar `servers` die naar Ansible gaat, is een array van objecten: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ Het veld `yaml` heeft drie modi:
 |---|---|---|
 | **Editor** | standaard | Toont een volledige YAML-editor met syntaxiskleuring waarin de gebruiker direct kan typen |
 | **Alleen-lezen** | `readonly: true` | Toont de YAML-waarde als opgemaakte alleen-lezen tekst, zonder bewerken |
-| **Subformulier** | `subform: MySubform` | Verbergt de ruwe editor; opent bij een klik het subformulier als drilldown-editor |
+| **Subformulier** | `subform: MySubform` | Verbergt de ruwe editor; opent bij een klik het subformulier in een dialoogvenster |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Uploaden en downloaden: de velden `list` en `yaml`:**

@@ -35,7 +35,7 @@ Vom ersten bis zum letzten Tag, beide eingeschlossen, in der Zeitzone der App (*
 - Sie zählen einmal im Quorum der Stufe, wer auch immer für Sie abstimmt.
 - Die Stimmen des Jobs sagen, wer für wen abgestimmt hat: `approved by john, for ldap/maria`.
 - Über eine Gruppe oder Rolle sagen sie auch, welche: `approved by john (ldap/DBAs), for ldap/maria`.
-- Ihre Vertretung stimmt nie für Sie bei einem Job ab, den Sie selbst gestartet haben, außer die Genehmigung setzt `allowSelf`.
+- Ihre Vertretung genehmigt nie für Sie einen Job, den Sie selbst gestartet haben, außer die Genehmigung setzt `allowSelf`, darf ihn aber ablehnen.
 - Ihre Vertretung kann nicht weitergeben, was Sie übertragen haben, und eine Vertretung wirkt nicht, solange einer von Ihnen gesperrt ist.
 - Die Glocke und **Jobs > Wartet auf Genehmigung** zeigen Ihrem Vertreter die Jobs, die auf Sie warten. Eine Nachricht geht weiterhin nur an die Adressen und Kanäle, die das Formular nennt, sagen Sie es also Ihrem Vertreter oder verwenden Sie einen gemeinsamen Kanal.
 - Ihr Vertreter kann auch aus Slack abstimmen: Die Stimme zählt dort für Sie wie in der App.
@@ -70,3 +70,4 @@ Dann **Beginn** und **Ende**, der erste und der letzte Tag, und ein optionaler *
 - **Vertretung entfernen** im Menü einer Zeile beendet eine.
 - Eine in einem Repository oder im Config-Seed aufbewahrte Vertretung zeigt stattdessen ein Schloss und wird dort geändert.
 - Eine beendete Vertretung wird nicht mehr aufgelistet.
+- Ist die [Rollenoption](../../repositories/role-options.html) `allowApprovalDelegation` ausgeschaltet, können Sie keine Vertretung einrichten, und Ihre bereits eingerichteten Vertretungen zählen nicht mehr.

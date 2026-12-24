@@ -52,7 +52,7 @@ Una versión se busca por su número, así que nunca cambies el número de una q
 | Campo | Significado |
 |---|---|
 | `version` | Su número, desde 1. Obligatorio |
-| `title`, `text`, `checkbox_label` | Lo que muestra el diálogo |
+| `title`, `text`, `checkbox_label` | Lo que muestra el diálogo: un título y una etiqueta de 200 caracteres como máximo, un texto de 20000 como máximo |
 | `enabled` | Si los usuarios aceptan esta; una versión como mucho |
 | `ask_again` | Con un título, un texto o una etiqueta modificados, `true` vuelve a pedirlo a todos los que la aceptaron |
 

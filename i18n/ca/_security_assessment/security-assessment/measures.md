@@ -29,7 +29,7 @@ Les parts i què conté cadascuna:
 | Part | Què fa | Què conté |
 |---|---|---|
 | Aplicació | La interfície web, l'API REST, el planificador | Cap dada pròpia: tot és a la base de dades |
-| MySQL o MariaDB | La base de dades de l'aplicació | Usuaris, grups, credencials (xifrades), tasques amb les seves extravars i la seva sortida, el registre d'auditoria |
+| MySQL o MariaDB | La base de dades de l'aplicació | Usuaris, grups, credencials (xifrades), tasques amb les seves extravars (els camps de contrasenya, xifrats) i la seva sortida, el registre d'auditoria |
 | Runner d'AnsibleForms | Executa cada playbook en un contenidor propi, a partir de la imatge d'un entorn d'execució | Els fitxers de les tasques que executa, els secrets d'una tasca només mentre aquesta s'executa, i l'accés al socket o a l'API del motor de contenidors |
 | Builder d'AnsibleForms | Opcional: compila les imatges dels entorns d'execució i les envia al teu registre | L'inici de sessió al registre i la clau de signatura d'una compilació, només mentre s'executa |
 | Carpeta persistent | La configuració, els formularis, els playbooks i les pujades | Els fitxers que fan servir els formularis i els playbooks |
@@ -40,7 +40,7 @@ Consulta [Com funciona](../how-it-works.html) per veure el conjunt, i [El límit
 
 ## Inici de sessió
 
-Cada pàgina i cada crida a l'API que llegeix o canvia dades necessita un usuari amb la sessió iniciada. Els pocs endpoints oberts sense sessió serveixen el mateix inici de sessió, les sondes de salut, la versió, el nom i el logotip de la instància, la documentació de l'API i la configuració de la base de dades d'una primera arrencada, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` tanca:
+Cada pàgina i cada crida a l'API que llegeix o canvia dades necessita un usuari amb la sessió iniciada. Els pocs endpoints oberts sense sessió serveixen el mateix inici de sessió, les sondes de salut, la versió, l'aspecte de la instància (nom, logotip, icona, etiquetes, anuncis i valors per defecte), la documentació de l'API i la configuració de la base de dades d'una primera arrencada, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` tanca. Les mètriques i els endpoints propis dels runners comproven, en canvi, un token propi:
 
 | Mètode | Com funciona |
 |---|---|
@@ -73,10 +73,11 @@ Les contrasenyes, els tokens i les claus es xifren abans d'escriure's a la base 
 * Tots els secrets desats (credencials, la contrasenya de vinculació LDAP, els tokens dels runners, els secrets de client de l'inici de sessió únic, les adreces dels webhooks i les claus d'API) es xifren amb AES-256 i un vector d'inicialització aleatori per a cada valor, sota el [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) que defineixes tu.
 * Cap crida a l'API ni cap pàgina de configuració no mostra un secret desat, i les còpies de seguretat ometen els secrets mestres.
 * Els secrets es poden quedar al teu vault: [HashiCorp Vault i CyberArk](../secret-stores/) es llegeixen quan una tasca els necessita.
+* Des de la 7.13.0 els camps de contrasenya del formulari d'una tasca també es xifren amb AES-256-GCM a la tasca desada a la base de dades, amb una clau derivada d'`ENCRYPTION_SECRET`.
 * Els secrets d'una tasca arriben al runner segellats amb AES-256-GCM, amb una clau derivada del seu token.
 * Les extravars el nom de les quals sembla un secret s'emmascaren a la vista de la tasca, i els camps de contrasenya sempre, vegeu [Dades de les tasques](../security/hardening.html#job-data). Els secrets de les credencials que fa servir una tasca també s'emmascaren a la seva sortida.
 
-La resta de la base de dades (les tasques, les seves extravars i la seva sortida) es desa tal com és: protegeix-la amb el xifratge en repòs i el control d'accés de la mateixa base de dades, vegeu [La base de dades](../security/hardening.html#the-database).
+La resta de la base de dades (incloses les altres extravars de les tasques i la seva sortida) es desa tal com és: protegeix-la amb el xifratge en repòs i el control d'accés de la mateixa base de dades, vegeu [La base de dades](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms només es connecta al que configura un administrador:
 | Servidors git | Quan es configura un repositori |
 | Servidor de correu, Slack, Teams, Telegram, webhooks | Quan es configura un canal de notificació |
 | HashiCorp Vault, CyberArk | Quan es configura un magatzem de secrets |
+| Col·lectors de traces d'OpenTelemetry, des de la 7.13.0 | Quan se'n configura un, a [Traces](../production/tracing.html) o a l'entorn |
 | Un proveïdor de models (Anthropic, OpenAI i altres) | Només amb l'[assistent de xat](../chat/) activat, que per defecte està desactivat |
 | Hosts, API i bases de dades indicats als formularis | Quan els criden les expressions d'un formulari, les seves consultes o un playbook |
 | Servidors syslog | Quan es configura el reenviament de l'auditoria o dels registres |

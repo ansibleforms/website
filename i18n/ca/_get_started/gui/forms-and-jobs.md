@@ -41,6 +41,10 @@ El tauler principal mostra tots els formularis disponibles, organitzats per cate
 
 ![Tauler principal](../assets/screenshots/dashboard.jpg)
 
+La lupa de la capçalera, `/` o `Ctrl+K` (`Cmd+K` en un Mac) obre una cerca entre els formularis i les pàgines que pots obrir: les fletxes es mouen pels resultats i `Enter` n'obre un.
+
+Després d'una actualització, una pestanya que ja era oberta mostra *Hi ha disponible una versió més nova d'AnsibleForms.* sota la capçalera. **Torna a carregar** carrega la versió nova; res no es torna a carregar tot sol, així que desa primer el que hagis escrit en un formulari.
+
 ---
 
 ## Un formulari

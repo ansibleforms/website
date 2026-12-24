@@ -29,8 +29,8 @@ Der Schritt **Anmeldung** enthält jedes Feld des Typs, die Adresse eingeschloss
 
 | Typen | Felder des Schritts Anmeldung |
 |---|---|
-| Jeder Typ außer CyberArk und Signaturschlüssel | Das Passwort oder was dafür steht: das **Passwort** bei LDAP (sein Bind-Passwort), das **Client-Secret** bei Entra ID und Open ID, das **Token** bei HashiCorp Vault und AnsibleForms, das **API-Token** bei Semaphore, Rundeck und Jenkins, **Token** oder **Passwort** bei AWX, AAP, Ascender und Git, **Passwort oder Token** bei einer Container-Registry. Keines bei einem privaten SSH-Schlüssel oder einem SMTP-Relay; optional mit einem Entra-ID-Zertifikat |
-| Jeder Typ außer HashiCorp Vault, AnsibleForms, Semaphore, Rundeck und Signaturschlüssel | Der Benutzer: die AppID bei CyberArk, der Bind-DN bei LDAP, die Client-ID bei Entra ID und Open ID; erforderlich bei einer Container-Registry. Keiner mit **Token** (AWX, AAP, Ascender, Git) oder **Keine Anmeldung** (SMTP) |
+| Jeder Typ außer CyberArk und Signaturschlüssel | Das Passwort oder was dafür steht: das **Passwort des Bind-Benutzers** bei LDAP, das **Client-Secret** bei Entra ID und Open ID, das **Token** bei HashiCorp Vault, AnsibleForms und Trace-Collector, das **API-Token** bei Semaphore, Rundeck und Jenkins, **Token** oder **Passwort** bei AWX, AAP, Ascender und Git, **Passwort oder Token** bei einer Container-Registry. Keines bei einem privaten SSH-Schlüssel oder einem SMTP-Relay; optional mit einem Entra-ID-Zertifikat |
+| Jeder Typ außer HashiCorp Vault, AnsibleForms, Semaphore, Rundeck und Signaturschlüssel | Der Benutzer: die AppID bei CyberArk, der Bind-DN bei LDAP, die Client-ID bei Entra ID und Open ID; erforderlich bei einer Container-Registry, optional bei einem Trace-Collector. Keiner mit **Token** (AWX, AAP, Ascender, Git) oder **Keine Anmeldung** (SMTP) |
 | SSH, Datenbank | **Host** und **Port**; bei einer Datenbank außerdem ihre **Engine** und **Datenbank** |
 | SSH | Ab 7.6.0 **Anmelden mit**: **Passwort**, oder **Privater Schlüssel** mit dem **Privater Schlüssel** und seiner optionalen **Passphrase** |
 | AWX, AAP, Ascender, Git | Ab 7.6.0 **Anmelden mit**: **Token** (kein Benutzer) oder **Passwort** (ein Benutzer und sein Passwort) |
@@ -41,9 +41,10 @@ Der Schritt **Anmeldung** enthält jedes Feld des Typs, die Adresse eingeschloss
 | Open ID | **Issuer** (erforderlich) und **Umleitungs-URI** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Server**, die Adresse, bei der er sich anmeldet, erforderlich, mit **Zertifikatsprüfung überspringen** und dem **CA-Bundle** |
 | CyberArk | **Client-Zertifikat** und **Client-Schlüssel** |
+| Trace-Collector | **Token-Header**, der Header, der das Token trägt, `Authorization`, wenn leer |
 | Signaturschlüssel | Der **Private Schlüssel** von cosign (erforderlich) und sein Passwort, die **Passphrase** |
 
-Mit **Auf einen Schlüssel verweisen** werden Benutzer und Passwort nicht abgefragt: Der Store liefert sie. Der Schritt **Anmeldung** behält dann nur die Adressfelder des Typs (SSH, Datenbank, Mail- und Verzeichnisserver, eine Serveradresse, ab 7.6.0 der optionale Host und Port von Benutzer und Passwort und API), und eine Anmeldung bei Git oder einer Container-Registry hat gar keinen Schritt **Anmeldung**: Sie wird im Schritt **Speicher** gespeichert.
+Mit **Auf einen Schlüssel verweisen** werden Benutzer und Passwort nicht abgefragt: Der Store liefert sie. Der Schritt **Anmeldung** behält dann nur die Adressfelder des Typs (SSH, Datenbank, Mail- und Verzeichnisserver, eine Serveradresse, ab 7.6.0 der optionale Host und Port von Benutzer und Passwort und API, Benutzer und Token-Header eines Trace-Collectors), und eine Anmeldung bei Git oder einer Container-Registry hat gar keinen Schritt **Anmeldung**: Sie wird im Schritt **Speicher** gespeichert.
 
 Mit **In einen Schlüssel schreiben** (ab 7.6.0) fragt der Schritt **Anmeldung** Benutzer und Passwort ab und bietet nur die Anmeldearten mit Passwort an (siehe [Wie sich Anmeldedaten anmelden](types.html#how-a-credential-signs-in)), und **Speichern** schreibt sie an der **Referenz** in den Store; AnsibleForms behält nur Store und Referenz. Angeboten werden nur Stores, die Schreiben erlauben, und **Secret Store hinzufügen** legt einen mit bereits eingeschaltetem Schreiben an. Ein Schlüssel, der schon ein Secret enthält, wird nur ersetzt, wenn **Ein vorhandenes Geheimnis überschreiben** angehakt ist, siehe [Anmeldedaten schreiben](../secret-stores/#writing-credentials).
 

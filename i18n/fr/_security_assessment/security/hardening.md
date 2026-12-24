@@ -41,7 +41,7 @@ Les tentatives de deviner un mot de passe sont freinées par trois limites. Les 
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Combien de temps un compte reste verrouillé, et la fenêtre pendant laquelle les échecs sont comptés. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Les requêtes par minute depuis une adresse, par nœud d'application, sur la connexion, la déconnexion, le rafraîchissement du jeton et les callbacks d'authentification unique. |
 
-Un compte verrouillé ou une adresse retenue reçoit `429` avec un en-tête `Retry-After`, avant toute vérification de mot de passe et que le compte existe ou non ; au-delà de `AUTH_RATE_LIMIT`, la réponse est aussi `429`. Une connexion réussie remet à zéro le compteur du compte, tout comme un admin qui définit le mot de passe de l'utilisateur. `0` désactive une limite ; `LOGIN_LOCKOUT_MINUTES=0` désactive à la fois le verrouillage et la limite par adresse.
+Un compte verrouillé ou une adresse retenue reçoit `429` avec un en-tête `Retry-After`, avant toute vérification de mot de passe et que le compte existe ou non ; au-delà de `AUTH_RATE_LIMIT`, la réponse est aussi `429`. Un mot de passe actuel erroné, quand un utilisateur change le sien, compte comme une connexion échouée. Une connexion réussie remet à zéro le compteur du compte, tout comme un admin qui définit le mot de passe de l'utilisateur. `0` désactive une limite ; `LOGIN_LOCKOUT_MINUTES=0` désactive à la fois le verrouillage et la limite par adresse.
 
 `LOGIN_MAX_FAILURES_PER_IP` et `AUTH_RATE_LIMIT` comptent par adresse du client : derrière un reverse proxy, définissez `TRUST_PROXY` pour que l'adresse soit celle du client et non celle du proxy, voir [Adresses des clients](../production/reverse-proxy.html#client-addresses).
 
@@ -84,7 +84,7 @@ Depuis la 7.3.0, les fonctions d'aide REST vérifient le certificat de l'endpoin
 
 Les extravars et la sortie des jobs sont stockées dans la base de données et montrées à tous ceux qui peuvent voir le job :
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars dont la clé correspond sont affichées sous la forme `********`. La valeur par défaut est `password|secret|token` ; les champs mot de passe sont toujours masqués. Étendez-la avec les noms qu'utilisent vos formulaires, par exemple `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars dont la clé correspond sont affichées sous la forme `********`. La valeur par défaut est `password|secret|token` ; les champs mot de passe sont toujours masqués, et depuis la 7.13.0 [chiffrés](secrets/encryption-secret.html#what-it-encrypts) dans la base de données. Étendez-la avec les noms qu'utilisent vos formulaires, par exemple `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : réduit l'objet `ansibleforms_user` envoyé avec chaque job, qui contient sinon toutes les appartenances aux groupes de l'utilisateur.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) ne fait que cacher les tâches bruyantes ; cachez les secrets avec `no_log`. Les secrets des identifiants qu'utilise un job sont masqués dans sa sortie, mais pas ce qu'un playbook lit ou crée lui-même.
 
@@ -131,6 +131,7 @@ Certaines [options de rôle](../repositories/role-options.html) donnent plus que
 | `allowScheduledJobs` | Un utilisateur qui l'a voit et peut modifier toutes les planifications, et une planification s'exécute avec des droits d'admin, pour n'importe quel formulaire. Traitez-la comme une option de niveau admin. |
 | `allowBackupOps` | Inclut la **restauration**, qui remplace toute la base de données. |
 | `showSettings` | Ouvre les pages d'administration. Sans le rôle admin, elle ne permet pas de modifier les comptes et les groupes qui donnent l'administration, voir [Utilisateurs et groupes](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | Depuis la 7.13.0, gère les utilisateurs, les groupes, les délégations et l'avertissement sans les autres paramètres. Elle ne permet de modifier que les comptes et les groupes qui n'ont pas plus de droits que l'utilisateur lui-même. |
 | `showLogs` | Montre le journal du serveur, qui peut contenir des noms d'hôtes, des noms d'utilisateurs et des détails d'erreurs. |
 | `showConnectionsSettings` | Ouvre les pages de connexions : identifiants, runners, canaux de notification et plus. Ajouter, modifier et supprimer des runners et des coffres de secrets reste réservé à un admin, de même que les identifiants des connexions et des authentifications. Pour un dépôt, l'ajouter ou le supprimer et changer son adresse, sa branche ou ses indicateurs `use_for_*` restent réservés à un admin. |
 | `showAllJobLogs` | Montre les jobs de tous les utilisateurs, pas seulement ceux de l'utilisateur. |

@@ -25,6 +25,8 @@ Dla administratorów: od 7.9.0 [runner](runner/) uruchamia każde zadanie w obra
 
 Zadanie działa w obrazie wskazanym przez `RTE_IMAGE`, domyślnie `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, chyba że formularz wskazuje inny. Obraz zawiera pythona i ansible-core oraz kolekcje i biblioteki, których używają playbooki. Sam runner nie wnosi żadnego z nich: to jedna mała binarka, bez Node.js i Pythona. Inny z [publikowanych obrazów](images.html) albo twój własny z pythonem i ansible-core też działa: zbuduj go tak, jak pokazuje [Zbuduj własny obraz](images.html#build-your-own-rte), albo w [Projektancie](designer.html).
 
+Runner pobiera obraz tylko wtedy, gdy nie ma go jego host, więc obraz przebudowany pod tym samym tagiem nie jest pobierany ponownie: wykonaj dla niego `docker pull` na hoście runnera albo zbuduj go pod nowym tagiem. Na Kubernetes to samo dotyczy każdego węzła, z wyjątkiem tagu `latest`, który jest pobierany zawsze.
+
 ---
 
 ## Który obraz

@@ -64,7 +64,7 @@ Licznik wpisu w grupie **Bieżące** zmienia kolor na pomarańczowy, gdy jest w 
 Nad tabelą, w wierszu tytułu:
 
 * **pole wyszukiwania** zostawia zadania, których widoczne kolumny zawierają tekst (bez rozróżniania wielkości liter) lub których jeden z kroków ma go jako id albo cel;
-* **Zaznacz wszystkie** zaznacza wszystkie zadania, które możesz usunąć, na wszystkich stronach, a **Wyczyść zaznaczenie** je odznacza;
+* **Zaznacz wszystkie** zaznacza wszystkie zadania, które możesz usunąć, oraz wstrzymane, które możesz wznowić lub przerwać, na wszystkich stronach, a **Wyczyść zaznaczenie** je odznacza;
 * **Usuń** (z liczbą zaznaczonych zadań) usuwa razem zadania zaznaczone w pierwszej kolumnie;
 * **Wznów** i **Przerwij**, od wersji 7.10.0, działają na wstrzymane zadania spośród zaznaczonych;
 * **Kolumny** pokazuje lub ukrywa kolumny **ID**, **Formularz**, **Typ zadania**, **Czas rozpoczęcia**, **Czas zakończenia**, **Czas trwania**, **Stan** i **Uruchomione przez**; czas trwania działającego zadania rośnie na bieżąco;

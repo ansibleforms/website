@@ -28,6 +28,8 @@ El servidor desa la contrasenya amb la tasca, a les seves extravars:
 * Així, una **aprovació** pot continuar la tasca amb la contrasenya que ha introduït l'usuari.
 * Un **rellançament tal com es va executar** la pot tornar a fer servir, quan la validació del llançament no és `enforce`.
 
+Des de la 7.13.0 la contrasenya es desa xifrada, amb [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html), i només es desxifra quan la tasca va al seu runner. Una tasca desada abans conserva la contrasenya tal com era. Quan una contrasenya ja no es pot desxifrar, perquè el secret ha canviat, es rebutja el rellançament de la tasca tal com es va executar: torna a llançar el formulari i introdueix-la.
+
 La contrasenya desada només es fa servir al servidor.
 
 ---
@@ -38,6 +40,7 @@ Cap API no retorna mai una contrasenya:
 
 * Una tasca llegida a través de l'API REST o del `get_job` del servidor MCP emmascara tots els camps `password` del seu formulari, també dins de les files de llista i dels subformularis YAML.
 * `MASK_EXTRAVARS_REGEX` (per defecte `password|secret|token`) també emmascara totes les extravars el nom de les quals hi coincideix, per als secrets que no són camps de contrasenya.
+* Des de la 7.13.0, un títol o un missatge d'aprovació que anomena un camp de contrasenya, `$(field)`, en mostra la màscara a la sol·licitud d'aprovació.
 
 ---
 

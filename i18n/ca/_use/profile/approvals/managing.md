@@ -29,7 +29,7 @@ Tot usuari pot, tret que un dels seus rols desactivi l'opció de rol `allowAppro
 
 ## Totes les delegacions, a la configuració
 
-**Configuració > Accés > Delegacions** llista les delegacions de tots els usuaris, per a un admin, amb la icona d'un usuari, un grup o un rol davant de cada delegat. **Afegeix una delegació** i **Edita** obren el mateix diàleg, també amb **Usuari**. Una delegació també pot venir d'un repositori amb el tipus d'ús **Delegacions**, en una llista `controller_approval_delegations:` (vegeu [Configuració com a codi](../../repositories/config-types.html#approval-delegations)), o de la secció `approval_delegations:` del config seed:
+**Configuració > Accés > Delegacions** llista les delegacions de tots els usuaris, per a qui té l'opció de rol `showSettings` o, des de la 7.13.0, `showAccessSettings`, amb la icona d'un usuari, un grup o un rol davant de cada delegat. **Afegeix una delegació** i **Edita** obren el mateix diàleg, també amb **Usuari**. Una delegació també pot venir d'un repositori amb el tipus d'ús **Delegacions**, en una llista `controller_approval_delegations:` (vegeu [Configuració com a codi](../../repositories/config-types.html#approval-delegations)), o de la secció `approval_delegations:` del config seed:
 
 ```yaml
 controller_approval_delegations:

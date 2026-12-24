@@ -31,7 +31,7 @@ Die Seite benötigt die Rollenoption `showSettings` oder `showAppearanceSettings
 
 Ankündigungen erscheinen als Zeile unter der Kopfzeile jeder Seite, für jeden angemeldeten Benutzer, jede in der Farbe ihres Typs.
 
-Mehrere aktivierte können gleichzeitig erscheinen, die neueste zuerst. Die Anmeldeseite und ein in eine andere Website eingebettetes Formular zeigen keine.
+Mehrere aktivierte können gleichzeitig erscheinen, die neueste zuerst. Die Anmeldeseite zeigt keine.
 
 Jede hat eine Schließen-Schaltfläche. Eine geschlossene Ankündigung bleibt in diesem Browser-Tab geschlossen, bis der Tab geschlossen wird oder bis sich ihre Nachricht oder ihr Enddatum ändert. Eine gespeicherte Ankündigung erreicht sofort jeden geöffneten Browser; eine, die ihr Start- oder Enddatum erreicht, wird dort innerhalb einer Minute ein- oder ausgeblendet.
 

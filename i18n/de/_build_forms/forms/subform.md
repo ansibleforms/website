@@ -16,8 +16,8 @@ Ein wiederverwendbarer Formularbaustein für list-Felder, yaml-Felder und Wizard
 
 Ein Unterformular ist ein wiederverwendbarer Formularbaustein. Es erscheint nicht in der Kachelansicht und kann nicht direkt abgesendet werden. Stattdessen wird darauf verwiesen von:
 
-- einem [`list`](../formfields/list.html)-Feld: öffnet das Unterformular als Drilldown-Editor für jede Zeile
-- einem [`yaml`](../formfields/yaml.html)-Feld mit der Eigenschaft `subform`: öffnet das Unterformular als Drilldown-Editor für ein einzelnes Objekt
+- einem [`list`](../formfields/list.html)-Feld: öffnet das Unterformular in einem Dialog für jede Zeile
+- einem [`yaml`](../formfields/yaml.html)-Feld mit der Eigenschaft `subform`: öffnet das Unterformular in einem Dialog für ein einzelnes Objekt
 - einem [`wizard`](wizard.html)-Schritt: stellt das Unterformular als eine Seite des Wizards dar
 
 {% assign help = site.data.help %}

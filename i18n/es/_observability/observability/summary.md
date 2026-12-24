@@ -43,4 +43,4 @@ Cada grupo de abajo tiene una tarjeta con su número, y un clic en la tarjeta ab
 * **Jobs correctos hoy**
 * **Jobs fallidos hoy**
 
-Hoy empieza a medianoche en la zona horaria de tu navegador. La página muestra los trabajos que puedes ver en **Trabajos**, y los programados solo si puedes ver las programaciones. Se actualiza cada 30 segundos, y al momento cuando cambia un trabajo, un runner o un repositorio.
+Hoy empieza a medianoche en la zona horaria de tu navegador. La página muestra los trabajos que puedes ver en **Trabajos**, y los programados solo si puedes ver las programaciones. Se actualiza cada 30 segundos, y al momento cuando cambia un trabajo, un runner o un repositorio. Las comprobaciones de la página **Estado** preguntan a otros sistemas, así que se ejecutan con menos frecuencia: al abrir la página, cada 5 minutos después, y con **Actualizar**.

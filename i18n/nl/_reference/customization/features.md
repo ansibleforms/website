@@ -9,7 +9,7 @@ translated_from: 1a5f621c057550df8e1647ae7eda30b40748d0e1
 # Functies
 {: .no_toc }
 
-De designer, MCP, chat, validatie bij het starten, de jobslijst, metrics, de AWX API en het loggen van query's
+De designer, MCP, chat, validatie bij het starten, de jobslijst, metrics, tracing, de AWX API en het loggen van query's
 {: .fs-6 .fw-300 }
 
 1. TOC

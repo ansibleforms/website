@@ -33,7 +33,7 @@ El servidor MCP ofereix fins a 15 eines. Sis s'ofereixen a tots els usuaris; les
 | `get_schedule` | Una programació, amb les seves extra vars (les que semblen secrets, emmascarades) i la sortida de la seva darrera execució. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `delete_schedule` | Cancel·la una execució planificada o suprimeix una programació que l'usuari pot veure. | `allowPlannedJobs` o `allowScheduledJobs` |
 | `list_stored_jobs` | Les [tasques desades](../jobs/stored-jobs.html) que l'usuari pot veure, incloses les compartides, sense els seus valors. | `allowStoredJobs` |
-| `get_stored_job` | Una tasca desada amb els seus valors, per `id`, o per `form` i `name` entre les de l'usuari. | `allowStoredJobs` |
+| `get_stored_job` | Una tasca desada amb els seus valors, per `id`, o per `form` i `name` entre les de l'usuari. Els camps de contrasenya del formulari s'ometen, i els valors que semblen secrets s'emmascaren. | `allowStoredJobs` |
 | `store_job` | Desa valors d'un formulari amb un nom, com fa **Desa** al formulari. | `allowStoredJobs` |
 | `delete_stored_job` | Suprimeix una de les tasques desades de l'usuari mateix; amb `showSettings`, la de qualsevol. | `allowStoredJobs` |
 

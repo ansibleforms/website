@@ -117,7 +117,7 @@ W przypadku Dockera lub Podmana folder zawiera plik compose i jego `.env` z sekr
 
 **Administrator.** Hasło użytkownika `admin`, wpisywane dwukrotnie, aby literówka cię nie zablokowała. Gdy pozostanie puste, instalator generuje silne hasło.
 
-**Koniec.** Instalator generuje hasło do bazy danych i sekrety, uruchamia AnsibleForms i czeka, aż odpowie. Następnie pokazuje adres do otwarcia, użytkownika i hasło oraz folder. Runnery zainstalowane dla niego proszą o dołączenie, a administrator zatwierdza je w **Połączenia > Runnery** (zobacz [Runner](#a-runner)).
+**Koniec.** Instalator generuje hasła do bazy danych i sekrety (na Dockerze i Podmanie hasło roota MySQL to `MYSQLDB_ROOT_PASSWORD` w pliku `.env` folderu), uruchamia AnsibleForms i czeka, aż odpowie. Następnie pokazuje adres do otwarcia, użytkownika i hasło oraz folder. Runnery zainstalowane dla niego proszą o dołączenie, a administrator zatwierdza je w **Połączenia > Runnery** (zobacz [Runner](#a-runner)).
 
 ---
 
@@ -204,7 +204,7 @@ Po uruchomieniu jako root opcja *Bezpośrednio na tym serwerze* (`--mode native`
 | Co | Jak działa |
 |---|---|
 | Builder | Jego statyczny plik binarny z [wydania buildera](https://github.com/ansibleforms/builder/releases) w wersji aplikacji, sprawdzony z jego `SHA256SUMS`. Działa jako usługa `ansibleforms-builder`, pod użytkownikiem systemowym o tej samej nazwie |
-| BuildKit | Wydanie [moby/buildkit](https://github.com/moby/buildkit) ustalone przez instalator, `v0.35.1`, sprawdzone z SHA-256, który instalator też ustala. Działa jako usługa roota `ansibleforms-buildkitd`, której wymaga usługa buildera |
+| BuildKit | Wydanie [moby/buildkit](https://github.com/moby/buildkit) ustalone przez instalator, sprawdzone z SHA-256, który też on ustala. Działa jako usługa roota `ansibleforms-buildkitd`, której wymaga usługa buildera |
 
 `builder.env` zawiera klucze `.env` buildera, a do tego `BUILDER_WORK_PATH`, folder `data/`, oraz `BUILDKIT_HOST`, gniazdo BuildKit `unix:///run/buildkit/buildkitd.sock`, które może otworzyć tylko grupa buildera. Kroki budowań współdzielą sieć serwera.
 
@@ -273,7 +273,7 @@ sudo /usr/local/bin/ansibleforms-installer backup
 sudo /usr/local/bin/ansibleforms-installer upgrade
 ```
 
-`uninstall` pyta **Usunąć też dane (baza danych, formularze, playbooki, logi)?**. Aby je usunąć, wpisz nazwę instancji (wydanie Helm na Kubernetes); w przeciwnym razie usuwa kontenery, pody lub usługi i zachowuje dane.
+`uninstall` pyta **Usunąć też dane (baza danych, formularze, playbooki, logi)?**. Aby je usunąć, wpisz nazwę instancji (wydanie Helm na Kubernetes); w przeciwnym razie usuwa kontenery, pody lub usługi i zachowuje dane. Z `--yes` lub bez terminala nie pyta o nazwę: `uninstall --yes` zachowuje dane, a `uninstall --purge --yes` usuwa je od razu. Bez terminala i bez `--yes` niczego nie usuwa.
 
 {: .warning }
 > **Na Kubernetes usunięcie danych usuwa całą przestrzeń nazw** ze wszystkim, co w niej jest, także z tym, co nie należy do AnsibleForms. Zachowanie danych zachowuje wolumeny i Secrety, a instalator wypisuje polecenie, które usuwa je później.
@@ -327,7 +327,7 @@ Na Dockerze i Podmanie te zmienne środowiskowe wskazują inny obraz do zainstal
 
 ## Bez nadzoru
 
-Z `--yes` lub bez terminala instalator o nic nie pyta: flagi odpowiadają na swoje pytania, a wartości domyślne na pozostałe. Pomija język, informacje o wydaniu, hasło administratora (generowane, chyba że podano je przez `--admin-password`) i przegląd, a zamiast tego wypisuje link do informacji o wydaniu. Brakujący Docker lub Podman instaluje tylko z `--install-runtime` lub `--yes`, a runner lub builder wymaga `--app-url`. Bez `--join` prosi o dołączenie i czeka na zatwierdzenie przez administratora; z nim jest zatwierdzany od razu. Kontroler na Dockerze, z instalacją Dockera, gdy go brakuje:
+Z `--yes` lub bez terminala instalator o nic nie pyta: flagi odpowiadają na swoje pytania, a wartości domyślne na pozostałe. Pomija język, informacje o wydaniu, hasło administratora (generowane, chyba że podano je przez `--admin-password`) i przegląd, a zamiast tego wypisuje link do informacji o wydaniu. Brakujący Docker lub Podman instaluje tylko z `--install-runtime` lub `--yes`, a runner lub builder wymaga `--app-url`. Samopodpisanemu certyfikatowi tego adresu ufa tylko z `--yes`, a bez tej flagi się zatrzymuje. Bez `--join` prosi o dołączenie i czeka na zatwierdzenie przez administratora; z nim jest zatwierdzany od razu. Kontroler na Dockerze, z instalacją Dockera, gdy go brakuje:
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \

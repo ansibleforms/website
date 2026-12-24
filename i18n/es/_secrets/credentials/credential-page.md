@@ -17,10 +17,10 @@ La página de una credencial muestra los pasos de su diálogo como pestañas, m�
 | Pestaña | Qué contiene |
 |---|---|
 | Detalles | Nombre y descripción, y desde la 7.9.0 el interruptor **Habilitado** al final, que escribe **Guardar** (consulta [Desactivar una credencial](../credentials.html#turning-a-credential-off)). |
-| Tipo | Para qué sirve la credencial. |
+| Tipo | Para qué sirve la credencial. Se elige al crear la credencial y no se puede cambiar: para otro tipo, crea una credencial nueva. |
 | Acceso | Todos los campos de su tipo, como en el paso **Acceso** del diálogo: el usuario, la contraseña y dónde inicia sesión (host y puerto, la base de datos, el servidor de correo, los servidores del directorio, el inquilino o el emisor, la dirección del servidor y su TLS). El AppID, el certificado de cliente y la clave de una credencial CyberArk. Desde la 7.6.0, la opción de cómo inicia sesión, y la clave privada y la frase de contraseña de una credencial SSH. La clave privada de una clave de firma no se muestra aquí: para cambiarla, añade una clave de firma nueva y elige esa en su lugar. |
 | Almacén | Base de datos o Almacén de secretos, y el almacén y la referencia. No para CyberArk ni HashiCorp Vault. |
-| Usado por | Todo lo que nombra esta credencial: almacenes de secretos, canales de notificación, repositorios, directorios LDAP, proveedores SSO, runners, [bases de datos](../databases.html) (desde la 7.5.0), [registros](../registries.html) (desde la 7.9.0), el asistente de chat, formularios y los workflows del diseñador. Desde la 7.10.0, también los formularios que al ejecutarse forman un nombre que encaja con este, como `$(env)-db`. Una fila lo abre. |
+| Usado por | Todo lo que nombra esta credencial: almacenes de secretos, canales de notificación, repositorios, directorios LDAP, proveedores SSO, runners, [bases de datos](../databases.html) (desde la 7.5.0), [registros](../registries.html) (desde la 7.9.0), [colectores de trazas](../production/tracing.html) (desde la 7.13.0), el asistente de chat, formularios y los workflows del diseñador. Desde la 7.10.0, también los formularios que al ejecutarse forman un nombre que encaja con este, como `$(env)-db`. Una fila lo abre. |
 
 La contraseña se escribe en la pestaña **Acceso** y nunca se vuelve a mostrar una vez guardada: si se deja vacía, se mantiene la guardada. Lo mismo vale para la clave de cliente de una credencial CyberArk y, desde la 7.6.0, para la clave privada y la frase de contraseña de una credencial SSH.
 
@@ -28,7 +28,7 @@ Desde la 7.6.0 eso solo vale mientras la opción de inicio de sesión no cambia.
 
 Arriba a la derecha están **Probar conexión** (solo credenciales de base de datos), **Eliminar** y **Guardar**.
 
-Una credencial necesita una descripción para poder guardarse en esta página.
+La descripción es opcional desde la 7.13.0; antes, esta página pedía una.
 
 Desde la 7.3.0, **Eliminar** y un nombre nuevo se rechazan mientras **Usado por** liste algo que no sean formularios ni workflows, consulta [Credenciales en uso](../credentials.html#credentials-in-use).
 

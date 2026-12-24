@@ -31,7 +31,7 @@ Członkowie roli `admin` są administratorami: każdy formularz, projektant, ust
 
 ## Rola default
 
-Każdy zalogowany użytkownik ma rolę `default`, więc formularz z `roles: [default]` jest dostępny dla każdego, kto może się zalogować. Nie ma dostępu anonimowego: nikt nie dostaje tej roli bez zalogowania. Nie wskazuje grup ani użytkowników, bo i tak obowiązuje wszystkich, a jej `options` są wartościami domyślnymi dla wszystkich, jak opisano w [Opcje ról](../role-options.html).
+Każdy zalogowany użytkownik ma rolę `default`, więc formularz z `roles: [default]` jest dostępny dla każdego, kto może się zalogować. Nie ma dostępu anonimowego: nikt nie dostaje tej roli bez zalogowania. Nie wskazuje grup ani użytkowników, bo i tak obowiązuje wszystkich, nie może też ustawiać opcji `admin` ani ograniczać poświadczeń, magazynów sekretów czy runnerów. Jej `options` są wartościami domyślnymi dla wszystkich, jak opisano w [Opcje ról](../role-options.html).
 
 ---
 

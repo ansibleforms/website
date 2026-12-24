@@ -37,7 +37,7 @@ translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
 | 问题 | 回答 |
 |---|---|
 | 数据在传输中是否加密？ | 通过 [HTTPS](../security/https.html) 加密，由应用程序或您的反向代理提供，应用程序与其运行器之间使用 `wss://` 。 |
-| 数据在静态存储时是否加密？ | 应用程序用 AES-256 加密每一个存储的机密。作业及其输出按原样存储：请使用数据库自身的静态加密。参见[存储的机密](measures.html#stored-secrets)。 |
+| 数据在静态存储时是否加密？ | 应用程序用 AES-256 加密每一个存储的机密，从 7.13.0 起也加密作业表单的密码字段。作业的其余部分及其输出按原样存储：请使用数据库自身的静态加密。参见[存储的机密](measures.html#stored-secrets)。 |
 | 密钥由谁持有？ | 由您持有： [`ENCRYPTION_SECRET`](../security/secrets.html) 由您设置，不包含在备份中，并且可以轮换。 |
 | 机密可以留在我们自己的 vault 中吗？ | 可以：作业需要时会读取 [HashiCorp Vault 和 CyberArk](../secret-stores/)。 |
 
@@ -66,7 +66,7 @@ translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
 | 是否发现过漏洞？ | 是的。每个已公布的漏洞都列在[安全公告](advisories.html)中，并附有修复它的版本。 |
 | 我们如何报告漏洞？ | 通过 GitHub 私下报告：参见[报告漏洞](reporting.html)。 |
 | 代码如何检查？ | 每个拉取请求都会经过 CodeQL 静态分析和依赖审查，此外还有自动化测试和 Dependabot 更新。参见[安全开发](development.html)。 |
-| 哪些版本会获得安全修复？ | 7.x。参见[受支持的版本](development.html#supported-versions)。 |
+| 哪些版本会获得安全修复？ | 7 的最新版本。参见[受支持的版本](development.html#supported-versions)。 |
 | 我们如何得知新公告？ | 在 GitHub 上关注该仓库的安全警报。参见[获取新公告的通知](advisories.html#being-told-of-new-advisories)。 |
 | 是否做过渗透测试？ | 没有公布第三方渗透测试报告。代码是公开的，因此您自己的团队或测试人员可以对其进行评估，发现的问题按上述方式报告。 |
 

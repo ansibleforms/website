@@ -150,11 +150,11 @@ fn.fnDnsResolve('ansibleguy.com','A')
 サーバー上の JSON ファイルを読み取ります。必要に応じて jq で絞り込めます。
 
 ```javascript
-fn.fnReadJsonFile('/tmp/file.json','.[].name')
+fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 
 // fn.fnReadJsonFile(path,jq-expression)
 // - path : path to json file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---
@@ -164,11 +164,11 @@ fn.fnReadJsonFile('/tmp/file.json','.[].name')
 サーバー上の YAML ファイルを読み取ります。必要に応じて jq で絞り込めます。
 
 ```javascript
-fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
+fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 
 // fn.fnReadYamlFile(path,jq-expression)
 // - path : path to yaml file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---

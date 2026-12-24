@@ -47,7 +47,7 @@ Vanaf 7.3.0 staan de runners die op goedkeuring wachten niet in de lijst maar in
 | Verbinding testen | Controleert of hij antwoordt en zijn referentie accepteert, zie [Verbinding testen](runner-page.html#test-connection) |
 | Inschakelen, Uitschakelen | Schakelt hem in of uit, wat hij nog niet is |
 | Referenties wijzigen | Opent het tabblad Referenties van de pagina |
-| Verwijderen | Verwijdert hem |
+| Verwijderen | Verwijdert hem. Zijn referentie blijft, onder **Verbindingen > Referenties** |
 
 ---
 
@@ -81,6 +81,8 @@ Een uitgaande runner blijft verbonden terwijl hij wacht, maar krijgt geen job. D
 Een inkomende runner met een `RTE_URL` die met `https://` begint, stuurt bij het vragen om aan te sluiten ook zijn certificaat mee, en de controller pint het: vanaf dan maakt de controller alleen verbinding met die runner als hij hetzelfde certificaat presenteert, zodat een zelfondertekend certificaat werkt zonder CA (zie [Inkomend](../rte/modes.html#inbound)).
 
 Er wachten maximaal 20 runners tegelijk op goedkeuring: meer worden geweigerd totdat er enkele zijn goedgekeurd of afgewezen. Een aanvraag die niemand binnen 24 uur afhandelt, wordt door de worker verwijderd, met haar referentie.
+
+De geweigerde verbindingen van een runner of een builder zijn beperkt tot [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) per minuut vanaf één adres (standaard 120): daarboven antwoordt de controller `429`.
 
 Een runner met de naam van een runner die de controller al kent, maar met een ander token, wordt geweigerd en vraagt niet om aan te sluiten. Geef hem het token van die runner, of verwijder de runner zodat hij vraagt om aan te sluiten. Een [jointoken](#join-tokens) helpt alleen zolang die runner nog op goedkeuring wacht.
 

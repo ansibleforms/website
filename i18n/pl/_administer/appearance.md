@@ -105,7 +105,7 @@ Wybierz plik, obejrzyj jego podgląd w **Nowa ikona**, a potem kliknij **Prześl
 | Pole | Znaczenie |
 |---|---|
 | **Ikona** | Ikona przed etykietą, wybrana z listy |
-| **Etykieta** | Tekst linku |
+| **Etykieta** | Tekst linku, najwyżej 30 znaków |
 | **Adres** | Witryna (`https://…`) lub strona aplikacji (`/forms/all`) |
 | **Nowa karta** | Otwiera link w nowej karcie przeglądarki |
 
@@ -138,7 +138,7 @@ Nagłówek i strona logowania pokazują włączone etykiety w ich kolejności. P
 
 | Pole | Znaczenie |
 |---|---|
-| **Etykieta** | Tekst etykiety, np. PRODUCTION |
+| **Etykieta** | Tekst etykiety, np. PRODUCTION, najwyżej 40 znaków |
 | **Kolor** | Niebieski, zielony, bursztynowy, pomarańczowy, czerwony lub szary, jako okrągłe próbki; na początku czerwony |
 
 Podgląd pokazuje nagłówek ze wszystkimi włączonymi etykietami i nową, w miarę jak ją wpisujesz. Nowa etykieta jest włączona i trafia za pozostałe. Jej strona ma jedną kartę, **Szczegóły**, z tymi samymi polami, jej miejscem wśród etykiet w polu **Kolejność** (najniższa pierwsza), przełącznikiem **Włączone** i podglądem, a wszystko zapisuje **Zapisz**.

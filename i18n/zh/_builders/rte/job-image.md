@@ -25,6 +25,8 @@ translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
 
 作业在 `RTE_IMAGE` 指定的镜像中运行，默认为 `ghcr.io/ansibleforms/ansibleforms-rte-core:7`，除非其表单指定了另一个镜像。镜像提供 python 和 ansible-core，以及 playbook 使用的集合和库。运行器本身两者都不带：它只是一个小巧的二进制文件，没有 Node.js 或 Python。其他 [已发布的镜像](images.html)，或您自己的带有 python 和 ansible-core 的镜像也可以使用：按 [构建您自己的镜像](images.html#build-your-own-rte) 所示构建，或在 [设计器](designer.html) 中构建。
 
+只有当主机上没有镜像时，运行器才会拉取它，因此以相同标签重新构建的镜像不会再次拉取：请在运行器的主机上对它执行 `docker pull`，或以新标签构建它。在 Kubernetes 上，每个节点同样如此，但标签 `latest` 除外，它总是会被拉取。
+
 ---
 
 ## 哪个镜像

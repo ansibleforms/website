@@ -37,7 +37,7 @@ Cada definição é uma variável de ambiente do contentor do builder; só `CONT
 | `BUILDKIT_SNAPSHOTTER` | Só com o Podman sem root: o snapshotter do seu buildkitd (`overlayfs`), `native` ou `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | O seu spool, os ficheiros das suas construções e a cache do BuildKit (`/home/node/work`) |
 | `BUILDER_MAX_JOBS` | Quantas compilações executa ao mesmo tempo (1), enquanto **Máximo de compilações em simultâneo** da sua página não muda |
-| `HTTPS_PROXY`, `NO_PROXY` | O proxy através do qual se liga ao controlador |
+| `HTTPS_PROXY`, `NO_PROXY` | O proxy através do qual se liga ao controlador. Os passos de uma compilação (`apt-get`, `pip`, `ansible-galaxy`) não o recebem: precisam de uma saída própria |
 | `PORT` | O seu `/live` e `/ready` (8000) |
 | `LISTEN_HOST` | O endereço em que `/live` e `/ready` escutam (todos, `0.0.0.0`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (predefinição), `warning` ou `error` |

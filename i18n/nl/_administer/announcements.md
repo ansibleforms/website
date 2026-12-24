@@ -31,7 +31,7 @@ De pagina vereist de rolinstelling `showSettings` of `showAppearanceSettings`. V
 
 Aankondigingen verschijnen als een regel onder de kopbalk van elke pagina, voor elke aangemelde gebruiker, elk in de kleur van het type.
 
-Er kunnen meerdere ingeschakelde tegelijk verschijnen, de nieuwste eerst. De aanmeldpagina en een formulier dat in een andere site is ingesloten tonen er geen.
+Er kunnen meerdere ingeschakelde tegelijk verschijnen, de nieuwste eerst. De aanmeldpagina toont er geen.
 
 Elke aankondiging heeft een sluitknop. Een gesloten aankondiging blijft in dat browsertabblad gesloten totdat het tabblad wordt gesloten, of totdat het bericht of de einddatum verandert. Een opgeslagen aankondiging bereikt alle geopende browsers tegelijk; een aankondiging die haar start- of einddatum bereikt, verschijnt of verdwijnt daar binnen een minuut.
 

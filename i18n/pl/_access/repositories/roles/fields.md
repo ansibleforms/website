@@ -36,8 +36,10 @@ Każdy wpis `controller_roles:` ma te pola; rola wskazuje co najmniej jedną gru
 | `secretStores` | Magazyny sekretów, które użytkownicy roli mogą odczytywać inline, po nazwie (od 7.0.0) |
 | `runners` | Runnery, na których mogą działać zadania roli, po nazwie (od 7.0.0) |
 
+Rola `default` przyjmuje tylko `name`, `description` i `options`, bez opcji `admin`: grupa, użytkownik lub ograniczenie w niej są odrzucane.
+
 ---
 
 ## Ograniczenia poświadczeń, magazynów sekretów i runnerów
 
-Użytkownik, którego żadna rola nie podaje `credentials`, może używać każdego poświadczenia. Gdy jedna z jego ról je podaje, może używać tego, na co pozwala którakolwiek z ról, które je podają, a rola `admin` nigdy nie jest ograniczona; `__self__` to własna baza danych AnsibleForms. Uruchomienie wymagające poświadczenia, na które role nie pozwalają, jest odrzucane przed utworzeniem zadania. `secretStores` i `runners` łączą się między rolami w ten sam sposób: `runners` ogranicza `runner` formularza albo domyślny runner, gdy formularz żadnego nie wskazuje.
+Użytkownik, którego żadna rola nie podaje `credentials`, może używać każdego poświadczenia. Gdy jedna z jego ról je podaje, może używać tego, na co pozwala którakolwiek z ról, które je podają, a rola `admin` nigdy nie jest ograniczona; `__self__` to własna baza danych AnsibleForms. Uruchomienie wymagające poświadczenia, na które role nie pozwalają, jest odrzucane przed utworzeniem zadania. Gdy role podają `credentials`, ale nie `secretStores`, sekret odczytywany inline też musi pasować do `credentials`, całym swoim odwołaniem, np. `vault:secret/myapp/.*`. `secretStores` i `runners` łączą się między rolami w ten sam sposób: `runners` ogranicza `runner` formularza albo domyślny runner, gdy formularz żadnego nie wskazuje.

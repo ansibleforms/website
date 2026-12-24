@@ -81,7 +81,7 @@ Um formulário de workflow sem `approval` também retém a tarefa num nó de apr
 
 ## Interromper
 
-**Interromper** numa tarefa de workflow em execução para-a: as tarefas dos nós em execução são interrompidas, não arranca mais nada, e uma aprovação de que esteja à espera é cancelada. Uma tarefa de workflow à espera de uma aprovação também pode ser interrompida. Para reter um workflow em vez de o parar, [coloque-o em pausa](../jobs/pausing.html) (a partir da 7.10.0): os seus nós em execução terminam, e não arranca mais nada até ser retomado.
+**Interromper** numa tarefa de workflow em execução para-a: as tarefas dos nós em execução são interrompidas, não arranca mais nada, e uma aprovação de que esteja à espera é cancelada. Uma tarefa de workflow à espera de uma aprovação não tem botão **Interromper**: faça com que a aprovação seja rejeitada, ou interrompa a tarefa através da [API](../api/jobs.html). Para reter um workflow em vez de o parar, [coloque-o em pausa](../jobs/pausing.html) (a partir da 7.10.0): os seus nós em execução terminam, e não arranca mais nada até ser retomado.
 
 ---
 

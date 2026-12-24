@@ -105,7 +105,7 @@ Kies een bestand, bekijk het voorbeeld onder **Nieuw pictogram** en klik dan op 
 | Veld | Betekenis |
 |---|---|
 | **Pictogram** | Het pictogram voor het label, gekozen uit een lijst |
-| **Label** | De tekst van de link |
+| **Label** | De tekst van de link, hooguit 30 tekens |
 | **Adres** | Een site (`https://…`) of een pagina van de app (`/forms/all`) |
 | **Nieuw tabblad** | Opent de link in een nieuw browsertabblad |
 
@@ -138,7 +138,7 @@ De kopbalk en de aanmeldpagina tonen de ingeschakelde labels in hun volgorde. Bo
 
 | Veld | Betekenis |
 |---|---|
-| **Label** | De tekst van het label, zoals PRODUCTION |
+| **Label** | De tekst van het label, zoals PRODUCTION, hooguit 40 tekens |
 | **Kleur** | Blauw, groen, oranjegeel, oranje, rood of grijs, als ronde stalen; eerst rood |
 
 Een voorbeeld toont de kopbalk met alle ingeschakelde labels en het nieuwe terwijl het wordt getypt. Een nieuw label is ingeschakeld en komt na de andere. De pagina ervan heeft één tabblad, **Details**, met dezelfde velden, de **Volgorde** onder de labels (laagste eerst), de schakelaar **Ingeschakeld** en het voorbeeld, allemaal vastgelegd met **Opslaan**.

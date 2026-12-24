@@ -41,7 +41,7 @@ JavaScript-Ausdrücke werden entweder auf der **Serverseite** (Standard) oder au
 
 Da Ausdrücke mit der JavaScript-Funktion `eval` ausgewertet werden, ist Code-Injection ein mögliches Risiko:
 
-- **Serverseitige Ausdrücke** durchlaufen zuerst einen Sanitizer: Jeder Aufruf muss eine `fn.`- oder `fnc.`-Funktion sein, und `;`, Template-Literale, `process.env` und die Wege aus `eval` heraus (`import`, `require`, `constructor`, ...) werden abgelehnt. Ab 7.0.0 sendet der Browser nur die Werte: Den Ausdruck selbst nimmt der Server aus dem Formular.
+- **Serverseitige Ausdrücke** durchlaufen zuerst einen Sanitizer: Jeder Aufruf muss eine `fn.`- oder `fnc.`-Funktion oder eine Methode auf deren Ergebnis sein, und `;`, Template-Literale, Zuweisungen, `new`, `process.env` und die Wege aus `eval` heraus (`import`, `require`, `constructor`, ...) werden abgelehnt. Ab 7.0.0 sendet der Browser nur die Werte: Den Ausdruck selbst nimmt der Server aus dem Formular.
 - **Clientseitige Ausdrücke** werden in der Sandbox des Browsers ausgewertet und können als sicher gelten.
 
 Wie streng der Sanitizer ist, hängt von [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) ab:

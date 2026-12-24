@@ -44,6 +44,7 @@ El codi d'estat indica què ha anat malament:
 | Codi | Significat |
 |---|---|
 | `200` | La crida ha tingut èxit |
+| `201` | S'ha creat l'objecte: la resposta de la majoria de crides que en creen un, com ara una programació, una tasca desada, un runner o un magatzem de secrets. Llançar una tasca i crear un usuari, un grup, una credencial, un repositori o un token d'API responen `200` |
 | `400` | La petició està mal formada, per exemple una renovació de token sense token de renovació, o una pujada sense fitxer |
 | `401` | El token falta, és incorrecte o ha caducat: inicia sessió o renova'l |
 | `403` | Els rols de l'usuari no permeten la crida (inclòs aprovar la teva pròpia tasca, tret que la seva aprovació defineixi `allowSelf: true` o siguis administrador), o el compte ha de fer alguna cosa abans (vegeu més avall) |

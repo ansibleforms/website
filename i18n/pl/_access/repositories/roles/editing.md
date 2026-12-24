@@ -40,7 +40,7 @@ Role edytuje się w **Ustawienia > Dostęp > Role**, a przy zapisie trafiają z 
 
 ## Kto może je zmieniać
 
-Użytkownik z dostępem do ustawień zmienia role, ale tylko administrator zmienia to, kto jest administratorem, przez rolę `admin` lub rolę z opcją `admin`, albo odbiera opcję administratorom. Żaden zapis nie może odebrać zapisującemu go administratorowi uprawnień administratora, logowania (`allowLogin`) ani ustawień (`showSettings`). Zapis jest odrzucany, dopóki ktoś trzyma [blokadę projektanta](../../designer/lock.html).
+Użytkownik z opcją roli `showSettings` zmienia role; z samą `showAccessSettings`, od wersji 7.13.0, są one tylko do odczytu. Tylko administrator zmienia to, kto jest administratorem, przez rolę `admin` lub rolę z opcją `admin`, albo odbiera opcję administratorom. Żaden zapis nie może odebrać zapisującemu go administratorowi uprawnień administratora, logowania (`allowLogin`) ani ustawień (`showSettings`). Zapis jest odrzucany, dopóki ktoś trzyma [blokadę projektanta](../../designer/lock.html).
 
 ---
 

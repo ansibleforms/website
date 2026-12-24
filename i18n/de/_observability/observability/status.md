@@ -44,6 +44,8 @@ Jede Prüfung ist grün (in Ordnung), gelb (braucht Aufmerksamkeit) oder rot (ei
 | Beschreibbare Ordner | In jeden konfigurierten Ordner lässt sich schreiben |
 | Speicherplatz | Die Festplatte mit den Backups, gelb ab 85 % Belegung und rot ab 95 % |
 
+Ein ausgeschaltetes Repository, ein ausgeschalteter Secret Store oder ein ausgeschalteter Runner wird ab 7.13.0 nicht geprüft: Die Details der Zeile nennen es.
+
 ---
 
 ## Informationen

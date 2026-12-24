@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-El claim `af-runner` l'has de crear tu. El volum conté el seu spool i la seva memòria cau de fitxers, així que un runner reiniciat continua llegint on s'havia aturat. Troba els pods de les seves tasques pel seu nom d'amfitrió, que és el nom del pod tret que es defineixi `hostname`: sense aquest ajust, un pod substituït no els troba, i les seves tasques acaben com a abandonades. El chart no defineix cap `hostname`, així que allà només els troba un contenidor reiniciat dins del mateix pod.
+El claim `af-runner` l'has de crear tu. El volum conté el seu spool i la seva memòria cau de fitxers, així que un runner reiniciat continua llegint on s'havia aturat. Troba els pods de les seves tasques pel seu nom d'amfitrió, que és el nom del pod tret que es defineixi `hostname`: sense aquest ajust, un pod substituït no els troba, i les seves tasques acaben com a abandonades, o en pausa si tenen [punts de control](../../jobs/pausing.html#resuming-after-a-runner-restart). El chart no defineix cap `hostname`, així que allà només els troba un contenidor reiniciat dins del mateix pod.
 
 Les imatges privades fan servir `RTE_IMAGE_PULL_SECRETS`, els noms dels image pull secrets de les tasques separats per comes. L'inici de sessió d'un [registre](../../registries.html), que el controlador envia amb una tasca, no es fa servir a Kubernetes.
 

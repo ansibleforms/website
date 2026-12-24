@@ -33,7 +33,7 @@ Serwer MCP oferuje do 15 narzędzi. Sześć jest oferowanych każdemu użytkowni
 | `get_schedule` | Jeden harmonogram, z jego extra vars (te wyglądające na sekrety są maskowane) i wynikiem ostatniego uruchomienia. | `allowPlannedJobs` lub `allowScheduledJobs` |
 | `delete_schedule` | Anuluje zaplanowane uruchomienie lub usuwa harmonogram, który użytkownik może widzieć. | `allowPlannedJobs` lub `allowScheduledJobs` |
 | `list_stored_jobs` | [Zapisane zadania](../jobs/stored-jobs.html), które użytkownik może widzieć, łącznie z udostępnionymi, bez ich wartości. | `allowStoredJobs` |
-| `get_stored_job` | Jedno zapisane zadanie z jego wartościami, według `id` albo według `form` i `name` spośród własnych zadań użytkownika. | `allowStoredJobs` |
+| `get_stored_job` | Jedno zapisane zadanie z jego wartościami, według `id` albo według `form` i `name` spośród własnych zadań użytkownika. Pola haseł formularza są pomijane, a wartości wyglądające na sekrety maskowane. | `allowStoredJobs` |
 | `store_job` | Zapisuje wartości formularza pod nazwą, tak jak robi to **Zapisz** w formularzu. | `allowStoredJobs` |
 | `delete_stored_job` | Usuwa jedno z własnych zapisanych zadań użytkownika; z `showSettings` zadanie dowolnej osoby. | `allowStoredJobs` |
 

@@ -29,7 +29,7 @@ Każdy użytkownik może, chyba że jedna z jego ról wyłącza opcję roli `all
 
 ## Wszystkie delegacje, w ustawieniach
 
-**Ustawienia > Dostęp > Delegacje** pokazuje delegacje wszystkich użytkowników, dla admina, z ikoną użytkownika, grupy lub roli przed każdym delegatem. **Dodaj delegację** i **Edytuj** otwierają to samo okno, także z polem **Użytkownik**. Delegacja może też pochodzić z repozytorium z typem zastosowania **Delegacje**, z listy `controller_approval_delegations:` (zobacz [Konfiguracja jako kod](../../repositories/config-types.html#approval-delegations)), lub z sekcji `approval_delegations:` config seeda:
+**Ustawienia > Dostęp > Delegacje** pokazuje delegacje wszystkich użytkowników, dla osób z opcją roli `showSettings` lub, od wersji 7.13.0, `showAccessSettings`, z ikoną użytkownika, grupy lub roli przed każdym delegatem. **Dodaj delegację** i **Edytuj** otwierają to samo okno, także z polem **Użytkownik**. Delegacja może też pochodzić z repozytorium z typem zastosowania **Delegacje**, z listy `controller_approval_delegations:` (zobacz [Konfiguracja jako kod](../../repositories/config-types.html#approval-delegations)), lub z sekcji `approval_delegations:` config seeda:
 
 ```yaml
 controller_approval_delegations:

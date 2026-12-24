@@ -31,6 +31,9 @@ Chaque secret stocké est chiffré en AES-256, avec une valeur de départ aléat
 | Adresses de webhook Slack et Teams | [Canaux de notification](../../notification-channels.html) |
 | La clé d'API du modèle, quand elle a été donnée sans identifiant | L'[assistant de chat](../../chat/) dans le seed de configuration ou un dépôt ; l'application demande un identifiant |
 | Les facts et les variables d'un playbook en pause, jusqu'à la fin de son job | Nulle part : les [points de reprise](../../jobs/pausing.html) les conservent |
+| Les champs mot de passe d'un job lancé, depuis la 7.13.0 | Le formulaire |
+
+Les champs mot de passe des jobs ne sont pas rechiffrés quand [la clé change](changing.html). Une relance d'un job créé avec l'ancienne clé est alors refusée, sauf si [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) contient encore cette clé : lancez de nouveau le formulaire et saisissez le mot de passe.
 
 Ceux-ci n'en dépendent pas :
 

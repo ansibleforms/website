@@ -23,7 +23,7 @@ Der Controller ist ein Node.js-Server, der die Webanwendung und eine REST-API be
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architektur von AnsibleForms</title>
-<desc id="afd-desc">Der Browser und ein optionaler MCP-Client sprechen mit dem Controller. Der Controller speichert seine Daten in MySQL und im persistenten Ordner und verbindet sich mit Datenquellen, Secret Stores, Git-Repositories, Anmeldeanbietern, Benachrichtigungskanälen, Syslog-Servern und einem optionalen Modellanbieter. Er übergibt jeden Job an einen Runner: ein Playbook an einen von einem oder mehreren AnsibleForms-Runnern, jeweils über einen WebSocket, die ansible-playbook in einem Container pro Job ausführen und die Ausgabe zurücksenden, den Container aus dem Image einer Ausführungsumgebung, und eine Vorlage oder einen Job an AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins. Ein optionaler AnsibleForms-Builder, der seine Builds vom Controller erhält, baut die Images der Ausführungsumgebungen.</desc>
+<desc id="afd-desc">Der Browser und ein optionaler MCP-Client sprechen mit dem Controller. Der Controller speichert seine Daten in MySQL und im persistenten Ordner und verbindet sich mit Datenquellen, Secret Stores, Git-Repositories, Anmeldeanbietern, Benachrichtigungskanälen, Syslog-Servern, Trace-Collectors und einem optionalen Modellanbieter. Er übergibt jeden Job an einen Runner: ein Playbook an einen von einem oder mehreren AnsibleForms-Runnern, jeweils über einen WebSocket, die ansible-playbook in einem Container pro Job ausführen und die Ausgabe zurücksenden, den Container aus dem Image einer Ausführungsumgebung, und eine Vorlage oder einen Job an AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins. Ein optionaler AnsibleForms-Builder, der seine Builds vom Controller erhält, baut die Images der Ausführungsumgebungen.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ Der Controller ist ein Node.js-Server, der die Webanwendung und eine REST-API be
 <text class="afd-t" x="655" y="217" text-anchor="middle">Benachrichtigungen</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">Mail, Slack, Teams, Webhooks</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog-Server</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">Protokoll, Audit-Trail</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, Trace-Collectors</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">Protokoll, Audit-Trail, Traces</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Modellanbieter</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">optional, Chat-Assistent</text>
@@ -155,6 +155,7 @@ Die Komponenten im Diagramm haben jeweils eine eigene Rolle:
 | **Anmeldeanbieter** | Melden die Benutzer an: [LDAP, Entra ID und OIDC](authentication/), neben den lokalen Benutzern |
 | **Benachrichtigungskanäle** | Transportieren die [Benachrichtigungen](notifications/jobs.html) und die Genehmigungsanfragen: [Mail, Slack, Microsoft Teams, Telegram oder ein Webhook](notification-channels.html) |
 | **Syslog-Server** | Empfangen das Protokoll und den Audit-Trail, während sie geschrieben werden, siehe [Syslog](production/logs.html#syslog) |
+| **Trace-Collectors** | Optional, ab 7.13.0: empfangen einen OpenTelemetry-Trace jedes Jobs, siehe [Tracing](production/tracing.html) |
 | **MCP-Client, Chat** | Optional, beide standardmäßig aus: der [MCP-Server](mcp/) und der [Chat-Assistent](chat/), der einen Modellanbieter braucht |
 
 Standardmäßig betreibt ein Container den Controller, mit der Web-App und der Hintergrundarbeit, neben einem AnsibleForms-Runner. Für mehrere App-Knoten hinter einem Load Balancer und einen Worker für die Hintergrundarbeit siehe [Skalierung](production/scaling.html), und für mehr Runner [Mehrere Runner](rte/several.html).
@@ -184,7 +185,7 @@ Ein Start durchläuft dieselben Schritte, ob er aus dem Browser oder über die [
 5. **Genehmigen** : ein Formular mit einem [`approval`](forms/approval.html)-Punkt wartet, bis ein Genehmiger den Job annimmt
 6. **Anmeldedaten** : für ein Playbook liest der Controller (nie der Runner) die Anmeldedaten des Formulars aus der Datenbank oder einem [Secret Store](secret-stores/)
 7. **Ausführen** : der Job geht an seinen Runner, den, den das Formular mit `runner:` nennt, oder den Standard seines Typs. Für ein Playbook sendet der Controller den Job über den WebSocket des Runners an seinen AnsibleForms-Runner, mit den für ihn versiegelten Anmeldedaten, und der Runner führt `ansible-playbook` in einem neuen Container aus (siehe [Wie ein Job läuft](run/)), und AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins führt eine Vorlage oder einen Job aus. Ein [Workflow](workflows/) führt seine Knoten aus, jeden als eigenen Job auf seinem eigenen Runner
-8. **Verfolgen** : der Controller speichert die Ausgabe in der Datenbank, sobald sie ankommt, bei einem Playbook vom Runner über seinen Socket gesendet, oder von den anderen Runnern gelesen. Die Formularseite liest den Job alle zwei Sekunden neu, und die Seite Jobs verfolgt ihn live, während der Controller jede Änderung ankündigt
+8. **Verfolgen** : der Controller speichert die Ausgabe in der Datenbank, sobald sie ankommt, bei einem Playbook vom Runner über seinen Socket gesendet, oder von den anderen Runnern gelesen. Ab 7.12.0, mit eingeschaltetem [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) (standardmäßig aus), senden AWX, AAP und Ascender jede Änderung über ihren WebSocket, statt abgefragt zu werden. Die Formularseite liest den Job alle zwei Sekunden neu, und die Seite Jobs verfolgt ihn live, während der Controller jede Änderung ankündigt
 9. **Beenden** : der Job erhält seinen Endstatus, und seine [`notifications`](notifications/jobs.html) gehen per Mail und an seine [Benachrichtigungskanäle](notification-channels.html) hinaus, wenn das Formular sie anfordert
 
 ---
@@ -221,7 +222,7 @@ Es ist die MySQL-Datenbank `AnsibleForms`, beim ersten Start angelegt, sofern `A
 | **Zeitpläne** | Die [Zeitpläne](jobs/schedules.html), mit ihrem letzten Lauf und Status | Ja, ohne den letzten Lauf und Status |
 | **Benutzer und Gruppen** | Die lokalen [Benutzer und Gruppen](users-and-groups.html), ihre Passwörter als Hash, und die LDAP- und SSO-Benutzer, wie zuletzt gesehen | Ja, ohne ihre Passwörter; bei einem LDAP- oder SSO-Benutzer nur die Beschreibung und eine gesperrte Anmeldung |
 | **Anmeldedaten** | Die [Anmeldedaten](credentials.html), ihre Secrets verschlüsselt mit [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Ja, ohne ihre Secrets |
-| **Verbindungen** | Die Runner, Secret Stores, Datenbanken, Registries, Repositories, Benachrichtigungskanäle und Syslog-Server | Ja, ohne ihre Secrets |
+| **Verbindungen** | Die Runner, Secret Stores, Datenbanken, Registries, Repositories, Benachrichtigungskanäle, Syslog-Server und Trace-Collectors | Ja, ohne ihre Secrets |
 | **Anmeldungen** | Die Einstellungen für [LDAP und SSO](authentication/) | Ja, ohne ihre Secrets |
 | **Erscheinungsbild** | Die Einstellungen zum [Erscheinungsbild](appearance.html), die Labels und die Ankündigungen | Ja |
 | **Haftungsausschluss** | Die Versionen des [Haftungsausschlusses](disclaimer.html) und wer sie akzeptiert hat | Ja, die Versionen |

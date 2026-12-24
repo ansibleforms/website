@@ -109,6 +109,10 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
 
 `db_type` がない場合、シークレットは通常の認証情報（ユーザー、パスワード、その他のキー）として扱われ、それに対するクエリは `mysql` を前提とします。
 
+### インラインで読めるユーザー
+
+どの [ロール](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) にも `secretStores` と `credentials` がないユーザーは、すべてのストアを読めます。 `secretStores` は、読めるストアを指定したものに制限します。ロールに `credentials` があって `secretStores` がない場合は、 `vault:secret/myapp/prod` のような参照全体が、 `credentials` の式のいずれかに一致する必要があります。
+
 ### キーの名前
 
 シークレットは、次の別名で認証情報に対応付けられます。そのほかのキーはそのまま渡されます。

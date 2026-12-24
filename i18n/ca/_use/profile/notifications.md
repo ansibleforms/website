@@ -40,8 +40,8 @@ Cada esdeveniment té la seva pròpia opció, i és **Desactivat**, per a les te
 
 | Esdeveniment | Quan | Opcions | Al principi |
 |---|---|---|---|
-| **Fi de les tasques** | Una tasca acaba, hagi acabat com hagi acabat | **Les meves tasques**, **Tasques de tothom** | **Les meves tasques** |
-| **Tasques fallides** | Una tasca falla, s'avorta o es rebutja, o acaba amb un avís | **Les meves tasques**, **Tasques de tothom** | **Desactivat** |
+| **Fi de les tasques** | Una tasca que no ha llançat cap programació ni **Executa més tard** acaba, hagi acabat com hagi acabat | **Les meves tasques**, **Tasques de tothom** | **Les meves tasques** |
+| **Tasques fallides** | Una tasca, també una de programada, falla, s'avorta, es rebutja o s'abandona, o acaba amb un avís | **Les meves tasques**, **Tasques de tothom** | **Desactivat** |
 | **Inici de les tasques programades** | Una programació o **Executa més tard** llança una tasca | **Les meves programacions**, **Totes les programacions** | **Desactivat** |
 | **Fi de les tasques programades** | Acaba una tasca que ha llançat una programació o **Executa més tard** | **Les meves programacions**, **Totes les programacions** | **Desactivat** |
 | **Tasques pendents d’aprovació** | Una tasca s'atura per a una aprovació | **Per aprovar per mi**, **De tothom** | **Per aprovar per mi** |

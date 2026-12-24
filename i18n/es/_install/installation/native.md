@@ -56,7 +56,7 @@ Después, en la carpeta de instalación, comprobando el bundle, Node.js y uv con
 * **Python y Ansible** : uv, y con él el Python de las imágenes EE y un entorno virtual con Ansible y las librerías de la imagen EE completa, y después sus colecciones de Ansible (consulta [Las imágenes EE](../rte/images.html)). Esto tarda unos minutos
 * **Los archivos iniciales** : los formularios, playbooks y ajustes de la carpeta `data` del [proyecto docker-compose](https://github.com/ansibleforms/docker), tal como los recibe una instalación nueva con Docker Compose. Un runner solo conserva su configuración de Ansible y sus ajustes de ssh y git
 
-En un controlador crea después el esquema `AnsibleForms` en MariaDB, y un usuario de base de datos con el nombre de la instancia, con todos los derechos sobre ese esquema y ninguno fuera de él, que inicia sesión solo desde este servidor.
+En un controlador crea después el esquema `AnsibleForms` en MariaDB, y un usuario de base de datos con el nombre de la instancia, con todos los derechos sobre ese esquema y ninguno fuera de él, que inicia sesión solo desde este servidor. El root de MariaDB no recibe ninguna contraseña del instalador, que inicia sesión como root a través del socket de MariaDB: en un servidor cuya MariaDB pide una contraseña a root, la instalación se detiene ahí.
 
 ---
 
@@ -124,7 +124,7 @@ Si la nueva versión no responde, el instalador ofrece volver atrás: `current` 
 
 ## Desinstalar
 
-`sudo /usr/local/bin/ansibleforms-installer uninstall` detiene y elimina los servicios. Conserva la carpeta y la base de datos, salvo que elijas borrar los datos (o pases `--purge`) y escribas el nombre de la instancia para confirmarlo. Entonces también elimina la base de datos y su usuario (en un controlador), borra la carpeta y elimina el usuario del sistema. Los paquetes siguen instalados, MariaDB entre ellos: puede que otro software los use.
+`sudo /usr/local/bin/ansibleforms-installer uninstall` detiene y elimina los servicios. Conserva la carpeta y la base de datos, salvo que elijas borrar los datos (o pases `--purge`) y escribas el nombre de la instancia para confirmarlo; con `--purge --yes` no pregunta nada. Entonces también elimina la base de datos y su usuario (en un controlador), borra la carpeta y elimina el usuario del sistema. Los paquetes siguen instalados, MariaDB entre ellos: puede que otro software los use.
 
 ---
 
@@ -136,6 +136,6 @@ Si la nueva versión no responde, el instalador ofrece volver atrás: `current` 
 sudo /usr/local/bin/ansibleforms-installer install --mode native --bundle /tmp/ansibleforms-7.12.0-linux-amd64.tar.gz
 ```
 
-`upgrade` también acepta `--bundle`.
+`upgrade` también acepta `--bundle`. El instalador no comprueba la suma de verificación de un archivo dado con `--bundle`: compruébala tú con la publicada con la versión.
 
 `--source` hace lo mismo con los archivos iniciales, desde una copia local del repositorio [ansibleforms/docker](https://github.com/ansibleforms/docker). Node.js, Python con sus paquetes y las colecciones de Ansible se siguen descargando durante la instalación.

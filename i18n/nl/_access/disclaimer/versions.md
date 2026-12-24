@@ -44,9 +44,9 @@ Een klik op een rij, of **Bewerken** in het rijmenu, opent de [pagina van de ver
 
 | Veld | Betekenis |
 |---|---|
-| **Titel** | De titel van het dialoogvenster, zoals Gebruiksvoorwaarden |
+| **Titel** | De titel van het dialoogvenster, zoals Gebruiksvoorwaarden, hooguit 200 tekens |
 | **Tekst** | Waarmee gebruikers akkoord gaan, maximaal 20000 tekens. Platte tekst: regeleinden blijven behouden |
-| **Selectievakje** | Wat gebruikers aanvinken voordat ze kunnen accepteren, eerst "Ik heb deze voorwaarden gelezen en ga ermee akkoord." |
+| **Selectievakje** | Wat gebruikers aanvinken voordat ze kunnen accepteren, eerst "Ik heb deze voorwaarden gelezen en ga ermee akkoord.", hooguit 200 tekens |
 
 Alle drie zijn verplicht. De versie die tot dan toe was ingeschakeld, blijft degene die gebruikers accepteren, zodat een nieuwe tekst vooraf kan worden voorbereid.
 

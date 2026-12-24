@@ -84,7 +84,7 @@ La secció **Categories** del Dissenyador edita les categories, amb l'[opció de
 
 | Pestanya | Què mostra |
 |---|---|
-| **Visual** | Les categories com a taula: **Afegeix una categoria**, **Afegeix una subcategoria**, moure amunt o avall, posar sota la categoria de dalt o treure de la seva mare |
+| **Visual** | Les categories com a taula: **Afegeix una categoria**, moure amunt o avall, posar sota la categoria de dalt o treure de la seva mare. **Afegeix una subcategoria** és a **Edita les categories** de la barra d'eines |
 | **YAML** | El fitxer tal com és, amb els comentaris conservats, i només la clau superior `controller_categories:` |
 | **Previsualització** | El menú de la pàgina Formularis, construït a partir d'elles |
 

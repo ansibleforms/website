@@ -16,8 +16,8 @@ Un fragment de formulari reutilitzable per a camps list, camps yaml i pàgines d
 
 Un subformulari és un fragment de formulari reutilitzable. No apareix a la vista de mosaic i no es pot enviar directament. En lloc d'això, s'hi fa referència des de:
 
-- Un camp [`list`](../formfields/list.html): obre el subformulari com a editor de detall per a cada fila
-- Un camp [`yaml`](../formfields/yaml.html) amb la propietat `subform`: obre el subformulari com a editor de detall per a un sol objecte
+- Un camp [`list`](../formfields/list.html): obre el subformulari en un diàleg per a cada fila
+- Un camp [`yaml`](../formfields/yaml.html) amb la propietat `subform`: obre el subformulari en un diàleg per a un sol objecte
 - Un pas d'un [`wizard`](wizard.html): mostra el subformulari com una pàgina de l'assistent
 
 {% assign help = site.data.help %}

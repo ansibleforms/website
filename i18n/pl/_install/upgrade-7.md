@@ -140,13 +140,13 @@ Obrazy środowiska wykonawczego występują w trzech warstwach, każda zbudowana
 | Obraz | Zawartość |
 |---|---|
 | `ansibleforms-rte-full` | Domyślny w projekcie Docker Compose i charcie Helm. Ansible 15 z ansible-core 2.22 (Ansible 14 przed wersją 7.8.0) oraz kolekcje i biblioteki pythona, które miał obraz 6.5. |
-| `ansibleforms-rte-core` | Python 3.15, ansible-core i kilka popularnych bibliotek, bez kolekcji. Dodaj własne w obrazie zbudowanym na jego bazie. |
+| `ansibleforms-rte-core` | Python 3.15 (3.14 przed wersją 7.13.0), ansible-core i kilka popularnych bibliotek, bez kolekcji. Dodaj własne w obrazie zbudowanym na jego bazie. |
 | `ansibleforms-rte-base` | Tylko Node.js i serwer AnsibleForms (runner Node), bez pythona i ansible, do zbudowania obrazu z własnymi wersjami. |
 
 Przejście z 6.5 (ansible 12 z ansible-core 2.19) zmienia też te rzeczy dla Twoich playbooków:
 
 - **ansible-core 2.22:** przeczytaj [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) dla 2.20, 2.21 i 2.22.
-- **Python 3.15:** obrazy środowiska wykonawczego działają na pythonie 3.15.
+- **Python 3.15:** obrazy środowiska wykonawczego działają na pythonie 3.15 od wersji 7.13.0, a wcześniej na 3.14.
 - **Koniec z `boto`:** stara biblioteka `boto` 2 zniknęła. Kolekcja `amazon.aws` używa `boto3`, która jest dołączona.
 
 Dwie zmienne środowiskowe należą teraz do runnera, więc ustaw je tam:
@@ -260,6 +260,8 @@ Te elementy nadal działają w 7, ale każdy zapisuje ostrzeżenie w dzienniku, 
 | `RTE_REGISTER`, od wersji 7.3.0 (tylko tryb bazy danych) | Token dołączenia (`RTE_JOIN_TOKEN`): runner dodaje się sam i loguje się poświadczeniem AnsibleForms. |
 | Poświadczenie `api` lub `userpass` w runnerze config seed, od wersji 7.3.0 | Poświadczenie rodzaju runnera (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` lub `jenkins`), z jego serwerem w `url`. |
 | Runner config seed z własnym `token` albo `username` i `password`, od wersji 7.3.0 | Poświadczenie rodzaju runnera w sekcji `credentials`, z jego serwerem w `url`, które runner wskazuje przez `credential:`. W międzyczasie seed tworzy jedno nazwane od runnera. |
+| `AZURE_AUTHORITY_URI` i `AZURE_GRAPH_URI`, od wersji 7.3.0 | `ENTRA_AUTHORITY_URI` i `ENTRA_GRAPH_URI` |
+| `azuread/` przed grupą lub użytkownikiem w roli, od wersji 7.3.0 | `entraid/` |
 | Klucze poczty w `settings:` config seed (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), od wersji 7.6.0 | Kanał pocztowy w `notifications:` (`notification_channels:` przed wersją 7.8.0), z poświadczeniem smtp z sekcji `credentials` albo z własnymi `server`, `port` i `secure` dla przekaźnika. W międzyczasie seed robi z nich kanał pocztowy `default`. Zobacz [Poczta](notification-channels/mail.html). |
 | `forms_yaml` w `GET` i `PUT /api/v2/settings/config`, od wersji 7.6.0 | `config_yaml`. `PUT` z `forms_yaml` nadal działa i zapisuje ostrzeżenie w dzienniku. |
 | `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE` i `config.yaml`, w pliku lub w bazie danych, od wersji 7.11.0 | Role, kategorie i stałe we własnych plikach albo w służącym do nich repozytorium. Pierwszy start przenosi je tam jednorazowo, po utworzeniu punktu przywracania. Szablon ytt lub plik tylko do odczytu pozostaje bez zmian i jest odczytywany do wersji 8.0. |
@@ -271,6 +273,7 @@ Te elementy nadal działają w 7, ale każdy zapisuje ostrzeżenie w dzienniku, 
 | `use_for_config` w repozytorium (API, config seed), od wersji 7.8.0 | `use_for_roles`, `use_for_categories` i `use_for_constants` |
 | `provider: azuread` u dostawcy SSO w config seedzie lub w repozytorium, od wersji 7.8.0 | `provider: entraid` |
 | `run_at` w harmonogramie, z `one_time_run: true` lub bez (API), od wersji 7.8.0 | `one_time_run` z chwilą uruchomienia, czasem ISO 8601 z przesunięciem lub `Z` |
+| `schedule.run_at` w extra vars zaplanowanego zadania, od wersji 7.8.0 | `schedule.one_time_run`, ta sama chwila |
 | Pola `mail_*` w `PUT /api/v2/settings` oraz `POST /api/v2/settings/mailcheck`, od wersji 7.6.0 | Kanał pocztowy oraz `POST /api/v2/notificationchannel/{id}/test` do jego przetestowania |
 | Dawny połączony plik repozytorium z `roles:`, `categories:` lub `constants:`, od wersji 7.8.0 | Każdy klucz w osobnym pliku, na przykład `roles.yaml` z `controller_roles:`. 7.x nadal go odczytuje dla klucza, którego nie podaje żaden plik, z ostrzeżeniem; 8.0 już nie. Zobacz [Role](repositories/roles.html), [Kategorie](repositories/categories.html) i [Stałe](repositories/constants.html). |
 

@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ Des de la 7.5.0 la secció `databases` declara les [bases de dades](../databases
 Des de la 7.9.0 la secció `registries` declara els [registres](../registries.html) als quals es pugen els entorns d'execució. Un element té un `name` i una `url`, i una `description`, una `credential` de tipus registre i un `tls_verify` opcionals (activat si no es diu el contrari); el seed l'aplica després de les credencials, i rebutja una credencial d'un altre tipus.
 
 Des de la 7.9.0 un repositori, una credencial, un magatzem de secrets, una base de dades i un registre accepten `enabled: false` per desactivar-se: es conserven, però no s'utilitzen (vegeu [Desactivar un repositori](../repositories/adding.html#turning-a-repository-off)). Un de nou sense `enabled` és activat.
+
+---
+
+## Magatzems de secrets, credencials i notificacions
+
+A més dels del fitxer de dalt, els elements d'aquestes seccions accepten les claus de les seves pàgines a l'aplicació:
+
+| Secció | Claus | Què defineixen |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) o `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | El namespace, la versió de KV (`1` o `2`) i el mount per defecte d'un Vault |
+| | `cache_ttl_seconds`, `extra` | Quant de temps es guarda un secret a la memòria cau (60 per defecte), i les opcions addicionals del magatzem, un mapa |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | L'adreça i l'accés d'un magatzem que no anomena cap `credential` |
+| `credentials` | `secret_store`, `secret_ref` | El [magatzem de secrets](../secret-stores/) d'on es llegeixen l'usuari i la contrasenya, i la referència que hi tenen |
+| | `tenant_id`, `issuer`, `redirect_uri` | El tenant d'una credencial `entraid`, l'emissor d'una `oidc`, i l'URI de redirecció de totes dues |
+| | `client_cert`, `client_key`, `key_passphrase` | Un certificat de client i la seva clau; la clau privada d'una credencial `ssh` o `signing_key` és la seva `client_key`, amb la seva frase de pas |
+| | `url`, `ignore_certs`, `ca_bundle` | L'adreça on inicia sessió la credencial d'un runner o d'un magatzem de secrets, i el seu TLS |
+| | `token_header` | La capçalera en què s'envia el token d'una credencial `tracing` |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | El xat, el token del bot i l'adreça de la Bot API d'un canal `telegram`; també els d'una aplicació de Slack |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | L'adreça, `POST` o `PUT`, les capçaleres i el cos (tots dos JSON com a text) i la comprovació del certificat d'un canal `webhook` |
+
+Entre aquestes claus, un secret és una referència `${ENV}`, com al fitxer.
 
 ---
 

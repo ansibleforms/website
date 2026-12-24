@@ -54,7 +54,9 @@ Twee lijsten zeggen wanneer: `onStatus` voor hoe een job eindigt, `onEvent` voor
 - `success`, `failed` of `aborted`, de uitkomst van de job;
 - `warning`, een job die eindigde maar [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (vanaf 7.12.0), een job die eindigde in success, warning of failed en iets op een host veranderde; het bericht noemt de hosts die hij veranderde;
-- `any`, elk einde.
+- `any`, elk van deze eindes.
+
+Een afgewezen job is hier geen einde maar de gebeurtenis `reject` hieronder, of `timeout` als zijn goedkeuring een time-out had. Een job met status `abandoned` verstuurt niets.
 
 `onEvent` gaat af als er onderweg iets met een job gebeurt:
 
@@ -62,6 +64,8 @@ Twee lijsten zeggen wanneer: `onStatus` voor hoe een job eindigt, `onEvent` voor
 - `approve` en `reject`, als zijn goedkeuring beslist is, en `timeout`, als de time-out van de goedkeuring haar besliste;
 - `delete`, als de job wordt verwijderd;
 - `any`, elk daarvan.
+
+Een goedkeuring in meerdere [fasen](../forms/approval.html#approvers-and-stages) verstuurt `approve` één keer, als haar laatste fase is goedgekeurd. Een stap van een multistep-formulier kan eigen `notifications` hebben: die versturen zijn `launch` en hoe hij eindigde, terwijl de gebeurtenissen van zijn goedkeuring de `notifications` van het formulier volgen.
 
 Een formulier dat over elke beslissing op zijn goedkeuringen wil horen, en over mislukkingen, combineert beide:
 

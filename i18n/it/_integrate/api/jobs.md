@@ -158,7 +158,7 @@ Questi endpoint leggono altre informazioni su un job:
 | `GET /api/v2/job/{id}/events` | Gli eventi strutturati di un job playbook (dalla 7.3.0, per un playbook su un runner AnsibleForms 7.3.0 o successivo): ogni play, task, risultato per host e il recap, con il loro `order`, `type`, `play`, `task`, `host`, `duration` e `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Uno di questi eventi con il suo `result` completo, come lo mostra la finestra **Risultato del task**; `400` quando `order` non è un numero intero, `404` quando il job non ha un evento del genere |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un nodo di un job workflow: `{ "node", "job", "extravars", "artifacts" }`, dove `job` è l'ID del job del nodo, o `null` quando il nodo non è stato eseguito. |
-| `GET /api/v2/job/{id}/votes` | Dalla 7.12.0, i voti sulle approvazioni del job, dal più vecchio: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at` e il `title` dell'approvazione |
+| `GET /api/v2/job/{id}/votes` | Dalla 7.12.0, i voti sulle approvazioni del job, dal più vecchio: `user`, `user_type`, `vote` (`approve` o `reject`), `comment`, `created_at`, il `title` dell'approvazione e `round` (un id condiviso dai voti di una stessa approvazione). Un voto di un [delegato](../profile/approvals/delegating.html) ha anche `on_behalf_of`, l'utente per cui conta, e `on_behalf_via`, il gruppo o il ruolo da cui è venuto |
 | `GET /api/v2/job/{id}/relaunch-options` | Dalla 7.7.0, ciò che un rilancio può essere oltre a quello completo: `{ "failedHosts", "fromFailedNode" }` (vedi sotto); `403` per un utente che non può rilanciare il job |
 
 ---

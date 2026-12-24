@@ -44,6 +44,8 @@ Ogni controllo è verde (sano), ambra (richiede attenzione) o rosso (un problema
 | Cartelle scrivibili | Ogni cartella configurata è scrivibile |
 | Spazio su disco | Il disco che contiene i backup, ambra dall'85% di uso e rosso dal 95% |
 
+Dalla 7.13.0 un repository, un archivio di segreti o un runner disattivato non viene controllato: lo indicano i dettagli della sua riga.
+
 ---
 
 ## Informazioni

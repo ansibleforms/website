@@ -33,7 +33,7 @@ O menu Definições: o sistema, a sua aparência, o acesso e as ligações, e as
 |---|---|
 | `showAppearanceSettings` | As páginas de **Aparência** |
 | `showAccessSettings` | As páginas de **Acesso**, exceto **LDAP** e **SSO**, a partir da 7.13.0; só pode ser alterado o que não tem mais direitos do que o próprio utilizador |
-| `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog**; os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
+| `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog** e **Rastreio**; os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
 
 Consulte [Funções](../repositories/role-options.html) para as opções de função.
 
@@ -47,11 +47,13 @@ A partir da 7.3.0, as listas das definições e as páginas de registo partilham
 |---|---|
 | Caixa de pesquisa | A primeira dessa linha em todas as páginas de definições e de registo. Uma palavra restringe todos os separadores de uma vez: os campos, as linhas ou as entradas correspondentes aparecem sob o nome do seu separador |
 | Tamanho da página | Uma tabela mostra tantas linhas quantas cabem no ecrã até ser escolhido um tamanho de página: 10, 20, 50 ou 100 |
-| Colunas | Todas as colunas com nome permitem ordenar, e uma célula vazia mostra `–` |
+| Colunas | Todas as colunas com nome permitem ordenar, e uma célula vazia mostra `–`. Arraste a linha à direita do cabeçalho de uma coluna para a redimensionar, a partir da 7.1.0; um duplo clique devolve-lhe a sua largura própria |
+| Botão **Colunas** | Mostra ou oculta colunas. **Guardar como predefinição** mantém a escolha sob um nome, neste navegador |
+| **Exportar CSV** | Guarda as linhas marcadas, ou todas as linhas que a pesquisa mantém quando nenhuma está marcada, com todas as suas colunas |
 | Caixas de verificação | As linhas só as têm quando há algo a fazer com as linhas marcadas, e o menu da linha (⋮) oferece a mesma ação |
 | Menu da linha | Etiquetas curtas, como **Editar** e **Eliminar**. Uma lista com uma coluna **Ativado** tem-na em primeiro lugar, e oferece **Ativar** ou **Desativar** no menu de cada linha, consoante o caso |
 
-As listas com uma coluna **Ativado** são os fornecedores de SSO, os diretórios LDAP, os runners, os agendamentos, os canais de notificação, os servidores syslog, os anúncios, as etiquetas e as versões do aviso legal, e a partir da 7.9.0 os repositórios, os registos, as credenciais, os cofres de segredos, as bases de dados e os builders.
+As listas com uma coluna **Ativado** são os fornecedores de SSO, os diretórios LDAP, os runners, os agendamentos, os canais de notificação, os servidores syslog, os anúncios, as etiquetas e as versões do aviso legal, e a partir da 7.9.0 os repositórios, os registos, as credenciais, os cofres de segredos, as bases de dados e os builders, e a partir da 7.13.0 os coletores de rastreios.
 
 ---
 
@@ -61,7 +63,7 @@ A própria instância: as suas definições, a sua saúde e as suas cópias de s
 
 | Página | Para que serve |
 |---|---|
-| **Geral** | As variáveis de ambiente, em separadores de Servidor a Registo. Consulte [Variáveis de ambiente](../customization/). |
+| **Geral** | As variáveis de ambiente do servidor, em separadores de Servidor a Registo, exceto as que outra página altera (**MCP**, **Assistente de chat**, as [tarefas do sistema](../jobs/system-tasks.html)) ou que só o ambiente define, como `OTEL_*`. Consulte [Variáveis de ambiente](../customization/). |
 | **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados e das pastas locais do Designer. Consulte [Cópias de segurança](../production/backups.html). |
 
 ![Definições > Geral](../assets/screenshots/settings.jpg)

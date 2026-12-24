@@ -140,13 +140,13 @@ runners:
 | 镜像 | 内容 |
 |---|---|
 | `ansibleforms-rte-full` | Docker Compose 项目和 Helm chart 的默认镜像。Ansible 15 搭配 ansible-core 2.22（7.8.0 之前为 Ansible 14），以及 6.5 镜像中已有的集合和 python 库。 |
-| `ansibleforms-rte-core` | Python 3.15、ansible-core 和少量常用库，不含集合。请在基于它构建的镜像中添加您自己的集合。 |
+| `ansibleforms-rte-core` | Python 3.15（7.13.0 之前为 3.14）、ansible-core 和少量常用库，不含集合。请在基于它构建的镜像中添加您自己的集合。 |
 | `ansibleforms-rte-base` | 只有 Node.js 和 控制器（Node 运行器），不含 python 和 ansible，用于以您自己的版本构建镜像。 |
 
 从 6.5（ansible 12 搭配 ansible-core 2.19）迁移时，以下内容也会对您的 playbook 产生影响：
 
 - **ansible-core 2.22：** 请阅读 2.20、2.21 和 2.22 的 [移植指南](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)。
-- **Python 3.15：** 执行环境镜像都运行 python 3.15。
+- **Python 3.15：** 执行环境镜像从 7.13.0 起运行 python 3.15，之前为 3.14。
 - **不再有 `boto`：** 旧的 `boto` 2 库已被移除。`amazon.aws` collection 使用已包含在内的 `boto3`。
 
 有两个环境变量现在属于运行器，因此请在运行器上设置它们：
@@ -260,6 +260,8 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 | `RTE_REGISTER`（自 7.3.0 起，仅限数据库模式） | 加入令牌（`RTE_JOIN_TOKEN`）：运行器会添加它自己，并使用 AnsibleForms 凭据登录。 |
 | 配置种子中运行器上的 `api` 或 `userpass` 凭据（自 7.3.0 起） | 与运行器种类相同的凭据（`credential_type: rte`、`awx`、`aap`、`ascender`、`semaphore`、`rundeck` 或 `jenkins`），其服务器写在 `url` 中。 |
 | 配置种子中带有自己的 `token`，或 `username` 和 `password` 的运行器（自 7.3.0 起） | `credentials` 部分中与运行器种类相同的凭据，其服务器写在 `url` 中，由运行器用 `credential:` 引用。在此期间，种子会创建一个以该运行器命名的凭据。 |
+| `AZURE_AUTHORITY_URI` 和 `AZURE_GRAPH_URI`，自 7.3.0 起 | `ENTRA_AUTHORITY_URI` 和 `ENTRA_GRAPH_URI` |
+| 角色中组或用户前的 `azuread/`，自 7.3.0 起 | `entraid/` |
 | 配置种子 `settings:` 中的邮件键（`mail_server`、`mail_port`、`mail_secure`、`mail_username`、`mail_password`、`mail_from`）（自 7.6.0 起） | `notifications:`（7.8.0 之前为 `notification_channels:`）下的邮件通道，带有 `credentials` 部分中的 smtp 凭据，中继时则使用其自身的 `server`、`port` 和 `secure`。在此期间，种子会将它们转换为邮件通道 `default`。参见 [邮件](notification-channels/mail.html)。 |
 | `GET` 和 `PUT /api/v2/settings/config` 中的 `forms_yaml`（自 7.6.0 起） | `config_yaml`。带 `forms_yaml` 的 `PUT` 仍然有效，并会记录一条警告。 |
 | `CONFIG_PATH`、`ENABLE_CONFIG_IN_DATABASE` 以及文件中或数据库中的 `config.yaml`，自 7.11.0 起 | 角色、类别和常量保存在各自的文件中，或保存在用于它们的仓库中。首次启动时会在创建还原点后把它们移到那里，仅此一次。ytt 模板或只读文件保持原样，在 8.0 之前仍会读取。 |
@@ -271,6 +273,7 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 | 仓库上的 `use_for_config`（API、配置种子），自 7.8.0 起 | `use_for_roles`、`use_for_categories` 和 `use_for_constants` |
 | 配置种子或仓库中 SSO 提供商上的 `provider: azuread`，自 7.8.0 起 | `provider: entraid` |
 | 调度上的 `run_at`，无论是否带有 `one_time_run: true`（API），自 7.8.0 起 | `one_time_run`，其值为运行时间，即带偏移量或 `Z` 的 ISO 8601 时间 |
+| 计划作业的 extra vars 中的 `schedule.run_at`，自 7.8.0 起 | `schedule.one_time_run`，同一时刻 |
 | `PUT /api/v2/settings` 的 `mail_*` 字段，以及 `POST /api/v2/settings/mailcheck`，自 7.6.0 起 | 邮件通道，以及用于测试它的 `POST /api/v2/notificationchannel/{id}/test` |
 | 仓库中带 `roles:`、`categories:` 或 `constants:` 的以前的合并文件（自 7.8.0 起） | 每个键放在单独的文件中，例如 `roles.yaml` 保存 `controller_roles:`。7.x 对没有文件给出的键仍会读取它，并记录警告；8.0 不再读取。参见 [角色](repositories/roles.html)、[类别](repositories/categories.html) 和 [常量](repositories/constants.html)。 |
 

@@ -14,7 +14,7 @@ Tabela wierszy, z których każdy edytuje się w podformularzu
 
 ---
 
-Pole list wyświetla tabelę wierszy, z których każdy tworzy się i edytuje w osobnym panelu **podformularza** (wzorzec drilldown). Zastępuje pole `table`, usunięte w wersji 7.0.0.
+Pole list wyświetla tabelę wierszy, z których każdy tworzy się i edytuje we własnym **podformularzu**, który od wersji 7.11.0 otwiera się w oknie dialogowym. Zastępuje pole `table`, usunięte w wersji 7.0.0.
 
 ---
 
@@ -22,7 +22,7 @@ Pole list wyświetla tabelę wierszy, z których każdy tworzy się i edytuje w 
 
 Pole list oferuje następujące możliwości:
 
-- Każdy wiersz edytuje się w podformularzu, który na czas otwarcia zajmuje miejsce formularza i daje dostęp do wszystkich typów pól, łącznie z zagnieżdżonymi listami.
+- Każdy wiersz edytuje się w podformularzu, który otwiera się w oknie dialogowym nad formularzem i daje dostęp do wszystkich typów pól, łącznie z zagnieżdżonymi listami.
 - Podformularz to osobny formularz typu `subform` i można go **używać ponownie w wielu polach list** w różnych formularzach (np. jeden podformularz `Address` wspólny dla klientów, dostawców, zamówień…).
 - Właściwości znaczników (`insertMarker`, `updateMarker`, `deleteMarker`) wspierają idempotentne wzorce playbooków.
 - Przy `allowDelete: false` istniejące wcześniej wiersze są chronione; usunąć można tylko wiersze dodane w bieżącej sesji (oznaczone `insertMarker`).

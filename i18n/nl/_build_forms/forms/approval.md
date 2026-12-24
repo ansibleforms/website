@@ -158,7 +158,7 @@ Vanaf 7.12.0 draagt een afwezige gebruiker zijn goedkeuringen een tijdje over aa
 - Aan een groep of rol mag elk lid van de groep of iedereen met de rol stemmen, gecontroleerd bij het stemmen.
 - Die stem zegt welke: `approved by john (ldap/DBAs), for ldap/maria`.
 - Een gebruiker telt één keer mee in de `required` van een fase, of hij nu zelf stemt of zijn gedelegeerde.
-- De gedelegeerde stemt nooit voor de gebruiker die de job startte, tenzij `allowSelf` is gezet.
+- De gedelegeerde keurt nooit goed namens de gebruiker die de job startte, tenzij `allowSelf` is gezet, maar mag wel namens die gebruiker afwijzen.
 - Een gedelegeerde kan niet doorgeven wat aan hem is gedelegeerd, en een geblokkeerde gebruiker delegeert niet en is geen gedelegeerde.
 
 ---

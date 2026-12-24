@@ -26,7 +26,7 @@ Podział danych formularza na strony z przyciskami Wstecz i Dalej
 
 **Kreator** zamienia pojedynczy formularz w sekwencję stron. Każda strona jest wyświetlana z [`subform`](subform.html), a użytkownik przechodzi między nimi przyciskami **Wstecz** i **Dalej**. Walidacja odbywa się dla każdej strony osobno: **Dalej** przechodzi dalej tylko wtedy, gdy bieżący krok jest poprawny. Krok oznaczony jako `optional` ma też przycisk **Pomiń**: pominięty krok nie wysyła żadnych wartości.
 
-Na końcu każdego kreatora automatycznie dodawana jest **strona podsumowania** tylko do odczytu. Wyświetla każdy krok z zebranymi wartościami, aby użytkownik mógł je potwierdzić przed wysłaniem. Strony podsumowania **nie** deklaruje się w YAML; jej tytuł pochodzi z aktywnego języka.
+Na końcu każdego kreatora automatycznie dodawana jest **strona podsumowania** tylko do odczytu. Pokazuje stan każdego kroku, ukończony, nieukończony, pominięty lub nie dotyczy, aby użytkownik mógł je sprawdzić przed wysłaniem; nie pokazuje wartości. Strony podsumowania **nie** deklaruje się w YAML; jej tytuł pochodzi z aktywnego języka.
 
 Przy wysyłaniu **wartości zebrane ze wszystkich kroków są scalane w jeden zestaw extravars** i przekazywane do docelowego playbooka, szablonu lub workflow, dokładnie tak, jakby użytkownik wypełnił jeden duży formularz.
 

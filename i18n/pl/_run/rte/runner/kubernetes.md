@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-Claim `af-runner` tworzysz samodzielnie. Wolumen przechowuje jego spool i pamięć podręczną plików, więc zrestartowany runner czyta dalej od miejsca, w którym przerwał. Pody swoich zadań odnajduje po swojej nazwie hosta, którą jest nazwa poda, chyba że ustawiono `hostname`: bez tego zastąpiony pod ich nie odnajduje, a ich zadania kończą się jako abandoned. Chart nie ustawia `hostname`, więc tam odnajduje je tylko kontener zrestartowany w tym samym podzie.
+Claim `af-runner` tworzysz samodzielnie. Wolumen przechowuje jego spool i pamięć podręczną plików, więc zrestartowany runner czyta dalej od miejsca, w którym przerwał. Pody swoich zadań odnajduje po swojej nazwie hosta, którą jest nazwa poda, chyba że ustawiono `hostname`: bez tego zastąpiony pod ich nie odnajduje, a ich zadania kończą się jako abandoned lub, przy [punktach kontrolnych](../../jobs/pausing.html#resuming-after-a-runner-restart), wstrzymane. Chart nie ustawia `hostname`, więc tam odnajduje je tylko kontener zrestartowany w tym samym podzie.
 
 Obrazy prywatne korzystają z `RTE_IMAGE_PULL_SECRETS`, nazw sekretów pobierania obrazów dla zadań, oddzielonych przecinkami. Login [rejestru](../../registries.html), który kontroler wysyła z zadaniem, nie jest używany na Kubernetes.
 

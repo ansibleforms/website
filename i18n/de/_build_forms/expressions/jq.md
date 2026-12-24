@@ -34,6 +34,13 @@ fn.fnJq($(settings),'.mapping | keys')
 
 Ab 7.3.0 läuft ein jq-Filter höchstens [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standardmäßig 30), bevor er gestoppt wird, und seine Ausgabe ist auf 64 MB begrenzt. Das gilt für `fn.fnJq` und für den jq-Ausdruck der Funktionen für REST, Dateien, Anmeldedaten und Datenbankabfragen.
 
+Ein Filter muss einen einzigen Wert liefern: `.[].name` liefert mehrere, die als ein Text zurückkommen. Fassen Sie sie in ein Array, `[.[].name]`.
+
+Ab 7.13.0 führt das Image jq 1.8.2 aus, das einige Funktionen ändert:
+
+- **Neu**: `trim`, `ltrim` und `rtrim` entfernen die Leerzeichen um einen Text, `trimstr("x")` entfernt einen Text an beiden Enden, und `toboolean` macht aus `"true"` oder `"false"` einen Wahrheitswert.
+- **Strenger**: `tonumber` lehnt einen Text mit Leerzeichen um die Zahl ab, schreiben Sie also `trim | tonumber`. `ltrimstr` und `rtrimstr` schlagen bei einem Wert fehl, der kein Text ist.
+
 ---
 
 ## Integrierte jq-Funktionen

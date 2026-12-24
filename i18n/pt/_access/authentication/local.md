@@ -63,7 +63,7 @@ Um grupo que ainda tem utilizadores não pode ser eliminado: remova primeiro os 
 O separador **Detalhes** da página de um utilizador tem um interruptor **Permitir início de sessão**, também disponível como **Bloquear início de sessão** e **Permitir início de sessão** no menu de linha da lista de utilizadores. Existe tanto para os utilizadores locais como para os utilizadores LDAP e SSO:
 
 - **Ligado**: o utilizador inicia sessão normalmente.
-- **Desligado**: as sessões do utilizador terminam de imediato e todos os inícios de sessão são recusados, até um administrador voltar a ligá-lo. Na página, é **Guardar** que o grava, depois de uma confirmação; o menu da linha atua de imediato.
+- **Desligado**: as sessões do utilizador terminam de imediato e todos os inícios de sessão são recusados, até um administrador voltar a ligá-lo. Na página, é **Guardar** que o grava, depois de uma confirmação. No menu da linha, **Bloquear início de sessão** também pede uma, e **Permitir início de sessão** atua de imediato.
 
 O interruptor não pode ser desligado para o utilizador `admin`, a forma de voltar a entrar, nem por um administrador para a sua própria conta. A página de um utilizador LDAP ou SSO tem também **Terminar sessões**, que termina a sessão do utilizador em todo o lado sem o bloquear.
 

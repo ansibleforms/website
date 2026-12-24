@@ -31,6 +31,9 @@ Cada secreto guardado se cifra con AES-256, con un valor inicial aleatorio propi
 | Direcciones de webhooks de Slack y Teams | [Canales de notificación](../../notification-channels.html) |
 | La clave de API del modelo, cuando se dio sin una credencial | El [asistente de chat](../../chat/) en la semilla de configuración o en un repositorio; la aplicación pide una credencial |
 | Los facts y las variables de un playbook en pausa, hasta que termina su trabajo | En ningún sitio: los guardan los [puntos de control](../../jobs/pausing.html) |
+| Los campos de contraseña de un trabajo lanzado, desde la 7.13.0 | El formulario |
+
+Los campos de contraseña de los trabajos no se vuelven a cifrar cuando [cambia la clave](changing.html). El relanzamiento de un trabajo hecho con la clave antigua se rechaza entonces, salvo que [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) aún tenga esa clave: lanza el formulario de nuevo e introduce la contraseña.
 
 Estos no dependen de él:
 

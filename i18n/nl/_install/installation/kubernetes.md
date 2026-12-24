@@ -288,6 +288,19 @@ ingress:
     enabled: true
 ```
 
+Met ingress-nginx kunnen nog twee annotaties nodig zijn. Het weigert een verzoek van meer dan 1 MB, en dus een grotere bestandsupload, tenzij `proxy-body-size` meer toestaat. De chart stelt ook `rewrite-target: /` in, wat een subpad breekt: als `ingress.path` en [`BASE_URL`](../customization/server.html#env_BASE_URL) op een subpad zijn ingesteld, zoals `/ansibleforms`, verwijder je het met `null`:
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+Met de ingress en een `ClusterIP`-service stelt de chart [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1` in, voor de ene ingress-controller ervoor. Stel met nog een proxy daarvoor je eigen waarde in onder `applications.server.env`.
+
 De [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart behandelt TLS achter een ingress, inclusief de backend-instelling die HTTPS op de server nodig heeft.
 
 </div>
@@ -411,6 +424,9 @@ De [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansible
 
 * **Je eigen database** : zet `mysql.enabled: false` en laat AnsibleForms naar een bestaande MySQL-server wijzen
 * **Formulieren uit ConfigMaps** : lever de formulierbestanden en `custom.js` via ConfigMaps. `forms.configMap`, voor `config.yaml`, is verouderd vanaf 7.11.0 en wordt in 8.0 verwijderd: bewaar de rollen, categorieën en constanten in een repository
+* **Alleen-lezen instellingenpagina's** : de chart stelt [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0` in, dus de omgevingsvariabelen worden in de values gewijzigd, onder `applications.server.env`
+* **Netwerkbeleid** : `networkPolicy.enabled` laat alleen de server de MySQL van de chart bereiken, en `networkPolicy.server` beperkt wie de server bereikt. Beide staan standaard uit, en hebben een netwerkplugin nodig die ze afdwingt
+* **Herstarten bij een wijziging** : `rollOnChange.enabled`, standaard aan, herstart de pods wanneer een upgrade het Secret van de chart of de `my.cnf` van MySQL wijzigt; `rollOnChange.external` doet dat voor een eigen Secret of eigen ConfigMaps met formulieren
 * **HTTPS achter een ingress**, resources, plaatsing op nodes en private registries
 * **De runner naast de app** : het token, een eigen uitvoeringsomgeving, of helemaal geen
 

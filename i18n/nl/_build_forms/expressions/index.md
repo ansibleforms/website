@@ -41,7 +41,7 @@ JavaScript-expressies worden geëvalueerd aan de **serverkant** (standaard) of a
 
 Omdat expressies worden geëvalueerd met de JavaScript-functie `eval`, is code-injectie een mogelijk risico:
 
-- **Expressies aan de serverkant** gaan eerst door een sanitizer: elke aanroep moet een `fn.`- of `fnc.`-functie zijn, en `;`, template literals, `process.env` en de uitwegen uit `eval` (`import`, `require`, `constructor`, ...) worden geweigerd. Vanaf 7.0.0 stuurt de browser alleen de waarden: de server neemt de expressie zelf uit het formulier.
+- **Expressies aan de serverkant** gaan eerst door een sanitizer: elke aanroep moet een `fn.`- of `fnc.`-functie zijn, of een methode op het resultaat ervan, en `;`, template literals, toewijzingen, `new`, `process.env` en de uitwegen uit `eval` (`import`, `require`, `constructor`, ...) worden geweigerd. Vanaf 7.0.0 stuurt de browser alleen de waarden: de server neemt de expressie zelf uit het formulier.
 - **Expressies aan de clientkant** worden geëvalueerd in de sandbox van de browser en kunnen als veilig worden beschouwd.
 
 Hoe streng de sanitizer is, hangt af van [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):

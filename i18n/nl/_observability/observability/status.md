@@ -44,6 +44,8 @@ Elke controle is groen (gezond), oranjegeel (vraagt aandacht) of rood (een probl
 | Schrijfbare mappen | Naar elke geconfigureerde map kan worden geschreven |
 | Schijfruimte | De schijf met de back-ups, oranjegeel vanaf 85% gebruikt en rood vanaf 95% |
 
+Een repository, een secret store of een runner die is uitgeschakeld, wordt vanaf 7.13.0 niet gecontroleerd: de details van de rij noemen hem.
+
 ---
 
 ## Informatie

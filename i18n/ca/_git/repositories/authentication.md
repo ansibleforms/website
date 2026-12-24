@@ -39,6 +39,8 @@ Per a un remot SSH, AnsibleForms s'autentica amb el seu propi parell de claus, q
 
 El parell de claus és a `.ssh/id_rsa` dins de [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), així que mantén aquesta carpeta en emmagatzematge persistent, o la clau canviarà quan es torni a crear el contenidor.
 
+Per fer servir una altra clau, enganxa-la a **Clau privada** de la mateixa pestanya i fes clic a **Desa**. Substitueix l'actual, que no es pot tornar a llegir, i se'n genera la clau pública: afegeix aquesta als servidors git.
+
 En un clon amb una URI `user@host:path`, AnsibleForms primer executa `ssh-keyscan` sobre l'amfitrió i n'afegeix la clau als amfitrions coneguts. Per a altres remots, afegeix l'amfitrió a la pestanya **Amfitrions coneguts** de **Configuració > Connexions > SSH** abans del primer clonatge.
 
 ### Ordres git personalitzades

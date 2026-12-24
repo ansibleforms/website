@@ -33,7 +33,7 @@ MCP 服务器最多提供 15 个工具。其中 6 个提供给每个用户；其
 | `get_schedule` | 一个调度，带有其额外变量（看起来像密钥的会被遮盖）以及其上次运行的输出。 | `allowPlannedJobs` 或 `allowScheduledJobs` |
 | `delete_schedule` | 取消一次计划的运行，或删除用户可以看到的调度。 | `allowPlannedJobs` 或 `allowScheduledJobs` |
 | `list_stored_jobs` | 用户可以看到的 [保存的作业](../jobs/stored-jobs.html)，包括共享的，不含其值。 | `allowStoredJobs` |
-| `get_stored_job` | 一个保存的作业及其值，按 `id` 查找，或在用户自己的作业中按 `form` 和 `name` 查找。 | `allowStoredJobs` |
+| `get_stored_job` | 一个保存的作业及其值，按 `id` 查找，或在用户自己的作业中按 `form` 和 `name` 查找。表单的密码字段会被省略，看起来像机密的值会被掩码。 | `allowStoredJobs` |
 | `store_job` | 以某个名称保存表单的值，与表单上的 **保存** 相同。 | `allowStoredJobs` |
 | `delete_stored_job` | 删除用户自己的某个保存的作业；拥有 `showSettings` 时可以删除任何人的。 | `allowStoredJobs` |
 

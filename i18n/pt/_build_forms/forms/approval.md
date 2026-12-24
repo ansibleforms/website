@@ -158,7 +158,7 @@ A partir da 7.12.0 um utilizador ausente entrega as suas aprovações a outro ut
 - A um grupo ou função, pode votar qualquer membro do grupo ou quem tenha a função, verificado no momento do voto.
 - O seu voto diz qual: `approved by john (ldap/DBAs), for ldap/maria`.
 - Um utilizador conta uma vez no `required` de uma etapa, vote ele ou o seu delegado.
-- O delegado nunca vota pelo utilizador que lançou a tarefa, salvo se `allowSelf` estiver definido.
+- O delegado nunca aprova pelo utilizador que lançou a tarefa, salvo se `allowSelf` estiver definido, mas pode rejeitá-la por ele.
 - Um delegado não pode passar a outro o que lhe foi delegado, e um utilizador bloqueado não delega nem é delegado.
 
 ---

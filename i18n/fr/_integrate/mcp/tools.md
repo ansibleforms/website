@@ -33,7 +33,7 @@ Le serveur MCP propose jusqu'à 15 outils. Six sont proposés à tous les utilis
 | `get_schedule` | Une planification, avec ses variables supplémentaires (celles qui ressemblent à des secrets étant masquées) et la sortie de sa dernière exécution. | `allowPlannedJobs` ou `allowScheduledJobs` |
 | `delete_schedule` | Annule une exécution planifiée ou supprime une planification que l'utilisateur peut voir. | `allowPlannedJobs` ou `allowScheduledJobs` |
 | `list_stored_jobs` | Les [jobs enregistrés](../jobs/stored-jobs.html) que l'utilisateur peut voir, y compris ceux qui sont partagés, sans leurs valeurs. | `allowStoredJobs` |
-| `get_stored_job` | Un job enregistré avec ses valeurs, par `id`, ou par `form` et `name` parmi ceux de l'utilisateur. | `allowStoredJobs` |
+| `get_stored_job` | Un job enregistré avec ses valeurs, par `id`, ou par `form` et `name` parmi ceux de l'utilisateur. Les champs mot de passe du formulaire sont omis, et les valeurs qui ressemblent à un secret sont masquées. | `allowStoredJobs` |
 | `store_job` | Enregistre les valeurs d'un formulaire sous un nom, comme le fait **Enregistrer** sur le formulaire. | `allowStoredJobs` |
 | `delete_stored_job` | Supprime l'un des jobs enregistrés de l'utilisateur ; avec `showSettings`, celui de n'importe qui. | `allowStoredJobs` |
 

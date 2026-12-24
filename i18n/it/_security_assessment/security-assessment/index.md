@@ -23,7 +23,7 @@ AnsibleForms esegue playbook e ne custodisce le credenziali, quindi fa parte del
 * È **self-hosted**: gira sulla tua infrastruttura, conserva i suoi dati nel tuo database, e non invia nulla a chi lo sviluppa.
 * È **open source** (GPL-3.0): il codice, le sue pipeline e ogni advisory sono pubblici.
 * Ogni segreto salvato è **cifrato**, ogni modifica **registrata nell'audit**, e i **ruoli** vengono controllati a ogni richiesta.
-* Le vulnerabilità vengono **segnalate in privato**, corrette in ogni release supportata, e **pubblicate**.
+* Le vulnerabilità vengono **segnalate in privato**, corrette nella release più recente, e **pubblicate**.
 
 ---
 

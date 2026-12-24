@@ -50,6 +50,7 @@ Desde la 7.3.0 una credencial de la que depende una conexión o un inicio de ses
 | Tipos de conexión: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` y `cyberark` | Un runner o un almacén de secretos toma de ella su dirección y su secreto |
 | Tipos de inicio de sesión: `oidc`, `entraid` y `ldap` | Un proveedor SSO o un directorio LDAP inicia la sesión de los usuarios con ella |
 | `registry`, desde la 7.9.0 | Un [registro](registries.html) le envía el acceso a su dirección: quien la nombra elige adónde va el acceso |
+| `tracing`, desde la 7.13.0 | Un [colector de trazas](production/tracing.html) lo recibe en su dirección, como un registro |
 | `signing_key`, desde la 7.9.0 | Un builder firma con ella las imágenes de los entornos de ejecución, como el equipo |
 | Cualquier credencial que nombre un runner | El runner inicia sesión con ella, y un cambio del propio runner también necesita un admin |
 | La credencial de PVWA de un [almacén CyberArk](secret-stores/cyberark.html#writing-credentials), desde la 7.6.0 | Cada escritura en esa bóveda pasa por ella |

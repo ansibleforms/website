@@ -18,7 +18,7 @@ Des conditions que chaque utilisateur accepte une fois avant d'utiliser l'applic
 
 ---
 
-Pour les administrateurs : demandez à chaque utilisateur d'accepter des conditions d'utilisation, dans **Paramètres > Accès > Avertissement**, avec l'option de rôle `showSettings`.
+Pour les administrateurs : demandez à chaque utilisateur d'accepter des conditions d'utilisation, dans **Paramètres > Accès > Avertissement**, avec l'option de rôle `showSettings` ou, depuis la 7.13.0, `showAccessSettings`.
 
 ---
 

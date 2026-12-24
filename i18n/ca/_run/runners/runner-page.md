@@ -31,6 +31,8 @@ La pàgina d'un runner mostra els seus camps en pestanyes, més el que s'hi exec
 
 Cada pestanya té la seva pròpia adreça, com ara `/settings/runners/<id>/rte` per a Configuració, de manera que un enllaç o una adreça d'interès l'obre. Un runner sense aquesta pestanya s'obre a Detalls.
 
+**Nom** és el nom amb què el runner inicia sessió, el seu `RTE_NAME`. Després d'un canvi de nom aquí, defineix `RTE_NAME` amb el nom nou allà on s'executa el runner i reinicia'l, o un runner amb `CONTROLLER_URL` demanarà unir-se com a nou amb el nom antic. Canvia també el `runner:` dels formularis que l'anomenen.
+
 **Tipus** i **Mode** són només de lectura: un runner conserva el seu tipus, i el seu mode és aquell amb què es va unir. **Versió** és la versió d'un runner d'AnsibleForms, un guió fins que es connecta; per a un altre producte, la versió que va llegir l'última prova de connexió.
 
 **Connexió** és una insígnia, **Connectat** o **No connectat**. En passar-hi el punter, **Connectat** mostra el node del controlador que té el seu socket, la versió del runner, i quantes de les seves tasques s'executen. **No connectat** vol dir que cap node del controlador no hi té un socket: comprova que el runner s'executa, la seva adreça o `CONTROLLER_URL`, i el seu token.
@@ -49,9 +51,9 @@ La pestanya Configuració gestiona un runner d'AnsibleForms des del controlador,
 
 | Ajust | El mateix que | Què fa |
 |---|---|---|
-| Màxim de tasques simultànies | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Quants playbooks executa alhora, `10` per defecte; `0` no posa cap límit |
-| Memòria cau de fitxers | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Quant dels fitxers de tasca que li ha enviat el controlador conserva, en MB, `1024` per defecte; `0` no en conserva cap |
-| Temps d'espera en aturar | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Quant de temps espera un [runner de Node](../rte/run.html) que s'atura els seus playbooks en execució, `25` segons per defecte. El runner d'AnsibleForms no el fa servir: els contenidors de les seves tasques continuen mentre es reinicia |
+| Màxim de tasques simultànies | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Quants playbooks executa alhora, `10` per defecte i `10000` com a màxim; `0` no posa cap límit |
+| Memòria cau de fitxers | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Quant dels fitxers de tasca que li ha enviat el controlador conserva, en MB, `1024` per defecte i `1048576` com a màxim; `0` no en conserva cap |
+| Temps d'espera en aturar | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Quant de temps espera un [runner de Node](../rte/run.html) que s'atura els seus playbooks en execució, `25` segons per defecte i `86400` com a màxim. El runner d'AnsibleForms no el fa servir: els contenidors de les seves tasques continuen mentre es reinicia |
 | Fitxers de tasques | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **Transferència**: el controlador envia els fitxers d'una tasca amb la tasca. **Local**: s'executa des de les seves pròpies carpetes muntades |
 
 **Quin valor guanya.** Un valor a la pàgina guanya a la mateixa variable definida al runner. Un camp deixat buit fa servir la variable pròpia del runner, o si no el valor predeterminat. Sota cada camp la pàgina indica quin: **Substitueix RTE_MAX_JOBS definida al runner (3).**, o **Buit: el runner fa servir la seva RTE_MAX_JOBS, 3.**; el text indicatiu mostra el valor que representa un camp buit.

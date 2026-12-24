@@ -16,7 +16,7 @@ Les utilisateurs et groupes locaux, ceux de LDAP et de l'authentification unique
 
 ---
 
-Pour les administrateurs : gérez qui peut se connecter dans **Paramètres > Accès > Utilisateurs** et **Groupes**, avec l'option de rôle `showSettings`.
+Pour les administrateurs : gérez qui peut se connecter dans **Paramètres > Accès > Utilisateurs** et **Groupes**, avec l'option de rôle `showSettings`. Depuis la 7.13.0, l'[option](repositories/role-options.html) `showAccessSettings` seule suffit, pour les comptes et les groupes qui n'ont pas plus de droits que vous.
 
 L'admin intégré, l'ordre de connexion et la correspondance des rôles des comptes locaux se trouvent sur [Comptes locaux](authentication/local.html).
 

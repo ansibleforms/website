@@ -52,7 +52,7 @@ controller_disclaimer:
 | 字段 | 含义 |
 |---|---|
 | `version` | 版本的编号，从 1 开始。必填 |
-| `title`, `text`, `checkbox_label` | 对话框显示的内容 |
+| `title`, `text`, `checkbox_label` | 对话框显示的内容：标题和标签最多 200 个字符，文本最多 20000 个字符 |
 | `enabled` | 用户是否需要接受此版本；最多一个版本 |
 | `ask_again` | 标题、正文或复选框文字有改动时，`true` 会请所有已接受的人再次接受 |
 

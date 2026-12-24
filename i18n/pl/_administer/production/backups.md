@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-Zrzut jest wykonywany z `--no-tablespaces`, więc globalne uprawnienie `PROCESS` nie jest potrzebne, i pomija tabele opisujące działające procesy (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). Przywracanie odtwarza go jako ten sam użytkownik. Strona **Stan** pokazuje ostrzeżenie przy sprawdzeniu **Użytkownik bazy danych**, gdy użytkownik ma uprawnienia do każdej bazy danych, tak jak `root`.
+Zrzut jest wykonywany z `--no-tablespaces`, więc globalne uprawnienie `PROCESS` nie jest potrzebne, i pomija tabele opisujące działające procesy (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). Przywracanie odtwarza go jako ten sam użytkownik. Strona **Stan** pokazuje ostrzeżenie przy sprawdzeniu **Użytkownik bazy danych**, gdy użytkownik ma uprawnienia do każdej bazy danych, tak jak `root`.
 
 ---
 

@@ -16,7 +16,7 @@ Los usuarios y grupos locales, junto a los de LDAP y de inicio de sesión único
 
 ---
 
-Para administradores: gestiona quién puede iniciar sesión en **Configuración > Acceso > Usuarios** y **Grupos**, con la opción de rol `showSettings`.
+Para administradores: gestiona quién puede iniciar sesión en **Configuración > Acceso > Usuarios** y **Grupos**, con la opción de rol `showSettings`. Desde la 7.13.0 basta con la [opción](repositories/role-options.html) `showAccessSettings`, para las cuentas y los grupos sin más permisos que los tuyos.
 
 El admin integrado, el orden de inicio de sesión y la asignación de roles de las cuentas locales están en [Cuentas locales](authentication/local.html).
 

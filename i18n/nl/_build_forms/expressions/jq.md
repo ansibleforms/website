@@ -34,6 +34,13 @@ fn.fnJq($(settings),'.mapping | keys')
 
 Vanaf 7.3.0 draait een jq-filter hooguit [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standaard 30) voordat hij wordt gestopt, en de uitvoer is begrensd op 64 MB. Dit geldt voor `fn.fnJq` en voor de jq-expressie van de functies voor REST, bestanden, referenties en databasequery's.
 
+Een filter moet één waarde geven: `.[].name` geeft er meerdere, die als één tekst terugkomen. Zet ze in een array, `[.[].name]`.
+
+Vanaf 7.13.0 draait het image jq 1.8.2, dat enkele functies wijzigt:
+
+- **Nieuw**: `trim`, `ltrim` en `rtrim` verwijderen de spaties rond een tekst, `trimstr("x")` verwijdert een tekst aan beide uiteinden, en `toboolean` maakt van `"true"` of `"false"` een boolean.
+- **Strenger**: `tonumber` weigert een tekst met spaties rond het getal, dus schrijf `trim | tonumber`. `ltrimstr` en `rtrimstr` mislukken op een waarde die geen tekst is.
+
 ---
 
 ## Ingebouwde jq-functies

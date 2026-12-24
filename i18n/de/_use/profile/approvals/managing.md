@@ -29,7 +29,7 @@ Jeder Benutzer darf, außer eine seiner Rollen schaltet die Rollenoption `allowA
 
 ## Alle Vertretungen, in den Einstellungen
 
-**Einstellungen > Zugriff > Vertretungen** listet für einen Admin die Vertretungen aller Benutzer auf, mit dem Symbol eines Benutzers, einer Gruppe oder einer Rolle vor jedem Vertreter. **Vertretung hinzufügen** und **Bearbeiten** öffnen denselben Dialog, zusätzlich mit **Benutzer**. Eine Vertretung kann auch aus einem Repository mit dem Verwendungstyp **Vertretungen** kommen, in einer Liste `controller_approval_delegations:` (siehe [Konfiguration als Code](../../repositories/config-types.html#approval-delegations)), oder aus dem Abschnitt `approval_delegations:` des Config-Seeds:
+**Einstellungen > Zugriff > Vertretungen** listet für Benutzer mit der Rollenoption `showSettings` oder, ab 7.13.0, `showAccessSettings` die Vertretungen aller Benutzer auf, mit dem Symbol eines Benutzers, einer Gruppe oder einer Rolle vor jedem Vertreter. **Vertretung hinzufügen** und **Bearbeiten** öffnen denselben Dialog, zusätzlich mit **Benutzer**. Eine Vertretung kann auch aus einem Repository mit dem Verwendungstyp **Vertretungen** kommen, in einer Liste `controller_approval_delegations:` (siehe [Konfiguration als Code](../../repositories/config-types.html#approval-delegations)), oder aus dem Abschnitt `approval_delegations:` des Config-Seeds:
 
 ```yaml
 controller_approval_delegations:

@@ -14,7 +14,7 @@ Una tabella di righe, ognuna modificata in un sottomodulo
 
 ---
 
-Un campo list mostra una tabella di righe, ognuna creata e modificata in un pannello dedicato di **sottomodulo** (uno schema di drilldown). Sostituisce il campo `table`, rimosso nella 7.0.0.
+Un campo list mostra una tabella di righe, ognuna creata e modificata in un **sottomodulo** proprio, che dalla 7.11.0 si apre in una finestra di dialogo. Sostituisce il campo `table`, rimosso nella 7.0.0.
 
 ---
 
@@ -22,7 +22,7 @@ Un campo list mostra una tabella di righe, ognuna creata e modificata in un pann
 
 Il campo list offre le seguenti funzionalità:
 
-- Ogni riga viene modificata in un sottomodulo che prende il posto del modulo finché è aperto, e che dà accesso a tutti i tipi di campo, comprese le liste annidate.
+- Ogni riga viene modificata in un sottomodulo che si apre in una finestra di dialogo sopra il modulo, e che dà accesso a tutti i tipi di campo, comprese le liste annidate.
 - Il sottomodulo è un modulo a sé, di tipo `subform`, e può essere **riutilizzato in più campi list** di moduli diversi (ad es. un unico sottomodulo `Address` condiviso da clienti, fornitori, ordini…).
 - Le proprietà marker (`insertMarker`, `updateMarker`, `deleteMarker`) supportano schemi di playbook idempotenti.
 - Con `allowDelete: false`, le righe preesistenti sono protette; si possono eliminare solo le righe aggiunte nella sessione corrente (quelle con l'`insertMarker`).

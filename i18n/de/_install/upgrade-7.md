@@ -140,13 +140,13 @@ Die Images der Ausführungsumgebungen gibt es in drei Schichten, jede auf der vo
 | Image | Inhalt |
 |---|---|
 | `ansibleforms-rte-full` | Der Standard des Docker-Compose-Projekts und des Helm-Charts. Ansible 15 mit ansible-core 2.22 (Ansible 14 vor 7.8.0) sowie die Collections und Python-Bibliotheken, die das 6.5-Image hatte. |
-| `ansibleforms-rte-core` | Python 3.15, ansible-core und einige gängige Bibliotheken, ohne Collections. Fügen Sie Ihre eigenen in einem darauf aufgebauten Image hinzu. |
+| `ansibleforms-rte-core` | Python 3.15 (3.14 vor 7.13.0), ansible-core und einige gängige Bibliotheken, ohne Collections. Fügen Sie Ihre eigenen in einem darauf aufgebauten Image hinzu. |
 | `ansibleforms-rte-base` | Nur Node.js und der Controller (der Node-Runner), ohne python und ansible, um ein Image mit eigenen Versionen zu bauen. |
 
 Der Wechsel von 6.5 (ansible 12 mit ansible-core 2.19) ändert für Ihre Playbooks außerdem Folgendes:
 
 - **ansible-core 2.22:** lesen Sie die [Porting Guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) für 2.20, 2.21 und 2.22.
-- **Python 3.15:** die Images der Ausführungsumgebungen laufen auf python 3.15.
+- **Python 3.15:** die Images der Ausführungsumgebungen laufen ab 7.13.0 auf python 3.15, davor auf 3.14.
 - **Kein `boto` mehr:** die alte Bibliothek `boto` 2 ist weg. Die Collection `amazon.aws` verwendet `boto3`, das enthalten ist.
 
 Zwei Umgebungsvariablen gehören jetzt zum Runner, setzen Sie sie also dort:
@@ -260,6 +260,8 @@ Diese funktionieren in 7 noch, aber jede protokolliert bei Verwendung eine Warnu
 | `RTE_REGISTER`, seit 7.3.0 (nur Datenbankmodus) | Ein Beitritts-Token (`RTE_JOIN_TOKEN`): Der Runner fügt sich selbst hinzu und meldet sich mit AnsibleForms-Anmeldedaten an. |
 | Anmeldedaten vom Typ `api` oder `userpass` bei einem Runner des Config-Seeds, seit 7.3.0 | Anmeldedaten von der Art des Runners (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` oder `jenkins`), mit dem Server in `url`. |
 | Ein Runner des Config-Seeds mit eigenem `token` oder `username` und `password`, seit 7.3.0 | Anmeldedaten von der Art des Runners im Abschnitt `credentials`, mit dem Server in `url`, die der Runner mit `credential:` nennt. Der Seed legt so lange welche an, die nach dem Runner benannt sind. |
+| `AZURE_AUTHORITY_URI` und `AZURE_GRAPH_URI`, seit 7.3.0 | `ENTRA_AUTHORITY_URI` und `ENTRA_GRAPH_URI` |
+| `azuread/` vor einer Gruppe oder einem Benutzer in einer Rolle, seit 7.3.0 | `entraid/` |
 | Die Mail-Schlüssel unter `settings:` des Config-Seeds (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), seit 7.6.0 | Ein Mailkanal unter `notifications:` (`notification_channels:` vor 7.8.0), mit smtp-Anmeldedaten aus dem Abschnitt `credentials` oder für ein Relay mit eigenem `server`, `port` und `secure`. Der Seed macht daraus so lange den Mailkanal `default`. Siehe [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` und `PUT /api/v2/settings/config`, seit 7.6.0 | `config_yaml`. Ein `PUT` mit `forms_yaml` funktioniert weiterhin und protokolliert eine Warnung. |
 | `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE` und `config.yaml`, in einer Datei oder in der Datenbank, seit 7.11.0 | Die Rollen, Kategorien und Konstanten in eigenen Dateien oder in einem für sie verwendeten Repository. Der erste Start zieht sie einmal dorthin um, nach einem Wiederherstellungspunkt. Ein ytt-Template oder eine schreibgeschützte Datei bleibt, wie sie ist, und wird bis 8.0 weiter gelesen. |
@@ -271,6 +273,7 @@ Diese funktionieren in 7 noch, aber jede protokolliert bei Verwendung eine Warnu
 | `use_for_config` bei einem Repository (API, Config-Seed), seit 7.8.0 | `use_for_roles`, `use_for_categories` und `use_for_constants` |
 | `provider: azuread` bei einem SSO-Anbieter des Config-Seeds oder eines Repositorys, seit 7.8.0 | `provider: entraid` |
 | `run_at` bei einem Zeitplan, mit oder ohne `one_time_run: true` (API), seit 7.8.0 | `one_time_run` mit dem Zeitpunkt des Laufs, eine ISO-8601-Zeit mit Offset oder `Z` |
+| `schedule.run_at` in den Extra-Variablen eines geplanten Jobs, seit 7.8.0 | `schedule.one_time_run`, derselbe Zeitpunkt |
 | Die Felder `mail_*` von `PUT /api/v2/settings` und `POST /api/v2/settings/mailcheck`, seit 7.6.0 | Ein Mailkanal, und `POST /api/v2/notificationchannel/{id}/test`, um ihn zu testen |
 | Die kombinierte Datei von früher eines Repositorys mit `roles:`, `categories:` oder `constants:`, seit 7.8.0 | Jeden Schlüssel in einer eigenen Datei, zum Beispiel `roles.yaml` mit `controller_roles:`. 7.x liest sie noch für einen Schlüssel, den keine Datei liefert, mit einer Warnung; 8.0 nicht mehr. Siehe [Rollen](repositories/roles.html), [Kategorien](repositories/categories.html) und [Konstanten](repositories/constants.html). |
 

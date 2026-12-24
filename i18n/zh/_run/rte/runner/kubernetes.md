@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-claim `af-runner` 由您自行创建。该卷保存运行器的 spool 和文件缓存，因此重启后的运行器能从停止处继续读取。它靠主机名找到其作业的 pod，除非设置了 `hostname`，否则主机名就是 pod 的名称：没有设置时，替换后的 pod 找不到它们，其作业会以 abandoned 结束。chart 不设置 `hostname`，因此在那里只有在同一 pod 中重启的容器才能找到它们。
+claim `af-runner` 由您自行创建。该卷保存运行器的 spool 和文件缓存，因此重启后的运行器能从停止处继续读取。它靠主机名找到其作业的 pod，除非设置了 `hostname`，否则主机名就是 pod 的名称：没有设置时，替换后的 pod 找不到它们，其作业会以 abandoned 结束，有[检查点](../../jobs/pausing.html#resuming-after-a-runner-restart)时则会暂停。chart 不设置 `hostname`，因此在那里只有在同一 pod 中重启的容器才能找到它们。
 
 私有镜像使用 `RTE_IMAGE_PULL_SECRETS`，即作业的 image pull secret 的名称，以逗号分隔。控制器随作业发送的[镜像仓库](../../registries.html)登录信息在 Kubernetes 上不使用。
 

@@ -176,6 +176,7 @@ Vor 7.8.0 wurde der Config-Seed alle [`CONFIG_SEED_RELOAD_SECONDS`](../customiza
 |---|---|
 | `60` | `* * * * *`, jede Minute |
 | Ein Vielfaches von 60 bis `3600` | Alle so und so viele Minuten, etwa `*/5 * * * *` für `300` (`3600` wird als `0 * * * *` gelesen) |
+| `7200` bis `86400`, eine Zahl von Stunden, die einen Tag teilt | Alle so und so viele Stunden, etwa `0 */6 * * *` für `21600` (`86400` wird als `0 0 * * *` gelesen) |
 | Eine Zahl unter 60, die 60 teilt | Alle so und so viele Sekunden |
 | `0` | Das Neuladen ist aus |
 | Jede andere Zahl | Die nächstliegende davon, die das Protokoll nennt |

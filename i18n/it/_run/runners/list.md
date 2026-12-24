@@ -47,7 +47,7 @@ Dalla 7.3.0 i runner in attesa di approvazione non sono nella lista ma in un avv
 | Testa connessione | Verifica che risponda e accetti la sua credenziale, vedi [Testa connessione](runner-page.html#test-connection) |
 | Attiva, Disattiva | Lo attiva o lo disattiva, a seconda di com'è |
 | Modifica credenziali | Apre la scheda Credenziali della sua pagina |
-| Elimina | Lo rimuove |
+| Elimina | Lo rimuove. La sua credenziale resta, in **Connessioni > Credenziali** |
 
 ---
 
@@ -81,6 +81,8 @@ Un runner in uscita resta connesso mentre attende, ma non riceve job. Il control
 Un runner in entrata con un `RTE_URL` `https://` invia anche il suo certificato quando chiede di unirsi, e il controller lo fissa: da quel momento il controller contatta quel runner solo quando presenta lo stesso certificato, quindi uno autofirmato funziona senza una CA (vedi [In entrata](../rte/modes.html#inbound)).
 
 Al massimo 20 runner possono attendere l'approvazione contemporaneamente: gli altri vengono rifiutati finché alcuni non vengono approvati o rifiutati. Una richiesta che nessuno gestisce entro 24 ore viene rimossa dal worker, con la sua credenziale.
+
+Le connessioni rifiutate di un runner o di un builder sono limitate a [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) al minuto da un indirizzo (120 per impostazione predefinita): oltre, il controller risponde `429`.
 
 Un runner che porta il nome di uno che il controller conosce già, ma con un altro token, viene rifiutato e non chiede di unirsi. Dagli il token di quel runner, o elimina il runner così che chieda di unirsi. Un [token di adesione](#join-tokens) aiuta solo finché quel runner attende ancora l'approvazione.
 

@@ -44,6 +44,8 @@ Chaque vérification est verte (sain), orange (attention requise) ou rouge (un p
 | Dossiers accessibles en écriture | Chaque dossier configuré est accessible en écriture |
 | Espace disque | Le disque qui contient les sauvegardes, orange à partir de 85 % d'occupation et rouge à partir de 95 % |
 
+Un dépôt, un coffre de secrets ou un runner désactivé n'est pas vérifié, depuis la 7.13.0 : les détails de sa ligne le nomment.
+
 ---
 
 ## Informations

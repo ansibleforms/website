@@ -81,7 +81,7 @@ runner_execution_environments:
 | `python` | 镜像运行的 python，3.11 到 3.15；省略时为 3.15 |
 | `ansible_core` | 可在该 python 上运行的 ansible-core 发行版（`2.22`）或版本（`2.22.0`）；省略时为可运行的最新版本 |
 | `ansible_collections` | 集合，每个都有其 `name`（namespace.name）、可选的 `version`（省略时为最新版本）和可选的 `source`，即集合所来自的 Galaxy 服务器。每个集合自身需要的内容，即其 `requirements.txt` 和 `bindep.txt`（或其 `meta/execution-environment.yml`），会与它一起安装，与 ansible-builder 的做法相同 |
-| `python_packages` | Python 包，写成 `requirements.txt` 的行 |
+| `python_packages` | Python 包，写成 `requirements.txt` 的行；以 `-` 开头的行，即 `-r` 或 `--index-url` 之类的选项，会被拒绝 |
 | `os_packages` | Debian 13（trixie）的软件包 |
 | `registry` | `name`：[连接 > 镜像仓库](../registries.html)中的一个镜像仓库，保存其地址、TLS 检查和登录信息；`path`：镜像在其中的路径，省略时为其名称；`tag`：`app` 表示应用的版本（`7.9.0`），让重新构建跟随每次升级，或使用您自己的标签 |
 | `sbom` | 随镜像一起推送软件物料清单；省略时开启，`false` 表示不推送 |

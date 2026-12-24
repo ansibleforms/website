@@ -18,7 +18,7 @@ Condizioni che ogni utente accetta una volta prima di usare l'app, registrate co
 
 ---
 
-Per gli amministratori: chiedi a ogni utente di accettare delle condizioni d'uso, in **Impostazioni > Accesso > Disclaimer**, con l'opzione di ruolo `showSettings`.
+Per gli amministratori: chiedi a ogni utente di accettare delle condizioni d'uso, in **Impostazioni > Accesso > Disclaimer**, con l'opzione di ruolo `showSettings` o, dalla 7.13.0, `showAccessSettings`.
 
 ---
 

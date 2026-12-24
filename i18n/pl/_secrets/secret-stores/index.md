@@ -109,6 +109,10 @@ Bez wiersza poświadczenia sekret bazy danych potrzebuje co najmniej `db_type` i
 
 Bez `db_type` sekret jest zwykłym poświadczeniem (użytkownik, hasło i dowolne inne klucze), a zapytanie na nim zakłada `mysql`.
 
+### Kto może odczytywać bezpośrednio
+
+Użytkownik, którego żadna [rola](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) nie podaje `secretStores` ani `credentials`, może odczytywać każdy magazyn. `secretStores` ogranicza to do wskazanych magazynów. Gdy role podają `credentials`, ale nie `secretStores`, całe odwołanie, np. `vault:secret/myapp/prod`, musi pasować do jednego z wyrażeń `credentials`.
+
 ### Nazwy kluczy
 
 Sekret jest mapowany na poświadczenie przez te aliasy. Pozostałe klucze są przekazywane dalej.

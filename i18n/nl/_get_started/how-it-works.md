@@ -23,7 +23,7 @@ De controller is een Node.js-server die de webapplicatie en een REST API aanbied
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architectuur van AnsibleForms</title>
-<desc id="afd-desc">De browser en een optionele MCP-client praten met de controller. De controller slaat zijn gegevens op in MySQL en in de persistente map, en maakt verbinding met gegevensbronnen, secret stores, git-repositories, aanmeldproviders, meldingskanalen, syslogservers en een optionele modelprovider. Hij geeft elke job aan een runner: een playbook aan een van een of meer AnsibleForms-runners, elk over een eigen WebSocket, die ansible-playbook in een container per job uitvoeren en de uitvoer terugsturen, de container vanuit het image van een uitvoeringsomgeving, en een template of job aan AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins. Een optionele AnsibleForms-builder, die zijn builds van de controller krijgt, bouwt de images van de uitvoeringsomgevingen.</desc>
+<desc id="afd-desc">De browser en een optionele MCP-client praten met de controller. De controller slaat zijn gegevens op in MySQL en in de persistente map, en maakt verbinding met gegevensbronnen, secret stores, git-repositories, aanmeldproviders, meldingskanalen, syslogservers, trace-collectors en een optionele modelprovider. Hij geeft elke job aan een runner: een playbook aan een van een of meer AnsibleForms-runners, elk over een eigen WebSocket, die ansible-playbook in een container per job uitvoeren en de uitvoer terugsturen, de container vanuit het image van een uitvoeringsomgeving, en een template of job aan AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins. Een optionele AnsibleForms-builder, die zijn builds van de controller krijgt, bouwt de images van de uitvoeringsomgevingen.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ De controller is een Node.js-server die de webapplicatie en een REST API aanbied
 <text class="afd-t" x="655" y="217" text-anchor="middle">Meldingskanalen</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">mail, Slack, Teams, webhooks</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Syslogservers</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">het log, het audittrail</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, trace-collectors</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">log, audittrail, traces</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Modelprovider</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">optioneel, chatassistent</text>
@@ -155,6 +155,7 @@ De onderdelen in het diagram hebben elk een eigen rol:
 | **Aanmeldproviders** | Melden de gebruikers aan: [LDAP, Entra ID en OIDC](authentication/), naast de lokale gebruikers |
 | **Meldingskanalen** | Brengen de [meldingen](notifications/jobs.html) en de goedkeuringsverzoeken over: [mail, Slack, Microsoft Teams, Telegram of een webhook](notification-channels.html) |
 | **Syslogservers** | Ontvangen het log en het audittrail terwijl ze worden geschreven, zie [Syslog](production/logs.html#syslog) |
+| **Trace-collectors** | Optioneel, vanaf 7.13.0: ontvangen een OpenTelemetry-trace van elke job, zie [Tracing](production/tracing.html) |
 | **MCP-client, chat** | Optioneel, beide standaard uit: de [MCP-server](mcp/) en de [chatassistent](chat/), die een modelprovider nodig heeft |
 
 Standaard draait één container de controller, met de webapp en het achtergrondwerk, naast één AnsibleForms-runner. Voor meerdere app-nodes achter een load balancer en een worker die het achtergrondwerk uitvoert, zie [Schalen](production/scaling.html), en voor meer runners [Meerdere runners](rte/several.html).
@@ -184,7 +185,7 @@ Een start doorloopt dezelfde stappen, of hij nu uit de browser komt of uit de [R
 5. **Goedkeuren** : een formulier met een [`approval`](forms/approval.html)-punt wacht tot een goedkeurder de job accepteert
 6. **Referenties** : voor een playbook leest de controller (nooit de runner) de referenties van het formulier uit de database of een [secret store](secret-stores/)
 7. **Uitvoeren** : de job gaat naar zijn runner, de runner die het formulier met `runner:` noemt of de standaard van zijn type. Voor een playbook stuurt de controller de job naar zijn AnsibleForms-runner over de WebSocket van de runner, met de referenties voor hem verzegeld, en de runner voert `ansible-playbook` uit in een nieuwe container (zie [Hoe een job draait](run/)), en AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins voert een template of een job uit. Een [workflow](workflows/) voert zijn knooppunten uit, elk als een eigen job op een eigen runner
-8. **Volgen** : de controller slaat de uitvoer in de database op zodra die binnenkomt, voor een playbook door de runner over zijn socket gestuurd, of gelezen van de andere runners. De formulierpagina leest de job elke twee seconden opnieuw, en de pagina Taken volgt hem live terwijl de controller elke wijziging aankondigt
+8. **Volgen** : de controller slaat de uitvoer in de database op zodra die binnenkomt, voor een playbook door de runner over zijn socket gestuurd, of gelezen van de andere runners. Vanaf 7.12.0, met [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) aan (standaard staat het uit), sturen AWX, AAP en Ascender elke wijziging over hun websocket in plaats van te worden gepolld. De formulierpagina leest de job elke twee seconden opnieuw, en de pagina Taken volgt hem live terwijl de controller elke wijziging aankondigt
 9. **Einde** : de job krijgt zijn eindstatus, en zijn [`notifications`](notifications/jobs.html) gaan per mail en naar zijn [meldingskanalen](notification-channels.html) als het formulier daarom vraagt
 
 ---
@@ -221,7 +222,7 @@ Dat is de MySQL-database `AnsibleForms`, aangemaakt bij de eerste start tenzij `
 | **Planners** | De [planningen](jobs/schedules.html), met hun laatste run en status | Ja, zonder de laatste run en status |
 | **Gebruikers en groepen** | De lokale [gebruikers en groepen](users-and-groups.html), hun wachtwoorden gehasht, en de LDAP- en SSO-gebruikers zoals ze het laatst zijn gezien | Ja, zonder hun wachtwoorden; van een LDAP- of SSO-gebruiker alleen de beschrijving en een geblokkeerde aanmelding |
 | **Referenties** | De [referenties](credentials.html), hun geheimen versleuteld met [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Ja, zonder hun geheimen |
-| **Verbindingen** | De runners, secret stores, databases, registries, repositories, meldingskanalen en syslogservers | Ja, zonder hun geheimen |
+| **Verbindingen** | De runners, secret stores, databases, registries, repositories, meldingskanalen, syslogservers en trace-collectors | Ja, zonder hun geheimen |
 | **Aanmeldingen** | De instellingen voor [LDAP en SSO](authentication/) | Ja, zonder hun geheimen |
 | **Uiterlijk** | De instellingen voor het [uiterlijk](appearance.html), de labels en de aankondigingen | Ja |
 | **Disclaimer** | De versies van de [disclaimer](disclaimer.html), en wie ze accepteerde | Ja, de versies |

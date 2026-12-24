@@ -29,7 +29,7 @@ Ogni utente può farlo, a meno che uno dei suoi ruoli non disattivi l'opzione di
 
 ## Tutte le deleghe, nelle impostazioni
 
-**Impostazioni > Accesso > Deleghe** elenca le deleghe di tutti gli utenti, per un admin, con l'icona di un utente, di un gruppo o di un ruolo davanti a ogni delegato. **Aggiungi delega** e **Modifica** aprono la stessa finestra, anche con **Utente**. Una delega può anche venire da un repository con il tipo di utilizzo **Deleghe**, in un elenco `controller_approval_delegations:` (vedi [Configurazione come codice](../../repositories/config-types.html#approval-delegations)), o dalla sezione `approval_delegations:` del config seed:
+**Impostazioni > Accesso > Deleghe** elenca le deleghe di tutti gli utenti, per chi ha l'opzione di ruolo `showSettings` o, dalla 7.13.0, `showAccessSettings`, con l'icona di un utente, di un gruppo o di un ruolo davanti a ogni delegato. **Aggiungi delega** e **Modifica** aprono la stessa finestra, anche con **Utente**. Una delega può anche venire da un repository con il tipo di utilizzo **Deleghe**, in un elenco `controller_approval_delegations:` (vedi [Configurazione come codice](../../repositories/config-types.html#approval-delegations)), o dalla sezione `approval_delegations:` del config seed:
 
 ```yaml
 controller_approval_delegations:

@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ ssh:
 7.9.0 からは、 `registries` セクションで実行環境のプッシュ先となる [レジストリ](../registries.html) を宣言します。項目には `name` と `url` があり、任意で `description` 、種類がレジストリの `credential` 、 `tls_verify` （指定がなければオン）を指定できます。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
 
 7.9.0 からは、リポジトリ、認証情報、シークレットストア、データベース、レジストリに `enabled: false` を指定してオフにできます。保持はされますが使用されません（ [リポジトリをオフにする](../repositories/adding.html#turning-a-repository-off) を参照）。 `enabled` のない新しいものはオンです。
+
+---
+
+## シークレットストア、認証情報、通知
+
+これらのセクションの項目では、上のファイルにあるもののほかに、アプリのページにあるキーを使えます。
+
+| セクション | キー | 設定する内容 |
+|---|---|---|
+| `secret_stores` | `type` | `vault` （HashiCorp Vault）または `cyberark_ccp` （CyberArk） |
+| | `namespace` 、 `kv_version` 、 `default_mount` | Vault の名前空間、KV のバージョン（ `1` または `2` ）、既定のマウント |
+| | `cache_ttl_seconds` 、 `extra` | シークレットをキャッシュする時間（既定は 60）と、ストアの追加オプション（マッピング） |
+| | `url` 、 `token` 、 `app_id` 、 `client_cert` 、 `client_key` 、 `ignore_certs` 、 `ca_bundle` | `credential` を指定しないストアのアドレスとログイン |
+| `credentials` | `secret_store` 、 `secret_ref` | ユーザーとパスワードの読み込み元の [シークレットストア](../secret-stores/) と、その中の参照 |
+| | `tenant_id` 、 `issuer` 、 `redirect_uri` | `entraid` の認証情報のテナント、 `oidc` の認証情報の発行者、両方のリダイレクト URI |
+| | `client_cert` 、 `client_key` 、 `key_passphrase` | クライアント証明書とその鍵。 `ssh` または `signing_key` の認証情報では、秘密鍵が `client_key` で、そのパスフレーズも指定します |
+| | `url` 、 `ignore_certs` 、 `ca_bundle` | ランナーまたはシークレットストアの認証情報のログイン先アドレスと、その TLS |
+| | `token_header` | `tracing` の認証情報のトークンを送るヘッダー |
+| `notifications` | `chat_id` 、 `token_credential` 、 `api_url` | `telegram` チャネルのチャット、ボットトークン、Bot API のアドレス。Slack アプリのものも同様です |
+| | `url` 、 `method` 、 `headers` 、 `payload` 、 `verify_tls` | `webhook` チャネルのアドレス、 `POST` または `PUT` 、ヘッダーと本文（どちらもテキストとしての JSON）、証明書の確認 |
+
+これらのうちシークレットは、ファイルと同じく `${ENV}` 参照です。
 
 ---
 

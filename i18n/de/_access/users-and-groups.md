@@ -16,7 +16,7 @@ Die lokalen Benutzer und Gruppen, die aus LDAP und Single Sign-on daneben und da
 
 ---
 
-Für Administratoren: Verwalten Sie unter **Einstellungen > Zugriff > Benutzer** und **Gruppen**, wer sich anmelden darf, mit der Rollenoption `showSettings`.
+Für Administratoren: Verwalten Sie unter **Einstellungen > Zugriff > Benutzer** und **Gruppen**, wer sich anmelden darf, mit der Rollenoption `showSettings`. Ab 7.13.0 genügt die [Option](repositories/role-options.html) `showAccessSettings` allein, für die Konten und Gruppen, die nicht mehr Rechte haben als Sie selbst.
 
 Der integrierte Admin, die Anmeldereihenfolge und die Rollenzuordnung lokaler Konten stehen unter [Lokale Konten](authentication/local.html).
 

@@ -11,7 +11,7 @@ retention:
   lead: "les ordres de còpia de seguretat, la còpia abans d'una actualització i quant de temps es conserven les còpies, les tasques i els registres d'auditoria"
 features:
   title: "Funcions"
-  lead: "el dissenyador, MCP, el xat, la validació de llançament, la llista de tasques, les mètriques, l'API d'AWX i el registre de consultes"
+  lead: "el dissenyador, MCP, el xat, la validació de llançament, la llista de tasques, les mètriques, les traces, l'API d'AWX i el registre de consultes"
 configuration:
   title: "Configuració"
   lead: "el config seed, on es guarda la configuració, git i ytt"

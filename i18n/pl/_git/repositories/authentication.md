@@ -39,6 +39,8 @@ Dla repozytorium zdalnego SSH AnsibleForms uwierzytelnia się własną parą klu
 
 Para kluczy znajduje się w `.ssh/id_rsa` w [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), więc trzymaj ten folder na pamięci trwałej, w przeciwnym razie klucz zmieni się przy ponownym utworzeniu kontenera.
 
+Aby użyć innego klucza, wklej go w **Klucz prywatny** na tej samej karcie i kliknij **Zapisz**. Zastępuje on obecny, którego nie da się odczytać z powrotem, a jego klucz publiczny jest z niego tworzony: ten dodaj na serwerach git.
+
 Przy klonowaniu z Uri w postaci `user@host:path` AnsibleForms najpierw uruchamia `ssh-keyscan` na hoście i dodaje jego klucz do znanych hostów. Dla innych repozytoriów zdalnych dodaj host na karcie **Znane hosty** w **Ustawienia > Połączenia > SSH** przed pierwszym klonowaniem.
 
 ### Własne polecenia git

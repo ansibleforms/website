@@ -44,6 +44,7 @@ Kod stanu mówi, co poszło nie tak:
 | Kod | Znaczenie |
 |---|---|
 | `200` | Wywołanie się powiodło |
+| `201` | Obiekt został utworzony: odpowiedź większości wywołań, które coś tworzą, na przykład harmonogram, zapisane zadanie, runner lub magazyn sekretów. Uruchomienie zadania oraz utworzenie użytkownika, grupy, poświadczenia, repozytorium lub tokenu API odpowiada `200` |
 | `400` | Żądanie jest nieprawidłowe, na przykład odświeżenie tokenu bez tokenu odświeżania lub przesłanie bez pliku |
 | `401` | Brak tokenu, token jest błędny lub wygasł: zaloguj się albo go odśwież |
 | `403` | Role użytkownika nie pozwalają na to wywołanie (łącznie z zatwierdzaniem własnego zadania, chyba że jego zatwierdzenie ustawia `allowSelf: true` lub jesteś administratorem) albo konto musi najpierw coś zrobić (zobacz niżej) |

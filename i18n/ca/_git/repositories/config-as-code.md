@@ -78,8 +78,13 @@ Un repositori que es fa servir per a un tipus es manté sincronitzat amb l'aplic
 
 | Sentit | Què passa |
 |---|---|
-| De git a l'aplicació | Després de cada pull, clonatge o restabliment del repositori, i quan el servidor arrenca, se'n llegeixen els fitxers: un nom nou crea un objecte, una entrada canviada el canvia, una entrada eliminada l'elimina |
+| De git a l'aplicació | Després de cada pull, clonatge o restabliment del repositori, i quan el servidor arrenca, se'n llegeixen els fitxers: un nom nou crea un objecte, una entrada canviada el canvia, una entrada eliminada l'elimina. Després d'un restabliment, en canvi, un objecte sense entrada es conserva a l'aplicació, desvinculat del repositori |
 | De l'aplicació a git | Un desament a l'aplicació s'escriu de tornada al fitxer de l'entrada: només els camps que ha canviat, conservant els comentaris del fitxer, les altres claus i les altres entrades. Un objecte nou va al final del primer fitxer que dona la clau del tipus, o si no a un fitxer amb el nom del tipus a l'arrel (`credentials.yaml`, `delegations.yaml`), que es crea; una supressió n'elimina l'entrada. Queda a l'espera del **Push** del repositori |
+
+El que una entrada omet, o elimina expressament, segueix dues regles, a banda dels rols, les categories i els entorns d'execució:
+
+- **Una clau eliminada** d'una entrada d'una llista torna al valor que rep un objecte nou; només es conserva un secret. En un tipus que és un sol mapa, com ara `controller_defaults:`, el que el fitxer omet es queda com ho té l'aplicació.
+- **`state: absent`** en una entrada d'una llista n'elimina l'objecte, com ho fa eliminar l'entrada, també després d'un restabliment. El config seed no l'accepta.
 
 Algunes entrades no s'apliquen tal com són, i la sortida del pull ho diu:
 

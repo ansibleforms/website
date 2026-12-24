@@ -39,7 +39,7 @@ Ab 7.11.0 zählt ein Repository, dessen letzter Pull oder Push fehlschlug, auch 
 | **Bearbeiten** | Die Felder unten ändern |
 | **Pull** | Das Repository klonen, oder es pullen, wenn der Arbeitsbaum schon existiert; abgelehnt, solange es noch nicht gepushte Änderungen hat, siehe [Lokale Änderungen](pulling.html#local-changes) |
 | **Push** | Die Arbeitskopie committen und pushen; nur bei Repositories mit einem angehakten Verwendungstyp, und nur aktiv, solange es noch nicht gepushte Änderungen gibt |
-| **Zurücksetzen** | Die Arbeitskopie löschen und neu klonen, wodurch lokale Änderungen verworfen werden |
+| **Zurücksetzen** | Die Arbeitskopie löschen und neu klonen, wodurch lokale Änderungen verworfen werden. Ein in der App angelegtes und nie gepushtes Objekt bleibt in der App, [nicht mehr verknüpft](config-as-code.html#both-ways-git-and-the-app) |
 | **Anmeldeinformationen ändern** | Den Tab **Anmeldedaten** des Repositorys öffnen, um die Anmeldedaten zu wählen, die Git verwendet |
 | **Aktivieren** oder **Deaktivieren** | Schaltet es sofort ein oder aus, je nachdem, was zutrifft (ab 7.9.0), siehe [Ein Repository ausschalten](#turning-a-repository-off) |
 | **Ausgabe des letzten Pulls anzeigen** | Die Ausgabe von Git beim letzten Clone, Pull oder Reset anzeigen, mit maskiertem Passwort |

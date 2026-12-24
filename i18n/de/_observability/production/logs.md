@@ -43,6 +43,7 @@ Für einen Log-Collector wie Loki, ELK oder Splunk setzen Sie [`LOG_FORMAT`](../
 | `level` | Die Protokollstufe |
 | `message` | Die Meldung |
 | `requestId` | Die Anfrage, zu der die Zeile gehört, wenn sie während deren Bearbeitung geschrieben wurde |
+| `traceId` | Der [Trace](tracing.html) des Jobs, zu dem die Zeile gehört, in den Zeilen des Starts eines verfolgten Jobs (ab 7.13.0) |
 | `role` | Die Rolle des Prozesses, [`AF_ROLE`](scaling.html), oder `all`, wenn sie nicht gesetzt ist |
 | `host` | Der Hostname der Maschine oder des Containers, in dem der Prozess läuft |
 
@@ -62,10 +63,10 @@ Syslog-Server werden unter **Einstellungen > Verbindungen > Syslog** verwaltet, 
 | Empfängt | Das Serverprotokoll, die Audit-Einträge oder beides (der Standard für einen neuen Server) |
 | Stufe | Die niedrigste Stufe des Serverprotokolls, die er erhält, standardmäßig `info`; Audit-Einträge werden immer gesendet |
 | Format | `BSD` (RFC 3164, der Standard) oder `RFC 5424` |
-| Anwendungsname | Der Name, den die Zeilen tragen, standardmäßig `AnsibleForms` |
-| Quelle | Der Hostname, den die Zeilen tragen, standardmäßig `localhost` |
+| App-Name | Der Name, den die Zeilen tragen, standardmäßig `AnsibleForms` |
+| Quell-Host | Der Hostname, den die Zeilen tragen, standardmäßig `localhost` |
 
-Eine Änderung gilt auf jedem Knoten ohne Neustart, und die Seite des Servers hat eine Schaltfläche **Test senden**, die ihm eine Testmeldung sendet. Ein nicht erreichbarer Server hält die Anwendung nie an: Der Fehler wird auf die Konsole geschrieben.
+Eine Änderung gilt auf jedem Knoten ohne Neustart, und die Seite des Servers hat eine Schaltfläche **Testmeldung senden**, die ihm eine Testmeldung sendet. Ein nicht erreichbarer Server hält die Anwendung nie an: Der Fehler wird auf die Konsole geschrieben.
 
 Ab 7.3.0 brauchen die Syslog-Server die vollen Einstellungsrechte, die Rollenoption [`showSettings`](../repositories/role-options.html): Der Zugriff auf die Verbindungs-Einstellungen allein genügt nicht, da ein Syslog-Server das Serverprotokoll und die Audit-Einträge erhält.
 

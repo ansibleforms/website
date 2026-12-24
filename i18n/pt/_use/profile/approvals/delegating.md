@@ -35,7 +35,7 @@ Do primeiro ao último dia, ambos incluídos, no fuso horário da app (**Defini�
 - Conta uma vez no quórum da etapa, seja quem for que vote por si.
 - Os votos do job dizem quem votou e por quem: `approved by john, for ldap/maria`.
 - Através de um grupo ou função dizem também qual: `approved by john (ldap/DBAs), for ldap/maria`.
-- O seu delegado nunca vota por si numa tarefa que lançou, salvo se a aprovação definir `allowSelf`.
+- O seu delegado nunca aprova por si uma tarefa que lançou, salvo se a aprovação definir `allowSelf`, mas pode rejeitá-la.
 - O seu delegado não pode passar a outro o que lhe delegou, e uma delegação não tem efeito enquanto um dos dois estiver bloqueado.
 - O sino e **Tarefas > À espera de aprovação** mostram ao seu delegado as tarefas que aguardam por si. Uma mensagem continua a ir só para os endereços e canais que o formulário indica, por isso avise o seu delegado, ou use um canal partilhado.
 - O seu delegado também pode votar a partir do Slack: aí o voto conta por si tal como na aplicação.
@@ -70,3 +70,4 @@ Depois **Início** e **Fim**, o primeiro e o último dia, e um **Comentário** o
 - **Remover delegação**, no menu de uma linha, termina uma.
 - Uma delegação guardada num repositório ou no config seed mostra antes um cadeado, e é alterada lá.
 - Uma delegação que já terminou deixa de ser listada.
+- Com a [opção de função](../../repositories/role-options.html) `allowApprovalDelegation` desligada não pode delegar, e as delegações que já fez deixam de contar.

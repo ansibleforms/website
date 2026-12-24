@@ -9,7 +9,7 @@ translated_from: 1a5f621c057550df8e1647ae7eda30b40748d0e1
 # Funktionen
 {: .no_toc }
 
-Der Designer, MCP, Chat, Start-Validierung, die Jobliste, Metriken, die AWX-API und Abfrageprotokollierung
+Der Designer, MCP, Chat, Start-Validierung, die Jobliste, Metriken, Tracing, die AWX-API und Abfrageprotokollierung
 {: .fs-6 .fw-300 }
 
 1. TOC

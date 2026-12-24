@@ -107,6 +107,21 @@ Właściwości dostępne dla pola `datetime`, pogrupowane według przeznaczenia:
 
 ---
 
+## Co wysyła
+
+Postać extravar zależy od `dateType` pola:
+
+| `dateType` | Extravar |
+|---|---|
+| `datetime` (domyślnie) | Tekst, `2026-03-09T13:01:00`, bez strefy czasowej |
+| `date` | Tekst, `2026-03-09` |
+| `year` | Tekst, `2026` |
+| `month` | Obiekt, `{ month: 3, year: 2026 }`, gdzie styczeń to 1 |
+| `time` | Obiekt, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Lista dwóch znaczników czasu, pierwszego i ostatniego dnia tygodnia |
+
+---
+
 ## Przykłady
 
 Przykładowe pola `datetime` w YAML:

@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # das Token eines Trace-Collectors (ab 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # ab 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # die OTLP/HTTP-Adresse des Collectors
+      credential: tempo-login    # Anmeldedaten vom Typ tracing ; keine für einen Collector ohne Token
+      service_name: ansibleforms # der Name, unter dem seine Traces aufgeführt werden
+      sample_percent: 50         # der Anteil der Jobs, den er erhält, 1 bis 100 (standardmäßig 100)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ Ab 7.5.0 deklariert der Abschnitt `databases` die [Datenbanken](../databases.htm
 Ab 7.9.0 deklariert der Abschnitt `registries` die [Registries](../registries.html), in die die Ausführungsumgebungen gepusht werden. Ein Eintrag hat einen `name` und eine `url` sowie optional `description`, `credential` vom Typ Registry und `tls_verify` (an, wenn nichts anderes steht); der Seed wendet ihn nach den Anmeldedaten an und weist Anmeldedaten eines anderen Typs ab.
 
 Ab 7.9.0 nehmen ein Repository, Anmeldedaten, ein Secret Store, eine Datenbank und eine Registry `enabled: false`, um ausgeschaltet zu werden: erhalten, aber nicht verwendet (siehe [Ein Repository ausschalten](../repositories/adding.html#turning-a-repository-off)). Ein neuer Eintrag ohne `enabled` ist an.
+
+---
+
+## Secret Stores, Anmeldedaten und Benachrichtigungen
+
+Neben denen in der Datei oben nehmen Einträge dieser Abschnitte die Schlüssel ihrer Seiten in der App an:
+
+| Abschnitt | Schlüssel | Was sie setzen |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) oder `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | Namespace, KV-Version (`1` oder `2`) und Standard-Mount eines Vaults |
+| | `cache_ttl_seconds`, `extra` | Wie lange ein Secret im Cache bleibt (standardmäßig 60) und die zusätzlichen Optionen des Stores, eine Map |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | Adresse und Anmeldung eines Stores, der keine `credential` nennt |
+| `credentials` | `secret_store`, `secret_ref` | Der [Secret Store](../secret-stores/), aus dem Benutzer und Passwort gelesen werden, und die Referenz darin |
+| | `tenant_id`, `issuer`, `redirect_uri` | Der Tenant von Anmeldedaten vom Typ `entraid`, der Issuer bei `oidc` und die Umleitungs-URI bei beiden |
+| | `client_cert`, `client_key`, `key_passphrase` | Ein Client-Zertifikat und sein Schlüssel; bei `ssh` oder `signing_key` ist `client_key` der private Schlüssel, mit seiner Passphrase |
+| | `url`, `ignore_certs`, `ca_bundle` | Die Adresse, bei der sich die Anmeldedaten eines Runners oder eines Secret Stores anmelden, und ihr TLS |
+| | `token_header` | Der Header, in dem das Token von Anmeldedaten vom Typ `tracing` gesendet wird |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | Chat, Bot-Token und Adresse der Bot-API eines `telegram`-Kanals; auch die einer Slack-App |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | Adresse, `POST` oder `PUT`, Header und Body (beide JSON als Text) und Zertifikatsprüfung eines `webhook`-Kanals |
+
+Ein Secret darunter ist ein `${ENV}`-Verweis, wie in der Datei.
 
 ---
 

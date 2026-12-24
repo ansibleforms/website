@@ -210,6 +210,8 @@ controller_users:
 
 `password` lokalnego użytkownika to tylko odwołanie `${ENV}`, haszowane przy odczycie. Użytkownik zewnętrzny (`ldap`, `entraid`, `oidc`) podaje tylko swoje `description` i `blocked`. Wbudowany admin nigdy nie jest odczytywany z git ani do niego zapisywany.
 
+Nowy użytkownik lokalny potrzebuje grupy: jego wpis jest odrzucany, dopóki wpis jakiejś grupy nie wymieni go w `users`. Usunięcie wpisu zablokowanego użytkownika zewnętrznego zdejmuje blokadę: może on znowu się logować, więc zachowaj wpis osoby, która odeszła.
+
 ---
 
 ## Delegacje zatwierdzeń
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-Repozytorium, które je zawiera, nigdy nie występuje we własnych plikach, wpis nigdy nie ustawia `use_for_repositories`, a użytkownik lub token w `uri` jest odrzucany: wskaż zamiast tego poświadczenie. Usunięty wpis usuwa swoje repozytorium, chyba że ma ono jeszcze niewypchnięte zmiany.
+Repozytorium, które je zawiera, nigdy nie występuje we własnych plikach, wpis nigdy nie ustawia `use_for_repositories`, a użytkownik lub token w `uri` jest odrzucany: wskaż zamiast tego poświadczenie. Usunięty wpis usuwa swoje repozytorium, chyba że ma ono jeszcze niewypchnięte zmiany. Gdy żaden plik nie podaje już `controller_repositories:`, repozytoria zostają w aplikacji, odłączone. Zastosowanie, które ma już inne repozytorium, jest odrzucane, a reszta wpisu stosowana.
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## Powiadomienia i syslog
 
-Kanały powiadomień i serwery syslog to listy wpisów; aplikacja Slack, od wersji 7.12.0, wskazuje poświadczenie dla każdego ze swoich dwóch tokenów.
+Kanały powiadomień, serwery syslog i, od wersji 7.13.0, kolektory śladów to listy wpisów; aplikacja Slack, od wersji 7.12.0, wskazuje poświadczenie dla każdego ze swoich dwóch tokenów.
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # kolektory z Połączenia > Śledzenie
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # poświadczenie typu tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` i klucze MCP to nazwy zmiennych środowiskowych pisane małymi literami. Zmienna ustawiona w rzeczywistym środowisku nigdy nie jest zapisywana, a mapa, która ją podaje, jest odrzucana. `api_key` to tylko odwołanie `${ENV}` lub jest pomijane.
+`enable_chat` i klucze MCP to nazwy zmiennych środowiskowych pisane małymi literami. Zmienna ustawiona w rzeczywistym środowisku nigdy nie jest zapisywana, a mapa, która ją podaje, jest odrzucana. `api_key` to tylko odwołanie `${ENV}` lub jest pomijane. Plik, który zmienia dostawcę, adres lub sprawdzanie certyfikatu czatu, nie podając jego klucza ani poświadczenia, czyści te zapisane, więc klucz nigdy nie trafia na inny serwer.

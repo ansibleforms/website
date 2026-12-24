@@ -40,8 +40,8 @@ Cada acontecimento tem a sua própria opção, e está **Desligado**, ligado par
 
 | Evento | Quando | Opções | De início |
 |---|---|---|---|
-| **Fim das tarefas** | Uma tarefa termina, seja como for | **As minhas tarefas**, **Tarefas de todos** | **As minhas tarefas** |
-| **Tarefas falhadas** | Uma tarefa falha, é interrompida ou rejeitada, ou termina com um aviso | **As minhas tarefas**, **Tarefas de todos** | **Desligado** |
+| **Fim das tarefas** | Termina uma tarefa que nenhum agendamento nem **Executar mais tarde** lançou, seja como for | **As minhas tarefas**, **Tarefas de todos** | **As minhas tarefas** |
+| **Tarefas falhadas** | Uma tarefa, também uma agendada, falha, é interrompida, rejeitada ou abandonada, ou termina com um aviso | **As minhas tarefas**, **Tarefas de todos** | **Desligado** |
 | **Início das tarefas agendadas** | Um agendamento ou **Executar mais tarde** lança uma tarefa | **Os meus agendamentos**, **Todos os agendamentos** | **Desligado** |
 | **Fim das tarefas agendadas** | Termina uma tarefa lançada por um agendamento ou por **Executar mais tarde** | **Os meus agendamentos**, **Todos os agendamentos** | **Desligado** |
 | **Tarefas à espera de aprovação** | Uma tarefa para à espera de uma aprovação | **Para eu aprovar**, **De todos** | **Para eu aprovar** |

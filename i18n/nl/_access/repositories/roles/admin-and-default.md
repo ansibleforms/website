@@ -31,7 +31,7 @@ De leden van `admin` zijn beheerders: elk formulier, de designer, de instellinge
 
 ## De rol default
 
-Elke aangemelde gebruiker heeft de rol `default`, dus een formulier met `roles: [default]` staat open voor iedereen die zich kan aanmelden. Er is geen anonieme toegang: niemand krijgt deze rol zonder zich aan te melden. Hij noemt geen groepen en geen gebruikers, omdat hij al voor iedereen geldt, en zijn `options` zijn de standaardwaarden voor iedereen, zoals beschreven onder [Rolinstellingen](../role-options.html).
+Elke aangemelde gebruiker heeft de rol `default`, dus een formulier met `roles: [default]` staat open voor iedereen die zich kan aanmelden. Er is geen anonieme toegang: niemand krijgt deze rol zonder zich aan te melden. Hij noemt geen groepen en geen gebruikers, omdat hij al voor iedereen geldt, en kan ook de instelling `admin` niet zetten of de referenties, secret stores of runners beperken. Zijn `options` zijn de standaardwaarden voor iedereen, zoals beschreven onder [Rolinstellingen](../role-options.html).
 
 ---
 

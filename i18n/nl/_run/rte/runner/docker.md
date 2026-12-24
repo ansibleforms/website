@@ -43,7 +43,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Het volume op `/app/dist/persistent` bevat zijn spool en zijn bestandscache: bewaar het, zodat een herstarte runner verder leest waar hij stopte. Houd ook de hostnaam gelijk: de runner vindt daarmee de containers van zijn jobs, dus een nieuwe container met een andere naam laat de draaiende jobs achter, en die eindigen als verlaten. Niets hoeft een uitgaande runner te bereiken: publiceer geen poort.
+Het volume op `/app/dist/persistent` bevat zijn spool en zijn bestandscache: bewaar het, zodat een herstarte runner verder leest waar hij stopte. Houd ook de hostnaam gelijk: de runner vindt daarmee de containers van zijn jobs, dus een nieuwe container met een andere naam laat de draaiende jobs achter, en die eindigen als verlaten, of gepauzeerd als er [checkpoints](../../jobs/pausing.html#resuming-after-a-runner-restart) zijn. Niets hoeft een uitgaande runner te bereiken: publiceer geen poort.
+
+De containers van de jobs draaien op het standaardnetwerk van de engine, niet op dat van de runner zelf: een playbook bereikt de andere services van een Compose-project niet via hun namen.
 
 ---
 

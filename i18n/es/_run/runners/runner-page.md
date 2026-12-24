@@ -31,6 +31,8 @@ La página de un runner muestra sus campos en pestañas, más lo que se ejecuta 
 
 Cada pestaña tiene su propia dirección, como `/settings/runners/<id>/rte` para Configuración, así que un enlace o un marcador la abre. Un runner sin esa pestaña se abre en Detalles.
 
+**Nombre** es el nombre con el que el runner inicia sesión, su `RTE_NAME`. Tras cambiarlo aquí, pon `RTE_NAME` al nuevo nombre donde se ejecuta el runner y reinícialo, o un runner con `CONTROLLER_URL` pedirá unirse como uno nuevo con el nombre anterior. Cambia también el `runner:` de los formularios que lo nombran.
+
 **Tipo** y **Modo** son de solo lectura: un runner conserva su tipo, y su modo es aquel con el que se unió. **Versión** es la versión de un runner de AnsibleForms, un guion hasta que se conecta; para otro producto, la versión que leyó su última prueba de conexión.
 
 **Conexión** es una insignia, **Conectado** o **No conectado**. Al pasar el ratón, **Conectado** muestra el nodo del controlador que tiene su socket, la versión del runner y cuántos de sus trabajos se están ejecutando. **No conectado** significa que ningún nodo del controlador tiene un socket con él: comprueba que el runner se está ejecutando, su dirección o `CONTROLLER_URL`, y su token.
@@ -49,9 +51,9 @@ La pestaña Configuración gestiona un runner de AnsibleForms desde el controlad
 
 | Ajuste | Equivale a | Qué hace |
 |---|---|---|
-| Máximo de trabajos simultáneos | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Cuántos playbooks ejecuta a la vez, `10` por defecto; `0` no pone límite |
-| Caché de archivos | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Cuánto de los archivos de los trabajos que le envió el controlador conserva, en MB, `1024` por defecto; `0` no conserva ninguno |
-| Tiempo de espera al parar | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Cuánto espera un [runner de Node](../rte/run.html) que se detiene a sus playbooks en ejecución, `25` segundos por defecto. El runner de AnsibleForms no lo usa: los contenedores de sus trabajos siguen mientras se reinicia |
+| Máximo de trabajos simultáneos | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Cuántos playbooks ejecuta a la vez, `10` por defecto y `10000` como máximo; `0` no pone límite |
+| Caché de archivos | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Cuánto de los archivos de los trabajos que le envió el controlador conserva, en MB, `1024` por defecto y `1048576` como máximo; `0` no conserva ninguno |
+| Tiempo de espera al parar | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Cuánto espera un [runner de Node](../rte/run.html) que se detiene a sus playbooks en ejecución, `25` segundos por defecto y `86400` como máximo. El runner de AnsibleForms no lo usa: los contenedores de sus trabajos siguen mientras se reinicia |
 | Archivos de trabajo | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **Transferencia**: el controlador envía los archivos de un trabajo con el trabajo. **Local**: se ejecuta desde sus propias carpetas montadas |
 
 **Qué valor prevalece.** Un valor en la página prevalece sobre la misma variable definida en el runner. Un campo vacío usa la variable propia del runner, o si no el valor predeterminado. Bajo cada campo la página indica cuál: **Sustituye a RTE_MAX_JOBS definida en el runner (3)**, o **Vacío: el runner usa su propia RTE_MAX_JOBS, 3**; el marcador de posición muestra el valor que representa un campo vacío.

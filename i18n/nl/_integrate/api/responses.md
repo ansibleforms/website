@@ -44,6 +44,7 @@ De statuscode vertelt wat er misging:
 | Code | Betekenis |
 |---|---|
 | `200` | De aanroep is geslaagd |
+| `201` | Het object is aangemaakt: het antwoord van de meeste aanroepen die er een aanmaken, zoals een planning, een opgeslagen job, een runner of een secret store. Een job starten en een gebruiker, een groep, een referentie, een repository of een API-token aanmaken antwoorden `200` |
 | `400` | Het verzoek is onjuist opgebouwd, bijvoorbeeld een tokenvernieuwing zonder refresh token, of een upload zonder bestand |
 | `401` | Het token ontbreekt, is onjuist of is verlopen: meld je aan of vernieuw het |
 | `403` | De rollen van de gebruiker staan de aanroep niet toe (inclusief het goedkeuren van je eigen job, tenzij de goedkeuring ervan `allowSelf: true` zet of je beheerder bent), of het account moet eerst iets doen (zie hieronder) |

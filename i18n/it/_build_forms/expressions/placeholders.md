@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Con `__repository__` un modulo legge un file tenuto nel suo repository senza indicare il repository né la sua cartella. I suoi [sottomoduli](../forms/subform.html) (righe di una lista, passi di un wizard) leggono quello del modulo, e un modulo che non si trova in nessun repository (la cartella locale dei moduli) legge `name` e `path` vuoti. Un'espressione lato server lo prende dal modulo caricato dal server, mai dal browser. Non dare a nessun campo uno dei nomi riservati `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` o `__ansibleforms__`: il modulo lo segnala con un avviso.
 
+Il modulo avvisa anche di ogni altro nome che inizia con `__`, tranne i nomi qui sotto. Un campo con uno di questi imposta quell'opzione del job all'avvio, al posto della proprietà del modulo stesso (`__runner__` al posto di `runner`):
+
+- **Cosa gira, e dove**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Come gira**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Credenziali**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Accedere a una parte del valore
@@ -103,6 +109,8 @@ Il modo in cui un valore viene scritto nel testo dipende da dove si trova il seg
 | un'espressione, l'intera stringa tra apici | `fn.fnLs('$(dir)')` | lo stesso letterale, apici compresi, così un valore che contiene un apice non può uscirne |
 | un'espressione, dentro una stringa più lunga | `'$(dir)/vars'` | il testo, con l'escape per quella stringa |
 | una query, un'etichetta, un testo di aiuto | `where city='$(city)'` | il testo |
+
+Un'espressione che è solo un segnaposto di un intero oggetto, come `$(__user__)` o una costante che è una mappa, funziona con `runLocal: true`. Sul server fallisce con un errore di sintassi, a meno che non sia tra parentesi tonde: `($(__user__))`.
 
 Un campo i cui segnaposto non possono ancora essere risolti tutti non viene valutato; con `ignoreIncomplete: true` un valore mancante viene invece scritto come `undefined`.
 

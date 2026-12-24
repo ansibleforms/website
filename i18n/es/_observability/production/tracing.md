@@ -99,6 +99,8 @@ tracing:
 
 ## Qué se envía
 
-Una traza contiene el id, el formulario, el tipo, el estado y el runner del job, y los nombres de sus tareas. Nunca contiene el usuario, los valores de los campos, las credenciales, los hosts ni la salida: en el nombre de una tarea, los hosts y los valores del job de 3 caracteres o más se sustituyen por `***`.
+Una traza contiene el id, el formulario, el tipo, el estado y el runner del job, su programación y si se ejecutó en modo de comprobación, el método, la ruta y el estado de la petición que lo lanzó, y los nombres de sus tareas. Nunca contiene el usuario, los valores de los campos, las credenciales, los hosts ni la salida: en el nombre de una tarea, los hosts y los valores del job de 3 caracteres o más se sustituyen por `***`. Un nombre entero se convierte en `***` cuando tiene 500 caracteres o más, o cuando el job tiene más de 5000 valores y hosts que ocultar.
+
+Un playbook largo muestra solo sus primeras tareas: los primeros 1000 eventos, contando juntos sus plays, tareas y fallos.
 
 Una petición de lanzamiento con una cabecera `traceparent` hace que el job forme parte de la traza de quien llama: un pipeline que lanza un formulario lo muestra en su propia traza.

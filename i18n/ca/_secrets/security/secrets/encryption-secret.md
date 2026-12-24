@@ -31,6 +31,9 @@ Cada secret desat es xifra amb AES-256, amb un valor inicial aleatori propi, aix
 | Adreces de webhook de Slack i Teams | [Canals de notificació](../../notification-channels.html) |
 | La clau d'API del model, quan s'ha donat sense credencial | L'[assistent de xat](../../chat/) al config seed o en un repositori; l'aplicació demana una credencial |
 | Els facts i les variables d'un playbook en pausa, fins que acaba la seva tasca | Enlloc: els guarden els [punts de control](../../jobs/pausing.html) |
+| Els camps de contrasenya d'una tasca llançada, des de la 7.13.0 | El formulari |
+
+Els camps de contrasenya de les tasques no es tornen a xifrar quan [canvia la clau](changing.html). Llavors es rebutja el rellançament d'una tasca feta amb la clau antiga, tret que [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) encara contingui aquella clau: torna a llançar el formulari i introdueix la contrasenya.
 
 Això no en depèn:
 

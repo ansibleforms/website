@@ -150,11 +150,11 @@ fn.fnDnsResolve('ansibleguy.com','A')
 读取服务器上的 JSON 文件，可选择用 jq 筛选：
 
 ```javascript
-fn.fnReadJsonFile('/tmp/file.json','.[].name')
+fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 
 // fn.fnReadJsonFile(path,jq-expression)
 // - path : path to json file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---
@@ -164,11 +164,11 @@ fn.fnReadJsonFile('/tmp/file.json','.[].name')
 读取服务器上的 YAML 文件，可选择用 jq 筛选：
 
 ```javascript
-fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
+fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 
 // fn.fnReadYamlFile(path,jq-expression)
 // - path : path to yaml file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---

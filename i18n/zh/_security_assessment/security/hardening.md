@@ -41,7 +41,7 @@ translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | 账户保持锁定的时长，也是统计失败次数的时间窗口。 |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | 每个应用节点上，来自同一地址对登录、退出登录、令牌刷新和单点登录回调的每分钟请求数。 |
 
-被锁定的账户或被暂停的地址会在检查任何密码之前收到带有 `Retry-After` 头的 `429`，无论该账户是否存在；超过 `AUTH_RATE_LIMIT` 时同样返回 `429`。成功登录会清除该账户的计数，管理员设置该用户的密码也会清除。`0` 关闭某项限制；`LOGIN_LOCKOUT_MINUTES=0` 会同时关闭锁定和按地址的限制。
+被锁定的账户或被暂停的地址会在检查任何密码之前收到带有 `Retry-After` 头的 `429`，无论该账户是否存在；超过 `AUTH_RATE_LIMIT` 时同样返回 `429`。用户修改自己的密码时，输错当前密码也算作一次登录失败。成功登录会清除该账户的计数，管理员设置该用户的密码也会清除。`0` 关闭某项限制；`LOGIN_LOCKOUT_MINUTES=0` 会同时关闭锁定和按地址的限制。
 
 `LOGIN_MAX_FAILURES_PER_IP` 和 `AUTH_RATE_LIMIT` 按客户端地址计数：在反向代理之后，请设置 `TRUST_PROXY`，使地址为客户端的而不是代理的，参见 [客户端地址](../production/reverse-proxy.html#client-addresses)。
 
@@ -84,7 +84,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 
 作业的 extravars 和输出保存在数据库中，并向所有能看到该作业的人显示：
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX)：键匹配的 extravars显示为 `********`。默认值为 `password|secret|token`；密码字段总是会被掩码。请用您的表单所用的名称扩展它，例如 `password|secret|token|apikey|passphrase`。
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX)：键匹配的 extravars显示为 `********`。默认值为 `password|secret|token`；密码字段总是会被掩码，从 7.13.0 起还会在数据库中[加密](secrets/encryption-secret.html#what-it-encrypts)。请用您的表单所用的名称扩展它，例如 `password|secret|token|apikey|passphrase`。
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS)：精简随每个作业发送的 `ansibleforms_user` 对象，否则它会包含用户的全部组成员关系。
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) 只用于隐藏冗长的任务；请用 `no_log` 隐藏机密。作业所用凭据的机密会在其输出中被掩码，但 playbook 自己读取或生成的机密不会。
 
@@ -131,6 +131,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 | `allowScheduledJobs` | 拥有它的用户可以看到并修改所有调度，而调度会以管理员权限运行任意表单。请将其视为管理员级别。 |
 | `allowBackupOps` | 包括 **恢复**，它会替换整个数据库。 |
 | `showSettings` | 打开管理页面。没有管理员角色时，它不能修改授予管理员权限的账户和组，参见 [用户和组](../users-and-groups/admin-accounts.html)。 |
+| `showAccessSettings` | 从 7.13.0 起，可管理用户、组、委托和免责声明，而不涉及其他设置。它只能修改权限不超过该用户自己的账户和组。 |
 | `showLogs` | 显示服务器日志，其中可能包含主机名、用户名和错误详情。 |
 | `showConnectionsSettings` | 打开连接页面：凭据、运行器、通知通道等。添加、修改和删除运行器及密钥库仍然只有管理员可以做，连接和登录所用的凭据也是如此。对于仓库，添加或删除它以及修改其地址、分支或 `use_for_*` 标志仍然只有管理员可以做。 |
 | `showAllJobLogs` | 显示所有用户的作业，而不仅是用户自己的。 |

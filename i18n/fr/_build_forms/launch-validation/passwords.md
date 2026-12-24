@@ -28,6 +28,8 @@ Le serveur stocke le mot de passe avec le job, dans ses extravars :
 * Une **approbation** peut alors poursuivre le job avec le mot de passe que l'utilisateur a saisi.
 * Une **relance à l'identique** peut le rejouer, quand la validation au lancement n'est pas `enforce`.
 
+Depuis la 7.13.0, le mot de passe est stocké chiffré, avec [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html), et déchiffré seulement quand le job part vers son runner. Un job stocké auparavant garde son mot de passe tel quel. Quand un mot de passe ne peut plus être déchiffré, parce que le secret a changé, la relance à l'identique du job est refusée : lancez de nouveau le formulaire et saisissez-le.
+
 Le mot de passe stocké n'est utilisé que sur le serveur.
 
 ---
@@ -38,6 +40,7 @@ Aucune API ne renvoie jamais un mot de passe :
 
 * Un job lu via l'API REST ou le `get_job` du serveur MCP masque tous les champs `password` de son formulaire, y compris dans les lignes de liste et les sous-formulaires YAML.
 * `MASK_EXTRAVARS_REGEX` (par défaut `password|secret|token`) masque aussi toute extravar dont le nom correspond, pour les secrets qui ne sont pas des champs mot de passe.
+* Depuis la 7.13.0, le titre ou le message d'une approbation qui nomme un champ mot de passe, `$(field)`, affiche son masque dans la demande d'approbation.
 
 ---
 

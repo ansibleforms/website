@@ -40,8 +40,8 @@ Jedes Ereignis hat eine eigene Auswahl und ist **Aus**, für Ihre Jobs oder für
 
 | Ereignis | Wann | Auswahl | Anfangs |
 |---|---|---|---|
-| **Jobs enden** | Ein Job endet, egal wie | **Meine Jobs**, **Jobs aller** | **Meine Jobs** |
-| **Jobs schlagen fehl** | Ein Job schlägt fehl, wird abgebrochen oder abgelehnt oder endet mit einer Warnung | **Meine Jobs**, **Jobs aller** | **Aus** |
+| **Jobs enden** | Ein Job, den weder ein Zeitplan noch **Später ausführen** gestartet hat, endet, egal wie | **Meine Jobs**, **Jobs aller** | **Meine Jobs** |
+| **Jobs schlagen fehl** | Ein Job, auch ein geplanter, schlägt fehl, wird abgebrochen, abgelehnt oder als verwaist beendet oder endet mit einer Warnung | **Meine Jobs**, **Jobs aller** | **Aus** |
 | **Geplante Jobs starten** | Ein Zeitplan oder **Später ausführen** startet einen Job | **Meine Zeitpläne**, **Alle Zeitpläne** | **Aus** |
 | **Geplante Jobs enden** | Ein Job endet, den ein Zeitplan oder **Später ausführen** gestartet hat | **Meine Zeitpläne**, **Alle Zeitpläne** | **Aus** |
 | **Jobs, die auf Genehmigung warten** | Ein Job hält für eine Genehmigung an | **Von mir zu genehmigen**, **Von allen** | **Von mir zu genehmigen** |

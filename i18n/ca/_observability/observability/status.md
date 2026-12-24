@@ -44,6 +44,8 @@ Cada comprovació és verda (correcta), ambre (requereix atenció) o vermella (u
 | Carpetes amb permís d'escriptura | Es pot escriure a totes les carpetes configurades |
 | Espai en disc | El disc que conté les còpies de seguretat, ambre a partir d'un 85% d'ús i vermell a partir d'un 95% |
 
+Des de la 7.13.0 no es comprova un repositori, un magatzem de secrets ni un runner desactivat: els detalls de la seva fila l'anomenen.
+
 ---
 
 ## Informació

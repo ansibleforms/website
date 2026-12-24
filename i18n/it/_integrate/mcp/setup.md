@@ -49,7 +49,7 @@ Entrambi sono disattivati per impostazione predefinita: gli agenti vedono ogni m
 - **Generale** ha i tre interruttori, `ENABLE_MCP`, `MCP_READ_ONLY` e `MCP_CHAT_FORMS_ONLY`, salvati con **Salva**. Gli altri due si possono modificare solo mentre il server MCP è attivo. Un interruttore impostato dal [config seed](../seed/) qui è in sola lettura.
 - **Configurazione del client** mostra l'**Endpoint**, con un pulsante per copiarlo, e una configurazione pronta per **Claude Code** (`.mcp.json`, o un comando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, che chiede il token al primo avvio del server) e **Codex** (`~/.codex/config.toml`, con il token nella variabile d'ambiente `ANSIBLEFORMS_TOKEN`). Ognuna ha il suo pulsante di copia; sostituisci `<your-token>` con un tuo token, creato con il link **Crea un token**.
 
-L'endpoint è costruito dall'URL dell'app (**Impostazioni > URL**) quando è impostato, altrimenti dall'indirizzo del browser.
+L'endpoint è costruito dall'**URL radice pubblica** (**Impostazioni > Sistema > Generale**, scheda **Server**) quando è impostato, altrimenti dall'indirizzo del browser.
 
 ---
 

@@ -47,7 +47,7 @@ Depuis la 7.3.0, les runners en attente d'approbation ne figurent pas dans la li
 | Tester la connexion | Vérifie qu'il répond et accepte son identifiant, voir [Tester la connexion](runner-page.html#test-connection) |
 | Activer, Désactiver | L'active ou le désactive, selon son état |
 | Modifier les identifiants | Ouvre l'onglet Identifiants de sa page |
-| Supprimer | Le retire |
+| Supprimer | Le retire. Son identifiant reste, sous **Connexions > Identifiants** |
 
 ---
 
@@ -81,6 +81,8 @@ Un runner sortant reste connecté pendant qu'il attend, mais ne reçoit aucun jo
 Un runner entrant avec un `RTE_URL` en `https://` envoie aussi son certificat quand il demande à rejoindre l'instance, et le contrôleur l'épingle : à partir de là, le contrôleur ne contacte ce runner que s'il présente le même certificat, si bien qu'un certificat auto-signé fonctionne sans CA (voir [Entrant](../rte/modes.html#inbound)).
 
 Au plus 20 runners attendent l'approbation en même temps : les suivants sont refusés jusqu'à ce que certains soient approuvés ou refusés. Une demande que personne ne traite dans les 24 heures est supprimée par le worker, avec son identifiant.
+
+Les connexions refusées d'un runner ou d'un builder sont limitées à [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) par minute depuis une même adresse (120 par défaut) : au-delà, le contrôleur répond `429`.
 
 Un runner nommé d'après un runner que le contrôleur connaît déjà, mais avec un autre jeton, est refusé et ne demande pas à rejoindre l'instance. Donnez-lui le jeton de ce runner, ou supprimez le runner pour qu'il demande à rejoindre l'instance. Un [jeton d'adhésion](#join-tokens) n'aide que tant que ce runner attend encore l'approbation.
 

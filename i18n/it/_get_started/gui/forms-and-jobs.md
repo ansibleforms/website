@@ -41,6 +41,10 @@ La dashboard principale mostra tutti i moduli disponibili organizzati per catego
 
 ![Dashboard](../assets/screenshots/dashboard.jpg)
 
+La lente d'ingrandimento nell'intestazione, `/` o `Ctrl+K` (`Cmd+K` su un Mac) apre una ricerca tra i moduli e le pagine che puoi aprire: i tasti freccia scorrono i risultati e `Invio` ne apre uno.
+
+Dopo un aggiornamento, una scheda del browser già aperta mostra *È disponibile una versione più recente di AnsibleForms.* sotto l'intestazione. **Ricarica** carica la nuova versione; nulla si ricarica da solo, quindi salva prima ciò che hai digitato in un modulo.
+
 ---
 
 ## Un modulo

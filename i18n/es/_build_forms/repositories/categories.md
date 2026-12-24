@@ -84,7 +84,7 @@ La sección **Categorías** del Diseñador edita las categorías, con la [opció
 
 | Pestaña | Qué muestra |
 |---|---|
-| **Visual** | Las categorías como tabla: **Agregar categoría**, **Agregar subcategoría**, subir o bajar, anidar bajo la categoría de arriba o sacar de su padre |
+| **Visual** | Las categorías como tabla: **Agregar categoría**, subir o bajar, anidar bajo la categoría de arriba o sacar de su padre. **Agregar subcategoría** está en **Editar categorías**, en la barra de herramientas |
 | **YAML** | El archivo tal cual, con sus comentarios, y solo su clave superior `controller_categories:` |
 | **Vista previa** | El menú de la página Formularios, construido con ellas |
 

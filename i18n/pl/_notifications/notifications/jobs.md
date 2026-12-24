@@ -54,7 +54,9 @@ Kiedy wysyłać, mówią dwie listy: `onStatus` dla tego, jak zadanie się końc
 - `success`, `failed` lub `aborted`, wynik zadania;
 - `warning`, zadanie, które się zakończyło, ale [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (od 7.12.0), zadanie, które zakończyło się ze statusem success, warning lub failed i coś zmieniło na hoście; wiadomość wymienia zmienione hosty;
-- `any`, każde zakończenie.
+- `any`, każde z tych zakończeń.
+
+Odrzucone zadanie nie jest tu zakończeniem, lecz zdarzeniem `reject` poniżej, albo `timeout`, gdy upłynął limit czasu jego zatwierdzenia. Zadanie `abandoned` nie wysyła niczego.
 
 `onEvent` działa, gdy coś dzieje się z zadaniem po drodze:
 
@@ -62,6 +64,8 @@ Kiedy wysyłać, mówią dwie listy: `onStatus` dla tego, jak zadanie się końc
 - `approve` i `reject`, gdy zapada decyzja o jego zatwierdzeniu, oraz `timeout`, gdy zdecydował o nim limit czasu zatwierdzenia;
 - `delete`, gdy zadanie zostaje usunięte;
 - `any`, każde z nich.
+
+Zatwierdzenie w kilku [etapach](../forms/approval.html#approvers-and-stages) wysyła `approve` raz, gdy zatwierdzony zostaje jego ostatni etap. Krok formularza wieloetapowego może mieć własne `notifications`: wysyłają one jego `launch` i to, jak się zakończył, a zdarzeniami jego zatwierdzenia rządzą `notifications` formularza.
 
 Formularz, który chce wiedzieć o każdej decyzji w swoich zatwierdzeniach oraz o niepowodzeniach, łączy obie listy:
 

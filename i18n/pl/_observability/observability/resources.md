@@ -24,7 +24,7 @@ Serwer mierzy się co 5 sekund, a strona za nim nadąża:
 |---|---|
 | **Procesor** | Jaką część swoich rdzeni serwer wykorzystuje, teraz i w ostatnich 10 minutach |
 | **Pamięć** | Używana pamięć, teraz i w ostatnich 10 minutach; systemowa pamięć podręczna plików się nie liczy |
-| **Dysk** | Jak zapełniony jest dysk folderu danych i ile jest wolnego miejsca |
+| **Dysk** | Jak zapełniony jest dysk folderu danych, tego, w którym jest [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH), i ile jest wolnego miejsca |
 
 Karta ma oznaczenie **Wysokie** od 85% i **Bardzo wysokie** od 95%.
 

@@ -150,6 +150,8 @@ Moduli, Categorie e Costanti ripristinano un intero backup in una volta, con **C
 
 Dalla 7.9.0 **Nuovo inventario** crea l'inventario prima nella cartella degli inventari locali, quindi non serve un repository per iniziarne uno. Chiede prima il nome dell'inventario, controllato mentre lo digiti: lettere, cifre, punti, trattini e trattini bassi, e nessun inventario con quel nome. L'inventario è poi una cartella di [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con il suo `inventory.yaml` e `group_vars/all.yaml`, e un modulo lo nomina con `inventory:` come ogni altro.
 
+Nell'esploratore dei file, due pulsanti sulla riga di un inventario, **Nuovo file di variabili di gruppo** e **Nuovo file di variabili di host**, chiedono il nome di un gruppo o di un host e ne creano il file, `group_vars/<name>.yaml` o `host_vars/<name>.yaml`. Un inventario dinamico, un file YAML con un `plugin:`, non mostra gruppi né host: le schede **Visuale** e **Anteprima** dicono quale plugin legge i suoi host quando gira il playbook, e si modifica nella scheda **YAML**.
+
 Il suo **Push**, arancione una volta salvato, lo salva in git: ogni repository di inventari è un inventario, quindi va sempre in un nuovo repository. Il **Nuovo repository** della sua finestra apre la finestra **Nuovo** dei repository, con il nome dell'inventario e l'utilizzo **Inventari** spuntato; una volta clonato il repository, l'inventario vi si sposta e ne viene fatto il push. Servono `allowInventoryDesign` e l'accesso a **Impostazioni > Connessioni > Repository**.
 
 ---

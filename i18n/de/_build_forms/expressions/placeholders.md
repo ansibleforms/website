@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Mit `__repository__` liest ein Formular eine Datei aus seinem Repository, ohne das Repository oder dessen Ordner zu nennen. Seine [Unterformulare](../forms/subform.html) (Listenzeilen, Wizard-Schritte) lesen das des Formulars, und ein Formular in keinem Repository (dem lokalen Formularordner) liest `name` und `path` leer. Ein Server-Ausdruck nimmt es aus dem Formular, das der Server geladen hat, nie vom Browser. Geben Sie keinem Feld einen der reservierten Namen `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` oder `__ansibleforms__`: Das Formular warnt davor.
 
+Das Formular warnt auch vor jedem anderen Namen, der mit `__` beginnt, außer den folgenden. Ein Feld mit einem dieser Namen setzt beim Start diese Option des Jobs, vor der eigenen Eigenschaft des Formulars (`__runner__` vor `runner`):
+
+- **Was läuft, und wo**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Wie es läuft**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Anmeldedaten**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Auf Teile eines Werts zugreifen
@@ -103,6 +109,8 @@ Wie ein Wert in den Text eingesetzt wird, hängt davon ab, wo der Platzhalter st
 | in einem Ausdruck, als ganze Zeichenkette in Anführungszeichen | `fn.fnLs('$(dir)')` | demselben Literal, einschließlich der Anführungszeichen, sodass ein Wert mit einem Anführungszeichen nicht ausbrechen kann |
 | in einem Ausdruck, innerhalb einer längeren Zeichenkette | `'$(dir)/vars'` | dem Text, für diese Zeichenkette maskiert |
 | in einer Abfrage, einem Label, einem Hilfetext | `where city='$(city)'` | dem Text |
+
+Ein Ausdruck, der nur aus dem Platzhalter eines ganzen Objekts besteht, etwa `$(__user__)` oder eine Konstante, die eine Map ist, funktioniert mit `runLocal: true`. Auf dem Server schlägt er mit einem Syntaxfehler fehl, außer er steht in runden Klammern: `($(__user__))`.
 
 Ein Feld, dessen Platzhalter noch nicht alle aufgelöst werden können, wird nicht ausgewertet; mit `ignoreIncomplete: true` wird ein fehlender Wert stattdessen als `undefined` eingesetzt.
 

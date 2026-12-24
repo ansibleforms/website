@@ -33,7 +33,7 @@ O servidor MCP oferece até 15 ferramentas. Seis são oferecidas a todos os util
 | `get_schedule` | Um agendamento, com as suas extra vars (as que parecem segredos ficam mascaradas) e a saída da sua última execução. | `allowPlannedJobs` ou `allowScheduledJobs` |
 | `delete_schedule` | Cancela uma execução planeada ou elimina um agendamento que o utilizador pode ver. | `allowPlannedJobs` ou `allowScheduledJobs` |
 | `list_stored_jobs` | As [tarefas guardadas](../jobs/stored-jobs.html) que o utilizador pode ver, incluindo as partilhadas, sem os seus valores. | `allowStoredJobs` |
-| `get_stored_job` | Uma tarefa guardada com os seus valores, por `id`, ou por `form` e `name` entre as do próprio utilizador. | `allowStoredJobs` |
+| `get_stored_job` | Uma tarefa guardada com os seus valores, por `id`, ou por `form` e `name` entre as do próprio utilizador. Os campos de palavra-passe do formulário são omitidos, e os valores que parecem secretos são ocultados. | `allowStoredJobs` |
 | `store_job` | Guarda valores de um formulário com um nome, como faz **Guardar** no formulário. | `allowStoredJobs` |
 | `delete_stored_job` | Elimina uma das tarefas guardadas do próprio utilizador; com `showSettings`, a de qualquer pessoa. | `allowStoredJobs` |
 

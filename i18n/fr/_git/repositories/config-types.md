@@ -210,6 +210,8 @@ controller_users:
 
 Le `password` d'un utilisateur local n'est qu'une référence `${ENV}`, hachée à la lecture. Un utilisateur externe (`ldap`, `entraid`, `oidc`) ne donne que sa `description` et `blocked`. L'admin intégré n'est jamais lu depuis git ni écrit dans git.
 
+Un nouvel utilisateur local a besoin d'un groupe : son entrée est refusée tant que l'entrée d'un groupe ne le liste pas dans `users`. Retirer l'entrée d'un utilisateur externe bloqué lève le blocage : il peut de nouveau se connecter, gardez donc l'entrée d'une personne qui est partie.
+
 ---
 
 ## Délégations d'approbation
@@ -285,7 +287,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-Le dépôt qui les contient n'est jamais dans ses propres fichiers, une entrée ne définit jamais `use_for_repositories`, et un utilisateur ou un jeton dans l'`uri` est refusé : nommez plutôt un identifiant. Une entrée retirée supprime son dépôt, sauf s'il a des modifications non encore poussées.
+Le dépôt qui les contient n'est jamais dans ses propres fichiers, une entrée ne définit jamais `use_for_repositories`, et un utilisateur ou un jeton dans l'`uri` est refusé : nommez plutôt un identifiant. Une entrée retirée supprime son dépôt, sauf s'il a des modifications non encore poussées. Quand plus aucun fichier ne donne `controller_repositories:`, les dépôts restent dans l'application, déliés. Un usage qu'un autre dépôt détient déjà est refusé, et le reste de l'entrée est appliqué.
 
 ---
 
@@ -383,7 +385,7 @@ controller_ssh:
 
 ## Notifications et syslog
 
-Les canaux de notification et les serveurs syslog sont des listes d'entrées ; une app Slack, depuis la 7.12.0, nomme un identifiant pour chacun de ses deux jetons.
+Les canaux de notification, les serveurs syslog et, depuis la 7.13.0, les collecteurs de traces sont des listes d'entrées ; une app Slack, depuis la 7.12.0, nomme un identifiant pour chacun de ses deux jetons.
 
 ```yaml
 controller_notifications:
@@ -407,6 +409,11 @@ controller_syslog:
     port: 6514
     protocol: tls4
     receives: audit
+controller_tracing:                    # les collecteurs de Connexions > Traçage
+  - name: tempo
+    url: https://tempo.example.com:4318
+    credential: tempo-login            # un identifiant de type tracing
+    sample_percent: 50
 ```
 
 ---
@@ -428,4 +435,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` et les clés MCP sont des noms de variables d'environnement en minuscules. Une variable définie dans l'environnement réel n'est jamais écrite, et une map qui la donne est refusée. `api_key` n'est qu'une référence `${ENV}`, ou est omise.
+`enable_chat` et les clés MCP sont des noms de variables d'environnement en minuscules. Une variable définie dans l'environnement réel n'est jamais écrite, et une map qui la donne est refusée. `api_key` n'est qu'une référence `${ENV}`, ou est omise. Un fichier qui change le fournisseur, l'adresse ou la vérification du certificat du chat sans donner sa clé ni son identifiant efface ceux qui sont stockés, si bien que la clé ne part jamais vers un autre serveur.

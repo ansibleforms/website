@@ -41,6 +41,10 @@ Główny pulpit wyświetla wszystkie dostępne formularze uporządkowane według
 
 ![Pulpit](../assets/screenshots/dashboard.jpg)
 
+Lupa w nagłówku, `/` lub `Ctrl+K` (`Cmd+K` na Macu) otwiera wyszukiwanie formularzy i stron, które możesz otworzyć: klawisze strzałek poruszają się po wynikach, a `Enter` otwiera wybrany.
+
+Po aktualizacji karta, która była już otwarta, pokazuje pod nagłówkiem *Dostępna jest nowsza wersja AnsibleForms.* **Przeładuj** wczytuje nową wersję; nic nie przeładowuje się samo, więc najpierw zapisz to, co wpisano w formularzu.
+
 ---
 
 ## Formularz

@@ -41,7 +41,7 @@ Les expressions JavaScript s'avaluen al **costat del servidor** (per defecte) o 
 
 Com que les expressions s'avaluen amb la funció `eval` de JavaScript, la injecció de codi és un risc potencial:
 
-- **Les expressions del costat del servidor** passen primer per un sanejador: cada crida ha de ser una funció `fn.` o `fnc.`, i es rebutgen el `;`, les plantilles literals, `process.env` i les maneres de sortir d'`eval` (`import`, `require`, `constructor`, ...). Des de la 7.0.0 el navegador només envia els valors: l'expressió mateixa, el servidor la pren del formulari.
+- **Les expressions del costat del servidor** passen primer per un sanejador: cada crida ha de ser una funció `fn.` o `fnc.`, o un mètode sobre el seu resultat, i es rebutgen el `;`, les plantilles literals, les assignacions, `new`, `process.env` i les maneres de sortir d'`eval` (`import`, `require`, `constructor`, ...). Des de la 7.0.0 el navegador només envia els valors: l'expressió mateixa, el servidor la pren del formulari.
 - **Les expressions del costat del client** s'avaluen dins de l'entorn aïllat del navegador i es poden considerar segures.
 
 El nivell d'exigència del sanejador depèn de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):

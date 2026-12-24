@@ -176,6 +176,7 @@ Abans de la 7.8.0 el config seed es comprovava cada [`CONFIG_SEED_RELOAD_SECONDS
 |---|---|
 | `60` | `* * * * *`, cada minut |
 | Un múltiple de 60 fins a `3600` | Cada tants minuts, com ara `*/5 * * * *` per a `300` (`3600` es llegeix com `0 * * * *`) |
+| De `7200` a `86400`, un nombre d'hores que divideix un dia | Cada tantes hores, com ara `0 */6 * * *` per a `21600` (`86400` es llegeix com `0 0 * * *`) |
 | Un nombre inferior a 60 que divideix 60 | Cada tants segons |
 | `0` | La recàrrega està desactivada |
 | Qualsevol altre nombre | El més proper d'aquests, cosa que indica el registre |

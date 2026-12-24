@@ -35,7 +35,7 @@ Del primer al último día, ambos incluidos, en la zona horaria de la aplicació
 - Cuentas una vez en el quórum de la etapa, vote quien vote por ti.
 - Los votos del trabajo dicen quién votó y por quién: `approved by john, for ldap/maria`.
 - A través de un grupo o un rol dicen también cuál: `approved by john (ldap/DBAs), for ldap/maria`.
-- Tu delegado nunca vota por ti en un trabajo que lanzaste tú, salvo que la aprobación defina `allowSelf`.
+- Tu delegado nunca aprueba por ti un trabajo que lanzaste tú, salvo que la aprobación defina `allowSelf`, pero puede rechazarlo.
 - Tu delegado no puede pasar a otro lo que le delegaste, y una delegación no tiene efecto mientras cualquiera de los dos esté bloqueado.
 - La campana y **Trabajos > Esperando aprobación** muestran a tu delegado los trabajos que esperan tu respuesta. Un mensaje sigue yendo solo a las direcciones y los canales que nombra el formulario, así que avisa a tu delegado, o usa un canal compartido.
 - Tu delegado también puede votar desde Slack: el voto cuenta por ti allí como en la aplicación.
@@ -70,3 +70,4 @@ Después **Inicio** y **Fin**, el primer y el último día, y un **Comentario** 
 - **Eliminar delegación**, en el menú de una fila, termina una.
 - Una delegación guardada en un repositorio o en la semilla de configuración muestra un candado en su lugar, y se cambia allí.
 - Una delegación que ha terminado deja de aparecer en la lista.
+- Con la [opción de rol](../../repositories/role-options.html) `allowApprovalDelegation` desactivada no puedes delegar, y las delegaciones que ya hiciste dejan de contar.

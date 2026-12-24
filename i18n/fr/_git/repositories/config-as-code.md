@@ -78,8 +78,13 @@ Un dépôt utilisé pour un type reste synchronisé avec l'application dans les 
 
 | Sens | Ce qui se passe |
 |---|---|
-| De git vers l'application | Après chaque pull, clonage ou réinitialisation du dépôt, et au démarrage du serveur, ses fichiers sont lus : un nouveau nom crée un objet, une entrée modifiée le modifie, une entrée retirée le supprime |
+| De git vers l'application | Après chaque pull, clonage ou réinitialisation du dépôt, et au démarrage du serveur, ses fichiers sont lus : un nouveau nom crée un objet, une entrée modifiée le modifie, une entrée retirée le supprime. Après une réinitialisation, un objet sans entrée est au contraire gardé dans l'application, délié du dépôt |
 | De l'application vers git | Un enregistrement dans l'application écrit dans le fichier de l'entrée : seulement les champs modifiés, les commentaires, les autres clés et les autres entrées du fichier étant conservés. Un nouvel objet va à la fin du premier fichier qui donne la clé du type, sinon dans un fichier nommé d'après le type à la racine (`credentials.yaml`, `delegations.yaml`), créé pour l'occasion ; une suppression retire son entrée. Il attend le **Push** du dépôt |
+
+Ce qu'une entrée omet, ou retire exprès, suit deux règles, les rôles, les catégories et les environnements d'exécution mis à part :
+
+- **Une clé retirée** d'une entrée d'une liste revient à la valeur que reçoit un nouvel objet ; seul un secret est gardé. Dans un type qui est une seule map, comme `controller_defaults:`, ce que le fichier omet reste tel que l'application l'a.
+- **`state: absent`** dans une entrée d'une liste supprime son objet, comme le fait le retrait de l'entrée, après une réinitialisation aussi. Le seed de configuration ne l'accepte pas.
 
 Certaines entrées ne sont pas appliquées telles quelles, et la sortie du pull le dit :
 

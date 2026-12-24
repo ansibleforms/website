@@ -31,7 +31,7 @@ La página necesita la opción de rol `showSettings` o `showAppearanceSettings`.
 
 Los anuncios se muestran como una línea bajo la cabecera de cada página, para todos los usuarios que han iniciado sesión, cada uno con el color de su tipo.
 
-Se pueden mostrar varios habilitados a la vez, el más reciente primero. La página de inicio de sesión y un formulario incrustado en otro sitio no muestran ninguno.
+Se pueden mostrar varios habilitados a la vez, el más reciente primero. La página de inicio de sesión no muestra ninguno.
 
 Cada uno tiene un botón de cierre. Un anuncio cerrado sigue cerrado en esa pestaña del navegador hasta que se cierra la pestaña, o hasta que cambia su mensaje o su fecha de fin. Un anuncio guardado llega a la vez a todos los navegadores abiertos; uno que alcanza su fecha de inicio o de fin se muestra u oculta en ellos en menos de un minuto.
 

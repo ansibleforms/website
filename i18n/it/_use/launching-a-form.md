@@ -46,6 +46,9 @@ Apri il modulo e compila i suoi campi. Un campo può dipendere da un altro: una 
 - **Cerca**, sopra i campi, evidenzia i campi il cui nome contiene il testo che digiti; **Invio** va al successivo.
 - **Carica da archivio**, sopra i campi quando il tuo ruolo lo prevede, compila il modulo con valori che hai [salvato](jobs/stored-jobs.html) prima.
 - **Mostra variabili extra**, quando il tuo ruolo lo prevede, mostra in anteprima ciò che riceverà il job.
+- **Un link con valori**: `/form/<name>?field=value` apre il modulo con quel campo compilato, al posto del suo valore predefinito. Uniscine diversi con `&`, e ripeti un campo che accetta più valori: `?env=dev&env=test`.
+- **Il pannello degli avvisi**: un triangolo arancione sopra i campi mostra che il modulo ha un problema, come una query che fallisce o un riferimento a un campo sconosciuto; fai clic per leggerli.
+- **I pulsanti di debug**, con l'[opzione di ruolo](repositories/role-options.html) `showDebugButtons`: la lente d'ingrandimento sopra i campi mostra i campi nascosti, quella accanto a un campo la sua espressione, e l'occhio il suo valore grezzo.
 
 ---
 

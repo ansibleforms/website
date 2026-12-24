@@ -31,6 +31,9 @@ Elk opgeslagen geheim wordt met AES-256 versleuteld, met een eigen willekeurige 
 | Webhookadressen van Slack en Teams | [Meldingskanalen](../../notification-channels.html) |
 | De API-sleutel van het model, als die zonder referentie is opgegeven | De [chatassistent](../../chat/) in de config seed of een repository; de app vraagt om een referentie |
 | De facts en variabelen van een gepauzeerd playbook, tot zijn job eindigt | Nergens: de [checkpoints](../../jobs/pausing.html) bewaren ze |
+| De wachtwoordvelden van een gestarte job, vanaf 7.13.0 | Het formulier |
+
+De wachtwoordvelden van de jobs worden niet opnieuw versleuteld wanneer [de sleutel wijzigt](changing.html). Een herstart van een job die met de oude sleutel is gemaakt, wordt dan geweigerd, tenzij [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) die sleutel nog bevat: start het formulier opnieuw en voer het wachtwoord in.
 
 Deze hangen er niet van af:
 

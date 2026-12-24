@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Dzięki `__repository__` formularz czyta plik trzymany w swoim repozytorium bez podawania repozytorium ani jego folderu. Jego [podformularze](../forms/subform.html) (wiersze listy, kroki kreatora) czytają wartość formularza, a formularz spoza repozytoriów (z lokalnego folderu formularzy) czyta puste `name` i `path`. Wyrażenie po stronie serwera bierze ją z formularza wczytanego przez serwer, nigdy z przeglądarki. Nie nadawaj żadnemu polu jednej z zarezerwowanych nazw `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` ani `__ansibleforms__`: formularz przed tym ostrzega.
 
+Formularz ostrzega też o każdej innej nazwie zaczynającej się od `__`, z wyjątkiem nazw poniżej. Pole o jednej z tych nazw ustawia daną opcję zadania przy uruchomieniu, z pierwszeństwem przed właściwością samego formularza (`__runner__` przed `runner`):
+
+- **Co działa i gdzie**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Jak działa**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Poświadczenia**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Sięganie w głąb wartości
@@ -103,6 +109,8 @@ Sposób wstawienia wartości do tekstu zależy od miejsca, w którym stoi symbol
 | w wyrażeniu, jako cały ciąg w cudzysłowie | `fn.fnLs('$(dir)')` | tym samym literałem, łącznie z cudzysłowem, więc wartość zawierająca cudzysłów nie może się z niego wydostać |
 | w wyrażeniu, wewnątrz dłuższego ciągu | `'$(dir)/vars'` | tekstem, poddanym escapowaniu dla tego ciągu |
 | w zapytaniu, etykiecie, tekście pomocy | `where city='$(city)'` | tekstem |
+
+Wyrażenie, które jest tylko symbolem zastępczym całego obiektu, np. `$(__user__)` lub stałej będącej mapą, działa z `runLocal: true`. Na serwerze kończy się błędem składni, chyba że jest w nawiasach okrągłych: `($(__user__))`.
 
 Pole, którego symboli zastępczych nie da się jeszcze wszystkich rozwiązać, nie jest obliczane; przy `ignoreIncomplete: true` brakująca wartość jest wstawiana jako `undefined`.
 

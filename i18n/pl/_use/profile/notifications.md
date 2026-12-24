@@ -40,8 +40,8 @@ Każde zdarzenie ma własną opcję: **Wyłączone**, dla twoich zadań albo dla
 
 | Zdarzenie | Kiedy | Możliwości | Na początku |
 |---|---|---|---|
-| **Koniec zadań** | Zadanie się kończy, niezależnie od wyniku | **Moje zadania**, **Zadania wszystkich** | **Moje zadania** |
-| **Nieudane zadania** | Zadanie się nie powiedzie, zostanie przerwane lub odrzucone albo skończy się z ostrzeżeniem | **Moje zadania**, **Zadania wszystkich** | **Wyłączone** |
+| **Koniec zadań** | Zadanie, którego nie uruchomił harmonogram ani **Uruchom później**, się kończy, niezależnie od wyniku | **Moje zadania**, **Zadania wszystkich** | **Moje zadania** |
+| **Nieudane zadania** | Zadanie, także zaplanowane, się nie powiedzie, zostanie przerwane, odrzucone lub porzucone albo skończy się z ostrzeżeniem | **Moje zadania**, **Zadania wszystkich** | **Wyłączone** |
 | **Start zaplanowanych zadań** | Harmonogram lub **Uruchom później** uruchamia zadanie | **Moje harmonogramy**, **Harmonogramy wszystkich** | **Wyłączone** |
 | **Koniec zaplanowanych zadań** | Kończy się zadanie uruchomione przez harmonogram lub **Uruchom później** | **Moje harmonogramy**, **Harmonogramy wszystkich** | **Wyłączone** |
 | **Zadania czekające na akceptację** | Zadanie zatrzymuje się w oczekiwaniu na zatwierdzenie | **Do mojej akceptacji**, **Wszystkich** | **Do mojej akceptacji** |

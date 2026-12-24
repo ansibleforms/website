@@ -64,7 +64,7 @@ El contador de una entrada de **Presente** se vuelve naranja mientras tenga alg�
 Encima de la tabla, en la línea del título:
 
 * el **cuadro de búsqueda** conserva los trabajos cuyas columnas visibles contienen el texto (sin distinguir mayúsculas), o alguno de cuyos pasos lo tiene como id o destino;
-* **Seleccionar todo** marca todos los trabajos que puedes eliminar, en todas las páginas, y **Limpiar selección** los desmarca;
+* **Seleccionar todo** marca todos los trabajos que puedes eliminar, y los que están en pausa y puedes reanudar o abortar, en todas las páginas, y **Limpiar selección** los desmarca;
 * **Eliminar** (con el número de trabajos marcados) elimina a la vez los trabajos marcados en la primera columna;
 * **Reanudar** y **Abortar**, desde la 7.10.0, actúan sobre los trabajos en pausa entre los marcados;
 * **Columnas** muestra u oculta las columnas **ID**, **Formulario**, **Tipo de trabajo**, **Hora de inicio**, **Hora de finalización**, **Duración**, **Estado** y **Lanzado por**; la duración de un trabajo en ejecución va aumentando;

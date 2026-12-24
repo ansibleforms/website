@@ -23,7 +23,7 @@ AnsibleForms führt Playbooks aus und verwahrt deren Anmeldedaten, ist also Teil
 * Es ist **selbst gehostet**: Es läuft auf Ihrer Infrastruktur, speichert seine Daten in Ihrer Datenbank und sendet nichts an seine Entwickler.
 * Es ist **Open Source** (GPL-3.0): Der Code, seine Pipelines und jedes Advisory sind öffentlich.
 * Jedes gespeicherte Secret ist **verschlüsselt**, jede Änderung wird **auditiert**, und **Rollen** werden bei jeder Anfrage geprüft.
-* Schwachstellen werden **vertraulich gemeldet**, in jeder unterstützten Version behoben und **veröffentlicht**.
+* Schwachstellen werden **vertraulich gemeldet**, im neuesten Release behoben und **veröffentlicht**.
 
 ---
 

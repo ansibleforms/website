@@ -16,7 +16,7 @@ De lokale gebruikers en groepen, de LDAP- en single sign-on-gebruikers en -groep
 
 ---
 
-Voor beheerders: beheer wie zich mag aanmelden onder **Instellingen > Toegang > Gebruikers** en **Groepen**, met de rolinstelling `showSettings`.
+Voor beheerders: beheer wie zich mag aanmelden onder **Instellingen > Toegang > Gebruikers** en **Groepen**, met de rolinstelling `showSettings`. Vanaf 7.13.0 is de [instelling](repositories/role-options.html) `showAccessSettings` alleen al genoeg, voor de accounts en groepen met niet meer rechten dan jijzelf.
 
 De ingebouwde admin, de aanmeldvolgorde en de rolkoppeling van lokale accounts staan op [Lokale accounts](authentication/local.html).
 

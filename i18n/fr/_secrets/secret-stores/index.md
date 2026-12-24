@@ -109,6 +109,10 @@ Sans ligne d'identifiant, un secret de base de données nécessite au moins un `
 
 Sans `db_type`, le secret est un identifiant simple (utilisateur, mot de passe et toute autre clé), et une requête sur lui suppose `mysql`.
 
+### Qui peut en lire un directement
+
+Un utilisateur dont aucun [rôle](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) ne liste `secretStores` ni `credentials` peut lire tous les coffres. `secretStores` le limite aux coffres nommés. Quand les rôles listent `credentials` mais aucun `secretStores`, la référence entière, comme `vault:secret/myapp/prod`, doit correspondre à l'une des expressions de `credentials`.
+
 ### Noms des clés
 
 Un secret est associé à un identifiant avec ces alias. Les autres clés sont transmises telles quelles.

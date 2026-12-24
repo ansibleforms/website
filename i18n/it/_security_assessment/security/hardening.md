@@ -41,7 +41,7 @@ I tentativi di indovinare le password vengono rallentati da tre limiti. I fallim
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Per quanto tempo un account resta bloccato, e la finestra in cui si contano i fallimenti. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Richieste al minuto da un indirizzo, per nodo dell'app, su accesso, disconnessione, rinnovo del token e callback di single sign-on. |
 
-Un account bloccato o un indirizzo trattenuto riceve `429` con un'intestazione `Retry-After`, prima che si verifichi qualsiasi password e che l'account esista o no; oltre `AUTH_RATE_LIMIT` la risposta è ugualmente `429`. Un accesso riuscito azzera il conteggio dell'account, e lo stesso fa un admin che imposta la password dell'utente. `0` disattiva un limite; `LOGIN_LOCKOUT_MINUTES=0` disattiva sia il blocco sia il limite per indirizzo.
+Un account bloccato o un indirizzo trattenuto riceve `429` con un'intestazione `Retry-After`, prima che si verifichi qualsiasi password e che l'account esista o no; oltre `AUTH_RATE_LIMIT` la risposta è ugualmente `429`. Una password attuale sbagliata, quando gli utenti cambiano la propria, conta come un accesso non riuscito. Un accesso riuscito azzera il conteggio dell'account, e lo stesso fa un admin che imposta la password dell'utente. `0` disattiva un limite; `LOGIN_LOCKOUT_MINUTES=0` disattiva sia il blocco sia il limite per indirizzo.
 
 `LOGIN_MAX_FAILURES_PER_IP` e `AUTH_RATE_LIMIT` contano per indirizzo del client: dietro un reverse proxy, imposta `TRUST_PROXY` così che l'indirizzo sia quello del client e non quello del proxy, vedi [Indirizzi dei client](../production/reverse-proxy.html#client-addresses).
 
@@ -84,7 +84,7 @@ Dalla 7.3.0 le funzioni helper REST verificano il certificato dell'endpoint, com
 
 Le extravars e l'output dei job vengono salvati nel database e mostrati a chiunque possa vedere il job:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : le extravars la cui chiave corrisponde vengono mostrate come `********`. Il valore predefinito è `password|secret|token`; i campi password sono sempre mascherati. Estendila con i nomi usati dai tuoi moduli, per esempio `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : le extravars la cui chiave corrisponde vengono mostrate come `********`. Il valore predefinito è `password|secret|token`; i campi password sono sempre mascherati, e dalla 7.13.0 [cifrati](secrets/encryption-secret.html#what-it-encrypts) nel database. Estendila con i nomi usati dai tuoi moduli, per esempio `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : riduce l'oggetto `ansibleforms_user` inviato con ogni job, che altrimenti contiene tutte le appartenenze ai gruppi dell'utente.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) nasconde solo i task rumorosi; nascondi i segreti con `no_log`. I segreti delle credenziali che un job usa vengono mascherati nel suo output, ma non ciò che un playbook legge o crea da sé.
 
@@ -131,6 +131,7 @@ Alcune [opzioni dei ruoli](../repositories/role-options.html) concedono più di 
 | `allowScheduledJobs` | Un utente che ce l'ha vede e può modificare ogni pianificazione, e una pianificazione gira con diritti di admin, per qualsiasi modulo. Considerala di livello admin. |
 | `allowBackupOps` | Comprende il **ripristino**, che sostituisce l'intero database. |
 | `showSettings` | Apre le pagine di amministrazione. Senza il ruolo admin, non può modificare gli account e i gruppi che concedono l'admin, vedi [Utenti e gruppi](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | Dalla 7.13.0, gestisce gli utenti, i gruppi, le deleghe e il disclaimer senza le altre impostazioni. Può modificare solo gli account e i gruppi che non hanno più diritti di quelli dell'utente stesso. |
 | `showLogs` | Mostra il log del server, che può contenere nomi host, nomi utente e dettagli degli errori. |
 | `showConnectionsSettings` | Apre le pagine delle connessioni: credenziali, runner, canali di notifica e altro. Aggiungere, modificare ed eliminare runner e archivi di segreti resta compito di un admin, e così le credenziali delle connessioni e degli accessi. Di un repository, aggiungerlo o eliminarlo e cambiarne l'indirizzo, il branch o i flag `use_for_*` resta compito di un admin. |
 | `showAllJobLogs` | Mostra i job di tutti gli utenti, non solo quelli dell'utente stesso. |

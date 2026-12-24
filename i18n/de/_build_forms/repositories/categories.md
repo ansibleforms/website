@@ -84,7 +84,7 @@ Der Bereich **Kategorien** des Designers bearbeitet die Kategorien, mit der [Rol
 
 | Tab | Was er zeigt |
 |---|---|
-| **Visuell** | Die Kategorien als Tabelle: **Kategorie hinzufügen**, **Unterkategorie hinzufügen**, nach oben oder unten verschieben, unter die Kategorie darüber einrücken oder aus der übergeordneten herausnehmen |
+| **Visuell** | Die Kategorien als Tabelle: **Kategorie hinzufügen**, nach oben oder unten verschieben, unter die Kategorie darüber einrücken oder aus der übergeordneten herausnehmen. **Unterkategorie hinzufügen** steht unter **Kategorien bearbeiten** in der Symbolleiste |
 | **YAML** | Die Datei, wie sie ist, mit ihren Kommentaren, nur mit dem obersten Schlüssel `controller_categories:` |
 | **Vorschau** | Das daraus gebaute Menü der Seite Formulare |
 

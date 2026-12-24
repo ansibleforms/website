@@ -16,8 +16,8 @@ Un frammento di modulo riutilizzabile per campi list, campi yaml e pagine di wiz
 
 Un sottomodulo è un frammento di modulo riutilizzabile. Non compare nella vista a riquadri e non può essere inviato direttamente. Viene invece richiamato da:
 
-- Un campo [`list`](../formfields/list.html): apre il sottomodulo come editor di drilldown per ogni riga
-- Un campo [`yaml`](../formfields/yaml.html) con la proprietà `subform`: apre il sottomodulo come editor di drilldown per un singolo oggetto
+- Un campo [`list`](../formfields/list.html): apre il sottomodulo in una finestra di dialogo per ogni riga
+- Un campo [`yaml`](../formfields/yaml.html) con la proprietà `subform`: apre il sottomodulo in una finestra di dialogo per un singolo oggetto
 - Un passo di [`wizard`](wizard.html): mostra il sottomodulo come una pagina del wizard
 
 {% assign help = site.data.help %}

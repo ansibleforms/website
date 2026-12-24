@@ -39,7 +39,7 @@ Desde la 7.11.0 un repositorio cuyo último pull o push falló también cuenta e
 | **Editar** | Cambiar los campos de abajo |
 | **Pull** | Clonar el repositorio, o hacer pull cuando el árbol de trabajo ya existe; se rechaza mientras tenga cambios sin enviar, consulta [Cambios locales](pulling.html#local-changes) |
 | **Push** | Hacer commit y push del árbol de trabajo; solo en repositorios con algún tipo de uso marcado, y activo solo mientras haya cambios aún sin enviar |
-| **Restablecer** | Borrar el árbol de trabajo y volver a clonarlo, lo que descarta los cambios locales |
+| **Restablecer** | Borrar el árbol de trabajo y volver a clonarlo, lo que descarta los cambios locales. Un objeto creado en la aplicación y nunca enviado con un push se queda en la aplicación, [desvinculado](config-as-code.html#both-ways-git-and-the-app) |
 | **Cambiar credenciales** | Abrir la pestaña **Credenciales** del repositorio, para elegir la credencial que usa git |
 | **Activar** o **Desactivar** | La activa o la desactiva al instante, según corresponda (desde la 7.9.0), consulta [Desactivar un repositorio](#turning-a-repository-off) |
 | **Mostrar salida del último pull** | Mostrar la salida de git del último clone, pull o reset, con la contraseña enmascarada |

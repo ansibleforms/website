@@ -16,8 +16,8 @@ Um fragmento de formulário reutilizável para campos list, campos yaml e págin
 
 Um subformulário é um fragmento de formulário reutilizável. Não aparece na vista de mosaicos e não pode ser submetido diretamente. Em vez disso, é referido por:
 
-- Um campo [`list`](../formfields/list.html): abre o subformulário como editor de drilldown para cada linha
-- Um campo [`yaml`](../formfields/yaml.html) com a propriedade `subform`: abre o subformulário como editor de drilldown para um único objeto
+- Um campo [`list`](../formfields/list.html): abre o subformulário numa caixa de diálogo para cada linha
+- Um campo [`yaml`](../formfields/yaml.html) com a propriedade `subform`: abre o subformulário numa caixa de diálogo para um único objeto
 - Um passo de [`wizard`](wizard.html): mostra o subformulário como uma página do assistente
 
 {% assign help = site.data.help %}

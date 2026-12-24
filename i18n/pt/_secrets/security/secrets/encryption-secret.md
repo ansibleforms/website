@@ -31,6 +31,9 @@ Cada segredo guardado é cifrado com AES-256, com um valor inicial aleatório pr
 | Endereços de webhook do Slack e do Teams | [Canais de notificação](../../notification-channels.html) |
 | A chave de API do modelo, quando foi dada sem uma credencial | O [assistente de chat](../../chat/) no config seed ou num repositório; a aplicação pede uma credencial |
 | Os factos e as variáveis de um playbook em pausa, até a sua tarefa terminar | Em lado nenhum: são os [pontos de controlo](../../jobs/pausing.html) que os guardam |
+| Os campos de palavra-passe de uma tarefa lançada, a partir da 7.13.0 | O formulário |
+
+Os campos de palavra-passe das tarefas não são cifrados de novo quando [a chave muda](changing.html). Um relançamento de uma tarefa criada com a chave antiga é então recusado, a não ser que [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) ainda contenha essa chave: lance de novo o formulário e introduza a palavra-passe.
 
 Estes não dependem dele:
 

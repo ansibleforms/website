@@ -107,6 +107,21 @@ De eigenschappen die beschikbaar zijn voor een `datetime`-veld, gegroepeerd naar
 
 ---
 
+## Wat het verstuurt
+
+De vorm van de extravar hangt af van het `dateType` van het veld:
+
+| `dateType` | De extravar |
+|---|---|
+| `datetime` (standaard) | Een tekst, `2026-03-09T13:01:00`, zonder tijdzone |
+| `date` | Een tekst, `2026-03-09` |
+| `year` | Een tekst, `2026` |
+| `month` | Een object, `{ month: 3, year: 2026 }`, waarbij januari 1 is |
+| `time` | Een object, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Een lijst van twee tijdstempels, de eerste en de laatste dag van de week |
+
+---
+
 ## Voorbeelden
 
 Voorbeelden van `datetime`-velden, in YAML:

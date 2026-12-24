@@ -52,7 +52,7 @@ Una versione viene trovata dal suo numero, quindi non cambiare mai il numero di 
 | Campo | Significato |
 |---|---|
 | `version` | Il suo numero, a partire da 1. Obbligatorio |
-| `title`, `text`, `checkbox_label` | Ciò che mostra la finestra di dialogo |
+| `title`, `text`, `checkbox_label` | Ciò che mostra la finestra di dialogo: un titolo e un'etichetta di al massimo 200 caratteri, un testo di al massimo 20000 |
 | `enabled` | Se gli utenti accettano questa; una versione al massimo |
 | `ask_again` | Con un titolo, un testo o un'etichetta modificati, `true` chiede di nuovo a tutti quelli che l'avevano accettata |
 

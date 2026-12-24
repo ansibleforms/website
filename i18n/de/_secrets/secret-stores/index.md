@@ -109,6 +109,10 @@ Ohne Anmeldedaten-Zeile braucht ein Datenbank-Secret mindestens einen `db_type` 
 
 Ohne `db_type` ist das Secret eine einfache Anmeldung (Benutzer, Passwort und weitere Schlüssel), und eine Abfrage darauf nimmt `mysql` an.
 
+### Wer einen inline lesen darf
+
+Ein Benutzer, von dessen [Rollen](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) keine `secretStores` oder `credentials` auflistet, darf jeden Store lesen. `secretStores` begrenzt das auf die genannten Stores. Wenn die Rollen `credentials`, aber keine `secretStores` auflisten, muss der ganze Verweis, etwa `vault:secret/myapp/prod`, auf einen der Ausdrücke in `credentials` passen.
+
 ### Schlüsselnamen
 
 Ein Secret wird mit diesen Aliasen auf Anmeldedaten abgebildet. Andere Schlüssel werden durchgereicht.

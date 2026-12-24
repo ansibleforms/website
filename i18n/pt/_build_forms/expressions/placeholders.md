@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Com `__repository__` um formulário lê um ficheiro guardado no seu repositório sem indicar o repositório nem a sua pasta. Os seus [subformulários](../forms/subform.html) (linhas de uma lista, passos de um assistente) leem o do formulário, e um formulário que não está em nenhum repositório (a pasta local de formulários) lê `name` e `path` vazios. Uma expressão do servidor obtém-no do formulário que o servidor carregou, nunca do navegador. Não dê a nenhum campo um dos nomes reservados `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` ou `__ansibleforms__`: o formulário avisa disso.
 
+O formulário também avisa sobre qualquer outro nome que comece por `__`, exceto os nomes abaixo. Um campo com um destes define essa opção da tarefa no lançamento, acima da propriedade do próprio formulário (`__runner__` acima de `runner`):
+
+- **O que corre, e onde**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Como corre**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Credenciais**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Aceder a uma parte de um valor
@@ -103,6 +109,8 @@ A forma como um valor é inserido no texto depende do sítio onde está o marcad
 | uma expressão, a totalidade de uma string entre aspas | `fn.fnLs('$(dir)')` | o mesmo literal, aspas incluídas, para que um valor com uma aspa não consiga escapar |
 | uma expressão, dentro de uma string mais longa | `'$(dir)/vars'` | o texto, escapado para essa string |
 | uma consulta, uma etiqueta, um texto de ajuda | `where city='$(city)'` | o texto |
+
+Uma expressão que é apenas um marcador de um objeto inteiro, como `$(__user__)` ou uma constante que é um mapa, funciona com `runLocal: true`. No servidor falha com um erro de sintaxe, a não ser que esteja entre parênteses: `($(__user__))`.
 
 Um campo cujos marcadores ainda não possam ser todos resolvidos não é avaliado; com `ignoreIncomplete: true`, um valor em falta é inserido como `undefined`.
 

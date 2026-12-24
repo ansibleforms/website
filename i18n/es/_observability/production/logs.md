@@ -43,6 +43,7 @@ Para un recolector de logs como Loki, ELK o Splunk, pon [`LOG_FORMAT`](../custom
 | `level` | El nivel de log |
 | `message` | El mensaje |
 | `requestId` | La petición a la que pertenece la línea, cuando se escribió mientras se atendía una |
+| `traceId` | La [traza](tracing.html) del trabajo al que pertenece la línea, en las líneas del lanzamiento de un trabajo trazado (desde la 7.13.0) |
 | `role` | El rol del proceso, [`AF_ROLE`](scaling.html), o `all` cuando no está definido |
 | `host` | El nombre de host de la máquina o del contenedor en el que se ejecuta el proceso |
 
@@ -63,9 +64,9 @@ Los servidores syslog se gestionan en **Configuración > Conexiones > Syslog**, 
 | Nivel | El nivel más bajo del registro del servidor que recibe, `info` por defecto; las entradas de auditoría se envían siempre |
 | Formato | `BSD` (RFC 3164, el predeterminado) o `RFC 5424` |
 | Nombre de la aplicación | El nombre que llevan las líneas, `AnsibleForms` por defecto |
-| Origen | El nombre de host que llevan las líneas, `localhost` por defecto |
+| Host de origen | El nombre de host que llevan las líneas, `localhost` por defecto |
 
-Un cambio se aplica en todos los nodos sin reiniciar, y la página del servidor tiene un botón **Enviar prueba** que le envía un mensaje de prueba. Un servidor inalcanzable nunca detiene la aplicación: el error se escribe en la consola.
+Un cambio se aplica en todos los nodos sin reiniciar, y la página del servidor tiene un botón **Enviar mensaje de prueba** que le envía un mensaje de prueba. Un servidor inalcanzable nunca detiene la aplicación: el error se escribe en la consola.
 
 Desde la 7.3.0 los servidores syslog requieren todos los permisos de configuración, la opción de rol [`showSettings`](../repositories/role-options.html): el acceso solo a la configuración de conexiones no basta, ya que un servidor syslog recibe el registro del servidor y las entradas de auditoría.
 

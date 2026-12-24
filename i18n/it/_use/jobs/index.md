@@ -64,7 +64,7 @@ Il conteggio di una voce sotto **Presente** diventa arancione quando ha almeno u
 Sopra la tabella, sulla riga del titolo:
 
 * la **casella di ricerca** mantiene i job le cui colonne visibili contengono il testo (senza distinzione tra maiuscole e minuscole), o uno dei cui passi lo ha come id o come destinazione;
-* **Seleziona tutti** spunta tutti i job che puoi eliminare, su tutte le pagine, e **Annulla selezione** toglie la spunta;
+* **Seleziona tutti** spunta tutti i job che puoi eliminare, e quelli in pausa che puoi riprendere o interrompere, su tutte le pagine, e **Annulla selezione** toglie la spunta;
 * **Elimina** (con il numero di job selezionati) elimina insieme i job selezionati nella prima colonna;
 * **Riprendi** e **Interrompi**, dalla 7.10.0, agiscono sui job in pausa tra quelli spuntati;
 * **Colonne** mostra o nasconde le colonne **ID**, **Modulo**, **Tipo job**, **Ora di inizio**, **Ora di fine**, **Durata**, **Stato** e **Avviato da**; la durata di un job in esecuzione avanza in diretta;

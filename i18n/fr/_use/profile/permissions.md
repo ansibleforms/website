@@ -21,7 +21,8 @@ Les options de rôle sont regroupées en onglets, chacun avec le nombre de ses o
 | **Accès et intégrations** | Le fait d'être admin, la connexion, l'assistant de chat, le serveur MCP et les jetons d'API |
 | **Designer** | L'ouverture du concepteur, la modification des formulaires, playbooks, workflows, inventaires, fichiers de variables et environnements d'exécution, et la gestion des builders |
 | **Jobs** | La consultation des jobs et de leurs extravars ou artefacts, la relance, la suppression, la planification et l'enregistrement de jobs, l'envoi de fichiers, et la délégation de vos approbations |
-| **Paramètres** | Les pages de paramètres, les journaux, le journal d'audit et les sauvegardes |
+| **Observabilité** | Les pages d'observabilité, le journal du serveur et le journal d'audit |
+| **Paramètres** | Les pages de paramètres, toutes ou seulement Apparence, Accès ou Connexions, et les sauvegardes |
 | **Autres** | Une option définie à la main dans un rôle et qui ne figure dans aucun autre onglet ; toujours le dernier onglet |
 
 Les autres onglets sont classés par ordre alphabétique. Chaque onglet est un tableau avec les colonnes **Paramètre** (l'option), **Description** (ce qu'elle fait) et **Votre accès** : **Autorisé** ou **Non autorisé**. Une option qui s'applique à cause d'une autre l'indique sous sa description : **Inclus dans** une option dont vous disposez l'active, et **Nécessite** une option qui vous manque la laisse désactivée.

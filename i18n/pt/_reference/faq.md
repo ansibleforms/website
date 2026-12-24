@@ -174,7 +174,7 @@ Aceda à informação do utilizador atual no formulário (v4.0.2).
 O campo `__user__` é adicionado automaticamente ao formulário e pode ser referenciado nas expressões:
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ Para mais informação sobre o ytt, consulte https://carvel.dev/ytt/.
 
 {: .important }  
 > Esta funcionalidade não foi testada de forma extensiva, e não foi recebido nenhum feedback desde que foi adicionada como melhoria.
-> Ao usar o ytt, tem de desativar o designer: o designer converte os ficheiros YAML em JSON intermédio e descarta a sintaxe do ytt (que consiste em comentários YAML).
+> Quando a configuração base, ou o ficheiro de categorias, constantes ou funções de um repositório, é um template ytt, o Designer mostra os formulários, as categorias e as constantes só de leitura. Um ficheiro de formulário com sintaxe ytt não é reconhecido: guardá-lo no Designer substitui o template pelo seu resultado, por isso altere-o onde está guardado.
 
 Tem de existir um diretório `lib` no diretório raiz; é incluído automaticamente na chamada ao ytt. Os dados podem ser fornecidos globalmente definindo variáveis de ambiente com prefixo:
 
@@ -1020,7 +1020,7 @@ Um campo `list` abre o subform referenciado uma vez por linha:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 A extravar `servers` enviada ao Ansible é um array de objetos: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ O campo `yaml` tem três modos:
 |---|---|---|
 | **Editor** | predefinido | Mostra um editor YAML completo com realce de sintaxe, onde o utilizador pode escrever diretamente |
 | **Só de leitura** | `readonly: true` | Apresenta o valor YAML como texto formatado só de leitura, sem edição |
-| **Subform** | `subform: MySubform` | Oculta o editor em bruto; abre o subform como editor de detalhe ao clicar |
+| **Subform** | `subform: MySubform` | Oculta o editor em bruto; abre o subform numa caixa de diálogo ao clicar |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Carregar e transferir: campos `list` e `yaml`:**

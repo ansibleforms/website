@@ -150,6 +150,8 @@ Els Formularis, les Categories i les Constants restauren tota una còpia de segu
 
 Des de la 7.9.0 **Inventari nou** crea l'inventari primer a la carpeta d'inventaris locals, de manera que no cal cap repositori per començar-ne un. Primer demana el nom de l'inventari, comprovat mentre s'escriu: lletres, xifres, punts, guions i guions baixos, i que encara no hi hagi cap inventari amb aquest nom. L'inventari és llavors una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) amb el seu `inventory.yaml` i `group_vars/all.yaml`, i un formulari el nomena amb `inventory:` com qualsevol altre.
 
+A l'explorador, dos botons a la fila d'un inventari, **Fitxer nou de variables de grup** i **Fitxer nou de variables de host**, demanen el nom d'un grup o d'un host i en creen el fitxer, `group_vars/<name>.yaml` o `host_vars/<name>.yaml`. Un inventari dinàmic, un fitxer YAML amb un `plugin:`, no mostra cap grup ni cap host: les pestanyes **Visual** i **Previsualització** diuen quin plugin en llegeix els hosts quan s'executa el playbook, i s'edita a la pestanya **YAML**.
+
 El seu **Push**, en taronja un cop desat, el desa a git: cada repositori d'inventaris és un inventari, de manera que sempre va a un repositori nou. L'opció **Repositori nou** del seu diàleg obre el diàleg **Nou** dels repositoris, amb el nom de l'inventari i l'ús **Inventaris** marcat; un cop clonat el repositori, l'inventari s'hi mou i se'n fa push. Cal `allowInventoryDesign` i accés a **Configuració > Connexions > Repositoris**.
 
 ---

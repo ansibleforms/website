@@ -63,7 +63,7 @@ Grupy, która nadal ma użytkowników, nie można usunąć: najpierw usuń z nie
 Karta **Szczegóły** na stronie użytkownika ma przełącznik **Zezwól na logowanie**, dostępny też jako **Zablokuj logowanie** i **Zezwól na logowanie** w menu wiersza na liście użytkowników. Istnieje zarówno dla użytkowników lokalnych, jak i dla użytkowników LDAP i SSO:
 
 - **Włączony**: użytkownik loguje się normalnie.
-- **Wyłączony**: sesje użytkownika kończą się natychmiast, a każde logowanie jest odrzucane, dopóki admin go znowu nie włączy. Na stronie zmianę zapisuje **Zapisz**, po potwierdzeniu; menu wiersza działa od razu.
+- **Wyłączony**: sesje użytkownika kończą się natychmiast, a każde logowanie jest odrzucane, dopóki admin go znowu nie włączy. Na stronie zmianę zapisuje **Zapisz**, po potwierdzeniu. W menu wiersza **Zablokuj logowanie** też o nie prosi, a **Zezwól na logowanie** działa od razu.
 
 Przełącznika nie można wyłączyć dla użytkownika `admin`, który jest drogą powrotną, ani nie może go wyłączyć admin dla własnego konta. Strona użytkownika LDAP lub SSO ma też **Zakończ sesje**, co wylogowuje użytkownika wszędzie, bez blokowania go.
 

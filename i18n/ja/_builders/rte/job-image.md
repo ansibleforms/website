@@ -25,6 +25,8 @@ translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
 
 ジョブは、フォームが別のイメージを指定しない限り、 `RTE_IMAGE` が指定するイメージ（既定は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` ）で動きます。イメージは python と ansible-core、そしてプレイブックが使うコレクションとライブラリを備えています。ランナー自身はどちらも持たず、Node.js も Python もない小さなバイナリ一つです。ほかの [公開イメージ](images.html) や、python と ansible-core を含む独自のイメージも使えます。 [独自のイメージのビルド](images.html#build-your-own-rte) のとおりにビルドするか、 [デザイナー](designer.html) でビルドしてください。
 
+ランナーがイメージをプルするのは、ホストにそれがないときだけです。そのため、同じタグで再ビルドしたイメージは再びプルされません。ランナーのホストで `docker pull` するか、新しいタグでビルドしてください。Kubernetes でもノードごとに同じですが、タグ `latest` は例外で、常にプルされます。
+
 ---
 
 ## どのイメージか

@@ -11,7 +11,7 @@ retention:
   lead: "les commandes de sauvegarde, la sauvegarde avant une mise à niveau et la durée de conservation des sauvegardes, des jobs et des entrées d'audit"
 features:
   title: "Fonctionnalités"
-  lead: "le concepteur, MCP, le chat, la validation au lancement, la liste des jobs, les métriques, l'API AWX et la journalisation des requêtes"
+  lead: "le concepteur, MCP, le chat, la validation au lancement, la liste des jobs, les métriques, le traçage, l'API AWX et la journalisation des requêtes"
 configuration:
   title: "Configuration"
   lead: "le seed de configuration, l'endroit où la configuration est conservée, git et ytt"

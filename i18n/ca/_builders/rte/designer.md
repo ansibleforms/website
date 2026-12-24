@@ -81,7 +81,7 @@ Abans de la 7.10.0 la clau era `runner_rte:`, i encara es llegeix: el Dissenyado
 | `python` | El python que executa la imatge, de 3.11 a 3.15; 3.15 si s'omet |
 | `ansible_core` | Una release d'ansible-core (`2.22`) o una versió (`2.22.0`) que funcioni amb aquest python; la més recent que ho faci si s'omet |
 | `ansible_collections` | Les col·leccions, cadascuna amb el seu `name` (namespace.name), una `version` opcional, l'última si s'omet, i un `source` opcional, el servidor Galaxy d'on ve. El que cada col·lecció necessita, el seu `requirements.txt` i `bindep.txt` (o el seu `meta/execution-environment.yml`), s'instal·la amb ella, com fa ansible-builder |
-| `python_packages` | Paquets de python, com a línies d'un `requirements.txt` |
+| `python_packages` | Paquets de python, com a línies d'un `requirements.txt`; es rebutja una línia que comença per `-`, una opció com ara `-r` o `--index-url` |
 | `os_packages` | Paquets de Debian 13 (trixie) |
 | `registry` | `name`: un registre de [Connexions > Registres](../registries.html), que en conté l'adreça, la comprovació TLS i el login; `path`: el camí de la imatge, el seu nom si s'omet; `tag`: `app`, la versió de l'app (`7.9.0`), perquè una recompilació segueixi cada actualització, o una etiqueta pròpia |
 | `sbom` | Puja una llista de materials de programari (SBOM) amb la imatge; activat si s'omet, `false` per no pujar-la |

@@ -44,6 +44,7 @@ El código de estado indica qué ha ido mal:
 | Código | Significado |
 |---|---|
 | `200` | La llamada ha tenido éxito |
+| `201` | El objeto se ha creado: la respuesta de la mayoría de las llamadas que crean uno, como una programación, un trabajo almacenado, un runner o un almacén de secretos. Lanzar un trabajo y crear un usuario, un grupo, una credencial, un repositorio o un token de API responden `200` |
 | `400` | La petición está mal formada, por ejemplo una renovación de token sin token de renovación, o una subida sin archivo |
 | `401` | El token falta, es incorrecto o ha caducado: inicia sesión o renuévalo |
 | `403` | Los roles del usuario no permiten la llamada (incluido aprobar tu propio trabajo, salvo que su aprobación tenga `allowSelf: true` o seas administrador), o la cuenta tiene que hacer algo primero (ver más abajo) |

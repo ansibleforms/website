@@ -81,7 +81,7 @@ Ein Workflow-Formular ohne `approval` hält den Job an einem Genehmigungsknoten 
 
 ## Abbrechen
 
-**Abbrechen** bei einem laufenden Workflow-Job stoppt ihn: Die laufenden Knoten-Jobs werden abgebrochen, es startet nichts mehr, und eine Genehmigung, auf die er wartet, wird storniert. Auch ein Workflow-Job, der auf eine Genehmigung wartet, kann abgebrochen werden. Um einen Workflow anzuhalten statt zu stoppen, [pausieren Sie ihn](../jobs/pausing.html) (ab 7.10.0): Seine laufenden Knoten laufen zu Ende, und nichts weiter startet, bis er fortgesetzt wird.
+**Abbrechen** bei einem laufenden Workflow-Job stoppt ihn: Die laufenden Knoten-Jobs werden abgebrochen, es startet nichts mehr, und eine Genehmigung, auf die er wartet, wird storniert. Ein Workflow-Job, der auf eine Genehmigung wartet, hat keine Schaltfläche **Abbrechen**: Lassen Sie die Genehmigung ablehnen, oder brechen Sie den Job über die [API](../api/jobs.html) ab. Um einen Workflow anzuhalten statt zu stoppen, [pausieren Sie ihn](../jobs/pausing.html) (ab 7.10.0): Seine laufenden Knoten laufen zu Ende, und nichts weiter startet, bis er fortgesetzt wird.
 
 ---
 

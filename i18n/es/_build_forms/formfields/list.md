@@ -14,7 +14,7 @@ Una tabla de filas, cada una editada en un subformulario
 
 ---
 
-Un campo list muestra una tabla de filas, cada una creada y editada en un panel de **subformulario** propio (un patrón de navegación en profundidad). Sustituye al campo `table`, que se eliminó en 7.0.0.
+Un campo list muestra una tabla de filas, cada una creada y editada en un **subformulario** propio, que desde la 7.11.0 se abre en un diálogo. Sustituye al campo `table`, que se eliminó en 7.0.0.
 
 ---
 
@@ -22,7 +22,7 @@ Un campo list muestra una tabla de filas, cada una creada y editada en un panel 
 
 El campo list ofrece las siguientes capacidades:
 
-- Cada fila se edita en un subformulario que ocupa el lugar del formulario mientras está abierto, con acceso a todos los tipos de campo, incluidas las listas anidadas.
+- Cada fila se edita en un subformulario que se abre en un diálogo sobre el formulario, con acceso a todos los tipos de campo, incluidas las listas anidadas.
 - El subformulario es un formulario propio, de tipo `subform`, y se puede **reutilizar en varios campos list** de distintos formularios (p. ej., un único subformulario `Address` compartido por clientes, proveedores, pedidos…).
 - Las propiedades de marcador (`insertMarker`, `updateMarker`, `deleteMarker`) permiten patrones de playbook idempotentes.
 - Con `allowDelete: false`, las filas preexistentes están protegidas; solo se pueden eliminar las filas añadidas en la sesión actual (las que llevan el `insertMarker`).

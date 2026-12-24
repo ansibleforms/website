@@ -36,8 +36,10 @@ translated_from: 82c0140d333e5426a2644fe15d6fb04abe87c11a
 | `secretStores` | 角色的用户可以内联读取的密钥库，按名称（从 7.0.0 起） |
 | `runners` | 角色的作业可以运行在哪些运行器上，按名称（从 7.0.0 起） |
 
+`default` 角色只接受 `name`、`description` 和 `options`，且不能带 `admin` 选项：其中的组、用户或限制会被拒绝。
+
 ---
 
 ## 对凭据、密钥库和运行器的限制
 
-如果用户的所有角色都没有列出 `credentials`，该用户可以使用所有凭据。一旦其某个角色列出了凭据，用户就可以使用列出凭据的任一角色所允许的凭据，而 `admin` 角色从不受限；`__self__` 是 AnsibleForms 自己的数据库。需要角色不允许的凭据的启动会在作业创建之前被拒绝。`secretStores` 和 `runners` 以同样的方式在角色之间合并：`runners` 限制表单的 `runner`，表单未指定时限制默认运行器。
+如果用户的所有角色都没有列出 `credentials`，该用户可以使用所有凭据。一旦其某个角色列出了凭据，用户就可以使用列出凭据的任一角色所允许的凭据，而 `admin` 角色从不受限；`__self__` 是 AnsibleForms 自己的数据库。需要角色不允许的凭据的启动会在作业创建之前被拒绝。当角色列出了 `credentials` 但没有列出 `secretStores` 时，内联读取的密钥也必须以其完整引用匹配 `credentials`，例如 `vault:secret/myapp/.*`。`secretStores` 和 `runners` 以同样的方式在角色之间合并：`runners` 限制表单的 `runner`，表单未指定时限制默认运行器。

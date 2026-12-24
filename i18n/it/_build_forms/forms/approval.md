@@ -158,7 +158,7 @@ Dalla 7.12.0 un utente assente affida le sue approvazioni a un altro utente, un 
 - A un gruppo o un ruolo, può votare qualsiasi membro del gruppo o chi ha il ruolo, verificato al momento del voto.
 - Il suo voto dice quale: `approved by john (ldap/DBAs), for ldap/maria`.
 - Un utente conta una volta nel `required` di una fase, che voti lui o il suo delegato.
-- Il delegato non vota mai per l'utente che ha avviato il job, a meno che non sia impostato `allowSelf`.
+- Il delegato non approva mai per l'utente che ha avviato il job, a meno che non sia impostato `allowSelf`, ma può rifiutarlo per lui.
 - Un delegato non può passare ad altri ciò che gli è stato delegato, e un utente bloccato non delega né è delegato.
 
 ---

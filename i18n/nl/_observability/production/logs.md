@@ -43,6 +43,7 @@ Stel voor een logcollector zoals Loki, ELK of Splunk [`LOG_FORMAT`](../customiza
 | `level` | Het logniveau |
 | `message` | Het bericht |
 | `requestId` | Het verzoek waartoe de regel behoort, als hij werd geschreven tijdens het afhandelen ervan |
+| `traceId` | De [trace](tracing.html) van de job waartoe de regel behoort, op de regels van de start van een getraceerde job (vanaf 7.13.0) |
 | `role` | De rol van het proces, [`AF_ROLE`](scaling.html), of `all` als die niet is ingesteld |
 | `host` | De hostnaam van de machine of container waarin het proces draait |
 
@@ -62,10 +63,10 @@ Syslogservers worden beheerd onder **Instellingen > Verbindingen > Syslog**, zod
 | Ontvangt | Het serverlog, de auditregels, of beide (de standaard voor een nieuwe server) |
 | Niveau | Het laagste niveau van het serverlog dat hij krijgt, standaard `info`; auditregels worden altijd verstuurd |
 | Formaat | `BSD` (RFC 3164, de standaard) of `RFC 5424` |
-| Applicatienaam | De naam die de regels dragen, standaard `AnsibleForms` |
-| Bron | De hostnaam die de regels dragen, standaard `localhost` |
+| App-naam | De naam die de regels dragen, standaard `AnsibleForms` |
+| Bronhost | De hostnaam die de regels dragen, standaard `localhost` |
 
-Een wijziging geldt op elke node zonder herstart, en de pagina van de server heeft een knop **Test versturen** die er een testbericht naartoe stuurt. Een server die onbereikbaar is, stopt nooit de applicatie: de fout wordt naar de console geschreven.
+Een wijziging geldt op elke node zonder herstart, en de pagina van de server heeft een knop **Testbericht verzenden** die er een testbericht naartoe stuurt. Een server die onbereikbaar is, stopt nooit de applicatie: de fout wordt naar de console geschreven.
 
 Vanaf 7.3.0 vereisen de syslogservers de volledige instellingenrechten, de rolinstelling [`showSettings`](../repositories/role-options.html): toegang tot alleen de verbindingsinstellingen is niet genoeg, omdat een syslogserver het serverlog en de auditregels ontvangt.
 

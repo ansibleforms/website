@@ -52,7 +52,7 @@ Een versie wordt gevonden op haar nummer, dus wijzig nooit het nummer van een ve
 | Veld | Betekenis |
 |---|---|
 | `version` | Het nummer, vanaf 1. Verplicht |
-| `title`, `text`, `checkbox_label` | Wat het dialoogvenster toont |
+| `title`, `text`, `checkbox_label` | Wat het dialoogvenster toont: een titel en een label van hooguit 200 tekens, een tekst van hooguit 20000 |
 | `enabled` | Of gebruikers deze versie accepteren; hoogstens één versie |
 | `ask_again` | Met een gewijzigde titel, tekst of label vraagt `true` iedereen die haar accepteerde opnieuw |
 

@@ -50,6 +50,7 @@ Od wersji 7.3.0 poświadczenie, od którego zależy połączenie lub logowanie, 
 | Typy połączeń: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` i `cyberark` | Runner lub magazyn sekretów bierze z niego swój adres i sekret |
 | Typy logowania: `oidc`, `entraid` i `ldap` | Dostawca SSO lub katalog LDAP loguje nim użytkowników |
 | `registry`, od 7.9.0 | [Rejestr](registries.html) wysyła je pod swój adres: kto je wskaże, wybiera, dokąd trafia logowanie |
+| `tracing`, od 7.13.0 | [Kolektor śladów](production/tracing.html) dostaje je pod swoim adresem, tak jak rejestr |
 | `signing_key`, od 7.9.0 | Builder podpisuje nim obrazy środowisk wykonawczych, w imieniu zespołu |
 | Każde poświadczenie wskazane przez runner | Runner loguje się nim, a zmiana samego runnera też wymaga admina |
 | Poświadczenie PVWA [magazynu CyberArk](secret-stores/cyberark.html#writing-credentials), od wersji 7.6.0 | Przechodzi przez nie każdy zapis do tego magazynu |

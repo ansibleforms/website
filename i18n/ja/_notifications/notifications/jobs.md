@@ -54,7 +54,9 @@ notifications:
 - `success`、 `failed`、 `aborted`：ジョブの結果。
 - `warning`：終わったものの [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ。
 - `changed`（7.12.0 から）：success、warning、failed で終わり、ホスト上で何かを変更したジョブ。メッセージには変更したホストが示されます。
-- `any`：すべての終了。
+- `any`：これらの終了すべて。
+
+却下されたジョブは、ここでは終了ではなく、下のイベント `reject` です。承認がタイムアウトした場合は `timeout` です。 `abandoned` のジョブでは何も送られません。
 
 `onEvent` は、途中でジョブに何かが起きたときに働きます。
 
@@ -62,6 +64,8 @@ notifications:
 - `approve` と `reject`：承認が決まったとき。 `timeout`：承認のタイムアウトで決まったとき。
 - `delete`：ジョブが削除されたとき。
 - `any`：これらすべて。
+
+複数の [ステージ](../forms/approval.html#approvers-and-stages) を持つ承認は、最後のステージが承認されたときに `approve` を一度だけ送ります。マルチステップフォームのステップには、独自の `notifications` を設定できます。それが送るのはステップの `launch` と終わり方で、ステップの承認のイベントはフォームの `notifications` に従います。
 
 承認のすべての決定と失敗を知りたいフォームは、両方を組み合わせます。
 

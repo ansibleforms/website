@@ -52,7 +52,7 @@ Wersję rozpoznaje się po numerze, więc nigdy nie zmieniaj numeru wersji, któ
 | Pole | Znaczenie |
 |---|---|
 | `version` | Jej numer, od 1. Wymagane |
-| `title`, `text`, `checkbox_label` | Co pokazuje okno dialogowe |
+| `title`, `text`, `checkbox_label` | Co pokazuje okno dialogowe: tytuł i etykieta mają najwyżej 200 znaków, tekst najwyżej 20000 |
 | `enabled` | Czy użytkownicy akceptują tę wersję; najwyżej jedna wersja |
 | `ask_again` | Przy zmienionym tytule, tekście lub etykiecie `true` pyta ponownie każdego, kto ją zaakceptował |
 

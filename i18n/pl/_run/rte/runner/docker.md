@@ -43,7 +43,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-Wolumen na `/app/dist/persistent` przechowuje jego spool i pamięć podręczną plików: zachowaj go, aby zrestartowany runner czytał dalej od miejsca, w którym przerwał. Zachowaj też nazwę hosta: runner odnajduje po niej kontenery swoich zadań, więc nowy kontener o innej nazwie porzuca działające zadania, a one kończą się jako abandoned. Nic nie musi łączyć się z runnerem wychodzącym: nie publikuj żadnego portu.
+Wolumen na `/app/dist/persistent` przechowuje jego spool i pamięć podręczną plików: zachowaj go, aby zrestartowany runner czytał dalej od miejsca, w którym przerwał. Zachowaj też nazwę hosta: runner odnajduje po niej kontenery swoich zadań, więc nowy kontener o innej nazwie porzuca działające zadania, a one kończą się jako abandoned lub, przy [punktach kontrolnych](../../jobs/pausing.html#resuming-after-a-runner-restart), wstrzymane. Nic nie musi łączyć się z runnerem wychodzącym: nie publikuj żadnego portu.
+
+Kontenery zadań działają w domyślnej sieci silnika, nie we własnej sieci runnera: playbook nie dosięgnie innych usług projektu Compose po ich nazwach.
 
 ---
 

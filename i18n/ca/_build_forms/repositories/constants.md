@@ -63,9 +63,9 @@ Tots els formularis tenen totes les constants, nomenades com es nomena un camp, 
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Un marcador entra dins d'una constant com entra dins d'un camp d'expressió: `$(VCENTER)` dona el mapa sencer, `$(VCENTER.fqdn)` un dels seus valors, `$(DATACENTERS[0])` el primer d'una llista. Un valor dels `varsFiles` del formulari es nomena de la mateixa manera, així que mantén-ne els noms diferents dels de les constants.
+Un marcador entra dins d'una constant com entra dins d'un camp d'expressió: `$(VCENTER)` dona el mapa sencer (com a expressió sencera, només amb `runLocal: true`), `$(VCENTER.fqdn)` un dels seus valors, `$(DATACENTERS[0])` el primer d'una llista. Un valor dels `varsFiles` del formulari es nomena de la mateixa manera, així que mantén-ne els noms diferents dels de les constants.
 
-Una constant no és una extravar per si mateixa: el playbook rep els camps del formulari, no les seves constants. Per passar-ne una, dona-la a un camp, com fa més amunt el camp `local_out` `vcenter` (vegeu [Expressions locals](../expressions/local.html)). Un nou llançament i una tasca desada no conserven mai una constant, i llegeixen la del moment.
+Una constant no és una extravar per si mateixa: el playbook rep els camps del formulari, no les seves constants. Per passar-ne una, dona-la a un camp, com fa més amunt el camp `local_out` `vcenter` (vegeu [Expressions locals](../expressions/local.html)). Una tasca desada no conserva mai una constant, i llegeix la del moment. També ho fa un nou llançament amb canvis, o amb la validació del llançament `enforce`; qualsevol altre nou llançament [tal com es va executar](../launch-validation/relaunching.html#two-kinds-of-relaunch) torna a enviar els valors de la primera execució.
 
 ---
 
@@ -75,7 +75,7 @@ La secció **Constants** del Dissenyador edita les constants, amb l'[opció de r
 
 | Pestanya | Què mostra |
 |---|---|
-| **Visual** | Les constants com un esquema: **Afegeix una constant**, **Afegeix una subclau**, una clau posada sota la clau de dalt o treta de sota la seva clau |
+| **Visual** | Les constants com un esquema: **Afegeix una constant**, una clau moguda amunt o avall, posada sota la clau de dalt o treta de sota la seva clau. **Afegeix una subclau** és a **Edita les constants** de la barra d'eines |
 | **YAML** | El fitxer tal com és, amb els comentaris conservats, i només la clau superior `controller_constants:` |
 | **Previsualització** | Cada constant amb la seva referència, `$(NAME)`, per copiar-la, i els formularis que la fan servir |
 

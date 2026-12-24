@@ -78,8 +78,13 @@ Ein Repository, das für einen Typ verwendet wird, wird in beide Richtungen mit 
 
 | Richtung | Was passiert |
 |---|---|
-| Von Git zur App | Nach jedem Pull, Clone oder Reset des Repositorys und beim Start des Servers werden seine Dateien eingelesen: Ein neuer Name legt ein Objekt an, ein geänderter Eintrag ändert es, ein entfernter Eintrag entfernt es |
+| Von Git zur App | Nach jedem Pull, Clone oder Reset des Repositorys und beim Start des Servers werden seine Dateien eingelesen: Ein neuer Name legt ein Objekt an, ein geänderter Eintrag ändert es, ein entfernter Eintrag entfernt es. Nach einem Reset bleibt ein Objekt ohne Eintrag stattdessen in der App, nicht mehr mit dem Repository verknüpft |
 | Von der App zu Git | Ein Speichern in der App schreibt in die Datei des Eintrags zurück: nur die geänderten Felder, wobei Kommentare, andere Schlüssel und andere Einträge der Datei erhalten bleiben. Ein neues Objekt kommt ans Ende der ersten Datei mit dem Schlüssel des Typs, sonst in eine neu angelegte, nach dem Typ benannte Datei im Stammverzeichnis (`credentials.yaml`, `delegations.yaml`); ein Löschen entfernt seinen Eintrag. Es wartet auf den **Push** des Repositorys |
+
+Für das, was ein Eintrag weglässt oder absichtlich entfernt, gelten zwei Regeln, abgesehen von den Rollen, Kategorien und Ausführungsumgebungen:
+
+- **Ein entfernter Schlüssel** in einem Eintrag einer Liste fällt auf den Wert zurück, den ein neues Objekt erhält; nur ein Geheimnis bleibt erhalten. Bei einem Typ, der eine einzige Map ist, etwa `controller_defaults:`, bleibt das, was die Datei weglässt, wie es in der App ist.
+- **`state: absent`** in einem Eintrag einer Liste entfernt sein Objekt, wie das Entfernen des Eintrags, auch nach einem Reset. Der Config-Seed nimmt es nicht an.
 
 Einige Einträge werden nicht einfach angewendet, und die Pull-Ausgabe sagt es:
 

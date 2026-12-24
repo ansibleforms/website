@@ -33,7 +33,7 @@ Het menu Instellingen: het systeem, het uiterlijk, toegang en verbindingen, en d
 |---|---|
 | `showAppearanceSettings` | De pagina's onder **Uiterlijk** |
 | `showAccessSettings` | De pagina's onder **Toegang**, behalve **LDAP** en **SSO**, vanaf 7.13.0; alleen wat niet meer rechten heeft dan de gebruiker zelf kan worden gewijzigd |
-| `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog**; repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
+| `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog** en **Tracing**; repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
 
 Zie [Rollen](../repositories/role-options.html) voor de rolinstellingen.
 
@@ -47,11 +47,13 @@ Vanaf 7.3.0 delen de lijsten en recordpagina's van de instellingen één indelin
 |---|---|
 | Zoekvak | Als eerste in die rij op elke instellingenpagina en recordpagina. Een woord beperkt alle tabbladen tegelijk: de overeenkomende velden, rijen of regels verschijnen onder de naam van hun tabblad |
 | Paginagrootte | Een tabel toont zoveel rijen als op het scherm passen, tot er een paginagrootte wordt gekozen: 10, 20, 50 of 100 |
-| Kolommen | Elke kolom met een naam is sorteerbaar, en een lege cel toont `–` |
+| Kolommen | Elke kolom met een naam is sorteerbaar, en een lege cel toont `–`. Vanaf 7.1.0 sleep je de lijn rechts van de kop van een kolom om haar breedte te wijzigen; een dubbelklik geeft haar eigen breedte terug |
+| Knop **Kolommen** | Toont of verbergt kolommen. **Sla preset op** bewaart de keuze onder een naam, in deze browser |
+| **Exporteer CSV** | Slaat de aangevinkte rijen op, of elke rij die de zoekopdracht overlaat als er geen is aangevinkt, met al hun kolommen |
 | Selectievakjes | Rijen hebben ze alleen waar er iets te doen valt met de aangevinkte rijen, en het rijmenu (⋮) biedt dezelfde actie |
 | Rijmenu | Korte labels, zoals **Bewerken** en **Verwijderen**. Een lijst met een kolom **Ingeschakeld** heeft die als eerste, en biedt in elk rijmenu **Inschakelen** of **Uitschakelen**, al naar gelang wat van toepassing is |
 
-De lijsten met een kolom **Ingeschakeld** zijn de SSO-providers, de LDAP-directory's, de runners, de planningen, de meldingskanalen, de syslogservers, de aankondigingen, de labels en de versies van de disclaimer, en vanaf 7.9.0 de repositories, de registries, de referenties, de secret stores, de databases en de builders.
+De lijsten met een kolom **Ingeschakeld** zijn de SSO-providers, de LDAP-directory's, de runners, de planningen, de meldingskanalen, de syslogservers, de aankondigingen, de labels en de versies van de disclaimer, en vanaf 7.9.0 de repositories, de registries, de referenties, de secret stores, de databases en de builders, en vanaf 7.13.0 de trace-collectors.
 
 ---
 
@@ -61,7 +63,7 @@ De instantie zelf: de instellingen, de gezondheid en de back-ups.
 
 | Pagina | Waarvoor het dient |
 |---|---|
-| **Algemeen** | De omgevingsvariabelen, in tabbladen van Server tot Logboek. Zie [Omgevingsvariabelen](../customization/). |
+| **Algemeen** | De omgevingsvariabelen van de server, in tabbladen van Server tot Logboek, behalve die welke een andere pagina wijzigt (**MCP**, **Chat-assistent**, de [systeemtaken](../jobs/system-tasks.html)) of die alleen de omgeving instelt, zoals `OTEL_*`. Zie [Omgevingsvariabelen](../customization/). |
 | **Back-ups** | Back-ups maken, herstellen en verwijderen van de database en de lokale mappen van de designer. Zie [Back-ups](../production/backups.html). |
 
 ![Instellingen > Algemeen](../assets/screenshots/settings.jpg)

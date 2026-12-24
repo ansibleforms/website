@@ -47,7 +47,7 @@ Des de la 7.3.0 els runners pendents d'aprovació no són a la llista sinó en u
 | Prova la connexió | Comprova que respon i que accepta la seva credencial, vegeu [Prova la connexió](runner-page.html#test-connection) |
 | Activa, Desactiva | L'activa o el desactiva, segons el que no estigui |
 | Canvia les credencials | Obre la pestanya Credencials de la seva pàgina |
-| Suprimeix | L'elimina |
+| Suprimeix | L'elimina. La seva credencial es queda, a **Connexions > Credencials** |
 
 ---
 
@@ -81,6 +81,8 @@ Un runner sortint es manté connectat mentre espera, però no rep cap tasca. El 
 Un runner entrant amb un `RTE_URL` `https://` també envia el seu certificat quan demana unir-se, i el controlador el fixa: a partir d'aleshores el controlador només truca a aquest runner quan presenta el mateix certificat, de manera que un d'autosignat funciona sense CA (vegeu [Entrant](../rte/modes.html#inbound)).
 
 Com a màxim hi pot haver 20 runners esperant aprovació alhora: els altres es rebutgen fins que se n'aprovin o rebutgin alguns. Una sol·licitud que ningú no gestiona en 24 hores l'elimina el worker, juntament amb la seva credencial.
+
+Les connexions rebutjades d'un runner o d'un builder es limiten a [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) per minut des d'una mateixa adreça (120 per defecte): per sobre, el controlador respon `429`.
 
 Un runner amb el nom d'un que el controlador ja coneix, però amb un altre token, es rebutja i no demana unir-se. Dona-li el token d'aquell runner, o suprimeix el runner perquè demani unir-se. Un [token d'unió](#join-tokens) només ajuda mentre aquell runner encara espera aprovació.
 

@@ -150,6 +150,8 @@ Les Formulaires, Catégories et Constantes restaurent une sauvegarde entière d'
 
 Depuis la 7.9.0, **Nouvel inventaire** crée l'inventaire d'abord dans le dossier des inventaires locaux, si bien qu'aucun dépôt n'est nécessaire pour en commencer un. Il demande d'abord le nom de l'inventaire, vérifié pendant la saisie : lettres, chiffres, points, tirets et tirets bas, et aucun inventaire de ce nom pour l'instant. L'inventaire est alors un dossier de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) avec son `inventory.yaml` et son `group_vars/all.yaml`, et un formulaire le nomme avec `inventory:` comme n'importe quel autre.
 
+Dans l'explorateur, deux boutons sur la ligne d'un inventaire, **Nouveau fichier de variables de groupe** et **Nouveau fichier de variables d'hôte**, demandent le nom d'un groupe ou d'un hôte et créent son fichier, `group_vars/<name>.yaml` ou `host_vars/<name>.yaml`. Un inventaire dynamique, un fichier YAML avec un `plugin:`, n'affiche ni groupes ni hôtes : les onglets **Visuel** et **Aperçu** indiquent quel plugin lit ses hôtes quand le playbook s'exécute, et il se modifie dans l'onglet **YAML**.
+
 Son bouton **Pousser**, orange une fois qu'il est enregistré, l'enregistre dans git : chaque dépôt d'inventaires est un inventaire, il va donc toujours dans un nouveau dépôt. Le **Nouveau dépôt** de sa boîte de dialogue ouvre la boîte **Nouveau** des dépôts, nommée d'après l'inventaire et avec l'usage **Inventaires** coché ; une fois le dépôt cloné, l'inventaire y est déplacé et poussé. Cela demande `allowInventoryDesign` et l'accès à **Paramètres > Connexions > Dépôts**.
 
 ---

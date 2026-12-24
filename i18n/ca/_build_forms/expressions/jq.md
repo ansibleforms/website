@@ -34,6 +34,13 @@ fn.fnJq($(settings),'.mapping | keys')
 
 A partir de la 7.3.0, un filtre jq s'executa com a màxim [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 per defecte) abans d'aturar-se, i la seva sortida es limita a 64 MB. Això s'aplica a `fn.fnJq` i a l'expressió jq de les funcions de REST, de fitxer, de credencial i de consulta a base de dades.
 
+Un filtre ha de donar un sol valor: `.[].name` en dona diversos, que tornen com un sol text. Posa'ls dins d'una llista, `[.[].name]`.
+
+Des de la 7.13.0 la imatge executa jq 1.8.2, que canvia algunes funcions:
+
+- **Noves**: `trim`, `ltrim` i `rtrim` treuen els espais del voltant d'un text, `trimstr("x")` treu un text dels dos extrems, i `toboolean` converteix `"true"` o `"false"` en un booleà.
+- **Més estrictes**: `tonumber` rebutja un text amb espais al voltant del número, així que escriu `trim | tonumber`. `ltrimstr` i `rtrimstr` fallen amb un valor que no és un text.
+
 ---
 
 ## Funcions JQ integrades

@@ -37,7 +37,7 @@ Was verschlüsselt wird und mit welchen Schlüsseln:
 | Frage | Antwort |
 |---|---|
 | Werden Daten bei der Übertragung verschlüsselt? | Mit [HTTPS](../security/https.html), bereitgestellt von der Anwendung oder Ihrem Reverse Proxy, und `wss://` zwischen der Anwendung und ihren Runnern. |
-| Werden Daten im Ruhezustand verschlüsselt? | Jedes gespeicherte Secret wird von der Anwendung mit AES-256 verschlüsselt. Jobs und ihre Ausgabe werden so gespeichert, wie sie sind: Verwenden Sie die Verschlüsselung im Ruhezustand der Datenbank selbst. Siehe [Gespeicherte Secrets](measures.html#stored-secrets). |
+| Werden Daten im Ruhezustand verschlüsselt? | Jedes gespeicherte Secret wird von der Anwendung mit AES-256 verschlüsselt, ab 7.13.0 auch die Passwortfelder des Formulars eines Jobs. Der Rest eines Jobs und seine Ausgabe werden so gespeichert, wie sie sind: Verwenden Sie die Verschlüsselung im Ruhezustand der Datenbank selbst. Siehe [Gespeicherte Secrets](measures.html#stored-secrets). |
 | Wer hält die Schlüssel? | Sie: Das [`ENCRYPTION_SECRET`](../security/secrets.html) setzen Sie selbst, es bleibt aus Backups heraus und kann rotiert werden. |
 | Können Secrets in unserem Vault bleiben? | Ja: [HashiCorp Vault und CyberArk](../secret-stores/) werden gelesen, wenn ein Job sie braucht. |
 
@@ -66,7 +66,7 @@ Wie Probleme gefunden, behoben und angekündigt werden:
 | Wurden Schwachstellen gefunden? | Ja. Jede veröffentlichte steht in [Security Advisories](advisories.html), mit der Version, die sie behoben hat. |
 | Wie melden wir eine? | Vertraulich, über GitHub: siehe [Eine Schwachstelle melden](reporting.html). |
 | Wie wird der Code geprüft? | Statische Analyse mit CodeQL und Dependency Review bei jedem Pull Request, automatisierte Tests und Updates durch Dependabot. Siehe [Sichere Entwicklung](development.html). |
-| Welche Versionen erhalten Sicherheitskorrekturen? | 7.x. Siehe [Unterstützte Versionen](development.html#supported-versions). |
+| Welche Versionen erhalten Sicherheitskorrekturen? | Das neueste Release von 7. Siehe [Unterstützte Versionen](development.html#supported-versions). |
 | Wie erfahren wir von einem neuen Advisory? | Beobachten Sie die Security Alerts des Repositorys auf GitHub. Siehe [Über neue Advisories informiert werden](advisories.html#being-told-of-new-advisories). |
 | Wurde ein Penetrationstest durchgeführt? | Es ist kein Bericht eines externen Penetrationstests veröffentlicht. Der Code ist öffentlich, sodass Ihr eigenes Team oder Ihr Tester ihn bewerten kann, und Befunde werden wie oben gemeldet. |
 

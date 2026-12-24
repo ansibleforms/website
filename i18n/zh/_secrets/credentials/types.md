@@ -47,7 +47,7 @@ translated_from: def92a613735b575592179286e45fc6063289f55
 
 数据库凭据的类型可以是 MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB。从 7.5.0 起，它由 [连接 > 数据库](../databases.html) 中的数据库选择，升级到 7.5.0 时会为每个这样的凭据创建一个同名的数据库。
 
-在 API 和 [配置种子](../seed/) 中，类型为 `userpass`、`ssh`、`git`、`api`、`database`、`cyberark`、`smtp`、 `ldap`、`entraid`、`oidc`、`rte`（AnsibleForms）、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault`，以及自 7.9.0 起的 `registry` 和 `signing_key`，以及自 7.13.0 起的 `tracing`。从 6 升级时，每个凭据都会获得类型 `userpass`，数据库凭据则为 `database`：表单会像在 6 中一样使用它。对于工作流节点的 playbook 用于连接的登录，请将其改为 SSH；对于 REST API，请改为 API。
+在 API 和 [配置种子](../seed/) 中，类型为 `userpass`、`ssh`、`git`、`api`、`database`、`cyberark`、`smtp`、 `ldap`、`entraid`、`oidc`、`rte`（AnsibleForms）、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault`，以及自 7.9.0 起的 `registry` 和 `signing_key`，以及自 7.13.0 起的 `tracing`。从 6 升级时，每个凭据都会获得类型 `userpass`，数据库凭据则为 `database`：表单会像在 6 中一样使用它。凭据会保持其创建时的类型：对于工作流节点的 playbook 用于连接的登录，或对于 REST API，请创建类型为 SSH 或 API 的新凭据。
 
 ---
 
@@ -67,7 +67,7 @@ translated_from: def92a613735b575592179286e45fc6063289f55
 
 凭据只保存其选择所需的内容：SSH 凭据绝不会同时保存密码和私钥，另一个会在保存时删除。在 **存储** 步骤中选择 **写入键** 时，只提供带密码的选择，不提供 **私钥**、**无需登录** 和 **证书**。
 
-其他类型只有一种登录方式。用户名和密码凭据或 API 凭据在密码之后有 **添加主机和端口** 开关，参见 [登录的主机和端口](#host-and-port-of-a-login)。对话框将 LDAP 绑定密码称为 **密码**，AnsibleForms 运行器的令牌称为 **令牌**，数据库类型称为 **引擎**。
+其他类型只有一种登录方式。用户名和密码凭据或 API 凭据在密码之后有 **添加主机和端口** 开关，参见 [登录的主机和端口](#host-and-port-of-a-login)。对话框将 LDAP 绑定密码称为 **绑定用户的密码**，AnsibleForms 运行器或追踪收集器的令牌称为 **令牌**，数据库类型称为 **引擎**。
 
 ---
 

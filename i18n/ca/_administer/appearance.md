@@ -105,7 +105,7 @@ Tria un fitxer, mira'n la previsualització a **Icona nova** i després fes clic
 | Camp | Significat |
 |---|---|
 | **Icona** | La icona davant de l'etiqueta, triada d'una llista |
-| **Etiqueta** | El text de l'enllaç |
+| **Etiqueta** | El text de l'enllaç, de 30 caràcters com a màxim |
 | **Adreça** | Un lloc web (`https://…`) o una pàgina de l'aplicació (`/forms/all`) |
 | **Pestanya nova** | Obre l'enllaç en una pestanya nova del navegador |
 
@@ -138,7 +138,7 @@ La capçalera i la pàgina d'inici de sessió mostren les etiquetes activades en
 
 | Camp | Significat |
 |---|---|
-| **Etiqueta** | El text de l'etiqueta, com ara PRODUCTION |
+| **Etiqueta** | El text de l'etiqueta, com ara PRODUCTION, de 40 caràcters com a màxim |
 | **Color** | Blau, verd, ambre, taronja, vermell o gris, com a mostres rodones; vermell al principi |
 
 Una previsualització mostra la capçalera amb totes les etiquetes activades i la nova a mesura que s'escriu. Una etiqueta nova està activada i va després de les altres. La seva pàgina té una pestanya, **Detalls**, amb els mateixos camps, el seu **Ordre** entre les etiquetes (el més baix primer), l'interruptor **Activat** i la previsualització, tots escrits per **Desa**.

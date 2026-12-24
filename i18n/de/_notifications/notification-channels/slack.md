@@ -148,3 +148,5 @@ controller_notifications:
     token_credential: slack-bot
     app_token_credential: slack-app
 ```
+
+Ein Kanal mit Slack-App ruft `https://slack.com/api` auf. Für ein anderes Slack, etwa GovSlack, setzen Sie an ihm `api_url` auf die Adresse seiner Web API: Dafür gibt es in der App kein Feld.

@@ -55,6 +55,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 Met `__repository__` leest een formulier een bestand uit zijn repository zonder de repository of haar map te noemen. Zijn [subformulieren](../forms/subform.html) (lijstrijen, wizardstappen) lezen die van het formulier, en een formulier in geen enkele repository (de lokale formulierenmap) leest `name` en `path` leeg. Een serverexpressie haalt de waarde uit het formulier dat de server heeft geladen, nooit van de browser. Geef geen enkel veld een van de gereserveerde namen `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` of `__ansibleforms__`: het formulier waarschuwt ervoor.
 
+Het formulier waarschuwt ook voor elke andere naam die met `__` begint, behalve de namen hieronder. Een veld met een van deze namen stelt die optie van de job in bij het starten, vóór de eigen eigenschap van het formulier (`__runner__` vóór `runner`):
+
+- **Wat er draait, en waar**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **Hoe het draait**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Referenties**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Een deel van een waarde lezen
@@ -103,6 +109,8 @@ Hoe een waarde in de tekst wordt ingevoegd, hangt af van waar de placeholder sta
 | een expressie, een volledige string tussen aanhalingstekens | `fn.fnLs('$(dir)')` | dezelfde literal, aanhalingstekens inbegrepen, zodat een waarde met een aanhalingsteken erin niet kan ontsnappen |
 | een expressie, binnen een langere string | `'$(dir)/vars'` | de tekst, ge-escaped voor die string |
 | een query, een label, een helptekst | `where city='$(city)'` | de tekst |
+
+Een expressie die alleen uit een placeholder van een heel object bestaat, zoals `$(__user__)` of een constante die een map is, werkt met `runLocal: true`. Op de server mislukt ze met een syntaxisfout, tenzij ze tussen ronde haken staat: `($(__user__))`.
 
 Een veld waarvan nog niet alle placeholders kunnen worden opgelost, wordt niet geëvalueerd; met `ignoreIncomplete: true` wordt een ontbrekende waarde in plaats daarvan als `undefined` ingevoegd.
 

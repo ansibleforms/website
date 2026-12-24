@@ -14,7 +14,7 @@ Un tableau de lignes, chacune modifiée dans un sous-formulaire
 
 ---
 
-Un champ list affiche un tableau de lignes, chacune créée et modifiée dans un volet de **sous-formulaire** dédié (un modèle d'exploration). Il remplace le champ `table`, supprimé dans la 7.0.0.
+Un champ list affiche un tableau de lignes, chacune créée et modifiée dans un **sous-formulaire** à elle, qui s'ouvre dans une boîte de dialogue depuis la 7.11.0. Il remplace le champ `table`, supprimé dans la 7.0.0.
 
 ---
 
@@ -22,7 +22,7 @@ Un champ list affiche un tableau de lignes, chacune créée et modifiée dans un
 
 Le champ list offre les possibilités suivantes :
 
-- Chaque ligne est modifiée dans un sous-formulaire qui prend la place du formulaire tant qu'il est ouvert, et qui donne accès à tous les types de champ, y compris les listes imbriquées.
+- Chaque ligne est modifiée dans un sous-formulaire qui s'ouvre dans une boîte de dialogue par-dessus le formulaire, et qui donne accès à tous les types de champ, y compris les listes imbriquées.
 - Le sous-formulaire est un formulaire à part entière, de type `subform`, et peut être **réutilisé par plusieurs champs list** dans différents formulaires (par ex. un seul sous-formulaire `Address` partagé par les clients, les fournisseurs, les commandes…).
 - Les propriétés de marqueur (`insertMarker`, `updateMarker`, `deleteMarker`) permettent des modèles de playbook idempotents.
 - Avec `allowDelete: false`, les lignes préexistantes sont protégées ; seules les lignes ajoutées pendant la session en cours (qui portent l'`insertMarker`) peuvent être supprimées.

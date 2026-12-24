@@ -9,7 +9,7 @@ translated_from: 1a5f621c057550df8e1647ae7eda30b40748d0e1
 # Funcions
 {: .no_toc }
 
-El dissenyador, MCP, el xat, la validació del llançament, la llista de tasques, les mètriques, l'API d'AWX i el registre de consultes
+El dissenyador, MCP, el xat, la validació del llançament, la llista de tasques, les mètriques, les traces, l'API d'AWX i el registre de consultes
 {: .fs-6 .fw-300 }
 
 1. TOC

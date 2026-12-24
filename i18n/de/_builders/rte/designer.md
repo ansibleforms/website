@@ -81,7 +81,7 @@ Vor 7.10.0 hieß der Schlüssel `runner_rte:`, und er wird weiter gelesen: Der D
 | `python` | Das python des Images, von 3.11 bis 3.15; 3.15, wenn er fehlt |
 | `ansible_core` | Ein ansible-core-Release (`2.22`) oder eine Version (`2.22.0`), die auf diesem python läuft; das neueste passende, wenn er fehlt |
 | `ansible_collections` | Die Collections, jede mit ihrem `name` (namespace.name), einer optionalen `version`, der neuesten, wenn sie fehlt, und einer optionalen `source`, dem Galaxy-Server, von dem sie kommt. Was jede Collection selbst braucht, ihre `requirements.txt` und `bindep.txt` (oder ihre `meta/execution-environment.yml`), wird mit ihr installiert, wie ansible-builder es tut |
-| `python_packages` | Python-Pakete, als Zeilen einer `requirements.txt` |
+| `python_packages` | Python-Pakete, als Zeilen einer `requirements.txt`; eine Zeile, die mit `-` beginnt, eine Option wie `-r` oder `--index-url`, wird abgelehnt |
 | `os_packages` | Pakete von Debian 13 (trixie) |
 | `registry` | `name`: eine Registry unter [Verbindungen > Registries](../registries.html) mit ihrer Adresse, ihrer TLS-Prüfung und ihrem Login; `path`: der Pfad des Images darin, sein Name, wenn er fehlt; `tag`: `app`, das Release der App (`7.9.0`), damit ein neuer Build jedem Upgrade folgt, oder ein eigener Tag |
 | `sbom` | Pusht eine Software-Stückliste (SBOM) mit dem Image; an, wenn der Schlüssel fehlt, `false` für keine |

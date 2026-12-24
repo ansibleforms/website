@@ -23,7 +23,7 @@ El controlador es un servidor Node.js que sirve la aplicación web y una API RES
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Arquitectura de AnsibleForms</title>
-<desc id="afd-desc">El navegador y un cliente MCP opcional se comunican con el controlador. El controlador guarda sus datos en MySQL y en la carpeta persistente, y se conecta a fuentes de datos, almacenes de secretos, repositorios git, proveedores de inicio de sesión, canales de notificación, servidores syslog y un proveedor de modelos opcional. Entrega cada trabajo a un runner: un playbook a uno de uno o varios runners de AnsibleForms, cada uno a través de un WebSocket, que ejecutan ansible-playbook en un contenedor por trabajo y devuelven la salida, el contenedor a partir de la imagen de un entorno de ejecución, y una plantilla o un job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un builder de AnsibleForms opcional, que recibe sus compilaciones del controlador, construye las imágenes de los entornos de ejecución.</desc>
+<desc id="afd-desc">El navegador y un cliente MCP opcional se comunican con el controlador. El controlador guarda sus datos en MySQL y en la carpeta persistente, y se conecta a fuentes de datos, almacenes de secretos, repositorios git, proveedores de inicio de sesión, canales de notificación, servidores syslog, colectores de trazas y un proveedor de modelos opcional. Entrega cada trabajo a un runner: un playbook a uno de uno o varios runners de AnsibleForms, cada uno a través de un WebSocket, que ejecutan ansible-playbook en un contenedor por trabajo y devuelven la salida, el contenedor a partir de la imagen de un entorno de ejecución, y una plantilla o un job a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins. Un builder de AnsibleForms opcional, que recibe sus compilaciones del controlador, construye las imágenes de los entornos de ejecución.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ El controlador es un servidor Node.js que sirve la aplicación web y una API RES
 <text class="afd-t" x="655" y="217" text-anchor="middle">Notificaciones</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">correo, Slack, Teams, etc.</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Servidores syslog</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">el log, la auditoría</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, colectores OTel</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">log, auditoría, trazas</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Proveedor de modelos</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">opcional, asistente de chat</text>
@@ -155,6 +155,7 @@ Cada componente del diagrama tiene su propio papel:
 | **Proveedores de inicio de sesión** | Inician la sesión de los usuarios: [LDAP, Entra ID y OIDC](authentication/), además de los usuarios locales |
 | **Canales de notificación** | Llevan las [notificaciones](notifications/jobs.html) y las solicitudes de aprobación: [correo, Slack, Microsoft Teams, Telegram o un webhook](notification-channels.html) |
 | **Servidores syslog** | Reciben el log y el registro de auditoría a medida que se escriben, consulta [Syslog](production/logs.html#syslog) |
+| **Colectores de trazas** | Opcionales, desde la 7.13.0: reciben una traza de OpenTelemetry de cada trabajo, consulta [Trazas](production/tracing.html) |
 | **Cliente MCP, chat** | Opcionales, ambos desactivados por defecto: el [servidor MCP](mcp/) y el [asistente de chat](chat/), que necesita un proveedor de modelos |
 
 Por defecto, un contenedor ejecuta el controlador, con la aplicación web y el trabajo en segundo plano, junto a un runner de AnsibleForms. Para varios nodos de la aplicación detrás de un balanceador de carga y un worker que ejecuta el trabajo en segundo plano, consulta [Escalado](production/scaling.html), y para más runners, [Varios runners](rte/several.html).
@@ -184,7 +185,7 @@ Un lanzamiento pasa por los mismos pasos tanto si viene del navegador como de la
 5. **Aprobación** : un formulario con un punto de [`approval`](forms/approval.html) espera hasta que un aprobador acepta el trabajo
 6. **Credenciales** : para un playbook, el controlador (nunca el runner) lee las credenciales del formulario de la base de datos o de un [almacén de secretos](secret-stores/)
 7. **Ejecución** : el trabajo va a su runner, el que el formulario nombra con `runner:` o el predeterminado de su tipo. Para un playbook, el controlador envía el trabajo a su runner de AnsibleForms por el WebSocket del runner, con sus credenciales selladas para él, y el runner ejecuta `ansible-playbook` en un contenedor nuevo (consulta [Cómo se ejecuta un trabajo](run/)), y AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins ejecuta una plantilla o un job. Un [workflow](workflows/) ejecuta sus nodos, cada uno como un trabajo propio en su propio runner
-8. **Seguimiento** : el controlador guarda la salida en la base de datos a medida que llega, enviada por el runner a través de su socket en el caso de un playbook, o leída de los demás runners. La página del formulario vuelve a leer el trabajo cada dos segundos, y la página Trabajos lo sigue en directo a medida que el controlador anuncia cada cambio
+8. **Seguimiento** : el controlador guarda la salida en la base de datos a medida que llega, enviada por el runner a través de su socket en el caso de un playbook, o leída de los demás runners. Desde la 7.12.0, con [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) activado (está desactivado por defecto), AWX, AAP y Ascender envían cada cambio por su websocket en lugar de que se les consulte periódicamente. La página del formulario vuelve a leer el trabajo cada dos segundos, y la página Trabajos lo sigue en directo a medida que el controlador anuncia cada cambio
 9. **Fin** : el trabajo recibe su estado final, y sus [`notifications`](notifications/jobs.html) se envían por correo y a sus [canales de notificación](notification-channels.html) cuando el formulario las pide
 
 ---
@@ -221,7 +222,7 @@ Es la base de datos MySQL `AnsibleForms`, creada en el primer arranque salvo que
 | **Programaciones** | Las [programaciones](jobs/schedules.html), con su última ejecución y su estado | Sí, sin la última ejecución ni el estado |
 | **Usuarios y grupos** | Los [usuarios y grupos](users-and-groups.html) locales, con el hash de sus contraseñas, y los usuarios LDAP y SSO tal como se vieron por última vez | Sí, sin sus contraseñas; de un usuario LDAP o SSO, solo la descripción y el bloqueo del inicio de sesión |
 | **Credenciales** | Las [credenciales](credentials.html), con sus secretos cifrados con [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Sí, sin sus secretos |
-| **Conexiones** | Los runners, almacenes de secretos, bases de datos, registros, repositorios, canales de notificación y servidores syslog | Sí, sin sus secretos |
+| **Conexiones** | Los runners, almacenes de secretos, bases de datos, registros, repositorios, canales de notificación, servidores syslog y colectores de trazas | Sí, sin sus secretos |
 | **Inicios de sesión** | Los ajustes de [LDAP y SSO](authentication/) | Sí, sin sus secretos |
 | **Apariencia** | Los ajustes de [apariencia](appearance.html), las etiquetas y los anuncios | Sí |
 | **Aviso legal** | Las versiones del [aviso legal](disclaimer.html), y quién las aceptó | Sí, las versiones |

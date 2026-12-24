@@ -107,6 +107,21 @@ Les propietats disponibles per a un camp `datetime`, agrupades per finalitat:
 
 ---
 
+## Què envia
+
+La forma de l'extravar depèn del `dateType` del camp:
+
+| `dateType` | L'extravar |
+|---|---|
+| `datetime` (per defecte) | Un text, `2026-03-09T13:01:00`, sense zona horària |
+| `date` | Un text, `2026-03-09` |
+| `year` | Un text, `2026` |
+| `month` | Un objecte, `{ month: 3, year: 2026 }`, en què gener és 1 |
+| `time` | Un objecte, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Una llista de dues marques de temps, el primer i l'últim dia de la setmana |
+
+---
+
 ## Exemples
 
 Exemples de camps `datetime`, en YAML:

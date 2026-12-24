@@ -288,6 +288,19 @@ ingress:
     enabled: true
 ```
 
+Con ingress-nginx possono servire altre due annotazioni. Rifiuta una richiesta oltre 1 MB, e quindi il caricamento di un file più grande, a meno che `proxy-body-size` non consenta di più. Il chart imposta anche `rewrite-target: /`, che non funziona con un sottopercorso: con `ingress.path` e [`BASE_URL`](../customization/server.html#env_BASE_URL) impostati su uno, come `/ansibleforms`, rimuovilo con `null`:
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+Con l'ingress e un servizio `ClusterIP`, il chart imposta [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, per l'unico ingress controller davanti. Con un altro proxy prima di esso, imposta il tuo valore in `applications.server.env`.
+
 Il [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) del chart tratta il TLS dietro un ingress, compresa l'impostazione del backend necessaria per l'HTTPS sul server.
 
 </div>
@@ -411,6 +424,9 @@ Il [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansible
 
 * **Il tuo database** : imposta `mysql.enabled: false` e fai puntare AnsibleForms a un server MySQL esistente
 * **Moduli da ConfigMap** : fornisci i file dei moduli e `custom.js` tramite ConfigMap. `forms.configMap`, per `config.yaml`, è deprecato dalla 7.11.0 e rimosso nella 8.0: tieni i ruoli, le categorie e le costanti in un repository
+* **Pagine delle impostazioni in sola lettura** : il chart imposta [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, quindi le variabili d'ambiente si modificano nei values, in `applications.server.env`
+* **Network policy** : `networkPolicy.enabled` permette solo al server di raggiungere il MySQL del chart, e `networkPolicy.server` limita chi raggiunge il server. Entrambe sono disattivate per impostazione predefinita, e richiedono un plugin di rete che le applichi
+* **Riavvii a una modifica** : `rollOnChange.enabled`, attivo per impostazione predefinita, riavvia i pod quando un aggiornamento cambia il Secret del chart o il `my.cnf` di MySQL; `rollOnChange.external` fa lo stesso per un Secret o dei ConfigMap dei moduli tuoi
 * **HTTPS dietro un ingress**, risorse, posizionamento sui nodi e registry privati
 * **Il runner accanto all'app** : il suo token, un tuo ambiente di esecuzione, o nessuno
 

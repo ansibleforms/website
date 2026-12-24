@@ -81,7 +81,7 @@ Un modulo workflow senza `approval` trattiene comunque il job su un nodo di appr
 
 ## Interruzione
 
-**Interrompi** su un job di workflow in esecuzione lo ferma: i job dei nodi in esecuzione vengono interrotti, non parte più nulla, e un'approvazione in attesa viene annullata. Si può interrompere anche un job di workflow in attesa di un'approvazione. Per trattenere un workflow invece di fermarlo, [mettilo in pausa](../jobs/pausing.html) (dalla 7.10.0): i suoi nodi in esecuzione terminano, e non parte più nulla finché non viene ripreso.
+**Interrompi** su un job di workflow in esecuzione lo ferma: i job dei nodi in esecuzione vengono interrotti, non parte più nulla, e un'approvazione in attesa viene annullata. Un job di workflow in attesa di un'approvazione non ha un pulsante **Interrompi**: fai rifiutare l'approvazione, o interrompi il job tramite l'[API](../api/jobs.html). Per trattenere un workflow invece di fermarlo, [mettilo in pausa](../jobs/pausing.html) (dalla 7.10.0): i suoi nodi in esecuzione terminano, e non parte più nulla finché non viene ripreso.
 
 ---
 

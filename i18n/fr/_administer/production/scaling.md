@@ -94,11 +94,11 @@ Le dépôt docker contient un point de départ complet dans [scale](https://gith
 
 | Service | Image | Rôle |
 |---|---|---|
-| `db` | `mariadb:11` | La base de données, avec un utilisateur qui n'a de droits que sur le schéma `AnsibleForms` |
+| `db` | `mariadb`, 12.3 LTS depuis la 7.13.0 | La base de données, avec un utilisateur qui n'a de droits que sur le schéma `AnsibleForms` |
 | `controller1`, `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`, derrière le répartiteur de charge |
 | `worker1`, `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker` : le second attend et prend le relais |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Le [runner Node](../rte/run.html), `RTE_MODE=inbound` et `RTE_FILES=local` : le contrôleur le contacte |
-| `lb` | `nginx:stable` | Termine HTTPS sur le port 8443 et répartit les navigateurs sur les nœuds du contrôleur avec `ip_hash` |
+| `lb` | `nginx` | Termine HTTPS sur le port 8443 et répartit les navigateurs sur les nœuds du contrôleur avec `ip_hash` |
 
 Le runner `rte` et l'identifiant avec lequel il se connecte (son adresse `http://rte:8000` et `RTE_TOKEN`) sont déclarés dans le [seed de configuration](../seed/) `seed.yaml`, que le worker applique à chaque démarrage ; le runner ne définit aucun `RTE_URL` et n'est pas publié sur l'hôte.
 
@@ -110,5 +110,9 @@ Placez le certificat du répartiteur de charge et sa clé privée dans un dossie
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+L'exemple ne définit pas [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY) : ajoutez `TRUST_PROXY=1` à `.env`, sinon chaque client a l'adresse du répartiteur de charge dans le journal d'audit et pour les limites de connexion.
+
+Avant de passer une base de données existante à une version plus récente de MariaDB, [sauvegardez-la](backups.html) : MariaDB met ses fichiers à niveau au démarrage, et l'ancienne version ne peut plus démarrer dessus ensuite.
 
 Le service `rte` de l'exemple est encore le runner Node, obsolète. Pour utiliser à la place le runner AnsibleForms, donnez-lui l'image `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` et le socket du moteur de conteneurs, comme le montre [Docker et Podman](../rte/runner/docker.html#docker-compose).

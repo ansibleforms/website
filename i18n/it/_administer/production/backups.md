@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-Il dump si fa con `--no-tablespaces`, quindi il diritto `PROCESS` a livello di server non serve, e salta le tabelle che descrivono i processi in esecuzione (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). Il ripristino lo riapplica con lo stesso utente. La pagina **Stato** mostra un avviso nel suo controllo **Utente del database** quando l'utente ha diritti su ogni database, come li ha `root`.
+Il dump si fa con `--no-tablespaces`, quindi il diritto `PROCESS` a livello di server non serve, e salta le tabelle che descrivono i processi in esecuzione (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). Il ripristino lo riapplica con lo stesso utente. La pagina **Stato** mostra un avviso nel suo controllo **Utente del database** quando l'utente ha diritti su ogni database, come li ha `root`.
 
 ---
 

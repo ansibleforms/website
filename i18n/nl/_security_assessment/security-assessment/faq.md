@@ -37,7 +37,7 @@ Wat er versleuteld is, en met welke sleutels:
 | Vraag | Antwoord |
 |---|---|
 | Zijn gegevens versleuteld tijdens transport? | Met [HTTPS](../security/https.html), aangeboden door de applicatie of door je reverse proxy, en `wss://` tussen de applicatie en haar runners. |
-| Zijn gegevens versleuteld in rust? | Elk opgeslagen geheim wordt door de applicatie versleuteld met AES-256. Jobs en hun uitvoer worden opgeslagen zoals ze zijn: gebruik de eigen versleuteling in rust van de database. Zie [Opgeslagen geheimen](measures.html#stored-secrets). |
+| Zijn gegevens versleuteld in rust? | Elk opgeslagen geheim wordt door de applicatie versleuteld met AES-256, en vanaf 7.13.0 ook de wachtwoordvelden van het formulier van een job. De rest van een job en de uitvoer ervan worden opgeslagen zoals ze zijn: gebruik de eigen versleuteling in rust van de database. Zie [Opgeslagen geheimen](measures.html#stored-secrets). |
 | Wie beheert de sleutels? | Jij: het [`ENCRYPTION_SECRET`](../security/secrets.html) stel je zelf in, het blijft buiten back-ups en kan worden geroteerd. |
 | Kunnen geheimen in onze eigen vault blijven? | Ja: [HashiCorp Vault en CyberArk](../secret-stores/) worden gelezen wanneer een job ze nodig heeft. |
 
@@ -66,7 +66,7 @@ Hoe problemen worden gevonden, opgelost en aangekondigd:
 | Zijn er kwetsbaarheden gevonden? | Ja. Elke gepubliceerde staat in [Beveiligingsadvisories](advisories.html), met de versie waarin die is opgelost. |
 | Hoe melden we er een? | Vertrouwelijk, via GitHub: zie [Een kwetsbaarheid melden](reporting.html). |
 | Hoe wordt de code gecontroleerd? | Statische analyse met CodeQL en dependency review op elke pull request, geautomatiseerde tests en updates via Dependabot. Zie [Veilige ontwikkeling](development.html). |
-| Welke versies krijgen beveiligingsoplossingen? | 7.x. Zie [Ondersteunde versies](development.html#supported-versions). |
+| Welke versies krijgen beveiligingsoplossingen? | De nieuwste release van 7. Zie [Ondersteunde versies](development.html#supported-versions). |
 | Hoe horen we van een nieuwe advisory? | Volg de beveiligingsmeldingen van de repository op GitHub. Zie [Op de hoogte blijven van nieuwe advisories](advisories.html#being-told-of-new-advisories). |
 | Is er een penetratietest uitgevoerd? | Er is geen rapport van een penetratietest door derden gepubliceerd. De code is openbaar, dus je eigen team of tester kan die beoordelen, en bevindingen worden gemeld zoals hierboven. |
 

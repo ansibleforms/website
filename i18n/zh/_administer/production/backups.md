@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-导出使用 `--no-tablespaces`，因此不需要服务器级别的 `PROCESS` 权限，并且会跳过描述正在运行进程的表（`nodes`、`cache_epochs`、`designer_lock`、`runner_leases`）。恢复时以同一用户身份重放。当该用户对所有数据库都有权限（如 `root`）时，**状态** 页面会在其 **数据库用户** 检查项上显示警告。
+导出使用 `--no-tablespaces`，因此不需要服务器级别的 `PROCESS` 权限，并且会跳过描述正在运行进程的表（`nodes`、`cache_epochs`、`designer_lock`、`runner_leases`、`runner_checks`）。恢复时以同一用户身份重放。当该用户对所有数据库都有权限（如 `root`）时，**状态** 页面会在其 **数据库用户** 检查项上显示警告。
 
 ---
 

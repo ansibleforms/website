@@ -29,8 +29,8 @@ Krok **Logowanie** zawiera każde pole typu, łącznie z adresem; nie ma osobneg
 
 | Typy | Pola kroku Logowanie |
 |---|---|
-| Każdy typ poza CyberArk i Klucz podpisu | Hasło lub to, co je zastępuje: **Hasło** w LDAP (hasło bind), **Client secret** w Entra ID i Open ID, **Token** w HashiCorp Vault i AnsibleForms, **Token API** w Semaphore, Rundeck i Jenkins, **Token** lub **Hasło** w AWX, AAP, Ascender i Git, **Hasło lub token** rejestru kontenerów. Brak przy kluczu prywatnym SSH i przekaźniku SMTP; opcjonalne przy certyfikacie Entra ID |
-| Każdy typ poza HashiCorp Vault, AnsibleForms, Semaphore, Rundeck i Klucz podpisu | Użytkownik: AppID w CyberArk, bind DN w LDAP, client ID w Entra ID i Open ID; wymagany dla rejestru kontenerów. Brak przy **Token** (AWX, AAP, Ascender, Git) lub **Bez logowania** (SMTP) |
+| Każdy typ poza CyberArk i Klucz podpisu | Hasło lub to, co je zastępuje: **Hasło użytkownika powiązania** w LDAP, **Client secret** w Entra ID i Open ID, **Token** w HashiCorp Vault, AnsibleForms i Kolektor śladów, **Token API** w Semaphore, Rundeck i Jenkins, **Token** lub **Hasło** w AWX, AAP, Ascender i Git, **Hasło lub token** rejestru kontenerów. Brak przy kluczu prywatnym SSH i przekaźniku SMTP; opcjonalne przy certyfikacie Entra ID |
+| Każdy typ poza HashiCorp Vault, AnsibleForms, Semaphore, Rundeck i Klucz podpisu | Użytkownik: AppID w CyberArk, bind DN w LDAP, client ID w Entra ID i Open ID; wymagany dla rejestru kontenerów, opcjonalny dla kolektora śladów. Brak przy **Token** (AWX, AAP, Ascender, Git) lub **Bez logowania** (SMTP) |
 | SSH, Baza danych | **Host** i **Port**; dla bazy danych także **Silnik** i **Baza danych** |
 | SSH | Od wersji 7.6.0 **Logowanie za pomocą**: **Hasło** albo **Klucz prywatny** z **Kluczem prywatnym** i opcjonalnym **Hasłem klucza** |
 | AWX, AAP, Ascender, Git | Od wersji 7.6.0 **Logowanie za pomocą**: **Token** (bez użytkownika) lub **Hasło** (użytkownik i jego hasło) |
@@ -41,9 +41,10 @@ Krok **Logowanie** zawiera każde pole typu, łącznie z adresem; nie ma osobneg
 | Open ID | **Wystawca** (wymagany) i **Identyfikator URI przekierowania** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Serwer**, adres, do którego się loguje, wymagany, z **Pomiń weryfikację certyfikatu** i **Pakietem CA** |
 | CyberArk | **Certyfikat klienta** i **Klucz klienta** |
+| Kolektor śladów | **Nagłówek tokenu**, nagłówek, który niesie token, `Authorization`, gdy pole jest puste |
 | Klucz podpisu | **Klucz prywatny** cosign (wymagany) i jego hasło, **Hasło klucza** |
 
-Przy **Wskaż klucz** okno nie pyta o użytkownika i hasło: podaje je magazyn. Krok **Logowanie** zachowuje wtedy tylko pola adresu danego typu (SSH, baza danych, serwery poczty i katalogu, adres serwera, opcjonalny host i port typów Użytkownik i hasło oraz API od wersji 7.6.0), a poświadczenie typu Git lub Rejestr kontenerów w ogóle nie ma kroku **Logowanie**: zapisuje się je z kroku **Magazyn**.
+Przy **Wskaż klucz** okno nie pyta o użytkownika i hasło: podaje je magazyn. Krok **Logowanie** zachowuje wtedy tylko pola adresu danego typu (SSH, baza danych, serwery poczty i katalogu, adres serwera, opcjonalny host i port typów Użytkownik i hasło oraz API od wersji 7.6.0, użytkownik i nagłówek tokenu kolektora śladów), a poświadczenie typu Git lub Rejestr kontenerów w ogóle nie ma kroku **Logowanie**: zapisuje się je z kroku **Magazyn**.
 
 Przy **Zapisz w kluczu** (od 7.6.0) krok **Logowanie** pyta o użytkownika i hasło, oferując tylko wybory logowania z hasłem (zobacz [Jak poświadczenie się loguje](types.html#how-a-credential-signs-in)), a **Zapisz** zapisuje je w magazynie pod **Odwołaniem**; AnsibleForms przechowuje tylko magazyn i odwołanie. Oferowane są tylko magazyny, które zezwalają na zapis, a **Dodaj magazyn sekretów** tworzy taki z już włączonym zapisem. Klucz, w którym jest już sekret, zostaje zastąpiony tylko po zaznaczeniu **Nadpisz sekret, który już tam jest**, zob. [Zapisywanie poświadczeń](../secret-stores/#writing-credentials).
 

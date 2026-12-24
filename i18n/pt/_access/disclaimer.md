@@ -18,7 +18,7 @@ Condições que cada utilizador aceita uma vez antes de usar a aplicação, regi
 
 ---
 
-Para administradores: peça a todos os utilizadores que aceitem condições de utilização, em **Definições > Acesso > Aviso legal**, com a opção de função `showSettings`.
+Para administradores: peça a todos os utilizadores que aceitem condições de utilização, em **Definições > Acesso > Aviso legal**, com a opção de função `showSettings` ou, a partir da 7.13.0, `showAccessSettings`.
 
 ---
 

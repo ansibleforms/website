@@ -50,6 +50,7 @@ Ab 7.3.0 können Anmeldedaten, von denen eine Verbindung oder eine Anmeldung abh
 | Verbindungstypen: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` und `cyberark` | Ein Runner oder ein Secret Store nimmt daraus seine Adresse und sein Geheimnis |
 | Anmeldetypen: `oidc`, `entraid` und `ldap` | Ein SSO-Anbieter oder ein LDAP-Verzeichnis meldet Benutzer damit an |
 | `registry`, ab 7.9.0 | Eine [Registry](registries.html) sendet sie an ihre Adresse: Wer sie nennt, wählt, wohin die Anmeldung geht |
+| `tracing`, ab 7.13.0 | Ein [Trace-Collector](production/tracing.html) erhält sie an seiner Adresse, wie eine Registry |
 | `signing_key`, ab 7.9.0 | Ein Builder signiert die Images der Ausführungsumgebungen damit, als das Team |
 | Alle Anmeldedaten, die ein Runner nennt | Der Runner meldet sich damit an, und eine Änderung am Runner selbst braucht ebenfalls einen Admin |
 | Die PVWA-Anmeldedaten eines [CyberArk-Stores](secret-stores/cyberark.html#writing-credentials), ab 7.6.0 | Jeder Schreibvorgang in diesen Tresor läuft darüber |

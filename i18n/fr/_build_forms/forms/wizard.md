@@ -26,7 +26,7 @@ Répartir la saisie d'un formulaire sur plusieurs pages avec Retour et Suivant
 
 Un **assistant** (wizard) transforme un formulaire unique en une suite de pages. Chaque page est rendue à partir d'un [`subform`](subform.html) et l'utilisateur navigue avec les boutons **Retour** et **Suivant**. La validation s'applique page par page : **Suivant** n'avance que lorsque l'étape en cours est valide. Une étape marquée `optional` a aussi un bouton **Passer** : une étape passée n'envoie aucune valeur.
 
-Une **page de récapitulatif** en lecture seule est ajoutée automatiquement à la fin de chaque assistant. Elle liste chaque étape avec les valeurs recueillies pour que l'utilisateur puisse les confirmer avant de soumettre. La page de récapitulatif n'est **pas** déclarée en YAML ; son titre provient de la langue active.
+Une **page de récapitulatif** en lecture seule est ajoutée automatiquement à la fin de chaque assistant. Elle montre l'état de chaque étape, terminée, non terminée, ignorée ou non applicable, pour que l'utilisateur puisse les vérifier avant de soumettre ; elle n'affiche pas les valeurs. La page de récapitulatif n'est **pas** déclarée en YAML ; son titre provient de la langue active.
 
 À la soumission, les **valeurs recueillies à toutes les étapes sont fusionnées en un seul ensemble d'extravars** et envoyées au playbook, au template ou au workflow sous-jacent, exactement comme si l'utilisateur avait rempli un seul grand formulaire.
 

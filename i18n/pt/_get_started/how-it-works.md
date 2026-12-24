@@ -23,7 +23,7 @@ O controlador é um servidor Node.js que serve a aplicação web e uma API REST,
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Arquitetura do AnsibleForms</title>
-<desc id="afd-desc">O navegador e um cliente MCP opcional comunicam com o controlador. O controlador guarda os seus dados no MySQL e na pasta persistente, e liga-se a fontes de dados, cofres de segredos, repositórios git, fornecedores de início de sessão, canais de notificação, servidores syslog e um fornecedor de modelos opcional. Entrega cada tarefa a um runner: um playbook a um de um ou mais runners AnsibleForms, cada um através de um WebSocket, que executam o ansible-playbook num contentor por tarefa e devolvem a saída, o contentor a partir da imagem de um ambiente de execução, e um template ou job ao AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Um builder AnsibleForms opcional, a quem o controlador entrega as compilações, compila as imagens dos ambientes de execução.</desc>
+<desc id="afd-desc">O navegador e um cliente MCP opcional comunicam com o controlador. O controlador guarda os seus dados no MySQL e na pasta persistente, e liga-se a fontes de dados, cofres de segredos, repositórios git, fornecedores de início de sessão, canais de notificação, servidores syslog, coletores de rastreios e um fornecedor de modelos opcional. Entrega cada tarefa a um runner: um playbook a um de um ou mais runners AnsibleForms, cada um através de um WebSocket, que executam o ansible-playbook num contentor por tarefa e devolvem a saída, o contentor a partir da imagem de um ambiente de execução, e um template ou job ao AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins. Um builder AnsibleForms opcional, a quem o controlador entrega as compilações, compila as imagens dos ambientes de execução.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ O controlador é um servidor Node.js que serve a aplicação web e uma API REST,
 <text class="afd-t" x="655" y="217" text-anchor="middle">Notificações</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">email, Slack, Teams, webhooks</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Servidores syslog</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">o registo, a auditoria</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, coletores OTel</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">registo, auditoria, rastreios</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Fornecedor de modelos</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">opcional, assistente de chat</text>
@@ -155,6 +155,7 @@ Os componentes do diagrama têm cada um a sua função:
 | **Fornecedores de login** | Iniciam a sessão dos utilizadores: [LDAP, Entra ID e OIDC](authentication/), ao lado dos utilizadores locais |
 | **Canais de notificação** | Transportam as [notificações](notifications/jobs.html) e os pedidos de aprovação: [email, Slack, Microsoft Teams, Telegram ou um webhook](notification-channels.html) |
 | **Servidores syslog** | Recebem o registo e o registo de auditoria à medida que são escritos, consulte [Syslog](production/logs.html#syslog) |
+| **Coletores de rastreios** | Opcionais, a partir da 7.13.0: recebem um rastreio OpenTelemetry de cada tarefa, consulte [Rastreio](production/tracing.html) |
 | **Cliente MCP, chat** | Opcionais, ambos desligados por predefinição: o [servidor MCP](mcp/) e o [assistente de chat](chat/), que precisa de um fornecedor de modelos |
 
 Por predefinição, um contentor executa o controlador, com a aplicação web e o trabalho em segundo plano, ao lado de um runner AnsibleForms. Para vários nós da aplicação por trás de um balanceador de carga e um worker que executa o trabalho em segundo plano, consulte [Escalabilidade](production/scaling.html), e para mais runners [Vários runners](rte/several.html).
@@ -184,7 +185,7 @@ Um lançamento passa pelos mesmos passos, venha do navegador ou da [API REST](ap
 5. **Aprovar** : um formulário com um ponto de [`approval`](forms/approval.html) espera até que um aprovador aceite a tarefa
 6. **Credenciais** : para um playbook, o controlador (nunca o runner) lê as credenciais do formulário a partir da base de dados ou de um [cofre de segredos](secret-stores/)
 7. **Executar** : a tarefa vai para o seu runner, aquele que o formulário indica com `runner:` ou o predefinido do seu tipo. Para um playbook, o controlador envia a tarefa ao seu runner AnsibleForms através do WebSocket do runner, com as credenciais seladas para ele, e o runner executa `ansible-playbook` num contentor novo (consulte [Como corre uma tarefa](run/)), e o AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins executa um template ou um job. Um [workflow](workflows/) executa os seus nós, cada um como uma tarefa própria no seu próprio runner
-8. **Acompanhar** : o controlador guarda a saída na base de dados à medida que chega, enviada pelo runner através do seu socket no caso de um playbook, ou lida a partir dos outros runners. A página do formulário volta a ler a tarefa a cada dois segundos, e a página Tarefas acompanha-a em direto à medida que o controlador anuncia cada alteração
+8. **Acompanhar** : o controlador guarda a saída na base de dados à medida que chega, enviada pelo runner através do seu socket no caso de um playbook, ou lida a partir dos outros runners. A partir da 7.12.0, com [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) ligado (está desligado por predefinição), o AWX, o AAP e o Ascender enviam cada alteração pelo seu websocket em vez de serem consultados periodicamente. A página do formulário volta a ler a tarefa a cada dois segundos, e a página Tarefas acompanha-a em direto à medida que o controlador anuncia cada alteração
 9. **Terminar** : a tarefa recebe o seu estado final, e as suas [`notifications`](notifications/jobs.html) são enviadas por email e para os seus [canais de notificação](notification-channels.html) quando o formulário as pede
 
 ---
@@ -221,7 +222,7 @@ O git nunca contém um segredo: um ficheiro nomeia uma variável, como `${LDAP_B
 | **Agendamentos** | Os [agendamentos](jobs/schedules.html), com a sua última execução e o seu estado | Sim, sem a última execução nem o estado |
 | **Utilizadores e grupos** | Os [utilizadores e grupos](users-and-groups.html) locais, com as palavras-passe em hash, e os utilizadores LDAP e SSO tal como vistos pela última vez | Sim, sem as suas palavras-passe; de um utilizador LDAP ou SSO, só a descrição e um início de sessão bloqueado |
 | **Credenciais** | As [credenciais](credentials.html), com os seus segredos cifrados com [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Sim, sem os seus segredos |
-| **Ligações** | Os runners, cofres de segredos, bases de dados, registos, repositórios, canais de notificação e servidores syslog | Sim, sem os seus segredos |
+| **Ligações** | Os runners, cofres de segredos, bases de dados, registos, repositórios, canais de notificação, servidores syslog e coletores de rastreios | Sim, sem os seus segredos |
 | **Inícios de sessão** | As definições de [LDAP e SSO](authentication/) | Sim, sem os seus segredos |
 | **Aparência** | As definições de [aparência](appearance.html), as etiquetas e os anúncios | Sim |
 | **Aviso legal** | As versões do [aviso legal](disclaimer.html), e quem as aceitou | Sim, as versões |

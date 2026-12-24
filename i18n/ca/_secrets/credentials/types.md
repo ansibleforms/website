@@ -47,7 +47,7 @@ El tipus indica per a què serveix una credencial. Decideix quins camps demana e
 
 Una credencial de base de dades pot ser de tipus MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Des de la 7.5.0 la tria una base de dades de [Connexions > Bases de dades](../databases.html), i l'actualització a la 7.5.0 en crea una per a cadascuna, amb el mateix nom.
 
-A l'API i al [config seed](../seed/), els tipus són `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, i des de la 7.9.0 `registry` i `signing_key`, i des de la 7.13.0 `tracing`. L'actualització des de la 6 dona a cada credencial el tipus `userpass`, o `database` a una de base de dades: un formulari la utilitza com a la 6. Canvia-la a SSH per a un accés amb què es connecta el playbook d'un node de workflow, o a API per a una API REST.
+A l'API i al [config seed](../seed/), els tipus són `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, i des de la 7.9.0 `registry` i `signing_key`, i des de la 7.13.0 `tracing`. L'actualització des de la 6 dona a cada credencial el tipus `userpass`, o `database` a una de base de dades: un formulari la utilitza com a la 6. Una credencial conserva el tipus amb què es va crear: per a un accés amb què es connecta el playbook d'un node de workflow, o per a una API REST, crea una credencial nova de tipus SSH o API.
 
 ---
 
@@ -67,7 +67,7 @@ Des de la 7.6.0 el pas **Accés** d'aquests tipus pregunta primer com inicia la 
 
 Una credencial només conserva el que necessita la seva tria: una SSH mai no té alhora una contrasenya i una clau, l'altra s'elimina en desar. Amb **Escriu a una clau** al pas **Magatzem**, només s'ofereixen les tries amb contrasenya, no **Clau privada**, **Sense inici de sessió** ni **Certificat**.
 
-Els altres tipus inicien la sessió d'una sola manera. Una credencial d'usuari i contrasenya o d'API té l'interruptor **Afegeix un host i un port** després de la contrasenya, vegeu [Host i port d'un accés](#host-and-port-of-a-login). El diàleg anomena la contrasenya de bind LDAP **Contrasenya**, el token del runner d'AnsibleForms **Token**, i el tipus d'una base de dades **Motor**.
+Els altres tipus inicien la sessió d'una sola manera. Una credencial d'usuari i contrasenya o d'API té l'interruptor **Afegeix un host i un port** després de la contrasenya, vegeu [Host i port d'un accés](#host-and-port-of-a-login). El diàleg anomena la contrasenya de bind LDAP **Contrasenya de l'usuari d'enllaç**, el token d'un runner d'AnsibleForms o d'un col·lector de traces **Token**, i el tipus d'una base de dades **Motor**.
 
 ---
 

@@ -54,7 +54,9 @@ Duas listas dizem quando: `onStatus` para como uma tarefa termina, `onEvent` par
 - `success`, `failed` ou `aborted`, o resultado da tarefa;
 - `warning`, uma tarefa que terminou mas [requer atenção](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (a partir da 7.12.0), uma tarefa que terminou com sucesso, aviso ou falha e alterou algo num host; a mensagem indica os hosts que alterou;
-- `any`, qualquer fim.
+- `any`, qualquer um destes fins.
+
+Uma tarefa rejeitada não é aqui um fim, mas o evento `reject` abaixo, ou `timeout` quando a sua aprovação expirou. Uma tarefa `abandoned` não envia nada.
 
 `onEvent` dispara quando acontece algo a uma tarefa pelo caminho:
 
@@ -62,6 +64,8 @@ Duas listas dizem quando: `onStatus` para como uma tarefa termina, `onEvent` par
 - `approve` e `reject`, quando a sua aprovação é decidida, e `timeout`, quando o tempo limite da aprovação a decidiu;
 - `delete`, quando a tarefa é eliminada;
 - `any`, qualquer um deles.
+
+Uma aprovação em várias [etapas](../forms/approval.html#approvers-and-stages) envia `approve` uma vez, quando a sua última etapa é aprovada. Um passo de um formulário multistep pode ter as suas próprias `notifications`: enviam o seu `launch` e como terminou, enquanto os eventos da sua aprovação seguem as `notifications` do formulário.
 
 Um formulário que quer saber de cada decisão sobre as suas aprovações, e das falhas, combina as duas:
 

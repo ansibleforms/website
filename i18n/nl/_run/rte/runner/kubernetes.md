@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-De claim `af-runner` maak je zelf. Het volume bevat zijn spool en zijn bestandscache, zodat een herstarte runner verder leest waar hij stopte. Hij vindt de pods van zijn jobs via zijn hostnaam, en dat is de naam van de pod tenzij `hostname` is ingesteld: zonder die instelling vindt een vervangen pod ze niet, en eindigen hun jobs als verlaten. De chart stelt geen `hostname` in, dus daar vindt alleen een container die in dezelfde pod herstart ze terug.
+De claim `af-runner` maak je zelf. Het volume bevat zijn spool en zijn bestandscache, zodat een herstarte runner verder leest waar hij stopte. Hij vindt de pods van zijn jobs via zijn hostnaam, en dat is de naam van de pod tenzij `hostname` is ingesteld: zonder die instelling vindt een vervangen pod ze niet, en eindigen hun jobs als verlaten, of gepauzeerd als er [checkpoints](../../jobs/pausing.html#resuming-after-a-runner-restart) zijn. De chart stelt geen `hostname` in, dus daar vindt alleen een container die in dezelfde pod herstart ze terug.
 
 Privé-images gebruiken `RTE_IMAGE_PULL_SECRETS`, de namen van de image pull secrets van de jobs, gescheiden door komma's. De aanmelding van een [registry](../../registries.html), die de controller met een job meestuurt, wordt op Kubernetes niet gebruikt.
 

@@ -174,7 +174,7 @@ Accéder aux informations de l'utilisateur courant dans le formulaire (v4.0.2).
 Le champ `__user__` est ajouté automatiquement au formulaire et peut être référencé dans les expressions :
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ Pour plus d'informations sur ytt, voir https://carvel.dev/ytt/.
 
 {: .important }  
 > Cette fonctionnalité n'a pas été testée en profondeur, et aucun retour n'a été reçu depuis son ajout comme amélioration.
-> Avec ytt, vous devez désactiver le concepteur : le concepteur convertit les fichiers YAML en JSON intermédiaire et perd la syntaxe ytt (qui se compose de commentaires YAML).
+> Quand la configuration de base, ou le fichier de catégories, de constantes ou de rôles d'un dépôt, est un modèle ytt, le concepteur affiche les formulaires, les catégories et les constantes en lecture seule. Un fichier de formulaire avec de la syntaxe ytt n'est pas reconnu : l'enregistrer dans le concepteur remplace le modèle par son résultat, modifiez-le donc là où il est conservé.
 
 Un répertoire `lib` doit exister dans le répertoire racine ; il est inclus automatiquement dans l'appel à ytt. Des données peuvent être fournies globalement en définissant des variables d'environnement préfixées :
 
@@ -1020,7 +1020,7 @@ Un champ `list` ouvre le sous-formulaire référencé une fois par ligne :
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 L'extravar `servers` envoyée à Ansible est un tableau d'objets : `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ Le champ `yaml` a trois modes :
 |---|---|---|
 | **Éditeur** | par défaut | Affiche un éditeur YAML complet avec coloration syntaxique dans lequel l'utilisateur peut taper directement |
 | **Lecture seule** | `readonly: true` | Affiche la valeur YAML sous forme de texte formaté en lecture seule, sans modification |
-| **Sous-formulaire** | `subform: MySubform` | Masque l'éditeur brut ; ouvre le sous-formulaire comme éditeur détaillé au clic |
+| **Sous-formulaire** | `subform: MySubform` | Masque l'éditeur brut ; ouvre le sous-formulaire dans une boîte de dialogue au clic |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Téléversement et téléchargement : champs `list` et `yaml` :**

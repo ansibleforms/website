@@ -174,7 +174,7 @@ Dostęp do informacji o bieżącym użytkowniku w formularzu (v4.0.2).
 Pole `__user__` jest automatycznie dodawane do formularza i można się do niego odwoływać w wyrażeniach:
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ Więcej informacji o ytt znajdziesz na https://carvel.dev/ytt/.
 
 {: .important }  
 > Ta funkcja nie została gruntownie przetestowana i od czasu dodania jej jako usprawnienia nie otrzymano żadnych opinii.
-> Używając ytt, musisz wyłączyć projektanta: projektant konwertuje pliki YAML do pośredniego JSON i usuwa składnię ytt (która składa się z komentarzy YAML).
+> Gdy konfiguracja bazowa albo plik kategorii, stałych lub ról w repozytorium jest szablonem ytt, projektant pokazuje formularze, kategorie i stałe tylko do odczytu. Plik formularza ze składnią ytt nie jest rozpoznawany: zapisanie go w projektancie zastępuje szablon jego wynikiem, więc zmieniaj go tam, gdzie jest przechowywany.
 
 W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt. Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:
 
@@ -1020,7 +1020,7 @@ Pole `list` otwiera wskazany podformularz raz dla każdego wiersza:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 Extravar `servers` wysyłany do Ansible to tablica obiektów: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ Pole `yaml` ma trzy tryby:
 |---|---|---|
 | **Edytor** | domyślnie | Pokazuje pełny edytor YAML z podświetlaniem składni, w którym użytkownik może pisać bezpośrednio |
 | **Tylko do odczytu** | `readonly: true` | Wyświetla wartość YAML jako sformatowany tekst tylko do odczytu, bez edycji |
-| **Podformularz** | `subform: MySubform` | Ukrywa surowy edytor; po kliknięciu otwiera podformularz jako edytor szczegółów |
+| **Podformularz** | `subform: MySubform` | Ukrywa surowy edytor; po kliknięciu otwiera podformularz w oknie dialogowym |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Przesyłanie i pobieranie: pola `list` i `yaml`:**

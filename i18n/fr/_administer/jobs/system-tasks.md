@@ -176,6 +176,7 @@ Avant la 7.8.0, le seed de configuration était vérifié toutes les [`CONFIG_SE
 |---|---|
 | `60` | `* * * * *`, toutes les minutes |
 | Un multiple de 60 jusqu'à `3600` | Toutes les tant de minutes, par exemple `*/5 * * * *` pour `300` (`3600` se lit `0 * * * *`) |
+| De `7200` à `86400`, un nombre d'heures qui divise un jour | Toutes les tant d'heures, par exemple `0 */6 * * *` pour `21600` (`86400` se lit `0 0 * * *`) |
 | Un nombre inférieur à 60 qui divise 60 | Toutes les tant de secondes |
 | `0` | Le rechargement est désactivé |
 | Tout autre nombre | Le plus proche de ceux-ci, ce que le journal indique |

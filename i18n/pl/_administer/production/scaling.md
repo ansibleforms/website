@@ -94,11 +94,11 @@ Repozytorium docker ma kompletny punkt wyjścia w [scale](https://github.com/ans
 
 | Usługa | Obraz | Rola |
 |---|---|---|
-| `db` | `mariadb:11` | Baza danych, z użytkownikiem, który ma uprawnienia tylko do schematu `AnsibleForms` |
+| `db` | `mariadb`, 12.3 LTS od wersji 7.13.0 | Baza danych, z użytkownikiem, który ma uprawnienia tylko do schematu `AnsibleForms` |
 | `controller1`, `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`, za load balancerem |
 | `worker1`, `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker`: drugi czeka i przejmuje pracę |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | [Runner Node](../rte/run.html), `RTE_MODE=inbound` i `RTE_FILES=local`: kontroler się z nim łączy |
-| `lb` | `nginx:stable` | Terminuje HTTPS na porcie 8443 i rozkłada przeglądarki na węzły kontrolera przez `ip_hash` |
+| `lb` | `nginx` | Terminuje HTTPS na porcie 8443 i rozkłada przeglądarki na węzły kontrolera przez `ip_hash` |
 
 Runner `rte` i poświadczenie, którym się loguje (jego adres `http://rte:8000` i `RTE_TOKEN`), są zadeklarowane w [config seed](../seed/) `seed.yaml`, który worker stosuje przy każdym starcie; runner nie ustawia `RTE_URL` i nie jest publikowany na hoście.
 
@@ -110,5 +110,9 @@ Umieść certyfikat load balancera i jego klucz prywatny w folderze `certs` obok
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+Przykład nie ustawia [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY): dodaj `TRUST_PROXY=1` do `.env`, w przeciwnym razie każdy klient ma w dzienniku audytu i w limitach logowania adres load balancera.
+
+Zanim przeniesiesz istniejącą bazę danych na nowszą MariaDB, [zrób jej kopię zapasową](backups.html): MariaDB aktualizuje swoje pliki przy starcie, a starsze wydanie nie może się już potem na nich uruchomić.
 
 Usługa `rte` w przykładzie to wciąż przestarzały runner Node. Aby zamiast niego używać runnera AnsibleForms, daj jej obraz `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` i gniazdo silnika kontenerów, jak pokazuje [Docker i Podman](../rte/runner/docker.html#docker-compose).

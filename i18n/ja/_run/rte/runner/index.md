@@ -95,8 +95,8 @@ AnsibleForms は、コントローラーのコンテナーではプレイブッ�
 
 | `RTE_ENGINE` | ランナーに必要なもの |
 |---|---|
-| `docker` | マウントした Docker ソケット（別の場所にある場合は `RTE_ENGINE_SOCKET` または `DOCKER_HOST` ） |
-| `podman` | マウントした Podman ソケット（別の場所にある場合は `RTE_ENGINE_SOCKET` または `CONTAINER_HOST` ） |
+| `docker` | マウントした Docker ソケット（別の場所にある場合は `RTE_ENGINE_SOCKET` または `unix://` の `DOCKER_HOST` ） |
+| `podman` | マウントした Podman ソケット（別の場所にある場合は `RTE_ENGINE_SOCKET` または `unix://` の `CONTAINER_HOST` ） |
 | `kubernetes` | サービスアカウントに必要な [Role](kubernetes.html#the-role) を持つ Pod |
 
 `RTE_ENGINE` がない場合、Pod の中で動いていれば `kubernetes` を、それ以外では `docker` を選びます。

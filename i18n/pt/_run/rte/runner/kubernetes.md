@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-O claim `af-runner` é criado por si. O volume guarda o seu spool e a sua cache de ficheiros, para que um runner reiniciado continue a ler onde parou. Encontra os pods das suas tarefas pelo seu nome de host, que é o nome do pod salvo se `hostname` estiver definido: sem ele, um pod substituído não os encontra, e as suas tarefas terminam como abandonadas. O chart não define `hostname`, por isso aí só um contentor reiniciado no mesmo pod os encontra.
+O claim `af-runner` é criado por si. O volume guarda o seu spool e a sua cache de ficheiros, para que um runner reiniciado continue a ler onde parou. Encontra os pods das suas tarefas pelo seu nome de host, que é o nome do pod salvo se `hostname` estiver definido: sem ele, um pod substituído não os encontra, e as suas tarefas terminam como abandonadas, ou em pausa com [pontos de controlo](../../jobs/pausing.html#resuming-after-a-runner-restart). O chart não define `hostname`, por isso aí só um contentor reiniciado no mesmo pod os encontra.
 
 As imagens privadas usam `RTE_IMAGE_PULL_SECRETS`, os nomes dos image pull secrets das tarefas separados por vírgulas. O login de um [registo](../../registries.html), que o controlador envia com uma tarefa, não é usado em Kubernetes.
 

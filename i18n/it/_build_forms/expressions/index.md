@@ -41,7 +41,7 @@ Le espressioni JavaScript vengono valutate **lato server** (predefinito) oppure 
 
 Poiché le espressioni vengono valutate con la funzione JavaScript `eval`, l'iniezione di codice è un rischio potenziale:
 
-- **Le espressioni lato server** passano prima da un sanitizzatore: ogni chiamata deve essere una funzione `fn.` o `fnc.`, e vengono rifiutati `;`, i template literal, `process.env` e i modi per uscire da `eval` (`import`, `require`, `constructor`, ...). Dalla 7.0.0 il browser invia solo i valori: il server prende l'espressione stessa dal modulo.
+- **Le espressioni lato server** passano prima da un sanitizzatore: ogni chiamata deve essere una funzione `fn.` o `fnc.`, o un metodo sul suo risultato, e vengono rifiutati `;`, i template literal, le assegnazioni, `new`, `process.env` e i modi per uscire da `eval` (`import`, `require`, `constructor`, ...). Dalla 7.0.0 il browser invia solo i valori: il server prende l'espressione stessa dal modulo.
 - **Le espressioni lato client** vengono valutate nella sandbox del browser e si possono considerare sicure.
 
 Quanto è severo il sanitizzatore dipende da [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):

@@ -9,7 +9,7 @@ translated_from: 1a5f621c057550df8e1647ae7eda30b40748d0e1
 # Funciones
 {: .no_toc }
 
-El diseñador, MCP, el chat, la validación del lanzamiento, la lista de trabajos, las métricas, la API de AWX y el registro de consultas
+El diseñador, MCP, el chat, la validación del lanzamiento, la lista de trabajos, las métricas, las trazas, la API de AWX y el registro de consultas
 {: .fs-6 .fw-300 }
 
 1. TOC

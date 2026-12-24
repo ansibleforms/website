@@ -176,6 +176,7 @@ Antes de la 7.8.0 la semilla de configuración se comprobaba cada [`CONFIG_SEED_
 |---|---|
 | `60` | `* * * * *`, cada minuto |
 | Un múltiplo de 60 hasta `3600` | Cada tantos minutos, como `*/5 * * * *` para `300` (`3600` se lee como `0 * * * *`) |
+| De `7200` a `86400`, un número de horas que divide a un día | Cada tantas horas, como `0 */6 * * *` para `21600` (`86400` se lee como `0 0 * * *`) |
 | Un número menor que 60 que divide a 60 | Cada tantos segundos |
 | `0` | La recarga está desactivada |
 | Cualquier otro número | El más cercano de estos, que indica el registro |

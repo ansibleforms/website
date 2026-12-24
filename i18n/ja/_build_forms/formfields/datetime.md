@@ -107,6 +107,21 @@ translated_from: 1a6bc59c1ec0e43c80842f6eaf42e5e5b932d8d9
 
 ---
 
+## 送信される内容
+
+extravar の形は、フィールドの `dateType` によって決まります。
+
+| `dateType` | extravar |
+|---|---|
+| `datetime` (既定) | テキスト `2026-03-09T13:01:00`。タイムゾーンなし |
+| `date` | テキスト `2026-03-09` |
+| `year` | テキスト `2026` |
+| `month` | オブジェクト `{ month: 3, year: 2026 }`。1 月が 1 |
+| `time` | オブジェクト `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | 週の最初の日と最後の日の、2 つのタイムスタンプのリスト |
+
+---
+
 ## 例
 
 `datetime` フィールドの YAML での例です。

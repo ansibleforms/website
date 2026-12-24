@@ -84,7 +84,7 @@ La sezione **Categorie** del Designer modifica le categorie, con l'[opzione di r
 
 | Scheda | Cosa mostra |
 |---|---|
-| **Visuale** | Le categorie come tabella: **Aggiungi categoria**, **Aggiungi sottocategoria**, sposta su o giù, annida sotto la categoria sopra o esci dal suo genitore |
+| **Visuale** | Le categorie come tabella: **Aggiungi categoria**, sposta su o giù, annida sotto la categoria sopra o esci dal suo genitore. **Aggiungi sottocategoria** è in **Modifica categorie** della barra degli strumenti |
 | **YAML** | Il file così com'è, con i suoi commenti, con la sola chiave principale `controller_categories:` |
 | **Anteprima** | Il menu della pagina Moduli, costruito a partire da esse |
 

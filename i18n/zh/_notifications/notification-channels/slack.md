@@ -148,3 +148,5 @@ controller_notifications:
     token_credential: slack-bot
     app_token_credential: slack-app
 ```
+
+Slack 应用通道调用 `https://slack.com/api`。对于其他 Slack，例如 GovSlack，请在通道上将 `api_url` 设为其 Web API 的地址：应用中没有对应的字段。

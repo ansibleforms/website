@@ -44,9 +44,9 @@ Un clic su una riga, o **Modifica** nel menu della riga, apre la [pagina della v
 
 | Campo | Significato |
 |---|---|
-| **Titolo** | Il titolo della finestra di dialogo, come Condizioni d'uso |
+| **Titolo** | Il titolo della finestra di dialogo, come Condizioni d'uso, al massimo 200 caratteri |
 | **Testo** | Ciò che gli utenti accettano, al massimo 20000 caratteri. Testo semplice: gli a capo vengono mantenuti |
-| **Casella** | Ciò che gli utenti spuntano prima di poter accettare, all'inizio "Ho letto e accetto queste condizioni." |
+| **Casella** | Ciò che gli utenti spuntano prima di poter accettare, all'inizio "Ho letto e accetto queste condizioni.", al massimo 200 caratteri |
 
 Tutti e tre sono obbligatori. La versione abilitata fino a quel momento resta quella che gli utenti accettano, quindi un nuovo testo si può preparare in anticipo.
 

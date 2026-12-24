@@ -44,6 +44,7 @@ Le code de statut indique ce qui n'a pas fonctionné :
 | Code | Signification |
 |---|---|
 | `200` | L'appel a réussi |
+| `201` | L'objet a été créé : la réponse de la plupart des appels qui en créent un, comme une planification, un job enregistré, un runner ou un coffre de secrets. Lancer un job et créer un utilisateur, un groupe, un identifiant, un dépôt ou un jeton d'API répondent `200` |
 | `400` | La requête est mal formée, par exemple un rafraîchissement de jeton sans jeton de rafraîchissement, ou un téléversement sans fichier |
 | `401` | Le jeton est absent, erroné ou expiré : connectez-vous ou rafraîchissez-le |
 | `403` | Les rôles de l'utilisateur n'autorisent pas l'appel (y compris approuver votre propre job, sauf si son approbation définit `allowSelf: true` ou si vous êtes admin), ou le compte doit d'abord faire quelque chose (voir plus bas) |

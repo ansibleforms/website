@@ -47,7 +47,7 @@ O tipo diz para que serve uma credencial. Decide que campos a caixa de diálogo 
 
 Uma credencial de base de dados pode ser do tipo MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB. A partir da 7.5.0 é escolhida por uma base de dados de [Ligações > Bases de dados](../databases.html), e a atualização para a 7.5.0 cria uma base de dados para cada uma, com o mesmo nome.
 
-Na API e no [config seed](../seed/), os tipos são `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e a partir da 7.9.0 `registry` e `signing_key`, e a partir da 7.13.0 `tracing`. A atualização a partir da 6 dá a todas as credenciais o tipo `userpass`, ou `database` para uma de base de dados: um formulário usa-a como na 6. Altere-o para SSH num acesso com que se liga o playbook de um nó de workflow, ou para API numa API REST.
+Na API e no [config seed](../seed/), os tipos são `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e a partir da 7.9.0 `registry` e `signing_key`, e a partir da 7.13.0 `tracing`. A atualização a partir da 6 dá a todas as credenciais o tipo `userpass`, ou `database` para uma de base de dados: um formulário usa-a como na 6. Uma credencial mantém o tipo com que foi criada: para um acesso com que se liga o playbook de um nó de workflow, ou para uma API REST, crie uma credencial nova do tipo SSH ou API.
 
 ---
 
@@ -67,7 +67,7 @@ A partir da 7.6.0, o passo **Acesso** destes tipos pergunta primeiro como a cred
 
 Uma credencial guarda só o que a sua escolha precisa: uma SSH nunca tem ao mesmo tempo uma palavra-passe e uma chave, a outra é removida ao guardar. Com **Escrever numa chave** no passo **Armazenamento**, só são oferecidas as escolhas com palavra-passe, não **Chave privada**, **Sem autenticação** nem **Certificado**.
 
-Os outros tipos iniciam sessão de uma só forma. Uma credencial Utilizador e palavra-passe ou API tem o interruptor **Adicionar um host e uma porta** depois da palavra-passe, consulte [Host e porta de um acesso](#host-and-port-of-a-login). A caixa de diálogo chama à palavra-passe de bind do LDAP **Palavra-passe**, ao token de um runner AnsibleForms **Token**, e ao tipo de uma base de dados **Motor**.
+Os outros tipos iniciam sessão de uma só forma. Uma credencial Utilizador e palavra-passe ou API tem o interruptor **Adicionar um host e uma porta** depois da palavra-passe, consulte [Host e porta de um acesso](#host-and-port-of-a-login). A caixa de diálogo chama à palavra-passe de bind do LDAP **Palavra-passe do utilizador de ligação**, ao token de um runner AnsibleForms ou de um coletor de rastreios **Token**, e ao tipo de uma base de dados **Motor**.
 
 ---
 

@@ -109,6 +109,10 @@ Senza una riga di credenziale, un segreto di database richiede almeno un `db_typ
 
 Senza `db_type`, il segreto è una credenziale semplice (utente, password e qualsiasi altra chiave), e una query su di esso presume `mysql`.
 
+### Chi può leggerne uno in linea
+
+Un utente nessuno dei cui [ruoli](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) elenca `secretStores` o `credentials` può leggere ogni archivio. `secretStores` lo limita agli archivi indicati. Quando i ruoli elencano `credentials` ma nessun `secretStores`, il riferimento completo, come `vault:secret/myapp/prod`, deve corrispondere a una delle espressioni di `credentials`.
+
 ### Nomi delle chiavi
 
 Un segreto viene associato a una credenziale con questi alias. Le altre chiavi vengono passate così come sono.

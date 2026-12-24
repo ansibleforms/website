@@ -35,7 +35,7 @@ Od pierwszego do ostatniego dnia, oba włącznie, w strefie czasowej aplikacji (
 - Liczysz się raz w kworum etapu, ktokolwiek za ciebie głosuje.
 - Głosy joba mówią, kto głosował i za kogo: `approved by john, for ldap/maria`.
 - Przez grupę lub rolę mówią też, przez którą: `approved by john (ldap/DBAs), for ldap/maria`.
-- Twój delegat nigdy nie głosuje za ciebie przy zadaniu, które sam uruchomiłeś, chyba że zatwierdzenie ustawia `allowSelf`.
+- Twój delegat nigdy nie zatwierdza za ciebie zadania, które sam uruchomiłeś, chyba że zatwierdzenie ustawia `allowSelf`, ale może je odrzucić.
 - Twój delegat nie może przekazać dalej tego, co mu delegowałeś, a delegacja nie działa, dopóki któreś z was jest zablokowane.
 - Dzwonek i **Zadania > Oczekuje na zatwierdzenie** pokazują twojemu delegatowi zadania, które czekają na ciebie. Wiadomość nadal trafia tylko na adresy i kanały wskazane w formularzu, więc powiadom swojego delegata albo użyj wspólnego kanału.
 - Twój delegat może też głosować ze Slacka: głos liczy się tam za ciebie tak samo jak w aplikacji.
@@ -70,3 +70,4 @@ Potem **Początek** i **Koniec**, pierwszy i ostatni dzień, oraz opcjonalny **K
 - **Usuń delegację**, w menu wiersza, kończy ją.
 - Delegacja przechowywana w repozytorium lub w config seedzie pokazuje zamiast tego kłódkę i zmienia się ją tam.
 - Delegacja, która się zakończyła, nie jest już wymieniana.
+- Przy wyłączonej [opcji roli](../../repositories/role-options.html) `allowApprovalDelegation` nie możesz delegować, a delegacje, które już utworzyłeś, przestają się liczyć.

@@ -109,6 +109,10 @@ Sense fila de credencial, un secret de base de dades necessita com a mínim un `
 
 Sense `db_type`, el secret és una credencial normal (usuari, contrasenya i qualsevol altra clau), i una consulta sobre ell suposa `mysql`.
 
+### Qui en pot llegir un en línia
+
+Un usuari que no té cap [rol](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) que inclogui `secretStores` o `credentials` pot llegir tots els magatzems. `secretStores` ho limita als magatzems indicats. Quan els rols inclouen `credentials` però cap `secretStores`, la referència sencera, com ara `vault:secret/myapp/prod`, ha de coincidir amb una de les expressions de `credentials`.
+
 ### Noms de les claus
 
 Un secret s'assigna a una credencial amb aquests àlies. Les altres claus es passen tal com són.

@@ -105,7 +105,7 @@ Elige un archivo, mira su vista previa en **Icono nuevo** y luego pulsa **Subir*
 | Campo | Significado |
 |---|---|
 | **Icono** | El icono delante de la etiqueta, elegido de una lista |
-| **Etiqueta** | El texto del enlace |
+| **Etiqueta** | El texto del enlace, de 30 caracteres como máximo |
 | **Dirección** | Un sitio (`https://…`) o una página de la aplicación (`/forms/all`) |
 | **Nueva pestaña** | Abre el enlace en una pestaña nueva del navegador |
 
@@ -138,7 +138,7 @@ La cabecera y la página de inicio de sesión muestran las etiquetas habilitadas
 
 | Campo | Significado |
 |---|---|
-| **Etiqueta** | El texto de la etiqueta, como PRODUCTION |
+| **Etiqueta** | El texto de la etiqueta, como PRODUCTION, de 40 caracteres como máximo |
 | **Color** | Azul, verde, ámbar, naranja, rojo o gris, como muestras redondas; rojo al principio |
 
 Una vista previa muestra la cabecera con todas las etiquetas habilitadas y la nueva tal como se escribe. Una etiqueta nueva está habilitada y va después de las demás. Su página tiene una pestaña, **Detalles**, con los mismos campos, su **Orden** entre las etiquetas (la menor primero), el interruptor **Habilitado** y la vista previa, todo escrito por **Guardar**.

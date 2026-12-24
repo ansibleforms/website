@@ -44,6 +44,7 @@ Der Statuscode sagt, was schiefgelaufen ist:
 | Code | Bedeutung |
 |---|---|
 | `200` | Der Aufruf war erfolgreich |
+| `201` | Das Objekt wurde angelegt: die Antwort der meisten Aufrufe, die eines anlegen, etwa einen Zeitplan, einen gespeicherten Job, einen Runner oder einen Secret Store. Das Starten eines Jobs und das Anlegen eines Benutzers, einer Gruppe, von Anmeldedaten, eines Repositorys oder eines API-Tokens antworten `200` |
 | `400` | Die Anfrage ist fehlerhaft, zum Beispiel eine Token-Erneuerung ohne Refresh Token oder ein Upload ohne Datei |
 | `401` | Das Token fehlt, ist falsch oder abgelaufen: Melden Sie sich an oder erneuern Sie es |
 | `403` | Die Rollen des Benutzers erlauben den Aufruf nicht (einschließlich des Genehmigens des eigenen Jobs, sofern seine Genehmigung nicht `allowSelf: true` setzt oder Sie Admin sind), oder das Konto muss zuerst etwas tun (siehe unten) |

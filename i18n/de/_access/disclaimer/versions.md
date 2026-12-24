@@ -44,9 +44,9 @@ Ein Klick auf eine Zeile oder **Bearbeiten** im Menü der Zeile öffnet die [Sei
 
 | Feld | Bedeutung |
 |---|---|
-| **Titel** | Der Titel des Dialogs, etwa Nutzungsbedingungen |
+| **Titel** | Der Titel des Dialogs, etwa Nutzungsbedingungen, höchstens 200 Zeichen |
 | **Text** | Der Text, dem die Benutzer zustimmen, höchstens 20000 Zeichen. Reiner Text: Zeilenumbrüche bleiben erhalten |
-| **Kontrollkästchen** | Was Benutzer anhaken, bevor sie akzeptieren können, anfangs „Ich habe diese Bedingungen gelesen und stimme ihnen zu.“ |
+| **Kontrollkästchen** | Was Benutzer anhaken, bevor sie akzeptieren können, anfangs „Ich habe diese Bedingungen gelesen und stimme ihnen zu.“, höchstens 200 Zeichen |
 
 Alle drei sind erforderlich. Die bis dahin aktivierte Version bleibt die, die Benutzer akzeptieren, sodass sich ein neuer Text im Voraus vorbereiten lässt.
 

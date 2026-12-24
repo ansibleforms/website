@@ -64,7 +64,7 @@ fields: []
 
 Wymaga runnera, który uruchamia każde zadanie w osobnym kontenerze, czyli [runnera AnsibleForms](../rte/runner/). [Runner Node](../rte/run.html) uruchamia każde zadanie we własnym obrazie: zadanie, które tam wskazuje obraz, kończy się błędem z tą informacją, a pod polem Projektant ostrzega `Runner <name> runs every job in its own image: name a runner written in Go.` Nazwa, która nie jest obrazem, w którym zadanie może działać, np. środowisko wykonawcze, którego nigdy nie zbudowano, też kończy zadanie błędem.
 
-Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie Ustawienia [jego strony](../runners/runner-page.html#the-settings-tab), a w przeciwnym razie we własnym `RTE_IMAGE` runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie `__executionEnvironment__` ustawia go przy uruchomieniu, a krok ansible [formularza wieloetapowego](multistep.html) może wskazać własny.
+Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie Ustawienia [jego strony](../runners/runner-page.html#the-settings-tab), a w przeciwnym razie we własnym `RTE_IMAGE` runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie `__executionEnvironment__` ustawia go przy uruchomieniu. Krok [formularza wieloetapowego](multistep.html) nie przyjmuje `executionEnvironment`.
 
 ---
 

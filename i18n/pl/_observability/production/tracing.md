@@ -99,6 +99,8 @@ tracing:
 
 ## Co jest wysyłane
 
-Ślad zawiera identyfikator, formularz, typ, status i runner zadania oraz nazwy zadań playbooka. Nigdy nie zawiera użytkownika, wartości pól, poświadczeń, hostów ani wyjścia: w nazwie zadania playbooka hosty i wartości o długości co najmniej 3 znaków są zastępowane przez `***`.
+Ślad zawiera identyfikator, formularz, typ, status i runner zadania, jego harmonogram i to, czy działało w trybie check, metodę, trasę i status żądania, które je uruchomiło, oraz nazwy zadań playbooka. Nigdy nie zawiera użytkownika, wartości pól, poświadczeń, hostów ani wyjścia: w nazwie zadania playbooka hosty i wartości o długości co najmniej 3 znaków są zastępowane przez `***`. Cała nazwa staje się `***`, gdy ma co najmniej 500 znaków lub gdy zadanie ma ponad 5000 wartości i hostów do ukrycia.
+
+Długi playbook pokazuje tylko swoje pierwsze zadania: pierwszych 1000 zdarzeń, licząc razem jego plays, zadania i błędy.
 
 Żądanie uruchomienia z nagłówkiem `traceparent` włącza zadanie do śladu wywołującego: pipeline, który uruchamia formularz, pokazuje je we własnym śladzie.

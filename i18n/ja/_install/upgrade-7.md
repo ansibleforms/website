@@ -140,13 +140,13 @@ runners:
 | イメージ | 内容 |
 |---|---|
 | `ansibleforms-rte-full` | Docker Compose プロジェクトと Helm チャートの既定。Ansible 15 と ansible-core 2.22（7.8.0 より前は Ansible 14）、そして 6.5 のイメージにあったコレクションと python ライブラリ。 |
-| `ansibleforms-rte-core` | Python 3.15、ansible-core、いくつかの一般的なライブラリ。コレクションは含みません。これをベースにしたイメージで独自に追加します。 |
+| `ansibleforms-rte-core` | Python 3.15（7.13.0 より前は 3.14）、ansible-core、いくつかの一般的なライブラリ。コレクションは含みません。これをベースにしたイメージで独自に追加します。 |
 | `ansibleforms-rte-base` | Node.js と コントローラー（Node ランナー）のみ。python も ansible も含まず、独自のバージョンでイメージをビルドするためのものです。 |
 
 6.5（ansible 12 と ansible-core 2.19）からの移行では、プレイブックに関して次の点も変わります。
 
 - **ansible-core 2.22:** 2.20、2.21、2.22 の [移植ガイド](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) を読んでください。
-- **Python 3.15:** 実行環境のイメージは python 3.15 で動作します。
+- **Python 3.15:** 実行環境のイメージは 7.13.0 から python 3.15 で、それより前は 3.14 で動作します。
 - **`boto` の廃止:** 古い `boto` 2 ライブラリはなくなりました。 `amazon.aws` コレクションは同梱の `boto3` を使います。
 
 次の二つの環境変数はランナーのものになったので、ランナーで設定してください。
@@ -260,6 +260,8 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 | 7.3.0 以降の `RTE_REGISTER` （データベースモードのみ） | 参加トークン（ `RTE_JOIN_TOKEN` ）。ランナーは自分自身を追加し、AnsibleForms の認証情報でサインインします。 |
 | 7.3.0 以降、構成シードのランナーにある `api` または `userpass` の認証情報 | ランナーの種類に合った認証情報（ `credential_type: rte` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` ）。サーバーは `url` に指定します。 |
 | 7.3.0 以降、独自の `token` 、または `username` と `password` を持つ構成シードのランナー | `credentials` セクションにある、ランナーの種類に合った認証情報。サーバーは `url` に指定し、ランナーは `credential:` でそれを指定します。それまでの間、シードはランナー名を付けた認証情報を 1 つ作成します。 |
+| 7.3.0 以降、 `AZURE_AUTHORITY_URI` と `AZURE_GRAPH_URI` | `ENTRA_AUTHORITY_URI` と `ENTRA_GRAPH_URI` |
+| 7.3.0 以降、ロールでグループやユーザーの前に付ける `azuread/` | `entraid/` |
 | 7.6.0 以降、構成シードの `settings:` にあるメールのキー（ `mail_server` 、 `mail_port` 、 `mail_secure` 、 `mail_username` 、 `mail_password` 、 `mail_from` ） | `notifications:` （7.8.0 より前は `notification_channels:` ）の下のメールチャネル。 `credentials` セクションの smtp 認証情報を使うか、リレーの場合は独自の `server` 、 `port` 、 `secure` を持ちます。それまでの間、シードはこれらをメールチャネル `default` にします。 [メール](notification-channels/mail.html) を参照してください。 |
 | 7.6.0 以降、 `GET` と `PUT /api/v2/settings/config` の `forms_yaml` | `config_yaml` 。 `forms_yaml` を使った `PUT` も引き続き動作し、警告をログに記録します。 |
 | `CONFIG_PATH` 、 `ENABLE_CONFIG_IN_DATABASE` 、 `config.yaml` （ファイルでもデータベースでも）。7.11.0 から | 専用のファイル、またはそれらに使用するリポジトリに置いたロール、カテゴリ、定数。最初の起動時に、復元ポイントを作成した後、一度だけそこへ移動されます。ytt テンプレートと読み取り専用のファイルはそのまま残り、8.0 まで引き続き読み込まれます。 |
@@ -271,6 +273,7 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 | リポジトリの `use_for_config` （API、構成シード）。7.8.0 から | `use_for_roles` 、 `use_for_categories` 、 `use_for_constants` |
 | 構成シードまたはリポジトリの SSO プロバイダーの `provider: azuread` 。7.8.0 から | `provider: entraid` |
 | スケジュールの `run_at` （ `one_time_run: true` の有無にかかわらず。API）。7.8.0 から | 実行の時刻を指定した `one_time_run` 。オフセットまたは `Z` 付きの ISO 8601 の時刻 |
+| スケジュールされたジョブの extra vars の `schedule.run_at` 。7.8.0 から | 同じ時刻の `schedule.one_time_run` |
 | `PUT /api/v2/settings` の `mail_*` フィールドと、 `POST /api/v2/settings/mailcheck` 。7.6.0 から | メールチャネルと、それをテストする `POST /api/v2/notificationchannel/{id}/test` |
 | 7.8.0 以降、 `roles:` 、 `categories:` 、 `constants:` を持つリポジトリの以前の統合ファイル | キーごとに専用のファイル。たとえば `controller_roles:` を持つ `roles.yaml` 。7.x では、どのファイルも提供しないキーについて警告付きで引き続き読み取られますが、8.0 では読み取られなくなります。 [ロール](repositories/roles.html) 、 [カテゴリ](repositories/categories.html) 、 [定数](repositories/constants.html) を参照してください。 |
 

@@ -150,6 +150,8 @@ Die Formulare, Kategorien und Konstanten stellen ein ganzes Backup auf einmal wi
 
 Ab 7.9.0 legt **Neues Inventar** das Inventar zuerst im Ordner der lokalen Inventare an, sodass kein Repository nötig ist, um eines zu beginnen. Es fragt zuerst den Namen des Inventars, bei der Eingabe geprüft: Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche, und noch kein Inventar dieses Namens. Das Inventar ist dann ein Ordner von [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) mit seinem `inventory.yaml` und `group_vars/all.yaml`, und ein Formular nennt es mit `inventory:` wie jedes andere.
 
+Im Explorer fragen zwei Schaltflächen in der Zeile eines Inventars, **Neue Gruppenvariablen-Datei** und **Neue Host-Variablen-Datei**, nach dem Namen einer Gruppe oder eines Hosts und legen deren Datei an, `group_vars/<name>.yaml` oder `host_vars/<name>.yaml`. Ein dynamisches Inventar, eine YAML-Datei mit einem `plugin:`, zeigt keine Gruppen oder Hosts: Die Tabs **Visuell** und **Vorschau** sagen, welches Plugin seine Hosts liest, wenn das Playbook läuft, und bearbeitet wird es im Tab **YAML**.
+
 Sein **Push**, orange, sobald es gespeichert ist, sichert es in Git: Jedes Inventar-Repository ist ein Inventar, daher geht es immer in ein neues Repository. **Neues Repository** in seinem Dialog öffnet den Dialog **Neu** der Repositories, nach dem Inventar benannt und mit der Verwendung **Inventare** angehakt; sobald das Repository geklont ist, zieht das Inventar dorthin um und wird gepusht. Das braucht `allowInventoryDesign` und Zugriff auf **Einstellungen > Verbindungen > Repositories**.
 
 ---

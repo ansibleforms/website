@@ -29,7 +29,7 @@ Todo usuario puede, salvo que uno de sus roles desactive la opción de rol `allo
 
 ## Todas las delegaciones, en la configuración
 
-**Configuración > Acceso > Delegaciones** lista las delegaciones de todos los usuarios, para un admin, con el icono de un usuario, un grupo o un rol delante de cada delegado. **Nueva delegación** y **Editar** abren el mismo diálogo, también con **Usuario**. Una delegación también puede venir de un repositorio con el tipo de uso **Delegaciones**, en una lista `controller_approval_delegations:` (consulta [Configuración como código](../../repositories/config-types.html#approval-delegations)), o de la sección `approval_delegations:` de la semilla de configuración:
+**Configuración > Acceso > Delegaciones** lista las delegaciones de todos los usuarios, para quienes tienen la opción de rol `showSettings` o, desde la 7.13.0, `showAccessSettings`, con el icono de un usuario, un grupo o un rol delante de cada delegado. **Nueva delegación** y **Editar** abren el mismo diálogo, también con **Usuario**. Una delegación también puede venir de un repositorio con el tipo de uso **Delegaciones**, en una lista `controller_approval_delegations:` (consulta [Configuración como código](../../repositories/config-types.html#approval-delegations)), o de la sección `approval_delegations:` de la semilla de configuración:
 
 ```yaml
 controller_approval_delegations:

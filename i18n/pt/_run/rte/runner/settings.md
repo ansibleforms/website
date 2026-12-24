@@ -50,7 +50,7 @@ Estas dizem onde e como correm as suas tarefas.
 | `RTE_DRAIN_SECONDS` | `25` por predefinição. Aceite porque a página do runner a define, e não usada: o contentor de uma tarefa continua através de um reinício |
 | `RTE_IMAGE` | A imagem que o contentor de cada tarefa corre, com python e ansible-core (predefinição `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` ou `kubernetes`: o que executa os contentores das tarefas (predefinição `kubernetes` num pod, senão `docker`) |
-| `RTE_ENGINE_SOCKET` | O socket do motor (predefinição `DOCKER_HOST` ou `CONTAINER_HOST`, senão `/var/run/docker.sock` ou `/run/podman/podman.sock`) |
+| `RTE_ENGINE_SOCKET` | O socket unix do motor (predefinição `DOCKER_HOST` ou `CONTAINER_HOST` quando é um endereço `unix://`, qualquer outro é ignorado, senão `/var/run/docker.sock` ou `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | As imagens que uma tarefa pode indicar, padrões separados por vírgulas, `*` para qualquer texto (vazio: qualquer uma que o controlador envie; consulte [Uma imagem por tarefa](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Pastas ou ficheiros que o contentor de cada tarefa recebe, `source:container[:ro\|rw]` separados por vírgulas, só de leitura salvo `rw`. A origem é o caminho do próprio runner: consulte [Pastas do host nas tarefas](docker.html#host-folders-in-the-jobs), e em Kubernetes [Os volumes do runner nas tarefas](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PROCESS_MAX_BUFFER` | O máximo de saída de uma tarefa que envia por fluxo, em bytes, `52428800` (50 MB) por predefinição |
@@ -58,7 +58,7 @@ Estas dizem onde e como correm as suas tarefas.
 | `PYTHONPATH` | Definida no runner, também chega a cada tarefa: para bibliotecas python montadas com `RTE_JOB_MOUNTS` |
 | `TZ` | O fuso horário, que também chega a cada tarefa |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` também podem ser definidas na página do runner, no separador Definições, como para o runner Node: um valor aí prevalece sobre a variável (consulte [O separador Definições](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` e `RTE_DRAIN_SECONDS` também podem ser definidas na página do runner, no separador Definições, como para o runner Node: um valor aí prevalece sobre a variável (consulte [O separador Definições](../../runners/runner-page.html#the-settings-tab)). Uma variável fora dos [seus limites](../../runners/runner-page.html#the-settings-tab), ou que não é um número inteiro, não é usada: usa-se a predefinição, com um aviso no registo.
 
 ---
 

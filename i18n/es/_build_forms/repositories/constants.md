@@ -63,9 +63,9 @@ Todo formulario tiene todas las constantes, nombradas como se nombra un campo, e
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Un marcador entra en una constante como entra en un campo de expresión: `$(VCENTER)` da el mapa entero, `$(VCENTER.fqdn)` uno de sus valores, `$(DATACENTERS[0])` el primero de una lista. Un valor de los `varsFiles` del formulario se nombra igual, así que mantén sus nombres distintos de los de las constantes.
+Un marcador entra en una constante como entra en un campo de expresión: `$(VCENTER)` da el mapa entero (como expresión completa, solo con `runLocal: true`), `$(VCENTER.fqdn)` uno de sus valores, `$(DATACENTERS[0])` el primero de una lista. Un valor de los `varsFiles` del formulario se nombra igual, así que mantén sus nombres distintos de los de las constantes.
 
-Una constante no es por sí misma una extravar: el playbook recibe los campos del formulario, no sus constantes. Para pasar una, dásela a un campo, como hace arriba el campo `local_out` `vcenter` (consulta [Expresiones locales](../expressions/local.html)). Un relanzamiento y un trabajo almacenado nunca conservan una constante, y leen la del momento.
+Una constante no es por sí misma una extravar: el playbook recibe los campos del formulario, no sus constantes. Para pasar una, dásela a un campo, como hace arriba el campo `local_out` `vcenter` (consulta [Expresiones locales](../expressions/local.html)). Un trabajo almacenado nunca conserva una constante, y lee la del momento. Lo mismo hace un relanzamiento con cambios, o con la validación del lanzamiento en `enforce`; cualquier otro relanzamiento [tal como se ejecutó](../launch-validation/relaunching.html#two-kinds-of-relaunch) vuelve a enviar los valores de la primera ejecución.
 
 ---
 
@@ -75,7 +75,7 @@ La sección **Constantes** del Diseñador edita las constantes, con la [opción 
 
 | Pestaña | Qué muestra |
 |---|---|
-| **Visual** | Las constantes como esquema: **Agregar constante**, **Agregar subclave**, una clave puesta bajo la clave de arriba o sacada de bajo su clave |
+| **Visual** | Las constantes como esquema: **Agregar constante**, una clave subida o bajada, puesta bajo la clave de arriba o sacada de bajo su clave. **Agregar subclave** está en **Editar constantes**, en la barra de herramientas |
 | **YAML** | El archivo tal cual, con sus comentarios, y solo su clave superior `controller_constants:` |
 | **Vista previa** | Cada constante con su referencia, `$(NAME)`, para copiarla, y los formularios que la usan |
 

@@ -31,6 +31,8 @@ Strona runnera pokazuje jego pola na kartach, a do tego to, co na nim działa:
 
 Każda karta ma własny adres, np. `/settings/runners/<id>/rte` dla Ustawień, więc link lub zakładka ją otwiera. Runner bez danej karty otwiera się na Szczegóły.
 
+**Nazwa** to nazwa, którą runner się loguje, czyli jego `RTE_NAME`. Po zmianie nazwy tutaj ustaw `RTE_NAME` na nową nazwę tam, gdzie działa runner, i zrestartuj go, w przeciwnym razie runner z `CONTROLLER_URL` prosi o dołączenie jako nowy, pod starą nazwą. Zmień też `runner:` w formularzach, które go wskazują.
+
 **Typ** i **Tryb** są tylko do odczytu: runner zachowuje swój typ, a jego tryb to ten, z którym dołączył. **Wersja** to wydanie runnera AnsibleForms, kreska, dopóki się nie połączy; dla innego produktu to wersja odczytana przy ostatnim teście połączenia.
 
 **Połączenie** to plakietka, **Połączony** lub **Niepołączony**. Po najechaniu **Połączony** pokazuje węzeł kontrolera, który trzyma jego gniazdo, wydanie runnera i ile jego zadań działa. **Niepołączony** oznacza, że żaden węzeł kontrolera nie trzyma do niego gniazda: sprawdź, czy runner działa, jego adres lub `CONTROLLER_URL` oraz jego token.
@@ -49,9 +51,9 @@ Karta Ustawienia pozwala zarządzać runnerem AnsibleForms z kontrolera, bez edy
 
 | Ustawienie | Odpowiada | Co robi |
 |---|---|---|
-| Maks. równoczesnych zadań | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Ile playbooków uruchamia naraz, domyślnie `10`; `0` oznacza brak limitu |
-| Pamięć podręczna plików | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Ile plików zadań wysłanych przez kontroler przechowuje, w MB, domyślnie `1024`; `0` nie przechowuje żadnych |
-| Czas oczekiwania przy zatrzymaniu | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Jak długo zatrzymywany [runner Node](../rte/run.html) czeka na swoje działające playbooki, domyślnie `25` sekund. Runner AnsibleForms tego nie używa: kontenery jego zadań działają dalej, gdy się restartuje |
+| Maks. równoczesnych zadań | [`RTE_MAX_JOBS`](../customization/server.html#env_RTE_MAX_JOBS) | Ile playbooków uruchamia naraz, domyślnie `10`, a najwyżej `10000`; `0` oznacza brak limitu |
+| Pamięć podręczna plików | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Ile plików zadań wysłanych przez kontroler przechowuje, w MB, domyślnie `1024`, a najwyżej `1048576`; `0` nie przechowuje żadnych |
+| Czas oczekiwania przy zatrzymaniu | [`RTE_DRAIN_SECONDS`](../customization/server.html#env_RTE_DRAIN_SECONDS) | Jak długo zatrzymywany [runner Node](../rte/run.html) czeka na swoje działające playbooki, domyślnie `25` sekund, a najwyżej `86400`. Runner AnsibleForms tego nie używa: kontenery jego zadań działają dalej, gdy się restartuje |
 | Pliki zadań | [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | **Transfer**: kontroler wysyła pliki zadania razem z zadaniem. **Lokalnie**: działa z własnych zamontowanych folderów |
 
 **Która wartość wygrywa.** Wartość na stronie wygrywa z tą samą zmienną ustawioną na runnerze. Pole pozostawione puste używa własnej zmiennej runnera, a w przeciwnym razie wartości domyślnej. Pod każdym polem strona mówi, która to: **Zastępuje RTE_MAX_JOBS ustawioną na runnerze (3)** albo **Puste: runner używa własnej RTE_MAX_JOBS, 3**; tekst zastępczy pokazuje wartość, którą oznacza puste pole.

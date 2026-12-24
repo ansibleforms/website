@@ -29,8 +29,8 @@ De stap **Aanmelding** bevat elk veld van het type, het adres inbegrepen; er is 
 
 | Typen | Velden van de stap Aanmelding |
 |---|---|
-| Elk type behalve CyberArk en Ondertekeningssleutel | Het wachtwoord, of wat ervoor in de plaats komt: het **Wachtwoord** van LDAP (het bindwachtwoord), het **Client secret** van Entra ID en Open ID, het **Token** van HashiCorp Vault en AnsibleForms, het **API-token** van Semaphore, Rundeck en Jenkins, het **Token** of **Wachtwoord** van AWX, AAP, Ascender en Git, het **Wachtwoord of token** van een container-registry. Geen voor een SSH-privésleutel of een SMTP-relay; optioneel met een Entra ID-certificaat |
-| Elk type behalve HashiCorp Vault, AnsibleForms, Semaphore, Rundeck en Ondertekeningssleutel | De gebruiker: de AppID van CyberArk, de bind-DN van LDAP, de client ID van Entra ID en Open ID; verplicht voor een container-registry. Geen met **Token** (AWX, AAP, Ascender, Git) of **Geen aanmelding** (SMTP) |
+| Elk type behalve CyberArk en Ondertekeningssleutel | Het wachtwoord, of wat ervoor in de plaats komt: het **Wachtwoord van de bind-gebruiker** van LDAP, het **Client secret** van Entra ID en Open ID, het **Token** van HashiCorp Vault, AnsibleForms en Trace-collector, het **API-token** van Semaphore, Rundeck en Jenkins, het **Token** of **Wachtwoord** van AWX, AAP, Ascender en Git, het **Wachtwoord of token** van een container-registry. Geen voor een SSH-privésleutel of een SMTP-relay; optioneel met een Entra ID-certificaat |
+| Elk type behalve HashiCorp Vault, AnsibleForms, Semaphore, Rundeck en Ondertekeningssleutel | De gebruiker: de AppID van CyberArk, de bind-DN van LDAP, de client ID van Entra ID en Open ID; verplicht voor een container-registry, optioneel voor een trace-collector. Geen met **Token** (AWX, AAP, Ascender, Git) of **Geen aanmelding** (SMTP) |
 | SSH, Database | **Host** en **Poort**; voor een database ook de **Engine** en de **Database** |
 | SSH | Vanaf 7.6.0 **Aanmelden met**: **Wachtwoord**, of **Privésleutel** met de **Privésleutel** en een optionele **Wachtwoordzin** |
 | AWX, AAP, Ascender, Git | Vanaf 7.6.0 **Aanmelden met**: **Token** (geen gebruiker) of **Wachtwoord** (een gebruiker en zijn wachtwoord) |
@@ -41,9 +41,10 @@ De stap **Aanmelding** bevat elk veld van het type, het adres inbegrepen; er is 
 | Open ID | **Issuer** (verplicht) en **Omleidings-URI** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Server**, het adres waarbij het zich aanmeldt, verplicht, met **Certificaatcontrole overslaan** en de **CA-bundel** |
 | CyberArk | **Clientcertificaat** en **Clientsleutel** |
+| Trace-collector | **Token-header**, de header die het token draagt, `Authorization` indien leeg |
 | Ondertekeningssleutel | De **Privésleutel** van cosign (verplicht) en het wachtwoord ervan, de **Wachtwoordzin** |
 
-Met **Verwijzen naar een sleutel** worden gebruiker en wachtwoord niet gevraagd: de kluis levert ze. De stap **Aanmelding** houdt dan alleen de adresvelden van het type (SSH, database, mail- en directoryservers, een serveradres, de optionele host en poort van Gebruiker en wachtwoord en API vanaf 7.6.0), en een aanmelding voor Git of een container-registry heeft helemaal geen stap **Aanmelding**: ze wordt opgeslagen vanuit de stap **Opslag**.
+Met **Verwijzen naar een sleutel** worden gebruiker en wachtwoord niet gevraagd: de kluis levert ze. De stap **Aanmelding** houdt dan alleen de adresvelden van het type (SSH, database, mail- en directoryservers, een serveradres, de optionele host en poort van Gebruiker en wachtwoord en API vanaf 7.6.0, de gebruiker en de token-header van een trace-collector), en een aanmelding voor Git of een container-registry heeft helemaal geen stap **Aanmelding**: ze wordt opgeslagen vanuit de stap **Opslag**.
 
 Met **Schrijven naar een sleutel** (vanaf 7.6.0) vraagt de stap **Aanmelding** gebruiker en wachtwoord, met alleen de aanmeldkeuzes met een wachtwoord (zie [Hoe een referentie zich aanmeldt](types.html#how-a-credential-signs-in)), en **Opslaan** schrijft ze op de **Referentie** naar de kluis; AnsibleForms bewaart alleen de kluis en de referentie. Alleen kluizen die schrijven toestaan worden aangeboden, en **Secret store toevoegen** maakt er een met schrijven al aan. Een sleutel waar al een geheim staat, wordt alleen vervangen als **Een bestaand geheim overschrijven** is aangevinkt, zie [Referenties schrijven](../secret-stores/#writing-credentials).
 

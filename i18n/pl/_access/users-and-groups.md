@@ -16,7 +16,7 @@ Lokalni użytkownicy i grupy, obok nich użytkownicy i grupy LDAP i logowania je
 
 ---
 
-Dla administratorów: zarządzaj tym, kto może się logować, w **Ustawienia > Dostęp > Użytkownicy** i **Grupy**, z opcją roli `showSettings`.
+Dla administratorów: zarządzaj tym, kto może się logować, w **Ustawienia > Dostęp > Użytkownicy** i **Grupy**, z opcją roli `showSettings`. Od wersji 7.13.0 wystarcza sama [opcja](repositories/role-options.html) `showAccessSettings`, dla kont i grup, które nie mają więcej uprawnień niż ty.
 
 Wbudowany admin, kolejność logowania i mapowanie ról kont lokalnych są opisane na stronie [Konta lokalne](authentication/local.html).
 

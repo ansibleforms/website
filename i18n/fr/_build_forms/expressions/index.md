@@ -41,7 +41,7 @@ Les expressions JavaScript sont évaluées soit **côté serveur** (par défaut)
 
 Comme les expressions sont évaluées avec la fonction JavaScript `eval`, l'injection de code est un risque potentiel :
 
-- **Les expressions côté serveur** passent d'abord par un filtre : chaque appel doit être une fonction `fn.` ou `fnc.`, et `;`, les template literals, `process.env` et les moyens de sortir d'`eval` (`import`, `require`, `constructor`, ...) sont refusés. Depuis la 7.0.0, le navigateur n'envoie que les valeurs : le serveur prend l'expression elle-même dans le formulaire.
+- **Les expressions côté serveur** passent d'abord par un filtre : chaque appel doit être une fonction `fn.` ou `fnc.`, ou une méthode sur son résultat, et `;`, les template literals, les affectations, `new`, `process.env` et les moyens de sortir d'`eval` (`import`, `require`, `constructor`, ...) sont refusés. Depuis la 7.0.0, le navigateur n'envoie que les valeurs : le serveur prend l'expression elle-même dans le formulaire.
 - **Les expressions côté client** sont évaluées dans le bac à sable du navigateur et peuvent être considérées comme sûres.
 
 La sévérité du filtre dépend de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) :

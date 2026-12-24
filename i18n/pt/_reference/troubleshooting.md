@@ -470,7 +470,7 @@ A linha seguinte dá o motivo. `Request failed with status code 401` significa q
 
 **Como corrigir**
 
-Use **Testar ligação** no runner (**Ligações > Runners**), que responde `Runner connection is OK` quando funciona. Desde a 7.3.0 o token ou o utilizador e a palavra-passe, o endereço e o **CA bundle** estão na credencial do runner, em **Ligações > Credenciais**: renove aí o token ou a palavra-passe, e para erros de certificado cole a CA no seu **CA bundle**. Verifique o nome e as permissões do template. Introduza o endereço sem `/api/v2`: o AnsibleForms acrescenta ele próprio [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX). Consulte [Formulários AWX](forms/awx.html).
+Use **Testar ligação** no runner (**Ligações > Runners**), que responde `Runner connection is OK` quando funciona. Desde a 7.3.0 o token ou o utilizador e a palavra-passe, o endereço e o **CA bundle** estão na credencial do runner, em **Ligações > Credenciais**: renove aí o token ou a palavra-passe, e para erros de certificado cole a CA no seu **CA bundle**. Verifique o nome e as permissões do template. A um endereço sem um caminho de API é acrescentado [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` por predefinição; o AAP 2.5 e posteriores precisam do seu no endereço, como `https://aap.example.com/api/controller/v2`. Consulte [Formulários AWX](forms/awx.html).
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-Um runner que reiniciou enquanto um playbook corria termina a sua tarefa com `[ERROR]: the runner restarted while the playbook ran` na saída da tarefa. Um runner Node em modo base de dados, obsoleto, regista as suas próprias:
+Um runner que reiniciou e perdeu um playbook termina a sua tarefa com `[ERROR]: the runner restarted while the playbook ran` na saída da tarefa. A partir da 7.10.0, um playbook que guardou pontos de controlo não é abandonado, mas fica `paused`, com `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`. Um runner Node em modo base de dados, obsoleto, regista as suas próprias:
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,13 +495,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Porque acontece**
 
-Uma tarefa pertence ao runner ou ao nó que a executa ou acompanha: um playbook ao seu runner, qualquer outra tarefa (um job AWX, os passos de um formulário multistep) ao nó do controlador que a iniciou. Quando um nó reinicia, termina as suas próprias tarefas por concluir. Quando desaparece, um pod substituído por exemplo, o worker termina as suas tarefas assim que deixa de responder durante dois minutos. O [runner AnsibleForms](rte/runner/) executa cada tarefa num contentor próprio, que continua sem ele: depois de reiniciar, encontra o contentor e continua a ler, e só uma tarefa cujo contentor desapareceu termina como abandonada. O [runner Node](rte/run.html) executa os seus playbooks dentro do seu próprio contentor, por isso terminam com ele. Um runner num modo socket que volta sem uma tarefa que estava a executar, um contentor novo sem o seu spool por exemplo, faz com que essa tarefa termine como abandonada. Um runner Node que está a parar espera [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pelos seus playbooks primeiro. A cada hora, as tarefas que nenhum runner executa, iniciadas há mais de um dia e sem saída há um dia, também são marcadas como abandonadas.
+Uma tarefa pertence ao runner ou ao nó que a executa ou acompanha: um playbook ao seu runner, qualquer outra tarefa (um job AWX, os passos de um formulário multistep) ao nó do controlador que a iniciou. Quando um nó reinicia, termina as suas próprias tarefas por concluir. Quando desaparece, um pod substituído por exemplo, o worker termina as suas tarefas assim que deixa de responder durante dois minutos. O [runner AnsibleForms](rte/runner/) executa cada tarefa num contentor próprio, que continua sem ele: depois de reiniciar, encontra o contentor e continua a ler, e só uma tarefa cujo contentor desapareceu termina como abandonada, ou em pausa com pontos de controlo. O [runner Node](rte/run.html) executa os seus playbooks dentro do seu próprio contentor, por isso param com ele. Um runner num modo socket que volta sem uma tarefa que estava a executar, um contentor novo sem o seu spool por exemplo, faz com que essa tarefa termine da mesma forma. Um runner Node que está a parar espera [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) pelos seus playbooks primeiro. A cada hora, as tarefas que nenhum runner executa, iniciadas há mais de um dia e sem saída há um dia, também são marcadas como abandonadas.
 
 Desde a 7.3.0 uma tarefa no AWX, AAP ou Ascender continua no seu runner: logo depois de um reinício a abandonar, um nó volta a acompanhá-la, se tiver começado nas últimas 24 horas, e termina com o que realmente aconteceu lá. O registo diz então `Following <n> abandoned job(s) again on their runner`.
 
 **Como corrigir**
 
-Relance uma tarefa de playbook. Reinicie ou atualize os runners Node e os nós do controlador quando não houver nenhuma tarefa em execução, e dê a um runner Node que está a parar tempo suficiente (consulte [Quando um runner para ou morre](rte/several.html#when-a-runner-stops-or-dies)). Verifique se o playbook terminou realmente nos hosts geridos antes de relançar, porque pode ter sido executado parcialmente.
+Relance uma tarefa de playbook abandonada, e use **Retomar** numa em pausa (consulte [Retomar após o reinício de um runner](jobs/pausing.html#resuming-after-a-runner-restart)). Reinicie ou atualize os runners Node e os nós do controlador quando não houver nenhuma tarefa em execução, e dê a um runner Node que está a parar tempo suficiente (consulte [Quando um runner para ou morre](rte/several.html#when-a-runner-stops-or-dies)). Verifique se o playbook terminou realmente nos hosts geridos antes de relançar, porque pode ter sido executado parcialmente.
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Porque acontece**
 
-O servidor verificou os valores dos campos contra as regras do formulário e encontrou campos em falta ou inválidos; a resposta lista-os em `details`. Um lançamento sem `rawFormData` também é recusado. Um formulário que ainda não pode ser verificado, como um assistente, é recusado com `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
+O servidor verificou os valores dos campos contra as regras do formulário e encontrou campos em falta ou inválidos; a resposta lista-os em `details`. Um lançamento sem `rawFormData` também é recusado. Um [assistente](launch-validation/rolling-it-out.html#wizard-forms) é verificado passo a passo, e recusado quando o seu lançamento não envia os valores dos seus passos.
 
 A partir da 7.6.0, a mensagem do formulário indica os campos pelas suas etiquetas, os que faltam preencher e aqueles cujos valores ainda estão a carregar: *Os dados do formulário não são válidos. Por preencher: Owner. Ainda a carregar: Disks.*
 

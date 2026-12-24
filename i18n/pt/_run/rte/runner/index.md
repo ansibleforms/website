@@ -95,8 +95,8 @@ Duas definições moldam um runner: como se encontra com o controlador, e o que 
 
 | `RTE_ENGINE` | O que o runner precisa |
 |---|---|
-| `docker` | O socket do Docker montado (`RTE_ENGINE_SOCKET` ou `DOCKER_HOST` quando está noutro sítio) |
-| `podman` | O socket do Podman montado (`RTE_ENGINE_SOCKET` ou `CONTAINER_HOST` quando está noutro sítio) |
+| `docker` | O socket do Docker montado (`RTE_ENGINE_SOCKET`, ou um `DOCKER_HOST` `unix://`, quando está noutro sítio) |
+| `podman` | O socket do Podman montado (`RTE_ENGINE_SOCKET`, ou um `CONTAINER_HOST` `unix://`, quando está noutro sítio) |
 | `kubernetes` | Um pod cuja service account tem a [Role](kubernetes.html#the-role) de que precisa |
 
 Sem `RTE_ENGINE` escolhe `kubernetes` quando corre num pod, senão `docker`.

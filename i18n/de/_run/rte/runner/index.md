@@ -95,8 +95,8 @@ Zwei Einstellungen prägen einen Runner: wie er den Controller trifft und was di
 
 | `RTE_ENGINE` | Was der Runner braucht |
 |---|---|
-| `docker` | Den eingehängten Docker-Socket (`RTE_ENGINE_SOCKET` oder `DOCKER_HOST`, wenn er woanders liegt) |
-| `podman` | Den eingehängten Podman-Socket (`RTE_ENGINE_SOCKET` oder `CONTAINER_HOST`, wenn er woanders liegt) |
+| `docker` | Den eingehängten Docker-Socket (`RTE_ENGINE_SOCKET` oder ein `DOCKER_HOST` mit `unix://`, wenn er woanders liegt) |
+| `podman` | Den eingehängten Podman-Socket (`RTE_ENGINE_SOCKET` oder ein `CONTAINER_HOST` mit `unix://`, wenn er woanders liegt) |
 | `kubernetes` | Einen Pod, dessen Service-Account die nötige [Role](kubernetes.html#the-role) hat |
 
 Ohne `RTE_ENGINE` wählt er `kubernetes`, wenn er in einem Pod läuft, sonst `docker`.

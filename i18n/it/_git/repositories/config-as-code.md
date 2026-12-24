@@ -78,8 +78,13 @@ Un repository usato per un tipo resta allineato con l'app in entrambe le direzio
 
 | Direzione | Cosa succede |
 |---|---|
-| Da git all'app | Dopo ogni pull, clone o reset del repository, e all'avvio del server, i suoi file vengono letti: un nome nuovo crea un oggetto, una voce cambiata lo cambia, una voce rimossa lo rimuove |
+| Da git all'app | Dopo ogni pull, clone o reset del repository, e all'avvio del server, i suoi file vengono letti: un nome nuovo crea un oggetto, una voce cambiata lo cambia, una voce rimossa lo rimuove. Dopo un reset, un oggetto senza una voce resta invece nell'app, scollegato dal repository |
 | Dall'app a git | Un salvataggio nell'app scrive nel file della voce: solo i campi cambiati, mantenendo i commenti, le altre chiavi e le altre voci del file. Un oggetto nuovo va in fondo al primo file che dà la chiave del tipo, altrimenti in un file con il nome del tipo nella radice (`credentials.yaml`, `delegations.yaml`), creato apposta; un'eliminazione rimuove la sua voce. Attende il **Push** del repository |
+
+Ciò che una voce omette, o rimuove di proposito, segue due regole, a parte i ruoli, le categorie e gli ambienti di esecuzione:
+
+- **Una chiave rimossa** da una voce di una lista torna al valore che riceve un oggetto nuovo; solo un segreto viene conservato. In un tipo che è una sola mappa, come `controller_defaults:`, ciò che il file omette resta come lo ha l'app.
+- **`state: absent`** in una voce di una lista rimuove il suo oggetto, come fa la rimozione della voce, anche dopo un reset. Il config seed non lo accetta.
 
 Alcune voci non vengono applicate così come sono, e l'output del pull lo dice:
 

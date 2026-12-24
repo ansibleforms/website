@@ -84,7 +84,7 @@ Sekcja **Kategorie** projektanta edytuje kategorie, z [opcją roli](role-options
 
 | Karta | Co pokazuje |
 |---|---|
-| **Wizualny** | Kategorie jako tabelę: **Dodaj kategorię**, **Dodaj podkategorię**, przesuwanie w górę lub w dół, zagnieżdżanie pod kategorią powyżej lub wyjmowanie z rodzica |
+| **Wizualny** | Kategorie jako tabelę: **Dodaj kategorię**, przesuwanie w górę lub w dół, zagnieżdżanie pod kategorią powyżej lub wyjmowanie z rodzica. **Dodaj podkategorię** jest w **Edytuj kategorie** na pasku narzędzi |
 | **YAML** | Plik taki, jaki jest, z zachowaniem komentarzy, z samym kluczem najwyższego poziomu `controller_categories:` |
 | **Podgląd** | Menu strony Formularze zbudowane z nich |
 

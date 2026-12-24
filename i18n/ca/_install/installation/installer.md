@@ -117,7 +117,7 @@ Amb Docker o Podman, la carpeta conté el fitxer compose i el seu `.env` amb els
 
 **Admin.** La contrasenya de l'usuari `admin`, escrita dues vegades perquè un error tipogràfic no et deixi fora. Si es deixa buida, l'instal·lador en genera una de robusta.
 
-**El final.** L'instal·lador genera la contrasenya de la base de dades i els secrets, inicia AnsibleForms i espera que respongui. Després mostra l'adreça que cal obrir, l'usuari i la contrasenya, i la carpeta. Els runners instal·lats per a ell demanen unir-s'hi, i un administrador els aprova a **Connexions > Runners** (consulta [Un runner](#a-runner)).
+**El final.** L'instal·lador genera les contrasenyes de la base de dades i els secrets (a Docker i Podman, la contrasenya de root de MySQL és `MYSQLDB_ROOT_PASSWORD` al `.env` de la carpeta), inicia AnsibleForms i espera que respongui. Després mostra l'adreça que cal obrir, l'usuari i la contrasenya, i la carpeta. Els runners instal·lats per a ell demanen unir-s'hi, i un administrador els aprova a **Connexions > Runners** (consulta [Un runner](#a-runner)).
 
 ---
 
@@ -204,7 +204,7 @@ Com a root, *Directament en aquest servidor* (`--mode native`) instal·la un bui
 | Què | Com s'executa |
 |---|---|
 | El builder | El seu binari estàtic de la [release del builder](https://github.com/ansibleforms/builder/releases) a la versió de l'aplicació, comprovat amb el seu `SHA256SUMS`. S'executa com el servei `ansibleforms-builder`, amb un usuari de sistema del mateix nom |
-| BuildKit | La release de [moby/buildkit](https://github.com/moby/buildkit) que fixa l'instal·lador, `v0.35.1`, comprovada amb el SHA-256 que l'instal·lador també fixa. S'executa com el servei de root `ansibleforms-buildkitd`, que el servei del builder requereix |
+| BuildKit | La release de [moby/buildkit](https://github.com/moby/buildkit) que fixa l'instal·lador, comprovada amb el SHA-256 que també fixa. S'executa com el servei de root `ansibleforms-buildkitd`, que el servei del builder requereix |
 
 `builder.env` conté les claus del `.env` d'un builder, més `BUILDER_WORK_PATH`, el `data/` de la carpeta, i `BUILDKIT_HOST`, el socket de BuildKit `unix:///run/buildkit/buildkitd.sock`, que només el grup del builder pot obrir. Els passos de les compilacions comparteixen la xarxa del servidor.
 
@@ -273,7 +273,7 @@ sudo /usr/local/bin/ansibleforms-installer backup
 sudo /usr/local/bin/ansibleforms-installer upgrade
 ```
 
-`uninstall` pregunta **Suprimir també les dades (base de dades, formularis, playbooks, logs)?**. Per suprimir-les, escriu el nom de la instància (la release de Helm a Kubernetes); altrament elimina els contenidors, els pods o els serveis i conserva les dades.
+`uninstall` pregunta **Suprimir també les dades (base de dades, formularis, playbooks, logs)?**. Per suprimir-les, escriu el nom de la instància (la release de Helm a Kubernetes); altrament elimina els contenidors, els pods o els serveis i conserva les dades. Amb `--yes`, o sense terminal, no demana cap nom: `uninstall --yes` conserva les dades, i `uninstall --purge --yes` les suprimeix a l'instant. Sense terminal i sense `--yes`, no elimina res.
 
 {: .warning }
 > **A Kubernetes, suprimir les dades suprimeix tot l'espai de noms** amb tot el que conté, també el que no és d'AnsibleForms. Conservar les dades manté els volums i els Secrets, i l'instal·lador imprimeix l'ordre que els suprimeix més endavant.
@@ -327,7 +327,7 @@ A Docker i Podman, aquestes variables d'entorn anomenen una altra imatge per ins
 
 ## Desatès
 
-Amb `--yes`, o sense terminal, l'instal·lador no pregunta res: les opcions responen les seves preguntes i els valors predeterminats responen la resta. Se salta l'idioma, les novetats, la contrasenya de l'administrador (generada, tret que `--admin-password` en doni una) i la revisió, i en canvi imprimeix l'enllaç a les novetats. Només instal·la un Docker o un Podman que falti amb `--install-runtime` o `--yes`, i un runner o un builder necessita `--app-url`. Sense `--join`, demana unir-se i espera l'aprovació d'un administrador; amb aquesta opció, s'aprova a l'instant. Un controlador a Docker, que instal·la Docker quan falta:
+Amb `--yes`, o sense terminal, l'instal·lador no pregunta res: les opcions responen les seves preguntes i els valors predeterminats responen la resta. Se salta l'idioma, les novetats, la contrasenya de l'administrador (generada, tret que `--admin-password` en doni una) i la revisió, i en canvi imprimeix l'enllaç a les novetats. Només instal·la un Docker o un Podman que falti amb `--install-runtime` o `--yes`, i un runner o un builder necessita `--app-url`. Només confia en un certificat autosignat d'aquesta adreça amb `--yes`, i sense aquesta opció s'atura. Sense `--join`, demana unir-se i espera l'aprovació d'un administrador; amb aquesta opció, s'aprova a l'instant. Un controlador a Docker, que instal·la Docker quan falta:
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \

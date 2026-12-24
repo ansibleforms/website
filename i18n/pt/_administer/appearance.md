@@ -105,7 +105,7 @@ Escolha um ficheiro, veja a sua pré-visualização em **Novo ícone** e clique 
 | Campo | Significado |
 |---|---|
 | **Ícone** | O ícone antes da etiqueta, escolhido de uma lista |
-| **Etiqueta** | O texto da ligação |
+| **Etiqueta** | O texto da ligação, com 30 caracteres no máximo |
 | **Endereço** | Um site (`https://…`) ou uma página da aplicação (`/forms/all`) |
 | **Novo separador** | Abre a ligação num novo separador do navegador |
 
@@ -138,7 +138,7 @@ O cabeçalho e a página de início de sessão mostram as etiquetas ativadas pel
 
 | Campo | Significado |
 |---|---|
-| **Etiqueta** | O texto da etiqueta, como PRODUCTION |
+| **Etiqueta** | O texto da etiqueta, como PRODUCTION, com 40 caracteres no máximo |
 | **Cor** | Azul, verde, âmbar, laranja, vermelho ou cinzento, como amostras redondas; vermelho de início |
 
 Uma pré-visualização mostra o cabeçalho com todas as etiquetas ativadas e a nova à medida que é escrita. Uma etiqueta nova fica ativada e vem depois das outras. A sua página tem um separador, **Detalhes**, com os mesmos campos, a sua **Ordem** entre as etiquetas (a mais baixa primeiro), o interruptor **Ativada** e a pré-visualização, todos gravados com **Guardar**.

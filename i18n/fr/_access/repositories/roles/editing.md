@@ -40,7 +40,7 @@ Les rôles se modifient sous **Paramètres > Accès > Rôles**, et un enregistre
 
 ## Qui peut les modifier
 
-Un utilisateur ayant accès aux paramètres modifie les rôles, mais seul un admin change qui est admin, par le rôle `admin` ou par un rôle avec l'option `admin`, ou retire une option aux admins. Aucun enregistrement ne peut retirer l'administration, la connexion (`allowLogin`) ou les paramètres (`showSettings`) à l'admin qui enregistre. Un enregistrement est refusé tant que quelqu'un détient le [verrou du concepteur](../../designer/lock.html).
+Un utilisateur avec l'option de rôle `showSettings` modifie les rôles ; avec `showAccessSettings` seule, depuis la 7.13.0, ils sont en lecture seule. Seul un admin change qui est admin, par le rôle `admin` ou par un rôle avec l'option `admin`, ou retire une option aux admins. Aucun enregistrement ne peut retirer l'administration, la connexion (`allowLogin`) ou les paramètres (`showSettings`) à l'admin qui enregistre. Un enregistrement est refusé tant que quelqu'un détient le [verrou du concepteur](../../designer/lock.html).
 
 ---
 

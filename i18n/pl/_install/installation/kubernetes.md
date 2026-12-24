@@ -288,6 +288,19 @@ ingress:
     enabled: true
 ```
 
+Z ingress-nginx mogą być potrzebne jeszcze dwie adnotacje. Odrzuca on żądanie powyżej 1 MB, a więc i przesłanie większego pliku, chyba że `proxy-body-size` pozwala na więcej. Chart ustawia też `rewrite-target: /`, co psuje podścieżkę: gdy `ingress.path` i [`BASE_URL`](../customization/server.html#env_BASE_URL) wskazują podścieżkę, np. `/ansibleforms`, usuń tę adnotację przez `null`:
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+Z ingress i usługą `ClusterIP` chart ustawia [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, dla jednego kontrolera ingress z przodu. Gdy przed nim stoi jeszcze inne proxy, ustaw własną wartość w `applications.server.env`.
+
 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) chartu opisuje TLS za ingress, łącznie z ustawieniem backendu, którego wymaga HTTPS na serwerze.
 
 </div>
@@ -411,6 +424,9 @@ Usunięcie przestrzeni nazw również usuwa wszystko, co się w niej znajduje. W
 
 * **Własna baza danych** : ustaw `mysql.enabled: false` i wskaż AnsibleForms istniejący serwer MySQL
 * **Formularze z ConfigMap** : dostarcz pliki formularzy i `custom.js` przez ConfigMapy. `forms.configMap`, dla `config.yaml`, jest przestarzałe od 7.11.0 i zostanie usunięte w 8.0: trzymaj role, kategorie i stałe w repozytorium
+* **Strony ustawień tylko do odczytu** : chart ustawia [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, więc zmienne środowiskowe zmienia się w values, w `applications.server.env`
+* **Zasady sieciowe** : `networkPolicy.enabled` dopuszcza do MySQL z chartu tylko serwer, a `networkPolicy.server` ogranicza, kto może łączyć się z serwerem. Obie opcje są domyślnie wyłączone i wymagają wtyczki sieciowej, która je egzekwuje
+* **Restarty po zmianie** : `rollOnChange.enabled`, domyślnie włączone, restartuje pody, gdy aktualizacja zmienia Secret chartu lub `my.cnf` MySQL; `rollOnChange.external` robi to dla twojego własnego Secret lub ConfigMap z formularzami
 * **HTTPS za ingress**, zasoby, rozmieszczenie na węzłach i prywatne rejestry
 * **Runner obok aplikacji** : jego token, własne środowisko wykonawcze lub całkowity jego brak
 

@@ -41,6 +41,10 @@ O painel principal mostra todos os formulários disponíveis organizados por cat
 
 ![Painel](../assets/screenshots/dashboard.jpg)
 
+A lupa no cabeçalho, `/` ou `Ctrl+K` (`Cmd+K` num Mac) abre uma pesquisa nos formulários e nas páginas que pode abrir: as setas percorrem os resultados e `Enter` abre um.
+
+Depois de uma atualização, um separador do navegador que já estava aberto mostra *Está disponível uma versão mais recente do AnsibleForms.* por baixo do cabeçalho. **Recarregar** carrega a nova versão; nada se recarrega sozinho, por isso guarde primeiro o que escreveu num formulário.
+
 ---
 
 ## Um formulário

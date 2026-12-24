@@ -40,8 +40,8 @@ Chaque événement a son propre choix : **Désactivé**, pour vos jobs, ou pour 
 
 | Événement | Quand | Choix | Au départ |
 |---|---|---|---|
-| **Fin des jobs** | Un job se termine, de quelque façon que ce soit | **Mes jobs**, **Jobs de tous** | **Mes jobs** |
-| **Échec des jobs** | Un job échoue, est interrompu ou rejeté, ou finit avec un avertissement | **Mes jobs**, **Jobs de tous** | **Désactivé** |
+| **Fin des jobs** | Un job qu'aucune planification ni **Exécuter plus tard** n'a lancé se termine, de quelque façon que ce soit | **Mes jobs**, **Jobs de tous** | **Mes jobs** |
+| **Échec des jobs** | Un job, même planifié, échoue, est interrompu, rejeté ou abandonné, ou finit avec un avertissement | **Mes jobs**, **Jobs de tous** | **Désactivé** |
 | **Début des jobs planifiés** | Une planification ou **Exécuter plus tard** lance un job | **Mes planifications**, **Toutes les planifications** | **Désactivé** |
 | **Fin des jobs planifiés** | Un job lancé par une planification ou par **Exécuter plus tard** se termine | **Mes planifications**, **Toutes les planifications** | **Désactivé** |
 | **Jobs en attente d'approbation** | Un job s'arrête pour une approbation | **À approuver par moi**, **Ceux de tous** | **À approuver par moi** |

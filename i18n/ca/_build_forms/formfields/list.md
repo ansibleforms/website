@@ -14,7 +14,7 @@ Una taula de files, cadascuna editada en un subformulari
 
 ---
 
-Un camp list mostra una taula de files, cadascuna creada i editada en un panell de **subformulari** dedicat (un patró de navegació en profunditat). Substitueix el camp `table`, que es va eliminar a la 7.0.0.
+Un camp list mostra una taula de files, cadascuna creada i editada en un **subformulari** propi, que s'obre en un diàleg des de la 7.11.0. Substitueix el camp `table`, que es va eliminar a la 7.0.0.
 
 ---
 
@@ -22,7 +22,7 @@ Un camp list mostra una taula de files, cadascuna creada i editada en un panell 
 
 El camp list ofereix les possibilitats següents:
 
-- Cada fila s'edita en un subformulari que ocupa el lloc del formulari mentre és obert, amb accés a tots els tipus de camp, incloses les llistes niades.
+- Cada fila s'edita en un subformulari que s'obre en un diàleg sobre el formulari, amb accés a tots els tipus de camp, incloses les llistes niades.
 - El subformulari és un formulari en si mateix, de tipus `subform`, i es pot **reutilitzar en diversos camps list** de formularis diferents (p. ex. un sol subformulari `Address` compartit per clients, proveïdors, comandes…).
 - Les propietats de marcatge (`insertMarker`, `updateMarker`, `deleteMarker`) permeten patrons de playbook idempotents.
 - Amb `allowDelete: false`, les files que ja existien estan protegides; només es poden eliminar les files afegides a la sessió actual (les que porten l'`insertMarker`).

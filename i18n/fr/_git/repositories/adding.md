@@ -39,7 +39,7 @@ Depuis la 7.11.0, un dépôt dont le dernier pull ou push a échoué compte auss
 | **Modifier** | Modifier les champs ci-dessous |
 | **Pull** | Cloner le dépôt, ou faire un pull quand l'arbre de travail existe déjà ; refusé tant qu'il a des modifications pas encore poussées, voir [Modifications locales](pulling.html#local-changes) |
 | **Push** | Committer et pousser l'arbre de travail ; uniquement sur les dépôts ayant un type d'usage coché, et activé seulement tant qu'il y a des modifications non encore poussées |
-| **Réinitialiser** | Supprimer l'arbre de travail et le cloner de nouveau, ce qui abandonne les modifications locales |
+| **Réinitialiser** | Supprimer l'arbre de travail et le cloner de nouveau, ce qui abandonne les modifications locales. Un objet créé dans l'application et jamais poussé reste dans l'application, [délié](config-as-code.html#both-ways-git-and-the-app) |
 | **Modifier les identifiants** | Ouvrir l'onglet **Identifiants** du dépôt, pour choisir l'identifiant qu'utilise git |
 | **Activer** ou **Désactiver** | L'activer ou la désactiver à l'instant, selon le cas (depuis la 7.9.0), voir [Désactiver un dépôt](#turning-a-repository-off) |
 | **Afficher la sortie du dernier pull** | Afficher la sortie de git pour le dernier clonage, pull ou réinitialisation, avec le mot de passe masqué |

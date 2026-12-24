@@ -40,7 +40,7 @@ Die Rollen werden unter **Einstellungen > Zugriff > Rollen** bearbeitet, und ein
 
 ## Wer sie ändern darf
 
-Ein Benutzer mit Zugriff auf die Einstellungen ändert die Rollen, aber nur ein Admin ändert, wer Admin ist, über die Rolle `admin` oder eine Rolle mit der Option `admin`, oder nimmt den Admins eine Option weg. Kein Speichern darf dem speichernden Admin die Admin-Rechte, die Anmeldung (`allowLogin`) oder die Einstellungen (`showSettings`) nehmen. Ein Speichern wird abgelehnt, solange jemand die [Designer-Sperre](../../designer/lock.html) hält.
+Ein Benutzer mit der Rollenoption `showSettings` ändert die Rollen; mit `showAccessSettings` allein, ab 7.13.0, sind sie schreibgeschützt. Nur ein Admin ändert, wer Admin ist, über die Rolle `admin` oder eine Rolle mit der Option `admin`, oder nimmt den Admins eine Option weg. Kein Speichern darf dem speichernden Admin die Admin-Rechte, die Anmeldung (`allowLogin`) oder die Einstellungen (`showSettings`) nehmen. Ein Speichern wird abgelehnt, solange jemand die [Designer-Sperre](../../designer/lock.html) hält.
 
 ---
 

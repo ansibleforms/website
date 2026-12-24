@@ -41,6 +41,10 @@ Het hoofddashboard toont alle beschikbare formulieren, geordend per categorie.
 
 ![Dashboard](../assets/screenshots/dashboard.jpg)
 
+Het vergrootglas in de kopbalk, `/` of `Ctrl+K` (`Cmd+K` op een Mac) opent een zoekvenster over de formulieren en pagina's die je mag openen: met de pijltjestoetsen loop je door de resultaten en `Enter` opent er een.
+
+Na een upgrade toont een tabblad dat al open was *Er is een nieuwere versie van AnsibleForms beschikbaar.* onder de kopbalk. **Herladen** laadt de nieuwe versie; niets herlaadt vanzelf, dus sla eerst op wat je in een formulier hebt getypt.
+
 ---
 
 ## Een formulier

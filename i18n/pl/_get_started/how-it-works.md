@@ -23,7 +23,7 @@ Kontroler to serwer Node.js, który udostępnia aplikację webową i API REST, z
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architektura AnsibleForms</title>
-<desc id="afd-desc">Przeglądarka i opcjonalny klient MCP komunikują się z kontrolerem. Kontroler przechowuje dane w MySQL i w folderze trwałym oraz łączy się ze źródłami danych, magazynami sekretów, repozytoriami git, dostawcami logowania, kanałami powiadomień, serwerami syslog i opcjonalnym dostawcą modelu. Każde zadanie przekazuje runnerowi: playbook trafia do runnera AnsibleForms (jednego lub jednego z kilku, każdy z własnym WebSocketem), który uruchamia ansible-playbook w kontenerze na zadanie, z obrazu środowiska wykonawczego, i odsyła wynik, a szablon lub job do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins. Opcjonalny builder AnsibleForms, któremu kontroler przekazuje budowania, buduje obrazy środowisk wykonawczych.</desc>
+<desc id="afd-desc">Przeglądarka i opcjonalny klient MCP komunikują się z kontrolerem. Kontroler przechowuje dane w MySQL i w folderze trwałym oraz łączy się ze źródłami danych, magazynami sekretów, repozytoriami git, dostawcami logowania, kanałami powiadomień, serwerami syslog, kolektorami śladów i opcjonalnym dostawcą modelu. Każde zadanie przekazuje runnerowi: playbook trafia do runnera AnsibleForms (jednego lub jednego z kilku, każdy z własnym WebSocketem), który uruchamia ansible-playbook w kontenerze na zadanie, z obrazu środowiska wykonawczego, i odsyła wynik, a szablon lub job do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins. Opcjonalny builder AnsibleForms, któremu kontroler przekazuje budowania, buduje obrazy środowisk wykonawczych.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -75,8 +75,8 @@ Kontroler to serwer Node.js, który udostępnia aplikację webową i API REST, z
 <text class="afd-t" x="655" y="217" text-anchor="middle">Powiadomienia</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">poczta, Slack, Teams, webhooki</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Serwery syslog</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">dziennik, ślad audytu</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, kolektory śladów</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">dziennik, audyt, ślady</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Dostawca modelu</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">opcjonalny, asystent czatu</text>
@@ -155,6 +155,7 @@ Każdy z elementów na diagramie ma własną rolę:
 | **Dostawcy logowania** | Logują użytkowników: [LDAP, Entra ID i OIDC](authentication/), obok użytkowników lokalnych |
 | **Kanały powiadomień** | Przenoszą [powiadomienia](notifications/jobs.html) i prośby o zatwierdzenie: [poczta, Slack, Microsoft Teams, Telegram lub webhook](notification-channels.html) |
 | **Serwery syslog** | Odbierają dziennik i ślad audytu na bieżąco, w miarę zapisywania, zobacz [Syslog](production/logs.html#syslog) |
+| **Kolektory śladów** | Opcjonalne, od wersji 7.13.0: odbierają ślad OpenTelemetry każdego zadania, zobacz [Śledzenie](production/tracing.html) |
 | **Klient MCP, czat** | Opcjonalne, oba domyślnie wyłączone: [serwer MCP](mcp/) i [asystent czatu](chat/), który wymaga dostawcy modelu |
 
 Domyślnie jeden kontener uruchamia kontroler, z aplikacją webową i pracą w tle, obok jednego runnera AnsibleForms. Kilka węzłów aplikacji za load balancerem i workera wykonującego pracę w tle opisuje [Skalowanie](production/scaling.html), a więcej runnerów [Kilka runnerów](rte/several.html).
@@ -184,7 +185,7 @@ Uruchomienie przechodzi przez te same kroki, niezależnie od tego, czy pochodzi 
 5. **Zatwierdzenie** : formularz z punktem [`approval`](forms/approval.html) czeka, aż osoba zatwierdzająca zaakceptuje zadanie
 6. **Poświadczenia** : w przypadku playbooka kontroler (nigdy runner) odczytuje poświadczenia formularza z bazy danych lub z [magazynu sekretów](secret-stores/)
 7. **Uruchomienie** : zadanie trafia do swojego runnera, tego, którego formularz wskazuje przez `runner:`, lub domyślnego dla swojego typu. W przypadku playbooka kontroler wysyła zadanie do jego runnera AnsibleForms przez WebSocket tego runnera, z poświadczeniami zaszyfrowanymi dla niego, a runner uruchamia `ansible-playbook` w nowym kontenerze (zobacz [Jak przebiega zadanie](run/)), natomiast AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins uruchamia szablon lub job. [Workflow](workflows/) uruchamia swoje węzły, każdy jako osobne zadanie na własnym runnerze
-8. **Śledzenie** : kontroler zapisuje wynik w bazie danych w miarę jego napływania, wysyłany przez runner przez gniazdo w przypadku playbooka lub odczytywany z pozostałych runnerów. Strona formularza odczytuje zadanie co dwie sekundy, a strona Zadania śledzi je na żywo, gdy kontroler ogłasza każdą zmianę
+8. **Śledzenie** : kontroler zapisuje wynik w bazie danych w miarę jego napływania, wysyłany przez runner przez gniazdo w przypadku playbooka lub odczytywany z pozostałych runnerów. Od wersji 7.12.0, przy włączonym [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) (domyślnie wyłączony), AWX, AAP i Ascender wysyłają każdą zmianę przez swój websocket, zamiast być odpytywane. Strona formularza odczytuje zadanie co dwie sekundy, a strona Zadania śledzi je na żywo, gdy kontroler ogłasza każdą zmianę
 9. **Zakończenie** : zadanie otrzymuje stan końcowy, a jego [`notifications`](notifications/jobs.html) są wysyłane pocztą i do jego [kanałów powiadomień](notification-channels.html), gdy formularz o to prosi
 
 ---
@@ -221,7 +222,7 @@ To baza danych MySQL `AnsibleForms`, tworzona przy pierwszym starcie, chyba że 
 | **Harmonogramy** | [Harmonogramy](jobs/schedules.html), z ich ostatnim uruchomieniem i statusem | Tak, bez ostatniego uruchomienia i statusu |
 | **Użytkownicy i grupy** | Lokalni [użytkownicy i grupy](users-and-groups.html), z hasłami w postaci skrótu, oraz użytkownicy LDAP i SSO, tak jak ich ostatnio zauważono | Tak, bez ich haseł; dla użytkownika LDAP lub SSO tylko opis i zablokowane logowanie |
 | **Poświadczenia** | [Poświadczenia](credentials.html), z sekretami zaszyfrowanymi kluczem [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Tak, bez ich sekretów |
-| **Połączenia** | Runnery, magazyny sekretów, bazy danych, rejestry, repozytoria, kanały powiadomień i serwery syslog | Tak, bez ich sekretów |
+| **Połączenia** | Runnery, magazyny sekretów, bazy danych, rejestry, repozytoria, kanały powiadomień, serwery syslog i kolektory śladów | Tak, bez ich sekretów |
 | **Metody logowania** | Ustawienia [LDAP i SSO](authentication/) | Tak, bez ich sekretów |
 | **Wygląd** | Ustawienia [wyglądu](appearance.html), etykiety i ogłoszenia | Tak |
 | **Zastrzeżenie** | Wersje [zastrzeżenia](disclaimer.html) i to, kto je zaakceptował | Tak, wersje |

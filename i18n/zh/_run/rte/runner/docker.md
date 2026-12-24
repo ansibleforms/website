@@ -43,7 +43,9 @@ docker run -d --name af-runner --hostname af-runner --restart unless-stopped \
   ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
-`/app/dist/persistent` 上的卷保存它的 spool 和文件缓存：请保留它，这样重启后的运行器能从停止处继续读取。也请保持主机名不变：运行器靠它找到自己作业的容器，因此名称不同的新容器会丢下正在运行的作业，它们会以 abandoned 结束。无需任何东西访问出站运行器：不要发布任何端口。
+`/app/dist/persistent` 上的卷保存它的 spool 和文件缓存：请保留它，这样重启后的运行器能从停止处继续读取。也请保持主机名不变：运行器靠它找到自己作业的容器，因此名称不同的新容器会丢下正在运行的作业，它们会以 abandoned 结束，有[检查点](../../jobs/pausing.html#resuming-after-a-runner-restart)时则会暂停。无需任何东西访问出站运行器：不要发布任何端口。
+
+作业的容器运行在引擎的默认网络上，而不是运行器自己的网络上：playbook 无法通过名称访问 Compose 项目中的其他服务。
 
 ---
 

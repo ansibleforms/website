@@ -89,7 +89,7 @@ curl -X POST "https://af.example.com/api/v2/auth/login?expiryDays=90" -u automat
 | `POST /api/v2/profile/tokens` | 从您的会话生成一个令牌；请求体包含 `expiryDays`（数字或 `never`）以及可选的 `name` |
 | `DELETE /api/v2/profile/tokens/{sid}` | 撤销您的某个令牌 |
 
-当使用 API 令牌调用时（令牌不能生成另一个令牌）、没有 `allowApiTokens` 时，或者会话登录已超过 10 分钟时（代码 `sign_in_again`），`POST` 会返回 `403`：请先重新登录。有效期超过最大值时返回 `400`。
+当使用 API 令牌调用时（令牌不能生成另一个令牌）、没有 `allowApiTokens` 时，或者会话登录已超过 10 分钟时（代码 `sign_in_again`），`POST` 会返回 `403`：请先重新登录。有效期超过最大值时会缩短到最大值。缺少有效期，或有效期不是至少为 1 的数字时返回 `400`，没有 `extendedTokenExpiration` 时使用 `never` 也是如此。
 
 ---
 

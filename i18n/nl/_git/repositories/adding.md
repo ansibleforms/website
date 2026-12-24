@@ -39,7 +39,7 @@ Vanaf 7.11.0 telt een repository waarvan de laatste pull of push mislukte ook me
 | **Bewerken** | De velden hieronder wijzigen |
 | **Pull** | De repository klonen, of pullen als de werkmap al bestaat; geweigerd zolang ze wijzigingen heeft die nog niet zijn gepusht, zie [Lokale wijzigingen](pulling.html#local-changes) |
 | **Push** | De working tree committen en pushen; alleen bij repositories met een aangevinkt gebruikstype, en alleen beschikbaar zolang er wijzigingen zijn die nog niet zijn gepusht |
-| **Resetten** | De working tree verwijderen en opnieuw klonen, waarbij lokale wijzigingen verloren gaan |
+| **Resetten** | De working tree verwijderen en opnieuw klonen, waarbij lokale wijzigingen verloren gaan. Een object dat in de app is gemaakt en nooit is gepusht, blijft in de app, [losgekoppeld](config-as-code.html#both-ways-git-and-the-app) |
 | **Referenties wijzigen** | Het tabblad **Referenties** van de repository openen, om de referentie te kiezen die git gebruikt |
 | **Inschakelen** of **Uitschakelen** | Zet haar meteen aan of uit, wat van toepassing is (vanaf 7.9.0), zie [Een repository uitschakelen](#turning-a-repository-off) |
 | **Uitvoer van laatste pull tonen** | De uitvoer van git bij de laatste clone, pull of reset tonen, met het wachtwoord gemaskeerd |

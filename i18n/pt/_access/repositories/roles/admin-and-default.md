@@ -31,7 +31,7 @@ Os membros de `admin` são administradores: todos os formulários, o designer, a
 
 ## A função default
 
-Todos os utilizadores com sessão iniciada têm a função `default`, por isso um formulário com `roles: [default]` está aberto a todos os que podem iniciar sessão. Não há acesso anónimo: ninguém recebe esta função sem iniciar sessão. Não nomeia grupos nem utilizadores, já que se aplica a todos, e as suas `options` são as predefinições de todos, tal como descrito em [Opções de função](../role-options.html).
+Todos os utilizadores com sessão iniciada têm a função `default`, por isso um formulário com `roles: [default]` está aberto a todos os que podem iniciar sessão. Não há acesso anónimo: ninguém recebe esta função sem iniciar sessão. Não nomeia grupos nem utilizadores, já que se aplica a todos, nem pode definir a opção `admin` ou limitar as credenciais, os cofres de segredos ou os runners. As suas `options` são as predefinições de todos, tal como descrito em [Opções de função](../role-options.html).
 
 ---
 

@@ -16,7 +16,7 @@ translated_from: c15f20cd26a116941913f8a9f532b25fb25d9503
 
 ---
 
-面向管理员：在 **设置 > 访问 > 用户** 和 **组** 下管理谁可以登录，需要 `showSettings` 角色选项。
+面向管理员：在 **设置 > 访问 > 用户** 和 **组** 下管理谁可以登录，需要 `showSettings` 角色选项。从 7.13.0 起，仅有 `showAccessSettings` [选项](repositories/role-options.html) 即可，但只限于权限不超过您自己的账户和组。
 
 内置管理员、登录顺序以及本地账户的角色映射见 [本地账户](authentication/local.html)。
 

@@ -33,7 +33,7 @@ MCP サーバーは最大 15 個のツールを提供します。6 個はすべ�
 | `get_schedule` | 1 つのスケジュールを、その追加変数（シークレットらしきものはマスク）と最後の実行の出力とともに返します。 | `allowPlannedJobs` または `allowScheduledJobs` |
 | `delete_schedule` | ユーザーが見られる予定された実行を取り消すか、スケジュールを削除します。 | `allowPlannedJobs` または `allowScheduledJobs` |
 | `list_stored_jobs` | 共有されたものを含む、ユーザーが見られる [保存済みジョブ](../jobs/stored-jobs.html) 。値は含みません。 | `allowStoredJobs` |
-| `get_stored_job` | 1 つの保存済みジョブをその値とともに返します。 `id` 、またはユーザー自身のものの中から `form` と `name` で指定します。 | `allowStoredJobs` |
+| `get_stored_job` | 1 つの保存済みジョブをその値とともに返します。 `id` 、またはユーザー自身のものの中から `form` と `name` で指定します。フォームのパスワードフィールドは省かれ、シークレットのように見える値はマスクされます。 | `allowStoredJobs` |
 | `store_job` | フォームの **データを保存** と同じく、フォームの値を名前を付けて保存します。 | `allowStoredJobs` |
 | `delete_stored_job` | ユーザー自身の保存済みジョブを一つ削除します。 `showSettings` があれば、誰のものでも削除できます。 | `allowStoredJobs` |
 

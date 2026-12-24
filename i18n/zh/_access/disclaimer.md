@@ -18,7 +18,7 @@ translated_from: f577fad02296fb204a6059b8318d6bff776d9bf4
 
 ---
 
-面向管理员：在 **设置 > 访问 > 免责声明** 中要求每位用户接受使用条款，需要 `showSettings` 角色选项。
+面向管理员：在 **设置 > 访问 > 免责声明** 中要求每位用户接受使用条款，需要 `showSettings` 或（从 7.13.0 起）`showAccessSettings` 角色选项。
 
 ---
 

@@ -63,7 +63,7 @@ Un grupo que todavía tiene usuarios no se puede eliminar: quita antes sus usuar
 La pestaña **Detalles** de la página de un usuario tiene un interruptor **Permitir inicio de sesión**, que también se ofrece como **Bloquear inicio de sesión** y **Permitir inicio de sesión** en el menú de fila de la lista de usuarios. Existe tanto para usuarios locales como para usuarios LDAP y SSO:
 
 - **Activado**: el usuario inicia sesión con normalidad.
-- **Desactivado**: las sesiones del usuario terminan al instante y se rechaza todo inicio de sesión, hasta que un admin lo vuelva a activar. En la página lo escribe **Guardar**, tras una confirmación; el menú de la fila actúa al instante.
+- **Desactivado**: las sesiones del usuario terminan al instante y se rechaza todo inicio de sesión, hasta que un admin lo vuelva a activar. En la página lo escribe **Guardar**, tras una confirmación. En el menú de la fila, **Bloquear inicio de sesión** también pide una, y **Permitir inicio de sesión** actúa al instante.
 
 El interruptor no se puede desactivar para el usuario `admin`, la vía de vuelta, ni puede desactivarlo un admin para su propia cuenta. La página de un usuario LDAP o SSO tiene además **Cerrar sesiones**, que cierra la sesión del usuario en todas partes sin bloquearlo.
 

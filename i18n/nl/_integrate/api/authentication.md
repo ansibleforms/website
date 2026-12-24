@@ -89,7 +89,7 @@ De weergave **API-tokens** van het profiel gebruikt deze endpoints, die voor elk
 | `POST /api/v2/profile/tokens` | Maakt een token vanuit je sessie; de body bevat `expiryDays` (een getal, of `never`) en eventueel een `name` |
 | `DELETE /api/v2/profile/tokens/{sid}` | Trekt een van je tokens in |
 
-`POST` antwoordt `403` als het wordt aangeroepen met een API-token (een token kan geen ander token maken), zonder `allowApiTokens`, of als de sessie zich meer dan 10 minuten geleden heeft aangemeld (code `sign_in_again`): meld je dan eerst opnieuw aan. Een levensduur boven het maximum antwoordt `400`.
+`POST` antwoordt `403` als het wordt aangeroepen met een API-token (een token kan geen ander token maken), zonder `allowApiTokens`, of als de sessie zich meer dan 10 minuten geleden heeft aangemeld (code `sign_in_again`): meld je dan eerst opnieuw aan. Een levensduur boven het maximum wordt daartoe ingekort. Een die ontbreekt of geen getal van minstens 1 is, antwoordt `400`, en `never` zonder `extendedTokenExpiration` ook.
 
 ---
 

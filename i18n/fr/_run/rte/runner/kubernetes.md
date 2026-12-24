@@ -140,7 +140,7 @@ spec:
           persistentVolumeClaim: { claimName: af-runner }
 ```
 
-C'est à vous de créer le claim `af-runner`. Le volume contient son spool et son cache de fichiers, pour qu'un runner redémarré reprenne là où il s'était arrêté. Il retrouve les pods de ses jobs par son nom d'hôte, qui est le nom du pod sauf si `hostname` est défini : sans lui, un pod remplacé ne les retrouve pas, et leurs jobs se terminent comme abandonnés. Le chart ne définit pas de `hostname` : là, seul un conteneur redémarré dans le même pod les retrouve.
+C'est à vous de créer le claim `af-runner`. Le volume contient son spool et son cache de fichiers, pour qu'un runner redémarré reprenne là où il s'était arrêté. Il retrouve les pods de ses jobs par son nom d'hôte, qui est le nom du pod sauf si `hostname` est défini : sans lui, un pod remplacé ne les retrouve pas, et leurs jobs se terminent comme abandonnés, ou en pause avec des [points de reprise](../../jobs/pausing.html#resuming-after-a-runner-restart). Le chart ne définit pas de `hostname` : là, seul un conteneur redémarré dans le même pod les retrouve.
 
 Les images privées passent par `RTE_IMAGE_PULL_SECRETS`, les noms des image pull secrets des jobs, séparés par des virgules. L'identifiant d'un [registre](../../registries.html), que le contrôleur envoie avec un job, n'est pas utilisé sur Kubernetes.
 

@@ -81,7 +81,7 @@ Un formulaire workflow sans `approval` retient tout de même le job à un nœud 
 
 ## Arrêt
 
-**Interrompre** sur un job de workflow en cours l'arrête : les jobs des nœuds en cours sont interrompus, plus rien ne démarre, et une approbation qu'il attend est annulée. Un job de workflow qui attend une approbation peut lui aussi être interrompu. Pour retenir un workflow plutôt que l'arrêter, [mettez-le en pause](../jobs/pausing.html) (depuis la 7.10.0) : ses nœuds en cours se terminent, et plus rien ne démarre jusqu'à sa reprise.
+**Interrompre** sur un job de workflow en cours l'arrête : les jobs des nœuds en cours sont interrompus, plus rien ne démarre, et une approbation qu'il attend est annulée. Un job de workflow qui attend une approbation n'a pas de bouton **Interrompre** : faites rejeter l'approbation, ou interrompez le job par l'[API](../api/jobs.html). Pour retenir un workflow plutôt que l'arrêter, [mettez-le en pause](../jobs/pausing.html) (depuis la 7.10.0) : ses nœuds en cours se terminent, et plus rien ne démarre jusqu'à sa reprise.
 
 ---
 

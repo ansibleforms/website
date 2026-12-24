@@ -81,7 +81,7 @@ Een workflowformulier zonder `approval` houdt de job nog steeds vast bij een goe
 
 ## Afbreken
 
-**Afbreken** op een lopende workflowjob stopt hem: de lopende jobs van knooppunten worden afgebroken, er start niets meer, en een goedkeuring waarop hij wacht wordt geannuleerd. Ook een workflowjob die op een goedkeuring wacht, kun je afbreken. Wil je een workflow vasthouden in plaats van stoppen, [pauzeer hem](../jobs/pausing.html) dan (vanaf 7.10.0): zijn lopende knooppunten lopen af, en er start niets meer tot hij wordt hervat.
+**Afbreken** op een lopende workflowjob stopt hem: de lopende jobs van knooppunten worden afgebroken, er start niets meer, en een goedkeuring waarop hij wacht wordt geannuleerd. Een workflowjob die op een goedkeuring wacht, heeft geen knop **Afbreken**: laat de goedkeuring afwijzen, of breek de job af via de [API](../api/jobs.html). Wil je een workflow vasthouden in plaats van stoppen, [pauzeer hem](../jobs/pausing.html) dan (vanaf 7.10.0): zijn lopende knooppunten lopen af, en er start niets meer tot hij wordt hervat.
 
 ---
 

@@ -33,7 +33,7 @@ Der MCP-Server bietet bis zu 15 Tools an. Sechs werden jedem Benutzer angeboten;
 | `get_schedule` | Ein Zeitplan, mit seinen Extra-Variablen (geheim aussehende maskiert) und der Ausgabe seines letzten Laufs. | `allowPlannedJobs` oder `allowScheduledJobs` |
 | `delete_schedule` | Bricht einen geplanten Lauf ab oder löscht einen Zeitplan, den der Benutzer sehen darf. | `allowPlannedJobs` oder `allowScheduledJobs` |
 | `list_stored_jobs` | Die [gespeicherten Jobs](../jobs/stored-jobs.html), die der Benutzer sehen darf, geteilte eingeschlossen, ohne ihre Werte. | `allowStoredJobs` |
-| `get_stored_job` | Ein gespeicherter Job mit seinen Werten, über `id` oder über `form` und `name` unter den eigenen des Benutzers. | `allowStoredJobs` |
+| `get_stored_job` | Ein gespeicherter Job mit seinen Werten, über `id` oder über `form` und `name` unter den eigenen des Benutzers. Die Passwortfelder des Formulars werden weggelassen, und Werte, die nach einem Secret aussehen, werden maskiert. | `allowStoredJobs` |
 | `store_job` | Speichert Werte eines Formulars unter einem Namen, wie **Speichern** im Formular. | `allowStoredJobs` |
 | `delete_stored_job` | Löscht einen der eigenen gespeicherten Jobs des Benutzers; mit `showSettings` den eines beliebigen Benutzers. | `allowStoredJobs` |
 

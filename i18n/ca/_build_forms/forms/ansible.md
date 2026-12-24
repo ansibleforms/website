@@ -64,7 +64,7 @@ fields: []
 
 Necessita un runner que executi cada tasca en un contenidor propi, el [runner d'AnsibleForms](../rte/runner/). El [runner de Node](../rte/run.html) executa cada tasca en la seva pròpia imatge: una tasca que hi indica una imatge falla, i ho diu, i sota el camp el Dissenyador avisa `Runner <name> runs every job in its own image: name a runner written in Go.` Un nom que no és cap imatge en què una tasca pugui executar-se, com ara un entorn d'execució que mai no s'ha compilat, també fa fallar la tasca.
 
-Sense aquesta clau, la tasca s'executa a la **Imatge per defecte** del runner, definida a la pestanya Configuració de [la seva pàgina](../runners/runner-page.html#the-settings-tab), si no, a l'`RTE_IMAGE` del mateix runner. La pàgina de la tasca mostra la imatge en què s'ha executat, com a **Imatge**. Un camp anomenat `__executionEnvironment__` la defineix en llançar, i un pas ansible d'un [formulari multipas](multistep.html) pot indicar-ne una de pròpia.
+Sense aquesta clau, la tasca s'executa a la **Imatge per defecte** del runner, definida a la pestanya Configuració de [la seva pàgina](../runners/runner-page.html#the-settings-tab), si no, a l'`RTE_IMAGE` del mateix runner. La pàgina de la tasca mostra la imatge en què s'ha executat, com a **Imatge**. Un camp anomenat `__executionEnvironment__` la defineix en llançar. Un pas d'un [formulari multipas](multistep.html) no accepta `executionEnvironment`.
 
 ---
 

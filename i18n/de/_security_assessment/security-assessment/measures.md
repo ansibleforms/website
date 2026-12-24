@@ -29,7 +29,7 @@ Die Bestandteile und was jeder enthält:
 | Bestandteil | Was er macht | Was er enthält |
 |---|---|---|
 | Anwendung | Die Weboberfläche, die REST-API, der Scheduler | Keine eigenen Daten: Alles liegt in der Datenbank |
-| MySQL oder MariaDB | Die Datenbank der Anwendung | Benutzer, Gruppen, Anmeldedaten (verschlüsselt), Jobs mit ihren Extravars und ihrer Ausgabe, das Audit-Protokoll |
+| MySQL oder MariaDB | Die Datenbank der Anwendung | Benutzer, Gruppen, Anmeldedaten (verschlüsselt), Jobs mit ihren Extravars (Passwortfelder verschlüsselt) und ihrer Ausgabe, das Audit-Protokoll |
 | AnsibleForms-Runner | Führt jedes Playbook in einem eigenen Container aus, aus dem Image einer Ausführungsumgebung | Die Dateien der Jobs, die er ausführt, die Secrets eines Jobs nur, solange dieser Job läuft, und den Zugriff auf den Socket oder die API der Container-Engine |
 | AnsibleForms-Builder | Optional: baut die Images der Ausführungsumgebungen und pusht sie in Ihre Registry | Den Registry-Login und den Signaturschlüssel eines Builds, nur solange er läuft |
 | Persistenter Ordner | Die Konfiguration, Formulare, Playbooks und Uploads | Die Dateien, die die Formulare und Playbooks verwenden |
@@ -40,7 +40,7 @@ Siehe [Wie es funktioniert](../how-it-works.html) für das Gesamtbild und [Die S
 
 ## Anmeldung
 
-Jede Seite und jeder API-Aufruf, der Daten liest oder ändert, braucht einen angemeldeten Benutzer. Die wenigen Endpunkte, die ohne Anmeldung offen sind, bedienen die Anmeldung selbst, die Health-Probes, die Version, Name und Logo der Instanz, die API-Dokumentation und die Datenbankeinrichtung beim ersten Start, die [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` schließt:
+Jede Seite und jeder API-Aufruf, der Daten liest oder ändert, braucht einen angemeldeten Benutzer. Die wenigen Endpunkte, die ohne Anmeldung offen sind, bedienen die Anmeldung selbst, die Health-Probes, die Version, das Aussehen der Instanz (Name, Logo, Symbol, Labels, Ankündigungen und Standardwerte), die API-Dokumentation und die Datenbankeinrichtung beim ersten Start, die [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` schließt. Die Metriken und die eigenen Endpunkte der Runner prüfen stattdessen ein eigenes Token:
 
 | Methode | Wie sie funktioniert |
 |---|---|
@@ -73,10 +73,11 @@ Passwörter, Tokens und Schlüssel werden verschlüsselt, bevor sie in die Daten
 * Jedes gespeicherte Secret, also Anmeldedaten, das LDAP-Bind-Passwort, Runner-Tokens, Client-Secrets für Single Sign-on, Webhook-Adressen und API-Schlüssel, wird mit AES-256 und einem zufälligen Initialisierungsvektor pro Wert verschlüsselt, unter dem [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html), das Sie setzen.
 * Kein API-Aufruf und keine Einstellungsseite zeigt ein gespeichertes Secret, und Backups lassen die Hauptschlüssel weg.
 * Secrets können in Ihrem Vault bleiben: [HashiCorp Vault und CyberArk](../secret-stores/) werden gelesen, wenn ein Job sie braucht.
+* Ab 7.13.0 werden die Passwortfelder des Formulars eines Jobs auch im gespeicherten Job mit AES-256-GCM verschlüsselt, unter einem aus `ENCRYPTION_SECRET` abgeleiteten Schlüssel.
 * Die Secrets eines Jobs erreichen den Runner mit AES-256-GCM versiegelt, unter einem aus seinem Token abgeleiteten Schlüssel.
 * Extravars, deren Name nach einem Secret aussieht, werden in der Jobansicht maskiert, Passwortfelder immer, siehe [Jobdaten](../security/hardening.html#job-data). Die Secrets der Anmeldedaten, die ein Job verwendet, werden auch in seiner Ausgabe maskiert.
 
-Der Rest der Datenbank, also Jobs, ihre Extravars und ihre Ausgabe, wird so gespeichert, wie er ist: Schützen Sie ihn mit der eigenen Verschlüsselung im Ruhezustand und der Zugriffskontrolle der Datenbank, siehe [Die Datenbank](../security/hardening.html#the-database).
+Der Rest der Datenbank, einschließlich der übrigen Extravars der Jobs und ihrer Ausgabe, wird so gespeichert, wie er ist: Schützen Sie ihn mit der eigenen Verschlüsselung im Ruhezustand und der Zugriffskontrolle der Datenbank, siehe [Die Datenbank](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms verbindet sich nur mit dem, was ein Administrator konfiguriert:
 | Git-Server | Wenn ein Repository eingerichtet ist |
 | Mailserver, Slack, Teams, Telegram, Webhooks | Wenn ein Benachrichtigungskanal eingerichtet ist |
 | HashiCorp Vault, CyberArk | Wenn ein Secret Store eingerichtet ist |
+| OpenTelemetry-Trace-Collectors, ab 7.13.0 | Wenn einer eingerichtet ist, unter [Tracing](../production/tracing.html) oder in der Umgebung |
 | Ein Modellanbieter (Anthropic, OpenAI und andere) | Nur mit eingeschaltetem [Chat-Assistenten](../chat/), der standardmäßig aus ist |
 | In Formularen genannte Hosts, APIs und Datenbanken | Wenn die Ausdrücke eines Formulars, seine Abfragen oder ein Playbook sie aufrufen |
 | Syslog-Server | Wenn die Weiterleitung von Audit oder Protokollen eingerichtet ist |

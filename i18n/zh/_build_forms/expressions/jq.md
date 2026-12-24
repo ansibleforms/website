@@ -34,6 +34,13 @@ fn.fnJq($(settings),'.mapping | keys')
 
 从 7.3.0 起，jq 过滤器最多运行 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS)（默认 30）秒，超时即被终止，其输出上限为 64 MB。这适用于 `fn.fnJq` ，也适用于 REST、文件、凭据和数据库查询函数中的 jq 表达式。
 
+过滤器必须给出一个值： `.[].name` 会给出多个值，它们会作为一段文本返回。请把它们包在数组中： `[.[].name]` 。
+
+从 7.13.0 起，镜像运行 jq 1.8.2，其中一些函数有所变化：
+
+- **新增**： `trim` 、 `ltrim` 和 `rtrim` 去除文本两侧的空格， `trimstr("x")` 从两端去除一段文本， `toboolean` 把 `"true"` 或 `"false"` 转换为布尔值。
+- **更严格**： `tonumber` 拒绝数字两侧带有空格的文本，因此请写成 `trim | tonumber` 。对于不是文本的值， `ltrimstr` 和 `rtrimstr` 会失败。
+
 ---
 
 ## 内置 JQ 函数

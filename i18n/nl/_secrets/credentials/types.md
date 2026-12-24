@@ -47,7 +47,7 @@ Het type zegt waarvoor een referentie dient. Het bepaalt welke velden het dialoo
 
 Een databasereferentie kan van het type MySQL, MSSQL, PostgreSQL, Oracle of MongoDB zijn. Vanaf 7.5.0 wordt ze gekozen door een database uit [Verbindingen > Databases](../databases.html), en de upgrade naar 7.5.0 maakt voor elke databasereferentie een database met dezelfde naam.
 
-In de API en de [config seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0 `registry` en `signing_key`, en vanaf 7.13.0 `tracing`. De upgrade vanaf 6 geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Wijzig het naar SSH voor een aanmelding waarmee het playbook van een workflownode verbinding maakt, of naar API voor een REST API.
+In de API en de [config seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0 `registry` en `signing_key`, en vanaf 7.13.0 `tracing`. De upgrade vanaf 6 geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Een referentie houdt het type waarmee ze is gemaakt: maak voor een aanmelding waarmee het playbook van een workflownode verbinding maakt, of voor een REST API, een nieuwe referentie van het type SSH of API.
 
 ---
 
@@ -67,7 +67,7 @@ Vanaf 7.6.0 vraagt de stap **Aanmelding** van deze typen eerst hoe de referentie
 
 Een referentie bewaart alleen wat haar keuze nodig heeft: een SSH-referentie heeft nooit zowel een wachtwoord als een sleutel, het andere vervalt bij opslaan. Met **Schrijven naar een sleutel** in de stap **Opslag** worden alleen de keuzes met een wachtwoord aangeboden, niet **Privésleutel**, **Geen aanmelding** of **Certificaat**.
 
-De andere typen melden zich op één manier aan. Een referentie Gebruiker en wachtwoord of API heeft na het wachtwoord de schakelaar **Host en poort toevoegen**, zie [Host en poort van een aanmelding](#host-and-port-of-a-login). Het dialoogvenster noemt het LDAP-bindwachtwoord **Wachtwoord**, het token van een AnsibleForms-runner **Token** en het type van een database **Engine**.
+De andere typen melden zich op één manier aan. Een referentie Gebruiker en wachtwoord of API heeft na het wachtwoord de schakelaar **Host en poort toevoegen**, zie [Host en poort van een aanmelding](#host-and-port-of-a-login). Het dialoogvenster noemt het LDAP-bindwachtwoord **Wachtwoord van de bind-gebruiker**, het token van een AnsibleForms-runner of een trace-collector **Token** en het type van een database **Engine**.
 
 ---
 

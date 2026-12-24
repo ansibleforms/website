@@ -56,7 +56,7 @@ Després, a la carpeta d'instal·lació, amb el paquet, Node.js i uv comprovats 
 * **Python i Ansible** : uv, i després amb ell el Python de les imatges EE i un entorn virtual amb Ansible i les biblioteques de la imatge EE completa, i després les seves col·leccions d'Ansible (consulta [Les imatges EE](../rte/images.html)). Això triga uns minuts
 * **Els fitxers inicials** : els formularis, els playbooks i la configuració de la carpeta `data` del [projecte de docker-compose](https://github.com/ansibleforms/docker), tal com els rep una instal·lació nova de Docker Compose. Un runner només en conserva la configuració d'Ansible, ssh i git
 
-Per a un controlador, després crea l'esquema `AnsibleForms` a MariaDB, i un usuari de base de dades amb el nom de la instància, amb tots els permisos sobre aquest esquema i cap més enlloc, que només pot iniciar sessió des d'aquest servidor.
+Per a un controlador, després crea l'esquema `AnsibleForms` a MariaDB, i un usuari de base de dades amb el nom de la instància, amb tots els permisos sobre aquest esquema i cap més enlloc, que només pot iniciar sessió des d'aquest servidor. El root de MariaDB no rep cap contrasenya de l'instal·lador, que inicia sessió com a root pel socket de MariaDB: en un servidor on MariaDB demana una contrasenya a root, la instal·lació s'atura aquí.
 
 ---
 
@@ -124,7 +124,7 @@ Els serveis natius amb l'estructura de l'instal·lador sense cap `installer.json
 
 ## Desinstal·lar
 
-`sudo /usr/local/bin/ansibleforms-installer uninstall` atura i elimina els serveis. Conserva la carpeta i la base de dades, tret que triïs suprimir les dades (o passis `--purge`) i escriguis el nom de la instància per confirmar-ho. Aleshores també elimina la base de dades i el seu usuari (un controlador), suprimeix la carpeta i elimina l'usuari del sistema. Els paquets continuen instal·lats, MariaDB entre ells: altre programari els pot fer servir.
+`sudo /usr/local/bin/ansibleforms-installer uninstall` atura i elimina els serveis. Conserva la carpeta i la base de dades, tret que triïs suprimir les dades (o passis `--purge`) i escriguis el nom de la instància per confirmar-ho; amb `--purge --yes` no pregunta res. Aleshores també elimina la base de dades i el seu usuari (un controlador), suprimeix la carpeta i elimina l'usuari del sistema. Els paquets continuen instal·lats, MariaDB entre ells: altre programari els pot fer servir.
 
 ---
 
@@ -136,6 +136,6 @@ Els serveis natius amb l'estructura de l'instal·lador sense cap `installer.json
 sudo /usr/local/bin/ansibleforms-installer install --mode native --bundle /tmp/ansibleforms-7.12.0-linux-amd64.tar.gz
 ```
 
-`upgrade` també accepta `--bundle`.
+`upgrade` també accepta `--bundle`. L'instal·lador no comprova la suma de verificació d'un fitxer indicat amb `--bundle`: comprova-la tu mateix amb la que es publica amb la release.
 
 `--source` fa el mateix amb els fitxers inicials, a partir d'una còpia local del repositori [ansibleforms/docker](https://github.com/ansibleforms/docker). Node.js, Python amb els seus paquets i les col·leccions d'Ansible encara es baixen durant la instal·lació.

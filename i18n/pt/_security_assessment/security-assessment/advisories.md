@@ -65,7 +65,7 @@ Cada aviso no GitHub dá os detalhes: o impacto, as condições, o vetor CVSS e 
 
 ## O que isto significa para a sua versão
 
-Um aviso indica as versões que afeta e a primeira versão corrigida. A correção chega às versões suportadas, [7.x](development.html#supported-versions), e as versões mais antigas não são corrigidas: a correção é atualizar.
+Um aviso indica as versões que afeta e a primeira versão corrigida. A correção chega na [versão mais recente da 7](development.html#supported-versions), e as versões mais antigas não são corrigidas: a correção é atualizar.
 
 Compare a versão de uma instância (**Acerca de** no menu de ajuda, ou `GET /api/v2/version`) com **Afetadas**.
 

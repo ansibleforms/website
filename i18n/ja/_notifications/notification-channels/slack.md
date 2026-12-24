@@ -148,3 +148,5 @@ controller_notifications:
     token_credential: slack-bot
     app_token_credential: slack-app
 ```
+
+Slack アプリのチャネルは `https://slack.com/api` を呼び出します。GovSlack など別の Slack では、その Web API のアドレスをチャネルの `api_url` に設定します。アプリにはそのフィールドはありません。

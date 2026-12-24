@@ -26,7 +26,7 @@ Suddividere l'input di un modulo su più pagine con Indietro e Avanti
 
 Un **wizard** trasforma un singolo modulo in una sequenza di pagine. Ogni pagina viene generata da un [`subform`](subform.html) e l'utente si sposta con i pulsanti **Indietro** e **Avanti**. La validazione avviene pagina per pagina: **Avanti** prosegue solo quando il passo corrente è valido. Un passo contrassegnato come `optional` ha anche un pulsante **Salta**: un passo saltato non invia valori.
 
-Alla fine di ogni wizard viene aggiunta automaticamente una **pagina di riepilogo** in sola lettura. Elenca ogni passo con i valori raccolti, così l'utente può confermarli prima dell'invio. La pagina di riepilogo **non** si dichiara in YAML; il suo titolo viene preso dalla lingua attiva.
+Alla fine di ogni wizard viene aggiunta automaticamente una **pagina di riepilogo** in sola lettura. Mostra lo stato di ogni passo, completato, non completato, saltato o non applicabile, così l'utente può controllarli prima dell'invio; non mostra i valori. La pagina di riepilogo **non** si dichiara in YAML; il suo titolo viene preso dalla lingua attiva.
 
 All'invio, i **valori raccolti in tutti i passi vengono uniti in un unico payload di extravars** e inviati al playbook, template o workflow sottostante, esattamente come se l'utente avesse compilato un unico grande modulo.
 

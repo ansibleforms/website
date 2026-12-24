@@ -39,6 +39,8 @@ Para um remoto SSH, o AnsibleForms autentica-se com o seu próprio par de chaves
 
 O par de chaves fica em `.ssh/id_rsa` dentro de [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), por isso mantenha essa pasta em armazenamento persistente, ou a chave muda quando o contentor é recriado.
 
+Para usar outra chave, cole-a em **Chave privada** no mesmo separador e clique em **Guardar**. Substitui a atual, que não pode voltar a ser lida, e a sua chave pública é criada a partir dela: acrescente essa nos servidores git.
+
 Num clone com um Uri `user@host:path`, o AnsibleForms executa primeiro `ssh-keyscan` sobre o host e acrescenta a sua chave aos hosts conhecidos. Para outros remotos, acrescente o host no separador **Hosts conhecidos** de **Definições > Ligações > SSH** antes do primeiro clone.
 
 ### Comandos git personalizados

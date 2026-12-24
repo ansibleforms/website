@@ -37,7 +37,7 @@ Qué se cifra, y con qué claves:
 | Pregunta | Respuesta |
 |---|---|
 | ¿Se cifran los datos en tránsito? | Con [HTTPS](../security/https.html), servido por la aplicación o por tu proxy inverso, y `wss://` entre la aplicación y sus runners. |
-| ¿Se cifran los datos en reposo? | Todo secreto guardado lo cifra la aplicación con AES-256. Los trabajos y su salida se guardan tal cual: usa el cifrado en reposo de la propia base de datos. Consulta [Secretos guardados](measures.html#stored-secrets). |
+| ¿Se cifran los datos en reposo? | Todo secreto guardado lo cifra la aplicación con AES-256, y desde la 7.13.0 también los campos de contraseña del formulario de un trabajo. El resto de un trabajo y su salida se guardan tal cual: usa el cifrado en reposo de la propia base de datos. Consulta [Secretos guardados](measures.html#stored-secrets). |
 | ¿Quién tiene las claves? | Tú: el [`ENCRYPTION_SECRET`](../security/secrets.html) lo defines tú, queda fuera de las copias de seguridad y puede rotarse. |
 | ¿Pueden quedarse los secretos en nuestro almacén? | Sí: [HashiCorp Vault y CyberArk](../secret-stores/) se leen cuando un trabajo los necesita. |
 
@@ -66,7 +66,7 @@ Cómo se encuentran, corrigen y anuncian los problemas:
 | ¿Se han encontrado vulnerabilidades? | Sí. Todas las publicadas aparecen en [Avisos de seguridad](advisories.html), con la versión que las corrigió. |
 | ¿Cómo informamos de una? | En privado, a través de GitHub: consulta [Informar de una vulnerabilidad](reporting.html). |
 | ¿Cómo se comprueba el código? | Análisis estático con CodeQL y revisión de dependencias en cada pull request, tests automáticos y actualizaciones de Dependabot. Consulta [Desarrollo seguro](development.html). |
-| ¿Qué versiones reciben correcciones de seguridad? | 7.x. Consulta [Versiones con soporte](development.html#supported-versions). |
+| ¿Qué versiones reciben correcciones de seguridad? | La versión más reciente de la 7. Consulta [Versiones con soporte](development.html#supported-versions). |
 | ¿Cómo nos enteramos de un aviso nuevo? | Sigue las alertas de seguridad del repositorio en GitHub. Consulta [Enterarte de los avisos nuevos](advisories.html#being-told-of-new-advisories). |
 | ¿Se ha hecho una prueba de penetración? | No se publica ningún informe de prueba de penetración de terceros. El código es público, así que tu propio equipo o auditor puede evaluarlo, y los hallazgos se notifican como se indica arriba. |
 

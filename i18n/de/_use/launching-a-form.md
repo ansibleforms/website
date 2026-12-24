@@ -46,6 +46,9 @@ Wenn Sie ein erwartetes Formular nicht sehen, liegt es meist an den Rollen: sieh
 - **Suchen** über den Feldern hebt die Felder hervor, deren Name den eingegebenen Text enthält; **Enter** springt zum nächsten.
 - **Aus Speicher laden** über den Feldern, wenn Ihre Rolle es hat, füllt das Formular mit Werten, die Sie zuvor [gespeichert](jobs/stored-jobs.html) haben.
 - **Extra-Variablen anzeigen**, wenn Ihre Rolle es hat, zeigt vorab, was der Job erhalten wird.
+- **Ein Link mit Werten**: `/form/<name>?field=value` öffnet das Formular mit diesem Feld ausgefüllt, anstelle seines Standardwerts. Verbinden Sie mehrere mit `&`, und wiederholen Sie ein Feld, das mehrere Werte annimmt: `?env=dev&env=test`.
+- **Der Warnungsbereich**: Ein oranges Dreieck über den Feldern zeigt, dass das Formular ein Problem hat, etwa eine fehlschlagende Abfrage oder einen Verweis auf ein unbekanntes Feld; klicken Sie darauf, um die Warnungen zu lesen.
+- **Die Debug-Buttons**, mit der [Rollenoption](repositories/role-options.html) `showDebugButtons`: Die Lupe über den Feldern zeigt die ausgeblendeten Felder, die neben einem Feld seinen Ausdruck und das Auge seinen Rohwert.
 
 ---
 

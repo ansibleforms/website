@@ -109,6 +109,10 @@ Sin fila de credencial, un secreto de base de datos necesita al menos un `db_typ
 
 Sin `db_type`, el secreto es una credencial simple (usuario, contraseña y cualquier otra clave), y una consulta sobre él asume `mysql`.
 
+### Quién puede leer uno en línea
+
+Un usuario sin ningún [rol](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) que liste `secretStores` o `credentials` puede leer todos los almacenes. `secretStores` lo limita a los almacenes nombrados. Cuando los roles listan `credentials` pero no `secretStores`, la referencia completa, como `vault:secret/myapp/prod`, tiene que encajar con una de las expresiones de `credentials`.
+
 ### Nombres de clave
 
 Un secreto se asigna a una credencial con estos alias. Las demás claves se pasan tal cual.

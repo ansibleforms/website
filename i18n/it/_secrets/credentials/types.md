@@ -47,7 +47,7 @@ Il tipo dice a cosa serve una credenziale. Decide quali campi chiede la finestra
 
 Una credenziale database può essere di tipo MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Dalla 7.5.0 viene scelta da un database di [Connessioni > Database](../databases.html), e l'aggiornamento alla 7.5.0 crea un database per ognuna, con lo stesso nome.
 
-Nell'API e nel [config seed](../seed/), i tipi sono `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e dalla 7.9.0 `registry` e `signing_key`, e dalla 7.13.0 `tracing`. L'aggiornamento dalla 6 assegna a ogni credenziale il tipo `userpass`, o `database` a una credenziale di database: un modulo la usa come nella 6. Cambiala in SSH per un accesso con cui si connette il playbook di un nodo di workflow, o in API per una API REST.
+Nell'API e nel [config seed](../seed/), i tipi sono `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e dalla 7.9.0 `registry` e `signing_key`, e dalla 7.13.0 `tracing`. L'aggiornamento dalla 6 assegna a ogni credenziale il tipo `userpass`, o `database` a una credenziale di database: un modulo la usa come nella 6. Una credenziale mantiene il tipo con cui è stata creata: per un accesso con cui si connette il playbook di un nodo di workflow, o per una API REST, crea una nuova credenziale di tipo SSH o API.
 
 ---
 
@@ -67,7 +67,7 @@ Dalla 7.6.0 il passaggio **Accesso** di questi tipi chiede prima come accede la 
 
 Una credenziale conserva solo ciò che richiede la sua scelta: una SSH non ha mai password e chiave insieme, l'altra si elimina. Con **Scrivi in una chiave** nel passaggio **Archivio**, solo le scelte con password: non **Chiave privata**, **Nessun accesso** né **Certificato**.
 
-Gli altri tipi accedono in un solo modo. Utente e password e API hanno l'interruttore **Aggiungi host e porta** dopo la password, vedi [Host e porta di un accesso](#host-and-port-of-a-login). La finestra chiama la password di bind LDAP **Password**, il token del runner AnsibleForms **Token** e il tipo di database **Motore**.
+Gli altri tipi accedono in un solo modo. Utente e password e API hanno l'interruttore **Aggiungi host e porta** dopo la password, vedi [Host e porta di un accesso](#host-and-port-of-a-login). La finestra chiama la password di bind LDAP **Password dell'utente di bind**, il token di un runner AnsibleForms o di un collettore di tracce **Token** e il tipo di database **Motore**.
 
 ---
 

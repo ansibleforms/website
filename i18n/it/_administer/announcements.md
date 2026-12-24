@@ -31,7 +31,7 @@ La pagina richiede l'opzione di ruolo `showSettings` o `showAppearanceSettings`.
 
 Gli annunci compaiono come una riga sotto l'intestazione di ogni pagina, per ogni utente che ha effettuato l'accesso, ciascuno nel colore del suo tipo.
 
-Più annunci abilitati possono comparire insieme, il più recente per primo. La pagina di accesso e un modulo incorporato in un altro sito non ne mostrano nessuno.
+Più annunci abilitati possono comparire insieme, il più recente per primo. La pagina di accesso non ne mostra nessuno.
 
 Ognuno ha un pulsante di chiusura. Un annuncio chiuso resta chiuso in quella scheda del browser finché la scheda non viene chiusa, o finché non cambiano il suo messaggio o la sua data di fine. Un annuncio salvato raggiunge subito tutti i browser aperti; uno che arriva alla sua data di inizio o di fine compare o scompare lì entro un minuto.
 

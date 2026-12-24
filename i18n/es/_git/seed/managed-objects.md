@@ -51,7 +51,7 @@ Las credenciales también pueden usar un [almacén de secretos](../secret-stores
 
 ## Objetos gestionados
 
-Un objeto de las secciones de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` y `labels`) o de una sección de una sola fila que viene de la semilla se marca como **gestionado**:
+Un objeto de las secciones de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` y `labels`) o de una sección de una sola fila que viene de la semilla se marca como **gestionado**:
 
 - Se impone en **cada** arranque, así que el archivo sigue siendo la referencia.
 - Es de solo lectura: la API responde **403**, la interfaz desactiva Editar y Eliminar, y su propia página indica que viene del archivo de semilla de configuración y es de solo lectura.
@@ -91,7 +91,7 @@ Un `CONFIG_SEED_PATH` cuyo archivo falta no libera nada: el servidor se niega a 
 
 ## Ajustes que declara la semilla
 
-Las secciones añadidas desde la 7.8.0, salvo `registries`, pertenecen a la semilla de forma menos estricta que los objetos gestionados, de dos maneras.
+Las secciones añadidas desde la 7.8.0, salvo `registries` y `tracing`, pertenecen a la semilla de forma menos estricta que los objetos gestionados, de dos maneras.
 
 | Secciones | Cómo es dueña de ellas la semilla |
 |---|---|

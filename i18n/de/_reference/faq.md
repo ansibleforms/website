@@ -174,7 +174,7 @@ Auf die Informationen des aktuellen Benutzers im Formular zugreifen (v4.0.2).
 Das Feld `__user__` wird dem Formular automatisch hinzugefügt und kann in Ausdrücken referenziert werden:
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -828,7 +828,7 @@ Mehr Informationen über ytt finden Sie unter https://carvel.dev/ytt/.
 
 {: .important }  
 > Diese Funktion wurde nicht umfassend getestet, und seit sie als Erweiterung hinzugefügt wurde, kam keine Rückmeldung dazu.
-> Wenn Sie ytt verwenden, müssen Sie den Designer deaktivieren: der Designer wandelt die YAML-Dateien in zwischengeschaltetes JSON um und verwirft dabei die ytt-Syntax (die aus YAML-Kommentaren besteht).
+> Wenn die Basiskonfiguration oder die Datei eines Repositorys mit Kategorien, Konstanten oder Rollen ein ytt-Template ist, zeigt der Designer die Formulare, Kategorien und Konstanten schreibgeschützt. Eine Formulardatei mit ytt-Syntax wird nicht erkannt: Ein Speichern im Designer ersetzt das Template durch sein Ergebnis, ändern Sie sie also dort, wo sie aufbewahrt wird.
 
 Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen. Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:
 
@@ -1020,7 +1020,7 @@ Ein Feld `list` öffnet das referenzierte Unterformular einmal pro Zeile:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 Die Extravar `servers`, die an Ansible gesendet wird, ist ein Array von Objekten: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1033,7 +1033,7 @@ Das Feld `yaml` hat drei Modi:
 |---|---|---|
 | **Editor** | Standard | Zeigt einen vollständigen YAML-Editor mit Syntaxhervorhebung, in den der Benutzer direkt tippen kann |
 | **Schreibgeschützt** | `readonly: true` | Stellt den YAML-Wert als formatierten, schreibgeschützten Text dar, ohne Bearbeitung |
-| **Unterformular** | `subform: MySubform` | Verbirgt den rohen Editor; öffnet das Unterformular beim Klick als Drilldown-Editor |
+| **Unterformular** | `subform: MySubform` | Verbirgt den rohen Editor; öffnet das Unterformular beim Klick in einem Dialog |
 
 ```yaml
 fields:
@@ -1049,7 +1049,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Hoch- und Herunterladen: Felder `list` und `yaml`:**

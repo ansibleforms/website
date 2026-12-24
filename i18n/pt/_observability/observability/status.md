@@ -44,6 +44,8 @@ Cada verificação está verde (saudável), âmbar (requer atenção) ou vermelh
 | Pastas com permissão de escrita | Todas as pastas configuradas podem ser escritas |
 | Espaço em disco | O disco que contém as cópias de segurança, âmbar a partir de 85% de uso e vermelho a partir de 95% |
 
+Um repositório, um cofre de segredos ou um runner desativado não é verificado, a partir da 7.13.0: os detalhes da sua linha nomeiam-no.
+
 ---
 
 ## Informação

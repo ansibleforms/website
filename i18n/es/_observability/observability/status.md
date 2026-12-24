@@ -44,6 +44,8 @@ Cada comprobación está en verde (correcta), ámbar (requiere atención) o rojo
 | Carpetas con permiso de escritura | Se puede escribir en todas las carpetas configuradas |
 | Espacio en disco | El disco que contiene las copias de seguridad, en ámbar desde el 85% de uso y en rojo desde el 95% |
 
+Un repositorio, un almacén de secretos o un runner desactivado no se comprueba, desde la 7.13.0: los detalles de su fila lo nombran.
+
 ---
 
 ## Información

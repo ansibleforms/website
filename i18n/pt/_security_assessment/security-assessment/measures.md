@@ -29,7 +29,7 @@ As partes e o que cada uma contém:
 | Parte | O que faz | O que contém |
 |---|---|---|
 | Aplicação | A interface web, a API REST, o agendador | Nenhum dado próprio: está tudo na base de dados |
-| MySQL ou MariaDB | A base de dados da aplicação | Utilizadores, grupos, credenciais (cifradas), tarefas com as suas extravars e saída, o registo de auditoria |
+| MySQL ou MariaDB | A base de dados da aplicação | Utilizadores, grupos, credenciais (cifradas), tarefas com as suas extravars (campos de palavra-passe cifrados) e saída, o registo de auditoria |
 | Runner AnsibleForms | Executa cada playbook num contentor próprio, a partir da imagem de um ambiente de execução | Os ficheiros das tarefas que executa, os segredos de uma tarefa só enquanto essa tarefa corre, e o acesso ao socket ou à API do motor de contentores |
 | Builder AnsibleForms | Opcional: compila as imagens dos ambientes de execução e envia-as para o seu registo | O login no registo e a chave de assinatura de uma compilação, só enquanto ela corre |
 | Pasta persistente | A configuração, os formulários, os playbooks e os ficheiros carregados | Os ficheiros que os formulários e os playbooks usam |
@@ -40,7 +40,7 @@ Consulte [Como funciona](../how-it-works.html) para ter a visão completa, e [A 
 
 ## Início de sessão
 
-Todas as páginas e chamadas à API que leem ou alteram dados precisam de um utilizador com sessão iniciada. Os poucos endpoints abertos sem sessão servem o próprio início de sessão, as sondas de saúde, a versão, o nome e o logótipo da instância, a documentação da API e a configuração da base de dados de um primeiro arranque, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` fecha:
+Todas as páginas e chamadas à API que leem ou alteram dados precisam de um utilizador com sessão iniciada. Os poucos endpoints abertos sem sessão servem o próprio início de sessão, as sondas de saúde, a versão, o aspeto da instância (nome, logótipo, ícone, etiquetas, anúncios e predefinições), a documentação da API e a configuração da base de dados de um primeiro arranque, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` fecha. As métricas e os endpoints próprios dos runners verificam antes um token próprio:
 
 | Método | Como funciona |
 |---|---|
@@ -73,10 +73,11 @@ As palavras-passe, os tokens e as chaves são cifrados antes de serem escritos n
 * Todos os segredos guardados, as credenciais, a palavra-passe de bind do LDAP, os tokens dos runners, os segredos de cliente do início de sessão único, os endereços de webhook e as chaves de API, são cifrados com AES-256 e um vetor de inicialização aleatório por valor, sob o [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) que definir.
 * Nenhuma chamada à API nem página de definições mostra um segredo guardado, e as cópias de segurança omitem os segredos mestres.
 * Os segredos podem ficar no seu cofre: o [HashiCorp Vault e o CyberArk](../secret-stores/) são lidos quando uma tarefa precisa deles.
+* A partir da 7.13.0, os campos de palavra-passe do formulário de uma tarefa são cifrados com AES-256-GCM também na tarefa guardada na base de dados, sob uma chave derivada de `ENCRYPTION_SECRET`.
 * Os segredos de uma tarefa chegam ao runner selados com AES-256-GCM, sob uma chave derivada do seu token.
 * As extravars cujo nome se parece com um segredo são ocultadas na vista da tarefa, e os campos de palavra-passe são-no sempre, consulte [Dados das tarefas](../security/hardening.html#job-data). Os segredos das credenciais que uma tarefa usa também são ocultados na sua saída.
 
-O resto da base de dados, as tarefas, as suas extravars e a sua saída, é guardado tal como é: proteja-o com a cifragem em repouso e o controlo de acesso da própria base de dados, consulte [A base de dados](../security/hardening.html#the-database).
+O resto da base de dados, incluindo as outras extravars das tarefas e a sua saída, é guardado tal como é: proteja-o com a cifragem em repouso e o controlo de acesso da própria base de dados, consulte [A base de dados](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ O AnsibleForms só se liga ao que um administrador configura:
 | Servidores git | Quando um repositório está configurado |
 | Servidor de correio, Slack, Teams, Telegram, webhooks | Quando um canal de notificação está configurado |
 | HashiCorp Vault, CyberArk | Quando um cofre de segredos está configurado |
+| Coletores de rastreios OpenTelemetry, a partir da 7.13.0 | Quando um está configurado, em [Rastreio](../production/tracing.html) ou no ambiente |
 | Um fornecedor de modelos (Anthropic, OpenAI e outros) | Só com o [assistente de chat](../chat/) ligado, que está desligado por predefinição |
 | Hosts, APIs e bases de dados indicados nos formulários | Quando as expressões de um formulário, as suas consultas ou um playbook os chamam |
 | Servidores syslog | Quando o reencaminhamento de auditoria ou de registos está configurado |

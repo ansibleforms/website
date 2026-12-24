@@ -78,8 +78,13 @@ Repozytorium używane do typu jest synchronizowane z aplikacją w obu kierunkach
 
 | Kierunek | Co się dzieje |
 |---|---|
-| Z git do aplikacji | Po każdym pull, klonowaniu lub resecie repozytorium oraz przy starcie serwera jego pliki są wczytywane: nowa nazwa tworzy obiekt, zmieniony wpis go zmienia, usunięty wpis go usuwa |
+| Z git do aplikacji | Po każdym pull, klonowaniu lub resecie repozytorium oraz przy starcie serwera jego pliki są wczytywane: nowa nazwa tworzy obiekt, zmieniony wpis go zmienia, usunięty wpis go usuwa. Po resecie obiekt bez wpisu zostaje za to w aplikacji, odłączony od repozytorium |
 | Z aplikacji do git | Zapis w aplikacji trafia z powrotem do pliku wpisu: tylko zmienione pola, z zachowaniem komentarzy pliku, innych kluczy i innych wpisów. Nowy obiekt trafia na koniec pierwszego pliku podającego klucz typu, a w przeciwnym razie do utworzonego w katalogu głównym pliku o nazwie typu (`credentials.yaml`, `delegations.yaml`); usunięcie usuwa jego wpis. Czeka na **Push** repozytorium |
+
+To, co wpis pomija lub celowo usuwa, podlega dwóm regułom, poza rolami, kategoriami i środowiskami wykonawczymi:
+
+- **Klucz usunięty** z wpisu listy wraca do wartości, którą dostaje nowy obiekt; zachowywany jest tylko sekret. W typie, który jest jedną mapą, np. `controller_defaults:`, to, co plik pomija, zostaje takie, jakie ma aplikacja.
+- **`state: absent`** we wpisie listy usuwa jego obiekt, tak jak usunięcie wpisu, także po resecie. Config seed tego nie przyjmuje.
 
 Niektóre wpisy nie są stosowane w swojej postaci, o czym mówi wynik pull:
 

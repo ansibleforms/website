@@ -470,7 +470,7 @@ De volgende regel geeft de reden. `Request failed with status code 401` betekent
 
 **Hoe je het oplost**
 
-Gebruik **Verbinding testen** op de runner (**Verbindingen > Runners**), die `Runner connection is OK` antwoordt als het werkt. Sinds 7.3.0 staan het token of de gebruiker en het wachtwoord, het adres en de **CA-bundel** op de referentie van de runner, onder **Verbindingen > Referenties**: vernieuw daar het token of wachtwoord, en plak bij certificaatfouten de CA in de **CA-bundel** ervan. Controleer de naam en de rechten van de template. Voer het adres in zonder `/api/v2`: AnsibleForms voegt [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) zelf toe. Zie [AWX-formulieren](forms/awx.html).
+Gebruik **Verbinding testen** op de runner (**Verbindingen > Runners**), die `Runner connection is OK` antwoordt als het werkt. Sinds 7.3.0 staan het token of de gebruiker en het wachtwoord, het adres en de **CA-bundel** op de referentie van de runner, onder **Verbindingen > Referenties**: vernieuw daar het token of wachtwoord, en plak bij certificaatfouten de CA in de **CA-bundel** ervan. Controleer de naam en de rechten van de template. Aan een adres zonder API-pad wordt [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) toegevoegd, standaard `/api/v2`; AAP 2.5 en later hebben hun eigen pad in het adres nodig, zoals `https://aap.example.com/api/controller/v2`. Zie [AWX-formulieren](forms/awx.html).
 
 ---
 
@@ -486,7 +486,7 @@ Job <id>: runner '<name>' came back without it: abandoned
 Abandoned <n> jobs
 ```
 
-Een runner die herstartte terwijl een playbook draaide, beëindigt zijn job met `[ERROR]: the runner restarted while the playbook ran` in de uitvoer van de job. Een Node-runner in databasemodus, verouderd, logt zijn eigen meldingen:
+Een runner die herstartte en een playbook kwijtraakte, beëindigt zijn job met `[ERROR]: the runner restarted while the playbook ran` in de uitvoer van de job. Vanaf 7.10.0 wordt een playbook dat checkpoints bijhield niet verlaten maar `paused`, met `[ERROR]: the runner lost the playbook: paused, Resume starts it again at task <task>`. Een Node-runner in databasemodus, verouderd, logt zijn eigen meldingen:
 
 ```
 Runner: abandoned <n> job(s) left running by a previous start
@@ -495,13 +495,13 @@ Runner: stopping with <n> job(s) still running: they end as abandoned
 
 **Waarom dit gebeurt**
 
-Een job hoort bij de runner of de node die hem uitvoert of volgt: een playbook bij zijn runner, elke andere job (een AWX-job, de stappen van een multistep-formulier) bij de controller-node die hem startte. Als een node herstart, beëindigt hij zijn eigen onvoltooide jobs. Als hij verdwijnt, bijvoorbeeld een vervangen pod, beëindigt de worker zijn jobs zodra hij twee minuten niet heeft geantwoord. De [AnsibleForms-runner](rte/runner/) draait elke job in een eigen container, die zonder hem doorloopt: herstart vindt hij de container terug en leest hij verder, en alleen een job waarvan de container weg is, eindigt als verlaten. De [Node-runner](rte/run.html) draait zijn playbooks in zijn eigen container, dus eindigen ze met hem. Bij een runner in een socketmodus die terugkomt zonder een job die hij uitvoerde, bijvoorbeeld een nieuwe container zonder zijn spool, eindigt die job als verlaten. Een Node-runner die stopt, wacht eerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) op zijn playbooks. Elk uur worden ook jobs als verlaten gemarkeerd die door geen enkele runner worden uitgevoerd, meer dan een dag geleden zijn gestart en al een dag geen uitvoer hebben.
+Een job hoort bij de runner of de node die hem uitvoert of volgt: een playbook bij zijn runner, elke andere job (een AWX-job, de stappen van een multistep-formulier) bij de controller-node die hem startte. Als een node herstart, beëindigt hij zijn eigen onvoltooide jobs. Als hij verdwijnt, bijvoorbeeld een vervangen pod, beëindigt de worker zijn jobs zodra hij twee minuten niet heeft geantwoord. De [AnsibleForms-runner](rte/runner/) draait elke job in een eigen container, die zonder hem doorloopt: herstart vindt hij de container terug en leest hij verder, en alleen een job waarvan de container weg is, eindigt als verlaten, of gepauzeerd als er checkpoints zijn. De [Node-runner](rte/run.html) draait zijn playbooks in zijn eigen container, dus stoppen ze met hem. Bij een runner in een socketmodus die terugkomt zonder een job die hij uitvoerde, bijvoorbeeld een nieuwe container zonder zijn spool, eindigt die job op dezelfde manier. Een Node-runner die stopt, wacht eerst [`RTE_DRAIN_SECONDS`](customization/server.html#env_RTE_DRAIN_SECONDS) op zijn playbooks. Elk uur worden ook jobs als verlaten gemarkeerd die door geen enkele runner worden uitgevoerd, meer dan een dag geleden zijn gestart en al een dag geen uitvoer hebben.
 
 Sinds 7.3.0 loopt een job op AWX, AAP of Ascender door op zijn runner: direct nadat een herstart hem opgeeft, volgt een node hem opnieuw, als hij in de afgelopen 24 uur is gestart, en eindigt hij met wat daar echt is gebeurd. Het log zegt dan `Following <n> abandoned job(s) again on their runner`.
 
 **Hoe je het oplost**
 
-Start een playbookjob opnieuw. Herstart of upgrade Node-runners en controller-nodes terwijl er geen job draait, en geef een Node-runner die stopt genoeg tijd (zie [Als een runner stopt of uitvalt](rte/several.html#when-a-runner-stops-or-dies)). Controleer of het playbook echt is voltooid op de beheerde hosts voordat je opnieuw start, want het kan gedeeltelijk zijn uitgevoerd.
+Start een verlaten playbookjob opnieuw, en kies **Hervatten** voor een gepauzeerde (zie [Hervatten na een herstart van de runner](jobs/pausing.html#resuming-after-a-runner-restart)). Herstart of upgrade Node-runners en controller-nodes terwijl er geen job draait, en geef een Node-runner die stopt genoeg tijd (zie [Als een runner stopt of uitvalt](rte/several.html#when-a-runner-stops-or-dies)). Controleer of het playbook echt is voltooid op de beheerde hosts voordat je opnieuw start, want het kan gedeeltelijk zijn uitgevoerd.
 
 ---
 
@@ -553,7 +553,7 @@ The form data is not valid
 
 **Waarom dit gebeurt**
 
-De server heeft de veldwaarden gecontroleerd tegen de regels van het formulier en ontbrekende of ongeldige velden gevonden; het antwoord somt ze op onder `details`. Een start zonder `rawFormData` wordt ook geweigerd. Een formulier dat nog niet kan worden gecontroleerd, zoals een wizard, wordt geweigerd met `Form '<name>' cannot be launched with launch validation 'enforce' yet: <reason>`.
+De server heeft de veldwaarden gecontroleerd tegen de regels van het formulier en ontbrekende of ongeldige velden gevonden; het antwoord somt ze op onder `details`. Een start zonder `rawFormData` wordt ook geweigerd. Een [wizard](launch-validation/rolling-it-out.html#wizard-forms) wordt stap voor stap gecontroleerd, en geweigerd als zijn start de waarden van zijn stappen niet meestuurt.
 
 Vanaf 7.6.0 noemt de melding van het formulier de velden bij hun labels, de velden die je moet invullen en die waarvan de waarden nog laden: *De formuliergegevens zijn niet geldig. Invullen: Owner. Nog aan het laden: Disks.*
 

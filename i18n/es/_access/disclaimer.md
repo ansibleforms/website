@@ -18,7 +18,7 @@ Condiciones que cada usuario acepta una vez antes de usar la aplicación, regist
 
 ---
 
-Para administradores: pide a todos los usuarios que acepten unas condiciones de uso, en **Configuración > Acceso > Aviso legal**, con la opción de rol `showSettings`.
+Para administradores: pide a todos los usuarios que acepten unas condiciones de uso, en **Configuración > Acceso > Aviso legal**, con la opción de rol `showSettings` o, desde la 7.13.0, `showAccessSettings`.
 
 ---
 

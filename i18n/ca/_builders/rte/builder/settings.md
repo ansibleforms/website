@@ -37,7 +37,7 @@ Cada ajust és una variable d'entorn del contenidor del builder; només `CONTROL
 | `BUILDKIT_SNAPSHOTTER` | Només amb Podman sense root: el snapshotter del seu buildkitd (`overlayfs`), `native` o `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | El seu spool, els fitxers de les seves compilacions i la memòria cau de BuildKit (`/home/node/work`) |
 | `BUILDER_MAX_JOBS` | Quantes compilacions executa alhora (1), mentre **Màxim de compilacions simultànies** de la seva pàgina no es canviï |
-| `HTTPS_PROXY`, `NO_PROXY` | El proxy pel qual truca al controlador |
+| `HTTPS_PROXY`, `NO_PROXY` | El proxy pel qual truca al controlador. Els passos d'una compilació (`apt-get`, `pip`, `ansible-galaxy`) no el reben: necessiten una sortida pròpia |
 | `PORT` | El seu `/live` i `/ready` (8000) |
 | `LISTEN_HOST` | L'adreça on escolten `/live` i `/ready` (totes, `0.0.0.0`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (per defecte), `warning` o `error` |

@@ -31,7 +31,7 @@ Les membres de `admin` sont des admins : tous les formulaires, le concepteur, le
 
 ## Le rôle default
 
-Chaque utilisateur connecté a le rôle `default`, si bien qu'un formulaire avec `roles: [default]` est ouvert à tous ceux qui peuvent se connecter. Il n'y a pas d'accès anonyme : personne ne reçoit ce rôle sans se connecter. Il ne nomme ni groupes ni utilisateurs, puisqu'il s'applique déjà à tout le monde, et ses `options` sont les valeurs par défaut de tous, comme décrit dans [Options de rôle](../role-options.html).
+Chaque utilisateur connecté a le rôle `default`, si bien qu'un formulaire avec `roles: [default]` est ouvert à tous ceux qui peuvent se connecter. Il n'y a pas d'accès anonyme : personne ne reçoit ce rôle sans se connecter. Il ne nomme ni groupes ni utilisateurs, puisqu'il s'applique déjà à tout le monde, et ne peut pas non plus définir l'option `admin` ni limiter les identifiants, les coffres de secrets ou les runners. Ses `options` sont les valeurs par défaut de tous, comme décrit dans [Options de rôle](../role-options.html).
 
 ---
 

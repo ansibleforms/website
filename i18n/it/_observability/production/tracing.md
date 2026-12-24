@@ -99,6 +99,8 @@ tracing:
 
 ## Cosa viene inviato
 
-Una traccia contiene l'id, il modulo, il tipo, lo stato e il runner del job, e i nomi dei suoi task. Non contiene mai l'utente, i valori dei campi, le credenziali, gli host o l'output: nel nome di un task, gli host e i valori del job di 3 o più caratteri sono sostituiti con `***`.
+Una traccia contiene l'id, il modulo, il tipo, lo stato e il runner del job, la sua pianificazione e se è girato in modalità di controllo, il metodo, la route e lo stato della richiesta che lo ha avviato, e i nomi dei suoi task. Non contiene mai l'utente, i valori dei campi, le credenziali, gli host o l'output: nel nome di un task, gli host e i valori del job di 3 o più caratteri sono sostituiti con `***`. Un nome intero diventa `***` quando ha 500 caratteri o più, o quando il job ha più di 5.000 valori e host da nascondere.
+
+Un playbook lungo mostra solo i suoi primi task: i primi 1.000 eventi, play, task ed errori insieme.
 
 Una richiesta di avvio con un header `traceparent` rende il job parte della traccia del chiamante: una pipeline che avvia un modulo lo mostra nella propria traccia.

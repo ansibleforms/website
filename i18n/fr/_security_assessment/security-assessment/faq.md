@@ -37,7 +37,7 @@ Ce qui est chiffré, et avec quelles clés :
 | Question | Réponse |
 |---|---|
 | Les données sont-elles chiffrées en transit ? | Avec [HTTPS](../security/https.html), servi par l'application ou par votre reverse proxy, et `wss://` entre l'application et ses runners. |
-| Les données sont-elles chiffrées au repos ? | Chaque secret stocké est chiffré par l'application en AES-256. Les jobs et leur sortie sont stockés tels quels : utilisez le chiffrement au repos propre à la base de données. Voir [Secrets stockés](measures.html#stored-secrets). |
+| Les données sont-elles chiffrées au repos ? | Chaque secret stocké est chiffré par l'application en AES-256, de même que, depuis la 7.13.0, les champs mot de passe du formulaire d'un job. Le reste d'un job et sa sortie sont stockés tels quels : utilisez le chiffrement au repos propre à la base de données. Voir [Secrets stockés](measures.html#stored-secrets). |
 | Qui détient les clés ? | Vous : le [`ENCRYPTION_SECRET`](../security/secrets.html) est défini par vous, tenu à l'écart des sauvegardes, et peut faire l'objet d'une rotation. |
 | Les secrets peuvent-ils rester dans notre coffre ? | Oui : [HashiCorp Vault et CyberArk](../secret-stores/) sont lus quand un job en a besoin. |
 
@@ -66,7 +66,7 @@ Comment les problèmes sont trouvés, corrigés et annoncés :
 | Des vulnérabilités ont-elles été trouvées ? | Oui. Chacune de celles publiées est listée dans [Avis de sécurité](advisories.html), avec la version qui l'a corrigée. |
 | Comment en signaler une ? | En privé, via GitHub : voir [Signaler une vulnérabilité](reporting.html). |
 | Comment le code est-il vérifié ? | Analyse statique CodeQL et revue des dépendances sur chaque pull request, tests automatisés et mises à jour Dependabot. Voir [Développement sécurisé](development.html). |
-| Quelles versions reçoivent des correctifs de sécurité ? | 7.x. Voir [Versions prises en charge](development.html#supported-versions). |
+| Quelles versions reçoivent des correctifs de sécurité ? | La plus récente version de la 7. Voir [Versions prises en charge](development.html#supported-versions). |
 | Comment apprendre la publication d'un nouvel avis ? | Suivez les alertes de sécurité du dépôt sur GitHub. Voir [Être informé des nouveaux avis](advisories.html#being-told-of-new-advisories). |
 | A-t-il fait l'objet d'un test d'intrusion ? | Aucun rapport de test d'intrusion tiers n'est publié. Le code est public : votre propre équipe ou votre testeur peut donc l'évaluer, et les découvertes sont signalées comme indiqué ci-dessus. |
 

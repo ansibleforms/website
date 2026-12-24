@@ -29,7 +29,7 @@ Elke gebruiker mag dat, tenzij een van zijn rollen de rolinstelling `allowApprov
 
 ## Alle delegaties, in de instellingen
 
-**Instellingen > Toegang > Delegaties** toont de delegaties van alle gebruikers, voor een admin, met het pictogram van een gebruiker, een groep of een rol voor elke gedelegeerde. **Delegatie toevoegen** en **Bewerken** openen hetzelfde dialoogvenster, ook met **Gebruiker**. Een delegatie kan ook uit een repository komen met het gebruikstype **Delegaties**, in een lijst `controller_approval_delegations:` (zie [Configuratie als code](../../repositories/config-types.html#approval-delegations)), of uit de sectie `approval_delegations:` van de config seed:
+**Instellingen > Toegang > Delegaties** toont de delegaties van alle gebruikers, voor wie de rolinstelling `showSettings` of, vanaf 7.13.0, `showAccessSettings` heeft, met het pictogram van een gebruiker, een groep of een rol voor elke gedelegeerde. **Delegatie toevoegen** en **Bewerken** openen hetzelfde dialoogvenster, ook met **Gebruiker**. Een delegatie kan ook uit een repository komen met het gebruikstype **Delegaties**, in een lijst `controller_approval_delegations:` (zie [Configuratie als code](../../repositories/config-types.html#approval-delegations)), of uit de sectie `approval_delegations:` van de config seed:
 
 ```yaml
 controller_approval_delegations:

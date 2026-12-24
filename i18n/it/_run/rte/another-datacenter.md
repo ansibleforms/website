@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Un job in esecuzione prosegue nel frattempo nel suo container: il nuovo container del runner, con lo stesso nome host, lo trova e torna a seguirlo (`job <n>'s container is still there: following it again`). Offline, esegui `docker load` delle nuove immagini (passaggio 4) prima di `docker compose up -d`. Ricostruisci anche a ogni versione un tuo ambiente di esecuzione: **Ricreali** nel Designer, o di nuovo `docker build` e `docker push`.
+Un job in esecuzione prosegue nel frattempo nel suo container: il nuovo container del runner, con lo stesso nome host, lo trova e torna a seguirlo (`job <n>'s container is still there: following it again`). Offline, esegui `docker load` delle nuove immagini (passaggio 4) prima di `docker compose up -d`. Ricostruisci anche a ogni versione un tuo ambiente di esecuzione: **Ricrea** nel Designer, o di nuovo `docker build` e `docker push`.
 
 ---
 

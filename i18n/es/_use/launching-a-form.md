@@ -46,6 +46,9 @@ Abre el formulario y rellena sus campos. Un campo puede depender de otro: una li
 - **Buscar**, encima de los campos, resalta los campos cuyo nombre contiene el texto que escribes; **Intro** pasa al siguiente.
 - **Cargar desde almacén**, encima de los campos cuando tu rol lo tiene, rellena el formulario con valores que [guardaste](jobs/stored-jobs.html) antes.
 - **Mostrar variables extra**, cuando tu rol lo tiene, muestra de antemano lo que recibirá el trabajo.
+- **Un enlace con valores**: `/form/<name>?field=value` abre el formulario con ese campo relleno, en lugar de su valor predeterminado. Une varios con `&`, y repite un campo que admite varios valores: `?env=dev&env=test`.
+- **El panel de avisos**: un triángulo naranja encima de los campos indica que el formulario tiene un problema, como una consulta que falla o una referencia a un campo desconocido; haz clic en él para leerlos.
+- **Los botones de depuración**, con la [opción de rol](repositories/role-options.html) `showDebugButtons`: la lupa encima de los campos muestra los campos ocultos, la que está junto a un campo su expresión, y el ojo su valor en bruto.
 
 ---
 

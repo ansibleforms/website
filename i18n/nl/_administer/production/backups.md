@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-De dump wordt gemaakt met `--no-tablespaces`, zodat het serverbrede recht `PROCESS` niet nodig is, en slaat de tabellen over die de draaiende processen beschrijven (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`). Het terugzetten speelt hem af als dezelfde gebruiker. De pagina **Status** toont een waarschuwing bij de controle **Databasegebruiker** als de gebruiker rechten heeft op elke database, zoals `root`.
+De dump wordt gemaakt met `--no-tablespaces`, zodat het serverbrede recht `PROCESS` niet nodig is, en slaat de tabellen over die de draaiende processen beschrijven (`nodes`, `cache_epochs`, `designer_lock`, `runner_leases`, `runner_checks`). Het terugzetten speelt hem af als dezelfde gebruiker. De pagina **Status** toont een waarschuwing bij de controle **Databasegebruiker** als de gebruiker rechten heeft op elke database, zoals `root`.
 
 ---
 

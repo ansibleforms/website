@@ -41,6 +41,10 @@ Das Haupt-Dashboard zeigt alle verfügbaren Formulare, nach Kategorie geordnet.
 
 ![Dashboard](../assets/screenshots/dashboard.jpg)
 
+Die Lupe in der Kopfzeile, `/` oder `Ctrl+K` (`Cmd+K` auf einem Mac) öffnet eine Suche über die Formulare und Seiten, die Sie öffnen dürfen: Die Pfeiltasten bewegen durch die Ergebnisse, und `Enter` öffnet eines.
+
+Nach einem Upgrade zeigt ein bereits offener Tab unter der Kopfzeile *Eine neuere Version von AnsibleForms ist verfügbar.* **Neu laden** lädt die neue Version; nichts lädt von selbst neu, speichern Sie also zuerst, was Sie in ein Formular eingegeben haben.
+
 ---
 
 ## Ein Formular

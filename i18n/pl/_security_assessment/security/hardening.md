@@ -41,7 +41,7 @@ Odgadywanie haseł spowalniają trzy limity. Niepowodzenia są liczone w bazie d
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Jak długo konto pozostaje zablokowane i okno, w którym liczone są niepowodzenia. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Żądania na minutę z jednego adresu, na węzeł aplikacji, do logowania, wylogowania, odświeżania tokenu i wywołań zwrotnych logowania jednokrotnego. |
 
-Zablokowane konto lub wstrzymany adres dostaje `429` z nagłówkiem `Retry-After`, zanim jakiekolwiek hasło zostanie sprawdzone, i niezależnie od tego, czy konto istnieje; powyżej `AUTH_RATE_LIMIT` odpowiedzią też jest `429`. Udane logowanie zeruje licznik konta, podobnie jak ustawienie hasła użytkownika przez admina. `0` wyłącza limit; `LOGIN_LOCKOUT_MINUTES=0` wyłącza zarówno blokadę, jak i limit na adres.
+Zablokowane konto lub wstrzymany adres dostaje `429` z nagłówkiem `Retry-After`, zanim jakiekolwiek hasło zostanie sprawdzone, i niezależnie od tego, czy konto istnieje; powyżej `AUTH_RATE_LIMIT` odpowiedzią też jest `429`. Błędne obecne hasło, gdy użytkownik zmienia własne, liczy się jako nieudane logowanie. Udane logowanie zeruje licznik konta, podobnie jak ustawienie hasła użytkownika przez admina. `0` wyłącza limit; `LOGIN_LOCKOUT_MINUTES=0` wyłącza zarówno blokadę, jak i limit na adres.
 
 `LOGIN_MAX_FAILURES_PER_IP` i `AUTH_RATE_LIMIT` liczą na adres klienta: za reverse proxy ustaw `TRUST_PROXY`, żeby adres był adresem klienta, a nie proxy, zobacz [Adresy klientów](../production/reverse-proxy.html#client-addresses).
 
@@ -84,7 +84,7 @@ Od wersji 7.3.0 funkcje pomocnicze REST sprawdzają certyfikat endpointu, jak ka
 
 Extravars i wynik zadań są przechowywane w bazie danych i pokazywane każdemu, kto widzi zadanie:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars, których klucz pasuje, są pokazywane jako `********`. Domyślnie `password|secret|token`; pola haseł są zawsze maskowane. Rozszerz je o nazwy używane przez twoje formularze, np. `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : extravars, których klucz pasuje, są pokazywane jako `********`. Domyślnie `password|secret|token`; pola haseł są zawsze maskowane, a od wersji 7.13.0 [szyfrowane](secrets/encryption-secret.html#what-it-encrypts) w bazie danych. Rozszerz je o nazwy używane przez twoje formularze, np. `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : przycina obiekt `ansibleforms_user` wysyłany z każdym zadaniem, który w przeciwnym razie zawiera całe członkostwo użytkownika w grupach.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) ukrywa tylko zbędne taski; sekrety ukrywaj przez `no_log`. Sekrety poświadczeń, których używa zadanie, są maskowane w jego wyniku, ale nie to, co playbook sam odczytuje lub tworzy.
 
@@ -131,6 +131,7 @@ Niektóre [opcje ról](../repositories/role-options.html) dają więcej, niż su
 | `allowScheduledJobs` | Użytkownik z tą opcją widzi i może zmieniać każdy harmonogram, a harmonogram działa z uprawnieniami admina, dla dowolnego formularza. Traktuj ją jak opcję na poziomie admina. |
 | `allowBackupOps` | Obejmuje **przywracanie**, które zastępuje całą bazę danych. |
 | `showSettings` | Otwiera strony administracyjne. Bez roli admin nie pozwala zmieniać kont i grup, które dają uprawnienia admina, zobacz [Użytkownicy i grupy](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | Od wersji 7.13.0 zarządza użytkownikami, grupami, delegacjami i zastrzeżeniem bez pozostałych ustawień. Może zmieniać tylko konta i grupy, które nie mają więcej uprawnień niż sam użytkownik. |
 | `showLogs` | Pokazuje dziennik serwera, który może zawierać nazwy hostów, nazwy użytkowników i szczegóły błędów. |
 | `showConnectionsSettings` | Otwiera strony połączeń: poświadczenia, runnery, kanały powiadomień i inne. Dodawanie, zmiana i usuwanie runnerów i magazynów sekretów pozostają w gestii admina, tak samo jak poświadczenia połączeń i logowań. W przypadku repozytorium dodawanie go lub usuwanie oraz zmiana jego adresu, gałęzi lub flag `use_for_*` pozostają w gestii admina. |
 | `showAllJobLogs` | Pokazuje zadania każdego użytkownika, nie tylko własne. |

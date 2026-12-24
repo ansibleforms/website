@@ -18,15 +18,15 @@ Dla każdego, czyja rola ma `allowStoredJobs`: zapisywanie wartości formularza 
 
 Zapisane zadania przechowują wartości formularza, abyś mógł wczytać je ponownie zamiast za każdym razem wypełniać te same pola.
 
-Aby zapisać, wypełnij formularz, otwórz listę rozwijaną obok **Wyślij** i wybierz **Zapisz**. W **Zapisz dane formularza** wypełnij **Nazwa** i opcjonalnie **Opis**, określ w **Usuwany**, kiedy zostanie usunięte (zobacz [Kiedy jest usuwane](removal.html)), a następnie zapisz. Pola haseł i stałych nigdy nie są zapisywane. Okno podformularza, na przykład wiersza listy, ma własne **Wczytaj z zapisanych** i **Zapisz w zapisanych** i przechowuje niedokończone wartości bez ich walidacji.
+Aby zapisać, wypełnij formularz, otwórz listę rozwijaną obok **Wyślij** i wybierz **Zapisz**. W panelu, który się otworzy, zatytułowanym **Zapisz** z nazwą formularza, wypełnij **Nazwa** i opcjonalnie **Opis**, określ w **Usuwany**, kiedy zostanie usunięte (zobacz [Kiedy jest usuwane](removal.html)), a następnie kliknij **Zapisz**. Pola haseł i stałych nigdy nie są zapisywane. Okno podformularza, na przykład wiersza listy, ma własne **Wczytaj z zapisanych** i **Zapisz w zapisanych** i przechowuje niedokończone wartości bez ich walidacji.
 
-Aby wczytać, wybierz **Wczytaj z zapisanych** na górze formularza. **Wczytaj zapisany formularz** wyświetla twoje zapisane zadania dla tego formularza, z datami ich utworzenia i wygaśnięcia; wybierz jedno, aby wypełnić formularz jego wartościami. Nic się nie uruchamia, dopóki nie wyślesz formularza.
+Aby wczytać, wybierz **Wczytaj z zapisanych** na górze formularza. Panel wyświetla twoje zapisane zadania dla tego formularza, z datami ich utworzenia i wygaśnięcia; wybierz jedno, aby wypełnić formularz jego wartościami. Nic się nie uruchamia, dopóki nie wyślesz formularza.
 
 Od wersji 7.5.0 zapisane zadanie można udostępnić. Pozostaje twoje: inni mogą je wczytać, a zmienić lub usunąć je możesz tylko ty lub użytkownik z `showSettings`. Obie strony potrzebują opcji roli:
 
 | Opcja roli | Na co pozwala |
 |---|---|
-| `allowStoredJobsShare` | Włączanie **Udostępnij innym użytkownikom** w **Zapisz dane formularza** lub na stronie zapisanego zadania |
+| `allowStoredJobsShare` | Włączanie **Udostępnij innym użytkownikom** podczas zapisywania lub na stronie zapisanego zadania |
 | `allowStoredJobsViewAll` | Wyświetlanie zadań udostępnionych przez innych użytkowników w **Wczytaj z zapisanych**, każde z nazwą właściciela |
 
 Domyślnie mają je tylko administratorzy. Inni widzą tylko zapisane zadanie formularza, który mogą otworzyć, bez wartości jego haseł, a formularz z `allowStoredJobSharing: false` wyłącza udostępnianie swoich zapisanych zadań.

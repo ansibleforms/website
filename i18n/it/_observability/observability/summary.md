@@ -43,4 +43,4 @@ Ogni gruppo qui sotto ha una scheda con il suo numero, e un clic sulla scheda ap
 * **Job riusciti oggi**
 * **Job falliti oggi**
 
-Oggi comincia a mezzanotte nel fuso orario del tuo browser. La pagina mostra i job che puoi vedere in **Job**, e quelli pianificati solo se puoi vedere le pianificazioni. Si aggiorna ogni 30 secondi, e subito quando cambia un job, un runner o un repository.
+Oggi comincia a mezzanotte nel fuso orario del tuo browser. La pagina mostra i job che puoi vedere in **Job**, e quelli pianificati solo se puoi vedere le pianificazioni. Si aggiorna ogni 30 secondi, e subito quando cambia un job, un runner o un repository. I controlli della pagina **Stato** interrogano altri sistemi, quindi vengono eseguiti meno spesso: quando la pagina si apre, poi ogni 5 minuti, e con **Aggiorna**.

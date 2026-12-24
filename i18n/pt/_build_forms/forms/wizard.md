@@ -26,7 +26,7 @@ Dividir os dados de um formulário por páginas com Voltar e Seguinte
 
 Um **assistente** (wizard) transforma um único formulário numa sequência de páginas. Cada página é construída a partir de um [`subform`](subform.html) e o utilizador navega com os botões **Voltar** e **Seguinte**. A validação é aplicada página a página: **Seguinte** só avança quando o passo atual é válido. Um passo marcado como `optional` tem também um botão **Saltar**: um passo saltado não envia nenhum valor.
 
-No fim de cada assistente é acrescentada automaticamente uma **página de revisão** só de leitura. Enumera cada passo com os valores recolhidos, para que o utilizador os possa confirmar antes de submeter. A página de revisão **não** é declarada em YAML; o seu título vem do idioma ativo.
+No fim de cada assistente é acrescentada automaticamente uma **página de revisão** só de leitura. Mostra o estado de cada passo, concluído, não concluído, ignorado ou não aplicável, para que o utilizador os possa verificar antes de submeter; não mostra os valores. A página de revisão **não** é declarada em YAML; o seu título vem do idioma ativo.
 
 Ao submeter, os **valores recolhidos em todos os passos são juntados num único conjunto de extravars** e enviados para o playbook, template ou workflow subjacente, exatamente como se o utilizador tivesse preenchido um único formulário grande.
 

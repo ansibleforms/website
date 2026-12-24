@@ -66,7 +66,7 @@ CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-ダンプは `--no-tablespaces` で取られるため、サーバー全体の `PROCESS` 権限は不要です。また、実行中のプロセスを表すテーブル（ `nodes` 、 `cache_epochs` 、 `designer_lock` 、 `runner_leases` ）はスキップされます。復元は同じユーザーで再生されます。ユーザーが `root` のようにすべてのデータベースに対する権限を持っている場合、 **ステータス** ページの **データベースユーザー** チェックに警告が表示されます。
+ダンプは `--no-tablespaces` で取られるため、サーバー全体の `PROCESS` 権限は不要です。また、実行中のプロセスを表すテーブル（ `nodes` 、 `cache_epochs` 、 `designer_lock` 、 `runner_leases` 、 `runner_checks` ）はスキップされます。復元は同じユーザーで再生されます。ユーザーが `root` のようにすべてのデータベースに対する権限を持っている場合、 **ステータス** ページの **データベースユーザー** チェックに警告が表示されます。
 
 ---
 

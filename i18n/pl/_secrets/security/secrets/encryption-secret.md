@@ -31,6 +31,9 @@ Każdy zapisany sekret jest szyfrowany algorytmem AES-256, z własną losową wa
 | Adresy webhooków Slack i Teams | [Kanały powiadomień](../../notification-channels.html) |
 | Klucz API modelu, gdy podano go bez poświadczenia | [Asystent czatu](../../chat/) w config seedzie lub repozytorium; aplikacja prosi o poświadczenie |
 | Fakty i zmienne wstrzymanego playbooka, do końca jego zadania | Nigdzie: przechowują je [punkty kontrolne](../../jobs/pausing.html) |
+| Pola haseł uruchomionego zadania, od wersji 7.13.0 | Formularz |
+
+Pola haseł zadań nie są szyfrowane ponownie, gdy [zmienia się klucz](changing.html). Ponowne uruchomienie zadania utworzonego ze starym kluczem jest wtedy odrzucane, chyba że [`ENCRYPTION_SECRET_PREVIOUS`](../../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) nadal zawiera ten klucz: uruchom formularz od nowa i wprowadź hasło.
 
 Od niego nie zależą:
 

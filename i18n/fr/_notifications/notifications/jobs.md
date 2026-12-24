@@ -54,7 +54,9 @@ Deux listes disent quand : `onStatus` pour la façon dont un job se termine, `on
 - `success`, `failed` ou `aborted`, le résultat du job ;
 - `warning`, un job qui s'est terminé mais [requiert une attention](../jobs/statuses.html#a-job-that-needs-attention) ;
 - `changed` (depuis la 7.12.0), un job terminé en succès, avertissement ou échec qui a modifié quelque chose sur un hôte ; le message nomme les hôtes modifiés ;
-- `any`, chaque fin.
+- `any`, chacune de ces fins.
+
+Un job rejeté n'est pas une fin ici mais l'événement `reject` ci-dessous, ou `timeout` quand son approbation a expiré. Un job `abandoned` n'envoie rien.
 
 `onEvent` se déclenche quand quelque chose arrive à un job en cours de route :
 
@@ -62,6 +64,8 @@ Deux listes disent quand : `onStatus` pour la façon dont un job se termine, `on
 - `approve` et `reject`, quand son approbation est décidée, et `timeout`, quand c'est le délai de l'approbation qui l'a décidée ;
 - `delete`, quand le job est supprimé ;
 - `any`, chacun d'eux.
+
+Une approbation en plusieurs [étapes](../forms/approval.html#approvers-and-stages) envoie `approve` une seule fois, quand sa dernière étape est approuvée. Une étape d'un formulaire multi-étapes peut avoir ses propres `notifications` : elles envoient son `launch` et la façon dont elle s'est terminée, tandis que les événements de son approbation suivent les `notifications` du formulaire.
 
 Un formulaire qui veut connaître chaque décision sur ses approbations, et les échecs, combine les deux :
 

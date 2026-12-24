@@ -41,6 +41,10 @@ Le tableau de bord principal affiche tous les formulaires disponibles, rangés p
 
 ![Tableau de bord](../assets/screenshots/dashboard.jpg)
 
+La loupe dans l'en-tête, `/` ou `Ctrl+K` (`Cmd+K` sur un Mac) ouvre une recherche dans les formulaires et les pages que vous pouvez ouvrir : les touches fléchées parcourent les résultats et `Enter` en ouvre un.
+
+Après une mise à niveau, un onglet déjà ouvert affiche *Une version plus récente d'AnsibleForms est disponible.* sous l'en-tête. **Recharger** charge la nouvelle version ; rien ne se recharge tout seul : enregistrez donc d'abord ce que vous avez saisi dans un formulaire.
+
 ---
 
 ## Un formulaire

@@ -95,8 +95,8 @@ Twee instellingen bepalen een runner: hoe hij de controller ontmoet, en wat de c
 
 | `RTE_ENGINE` | Wat de runner nodig heeft |
 |---|---|
-| `docker` | De Docker-socket gekoppeld (`RTE_ENGINE_SOCKET` of `DOCKER_HOST` als hij elders staat) |
-| `podman` | De Podman-socket gekoppeld (`RTE_ENGINE_SOCKET` of `CONTAINER_HOST` als hij elders staat) |
+| `docker` | De Docker-socket gekoppeld (`RTE_ENGINE_SOCKET`, of een `DOCKER_HOST` met `unix://`, als hij elders staat) |
+| `podman` | De Podman-socket gekoppeld (`RTE_ENGINE_SOCKET`, of een `CONTAINER_HOST` met `unix://`, als hij elders staat) |
 | `kubernetes` | Een pod waarvan het serviceaccount de [Role](kubernetes.html#the-role) heeft die hij nodig heeft |
 
 Zonder `RTE_ENGINE` kiest hij `kubernetes` als hij in een pod draait, anders `docker`.

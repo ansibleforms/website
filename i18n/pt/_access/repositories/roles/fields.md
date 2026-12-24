@@ -36,8 +36,10 @@ Cada entrada de `controller_roles:` tem estes campos; uma função nomeia pelo m
 | `secretStores` | Os cofres de segredos que os utilizadores da função podem ler diretamente, pelo nome (a partir da 7.0.0) |
 | `runners` | Os runners em que as tarefas da função podem correr, pelo nome (a partir da 7.0.0) |
 
+A função `default` só aceita `name`, `description` e `options`, sem a opção `admin`: um grupo, um utilizador ou um limite nela é recusado.
+
 ---
 
 ## Limites sobre credenciais, cofres de segredos e runners
 
-Um utilizador em que nenhuma das funções lista `credentials` pode usar todas as credenciais. Assim que uma das suas funções as lista, pode usar o que qualquer das funções que as listam permite, e a função `admin` nunca é limitada; `__self__` é a própria base de dados do AnsibleForms. Um lançamento que precisa de uma credencial que as funções não permitem é recusado antes de a tarefa ser criada. `secretStores` e `runners` combinam-se entre funções da mesma forma: `runners` limita o `runner` do formulário, ou o runner predefinido quando não nomeia nenhum.
+Um utilizador em que nenhuma das funções lista `credentials` pode usar todas as credenciais. Assim que uma das suas funções as lista, pode usar o que qualquer das funções que as listam permite, e a função `admin` nunca é limitada; `__self__` é a própria base de dados do AnsibleForms. Um lançamento que precisa de uma credencial que as funções não permitem é recusado antes de a tarefa ser criada. Quando as funções listam `credentials` mas não `secretStores`, um segredo lido diretamente também tem de corresponder a `credentials`, com a sua referência completa, como `vault:secret/myapp/.*`. `secretStores` e `runners` combinam-se entre funções da mesma forma: `runners` limita o `runner` do formulário, ou o runner predefinido quando não nomeia nenhum.

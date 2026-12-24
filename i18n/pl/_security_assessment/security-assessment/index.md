@@ -23,7 +23,7 @@ AnsibleForms uruchamia playbooki i przechowuje ich poświadczenia, więc jest cz
 * Jest **hostowany samodzielnie**: działa na twojej infrastrukturze, przechowuje dane w twojej bazie danych i niczego nie wysyła swoim twórcom.
 * Jest **open source** (GPL-3.0): kod, jego potoki i każdy biuletyn są publiczne.
 * Każdy przechowywany sekret jest **szyfrowany**, każda zmiana **audytowana**, a **role** sprawdzane przy każdym żądaniu.
-* Podatności są **zgłaszane prywatnie**, naprawiane w każdym wspieranym wydaniu i **publikowane**.
+* Podatności są **zgłaszane prywatnie**, naprawiane w najnowszym wydaniu i **publikowane**.
 
 ---
 

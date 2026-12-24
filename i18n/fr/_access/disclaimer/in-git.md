@@ -52,7 +52,7 @@ Comme une version est retrouvée par son numéro, ne changez jamais celui d'une 
 | Champ | Signification |
 |---|---|
 | `version` | Son numéro, à partir de 1. Obligatoire |
-| `title`, `text`, `checkbox_label` | Ce qu'affiche la boîte de dialogue |
+| `title`, `text`, `checkbox_label` | Ce qu'affiche la boîte de dialogue : un titre et un libellé de 200 caractères au maximum, un texte de 20000 au maximum |
 | `enabled` | Si les utilisateurs acceptent celle-ci ; une seule version au plus |
 | `ask_again` | Avec un titre, un texte ou un libellé modifié, `true` redemande à tous ceux qui l'ont acceptée |
 

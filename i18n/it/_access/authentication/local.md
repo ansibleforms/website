@@ -63,7 +63,7 @@ Un gruppo che ha ancora utenti non si può eliminare: rimuovi prima i suoi utent
 La scheda **Dettagli** della pagina di un utente ha un interruttore **Consenti accesso**, offerto anche come **Blocca accesso** e **Consenti accesso** nel menu di riga della lista degli utenti. Esiste allo stesso modo per gli utenti locali e per gli utenti LDAP e SSO:
 
 - **Attivo**: l'utente accede come al solito.
-- **Disattivo**: le sessioni dell'utente terminano subito e ogni accesso viene rifiutato, finché un admin non lo riattiva. Nella pagina lo scrive **Salva**, dopo una conferma; il menu della riga agisce subito.
+- **Disattivo**: le sessioni dell'utente terminano subito e ogni accesso viene rifiutato, finché un admin non lo riattiva. Nella pagina lo scrive **Salva**, dopo una conferma. Nel menu della riga anche **Blocca accesso** ne chiede una, e **Consenti accesso** agisce subito.
 
 L'interruttore non si può disattivare per l'utente `admin`, la via per rientrare, né può farlo un admin per il proprio account. La pagina di un utente LDAP o SSO ha anche **Termina sessioni**, che disconnette l'utente ovunque senza bloccarlo.
 

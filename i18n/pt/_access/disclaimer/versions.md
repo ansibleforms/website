@@ -44,9 +44,9 @@ Um clique numa linha, ou **Editar** no menu da sua linha, abre a [página da ver
 
 | Campo | Significado |
 |---|---|
-| **Título** | O título da caixa de diálogo, como Termos de utilização |
+| **Título** | O título da caixa de diálogo, como Termos de utilização, com 200 caracteres no máximo |
 | **Texto** | Aquilo com que os utilizadores concordam, no máximo 20000 caracteres. Texto simples: as quebras de linha são mantidas |
-| **Caixa** | O que os utilizadores marcam antes de poderem aceitar, de início "Li e aceito estes termos." |
+| **Caixa** | O que os utilizadores marcam antes de poderem aceitar, de início "Li e aceito estes termos.", com 200 caracteres no máximo |
 
 Os três são obrigatórios. A versão ativada até então continua a ser a que os utilizadores aceitam, por isso um texto novo pode ser preparado com antecedência.
 

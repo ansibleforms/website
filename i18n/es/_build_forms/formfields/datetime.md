@@ -107,6 +107,21 @@ Las propiedades disponibles para un campo `datetime`, agrupadas por finalidad:
 
 ---
 
+## Qué envía
+
+La forma de la extravar depende del `dateType` del campo:
+
+| `dateType` | La extravar |
+|---|---|
+| `datetime` (predeterminado) | Un texto, `2026-03-09T13:01:00`, sin zona horaria |
+| `date` | Un texto, `2026-03-09` |
+| `year` | Un texto, `2026` |
+| `month` | Un objeto, `{ month: 3, year: 2026 }`, donde enero es 1 |
+| `time` | Un objeto, `{ hours: 13, minutes: 1, seconds: 0 }` |
+| `week` | Una lista de dos marcas de tiempo, el primer y el último día de la semana |
+
+---
+
 ## Ejemplos
 
 Ejemplos de campos `datetime`, en YAML:

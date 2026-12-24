@@ -99,6 +99,8 @@ tracing:
 
 ## Què s'envia
 
-Una traça conté l'id, el formulari, el tipus, l'estat i el runner del job, i els noms de les seves tasques. Mai no conté l'usuari, els valors dels camps, les credencials, els hosts ni la sortida: al nom d'una tasca, els hosts i els valors del job de 3 caràcters o més se substitueixen per `***`.
+Una traça conté l'id, el formulari, el tipus, l'estat i el runner del job, la seva programació i si s'ha executat en mode check, el mètode, la ruta i l'estat de la petició que el va llançar, i els noms de les seves tasques. Mai no conté l'usuari, els valors dels camps, les credencials, els hosts ni la sortida: al nom d'una tasca, els hosts i els valors del job de 3 caràcters o més se substitueixen per `***`. Un nom sencer es converteix en `***` quan té 500 caràcters o més, o quan el job té més de 5.000 valors i hosts per amagar.
+
+Un playbook llarg només mostra les seves primeres tasques: els primers 1.000 esdeveniments, comptant-hi plays, tasques i errors.
 
 Una petició de llançament amb una capçalera `traceparent` fa que el job formi part de la traça de qui crida: un pipeline que llança un formulari el mostra a la seva pròpia traça.

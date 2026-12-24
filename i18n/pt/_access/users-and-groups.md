@@ -16,7 +16,7 @@ Os utilizadores e grupos locais, os de LDAP e de início de sessão único ao la
 
 ---
 
-Para administradores: gira quem pode iniciar sessão em **Definições > Acesso > Utilizadores** e **Grupos**, com a opção de função `showSettings`.
+Para administradores: gira quem pode iniciar sessão em **Definições > Acesso > Utilizadores** e **Grupos**, com a opção de função `showSettings`. A partir da 7.13.0 basta a [opção](repositories/role-options.html) `showAccessSettings`, para as contas e os grupos que não têm mais direitos do que os seus.
 
 O administrador integrado, a ordem de início de sessão e o mapeamento para funções das contas locais estão em [Contas locais](authentication/local.html).
 

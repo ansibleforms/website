@@ -24,7 +24,7 @@ Der Server misst sich alle 5 Sekunden selbst, und die Seite folgt:
 |---|---|
 | **CPU** | Wie viel seiner Kerne der Server nutzt, jetzt und in den letzten 10 Minuten |
 | **Arbeitsspeicher** | Der belegte Arbeitsspeicher, jetzt und in den letzten 10 Minuten; der Dateicache des Systems zählt nicht |
-| **Festplatte** | Wie voll die Festplatte des Datenordners ist und was frei ist |
+| **Festplatte** | Wie voll die Festplatte des Datenordners ist, die mit [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH), und was frei ist |
 
 Eine Karte trägt ab 85 % den Hinweis **Hoch** und ab 95 % **Sehr hoch**.
 

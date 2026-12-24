@@ -41,7 +41,7 @@ L'endevinament de contrasenyes es frena amb tres límits. Els errors es compten 
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Quant de temps es manté bloquejat un compte, i la finestra en què es compten els errors. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticions per minut des d'una adreça, per node d'aplicació, a l'inici de sessió, el tancament de sessió, la renovació del token i els retorns de l'inici de sessió únic. |
 
-Un compte bloquejat o una adreça retinguda reben `429` amb una capçalera `Retry-After`, abans que es comprovi cap contrasenya i tant si el compte existeix com si no; per sobre d'`AUTH_RATE_LIMIT` la resposta també és `429`. Un inici de sessió correcte esborra el recompte del compte, i també ho fa un admin que posa la contrasenya de l'usuari. `0` desactiva un límit; `LOGIN_LOCKOUT_MINUTES=0` desactiva tant el bloqueig com el límit per adreça.
+Un compte bloquejat o una adreça retinguda reben `429` amb una capçalera `Retry-After`, abans que es comprovi cap contrasenya i tant si el compte existeix com si no; per sobre d'`AUTH_RATE_LIMIT` la resposta també és `429`. Una contrasenya actual incorrecta, quan un usuari canvia la seva, compta com un inici de sessió fallit. Un inici de sessió correcte esborra el recompte del compte, i també ho fa un admin que posa la contrasenya de l'usuari. `0` desactiva un límit; `LOGIN_LOCKOUT_MINUTES=0` desactiva tant el bloqueig com el límit per adreça.
 
 `LOGIN_MAX_FAILURES_PER_IP` i `AUTH_RATE_LIMIT` compten per adreça de client: darrere d'un proxy invers, defineix `TRUST_PROXY` perquè l'adreça sigui la del client i no la del proxy, vegeu [Adreces dels clients](../production/reverse-proxy.html#client-addresses).
 
@@ -84,7 +84,7 @@ Des de la 7.3.0 les funcions auxiliars REST comproven el certificat de l'endpoin
 
 Les extravars i la sortida de les tasques es desen a la base de dades i es mostren a tothom qui pot veure la tasca:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars la clau de les quals coincideix es mostren com a `********`. El valor predeterminat és `password|secret|token`; els camps de contrasenya sempre s'emmascaren. Amplia'l amb els noms que fan servir els teus formularis, per exemple `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : les extravars la clau de les quals coincideix es mostren com a `********`. El valor predeterminat és `password|secret|token`; els camps de contrasenya sempre s'emmascaren, i des de la 7.13.0 es [xifren](secrets/encryption-secret.html#what-it-encrypts) a la base de dades. Amplia'l amb els noms que fan servir els teus formularis, per exemple `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : retalla l'objecte `ansibleforms_user` que s'envia amb cada tasca, que si no conté tota la pertinença a grups de l'usuari.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) només amaga tasks sorolloses; amaga els secrets amb `no_log`. Els secrets de les credencials que fa servir una tasca s'emmascaren a la seva sortida, però no el que un playbook llegeix o crea ell mateix.
 
@@ -131,6 +131,7 @@ Algunes [opcions de rol](../repositories/role-options.html) donen més del que s
 | `allowScheduledJobs` | Un usuari que la té veu i pot canviar totes les programacions, i una programació s'executa amb drets d'admin, per a qualsevol formulari. Tracta-la com una opció de nivell d'admin. |
 | `allowBackupOps` | Inclou la **restauració**, que substitueix tota la base de dades. |
 | `showSettings` | Obre les pàgines d'administració. Sense el rol admin, no pot canviar els comptes i els grups que donen admin, vegeu [Usuaris i grups](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | Des de la 7.13.0, gestiona els usuaris, els grups, les delegacions i l'avís legal sense la resta de la configuració. Només pot canviar els comptes i els grups que no tenen més drets que els del mateix usuari. |
 | `showLogs` | Mostra el registre del servidor, que pot contenir noms de host, noms d'usuari i detalls d'errors. |
 | `showConnectionsSettings` | Obre les pàgines de connexions: credencials, runners, canals de notificació i més. Afegir, canviar i suprimir runners i magatzems de secrets continua sent cosa d'un admin, i també les credencials de les connexions i dels inicis de sessió. D'un repositori, afegir-lo o suprimir-lo i canviar-ne l'adreça, la branca o els indicadors `use_for_*` continua sent cosa d'un admin. |
 | `showAllJobLogs` | Mostra les tasques de tots els usuaris, no només les de l'usuari. |

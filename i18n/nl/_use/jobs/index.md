@@ -64,7 +64,7 @@ Het aantal bij een item onder **Heden** wordt oranje zolang er een job in zit. H
 Boven de tabel, op de titelregel:
 
 * het **zoekvak** houdt de jobs over waarvan de getoonde kolommen de tekst bevatten (niet hoofdlettergevoelig), of waarvan een stap die tekst als id of doel heeft;
-* **Alle selecteren** vinkt elke job aan die je mag verwijderen, op alle pagina's, en **Selectie wissen** vinkt ze weer uit;
+* **Alle selecteren** vinkt elke job aan die je mag verwijderen, en de gepauzeerde die je mag hervatten of afbreken, op alle pagina's, en **Selectie wissen** vinkt ze weer uit;
 * **Verwijderen** (met het aantal aangevinkte jobs) verwijdert de jobs die in de eerste kolom zijn aangevinkt in één keer;
 * **Hervatten** en **Afbreken**, vanaf 7.10.0, werken op de gepauzeerde jobs onder de aangevinkte;
 * **Kolommen** toont of verbergt de kolommen **ID**, **Formulier**, **Type**, **Starttijd**, **Eindtijd**, **Duur**, **Status** en **Gestart door**; de duur van een draaiende job telt op;

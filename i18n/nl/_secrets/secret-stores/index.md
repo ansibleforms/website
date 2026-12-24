@@ -109,6 +109,10 @@ Zonder referentierij heeft een databasegeheim minstens een `db_type` en een host
 
 Zonder `db_type` is het geheim een gewone referentie (gebruiker, wachtwoord en eventuele andere sleutels), en gaat een query erop uit van `mysql`.
 
+### Wie er een inline mag lezen
+
+Een gebruiker van wie geen enkele [rol](../repositories/roles/fields.html#limits-on-credentials-secret-stores-and-runners) `secretStores` of `credentials` noemt, mag elke store lezen. `secretStores` beperkt dat tot de genoemde stores. Als de rollen `credentials` noemen maar geen `secretStores`, moet de hele verwijzing, zoals `vault:secret/myapp/prod`, met een van de expressies van `credentials` overeenkomen.
+
 ### Sleutelnamen
 
 Een geheim wordt met deze aliassen aan een referentie gekoppeld. Andere sleutels worden doorgegeven.

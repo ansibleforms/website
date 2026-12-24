@@ -63,7 +63,7 @@ Un grup que encara té usuaris no es pot suprimir: primer treu-ne els usuaris. E
 La pestanya **Detalls** de la pàgina d'un usuari té un interruptor **Permet l'inici de sessió**, que també s'ofereix com a **Bloqueja l'inici de sessió** i **Permet l'inici de sessió** al menú de fila de la llista d'usuaris. Existeix tant per als usuaris locals com per als usuaris LDAP i SSO:
 
 - **Activat**: l'usuari inicia sessió amb normalitat.
-- **Desactivat**: les sessions de l'usuari acaben a l'instant i es rebutja qualsevol inici de sessió, fins que un admin el torni a activar. A la pàgina ho escriu **Desa**, després d'una confirmació; el menú de la fila actua a l'instant.
+- **Desactivat**: les sessions de l'usuari acaben a l'instant i es rebutja qualsevol inici de sessió, fins que un admin el torni a activar. A la pàgina ho escriu **Desa**, després d'una confirmació. Al menú de la fila, **Bloqueja l'inici de sessió** també en demana una, i **Permet l'inici de sessió** actua a l'instant.
 
 L'interruptor no es pot desactivar per a l'usuari `admin`, la via per tornar a entrar, ni el pot desactivar un admin per al seu propi compte. La pàgina d'un usuari LDAP o SSO també té **Tanca les sessions**, que tanca la sessió de l'usuari a tot arreu sense bloquejar-lo.
 

@@ -51,7 +51,7 @@ Les credencials també poden fer servir un [magatzem de secrets](../secret-store
 
 ## Objectes gestionats
 
-Un objecte de les seccions de llista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` i `labels`) o d'una secció d'una sola fila que ve del seed es marca com a **gestionat**:
+Un objecte de les seccions de llista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` i `labels`) o d'una secció d'una sola fila que ve del seed es marca com a **gestionat**:
 
 - S'imposa a **cada** arrencada, de manera que el fitxer continua sent la referència.
 - És només de lectura: l'API respon **403**, la interfície desactiva Edita i Suprimeix, i la seva pròpia pàgina diu que ve del fitxer del config seed i que és només de lectura.
@@ -91,7 +91,7 @@ Un `CONFIG_SEED_PATH` el fitxer del qual falta no allibera res: el servidor es n
 
 ## Ajustos que declara el seed
 
-Les seccions afegides des de la 7.8.0, tret de `registries`, pertanyen al seed de manera menys estricta que els objectes gestionats, en dos sentits.
+Les seccions afegides des de la 7.8.0, tret de `registries` i `tracing`, pertanyen al seed de manera menys estricta que els objectes gestionats, en dos sentits.
 
 | Seccions | Com en és propietari el seed |
 |---|---|

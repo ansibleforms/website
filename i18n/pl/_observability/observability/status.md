@@ -44,6 +44,8 @@ Każdy test jest zielony (w porządku), bursztynowy (wymaga uwagi) lub czerwony 
 | Foldery z prawem zapisu | Do każdego skonfigurowanego folderu można zapisywać |
 | Miejsce na dysku | Dysk z kopiami zapasowymi, bursztynowy od 85% zajętości i czerwony od 95% |
 
+Wyłączone repozytorium, magazyn sekretów lub runner nie jest sprawdzany, od wersji 7.13.0: wymieniają go szczegóły jego wiersza.
+
 ---
 
 ## Informacje

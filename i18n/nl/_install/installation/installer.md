@@ -117,7 +117,7 @@ Met Docker of Podman bevat de map het compose-bestand en de `.env` ervan met de 
 
 **Beheerder.** Het wachtwoord van de gebruiker `admin`, twee keer ingetypt zodat een tikfout je niet buitensluit. Laat je het leeg, dan genereert het installatieprogramma een sterk wachtwoord.
 
-**Het einde.** Het installatieprogramma genereert het databasewachtwoord en de geheimen, start AnsibleForms en wacht tot het antwoordt. Daarna toont het het adres om te openen, de gebruiker en het wachtwoord, en de map. Runners die ervoor geïnstalleerd worden vragen om aan te sluiten, en een beheerder keurt ze goed onder **Verbindingen > Runners** (zie [Een runner](#a-runner)).
+**Het einde.** Het installatieprogramma genereert de databasewachtwoorden en de geheimen (op Docker en Podman staat het rootwachtwoord van MySQL als `MYSQLDB_ROOT_PASSWORD` in de `.env` van de map), start AnsibleForms en wacht tot het antwoordt. Daarna toont het het adres om te openen, de gebruiker en het wachtwoord, en de map. Runners die ervoor geïnstalleerd worden vragen om aan te sluiten, en een beheerder keurt ze goed onder **Verbindingen > Runners** (zie [Een runner](#a-runner)).
 
 ---
 
@@ -204,7 +204,7 @@ Als root installeert *Direct op deze server* (`--mode native`) een builder zonde
 | Wat | Hoe het draait |
 |---|---|
 | De builder | Zijn statische binary uit de [release van de builder](https://github.com/ansibleforms/builder/releases) op de versie van de app, gecontroleerd met zijn `SHA256SUMS`. Hij draait als de service `ansibleforms-builder`, onder een systeemgebruiker met dezelfde naam |
-| BuildKit | De release van [moby/buildkit](https://github.com/moby/buildkit) die het installatieprogramma vastlegt, `v0.35.1`, gecontroleerd met de SHA-256 die het ook vastlegt. Het draait als de root-service `ansibleforms-buildkitd`, die de service van de builder vereist |
+| BuildKit | De release van [moby/buildkit](https://github.com/moby/buildkit) die het installatieprogramma vastlegt, gecontroleerd met de SHA-256 die het ook vastlegt. Het draait als de root-service `ansibleforms-buildkitd`, die de service van de builder vereist |
 
 `builder.env` bevat de sleutels van de `.env` van een builder, plus `BUILDER_WORK_PATH`, de `data/` van de map, en `BUILDKIT_HOST`, de socket van BuildKit `unix:///run/buildkit/buildkitd.sock`, die alleen de groep van de builder mag openen. De stappen van de builds delen het netwerk van de server.
 
@@ -273,7 +273,7 @@ sudo /usr/local/bin/ansibleforms-installer backup
 sudo /usr/local/bin/ansibleforms-installer upgrade
 ```
 
-`uninstall` vraagt **Ook de gegevens verwijderen (database, formulieren, playbooks, logs)?**. Om ze te verwijderen typ je de naam van de instantie (de Helm-release op Kubernetes); anders verwijdert het de containers, pods of services en houdt het de gegevens.
+`uninstall` vraagt **Ook de gegevens verwijderen (database, formulieren, playbooks, logs)?**. Om ze te verwijderen typ je de naam van de instantie (de Helm-release op Kubernetes); anders verwijdert het de containers, pods of services en houdt het de gegevens. Met `--yes`, of zonder terminal, vraagt het geen naam: `uninstall --yes` houdt de gegevens, en `uninstall --purge --yes` verwijdert ze meteen. Zonder terminal en zonder `--yes` verwijdert het niets.
 
 {: .warning }
 > **Op Kubernetes verwijder je met de gegevens de hele namespace**, met alles erin, ook wat niet van AnsibleForms is. Behoud je de gegevens, dan blijven de volumes en de Secrets staan, en toont het installatieprogramma het commando dat ze later verwijdert.
@@ -327,7 +327,7 @@ Op Docker en Podman noemen deze omgevingsvariabelen een ander image om te instal
 
 ## Zonder toezicht
 
-Met `--yes`, of zonder terminal, vraagt het installatieprogramma niets: de flags beantwoorden hun vragen en de standaardwaarden de rest. Het slaat de taal, de release notes, het beheerderswachtwoord (gegenereerd, tenzij `--admin-password` er een geeft) en de controle over, en toont in plaats daarvan de link naar de release notes. Het installeert een ontbrekend Docker of Podman alleen met `--install-runtime` of `--yes`, en een runner of een builder heeft `--app-url` nodig. Zonder `--join` vraagt hij om aan te sluiten en wacht hij op goedkeuring door een beheerder; met een jointoken is hij meteen goedgekeurd. Een controller op Docker, die Docker installeert als het ontbreekt:
+Met `--yes`, of zonder terminal, vraagt het installatieprogramma niets: de flags beantwoorden hun vragen en de standaardwaarden de rest. Het slaat de taal, de release notes, het beheerderswachtwoord (gegenereerd, tenzij `--admin-password` er een geeft) en de controle over, en toont in plaats daarvan de link naar de release notes. Het installeert een ontbrekend Docker of Podman alleen met `--install-runtime` of `--yes`, en een runner of een builder heeft `--app-url` nodig. Een zelfondertekend certificaat van dat adres vertrouwt het alleen met `--yes`, en zonder stopt het. Zonder `--join` vraagt hij om aan te sluiten en wacht hij op goedkeuring door een beheerder; met een jointoken is hij meteen goedgekeurd. Een controller op Docker, die Docker installeert als het ontbreekt:
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \

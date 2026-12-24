@@ -40,7 +40,7 @@ Los roles se editan en **Configuración > Acceso > Roles**, y un guardado los es
 
 ## Quién puede cambiarlos
 
-Un usuario con acceso a la configuración cambia los roles, pero solo un administrador cambia quién es administrador, mediante el rol `admin` o un rol con la opción `admin`, o quita una opción a los administradores. Ningún guardado puede quitar la administración, el inicio de sesión (`allowLogin`) ni la configuración (`showSettings`) al administrador que guarda. Un guardado se rechaza mientras alguien tiene el [bloqueo del diseñador](../../designer/lock.html).
+Un usuario con la opción de rol `showSettings` cambia los roles; solo con `showAccessSettings`, desde la 7.13.0, son de solo lectura. Solo un administrador cambia quién es administrador, mediante el rol `admin` o un rol con la opción `admin`, o quita una opción a los administradores. Ningún guardado puede quitar la administración, el inicio de sesión (`allowLogin`) ni la configuración (`showSettings`) al administrador que guarda. Un guardado se rechaza mientras alguien tiene el [bloqueo del diseñador](../../designer/lock.html).
 
 ---
 

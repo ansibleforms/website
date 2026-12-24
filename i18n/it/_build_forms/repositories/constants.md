@@ -63,9 +63,9 @@ Ogni modulo ha ogni costante, indicata come si indica un campo, in un [segnapost
   expression: "'$(VCENTER.fqdn)'"
 ```
 
-Un segnaposto entra in una costante come entra in un campo espressione: `$(VCENTER)` dà l'intera mappa, `$(VCENTER.fqdn)` uno dei suoi valori, `$(DATACENTERS[0])` il primo di una lista. Un valore dei `varsFiles` del modulo si indica allo stesso modo, quindi tieni i loro nomi distinti da quelli delle costanti.
+Un segnaposto entra in una costante come entra in un campo espressione: `$(VCENTER)` dà l'intera mappa (come espressione intera, solo con `runLocal: true`), `$(VCENTER.fqdn)` uno dei suoi valori, `$(DATACENTERS[0])` il primo di una lista. Un valore dei `varsFiles` del modulo si indica allo stesso modo, quindi tieni i loro nomi distinti da quelli delle costanti.
 
-Una costante non è di per sé una extravar: il playbook riceve i campi del modulo, non le sue costanti. Per passarne una, dalla a un campo, come fa il campo `local_out` `vcenter` qui sopra (vedi [Espressioni locali](../expressions/local.html)). Un rilancio e un job salvato non conservano mai una costante, e leggono quella del momento.
+Una costante non è di per sé una extravar: il playbook riceve i campi del modulo, non le sue costanti. Per passarne una, dalla a un campo, come fa il campo `local_out` `vcenter` qui sopra (vedi [Espressioni locali](../expressions/local.html)). Un job salvato non conserva mai una costante, e legge quella del momento. Lo stesso fa un rilancio con modifiche, o con la validazione all'avvio `enforce`; ogni altro rilancio [così com'era stato eseguito](../launch-validation/relaunching.html#two-kinds-of-relaunch) invia di nuovo i valori della prima esecuzione.
 
 ---
 
@@ -75,7 +75,7 @@ La sezione **Costanti** del Designer modifica le costanti, con l'[opzione di ruo
 
 | Scheda | Cosa mostra |
 |---|---|
-| **Visuale** | Le costanti come struttura: **Aggiungi costante**, **Aggiungi sottochiave**, una chiave messa sotto la chiave sopra o tolta da sotto la sua chiave |
+| **Visuale** | Le costanti come struttura: **Aggiungi costante**, una chiave spostata su o giù, messa sotto la chiave sopra o tolta da sotto la sua chiave. **Aggiungi sottochiave** è in **Modifica costanti** della barra degli strumenti |
 | **YAML** | Il file così com'è, con i suoi commenti, con la sola chiave principale `controller_constants:` |
 | **Anteprima** | Ogni costante con il suo riferimento, `$(NAME)`, da copiare, e i moduli che la usano |
 

@@ -26,7 +26,7 @@ Reparte los datos de un formulario en páginas con Atrás y Siguiente
 
 Un **asistente** (wizard) convierte un único formulario en una secuencia de páginas. Cada página se genera a partir de un [`subform`](subform.html) y el usuario navega con los botones **Atrás** y **Siguiente**. La validación se aplica por página: **Siguiente** solo avanza cuando el paso actual es válido. Un paso marcado como `optional` tiene además un botón **Omitir**: un paso omitido no envía ningún valor.
 
-Al final de cada asistente se añade automáticamente una **página de revisión** de solo lectura. Muestra cada paso con los valores recogidos para que el usuario los confirme antes de enviar. La página de revisión **no** se declara en YAML; su título se toma del idioma activo.
+Al final de cada asistente se añade automáticamente una **página de revisión** de solo lectura. Muestra el estado de cada paso, completado, sin completar, omitido o no aplicable, para que el usuario los revise antes de enviar; no muestra los valores. La página de revisión **no** se declara en YAML; su título se toma del idioma activo.
 
 Al enviar, los **valores recogidos en todos los pasos se combinan en un único conjunto de extravars** y se envían al playbook, plantilla o workflow subyacente, exactamente como si el usuario hubiera rellenado un único formulario grande.
 

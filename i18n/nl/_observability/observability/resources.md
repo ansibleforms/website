@@ -24,7 +24,7 @@ De server meet zichzelf elke 5 seconden, en de pagina volgt:
 |---|---|
 | **CPU** | Hoeveel van zijn cores de server gebruikt, nu en in de laatste 10 minuten |
 | **Geheugen** | Het geheugen in gebruik, nu en in de laatste 10 minuten; de bestandscache van het systeem telt niet mee |
-| **Schijf** | Hoe vol de schijf van de datamap is, en wat er vrij is |
+| **Schijf** | Hoe vol de schijf van de datamap is, de schijf waarop [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) staat, en wat er vrij is |
 
 Een kaart krijgt vanaf 85% de markering **Hoog** en vanaf 95% **Zeer hoog**.
 

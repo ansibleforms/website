@@ -43,4 +43,4 @@ Chaque groupe ci-dessous a une carte avec son nombre, et un clic sur la carte ou
 * **Jobs réussis aujourd'hui**
 * **Jobs échoués aujourd'hui**
 
-La journée commence à minuit dans le fuseau horaire de votre navigateur. La page montre les jobs que vous pouvez voir sous **Jobs**, et ceux qui sont planifiés seulement si vous pouvez voir les planifications. Elle s'actualise toutes les 30 secondes, et aussitôt qu'un job, un runner ou un dépôt change.
+La journée commence à minuit dans le fuseau horaire de votre navigateur. La page montre les jobs que vous pouvez voir sous **Jobs**, et ceux qui sont planifiés seulement si vous pouvez voir les planifications. Elle s'actualise toutes les 30 secondes, et aussitôt qu'un job, un runner ou un dépôt change. Les vérifications de la page **Statut** interrogent d'autres systèmes et s'exécutent donc moins souvent : à l'ouverture de la page, toutes les 5 minutes ensuite, et avec **Actualiser**.

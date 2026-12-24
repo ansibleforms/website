@@ -288,6 +288,19 @@ ingress:
     enabled: true
 ```
 
+Avec ingress-nginx, deux annotations de plus peuvent être nécessaires. Il refuse une requête de plus de 1 Mo, et donc le téléversement d'un fichier plus gros, sauf si `proxy-body-size` autorise davantage. Le chart définit aussi `rewrite-target: /`, ce qui casse un sous-chemin : avec `ingress.path` et [`BASE_URL`](../customization/server.html#env_BASE_URL) réglés sur un sous-chemin, comme `/ansibleforms`, retirez-la avec `null` :
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+Avec l'ingress et un service `ClusterIP`, le chart définit [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, pour le seul contrôleur d'ingress placé devant. Avec un autre proxy avant lui, définissez votre propre valeur sous `applications.server.env`.
+
 Le [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) du chart couvre le TLS derrière un ingress, y compris le paramètre de backend dont le HTTPS sur le serveur a besoin.
 
 </div>
@@ -411,6 +424,9 @@ Le [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansible
 
 * **Votre propre base de données** : définissez `mysql.enabled: false` et faites pointer AnsibleForms vers un serveur MySQL existant
 * **Formulaires depuis des ConfigMaps** : fournissez les fichiers de formulaire et `custom.js` par des ConfigMaps. `forms.configMap`, pour `config.yaml`, est obsolète depuis la 7.11.0 et supprimé dans la 8.0 : conservez les rôles, les catégories et les constantes dans un dépôt
+* **Pages de paramètres en lecture seule** : le chart définit [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, si bien que les variables d'environnement se modifient dans les values, sous `applications.server.env`
+* **Politiques réseau** : `networkPolicy.enabled` ne laisse que le serveur atteindre le MySQL du chart, et `networkPolicy.server` limite qui atteint le serveur. Les deux sont désactivées par défaut, et ont besoin d'un plugin réseau qui les applique
+* **Redémarrages lors d'un changement** : `rollOnChange.enabled`, activé par défaut, redémarre les pods quand une mise à niveau change le Secret du chart ou le `my.cnf` de MySQL ; `rollOnChange.external` fait de même pour un Secret ou des ConfigMaps de formulaires à vous
 * **Le HTTPS derrière un ingress**, les ressources, le placement sur les nœuds et les registres privés
 * **Le runner à côté de l'application** : son jeton, votre propre environnement d'exécution, ou aucun
 

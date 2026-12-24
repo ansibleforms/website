@@ -23,7 +23,7 @@ AnsibleForms voert playbooks uit en beheert hun referenties, dus het maakt deel 
 * Het is **self-hosted**: het draait op je eigen infrastructuur, bewaart zijn gegevens in je eigen database en stuurt niets naar de makers.
 * Het is **open source** (GPL-3.0): de code, de pipelines en elke advisory zijn openbaar.
 * Elk opgeslagen geheim is **versleuteld**, elke wijziging wordt **geaudit** en **rollen** worden bij elk verzoek gecontroleerd.
-* Kwetsbaarheden worden **vertrouwelijk gemeld**, in elke ondersteunde release opgelost en **gepubliceerd**.
+* Kwetsbaarheden worden **vertrouwelijk gemeld**, in de nieuwste release opgelost en **gepubliceerd**.
 
 ---
 

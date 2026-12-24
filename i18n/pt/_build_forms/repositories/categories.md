@@ -84,7 +84,7 @@ A secção **Categorias** do Designer edita as categorias, com a [opção de fun
 
 | Separador | O que mostra |
 |---|---|
-| **Visual** | As categorias como tabela: **Adicionar categoria**, **Adicionar subcategoria**, subir ou descer, pôr sob a categoria de cima ou tirar da sua categoria-mãe |
+| **Visual** | As categorias como tabela: **Adicionar categoria**, subir ou descer, pôr sob a categoria de cima ou tirar da sua categoria-mãe. **Adicionar subcategoria** está em **Editar categorias**, na barra de ferramentas |
 | **YAML** | O ficheiro tal como está, com os seus comentários, com apenas a chave de topo `controller_categories:` |
 | **Pré-visualização** | O menu da página Formulários, construído a partir delas |
 

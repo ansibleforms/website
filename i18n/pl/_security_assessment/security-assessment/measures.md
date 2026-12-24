@@ -29,7 +29,7 @@ Elementy i to, co każdy z nich przechowuje:
 | Element | Co robi | Co przechowuje |
 |---|---|---|
 | Aplikacja | Interfejs webowy, REST API, harmonogram | Żadnych własnych danych: wszystko jest w bazie danych |
-| MySQL lub MariaDB | Baza danych aplikacji | Użytkowników, grupy, poświadczenia (zaszyfrowane), zadania z ich extravars i wynikiem, dziennik audytu |
+| MySQL lub MariaDB | Baza danych aplikacji | Użytkowników, grupy, poświadczenia (zaszyfrowane), zadania z ich extravars (pola haseł zaszyfrowane) i wynikiem, dziennik audytu |
 | Runner AnsibleForms | Uruchamia każdy playbook w osobnym kontenerze, z obrazu środowiska wykonawczego | Pliki uruchamianych zadań, sekrety zadania tylko w czasie jego działania oraz dostęp do gniazda lub API silnika kontenerów |
 | Builder AnsibleForms | Opcjonalny: buduje obrazy środowisk wykonawczych i wypycha je do twojego rejestru | Login do rejestru i klucz podpisu danego buildu, tylko na czas jego trwania |
 | Folder trwały | Konfiguracja, formularze, playbooki i przesłane pliki | Pliki używane przez formularze i playbooki |
@@ -40,7 +40,7 @@ Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis runnera
 
 ## Logowanie
 
-Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga zalogowanego użytkownika. Nieliczne punkty końcowe dostępne bez logowania obsługują samo logowanie, sondy stanu, wersję, nazwę i logo instancji, dokumentację API oraz konfigurację bazy danych przy pierwszym starcie, którą wyłącza [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0`:
+Każda strona i każde wywołanie API, które odczytuje lub zmienia dane, wymaga zalogowanego użytkownika. Nieliczne punkty końcowe dostępne bez logowania obsługują samo logowanie, sondy stanu, wersję, wygląd instancji (nazwę, logo, ikonę, etykiety, ogłoszenia i wartości domyślne), dokumentację API oraz konfigurację bazy danych przy pierwszym starcie, którą wyłącza [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0`. Metryki i własne punkty końcowe runnerów sprawdzają zamiast tego własny token:
 
 | Metoda | Jak działa |
 |---|---|
@@ -73,10 +73,11 @@ Hasła, tokeny i klucze są szyfrowane przed zapisaniem do bazy danych:
 * Każdy przechowywany sekret, czyli poświadczenia, hasło powiązania LDAP, tokeny runnerów, sekrety klientów single sign-on, adresy webhooków i klucze API, jest szyfrowany algorytmem AES-256 z losowym wektorem inicjalizującym dla każdej wartości, przy użyciu ustawionego przez ciebie [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html).
 * Żadne wywołanie API ani strona ustawień nie pokazuje przechowywanego sekretu, a kopie zapasowe pomijają sekrety główne.
 * Sekrety mogą zostać w twoim vaulcie: [HashiCorp Vault i CyberArk](../secret-stores/) są odczytywane wtedy, gdy zadanie ich potrzebuje.
+* Od wersji 7.13.0 pola haseł formularza zadania są szyfrowane AES-256-GCM także w zapisanym zadaniu, kluczem wyprowadzonym z `ENCRYPTION_SECRET`.
 * Sekrety zadania docierają do runnera zapieczętowane AES-256-GCM, kluczem wyprowadzonym z jego tokenu.
 * Extravars, których nazwa wygląda na sekret, są maskowane w widoku zadania, a pola haseł zawsze, zobacz [Dane zadań](../security/hardening.html#job-data). Sekrety poświadczeń, których używa zadanie, są maskowane także w jego wyniku.
 
-Reszta bazy danych, czyli zadania, ich extravars i wyniki, jest przechowywana bez zmian: chroń ją szyfrowaniem w spoczynku i kontrolą dostępu samej bazy danych, zobacz [Baza danych](../security/hardening.html#the-database).
+Reszta bazy danych, łącznie z pozostałymi extravars zadań i ich wynikami, jest przechowywana bez zmian: chroń ją szyfrowaniem w spoczynku i kontrolą dostępu samej bazy danych, zobacz [Baza danych](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms łączy się tylko z tym, co skonfiguruje administrator:
 | Serwery git | Gdy skonfigurowano repozytorium |
 | Serwer poczty, Slack, Teams, Telegram, webhooki | Gdy skonfigurowano kanał powiadomień |
 | HashiCorp Vault, CyberArk | Gdy skonfigurowano magazyn sekretów |
+| Kolektory śladów OpenTelemetry, od wersji 7.13.0 | Gdy jakiś skonfigurowano, w [Śledzenie](../production/tracing.html) lub w środowisku |
 | Dostawca modeli (Anthropic, OpenAI i inni) | Tylko przy włączonym [asystencie czatu](../chat/), który domyślnie jest wyłączony |
 | Hosty, API i bazy danych wskazane w formularzach | Gdy wywołują je wyrażenia formularza, jego zapytania lub playbook |
 | Serwery syslog | Gdy skonfigurowano przekazywanie audytu lub logów |

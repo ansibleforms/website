@@ -28,6 +28,8 @@ translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 * 这样**审批**就可以用用户输入的密码继续执行作业。
 * 当运行验证不是 `enforce` 时，**按原样重新运行**可以重放该密码。
 
+从 7.13.0 起，密码使用 [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) 加密保存，只有在作业发往其运行器时才解密。在此之前保存的作业，其密码保持原样。当密码因该密钥已更改而无法再解密时，按原样重新运行该作业会被拒绝：请重新启动表单并输入密码。
+
 保存的密码只在服务器上使用。
 
 ---
@@ -38,6 +40,7 @@ translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 
 * 通过 REST API 或 MCP 服务器的 `get_job` 读取作业时，其表单中的每个 `password` 字段都会被掩码，包括列表行和 YAML 子表单中的字段。
 * `MASK_EXTRAVARS_REGEX` （默认 `password|secret|token` ）还会掩码名称匹配的每个 extravar，用于那些不是密码字段的机密。
+* 从 7.13.0 起，如果审批的标题或消息引用了密码字段（ `$(field)` ），审批请求中会显示其掩码。
 
 ---
 

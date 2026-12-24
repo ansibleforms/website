@@ -64,7 +64,7 @@ fields: []
 
 Il faut un runner qui exécute chaque job dans un conteneur à part, le [runner AnsibleForms](../rte/runner/). Le [runner Node](../rte/run.html) exécute chaque job dans sa propre image : un job qui y nomme une image échoue, en le disant, et sous le champ le concepteur avertit `Runner <name> runs every job in its own image: name a runner written in Go.` Un nom qui n'est pas une image où un job peut s'exécuter, comme un environnement d'exécution jamais construit, fait aussi échouer le job.
 
-Sans lui, le job s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet Paramètres de [sa page](../runners/runner-page.html#the-settings-tab), sinon dans le `RTE_IMAGE` du runner lui-même. La page du job affiche l'image dans laquelle il s'est exécuté, comme **Image**. Un champ nommé `__executionEnvironment__` la définit au lancement, et une étape ansible d'un [formulaire multi-étapes](multistep.html) peut nommer la sienne.
+Sans lui, le job s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet Paramètres de [sa page](../runners/runner-page.html#the-settings-tab), sinon dans le `RTE_IMAGE` du runner lui-même. La page du job affiche l'image dans laquelle il s'est exécuté, comme **Image**. Un champ nommé `__executionEnvironment__` la définit au lancement. Une étape d'un [formulaire multi-étapes](multistep.html) n'accepte pas `executionEnvironment`.
 
 ---
 

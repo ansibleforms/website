@@ -37,7 +37,7 @@ Jede Einstellung ist eine Umgebungsvariable des Builder-Containers; nur `CONTROL
 | `BUILDKIT_SNAPSHOTTER` | Nur unter rootless Podman: der Snapshotter seines buildkitd (`overlayfs`), `native` oder `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Sein Spool, die Dateien seiner Builds und der Cache von BuildKit (`/home/node/work`) |
 | `BUILDER_MAX_JOBS` | Wie viele Builds er gleichzeitig ausführt (1), solange **Max. gleichzeitige Builds** auf seiner Seite unverändert bleibt |
-| `HTTPS_PROXY`, `NO_PROXY` | Der Proxy, über den er sich zum Controller verbindet |
+| `HTTPS_PROXY`, `NO_PROXY` | Der Proxy, über den er sich zum Controller verbindet. Die Schritte eines Builds (`apt-get`, `pip`, `ansible-galaxy`) erhalten ihn nicht: Sie brauchen einen eigenen Weg nach außen |
 | `PORT` | Sein `/live` und `/ready` (8000) |
 | `LISTEN_HOST` | Die Adresse, auf der `/live` und `/ready` lauschen (jede, `0.0.0.0`) |
 | `LOG_LEVEL` | `debug`, `info`, `notice` (Standard), `warning` oder `error` |

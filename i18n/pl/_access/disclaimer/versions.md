@@ -44,9 +44,9 @@ Kliknięcie wiersza albo **Edytuj** w menu wiersza otwiera [stronę wersji](#a-v
 
 | Pole | Znaczenie |
 |---|---|
-| **Tytuł** | Tytuł okna, np. Warunki korzystania |
+| **Tytuł** | Tytuł okna, np. Warunki korzystania, najwyżej 200 znaków |
 | **Tekst** | Na co zgadzają się użytkownicy, najwyżej 20000 znaków. Zwykły tekst: podziały wierszy są zachowane |
-| **Pole wyboru** | Co użytkownicy zaznaczają, zanim mogą zaakceptować, na początku "Przeczytałem i akceptuję te warunki." |
+| **Pole wyboru** | Co użytkownicy zaznaczają, zanim mogą zaakceptować, na początku "Przeczytałem i akceptuję te warunki.", najwyżej 200 znaków |
 
 Wszystkie trzy są wymagane. Wersja włączona do tej pory pozostaje tą, którą akceptują użytkownicy, więc nowy tekst można przygotować z wyprzedzeniem.
 

@@ -18,7 +18,7 @@ Voorwaarden die elke gebruiker één keer accepteert voordat hij de app gebruikt
 
 ---
 
-Voor beheerders: vraag elke gebruiker gebruiksvoorwaarden te accepteren, onder **Instellingen > Toegang > Disclaimer**, met de rolinstelling `showSettings`.
+Voor beheerders: vraag elke gebruiker gebruiksvoorwaarden te accepteren, onder **Instellingen > Toegang > Disclaimer**, met de rolinstelling `showSettings` of, vanaf 7.13.0, `showAccessSettings`.
 
 ---
 

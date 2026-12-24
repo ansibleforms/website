@@ -18,7 +18,7 @@ Bedingungen, die jeder Benutzer einmal akzeptiert, bevor er die App verwendet, s
 
 ---
 
-Für Administratoren: Lassen Sie jeden Benutzer Nutzungsbedingungen akzeptieren, unter **Einstellungen > Zugriff > Haftungsausschluss**, mit der Rollenoption `showSettings`.
+Für Administratoren: Lassen Sie jeden Benutzer Nutzungsbedingungen akzeptieren, unter **Einstellungen > Zugriff > Haftungsausschluss**, mit der Rollenoption `showSettings` oder, ab 7.13.0, `showAccessSettings`.
 
 ---
 

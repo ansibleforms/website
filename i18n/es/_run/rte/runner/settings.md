@@ -50,7 +50,7 @@ Estas dicen dónde y cómo se ejecutan sus trabajos.
 | `RTE_DRAIN_SECONDS` | `25` por defecto. Se acepta porque la página del runner lo define, y no se usa: el contenedor de un trabajo sigue tras un reinicio |
 | `RTE_IMAGE` | La imagen que ejecuta el contenedor de cada trabajo, con python y ansible-core (por defecto `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` o `kubernetes`: qué ejecuta los contenedores de los trabajos (por defecto `kubernetes` en un pod, si no `docker`) |
-| `RTE_ENGINE_SOCKET` | El socket del motor (por defecto `DOCKER_HOST` o `CONTAINER_HOST`, si no `/var/run/docker.sock` o `/run/podman/podman.sock`) |
+| `RTE_ENGINE_SOCKET` | El socket unix del motor (por defecto `DOCKER_HOST` o `CONTAINER_HOST` cuando es una dirección `unix://`, cualquier otra se ignora; si no `/var/run/docker.sock` o `/run/podman/podman.sock`) |
 | `RTE_IMAGES_ALLOWED` | Las imágenes que puede nombrar un trabajo, patrones separados por comas, `*` para cualquier texto (vacío: cualquiera que envíe el controlador; consulta [Una imagen por trabajo](../job-image.html)) |
 | `RTE_JOB_MOUNTS` | Carpetas o archivos que recibe el contenedor de cada trabajo, `source:container[:ro\|rw]` separados por comas, de solo lectura salvo `rw`. El origen es la ruta propia del runner: consulta [Carpetas del host en los trabajos](docker.html#host-folders-in-the-jobs), y en Kubernetes [Los volúmenes del runner en los trabajos](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PROCESS_MAX_BUFFER` | La salida máxima de un trabajo que envía por flujo, en bytes, `52428800` (50 MB) por defecto |
@@ -58,7 +58,7 @@ Estas dicen dónde y cómo se ejecutan sus trabajos.
 | `PYTHONPATH` | Definida en el runner, también llega a cada trabajo: para librerías de python montadas con `RTE_JOB_MOUNTS` |
 | `TZ` | La zona horaria, que también llega a cada trabajo |
 
-`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` y `RTE_DRAIN_SECONDS` también se pueden definir en la página del runner, en la pestaña Configuración, como para el runner de Node: un valor allí tiene prioridad sobre la variable (consulta [La pestaña Configuración](../../runners/runner-page.html#the-settings-tab)).
+`RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` y `RTE_DRAIN_SECONDS` también se pueden definir en la página del runner, en la pestaña Configuración, como para el runner de Node: un valor allí tiene prioridad sobre la variable (consulta [La pestaña Configuración](../../runners/runner-page.html#the-settings-tab)). Una variable fuera de [sus límites](../../runners/runner-page.html#the-settings-tab), o que no es un número entero, no se usa: se usa el valor predeterminado, con un aviso en el registro.
 
 ---
 

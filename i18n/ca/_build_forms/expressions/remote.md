@@ -150,11 +150,11 @@ fn.fnDnsResolve('ansibleguy.com','A')
 Llegeix un fitxer JSON del servidor, opcionalment filtrat amb jq:
 
 ```javascript
-fn.fnReadJsonFile('/tmp/file.json','.[].name')
+fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 
 // fn.fnReadJsonFile(path,jq-expression)
 // - path : path to json file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---
@@ -164,11 +164,11 @@ fn.fnReadJsonFile('/tmp/file.json','.[].name')
 Llegeix un fitxer YAML del servidor, opcionalment filtrat amb jq:
 
 ```javascript
-fn.fnReadYamlFile('/tmp/file.yaml','.[].name')
+fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 
 // fn.fnReadYamlFile(path,jq-expression)
 // - path : path to yaml file
-// - jq-expression : an optional jq-expression (https://jqplay.org)
+// - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
 ---

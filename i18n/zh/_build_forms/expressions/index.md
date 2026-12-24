@@ -41,7 +41,7 @@ JavaScript 表达式要么在**服务器端**（默认）求值，要么在**客
 
 由于表达式通过 JavaScript 的 `eval` 函数求值，代码注入是一个潜在风险：
 
-- **服务器端表达式**会先经过清理器：每个调用都必须是 `fn.` 或 `fnc.` 函数， `;` 、模板字符串、 `process.env` 以及逃出 `eval` 的方式（ `import` 、 `require` 、 `constructor` ……）都会被拒绝。从 7.0.0 起，浏览器只发送值：表达式本身由服务器从表单中获取。
+- **服务器端表达式**会先经过清理器：每个调用都必须是 `fn.` 或 `fnc.` 函数，或其结果上的方法， `;` 、模板字符串、赋值、 `new` 、 `process.env` 以及逃出 `eval` 的方式（ `import` 、 `require` 、 `constructor` ……）都会被拒绝。从 7.0.0 起，浏览器只发送值：表达式本身由服务器从表单中获取。
 - **客户端表达式**在浏览器沙箱中求值，可以认为是安全的。
 
 清理器的严格程度取决于 [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER)：

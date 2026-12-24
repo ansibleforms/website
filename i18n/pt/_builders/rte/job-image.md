@@ -25,6 +25,8 @@ Para administradores: a partir da 7.9.0 o [runner](runner/) corre cada tarefa na
 
 Uma tarefa corre na imagem que `RTE_IMAGE` indica, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` por predefinição, salvo se o seu formulário indicar outra. A imagem traz o python e o ansible-core, e as coleções e bibliotecas que os playbooks usam. O próprio runner não traz nenhum deles: é um pequeno binário, sem Node.js nem Python. Outra das [imagens publicadas](images.html), ou uma sua com python e ansible-core, também funciona: construa-a como mostra [Construir a sua própria imagem](images.html#build-your-own-rte), ou no [Designer](designer.html).
 
+Um runner só faz pull de uma imagem quando o seu host não a tem, por isso uma imagem recompilada com a mesma tag não volta a ser obtida: faça `docker pull` dela no host do runner, ou compile-a com uma tag nova. No Kubernetes o mesmo vale para cada nó, exceto para a tag `latest`, da qual é sempre feito pull.
+
 ---
 
 ## Que imagem

@@ -81,7 +81,7 @@ Formularz workflow bez `approval` również wstrzymuje zadanie na węźle zatwie
 
 ## Przerywanie
 
-**Przerwij** w działającym zadaniu workflow zatrzymuje je: działające zadania węzłów są przerywane, nic więcej nie startuje, a zatwierdzenie, na które czeka, jest anulowane. Zadanie workflow czekające na zatwierdzenie także można przerwać. Aby wstrzymać workflow, a nie go zatrzymać, [użyj pauzy](../jobs/pausing.html) (od wersji 7.10.0): jego działające węzły dobiegają końca i nic więcej nie startuje, dopóki nie zostanie wznowiony.
+**Przerwij** w działającym zadaniu workflow zatrzymuje je: działające zadania węzłów są przerywane, nic więcej nie startuje, a zatwierdzenie, na które czeka, jest anulowane. Zadanie workflow czekające na zatwierdzenie nie ma przycisku **Przerwij**: poproś o odrzucenie zatwierdzenia albo przerwij zadanie przez [API](../api/jobs.html). Aby wstrzymać workflow, a nie go zatrzymać, [użyj pauzy](../jobs/pausing.html) (od wersji 7.10.0): jego działające węzły dobiegają końca i nic więcej nie startuje, dopóki nie zostanie wznowiony.
 
 ---
 

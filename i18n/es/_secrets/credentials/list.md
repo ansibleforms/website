@@ -29,8 +29,8 @@ El paso **Acceso** contiene todos los campos del tipo, la dirección incluida; n
 
 | Tipos | Campos del paso Acceso |
 |---|---|
-| Todos los tipos salvo CyberArk y Clave de firma | La contraseña, o lo que la sustituye: la **Contraseña** de LDAP (su contraseña de vinculación), el **Secreto de cliente** de Entra ID y Open ID, el **Token** de HashiCorp Vault y de AnsibleForms, el **Token de API** de Semaphore, Rundeck y Jenkins, el **Token** o la **Contraseña** de AWX, AAP, Ascender y Git, la **Contraseña o token** de un registro de contenedores. Ninguna para una clave privada SSH o un relay SMTP; opcional con un certificado de Entra ID |
-| Todos los tipos salvo HashiCorp Vault, AnsibleForms, Semaphore, Rundeck y Clave de firma | El usuario: el AppID de CyberArk, el DN de vinculación de LDAP, el ID de cliente de Entra ID y Open ID; obligatorio para un registro de contenedores. Ninguno con **Token** (AWX, AAP, Ascender, Git) o **Sin inicio de sesión** (SMTP) |
+| Todos los tipos salvo CyberArk y Clave de firma | La contraseña, o lo que la sustituye: la **Contraseña del usuario de enlace** de LDAP, el **Secreto de cliente** de Entra ID y Open ID, el **Token** de HashiCorp Vault, de AnsibleForms y de Colector de trazas, el **Token de API** de Semaphore, Rundeck y Jenkins, el **Token** o la **Contraseña** de AWX, AAP, Ascender y Git, la **Contraseña o token** de un registro de contenedores. Ninguna para una clave privada SSH o un relay SMTP; opcional con un certificado de Entra ID |
+| Todos los tipos salvo HashiCorp Vault, AnsibleForms, Semaphore, Rundeck y Clave de firma | El usuario: el AppID de CyberArk, el DN de vinculación de LDAP, el ID de cliente de Entra ID y Open ID; obligatorio para un registro de contenedores, opcional para un colector de trazas. Ninguno con **Token** (AWX, AAP, Ascender, Git) o **Sin inicio de sesión** (SMTP) |
 | SSH, Base de datos | **Servidor** y **Puerto**; para una base de datos también su **Motor** y la **Base de datos** |
 | SSH | Desde la 7.6.0 **Iniciar sesión con**: **Contraseña**, o **Clave privada** con la **Clave privada** y su **Frase de contraseña** opcional |
 | AWX, AAP, Ascender, Git | Desde la 7.6.0 **Iniciar sesión con**: **Token** (sin usuario) o **Contraseña** (un usuario y su contraseña) |
@@ -41,9 +41,10 @@ El paso **Acceso** contiene todos los campos del tipo, la dirección incluida; n
 | Open ID | **Emisor** (obligatorio) y **URI de redirección** |
 | HashiCorp Vault, CyberArk, AnsibleForms, AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | **Servidor**, la dirección en la que inicia sesión, obligatorio, con **Omitir la verificación del certificado** y el **Paquete CA** |
 | CyberArk | **Certificado de cliente** y **Clave de cliente** |
+| Colector de trazas | **Cabecera del token**, la cabecera que lleva el token, `Authorization` si está vacía |
 | Clave de firma | La **Clave privada** de cosign (obligatoria) y su contraseña, la **Frase de contraseña** |
 
-Con **Apuntar a una clave**, no se piden el usuario ni la contraseña: los da el almacén. El paso **Acceso** solo conserva los campos de dirección del tipo (SSH, base de datos, servidores de correo y de directorio, la dirección de un servidor, el host y el puerto opcionales de Usuario y contraseña y API desde la 7.6.0), y un acceso de Git o de registro de contenedores no tiene paso **Acceso**: se guarda desde el paso **Almacén**.
+Con **Apuntar a una clave**, no se piden el usuario ni la contraseña: los da el almacén. El paso **Acceso** solo conserva los campos de dirección del tipo (SSH, base de datos, servidores de correo y de directorio, la dirección de un servidor, el host y el puerto opcionales de Usuario y contraseña y API desde la 7.6.0, el usuario y la cabecera del token de un colector de trazas), y un acceso de Git o de registro de contenedores no tiene paso **Acceso**: se guarda desde el paso **Almacén**.
 
 Con **Escribir en una clave** (desde la 7.6.0), el paso **Acceso** pide el usuario y la contraseña, y solo ofrece las opciones de inicio de sesión con contraseña (consulta [Cómo inicia sesión una credencial](types.html#how-a-credential-signs-in)), y **Guardar** los escribe en el almacén en la **Referencia**; AnsibleForms solo guarda el almacén y la referencia. Solo se ofrecen los almacenes que permiten escribir, y **Añadir almacén de secretos** crea uno con la escritura ya activada. Una clave que ya tiene un secreto solo se reemplaza si **Sobrescribir un secreto que ya esté allí** está marcado, ver [Escribir credenciales](../secret-stores/#writing-credentials).
 

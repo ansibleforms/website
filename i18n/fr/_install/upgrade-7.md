@@ -140,13 +140,13 @@ Les images des environnements d'exécution existent en trois couches, chacune co
 | Image | Contenu |
 |---|---|
 | `ansibleforms-rte-full` | Celle par défaut du projet Docker Compose et du chart Helm. Ansible 15 avec ansible-core 2.22 (Ansible 14 avant la 7.8.0), et les collections et bibliothèques python qu'avait l'image 6.5. |
-| `ansibleforms-rte-core` | Python 3.15, ansible-core et quelques bibliothèques courantes, sans collections. Ajoutez les vôtres dans une image construite dessus. |
+| `ansibleforms-rte-core` | Python 3.15 (3.14 avant la 7.13.0), ansible-core et quelques bibliothèques courantes, sans collections. Ajoutez les vôtres dans une image construite dessus. |
 | `ansibleforms-rte-base` | Node.js et le contrôleur (le runner Node) seuls, sans python ni ansible, pour construire une image avec vos propres versions. |
 
 Passer de la 6.5 (ansible 12 avec ansible-core 2.19) change aussi ceci pour vos playbooks :
 
 - **ansible-core 2.22 :** lisez les [guides de portage](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) de la 2.20, de la 2.21 et de la 2.22.
-- **Python 3.15 :** les images des environnements d'exécution tournent avec python 3.15.
+- **Python 3.15 :** les images des environnements d'exécution tournent avec python 3.15 à partir de la 7.13.0, et 3.14 avant.
 - **Plus de `boto` :** l'ancienne bibliothèque `boto` 2 a disparu. La collection `amazon.aws` utilise `boto3`, qui est inclus.
 
 Deux variables d'environnement appartiennent désormais au runner, définissez-les donc là :
@@ -260,6 +260,8 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 | `RTE_REGISTER`, depuis la 7.3.0 (mode base de données uniquement) | Un jeton d'adhésion (`RTE_JOIN_TOKEN`) : le runner s'ajoute lui-même, et s'authentifie avec un identifiant AnsibleForms. |
 | Un identifiant `api` ou `userpass` sur un runner du seed de configuration, depuis la 7.3.0 | Un identifiant du type du runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` ou `jenkins`), avec son serveur dans `url`. |
 | Un runner du seed de configuration avec son propre `token`, ou `username` et `password`, depuis la 7.3.0 | Un identifiant du type du runner dans la section `credentials`, avec son serveur dans `url`, que le runner nomme avec `credential:`. En attendant, le seed en crée un nommé d'après le runner. |
+| `AZURE_AUTHORITY_URI` et `AZURE_GRAPH_URI`, depuis la 7.3.0 | `ENTRA_AUTHORITY_URI` et `ENTRA_GRAPH_URI` |
+| `azuread/` devant un groupe ou un utilisateur dans un rôle, depuis la 7.3.0 | `entraid/` |
 | Les clés mail des `settings:` du seed de configuration (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), depuis la 7.6.0 | Un canal mail sous `notifications:` (`notification_channels:` avant la 7.8.0), avec un identifiant smtp de la section `credentials`, ou ses propres `server`, `port` et `secure` pour un relais. En attendant, le seed en fait le canal mail `default`. Voir [Mail](notification-channels/mail.html). |
 | `forms_yaml` dans `GET` et `PUT /api/v2/settings/config`, depuis la 7.6.0 | `config_yaml`. Un `PUT` avec `forms_yaml` fonctionne toujours et journalise un avertissement. |
 | `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE` et `config.yaml`, dans un fichier ou dans la base de données, depuis la 7.11.0 | Les rôles, les catégories et les constantes dans leurs propres fichiers, ou dans un dépôt utilisé pour eux. Le premier démarrage les y déplace une seule fois, après un point de restauration. Un modèle ytt ou un fichier en lecture seule est laissé tel quel, et encore lu jusqu'à la 8.0. |
@@ -271,6 +273,7 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 | `use_for_config` sur un dépôt (API, seed de configuration), depuis la 7.8.0 | `use_for_roles`, `use_for_categories` et `use_for_constants` |
 | `provider: azuread` sur un fournisseur SSO du seed de configuration ou d'un dépôt, depuis la 7.8.0 | `provider: entraid` |
 | `run_at` sur une planification, avec ou sans `one_time_run: true` (API), depuis la 7.8.0 | `one_time_run` avec le moment de l'exécution, une heure ISO 8601 avec son décalage ou `Z` |
+| `schedule.run_at` dans les extra vars d'un job planifié, depuis la 7.8.0 | `schedule.one_time_run`, le même moment |
 | Les champs `mail_*` de `PUT /api/v2/settings`, et `POST /api/v2/settings/mailcheck`, depuis la 7.6.0 | Un canal mail, et `POST /api/v2/notificationchannel/{id}/test` pour le tester |
 | Le fichier combiné d'avant d'un dépôt avec `roles:`, `categories:` ou `constants:`, depuis la 7.8.0 | Chaque clé dans un fichier à part, `roles.yaml` contenant `controller_roles:` par exemple. La 7.x le lit encore pour une clé qu'aucun fichier ne donne, avec un avertissement ; la 8.0 ne le lit plus. Voir [Rôles](repositories/roles.html), [Catégories](repositories/categories.html) et [Constantes](repositories/constants.html). |
 

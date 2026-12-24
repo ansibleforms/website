@@ -89,7 +89,7 @@ Die Ansicht **API-Token** des Profils verwendet diese Endpunkte, die für jedes 
 | `POST /api/v2/profile/tokens` | Erstellt ein Token aus Ihrer Sitzung; der Body enthält `expiryDays` (eine Zahl oder `never`) und optional `name` |
 | `DELETE /api/v2/profile/tokens/{sid}` | Widerruft eines Ihrer Tokens |
 
-`POST` antwortet `403`, wenn es mit einem API-Token aufgerufen wird (ein Token kann kein anderes erstellen), ohne `allowApiTokens` oder wenn die Sitzung sich vor mehr als 10 Minuten angemeldet hat (Code `sign_in_again`): Melden Sie sich zuerst erneut an. Eine Lebensdauer über dem Maximum antwortet `400`.
+`POST` antwortet `403`, wenn es mit einem API-Token aufgerufen wird (ein Token kann kein anderes erstellen), ohne `allowApiTokens` oder wenn die Sitzung sich vor mehr als 10 Minuten angemeldet hat (Code `sign_in_again`): Melden Sie sich zuerst erneut an. Eine Lebensdauer über dem Maximum wird darauf gekürzt. Eine, die fehlt oder keine Zahl ab 1 ist, antwortet `400`, ebenso `never` ohne `extendedTokenExpiration`.
 
 ---
 

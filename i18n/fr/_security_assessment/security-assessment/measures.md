@@ -29,7 +29,7 @@ Les composants et ce que chacun contient :
 | Composant | Ce qu'il fait | Ce qu'il contient |
 |---|---|---|
 | Application | L'interface web, l'API REST, le planificateur | Aucune donnée propre : tout est dans la base de données |
-| MySQL ou MariaDB | La base de données de l'application | Les utilisateurs, les groupes, les identifiants (chiffrés), les jobs avec leurs extravars et leur sortie, le journal d'audit |
+| MySQL ou MariaDB | La base de données de l'application | Les utilisateurs, les groupes, les identifiants (chiffrés), les jobs avec leurs extravars (champs mot de passe chiffrés) et leur sortie, le journal d'audit |
 | Runner AnsibleForms | Exécute chaque playbook dans un conteneur à part, depuis l'image d'un environnement d'exécution | Les fichiers des jobs qu'il exécute, les secrets d'un job uniquement pendant l'exécution de ce job, et l'accès au socket ou à l'API du moteur de conteneurs |
 | Builder AnsibleForms | Facultatif : construit les images des environnements d'exécution et les pousse vers votre registre | L'identifiant du registre et la clé de signature d'une construction, uniquement pendant qu'elle tourne |
 | Dossier persistant | La configuration, les formulaires, les playbooks et les fichiers envoyés | Les fichiers qu'utilisent les formulaires et les playbooks |
@@ -40,7 +40,7 @@ Voir [Comment ça marche](../how-it-works.html) pour la vue d'ensemble, et [La f
 
 ## Connexion
 
-Chaque page et chaque appel d'API qui lit ou modifie des données exige un utilisateur connecté. Les quelques endpoints ouverts sans connexion servent la connexion elle-même, les sondes de santé, la version, le nom et le logo de l'instance, la documentation de l'API, et la mise en place de la base de données lors d'un premier démarrage, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` ferme :
+Chaque page et chaque appel d'API qui lit ou modifie des données exige un utilisateur connecté. Les quelques endpoints ouverts sans connexion servent la connexion elle-même, les sondes de santé, la version, l'apparence de l'instance (nom, logo, icône, étiquettes, annonces et valeurs par défaut), la documentation de l'API, et la mise en place de la base de données lors d'un premier démarrage, que [`ALLOW_SCHEMA_CREATION`](../security/hardening.html#the-database)`=0` ferme. Les métriques et les endpoints propres aux runners vérifient à la place un jeton à eux :
 
 | Méthode | Fonctionnement |
 |---|---|
@@ -73,10 +73,11 @@ Les mots de passe, jetons et clés sont chiffrés avant d'être écrits dans la 
 * Chaque secret stocké (identifiants, mot de passe de bind LDAP, jetons des runners, secrets client de l'authentification unique, adresses de webhook et clés d'API) est chiffré en AES-256 avec un vecteur d'initialisation aléatoire par valeur, sous le [`ENCRYPTION_SECRET`](../security/secrets/encryption-secret.html) que vous définissez.
 * Aucun appel d'API ni aucune page de paramètres n'affiche un secret stocké, et les sauvegardes omettent les secrets maîtres.
 * Les secrets peuvent rester dans votre coffre : [HashiCorp Vault et CyberArk](../secret-stores/) sont lus quand un job en a besoin.
+* Depuis la 7.13.0, les champs mot de passe du formulaire d'un job sont chiffrés en AES-256-GCM dans le job stocké aussi, avec une clé dérivée d'`ENCRYPTION_SECRET`.
 * Les secrets d'un job parviennent au runner scellés en AES-256-GCM, sous une clé dérivée de son jeton.
 * Les extravars dont le nom ressemble à un secret sont masquées dans la vue du job, et les champs mot de passe le sont toujours, voir [Données des jobs](../security/hardening.html#job-data). Les secrets des identifiants qu'utilise un job sont aussi masqués dans sa sortie.
 
-Le reste de la base de données (les jobs, leurs extravars et leur sortie) est stocké tel quel : protégez-le avec le chiffrement au repos et le contrôle d'accès propres à la base de données, voir [La base de données](../security/hardening.html#the-database).
+Le reste de la base de données (y compris les autres extravars des jobs et leur sortie) est stocké tel quel : protégez-le avec le chiffrement au repos et le contrôle d'accès propres à la base de données, voir [La base de données](../security/hardening.html#the-database).
 
 ---
 
@@ -132,6 +133,7 @@ AnsibleForms ne se connecte qu'à ce qu'un administrateur configure :
 | Serveurs git | Quand un dépôt est configuré |
 | Serveur de messagerie, Slack, Teams, Telegram, webhooks | Quand un canal de notification est configuré |
 | HashiCorp Vault, CyberArk | Quand un coffre de secrets est configuré |
+| Collecteurs de traces OpenTelemetry, depuis la 7.13.0 | Quand l'un d'eux est configuré, sous [Traçage](../production/tracing.html) ou dans l'environnement |
 | Un fournisseur de modèles (Anthropic, OpenAI et d'autres) | Uniquement avec l'[assistant de chat](../chat/) activé, qui est désactivé par défaut |
 | Hôtes, API et bases de données nommés dans les formulaires | Quand les expressions d'un formulaire, ses requêtes ou un playbook les appellent |
 | Serveurs syslog | Quand le transfert de l'audit ou des journaux est configuré |

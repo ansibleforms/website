@@ -158,7 +158,7 @@ Ab 7.12.0 übergibt ein abwesender Benutzer seine Genehmigungen für eine Weile 
 - An eine Gruppe oder Rolle darf jedes Mitglied der Gruppe oder jeder mit der Rolle abstimmen, geprüft bei der Abstimmung.
 - Seine Stimme sagt, über welche: `approved by john (ldap/DBAs), for ldap/maria`.
 - Ein Benutzer zählt einmal im `required` einer Stufe, ob er selbst oder seine Vertretung abstimmt.
-- Die Vertretung stimmt nie für den Benutzer ab, der den Job gestartet hat, außer `allowSelf` ist gesetzt.
+- Die Vertretung genehmigt nie für den Benutzer, der den Job gestartet hat, außer `allowSelf` ist gesetzt, darf den Job aber für ihn ablehnen.
 - Eine Vertretung kann nicht weitergeben, was ihr übertragen wurde, und ein gesperrter Benutzer überträgt weder noch vertritt er.
 
 ---

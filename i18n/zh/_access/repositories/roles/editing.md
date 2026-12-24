@@ -40,7 +40,7 @@ translated_from: ea5195e8d27a358197018b067109d82e927fea72
 
 ## 谁可以修改角色
 
-拥有设置访问权限的用户可以修改角色，但只有管理员才能通过 `admin` 角色或带有 `admin` 选项的角色更改谁是管理员，或收回管理员的某个选项。任何保存都不能让正在保存的管理员失去管理员权限、登录权限（`allowLogin`）或设置权限（`showSettings`）。有人持有 [设计器锁](../../designer/lock.html) 时，保存会被拒绝。
+拥有 `showSettings` 角色选项的用户可以修改角色；仅有 `showAccessSettings`（从 7.13.0 起）时，角色为只读。只有管理员才能通过 `admin` 角色或带有 `admin` 选项的角色更改谁是管理员，或收回管理员的某个选项。任何保存都不能让正在保存的管理员失去管理员权限、登录权限（`allowLogin`）或设置权限（`showSettings`）。有人持有 [设计器锁](../../designer/lock.html) 时，保存会被拒绝。
 
 ---
 

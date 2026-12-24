@@ -18,7 +18,7 @@ Warunki, które każdy użytkownik akceptuje raz przed użyciem aplikacji, zapis
 
 ---
 
-Dla administratorów: poproś każdego użytkownika o akceptację warunków korzystania w **Ustawienia > Dostęp > Zastrzeżenie**, z opcją roli `showSettings`.
+Dla administratorów: poproś każdego użytkownika o akceptację warunków korzystania w **Ustawienia > Dostęp > Zastrzeżenie**, z opcją roli `showSettings` lub, od wersji 7.13.0, `showAccessSettings`.
 
 ---
 

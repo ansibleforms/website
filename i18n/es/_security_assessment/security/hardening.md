@@ -41,7 +41,7 @@ Tres límites frenan los intentos de adivinar contraseñas. Los fallos se cuenta
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Cuánto tiempo sigue bloqueada una cuenta, y la ventana en la que se cuentan los fallos. |
 | [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticiones por minuto desde una dirección, por nodo de la aplicación, en el inicio de sesión, el cierre de sesión, la renovación del token y los callbacks de inicio de sesión único. |
 
-Una cuenta bloqueada o una dirección retenida recibe `429` con una cabecera `Retry-After`, antes de comprobar ninguna contraseña y exista o no la cuenta; por encima de `AUTH_RATE_LIMIT` la respuesta también es `429`. Un inicio de sesión correcto pone a cero el contador de la cuenta, y también lo hace un admin que define la contraseña del usuario. `0` desactiva un límite; `LOGIN_LOCKOUT_MINUTES=0` desactiva tanto el bloqueo como el límite por dirección.
+Una cuenta bloqueada o una dirección retenida recibe `429` con una cabecera `Retry-After`, antes de comprobar ninguna contraseña y exista o no la cuenta; por encima de `AUTH_RATE_LIMIT` la respuesta también es `429`. Una contraseña actual incorrecta, cuando los usuarios cambian la suya, cuenta como un inicio de sesión fallido. Un inicio de sesión correcto pone a cero el contador de la cuenta, y también lo hace un admin que define la contraseña del usuario. `0` desactiva un límite; `LOGIN_LOCKOUT_MINUTES=0` desactiva tanto el bloqueo como el límite por dirección.
 
 `LOGIN_MAX_FAILURES_PER_IP` y `AUTH_RATE_LIMIT` cuentan por dirección de cliente: tras un proxy inverso, define `TRUST_PROXY` para que la dirección sea la del cliente y no la del proxy, consulta [Direcciones de los clientes](../production/reverse-proxy.html#client-addresses).
 
@@ -84,7 +84,7 @@ Desde la 7.3.0 las funciones auxiliares REST comprueban el certificado del endpo
 
 Las extravars y la salida de los trabajos se guardan en la base de datos y se muestran a todos los que pueden ver el trabajo:
 
-* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : las extravars cuya clave coincide se muestran como `********`. El valor predeterminado es `password|secret|token`; los campos de contraseña siempre se enmascaran. Amplíalo con los nombres que usan tus formularios, por ejemplo `password|secret|token|apikey|passphrase`.
+* [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) : las extravars cuya clave coincide se muestran como `********`. El valor predeterminado es `password|secret|token`; los campos de contraseña siempre se enmascaran, y desde la 7.13.0 se [cifran](secrets/encryption-secret.html#what-it-encrypts) en la base de datos. Amplíalo con los nombres que usan tus formularios, por ejemplo `password|secret|token|apikey|passphrase`.
 * [`EXTRAVARS_USER_FIELDS`](../customization/security.html#env_EXTRAVARS_USER_FIELDS) : recorta el objeto `ansibleforms_user` enviado con cada trabajo, que de lo contrario contiene todos los grupos a los que pertenece el usuario.
 * [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) solo oculta tareas ruidosas; oculta los secretos con `no_log`. Los secretos de las credenciales que usa un trabajo se enmascaran en su salida, pero no lo que un playbook lee o crea por sí mismo.
 
@@ -131,6 +131,7 @@ Algunas [opciones de rol](../repositories/role-options.html) dan más de lo que 
 | `allowScheduledJobs` | Un usuario con ella ve y puede cambiar todas las programaciones, y una programación se ejecuta con permisos de admin, para cualquier formulario. Trátala como de nivel admin. |
 | `allowBackupOps` | Incluye la **restauración**, que sustituye toda la base de datos. |
 | `showSettings` | Abre las páginas de administración. Sin el rol admin, no puede cambiar las cuentas y los grupos que conceden admin, consulta [Usuarios y grupos](../users-and-groups/admin-accounts.html). |
+| `showAccessSettings` | Desde la 7.13.0, gestiona los usuarios, los grupos, las delegaciones y el aviso legal sin el resto de la configuración. Solo puede cambiar cuentas y grupos sin más permisos que los del propio usuario. |
 | `showLogs` | Muestra el registro del servidor, que puede contener nombres de host, nombres de usuario y detalles de errores. |
 | `showConnectionsSettings` | Abre las páginas de conexiones: credenciales, runners, canales de notificación y más. Añadir, cambiar y eliminar runners y almacenes de secretos sigue siendo cosa de un admin, igual que las credenciales de las conexiones y de los inicios de sesión. De un repositorio, añadirlo o eliminarlo y cambiar su dirección, su rama o sus indicadores `use_for_*` sigue siendo cosa de un admin. |
 | `showAllJobLogs` | Muestra los trabajos de todos los usuarios, no solo los del propio usuario. |

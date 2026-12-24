@@ -43,6 +43,7 @@ Per a un col·lector de registres com ara Loki, ELK o Splunk, posa [`LOG_FORMAT`
 | `level` | El nivell de registre |
 | `message` | El missatge |
 | `requestId` | La petició a la qual pertany la línia, quan s'ha escrit mentre se'n servia una |
+| `traceId` | La [traça](tracing.html) de la tasca a la qual pertany la línia, a les línies del llançament d'una tasca traçada (des de la 7.13.0) |
 | `role` | El rol del procés, [`AF_ROLE`](scaling.html), o `all` quan no està definit |
 | `host` | El nom de host de la màquina o del contenidor on s'executa el procés |
 
@@ -63,9 +64,9 @@ Els servidors syslog es gestionen a **Configuració > Connexions > Syslog**, de 
 | Nivell | El nivell més baix del registre del servidor que rep, `info` per defecte; les entrades d'auditoria s'envien sempre |
 | Format | `BSD` (RFC 3164, el predeterminat) o `RFC 5424` |
 | Nom de l'aplicació | El nom que porten les línies, `AnsibleForms` per defecte |
-| Origen | El nom d'amfitrió que porten les línies, `localhost` per defecte |
+| Amfitrió d'origen | El nom d'amfitrió que porten les línies, `localhost` per defecte |
 
-Un canvi s'aplica a tots els nodes sense reiniciar, i la pàgina del servidor té un botó **Envia una prova** que li envia un missatge de prova. Un servidor al qual no es pot arribar mai no atura l'aplicació: l'error s'escriu a la consola.
+Un canvi s'aplica a tots els nodes sense reiniciar, i la pàgina del servidor té un botó **Envia un missatge de prova** que li envia un missatge de prova. Un servidor al qual no es pot arribar mai no atura l'aplicació: l'error s'escriu a la consola.
 
 Des de la 7.3.0 els servidors syslog necessiten tots els permisos de configuració, l'opció de rol [`showSettings`](../repositories/role-options.html): l'accés només a la configuració de connexions no n'hi ha prou, ja que un servidor syslog rep el registre del servidor i les entrades d'auditoria.
 

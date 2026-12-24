@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ Vanaf 7.5.0 declareert de sectie `databases` de [databases](../databases.html) d
 Vanaf 7.9.0 declareert de sectie `registries` de [registries](../registries.html) waarheen de uitvoeringsomgevingen worden gepusht. Een item heeft een `name` en een `url`, en een optionele `description`, `credential` van het type registry en `tls_verify` (aan tenzij anders gezegd); de seed past het toe na de referenties, en weigert een referentie van een ander type.
 
 Vanaf 7.9.0 nemen een repository, een referentie, een secret store, een database en een registry `enabled: false` aan om te worden uitgeschakeld: bewaard, maar niet gebruikt (zie [Een repository uitschakelen](../repositories/adding.html#turning-a-repository-off)). Een nieuwe zonder `enabled` staat aan.
+
+---
+
+## Secret stores, referenties en meldingen
+
+Naast die in het bestand hierboven nemen de items van deze secties de sleutels van hun pagina's in de app aan:
+
+| Sectie | Sleutels | Wat ze instellen |
+|---|---|---|
+| `secret_stores` | `type` | `vault` (HashiCorp Vault) of `cyberark_ccp` (CyberArk) |
+| | `namespace`, `kv_version`, `default_mount` | De namespace, de KV-versie (`1` of `2`) en de standaardmount van een Vault |
+| | `cache_ttl_seconds`, `extra` | Hoelang een geheim in de cache blijft (standaard 60), en de extra opties van de store, een mapping |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | Het adres en de aanmelding van een store die geen `credential` noemt |
+| `credentials` | `secret_store`, `secret_ref` | De [secret store](../secret-stores/) waaruit de gebruiker en het wachtwoord worden gelezen, en de verwijzing daarin |
+| | `tenant_id`, `issuer`, `redirect_uri` | De tenant van een `entraid`-referentie, de issuer van een `oidc`-referentie, en de redirect-URI van beide |
+| | `client_cert`, `client_key`, `key_passphrase` | Een clientcertificaat en zijn sleutel; de privésleutel van een `ssh`- of `signing_key`-referentie is haar `client_key`, met de wachtwoordzin ervan |
+| | `url`, `ignore_certs`, `ca_bundle` | Het adres waarbij de referentie van een runner of een secret store zich aanmeldt, en de TLS ervan |
+| | `token_header` | De header waarin het token van een `tracing`-referentie wordt verstuurd |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | De chat, het bottoken en het Bot API-adres van een `telegram`-kanaal; ook die van een Slack-app |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | Het adres van een `webhook`-kanaal, `POST` of `PUT`, de headers en de body (beide JSON als tekst), en de certificaatcontrole |
+
+Een geheim daaronder is een `${ENV}`-verwijzing, zoals in het bestand.
 
 ---
 

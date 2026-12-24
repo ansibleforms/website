@@ -90,6 +90,9 @@ credentials:
       credential_type: registry  # a container registry's login, without an address (from 7.9.0)
       user: af-bot
       password: ${SEED_GHCR_TOKEN}   # its password or token
+    - name: tempo-login
+      credential_type: tracing   # a trace collector's token (from 7.13.0)
+      password: ${SEED_TEMPO_TOKEN}
 
 registries:                      # from 7.9.0
   items:
@@ -148,6 +151,15 @@ syslog:                          # syslog_servers before 7.8.0
       host: syslog.example.com
       level: notice              # the lowest level of the server log it gets (info by default)
       receives: log
+
+tracing:                         # from 7.13.0
+  items:
+    - name: tempo
+      url: https://tempo.example.com:4318   # the collector's OTLP/HTTP address
+      credential: tempo-login    # a tracing credential ; none for a collector without a token
+      service_name: ansibleforms # the name its traces are listed under
+      sample_percent: 50         # the share of the jobs it gets, 1 to 100 (100 by default)
+      enabled: true
 
 notifications:                   # notification_channels before 7.8.0
   items:
@@ -341,6 +353,28 @@ ssh:
 从 7.9.0 起，`registries` 部分声明执行环境推送到的[镜像仓库](../registries.html)。每一项有一个 `name` 和一个 `url`，以及可选的 `description`、类型为 registry 的 `credential` 和 `tls_verify`（除非另行说明，否则开启）；种子在凭据之后应用它，并拒绝其他类型的凭据。
 
 从 7.9.0 起，仓库、凭据、密钥库、数据库和镜像仓库可用 `enabled: false` 关闭：保留，但不使用（参见[停用仓库](../repositories/adding.html#turning-a-repository-off)）。没有 `enabled` 的新对象为开启。
+
+---
+
+## 密钥库、凭据和通知
+
+除上述文件中的键之外，这些部分的项还接受应用中对应页面的键：
+
+| 部分 | 键 | 设置的内容 |
+|---|---|---|
+| `secret_stores` | `type` | `vault`（HashiCorp Vault）或 `cyberark_ccp`（CyberArk） |
+| | `namespace`, `kv_version`, `default_mount` | Vault 的命名空间、KV 版本（`1` 或 `2`）和默认挂载点 |
+| | `cache_ttl_seconds`, `extra` | 密钥的缓存时间（默认 60），以及密钥库的额外选项（一个映射） |
+| | `url`, `token`, `app_id`, `client_cert`, `client_key`, `ignore_certs`, `ca_bundle` | 未指定 `credential` 的密钥库的地址和登录信息 |
+| `credentials` | `secret_store`, `secret_ref` | 从中读取用户和密码的[密钥库](../secret-stores/)，以及其中的引用 |
+| | `tenant_id`, `issuer`, `redirect_uri` | `entraid` 凭据的租户、`oidc` 凭据的颁发者，以及两者的重定向 URI |
+| | `client_cert`, `client_key`, `key_passphrase` | 客户端证书及其私钥；`ssh` 或 `signing_key` 凭据的私钥就是其 `client_key`，并带有其密码短语 |
+| | `url`, `ignore_certs`, `ca_bundle` | 运行器或密钥库的凭据所登录的地址，及其 TLS |
+| | `token_header` | 发送 `tracing` 凭据的令牌所用的标头 |
+| `notifications` | `chat_id`, `token_credential`, `api_url` | `telegram` 通道的聊天、机器人令牌和 Bot API 地址；Slack 应用的也是如此 |
+| | `url`, `method`, `headers`, `payload`, `verify_tls` | `webhook` 通道的地址、`POST` 或 `PUT`、标头和正文（两者均为文本形式的 JSON），以及证书检查 |
+
+其中的机密是 `${ENV}` 引用，与文件中一样。
 
 ---
 

@@ -49,7 +49,7 @@ Ambos están desactivados por defecto: los agentes ven todos los formularios que
 - **General** tiene los tres interruptores, `ENABLE_MCP`, `MCP_READ_ONLY` y `MCP_CHAT_FORMS_ONLY`, que se guardan con **Guardar**. Los dos últimos solo se pueden cambiar mientras el servidor MCP está activado. Un interruptor que define la [semilla de configuración](../seed/) es aquí de solo lectura.
 - **Configuración del cliente** muestra el **Endpoint**, con un botón para copiarlo, y una configuración lista para **Claude Code** (`.mcp.json`, o un comando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, que pide el token la primera vez que se inicia el servidor) y **Codex** (`~/.codex/config.toml`, con el token en la variable de entorno `ANSIBLEFORMS_TOKEN`). Cada una tiene su botón de copiar; sustituye `<your-token>` por un token tuyo, creado con el enlace **Crear un token**.
 
-El endpoint se construye a partir de la URL de la aplicación (**Configuración > URL**) cuando está definida, y si no, a partir de la dirección del navegador.
+El endpoint se construye a partir de la **URL raíz pública** (**Configuración > Sistema > General**, pestaña **Servidor**) cuando está definida, y si no, a partir de la dirección del navegador.
 
 ---
 

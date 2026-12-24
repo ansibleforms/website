@@ -52,7 +52,7 @@ Una versió es troba pel seu número, així que no canviïs mai el número d'una
 | Camp | Significat |
 |---|---|
 | `version` | El seu número, a partir de l'1. Obligatori |
-| `title`, `text`, `checkbox_label` | Què mostra el diàleg |
+| `title`, `text`, `checkbox_label` | Què mostra el diàleg: un títol i una etiqueta de 200 caràcters com a màxim, un text de 20000 com a màxim |
 | `enabled` | Si els usuaris accepten aquesta; com a màxim una versió |
 | `ask_again` | Amb un títol, un text o una etiqueta modificats, `true` ho torna a demanar a tothom que l'havia acceptat |
 

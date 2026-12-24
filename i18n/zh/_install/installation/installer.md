@@ -117,7 +117,7 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 
 **管理员。** `admin` 用户的密码，输入两次，以免因输错而无法登录。留空时，安装程序会生成一个强密码。
 
-**结束。** 安装程序生成数据库密码和各项密钥，启动 AnsibleForms 并等待它响应。然后它会显示要打开的地址、用户名和密码以及文件夹。为它安装的运行器会请求加入，由管理员在 **连接 > 运行器** 下批准（参见 [运行器](#a-runner)）。
+**结束。** 安装程序生成数据库的各个密码和各项密钥（在 Docker 和 Podman 上，MySQL 的 root 密码是文件夹中 `.env` 里的 `MYSQLDB_ROOT_PASSWORD`），启动 AnsibleForms 并等待它响应。然后它会显示要打开的地址、用户名和密码以及文件夹。为它安装的运行器会请求加入，由管理员在 **连接 > 运行器** 下批准（参见 [运行器](#a-runner)）。
 
 ---
 
@@ -204,7 +204,7 @@ compose 文件以 unconfined 的 seccomp 和 AppArmor 运行构建器，这是�
 | 内容 | 运行方式 |
 |---|---|
 | builder | 来自应用版本对应的 [构建器发布](https://github.com/ansibleforms/builder/releases) 的静态二进制文件，用其 `SHA256SUMS` 校验。它作为服务 `ansibleforms-builder` 运行，使用同名的系统用户 |
-| BuildKit | 安装程序固定的 [moby/buildkit](https://github.com/moby/buildkit) 发布 `v0.35.1`，用安装程序同样固定的 SHA-256 校验。它作为 root 服务 `ansibleforms-buildkitd` 运行，builder 的服务依赖它 |
+| BuildKit | 安装程序固定的 [moby/buildkit](https://github.com/moby/buildkit) 发布，用安装程序同样固定的 SHA-256 校验。它作为 root 服务 `ansibleforms-buildkitd` 运行，builder 的服务依赖它 |
 
 `builder.env` 包含构建器 `.env` 的各项，另加指向文件夹 `data/` 的 `BUILDER_WORK_PATH`，以及指向 BuildKit 套接字 `unix:///run/buildkit/buildkitd.sock` 的 `BUILDKIT_HOST`，只有构建器的用户组能打开该套接字。构建步骤共享服务器的网络。
 
@@ -273,7 +273,7 @@ sudo /usr/local/bin/ansibleforms-installer backup
 sudo /usr/local/bin/ansibleforms-installer upgrade
 ```
 
-`uninstall` 会询问 **同时删除其数据（数据库、表单、playbook、日志）？**。要删除，请输入实例名称（在 Kubernetes 上为 Helm release）；否则它只删除容器、pod 或服务，并保留数据。
+`uninstall` 会询问 **同时删除其数据（数据库、表单、playbook、日志）？**。要删除，请输入实例名称（在 Kubernetes 上为 Helm release）；否则它只删除容器、pod 或服务，并保留数据。使用 `--yes` 或没有终端时，它不会询问名称：`uninstall --yes` 保留数据，`uninstall --purge --yes` 则立即删除数据。没有终端且不带 `--yes` 时，它不删除任何内容。
 
 {: .warning }
 > **在 Kubernetes 上，删除数据会删除整个 namespace** 及其中的所有内容，包括不属于 AnsibleForms 的内容。保留数据则会保留卷和 Secret，安装程序会打印以后用于删除它们的命令。
@@ -327,7 +327,7 @@ sudo /usr/local/bin/ansibleforms-installer upgrade
 
 ## 无人值守
 
-使用 `--yes` 或没有终端时，安装程序不会提出任何问题：参数回答各自的问题，其余问题使用默认值。它会跳过语言、发行说明、管理员密码（自动生成，除非 `--admin-password` 提供了一个）和确认步骤，改为打印发行说明的链接。只有在使用 `--install-runtime` 或 `--yes` 时，它才会安装缺少的 Docker 或 Podman；运行器或构建器需要 `--app-url`。不带 `--join` 时，它会请求加入并等待管理员批准；带上它时，它会立即获得批准。在 Docker 上安装控制器，缺少 Docker 时一并安装：
+使用 `--yes` 或没有终端时，安装程序不会提出任何问题：参数回答各自的问题，其余问题使用默认值。它会跳过语言、发行说明、管理员密码（自动生成，除非 `--admin-password` 提供了一个）和确认步骤，改为打印发行说明的链接。只有在使用 `--install-runtime` 或 `--yes` 时，它才会安装缺少的 Docker 或 Podman；运行器或构建器需要 `--app-url`。只有使用 `--yes` 时，它才信任该地址的自签名证书，否则会停止。不带 `--join` 时，它会请求加入并等待管理员批准；带上它时，它会立即获得批准。在 Docker 上安装控制器，缺少 Docker 时一并安装：
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \

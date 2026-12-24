@@ -43,4 +43,4 @@ Cada grup de sota té una targeta amb el seu nombre, i un clic a la targeta n'ob
 * **Tasques correctes avui**
 * **Tasques fallides avui**
 
-Avui comença a mitjanit en la zona horària del teu navegador. La pàgina mostra les tasques que pots veure a **Tasques**, i les programades només si pots veure les programacions. S'actualitza cada 30 segons, i de seguida quan canvia una tasca, un runner o un repositori.
+Avui comença a mitjanit en la zona horària del teu navegador. La pàgina mostra les tasques que pots veure a **Tasques**, i les programades només si pots veure les programacions. S'actualitza cada 30 segons, i de seguida quan canvia una tasca, un runner o un repositori. Les comprovacions de la pàgina **Estat** consulten altres sistemes, així que s'executen menys sovint: quan s'obre la pàgina, cada 5 minuts a partir de llavors, i amb **Actualitza**.

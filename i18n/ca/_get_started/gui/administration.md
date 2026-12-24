@@ -33,7 +33,7 @@ El menú Configuració: el sistema, la seva aparença, l'accés i les connexions
 |---|---|
 | `showAppearanceSettings` | Les pàgines d'**Aparença** |
 | `showAccessSettings` | Les pàgines de **Accés**, excepte **LDAP** i **SSO**, des de la 7.13.0; només es pot canviar el que no té més permisos que el mateix usuari |
-| `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog**; els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
+| `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog** i **Traces**; els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
 
 Consulta [Rols](../repositories/role-options.html) per veure les opcions de rol.
 
@@ -47,11 +47,13 @@ Des de la 7.3.0, les llistes de configuració i les pàgines de cada registre co
 |---|---|
 | Quadre de cerca | El primer d'aquesta fila a totes les pàgines de configuració i de registre. Una paraula filtra totes les pestanyes alhora: els camps, les files o les línies que coincideixen es mostren sota el nom de la seva pestanya |
 | Mida de pàgina | Una taula mostra tantes files com caben a la pantalla fins que es tria una mida de pàgina: 10, 20, 50 o 100 |
-| Columnes | Totes les columnes amb nom es poden ordenar, i una cel·la buida mostra `–` |
+| Columnes | Totes les columnes amb nom es poden ordenar, i una cel·la buida mostra `–`. Arrossega la línia de la dreta de la capçalera d'una columna per canviar-ne l'amplada, des de la 7.1.0; un doble clic li torna l'amplada pròpia |
+| Botó **Columnes** | Mostra o amaga columnes. **Desa com a predefinició** conserva la tria amb un nom, en aquest navegador |
+| **Exporta a CSV** | Desa les files marcades, o totes les que conserva la cerca quan no n'hi ha cap de marcada, amb totes les seves columnes |
 | Caselles | Les files només en tenen on es pot fer alguna cosa amb les files marcades, i el menú de la fila (⋮) ofereix la mateixa acció |
 | Menú de la fila | Etiquetes curtes, com ara **Edita** i **Suprimeix**. Una llista amb una columna **Activat** la té en primer lloc, i ofereix **Activa** o **Desactiva** al menú de cada fila, segons correspongui |
 
-Les llistes amb una columna **Activat** són els proveïdors d'SSO, els directoris LDAP, els runners, les programacions, els canals de notificació, els servidors syslog, els anuncis, les etiquetes i les versions de l'avís legal, i des de la 7.9.0 els repositoris, els registres d'imatges, les credencials, els magatzems de secrets, les bases de dades i els builders.
+Les llistes amb una columna **Activat** són els proveïdors d'SSO, els directoris LDAP, els runners, les programacions, els canals de notificació, els servidors syslog, els anuncis, les etiquetes i les versions de l'avís legal, i des de la 7.9.0 els repositoris, els registres d'imatges, les credencials, els magatzems de secrets, les bases de dades i els builders, i des de la 7.13.0 els col·lectors de traces.
 
 ---
 
@@ -61,7 +63,7 @@ La mateixa instància: la seva configuració, el seu estat de salut i les seves 
 
 | Pàgina | Per a què serveix |
 |---|---|
-| **General** | Les variables d'entorn, en pestanyes de Servidor a Registre. Consulta [Variables d'entorn](../customization/). |
+| **General** | Les variables d'entorn del servidor, en pestanyes de Servidor a Registre, excepte les que canvia una altra pàgina (**MCP**, **Assistent de xat**, els [processos del sistema](../jobs/system-tasks.html)) o que només defineix l'entorn, com ara `OTEL_*`. Consulta [Variables d'entorn](../customization/). |
 | **Còpies de seguretat** | Fer, restaurar i suprimir còpies de seguretat de la base de dades i les carpetes locals del Dissenyador. Consulta [Còpies de seguretat](../production/backups.html). |
 
 ![Configuració > General](../assets/screenshots/settings.jpg)

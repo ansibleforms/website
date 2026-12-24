@@ -41,7 +41,7 @@ Wyrażenia JavaScript są obliczane albo **po stronie serwera** (domyślnie), al
 
 Ponieważ wyrażenia są obliczane funkcją JavaScript `eval`, wstrzyknięcie kodu jest potencjalnym zagrożeniem:
 
-- **Wyrażenia po stronie serwera** najpierw przechodzą przez sanitizer: każde wywołanie musi być funkcją `fn.` lub `fnc.`, a `;`, literały szablonowe, `process.env` i sposoby wyjścia z `eval` (`import`, `require`, `constructor`, ...) są odrzucane. Od wersji 7.0.0 przeglądarka wysyła tylko wartości: samo wyrażenie serwer bierze z formularza.
+- **Wyrażenia po stronie serwera** najpierw przechodzą przez sanitizer: każde wywołanie musi być funkcją `fn.` lub `fnc.` albo metodą na jej wyniku, a `;`, literały szablonowe, przypisania, `new`, `process.env` i sposoby wyjścia z `eval` (`import`, `require`, `constructor`, ...) są odrzucane. Od wersji 7.0.0 przeglądarka wysyła tylko wartości: samo wyrażenie serwer bierze z formularza.
 - **Wyrażenia po stronie klienta** są obliczane w piaskownicy przeglądarki i można je uznać za bezpieczne.
 
 To, jak restrykcyjny jest sanitizer, zależy od [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):

@@ -51,7 +51,7 @@ Config seed failed, refusing to start: Seed file validation failed: /settings mu
 
 ## 管理対象オブジェクト
 
-リストのセクション（ `runners` 、 `secret_stores` 、 `credentials` 、 `registries` 、 `databases` 、 `sso` 、 `repositories` 、 `syslog` 、 `notifications` 、 `labels` ）または単一行のセクションのオブジェクトで、シードから来たものには **管理対象** のフラグが付きます。
+リストのセクション（ `runners` 、 `secret_stores` 、 `credentials` 、 `registries` 、 `databases` 、 `sso` 、 `repositories` 、 `syslog` 、 `tracing` 、 `notifications` 、 `labels` ）または単一行のセクションのオブジェクトで、シードから来たものには **管理対象** のフラグが付きます。
 
 - **起動のたびに** 適用されるので、ファイルが正であり続けます。
 - 読み取り専用です。API は **403** を返し、インターフェースでは編集と削除が無効になり、そのページには構成シードファイルから来ていて読み取り専用であることが表示されます。
@@ -91,7 +91,7 @@ credentials:
 
 ## シードが宣言する設定
 
-7.8.0 以降に追加されたセクションは、 `registries` を除き、管理対象オブジェクトほど厳格には所有されず、所有のしかたは二通りです。
+7.8.0 以降に追加されたセクションは、 `registries` と `tracing` を除き、管理対象オブジェクトほど厳格には所有されず、所有のしかたは二通りです。
 
 | セクション | シードによる所有のしかた |
 |---|---|
