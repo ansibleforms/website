@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f37c2cc4cf1ef48ec6fc8d8704bd5fb538f7e4f3
+translated_from: 5a2e63122113be7f2f85d893db3169b7c2efd404
 ---
 
 # Configurazione in git
@@ -35,7 +35,7 @@ Il passo **Utilizzo** di un repository, nel suo wizard e nella scheda **Utilizzo
 | **Sistema** | **Generale** (`use_for_general`) |
 | **Aspetto** | **Valori predefiniti** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icona** (`use_for_icon`), **Nome** (`use_for_name`), **Collegamenti** (`use_for_links`), **Etichette** (`use_for_labels`), **Annunci** (`use_for_announcements`) |
 | **Accesso** | **Disclaimer** (`use_for_disclaimer`), **Utenti** (`use_for_users`), **Gruppi** (`use_for_groups`), **Ruoli** (`use_for_roles`), **Deleghe** (`use_for_delegations`, dalla 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Connessioni** | **Repository** (`use_for_repositories`), **Credenziali** (`use_for_credentials`), **Archivi di segreti** (`use_for_secret_stores`), **Registri** (`use_for_registries`, dalla 7.9.0), **Database** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifiche** (`use_for_notifications`), **Assistente chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Connessioni** | **Repository** (`use_for_repositories`), **Credenziali** (`use_for_credentials`), **Archivi di segreti** (`use_for_secret_stores`), **Registri** (`use_for_registries`, dalla 7.9.0), **Database** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifiche** (`use_for_notifications`), **Assistente chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`), **Tracciamento** (`use_for_tracing`, dalla 7.13.0) |
 
 **Moduli**, **Inventari**, **Playbook**, **Workflow** e **Ambienti di esecuzione** possono essere spuntati su più repository. Un modulo esegue i playbook del primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni altro tipo appartiene a un repository al massimo, e un secondo viene rifiutato dall'API e dal config seed. Un tipo che un altro repository detiene appare spuntato in grigio e disattivato, con un tooltip che nomina quel repository: `Already managed by the "platform" repository`.
 

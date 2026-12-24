@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 549e29cace46d9e3fed5f3c05805f22ea31d551d
+translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 ---
 
 # Amministrazione
@@ -131,6 +131,7 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 | **Assistente chat** | Il fornitore di IA dell'assistente chat. Vedi [Assistente chat](../chat/). |
 | **MCP** | Il server MCP per gli agenti di IA. Vedi [MCP](../mcp/). |
 | **Syslog** | Server syslog che ricevono il log del server, il registro di audit, o entrambi. Vedi [Syslog](../production/logs.html#syslog). |
+| **Tracciamento** | I collettori a cui viene inviata la traccia OpenTelemetry di ogni job, dalla 7.13.0. Vedi [Tracciamento](../production/tracing.html). |
 
 ![Connessioni > Credenziali, la scheda Accesso di una credenziale](../assets/screenshots/credentials.jpg)
 

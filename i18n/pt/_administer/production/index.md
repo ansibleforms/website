@@ -3,7 +3,7 @@ layout: default
 title: "Em produção"
 nav_order: 1
 permalink: /production/
-translated_from: 4b44bdec17de9059e148d441eaa40f8d0e7c780f
+translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
 ---
 
 # Em produção
@@ -53,4 +53,5 @@ Cada tema tem uma página própria; a proteção da instância é tratada em [En
 | [Registos](logs.html) | Ficheiros de registo, syslog, o registo de auditoria, e a retenção de tarefas e entradas de auditoria |
 | [Escalabilidade](scaling.html) | Vários nós do controlador com um worker; o runner tem a sua própria secção, [Runner AnsibleForms](../rte/runner/) |
 | [Monitorização](monitoring.html) | Sondas de saúde, métricas do Prometheus e a página Estado |
+| [Rastreio](tracing.html) | Um rastreio OpenTelemetry de cada job, para o Jaeger ou o Grafana Tempo |
 | [Manutenção](../maintenance.html) | Os processos que o AnsibleForms executa sozinho, e a limpeza de tarefas antigas |

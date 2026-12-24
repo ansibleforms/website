@@ -3,7 +3,7 @@ layout: default
 title: "Exemple"
 parent: "Seed de configuration"
 nav_order: 1
-translated_from: 242c42c142554acb8a20d9f59bfb6cb4ca48dffe
+translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
 ---
 
 # Exemple
@@ -370,7 +370,7 @@ Depuis la 7.8.0, chaque type d'usage a son indicateur. `use_for_forms`, `use_for
 | Système | `use_for_general` |
 | Apparence | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Accès | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (depuis la 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (depuis la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (depuis la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (depuis la 7.13.0) |
 
 Plusieurs dépôts peuvent contenir des formulaires, des playbooks, des workflows, des inventaires et des environnements d'exécution. Chaque autre type est contenu par un dépôt au plus : un seed qui définit le même indicateur sur deux dépôts est refusé. Ce que chaque type garde dans git est décrit dans [Dépôts Git](../repositories/).
 

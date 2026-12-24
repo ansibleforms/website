@@ -3,7 +3,7 @@ layout: default
 title: "Voorbeeld"
 parent: "Config seed"
 nav_order: 1
-translated_from: 242c42c142554acb8a20d9f59bfb6cb4ca48dffe
+translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
 ---
 
 # Voorbeeld
@@ -370,7 +370,7 @@ Sinds 7.8.0 heeft elk gebruikstype zijn vlag. `use_for_forms`, `use_for_playbook
 | Systeem | `use_for_general` |
 | Uiterlijk | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Toegang | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (vanaf 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Verbindingen | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (vanaf 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Verbindingen | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (vanaf 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (vanaf 7.13.0) |
 
 Meerdere repositories kunnen formulieren, playbooks, workflows, inventarissen en uitvoeringsomgevingen bevatten. Elk ander type wordt door hoogstens één repository bevat: een seed die dezelfde van die vlaggen op twee repositories zet, wordt geweigerd. Wat elk type in git bewaart, staat beschreven in [Git-repositories](../repositories/).
 

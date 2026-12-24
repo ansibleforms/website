@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 549e29cace46d9e3fed5f3c05805f22ea31d551d
+translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 ---
 
 # Administració
@@ -131,6 +131,7 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 | **Assistent de xat** | El proveïdor d'IA de l'assistent de xat. Consulta [Assistent de xat](../chat/). |
 | **MCP** | El servidor MCP per a agents d'IA. Consulta [MCP](../mcp/). |
 | **Syslog** | Servidors syslog que reben el registre del servidor, el registre d'auditoria o tots dos. Consulta [Syslog](../production/logs.html#syslog). |
+| **Traces** | Els col·lectors als quals s'envia la traça d'OpenTelemetry de cada job, des de la 7.13.0. Consulta [Traces](../production/tracing.html). |
 
 ![Connexions > Credencials, la pestanya Accés d'una credencial](../assets/screenshots/credentials.jpg)
 

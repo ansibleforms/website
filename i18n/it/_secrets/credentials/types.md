@@ -3,7 +3,7 @@ layout: default
 title: "Tipi di credenziale"
 parent: "Credenziali"
 nav_order: 1
-translated_from: b577315ef0a1c52f24fa87013c066bde04179d59
+translated_from: def92a613735b575592179286e45fc6063289f55
 ---
 
 # Tipi di credenziale
@@ -43,10 +43,11 @@ Il tipo dice a cosa serve una credenziale. Decide quali campi chiede la finestra
 | HashiCorp Vault | Il token e l'indirizzo con cui accede un archivio Vault | Un archivio di segreti [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
 | Registro di container | Un utente e la sua password o token, senza indirizzo: lo conserva il registro. Dalla 7.9.0 | Un [registro](../registries.html), in cui un builder invia gli ambienti di esecuzione e da cui un runner li scarica |
 | Chiave di firma | Una chiave privata cosign e la sua password. Dalla 7.9.0 | Il `sign` di un ambiente di esecuzione, con cui un [builder](../rte/builder.html) firma la sua immagine |
+| Collettore di tracce | Il token che chiede un collettore di tracce, e l'header che lo porta. Dalla 7.13.0 | Un collettore, vedi [Tracciamento](../production/tracing.html) |
 
 Una credenziale database può essere di tipo MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Dalla 7.5.0 viene scelta da un database di [Connessioni > Database](../databases.html), e l'aggiornamento alla 7.5.0 crea un database per ognuna, con lo stesso nome.
 
-Nell'API e nel [config seed](../seed/), i tipi sono `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e dalla 7.9.0 `registry` e `signing_key`. L'aggiornamento dalla 6 assegna a ogni credenziale il tipo `userpass`, o `database` a una credenziale di database: un modulo la usa come nella 6. Cambiala in SSH per un accesso con cui si connette il playbook di un nodo di workflow, o in API per una API REST.
+Nell'API e nel [config seed](../seed/), i tipi sono `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e dalla 7.9.0 `registry` e `signing_key`, e dalla 7.13.0 `tracing`. L'aggiornamento dalla 6 assegna a ogni credenziale il tipo `userpass`, o `database` a una credenziale di database: un modulo la usa come nella 6. Cambiala in SSH per un accesso con cui si connette il playbook di un nodo di workflow, o in API per una API REST.
 
 ---
 

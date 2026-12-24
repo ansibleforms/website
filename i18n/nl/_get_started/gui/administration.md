@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 549e29cace46d9e3fed5f3c05805f22ea31d551d
+translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 ---
 
 # Beheer
@@ -131,6 +131,7 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 | **Chat-assistent** | De AI-provider van de chatassistent. Zie [Chat-assistent](../chat/). |
 | **MCP** | De MCP-server voor AI-agents. Zie [MCP](../mcp/). |
 | **Syslog** | Syslogservers die het serverlog, het auditlogboek of beide ontvangen. Zie [Syslog](../production/logs.html#syslog). |
+| **Tracing** | De collectors waar de OpenTelemetry-trace van elke job heen gaat, vanaf 7.13.0. Zie [Tracing](../production/tracing.html). |
 
 ![Verbindingen > Referenties, het tabblad Aanmelding van een referentie](../assets/screenshots/credentials.jpg)
 

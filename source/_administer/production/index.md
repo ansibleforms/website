@@ -52,4 +52,5 @@ Each topic has a page of its own; securing the instance is covered under [Harden
 | [Logs](logs.html) | Log files, syslog, the audit trail, and retention of jobs and audit entries |
 | [Scaling](scaling.html) | Several controller nodes with a worker; the runner has its own section, [AnsibleForms runner](../rte/runner/) |
 | [Monitoring](monitoring.html) | Health probes, Prometheus metrics and the Status page |
+| [Tracing](tracing.html) | An OpenTelemetry trace of each job, for Jaeger or Grafana Tempo |
 | [Maintenance](../maintenance.html) | The tasks AnsibleForms runs on its own, and the cleanup of old jobs |

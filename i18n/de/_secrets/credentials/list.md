@@ -3,7 +3,7 @@ layout: default
 title: "Die Seite Anmeldedaten"
 parent: "Anmeldedaten"
 nav_order: 2
-translated_from: 9937bdb07702e18d8dddf44f10e11ead3c75d268
+translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
 ---
 
 # Die Seite Anmeldedaten
@@ -19,11 +19,11 @@ Die Seite unter **Verbindungen > Anmeldedaten** listet alle Anmeldedaten mit **A
 | Schritt | Felder |
 |---|---|
 | Anmeldedaten-Eintrag | Name (erforderlich) und Beschreibung. |
-| Typ | Einer von 20 Typen, siehe unten. |
+| Typ | Einer von 21 Typen, siehe unten. |
 | Speicher | Wo Benutzer und Passwort gespeichert werden: **Datenbank** (verschlüsselt in der AnsibleForms-Datenbank) oder **Secret Store**. Unter **Secret Store** liest **Auf einen Schlüssel verweisen** ein Secret, das schon im Store liegt, und **In einen Schlüssel schreiben** schreibt die im Schritt **Anmeldung** eingegebenen Benutzer und Passwort beim **Speichern** in den Store. Wählen Sie dann den Store und füllen Sie die **Referenz** aus; ihr Beispiel folgt dem Store: ein HashiCorp-Vault-Pfad oder ein CyberArk-Konto. Nicht für CyberArk und HashiCorp Vault, mit denen sich ein Secret Store anmeldet. |
 | Anmeldung | Womit und wo sich der Typ anmeldet, siehe unten. |
 
-Der Schritt **Typ** listet die Typen nach Namen auf: AAP, AnsibleForms, API, Ascender, AWX, Container-Registry, CyberArk, Datenbank, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Signaturschlüssel, SMTP, SSH sowie Benutzer und Passwort (siehe [Typen von Anmeldedaten](types.html)).
+Der Schritt **Typ** listet die Typen nach Namen auf: AAP, AnsibleForms, API, Ascender, AWX, Container-Registry, CyberArk, Datenbank, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Signaturschlüssel, SMTP, SSH, Trace-Collector sowie Benutzer und Passwort (siehe [Typen von Anmeldedaten](types.html)).
 
 Der Schritt **Anmeldung** enthält jedes Feld des Typs, die Adresse eingeschlossen; es gibt keinen eigenen Verbindungsschritt. Ab 7.6.0 fragen einige Typen zuerst, wie sie sich anmelden, und zeigen dann nur das Nötige (siehe [Wie sich Anmeldedaten anmelden](types.html#how-a-credential-signs-in)):
 

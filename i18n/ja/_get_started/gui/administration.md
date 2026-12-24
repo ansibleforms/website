@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 549e29cace46d9e3fed5f3c05805f22ea31d551d
+translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 ---
 
 # 管理
@@ -131,6 +131,7 @@ AnsibleForms が接続するシステムと、それらにログインするた�
 | **チャットアシスタント** | チャットアシスタントの AI プロバイダー。 [チャットアシスタント](../chat/) を参照してください。 |
 | **MCP** | AI エージェント用の MCP サーバー。 [MCP](../mcp/) を参照してください。 |
 | **Syslog** | サーバーログ、監査ログ、またはその両方を受け取る Syslog サーバー。 [Syslog](../production/logs.html#syslog) を参照してください。 |
+| **トレース** | 各ジョブの OpenTelemetry トレースを送るコレクター。7.13.0 から。参照: [トレース](../production/tracing.html)。 |
 
 ![接続 > 認証情報、認証情報の「ログイン」タブ](../assets/screenshots/credentials.jpg)
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 30d1b52308c10d0861bf393b641f0db56a91ef02
+translated_from: 197df35c2ef184756d12543d46c0118b9cbeb5fe
 ---
 
 # 配置种子
@@ -37,6 +37,7 @@ translated_from: 30d1b52308c10d0861bf393b641f0db56a91ef02
 | `sso` | SSO 提供商：Entra ID、OIDC，以及从 7.10.0 起的 JWT 身份验证（7.8.0 之前为 `oauth2`） |
 | `repositories`     | Git 仓库，以及应用从每个仓库读取的内容                                              |
 | `syslog`           | 接收服务器日志和审计条目的 syslog 服务器（7.8.0 之前为 `syslog_servers`）           |
+| `tracing`          | 接收每个作业 OpenTelemetry 追踪的收集器，自 7.13.0 起 |
 | `notifications`    | 邮件服务器、Slack、Teams、Telegram 和 Webhook（7.8.0 之前为 `notification_channels`） |
 | `labels`           | 页眉徽标旁的标签，从 7.3.0 起                                                      |
 | `ldap`             | LDAP 配置                                                                         |

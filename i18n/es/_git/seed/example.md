@@ -3,7 +3,7 @@ layout: default
 title: "Ejemplo"
 parent: "Semilla de configuración"
 nav_order: 1
-translated_from: 242c42c142554acb8a20d9f59bfb6cb4ca48dffe
+translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
 ---
 
 # Ejemplo
@@ -370,7 +370,7 @@ Desde la 7.8.0 cada tipo de uso tiene su indicador. `use_for_forms`, `use_for_pl
 | Sistema | `use_for_general` |
 | Apariencia | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Acceso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (desde la 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Conexiones | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (desde la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Conexiones | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (desde la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (desde la 7.13.0) |
 
 Varios repositorios pueden contener formularios, playbooks, workflows, inventarios y entornos de ejecución. Cualquier otro tipo lo contiene un repositorio como máximo: una semilla que pone el mismo de esos indicadores en dos repositorios se rechaza. Lo que cada tipo guarda en git se describe en [Repositorios git](../repositories/).
 

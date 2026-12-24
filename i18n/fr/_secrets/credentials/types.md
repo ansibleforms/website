@@ -3,7 +3,7 @@ layout: default
 title: "Types d'identifiants"
 parent: "Identifiants"
 nav_order: 1
-translated_from: b577315ef0a1c52f24fa87013c066bde04179d59
+translated_from: def92a613735b575592179286e45fc6063289f55
 ---
 
 # Types d'identifiants
@@ -43,10 +43,11 @@ Le type indique à quoi sert un identifiant. Il décide des champs que demande l
 | HashiCorp Vault | Le jeton et l'adresse avec lesquels se connecte un coffre Vault | Un coffre de secrets [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
 | Registre de conteneurs | Un utilisateur et son mot de passe ou jeton, sans adresse : le registre la porte. Depuis la 7.9.0 | Un [registre](../registries.html), où un builder pousse les environnements d'exécution et d'où un runner les tire |
 | Clé de signature | Une clé privée cosign et son mot de passe. Depuis la 7.9.0 | Le `sign` d'un environnement d'exécution, avec lequel un [builder](../rte/builder.html) signe son image |
+| Collecteur de traces | Le jeton que demande un collecteur de traces, et l'en-tête qui le porte. Depuis la 7.13.0 | Un collecteur, voir [Traçage](../production/tracing.html) |
 
 Un identifiant de base de données peut être de type MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB. Depuis la 7.5.0, il est choisi par une base de données de [Connexions > Bases de données](../databases.html), et la mise à jour vers la 7.5.0 crée une base de données pour chacun, avec le même nom.
 
-Dans l'API et le [seed de configuration](../seed/), les types sont `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, et depuis la 7.9.0 `registry` et `signing_key`. La mise à jour depuis la 6 donne à chaque identifiant le type `userpass`, ou `database` pour un identifiant de base de données : un formulaire l'utilise comme dans la 6. Passez-le en SSH pour un accès avec lequel se connecte le playbook d'un nœud de workflow, ou en API pour une API REST.
+Dans l'API et le [seed de configuration](../seed/), les types sont `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, et depuis la 7.9.0 `registry` et `signing_key`, et depuis la 7.13.0 `tracing`. La mise à jour depuis la 6 donne à chaque identifiant le type `userpass`, ou `database` pour un identifiant de base de données : un formulaire l'utilise comme dans la 6. Passez-le en SSH pour un accès avec lequel se connecte le playbook d'un nœud de workflow, ou en API pour une API REST.
 
 ---
 

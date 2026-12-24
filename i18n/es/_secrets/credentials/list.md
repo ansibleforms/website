@@ -3,7 +3,7 @@ layout: default
 title: "La página de credenciales"
 parent: "Credenciales"
 nav_order: 2
-translated_from: 9937bdb07702e18d8dddf44f10e11ead3c75d268
+translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
 ---
 
 # La página de credenciales
@@ -19,11 +19,11 @@ La página de **Conexiones > Credenciales** lista todas las credenciales con su 
 | Paso | Campos |
 |---|---|
 | Credencial | Nombre (obligatorio) y descripción. |
-| Tipo | Uno de 20 tipos, ver más abajo. |
+| Tipo | Uno de 21 tipos, ver más abajo. |
 | Almacén | Dónde se guardan el usuario y la contraseña: **Base de datos** (cifrados en la base de datos de AnsibleForms) o **Almacén de secretos**. En **Almacén de secretos**, **Apuntar a una clave** lee un secreto que ya está en el almacén, y **Escribir en una clave** escribe en el almacén, al **Guardar**, el usuario y la contraseña escritos en el paso **Acceso**. Luego elige el almacén y rellena la **Referencia**; su ejemplo sigue al almacén: una ruta de HashiCorp Vault o una cuenta de CyberArk. No para CyberArk ni HashiCorp Vault, con los que inicia sesión un almacén de secretos. |
 | Acceso | Con qué y dónde inicia sesión el tipo, ver más abajo. |
 
-El paso **Tipo** lista los tipos por su nombre: AAP, AnsibleForms, API, Ascender, AWX, Registro de contenedores, CyberArk, Base de datos, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Clave de firma, SMTP, SSH y Usuario y contraseña (consulta [Tipos de credencial](types.html)).
+El paso **Tipo** lista los tipos por su nombre: AAP, AnsibleForms, API, Ascender, AWX, Registro de contenedores, CyberArk, Base de datos, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Clave de firma, SMTP, SSH, Colector de trazas y Usuario y contraseña (consulta [Tipos de credencial](types.html)).
 
 El paso **Acceso** contiene todos los campos del tipo, la dirección incluida; no hay un paso de conexión aparte. Desde la 7.6.0 algunos tipos preguntan primero cómo inician sesión, y luego muestran solo lo que eso pide (consulta [Cómo inicia sesión una credencial](types.html#how-a-credential-signs-in)):
 

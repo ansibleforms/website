@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f37c2cc4cf1ef48ec6fc8d8704bd5fb538f7e4f3
+translated_from: 5a2e63122113be7f2f85d893db3169b7c2efd404
 ---
 
 # Configuration dans git
@@ -35,7 +35,7 @@ L'étape **Utilisation** d'un dépôt, dans son assistant et dans l'onglet **Uti
 | **Système** | **Général** (`use_for_general`) |
 | **Apparence** | **Valeurs par défaut** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icône** (`use_for_icon`), **Nom** (`use_for_name`), **Liens** (`use_for_links`), **Étiquettes** (`use_for_labels`), **Annonces** (`use_for_announcements`) |
 | **Accès** | **Avertissement** (`use_for_disclaimer`), **Utilisateurs** (`use_for_users`), **Groupes** (`use_for_groups`), **Rôles** (`use_for_roles`), **Délégations** (`use_for_delegations`, depuis la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Connexions** | **Dépôts** (`use_for_repositories`), **Identifiants** (`use_for_credentials`), **Coffres de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, depuis la 7.9.0), **Bases de données** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Assistant de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Connexions** | **Dépôts** (`use_for_repositories`), **Identifiants** (`use_for_credentials`), **Coffres de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, depuis la 7.9.0), **Bases de données** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Assistant de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`), **Traçage** (`use_for_tracing`, depuis la 7.13.0) |
 
 **Formulaires**, **Inventaires**, **Playbooks**, **Workflows** et **Environnements d'exécution** peuvent être cochés sur plusieurs dépôts. Un formulaire exécute les playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque autre type appartient à un dépôt au plus, et un deuxième est refusé par l'API et par le seed de configuration. Un type qu'un autre dépôt détient apparaît coché en gris et désactivé, son infobulle nommant ce dépôt : `Already managed by the "platform" repository`.
 

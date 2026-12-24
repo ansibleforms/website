@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 30d1b52308c10d0861bf393b641f0db56a91ef02
+translated_from: 197df35c2ef184756d12543d46c0118b9cbeb5fe
 ---
 
 # Semilla de configuración
@@ -37,6 +37,7 @@ Define `CONFIG_SEED_PATH` con un archivo YAML y AnsibleForms lo aplica al arranc
 | `sso` | Proveedores SSO: Entra ID, OIDC y, desde la 7.10.0, Autenticación JWT (`oauth2` antes de la 7.8.0) |
 | `repositories`     | Repositorios git, y lo que la aplicación lee de cada uno                          |
 | `syslog`           | Los servidores syslog que reciben el registro del servidor y las entradas de auditoría (`syslog_servers` antes de la 7.8.0) |
+| `tracing`          | Los colectores a los que se envía la traza de OpenTelemetry de cada job, desde la 7.13.0 |
 | `notifications`    | Servidores de correo, Slack, Teams, Telegram y webhooks (`notification_channels` antes de la 7.8.0) |
 | `labels`           | Las etiquetas junto al logotipo de la cabecera, desde la 7.3.0                    |
 | `ldap`             | La configuración de LDAP                                                          |

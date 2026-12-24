@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f37c2cc4cf1ef48ec6fc8d8704bd5fb538f7e4f3
+translated_from: 5a2e63122113be7f2f85d893db3169b7c2efd404
 ---
 
 # git での設定
@@ -35,7 +35,7 @@ translated_from: f37c2cc4cf1ef48ec6fc8d8704bd5fb538f7e4f3
 | **システム** | **全般** ( `use_for_general` ) |
 | **外観** | **既定値** ( `use_for_defaults` )、 **ロゴ** ( `use_for_logo` )、 **アイコン** ( `use_for_icon` )、 **名前** ( `use_for_name` )、 **リンク** ( `use_for_links` )、 **ラベル** ( `use_for_labels` )、 **お知らせ** ( `use_for_announcements` ) |
 | **アクセス** | **免責事項** ( `use_for_disclaimer` )、 **ユーザー** ( `use_for_users` )、 **グループ** ( `use_for_groups` )、 **ロール** ( `use_for_roles` )、 **委任** ( `use_for_delegations` 、7.12.0 以降)、 **LDAP** ( `use_for_ldap` )、 **SSO** ( `use_for_sso` ) |
-| **接続** | **リポジトリ** ( `use_for_repositories` )、 **認証情報** ( `use_for_credentials` )、 **シークレットストア** ( `use_for_secret_stores` )、 **レジストリ** ( `use_for_registries` 、7.9.0 以降)、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **SSH** ( `use_for_ssh` )、 **通知** ( `use_for_notifications` )、 **チャットアシスタント** ( `use_for_chat_assistant` )、 **MCP** ( `use_for_mcp` )、 **Syslog** ( `use_for_syslog` ) |
+| **接続** | **リポジトリ** ( `use_for_repositories` )、 **認証情報** ( `use_for_credentials` )、 **シークレットストア** ( `use_for_secret_stores` )、 **レジストリ** ( `use_for_registries` 、7.9.0 以降)、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **SSH** ( `use_for_ssh` )、 **通知** ( `use_for_notifications` )、 **チャットアシスタント** ( `use_for_chat_assistant` )、 **MCP** ( `use_for_mcp` )、 **Syslog** ( `use_for_syslog` )、 **トレース** ( `use_for_tracing`、7.13.0 から) |
 
 **フォーム**、 **インベントリ**、 **Playbook**、 **ワークフロー**、 **実行環境** は複数のリポジトリでチェックできます。フォームは最初の **Playbook** リポジトリのプレイブックを実行しますが、 `playbookRepository` で自分のリポジトリを指定した場合はそちらを使います。ほかの種類はすべて最大 1 つのリポジトリにしか属さず、2 つ目は API でも構成シードでも拒否されます。別のリポジトリが保持している種類は、チェック済みのグレーで無効として表示され、ツールチップにそのリポジトリの名前が示されます: `Already managed by the "platform" repository`。
 

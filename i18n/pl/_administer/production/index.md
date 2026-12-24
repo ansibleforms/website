@@ -3,7 +3,7 @@ layout: default
 title: "Środowisko produkcyjne"
 nav_order: 1
 permalink: /production/
-translated_from: 4b44bdec17de9059e148d441eaa40f8d0e7c780f
+translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
 ---
 
 # Środowisko produkcyjne
@@ -53,4 +53,5 @@ Każdy temat ma własną stronę; zabezpieczanie instancji opisuje strona [Utwar
 | [Dzienniki](logs.html) | Pliki dziennika, syslog, ślad audytu oraz retencja zadań i wpisów audytu |
 | [Skalowanie](scaling.html) | Kilka węzłów kontrolera z workerem; runner ma własną sekcję, [Runner AnsibleForms](../rte/runner/) |
 | [Monitorowanie](monitoring.html) | Sondy stanu, metryki Prometheus i strona Stan |
+| [Śledzenie](tracing.html) | Ślad OpenTelemetry każdego zadania, dla Jaegera lub Grafana Tempo |
 | [Konserwacja](../maintenance.html) | Procesy, które AnsibleForms uruchamia sam, i czyszczenie starych zadań |

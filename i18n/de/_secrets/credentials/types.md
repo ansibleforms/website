@@ -3,7 +3,7 @@ layout: default
 title: "Typen von Anmeldedaten"
 parent: "Anmeldedaten"
 nav_order: 1
-translated_from: b577315ef0a1c52f24fa87013c066bde04179d59
+translated_from: def92a613735b575592179286e45fc6063289f55
 ---
 
 # Typen von Anmeldedaten
@@ -43,10 +43,11 @@ Der Typ sagt, wofür Anmeldedaten sind. Er bestimmt, welche Felder der Dialog ab
 | HashiCorp Vault | Das Token und die Adresse, mit denen sich ein Vault-Store anmeldet | Ein [HashiCorp Vault](../secret-stores/hashicorp-vault.html)-Secret-Store |
 | Container-Registry | Ein Benutzer und sein Passwort oder Token, ohne Adresse: Die Registry hält sie. Ab 7.9.0 | Eine [Registry](../registries.html), in die ein Builder die Ausführungsumgebungen pusht und aus der ein Runner sie lädt |
 | Signaturschlüssel | Ein privater cosign-Schlüssel und sein Passwort. Ab 7.9.0 | Das `sign` einer Ausführungsumgebung, mit dem ein [Builder](../rte/builder.html) sein Image signiert |
+| Trace-Collector | Das Token, das ein Trace-Collector verlangt, und der Header, der es trägt. Ab 7.13.0 | Ein Collector für [Tracing](../production/tracing.html) |
 
 Datenbank-Anmeldedaten können vom Typ MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB sein. Ab 7.5.0 wählt sie eine Datenbank unter [Verbindungen > Datenbanken](../databases.html), und das Upgrade auf 7.5.0 legt für jeden Eintrag eine Datenbank mit demselben Namen an.
 
-In der API und im [Config-Seed](../seed/) heißen die Typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, und ab 7.9.0 `registry` und `signing_key`. Das Upgrade von 6 gibt allen Anmeldedaten den Typ `userpass`, oder `database` für Datenbank-Anmeldedaten: Ein Formular verwendet sie wie in 6. Ändern Sie ihn auf SSH für eine Anmeldung, mit der sich das Playbook eines Workflow-Knotens verbindet, oder auf API für eine REST-API.
+In der API und im [Config-Seed](../seed/) heißen die Typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, und ab 7.9.0 `registry` und `signing_key`, und ab 7.13.0 `tracing`. Das Upgrade von 6 gibt allen Anmeldedaten den Typ `userpass`, oder `database` für Datenbank-Anmeldedaten: Ein Formular verwendet sie wie in 6. Ändern Sie ihn auf SSH für eine Anmeldung, mit der sich das Playbook eines Workflow-Knotens verbindet, oder auf API für eine REST-API.
 
 ---
 

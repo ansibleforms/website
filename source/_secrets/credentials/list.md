@@ -18,11 +18,11 @@ The page under **Connections > Credentials** lists every credential with its **E
 | Step | Fields |
 |---|---|
 | Credential | Name (required) and description. |
-| Type | One of 20 types, see below. |
+| Type | One of 21 types, see below. |
 | Store | Where the user and password are kept: **Database** (encrypted in the AnsibleForms database) or **Secret store**. Under **Secret store**, **Point to a key** reads a secret already in the store, and **Write to a key** writes the user and password typed in the **Login** step to the store on **Save**. Then pick the store and fill in the **Reference**; its example follows the store: a HashiCorp Vault path, or a CyberArk account. Not for CyberArk nor HashiCorp Vault, which a secret store logs in with. |
 | Login | What the type logs in with and where, see below. |
 
-The **Type** step lists the types by name: AAP, AnsibleForms, API, Ascender, AWX, Container registry, CyberArk, Database, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Signing key, SMTP, SSH, and User and password (see [Credential types](types.html)).
+The **Type** step lists the types by name: AAP, AnsibleForms, API, Ascender, AWX, Container registry, CyberArk, Database, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Signing key, SMTP, SSH, Trace collector, and User and password (see [Credential types](types.html)).
 
 The **Login** step holds every field of the type, the address included; there is no separate connection step. From 7.6.0 some types first ask how they sign in, then show only what that needs (see [How a credential signs in](types.html#how-a-credential-signs-in)):
 

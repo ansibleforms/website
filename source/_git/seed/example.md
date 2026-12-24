@@ -369,7 +369,7 @@ Since 7.8.0 every usage type has its flag. `use_for_forms`, `use_for_playbooks`,
 | System | `use_for_general` |
 | Appearance | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Access | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (from 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Connections | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (from 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Connections | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (from 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (from 7.13.0) |
 
 Several repositories may hold forms, playbooks, workflows, inventories and execution environments. Every other type is held by one repository at most: a seed that sets the same one of those flags on two repositories is refused. What each type keeps in git is described in [Git repositories](../repositories/).
 

@@ -3,7 +3,7 @@ layout: default
 title: "Typen referenties"
 parent: "Referenties"
 nav_order: 1
-translated_from: b577315ef0a1c52f24fa87013c066bde04179d59
+translated_from: def92a613735b575592179286e45fc6063289f55
 ---
 
 # Typen referenties
@@ -43,10 +43,11 @@ Het type zegt waarvoor een referentie dient. Het bepaalt welke velden het dialoo
 | HashiCorp Vault | Het token en het adres waarmee een Vault-store zich aanmeldt | Een [HashiCorp Vault](../secret-stores/hashicorp-vault.html)-secret store |
 | Container-registry | Een gebruiker en haar wachtwoord of token, zonder adres: dat staat in de registry. Vanaf 7.9.0 | Een [registry](../registries.html), waarheen een builder de uitvoeringsomgevingen pusht en waaruit een runner ze pullt |
 | Ondertekeningssleutel | Een privésleutel van cosign en zijn wachtwoord. Vanaf 7.9.0 | De `sign` van een uitvoeringsomgeving, waarmee een [builder](../rte/builder.html) zijn image ondertekent |
+| Trace-collector | Het token waar een trace-collector om vraagt, en de header die het draagt. Vanaf 7.13.0 | Een collector, zie [Tracing](../production/tracing.html) |
 
 Een databasereferentie kan van het type MySQL, MSSQL, PostgreSQL, Oracle of MongoDB zijn. Vanaf 7.5.0 wordt ze gekozen door een database uit [Verbindingen > Databases](../databases.html), en de upgrade naar 7.5.0 maakt voor elke databasereferentie een database met dezelfde naam.
 
-In de API en de [config seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0 `registry` en `signing_key`. De upgrade vanaf 6 geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Wijzig het naar SSH voor een aanmelding waarmee het playbook van een workflownode verbinding maakt, of naar API voor een REST API.
+In de API en de [config seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0 `registry` en `signing_key`, en vanaf 7.13.0 `tracing`. De upgrade vanaf 6 geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Wijzig het naar SSH voor een aanmelding waarmee het playbook van een workflownode verbinding maakt, of naar API voor een REST API.
 
 ---
 

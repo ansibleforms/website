@@ -3,7 +3,7 @@ layout: default
 title: "Strona poświadczeń"
 parent: "Poświadczenia"
 nav_order: 2
-translated_from: 9937bdb07702e18d8dddf44f10e11ead3c75d268
+translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
 ---
 
 # Strona poświadczeń
@@ -19,11 +19,11 @@ Strona w **Połączenia > Poświadczenia** wyświetla każde poświadczenie z je
 | Krok | Pola |
 |---|---|
 | Poświadczenie | Nazwa (wymagana) i opis. |
-| Typ | Jeden z 20 typów, zobacz niżej. |
+| Typ | Jeden z 21 typów, zobacz niżej. |
 | Magazyn | Gdzie są przechowywane użytkownik i hasło: **Baza danych** (zaszyfrowane w bazie danych AnsibleForms) lub **Magazyn sekretów**. W **Magazyn sekretów** opcja **Wskaż klucz** odczytuje sekret, który już jest w magazynie, a **Zapisz w kluczu** zapisuje w magazynie, przy **Zapisie**, użytkownika i hasło wpisane w kroku **Logowanie**. Potem wybierz magazyn i wypełnij **Odwołanie**; jego przykład zależy od magazynu: ścieżka HashiCorp Vault lub konto CyberArk. Nie dla CyberArk ani HashiCorp Vault, którymi loguje się magazyn sekretów. |
 | Logowanie | Czym i gdzie loguje się dany typ, zobacz niżej. |
 
-Krok **Typ** wyświetla typy według nazwy: AAP, AnsibleForms, API, Ascender, AWX, Rejestr kontenerów, CyberArk, Baza danych, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Klucz podpisu, SMTP, SSH oraz Użytkownik i hasło (zobacz [Typy poświadczeń](types.html)).
+Krok **Typ** wyświetla typy według nazwy: AAP, AnsibleForms, API, Ascender, AWX, Rejestr kontenerów, CyberArk, Baza danych, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Klucz podpisu, SMTP, SSH, Kolektor śladów oraz Użytkownik i hasło (zobacz [Typy poświadczeń](types.html)).
 
 Krok **Logowanie** zawiera każde pole typu, łącznie z adresem; nie ma osobnego kroku połączenia. Od wersji 7.6.0 niektóre typy najpierw pytają, jak się logują, i pokazują tylko to, czego to wymaga (zobacz [Jak poświadczenie się loguje](types.html#how-a-credential-signs-in)):
 

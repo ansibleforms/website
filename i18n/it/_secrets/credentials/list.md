@@ -3,7 +3,7 @@ layout: default
 title: "La pagina delle credenziali"
 parent: "Credenziali"
 nav_order: 2
-translated_from: 9937bdb07702e18d8dddf44f10e11ead3c75d268
+translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
 ---
 
 # La pagina delle credenziali
@@ -19,11 +19,11 @@ La pagina in **Connessioni > Credenziali** elenca ogni credenziale con il suo **
 | Passaggio | Campi |
 |---|---|
 | Credenziale | Nome (obbligatorio) e descrizione. |
-| Tipo | Uno di 20 tipi, vedi sotto. |
+| Tipo | Uno di 21 tipi, vedi sotto. |
 | Archivio | Dove sono conservati utente e password: **Database** (cifrati nel database di AnsibleForms) o **Archivio di segreti**. Sotto **Archivio di segreti**, **Punta a una chiave** legge un segreto già presente nell'archivio, e **Scrivi in una chiave** scrive nell'archivio, al momento di **Salva**, utente e password digitati nel passaggio **Accesso**. Poi scegli l'archivio e compila il **Riferimento**; il suo esempio segue l'archivio: un percorso di HashiCorp Vault o un account CyberArk. Non per CyberArk né HashiCorp Vault, con cui un archivio di segreti accede. |
 | Accesso | Con cosa accede il tipo e dove, vedi sotto. |
 
-Il passaggio **Tipo** elenca i tipi per nome: AAP, AnsibleForms, API, Ascender, AWX, Registro di container, CyberArk, Database, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Chiave di firma, SMTP, SSH, e Utente e password (vedi [Tipi di credenziale](types.html)).
+Il passaggio **Tipo** elenca i tipi per nome: AAP, AnsibleForms, API, Ascender, AWX, Registro di container, CyberArk, Database, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Chiave di firma, SMTP, SSH, Collettore di tracce, e Utente e password (vedi [Tipi di credenziale](types.html)).
 
 Il passaggio **Accesso** contiene ogni campo del tipo, indirizzo compreso; non c'è un passaggio separato per la connessione. Dalla 7.6.0 alcuni tipi chiedono prima come accedono, poi mostrano solo ciò che serve (vedi [Come accede una credenziale](types.html#how-a-credential-signs-in)):
 
