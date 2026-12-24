@@ -3,7 +3,7 @@ layout: default
 title: "安装程序"
 parent: "安装"
 nav_order: 1
-translated_from: 19e0bf774f96063801805030e20fc2f0abdd2c62
+translated_from: 5696147d54b11e64caade42d654f8abfb33f5a35
 ---
 
 # 安装程序
@@ -260,7 +260,7 @@ AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
 | `install` | 安装 AnsibleForms，作为控制器（默认）、运行器或构建器。如果服务器上已有安装，无论是它自己的还是它发现的，都会提议升级 |
 | `upgrade` | 升级到更新的版本，先显示其发行说明（参见 [升级](#upgrade)） |
 | `status` | 显示安装情况（角色、引擎和版本）及其容器、pod 或服务，以及它是否响应。然后列出它在服务器上发现的其他 AnsibleForms |
-| `backup` | 立即备份数据库，保存到安装文件夹中的 `installer-backups`（在 Kubernetes 上为安装程序状态文件旁的 `backups`）。运行器或构建器没有需要备份的数据 |
+| `backup` | 立即备份数据库，保存到安装文件夹中的 `installer-backups`（在 Kubernetes 上为安装程序状态文件旁的 `backups`）。它只包含数据库（参见 [手动加载备份](#load-a-backup-by-hand)）。运行器或构建器没有需要备份的数据 |
 | `release-notes` | 显示某个版本（`--version` 指定的或此安装程序的版本）的发行说明，破坏性变更在前 |
 | `uninstall` | 删除安装，加上 `--purge` 时还会删除其数据 |
 | `version` | 打印安装程序的版本 |
@@ -382,7 +382,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 
 ## 升级
 
-`ansibleforms-installer upgrade` 把安装迁移到同一主版本中更新的版本。它列出更新的版本，最新的在前（无人值守时选择最新版本），并显示它所跨越的每个版本的发行说明，破坏性变更和移除排在最前。如果其中包含破坏性变更，它会要求您确认已阅读；无人值守时，只有 `--yes` 才会继续。安装程序会在任何更改之前备份数据库。如果新版本没有响应，它会提议回滚：恢复到之前的版本，并从该备份恢复其数据库。它不会降级，也不会跨越主版本：跨主版本（例如从 6.x 到 7.x）请遵循 [升级指南](../upgrade-7.html)，其中说明了升级前要在 6.5 上做的事情。
+`ansibleforms-installer upgrade` 把安装迁移到同一主版本中更新的版本。它列出更新的版本，最新的在前（无人值守时选择最新版本），并显示它所跨越的每个版本的发行说明，破坏性变更和移除排在最前。如果其中包含破坏性变更，它会要求您确认已阅读；无人值守时，只有 `--yes` 才会继续。安装程序会在任何更改之前备份数据库。如果新版本没有响应，它会提议回滚：恢复到之前的版本，并从该备份恢复其数据库。如果回到 7.11.0 之前的版本后角色不见了，还请按 [下文](#load-a-backup-by-hand) 所述恢复 `config.yaml`。它不会降级，也不会跨越主版本：跨主版本（例如从 6.x 到 7.x）请遵循 [升级指南](../upgrade-7.html)，其中说明了升级前要在 6.5 上做的事情。
 
 在 Docker 或 Podman 上，控制器的升级还会把它的文件更新到 docker 仓库的新版本：
 
@@ -395,9 +395,52 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 
 对于已存在的数据库，缺失的数据库设置（`MYSQLDB_USER` 或某个密码）无法凭空补上，因此升级会在任何更改之前停止。回滚会把 compose 文件、`.env` 和种子恢复原样。
 
-**从 MySQL 8.4 到 9.7。** 从 7.7.0 起，compose 项目运行 MySQL 9.7，它不再包含 `mysql_native_password`。升级会使用 `.env` 中的密码把 root 和应用的用户迁移到 `caching_sha2_password`，并从 `data/mysql/my.cnf` 中移除 `mysql_native_password` 行。如果还有其他数据库用户使用 `mysql_native_password`，升级会在做出任何更改之前停止，并给出手动迁移的命令。回滚会把新的数据库文件另行保留，并加载备份。
+**从 MySQL 8.4 到 9.7。** 从 7.7.0 起，compose 项目运行 MySQL 9.7，它不再包含 `mysql_native_password`。升级会使用 `.env` 中的密码把 root 和应用的用户迁移到 `caching_sha2_password`，并从 `data/mysql/my.cnf` 中移除 `mysql_native_password` 行。如果还有其他数据库用户使用 `mysql_native_password`，升级会在做出任何更改之前停止，并给出手动迁移的命令。回滚会把新的数据库文件另行保留，并加载备份，该备份只包含 AnsibleForms 自己的数据库：您在该 MySQL 上创建的其他数据库会留在另行保留的文件中。在 Kubernetes 上，安装程序不会执行以上任何操作：请在升级之前完成 [从 7.6 到 7.7](../upgrading/kubernetes.html#from-76-to-77) 的步骤。
 
 运行器与其 AnsibleForms 运行相同的版本：请先升级 AnsibleForms，再升级它的运行器。运行器的升级会为新版本的镜像（运行器的镜像及其作业的执行环境）重写其 compose 文件，并原样保留其 `.env` 和数据。构建器也是如此：请先升级 AnsibleForms，再升级它的构建器；构建器的升级会为新镜像重写 `docker-compose.yml`，并保留 `.env` 和 `work` 卷。原生构建器的升级会把构建器升到新版本，把 BuildKit 升到安装程序固定的版本，并保留 `builder.env`。
+
+### 手动加载备份
+
+安装程序的备份是一个文件 `ansibleforms-<version>-<date>.sql`，包含 AnsibleForms 的数据库。它不包含 `data/` 中的任何内容：表单、playbook、角色、证书和 SSH 密钥。在 Kubernetes 上，它也不包含 Secret，而已保存的密码需要其中的 `ENCRYPTION_SECRET`。加载它会替换整个数据库。请使用创建该备份的版本，以 root 身份，在应用停止的状态下加载它：
+
+<div class="af-tabs" data-tab-group="installerload">
+<div class="af-tab-list" role="tablist">
+<button type="button" role="tab" class="af-tab" data-tab="docker" aria-selected="true">Docker</button>
+<button type="button" role="tab" class="af-tab" data-tab="native" aria-selected="false">原生</button>
+<button type="button" role="tab" class="af-tab" data-tab="kubernetes" aria-selected="false">Kubernetes</button>
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="docker" markdown="1">
+
+```bash
+cd /opt/ansibleforms
+sudo docker compose stop app rte
+sudo sh -c 'docker compose exec -T mysqldb sh -c "MYSQL_PWD=\$MYSQL_ROOT_PASSWORD mysql -uroot" < installer-backups/<file>.sql'
+sudo docker compose up -d
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="native" markdown="1" hidden>
+
+```bash
+sudo systemctl stop ansibleforms ansibleforms-rte
+sudo sh -c 'mariadb -uroot < /opt/ansibleforms/installer-backups/<file>.sql'
+sudo systemctl start ansibleforms ansibleforms-rte
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="kubernetes" markdown="1" hidden>
+
+```bash
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+  sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot' < <file>.sql
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
+```
+
+</div>
+</div>
+
+对于 7.11.0 之前的版本，如果新版本已把角色、类别和常量移出 `config.yaml`，还需要恢复该文件。它位于 AnsibleForms 自行创建的备份中，即 `data/backups` 下：请把它复制到 `data/config.yaml`，并删除 `data/roles`、`data/categories` 和 `data/constants`（参见 [回到旧版本](../upgrading/index.html#going-back-to-an-older-release)）。
 
 ---
 
@@ -421,7 +464,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 | 输入运行器的令牌 | 即 **连接 > 凭据** 下该运行器的凭据的密码。运行器保留其名称和作业 |
 | 使用加入令牌作为新运行器加入 | [加入令牌](../runners/list.html#join-tokens) 会以另一个名称添加一个新运行器。请手动停用旧运行器 |
 
-如果新运行器没有连接上，安装程序会提议恢复旧文件并重新启动旧容器；如果 AnsibleForms 已经迁移了该运行器，请在 **连接 > 运行器** 下把它的模式改回数据库模式。新运行器连接后就无法回退了：旧文件保留在 `installer-backups` 中。
+如果新运行器没有连接上，安装程序会提议恢复旧文件并重新启动旧容器；如果 AnsibleForms 已经迁移了该运行器，请通过 API（`PUT /api/v2/runner/<id>`）把它的 `rte_mode` 改回 `database`，因为它的页面只显示模式，不能更改。新运行器连接后就无法回退了：旧文件保留在 `installer-backups` 中。
 
 如果 AnsibleForms 不知道具有该名称的运行器，新运行器会改为请求加入并等待批准。请在 **连接 > 运行器** 下拒绝该请求，然后使用运行器在那里的名称再次运行升级。
 

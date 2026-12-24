@@ -4,7 +4,7 @@ title: "Copias de seguridad"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Copias de seguridad
@@ -115,6 +115,8 @@ Restaura desde la [página **Copias de seguridad**](../gui/administration.html#r
 * reproduce `ansibleforms.sql`, que sustituye toda la base de datos; desde la 7.3.0, una copia de una versión anterior se vuelve a actualizar después, como al arrancar una versión nueva, y se informa de cualquier parche que falle
 * vuelve a copiar `config.yaml` cuando la copia tiene uno, y reemplaza cada carpeta que contiene por su copia: los archivos que no están en la copia se eliminan en lugar de conservarse, los enlaces y el modo de la carpeta se mantienen, y una copia fallida devuelve la carpeta a su estado anterior. Una carpeta que la copia no contiene, como en una copia de antes de la 7.11.0 que solo contiene los formularios, se queda como está
 * **no** restaura `managed.env`, porque describe el host del que procede la copia. El botón **Restaurar entorno** lo recupera si se le pide, guarda el archivo actual como `.env.bak` y requiere un reinicio.
+
+Para volver a una release anterior, restaura la copia con **esa** release en marcha, o a mano, nunca con la más reciente, que vuelve a actualizar la base de datos al momento: consulta [Volver a una release anterior](../upgrading/index.html#going-back-to-an-older-release).
 
 Una copia sin un volcado utilizable se rechaza; tras una restauración interrumpida, corrige la causa y vuelve a restaurar.
 

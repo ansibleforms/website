@@ -3,7 +3,7 @@ layout: default
 title: "升级到 v7"
 parent: "升级"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # 升级到 v7
@@ -256,7 +256,7 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 | 表单上的 `type: multistep` 及其 `steps` | `type: workflow`，其节点指定一个 `runner`。参见 [工作流表单](forms/workflow.html)。 |
 | 配置种子中的 `awx:` 部分 | `type: awx` 的 `runners:` 项 |
 | `LOCK_PATH` | 无需替代：不再读取，设计器锁保存在数据库中。 |
-| 数据库模式的 Node 运行器（自 7.3.0 起）：`RTE_MODE=database` 或没有 `RTE_MODE`，并在运行器上设置数据库的 `DB_*` 和 `ENCRYPTION_SECRET` | `RTE_MODE=outbound` 或 `RTE_MODE=inbound`，不含 `DB_*`。运行器使用加入令牌（`RTE_JOIN_TOKEN`）加入一次，或者在 **连接 → 运行器** 下或配置种子中（`rte_mode`）把其运行器设为该模式。参见 [模式](rte/modes.html)。 |
+| 数据库模式的 Node 运行器（自 7.3.0 起）：`RTE_MODE=database` 或没有 `RTE_MODE`，并在运行器上设置数据库的 `DB_*` 和 `ENCRYPTION_SECRET` | `RTE_MODE=outbound` 或 `RTE_MODE=inbound`，不含 `DB_*`。运行器使用加入令牌（`RTE_JOIN_TOKEN`）加入一次，或者保留自己的令牌：此时 AnsibleForms 会自行把它在 **连接 → 运行器** 下的条目迁移到新模式。配置种子中的运行器在种子中设置其模式（`rte_mode`）。参见 [模式](rte/modes.html)。 |
 | `RTE_REGISTER`（自 7.3.0 起，仅限数据库模式） | 加入令牌（`RTE_JOIN_TOKEN`）：运行器会添加它自己，并使用 AnsibleForms 凭据登录。 |
 | 配置种子中运行器上的 `api` 或 `userpass` 凭据（自 7.3.0 起） | 与运行器种类相同的凭据（`credential_type: rte`、`awx`、`aap`、`ascender`、`semaphore`、`rundeck` 或 `jenkins`），其服务器写在 `url` 中。 |
 | 配置种子中带有自己的 `token`，或 `username` 和 `password` 的运行器（自 7.3.0 起） | `credentials` 部分中与运行器种类相同的凭据，其服务器写在 `url` 中，由运行器用 `credential:` 引用。在此期间，种子会创建一个以该运行器命名的凭据。 |
@@ -286,4 +286,4 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 
 ## 回滚
 
-升级前请先进行备份（**设置 → 备份**）。6.5 可以在已升级到 7 的数据库上运行，但只有备份才能恢复已删除的数据源定义。
+升级前请先进行备份（**设置 → 备份**）：回到 6.5 需要它。6.5 可以在已升级到 7 的数据库上启动，但会缺少其 AWX 连接、邮件设置、调度、角色和数据源定义，并且会显示其 schema 页面而不是表单。具体步骤参见 [回到旧版本](upgrading/index.html#going-back-to-an-older-release)。

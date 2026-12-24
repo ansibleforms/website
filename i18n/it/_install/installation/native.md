@@ -3,7 +3,7 @@ layout: default
 title: "Nativa"
 parent: "Installazione"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # Installazione nativa
@@ -72,7 +72,7 @@ Tutto si trova nella cartella di installazione, per impostazione predefinita `/o
 | `data/` | Ciò che i container montano come `/app/dist/persistent`: moduli, playbook, ruoli, categorie, il config seed, certificati e log |
 | `home/` | La home dell'utente di sistema: `.ssh` e `.gitconfig`, collegati a `data/ssh` e `data/git` |
 | `app.env`, `rte.env` | Le impostazioni e i segreti dei servizi, leggibili solo da root e dall'utente di sistema. Quello del runner non contiene impostazioni del database |
-| `installer-backups/` | I backup del database fatti dall'installer, prima di un aggiornamento o con `backup` |
+| `installer-backups/` | I backup del database fatti dall'installer, prima di un aggiornamento o con `backup`: solo il database, non i file di `data/` (vedi [Caricare un backup a mano](installer.html#load-a-backup-by-hand)) |
 
 Le release e i runtime appartengono a root, quindi i servizi non possono modificare il proprio codice; `data/` e `home/` appartengono all'utente di sistema. I file del database sono conservati da MariaDB, fuori dalla cartella.
 

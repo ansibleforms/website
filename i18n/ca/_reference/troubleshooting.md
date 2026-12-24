@@ -2,7 +2,7 @@
 layout: default
 title: "Resolució de problemes"
 nav_order: 2
-translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
+translated_from: 0c6f8ecf57f950e0cd715659bebfc91ca04be39c
 ---
 
 # Resolució de problemes
@@ -539,7 +539,7 @@ Un runner en un mode de socket parla amb el controlador a través d'un WebSocket
 * **Gestionat pel config seed en mode database** : defineix `rte_mode` al runner al seed, amb la seva credencial (per a inbound, la seva adreça), i després reinicia el runner
 * **Inbound sense `RTE_URL`** : defineix `RTE_URL` amb l'adreça per on el controlador arriba al runner, o deixa fora `CONTROLLER_URL` i declara el runner al seed o a **Connexions > Runners**
 * **Un certificat que no és el fixat** : un runner inbound per HTTPS envia el seu certificat quan es registra, i el controlador només el truca amb aquell. Després d'un certificat nou, el runner el torna a enviar quan es registra; quan el paquet de CA de la credencial s'ha definit a mà, el controlador el conserva i registra `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **L'avís [DEPRECATED]** : el runner de Node s'executa en mode database; defineix-hi `RTE_MODE`, treu `DB_*` del seu entorn, i posa el seu runner en aquest mode (consulta [Modes](rte/modes.html)), o substitueix-lo pel [runner d'AnsibleForms](rte/runner/)
+* **L'avís [DEPRECATED]** : el runner de Node s'executa en mode database; defineix-hi `RTE_MODE` i treu `DB_*` del seu entorn. El seu runner passa a aquest mode quan inicia sessió (consulta [Modes](rte/modes.html#database-deprecated)), o substitueix-lo pel [runner d'AnsibleForms](rte/runner/)
 
 ---
 

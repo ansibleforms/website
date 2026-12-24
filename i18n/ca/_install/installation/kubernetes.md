@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Instal·lació"
 nav_order: 4
-translated_from: 30a68fd8824040bb62266828506cd84e4350ac89
+translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
 ---
 
 # Kubernetes
@@ -34,7 +34,7 @@ Abans de començar, necessites:
 
 ## 1. Obtén els values del chart
 
-Obtén els values predeterminats del chart en un fitxer propi, des del repositori del chart o des del registre OCI:
+Obtén els values predeterminats del chart en un fitxer on consultar-los, des del repositori del chart o des del registre OCI:
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -46,7 +46,7 @@ Obtén els values predeterminats del chart en un fitxer propi, des del repositor
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -55,11 +55,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 No cal afegir cap repositori: el chart es baixa del GitHub Container Registry.
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+Després crea un fitxer propi, `my_values.yaml`, amb **només els values que canvies**, com mostren els passos següents. Els values predeterminats inclouen la versió de cada imatge, així que una còpia completa mantindria en marxa la versió antiga després d'una [actualització](../upgrading/kubernetes.html#your-values-file).
 
 ---
 
@@ -233,13 +235,13 @@ Amb el registre OCI, fes servir `oci://ghcr.io/ansibleforms/charts/ansibleforms`
 
 ## 6. Comprova la instal·lació
 
-El chart inclou una prova que comprova tant el servidor web com la connexió a la base de dades:
+El chart inclou una prova que comprova que responen la pàgina web i el port de MySQL:
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-La prova acaba amb `OK` quan AnsibleForms respon i la seva base de dades accepta connexions.
+La prova acaba amb `OK` quan tots dos responen. No prova cap inici de sessió ni cap tasca, només comprova el MySQL propi del chart, i falla quan `BASE_URL` està definit, encara que AnsibleForms funcioni.
 
 ---
 

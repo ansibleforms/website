@@ -3,7 +3,7 @@ layout: default
 title: "Natywnie"
 parent: "Instalacja"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # Instalacja natywna
@@ -72,7 +72,7 @@ Wszystko znajduje się w folderze instalacji, domyślnie `/opt/ansibleforms` (lu
 | `data/` | To, co kontenery montują jako `/app/dist/persistent`: formularze, playbooki, role, kategorie, config seed, certyfikaty i dzienniki |
 | `home/` | Katalog domowy użytkownika systemowego: `.ssh` i `.gitconfig`, połączone z `data/ssh` i `data/git` |
 | `app.env`, `rte.env` | Ustawienia i sekrety usług, czytelne tylko dla roota i użytkownika systemowego. Plik runnera nie zawiera ustawień bazy danych |
-| `installer-backups/` | Kopie zapasowe bazy danych tworzone przez instalator, przed aktualizacją lub przez `backup` |
+| `installer-backups/` | Kopie zapasowe bazy danych tworzone przez instalator, przed aktualizacją lub przez `backup`: tylko baza danych, bez plików z `data/` (zobacz [Ręczne wczytanie kopii zapasowej](installer.html#load-a-backup-by-hand)) |
 
 Wydania i środowiska wykonawcze należą do roota, więc usługi nie mogą zmieniać własnego kodu; `data/` i `home/` należą do użytkownika systemowego. Same pliki bazy danych przechowuje MariaDB, poza tym folderem.
 

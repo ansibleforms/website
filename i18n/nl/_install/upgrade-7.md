@@ -3,7 +3,7 @@ layout: default
 title: "Upgraden naar v7"
 parent: "Upgraden"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # Upgraden naar v7
@@ -256,7 +256,7 @@ Deze werken nog in 7, maar elk logt een waarschuwing als het wordt gebruikt. Sta
 | `type: multistep` op een formulier, met de bijbehorende `steps` | `type: workflow`, met knooppunten die een `runner` noemen. Zie [Workflowformulieren](forms/workflow.html). |
 | De sectie `awx:` van de config seed | Items onder `runners:` met `type: awx` |
 | `LOCK_PATH` | Niets: wordt niet meer gelezen, de vergrendeling van de designer wordt in de database bijgehouden. |
-| Een Node-runner in databasemodus, sinds 7.3.0: `RTE_MODE=database` of geen `RTE_MODE`, met de `DB_*` en `ENCRYPTION_SECRET` van de database op de runner | `RTE_MODE=outbound` of `RTE_MODE=inbound`, zonder `DB_*`. De runner sluit één keer aan met een jointoken (`RTE_JOIN_TOKEN`), of zijn runner wordt op die modus gezet onder **Verbindingen → Runners** of in de config seed (`rte_mode`). Zie [Modi](rte/modes.html). |
+| Een Node-runner in databasemodus, sinds 7.3.0: `RTE_MODE=database` of geen `RTE_MODE`, met de `DB_*` en `ENCRYPTION_SECRET` van de database op de runner | `RTE_MODE=outbound` of `RTE_MODE=inbound`, zonder `DB_*`. De runner sluit één keer aan met een jointoken (`RTE_JOIN_TOKEN`), of houdt zijn eigen token: AnsibleForms zet zijn item onder **Verbindingen → Runners** dan zelf over naar de nieuwe modus. Een runner van de config seed krijgt zijn modus daar (`rte_mode`). Zie [Modi](rte/modes.html). |
 | `RTE_REGISTER`, sinds 7.3.0 (alleen databasemodus) | Een jointoken (`RTE_JOIN_TOKEN`): de runner voegt zichzelf toe en meldt zich aan met een AnsibleForms-referentie. |
 | Een referentie `api` of `userpass` op een runner van de config seed, sinds 7.3.0 | Een referentie van het soort van de runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` of `jenkins`), met de server in `url`. |
 | Een runner van de config seed met een eigen `token`, of `username` en `password`, sinds 7.3.0 | Een referentie van het soort van de runner in de sectie `credentials`, met de server in `url`, die de runner noemt met `credential:`. De seed maakt intussen een referentie met de naam van de runner. |
@@ -286,4 +286,4 @@ Deze werken nog in 7, maar elk logt een waarschuwing als het wordt gebruikt. Sta
 
 ## Terugdraaien
 
-Maak een back-up voordat je upgradet (**Instellingen → Back-ups**). 6.5 draait op een database die naar 7 is geüpgraded, maar alleen de back-up herstelt de verwijderde datasourcedefinities.
+Maak een back-up voordat je upgradet (**Instellingen → Back-ups**): teruggaan naar 6.5 kan niet zonder. 6.5 start op een database die naar 7 is geüpgraded, maar zonder zijn AWX-verbindingen, mailinstellingen, planningen, rollen en datasourcedefinities, en het toont zijn schemapagina in plaats van de formulieren. Zie [Terug naar een oudere release](upgrading/index.html#going-back-to-an-older-release) voor de stappen.

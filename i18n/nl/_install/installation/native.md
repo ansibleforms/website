@@ -3,7 +3,7 @@ layout: default
 title: "Native"
 parent: "Installatie"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # Native installatie
@@ -72,7 +72,7 @@ Alles staat in de installatiemap, standaard `/opt/ansibleforms` (of `/opt/ansibl
 | `data/` | Wat de containers koppelen als `/app/dist/persistent`: formulieren, playbooks, rollen, categorieën, de config seed, certificaten en logs |
 | `home/` | De homemap van de systeemgebruiker: `.ssh` en `.gitconfig`, gelinkt aan `data/ssh` en `data/git` |
 | `app.env`, `rte.env` | De instellingen en geheimen van de services, alleen leesbaar voor root en de systeemgebruiker. Die van de runner bevat geen database-instellingen |
-| `installer-backups/` | De databaseback-ups die het installatieprogramma maakt, vóór een upgrade of met `backup` |
+| `installer-backups/` | De databaseback-ups die het installatieprogramma maakt, vóór een upgrade of met `backup`: alleen de database, niet de bestanden van `data/` (zie [Een back-up met de hand laden](installer.html#load-a-backup-by-hand)) |
 
 De releases en de runtimes zijn van root, zodat de services hun eigen code niet kunnen wijzigen; `data/` en `home/` zijn van de systeemgebruiker. De databasebestanden zelf worden door MariaDB bewaard, buiten de map.
 

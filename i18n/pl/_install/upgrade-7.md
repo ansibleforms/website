@@ -3,7 +3,7 @@ layout: default
 title: "Aktualizacja do v7"
 parent: "Aktualizacja"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # Aktualizacja do v7
@@ -256,7 +256,7 @@ Te elementy nadal działają w 7, ale każdy zapisuje ostrzeżenie w dzienniku, 
 | `type: multistep` w formularzu, z jego `steps` | `type: workflow`, z węzłami wskazującymi `runner`. Zobacz [Formularze workflow](forms/workflow.html). |
 | Sekcja `awx:` config seed | Pozycje `runners:` z `type: awx` |
 | `LOCK_PATH` | Nic: nie jest już odczytywana, blokada projektanta jest przechowywana w bazie danych. |
-| Runner Node w trybie bazy danych, od wersji 7.3.0: `RTE_MODE=database` lub brak `RTE_MODE`, z `DB_*` bazy danych i `ENCRYPTION_SECRET` na runnerze | `RTE_MODE=outbound` lub `RTE_MODE=inbound`, bez `DB_*`. Runner dołącza raz z tokenem dołączenia (`RTE_JOIN_TOKEN`) albo jego runner jest ustawiany w tym trybie w **Połączenia → Runnery** lub w config seed (`rte_mode`). Zobacz [Tryby](rte/modes.html). |
+| Runner Node w trybie bazy danych, od wersji 7.3.0: `RTE_MODE=database` lub brak `RTE_MODE`, z `DB_*` bazy danych i `ENCRYPTION_SECRET` na runnerze | `RTE_MODE=outbound` lub `RTE_MODE=inbound`, bez `DB_*`. Runner dołącza raz z tokenem dołączenia (`RTE_JOIN_TOKEN`) albo zachowuje własny token: AnsibleForms samo przenosi wtedy jego wpis w **Połączenia → Runnery** do nowego trybu. Runner z config seed dostaje swój tryb właśnie tam (`rte_mode`). Zobacz [Tryby](rte/modes.html). |
 | `RTE_REGISTER`, od wersji 7.3.0 (tylko tryb bazy danych) | Token dołączenia (`RTE_JOIN_TOKEN`): runner dodaje się sam i loguje się poświadczeniem AnsibleForms. |
 | Poświadczenie `api` lub `userpass` w runnerze config seed, od wersji 7.3.0 | Poświadczenie rodzaju runnera (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` lub `jenkins`), z jego serwerem w `url`. |
 | Runner config seed z własnym `token` albo `username` i `password`, od wersji 7.3.0 | Poświadczenie rodzaju runnera w sekcji `credentials`, z jego serwerem w `url`, które runner wskazuje przez `credential:`. W międzyczasie seed tworzy jedno nazwane od runnera. |
@@ -286,4 +286,4 @@ Te elementy nadal działają w 7, ale każdy zapisuje ostrzeżenie w dzienniku, 
 
 ## Wycofanie aktualizacji
 
-Przed aktualizacją wykonaj kopię zapasową (**Ustawienia → Kopie zapasowe**). 6.5 działa na bazie danych zaktualizowanej do 7, ale tylko kopia zapasowa przywraca usunięte definicje źródeł danych.
+Przed aktualizacją wykonaj kopię zapasową (**Ustawienia → Kopie zapasowe**): powrót do 6.5 jej wymaga. 6.5 uruchamia się na bazie danych zaktualizowanej do 7, ale bez swoich połączeń AWX, ustawień poczty, harmonogramów, ról i definicji źródeł danych, i pokazuje stronę schematu zamiast formularzy. Kroki opisuje [Powrót do starszego wydania](upgrading/index.html#going-back-to-an-older-release).

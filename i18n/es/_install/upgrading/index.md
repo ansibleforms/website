@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 955e5ac23f03e5d0ba92bf2f827793152c408d8d
+translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
 ---
 
 # Actualizar
@@ -37,3 +37,26 @@ El procedimiento de actualización depende de cómo instalaste AnsibleForms. Cad
 > **Primero, una copia de seguridad** Haz una copia de seguridad antes de actualizar (**Configuración → Copias de seguridad**). El esquema de la base de datos se actualiza en el primer arranque de la nueva release, así que la copia de seguridad es tu punto de vuelta atrás si algo sale mal. Desde la 7.3.0, el worker también hace una por sí mismo antes de actualizar desde una release anterior, con el nombre de la release, salvo que [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) sea `0`.
 
 La release que recibes depende de la etiqueta de imagen que ejecutes: `latest` sigue la versión mayor más reciente, mientras que una etiqueta como `7` se queda en esa versión mayor. Todas las etiquetas aparecen en [Etiquetas de imagen](../installation/#image-tags).
+
+---
+
+## Volver a una release anterior
+
+Una release anterior arranca sobre una base de datos que actualizó una más reciente, y puede parecer que está bien, pero ya no encuentra todo lo que movió la actualización. Lo que restauras depende de la release a la que vuelves:
+
+| Volver a | Qué restaurar | Por qué |
+|---|---|---|
+| 7.11.0 o más reciente | Nada | Estas releases leen la misma base de datos y los mismos archivos |
+| 7.8.0 a 7.10.x | El `config.yaml` de la copia de seguridad, o la copia entera | La 7.11.0 sacó los roles, las categorías y las constantes de `config.yaml` a carpetas propias. Sin ellos no hay formularios, y no se ejecuta ningún trabajo |
+| 7.7.x o anterior | La copia entera | La 7.8.0 también cambió cómo guarda su momento una programación de una sola vez, y la 7.6.0 cambió el nombre de una columna de los ajustes |
+| 6.5 | La copia entera | Las conexiones AWX, los ajustes de correo y las definiciones de datasources se movieron o ya no están, y la 6.5 muestra su página del esquema en lugar de los formularios |
+
+Usa una copia de seguridad hecha **antes** de la actualización: la tuya, o la que hace el propio AnsibleForms antes de actualizar la base de datos, desde la 7.3.0, con la descripción *Before the upgrade to* y la nueva versión. Una hecha en la nueva release contiene un `config.yaml` vacío. Todo lo que se guardó después de la copia, trabajos incluidos, se pierde con una restauración entera.
+
+Tres cosas valen para todos los métodos:
+
+* **Vacía primero la base de datos**, y después carga la copia de seguridad: si no, las tablas que solo tiene la release más reciente se quedarían, y confundirían a la próxima actualización
+* **Elimina las carpetas `roles`, `categories` y `constants`** una vez que `config.yaml` haya vuelto, cuando bajas de la 7.11.0: la release anterior las ignora, pero la próxima actualización las usaría en lugar de tu `config.yaml`
+* **Mantén MySQL en la 9.7** si la actualización lo pasó a ella: MySQL 8.4 se niega a arrancar sobre los archivos de la 9.7, mientras que las releases anteriores de AnsibleForms funcionan con la 9.7
+
+Los pasos de cada método están en **Volver atrás** en su página: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Desde el código fuente](from-source.html#roll-back) y [Kubernetes](kubernetes.html#roll-back). El [instalador](../installation/installer.html#load-a-backup-by-hand) ofrece su propia vuelta atrás justo después de una actualización, que restaura la base de datos.

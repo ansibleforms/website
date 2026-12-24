@@ -3,7 +3,7 @@ layout: default
 title: "Auf v7 aktualisieren"
 parent: "Aktualisieren"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # Auf v7 aktualisieren
@@ -256,7 +256,7 @@ Diese funktionieren in 7 noch, aber jede protokolliert bei Verwendung eine Warnu
 | `type: multistep` bei einem Formular, mit seinen `steps` | `type: workflow`, mit Knoten, die einen `runner` nennen. Siehe [Workflow-Formulare](forms/workflow.html). |
 | Der Abschnitt `awx:` des Config-Seeds | Einträge in `runners:` mit `type: awx` |
 | `LOCK_PATH` | Nichts: wird nicht mehr gelesen, die Designer-Sperre wird in der Datenbank gehalten. |
-| Ein Node-Runner im Datenbankmodus, seit 7.3.0: `RTE_MODE=database` oder kein `RTE_MODE`, mit den `DB_*` der Datenbank und `ENCRYPTION_SECRET` auf dem Runner | `RTE_MODE=outbound` oder `RTE_MODE=inbound`, ohne `DB_*`. Der Runner tritt einmalig mit einem Beitritts-Token bei (`RTE_JOIN_TOKEN`), oder sein Runner wird unter **Verbindungen → Runner** oder im Config-Seed (`rte_mode`) auf diesen Modus gesetzt. Siehe [Modi](rte/modes.html). |
+| Ein Node-Runner im Datenbankmodus, seit 7.3.0: `RTE_MODE=database` oder kein `RTE_MODE`, mit den `DB_*` der Datenbank und `ENCRYPTION_SECRET` auf dem Runner | `RTE_MODE=outbound` oder `RTE_MODE=inbound`, ohne `DB_*`. Der Runner tritt einmalig mit einem Beitritts-Token bei (`RTE_JOIN_TOKEN`), oder behält sein eigenes Token: AnsibleForms stellt seinen Eintrag unter **Verbindungen → Runner** dann selbst auf den neuen Modus um. Ein Runner des Config-Seeds bekommt seinen Modus dort (`rte_mode`). Siehe [Modi](rte/modes.html). |
 | `RTE_REGISTER`, seit 7.3.0 (nur Datenbankmodus) | Ein Beitritts-Token (`RTE_JOIN_TOKEN`): Der Runner fügt sich selbst hinzu und meldet sich mit AnsibleForms-Anmeldedaten an. |
 | Anmeldedaten vom Typ `api` oder `userpass` bei einem Runner des Config-Seeds, seit 7.3.0 | Anmeldedaten von der Art des Runners (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` oder `jenkins`), mit dem Server in `url`. |
 | Ein Runner des Config-Seeds mit eigenem `token` oder `username` und `password`, seit 7.3.0 | Anmeldedaten von der Art des Runners im Abschnitt `credentials`, mit dem Server in `url`, die der Runner mit `credential:` nennt. Der Seed legt so lange welche an, die nach dem Runner benannt sind. |
@@ -286,4 +286,4 @@ Diese funktionieren in 7 noch, aber jede protokolliert bei Verwendung eine Warnu
 
 ## Zurücksetzen
 
-Erstellen Sie vor der Aktualisierung ein Backup (**Einstellungen → Backups**). 6.5 läuft auf einer auf 7 aktualisierten Datenbank, aber nur das Backup stellt die gelöschten Datenquellen-Definitionen wieder her.
+Erstellen Sie vor der Aktualisierung ein Backup (**Einstellungen → Backups**): Der Weg zurück zu 6.5 braucht es. 6.5 startet auf einer auf 7 aktualisierten Datenbank, aber ohne seine AWX-Verbindungen, Mail-Einstellungen, Zeitpläne, Rollen und Datenquellen-Definitionen, und es zeigt seine Schema-Seite statt der Formulare. Die Schritte stehen unter [Zurück zu einer älteren Version](upgrading/index.html#going-back-to-an-older-release).

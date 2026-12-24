@@ -4,7 +4,7 @@ title: "Back-ups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Back-ups
@@ -115,6 +115,8 @@ Zet terug vanaf de [pagina **Back-ups**](../gui/administration.html#restore), me
 * wordt `ansibleforms.sql` afgespeeld, wat de hele database vervangt; vanaf 7.3.0 wordt een back-up van een oudere release daarna opnieuw bijgewerkt, zoals bij de start van een nieuwe release, en wordt een patch die mislukt gemeld
 * kopieert `config.yaml` terug als de back-up er een heeft, en vervangt elke map die erin zit door de kopie uit de back-up: bestanden die niet in de back-up staan, worden verwijderd in plaats van bewaard, de links en de modus van de map blijven, en een mislukte kopie zet de map terug. Een map die niet in de back-up zit, zoals in een back-up van vóór 7.11.0 met alleen de formulieren, blijft zoals hij is
 * wordt `managed.env` **niet** teruggezet, omdat die de host beschrijft waar de back-up vandaan kwam. De knop **Omgeving herstellen** zet hem op verzoek terug, bewaart het huidige bestand als `.env.bak`, en vereist een herstart.
+
+Om terug te gaan naar een oudere release zet je de back-up terug terwijl **die** release draait, of met de hand, nooit met de nieuwere, die de database meteen weer upgradet: zie [Terug naar een oudere release](../upgrading/index.html#going-back-to-an-older-release).
 
 Een back-up zonder bruikbare dump wordt geweigerd; los na een onderbroken terugzetting de oorzaak op en zet opnieuw terug.
 

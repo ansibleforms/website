@@ -3,7 +3,7 @@ layout: default
 title: "Installer"
 parent: "Installation"
 nav_order: 1
-translated_from: 19e0bf774f96063801805030e20fc2f0abdd2c62
+translated_from: 5696147d54b11e64caade42d654f8abfb33f5a35
 ---
 
 # Der Installer
@@ -260,7 +260,7 @@ Der Installer nimmt einen Befehl, vor oder nach seinen Flags. Ohne Befehl instal
 | `install` | AnsibleForms installieren, als Controller (Standard), Runner oder Builder. Auf einem Server, der bereits eine Installation hat, eine eigene oder eine gefundene, bietet er an, sie zu aktualisieren |
 | `upgrade` | Auf eine neuere Version aktualisieren, mit vorheriger Anzeige ihrer Release Notes (siehe [Aktualisieren](#upgrade)) |
 | `status` | Die Installation (ihre Rolle, Engine und Version) und ihre Container, Pods oder Dienste zeigen, und ob sie antwortet. Danach listet er jedes weitere AnsibleForms auf, das er auf dem Server findet |
-| `backup` | Die Datenbank jetzt sichern, nach `installer-backups` im Installationsordner (auf Kubernetes nach `backups` neben der Statusdatei des Installers). Ein Runner oder ein Builder hält keine zu sichernden Daten |
+| `backup` | Die Datenbank jetzt sichern, nach `installer-backups` im Installationsordner (auf Kubernetes nach `backups` neben der Statusdatei des Installers). Es enthält nur die Datenbank (siehe [Ein Backup von Hand laden](#load-a-backup-by-hand)). Ein Runner oder ein Builder hält keine zu sichernden Daten |
 | `release-notes` | Die Release Notes einer Version zeigen, `--version` oder die dieses Installers, inkompatible Änderungen zuerst |
 | `uninstall` | Die Installation entfernen, und mit `--purge` ihre Daten |
 | `version` | Die Version des Installers ausgeben |
@@ -382,7 +382,7 @@ Für eine Installation, die bereits die Version betreibt, die der Installer inst
 
 ## Aktualisieren
 
-`ansibleforms-installer upgrade` bringt die Installation auf eine neuere Version derselben Hauptversion. Er listet die neueren Versionen auf, die neueste zuerst (unbeaufsichtigt nimmt er die neueste), und zeigt die Release Notes jeder Version, die er überspringt, mit den inkompatiblen Änderungen und Entfernungen zuerst. Enthalten sie inkompatible Änderungen, bittet er Sie zu bestätigen, dass Sie sie gelesen haben; unbeaufsichtigt geht es nur mit `--yes` weiter. Der Installer sichert die Datenbank, bevor sich irgendetwas ändert. Antwortet die neue Version nicht, bietet er ein Zurücksetzen an: Die vorherige Version kommt zurück, und ihre Datenbank wird aus diesem Backup wiederhergestellt. Er führt kein Downgrade durch und überschreitet keine Hauptversion: Folgen Sie dafür der [Upgrade-Anleitung](../upgrade-7.html), zum Beispiel von 6.x auf 7.x, mit dem, was auf 6.5 vor der Aktualisierung zu tun ist.
+`ansibleforms-installer upgrade` bringt die Installation auf eine neuere Version derselben Hauptversion. Er listet die neueren Versionen auf, die neueste zuerst (unbeaufsichtigt nimmt er die neueste), und zeigt die Release Notes jeder Version, die er überspringt, mit den inkompatiblen Änderungen und Entfernungen zuerst. Enthalten sie inkompatible Änderungen, bittet er Sie zu bestätigen, dass Sie sie gelesen haben; unbeaufsichtigt geht es nur mit `--yes` weiter. Der Installer sichert die Datenbank, bevor sich irgendetwas ändert. Antwortet die neue Version nicht, bietet er ein Zurücksetzen an: Die vorherige Version kommt zurück, und ihre Datenbank wird aus diesem Backup wiederhergestellt. Geht es zurück auf eine Version vor 7.11.0 und fehlen die Rollen, legen Sie auch `config.yaml` zurück, wie [unten](#load-a-backup-by-hand). Er führt kein Downgrade durch und überschreitet keine Hauptversion: Folgen Sie dafür der [Upgrade-Anleitung](../upgrade-7.html), zum Beispiel von 6.x auf 7.x, mit dem, was auf 6.5 vor der Aktualisierung zu tun ist.
 
 Auf Docker oder Podman bringt die Aktualisierung eines Controllers auch seine Dateien auf den Stand der neuen Version des docker-Repositorys:
 
@@ -395,9 +395,52 @@ Auf Docker oder Podman bringt die Aktualisierung eines Controllers auch seine Da
 
 Eine fehlende Datenbankeinstellung (`MYSQLDB_USER` oder ein Passwort) lässt sich für eine bestehende Datenbank nicht erfinden, daher bricht die Aktualisierung dann vor jeder Änderung ab. Ein Zurücksetzen stellt die Compose-Datei, die `.env` und den Seed wieder so her, wie sie waren.
 
-**Von MySQL 8.4 auf 9.7.** Ab 7.7.0 betreibt das Compose-Projekt MySQL 9.7, das `mysql_native_password` nicht mehr hat. Die Aktualisierung stellt root und den Benutzer der App mit ihren Passwörtern aus `.env` auf `caching_sha2_password` um und entfernt die Zeile `mysql_native_password` aus `data/mysql/my.cnf`. Jeder andere Datenbankbenutzer, der noch `mysql_native_password` verwendet, hält die Aktualisierung an, bevor sich etwas ändert, mit den Befehlen, um ihn von Hand umzustellen. Ein Rollback legt die neuen Datenbankdateien beiseite und lädt das Backup.
+**Von MySQL 8.4 auf 9.7.** Ab 7.7.0 betreibt das Compose-Projekt MySQL 9.7, das `mysql_native_password` nicht mehr hat. Die Aktualisierung stellt root und den Benutzer der App mit ihren Passwörtern aus `.env` auf `caching_sha2_password` um und entfernt die Zeile `mysql_native_password` aus `data/mysql/my.cnf`. Jeder andere Datenbankbenutzer, der noch `mysql_native_password` verwendet, hält die Aktualisierung an, bevor sich etwas ändert, mit den Befehlen, um ihn von Hand umzustellen. Ein Rollback legt die neuen Datenbankdateien beiseite und lädt das Backup, das nur die eigene Datenbank von AnsibleForms enthält: Eine andere Datenbank, die Sie auf diesem MySQL angelegt haben, bleibt in den beiseitegelegten Dateien. Auf Kubernetes tut der Installer nichts davon: Führen Sie vor der Aktualisierung die Schritte von [Von 7.6 auf 7.7](../upgrading/kubernetes.html#from-76-to-77) aus.
 
 Ein Runner betreibt dieselbe Version wie sein AnsibleForms: Aktualisieren Sie zuerst AnsibleForms, dann seine Runner. Die Aktualisierung eines Runners schreibt seine Compose-Datei für die Images der neuen Version neu, das des Runners und das der Ausführungsumgebung seiner Jobs, und behält seine `.env` und seine Daten unverändert. Dasselbe gilt für einen Builder: Aktualisieren Sie zuerst AnsibleForms, dann seine Builder, deren Aktualisierung `docker-compose.yml` für das neue Image neu schreibt und die `.env` und das Volume `work` behält. Die Aktualisierung eines nativen Builders bringt den Builder auf die neue Version und BuildKit auf die vom Installer festgelegte, `builder.env` bleibt.
+
+### Ein Backup von Hand laden
+
+Das Backup des Installers ist eine einzige Datei, `ansibleforms-<version>-<date>.sql`, mit der Datenbank von AnsibleForms. Alles in `data/` fehlt darin: Formulare, Playbooks, Rollen, Zertifikate und der SSH-Schlüssel. Auf Kubernetes fehlt auch das Secret, dessen `ENCRYPTION_SECRET` die gespeicherten Passwörter brauchen. Beim Laden ersetzt es die gesamte Datenbank. Laden Sie es mit der Version, die es erstellt hat, als root und bei gestoppter App:
+
+<div class="af-tabs" data-tab-group="installerload">
+<div class="af-tab-list" role="tablist">
+<button type="button" role="tab" class="af-tab" data-tab="docker" aria-selected="true">Docker</button>
+<button type="button" role="tab" class="af-tab" data-tab="native" aria-selected="false">Nativ</button>
+<button type="button" role="tab" class="af-tab" data-tab="kubernetes" aria-selected="false">Kubernetes</button>
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="docker" markdown="1">
+
+```bash
+cd /opt/ansibleforms
+sudo docker compose stop app rte
+sudo sh -c 'docker compose exec -T mysqldb sh -c "MYSQL_PWD=\$MYSQL_ROOT_PASSWORD mysql -uroot" < installer-backups/<file>.sql'
+sudo docker compose up -d
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="native" markdown="1" hidden>
+
+```bash
+sudo systemctl stop ansibleforms ansibleforms-rte
+sudo sh -c 'mariadb -uroot < /opt/ansibleforms/installer-backups/<file>.sql'
+sudo systemctl start ansibleforms ansibleforms-rte
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="kubernetes" markdown="1" hidden>
+
+```bash
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+  sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot' < <file>.sql
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
+```
+
+</div>
+</div>
+
+Eine Version vor 7.11.0 braucht auch ihre `config.yaml` zurück, wenn die neuere die Rollen, Kategorien und Konstanten daraus verschoben hatte. Sie liegt in dem Backup, das AnsibleForms selbst erstellt hat, in `data/backups`: Kopieren Sie sie nach `data/config.yaml` und entfernen Sie `data/roles`, `data/categories` und `data/constants` (siehe [Zurück zu einer älteren Version](../upgrading/index.html#going-back-to-an-older-release)).
 
 ---
 
@@ -421,7 +464,7 @@ Wenn der Installer kein Token aus dem alten Container lesen kann, wählen Sie, w
 | Token des Runners eingeben | Das Passwort der Anmeldedaten des Runners unter **Verbindungen > Anmeldedaten**. Der Runner behält seinen Namen und seine Jobs |
 | Als neuer Runner mit einem Beitritts-Token beitreten | Ein [Beitritts-Token](../runners/list.html#join-tokens) fügt einen neuen Runner unter einem anderen Namen hinzu. Nehmen Sie den alten Runner von Hand außer Betrieb |
 
-Verbindet sich der neue Runner nicht, bietet der Installer an, die alten Dateien zurückzulegen und den alten Container wieder zu starten; hatte AnsibleForms den Runner bereits umgestellt, setzen Sie seinen Modus unter **Verbindungen > Runner** wieder auf Datenbank. Sobald der neue Runner verbunden ist, gibt es kein Zurück: Die alten Dateien bleiben in `installer-backups`.
+Verbindet sich der neue Runner nicht, bietet der Installer an, die alten Dateien zurückzulegen und den alten Container wieder zu starten; hatte AnsibleForms den Runner bereits umgestellt, setzen Sie sein `rte_mode` über die API (`PUT /api/v2/runner/<id>`) wieder auf `database`, da seine Seite den Modus zeigt, ihn aber nicht ändern kann. Sobald der neue Runner verbunden ist, gibt es kein Zurück: Die alten Dateien bleiben in `installer-backups`.
 
 Kennt AnsibleForms keinen Runner mit diesem Namen, bittet der neue Runner stattdessen um Beitritt und wartet auf eine Freigabe. Lehnen Sie diese Anfrage unter **Verbindungen > Runner** ab und führen Sie die Aktualisierung dann erneut mit dem Namen aus, den der Runner dort hat.
 

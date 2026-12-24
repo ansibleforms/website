@@ -3,7 +3,7 @@ layout: default
 title: "Atualizar para a v7"
 parent: "Atualizar"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # Atualizar para a v7
@@ -256,7 +256,7 @@ Estes ainda funcionam na 7, mas cada um regista um aviso quando é usado. Passe 
 | `type: multistep` num formulário, com os seus `steps` | `type: workflow`, com nós que indicam um `runner`. Consulte [Formulários de workflow](forms/workflow.html). |
 | A secção `awx:` do config seed | Itens `runners:` com `type: awx` |
 | `LOCK_PATH` | Nada: deixa de ser lida, o bloqueio do designer é guardado na base de dados. |
-| Um runner Node em modo base de dados, desde a 7.3.0: `RTE_MODE=database` ou sem `RTE_MODE`, com os `DB_*` da base de dados e o `ENCRYPTION_SECRET` no runner | `RTE_MODE=outbound` ou `RTE_MODE=inbound`, sem `DB_*`. O runner adere uma vez com um token de adesão (`RTE_JOIN_TOKEN`), ou o seu runner é definido com esse modo em **Ligações → Runners** ou no config seed (`rte_mode`). Consulte [Modos](rte/modes.html). |
+| Um runner Node em modo base de dados, desde a 7.3.0: `RTE_MODE=database` ou sem `RTE_MODE`, com os `DB_*` da base de dados e o `ENCRYPTION_SECRET` no runner | `RTE_MODE=outbound` ou `RTE_MODE=inbound`, sem `DB_*`. O runner adere uma vez com um token de adesão (`RTE_JOIN_TOKEN`), ou mantém o seu próprio token: o AnsibleForms passa então sozinho a entrada dele em **Ligações → Runners** para o novo modo. Um runner do config seed recebe aí o seu modo (`rte_mode`). Consulte [Modos](rte/modes.html). |
 | `RTE_REGISTER`, desde a 7.3.0 (apenas modo base de dados) | Um token de adesão (`RTE_JOIN_TOKEN`): o runner adiciona-se a si próprio e inicia sessão com uma credencial AnsibleForms. |
 | Uma credencial `api` ou `userpass` num runner do config seed, desde a 7.3.0 | Uma credencial do tipo do runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` ou `jenkins`), com o seu servidor em `url`. |
 | Um runner do config seed com o seu próprio `token`, ou `username` e `password`, desde a 7.3.0 | Uma credencial do tipo do runner na secção `credentials`, com o seu servidor em `url`, que o runner indica com `credential:`. Entretanto, o seed cria uma com o nome do runner. |
@@ -286,4 +286,4 @@ Estes ainda funcionam na 7, mas cada um regista um aviso quando é usado. Passe 
 
 ## Reverter
 
-Faça uma cópia de segurança antes de atualizar (**Definições → Cópias de segurança**). A 6.5 corre numa base de dados atualizada para a 7, mas só a cópia de segurança restaura as definições de datasources eliminadas.
+Faça uma cópia de segurança antes de atualizar (**Definições → Cópias de segurança**): voltar à 6.5 precisa dela. A 6.5 arranca numa base de dados atualizada para a 7, mas sem as suas ligações AWX, definições de email, agendamentos, funções e definições de datasources, e mostra a sua página do esquema em vez dos formulários. Consulte [Voltar a uma versão mais antiga](upgrading/index.html#going-back-to-an-older-release) para os passos.

@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "升级"
 nav_order: 4
-translated_from: 06ca93b0794bea35157131a67d87d5960d8f503b
+translated_from: f14c288363773d15b893b62943ee324b0d2852ca
 ---
 
 # Kubernetes
@@ -26,14 +26,49 @@ translated_from: 06ca93b0794bea35157131a67d87d5960d8f503b
 做好升级准备，以便出现问题时可以回退：
 
 * 在 **设置 → 备份** 下 **进行备份**。新版本会在首次启动时升级数据库 schema。
+* 同时在集群之外 **保存数据库**，方法见 [下文](#save-the-database)：[回滚](#roll-back) 时会加载它。
+* **您的 values 文件是 chart 的 values 的完整副本吗？** 它会保留旧镜像：请先参见 [您的 values 文件](#your-values-file)。
 * **阅读 [更新日志](../changelog)** 中从您的版本到新版本之间的各个版本。
 * **要迁移到新的主版本？** 请先遵循 [升级到 v7](../upgrade-7.html)。
 * **阅读 chart 的 [更新日志](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md)**，了解 values 的变化。
 * **使用生成的凭据时**（`secrets.generate`），请备份 `<release>-secrets` Secret：`ENCRYPTION_SECRET` 无法找回。
+* **从 6.5 升级？** chart 会增加一个运行器和其他设置：请先参见 [从 6.5 到 7](#from-65-to-7)。
 * **从 7.2 升级？** 服务器 pod 中的运行器会改变模式：参见 [从 7.2 到 7.3](#from-72-to-73)。
 * **从 7.6 或更早版本升级？** chart 的 MySQL 从 8.4 升级到 9.7：请先参见 [从 7.6 到 7.7](#from-76-to-77)。
-* **从 7.8 升级？** 运行器在各自独立的 pod 中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
+* **从 7.8 或更早版本升级？** 运行器在各自独立的 pod 中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
 * **`config.yaml` 在 ConfigMap 中**（`forms.configMap`）？它自 7.11.0 起已弃用，在 8.0 中不再读取：请将角色、类别和常量保存在用于它们的仓库中。
+
+### 保存数据库
+
+以下命令把 chart 自带的 MySQL 数据库写入一个文件。文件完整时，其最后一行为 `-- Dump completed`：
+
+```bash
+kubectl -n ansibleforms exec deploy/ansibleforms-mysql -- \
+  sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --databases AnsibleForms' > ansibleforms-before.sql
+```
+
+### 您的 values 文件
+
+镜像的版本包含在 chart 的 values 中。包含全部 values 的文件（如 `helm show values` 所写出的）会固定您创建它当天的镜像：升级会报告新版本，但运行的仍是旧版本。请只保留您修改过的 values。以下命令会列出它们，即以 `>` 开头的行：
+
+```bash
+diff <(helm show values ansibleforms/ansibleforms --version <the version the file was made from>) my_values.yaml
+```
+
+把这些行连同其上级键复制到一个新文件中，并从此使用该文件。您自己选择的镜像也应写入其中。
+
+---
+
+## 从 6.5 到 7
+
+chart 7 在应用旁边增加一个运行器，并让两者都以 uid 1000 运行。完整列表见其更新日志中的 [Upgrading from 6.x](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md)；从 7.9.0 起，还需注意以下几点：
+
+* 从 [只包含您的更改](#your-values-file) 的 values 文件开始：6.5 的完整文件会保留 6.5 的镜像，以及不检查数据库的探针
+* 针对 MySQL 9.7，完成 [从 7.6 到 7.7](#from-76-to-77) 的步骤
+* 把 `ANSIBLE_PATH` 保留在 `applications.server.env` 下：运行器从应用获取 playbook
+* playbook 在其文件夹之外读取的内容，例如角色、集合或 `ansible.cfg`，须列在 `containers.rte.podPerJob.mounts` 中：每个作业在独立的 pod 中运行
+* 服务器只运行一个：请删除大于 1 的 `replicas`
+* 使用 Argo CD、Flux 或 `helm template` 时，请设置 `applications.server.env.ACCESS_TOKEN_SECRET` 和 `applications.rte.token`，chart 在这些情况下无法生成它们
 
 ---
 
@@ -123,24 +158,78 @@ helm upgrade --install ansibleforms ansibleforms/ansibleforms \
 
 ## 3. 检查升级
 
-等待新的 pod 启动，然后运行 chart 的测试，它会同时检查 Web 服务器和数据库连接：
+等待新的 pod 启动，然后列出它们运行的镜像。每个 AnsibleForms 镜像都必须是新版本；如果有旧版本，说明它仍固定在 [您的 values 文件](#your-values-file) 中：
 
 ```bash
 kubectl -n ansibleforms get pods -w
+kubectl -n ansibleforms get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}'
+```
+
+chart 的测试检查网页和 MySQL 的端口是否有响应。它不检查版本、登录或运行器，并且在设置了 `BASE_URL` 时会失败：
+
+```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-在 AnsibleForms 中，**帮助 → 关于** 显示正在运行的版本，**设置 → 状态** 显示数据库、schema 以及 AnsibleForms 所依赖的其他系统的健康状况。
+MySQL 会在其版本变化时升级自己的文件。如果磁盘较慢或数据库较大，请先调高 `containers.mysql.startup.failureThreshold`，以免 Kubernetes 中途重启它。
+
+在 AnsibleForms 中，**帮助 → 关于** 显示正在运行的版本，**可观测性 → 概览 → 状态** 显示数据库、schema 以及 AnsibleForms 所依赖的其他系统的健康状况。
 
 ---
 
 ## 回滚
 
-Helm 会保留 release 的历史记录。要回到上一个修订版本：
+回到 **7.11.0 或更高版本** 只需要旧的 chart。请以升级的方式执行，而不要使用 `helm rollback`：
 
 ```bash
-helm history ansibleforms --namespace ansibleforms
-helm rollback ansibleforms --namespace ansibleforms
+helm upgrade ansibleforms ansibleforms/ansibleforms \
+  --namespace ansibleforms \
+  --values my_values.yaml \
+  --version <old chart version>
 ```
 
-如果它无法在升级后的数据库上启动，请恢复您的备份（参见 chart 的 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms)）。
+`helm rollback` 还会恢复旧的 MySQL 镜像。从 7.7.0 或更高版本回到 7.6.x 或更早版本时，该镜像是 MySQL 8.4，它会拒绝 9.7 的文件：Helm 报告成功，但 MySQL 无法启动。如果您已经执行过它，下面的步骤 5 会让 MySQL 恢复运行。
+
+回到 **更旧的版本** 还需要恢复其数据库和配置（参见 [回到旧版本](index.html#going-back-to-an-older-release)）：
+
+1. 找到 AnsibleForms 在升级之前创建的备份，其描述为 *Before the upgrade to* 加上新版本号：
+
+   ```bash
+   kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
+     sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
+   ```
+
+2. 恢复其中的 `config.yaml` 和表单，并删除 7.11.0 新增的文件夹，此后在其中所做的更改也会一并删除：
+
+   ```bash
+   kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+   ```
+
+3. 停止应用：
+
+   ```bash
+   kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+   kubectl -n ansibleforms wait --for=delete pod -l app.kubernetes.io/component=server --timeout=90s
+   ```
+
+4. 清空数据库，并加载您 [保存](#save-the-database) 的文件：
+
+   ```bash
+   kubectl -n ansibleforms exec deploy/ansibleforms-mysql -- \
+     sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "DROP DATABASE AnsibleForms"'
+   kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+     sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD"' < ansibleforms-before.sql
+   ```
+
+5. 安装旧的 chart，并让 MySQL 保持在 9.7，这也会再次启动应用：
+
+   ```bash
+   helm upgrade ansibleforms ansibleforms/ansibleforms \
+     --namespace ansibleforms \
+     --values my_values.yaml \
+     --version <old chart version> \
+     --set containers.mysql.image=mysql:9.7
+   ```
+
+只要您运行的 chart 早于 7.7.0，就请在 values 中保留 `containers.mysql.image: mysql:9.7`。

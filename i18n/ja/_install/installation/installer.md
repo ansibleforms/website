@@ -3,7 +3,7 @@ layout: default
 title: "インストーラー"
 parent: "インストール"
 nav_order: 1
-translated_from: 19e0bf774f96063801805030e20fc2f0abdd2c62
+translated_from: 5696147d54b11e64caade42d654f8abfb33f5a35
 ---
 
 # インストーラー
@@ -260,7 +260,7 @@ AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
 | `install` | AnsibleForms をコントローラー（既定）、ランナー、ビルダーのいずれかとしてインストールします。すでにインストールがあるサーバーでは、自分がインストールしたものでも見つけたものでも、アップグレードを提案します |
 | `upgrade` | 新しいバージョンにアップグレードします。先にリリースノートを表示します（ [アップグレード](#upgrade) を参照） |
 | `status` | インストール（役割、エンジン、バージョン）と、そのコンテナー、Pod、サービス、応答するかどうかを表示します。その後、サーバー上で見つかったほかの AnsibleForms を一覧表示します |
-| `backup` | 今すぐデータベースをバックアップします。保存先はインストール先フォルダーの `installer-backups` です（Kubernetes ではインストーラーの状態ファイルの隣の `backups` ）。ランナーとビルダーにはバックアップするデータがありません |
+| `backup` | 今すぐデータベースをバックアップします。保存先はインストール先フォルダーの `installer-backups` です（Kubernetes ではインストーラーの状態ファイルの隣の `backups` ）。含まれるのはデータベースだけです（ [バックアップを手動で読み込む](#load-a-backup-by-hand) を参照）。ランナーとビルダーにはバックアップするデータがありません |
 | `release-notes` | バージョン（ `--version` またはこのインストーラーのバージョン）のリリースノートを表示します。互換性のない変更が先に表示されます |
 | `uninstall` | インストールを削除します。 `--purge` を付けるとデータも削除します |
 | `version` | インストーラーのバージョンを表示します |
@@ -382,7 +382,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 
 ## アップグレード
 
-`ansibleforms-installer upgrade` は、インストールを同じメジャーバージョン内の新しいバージョンに移行します。新しいバージョンを新しい順に一覧表示し（無人実行では最新を選びます）、通過するすべてのバージョンのリリースノートを、互換性のない変更と削除を先頭にして表示します。互換性のない変更が含まれている場合は、読んだことの確認を求めます。無人実行では `--yes` がある場合にのみ続行します。インストーラーは何かを変更する前にデータベースをバックアップします。新しいバージョンが応答しない場合はロールバックを提案します。前のバージョンに戻り、データベースはそのバックアップから復元されます。ダウングレードはせず、メジャーバージョンもまたぎません。その場合は [アップグレードガイド](../upgrade-7.html) に従ってください。たとえば 6.x から 7.x へのアップグレードでは、アップグレード前に 6.5 で行うべきことも説明しています。
+`ansibleforms-installer upgrade` は、インストールを同じメジャーバージョン内の新しいバージョンに移行します。新しいバージョンを新しい順に一覧表示し（無人実行では最新を選びます）、通過するすべてのバージョンのリリースノートを、互換性のない変更と削除を先頭にして表示します。互換性のない変更が含まれている場合は、読んだことの確認を求めます。無人実行では `--yes` がある場合にのみ続行します。インストーラーは何かを変更する前にデータベースをバックアップします。新しいバージョンが応答しない場合はロールバックを提案します。前のバージョンに戻り、データベースはそのバックアップから復元されます。7.11.0 より前のバージョンに戻り、ロールがなくなっている場合は、 [下記](#load-a-backup-by-hand) のとおり `config.yaml` も戻してください。ダウングレードはせず、メジャーバージョンもまたぎません。その場合は [アップグレードガイド](../upgrade-7.html) に従ってください。たとえば 6.x から 7.x へのアップグレードでは、アップグレード前に 6.5 で行うべきことも説明しています。
 
 Docker または Podman では、コントローラーのアップグレードでファイルも docker リポジトリの新しいバージョンに合わせて更新されます。
 
@@ -395,9 +395,52 @@ Docker または Podman では、コントローラーのアップグレード�
 
 データベースの設定（ `MYSQLDB_USER` やパスワード）が欠けている場合、既存のデータベースに対して作り出すことはできないため、アップグレードは何も変更する前に中止します。ロールバックでは compose ファイル、 `.env` 、シードが元に戻ります。
 
-**MySQL 8.4 から 9.7 へ。** 7.7.0 からは、compose プロジェクトは MySQL 9.7 を実行します。このバージョンには `mysql_native_password` がありません。アップグレードでは、root とアプリのユーザーを `.env` のパスワードのまま `caching_sha2_password` に移行し、 `data/mysql/my.cnf` から `mysql_native_password` の行を取り除きます。ほかのデータベースユーザーがまだ `mysql_native_password` を使っている場合は、何も変更しないうちにアップグレードが停止し、手動で移行するためのコマンドが示されます。ロールバックでは、新しいデータベースファイルを別に残し、バックアップを読み込みます。
+**MySQL 8.4 から 9.7 へ。** 7.7.0 からは、compose プロジェクトは MySQL 9.7 を実行します。このバージョンには `mysql_native_password` がありません。アップグレードでは、root とアプリのユーザーを `.env` のパスワードのまま `caching_sha2_password` に移行し、 `data/mysql/my.cnf` から `mysql_native_password` の行を取り除きます。ほかのデータベースユーザーがまだ `mysql_native_password` を使っている場合は、何も変更しないうちにアップグレードが停止し、手動で移行するためのコマンドが示されます。ロールバックでは、新しいデータベースファイルを別に残し、バックアップを読み込みます。バックアップに含まれるのは AnsibleForms 自身のデータベースだけです。その MySQL に自分で作成したほかのデータベースは、別に残したファイルの中にあります。Kubernetes では、インストーラーはこれらを一切行いません。アップグレードの前に [7.6 から 7.7 へ](../upgrading/kubernetes.html#from-76-to-77) の手順を行ってください。
 
 ランナーはその AnsibleForms と同じバージョンで動作します。先に AnsibleForms をアップグレードし、次にそのランナーをアップグレードしてください。ランナーのアップグレードでは新しいバージョンのイメージ（ランナーのイメージと、そのジョブの実行環境）用に compose ファイルを書き換え、 `.env` とデータはそのまま残します。ビルダーも同様です。先に AnsibleForms をアップグレードし、次にそのビルダーをアップグレードします。ビルダーのアップグレードでは新しいイメージ用に `docker-compose.yml` を書き換え、 `.env` と `work` ボリュームは残します。ネイティブのビルダーのアップグレードでは、ビルダーを新しいバージョンに、BuildKit をインストーラーが固定するバージョンに移し、 `builder.env` は残します。
+
+### バックアップを手動で読み込む
+
+インストーラーのバックアップは、AnsibleForms のデータベースを含む 1 つのファイル `ansibleforms-<version>-<date>.sql` です。フォーム、プレイブック、ロール、証明書、SSH 鍵など、 `data/` にあるものは一切含みません。Kubernetes では Secret も含みません。保存されたパスワードには、その `ENCRYPTION_SECRET` が必要です。読み込むと、データベース全体が置き換えられます。バックアップは、それを作成したバージョンで、root として、アプリを停止した状態で読み込みます。
+
+<div class="af-tabs" data-tab-group="installerload">
+<div class="af-tab-list" role="tablist">
+<button type="button" role="tab" class="af-tab" data-tab="docker" aria-selected="true">Docker</button>
+<button type="button" role="tab" class="af-tab" data-tab="native" aria-selected="false">ネイティブ</button>
+<button type="button" role="tab" class="af-tab" data-tab="kubernetes" aria-selected="false">Kubernetes</button>
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="docker" markdown="1">
+
+```bash
+cd /opt/ansibleforms
+sudo docker compose stop app rte
+sudo sh -c 'docker compose exec -T mysqldb sh -c "MYSQL_PWD=\$MYSQL_ROOT_PASSWORD mysql -uroot" < installer-backups/<file>.sql'
+sudo docker compose up -d
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="native" markdown="1" hidden>
+
+```bash
+sudo systemctl stop ansibleforms ansibleforms-rte
+sudo sh -c 'mariadb -uroot < /opt/ansibleforms/installer-backups/<file>.sql'
+sudo systemctl start ansibleforms ansibleforms-rte
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="kubernetes" markdown="1" hidden>
+
+```bash
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+  sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot' < <file>.sql
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
+```
+
+</div>
+</div>
+
+7.11.0 より前のバージョンでは、新しいバージョンがロール、カテゴリ、定数を `config.yaml` から移していた場合、その `config.yaml` も戻す必要があります。これは AnsibleForms が自ら作成したバックアップの中、 `data/backups` にあります。 `data/config.yaml` にコピーし、 `data/roles` 、 `data/categories` 、 `data/constants` を削除してください（ [古いリリースに戻す](../upgrading/index.html#going-back-to-an-older-release) を参照）。
 
 ---
 
@@ -421,7 +464,7 @@ Docker または Podman では、コントローラーのアップグレード�
 | ランナーのトークンを入力する | **接続 > 認証情報** にあるランナーの認証情報のパスワードです。ランナーの名前とジョブはそのまま残ります |
 | 参加トークンで新しいランナーとして参加する | [参加トークン](../runners/list.html#join-tokens) で別の名前の新しいランナーを追加します。古いランナーは手動で廃止してください |
 
-新しいランナーが接続しない場合、インストーラーは古いファイルを戻して古いコンテナーを再起動することを提案します。AnsibleForms がすでにランナーを移行していた場合は、 **接続 > ランナー** でモードをデータベースに戻してください。新しいランナーが接続した後は元に戻せません。古いファイルは `installer-backups` に残ります。
+新しいランナーが接続しない場合、インストーラーは古いファイルを戻して古いコンテナーを再起動することを提案します。AnsibleForms がすでにランナーを移行していた場合は、 API（ `PUT /api/v2/runner/<id>` ）でその `rte_mode` を `database` に戻してください。ランナーのページはモードを表示しますが、変更はできません。新しいランナーが接続した後は元に戻せません。古いファイルは `installer-backups` に残ります。
 
 AnsibleForms がその名前のランナーを知らない場合、新しいランナーは代わりに参加を求めて承認を待ちます。その要求を **接続 > ランナー** で拒否し、そこでのランナー名を指定してもう一度アップグレードを実行してください。
 

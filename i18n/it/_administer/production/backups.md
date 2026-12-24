@@ -4,7 +4,7 @@ title: "Backup"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Backup
@@ -115,6 +115,8 @@ Ripristina dalla [pagina **Backup**](../gui/administration.html#restore), con **
 * riapplica `ansibleforms.sql`, che sostituisce l'intero database; dalla 7.3.0 un backup di una versione più vecchia viene poi aggiornato di nuovo, come all'avvio di una nuova versione, e una patch che non riesce viene segnalata
 * ricopia `config.yaml` quando il backup ne ha uno, e sostituisce ogni cartella che contiene con la sua copia: i file che non sono nel backup vengono rimossi invece di essere conservati, i link e il modo della cartella restano, e una copia non riuscita riporta la cartella allo stato precedente. Una cartella che il backup non contiene, come in un backup di prima della 7.11.0 che contiene solo i moduli, resta com'è
 * **non** ripristina `managed.env`, perché descrive l'host da cui proviene il backup. Il pulsante **Ripristina ambiente** lo rimette a richiesta, conserva il file attuale come `.env.bak`, e richiede un riavvio.
+
+Per tornare a una release più vecchia, ripristina il backup con **quella** release in esecuzione, o a mano, mai con quella più recente, che aggiorna subito di nuovo il database: vedi [Tornare a una release più vecchia](../upgrading/index.html#going-back-to-an-older-release).
 
 Un backup senza un dump utilizzabile viene rifiutato; dopo un ripristino interrotto, correggi la causa e ripristina di nuovo.
 

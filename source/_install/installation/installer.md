@@ -400,7 +400,7 @@ A runner runs the same version as its AnsibleForms: upgrade AnsibleForms first, 
 
 ### Load a backup by hand
 
-The installer's backup is one file, `ansibleforms-<version>-<date>.sql`, with AnsibleForms' database. It leaves out everything in `data/`: forms, playbooks, roles, certificates and the SSH key. On Kubernetes it also leaves out the Secret, whose `ENCRYPTION_SECRET` the stored passwords need. Load it with the version that made it, as root, and with the app stopped:
+The installer's backup is one file, `ansibleforms-<version>-<date>.sql`, with AnsibleForms' database. It leaves out everything in `data/`: forms, playbooks, roles, certificates and the SSH key. On Kubernetes it also leaves out the Secret, whose `ENCRYPTION_SECRET` the stored passwords need. Loading it replaces the whole database. Load it with the version that made it, as root, and with the app stopped:
 
 <div class="af-tabs" data-tab-group="installerload">
 <div class="af-tab-list" role="tablist">

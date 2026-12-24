@@ -3,7 +3,7 @@ layout: default
 title: "Nativa"
 parent: "Instalação"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # Instalação nativa
@@ -72,7 +72,7 @@ Tudo fica na pasta de instalação, `/opt/ansibleforms` (ou `/opt/ansibleforms-r
 | `data/` | O que os contentores montam como `/app/dist/persistent`: formulários, playbooks, funções, categorias, o config seed, certificados e registos |
 | `home/` | A pasta pessoal do utilizador de sistema: `.ssh` e `.gitconfig`, ligados a `data/ssh` e `data/git` |
 | `app.env`, `rte.env` | As definições e os segredos dos serviços, legíveis apenas pelo root e pelo utilizador de sistema. O do runner não contém definições da base de dados |
-| `installer-backups/` | As cópias de segurança da base de dados que o instalador faz, antes de uma atualização ou com `backup` |
+| `installer-backups/` | As cópias de segurança da base de dados que o instalador faz, antes de uma atualização ou com `backup`: só a base de dados, não os ficheiros de `data/` (consulte [Carregar uma cópia de segurança à mão](installer.html#load-a-backup-by-hand)) |
 
 As versões e os runtimes pertencem ao root, para que os serviços não possam alterar o seu próprio código; `data/` e `home/` pertencem ao utilizador de sistema. Os ficheiros da base de dados propriamente ditos são guardados pelo MariaDB, fora da pasta.
 

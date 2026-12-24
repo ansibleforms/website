@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "安装"
 nav_order: 4
-translated_from: 30a68fd8824040bb62266828506cd84e4350ac89
+translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
 ---
 
 # Kubernetes
@@ -34,7 +34,7 @@ Helm chart 会部署 AnsibleForms、MySQL 以及运行其 playbook 的运行器�
 
 ## 1. 获取 chart 的 values
 
-从 chart 仓库或 OCI registry 把 chart 的默认 values 导出到您自己的文件中：
+从 chart 仓库或 OCI registry 把 chart 的默认 values 导出到一个文件中，以便查阅：
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -46,7 +46,7 @@ Helm chart 会部署 AnsibleForms、MySQL 以及运行其 playbook 的运行器�
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -55,11 +55,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 无需添加仓库：chart 从 GitHub Container Registry 拉取。
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+然后创建您自己的文件 `my_values.yaml`，其中 **只包含您要修改的 values**，如后续步骤所示。默认 values 包含每个镜像的版本，因此完整副本会在 [升级](../upgrading/kubernetes.html#your-values-file) 之后仍让旧版本继续运行。
 
 ---
 
@@ -233,13 +235,13 @@ helm upgrade --install ansibleforms ansibleforms/ansibleforms \
 
 ## 6. 检查安装
 
-chart 包含一个测试，会同时检查 Web 服务器和数据库连接：
+chart 包含一个测试，会检查网页和 MySQL 的端口是否有响应：
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-当 AnsibleForms 有响应且其数据库接受连接时，测试以 `OK` 结束。
+当两者都有响应时，测试以 `OK` 结束。它不会尝试登录或运行作业，只检查 chart 自带的 MySQL，并且在设置了 `BASE_URL` 时会失败，即使 AnsibleForms 工作正常。
 
 ---
 

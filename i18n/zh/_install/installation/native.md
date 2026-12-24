@@ -3,7 +3,7 @@ layout: default
 title: "原生安装"
 parent: "安装"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # 原生安装
@@ -72,7 +72,7 @@ translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
 | `data/` | 容器中挂载为 `/app/dist/persistent` 的内容：表单、playbook、角色、类别、配置种子、证书和日志 |
 | `home/` | 系统用户的主目录：`.ssh` 和 `.gitconfig`，分别链接到 `data/ssh` 和 `data/git` |
 | `app.env`、`rte.env` | 服务的设置和密钥，只有 root 和系统用户可读。运行器的文件不含任何数据库设置 |
-| `installer-backups/` | 安装程序在升级前或执行 `backup` 时创建的数据库备份 |
+| `installer-backups/` | 安装程序在升级前或执行 `backup` 时创建的数据库备份：只包含数据库，不包含 `data/` 中的文件（参见 [手动加载备份](installer.html#load-a-backup-by-hand)） |
 
 各版本和运行时归 root 所有，因此服务无法修改自己的代码；`data/` 和 `home/` 归系统用户所有。数据库文件本身由 MariaDB 保存，位于该文件夹之外。
 

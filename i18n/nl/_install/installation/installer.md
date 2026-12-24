@@ -3,7 +3,7 @@ layout: default
 title: "Installatieprogramma"
 parent: "Installatie"
 nav_order: 1
-translated_from: 19e0bf774f96063801805030e20fc2f0abdd2c62
+translated_from: 5696147d54b11e64caade42d654f8abfb33f5a35
 ---
 
 # Het installatieprogramma
@@ -260,7 +260,7 @@ Het installatieprogramma neemt een commando, voor of na de flags. Zonder command
 | `install` | Installeert AnsibleForms, als controller (de standaard), als runner of als builder. Op een server die al een installatie heeft, een eigen of een die het vindt, biedt het aan die te upgraden |
 | `upgrade` | Upgradet naar een nieuwere versie, en toont eerst de release notes (zie [Upgraden](#upgrade)) |
 | `status` | Toont de installatie (rol, engine en versie) en de containers, pods of services ervan, en of die antwoordt. Daarna somt het elk ander AnsibleForms op dat het op de server vindt |
-| `backup` | Maakt nu een back-up van de database, in `installer-backups` in de installatiemap (op Kubernetes in `backups` naast het statusbestand van het installatieprogramma). Een runner of een builder bevat geen gegevens om te back-uppen |
+| `backup` | Maakt nu een back-up van de database, in `installer-backups` in de installatiemap (op Kubernetes in `backups` naast het statusbestand van het installatieprogramma). Die bevat alleen de database (zie [Een back-up met de hand laden](#load-a-backup-by-hand)). Een runner of een builder bevat geen gegevens om te back-uppen |
 | `release-notes` | Toont de release notes van een versie, `--version` of die van dit installatieprogramma, met de breaking changes eerst |
 | `uninstall` | Verwijdert de installatie, en met `--purge` ook de gegevens |
 | `version` | Toont de versie van het installatieprogramma |
@@ -382,7 +382,7 @@ Voor een installatie die al de versie draait die het installatieprogramma zou in
 
 ## Upgraden
 
-`ansibleforms-installer upgrade` brengt de installatie naar een nieuwere versie van dezelfde hoofdversie. Het toont de nieuwere versies, de nieuwste eerst (zonder toezicht neemt het de nieuwste), en toont de release notes van elke versie die het passeert, met de breaking changes en verwijderingen eerst. Als die breaking changes bevatten, vraagt het je te bevestigen dat je ze gelezen hebt; zonder toezicht gaat het alleen door met `--yes`. Het installatieprogramma maakt een back-up van de database voordat er iets verandert. Als de nieuwe versie niet reageert, biedt het aan terug te draaien: de vorige versie komt terug, en de database wordt uit die back-up hersteld. Het downgradet niet, en het gaat niet over een hoofdversie heen: volg daarvoor de [upgradegids](../upgrade-7.html), bijvoorbeeld van 6.x naar 7.x, met wat je op 6.5 moet doen voordat je upgradet.
+`ansibleforms-installer upgrade` brengt de installatie naar een nieuwere versie van dezelfde hoofdversie. Het toont de nieuwere versies, de nieuwste eerst (zonder toezicht neemt het de nieuwste), en toont de release notes van elke versie die het passeert, met de breaking changes en verwijderingen eerst. Als die breaking changes bevatten, vraagt het je te bevestigen dat je ze gelezen hebt; zonder toezicht gaat het alleen door met `--yes`. Het installatieprogramma maakt een back-up van de database voordat er iets verandert. Als de nieuwe versie niet reageert, biedt het aan terug te draaien: de vorige versie komt terug, en de database wordt uit die back-up hersteld. Als het teruggaat naar een versie vóór 7.11.0 en de rollen weg zijn, zet dan ook `config.yaml` terug, zoals [hieronder](#load-a-backup-by-hand). Het downgradet niet, en het gaat niet over een hoofdversie heen: volg daarvoor de [upgradegids](../upgrade-7.html), bijvoorbeeld van 6.x naar 7.x, met wat je op 6.5 moet doen voordat je upgradet.
 
 Op Docker of Podman brengt de upgrade van een controller ook de bestanden bij met de nieuwe versie van de docker-repository:
 
@@ -395,9 +395,52 @@ Op Docker of Podman brengt de upgrade van een controller ook de bestanden bij me
 
 Een ontbrekende database-instelling (`MYSQLDB_USER` of een wachtwoord) kan niet worden verzonnen voor een database die al bestaat, dus dan stopt de upgrade vóór enige wijziging. Een rollback zet het compose-bestand, de `.env` en de seed terug zoals ze waren.
 
-**Van MySQL 8.4 naar 9.7.** Vanaf 7.7.0 draait het compose-project MySQL 9.7, dat `mysql_native_password` niet meer heeft. De upgrade zet root en de gebruiker van de app met hun wachtwoorden uit `.env` over naar `caching_sha2_password`, en haalt de regel `mysql_native_password` uit `data/mysql/my.cnf`. Elke andere databasegebruiker die nog op `mysql_native_password` staat, stopt de upgrade voordat er iets verandert, met de commando's om hem met de hand over te zetten. Een rollback zet de nieuwe databasebestanden opzij en laadt de back-up.
+**Van MySQL 8.4 naar 9.7.** Vanaf 7.7.0 draait het compose-project MySQL 9.7, dat `mysql_native_password` niet meer heeft. De upgrade zet root en de gebruiker van de app met hun wachtwoorden uit `.env` over naar `caching_sha2_password`, en haalt de regel `mysql_native_password` uit `data/mysql/my.cnf`. Elke andere databasegebruiker die nog op `mysql_native_password` staat, stopt de upgrade voordat er iets verandert, met de commando's om hem met de hand over te zetten. Een rollback zet de nieuwe databasebestanden opzij en laadt de back-up, die alleen de eigen database van AnsibleForms bevat: een andere database die je op die MySQL hebt gemaakt, blijft in de bestanden die opzij zijn gezet. Op Kubernetes doet het installatieprogramma hier niets van: doe de stappen van [Van 7.6 naar 7.7](../upgrading/kubernetes.html#from-76-to-77) voordat je upgradet.
 
 Een runner draait dezelfde versie als zijn AnsibleForms: upgrade eerst AnsibleForms, en daarna de runners. De upgrade van een runner herschrijft het compose-bestand voor de images van de nieuwe versie, die van de runner en de uitvoeringsomgeving van zijn jobs, en laat de `.env` en de gegevens zoals ze zijn. Hetzelfde geldt voor een builder: upgrade eerst AnsibleForms, en daarna de builders, waarvan de upgrade `docker-compose.yml` herschrijft voor het nieuwe image en de `.env` en het volume `work` behoudt. De upgrade van een native builder brengt de builder naar de nieuwe versie en BuildKit naar de versie die het installatieprogramma vastlegt, en behoudt `builder.env`.
+
+### Een back-up met de hand laden
+
+De back-up van het installatieprogramma is één bestand, `ansibleforms-<version>-<date>.sql`, met de database van AnsibleForms. Alles in `data/` ontbreekt erin: formulieren, playbooks, rollen, certificaten en de SSH-sleutel. Op Kubernetes ontbreekt ook de Secret, waarvan de opgeslagen wachtwoorden de `ENCRYPTION_SECRET` nodig hebben. Bij het laden vervangt hij de hele database. Laad hem met de versie die hem heeft gemaakt, als root en terwijl de app is gestopt:
+
+<div class="af-tabs" data-tab-group="installerload">
+<div class="af-tab-list" role="tablist">
+<button type="button" role="tab" class="af-tab" data-tab="docker" aria-selected="true">Docker</button>
+<button type="button" role="tab" class="af-tab" data-tab="native" aria-selected="false">Native</button>
+<button type="button" role="tab" class="af-tab" data-tab="kubernetes" aria-selected="false">Kubernetes</button>
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="docker" markdown="1">
+
+```bash
+cd /opt/ansibleforms
+sudo docker compose stop app rte
+sudo sh -c 'docker compose exec -T mysqldb sh -c "MYSQL_PWD=\$MYSQL_ROOT_PASSWORD mysql -uroot" < installer-backups/<file>.sql'
+sudo docker compose up -d
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="native" markdown="1" hidden>
+
+```bash
+sudo systemctl stop ansibleforms ansibleforms-rte
+sudo sh -c 'mariadb -uroot < /opt/ansibleforms/installer-backups/<file>.sql'
+sudo systemctl start ansibleforms ansibleforms-rte
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="kubernetes" markdown="1" hidden>
+
+```bash
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+  sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot' < <file>.sql
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
+```
+
+</div>
+</div>
+
+Een versie vóór 7.11.0 heeft ook haar `config.yaml` terug nodig als de nieuwere de rollen, categorieën en constanten eruit had verplaatst. Die staat in de back-up die AnsibleForms zelf heeft gemaakt, in `data/backups`: kopieer hem naar `data/config.yaml`, en verwijder `data/roles`, `data/categories` en `data/constants` (zie [Terug naar een oudere release](../upgrading/index.html#going-back-to-an-older-release)).
 
 ---
 
@@ -421,7 +464,7 @@ Als het installatieprogramma geen token uit de oude container kan lezen, kies je
 | Het token van de runner typen | Het wachtwoord van de referentie van de runner onder **Verbindingen > Referenties**. De runner behoudt zijn naam en jobs |
 | Als nieuwe runner aansluiten met een jointoken | Een [jointoken](../runners/list.html#join-tokens) voegt een nieuwe runner toe onder een andere naam. Zet de oude runner met de hand buiten gebruik |
 
-Als de nieuwe runner geen verbinding maakt, biedt het installatieprogramma aan de oude bestanden terug te zetten en de oude container opnieuw te starten; als AnsibleForms de runner al had overgezet, zet je de modus terug op database onder **Verbindingen > Runners**. Zodra de nieuwe runner verbonden is, is er geen weg terug: de oude bestanden blijven in `installer-backups`.
+Als de nieuwe runner geen verbinding maakt, biedt het installatieprogramma aan de oude bestanden terug te zetten en de oude container opnieuw te starten; als AnsibleForms de runner al had overgezet, zet je de `rte_mode` ervan terug op `database` via de API (`PUT /api/v2/runner/<id>`), omdat zijn pagina de modus toont maar niet kan wijzigen. Zodra de nieuwe runner verbonden is, is er geen weg terug: de oude bestanden blijven in `installer-backups`.
 
 Als AnsibleForms geen runner met die naam kent, vraagt de nieuwe runner in plaats daarvan om aan te sluiten en wacht hij op goedkeuring. Wijs dat verzoek af onder **Verbindingen > Runners**, en voer de upgrade opnieuw uit met de naam die de runner daar heeft.
 

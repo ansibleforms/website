@@ -34,7 +34,7 @@ Prepare the upgrade so that you can go back if something goes wrong:
 * **Coming from 6.5?** The chart gets a runner and other settings: see [From 6.5 to 7](#from-65-to-7) first.
 * **Coming from 7.2?** The runner in the server pod changes mode: see [From 7.2 to 7.3](#from-72-to-73).
 * **Coming from 7.6 or older?** The chart's MySQL moves from 8.4 to 9.7: see [From 7.6 to 7.7](#from-76-to-77) first.
-* **Coming from 7.8?** The runner runs each job in a pod of its own: see [From 7.8 to 7.9](#from-78-to-79).
+* **Coming from 7.8 or older?** The runner runs each job in a pod of its own: see [From 7.8 to 7.9](#from-78-to-79).
 * **Is `config.yaml` in a ConfigMap** (`forms.configMap`)? It is deprecated from 7.11.0 and no longer read in 8.0: keep the roles, categories and constants in a repository used for them.
 
 ### Save the database
@@ -187,7 +187,7 @@ helm upgrade ansibleforms ansibleforms/ansibleforms \
   --version <old chart version>
 ```
 
-`helm rollback` also brings the old MySQL image back. From 7.7.0 or newer to 7.6.0 or older that is MySQL 8.4, which refuses the files of 9.7: Helm reports a success, but MySQL does not start. If you ran it already, step 5 below brings MySQL back.
+`helm rollback` also brings the old MySQL image back. From 7.7.0 or newer to 7.6.x or older that is MySQL 8.4, which refuses the files of 9.7: Helm reports a success, but MySQL does not start. If you ran it already, step 5 below brings MySQL back.
 
 An **older release** also needs its database and configuration back (see [Going back to an older release](index.html#going-back-to-an-older-release)):
 
@@ -198,11 +198,11 @@ An **older release** also needs its database and configuration back (see [Going 
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. Put its `config.yaml` back, and remove the folders 7.11.0 added, with the changes made in them since:
+2. Put its `config.yaml` and forms back, and remove the folders 7.11.0 added, with the changes made in them since:
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. Stop the app:

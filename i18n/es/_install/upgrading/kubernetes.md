@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Actualizar"
 nav_order: 4
-translated_from: 06ca93b0794bea35157131a67d87d5960d8f503b
+translated_from: f14c288363773d15b893b62943ee324b0d2852ca
 ---
 
 # Kubernetes
@@ -26,14 +26,49 @@ Cada versión del chart despliega una release de AnsibleForms. Una actualizació
 Prepara la actualización para poder volver atrás si algo sale mal:
 
 * **Haz una copia de seguridad** en **Configuración → Copias de seguridad**. La nueva release actualiza el esquema de la base de datos en su primer arranque.
+* **Guarda la base de datos** también fuera del clúster, como se explica [más abajo](#save-the-database): una [vuelta atrás](#roll-back) la carga.
+* **¿Tu archivo de valores es una copia completa** de los valores del chart? Mantiene las imágenes antiguas: consulta primero [Tu archivo de valores](#your-values-file).
 * **Lee el [registro de cambios](../changelog)** de las releases entre tu versión y la nueva.
 * **¿Pasas a una nueva versión mayor?** Sigue primero [Actualizar a la v7](../upgrade-7.html).
 * **Lee el [registro de cambios](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md) del chart** para ver los cambios en los valores.
 * **Con credenciales generadas** (`secrets.generate`), haz una copia de seguridad del Secret `<release>-secrets`: `ENCRYPTION_SECRET` no se puede recuperar.
+* **¿Vienes de la 6.5?** El chart recibe un runner y otros ajustes: consulta primero [De la 6.5 a la 7](#from-65-to-7).
 * **¿Vienes de la 7.2?** El runner del pod del servidor cambia de modo: consulta [De la 7.2 a la 7.3](#from-72-to-73).
 * **¿Vienes de la 7.6 o anterior?** El MySQL del chart pasa de la 8.4 a la 9.7: consulta antes [De la 7.6 a la 7.7](#from-76-to-77).
-* **¿Vienes de la 7.8?** El runner ejecuta cada trabajo en un pod propio: consulta [De la 7.8 a la 7.9](#from-78-to-79).
+* **¿Vienes de la 7.8 o anterior?** El runner ejecuta cada trabajo en un pod propio: consulta [De la 7.8 a la 7.9](#from-78-to-79).
 * **¿Está `config.yaml` en un ConfigMap** (`forms.configMap`)? Está obsoleto desde la 7.11.0 y deja de leerse en la 8.0: guarda los roles, las categorías y las constantes en un repositorio que se use para ellos.
+
+### Guarda la base de datos
+
+Esto escribe en un archivo la base de datos MySQL propia del chart. Su última línea dice `-- Dump completed` cuando está entero:
+
+```bash
+kubectl -n ansibleforms exec deploy/ansibleforms-mysql -- \
+  sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --databases AnsibleForms' > ansibleforms-before.sql
+```
+
+### Tu archivo de valores
+
+Las versiones de las imágenes están entre los valores del chart. Un archivo de valores que los contiene todos, como lo escribe `helm show values`, fija las imágenes del día en que lo hiciste: la actualización anuncia la nueva versión, pero la release antigua sigue en marcha. Conserva solo los valores que cambiaste. Esto los lista, en las líneas que empiezan por `>`:
+
+```bash
+diff <(helm show values ansibleforms/ansibleforms --version <the version the file was made from>) my_values.yaml
+```
+
+Copia esas líneas, bajo sus claves superiores, en un archivo nuevo, y usa ese a partir de ahora. Una imagen que elegiste tú también debe estar en él.
+
+---
+
+## De la 6.5 a la 7
+
+El chart 7 añade un runner junto a la aplicación, y ejecuta ambos con el uid 1000. Su registro de cambios tiene la lista completa en [Upgrading from 6.x](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md); desde la 7.9.0 se añaden estos puntos:
+
+* Parte de un archivo de valores con [solo tus cambios](#your-values-file): uno completo de la 6.5 mantiene la imagen de la 6.5, y unas sondas que no comprueban la base de datos
+* Haz los pasos de [De la 7.6 a la 7.7](#from-76-to-77) para MySQL 9.7
+* Deja `ANSIBLE_PATH` en `applications.server.env`: el runner recibe los playbooks de la aplicación
+* Lo que los playbooks leen fuera de su carpeta, como roles, colecciones o un `ansible.cfg`, va en `containers.rte.podPerJob.mounts`: cada trabajo se ejecuta en un pod propio
+* Solo se ejecuta una instancia del servidor: elimina un `replicas` superior a 1
+* Con Argo CD, Flux o `helm template`, define `applications.server.env.ACCESS_TOKEN_SECRET` y `applications.rte.token`, que el chart no puede generar ahí
 
 ---
 
@@ -123,24 +158,78 @@ Con el registro OCI, usa `oci://ghcr.io/ansibleforms/charts/ansibleforms` como c
 
 ## 3. Comprueba la actualización
 
-Espera a los nuevos pods y después ejecuta la prueba del chart, que comprueba tanto el servidor web como la conexión con la base de datos:
+Espera a los nuevos pods y después lista las imágenes que ejecutan. Cada imagen de AnsibleForms debe tener la nueva versión; una antigua sigue fijada en [tu archivo de valores](#your-values-file):
 
 ```bash
 kubectl -n ansibleforms get pods -w
+kubectl -n ansibleforms get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}'
+```
+
+La prueba del chart comprueba que responden la página web y el puerto de MySQL. No comprueba la versión, el inicio de sesión ni el runner, y falla cuando `BASE_URL` está definido:
+
+```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-En AnsibleForms, **Ayuda → Acerca de** muestra la versión que se está ejecutando, y **Configuración → Estado** muestra el estado de la base de datos, del esquema y de los demás sistemas de los que depende AnsibleForms.
+MySQL actualiza sus archivos cuando cambia su versión. En un disco lento o con una base de datos grande, aumenta antes `containers.mysql.startup.failureThreshold`, para que Kubernetes no lo reinicie a medias.
+
+En AnsibleForms, **Ayuda → Acerca de** muestra la versión que se está ejecutando, y **Observabilidad → Vista general → Estado** muestra el estado de la base de datos, del esquema y de los demás sistemas de los que depende AnsibleForms.
 
 ---
 
 ## Volver atrás
 
-Helm guarda el historial de la release. Para volver a la revisión anterior:
+Volver a la **7.11.0 o más reciente** solo requiere el chart antiguo. Ejecútalo como una actualización, en lugar de con `helm rollback`:
 
 ```bash
-helm history ansibleforms --namespace ansibleforms
-helm rollback ansibleforms --namespace ansibleforms
+helm upgrade ansibleforms ansibleforms/ansibleforms \
+  --namespace ansibleforms \
+  --values my_values.yaml \
+  --version <old chart version>
 ```
 
-Si no arranca sobre la base de datos actualizada, restaura tu copia de seguridad (consulta el [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) del chart).
+`helm rollback` también hace volver la imagen de MySQL antigua. De la 7.7.0 o más reciente a la 7.6.x o anterior, esa es MySQL 8.4, que rechaza los archivos de la 9.7: Helm informa de que todo ha ido bien, pero MySQL no arranca. Si ya lo ejecutaste, el paso 5 de abajo recupera MySQL.
+
+Una **release anterior** también necesita que vuelvan su base de datos y su configuración (consulta [Volver a una release anterior](index.html#going-back-to-an-older-release)):
+
+1. Busca la copia de seguridad que hizo AnsibleForms antes de la actualización, con la descripción *Before the upgrade to* y la nueva versión:
+
+   ```bash
+   kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
+     sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
+   ```
+
+2. Vuelve a poner su `config.yaml` y sus formularios, y elimina las carpetas que añadió la 7.11.0, con los cambios hechos en ellas desde entonces:
+
+   ```bash
+   kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+   ```
+
+3. Detén la aplicación:
+
+   ```bash
+   kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+   kubectl -n ansibleforms wait --for=delete pod -l app.kubernetes.io/component=server --timeout=90s
+   ```
+
+4. Vacía la base de datos y carga el archivo que [guardaste](#save-the-database):
+
+   ```bash
+   kubectl -n ansibleforms exec deploy/ansibleforms-mysql -- \
+     sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "DROP DATABASE AnsibleForms"'
+   kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+     sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD"' < ansibleforms-before.sql
+   ```
+
+5. Instala el chart antiguo, con MySQL mantenido en la 9.7, lo que también vuelve a arrancar la aplicación:
+
+   ```bash
+   helm upgrade ansibleforms ansibleforms/ansibleforms \
+     --namespace ansibleforms \
+     --values my_values.yaml \
+     --version <old chart version> \
+     --set containers.mysql.image=mysql:9.7
+   ```
+
+Mantén `containers.mysql.image: mysql:9.7` en tus valores mientras ejecutes un chart anterior al 7.7.0.

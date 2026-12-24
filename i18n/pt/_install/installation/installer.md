@@ -3,7 +3,7 @@ layout: default
 title: "Instalador"
 parent: "Instalação"
 nav_order: 1
-translated_from: 19e0bf774f96063801805030e20fc2f0abdd2c62
+translated_from: 5696147d54b11e64caade42d654f8abfb33f5a35
 ---
 
 # O instalador
@@ -260,7 +260,7 @@ O instalador aceita um comando, antes ou depois das suas flags. Sem nenhum, inst
 | `install` | Instala o AnsibleForms, como controlador (a predefinição), como runner ou como builder. Num servidor que já tem uma instalação, própria ou que encontre, oferece-se para a atualizar |
 | `upgrade` | Atualiza para uma versão mais recente, mostrando primeiro as suas notas de versão (consulte [Atualizar](#upgrade)) |
 | `status` | Mostra a instalação (a sua função, motor e versão) e os seus contentores, pods ou serviços, e se responde. Depois lista qualquer outro AnsibleForms que encontre no servidor |
-| `backup` | Faz agora uma cópia de segurança da base de dados, para `installer-backups` na pasta de instalação (em Kubernetes, `backups` ao lado do ficheiro de estado do instalador). Um runner ou um builder não tem dados para copiar |
+| `backup` | Faz agora uma cópia de segurança da base de dados, para `installer-backups` na pasta de instalação (em Kubernetes, `backups` ao lado do ficheiro de estado do instalador). Contém só a base de dados (consulte [Carregar uma cópia de segurança à mão](#load-a-backup-by-hand)). Um runner ou um builder não tem dados para copiar |
 | `release-notes` | Mostra as notas de versão de uma versão, `--version` ou a deste instalador, com as alterações incompatíveis primeiro |
 | `uninstall` | Remove a instalação, e com `--purge` os seus dados |
 | `version` | Imprime a versão do instalador |
@@ -382,7 +382,7 @@ Para uma instalação que já executa a versão que o instalador instalaria, a p
 
 ## Atualizar
 
-`ansibleforms-installer upgrade` passa a instalação para uma versão mais recente da mesma versão principal. Lista as versões mais recentes, a mais nova primeiro (sem intervenção, escolhe a mais nova), e mostra as notas de versão de todas as versões que ultrapassa, com as alterações incompatíveis e as remoções primeiro. Quando contêm alterações incompatíveis, pede-lhe que confirme que as leu; sem intervenção, só `--yes` continua. O instalador faz uma cópia de segurança da base de dados antes de alterar seja o que for. Quando a nova versão não responde, oferece-se para reverter: a versão anterior volta, e a sua base de dados é restaurada a partir dessa cópia de segurança. Não faz downgrade, e não atravessa uma versão principal: siga o [guia de atualização](../upgrade-7.html) para isso, por exemplo da 6.x para a 7.x, com o que fazer na 6.5 antes de atualizar.
+`ansibleforms-installer upgrade` passa a instalação para uma versão mais recente da mesma versão principal. Lista as versões mais recentes, a mais nova primeiro (sem intervenção, escolhe a mais nova), e mostra as notas de versão de todas as versões que ultrapassa, com as alterações incompatíveis e as remoções primeiro. Quando contêm alterações incompatíveis, pede-lhe que confirme que as leu; sem intervenção, só `--yes` continua. O instalador faz uma cópia de segurança da base de dados antes de alterar seja o que for. Quando a nova versão não responde, oferece-se para reverter: a versão anterior volta, e a sua base de dados é restaurada a partir dessa cópia de segurança. Quando volta a uma versão anterior à 7.11.0 e as funções desapareceram, reponha também o `config.yaml`, como [abaixo](#load-a-backup-by-hand). Não faz downgrade, e não atravessa uma versão principal: siga o [guia de atualização](../upgrade-7.html) para isso, por exemplo da 6.x para a 7.x, com o que fazer na 6.5 antes de atualizar.
 
 Em Docker ou Podman, a atualização de um controlador também atualiza os seus ficheiros para a nova versão do repositório docker:
 
@@ -395,9 +395,52 @@ Em Docker ou Podman, a atualização de um controlador também atualiza os seus 
 
 Uma definição da base de dados em falta (`MYSQLDB_USER` ou uma palavra-passe) não pode ser inventada para uma base de dados que já existe, por isso a atualização para antes de qualquer alteração. Uma reversão repõe o ficheiro de compose, o `.env` e o seed tal como estavam.
 
-**Do MySQL 8.4 para o 9.7.** A partir da 7.7.0, o projeto compose executa o MySQL 9.7, que já não tem `mysql_native_password`. A atualização passa o root e o utilizador da aplicação para `caching_sha2_password` com as suas palavras-passe do `.env`, e retira a linha `mysql_native_password` de `data/mysql/my.cnf`. Qualquer outro utilizador da base de dados que ainda use `mysql_native_password` para a atualização antes de algo mudar, com os comandos para o passar à mão. Uma reversão guarda à parte os novos ficheiros da base de dados e carrega a cópia de segurança.
+**Do MySQL 8.4 para o 9.7.** A partir da 7.7.0, o projeto compose executa o MySQL 9.7, que já não tem `mysql_native_password`. A atualização passa o root e o utilizador da aplicação para `caching_sha2_password` com as suas palavras-passe do `.env`, e retira a linha `mysql_native_password` de `data/mysql/my.cnf`. Qualquer outro utilizador da base de dados que ainda use `mysql_native_password` para a atualização antes de algo mudar, com os comandos para o passar à mão. Uma reversão guarda à parte os novos ficheiros da base de dados e carrega a cópia de segurança, que contém só a base de dados do próprio AnsibleForms: outra base de dados que tenha criado nesse MySQL fica nos ficheiros guardados à parte. Em Kubernetes o instalador não faz nada disto: siga os passos de [Da 7.6 para a 7.7](../upgrading/kubernetes.html#from-76-to-77) antes de atualizar.
 
 Um runner executa a mesma versão que o seu AnsibleForms: atualize primeiro o AnsibleForms e depois os seus runners. A atualização de um runner reescreve o seu ficheiro de compose para as imagens da nova versão, a do runner e a do ambiente de execução das suas tarefas, e mantém o seu `.env` e os seus dados como estão. O mesmo vale para um builder: atualize primeiro o AnsibleForms, depois os seus builders, cuja atualização reescreve `docker-compose.yml` para a nova imagem e mantém o `.env` e o volume `work`. A atualização de um builder nativo leva o builder à nova versão e o BuildKit à versão que o instalador fixa, e mantém o `builder.env`.
+
+### Carregar uma cópia de segurança à mão
+
+A cópia de segurança do instalador é um só ficheiro, `ansibleforms-<version>-<date>.sql`, com a base de dados do AnsibleForms. Deixa de fora tudo o que está em `data/`: formulários, playbooks, funções, certificados e a chave SSH. Em Kubernetes também deixa de fora o Secret, cujo `ENCRYPTION_SECRET` é necessário para as palavras-passe guardadas. Ao ser carregada, substitui toda a base de dados. Carregue-a com a versão que a fez, como root, e com a aplicação parada:
+
+<div class="af-tabs" data-tab-group="installerload">
+<div class="af-tab-list" role="tablist">
+<button type="button" role="tab" class="af-tab" data-tab="docker" aria-selected="true">Docker</button>
+<button type="button" role="tab" class="af-tab" data-tab="native" aria-selected="false">Nativa</button>
+<button type="button" role="tab" class="af-tab" data-tab="kubernetes" aria-selected="false">Kubernetes</button>
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="docker" markdown="1">
+
+```bash
+cd /opt/ansibleforms
+sudo docker compose stop app rte
+sudo sh -c 'docker compose exec -T mysqldb sh -c "MYSQL_PWD=\$MYSQL_ROOT_PASSWORD mysql -uroot" < installer-backups/<file>.sql'
+sudo docker compose up -d
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="native" markdown="1" hidden>
+
+```bash
+sudo systemctl stop ansibleforms ansibleforms-rte
+sudo sh -c 'mariadb -uroot < /opt/ansibleforms/installer-backups/<file>.sql'
+sudo systemctl start ansibleforms ansibleforms-rte
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="kubernetes" markdown="1" hidden>
+
+```bash
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+  sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot' < <file>.sql
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
+```
+
+</div>
+</div>
+
+Uma versão anterior à 7.11.0 também precisa do seu `config.yaml` de volta quando a mais recente já tinha tirado dele as funções, as categorias e as constantes. Está na cópia de segurança que o próprio AnsibleForms fez, em `data/backups`: copie-o para `data/config.yaml` e remova `data/roles`, `data/categories` e `data/constants` (consulte [Voltar a uma versão mais antiga](../upgrading/index.html#going-back-to-an-older-release)).
 
 ---
 
@@ -421,7 +464,7 @@ Quando o instalador não consegue ler um token do contentor antigo, escolhe como
 | Escrever o token do runner | A palavra-passe da credencial do runner em **Ligações > Credenciais**. O runner mantém o seu nome e as suas tarefas |
 | Aderir como runner novo com um token de adesão | Um [token de adesão](../runners/list.html#join-tokens) adiciona um novo runner com outro nome. Retire o runner antigo à mão |
 
-Quando o novo runner não se liga, o instalador oferece-se para repor os ficheiros antigos e voltar a iniciar o contentor antigo; se o AnsibleForms já tinha passado o runner para o novo modo, volte a colocar o seu modo em base de dados em **Ligações > Runners**. Assim que o novo runner estiver ligado, não há volta atrás: os ficheiros antigos ficam em `installer-backups`.
+Quando o novo runner não se liga, o instalador oferece-se para repor os ficheiros antigos e voltar a iniciar o contentor antigo; se o AnsibleForms já tinha passado o runner para o novo modo, volte a colocar o seu `rte_mode` em `database` através da API (`PUT /api/v2/runner/<id>`), já que a sua página mostra o modo mas não o pode alterar. Assim que o novo runner estiver ligado, não há volta atrás: os ficheiros antigos ficam em `installer-backups`.
 
 Quando o AnsibleForms não conhece nenhum runner com esse nome, o novo runner pede antes para aderir e espera por uma aprovação. Rejeite esse pedido em **Ligações > Runners** e depois execute novamente a atualização com o nome que o runner tem lá.
 

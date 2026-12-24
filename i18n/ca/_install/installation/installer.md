@@ -3,7 +3,7 @@ layout: default
 title: "Instal·lador"
 parent: "Instal·lació"
 nav_order: 1
-translated_from: 19e0bf774f96063801805030e20fc2f0abdd2c62
+translated_from: 5696147d54b11e64caade42d654f8abfb33f5a35
 ---
 
 # L'instal·lador
@@ -260,7 +260,7 @@ L'instal·lador accepta una ordre, abans o després de les opcions. Sense cap or
 | `install` | Instal·la AnsibleForms, com a controlador (el predeterminat), com a runner o com a builder. En un servidor que ja té una instal·lació, la seva o una que troba, ofereix actualitzar-la |
 | `upgrade` | Actualitza a una versió més nova, mostrant-ne primer les novetats (consulta [Actualitzar](#upgrade)) |
 | `status` | Mostra la instal·lació (el seu rol, motor i versió) i els seus contenidors, pods o serveis, i si respon. Després llista qualsevol altre AnsibleForms que trobi al servidor |
-| `backup` | Fa ara una còpia de seguretat de la base de dades, a `installer-backups` dins la carpeta d'instal·lació (a Kubernetes, `backups` al costat del fitxer d'estat de l'instal·lador). Un runner o un builder no té dades de què fer còpia |
+| `backup` | Fa ara una còpia de seguretat de la base de dades, a `installer-backups` dins la carpeta d'instal·lació (a Kubernetes, `backups` al costat del fitxer d'estat de l'instal·lador). Només conté la base de dades (consulta [Carregar una còpia de seguretat a mà](#load-a-backup-by-hand)). Un runner o un builder no té dades de què fer còpia |
 | `release-notes` | Mostra les novetats d'una versió, `--version` o la d'aquest instal·lador, amb primer els canvis incompatibles |
 | `uninstall` | Elimina la instal·lació, i amb `--purge` les seves dades |
 | `version` | Imprimeix la versió de l'instal·lador |
@@ -382,7 +382,7 @@ Per a una instal·lació que ja executa la versió que instal·laria l'instal·l
 
 ## Actualitzar
 
-`ansibleforms-installer upgrade` porta la instal·lació a una versió més nova de la mateixa versió major. Llista les versions més noves, la més recent primer (de manera desatesa, agafa la més recent), i mostra les novetats de cada versió que deixa enrere, amb primer els canvis incompatibles i les eliminacions. Quan contenen canvis incompatibles, et demana que confirmis que les has llegides; de manera desatesa, només `--yes` continua. L'instal·lador fa una còpia de seguretat de la base de dades abans de canviar res. Quan la versió nova no respon, ofereix tornar enrere: torna la versió anterior, i la seva base de dades es restaura a partir d'aquella còpia. No baixa de versió, i no travessa una versió major: per a això segueix la [guia d'actualització](../upgrade-7.html), per exemple de la 6.x a la 7.x, amb el que cal fer a la 6.5 abans d'actualitzar.
+`ansibleforms-installer upgrade` porta la instal·lació a una versió més nova de la mateixa versió major. Llista les versions més noves, la més recent primer (de manera desatesa, agafa la més recent), i mostra les novetats de cada versió que deixa enrere, amb primer els canvis incompatibles i les eliminacions. Quan contenen canvis incompatibles, et demana que confirmis que les has llegides; de manera desatesa, només `--yes` continua. L'instal·lador fa una còpia de seguretat de la base de dades abans de canviar res. Quan la versió nova no respon, ofereix tornar enrere: torna la versió anterior, i la seva base de dades es restaura a partir d'aquella còpia. Quan torna a una versió anterior a la 7.11.0 i els rols ja no hi són, torna a posar també `config.yaml`, com s'explica [més avall](#load-a-backup-by-hand). No baixa de versió, i no travessa una versió major: per a això segueix la [guia d'actualització](../upgrade-7.html), per exemple de la 6.x a la 7.x, amb el que cal fer a la 6.5 abans d'actualitzar.
 
 A Docker o Podman, l'actualització d'un controlador també posa al dia els seus fitxers amb la versió nova del repositori docker:
 
@@ -395,9 +395,52 @@ A Docker o Podman, l'actualització d'un controlador també posa al dia els seus
 
 Un paràmetre de base de dades que falti (`MYSQLDB_USER` o una contrasenya) no es pot inventar per a una base de dades que ja existeix, així que aleshores l'actualització s'atura abans de cap canvi. Una marxa enrere torna a deixar el fitxer compose, el `.env` i el seed tal com eren.
 
-**De MySQL 8.4 a 9.7.** Des de la 7.7.0 el projecte compose executa MySQL 9.7, que ja no té `mysql_native_password`. L'actualització passa root i l'usuari de l'aplicació a `caching_sha2_password` amb les seves contrasenyes del `.env`, i treu la línia `mysql_native_password` de `data/mysql/my.cnf`. Qualsevol altre usuari de la base de dades que encara faci servir `mysql_native_password` atura l'actualització abans que canviï res, amb les ordres per passar-lo a mà. Una tornada enrere aparta els fitxers nous de la base de dades i carrega la còpia de seguretat.
+**De MySQL 8.4 a 9.7.** Des de la 7.7.0 el projecte compose executa MySQL 9.7, que ja no té `mysql_native_password`. L'actualització passa root i l'usuari de l'aplicació a `caching_sha2_password` amb les seves contrasenyes del `.env`, i treu la línia `mysql_native_password` de `data/mysql/my.cnf`. Qualsevol altre usuari de la base de dades que encara faci servir `mysql_native_password` atura l'actualització abans que canviï res, amb les ordres per passar-lo a mà. Una tornada enrere aparta els fitxers nous de la base de dades i carrega la còpia de seguretat, que només conté la base de dades pròpia d'AnsibleForms: una altra base de dades que hagis creat en aquell MySQL es queda als fitxers apartats. A Kubernetes l'instal·lador no fa res d'això: fes els passos de [De la 7.6 a la 7.7](../upgrading/kubernetes.html#from-76-to-77) abans d'actualitzar.
 
 Un runner executa la mateixa versió que el seu AnsibleForms: actualitza primer AnsibleForms, i després els seus runners. L'actualització d'un runner reescriu el seu fitxer compose per a les imatges de la nova versió, la del runner i la de l'entorn d'execució de les seves tasques, i en conserva el `.env` i les dades tal com són. El mateix val per a un builder: actualitza primer AnsibleForms, i després els seus builders, l'actualització dels quals reescriu `docker-compose.yml` per a la nova imatge i en conserva el `.env` i el volum `work`. L'actualització d'un builder natiu porta el builder a la nova versió i BuildKit a la que fixa l'instal·lador, i en conserva `builder.env`.
+
+### Carregar una còpia de seguretat a mà
+
+La còpia de seguretat de l'instal·lador és un sol fitxer, `ansibleforms-<version>-<date>.sql`, amb la base de dades d'AnsibleForms. Deixa fora tot el que hi ha a `data/`: formularis, playbooks, rols, certificats i la clau SSH. A Kubernetes també deixa fora el Secret, l'`ENCRYPTION_SECRET` del qual necessiten les contrasenyes desades. En carregar-la, substitueix tota la base de dades. Carrega-la amb la versió que la va fer, com a root i amb l'aplicació aturada:
+
+<div class="af-tabs" data-tab-group="installerload">
+<div class="af-tab-list" role="tablist">
+<button type="button" role="tab" class="af-tab" data-tab="docker" aria-selected="true">Docker</button>
+<button type="button" role="tab" class="af-tab" data-tab="native" aria-selected="false">Natiu</button>
+<button type="button" role="tab" class="af-tab" data-tab="kubernetes" aria-selected="false">Kubernetes</button>
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="docker" markdown="1">
+
+```bash
+cd /opt/ansibleforms
+sudo docker compose stop app rte
+sudo sh -c 'docker compose exec -T mysqldb sh -c "MYSQL_PWD=\$MYSQL_ROOT_PASSWORD mysql -uroot" < installer-backups/<file>.sql'
+sudo docker compose up -d
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="native" markdown="1" hidden>
+
+```bash
+sudo systemctl stop ansibleforms ansibleforms-rte
+sudo sh -c 'mariadb -uroot < /opt/ansibleforms/installer-backups/<file>.sql'
+sudo systemctl start ansibleforms ansibleforms-rte
+```
+
+</div>
+<div class="af-tab-panel" role="tabpanel" data-tab="kubernetes" markdown="1" hidden>
+
+```bash
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=0
+kubectl -n ansibleforms exec -i deploy/ansibleforms-mysql -- \
+  sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot' < <file>.sql
+kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
+```
+
+</div>
+</div>
+
+Una versió anterior a la 7.11.0 també necessita que torni el seu `config.yaml` quan la més nova n'havia tret els rols, les categories i les constants. És a la còpia de seguretat que va fer el mateix AnsibleForms, a `data/backups`: copia'l a `data/config.yaml`, i suprimeix `data/roles`, `data/categories` i `data/constants` (consulta [Tornar a una versió anterior](../upgrading/index.html#going-back-to-an-older-release)).
 
 ---
 
@@ -421,7 +464,7 @@ Quan l'instal·lador no pot llegir cap token del contenidor antic, tries com s'a
 | Escriure el testimoni del runner | La contrasenya de la credencial del runner a **Connexions > Credencials**. El runner conserva el nom i les tasques |
 | Unir-se com a runner nou amb un testimoni d'unió | Un [token d'unió](../runners/list.html#join-tokens) afegeix un runner nou amb un altre nom. Retira el runner antic a mà |
 
-Quan el runner nou no es connecta, l'instal·lador ofereix tornar a posar els fitxers antics i tornar a iniciar el contenidor antic; si AnsibleForms ja havia passat el runner al mode nou, torna a posar-ne el mode a database a **Connexions > Runners**. Un cop el runner nou està connectat, ja no hi ha marxa enrere: els fitxers antics es queden a `installer-backups`.
+Quan el runner nou no es connecta, l'instal·lador ofereix tornar a posar els fitxers antics i tornar a iniciar el contenidor antic; si AnsibleForms ja havia passat el runner al mode nou, torna a posar-ne el `rte_mode` a `database` a través de l'API (`PUT /api/v2/runner/<id>`), ja que la seva pàgina mostra el mode però no el pot canviar. Un cop el runner nou està connectat, ja no hi ha marxa enrere: els fitxers antics es queden a `installer-backups`.
 
 Quan AnsibleForms no coneix cap runner amb aquest nom, el runner nou demana unir-se i espera una aprovació. Rebutja aquesta sol·licitud a **Connexions > Runners**, i després torna a executar l'actualització amb el nom que hi té el runner.
 
