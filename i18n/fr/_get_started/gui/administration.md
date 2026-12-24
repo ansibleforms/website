@@ -131,6 +131,7 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 | **Assistant de chat** | Le fournisseur d'IA de l'assistant de chat. Voir [Assistant de chat](../chat/). |
 | **MCP** | Le serveur MCP pour les agents d'IA. Voir [MCP](../mcp/). |
 | **Syslog** | Des serveurs syslog qui reçoivent le journal du serveur, le journal d'audit, ou les deux. Voir [Syslog](../production/logs.html#syslog). |
+| **Traçage** | Les collecteurs auxquels la trace OpenTelemetry de chaque job est envoyée, depuis la 7.13.0. Voir [Traçage](../production/tracing.html). |
 
 ![Connexions > Identifiants, l'onglet Connexion d'un identifiant](../assets/screenshots/credentials.jpg)
 

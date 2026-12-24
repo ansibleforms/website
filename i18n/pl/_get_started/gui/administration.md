@@ -131,6 +131,7 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | **Asystent czatu** | Dostawca AI asystenta czatu. Zobacz [Asystent czatu](../chat/). |
 | **MCP** | Serwer MCP dla agentów AI. Zobacz [MCP](../mcp/). |
 | **Syslog** | Serwery syslog, które odbierają dziennik serwera, dziennik audytu lub oba. Zobacz [Syslog](../production/logs.html#syslog). |
+| **Śledzenie** | Kolektory, do których trafia ślad OpenTelemetry każdego zadania, od 7.13.0. Zobacz [Śledzenie](../production/tracing.html). |
 
 ![Połączenia > Poświadczenia, karta Logowanie poświadczenia](../assets/screenshots/credentials.jpg)
 

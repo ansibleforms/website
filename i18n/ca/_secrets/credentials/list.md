@@ -19,11 +19,11 @@ La pàgina de **Connexions > Credencials** llista totes les credencials amb el s
 | Pas | Camps |
 |---|---|
 | Credencial | Nom (obligatori) i descripció. |
-| Tipus | Un de 20 tipus, vegeu més avall. |
+| Tipus | Un de 21 tipus, vegeu més avall. |
 | Magatzem | On es guarden l'usuari i la contrasenya: **Base de dades** (xifrats a la base de dades d'AnsibleForms) o **Magatzem de secrets**. Sota **Magatzem de secrets**, **Apunta a una clau** llegeix un secret que ja és al magatzem, i **Escriu a una clau** escriu al magatzem, en prémer **Desa**, l'usuari i la contrasenya escrits al pas **Accés**. Després tria el magatzem i omple la **Referència**; el seu exemple segueix el magatzem: un camí de HashiCorp Vault o un compte de CyberArk. No per a CyberArk ni HashiCorp Vault, amb els quals inicia la sessió un magatzem de secrets. |
 | Accés | Amb què i on inicia sessió el tipus, vegeu més avall. |
 
-El pas **Tipus** llista els tipus pel seu nom: AAP, AnsibleForms, API, Ascender, AWX, Registre de contenidors, CyberArk, Base de dades, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Clau de signatura, SMTP, SSH i Usuari i contrasenya (vegeu [Tipus de credencial](types.html)).
+El pas **Tipus** llista els tipus pel seu nom: AAP, AnsibleForms, API, Ascender, AWX, Registre de contenidors, CyberArk, Base de dades, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Clau de signatura, SMTP, SSH, Col·lector de traces i Usuari i contrasenya (vegeu [Tipus de credencial](types.html)).
 
 El pas **Accés** conté tots els camps del tipus, l'adreça inclosa; no hi ha cap pas de connexió a part. Des de la 7.6.0 alguns tipus pregunten primer com inicien la sessió, i després mostren només el que cal (vegeu [Com inicia la sessió una credencial](types.html#how-a-credential-signs-in)):
 

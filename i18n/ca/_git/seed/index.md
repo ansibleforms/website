@@ -37,6 +37,7 @@ Posa a `CONFIG_SEED_PATH` un fitxer YAML, i AnsibleForms l'aplica en arrencar. E
 | `sso` | Proveïdors SSO: Entra ID, OIDC i, des de la 7.10.0, Autenticació JWT (`oauth2` abans de la 7.8.0) |
 | `repositories`     | Repositoris git, i què en llegeix l'aplicació de cadascun                         |
 | `syslog`           | Els servidors syslog que reben el registre del servidor i les entrades d'auditoria (`syslog_servers` abans de la 7.8.0) |
+| `tracing`          | Els col·lectors als quals s'envia la traça d'OpenTelemetry de cada job, des de la 7.13.0 |
 | `notifications`    | Servidors de correu, Slack, Teams, Telegram i webhooks (`notification_channels` abans de la 7.8.0) |
 | `labels`           | Les etiquetes al costat del logotip de la capçalera, des de la 7.3.0               |
 | `ldap`             | La configuració de LDAP                                                           |

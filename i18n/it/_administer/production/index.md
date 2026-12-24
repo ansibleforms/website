@@ -53,4 +53,5 @@ Ogni argomento ha una pagina propria; la messa in sicurezza dell'istanza è trat
 | [Log](logs.html) | File di log, syslog, il registro di audit, e la conservazione dei job e delle voci di audit |
 | [Scalabilità](scaling.html) | Più nodi del controller con un worker; il runner ha una sezione propria, [Runner AnsibleForms](../rte/runner/) |
 | [Monitoraggio](monitoring.html) | Probe di salute, metriche Prometheus e la pagina Stato |
+| [Tracciamento](tracing.html) | Una traccia OpenTelemetry di ogni job, per Jaeger o Grafana Tempo |
 | [Manutenzione](../maintenance.html) | Le attività che AnsibleForms esegue da sé, e la pulizia dei job vecchi |

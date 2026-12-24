@@ -19,11 +19,11 @@ translated_from: 9937bdb07702e18d8dddf44f10e11ead3c75d268
 | 步骤 | 字段 |
 |---|---|
 | 凭据 | 名称（必填）和描述。 |
-| 类型 | 20 种类型之一，见下文。 |
+| 类型 | 21 种类型之一，见下文。 |
 | 存储 | 用户和密码的保存位置：**数据库**（在 AnsibleForms 数据库中加密）或 **密钥库**。在 **密钥库** 下，**指向键** 读取存储中已有的密钥，**写入键** 在 **保存** 时将 **登录** 步骤中输入的用户和密码写入存储。然后选择存储并填写 **引用**；其示例随存储而定：HashiCorp Vault 路径或 CyberArk 账户。不适用于 CyberArk 和 HashiCorp Vault，密钥库用它们登录。 |
 | 登录 | 该类型用什么登录以及登录到哪里，见下文。 |
 
-**类型** 步骤按名称列出各种类型：AAP、AnsibleForms、API、Ascender、AWX、容器镜像仓库、CyberArk、数据库、Git、HashiCorp Vault、Jenkins、LDAP、Microsoft Entra ID、Open ID、Rundeck、Semaphore、签名密钥、SMTP、SSH，以及用户名和密码（参见 [凭据类型](types.html)）。
+**类型** 步骤按名称列出各种类型：AAP、AnsibleForms、API、Ascender、AWX、容器镜像仓库、CyberArk、数据库、Git、HashiCorp Vault、Jenkins、LDAP、Microsoft Entra ID、Open ID、Rundeck、Semaphore、签名密钥、SMTP、SSH、追踪收集器，以及用户名和密码（参见 [凭据类型](types.html)）。
 
 **登录** 步骤包含该类型的所有字段，包括地址；没有单独的连接步骤。从 7.6.0 起，某些类型会先询问如何登录，然后只显示该选择所需的字段（参见 [凭据如何登录](types.html#how-a-credential-signs-in)）：
 

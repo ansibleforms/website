@@ -53,4 +53,5 @@ Cada tema tiene su propia página; la protección de la instancia se trata en [B
 | [Logs](logs.html) | Archivos de log, syslog, el registro de auditoría y la retención de trabajos y entradas de auditoría |
 | [Escalado](scaling.html) | Varios nodos del controlador con un worker; el runner tiene su propia sección, [Runner de AnsibleForms](../rte/runner/) |
 | [Monitorización](monitoring.html) | Sondas de salud, métricas de Prometheus y la página Estado |
+| [Trazas](tracing.html) | Una traza de OpenTelemetry de cada job, para Jaeger o Grafana Tempo |
 | [Mantenimiento](../maintenance.html) | Las tareas que AnsibleForms ejecuta por sí solo, y la limpieza de los trabajos antiguos |

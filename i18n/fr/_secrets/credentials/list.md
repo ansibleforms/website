@@ -19,11 +19,11 @@ La page **Connexions > Identifiants** liste chaque identifiant avec son **Activ�
 | Étape | Champs |
 |---|---|
 | Identifiant | Nom (obligatoire) et description. |
-| Type | L'un des 20 types, voir plus bas. |
+| Type | L'un des 21 types, voir plus bas. |
 | Stockage | Où l'utilisateur et le mot de passe sont conservés : **Base de données** (chiffrés dans la base de données d'AnsibleForms) ou **Coffre de secrets**. Sous **Coffre de secrets**, **Pointer vers une clé** lit un secret déjà présent dans le coffre, et **Écrire dans une clé** écrit dans le coffre l'utilisateur et le mot de passe saisis à l'étape **Connexion**, quand vous cliquez sur **Enregistrer**. Choisissez ensuite le coffre et remplissez la **Référence** ; son exemple suit le coffre : un chemin HashiCorp Vault ou un compte CyberArk. Pas pour CyberArk ni HashiCorp Vault, avec lesquels un coffre de secrets se connecte. |
 | Connexion | Ce avec quoi le type se connecte et où, voir plus bas. |
 
-L'étape **Type** liste les types par leur nom : AAP, AnsibleForms, API, Ascender, AWX, Registre de conteneurs, CyberArk, Base de données, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Clé de signature, SMTP, SSH, et Utilisateur et mot de passe (voir [Types d'identifiants](types.html)).
+L'étape **Type** liste les types par leur nom : AAP, AnsibleForms, API, Ascender, AWX, Registre de conteneurs, CyberArk, Base de données, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Clé de signature, SMTP, SSH, Collecteur de traces, et Utilisateur et mot de passe (voir [Types d'identifiants](types.html)).
 
 L'étape **Connexion** contient tous les champs du type, adresse comprise ; il n'y a pas d'étape de connexion séparée. Depuis la 7.6.0, certains types demandent d'abord comment ils se connectent, puis n'affichent que ce qu'il faut (voir [Comment un identifiant se connecte](types.html#how-a-credential-signs-in)) :
 

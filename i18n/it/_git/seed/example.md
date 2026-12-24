@@ -370,7 +370,7 @@ Dalla 7.8.0 ogni tipo di utilizzo ha il suo flag. `use_for_forms`, `use_for_play
 | Sistema | `use_for_general` |
 | Aspetto | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Accesso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (dalla 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Connessioni | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (dalla 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Connessioni | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (dalla 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (dalla 7.13.0) |
 
 Più repository possono contenere moduli, playbook, workflow, inventari e ambienti di esecuzione. Ogni altro tipo è contenuto da un repository al massimo: un seed che imposta lo stesso di questi flag su due repository viene rifiutato. Cosa ogni tipo tiene in git è descritto in [Repository git](../repositories/).
 

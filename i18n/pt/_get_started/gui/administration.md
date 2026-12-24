@@ -131,6 +131,7 @@ Os sistemas a que o AnsibleForms chega, e com o que inicia sessão neles.
 | **Assistente de chat** | O fornecedor de IA do assistente de chat. Consulte [Assistente de chat](../chat/). |
 | **MCP** | O servidor MCP para agentes de IA. Consulte [MCP](../mcp/). |
 | **Syslog** | Servidores syslog que recebem o registo do servidor, o registo de auditoria, ou ambos. Consulte [Syslog](../production/logs.html#syslog). |
+| **Rastreio** | Os coletores para onde é enviado o rastreio OpenTelemetry de cada job, a partir da 7.13.0. Consulte [Rastreio](../production/tracing.html). |
 
 ![Ligações > Credenciais, o separador Acesso de uma credencial](../assets/screenshots/credentials.jpg)
 

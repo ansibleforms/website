@@ -53,4 +53,5 @@ Każdy temat ma własną stronę; zabezpieczanie instancji opisuje strona [Utwar
 | [Dzienniki](logs.html) | Pliki dziennika, syslog, ślad audytu oraz retencja zadań i wpisów audytu |
 | [Skalowanie](scaling.html) | Kilka węzłów kontrolera z workerem; runner ma własną sekcję, [Runner AnsibleForms](../rte/runner/) |
 | [Monitorowanie](monitoring.html) | Sondy stanu, metryki Prometheus i strona Stan |
+| [Śledzenie](tracing.html) | Ślad OpenTelemetry każdego zadania, dla Jaegera lub Grafana Tempo |
 | [Konserwacja](../maintenance.html) | Procesy, które AnsibleForms uruchamia sam, i czyszczenie starych zadań |

@@ -131,6 +131,7 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | **Chat-Assistent** | Der KI-Anbieter des Chat-Assistenten. Siehe [Chat-Assistent](../chat/). |
 | **MCP** | Der MCP-Server für KI-Agenten. Siehe [MCP](../mcp/). |
 | **Syslog** | Syslog-Server, die das Serverprotokoll, das Audit-Protokoll oder beides empfangen. Siehe [Syslog](../production/logs.html#syslog). |
+| **Tracing** | Die Collectors, an die der OpenTelemetry-Trace jedes Jobs gesendet wird, ab 7.13.0. Siehe [Tracing](../production/tracing.html). |
 
 ![Verbindungen > Anmeldedaten, der Tab Anmeldung von Anmeldedaten](../assets/screenshots/credentials.jpg)
 

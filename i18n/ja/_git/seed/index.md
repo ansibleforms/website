@@ -37,6 +37,7 @@ git から構築する管理者向けです。管理オブジェクトをファ�
 | `sso` | SSO プロバイダー：Entra ID、OIDC と、7.10.0 からは JWT 認証（7.8.0 より前は `oauth2` ） |
 | `repositories`     | Git リポジトリと、アプリがそれぞれから読み込むもの                                   |
 | `syslog`           | サーバーログと監査エントリを受け取る syslog サーバー（7.8.0 より前は `syslog_servers`） |
+| `tracing`          | 各ジョブの OpenTelemetry トレースを送るコレクター、7.13.0 から |
 | `notifications`    | メールサーバー、Slack、Teams、Telegram、Webhook（7.8.0 より前は `notification_channels`） |
 | `labels`           | ヘッダーのロゴの横のラベル（7.3.0 から）                                             |
 | `ldap`             | LDAP の設定                                                                       |

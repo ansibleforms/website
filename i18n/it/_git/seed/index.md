@@ -37,6 +37,7 @@ Imposta `CONFIG_SEED_PATH` su un file YAML, e AnsibleForms lo applica all'avvio.
 | `sso` | Provider SSO: Entra ID, OIDC e, dalla 7.10.0, Autenticazione JWT (`oauth2` prima della 7.8.0) |
 | `repositories`     | Repository git, e cosa l'app legge da ognuno                                      |
 | `syslog`           | I server syslog che ricevono il log del server e le voci di audit (`syslog_servers` prima della 7.8.0) |
+| `tracing`          | I collettori a cui viene inviata la traccia OpenTelemetry di ogni job, dalla 7.13.0 |
 | `notifications`    | Server mail, Slack, Teams, Telegram e webhook (`notification_channels` prima della 7.8.0) |
 | `labels`           | Le etichette accanto al logo dell'intestazione, dalla 7.3.0                        |
 | `ldap`             | La configurazione LDAP                                                            |

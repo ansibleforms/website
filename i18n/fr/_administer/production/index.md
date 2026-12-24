@@ -53,4 +53,5 @@ Chaque thème a sa propre page ; la sécurisation de l'instance est traitée dan
 | [Journaux](logs.html) | Les fichiers de journaux, syslog, le journal d'audit, et la conservation des jobs et des entrées d'audit |
 | [Mise à l'échelle](scaling.html) | Plusieurs nœuds du contrôleur avec un worker ; le runner a sa propre section, [Runner AnsibleForms](../rte/runner/) |
 | [Supervision](monitoring.html) | Les sondes de santé, les métriques Prometheus et la page Statut |
+| [Traçage](tracing.html) | Une trace OpenTelemetry de chaque job, pour Jaeger ou Grafana Tempo |
 | [Maintenance](../maintenance.html) | Les tâches qu'AnsibleForms exécute de lui-même, et le nettoyage des anciens jobs |

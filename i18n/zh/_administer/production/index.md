@@ -53,4 +53,5 @@ translated_from: 4b44bdec17de9059e148d441eaa40f8d0e7c780f
 | [日志](logs.html) | 日志文件、syslog、审计记录，以及作业和审计条目的保留 |
 | [扩展](scaling.html) | 多个控制器节点加一个 worker；运行器有单独的章节，见 [AnsibleForms 运行器](../rte/runner/) |
 | [监控](monitoring.html) | 健康探针、Prometheus 指标和状态页面 |
+| [追踪](tracing.html) | 每个作业的 OpenTelemetry 追踪，用于 Jaeger 或 Grafana Tempo |
 | [维护](../maintenance.html) | AnsibleForms 自动运行的任务，以及旧作业的清理 |

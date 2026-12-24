@@ -53,4 +53,5 @@ Jedes Thema hat eine eigene Seite; die Absicherung der Instanz wird unter [Härt
 | [Protokolle](logs.html) | Protokolldateien, Syslog, der Audit-Trail und die Aufbewahrung von Jobs und Audit-Einträgen |
 | [Skalierung](scaling.html) | Mehrere Controller-Knoten mit einem Worker; der Runner hat einen eigenen Abschnitt, [AnsibleForms-Runner](../rte/runner/) |
 | [Überwachung](monitoring.html) | Health-Probes, Prometheus-Metriken und die Seite Status |
+| [Tracing](tracing.html) | Ein OpenTelemetry-Trace jedes Jobs, für Jaeger oder Grafana Tempo |
 | [Wartung](../maintenance.html) | Die Aufgaben, die AnsibleForms von selbst ausführt, und die Bereinigung alter Jobs |

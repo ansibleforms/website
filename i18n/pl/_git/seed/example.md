@@ -370,7 +370,7 @@ Od wersji 7.8.0 każdy typ zastosowania ma swoją flagę. `use_for_forms`, `use_
 | System | `use_for_general` |
 | Wygląd | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Dostęp | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (od 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Połączenia | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (od 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Połączenia | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (od 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (od 7.13.0) |
 
 Formularze, playbooki, workflow, inwentarze i środowiska wykonawcze może przechowywać kilka repozytoriów. Każdy inny typ przechowuje co najwyżej jedno repozytorium: seed, który ustawia tę samą z tych flag na dwóch repozytoriach, jest odrzucany. To, co każdy typ trzyma w git, opisuje strona [Repozytoria git](../repositories/).
 

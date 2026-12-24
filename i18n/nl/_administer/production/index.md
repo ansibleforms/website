@@ -53,4 +53,5 @@ Elk onderwerp heeft een eigen pagina; het beveiligen van de instantie wordt beha
 | [Logs](logs.html) | Logbestanden, syslog, het audittrail, en de bewaartermijn van jobs en auditregels |
 | [Schalen](scaling.html) | Meerdere controller-nodes met een worker; de runner heeft een eigen sectie, [AnsibleForms-runner](../rte/runner/) |
 | [Monitoring](monitoring.html) | Health probes, Prometheus-metrics en de pagina Status |
+| [Tracing](tracing.html) | Een OpenTelemetry-trace van elke job, voor Jaeger of Grafana Tempo |
 | [Onderhoud](../maintenance.html) | De taken die AnsibleForms zelf uitvoert, en het opruimen van oude jobs |

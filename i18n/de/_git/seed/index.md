@@ -37,6 +37,7 @@ Setzen Sie `CONFIG_SEED_PATH` auf eine YAML-Datei, und AnsibleForms wendet sie b
 | `sso` | SSO-Anbieter: Entra ID, OIDC und, ab 7.10.0, JWT-Authentifizierung (`oauth2` vor 7.8.0) |
 | `repositories`     | Git-Repositories, und was die App aus jedem liest                                 |
 | `syslog`           | Die Syslog-Server, die das Serverprotokoll und die Audit-Einträge erhalten (`syslog_servers` vor 7.8.0) |
+| `tracing`          | Die Collectors, an die der OpenTelemetry-Trace jedes Jobs gesendet wird, ab 7.13.0 |
 | `notifications`    | Mailserver, Slack, Teams, Telegram und Webhooks (`notification_channels` vor 7.8.0) |
 | `labels`           | Die Labels neben dem Logo der Kopfzeile, ab 7.3.0                                 |
 | `ldap`             | Die LDAP-Konfiguration                                                            |

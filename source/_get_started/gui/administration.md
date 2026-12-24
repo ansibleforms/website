@@ -130,6 +130,7 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 | **Chat assistant** | The AI provider of the chat assistant. See [Chat assistant](../chat/). |
 | **MCP** | The MCP server for AI agents. See [MCP](../mcp/). |
 | **Syslog** | Syslog servers that receive the server log, the audit log, or both. See [Syslog](../production/logs.html#syslog). |
+| **Tracing** | The collectors each job's OpenTelemetry trace is sent to, from 7.13.0. See [Tracing](../production/tracing.html). |
 
 ![Connections > Credentials, a credential's Login tab](../assets/screenshots/credentials.jpg)
 

@@ -43,10 +43,11 @@ O tipo diz para que serve uma credencial. Decide que campos a caixa de diálogo 
 | HashiCorp Vault | O token e o endereço com que um cofre Vault inicia sessão | Um cofre de segredos [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
 | Registo de contentores | Um utilizador e a sua palavra-passe ou token, sem endereço: o registo guarda-o. A partir da 7.9.0 | Um [registo](../registries.html), para onde um builder envia os ambientes de execução e de onde um runner os obtém |
 | Chave de assinatura | Uma chave privada cosign e a sua palavra-passe. A partir da 7.9.0 | O `sign` de um ambiente de execução, com que um [builder](../rte/builder.html) assina a sua imagem |
+| Coletor de rastreios | O token que um coletor de rastreios pede e o cabeçalho que o leva. A partir da 7.13.0 | Um coletor, consulte [Rastreio](../production/tracing.html) |
 
 Uma credencial de base de dados pode ser do tipo MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB. A partir da 7.5.0 é escolhida por uma base de dados de [Ligações > Bases de dados](../databases.html), e a atualização para a 7.5.0 cria uma base de dados para cada uma, com o mesmo nome.
 
-Na API e no [config seed](../seed/), os tipos são `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e a partir da 7.9.0 `registry` e `signing_key`. A atualização a partir da 6 dá a todas as credenciais o tipo `userpass`, ou `database` para uma de base de dados: um formulário usa-a como na 6. Altere-o para SSH num acesso com que se liga o playbook de um nó de workflow, ou para API numa API REST.
+Na API e no [config seed](../seed/), os tipos são `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e a partir da 7.9.0 `registry` e `signing_key`, e a partir da 7.13.0 `tracing`. A atualização a partir da 6 dá a todas as credenciais o tipo `userpass`, ou `database` para uma de base de dados: um formulário usa-a como na 6. Altere-o para SSH num acesso com que se liga o playbook de um nó de workflow, ou para API numa API REST.
 
 ---
 

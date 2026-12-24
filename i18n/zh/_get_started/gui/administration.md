@@ -131,6 +131,7 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 | **聊天助手** | 聊天助手的 AI 提供商。参见 [聊天助手](../chat/)。 |
 | **MCP** | 供 AI 代理使用的 MCP 服务器。参见 [MCP](../mcp/)。 |
 | **Syslog** | 接收服务器日志、审计日志或两者的 syslog 服务器。参见 [Syslog](../production/logs.html#syslog)。 |
+| **追踪** | 接收每个作业 OpenTelemetry 追踪的收集器，自 7.13.0 起。参见 [追踪](../production/tracing.html)。 |
 
 ![连接 > 凭据，凭据的登录选项卡](../assets/screenshots/credentials.jpg)
 

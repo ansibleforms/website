@@ -43,10 +43,11 @@ El tipus indica per a què serveix una credencial. Decideix quins camps demana e
 | HashiCorp Vault | El token i l'adreça amb què accedeix un magatzem Vault | Un magatzem de secrets [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
 | Registre de contenidors | Un usuari i la seva contrasenya o token, sense adreça: la té el registre. Des de la 7.9.0 | Un [registre](../registries.html), al qual un builder puja els entorns d'execució i del qual un runner els baixa |
 | Clau de signatura | Una clau privada cosign i la seva contrasenya. Des de la 7.9.0 | El `sign` d'un entorn d'execució, amb el qual un [builder](../rte/builder.html) signa la seva imatge |
+| Col·lector de traces | El token que demana un col·lector de traces i la capçalera que el porta. Des de la 7.13.0 | Un col·lector de [Traces](../production/tracing.html) |
 
 Una credencial de base de dades pot ser de tipus MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Des de la 7.5.0 la tria una base de dades de [Connexions > Bases de dades](../databases.html), i l'actualització a la 7.5.0 en crea una per a cadascuna, amb el mateix nom.
 
-A l'API i al [config seed](../seed/), els tipus són `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, i des de la 7.9.0 `registry` i `signing_key`. L'actualització des de la 6 dona a cada credencial el tipus `userpass`, o `database` a una de base de dades: un formulari la utilitza com a la 6. Canvia-la a SSH per a un accés amb què es connecta el playbook d'un node de workflow, o a API per a una API REST.
+A l'API i al [config seed](../seed/), els tipus són `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, i des de la 7.9.0 `registry` i `signing_key`, i des de la 7.13.0 `tracing`. L'actualització des de la 6 dona a cada credencial el tipus `userpass`, o `database` a una de base de dades: un formulari la utilitza com a la 6. Canvia-la a SSH per a un accés amb què es connecta el playbook d'un node de workflow, o a API per a una API REST.
 
 ---
 

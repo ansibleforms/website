@@ -19,11 +19,11 @@ translated_from: 9937bdb07702e18d8dddf44f10e11ead3c75d268
 | ステップ | フィールド |
 |---|---|
 | 認証情報 | 名前（必須）と説明。 |
-| 種類 | 20 種類のいずれか。下記を参照。 |
+| 種類 | 21 種類のいずれか。下記を参照。 |
 | 保存先 | ユーザーとパスワードの保存場所：**データベース**（AnsibleForms のデータベースで暗号化）または **シークレットストア**。 **シークレットストア** では、 **キーを指す** はすでにストアにあるシークレットを読み取り、 **キーに書き込む** は **ログイン** ステップで入力したユーザーとパスワードを **保存** 時にストアへ書き込みます。次にストアを選び **参照** を入力します。例はストアに合わせて HashiCorp Vault のパスか CyberArk のアカウントになります。シークレットストアのログインに使う CyberArk と HashiCorp Vault には使えません。 |
 | ログイン | その種類が何を使ってどこにログインするか。下記を参照。 |
 
-**種類** ステップには、種類が名前で表示されます。AAP、AnsibleForms、API、Ascender、AWX、コンテナーレジストリ、CyberArk、データベース、Git、HashiCorp Vault、Jenkins、LDAP、Microsoft Entra ID、Open ID、Rundeck、Semaphore、署名鍵、SMTP、SSH、ユーザーとパスワードです（ [認証情報の種類](types.html) を参照）。
+**種類** ステップには、種類が名前で表示されます。AAP、AnsibleForms、API、Ascender、AWX、コンテナーレジストリ、CyberArk、データベース、Git、HashiCorp Vault、Jenkins、LDAP、Microsoft Entra ID、Open ID、Rundeck、Semaphore、署名鍵、SMTP、SSH、トレースコレクター、ユーザーとパスワードです（ [認証情報の種類](types.html) を参照）。
 
 **ログイン** ステップには、アドレスを含め、その種類のすべてのフィールドがあります。接続用の別のステップはありません。7.6.0 からは、一部の種類でまずサインイン方法を尋ね、それに必要なものだけを表示します（ [認証情報のサインイン方法](types.html#how-a-credential-signs-in) を参照）。
 

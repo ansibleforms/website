@@ -43,10 +43,11 @@ Typ mówi, do czego służy poświadczenie. Decyduje, o które pola pyta okno i 
 | HashiCorp Vault | Token i adres, którymi loguje się magazyn Vault | Magazyn sekretów [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
 | Rejestr kontenerów | Użytkownik i jego hasło lub token, bez adresu: ten ma rejestr. Od 7.9.0 | [Rejestr](../registries.html), do którego builder wypycha środowiska wykonawcze, a runner je z niego pobiera |
 | Klucz podpisu | Prywatny klucz cosign i jego hasło. Od 7.9.0 | `sign` środowiska wykonawczego, którym [builder](../rte/builder.html) podpisuje swój obraz |
+| Kolektor śladów | Token, którego wymaga kolektor śladów, i nagłówek, który go przenosi. Od 7.13.0 | Kolektor, zobacz [Śledzenie](../production/tracing.html) |
 
 Poświadczenie bazy danych może być typu MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB. Od wersji 7.5.0 wybiera je baza danych z [Połączenia > Bazy danych](../databases.html), a aktualizacja do 7.5.0 tworzy jedną bazę danych dla każdego z nich, o tej samej nazwie.
 
-W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0 `registry` i `signing_key`. Aktualizacja z wersji 6 nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Zmień go na SSH dla logowania, którym łączy się playbook węzła workflow, albo na API dla API REST.
+W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0 `registry` i `signing_key`, a od 7.13.0 `tracing`. Aktualizacja z wersji 6 nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Zmień go na SSH dla logowania, którym łączy się playbook węzła workflow, albo na API dla API REST.
 
 ---
 

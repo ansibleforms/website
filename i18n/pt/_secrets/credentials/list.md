@@ -19,11 +19,11 @@ A página em **Ligações > Credenciais** lista todas as credenciais com o seu *
 | Passo | Campos |
 |---|---|
 | Credencial | Nome (obrigatório) e descrição. |
-| Tipo | Um de 20 tipos, ver abaixo. |
+| Tipo | Um de 21 tipos, ver abaixo. |
 | Armazenamento | Onde o utilizador e a palavra-passe são guardados: **Base de dados** (cifrados na base de dados do AnsibleForms) ou **Cofre de segredos**. Em **Cofre de segredos**, **Apontar para uma chave** lê um segredo que já está no cofre, e **Escrever numa chave** escreve no cofre, ao **Guardar**, o utilizador e a palavra-passe escritos no passo **Acesso**. Depois escolha o cofre e preencha a **Referência**; o seu exemplo segue o cofre: um caminho do HashiCorp Vault ou uma conta do CyberArk. Não para CyberArk nem HashiCorp Vault, com os quais um cofre de segredos inicia sessão. |
 | Acesso | Com que e onde o tipo inicia sessão, ver abaixo. |
 
-O passo **Tipo** lista os tipos pelo nome: AAP, AnsibleForms, API, Ascender, AWX, Registo de contentores, CyberArk, Base de dados, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Chave de assinatura, SMTP, SSH, e Utilizador e palavra-passe (consulte [Tipos de credencial](types.html)).
+O passo **Tipo** lista os tipos pelo nome: AAP, AnsibleForms, API, Ascender, AWX, Registo de contentores, CyberArk, Base de dados, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Chave de assinatura, SMTP, SSH, Coletor de rastreios, e Utilizador e palavra-passe (consulte [Tipos de credencial](types.html)).
 
 O passo **Acesso** contém todos os campos do tipo, incluindo o endereço; não há um passo de ligação separado. A partir da 7.6.0, alguns tipos perguntam primeiro como iniciam sessão, e mostram só o que isso precisa (consulte [Como uma credencial inicia sessão](types.html#how-a-credential-signs-in)):
 

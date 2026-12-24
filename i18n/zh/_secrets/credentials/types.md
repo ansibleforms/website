@@ -43,10 +43,11 @@ translated_from: b577315ef0a1c52f24fa87013c066bde04179d59
 | HashiCorp Vault | Vault 密钥库登录所用的令牌和地址 | [HashiCorp Vault](../secret-stores/hashicorp-vault.html) 密钥库 |
 | 容器镜像仓库 | 用户及其密码或令牌，没有地址：地址由镜像仓库保存。自 7.9.0 起 | [镜像仓库](../registries.html)，构建器把执行环境推送到它，运行器从它拉取 |
 | 签名密钥 | cosign 私钥及其密码。自 7.9.0 起 | 执行环境的 `sign`，构建器用它对其镜像签名，参见[构建器](../rte/builder.html) |
+| 追踪收集器 | 追踪收集器所需的令牌，以及携带它的标头。自 7.13.0 起 | 收集器，参见 [追踪](../production/tracing.html) |
 
 数据库凭据的类型可以是 MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB。从 7.5.0 起，它由 [连接 > 数据库](../databases.html) 中的数据库选择，升级到 7.5.0 时会为每个这样的凭据创建一个同名的数据库。
 
-在 API 和 [配置种子](../seed/) 中，类型为 `userpass`、`ssh`、`git`、`api`、`database`、`cyberark`、`smtp`、 `ldap`、`entraid`、`oidc`、`rte`（AnsibleForms）、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault`，以及自 7.9.0 起的 `registry` 和 `signing_key`。从 6 升级时，每个凭据都会获得类型 `userpass`，数据库凭据则为 `database`：表单会像在 6 中一样使用它。对于工作流节点的 playbook 用于连接的登录，请将其改为 SSH；对于 REST API，请改为 API。
+在 API 和 [配置种子](../seed/) 中，类型为 `userpass`、`ssh`、`git`、`api`、`database`、`cyberark`、`smtp`、 `ldap`、`entraid`、`oidc`、`rte`（AnsibleForms）、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault`，以及自 7.9.0 起的 `registry` 和 `signing_key`，以及自 7.13.0 起的 `tracing`。从 6 升级时，每个凭据都会获得类型 `userpass`，数据库凭据则为 `database`：表单会像在 6 中一样使用它。对于工作流节点的 playbook 用于连接的登录，请将其改为 SSH；对于 REST API，请改为 API。
 
 ---
 

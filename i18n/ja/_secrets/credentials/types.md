@@ -43,10 +43,11 @@ translated_from: b577315ef0a1c52f24fa87013c066bde04179d59
 | HashiCorp Vault | Vault ストアがログインに使うトークンとアドレス | [HashiCorp Vault](../secret-stores/hashicorp-vault.html) シークレットストア |
 | コンテナーレジストリ | ユーザーと、そのパスワードまたはトークン。アドレスは含みません（レジストリが持ちます）。7.9.0 から | [レジストリ](../registries.html) 。ビルダーが実行環境をそこへプッシュし、ランナーがそこから取得します |
 | 署名鍵 | cosign の秘密鍵とそのパスワード。7.9.0 から | 実行環境の `sign` 。 [ビルダー](../rte/builder.html) がこれでイメージに署名します |
+| トレースコレクター | トレースコレクターが求めるトークンと、それを送るヘッダー。7.13.0 から | コレクター。参照: [トレース](../production/tracing.html) |
 
 データベースの認証情報の種類には、MySQL、MSSQL、PostgreSQL、Oracle、MongoDB があります。7.5.0 からは [接続 > データベース](../databases.html) のデータベースがそれを選び、7.5.0 へのアップグレードでは、それぞれに同じ名前のデータベースが一つ作られます。
 
-API と [構成シード](../seed/) では、種類は `userpass` 、 `ssh` 、 `git` 、 `api` 、 `database` 、 `cyberark` 、 `smtp` 、 `ldap` 、 `entraid` 、 `oidc` 、 `rte` （AnsibleForms）、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `vault` 、そして 7.9.0 からは `registry` と `signing_key` です。バージョン 6 からのアップグレードでは、すべての認証情報に種類 `userpass` 、データベースのものには `database` が付与されます。フォームでは 6 と同じように使われます。ワークフローノードのプレイブックが接続に使うログインは SSH に、REST API 用のものは API に変更してください。
+API と [構成シード](../seed/) では、種類は `userpass` 、 `ssh` 、 `git` 、 `api` 、 `database` 、 `cyberark` 、 `smtp` 、 `ldap` 、 `entraid` 、 `oidc` 、 `rte` （AnsibleForms）、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `vault` 、そして 7.9.0 からは `registry` と `signing_key`、7.13.0 からは `tracing` です。バージョン 6 からのアップグレードでは、すべての認証情報に種類 `userpass` 、データベースのものには `database` が付与されます。フォームでは 6 と同じように使われます。ワークフローノードのプレイブックが接続に使うログインは SSH に、REST API 用のものは API に変更してください。
 
 ---
 

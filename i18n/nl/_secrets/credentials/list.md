@@ -19,11 +19,11 @@ De pagina onder **Verbindingen > Referenties** toont elke referentie met haar **
 | Stap | Velden |
 |---|---|
 | Referentie | Naam (verplicht) en beschrijving. |
-| Type | Een van 20 typen, zie hieronder. |
+| Type | Een van 21 typen, zie hieronder. |
 | Opslag | Waar gebruiker en wachtwoord worden bewaard: **Database** (versleuteld in de AnsibleForms-database) of **Geheimenkluis**. Onder **Geheimenkluis** leest **Verwijzen naar een sleutel** een geheim dat al in de kluis staat, en **Schrijven naar een sleutel** schrijft de in de stap **Aanmelding** getypte gebruiker en wachtwoord bij **Opslaan** naar de kluis. Kies dan de kluis en vul de **Referentie** in; het voorbeeld volgt de kluis: een HashiCorp Vault-pad of een CyberArk-account. Niet voor CyberArk en HashiCorp Vault, waarmee een geheimenkluis zich aanmeldt. |
 | Aanmelding | Waarmee en waar het type zich aanmeldt, zie hieronder. |
 
-De stap **Type** toont de typen op naam: AAP, AnsibleForms, API, Ascender, AWX, Container-registry, CyberArk, Database, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Ondertekeningssleutel, SMTP, SSH, en Gebruiker en wachtwoord (zie [Typen referenties](types.html)).
+De stap **Type** toont de typen op naam: AAP, AnsibleForms, API, Ascender, AWX, Container-registry, CyberArk, Database, Git, HashiCorp Vault, Jenkins, LDAP, Microsoft Entra ID, Open ID, Rundeck, Semaphore, Ondertekeningssleutel, SMTP, SSH, Trace-collector, en Gebruiker en wachtwoord (zie [Typen referenties](types.html)).
 
 De stap **Aanmelding** bevat elk veld van het type, het adres inbegrepen; er is geen aparte verbindingsstap. Vanaf 7.6.0 vragen sommige typen eerst hoe ze zich aanmelden, en tonen dan alleen wat dat nodig heeft (zie [Hoe een referentie zich aanmeldt](types.html#how-a-credential-signs-in)):
 

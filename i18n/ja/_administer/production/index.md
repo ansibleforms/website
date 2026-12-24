@@ -53,4 +53,5 @@ translated_from: 4b44bdec17de9059e148d441eaa40f8d0e7c780f
 | [ログ](logs.html) | ログファイル、syslog、監査証跡、ジョブと監査エントリの保持期間 |
 | [スケーリング](scaling.html) | ワーカーを伴う複数のコントローラーノード。ランナーには専用のセクション [AnsibleForms ランナー](../rte/runner/) があります |
 | [監視](monitoring.html) | ヘルスプローブ、Prometheus メトリクス、ステータスページ |
+| [トレース](tracing.html) | 各ジョブの OpenTelemetry トレース。Jaeger や Grafana Tempo 向け |
 | [メンテナンス](../maintenance.html) | AnsibleForms が自動で実行する処理と、古いジョブのクリーンアップ |
