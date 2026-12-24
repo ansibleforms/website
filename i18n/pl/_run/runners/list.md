@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: ac8272b2322256d48af65d11c34e8dba3fb3062e
+translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
 ---
 
 # Dodawanie runnera

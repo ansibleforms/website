@@ -3,7 +3,7 @@ layout: default
 title: "Notificacions"
 parent: "El teu perfil"
 nav_order: 3
-translated_from: 0c0a78f481f285877b81ca554bc2f7f54db22cd4
+translated_from: 533df0ecd868c3e1420048b360d755e080281c56
 ---
 
 # Notificacions

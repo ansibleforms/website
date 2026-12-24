@@ -3,7 +3,7 @@ layout: default
 title: "認証情報ページ"
 parent: "認証情報"
 nav_order: 2
-translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
+translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 ---
 
 # 認証情報ページ

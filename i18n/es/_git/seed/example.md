@@ -3,7 +3,7 @@ layout: default
 title: "Ejemplo"
 parent: "Semilla de configuración"
 nav_order: 1
-translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
+translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
 ---
 
 # Ejemplo

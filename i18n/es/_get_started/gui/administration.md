@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8e48cbdfd99737efce6489df13935121190c646a
+translated_from: 263d14a83b0008d610840048514439361942a046
 ---
 
 # Administración

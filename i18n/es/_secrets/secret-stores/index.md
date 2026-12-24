@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 3e88afc52252131b75521b0e2920b7b87ad690ac
+translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 ---
 
 # Almacenes de secretos

@@ -2,7 +2,7 @@
 layout: default
 title: "Registro del servidor"
 nav_order: 7
-translated_from: 476f998ba40b882d52e030a48d17f11b0140f871
+translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
 ---
 
 # Registro del servidor

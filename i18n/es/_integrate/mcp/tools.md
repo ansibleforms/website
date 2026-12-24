@@ -3,7 +3,7 @@ layout: default
 title: "Herramientas"
 parent: "Servidor MCP"
 nav_order: 2
-translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
+translated_from: 59b89ee86e8600d66e8b6d9433741ed9199b3848
 ---
 
 # Herramientas

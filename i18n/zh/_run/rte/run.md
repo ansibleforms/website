@@ -3,7 +3,7 @@ layout: default
 title: "Node 运行器"
 parent: "AnsibleForms 运行器"
 nav_order: 7
-translated_from: 2d6921c82ebbd85f1efb31db7928d5889c34b312
+translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
 ---
 
 # Node 运行器

@@ -3,7 +3,7 @@ layout: default
 title: "Edytowanie ról w aplikacji"
 parent: "Role"
 nav_order: 5
-translated_from: ea5195e8d27a358197018b067109d82e927fea72
+translated_from: 170073701a8428dd15a2deed7ea583d7c32f66e6
 ---
 
 # Edytowanie ról w aplikacji

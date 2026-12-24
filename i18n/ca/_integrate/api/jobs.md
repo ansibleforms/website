@@ -3,7 +3,7 @@ layout: default
 title: "Tasques"
 parent: "API REST"
 nav_order: 2
-translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
+translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
 ---
 
 # Tasques

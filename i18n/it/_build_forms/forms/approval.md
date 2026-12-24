@@ -3,7 +3,7 @@ layout: default
 title: "Punti di approvazione"
 parent: "File dei moduli"
 nav_order: 6
-translated_from: d7a792580c210a6a4102cd2ec5997659e7074534
+translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
 ---
 
 # Punti di approvazione

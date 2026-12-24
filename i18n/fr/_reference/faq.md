@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 8b17908a0af5e3d0f14b3a512f40314bca37a58b
+translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
 ---
 
 # Questions fréquentes

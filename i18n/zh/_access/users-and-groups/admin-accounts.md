@@ -3,7 +3,7 @@ layout: default
 title: "授予管理员权限的账户"
 parent: "用户和组"
 nav_order: 5
-translated_from: 039d1fab585d306325f61d6f7fa1457f82a0a9a4
+translated_from: 112c99301725f30e1c9ae69c22dbe81fb4a3b0e9
 ---
 
 # 授予管理员权限的账户

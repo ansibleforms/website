@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
+translated_from: 08830b4de8adaa2747f09df64ff02f7ac231a191
 ---
 
 # Formularios y trabajos

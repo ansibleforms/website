@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: f5259bdaecfbd2e440b8cfa9f6cfb289a17992ea
+translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
 ---
 
 # Tasques

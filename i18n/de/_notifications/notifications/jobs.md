@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 4a30e9bb363242fe7ea8320491fbdfd82c1a6918
+translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
 ---
 
 # Job-Benachrichtigungen

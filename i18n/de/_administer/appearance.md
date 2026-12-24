@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 311a1e1bf98078954143999c63ebb4e320f704d1
+translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 ---
 
 # Erscheinungsbild

@@ -3,7 +3,7 @@ layout: default
 title: "La page d'un identifiant"
 parent: "Identifiants"
 nav_order: 3
-translated_from: bb8842a910ec91e2d7bf628e0f87b78da819a09a
+translated_from: 15ff3e45003e1bf40dd04340828f35dc04a62527
 ---
 
 # La page d'un identifiant

@@ -5,7 +5,7 @@ parent: "Fichiers de formulaire"
 nav_order: 2
 redirect_from:
   - /config/categories.html
-translated_from: ab00cb8b8f20b8a31cd130d0f799cac6ac4ffbb7
+translated_from: 1ea44155dfbcdd77140eee2d306637d7d176af53
 ---
 
 # Catégories

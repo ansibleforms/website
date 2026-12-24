@@ -3,7 +3,7 @@ layout: default
 title: "List"
 parent: "Camps"
 nav_order: 9
-translated_from: 04a5e5742789ef19f0948926dd56b96ebc60f786
+translated_from: ba2ee63cc065dd248522d43df4bad13bd3a02eaa
 ---
 
 # Camp List

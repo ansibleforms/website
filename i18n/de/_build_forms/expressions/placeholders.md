@@ -3,7 +3,7 @@ layout: default
 title: "Platzhalter"
 parent: "Ausdrücke"
 nav_order: 1
-translated_from: e06fd90e46d7092d43603f0060401df4d87a0a02
+translated_from: aa265320dc2490f7185948581aa9176e6559de8c
 ---
 
 # Platzhalter

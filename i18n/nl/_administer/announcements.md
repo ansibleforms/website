@@ -7,7 +7,7 @@ redirect_from:
   - /announcements/list.html
   - /announcements/adding-one.html
 permalink: /announcements.html
-translated_from: 733d2819d52ad170352850b845826cf1c451ef28
+translated_from: 8bfb4768c120cf007b3a09deeb002b32f51fa2cf
 ---
 
 # Aankondigingen

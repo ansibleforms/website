@@ -3,7 +3,7 @@ layout: default
 title: "Elk type, met een voorbeeld"
 parent: "Configuratie in git"
 nav_order: 1
-translated_from: 1177d284a13b6c488a3178030b5a3ffcf9d194ae
+translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
 ---
 
 # Elk type, met een voorbeeld

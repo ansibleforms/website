@@ -3,7 +3,7 @@ layout: default
 title: "运行器的设置"
 parent: "连接运行器"
 nav_order: 3
-translated_from: b74585c0ec8da756791bf6741b16c4be0f06416d
+translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 ---
 
 # 运行器的设置

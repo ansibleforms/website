@@ -3,7 +3,7 @@ layout: default
 title: "Account locali"
 parent: "Accesso"
 nav_order: 1
-translated_from: 35a1cc6b752487bf497f91374da451f77a5acf0e
+translated_from: ee653cded66aa089dfddabd5523de9b8cace4bb4
 ---
 
 # Account locali

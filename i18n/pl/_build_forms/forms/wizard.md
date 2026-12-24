@@ -3,7 +3,7 @@ layout: default
 title: "Kreator"
 parent: "Pliki formularzy"
 nav_order: 4
-translated_from: 05d0c228b1b7b388a26ae71655c0fedb0e59e382
+translated_from: d51975394b5cf2e375ba5054d091b6a9fa7fc98f
 ---
 
 # Kreator

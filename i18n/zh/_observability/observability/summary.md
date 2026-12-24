@@ -2,7 +2,7 @@
 layout: default
 title: "摘要"
 nav_order: 2
-translated_from: ea2b80f0d8caded6fb55c3ad712aa66a3fbde961
+translated_from: cf57ed44d8b43264c2ae84fe82597df53a21ef73
 ---
 
 # 摘要

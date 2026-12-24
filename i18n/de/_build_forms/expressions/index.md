@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 67eab21fe9ef769d7631d42fd48719155976e1f6
+translated_from: fe5a35521985cf7f74a7a30949e4fceea97e8487
 ---
 
 # Ausdrücke

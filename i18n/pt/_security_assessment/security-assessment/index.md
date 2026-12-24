@@ -5,7 +5,7 @@ nav_order: 1
 permalink: /security-assessment/
 redirect_from:
   - /security/
-translated_from: 774a3b94cf9aa1d36e8ca2515ecbf85aafbc2699
+translated_from: c4ed422927867bd75bfba5813a6ef21e4008845c
 ---
 
 # Avaliação de segurança

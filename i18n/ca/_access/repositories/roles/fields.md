@@ -3,7 +3,7 @@ layout: default
 title: "Camps d'un rol"
 parent: "Rols"
 nav_order: 3
-translated_from: 82c0140d333e5426a2644fe15d6fb04abe87c11a
+translated_from: 62bc4bd4c867ab38c3896cfb6f93887bc5e82293
 ---
 
 # Camps d'un rol

@@ -3,7 +3,7 @@ layout: default
 title: "Permissões"
 parent: "O seu perfil"
 nav_order: 4
-translated_from: 9ed2f29b8c402e95e84944d94f95ced2a96dd901
+translated_from: 43a2af74567fa6ea4e6264f446df778266e8ae10
 ---
 
 # Permissões

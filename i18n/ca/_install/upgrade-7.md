@@ -3,7 +3,7 @@ layout: default
 title: "Actualitzar a la v7"
 parent: "Actualització"
 nav_order: 1
-translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
+translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
 ---
 
 # Actualitzar a la v7

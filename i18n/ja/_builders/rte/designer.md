@@ -3,7 +3,7 @@ layout: default
 title: "デザイナーで"
 parent: "実行環境"
 nav_order: 2
-translated_from: 93e399aefa33edc46ef10f9aecff933c6eaf03e8
+translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 ---
 
 # デザイナーの実行環境

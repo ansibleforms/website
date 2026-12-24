@@ -5,7 +5,7 @@ parent: "Pliki formularzy"
 nav_order: 3
 redirect_from:
   - /config/constants.html
-translated_from: 555d7384632ae126f9b65af03feadf590834a207
+translated_from: 8fd8db19654800dd11e73ed66ca364f927b2d479
 ---
 
 # Stałe

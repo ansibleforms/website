@@ -2,7 +2,7 @@
 layout: default
 title: "Mesures de seguretat"
 nav_order: 3
-translated_from: 1e4b56874d8cc5acdec75808fa3c7ac5754de9b3
+translated_from: 2c56c99793b821f4d262f1030ac392d6909437df
 ---
 
 # Mesures de seguretat

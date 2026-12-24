@@ -3,7 +3,7 @@ layout: default
 title: "每个作业的镜像"
 parent: "执行环境"
 nav_order: 4
-translated_from: eb82013a9cef514466d9237fe5a26cd83974f6c0
+translated_from: 02c60d7317cd54ed549831cb9646320aefd0e195
 ---
 
 # 每个作业的镜像

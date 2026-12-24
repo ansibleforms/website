@@ -3,7 +3,7 @@ layout: default
 title: "Ein Repository hinzufügen"
 parent: "Git-Repositories"
 nav_order: 1
-translated_from: 17ec06903b7e6a7ccf99d031ad2d5d97bd7cf639
+translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
 ---
 
 # Ein Repository hinzufügen

@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: c81a20076fc66d9bde4770186784282ccb1ba70b
+translated_from: 5f9e2b8dd0243955e6370eb148ef759aaa1c8e99
 ---
 
 # Concepteur

@@ -3,7 +3,7 @@ layout: default
 title: "Respuestas y errores"
 parent: "API REST"
 nav_order: 3
-translated_from: f3519ad18de3c24d5028e096d6d57259d27da48d
+translated_from: c1edd7d2d8ce7a9cb48d6d3a88afbf95f07fbcd6
 ---
 
 # Respuestas y errores

@@ -3,7 +3,7 @@ layout: default
 title: "Palavras-passe"
 parent: "Validação no lançamento"
 nav_order: 5
-translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
+translated_from: 4cd3ef37c226aa4027fc81021ea1dce3bd9be947
 ---
 
 # Palavras-passe

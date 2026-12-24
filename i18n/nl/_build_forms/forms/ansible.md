@@ -3,7 +3,7 @@ layout: default
 title: "Ansible"
 parent: "Formuliertypen"
 nav_order: 1
-translated_from: b79b9944914eaac3903431733d280ce2e5fb8d21
+translated_from: b6731c91fbc44c6fe969016b805507dd0734294a
 ---
 
 # Ansible-formulieren

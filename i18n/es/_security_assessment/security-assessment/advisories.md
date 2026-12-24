@@ -2,7 +2,7 @@
 layout: default
 title: "Avisos de seguridad"
 nav_order: 6
-translated_from: f1ca71bef992d3b17539553a6329bef10efc870a
+translated_from: 5511b9dc7a2fa09af29eb40ed5f0b72330dad7d4
 ---
 
 # Avisos de seguridad

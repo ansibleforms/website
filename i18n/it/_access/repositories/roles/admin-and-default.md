@@ -3,7 +3,7 @@ layout: default
 title: "I ruoli admin e default"
 parent: "Ruoli"
 nav_order: 2
-translated_from: c9733aa5cdd64305272f60730d82841c6891ce53
+translated_from: 4883dd859e8747ec73cb9744254e9de5de555c0a
 ---
 
 # I ruoli admin e default

@@ -3,7 +3,7 @@ layout: default
 title: "Sekret szyfrowania"
 parent: "Klucze szyfrowania"
 nav_order: 1
-translated_from: 7b50556f4e7e5fe2339245933369396d4add8247
+translated_from: 98557f4c081f8acaa6321aed4fbfc051df9f45b6
 ---
 
 # Sekret szyfrowania

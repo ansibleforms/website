@@ -3,7 +3,7 @@ layout: default
 title: "Autenticación"
 parent: "Repositorios git"
 nav_order: 2
-translated_from: dc489d9d59632ab3402edd7ad34bd03e3d6f4c3e
+translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
 ---
 
 # Autenticación

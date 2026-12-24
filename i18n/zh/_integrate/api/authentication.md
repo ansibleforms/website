@@ -3,7 +3,7 @@ layout: default
 title: "身份验证"
 parent: "REST API"
 nav_order: 1
-translated_from: e2470937be938f0ec0eedc94770ebe34bfd993c7
+translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
 ---
 
 # 身份验证

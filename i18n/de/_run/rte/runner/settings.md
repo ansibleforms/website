@@ -3,7 +3,7 @@ layout: default
 title: "Einstellungen"
 parent: "AnsibleForms-Runner"
 nav_order: 2
-translated_from: 26245991cbe25bcec25ba7523e124366bb229f57
+translated_from: 87210c374add844c2550d3474bb1d9a0bda82437
 ---
 
 # Die Einstellungen des Runners

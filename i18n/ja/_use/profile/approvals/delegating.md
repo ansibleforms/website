@@ -3,7 +3,7 @@ layout: default
 title: "承認を委任する"
 parent: "承認"
 nav_order: 2
-translated_from: 167ffb453463f024205ddb945cf7cce6af2c0a27
+translated_from: d0d7990c4217b9e8c59d9414565dba717b41ff6a
 ---
 
 # 承認を委任する

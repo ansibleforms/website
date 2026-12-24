@@ -2,7 +2,7 @@
 layout: default
 title: "Hoe het werkt"
 nav_order: 2
-translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
+translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
 ---
 
 # Hoe het werkt

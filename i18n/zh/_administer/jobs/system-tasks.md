@@ -3,7 +3,7 @@ layout: default
 title: "系统任务"
 parent: "维护"
 nav_order: 1
-translated_from: 199e9a424d3c2e36a8b791569f760827389b178b
+translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
 ---
 
 # 系统任务

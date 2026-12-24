@@ -4,7 +4,7 @@ title: "Renforcement"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
+translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
 ---
 
 # Renforcement

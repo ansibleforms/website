@@ -3,7 +3,7 @@ layout: default
 title: "Gerir delegações"
 parent: "Aprovações"
 nav_order: 3
-translated_from: b6a61579849e54a912aabcead639f8cedcee1329
+translated_from: 0e7e776d5522db6be72a855a9b4ad8e997202376
 ---
 
 # Gerir delegações

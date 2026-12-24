@@ -3,7 +3,7 @@ layout: default
 title: "Configuració"
 parent: "Builder d'AnsibleForms"
 nav_order: 5
-translated_from: 48742da6fd1ff62030af7363fa4c8a296e0b99aa
+translated_from: 892ba19db2e160deaaf7f0c6f017df9a380b299a
 ---
 
 # Configuració

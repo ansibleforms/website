@@ -3,7 +3,7 @@ layout: default
 title: "Salvare e caricare"
 parent: "Job salvati"
 nav_order: 1
-translated_from: 58c5817381de39fe62259b9f2d44f098e41dc0fc
+translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
 ---
 
 # Salvare e caricare

@@ -3,7 +3,7 @@ layout: default
 title: "機能"
 parent: "環境変数"
 nav_order: 4
-translated_from: 1a5f621c057550df8e1647ae7eda30b40748d0e1
+translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
 ---
 
 # 機能

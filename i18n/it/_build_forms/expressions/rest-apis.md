@@ -3,7 +3,7 @@ layout: default
 title: "API REST"
 parent: "Espressioni"
 nav_order: 4
-translated_from: b1213e6c44aec9e149cb72cc076f6ca3e557a7a3
+translated_from: 49e20e0cc753cc364dff8dcd825c5c875c1ab64e
 ---
 
 # API REST

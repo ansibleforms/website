@@ -3,7 +3,7 @@ layout: default
 title: "托管对象"
 parent: "配置种子"
 nav_order: 2
-translated_from: 4ec98836d17890e89e0789396cec39f1dde72fa9
+translated_from: cbfec8052365e505a048ee06aca639de3637548e
 ---
 
 # 托管对象

@@ -3,7 +3,7 @@ layout: default
 title: "jq 查询"
 parent: "表达式"
 nav_order: 7
-translated_from: d10fb959ea0428b98544ec1074ecbaf377bb2e19
+translated_from: 593475949e2149e9437ec5e2778a69a6693835d0
 ---
 
 # jq 查询

@@ -2,7 +2,7 @@
 layout: default
 title: "Rastreio"
 nav_order: 9
-translated_from: 0f7710090579ac30f3e9ebbeca41d4597e2eaa8d
+translated_from: c18c941ce6be724fe7e2bc07d9f7f0f259c0ceb0
 ---
 
 # Rastreio

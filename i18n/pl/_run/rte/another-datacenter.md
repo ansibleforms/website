@@ -3,7 +3,7 @@ layout: default
 title: "Inne centrum danych"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 480e7bf185f0f13d848a91dad4e53dc08c3c3af0
+translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
 ---
 
 # Runner w innym centrum danych

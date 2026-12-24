@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Runner AnsibleForms"
 nav_order: 4
-translated_from: 3297128585176583c8de3cdf04a2303885b0417e
+translated_from: eed6de61a717994d9a5df52611a8c2d63deb5537
 ---
 
 # Le runner sur Kubernetes

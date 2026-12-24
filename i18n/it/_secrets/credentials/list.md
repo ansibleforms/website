@@ -3,7 +3,7 @@ layout: default
 title: "La pagina delle credenziali"
 parent: "Credenziali"
 nav_order: 2
-translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
+translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 ---
 
 # La pagina delle credenziali

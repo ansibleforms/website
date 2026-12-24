@@ -2,7 +2,7 @@
 layout: default
 title: "Zasoby"
 nav_order: 4
-translated_from: ad74fca748b99897dac1115aa617bda76a16b406
+translated_from: e789236997fd4e8fbc98a4a5aac6cef7e023ff63
 ---
 
 # Zasoby

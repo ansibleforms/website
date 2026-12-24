@@ -3,7 +3,7 @@ layout: default
 title: "管理者権限を与えるアカウント"
 parent: "ユーザーとグループ"
 nav_order: 5
-translated_from: 039d1fab585d306325f61d6f7fa1457f82a0a9a4
+translated_from: 112c99301725f30e1c9ae69c22dbe81fb4a3b0e9
 ---
 
 # 管理者権限を与えるアカウント

@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 0be9aa5530d7ede607a324bba2821b8bddb0681d
+translated_from: 44fa9008def081d15bb0897e51b7a20f8783e833
 ---
 
 # Runner AnsibleForms
