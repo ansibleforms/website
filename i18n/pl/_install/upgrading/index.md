@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
+translated_from: 08942d64c1313500c7436c9fc04e409984a17641
 ---
 
 # Aktualizacja
@@ -47,7 +47,7 @@ Starsze wydanie uruchamia się na bazie danych zaktualizowanej przez nowsze i mo
 | Powrót do | Co przywrócić | Dlaczego |
 |---|---|---|
 | 7.11.0 lub nowszej | Nic | Te wydania czytają tę samą bazę danych i te same pliki |
-| od 7.8.0 do 7.10.x | `config.yaml` z kopii zapasowej lub całą kopię zapasową | 7.11.0 przeniosło role, kategorie i stałe z `config.yaml` do ich własnych folderów. Bez nich nie ma formularzy i żadne zadanie się nie uruchamia |
+| od 7.8.0 do 7.10.x | `config.yaml` z kopii zapasowej lub całą kopię zapasową | Role przeszły z `config.yaml` do własnego folderu w 7.11.0, a kategorie i stałe w 7.9.0. Bez nich nie ma formularzy i żadne zadanie się nie uruchamia |
 | 7.7.x lub starszej | Całą kopię zapasową | 7.8.0 zmieniło też sposób, w jaki harmonogram jednorazowy przechowuje swój termin, a 7.6.0 zmieniło nazwę kolumny ustawień |
 | 6.5 | Całą kopię zapasową | Połączenia AWX, ustawienia poczty i definicje źródeł danych zostały przeniesione lub usunięte, a 6.5 pokazuje stronę schematu zamiast formularzy |
 
@@ -56,7 +56,7 @@ Użyj kopii zapasowej wykonanej **przed** aktualizacją: własnej lub tej, któr
 Trzy rzeczy dotyczą każdej metody:
 
 * **Najpierw opróżnij bazę danych**, a potem wczytaj kopię zapasową: w przeciwnym razie tabele, które ma tylko nowsze wydanie, pozostałyby i zakłóciłyby następną aktualizację
-* **Usuń foldery `roles`, `categories` i `constants`**, gdy `config.yaml` jest już na miejscu, jeśli schodzisz poniżej 7.11.0: starsze wydanie je pomija, ale następna aktualizacja użyłaby ich zamiast twojego `config.yaml`
+* **Usuń folder `roles`**, gdy `config.yaml` jest już na miejscu, jeśli schodzisz poniżej 7.11.0, a poniżej 7.9.0 także `categories` i `constants`, nigdy w 7.9 ani 7.10, które ich używają: starsze wydanie pomija to, co usuwasz, ale następna aktualizacja użyłaby ich zamiast twojego `config.yaml`
 * **Pozostaw MySQL na 9.7**, jeśli aktualizacja go tam przeniosła: MySQL 8.4 odmawia uruchomienia na plikach z 9.7, a starsze wydania AnsibleForms działają na 9.7
 
 Kroki każdej metody są w sekcji **Wycofanie aktualizacji** na jej stronie: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Ze źródeł](from-source.html#roll-back) i [Kubernetes](kubernetes.html#roll-back). [Instalator](../installation/installer.html#load-a-backup-by-hand) zaraz po aktualizacji proponuje własne wycofanie, które przywraca bazę danych.

@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Actualització"
 nav_order: 4
-translated_from: 3ac504bc30e8d9ba18428a5aaf924b56808fdbe2
+translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
 ---
 
 # Kubernetes
@@ -199,11 +199,11 @@ Una **versió anterior** també necessita que tornin la seva base de dades i la 
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. Torna a posar el seu `config.yaml` i els seus formularis, i suprimeix les carpetes que va afegir la 7.11.0, amb els canvis que s'hi han fet des de llavors:
+2. Torna a posar el seu `config.yaml` i els seus formularis, i suprimeix la carpeta `roles` que va afegir la 7.11.0 (per sota de la 7.9.0, també `categories` i `constants`), amb els canvis que s'hi han fet des de llavors:
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. Atura l'aplicació:

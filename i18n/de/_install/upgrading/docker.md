@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "Aktualisieren"
 nav_order: 3
-translated_from: 818b572b53244295c3cf35136650eae86f5f003d
+translated_from: 7f0a0de4961a6428e3351b49ead98a20b037a8d7
 ---
 
 # Docker
@@ -179,12 +179,12 @@ Eine **ältere Version** braucht auch das vor der Aktualisierung erstellte Backu
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. Legen Sie seine Konfiguration und seine Formulare zurück und entfernen Sie die Ordner, die 7.11.0 hinzugefügt hat:
+3. Legen Sie seine Konfiguration und seine Formulare zurück und entfernen Sie den Ordner `roles`, den 7.11.0 hinzugefügt hat (unter 7.9.0 auch `categories` und `constants`):
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. Starten Sie die Container mit dem Tag der alten Version

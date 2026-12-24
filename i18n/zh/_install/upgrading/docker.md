@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "升级"
 nav_order: 3
-translated_from: 818b572b53244295c3cf35136650eae86f5f003d
+translated_from: 7f0a0de4961a6428e3351b49ead98a20b037a8d7
 ---
 
 # Docker
@@ -179,12 +179,12 @@ podman logs -f ansibleforms
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. 恢复备份中的配置和表单，并删除 7.11.0 新增的文件夹：
+3. 恢复备份中的配置和表单，并删除 7.11.0 新增的 `roles` 文件夹（回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`）：
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. 使用旧版本的标签启动容器

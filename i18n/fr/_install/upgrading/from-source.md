@@ -3,7 +3,7 @@ layout: default
 title: "Depuis les sources"
 parent: "Mise à niveau"
 nav_order: 5
-translated_from: 2d32c448ef7cb37eb010342e1fe6c1b4a2d523dc
+translated_from: 8472071e9dd92026454870d8159ef3c1039cdad0
 ---
 
 # Depuis les sources
@@ -150,12 +150,12 @@ Une **version plus ancienne** a aussi besoin de la sauvegarde faite avant la mis
    ```
 
    Quand un serveur MySQL avec son propre certificat est refusé avec `self-signed certificate in certificate chain`, ajoutez `--ssl-verify-server-cert=OFF`
-3. Remettez en place sa configuration et ses formulaires, et supprimez les dossiers que la 7.11.0 a ajoutés :
+3. Remettez en place sa configuration et ses formulaires, et supprimez le dossier `roles` que la 7.11.0 a ajouté (sous la 7.9.0, aussi `categories` et `constants`) :
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. Redémarrez les deux processus avec `pm2 restart ansibleforms ansibleforms-rte`

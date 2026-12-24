@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Mise à niveau"
 nav_order: 4
-translated_from: 3ac504bc30e8d9ba18428a5aaf924b56808fdbe2
+translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
 ---
 
 # Kubernetes
@@ -199,11 +199,11 @@ Une **version plus ancienne** a aussi besoin de retrouver sa base de données et
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. Remettez en place son `config.yaml` et ses formulaires, et supprimez les dossiers que la 7.11.0 a ajoutés, avec les changements qui y ont été faits depuis :
+2. Remettez en place son `config.yaml` et ses formulaires, et supprimez le dossier `roles` que la 7.11.0 a ajouté (sous la 7.9.0, aussi `categories` et `constants`), avec les changements qui y ont été faits depuis :
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. Arrêtez l'application :

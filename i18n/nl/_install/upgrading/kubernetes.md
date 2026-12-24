@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Upgraden"
 nav_order: 4
-translated_from: 3ac504bc30e8d9ba18428a5aaf924b56808fdbe2
+translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
 ---
 
 # Kubernetes
@@ -199,11 +199,11 @@ Een **oudere release** heeft ook haar database en configuratie terug nodig (zie 
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. Zet de `config.yaml` en de formulieren ervan terug, en verwijder de mappen die 7.11.0 heeft toegevoegd, met de wijzigingen die er sindsdien in zijn gemaakt:
+2. Zet de `config.yaml` en de formulieren ervan terug, en verwijder de map `roles` die 7.11.0 heeft toegevoegd (onder 7.9.0 ook `categories` en `constants`), met de wijzigingen die er sindsdien in zijn gemaakt:
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. Stop de app:

@@ -3,7 +3,7 @@ layout: default
 title: "Aus dem Quellcode"
 parent: "Aktualisieren"
 nav_order: 5
-translated_from: 2d32c448ef7cb37eb010342e1fe6c1b4a2d523dc
+translated_from: 8472071e9dd92026454870d8159ef3c1039cdad0
 ---
 
 # Aus dem Quellcode
@@ -150,12 +150,12 @@ Eine **ältere Version** braucht auch das vor der Aktualisierung erstellte Backu
    ```
 
    Wird ein MySQL-Server mit eigenem Zertifikat mit `self-signed certificate in certificate chain` abgelehnt, ergänzen Sie `--ssl-verify-server-cert=OFF`
-3. Legen Sie seine Konfiguration und seine Formulare zurück und entfernen Sie die Ordner, die 7.11.0 hinzugefügt hat:
+3. Legen Sie seine Konfiguration und seine Formulare zurück und entfernen Sie den Ordner `roles`, den 7.11.0 hinzugefügt hat (unter 7.9.0 auch `categories` und `constants`):
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. Starten Sie beide Prozesse wieder mit `pm2 restart ansibleforms ansibleforms-rte`

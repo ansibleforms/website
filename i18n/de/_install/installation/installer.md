@@ -3,7 +3,7 @@ layout: default
 title: "Installer"
 parent: "Installation"
 nav_order: 1
-translated_from: 6eb06775551299af0cbcc6525a5aca02bd2857a7
+translated_from: c7c9f44d2ff4fc9e117e16139e52f6c9fe524919
 ---
 
 # Der Installer
@@ -440,7 +440,7 @@ kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
 </div>
 </div>
 
-Eine Version vor 7.11.0 braucht auch ihre `config.yaml` zurück, wenn die neuere die Rollen, Kategorien und Konstanten daraus verschoben hatte. Sie liegt in dem Backup, das AnsibleForms selbst erstellt hat, in `data/backups`: Kopieren Sie sie nach `data/config.yaml` und entfernen Sie `data/roles`, `data/categories` und `data/constants` (siehe [Zurück zu einer älteren Version](../upgrading/index.html#going-back-to-an-older-release)).
+Eine Version vor 7.11.0 braucht auch ihre `config.yaml` zurück, wenn die neuere die Rollen, Kategorien und Konstanten daraus verschoben hatte. Sie liegt in dem Backup, das AnsibleForms selbst erstellt hat, in `data/backups`: Kopieren Sie sie nach `data/config.yaml` und entfernen Sie `data/roles`, unter 7.9.0 auch `data/categories` und `data/constants` (siehe [Zurück zu einer älteren Version](../upgrading/index.html#going-back-to-an-older-release)).
 
 ---
 

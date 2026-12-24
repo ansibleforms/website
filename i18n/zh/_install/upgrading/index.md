@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
+translated_from: 08942d64c1313500c7436c9fc04e409984a17641
 ---
 
 # 升级
@@ -47,7 +47,7 @@ translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
 | 回到 | 需要恢复的内容 | 原因 |
 |---|---|---|
 | 7.11.0 或更高版本 | 无 | 这些版本读取相同的数据库和文件 |
-| 7.8.0 到 7.10.x | 备份中的 `config.yaml`，或整个备份 | 7.11.0 把角色、类别和常量从 `config.yaml` 移到了各自的文件夹中。缺少它们时没有表单，也没有作业能运行 |
+| 7.8.0 到 7.10.x | 备份中的 `config.yaml`，或整个备份 | 角色在 7.11.0 中、类别和常量在 7.9.0 中从 `config.yaml` 移到了各自的文件夹。缺少它们时没有表单，也没有作业能运行 |
 | 7.7.x 或更早版本 | 整个备份 | 7.8.0 还改变了一次性调度保存其运行时间的方式，7.6.0 重命名了设置的一个列 |
 | 6.5 | 整个备份 | AWX 连接、邮件设置和数据源定义已被迁移或不复存在，6.5 会显示其 schema 页面而不是表单 |
 
@@ -56,7 +56,7 @@ translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
 以下三点适用于每种方式：
 
 * **先清空数据库**，再加载备份：否则只有新版本才有的表会保留下来，并干扰下一次升级
-* 回到 7.11.0 之前的版本时，在恢复 `config.yaml` 之后 **删除文件夹 `roles`、`categories` 和 `constants`**：旧版本会忽略它们，但下一次升级会使用它们，而不是您的 `config.yaml`
+* 回到 7.11.0 之前的版本时，在恢复 `config.yaml` 之后 **删除文件夹 `roles`**；回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`，但在 7.9 和 7.10 中切勿删除，因为它们会使用这两个文件夹：旧版本会忽略要删除的文件夹，但下一次升级会使用它们，而不是您的 `config.yaml`
 * 如果升级已把 MySQL 迁移到 9.7，请 **让 MySQL 保持在 9.7**：MySQL 8.4 会拒绝在 9.7 的文件上启动，而 AnsibleForms 的旧版本可以在 9.7 上运行
 
 每种方式的步骤见其页面的 **回滚** 部分：[Docker Compose](docker-compose.html#roll-back)、[Docker](docker.html#roll-back)、[从源码安装](from-source.html#roll-back) 和 [Kubernetes](kubernetes.html#roll-back)。[安装程序](../installation/installer.html#load-a-backup-by-hand) 会在升级后立即提供自己的回滚，它会恢复数据库。

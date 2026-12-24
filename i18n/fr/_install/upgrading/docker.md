@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "Mise à niveau"
 nav_order: 3
-translated_from: 818b572b53244295c3cf35136650eae86f5f003d
+translated_from: 7f0a0de4961a6428e3351b49ead98a20b037a8d7
 ---
 
 # Docker
@@ -179,12 +179,12 @@ Une **version plus ancienne** a aussi besoin de la sauvegarde faite avant la mis
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. Remettez en place sa configuration et ses formulaires, et supprimez les dossiers que la 7.11.0 a ajoutés :
+3. Remettez en place sa configuration et ses formulaires, et supprimez le dossier `roles` que la 7.11.0 a ajouté (sous la 7.9.0, aussi `categories` et `constants`) :
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. Démarrez les conteneurs avec le tag de l'ancienne version

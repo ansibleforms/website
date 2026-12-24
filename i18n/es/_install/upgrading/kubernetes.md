@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Actualizar"
 nav_order: 4
-translated_from: 3ac504bc30e8d9ba18428a5aaf924b56808fdbe2
+translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
 ---
 
 # Kubernetes
@@ -199,11 +199,11 @@ Una **release anterior** también necesita que vuelvan su base de datos y su con
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. Vuelve a poner su `config.yaml` y sus formularios, y elimina las carpetas que añadió la 7.11.0, con los cambios hechos en ellas desde entonces:
+2. Vuelve a poner su `config.yaml` y sus formularios, y elimina la carpeta `roles` que añadió la 7.11.0 (por debajo de la 7.9.0, también `categories` y `constants`), con los cambios hechos en ellas desde entonces:
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. Detén la aplicación:

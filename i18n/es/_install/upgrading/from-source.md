@@ -3,7 +3,7 @@ layout: default
 title: "Desde el código fuente"
 parent: "Actualizar"
 nav_order: 5
-translated_from: 2d32c448ef7cb37eb010342e1fe6c1b4a2d523dc
+translated_from: 8472071e9dd92026454870d8159ef3c1039cdad0
 ---
 
 # Desde el código fuente
@@ -150,12 +150,12 @@ Una **release anterior** también necesita la copia de seguridad hecha antes de 
    ```
 
    Si se rechaza un servidor MySQL con su propio certificado con `self-signed certificate in certificate chain`, añade `--ssl-verify-server-cert=OFF`
-3. Vuelve a poner su configuración y sus formularios, y elimina las carpetas que añadió la 7.11.0:
+3. Vuelve a poner su configuración y sus formularios, y elimina la carpeta `roles` que añadió la 7.11.0 (por debajo de la 7.9.0, también `categories` y `constants`):
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. Vuelve a arrancar ambos procesos con `pm2 restart ansibleforms ansibleforms-rte`

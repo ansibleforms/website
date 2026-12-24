@@ -3,7 +3,7 @@ layout: default
 title: "从源码安装"
 parent: "升级"
 nav_order: 5
-translated_from: 2d32c448ef7cb37eb010342e1fe6c1b4a2d523dc
+translated_from: 8472071e9dd92026454870d8159ef3c1039cdad0
 ---
 
 # 从源码安装
@@ -150,12 +150,12 @@ curl -k https://localhost:8443/api/v2/ready
    ```
 
    如果使用自有证书的 MySQL 服务器因 `self-signed certificate in certificate chain` 被拒绝，请添加 `--ssl-verify-server-cert=OFF`
-3. 恢复备份中的配置和表单，并删除 7.11.0 新增的文件夹：
+3. 恢复备份中的配置和表单，并删除 7.11.0 新增的 `roles` 文件夹（回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`）：
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. 用 `pm2 restart ansibleforms ansibleforms-rte` 再次启动两个进程

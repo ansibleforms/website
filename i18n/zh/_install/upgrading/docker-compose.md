@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "升级"
 nav_order: 2
-translated_from: 1f8219f611d157e4261a7bac0f5d32d9e0343df6
+translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
 ---
 
 # Docker Compose
@@ -240,12 +240,12 @@ sudo podman-compose logs -f app
    sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" AnsibleForms' < data/backups/<folder>/ansibleforms.sql
    ```
 
-4. 恢复备份中的配置和表单，并删除 7.11.0 新增的文件夹：
+4. 恢复备份中的配置和表单，并删除 7.11.0 新增的 `roles` 文件夹（回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`）：
 
    ```bash
    sudo cp data/backups/<folder>/config.yaml data/config.yaml
    sudo cp -r data/backups/<folder>/forms/. data/forms/
-   sudo rm -rf data/roles data/categories data/constants
+   sudo rm -rf data/roles
    ```
 
 5. 恢复您保留的 `docker-compose.yml`、`.env` 和 `data/seed.yaml`（从 7.3.0 起，仓库中也有它们的 `v<version>` 标签），并用旧版本替换主版本标签。如果升级已把 MySQL 迁移到 9.7，请把旧文件中的 MySQL 镜像改为 `mysql:9.7`：8.4 无法在升级后的文件上启动

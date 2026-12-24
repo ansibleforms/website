@@ -198,11 +198,11 @@ An **older release** also needs its database and configuration back (see [Going 
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. Put its `config.yaml` and forms back, and remove the folders 7.11.0 added, with the changes made in them since:
+2. Put its `config.yaml` and forms back, and remove the folder `roles` 7.11.0 added (below 7.9.0 also `categories` and `constants`), with the changes made in them since:
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. Stop the app:

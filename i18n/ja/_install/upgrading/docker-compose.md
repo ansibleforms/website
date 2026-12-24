@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "アップグレード"
 nav_order: 2
-translated_from: 1f8219f611d157e4261a7bac0f5d32d9e0343df6
+translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
 ---
 
 # Docker Compose
@@ -240,12 +240,12 @@ AnsibleForms では、 **ヘルプ → バージョン情報** で実行中の�
    sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" AnsibleForms' < data/backups/<folder>/ansibleforms.sql
    ```
 
-4. バックアップの構成とフォームを戻し、7.11.0 で追加されたフォルダーを削除します。
+4. バックアップの構成とフォームを戻し、7.11.0 で追加された `roles` フォルダー (7.9.0 より前に戻る場合は `categories` と `constants` も) を削除します。
 
    ```bash
    sudo cp data/backups/<folder>/config.yaml data/config.yaml
    sudo cp -r data/backups/<folder>/forms/. data/forms/
-   sudo rm -rf data/roles data/categories data/constants
+   sudo rm -rf data/roles
    ```
 
 5. 保存しておいた `docker-compose.yml` 、 `.env` 、 `data/seed.yaml` を戻し（7.3.0 以降はリポジトリにも `v<version>` のタグがあります）、メジャータグの代わりに古いバージョンを固定します。アップグレードで MySQL が 9.7 に移行した場合は、古いファイルの MySQL イメージを `mysql:9.7` に変更します。8.4 はアップグレード済みのファイルでは起動しません

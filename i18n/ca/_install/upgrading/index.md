@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
+translated_from: 08942d64c1313500c7436c9fc04e409984a17641
 ---
 
 # Actualització
@@ -47,7 +47,7 @@ Una versió anterior s'inicia amb una base de dades que ha actualitzat una de m�
 | Tornar a | Què cal restaurar | Per què |
 |---|---|---|
 | 7.11.0 o més nova | Res | Aquestes versions llegeixen la mateixa base de dades i els mateixos fitxers |
-| 7.8.0 a 7.10.x | El `config.yaml` de la còpia de seguretat, o la còpia sencera | La 7.11.0 va treure els rols, les categories i les constants de `config.yaml` i els va posar en carpetes pròpies. Sense ells no hi ha formularis, i no s'executa cap tasca |
+| 7.8.0 a 7.10.x | El `config.yaml` de la còpia de seguretat, o la còpia sencera | Els rols van passar de `config.yaml` a una carpeta pròpia a la 7.11.0, i les categories i les constants a la 7.9.0. Sense ells no hi ha formularis, i no s'executa cap tasca |
 | 7.7.x o anterior | La còpia sencera | La 7.8.0 també va canviar com desa el seu moment una programació d'una sola vegada, i la 7.6.0 va canviar el nom d'una columna de la configuració |
 | 6.5 | La còpia sencera | Les connexions AWX, la configuració del correu i les definicions de fonts de dades s'han mogut o ja no hi són, i la 6.5 mostra la seva pàgina de l'esquema en lloc dels formularis |
 
@@ -56,7 +56,7 @@ Fes servir una còpia de seguretat feta **abans** de l'actualització: la teva, 
 Tres coses valen per a tots els mètodes:
 
 * **Buida primer la base de dades**, i després carrega la còpia de seguretat: si no, les taules que només té la versió més nova s'hi quedarien, i confondrien la pròxima actualització
-* **Suprimeix les carpetes `roles`, `categories` i `constants`** un cop hagi tornat `config.yaml`, quan baixes de la 7.11.0: la versió anterior les ignora, però la pròxima actualització les faria servir en lloc del teu `config.yaml`
+* **Suprimeix la carpeta `roles`** un cop hagi tornat `config.yaml`, quan baixes de la 7.11.0, i per sota de la 7.9.0 també `categories` i `constants`, mai a la 7.9 ni a la 7.10, que les fan servir: la versió anterior ignora el que suprimeixes, però la pròxima actualització les faria servir en lloc del teu `config.yaml`
 * **Mantén MySQL a la 9.7** si l'actualització l'hi va passar: MySQL 8.4 es nega a arrencar amb els fitxers de la 9.7, mentre que les versions anteriors d'AnsibleForms funcionen amb la 9.7
 
 Els passos de cada mètode són a **Tornar enrere** a la seva pàgina: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Des del codi font](from-source.html#roll-back) i [Kubernetes](kubernetes.html#roll-back). L'[instal·lador](../installation/installer.html#load-a-backup-by-hand) ofereix la seva pròpia tornada enrere just després d'una actualització, que restaura la base de dades.

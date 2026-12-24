@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "Aktualizacja"
 nav_order: 3
-translated_from: 818b572b53244295c3cf35136650eae86f5f003d
+translated_from: 7f0a0de4961a6428e3351b49ead98a20b037a8d7
 ---
 
 # Docker
@@ -179,12 +179,12 @@ Powrót do **7.11.0 lub nowszej** wymaga tylko starego tagu: uruchom ponownie kr
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. Przywróć jej konfigurację i formularze oraz usuń foldery dodane przez 7.11.0:
+3. Przywróć jej konfigurację i formularze oraz usuń folder `roles` dodany przez 7.11.0 (poniżej 7.9.0 także `categories` i `constants`):
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. Uruchom kontenery z tagiem starej wersji

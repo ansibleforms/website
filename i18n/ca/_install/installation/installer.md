@@ -3,7 +3,7 @@ layout: default
 title: "Instal·lador"
 parent: "Instal·lació"
 nav_order: 1
-translated_from: 6eb06775551299af0cbcc6525a5aca02bd2857a7
+translated_from: c7c9f44d2ff4fc9e117e16139e52f6c9fe524919
 ---
 
 # L'instal·lador
@@ -440,7 +440,7 @@ kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
 </div>
 </div>
 
-Una versió anterior a la 7.11.0 també necessita que torni el seu `config.yaml` quan la més nova n'havia tret els rols, les categories i les constants. És a la còpia de seguretat que va fer el mateix AnsibleForms, a `data/backups`: copia'l a `data/config.yaml`, i suprimeix `data/roles`, `data/categories` i `data/constants` (consulta [Tornar a una versió anterior](../upgrading/index.html#going-back-to-an-older-release)).
+Una versió anterior a la 7.11.0 també necessita que torni el seu `config.yaml` quan la més nova n'havia tret els rols, les categories i les constants. És a la còpia de seguretat que va fer el mateix AnsibleForms, a `data/backups`: copia'l a `data/config.yaml`, i suprimeix `data/roles`, i per sota de la 7.9.0 també `data/categories` i `data/constants` (consulta [Tornar a una versió anterior](../upgrading/index.html#going-back-to-an-older-release)).
 
 ---
 

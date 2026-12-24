@@ -46,7 +46,7 @@ An older release starts on a database a newer one upgraded, and can look healthy
 | Back to | What to restore | Why |
 |---|---|---|
 | 7.11.0 or newer | Nothing | These releases read the same database and files |
-| 7.8.0 to 7.10.x | `config.yaml` of the backup, or the whole backup | 7.11.0 moved the roles, categories and constants out of `config.yaml` into folders of their own. Without them there are no forms, and no job runs |
+| 7.8.0 to 7.10.x | `config.yaml` of the backup, or the whole backup | The roles left `config.yaml` for a folder of their own in 7.11.0, the categories and constants in 7.9.0. Without them there are no forms, and no job runs |
 | 7.7.x or older | The whole backup | 7.8.0 also changed how a one-time schedule keeps its moment, and 7.6.0 renamed a column of the settings |
 | 6.5 | The whole backup | The AWX connections, the mail settings and the datasource definitions moved or are gone, and 6.5 shows its schema page instead of the forms |
 
@@ -55,7 +55,7 @@ Use a backup made **before** the upgrade: your own, or the one AnsibleForms make
 Three things hold for every method:
 
 * **Empty the database first**, then load the backup: the tables only the newer release has would otherwise stay, and confuse the next upgrade
-* **Remove the folders `roles`, `categories` and `constants`** once `config.yaml` is back, when you go below 7.11.0: the older release ignores them, but the next upgrade would use them instead of your `config.yaml`
+* **Remove the folder `roles`** once `config.yaml` is back, when you go below 7.11.0, and `categories` and `constants` too below 7.9.0, never in 7.9 or 7.10, which use them: the older release ignores what you remove, but the next upgrade would use them instead of your `config.yaml`
 * **Keep MySQL on 9.7** if the upgrade moved it there: MySQL 8.4 refuses to start on the files of 9.7, while the older releases of AnsibleForms run on 9.7
 
 The steps of each method are under **Roll back** on its page: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [From source](from-source.html#roll-back) and [Kubernetes](kubernetes.html#roll-back). The [installer](../installation/installer.html#load-a-backup-by-hand) offers its own rollback right after an upgrade, which restores the database.

@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "Actualització"
 nav_order: 3
-translated_from: 818b572b53244295c3cf35136650eae86f5f003d
+translated_from: 7f0a0de4961a6428e3351b49ead98a20b037a8d7
 ---
 
 # Docker
@@ -179,12 +179,12 @@ Una **versió anterior** també necessita la còpia de seguretat feta abans de l
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. Torna a posar la seva configuració i els seus formularis, i suprimeix les carpetes que va afegir la 7.11.0:
+3. Torna a posar la seva configuració i els seus formularis, i suprimeix la carpeta `roles` que va afegir la 7.11.0 (per sota de la 7.9.0, també `categories` i `constants`):
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. Inicia els contenidors amb l'etiqueta de la versió antiga

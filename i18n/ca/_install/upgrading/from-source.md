@@ -3,7 +3,7 @@ layout: default
 title: "Des del codi font"
 parent: "Actualització"
 nav_order: 5
-translated_from: 2d32c448ef7cb37eb010342e1fe6c1b4a2d523dc
+translated_from: 8472071e9dd92026454870d8159ef3c1039cdad0
 ---
 
 # Des del codi font
@@ -150,12 +150,12 @@ Una **versió anterior** també necessita la còpia de seguretat feta abans de l
    ```
 
    Si es rebutja un servidor MySQL amb el seu propi certificat amb `self-signed certificate in certificate chain`, afegeix `--ssl-verify-server-cert=OFF`
-3. Torna a posar la seva configuració i els seus formularis, i suprimeix les carpetes que va afegir la 7.11.0:
+3. Torna a posar la seva configuració i els seus formularis, i suprimeix la carpeta `roles` que va afegir la 7.11.0 (per sota de la 7.9.0, també `categories` i `constants`):
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. Torna a iniciar tots dos processos amb `pm2 restart ansibleforms ansibleforms-rte`

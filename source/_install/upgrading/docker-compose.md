@@ -239,12 +239,12 @@ An **older release** also needs its files and the backup back (see [Going back t
    sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" AnsibleForms' < data/backups/<folder>/ansibleforms.sql
    ```
 
-4. Put its configuration and forms back, and remove the folders 7.11.0 added:
+4. Put its configuration and forms back, and remove the folder `roles` 7.11.0 added (below 7.9.0 also `categories` and `constants`):
 
    ```bash
    sudo cp data/backups/<folder>/config.yaml data/config.yaml
    sudo cp -r data/backups/<folder>/forms/. data/forms/
-   sudo rm -rf data/roles data/categories data/constants
+   sudo rm -rf data/roles
    ```
 
 5. Put back the `docker-compose.yml`, `.env` and `data/seed.yaml` you kept (the repository also tags them as `v<version>`, from 7.3.0), and pin the old version in place of the major tag. When the upgrade moved MySQL to 9.7, change the old file's MySQL image to `mysql:9.7`: 8.4 does not start on the upgraded files

@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Atualizar"
 nav_order: 2
-translated_from: 1f8219f611d157e4261a7bac0f5d32d9e0343df6
+translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
 ---
 
 # Docker Compose
@@ -240,12 +240,12 @@ Uma **versão mais antiga** também precisa dos seus ficheiros e da cópia de se
    sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" AnsibleForms' < data/backups/<folder>/ansibleforms.sql
    ```
 
-4. Reponha a sua configuração e os seus formulários, e remova as pastas que a 7.11.0 acrescentou:
+4. Reponha a sua configuração e os seus formulários, e remova a pasta `roles` que a 7.11.0 acrescentou (abaixo da 7.9.0, também `categories` e `constants`):
 
    ```bash
    sudo cp data/backups/<folder>/config.yaml data/config.yaml
    sudo cp -r data/backups/<folder>/forms/. data/forms/
-   sudo rm -rf data/roles data/categories data/constants
+   sudo rm -rf data/roles
    ```
 
 5. Reponha o `docker-compose.yml`, o `.env` e o `data/seed.yaml` que guardou (o repositório também os marca com a tag `v<version>`, a partir da 7.3.0), e fixe a versão antiga em vez da tag da versão principal. Quando a atualização passou o MySQL para a 9.7, altere a imagem do MySQL do ficheiro antigo para `mysql:9.7`: a 8.4 não arranca com os ficheiros atualizados
