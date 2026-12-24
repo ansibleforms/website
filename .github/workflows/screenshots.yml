@@ -29,15 +29,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: The Node version
+        id: node
+        run: echo "version=$(sed -n 's#^FROM node:\(.*\) AS node$#\1#p' scripts/versions/Dockerfile)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ steps.node.outputs.version }}
 
       # Chromium's system libraries ; run.sh installs the browser itself
       - name: Install the browser's dependencies
         working-directory: scripts/screenshots
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install-deps chromium
 
       - name: Take the screenshots

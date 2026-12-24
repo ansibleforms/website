@@ -86,10 +86,14 @@ jobs:
           gh api 'repos/ansibleforms/ansibleforms/security-advisories?state=published&per_page=100' > source/_data/advisories.json
           echo "$(jq length source/_data/advisories.json) published advisories"
 
+      - name: The Ruby version
+        id: ruby
+        run: echo "version=$(sed -n 's#^FROM ruby:\(.*\) AS ruby$#\1#p' scripts/versions/Dockerfile)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0'
+          ruby-version: ${{ steps.ruby.outputs.version }}
           bundler-cache: true
           cache-version: 0
 

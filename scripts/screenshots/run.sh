@@ -35,7 +35,7 @@ docker compose -f "$here/docker-compose.yml" up -d --wait
 curl -sk "$base/api/v2/version"; echo
 
 cd "$here"
-[ -d node_modules ] || npm install --no-audit --no-fund
+[ -d node_modules ] || npm ci --no-audit --no-fund
 npx playwright install chromium >/dev/null
 node seed.mjs "$base"
 node capture.mjs "$base" "$@"
