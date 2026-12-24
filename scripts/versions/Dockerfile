@@ -5,4 +5,4 @@
 #   node   takes the screenshots (screenshots.yml)
 
 FROM ruby:4.0 AS ruby
-FROM node:24 AS node
+FROM node:26 AS node
