@@ -2,7 +2,7 @@
 layout: default
 title: "Rozwiązywanie problemów"
 nav_order: 2
-translated_from: 0c6f8ecf57f950e0cd715659bebfc91ca04be39c
+translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
 ---
 
 # Rozwiązywanie problemów

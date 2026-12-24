@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "アップグレード"
 nav_order: 4
-translated_from: f14c288363773d15b893b62943ee324b0d2852ca
+translated_from: 3ac504bc30e8d9ba18428a5aaf924b56808fdbe2
 ---
 
 # Kubernetes
