@@ -30,3 +30,31 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+
+  # The Ruby and Node the workflows set up
+  - package-ecosystem: docker
+    open-pull-requests-limit: 100
+    directory: /scripts/versions
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+
+  # The screenshots : Playwright, and the database of the instance they are taken from
+  - package-ecosystem: npm
+    open-pull-requests-limit: 100
+    directory: /scripts/screenshots
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+
+  - package-ecosystem: docker-compose
+    open-pull-requests-limit: 100
+    directory: /scripts/screenshots
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
