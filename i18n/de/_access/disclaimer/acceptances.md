@@ -3,7 +3,7 @@ layout: default
 title: "Zustimmungen"
 parent: "Haftungsausschluss"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Zustimmungen
@@ -51,4 +51,4 @@ Ihre Zustimmungen werden gelöscht, und sie erhalten den Haftungsausschluss bei 
 
 ## Im Audit-Protokoll
 
-Das [Audit-Protokoll](../production/logs.html#audit-trail) hält außerdem jede Zustimmung, jede Ablehnung und jede Änderung des Haftungsausschlusses fest. Eine Ablehnung erscheint dort, nicht im Tab **Zustimmungen**.
+Das [Audit-Protokoll](../observability/audit-log.html) hält außerdem jede Zustimmung, jede Ablehnung und jede Änderung des Haftungsausschlusses fest. Eine Ablehnung erscheint dort, nicht im Tab **Zustimmungen**.

@@ -11,13 +11,13 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
+translated_from: 8e48cbdfd99737efce6489df13935121190c646a
 ---
 
 # Administració
 {: .no_toc }
 
-El menú Configuració: el sistema, la seva aparença, l'accés, les connexions i els registres
+El menú Configuració: el sistema, la seva aparença, l'accés i les connexions, i les pàgines d'observabilitat
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ El menú Configuració: el sistema, la seva aparença, l'accés, les connexions 
 
 ## El menú Configuració
 
-**Configuració** a la capçalera obre les pàgines d'administració, agrupades al menú de l'esquerra a **Sistema**, **Aparença**, **Accés**, **Connexions** i **Registres**. Cada entrada només es mostra a un usuari amb l'opció de rol que necessita la seva pàgina: `allowBackupOps` per a **Còpies de seguretat**, `showLogs` per a **Registre del servidor** i `showSettings` per a totes les altres pàgines. Des de la 7.3.0, tres opcions n'obren una part sense la resta:
+**Configuració** a la capçalera obre les pàgines d'administració, agrupades al menú de l'esquerra a **Sistema**, **Aparença**, **Accés** i **Connexions**. Cada entrada només es mostra a un usuari amb l'opció de rol que necessita la seva pàgina: `allowBackupOps` per a **Còpies de seguretat** i `showSettings` per a totes les altres pàgines. Des de la 7.3.0, tres opcions n'obren una part sense la resta:
 
 | Opció de rol | Obre |
 |---|---|
 | `showAppearanceSettings` | Les pàgines d'**Aparença** |
+| `showAccessSettings` | Les pàgines de **Accés**, excepte **LDAP** i **SSO**, des de la 7.13.0; només es pot canviar el que no té més permisos que el mateix usuari |
 | `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog**; els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
-| `showAuditLog` | El **Registre d'auditoria** |
 
 Consulta [Rols](../repositories/role-options.html) per veure les opcions de rol.
 
@@ -62,7 +62,6 @@ La mateixa instància: la seva configuració, el seu estat de salut i les seves 
 | Pàgina | Per a què serveix |
 |---|---|
 | **General** | Les variables d'entorn, en pestanyes de Servidor a Registre. Consulta [Variables d'entorn](../customization/). |
-| **Estat** | La salut de la instància i dels sistemes dels quals depèn, a les pestanyes Comprovacions i Informació. Consulta [Supervisió](../production/monitoring.html). |
 | **Còpies de seguretat** | Fer, restaurar i suprimir còpies de seguretat de la base de dades i les carpetes locals del Dissenyador. Consulta [Còpies de seguretat](../production/backups.html). |
 
 ![Configuració > General](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 
 ---
 
-## Registres
+## Observabilitat
 
-El que ha passat a la instància.
+Com va la instància i què hi ha passat, a **Observabilitat** a la capçalera des de la 7.13.0. Consulta [Les pàgines d'observabilitat](../observability/).
 
-| Pàgina | Per a què serveix |
+| Pàgina | Què mostra |
 |---|---|
-| **Registre d'auditoria** | Qui ha canviat què, i si estava permès, filtrat per usuari, acció i resultat. Consulta [Rastre d'auditoria](../production/logs.html#audit-trail). |
-| **Registre del servidor** | El registre propi del servidor, per resoldre problemes. Consulta [Registres](../production/logs.html). |
+| [**Resum**](../observability/summary.html) | Què s'executa ara, com ha anat el dia i què requereix atenció |
+| [**Topologia**](../observability/topology.html) | Els nodes controladors, els runners i els builders, i com està connectat cadascun |
+| [**Recursos**](../observability/resources.html) | La CPU, la memòria i el disc que fa servir el servidor |
+| [**Estat**](../observability/status.html) | La salut de la instància i dels sistemes dels quals depèn |
+| [**Registre d'auditoria**](../observability/audit-log.html) | Qui ha canviat què, i si estava permès |
+| [**Registre del servidor**](../production/logs.html) | El registre propi del servidor, per resoldre problemes |
 
 ### Registre del servidor
 
 Les últimes línies del registre d'avui, la més nova a baix, que es van seguint a mesura que s'escriuen. La data de davant del quadre de cerca obre un altre dia, i el quadre de cerca filtra les línies (una expressió regular). **Restableix** torna al registre d'avui sense cap cerca, i **Baixa** desa el registre sencer del dia que es mostra.
 
-![Registres > Registre del servidor](../assets/screenshots/logs.jpg)
+![Observabilitat > Registre del servidor](../assets/screenshots/logs.jpg)
 
 ---
 

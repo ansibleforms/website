@@ -3,7 +3,7 @@ layout: default
 title: "De rollen in de app bewerken"
 parent: "Rollen"
 nav_order: 5
-translated_from: 0fe5493f34e61bb4c715ebb7208101a233c87ac7
+translated_from: ea5195e8d27a358197018b067109d82e927fea72
 ---
 
 # De rollen in de app bewerken
@@ -30,7 +30,7 @@ De rollen worden bewerkt onder **Instellingen > Toegang > Rollen**, en opslaan s
 | Stap | Wat ze vraagt |
 |---|---|
 | **Details** | De naam, uniek onder de rollen, en de beschrijving. **Volgende** wacht op een naam die geen andere rol heeft |
-| **Rechten** | De [rolinstellingen](../role-options.html), in hun vier groepen, met de standaardwaarden van iedereen als begin |
+| **Rechten** | De [rolinstellingen](../role-options.html), in hun vijf groepen, met de standaardwaarden van iedereen als begin |
 | **Gebruikers** | De gebruikers die de rol noemt, elk gekozen met **Gebruiker toevoegen** |
 | **Groepen** | De groepen die de rol noemt, elk gekozen met **Groep toevoegen** |
 

@@ -3,7 +3,7 @@ layout: default
 title: "Rollenoptionen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
+translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
 ---
 
 # Rollenoptionen
@@ -23,17 +23,20 @@ Für Admins: jede Option einer [Rolle](roles.html), was sie erlaubt und wer sie 
 
 ## Die Optionen
 
-Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus. Die Seite der Rolle zeigt sie in vier Gruppen, jede Option mit einem (i), das sagt, was sie gewährt, derselbe Text, den die Ansicht **Berechtigungen** des Profils zeigt:
+Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus. Die Seite der Rolle zeigt sie in fünf Gruppen, jede Option mit einem (i), das sagt, was sie gewährt, derselbe Text, den die Ansicht **Berechtigungen** des Profils zeigt:
 
 | Option | Erlaubt dem Benutzer | Standard |
 |---|---|---|
 | **Einstellungen** | | |
 | `showSettings` | Jede Einstellungsseite sehen und ändern; das Serverprotokoll und die Backups haben eigene Optionen | Nur Admins |
 | `showAppearanceSettings` | Die Erscheinungsbild-Einstellungen ändern, ohne die übrigen Einstellungen (ab 7.3.0) | Aus |
+| `showAccessSettings` | Benutzer, Gruppen, Vertretungen und den Haftungsausschluss verwalten, bis zu den eigenen Rechten, ohne die übrigen Einstellungen (ab 7.13.0) | Aus |
 | `showConnectionsSettings` | Die Verbindungs-Einstellungen verwalten (Anmeldedaten, Runner und mehr), ohne die übrigen Einstellungen (ab 7.3.0) | Aus |
+| `allowBackupOps` | Die Datenbank sichern und wiederherstellen | Nur Admins |
+| **Observability** | | |
+| `showObservability` | Zusammenfassung, Topologie, Ressourcen und Status sehen, ohne die Einstellungen (ab 7.13.0) | Nur Admins |
 | `showLogs` | Das Serverprotokoll sehen | Nur Admins |
 | `showAuditLog` | Das Audit-Protokoll sehen, ohne die übrigen Einstellungen (ab 7.3.0) | Nur Admins |
-| `allowBackupOps` | Die Datenbank sichern und wiederherstellen | Nur Admins |
 | **Designer** | | |
 | `showDesigner` | Den Designer sehen und verwenden | Nur Admins |
 | `allowFormDesign` | Die Formulare, die Kategorien und die Konstanten im Designer bearbeiten. Ohne sie nur lesen (ab 7.3.0) | Ein |
@@ -79,7 +82,7 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 
 Manche Optionen schließen andere ein, und die Seite der Rolle zeigt die eingeschlossenen eingeschaltet und ausgegraut:
 
-- **`showSettings`** gewährt auch `showAppearanceSettings`, `showConnectionsSettings` und `showAuditLog`.
+- **`showSettings`** gewährt auch `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` und `showAuditLog`.
 - **`manageAllJobs`** gewährt auch `showAllJobLogs`, da man die Jobs aller Benutzer sehen muss, um sie zu bearbeiten.
 - **Die Design-Optionen** zählen nur mit `showDesigner`, und `extendedTokenExpiration` nur mit `allowApiTokens`.
 - **`allowStoredJobsShare`** und **`allowStoredJobsViewAll`** zählen nur zusammen mit `allowStoredJobs`.

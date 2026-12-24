@@ -22,17 +22,20 @@ For admins: every option of a [role](roles.html), what it allows and who has it 
 
 ## The options
 
-The `options` of a role switch features on or off for its members. The role's page shows them in four groups, each option with an (i) that says what it gives, the same text the **Permissions** view of the profile shows:
+The `options` of a role switch features on or off for its members. The role's page shows them in five groups, each option with an (i) that says what it gives, the same text the **Permissions** view of the profile shows:
 
 | Option | Allows the user to | Default |
 |---|---|---|
 | **Settings** | | |
 | `showSettings` | See and change every settings page; the server log and backups have their own options | Admins only |
 | `showAppearanceSettings` | Change the appearance settings, without the other settings (from 7.3.0) | Off |
+| `showAccessSettings` | Manage the users, groups, delegations and the disclaimer, up to their own rights, without the other settings (from 7.13.0) | Off |
 | `showConnectionsSettings` | Manage the connections settings (credentials, runners and more), without the other settings (from 7.3.0) | Off |
+| `allowBackupOps` | Back up and restore the database | Admins only |
+| **Observability** | | |
+| `showObservability` | See Summary, Topology, Resources and Status, without the settings (from 7.13.0) | Admins only |
 | `showLogs` | See the server log | Admins only |
 | `showAuditLog` | See the audit log, without the other settings (from 7.3.0) | Admins only |
-| `allowBackupOps` | Back up and restore the database | Admins only |
 | **Designer** | | |
 | `showDesigner` | See and use the designer | Admins only |
 | `allowFormDesign` | Edit the forms, the categories and the constants in the designer. Without it, read-only (from 7.3.0) | On |
@@ -78,7 +81,7 @@ The `options` of a role switch features on or off for its members. The role's pa
 
 Some options include others, and the role's page shows the included ones on and greyed out:
 
-- **`showSettings`** gives `showAppearanceSettings`, `showConnectionsSettings` and `showAuditLog` too.
+- **`showSettings`** gives `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` and `showAuditLog` too.
 - **`manageAllJobs`** gives `showAllJobLogs` too, as acting on every user's jobs means seeing them.
 - **The design options** only matter with `showDesigner`, and `extendedTokenExpiration` only with `allowApiTokens`.
 - **`allowStoredJobsShare`** and **`allowStoredJobsViewAll`** only matter with `allowStoredJobs`.

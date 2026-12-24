@@ -1,0 +1,40 @@
+---
+layout: default
+title: "Topologie"
+nav_order: 3
+translated_from: 85cc3a83b0dcca59edbc839dab8af85219276037
+---
+
+# Topologie
+{: .no_toc }
+
+Les nœuds contrôleurs, les runners et les builders, et comment chacun est connecté
+{: .fs-6 .fw-300 }
+
+1. TOC
+{:toc}
+
+---
+
+## Le graphe
+
+Les nœuds contrôleurs sont à gauche, les builders à droite et les runners en dessous. Le trait vers chacun est plein tant qu'il est connecté, et en pointillés sinon. Le graphe se déplace, se zoome et s'ouvre en plein écran. Il s'actualise toutes les 10 secondes, et **Actualiser** interroge de nouveau chaque runner.
+
+---
+
+## Les détails d'une carte
+
+Un clic sur une carte montre ce que l'on en sait :
+
+* Son état, et la raison quand il n'est pas connecté
+* Sa version, signalée quand elle est plus ancienne que celle du contrôleur
+* Les jobs qu'il exécute en ce moment
+* **Tester la connexion** et un bouton vers sa page, pour un utilisateur qui peut ouvrir cette page
+
+Un runner ou un builder en attente d'approbation y est approuvé ou rejeté, par un utilisateur qui en a le droit.
+
+---
+
+## Ajouter un runner ou un builder
+
+Un admin peut ajouter un runner depuis cette page, et un utilisateur ayant l'option de rôle `manageBuilders` un builder. Les fenêtres sont celles de **Paramètres > Connexions**.

@@ -35,6 +35,8 @@ just_the_docs:
       name: "Poświadczenia i sekrety"
     notifications:
       name: "Powiadomienia"
+    observability:
+      name: "Obserwowalność"
     administer:
       name: "Administracja"
     git:

@@ -3,7 +3,7 @@ layout: default
 title: "Acceptaties"
 parent: "Disclaimer"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Acceptaties
@@ -51,4 +51,4 @@ Hun acceptaties worden gewist, en ze krijgen de disclaimer bij hun volgende pagi
 
 ## In het auditlogboek
 
-Het [auditlogboek](../production/logs.html#audit-trail) legt ook elke acceptatie, elke weigering en elke wijziging van de disclaimer vast. Een weigering staat daar, niet op het tabblad **Acceptaties**.
+Het [auditlogboek](../observability/audit-log.html) legt ook elke acceptatie, elke weigering en elke wijziging van de disclaimer vast. Een weigering staat daar, niet op het tabblad **Acceptaties**.

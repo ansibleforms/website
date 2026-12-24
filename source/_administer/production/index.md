@@ -49,8 +49,9 @@ Each topic has a page of its own; securing the instance is covered under [Harden
 |---|---|
 | [Network](../network.html) | A reverse proxy in front of AnsibleForms, and HTTPS |
 | [Backups](backups.html) | Nightly backups, what they contain, restores, and what else to keep |
-| [Logs](logs.html) | Log files, syslog, the audit trail, and retention of jobs and audit entries |
+| [The Observability pages](../observability/) | How the instance is doing now, and what happened on it |
+| [Server log](logs.html) | Log files, syslog, and how long jobs and audit entries are kept |
 | [Scaling](scaling.html) | Several controller nodes with a worker; the runner has its own section, [AnsibleForms runner](../rte/runner/) |
-| [Monitoring](monitoring.html) | Health probes, Prometheus metrics and the Status page |
+| [Monitoring](monitoring.html) | Health probes for a load balancer or Kubernetes, and Prometheus metrics |
 | [Tracing](tracing.html) | An OpenTelemetry trace of each job, for Jaeger or Grafana Tempo |
 | [Maintenance](../maintenance.html) | The tasks AnsibleForms runs on its own, and the cleanup of old jobs |

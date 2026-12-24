@@ -4,7 +4,7 @@ title: "Claus de xifratge"
 nav_order: 4
 has_children: true
 has_toc: false
-translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
+translated_from: cd6717dc660d1e7772611bbdceee37cba883f79e
 ---
 
 # Claus de xifratge
@@ -34,7 +34,7 @@ Defineix-los tots dos abans que la instància contingui dades reals:
 2. Posa'ls a l'entorn del servidor, mai en un fitxer del qual facis commit.
 3. Guarda una còpia de tots dos al teu gestor de secrets: AnsibleForms no els mostra mai, i els deixa fora de les seves còpies de seguretat.
 
-Mentre en falta un, cada arrencada registra un avís `[SECURITY]`, i la comprovació **Secrets** de [Supervisió](../production/monitoring.html) és de color ambre.
+Mentre en falta un, cada arrencada registra un avís `[SECURITY]`, i la comprovació **Secrets** de [Estat](../observability/status.html) és de color ambre.
 
 ---
 

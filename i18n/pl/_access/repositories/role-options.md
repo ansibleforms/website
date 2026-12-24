@@ -3,7 +3,7 @@ layout: default
 title: "Opcje ról"
 parent: "Role"
 nav_order: 4
-translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
+translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
 ---
 
 # Opcje ról
@@ -23,17 +23,20 @@ Dla adminów: każda opcja [roli](roles.html), na co pozwala i kto ją ma, gdy �
 
 ## Opcje
 
-`options` roli włączają lub wyłączają funkcje dla jej członków. Strona roli pokazuje je w czterech grupach, każdą opcję z (i), które mówi, co daje, tym samym tekstem, który pokazuje widok **Uprawnienia** w profilu:
+`options` roli włączają lub wyłączają funkcje dla jej członków. Strona roli pokazuje je w pięciu grupach, każdą opcję z (i), które mówi, co daje, tym samym tekstem, który pokazuje widok **Uprawnienia** w profilu:
 
 | Opcja | Pozwala użytkownikowi | Domyślnie |
 |---|---|---|
 | **Ustawienia** | | |
 | `showSettings` | Widzieć i zmieniać każdą stronę ustawień; dziennik serwera i kopie zapasowe mają własne opcje | Tylko admini |
 | `showAppearanceSettings` | Zmieniać ustawienia wyglądu, bez pozostałych ustawień (od 7.3.0) | Wyłączona |
+| `showAccessSettings` | Zarządzać użytkownikami, grupami, delegacjami i zastrzeżeniem, do własnych uprawnień, bez pozostałych ustawień (od 7.13.0) | Wyłączona |
 | `showConnectionsSettings` | Zarządzać ustawieniami połączeń (poświadczenia, runnery i inne), bez pozostałych ustawień (od 7.3.0) | Wyłączona |
+| `allowBackupOps` | Tworzyć kopię zapasową bazy danych i ją przywracać | Tylko admini |
+| **Obserwowalność** | | |
+| `showObservability` | Widzieć Podsumowanie, Topologia, Zasoby i Stan, bez ustawień (od 7.13.0) | Tylko admini |
 | `showLogs` | Widzieć dziennik serwera | Tylko admini |
 | `showAuditLog` | Widzieć dziennik audytu, bez pozostałych ustawień (od 7.3.0) | Tylko admini |
-| `allowBackupOps` | Tworzyć kopię zapasową bazy danych i ją przywracać | Tylko admini |
 | **Projektant** | | |
 | `showDesigner` | Widzieć projektanta i z niego korzystać | Tylko admini |
 | `allowFormDesign` | Edytować formularze, kategorie i stałe w projektancie. Bez niej tylko do odczytu (od 7.3.0) | Włączona |
@@ -79,7 +82,7 @@ Dla adminów: każda opcja [roli](roles.html), na co pozwala i kto ją ma, gdy �
 
 Niektóre opcje obejmują inne, a strona roli pokazuje te objęte jako włączone i wyszarzone:
 
-- **`showSettings`** daje też `showAppearanceSettings`, `showConnectionsSettings` i `showAuditLog`.
+- **`showSettings`** daje też `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` i `showAuditLog`.
 - **`manageAllJobs`** daje też `showAllJobLogs`, bo działanie na zadaniach każdego użytkownika oznacza ich widzenie.
 - **Opcje projektowania** mają znaczenie tylko z `showDesigner`, a `extendedTokenExpiration` tylko z `allowApiTokens`.
 - **`allowStoredJobsShare`** i **`allowStoredJobsViewAll`** mają znaczenie tylko razem z `allowStoredJobs`.

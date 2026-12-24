@@ -3,7 +3,7 @@ layout: default
 title: "Editar roles en la aplicación"
 parent: "Roles"
 nav_order: 5
-translated_from: 0fe5493f34e61bb4c715ebb7208101a233c87ac7
+translated_from: ea5195e8d27a358197018b067109d82e927fea72
 ---
 
 # Editar roles en la aplicación
@@ -30,7 +30,7 @@ Los roles se editan en **Configuración > Acceso > Roles**, y un guardado los es
 | Paso | Qué pide |
 |---|---|
 | **Detalles** | El nombre, único entre los roles, y la descripción. **Siguiente** espera un nombre que no tenga ningún otro rol |
-| **Permisos** | Las [opciones de rol](../role-options.html), en sus cuatro grupos, partiendo de los valores predeterminados de todos |
+| **Permisos** | Las [opciones de rol](../role-options.html), en sus cinco grupos, partiendo de los valores predeterminados de todos |
 | **Usuarios** | Los usuarios que nombra el rol, cada uno elegido con **Agregar usuario** |
 | **Grupos** | Los grupos que nombra el rol, cada uno elegido con **Agregar grupo** |
 

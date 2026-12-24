@@ -3,7 +3,7 @@ layout: default
 title: "Akceptacje"
 parent: "Zastrzeżenie"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Akceptacje
@@ -51,4 +51,4 @@ Ich akceptacje zostają usunięte, a zastrzeżenie pojawia się przy ich następ
 
 ## W dzienniku audytu
 
-[Dziennik audytu](../production/logs.html#audit-trail) zapisuje też każdą akceptację, każde odrzucenie i każdą zmianę zastrzeżenia. Odrzucenie widać tam, a nie na karcie **Akceptacje**.
+[Dziennik audytu](../observability/audit-log.html) zapisuje też każdą akceptację, każde odrzucenie i każdą zmianę zastrzeżenia. Odrzucenie widać tam, a nie na karcie **Akceptacje**.

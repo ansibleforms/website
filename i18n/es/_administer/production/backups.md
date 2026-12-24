@@ -4,7 +4,7 @@ title: "Copias de seguridad"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5b736b5e4e43d6ee944ab5c28e135fc2b52c2719
+translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
 ---
 
 # Copias de seguridad
@@ -104,7 +104,7 @@ Una copia sale del host, y vuelve o va a otro host, como un único archivo `.tar
 | **Descargar** | En el menú de la fila de una copia y en su página, desde la 7.4.0. Guarda la carpeta de la copia como `ansibleforms-backup-<folder>.tar.gz`. |
 | **Importar copia de seguridad** | Sobre la lista, desde la 7.11.0. Toma un archivo descargado y una descripción opcional, que sustituye a la del propio archivo, y lo añade a la lista como una copia nueva. Todavía no se restaura nada. |
 
-Una importación acepta como mucho 10 GiB, y 20 GiB una vez descomprimida. Se rechaza un archivo que no sea una copia hecha por AnsibleForms, o que no tenga un volcado de la base de datos. Ambas acciones se escriben en el [registro de auditoría](logs.html#audit-trail). Un archivo descargado contiene toda la base de datos y el archivo de entorno con sus demás credenciales, como `DB_PASSWORD`, así que protégelo tanto como la propia instancia.
+Una importación acepta como mucho 10 GiB, y 20 GiB una vez descomprimida. Se rechaza un archivo que no sea una copia hecha por AnsibleForms, o que no tenga un volcado de la base de datos. Ambas acciones se escriben en el [registro de auditoría](../observability/audit-log.html). Un archivo descargado contiene toda la base de datos y el archivo de entorno con sus demás credenciales, como `DB_PASSWORD`, así que protégelo tanto como la propia instancia.
 
 ---
 

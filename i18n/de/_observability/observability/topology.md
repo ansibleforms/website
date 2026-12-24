@@ -1,0 +1,40 @@
+---
+layout: default
+title: "Topologie"
+nav_order: 3
+translated_from: 85cc3a83b0dcca59edbc839dab8af85219276037
+---
+
+# Topologie
+{: .no_toc }
+
+Die Controller-Knoten, die Runner und die Builder, und wie jeder verbunden ist
+{: .fs-6 .fw-300 }
+
+1. TOC
+{:toc}
+
+---
+
+## Der Graph
+
+Die Controller-Knoten stehen links, die Builder rechts und die Runner darunter. Die Linie zu jedem ist durchgezogen, solange er verbunden ist, und sonst gestrichelt. Der Graph lässt sich ziehen, zoomen und im Vollbild öffnen. Er aktualisiert sich alle 10 Sekunden, und **Aktualisieren** fragt jeden Runner neu ab.
+
+---
+
+## Die Details einer Karte
+
+Ein Klick auf eine Karte zeigt, was über sie bekannt ist:
+
+* Ihr Zustand und der Grund, wenn sie nicht verbunden ist
+* Ihre Version, markiert, wenn sie älter als die des Controllers ist
+* Die Jobs, die gerade darauf laufen
+* **Verbindung testen** und eine Schaltfläche zu ihrer Seite, für Benutzer, die diese Seite öffnen dürfen
+
+Ein Runner oder ein Builder, der auf Freigabe wartet, wird dort freigegeben oder abgelehnt, von einem Benutzer, der das darf.
+
+---
+
+## Einen Runner oder Builder hinzufügen
+
+Ein Admin kann von dieser Seite aus einen Runner hinzufügen, ein Benutzer mit der Rollenoption `manageBuilders` einen Builder. Die Dialoge sind die von **Einstellungen > Verbindungen**.

@@ -35,6 +35,8 @@ just_the_docs:
       name: "Anmeldedaten und Secrets"
     notifications:
       name: "Benachrichtigungen"
+    observability:
+      name: "Observability"
     administer:
       name: "Administration"
     git:

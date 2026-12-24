@@ -4,7 +4,7 @@ title: "Bastionado"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # Bastionado
@@ -140,6 +140,6 @@ Algunas [opciones de rol](../repositories/role-options.html) dan más de lo que 
 | `allowFileUploads` | Permite al usuario subir archivos a través de los campos de archivo de un formulario. Activado para todos los usuarios salvo que un rol lo desactive. |
 | `allowChat`, `allowMcp` | Permiten al usuario usar el asistente de chat y el servidor MCP, cuando están activados. `allowChat` está activado para todos los usuarios salvo que un rol lo desactive, y `allowMcp` sigue a `allowChat` salvo que un rol lo defina. |
 
-Un usuario sin el rol `admin` no recibe ninguna de las opciones de nivel admin anteriores salvo que un rol se las dé. Cuando el rol `admin` no define ninguna opción, sus usuarios reciben `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` y, desde la 7.7.0, `allowApiTokens`. `extendedTokenExpiration` sigue desactivada incluso para el rol `admin`: actívala en los roles que la necesiten.
+Un usuario sin el rol `admin` no recibe ninguna de las opciones de nivel admin anteriores salvo que un rol se las dé. Cuando el rol `admin` no define ninguna opción, sus usuarios reciben `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `showObservability`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` y, desde la 7.7.0, `allowApiTokens`. `extendedTokenExpiration` sigue desactivada incluso para el rol `admin`: actívala en los roles que la necesiten.
 
 Cuando varios roles de un usuario definen la misma opción, gana `false`, salvo para `admin`, que basta con que la dé un rol. Las opciones del rol `default` solo rellenan las opciones que ninguno de los roles propios del usuario define; nunca las anulan.

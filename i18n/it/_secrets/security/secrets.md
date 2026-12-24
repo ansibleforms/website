@@ -4,7 +4,7 @@ title: "Chiavi di cifratura"
 nav_order: 4
 has_children: true
 has_toc: false
-translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
+translated_from: cd6717dc660d1e7772611bbdceee37cba883f79e
 ---
 
 # Chiavi di cifratura
@@ -34,7 +34,7 @@ Impostali entrambi prima che l'istanza contenga dati reali:
 2. Mettili nell'ambiente del server, mai in un file di cui fai il commit.
 3. Conserva una copia di entrambi nel tuo gestore di segreti: AnsibleForms non li mostra mai, e li lascia fuori dai suoi backup.
 
-Finché ne manca uno, ogni avvio registra un avviso `[SECURITY]`, e il controllo **Segreti** del [Monitoraggio](../production/monitoring.html) è ambra.
+Finché ne manca uno, ogni avvio registra un avviso `[SECURITY]`, e il controllo **Segreti** del [Stato](../observability/status.html) è ambra.
 
 ---
 

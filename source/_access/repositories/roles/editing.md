@@ -29,7 +29,7 @@ The roles are edited under **Settings > Access > Roles**, and a save writes them
 | Step | What it asks |
 |---|---|
 | **Details** | The name, unique among the roles, and the description. **Next** waits for a name no other role has |
-| **Permissions** | The [role options](../role-options.html), in their four groups, starting from everyone's defaults |
+| **Permissions** | The [role options](../role-options.html), in their five groups, starting from everyone's defaults |
 | **Users** | The users the role names, each picked with **Add user** |
 | **Groups** | The groups the role names, each picked with **Add group** |
 

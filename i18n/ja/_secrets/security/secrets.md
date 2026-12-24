@@ -4,7 +4,7 @@ title: "暗号化キー"
 nav_order: 4
 has_children: true
 has_toc: false
-translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
+translated_from: cd6717dc660d1e7772611bbdceee37cba883f79e
 ---
 
 # 暗号化キー
@@ -34,7 +34,7 @@ translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
 2. それらをサーバーの環境に設定します。コミットするファイルには決して書かないでください。
 3. 両方の控えをシークレット管理ツールに保管します。AnsibleForms がそれらを表示することはなく、バックアップにも含めません。
 
-どちらかがない間は、起動のたびに `[SECURITY]` の警告がログに記録され、 [監視](../production/monitoring.html) の **シークレット** のチェックが黄色になります。
+どちらかがない間は、起動のたびに `[SECURITY]` の警告がログに記録され、 [ステータス](../observability/status.html) の **シークレット** のチェックが黄色になります。
 
 ---
 

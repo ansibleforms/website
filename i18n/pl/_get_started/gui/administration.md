@@ -11,13 +11,13 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
+translated_from: 8e48cbdfd99737efce6489df13935121190c646a
 ---
 
 # Administracja
 {: .no_toc }
 
-Menu Ustawienia: system, wygląd, dostęp, połączenia i dzienniki
+Menu Ustawienia: system, wygląd, dostęp i połączenia, oraz strony obserwowalności
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ Menu Ustawienia: system, wygląd, dostęp, połączenia i dzienniki
 
 ## Menu Ustawienia
 
-**Ustawienia** w nagłówku otwierają strony administracyjne, pogrupowane w menu po lewej w sekcjach **System**, **Wygląd**, **Dostęp**, **Połączenia** i **Dzienniki**. Każda pozycja jest widoczna tylko dla użytkownika z opcją roli, której wymaga jej strona: `allowBackupOps` dla **Kopie zapasowe**, `showLogs` dla **Dziennik serwera** i `showSettings` dla wszystkich pozostałych stron. Od wersji 7.3.0 trzy opcje otwierają część z nich bez reszty:
+**Ustawienia** w nagłówku otwierają strony administracyjne, pogrupowane w menu po lewej w sekcjach **System**, **Wygląd**, **Dostęp** i **Połączenia**. Każda pozycja jest widoczna tylko dla użytkownika z opcją roli, której wymaga jej strona: `allowBackupOps` dla **Kopie zapasowe** i `showSettings` dla wszystkich pozostałych stron. Od wersji 7.3.0 trzy opcje otwierają część z nich bez reszty:
 
 | Opcja roli | Otwiera |
 |---|---|
 | `showAppearanceSettings` | Strony **Wygląd** |
+| `showAccessSettings` | Strony **Dostęp**, z wyjątkiem **LDAP** i **SSO**, od wersji 7.13.0; można zmieniać tylko to, co nie ma więcej uprawnień niż sam użytkownik |
 | `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog**; repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
-| `showAuditLog` | **Dziennik audytu** |
 
 Opcje ról opisuje strona [Role](../repositories/role-options.html).
 
@@ -62,7 +62,6 @@ Sama instancja: jej ustawienia, jej stan i jej kopie zapasowe.
 | Strona | Do czego służy |
 |---|---|
 | **Ogólne** | Zmienne środowiskowe, w kartach od Serwer do Rejestrowanie. Zobacz [Zmienne środowiskowe](../customization/). |
-| **Stan** | Kondycja instancji i systemów, od których zależy, w kartach Testy i Informacje. Zobacz [Monitorowanie](../production/monitoring.html). |
 | **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych i lokalnych folderów Projektanta. Zobacz [Kopie zapasowe](../production/backups.html). |
 
 ![Ustawienia > Ogólne](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 
 ---
 
-## Dzienniki
+## Obserwowalność
 
-Co wydarzyło się na instancji.
+Jak działa instancja i co się na niej wydarzyło, od wersji 7.13.0 w **Obserwowalność** w nagłówku. Zobacz [Strony obserwowalności](../observability/).
 
-| Strona | Do czego służy |
+| Strona | Co pokazuje |
 |---|---|
-| **Dziennik audytu** | Kto co zmienił i czy było to dozwolone, z filtrowaniem według użytkownika, akcji i wyniku. Zobacz [Ślad audytu](../production/logs.html#audit-trail). |
-| **Dziennik serwera** | Własny dziennik serwera, do rozwiązywania problemów. Zobacz [Dzienniki](../production/logs.html). |
+| [**Podsumowanie**](../observability/summary.html) | Co teraz działa, jak minął dzień i co wymaga uwagi |
+| [**Topologia**](../observability/topology.html) | Węzły kontrolera, runnery i buildery oraz sposób połączenia każdego z nich |
+| [**Zasoby**](../observability/resources.html) | Procesor, pamięć i dysk, których używa serwer |
+| [**Stan**](../observability/status.html) | Kondycja instancji i systemów, od których zależy |
+| [**Dziennik audytu**](../observability/audit-log.html) | Kto co zmienił i czy było to dozwolone |
+| [**Dziennik serwera**](../production/logs.html) | Własny dziennik serwera, do rozwiązywania problemów |
 
 ### Dziennik serwera
 
 Ostatnie wiersze dzisiejszego dziennika, najnowsze na dole, śledzone w miarę zapisywania. Data przed polem wyszukiwania otwiera inny dzień, a pole wyszukiwania filtruje wiersze (wyrażenie regularne). **Resetuj** wraca do dzisiejszego dziennika bez wyszukiwania, a **Pobierz** zapisuje cały dziennik pokazywanego dnia.
 
-![Dzienniki > Dziennik serwera](../assets/screenshots/logs.jpg)
+![Obserwowalność > Dziennik serwera](../assets/screenshots/logs.jpg)
 
 ---
 

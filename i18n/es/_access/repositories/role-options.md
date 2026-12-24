@@ -3,7 +3,7 @@ layout: default
 title: "Opciones de rol"
 parent: "Roles"
 nav_order: 4
-translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
+translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
 ---
 
 # Opciones de rol
@@ -23,17 +23,20 @@ Para admins: cada opción de un [rol](roles.html), qué permite y quién la tien
 
 ## Las opciones
 
-Las `options` de un rol activan o desactivan funciones para sus miembros. La página del rol las muestra en cuatro grupos, cada opción con una (i) que dice lo que da, el mismo texto que muestra la vista **Permisos** del perfil:
+Las `options` de un rol activan o desactivan funciones para sus miembros. La página del rol las muestra en cinco grupos, cada opción con una (i) que dice lo que da, el mismo texto que muestra la vista **Permisos** del perfil:
 
 | Opción | Permite al usuario | Predeterminado |
 |---|---|---|
 | **Configuración** | | |
 | `showSettings` | Ver y cambiar todas las páginas de configuración; el registro del servidor y las copias de seguridad tienen sus propias opciones | Solo admins |
 | `showAppearanceSettings` | Cambiar la configuración de apariencia, sin el resto de la configuración (desde la 7.3.0) | Desactivado |
+| `showAccessSettings` | Gestionar los usuarios, los grupos, las delegaciones y el aviso legal, hasta sus propios permisos, sin el resto de la configuración (desde la 7.13.0) | Desactivado |
 | `showConnectionsSettings` | Gestionar la configuración de conexiones (credenciales, runners y más), sin el resto de la configuración (desde la 7.3.0) | Desactivado |
+| `allowBackupOps` | Hacer copias de seguridad de la base de datos y restaurarla | Solo admins |
+| **Observabilidad** | | |
+| `showObservability` | Ver Resumen, Topología, Recursos y Estado, sin la configuración (desde la 7.13.0) | Solo admins |
 | `showLogs` | Ver el registro del servidor | Solo admins |
 | `showAuditLog` | Ver el registro de auditoría, sin el resto de la configuración (desde la 7.3.0) | Solo admins |
-| `allowBackupOps` | Hacer copias de seguridad de la base de datos y restaurarla | Solo admins |
 | **Diseñador** | | |
 | `showDesigner` | Ver y usar el diseñador | Solo admins |
 | `allowFormDesign` | Editar los formularios, las categorías y las constantes en el diseñador. Sin ella, solo lectura (desde la 7.3.0) | Activado |
@@ -79,7 +82,7 @@ Las `options` de un rol activan o desactivan funciones para sus miembros. La pá
 
 Algunas opciones incluyen otras, y la página del rol muestra las incluidas activadas y en gris:
 
-- **`showSettings`** da también `showAppearanceSettings`, `showConnectionsSettings` y `showAuditLog`.
+- **`showSettings`** da también `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` y `showAuditLog`.
 - **`manageAllJobs`** da también `showAllJobLogs`, ya que actuar sobre los trabajos de todos implica verlos.
 - **Las opciones de diseño** solo cuentan con `showDesigner`, y `extendedTokenExpiration` solo con `allowApiTokens`.
 - **`allowStoredJobsShare`** y **`allowStoredJobsViewAll`** solo cuentan con `allowStoredJobs`.

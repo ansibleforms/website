@@ -3,7 +3,7 @@ layout: default
 title: "Aceptaciones"
 parent: "Aviso legal"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Aceptaciones
@@ -51,4 +51,4 @@ Se borran sus aceptaciones, y reciben el aviso legal en su próxima página o ac
 
 ## En el registro de auditoría
 
-El [registro de auditoría](../production/logs.html#audit-trail) también guarda cada aceptación, cada rechazo y cada cambio del aviso legal. Un rechazo aparece ahí, no en la pestaña **Aceptaciones**.
+El [registro de auditoría](../observability/audit-log.html) también guarda cada aceptación, cada rechazo y cada cambio del aviso legal. Un rechazo aparece ahí, no en la pestaña **Aceptaciones**.

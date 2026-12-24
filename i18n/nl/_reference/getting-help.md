@@ -2,7 +2,7 @@
 layout: default
 title: "Hulp krijgen"
 nav_order: 4
-translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
+translated_from: feceee6e8fabbe163b7f578b244e5ef52f2bcc94
 ---
 
 # Hulp krijgen
@@ -22,7 +22,7 @@ De meeste antwoorden staan al ergens beschreven; even kijken bespaart vaak een r
 
 1. Doorzoek deze site met het zoekvak bovenaan elke pagina.
 2. Zoek de exacte foutmelding op in [Problemen oplossen](troubleshooting.html), en blader door de [FAQ](faq.html).
-3. Controleer **Instellingen > Logboeken > Serverlog** en **Instellingen > Systeem > Status**, die de meeste configuratieproblemen melden.
+3. Controleer **Observability > Logboeken > Serverlog** en **Observability > Overzicht > Status**, die de meeste configuratieproblemen melden.
 4. Bekijk de [Changelog](changelog.html): het probleem kan in een nieuwere release al zijn opgelost.
 
 ---

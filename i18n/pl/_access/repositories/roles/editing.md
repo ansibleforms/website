@@ -3,7 +3,7 @@ layout: default
 title: "Edytowanie ról w aplikacji"
 parent: "Role"
 nav_order: 5
-translated_from: 0fe5493f34e61bb4c715ebb7208101a233c87ac7
+translated_from: ea5195e8d27a358197018b067109d82e927fea72
 ---
 
 # Edytowanie ról w aplikacji
@@ -30,7 +30,7 @@ Role edytuje się w **Ustawienia > Dostęp > Role**, a przy zapisie trafiają z 
 | Etap | O co pyta |
 |---|---|
 | **Szczegóły** | Nazwa, unikalna wśród ról, i opis. **Dalej** czeka na nazwę, której nie ma żadna inna rola |
-| **Uprawnienia** | [Opcje ról](../role-options.html) w czterech grupach, zaczynając od wartości domyślnych dla wszystkich |
+| **Uprawnienia** | [Opcje ról](../role-options.html) w pięciu grupach, zaczynając od wartości domyślnych dla wszystkich |
 | **Użytkownicy** | Użytkownicy wskazani w roli, każdy wybrany przez **Dodaj użytkownika** |
 | **Grupy** | Grupy wskazane w roli, każda wybrana przez **Dodaj grupę** |
 

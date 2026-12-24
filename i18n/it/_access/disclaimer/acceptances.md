@@ -3,7 +3,7 @@ layout: default
 title: "Accettazioni"
 parent: "Disclaimer"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Accettazioni
@@ -51,4 +51,4 @@ Le loro accettazioni vengono cancellate, e gli utenti ricevono il disclaimer all
 
 ## Nel registro di audit
 
-Il [registro di audit](../production/logs.html#audit-trail) registra anche ogni accettazione, ogni rifiuto e ogni modifica del disclaimer. Un rifiuto compare lì, non nella scheda **Accettazioni**.
+Il [registro di audit](../observability/audit-log.html) registra anche ogni accettazione, ogni rifiuto e ogni modifica del disclaimer. Un rifiuto compare lì, non nella scheda **Accettazioni**.

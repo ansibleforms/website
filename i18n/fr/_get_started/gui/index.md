@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 description: "Captures d'écran et visite de l'interface graphique"
 permalink: /gui/
-translated_from: f744672085dae1eac380be177c659c1f6afc8a45
+translated_from: 7fb76e56e22bace594eac4d614d6a74a0bf94ba2
 ---
 
 # Visite de l'interface
@@ -29,5 +29,5 @@ Chaque groupe d'écrans a sa propre page :
 |---|---|
 | [Formulaires et jobs](forms-and-jobs.html) | La connexion, le tableau de bord, remplir un formulaire et suivre ses jobs |
 | [Concepteur et git](designer-and-git.html) | Modifier des formulaires et les garder dans git |
-| [Administration](administration.html) | Le menu Paramètres : le système, son apparence, les accès, les connexions et les journaux |
+| [Administration](administration.html) | Le menu Paramètres : le système, son apparence, les accès et les connexions, et les pages d'observabilité |
 | [Paramètres personnels](personal-settings.html) | Votre profil et le thème sombre |

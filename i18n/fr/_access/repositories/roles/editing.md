@@ -3,7 +3,7 @@ layout: default
 title: "Modifier les rôles dans l'application"
 parent: "Rôles"
 nav_order: 5
-translated_from: 0fe5493f34e61bb4c715ebb7208101a233c87ac7
+translated_from: ea5195e8d27a358197018b067109d82e927fea72
 ---
 
 # Modifier les rôles dans l'application
@@ -30,7 +30,7 @@ Les rôles se modifient sous **Paramètres > Accès > Rôles**, et un enregistre
 | Étape | Ce qu'elle demande |
 |---|---|
 | **Détails** | Le nom, unique parmi les rôles, et la description. **Suivant** attend un nom qu'aucun autre rôle ne porte |
-| **Autorisations** | Les [options de rôle](../role-options.html), dans leurs quatre groupes, en partant des valeurs par défaut de tous |
+| **Autorisations** | Les [options de rôle](../role-options.html), dans leurs cinq groupes, en partant des valeurs par défaut de tous |
 | **Utilisateurs** | Les utilisateurs que nomme le rôle, chacun choisi avec **Ajouter un utilisateur** |
 | **Groupes** | Les groupes que nomme le rôle, chacun choisi avec **Ajouter un groupe** |
 

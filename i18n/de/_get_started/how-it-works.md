@@ -2,7 +2,7 @@
 layout: default
 title: "Wie es funktioniert"
 nav_order: 2
-translated_from: 7d66debcac6068262f69c4cb4e81bcf28421fd6f
+translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 ---
 
 # Wie es funktioniert
@@ -226,7 +226,7 @@ Es ist die MySQL-Datenbank `AnsibleForms`, beim ersten Start angelegt, sofern `A
 | **Erscheinungsbild** | Die Einstellungen zum [Erscheinungsbild](appearance.html), die Labels und die Ankündigungen | Ja |
 | **Haftungsausschluss** | Die Versionen des [Haftungsausschlusses](disclaimer.html) und wer sie akzeptiert hat | Ja, die Versionen |
 | **API-Token** | Welche [API-Token](profile/api-token.html) Benutzer erstellt haben, nicht die Token selbst, und die vorzeitig beendeten Sitzungen | Nein |
-| **Audit-Protokoll** | Wer was geändert hat, und wann (siehe [Protokolle](production/logs.html)) | Nein |
+| **Audit-Protokoll** | Wer was geändert hat, und wann (siehe [Audit-Protokoll](observability/audit-log.html)) | Nein |
 
 ### Im persistenten Ordner
 {: .no_toc }

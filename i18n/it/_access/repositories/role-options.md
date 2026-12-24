@@ -3,7 +3,7 @@ layout: default
 title: "Opzioni dei ruoli"
 parent: "Ruoli"
 nav_order: 4
-translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
+translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
 ---
 
 # Opzioni dei ruoli
@@ -23,17 +23,20 @@ Per gli admin: ogni opzione di un [ruolo](roles.html), cosa permette e chi la ha
 
 ## Le opzioni
 
-Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri. La pagina del ruolo le mostra in quattro gruppi, ogni opzione con una (i) che dice cosa concede, lo stesso testo mostrato dalla vista **Permessi** del profilo:
+Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri. La pagina del ruolo le mostra in cinque gruppi, ogni opzione con una (i) che dice cosa concede, lo stesso testo mostrato dalla vista **Permessi** del profilo:
 
 | Opzione | Permette all'utente di | Predefinito |
 |---|---|---|
 | **Impostazioni** | | |
 | `showSettings` | Vedere e modificare ogni pagina delle impostazioni; il log del server e i backup hanno opzioni proprie | Solo admin |
 | `showAppearanceSettings` | Modificare le impostazioni dell'aspetto, senza le altre impostazioni (dalla 7.3.0) | Disattivato |
+| `showAccessSettings` | Gestire gli utenti, i gruppi, le deleghe e il disclaimer, fino ai propri diritti, senza le altre impostazioni (dalla 7.13.0) | Disattivato |
 | `showConnectionsSettings` | Gestire le impostazioni delle connessioni (credenziali, runner e altro), senza le altre impostazioni (dalla 7.3.0) | Disattivato |
+| `allowBackupOps` | Fare il backup del database e ripristinarlo | Solo admin |
+| **Osservabilità** | | |
+| `showObservability` | Vedere Riepilogo, Topologia, Risorse e Stato, senza le impostazioni (dalla 7.13.0) | Solo admin |
 | `showLogs` | Vedere il log del server | Solo admin |
 | `showAuditLog` | Vedere il registro di audit, senza le altre impostazioni (dalla 7.3.0) | Solo admin |
-| `allowBackupOps` | Fare il backup del database e ripristinarlo | Solo admin |
 | **Designer** | | |
 | `showDesigner` | Vedere e usare il designer | Solo admin |
 | `allowFormDesign` | Modificare i moduli, le categorie e le costanti nel designer. Senza, sola lettura (dalla 7.3.0) | Attivo |
@@ -79,7 +82,7 @@ Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri.
 
 Alcune opzioni ne includono altre, e la pagina del ruolo mostra quelle incluse attive e in grigio:
 
-- **`showSettings`** concede anche `showAppearanceSettings`, `showConnectionsSettings` e `showAuditLog`.
+- **`showSettings`** concede anche `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` e `showAuditLog`.
 - **`manageAllJobs`** concede anche `showAllJobLogs`, perché agire sui job di tutti gli utenti significa vederli.
 - **Le opzioni di design** contano solo con `showDesigner`, e `extendedTokenExpiration` solo con `allowApiTokens`.
 - **`allowStoredJobsShare`** e **`allowStoredJobsViewAll`** contano solo con `allowStoredJobs`.

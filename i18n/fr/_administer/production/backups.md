@@ -4,7 +4,7 @@ title: "Sauvegardes"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5b736b5e4e43d6ee944ab5c28e135fc2b52c2719
+translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
 ---
 
 # Sauvegardes
@@ -104,7 +104,7 @@ Une sauvegarde quitte l'hôte, et y revient ou passe sur un autre hôte, sous fo
 | **Télécharger** | Dans le menu de la ligne d'une sauvegarde et sur sa page, depuis la 7.4.0. Enregistre le dossier de la sauvegarde sous `ansibleforms-backup-<folder>.tar.gz`. |
 | **Importer une sauvegarde** | Au-dessus de la liste, depuis la 7.11.0. Prend un fichier téléchargé et une description facultative, qui remplace celle de l'archive, et l'ajoute à la liste comme nouvelle sauvegarde. Rien n'est encore restauré. |
 
-Un import accepte 10 GiB au plus, et 20 GiB une fois décompressé. Une archive qui n'est pas une sauvegarde faite par AnsibleForms, ou qui n'a pas de dump de base de données, est refusée. Les deux actions sont écrites dans le [journal d'audit](logs.html#audit-trail). Un fichier téléchargé contient toute la base de données et le fichier d'environnement avec ses autres identifiants, comme `DB_PASSWORD` : protégez-le donc autant que l'instance elle-même.
+Un import accepte 10 GiB au plus, et 20 GiB une fois décompressé. Une archive qui n'est pas une sauvegarde faite par AnsibleForms, ou qui n'a pas de dump de base de données, est refusée. Les deux actions sont écrites dans le [journal d'audit](../observability/audit-log.html). Un fichier téléchargé contient toute la base de données et le fichier d'environnement avec ses autres identifiants, comme `DB_PASSWORD` : protégez-le donc autant que l'instance elle-même.
 
 ---
 

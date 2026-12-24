@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 description: "Screenshot e panoramica dell'interfaccia grafica"
 permalink: /gui/
-translated_from: f744672085dae1eac380be177c659c1f6afc8a45
+translated_from: 7fb76e56e22bace594eac4d614d6a74a0bf94ba2
 ---
 
 # Tour dell'interfaccia
@@ -29,5 +29,5 @@ Ogni gruppo di schermate ha la sua pagina:
 |---|---|
 | [Moduli e job](forms-and-jobs.html) | L'accesso, la dashboard, la compilazione di un modulo e il monitoraggio dei suoi job |
 | [Designer e git](designer-and-git.html) | Modificare i moduli e tenerli in git |
-| [Amministrazione](administration.html) | Il menu Impostazioni: il sistema, il suo aspetto, l'accesso, le connessioni e i log |
+| [Amministrazione](administration.html) | Il menu Impostazioni: il sistema, il suo aspetto, l'accesso e le connessioni, e le pagine di osservabilità |
 | [Impostazioni personali](personal-settings.html) | Il tuo profilo e il tema scuro |

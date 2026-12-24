@@ -4,7 +4,7 @@ title: "Backups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5b736b5e4e43d6ee944ab5c28e135fc2b52c2719
+translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
 ---
 
 # Backups
@@ -104,7 +104,7 @@ Ein Backup verlässt den Host und kommt zurück oder geht auf einen anderen Host
 | **Herunterladen** | Im Zeilenmenü eines Backups und auf seiner Seite, ab 7.4.0. Speichert den Backup-Ordner als `ansibleforms-backup-<folder>.tar.gz`. |
 | **Backup importieren** | Über der Liste, ab 7.11.0. Nimmt eine heruntergeladene Datei und eine optionale Beschreibung entgegen, die die des Archivs ersetzt, und fügt sie der Liste als neues Backup hinzu. Wiederhergestellt wird dabei noch nichts. |
 
-Ein Import nimmt höchstens 10 GiB an, entpackt 20 GiB. Ein Archiv, das kein von AnsibleForms erstelltes Backup ist oder keinen Datenbank-Dump hat, wird abgelehnt. Beide Aktionen werden in den [Audit-Trail](logs.html#audit-trail) geschrieben. Eine heruntergeladene Datei enthält die gesamte Datenbank und die Umgebungsdatei mit ihren übrigen Anmeldedaten, etwa `DB_PASSWORD`; bewahren Sie sie daher so sicher auf wie die Instanz selbst.
+Ein Import nimmt höchstens 10 GiB an, entpackt 20 GiB. Ein Archiv, das kein von AnsibleForms erstelltes Backup ist oder keinen Datenbank-Dump hat, wird abgelehnt. Beide Aktionen werden in den [Audit-Trail](../observability/audit-log.html) geschrieben. Eine heruntergeladene Datei enthält die gesamte Datenbank und die Umgebungsdatei mit ihren übrigen Anmeldedaten, etwa `DB_PASSWORD`; bewahren Sie sie daher so sicher auf wie die Instanz selbst.
 
 ---
 

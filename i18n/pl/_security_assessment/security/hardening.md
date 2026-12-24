@@ -4,7 +4,7 @@ title: "Utwardzanie"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # Utwardzanie
@@ -140,6 +140,6 @@ Niektóre [opcje ról](../repositories/role-options.html) dają więcej, niż su
 | `allowFileUploads` | Pozwala użytkownikowi przesyłać pliki przez pola plików formularza. Włączona dla każdego użytkownika, chyba że rola ją wyłącza. |
 | `allowChat`, `allowMcp` | Pozwalają użytkownikowi korzystać z asystenta czatu i serwera MCP, gdy są włączone. `allowChat` jest włączona dla każdego użytkownika, chyba że rola ją wyłącza, a `allowMcp` podąża za `allowChat`, chyba że rola ją ustawia. |
 
-Użytkownik bez roli `admin` nie dostaje żadnej z powyższych opcji na poziomie admina, chyba że da mu ją rola. Gdy rola `admin` nie ustawia żadnych opcji, jej użytkownicy dostają `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` i, od wersji 7.7.0, `allowApiTokens`. `extendedTokenExpiration` pozostaje wyłączona nawet dla roli `admin`: ustaw ją w rolach, które jej potrzebują.
+Użytkownik bez roli `admin` nie dostaje żadnej z powyższych opcji na poziomie admina, chyba że da mu ją rola. Gdy rola `admin` nie ustawia żadnych opcji, jej użytkownicy dostają `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `showObservability`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` i, od wersji 7.7.0, `allowApiTokens`. `extendedTokenExpiration` pozostaje wyłączona nawet dla roli `admin`: ustaw ją w rolach, które jej potrzebują.
 
 Gdy kilka ról użytkownika ustawia tę samą opcję, wygrywa `false`, z wyjątkiem `admin`, do której nadania wystarczy jedna rola. Opcje roli `default` uzupełniają tylko opcje, których nie ustawia żadna z własnych ról użytkownika; nigdy ich nie unieważniają.

@@ -3,7 +3,7 @@ layout: default
 title: "ロールオプション"
 parent: "ロール"
 nav_order: 4
-translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
+translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
 ---
 
 # ロールオプション
@@ -23,17 +23,20 @@ translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 
 ## オプション
 
-ロールの `options` は、そのメンバーに対して機能をオン／オフにします。ロールのページでは 4 つのグループに分けて表示され、各オプションには何ができるようになるかを説明する (i) があります。プロフィールの **権限** ビューと同じテキストです。
+ロールの `options` は、そのメンバーに対して機能をオン／オフにします。ロールのページでは 5 つのグループに分けて表示され、各オプションには何ができるようになるかを説明する (i) があります。プロフィールの **権限** ビューと同じテキストです。
 
 | オプション | ユーザーにできること | 既定値 |
 |---|---|---|
 | **設定** | | |
 | `showSettings` | すべての設定ページの表示と変更。サーバーログとバックアップには専用のオプションがあります | 管理者のみ |
 | `showAppearanceSettings` | ほかの設定なしで、外観の設定を変更（7.3.0 から） | オフ |
+| `showAccessSettings` | ほかの設定なしで、自分の権限の範囲内でユーザー、グループ、委任、免責事項を管理（7.13.0 から） | オフ |
 | `showConnectionsSettings` | ほかの設定なしで、接続の設定（認証情報、ランナーなど）を管理（7.3.0 から） | オフ |
+| `allowBackupOps` | データベースのバックアップと復元 | 管理者のみ |
+| **可観測性** | | |
+| `showObservability` | 設定なしで、概要、トポロジー、リソース、ステータスを表示（7.13.0 から） | 管理者のみ |
 | `showLogs` | サーバーログの表示 | 管理者のみ |
 | `showAuditLog` | ほかの設定なしで、監査ログを表示（7.3.0 から） | 管理者のみ |
-| `allowBackupOps` | データベースのバックアップと復元 | 管理者のみ |
 | **デザイナー** | | |
 | `showDesigner` | デザイナーの表示と使用 | 管理者のみ |
 | `allowFormDesign` | デザイナーでフォーム、カテゴリ、定数を編集。ない場合は読み取り専用（7.3.0 から） | オン |
@@ -79,7 +82,7 @@ translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 
 ほかのオプションを含むオプションもあり、ロールのページでは含まれるオプションがオンかつグレー表示になります。
 
-- **`showSettings`** は `showAppearanceSettings` 、 `showConnectionsSettings` 、 `showAuditLog` も与えます。
+- **`showSettings`** は `showAppearanceSettings` 、 `showAccessSettings` 、 `showConnectionsSettings` 、 `showObservability` 、 `showAuditLog` も与えます。
 - **`manageAllJobs`** は `showAllJobLogs` も与えます。すべてのユーザーのジョブを操作するには、それらを見る必要があるためです。
 - **デザインのオプション** は `showDesigner` がある場合だけ、 `extendedTokenExpiration` は `allowApiTokens` がある場合だけ意味を持ちます。
 - **`allowStoredJobsShare`** と **`allowStoredJobsViewAll`** は、 `allowStoredJobs` がある場合にだけ意味を持ちます。

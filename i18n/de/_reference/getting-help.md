@@ -2,7 +2,7 @@
 layout: default
 title: "Hilfe erhalten"
 nav_order: 4
-translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
+translated_from: feceee6e8fabbe163b7f578b244e5ef52f2bcc94
 ---
 
 # Hilfe erhalten
@@ -22,7 +22,7 @@ Die meisten Antworten sind bereits aufgeschrieben; ein kurzer Blick erspart oft 
 
 1. Durchsuchen Sie diese Website mit dem Suchfeld oben auf jeder Seite.
 2. Schlagen Sie die genaue Fehlermeldung unter [Fehlerbehebung](troubleshooting.html) nach und überfliegen Sie die [FAQ](faq.html).
-3. Prüfen Sie **Einstellungen > Protokolle > Serverprotokoll** und **Einstellungen > System > Status**, die die meisten Konfigurationsprobleme melden.
+3. Prüfen Sie **Observability > Protokolle > Serverprotokoll** und **Observability > Übersicht > Status**, die die meisten Konfigurationsprobleme melden.
 4. Prüfen Sie das [Changelog](changelog.html): Das Problem ist vielleicht in einer neueren Version bereits behoben.
 
 ---
