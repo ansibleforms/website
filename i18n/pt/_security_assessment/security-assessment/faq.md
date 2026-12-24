@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ da avaliação"
 nav_order: 7
-translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
+translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
 ---
 
 # FAQ da avaliação

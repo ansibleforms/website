@@ -2,7 +2,7 @@
 layout: default
 title: "Desenvolupament segur"
 nav_order: 4
-translated_from: 97006fa6fe6df0e8b684bf3e23233ab31bcacdb0
+translated_from: 58da0863976e7cc2fe4f4442a030d3266c596abe
 ---
 
 # Desenvolupament segur
