@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
+translated_from: 5af0c6492608153788e4b947b7d5b97d7f1f28b9
 ---
 
 # Assistent de xat
@@ -45,6 +45,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **El model no pot llançar res.** Prepara un resum d'un sol ús; Llança el torna a comprovar abans d'executar-lo.
 - **L'usuari tria els destins.** Les opcions i els noms obligatoris venen de l'usuari, mai del model.
 - **Escriure "sí" o "llança" no fa res.** Només el botó llança una tasca.
+- **Es pot demanar una simulació.** A partir de la 7.13.0, una petició com "prova-ho primer" prepara un llançament en [mode check](../jobs/actions.html#check-mode), per a un usuari amb `allowCheckMode`, i el seu resum mostra una insígnia **Mode check**.
 
 ---
 

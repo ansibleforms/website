@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # Formulardateien
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Die Formulare definieren, die Ihre Benutzer ausfüllen
 {: .fs-6 .fw-300 }
+
+---
+
+## Senden deaktivieren, solange ein Feld ungültig ist
+
+Standardmäßig lässt sich **Senden** immer drücken, und ein Feld, das seine Validierung nicht besteht, hält den Start dann auf. Ab 7.13.0 zeigt `disableSubmitWhenInvalid: true` **Senden** deaktiviert, solange ein sichtbares Feld sie nicht besteht, und der Tooltip nennt die Felder (`Ungültig oder fehlend: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- Das Menü neben **Senden** (Planen, Später ausführen, Speichern) ist ebenfalls deaktiviert.
+- Während ein Ausdruck oder eine Abfrage ausgewertet wird, bleibt die Schaltfläche, wie sie war.
+- In einem [Wizard](wizard.html) berücksichtigt **Senden** im letzten Schritt jeden Schritt, der angezeigt und nicht übersprungen wird.
+- Im Designer ist es der Schalter **Senden sperren, solange ungültig** unter den Optionen des Formulars im Tab **Visuell**.
+
+Die [Referenz](ansible.html#ansible_disableSubmitWhenInvalid) der Eigenschaft enthält ein Beispiel, das einen Lauf sperrt, solange ein Prozess läuft, der damit in Konflikt steht.
 
 ---
 

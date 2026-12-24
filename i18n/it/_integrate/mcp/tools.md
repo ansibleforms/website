@@ -3,7 +3,7 @@ layout: default
 title: "Strumenti"
 parent: "Server MCP"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Strumenti
@@ -38,6 +38,8 @@ Il server MCP offre fino a 15 strumenti. Sei sono offerti a ogni utente; gli alt
 | `delete_stored_job` | Elimina uno dei job salvati dell'utente stesso; con `showSettings`, di chiunque. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` e `plan_job` accettano `verbose: true` per eseguire il job in modalità verbose, che richiede l'opzione di ruolo `allowVerboseMode`. Con [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) gli strumenti che avviano, pianificano o modificano (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` e `delete_stored_job`) non vengono offerti.
+
+Dalla 7.13.0 accettano anche `check: true`, per eseguire il job in [modalità check](../jobs/actions.html#check-mode), una simulazione, che richiede l'opzione di ruolo `allowCheckMode`. Non fa parte del `payloadHash`. `relaunch_job` su un job eseguito in modalità check è una simulazione senza chiederlo, e `get_job` risponde con `check_mode`.
 
 Non c'è nessuno strumento per eseguire un'espressione, una query, un playbook o delle extravars arbitrari. Espressioni e query girano sempre e solo come le definisce il modulo.
 
@@ -132,7 +134,8 @@ Una chiamata rifiutata è un errore dello strumento il cui contenuto strutturato
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` o `relaunch_job` su un modulo non completo, con `missing`, `invalid`, `waiting`, `validationErrors` e `rowErrors` |
 | `payload_mismatch` | il payload è diverso da `expectedPayloadHash`, con entrambi gli hash |
-| `access_denied` | i ruoli dell'utente non concedono il modulo, il job, la pianificazione o il job salvato, o la modalità verbose, o il server è in sola lettura |
+| `access_denied` | i ruoli dell'utente non concedono il modulo, il job, la pianificazione o il job salvato, o la modalità verbose o check, o il server è in sola lettura |
+| `no_check_mode` | `check: true` su un modulo il cui prodotto o template non ha una modalità check |
 | `not_found` | modulo, sottomodulo, job, pianificazione o job salvato inesistente, o che l'utente non può vedere |
 | `conflict` | il nome di una pianificazione o di un job salvato è già in uso |
 | `unsupported` | un sottomodulo da solo, un campo file, o un `relaunch_job` che richiederebbe un campo password visibile o i passi di un job di wizard che non li ha salvati |

@@ -3,7 +3,7 @@ layout: default
 title: "Rollenoptionen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Rollenoptionen
@@ -55,6 +55,7 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 | `showDebugButtons` | Die Debug-Buttons eines Formulars sehen | Ein |
 | `showArtifacts` | Die Artefakte eines Jobs sehen: was ein AWX-Job zurückgibt oder was ein Playbook mit `set_stats` gesammelt hat | Ein |
 | `allowVerboseMode` | Jobs im ausführlichen Modus ausführen | Ein |
+| `allowCheckMode` | Jobs im [Check-Modus](../jobs/actions.html#check-mode) ausführen, einem Probelauf (ab 7.13.0) | Ein |
 | `allowJobRelaunch` | Einen Job mit den Formulardaten eines früheren Laufs neu starten | Nur Admins |
 | `allowJobDeletion` | Jobs löschen: die eigenen oder mit `manageAllJobs` die aller Benutzer. Ohne sie bleibt der Job-Verlauf vollständig (ab 7.3.0) | Ein |
 | `allowScheduledJobs` | Wiederkehrende und einmalige Zeitpläne erstellen und verwalten, auf der Seite **Zeitpläne** (siehe die Warnung unten) | Nur Admins |

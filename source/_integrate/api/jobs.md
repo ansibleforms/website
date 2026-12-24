@@ -53,6 +53,10 @@ The response holds the new job's ID:
 
 To run the job in verbose mode, add `"__verbose__": true` to the extravars. It needs the `allowVerboseMode` role option, or the launch answers `403`.
 
+From 7.13.0 `"__check__": true` in the extravars runs the job in [check mode](../jobs/actions.html#check-mode), a dry run, and the job then holds `check_mode: 1`. It needs the `allowCheckMode` role option, or the launch answers `403`. A Rundeck or Jenkins form answers `400`, and on an AWX or Semaphore template without a check mode the job fails instead of running for real. On a form with a `__check__` field, that field decides.
+
+`GET /api/v2/job/check-mode?form=<name>` tells beforehand whether a form has a check mode: `{ "available": true }`, or the reason why not, such as `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
 ---
 
 ## Upload a file
@@ -179,7 +183,7 @@ Abort, approve, reject and delete answer with a message, and a relaunch also wit
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Add `?verbose=true` to a relaunch to run the new job in verbose mode, with the `allowVerboseMode` role option. A job that is in the wrong state for the action, for example an abort of a job that already ended, answers `409`.
+Add `?verbose=true` to a relaunch to run the new job in verbose mode, with the `allowVerboseMode` role option. A job that is in the wrong state for the action, for example an abort of a job that already ended, answers `409`. The relaunch of a job that ran in check mode is a dry run without asking.
 
 ### Approve and reject
 

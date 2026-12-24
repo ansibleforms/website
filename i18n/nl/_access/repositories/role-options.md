@@ -3,7 +3,7 @@ layout: default
 title: "Rolinstellingen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Rolinstellingen
@@ -55,6 +55,7 @@ De `options` van een rol schakelen functies in of uit voor de leden ervan. De pa
 | `showDebugButtons` | De debugknoppen op een formulier te zien | Aan |
 | `showArtifacts` | De artifacts van een job te zien: wat een AWX-job teruggeeft, of wat een playbook met `set_stats` heeft verzameld | Aan |
 | `allowVerboseMode` | Jobs in verbose-modus uit te voeren | Aan |
+| `allowCheckMode` | Jobs in [check-modus](../jobs/actions.html#check-mode) uit te voeren, een proefrun (vanaf 7.13.0) | Aan |
 | `allowJobRelaunch` | Een job opnieuw te starten met de formuliergegevens van een eerdere uitvoering | Alleen admins |
 | `allowJobDeletion` | Jobs te verwijderen: de eigen, of die van elke gebruiker met `manageAllJobs`. Zonder deze instelling blijft de jobgeschiedenis volledig (vanaf 7.3.0) | Aan |
 | `allowScheduledJobs` | Terugkerende en eenmalige planningen aan te maken en te beheren, op de pagina **Planner** (zie de waarschuwing hieronder) | Alleen admins |

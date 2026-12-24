@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
+translated_from: 5af0c6492608153788e4b947b7d5b97d7f1f28b9
 ---
 
 # Asystent czatu
@@ -45,6 +45,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **Model nie może niczego uruchomić.** Przygotowuje jednorazowe podsumowanie; przycisk Uruchom sprawdza je ponownie przed uruchomieniem.
 - **To użytkownik wybiera cele.** Opcje i wymagane nazwy pochodzą od użytkownika, nigdy od modelu.
 - **Wpisanie „tak” lub „uruchom” nic nie robi.** Zadanie uruchamia tylko przycisk.
+- **Można poprosić o uruchomienie próbne.** Od wersji 7.13.0 prośba taka jak „najpierw przetestuj” przygotowuje uruchomienie w [trybie check](../jobs/actions.html#check-mode), dla użytkownika z `allowCheckMode`, a jego podsumowanie pokazuje plakietkę **Tryb check**.
 
 ---
 

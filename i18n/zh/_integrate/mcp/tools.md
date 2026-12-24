@@ -3,7 +3,7 @@ layout: default
 title: "工具"
 parent: "MCP 服务器"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # 工具
@@ -38,6 +38,8 @@ MCP 服务器最多提供 15 个工具。其中 6 个提供给每个用户；其
 | `delete_stored_job` | 删除用户自己的某个保存的作业；拥有 `showSettings` 时可以删除任何人的。 | `allowStoredJobs` |
 
 `launch_job`、`relaunch_job` 和 `plan_job` 接受 `verbose: true` 以详细模式运行作业，这需要 `allowVerboseMode` 角色选项。设置 [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) 后，启动、计划或修改类的工具（`launch_job`、`relaunch_job`、`plan_job`、`create_schedule`、`delete_schedule`、`store_job` 和 `delete_stored_job`）不会提供。
+
+从 7.13.0 起，它们还接受 `check: true`，以[检查模式](../jobs/actions.html#check-mode)（试运行）运行作业，这需要 `allowCheckMode` 角色选项。它不属于 `payloadHash` 的一部分。对以检查模式运行过的作业使用 `relaunch_job`，无需指定也是试运行，`get_job` 会返回 `check_mode`。
 
 没有用于运行任意表达式、查询、playbook 或 extravars 的工具。表达式和查询只会按表单定义的方式运行。
 
@@ -132,7 +134,8 @@ REST API 通过 `POST /api/v2/job/{id}/relaunch` 提供同样的功能，请求�
 |---|---|
 | `form_incomplete` | 对不完整的表单执行 `launch_job`、`plan_job` 或 `relaunch_job`，带有 `missing`、`invalid`、`waiting`、`validationErrors` 和 `rowErrors` |
 | `payload_mismatch` | payload 与 `expectedPayloadHash` 不同，带有两个哈希 |
-| `access_denied` | 用户的角色不授予该表单、作业、调度或保存的作业，或不授予详细模式，或服务器为只读 |
+| `access_denied` | 用户的角色不授予该表单、作业、调度或保存的作业，或不授予详细模式或检查模式，或服务器为只读 |
+| `no_check_mode` | 对产品或模板没有检查模式的表单使用 `check: true` |
 | `not_found` | 没有这样的表单、子表单、作业、调度或保存的作业，或用户无权查看它 |
 | `conflict` | 调度或保存的作业的名称已被占用 |
 | `unsupported` | 单独的子表单、文件字段，或者需要显示的密码字段或向导作业未保存的步骤的 `relaunch_job` |

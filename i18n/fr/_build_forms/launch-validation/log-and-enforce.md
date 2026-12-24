@@ -3,7 +3,7 @@ layout: default
 title: "Log et enforce"
 parent: "Validation au lancement"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Log et enforce
@@ -78,7 +78,7 @@ Un lancement **sans `rawFormData`** est refusé lui aussi : ses valeurs ne peuve
 
 Le job ne s'exécute pas avec les extravars envoyées par le client. Le serveur les construit à partir des valeurs vérifiées, avec le même code que le navigateur, et exécute celles-ci. Un appelant qui envoie un `rawFormData` valide à côté d'`extravars` différentes obtient les extravars qui correspondent aux valeurs, et non celles qu'il a envoyées.
 
-De la requête, le serveur conserve `__verbose__` (uniquement pour les utilisateurs autorisés à utiliser le mode verbeux). Les clés réservées (`__playbook__`, `__inventory__`, ...) proviennent du formulaire, comme toujours, et `ansibleforms_user` est l'utilisateur qui lance.
+De la requête, le serveur conserve `__verbose__` (uniquement pour les utilisateurs autorisés à utiliser le mode verbeux). À partir de 7.13.0, il conserve aussi la demande du [mode check](../jobs/actions.html#check-mode), uniquement pour les utilisateurs ayant `allowCheckMode`. Les clés réservées (`__playbook__`, `__inventory__`, ...) proviennent du formulaire, comme toujours, et `ansibleforms_user` est l'utilisateur qui lance.
 
 ### Ce que l'utilisateur a vu n'est pas toujours ce qui s'exécute
 

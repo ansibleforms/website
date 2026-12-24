@@ -3,7 +3,7 @@ layout: default
 title: "Akcje na zadaniach"
 parent: "Zadania"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Akcje na zadaniach
@@ -39,8 +39,18 @@ Pasek nad polami oferuje kilka narzędzi, każde widoczne tylko wtedy, gdy pozwa
 |---|---|---|
 | **Pokaż extravars** | Podgląd extravars, które otrzyma zadanie, w trakcie wypełniania pól | `showExtravars` |
 | **verbose** | Uruchamia zadanie w trybie verbose | `allowVerboseMode` |
+| **check mode** | Uruchamia zadanie próbnie, od wersji 7.13.0 (zobacz [Tryb check](#check-mode)) | `allowCheckMode` |
 | **Wczytaj z zapisanych** | Wypełnia pola z [zapisanego zadania](stored-jobs.html) | `allowStoredJobs` |
 | **Przeładuj ten formularz** | Ponownie ładuje formularz z wartościami domyślnymi | brak |
+
+### Tryb check
+
+Od wersji 7.13.0 przełącznik **check mode**, na prawo od **verbose**, uruchamia formularz próbnie: nic nie jest zmieniane, a wynik pokazuje diff tego, co by się zmieniło.
+
+* **Gdzie działa**: dla **Wyślij**, **Uruchom później (jednorazowo)** i **Harmonogram (cykliczny)**, gdzie każde uruchomienie harmonogramu jest wtedy próbne. Próbny jest też każdy krok multistep i każdy węzeł workflow, ale węzeł projektu i tak aktualizuje swoje repozytorium.
+* **Gdzie nie działa**: przełącznik jest wyłączony, z przyczyną w podpowiedzi, dla Rundeck i Jenkins, szablonów workflow AWX, szablonów AWX bez **Prompt on launch** dla typu zadania oraz szablonów Semaphore innych niż Ansible. Uruchomienie próbne, o które mimo to poproszono, zostaje odrzucone lub kończy się błędem; nigdy nie staje się rzeczywistym uruchomieniem.
+* **Gdy decyduje formularz**: formularz z `check: true` lub polem `__check__` nie pokazuje przełącznika.
+* **Jak je rozpoznać**: strona zadania pokazuje plakietkę **Tryb check**, a lista zadań dodaje `(check)` do typu zadania.
 
 ### Wybory przy uruchamianiu
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-Serwer akceptuje te nazwy tylko z formularza, który deklaruje je jako pola, więc uruchomienie przez API nie może dodać ich samodzielnie. Nadpisywane przez nie właściwości opisano przy [Formularzach Ansible](../forms/ansible.html) i [Formularzach AWX](../forms/awx.html).
+Serwer akceptuje te nazwy tylko z formularza, który deklaruje je jako pola, więc uruchomienie przez API nie może dodać ich samodzielnie. Nadpisywane przez nie właściwości opisano przy [Formularzach Ansible](../forms/ansible.html) i [Formularzach AWX](../forms/awx.html). Od wersji 7.13.0 wyjątkiem jest `__check__: true`: w formularzu bez tego pola prosi o [tryb check](#check-mode).
 
 ### Co może zatrzymać uruchomienie
 
 Uruchomienie nie zawsze od razu staje się działającym zadaniem:
 
-* **Nieprawidłowe pola** : formularz nie zostaje wysłany, a każde pole, które nie przeszło walidacji, pokazuje przyczynę.
+* **Nieprawidłowe pola** : formularz nie zostaje wysłany, a każde pole, które nie przeszło walidacji, pokazuje przyczynę. Z [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid) przycisk **Wyślij** jest wyłączony, dopóki nie będą prawidłowe (od wersji 7.13.0).
 * **Weryfikacja uruchomienia** : gdy [weryfikacja uruchomienia](../launch-validation/) jest ustawiona na `enforce`, serwer ponownie sprawdza wartości i odrzuca uruchomienie, które łamie reguły formularza.
 * **Zatwierdzenie** : formularz z [punktem zatwierdzenia](../forms/approval.html) tworzy zadanie, które następnie czeka w stanie `approve`; zobacz [Zatwierdzanie lub odrzucanie zadania](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ Okno dialogowe oferuje:
 * **Uruchom ponownie**: uruchamia zadanie ponownie z wartościami, z którymi działało, jako nowe zadanie w twoim imieniu.
 * **Tryb szczegółowy (verbose)**: uruchamia ponownie w trybie verbose; widoczne przy opcji roli `allowVerboseMode`.
 * **Edytuj wartości przed ponownym uruchomieniem**, a potem **Edytuj i uruchom ponownie**: otwiera formularz wstępnie wypełniony wartościami zadania, abyś mógł je zmienić przed wysłaniem.
+
+Od wersji 7.13.0 zadanie, które działało w [trybie check](#check-mode), jest też ponownie uruchamiane próbnie, a **Edytuj i uruchom ponownie** otwiera formularz z włączonym **check mode**: wyłącz go tam, aby uruchomić formularz naprawdę.
 
 Budowanie środowiska wykonawczego uruchamia się ponownie tylko ze strony jego zadania i wymaga zamiast tego opcji roli `allowRteBuild`.
 

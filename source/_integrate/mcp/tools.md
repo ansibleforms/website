@@ -38,6 +38,8 @@ The MCP server offers up to 15 tools. Six are offered to every user; the others 
 
 `launch_job`, `relaunch_job` and `plan_job` take `verbose: true` to run the job in verbose mode, which needs the `allowVerboseMode` role option. With [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) the tools that launch, plan or change (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` and `delete_stored_job`) are not offered.
 
+From 7.13.0 they also take `check: true`, to run the job in [check mode](../jobs/actions.html#check-mode), a dry run, which needs the `allowCheckMode` role option. It is not part of the `payloadHash`. `relaunch_job` on a job that ran in check mode is a dry run without asking, and `get_job` answers with `check_mode`.
+
 There is no tool to run an arbitrary expression, query, playbook or extravars. Expressions and queries only ever run as the form defines them.
 
 The [Chat assistant](../chat) uses these tools too, with a **Launch** button in place of `launch_job`.
@@ -131,7 +133,8 @@ A refused call is a tool error whose structured content carries a `code` and the
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` or `relaunch_job` on a form that is not complete, with `missing`, `invalid`, `waiting`, `validationErrors` and `rowErrors` |
 | `payload_mismatch` | the payload differs from `expectedPayloadHash`, with both hashes |
-| `access_denied` | the user's roles do not grant the form, job, schedule or stored job, or verbose mode, or the server is read only |
+| `access_denied` | the user's roles do not grant the form, job, schedule or stored job, or verbose or check mode, or the server is read only |
+| `no_check_mode` | `check: true` on a form whose product or template has no check mode |
 | `not_found` | no such form, subform, job, schedule or stored job, or one the user may not see |
 | `conflict` | the name of a schedule or a stored job is taken already |
 | `unsupported` | a subform on its own, a file field, or a `relaunch_job` that would need a shown password field or the steps of a wizard job that did not store them |

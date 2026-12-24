@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # 表单文件
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 定义用户要填写的表单
 {: .fs-6 .fw-300 }
+
+---
+
+## 字段无效时禁用提交
+
+默认情况下，**提交**始终可以点击，未通过验证的字段会在此时阻止运行。从 7.13.0 起，设置 `disableSubmitWhenInvalid: true` 后，只要有可见字段未通过验证，**提交**就会被禁用，其工具提示会列出这些字段（`无效或缺失：Reason`）。
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- **提交**旁边的菜单（调度、稍后运行、保存）也会一起被禁用。
+- 在计算表达式或查询期间，按钮保持原来的状态。
+- 在[向导](wizard.html)中，最后一步的**提交**会检查每个显示且未跳过的步骤。
+- 在设计器中，它是**可视化**选项卡上表单选项中的**无效时禁用提交**开关。
+
+该属性的[参考](ansible.html#ansible_disableSubmitWhenInvalid)中有一个示例：在冲突的进程运行时阻止运行。
 
 ---
 

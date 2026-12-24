@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST-API"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # Jobs
@@ -53,6 +53,10 @@ Die Antwort enthält die ID des neuen Jobs:
 ```
 
 Um den Job im ausführlichen Modus laufen zu lassen, fügen Sie den Extravars `"__verbose__": true` hinzu. Das braucht die Rollenoption `allowVerboseMode`, sonst antwortet der Start `403`.
+
+Ab 7.13.0 lässt `"__check__": true` in den Extravars den Job im [Check-Modus](../jobs/actions.html#check-mode) laufen, einem Probelauf, und der Job enthält dann `check_mode: 1`. Das braucht die Rollenoption `allowCheckMode`, sonst antwortet der Start `403`. Ein Rundeck- oder Jenkins-Formular antwortet `400`, und bei einer AWX- oder Semaphore-Vorlage ohne Check-Modus schlägt der Job fehl, statt wirklich zu laufen. Bei einem Formular mit einem Feld `__check__` entscheidet dieses Feld.
+
+`GET /api/v2/job/check-mode?form=<name>` sagt vorab, ob ein Formular einen Check-Modus hat: `{ "available": true }` oder der Grund, warum nicht, etwa `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
 ---
 
@@ -180,7 +184,7 @@ Abbrechen, Genehmigen, Ablehnen und Löschen antworten mit einer Meldung, ein er
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Fügen Sie einem erneuten Start `?verbose=true` hinzu, um den neuen Job im ausführlichen Modus laufen zu lassen, mit der Rollenoption `allowVerboseMode`. Ein Job, der sich im falschen Zustand für die Aktion befindet, zum Beispiel beim Abbrechen eines bereits beendeten Jobs, antwortet `409`.
+Fügen Sie einem erneuten Start `?verbose=true` hinzu, um den neuen Job im ausführlichen Modus laufen zu lassen, mit der Rollenoption `allowVerboseMode`. Ein Job, der sich im falschen Zustand für die Aktion befindet, zum Beispiel beim Abbrechen eines bereits beendeten Jobs, antwortet `409`. Der erneute Start eines Jobs, der im Check-Modus lief, ist ohne Nachfrage ein Probelauf.
 
 ### Genehmigen und ablehnen
 

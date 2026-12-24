@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # フォームファイル
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 ユーザーが入力するフォームを定義する
 {: .fs-6 .fw-300 }
+
+---
+
+## フィールドが無効な間は送信を無効にする
+
+既定では **送信** はいつでも押せ、検証に失敗したフィールドがあるとそこで起動が止まります。7.13.0 以降、 `disableSubmitWhenInvalid: true` を設定すると、表示中のフィールドが検証に失敗している間は **送信** が無効になり、ツールチップにそのフィールドが表示されます (`無効または未入力: Reason`)。
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- **送信** の横のメニュー (スケジュール、後で実行、保存) も一緒に無効になります。
+- 式やクエリを評価している間、ボタンは直前の状態のままです。
+- [ウィザード](wizard.html) では、最後のステップの **送信** が、表示されていてスキップされていないすべてのステップを確認します。
+- デザイナーでは、 **ビジュアル** タブのフォームのオプションにある **無効な間は送信を無効化** スイッチです。
+
+このプロパティの [リファレンス](ansible.html#ansible_disableSubmitWhenInvalid) には、競合するプロセスの実行中に起動を止める例があります。
 
 ---
 

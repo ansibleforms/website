@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # Fichiers de formulaire
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Définir les formulaires que remplissent vos utilisateurs
 {: .fs-6 .fw-300 }
+
+---
+
+## Désactiver l'envoi tant qu'un champ est invalide
+
+Par défaut, **Soumettre** peut toujours être cliqué, et un champ qui échoue à sa validation arrête alors le lancement. À partir de la 7.13.0, `disableSubmitWhenInvalid: true` affiche **Soumettre** désactivé tant qu'un champ visible échoue, et son infobulle nomme les champs (`Invalide ou manquant : Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- Le menu à côté de **Soumettre** (planifier, exécuter plus tard, enregistrer) est désactivé avec lui.
+- Pendant qu'une expression ou une requête est évaluée, le bouton reste tel qu'il était.
+- Dans un [assistant](wizard.html), le **Soumettre** de la dernière étape regarde chaque étape affichée et non ignorée.
+- Dans le concepteur, c'est l'interrupteur **Désactiver l'envoi si invalide**, parmi les options du formulaire dans l'onglet **Visuel**.
+
+La [référence](ansible.html#ansible_disableSubmitWhenInvalid) de la propriété contient un exemple qui bloque une exécution pendant qu'un processus en conflit est en cours.
 
 ---
 

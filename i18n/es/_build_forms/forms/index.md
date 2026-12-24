@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
+translated_from: be11bc1ec463a1d1817d8771c0b65efb9b1a318b
 ---
 
 # Archivos de formulario
@@ -13,6 +13,31 @@ translated_from: d587bad7e7d62c1f9119d824cbfb222afe6c8803
 
 Define los formularios que rellenan tus usuarios
 {: .fs-6 .fw-300 }
+
+---
+
+## Desactivar el envío mientras un campo no es válido
+
+Por defecto, **Enviar** siempre se puede pulsar, y entonces un campo que no supera su validación detiene el lanzamiento. Desde 7.13.0, `disableSubmitWhenInvalid: true` muestra **Enviar** desactivado mientras un campo visible no la supere, y su tooltip nombra los campos (`No válido o sin rellenar: Reason`).
+
+```yaml
+- name: Node maintenance
+  type: ansible
+  playbook: maintenance.yaml
+  disableSubmitWhenInvalid: true
+  fields:
+    - name: reason
+      type: text
+      label: Reason
+      required: true
+```
+
+- El menú junto a **Enviar** (programar, ejecutar más tarde, guardar) se desactiva con él.
+- Mientras se evalúa una expresión o una consulta, el botón se queda como estaba.
+- En un [asistente](wizard.html), el **Enviar** del último paso mira todos los pasos que se muestran y no se han omitido.
+- En el diseñador es el interruptor **Desactivar el envío si no es válido**, entre las opciones del formulario en la pestaña **Visual**.
+
+La [referencia](ansible.html#ansible_disableSubmitWhenInvalid) de la propiedad tiene un ejemplo que bloquea una ejecución mientras hay en marcha un proceso que entra en conflicto.
 
 ---
 

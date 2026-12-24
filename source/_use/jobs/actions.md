@@ -38,8 +38,18 @@ The bar above the fields offers a few tools, each shown only when your role allo
 |---|---|---|
 | **Show extravars** | Previews the extravars the job will receive, as you fill in the fields | `showExtravars` |
 | **verbose** | Runs the job in verbose mode | `allowVerboseMode` |
+| **check mode** | Runs the job as a dry run, from 7.13.0 (see [Check mode](#check-mode)) | `allowCheckMode` |
 | **Load from store** | Fills the fields from a [stored job](stored-jobs.html) | `allowStoredJobs` |
 | **Reload this form** | Loads the form again, with its default values | none |
+
+### Check mode
+
+From 7.13.0 the **check mode** switch, right of **verbose**, runs the form as a dry run: nothing is changed, and the output shows the diff of what would change.
+
+* **Where it applies**: to **Submit**, **Run later (one-time)** and **Schedule (recurring)**, where every run of the schedule is then a dry run. Every step of a multistep and every node of a workflow is a dry run too, but a project node still updates its repository.
+* **Where it does not**: the switch is disabled, with the reason as its tooltip, for Rundeck and Jenkins, AWX workflow templates, AWX templates without **Prompt on launch** for the job type, and Semaphore templates that are not Ansible's. A dry run asked there anyway is refused or fails; it never becomes a real run.
+* **When the form decides**: a form with `check: true` or a `__check__` field does not show the switch.
+* **How to recognize one**: the job's page shows a **Check mode** badge, and the jobs list adds `(check)` to the job type.
 
 ### Choices at launch time
 
@@ -66,13 +76,13 @@ fields:
     label: Limit to these hosts
 ```
 
-The server only accepts these names from a form that declares them as fields, so a launch from the API cannot add them on its own. The properties they override are described with [Ansible forms](../forms/ansible.html) and [AWX forms](../forms/awx.html).
+The server only accepts these names from a form that declares them as fields, so a launch from the API cannot add them on its own. The properties they override are described with [Ansible forms](../forms/ansible.html) and [AWX forms](../forms/awx.html). From 7.13.0 `__check__: true` is the exception: on a form without that field, it asks for [check mode](#check-mode).
 
 ### What can stop a launch
 
 A launch does not always become a running job straight away:
 
-* **Invalid fields** : the form is not submitted, and each field that fails its validation shows why.
+* **Invalid fields** : the form is not submitted, and each field that fails its validation shows why. With [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid), **Submit** is disabled until they are valid (from 7.13.0).
 * **Launch validation** : with [launch validation](../launch-validation/) set to `enforce`, the server checks the values again and refuses a launch that breaks the form's rules.
 * **Approval** : a form with an [approval point](../forms/approval.html) creates the job, which then waits in status `approve`; see [Approve or reject a job](#approve-or-reject-a-job).
 
@@ -114,6 +124,8 @@ The dialog offers:
 * **Relaunch**: runs the job again with the values it ran with, as a new job under your name.
 * **Verbose mode**: relaunches in verbose mode; shown with the `allowVerboseMode` role option.
 * **Edit values before relaunching**, then **Edit & relaunch**: opens the form pre-filled with the job's values, so you can change them before you submit.
+
+From 7.13.0 a job that ran in [check mode](#check-mode) is relaunched as a dry run too, and **Edit & relaunch** opens the form with **check mode** ticked: untick it there to run the form for real.
 
 The build of an execution environment is relaunched from its job's page only, and takes the `allowRteBuild` role option instead.
 

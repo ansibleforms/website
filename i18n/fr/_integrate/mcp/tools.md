@@ -3,7 +3,7 @@ layout: default
 title: "Outils"
 parent: "Serveur MCP"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Outils
@@ -38,6 +38,8 @@ Le serveur MCP propose jusqu'à 15 outils. Six sont proposés à tous les utilis
 | `delete_stored_job` | Supprime l'un des jobs enregistrés de l'utilisateur ; avec `showSettings`, celui de n'importe qui. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` et `plan_job` acceptent `verbose: true` pour exécuter le job en mode verbeux, ce qui nécessite l'option de rôle `allowVerboseMode`. Avec [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do), les outils qui lancent, planifient ou modifient (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` et `delete_stored_job`) ne sont pas proposés.
+
+À partir de la 7.13.0, ils acceptent aussi `check: true`, pour exécuter le job en [mode check](../jobs/actions.html#check-mode), une exécution à blanc, ce qui nécessite l'option de rôle `allowCheckMode`. Il ne fait pas partie du `payloadHash`. `relaunch_job` sur un job exécuté en mode check est une exécution à blanc sans le demander, et `get_job` répond avec `check_mode`.
 
 Il n'existe aucun outil pour exécuter une expression, une requête, un playbook ou des extravars arbitraires. Les expressions et les requêtes ne s'exécutent jamais que telles que le formulaire les définit.
 
@@ -132,7 +134,8 @@ Un appel refusé est une erreur d'outil dont le contenu structuré porte un `cod
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` ou `relaunch_job` sur un formulaire incomplet, avec `missing`, `invalid`, `waiting`, `validationErrors` et `rowErrors` |
 | `payload_mismatch` | le contenu diffère de `expectedPayloadHash`, avec les deux hashs |
-| `access_denied` | les rôles de l'utilisateur n'accordent pas le formulaire, le job, la planification ou le job enregistré, ou le mode verbeux, ou le serveur est en lecture seule |
+| `access_denied` | les rôles de l'utilisateur n'accordent pas le formulaire, le job, la planification ou le job enregistré, ou le mode verbeux ou le mode check, ou le serveur est en lecture seule |
+| `no_check_mode` | `check: true` sur un formulaire dont le produit ou le modèle n'a pas de mode check |
 | `not_found` | aucun formulaire, sous-formulaire, job, planification ou job enregistré de ce nom, ou un que l'utilisateur ne peut pas voir |
 | `conflict` | le nom d'une planification ou d'un job enregistré est déjà pris |
 | `unsupported` | un sous-formulaire seul, un champ fichier, ou un `relaunch_job` qui nécessiterait un champ mot de passe affiché ou les étapes d'un job d'assistant qui ne les a pas enregistrées |

@@ -3,7 +3,7 @@ layout: default
 title: "Tools"
 parent: "MCP-server"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Tools
@@ -38,6 +38,8 @@ De MCP-server biedt tot 15 tools. Zes worden aan elke gebruiker aangeboden; de a
 | `delete_stored_job` | Verwijdert een van de eigen opgeslagen jobs van de gebruiker; met `showSettings` die van iedereen. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` en `plan_job` nemen `verbose: true` om de job in verbose-modus te draaien, wat de rolinstelling `allowVerboseMode` vereist. Met [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) worden de tools die starten, plannen of wijzigen (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` en `delete_stored_job`) niet aangeboden.
+
+Vanaf 7.13.0 accepteren ze ook `check: true`, om de job in [check-modus](../jobs/actions.html#check-mode) te draaien, een proefrun, waarvoor de rol-optie `allowCheckMode` nodig is. Het hoort niet bij de `payloadHash`. `relaunch_job` op een job die in check-modus draaide, is een proefrun zonder dat je erom vraagt, en `get_job` antwoordt met `check_mode`.
 
 Er is geen tool om een willekeurige expressie, query, playbook of extravars uit te voeren. Expressies en queries draaien altijd alleen zoals het formulier ze definieert.
 
@@ -132,7 +134,8 @@ Een geweigerde aanroep is een tool-fout waarvan de gestructureerde inhoud een `c
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` of `relaunch_job` op een formulier dat niet compleet is, met `missing`, `invalid`, `waiting`, `validationErrors` en `rowErrors` |
 | `payload_mismatch` | de payload wijkt af van `expectedPayloadHash`, met beide hashes |
-| `access_denied` | de rollen van de gebruiker geven geen toegang tot het formulier, de job, de planning of de opgeslagen job, of tot verbose-modus, of de server is alleen-lezen |
+| `access_denied` | de rollen van de gebruiker geven geen toegang tot het formulier, de job, de planning of de opgeslagen job, of tot verbose-modus of check-modus, of de server is alleen-lezen |
+| `no_check_mode` | `check: true` op een formulier waarvan het product of sjabloon geen check-modus heeft |
 | `not_found` | zo'n formulier, subformulier, job, planning of opgeslagen job bestaat niet, of de gebruiker mag het niet zien |
 | `conflict` | de naam van een planning of een opgeslagen job is al in gebruik |
 | `unsupported` | een subformulier op zichzelf, een bestandsveld, of een `relaunch_job` die een getoond wachtwoordveld nodig zou hebben, of de stappen van een wizardjob die ze niet heeft opgeslagen |

@@ -3,7 +3,7 @@ layout: default
 title: "log と enforce"
 parent: "起動時の検証"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # log と enforce
@@ -78,7 +78,7 @@ translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
 
 ジョブは、クライアントが送信した extravars では実行されません。サーバーは、ブラウザーと同じコードを使って、チェック済みの値から extravars を作成し、それで実行します。有効な `rawFormData` と異なる `extravars` を一緒に送信した呼び出し元は、送信したものではなく、値に一致する extravars を受け取ります。
 
-リクエストからサーバーが保持するのは `__verbose__` (詳細モードの使用を許可されたユーザーのみ) です。予約済みのキー ( `__playbook__`、 `__inventory__` など) は、これまでどおりフォームから取得され、 `ansibleforms_user` は起動したユーザーです。
+リクエストからサーバーが保持するのは `__verbose__` (詳細モードの使用を許可されたユーザーのみ) です。7.13.0 以降は、 `allowCheckMode` を持つユーザーに限り、 [チェックモード](../jobs/actions.html#check-mode) の指定も保持します。予約済みのキー ( `__playbook__`、 `__inventory__` など) は、これまでどおりフォームから取得され、 `ansibleforms_user` は起動したユーザーです。
 
 ### ユーザーが見たものがそのまま実行されるとは限らない
 

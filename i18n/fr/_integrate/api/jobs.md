@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "API REST"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # Jobs
@@ -53,6 +53,10 @@ La réponse contient l'ID du nouveau job :
 ```
 
 Pour exécuter le job en mode verbeux, ajoutez `"__verbose__": true` aux extravars. Il faut l'option de rôle `allowVerboseMode`, sinon le lancement répond `403`.
+
+À partir de la 7.13.0, `"__check__": true` dans les extravars exécute le job en [mode check](../jobs/actions.html#check-mode), une exécution à blanc, et le job contient alors `check_mode: 1`. Il faut l'option de rôle `allowCheckMode`, sinon le lancement répond `403`. Un formulaire Rundeck ou Jenkins répond `400`, et avec un modèle AWX ou Semaphore sans mode check, le job échoue au lieu de s'exécuter réellement. Sur un formulaire avec un champ `__check__`, c'est ce champ qui décide.
+
+`GET /api/v2/job/check-mode?form=<name>` indique à l'avance si un formulaire a un mode check : `{ "available": true }`, ou la raison pour laquelle il n'en a pas, comme `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
 ---
 
@@ -180,7 +184,7 @@ L'interruption, l'approbation, le rejet et la suppression répondent par un mess
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Ajoutez `?verbose=true` à une relance pour exécuter le nouveau job en mode verbeux, avec l'option de rôle `allowVerboseMode`. Un job qui n'est pas dans le bon état pour l'action, par exemple l'interruption d'un job déjà terminé, répond `409`.
+Ajoutez `?verbose=true` à une relance pour exécuter le nouveau job en mode verbeux, avec l'option de rôle `allowVerboseMode`. Un job qui n'est pas dans le bon état pour l'action, par exemple l'interruption d'un job déjà terminé, répond `409`. La relance d'un job exécuté en mode check est une exécution à blanc sans le demander.
 
 ### Approuver et rejeter
 

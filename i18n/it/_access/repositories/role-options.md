@@ -3,7 +3,7 @@ layout: default
 title: "Opzioni dei ruoli"
 parent: "Ruoli"
 nav_order: 4
-translated_from: 5417660bf765c50fde2301bec98ed23248ef7633
+translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 ---
 
 # Opzioni dei ruoli
@@ -55,6 +55,7 @@ Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri.
 | `showDebugButtons` | Vedere i pulsanti di debug in un modulo | Attivo |
 | `showArtifacts` | Vedere gli artefatti di un job: ciò che restituisce un job AWX, o ciò che un playbook ha raccolto con `set_stats` | Attivo |
 | `allowVerboseMode` | Eseguire i job in modalità verbose | Attivo |
+| `allowCheckMode` | Eseguire i job in [modalità check](../jobs/actions.html#check-mode), una simulazione (dalla 7.13.0) | Attivo |
 | `allowJobRelaunch` | Rilanciare un job con i dati del modulo di un'esecuzione precedente | Solo admin |
 | `allowJobDeletion` | Eliminare i job: i propri, o quelli di tutti gli utenti con `manageAllJobs`. Senza, la cronologia dei job resta intera (dalla 7.3.0) | Attivo |
 | `allowScheduledJobs` | Creare e gestire pianificazioni ricorrenti e una tantum, nella pagina **Pianificazioni** (vedi l'avviso qui sotto) | Solo admin |

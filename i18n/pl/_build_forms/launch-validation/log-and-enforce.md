@@ -3,7 +3,7 @@ layout: default
 title: "Log i enforce"
 parent: "Weryfikacja uruchomienia"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Log i enforce
@@ -78,7 +78,7 @@ Uruchomienie **bez `rawFormData`** również jest odrzucane: jego wartości nie 
 
 Zadanie nie działa z extravars wysłanymi przez klienta. Serwer buduje je ze sprawdzonych wartości, tym samym kodem co przeglądarka, i uruchamia właśnie je. Wywołujący, który wysyła prawidłowe `rawFormData` obok innych `extravars`, otrzymuje extravars odpowiadające wartościom, a nie te, które wysłał.
 
-Z żądania serwer zachowuje `__verbose__` (tylko dla użytkowników, którym wolno używać trybu verbose). Klucze zastrzeżone (`__playbook__`, `__inventory__`, ...) jak zawsze pochodzą z formularza, a `ansibleforms_user` to użytkownik, który uruchamia zadanie.
+Z żądania serwer zachowuje `__verbose__` (tylko dla użytkowników, którym wolno używać trybu verbose). Od 7.13.0 zachowuje też żądanie [trybu check](../jobs/actions.html#check-mode), tylko dla użytkowników z `allowCheckMode`. Klucze zastrzeżone (`__playbook__`, `__inventory__`, ...) jak zawsze pochodzą z formularza, a `ansibleforms_user` to użytkownik, który uruchamia zadanie.
 
 ### To, co widział użytkownik, nie zawsze jest tym, co działa
 

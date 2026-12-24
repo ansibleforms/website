@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
+translated_from: 5af0c6492608153788e4b947b7d5b97d7f1f28b9
 ---
 
 # Assistente de chat
@@ -45,6 +45,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **O modelo não pode lançar nada.** Prepara um resumo de utilização única; Iniciar volta a verificá-lo antes de o executar.
 - **O utilizador escolhe os alvos.** As opções e os nomes obrigatórios vêm do utilizador, nunca do modelo.
 - **Escrever "sim" ou "lançar" não faz nada.** Só o botão lança uma tarefa.
+- **Pode pedir-se uma simulação.** A partir da 7.13.0, um pedido como "testa primeiro" prepara um lançamento em [modo check](../jobs/actions.html#check-mode), para um utilizador com `allowCheckMode`, e o seu resumo mostra um distintivo **Modo check**.
 
 ---
 

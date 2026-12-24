@@ -3,7 +3,7 @@ layout: default
 title: "Ferramentas"
 parent: "Servidor MCP"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Ferramentas
@@ -38,6 +38,8 @@ O servidor MCP oferece até 15 ferramentas. Seis são oferecidas a todos os util
 | `delete_stored_job` | Elimina uma das tarefas guardadas do próprio utilizador; com `showSettings`, a de qualquer pessoa. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` e `plan_job` aceitam `verbose: true` para executar a tarefa em modo detalhado, o que exige a opção de função `allowVerboseMode`. Com [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do), as ferramentas que lançam, planeiam ou alteram (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` e `delete_stored_job`) não são oferecidas.
+
+A partir da 7.13.0 também aceitam `check: true`, para executar a tarefa em [modo check](../jobs/actions.html#check-mode), uma simulação, o que precisa da opção de função `allowCheckMode`. Não faz parte do `payloadHash`. `relaunch_job` numa tarefa executada em modo check é uma simulação sem ser preciso pedir, e `get_job` responde com `check_mode`.
 
 Não existe nenhuma ferramenta para executar uma expressão, consulta, playbook ou extravars arbitrários. As expressões e as consultas só são executadas tal como o formulário as define.
 
@@ -132,7 +134,8 @@ Uma chamada recusada é um erro de ferramenta cujo conteúdo estruturado traz um
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` ou `relaunch_job` num formulário que não está completo, com `missing`, `invalid`, `waiting`, `validationErrors` e `rowErrors` |
 | `payload_mismatch` | o payload difere de `expectedPayloadHash`, com os dois hashes |
-| `access_denied` | as funções do utilizador não concedem o formulário, a tarefa, o agendamento ou a tarefa guardada, ou o modo detalhado, ou o servidor é só de leitura |
+| `access_denied` | as funções do utilizador não concedem o formulário, a tarefa, o agendamento ou a tarefa guardada, ou o modo detalhado ou o modo check, ou o servidor é só de leitura |
+| `no_check_mode` | `check: true` num formulário cujo produto ou modelo não tem modo check |
 | `not_found` | não existe esse formulário, subform, tarefa, agendamento ou tarefa guardada, ou é um que o utilizador não pode ver |
 | `conflict` | o nome de um agendamento ou de uma tarefa guardada já está ocupado |
 | `unsupported` | um subform isolado, um campo de ficheiro, ou um `relaunch_job` que precisaria de um campo de palavra-passe visível ou dos passos de uma tarefa wizard que não os guardou |

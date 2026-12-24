@@ -3,7 +3,7 @@ layout: default
 title: "作业操作"
 parent: "作业"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # 作业操作
@@ -39,8 +39,18 @@ translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
 |---|---|---|
 | **显示 Extravars** | 在您填写字段时预览作业将收到的 extravars | `showExtravars` |
 | **verbose** | 以详细模式运行作业 | `allowVerboseMode` |
+| **check mode** | 以试运行方式运行作业，从 7.13.0 起（参见[检查模式](#check-mode)） | `allowCheckMode` |
 | **从已保存项加载** | 用[保存的作业](stored-jobs.html)填充字段 | `allowStoredJobs` |
 | **重新加载此表单** | 重新加载表单，恢复其默认值 | 无 |
+
+### 检查模式
+
+从 7.13.0 起，**verbose** 右侧的 **check mode** 开关以试运行方式运行表单：不做任何更改，输出会显示将会更改的内容的 diff。
+
+* **适用范围**：**提交**、**稍后运行（一次性）** 和**调度（周期性）**，后者的每次运行都是试运行。multistep 的每个步骤和工作流的每个节点也是试运行，但项目节点仍会更新其仓库。
+* **不适用的情况**：对于 Rundeck 和 Jenkins、AWX 的工作流模板、作业类型未启用 **Prompt on launch** 的 AWX 模板，以及非 Ansible 的 Semaphore 模板，该开关被禁用，并在工具提示中说明原因。如果仍然在这些情况下请求试运行，它会被拒绝或失败，绝不会变成真实运行。
+* **由表单决定时**：带有 `check: true` 或 `__check__` 字段的表单不显示该开关。
+* **如何识别**：作业页面显示**检查模式**徽章，作业列表在作业类型后加上 `(检查)`。
 
 ### 运行时的选择
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-服务器只接受把这些名称声明为字段的表单所提供的值，因此来自 API 的运行无法自行添加它们。它们所覆盖的属性在 [Ansible 表单](../forms/ansible.html)和 [AWX 表单](../forms/awx.html)中介绍。
+服务器只接受把这些名称声明为字段的表单所提供的值，因此来自 API 的运行无法自行添加它们。它们所覆盖的属性在 [Ansible 表单](../forms/ansible.html)和 [AWX 表单](../forms/awx.html)中介绍。从 7.13.0 起，`__check__: true` 是例外：对于没有该字段的表单，它请求[检查模式](#check-mode)。
 
 ### 什么会阻止运行
 
 运行并不总是会立即变成一个正在运行的作业：
 
-* **无效字段**：表单不会提交，每个未通过验证的字段都会显示原因。
+* **无效字段**：表单不会提交，每个未通过验证的字段都会显示原因。使用 [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid) 时，**提交**会一直被禁用，直到这些字段有效（从 7.13.0 起）。
 * **运行验证**：当[运行验证](../launch-validation/)设置为 `enforce` 时，服务器会再次检查这些值，并拒绝违反表单规则的运行。
 * **审批**：带有[审批点](../forms/approval.html)的表单会创建作业，作业随后以 `approve` 状态等待；参见[批准或拒绝作业](#approve-or-reject-a-job)。
 
@@ -115,6 +125,8 @@ fields:
 * **重新运行**：用作业运行时的值再次运行，以您的名义作为一个新作业。
 * **详细模式**：以详细模式重新运行；拥有 `allowVerboseMode` 角色选项时显示。
 * **重新运行前编辑值**，然后点击**编辑并重新运行**：打开预填了作业值的表单，这样您可以在提交前修改它们。
+
+从 7.13.0 起，以[检查模式](#check-mode)运行过的作业在重新运行时也是试运行，**编辑并重新运行**会打开已开启 **check mode** 的表单：在那里关闭它即可真实运行表单。
 
 执行环境的构建只能从其作业页面重新运行，并且需要的是 `allowRteBuild` 角色选项。
 

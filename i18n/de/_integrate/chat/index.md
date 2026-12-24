@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
+translated_from: 5af0c6492608153788e4b947b7d5b97d7f1f28b9
 ---
 
 # Chat-Assistent
@@ -45,6 +45,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **Das Modell kann nichts starten.** Es bereitet eine einmalige Zusammenfassung vor; Starten prüft sie vor der Ausführung erneut.
 - **Der Benutzer wählt die Ziele.** Auswahlen und erforderliche Namen kommen vom Benutzer, nie vom Modell.
 - **„Ja“ oder „starten“ zu tippen bewirkt nichts.** Nur die Schaltfläche startet einen Job.
+- **Ein Probelauf lässt sich anfordern.** Ab 7.13.0 bereitet eine Anfrage wie „teste es zuerst“ einen Start im [Check-Modus](../jobs/actions.html#check-mode) vor, für einen Benutzer mit `allowCheckMode`, und die Zusammenfassung zeigt ein Abzeichen **Check-Modus**.
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 537cb39d87f1749e618d719e1af63002122b0df0
+translated_from: 5af0c6492608153788e4b947b7d5b97d7f1f28b9
 ---
 
 # 聊天助手
@@ -45,6 +45,7 @@ the user clicks Launch   -> AnsibleForms resolves the form again and launches ex
 - **模型无法启动任何东西。** 它准备一份一次性摘要；点击运行时会在执行前重新检查它。
 - **目标由用户选择。** 选项和必填的名称都来自用户，从不来自模型。
 - **输入“是”或“运行”不会有任何作用。** 只有按钮才能启动作业。
+- **可以请求试运行。** 从 7.13.0 起，对于拥有 `allowCheckMode` 的用户，“先测试一下”之类的请求会准备一次[检查模式](../jobs/actions.html#check-mode)下的运行，其摘要会显示**检查模式**徽章。
 
 ---
 

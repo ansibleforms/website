@@ -3,7 +3,7 @@ layout: default
 title: "ジョブ"
 parent: "REST API"
 nav_order: 2
-translated_from: ec9a7a0c929db6579c89337bbc56d923be14bf16
+translated_from: 5ce1f58cfde9ba22364c112bf4bbcf64f1ea47b5
 ---
 
 # ジョブ
@@ -53,6 +53,10 @@ curl -X POST https://af.example.com/api/v2/job \
 ```
 
 ジョブを詳細モードで実行するには、extravars に `"__verbose__": true` を追加します。これにはロールオプション `allowVerboseMode` が必要で、ない場合は起動が `403` を返します。
+
+7.13.0 以降、extravars の `"__check__": true` はジョブを [チェックモード](../jobs/actions.html#check-mode) (ドライラン) で実行し、ジョブは `check_mode: 1` を持ちます。これにはロールのオプション `allowCheckMode` が必要で、ない場合は起動が `403` を返します。Rundeck と Jenkins のフォームは `400` を返し、チェックモードのない AWX や Semaphore のテンプレートでは、ジョブは実際に実行されずに失敗します。 `__check__` フィールドのあるフォームでは、そのフィールドが決めます。
+
+`GET /api/v2/job/check-mode?form=<name>` は、フォームにチェックモードがあるかどうかを事前に返します。ある場合は `{ "available": true }`、ない場合は `{ "available": false, "reason": "runner", "name": "Jenkins" }` のように理由を返します。
 
 ---
 
@@ -180,7 +184,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-再起動に `?verbose=true` を追加すると、ロールオプション `allowVerboseMode` がある場合、新しいジョブを詳細モードで実行します。操作に対してジョブの状態が正しくない場合、たとえばすでに終了したジョブを中止しようとした場合は、 `409` が返されます。
+再起動に `?verbose=true` を追加すると、ロールオプション `allowVerboseMode` がある場合、新しいジョブを詳細モードで実行します。操作に対してジョブの状態が正しくない場合、たとえばすでに終了したジョブを中止しようとした場合は、 `409` が返されます。チェックモードで実行したジョブの再起動は、指定しなくてもドライランになります。
 
 ### 承認と却下
 

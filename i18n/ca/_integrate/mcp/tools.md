@@ -3,7 +3,7 @@ layout: default
 title: "Eines"
 parent: "Servidor MCP"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Eines
@@ -38,6 +38,8 @@ El servidor MCP ofereix fins a 15 eines. Sis s'ofereixen a tots els usuaris; les
 | `delete_stored_job` | Suprimeix una de les tasques desades de l'usuari mateix; amb `showSettings`, la de qualsevol. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` i `plan_job` accepten `verbose: true` per executar la tasca en mode detallat, cosa que necessita l'opció de rol `allowVerboseMode`. Amb [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) les eines que llancen, planifiquen o canvien coses (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` i `delete_stored_job`) no s'ofereixen.
+
+A partir de la 7.13.0 també accepten `check: true`, per executar la tasca en [mode check](../jobs/actions.html#check-mode), una simulació, cosa que necessita l'opció de rol `allowCheckMode`. No forma part del `payloadHash`. `relaunch_job` sobre una tasca que es va executar en mode check és una simulació sense demanar-ho, i `get_job` respon amb `check_mode`.
 
 No hi ha cap eina per executar una expressió, una consulta, un playbook o unes extravars arbitràries. Les expressions i les consultes només s'executen tal com les defineix el formulari.
 
@@ -132,7 +134,8 @@ Una crida rebutjada és un error d'eina el contingut estructurat del qual porta 
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` o `relaunch_job` sobre un formulari que no és complet, amb `missing`, `invalid`, `waiting`, `validationErrors` i `rowErrors` |
 | `payload_mismatch` | el payload és diferent d'`expectedPayloadHash`, amb tots dos hashes |
-| `access_denied` | els rols de l'usuari no donen accés al formulari, la tasca, la programació o la tasca desada, o al mode detallat, o el servidor és de només lectura |
+| `access_denied` | els rols de l'usuari no donen accés al formulari, la tasca, la programació o la tasca desada, o al mode detallat o al mode check, o el servidor és de només lectura |
+| `no_check_mode` | `check: true` en un formulari el producte o la plantilla del qual no té mode check |
 | `not_found` | no existeix aquest formulari, subformulari, tasca, programació o tasca desada, o l'usuari no el pot veure |
 | `conflict` | el nom d'una programació o d'una tasca desada ja està agafat |
 | `unsupported` | un subformulari sol, un camp de fitxer, o un `relaunch_job` que necessitaria un camp de contrasenya visible o els passos d'una tasca d'assistent que no els va desar |

@@ -3,7 +3,7 @@ layout: default
 title: "Azioni sui job"
 parent: "Job"
 nav_order: 4
-translated_from: 5e0867578e8a6959658ce1e104152a525df9c227
+translated_from: 4feede281d705b9efc75686065efa838cb7613f4
 ---
 
 # Azioni sui job
@@ -39,8 +39,18 @@ La barra sopra i campi offre alcuni strumenti, ognuno visibile solo quando il tu
 |---|---|---|
 | **Mostra variabili extra** | Mostra in anteprima le extravars che il job riceverà, mentre compili i campi | `showExtravars` |
 | **verbose** | Esegue il job in modalità verbose | `allowVerboseMode` |
+| **check mode** | Esegue il job come simulazione, dalla 7.13.0 (vedi [Modalità check](#check-mode)) | `allowCheckMode` |
 | **Carica da archivio** | Compila i campi da un [job salvato](stored-jobs.html) | `allowStoredJobs` |
 | **Ricarica questo modulo** | Carica di nuovo il modulo, con i suoi valori predefiniti | nessuna |
+
+### Modalità check
+
+Dalla 7.13.0 l'interruttore **check mode**, a destra di **verbose**, esegue il modulo come simulazione: non viene modificato nulla, e l'output mostra il diff di ciò che cambierebbe.
+
+* **Dove si applica**: a **Invia**, **Esegui più tardi (una volta)** e **Pianifica (ricorrente)**, dove ogni esecuzione della pianificazione è allora una simulazione. Lo sono anche ogni passo di un multistep e ogni nodo di un workflow, ma un nodo di progetto aggiorna comunque il suo repository.
+* **Dove no**: l'interruttore è disattivato, con il motivo nel suo tooltip, per Rundeck e Jenkins, i template di workflow di AWX, i template di AWX senza **Prompt on launch** per il tipo di job, e i template di Semaphore che non sono di Ansible. Una simulazione richiesta lì comunque viene rifiutata o fallisce; non diventa mai un'esecuzione reale.
+* **Quando decide il modulo**: un modulo con `check: true` o un campo `__check__` non mostra l'interruttore.
+* **Come riconoscerla**: la pagina del job mostra un badge **Modalità check**, e l'elenco dei job aggiunge `(check)` al tipo di job.
 
 ### Scelte al momento dell'avvio
 
@@ -67,13 +77,13 @@ fields:
     label: Limit to these hosts
 ```
 
-Il server accetta questi nomi solo da un modulo che li dichiara come campi, quindi un avvio dall'API non può aggiungerli da solo. Le proprietà su cui prevalgono sono descritte in [Moduli Ansible](../forms/ansible.html) e [Moduli AWX](../forms/awx.html).
+Il server accetta questi nomi solo da un modulo che li dichiara come campi, quindi un avvio dall'API non può aggiungerli da solo. Le proprietà su cui prevalgono sono descritte in [Moduli Ansible](../forms/ansible.html) e [Moduli AWX](../forms/awx.html). Dalla 7.13.0 `__check__: true` è l'eccezione: su un modulo senza quel campo, chiede la [modalità check](#check-mode).
 
 ### Cosa può bloccare un avvio
 
 Un avvio non diventa sempre subito un job in esecuzione:
 
-* **Campi non validi** : il modulo non viene inviato, e ogni campo che non supera la validazione mostra il motivo.
+* **Campi non validi** : il modulo non viene inviato, e ogni campo che non supera la validazione mostra il motivo. Con [`disableSubmitWhenInvalid`](../forms/#disable-submit-while-a-field-is-invalid), **Invia** è disattivato finché non sono validi (dalla 7.13.0).
 * **Validazione all'avvio** : con la [validazione all'avvio](../launch-validation/) impostata su `enforce`, il server controlla di nuovo i valori e rifiuta un avvio che viola le regole del modulo.
 * **Approvazione** : un modulo con un [punto di approvazione](../forms/approval.html) crea il job, che poi resta in attesa con stato `approve`; vedi [Approvare o rifiutare un job](#approve-or-reject-a-job).
 
@@ -115,6 +125,8 @@ La finestra di dialogo offre:
 * **Rilancia**: esegue di nuovo il job con i valori con cui era girato, come nuovo job a tuo nome.
 * **Modalità verbosa**: rilancia in modalità verbose; compare con l'opzione di ruolo `allowVerboseMode`.
 * **Modifica i valori prima di rilanciare**, poi **Modifica e rilancia**: apre il modulo precompilato con i valori del job, così puoi modificarli prima di inviarlo.
+
+Dalla 7.13.0 anche un job eseguito in [modalità check](#check-mode) viene rilanciato come simulazione, e **Modifica e rilancia** apre il modulo con **check mode** attivo: disattivalo lì per eseguire il modulo davvero.
 
 La build di un ambiente di esecuzione si rilancia solo dalla pagina del suo job, e richiede invece l'opzione di ruolo `allowRteBuild`.
 

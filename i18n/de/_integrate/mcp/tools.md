@@ -3,7 +3,7 @@ layout: default
 title: "Tools"
 parent: "MCP-Server"
 nav_order: 2
-translated_from: 8fcae659af1cde4758c465a11f53328555477ece
+translated_from: 1b12e02c0f56725802c7ebc047c669096c34fc1d
 ---
 
 # Tools
@@ -38,6 +38,8 @@ Der MCP-Server bietet bis zu 15 Tools an. Sechs werden jedem Benutzer angeboten;
 | `delete_stored_job` | Löscht einen der eigenen gespeicherten Jobs des Benutzers; mit `showSettings` den eines beliebigen Benutzers. | `allowStoredJobs` |
 
 `launch_job`, `relaunch_job` und `plan_job` nehmen `verbose: true`, um den Job im ausführlichen Modus laufen zu lassen, was die Rollenoption `allowVerboseMode` braucht. Mit [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) werden die Tools, die starten, planen oder ändern (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` und `delete_stored_job`), nicht angeboten.
+
+Ab 7.13.0 nehmen sie auch `check: true`, um den Job im [Check-Modus](../jobs/actions.html#check-mode) laufen zu lassen, einem Probelauf, was die Rollenoption `allowCheckMode` braucht. Es gehört nicht zum `payloadHash`. `relaunch_job` auf einen Job, der im Check-Modus lief, ist ohne Nachfrage ein Probelauf, und `get_job` antwortet mit `check_mode`.
 
 Es gibt kein Tool, um beliebige Ausdrücke, Abfragen, Playbooks oder Extravars auszuführen. Ausdrücke und Abfragen laufen immer nur so, wie das Formular sie definiert.
 
@@ -132,7 +134,8 @@ Ein abgelehnter Aufruf ist ein Tool-Fehler, dessen strukturierter Inhalt einen `
 |---|---|
 | `form_incomplete` | `launch_job`, `plan_job` oder `relaunch_job` bei einem Formular, das nicht vollständig ist, mit `missing`, `invalid`, `waiting`, `validationErrors` und `rowErrors` |
 | `payload_mismatch` | die Payload weicht von `expectedPayloadHash` ab, mit beiden Hashes |
-| `access_denied` | die Rollen des Benutzers gewähren das Formular, den Job, den Zeitplan oder den gespeicherten Job nicht, oder den ausführlichen Modus, oder der Server ist schreibgeschützt |
+| `access_denied` | die Rollen des Benutzers gewähren das Formular, den Job, den Zeitplan oder den gespeicherten Job nicht, oder den ausführlichen Modus oder den Check-Modus, oder der Server ist schreibgeschützt |
+| `no_check_mode` | `check: true` bei einem Formular, dessen Produkt oder Vorlage keinen Check-Modus hat |
 | `not_found` | kein solches Formular oder Unterformular, kein solcher Job, Zeitplan oder gespeicherter Job, oder einer, den der Benutzer nicht sehen darf |
 | `conflict` | der Name eines Zeitplans oder eines gespeicherten Jobs ist bereits vergeben |
 | `unsupported` | ein Unterformular für sich allein, ein Dateifeld oder ein `relaunch_job`, das ein angezeigtes Passwortfeld bräuchte oder die Schritte eines Wizard-Jobs, der sie nicht gespeichert hat |

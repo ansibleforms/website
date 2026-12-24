@@ -3,7 +3,7 @@ layout: default
 title: "Log und Enforce"
 parent: "Start-Validierung"
 nav_order: 2
-translated_from: a2a668c7c0dba4b0bba2a07bfb8639d02493fb62
+translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 ---
 
 # Log und Enforce
@@ -78,7 +78,7 @@ Ein Start **ohne `rawFormData`** wird ebenfalls abgelehnt: Seine Werte lassen si
 
 Der Job läuft nicht mit den Extravars, die der Client gesendet hat. Der Server baut sie aus den geprüften Werten auf, mit demselben Code wie der Browser, und führt diese aus. Ein Aufrufer, der gültige `rawFormData` zusammen mit abweichenden `extravars` sendet, bekommt die Extravars, die zu den Werten passen, nicht die, die er gesendet hat.
 
-Aus der Anfrage übernimmt der Server `__verbose__` (nur für Benutzer, die den Verbose-Modus verwenden dürfen). Die reservierten Schlüssel (`__playbook__`, `__inventory__`, ...) kommen wie immer aus dem Formular, und `ansibleforms_user` ist der startende Benutzer.
+Aus der Anfrage übernimmt der Server `__verbose__` (nur für Benutzer, die den Verbose-Modus verwenden dürfen). Ab 7.13.0 behält er auch die Anforderung des [Check-Modus](../jobs/actions.html#check-mode), nur für Benutzer mit `allowCheckMode`. Die reservierten Schlüssel (`__playbook__`, `__inventory__`, ...) kommen wie immer aus dem Formular, und `ansibleforms_user` ist der startende Benutzer.
 
 ### Was der Benutzer sah, ist nicht immer das, was läuft
 
