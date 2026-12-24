@@ -40,17 +40,10 @@ updates:
     commit-message:
       prefix: ci
 
-  # The screenshots : Playwright, and the database of the instance they are taken from
+  # The screenshots' Playwright. The MySQL they are taken with stays on an LTS release, which
+  # Dependabot cannot tell from a short-lived one : the Updates workflow of
+  # ansibleforms/ansibleforms proposes the next one
   - package-ecosystem: npm
-    open-pull-requests-limit: 100
-    directory: /scripts/screenshots
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: build
-      include: scope
-
-  - package-ecosystem: docker-compose
     open-pull-requests-limit: 100
     directory: /scripts/screenshots
     schedule:
