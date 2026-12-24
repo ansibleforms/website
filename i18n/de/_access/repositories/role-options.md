@@ -46,7 +46,7 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 | `allowVarsFileDesign` | Die Variablendateien im Designer bearbeiten: speichern, erstellen, entfernen und pushen. Ohne sie nur lesen | Ein |
 | `allowRteDesign` | Die [Ausführungsumgebungen](../rte/designer.html) im Designer bearbeiten. Ohne sie nur lesen (ab 7.8.0) | Ein |
 | `allowRteBuild` | Die Ausführungsumgebungen auf einem [Builder](../rte/builder.html) bauen (ab 7.8.0) | Nur Admins |
-| `manageBuilders` | Die Schaltflächen anzeigen, mit denen Builder hinzugefügt, freigegeben, abgelehnt und entfernt werden (ab 7.8.0). Der Server nimmt diese Aktionen weiterhin nur von einem Admin an | Nur Admins |
+| `manageBuilders` | Builder hinzufügen, ändern, freigeben, ablehnen und entfernen (ab 7.8.0). Vor 7.13.1 nahm der Server diese Aktionen nur von einem Admin an | Nur Admins |
 | **Jobs** | | |
 | `showJobs` | Die Seite Jobs sehen | Ein |
 | `showAllJobLogs` | Die Jobs jedes Benutzers sehen, nicht nur die eigenen | Nur Admins |

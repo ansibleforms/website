@@ -46,7 +46,7 @@ As `options` de uma função ligam ou desligam funcionalidades para os seus memb
 | `allowVarsFileDesign` | Editar os ficheiros de variáveis no designer: guardá-los, criá-los, removê-los e enviá-los (push). Sem ela, só leitura | Ligado |
 | `allowRteDesign` | Editar os [ambientes de execução](../rte/designer.html) no designer. Sem ela, só leitura (a partir da 7.8.0) | Ligado |
 | `allowRteBuild` | Construir os ambientes de execução num [builder](../rte/builder.html) (a partir da 7.8.0) | Só admins |
-| `manageBuilders` | Mostrar os botões que adicionam, aprovam, rejeitam e removem builders (a partir da 7.8.0). O servidor continua a aceitar estas ações só de um administrador | Só admins |
+| `manageBuilders` | Adicionar, alterar, aprovar, rejeitar e remover builders (a partir da 7.8.0). Antes da 7.13.1 o servidor só aceitava estas ações de um administrador | Só admins |
 | **Tarefas** | | |
 | `showJobs` | Ver a página de tarefas | Ligado |
 | `showAllJobLogs` | Ver as tarefas de todos os utilizadores, não só as suas | Só admins |

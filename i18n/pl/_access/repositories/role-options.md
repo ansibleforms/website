@@ -46,7 +46,7 @@ Dla adminów: każda opcja [roli](roles.html), na co pozwala i kto ją ma, gdy �
 | `allowVarsFileDesign` | Edytować pliki zmiennych w projektancie: zapisywać, tworzyć, usuwać i wypychać je. Bez niej tylko do odczytu | Włączona |
 | `allowRteDesign` | Edytować [środowiska wykonawcze](../rte/designer.html) w projektancie. Bez niej tylko do odczytu (od 7.8.0) | Włączona |
 | `allowRteBuild` | Budować środowiska wykonawcze na [builderze](../rte/builder.html) (od 7.8.0) | Tylko admini |
-| `manageBuilders` | Pokazuje przyciski dodawania, zatwierdzania, odrzucania i usuwania builderów (od wersji 7.8.0). Serwer nadal przyjmuje te działania tylko od admina | Tylko admini |
+| `manageBuilders` | Dodawanie, zmienianie, zatwierdzanie, odrzucanie i usuwanie builderów (od wersji 7.8.0). Przed 7.13.1 serwer przyjmował te działania tylko od admina | Tylko admini |
 | **Zadania** | | |
 | `showJobs` | Widzieć stronę zadań | Włączona |
 | `showAllJobLogs` | Widzieć zadania każdego użytkownika, nie tylko własne | Tylko admini |

@@ -46,7 +46,7 @@ translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 | `allowVarsFileDesign` | 在设计器中编辑变量文件：保存、创建、删除和推送。没有它则为只读 | 开 |
 | `allowRteDesign` | 在设计器中编辑 [执行环境](../rte/designer.html)。没有它则为只读（从 7.8.0 起） | 开 |
 | `allowRteBuild` | 在 [构建器](../rte/builder.html) 上构建执行环境（从 7.8.0 起） | 仅管理员 |
-| `manageBuilders` | 显示用于添加、批准、拒绝和移除构建器的按钮（从 7.8.0 起）。服务器仍然只接受管理员执行这些操作 | 仅管理员 |
+| `manageBuilders` | 添加、修改、批准、拒绝和移除构建器（从 7.8.0 起）。在 7.13.1 之前，服务器只接受管理员执行这些操作 | 仅管理员 |
 | **作业** | | |
 | `showJobs` | 查看作业页面 | 开 |
 | `showAllJobLogs` | 查看所有用户的作业，而不仅是自己的 | 仅管理员 |

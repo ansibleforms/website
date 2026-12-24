@@ -45,7 +45,7 @@ The `options` of a role switch features on or off for its members. The role's pa
 | `allowVarsFileDesign` | Edit the vars files in the designer: save, create, remove and push them. Without it, read-only | On |
 | `allowRteDesign` | Edit the [execution environments](../rte/designer.html) in the designer. Without it, read-only (from 7.8.0) | On |
 | `allowRteBuild` | Build the execution environments on a [builder](../rte/builder.html) (from 7.8.0) | Admins only |
-| `manageBuilders` | Show the buttons that add, approve, reject and remove builders (from 7.8.0). The server still takes these from an admin only | Admins only |
+| `manageBuilders` | Add, change, approve, reject and remove builders (from 7.8.0). Before 7.13.1 the server took these from an admin only | Admins only |
 | **Jobs** | | |
 | `showJobs` | See the jobs page | On |
 | `showAllJobLogs` | See the jobs of every user, not only their own | Admins only |

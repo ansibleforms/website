@@ -46,7 +46,7 @@ Les `options` d'un rol activen o desactiven funcions per als seus membres. La p�
 | `allowVarsFileDesign` | Editar els fitxers de variables al dissenyador: desar-los, crear-los, treure'ls i fer-ne push. Sense aquesta opció, només lectura | Activat |
 | `allowRteDesign` | Editar els [entorns d'execució](../rte/designer.html) al dissenyador. Sense aquesta opció, només lectura (des de la 7.8.0) | Activat |
 | `allowRteBuild` | Construir els entorns d'execució en un [builder](../rte/builder.html) (des de la 7.8.0) | Només admins |
-| `manageBuilders` | Mostra els botons que afegeixen, aproven, rebutgen i treuen builders (des de la 7.8.0). El servidor continua acceptant aquestes accions només d'un admin | Només admins |
+| `manageBuilders` | Afegir, canviar, aprovar, rebutjar i treure builders (des de la 7.8.0). Abans de la 7.13.1 el servidor només acceptava aquestes accions d'un admin | Només admins |
 | **Tasques** | | |
 | `showJobs` | Veure la pàgina de tasques | Activat |
 | `showAllJobLogs` | Veure les tasques de tots els usuaris, no només les seves | Només admins |

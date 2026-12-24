@@ -46,7 +46,7 @@ Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses 
 | `allowVarsFileDesign` | Modifier les fichiers de variables dans le concepteur : les enregistrer, créer, retirer et pousser. Sans elle, lecture seule | Activé |
 | `allowRteDesign` | Modifier les [environnements d'exécution](../rte/designer.html) dans le concepteur. Sans elle, lecture seule (depuis la 7.8.0) | Activé |
 | `allowRteBuild` | Construire les environnements d'exécution sur un [builder](../rte/builder.html) (depuis la 7.8.0) | Admins uniquement |
-| `manageBuilders` | Affiche les boutons qui ajoutent, approuvent, rejettent et retirent des builders (depuis la 7.8.0). Le serveur n'accepte toujours ces actions que d'un admin | Admins uniquement |
+| `manageBuilders` | Ajouter, modifier, approuver, rejeter et retirer des builders (depuis la 7.8.0). Avant la 7.13.1, le serveur n'acceptait ces actions que d'un admin | Admins uniquement |
 | **Jobs** | | |
 | `showJobs` | Voir la page des jobs | Activé |
 | `showAllJobLogs` | Voir les jobs de tous les utilisateurs, pas seulement les siens | Admins uniquement |

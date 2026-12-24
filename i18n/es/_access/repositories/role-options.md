@@ -46,7 +46,7 @@ Las `options` de un rol activan o desactivan funciones para sus miembros. La pá
 | `allowVarsFileDesign` | Editar los archivos de variables en el diseñador: guardarlos, crearlos, quitarlos y hacer push. Sin ella, solo lectura | Activado |
 | `allowRteDesign` | Editar los [entornos de ejecución](../rte/designer.html) en el diseñador. Sin ella, solo lectura (desde la 7.8.0) | Activado |
 | `allowRteBuild` | Construir los entornos de ejecución en un [builder](../rte/builder.html) (desde la 7.8.0) | Solo admins |
-| `manageBuilders` | Mostrar los botones que añaden, aprueban, rechazan y quitan builders (desde la 7.8.0). El servidor sigue aceptando estas acciones solo de un admin | Solo admins |
+| `manageBuilders` | Añadir, cambiar, aprobar, rechazar y quitar builders (desde la 7.8.0). Antes de la 7.13.1 el servidor solo aceptaba estas acciones de un admin | Solo admins |
 | **Trabajos** | | |
 | `showJobs` | Ver la página de trabajos | Activado |
 | `showAllJobLogs` | Ver los trabajos de todos los usuarios, no solo los suyos | Solo admins |
