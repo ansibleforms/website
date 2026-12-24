@@ -3,7 +3,7 @@ layout: default
 title: "Was darin steckt"
 parent: "Ausführungsumgebungen"
 nav_order: 1
-translated_from: 88cdc0dc15bddd3dc10d5fc4028453fc790a6733
+translated_from: 1a5dbc48386462f4638cae8580f743988415738a
 ---
 
 # Was in einer Ausführungsumgebung steckt
@@ -24,7 +24,7 @@ Eine Ausführungsumgebung ist das Image, in dem ein Job läuft: Python, ansible-
 | Image | Was es enthält | Verwendung |
 |---|---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js und den Controller (der [Node-Runner](run.html)), Git, ssh und sshpass. Kein Python und kein Ansible, daher führt es allein kein Playbook aus | Um ein Image mit eigenen Python- und Ansible-Versionen zu bauen |
-| `ghcr.io/ansibleforms/ansibleforms-rte-core` | Die Basis plus Python 3.14, ansible-core und einige gängige Bibliotheken (`jmespath`, `netaddr`, `requests`, `paramiko`). Keine Collections | Um ein kleineres Image mit nur den Collections und Bibliotheken zu bauen, die Ihre Playbooks verwenden |
+| `ghcr.io/ansibleforms/ansibleforms-rte-core` | Die Basis plus Python 3.15, ansible-core und einige gängige Bibliotheken (`jmespath`, `netaddr`, `requests`, `paramiko`). Keine Collections | Um ein kleineres Image mit nur den Collections und Bibliotheken zu bauen, die Ihre Playbooks verwenden |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | Der Core plus das Paket `ansible` auf demselben ansible-core und das, was das Image von AnsibleForms 6.5 hatte: die Collections von NetApp, AWS und der Community, `pandas`, `pyvmomi`, `boto3`, den mariadb-Client, ytt und einige OS-Werkzeuge | Unverändert verwenden: Playbooks aus 6.5 finden, was sie verwendet haben |
 
 Der [AnsibleForms-Runner](runner/) führt jeden Job in einem Container aus einem dieser Images aus, `rte-core`, sofern nicht anders eingestellt, und der Node-Runner läuft selbst in einem davon. Jede Schicht läuft als Benutzer `node` (uid 1000), und auch die Playbooks laufen als dieser Benutzer.

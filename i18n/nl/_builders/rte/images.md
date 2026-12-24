@@ -3,7 +3,7 @@ layout: default
 title: "Wat erin zit"
 parent: "Uitvoeringsomgevingen"
 nav_order: 1
-translated_from: 88cdc0dc15bddd3dc10d5fc4028453fc790a6733
+translated_from: 1a5dbc48386462f4638cae8580f743988415738a
 ---
 
 # Wat er in een uitvoeringsomgeving zit
@@ -24,7 +24,7 @@ Een uitvoeringsomgeving is het image waarin een job draait: python, ansible-core
 | Image | Wat erin zit | Gebruik het |
 |---|---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js en de controller (de [Node-runner](run.html)), git, ssh en sshpass. Geen python en geen ansible, dus op zichzelf draait het geen playbook | Om een image te bouwen met je eigen versies van python en ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-core` | De base, plus python 3.14, ansible-core en een paar gangbare bibliotheken (`jmespath`, `netaddr`, `requests`, `paramiko`). Geen collections | Om een kleiner image te bouwen met alleen de collections en bibliotheken die je playbooks gebruiken |
+| `ghcr.io/ansibleforms/ansibleforms-rte-core` | De base, plus python 3.15, ansible-core en een paar gangbare bibliotheken (`jmespath`, `netaddr`, `requests`, `paramiko`). Geen collections | Om een kleiner image te bouwen met alleen de collections en bibliotheken die je playbooks gebruiken |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | De core, plus het pakket `ansible` op dezelfde ansible-core, en wat het image van AnsibleForms 6.5 had: de collections van NetApp, AWS en community, `pandas`, `pyvmomi`, `boto3`, de mariadb-client, ytt en een paar os-tools | Draai het zoals het is: playbooks van 6.5 vinden wat ze gebruikten |
 
 De [AnsibleForms-runner](runner/) draait elke job in een container van een ervan, `rte-core` tenzij anders ingesteld, en de Node-runner draait zelf in een ervan. Elke laag draait als de gebruiker `node` (uid 1000), en de playbooks draaien ook als die gebruiker.

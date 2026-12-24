@@ -3,7 +3,7 @@ layout: default
 title: "Upgraden naar v7"
 parent: "Upgraden"
 nav_order: 1
-translated_from: 43fe3703688a696a90d5e9a005b2064005f98c1a
+translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
 ---
 
 # Upgraden naar v7
@@ -140,13 +140,13 @@ De images van de uitvoeringsomgeving komen in drie lagen, elk gebouwd op de vori
 | Image | Inhoud |
 |---|---|
 | `ansibleforms-rte-full` | De standaard van het Docker Compose-project en de Helm-chart. Ansible 15 met ansible-core 2.22 (Ansible 14 vóór 7.8.0), en de collections en python-bibliotheken die het 6.5-image had. |
-| `ansibleforms-rte-core` | Python 3.14, ansible-core en een paar gangbare bibliotheken, zonder collections. Voeg je eigen toe in een image dat erop is gebouwd. |
+| `ansibleforms-rte-core` | Python 3.15, ansible-core en een paar gangbare bibliotheken, zonder collections. Voeg je eigen toe in een image dat erop is gebouwd. |
 | `ansibleforms-rte-base` | Alleen Node.js en de controller (de Node-runner), zonder python of ansible, om een image met je eigen versies te bouwen. |
 
 De overstap van 6.5 (ansible 12 met ansible-core 2.19) verandert voor je playbooks ook het volgende:
 
 - **ansible-core 2.22:** lees de [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) voor 2.20, 2.21 en 2.22.
-- **Python 3.14:** de images van de uitvoeringsomgeving draaien python 3.14.
+- **Python 3.15:** de images van de uitvoeringsomgeving draaien python 3.15.
 - **Geen `boto` meer:** de oude bibliotheek `boto` 2 is weg. De collection `amazon.aws` gebruikt `boto3`, dat erin zit.
 
 Twee omgevingsvariabelen horen nu bij de runner, dus stel ze daar in:

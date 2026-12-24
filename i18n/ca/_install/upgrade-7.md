@@ -3,7 +3,7 @@ layout: default
 title: "Actualitzar a la v7"
 parent: "Actualització"
 nav_order: 1
-translated_from: 43fe3703688a696a90d5e9a005b2064005f98c1a
+translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
 ---
 
 # Actualitzar a la v7
@@ -140,13 +140,13 @@ Les imatges dels entorns d'execució es presenten en tres capes, cadascuna const
 | Imatge | Contingut |
 |---|---|
 | `ansibleforms-rte-full` | La predeterminada del projecte de Docker Compose i del chart de Helm. Ansible 15 amb ansible-core 2.22 (Ansible 14 abans de la 7.8.0), i les col·leccions i les biblioteques de python que tenia la imatge de la 6.5. |
-| `ansibleforms-rte-core` | Python 3.14, ansible-core i unes quantes biblioteques habituals, sense col·leccions. Afegeix-hi les teves en una imatge construïda a sobre. |
+| `ansibleforms-rte-core` | Python 3.15, ansible-core i unes quantes biblioteques habituals, sense col·leccions. Afegeix-hi les teves en una imatge construïda a sobre. |
 | `ansibleforms-rte-base` | Només Node.js i el controlador (el runner de Node), sense python ni ansible, per construir una imatge amb les teves pròpies versions. |
 
 Passar de la 6.5 (ansible 12 amb ansible-core 2.19) també canvia això per als teus playbooks:
 
 - **ansible-core 2.22:** llegeix les [guies de migració](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) de la 2.20, la 2.21 i la 2.22.
-- **Python 3.14:** les imatges dels entorns d'execució s'executen amb python 3.14.
+- **Python 3.15:** les imatges dels entorns d'execució s'executen amb python 3.15.
 - **Ja no hi ha `boto`:** l'antiga biblioteca `boto` 2 ha desaparegut. La col·lecció `amazon.aws` fa servir `boto3`, que s'inclou.
 
 Dues variables d'entorn ara són del runner, així que defineix-les allà:

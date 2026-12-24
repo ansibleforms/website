@@ -3,7 +3,7 @@ layout: default
 title: "v7 へのアップグレード"
 parent: "アップグレード"
 nav_order: 1
-translated_from: 43fe3703688a696a90d5e9a005b2064005f98c1a
+translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
 ---
 
 # v7 へのアップグレード
@@ -140,13 +140,13 @@ runners:
 | イメージ | 内容 |
 |---|---|
 | `ansibleforms-rte-full` | Docker Compose プロジェクトと Helm チャートの既定。Ansible 15 と ansible-core 2.22（7.8.0 より前は Ansible 14）、そして 6.5 のイメージにあったコレクションと python ライブラリ。 |
-| `ansibleforms-rte-core` | Python 3.14、ansible-core、いくつかの一般的なライブラリ。コレクションは含みません。これをベースにしたイメージで独自に追加します。 |
+| `ansibleforms-rte-core` | Python 3.15、ansible-core、いくつかの一般的なライブラリ。コレクションは含みません。これをベースにしたイメージで独自に追加します。 |
 | `ansibleforms-rte-base` | Node.js と コントローラー（Node ランナー）のみ。python も ansible も含まず、独自のバージョンでイメージをビルドするためのものです。 |
 
 6.5（ansible 12 と ansible-core 2.19）からの移行では、プレイブックに関して次の点も変わります。
 
 - **ansible-core 2.22:** 2.20、2.21、2.22 の [移植ガイド](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) を読んでください。
-- **Python 3.14:** 実行環境のイメージは python 3.14 で動作します。
+- **Python 3.15:** 実行環境のイメージは python 3.15 で動作します。
 - **`boto` の廃止:** 古い `boto` 2 ライブラリはなくなりました。 `amazon.aws` コレクションは同梱の `boto3` を使います。
 
 次の二つの環境変数はランナーのものになったので、ランナーで設定してください。

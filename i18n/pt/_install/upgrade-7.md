@@ -3,7 +3,7 @@ layout: default
 title: "Atualizar para a v7"
 parent: "Atualizar"
 nav_order: 1
-translated_from: 43fe3703688a696a90d5e9a005b2064005f98c1a
+translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
 ---
 
 # Atualizar para a v7
@@ -140,13 +140,13 @@ As imagens dos ambientes de execução existem em três camadas, cada uma constr
 | Imagem | Conteúdo |
 |---|---|
 | `ansibleforms-rte-full` | A predefinida do projeto Docker Compose e do Helm chart. Ansible 15 com ansible-core 2.22 (Ansible 14 antes da 7.8.0), e as coleções e bibliotecas python que a imagem 6.5 tinha. |
-| `ansibleforms-rte-core` | Python 3.14, ansible-core e algumas bibliotecas comuns, sem coleções. Adicione as suas numa imagem construída sobre ela. |
+| `ansibleforms-rte-core` | Python 3.15, ansible-core e algumas bibliotecas comuns, sem coleções. Adicione as suas numa imagem construída sobre ela. |
 | `ansibleforms-rte-base` | Apenas o Node.js e o servidor AnsibleForms (o runner Node), sem python nem ansible, para construir uma imagem com as suas próprias versões. |
 
 Passar da 6.5 (ansible 12 com ansible-core 2.19) também muda o seguinte para os seus playbooks:
 
 - **ansible-core 2.22:** leia os [guias de migração](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) da 2.20, da 2.21 e da 2.22.
-- **Python 3.14:** as imagens dos ambientes de execução correm python 3.14.
+- **Python 3.15:** as imagens dos ambientes de execução correm python 3.15.
 - **Já não há `boto`:** a antiga biblioteca `boto` 2 desapareceu. A coleção `amazon.aws` usa `boto3`, que está incluída.
 
 Duas variáveis de ambiente pertencem agora ao runner, por isso defina-as aí:

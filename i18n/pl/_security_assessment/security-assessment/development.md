@@ -2,7 +2,7 @@
 layout: default
 title: "Bezpieczne wytwarzanie"
 nav_order: 4
-translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
+translated_from: 0c0fd6bd6d2025de2caff845f63b99658c455fce
 ---
 
 # Bezpieczne wytwarzanie
@@ -59,7 +59,7 @@ Kod i jego zależności są sprawdzane ponownie po scaleniu:
 
 * **CodeQL** analizuje też każdy push do `main` i do gałęzi wydań, a co tydzień cały kod: nowa reguła CodeQL sprawdza wtedy również kod scalony przed jej pojawieniem się.
 * **Dependabot** otwiera pull request dla każdej nowej wersji zależności: pakietów npm serwera i interfejsu, pakietów Pythona środowiska wykonawczego i GitHub Actions potoków co tydzień, a obrazów bazowych kontenerów codziennie.
-* Obrazy bazowe są przypięte przez digest (`node:26-trixie-slim@sha256:...`), więc build używa dokładnie przejrzanego obrazu. Dependabot przesuwa digest, gdy obraz zostanie przebudowany u źródła.
+* Obrazy bazowe są przypięte przez digest (`debian:13.8-slim@sha256:...`), więc build używa dokładnie przejrzanego obrazu. Dependabot przesuwa digest, gdy obraz zostanie przebudowany u źródła.
 
 ---
 

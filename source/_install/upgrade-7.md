@@ -139,13 +139,13 @@ The execution environment images come in three layers, each built on the one bef
 | Image | Contents |
 |---|---|
 | `ansibleforms-rte-full` | The default of the Docker Compose project and the Helm chart. Ansible 15 with ansible-core 2.22 (Ansible 14 before 7.8.0), and the collections and python libraries the 6.5 image had. |
-| `ansibleforms-rte-core` | Python 3.14, ansible-core and a few common libraries, without collections. Add your own in an image built on it. |
+| `ansibleforms-rte-core` | Python 3.15, ansible-core and a few common libraries, without collections. Add your own in an image built on it. |
 | `ansibleforms-rte-base` | Node.js and the controller (the Node runner) only, without python or ansible, to build an image with your own versions. |
 
 Moving from 6.5 (ansible 12 with ansible-core 2.19) also changes these for your playbooks:
 
 - **ansible-core 2.22:** read the [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) for 2.20, 2.21 and 2.22.
-- **Python 3.14:** the execution environment images run python 3.14.
+- **Python 3.15:** the execution environment images run python 3.15.
 - **No more `boto`:** the old `boto` 2 library is gone. The `amazon.aws` collection uses `boto3`, which is included.
 
 Two environment variables now belong to the runner, so set them there:

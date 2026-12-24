@@ -23,7 +23,7 @@ An execution environment is the image a job runs in: python, ansible-core, and t
 | Image | What is in it | Use it |
 |---|---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js and the controller (the [Node runner](run.html)), git, ssh and sshpass. No python and no ansible, so it runs no playbook by itself | To build an image with your own python and ansible versions |
-| `ghcr.io/ansibleforms/ansibleforms-rte-core` | The base, plus python 3.14, ansible-core and a few common libraries (`jmespath`, `netaddr`, `requests`, `paramiko`). No collections | To build a smaller image with only the collections and libraries your playbooks use |
+| `ghcr.io/ansibleforms/ansibleforms-rte-core` | The base, plus python 3.15, ansible-core and a few common libraries (`jmespath`, `netaddr`, `requests`, `paramiko`). No collections | To build a smaller image with only the collections and libraries your playbooks use |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | The core, plus the `ansible` package on the same ansible-core, and what the AnsibleForms 6.5 image had: the NetApp, AWS and community collections, `pandas`, `pyvmomi`, `boto3`, the mariadb client, ytt and a few os tools | Run it as it is: playbooks from 6.5 find what they used |
 
 The [AnsibleForms runner](runner/) runs each job in a container of one of them, `rte-core` unless set otherwise, and the Node runner runs in one of them itself. Every layer runs as the user `node` (uid 1000), and the playbooks run as that user too.

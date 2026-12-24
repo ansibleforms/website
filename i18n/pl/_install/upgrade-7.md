@@ -3,7 +3,7 @@ layout: default
 title: "Aktualizacja do v7"
 parent: "Aktualizacja"
 nav_order: 1
-translated_from: 43fe3703688a696a90d5e9a005b2064005f98c1a
+translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
 ---
 
 # Aktualizacja do v7
@@ -140,13 +140,13 @@ Obrazy środowiska wykonawczego występują w trzech warstwach, każda zbudowana
 | Obraz | Zawartość |
 |---|---|
 | `ansibleforms-rte-full` | Domyślny w projekcie Docker Compose i charcie Helm. Ansible 15 z ansible-core 2.22 (Ansible 14 przed wersją 7.8.0) oraz kolekcje i biblioteki pythona, które miał obraz 6.5. |
-| `ansibleforms-rte-core` | Python 3.14, ansible-core i kilka popularnych bibliotek, bez kolekcji. Dodaj własne w obrazie zbudowanym na jego bazie. |
+| `ansibleforms-rte-core` | Python 3.15, ansible-core i kilka popularnych bibliotek, bez kolekcji. Dodaj własne w obrazie zbudowanym na jego bazie. |
 | `ansibleforms-rte-base` | Tylko Node.js i serwer AnsibleForms (runner Node), bez pythona i ansible, do zbudowania obrazu z własnymi wersjami. |
 
 Przejście z 6.5 (ansible 12 z ansible-core 2.19) zmienia też te rzeczy dla Twoich playbooków:
 
 - **ansible-core 2.22:** przeczytaj [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) dla 2.20, 2.21 i 2.22.
-- **Python 3.14:** obrazy środowiska wykonawczego działają na pythonie 3.14.
+- **Python 3.15:** obrazy środowiska wykonawczego działają na pythonie 3.15.
 - **Koniec z `boto`:** stara biblioteka `boto` 2 zniknęła. Kolekcja `amazon.aws` używa `boto3`, która jest dołączona.
 
 Dwie zmienne środowiskowe należą teraz do runnera, więc ustaw je tam:

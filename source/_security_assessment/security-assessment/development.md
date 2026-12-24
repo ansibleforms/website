@@ -58,7 +58,7 @@ The code and what it depends on are checked again after they merge:
 
 * **CodeQL** also analyses every push to `main` and to the release branches, and the whole code base every week: a new CodeQL rule then also checks the code merged before it.
 * **Dependabot** opens a pull request for each new version of a dependency: the npm packages of the server and the interface, the Python packages of the execution environment, and the GitHub Actions of the pipelines every week, and the base images of the containers every day.
-* The base images are pinned by digest (`node:26-trixie-slim@sha256:...`), so a build uses exactly the reviewed image. Dependabot moves the digest when the image is rebuilt upstream.
+* The base images are pinned by digest (`debian:13.8-slim@sha256:...`), so a build uses exactly the reviewed image. Dependabot moves the digest when the image is rebuilt upstream.
 
 ---
 

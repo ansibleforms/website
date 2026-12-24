@@ -2,7 +2,7 @@
 layout: default
 title: "Veilige ontwikkeling"
 nav_order: 4
-translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
+translated_from: 0c0fd6bd6d2025de2caff845f63b99658c455fce
 ---
 
 # Veilige ontwikkeling
@@ -59,7 +59,7 @@ De code en waarvan die afhangt, worden na het mergen opnieuw gecontroleerd:
 
 * **CodeQL** analyseert ook elke push naar `main` en naar de releasebranches, en elke week de hele codebase: een nieuwe CodeQL-regel controleert dan ook de code die eerder is gemerged.
 * **Dependabot** opent een pull request voor elke nieuwe versie van een afhankelijkheid: de npm-pakketten van de server en de interface, de Python-pakketten van de uitvoeringsomgeving en de GitHub Actions van de pipelines elke week, en de basisimages van de containers elke dag.
-* De basisimages zijn vastgepind op digest (`node:26-trixie-slim@sha256:...`), zodat een build precies het gereviewde image gebruikt. Dependabot verplaatst de digest wanneer het image upstream opnieuw wordt gebouwd.
+* De basisimages zijn vastgepind op digest (`debian:13.8-slim@sha256:...`), zodat een build precies het gereviewde image gebruikt. Dependabot verplaatst de digest wanneer het image upstream opnieuw wordt gebouwd.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: "Sviluppo sicuro"
 nav_order: 4
-translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
+translated_from: 0c0fd6bd6d2025de2caff845f63b99658c455fce
 ---
 
 # Sviluppo sicuro
@@ -59,7 +59,7 @@ Il codice e ciò da cui dipende vengono controllati di nuovo dopo l'integrazione
 
 * **CodeQL** analizza anche ogni push su `main` e sui branch di release, e l'intero codice ogni settimana: così una nuova regola di CodeQL controlla anche il codice integrato prima di essa.
 * **Dependabot** apre una pull request per ogni nuova versione di una dipendenza: i pacchetti npm del server e dell'interfaccia, i pacchetti Python dell'ambiente di esecuzione e le GitHub Actions delle pipeline ogni settimana, e le immagini base dei container ogni giorno.
-* Le immagini base sono fissate per digest (`node:26-trixie-slim@sha256:...`), così una build usa esattamente l'immagine revisionata. Dependabot aggiorna il digest quando l'immagine viene ricostruita a monte.
+* Le immagini base sono fissate per digest (`debian:13.8-slim@sha256:...`), così una build usa esattamente l'immagine revisionata. Dependabot aggiorna il digest quando l'immagine viene ricostruita a monte.
 
 ---
 
