@@ -24,7 +24,7 @@ translated_from: 88cdc0dc15bddd3dc10d5fc4028453fc790a6733
 | 镜像 | 包含的内容 | 用途 |
 |---|---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js 和 控制器（[Node 运行器](run.html)）、git、ssh 和 sshpass。没有 python，也没有 ansible，因此它本身无法运行 playbook | 用您自己的 python 和 ansible 版本构建镜像 |
-| `ghcr.io/ansibleforms/ansibleforms-rte-core` | base 层，加上 python 3.14、ansible-core 和一些常用库（`jmespath`、`netaddr`、`requests`、`paramiko`）。没有集合 | 构建只包含您的 playbook 所用集合和库的更小的镜像 |
+| `ghcr.io/ansibleforms/ansibleforms-rte-core` | base 层，加上 python 3.15、ansible-core 和一些常用库（`jmespath`、`netaddr`、`requests`、`paramiko`）。没有集合 | 构建只包含您的 playbook 所用集合和库的更小的镜像 |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | core 层，加上基于同一 ansible-core 的 `ansible` 包，以及 AnsibleForms 6.5 镜像中原有的内容：NetApp、AWS 和 community 集合、`pandas`、`pyvmomi`、`boto3`、mariadb 客户端、ytt 和一些操作系统工具 | 直接运行即可：来自 6.5 的 playbook 能找到它们原来使用的内容 |
 
 [AnsibleForms 运行器](runner/) 在其中某个镜像的容器中运行每个作业，未另行设置时为 `rte-core`；Node 运行器本身则运行在其中一个镜像里。每一层都以用户 `node`（uid 1000）运行，playbook 也以该用户运行。

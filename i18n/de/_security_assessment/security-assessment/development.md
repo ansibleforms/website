@@ -59,7 +59,7 @@ Der Code und seine Abhängigkeiten werden nach dem Merge erneut geprüft:
 
 * **CodeQL** analysiert außerdem jeden Push nach `main` und in die Release-Branches sowie jede Woche die gesamte Codebasis: Eine neue CodeQL-Regel prüft dann auch den Code, der vor ihr gemergt wurde.
 * **Dependabot** öffnet für jede neue Version einer Abhängigkeit einen Pull Request: für die npm-Pakete des Servers und der Oberfläche, die Python-Pakete der Ausführungsumgebung und die GitHub Actions der Pipelines jede Woche, und für die Basis-Images der Container jeden Tag.
-* Die Basis-Images sind per Digest fixiert (`node:26-trixie-slim@sha256:...`), sodass ein Build genau das geprüfte Image verwendet. Dependabot aktualisiert den Digest, wenn das Image upstream neu gebaut wird.
+* Die Basis-Images sind per Digest fixiert (`debian:13.8-slim@sha256:...`), sodass ein Build genau das geprüfte Image verwendet. Dependabot aktualisiert den Digest, wenn das Image upstream neu gebaut wird.
 
 ---
 

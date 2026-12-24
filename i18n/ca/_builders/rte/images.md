@@ -24,7 +24,7 @@ Un entorn d'execució és la imatge en què s'executa una tasca: python, ansible
 | Imatge | Què conté | Fes-la servir |
 |---|---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js i el controlador (el [runner de Node](run.html)), git, ssh i sshpass. Sense python ni ansible, així que tota sola no executa cap playbook | Per construir una imatge amb les teves pròpies versions de python i ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-core` | La base, més python 3.14, ansible-core i unes quantes biblioteques habituals (`jmespath`, `netaddr`, `requests`, `paramiko`). Sense col·leccions | Per construir una imatge més petita només amb les col·leccions i les biblioteques que fan servir els teus playbooks |
+| `ghcr.io/ansibleforms/ansibleforms-rte-core` | La base, més python 3.15, ansible-core i unes quantes biblioteques habituals (`jmespath`, `netaddr`, `requests`, `paramiko`). Sense col·leccions | Per construir una imatge més petita només amb les col·leccions i les biblioteques que fan servir els teus playbooks |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | La core, més el paquet `ansible` sobre el mateix ansible-core, i el que tenia la imatge d'AnsibleForms 6.5: les col·leccions de NetApp, AWS i community, `pandas`, `pyvmomi`, `boto3`, el client de mariadb, ytt i unes quantes eines del sistema | Executa-la tal com és: els playbooks de la 6.5 hi troben el que feien servir |
 
 El [runner d'AnsibleForms](runner/) executa cada tasca en un contenidor d'una d'elles, `rte-core` tret que s'indiqui una altra cosa, i el runner de Node s'executa ell mateix en una d'elles. Totes les capes s'executen amb l'usuari `node` (uid 1000), i els playbooks també s'executen amb aquest usuari.

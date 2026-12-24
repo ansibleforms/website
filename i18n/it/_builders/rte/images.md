@@ -24,7 +24,7 @@ Un ambiente di esecuzione è l'immagine in cui gira un job: python, ansible-core
 | Immagine | Cosa contiene | Quando usarla |
 |---|---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-base` | Node.js e il controller (il [runner Node](run.html)), git, ssh e sshpass. Niente python e niente ansible, quindi da sola non esegue nessun playbook | Per costruire un'immagine con le tue versioni di python e ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-core` | La base, più python 3.14, ansible-core e alcune librerie comuni (`jmespath`, `netaddr`, `requests`, `paramiko`). Nessuna collection | Per costruire un'immagine più piccola con solo le collection e le librerie usate dai tuoi playbook |
+| `ghcr.io/ansibleforms/ansibleforms-rte-core` | La base, più python 3.15, ansible-core e alcune librerie comuni (`jmespath`, `netaddr`, `requests`, `paramiko`). Nessuna collection | Per costruire un'immagine più piccola con solo le collection e le librerie usate dai tuoi playbook |
 | `ghcr.io/ansibleforms/ansibleforms-rte-full` | Il core, più il pacchetto `ansible` sullo stesso ansible-core, e ciò che aveva l'immagine di AnsibleForms 6.5: le collection NetApp, AWS e community, `pandas`, `pyvmomi`, `boto3`, il client mariadb, ytt e alcuni strumenti di sistema | Eseguila così com'è: i playbook della 6.5 trovano ciò che usavano |
 
 Il [runner AnsibleForms](runner/) esegue ogni job in un container di una di esse, `rte-core` salvo diversa impostazione, e il runner Node gira lui stesso in una di esse. Ogni livello gira come utente `node` (uid 1000), e anche i playbook girano come quell'utente.
