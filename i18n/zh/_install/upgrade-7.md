@@ -229,6 +229,17 @@ Entra ID（Azure AD）登录现在只针对您自己的租户使用 OpenID Conne
 - **AWX 和 AAP 连接：** `awx` 表、`/api/v2/awx` 和 A.A.P. 页面已被移除。升级会把每个 AWX 或AAP 连接迁移到 **连接 → 运行器**，作为 `awx` 类型的运行器，带有 `awx:` 的表单可以继续工作。
 - **`NAV_HOME_LABEL` 和 `NAV_HOME_ICON`：** 不再读取。页眉的第一个链接始终是表单。
 
+### 服务器端表达式允许的语法减少
+
+自 7.13.0 起，AnsibleForms 会检查在服务器上运行的表达式的语法，并拒绝一些以前允许的写法：
+
+- **花括号中的函数体**，例如 `x => { return x.name }`：请写成 `x => x.name`，返回对象时写成 `x => ({ n: x.name })`。
+- **赋值和 `this`**，例如 `x => x.a = 1`：请返回一个新对象，`x => ({ ...x, a: 1 })`。
+- **由表达式计算出的属性名**，例如 `x[y.key]`：请直接写出名称，`x.name` 或 `x['name']`。
+- 对函数使用 **`call`、`apply` 和 `bind`**。
+
+此类字段的错误信息包含 `is not allowed in a server expression`。需要这些写法的表达式可以用 [`runLocal: true`](expressions/local.html) 在浏览器中运行，或者改为[您自己的函数](expressions/remote.html#your-own-functions)。
+
 ### 在 7 中弃用，在 8 中移除
 
 以下内容在 7 中仍然可用，但每次使用时都会记录一条警告。请在版本 8 之前改用替代方案：

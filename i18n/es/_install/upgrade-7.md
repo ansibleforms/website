@@ -229,6 +229,17 @@ Otras dos cosas desaparecen en la 7, sin nada que hacer en la 6.5:
 - **Conexiones de AWX y AAP:** la tabla `awx`, `/api/v2/awx` y la página A.A.P. han desaparecido. La actualización mueve cada conexión de AWX o AAP a **Conexiones → Runners**, como un runner de tipo `awx`, y los formularios con `awx:` siguen funcionando.
 - **`NAV_HOME_LABEL` y `NAV_HOME_ICON`:** ya no se leen. El primer enlace de la cabecera es siempre Formularios.
 
+### Las expresiones de servidor aceptan menos
+
+Desde la 7.13.0, AnsibleForms comprueba la sintaxis de una expresión que se ejecuta en el servidor y rechaza algunas cosas que antes dejaba pasar:
+
+- **Un cuerpo de función entre llaves**, como `x => { return x.name }`: escribe `x => x.name`, o `x => ({ n: x.name })` para un objeto.
+- **Las asignaciones y `this`**, como `x => x.a = 1`: devuelve un objeto nuevo, `x => ({ ...x, a: 1 })`.
+- **Un nombre de propiedad que calcula la expresión**, como `x[y.key]`: escribe el nombre, `x.name` o `x['name']`.
+- **`call`, `apply` y `bind`** sobre una función.
+
+El error de un campo así dice `is not allowed in a server expression`. Una expresión que necesite algo de esto puede ejecutarse en el navegador con [`runLocal: true`](expressions/local.html) o convertirse en una [función propia](expressions/remote.html#your-own-functions).
+
 ### Obsoleto en la 7, eliminado en la 8
 
 Esto sigue funcionando en la 7, pero cada uno registra un aviso cuando se usa. Pasa al sustituto antes de la versión 8:
