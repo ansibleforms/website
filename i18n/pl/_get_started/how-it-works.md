@@ -75,7 +75,7 @@ Kontroler to serwer Node.js, który udostępnia aplikację webową i API REST, z
 <text class="afd-t" x="655" y="217" text-anchor="middle">Powiadomienia</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">poczta, Slack, Teams, webhooki</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, kolektory śladów</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, śledzenie</text>
 <text class="afd-s" x="655" y="275" text-anchor="middle">dziennik, audyt, ślady</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Dostawca modelu</text>
