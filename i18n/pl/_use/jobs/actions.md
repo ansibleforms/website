@@ -140,7 +140,7 @@ Strzałka **Uruchom zadanie ponownie** oferuje wtedy **Na wszystkich hostach**, 
 
 | Zadanie | Jego nieudane hosty pochodzą z | Ponowienie |
 |---|---|---|
-| Playbook na runnerze AnsibleForms | Podsumowania jego [zdarzeń](following.html#hosts-and-tasks), w przeciwnym razie `PLAY RECAP` jego wyniku | Nowe zadanie, ograniczone do tych hostów |
+| Playbook na runnerze AnsibleForms | Podsumowania jego [zdarzeń](following.html#recorded-events), w przeciwnym razie `PLAY RECAP` jego wyniku | Nowe zadanie, ograniczone do tych hostów |
 | Szablon zadania na AWX, AAP lub Ascender | Podsumowania hostów zadania na tym runnerze | Własne ponowne uruchomienie produktu na nieudanych hostach, na runnerze, na którym działało zadanie |
 
 Zadanie, które działało na jednym hoście albo nie powiodło się na każdym hoście, zachowuje zwykły przycisk: ponowienie jego nieudanych hostów byłoby pełnym ponownym uruchomieniem. Błąd przepuszczony przez `ignore_errors` lub obsłużony przez `rescue` się nie liczy. Zadania Jenkins, Semaphore i Rundeck, zadania workflow i wieloetapowe oraz zadania węzłów workflow nie są ponawiane na nieudanych hostach.

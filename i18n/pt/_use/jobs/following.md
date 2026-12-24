@@ -45,7 +45,6 @@ A barra de ferramentas da saída tem:
 | **Mostrar artefactos** | Mostra os artefactos da tarefa no mesmo painel (ver abaixo) |
 | **Mostrar parâmetros** | Ocupa o lugar de **Mostrar extravars** numa tarefa de Jenkins: os valores com que correu, os seus parâmetros de build |
 | **Mostrar payload** | Ocupa o lugar de **Mostrar extravars** numa tarefa de Rundeck: o payload que lhe foi enviado |
-| **Hosts e tarefas** | Mostra os hosts e as tarefas de um playbook sobre a sua saída (consulte [Hosts e tarefas](#hosts-and-tasks)) |
 | **Aplicar filtro** | Oculta as tarefas cujo nome corresponde ao filtro da saída; **Remover filtro** volta a mostrá-las |
 | **Copiar resultado** | Copia a saída como texto simples, com ou sem o filtro aplicado |
 | **Transferir resultado** | Transfere a saída como `ansibleforms-job-<id>.txt` |
@@ -86,7 +85,7 @@ A partir da 7.3.0, uma saída longa, na página da tarefa e por baixo de um form
 
 ## Resultados das tarefas
 
-A partir da 7.3.0, a linha de resultado de um host na saída de um playbook abre esse resultado num diálogo **Resultado da tarefa**, como faz o AWX. A linha, o corpo do resultado a seguir a ela (`=> { ... }`) e o erro escrito antes de um resultado falhado destacam-se como um só bloco ao passar o rato, e um clique abre o diálogo. Funciona na página da tarefa e por baixo de um formulário depois de **Submeter**, para as tarefas que têm [Hosts e tarefas](#hosts-and-tasks), já que o resultado vem dos mesmos eventos. O diálogo tem estes separadores:
+A partir da 7.3.0, a linha de resultado de um host na saída de um playbook abre esse resultado num diálogo **Resultado da tarefa**, como faz o AWX. A linha, o corpo do resultado a seguir a ela (`=> { ... }`) e o erro escrito antes de um resultado falhado destacam-se como um só bloco ao passar o rato, e um clique abre o diálogo. Funciona na página da tarefa e por baixo de um formulário depois de **Submeter**, para as tarefas que têm [eventos registados](#recorded-events), já que o resultado vem dos mesmos eventos. O diálogo tem estes separadores:
 
 | Separador | O que mostra |
 |---|---|
@@ -115,13 +114,8 @@ A partir da 7.7.0, uma tarefa de workflow do Ascender mostra também o que o Asc
 
 ---
 
-## Hosts e tarefas
+## Eventos registados
 
-Desde a 7.3.0, uma tarefa de playbook que correu num runner AnsibleForms da 7.3.0 ou posterior regista os seus eventos estruturados ao lado da sua saída em texto: cada play, tarefa e resultado de host, e o resumo final. A partir da 7.5.0, uma tarefa no AWX, no AAP ou no Ascender também os tem. **Hosts e tarefas**, na barra de ferramentas da saída, mostra-os num painel sobre a saída, na página da tarefa e por baixo de um formulário depois de **Submeter**. É oferecido assim que a tarefa tem eventos, e o painel acompanha a tarefa enquanto ela corre:
-
-| Vista | O que mostra |
-|---|---|
-| **Tarefa** | Os hosts, cada um com as suas contagens (ok, changed, failed, unreachable, skipped, rescued, ignored), depois as tarefas por play, cada uma com os seus resultados e o seu tempo, ou *não executada*. Um clique num host mostra só os seus resultados, um clique numa tarefa abre o resultado e a mensagem de cada host |
-| **Cronologia** | Cada tarefa como uma barra, tão longa quanto demorou o seu host mais lento, com o seu tempo em segundos e o total |
+Desde a 7.3.0, uma tarefa de playbook que correu num runner AnsibleForms da 7.3.0 ou posterior regista os seus eventos estruturados ao lado da sua saída em texto: cada play, tarefa e resultado de host, e o resumo final. A partir da 7.5.0, uma tarefa no AWX, no AAP ou no Ascender também os tem.
 
 A saída em texto fica como está. Num runner AnsibleForms os eventos são escritos pelo seu próprio plugin de callback `af_events`, nos outros são lidos dos eventos do próprio job, pelo que o playbook não precisa de nenhuma alteração.

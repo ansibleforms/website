@@ -140,7 +140,7 @@ Het pijltje van **Job herstarten** biedt dan **Op alle hosts**, de volledige her
 
 | Job | Zijn mislukte hosts komen uit | De herstart |
 |---|---|---|
-| Een playbook op een AnsibleForms-runner | De recap van zijn [gebeurtenissen](following.html#hosts-and-tasks), anders de `PLAY RECAP` van zijn uitvoer | Een nieuwe job, beperkt tot die hosts |
+| Een playbook op een AnsibleForms-runner | De recap van zijn [gebeurtenissen](following.html#recorded-events), anders de `PLAY RECAP` van zijn uitvoer | Een nieuwe job, beperkt tot die hosts |
 | Een jobtemplate op AWX, AAP of Ascender | De hostsamenvattingen van de job op die runner | De eigen herstart op mislukte hosts van het product, op de runner waarop de job draaide |
 
 Een job die op één host draaide, of op elke host mislukte, houdt de gewone knop: een herstart van zijn mislukte hosts zou de volledige herstart zijn. Een fout die `ignore_errors` liet passeren, of die een `rescue` afhandelde, telt niet mee. Jenkins-, Semaphore- en Rundeck-jobs, workflow- en multistep-jobs, en de jobs van de knooppunten van een workflow worden niet op hun mislukte hosts herstart.

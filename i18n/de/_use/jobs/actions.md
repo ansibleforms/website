@@ -140,7 +140,7 @@ Der Pfeil von **Job neu starten** bietet dann **Auf allen Hosts**, den vollstän
 
 | Job | Seine fehlgeschlagenen Hosts stammen aus | Der Neustart |
 |---|---|---|
-| Ein Playbook auf einem AnsibleForms-Runner | Dem Recap seiner [Ereignisse](following.html#hosts-and-tasks), sonst dem `PLAY RECAP` seiner Ausgabe | Ein neuer Job, auf diese Hosts begrenzt |
+| Ein Playbook auf einem AnsibleForms-Runner | Dem Recap seiner [Ereignisse](following.html#recorded-events), sonst dem `PLAY RECAP` seiner Ausgabe | Ein neuer Job, auf diese Hosts begrenzt |
 | Eine Job-Vorlage auf AWX, AAP oder Ascender | Den Host-Zusammenfassungen des Jobs auf diesem Runner | Der eigene Neustart des Produkts auf fehlgeschlagenen Hosts, auf dem Runner, auf dem der Job lief |
 
 Ein Job, der auf einem Host lief oder auf jedem Host fehlschlug, behält die einfache Schaltfläche: Ein Neustart seiner fehlgeschlagenen Hosts wäre der vollständige Neustart. Ein Fehler, den `ignore_errors` durchgehen ließ oder den ein `rescue` behandelte, zählt nicht. Jenkins-, Semaphore- und Rundeck-Jobs, Workflow- und Multistep-Jobs sowie die Knoten-Jobs eines Workflows werden nicht auf ihren fehlgeschlagenen Hosts neu gestartet.

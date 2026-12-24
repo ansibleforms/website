@@ -45,7 +45,6 @@ La barra d'eines de la sortida té:
 | **Mostra els artefactes** | Mostra els artefactes de la tasca al mateix panell (vegeu més avall) |
 | **Mostra els paràmetres** | Ocupa el lloc de **Mostra les extravars** per a una tasca de Jenkins: els valors amb què s'ha executat, els seus paràmetres de build |
 | **Mostra el payload** | Ocupa el lloc de **Mostra les extravars** per a una tasca de Rundeck: el payload que se li ha enviat |
-| **Hosts i tasques** | Mostra els hosts i les tasques d'un playbook a sobre de la seva sortida (vegeu [Hosts i tasques](#hosts-and-tasks)) |
 | **Aplica el filtre** | Amaga les tasques el nom de les quals coincideix amb el filtre de sortida; **Treu el filtre** les torna a mostrar |
 | **Copia la sortida** | Copia la sortida com a text pla, amb el filtre aplicat o no |
 | **Baixa la sortida** | Baixa la sortida com a `ansibleforms-job-<id>.txt` |
@@ -86,7 +85,7 @@ A partir de la 7.3.0, una sortida llarga, a la pàgina de la tasca i sota un for
 
 ## Resultats de les tasques
 
-Des de la 7.3.0, la línia de resultat d'un host a la sortida d'un playbook obre aquest resultat en un diàleg **Resultat de la tasca**, com fa AWX. La línia, el cos del resultat que la segueix (`=> { ... }`) i l'error que s'imprimeix abans d'un resultat fallit es ressalten com un sol bloc en passar-hi el ratolí, i un clic obre el diàleg. Funciona a la pàgina de la tasca i sota un formulari després d'**Envia**, per a les tasques que tenen [Hosts i tasques](#hosts-and-tasks), ja que el resultat surt dels mateixos esdeveniments. El diàleg té aquestes pestanyes:
+Des de la 7.3.0, la línia de resultat d'un host a la sortida d'un playbook obre aquest resultat en un diàleg **Resultat de la tasca**, com fa AWX. La línia, el cos del resultat que la segueix (`=> { ... }`) i l'error que s'imprimeix abans d'un resultat fallit es ressalten com un sol bloc en passar-hi el ratolí, i un clic obre el diàleg. Funciona a la pàgina de la tasca i sota un formulari després d'**Envia**, per a les tasques que tenen [esdeveniments registrats](#recorded-events), ja que el resultat surt dels mateixos esdeveniments. El diàleg té aquestes pestanyes:
 
 | Pestanya | Què mostra |
 |---|---|
@@ -115,13 +114,8 @@ A partir de la 7.7.0 una tasca de workflow d'Ascender també mostra el que Ascen
 
 ---
 
-## Hosts i tasques
+## Esdeveniments registrats
 
-Des de la 7.3.0, una tasca de playbook que s'ha executat en un runner d'AnsibleForms de la 7.3.0 o posterior registra els seus esdeveniments estructurats al costat de la seva sortida de text: cada play, task i resultat de host, i el resum final. Des de la 7.5.0, una tasca a AWX, AAP o Ascender també els té. **Hosts i tasques**, a la barra d'eines de la sortida, els mostra en un panell a sobre de la sortida, a la pàgina de la tasca i sota un formulari després d'**Envia**. S'ofereix quan la tasca té esdeveniments, i el panell segueix la tasca mentre s'executa:
-
-| Vista | Què mostra |
-|---|---|
-| **Tasca** | Els hosts, cadascun amb els seus recomptes (ok, changed, failed, unreachable, skipped, rescued, ignored), i després les tasks per play, cadascuna amb els seus resultats i el seu temps, o *no executada*. Un clic en un host només mostra els seus resultats, un clic en una task obre el resultat i el missatge de cada host |
-| **Cronologia** | Cada tasca com una barra, tan llarga com el que ha trigat el seu host més lent, amb el seu temps en segons i el total |
+Des de la 7.3.0, una tasca de playbook que s'ha executat en un runner d'AnsibleForms de la 7.3.0 o posterior registra els seus esdeveniments estructurats al costat de la seva sortida de text: cada play, task i resultat de host, i el resum final. Des de la 7.5.0, una tasca a AWX, AAP o Ascender també els té.
 
 La sortida de text es queda tal com és. En un runner d'AnsibleForms els esdeveniments els escriu el seu propi plugin de callback `af_events`, i en els altres es llegeixen dels esdeveniments de la tasca mateixa, de manera que el playbook no necessita cap canvi.

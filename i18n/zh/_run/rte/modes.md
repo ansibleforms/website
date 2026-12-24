@@ -92,7 +92,7 @@ Docker Compose 项目、Helm chart 和安装程序的控制器都以这种方式
 
 使用 `transfer` 时，每个作业都在自己的私有文件夹中解压文件，作业结束时删除：任何作业都看不到其他作业写入的内容，运行器的磁盘上也不会留下解压后的清单或 extravars 文件。多个运行器可以共用一个 `RTE_CACHE_PATH`；每个运行器都把自己的作业放在自己的文件夹中，已停止的运行器（在作业中途被杀死，或以另一个主机名重新创建）的文件夹会在 10 分钟后被其他运行器删除。大于 [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB)（默认 512，由控制器读取，无需重启即可生效）的文件夹不会被发送：作业会失败，并提示改为在运行器上挂载该文件夹。ssh 文件夹永远不会被发送。Node 运行器在 `/home/node/.ssh` 中保存自己的私钥和 `known_hosts`；AnsibleForms 运行器的作业则从 [SSH 凭据](../credentials/types.html#an-ssh-credentials-private-key)获得密钥，或通过 [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) 使用运行器上的文件夹。
 
-**主机和任务。** 从 7.3.0 起，任何模式的运行器都会在文本输出之外记录 playbook 的结构化事件：每个 play、任务和主机结果，以及汇总，由其 `af_events` 回调插件写入。作业页面在 **主机和任务** 下显示它们（参见 [跟踪作业](../jobs/following.html#hosts-and-tasks)）。
+**记录的事件。** 从 7.3.0 起，任何模式的运行器都会在文本输出之外记录 playbook 的结构化事件：每个 play、任务和主机结果，以及汇总，由其 `af_events` 回调插件写入。点击输出中的某个结果，即会根据这些事件打开它（参见 [跟踪作业](../jobs/following.html#task-results)）。
 
 ---
 

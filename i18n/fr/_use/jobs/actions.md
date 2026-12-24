@@ -140,7 +140,7 @@ Le caret de **Relancer le job** propose alors **Sur tous les hôtes**, la relanc
 
 | Job | Ses hôtes en échec viennent de | La réexécution |
 |---|---|---|
-| Un playbook sur un runner AnsibleForms | Le récapitulatif de ses [événements](following.html#hosts-and-tasks), sinon le `PLAY RECAP` de sa sortie | Un nouveau job, limité à ces hôtes |
+| Un playbook sur un runner AnsibleForms | Le récapitulatif de ses [événements](following.html#recorded-events), sinon le `PLAY RECAP` de sa sortie | Un nouveau job, limité à ces hôtes |
 | Un modèle de job sur AWX, AAP ou Ascender | Les résumés d'hôtes du job sur ce runner | La relance sur les hôtes en échec du produit lui-même, sur le runner où le job s'est exécuté |
 
 Un job exécuté sur un seul hôte, ou en échec sur tous ses hôtes, garde le bouton simple : réexécuter ses hôtes en échec serait la relance complète. Un échec qu'`ignore_errors` a laissé passer, ou qu'un `rescue` a traité, ne compte pas. Les jobs Jenkins, Semaphore et Rundeck, les jobs de workflow et multistep, et les jobs des nœuds d'un workflow ne sont pas réexécutés sur leurs hôtes en échec.

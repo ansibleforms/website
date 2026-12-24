@@ -45,7 +45,6 @@ La barre d'outils de la sortie contient :
 | **Afficher les artefacts** | Affiche les artefacts du job dans le même panneau (voir ci-dessous) |
 | **Afficher les paramètres** | Remplace **Afficher les variables supplémentaires** pour un job Jenkins : les valeurs avec lesquelles il s'est exécuté, ses paramètres de build |
 | **Afficher la payload** | Remplace **Afficher les variables supplémentaires** pour un job Rundeck : la payload qui lui a été envoyée |
-| **Hôtes et tâches** | Affiche les hôtes et les tâches d'un playbook au-dessus de sa sortie (voir [Hôtes et tâches](#hosts-and-tasks)) |
 | **Appliquer le filtre** | Masque les tâches dont le nom correspond au filtre de sortie ; **Supprimer le filtre** les affiche de nouveau |
 | **Copier la sortie** | Copie la sortie en texte brut, avec ou sans le filtre appliqué |
 | **Télécharger la sortie** | Télécharge la sortie sous le nom `ansibleforms-job-<id>.txt` |
@@ -86,7 +85,7 @@ Depuis la 7.3.0, une longue sortie, sur la page du job et sous un formulaire apr
 
 ## Résultats des tâches
 
-Depuis la 7.3.0, la ligne de résultat d'un hôte dans la sortie d'un playbook ouvre ce résultat dans une boîte de dialogue **Résultat de la tâche**, comme le fait AWX. La ligne, le corps du résultat qui la suit (`=> { ... }`) et l'erreur affichée avant un résultat en échec sont mis en évidence comme un seul bloc au survol, et un clic ouvre la boîte de dialogue. Cela fonctionne sur la page du job et sous un formulaire après **Soumettre**, pour les jobs qui ont [Hôtes et tâches](#hosts-and-tasks), car le résultat provient des mêmes événements. La boîte de dialogue a ces onglets :
+Depuis la 7.3.0, la ligne de résultat d'un hôte dans la sortie d'un playbook ouvre ce résultat dans une boîte de dialogue **Résultat de la tâche**, comme le fait AWX. La ligne, le corps du résultat qui la suit (`=> { ... }`) et l'erreur affichée avant un résultat en échec sont mis en évidence comme un seul bloc au survol, et un clic ouvre la boîte de dialogue. Cela fonctionne sur la page du job et sous un formulaire après **Soumettre**, pour les jobs qui ont [des événements enregistrés](#recorded-events), car le résultat provient des mêmes événements. La boîte de dialogue a ces onglets :
 
 | Onglet | Ce qu'il affiche |
 |---|---|
@@ -115,13 +114,8 @@ Depuis la 7.7.0, un job de workflow Ascender montre aussi ce qu'Ascender ajoute 
 
 ---
 
-## Hôtes et tâches
+## Événements enregistrés
 
-Depuis la 7.3.0, un job de playbook exécuté sur un runner AnsibleForms 7.3.0 ou plus récent enregistre ses événements structurés à côté de sa sortie texte : chaque play, chaque tâche et chaque résultat d'hôte, ainsi que le récapitulatif. Depuis la 7.5.0, un job sur AWX, AAP ou Ascender les a aussi. **Hôtes et tâches**, dans la barre d'outils de la sortie, les affiche dans un panneau au-dessus de la sortie, sur la page du job et sous un formulaire après **Soumettre**. Il est proposé dès que le job a des événements, et le panneau suit le job pendant son exécution :
-
-| Vue | Ce qu'elle affiche |
-|---|---|
-| **Tâche** | Les hôtes, chacun avec ses compteurs (ok, changed, failed, unreachable, skipped, rescued, ignored), puis les tâches par play, chacune avec ses résultats et sa durée, ou *non exécutée*. Un clic sur un hôte n'affiche que ses résultats, un clic sur une tâche ouvre le résultat et le message de chaque hôte |
-| **Chronologie** | Chaque tâche sous forme de barre, aussi longue que le temps pris par son hôte le plus lent, avec sa durée en secondes et le total |
+Depuis la 7.3.0, un job de playbook exécuté sur un runner AnsibleForms 7.3.0 ou plus récent enregistre ses événements structurés à côté de sa sortie texte : chaque play, chaque tâche et chaque résultat d'hôte, ainsi que le récapitulatif. Depuis la 7.5.0, un job sur AWX, AAP ou Ascender les a aussi.
 
 La sortie texte reste telle quelle. Sur un runner AnsibleForms, les événements sont écrits par son propre plugin de callback `af_events`, sur les autres ils sont lus dans les événements propres au job : le playbook n'a donc besoin d'aucune modification.

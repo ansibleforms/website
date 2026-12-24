@@ -140,7 +140,7 @@ fields:
 
 | 作业 | 失败主机的来源 | 重新运行方式 |
 |---|---|---|
-| AnsibleForms 运行器上的 playbook | 其[事件](following.html#hosts-and-tasks)中的 recap，没有时取输出中的 `PLAY RECAP` | 一个仅限于这些主机的新作业 |
+| AnsibleForms 运行器上的 playbook | 其[事件](following.html#recorded-events)中的 recap，没有时取输出中的 `PLAY RECAP` | 一个仅限于这些主机的新作业 |
 | AWX、AAP 或 Ascender 上的作业模板 | 该运行器上作业的主机摘要 | 在作业运行过的运行器上，使用该产品自身的失败主机重新运行 |
 
 只在一台主机上运行的作业，或在所有主机上都失败的作业，仍然显示普通按钮：在其失败主机上重新运行就等于完整的重新运行。被 `ignore_errors` 放过或被 `rescue` 处理的失败不计算在内。Jenkins、Semaphore 和 Rundeck 作业、工作流和多步骤作业，以及工作流的节点作业，不会在失败的主机上重新运行。

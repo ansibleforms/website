@@ -91,7 +91,7 @@ In both socket modes, the controller sends the runner each job with everything t
 
 With `transfer`, each job unpacks its files in a private folder of its own, removed when the job ends: no job sees what another one wrote, and no inventory or extravars file stays unpacked on the runner's disk. Runners may share one `RTE_CACHE_PATH`; each keeps its jobs in a folder of its own, and the folder of a runner that stopped (killed mid-job, or recreated with another hostname) is removed by the others after 10 minutes. A folder bigger than [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 by default, read by the controller, applied without a restart) is not sent: the job fails and says to mount the folder on the runner instead. The ssh folder is never sent. A Node runner keeps its own private key and `known_hosts` in `/home/node/.ssh`; a job of the AnsibleForms runner gets its key from an [SSH credential](../credentials/types.html#an-ssh-credentials-private-key), or a folder of the runner with [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs).
 
-**Hosts and tasks.** Since 7.3.0, a runner in any mode records a playbook's structured events next to its text output: each play, task and host result, and the recap, written by its `af_events` callback plugin. The job page shows them under **Hosts and tasks** (see [Following a job](../jobs/following.html#hosts-and-tasks)).
+**Recorded events.** Since 7.3.0, a runner in any mode records a playbook's structured events next to its text output: each play, task and host result, and the recap, written by its `af_events` callback plugin. A click on a result in the output opens it from them (see [Task results](../jobs/following.html#task-results)).
 
 ---
 

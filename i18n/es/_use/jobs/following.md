@@ -45,7 +45,6 @@ La barra de herramientas de la salida tiene:
 | **Mostrar artefactos** | Muestra los artefactos del trabajo en el mismo panel (ver más abajo) |
 | **Mostrar parámetros** | Sustituye a **Mostrar variables extra** para un trabajo en Jenkins: los valores con los que se ejecutó, sus parámetros de build |
 | **Mostrar payload** | Sustituye a **Mostrar variables extra** para un trabajo en Rundeck: el payload que se le envió |
-| **Hosts y tareas** | Muestra los hosts y tareas de un playbook sobre su salida (consulta [Hosts y tareas](#hosts-and-tasks)) |
 | **Aplicar filtro** | Oculta las tareas cuyo nombre coincide con el filtro de salida; **Quitar filtro** las vuelve a mostrar |
 | **Copiar salida** | Copia la salida como texto plano, con el filtro aplicado o no |
 | **Descargar salida** | Descarga la salida como `ansibleforms-job-<id>.txt` |
@@ -86,7 +85,7 @@ Desde la 7.3.0 una salida larga, en la página del trabajo y bajo un formulario 
 
 ## Resultados de tareas
 
-Desde la 7.3.0 la línea de resultado de un host en la salida de un playbook abre ese resultado en un diálogo **Resultado de la tarea**, como hace AWX. La línea, el cuerpo del resultado que la sigue (`=> { ... }`) y el error impreso antes de un resultado fallido se resaltan como un solo bloque al pasar el ratón, y un clic abre el diálogo. Funciona en la página del trabajo y bajo un formulario tras **Enviar**, para los trabajos que tienen [Hosts y tareas](#hosts-and-tasks), ya que el resultado viene de los mismos eventos. El diálogo tiene estas pestañas:
+Desde la 7.3.0 la línea de resultado de un host en la salida de un playbook abre ese resultado en un diálogo **Resultado de la tarea**, como hace AWX. La línea, el cuerpo del resultado que la sigue (`=> { ... }`) y el error impreso antes de un resultado fallido se resaltan como un solo bloque al pasar el ratón, y un clic abre el diálogo. Funciona en la página del trabajo y bajo un formulario tras **Enviar**, para los trabajos que tienen [eventos registrados](#recorded-events), ya que el resultado viene de los mismos eventos. El diálogo tiene estas pestañas:
 
 | Pestaña | Qué muestra |
 |---|---|
@@ -115,13 +114,8 @@ Desde la 7.7.0 un trabajo de workflow de Ascender también muestra lo que Ascend
 
 ---
 
-## Hosts y tareas
+## Eventos registrados
 
-Desde la 7.3.0, un trabajo de playbook que se ejecutó en un runner de AnsibleForms de la 7.3.0 o posterior registra sus eventos estructurados junto a su salida de texto: cada play, tarea y resultado de host, y el resumen final (recap). Desde la 7.5.0, un trabajo en AWX, AAP o Ascender también los tiene. **Hosts y tareas**, en la barra de herramientas de la salida, los muestra en un panel sobre la salida, en la página del trabajo y bajo un formulario tras **Enviar**. Se ofrece en cuanto el trabajo tiene eventos, y el panel sigue al trabajo mientras se ejecuta:
-
-| Vista | Qué muestra |
-|---|---|
-| **Tarea** | Los hosts, cada uno con sus recuentos (ok, changed, failed, unreachable, skipped, rescued, ignored), y luego las tareas por play, cada una con sus resultados y su tiempo, o *no ejecutada*. Un clic en un host muestra solo sus resultados, un clic en una tarea abre el resultado y el mensaje de cada host |
-| **Cronología** | Cada tarea como una barra, tan larga como lo que tardó su host más lento, con su tiempo en segundos y el total |
+Desde la 7.3.0, un trabajo de playbook que se ejecutó en un runner de AnsibleForms de la 7.3.0 o posterior registra sus eventos estructurados junto a su salida de texto: cada play, tarea y resultado de host, y el resumen final (recap). Desde la 7.5.0, un trabajo en AWX, AAP o Ascender también los tiene.
 
 La salida de texto se queda como está. En un runner de AnsibleForms, los eventos los escribe su propio plugin de callback `af_events`; en los demás se leen de los propios eventos del trabajo, así que el playbook no necesita ningún cambio.

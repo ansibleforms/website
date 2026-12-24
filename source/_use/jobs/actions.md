@@ -139,7 +139,7 @@ The caret of **Relaunch job** then offers **On all hosts**, the full relaunch, a
 
 | Job | Its failed hosts come from | The re-run |
 |---|---|---|
-| A playbook on an AnsibleForms runner | The recap of its [events](following.html#hosts-and-tasks), else the `PLAY RECAP` of its output | A new job, limited to those hosts |
+| A playbook on an AnsibleForms runner | The recap of its [events](following.html#recorded-events), else the `PLAY RECAP` of its output | A new job, limited to those hosts |
 | A job template on AWX, AAP or Ascender | The job's host summaries on that runner | The product's own relaunch on failed hosts, on the runner the job ran on |
 
 A job that ran on one host, or failed on every host, keeps the plain button: a re-run of its failed hosts would be the full relaunch. A failure that `ignore_errors` let pass, or that a `rescue` handled, does not count. Jenkins, Semaphore and Rundeck jobs, workflow and multistep jobs, and the node jobs of a workflow are not re-run on their failed hosts.
