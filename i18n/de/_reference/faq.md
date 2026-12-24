@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Häufig gestellte Fragen
@@ -468,7 +468,7 @@ Ein Block `wizard:` in einem Formular verteilt die Erfassung der Eingaben auf me
       type: text
 ```
 
-Eine schreibgeschützte Übersichtsseite wird automatisch als letzte Seite des Wizards angehängt; Sie deklarieren sie nicht in YAML.
+Eine schreibgeschützte Übersichtsseite wird automatisch als letzte Seite des Wizards angehängt; Sie deklarieren sie nicht in YAML. Sie zeigt den Status jedes Schritts.
 
 #### Kombiniert (Wizard über einem Workflow)
 {: .no_toc }

@@ -3,7 +3,7 @@ layout: default
 title: "Expressions locals"
 parent: "Expressions"
 nav_order: 2
-translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
+translated_from: fbfe16a1d9397e66d7600396067896670ccdf00b
 ---
 
 # Expressions locals
@@ -20,7 +20,7 @@ JavaScript que s'executa dins de l'entorn aïllat del navegador
 Els exemples següents s'executen amb la propietat del camp `runLocal: true`.
 S'executen dins de l'entorn aïllat del navegador i poden aprofitar tot el motor JavaScript.
 
-Els comentaris `//` de sota només expliquen els exemples: no els posis en un formulari, on els salts de línia d'una expressió es treuen abans d'executar-la i un `//` comentaria tot el que ve després.
+Escriu els comentaris d'una expressió amb `/* */`, com a sota: els seus salts de línia es treuen abans d'executar-la i un `//` comentaria tot el que ve després.
 
 {: .note }
 > **Consell**: fes servir el tipus `local` com a àlies de `type: expression, runLocal: true, hide: true, output: false`
@@ -43,7 +43,7 @@ Fes servir manipulacions de cadenes per aplicar convencions de noms.
 Fes servir les matemàtiques per fer càlculs.
 
 ```javascript
-Math.round($(field1)*$(field2)*Math.PI)   // Math.round and Math.PI are native javascript
+Math.round($(field1)*$(field2)*Math.PI)   /* Math.round and Math.PI are native javascript */
 ```
 
 ---
@@ -53,7 +53,7 @@ Math.round($(field1)*$(field2)*Math.PI)   // Math.round and Math.PI are native j
 Converteix bytes a gigabytes.
 
 ```javascript
-($(size_bytes)/1024/1024/1024).toFixed(2)  // toFixed is native javascript method
+($(size_bytes)/1024/1024/1024).toFixed(2)  /* toFixed is native javascript method */
 ```
 
 ---
@@ -70,8 +70,10 @@ fnToTable($(my_array_field),{
   includeHeader: true
 })
 
-// output : an html-table representation of the array of objects taken from another field called "my_array_field"
-// tip : add tableClass: 'table table-striped table-bordered' for bootstrap styling
+/*
+  output : an html-table representation of the array of objects taken from another field called "my_array_field"
+  tip : add tableClass: 'table table-striped table-bordered' for bootstrap styling
+*/
 ```
 
 ---
@@ -83,21 +85,23 @@ Aquesta funció també està disponible com a expressió del costat del servidor
 
 ```javascript
 fnGetNumberedName(['server001','server002','server005'],'server###','server001',false)
-// result : "server006"
+/* result : "server006" */
 
 fnGetNumberedName(['server001','server002','server005'],'server###','server001',true)
-// result : "server003"
+/* result : "server003" */
 
 fnGetNumberedName($(fieldlist),'server###','server001',true)
-// use another expression field as input for the array
+/* use another expression field as input for the array */
 
-// fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string,
-// increases the highest number and returns a name like the pattern
-// - array : an array object, you can use a placeholder to an expression where you know it's an array
-// - pattern : a string that hold the # as a digit
-// - default : if no value is found, return this default
-// - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
+/*
+  fnGetNumberedName(array,pattern,default,fillgaps)
+  This function searches for a numbered pattern in a list of string,
+  increases the highest number and returns a name like the pattern
+  - array : an array object, you can use a placeholder to an expression where you know it's an array
+  - pattern : a string that hold the # as a digit
+  - default : if no value is found, return this default
+  - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
+*/
 ```
 
 Quan el primer argument no és una matriu, la funció local retorna el valor per defecte. La funció de servidor `fn.fnGetNumberedName` falla amb un error.
@@ -142,11 +146,11 @@ AnsibleForms inclou una eina auxiliar pròpia que manté aquest codi concís.
   ]
 */
 
-fnArray.from($(mylist))         // take data from another field 'mylist'
-.regexBy({name:'.*man$'})       // name must end with 'man'
-.filterBy({has_ability:'true'}) // must have abilities (a string: 'true', not true)
-.selectAttr({name:'name',ability:'ability'})   // only take properties name and ability
-.sortBy('-name')                // sort by name descending
+fnArray.from($(mylist))         /* take data from another field 'mylist' */
+.regexBy({name:'.*man$'})       /* name must end with 'man' */
+.filterBy({has_ability:'true'}) /* must have abilities (a string: 'true', not true) */
+.selectAttr({name:'name',ability:'ability'})   /* only take properties name and ability */
+.sortBy('-name')                /* sort by name descending */
 
 /*
   result : 
@@ -164,7 +168,7 @@ fnArray.from($(mylist))         // take data from another field 'mylist'
 Tots els mètodes estàndard de matrius de JavaScript continuen disponibles per filtrar i modificar les teves dades, com ara `map`, `forEach`, `find`, `filter` i `reduce`.
 
 ```javascript
-// source : https://medium.com/@jeff_long/understanding-foreach-map-filter-and-find-in-javascript-f91da93b9f2c
+/* source : https://medium.com/@jeff_long/understanding-foreach-map-filter-and-find-in-javascript-f91da93b9f2c */
 
 mylist=
   [
@@ -186,8 +190,8 @@ mylist=
     }                                                  
   ]
 
-// simple filter
-$(mylist).filter((x) => x.age<=20) // filter age<=20
+/* simple filter */
+$(mylist).filter((x) => x.age<=20) /* filter age<=20 */
 /* result:
 [
   {name:'Bob',age:5},
@@ -195,10 +199,10 @@ $(mylist).filter((x) => x.age<=20) // filter age<=20
 ]
 */
 
-// filter and addition
+/* filter and addition */
 $(mylist)
-  .filter((x) => x.age<=20)   // filter age<=20
-  .map((x) => { return {...x,diff:20-x.age} }) // add new property diff
+  .filter((x) => x.age<=20)   /* filter age<=20 */
+  .map((x) => { return {...x,diff:20-x.age} }) /* add new property diff */
 /* result:
 [
   {name:'Bob',age:5,diff:15},
@@ -206,22 +210,22 @@ $(mylist)
 ] 
 */
 
-// find
-$(mylist).find((x) => x.name=='Tom').age  // find age of first Tom
-// result: 10
+/* find */
+$(mylist).find((x) => x.name=='Tom').age  /* find age of first Tom */
+/* result: 10 */
 
-// make sum with reduce
-$(mylist).reduce((sum,x) => sum+x.age,0) // calculate sum of ages
-// result: 85
+/* make sum with reduce */
+$(mylist).reduce((sum,x) => sum+x.age,0) /* calculate sum of ages */
+/* result: 85 */
 
-// make temp function
+/* make temp function */
 ((arr,min)=>{
   return arr
-    .filter(x => x.age>=min)  // filter
+    .filter(x => x.age>=min)  /* filter */
     .map(x => {
-      var preview=`${x.name} (${x.age})`; // make preview string
-      return {...x,preview:preview} })    // add new preview property
-})($(mylist),20)                          // feed function with mylist and 20
+      var preview=`${x.name} (${x.age})`; /* make preview string */
+      return {...x,preview:preview} })    /* add new preview property */
+})($(mylist),20)                          /* feed function with mylist and 20 */
 /* result:
 [
   {name:'Paul',age:30,preview:'Paul (30)'},

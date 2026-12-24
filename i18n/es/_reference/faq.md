@@ -2,7 +2,7 @@
 layout: default
 title: "Preguntas frecuentes"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Preguntas frecuentes
@@ -468,7 +468,7 @@ Un bloque `wizard:` en un formulario reparte la recogida de datos en varias pág
       type: text
 ```
 
-Se añade automáticamente una página de revisión de solo lectura como última página del asistente; no la declaras en el YAML.
+Se añade automáticamente una página de revisión de solo lectura como última página del asistente; no la declaras en el YAML. Muestra el estado de cada paso.
 
 #### Combinados (asistente sobre un workflow)
 {: .no_toc }

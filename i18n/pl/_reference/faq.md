@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Najczęściej zadawane pytania
@@ -468,7 +468,7 @@ Blok `wizard:` w formularzu rozkłada zbieranie danych na wiele stron. Na końcu
       type: text
 ```
 
-Strona przeglądu tylko do odczytu jest dołączana automatycznie jako ostatnia strona kreatora; nie deklarujesz jej w YAML.
+Strona przeglądu tylko do odczytu jest dołączana automatycznie jako ostatnia strona kreatora; nie deklarujesz jej w YAML. Pokazuje stan każdego kroku.
 
 #### Połączenie (kreator nad workflow)
 {: .no_toc }

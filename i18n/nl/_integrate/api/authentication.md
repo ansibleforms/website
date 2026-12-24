@@ -3,7 +3,7 @@ layout: default
 title: "Authenticatie"
 parent: "REST API"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # Authenticatie
@@ -111,7 +111,7 @@ De endpoints voor aanmelden en tokens zijn beschermd tegen floods en het raden v
 
 | Limiet | Standaard | Wat er gebeurt |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 verzoeken per minuut vanaf één adres | Aanmelden, afmelden, vernieuwen, de SSO-endpoints, `PUT /api/v2/profile` (wachtwoordwijziging) en `POST` of `DELETE /api/v2/profile/tokens` antwoorden `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 verzoeken per minuut vanaf één adres | Aanmelden, afmelden, vernieuwen, de SSO-endpoints, `PUT /api/v2/profile` (wachtwoordwijziging), `POST` of `DELETE /api/v2/profile/tokens` en `POST /api/v2/rte/register` (registratie van runners en builders) antwoorden `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 mislukte aanmeldingen op rij | Het account wordt vergrendeld voor [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), elke aanmelding antwoordt `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 mislukte aanmeldingen vanaf één adres | Elke aanmelding vanaf dat adres antwoordt `429` tot het venster afloopt |
 

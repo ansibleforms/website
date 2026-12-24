@@ -3,7 +3,7 @@ layout: default
 title: "Authentifizierung"
 parent: "REST-API"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # Authentifizierung
@@ -111,7 +111,7 @@ Die Endpunkte für Anmeldung und Tokens sind gegen Überflutung und das Erraten 
 
 | Grenze | Standard | Was passiert |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 Anfragen pro Minute von einer Adresse | Anmeldung, Abmeldung, Erneuerung, die SSO-Endpunkte, `PUT /api/v2/profile` (Passwortänderung) und `POST` oder `DELETE /api/v2/profile/tokens` antworten `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 Anfragen pro Minute von einer Adresse | Anmeldung, Abmeldung, Erneuerung, die SSO-Endpunkte, `PUT /api/v2/profile` (Passwortänderung), `POST` oder `DELETE /api/v2/profile/tokens` und `POST /api/v2/rte/register` (Registrierung von Runnern und Buildern) antworten `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 fehlgeschlagene Anmeldungen in Folge | Das Konto wird für [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15) gesperrt, jede Anmeldung antwortet `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 fehlgeschlagene Anmeldungen von einer Adresse | Jede Anmeldung von dieser Adresse antwortet `429`, bis das Zeitfenster endet |
 

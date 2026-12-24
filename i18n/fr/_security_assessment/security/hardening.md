@@ -4,7 +4,7 @@ title: "Renforcement"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Renforcement
@@ -39,7 +39,7 @@ Les tentatives de deviner un mot de passe sont freinées par trois limites. Les 
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Après ce nombre de connexions échouées, un compte local ou LDAP est verrouillé pendant `LOGIN_LOCKOUT_MINUTES`. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Une adresse qui atteint ce nombre de connexions échouées en `LOGIN_LOCKOUT_MINUTES` est retenue jusqu'à la fin de cette fenêtre : une adresse qui essaie de nombreux comptes. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Combien de temps un compte reste verrouillé, et la fenêtre pendant laquelle les échecs sont comptés. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Les requêtes par minute depuis une adresse, par nœud d'application, sur la connexion, la déconnexion, le rafraîchissement du jeton et les callbacks d'authentification unique. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Les requêtes par minute depuis une adresse, par nœud d'application, sur la connexion, la déconnexion, le rafraîchissement du jeton et les callbacks d'authentification unique. La même limite vaut pour les changements de mot de passe et les jetons d'API du profil, et pour les runners et les builders qui s'enregistrent ou sont refusés. |
 
 Un compte verrouillé ou une adresse retenue reçoit `429` avec un en-tête `Retry-After`, avant toute vérification de mot de passe et que le compte existe ou non ; au-delà de `AUTH_RATE_LIMIT`, la réponse est aussi `429`. Un mot de passe actuel erroné, quand un utilisateur change le sien, compte comme une connexion échouée. Une connexion réussie remet à zéro le compteur du compte, tout comme un admin qui définit le mot de passe de l'utilisateur. `0` désactive une limite ; `LOGIN_LOCKOUT_MINUTES=0` désactive à la fois le verrouillage et la limite par adresse.
 

@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Veelgestelde vragen
@@ -468,7 +468,7 @@ Een blok `wizard:` op een formulier spreidt het verzamelen van invoer over meerd
       type: text
 ```
 
-Een alleen-lezen controlepagina wordt automatisch als laatste wizardpagina toegevoegd; die declareer je niet in YAML.
+Een alleen-lezen controlepagina wordt automatisch als laatste wizardpagina toegevoegd; die declareer je niet in YAML. Die toont de status van elke stap.
 
 #### Gecombineerd (een wizard boven op een workflow)
 {: .no_toc }

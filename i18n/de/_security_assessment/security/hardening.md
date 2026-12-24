@@ -4,7 +4,7 @@ title: "Härtung"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Härtung
@@ -39,7 +39,7 @@ Das Erraten von Passwörtern wird durch drei Grenzen gebremst. Die Fehlschläge 
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Nach so vielen fehlgeschlagenen Anmeldungen wird ein lokales oder LDAP-Konto für `LOGIN_LOCKOUT_MINUTES` gesperrt. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Eine Adresse mit so vielen fehlgeschlagenen Anmeldungen innerhalb von `LOGIN_LOCKOUT_MINUTES` wird bis zum Ende dieses Zeitfensters zurückgehalten: eine Adresse, die viele Konten probiert. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Wie lange ein Konto gesperrt bleibt, und das Zeitfenster, in dem Fehlschläge gezählt werden. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Anfragen pro Minute von einer Adresse, pro App-Knoten, an Anmeldung, Abmeldung, Token-Erneuerung und die Single-Sign-on-Callbacks. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Anfragen pro Minute von einer Adresse, pro App-Knoten, an Anmeldung, Abmeldung, Token-Erneuerung und die Single-Sign-on-Callbacks. Dieselbe Grenze gilt für Passwortänderungen und API-Tokens im Profil sowie für Runner und Builder, die sich registrieren oder abgewiesen werden. |
 
 Ein gesperrtes Konto oder eine zurückgehaltene Adresse erhält `429` mit einem Header `Retry-After`, bevor ein Passwort geprüft wird, und unabhängig davon, ob das Konto existiert; über `AUTH_RATE_LIMIT` lautet die Antwort ebenfalls `429`. Ein falsches aktuelles Passwort, wenn Benutzer ihr eigenes ändern, zählt als fehlgeschlagene Anmeldung. Eine erfolgreiche Anmeldung setzt den Zähler des Kontos zurück, ebenso ein Admin, der das Passwort des Benutzers setzt. `0` schaltet eine Grenze ab; `LOGIN_LOCKOUT_MINUTES=0` schaltet sowohl die Sperre als auch die adressbezogene Grenze ab.
 

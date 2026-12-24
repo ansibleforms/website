@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Domande frequenti
@@ -468,7 +468,7 @@ Un blocco `wizard:` su un modulo distribuisce la raccolta dell'input su più pag
       type: text
 ```
 
-Una pagina di riepilogo in sola lettura viene aggiunta automaticamente come ultima pagina del wizard; non la dichiari nello YAML.
+Una pagina di riepilogo in sola lettura viene aggiunta automaticamente come ultima pagina del wizard; non la dichiari nello YAML. Mostra lo stato di ogni passo.
 
 #### Combinati (wizard sopra un workflow)
 {: .no_toc }

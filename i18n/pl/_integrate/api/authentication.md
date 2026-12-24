@@ -3,7 +3,7 @@ layout: default
 title: "Uwierzytelnianie"
 parent: "API REST"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # Uwierzytelnianie
@@ -111,7 +111,7 @@ Endpointy logowania i tokenów są chronione przed zalewem żądań i odgadywani
 
 | Limit | Domyślnie | Co się dzieje |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 żądań na minutę z jednego adresu | Logowanie, wylogowanie, odświeżanie, endpointy SSO, `PUT /api/v2/profile` (zmiana hasła) oraz `POST` lub `DELETE /api/v2/profile/tokens` odpowiadają `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 żądań na minutę z jednego adresu | Logowanie, wylogowanie, odświeżanie, endpointy SSO, `PUT /api/v2/profile` (zmiana hasła), `POST` lub `DELETE /api/v2/profile/tokens` oraz `POST /api/v2/rte/register` (rejestracja runnerów i builderów) odpowiadają `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 nieudanych logowań z rzędu | Konto jest blokowane na [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), każde logowanie odpowiada `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 nieudanych logowań z jednego adresu | Każde logowanie z tego adresu odpowiada `429` aż do końca okna czasowego |
 

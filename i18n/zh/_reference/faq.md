@@ -2,7 +2,7 @@
 layout: default
 title: "常见问题"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # 常见问题
@@ -468,7 +468,7 @@ Enum 默认值。
       type: text
 ```
 
-最后会自动追加一个只读的确认页面作为向导的最后一页；您无需在 YAML 中声明它。
+最后会自动追加一个只读的确认页面作为向导的最后一页；您无需在 YAML 中声明它。它显示每个步骤的状态。
 
 #### 组合使用（在工作流之上叠加向导）
 {: .no_toc }

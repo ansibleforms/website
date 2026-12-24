@@ -3,7 +3,7 @@ layout: default
 title: "本地表达式"
 parent: "表达式"
 nav_order: 2
-translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
+translated_from: fbfe16a1d9397e66d7600396067896670ccdf00b
 ---
 
 # 本地表达式
@@ -20,7 +20,7 @@ translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
 以下示例使用字段属性 `runLocal: true` 运行。
 它们在浏览器沙箱中执行，可以使用完整的 JavaScript 引擎。
 
-下面的 `//` 注释只用于解释示例：请不要把它们写进表单，因为表达式的换行会在运行前被移除， `//` 会把其后的所有内容都注释掉。
+表达式中的注释请像下面这样写成 `/* */`：表达式的换行会在运行前被移除， `//` 会把其后的所有内容都注释掉。
 
 {: .note }
 > **提示**：类型 `local` 可作为 `type: expression, runLocal: true, hide: true, output: false` 的别名
@@ -43,7 +43,7 @@ translated_from: e2f9a378cd2cdf8e458a0ad58bc4cbe2e8af1311
 用数学运算进行计算。
 
 ```javascript
-Math.round($(field1)*$(field2)*Math.PI)   // Math.round and Math.PI are native javascript
+Math.round($(field1)*$(field2)*Math.PI)   /* Math.round and Math.PI are native javascript */
 ```
 
 ---
@@ -53,7 +53,7 @@ Math.round($(field1)*$(field2)*Math.PI)   // Math.round and Math.PI are native j
 把字节转换为 GB。
 
 ```javascript
-($(size_bytes)/1024/1024/1024).toFixed(2)  // toFixed is native javascript method
+($(size_bytes)/1024/1024/1024).toFixed(2)  /* toFixed is native javascript method */
 ```
 
 ---
@@ -70,8 +70,10 @@ fnToTable($(my_array_field),{
   includeHeader: true
 })
 
-// output : an html-table representation of the array of objects taken from another field called "my_array_field"
-// tip : add tableClass: 'table table-striped table-bordered' for bootstrap styling
+/*
+  output : an html-table representation of the array of objects taken from another field called "my_array_field"
+  tip : add tableClass: 'table table-striped table-bordered' for bootstrap styling
+*/
 ```
 
 ---
@@ -83,21 +85,23 @@ fnToTable($(my_array_field),{
 
 ```javascript
 fnGetNumberedName(['server001','server002','server005'],'server###','server001',false)
-// result : "server006"
+/* result : "server006" */
 
 fnGetNumberedName(['server001','server002','server005'],'server###','server001',true)
-// result : "server003"
+/* result : "server003" */
 
 fnGetNumberedName($(fieldlist),'server###','server001',true)
-// use another expression field as input for the array
+/* use another expression field as input for the array */
 
-// fnGetNumberedName(array,pattern,default,fillgaps)
-// This function searches for a numbered pattern in a list of string,
-// increases the highest number and returns a name like the pattern
-// - array : an array object, you can use a placeholder to an expression where you know it's an array
-// - pattern : a string that hold the # as a digit
-// - default : if no value is found, return this default
-// - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
+/*
+  fnGetNumberedName(array,pattern,default,fillgaps)
+  This function searches for a numbered pattern in a list of string,
+  increases the highest number and returns a name like the pattern
+  - array : an array object, you can use a placeholder to an expression where you know it's an array
+  - pattern : a string that hold the # as a digit
+  - default : if no value is found, return this default
+  - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
+*/
 ```
 
 当第一个参数不是数组时，本地函数返回默认值。而服务器函数 `fn.fnGetNumberedName` 则会报错失败。
@@ -142,11 +146,11 @@ AnsibleForms 提供了一个自定义辅助工具，让这类代码保持简洁�
   ]
 */
 
-fnArray.from($(mylist))         // take data from another field 'mylist'
-.regexBy({name:'.*man$'})       // name must end with 'man'
-.filterBy({has_ability:'true'}) // must have abilities (a string: 'true', not true)
-.selectAttr({name:'name',ability:'ability'})   // only take properties name and ability
-.sortBy('-name')                // sort by name descending
+fnArray.from($(mylist))         /* take data from another field 'mylist' */
+.regexBy({name:'.*man$'})       /* name must end with 'man' */
+.filterBy({has_ability:'true'}) /* must have abilities (a string: 'true', not true) */
+.selectAttr({name:'name',ability:'ability'})   /* only take properties name and ability */
+.sortBy('-name')                /* sort by name descending */
 
 /*
   result : 
@@ -164,7 +168,7 @@ fnArray.from($(mylist))         // take data from another field 'mylist'
 所有标准 JavaScript 数组方法仍然可用于筛选和修改数据，例如 `map` 、 `forEach` 、 `find` 、 `filter` 和 `reduce` 。
 
 ```javascript
-// source : https://medium.com/@jeff_long/understanding-foreach-map-filter-and-find-in-javascript-f91da93b9f2c
+/* source : https://medium.com/@jeff_long/understanding-foreach-map-filter-and-find-in-javascript-f91da93b9f2c */
 
 mylist=
   [
@@ -186,8 +190,8 @@ mylist=
     }                                                  
   ]
 
-// simple filter
-$(mylist).filter((x) => x.age<=20) // filter age<=20
+/* simple filter */
+$(mylist).filter((x) => x.age<=20) /* filter age<=20 */
 /* result:
 [
   {name:'Bob',age:5},
@@ -195,10 +199,10 @@ $(mylist).filter((x) => x.age<=20) // filter age<=20
 ]
 */
 
-// filter and addition
+/* filter and addition */
 $(mylist)
-  .filter((x) => x.age<=20)   // filter age<=20
-  .map((x) => { return {...x,diff:20-x.age} }) // add new property diff
+  .filter((x) => x.age<=20)   /* filter age<=20 */
+  .map((x) => { return {...x,diff:20-x.age} }) /* add new property diff */
 /* result:
 [
   {name:'Bob',age:5,diff:15},
@@ -206,22 +210,22 @@ $(mylist)
 ] 
 */
 
-// find
-$(mylist).find((x) => x.name=='Tom').age  // find age of first Tom
-// result: 10
+/* find */
+$(mylist).find((x) => x.name=='Tom').age  /* find age of first Tom */
+/* result: 10 */
 
-// make sum with reduce
-$(mylist).reduce((sum,x) => sum+x.age,0) // calculate sum of ages
-// result: 85
+/* make sum with reduce */
+$(mylist).reduce((sum,x) => sum+x.age,0) /* calculate sum of ages */
+/* result: 85 */
 
-// make temp function
+/* make temp function */
 ((arr,min)=>{
   return arr
-    .filter(x => x.age>=min)  // filter
+    .filter(x => x.age>=min)  /* filter */
     .map(x => {
-      var preview=`${x.name} (${x.age})`; // make preview string
-      return {...x,preview:preview} })    // add new preview property
-})($(mylist),20)                          // feed function with mylist and 20
+      var preview=`${x.name} (${x.age})`; /* make preview string */
+      return {...x,preview:preview} })    /* add new preview property */
+})($(mylist),20)                          /* feed function with mylist and 20 */
 /* result:
 [
   {name:'Paul',age:30,preview:'Paul (30)'},

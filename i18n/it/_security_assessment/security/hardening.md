@@ -4,7 +4,7 @@ title: "Hardening"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Hardening
@@ -39,7 +39,7 @@ I tentativi di indovinare le password vengono rallentati da tre limiti. I fallim
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Dopo questo numero di accessi non riusciti, un account locale o LDAP viene bloccato per `LOGIN_LOCKOUT_MINUTES`. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Un indirizzo con questo numero di accessi non riusciti entro `LOGIN_LOCKOUT_MINUTES` viene trattenuto finché quella finestra non termina: un indirizzo che prova molti account. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Per quanto tempo un account resta bloccato, e la finestra in cui si contano i fallimenti. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Richieste al minuto da un indirizzo, per nodo dell'app, su accesso, disconnessione, rinnovo del token e callback di single sign-on. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Richieste al minuto da un indirizzo, per nodo dell'app, su accesso, disconnessione, rinnovo del token e callback di single sign-on. Lo stesso limite vale per i cambi di password e i token API nel profilo, e per i runner e i builder che si registrano o vengono rifiutati. |
 
 Un account bloccato o un indirizzo trattenuto riceve `429` con un'intestazione `Retry-After`, prima che si verifichi qualsiasi password e che l'account esista o no; oltre `AUTH_RATE_LIMIT` la risposta è ugualmente `429`. Una password attuale sbagliata, quando gli utenti cambiano la propria, conta come un accesso non riuscito. Un accesso riuscito azzera il conteggio dell'account, e lo stesso fa un admin che imposta la password dell'utente. `0` disattiva un limite; `LOGIN_LOCKOUT_MINUTES=0` disattiva sia il blocco sia il limite per indirizzo.
 

@@ -4,7 +4,7 @@ title: "加固"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # 加固
@@ -39,7 +39,7 @@ translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | 登录失败达到此次数后，本地或 LDAP 账户会被锁定 `LOGIN_LOCKOUT_MINUTES`。 |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | 在 `LOGIN_LOCKOUT_MINUTES` 内登录失败达到此次数的地址会被暂停，直到该时间窗口结束：针对一个地址尝试大量账户的情况。 |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | 账户保持锁定的时长，也是统计失败次数的时间窗口。 |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | 每个应用节点上，来自同一地址对登录、退出登录、令牌刷新和单点登录回调的每分钟请求数。 |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | 每个应用节点上，来自同一地址对登录、退出登录、令牌刷新和单点登录回调的每分钟请求数。同样的限制也适用于个人资料中的密码修改和 API 令牌，以及注册或被拒绝的运行器和构建器。 |
 
 被锁定的账户或被暂停的地址会在检查任何密码之前收到带有 `Retry-After` 头的 `429`，无论该账户是否存在；超过 `AUTH_RATE_LIMIT` 时同样返回 `429`。用户修改自己的密码时，输错当前密码也算作一次登录失败。成功登录会清除该账户的计数，管理员设置该用户的密码也会清除。`0` 关闭某项限制；`LOGIN_LOCKOUT_MINUTES=0` 会同时关闭锁定和按地址的限制。
 

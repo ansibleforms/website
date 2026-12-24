@@ -38,7 +38,7 @@ Password guessing is slowed down by three limits. The failures are counted in th
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | After this many failed logins, a local or LDAP account is locked for `LOGIN_LOCKOUT_MINUTES`. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | An address with this many failed logins within `LOGIN_LOCKOUT_MINUTES` is held back until that window ends: one address trying many accounts. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | How long an account stays locked, and the window in which failures are counted. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Requests a minute from one address, per app node, on the login, sign-out, token refresh and single sign-on callbacks. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Requests a minute from one address, per app node, on the login, sign-out, token refresh and single sign-on callbacks. The same limit holds for password changes and API tokens in the profile, and for runners and builders that register or are refused. |
 
 A locked account or a held-back address gets `429` with a `Retry-After` header, before any password is checked and whether the account exists or not; above `AUTH_RATE_LIMIT` the answer is `429` as well. A wrong current password, when users change their own, counts as a failed login. A successful login clears the account's count, and so does an admin setting the user's password. `0` turns a limit off; `LOGIN_LOCKOUT_MINUTES=0` turns off both the lockout and the per-address limit.
 

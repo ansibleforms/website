@@ -3,7 +3,7 @@ layout: default
 title: "Autenticació"
 parent: "API REST"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # Autenticació
@@ -111,7 +111,7 @@ Els endpoints d'inici de sessió i de tokens estan protegits contra allaus de pe
 
 | Límit | Predeterminat | Què passa |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 peticions per minut des d'una adreça | L'inici de sessió, el tancament de sessió, la renovació, els endpoints d'SSO, `PUT /api/v2/profile` (canvi de contrasenya) i `POST` o `DELETE /api/v2/profile/tokens` responen `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 peticions per minut des d'una adreça | L'inici de sessió, el tancament de sessió, la renovació, els endpoints d'SSO, `PUT /api/v2/profile` (canvi de contrasenya), `POST` o `DELETE /api/v2/profile/tokens` i `POST /api/v2/rte/register` (registre de runners i builders) responen `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 inicis de sessió fallits seguits | El compte es bloqueja durant [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), i qualsevol inici de sessió respon `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 inicis de sessió fallits des d'una adreça | Qualsevol inici de sessió des d'aquesta adreça respon `429` fins que s'acaba la finestra |
 

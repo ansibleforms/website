@@ -110,7 +110,7 @@ The login and token endpoints are protected against floods and password guessing
 
 | Limit | Default | What happens |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 requests a minute from one address | Login, logout, refresh, the SSO endpoints, `PUT /api/v2/profile` (password change) and `POST` or `DELETE /api/v2/profile/tokens` answer `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 requests a minute from one address | Login, logout, refresh, the SSO endpoints, `PUT /api/v2/profile` (password change), `POST` or `DELETE /api/v2/profile/tokens` and `POST /api/v2/rte/register` (runners and builders registering) answer `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 failed logins in a row | The account is locked for [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), every login answers `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 failed logins from one address | Every login from that address answers `429` until the window ends |
 

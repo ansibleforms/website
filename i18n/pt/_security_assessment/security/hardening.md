@@ -4,7 +4,7 @@ title: "Endurecimento"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Endurecimento
@@ -39,7 +39,7 @@ A adivinhação de palavras-passe é travada por três limites. As falhas são c
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Depois deste número de inícios de sessão falhados, uma conta local ou LDAP fica bloqueada durante `LOGIN_LOCKOUT_MINUTES`. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Um endereço com este número de inícios de sessão falhados dentro de `LOGIN_LOCKOUT_MINUTES` fica retido até essa janela terminar: um endereço que tenta muitas contas. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Durante quanto tempo uma conta fica bloqueada, e a janela em que as falhas são contadas. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Pedidos por minuto de um endereço, por nó da aplicação, no início de sessão, no fim de sessão, na renovação do token e nos callbacks de início de sessão único. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Pedidos por minuto de um endereço, por nó da aplicação, no início de sessão, no fim de sessão, na renovação do token e nos callbacks de início de sessão único. O mesmo limite vale para as alterações da palavra-passe e os tokens de API do perfil, e para os runners e builders que se registam ou são recusados. |
 
 Uma conta bloqueada ou um endereço retido recebe `429` com um cabeçalho `Retry-After`, antes de qualquer palavra-passe ser verificada e quer a conta exista quer não; acima de `AUTH_RATE_LIMIT` a resposta também é `429`. Uma palavra-passe atual errada, quando um utilizador altera a sua, conta como um início de sessão falhado. Um início de sessão bem-sucedido limpa a contagem da conta, tal como um administrador a definir a palavra-passe do utilizador. `0` desliga um limite; `LOGIN_LOCKOUT_MINUTES=0` desliga tanto o bloqueio como o limite por endereço.
 
