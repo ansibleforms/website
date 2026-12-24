@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Aggiornamento"
 nav_order: 2
-translated_from: a778c3123754252b255d7b41f57b89e90c7de4b2
+translated_from: 1f8219f611d157e4261a7bac0f5d32d9e0343df6
 ---
 
 # Docker Compose
@@ -26,13 +26,43 @@ Il progetto docker-compose esegue tre container: MySQL (`mysqldb`), AnsibleForms
 Prepara l'aggiornamento in modo da poter tornare indietro se qualcosa va storto:
 
 * **Fai un backup** in **Impostazioni → Backup**. La nuova release aggiorna lo schema del database al suo primo avvio.
+* **Conserva una copia di `docker-compose.yml`, `.env` e `data/seed.yaml`**, fuori dalla cartella del progetto: servono per [tornare indietro](#roll-back).
 * **Leggi il [changelog](../changelog)** delle release tra la tua versione e quella nuova.
 * **Passi a una nuova major?** Segui prima [Aggiornare alla v7](../upgrade-7.html).
-* **Arrivi dalla 6.5?** Il progetto 6.x, sul suo branch `release/6.x`, non ha il container `rte`. Aggiorna la tua copia del progetto al suo branch `main`, mantenendo le tue impostazioni del `.env` e la tua cartella `data`, così che `docker-compose.yml` abbia il servizio `rte`. Quel file compose imposta `CONFIG_SEED_PATH`, e una cartella `data` della 6.x non ha `seed.yaml`: copia `data/seed.yaml` dal repository, e aggiungi `RTE_TOKEN` (almeno 16 caratteri) al tuo `.env`, come lo ha il `.env` del repository. Senza di essi l'app si rifiuta di partire. Le immagini 7 girano come uid 1000 invece che come root: assegna una volta a quell'utente la cartella `data`, lasciando i file di MySQL a MySQL, con `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`. La cartella `data/ssh` ora è montata su `/home/node/.ssh` invece che su `/root/.ssh`.
+* **Arrivi dalla 6.5?** Il progetto riceve un runner, nuove impostazioni e un altro utente per i suoi file: vedi prima [Dalla 6.5 alla 7](#from-65-to-7).
 * **Arrivi dalla 7.6 o precedente, 6.5 compresa?** Il MySQL del progetto passa dalla 8.4 alla 9.7: vedi [Dalla 7.6 alla 7.7](#from-76-to-77) prima di prendere il nuovo `docker-compose.yml`.
 * **Arrivi dalla 7.2?** Aggiorna insieme `docker-compose.yml` e `data/seed.yaml`: vedi prima [Dalla 7.2 alla 7.3](#from-72-to-73).
-* **Arrivi dalla 7.8?** Il runner esegue ogni job in un container tutto suo: vedi [Dalla 7.8 alla 7.9](#from-78-to-79).
+* **Arrivi dalla 7.8 o precedente?** Il runner esegue ogni job in un container tutto suo: vedi [Dalla 7.8 alla 7.9](#from-78-to-79).
 * **Arrivi dalla 7.9, 7.10 o 7.11?** Prendi il nuovo `docker-compose.yml`: dalla 7.12.0 i job possono scrivere in `data/ansible/roles` e `data/ansible/collections`, cosa necessaria al playbook di esempio che installa da Galaxy.
+
+---
+
+## Dalla 6.5 alla 7
+
+Il progetto 6.x, sul suo branch `release/6.x`, non ha un runner, gira come root e si connette a MySQL come root. Esegui questi passi una volta, nella cartella del progetto, prima di avviare la 7:
+
+1. Esegui i passi da 1 a 3 di [Dalla 7.6 alla 7.7](#from-76-to-77), mentre MySQL gira ancora con la 8.4
+2. Prendi `docker-compose.yml` e `data/seed.yaml` dal branch `main` del repository, e mantieni il tuo `.env` e la tua cartella `data`. Il seed dichiara il runner; senza di esso l'app si rifiuta di partire
+3. In `.env`, cambia `HOME_DIR=/root` in `HOME_DIR=/home/node`. I container montano lì `data/ssh` e `data/git`; con il vecchio valore AnsibleForms crea una nuova chiave SSH, e i tuoi server e repository la rifiutano
+4. Aggiungi a `.env` le impostazioni di cui la 7 ha bisogno: la password di root di MySQL (quella contenuta in `MYSQLDB_PASSWORD` quando `MYSQLDB_USER` è `root`), un token di almeno 16 caratteri, e il motore del runner:
+
+   ```bash
+   MYSQLDB_ROOT_PASSWORD=<the password of root>
+   RTE_TOKEN=<at least 16 characters>
+   RTE_ENGINE=docker
+   ENGINE_SOCKET=/var/run/docker.sock
+   ENGINE_SOCKET_GID=<the output of: stat -c %g /var/run/docker.sock>
+   RTE_USER=1000
+   ```
+
+5. Le immagini 7 girano come uid 1000 invece che come root. Crea le cartelle che la 7 aggiunge, poi assegna a quell'utente tutta `data` tranne i file di MySQL:
+
+   ```bash
+   sudo mkdir -p data/python data/vars data/uploads
+   sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +
+   ```
+
+Poi fai il pull e avvia come descritto sotto. Il primo avvio sposta le connessioni AWX in **Connessioni → Runner**, le impostazioni mail in un canale mail, e i ruoli, le categorie e le costanti di `config.yaml` in cartelle proprie. Un amministratore che ha ancora la password predefinita ne sceglie una nuova al prossimo accesso.
 
 ---
 
@@ -77,6 +107,18 @@ L'[installer](../installation/installer.html#upgrade) esegue questi passi da sol
 Dalla 7.9.0 il servizio `rte` è il [runner AnsibleForms](../rte/runner/), al posto del runner Node: avvia ogni job in un container tutto suo, da `RTE_IMAGE`, tramite il socket del motore. Prendi `docker-compose.yml` dal branch `main` del repository, mantenendo il tuo `.env`:
 
 * Aggiungi `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` e `RTE_USER` al tuo `.env`, come li ha il `.env` del repository
+* Imposta `ENGINE_SOCKET_GID` sul gruppo del socket del motore sul tuo host, non sullo `0` del repository. Con il gruppo sbagliato il runner sembra in buona salute, ma ogni job fallisce con `permission denied` su `/run/engine.sock`:
+
+  ```bash
+  sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env
+  ```
+
+* Crea le cartelle che i job montano prima che venga eseguito il primo job. Docker crea come root una cartella mancante, e allora i caricamenti, i file di variabili e `pip install` falliscono con `permission denied`:
+
+  ```bash
+  sudo install -d -o 1000 -g 1000 data/python data/vars data/uploads
+  ```
+
 * Un job vede i suoi playbook e questi di `data`: `ansible`, `ssh`, `git/.gitconfig`, `python`, `vars` e `uploads`
 * Gli altri file di `data` che un playbook legge vanno nel suo repository o in [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
 
@@ -139,6 +181,8 @@ sudo podman-compose up -d
 </div>
 </div>
 
+MySQL aggiorna i suoi file quando la sua versione cambia, cosa che su un disco lento può richiedere minuti. Se nel frattempo il comando termina con `container af_db is unhealthy`, segui `sudo docker compose logs -f mysqldb` finché non è `ready for connections`, poi eseguilo di nuovo.
+
 ---
 
 ## 3. Controlla l'aggiornamento
@@ -166,12 +210,51 @@ sudo podman-compose logs -f app
 </div>
 </div>
 
-In AnsibleForms, **Aiuto → Informazioni** mostra la versione in esecuzione, e **Impostazioni → Stato** mostra lo stato di salute del database, dello schema e degli altri sistemi da cui dipende AnsibleForms.
+In AnsibleForms, **Aiuto → Informazioni** mostra la versione in esecuzione, e **Osservabilità → Panoramica → Stato** mostra lo stato di salute del database, dello schema e degli altri sistemi da cui dipende AnsibleForms.
 
 ---
 
 ## Tornare indietro
 
-Per tornare alla release che eseguivi prima, la versione che **Aiuto → Informazioni** mostrava prima dell'aggiornamento, fissa il suo tag esatto in `docker-compose.yml` sull'immagine di AnsibleForms, sull'immagine del runner e su `RTE_IMAGE`, al posto di `7`, ed esegui di nuovo il passo 2. Se quella release non si avvia sul database aggiornato, ripristina il backup che hai fatto in **Impostazioni → Backup**. Rimetti i tag su `7` per ricevere di nuovo gli aggiornamenti.
+Tornare alla **7.11.0 o a una più recente** richiede solo i vecchi tag: fissa la versione che eseguivi prima, quella che **Aiuto → Informazioni** mostrava, sull'immagine di AnsibleForms, sull'immagine del runner e su `RTE_IMAGE` in `docker-compose.yml`, al posto di `7`, ed esegui di nuovo il passo 2. Rimetti i tag su `7` per ricevere di nuovo gli aggiornamenti.
+
+Una **release più vecchia** ha bisogno anche dei suoi file e del backup (vedi [Tornare a una release più vecchia](index.html#going-back-to-an-older-release)):
+
+1. Trova il backup fatto prima dell'aggiornamento. Quello che AnsibleForms ha fatto da sé è descritto come *Before the upgrade to* e la nuova versione:
+
+   ```bash
+   cd /srv/apps/ansibleforms-docker
+   grep -H description data/backups/*/meta.yaml
+   ```
+
+2. Ferma l'app e il runner, e lascia MySQL in esecuzione:
+
+   ```bash
+   sudo docker compose stop app rte
+   ```
+
+3. Svuota il database e carica il backup, dove `<folder>` è la cartella del backup:
+
+   ```bash
+   sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms"'
+   sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" AnsibleForms' < data/backups/<folder>/ansibleforms.sql
+   ```
+
+4. Rimetti la sua configurazione e i suoi moduli, e rimuovi le cartelle aggiunte dalla 7.11.0:
+
+   ```bash
+   sudo cp data/backups/<folder>/config.yaml data/config.yaml
+   sudo cp -r data/backups/<folder>/forms/. data/forms/
+   sudo rm -rf data/roles data/categories data/constants
+   ```
+
+5. Rimetti il `docker-compose.yml`, il `.env` e il `data/seed.yaml` che hai conservato (il repository li contrassegna anche con il tag `v<version>`, dalla 7.3.0), e fissa la vecchia versione al posto del tag della major. Quando l'aggiornamento ha portato MySQL alla 9.7, cambia l'immagine MySQL del vecchio file in `mysql:9.7`: la 8.4 non si avvia sui file aggiornati
+6. Avvia il progetto. `--remove-orphans` rimuove il container del runner quando il vecchio file non ne ha uno, come nella 6.5:
+
+   ```bash
+   sudo docker compose up -d --remove-orphans
+   ```
+
+Dalla 7.8.0 alla 7.10.x puoi mantenere ciò che è stato salvato dopo l'aggiornamento: salta il passo 3. I ruoli, le categorie e le costanti sono allora quelli del backup. L'immagine del runner non ha release precedenti alla 7.8.0: un `docker-compose.yml` più vecchio esegue il suo servizio `rte` da `ansibleforms-rte-full`.
 
 **VIDEO**: [Come aggiornare AnsibleForms](https://www.youtube.com/watch?v=5ZDJ8CcUx5c)

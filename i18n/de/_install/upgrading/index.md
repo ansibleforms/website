@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 955e5ac23f03e5d0ba92bf2f827793152c408d8d
+translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
 ---
 
 # Aktualisieren
@@ -37,3 +37,26 @@ Das Vorgehen beim Aktualisieren hängt davon ab, wie Sie AnsibleForms installier
 > **Zuerst ein Backup** Erstellen Sie vor der Aktualisierung ein Backup (**Einstellungen → Backups**). Das Datenbankschema wird beim ersten Start der neuen Version aktualisiert, daher ist das Backup Ihr Rückkehrpunkt, falls etwas schiefgeht. Ab 7.3.0 erstellt der Worker auch selbst eines, bevor er von einer älteren Version aktualisiert, benannt nach der Version, sofern [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) nicht `0` ist.
 
 Welche Version Sie erhalten, hängt vom Image-Tag ab, das Sie betreiben: `latest` folgt der neuesten Hauptversion, während ein Tag wie `7` bei dieser Hauptversion bleibt. Alle Tags sind unter [Image-Tags](../installation/#image-tags) aufgeführt.
+
+---
+
+## Zurück zu einer älteren Version
+
+Eine ältere Version startet auf einer Datenbank, die eine neuere aktualisiert hat, und kann gesund aussehen, findet aber nicht mehr alles, was die Aktualisierung verschoben hat. Was Sie wiederherstellen, hängt von der Version ab, zu der Sie zurückkehren:
+
+| Zurück zu | Was wiederherzustellen ist | Warum |
+|---|---|---|
+| 7.11.0 oder neuer | Nichts | Diese Versionen lesen dieselbe Datenbank und dieselben Dateien |
+| 7.8.0 bis 7.10.x | Die `config.yaml` des Backups oder das ganze Backup | 7.11.0 hat die Rollen, Kategorien und Konstanten aus `config.yaml` in eigene Ordner verschoben. Ohne sie gibt es keine Formulare, und kein Job läuft |
+| 7.7.x oder älter | Das ganze Backup | 7.8.0 hat auch geändert, wie ein einmaliger Zeitplan seinen Zeitpunkt speichert, und 7.6.0 hat eine Spalte der Einstellungen umbenannt |
+| 6.5 | Das ganze Backup | Die AWX-Verbindungen, die Mail-Einstellungen und die Datenquellen-Definitionen sind verschoben oder entfallen, und 6.5 zeigt seine Schema-Seite statt der Formulare |
+
+Verwenden Sie ein Backup, das **vor** der Aktualisierung erstellt wurde: Ihr eigenes oder das, das AnsibleForms ab 7.3.0 selbst erstellt, bevor es die Datenbank aktualisiert, mit der Beschreibung *Before the upgrade to* und der neuen Version. Eines, das mit der neuen Version erstellt wurde, enthält eine leere `config.yaml`. Alles, was nach dem Backup gespeichert wurde, Jobs eingeschlossen, geht bei einer vollständigen Wiederherstellung verloren.
+
+Drei Dinge gelten für jede Methode:
+
+* **Leeren Sie zuerst die Datenbank** und laden Sie dann das Backup: Die Tabellen, die nur die neuere Version hat, blieben sonst bestehen und würden die nächste Aktualisierung durcheinanderbringen
+* **Entfernen Sie die Ordner `roles`, `categories` und `constants`**, sobald `config.yaml` zurück ist, wenn Sie unter 7.11.0 gehen: Die ältere Version ignoriert sie, aber die nächste Aktualisierung würde sie statt Ihrer `config.yaml` verwenden
+* **Behalten Sie MySQL auf 9.7**, wenn die Aktualisierung es dorthin gebracht hat: MySQL 8.4 verweigert den Start auf den Dateien von 9.7, während die älteren Versionen von AnsibleForms auf 9.7 laufen
+
+Die Schritte jeder Methode stehen unter **Zurücksetzen** auf ihrer Seite: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Aus dem Quellcode](from-source.html#roll-back) und [Kubernetes](kubernetes.html#roll-back). Der [Installer](../installation/installer.html#load-a-backup-by-hand) bietet direkt nach einer Aktualisierung ein eigenes Zurücksetzen an, das die Datenbank wiederherstellt.

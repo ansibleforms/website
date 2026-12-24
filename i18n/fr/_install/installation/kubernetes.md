@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Installation"
 nav_order: 4
-translated_from: 30a68fd8824040bb62266828506cd84e4350ac89
+translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
 ---
 
 # Kubernetes
@@ -34,7 +34,7 @@ Avant de commencer, il vous faut :
 
 ## 1. Récupérer les valeurs du chart
 
-Récupérez les valeurs par défaut du chart dans un fichier à vous, depuis le dépôt du chart ou depuis le registre OCI :
+Récupérez les valeurs par défaut du chart dans un fichier où les consulter, depuis le dépôt du chart ou depuis le registre OCI :
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -46,7 +46,7 @@ Récupérez les valeurs par défaut du chart dans un fichier à vous, depuis le 
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -55,11 +55,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 Aucun dépôt à ajouter : le chart est récupéré depuis le GitHub Container Registry.
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+Créez ensuite un fichier à vous, `my_values.yaml`, avec **uniquement les valeurs que vous changez**, comme le montrent les étapes suivantes. Les valeurs par défaut comprennent la version de chaque image, une copie complète ferait donc encore tourner l'ancienne version après une [mise à niveau](../upgrading/kubernetes.html#your-values-file).
 
 ---
 
@@ -233,13 +235,13 @@ Avec le registre OCI, utilisez `oci://ghcr.io/ansibleforms/charts/ansibleforms` 
 
 ## 6. Vérifier l'installation
 
-Le chart inclut un test qui vérifie à la fois le serveur web et la connexion à la base de données :
+Le chart inclut un test qui vérifie que la page web et le port de MySQL répondent :
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-Le test se termine par `OK` quand AnsibleForms répond et que sa base de données accepte les connexions.
+Le test se termine par `OK` quand les deux répondent. Il n'essaie ni connexion d'utilisateur ni job, ne vérifie que le MySQL propre au chart, et échoue quand `BASE_URL` est défini, bien qu'AnsibleForms fonctionne.
 
 ---
 

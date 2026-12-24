@@ -3,7 +3,7 @@ layout: default
 title: "v7 へのアップグレード"
 parent: "アップグレード"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # v7 へのアップグレード
@@ -256,7 +256,7 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 | フォームの `type: multistep` とその `steps` | `runner` を指定するノードを持つ `type: workflow` 。 [ワークフローフォーム](forms/workflow.html) を参照してください。 |
 | 構成シードの `awx:` セクション | `type: awx` を持つ `runners:` の項目 |
 | `LOCK_PATH` | なし。読み取られなくなり、デザイナーのロックはデータベースに保存されます。 |
-| 7.3.0 以降、データベースモードの Node ランナー: `RTE_MODE=database` または `RTE_MODE` なしで、ランナーにデータベースの `DB_*` と `ENCRYPTION_SECRET` がある | `DB_*` なしの `RTE_MODE=outbound` または `RTE_MODE=inbound` 。ランナーは参加トークン（ `RTE_JOIN_TOKEN` ）で一度だけ参加するか、 **接続 → ランナー** または構成シード（ `rte_mode` ）でそのランナーをそのモードに設定します。 [モード](rte/modes.html) を参照してください。 |
+| 7.3.0 以降、データベースモードの Node ランナー: `RTE_MODE=database` または `RTE_MODE` なしで、ランナーにデータベースの `DB_*` と `ENCRYPTION_SECRET` がある | `DB_*` なしの `RTE_MODE=outbound` または `RTE_MODE=inbound` 。ランナーは参加トークン（ `RTE_JOIN_TOKEN` ）で一度だけ参加するか、自分のトークンを使い続けます。後者の場合は、AnsibleForms が **接続 → ランナー** にあるそのランナーを自動で新しいモードに移行します。構成シードのランナーのモードは、シードで設定します（ `rte_mode` ）。 [モード](rte/modes.html) を参照してください。 |
 | 7.3.0 以降の `RTE_REGISTER` （データベースモードのみ） | 参加トークン（ `RTE_JOIN_TOKEN` ）。ランナーは自分自身を追加し、AnsibleForms の認証情報でサインインします。 |
 | 7.3.0 以降、構成シードのランナーにある `api` または `userpass` の認証情報 | ランナーの種類に合った認証情報（ `credential_type: rte` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` ）。サーバーは `url` に指定します。 |
 | 7.3.0 以降、独自の `token` 、または `username` と `password` を持つ構成シードのランナー | `credentials` セクションにある、ランナーの種類に合った認証情報。サーバーは `url` に指定し、ランナーは `credential:` でそれを指定します。それまでの間、シードはランナー名を付けた認証情報を 1 つ作成します。 |
@@ -286,4 +286,4 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 
 ## ロールバック
 
-アップグレードの前にバックアップを取ってください（ **設定 → バックアップ** ）。6.5 は 7 にアップグレードされたデータベースでも動作しますが、削除されたデータソースの定義を復元できるのはバックアップだけです。
+アップグレードの前にバックアップを取ってください（ **設定 → バックアップ** ）。6.5 に戻るにはこれが必要です。6.5 は 7 にアップグレードされたデータベースでも起動しますが、AWX の接続、メールの設定、スケジュール、ロール、データソースの定義は失われており、フォームの代わりにスキーマのページが表示されます。手順は [古いリリースに戻す](upgrading/index.html#going-back-to-an-older-release) を参照してください。

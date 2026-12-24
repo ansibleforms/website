@@ -2,7 +2,7 @@
 layout: default
 title: "故障排查"
 nav_order: 2
-translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
+translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
 ---
 
 # 故障排查
@@ -539,7 +539,7 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 * **由数据库模式的配置种子管理**：在种子中为该运行器设置 `rte_mode`，并配上它的凭据（入站时还要有其地址），然后重启运行器
 * **入站但没有 `RTE_URL`**：把 `RTE_URL` 设为控制器访问运行器所用的地址，或者去掉 `CONTROLLER_URL`，在种子中或在 **连接 > 运行器** 下声明该运行器
 * **证书不是固定的那张**：通过 HTTPS 的入站运行器在注册时发送其证书，控制器只用那张证书连接它。换了新证书后，运行器会在注册时再次发送；如果凭据的 CA 证书包是手动设置的，控制器会保留它并记录 `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **[DEPRECATED] 警告**：Node 运行器以数据库模式运行；在它上面设置 `RTE_MODE`，从其环境中删除 `DB_*`，并把其运行器设为该模式（参见 [模式](rte/modes.html)），或者用 [AnsibleForms 运行器](rte/runner/)替换它
+* **[DEPRECATED] 警告**：Node 运行器以数据库模式运行；在它上面设置 `RTE_MODE`，并从其环境中删除 `DB_*`。其运行器会在它登录时迁移到该模式（参见 [模式](rte/modes.html#database-deprecated)），或者用 [AnsibleForms 运行器](rte/runner/)替换它
 
 ---
 

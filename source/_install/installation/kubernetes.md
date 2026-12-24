@@ -33,7 +33,7 @@ Before you start, you need:
 
 ## 1. Get the chart values
 
-Fetch the chart's default values into a file of your own, from the chart repository or from the OCI registry:
+Fetch the chart's default values into a file to look them up in, from the chart repository or from the OCI registry:
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -45,7 +45,7 @@ Fetch the chart's default values into a file of your own, from the chart reposit
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -54,11 +54,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 No repository to add: the chart is pulled from the GitHub Container Registry.
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+Then make a file of your own, `my_values.yaml`, with **only the values you change**, as the next steps show. The defaults include the version of every image, so a full copy would keep the old release running after an [upgrade](../upgrading/kubernetes.html#your-values-file).
 
 ---
 
@@ -232,13 +234,13 @@ With the OCI registry, use `oci://ghcr.io/ansibleforms/charts/ansibleforms` as t
 
 ## 6. Check the install
 
-The chart includes a test that checks both the web server and the database connection:
+The chart includes a test that checks that the web page and MySQL's port answer:
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-The test ends with `OK` when AnsibleForms answers and its database accepts connections.
+The test ends with `OK` when both do. It does not try a sign-in or a job, checks only the chart's own MySQL, and fails when `BASE_URL` is set, although AnsibleForms works.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: "トラブルシューティング"
 nav_order: 2
-translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
+translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
 ---
 
 # トラブルシューティング
@@ -539,7 +539,7 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 * **データベースモードの構成シードで管理されている** : シードのランナーに、その認証情報（インバウンドの場合はそのアドレス付き）とともに `rte_mode` を設定し、ランナーを再起動します
 * **`RTE_URL` のないインバウンド** : `RTE_URL` にコントローラーがランナーに到達するアドレスを設定するか、 `CONTROLLER_URL` を外して、ランナーをシードまたは **接続 > ランナー** で宣言します
 * **ピン留めされたものと違う証明書** : HTTPS のインバウンドのランナーは登録時に証明書を送り、コントローラーはその証明書でのみ接続します。証明書を新しくすると、ランナーは登録時にもう一度それを送ります。認証情報の CA バンドルが手動で設定されていた場合、コントローラーはそれを維持し、次のログを出力します。 `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **[DEPRECATED] の警告** : Node ランナーはデータベースモードで動いています。そのランナーに `RTE_MODE` を設定し、その環境から `DB_*` を削除して、ランナーをそのモードに設定します（ [モード](rte/modes.html) を参照）。または [AnsibleForms ランナー](rte/runner/) に置き換えます
+* **[DEPRECATED] の警告** : Node ランナーはデータベースモードで動いています。そのランナーに `RTE_MODE` を設定し、その環境から `DB_*` を削除します。ランナーはサインインするとそのモードに移行します（ [モード](rte/modes.html#database-deprecated) を参照）。または [AnsibleForms ランナー](rte/runner/) に置き換えます
 
 ---
 

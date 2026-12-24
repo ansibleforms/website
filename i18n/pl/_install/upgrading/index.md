@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 955e5ac23f03e5d0ba92bf2f827793152c408d8d
+translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
 ---
 
 # Aktualizacja
@@ -37,3 +37,26 @@ Procedura aktualizacji zależy od sposobu instalacji AnsibleForms. Każda metoda
 > **Najpierw kopia zapasowa** Przed aktualizacją wykonaj kopię zapasową (**Ustawienia → Kopie zapasowe**). Schemat bazy danych jest aktualizowany przy pierwszym uruchomieniu nowego wydania, więc kopia zapasowa jest Twoim punktem powrotu, jeśli coś pójdzie nie tak. Od wersji 7.3.0 worker również sam wykonuje kopię przed aktualizacją ze starszego wydania, nazwaną od wydania, chyba że [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) ma wartość `0`.
 
 Wydanie, które otrzymujesz, zależy od tagu obrazu, którego używasz: `latest` podąża za najnowszą wersją główną, a tag taki jak `7` pozostaje na tej wersji głównej. Wszystkie tagi są wymienione w [Tagi obrazów](../installation/#image-tags).
+
+---
+
+## Powrót do starszego wydania
+
+Starsze wydanie uruchamia się na bazie danych zaktualizowanej przez nowsze i może wyglądać na sprawne, ale nie znajduje już wszystkiego, co aktualizacja przeniosła. To, co trzeba przywrócić, zależy od wydania, do którego wracasz:
+
+| Powrót do | Co przywrócić | Dlaczego |
+|---|---|---|
+| 7.11.0 lub nowszej | Nic | Te wydania czytają tę samą bazę danych i te same pliki |
+| od 7.8.0 do 7.10.x | `config.yaml` z kopii zapasowej lub całą kopię zapasową | 7.11.0 przeniosło role, kategorie i stałe z `config.yaml` do ich własnych folderów. Bez nich nie ma formularzy i żadne zadanie się nie uruchamia |
+| 7.7.x lub starszej | Całą kopię zapasową | 7.8.0 zmieniło też sposób, w jaki harmonogram jednorazowy przechowuje swój termin, a 7.6.0 zmieniło nazwę kolumny ustawień |
+| 6.5 | Całą kopię zapasową | Połączenia AWX, ustawienia poczty i definicje źródeł danych zostały przeniesione lub usunięte, a 6.5 pokazuje stronę schematu zamiast formularzy |
+
+Użyj kopii zapasowej wykonanej **przed** aktualizacją: własnej lub tej, którą AnsibleForms wykonuje samo przed aktualizacją bazy danych, od wersji 7.3.0, z opisem *Before the upgrade to* i nową wersją. Kopia wykonana w nowym wydaniu zawiera pusty `config.yaml`. Wszystko, co zapisano po wykonaniu kopii zapasowej, także zadania, przepada przy przywróceniu całości.
+
+Trzy rzeczy dotyczą każdej metody:
+
+* **Najpierw opróżnij bazę danych**, a potem wczytaj kopię zapasową: w przeciwnym razie tabele, które ma tylko nowsze wydanie, pozostałyby i zakłóciłyby następną aktualizację
+* **Usuń foldery `roles`, `categories` i `constants`**, gdy `config.yaml` jest już na miejscu, jeśli schodzisz poniżej 7.11.0: starsze wydanie je pomija, ale następna aktualizacja użyłaby ich zamiast twojego `config.yaml`
+* **Pozostaw MySQL na 9.7**, jeśli aktualizacja go tam przeniosła: MySQL 8.4 odmawia uruchomienia na plikach z 9.7, a starsze wydania AnsibleForms działają na 9.7
+
+Kroki każdej metody są w sekcji **Wycofanie aktualizacji** na jej stronie: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Ze źródeł](from-source.html#roll-back) i [Kubernetes](kubernetes.html#roll-back). [Instalator](../installation/installer.html#load-a-backup-by-hand) zaraz po aktualizacji proponuje własne wycofanie, które przywraca bazę danych.

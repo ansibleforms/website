@@ -71,7 +71,7 @@ Everything lives in the installation folder, `/opt/ansibleforms` (or `/opt/ansib
 | `data/` | What the containers mount as `/app/dist/persistent`: forms, playbooks, roles, categories, the config seed, certificates and logs |
 | `home/` | The system user's home: `.ssh` and `.gitconfig`, linked to `data/ssh` and `data/git` |
 | `app.env`, `rte.env` | The services' settings and secrets, readable by root and the system user only. The runner's holds no database settings |
-| `installer-backups/` | The database backups the installer makes, before an upgrade or with `backup` |
+| `installer-backups/` | The database backups the installer makes, before an upgrade or with `backup`: the database only, not the files of `data/` (see [Load a backup by hand](installer.html#load-a-backup-by-hand)) |
 
 The releases and the runtimes belong to root, so the services cannot change their own code; `data/` and `home/` belong to the system user. The database files themselves are kept by MariaDB, outside the folder.
 

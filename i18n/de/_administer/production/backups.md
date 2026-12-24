@@ -4,7 +4,7 @@ title: "Backups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Backups
@@ -115,6 +115,8 @@ Stellen Sie über die [Seite **Backups**](../gui/administration.html#restore) wi
 * spielt `ansibleforms.sql` ein, was die gesamte Datenbank ersetzt; ab 7.3.0 wird ein Backup eines älteren Release danach erneut aktualisiert, wie beim Start eines neuen Release, und ein fehlschlagender Patch wird gemeldet
 * kopiert `config.yaml` zurück, wenn das Backup eine hat, und ersetzt jeden enthaltenen Ordner durch die Kopie des Backups: Dateien, die nicht im Backup sind, werden entfernt statt behalten, die Links und der Modus des Ordners bleiben, und eine fehlgeschlagene Kopie setzt den Ordner zurück. Ein Ordner, den das Backup nicht enthält, wie in einem Backup von vor 7.11.0, das nur die Formulare enthält, bleibt, wie er ist
 * stellt `managed.env` **nicht** wieder her, da sie den Host beschreibt, von dem das Backup stammt. Die Schaltfläche **Umgebung wiederherstellen** stellt sie auf Anfrage wieder her, behält die aktuelle Datei als `.env.bak` und erfordert einen Neustart.
+
+Um zu einer älteren Version zurückzukehren, stellen Sie das Backup wieder her, während **diese** Version läuft, oder von Hand, nie mit der neueren, die die Datenbank sofort erneut aktualisiert: siehe [Zurück zu einer älteren Version](../upgrading/index.html#going-back-to-an-older-release).
 
 Ein Backup ohne brauchbaren Dump wird abgewiesen; beheben Sie nach einer unterbrochenen Wiederherstellung die Ursache und stellen Sie erneut wieder her.
 

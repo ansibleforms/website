@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 955e5ac23f03e5d0ba92bf2f827793152c408d8d
+translated_from: 7d82cef2357b37f49e376f742914b73f9aa4b470
 ---
 
 # Upgraden
@@ -37,3 +37,26 @@ De upgradeprocedure hangt af van hoe je AnsibleForms hebt geïnstalleerd. Elke m
 > **Eerst een back-up** Maak een back-up voordat je upgradet (**Instellingen → Back-ups**). Het databaseschema wordt bij de eerste start van de nieuwe release geüpgraded, dus de back-up is je terugvalpunt als er iets misgaat. Vanaf 7.3.0 maakt de worker er ook zelf een voordat hij vanaf een oudere release upgradet, met de naam van de release, tenzij [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) `0` is.
 
 Welke release je krijgt, hangt af van de image-tag die je draait: `latest` volgt de nieuwste hoofdversie, terwijl een tag als `7` op die hoofdversie blijft. Alle tags staan onder [Image-tags](../installation/#image-tags).
+
+---
+
+## Terug naar een oudere release
+
+Een oudere release start op een database die een nieuwere heeft geüpgraded, en kan er gezond uitzien, maar vindt niet meer alles wat de upgrade heeft verplaatst. Wat je herstelt, hangt af van de release waarnaar je teruggaat:
+
+| Terug naar | Wat je herstelt | Waarom |
+|---|---|---|
+| 7.11.0 of nieuwer | Niets | Deze releases lezen dezelfde database en bestanden |
+| 7.8.0 tot en met 7.10.x | De `config.yaml` van de back-up, of de hele back-up | 7.11.0 heeft de rollen, categorieën en constanten uit `config.yaml` naar eigen mappen verplaatst. Zonder die zijn er geen formulieren en draait er geen enkele job |
+| 7.7.x of ouder | De hele back-up | 7.8.0 heeft ook gewijzigd hoe een eenmalige planning haar moment bewaart, en 7.6.0 heeft een kolom van de instellingen hernoemd |
+| 6.5 | De hele back-up | De AWX-verbindingen, de mailinstellingen en de datasourcedefinities zijn verplaatst of verdwenen, en 6.5 toont zijn schemapagina in plaats van de formulieren |
+
+Gebruik een back-up die **vóór** de upgrade is gemaakt: je eigen, of die welke AnsibleForms vanaf 7.3.0 zelf maakt voordat het de database upgradet, met als beschrijving *Before the upgrade to* en de nieuwe versie. Een back-up die op de nieuwe release is gemaakt, bevat een lege `config.yaml`. Alles wat na de back-up is opgeslagen, ook jobs, gaat verloren als je de hele back-up herstelt.
+
+Drie dingen gelden voor elke methode:
+
+* **Maak eerst de database leeg** en laad dan de back-up: de tabellen die alleen de nieuwere release heeft, zouden anders blijven staan en de volgende upgrade in de war brengen
+* **Verwijder de mappen `roles`, `categories` en `constants`** zodra `config.yaml` terug is, als je onder 7.11.0 gaat: de oudere release negeert ze, maar de volgende upgrade zou ze gebruiken in plaats van je `config.yaml`
+* **Houd MySQL op 9.7** als de upgrade het daarheen heeft gebracht: MySQL 8.4 weigert te starten op de bestanden van 9.7, terwijl de oudere releases van AnsibleForms op 9.7 draaien
+
+De stappen van elke methode staan onder **Terugdraaien** op de bijbehorende pagina: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Vanuit de broncode](from-source.html#roll-back) en [Kubernetes](kubernetes.html#roll-back). Het [installatieprogramma](../installation/installer.html#load-a-backup-by-hand) biedt direct na een upgrade zijn eigen rollback aan, die de database herstelt.

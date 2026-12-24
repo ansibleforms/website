@@ -3,7 +3,7 @@ layout: default
 title: "Passer à la v7"
 parent: "Mise à niveau"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # Passer à la v7
@@ -256,7 +256,7 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 | `type: multistep` sur un formulaire, avec ses `steps` | `type: workflow`, avec des nœuds qui nomment un `runner`. Voir [Formulaires workflow](forms/workflow.html). |
 | La section `awx:` du seed de configuration | Des éléments `runners:` avec `type: awx` |
 | `LOCK_PATH` | Rien : n'est plus lu, le verrou du concepteur est conservé dans la base de données. |
-| Un runner Node en mode base de données, depuis la 7.3.0 : `RTE_MODE=database` ou pas de `RTE_MODE`, avec les `DB_*` de la base de données et `ENCRYPTION_SECRET` sur le runner | `RTE_MODE=outbound` ou `RTE_MODE=inbound`, sans `DB_*`. Le runner rejoint une fois avec un jeton d'adhésion (`RTE_JOIN_TOKEN`), ou son runner est passé dans ce mode sous **Connexions → Runners** ou dans le seed de configuration (`rte_mode`). Voir [Modes](rte/modes.html). |
+| Un runner Node en mode base de données, depuis la 7.3.0 : `RTE_MODE=database` ou pas de `RTE_MODE`, avec les `DB_*` de la base de données et `ENCRYPTION_SECRET` sur le runner | `RTE_MODE=outbound` ou `RTE_MODE=inbound`, sans `DB_*`. Le runner rejoint une fois avec un jeton d'adhésion (`RTE_JOIN_TOKEN`), ou garde son propre jeton : AnsibleForms fait alors passer de lui-même son entrée sous **Connexions → Runners** au nouveau mode. Un runner du seed de configuration reçoit son mode à cet endroit (`rte_mode`). Voir [Modes](rte/modes.html). |
 | `RTE_REGISTER`, depuis la 7.3.0 (mode base de données uniquement) | Un jeton d'adhésion (`RTE_JOIN_TOKEN`) : le runner s'ajoute lui-même, et s'authentifie avec un identifiant AnsibleForms. |
 | Un identifiant `api` ou `userpass` sur un runner du seed de configuration, depuis la 7.3.0 | Un identifiant du type du runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` ou `jenkins`), avec son serveur dans `url`. |
 | Un runner du seed de configuration avec son propre `token`, ou `username` et `password`, depuis la 7.3.0 | Un identifiant du type du runner dans la section `credentials`, avec son serveur dans `url`, que le runner nomme avec `credential:`. En attendant, le seed en crée un nommé d'après le runner. |
@@ -286,4 +286,4 @@ Ces éléments fonctionnent encore en 7, mais chacun écrit un avertissement dan
 
 ## Revenir en arrière
 
-Faites une sauvegarde avant la mise à niveau (**Paramètres → Sauvegardes**). La 6.5 tourne sur une base de données mise à niveau en 7, mais seule la sauvegarde restaure les définitions de sources de données supprimées.
+Faites une sauvegarde avant la mise à niveau (**Paramètres → Sauvegardes**) : elle est nécessaire pour revenir à la 6.5. La 6.5 démarre sur une base de données mise à niveau en 7, mais sans ses connexions AWX, ses paramètres mail, ses planifications, ses rôles et ses définitions de sources de données, et elle affiche sa page de schéma au lieu des formulaires. Voir [Revenir à une version plus ancienne](upgrading/index.html#going-back-to-an-older-release) pour les étapes.

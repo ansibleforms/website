@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "Actualització"
 nav_order: 3
-translated_from: 0a7c499b0592b4a1ce9393c6b1ec8299907e595d
+translated_from: 818b572b53244295c3cf35136650eae86f5f003d
 ---
 
 # Docker
@@ -39,7 +39,7 @@ Prepara l'actualització de manera que puguis tornar enrere si alguna cosa va ma
 Fins a la 7.2.0 el runner de Node llegia el fitxer d'entorn de l'aplicació, amb la configuració de la base de dades, i s'afegia ell mateix com a runner a partir de `RTE_URL`. Això és el mode database, obsolet a la 7.3.0 i eliminat a la 8.0.0. Des de la 7.3.0 l'aplicació truca al runner i hi manté un WebSocket obert (`RTE_MODE=inbound`, consulta [Modes](../rte/modes.html)), i el runner no té cap configuració de la base de dades. Una sola vegada, abans del pas 2:
 
 1. Crea `/srv/apps/ansibleforms/rte.env` com ho fa la [instal·lació](../installation/docker.html#prepare-the-folders), amb `RTE_MODE=inbound`, el mateix `RTE_TOKEN`, `RTE_FILES=local`, `PORT=8000`, `HTTPS=0`, `RTE_IMAGE` i `RTE_JOB_MOUNTS`. Cap `DB_*`, cap `ENCRYPTION_SECRET`, cap `RTE_URL`
-2. Declara el runner en aquest mode. O bé afegeix el [config seed](../seed/) de la instal·lació, `persistent/seed.yaml` amb la credencial AnsibleForms (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) i el runner `rte` (`rte_mode: inbound`), i afegeix `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` al fitxer d'entorn de l'aplicació. O bé, sense seed, obre el runner a **Connexions → Runners**, posa el seu **Mode** a **Entrant**, i tria una credencial AnsibleForms que contingui `http://rte:8000` i el token
+2. Declara el runner en aquest mode. O bé afegeix el [config seed](../seed/) de la instal·lació, `persistent/seed.yaml` amb la credencial AnsibleForms (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) i el runner `rte` (`rte_mode: inbound`), i afegeix `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` al fitxer d'entorn de l'aplicació. O bé, sense seed, afegeix `CONTROLLER_URL` (l'adreça de l'aplicació) i `RTE_URL=http://rte:8000` a `rte.env` per al primer inici del runner, i posa a `RTE_NAME` el nom que té a **Connexions → Runners**: el runner inicia sessió amb el seu token, i AnsibleForms mateix el passa al mode nou (consulta [Modes](../rte/modes.html#database-deprecated))
 
 Amb el seed, el fitxer d'entorn de l'aplicació també conté `RTE_TOKEN`, el mateix token, ja que el seed el llegeix d'allà.
 
@@ -160,10 +160,33 @@ podman logs -f ansibleforms
 </div>
 </div>
 
-El runner escriu el seu propi registre, que mostra `docker logs rte`. A AnsibleForms, **Ajuda → Quant a** mostra la versió que s'està executant, i **Configuració → Estat** mostra la salut de la base de dades, de l'esquema i dels altres sistemes dels quals depèn AnsibleForms.
+El runner escriu el seu propi registre, que mostra `docker logs rte`. A AnsibleForms, **Ajuda → Quant a** mostra la versió que s'està executant, i **Observabilitat → Visió general → Estat** mostra la salut de la base de dades, de l'esquema i dels altres sistemes dels quals depèn AnsibleForms.
 
 ---
 
 ## Tornar enrere
 
-Per tornar a la versió que executaves abans, la que mostrava **Ajuda → Quant a** abans de l'actualització, torna a executar el pas 2 amb la seva etiqueta exacta en lloc de `7`, a la imatge d'AnsibleForms, a la del runner i a la de les tasques (`RTE_IMAGE`). Si aquella versió no s'inicia amb la base de dades actualitzada, restaura la còpia de seguretat que vas fer a **Configuració → Còpies de seguretat**.
+Tornar a la **7.11.0 o a una de més nova** només demana l'etiqueta antiga: torna a executar el pas 2 amb la versió que executaves abans, la que mostrava **Ajuda → Quant a**, en lloc de `7`, a la imatge d'AnsibleForms, a la del runner i a la de les tasques (`RTE_IMAGE`).
+
+Una **versió anterior** també necessita la còpia de seguretat feta abans de l'actualització (consulta [Tornar a una versió anterior](index.html#going-back-to-an-older-release)):
+
+1. Atura i suprimeix tots dos contenidors, com fa el pas 2
+2. Buida la base de dades i carrega la còpia de seguretat, on `<folder>` és la carpeta de la còpia, amb l'usuari de base de dades d'AnsibleForms:
+
+   ```bash
+   cd /srv/apps/ansibleforms/persistent
+   mysql -h <host> -u <user> -p -e 'DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms'
+   mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
+   ```
+
+3. Torna a posar la seva configuració i els seus formularis, i suprimeix les carpetes que va afegir la 7.11.0:
+
+   ```bash
+   sudo cp backups/<folder>/config.yaml config.yaml
+   sudo cp -r backups/<folder>/forms/. forms/
+   sudo rm -rf roles categories constants
+   ```
+
+4. Inicia els contenidors amb l'etiqueta de la versió antiga
+
+La imatge del runner no té cap versió anterior a la 7.8.0: per a una de més antiga, inicia el [runner de Node](../rte/run.html) des d'`ansibleforms-rte-full` amb la mateixa versió. La 6.5 no té runner i s'executa com a root: inicia l'aplicació sola, amb la carpeta `ssh` muntada a `/root/.ssh`, i treu `CONFIG_SEED_PATH` del seu fitxer d'entorn, ja que la 6.5 rebutja el seed de la 7. Treu-ne també `ENCRYPTION_SECRET` si el vas afegir amb la 7.

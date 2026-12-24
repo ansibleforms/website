@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Installatie"
 nav_order: 4
-translated_from: 30a68fd8824040bb62266828506cd84e4350ac89
+translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
 ---
 
 # Kubernetes
@@ -34,7 +34,7 @@ Voordat je begint, heb je nodig:
 
 ## 1. Haal de chartwaarden op
 
-Haal de standaardwaarden van de chart op in een eigen bestand, uit de chartrepository of uit de OCI-registry:
+Haal de standaardwaarden van de chart op in een bestand om ze in op te zoeken, uit de chartrepository of uit de OCI-registry:
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -46,7 +46,7 @@ Haal de standaardwaarden van de chart op in een eigen bestand, uit de chartrepos
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -55,11 +55,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 Geen repository om toe te voegen: de chart wordt uit de GitHub Container Registry gehaald.
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+Maak daarna een eigen bestand, `my_values.yaml`, met **alleen de waarden die je wijzigt**, zoals de volgende stappen laten zien. De standaardwaarden bevatten de versie van elk image, dus een volledige kopie zou na een [upgrade](../upgrading/kubernetes.html#your-values-file) de oude release laten draaien.
 
 ---
 
@@ -233,13 +235,13 @@ Met de OCI-registry gebruik je `oci://ghcr.io/ansibleforms/charts/ansibleforms` 
 
 ## 6. Controleer de installatie
 
-De chart bevat een test die zowel de webserver als de databaseverbinding controleert:
+De chart bevat een test die controleert of de webpagina en de poort van MySQL antwoorden:
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-De test eindigt met `OK` als AnsibleForms antwoordt en de database verbindingen accepteert.
+De test eindigt met `OK` als beide dat doen. Hij probeert geen aanmelding of job, controleert alleen de eigen MySQL van de chart, en mislukt als `BASE_URL` is ingesteld, ook al werkt AnsibleForms.
 
 ---
 

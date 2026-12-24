@@ -3,7 +3,7 @@ layout: default
 title: "Aggiornare alla v7"
 parent: "Aggiornamento"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # Aggiornare alla v7
@@ -256,7 +256,7 @@ Questi funzionano ancora nella 7, ma ognuno registra un avviso quando viene usat
 | `type: multistep` su un modulo, con i suoi `steps` | `type: workflow`, con nodi che nominano un `runner`. Vedi [Moduli workflow](forms/workflow.html). |
 | La sezione `awx:` del config seed | Elementi `runners:` con `type: awx` |
 | `LOCK_PATH` | Niente: non viene più letto, il blocco del designer è conservato nel database. |
-| Un runner Node in modalità database, dalla 7.3.0: `RTE_MODE=database` o nessun `RTE_MODE`, con i `DB_*` del database e `ENCRYPTION_SECRET` sul runner | `RTE_MODE=outbound` o `RTE_MODE=inbound`, senza `DB_*`. Il runner si unisce una volta con un token di adesione (`RTE_JOIN_TOKEN`), oppure il suo runner viene impostato su quella modalità in **Connessioni → Runner** o nel config seed (`rte_mode`). Vedi [Modalità](rte/modes.html). |
+| Un runner Node in modalità database, dalla 7.3.0: `RTE_MODE=database` o nessun `RTE_MODE`, con i `DB_*` del database e `ENCRYPTION_SECRET` sul runner | `RTE_MODE=outbound` o `RTE_MODE=inbound`, senza `DB_*`. Il runner si unisce una volta con un token di adesione (`RTE_JOIN_TOKEN`), oppure mantiene il proprio token: AnsibleForms sposta allora da sé la sua voce in **Connessioni → Runner** alla nuova modalità. Un runner del config seed riceve lì la sua modalità (`rte_mode`). Vedi [Modalità](rte/modes.html). |
 | `RTE_REGISTER`, dalla 7.3.0 (solo modalità database) | Un token di adesione (`RTE_JOIN_TOKEN`): il runner si aggiunge da solo, e accede con una credenziale AnsibleForms. |
 | Una credenziale `api` o `userpass` su un runner del config seed, dalla 7.3.0 | Una credenziale del tipo del runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` o `jenkins`), con il suo server in `url`. |
 | Un runner del config seed con un proprio `token`, o `username` e `password`, dalla 7.3.0 | Una credenziale del tipo del runner nella sezione `credentials`, con il suo server in `url`, che il runner nomina con `credential:`. Nel frattempo il seed ne crea una con il nome del runner. |
@@ -286,4 +286,4 @@ Questi funzionano ancora nella 7, ma ognuno registra un avviso quando viene usat
 
 ## Tornare indietro
 
-Fai un backup prima di aggiornare (**Impostazioni → Backup**). La 6.5 gira su un database aggiornato alla 7, ma solo il backup ripristina le definizioni dei datasource eliminate.
+Fai un backup prima di aggiornare (**Impostazioni → Backup**): serve per tornare alla 6.5. La 6.5 si avvia su un database aggiornato alla 7, ma senza le sue connessioni AWX, le impostazioni mail, le pianificazioni, i ruoli e le definizioni dei datasource, e mostra la sua pagina dello schema invece dei moduli. Vedi [Tornare a una release più vecchia](upgrading/index.html#going-back-to-an-older-release) per i passi.

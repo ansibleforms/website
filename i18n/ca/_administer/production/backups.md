@@ -4,7 +4,7 @@ title: "Còpies de seguretat"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Còpies de seguretat
@@ -115,6 +115,8 @@ Restaura des de la [pàgina **Còpies de seguretat**](../gui/administration.html
 * reprodueix `ansibleforms.sql`, que substitueix tota la base de dades; des de la 7.3.0 una còpia d'una versió anterior es torna a actualitzar després, com a l'inici d'una versió nova, i s'informa d'un pedaç que falla
 * torna a copiar `config.yaml` quan la còpia en té un, i substitueix cada carpeta que conté per la seva còpia: els fitxers que no són a la còpia s'eliminen en lloc de conservar-se, els enllaços i el mode de la carpeta es mantenen, i una còpia fallida torna la carpeta al seu estat anterior. Una carpeta que la còpia no conté, com en una còpia d'abans de la 7.11.0 que només conté els formularis, es queda com està
 * **no** restaura `managed.env`, perquè descriu l'amfitrió d'on prové la còpia. El botó **Restaura l'entorn** el torna a posar si es demana, conserva el fitxer actual com a `.env.bak`, i necessita un reinici.
+
+Per tornar a una versió anterior, restaura la còpia amb **aquella** versió en marxa, o a mà, mai amb la més nova, que torna a actualitzar la base de dades de seguida: consulta [Tornar a una versió anterior](../upgrading/index.html#going-back-to-an-older-release).
 
 Una còpia de seguretat sense un bolcat utilitzable es rebutja; després d'una restauració interrompuda, corregeix la causa i torna a restaurar.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Nativ"
 parent: "Installation"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # Native Installation
@@ -72,7 +72,7 @@ Alles liegt im Installationsordner, standardmäßig `/opt/ansibleforms` (oder `/
 | `data/` | Was die Container als `/app/dist/persistent` einhängen: Formulare, Playbooks, Rollen, Kategorien, der Config-Seed, Zertifikate und Protokolle |
 | `home/` | Das Home des Systembenutzers: `.ssh` und `.gitconfig`, verlinkt auf `data/ssh` und `data/git` |
 | `app.env`, `rte.env` | Die Einstellungen und Secrets der Dienste, nur für root und den Systembenutzer lesbar. Die des Runners enthält keine Datenbankeinstellungen |
-| `installer-backups/` | Die Datenbank-Backups, die der Installer vor einer Aktualisierung oder mit `backup` erstellt |
+| `installer-backups/` | Die Datenbank-Backups, die der Installer vor einer Aktualisierung oder mit `backup` erstellt: nur die Datenbank, nicht die Dateien aus `data/` (siehe [Ein Backup von Hand laden](installer.html#load-a-backup-by-hand)) |
 
 Die Releases und die Laufzeiten gehören root, sodass die Dienste ihren eigenen Code nicht ändern können; `data/` und `home/` gehören dem Systembenutzer. Die Datenbankdateien selbst verwaltet MariaDB, außerhalb des Ordners.
 

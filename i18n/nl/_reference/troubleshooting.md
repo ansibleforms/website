@@ -2,7 +2,7 @@
 layout: default
 title: "Problemen oplossen"
 nav_order: 2
-translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
+translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
 ---
 
 # Problemen oplossen
@@ -539,7 +539,7 @@ Een runner in een socketmodus praat met de controller over één WebSocket: uitg
 * **Beheerd door de config seed in databasemodus** : zet `rte_mode` op de runner in de seed, met zijn referentie (voor inkomend met het adres ervan), en herstart daarna de runner
 * **Inkomend zonder `RTE_URL`** : zet `RTE_URL` op het adres waarop de controller de runner bereikt, of laat `CONTROLLER_URL` weg en declareer de runner in de seed of onder **Verbindingen > Runners**
 * **Een certificaat dat niet het gepinde is** : een inkomende runner over HTTPS stuurt zijn certificaat mee als hij zich registreert, en de controller maakt alleen verbinding met hem als hij dat certificaat presenteert. Na een nieuw certificaat stuurt de runner het opnieuw als hij zich registreert; als de CA-bundel van de referentie met de hand is ingesteld, houdt de controller die en logt hij `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **De waarschuwing [DEPRECATED]** : de Node-runner draait in databasemodus; zet `RTE_MODE` op hem, verwijder `DB_*` uit zijn omgeving, en zet zijn runner op die modus (zie [Modi](rte/modes.html)), of vervang hem door de [AnsibleForms-runner](rte/runner/)
+* **De waarschuwing [DEPRECATED]** : de Node-runner draait in databasemodus; zet `RTE_MODE` op hem en verwijder `DB_*` uit zijn omgeving. Zijn runner gaat over naar die modus wanneer hij zich aanmeldt (zie [Modi](rte/modes.html#database-deprecated)), of vervang hem door de [AnsibleForms-runner](rte/runner/)
 
 ---
 

@@ -4,7 +4,7 @@ title: "备份"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # 备份
@@ -115,6 +115,8 @@ GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 * 重放 `ansibleforms.sql`，替换整个数据库；从 7.3.0 起，旧版本的备份随后会像新版本启动时一样再次升级，失败的补丁会被报告
 * 备份中有 `config.yaml` 时将其复制回来，并用备份中的副本替换备份包含的每个文件夹：不在备份中的文件会被删除而不是保留，文件夹的链接和权限模式保持不变，复制失败时文件夹会回滚。备份不包含的文件夹保持原样，例如 7.11.0 之前只包含表单的备份
 * **不会** 恢复 `managed.env`，因为它描述的是备份来源的主机。**恢复环境** 按钮可按需将其放回，并将当前文件保存为 `.env.bak`，之后需要重启。
+
+要回到旧版本，请在运行 **该旧版本** 时恢复备份，或手动恢复，切勿使用新版本恢复，因为它会立即再次升级数据库：参见 [回到旧版本](../upgrading/index.html#going-back-to-an-older-release)。
 
 没有可用导出文件的备份会被拒绝；恢复中断后，请修复原因并重新恢复。
 

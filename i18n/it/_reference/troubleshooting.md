@@ -2,7 +2,7 @@
 layout: default
 title: "Risoluzione dei problemi"
 nav_order: 2
-translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
+translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
 ---
 
 # Risoluzione dei problemi
@@ -539,7 +539,7 @@ Un runner in modalità socket parla con il controller tramite un WebSocket: in u
 * **Gestito dal config seed in modalità database** : imposta `rte_mode` sul runner nel seed, con la sua credenziale (per l'entrata, il suo indirizzo), poi riavvia il runner
 * **In entrata senza `RTE_URL`** : imposta `RTE_URL` sull'indirizzo su cui il controller raggiunge il runner, oppure ometti `CONTROLLER_URL` e dichiara il runner nel seed o in **Connessioni > Runner**
 * **Un certificato che non è quello fissato** : un runner in entrata su HTTPS invia il suo certificato quando si registra, e il controller lo contatta solo con quello. Dopo un nuovo certificato, il runner lo invia di nuovo quando si registra; quando il bundle CA della credenziale è stato impostato a mano, il controller lo mantiene e registra `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **L'avviso [DEPRECATED]** : il runner Node gira in modalità database; imposta `RTE_MODE` su di esso, rimuovi `DB_*` dal suo ambiente, e imposta il suo runner su quella modalità (vedi [Modalità](rte/modes.html)), o sostituiscilo con il [runner AnsibleForms](rte/runner/)
+* **L'avviso [DEPRECATED]** : il runner Node gira in modalità database; imposta `RTE_MODE` su di esso e rimuovi `DB_*` dal suo ambiente. Il suo runner passa a quella modalità quando accede (vedi [Modalità](rte/modes.html#database-deprecated)), o sostituiscilo con il [runner AnsibleForms](rte/runner/)
 
 ---
 

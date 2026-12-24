@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "インストール"
 nav_order: 4
-translated_from: 30a68fd8824040bb62266828506cd84e4350ac89
+translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
 ---
 
 # Kubernetes
@@ -34,7 +34,7 @@ Helm チャートは、AnsibleForms を MySQL と、そのプレイブックを�
 
 ## 1. チャートの values を取得する
 
-チャートリポジトリまたは OCI レジストリから、チャートの既定の values を自分用のファイルに取得します。
+チャートリポジトリまたは OCI レジストリから、チャートの既定の values を参照用のファイルに取得します。
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -46,7 +46,7 @@ Helm チャートは、AnsibleForms を MySQL と、そのプレイブックを�
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -55,11 +55,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 リポジトリを追加する必要はありません。チャートは GitHub Container Registry から取得されます。
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+次に、以降のステップで示すとおり、 **変更する values だけ** を含む自分用のファイル `my_values.yaml` を作成します。既定の values にはすべてのイメージのバージョンが含まれるため、完全なコピーを使うと、 [アップグレード](../upgrading/kubernetes.html#your-values-file) の後も古いリリースが動き続けます。
 
 ---
 
@@ -233,13 +235,13 @@ OCI レジストリを使う場合は、チャートとして `oci://ghcr.io/ans
 
 ## 6. インストールを確認する
 
-チャートには、Web サーバーとデータベース接続の両方を確認するテストが含まれています。
+チャートには、Web ページと MySQL のポートが応答することを確認するテストが含まれています。
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-AnsibleForms が応答し、データベースが接続を受け付ければ、テストは `OK` で終わります。
+両方が応答すれば、テストは `OK` で終わります。サインインやジョブは試さず、確認するのはチャート自身の MySQL だけです。また、 `BASE_URL` が設定されていると、AnsibleForms が動作していても失敗します。
 
 ---
 

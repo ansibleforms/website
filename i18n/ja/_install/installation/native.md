@@ -3,7 +3,7 @@ layout: default
 title: "ネイティブ"
 parent: "インストール"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # ネイティブインストール
@@ -72,7 +72,7 @@ translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
 | `data/` | コンテナーが `/app/dist/persistent` としてマウントするもの。フォーム、プレイブック、ロール、カテゴリ、構成シード、証明書、ログ |
 | `home/` | システムユーザーのホーム。 `data/ssh` と `data/git` にリンクされた `.ssh` と `.gitconfig` |
 | `app.env`, `rte.env` | サービスの設定とシークレット。root とシステムユーザーだけが読み取れます。ランナー用のファイルにはデータベースの設定は含まれません |
-| `installer-backups/` | アップグレード前や `backup` でインストーラーが作成するデータベースのバックアップ |
+| `installer-backups/` | アップグレード前や `backup` でインストーラーが作成するデータベースのバックアップ。データベースだけで、 `data/` のファイルは含みません（ [バックアップを手動で読み込む](installer.html#load-a-backup-by-hand) を参照） |
 
 リリースとランタイムは root が所有するため、サービスが自分のコードを変更することはできません。 `data/` と `home/` はシステムユーザーが所有します。データベースのファイル自体は MariaDB がフォルダーの外で管理します。
 

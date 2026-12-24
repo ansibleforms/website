@@ -115,6 +115,8 @@ Restore from the [**Backups** page](../gui/administration.html#restore), with **
 * copies `config.yaml` back when the backup has one, and replaces each folder it holds with the backup's copy: files that are not in the backup are removed instead of kept, the folder's links and mode stay, and a failed copy rolls the folder back. A folder the backup does not hold, as in a backup of before 7.11.0 holding the forms only, is left as it is
 * does **not** restore `managed.env`, because it describes the host the backup came from. The **Restore environment** button puts it back on request, keeps the current file as `.env.bak`, and needs a restart.
 
+To go back to an older release, restore the backup with **that** release running, or by hand, never with the newer one, which upgrades the database again at once: see [Going back to an older release](../upgrading/index.html#going-back-to-an-older-release).
+
 A backup without a usable dump is refused; after an interrupted restore, fix the cause and restore again.
 
 Jobs that were running when the backup was taken come back as `abandoned`, since nothing follows them any more.

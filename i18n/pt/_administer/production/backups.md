@@ -4,7 +4,7 @@ title: "Cópias de segurança"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Cópias de segurança
@@ -115,6 +115,8 @@ Restaure a partir da [página **Cópias de segurança**](../gui/administration.h
 * reproduz `ansibleforms.sql`, que substitui toda a base de dados; a partir da 7.3.0, uma cópia de segurança de uma versão anterior é depois atualizada de novo, como no arranque de uma versão nova, e um patch que falhe é reportado
 * copia `config.yaml` de volta quando a cópia tem um, e substitui cada pasta que contém pela sua cópia: os ficheiros que não estão na cópia são removidos em vez de mantidos, as ligações e o modo da pasta mantêm-se, e uma cópia falhada repõe a pasta. Uma pasta que a cópia não contém, como numa cópia de antes da 7.11.0 que contém só os formulários, fica como está
 * **não** restaura o `managed.env`, porque descreve o host de onde veio a cópia de segurança. O botão **Restaurar ambiente** repõe-no a pedido, guarda o ficheiro atual como `.env.bak`, e precisa de um reinício.
+
+Para voltar a uma versão mais antiga, restaure a cópia de segurança com **essa** versão em execução, ou à mão, nunca com a mais recente, que volta a atualizar logo a base de dados: consulte [Voltar a uma versão mais antiga](../upgrading/index.html#going-back-to-an-older-release).
 
 Uma cópia de segurança sem um dump utilizável é recusada; depois de um restauro interrompido, corrija a causa e restaure de novo.
 

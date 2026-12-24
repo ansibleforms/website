@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "アップグレード"
 nav_order: 2
-translated_from: a778c3123754252b255d7b41f57b89e90c7de4b2
+translated_from: 1f8219f611d157e4261a7bac0f5d32d9e0343df6
 ---
 
 # Docker Compose
@@ -26,13 +26,43 @@ docker-compose プロジェクトは 3 つのコンテナーを実行します�
 問題が起きたときに元に戻せるよう、アップグレードの準備をします。
 
 * **設定 → バックアップ** で **バックアップを取ります** 。新しいリリースは初回起動時にデータベースのスキーマをアップグレードします。
+* プロジェクトのフォルダーの外に **`docker-compose.yml` 、 `.env` 、 `data/seed.yaml` のコピーを保存します** 。 [ロールバック](#roll-back) に必要です。
 * 現在のバージョンと新しいバージョンの間のリリースについて **[変更履歴](../changelog) を読みます** 。
 * **新しいメジャーバージョンに移行しますか?** 先に [v7 へのアップグレード](../upgrade-7.html) に従ってください。
-* **6.5 から移行しますか?** `release/6.x` ブランチにある 6.x のプロジェクトには `rte` コンテナーがありません。 `.env` の設定と `data` フォルダーは残したまま、プロジェクトのコピーを `main` ブランチに更新し、 `docker-compose.yml` に `rte` サービスが入るようにします。その compose ファイルは `CONFIG_SEED_PATH` を設定しますが、6.x の `data` フォルダーには `seed.yaml` がありません。リポジトリから `data/seed.yaml` をコピーし、リポジトリの `.env` と同じように `RTE_TOKEN` （16 文字以上）を `.env` に追加してください。これらがないとアプリは起動しません。7 のイメージは root ではなく uid 1000 で動作します。MySQL のファイルは MySQL に任せたまま、 `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +` で `data` フォルダーの所有者を一度だけこのユーザーにします。 `data/ssh` フォルダーは `/root/.ssh` ではなく `/home/node/.ssh` にマウントされるようになりました。
+* **6.5 から移行しますか?** プロジェクトにランナーと新しい設定が加わり、ファイルの所有者も変わります。まず [6.5 から 7 へ](#from-65-to-7) を参照してください。
 * **6.5 を含む 7.6 以前から移行する場合：** プロジェクトの MySQL が 8.4 から 9.7 に変わります。新しい `docker-compose.yml` を取得する前に [7.6 から 7.7 へ](#from-76-to-77) を参照してください。
 * **7.2 から移行しますか?** `docker-compose.yml` と `data/seed.yaml` を一緒に更新します。まず [7.2 から 7.3 へ](#from-72-to-73) を参照してください。
-* **7.8 から移行しますか?** ランナーは各ジョブを専用のコンテナーで実行します。 [7.8 から 7.9 へ](#from-78-to-79) を参照してください。
+* **7.8 以前から移行しますか?** ランナーは各ジョブを専用のコンテナーで実行します。 [7.8 から 7.9 へ](#from-78-to-79) を参照してください。
 * **7.9、7.10、7.11 から移行する場合：** 新しい `docker-compose.yml` を取得してください。7.12.0 からはジョブが `data/ansible/roles` と `data/ansible/collections` に書き込めます。これは、Galaxy からインストールするサンプルプレイブックに必要です。
+
+---
+
+## 6.5 から 7 へ
+
+`release/6.x` ブランチにある 6.x のプロジェクトにはランナーがなく、root で動作し、MySQL にも root で接続します。7 を起動する前に、プロジェクトのフォルダーで次の手順を一度だけ行います。
+
+1. MySQL がまだ 8.4 で動いている間に、 [7.6 から 7.7 へ](#from-76-to-77) のステップ 1 から 3 を行います
+2. リポジトリの `main` ブランチから `docker-compose.yml` と `data/seed.yaml` を取得し、 `.env` と `data` フォルダーは残します。シードはランナーを宣言します。シードがないとアプリは起動を拒否します
+3. `.env` で `HOME_DIR=/root` を `HOME_DIR=/home/node` に変更します。コンテナーは `data/ssh` と `data/git` をそこにマウントします。古い値のままだと AnsibleForms が新しい SSH 鍵を作成し、サーバーやリポジトリに拒否されます
+4. 7 に必要な設定を `.env` に追加します。MySQL の root のパスワード（ `MYSQLDB_USER` が `root` の場合は `MYSQLDB_PASSWORD` の値）、16 文字以上のトークン、ランナーのエンジンです。
+
+   ```bash
+   MYSQLDB_ROOT_PASSWORD=<the password of root>
+   RTE_TOKEN=<at least 16 characters>
+   RTE_ENGINE=docker
+   ENGINE_SOCKET=/var/run/docker.sock
+   ENGINE_SOCKET_GID=<the output of: stat -c %g /var/run/docker.sock>
+   RTE_USER=1000
+   ```
+
+5. 7 のイメージは root ではなく uid 1000 で動作します。7 で加わるフォルダーを作成し、MySQL のファイルを除く `data` 全体の所有者をこのユーザーにします。
+
+   ```bash
+   sudo mkdir -p data/python data/vars data/uploads
+   sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +
+   ```
+
+その後、下記のとおり pull して起動します。初回起動では、AWX の接続が **接続 → ランナー** に、メールの設定がメールチャネルに、 `config.yaml` のロール、カテゴリ、定数がそれぞれ専用のフォルダーに移されます。既定のパスワードのままの管理者は、次のサインイン時に新しいパスワードを設定します。
 
 ---
 
@@ -77,6 +107,18 @@ docker-compose プロジェクトは 3 つのコンテナーを実行します�
 7.9.0 から、 `rte` サービスは Node ランナーに代わって [AnsibleForms ランナー](../rte/runner/) です。エンジンのソケットを通して、各ジョブを `RTE_IMAGE` から専用のコンテナーで起動します。 `.env` は残したまま、リポジトリの `main` ブランチから `docker-compose.yml` を取得してください。
 
 * リポジトリの `.env` と同じように、 `RTE_ENGINE` 、 `ENGINE_SOCKET` 、 `ENGINE_SOCKET_GID` 、 `RTE_USER` を `.env` に追加します
+* `ENGINE_SOCKET_GID` には、リポジトリの `0` ではなく、自分のホストにあるエンジンのソケットのグループを設定します。グループが違うと、ランナーは正常に見えても、すべてのジョブが `/run/engine.sock` への `permission denied` で失敗します。
+
+  ```bash
+  sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env
+  ```
+
+* 最初のジョブを実行する前に、ジョブがマウントするフォルダーを作成します。ないフォルダーは Docker が root として作成し、アップロード、変数ファイル、 `pip install` が `permission denied` で失敗します。
+
+  ```bash
+  sudo install -d -o 1000 -g 1000 data/python data/vars data/uploads
+  ```
+
 * ジョブから見えるのはプレイブックと `data` の `ansible` 、 `ssh` 、 `git/.gitconfig` 、 `python` 、 `vars` 、 `uploads` です
 * プレイブックが読む `data` のほかのファイルは、そのリポジトリか [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) に置きます
 
@@ -139,6 +181,8 @@ sudo podman-compose up -d
 </div>
 </div>
 
+MySQL はバージョンが変わるとファイルをアップグレードします。遅いディスクでは数分かかることがあります。その間にコマンドが `container af_db is unhealthy` で終わった場合は、 `sudo docker compose logs -f mysqldb` で `ready for connections` になるまで待ってから、もう一度実行します。
+
 ---
 
 ## 3. アップグレードを確認する
@@ -166,12 +210,51 @@ sudo podman-compose logs -f app
 </div>
 </div>
 
-AnsibleForms では、 **ヘルプ → バージョン情報** で実行中のバージョンを確認でき、 **設定 → ステータス** でデータベース、スキーマ、AnsibleForms が依存するその他のシステムの状態を確認できます。
+AnsibleForms では、 **ヘルプ → バージョン情報** で実行中のバージョンを確認でき、 **可観測性 → 概要 → ステータス** でデータベース、スキーマ、AnsibleForms が依存するその他のシステムの状態を確認できます。
 
 ---
 
 ## ロールバック
 
-以前に実行していたリリース（アップグレード前に **ヘルプ → バージョン情報** に表示されていたバージョン）に戻すには、 `docker-compose.yml` で AnsibleForms のイメージ、ランナーのイメージ、 `RTE_IMAGE` について、 `7` の代わりにその正確なタグを固定し、ステップ 2 をもう一度実行します。そのリリースがアップグレード済みのデータベースで起動しない場合は、 **設定 → バックアップ** で取ったバックアップを復元します。再び更新を受け取るには、タグを `7` に戻してください。
+**7.11.0 以降** に戻る場合は、古いタグだけで済みます。 `docker-compose.yml` で AnsibleForms のイメージ、ランナーのイメージ、 `RTE_IMAGE` に、 `7` の代わりに以前実行していたバージョン（ **ヘルプ → バージョン情報** に表示されていたもの）を固定し、ステップ 2 をもう一度実行します。再び更新を受け取るには、タグを `7` に戻してください。
+
+**それより古いリリース** に戻る場合は、そのファイルとバックアップも戻す必要があります（ [古いリリースに戻す](index.html#going-back-to-an-older-release) を参照）。
+
+1. アップグレード前に作成されたバックアップを探します。AnsibleForms が自ら作成したものの説明は、 *Before the upgrade to* と新しいバージョンです。
+
+   ```bash
+   cd /srv/apps/ansibleforms-docker
+   grep -H description data/backups/*/meta.yaml
+   ```
+
+2. アプリとランナーを停止し、MySQL は動かしたままにします。
+
+   ```bash
+   sudo docker compose stop app rte
+   ```
+
+3. データベースを空にしてバックアップを読み込みます。 `<folder>` はバックアップのフォルダーです。
+
+   ```bash
+   sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms"'
+   sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" AnsibleForms' < data/backups/<folder>/ansibleforms.sql
+   ```
+
+4. バックアップの構成とフォームを戻し、7.11.0 で追加されたフォルダーを削除します。
+
+   ```bash
+   sudo cp data/backups/<folder>/config.yaml data/config.yaml
+   sudo cp -r data/backups/<folder>/forms/. data/forms/
+   sudo rm -rf data/roles data/categories data/constants
+   ```
+
+5. 保存しておいた `docker-compose.yml` 、 `.env` 、 `data/seed.yaml` を戻し（7.3.0 以降はリポジトリにも `v<version>` のタグがあります）、メジャータグの代わりに古いバージョンを固定します。アップグレードで MySQL が 9.7 に移行した場合は、古いファイルの MySQL イメージを `mysql:9.7` に変更します。8.4 はアップグレード済みのファイルでは起動しません
+6. プロジェクトを起動します。6.5 のように古いファイルにランナーがない場合は、 `--remove-orphans` がランナーのコンテナーを削除します。
+
+   ```bash
+   sudo docker compose up -d --remove-orphans
+   ```
+
+7.8.0 から 7.10.x に戻る場合は、ステップ 3 を省くと、アップグレード後に保存したものを残せます。その場合、ロール、カテゴリ、定数はバックアップのものになります。ランナーのイメージには 7.8.0 より前のリリースがありません。古い `docker-compose.yml` は `rte` サービスを `ansibleforms-rte-full` から実行します。
 
 **動画**: [AnsibleForms のアップグレード方法](https://www.youtube.com/watch?v=5ZDJ8CcUx5c)

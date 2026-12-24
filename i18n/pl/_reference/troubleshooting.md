@@ -2,7 +2,7 @@
 layout: default
 title: "Rozwiązywanie problemów"
 nav_order: 2
-translated_from: aa84c9e595e689b971f9e6281f098d339b38929f
+translated_from: 5988b078a80cba65efa2d8751cddbaadab1b1422
 ---
 
 # Rozwiązywanie problemów
@@ -539,7 +539,7 @@ Runner w trybie gniazda komunikuje się z kontrolerem przez jeden WebSocket: w t
 * **Zarządzany przez config seed w trybie bazy danych** : ustaw `rte_mode` dla runnera w seedzie, z jego poświadczeniem (dla przychodzącego z jego adresem), a potem uruchom ponownie runner
 * **Przychodzący bez `RTE_URL`** : ustaw `RTE_URL` na adres, pod którym kontroler sięga do runnera, albo pomiń `CONTROLLER_URL` i zadeklaruj runner w seedzie lub w **Połączenia > Runnery**
 * **Certyfikat, który nie jest przypięty** : przychodzący runner przez HTTPS wysyła swój certyfikat przy rejestracji, a kontroler łączy się z nim tylko z tym certyfikatem. Po zmianie certyfikatu runner wysyła go ponownie przy rejestracji; gdy pakiet CA poświadczenia został ustawiony ręcznie, kontroler go zachowuje i zapisuje w dzienniku `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **Ostrzeżenie [DEPRECATED]** : runner Node działa w trybie bazy danych; ustaw na nim `RTE_MODE`, usuń `DB_*` z jego środowiska i ustaw jego runner w tym trybie (zobacz [Tryby](rte/modes.html)) albo zastąp go [runnerem AnsibleForms](rte/runner/)
+* **Ostrzeżenie [DEPRECATED]** : runner Node działa w trybie bazy danych; ustaw na nim `RTE_MODE` i usuń `DB_*` z jego środowiska. Jego runner przechodzi do tego trybu, gdy się zaloguje (zobacz [Tryby](rte/modes.html#database-deprecated)), albo zastąp go [runnerem AnsibleForms](rte/runner/)
 
 ---
 

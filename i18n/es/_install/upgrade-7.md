@@ -3,7 +3,7 @@ layout: default
 title: "Actualizar a la v7"
 parent: "Actualizar"
 nav_order: 1
-translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
+translated_from: c8c9a03529eb40a6192683fc301ef029293f18dc
 ---
 
 # Actualizar a la v7
@@ -256,7 +256,7 @@ Esto sigue funcionando en la 7, pero cada uno registra un aviso cuando se usa. P
 | `type: multistep` en un formulario, con sus `steps` | `type: workflow`, con nodos que nombran un `runner`. Consulta [Formularios de workflow](forms/workflow.html). |
 | La sección `awx:` de la semilla de configuración | Elementos de `runners:` con `type: awx` |
 | `LOCK_PATH` | Nada: ya no se lee, el bloqueo del diseñador se guarda en la base de datos. |
-| Un runner de Node en modo base de datos, desde la 7.3.0: `RTE_MODE=database` o sin `RTE_MODE`, con los `DB_*` de la base de datos y `ENCRYPTION_SECRET` en el runner | `RTE_MODE=outbound` o `RTE_MODE=inbound`, sin `DB_*`. El runner se une una vez con un token de unión (`RTE_JOIN_TOKEN`), o su runner se pone en ese modo en **Conexiones → Runners** o en la semilla de configuración (`rte_mode`). Consulta [Modos](rte/modes.html). |
+| Un runner de Node en modo base de datos, desde la 7.3.0: `RTE_MODE=database` o sin `RTE_MODE`, con los `DB_*` de la base de datos y `ENCRYPTION_SECRET` en el runner | `RTE_MODE=outbound` o `RTE_MODE=inbound`, sin `DB_*`. El runner se une una vez con un token de unión (`RTE_JOIN_TOKEN`), o conserva su propio token: AnsibleForms pasa entonces él mismo su entrada en **Conexiones → Runners** al nuevo modo. Un runner de la semilla de configuración recibe allí su modo (`rte_mode`). Consulta [Modos](rte/modes.html). |
 | `RTE_REGISTER`, desde la 7.3.0 (solo en modo base de datos) | Un token de unión (`RTE_JOIN_TOKEN`): el runner se añade a sí mismo, e inicia sesión con una credencial AnsibleForms. |
 | Una credencial `api` o `userpass` en un runner de la semilla de configuración, desde la 7.3.0 | Una credencial del tipo del runner (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` o `jenkins`), con su servidor en `url`. |
 | Un runner de la semilla de configuración con su propio `token`, o `username` y `password`, desde la 7.3.0 | Una credencial del tipo del runner en la sección `credentials`, con su servidor en `url`, que el runner nombra con `credential:`. Mientras tanto, la semilla crea una con el nombre del runner. |
@@ -286,4 +286,4 @@ Esto sigue funcionando en la 7, pero cada uno registra un aviso cuando se usa. P
 
 ## Volver atrás
 
-Haz una copia de seguridad antes de actualizar (**Configuración → Copias de seguridad**). La 6.5 funciona sobre una base de datos actualizada a la 7, pero solo la copia de seguridad restaura las definiciones de datasources eliminadas.
+Haz una copia de seguridad antes de actualizar (**Configuración → Copias de seguridad**): volver a la 6.5 la necesita. La 6.5 arranca sobre una base de datos actualizada a la 7, pero sin sus conexiones AWX, ajustes de correo, programaciones, roles ni definiciones de datasources, y muestra su página del esquema en lugar de los formularios. Consulta los pasos en [Volver a una release anterior](upgrading/index.html#going-back-to-an-older-release).

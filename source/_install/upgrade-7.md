@@ -255,7 +255,7 @@ These still work in 7, but each logs a warning when it is used. Move to the repl
 | `type: multistep` on a form, with its `steps` | `type: workflow`, with nodes that name a `runner`. See [Workflow forms](forms/workflow.html). |
 | The `awx:` section of the config seed | `runners:` items with `type: awx` |
 | `LOCK_PATH` | Nothing: no longer read, the designer lock is kept in the database. |
-| A Node runner in database mode, since 7.3.0: `RTE_MODE=database` or no `RTE_MODE`, with the database's `DB_*` and `ENCRYPTION_SECRET` on the runner | `RTE_MODE=outbound` or `RTE_MODE=inbound`, without `DB_*`. The runner joins once with a join token (`RTE_JOIN_TOKEN`), or its runner is set to that mode under **Connections → Runners** or in the config seed (`rte_mode`). See [Modes](rte/modes.html). |
+| A Node runner in database mode, since 7.3.0: `RTE_MODE=database` or no `RTE_MODE`, with the database's `DB_*` and `ENCRYPTION_SECRET` on the runner | `RTE_MODE=outbound` or `RTE_MODE=inbound`, without `DB_*`. The runner joins once with a join token (`RTE_JOIN_TOKEN`), or keeps its own token: AnsibleForms then moves its entry under **Connections → Runners** to the new mode itself. A runner of the config seed gets its mode there (`rte_mode`). See [Modes](rte/modes.html). |
 | `RTE_REGISTER`, since 7.3.0 (database mode only) | A join token (`RTE_JOIN_TOKEN`): the runner adds itself, and signs in with an AnsibleForms credential. |
 | An `api` or `userpass` credential on a runner of the config seed, since 7.3.0 | A credential of the runner's kind (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` or `jenkins`), with its server in `url`. |
 | A runner of the config seed with its own `token`, or `username` and `password`, since 7.3.0 | A credential of the runner's kind in the `credentials` section, with its server in `url`, that the runner names with `credential:`. The seed makes one named after the runner meanwhile. |
@@ -285,4 +285,4 @@ These still work in 7, but each logs a warning when it is used. Move to the repl
 
 ## Rolling back
 
-Take a backup before you upgrade (**Settings → Backups**). 6.5 runs on a database upgraded to 7, but only the backup restores the dropped datasource definitions.
+Take a backup before you upgrade (**Settings → Backups**): going back to 6.5 needs it. 6.5 starts on a database upgraded to 7, but without its AWX connections, mail settings, schedules, roles and datasource definitions, and it shows its schema page instead of the forms. See [Going back to an older release](upgrading/index.html#going-back-to-an-older-release) for the steps.

@@ -3,7 +3,7 @@ layout: default
 title: "Nativa"
 parent: "Instal·lació"
 nav_order: 5
-translated_from: 3222fb38468f7ffd209645512edabc7d9ee739bd
+translated_from: fcefd485b5496a042b66f1d2eab97dec92ad880f
 ---
 
 # Instal·lació nativa
@@ -72,7 +72,7 @@ Tot és a la carpeta d'instal·lació, `/opt/ansibleforms` (o `/opt/ansibleforms
 | `data/` | El que els contenidors munten com a `/app/dist/persistent`: formularis, playbooks, rols, categories, el config seed, certificats i registres |
 | `home/` | El directori personal de l'usuari del sistema: `.ssh` i `.gitconfig`, enllaçats a `data/ssh` i `data/git` |
 | `app.env`, `rte.env` | La configuració i els secrets dels serveis, llegibles només per root i per l'usuari del sistema. El del runner no conté cap configuració de la base de dades |
-| `installer-backups/` | Les còpies de seguretat de la base de dades que fa l'instal·lador, abans d'una actualització o amb `backup` |
+| `installer-backups/` | Les còpies de seguretat de la base de dades que fa l'instal·lador, abans d'una actualització o amb `backup`: només la base de dades, no els fitxers de `data/` (consulta [Carregar una còpia de seguretat a mà](installer.html#load-a-backup-by-hand)) |
 
 Les versions i els entorns d'execució pertanyen a root, així que els serveis no poden canviar el seu propi codi; `data/` i `home/` pertanyen a l'usuari del sistema. Els fitxers de la base de dades els guarda MariaDB, fora de la carpeta.
 

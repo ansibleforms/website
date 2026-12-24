@@ -4,7 +4,7 @@ title: "Sauvegardes"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Sauvegardes
@@ -115,6 +115,8 @@ Restaurez depuis la [page **Sauvegardes**](../gui/administration.html#restore), 
 * rejoue `ansibleforms.sql`, qui remplace toute la base de données ; depuis la 7.3.0, une sauvegarde d'une version plus ancienne est ensuite mise à jour à nouveau, comme au démarrage d'une nouvelle version, et un patch qui échoue est signalé
 * recopie `config.yaml` quand la sauvegarde en contient un, et remplace chaque dossier qu'elle contient par sa copie : les fichiers absents de la sauvegarde sont supprimés au lieu d'être conservés, les liens et le mode du dossier restent, et une copie qui échoue remet le dossier dans son état précédent. Un dossier que la sauvegarde ne contient pas, comme dans une sauvegarde d'avant la 7.11.0 qui ne contient que les formulaires, reste tel quel
 * ne restaure **pas** `managed.env`, car il décrit l'hôte d'où provient la sauvegarde. Le bouton **Restaurer l'environnement** le remet en place à la demande, conserve le fichier actuel sous `.env.bak`, et nécessite un redémarrage.
+
+Pour revenir à une version plus ancienne, restaurez la sauvegarde pendant que **cette** version tourne, ou à la main, jamais avec la plus récente, qui remet aussitôt la base de données à niveau : voir [Revenir à une version plus ancienne](../upgrading/index.html#going-back-to-an-older-release).
 
 Une sauvegarde sans dump utilisable est refusée ; après une restauration interrompue, corrigez la cause et restaurez à nouveau.
 

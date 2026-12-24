@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "升级"
 nav_order: 3
-translated_from: 0a7c499b0592b4a1ce9393c6b1ec8299907e595d
+translated_from: 818b572b53244295c3cf35136650eae86f5f003d
 ---
 
 # Docker
@@ -39,7 +39,7 @@ translated_from: 0a7c499b0592b4a1ce9393c6b1ec8299907e595d
 在 7.2.0 及之前，Node 运行器读取应用的环境文件（包含数据库设置），并根据 `RTE_URL` 把自己添加为运行器。这就是数据库模式，在 7.3.0 中弃用，并在 8.0.0 中移除。从 7.3.0 起，应用主动连接运行器并保持一条 WebSocket 连接（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)），运行器不再持有任何数据库设置。在执行步骤 2 之前，做一次以下操作：
 
 1. 像 [安装](../installation/docker.html#prepare-the-folders) 时那样创建 `/srv/apps/ansibleforms/rte.env`，内容为 `RTE_MODE=inbound`、相同的 `RTE_TOKEN`、`RTE_FILES=local`、`PORT=8000`、`HTTPS=0`、`RTE_IMAGE` 和 `RTE_JOB_MOUNTS`。不要 `DB_*`、`ENCRYPTION_SECRET` 和 `RTE_URL`
-2. 以该模式声明运行器。可以添加安装时的 [配置种子](../seed/)，即包含 AnsibleForms 凭据（`url: http://rte:8000`、`password: ${RTE_TOKEN}`）和运行器 `rte`（`rte_mode: inbound`）的 `persistent/seed.yaml`，并在应用的环境文件中添加 `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml`。或者不使用种子，在 **连接 → 运行器** 下打开该运行器，把其 **模式** 设为 **入站**，并选择一个包含 `http://rte:8000` 和该令牌的 AnsibleForms 凭据
+2. 以该模式声明运行器。可以添加安装时的 [配置种子](../seed/)，即包含 AnsibleForms 凭据（`url: http://rte:8000`、`password: ${RTE_TOKEN}`）和运行器 `rte`（`rte_mode: inbound`）的 `persistent/seed.yaml`，并在应用的环境文件中添加 `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml`。或者不使用种子，在 `rte.env` 中为运行器的首次启动添加 `CONTROLLER_URL`（应用的地址）和 `RTE_URL=http://rte:8000`，并把 `RTE_NAME` 设为它在 **连接 → 运行器** 下的名称：运行器使用自己的令牌登录，AnsibleForms 会自行把它迁移到新模式（参见 [模式](../rte/modes.html#database-deprecated)）
 
 使用种子时，应用的环境文件中也要有 `RTE_TOKEN`，即同一个令牌，因为种子从那里读取它。
 
@@ -160,10 +160,33 @@ podman logs -f ansibleforms
 </div>
 </div>
 
-运行器会写自己的日志，可用 `docker logs rte` 查看。在 AnsibleForms 中，**帮助 → 关于** 显示正在运行的版本，**设置 → 状态** 显示数据库、schema 以及 AnsibleForms 所依赖的其他系统的健康状况。
+运行器会写自己的日志，可用 `docker logs rte` 查看。在 AnsibleForms 中，**帮助 → 关于** 显示正在运行的版本，**可观测性 → 概览 → 状态** 显示数据库、schema 以及 AnsibleForms 所依赖的其他系统的健康状况。
 
 ---
 
 ## 回滚
 
-要回到之前运行的版本，即升级前 **帮助 → 关于** 显示的版本，请再次执行步骤 2，并把 AnsibleForms 镜像、运行器镜像和作业镜像（`RTE_IMAGE`）的 `7` 换成该版本的确切标签。如果该版本无法在升级后的数据库上启动，请恢复您在 **设置 → 备份** 下创建的备份。
+回到 **7.11.0 或更高版本** 只需要旧的标签：再次执行步骤 2，并把 AnsibleForms 镜像、运行器镜像和作业镜像（`RTE_IMAGE`）的 `7` 换成您之前运行的版本（即 **帮助 → 关于** 当时显示的版本）。
+
+回到 **更旧的版本** 还需要升级之前创建的备份（参见 [回到旧版本](index.html#going-back-to-an-older-release)）：
+
+1. 像步骤 2 那样停止并删除两个容器
+2. 清空数据库并加载备份，其中 `<folder>` 是该备份的文件夹，并使用 AnsibleForms 的数据库用户：
+
+   ```bash
+   cd /srv/apps/ansibleforms/persistent
+   mysql -h <host> -u <user> -p -e 'DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms'
+   mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
+   ```
+
+3. 恢复备份中的配置和表单，并删除 7.11.0 新增的文件夹：
+
+   ```bash
+   sudo cp backups/<folder>/config.yaml config.yaml
+   sudo cp -r backups/<folder>/forms/. forms/
+   sudo rm -rf roles categories constants
+   ```
+
+4. 使用旧版本的标签启动容器
+
+运行器镜像没有 7.8.0 之前的版本：对于更旧的版本，请用相同版本的 `ansibleforms-rte-full` 启动 [Node 运行器](../rte/run.html)。6.5 没有运行器，并以 root 运行：请只启动应用，把 `ssh` 文件夹挂载到 `/root/.ssh`，并从其环境文件中删除 `CONFIG_SEED_PATH`，因为 6.5 会拒绝 7 的种子。如果 `ENCRYPTION_SECRET` 是您在 7 中添加的，也请将其删除。

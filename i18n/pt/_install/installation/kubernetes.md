@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Instalação"
 nav_order: 4
-translated_from: 30a68fd8824040bb62266828506cd84e4350ac89
+translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
 ---
 
 # Kubernetes
@@ -34,7 +34,7 @@ Antes de começar, precisa de:
 
 ## 1. Obtenha os valores do chart
 
-Obtenha os valores predefinidos do chart para um ficheiro seu, a partir do repositório de charts ou do registo OCI:
+Obtenha os valores predefinidos do chart para um ficheiro onde os consultar, a partir do repositório de charts ou do registo OCI:
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -46,7 +46,7 @@ Obtenha os valores predefinidos do chart para um ficheiro seu, a partir do repos
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -55,11 +55,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 Não há repositório a adicionar: o chart é obtido do GitHub Container Registry.
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+Depois crie um ficheiro seu, `my_values.yaml`, com **apenas os valores que altera**, como mostram os passos seguintes. Os valores predefinidos incluem a versão de cada imagem, por isso uma cópia completa manteria a versão antiga em execução depois de uma [atualização](../upgrading/kubernetes.html#your-values-file).
 
 ---
 
@@ -233,13 +235,13 @@ Com o registo OCI, use `oci://ghcr.io/ansibleforms/charts/ansibleforms` como cha
 
 ## 6. Verifique a instalação
 
-O chart inclui um teste que verifica tanto o servidor web como a ligação à base de dados:
+O chart inclui um teste que verifica se a página web e a porta do MySQL respondem:
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-O teste termina com `OK` quando o AnsibleForms responde e a sua base de dados aceita ligações.
+O teste termina com `OK` quando ambas respondem. Não experimenta um início de sessão nem uma tarefa, verifica apenas o MySQL do próprio chart, e falha quando `BASE_URL` está definido, embora o AnsibleForms funcione.
 
 ---
 

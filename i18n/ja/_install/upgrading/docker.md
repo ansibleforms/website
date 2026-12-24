@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "アップグレード"
 nav_order: 3
-translated_from: 0a7c499b0592b4a1ce9393c6b1ec8299907e595d
+translated_from: 818b572b53244295c3cf35136650eae86f5f003d
 ---
 
 # Docker
@@ -39,7 +39,7 @@ docker-compose を使わない単独のコンテナーをアップグレード�
 7.2.0 までは、Node ランナーはデータベースの設定を含むアプリの環境ファイルを読み取り、 `RTE_URL` から自分自身をランナーとして追加していました。これがデータベースモードで、7.3.0 で非推奨になり、8.0.0 で削除されます。7.3.0 以降、アプリはランナーに接続して 1 本の WebSocket を開いたままにし（ `RTE_MODE=inbound` 、 [モード](../rte/modes.html) を参照）、ランナーはデータベースの設定を持ちません。ステップ 2 の前に一度だけ、次を行います。
 
 1. [インストール](../installation/docker.html#prepare-the-folders) と同じように `/srv/apps/ansibleforms/rte.env` を作成し、 `RTE_MODE=inbound` 、同じ `RTE_TOKEN` 、 `RTE_FILES=local` 、 `PORT=8000` 、 `HTTPS=0` 、 `RTE_IMAGE` 、 `RTE_JOB_MOUNTS` を設定します。 `DB_*` 、 `ENCRYPTION_SECRET` 、 `RTE_URL` は入れません
-2. そのモードでランナーを宣言します。インストールの [構成シード](../seed/) 、つまり AnsibleForms の認証情報（ `url: http://rte:8000` 、 `password: ${RTE_TOKEN}` ）とランナー `rte` （ `rte_mode: inbound` ）を持つ `persistent/seed.yaml` を追加し、アプリの環境ファイルに `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` を追加します。またはシードを使わずに、 **接続 → ランナー** でランナーを開き、 **モード** を **インバウンド** に設定して、 `http://rte:8000` とトークンを持つ AnsibleForms の認証情報を選びます
+2. そのモードでランナーを宣言します。インストールの [構成シード](../seed/) 、つまり AnsibleForms の認証情報（ `url: http://rte:8000` 、 `password: ${RTE_TOKEN}` ）とランナー `rte` （ `rte_mode: inbound` ）を持つ `persistent/seed.yaml` を追加し、アプリの環境ファイルに `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` を追加します。またはシードを使わずに、ランナーの初回起動のために `CONTROLLER_URL` （アプリのアドレス）と `RTE_URL=http://rte:8000` を `rte.env` に追加し、 `RTE_NAME` に **接続 → ランナー** でのランナーの名前を設定します。ランナーは自分のトークンでサインインし、AnsibleForms が自動で新しいモードに移行します（ [モード](../rte/modes.html#database-deprecated) を参照）
 
 シードを使う場合は、アプリの環境ファイルにも同じトークンの `RTE_TOKEN` を入れます。シードがそこから読み取るためです。
 
@@ -160,10 +160,33 @@ podman logs -f ansibleforms
 </div>
 </div>
 
-ランナーは専用のログを書き込み、 `docker logs rte` で確認できます。AnsibleForms では、 **ヘルプ → バージョン情報** で実行中のバージョンを確認でき、 **設定 → ステータス** でデータベース、スキーマ、AnsibleForms が依存するその他のシステムの状態を確認できます。
+ランナーは専用のログを書き込み、 `docker logs rte` で確認できます。AnsibleForms では、 **ヘルプ → バージョン情報** で実行中のバージョンを確認でき、 **可観測性 → 概要 → ステータス** でデータベース、スキーマ、AnsibleForms が依存するその他のシステムの状態を確認できます。
 
 ---
 
 ## ロールバック
 
-以前に実行していたリリース（アップグレード前に **ヘルプ → バージョン情報** に表示されていたバージョン）に戻すには、 `7` の代わりにその正確なタグを AnsibleForms のイメージ、ランナーのイメージ、ジョブのイメージ（ `RTE_IMAGE` ）に指定して、ステップ 2 をもう一度実行します。そのリリースがアップグレード済みのデータベースで起動しない場合は、 **設定 → バックアップ** で取ったバックアップを復元します。
+**7.11.0 以降** に戻る場合は、古いタグだけで済みます。AnsibleForms のイメージ、ランナーのイメージ、ジョブのイメージ（ `RTE_IMAGE` ）に、 `7` の代わりに以前実行していたバージョン（ **ヘルプ → バージョン情報** に表示されていたもの）を指定して、ステップ 2 をもう一度実行します。
+
+**それより古いリリース** に戻る場合は、アップグレード前に作成されたバックアップも必要です（ [古いリリースに戻す](index.html#going-back-to-an-older-release) を参照）。
+
+1. ステップ 2 と同じように、両方のコンテナーを停止して削除します
+2. データベースを空にしてバックアップを読み込みます。 `<folder>` はバックアップのフォルダーで、AnsibleForms のデータベースユーザーを使います。
+
+   ```bash
+   cd /srv/apps/ansibleforms/persistent
+   mysql -h <host> -u <user> -p -e 'DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms'
+   mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
+   ```
+
+3. バックアップの構成とフォームを戻し、7.11.0 で追加されたフォルダーを削除します。
+
+   ```bash
+   sudo cp backups/<folder>/config.yaml config.yaml
+   sudo cp -r backups/<folder>/forms/. forms/
+   sudo rm -rf roles categories constants
+   ```
+
+4. 古いバージョンのタグでコンテナーを起動します
+
+ランナーのイメージには 7.8.0 より前のリリースがありません。それより古いバージョンでは、同じバージョンの `ansibleforms-rte-full` から [Node ランナー](../rte/run.html) を起動します。6.5 にはランナーがなく、root で動作します。 `ssh` フォルダーを `/root/.ssh` にマウントしてアプリだけを起動し、6.5 は 7 のシードを拒否するため、アプリの環境ファイルから `CONFIG_SEED_PATH` を取り除きます。7 で `ENCRYPTION_SECRET` を追加した場合は、それも取り除きます。

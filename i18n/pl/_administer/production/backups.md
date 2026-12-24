@@ -4,7 +4,7 @@ title: "Kopie zapasowe"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
+translated_from: dad95d5934b696a91605501194ed0f2ce1333ad7
 ---
 
 # Kopie zapasowe
@@ -115,6 +115,8 @@ Przywracaj ze [strony **Kopie zapasowe**](../gui/administration.html#restore), z
 * odtwarza `ansibleforms.sql`, który zastępuje całą bazę danych; od wersji 7.3.0 kopia zapasowa starszego wydania jest potem ponownie aktualizowana, jak przy starcie nowego wydania, a łatka, która się nie powiedzie, jest zgłaszana
 * kopiuje z powrotem `config.yaml`, gdy kopia go zawiera, i zastępuje każdy zawarty folder jego kopią: pliki, których nie ma w kopii, są usuwane zamiast zachowywane, dowiązania i tryb folderu zostają, a nieudana kopia przywraca folder. Folder, którego kopia nie zawiera, jak w kopii sprzed wersji 7.11.0 zawierającej tylko formularze, zostaje bez zmian
 * **nie** przywraca `managed.env`, bo opisuje on hosta, z którego pochodzi kopia zapasowa. Przycisk **Przywróć środowisko** przywraca go na żądanie, zachowuje bieżący plik jako `.env.bak` i wymaga restartu.
+
+Aby wrócić do starszego wydania, przywróć kopię zapasową, gdy działa **tamto** wydanie, lub ręcznie, nigdy w nowszym, które od razu ponownie aktualizuje bazę danych: zobacz [Powrót do starszego wydania](../upgrading/index.html#going-back-to-an-older-release).
 
 Kopia zapasowa bez użytecznego zrzutu jest odrzucana; po przerwanym przywracaniu usuń przyczynę i przywróć ponownie.
 

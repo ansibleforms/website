@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "Aggiornamento"
 nav_order: 3
-translated_from: 0a7c499b0592b4a1ce9393c6b1ec8299907e595d
+translated_from: 818b572b53244295c3cf35136650eae86f5f003d
 ---
 
 # Docker
@@ -39,7 +39,7 @@ Prepara l'aggiornamento in modo da poter tornare indietro se qualcosa va storto:
 Fino alla 7.2.0 il runner Node leggeva il file di ambiente dell'app, con le impostazioni del database, e si aggiungeva come runner da `RTE_URL`. Quella è la modalità database, deprecata nella 7.3.0 e rimossa nella 8.0.0. Dalla 7.3.0 l'app contatta il runner e tiene aperto un WebSocket (`RTE_MODE=inbound`, vedi [Modalità](../rte/modes.html)), e il runner non contiene impostazioni del database. Una volta, prima del passo 2:
 
 1. Crea `/srv/apps/ansibleforms/rte.env` come fa l'[installazione](../installation/docker.html#prepare-the-folders), con `RTE_MODE=inbound`, lo stesso `RTE_TOKEN`, `RTE_FILES=local`, `PORT=8000`, `HTTPS=0`, `RTE_IMAGE` e `RTE_JOB_MOUNTS`. Niente `DB_*`, niente `ENCRYPTION_SECRET`, niente `RTE_URL`
-2. Dichiara il runner in quella modalità. O aggiungi il [config seed](../seed/) dell'installazione, `persistent/seed.yaml` con la credenziale AnsibleForms (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) e il runner `rte` (`rte_mode: inbound`), e aggiungi `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` al file di ambiente dell'app. Oppure, senza seed, apri il runner in **Connessioni → Runner**, imposta la sua **Modalità** su **In entrata**, e scegli una credenziale AnsibleForms che contenga `http://rte:8000` e il token
+2. Dichiara il runner in quella modalità. O aggiungi il [config seed](../seed/) dell'installazione, `persistent/seed.yaml` con la credenziale AnsibleForms (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) e il runner `rte` (`rte_mode: inbound`), e aggiungi `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` al file di ambiente dell'app. Oppure, senza seed, aggiungi `CONTROLLER_URL` (l'indirizzo dell'app) e `RTE_URL=http://rte:8000` a `rte.env` per il primo avvio del runner, e imposta `RTE_NAME` sul nome che ha in **Connessioni → Runner**: il runner accede con il suo token, e AnsibleForms lo sposta da sé alla nuova modalità (vedi [Modalità](../rte/modes.html#database-deprecated))
 
 Con il seed, anche il file di ambiente dell'app contiene `RTE_TOKEN`, lo stesso token, perché il seed lo legge da lì.
 
@@ -160,10 +160,33 @@ podman logs -f ansibleforms
 </div>
 </div>
 
-Il runner scrive un log tutto suo, che `docker logs rte` mostra. In AnsibleForms, **Aiuto → Informazioni** mostra la versione in esecuzione, e **Impostazioni → Stato** mostra lo stato di salute del database, dello schema e degli altri sistemi da cui dipende AnsibleForms.
+Il runner scrive un log tutto suo, che `docker logs rte` mostra. In AnsibleForms, **Aiuto → Informazioni** mostra la versione in esecuzione, e **Osservabilità → Panoramica → Stato** mostra lo stato di salute del database, dello schema e degli altri sistemi da cui dipende AnsibleForms.
 
 ---
 
 ## Tornare indietro
 
-Per tornare alla release che eseguivi prima, la versione che **Aiuto → Informazioni** mostrava prima dell'aggiornamento, esegui di nuovo il passo 2 con il suo tag esatto al posto di `7`, sull'immagine di AnsibleForms, su quella del runner e su quella dei job (`RTE_IMAGE`). Se quella release non si avvia sul database aggiornato, ripristina il backup che hai fatto in **Impostazioni → Backup**.
+Tornare alla **7.11.0 o a una più recente** richiede solo il vecchio tag: esegui di nuovo il passo 2 con la versione che eseguivi prima, quella che **Aiuto → Informazioni** mostrava, al posto di `7`, sull'immagine di AnsibleForms, su quella del runner e su quella dei job (`RTE_IMAGE`).
+
+Una **release più vecchia** ha bisogno anche del backup fatto prima dell'aggiornamento (vedi [Tornare a una release più vecchia](index.html#going-back-to-an-older-release)):
+
+1. Ferma e rimuovi entrambi i container, come fa il passo 2
+2. Svuota il database e carica il backup, dove `<folder>` è la cartella del backup, con l'utente del database di AnsibleForms:
+
+   ```bash
+   cd /srv/apps/ansibleforms/persistent
+   mysql -h <host> -u <user> -p -e 'DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms'
+   mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
+   ```
+
+3. Rimetti la sua configurazione e i suoi moduli, e rimuovi le cartelle aggiunte dalla 7.11.0:
+
+   ```bash
+   sudo cp backups/<folder>/config.yaml config.yaml
+   sudo cp -r backups/<folder>/forms/. forms/
+   sudo rm -rf roles categories constants
+   ```
+
+4. Avvia i container con il tag della vecchia versione
+
+L'immagine del runner non ha release precedenti alla 7.8.0: per una più vecchia, avvia il [runner Node](../rte/run.html) da `ansibleforms-rte-full` con la stessa versione. La 6.5 non ha un runner e gira come root: avvia solo l'app, con la cartella `ssh` montata su `/root/.ssh`, e togli `CONFIG_SEED_PATH` dal suo file di ambiente, perché la 6.5 rifiuta il seed della 7. Togli anche `ENCRYPTION_SECRET` se l'hai aggiunto con la 7.

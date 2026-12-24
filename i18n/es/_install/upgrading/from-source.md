@@ -3,7 +3,7 @@ layout: default
 title: "Desde el código fuente"
 parent: "Actualizar"
 nav_order: 5
-translated_from: a2ea48edf9ceb5131593e6f567bb4808038a957f
+translated_from: 2d32c448ef7cb37eb010342e1fe6c1b4a2d523dc
 ---
 
 # Desde el código fuente
@@ -28,7 +28,36 @@ Prepara la actualización para poder volver atrás si algo sale mal:
 * **Haz una copia de seguridad** en **Configuración → Copias de seguridad**. La nueva release actualiza el esquema de la base de datos en su primer arranque.
 * **Lee el [registro de cambios](../changelog)** de las releases entre tu versión y la nueva.
 * **¿Pasas a una nueva versión mayor?** Sigue primero [Actualizar a la v7](../upgrade-7.html).
-* **Comprueba la versión de Node.js** que requiere la nueva release, en el registro de cambios.
+* **Comprueba la versión de Node.js** con la que se compila la nueva release: `git show <version>:.nvmrc` la muestra, después del `git fetch` del paso 1.
+* **Instala el cliente de MariaDB** (`mariadb-client`, o `mariadb` en RHEL) si falta: las copias de seguridad lo necesitan, y AnsibleForms no actualiza la base de datos antes de haber hecho una.
+* **¿Vienes de la 6.5?** Los playbooks se ejecutan en un runner propio: consulta también [De la 6.5 a la 7](#from-65-to-7).
+
+---
+
+## De la 6.5 a la 7
+
+La 6.5 ejecutaba los playbooks dentro de la aplicación; la 7 los ejecuta en un runner, un segundo proceso. Una vez, además de los pasos de abajo:
+
+1. Antes de detener la 6.5, instala el cliente de MariaDB y `sshpass`, haz la copia de seguridad y guarda una copia de toda la carpeta `persistent`. La copia de seguridad deja fuera los playbooks, los certificados y `persistent/.env`:
+
+   ```bash
+   sudo apt-get install -y mariadb-client sshpass
+   cp -a /srv/apps/ansibleforms/server/persistent ~/persistent-6.5
+   ```
+
+2. Pasa a la versión de Node.js de la nueva release, detén la aplicación con `pm2 stop ansibleforms`, y haz los pasos 1 y 2 de abajo
+3. Antes del primer arranque, añade `RTE_TOKEN` y `CONFIG_SEED_PATH` a `persistent/.env`, y crea la semilla de configuración `persistent/seed.yaml`, ambos como muestra la [instalación](../installation/from-source.html#run)
+4. En lugar del paso 3 de abajo, arranca la aplicación y después, por primera vez, el runner:
+
+   ```bash
+   cd /srv/apps/ansibleforms/server
+   pm2 restart ansibleforms
+   AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0.0.1 \
+     NODE_ENV=production pm2 start index.js --name ansibleforms-rte
+   pm2 save
+   ```
+
+Un admin que todavía tenga la contraseña predeterminada elige una nueva en el siguiente inicio de sesión. `ADMIN_PASSWORD` no cambia un admin que ya existe.
 
 ---
 
@@ -95,10 +124,40 @@ Sigue el log de la aplicación mientras arranca:
 pm2 logs ansibleforms
 ```
 
-En AnsibleForms, **Ayuda → Acerca de** muestra la versión que se está ejecutando, y **Configuración → Estado** muestra el estado de la base de datos, del esquema y de los demás sistemas de los que depende AnsibleForms.
+La versión por sí sola no dice que la base de datos esté actualizada. Esto responde `{"status":"ready"}` cuando lo está, con la dirección y el puerto de tu instalación:
+
+```bash
+curl -k https://localhost:8443/api/v2/ready
+```
+
+En AnsibleForms, **Ayuda → Acerca de** muestra la versión que se está ejecutando, y **Observabilidad → Vista general → Estado** muestra el estado de la base de datos, del esquema y de los demás sistemas de los que depende AnsibleForms.
 
 ---
 
 ## Volver atrás
 
-Para volver a la release que ejecutabas antes, la versión que mostraba **Ayuda → Acerca de** antes de la actualización, haz checkout de su etiqueta con `git checkout <version>`, y después vuelve a compilar y reinicia como en los pasos 2 y 3. Si esa release no arranca sobre la base de datos actualizada, restaura la copia de seguridad que hiciste en **Configuración → Copias de seguridad**.
+Volver a la **7.11.0 o más reciente** solo requiere el código antiguo: haz checkout de la versión que ejecutabas antes, la que mostraba **Ayuda → Acerca de**, con `git checkout <version>`, y después vuelve a compilar y reinicia como en los pasos 2 y 3.
+
+Una **release anterior** también necesita la copia de seguridad hecha antes de la actualización (consulta [Volver a una release anterior](index.html#going-back-to-an-older-release)):
+
+1. Detén ambos procesos con `pm2 stop ansibleforms ansibleforms-rte`, haz checkout de la versión antigua y vuelve a compilarla como en el paso 2
+2. Vacía la base de datos y carga la copia de seguridad, donde `<folder>` es la carpeta de la copia, con el usuario de base de datos de `persistent/.env`:
+
+   ```bash
+   cd /srv/apps/ansibleforms/server/persistent
+   mariadb -h <host> -u <user> -p -e 'DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms'
+   mariadb -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
+   ```
+
+   Si se rechaza un servidor MySQL con su propio certificado con `self-signed certificate in certificate chain`, añade `--ssl-verify-server-cert=OFF`
+3. Vuelve a poner su configuración y sus formularios, y elimina las carpetas que añadió la 7.11.0:
+
+   ```bash
+   cp backups/<folder>/config.yaml config.yaml
+   cp -r backups/<folder>/forms/. forms/
+   rm -rf roles categories constants
+   ```
+
+4. Vuelve a arrancar ambos procesos con `pm2 restart ansibleforms ansibleforms-rte`
+
+**Para volver a la 6.5**, que no tiene runner y rechaza la semilla de configuración de la 7, elimina también el runner antes de arrancar la aplicación: `pm2 delete ansibleforms-rte`, y después `pm2 save`. Quita `RTE_TOKEN` y `CONFIG_SEED_PATH` de `persistent/.env`, y también `ENCRYPTION_SECRET` si lo añadiste con la 7: las contraseñas de la copia de seguridad se cifraron sin él.

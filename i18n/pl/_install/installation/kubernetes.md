@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Instalacja"
 nav_order: 4
-translated_from: 30a68fd8824040bb62266828506cd84e4350ac89
+translated_from: cb245408070fcaead5f3f4f8c40e44c5b2a60698
 ---
 
 # Kubernetes
@@ -34,7 +34,7 @@ Zanim zaczniesz, potrzebujesz:
 
 ## 1. Pobranie wartości chartu
 
-Pobierz domyślne wartości chartu do własnego pliku, z repozytorium chartów lub z rejestru OCI:
+Pobierz domyślne wartości chartu do pliku, w którym będzie można je sprawdzać, z repozytorium chartów lub z rejestru OCI:
 
 <div class="af-tabs" data-tab-group="helmsource">
 <div class="af-tab-list" role="tablist">
@@ -46,7 +46,7 @@ Pobierz domyślne wartości chartu do własnego pliku, z repozytorium chartów l
 ```bash
 helm repo add ansibleforms https://ansibleforms.com/helm-charts/
 helm repo update
-helm show values ansibleforms/ansibleforms > my_values.yaml
+helm show values ansibleforms/ansibleforms > default_values.yaml
 ```
 
 </div>
@@ -55,11 +55,13 @@ helm show values ansibleforms/ansibleforms > my_values.yaml
 Nie trzeba dodawać repozytorium: chart jest pobierany z GitHub Container Registry.
 
 ```bash
-helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > my_values.yaml
+helm show values oci://ghcr.io/ansibleforms/charts/ansibleforms > default_values.yaml
 ```
 
 </div>
 </div>
+
+Następnie utwórz własny plik, `my_values.yaml`, zawierający **tylko wartości, które zmieniasz**, jak pokazują kolejne kroki. Wartości domyślne obejmują wersję każdego obrazu, więc pełna kopia sprawiłaby, że po [aktualizacji](../upgrading/kubernetes.html#your-values-file) nadal działałoby stare wydanie.
 
 ---
 
@@ -233,13 +235,13 @@ W przypadku rejestru OCI użyj `oci://ghcr.io/ansibleforms/charts/ansibleforms` 
 
 ## 6. Sprawdzenie instalacji
 
-Chart zawiera test, który sprawdza zarówno serwer webowy, jak i połączenie z bazą danych:
+Chart zawiera test, który sprawdza, czy odpowiadają strona internetowa i port MySQL:
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-Test kończy się wynikiem `OK`, gdy AnsibleForms odpowiada, a jego baza danych przyjmuje połączenia.
+Test kończy się wynikiem `OK`, gdy oba odpowiadają. Nie próbuje się zalogować ani uruchomić zadania, sprawdza tylko własny MySQL chartu i kończy się niepowodzeniem, gdy ustawiono `BASE_URL`, mimo że AnsibleForms działa.
 
 ---
 

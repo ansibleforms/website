@@ -538,7 +538,7 @@ A runner in a socket mode talks to the controller over one WebSocket: outbound i
 * **Managed by the config seed in database mode** : set `rte_mode` on the runner in the seed, with its credential (for inbound, its address), then restart the runner
 * **Inbound without `RTE_URL`** : set `RTE_URL` to the address the controller reaches the runner on, or leave `CONTROLLER_URL` out and declare the runner in the seed or under **Connections > Runners**
 * **A certificate that is not the one pinned** : an inbound runner over HTTPS sends its certificate when it registers, and the controller dials it only with that one. After a new certificate, the runner sends it again when it registers; when the credential's CA bundle was set by hand, the controller keeps it and logs `Runner '<name>': its ca_bundle was set by hand: the certificate its runner sent (fingerprint <fingerprint>) is not stored. Empty the ca_bundle to have the runner's certificate pinned again`
-* **The [DEPRECATED] warning** : the Node runner runs in database mode; set `RTE_MODE` on it, remove `DB_*` from its environment, and set its runner to that mode (see [Modes](rte/modes.html)), or replace it with the [AnsibleForms runner](rte/runner/)
+* **The [DEPRECATED] warning** : the Node runner runs in database mode; set `RTE_MODE` on it and remove `DB_*` from its environment. Its runner moves to that mode when it signs in (see [Modes](rte/modes.html#database-deprecated)). Or replace it with the [AnsibleForms runner](rte/runner/)
 
 ---
 
