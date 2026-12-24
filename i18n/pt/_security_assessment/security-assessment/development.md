@@ -69,7 +69,7 @@ Uma versão é construída e publicada apenas pelo GitHub Actions, nunca a parti
 
 * Uma versão é criada a partir de `main`, com um registo de alterações construído a partir dos seus pull requests.
 * As imagens são construídas pelo [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) e enviadas para o GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, com [as imagens do ambiente de execução](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) ao lado. O workflow e os seus registos são públicos, pelo que qualquer pessoa pode ver o que entrou numa imagem.
-* As imagens da versão mais recente são compiladas de novo todas as semanas, a partir do mesmo código e da mesma imagem base, para incluir as correções de segurança do Debian.
+* As imagens da versão mais recente são compiladas de novo todos os dias, a partir do mesmo código e da mesma imagem base, para incluir as correções de segurança do Debian.
 * As imagens da aplicação e do ambiente de execução correm como o utilizador sem privilégios `node` (uid 1000), nunca como root.
 
 ---

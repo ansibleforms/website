@@ -82,5 +82,5 @@ Skąd pochodzą obrazy i jak je sprawdzić:
 | Czy kontenery działają jako root? | Nie: jako nieuprzywilejowany użytkownik `node`. |
 | Czy obrazy są podpisane? | Jeszcze nie. Pobieraj je przez digest (`@sha256:...`), aby mieć pewność, że uruchamiasz przejrzany obraz. |
 | Czy jest SBOM? | Z obrazami nie jest jeszcze publikowany. Skaner taki jak Trivy lub Syft zbuduje go z obrazu. |
-| Czy obrazy są skanowane pod kątem podatności? | Nie w potoku wydań. Ich obrazy bazowe są przypięte przez digest i aktualizowane przez Dependabot, a najnowsze wydanie jest co tydzień budowane od nowa z poprawkami bezpieczeństwa Debiana; skanuj obrazy we własnym rejestrze, aby stosować własną politykę. |
+| Czy obrazy są skanowane pod kątem podatności? | Nie w potoku wydań. Ich obrazy bazowe są przypięte przez digest i aktualizowane przez Dependabot, a najnowsze wydanie jest codziennie budowane od nowa z poprawkami bezpieczeństwa Debiana; skanuj obrazy we własnym rejestrze, aby stosować własną politykę. |
 | Na jakiej licencji jest udostępniany? | GPL-3.0, open source, bez gwarancji. |

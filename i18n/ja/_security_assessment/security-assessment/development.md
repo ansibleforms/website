@@ -69,7 +69,7 @@ AnsibleForms はオープンソースなので、このページの内容はす�
 
 * リリースは `main` から作成され、変更履歴はそのプルリクエストから生成されます。
 * イメージは [Publish ワークフロー](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) でビルドされ、GitHub Container Registry の `ghcr.io/ansibleforms/ansibleforms` に、[実行環境のイメージ](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) とともにプッシュされます。ワークフローとそのログは公開されているため、誰でもイメージに何が含まれたかを確認できます。
-* 最新リリースのイメージは、Debian のセキュリティ修正を取り込むため、同じコードとベースイメージから毎週ビルドし直されます。
+* 最新リリースのイメージは、Debian のセキュリティ修正を取り込むため、同じコードとベースイメージから毎日ビルドし直されます。
 * アプリケーションと実行環境のイメージは、root ではなく、特権を持たない `node` ユーザー (uid 1000) として実行されます。
 
 ---

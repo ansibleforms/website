@@ -69,7 +69,7 @@ Wydanie jest budowane i publikowane wyłącznie przez GitHub Actions, nigdy z ma
 
 * Wydanie powstaje z `main`, z dziennikiem zmian zbudowanym z jego pull requestów.
 * Obrazy są budowane przez [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) i wypychane do GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, wraz z [obrazami środowiska wykonawczego](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Workflow i jego logi są publiczne, więc każdy może zobaczyć, co trafiło do obrazu.
-* Obrazy najnowszego wydania są co tydzień budowane od nowa, z tego samego kodu i obrazu bazowego, aby uwzględnić poprawki bezpieczeństwa Debiana.
+* Obrazy najnowszego wydania są codziennie budowane od nowa, z tego samego kodu i obrazu bazowego, aby uwzględnić poprawki bezpieczeństwa Debiana.
 * Obrazy aplikacji i środowiska wykonawczego działają jako nieuprzywilejowany użytkownik `node` (uid 1000), nigdy jako root.
 
 ---

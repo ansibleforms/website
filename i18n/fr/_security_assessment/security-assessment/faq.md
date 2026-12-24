@@ -82,5 +82,5 @@ D'où viennent les images, et comment les vérifier :
 | Les conteneurs s'exécutent-ils en root ? | Non : avec l'utilisateur non privilégié `node`. |
 | Les images sont-elles signées ? | Pas encore. Récupérez-les par digest (`@sha256:...`) pour être sûr d'exécuter l'image que vous avez examinée. |
 | Y a-t-il un SBOM ? | Aucun n'est encore publié avec les images. Un scanner comme Trivy ou Syft en construit un à partir de l'image. |
-| Les images sont-elles analysées à la recherche de vulnérabilités ? | Pas dans le pipeline de release. Leurs images de base sont épinglées par digest et maintenues à jour par Dependabot, et la dernière version est reconstruite chaque semaine avec les correctifs de sécurité de Debian ; analysez les images dans votre propre registre pour appliquer votre propre politique. |
+| Les images sont-elles analysées à la recherche de vulnérabilités ? | Pas dans le pipeline de release. Leurs images de base sont épinglées par digest et maintenues à jour par Dependabot, et la dernière version est reconstruite chaque jour avec les correctifs de sécurité de Debian ; analysez les images dans votre propre registre pour appliquer votre propre politique. |
 | Sous quelle licence est-il distribué ? | GPL-3.0, open source, sans garantie. |

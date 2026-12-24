@@ -69,7 +69,7 @@ Una release viene costruita e pubblicata solo da GitHub Actions, mai dal compute
 
 * Una release viene creata da `main`, con un changelog costruito dalle sue pull request.
 * Le immagini vengono costruite dal [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) e inviate al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, con accanto [le immagini dell'ambiente di esecuzione](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Il workflow e i suoi log sono pubblici, così chiunque può vedere cosa è entrato in un'immagine.
-* Le immagini dell'ultima release vengono ricostruite ogni settimana, dallo stesso codice e dalla stessa immagine base, per includere le correzioni di sicurezza di Debian.
+* Le immagini dell'ultima release vengono ricostruite ogni giorno, dallo stesso codice e dalla stessa immagine base, per includere le correzioni di sicurezza di Debian.
 * Le immagini dell'applicazione e dell'ambiente di esecuzione girano con l'utente non privilegiato `node` (uid 1000), mai come root.
 
 ---
