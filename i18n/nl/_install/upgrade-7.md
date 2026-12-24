@@ -3,7 +3,7 @@ layout: default
 title: "Upgraden naar v7"
 parent: "Upgraden"
 nav_order: 1
-translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
+translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
 ---
 
 # Upgraden naar v7
