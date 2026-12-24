@@ -3,7 +3,7 @@ layout: default
 title: "Einen Job verfolgen"
 parent: "Jobs"
 nav_order: 3
-translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
+translated_from: b864657b77cc2094e7694b747a6db15019901799
 ---
 
 # Einen Job verfolgen
@@ -45,7 +45,6 @@ Die Werkzeugleiste der Ausgabe enthält:
 | **Artefakte anzeigen** | Zeigt die Artefakte des Jobs im selben Bereich (siehe unten) |
 | **Parameter anzeigen** | Ersetzt bei einem Jenkins-Job **Extra-Variablen anzeigen**: die Werte, mit denen er lief, seine Build-Parameter |
 | **Payload anzeigen** | Ersetzt bei einem Rundeck-Job **Extra-Variablen anzeigen**: die Payload, die ihm gesendet wurde |
-| **Hosts und Tasks** | Zeigt die Hosts und Tasks eines Playbooks über seiner Ausgabe (siehe [Hosts und Tasks](#hosts-and-tasks)) |
 | **Filter anwenden** | Blendet die Tasks aus, deren Name auf den Ausgabefilter passt; **Filter entfernen** zeigt sie wieder |
 | **Ausgabe kopieren** | Kopiert die Ausgabe als reinen Text, mit oder ohne angewendeten Filter |
 | **Ausgabe herunterladen** | Lädt die Ausgabe als `ansibleforms-job-<id>.txt` herunter |
@@ -86,7 +85,7 @@ Ab 7.3.0 bietet eine lange Ausgabe, auf der Seite des Jobs und unter einem Formu
 
 ## Task-Ergebnisse
 
-Ab 7.3.0 öffnet die Ergebniszeile eines Hosts in der Ausgabe eines Playbooks dieses Ergebnis in einem Dialog **Ergebnis der Aufgabe**, wie in AWX. Die Zeile, der Ergebnisinhalt danach (`=> { ... }`) und der vor einem fehlgeschlagenen Ergebnis ausgegebene Fehler werden beim Darüberfahren als ein Block hervorgehoben, und ein Klick öffnet den Dialog. Das funktioniert auf der Seite des Jobs und unter einem Formular nach **Senden**, für die Jobs, die [Hosts und Tasks](#hosts-and-tasks) haben, da das Ergebnis aus denselben Ereignissen stammt. Der Dialog hat folgende Tabs:
+Ab 7.3.0 öffnet die Ergebniszeile eines Hosts in der Ausgabe eines Playbooks dieses Ergebnis in einem Dialog **Ergebnis der Aufgabe**, wie in AWX. Die Zeile, der Ergebnisinhalt danach (`=> { ... }`) und der vor einem fehlgeschlagenen Ergebnis ausgegebene Fehler werden beim Darüberfahren als ein Block hervorgehoben, und ein Klick öffnet den Dialog. Das funktioniert auf der Seite des Jobs und unter einem Formular nach **Senden**, für die Jobs, die [aufgezeichnete Ereignisse](#recorded-events) haben, da das Ergebnis aus denselben Ereignissen stammt. Der Dialog hat folgende Tabs:
 
 | Tab | Was er zeigt |
 |---|---|
@@ -115,13 +114,8 @@ Ab 7.7.0 zeigt ein Ascender-Workflow-Job auch, was Ascender seinen Knoten hinzuf
 
 ---
 
-## Hosts und Tasks
+## Aufgezeichnete Ereignisse
 
-Seit 7.3.0 zeichnet ein Playbook-Job, der auf einem AnsibleForms-Runner ab 7.3.0 lief, neben seiner Textausgabe seine strukturierten Ereignisse auf: jedes Play, jeden Task und jedes Host-Ergebnis sowie das Recap. Ab 7.5.0 hat auch ein Job auf AWX, AAP oder Ascender sie. **Hosts und Tasks** in der Werkzeugleiste der Ausgabe zeigt sie in einem Bereich über der Ausgabe, auf der Seite des Jobs und unter einem Formular nach **Senden**. Es wird angeboten, sobald der Job Ereignisse hat, und der Bereich folgt dem Job, während er läuft:
-
-| Ansicht | Was sie zeigt |
-|---|---|
-| **Task** | Die Hosts, jeder mit seinen Zählern (ok, changed, failed, unreachable, skipped, rescued, ignored), dann die Tasks nach Play, jeder mit seinen Ergebnissen und seiner Zeit oder *nicht ausgeführt*. Ein Klick auf einen Host zeigt nur seine Ergebnisse, ein Klick auf einen Task öffnet Ergebnis und Meldung jedes Hosts |
-| **Zeitleiste** | Jeden Task als Balken, so lang wie sein langsamster Host gebraucht hat, mit seiner Zeit in Sekunden und der Gesamtzeit |
+Seit 7.3.0 zeichnet ein Playbook-Job, der auf einem AnsibleForms-Runner ab 7.3.0 lief, neben seiner Textausgabe seine strukturierten Ereignisse auf: jedes Play, jeden Task und jedes Host-Ergebnis sowie das Recap. Ab 7.5.0 hat auch ein Job auf AWX, AAP oder Ascender sie.
 
 Die Textausgabe bleibt, wie sie ist. Auf einem AnsibleForms-Runner schreibt dessen eigenes Callback-Plugin `af_events` die Ereignisse, bei den anderen werden sie aus den eigenen Ereignissen des Jobs gelesen, sodass das Playbook keine Änderung braucht.

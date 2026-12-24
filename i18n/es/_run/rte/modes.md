@@ -3,7 +3,7 @@ layout: default
 title: "Modos"
 parent: "Runner de AnsibleForms"
 nav_order: 1
-translated_from: 24cde7c97385d4cf06cf2cdb0410de7507f17909
+translated_from: 2c4651b85c2288d12177626880466aae60ad68f3
 ---
 
 # Cómo habla un runner con el controlador
@@ -92,7 +92,7 @@ En ambos modos de socket, el controlador envía al runner cada trabajo con todo 
 
 Con `transfer`, cada trabajo desempaqueta sus archivos en una carpeta privada propia, que se elimina cuando el trabajo termina: ningún trabajo ve lo que otro escribió, y ningún archivo de inventario o de extravars se queda desempaquetado en el disco del runner. Varios runners pueden compartir un `RTE_CACHE_PATH`; cada uno guarda sus trabajos en una carpeta propia, y la carpeta de un runner que se detuvo (terminado a la fuerza a mitad de un trabajo, o recreado con otro hostname) la eliminan los demás pasados 10 minutos. Una carpeta mayor que [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 por defecto, leído por el controlador, aplicado sin reiniciar) no se envía: el trabajo falla e indica que se monte la carpeta en el runner. La carpeta ssh nunca se envía. Un runner de Node guarda su propia clave privada y su `known_hosts` en `/home/node/.ssh`; un trabajo del runner de AnsibleForms obtiene su clave de una [credencial SSH](../credentials/types.html#an-ssh-credentials-private-key), o de una carpeta del runner con [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs).
 
-**Hosts y tareas.** Desde la 7.3.0, un runner en cualquier modo registra los eventos estructurados de un playbook junto a su salida de texto: cada play, tarea y resultado de host, y el resumen final, escritos por su plugin de callback `af_events`. La página del trabajo los muestra en **Hosts y tareas** (consulta [Seguir un trabajo](../jobs/following.html#hosts-and-tasks)).
+**Eventos registrados.** Desde la 7.3.0, un runner en cualquier modo registra los eventos estructurados de un playbook junto a su salida de texto: cada play, tarea y resultado de host, y el resumen final, escritos por su plugin de callback `af_events`. Un clic en un resultado de la salida lo abre a partir de ellos (consulta [Seguir un trabajo](../jobs/following.html#task-results)).
 
 ---
 

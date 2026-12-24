@@ -3,7 +3,7 @@ layout: default
 title: "Een job volgen"
 parent: "Jobs"
 nav_order: 3
-translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
+translated_from: b864657b77cc2094e7694b747a6db15019901799
 ---
 
 # Een job volgen
@@ -45,7 +45,6 @@ De werkbalk van de uitvoer heeft:
 | **Toon artifacts** | Toont de artifacts van de job in hetzelfde paneel (zie hieronder) |
 | **Parameters tonen** | Neemt bij een Jenkins-job de plaats in van **Toon extravars**: de waarden waarmee hij draaide, zijn buildparameters |
 | **Payload tonen** | Neemt bij een Rundeck-job de plaats in van **Toon extravars**: de payload die hem werd gestuurd |
-| **Hosts en taken** | Toont de hosts en taken van een playbook over de uitvoer (zie [Hosts en taken](#hosts-and-tasks)) |
 | **Filter toepassen** | Verbergt de taken waarvan de naam overeenkomt met het uitvoerfilter; **Filter verwijderen** toont ze weer |
 | **Uitvoer kopiëren** | Kopieert de uitvoer als platte tekst, met of zonder het filter |
 | **Uitvoer downloaden** | Downloadt de uitvoer als `ansibleforms-job-<id>.txt` |
@@ -86,7 +85,7 @@ Vanaf 7.3.0 heeft een lange uitvoer, op de pagina van de job en onder een formul
 
 ## Resultaten van taken
 
-Vanaf 7.3.0 opent een resultaatregel van een host in de uitvoer van een playbook dat resultaat in een dialoogvenster **Resultaat van de taak**, zoals AWX dat doet. De regel, de body van het resultaat erna (`=> { ... }`) en de fout die vóór een mislukt resultaat is afgedrukt, lichten bij hover op als één blok, en een klik opent het dialoogvenster. Het werkt op de pagina van de job en onder een formulier na **Verzenden**, voor de jobs die [Hosts en taken](#hosts-and-tasks) hebben, omdat het resultaat uit dezelfde events komt. Het dialoogvenster heeft deze tabbladen:
+Vanaf 7.3.0 opent een resultaatregel van een host in de uitvoer van een playbook dat resultaat in een dialoogvenster **Resultaat van de taak**, zoals AWX dat doet. De regel, de body van het resultaat erna (`=> { ... }`) en de fout die vóór een mislukt resultaat is afgedrukt, lichten bij hover op als één blok, en een klik opent het dialoogvenster. Het werkt op de pagina van de job en onder een formulier na **Verzenden**, voor de jobs die [vastgelegde events](#recorded-events) hebben, omdat het resultaat uit dezelfde events komt. Het dialoogvenster heeft deze tabbladen:
 
 | Tabblad | Wat het toont |
 |---|---|
@@ -115,13 +114,8 @@ Vanaf 7.7.0 toont een Ascender-workflowjob ook wat Ascender aan zijn knooppunten
 
 ---
 
-## Hosts en taken
+## Vastgelegde events
 
-Sinds 7.3.0 legt een playbookjob die op een AnsibleForms-runner van 7.3.0 of later draaide, zijn gestructureerde events vast naast zijn tekstuitvoer: elke play, taak en elk hostresultaat, en de recap. Vanaf 7.5.0 heeft een job op AWX, AAP of Ascender ze ook. **Hosts en taken**, in de werkbalk van de uitvoer, toont ze in een paneel over de uitvoer, op de pagina van de job en onder een formulier na **Verzenden**. Het wordt aangeboden zodra de job events heeft, en het paneel volgt de job terwijl hij draait:
-
-| Weergave | Wat ze toont |
-|---|---|
-| **Taak** | De hosts, elk met zijn aantallen (ok, changed, failed, unreachable, skipped, rescued, ignored), daarna de taken per play, elk met haar resultaten en haar tijd, of *niet uitgevoerd*. Een klik op een host toont alleen zijn resultaten, een klik op een taak opent het resultaat en het bericht van elke host |
-| **Tijdlijn** | Elke taak als balk, zo lang als de traagste host erover deed, met de tijd in seconden en het totaal |
+Sinds 7.3.0 legt een playbookjob die op een AnsibleForms-runner van 7.3.0 of later draaide, zijn gestructureerde events vast naast zijn tekstuitvoer: elke play, taak en elk hostresultaat, en de recap. Vanaf 7.5.0 heeft een job op AWX, AAP of Ascender ze ook.
 
 De tekstuitvoer blijft zoals hij is. Op een AnsibleForms-runner worden de events geschreven door zijn eigen callback-plugin `af_events`, op de andere worden ze uit de eigen events van de job gelezen, dus het playbook hoeft niet te veranderen.

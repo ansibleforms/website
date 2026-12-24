@@ -3,7 +3,7 @@ layout: default
 title: "Śledzenie zadania"
 parent: "Zadania"
 nav_order: 3
-translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
+translated_from: b864657b77cc2094e7694b747a6db15019901799
 ---
 
 # Śledzenie zadania
@@ -45,7 +45,6 @@ Pasek narzędzi wyniku zawiera:
 | **Pokaż artefakty** | Pokazuje artefakty zadania w tym samym panelu (zobacz niżej) |
 | **Pokaż parametry** | Zastępuje **Pokaż extravars** dla zadania Jenkins: wartości, z którymi działało, czyli jego parametry builda |
 | **Pokaż payload** | Zastępuje **Pokaż extravars** dla zadania Rundeck: payload, który zostało mu wysłane |
-| **Hosty i zadania** | Pokazuje hosty i zadania playbooka nad jego wynikiem (zobacz [Hosty i zadania](#hosts-and-tasks)) |
 | **Zastosuj filtr** | Ukrywa zadania, których nazwa pasuje do filtra wyniku; **Usuń filtr** pokazuje je ponownie |
 | **Kopiuj wynik** | Kopiuje wynik jako zwykły tekst, z zastosowanym filtrem lub bez |
 | **Pobierz wynik** | Pobiera wynik jako `ansibleforms-job-<id>.txt` |
@@ -86,7 +85,7 @@ Od wersji 7.3.0 długi wynik, na stronie zadania i pod formularzem po **Wyślij*
 
 ## Wyniki zadań
 
-Od wersji 7.3.0 wiersz wyniku hosta w wyniku playbooka otwiera ten wynik w oknie dialogowym **Wynik zadania**, tak jak w AWX. Wiersz, treść wyniku po nim (`=> { ... }`) i błąd wypisany przed nieudanym wynikiem są podświetlane jako jeden blok po najechaniu, a kliknięcie otwiera okno dialogowe. Działa to na stronie zadania i pod formularzem po **Wyślij**, dla zadań, które mają [Hosty i zadania](#hosts-and-tasks), ponieważ wynik pochodzi z tych samych zdarzeń. Okno dialogowe ma następujące karty:
+Od wersji 7.3.0 wiersz wyniku hosta w wyniku playbooka otwiera ten wynik w oknie dialogowym **Wynik zadania**, tak jak w AWX. Wiersz, treść wyniku po nim (`=> { ... }`) i błąd wypisany przed nieudanym wynikiem są podświetlane jako jeden blok po najechaniu, a kliknięcie otwiera okno dialogowe. Działa to na stronie zadania i pod formularzem po **Wyślij**, dla zadań, które mają [zapisane zdarzenia](#recorded-events), ponieważ wynik pochodzi z tych samych zdarzeń. Okno dialogowe ma następujące karty:
 
 | Karta | Co pokazuje |
 |---|---|
@@ -115,13 +114,8 @@ Od wersji 7.7.0 zadanie workflow Ascender pokazuje też to, co Ascender dodaje d
 
 ---
 
-## Hosty i zadania
+## Zapisane zdarzenia
 
-Od wersji 7.3.0 zadanie playbooka, które działało na runnerze AnsibleForms w wersji 7.3.0 lub nowszej, zapisuje swoje zdarzenia strukturalne obok wyniku tekstowego: każdy play, zadanie i wynik hosta oraz podsumowanie. Od wersji 7.5.0 ma je też zadanie na AWX, AAP lub Ascender. **Hosty i zadania** na pasku narzędzi wyniku pokazuje je w panelu nad wynikiem, na stronie zadania i pod formularzem po **Wyślij**. Przycisk jest dostępny, gdy zadanie ma zdarzenia, a panel śledzi zadanie, gdy ono działa:
-
-| Widok | Co pokazuje |
-|---|---|
-| **Zadanie** | Hosty, każdy ze swoimi licznikami (ok, changed, failed, unreachable, skipped, rescued, ignored), potem zadania według playów, każde z wynikami i czasem albo *nie uruchomiono*. Kliknięcie hosta pokazuje tylko jego wyniki, a kliknięcie zadania otwiera wynik i komunikat każdego hosta |
-| **Oś czasu** | Każde zadanie jako pasek o długości odpowiadającej najwolniejszemu hostowi, z czasem w sekundach i sumą |
+Od wersji 7.3.0 zadanie playbooka, które działało na runnerze AnsibleForms w wersji 7.3.0 lub nowszej, zapisuje swoje zdarzenia strukturalne obok wyniku tekstowego: każdy play, zadanie i wynik hosta oraz podsumowanie. Od wersji 7.5.0 ma je też zadanie na AWX, AAP lub Ascender.
 
 Wynik tekstowy pozostaje bez zmian. Na runnerze AnsibleForms zdarzenia zapisuje jego własna wtyczka callback `af_events`, na pozostałych są odczytywane z własnych zdarzeń zadania, więc playbook nie wymaga żadnych zmian.

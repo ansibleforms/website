@@ -44,7 +44,6 @@ The output toolbar has:
 | **Show artifacts** | Shows the job's artifacts in the same panel (see below) |
 | **Show parameters** | Takes the place of **Show extravars** for a Jenkins job: the values it ran with, its build parameters |
 | **Show payload** | Takes the place of **Show extravars** for a Rundeck job: the payload it was sent |
-| **Hosts and tasks** | Shows a playbook's hosts and tasks over its output (see [Hosts and tasks](#hosts-and-tasks)) |
 | **Apply filter** | Hides the tasks whose name matches the output filter; **Remove filter** shows them again |
 | **Copy output** | Copies the output as plain text, with the filter applied or not |
 | **Download output** | Downloads the output as `ansibleforms-job-<id>.txt` |
@@ -85,7 +84,7 @@ From 7.3.0 a long output, on the job's page and under a form after **Submit**, h
 
 ## Task results
 
-From 7.3.0 a host's result line in a playbook's output opens that result in a **Task result** dialog, as AWX does. The line, the result body after it (`=> { ... }`) and the error printed before a failed result highlight as one block on hover, and a click opens the dialog. It works on the job's page and under a form after **Submit**, for the jobs that have [Hosts and tasks](#hosts-and-tasks), as the result comes from the same events. The dialog has these tabs:
+From 7.3.0 a host's result line in a playbook's output opens that result in a **Task result** dialog, as AWX does. The line, the result body after it (`=> { ... }`) and the error printed before a failed result highlight as one block on hover, and a click opens the dialog. It works on the job's page and under a form after **Submit**, for the jobs that have [recorded events](#recorded-events), as the result comes from the same events. The dialog has these tabs:
 
 | Tab | What it shows |
 |---|---|
@@ -114,13 +113,8 @@ From 7.7.0 an Ascender workflow job also shows what Ascender adds to its nodes (
 
 ---
 
-## Hosts and tasks
+## Recorded events
 
-Since 7.3.0, a playbook job that ran on an AnsibleForms runner of 7.3.0 or later records its structured events next to its text output: each play, task and host result, and the recap. From 7.5.0 a job on AWX, AAP or Ascender has them too. **Hosts and tasks**, in the output toolbar, shows them in a panel over the output, on the job's page and under a form after **Submit**. It is offered once the job has events, and the panel follows the job while it runs:
-
-| View | What it shows |
-|---|---|
-| **Task** | The hosts, each with its counts (ok, changed, failed, unreachable, skipped, rescued, ignored), then the tasks by play, each with its results and its time, or *not run*. A click on a host shows its results only, a click on a task opens each host's result and message |
-| **Timeline** | Each task as a bar, as long as its slowest host took, with its time in seconds and the total |
+Since 7.3.0, a playbook job that ran on an AnsibleForms runner of 7.3.0 or later records its structured events next to its text output: each play, task and host result, and the recap. From 7.5.0 a job on AWX, AAP or Ascender has them too.
 
 The text output stays as it is. On an AnsibleForms runner the events are written by its own `af_events` callback plugin, on the others they are read from the job's own events, so the playbook needs no change.

@@ -3,7 +3,7 @@ layout: default
 title: "Seguire un job"
 parent: "Job"
 nav_order: 3
-translated_from: cdf23c719811e199019a670ce0458da3f18ab80a
+translated_from: b864657b77cc2094e7694b747a6db15019901799
 ---
 
 # Seguire un job
@@ -45,7 +45,6 @@ La barra degli strumenti dell'output contiene:
 | **Mostra artefatti** | Mostra gli artefatti del job nello stesso pannello (vedi sotto) |
 | **Mostra i parametri** | Prende il posto di **Mostra variabili extra** per un job Jenkins: i valori con cui è girato, i suoi parametri di build |
 | **Mostra payload** | Prende il posto di **Mostra variabili extra** per un job Rundeck: il payload che gli è stato inviato |
-| **Host e task** | Mostra gli host e i task di un playbook sopra il suo output (vedi [Host e task](#hosts-and-tasks)) |
 | **Applica filtro** | Nasconde i task il cui nome corrisponde al filtro dell'output; **Rimuovi filtro** li mostra di nuovo |
 | **Copia l'output** | Copia l'output come testo semplice, con o senza il filtro applicato |
 | **Scarica l'output** | Scarica l'output come `ansibleforms-job-<id>.txt` |
@@ -86,7 +85,7 @@ Dalla 7.3.0 un output lungo, nella pagina del job e sotto un modulo dopo **Invia
 
 ## Risultati dei task
 
-Dalla 7.3.0 la riga del risultato di un host nell'output di un playbook apre quel risultato in una finestra di dialogo **Risultato del task**, come fa AWX. La riga, il corpo del risultato che la segue (`=> { ... }`) e l'errore stampato prima di un risultato fallito si evidenziano come un unico blocco al passaggio del mouse, e un clic apre la finestra di dialogo. Funziona nella pagina del job e sotto un modulo dopo **Invia**, per i job che hanno [Host e task](#hosts-and-tasks), perché il risultato viene dagli stessi eventi. La finestra di dialogo ha queste schede:
+Dalla 7.3.0 la riga del risultato di un host nell'output di un playbook apre quel risultato in una finestra di dialogo **Risultato del task**, come fa AWX. La riga, il corpo del risultato che la segue (`=> { ... }`) e l'errore stampato prima di un risultato fallito si evidenziano come un unico blocco al passaggio del mouse, e un clic apre la finestra di dialogo. Funziona nella pagina del job e sotto un modulo dopo **Invia**, per i job che hanno [eventi registrati](#recorded-events), perché il risultato viene dagli stessi eventi. La finestra di dialogo ha queste schede:
 
 | Scheda | Cosa mostra |
 |---|---|
@@ -115,13 +114,8 @@ Dalla 7.7.0 un job di workflow Ascender mostra anche ciò che Ascender aggiunge 
 
 ---
 
-## Host e task
+## Eventi registrati
 
-Dalla 7.3.0, un job di playbook girato su un runner AnsibleForms 7.3.0 o successivo registra i suoi eventi strutturati accanto all'output testuale: ogni play, task e risultato per host, e il riepilogo finale. Dalla 7.5.0 li ha anche un job su AWX, AAP o Ascender. **Host e task**, nella barra degli strumenti dell'output, li mostra in un pannello sopra l'output, nella pagina del job e sotto un modulo dopo **Invia**. Viene proposto quando il job ha degli eventi, e il pannello segue il job mentre gira:
-
-| Vista | Cosa mostra |
-|---|---|
-| **Task** | Gli host, ognuno con i suoi conteggi (ok, changed, failed, unreachable, skipped, rescued, ignored), poi i task per play, ognuno con i suoi risultati e il suo tempo, o *non eseguito*. Un clic su un host mostra solo i suoi risultati, un clic su un task apre il risultato e il messaggio di ogni host |
-| **Cronologia** | Ogni task come una barra, lunga quanto il tempo impiegato dall'host più lento, con il suo tempo in secondi e il totale |
+Dalla 7.3.0, un job di playbook girato su un runner AnsibleForms 7.3.0 o successivo registra i suoi eventi strutturati accanto all'output testuale: ogni play, task e risultato per host, e il riepilogo finale. Dalla 7.5.0 li ha anche un job su AWX, AAP o Ascender.
 
 L'output testuale resta così com'è. Su un runner AnsibleForms gli eventi vengono scritti dal suo plugin di callback `af_events`, sugli altri vengono letti dagli eventi propri del job, quindi il playbook non richiede modifiche.

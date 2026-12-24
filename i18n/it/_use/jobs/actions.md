@@ -3,7 +3,7 @@ layout: default
 title: "Azioni sui job"
 parent: "Job"
 nav_order: 4
-translated_from: 4feede281d705b9efc75686065efa838cb7613f4
+translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
 ---
 
 # Azioni sui job
@@ -140,7 +140,7 @@ Il caret di **Rilancia job** offre allora **Su tutti gli host**, il rilancio com
 
 | Job | I suoi host falliti vengono da | La riesecuzione |
 |---|---|---|
-| Un playbook su un runner AnsibleForms | Il riepilogo dei suoi [eventi](following.html#hosts-and-tasks), altrimenti il `PLAY RECAP` del suo output | Un nuovo job, limitato a quegli host |
+| Un playbook su un runner AnsibleForms | Il riepilogo dei suoi [eventi](following.html#recorded-events), altrimenti il `PLAY RECAP` del suo output | Un nuovo job, limitato a quegli host |
 | Un job template su AWX, AAP o Ascender | I riepiloghi degli host del job su quel runner | Il rilancio sugli host falliti del prodotto stesso, sul runner su cui il job era girato |
 
 Un job eseguito su un solo host, o fallito su tutti gli host, mantiene il pulsante semplice: rieseguire i suoi host falliti sarebbe il rilancio completo. Un errore lasciato passare da `ignore_errors`, o gestito da un `rescue`, non conta. I job Jenkins, Semaphore e Rundeck, i job workflow e multistep, e i job dei nodi di un workflow non vengono rieseguiti sui loro host falliti.

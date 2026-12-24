@@ -3,7 +3,7 @@ layout: default
 title: "Ações sobre tarefas"
 parent: "Tarefas"
 nav_order: 4
-translated_from: 4feede281d705b9efc75686065efa838cb7613f4
+translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
 ---
 
 # Ações sobre tarefas
@@ -140,7 +140,7 @@ A seta de **Relançar tarefa** oferece então **Em todos os hosts**, o relançam
 
 | Tarefa | Os seus hosts com falha vêm de | A nova execução |
 |---|---|---|
-| Um playbook num runner AnsibleForms | O resumo dos seus [eventos](following.html#hosts-and-tasks), senão o `PLAY RECAP` da sua saída | Uma nova tarefa, limitada a esses hosts |
+| Um playbook num runner AnsibleForms | O resumo dos seus [eventos](following.html#recorded-events), senão o `PLAY RECAP` da sua saída | Uma nova tarefa, limitada a esses hosts |
 | Um modelo de job em AWX, AAP ou Ascender | Os resumos de hosts do job nesse runner | O relançamento do próprio produto nos hosts com falha, no runner onde a tarefa correu |
 
 Uma tarefa que correu num só host, ou que falhou em todos os hosts, mantém o botão simples: voltar a correr os seus hosts com falha seria o relançamento completo. Uma falha que `ignore_errors` deixou passar, ou que um `rescue` tratou, não conta. As tarefas Jenkins, Semaphore e Rundeck, as tarefas de workflow e multistep, e as tarefas dos nós de um workflow não voltam a correr nos seus hosts com falha.

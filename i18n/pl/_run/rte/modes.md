@@ -3,7 +3,7 @@ layout: default
 title: "Tryby"
 parent: "Runner AnsibleForms"
 nav_order: 1
-translated_from: 24cde7c97385d4cf06cf2cdb0410de7507f17909
+translated_from: 2c4651b85c2288d12177626880466aae60ad68f3
 ---
 
 # Jak runner komunikuje się z kontrolerem
@@ -92,7 +92,7 @@ W obu trybach gniazda kontroler wysyła runnerowi każde zadanie ze wszystkim, c
 
 Przy `transfer` każde zadanie rozpakowuje swoje pliki we własnym prywatnym folderze, usuwanym po zakończeniu zadania: żadne zadanie nie widzi tego, co zapisało inne, i żaden plik inwentarza ani extravars nie zostaje rozpakowany na dysku runnera. Runnery mogą współdzielić jeden `RTE_CACHE_PATH`; każdy trzyma swoje zadania w osobnym folderze, a folder runnera, który się zatrzymał (zabity w trakcie zadania lub odtworzony z inną nazwą hosta), pozostałe usuwają po 10 minutach. Folder większy niż [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (domyślnie 512, odczytywane przez kontroler, stosowane bez restartu) nie jest wysyłany: zadanie kończy się błędem z informacją, by zamiast tego zamontować folder na runnerze. Folder ssh nigdy nie jest wysyłany. Runner Node trzyma własny klucz prywatny i `known_hosts` w `/home/node/.ssh`; zadanie runnera AnsibleForms dostaje klucz z [poświadczenia SSH](../credentials/types.html#an-ssh-credentials-private-key) albo z folderu runnera przez [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs).
 
-**Hosty i zadania.** Od wersji 7.3.0 runner w każdym trybie zapisuje strukturalne zdarzenia playbooka obok jego wyniku tekstowego: każdy play, task i wynik hosta oraz podsumowanie, zapisywane przez jego wtyczkę callback `af_events`. Strona zadania pokazuje je w **Hosty i zadania** (zobacz [Śledzenie zadania](../jobs/following.html#hosts-and-tasks)).
+**Zapisane zdarzenia.** Od wersji 7.3.0 runner w każdym trybie zapisuje strukturalne zdarzenia playbooka obok jego wyniku tekstowego: każdy play, task i wynik hosta oraz podsumowanie, zapisywane przez jego wtyczkę callback `af_events`. Kliknięcie wyniku w danych wyjściowych otwiera go na ich podstawie (zobacz [Śledzenie zadania](../jobs/following.html#task-results)).
 
 ---
 

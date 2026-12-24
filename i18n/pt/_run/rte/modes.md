@@ -3,7 +3,7 @@ layout: default
 title: "Modos"
 parent: "Runner AnsibleForms"
 nav_order: 1
-translated_from: 24cde7c97385d4cf06cf2cdb0410de7507f17909
+translated_from: 2c4651b85c2288d12177626880466aae60ad68f3
 ---
 
 # Como um runner fala com o controlador
@@ -92,7 +92,7 @@ Em ambos os modos socket, o controlador envia ao runner cada tarefa com tudo o q
 
 Com `transfer`, cada tarefa desempacota os seus ficheiros numa pasta privada própria, removida quando a tarefa termina: nenhuma tarefa vê o que outra escreveu, e nenhum ficheiro de inventário ou de extravars fica desempacotado no disco do runner. Vários runners podem partilhar um `RTE_CACHE_PATH`; cada um guarda as suas tarefas numa pasta própria, e a pasta de um runner que parou (morto a meio de uma tarefa, ou recriado com outro hostname) é removida pelos outros ao fim de 10 minutos. Uma pasta maior do que [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 por predefinição, lida pelo controlador, aplicada sem reiniciar) não é enviada: a tarefa falha e diz para montar antes a pasta no runner. A pasta ssh nunca é enviada. Um runner Node mantém a sua própria chave privada e o seu `known_hosts` em `/home/node/.ssh`; uma tarefa do runner AnsibleForms recebe a sua chave de uma [credencial SSH](../credentials/types.html#an-ssh-credentials-private-key), ou de uma pasta do runner com [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs).
 
-**Hosts e tarefas.** Desde a 7.3.0, um runner em qualquer modo regista os eventos estruturados de um playbook ao lado da sua saída de texto: cada play, task e resultado de host, e o resumo final, escritos pelo seu plugin de callback `af_events`. A página da tarefa mostra-os em **Hosts e tarefas** (consulte [Acompanhar uma tarefa](../jobs/following.html#hosts-and-tasks)).
+**Eventos registados.** Desde a 7.3.0, um runner em qualquer modo regista os eventos estruturados de um playbook ao lado da sua saída de texto: cada play, task e resultado de host, e o resumo final, escritos pelo seu plugin de callback `af_events`. Um clique num resultado da saída abre-o a partir deles (consulte [Acompanhar uma tarefa](../jobs/following.html#task-results)).
 
 ---
 

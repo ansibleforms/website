@@ -3,7 +3,7 @@ layout: default
 title: "Acciones de trabajo"
 parent: "Trabajos"
 nav_order: 4
-translated_from: 4feede281d705b9efc75686065efa838cb7613f4
+translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
 ---
 
 # Acciones de trabajo
@@ -140,7 +140,7 @@ El desplegable de **Relanzar trabajo** ofrece entonces **En todos los hosts**, e
 
 | Trabajo | De dónde salen sus hosts fallidos | La nueva ejecución |
 |---|---|---|
-| Un playbook en un runner de AnsibleForms | El resumen de sus [eventos](following.html#hosts-and-tasks), si no el `PLAY RECAP` de su salida | Un trabajo nuevo, limitado a esos hosts |
+| Un playbook en un runner de AnsibleForms | El resumen de sus [eventos](following.html#recorded-events), si no el `PLAY RECAP` de su salida | Un trabajo nuevo, limitado a esos hosts |
 | Una plantilla de trabajo en AWX, AAP o Ascender | Los resúmenes de hosts del trabajo en ese runner | El propio relanzamiento en hosts fallidos del producto, en el runner donde se ejecutó |
 
 Un trabajo que se ejecutó en un solo host, o que falló en todos sus hosts, conserva el botón simple: volver a ejecutar sus hosts fallidos sería el relanzamiento completo. Un fallo que `ignore_errors` dejó pasar, o que un `rescue` gestionó, no cuenta. Los trabajos de Jenkins, Semaphore y Rundeck, los trabajos de workflow y multistep, y los trabajos de nodo de un workflow no se vuelven a ejecutar en sus hosts fallidos.

@@ -3,7 +3,7 @@ layout: default
 title: "Accions sobre les tasques"
 parent: "Tasques"
 nav_order: 4
-translated_from: 4feede281d705b9efc75686065efa838cb7613f4
+translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
 ---
 
 # Accions sobre les tasques
@@ -140,7 +140,7 @@ El desplegable de **Rellança la tasca** ofereix llavors **En tots els hosts**, 
 
 | Tasca | D'on surten els seus hosts fallits | La nova execució |
 |---|---|---|
-| Un playbook en un runner d'AnsibleForms | El resum dels seus [esdeveniments](following.html#hosts-and-tasks), si no el `PLAY RECAP` de la seva sortida | Una tasca nova, limitada a aquests hosts |
+| Un playbook en un runner d'AnsibleForms | El resum dels seus [esdeveniments](following.html#recorded-events), si no el `PLAY RECAP` de la seva sortida | Una tasca nova, limitada a aquests hosts |
 | Una plantilla de tasca a AWX, AAP o Ascender | Els resums de hosts de la tasca en aquell runner | El rellançament en hosts fallits propi del producte, al runner on es va executar |
 
 Una tasca que s'ha executat en un sol host, o que ha fallat en tots els seus hosts, conserva el botó simple: tornar a executar els seus hosts fallits seria el rellançament complet. Un error que `ignore_errors` ha deixat passar, o que un `rescue` ha gestionat, no compta. Les tasques de Jenkins, Semaphore i Rundeck, les tasques de workflow i multistep, i les tasques de node d'un workflow no es tornen a executar en els seus hosts fallits.

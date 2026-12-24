@@ -3,7 +3,7 @@ layout: default
 title: "Modes"
 parent: "Runner AnsibleForms"
 nav_order: 1
-translated_from: 24cde7c97385d4cf06cf2cdb0410de7507f17909
+translated_from: 2c4651b85c2288d12177626880466aae60ad68f3
 ---
 
 # Comment un runner parle au contrôleur
@@ -92,7 +92,7 @@ Dans les deux modes socket, le contrôleur envoie au runner chaque job avec tout
 
 Avec `transfer`, chaque job décompresse ses fichiers dans un dossier privé qui lui est propre, supprimé à la fin du job : aucun job ne voit ce qu'un autre a écrit, et aucun fichier d'inventaire ou d'extravars ne reste décompressé sur le disque du runner. Des runners peuvent partager un même `RTE_CACHE_PATH` ; chacun garde ses jobs dans un dossier à lui, et le dossier d'un runner qui s'est arrêté (tué en plein job, ou recréé avec un autre nom d'hôte) est supprimé par les autres au bout de 10 minutes. Un dossier plus gros que [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 par défaut, lu par le contrôleur, appliqué sans redémarrage) n'est pas envoyé : le job échoue et indique de monter plutôt le dossier sur le runner. Le dossier ssh n'est jamais envoyé. Un runner Node garde sa propre clé privée et son `known_hosts` dans `/home/node/.ssh` ; un job du runner AnsibleForms reçoit sa clé d'un [identifiant SSH](../credentials/types.html#an-ssh-credentials-private-key), ou d'un dossier du runner avec [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs).
 
-**Hôtes et tâches.** Depuis la 7.3.0, un runner dans n'importe quel mode enregistre les événements structurés d'un playbook à côté de sa sortie texte : chaque play, tâche et résultat d'hôte, et le récapitulatif, écrits par son plugin de callback `af_events`. La page du job les affiche sous **Hôtes et tâches** (voir [Suivre un job](../jobs/following.html#hosts-and-tasks)).
+**Événements enregistrés.** Depuis la 7.3.0, un runner dans n'importe quel mode enregistre les événements structurés d'un playbook à côté de sa sortie texte : chaque play, tâche et résultat d'hôte, et le récapitulatif, écrits par son plugin de callback `af_events`. Un clic sur un résultat dans la sortie l'ouvre à partir de ceux-ci (voir [Suivre un job](../jobs/following.html#task-results)).
 
 ---
 
