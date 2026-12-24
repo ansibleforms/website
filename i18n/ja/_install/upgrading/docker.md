@@ -3,7 +3,7 @@ layout: default
 title: "Docker"
 parent: "アップグレード"
 nav_order: 3
-translated_from: 818b572b53244295c3cf35136650eae86f5f003d
+translated_from: 7f0a0de4961a6428e3351b49ead98a20b037a8d7
 ---
 
 # Docker

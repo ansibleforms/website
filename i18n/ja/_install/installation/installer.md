@@ -3,7 +3,7 @@ layout: default
 title: "インストーラー"
 parent: "インストール"
 nav_order: 1
-translated_from: 6eb06775551299af0cbcc6525a5aca02bd2857a7
+translated_from: c7c9f44d2ff4fc9e117e16139e52f6c9fe524919
 ---
 
 # インストーラー

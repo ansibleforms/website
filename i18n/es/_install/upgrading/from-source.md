@@ -3,7 +3,7 @@ layout: default
 title: "Desde el código fuente"
 parent: "Actualizar"
 nav_order: 5
-translated_from: 2d32c448ef7cb37eb010342e1fe6c1b4a2d523dc
+translated_from: 8472071e9dd92026454870d8159ef3c1039cdad0
 ---
 
 # Desde el código fuente

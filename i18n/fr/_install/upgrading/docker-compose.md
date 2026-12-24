@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Mise à niveau"
 nav_order: 2
-translated_from: 1f8219f611d157e4261a7bac0f5d32d9e0343df6
+translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
 ---
 
 # Docker Compose
