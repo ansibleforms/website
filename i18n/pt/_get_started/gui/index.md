@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 description: "Capturas de ecrã e visita à interface gráfica"
 permalink: /gui/
-translated_from: f744672085dae1eac380be177c659c1f6afc8a45
+translated_from: 7fb76e56e22bace594eac4d614d6a74a0bf94ba2
 ---
 
 # Visita à interface
