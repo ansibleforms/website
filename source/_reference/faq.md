@@ -173,7 +173,7 @@ Access current user info in the form (v4.0.2).
 The field `__user__` is automatically added to the form and can be referenced in expressions:
 
 ```yaml
-expression: $(__user__)
+expression: $(__user__)     # the whole object: only with runLocal: true
 expression: "'$(__user__.username)'"
 expression: $(__user__.groups)
 expression: $(__user__.roles)
@@ -827,7 +827,7 @@ For more information about ytt, see https://carvel.dev/ytt/.
 
 {: .important }  
 > This feature has not been extensively tested, and no feedback has been received since it was added as an enhancement.  
-> When using ytt, you must disable the designer: the designer converts the YAML files to intermediate JSON and drops the ytt syntax (which consists of YAML comments).
+> When the base configuration, or a repository's file of categories, constants or roles, is a ytt template, the Designer shows the forms, categories and constants read only. A form file with ytt syntax is not recognized: saving it in the Designer replaces the template with its result, so change it where it is kept.
 
 A `lib` directory must exist in the root directory; it is automatically included in the ytt call. Data can be provided globally by setting prefixed environment variables:  
 
@@ -1019,7 +1019,7 @@ A `list` field opens the referenced subform once per row:
   fields:
     - name: servers
       type: list
-      subform: Server   # opens Server subform in a drilldown editor per row
+      subform: Server   # opens Server subform in a dialog per row
 ```
 
 The `servers` extravar sent to Ansible is an array of objects: `[{hostname: "web1", ip: "10.0.0.1"}, ...]`
@@ -1032,7 +1032,7 @@ The `yaml` field has three modes:
 |---|---|---|
 | **Editor** | default | Shows a full YAML syntax-highlighted editor the user can type in directly |
 | **Readonly** | `readonly: true` | Renders the YAML value as formatted read-only text, no editing |
-| **Subform** | `subform: MySubform` | Hides the raw editor; opens the subform as a drilldown editor on click |
+| **Subform** | `subform: MySubform` | Hides the raw editor; opens the subform in a dialog on click |
 
 ```yaml
 fields:
@@ -1048,7 +1048,7 @@ fields:
   # subform mode
   - name: network_config
     type: yaml
-    subform: NetworkConfig   # opens NetworkConfig subform as a drilldown editor
+    subform: NetworkConfig   # opens NetworkConfig subform in a dialog
 ```
 
 **Upload and download: `list` and `yaml` fields:**

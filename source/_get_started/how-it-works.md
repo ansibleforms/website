@@ -22,7 +22,7 @@ The controller is a Node.js server that serves the web application and a REST AP
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms architecture</title>
-<desc id="afd-desc">The browser and an optional MCP client talk to the controller. The controller stores its data in MySQL and in the persistent folder, and connects to data sources, secret stores, git repositories, login providers, notification channels, syslog servers and an optional model provider. It hands each job to a runner: a playbook to one of one or more AnsibleForms runners over a WebSocket each, which run ansible-playbook in a container per job and send the output back, the container from the image of an execution environment, and a template or job to AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins. An optional AnsibleForms builder, handed its builds by the controller, builds the execution environments' images.</desc>
+<desc id="afd-desc">The browser and an optional MCP client talk to the controller. The controller stores its data in MySQL and in the persistent folder, and connects to data sources, secret stores, git repositories, login providers, notification channels, syslog servers, trace collectors and an optional model provider. It hands each job to a runner: a playbook to one of one or more AnsibleForms runners over a WebSocket each, which run ansible-playbook in a container per job and send the output back, the container from the image of an execution environment, and a template or job to AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins. An optional AnsibleForms builder, handed its builds by the controller, builds the execution environments' images.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -74,8 +74,8 @@ The controller is a Node.js server that serves the web application and a REST AP
 <text class="afd-t" x="655" y="217" text-anchor="middle">Notification channels</text>
 <text class="afd-s" x="655" y="232" text-anchor="middle">mail, Slack, Teams, webhooks</text>
 <rect class="afd-box" x="570" y="245" width="170" height="38" rx="10"/>
-<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog servers</text>
-<text class="afd-s" x="655" y="275" text-anchor="middle">the log, the audit trail</text>
+<text class="afd-t" x="655" y="260" text-anchor="middle">Syslog, trace collectors</text>
+<text class="afd-s" x="655" y="275" text-anchor="middle">log, audit trail, traces</text>
 <rect class="afd-box afd-opt" x="570" y="288" width="170" height="38" rx="10"/>
 <text class="afd-t" x="655" y="303" text-anchor="middle">Model provider</text>
 <text class="afd-s" x="655" y="318" text-anchor="middle">optional, chat assistant</text>
@@ -154,6 +154,7 @@ The components in the diagram each have a role of their own:
 | **Login providers** | Sign the users in: [LDAP, Entra ID and OIDC](authentication/), next to the local users |
 | **Notification channels** | Carry the [notifications](notifications/jobs.html) and the approval requests: [mail, Slack, Microsoft Teams, Telegram or a webhook](notification-channels.html) |
 | **Syslog servers** | Receive the log and the audit trail as they are written, see [Syslog](production/logs.html#syslog) |
+| **Trace collectors** | Optional, from 7.13.0: receive an OpenTelemetry trace of each job, see [Tracing](production/tracing.html) |
 | **MCP client, chat** | Optional, both off by default: the [MCP server](mcp/) and the [chat assistant](chat/), which needs a model provider |
 
 By default one container runs the controller, with the web app and the background work, next to one AnsibleForms runner. For several app nodes behind a load balancer and a worker that runs the background work, see [Scaling](production/scaling.html), and for more runners [Several runners](rte/several.html).
@@ -183,7 +184,7 @@ A launch goes through the same steps whether it comes from the browser or from t
 5. **Approve** : a form with an [`approval`](forms/approval.html) point waits until an approver accepts the job
 6. **Credentials** : for a playbook, the controller (never the runner) reads the form's credentials from the database or a [secret store](secret-stores/)
 7. **Run** : the job goes to its runner, the one the form names with `runner:` or the default of its type. For a playbook, the controller sends the job to its AnsibleForms runner over the runner's WebSocket, with its credentials sealed for it, and the runner runs `ansible-playbook` in a new container (see [How a job runs](run/)), and AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins runs a template or a job. A [workflow](workflows/) runs its nodes, each as a job of its own on its own runner
-8. **Follow** : the controller saves the output in the database as it arrives, sent by the runner over its socket for a playbook, or read from the other runners. The form page re-reads the job every two seconds, and the Jobs page follows it live as the controller announces each change
+8. **Follow** : the controller saves the output in the database as it arrives, sent by the runner over its socket for a playbook, or read from the other runners. From 7.12.0, with [`AWX_WEBSOCKET`](customization/features.html#env_AWX_WEBSOCKET) on (it is off by default), AWX, AAP and Ascender push each change over their websocket instead of being polled. The form page re-reads the job every two seconds, and the Jobs page follows it live as the controller announces each change
 9. **End** : the job gets its final status, and its [`notifications`](notifications/jobs.html) go out by mail and to its [notification channels](notification-channels.html) when the form asks for them
 
 ---
@@ -220,7 +221,7 @@ It is the MySQL database `AnsibleForms`, created at the first start unless `ALLO
 | **Schedules** | The [schedules](jobs/schedules.html), with their last run and status | Yes, without the last run and status |
 | **Users and groups** | The local [users and groups](users-and-groups.html), their passwords hashed, and the LDAP and SSO users as last seen | Yes, without their passwords; of an LDAP or SSO user, only the description and a blocked sign-in |
 | **Credentials** | The [credentials](credentials.html), their secrets encrypted with [`ENCRYPTION_SECRET`](customization/security.html#env_ENCRYPTION_SECRET) | Yes, without their secrets |
-| **Connections** | The runners, secret stores, databases, registries, repositories, notification channels and syslog servers | Yes, without their secrets |
+| **Connections** | The runners, secret stores, databases, registries, repositories, notification channels, syslog servers and trace collectors | Yes, without their secrets |
 | **Sign-ins** | The [LDAP and SSO](authentication/) settings | Yes, without their secrets |
 | **Appearance** | The [appearance](appearance.html) settings, the labels and the announcements | Yes |
 | **Disclaimer** | The versions of the [disclaimer](disclaimer.html), and who accepted them | Yes, the versions |

@@ -104,7 +104,7 @@ Pick a file, look at its preview under **New icon**, then click **Upload**; **Re
 | Field | Meaning |
 |---|---|
 | **Icon** | The icon before the label, picked from a list |
-| **Label** | The text of the link |
+| **Label** | The text of the link, 30 characters at most |
 | **Address** | A site (`https://…`) or a page of the app (`/forms/all`) |
 | **New tab** | Opens the link in a new browser tab |
 
@@ -137,7 +137,7 @@ The header and the sign-in page show the enabled labels in their order. Past thr
 
 | Field | Meaning |
 |---|---|
-| **Label** | The text of the label, such as PRODUCTION |
+| **Label** | The text of the label, such as PRODUCTION, 40 characters at most |
 | **Colour** | Blue, green, amber, orange, red or grey, as round swatches; red at first |
 
 A preview shows the header with every enabled label and the new one as it is typed. A new label is enabled and comes after the others. Its page has one tab, **Details**, with the same fields, its **Order** among the labels (lowest first), the **Enabled** switch and the preview, all written by **Save**.

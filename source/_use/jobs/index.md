@@ -63,7 +63,7 @@ The count of a **Present** entry turns orange while it has any job. The menu has
 Above the table, on the title line:
 
 * the **search box** keeps the jobs whose shown columns hold the text (case-insensitive), or one of whose steps has it as its id or target;
-* **Select all** ticks every job you may delete, on all pages, and **Clear selection** unticks them;
+* **Select all** ticks every job you may delete, and the paused ones you may resume or abort, on all pages, and **Clear selection** unticks them;
 * **Delete** (with the number of jobs ticked) deletes the jobs ticked in the first column together;
 * **Resume** and **Abort**, from 7.10.0, act on the paused jobs among the ticked ones;
 * **Columns** shows or hides the columns **ID**, **Form**, **Job Type**, **Start Time**, **End Time**, **Duration**, **Status** and **Launched By**; a running job's duration counts up;

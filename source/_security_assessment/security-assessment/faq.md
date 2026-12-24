@@ -36,7 +36,7 @@ What is encrypted, and with which keys:
 | Question | Answer |
 |---|---|
 | Is data encrypted in transit? | With [HTTPS](../security/https.html), served by the application or by your reverse proxy, and `wss://` between the application and its runners. |
-| Is data encrypted at rest? | Every stored secret is encrypted by the application with AES-256. Jobs and their output are stored as they are: use the database's own encryption at rest. See [Stored secrets](measures.html#stored-secrets). |
+| Is data encrypted at rest? | Every stored secret is encrypted by the application with AES-256, and from 7.13.0 so are the password fields of a job's form. The rest of a job and its output are stored as they are: use the database's own encryption at rest. See [Stored secrets](measures.html#stored-secrets). |
 | Who holds the keys? | You do: the [`ENCRYPTION_SECRET`](../security/secrets.html) is set by you, kept out of backups, and can be rotated. |
 | Can secrets stay in our vault? | Yes: [HashiCorp Vault and CyberArk](../secret-stores/) are read when a job needs them. |
 
@@ -65,7 +65,7 @@ How problems are found, fixed and announced:
 | Have vulnerabilities been found? | Yes. Every published one is listed in [Security advisories](advisories.html), with the version that fixed it. |
 | How do we report one? | Privately, through GitHub: see [Reporting a vulnerability](reporting.html). |
 | How is the code checked? | CodeQL static analysis and dependency review on every pull request, automated tests, and Dependabot updates. See [Secure development](development.html). |
-| Which versions get security fixes? | 7.x. See [Supported versions](development.html#supported-versions). |
+| Which versions get security fixes? | The newest release of 7. See [Supported versions](development.html#supported-versions). |
 | How do we hear of a new advisory? | Watch the repository's security alerts on GitHub. See [Being told of new advisories](advisories.html#being-told-of-new-advisories). |
 | Has it been penetration tested? | No third-party penetration test report is published. The code is public, so your own team or tester can assess it, and findings are reported as above. |
 

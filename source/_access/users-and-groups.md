@@ -15,7 +15,7 @@ The local users and groups, the LDAP and single sign-on ones beside them, and bl
 
 ---
 
-For administrators: manage who may sign in under **Settings > Access > Users** and **Groups**, with the `showSettings` role option.
+For administrators: manage who may sign in under **Settings > Access > Users** and **Groups**, with the `showSettings` role option. From 7.13.0 the `showAccessSettings` [option](repositories/role-options.html) alone is enough, for the accounts and groups with no more rights than your own.
 
 The built-in admin, the login order and the role mapping of local accounts are on [Local accounts](authentication/local.html).
 

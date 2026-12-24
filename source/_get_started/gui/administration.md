@@ -32,7 +32,7 @@ The Settings menu: the system, its appearance, access and connections, and the O
 |---|---|
 | `showAppearanceSettings` | The **Appearance** pages |
 | `showAccessSettings` | The **Access** pages, except **LDAP** and **SSO**, from 7.13.0; only what has no more rights than the user's own can be changed |
-| `showConnectionsSettings` | The **Connections** pages, except **Syslog**; repositories, secret stores and guarded credentials stay an admin's to change |
+| `showConnectionsSettings` | The **Connections** pages, except **Syslog** and **Tracing**; repositories, secret stores and guarded credentials stay an admin's to change |
 
 See [Roles](../repositories/role-options.html) for the role options.
 
@@ -46,11 +46,13 @@ From 7.3.0 the settings lists and record pages share one layout, with their cont
 |---|---|
 | Search box | First in that row on every settings page and record page. A word narrows every tab at once: the matching fields, rows or lines show under their tab's name |
 | Page size | A table shows as many rows as fit the screen until a page size is picked: 10, 20, 50 or 100 |
-| Columns | Every named column sorts, and an empty cell shows `–` |
+| Columns | Every named column sorts, and an empty cell shows `–`. Drag the line at the right of a column's header to resize it, from 7.1.0; a double-click gives it back its own width |
+| **Columns** button | Shows or hides columns. **Save as preset** keeps the choice under a name, in this browser |
+| **Export CSV** | Saves the ticked rows, or every row the search keeps when none is ticked, with all their columns |
 | Checkboxes | Rows have them only where something can be done with the rows ticked, and the row menu (⋮) offers the same action |
 | Row menu | Short labels, such as **Edit** and **Delete**. A list with an **Enabled** column has it first, and offers **Enable** or **Disable** in each row menu, whichever applies |
 
-The lists with an **Enabled** column are the SSO providers, the LDAP directories, the runners, the schedules, the notification channels, the syslog servers, the announcements, the labels and the disclaimer's versions, and from 7.9.0 the repositories, the registries, the credentials, the secret stores, the databases and the builders.
+The lists with an **Enabled** column are the SSO providers, the LDAP directories, the runners, the schedules, the notification channels, the syslog servers, the announcements, the labels and the disclaimer's versions, and from 7.9.0 the repositories, the registries, the credentials, the secret stores, the databases and the builders, and from 7.13.0 the trace collectors.
 
 ---
 
@@ -60,7 +62,7 @@ The instance itself: its settings, its health and its backups.
 
 | Page | What it is for |
 |---|---|
-| **General** | The environment variables, in tabs from Server to Logging. See [Environment Variables](../customization/). |
+| **General** | The server's environment variables, in tabs from Server to Logging, except those another page changes (**MCP**, **Chat assistant**, the [system tasks](../jobs/system-tasks.html)) or that only the environment sets, such as `OTEL_*`. See [Environment Variables](../customization/). |
 | **Backups** | Take, restore and delete backups of the database and the Designer's local folders. See [Backups](../production/backups.html). |
 
 ![Settings > General](../assets/screenshots/settings.jpg)

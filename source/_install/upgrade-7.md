@@ -139,13 +139,13 @@ The execution environment images come in three layers, each built on the one bef
 | Image | Contents |
 |---|---|
 | `ansibleforms-rte-full` | The default of the Docker Compose project and the Helm chart. Ansible 15 with ansible-core 2.22 (Ansible 14 before 7.8.0), and the collections and python libraries the 6.5 image had. |
-| `ansibleforms-rte-core` | Python 3.15, ansible-core and a few common libraries, without collections. Add your own in an image built on it. |
+| `ansibleforms-rte-core` | Python 3.15 (3.14 before 7.13.0), ansible-core and a few common libraries, without collections. Add your own in an image built on it. |
 | `ansibleforms-rte-base` | Node.js and the controller (the Node runner) only, without python or ansible, to build an image with your own versions. |
 
 Moving from 6.5 (ansible 12 with ansible-core 2.19) also changes these for your playbooks:
 
 - **ansible-core 2.22:** read the [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) for 2.20, 2.21 and 2.22.
-- **Python 3.15:** the execution environment images run python 3.15.
+- **Python 3.15:** the execution environment images run python 3.15 from 7.13.0 on, and 3.14 before.
 - **No more `boto`:** the old `boto` 2 library is gone. The `amazon.aws` collection uses `boto3`, which is included.
 
 Two environment variables now belong to the runner, so set them there:
@@ -259,6 +259,8 @@ These still work in 7, but each logs a warning when it is used. Move to the repl
 | `RTE_REGISTER`, since 7.3.0 (database mode only) | A join token (`RTE_JOIN_TOKEN`): the runner adds itself, and signs in with an AnsibleForms credential. |
 | An `api` or `userpass` credential on a runner of the config seed, since 7.3.0 | A credential of the runner's kind (`credential_type: rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck` or `jenkins`), with its server in `url`. |
 | A runner of the config seed with its own `token`, or `username` and `password`, since 7.3.0 | A credential of the runner's kind in the `credentials` section, with its server in `url`, that the runner names with `credential:`. The seed makes one named after the runner meanwhile. |
+| `AZURE_AUTHORITY_URI` and `AZURE_GRAPH_URI`, since 7.3.0 | `ENTRA_AUTHORITY_URI` and `ENTRA_GRAPH_URI` |
+| `azuread/` before a group or a user in a role, since 7.3.0 | `entraid/` |
 | The mail keys of the config seed's `settings:` (`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password`, `mail_from`), since 7.6.0 | A mail channel under `notifications:` (`notification_channels:` before 7.8.0), with an smtp credential of the `credentials` section, or its own `server`, `port` and `secure` for a relay. The seed makes them the mail channel `default` meanwhile. See [Mail](notification-channels/mail.html). |
 | `forms_yaml` in `GET` and `PUT /api/v2/settings/config`, since 7.6.0 | `config_yaml`. A `PUT` with `forms_yaml` still works and logs a warning. |
 | `CONFIG_PATH`, `ENABLE_CONFIG_IN_DATABASE` and `config.yaml`, in a file or in the database, since 7.11.0 | The roles, categories and constants in files of their own, or in a repository used for them. The first start moves them there once, after a restore point. A ytt template or a read-only file is left as it is, and still read until 8.0. |
@@ -270,6 +272,7 @@ These still work in 7, but each logs a warning when it is used. Move to the repl
 | `use_for_config` on a repository (API, config seed), since 7.8.0 | `use_for_roles`, `use_for_categories` and `use_for_constants` |
 | `provider: azuread` on an SSO provider of the config seed or a repository, since 7.8.0 | `provider: entraid` |
 | `run_at` on a schedule, with or without `one_time_run: true` (API), since 7.8.0 | `one_time_run` with the moment of the run, an ISO 8601 time with its offset or `Z` |
+| `schedule.run_at` in the extra vars of a scheduled job, since 7.8.0 | `schedule.one_time_run`, the same moment |
 | The `mail_*` fields of `PUT /api/v2/settings`, and `POST /api/v2/settings/mailcheck`, since 7.6.0 | A mail channel, and `POST /api/v2/notificationchannel/{id}/test` to test it |
 | A repository's combined file of before with `roles:`, `categories:` or `constants:`, since 7.8.0 | Each key in a file of its own, `roles.yaml` holding `controller_roles:` for instance. 7.x still reads it for a key no file gives, with a warning; 8.0 no longer does. See [Roles](repositories/roles.html), [Categories](repositories/categories.html) and [Constants](repositories/constants.html). |
 

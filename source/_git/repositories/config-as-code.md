@@ -77,8 +77,13 @@ A repository used for a type is kept in step with the app in both directions, th
 
 | Direction | What happens |
 |---|---|
-| Git to the app | After each pull, clone or reset of the repository, and when the server starts, its files are read in: a new name makes an object, a changed entry changes it, a removed entry removes it |
+| Git to the app | After each pull, clone or reset of the repository, and when the server starts, its files are read in: a new name makes an object, a changed entry changes it, a removed entry removes it. After a reset, an object without an entry is kept in the app instead, unlinked from the repository |
 | The app to git | A save in the app writes back into the file of the entry: only the fields it changed, the file's comments, other keys and other entries kept. A new object goes at the end of the first file giving the type's key, else into a file named after the type at the root (`credentials.yaml`, `delegations.yaml`), made; a delete removes its entry. It waits for the repository's **Push** |
+
+What an entry leaves out, or removes on purpose, follows two rules, the roles, categories and execution environments aside:
+
+- **A key removed** from an entry of a list goes back to the value a new object gets; only a secret is kept. In a type that is one map, such as `controller_defaults:`, what the file leaves out stays as the app has it.
+- **`state: absent`** in an entry of a list removes its object, as removing the entry does, after a reset too. The config seed does not take it.
 
 Some entries are not applied as they are, and the pull output says so:
 

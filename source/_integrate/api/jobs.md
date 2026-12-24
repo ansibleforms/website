@@ -157,7 +157,7 @@ These endpoints read more of one job:
 | `GET /api/v2/job/{id}/events` | A playbook job's structured events (from 7.3.0, for a playbook on an AnsibleForms runner of 7.3.0 or later): each play, task, host result and the recap, with their `order`, `type`, `play`, `task`, `host`, `duration` and `time` |
 | `GET /api/v2/job/{id}/events/{order}` | One of those events with its whole `result`, as the **Task result** dialog shows it; `400` when `order` is not a whole number, `404` when the job has no such event |
 | `GET /api/v2/job/{id}/node/{nodeId}` | One node of a workflow job: `{ "node", "job", "extravars", "artifacts" }`, where `job` is the ID of the node's own job, or `null` when the node did not run. |
-| `GET /api/v2/job/{id}/votes` | From 7.12.0, the votes on the job's approvals, oldest first: `user`, `user_type`, `vote` (`approve` or `reject`), `comment`, `created_at` and the approval's `title` |
+| `GET /api/v2/job/{id}/votes` | From 7.12.0, the votes on the job's approvals, oldest first: `user`, `user_type`, `vote` (`approve` or `reject`), `comment`, `created_at`, the approval's `title` and `round` (an id the votes of one approval share). A vote of a [delegate](../profile/approvals/delegating.html) also has `on_behalf_of`, the user it counts for, and `on_behalf_via`, the group or role it came through |
 | `GET /api/v2/job/{id}/relaunch-options` | From 7.7.0, what a relaunch can be besides the full one: `{ "failedHosts", "fromFailedNode" }` (see below); `403` for a user who may not relaunch the job |
 
 ---

@@ -54,6 +54,12 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 
 With `__repository__` a form reads a file kept in its repository without naming the repository or its folder. Its [subforms](../forms/subform.html) (list rows, wizard steps) read the form's, and a form in no repository (the local forms folder) reads both `name` and `path` empty. A server expression takes it from the form the server loaded, never from the browser. Give no field one of the reserved names `__user__`, `__repository__`, `__parent__`, `__output__`, `__jobid__` or `__ansibleforms__`: the form warns about it.
 
+The form warns about any other name that starts with `__` too, except the names below. A field with one of these sets that option of the job at launch, over the form's own property (`__runner__` over `runner`):
+
+- **What runs, and where**: `__runner__`, `__awx__`, `__template__`, `__playbook__`, `__playbookRepository__`, `__playbookSubPath__`, `__executionEnvironment__`, `__instanceGroups__`, `__scmBranch__`
+- **How it runs**: `__inventory__`, `__limit__`, `__tags__`, `__skipTags__`, `__check__`, `__diff__`, `__verbose__`, `__verbosity__`, `__keepExtravars__`, `__allowJinjaInExtravars__`
+- **Credentials**: `__credentials__`, `__ansibleCredentials__`, `__vaultCredentials__`, `__awxCredentials__`
+
 ---
 
 ## Reaching into a value
@@ -102,6 +108,8 @@ How a value is written into the text depends on where the placeholder sits.
 | an expression, the whole of a quoted string | `fn.fnLs('$(dir)')` | the same literal, the quotes included, so a value with a quote in it cannot break out |
 | an expression, inside a longer string | `'$(dir)/vars'` | the text, escaped for that string |
 | a query, a label, a help text | `where city='$(city)'` | the text |
+
+An expression that is only a placeholder of a whole object, such as `$(__user__)` or a constant that is a map, works with `runLocal: true`. On the server it fails with a syntax error, unless it is in round brackets: `($(__user__))`.
 
 A field whose placeholders cannot all be resolved yet is not evaluated; with `ignoreIncomplete: true` a missing value is written in as `undefined` instead.
 

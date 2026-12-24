@@ -16,10 +16,10 @@ A credential's page shows the steps of its dialog as tabs, plus what uses it:
 | Tab | What it holds |
 |---|---|
 | Details | Name and description, and from 7.9.0 the **Enabled** switch at the end, written by **Save** (see [Turning a credential off](../credentials.html#turning-a-credential-off)). |
-| Type | What the credential is for. |
+| Type | What the credential is for. It is chosen when the credential is made and cannot be changed: for another type, make a new credential. |
 | Login | Every field of its type, as in the dialog's **Login** step: the user, the password, and where it logs in (host and port, the database, the mail server, the directory's servers, the tenant or issuer, the server's address and its TLS). A CyberArk credential's AppID, client certificate and key. From 7.6.0 the choice of how it signs in, and an SSH credential's private key and passphrase. A signing key's private key is not shown here: to change it, add a new signing key and pick that one instead. |
 | Store | Database or Secret store, and the store and reference. Not for CyberArk nor HashiCorp Vault. |
-| Used by | Everything that names this credential: secret stores, notification channels, repositories, LDAP directories, SSO providers, runners, [databases](../databases.html) (from 7.5.0), [registries](../registries.html) (from 7.9.0), the chat assistant, forms and the designer's workflows. From 7.10.0 also the forms that build a name fitting this one when they run, such as `$(env)-db`. A row opens it. |
+| Used by | Everything that names this credential: secret stores, notification channels, repositories, LDAP directories, SSO providers, runners, [databases](../databases.html) (from 7.5.0), [registries](../registries.html) (from 7.9.0), [trace collectors](../production/tracing.html) (from 7.13.0), the chat assistant, forms and the designer's workflows. From 7.10.0 also the forms that build a name fitting this one when they run, such as `$(env)-db`. A row opens it. |
 
 The password is typed in the **Login** tab, and is never shown again once saved: left empty, the stored one stays. The same goes for a CyberArk credential's client key, and from 7.6.0 for an SSH credential's private key and passphrase.
 
@@ -27,7 +27,7 @@ From 7.6.0 that holds only while the sign-in choice stays the same. Changed (an 
 
 Top right are **Test connection** (database credentials only), **Delete** and **Save**.
 
-A credential needs a description to be saved on this page.
+The description is optional from 7.13.0; before, this page asked for one.
 
 From 7.3.0, **Delete** and a new name are refused while **Used by** lists anything but forms and workflows, see [Credentials in use](../credentials.html#credentials-in-use).
 

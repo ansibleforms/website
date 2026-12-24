@@ -30,7 +30,7 @@ The page needs the `showSettings` or the `showAppearanceSettings` role option. F
 
 Announcements show as a line under the header of every page, for every signed-in user, each in the colour of its type.
 
-Several enabled ones can show at once, the latest first. The sign-in page and a form embedded in another site show none.
+Several enabled ones can show at once, the latest first. The sign-in page shows none.
 
 Each one has a close button. A closed announcement stays closed in that browser tab until the tab is closed, or until its message or its end date changes. A saved announcement reaches every open browser at once; one that reaches its start or its end date shows or hides there within a minute.
 

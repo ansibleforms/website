@@ -98,6 +98,8 @@ tracing:
 
 ## What is sent
 
-A trace holds the job's id, form, type, status and runner, and the names of its tasks. It never holds the user, the field values, the credentials, the hosts or the output: in a task's name, the job's hosts and values of 3 characters or more are replaced with `***`.
+A trace holds the job's id, form, type, status and runner, its schedule and whether it ran in check mode, the method, route and status of the request that launched it, and the names of its tasks. It never holds the user, the field values, the credentials, the hosts or the output: in a task's name, the job's hosts and values of 3 characters or more are replaced with `***`. A whole name becomes `***` when it has 500 characters or more, or when the job has more than 5,000 values and hosts to hide.
+
+A long playbook shows its first tasks only: the first 1,000 events, its plays, tasks and failures together.
 
 A launch request with a `traceparent` header makes the job part of the caller's trace, so a pipeline that launches a form shows it in its own trace.

@@ -17,15 +17,15 @@ For everyone whose role has `allowStoredJobs`: store a form's values, and load t
 
 Stored jobs keep the values of a form so you can load them again, instead of filling in the same fields every time.
 
-To store, fill in the form, open the dropdown next to **Submit** and choose **Store**. In **Save form data**, enter a **Name**, an optional **Description** and when it is **Removed** (see [When it is removed](removal.html)), then save. Password and constant fields are never stored. The dialog of a subform, such as a list's row, has **Load from store** and **Save to store** of its own, and keeps unfinished values without validating them.
+To store, fill in the form, open the dropdown next to **Submit** and choose **Store**. In the panel that opens, titled **Save** with the form's name, enter a **Name**, an optional **Description** and when it is **Removed** (see [When it is removed](removal.html)), then click **Save**. Password and constant fields are never stored. The dialog of a subform, such as a list's row, has **Load from store** and **Save to store** of its own, and keeps unfinished values without validating them.
 
-To load, select **Load from store** at the top of the form. **Load saved form** lists your stored jobs for that form, with their creation and expiry dates; select one to fill in the form with its values. Nothing runs until you submit.
+To load, select **Load from store** at the top of the form. The panel lists your stored jobs for that form, with their creation and expiry dates; select one to fill in the form with its values. Nothing runs until you submit.
 
 From 7.5.0 a stored job can be shared. It stays yours: the others can load it, and only you, or a user with `showSettings`, can change or delete it. Both sides need a role option:
 
 | Role option | What it allows |
 |---|---|
-| `allowStoredJobsShare` | Turning on **Share with other users** in **Save form data**, or on the stored job's page |
+| `allowStoredJobsShare` | Turning on **Share with other users** when storing, or on the stored job's page |
 | `allowStoredJobsViewAll` | Seeing the shared ones of other users under **Load from store**, each with its owner's name |
 
 Only admins have them by default. The others only see a stored job of a form they may open, without its password values, and a form with `allowStoredJobSharing: false` turns sharing off for its stored jobs.

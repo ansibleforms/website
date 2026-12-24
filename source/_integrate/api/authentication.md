@@ -88,7 +88,7 @@ The **API tokens** view of the profile uses these endpoints, which work for any 
 | `POST /api/v2/profile/tokens` | Makes a token from your session; the body holds `expiryDays` (a number, or `never`) and an optional `name` |
 | `DELETE /api/v2/profile/tokens/{sid}` | Revokes one of your tokens |
 
-`POST` answers `403` when called with an API token (a token cannot make another one), without `allowApiTokens`, or when the session signed in more than 10 minutes ago (code `sign_in_again`): sign in again first. A lifetime above the maximum answers `400`.
+`POST` answers `403` when called with an API token (a token cannot make another one), without `allowApiTokens`, or when the session signed in more than 10 minutes ago (code `sign_in_again`): sign in again first. A lifetime above the maximum is cut to it. One that is missing or is no number of at least 1 answers `400`, and so does `never` without `extendedTokenExpiration`.
 
 ---
 

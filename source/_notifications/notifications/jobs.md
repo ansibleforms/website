@@ -53,7 +53,9 @@ Two lists say when: `onStatus` for how a job ends, `onEvent` for what happens to
 - `success`, `failed` or `aborted`, the job's outcome;
 - `warning`, a job that ended but [needs attention](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (from 7.12.0), a job that ended in success, warning or failed and changed something on a host; the message names the hosts it changed;
-- `any`, every ending.
+- `any`, every one of these endings.
+
+A rejected job is not an ending here but the event `reject` below, or `timeout` when its approval timed out. An `abandoned` job sends nothing.
 
 `onEvent` fires when something happens to a job along the way:
 
@@ -61,6 +63,8 @@ Two lists say when: `onStatus` for how a job ends, `onEvent` for what happens to
 - `approve` and `reject`, when its approval is decided, and `timeout`, when the approval's timeout decided it;
 - `delete`, when the job is deleted;
 - `any`, every one of them.
+
+An approval in several [stages](../forms/approval.html#approvers-and-stages) sends `approve` once, when its last stage is approved. A step of a multistep form can have `notifications` of its own: they send its `launch` and how it ended, while the events of its approval go by the form's `notifications`.
 
 A form that wants to know about every decision on its approvals, and about failures, combines both:
 

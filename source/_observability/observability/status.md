@@ -43,6 +43,8 @@ Each check is green (healthy), amber (needs attention) or red (a problem), with 
 | Writable folders | Every configured folder can be written to |
 | Disk space | The disk holding the backups, amber from 85% used and red from 95% |
 
+A repository, a secret store or a runner that is turned off is not checked, from 7.13.0: the details of its row name it.
+
 ---
 
 ## Information

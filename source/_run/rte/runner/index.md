@@ -94,8 +94,8 @@ Two settings shape a runner: how it meets the controller, and what runs its jobs
 
 | `RTE_ENGINE` | What the runner needs |
 |---|---|
-| `docker` | The Docker socket mounted (`RTE_ENGINE_SOCKET` or `DOCKER_HOST` when it is elsewhere) |
-| `podman` | The Podman socket mounted (`RTE_ENGINE_SOCKET` or `CONTAINER_HOST` when it is elsewhere) |
+| `docker` | The Docker socket mounted (`RTE_ENGINE_SOCKET`, or a `unix://` `DOCKER_HOST`, when it is elsewhere) |
+| `podman` | The Podman socket mounted (`RTE_ENGINE_SOCKET`, or a `unix://` `CONTAINER_HOST`, when it is elsewhere) |
 | `kubernetes` | A pod whose service account has the [Role](kubernetes.html#the-role) it needs |
 
 Without `RTE_ENGINE` it picks `kubernetes` when it runs in a pod, else `docker`.

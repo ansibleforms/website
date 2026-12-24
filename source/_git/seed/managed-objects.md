@@ -50,7 +50,7 @@ Credentials can also use a [secret store](../secret-stores) (`secret_store`, `se
 
 ## Managed objects
 
-An object of the list sections (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` and `labels`) or of a single-row section that comes from the seed is flagged **managed**:
+An object of the list sections (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `tracing`, `notifications` and `labels`) or of a single-row section that comes from the seed is flagged **managed**:
 
 - It is enforced on **every** start, so the file stays authoritative.
 - It is read-only: the API answers **403**, the interface disables Edit and Delete, and its own page says it comes from the config seed file and is read only.
@@ -90,7 +90,7 @@ A `CONFIG_SEED_PATH` whose file is missing does not release anything: the server
 
 ## Settings the seed declares
 
-The sections added since 7.8.0, but for `registries`, are owned less strictly than the managed objects, in two ways.
+The sections added since 7.8.0, but for `registries` and `tracing`, are owned less strictly than the managed objects, in two ways.
 
 | Sections | How the seed owns them |
 |---|---|

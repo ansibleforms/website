@@ -46,7 +46,7 @@ The type says what a credential is for. It decides which fields the dialog asks 
 
 A database credential can be of type MySQL, MSSQL, PostgreSQL, Oracle or MongoDB. From 7.5.0 it is picked by a database of [Connections > Databases](../databases.html), and the upgrade to 7.5.0 makes one database for each, with the same name.
 
-In the API and the [config seed](../seed/), the types are `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, and from 7.9.0 `registry` and `signing_key`, and from 7.13.0 `tracing`. The upgrade from 6 gives every credential the type `userpass`, or `database` for a database one: a form uses it as in 6. Change it to SSH for a login a workflow node's playbook connects with, or to API for a REST API.
+In the API and the [config seed](../seed/), the types are `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, and from 7.9.0 `registry` and `signing_key`, and from 7.13.0 `tracing`. The upgrade from 6 gives every credential the type `userpass`, or `database` for a database one: a form uses it as in 6. A credential keeps the type it was made with: for a login a workflow node's playbook connects with, or for a REST API, make a new credential of type SSH or API.
 
 ---
 
@@ -66,7 +66,7 @@ From 7.6.0 the **Login** step of these types first asks how the credential signs
 
 A credential keeps only what its choice needs: an SSH one never holds both a password and a key, the other is dropped on save. With **Write to a key** in the **Store** step, only the choices with a password are offered, not **Private key**, **No login** nor **Certificate**.
 
-The other types sign in one way. A User and password or an API credential has the **Add a host and port** switch after its password, see [Host and port of a login](#host-and-port-of-a-login). The dialog names the LDAP bind password **Password**, the AnsibleForms runner's token **Token**, and a database's type **Engine**.
+The other types sign in one way. A User and password or an API credential has the **Add a host and port** switch after its password, see [Host and port of a login](#host-and-port-of-a-login). The dialog names the LDAP bind password **Bind user's password**, the token of an AnsibleForms runner or a trace collector **Token**, and a database's type **Engine**.
 
 ---
 

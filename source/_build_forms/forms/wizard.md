@@ -25,7 +25,7 @@ Split a form's input across pages with Back and Next
 
 A **wizard** turns a single form into a sequence of pages. Each page is rendered from a [`subform`](subform.html) and the user navigates with **Back** and **Next** buttons. Validation is enforced per page: **Next** only moves on when the current step is valid. A step marked `optional` has a **Skip** button too: a skipped step sends no values.
 
-A read-only **review page** is appended automatically to the end of every wizard. It lists each step with its collected values so that the user can confirm them before submitting. The review page is **not** declared in YAML; its title is taken from the active locale.
+A read-only **review page** is appended automatically to the end of every wizard. It shows the status of each step, completed, not completed, skipped or not applicable, so that the user can check them before submitting; it does not show the values. The review page is **not** declared in YAML; its title is taken from the active locale.
 
 On submission, the **collected values from all steps are merged into a single extravars payload** and sent to the underlying playbook, template or workflow, exactly as if the user had filled in a single large form.
 

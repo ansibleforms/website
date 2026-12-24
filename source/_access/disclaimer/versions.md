@@ -43,9 +43,9 @@ A click on a row, or **Edit** in its row menu, opens the [version's page](#a-ver
 
 | Field | Meaning |
 |---|---|
-| **Title** | The title of the dialog, such as Terms of use |
+| **Title** | The title of the dialog, such as Terms of use, at most 200 characters |
 | **Text** | What users agree to, at most 20000 characters. Plain text: line breaks are kept |
-| **Checkbox** | What users tick before they can accept, at first "I have read and agree to these terms." |
+| **Checkbox** | What users tick before they can accept, at first "I have read and agree to these terms.", at most 200 characters |
 
 All three are required. The version enabled until then stays the one users accept, so a new text can be prepared ahead of time.
 

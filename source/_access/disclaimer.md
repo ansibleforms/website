@@ -17,7 +17,7 @@ Terms every user accepts once before using the app, recorded with who accepted w
 
 ---
 
-For administrators: ask every user to accept terms of use, under **Settings > Access > Disclaimer**, with the `showSettings` role option.
+For administrators: ask every user to accept terms of use, under **Settings > Access > Disclaimer**, with the `showSettings` or, from 7.13.0, the `showAccessSettings` role option.
 
 ---
 

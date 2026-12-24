@@ -39,7 +39,7 @@ The roles are edited under **Settings > Access > Roles**, and a save writes them
 
 ## Who may change them
 
-A user with settings access changes the roles, but only an admin changes who is an admin, through the `admin` role or a role with the `admin` option, or takes an option away from the admins. No save may take admin, the sign-in (`allowLogin`) or the settings (`showSettings`) away from the admin saving it. A save is refused while someone holds the [designer lock](../../designer/lock.html).
+A user with the `showSettings` role option changes the roles; with `showAccessSettings` alone, from 7.13.0, they are read only. Only an admin changes who is an admin, through the `admin` role or a role with the `admin` option, or takes an option away from the admins. No save may take admin, the sign-in (`allowLogin`) or the settings (`showSettings`) away from the admin saving it. A save is refused while someone holds the [designer lock](../../designer/lock.html).
 
 ---
 

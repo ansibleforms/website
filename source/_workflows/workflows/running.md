@@ -80,7 +80,7 @@ A workflow form without an `approval` still holds the job at an approval node, b
 
 ## Abort
 
-**Abort** on a running workflow job stops it: the running node jobs are aborted, nothing more starts, and an approval it waits on is canceled. A workflow job waiting on an approval can be aborted too. To hold a workflow rather than stop it, [pause it](../jobs/pausing.html) (from 7.10.0): its running nodes end, and nothing more starts until it is resumed.
+**Abort** on a running workflow job stops it: the running node jobs are aborted, nothing more starts, and an approval it waits on is canceled. A workflow job waiting on an approval has no **Abort** button: have the approval rejected, or abort the job through the [API](../api/jobs.html). To hold a workflow rather than stop it, [pause it](../jobs/pausing.html) (from 7.10.0): its running nodes end, and nothing more starts until it is resumed.
 
 ---
 

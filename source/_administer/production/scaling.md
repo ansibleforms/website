@@ -93,11 +93,11 @@ The docker repository has a complete starting point in [scale](https://github.co
 
 | Service | Image | Role |
 |---|---|---|
-| `db` | `mariadb:11` | The database, with a user that has rights on the `AnsibleForms` schema only |
+| `db` | `mariadb`, 12.3 LTS from 7.13.0 | The database, with a user that has rights on the `AnsibleForms` schema only |
 | `controller1`, `controller2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=controller`, behind the load balancer |
 | `worker1`, `worker2` | `ghcr.io/ansibleforms/ansibleforms:7` | `AF_ROLE=worker`: the second one waits and takes over |
 | `rte` | `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | The [Node runner](../rte/run.html), `RTE_MODE=inbound` and `RTE_FILES=local`: the controller dials it |
-| `lb` | `nginx:stable` | Terminates HTTPS on port 8443 and spreads the browsers over the controller nodes with `ip_hash` |
+| `lb` | `nginx` | Terminates HTTPS on port 8443 and spreads the browsers over the controller nodes with `ip_hash` |
 
 The runner `rte` and the credential it signs in with (its address `http://rte:8000` and `RTE_TOKEN`) are declared in the [config seed](../seed/) `seed.yaml`, which the worker applies at every start; the runner sets no `RTE_URL` and is not published on the host.
 
@@ -109,5 +109,9 @@ Put the load balancer's certificate and its private key in a `certs` folder next
 cp .env.example .env   # and fill in the secrets
 docker compose up -d   # then https://localhost:8443
 ```
+
+The example sets no [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY): add `TRUST_PROXY=1` to `.env`, or every client has the load balancer's address in the audit log and the sign-in limits.
+
+Before you move an existing database to a newer MariaDB, [back it up](backups.html): MariaDB upgrades its files when it starts, and the older release cannot start on them afterwards.
 
 The example's `rte` service is still the deprecated Node runner. To use the AnsibleForms runner instead, give it the image `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` and the container engine's socket, as [Docker and Podman](../rte/runner/docker.html#docker-compose) shows.

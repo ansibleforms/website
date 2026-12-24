@@ -62,7 +62,7 @@ A group that still has users cannot be deleted: remove its users first. The `adm
 The **Details** tab of a user's page has an **Allow sign-in** switch, also offered as **Block sign-in** and **Allow sign-in** in the row menu of the users list. It exists for local users and for LDAP and SSO users alike:
 
 - **On**: the user signs in as usual.
-- **Off**: the user's sessions end at once and every sign-in is refused, until an admin turns it on again. On the page, **Save** writes it, after a confirmation; the row menu acts at once.
+- **Off**: the user's sessions end at once and every sign-in is refused, until an admin turns it on again. On the page, **Save** writes it, after a confirmation. In the row menu **Block sign-in** asks for one too, and **Allow sign-in** acts at once.
 
 The switch cannot be turned off for the user `admin`, the way back in, nor by an admin for their own account. The page of an LDAP or SSO user also has **End sessions**, which signs the user out everywhere without blocking them.
 

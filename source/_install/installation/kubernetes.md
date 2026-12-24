@@ -287,6 +287,19 @@ ingress:
     enabled: true
 ```
 
+With ingress-nginx, two more annotations may be needed. It refuses a request over 1 MB, and so a larger file upload, unless `proxy-body-size` allows more. The chart also sets `rewrite-target: /`, which breaks a subpath: with `ingress.path` and [`BASE_URL`](../customization/server.html#env_BASE_URL) set to one, such as `/ansibleforms`, remove it with `null`:
+
+```yaml
+ingress:
+  path: /ansibleforms
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: null
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+```
+
+With the ingress and a `ClusterIP` service, the chart sets [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, for the one ingress controller in front. With another proxy before it, set your own under `applications.server.env`.
+
 The chart's [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) covers TLS behind an ingress, including the backend setting that HTTPS on the server needs.
 
 </div>
@@ -410,6 +423,9 @@ The chart's [README](https://github.com/ansibleforms/helm-charts/tree/main/chart
 
 * **Your own database** : set `mysql.enabled: false` and point AnsibleForms at an existing MySQL server
 * **Forms from ConfigMaps** : provide the form files and `custom.js` through ConfigMaps. `forms.configMap`, for `config.yaml`, is deprecated from 7.11.0 and removed in 8.0: keep the roles, categories and constants in a repository
+* **Read-only settings pages** : the chart sets [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, so the environment variables are changed in the values, under `applications.server.env`
+* **Network policies** : `networkPolicy.enabled` lets only the server reach the chart's MySQL, and `networkPolicy.server` limits who reaches the server. Both are off by default, and need a network plugin that enforces them
+* **Restarts on a change** : `rollOnChange.enabled`, on by default, restarts the pods when an upgrade changes the chart's Secret or MySQL's `my.cnf`; `rollOnChange.external` does so for a Secret or forms ConfigMaps of your own
 * **HTTPS behind an ingress**, resources, node placement and private registries
 * **The runner next to the app** : its token, an execution environment of your own, or none at all
 
