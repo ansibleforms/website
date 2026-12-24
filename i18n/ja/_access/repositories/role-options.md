@@ -3,7 +3,7 @@ layout: default
 title: "ロールオプション"
 parent: "ロール"
 nav_order: 4
-translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
+translated_from: facb7a6bc9c3da708779d84d1190f79504ab930c
 ---
 
 # ロールオプション
@@ -49,7 +49,7 @@ translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
 | `allowVarsFileDesign` | デザイナーで変数ファイルを編集（保存、作成、削除、プッシュ）。ない場合は読み取り専用 | オン |
 | `allowRteDesign` | デザイナーで [実行環境](../rte/designer.html) を編集。ない場合は読み取り専用（7.8.0 から） | オン |
 | `allowRteBuild` | [ビルダー](../rte/builder.html) で実行環境をビルド（7.8.0 から） | 管理者のみ |
-| `manageBuilders` | ビルダーを追加、承認、拒否、削除するボタンを表示（7.8.0 から）。サーバーがこれらの操作を受け付けるのは、引き続き管理者からだけです | 管理者のみ |
+| `manageBuilders` | ビルダーの追加、変更、承認、拒否、削除（7.8.0 から）。7.13.1 より前は、サーバーがこれらの操作を受け付けるのは管理者からだけでした | 管理者のみ |
 | **ジョブ** | | |
 | `showJobs` | ジョブページの表示 | オン |
 | `showAllJobLogs` | 自分のジョブだけでなく、すべてのユーザーのジョブを表示 | 管理者のみ |
