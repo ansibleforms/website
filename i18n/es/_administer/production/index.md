@@ -3,7 +3,7 @@ layout: default
 title: "En producción"
 nav_order: 1
 permalink: /production/
-translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
+translated_from: 0e667e2eaf74ea7f834d8d58dafd57d0ecb39552
 ---
 
 # En producción
@@ -50,8 +50,9 @@ Cada tema tiene su propia página; la protección de la instancia se trata en [B
 |---|---|
 | [Red](../network.html) | Un proxy inverso delante de AnsibleForms, y HTTPS |
 | [Copias de seguridad](backups.html) | Copias nocturnas, qué contienen, cómo restaurarlas y qué más conviene guardar |
-| [Logs](logs.html) | Archivos de log, syslog, el registro de auditoría y la retención de trabajos y entradas de auditoría |
+| [Las páginas de observabilidad](../observability/) | Cómo va la instancia ahora, y qué ha ocurrido en ella |
+| [Registro del servidor](logs.html) | Archivos de log, syslog y cuánto tiempo se conservan los trabajos y las entradas de auditoría |
 | [Escalado](scaling.html) | Varios nodos del controlador con un worker; el runner tiene su propia sección, [Runner de AnsibleForms](../rte/runner/) |
-| [Monitorización](monitoring.html) | Sondas de salud, métricas de Prometheus y la página Estado |
+| [Monitorización](monitoring.html) | Sondas de salud para un balanceador de carga o Kubernetes, y métricas de Prometheus |
 | [Trazas](tracing.html) | Una traza de OpenTelemetry de cada job, para Jaeger o Grafana Tempo |
 | [Mantenimiento](../maintenance.html) | Las tareas que AnsibleForms ejecuta por sí solo, y la limpieza de los trabajos antiguos |

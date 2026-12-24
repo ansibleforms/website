@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 description: "グラフィカルユーザーインターフェースのスクリーンショットと紹介"
 permalink: /gui/
-translated_from: f744672085dae1eac380be177c659c1f6afc8a45
+translated_from: 7fb76e56e22bace594eac4d614d6a74a0bf94ba2
 ---
 
 # インターフェースの紹介
@@ -29,5 +29,5 @@ translated_from: f744672085dae1eac380be177c659c1f6afc8a45
 |---|---|
 | [フォームとジョブ](forms-and-jobs.html) | サインイン、ダッシュボード、フォームの入力、そのジョブの追跡 |
 | [デザイナーと Git](designer-and-git.html) | フォームの編集と Git での管理 |
-| [管理](administration.html) | 「設定」メニュー。システム、外観、アクセス、接続、ログ |
+| [管理](administration.html) | 「設定」メニュー（システム、外観、アクセス、接続）と可観測性のページ |
 | [個人設定](personal-settings.html) | プロフィールとダークテーマ |

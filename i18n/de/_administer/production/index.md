@@ -3,7 +3,7 @@ layout: default
 title: "Betrieb in Produktion"
 nav_order: 1
 permalink: /production/
-translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
+translated_from: 0e667e2eaf74ea7f834d8d58dafd57d0ecb39552
 ---
 
 # Betrieb in Produktion
@@ -50,8 +50,9 @@ Jedes Thema hat eine eigene Seite; die Absicherung der Instanz wird unter [Härt
 |---|---|
 | [Netzwerk](../network.html) | Ein Reverse Proxy vor AnsibleForms und HTTPS |
 | [Backups](backups.html) | Nächtliche Backups, was sie enthalten, Wiederherstellungen und was sonst noch zu sichern ist |
-| [Protokolle](logs.html) | Protokolldateien, Syslog, der Audit-Trail und die Aufbewahrung von Jobs und Audit-Einträgen |
+| [Die Seiten unter Observability](../observability/) | Wie es der Instanz gerade geht und was auf ihr passiert ist |
+| [Serverprotokoll](logs.html) | Protokolldateien, Syslog und wie lange Jobs und Audit-Einträge aufbewahrt werden |
 | [Skalierung](scaling.html) | Mehrere Controller-Knoten mit einem Worker; der Runner hat einen eigenen Abschnitt, [AnsibleForms-Runner](../rte/runner/) |
-| [Überwachung](monitoring.html) | Health-Probes, Prometheus-Metriken und die Seite Status |
+| [Überwachung](monitoring.html) | Health-Probes für einen Load Balancer oder Kubernetes und Prometheus-Metriken |
 | [Tracing](tracing.html) | Ein OpenTelemetry-Trace jedes Jobs, für Jaeger oder Grafana Tempo |
 | [Wartung](../maintenance.html) | Die Aufgaben, die AnsibleForms von selbst ausführt, und die Bereinigung alter Jobs |

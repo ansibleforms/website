@@ -4,7 +4,7 @@ title: "Versleutelingssleutels"
 nav_order: 4
 has_children: true
 has_toc: false
-translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
+translated_from: cd6717dc660d1e7772611bbdceee37cba883f79e
 ---
 
 # Versleutelingssleutels
@@ -34,7 +34,7 @@ Stel beide in voordat de instantie echte gegevens bevat:
 2. Zet ze in de omgeving van de server, nooit in een bestand dat je commit.
 3. Bewaar van beide een kopie in je geheimenbeheerder: AnsibleForms toont ze nooit, en laat ze weg uit zijn back-ups.
 
-Zolang er een ontbreekt, logt elke start een `[SECURITY]`-waarschuwing, en is de controle **Geheimen** van [Monitoring](../production/monitoring.html) oranjegeel.
+Zolang er een ontbreekt, logt elke start een `[SECURITY]`-waarschuwing, en is de controle **Geheimen** van [Status](../observability/status.html) oranjegeel.
 
 ---
 

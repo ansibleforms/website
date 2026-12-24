@@ -4,7 +4,7 @@ title: "Härtung"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # Härtung
@@ -140,6 +140,6 @@ Einige [Rollenoptionen](../repositories/role-options.html) gewähren mehr, als i
 | `allowFileUploads` | Lässt den Benutzer Dateien über die Dateifelder eines Formulars hochladen. Für jeden Benutzer eingeschaltet, sofern keine Rolle es ausschaltet. |
 | `allowChat`, `allowMcp` | Lassen den Benutzer den Chat-Assistenten und den MCP-Server verwenden, wenn sie eingeschaltet sind. `allowChat` ist für jeden Benutzer eingeschaltet, sofern keine Rolle es ausschaltet, und `allowMcp` folgt `allowChat`, sofern keine Rolle es setzt. |
 
-Ein Benutzer ohne die Rolle `admin` erhält keine der obigen Optionen auf Admin-Ebene, sofern keine Rolle sie ihm gibt. Setzt die Rolle `admin` keine Optionen, erhalten ihre Benutzer `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` und ab 7.7.0 `allowApiTokens`. `extendedTokenExpiration` bleibt selbst für die Rolle `admin` aus: Setzen Sie es bei den Rollen, die es brauchen.
+Ein Benutzer ohne die Rolle `admin` erhält keine der obigen Optionen auf Admin-Ebene, sofern keine Rolle sie ihm gibt. Setzt die Rolle `admin` keine Optionen, erhalten ihre Benutzer `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `showObservability`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` und ab 7.7.0 `allowApiTokens`. `extendedTokenExpiration` bleibt selbst für die Rolle `admin` aus: Setzen Sie es bei den Rollen, die es brauchen.
 
 Setzen mehrere Rollen eines Benutzers dieselbe Option, gewinnt `false`, außer bei `admin`, für das eine einzige Rolle genügt. Die Optionen der Rolle `default` ergänzen nur die Optionen, die keine der eigenen Rollen des Benutzers setzt; sie setzen sie nie außer Kraft.

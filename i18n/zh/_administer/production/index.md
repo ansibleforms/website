@@ -3,7 +3,7 @@ layout: default
 title: "生产环境运行"
 nav_order: 1
 permalink: /production/
-translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
+translated_from: 0e667e2eaf74ea7f834d8d58dafd57d0ecb39552
 ---
 
 # 生产环境运行
@@ -50,8 +50,9 @@ translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
 |---|---|
 | [网络](../network.html) | AnsibleForms 前面的反向代理，以及 HTTPS |
 | [备份](backups.html) | 每晚备份、备份的内容、恢复，以及还需要保存什么 |
-| [日志](logs.html) | 日志文件、syslog、审计记录，以及作业和审计条目的保留 |
+| [可观测性页面](../observability/) | 实例当前的运行状况，以及实例上发生过什么 |
+| [服务器日志](logs.html) | 日志文件、syslog，以及作业和审计条目的保留时长 |
 | [扩展](scaling.html) | 多个控制器节点加一个 worker；运行器有单独的章节，见 [AnsibleForms 运行器](../rte/runner/) |
-| [监控](monitoring.html) | 健康探针、Prometheus 指标和状态页面 |
+| [监控](monitoring.html) | 用于负载均衡器或 Kubernetes 的健康探针，以及 Prometheus 指标 |
 | [追踪](tracing.html) | 每个作业的 OpenTelemetry 追踪，用于 Jaeger 或 Grafana Tempo |
 | [维护](../maintenance.html) | AnsibleForms 自动运行的任务，以及旧作业的清理 |

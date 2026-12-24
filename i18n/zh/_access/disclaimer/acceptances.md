@@ -3,7 +3,7 @@ layout: default
 title: "接受记录"
 parent: "免责声明"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # 接受记录
@@ -51,4 +51,4 @@ translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
 
 ## 在审计日志中
 
-[审计日志](../production/logs.html#audit-trail) 还会记录每次接受、每次拒绝以及免责声明的每次更改。拒绝只显示在那里，不显示在 **接受记录** 选项卡上。
+[审计日志](../observability/audit-log.html) 还会记录每次接受、每次拒绝以及免责声明的每次更改。拒绝只显示在那里，不显示在 **接受记录** 选项卡上。

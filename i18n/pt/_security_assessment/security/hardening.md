@@ -4,7 +4,7 @@ title: "Endurecimento"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # Endurecimento
@@ -140,6 +140,6 @@ Algumas [opções de função](../repositories/role-options.html) dão mais do q
 | `allowFileUploads` | Deixa o utilizador carregar ficheiros pelos campos de ficheiro de um formulário. Ligada para todos os utilizadores a menos que uma função a desligue. |
 | `allowChat`, `allowMcp` | Deixam o utilizador usar o assistente de chat e o servidor MCP, quando estão ligados. `allowChat` está ligada para todos os utilizadores a menos que uma função a desligue, e `allowMcp` segue `allowChat` a menos que uma função a defina. |
 
-Um utilizador sem a função `admin` não recebe nenhuma das opções de nível de admin acima a menos que uma função lha dê. Quando a função `admin` não define opções, os seus utilizadores recebem `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` e, a partir da 7.7.0, `allowApiTokens`. `extendedTokenExpiration` fica desligada mesmo para a função `admin`: defina-a nas funções que precisam dela.
+Um utilizador sem a função `admin` não recebe nenhuma das opções de nível de admin acima a menos que uma função lha dê. Quando a função `admin` não define opções, os seus utilizadores recebem `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `showObservability`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` e, a partir da 7.7.0, `allowApiTokens`. `extendedTokenExpiration` fica desligada mesmo para a função `admin`: defina-a nas funções que precisam dela.
 
 Quando várias funções de um utilizador definem a mesma opção, `false` ganha, exceto em `admin`, que basta uma função para dar. As opções da função `default` só preenchem as opções que nenhuma das funções próprias do utilizador define; nunca se sobrepõem a elas.

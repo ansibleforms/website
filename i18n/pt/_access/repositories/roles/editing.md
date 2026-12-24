@@ -3,7 +3,7 @@ layout: default
 title: "Editar funções na aplicação"
 parent: "Funções"
 nav_order: 5
-translated_from: 0fe5493f34e61bb4c715ebb7208101a233c87ac7
+translated_from: ea5195e8d27a358197018b067109d82e927fea72
 ---
 
 # Editar funções na aplicação
@@ -30,7 +30,7 @@ As funções editam-se em **Definições > Acesso > Funções**, e uma gravaçã
 | Passo | O que pede |
 |---|---|
 | **Detalhes** | O nome, único entre as funções, e a descrição. **Seguinte** espera por um nome que nenhuma outra função tenha |
-| **Permissões** | As [opções de função](../role-options.html), nos seus quatro grupos, a partir das predefinições de todos |
+| **Permissões** | As [opções de função](../role-options.html), nos seus cinco grupos, a partir das predefinições de todos |
 | **Utilizadores** | Os utilizadores que a função nomeia, cada um escolhido com **Adicionar utilizador** |
 | **Grupos** | Os grupos que a função nomeia, cada um escolhido com **Adicionar grupo** |
 

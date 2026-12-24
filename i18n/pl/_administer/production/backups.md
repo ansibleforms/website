@@ -4,7 +4,7 @@ title: "Kopie zapasowe"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5b736b5e4e43d6ee944ab5c28e135fc2b52c2719
+translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
 ---
 
 # Kopie zapasowe
@@ -104,7 +104,7 @@ Kopia zapasowa opuszcza hosta i wraca na niego lub trafia na inny jako jeden pli
 | **Pobierz** | W menu wiersza kopii zapasowej i na jej stronie, od wersji 7.4.0. Zapisuje folder kopii zapasowej jako `ansibleforms-backup-<folder>.tar.gz`. |
 | **Importuj kopię zapasową** | Nad listą, od wersji 7.11.0. Przyjmuje pobrany plik i opcjonalny opis, który zastępuje własny opis archiwum, i dodaje go do listy jako nową kopię zapasową. Niczego jeszcze nie przywraca. |
 
-Import przyjmuje najwyżej 10 GiB, a po rozpakowaniu 20 GiB. Archiwum, które nie jest kopią zapasową utworzoną przez AnsibleForms lub nie ma zrzutu bazy danych, jest odrzucane. Obie akcje są zapisywane w [śladzie audytu](logs.html#audit-trail). Pobrany plik zawiera całą bazę danych i plik środowiska z pozostałymi poświadczeniami, takimi jak `DB_PASSWORD`, więc chroń go tak samo jak samą instancję.
+Import przyjmuje najwyżej 10 GiB, a po rozpakowaniu 20 GiB. Archiwum, które nie jest kopią zapasową utworzoną przez AnsibleForms lub nie ma zrzutu bazy danych, jest odrzucane. Obie akcje są zapisywane w [śladzie audytu](../observability/audit-log.html). Pobrany plik zawiera całą bazę danych i plik środowiska z pozostałymi poświadczeniami, takimi jak `DB_PASSWORD`, więc chroń go tak samo jak samą instancję.
 
 ---
 

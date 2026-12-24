@@ -11,13 +11,13 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
+translated_from: 8e48cbdfd99737efce6489df13935121190c646a
 ---
 
 # Administração
 {: .no_toc }
 
-O menu Definições: o sistema, a sua aparência, o acesso, as ligações e os registos
+O menu Definições: o sistema, a sua aparência, o acesso e as ligações, e as páginas de observabilidade
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ O menu Definições: o sistema, a sua aparência, o acesso, as ligações e os r
 
 ## O menu Definições
 
-**Definições** no cabeçalho abre as páginas de administração, agrupadas no menu da esquerda em **Sistema**, **Aparência**, **Acesso**, **Ligações** e **Registos**. Cada entrada só aparece a um utilizador com a opção de função de que a sua página precisa: `allowBackupOps` para **Cópias de segurança**, `showLogs` para **Registo do servidor** e `showSettings` para todas as outras páginas. A partir da 7.3.0, três opções abrem uma parte delas sem o resto:
+**Definições** no cabeçalho abre as páginas de administração, agrupadas no menu da esquerda em **Sistema**, **Aparência**, **Acesso** e **Ligações**. Cada entrada só aparece a um utilizador com a opção de função de que a sua página precisa: `allowBackupOps` para **Cópias de segurança** e `showSettings` para todas as outras páginas. A partir da 7.3.0, três opções abrem uma parte delas sem o resto:
 
 | Opção de função | Abre |
 |---|---|
 | `showAppearanceSettings` | As páginas de **Aparência** |
+| `showAccessSettings` | As páginas de **Acesso**, exceto **LDAP** e **SSO**, a partir da 7.13.0; só pode ser alterado o que não tem mais direitos do que o próprio utilizador |
 | `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog**; os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
-| `showAuditLog` | O **Registo de auditoria** |
 
 Consulte [Funções](../repositories/role-options.html) para as opções de função.
 
@@ -62,7 +62,6 @@ A própria instância: as suas definições, a sua saúde e as suas cópias de s
 | Página | Para que serve |
 |---|---|
 | **Geral** | As variáveis de ambiente, em separadores de Servidor a Registo. Consulte [Variáveis de ambiente](../customization/). |
-| **Estado** | A saúde da instância e dos sistemas de que depende, nos separadores Verificações e Informação. Consulte [Monitorização](../production/monitoring.html). |
 | **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados e das pastas locais do Designer. Consulte [Cópias de segurança](../production/backups.html). |
 
 ![Definições > Geral](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ Os sistemas a que o AnsibleForms chega, e com o que inicia sessão neles.
 
 ---
 
-## Registos
+## Observabilidade
 
-O que aconteceu na instância.
+Como está a instância e o que aconteceu nela, em **Observabilidade** no cabeçalho a partir da 7.13.0. Consulte [As páginas de observabilidade](../observability/).
 
-| Página | Para que serve |
+| Página | O que mostra |
 |---|---|
-| **Registo de auditoria** | Quem alterou o quê, e se foi permitido, filtrado por utilizador, ação e resultado. Consulte [Registo de auditoria](../production/logs.html#audit-trail). |
-| **Registo do servidor** | O próprio registo do servidor, para resolução de problemas. Consulte [Registos](../production/logs.html). |
+| [**Resumo**](../observability/summary.html) | O que está em execução agora, como correu o dia e o que precisa de atenção |
+| [**Topologia**](../observability/topology.html) | Os nós controladores, os runners e os builders, e como cada um está ligado |
+| [**Recursos**](../observability/resources.html) | A CPU, a memória e o disco que o servidor usa |
+| [**Estado**](../observability/status.html) | A saúde da instância e dos sistemas de que depende |
+| [**Registo de auditoria**](../observability/audit-log.html) | Quem alterou o quê, e se foi permitido |
+| [**Registo do servidor**](../production/logs.html) | O próprio registo do servidor, para resolução de problemas |
 
 ### Registo do servidor
 
 As últimas linhas do registo de hoje, a mais recente em baixo, seguidas à medida que são escritas. A data antes da caixa de pesquisa abre outro dia, e a caixa de pesquisa filtra as linhas (uma expressão regular). **Repor** volta ao registo de hoje sem pesquisa, e **Transferir** guarda todo o registo do dia mostrado.
 
-![Registos > Registo do servidor](../assets/screenshots/logs.jpg)
+![Observabilidade > Registo do servidor](../assets/screenshots/logs.jpg)
 
 ---
 

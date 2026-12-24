@@ -225,7 +225,7 @@ It is the MySQL database `AnsibleForms`, created at the first start unless `ALLO
 | **Appearance** | The [appearance](appearance.html) settings, the labels and the announcements | Yes |
 | **Disclaimer** | The versions of the [disclaimer](disclaimer.html), and who accepted them | Yes, the versions |
 | **API tokens** | Which [API tokens](profile/api-token.html) users made, not the tokens themselves, and the sessions ended early | No |
-| **Audit log** | Who changed what, and when (see [Logs](production/logs.html)) | No |
+| **Audit log** | Who changed what, and when (see [Audit log](observability/audit-log.html)) | No |
 
 ### In the persistent folder
 {: .no_toc }

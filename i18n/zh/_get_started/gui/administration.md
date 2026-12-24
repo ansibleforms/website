@@ -11,13 +11,13 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
+translated_from: 8e48cbdfd99737efce6489df13935121190c646a
 ---
 
 # 管理
 {: .no_toc }
 
-设置菜单：系统、外观、访问、连接和日志
+设置菜单（系统、外观、访问和连接）以及可观测性页面
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 
 ## 设置菜单
 
-页眉中的 **设置** 会打开管理页面，这些页面在左侧菜单中分组为 **系统**、**外观**、 **访问**、**连接** 和 **日志**。每个条目只对拥有其页面所需角色选项的用户显示： **备份** 需要 `allowBackupOps`，**服务器日志** 需要 `showLogs`，其他所有页面需要 `showSettings`。从 7.3.0 起，有三个选项可以只打开其中一部分页面：
+页眉中的 **设置** 会打开管理页面，这些页面在左侧菜单中分组为 **系统**、**外观**、**访问** 和 **连接**。每个条目只对拥有其页面所需角色选项的用户显示： **备份** 需要 `allowBackupOps`，其他所有页面需要 `showSettings`。从 7.3.0 起，有三个选项可以只打开其中一部分页面：
 
 | 角色选项 | 打开的页面 |
 |---|---|
 | `showAppearanceSettings` | **外观** 页面 |
+| `showAccessSettings` | **访问** 页面，**LDAP** 和 **SSO** 除外（从 7.13.0 起）；只能修改权限不超过用户自身的内容 |
 | `showConnectionsSettings` | **连接** 页面，**Syslog** 除外；仓库、密钥库和受保护的凭据仍只能由管理员修改 |
-| `showAuditLog` | **审计日志** |
 
 关于角色选项，参见 [角色](../repositories/role-options.html)。
 
@@ -62,7 +62,6 @@ translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 | 页面 | 用途 |
 |---|---|
 | **常规** | 环境变量，分布在从服务器到日志的各个选项卡中。参见 [环境变量](../customization/)。 |
-| **状态** | 实例及其所依赖系统的健康状况，分为检查项和信息两个选项卡。参见 [监控](../production/monitoring.html)。 |
 | **备份** | 创建、还原和删除数据库和设计器本地文件夹的备份。参见 [备份](../production/backups.html)。 |
 
 ![设置 > 常规](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 
 ---
 
-## 日志
+## 可观测性
 
-实例上发生了什么。
+实例的运行状况以及实例上发生过什么，从 7.13.0 起位于页眉的 **可观测性** 下。参见 [可观测性页面](../observability/)。
 
-| 页面 | 用途 |
+| 页面 | 显示内容 |
 |---|---|
-| **审计日志** | 谁修改了什么，以及是否被允许，可按用户、操作和结果筛选。参见 [审计记录](../production/logs.html#audit-trail)。 |
-| **服务器日志** | 服务器自身的日志，用于故障排查。参见 [日志](../production/logs.html)。 |
+| [**摘要**](../observability/summary.html) | 当前正在运行什么、今天的情况如何以及哪些需要关注 |
+| [**拓扑**](../observability/topology.html) | 控制器节点、运行器和构建器，以及各自的连接方式 |
+| [**资源**](../observability/resources.html) | 服务器使用的 CPU、内存和磁盘 |
+| [**状态**](../observability/status.html) | 实例及其所依赖系统的健康状况 |
+| [**审计日志**](../observability/audit-log.html) | 谁修改了什么，以及是否被允许 |
+| [**服务器日志**](../production/logs.html) | 服务器自身的日志，用于故障排查 |
 
 ### 服务器日志
 
 今天日志的最后几行，最新的在底部，写入时会持续跟踪显示。搜索框前的日期可打开另一天的日志，搜索框用于筛选日志行（正则表达式）。**重置** 会回到今天的日志并清除搜索，**下载** 会保存所显示日期的完整日志。
 
-![日志 > 服务器日志](../assets/screenshots/logs.jpg)
+![可观测性 > 服务器日志](../assets/screenshots/logs.jpg)
 
 ---
 

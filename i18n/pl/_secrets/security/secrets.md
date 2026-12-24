@@ -4,7 +4,7 @@ title: "Klucze szyfrowania"
 nav_order: 4
 has_children: true
 has_toc: false
-translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
+translated_from: cd6717dc660d1e7772611bbdceee37cba883f79e
 ---
 
 # Klucze szyfrowania
@@ -34,7 +34,7 @@ Ustaw oba, zanim instancja będzie zawierać prawdziwe dane:
 2. Umieść je w środowisku serwera, nigdy w pliku, który commitujesz.
 3. Zachowaj kopię obu w swoim menedżerze sekretów: AnsibleForms nigdy ich nie pokazuje i pomija je w swoich kopiach zapasowych.
 
-Dopóki któregoś brakuje, każdy start zapisuje w dzienniku ostrzeżenie `[SECURITY]`, a kontrola **Sekrety** w [Monitorowaniu](../production/monitoring.html) jest bursztynowa.
+Dopóki któregoś brakuje, każdy start zapisuje w dzienniku ostrzeżenie `[SECURITY]`, a kontrola **Sekrety** w [Stan](../observability/status.html) jest bursztynowa.
 
 ---
 

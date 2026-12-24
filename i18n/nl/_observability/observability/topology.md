@@ -1,0 +1,40 @@
+---
+layout: default
+title: "Topologie"
+nav_order: 3
+translated_from: 85cc3a83b0dcca59edbc839dab8af85219276037
+---
+
+# Topologie
+{: .no_toc }
+
+De controllernodes, de runners en de builders, en hoe elk verbonden is
+{: .fs-6 .fw-300 }
+
+1. TOC
+{:toc}
+
+---
+
+## De graaf
+
+De controllernodes staan links, de builders rechts en de runners eronder. De lijn naar elk is doorgetrokken zolang hij verbonden is en anders gestreept. Je kunt de graaf slepen, zoomen en op volledig scherm openen. Hij ververst elke 10 seconden, en **Vernieuwen** vraagt elke runner opnieuw.
+
+---
+
+## De details van een kaart
+
+Een klik op een kaart toont wat erover bekend is:
+
+* De status, en de reden wanneer hij niet verbonden is
+* De versie, gemarkeerd wanneer die ouder is dan die van de controller
+* De jobs die er nu op draaien
+* **Verbinding testen** en een knop naar de pagina ervan, voor een gebruiker die die pagina mag openen
+
+Een runner of een builder die op goedkeuring wacht, wordt daar goedgekeurd of afgewezen, door een gebruiker die dat mag.
+
+---
+
+## Een runner of builder toevoegen
+
+Een admin kan vanaf deze pagina een runner toevoegen, en een gebruiker met de rolinstelling `manageBuilders` een builder. De dialogen zijn die van **Instellingen > Verbindingen**.

@@ -3,7 +3,7 @@ layout: default
 title: "Acceptations"
 parent: "Avertissement"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Acceptations
@@ -51,4 +51,4 @@ Leurs acceptations sont effacées, et l'avertissement leur est présenté à leu
 
 ## Dans le journal d'audit
 
-Le [journal d'audit](../production/logs.html#audit-trail) enregistre aussi chaque acceptation, chaque refus et chaque modification de l'avertissement. Un refus se voit là, pas dans l'onglet **Acceptations**.
+Le [journal d'audit](../observability/audit-log.html) enregistre aussi chaque acceptation, chaque refus et chaque modification de l'avertissement. Un refus se voit là, pas dans l'onglet **Acceptations**.

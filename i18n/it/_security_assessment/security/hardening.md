@@ -4,7 +4,7 @@ title: "Hardening"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # Hardening
@@ -140,6 +140,6 @@ Alcune [opzioni dei ruoli](../repositories/role-options.html) concedono più di 
 | `allowFileUploads` | Permette all'utente di caricare file tramite i campi file di un modulo. Attiva per ogni utente a meno che un ruolo non la disattivi. |
 | `allowChat`, `allowMcp` | Permettono all'utente di usare l'assistente chat e il server MCP, quando sono attivati. `allowChat` è attiva per ogni utente a meno che un ruolo non la disattivi, e `allowMcp` segue `allowChat` a meno che un ruolo non la imposti. |
 
-Un utente senza il ruolo `admin` non riceve nessuna delle opzioni di livello admin qui sopra a meno che un ruolo non gliele conceda. Quando il ruolo `admin` non imposta nessuna opzione, i suoi utenti ricevono `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` e, dalla 7.7.0, `allowApiTokens`. `extendedTokenExpiration` resta disattivata anche per il ruolo `admin`: impostala sui ruoli che ne hanno bisogno.
+Un utente senza il ruolo `admin` non riceve nessuna delle opzioni di livello admin qui sopra a meno che un ruolo non gliele conceda. Quando il ruolo `admin` non imposta nessuna opzione, i suoi utenti ricevono `showSettings`, `showDesigner`, `showLogs`, `showAuditLog`, `showObservability`, `allowBackupOps`, `allowRteBuild`, `manageBuilders`, `allowJobRelaunch`, `showAllJobLogs`, `manageAllJobs`, `allowScheduledJobs`, `allowStoredJobsShare`, `allowStoredJobsViewAll` e, dalla 7.7.0, `allowApiTokens`. `extendedTokenExpiration` resta disattivata anche per il ruolo `admin`: impostala sui ruoli che ne hanno bisogno.
 
 Quando più ruoli di un utente impostano la stessa opzione, vince `false`, tranne che per `admin`, per cui basta un solo ruolo che la conceda. Le opzioni del ruolo `default` completano solo le opzioni che nessuno dei ruoli propri dell'utente imposta; non prevalgono mai su di essi.

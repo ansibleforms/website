@@ -4,7 +4,7 @@ title: "Claves de cifrado"
 nav_order: 4
 has_children: true
 has_toc: false
-translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
+translated_from: cd6717dc660d1e7772611bbdceee37cba883f79e
 ---
 
 # Claves de cifrado
@@ -34,7 +34,7 @@ Define ambos antes de que la instancia contenga datos reales:
 2. Ponlos en el entorno del servidor, nunca en un archivo del que hagas commit.
 3. Guarda una copia de ambos en tu gestor de secretos: AnsibleForms nunca los muestra, y no los incluye en sus copias de seguridad.
 
-Mientras falte uno, cada arranque registra un aviso `[SECURITY]`, y la comprobación **Secretos** de [Monitorización](../production/monitoring.html) está en ámbar.
+Mientras falte uno, cada arranque registra un aviso `[SECURITY]`, y la comprobación **Secretos** de [Estado](../observability/status.html) está en ámbar.
 
 ---
 

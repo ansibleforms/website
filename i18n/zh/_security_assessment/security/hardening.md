@@ -4,7 +4,7 @@ title: "加固"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # 加固
@@ -140,6 +140,6 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 | `allowFileUploads` | 允许用户通过表单的文件字段上传文件。除非某个角色将其关闭，否则对所有用户都是打开的。 |
 | `allowChat`、`allowMcp` | 在聊天助手和 MCP 服务器打开时，允许用户使用它们。除非某个角色将其关闭，否则 `allowChat` 对所有用户都是打开的；除非某个角色设置了 `allowMcp`，否则它跟随 `allowChat`。 |
 
-没有 `admin` 角色的用户不会获得上述任何管理员级别的选项，除非某个角色授予了它们。当 `admin` 角色没有设置任何选项时，其用户会获得 `showSettings`、`showDesigner`、`showLogs`、`showAuditLog`、`allowBackupOps`、`allowRteBuild`、`manageBuilders`、`allowJobRelaunch`、`showAllJobLogs`、`manageAllJobs`、`allowScheduledJobs`、`allowStoredJobsShare`、`allowStoredJobsViewAll`，以及从 7.7.0 起的 `allowApiTokens`。`extendedTokenExpiration` 即使对 `admin` 角色也保持关闭：请在需要它的角色上设置。
+没有 `admin` 角色的用户不会获得上述任何管理员级别的选项，除非某个角色授予了它们。当 `admin` 角色没有设置任何选项时，其用户会获得 `showSettings`、`showDesigner`、`showLogs`、`showAuditLog`、`showObservability`、`allowBackupOps`、`allowRteBuild`、`manageBuilders`、`allowJobRelaunch`、`showAllJobLogs`、`manageAllJobs`、`allowScheduledJobs`、`allowStoredJobsShare`、`allowStoredJobsViewAll`，以及从 7.7.0 起的 `allowApiTokens`。`extendedTokenExpiration` 即使对 `admin` 角色也保持关闭：请在需要它的角色上设置。
 
 当用户的多个角色设置了同一选项时，`false` 优先，但 `admin` 除外，只要有一个角色授予它就足够了。`default` 角色的选项只补充用户自己的角色都没有设置的选项；它们永远不会推翻这些角色的设置。

@@ -2,7 +2,7 @@
 layout: default
 title: "Uzyskiwanie pomocy"
 nav_order: 4
-translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
+translated_from: feceee6e8fabbe163b7f578b244e5ef52f2bcc94
 ---
 
 # Uzyskiwanie pomocy
@@ -22,7 +22,7 @@ Większość odpowiedzi jest już spisana; szybkie sprawdzenie często oszczędz
 
 1. Przeszukaj tę witrynę polem wyszukiwania na górze każdej strony.
 2. Wyszukaj dokładny komunikat błędu w [Rozwiązywaniu problemów](troubleshooting.html) i przejrzyj [FAQ](faq.html).
-3. Sprawdź **Ustawienia > Dzienniki > Dziennik serwera** i **Ustawienia > System > Stan**, które zgłaszają większość problemów z konfiguracją.
+3. Sprawdź **Obserwowalność > Dzienniki > Dziennik serwera** i **Obserwowalność > Przegląd > Stan**, które zgłaszają większość problemów z konfiguracją.
 4. Sprawdź [Dziennik zmian](changelog.html): problem może być już naprawiony w nowszym wydaniu.
 
 ---

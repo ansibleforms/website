@@ -157,6 +157,9 @@ collections:
   notifications:
     permalink: "/:path:output_ext"
     output: true
+  observability:
+    permalink: "/:path:output_ext"
+    output: true
   administer:
     permalink: "/:path:output_ext"
     output: true
@@ -214,6 +217,10 @@ just_the_docs:
     notifications:
       name: Notifications
       icon: bell
+      nav_fold: true
+    observability:
+      name: Observability
+      icon: chart-line
       nav_fold: true
     administer:
       name: Administration

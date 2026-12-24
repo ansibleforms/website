@@ -3,7 +3,7 @@ layout: default
 title: "Modificare i ruoli nell'app"
 parent: "Ruoli"
 nav_order: 5
-translated_from: 0fe5493f34e61bb4c715ebb7208101a233c87ac7
+translated_from: ea5195e8d27a358197018b067109d82e927fea72
 ---
 
 # Modificare i ruoli nell'app
@@ -30,7 +30,7 @@ I ruoli si modificano in **Impostazioni > Accesso > Ruoli**, e un salvataggio li
 | Passaggio | Cosa chiede |
 |---|---|
 | **Dettagli** | Il nome, unico tra i ruoli, e la descrizione. **Avanti** attende un nome che nessun altro ruolo abbia |
-| **Permessi** | Le [opzioni dei ruoli](../role-options.html), nei loro quattro gruppi, partendo dai valori predefiniti di tutti |
+| **Permessi** | Le [opzioni dei ruoli](../role-options.html), nei loro cinque gruppi, partendo dai valori predefiniti di tutti |
 | **Utenti** | Gli utenti che il ruolo indica, ciascuno scelto con **Aggiungi utente** |
 | **Gruppi** | I gruppi che il ruolo indica, ciascuno scelto con **Aggiungi gruppo** |
 

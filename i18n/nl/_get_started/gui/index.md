@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 description: "Schermafbeeldingen en een rondleiding door de grafische gebruikersinterface"
 permalink: /gui/
-translated_from: f744672085dae1eac380be177c659c1f6afc8a45
+translated_from: 7fb76e56e22bace594eac4d614d6a74a0bf94ba2
 ---
 
 # Rondleiding door de interface
@@ -29,5 +29,5 @@ Elke groep schermen heeft een eigen pagina:
 |---|---|
 | [Formulieren en jobs](forms-and-jobs.html) | Aanmelden, het dashboard, een formulier invullen en de jobs ervan volgen |
 | [Designer en git](designer-and-git.html) | Formulieren bewerken en ze in git bewaren |
-| [Beheer](administration.html) | Het menu Instellingen: het systeem, het uiterlijk, toegang, verbindingen en logs |
+| [Beheer](administration.html) | Het menu Instellingen: het systeem, het uiterlijk, toegang en verbindingen, en de observability-pagina's |
 | [Persoonlijke instellingen](personal-settings.html) | Je profiel en het donkere thema |

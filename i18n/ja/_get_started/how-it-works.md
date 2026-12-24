@@ -2,7 +2,7 @@
 layout: default
 title: "仕組み"
 nav_order: 2
-translated_from: 7d66debcac6068262f69c4cb4e81bcf28421fd6f
+translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 ---
 
 # 仕組み
@@ -226,7 +226,7 @@ MySQL データベース `AnsibleForms` です。 `ALLOW_SCHEMA_CREATION` が `0
 | **外観** | [外観](appearance.html) の設定、ラベル、お知らせ | はい |
 | **免責事項** | [免責事項](disclaimer.html) の版と、それらに同意した人 | はい（版） |
 | **API トークン** | ユーザーが作成した [API トークン](profile/api-token.html) の一覧（トークン自体は含みません）と、早期に終了したセッション | いいえ |
-| **監査ログ** | 誰が、いつ、何を変更したか（ [ログ](production/logs.html) を参照） | いいえ |
+| **監査ログ** | 誰が、いつ、何を変更したか（ [監査ログ](observability/audit-log.html) を参照） | いいえ |
 
 ### 永続フォルダー
 {: .no_toc }

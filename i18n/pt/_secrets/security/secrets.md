@@ -4,7 +4,7 @@ title: "Chaves de cifragem"
 nav_order: 4
 has_children: true
 has_toc: false
-translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
+translated_from: cd6717dc660d1e7772611bbdceee37cba883f79e
 ---
 
 # Chaves de cifragem
@@ -34,7 +34,7 @@ Defina ambos antes de a instância conter dados reais:
 2. Ponha-os no ambiente do servidor, nunca num ficheiro de que faça commit.
 3. Guarde uma cópia de ambos no seu gestor de segredos: o AnsibleForms nunca os mostra, e deixa-os de fora das suas cópias de segurança.
 
-Enquanto faltar um deles, cada arranque regista um aviso `[SECURITY]`, e a verificação **Segredos** da [Monitorização](../production/monitoring.html) fica âmbar.
+Enquanto faltar um deles, cada arranque regista um aviso `[SECURITY]`, e a verificação **Segredos** da [Estado](../observability/status.html) fica âmbar.
 
 ---
 

@@ -103,7 +103,7 @@ A backup leaves the host, and comes back or goes to another host, as one `.tar.g
 | **Download** | In a backup's row menu and on its page, from 7.4.0. Saves the backup folder as `ansibleforms-backup-<folder>.tar.gz`. |
 | **Import backup** | Above the list, from 7.11.0. Takes a downloaded file and an optional description, which replaces the archive's own, and adds it to the list as a new backup. Nothing is restored yet. |
 
-An import takes at most 10 GiB, and 20 GiB unpacked. An archive that is not a backup made by AnsibleForms, or that has no database dump, is refused. Both actions are written to the [audit trail](logs.html#audit-trail). A downloaded file holds the whole database and the environment file with its other credentials, such as `DB_PASSWORD`, so keep it as safe as the instance itself.
+An import takes at most 10 GiB, and 20 GiB unpacked. An archive that is not a backup made by AnsibleForms, or that has no database dump, is refused. Both actions are written to the [audit trail](../observability/audit-log.html). A downloaded file holds the whole database and the environment file with its other credentials, such as `DB_PASSWORD`, so keep it as safe as the instance itself.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: "Cómo funciona"
 nav_order: 2
-translated_from: 7d66debcac6068262f69c4cb4e81bcf28421fd6f
+translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 ---
 
 # Cómo funciona
@@ -226,7 +226,7 @@ Es la base de datos MySQL `AnsibleForms`, creada en el primer arranque salvo que
 | **Apariencia** | Los ajustes de [apariencia](appearance.html), las etiquetas y los anuncios | Sí |
 | **Aviso legal** | Las versiones del [aviso legal](disclaimer.html), y quién las aceptó | Sí, las versiones |
 | **Tokens de API** | Qué [tokens de API](profile/api-token.html) crearon los usuarios, no los propios tokens, y las sesiones terminadas antes de tiempo | No |
-| **Registro de auditoría** | Quién cambió qué, y cuándo (consulta [Logs](production/logs.html)) | No |
+| **Registro de auditoría** | Quién cambió qué, y cuándo (consulta [Registro de auditoría](observability/audit-log.html)) | No |
 
 ### En la carpeta persistente
 {: .no_toc }

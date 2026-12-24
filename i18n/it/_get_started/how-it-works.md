@@ -2,7 +2,7 @@
 layout: default
 title: "Come funziona"
 nav_order: 2
-translated_from: 7d66debcac6068262f69c4cb4e81bcf28421fd6f
+translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 ---
 
 # Come funziona
@@ -226,7 +226,7 @@ Git non contiene mai un segreto: un file nomina una variabile, come `${LDAP_BIND
 | **Aspetto** | Le impostazioni dell'[aspetto](appearance.html), le etichette e gli annunci | Sì |
 | **Disclaimer** | Le versioni del [disclaimer](disclaimer.html), e chi le ha accettate | Sì, le versioni |
 | **Token API** | Quali [token API](profile/api-token.html) hanno creato gli utenti, non i token stessi, e le sessioni terminate in anticipo | No |
-| **Registro di audit** | Chi ha cambiato cosa, e quando (vedi [Log](production/logs.html)) | No |
+| **Registro di audit** | Chi ha cambiato cosa, e quando (vedi [Registro di audit](observability/audit-log.html)) | No |
 
 ### Nella cartella persistente
 {: .no_toc }

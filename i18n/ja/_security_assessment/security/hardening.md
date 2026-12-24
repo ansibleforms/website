@@ -4,7 +4,7 @@ title: "セキュリティ強化"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # セキュリティ強化
@@ -140,6 +140,6 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 | `allowFileUploads` | フォームのファイルフィールドからファイルをアップロードできるようにします。ロールでオフにしない限り、すべてのユーザーでオンです。 |
 | `allowChat` 、 `allowMcp` | オンになっている場合に、チャットアシスタントと MCP サーバーを使えるようにします。 `allowChat` はロールでオフにしない限りすべてのユーザーでオンで、 `allowMcp` はロールで設定しない限り `allowChat` に従います。 |
 
-`admin` ロールのないユーザーは、ロールで与えられない限り、上記の管理者レベルのオプションを何も得ません。 `admin` ロールがオプションを設定していない場合、そのユーザーには `showSettings` 、 `showDesigner` 、 `showLogs` 、 `showAuditLog` 、 `allowBackupOps` 、 `allowRteBuild` 、 `manageBuilders` 、 `allowJobRelaunch` 、 `showAllJobLogs` 、 `manageAllJobs` 、 `allowScheduledJobs` 、 `allowStoredJobsShare` 、 `allowStoredJobsViewAll` 、そして 7.7.0 からは `allowApiTokens` が付与されます。 `extendedTokenExpiration` は `admin` ロールでもオフのままです。必要なロールで設定してください。
+`admin` ロールのないユーザーは、ロールで与えられない限り、上記の管理者レベルのオプションを何も得ません。 `admin` ロールがオプションを設定していない場合、そのユーザーには `showSettings` 、 `showDesigner` 、 `showLogs` 、 `showAuditLog` 、 `showObservability` 、 `allowBackupOps` 、 `allowRteBuild` 、 `manageBuilders` 、 `allowJobRelaunch` 、 `showAllJobLogs` 、 `manageAllJobs` 、 `allowScheduledJobs` 、 `allowStoredJobsShare` 、 `allowStoredJobsViewAll` 、そして 7.7.0 からは `allowApiTokens` が付与されます。 `extendedTokenExpiration` は `admin` ロールでもオフのままです。必要なロールで設定してください。
 
 ユーザーの複数のロールが同じオプションを設定している場合は、 `false` が優先されます。ただし `admin` は例外で、1 つのロールが与えれば十分です。 `default` ロールオプションは、ユーザー自身のロールがどれも設定していないオプションを補うだけで、それらを覆すことはありません。

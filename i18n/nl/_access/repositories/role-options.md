@@ -3,7 +3,7 @@ layout: default
 title: "Rolinstellingen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 204348c87e05647d7b2437fab34ab7d799ac6e54
+translated_from: facb7a6bc9c3da708779d84d1190f79504ab930c
 ---
 
 # Rolinstellingen
@@ -23,17 +23,20 @@ Voor beheerders: elke instelling van een [rol](roles.html), wat ze toestaat en w
 
 ## De instellingen
 
-De `options` van een rol schakelen functies in of uit voor de leden ervan. De pagina van de rol toont ze in vier groepen, elke instelling met een (i) die zegt wat ze geeft, dezelfde tekst die de weergave **Rechten** van het profiel toont:
+De `options` van een rol schakelen functies in of uit voor de leden ervan. De pagina van de rol toont ze in vijf groepen, elke instelling met een (i) die zegt wat ze geeft, dezelfde tekst die de weergave **Rechten** van het profiel toont:
 
 | Instelling | Laat de gebruiker toe om | Standaard |
 |---|---|---|
 | **Instellingen** | | |
 | `showSettings` | Elke instellingenpagina te zien en te wijzigen; het serverlog en de back-ups hebben eigen instellingen | Alleen admins |
 | `showAppearanceSettings` | De instellingen voor het uiterlijk te wijzigen, zonder de andere instellingen (vanaf 7.3.0) | Uit |
+| `showAccessSettings` | Gebruikers, groepen, delegaties en de disclaimer te beheren, tot aan de eigen rechten, zonder de andere instellingen (vanaf 7.13.0) | Uit |
 | `showConnectionsSettings` | De verbindingsinstellingen te beheren (referenties, runners en meer), zonder de andere instellingen (vanaf 7.3.0) | Uit |
+| `allowBackupOps` | Back-ups van de database te maken en terug te zetten | Alleen admins |
+| **Observability** | | |
+| `showObservability` | Samenvatting, Topologie, Resources en Status te zien, zonder de instellingen (vanaf 7.13.0) | Alleen admins |
 | `showLogs` | Het serverlog te zien | Alleen admins |
 | `showAuditLog` | Het auditlogboek te zien, zonder de andere instellingen (vanaf 7.3.0) | Alleen admins |
-| `allowBackupOps` | Back-ups van de database te maken en terug te zetten | Alleen admins |
 | **Designer** | | |
 | `showDesigner` | De designer te zien en te gebruiken | Alleen admins |
 | `allowFormDesign` | De formulieren, de categorieën en de constanten in de designer te bewerken. Zonder deze instelling alleen-lezen (vanaf 7.3.0) | Aan |
@@ -79,7 +82,7 @@ De `options` van een rol schakelen functies in of uit voor de leden ervan. De pa
 
 Sommige instellingen omvatten andere, en de pagina van de rol toont de inbegrepen instellingen als aan en grijs:
 
-- **`showSettings`** geeft ook `showAppearanceSettings`, `showConnectionsSettings` en `showAuditLog`.
+- **`showSettings`** geeft ook `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` en `showAuditLog`.
 - **`manageAllJobs`** geeft ook `showAllJobLogs`, omdat handelen op de jobs van elke gebruiker betekent dat je ze ziet.
 - **De ontwerpinstellingen** tellen alleen mee met `showDesigner`, en `extendedTokenExpiration` alleen met `allowApiTokens`.
 - **`allowStoredJobsShare`** en **`allowStoredJobsViewAll`** hebben alleen effect samen met `allowStoredJobs`.

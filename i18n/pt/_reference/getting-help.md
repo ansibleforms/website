@@ -2,7 +2,7 @@
 layout: default
 title: "Obter ajuda"
 nav_order: 4
-translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
+translated_from: feceee6e8fabbe163b7f578b244e5ef52f2bcc94
 ---
 
 # Obter ajuda
@@ -22,7 +22,7 @@ A maior parte das respostas já está escrita; uma pesquisa rápida poupa muitas
 
 1. Pesquise neste site com a caixa de pesquisa no topo de cada página.
 2. Procure a mensagem de erro exata em [Resolução de problemas](troubleshooting.html), e dê uma vista de olhos às [FAQ](faq.html).
-3. Verifique **Definições > Registos > Registo do servidor** e **Definições > Sistema > Estado**, que comunicam a maioria dos problemas de configuração.
+3. Verifique **Observabilidade > Registos > Registo do servidor** e **Observabilidade > Visão geral > Estado**, que comunicam a maioria dos problemas de configuração.
 4. Verifique o [Registo de alterações](changelog.html): o problema pode já estar corrigido numa versão mais recente.
 
 ---

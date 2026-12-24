@@ -3,7 +3,7 @@ layout: default
 title: "Aceitações"
 parent: "Aviso legal"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Aceitações
@@ -51,4 +51,4 @@ As aceitações deles são apagadas, e o aviso legal aparece-lhes na página ou 
 
 ## No registo de auditoria
 
-O [registo de auditoria](../production/logs.html#audit-trail) também regista cada aceitação, cada recusa e cada alteração do aviso legal. Uma recusa aparece aí, não no separador **Aceitações**.
+O [registo de auditoria](../observability/audit-log.html) também regista cada aceitação, cada recusa e cada alteração do aviso legal. Uma recusa aparece aí, não no separador **Aceitações**.

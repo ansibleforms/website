@@ -50,4 +50,4 @@ Their acceptances are cleared, and they get the disclaimer at their next page or
 
 ## In the audit log
 
-The [audit log](../production/logs.html#audit-trail) also records each acceptance, each decline and each change of the disclaimer. A decline shows there, not on the **Acceptances** tab.
+The [audit log](../observability/audit-log.html) also records each acceptance, each decline and each change of the disclaimer. A decline shows there, not on the **Acceptances** tab.

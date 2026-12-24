@@ -11,13 +11,13 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
+translated_from: 8e48cbdfd99737efce6489df13935121190c646a
 ---
 
 # Amministrazione
 {: .no_toc }
 
-Il menu Impostazioni: il sistema, il suo aspetto, l'accesso, le connessioni e i log
+Il menu Impostazioni: il sistema, il suo aspetto, l'accesso e le connessioni, e le pagine di osservabilità
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ Il menu Impostazioni: il sistema, il suo aspetto, l'accesso, le connessioni e i 
 
 ## Il menu Impostazioni
 
-**Impostazioni** nell'intestazione apre le pagine di amministrazione, raggruppate nel menu a sinistra sotto **Sistema**, **Aspetto**, **Accesso**, **Connessioni** e **Log**. Ogni voce compare solo a un utente con l'opzione di ruolo che la sua pagina richiede: `allowBackupOps` per **Backup**, `showLogs` per **Log del server**, e `showSettings` per ogni altra pagina. Dalla 7.3.0 tre opzioni ne aprono una parte senza il resto:
+**Impostazioni** nell'intestazione apre le pagine di amministrazione, raggruppate nel menu a sinistra sotto **Sistema**, **Aspetto**, **Accesso** e **Connessioni**. Ogni voce compare solo a un utente con l'opzione di ruolo che la sua pagina richiede: `allowBackupOps` per **Backup**, e `showSettings` per ogni altra pagina. Dalla 7.3.0 tre opzioni ne aprono una parte senza il resto:
 
 | Opzione di ruolo | Apre |
 |---|---|
 | `showAppearanceSettings` | Le pagine di **Aspetto** |
+| `showAccessSettings` | Le pagine di **Accesso**, tranne **LDAP** e **SSO**, dalla 7.13.0; si può modificare solo ciò che non ha più diritti dell'utente stesso |
 | `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog**; repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
-| `showAuditLog` | Il **Registro di audit** |
 
 Vedi [Ruoli](../repositories/role-options.html) per le opzioni di ruolo.
 
@@ -62,7 +62,6 @@ L'istanza stessa: le sue impostazioni, il suo stato di salute e i suoi backup.
 | Pagina | A cosa serve |
 |---|---|
 | **Generale** | Le variabili d'ambiente, in schede da Server a Registrazione. Vedi [Variabili d'ambiente](../customization/). |
-| **Stato** | Lo stato di salute dell'istanza e dei sistemi da cui dipende, nelle schede Controlli e Informazioni. Vedi [Monitoraggio](../production/monitoring.html). |
 | **Backup** | Crea, ripristina ed elimina i backup del database e delle cartelle locali del Designer. Vedi [Backup](../production/backups.html). |
 
 ![Impostazioni > Generale](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 
 ---
 
-## Log
+## Osservabilità
 
-Cosa è successo sull'istanza.
+Come sta l'istanza e cosa vi è successo, in **Osservabilità** nell'intestazione dalla 7.13.0. Vedi [Le pagine di osservabilità](../observability/).
 
-| Pagina | A cosa serve |
+| Pagina | Cosa mostra |
 |---|---|
-| **Registro di audit** | Chi ha cambiato cosa, e se era consentito, filtrato per utente, azione ed esito. Vedi [Registro di audit](../production/logs.html#audit-trail). |
-| **Log del server** | Il log del server stesso, per la risoluzione dei problemi. Vedi [Log](../production/logs.html). |
+| [**Riepilogo**](../observability/summary.html) | Cosa è in esecuzione ora, com'è andata la giornata e cosa richiede attenzione |
+| [**Topologia**](../observability/topology.html) | I nodi controller, i runner e i builder, e come è connesso ciascuno |
+| [**Risorse**](../observability/resources.html) | CPU, memoria e disco usati dal server |
+| [**Stato**](../observability/status.html) | Lo stato di salute dell'istanza e dei sistemi da cui dipende |
+| [**Registro di audit**](../observability/audit-log.html) | Chi ha cambiato cosa, e se era consentito |
+| [**Log del server**](../production/logs.html) | Il log del server stesso, per la risoluzione dei problemi |
 
 ### Log del server
 
 Le ultime righe del log di oggi, le più recenti in fondo, seguite man mano che vengono scritte. La data prima della casella di ricerca apre un altro giorno, e la casella di ricerca filtra le righe (un'espressione regolare). **Reimposta** torna al log di oggi senza ricerca, e **Scarica** salva l'intero log del giorno mostrato.
 
-![Log > Log del server](../assets/screenshots/logs.jpg)
+![Osservabilità > Log del server](../assets/screenshots/logs.jpg)
 
 ---
 

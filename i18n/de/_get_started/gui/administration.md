@@ -11,13 +11,13 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
+translated_from: 8e48cbdfd99737efce6489df13935121190c646a
 ---
 
 # Administration
 {: .no_toc }
 
-Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff, Verbindungen und Protokolle
+Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff und Verbindungen, und die Seiten unter Observability
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff, Verbindunge
 
 ## Das Menü Einstellungen
 
-**Einstellungen** in der Kopfzeile öffnet die Administrationsseiten, im linken Menü gruppiert unter **System**, **Erscheinungsbild**, **Zugriff**, **Verbindungen** und **Protokolle**. Jeder Eintrag erscheint nur für einen Benutzer mit der Rollenoption, die seine Seite braucht: `allowBackupOps` für **Backups**, `showLogs` für **Serverprotokoll** und `showSettings` für jede andere Seite. Ab 7.3.0 öffnen drei Optionen einen Teil davon ohne den Rest:
+**Einstellungen** in der Kopfzeile öffnet die Administrationsseiten, im linken Menü gruppiert unter **System**, **Erscheinungsbild**, **Zugriff** und **Verbindungen**. Jeder Eintrag erscheint nur für einen Benutzer mit der Rollenoption, die seine Seite braucht: `allowBackupOps` für **Backups** und `showSettings` für jede andere Seite. Ab 7.3.0 öffnen drei Optionen einen Teil davon ohne den Rest:
 
 | Rollenoption | Öffnet |
 |---|---|
 | `showAppearanceSettings` | Die Seiten unter **Erscheinungsbild** |
+| `showAccessSettings` | Die Seiten unter **Zugriff**, außer **LDAP** und **SSO**, ab 7.13.0; ändern lässt sich nur, was nicht mehr Rechte hat als der Benutzer selbst |
 | `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog**; Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
-| `showAuditLog` | Das **Audit-Protokoll** |
 
 Siehe [Rollen](../repositories/role-options.html) für die Rollenoptionen.
 
@@ -62,7 +62,6 @@ Die Instanz selbst: ihre Einstellungen, ihr Zustand und ihre Backups.
 | Seite | Wofür sie da ist |
 |---|---|
 | **Allgemein** | Die Umgebungsvariablen, in Tabs von Server bis Protokollierung. Siehe [Umgebungsvariablen](../customization/). |
-| **Status** | Der Zustand der Instanz und der Systeme, von denen sie abhängt, in den Tabs Prüfungen und Informationen. Siehe [Überwachung](../production/monitoring.html). |
 | **Backups** | Backups der Datenbank und der lokalen Ordner des Designers erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
 
 ![Einstellungen > Allgemein](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 
 ---
 
-## Protokolle
+## Observability
 
-Was auf der Instanz passiert ist.
+Wie es der Instanz geht und was auf ihr passiert ist, ab 7.13.0 unter **Observability** in der Kopfzeile. Siehe [Die Seiten unter Observability](../observability/).
 
-| Seite | Wofür sie da ist |
+| Seite | Was sie zeigt |
 |---|---|
-| **Audit-Protokoll** | Wer was geändert hat und ob es erlaubt war, gefiltert nach Benutzer, Aktion und Ergebnis. Siehe [Audit-Trail](../production/logs.html#audit-trail). |
-| **Serverprotokoll** | Das eigene Protokoll des Servers, zur Fehlersuche. Siehe [Protokolle](../production/logs.html). |
+| [**Zusammenfassung**](../observability/summary.html) | Was gerade läuft, wie der heutige Tag verlief und was Aufmerksamkeit braucht |
+| [**Topologie**](../observability/topology.html) | Die Controller-Knoten, die Runner und die Builder, und wie jeder verbunden ist |
+| [**Ressourcen**](../observability/resources.html) | CPU, Arbeitsspeicher und Festplatte, die der Server nutzt |
+| [**Status**](../observability/status.html) | Der Zustand der Instanz und der Systeme, von denen sie abhängt |
+| [**Audit-Protokoll**](../observability/audit-log.html) | Wer was geändert hat und ob es erlaubt war |
+| [**Serverprotokoll**](../production/logs.html) | Das eigene Protokoll des Servers, zur Fehlersuche |
 
 ### Serverprotokoll
 
 Die letzten Zeilen des heutigen Protokolls, die neueste unten, laufend ergänzt, während sie geschrieben werden. Das Datum vor dem Suchfeld öffnet einen anderen Tag, und das Suchfeld filtert die Zeilen (ein regulärer Ausdruck). **Zurücksetzen** kehrt zum heutigen Protokoll ohne Suche zurück, und **Herunterladen** speichert das ganze Protokoll des angezeigten Tages.
 
-![Protokolle > Serverprotokoll](../assets/screenshots/logs.jpg)
+![Observability > Serverprotokoll](../assets/screenshots/logs.jpg)
 
 ---
 

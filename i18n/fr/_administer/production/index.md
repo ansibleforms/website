@@ -3,7 +3,7 @@ layout: default
 title: "Exploitation en production"
 nav_order: 1
 permalink: /production/
-translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
+translated_from: 0e667e2eaf74ea7f834d8d58dafd57d0ecb39552
 ---
 
 # Exploitation en production
@@ -50,8 +50,9 @@ Chaque thème a sa propre page ; la sécurisation de l'instance est traitée dan
 |---|---|
 | [Réseau](../network.html) | Un reverse proxy devant AnsibleForms, et HTTPS |
 | [Sauvegardes](backups.html) | Les sauvegardes nocturnes, leur contenu, les restaurations, et ce qu'il faut conserver d'autre |
-| [Journaux](logs.html) | Les fichiers de journaux, syslog, le journal d'audit, et la conservation des jobs et des entrées d'audit |
+| [Les pages d'observabilité](../observability/) | Comment va l'instance en ce moment, et ce qui s'y est passé |
+| [Journal du serveur](logs.html) | Les fichiers de journaux, syslog, et la durée de conservation des jobs et des entrées d'audit |
 | [Mise à l'échelle](scaling.html) | Plusieurs nœuds du contrôleur avec un worker ; le runner a sa propre section, [Runner AnsibleForms](../rte/runner/) |
-| [Supervision](monitoring.html) | Les sondes de santé, les métriques Prometheus et la page Statut |
+| [Supervision](monitoring.html) | Les sondes de santé pour un répartiteur de charge ou Kubernetes, et les métriques Prometheus |
 | [Traçage](tracing.html) | Une trace OpenTelemetry de chaque job, pour Jaeger ou Grafana Tempo |
 | [Maintenance](../maintenance.html) | Les tâches qu'AnsibleForms exécute de lui-même, et le nettoyage des anciens jobs |
