@@ -2,7 +2,7 @@
 layout: default
 title: "Sichere Entwicklung"
 nav_order: 4
-translated_from: 97006fa6fe6df0e8b684bf3e23233ab31bcacdb0
+translated_from: 58da0863976e7cc2fe4f4442a030d3266c596abe
 ---
 
 # Sichere Entwicklung
@@ -69,7 +69,7 @@ Ein Release wird ausschließlich von GitHub Actions gebaut und veröffentlicht, 
 
 * Ein Release wird aus `main` erstellt, mit einem Changelog, das aus seinen Pull Requests gebaut wird.
 * Die Images werden vom [Publish-Workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) gebaut und in die GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` gepusht, mit [den Images der Ausführungsumgebung](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) daneben. Der Workflow und seine Logs sind öffentlich, sodass jeder sehen kann, was in ein Image eingeflossen ist.
-* Die Images des neuesten Releases werden jede Woche neu gebaut, aus demselben Code und Basis-Image, um die Sicherheitskorrekturen von Debian aufzunehmen.
+* Die Images des neuesten Releases werden jeden Tag neu gebaut, aus demselben Code und Basis-Image, um die Sicherheitskorrekturen von Debian aufzunehmen.
 * Die Images der Anwendung und der Ausführungsumgebung laufen als unprivilegierter Benutzer `node` (uid 1000), nie als root.
 
 ---

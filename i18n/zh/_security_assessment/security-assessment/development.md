@@ -2,7 +2,7 @@
 layout: default
 title: "安全开发"
 nav_order: 4
-translated_from: 97006fa6fe6df0e8b684bf3e23233ab31bcacdb0
+translated_from: 58da0863976e7cc2fe4f4442a030d3266c596abe
 ---
 
 # 安全开发
@@ -69,7 +69,7 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 
 * 版本从 `main` 切出，附带根据其拉取请求生成的更新日志。
 * 镜像由 [Publish 工作流](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)构建，并推送到 GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` ，[执行环境镜像](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) 也在旁边。该工作流及其日志都是公开的，因此任何人都可以看到镜像中包含了什么。
-* 最新版本的镜像每周会用相同的代码和基础镜像重新构建一次，以纳入 Debian 的安全修复。
+* 最新版本的镜像每天会用相同的代码和基础镜像重新构建一次，以纳入 Debian 的安全修复。
 * 应用程序和执行环境镜像以非特权用户 `node` （uid 1000）运行，从不以 root 运行。
 
 ---

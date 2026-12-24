@@ -81,5 +81,5 @@ Where the images come from, and how to check them:
 | Do the containers run as root? | No: as the unprivileged `node` user. |
 | Are the images signed? | Not yet. Pull them by digest (`@sha256:...`) to be sure you run the image you reviewed. |
 | Is there an SBOM? | None is published with the images yet. A scanner such as Trivy or Syft builds one from the image. |
-| Are the images scanned for vulnerabilities? | Not in the release pipeline. Their base images are pinned by digest and kept current by Dependabot, and the latest release is rebuilt every week with Debian's security fixes; scan the images in your own registry to apply your own policy. |
+| Are the images scanned for vulnerabilities? | Not in the release pipeline. Their base images are pinned by digest and kept current by Dependabot, and the latest release is rebuilt every day with Debian's security fixes; scan the images in your own registry to apply your own policy. |
 | What license is it under? | GPL-3.0, open source, without warranty. |

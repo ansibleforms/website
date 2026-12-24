@@ -2,7 +2,7 @@
 layout: default
 title: "Veelgestelde vragen bij een beoordeling"
 nav_order: 7
-translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
+translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
 ---
 
 # Veelgestelde vragen bij een beoordeling
@@ -82,5 +82,5 @@ Waar de images vandaan komen, en hoe je ze controleert:
 | Draaien de containers als root? | Nee: als de niet-geprivilegieerde gebruiker `node`. |
 | Zijn de images ondertekend? | Nog niet. Haal ze op via digest (`@sha256:...`) om zeker te weten dat je het image draait dat je hebt gereviewd. |
 | Is er een SBOM? | Er wordt nog geen SBOM met de images gepubliceerd. Een scanner zoals Trivy of Syft maakt er een op basis van het image. |
-| Worden de images gescand op kwetsbaarheden? | Niet in de releasepipeline. Hun basisimages zijn vastgepind op digest en worden door Dependabot actueel gehouden, en de nieuwste release wordt elke week opnieuw gebouwd met de beveiligingsfixes van Debian; scan de images in je eigen registry om je eigen beleid toe te passen. |
+| Worden de images gescand op kwetsbaarheden? | Niet in de releasepipeline. Hun basisimages zijn vastgepind op digest en worden door Dependabot actueel gehouden, en de nieuwste release wordt elke dag opnieuw gebouwd met de beveiligingsfixes van Debian; scan de images in je eigen registry om je eigen beleid toe te passen. |
 | Onder welke licentie valt het? | GPL-3.0, open source, zonder garantie. |

@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ zur Bewertung"
 nav_order: 7
-translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
+translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
 ---
 
 # FAQ zur Bewertung
@@ -82,5 +82,5 @@ Woher die Images kommen und wie man sie prüft:
 | Laufen die Container als root? | Nein: als unprivilegierter Benutzer `node`. |
 | Sind die Images signiert? | Noch nicht. Ziehen Sie sie per Digest (`@sha256:...`), um sicherzugehen, dass Sie das geprüfte Image ausführen. |
 | Gibt es eine SBOM? | Mit den Images wird noch keine veröffentlicht. Ein Scanner wie Trivy oder Syft erstellt eine aus dem Image. |
-| Werden die Images auf Schwachstellen gescannt? | Nicht in der Release-Pipeline. Ihre Basis-Images sind per Digest fixiert und werden von Dependabot aktuell gehalten, und das neueste Release wird jede Woche mit den Sicherheitskorrekturen von Debian neu gebaut; scannen Sie die Images in Ihrer eigenen Registry, um Ihre eigene Richtlinie anzuwenden. |
+| Werden die Images auf Schwachstellen gescannt? | Nicht in der Release-Pipeline. Ihre Basis-Images sind per Digest fixiert und werden von Dependabot aktuell gehalten, und das neueste Release wird jeden Tag mit den Sicherheitskorrekturen von Debian neu gebaut; scannen Sie die Images in Ihrer eigenen Registry, um Ihre eigene Richtlinie anzuwenden. |
 | Unter welcher Lizenz steht es? | GPL-3.0, Open Source, ohne Gewährleistung. |

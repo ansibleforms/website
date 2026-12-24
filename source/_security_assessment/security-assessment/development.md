@@ -68,7 +68,7 @@ A release is built and published by GitHub Actions only, never from a developer'
 
 * A release is cut from `main`, with a changelog built from its pull requests.
 * The images are built by the [Publish workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) and pushed to the GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, with [the execution environment images](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) next to it. The workflow and its logs are public, so anyone can see what went into an image.
-* The images of the latest release are built again every week, from the same code and base image, to take in Debian's security fixes.
+* The images of the latest release are built again every day, from the same code and base image, to take in Debian's security fixes.
 * The application and execution environment images run as the unprivileged `node` user (uid 1000), never as root.
 
 ---

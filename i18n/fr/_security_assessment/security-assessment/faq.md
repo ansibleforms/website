@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ de l'évaluation"
 nav_order: 7
-translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
+translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
 ---
 
 # FAQ de l'évaluation
@@ -82,5 +82,5 @@ D'où viennent les images, et comment les vérifier :
 | Les conteneurs s'exécutent-ils en root ? | Non : avec l'utilisateur non privilégié `node`. |
 | Les images sont-elles signées ? | Pas encore. Récupérez-les par digest (`@sha256:...`) pour être sûr d'exécuter l'image que vous avez examinée. |
 | Y a-t-il un SBOM ? | Aucun n'est encore publié avec les images. Un scanner comme Trivy ou Syft en construit un à partir de l'image. |
-| Les images sont-elles analysées à la recherche de vulnérabilités ? | Pas dans le pipeline de release. Leurs images de base sont épinglées par digest et maintenues à jour par Dependabot, et la dernière version est reconstruite chaque semaine avec les correctifs de sécurité de Debian ; analysez les images dans votre propre registre pour appliquer votre propre politique. |
+| Les images sont-elles analysées à la recherche de vulnérabilités ? | Pas dans le pipeline de release. Leurs images de base sont épinglées par digest et maintenues à jour par Dependabot, et la dernière version est reconstruite chaque jour avec les correctifs de sécurité de Debian ; analysez les images dans votre propre registre pour appliquer votre propre politique. |
 | Sous quelle licence est-il distribué ? | GPL-3.0, open source, sans garantie. |

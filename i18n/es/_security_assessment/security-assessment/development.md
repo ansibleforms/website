@@ -2,7 +2,7 @@
 layout: default
 title: "Desarrollo seguro"
 nav_order: 4
-translated_from: 97006fa6fe6df0e8b684bf3e23233ab31bcacdb0
+translated_from: 58da0863976e7cc2fe4f4442a030d3266c596abe
 ---
 
 # Desarrollo seguro
@@ -69,7 +69,7 @@ Una versión solo la construye y publica GitHub Actions, nunca la máquina de un
 
 * Una versión se corta desde `main`, con un registro de cambios generado a partir de sus pull requests.
 * Las imágenes las construye el [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) y se suben al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, junto a [las imágenes del entorno de ejecución](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). El workflow y sus logs son públicos, así que cualquiera puede ver qué entró en una imagen.
-* Las imágenes de la última versión se vuelven a construir cada semana, con el mismo código y la misma imagen base, para incorporar las correcciones de seguridad de Debian.
+* Las imágenes de la última versión se vuelven a construir cada día, con el mismo código y la misma imagen base, para incorporar las correcciones de seguridad de Debian.
 * Las imágenes de la aplicación y del entorno de ejecución se ejecutan como el usuario sin privilegios `node` (uid 1000), nunca como root.
 
 ---

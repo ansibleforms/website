@@ -2,7 +2,7 @@
 layout: default
 title: "Veilige ontwikkeling"
 nav_order: 4
-translated_from: 97006fa6fe6df0e8b684bf3e23233ab31bcacdb0
+translated_from: 58da0863976e7cc2fe4f4442a030d3266c596abe
 ---
 
 # Veilige ontwikkeling
@@ -69,7 +69,7 @@ Een release wordt uitsluitend door GitHub Actions gebouwd en gepubliceerd, nooit
 
 * Een release wordt gemaakt vanaf `main`, met een changelog die uit de pull requests wordt opgebouwd.
 * De images worden gebouwd door de [Publish-workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) en gepusht naar de GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, met [de images van de uitvoeringsomgeving](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) ernaast. De workflow en zijn logs zijn openbaar, dus iedereen kan zien wat er in een image is gegaan.
-* De images van de nieuwste release worden elke week opnieuw gebouwd, uit dezelfde code en hetzelfde basisimage, om de beveiligingsfixes van Debian op te nemen.
+* De images van de nieuwste release worden elke dag opnieuw gebouwd, uit dezelfde code en hetzelfde basisimage, om de beveiligingsfixes van Debian op te nemen.
 * De images van de applicatie en de uitvoeringsomgeving draaien als de niet-geprivilegieerde gebruiker `node` (uid 1000), nooit als root.
 
 ---

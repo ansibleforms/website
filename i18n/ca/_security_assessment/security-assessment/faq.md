@@ -2,7 +2,7 @@
 layout: default
 title: "PMF de l'avaluació"
 nav_order: 7
-translated_from: 03ff39ad4532e61ede50c157d3938a4717311dc6
+translated_from: 34c094d158872bc1b6b864ff4808a072b32e3ef0
 ---
 
 # PMF de l'avaluació
@@ -82,5 +82,5 @@ D'on surten les imatges, i com comprovar-les:
 | Els contenidors s'executen com a root? | No: com l'usuari sense privilegis `node`. |
 | Les imatges estan signades? | Encara no. Descarrega-les per digest (`@sha256:...`) per assegurar-te que executes la imatge que has revisat. |
 | Hi ha un SBOM? | Encara no se'n publica cap amb les imatges. Un escàner com Trivy o Syft en construeix un a partir de la imatge. |
-| Les imatges s'analitzen per detectar vulnerabilitats? | No al pipeline de publicació. Les seves imatges base estan fixades per digest i Dependabot les manté al dia, i l'última versió es torna a construir cada setmana amb les correccions de seguretat de Debian; analitza les imatges al teu propi registre per aplicar la teva pròpia política. |
+| Les imatges s'analitzen per detectar vulnerabilitats? | No al pipeline de publicació. Les seves imatges base estan fixades per digest i Dependabot les manté al dia, i l'última versió es torna a construir cada dia amb les correccions de seguretat de Debian; analitza les imatges al teu propi registre per aplicar la teva pròpia política. |
 | Amb quina llicència es distribueix? | GPL-3.0, codi obert, sense garantia. |
