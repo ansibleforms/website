@@ -2,7 +2,7 @@
 layout: default
 title: "Desarrollo seguro"
 nav_order: 4
-translated_from: 0c0fd6bd6d2025de2caff845f63b99658c455fce
+translated_from: 97006fa6fe6df0e8b684bf3e23233ab31bcacdb0
 ---
 
 # Desarrollo seguro
@@ -58,7 +58,7 @@ Otras más se ejecutan en cada pull request e informan sobre él:
 El código y aquello de lo que depende se vuelven a comprobar tras fusionarse:
 
 * **CodeQL** analiza también cada push a `main` y a las ramas de versión, y todo el código cada semana: así una regla nueva de CodeQL comprueba también el código fusionado antes de ella.
-* **Dependabot** abre un pull request por cada versión nueva de una dependencia: los paquetes npm del servidor y de la interfaz, los paquetes Python del entorno de ejecución y las GitHub Actions de los pipelines cada semana, y las imágenes base de los contenedores cada día.
+* **Dependabot** abre un pull request por cada versión nueva de una dependencia: los paquetes npm del servidor y de la interfaz, los paquetes Python del entorno de ejecución, las GitHub Actions de los pipelines y las imágenes base de los contenedores. Las busca cada día.
 * Las imágenes base se fijan por digest (`debian:13.8-slim@sha256:...`), así un build usa exactamente la imagen revisada. Dependabot mueve el digest cuando la imagen se reconstruye en origen.
 
 ---

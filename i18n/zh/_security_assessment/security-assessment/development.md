@@ -2,7 +2,7 @@
 layout: default
 title: "安全开发"
 nav_order: 4
-translated_from: 0c0fd6bd6d2025de2caff845f63b99658c455fce
+translated_from: 97006fa6fe6df0e8b684bf3e23233ab31bcacdb0
 ---
 
 # 安全开发
@@ -58,7 +58,7 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 代码及其依赖在合并之后还会再次检查：
 
 * **CodeQL** 还会分析每次推送到 `main` 和发布分支的内容，并每周分析整个代码库：这样新的 CodeQL 规则也会检查在它之前合并的代码。
-* **Dependabot** 会为依赖的每个新版本打开一个拉取请求：服务器和界面的 npm 包、执行环境的 Python 包以及流水线的 GitHub Actions 每周一次，容器的基础镜像每天一次。
+* **Dependabot** 会为依赖的每个新版本打开一个拉取请求：服务器和界面的 npm 包、执行环境的 Python 包、流水线的 GitHub Actions，以及容器的基础镜像。每天检查一次。
 * 基础镜像通过摘要固定（ `debian:13.8-slim@sha256:...` ），因此构建使用的正是经过审查的镜像。当上游重新构建镜像时，Dependabot 会更新摘要。
 
 ---
