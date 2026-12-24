@@ -38,7 +38,7 @@ Prepare the upgrade so that you can go back if something goes wrong:
 Up to 7.2.0 the Node runner read the app's environment file, with the database's settings, and added itself as a runner from `RTE_URL`. That is database mode, deprecated in 7.3.0 and removed in 8.0.0. Since 7.3.0 the app dials the runner and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)), and the runner holds no database settings. Once, before step 2:
 
 1. Create `/srv/apps/ansibleforms/rte.env` as the [installation](../installation/docker.html#prepare-the-folders) does, with `RTE_MODE=inbound`, the same `RTE_TOKEN`, `RTE_FILES=local`, `PORT=8000`, `HTTPS=0`, `RTE_IMAGE` and `RTE_JOB_MOUNTS`. No `DB_*`, no `ENCRYPTION_SECRET`, no `RTE_URL`
-2. Declare the runner in that mode. Either add the installation's [config seed](../seed/), `persistent/seed.yaml` with the AnsibleForms credential (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) and the runner `rte` (`rte_mode: inbound`), and add `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` to the app's environment file. Or, without a seed, open the runner under **Connections → Runners**, set its **Mode** to **Inbound**, and choose an AnsibleForms credential that holds `http://rte:8000` and the token
+2. Declare the runner in that mode. Either add the installation's [config seed](../seed/), `persistent/seed.yaml` with the AnsibleForms credential (`url: http://rte:8000`, `password: ${RTE_TOKEN}`) and the runner `rte` (`rte_mode: inbound`), and add `CONFIG_SEED_PATH=/app/dist/persistent/seed.yaml` to the app's environment file. Or, without a seed, add `CONTROLLER_URL` (the app's address) and `RTE_URL=http://rte:8000` to `rte.env` for the runner's first start, and set `RTE_NAME` to the name it has under **Connections → Runners**: the runner signs in with its token, and AnsibleForms moves it to the new mode itself (see [Modes](../rte/modes.html#database-deprecated))
 
 With the seed, the app's environment file holds `RTE_TOKEN` too, the same token, since the seed reads it from there.
 
@@ -159,10 +159,33 @@ podman logs -f ansibleforms
 </div>
 </div>
 
-The runner writes its own log, which `docker logs rte` shows. In AnsibleForms, **Help → About** shows the version that is running, and **Settings → Status** shows the health of the database, the schema and the other systems AnsibleForms depends on.
+The runner writes its own log, which `docker logs rte` shows. In AnsibleForms, **Help → About** shows the version that is running, and **Observability → Overview → Status** shows the health of the database, the schema and the other systems AnsibleForms depends on.
 
 ---
 
 ## Roll back
 
-To go back to the release you ran before, the version **Help → About** showed before the upgrade, run step 2 again with its exact tag in place of `7`, on the AnsibleForms image, the runner's and the jobs' (`RTE_IMAGE`). If that release does not start on the upgraded database, restore the backup you took under **Settings → Backups**.
+Going back to **7.11.0 or newer** only takes the old tag: run step 2 again with the version you ran before, which **Help → About** showed, in place of `7`, on the AnsibleForms image, the runner's and the jobs' (`RTE_IMAGE`).
+
+An **older release** also needs the backup made before the upgrade (see [Going back to an older release](index.html#going-back-to-an-older-release)):
+
+1. Stop and remove both containers, as step 2 does
+2. Empty the database and load the backup, with `<folder>` the backup's folder and the database user of AnsibleForms:
+
+   ```bash
+   cd /srv/apps/ansibleforms/persistent
+   mysql -h <host> -u <user> -p -e 'DROP DATABASE AnsibleForms; CREATE DATABASE AnsibleForms'
+   mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
+   ```
+
+3. Put its configuration and forms back, and remove the folders 7.11.0 added:
+
+   ```bash
+   sudo cp backups/<folder>/config.yaml config.yaml
+   sudo cp -r backups/<folder>/forms/. forms/
+   sudo rm -rf roles categories constants
+   ```
+
+4. Start the containers with the old version's tag
+
+The runner's image has no release before 7.8.0: for an older one, start the [Node runner](../rte/run.html) from `ansibleforms-rte-full` with the same version. 6.5 has no runner and runs as root: start the app alone, with the `ssh` folder mounted at `/root/.ssh`, and take `CONFIG_SEED_PATH` out of its environment file, since 6.5 refuses the seed of 7. Take `ENCRYPTION_SECRET` out too if you added it with 7.
