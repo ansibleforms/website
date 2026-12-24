@@ -150,12 +150,12 @@ AnsibleForms では、 **ヘルプ → バージョン情報** で実行中の�
    ```
 
    独自の証明書を持つ MySQL サーバーが `self-signed certificate in certificate chain` で拒否される場合は、 `--ssl-verify-server-cert=OFF` を追加します
-3. バックアップの構成とフォームを戻し、7.11.0 で追加されたフォルダーを削除します。
+3. バックアップの構成とフォームを戻し、7.11.0 で追加された `roles` フォルダー (7.9.0 より前に戻る場合は `categories` と `constants` も) を削除します。
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. `pm2 restart ansibleforms ansibleforms-rte` で両方のプロセスをもう一度起動します

@@ -47,7 +47,7 @@ Une version plus ancienne démarre sur une base de données qu'une plus récente
 | Retour à la | Ce qu'il faut restaurer | Pourquoi |
 |---|---|---|
 | 7.11.0 ou plus récente | Rien | Ces versions lisent la même base de données et les mêmes fichiers |
-| 7.8.0 à 7.10.x | Le `config.yaml` de la sauvegarde, ou toute la sauvegarde | La 7.11.0 a sorti les rôles, les catégories et les constantes de `config.yaml` vers des dossiers à part. Sans eux, il n'y a pas de formulaires, et aucun job ne s'exécute |
+| 7.8.0 à 7.10.x | Le `config.yaml` de la sauvegarde, ou toute la sauvegarde | Les rôles sont passés de `config.yaml` à un dossier à part dans la 7.11.0, les catégories et les constantes dans la 7.9.0. Sans eux, il n'y a pas de formulaires, et aucun job ne s'exécute |
 | 7.7.x ou plus ancienne | Toute la sauvegarde | La 7.8.0 a aussi changé la façon dont une planification unique garde son moment, et la 7.6.0 a renommé une colonne des paramètres |
 | 6.5 | Toute la sauvegarde | Les connexions AWX, les paramètres mail et les définitions de sources de données ont été déplacés ou ont disparu, et la 6.5 affiche sa page de schéma au lieu des formulaires |
 
@@ -56,7 +56,7 @@ Utilisez une sauvegarde faite **avant** la mise à niveau : la vôtre, ou celle 
 Trois points valent pour toutes les méthodes :
 
 * **Videz d'abord la base de données**, puis chargez la sauvegarde : sinon, les tables que seule la version plus récente possède resteraient, et perturberaient la prochaine mise à niveau
-* **Supprimez les dossiers `roles`, `categories` et `constants`** une fois `config.yaml` remis en place, quand vous descendez sous la 7.11.0 : la version plus ancienne les ignore, mais la prochaine mise à niveau les utiliserait à la place de votre `config.yaml`
+* **Supprimez le dossier `roles`** une fois `config.yaml` remis en place, quand vous descendez sous la 7.11.0, et aussi `categories` et `constants` sous la 7.9.0, jamais en 7.9 ou 7.10, qui les utilisent : la version plus ancienne ignore ce que vous supprimez, mais la prochaine mise à niveau les utiliserait à la place de votre `config.yaml`
 * **Gardez MySQL en 9.7** si la mise à niveau l'y a fait passer : MySQL 8.4 refuse de démarrer sur les fichiers de la 9.7, alors que les versions plus anciennes d'AnsibleForms tournent avec la 9.7
 
 Les étapes de chaque méthode sont sous **Revenir en arrière** sur sa page : [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Depuis les sources](from-source.html#roll-back) et [Kubernetes](kubernetes.html#roll-back). L'[installateur](../installation/installer.html#load-a-backup-by-hand) propose son propre retour arrière juste après une mise à niveau, qui restaure la base de données.

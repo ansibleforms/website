@@ -199,11 +199,11 @@ helm upgrade ansibleforms ansibleforms/ansibleforms \
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. 恢复其中的 `config.yaml` 和表单，并删除 7.11.0 新增的文件夹，此后在其中所做的更改也会一并删除：
+2. 恢复其中的 `config.yaml` 和表单，并删除 7.11.0 新增的 `roles` 文件夹（回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`），此后在其中所做的更改也会一并删除：
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. 停止应用：

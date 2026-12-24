@@ -240,12 +240,12 @@ Una **versió anterior** també necessita que tornin els seus fitxers i la còpi
    sudo docker compose exec -T mysqldb sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" AnsibleForms' < data/backups/<folder>/ansibleforms.sql
    ```
 
-4. Torna a posar la seva configuració i els seus formularis, i suprimeix les carpetes que va afegir la 7.11.0:
+4. Torna a posar la seva configuració i els seus formularis, i suprimeix la carpeta `roles` que va afegir la 7.11.0 (per sota de la 7.9.0, també `categories` i `constants`):
 
    ```bash
    sudo cp data/backups/<folder>/config.yaml data/config.yaml
    sudo cp -r data/backups/<folder>/forms/. data/forms/
-   sudo rm -rf data/roles data/categories data/constants
+   sudo rm -rf data/roles
    ```
 
 5. Torna a posar els `docker-compose.yml`, `.env` i `data/seed.yaml` que vas desar (el repositori també els etiqueta com a `v<version>`, des de la 7.3.0), i fixa la versió antiga en lloc de l'etiqueta de la versió major. Quan l'actualització va passar MySQL a la 9.7, canvia la imatge de MySQL del fitxer antic a `mysql:9.7`: la 8.4 no s'inicia amb els fitxers actualitzats

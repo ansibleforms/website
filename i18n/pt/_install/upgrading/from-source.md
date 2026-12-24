@@ -150,12 +150,12 @@ Uma **versão mais antiga** também precisa da cópia de segurança feita antes 
    ```
 
    Quando um servidor MySQL com o seu próprio certificado é recusado com `self-signed certificate in certificate chain`, acrescente `--ssl-verify-server-cert=OFF`
-3. Reponha a sua configuração e os seus formulários, e remova as pastas que a 7.11.0 acrescentou:
+3. Reponha a sua configuração e os seus formulários, e remova a pasta `roles` que a 7.11.0 acrescentou (abaixo da 7.9.0, também `categories` e `constants`):
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. Inicie novamente os dois processos com `pm2 restart ansibleforms ansibleforms-rte`

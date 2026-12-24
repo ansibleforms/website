@@ -47,7 +47,7 @@ Een oudere release start op een database die een nieuwere heeft geüpgraded, en 
 | Terug naar | Wat je herstelt | Waarom |
 |---|---|---|
 | 7.11.0 of nieuwer | Niets | Deze releases lezen dezelfde database en bestanden |
-| 7.8.0 tot en met 7.10.x | De `config.yaml` van de back-up, of de hele back-up | 7.11.0 heeft de rollen, categorieën en constanten uit `config.yaml` naar eigen mappen verplaatst. Zonder die zijn er geen formulieren en draait er geen enkele job |
+| 7.8.0 tot en met 7.10.x | De `config.yaml` van de back-up, of de hele back-up | De rollen zijn in 7.11.0 uit `config.yaml` naar een eigen map verplaatst, de categorieën en constanten in 7.9.0. Zonder die zijn er geen formulieren en draait er geen enkele job |
 | 7.7.x of ouder | De hele back-up | 7.8.0 heeft ook gewijzigd hoe een eenmalige planning haar moment bewaart, en 7.6.0 heeft een kolom van de instellingen hernoemd |
 | 6.5 | De hele back-up | De AWX-verbindingen, de mailinstellingen en de datasourcedefinities zijn verplaatst of verdwenen, en 6.5 toont zijn schemapagina in plaats van de formulieren |
 
@@ -56,7 +56,7 @@ Gebruik een back-up die **vóór** de upgrade is gemaakt: je eigen, of die welke
 Drie dingen gelden voor elke methode:
 
 * **Maak eerst de database leeg** en laad dan de back-up: de tabellen die alleen de nieuwere release heeft, zouden anders blijven staan en de volgende upgrade in de war brengen
-* **Verwijder de mappen `roles`, `categories` en `constants`** zodra `config.yaml` terug is, als je onder 7.11.0 gaat: de oudere release negeert ze, maar de volgende upgrade zou ze gebruiken in plaats van je `config.yaml`
+* **Verwijder de map `roles`** zodra `config.yaml` terug is, als je onder 7.11.0 gaat, en onder 7.9.0 ook `categories` en `constants`, nooit bij 7.9 of 7.10, die ze gebruiken: de oudere release negeert wat je verwijdert, maar de volgende upgrade zou ze gebruiken in plaats van je `config.yaml`
 * **Houd MySQL op 9.7** als de upgrade het daarheen heeft gebracht: MySQL 8.4 weigert te starten op de bestanden van 9.7, terwijl de oudere releases van AnsibleForms op 9.7 draaien
 
 De stappen van elke methode staan onder **Terugdraaien** op de bijbehorende pagina: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Vanuit de broncode](from-source.html#roll-back) en [Kubernetes](kubernetes.html#roll-back). Het [installatieprogramma](../installation/installer.html#load-a-backup-by-hand) biedt direct na een upgrade zijn eigen rollback aan, die de database herstelt.

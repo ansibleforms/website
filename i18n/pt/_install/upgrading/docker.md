@@ -179,12 +179,12 @@ Uma **versão mais antiga** também precisa da cópia de segurança feita antes 
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. Reponha a sua configuração e os seus formulários, e remova as pastas que a 7.11.0 acrescentou:
+3. Reponha a sua configuração e os seus formulários, e remova a pasta `roles` que a 7.11.0 acrescentou (abaixo da 7.9.0, também `categories` e `constants`):
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. Inicie os contentores com a tag da versão antiga

@@ -199,11 +199,11 @@ helm upgrade ansibleforms ansibleforms/ansibleforms \
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. その `config.yaml` とフォームを戻し、7.11.0 で追加されたフォルダーを、その後にそこで行った変更ごと削除します。
+2. その `config.yaml` とフォームを戻し、7.11.0 で追加された `roles` フォルダー (7.9.0 より前に戻る場合は `categories` と `constants` も) を、その後にそこで行った変更ごと削除します。
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. アプリを停止します。

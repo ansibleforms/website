@@ -440,7 +440,7 @@ kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
 </div>
 </div>
 
-7.11.0 より前のバージョンでは、新しいバージョンがロール、カテゴリ、定数を `config.yaml` から移していた場合、その `config.yaml` も戻す必要があります。これは AnsibleForms が自ら作成したバックアップの中、 `data/backups` にあります。 `data/config.yaml` にコピーし、 `data/roles` 、 `data/categories` 、 `data/constants` を削除してください（ [古いリリースに戻す](../upgrading/index.html#going-back-to-an-older-release) を参照）。
+7.11.0 より前のバージョンでは、新しいバージョンがロール、カテゴリ、定数を `config.yaml` から移していた場合、その `config.yaml` も戻す必要があります。これは AnsibleForms が自ら作成したバックアップの中、 `data/backups` にあります。 `data/config.yaml` にコピーし、 `data/roles` (7.9.0 より前に戻る場合は `data/categories` と `data/constants` も) を削除してください（ [古いリリースに戻す](../upgrading/index.html#going-back-to-an-older-release) を参照）。
 
 ---
 

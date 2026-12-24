@@ -440,7 +440,7 @@ kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
 </div>
 </div>
 
-对于 7.11.0 之前的版本，如果新版本已把角色、类别和常量移出 `config.yaml`，还需要恢复该文件。它位于 AnsibleForms 自行创建的备份中，即 `data/backups` 下：请把它复制到 `data/config.yaml`，并删除 `data/roles`、`data/categories` 和 `data/constants`（参见 [回到旧版本](../upgrading/index.html#going-back-to-an-older-release)）。
+对于 7.11.0 之前的版本，如果新版本已把角色、类别和常量移出 `config.yaml`，还需要恢复该文件。它位于 AnsibleForms 自行创建的备份中，即 `data/backups` 下：请把它复制到 `data/config.yaml`，并删除 `data/roles`（回到 7.9.0 之前的版本时，还要删除 `data/categories` 和 `data/constants`）（参见 [回到旧版本](../upgrading/index.html#going-back-to-an-older-release)）。
 
 ---
 

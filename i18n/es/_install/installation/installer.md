@@ -440,7 +440,7 @@ kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
 </div>
 </div>
 
-Una versión anterior a la 7.11.0 también necesita que vuelva su `config.yaml` cuando la más reciente había sacado de él los roles, las categorías y las constantes. Está en la copia de seguridad que hizo el propio AnsibleForms, en `data/backups`: cópialo en `data/config.yaml`, y elimina `data/roles`, `data/categories` y `data/constants` (consulta [Volver a una release anterior](../upgrading/index.html#going-back-to-an-older-release)).
+Una versión anterior a la 7.11.0 también necesita que vuelva su `config.yaml` cuando la más reciente había sacado de él los roles, las categorías y las constantes. Está en la copia de seguridad que hizo el propio AnsibleForms, en `data/backups`: cópialo en `data/config.yaml`, y elimina `data/roles`, y por debajo de la 7.9.0 también `data/categories` y `data/constants` (consulta [Volver a una release anterior](../upgrading/index.html#going-back-to-an-older-release)).
 
 ---
 

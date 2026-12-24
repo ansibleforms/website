@@ -179,12 +179,12 @@ podman logs -f ansibleforms
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. 恢复备份中的配置和表单，并删除 7.11.0 新增的文件夹：
+3. 恢复备份中的配置和表单，并删除 7.11.0 新增的 `roles` 文件夹（回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`）：
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. 使用旧版本的标签启动容器

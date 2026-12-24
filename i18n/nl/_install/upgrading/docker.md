@@ -179,12 +179,12 @@ Een **oudere release** heeft ook de back-up nodig die vóór de upgrade is gemaa
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. Zet de configuratie en formulieren ervan terug, en verwijder de mappen die 7.11.0 heeft toegevoegd:
+3. Zet de configuratie en formulieren ervan terug, en verwijder de map `roles` die 7.11.0 heeft toegevoegd (onder 7.9.0 ook `categories` en `constants`):
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. Start de containers met de tag van de oude versie

@@ -150,12 +150,12 @@ Een **oudere release** heeft ook de back-up nodig die vóór de upgrade is gemaa
    ```
 
    Wordt een MySQL-server met een eigen certificaat geweigerd met `self-signed certificate in certificate chain`, voeg dan `--ssl-verify-server-cert=OFF` toe
-3. Zet de configuratie en formulieren ervan terug, en verwijder de mappen die 7.11.0 heeft toegevoegd:
+3. Zet de configuratie en formulieren ervan terug, en verwijder de map `roles` die 7.11.0 heeft toegevoegd (onder 7.9.0 ook `categories` en `constants`):
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. Start beide processen weer met `pm2 restart ansibleforms ansibleforms-rte`

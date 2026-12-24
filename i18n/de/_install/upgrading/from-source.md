@@ -150,12 +150,12 @@ Eine **ältere Version** braucht auch das vor der Aktualisierung erstellte Backu
    ```
 
    Wird ein MySQL-Server mit eigenem Zertifikat mit `self-signed certificate in certificate chain` abgelehnt, ergänzen Sie `--ssl-verify-server-cert=OFF`
-3. Legen Sie seine Konfiguration und seine Formulare zurück und entfernen Sie die Ordner, die 7.11.0 hinzugefügt hat:
+3. Legen Sie seine Konfiguration und seine Formulare zurück und entfernen Sie den Ordner `roles`, den 7.11.0 hinzugefügt hat (unter 7.9.0 auch `categories` und `constants`):
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. Starten Sie beide Prozesse wieder mit `pm2 restart ansibleforms ansibleforms-rte`

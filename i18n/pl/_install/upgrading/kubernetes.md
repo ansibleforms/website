@@ -199,11 +199,11 @@ helm upgrade ansibleforms ansibleforms/ansibleforms \
      sh -c 'cd /app/dist/persistent/backups && grep -H description */meta.yaml'
    ```
 
-2. Przywróć jej `config.yaml` i formularze oraz usuń foldery dodane przez 7.11.0, wraz ze zmianami wprowadzonymi w nich od tego czasu:
+2. Przywróć jej `config.yaml` i formularze oraz usuń folder `roles` dodany przez 7.11.0 (poniżej 7.9.0 także `categories` i `constants`), wraz ze zmianami wprowadzonymi w nich od tego czasu:
 
    ```bash
    kubectl -n ansibleforms exec deploy/ansibleforms-server -c server -- \
-     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles categories constants && cp -r backups/<folder>/forms/. forms/'
+     sh -c 'cd /app/dist/persistent && cp backups/<folder>/config.yaml config.yaml && rm -rf roles && cp -r backups/<folder>/forms/. forms/'
    ```
 
 3. Zatrzymaj aplikację:

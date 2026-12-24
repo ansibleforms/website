@@ -47,7 +47,7 @@ Una release anterior arranca sobre una base de datos que actualizó una más rec
 | Volver a | Qué restaurar | Por qué |
 |---|---|---|
 | 7.11.0 o más reciente | Nada | Estas releases leen la misma base de datos y los mismos archivos |
-| 7.8.0 a 7.10.x | El `config.yaml` de la copia de seguridad, o la copia entera | La 7.11.0 sacó los roles, las categorías y las constantes de `config.yaml` a carpetas propias. Sin ellos no hay formularios, y no se ejecuta ningún trabajo |
+| 7.8.0 a 7.10.x | El `config.yaml` de la copia de seguridad, o la copia entera | Los roles pasaron de `config.yaml` a una carpeta propia en la 7.11.0, y las categorías y las constantes en la 7.9.0. Sin ellos no hay formularios, y no se ejecuta ningún trabajo |
 | 7.7.x o anterior | La copia entera | La 7.8.0 también cambió cómo guarda su momento una programación de una sola vez, y la 7.6.0 cambió el nombre de una columna de los ajustes |
 | 6.5 | La copia entera | Las conexiones AWX, los ajustes de correo y las definiciones de datasources se movieron o ya no están, y la 6.5 muestra su página del esquema en lugar de los formularios |
 
@@ -56,7 +56,7 @@ Usa una copia de seguridad hecha **antes** de la actualización: la tuya, o la q
 Tres cosas valen para todos los métodos:
 
 * **Vacía primero la base de datos**, y después carga la copia de seguridad: si no, las tablas que solo tiene la release más reciente se quedarían, y confundirían a la próxima actualización
-* **Elimina las carpetas `roles`, `categories` y `constants`** una vez que `config.yaml` haya vuelto, cuando bajas de la 7.11.0: la release anterior las ignora, pero la próxima actualización las usaría en lugar de tu `config.yaml`
+* **Elimina la carpeta `roles`** una vez que `config.yaml` haya vuelto, cuando bajas de la 7.11.0, y por debajo de la 7.9.0 también `categories` y `constants`, nunca en la 7.9 ni en la 7.10, que las usan: la release anterior ignora lo que eliminas, pero la próxima actualización las usaría en lugar de tu `config.yaml`
 * **Mantén MySQL en la 9.7** si la actualización lo pasó a ella: MySQL 8.4 se niega a arrancar sobre los archivos de la 9.7, mientras que las releases anteriores de AnsibleForms funcionan con la 9.7
 
 Los pasos de cada método están en **Volver atrás** en su página: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Desde el código fuente](from-source.html#roll-back) y [Kubernetes](kubernetes.html#roll-back). El [instalador](../installation/installer.html#load-a-backup-by-hand) ofrece su propia vuelta atrás justo después de una actualización, que restaura la base de datos.

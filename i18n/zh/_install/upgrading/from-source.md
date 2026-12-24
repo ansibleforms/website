@@ -150,12 +150,12 @@ curl -k https://localhost:8443/api/v2/ready
    ```
 
    如果使用自有证书的 MySQL 服务器因 `self-signed certificate in certificate chain` 被拒绝，请添加 `--ssl-verify-server-cert=OFF`
-3. 恢复备份中的配置和表单，并删除 7.11.0 新增的文件夹：
+3. 恢复备份中的配置和表单，并删除 7.11.0 新增的 `roles` 文件夹（回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`）：
 
    ```bash
    cp backups/<folder>/config.yaml config.yaml
    cp -r backups/<folder>/forms/. forms/
-   rm -rf roles categories constants
+   rm -rf roles
    ```
 
 4. 用 `pm2 restart ansibleforms ansibleforms-rte` 再次启动两个进程

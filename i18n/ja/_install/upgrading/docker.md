@@ -179,12 +179,12 @@ podman logs -f ansibleforms
    mysql -h <host> -u <user> -p AnsibleForms < backups/<folder>/ansibleforms.sql
    ```
 
-3. バックアップの構成とフォームを戻し、7.11.0 で追加されたフォルダーを削除します。
+3. バックアップの構成とフォームを戻し、7.11.0 で追加された `roles` フォルダー (7.9.0 より前に戻る場合は `categories` と `constants` も) を削除します。
 
    ```bash
    sudo cp backups/<folder>/config.yaml config.yaml
    sudo cp -r backups/<folder>/forms/. forms/
-   sudo rm -rf roles categories constants
+   sudo rm -rf roles
    ```
 
 4. 古いバージョンのタグでコンテナーを起動します
