@@ -3,7 +3,7 @@ layout: default
 title: "其中包含什么"
 parent: "执行环境"
 nav_order: 1
-translated_from: 88cdc0dc15bddd3dc10d5fc4028453fc790a6733
+translated_from: 1a5dbc48386462f4638cae8580f743988415738a
 ---
 
 # 执行环境包含什么

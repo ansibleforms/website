@@ -3,7 +3,7 @@ layout: default
 title: "イメージの中身"
 parent: "実行環境"
 nav_order: 1
-translated_from: 88cdc0dc15bddd3dc10d5fc4028453fc790a6733
+translated_from: 1a5dbc48386462f4638cae8580f743988415738a
 ---
 
 # 実行環境の中身

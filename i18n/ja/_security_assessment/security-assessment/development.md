@@ -2,7 +2,7 @@
 layout: default
 title: "セキュアな開発"
 nav_order: 4
-translated_from: 432b1186199f833c769b52fa408e48dfc06b0ab6
+translated_from: 0c0fd6bd6d2025de2caff845f63b99658c455fce
 ---
 
 # セキュアな開発

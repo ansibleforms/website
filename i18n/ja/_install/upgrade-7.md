@@ -3,7 +3,7 @@ layout: default
 title: "v7 へのアップグレード"
 parent: "アップグレード"
 nav_order: 1
-translated_from: 43fe3703688a696a90d5e9a005b2064005f98c1a
+translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
 ---
 
 # v7 へのアップグレード
