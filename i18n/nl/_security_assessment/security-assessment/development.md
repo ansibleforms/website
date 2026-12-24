@@ -58,7 +58,7 @@ Er draaien er meer op elke pull request, die daarover rapporteren:
 De code en waarvan die afhangt, worden na het mergen opnieuw gecontroleerd:
 
 * **CodeQL** analyseert ook elke push naar `main` en naar de releasebranches, en elke week de hele codebase: een nieuwe CodeQL-regel controleert dan ook de code die eerder is gemerged.
-* **Dependabot** opent een pull request voor elke nieuwe versie van een afhankelijkheid: de npm-pakketten van de server en de interface, de Python-pakketten van de uitvoeringsomgeving en de GitHub Actions van de pipelines elke week, en de basisimages van de containers elke dag.
+* **Dependabot** opent een pull request voor elke nieuwe versie van een afhankelijkheid: de npm-pakketten van de server en de interface, de Python-pakketten van de uitvoeringsomgeving, de GitHub Actions van de pipelines en de basisimages van de containers. Het zoekt er elke dag naar.
 * De basisimages zijn vastgepind op digest (`debian:13.8-slim@sha256:...`), zodat een build precies het gereviewde image gebruikt. Dependabot verplaatst de digest wanneer het image upstream opnieuw wordt gebouwd.
 
 ---

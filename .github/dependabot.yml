@@ -11,13 +11,16 @@ version: 2
 #
 # Every pull request title must pass the PR / Title check (Conventional Commits) : build for
 # the Ruby gems that build the site, ci for the workflow actions.
+#
+# Every entry is checked every day at 05:00 UTC, weekends included (`daily` leaves them out).
 
 updates:
   - package-ecosystem: bundler
     open-pull-requests-limit: 100
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '0 5 * * *'
     commit-message:
       prefix: build
       include: scope
@@ -27,7 +30,8 @@ updates:
     open-pull-requests-limit: 100
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '0 5 * * *'
     commit-message:
       prefix: ci
 
@@ -36,7 +40,8 @@ updates:
     open-pull-requests-limit: 100
     directory: /scripts/versions
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '0 5 * * *'
     commit-message:
       prefix: ci
 
@@ -47,7 +52,8 @@ updates:
     open-pull-requests-limit: 100
     directory: /scripts/screenshots
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: '0 5 * * *'
     commit-message:
       prefix: build
       include: scope

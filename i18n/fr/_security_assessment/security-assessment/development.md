@@ -58,7 +58,7 @@ D'autres s'exécutent sur chaque pull request et en rendent compte :
 Le code et ce dont il dépend sont de nouveau vérifiés après la fusion :
 
 * **CodeQL** analyse aussi chaque push sur `main` et sur les branches de release, ainsi que toute la base de code chaque semaine : une nouvelle règle CodeQL vérifie alors aussi le code fusionné avant elle.
-* **Dependabot** ouvre une pull request pour chaque nouvelle version d'une dépendance : les paquets npm du serveur et de l'interface, les paquets Python de l'environnement d'exécution et les GitHub Actions des pipelines chaque semaine, et les images de base des conteneurs chaque jour.
+* **Dependabot** ouvre une pull request pour chaque nouvelle version d'une dépendance : les paquets npm du serveur et de l'interface, les paquets Python de l'environnement d'exécution, les GitHub Actions des pipelines et les images de base des conteneurs. Il les recherche chaque jour.
 * Les images de base sont épinglées par digest (`debian:13.8-slim@sha256:...`) : un build utilise donc exactement l'image relue. Dependabot met à jour le digest quand l'image est reconstruite en amont.
 
 ---
