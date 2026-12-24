@@ -3,7 +3,7 @@ layout: default
 title: "Auf v7 aktualisieren"
 parent: "Aktualisieren"
 nav_order: 1
-translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
+translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
 ---
 
 # Auf v7 aktualisieren
@@ -228,6 +228,17 @@ Zwei weitere Dinge sind in 7 weggefallen, ohne dass auf 6.5 etwas zu tun ist:
 
 - **AWX- und AAP-Verbindungen:** die Tabelle `awx`, `/api/v2/awx` und die Seite A.A.P. sind weg. Die Aktualisierung verschiebt jede AWX- oder AAP-Verbindung nach **Verbindungen → Runner**, als Runner vom Typ `awx`, und Formulare mit `awx:` funktionieren weiter.
 - **`NAV_HOME_LABEL` und `NAV_HOME_ICON`:** werden nicht mehr gelesen. Der erste Link der Kopfzeile ist immer Formulare.
+
+### Serverausdrücke lassen weniger zu
+
+Ab 7.13.0 prüft AnsibleForms die Syntax eines Ausdrucks, der auf dem Server läuft, und lehnt einiges ab, was es vorher durchließ:
+
+- **Ein Funktionsrumpf in geschweiften Klammern**, etwa `x => { return x.name }`: Schreiben Sie `x => x.name`, oder `x => ({ n: x.name })` für ein Objekt.
+- **Zuweisungen und `this`**, etwa `x => x.a = 1`: Geben Sie ein neues Objekt zurück, `x => ({ ...x, a: 1 })`.
+- **Ein Eigenschaftsname, den der Ausdruck erst ermittelt**, etwa `x[y.key]`: Schreiben Sie den Namen aus, `x.name` oder `x['name']`.
+- **`call`, `apply` und `bind`** an einer Funktion.
+
+Der Fehler eines solchen Feldes enthält `is not allowed in a server expression`. Ein Ausdruck, der eines davon braucht, kann mit [`runLocal: true`](expressions/local.html) im Browser laufen oder zu einer [eigenen Funktion](expressions/remote.html#your-own-functions) werden.
 
 ### Veraltet in 7, entfernt in 8
 

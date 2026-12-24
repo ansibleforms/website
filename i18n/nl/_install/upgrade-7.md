@@ -3,7 +3,7 @@ layout: default
 title: "Upgraden naar v7"
 parent: "Upgraden"
 nav_order: 1
-translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
+translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
 ---
 
 # Upgraden naar v7
@@ -228,6 +228,17 @@ Nog twee dingen zijn weg in 7, zonder dat je op 6.5 iets hoeft te doen:
 
 - **AWX- en AAP-verbindingen:** de tabel `awx`, `/api/v2/awx` en de pagina A.A.P. zijn weg. De upgrade zet elke AWX- of AAP-verbinding over naar **Verbindingen → Runners**, als runner van het type `awx`, en formulieren met `awx:` blijven werken.
 - **`NAV_HOME_LABEL` en `NAV_HOME_ICON`:** worden niet meer gelezen. De eerste link in de kopbalk is altijd Formulieren.
+
+### Serverexpressies accepteren minder
+
+Vanaf 7.13.0 controleert AnsibleForms de syntaxis van een expressie die op de server draait, en weigert het enkele dingen die het eerst doorliet:
+
+- **Een functie met een body tussen accolades**, zoals `x => { return x.name }`: schrijf `x => x.name`, of `x => ({ n: x.name })` voor een object.
+- **Toewijzingen en `this`**, zoals `x => x.a = 1`: geef een nieuw object terug, `x => ({ ...x, a: 1 })`.
+- **Een eigenschapsnaam die de expressie zelf bepaalt**, zoals `x[y.key]`: schrijf de naam uit, `x.name` of `x['name']`.
+- **`call`, `apply` en `bind`** op een functie.
+
+De fout van zo'n veld zegt `is not allowed in a server expression`. Een expressie die een van deze nodig heeft, kan met [`runLocal: true`](expressions/local.html) in de browser draaien, of een [eigen functie](expressions/remote.html#your-own-functions) worden.
 
 ### Verouderd in 7, verwijderd in 8
 

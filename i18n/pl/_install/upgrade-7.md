@@ -3,7 +3,7 @@ layout: default
 title: "Aktualizacja do v7"
 parent: "Aktualizacja"
 nav_order: 1
-translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
+translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
 ---
 
 # Aktualizacja do v7
@@ -228,6 +228,17 @@ W 7 zniknęły jeszcze dwie rzeczy, bez konieczności robienia czegokolwiek na 6
 
 - **Połączenia AWX i AAP:** tabela `awx`, `/api/v2/awx` i strona A.A.P. zniknęły. Aktualizacja przenosi każde połączenie AWX lub AAP do **Połączenia → Runnery**, jako runner typu `awx`, a formularze z `awx:` nadal działają.
 - **`NAV_HOME_LABEL` i `NAV_HOME_ICON`:** nie są już odczytywane. Pierwszy link w nagłówku to zawsze Formularze.
+
+### Wyrażenia po stronie serwera przyjmują mniej
+
+Od wersji 7.13.0 AnsibleForms sprawdza składnię wyrażenia wykonywanego na serwerze i odrzuca kilka rzeczy, które wcześniej przepuszczał:
+
+- **Ciało funkcji w nawiasach klamrowych**, na przykład `x => { return x.name }`: napisz `x => x.name`, a dla obiektu `x => ({ n: x.name })`.
+- **Przypisania i `this`**, na przykład `x => x.a = 1`: zwróć nowy obiekt, `x => ({ ...x, a: 1 })`.
+- **Nazwa właściwości wyliczana przez wyrażenie**, na przykład `x[y.key]`: wpisz nazwę wprost, `x.name` lub `x['name']`.
+- **`call`, `apply` i `bind`** na funkcji.
+
+Błąd takiego pola zawiera `is not allowed in a server expression`. Wyrażenie, które tego potrzebuje, może działać w przeglądarce z [`runLocal: true`](expressions/local.html) albo stać się [twoją własną funkcją](expressions/remote.html#your-own-functions).
 
 ### Przestarzałe w 7, usunięte w 8
 

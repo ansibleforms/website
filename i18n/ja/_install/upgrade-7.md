@@ -3,7 +3,7 @@ layout: default
 title: "v7 へのアップグレード"
 parent: "アップグレード"
 nav_order: 1
-translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
+translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
 ---
 
 # v7 へのアップグレード
@@ -228,6 +228,17 @@ Entra ID（Azure AD）のサインインは、自分のテナントに対する 
 
 - **AWX と AAP の接続:** `awx` テーブル、 `/api/v2/awx` 、A.A.P. ページはなくなりました。アップグレードでは、すべての AWX またはAAP の接続が種類 `awx` のランナーとして **接続 → ランナー** に移され、 `awx:` を持つフォームは引き続き動作します。
 - **`NAV_HOME_LABEL` と `NAV_HOME_ICON`:** 読み取られなくなりました。ヘッダーの最初のリンクは常に「フォーム」です。
+
+### サーバー側の式で使える構文が減ります
+
+7.13.0 から、AnsibleForms はサーバーで実行される式の構文を検査し、以前は通していた次のものを拒否します。
+
+- **波かっこで囲んだ関数本体** ( `x => { return x.name }` など): `x => x.name` と書きます。オブジェクトの場合は `x => ({ n: x.name })` です。
+- **代入と `this`** ( `x => x.a = 1` など): `x => ({ ...x, a: 1 })` のように新しいオブジェクトを返します。
+- **式の中で求めるプロパティ名** ( `x[y.key]` など): `x.name` や `x['name']` のように名前を直接書きます。
+- 関数に対する **`call` 、 `apply` 、 `bind`** 。
+
+該当するフィールドのエラーには `is not allowed in a server expression` と表示されます。これらが必要な式は、 [`runLocal: true`](expressions/local.html) でブラウザー側で実行するか、 [独自の関数](expressions/remote.html#your-own-functions) にしてください。
 
 ### 7 で非推奨、8 で削除
 

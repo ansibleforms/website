@@ -3,7 +3,7 @@ layout: default
 title: "Actualitzar a la v7"
 parent: "Actualització"
 nav_order: 1
-translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
+translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
 ---
 
 # Actualitzar a la v7
@@ -228,6 +228,17 @@ Dues coses més desapareixen a la 7, sense que calgui fer res a la 6.5:
 
 - **Connexions d'AWX i AAP:** la taula `awx`, `/api/v2/awx` i la pàgina A.A.P. han desaparegut. L'actualització mou cada connexió d'AWX o d'AAP a **Connexions → Runners**, com a runner de tipus `awx`, i els formularis amb `awx:` continuen funcionant.
 - **`NAV_HOME_LABEL` i `NAV_HOME_ICON`:** ja no es llegeixen. El primer enllaç de la capçalera sempre és Formularis.
+
+### Les expressions de servidor accepten menys
+
+Des de la 7.13.0, AnsibleForms comprova la sintaxi d'una expressió que s'executa al servidor i rebutja algunes coses que abans deixava passar:
+
+- **Un cos de funció entre claus**, com ara `x => { return x.name }`: escriu `x => x.name`, o `x => ({ n: x.name })` per a un objecte.
+- **Les assignacions i `this`**, com ara `x => x.a = 1`: retorna un objecte nou, `x => ({ ...x, a: 1 })`.
+- **Un nom de propietat que calcula l'expressió**, com ara `x[y.key]`: escriu el nom, `x.name` o `x['name']`.
+- **`call`, `apply` i `bind`** sobre una funció.
+
+L'error d'un camp així diu `is not allowed in a server expression`. Una expressió que necessiti alguna d'aquestes coses es pot executar al navegador amb [`runLocal: true`](expressions/local.html) o convertir-se en una [funció pròpia](expressions/remote.html#your-own-functions).
 
 ### Obsolet a la 7, eliminat a la 8
 

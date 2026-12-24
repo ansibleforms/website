@@ -3,7 +3,7 @@ layout: default
 title: "Passer à la v7"
 parent: "Mise à niveau"
 nav_order: 1
-translated_from: 0bc2ce1b9f52cf2b7035286a59350035627302ed
+translated_from: e4afbe84f0f9bd8b9a3bdb4b950d4512ed4e39ca
 ---
 
 # Passer à la v7
@@ -228,6 +228,17 @@ Deux autres choses disparaissent en 7, sans rien à faire en 6.5 :
 
 - **Connexions AWX et AAP :** la table `awx`, `/api/v2/awx` et la page A.A.P. ont disparu. La mise à niveau déplace chaque connexion AWX ou AAP vers **Connexions → Runners**, comme runner de type `awx`, et les formulaires avec `awx:` continuent de fonctionner.
 - **`NAV_HOME_LABEL` et `NAV_HOME_ICON` :** ne sont plus lus. Le premier lien de l'en-tête est toujours Formulaires.
+
+### Les expressions serveur acceptent moins de choses
+
+Depuis la 7.13.0, AnsibleForms vérifie la syntaxe d'une expression qui s'exécute sur le serveur, et refuse certaines choses qu'il laissait passer :
+
+- **Un corps de fonction entre accolades**, comme `x => { return x.name }` : écrivez `x => x.name`, ou `x => ({ n: x.name })` pour un objet.
+- **Les affectations et `this`**, comme `x => x.a = 1` : renvoyez un nouvel objet, `x => ({ ...x, a: 1 })`.
+- **Un nom de propriété calculé par l'expression**, comme `x[y.key]` : écrivez le nom, `x.name` ou `x['name']`.
+- **`call`, `apply` et `bind`** sur une fonction.
+
+L'erreur d'un tel champ dit `is not allowed in a server expression`. Une expression qui a besoin de l'un d'eux peut s'exécuter dans le navigateur avec [`runLocal: true`](expressions/local.html), ou devenir une [fonction à vous](expressions/remote.html#your-own-functions).
 
 ### Obsolète en 7, supprimé en 8
 
