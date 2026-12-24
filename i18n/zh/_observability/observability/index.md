@@ -3,6 +3,7 @@ layout: default
 title: "可观测性页面"
 nav_order: 1
 permalink: /observability/
+translated_from: 9bea52afbe343cc1db8d0e6be065a06cd832d711
 ---
 
 # 可观测性页面

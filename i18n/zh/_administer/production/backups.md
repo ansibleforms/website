@@ -4,7 +4,7 @@ title: "备份"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: 5b736b5e4e43d6ee944ab5c28e135fc2b52c2719
+translated_from: f76b678e0c8b0a703bb96a29e36199d0c4de2c87
 ---
 
 # 备份

@@ -2,6 +2,7 @@
 layout: default
 title: "Topologia"
 nav_order: 3
+translated_from: 85cc3a83b0dcca59edbc839dab8af85219276037
 ---
 
 # Topologia

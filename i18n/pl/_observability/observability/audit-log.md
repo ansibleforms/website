@@ -2,6 +2,7 @@
 layout: default
 title: "Dziennik audytu"
 nav_order: 6
+translated_from: b00f507feacd3aa363df714ea9be54676df1aa29
 ---
 
 # Dziennik audytu

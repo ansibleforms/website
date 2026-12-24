@@ -2,6 +2,7 @@
 layout: default
 title: "Risorse"
 nav_order: 4
+translated_from: ad74fca748b99897dac1115aa617bda76a16b406
 ---
 
 # Risorse

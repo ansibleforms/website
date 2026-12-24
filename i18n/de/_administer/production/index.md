@@ -3,7 +3,7 @@ layout: default
 title: "Betrieb in Produktion"
 nav_order: 1
 permalink: /production/
-translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
+translated_from: 0e667e2eaf74ea7f834d8d58dafd57d0ecb39552
 ---
 
 # Betrieb in Produktion

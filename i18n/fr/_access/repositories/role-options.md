@@ -3,7 +3,7 @@ layout: default
 title: "Options de rôle"
 parent: "Rôles"
 nav_order: 4
-translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
+translated_from: 7cd0e6e0ad06a5f69794c01b92ca55b9de3d9b33
 ---
 
 # Options de rôle

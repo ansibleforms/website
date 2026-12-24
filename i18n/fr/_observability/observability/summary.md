@@ -2,6 +2,7 @@
 layout: default
 title: "Résumé"
 nav_order: 2
+translated_from: ea2b80f0d8caded6fb55c3ad712aa66a3fbde961
 ---
 
 # Résumé

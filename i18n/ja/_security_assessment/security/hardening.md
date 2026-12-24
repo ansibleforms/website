@@ -4,7 +4,7 @@ title: "セキュリティ強化"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: b54e9af020f8ab0218393ca197b8301b66b05e14
+translated_from: 7f49fee4b113a9e76536f8e17809d464d92715b8
 ---
 
 # セキュリティ強化

@@ -2,7 +2,7 @@
 layout: default
 title: "Comment ça marche"
 nav_order: 2
-translated_from: 7d66debcac6068262f69c4cb4e81bcf28421fd6f
+translated_from: 2ec40424de0eae8e4da4e28313646f40f996ed06
 ---
 
 # Comment ça marche

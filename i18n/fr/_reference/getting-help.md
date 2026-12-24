@@ -2,7 +2,7 @@
 layout: default
 title: "Obtenir de l'aide"
 nav_order: 4
-translated_from: 885cd9a420ad5f6a89b059ebdde17fa1fb25e990
+translated_from: feceee6e8fabbe163b7f578b244e5ef52f2bcc94
 ---
 
 # Obtenir de l'aide

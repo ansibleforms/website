@@ -3,6 +3,7 @@ layout: default
 title: "Le pagine di osservabilità"
 nav_order: 1
 permalink: /observability/
+translated_from: 9bea52afbe343cc1db8d0e6be065a06cd832d711
 ---
 
 # Le pagine di osservabilità

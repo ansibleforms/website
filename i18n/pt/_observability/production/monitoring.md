@@ -2,7 +2,7 @@
 layout: default
 title: "Monitorização"
 nav_order: 8
-translated_from: 747256b95533e15efc6d1c0bf322370fd8baa444
+translated_from: d0a3c178677abf528658a3e4dc041b4aeed3ceb1
 ---
 
 # Monitorização

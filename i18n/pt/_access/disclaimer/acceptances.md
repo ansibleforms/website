@@ -3,7 +3,7 @@ layout: default
 title: "Aceitações"
 parent: "Aviso legal"
 nav_order: 3
-translated_from: c8ca42236e07cd774ab8dac1b6a3ba7ff0a95969
+translated_from: fff861662dbb5b0c3a81a5aa2deb1e4a70d7ded2
 ---
 
 # Aceitações

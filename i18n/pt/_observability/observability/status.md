@@ -2,6 +2,7 @@
 layout: default
 title: "Estado"
 nav_order: 5
+translated_from: fca9599323d007ffab2baecebd6e3a34cb982cc4
 ---
 
 # Estado

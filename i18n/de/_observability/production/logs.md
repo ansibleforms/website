@@ -2,7 +2,7 @@
 layout: default
 title: "Serverprotokoll"
 nav_order: 7
-translated_from: d4e6914992637a6d04525c43ca3c41dc2775caf1
+translated_from: 476f998ba40b882d52e030a48d17f11b0140f871
 ---
 
 # Serverprotokoll
