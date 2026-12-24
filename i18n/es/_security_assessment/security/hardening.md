@@ -4,7 +4,7 @@ title: "Bastionado"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Bastionado
@@ -39,7 +39,7 @@ Tres límites frenan los intentos de adivinar contraseñas. Los fallos se cuenta
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Tras este número de inicios de sesión fallidos, una cuenta local o LDAP queda bloqueada durante `LOGIN_LOCKOUT_MINUTES`. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Una dirección con este número de inicios de sesión fallidos dentro de `LOGIN_LOCKOUT_MINUTES` queda retenida hasta que termina esa ventana: una dirección que prueba muchas cuentas. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Cuánto tiempo sigue bloqueada una cuenta, y la ventana en la que se cuentan los fallos. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticiones por minuto desde una dirección, por nodo de la aplicación, en el inicio de sesión, el cierre de sesión, la renovación del token y los callbacks de inicio de sesión único. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticiones por minuto desde una dirección, por nodo de la aplicación, en el inicio de sesión, el cierre de sesión, la renovación del token y los callbacks de inicio de sesión único. El mismo límite vale para los cambios de contraseña y los tokens de API del perfil, y para los runners y builders que se registran o son rechazados. |
 
 Una cuenta bloqueada o una dirección retenida recibe `429` con una cabecera `Retry-After`, antes de comprobar ninguna contraseña y exista o no la cuenta; por encima de `AUTH_RATE_LIMIT` la respuesta también es `429`. Una contraseña actual incorrecta, cuando los usuarios cambian la suya, cuenta como un inicio de sesión fallido. Un inicio de sesión correcto pone a cero el contador de la cuenta, y también lo hace un admin que define la contraseña del usuario. `0` desactiva un límite; `LOGIN_LOCKOUT_MINUTES=0` desactiva tanto el bloqueo como el límite por dirección.
 

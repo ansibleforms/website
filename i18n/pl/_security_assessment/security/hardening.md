@@ -4,7 +4,7 @@ title: "Utwardzanie"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Utwardzanie
@@ -39,7 +39,7 @@ Odgadywanie haseł spowalniają trzy limity. Niepowodzenia są liczone w bazie d
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Po tylu nieudanych logowaniach konto lokalne lub LDAP jest blokowane na `LOGIN_LOCKOUT_MINUTES`. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Adres z tyloma nieudanymi logowaniami w ciągu `LOGIN_LOCKOUT_MINUTES` jest wstrzymywany do końca tego okna: jeden adres próbujący wielu kont. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Jak długo konto pozostaje zablokowane i okno, w którym liczone są niepowodzenia. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Żądania na minutę z jednego adresu, na węzeł aplikacji, do logowania, wylogowania, odświeżania tokenu i wywołań zwrotnych logowania jednokrotnego. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Żądania na minutę z jednego adresu, na węzeł aplikacji, do logowania, wylogowania, odświeżania tokenu i wywołań zwrotnych logowania jednokrotnego. Ten sam limit obowiązuje dla zmian hasła i tokenów API w profilu oraz dla runnerów i builderów, które się rejestrują lub zostały odrzucone. |
 
 Zablokowane konto lub wstrzymany adres dostaje `429` z nagłówkiem `Retry-After`, zanim jakiekolwiek hasło zostanie sprawdzone, i niezależnie od tego, czy konto istnieje; powyżej `AUTH_RATE_LIMIT` odpowiedzią też jest `429`. Błędne obecne hasło, gdy użytkownik zmienia własne, liczy się jako nieudane logowanie. Udane logowanie zeruje licznik konta, podobnie jak ustawienie hasła użytkownika przez admina. `0` wyłącza limit; `LOGIN_LOCKOUT_MINUTES=0` wyłącza zarówno blokadę, jak i limit na adres.
 

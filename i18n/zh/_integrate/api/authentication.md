@@ -3,7 +3,7 @@ layout: default
 title: "身份验证"
 parent: "REST API"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # 身份验证
@@ -111,7 +111,7 @@ curl -X POST "https://af.example.com/api/v2/auth/login?expiryDays=90" -u automat
 
 | 限制 | 默认值 | 后果 |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 每个地址每分钟 120 次请求 | 登录、注销、刷新、SSO 端点、`PUT /api/v2/profile`（修改密码）以及 `POST` 或 `DELETE /api/v2/profile/tokens` 返回 `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 每个地址每分钟 120 次请求 | 登录、注销、刷新、SSO 端点、`PUT /api/v2/profile`（修改密码）、`POST` 或 `DELETE /api/v2/profile/tokens`以及 `POST /api/v2/rte/register`（运行器和构建器的注册） 返回 `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 连续 5 次登录失败 | 账户被锁定 [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES)（15）分钟，所有登录都返回 `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 来自同一地址的 30 次登录失败 | 在时间窗口结束前，来自该地址的所有登录都返回 `429` |
 

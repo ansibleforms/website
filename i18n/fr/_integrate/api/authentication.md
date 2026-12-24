@@ -3,7 +3,7 @@ layout: default
 title: "Authentification"
 parent: "API REST"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # Authentification
@@ -111,7 +111,7 @@ Les endpoints de connexion et de jeton sont protégés contre les afflux de requ
 
 | Limite | Par défaut | Ce qui se passe |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 requêtes par minute depuis une même adresse | La connexion, la déconnexion, le rafraîchissement, les endpoints SSO, `PUT /api/v2/profile` (changement de mot de passe) et `POST` ou `DELETE /api/v2/profile/tokens` répondent `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 requêtes par minute depuis une même adresse | La connexion, la déconnexion, le rafraîchissement, les endpoints SSO, `PUT /api/v2/profile` (changement de mot de passe), `POST` ou `DELETE /api/v2/profile/tokens` et `POST /api/v2/rte/register` (enregistrement des runners et des builders) répondent `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 échecs de connexion d'affilée | Le compte est verrouillé pendant [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), chaque connexion répond `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 échecs de connexion depuis une même adresse | Chaque connexion depuis cette adresse répond `429` jusqu'à la fin de la fenêtre |
 

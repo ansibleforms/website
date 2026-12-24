@@ -3,7 +3,7 @@ layout: default
 title: "Autenticación"
 parent: "API REST"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # Autenticación
@@ -111,7 +111,7 @@ Los endpoints de inicio de sesión y de tokens están protegidos contra avalanch
 
 | Límite | Predeterminado | Qué ocurre |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 peticiones por minuto desde una dirección | El inicio de sesión, el cierre de sesión, la renovación, los endpoints de SSO, `PUT /api/v2/profile` (cambio de contraseña) y `POST` o `DELETE /api/v2/profile/tokens` responden `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 peticiones por minuto desde una dirección | El inicio de sesión, el cierre de sesión, la renovación, los endpoints de SSO, `PUT /api/v2/profile` (cambio de contraseña), `POST` o `DELETE /api/v2/profile/tokens` y `POST /api/v2/rte/register` (registro de runners y builders) responden `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 inicios de sesión fallidos seguidos | La cuenta se bloquea durante [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), y todo inicio de sesión responde `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 inicios de sesión fallidos desde una dirección | Todo inicio de sesión desde esa dirección responde `429` hasta que termina la ventana |
 

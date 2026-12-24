@@ -3,7 +3,7 @@ layout: default
 title: "Autenticazione"
 parent: "API REST"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # Autenticazione
@@ -111,7 +111,7 @@ Gli endpoint di login e dei token sono protetti contro i flood e i tentativi di 
 
 | Limite | Predefinito | Cosa succede |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 richieste al minuto da un indirizzo | Login, logout, rinnovo, gli endpoint SSO, `PUT /api/v2/profile` (cambio password) e `POST` o `DELETE /api/v2/profile/tokens` rispondono `429` |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 120 richieste al minuto da un indirizzo | Login, logout, rinnovo, gli endpoint SSO, `PUT /api/v2/profile` (cambio password), `POST` o `DELETE /api/v2/profile/tokens` e `POST /api/v2/rte/register` (registrazione di runner e builder) rispondono `429` |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 login falliti di fila | L'account viene bloccato per [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), ogni login risponde `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 login falliti da un indirizzo | Ogni login da quell'indirizzo risponde `429` finché la finestra non termina |
 

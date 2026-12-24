@@ -4,7 +4,7 @@ title: "セキュリティ強化"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # セキュリティ強化
@@ -39,7 +39,7 @@ translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | ログインにこの回数失敗すると、ローカルまたは LDAP のアカウントは `LOGIN_LOCKOUT_MINUTES` の間ロックされます。 |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | `LOGIN_LOCKOUT_MINUTES` の間にこの回数ログインに失敗したアドレスは、その期間が終わるまで止められます。一つのアドレスが多くのアカウントを試す場合です。 |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | アカウントがロックされる時間と、失敗を数える期間。 |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | ログイン、サインアウト、トークンの更新、シングルサインオンのコールバックについて、アプリノードごとに一つのアドレスから受け付ける 1 分あたりのリクエスト数。 |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | ログイン、サインアウト、トークンの更新、シングルサインオンのコールバックについて、アプリノードごとに一つのアドレスから受け付ける 1 分あたりのリクエスト数。同じ上限は、プロフィールでのパスワード変更と API トークン、および登録するランナーとビルダーや拒否されたそれらの接続にも適用されます。 |
 
 ロックされたアカウントや止められたアドレスには、パスワードを確認する前に、アカウントが存在するかどうかにかかわらず、 `Retry-After` ヘッダー付きの `429` が返されます。 `AUTH_RATE_LIMIT` を超えた場合も `429` が返されます。ユーザーが自分のパスワードを変更するときに現在のパスワードを間違えると、ログインの失敗として数えられます。ログインに成功するとアカウントのカウントは消去され、管理者がユーザーのパスワードを設定した場合も同様です。 `0` で制限をオフにします。 `LOGIN_LOCKOUT_MINUTES=0` では、ロックアウトとアドレスごとの制限の両方がオフになります。
 

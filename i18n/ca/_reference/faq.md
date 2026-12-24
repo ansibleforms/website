@@ -2,7 +2,7 @@
 layout: default
 title: "PMF"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Preguntes més freqüents
@@ -468,7 +468,7 @@ Un bloc `wizard:` en un formulari reparteix la recollida de dades en diverses p�
       type: text
 ```
 
-S'afegeix automàticament una pàgina de revisió de només lectura com a darrera pàgina del wizard; no la declares al YAML.
+S'afegeix automàticament una pàgina de revisió de només lectura com a darrera pàgina del wizard; no la declares al YAML. Mostra l'estat de cada pas.
 
 #### Combinats (wizard sobre un workflow)
 {: .no_toc }

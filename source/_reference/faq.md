@@ -467,7 +467,7 @@ A `wizard:` block on a form spreads input collection over multiple pages. Only *
       type: text
 ```
 
-A read-only review page is appended automatically as the last wizard page; you do not declare it in YAML.
+A read-only review page is appended automatically as the last wizard page; you do not declare it in YAML. It shows the status of each step.
 
 #### Combined (wizard on top of a workflow)
 {: .no_toc }

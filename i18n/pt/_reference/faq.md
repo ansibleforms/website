@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Perguntas frequentes
@@ -468,7 +468,7 @@ Um bloco `wizard:` num formulário distribui a recolha de dados por várias pág
       type: text
 ```
 
-Uma página de revisão só de leitura é acrescentada automaticamente como última página do assistente; não a declara no YAML.
+Uma página de revisão só de leitura é acrescentada automaticamente como última página do assistente; não a declara no YAML. Mostra o estado de cada passo.
 
 #### Combinados (assistente por cima de um workflow)
 {: .no_toc }

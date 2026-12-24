@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: d6c6b4e5616bb9875ad4fdb8a7a47136a2d27c5d
+translated_from: 55a4571d902c82f58269e622922322c2410854f6
 ---
 
 # Questions fréquentes
@@ -468,7 +468,7 @@ Un bloc `wizard:` sur un formulaire répartit la saisie sur plusieurs pages. Un 
       type: text
 ```
 
-Une page de relecture en lecture seule est ajoutée automatiquement comme dernière page de l'assistant ; vous ne la déclarez pas dans le YAML.
+Une page de relecture en lecture seule est ajoutée automatiquement comme dernière page de l'assistant ; vous ne la déclarez pas dans le YAML. Elle montre l'état de chaque étape.
 
 #### Combinés (un assistant au-dessus d'un workflow)
 {: .no_toc }

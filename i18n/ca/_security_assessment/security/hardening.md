@@ -4,7 +4,7 @@ title: "Enduriment"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Enduriment
@@ -39,7 +39,7 @@ L'endevinament de contrasenyes es frena amb tres límits. Els errors es compten 
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Després d'aquest nombre d'inicis de sessió fallits, un compte local o LDAP es bloqueja durant `LOGIN_LOCKOUT_MINUTES`. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Una adreça amb aquest nombre d'inicis de sessió fallits dins de `LOGIN_LOCKOUT_MINUTES` queda retinguda fins que acaba aquesta finestra: una adreça que prova molts comptes. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Quant de temps es manté bloquejat un compte, i la finestra en què es compten els errors. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticions per minut des d'una adreça, per node d'aplicació, a l'inici de sessió, el tancament de sessió, la renovació del token i els retorns de l'inici de sessió únic. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Peticions per minut des d'una adreça, per node d'aplicació, a l'inici de sessió, el tancament de sessió, la renovació del token i els retorns de l'inici de sessió únic. El mateix límit val per als canvis de contrasenya i els tokens d'API del perfil, i per als runners i builders que es registren o són rebutjats. |
 
 Un compte bloquejat o una adreça retinguda reben `429` amb una capçalera `Retry-After`, abans que es comprovi cap contrasenya i tant si el compte existeix com si no; per sobre d'`AUTH_RATE_LIMIT` la resposta també és `429`. Una contrasenya actual incorrecta, quan un usuari canvia la seva, compta com un inici de sessió fallit. Un inici de sessió correcte esborra el recompte del compte, i també ho fa un admin que posa la contrasenya de l'usuari. `0` desactiva un límit; `LOGIN_LOCKOUT_MINUTES=0` desactiva tant el bloqueig com el límit per adreça.
 

@@ -4,7 +4,7 @@ title: "Hardening"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 9e757d3ae04fd9b97d0bf3ebe347e0b6a44a70a0
+translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
 ---
 
 # Hardening
@@ -39,7 +39,7 @@ Het raden van wachtwoorden wordt door drie limieten afgeremd. De mislukte poging
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | `5` | Na zoveel mislukte aanmeldingen wordt een lokaal of LDAP-account `LOGIN_LOCKOUT_MINUTES` lang geblokkeerd. |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | `30` | Een adres met zoveel mislukte aanmeldingen binnen `LOGIN_LOCKOUT_MINUTES` wordt tegengehouden tot dat venster eindigt: één adres dat veel accounts probeert. |
 | [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) | `15` | Hoe lang een account geblokkeerd blijft, en het venster waarin mislukte pogingen worden geteld. |
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Verzoeken per minuut van één adres, per app-node, op de callbacks voor aanmelden, afmelden, tokenvernieuwing en single sign-on. |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | `120` | Verzoeken per minuut van één adres, per app-node, op de callbacks voor aanmelden, afmelden, tokenvernieuwing en single sign-on. Dezelfde limiet geldt voor wachtwoordwijzigingen en API-tokens in het profiel, en voor runners en builders die zich registreren of worden geweigerd. |
 
 Een geblokkeerd account of een tegengehouden adres krijgt `429` met een header `Retry-After`, voordat er een wachtwoord wordt gecontroleerd en ongeacht of het account bestaat; boven `AUTH_RATE_LIMIT` is het antwoord ook `429`. Een onjuist huidig wachtwoord, wanneer gebruikers hun eigen wachtwoord wijzigen, telt als een mislukte aanmelding. Een geslaagde aanmelding wist de telling van het account, en dat doet ook een admin die het wachtwoord van de gebruiker instelt. `0` schakelt een limiet uit; `LOGIN_LOCKOUT_MINUTES=0` schakelt zowel de blokkering als de limiet per adres uit.
 

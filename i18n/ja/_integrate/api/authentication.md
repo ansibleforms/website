@@ -3,7 +3,7 @@ layout: default
 title: "認証"
 parent: "REST API"
 nav_order: 1
-translated_from: 8bdb8a1ff86fa706547000ed8dd0d3d89e20eb9e
+translated_from: a138c82903a61f3e1379a9da4b6497a67da55e54
 ---
 
 # 認証
@@ -111,7 +111,7 @@ curl -X POST "https://af.example.com/api/v2/auth/login?expiryDays=90" -u automat
 
 | 制限 | 既定値 | 起きること |
 |---|---|---|
-| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 1 つのアドレスから 1 分あたり 120 リクエスト | ログイン、ログアウト、更新、SSO のエンドポイント、 `PUT /api/v2/profile` （パスワードの変更）、 `POST` または `DELETE /api/v2/profile/tokens` が `429` を返します |
+| [`AUTH_RATE_LIMIT`](../customization/security.html#env_AUTH_RATE_LIMIT) | 1 つのアドレスから 1 分あたり 120 リクエスト | ログイン、ログアウト、更新、SSO のエンドポイント、 `PUT /api/v2/profile` （パスワードの変更）、 `POST` または `DELETE /api/v2/profile/tokens`、 `POST /api/v2/rte/register` （ランナーとビルダーの登録）が `429` を返します |
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 連続 5 回のログイン失敗 | アカウントが [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) （15）分ロックされ、すべてのログインが `429` を返します |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 1 つのアドレスから 30 回のログイン失敗 | 期間が終わるまで、そのアドレスからのすべてのログインが `429` を返します |
 
