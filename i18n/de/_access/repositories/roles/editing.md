@@ -30,7 +30,7 @@ Die Rollen werden unter **Einstellungen > Zugriff > Rollen** bearbeitet, und ein
 | Schritt | Was er abfragt |
 |---|---|
 | **Details** | Den Namen, eindeutig unter den Rollen, und die Beschreibung. **Weiter** wartet auf einen Namen, den keine andere Rolle hat |
-| **Berechtigungen** | Die [Rollenoptionen](../role-options.html) in ihren vier Gruppen, ausgehend von den Standardwerten für alle |
+| **Berechtigungen** | Die [Rollenoptionen](../role-options.html) in ihren fünf Gruppen, ausgehend von den Standardwerten für alle |
 | **Benutzer** | Die Benutzer, die die Rolle nennt, jeder mit **Benutzer hinzufügen** ausgewählt |
 | **Gruppen** | Die Gruppen, die die Rolle nennt, jede mit **Gruppe hinzufügen** ausgewählt |
 

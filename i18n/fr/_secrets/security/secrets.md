@@ -34,7 +34,7 @@ Définissez les deux avant que l'instance contienne de vraies données :
 2. Mettez-les dans l'environnement du serveur, jamais dans un fichier que vous committez.
 3. Gardez une copie des deux dans votre gestionnaire de secrets : AnsibleForms ne les affiche jamais, et les omet de ses sauvegardes.
 
-Tant que l'un d'eux manque, chaque démarrage journalise un avertissement `[SECURITY]`, et le contrôle **Secrets** de la [Supervision](../production/monitoring.html) est orange.
+Tant que l'un d'eux manque, chaque démarrage journalise un avertissement `[SECURITY]`, et le contrôle **Secrets** de la [Statut](../observability/status.html) est orange.
 
 ---
 

@@ -104,7 +104,7 @@ Uma cópia de segurança sai do host, e volta ou vai para outro host, num só fi
 | **Transferir** | No menu da linha de uma cópia de segurança e na sua página, a partir da 7.4.0. Guarda a pasta da cópia de segurança como `ansibleforms-backup-<folder>.tar.gz`. |
 | **Importar cópia de segurança** | Acima da lista, a partir da 7.11.0. Recebe um ficheiro transferido e uma descrição opcional, que substitui a do próprio arquivo, e adiciona-o à lista como uma nova cópia de segurança. Nada é ainda restaurado. |
 
-Uma importação aceita no máximo 10 GiB, e 20 GiB descomprimida. Um arquivo que não seja uma cópia de segurança feita pelo AnsibleForms, ou que não tenha um dump da base de dados, é recusado. As duas ações ficam escritas no [registo de auditoria](logs.html#audit-trail). Um ficheiro transferido contém toda a base de dados e o ficheiro de ambiente com as suas outras credenciais, como `DB_PASSWORD`, por isso guarde-o com tanta segurança como a própria instância.
+Uma importação aceita no máximo 10 GiB, e 20 GiB descomprimida. Um arquivo que não seja uma cópia de segurança feita pelo AnsibleForms, ou que não tenha um dump da base de dados, é recusado. As duas ações ficam escritas no [registo de auditoria](../observability/audit-log.html). Um ficheiro transferido contém toda a base de dados e o ficheiro de ambiente com as suas outras credenciais, como `DB_PASSWORD`, por isso guarde-o com tanta segurança como a própria instância.
 
 ---
 

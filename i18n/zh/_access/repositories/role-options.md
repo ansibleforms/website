@@ -23,17 +23,20 @@ translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 
 ## 选项
 
-角色的 `options` 为其成员打开或关闭各项功能。角色页面将它们分为四组显示，每个选项都有一个 (i)，说明它提供什么，其文字与个人资料的 **权限** 视图中显示的相同：
+角色的 `options` 为其成员打开或关闭各项功能。角色页面将它们分为五组显示，每个选项都有一个 (i)，说明它提供什么，其文字与个人资料的 **权限** 视图中显示的相同：
 
 | 选项 | 允许用户 | 默认值 |
 |---|---|---|
 | **设置** | | |
 | `showSettings` | 查看和修改所有设置页面；服务器日志和备份有各自的选项 | 仅管理员 |
 | `showAppearanceSettings` | 修改外观设置，但不能修改其他设置（从 7.3.0 起） | 关 |
+| `showAccessSettings` | 在自身权限范围内管理用户、组、委托和免责声明，但不能修改其他设置（从 7.13.0 起） | 关 |
 | `showConnectionsSettings` | 管理连接设置（凭据、运行器等），但不能修改其他设置（从 7.3.0 起） | 关 |
+| `allowBackupOps` | 备份和恢复数据库 | 仅管理员 |
+| **可观测性** | | |
+| `showObservability` | 查看摘要、拓扑、资源和状态，但不能查看设置（从 7.13.0 起） | 仅管理员 |
 | `showLogs` | 查看服务器日志 | 仅管理员 |
 | `showAuditLog` | 查看审计日志，但不能查看其他设置（从 7.3.0 起） | 仅管理员 |
-| `allowBackupOps` | 备份和恢复数据库 | 仅管理员 |
 | **设计器** | | |
 | `showDesigner` | 查看和使用设计器 | 仅管理员 |
 | `allowFormDesign` | 在设计器中编辑表单、类别和常量。没有它则为只读（从 7.3.0 起） | 开 |
@@ -79,7 +82,7 @@ translated_from: 59fc4eb9d9e0e83d63c4bf9f72146f0e3aec7efc
 
 有些选项包含其他选项，角色页面会将被包含的选项显示为已打开并呈灰色：
 
-- **`showSettings`** 同时提供 `showAppearanceSettings`、`showConnectionsSettings` 和 `showAuditLog`。
+- **`showSettings`** 同时提供 `showAppearanceSettings`、`showAccessSettings`、`showConnectionsSettings`、`showObservability` 和 `showAuditLog`。
 - **`manageAllJobs`** 同时提供 `showAllJobLogs`，因为要操作所有用户的作业就必须能看到它们。
 - **设计相关选项** 只有在拥有 `showDesigner` 时才有意义，`extendedTokenExpiration` 只有在拥有 `allowApiTokens` 时才有意义。
 - **`allowStoredJobsShare`** 和 **`allowStoredJobsViewAll`** 仅在有 `allowStoredJobs` 时才起作用。

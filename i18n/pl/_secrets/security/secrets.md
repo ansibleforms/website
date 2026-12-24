@@ -34,7 +34,7 @@ Ustaw oba, zanim instancja będzie zawierać prawdziwe dane:
 2. Umieść je w środowisku serwera, nigdy w pliku, który commitujesz.
 3. Zachowaj kopię obu w swoim menedżerze sekretów: AnsibleForms nigdy ich nie pokazuje i pomija je w swoich kopiach zapasowych.
 
-Dopóki któregoś brakuje, każdy start zapisuje w dzienniku ostrzeżenie `[SECURITY]`, a kontrola **Sekrety** w [Monitorowaniu](../production/monitoring.html) jest bursztynowa.
+Dopóki któregoś brakuje, każdy start zapisuje w dzienniku ostrzeżenie `[SECURITY]`, a kontrola **Sekrety** w [Stan](../observability/status.html) jest bursztynowa.
 
 ---
 

@@ -226,7 +226,7 @@ O git nunca contém um segredo: um ficheiro nomeia uma variável, como `${LDAP_B
 | **Aparência** | As definições de [aparência](appearance.html), as etiquetas e os anúncios | Sim |
 | **Aviso legal** | As versões do [aviso legal](disclaimer.html), e quem as aceitou | Sim, as versões |
 | **Tokens de API** | Que [tokens de API](profile/api-token.html) os utilizadores criaram, não os próprios tokens, e as sessões terminadas antes do tempo | Não |
-| **Registo de auditoria** | Quem alterou o quê, e quando (consulte [Registos](production/logs.html)) | Não |
+| **Registo de auditoria** | Quem alterou o quê, e quando (consulte [Registo de auditoria](observability/audit-log.html)) | Não |
 
 ### Na pasta persistente
 {: .no_toc }

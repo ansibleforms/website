@@ -17,7 +17,7 @@ translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 # Administración
 {: .no_toc }
 
-El menú Configuración: el sistema, su apariencia, el acceso, las conexiones y los registros
+El menú Configuración: el sistema, su apariencia, el acceso y las conexiones, y las páginas de observabilidad
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ El menú Configuración: el sistema, su apariencia, el acceso, las conexiones y 
 
 ## El menú Configuración
 
-**Configuración** en la cabecera abre las páginas de administración, agrupadas en el menú de la izquierda en **Sistema**, **Apariencia**, **Acceso**, **Conexiones** y **Registros**. Cada entrada solo se muestra a un usuario con la opción de rol que necesita su página: `allowBackupOps` para **Copias de seguridad**, `showLogs` para **Registro del servidor** y `showSettings` para todas las demás páginas. Desde la 7.3.0, tres opciones abren una parte de ellas sin el resto:
+**Configuración** en la cabecera abre las páginas de administración, agrupadas en el menú de la izquierda en **Sistema**, **Apariencia**, **Acceso** y **Conexiones**. Cada entrada solo se muestra a un usuario con la opción de rol que necesita su página: `allowBackupOps` para **Copias de seguridad** y `showSettings` para todas las demás páginas. Desde la 7.3.0, tres opciones abren una parte de ellas sin el resto:
 
 | Opción de rol | Abre |
 |---|---|
 | `showAppearanceSettings` | Las páginas de **Apariencia** |
+| `showAccessSettings` | Las páginas de **Acceso**, salvo **LDAP** y **SSO**, desde la 7.13.0; solo se puede cambiar lo que no tiene más permisos que el propio usuario |
 | `showConnectionsSettings` | Las páginas de **Conexiones**, salvo **Syslog**; los repositorios, los almacenes de secretos y las credenciales protegidas solo los puede cambiar un administrador |
-| `showAuditLog` | El **Registro de auditoría** |
 
 Consulta [Roles](../repositories/role-options.html) para ver las opciones de rol.
 
@@ -62,7 +62,6 @@ La propia instancia: su configuración, su estado de salud y sus copias de segur
 | Página | Para qué sirve |
 |---|---|
 | **General** | Las variables de entorno, en pestañas de Servidor a Registro. Consulta [Variables de entorno](../customization/). |
-| **Estado** | La salud de la instancia y de los sistemas de los que depende, en las pestañas Comprobaciones e Información. Consulta [Monitorización](../production/monitoring.html). |
 | **Copias de seguridad** | Hacer, restaurar y eliminar copias de seguridad de la base de datos y las carpetas locales del Diseñador. Consulta [Copias de seguridad](../production/backups.html). |
 
 ![Configuración > General](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ Los sistemas a los que accede AnsibleForms, y con qué inicia sesión en ellos.
 
 ---
 
-## Registros
+## Observabilidad
 
-Lo que ha ocurrido en la instancia.
+Cómo va la instancia y qué ha ocurrido en ella, en **Observabilidad** en la cabecera desde la 7.13.0. Consulta [Las páginas de observabilidad](../observability/).
 
-| Página | Para qué sirve |
+| Página | Qué muestra |
 |---|---|
-| **Registro de auditoría** | Quién cambió qué, y si estaba permitido, filtrado por usuario, acción y resultado. Consulta [Registro de auditoría](../production/logs.html#audit-trail). |
-| **Registro del servidor** | El propio registro del servidor, para resolver problemas. Consulta [Logs](../production/logs.html). |
+| [**Resumen**](../observability/summary.html) | Qué se ejecuta ahora, cómo ha ido el día y qué requiere atención |
+| [**Topología**](../observability/topology.html) | Los nodos controladores, los runners y los builders, y cómo está conectado cada uno |
+| [**Recursos**](../observability/resources.html) | La CPU, la memoria y el disco que usa el servidor |
+| [**Estado**](../observability/status.html) | La salud de la instancia y de los sistemas de los que depende |
+| [**Registro de auditoría**](../observability/audit-log.html) | Quién cambió qué, y si estaba permitido |
+| [**Registro del servidor**](../production/logs.html) | El propio registro del servidor, para resolver problemas |
 
 ### Registro del servidor
 
 Las últimas líneas del log de hoy, la más reciente abajo, seguidas a medida que se escriben. La fecha delante del cuadro de búsqueda abre otro día, y el cuadro de búsqueda filtra las líneas (una expresión regular). **Restablecer** vuelve al log de hoy sin búsqueda, y **Descargar** guarda el log completo del día mostrado.
 
-![Registros > Registro del servidor](../assets/screenshots/logs.jpg)
+![Observabilidad > Registro del servidor](../assets/screenshots/logs.jpg)
 
 ---
 

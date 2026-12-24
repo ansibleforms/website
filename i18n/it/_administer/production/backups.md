@@ -104,7 +104,7 @@ Un backup lascia l'host, e torna o va su un altro host, come un unico file `.tar
 | **Scarica** | Nel menu della riga di un backup e nella sua pagina, dalla 7.4.0. Salva la cartella del backup come `ansibleforms-backup-<folder>.tar.gz`. |
 | **Importa backup** | Sopra l'elenco, dalla 7.11.0. Prende un file scaricato e una descrizione facoltativa, che sostituisce quella dell'archivio, e lo aggiunge all'elenco come nuovo backup. Non viene ancora ripristinato nulla. |
 
-Un'importazione accetta al massimo 10 GiB, e 20 GiB una volta estratti. Un archivio che non è un backup fatto da AnsibleForms, o che non ha un dump del database, viene rifiutato. Entrambe le azioni vengono scritte nel [registro di audit](logs.html#audit-trail). Un file scaricato contiene l'intero database e il file d'ambiente con le sue altre credenziali, come `DB_PASSWORD`, quindi tienilo al sicuro quanto l'istanza stessa.
+Un'importazione accetta al massimo 10 GiB, e 20 GiB una volta estratti. Un archivio che non è un backup fatto da AnsibleForms, o che non ha un dump del database, viene rifiutato. Entrambe le azioni vengono scritte nel [registro di audit](../observability/audit-log.html). Un file scaricato contiene l'intero database e il file d'ambiente con le sue altre credenziali, come `DB_PASSWORD`, quindi tienilo al sicuro quanto l'istanza stessa.
 
 ---
 

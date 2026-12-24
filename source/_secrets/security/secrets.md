@@ -33,7 +33,7 @@ Set both before the instance holds real data:
 2. Put them in the environment of the server, never in a file you commit.
 3. Keep a copy of both in your secret manager: AnsibleForms never shows them, and leaves them out of its backups.
 
-While one is missing, each start logs a `[SECURITY]` warning, and the **Secrets** check of [Monitoring](../production/monitoring.html) is amber.
+While one is missing, each start logs a `[SECURITY]` warning, and the **Secrets** check of [Status](../observability/status.html) is amber.
 
 ---
 

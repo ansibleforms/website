@@ -51,4 +51,4 @@ Les seves acceptacions s'esborren, i reben l'avís legal a la seva propera pàgi
 
 ## Al registre d'auditoria
 
-El [registre d'auditoria](../production/logs.html#audit-trail) també registra cada acceptació, cada rebuig i cada canvi de l'avís legal. Un rebuig es veu allà, no a la pestanya **Acceptacions**.
+El [registre d'auditoria](../observability/audit-log.html) també registra cada acceptació, cada rebuig i cada canvi de l'avís legal. Un rebuig es veu allà, no a la pestanya **Acceptacions**.

@@ -50,8 +50,9 @@ Cada tema té la seva pròpia pàgina; la protecció de la instància es tracta 
 |---|---|
 | [Xarxa](../network.html) | Un proxy invers davant d'AnsibleForms, i HTTPS |
 | [Còpies de seguretat](backups.html) | Còpies nocturnes, què contenen, restauracions, i què més cal conservar |
-| [Registres](logs.html) | Fitxers de registre, syslog, el rastre d'auditoria, i la retenció de tasques i entrades d'auditoria |
+| [Les pàgines d'observabilitat](../observability/) | Com va la instància ara, i què hi ha passat |
+| [Registre del servidor](logs.html) | Fitxers de registre, syslog, i quant de temps es conserven les tasques i les entrades d'auditoria |
 | [Escalat](scaling.html) | Diversos nodes del controlador amb un worker; el runner té la seva pròpia secció, [Runner d'AnsibleForms](../rte/runner/) |
-| [Supervisió](monitoring.html) | Sondes de salut, mètriques de Prometheus i la pàgina Estat |
+| [Supervisió](monitoring.html) | Sondes de salut per a un balancejador de càrrega o Kubernetes, i mètriques de Prometheus |
 | [Traces](tracing.html) | Una traça d'OpenTelemetry de cada job, per a Jaeger o Grafana Tempo |
 | [Manteniment](../maintenance.html) | Els processos que AnsibleForms executa pel seu compte, i la neteja de les tasques antigues |

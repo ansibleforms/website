@@ -22,7 +22,7 @@ De meeste antwoorden staan al ergens beschreven; even kijken bespaart vaak een r
 
 1. Doorzoek deze site met het zoekvak bovenaan elke pagina.
 2. Zoek de exacte foutmelding op in [Problemen oplossen](troubleshooting.html), en blader door de [FAQ](faq.html).
-3. Controleer **Instellingen > Logboeken > Serverlog** en **Instellingen > Systeem > Status**, die de meeste configuratieproblemen melden.
+3. Controleer **Observability > Logboeken > Serverlog** en **Observability > Overzicht > Status**, die de meeste configuratieproblemen melden.
 4. Bekijk de [Changelog](changelog.html): het probleem kan in een nieuwere release al zijn opgelost.
 
 ---

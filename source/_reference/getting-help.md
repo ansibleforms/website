@@ -21,7 +21,7 @@ Most answers are already written down; a quick look often saves a round trip:
 
 1. Search this site with the search box at the top of every page.
 2. Look up the exact error message in [Troubleshooting](troubleshooting.html), and skim the [FAQ](faq.html).
-3. Check **Settings > Logs > Server log** and **Settings > System > Status**, which report most configuration problems.
+3. Check **Observability > Logs > Server log** and **Observability > Overview > Status**, which report most configuration problems.
 4. Check the [Changelog](changelog.html): the problem may already be fixed in a newer release.
 
 ---

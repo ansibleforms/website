@@ -16,7 +16,7 @@ redirect_from:
 # Administration
 {: .no_toc }
 
-The Settings menu: the system, its appearance, access, connections and logs
+The Settings menu: the system, its appearance, access and connections, and the Observability pages
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,13 +26,13 @@ The Settings menu: the system, its appearance, access, connections and logs
 
 ## The Settings menu
 
-**Settings** in the header opens the administration pages, grouped in the left menu under **System**, **Appearance**, **Access**, **Connections** and **Logs**. Each entry shows only to a user with the role option its page needs: `allowBackupOps` for **Backups**, `showLogs` for **Server log**, and `showSettings` for every other page. From 7.3.0 three options open a part of them without the rest:
+**Settings** in the header opens the administration pages, grouped in the left menu under **System**, **Appearance**, **Access** and **Connections**. Each entry shows only to a user with the role option its page needs: `allowBackupOps` for **Backups**, and `showSettings` for every other page. From 7.3.0 three options open a part of them without the rest:
 
 | Role option | Opens |
 |---|---|
 | `showAppearanceSettings` | The **Appearance** pages |
+| `showAccessSettings` | The **Access** pages, except **LDAP** and **SSO**, from 7.13.0; only what has no more rights than the user's own can be changed |
 | `showConnectionsSettings` | The **Connections** pages, except **Syslog**; repositories, secret stores and guarded credentials stay an admin's to change |
-| `showAuditLog` | The **Audit log** |
 
 See [Roles](../repositories/role-options.html) for the role options.
 
@@ -61,7 +61,6 @@ The instance itself: its settings, its health and its backups.
 | Page | What it is for |
 |---|---|
 | **General** | The environment variables, in tabs from Server to Logging. See [Environment Variables](../customization/). |
-| **Status** | The health of the instance and the systems it depends on, in the tabs Checks and Information. See [Monitoring](../production/monitoring.html). |
 | **Backups** | Take, restore and delete backups of the database and the Designer's local folders. See [Backups](../production/backups.html). |
 
 ![Settings > General](../assets/screenshots/settings.jpg)
@@ -136,20 +135,24 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 
 ---
 
-## Logs
+## Observability
 
-What happened on the instance.
+How the instance is doing and what happened on it, under **Observability** in the header from 7.13.0. See [The Observability pages](../observability/).
 
-| Page | What it is for |
+| Page | What it shows |
 |---|---|
-| **Audit log** | Who changed what, and whether it was allowed, filtered by user, action and outcome. See [Audit trail](../production/logs.html#audit-trail). |
-| **Server log** | The server's own log, for troubleshooting. See [Logs](../production/logs.html). |
+| [**Summary**](../observability/summary.html) | What runs now, how today went and what needs attention |
+| [**Topology**](../observability/topology.html) | The controller nodes, the runners and the builders, and how each one is connected |
+| [**Resources**](../observability/resources.html) | The CPU, memory and disk the server uses |
+| [**Status**](../observability/status.html) | The health of the instance and of the systems it depends on |
+| [**Audit log**](../observability/audit-log.html) | Who changed what, and whether it was allowed |
+| [**Server log**](../production/logs.html) | The server's own log, for troubleshooting |
 
 ### Server log
 
 The last lines of today's log, the newest at the bottom, followed as they are written. The date before the search box opens another day, and the search box filters the lines (a regular expression). **Reset** goes back to today's log without a search, and **Download** saves the whole log of the day shown.
 
-![Logs > Server log](../assets/screenshots/logs.jpg)
+![Observability > Server log](../assets/screenshots/logs.jpg)
 
 ---
 

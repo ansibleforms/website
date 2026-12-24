@@ -34,7 +34,7 @@ Setzen Sie beide, bevor die Instanz echte Daten enthält:
 2. Legen Sie sie in der Umgebung des Servers ab, nie in einer Datei, die Sie committen.
 3. Bewahren Sie eine Kopie von beiden in Ihrem Secret-Manager auf: AnsibleForms zeigt sie nie und lässt sie in seinen Backups weg.
 
-Solange einer fehlt, protokolliert jeder Start eine `[SECURITY]`-Warnung, und die Prüfung **Geheimnisse** der [Überwachung](../production/monitoring.html) ist gelb.
+Solange einer fehlt, protokolliert jeder Start eine `[SECURITY]`-Warnung, und die Prüfung **Geheimnisse** der [Status](../observability/status.html) ist gelb.
 
 ---
 

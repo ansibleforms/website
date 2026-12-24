@@ -30,7 +30,7 @@ As funções editam-se em **Definições > Acesso > Funções**, e uma gravaçã
 | Passo | O que pede |
 |---|---|
 | **Detalhes** | O nome, único entre as funções, e a descrição. **Seguinte** espera por um nome que nenhuma outra função tenha |
-| **Permissões** | As [opções de função](../role-options.html), nos seus quatro grupos, a partir das predefinições de todos |
+| **Permissões** | As [opções de função](../role-options.html), nos seus cinco grupos, a partir das predefinições de todos |
 | **Utilizadores** | Os utilizadores que a função nomeia, cada um escolhido com **Adicionar utilizador** |
 | **Grupos** | Os grupos que a função nomeia, cada um escolhido com **Adicionar grupo** |
 

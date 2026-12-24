@@ -30,7 +30,7 @@ Els rols s'editen a **Configuració > Accés > Rols**, i un desament els torna a
 | Pas | Què demana |
 |---|---|
 | **Detalls** | El nom, únic entre els rols, i la descripció. **Següent** espera un nom que no tingui cap altre rol |
-| **Permisos** | Les [opcions de rol](../role-options.html), en els seus quatre grups, partint dels valors predeterminats de tothom |
+| **Permisos** | Les [opcions de rol](../role-options.html), en els seus cinc grups, partint dels valors predeterminats de tothom |
 | **Usuaris** | Els usuaris que nomena el rol, cadascun triat amb **Afegeix un usuari** |
 | **Grups** | Els grups que nomena el rol, cadascun triat amb **Afegeix un grup** |
 

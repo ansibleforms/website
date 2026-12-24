@@ -50,8 +50,9 @@ translated_from: 9d4d9def9f79603cb8b589a5b934105af42b6560
 |---|---|
 | [ネットワーク](../network.html) | AnsibleForms の前に置くリバースプロキシと HTTPS |
 | [バックアップ](backups.html) | 夜間バックアップ、その内容、復元、ほかに保持すべきもの |
-| [ログ](logs.html) | ログファイル、syslog、監査証跡、ジョブと監査エントリの保持期間 |
+| [可観測性のページ](../observability/) | インスタンスの現在の状態と、そこで起きたこと |
+| [サーバーログ](logs.html) | ログファイル、syslog、ジョブと監査エントリの保持期間 |
 | [スケーリング](scaling.html) | ワーカーを伴う複数のコントローラーノード。ランナーには専用のセクション [AnsibleForms ランナー](../rte/runner/) があります |
-| [監視](monitoring.html) | ヘルスプローブ、Prometheus メトリクス、ステータスページ |
+| [監視](monitoring.html) | ロードバランサーや Kubernetes 向けのヘルスプローブと Prometheus メトリクス |
 | [トレース](tracing.html) | 各ジョブの OpenTelemetry トレース。Jaeger や Grafana Tempo 向け |
 | [メンテナンス](../maintenance.html) | AnsibleForms が自動で実行する処理と、古いジョブのクリーンアップ |

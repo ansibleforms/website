@@ -17,7 +17,7 @@ translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 # Beheer
 {: .no_toc }
 
-Het menu Instellingen: het systeem, het uiterlijk, toegang, verbindingen en logs
+Het menu Instellingen: het systeem, het uiterlijk, toegang en verbindingen, en de observability-pagina's
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ Het menu Instellingen: het systeem, het uiterlijk, toegang, verbindingen en logs
 
 ## Het menu Instellingen
 
-**Instellingen** in de kopbalk opent de beheerpagina's, in het linkermenu gegroepeerd onder **Systeem**, **Uiterlijk**, **Toegang**, **Verbindingen** en **Logboeken**. Elk item verschijnt alleen voor een gebruiker met de rolinstelling die de pagina nodig heeft: `allowBackupOps` voor **Back-ups**, `showLogs` voor **Serverlog**, en `showSettings` voor elke andere pagina. Vanaf 7.3.0 openen drie opties een deel ervan zonder de rest:
+**Instellingen** in de kopbalk opent de beheerpagina's, in het linkermenu gegroepeerd onder **Systeem**, **Uiterlijk**, **Toegang** en **Verbindingen**. Elk item verschijnt alleen voor een gebruiker met de rolinstelling die de pagina nodig heeft: `allowBackupOps` voor **Back-ups**, en `showSettings` voor elke andere pagina. Vanaf 7.3.0 openen drie opties een deel ervan zonder de rest:
 
 | Rolinstelling | Opent |
 |---|---|
 | `showAppearanceSettings` | De pagina's onder **Uiterlijk** |
+| `showAccessSettings` | De pagina's onder **Toegang**, behalve **LDAP** en **SSO**, vanaf 7.13.0; alleen wat niet meer rechten heeft dan de gebruiker zelf kan worden gewijzigd |
 | `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog**; repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
-| `showAuditLog` | Het **Auditlogboek** |
 
 Zie [Rollen](../repositories/role-options.html) voor de rolinstellingen.
 
@@ -62,7 +62,6 @@ De instantie zelf: de instellingen, de gezondheid en de back-ups.
 | Pagina | Waarvoor het dient |
 |---|---|
 | **Algemeen** | De omgevingsvariabelen, in tabbladen van Server tot Logboek. Zie [Omgevingsvariabelen](../customization/). |
-| **Status** | De gezondheid van de instantie en de systemen waarvan ze afhankelijk is, in de tabbladen Controles en Informatie. Zie [Monitoring](../production/monitoring.html). |
 | **Back-ups** | Back-ups maken, herstellen en verwijderen van de database en de lokale mappen van de designer. Zie [Back-ups](../production/backups.html). |
 
 ![Instellingen > Algemeen](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 
 ---
 
-## Logboeken
+## Observability
 
-Wat er op de instantie is gebeurd.
+Hoe het met de instantie gaat en wat er is gebeurd, vanaf 7.13.0 onder **Observability** in de kopbalk. Zie [De observability-pagina's](../observability/).
 
-| Pagina | Waarvoor het dient |
+| Pagina | Wat ze toont |
 |---|---|
-| **Auditlogboek** | Wie wat heeft gewijzigd, en of dat was toegestaan, gefilterd op gebruiker, actie en resultaat. Zie [Audittrail](../production/logs.html#audit-trail). |
-| **Serverlog** | Het eigen log van de server, voor het oplossen van problemen. Zie [Logs](../production/logs.html). |
+| [**Samenvatting**](../observability/summary.html) | Wat er nu draait, hoe het vandaag ging en wat aandacht nodig heeft |
+| [**Topologie**](../observability/topology.html) | De controllernodes, de runners en de builders, en hoe elk verbonden is |
+| [**Resources**](../observability/resources.html) | De CPU, het geheugen en de schijf die de server gebruikt |
+| [**Status**](../observability/status.html) | De gezondheid van de instantie en de systemen waarvan ze afhankelijk is |
+| [**Auditlogboek**](../observability/audit-log.html) | Wie wat heeft gewijzigd, en of dat was toegestaan |
+| [**Serverlog**](../production/logs.html) | Het eigen log van de server, voor het oplossen van problemen |
 
 ### Serverlog
 
 De laatste regels van het log van vandaag, de nieuwste onderaan, live gevolgd terwijl ze worden geschreven. De datum vóór het zoekvak opent een andere dag, en het zoekvak filtert de regels (een reguliere expressie). **Resetten** gaat terug naar het log van vandaag zonder zoekopdracht, en **Downloaden** slaat het hele log van de getoonde dag op.
 
-![Logboeken > Serverlog](../assets/screenshots/logs.jpg)
+![Observability > Serverlog](../assets/screenshots/logs.jpg)
 
 ---
 

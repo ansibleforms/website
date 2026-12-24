@@ -226,7 +226,7 @@ To baza danych MySQL `AnsibleForms`, tworzona przy pierwszym starcie, chyba że 
 | **Wygląd** | Ustawienia [wyglądu](appearance.html), etykiety i ogłoszenia | Tak |
 | **Zastrzeżenie** | Wersje [zastrzeżenia](disclaimer.html) i to, kto je zaakceptował | Tak, wersje |
 | **Tokeny API** | Jakie [tokeny API](profile/api-token.html) utworzyli użytkownicy, ale nie same tokeny, oraz sesje zakończone przed czasem | Nie |
-| **Dziennik audytu** | Kto co zmienił i kiedy (zobacz [Dzienniki](production/logs.html)) | Nie |
+| **Dziennik audytu** | Kto co zmienił i kiedy (zobacz [Dziennik audytu](observability/audit-log.html)) | Nie |
 
 ### W folderze trwałym
 {: .no_toc }

@@ -226,7 +226,7 @@ Dat is de MySQL-database `AnsibleForms`, aangemaakt bij de eerste start tenzij `
 | **Uiterlijk** | De instellingen voor het [uiterlijk](appearance.html), de labels en de aankondigingen | Ja |
 | **Disclaimer** | De versies van de [disclaimer](disclaimer.html), en wie ze accepteerde | Ja, de versies |
 | **API-tokens** | Welke [API-tokens](profile/api-token.html) gebruikers maakten, niet de tokens zelf, en de sessies die eerder zijn beëindigd | Nee |
-| **Auditlogboek** | Wie wat wijzigde, en wanneer (zie [Logs](production/logs.html)) | Nee |
+| **Auditlogboek** | Wie wat wijzigde, en wanneer (zie [Auditlogboek](observability/audit-log.html)) | Nee |
 
 ### In de persistente map
 {: .no_toc }

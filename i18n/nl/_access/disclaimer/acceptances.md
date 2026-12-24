@@ -51,4 +51,4 @@ Hun acceptaties worden gewist, en ze krijgen de disclaimer bij hun volgende pagi
 
 ## In het auditlogboek
 
-Het [auditlogboek](../production/logs.html#audit-trail) legt ook elke acceptatie, elke weigering en elke wijziging van de disclaimer vast. Een weigering staat daar, niet op het tabblad **Acceptaties**.
+Het [auditlogboek](../observability/audit-log.html) legt ook elke acceptatie, elke weigering en elke wijziging van de disclaimer vast. Een weigering staat daar, niet op het tabblad **Acceptaties**.

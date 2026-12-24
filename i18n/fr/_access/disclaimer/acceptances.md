@@ -51,4 +51,4 @@ Leurs acceptations sont effacées, et l'avertissement leur est présenté à leu
 
 ## Dans le journal d'audit
 
-Le [journal d'audit](../production/logs.html#audit-trail) enregistre aussi chaque acceptation, chaque refus et chaque modification de l'avertissement. Un refus se voit là, pas dans l'onglet **Acceptations**.
+Le [journal d'audit](../observability/audit-log.html) enregistre aussi chaque acceptation, chaque refus et chaque modification de l'avertissement. Un refus se voit là, pas dans l'onglet **Acceptations**.

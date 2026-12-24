@@ -50,8 +50,9 @@ Ogni argomento ha una pagina propria; la messa in sicurezza dell'istanza è trat
 |---|---|
 | [Rete](../network.html) | Un reverse proxy davanti ad AnsibleForms, e HTTPS |
 | [Backup](backups.html) | Backup notturni, cosa contengono, ripristini, e cos'altro conservare |
-| [Log](logs.html) | File di log, syslog, il registro di audit, e la conservazione dei job e delle voci di audit |
+| [Le pagine di osservabilità](../observability/) | Come sta l'istanza in questo momento, e cosa vi è successo |
+| [Log del server](logs.html) | File di log, syslog, e per quanto tempo si conservano i job e le voci di audit |
 | [Scalabilità](scaling.html) | Più nodi del controller con un worker; il runner ha una sezione propria, [Runner AnsibleForms](../rte/runner/) |
-| [Monitoraggio](monitoring.html) | Probe di salute, metriche Prometheus e la pagina Stato |
+| [Monitoraggio](monitoring.html) | Probe di salute per un load balancer o Kubernetes, e metriche Prometheus |
 | [Tracciamento](tracing.html) | Una traccia OpenTelemetry di ogni job, per Jaeger o Grafana Tempo |
 | [Manutenzione](../maintenance.html) | Le attività che AnsibleForms esegue da sé, e la pulizia dei job vecchi |

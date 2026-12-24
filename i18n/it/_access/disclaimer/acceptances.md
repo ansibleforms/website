@@ -51,4 +51,4 @@ Le loro accettazioni vengono cancellate, e gli utenti ricevono il disclaimer all
 
 ## Nel registro di audit
 
-Il [registro di audit](../production/logs.html#audit-trail) registra anche ogni accettazione, ogni rifiuto e ogni modifica del disclaimer. Un rifiuto compare lì, non nella scheda **Accettazioni**.
+Il [registro di audit](../observability/audit-log.html) registra anche ogni accettazione, ogni rifiuto e ogni modifica del disclaimer. Un rifiuto compare lì, non nella scheda **Accettazioni**.

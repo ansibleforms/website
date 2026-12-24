@@ -226,7 +226,7 @@ git 从不保存密钥：文件指定一个变量，例如 `${LDAP_BIND_PASSWORD
 | **外观** | [外观](appearance.html) 设置、标签和公告 | 是 |
 | **免责声明** | [免责声明](disclaimer.html) 的各个版本，以及谁接受了它们 | 是，各个版本 |
 | **API 令牌** | 用户创建了哪些 [API 令牌](profile/api-token.html)（不含令牌本身），以及提前结束的会话 | 否 |
-| **审计日志** | 谁在何时更改了什么（参见 [日志](production/logs.html)） | 否 |
+| **审计日志** | 谁在何时更改了什么（参见 [审计日志](observability/audit-log.html)） | 否 |
 
 ### 在持久化文件夹中
 {: .no_toc }

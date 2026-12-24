@@ -104,7 +104,7 @@ Una còpia de seguretat surt de l'amfitrió, i hi torna o va a un altre, com un 
 | **Baixa** | Al menú de la fila d'una còpia de seguretat i a la seva pàgina, des de la 7.4.0. Desa la carpeta de la còpia com a `ansibleforms-backup-<folder>.tar.gz`. |
 | **Importa una còpia de seguretat** | A sobre de la llista, des de la 7.11.0. Agafa un fitxer baixat i una descripció opcional, que substitueix la de l'arxiu, i l'afegeix a la llista com una còpia nova. Encara no es restaura res. |
 
-Una importació admet com a màxim 10 GiB, i 20 GiB un cop desempaquetada. Es rebutja un arxiu que no sigui una còpia de seguretat feta per AnsibleForms, o que no tingui cap bolcat de la base de dades. Totes dues accions s'escriuen al [rastre d'auditoria](logs.html#audit-trail). Un fitxer baixat conté tota la base de dades i el fitxer d'entorn amb les seves altres credencials, com ara `DB_PASSWORD`, així que guarda'l amb la mateixa seguretat que la instància mateixa.
+Una importació admet com a màxim 10 GiB, i 20 GiB un cop desempaquetada. Es rebutja un arxiu que no sigui una còpia de seguretat feta per AnsibleForms, o que no tingui cap bolcat de la base de dades. Totes dues accions s'escriuen al [rastre d'auditoria](../observability/audit-log.html). Un fitxer baixat conté tota la base de dades i el fitxer d'entorn amb les seves altres credencials, com ara `DB_PASSWORD`, així que guarda'l amb la mateixa seguretat que la instància mateixa.
 
 ---
 

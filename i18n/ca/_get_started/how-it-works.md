@@ -226,7 +226,7 @@ Git no conté mai cap secret: un fitxer anomena una variable, com ara `${LDAP_BI
 | **Aparença** | La configuració d'[aparença](appearance.html), les etiquetes i els anuncis | Sí |
 | **Avís legal** | Les versions de l'[avís legal](disclaimer.html), i qui les ha acceptat | Sí, les versions |
 | **Tokens d'API** | Quins [tokens d'API](profile/api-token.html) han creat els usuaris, no els tokens mateixos, i les sessions acabades abans d'hora | No |
-| **Registre d'auditoria** | Qui ha canviat què, i quan (consulta [Registres](production/logs.html)) | No |
+| **Registre d'auditoria** | Qui ha canviat què, i quan (consulta [Registre d'auditoria](observability/audit-log.html)) | No |
 
 ### A la carpeta persistent
 {: .no_toc }

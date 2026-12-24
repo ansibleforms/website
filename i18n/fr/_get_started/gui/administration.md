@@ -17,7 +17,7 @@ translated_from: 42695f02955d762929e07f200e3bdd5ea6260083
 # Administration
 {: .no_toc }
 
-Le menu Paramètres : le système, son apparence, les accès, les connexions et les journaux
+Le menu Paramètres : le système, son apparence, les accès et les connexions, et les pages d'observabilité
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,13 +27,13 @@ Le menu Paramètres : le système, son apparence, les accès, les connexions et 
 
 ## Le menu Paramètres
 
-**Paramètres** dans l'en-tête ouvre les pages d'administration, regroupées dans le menu de gauche sous **Système**, **Apparence**, **Accès**, **Connexions** et **Journaux**. Chaque entrée n'apparaît qu'à un utilisateur qui a l'option de rôle dont sa page a besoin : `allowBackupOps` pour **Sauvegardes**, `showLogs` pour **Journal du serveur**, et `showSettings` pour toutes les autres pages. Depuis la 7.3.0, trois options en ouvrent une partie sans le reste :
+**Paramètres** dans l'en-tête ouvre les pages d'administration, regroupées dans le menu de gauche sous **Système**, **Apparence**, **Accès** et **Connexions**. Chaque entrée n'apparaît qu'à un utilisateur qui a l'option de rôle dont sa page a besoin : `allowBackupOps` pour **Sauvegardes**, et `showSettings` pour toutes les autres pages. Depuis la 7.3.0, trois options en ouvrent une partie sans le reste :
 
 | Option de rôle | Ouvre |
 |---|---|
 | `showAppearanceSettings` | Les pages **Apparence** |
+| `showAccessSettings` | Les pages **Accès**, sauf **LDAP** et **SSO**, depuis la 7.13.0 ; seul ce qui n'a pas plus de droits que l'utilisateur lui-même peut être modifié |
 | `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
-| `showAuditLog` | Le **Journal d'audit** |
 
 Voir [Rôles](../repositories/role-options.html) pour les options de rôle.
 
@@ -62,7 +62,6 @@ L'instance elle-même : ses paramètres, son état de santé et ses sauvegardes.
 | Page | À quoi elle sert |
 |---|---|
 | **Général** | Les variables d'environnement, en onglets de Serveur à Journalisation. Voir [Variables d'environnement](../customization/). |
-| **Statut** | L'état de santé de l'instance et des systèmes dont elle dépend, dans les onglets Vérifications et Informations. Voir [Supervision](../production/monitoring.html). |
 | **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données et des dossiers locaux du concepteur. Voir [Sauvegardes](../production/backups.html). |
 
 ![Paramètres > Général](../assets/screenshots/settings.jpg)
@@ -137,20 +136,24 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 
 ---
 
-## Journaux
+## Observabilité
 
-Ce qui s'est passé sur l'instance.
+Comment va l'instance et ce qui s'y est passé, sous **Observabilité** dans l'en-tête depuis la 7.13.0. Voir [Les pages d'observabilité](../observability/).
 
-| Page | À quoi elle sert |
+| Page | Ce qu'elle montre |
 |---|---|
-| **Journal d'audit** | Qui a modifié quoi, et si c'était autorisé, filtré par utilisateur, action et résultat. Voir [Journal d'audit](../production/logs.html#audit-trail). |
-| **Journal du serveur** | Le journal propre du serveur, pour le dépannage. Voir [Journaux](../production/logs.html). |
+| [**Résumé**](../observability/summary.html) | Ce qui tourne en ce moment, comment s'est passée la journée et ce qui demande votre attention |
+| [**Topologie**](../observability/topology.html) | Les nœuds contrôleurs, les runners et les builders, et comment chacun est connecté |
+| [**Ressources**](../observability/resources.html) | Le processeur, la mémoire et le disque que le serveur utilise |
+| [**Statut**](../observability/status.html) | L'état de santé de l'instance et des systèmes dont elle dépend |
+| [**Journal d'audit**](../observability/audit-log.html) | Qui a modifié quoi, et si c'était autorisé |
+| [**Journal du serveur**](../production/logs.html) | Le journal propre du serveur, pour le dépannage |
 
 ### Journal du serveur
 
 Les dernières lignes du journal du jour, les plus récentes en bas, suivies au fil de leur écriture. La date devant la zone de recherche ouvre un autre jour, et la zone de recherche filtre les lignes (une expression régulière). **Réinitialiser** revient au journal du jour sans recherche, et **Télécharger** enregistre le journal entier du jour affiché.
 
-![Journaux > Journal du serveur](../assets/screenshots/logs.jpg)
+![Observabilité > Journal du serveur](../assets/screenshots/logs.jpg)
 
 ---
 

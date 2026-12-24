@@ -51,4 +51,4 @@ Ihre Zustimmungen werden gelöscht, und sie erhalten den Haftungsausschluss bei 
 
 ## Im Audit-Protokoll
 
-Das [Audit-Protokoll](../production/logs.html#audit-trail) hält außerdem jede Zustimmung, jede Ablehnung und jede Änderung des Haftungsausschlusses fest. Eine Ablehnung erscheint dort, nicht im Tab **Zustimmungen**.
+Das [Audit-Protokoll](../observability/audit-log.html) hält außerdem jede Zustimmung, jede Ablehnung und jede Änderung des Haftungsausschlusses fest. Eine Ablehnung erscheint dort, nicht im Tab **Zustimmungen**.

@@ -51,4 +51,4 @@ Se borran sus aceptaciones, y reciben el aviso legal en su próxima página o ac
 
 ## En el registro de auditoría
 
-El [registro de auditoría](../production/logs.html#audit-trail) también guarda cada aceptación, cada rechazo y cada cambio del aviso legal. Un rechazo aparece ahí, no en la pestaña **Aceptaciones**.
+El [registro de auditoría](../observability/audit-log.html) también guarda cada aceptación, cada rechazo y cada cambio del aviso legal. Un rechazo aparece ahí, no en la pestaña **Aceptaciones**.

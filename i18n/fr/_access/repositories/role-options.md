@@ -23,17 +23,20 @@ Pour les admins : chaque option d'un [rôle](roles.html), ce qu'elle permet et q
 
 ## Les options
 
-Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses membres. La page du rôle les affiche en quatre groupes, chaque option avec un (i) qui explique ce qu'elle donne, le même texte que celui de la vue **Autorisations** du profil :
+Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses membres. La page du rôle les affiche en cinq groupes, chaque option avec un (i) qui explique ce qu'elle donne, le même texte que celui de la vue **Autorisations** du profil :
 
 | Option | Permet à l'utilisateur de | Défaut |
 |---|---|---|
 | **Paramètres** | | |
 | `showSettings` | Voir et modifier toutes les pages de paramètres ; le journal du serveur et les sauvegardes ont leurs propres options | Admins uniquement |
 | `showAppearanceSettings` | Modifier les paramètres d'apparence, sans les autres paramètres (depuis la 7.3.0) | Désactivé |
+| `showAccessSettings` | Gérer les utilisateurs, les groupes, les délégations et l'avertissement, dans la limite de ses propres droits, sans les autres paramètres (depuis la 7.13.0) | Désactivé |
 | `showConnectionsSettings` | Gérer les paramètres de connexions (identifiants, runners et plus), sans les autres paramètres (depuis la 7.3.0) | Désactivé |
+| `allowBackupOps` | Sauvegarder et restaurer la base de données | Admins uniquement |
+| **Observabilité** | | |
+| `showObservability` | Voir Résumé, Topologie, Ressources et Statut, sans les paramètres (depuis la 7.13.0) | Admins uniquement |
 | `showLogs` | Voir le journal du serveur | Admins uniquement |
 | `showAuditLog` | Voir le journal d'audit, sans les autres paramètres (depuis la 7.3.0) | Admins uniquement |
-| `allowBackupOps` | Sauvegarder et restaurer la base de données | Admins uniquement |
 | **Designer** | | |
 | `showDesigner` | Voir et utiliser le concepteur | Admins uniquement |
 | `allowFormDesign` | Modifier les formulaires, les catégories et les constantes dans le concepteur. Sans elle, lecture seule (depuis la 7.3.0) | Activé |
@@ -79,7 +82,7 @@ Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses 
 
 Certaines options en incluent d'autres, et la page du rôle affiche celles qui sont incluses activées et grisées :
 
-- **`showSettings`** donne aussi `showAppearanceSettings`, `showConnectionsSettings` et `showAuditLog`.
+- **`showSettings`** donne aussi `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` et `showAuditLog`.
 - **`manageAllJobs`** donne aussi `showAllJobLogs`, car agir sur les jobs de tous les utilisateurs suppose de les voir.
 - **Les options de conception** ne comptent qu'avec `showDesigner`, et `extendedTokenExpiration` qu'avec `allowApiTokens`.
 - **`allowStoredJobsShare`** et **`allowStoredJobsViewAll`** n'ont d'effet qu'avec `allowStoredJobs`.

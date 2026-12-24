@@ -30,7 +30,7 @@ Les rôles se modifient sous **Paramètres > Accès > Rôles**, et un enregistre
 | Étape | Ce qu'elle demande |
 |---|---|
 | **Détails** | Le nom, unique parmi les rôles, et la description. **Suivant** attend un nom qu'aucun autre rôle ne porte |
-| **Autorisations** | Les [options de rôle](../role-options.html), dans leurs quatre groupes, en partant des valeurs par défaut de tous |
+| **Autorisations** | Les [options de rôle](../role-options.html), dans leurs cinq groupes, en partant des valeurs par défaut de tous |
 | **Utilisateurs** | Les utilisateurs que nomme le rôle, chacun choisi avec **Ajouter un utilisateur** |
 | **Groupes** | Les groupes que nomme le rôle, chacun choisi avec **Ajouter un groupe** |
 

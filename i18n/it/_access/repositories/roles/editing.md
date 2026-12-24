@@ -30,7 +30,7 @@ I ruoli si modificano in **Impostazioni > Accesso > Ruoli**, e un salvataggio li
 | Passaggio | Cosa chiede |
 |---|---|
 | **Dettagli** | Il nome, unico tra i ruoli, e la descrizione. **Avanti** attende un nome che nessun altro ruolo abbia |
-| **Permessi** | Le [opzioni dei ruoli](../role-options.html), nei loro quattro gruppi, partendo dai valori predefiniti di tutti |
+| **Permessi** | Le [opzioni dei ruoli](../role-options.html), nei loro cinque gruppi, partendo dai valori predefiniti di tutti |
 | **Utenti** | Gli utenti che il ruolo indica, ciascuno scelto con **Aggiungi utente** |
 | **Gruppi** | I gruppi che il ruolo indica, ciascuno scelto con **Aggiungi gruppo** |
 

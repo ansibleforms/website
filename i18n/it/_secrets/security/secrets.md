@@ -34,7 +34,7 @@ Impostali entrambi prima che l'istanza contenga dati reali:
 2. Mettili nell'ambiente del server, mai in un file di cui fai il commit.
 3. Conserva una copia di entrambi nel tuo gestore di segreti: AnsibleForms non li mostra mai, e li lascia fuori dai suoi backup.
 
-Finché ne manca uno, ogni avvio registra un avviso `[SECURITY]`, e il controllo **Segreti** del [Monitoraggio](../production/monitoring.html) è ambra.
+Finché ne manca uno, ogni avvio registra un avviso `[SECURITY]`, e il controllo **Segreti** del [Stato](../observability/status.html) è ambra.
 
 ---
 

@@ -35,6 +35,8 @@ just_the_docs:
       name: "認証情報とシークレット"
     notifications:
       name: "通知"
+    observability:
+      name: "可観測性"
     administer:
       name: "管理"
     git:

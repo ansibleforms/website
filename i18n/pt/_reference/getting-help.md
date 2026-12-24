@@ -22,7 +22,7 @@ A maior parte das respostas já está escrita; uma pesquisa rápida poupa muitas
 
 1. Pesquise neste site com a caixa de pesquisa no topo de cada página.
 2. Procure a mensagem de erro exata em [Resolução de problemas](troubleshooting.html), e dê uma vista de olhos às [FAQ](faq.html).
-3. Verifique **Definições > Registos > Registo do servidor** e **Definições > Sistema > Estado**, que comunicam a maioria dos problemas de configuração.
+3. Verifique **Observabilidade > Registos > Registo do servidor** e **Observabilidade > Visão geral > Estado**, que comunicam a maioria dos problemas de configuração.
 4. Verifique o [Registo de alterações](changelog.html): o problema pode já estar corrigido numa versão mais recente.
 
 ---

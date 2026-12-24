@@ -50,8 +50,9 @@ Każdy temat ma własną stronę; zabezpieczanie instancji opisuje strona [Utwar
 |---|---|
 | [Sieć](../network.html) | Reverse proxy przed AnsibleForms i HTTPS |
 | [Kopie zapasowe](backups.html) | Nocne kopie zapasowe, ich zawartość, przywracanie i co jeszcze warto zachować |
-| [Dzienniki](logs.html) | Pliki dziennika, syslog, ślad audytu oraz retencja zadań i wpisów audytu |
+| [Strony obserwowalności](../observability/) | Jak instancja działa teraz i co się na niej wydarzyło |
+| [Dziennik serwera](logs.html) | Pliki dziennika, syslog oraz jak długo przechowywane są zadania i wpisy audytu |
 | [Skalowanie](scaling.html) | Kilka węzłów kontrolera z workerem; runner ma własną sekcję, [Runner AnsibleForms](../rte/runner/) |
-| [Monitorowanie](monitoring.html) | Sondy stanu, metryki Prometheus i strona Stan |
+| [Monitorowanie](monitoring.html) | Sondy stanu dla load balancera lub Kubernetes oraz metryki Prometheus |
 | [Śledzenie](tracing.html) | Ślad OpenTelemetry każdego zadania, dla Jaegera lub Grafana Tempo |
 | [Konserwacja](../maintenance.html) | Procesy, które AnsibleForms uruchamia sam, i czyszczenie starych zadań |

@@ -34,7 +34,7 @@ Define ambos antes de que la instancia contenga datos reales:
 2. Ponlos en el entorno del servidor, nunca en un archivo del que hagas commit.
 3. Guarda una copia de ambos en tu gestor de secretos: AnsibleForms nunca los muestra, y no los incluye en sus copias de seguridad.
 
-Mientras falte uno, cada arranque registra un aviso `[SECURITY]`, y la comprobación **Secretos** de [Monitorización](../production/monitoring.html) está en ámbar.
+Mientras falte uno, cada arranque registra un aviso `[SECURITY]`, y la comprobación **Secretos** de [Estado](../observability/status.html) está en ámbar.
 
 ---
 

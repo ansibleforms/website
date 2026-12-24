@@ -34,7 +34,7 @@ translated_from: 46e0b6ec365155cbfb80583e0e825c6fc50ba93f
 2. 将它们放在服务器的环境中，绝不要放在您会提交的文件中。
 3. 在您的密钥管理器中保留两者的副本：AnsibleForms 从不显示它们，其备份也不包含它们。
 
-只要缺少其中一个，每次启动都会记录一条 `[SECURITY]` 警告，并且 [监控](../production/monitoring.html) 的 **密钥** 检查显示为琥珀色。
+只要缺少其中一个，每次启动都会记录一条 `[SECURITY]` 警告，并且 [状态](../observability/status.html) 的 **密钥** 检查显示为琥珀色。
 
 ---
 

@@ -30,7 +30,7 @@ Role edytuje się w **Ustawienia > Dostęp > Role**, a przy zapisie trafiają z 
 | Etap | O co pyta |
 |---|---|
 | **Szczegóły** | Nazwa, unikalna wśród ról, i opis. **Dalej** czeka na nazwę, której nie ma żadna inna rola |
-| **Uprawnienia** | [Opcje ról](../role-options.html) w czterech grupach, zaczynając od wartości domyślnych dla wszystkich |
+| **Uprawnienia** | [Opcje ról](../role-options.html) w pięciu grupach, zaczynając od wartości domyślnych dla wszystkich |
 | **Użytkownicy** | Użytkownicy wskazani w roli, każdy wybrany przez **Dodaj użytkownika** |
 | **Grupy** | Grupy wskazane w roli, każda wybrana przez **Dodaj grupę** |
 

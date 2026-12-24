@@ -23,17 +23,20 @@ Para administradores: todas as opções de uma [função](roles.html), o que cad
 
 ## As opções
 
-As `options` de uma função ligam ou desligam funcionalidades para os seus membros. A página da função mostra-as em quatro grupos, cada opção com um (i) que diz o que concede, o mesmo texto que a vista **Permissões** do perfil mostra:
+As `options` de uma função ligam ou desligam funcionalidades para os seus membros. A página da função mostra-as em cinco grupos, cada opção com um (i) que diz o que concede, o mesmo texto que a vista **Permissões** do perfil mostra:
 
 | Opção | Permite ao utilizador | Predefinição |
 |---|---|---|
 | **Definições** | | |
 | `showSettings` | Ver e alterar todas as páginas de definições; o registo do servidor e as cópias de segurança têm as suas próprias opções | Só admins |
 | `showAppearanceSettings` | Alterar as definições de aparência, sem as outras definições (a partir da 7.3.0) | Desligado |
+| `showAccessSettings` | Gerir os utilizadores, os grupos, as delegações e o aviso legal, até aos seus próprios direitos, sem as outras definições (a partir da 7.13.0) | Desligado |
 | `showConnectionsSettings` | Gerir as definições de ligações (credenciais, runners e mais), sem as outras definições (a partir da 7.3.0) | Desligado |
+| `allowBackupOps` | Fazer cópias de segurança e restaurar a base de dados | Só admins |
+| **Observabilidade** | | |
+| `showObservability` | Ver Resumo, Topologia, Recursos e Estado, sem as definições (a partir da 7.13.0) | Só admins |
 | `showLogs` | Ver o registo do servidor | Só admins |
 | `showAuditLog` | Ver o registo de auditoria, sem as outras definições (a partir da 7.3.0) | Só admins |
-| `allowBackupOps` | Fazer cópias de segurança e restaurar a base de dados | Só admins |
 | **Designer** | | |
 | `showDesigner` | Ver e usar o designer | Só admins |
 | `allowFormDesign` | Editar os formulários, as categorias e as constantes no designer. Sem ela, só leitura (a partir da 7.3.0) | Ligado |
@@ -79,7 +82,7 @@ As `options` de uma função ligam ou desligam funcionalidades para os seus memb
 
 Algumas opções incluem outras, e a página da função mostra as incluídas ligadas e a cinzento:
 
-- **`showSettings`** concede também `showAppearanceSettings`, `showConnectionsSettings` e `showAuditLog`.
+- **`showSettings`** concede também `showAppearanceSettings`, `showAccessSettings`, `showConnectionsSettings`, `showObservability` e `showAuditLog`.
 - **`manageAllJobs`** concede também `showAllJobLogs`, já que atuar sobre as tarefas de todos implica vê-las.
 - **As opções de design** só contam com `showDesigner`, e `extendedTokenExpiration` só com `allowApiTokens`.
 - **`allowStoredJobsShare`** e **`allowStoredJobsViewAll`** só contam com `allowStoredJobs`.

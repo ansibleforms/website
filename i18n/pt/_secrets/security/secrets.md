@@ -34,7 +34,7 @@ Defina ambos antes de a instância conter dados reais:
 2. Ponha-os no ambiente do servidor, nunca num ficheiro de que faça commit.
 3. Guarde uma cópia de ambos no seu gestor de segredos: o AnsibleForms nunca os mostra, e deixa-os de fora das suas cópias de segurança.
 
-Enquanto faltar um deles, cada arranque regista um aviso `[SECURITY]`, e a verificação **Segredos** da [Monitorização](../production/monitoring.html) fica âmbar.
+Enquanto faltar um deles, cada arranque regista um aviso `[SECURITY]`, e a verificação **Segredos** da [Estado](../observability/status.html) fica âmbar.
 
 ---
 

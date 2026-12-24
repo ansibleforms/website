@@ -34,7 +34,7 @@ Defineix-los tots dos abans que la instància contingui dades reals:
 2. Posa'ls a l'entorn del servidor, mai en un fitxer del qual facis commit.
 3. Guarda una còpia de tots dos al teu gestor de secrets: AnsibleForms no els mostra mai, i els deixa fora de les seves còpies de seguretat.
 
-Mentre en falta un, cada arrencada registra un avís `[SECURITY]`, i la comprovació **Secrets** de [Supervisió](../production/monitoring.html) és de color ambre.
+Mentre en falta un, cada arrencada registra un avís `[SECURITY]`, i la comprovació **Secrets** de [Estat](../observability/status.html) és de color ambre.
 
 ---
 

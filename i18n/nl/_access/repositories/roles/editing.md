@@ -30,7 +30,7 @@ De rollen worden bewerkt onder **Instellingen > Toegang > Rollen**, en opslaan s
 | Stap | Wat ze vraagt |
 |---|---|
 | **Details** | De naam, uniek onder de rollen, en de beschrijving. **Volgende** wacht op een naam die geen andere rol heeft |
-| **Rechten** | De [rolinstellingen](../role-options.html), in hun vier groepen, met de standaardwaarden van iedereen als begin |
+| **Rechten** | De [rolinstellingen](../role-options.html), in hun vijf groepen, met de standaardwaarden van iedereen als begin |
 | **Gebruikers** | De gebruikers die de rol noemt, elk gekozen met **Gebruiker toevoegen** |
 | **Groepen** | De groepen die de rol noemt, elk gekozen met **Groep toevoegen** |
 

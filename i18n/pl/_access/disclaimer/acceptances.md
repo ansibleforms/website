@@ -51,4 +51,4 @@ Ich akceptacje zostają usunięte, a zastrzeżenie pojawia się przy ich następ
 
 ## W dzienniku audytu
 
-[Dziennik audytu](../production/logs.html#audit-trail) zapisuje też każdą akceptację, każde odrzucenie i każdą zmianę zastrzeżenia. Odrzucenie widać tam, a nie na karcie **Akceptacje**.
+[Dziennik audytu](../observability/audit-log.html) zapisuje też każdą akceptację, każde odrzucenie i każdą zmianę zastrzeżenia. Odrzucenie widać tam, a nie na karcie **Akceptacje**.

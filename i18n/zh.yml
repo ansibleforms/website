@@ -35,6 +35,8 @@ just_the_docs:
       name: "凭据和密钥"
     notifications:
       name: "通知"
+    observability:
+      name: "可观测性"
     administer:
       name: "管理"
     git:

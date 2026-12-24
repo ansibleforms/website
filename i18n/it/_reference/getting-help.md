@@ -22,7 +22,7 @@ La maggior parte delle risposte è già scritta da qualche parte; una rapida occ
 
 1. Cerca in questo sito con la casella di ricerca in cima a ogni pagina.
 2. Cerca il messaggio di errore esatto in [Risoluzione dei problemi](troubleshooting.html), e dai un'occhiata alle [FAQ](faq.html).
-3. Controlla **Impostazioni > Log > Log del server** e **Impostazioni > Sistema > Stato**, che segnalano la maggior parte dei problemi di configurazione.
+3. Controlla **Osservabilità > Log > Log del server** e **Osservabilità > Panoramica > Stato**, che segnalano la maggior parte dei problemi di configurazione.
 4. Controlla il [Changelog](changelog.html): il problema potrebbe essere già risolto in una release più recente.
 
 ---

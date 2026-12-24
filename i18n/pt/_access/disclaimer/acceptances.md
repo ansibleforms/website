@@ -51,4 +51,4 @@ As aceitações deles são apagadas, e o aviso legal aparece-lhes na página ou 
 
 ## No registo de auditoria
 
-O [registo de auditoria](../production/logs.html#audit-trail) também regista cada aceitação, cada recusa e cada alteração do aviso legal. Uma recusa aparece aí, não no separador **Aceitações**.
+O [registo de auditoria](../observability/audit-log.html) também regista cada aceitação, cada recusa e cada alteração do aviso legal. Uma recusa aparece aí, não no separador **Aceitações**.

@@ -104,7 +104,7 @@ Een back-up verlaat de host, en komt terug of gaat naar een andere host, als Ã©Ã
 | **Downloaden** | In het rijmenu van een back-up en op zijn pagina, vanaf 7.4.0. Slaat de back-upmap op als `ansibleforms-backup-<folder>.tar.gz`. |
 | **Back-up importeren** | Boven de lijst, vanaf 7.11.0. Neemt een gedownload bestand en een optionele beschrijving, die de eigen beschrijving van het archief vervangt, en voegt het als nieuwe back-up toe aan de lijst. Er wordt nog niets teruggezet. |
 
-Een import is hoogstens 10 GiB groot, en 20 GiB uitgepakt. Een archief dat geen back-up van AnsibleForms is, of dat geen databasedump heeft, wordt geweigerd. Beide acties worden in het [auditlogboek](logs.html#audit-trail) geschreven. Een gedownload bestand bevat de hele database en het omgevingsbestand met zijn andere inloggegevens, zoals `DB_PASSWORD`, dus bewaar het even veilig als de instantie zelf.
+Een import is hoogstens 10 GiB groot, en 20 GiB uitgepakt. Een archief dat geen back-up van AnsibleForms is, of dat geen databasedump heeft, wordt geweigerd. Beide acties worden in het [auditlogboek](../observability/audit-log.html) geschreven. Een gedownload bestand bevat de hele database en het omgevingsbestand met zijn andere inloggegevens, zoals `DB_PASSWORD`, dus bewaar het even veilig als de instantie zelf.
 
 ---
 

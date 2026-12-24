@@ -30,7 +30,7 @@ Los roles se editan en **Configuración > Acceso > Roles**, y un guardado los es
 | Paso | Qué pide |
 |---|---|
 | **Detalles** | El nombre, único entre los roles, y la descripción. **Siguiente** espera un nombre que no tenga ningún otro rol |
-| **Permisos** | Las [opciones de rol](../role-options.html), en sus cuatro grupos, partiendo de los valores predeterminados de todos |
+| **Permisos** | Las [opciones de rol](../role-options.html), en sus cinco grupos, partiendo de los valores predeterminados de todos |
 | **Usuarios** | Los usuarios que nombra el rol, cada uno elegido con **Agregar usuario** |
 | **Grupos** | Los grupos que nombra el rol, cada uno elegido con **Agregar grupo** |
 
