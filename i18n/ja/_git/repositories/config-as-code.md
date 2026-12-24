@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f37c2cc4cf1ef48ec6fc8d8704bd5fb538f7e4f3
+translated_from: 5a2e63122113be7f2f85d893db3169b7c2efd404
 ---
 
 # git での設定

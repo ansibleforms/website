@@ -3,7 +3,7 @@ layout: default
 title: "Tipos de credencial"
 parent: "Credenciais"
 nav_order: 1
-translated_from: b577315ef0a1c52f24fa87013c066bde04179d59
+translated_from: def92a613735b575592179286e45fc6063289f55
 ---
 
 # Tipos de credencial

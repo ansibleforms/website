@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 30d1b52308c10d0861bf393b641f0db56a91ef02
+translated_from: 197df35c2ef184756d12543d46c0118b9cbeb5fe
 ---
 
 # Semilla de configuración

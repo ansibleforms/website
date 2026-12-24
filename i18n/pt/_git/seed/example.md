@@ -3,7 +3,7 @@ layout: default
 title: "Exemplo"
 parent: "Config seed"
 nav_order: 1
-translated_from: 242c42c142554acb8a20d9f59bfb6cb4ca48dffe
+translated_from: dfb9436c9c2f065f4a3be8605be09d9fa7030a1b
 ---
 
 # Exemplo

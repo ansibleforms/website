@@ -3,7 +3,7 @@ layout: default
 title: "La page des identifiants"
 parent: "Identifiants"
 nav_order: 2
-translated_from: 9937bdb07702e18d8dddf44f10e11ead3c75d268
+translated_from: 419160b8500e5bc7b6e974299c0fccbce2dee944
 ---
 
 # La page des identifiants
