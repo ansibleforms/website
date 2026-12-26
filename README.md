@@ -18,7 +18,7 @@ The site covers everything a user of AnsibleForms needs, from the first install 
 - The app's changelog, rebuilt into the site on every release
 - The Helm chart repository, served under `/helm-charts/`
 - The 6.x documentation, kept alongside under `/v6/`
-- The docs in the app's eleven languages, each under its ISO 639-1 code (`/en/`, `/es/`, `/fr/`, `/ja/`...), picked from the reader's browser language
+- The docs in eleven languages, each under its code (`/en/`, `/es/`…), picked from the browser's language
 
 ## Previewing locally
 
@@ -28,6 +28,21 @@ You need Ruby and Bundler. This serves the site on http://localhost:4000 and reb
 bundle install
 bundle exec jekyll serve --source source
 ```
+
+## The AnsibleForms ecosystem
+
+The repositories that make up AnsibleForms:
+
+| Repository | Description |
+| ---------- | ----------- |
+| [controller](https://github.com/ansibleforms/ansibleforms) | The Controller: self-service forms, Designer, REST API and jobs |
+| [installer](https://github.com/ansibleforms/installer) | Installs or upgrades a Controller, Runner or Builder in one command |
+| [docker](https://github.com/ansibleforms/docker) | Docker Compose setup for the Controller, with MySQL and samples |
+| [helm-charts](https://github.com/ansibleforms/helm-charts) | Helm chart for the Controller and its database on Kubernetes |
+| [runner](https://github.com/ansibleforms/runner) | The Runner: runs the Controller's playbooks and workflows in containers |
+| [builder](https://github.com/ansibleforms/builder) | The Builder: builds the Ansible execution environments |
+| [rte](https://github.com/ansibleforms/rte) | Ready-made Ansible execution environments (RTE): base, core and full |
+| [website](https://github.com/ansibleforms/website) | Source of the documentation at ansibleforms.com |
 
 ## Contributing
 
