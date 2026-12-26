@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Installazione"
 nav_order: 2
-translated_from: 7755340ec55fa3a6c99507bdd35194929d76781f
+translated_from: dc19ce588a718ac2899c0178f42e78bc24561742
 ---
 
 # Docker Compose
@@ -224,7 +224,13 @@ sudo systemctl enable --now podman.socket
 
 ## Personalizza
 
-Controlla le variabili nei file `.env` e `docker-compose.yml`, e cambia ogni password: `MYSQLDB_ROOT_PASSWORD`, `MYSQLDB_PASSWORD`, `ADMIN_PASSWORD` e `RTE_TOKEN`. [Scopri di più sulle variabili d'ambiente](../customization). L'app si connette a MySQL come `ansibleforms` (`MYSQLDB_USER`), con tutti i diritti sullo schema `AnsibleForms` e nessuno altrove; root serve solo a MySQL stesso. MySQL crea quell'utente solo al primo avvio: un'installazione che finora si connetteva come root lo crea una volta, come mostra il [README](https://github.com/ansibleforms/docker#database) del progetto.
+Controlla le variabili nei file `.env` e `docker-compose.yml`, e cambia ogni password: `MYSQLDB_ROOT_PASSWORD`, `MYSQLDB_PASSWORD`, `ADMIN_PASSWORD` e `RTE_TOKEN`. [Scopri di più sulle variabili d'ambiente](../customization). L'app si connette a MySQL come `ansibleforms` (`MYSQLDB_USER`), con tutti i diritti sullo schema `AnsibleForms` e nessuno altrove; root serve solo a MySQL stesso. MySQL crea quell'utente solo al primo avvio: un'installazione che finora si connetteva come root lo crea una volta, con la password di `MYSQLDB_PASSWORD`, prima di avviarsi con questo `.env`:
+
+```bash
+sudo docker compose up -d mysqldb
+sudo docker compose exec mysqldb mysql -uroot -p -e "CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<MYSQLDB_PASSWORD>';
+  GRANT ALL PRIVILEGES ON AnsibleForms.* TO 'ansibleforms'@'%';"
+```
 
 Imposta anche queste due, commentate in `.env`, prima del primo avvio:
 

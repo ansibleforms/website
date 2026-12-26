@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "インストール"
 nav_order: 2
-translated_from: 7755340ec55fa3a6c99507bdd35194929d76781f
+translated_from: dc19ce588a718ac2899c0178f42e78bc24561742
 ---
 
 # Docker Compose
@@ -224,7 +224,13 @@ sudo systemctl enable --now podman.socket
 
 ## カスタマイズする
 
-`.env` と `docker-compose.yml` の変数を確認し、すべてのパスワードを変更します。対象は `MYSQLDB_ROOT_PASSWORD` 、 `MYSQLDB_PASSWORD` 、 `ADMIN_PASSWORD` 、 `RTE_TOKEN` です。 [環境変数の詳細](../customization) を参照してください。アプリは `ansibleforms` （ `MYSQLDB_USER` ）として MySQL に接続します。このユーザーは `AnsibleForms` スキーマに対するすべての権限を持ち、それ以外には権限を持ちません。root は MySQL 自体のためだけに使います。MySQL はこのユーザーを初回起動時にのみ作成します。これまで root で接続していたインストールでは、プロジェクトの [README](https://github.com/ansibleforms/docker#database) にあるとおり、一度だけ作成してください。
+`.env` と `docker-compose.yml` の変数を確認し、すべてのパスワードを変更します。対象は `MYSQLDB_ROOT_PASSWORD` 、 `MYSQLDB_PASSWORD` 、 `ADMIN_PASSWORD` 、 `RTE_TOKEN` です。 [環境変数の詳細](../customization) を参照してください。アプリは `ansibleforms` （ `MYSQLDB_USER` ）として MySQL に接続します。このユーザーは `AnsibleForms` スキーマに対するすべての権限を持ち、それ以外には権限を持ちません。root は MySQL 自体のためだけに使います。MySQL はこのユーザーを初回起動時にのみ作成します。これまで root で接続していたインストールでは、この `.env` で起動する前に、 `MYSQLDB_PASSWORD` のパスワードで一度だけ作成してください。
+
+```bash
+sudo docker compose up -d mysqldb
+sudo docker compose exec mysqldb mysql -uroot -p -e "CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<MYSQLDB_PASSWORD>';
+  GRANT ALL PRIVILEGES ON AnsibleForms.* TO 'ansibleforms'@'%';"
+```
 
 最初の起動の前に、 `.env` でコメントアウトされている次の二つも設定します。
 

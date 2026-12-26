@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "安装"
 nav_order: 2
-translated_from: 7755340ec55fa3a6c99507bdd35194929d76781f
+translated_from: dc19ce588a718ac2899c0178f42e78bc24561742
 ---
 
 # Docker Compose
@@ -224,7 +224,13 @@ sudo systemctl enable --now podman.socket
 
 ## 自定义
 
-检查 `.env` 和 `docker-compose.yml` 文件中的变量，并修改每一个密码：`MYSQLDB_ROOT_PASSWORD`、 `MYSQLDB_PASSWORD`、`ADMIN_PASSWORD` 和 `RTE_TOKEN`。[进一步了解环境变量](../customization)。应用以 `ansibleforms`（`MYSQLDB_USER`）身份连接 MySQL，对 `AnsibleForms` schema 拥有全部权限，对其他内容没有任何权限；root 只供 MySQL 自身使用。MySQL 只在首次启动时创建该用户：此前一直以 root 连接的安装需要手动创建一次，方法见项目的 [README](https://github.com/ansibleforms/docker#database)。
+检查 `.env` 和 `docker-compose.yml` 文件中的变量，并修改每一个密码：`MYSQLDB_ROOT_PASSWORD`、 `MYSQLDB_PASSWORD`、`ADMIN_PASSWORD` 和 `RTE_TOKEN`。[进一步了解环境变量](../customization)。应用以 `ansibleforms`（`MYSQLDB_USER`）身份连接 MySQL，对 `AnsibleForms` schema 拥有全部权限，对其他内容没有任何权限；root 只供 MySQL 自身使用。MySQL 只在首次启动时创建该用户：此前一直以 root 连接的安装需要在使用此 `.env` 启动之前手动创建一次，密码为 `MYSQLDB_PASSWORD` 的值：
+
+```bash
+sudo docker compose up -d mysqldb
+sudo docker compose exec mysqldb mysql -uroot -p -e "CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<MYSQLDB_PASSWORD>';
+  GRANT ALL PRIVILEGES ON AnsibleForms.* TO 'ansibleforms'@'%';"
+```
 
 在首次启动之前，还要设置以下两项，它们在 `.env` 中已被注释掉：
 
