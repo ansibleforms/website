@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Jobs
@@ -72,7 +72,15 @@ Die Zahl eines Eintrags unter **Gegenwart** wird orange, solange er einen Job en
 
 Die Liste lädt die neuesten Jobs, so viele, wie die Einstellung [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) angibt (**Einstellungen > System > Allgemein**, Tab **Jobs**, standardmäßig `1000`); ihre Seiten, ihre Suche und die Zahlen im Menü beziehen sich auf diese Jobs.
 
-Ein Klick auf die Überschrift einer Spalte sortiert nach ihr. Ein Multistep-Job hat direkt vor seinem Formular einen Pfeil, der seine Schritte aufklappt; ein Klick auf den Rest einer Zeile öffnet den Job, oder seine Prüfung, wenn er auf Ihre Genehmigung wartet.
+Ein Klick auf die Überschrift einer Spalte sortiert nach ihr. Ab 7.14.0 öffnet er stattdessen ein Menü unter der Überschrift, das die Liste in beide Richtungen sortiert und nach dieser Spalte filtert:
+
+* **Text**: ein Suchfeld und ein Kontrollkästchen für jeden Wert, mit **Alle auswählen**;
+* **Zahlen**: von und bis, eine Dauer in Minuten;
+* **Datumsangaben**: von und bis, jeweils in einem Kalender gewählt.
+
+Ein blauer Trichter in der Überschrift kennzeichnet eine gefilterte Spalte, und **Filter löschen** in ihrem Menü hebt den Filter auf. Die Filter mehrerer Spalten gelten zusammen. Die Listen der Einstellungen und der Datensatzseiten haben dieselben Menüs, ebenso das [Audit-Protokoll](../observability/audit-log.html).
+
+Ein Multistep-Job hat direkt vor seinem Formular einen Pfeil, der seine Schritte aufklappt; ein Klick auf den Rest einer Zeile öffnet den Job, oder seine Prüfung, wenn er auf Ihre Genehmigung wartet.
 
 ---
 

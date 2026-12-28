@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Trabajos
@@ -72,7 +72,15 @@ Encima de la tabla, en la línea del título:
 
 La lista carga los trabajos más recientes, tantos como indique el ajuste [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Configuración > Sistema > General**, pestaña **Trabajos**, `1000` por defecto); sus páginas, la búsqueda y los contadores del menú abarcan esos trabajos.
 
-Un clic en la cabecera de una columna ordena por ella. Un trabajo de varios pasos tiene una flecha justo antes de su formulario que despliega sus pasos; un clic en el resto de una fila abre el trabajo, o su revisión cuando espera tu aprobación.
+Un clic en la cabecera de una columna ordena por ella. Desde la 7.14.0 abre en su lugar un menú bajo la cabecera, que ordena la lista en los dos sentidos y la filtra por esa columna:
+
+* **texto**: un cuadro de búsqueda y una casilla por cada valor, con **Seleccionar todo**;
+* **números**: desde y hasta, una duración en minutos;
+* **fechas**: desde y hasta, cada una elegida en un calendario.
+
+Un embudo azul en la cabecera señala una columna filtrada, y **Quitar filtro** en su menú quita el filtro. Los filtros de varias columnas se suman. Las listas de la configuración y de las páginas de registro tienen los mismos menús, y también el [registro de auditoría](../observability/audit-log.html).
+
+Un trabajo de varios pasos tiene una flecha justo antes de su formulario que despliega sus pasos; un clic en el resto de una fila abre el trabajo, o su revisión cuando espera tu aprobación.
 
 ---
 

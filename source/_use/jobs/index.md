@@ -71,7 +71,15 @@ Above the table, on the title line:
 
 The list loads the newest jobs, as many as the [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) setting says (**Settings > System > General**, **Jobs** tab, `1000` by default); its pages, search and menu counts cover those jobs.
 
-A click on a column's header sorts by it. A multistep job has an arrow just before its form that expands its steps; a click on the rest of a row opens the job, or its review when it waits for your approval.
+A click on a column's header sorts by it. From 7.14.0 it opens a menu under the header instead, which sorts the list both ways and filters it by that column:
+
+* **text**: a search box, and a checkbox for each value, with **Select all**;
+* **numbers**: from and to, a duration in minutes;
+* **dates**: from and to, each picked in a calendar.
+
+A blue funnel in its header marks a filtered column, and **Clear filter** in its menu takes the filter off. The filters of several columns add up. The lists of the settings and of the record pages have the same menus, and so has the [audit log](../observability/audit-log.html).
+
+A multistep job has an arrow just before its form that expands its steps; a click on the rest of a row opens the job, or its review when it waits for your approval.
 
 ---
 

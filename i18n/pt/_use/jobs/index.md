@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Tarefas
@@ -72,7 +72,15 @@ Por cima da tabela, na linha do título:
 
 A lista carrega as tarefas mais recentes, tantas quantas indica a definição [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Definições > Sistema > Geral**, separador **Tarefas**, `1000` por predefinição); as suas páginas, a pesquisa e as contagens do menu abrangem essas tarefas.
 
-Um clique no cabeçalho de uma coluna ordena por ela. Uma tarefa multistep tem uma seta mesmo antes do seu formulário que expande os seus passos; um clique no resto de uma linha abre a tarefa, ou a sua revisão quando aguarda a sua aprovação.
+Um clique no cabeçalho de uma coluna ordena por ela. A partir da 7.14.0 abre, em vez disso, um menu por baixo do cabeçalho, que ordena a lista nos dois sentidos e a filtra por essa coluna:
+
+* **texto**: uma caixa de pesquisa e uma caixa de seleção para cada valor, com **Selecionar tudo**;
+* **números**: de e até, uma duração em minutos;
+* **datas**: de e até, cada uma escolhida num calendário.
+
+Um funil azul no cabeçalho assinala uma coluna filtrada, e **Limpar filtro** no seu menu retira o filtro. Os filtros de várias colunas somam-se. As listas das definições e das páginas de registo têm os mesmos menus, tal como o [registo de auditoria](../observability/audit-log.html).
+
+Uma tarefa multistep tem uma seta mesmo antes do seu formulário que expande os seus passos; um clique no resto de uma linha abre a tarefa, ou a sua revisão quando aguarda a sua aprovação.
 
 ---
 

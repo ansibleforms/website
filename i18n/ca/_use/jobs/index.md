@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Tasques
@@ -72,7 +72,15 @@ A sobre de la taula, a la línia del títol:
 
 La llista carrega les tasques més recents, tantes com indiqui l'opció [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Configuració > Sistema > General**, pestanya **Tasques**, `1000` per defecte); les seves pàgines, la cerca i els recomptes del menú cobreixen aquestes tasques.
 
-Un clic a la capçalera d'una columna ordena la llista per aquella columna. Una tasca multipas té una fletxa just abans del seu formulari que en desplega els passos; un clic a la resta d'una fila obre la tasca, o la seva revisió quan espera la teva aprovació.
+Un clic a la capçalera d'una columna ordena la llista per aquella columna. Des de la 7.14.0 obre en lloc d'això un menú sota la capçalera, que ordena la llista en els dos sentits i la filtra per aquella columna:
+
+* **text**: un quadre de cerca i una casella per a cada valor, amb **Selecciona-ho tot**;
+* **nombres**: des de i fins a, una durada en minuts;
+* **dates**: des de i fins a, cadascuna triada en un calendari.
+
+Un embut blau a la capçalera assenyala una columna filtrada, i **Treu el filtre** al seu menú treu el filtre. Els filtres de diverses columnes se sumen. Les llistes de la configuració i de les pàgines de registre tenen els mateixos menús, i també el [registre d'auditoria](../observability/audit-log.html).
+
+Una tasca multipas té una fletxa just abans del seu formulari que en desplega els passos; un clic a la resta d'una fila obre la tasca, o la seva revisió quan espera la teva aprovació.
 
 ---
 

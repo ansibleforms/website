@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Jobs
@@ -72,7 +72,15 @@ Au-dessus du tableau, sur la ligne de titre :
 
 La liste charge les jobs les plus récents, autant que l'indique le réglage [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Paramètres > Système > Général**, onglet **Jobs**, `1000` par défaut) ; ses pages, sa recherche et les compteurs du menu portent sur ces jobs.
 
-Un clic sur l'en-tête d'une colonne trie selon elle. Un job multi-étapes a une flèche juste avant son formulaire qui déplie ses étapes ; un clic sur le reste d'une ligne ouvre le job, ou sa revue quand il attend votre approbation.
+Un clic sur l'en-tête d'une colonne trie selon elle. Depuis la 7.14.0, il ouvre plutôt un menu sous l'en-tête, qui trie la liste dans les deux sens et la filtre selon cette colonne :
+
+* **texte** : une zone de recherche et une case à cocher par valeur, avec **Tout sélectionner** ;
+* **nombres** : de et à, une durée en minutes ;
+* **dates** : de et à, chacune choisie dans un calendrier.
+
+Un entonnoir bleu dans l'en-tête signale une colonne filtrée, et **Effacer le filtre** dans son menu retire le filtre. Les filtres de plusieurs colonnes se cumulent. Les listes des paramètres et des pages d'enregistrement ont les mêmes menus, tout comme le [journal d'audit](../observability/audit-log.html).
+
+Un job multi-étapes a une flèche juste avant son formulaire qui déplie ses étapes ; un clic sur le reste d'une ligne ouvre le job, ou sa revue quand il attend votre approbation.
 
 ---
 
