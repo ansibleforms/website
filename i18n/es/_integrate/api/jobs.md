@@ -3,7 +3,7 @@ layout: default
 title: "Trabajos"
 parent: "API REST"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # Trabajos
@@ -57,6 +57,8 @@ Para ejecutar el trabajo en modo detallado, añade `"__verbose__": true` a las e
 Desde 7.13.0, `"__check__": true` en las extravars ejecuta el trabajo en [modo check](../jobs/actions.html#check-mode), una simulación, y el trabajo contiene entonces `check_mode: 1`. Necesita la opción de rol `allowCheckMode`, o el lanzamiento responde `403`. Un formulario de Rundeck o Jenkins responde `400`, y con una plantilla de AWX o Semaphore sin modo check el trabajo falla en lugar de ejecutarse de verdad. En un formulario con un campo `__check__`, decide ese campo.
 
 `GET /api/v2/job/check-mode?form=<name>` dice de antemano si un formulario tiene modo check: `{ "available": true }`, o el motivo por el que no, como `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
+Desde la 7.14.0 `GET /api/v2/job/form-history?form=<name>` dice cómo han ido las ejecuciones de un formulario: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` es la duración habitual en segundos, o `null` mientras ninguna ejecución la indique. `runs` y `succeeded` cuentan los últimos `days` días, o todas las ejecuciones cuando `days` es `0`. `last` contiene las últimas cinco ejecuciones que puedes ver.
 
 ---
 

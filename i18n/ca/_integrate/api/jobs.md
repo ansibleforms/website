@@ -3,7 +3,7 @@ layout: default
 title: "Tasques"
 parent: "API REST"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # Tasques
@@ -57,6 +57,8 @@ Per executar la tasca en mode detallat, afegeix `"__verbose__": true` a les extr
 A partir de la 7.13.0, `"__check__": true` a les extravars executa la tasca en [mode check](../jobs/actions.html#check-mode), una simulació, i la tasca conté llavors `check_mode: 1`. Necessita l'opció de rol `allowCheckMode`, o el llançament respon `403`. Un formulari de Rundeck o Jenkins respon `400`, i amb una plantilla d'AWX o Semaphore sense mode check la tasca falla en lloc d'executar-se de veritat. En un formulari amb un camp `__check__`, decideix aquest camp.
 
 `GET /api/v2/job/check-mode?form=<name>` diu per endavant si un formulari té mode check: `{ "available": true }`, o el motiu pel qual no, com ara `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
+Des de la 7.14.0 `GET /api/v2/job/form-history?form=<name>` diu com han anat les execucions d'un formulari: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` és la durada habitual en segons, o `null` mentre cap execució no la indiqui. `runs` i `succeeded` compten els últims `days` dies, o totes les execucions quan `days` és `0`. `last` conté les últimes cinc execucions que podeu veure.
 
 ---
 

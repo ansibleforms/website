@@ -3,7 +3,7 @@ layout: default
 title: "作业"
 parent: "REST API"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # 作业
@@ -57,6 +57,8 @@ curl -X POST https://af.example.com/api/v2/job \
 从 7.13.0 起，extravars 中的 `"__check__": true` 以[检查模式](../jobs/actions.html#check-mode)（试运行）运行作业，作业随后包含 `check_mode: 1`。这需要 `allowCheckMode` 角色选项，否则启动会返回 `403`。Rundeck 或 Jenkins 表单会返回 `400`；对于没有检查模式的 AWX 或 Semaphore 模板，作业会失败，而不会真实运行。对于带有 `__check__` 字段的表单，由该字段决定。
 
 `GET /api/v2/job/check-mode?form=<name>` 可以事先告知表单是否有检查模式：返回 `{ "available": true }`，或返回没有的原因，例如 `{ "available": false, "reason": "runner", "name": "Jenkins" }`。
+
+从 7.14.0 起，`GET /api/v2/job/form-history?form=<name>` 返回表单以往运行的情况：`{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`。`usual` 是通常耗时（秒），在还没有运行能说明时为 `null`。`runs` 和 `succeeded` 统计最近 `days` 天的运行，`days` 为 `0` 时统计所有运行。`last` 包含您可以看到的最近五次运行。
 
 ---
 

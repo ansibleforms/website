@@ -2,7 +2,7 @@
 layout: default
 title: "Lançar um formulário"
 nav_order: 1
-translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
+translated_from: 0e95028adc716756c6a7ec511ea412b657e9313e
 ---
 
 # Lançar um formulário
@@ -45,7 +45,8 @@ Abra o formulário e preencha os seus campos. Um campo pode depender de outro: u
 - **Páginas**: um [assistente](forms/wizard.html) pede os seus campos um passo de cada vez.
 - **Pesquisar**, acima dos campos, destaca os campos cujo nome tem o texto que escrever; **Enter** passa ao seguinte.
 - **Carregar dos guardados**, acima dos campos quando a sua função o tem, preenche o formulário com valores que [guardou](jobs/stored-jobs.html) antes.
-- **Mostrar extravars**, quando a sua função o tem, mostra previamente o que a tarefa vai receber.
+- **Histórico** mostra quanto costuma demorar o formulário, com que frequência tem sucesso e as suas últimas execuções, a partir da 7.14.0 (ver [Histórico do formulário](jobs/actions.html#form-history)).
+- **Extravars**, quando a sua função o tem, mostra previamente o que a tarefa vai receber.
 - **Uma ligação com valores**: `/form/<name>?field=value` abre o formulário com esse campo preenchido, em vez da sua predefinição. Junte vários com `&`, e repita um campo que aceita vários valores: `?env=dev&env=test`.
 - **O painel de avisos**: um triângulo laranja acima dos campos mostra que o formulário tem um problema, como uma consulta que falha ou uma referência a um campo desconhecido; clique nele para os ler.
 - **Os botões de depuração**, com a [opção de função](repositories/role-options.html) `showDebugButtons`: a lupa acima dos campos mostra os campos ocultos, a que está ao lado de um campo a sua expressão, e o olho o seu valor em bruto.

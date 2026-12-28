@@ -2,7 +2,7 @@
 layout: default
 title: "Twój pierwszy formularz"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # Twój pierwszy formularz
@@ -166,7 +166,7 @@ Formularz używa czterech typów pól:
 
 ## 3. Uruchom go
 
-Otwórz formularz ze strony **Formularze**: kliknij **Formularze** w górnym menu i wybierz **Hello world** w kategorii **Default**. Wpisz swoje imię i, jeśli chcesz, zmień pozostałe pola. Kliknij **Pokaż extravars**, aby zobaczyć, co otrzyma playbook, a potem kliknij **Wyślij**:
+Otwórz formularz ze strony **Formularze**: kliknij **Formularze** w górnym menu i wybierz **Hello world** w kategorii **Default**. Wpisz swoje imię i, jeśli chcesz, zmień pozostałe pola. Kliknij **Extravars**, aby zobaczyć, co otrzyma playbook, a potem kliknij **Wyślij**:
 
 ![Formularz](assets/screenshots/form.jpg)
 

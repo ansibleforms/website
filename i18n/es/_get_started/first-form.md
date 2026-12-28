@@ -2,7 +2,7 @@
 layout: default
 title: "Tu primer formulario"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # Tu primer formulario
@@ -166,7 +166,7 @@ El formulario usa cuatro tipos de campo:
 
 ## 3. Lánzalo
 
-Abre el formulario desde la página **Formularios**: haz clic en **Formularios** en el menú superior y elige **Hello world** en la categoría **Default**. Rellena tu nombre y cambia los demás campos si quieres. Haz clic en **Mostrar variables extra** para ver lo que recibirá el playbook, y después en **Enviar**:
+Abre el formulario desde la página **Formularios**: haz clic en **Formularios** en el menú superior y elige **Hello world** en la categoría **Default**. Rellena tu nombre y cambia los demás campos si quieres. Haz clic en **Variables extra** para ver lo que recibirá el playbook, y después en **Enviar**:
 
 ![Un formulario](assets/screenshots/form.jpg)
 

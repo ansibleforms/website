@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "API REST"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # Jobs
@@ -57,6 +57,8 @@ Pour exécuter le job en mode verbeux, ajoutez `"__verbose__": true` aux extrava
 À partir de la 7.13.0, `"__check__": true` dans les extravars exécute le job en [mode check](../jobs/actions.html#check-mode), une exécution à blanc, et le job contient alors `check_mode: 1`. Il faut l'option de rôle `allowCheckMode`, sinon le lancement répond `403`. Un formulaire Rundeck ou Jenkins répond `400`, et avec un modèle AWX ou Semaphore sans mode check, le job échoue au lieu de s'exécuter réellement. Sur un formulaire avec un champ `__check__`, c'est ce champ qui décide.
 
 `GET /api/v2/job/check-mode?form=<name>` indique à l'avance si un formulaire a un mode check : `{ "available": true }`, ou la raison pour laquelle il n'en a pas, comme `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
+À partir de la 7.14.0, `GET /api/v2/job/form-history?form=<name>` dit comment se sont passées les exécutions d'un formulaire : `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` est la durée habituelle en secondes, ou `null` tant qu'aucune exécution ne la donne. `runs` et `succeeded` comptent les `days` derniers jours, ou toutes les exécutions quand `days` vaut `0`. `last` contient les cinq dernières exécutions que vous pouvez voir.
 
 ---
 

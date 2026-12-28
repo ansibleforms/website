@@ -3,7 +3,7 @@ layout: default
 title: "Azioni sui job"
 parent: "Job"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Azioni sui job
@@ -37,11 +37,22 @@ La barra sopra i campi offre alcuni strumenti, ognuno visibile solo quando il tu
 
 | Pulsante | Cosa fa | Opzione di ruolo |
 |---|---|---|
-| **Mostra variabili extra** | Mostra in anteprima le extravars che il job riceverà, mentre compili i campi | `showExtravars` |
+| **Cronologia** | Mostra quanto dura di solito il modulo, quanto spesso riesce e le sue ultime esecuzioni, dalla 7.14.0 (vedi [Cronologia del modulo](#form-history)) | nessuna |
+| **Variabili extra** | Mostra in anteprima le extravars che il job riceverà, mentre compili i campi | `showExtravars` |
 | **verbose** | Esegue il job in modalità verbose | `allowVerboseMode` |
 | **check mode** | Esegue il job come simulazione, dalla 7.13.0 (vedi [Modalità check](#check-mode)) | `allowCheckMode` |
 | **Carica da archivio** | Compila i campi da un [job salvato](stored-jobs.html) | `allowStoredJobs` |
-| **Ricarica questo modulo** | Carica di nuovo il modulo, con i suoi valori predefiniti | nessuna |
+| **Ricarica** | Carica di nuovo il modulo, con i suoi valori predefiniti | nessuna |
+
+### Cronologia del modulo
+
+Dalla 7.14.0 il pulsante **Cronologia**, accanto a **Preferito**, apre una scheda che dice come sono andate le esecuzioni del modulo:
+
+* **Durata abituale**: la durata mediana delle sue ultime 50 esecuzioni riuscite, mostrata dalla prima. Il tempo in cui un'esecuzione era in pausa o attendeva un'approvazione non conta, e un workflow con approvazioni proprie viene escluso.
+* **Tasso di riuscita**: quante delle sue esecuzioni sono riuscite, nei giorni per cui i job vengono conservati ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Ultime esecuzioni**: le ultime cinque che puoi vedere, ognuna porta al suo job, e **Vedi tutte le esecuzioni in Job** per le altre. Un ruolo senza `showJobs` non le vede.
+
+I due valori contano le esecuzioni di tutti, senza nominare nessuno, ed escludono quelle in [modalità check](#check-mode).
 
 ### Modalità check
 

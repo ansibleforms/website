@@ -2,7 +2,7 @@
 layout: default
 title: "Je eerste formulier"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # Je eerste formulier
@@ -166,7 +166,7 @@ Met `roles: [default]` mag elke aangemelde gebruiker het formulier uitvoeren, en
 
 ## 3. Start het
 
-Open het formulier vanaf de pagina **Formulieren**: klik op **Formulieren** in het bovenste menu en kies **Hello world** in de categorie **Default**. Vul je naam in en wijzig de andere velden als je wilt. Klik op **Toon extravars** om te zien wat het playbook ontvangt, en klik dan op **Verzenden**:
+Open het formulier vanaf de pagina **Formulieren**: klik op **Formulieren** in het bovenste menu en kies **Hello world** in de categorie **Default**. Vul je naam in en wijzig de andere velden als je wilt. Klik op **Extravars** om te zien wat het playbook ontvangt, en klik dan op **Verzenden**:
 
 ![Een formulier](assets/screenshots/form.jpg)
 

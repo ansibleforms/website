@@ -57,6 +57,8 @@ From 7.13.0 `"__check__": true` in the extravars runs the job in [check mode](..
 
 `GET /api/v2/job/check-mode?form=<name>` tells beforehand whether a form has a check mode: `{ "available": true }`, or the reason why not, such as `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
 
+From 7.14.0 `GET /api/v2/job/form-history?form=<name>` tells how the runs of a form went: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` is the usual time in seconds, or `null` while no run tells it. `runs` and `succeeded` count the last `days` days, or every run when `days` is `0`. `last` holds the last five runs you may see.
+
 ---
 
 ## Upload a file

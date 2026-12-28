@@ -165,7 +165,7 @@ The form uses four field types:
 
 ## 3. Launch it
 
-Open the form from the **Forms** page: click **Forms** in the top menu and pick **Hello world** in the **Default** category. Fill in your name and change the other fields if you like. Click **Show extravars** to see what the playbook will receive, then click **Submit**:
+Open the form from the **Forms** page: click **Forms** in the top menu and pick **Hello world** in the **Default** category. Fill in your name and change the other fields if you like. Click **Extravars** to see what the playbook will receive, then click **Submit**:
 
 ![A form](assets/screenshots/form.jpg)
 

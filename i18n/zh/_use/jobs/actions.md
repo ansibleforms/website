@@ -3,7 +3,7 @@ layout: default
 title: "作业操作"
 parent: "作业"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # 作业操作
@@ -37,11 +37,22 @@ translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
 
 | 按钮 | 作用 | 角色选项 |
 |---|---|---|
-| **显示 Extravars** | 在您填写字段时预览作业将收到的 extravars | `showExtravars` |
+| **历史记录** | 显示表单通常耗时、成功率及其最近的运行，从 7.14.0 起（参见[表单的历史记录](#form-history)） | 无 |
+| **Extravars** | 在您填写字段时预览作业将收到的 extravars | `showExtravars` |
 | **verbose** | 以详细模式运行作业 | `allowVerboseMode` |
 | **check mode** | 以试运行方式运行作业，从 7.13.0 起（参见[检查模式](#check-mode)） | `allowCheckMode` |
 | **从已保存项加载** | 用[保存的作业](stored-jobs.html)填充字段 | `allowStoredJobs` |
-| **重新加载此表单** | 重新加载表单，恢复其默认值 | 无 |
+| **重新加载** | 重新加载表单，恢复其默认值 | 无 |
+
+### 表单的历史记录
+
+从 7.14.0 起，**收藏** 旁边的**历史记录**按钮会打开一张卡片，说明该表单以往运行的情况：
+
+* **通常耗时**：最近 50 次成功运行的耗时中位数，从第一次成功运行起显示。暂停的时间和等待审批的时间不计算在内，自带审批的工作流也不计入。
+* **成功率**：在作业保留的天数内（[`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)），有多少次运行成功。
+* **最近运行**：您可以看到的最近五次运行，每一次都链接到其作业，其余的可通过**在作业中查看所有运行**查看。没有 `showJobs` 的角色看不到它们。
+
+这两个数值统计所有人的运行，不显示任何人的名字，也不包括[检查模式](#check-mode)下的运行。
 
 ### 检查模式
 

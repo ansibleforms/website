@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST API"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # Jobs
@@ -57,6 +57,8 @@ Om de job in verbose-modus te draaien, voeg je `"__verbose__": true` toe aan de 
 Vanaf 7.13.0 draait `"__check__": true` in de extravars de job in [check-modus](../jobs/actions.html#check-mode), een proefrun, en de job bevat dan `check_mode: 1`. Daarvoor is de rol-optie `allowCheckMode` nodig, anders antwoordt de start `403`. Een Rundeck- of Jenkins-formulier antwoordt `400`, en bij een AWX- of Semaphore-sjabloon zonder check-modus mislukt de job in plaats van echt te draaien. Op een formulier met een veld `__check__` beslist dat veld.
 
 `GET /api/v2/job/check-mode?form=<name>` zegt vooraf of een formulier een check-modus heeft: `{ "available": true }`, of de reden waarom niet, zoals `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
+Vanaf 7.14.0 zegt `GET /api/v2/job/form-history?form=<name>` hoe de uitvoeringen van een formulier zijn verlopen: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` is de gebruikelijke duur in seconden, of `null` zolang geen uitvoering die aangeeft. `runs` en `succeeded` tellen de laatste `days` dagen, of alle uitvoeringen als `days` `0` is. `last` bevat de laatste vijf uitvoeringen die u mag zien.
 
 ---
 
