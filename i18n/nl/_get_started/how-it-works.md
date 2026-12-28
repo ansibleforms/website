@@ -2,7 +2,7 @@
 layout: default
 title: "Hoe het werkt"
 nav_order: 2
-translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
+translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
 ---
 
 # Hoe het werkt
@@ -199,7 +199,7 @@ Sommige dingen worden alleen in bestanden bewaard, andere alleen in de MySQL-dat
 | Formulieren, playbooks, workflows, inventarissen, variabelenbestanden, rollen, categorieën en constanten | Altijd: in een [git-repository](repositories/), of in de persistente map | Nee |
 | [Uitvoeringsomgevingen](rte/designer.html) die in de Designer zijn gedefinieerd | Altijd: in een git-repository | Nee |
 | Gebruikers, groepen, referenties, secret stores, databases, runners, planningen, meldingskanalen, aanmeldingen en uiterlijk | Als een git-repository [ervoor wordt gebruikt](repositories/config-as-code.html), sinds 7.8.0 | Altijd: de kopie waarop de controller draait |
-| De instellingen van **Algemeen** en **MCP**, de SSH-sleutel en de known hosts | Altijd: in `.env` en de SSH-map van de server, en in een git-repository die ervoor wordt gebruikt | Alleen de **Publieke root URL** |
+| De instellingen van **Algemeen**, **Beveiliging** en **MCP**, de SSH-sleutel en de known hosts | Altijd: in `.env` en de SSH-map van de server, en in een git-repository die ervoor wordt gebruikt | Alleen de **Publieke root URL** |
 | Jobs, uitvoer, goedkeuringen, opgeslagen jobs, API-tokens en het auditlogboek | Nee | Altijd |
 
 ### In git

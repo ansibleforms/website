@@ -3,7 +3,7 @@ layout: default
 title: "Tots els tipus, amb un exemple"
 parent: "Configuració a git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Tots els tipus, amb un exemple
@@ -98,7 +98,7 @@ Les tasques "Executa més tard" que planifiquen els usuaris es queden a l'aplica
 
 ## General
 
-Els ajustos de **General** són un mapa, pels seus noms de variable d'entorn en minúscules.
+Els ajustos de **General** són un mapa, pels seus noms de variable d'entorn en minúscules. Els de la pàgina **Seguretat** en formen part.
 
 ```yaml
 controller_general:

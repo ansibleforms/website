@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # 管理
@@ -63,8 +63,9 @@ translated_from: 263d14a83b0008d610840048514439361942a046
 
 | 页面 | 用途 |
 |---|---|
-| **常规** | 服务器的环境变量，分布在从服务器到日志的各个选项卡中，但由其他页面修改的变量（**MCP**、**聊天助手**、[系统任务](../jobs/system-tasks.html)）或只能由环境设置的变量（例如 `OTEL_*`）除外。参见 [环境变量](../customization/)。 |
+| **常规** | 服务器的环境变量，分布在从服务器到日志的各个选项卡中，但由其他页面修改的变量（**安全**、**MCP**、**聊天助手**、[系统任务](../jobs/system-tasks.html)）或只能由环境设置的变量（例如 `OTEL_*`）除外。参见 [环境变量](../customization/)。 |
 | **备份** | 创建、还原和删除数据库和设计器本地文件夹的备份。参见 [备份](../production/backups.html)。 |
+| **安全** | 自 7.14.0 起，保护实例的规则，分为以下选项卡：**登录**、**会话**、**Web**、**表达式**、**启动** 和 **机密**。7.13 及之前，这些设置位于 **常规** 中。参见 [安全变量](../customization/security.html)。 |
 
 ![设置 > 常规](../assets/screenshots/settings.jpg)
 

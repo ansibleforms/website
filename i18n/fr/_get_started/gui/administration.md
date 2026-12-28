@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Administration
@@ -63,8 +63,9 @@ L'instance elle-même : ses paramètres, son état de santé et ses sauvegardes.
 
 | Page | À quoi elle sert |
 |---|---|
-| **Général** | Les variables d'environnement du serveur, en onglets de Serveur à Journalisation, sauf celles que modifie une autre page (**MCP**, **Assistant de chat**, les [tâches système](../jobs/system-tasks.html)) ou que seul l'environnement définit, comme `OTEL_*`. Voir [Variables d'environnement](../customization/). |
+| **Général** | Les variables d'environnement du serveur, en onglets de Serveur à Journalisation, sauf celles que modifie une autre page (**Sécurité**, **MCP**, **Assistant de chat**, les [tâches système](../jobs/system-tasks.html)) ou que seul l'environnement définit, comme `OTEL_*`. Voir [Variables d'environnement](../customization/). |
 | **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données et des dossiers locaux du concepteur. Voir [Sauvegardes](../production/backups.html). |
+| **Sécurité** | À partir de la 7.14.0, les règles qui protègent l'instance, en onglets : **Connexion**, **Sessions**, **Web**, **Expressions**, **Lancements** et **Secrets**. Jusqu'à la 7.13, ces paramètres étaient dans **Général**. Voir [Variables de sécurité](../customization/security.html). |
 
 ![Paramètres > Général](../assets/screenshots/settings.jpg)
 

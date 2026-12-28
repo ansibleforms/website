@@ -3,7 +3,7 @@ layout: default
 title: "Chaque type, avec un exemple"
 parent: "Configuration dans git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Chaque type, avec un exemple
@@ -98,7 +98,7 @@ Les jobs « Exécuter plus tard » que planifient les utilisateurs restent dans 
 
 ## Général
 
-Les paramètres **Général** sont une seule map, selon les noms de leurs variables d'environnement en minuscules.
+Les paramètres **Général** sont une seule map, selon les noms de leurs variables d'environnement en minuscules. Ceux de la page **Sécurité** en font partie.
 
 ```yaml
 controller_general:

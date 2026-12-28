@@ -2,7 +2,7 @@
 layout: default
 title: "Comment ça marche"
 nav_order: 2
-translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
+translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
 ---
 
 # Comment ça marche
@@ -199,7 +199,7 @@ Certaines choses ne sont conservées que dans des fichiers, d'autres que dans la
 | Formulaires, playbooks, workflows, inventaires, fichiers de variables, rôles, catégories et constantes | Toujours : dans un [dépôt git](repositories/), ou dans le dossier persistant | Non |
 | [Environnements d'exécution](rte/designer.html) définis dans le concepteur | Toujours : dans un dépôt git | Non |
 | Utilisateurs, groupes, identifiants, coffres de secrets, bases de données, runners, planifications, canaux de notification, connexions des utilisateurs et apparence | Quand un dépôt git est [utilisé pour eux](repositories/config-as-code.html), depuis la 7.8.0 | Toujours : la copie avec laquelle tourne le contrôleur |
-| Les paramètres **Général** et **MCP**, la clé SSH et les hôtes connus | Toujours : dans `.env` et le dossier SSH du serveur, et dans un dépôt git utilisé pour eux | L'**URL racine publique** seulement |
+| Les paramètres **Général**, **Sécurité** et **MCP**, la clé SSH et les hôtes connus | Toujours : dans `.env` et le dossier SSH du serveur, et dans un dépôt git utilisé pour eux | L'**URL racine publique** seulement |
 | Jobs, sortie, approbations, jobs enregistrés, jetons d'API et journal d'audit | Non | Toujours |
 
 ### Dans git

@@ -3,7 +3,7 @@ layout: default
 title: "Jeder Typ, mit einem Beispiel"
 parent: "Konfiguration in Git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Jeder Typ, mit einem Beispiel
@@ -98,7 +98,7 @@ Die Jobs, die Benutzer mit „Später ausführen“ planen, bleiben in der App. 
 
 ## Allgemein
 
-Die Einstellungen unter **Allgemein** sind eine Map, nach den Namen ihrer Umgebungsvariablen in Kleinbuchstaben.
+Die Einstellungen unter **Allgemein** sind eine Map, nach den Namen ihrer Umgebungsvariablen in Kleinbuchstaben. Die der Seite **Sicherheit** gehören dazu.
 
 ```yaml
 controller_general:

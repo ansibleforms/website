@@ -3,7 +3,7 @@ layout: default
 title: "Todos os tipos, com um exemplo"
 parent: "Configuração em git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Todos os tipos, com um exemplo
@@ -98,7 +98,7 @@ As tarefas "Executar mais tarde" que os utilizadores planeiam ficam na aplicaç�
 
 ## Geral
 
-As definições **Geral** são um mapa, pelos nomes das suas variáveis de ambiente em minúsculas.
+As definições **Geral** são um mapa, pelos nomes das suas variáveis de ambiente em minúsculas. As da página **Segurança** estão entre elas.
 
 ```yaml
 controller_general:

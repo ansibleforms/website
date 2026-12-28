@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 016dcae405c607d6bf3be58529fec77580ec5ed4
+translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
 ---
 
 # Variables d'entorn
@@ -31,7 +31,7 @@ El servidor llegeix cada variable de la primera d'aquestes fonts que la defineix
 3. **`server/.env.<NODE_ENV>`**, per exemple `.env.development`. Només es llegeix quan `NODE_ENV` no és `production` (o amb `FORCE_DOTENV=1`), a la pràctica quan s'executa [des del codi font](../installation/from-source.html) en mode de desenvolupament.
 4. **El valor predeterminat integrat**, que apareix a les taules de cada grup.
 
-Les pàgines de configuració, a **Configuració > Sistema > General**, mostren el valor vigent i desen els canvis a `persistent/.env`. Moltes variables s'apliquen tan bon punt es desen; les altres es desen però necessiten un reinici, i la pàgina les llista després de desar. Una variable definida a l'entorn del procés no s'hi pot canviar: la pàgina la mostra com a *Definit a l'entorn, així que no es pot canviar aquí.* Algunes variables, com ara `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, no es poden canviar mai des de la pàgina.
+Les pàgines de configuració, a **Configuració > Sistema > General** i, des de la 7.14.0, **Seguretat**, mostren el valor vigent i desen els canvis a `persistent/.env`. Moltes variables s'apliquen tan bon punt es desen; les altres es desen però necessiten un reinici, i la pàgina les llista després de desar. Una variable definida a l'entorn del procés no s'hi pot canviar: la pàgina la mostra com a *Definit a l'entorn, així que no es pot canviar aquí.* Algunes variables, com ara `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, no es poden canviar mai des de la pàgina.
 
 Les variables que llegeix un [runner](../rte/runner/settings.html), com ara `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, i `AF_ROLE` per al runner de Node, no són a les pàgines de configuració: el controlador no les utilitza, així que defineix-les a l'entorn on s'executa el runner. Les variables `RTE_*` que llegeix el mateix controlador, `RTE_QUEUE_MINUTES` i `RTE_FILES_MAX_MB`, són l'excepció i continuen a les pàgines. Quatre variables del runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, es poden definir per a cada runner a la seva pàgina, on un valor guanya a la variable (vegeu [La pestanya Configuració](../runners/runner-page.html#the-settings-tab)).
 

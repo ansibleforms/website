@@ -3,7 +3,7 @@ layout: default
 title: "Browsersessies"
 parent: "Sessies en tokens"
 nav_order: 1
-translated_from: 12dad4449abffda20e38c4288b068b035c4a9875
+translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
 ---
 
 # Browsersessies
@@ -41,7 +41,7 @@ De tokens worden bewaard in de local storage van de browser: elk tabblad deelt d
 
 ## Hoelang ze duurt
 
-Twee instellingen bepalen dit. Een wijziging die je opslaat in **Instellingen > Systeem > Algemeen**, geldt zonder herstart voor de tokens die vanaf dan worden uitgegeven:
+Twee instellingen bepalen dit. Een wijziging die je opslaat in **Instellingen > Systeem > Beveiliging** (**Algemeen** tot en met 7.13), op het tabblad **Sessies**, geldt zonder herstart voor de tokens die vanaf dan worden uitgegeven:
 
 | Instelling | Standaard | Wat ze bepaalt |
 |---|---|---|

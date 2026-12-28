@@ -3,7 +3,7 @@ layout: default
 title: "Sesiones del navegador"
 parent: "Sesiones y tokens"
 nav_order: 1
-translated_from: 12dad4449abffda20e38c4288b068b035c4a9875
+translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
 ---
 
 # Sesiones del navegador
@@ -41,7 +41,7 @@ Los tokens se guardan en el almacenamiento local del navegador: todas las pesta�
 
 ## Cuánto dura
 
-Lo deciden dos ajustes. Un cambio guardado en **Configuración > Sistema > General** se aplica sin reiniciar, a los tokens que se den a partir de entonces:
+Lo deciden dos ajustes. Un cambio guardado en **Configuración > Sistema > Seguridad** (**General** hasta la 7.13), en la pestaña **Sesiones**, se aplica sin reiniciar, a los tokens que se den a partir de entonces:
 
 | Ajuste | Predeterminado | Qué decide |
 |---|---|---|

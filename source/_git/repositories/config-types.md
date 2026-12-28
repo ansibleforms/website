@@ -97,7 +97,7 @@ The "Run later" jobs users plan stay in the app. See [Timing and end](../jobs/sc
 
 ## General
 
-The **General** settings are one map, by their environment variable names in lower case.
+The **General** settings are one map, by their environment variable names in lower case. Those of the **Security** page are among them.
 
 ```yaml
 controller_general:

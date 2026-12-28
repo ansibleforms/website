@@ -3,7 +3,7 @@ layout: default
 title: "Ogni tipo, con un esempio"
 parent: "Configurazione in git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Ogni tipo, con un esempio
@@ -98,7 +98,7 @@ I job "Esegui più tardi" che gli utenti pianificano restano nell'app. Vedi [Ora
 
 ## Generale
 
-Le impostazioni **Generale** sono una sola mappa, secondo i nomi delle loro variabili d'ambiente in minuscolo.
+Le impostazioni **Generale** sono una sola mappa, secondo i nomi delle loro variabili d'ambiente in minuscolo. Ne fanno parte anche quelle della pagina **Sicurezza**.
 
 ```yaml
 controller_general:

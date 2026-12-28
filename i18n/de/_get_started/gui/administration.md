@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Administration
@@ -63,8 +63,9 @@ Die Instanz selbst: ihre Einstellungen, ihr Zustand und ihre Backups.
 
 | Seite | Wofür sie da ist |
 |---|---|
-| **Allgemein** | Die Umgebungsvariablen des Servers, in Tabs von Server bis Protokollierung, außer denen, die eine andere Seite ändert (**MCP**, **Chat-Assistent**, die [Systemaufgaben](../jobs/system-tasks.html)) oder die nur die Umgebung setzt, etwa `OTEL_*`. Siehe [Umgebungsvariablen](../customization/). |
+| **Allgemein** | Die Umgebungsvariablen des Servers, in Tabs von Server bis Protokollierung, außer denen, die eine andere Seite ändert (**Sicherheit**, **MCP**, **Chat-Assistent**, die [Systemaufgaben](../jobs/system-tasks.html)) oder die nur die Umgebung setzt, etwa `OTEL_*`. Siehe [Umgebungsvariablen](../customization/). |
 | **Backups** | Backups der Datenbank und der lokalen Ordner des Designers erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
+| **Sicherheit** | Ab 7.14.0 die Regeln, die die Instanz schützen, in Tabs: **Anmeldung**, **Sitzungen**, **Web**, **Ausdrücke**, **Starts** und **Geheimnisse**. Bis 7.13 standen diese Einstellungen unter **Allgemein**. Siehe [Sicherheitsvariablen](../customization/security.html). |
 
 ![Einstellungen > Allgemein](../assets/screenshots/settings.jpg)
 

@@ -3,7 +3,7 @@ layout: default
 title: "Sessões do navegador"
 parent: "Sessões e tokens"
 nav_order: 1
-translated_from: 12dad4449abffda20e38c4288b068b035c4a9875
+translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
 ---
 
 # Sessões do navegador
@@ -41,7 +41,7 @@ Os tokens ficam no armazenamento local do navegador: todos os separadores partil
 
 ## Quanto dura
 
-Duas definições decidem-no. Uma alteração guardada em **Definições > Sistema > Geral** aplica-se sem reiniciar, aos tokens dados a partir desse momento:
+Duas definições decidem-no. Uma alteração guardada em **Definições > Sistema > Segurança** (**Geral** até à 7.13), no separador **Sessões**, aplica-se sem reiniciar, aos tokens dados a partir desse momento:
 
 | Definição | Predefinição | O que decide |
 |---|---|---|

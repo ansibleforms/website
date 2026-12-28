@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
+translated_from: 37abfa974bc07fae01f335f50a8173a4f0575ba2
 ---
 
 # git での設定
@@ -32,7 +32,7 @@ translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
 |---|---|
 | **デザイナー** | **カテゴリ** ( `use_for_categories` )、 **定数** ( `use_for_constants` )、 **フォーム** ( `use_for_forms` )、 **インベントリ** ( `use_for_inventories` )、 **Playbook** ( `use_for_playbooks` )、 **ワークフロー** ( `use_for_workflows` )、 **実行環境** ( `use_for_rte` 、7.9.0 以降) |
 | **ジョブ** | **スケジュール** ( `use_for_schedules` ) |
-| **システム** | **全般** ( `use_for_general` ) |
+| **システム** | **全般** ( `use_for_general` 、 **セキュリティ** ページの設定を含む ) |
 | **外観** | **既定値** ( `use_for_defaults` )、 **ロゴ** ( `use_for_logo` )、 **アイコン** ( `use_for_icon` )、 **名前** ( `use_for_name` )、 **リンク** ( `use_for_links` )、 **ラベル** ( `use_for_labels` )、 **お知らせ** ( `use_for_announcements` ) |
 | **アクセス** | **免責事項** ( `use_for_disclaimer` )、 **ユーザー** ( `use_for_users` )、 **グループ** ( `use_for_groups` )、 **ロール** ( `use_for_roles` )、 **委任** ( `use_for_delegations` 、7.12.0 以降)、 **LDAP** ( `use_for_ldap` )、 **SSO** ( `use_for_sso` ) |
 | **接続** | **リポジトリ** ( `use_for_repositories` )、 **認証情報** ( `use_for_credentials` )、 **シークレットストア** ( `use_for_secret_stores` )、 **レジストリ** ( `use_for_registries` 、7.9.0 以降)、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **SSH** ( `use_for_ssh` )、 **通知** ( `use_for_notifications` )、 **チャットアシスタント** ( `use_for_chat_assistant` )、 **MCP** ( `use_for_mcp` )、 **Syslog** ( `use_for_syslog` )、 **トレース** ( `use_for_tracing`、7.13.0 から) |

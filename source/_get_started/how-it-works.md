@@ -198,7 +198,7 @@ Some things are kept only in files, some only in the MySQL database. The users, 
 | Forms, playbooks, workflows, inventories, vars files, roles, categories and constants | Always: in a [git repository](repositories/), or in the persistent folder | No |
 | [Execution environments](rte/designer.html) defined in the Designer | Always: in a git repository | No |
 | Users, groups, credentials, secret stores, databases, runners, schedules, notification channels, sign-ins and appearance | When a git repository is [used for them](repositories/config-as-code.html), since 7.8.0 | Always: the copy the controller runs on |
-| The **General** and **MCP** settings, the SSH key and the known hosts | Always: in `.env` and the SSH folder of the server, and in a git repository used for them | The **Public root URL** only |
+| The **General**, **Security** and **MCP** settings, the SSH key and the known hosts | Always: in `.env` and the SSH folder of the server, and in a git repository used for them | The **Public root URL** only |
 | Jobs, output, approvals, stored jobs, API tokens and the audit log | No | Always |
 
 ### In git

@@ -3,7 +3,7 @@ layout: default
 title: "Sessions du navigateur"
 parent: "Sessions et jetons"
 nav_order: 1
-translated_from: 12dad4449abffda20e38c4288b068b035c4a9875
+translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
 ---
 
 # Sessions du navigateur
@@ -41,7 +41,7 @@ Les jetons sont conservés dans le stockage local du navigateur : tous les ongle
 
 ## Combien de temps elle dure
 
-Deux paramètres en décident. Une modification enregistrée dans **Paramètres > Système > Général** s'applique sans redémarrage, aux jetons donnés à partir de ce moment :
+Deux paramètres en décident. Une modification enregistrée dans **Paramètres > Système > Sécurité** (**Général** jusqu'à la 7.13), dans l'onglet **Sessions**, s'applique sans redémarrage, aux jetons donnés à partir de ce moment :
 
 | Paramètre | Défaut | Ce qu'il décide |
 |---|---|---|

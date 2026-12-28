@@ -2,7 +2,7 @@
 layout: default
 title: "Come funziona"
 nav_order: 2
-translated_from: 43623f65c1bdcde70a2c96ac16fb815faa64632d
+translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
 ---
 
 # Come funziona
@@ -199,7 +199,7 @@ Alcune cose sono conservate solo in file, altre solo nel database MySQL. Gli ute
 | Moduli, playbook, workflow, inventari, file di variabili, ruoli, categorie e costanti | Sempre: in un [repository git](repositories/), o nella cartella persistente | No |
 | [Ambienti di esecuzione](rte/designer.html) definiti nel Designer | Sempre: in un repository git | No |
 | Utenti, gruppi, credenziali, archivi di segreti, database, runner, pianificazioni, canali di notifica, accessi e aspetto | Quando un repository git è [usato per loro](repositories/config-as-code.html), dalla 7.8.0 | Sempre: la copia con cui lavora il controller |
-| Le impostazioni **Generale** e **MCP**, la chiave SSH e gli host conosciuti | Sempre: in `.env` e nella cartella SSH del server, e in un repository git usato per loro | Solo l'**URL radice pubblica** |
+| Le impostazioni **Generale**, **Sicurezza** e **MCP**, la chiave SSH e gli host conosciuti | Sempre: in `.env` e nella cartella SSH del server, e in un repository git usato per loro | Solo l'**URL radice pubblica** |
 | Job, output, approvazioni, job salvati, token API e il registro di audit | No | Sempre |
 
 ### In git

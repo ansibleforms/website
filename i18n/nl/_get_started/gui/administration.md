@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Beheer
@@ -63,8 +63,9 @@ De instantie zelf: de instellingen, de gezondheid en de back-ups.
 
 | Pagina | Waarvoor het dient |
 |---|---|
-| **Algemeen** | De omgevingsvariabelen van de server, in tabbladen van Server tot Logboek, behalve die welke een andere pagina wijzigt (**MCP**, **Chat-assistent**, de [systeemtaken](../jobs/system-tasks.html)) of die alleen de omgeving instelt, zoals `OTEL_*`. Zie [Omgevingsvariabelen](../customization/). |
+| **Algemeen** | De omgevingsvariabelen van de server, in tabbladen van Server tot Logboek, behalve die welke een andere pagina wijzigt (**Beveiliging**, **MCP**, **Chat-assistent**, de [systeemtaken](../jobs/system-tasks.html)) of die alleen de omgeving instelt, zoals `OTEL_*`. Zie [Omgevingsvariabelen](../customization/). |
 | **Back-ups** | Back-ups maken, herstellen en verwijderen van de database en de lokale mappen van de designer. Zie [Back-ups](../production/backups.html). |
+| **Beveiliging** | Vanaf 7.14.0 de regels die de instantie veilig houden, in tabbladen: **Aanmelden**, **Sessies**, **Web**, **Expressies**, **Starts** en **Geheimen**. Tot en met 7.13 stonden deze instellingen onder **Algemeen**. Zie [Beveiligingsvariabelen](../customization/security.html). |
 
 ![Instellingen > Algemeen](../assets/screenshots/settings.jpg)
 

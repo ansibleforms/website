@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Administração
@@ -63,8 +63,9 @@ A própria instância: as suas definições, a sua saúde e as suas cópias de s
 
 | Página | Para que serve |
 |---|---|
-| **Geral** | As variáveis de ambiente do servidor, em separadores de Servidor a Registo, exceto as que outra página altera (**MCP**, **Assistente de chat**, as [tarefas do sistema](../jobs/system-tasks.html)) ou que só o ambiente define, como `OTEL_*`. Consulte [Variáveis de ambiente](../customization/). |
+| **Geral** | As variáveis de ambiente do servidor, em separadores de Servidor a Registo, exceto as que outra página altera (**Segurança**, **MCP**, **Assistente de chat**, as [tarefas do sistema](../jobs/system-tasks.html)) ou que só o ambiente define, como `OTEL_*`. Consulte [Variáveis de ambiente](../customization/). |
 | **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados e das pastas locais do Designer. Consulte [Cópias de segurança](../production/backups.html). |
+| **Segurança** | A partir da 7.14.0, as regras que protegem a instância, em separadores: **Início de sessão**, **Sessões**, **Web**, **Expressões**, **Lançamentos** e **Segredos**. Até à 7.13 estas definições estavam em **Geral**. Consulte [Variáveis de segurança](../customization/security.html). |
 
 ![Definições > Geral](../assets/screenshots/settings.jpg)
 

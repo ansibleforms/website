@@ -3,7 +3,7 @@ layout: default
 title: "すべての種類と例"
 parent: "git での設定"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # すべての種類と例
@@ -98,7 +98,7 @@ controller_schedules:
 
 ## 全般
 
-**全般** の設定は 1 つのマップで、環境変数名を小文字にしたキーで指定します。
+**全般** の設定は 1 つのマップで、環境変数名を小文字にしたキーで指定します。 **セキュリティ** ページの設定も含まれます。
 
 ```yaml
 controller_general:
