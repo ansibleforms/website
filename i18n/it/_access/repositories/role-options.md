@@ -3,7 +3,7 @@ layout: default
 title: "Opzioni dei ruoli"
 parent: "Ruoli"
 nav_order: 4
-translated_from: facb7a6bc9c3da708779d84d1190f79504ab930c
+translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
 ---
 
 # Opzioni dei ruoli
@@ -49,7 +49,7 @@ Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri.
 | `allowVarsFileDesign` | Modificare i file di variabili nel designer: salvarli, crearli, rimuoverli e farne push. Senza, sola lettura | Attivo |
 | `allowRteDesign` | Modificare gli [ambienti di esecuzione](../rte/designer.html) nel designer. Senza, sola lettura (dalla 7.8.0) | Attivo |
 | `allowRteBuild` | Costruire gli ambienti di esecuzione su un [builder](../rte/builder.html) (dalla 7.8.0) | Solo admin |
-| `manageBuilders` | Aggiungere, modificare, approvare, rifiutare e rimuovere i builder (dalla 7.8.0). Prima della 7.13.1 il server accettava queste azioni solo da un admin | Solo admin |
+| `manageBuilders` | Aggiungere, modificare, approvare, rifiutare e rimuovere i builder (dalla 7.8.0). Prima della 7.14.0 il server accettava queste azioni solo da un admin | Solo admin |
 | **Job** | | |
 | `showJobs` | Vedere la pagina dei job | Attivo |
 | `showAllJobLogs` | Vedere i job di tutti gli utenti, non solo i propri | Solo admin |

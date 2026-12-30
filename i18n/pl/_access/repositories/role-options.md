@@ -3,7 +3,7 @@ layout: default
 title: "Opcje ról"
 parent: "Role"
 nav_order: 4
-translated_from: facb7a6bc9c3da708779d84d1190f79504ab930c
+translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
 ---
 
 # Opcje ról
@@ -49,7 +49,7 @@ Dla adminów: każda opcja [roli](roles.html), na co pozwala i kto ją ma, gdy �
 | `allowVarsFileDesign` | Edytować pliki zmiennych w projektancie: zapisywać, tworzyć, usuwać i wypychać je. Bez niej tylko do odczytu | Włączona |
 | `allowRteDesign` | Edytować [środowiska wykonawcze](../rte/designer.html) w projektancie. Bez niej tylko do odczytu (od 7.8.0) | Włączona |
 | `allowRteBuild` | Budować środowiska wykonawcze na [builderze](../rte/builder.html) (od 7.8.0) | Tylko admini |
-| `manageBuilders` | Dodawanie, zmienianie, zatwierdzanie, odrzucanie i usuwanie builderów (od wersji 7.8.0). Przed 7.13.1 serwer przyjmował te działania tylko od admina | Tylko admini |
+| `manageBuilders` | Dodawanie, zmienianie, zatwierdzanie, odrzucanie i usuwanie builderów (od wersji 7.8.0). Przed 7.14.0 serwer przyjmował te działania tylko od admina | Tylko admini |
 | **Zadania** | | |
 | `showJobs` | Widzieć stronę zadań | Włączona |
 | `showAllJobLogs` | Widzieć zadania każdego użytkownika, nie tylko własne | Tylko admini |

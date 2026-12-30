@@ -3,7 +3,7 @@ layout: default
 title: "Rolinstellingen"
 parent: "Rollen"
 nav_order: 4
-translated_from: facb7a6bc9c3da708779d84d1190f79504ab930c
+translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
 ---
 
 # Rolinstellingen
@@ -49,7 +49,7 @@ De `options` van een rol schakelen functies in of uit voor de leden ervan. De pa
 | `allowVarsFileDesign` | De variabelenbestanden in de designer te bewerken: opslaan, aanmaken, verwijderen en pushen. Zonder deze instelling alleen-lezen | Aan |
 | `allowRteDesign` | De [uitvoeringsomgevingen](../rte/designer.html) in de designer te bewerken. Zonder deze instelling alleen-lezen (vanaf 7.8.0) | Aan |
 | `allowRteBuild` | De uitvoeringsomgevingen te bouwen op een [builder](../rte/builder.html) (vanaf 7.8.0) | Alleen admins |
-| `manageBuilders` | Builders toevoegen, wijzigen, goedkeuren, afwijzen en verwijderen (vanaf 7.8.0). Vóór 7.13.1 aanvaardde de server deze acties alleen van een admin | Alleen admins |
+| `manageBuilders` | Builders toevoegen, wijzigen, goedkeuren, afwijzen en verwijderen (vanaf 7.8.0). Vóór 7.14.0 aanvaardde de server deze acties alleen van een admin | Alleen admins |
 | **Jobs** | | |
 | `showJobs` | De jobpagina te zien | Aan |
 | `showAllJobLogs` | De jobs van elke gebruiker te zien, niet alleen de eigen | Alleen admins |
