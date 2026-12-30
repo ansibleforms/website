@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
+translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
 ---
 
 # 升级
@@ -90,4 +90,4 @@ translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 * 回到 7.11.0 之前的版本时，在恢复 `config.yaml` 之后 **删除文件夹 `roles`**；回到 7.9.0 之前的版本时，还要删除 `categories` 和 `constants`，但在 7.9 和 7.10 中切勿删除，因为它们会使用这两个文件夹：旧版本会忽略要删除的文件夹，但下一次升级会使用它们，而不是您的 `config.yaml`
 * 如果升级已把 MySQL 迁移到 9.7，请 **让 MySQL 保持在 9.7**：MySQL 8.4 会拒绝在 9.7 的文件上启动，而 AnsibleForms 的旧版本可以在 9.7 上运行
 
-每种方式的步骤见其页面的 **回滚** 部分：[Docker Compose](docker-compose.html#roll-back)、[Docker](docker.html#roll-back)、[从源码安装](from-source.html#roll-back) 和 [Kubernetes](kubernetes.html#roll-back)。[安装程序](../installation/installer.html#load-a-backup-by-hand) 会在升级后立即提供自己的回滚，它会恢复数据库。
+每种方式的步骤见其页面的 **回滚** 部分：[Docker Compose](docker-compose.html#roll-back)、[Docker](docker.html#roll-back)、[从源码安装](from-source.html#roll-back) 和 [Kubernetes](kubernetes.html#roll-back)。[安装程序](../installation/installer.html#load-a-backup-by-hand) 会在新版本没有响应时提供自己的回滚，它会恢复数据库，以及从安装程序 7.14.0 起，7.11.0 之前版本的 `config.yaml`。Kubernetes 上的外部数据库需要您自己恢复。

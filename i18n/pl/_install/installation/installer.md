@@ -3,7 +3,7 @@ layout: default
 title: "Instalator"
 parent: "Instalacja"
 nav_order: 1
-translated_from: c7c9f44d2ff4fc9e117e16139e52f6c9fe524919
+translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
 ---
 
 # Instalator
@@ -382,7 +382,11 @@ Dla instalacji, która już działa w wersji, jaką zainstalowałby instalator, 
 
 ## Aktualizacja
 
-`ansibleforms-installer upgrade` przenosi instalację na nowszą wersję w obrębie tej samej wersji głównej. Wymienia nowsze wersje, od najnowszej (bez nadzoru wybiera najnowszą), i pokazuje informacje o wydaniu każdej pomijanej wersji, najpierw zmiany niezgodne wstecz i usunięcia. Gdy zawierają zmiany niezgodne wstecz, prosi o potwierdzenie, że je przeczytałeś; bez nadzoru kontynuuje tylko z `--yes`. Instalator tworzy kopię zapasową bazy danych, zanim cokolwiek się zmieni. Gdy nowa wersja nie odpowiada, proponuje wycofanie: wraca poprzednia wersja, a jej baza danych jest przywracana z tej kopii zapasowej. Gdy wraca do wersji starszej niż 7.11.0, a ról nie ma, przywróć też `config.yaml`, jak opisano [poniżej](#load-a-backup-by-hand). Nie obniża wersji i nie przekracza wersji głównej: w tym celu postępuj zgodnie z [przewodnikiem aktualizacji](../upgrade-7.html), na przykład z 6.x do 7.x, z opisem tego, co zrobić na 6.5 przed aktualizacją.
+`ansibleforms-installer upgrade` przenosi instalację na nowszą wersję w obrębie tej samej wersji głównej. Wymienia nowsze wersje, od najnowszej (bez nadzoru wybiera najnowszą), i pokazuje informacje o wydaniu każdej pomijanej wersji, najpierw zmiany niezgodne wstecz i usunięcia. Gdy zawierają zmiany niezgodne wstecz, prosi o potwierdzenie, że je przeczytałeś; bez nadzoru kontynuuje tylko z `--yes`. Instalator tworzy kopię zapasową bazy danych, zanim cokolwiek się zmieni. Gdy nowa wersja nie odpowiada, proponuje wycofanie, a bez nadzoru wykonuje je samodzielnie: wraca poprzednia wersja, a jej baza danych jest przywracana z tej kopii zapasowej. Nie obniża wersji i nie przekracza wersji głównej: w tym celu postępuj zgodnie z [przewodnikiem aktualizacji](../upgrade-7.html), na przykład z 6.x do 7.x, z opisem tego, co zrobić na 6.5 przed aktualizacją.
+
+**Wycofanie poniżej 7.11.0.** Od instalatora 7.14.0 aktualizacja, która przekracza 7.11.0, najpierw zapisuje `config.yaml`. Wycofanie przywraca go i odkłada na bok utworzone przez aktualizację foldery `roles`, `categories` i `constants`, pod nazwą z wersją i datą. Ze starszym instalatorem przywróć `config.yaml` ręcznie, gdy ról nie ma, jak opisano [poniżej](#load-a-backup-by-hand).
+
+**Zewnętrzna baza danych na Kubernetes.** Instalator nie może utworzyć kopii zapasowej twojej własnej bazy danych (`mysql.enabled: false`). Od instalatora 7.14.0 mówi o tym i pyta, czy ją masz, zanim cokolwiek się zmieni; starszy kończy się błędem przy tworzeniu kopii. Bez nadzoru kontynuuje tylko z `--yes`, które potwierdza, że masz kopię zapasową, tak jak potwierdza zmiany niezgodne wstecz. Wycofanie zostawia tę bazę danych bez zmian: przywróć własną kopię zapasową, zanim wrócisz do pracy.
 
 Na Dockerze lub Podmanie aktualizacja kontrolera doprowadza też jego pliki do stanu zgodnego z nową wersją repozytorium docker:
 
@@ -395,7 +399,7 @@ Na Dockerze lub Podmanie aktualizacja kontrolera doprowadza też jego pliki do s
 
 Brakującego ustawienia bazy danych (`MYSQLDB_USER` lub hasła) nie da się wymyślić dla istniejącej bazy danych, więc aktualizacja zatrzymuje się wtedy przed jakąkolwiek zmianą. Wycofanie przywraca plik compose, `.env` i seed do poprzedniego stanu.
 
-**Z MySQL 8.4 na 9.7.** Od wersji 7.7.0 projekt compose używa MySQL 9.7, który nie ma już `mysql_native_password`. Aktualizacja przenosi roota i użytkownika aplikacji na `caching_sha2_password`, z ich hasłami z `.env`, i usuwa wiersz `mysql_native_password` z `data/mysql/my.cnf`. Każdy inny użytkownik bazy danych, który nadal używa `mysql_native_password`, zatrzymuje aktualizację, zanim cokolwiek się zmieni, z poleceniami do ręcznego przeniesienia go. Wycofanie odkłada nowe pliki bazy danych na bok i wczytuje kopię zapasową, która zawiera tylko własną bazę danych AnsibleForms: inna baza danych utworzona w tym MySQL pozostaje w plikach odłożonych na bok. Na Kubernetes instalator nic z tego nie robi: przed aktualizacją wykonaj kroki z [Z 7.6 do 7.7](../upgrading/kubernetes.html#from-76-to-77).
+**Z MySQL 8.4 na 9.7.** Od wersji 7.7.0 projekt compose używa MySQL 9.7, który nie ma już `mysql_native_password`. Aktualizacja przenosi roota i użytkownika aplikacji na `caching_sha2_password`, z ich hasłami z `.env`, i usuwa wiersz `mysql_native_password` z `data/mysql/my.cnf`. Każdy inny użytkownik bazy danych, który nadal używa `mysql_native_password`, zatrzymuje aktualizację, zanim cokolwiek się zmieni, z poleceniami do ręcznego przeniesienia go. Wycofanie odkłada nowe pliki bazy danych na bok i wczytuje kopię zapasową, która zawiera tylko własną bazę danych AnsibleForms: inna baza danych utworzona w tym MySQL pozostaje w plikach odłożonych na bok. Na Kubernetes instalator nie przenosi żadnego użytkownika ani ustawienia: przed aktualizacją wykonaj kroki z [Z 7.6 do 7.7](../upgrading/kubernetes.html#from-76-to-77). Od instalatora 7.14.0 sprawdza je i zatrzymuje się, zanim cokolwiek się zmieni, z informacją, co zrobić, gdy `mysql.config` lub użytkownik bazy danych nadal potrzebuje `mysql_native_password`. Wycofanie do wersji sprzed 7.7.0 zostawia wtedy MySQL 9.7, bo 8.4 nie może uruchomić się na jego plikach.
 
 Runner działa w tej samej wersji co jego AnsibleForms: najpierw zaktualizuj AnsibleForms, a potem jego runnery. Aktualizacja runnera przepisuje jego plik compose dla obrazów nowej wersji, runnera i środowiska wykonawczego jego zadań, i zachowuje jego `.env` i dane bez zmian. Tak samo jest z builderem: najpierw zaktualizuj AnsibleForms, a potem jego buildery, których aktualizacja przepisuje `docker-compose.yml` dla nowego obrazu i zachowuje `.env` oraz wolumin `work`. Aktualizacja natywnego buildera przenosi builder do nowej wersji, a BuildKit do wersji ustalonej przez instalator, i zachowuje `builder.env`.
 

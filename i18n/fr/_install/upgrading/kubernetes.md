@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Mise à niveau"
 nav_order: 4
-translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
+translated_from: 4fb1f962b09645a1999473388ee9fa0d045c6813
 ---
 
 # Kubernetes
@@ -36,6 +36,7 @@ Préparez la mise à niveau pour pouvoir revenir en arrière si quelque chose se
 * **Vous venez de la 7.2 ?** Le runner du pod serveur change de mode : voir [De la 7.2 à la 7.3](#from-72-to-73).
 * **Vous venez de la 7.6 ou d'une version antérieure ?** Le MySQL du chart passe de la 8.4 à la 9.7 : voir d'abord [De la 7.6 à la 7.7](#from-76-to-77).
 * **Vous venez de la 7.8 ou d'une version antérieure ?** Le runner exécute chaque job dans son propre pod : voir [De la 7.8 à la 7.9](#from-78-to-79).
+* **Vous venez de la 7.13 ou d'une version antérieure ?** Le root de MySQL reste ouvert à n'importe quel hôte tant que vous ne le fermez pas : voir [De la 7.13 à la 7.14](#from-713-to-714).
 * **`config.yaml` est dans un ConfigMap** (`forms.configMap`) ? C'est obsolète depuis la 7.11.0 et ce n'est plus lu dans la 8.0 : conservez les rôles, les catégories et les constantes dans un dépôt utilisé pour eux.
 
 ### Enregistrer la base de données
@@ -130,6 +131,18 @@ Un chemin doit d'abord exister sur le volume, sinon Kubernetes crée un dossier 
 
 ---
 
+## De la 7.13 à la 7.14
+
+Le chart 7.14.0 ne ferme le root de MySQL que sur une nouvelle installation, et ingress-nginx n'a plus besoin d'annotations de votre part :
+
+* **Le root de MySQL** : sur une installation faite par un chart jusqu'à la 7.13.0, root se connecte depuis n'importe quel hôte avec le mot de passe de la base de données de l'application. MySQL ne lit ces réglages que sur un répertoire de données vide, donc la mise à niveau n'y change rien et l'application continue de fonctionner. Fermez-le à la main, après une sauvegarde, avec les étapes de [Closing root on an existing install](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/README.md#closing-root-on-an-existing-install) dans le README du chart
+* **Le mot de passe root** : ne définissez `applications.mysql.rootPassword` ou `containers.mysql.existingRootSecret` que comme la dernière de ces étapes. Ils ne changent pas le mot de passe dans MySQL, et les commandes de cette page se connectent avec celui qu'ils donnent
+* **ingress-nginx** : le chart définit maintenant `proxy-body-size: 10g` et ne définit plus `rewrite-target`. Votre propre `proxy-body-size` dans `ingress.extraAnnotations` l'emporte toujours, retirez-en donc un qui serait plus bas (voir [Ouvrir AnsibleForms](../installation/kubernetes.html#7-open-ansibleforms))
+
+Avec une base de données qui est la vôtre (`mysql.enabled: false`), seul le dernier point s'applique.
+
+---
+
 ## 1. Trouver la nouvelle version du chart
 
 Rafraîchissez le dépôt du chart et listez les versions disponibles :
@@ -165,7 +178,7 @@ kubectl -n ansibleforms get pods -w
 kubectl -n ansibleforms get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}'
 ```
 
-Le test du chart vérifie que la page web et le port de MySQL répondent. Il ne vérifie ni la version, ni la connexion des utilisateurs, ni le runner, et il échoue quand `BASE_URL` est défini :
+Le test du chart vérifie que la page web et le port de MySQL répondent. Il ne vérifie ni la version, ni la connexion des utilisateurs, ni le runner. Jusqu'au chart 7.13.0, il échoue quand `BASE_URL` est défini :
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs

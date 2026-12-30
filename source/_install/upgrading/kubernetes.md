@@ -35,6 +35,7 @@ Prepare the upgrade so that you can go back if something goes wrong:
 * **Coming from 7.2?** The runner in the server pod changes mode: see [From 7.2 to 7.3](#from-72-to-73).
 * **Coming from 7.6 or older?** The chart's MySQL moves from 8.4 to 9.7: see [From 7.6 to 7.7](#from-76-to-77) first.
 * **Coming from 7.8 or older?** The runner runs each job in a pod of its own: see [From 7.8 to 7.9](#from-78-to-79).
+* **Coming from 7.13 or older?** MySQL's root stays open to any host until you close it: see [From 7.13 to 7.14](#from-713-to-714).
 * **Is `config.yaml` in a ConfigMap** (`forms.configMap`)? It is deprecated from 7.11.0 and no longer read in 8.0: keep the roles, categories and constants in a repository used for them.
 
 ### Save the database
@@ -129,6 +130,18 @@ A path must exist on the volume first, or Kubernetes makes it an empty root-owne
 
 ---
 
+## From 7.13 to 7.14
+
+Chart 7.14.0 closes MySQL's root on a new install only, and ingress-nginx needs no annotations of your own any more:
+
+* **MySQL's root**: on an install made by a chart up to 7.13.0, root signs in from any host with the app's database password. MySQL reads these settings on an empty data directory only, so the upgrade changes nothing there and the app goes on working. Close it by hand, after a backup, with the steps of [Closing root on an existing install](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/README.md#closing-root-on-an-existing-install) in the chart's README
+* **The root password**: set `applications.mysql.rootPassword` or `containers.mysql.existingRootSecret` only as the last of those steps. They do not change the password in MySQL, and the commands of this page sign in with the one they give
+* **ingress-nginx**: the chart now sets `proxy-body-size: 10g` and no longer sets `rewrite-target`. A `proxy-body-size` of your own in `ingress.extraAnnotations` still wins, so remove one that is lower (see [Open AnsibleForms](../installation/kubernetes.html#7-open-ansibleforms))
+
+With a database of your own (`mysql.enabled: false`), only the last point applies.
+
+---
+
 ## 1. Find the new chart version
 
 Refresh the chart repository and list the available chart versions:
@@ -164,7 +177,7 @@ kubectl -n ansibleforms get pods -w
 kubectl -n ansibleforms get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}'
 ```
 
-The chart's test checks that the web page and MySQL's port answer. It does not check the version, the sign-in or the runner, and it fails when `BASE_URL` is set:
+The chart's test checks that the web page and MySQL's port answer. It does not check the version, the sign-in or the runner. Up to chart 7.13.0 it fails when `BASE_URL` is set:
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs

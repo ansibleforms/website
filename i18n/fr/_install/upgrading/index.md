@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
+translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
 ---
 
 # Mise à niveau
@@ -90,4 +90,4 @@ Trois points valent pour toutes les méthodes :
 * **Supprimez le dossier `roles`** une fois `config.yaml` remis en place, quand vous descendez sous la 7.11.0, et aussi `categories` et `constants` sous la 7.9.0, jamais en 7.9 ou 7.10, qui les utilisent : la version plus ancienne ignore ce que vous supprimez, mais la prochaine mise à niveau les utiliserait à la place de votre `config.yaml`
 * **Gardez MySQL en 9.7** si la mise à niveau l'y a fait passer : MySQL 8.4 refuse de démarrer sur les fichiers de la 9.7, alors que les versions plus anciennes d'AnsibleForms tournent avec la 9.7
 
-Les étapes de chaque méthode sont sous **Revenir en arrière** sur sa page : [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Depuis les sources](from-source.html#roll-back) et [Kubernetes](kubernetes.html#roll-back). L'[installateur](../installation/installer.html#load-a-backup-by-hand) propose son propre retour arrière juste après une mise à niveau, qui restaure la base de données.
+Les étapes de chaque méthode sont sous **Revenir en arrière** sur sa page : [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Depuis les sources](from-source.html#roll-back) et [Kubernetes](kubernetes.html#roll-back). L'[installateur](../installation/installer.html#load-a-backup-by-hand) propose son propre retour arrière quand la nouvelle version ne répond pas, qui restaure la base de données et, depuis l'installateur 7.14.0, le `config.yaml` d'une version antérieure à la 7.11.0. Une base de données externe sur Kubernetes est à restaurer par vous.

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
+translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
 ---
 
 # Actualització
@@ -90,4 +90,4 @@ Tres coses valen per a tots els mètodes:
 * **Suprimeix la carpeta `roles`** un cop hagi tornat `config.yaml`, quan baixes de la 7.11.0, i per sota de la 7.9.0 també `categories` i `constants`, mai a la 7.9 ni a la 7.10, que les fan servir: la versió anterior ignora el que suprimeixes, però la pròxima actualització les faria servir en lloc del teu `config.yaml`
 * **Mantén MySQL a la 9.7** si l'actualització l'hi va passar: MySQL 8.4 es nega a arrencar amb els fitxers de la 9.7, mentre que les versions anteriors d'AnsibleForms funcionen amb la 9.7
 
-Els passos de cada mètode són a **Tornar enrere** a la seva pàgina: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Des del codi font](from-source.html#roll-back) i [Kubernetes](kubernetes.html#roll-back). L'[instal·lador](../installation/installer.html#load-a-backup-by-hand) ofereix la seva pròpia tornada enrere just després d'una actualització, que restaura la base de dades.
+Els passos de cada mètode són a **Tornar enrere** a la seva pàgina: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Des del codi font](from-source.html#roll-back) i [Kubernetes](kubernetes.html#roll-back). L'[instal·lador](../installation/installer.html#load-a-backup-by-hand) ofereix la seva pròpia tornada enrere quan la versió nova no respon, que restaura la base de dades i, des de l'instal·lador 7.14.0, el `config.yaml` d'una versió anterior a la 7.11.0. Una base de dades externa a Kubernetes l'has de restaurar tu.

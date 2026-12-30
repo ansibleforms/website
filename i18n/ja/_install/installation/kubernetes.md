@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "インストール"
 nav_order: 4
-translated_from: 1e7c9f627b643b39ea438296a41fe36320f37c76
+translated_from: a14e1ee987a74b0dfa7057a8b6ca8c6e31afd8d8
 ---
 
 # Kubernetes
@@ -136,6 +136,8 @@ Secret には `DB_USER` 、 `DB_PASSWORD` 、 `ENCRYPTION_SECRET` 、 `ADMIN_USE
 </div>
 </div>
 
+**MySQL の root。** チャート 7.14.0 以降の新規インストールでは、チャートの MySQL の root は、独自のパスワードを使って自分の Pod の中からだけサインインします。チャートは、 `secrets.existingSecret` を使う場合も含め、そのパスワードを一度だけ生成して `<release>-keys` Secret に保存します。自分で決めるには、 `applications.mysql.rootPassword` を設定するか、キー `MYSQL_ROOT_PASSWORD` を持つ自分の Secret を `containers.mysql.existingRootSecret` に指定します。MySQL がこれを読み込むのは最初の起動時だけです。 `applications.mysql.user` が `root` の間と、古いチャートで作成したインストールでは、root はデータベースのパスワードを持ち、どのホストからもサインインできます。 [7.13 から 7.14 へ](../upgrading/kubernetes.html#from-713-to-714) を参照してください。
+
 ### Argo CD と Flux
 
 どちらも `helm template` でチャートをレンダリングするため、チャートは生成したものを読み戻せません。そのため、上記の認証情報に加えて次の値を設定するまで、レンダリングは拒否されます。
@@ -145,6 +147,8 @@ Secret には `DB_USER` 、 `DB_PASSWORD` 、 `ENCRYPTION_SECRET` 、 `ADMIN_USE
 | `applications.mysql.user` | データベースユーザー。新規インストールでは `ansibleforms` 、チャート 6.x がインストールしたリリースでは `root` |
 | `applications.server.env.ACCESS_TOKEN_SECRET` | セッションに署名するキー。長いランダムな文字列 |
 | `applications.rte.token` | アプリとランナーの間のトークン。16 文字以上。または、それを保持する Secret を `containers.rte.existingTokenSecret` で指定します |
+
+チャート 7.14.0 以降の新規インストールでは、 `applications.mysql.rootPassword` または `containers.mysql.existingRootSecret` も設定してください。設定しなくてもチャートは拒否しませんが、この場合は root のパスワードを生成できません。そのとき MySQL の root はデータベースのパスワードを使いますが、サインインできるのはやはり Pod の中からだけです。
 
 ---
 
@@ -241,7 +245,7 @@ OCI レジストリを使う場合は、チャートとして `oci://ghcr.io/ans
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-両方が応答すれば、テストは `OK` で終わります。サインインやジョブは試さず、確認するのはチャート自身の MySQL だけです。また、 `BASE_URL` が設定されていると、AnsibleForms が動作していても失敗します。
+両方が応答すれば、テストは `OK` で終わります。サインインやジョブは試さず、確認するのはチャート自身の MySQL だけです。チャート 7.13.0 までは、 `BASE_URL` が設定されていると、AnsibleForms が動作していても失敗します。
 
 ---
 
@@ -288,16 +292,19 @@ ingress:
     enabled: true
 ```
 
-ingress-nginx では、さらに 2 つのアノテーションが必要になることがあります。ingress-nginx は 1 MB を超えるリクエストを、つまりそれより大きいファイルのアップロードを、 `proxy-body-size` でより大きな値を許可しない限り拒否します。また、チャートは `rewrite-target: /` を設定しますが、これはサブパスでは正しく動作しません。 `ingress.path` と [`BASE_URL`](../customization/server.html#env_BASE_URL) に `/ansibleforms` などのサブパスを設定する場合は、 `null` で取り除いてください。
+`/ansibleforms` などのサブパスを使う場合は、 `ingress.path` と [`BASE_URL`](../customization/server.html#env_BASE_URL) の両方にそれを設定します。チャート 7.14.0 からは、ingress-nginx に追加のアノテーションは必要ありません。チャートは、アップロードするファイルに対するアプリ自体の上限である `proxy-body-size: 10g` を設定し、 `rewrite-target` は設定しません。より大きいファイルを受け付けるには、 [`UPLOAD_MAX_GB`](../customization/server.html#env_UPLOAD_MAX_GB) と一緒に引き上げてください。
 
 ```yaml
+applications:
+  server:
+    env:
+      UPLOAD_MAX_GB: 20
 ingress:
-  path: /ansibleforms
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: null
   extraAnnotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/proxy-body-size: 20g
 ```
+
+チャート 7.13.0 までは、そこに自分で `proxy-body-size` を設定するまで、ingress-nginx は 1 MB を超えるリクエストを、つまりそれより大きいアップロードを拒否します。サブパスには、 `ingress.annotations` の下に `nginx.ingress.kubernetes.io/rewrite-target: null` が必要です。ほかの Ingress コントローラーには、リクエストのサイズに対する独自の設定があります。
 
 Ingress と `ClusterIP` のサービスを使う場合、チャートは前段にある 1 つの Ingress コントローラーのために [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1` を設定します。その前に別のプロキシがある場合は、 `applications.server.env` で独自の値を設定してください。
 

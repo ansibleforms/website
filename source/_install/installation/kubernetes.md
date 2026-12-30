@@ -135,6 +135,8 @@ The Secret must hold `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USERN
 </div>
 </div>
 
+**MySQL's root.** On a new install from chart 7.14.0 on, the root of the chart's MySQL signs in from inside its pod only, with a password of its own. The chart generates it once into the `<release>-keys` Secret, also with `secrets.existingSecret`. To choose it, set `applications.mysql.rootPassword`, or name a Secret of yours with the key `MYSQL_ROOT_PASSWORD` in `containers.mysql.existingRootSecret`; MySQL takes it on its first start only. While `applications.mysql.user` is `root`, and on an install made by an older chart, root has the database password and signs in from any host: see [From 7.13 to 7.14](../upgrading/kubernetes.html#from-713-to-714).
+
 ### Argo CD and Flux
 
 Both render the chart with `helm template`, where it cannot read back what it generated. It then refuses to render until you set these, besides the credentials above:
@@ -144,6 +146,8 @@ Both render the chart with `helm template`, where it cannot read back what it ge
 | `applications.mysql.user` | The database user: `ansibleforms` on a new install, `root` for a release that chart 6.x installed |
 | `applications.server.env.ACCESS_TOKEN_SECRET` | The key that signs the sessions, a long random string |
 | `applications.rte.token` | The token between the app and the runner, 16 characters or more, or `containers.rte.existingTokenSecret`, a Secret that holds it |
+
+On a new install from chart 7.14.0 on, also set `applications.mysql.rootPassword` or `containers.mysql.existingRootSecret`. The chart does not refuse without it, but it cannot generate a root password there: MySQL's root then gets the database password, still from inside the pod only.
 
 ---
 
@@ -240,7 +244,7 @@ The chart includes a test that checks that the web page and MySQL's port answer:
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-The test ends with `OK` when both do. It does not try a sign-in or a job, checks only the chart's own MySQL, and fails when `BASE_URL` is set, although AnsibleForms works.
+The test ends with `OK` when both do. It does not try a sign-in or a job, and checks only the chart's own MySQL. Up to chart 7.13.0 it fails when `BASE_URL` is set, although AnsibleForms works.
 
 ---
 
@@ -287,16 +291,19 @@ ingress:
     enabled: true
 ```
 
-With ingress-nginx, two more annotations may be needed. It refuses a request over 1 MB, and so a larger file upload, unless `proxy-body-size` allows more. The chart also sets `rewrite-target: /`, which breaks a subpath: with `ingress.path` and [`BASE_URL`](../customization/server.html#env_BASE_URL) set to one, such as `/ansibleforms`, remove it with `null`:
+For a subpath, such as `/ansibleforms`, set `ingress.path` and [`BASE_URL`](../customization/server.html#env_BASE_URL) both to it. From chart 7.14.0 ingress-nginx needs no extra annotation: the chart sets `proxy-body-size: 10g`, the app's own limit for an uploaded file, and no `rewrite-target`. To take larger files, raise it together with [`UPLOAD_MAX_GB`](../customization/server.html#env_UPLOAD_MAX_GB):
 
 ```yaml
+applications:
+  server:
+    env:
+      UPLOAD_MAX_GB: 20
 ingress:
-  path: /ansibleforms
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: null
   extraAnnotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/proxy-body-size: 20g
 ```
+
+Up to chart 7.13.0 ingress-nginx refuses a request over 1 MB, and so a larger upload, until you set `proxy-body-size` there yourself, and a subpath needs `nginx.ingress.kubernetes.io/rewrite-target: null` under `ingress.annotations`. Another ingress controller has a setting of its own for the size of a request.
 
 With the ingress and a `ClusterIP` service, the chart sets [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, for the one ingress controller in front. With another proxy before it, set your own under `applications.server.env`.
 

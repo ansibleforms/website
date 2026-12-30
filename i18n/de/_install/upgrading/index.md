@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
+translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
 ---
 
 # Aktualisieren
@@ -90,4 +90,4 @@ Drei Dinge gelten für jede Methode:
 * **Entfernen Sie den Ordner `roles`**, sobald `config.yaml` zurück ist, wenn Sie unter 7.11.0 gehen, und unter 7.9.0 auch `categories` und `constants`, nie bei 7.9 oder 7.10, die sie verwenden: Die ältere Version ignoriert, was Sie entfernen, aber die nächste Aktualisierung würde sie statt Ihrer `config.yaml` verwenden
 * **Behalten Sie MySQL auf 9.7**, wenn die Aktualisierung es dorthin gebracht hat: MySQL 8.4 verweigert den Start auf den Dateien von 9.7, während die älteren Versionen von AnsibleForms auf 9.7 laufen
 
-Die Schritte jeder Methode stehen unter **Zurücksetzen** auf ihrer Seite: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Aus dem Quellcode](from-source.html#roll-back) und [Kubernetes](kubernetes.html#roll-back). Der [Installer](../installation/installer.html#load-a-backup-by-hand) bietet direkt nach einer Aktualisierung ein eigenes Zurücksetzen an, das die Datenbank wiederherstellt.
+Die Schritte jeder Methode stehen unter **Zurücksetzen** auf ihrer Seite: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Aus dem Quellcode](from-source.html#roll-back) und [Kubernetes](kubernetes.html#roll-back). Der [Installer](../installation/installer.html#load-a-backup-by-hand) bietet ein eigenes Zurücksetzen an, wenn die neue Version nicht antwortet, das die Datenbank wiederherstellt und, ab Installer 7.14.0, die `config.yaml` einer Version vor 7.11.0. Eine externe Datenbank auf Kubernetes müssen Sie selbst wiederherstellen.

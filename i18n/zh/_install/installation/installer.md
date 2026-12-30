@@ -3,7 +3,7 @@ layout: default
 title: "安装程序"
 parent: "安装"
 nav_order: 1
-translated_from: c7c9f44d2ff4fc9e117e16139e52f6c9fe524919
+translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
 ---
 
 # 安装程序
@@ -382,7 +382,11 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 
 ## 升级
 
-`ansibleforms-installer upgrade` 把安装迁移到同一主版本中更新的版本。它列出更新的版本，最新的在前（无人值守时选择最新版本），并显示它所跨越的每个版本的发行说明，破坏性变更和移除排在最前。如果其中包含破坏性变更，它会要求您确认已阅读；无人值守时，只有 `--yes` 才会继续。安装程序会在任何更改之前备份数据库。如果新版本没有响应，它会提议回滚：恢复到之前的版本，并从该备份恢复其数据库。如果回到 7.11.0 之前的版本后角色不见了，还请按 [下文](#load-a-backup-by-hand) 所述恢复 `config.yaml`。它不会降级，也不会跨越主版本：跨主版本（例如从 6.x 到 7.x）请遵循 [升级指南](../upgrade-7.html)，其中说明了升级前要在 6.5 上做的事情。
+`ansibleforms-installer upgrade` 把安装迁移到同一主版本中更新的版本。它列出更新的版本，最新的在前（无人值守时选择最新版本），并显示它所跨越的每个版本的发行说明，破坏性变更和移除排在最前。如果其中包含破坏性变更，它会要求您确认已阅读；无人值守时，只有 `--yes` 才会继续。安装程序会在任何更改之前备份数据库。如果新版本没有响应，它会提议回滚（无人值守时自动回滚）：恢复到之前的版本，并从该备份恢复其数据库。它不会降级，也不会跨越主版本：跨主版本（例如从 6.x 到 7.x）请遵循 [升级指南](../upgrade-7.html)，其中说明了升级前要在 6.5 上做的事情。
+
+**回滚到 7.11.0 以下。** 从安装程序 7.14.0 起，跨越 7.11.0 的升级会先保存 `config.yaml`。回滚会将其恢复，并把升级创建的文件夹 `roles`、`categories` 和 `constants` 移到一旁，名称中带有版本和日期。使用更早的安装程序时，如果角色不见了，请按 [下文](#load-a-backup-by-hand) 所述手动恢复 `config.yaml`。
+
+**Kubernetes 上的外部数据库。** 安装程序无法备份您自己的数据库（`mysql.enabled: false`）。从安装程序 7.14.0 起，它会在任何更改之前说明这一点，并询问您是否已备份；更早的安装程序会在备份时失败。无人值守时，只有使用 `--yes` 才会继续，它确认您已有备份，就像确认破坏性变更一样。回滚会让该数据库保持原样：在继续工作之前，请恢复您自己的备份。
 
 在 Docker 或 Podman 上，控制器的升级还会把它的文件更新到 docker 仓库的新版本：
 
@@ -395,7 +399,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 
 对于已存在的数据库，缺失的数据库设置（`MYSQLDB_USER` 或某个密码）无法凭空补上，因此升级会在任何更改之前停止。回滚会把 compose 文件、`.env` 和种子恢复原样。
 
-**从 MySQL 8.4 到 9.7。** 从 7.7.0 起，compose 项目运行 MySQL 9.7，它不再包含 `mysql_native_password`。升级会使用 `.env` 中的密码把 root 和应用的用户迁移到 `caching_sha2_password`，并从 `data/mysql/my.cnf` 中移除 `mysql_native_password` 行。如果还有其他数据库用户使用 `mysql_native_password`，升级会在做出任何更改之前停止，并给出手动迁移的命令。回滚会把新的数据库文件另行保留，并加载备份，该备份只包含 AnsibleForms 自己的数据库：您在该 MySQL 上创建的其他数据库会留在另行保留的文件中。在 Kubernetes 上，安装程序不会执行以上任何操作：请在升级之前完成 [从 7.6 到 7.7](../upgrading/kubernetes.html#from-76-to-77) 的步骤。
+**从 MySQL 8.4 到 9.7。** 从 7.7.0 起，compose 项目运行 MySQL 9.7，它不再包含 `mysql_native_password`。升级会使用 `.env` 中的密码把 root 和应用的用户迁移到 `caching_sha2_password`，并从 `data/mysql/my.cnf` 中移除 `mysql_native_password` 行。如果还有其他数据库用户使用 `mysql_native_password`，升级会在做出任何更改之前停止，并给出手动迁移的命令。回滚会把新的数据库文件另行保留，并加载备份，该备份只包含 AnsibleForms 自己的数据库：您在该 MySQL 上创建的其他数据库会留在另行保留的文件中。在 Kubernetes 上，安装程序不会迁移任何用户或设置：请在升级之前完成 [从 7.6 到 7.7](../upgrading/kubernetes.html#from-76-to-77) 的步骤。从安装程序 7.14.0 起，它会检查这些步骤，如果 `mysql.config` 或某个数据库用户仍需要 `mysql_native_password`，它会在任何更改之前停止并说明该怎么做。此时回滚到 7.7.0 之前的版本会保留 MySQL 9.7，因为 8.4 无法在其文件上启动。
 
 运行器与其 AnsibleForms 运行相同的版本：请先升级 AnsibleForms，再升级它的运行器。运行器的升级会为新版本的镜像（运行器的镜像及其作业的执行环境）重写其 compose 文件，并原样保留其 `.env` 和数据。构建器也是如此：请先升级 AnsibleForms，再升级它的构建器；构建器的升级会为新镜像重写 `docker-compose.yml`，并保留 `.env` 和 `work` 卷。原生构建器的升级会把构建器升到新版本，把 BuildKit 升到安装程序固定的版本，并保留 `builder.env`。
 

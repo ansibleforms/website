@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
+translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
 ---
 
 # アップグレード
@@ -90,4 +90,4 @@ AnsibleForms を新しいリリースに移行します
 * 7.11.0 より前に戻る場合は、 `config.yaml` を戻したら **フォルダー `roles` を削除します** 。7.9.0 より前に戻る場合は `categories` と `constants` も削除しますが、これらを使う 7.9 と 7.10 では決して削除しないでください。古いリリースは削除対象のフォルダーを無視しますが、次のアップグレードでは `config.yaml` の代わりに使われてしまいます
 * アップグレードで MySQL が 9.7 に移行した場合は、 **MySQL を 9.7 のままにします** 。MySQL 8.4 は 9.7 のファイルでは起動を拒否しますが、AnsibleForms の古いリリースは 9.7 で動作します
 
-それぞれの方法の手順は、各ページの **ロールバック** にあります： [Docker Compose](docker-compose.html#roll-back) 、 [Docker](docker.html#roll-back) 、 [ソースから](from-source.html#roll-back) 、 [Kubernetes](kubernetes.html#roll-back) 。 [インストーラー](../installation/installer.html#load-a-backup-by-hand) はアップグレードの直後に独自のロールバックを提案し、データベースを復元します。
+それぞれの方法の手順は、各ページの **ロールバック** にあります： [Docker Compose](docker-compose.html#roll-back) 、 [Docker](docker.html#roll-back) 、 [ソースから](from-source.html#roll-back) 、 [Kubernetes](kubernetes.html#roll-back) 。 [インストーラー](../installation/installer.html#load-a-backup-by-hand) は新しいバージョンが応答しないときに独自のロールバックを提案し、データベースと、インストーラー 7.14.0 からは 7.11.0 より前のバージョンの `config.yaml` を復元します。Kubernetes での外部データベースは自分で復元してください。

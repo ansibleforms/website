@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "升级"
 nav_order: 4
-translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
+translated_from: 4fb1f962b09645a1999473388ee9fa0d045c6813
 ---
 
 # Kubernetes
@@ -36,6 +36,7 @@ translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
 * **从 7.2 升级？** 服务器 pod 中的运行器会改变模式：参见 [从 7.2 到 7.3](#from-72-to-73)。
 * **从 7.6 或更早版本升级？** chart 的 MySQL 从 8.4 升级到 9.7：请先参见 [从 7.6 到 7.7](#from-76-to-77)。
 * **从 7.8 或更早版本升级？** 运行器在各自独立的 pod 中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
+* **从 7.13 或更早版本升级？** 在您关闭之前，MySQL 的 root 对任何主机保持开放：参见 [从 7.13 到 7.14](#from-713-to-714)。
 * **`config.yaml` 在 ConfigMap 中**（`forms.configMap`）？它自 7.11.0 起已弃用，在 8.0 中不再读取：请将角色、类别和常量保存在用于它们的仓库中。
 
 ### 保存数据库
@@ -130,6 +131,18 @@ containers:
 
 ---
 
+## 从 7.13 到 7.14
+
+chart 7.14.0 只在全新安装时关闭 MySQL 的 root，并且 ingress-nginx 不再需要您自己的注解：
+
+* **MySQL 的 root**：在由 7.13.0 及之前的 chart 创建的安装上，root 可以使用应用的数据库密码从任何主机登录。MySQL 只在数据目录为空时读取这些设置，因此升级不会改变任何内容，应用会继续工作。请在备份之后，按照 chart 的 README 中 [在现有安装上关闭 root](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/README.md#closing-root-on-an-existing-install) 的步骤手动关闭它
+* **root 密码**：只在这些步骤的最后一步设置 `applications.mysql.rootPassword` 或 `containers.mysql.existingRootSecret`。它们不会更改 MySQL 中的密码，而本页的命令使用它们提供的密码登录
+* **ingress-nginx**：chart 现在设置 `proxy-body-size: 10g`，不再设置 `rewrite-target`。您在 `ingress.extraAnnotations` 中自己设置的 `proxy-body-size` 仍然优先，因此如果其值更低，请将其移除（参见 [打开 AnsibleForms](../installation/kubernetes.html#7-open-ansibleforms)）
+
+使用您自己的数据库（`mysql.enabled: false`）时，只有最后一点适用。
+
+---
+
 ## 1. 查找新的 chart 版本
 
 刷新 chart 仓库并列出可用的 chart 版本：
@@ -165,7 +178,7 @@ kubectl -n ansibleforms get pods -w
 kubectl -n ansibleforms get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}'
 ```
 
-chart 的测试检查网页和 MySQL 的端口是否有响应。它不检查版本、登录或运行器，并且在设置了 `BASE_URL` 时会失败：
+chart 的测试检查网页和 MySQL 的端口是否有响应。它不检查版本、登录或运行器。在 chart 7.13.0 及之前，设置了 `BASE_URL` 时它会失败：
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs

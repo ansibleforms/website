@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Upgraden"
 nav_order: 4
-translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
+translated_from: 4fb1f962b09645a1999473388ee9fa0d045c6813
 ---
 
 # Kubernetes
@@ -36,6 +36,7 @@ Bereid de upgrade zo voor dat je terug kunt als er iets misgaat:
 * **Kom je van 7.2?** De runner in de serverpod verandert van modus: zie [Van 7.2 naar 7.3](#from-72-to-73).
 * **Kom je van 7.6 of ouder?** De MySQL van de chart gaat van 8.4 naar 9.7: zie eerst [Van 7.6 naar 7.7](#from-76-to-77).
 * **Kom je van 7.8 of ouder?** De runner draait elke job in een eigen pod: zie [Van 7.8 naar 7.9](#from-78-to-79).
+* **Kom je van 7.13 of ouder?** De root van MySQL blijft voor elke host open tot je hem afsluit: zie [Van 7.13 naar 7.14](#from-713-to-714).
 * **Staat `config.yaml` in een ConfigMap** (`forms.configMap`)? Dat is verouderd vanaf 7.11.0 en wordt in 8.0 niet meer gelezen: bewaar de rollen, categorieën en constanten in een repository die ervoor wordt gebruikt.
 
 ### Sla de database op
@@ -130,6 +131,18 @@ Een pad moet eerst op het volume bestaan, anders maakt Kubernetes een lege map v
 
 ---
 
+## Van 7.13 naar 7.14
+
+Chart 7.14.0 sluit de root van MySQL alleen bij een nieuwe installatie af, en ingress-nginx heeft geen eigen annotaties van jou meer nodig:
+
+* **De root van MySQL**: bij een installatie die met een chart tot en met 7.13.0 is gemaakt, meldt root zich vanaf elke host aan met het databasewachtwoord van de app. MySQL leest deze instellingen alleen bij een lege datamap, dus de upgrade verandert daar niets en de app blijft werken. Sluit hem met de hand af, na een back-up, met de stappen van [Closing root on an existing install](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/README.md#closing-root-on-an-existing-install) in de README van de chart
+* **Het rootwachtwoord**: stel `applications.mysql.rootPassword` of `containers.mysql.existingRootSecret` pas in als laatste van die stappen. Ze wijzigen het wachtwoord in MySQL niet, en de commando's van deze pagina melden zich aan met het wachtwoord dat ze opgeven
+* **ingress-nginx**: de chart stelt nu `proxy-body-size: 10g` in en stelt `rewrite-target` niet meer in. Een eigen `proxy-body-size` in `ingress.extraAnnotations` gaat nog steeds voor, dus verwijder een lagere (zie [AnsibleForms openen](../installation/kubernetes.html#7-open-ansibleforms))
+
+Met een eigen database (`mysql.enabled: false`) geldt alleen het laatste punt.
+
+---
+
 ## 1. Zoek de nieuwe chartversie
 
 Ververs de chartrepository en toon de beschikbare chartversies:
@@ -165,7 +178,7 @@ kubectl -n ansibleforms get pods -w
 kubectl -n ansibleforms get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}'
 ```
 
-De test van de chart controleert of de webpagina en de poort van MySQL antwoorden. Hij controleert niet de versie, de aanmelding of de runner, en hij mislukt als `BASE_URL` is ingesteld:
+De test van de chart controleert of de webpagina en de poort van MySQL antwoorden. Hij controleert niet de versie, de aanmelding of de runner. Tot en met chart 7.13.0 mislukt hij als `BASE_URL` is ingesteld:
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs

@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "安装"
 nav_order: 4
-translated_from: 1e7c9f627b643b39ea438296a41fe36320f37c76
+translated_from: a14e1ee987a74b0dfa7057a8b6ca8c6e31afd8d8
 ---
 
 # Kubernetes
@@ -136,6 +136,8 @@ secrets:
 </div>
 </div>
 
+**MySQL 的 root。** 从 chart 7.14.0 起，全新安装时，chart 的 MySQL 的 root 只能从其 pod 内部登录，并有自己的密码。chart 会生成一次该密码并存入 `<release>-keys` Secret，使用 `secrets.existingSecret` 时也是如此。要自行选择密码，请设置 `applications.mysql.rootPassword`，或在 `containers.mysql.existingRootSecret` 中指定您自己的、带有键 `MYSQL_ROOT_PASSWORD` 的 Secret；MySQL 只在首次启动时采用它。当 `applications.mysql.user` 为 `root` 时，以及在由更早的 chart 创建的安装上，root 使用数据库密码并可从任何主机登录：参见 [从 7.13 到 7.14](../upgrading/kubernetes.html#from-713-to-714)。
+
 ### Argo CD 和 Flux
 
 两者都用 `helm template` 渲染 chart，此时 chart 无法读回它生成的内容。因此，除上述凭据外，在您设置以下各项之前，它会拒绝渲染：
@@ -145,6 +147,8 @@ secrets:
 | `applications.mysql.user` | 数据库用户：全新安装时为 `ansibleforms`，由 chart 6.x 安装的 release 则为 `root` |
 | `applications.server.env.ACCESS_TOKEN_SECRET` | 为会话签名的密钥，一个较长的随机字符串 |
 | `applications.rte.token` | 应用与运行器之间的令牌，至少 16 个字符；或 `containers.rte.existingTokenSecret`，即保存该令牌的 Secret |
+
+从 chart 7.14.0 起，全新安装时还请设置 `applications.mysql.rootPassword` 或 `containers.mysql.existingRootSecret`。没有它时 chart 不会拒绝，但无法在此处生成 root 密码：MySQL 的 root 会使用数据库密码，仍然只能从 pod 内部登录。
 
 ---
 
@@ -241,7 +245,7 @@ chart 包含一个测试，会检查网页和 MySQL 的端口是否有响应：
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-当两者都有响应时，测试以 `OK` 结束。它不会尝试登录或运行作业，只检查 chart 自带的 MySQL，并且在设置了 `BASE_URL` 时会失败，即使 AnsibleForms 工作正常。
+当两者都有响应时，测试以 `OK` 结束。它不会尝试登录或运行作业，只检查 chart 自带的 MySQL。在 chart 7.13.0 及之前，设置了 `BASE_URL` 时它会失败，即使 AnsibleForms 工作正常。
 
 ---
 
@@ -288,16 +292,19 @@ ingress:
     enabled: true
 ```
 
-使用 ingress-nginx 时，可能还需要两个注解。它会拒绝超过 1 MB 的请求，因此也会拒绝较大的文件上传，除非 `proxy-body-size` 允许更大的值。chart 还会设置 `rewrite-target: /`，这会使子路径失效：当 `ingress.path` 和 [`BASE_URL`](../customization/server.html#env_BASE_URL) 设为子路径（例如 `/ansibleforms`）时，请用 `null` 移除它：
+对于子路径（例如 `/ansibleforms`），请把 `ingress.path` 和 [`BASE_URL`](../customization/server.html#env_BASE_URL) 都设为它。从 chart 7.14.0 起，ingress-nginx 不再需要其他注解：chart 会设置 `proxy-body-size: 10g`，即应用自身对上传文件的限制，并且不设置 `rewrite-target`。要接受更大的文件，请将它与 [`UPLOAD_MAX_GB`](../customization/server.html#env_UPLOAD_MAX_GB) 一起调高：
 
 ```yaml
+applications:
+  server:
+    env:
+      UPLOAD_MAX_GB: 20
 ingress:
-  path: /ansibleforms
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: null
   extraAnnotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/proxy-body-size: 20g
 ```
+
+在 chart 7.13.0 及之前，ingress-nginx 会拒绝超过 1 MB 的请求，因此也会拒绝较大的上传，直到您自己在那里设置 `proxy-body-size`；子路径则需要在 `ingress.annotations` 下设置 `nginx.ingress.kubernetes.io/rewrite-target: null`。其他 ingress controller 有自己的请求大小设置。
 
 使用 ingress 和 `ClusterIP` 服务时，chart 会设置 [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`，对应前面的那一个 ingress controller。如果它前面还有另一个代理，请在 `applications.server.env` 下设置您自己的值。
 
