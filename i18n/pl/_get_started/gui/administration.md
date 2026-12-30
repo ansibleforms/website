@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Administracja
@@ -108,13 +108,13 @@ Kto może się zalogować i co może robić po zalogowaniu.
 | Strona | Do czego służy |
 |---|---|
 | **Zastrzeżenie** | Warunki, które każdy użytkownik akceptuje raz, i kto zaakceptował którą wersję. Zobacz [Zastrzeżenie](../disclaimer.html). |
+| **Poświadczenia** | Konta i sekrety, których używają formularze, playbooki i połączenia. Do wersji 7.14 w **Połączenia**. Zobacz [Poświadczenia](../credentials.html). |
 | **Użytkownicy** | Użytkownicy lokalni oraz z LDAP i jednokrotnego logowania. Zobacz [Użytkownicy i grupy](../users-and-groups.html). |
 | **Grupy** | Grupy lokalne oraz z LDAP i jednokrotnego logowania. Zobacz [Użytkownicy i grupy](../users-and-groups/local-group.html). |
 | **Role** | Role: kto je ma i na co pozwalają. Zobacz [Role](../repositories/roles.html). |
 | **Delegacje** | Kto za kogo zatwierdza podczas nieobecności, od wersji 7.12.0. Zobacz [Zarządzanie delegacjami](../profile/approvals/managing.html). |
 | **LDAP** | Logowanie przez katalog LDAP lub Active Directory. Zobacz [LDAP](../authentication/ldap.html). |
 | **SSO** | Jednokrotne logowanie przez dostawców Entra ID lub OpenID Connect. Zobacz [Uwierzytelnianie](../authentication/). |
-| **Poświadczenia** | Konta i sekrety, których używają formularze, playbooki i połączenia. Do wersji 7.14 w **Połączenia**. Zobacz [Poświadczenia](../credentials.html). |
 
 ![Dostęp > LDAP, główny katalog](../assets/screenshots/ldap.jpg)
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Administração
@@ -108,13 +108,13 @@ Quem pode iniciar sessão, e o que pode fazer depois de entrar.
 | Página | Para que serve |
 |---|---|
 | **Aviso legal** | Termos que cada utilizador aceita uma vez, e quem aceitou que versão. Consulte [Aviso legal](../disclaimer.html). |
+| **Credenciais** | As contas e os segredos que os formulários, os playbooks e as ligações usam. Em **Ligações** até à 7.14. Consulte [Credenciais](../credentials.html). |
 | **Utilizadores** | Os utilizadores locais, e os de LDAP e de início de sessão único. Consulte [Utilizadores e grupos](../users-and-groups.html). |
 | **Grupos** | Os grupos locais, e os de LDAP e de início de sessão único. Consulte [Utilizadores e grupos](../users-and-groups/local-group.html). |
 | **Funções** | As funções: quem as tem e o que permitem. Consulte [Funções](../repositories/roles.html). |
 | **Delegações** | Quem aprova por quem durante uma ausência, a partir da 7.12.0. Consulte [Gerir delegações](../profile/approvals/managing.html). |
 | **LDAP** | Início de sessão com um diretório LDAP ou Active Directory. Consulte [LDAP](../authentication/ldap.html). |
 | **SSO** | Início de sessão único com fornecedores Entra ID ou OpenID Connect. Consulte [Autenticação](../authentication/). |
-| **Credenciais** | As contas e os segredos que os formulários, os playbooks e as ligações usam. Em **Ligações** até à 7.14. Consulte [Credenciais](../credentials.html). |
 
 ![Acesso > LDAP, o diretório principal](../assets/screenshots/ldap.jpg)
 

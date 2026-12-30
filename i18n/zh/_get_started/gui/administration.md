@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # 管理
@@ -108,13 +108,13 @@ translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 | 页面 | 用途 |
 |---|---|
 | **免责声明** | 每个用户需接受一次的条款，以及谁接受了哪个版本。参见 [免责声明](../disclaimer.html)。 |
+| **凭据** | 表单、playbook 和连接所使用的账户和密钥。7.14 及之前位于 **连接** 下。参见 [凭据](../credentials.html)。 |
 | **用户** | 本地用户，以及 LDAP 和单点登录用户。参见 [用户和组](../users-and-groups.html)。 |
 | **组** | 本地组，以及 LDAP 和单点登录组。参见 [用户和组](../users-and-groups/local-group.html)。 |
 | **角色** | 角色：谁拥有它们以及它们允许做什么。参见 [角色](../repositories/roles.html)。 |
 | **委托** | 有人不在时由谁代为审批，从 7.12.0 起。参见 [管理委托](../profile/approvals/managing.html)。 |
 | **LDAP** | 使用 LDAP 目录或 Active Directory 登录。参见 [LDAP](../authentication/ldap.html)。 |
 | **SSO** | 使用 Entra ID 或 OpenID Connect 提供商进行单点登录。参见 [身份验证](../authentication/)。 |
-| **凭据** | 表单、playbook 和连接所使用的账户和密钥。7.14 及之前位于 **连接** 下。参见 [凭据](../credentials.html)。 |
 
 ![访问 > LDAP，主目录](../assets/screenshots/ldap.jpg)
 

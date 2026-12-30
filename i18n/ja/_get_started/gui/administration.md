@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # 管理
@@ -108,13 +108,13 @@ translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 | ページ | 用途 |
 |---|---|
 | **免責事項** | すべてのユーザーが一度同意する条項と、誰がどのバージョンに同意したか。 [免責事項](../disclaimer.html) を参照してください。 |
+| **認証情報** | フォーム、プレイブック、接続が使うアカウントとシークレット。 7.14 までは **接続** の下にありました。 [認証情報](../credentials.html) を参照してください。 |
 | **ユーザー** | ローカルユーザー、LDAP とシングルサインオンのユーザー。 [ユーザーとグループ](../users-and-groups.html) を参照してください。 |
 | **グループ** | ローカルグループ、LDAP とシングルサインオンのグループ。 [ユーザーとグループ](../users-and-groups/local-group.html) を参照してください。 |
 | **ロール** | ロール。誰が持っていて、何を許可するか。 [ロール](../repositories/roles.html) を参照してください。 |
 | **委任** | 不在の間に、誰が誰の代わりに承認するか（7.12.0 から）。 [委任の管理](../profile/approvals/managing.html) を参照してください。 |
 | **LDAP** | LDAP ディレクトリまたは Active Directory でのサインイン。 [LDAP](../authentication/ldap.html) を参照してください。 |
 | **SSO** | Entra ID または OpenID Connect プロバイダーでのシングルサインオン。 [認証](../authentication/) を参照してください。 |
-| **認証情報** | フォーム、プレイブック、接続が使うアカウントとシークレット。 7.14 までは **接続** の下にありました。 [認証情報](../credentials.html) を参照してください。 |
 
 ![アクセス > LDAP、メインのディレクトリ](../assets/screenshots/ldap.jpg)
 

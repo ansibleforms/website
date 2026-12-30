@@ -107,13 +107,13 @@ Who may sign in, and what they may do once in.
 | Page | What it is for |
 |---|---|
 | **Disclaimer** | Terms every user accepts once, and who accepted which version. See [Disclaimer](../disclaimer.html). |
+| **Credentials** | The accounts and secrets that forms, playbooks and connections use. Under **Connections** up to 7.14. See [Credentials](../credentials.html). |
 | **Users** | The local users, and the LDAP and single sign-on ones. See [Users and groups](../users-and-groups.html). |
 | **Groups** | The local groups, and the LDAP and single sign-on ones. See [Users and groups](../users-and-groups/local-group.html). |
 | **Roles** | The roles: who has them and what they allow. See [Roles](../repositories/roles.html). |
 | **Delegations** | Who approves for whom while they are away, from 7.12.0. See [Managing delegations](../profile/approvals/managing.html). |
 | **LDAP** | Sign-in with an LDAP directory or Active Directory. See [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on with Entra ID or OpenID Connect providers. See [Authentication](../authentication/). |
-| **Credentials** | The accounts and secrets that forms, playbooks and connections use. Under **Connections** up to 7.14. See [Credentials](../credentials.html). |
 
 ![Access > LDAP, the main directory](../assets/screenshots/ldap.jpg)
 

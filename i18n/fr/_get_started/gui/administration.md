@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Administration
@@ -108,13 +108,13 @@ Qui peut se connecter, et ce qu'il peut faire une fois connecté.
 | Page | À quoi elle sert |
 |---|---|
 | **Avertissement** | Des conditions que chaque utilisateur accepte une fois, et qui a accepté quelle version. Voir [Avertissement](../disclaimer.html). |
+| **Identifiants** | Les comptes et les secrets qu'utilisent les formulaires, les playbooks et les connexions. Sous **Connexions** jusqu'à la 7.14. Voir [Identifiants](../credentials.html). |
 | **Utilisateurs** | Les utilisateurs locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups.html). |
 | **Groupes** | Les groupes locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups/local-group.html). |
 | **Rôles** | Les rôles : qui les a et ce qu'ils permettent. Voir [Rôles](../repositories/roles.html). |
 | **Délégations** | Qui approuve pour qui pendant son absence, depuis la 7.12.0. Voir [Gérer les délégations](../profile/approvals/managing.html). |
 | **LDAP** | La connexion avec un annuaire LDAP ou Active Directory. Voir [LDAP](../authentication/ldap.html). |
 | **SSO** | L'authentification unique avec des fournisseurs Entra ID ou OpenID Connect. Voir [Authentification](../authentication/). |
-| **Identifiants** | Les comptes et les secrets qu'utilisent les formulaires, les playbooks et les connexions. Sous **Connexions** jusqu'à la 7.14. Voir [Identifiants](../credentials.html). |
 
 ![Accès > LDAP, l'annuaire principal](../assets/screenshots/ldap.jpg)
 

@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
+translated_from: 6aef73dee8512eef7b0cbf2fa265ba69267d231e
 ---
 
 # Configuração em git
@@ -34,7 +34,7 @@ O passo **Utilização** de um repositório, no seu assistente e no separador **
 | **Tarefas** | **Agendamentos** (`use_for_schedules`) |
 | **Sistema** | **Geral** (`use_for_general`, que inclui também as definições das páginas **Tarefas** e **Segurança**) e, em **Ligações** até à 7.13, **SSH** (`use_for_ssh`), **Assistente de chat** (`use_for_chat_assistant`) e **MCP** (`use_for_mcp`) |
 | **Aparência** | **Predefinições** (`use_for_defaults`), **Logótipo** (`use_for_logo`), **Ícone** (`use_for_icon`), **Nome** (`use_for_name`), **Ligações** (`use_for_links`), **Etiquetas** (`use_for_labels`), **Anúncios** (`use_for_announcements`) |
-| **Acesso** | **Aviso legal** (`use_for_disclaimer`), **Utilizadores** (`use_for_users`), **Grupos** (`use_for_groups`), **Funções** (`use_for_roles`), **Delegações** (`use_for_delegations`, a partir da 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`), **Credenciais** (`use_for_credentials`) |
+| **Acesso** | **Aviso legal** (`use_for_disclaimer`), **Credenciais** (`use_for_credentials`), **Utilizadores** (`use_for_users`), **Grupos** (`use_for_groups`), **Funções** (`use_for_roles`), **Delegações** (`use_for_delegations`, a partir da 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Ligações** | **Repositórios** (`use_for_repositories`), **Cofres de segredos** (`use_for_secret_stores`), **Registos** (`use_for_registries`, a partir da 7.9.0), **Bases de dados** (`use_for_databases`), **Runners** (`use_for_runners`), **Notificações** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Rastreio** (`use_for_tracing`, a partir da 7.13.0) |
 
 **Formulários**, **Inventários**, **Playbooks**, **Workflows** e **Ambientes de execução** podem ser marcados em vários repositórios. Um formulário executa os playbooks do primeiro repositório de **Playbooks**, a menos que indique o seu com `playbookRepository`. Cada um dos outros tipos pertence a um repositório no máximo, e um segundo é recusado pela API e pelo config seed. Um tipo que outro repositório já tem aparece marcado a cinzento e desativado, com uma dica que indica esse repositório: `Already managed by the "platform" repository`.

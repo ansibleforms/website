@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
+translated_from: 6aef73dee8512eef7b0cbf2fa265ba69267d231e
 ---
 
 # Konfiguration in Git
@@ -34,7 +34,7 @@ Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem 
 | **Jobs** | **Zeitpläne** (`use_for_schedules`) |
 | **System** | **Allgemein** (`use_for_general`, wozu auch die Einstellungen der Seiten **Jobs** und **Sicherheit** gehören) und, bis 7.13 unter **Verbindungen**, **SSH** (`use_for_ssh`), **Chat-Assistent** (`use_for_chat_assistant`) und **MCP** (`use_for_mcp`) |
 | **Erscheinungsbild** | **Standardwerte** (`use_for_defaults`), **Logo** (`use_for_logo`), **Symbol** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Ankündigungen** (`use_for_announcements`) |
-| **Zugriff** | **Haftungsausschluss** (`use_for_disclaimer`), **Benutzer** (`use_for_users`), **Gruppen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Vertretungen** (`use_for_delegations`, ab 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`), **Anmeldedaten** (`use_for_credentials`) |
+| **Zugriff** | **Haftungsausschluss** (`use_for_disclaimer`), **Anmeldedaten** (`use_for_credentials`), **Benutzer** (`use_for_users`), **Gruppen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Vertretungen** (`use_for_delegations`, ab 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindungen** | **Repositories** (`use_for_repositories`), **Secret Stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, ab 7.9.0), **Datenbanken** (`use_for_databases`), **Runner** (`use_for_runners`), **Benachrichtigungen** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Tracing** (`use_for_tracing`, ab 7.13.0) |
 
 **Formulare**, **Inventare**, **Playbooks**, **Workflows** und **Ausführungsumgebungen** dürfen bei mehreren Repositories angehakt sein. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jeder andere Typ gehört höchstens einem Repository, und ein zweites wird von der API und vom Config-Seed abgelehnt. Ein Typ, den ein anderes Repository hält, erscheint grau angehakt und deaktiviert, mit einem Tooltip, der dieses Repository nennt: `Already managed by the "platform" repository`.

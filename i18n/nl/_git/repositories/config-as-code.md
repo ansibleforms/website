@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
+translated_from: 6aef73dee8512eef7b0cbf2fa265ba69267d231e
 ---
 
 # Configuratie in git
@@ -34,7 +34,7 @@ De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik
 | **Jobs** | **Planners** (`use_for_schedules`) |
 | **Systeem** | **Algemeen** (`use_for_general`, waar ook de instellingen van de pagina's **Jobs** en **Beveiliging** bij horen) en, tot en met 7.13 onder **Verbindingen**, **SSH** (`use_for_ssh`), **Chat-assistent** (`use_for_chat_assistant`) en **MCP** (`use_for_mcp`) |
 | **Uiterlijk** | **Standaardwaarden** (`use_for_defaults`), **Logo** (`use_for_logo`), **Pictogram** (`use_for_icon`), **Naam** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Aankondigingen** (`use_for_announcements`) |
-| **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Delegaties** (`use_for_delegations`, vanaf 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`), **Inloggegevens** (`use_for_credentials`) |
+| **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Inloggegevens** (`use_for_credentials`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Delegaties** (`use_for_delegations`, vanaf 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindingen** | **Repositories** (`use_for_repositories`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, vanaf 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **Meldingen** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Tracing** (`use_for_tracing`, vanaf 7.13.0) |
 
 **Formulieren**, **Inventarissen**, **Playbooks**, **Workflows** en **Uitvoeringsomgevingen** mogen op meerdere repositories aangevinkt zijn. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elk ander type hoort bij hoogstens één repository, en een tweede wordt geweigerd door de API en door de config seed. Een type dat een andere repository heeft, staat grijs aangevinkt en uitgeschakeld, met een tooltip die die repository noemt: `Already managed by the "platform" repository`.

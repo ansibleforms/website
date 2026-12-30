@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Amministrazione
@@ -108,13 +108,13 @@ Chi può accedere, e cosa può fare una volta entrato.
 | Pagina | A cosa serve |
 |---|---|
 | **Disclaimer** | Termini che ogni utente accetta una volta, e chi ha accettato quale versione. Vedi [Disclaimer](../disclaimer.html). |
+| **Credenziali** | Gli account e i segreti usati da moduli, playbook e connessioni. In **Connessioni** fino alla 7.14. Vedi [Credenziali](../credentials.html). |
 | **Utenti** | Gli utenti locali, e quelli LDAP e single sign-on. Vedi [Utenti e gruppi](../users-and-groups.html). |
 | **Gruppi** | I gruppi locali, e quelli LDAP e single sign-on. Vedi [Utenti e gruppi](../users-and-groups/local-group.html). |
 | **Ruoli** | I ruoli: chi li ha e cosa consentono. Vedi [Ruoli](../repositories/roles.html). |
 | **Deleghe** | Chi approva per chi durante la sua assenza, dalla 7.12.0. Vedi [Gestire le deleghe](../profile/approvals/managing.html). |
 | **LDAP** | Accesso con una directory LDAP o Active Directory. Vedi [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on con provider Entra ID o OpenID Connect. Vedi [Autenticazione](../authentication/). |
-| **Credenziali** | Gli account e i segreti usati da moduli, playbook e connessioni. In **Connessioni** fino alla 7.14. Vedi [Credenziali](../credentials.html). |
 
 ![Accesso > LDAP, la directory principale](../assets/screenshots/ldap.jpg)
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Beheer
@@ -108,13 +108,13 @@ Wie zich mag aanmelden, en wat hij daarna mag doen.
 | Pagina | Waarvoor het dient |
 |---|---|
 | **Disclaimer** | Voorwaarden die elke gebruiker één keer accepteert, en wie welke versie heeft geaccepteerd. Zie [Disclaimer](../disclaimer.html). |
+| **Referenties** | De accounts en geheimen die formulieren, playbooks en verbindingen gebruiken. Tot en met 7.14 onder **Verbindingen**. Zie [Referenties](../credentials.html). |
 | **Gebruikers** | De lokale gebruikers, en die van LDAP en single sign-on. Zie [Gebruikers en groepen](../users-and-groups.html). |
 | **Groepen** | De lokale groepen, en die van LDAP en single sign-on. Zie [Gebruikers en groepen](../users-and-groups/local-group.html). |
 | **Rollen** | De rollen: wie ze heeft en wat ze toestaan. Zie [Rollen](../repositories/roles.html). |
 | **Delegaties** | Wie voor wie goedkeurt tijdens afwezigheid, vanaf 7.12.0. Zie [Delegaties beheren](../profile/approvals/managing.html). |
 | **LDAP** | Aanmelden met een LDAP-directory of Active Directory. Zie [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on met Entra ID of OpenID Connect-providers. Zie [Authenticatie](../authentication/). |
-| **Referenties** | De accounts en geheimen die formulieren, playbooks en verbindingen gebruiken. Tot en met 7.14 onder **Verbindingen**. Zie [Referenties](../credentials.html). |
 
 ![Toegang > LDAP, de hoofddirectory](../assets/screenshots/ldap.jpg)
 

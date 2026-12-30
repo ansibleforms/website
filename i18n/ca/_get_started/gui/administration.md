@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Administració
@@ -108,13 +108,13 @@ Qui pot iniciar sessió, i què pot fer un cop dins.
 | Pàgina | Per a què serveix |
 |---|---|
 | **Avís legal** | Condicions que cada usuari accepta una vegada, i qui ha acceptat quina versió. Consulta [Avís legal](../disclaimer.html). |
+| **Credencials** | Els comptes i els secrets que fan servir els formularis, els playbooks i les connexions. A **Connexions** fins a la 7.14. Consulta [Credencials](../credentials.html). |
 | **Usuaris** | Els usuaris locals, i els de LDAP i d'inici de sessió únic. Consulta [Usuaris i grups](../users-and-groups.html). |
 | **Grups** | Els grups locals, i els de LDAP i d'inici de sessió únic. Consulta [Usuaris i grups](../users-and-groups/local-group.html). |
 | **Rols** | Els rols: qui els té i què permeten. Consulta [Rols](../repositories/roles.html). |
 | **Delegacions** | Qui aprova en nom de qui mentre és fora, des de la 7.12.0. Consulta [Gestionar les delegacions](../profile/approvals/managing.html). |
 | **LDAP** | Inici de sessió amb un directori LDAP o Active Directory. Consulta [LDAP](../authentication/ldap.html). |
 | **SSO** | Inici de sessió únic amb proveïdors d'Entra ID o OpenID Connect. Consulta [Autenticació](../authentication/). |
-| **Credencials** | Els comptes i els secrets que fan servir els formularis, els playbooks i les connexions. A **Connexions** fins a la 7.14. Consulta [Credencials](../credentials.html). |
 
 ![Accés > LDAP, el directori principal](../assets/screenshots/ldap.jpg)
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Administration
@@ -108,13 +108,13 @@ Wer sich anmelden darf und was er danach tun darf.
 | Seite | Wofür sie da ist |
 |---|---|
 | **Haftungsausschluss** | Bedingungen, die jeder Benutzer einmal akzeptiert, und wer welche Version akzeptiert hat. Siehe [Haftungsausschluss](../disclaimer.html). |
+| **Anmeldedaten** | Die Konten und Secrets, die Formulare, Playbooks und Verbindungen verwenden. Bis 7.14 unter **Verbindungen**. Siehe [Anmeldedaten](../credentials.html). |
 | **Benutzer** | Die lokalen Benutzer sowie die aus LDAP und Single Sign-on. Siehe [Benutzer und Gruppen](../users-and-groups.html). |
 | **Gruppen** | Die lokalen Gruppen sowie die aus LDAP und Single Sign-on. Siehe [Benutzer und Gruppen](../users-and-groups/local-group.html). |
 | **Rollen** | Die Rollen: wer sie hat und was sie erlauben. Siehe [Rollen](../repositories/roles.html). |
 | **Vertretungen** | Wer für wen genehmigt, solange er abwesend ist, ab 7.12.0. Siehe [Vertretungen verwalten](../profile/approvals/managing.html). |
 | **LDAP** | Anmeldung mit einem LDAP-Verzeichnis oder Active Directory. Siehe [LDAP](../authentication/ldap.html). |
 | **SSO** | Single Sign-on mit Entra ID oder OpenID-Connect-Anbietern. Siehe [Authentifizierung](../authentication/). |
-| **Anmeldedaten** | Die Konten und Secrets, die Formulare, Playbooks und Verbindungen verwenden. Bis 7.14 unter **Verbindungen**. Siehe [Anmeldedaten](../credentials.html). |
 
 ![Zugriff > LDAP, das Hauptverzeichnis](../assets/screenshots/ldap.jpg)
 
