@@ -3,7 +3,7 @@ layout: default
 title: "Remote expressies"
 parent: "Expressies"
 nav_order: 3
-translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
+translated_from: bc38a474e84d66ca9c5299ff9dcda454bb6e2710
 ---
 
 # Remote expressies
@@ -157,6 +157,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+Vanaf 7.15.0 wordt een bestand dat de geheimen van de server zelf kan bevatten geweigerd, ook via een link: alles in `/proc` en `/sys`, `.env`-bestanden, de map `.ssh`, de privésleutel van het https-certificaat en het Kubernetes-token. Hetzelfde geldt voor de `varsFiles` van een formulier.
+
 ---
 
 ## Een YAML-bestand lezen
@@ -170,6 +172,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+Vanaf 7.15.0 wordt een bestand dat de geheimen van de server zelf kan bevatten geweigerd, ook via een link: alles in `/proc` en `/sys`, `.env`-bestanden, de map `.ssh`, de privésleutel van het https-certificaat en het Kubernetes-token. Hetzelfde geldt voor de `varsFiles` van een formulier.
 
 ---
 

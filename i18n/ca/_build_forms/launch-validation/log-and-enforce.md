@@ -3,7 +3,7 @@ layout: default
 title: "Registrar i aplicar"
 parent: "Validació del llançament"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Registrar i aplicar
@@ -71,6 +71,8 @@ Amb `enforce`, un llançament no vàlid es rebutja, i un de vàlid s'executa amb
 - `validationErrors`: per a cada camp, totes les regles que fallen amb el missatge que mostra el navegador;
 - `rowErrors`: per a cada camp list, les files que fallen (vegeu [Files de llista](list-rows-and-subforms.html));
 - `uploads`: camps de fitxer la pujada dels quals no s'ha pogut verificar.
+
+Des de la versió 7.15.0, cada elecció (`enum`, `query`, `radio`) ha de ser una de les que ofereix el formulari. Es rebutja una opció que la seva `disabledColumn` mostra atenuada, i també un valor les opcions del qual no s'han pogut carregar, tret que sigui el valor per defecte del mateix camp.
 
 Un llançament **sense `rawFormData`** també es rebutja: els seus valors no es poden comprovar.
 

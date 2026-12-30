@@ -3,7 +3,7 @@ layout: default
 title: "Log ed enforce"
 parent: "Validazione all'avvio"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Log ed enforce
@@ -71,6 +71,8 @@ Con `enforce`, un avvio non valido viene rifiutato, e uno valido gira con le ext
 - `validationErrors`: per ogni campo, ogni regola che fallisce con il messaggio mostrato dal browser;
 - `rowErrors`: per ogni campo list, le righe che falliscono (vedi [Righe delle liste](list-rows-and-subforms.html));
 - `uploads`: campi file il cui caricamento non è stato possibile verificare.
+
+Dalla versione 7.15.0 ogni scelta (`enum`, `query`, `radio`) deve essere una di quelle offerte dal modulo. Un'opzione disattivata dalla sua `disabledColumn` viene rifiutata, e così un valore le cui opzioni non sono state caricate, a meno che non sia il valore predefinito del campo.
 
 Viene rifiutato anche un avvio **senza `rawFormData`**: i suoi valori non si possono controllare.
 

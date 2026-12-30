@@ -3,7 +3,7 @@ layout: default
 title: "Wyrażenia zdalne"
 parent: "Wyrażenia"
 nav_order: 3
-translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
+translated_from: bc38a474e84d66ca9c5299ff9dcda454bb6e2710
 ---
 
 # Wyrażenia zdalne
@@ -157,6 +157,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+Od wersji 7.15.0 plik, który może zawierać sekrety samego serwera, jest odrzucany, także przez link: wszystko w `/proc` i `/sys`, pliki `.env`, folder `.ssh`, klucz prywatny certyfikatu https i token Kubernetes. To samo dotyczy `varsFiles` formularza.
+
 ---
 
 ## Odczyt pliku YAML
@@ -170,6 +172,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+Od wersji 7.15.0 plik, który może zawierać sekrety samego serwera, jest odrzucany, także przez link: wszystko w `/proc` i `/sys`, pliki `.env`, folder `.ssh`, klucz prywatny certyfikatu https i token Kubernetes. To samo dotyczy `varsFiles` formularza.
 
 ---
 

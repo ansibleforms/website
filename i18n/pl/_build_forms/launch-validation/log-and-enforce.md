@@ -3,7 +3,7 @@ layout: default
 title: "Log i enforce"
 parent: "Weryfikacja uruchomienia"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Log i enforce
@@ -71,6 +71,8 @@ W trybie `enforce` nieprawidłowe uruchomienie jest odrzucane, a prawidłowe dzi
 - `validationErrors` - dla każdego pola każda niespełniona reguła z komunikatem, który pokazuje przeglądarka;
 - `rowErrors` - dla każdego pola listy błędne wiersze (zobacz [Wiersze list](list-rows-and-subforms.html));
 - `uploads` - pola plików, których przesłania nie dało się zweryfikować.
+
+Od wersji 7.15.0 każdy wybór (`enum`, `query`, `radio`) musi być jednym z oferowanych przez formularz. Opcja wyszarzona przez jej `disabledColumn` jest odrzucana, podobnie jak wartość, której opcji nie udało się wczytać, chyba że jest to wartość domyślna samego pola.
 
 Uruchomienie **bez `rawFormData`** również jest odrzucane: jego wartości nie da się sprawdzić.
 

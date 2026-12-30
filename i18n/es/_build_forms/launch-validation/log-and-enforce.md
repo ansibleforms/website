@@ -3,7 +3,7 @@ layout: default
 title: "Registrar e imponer"
 parent: "Validación del lanzamiento"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Registrar e imponer
@@ -71,6 +71,8 @@ Con `enforce`, un lanzamiento no válido se rechaza, y uno válido se ejecuta co
 - `validationErrors` - por campo, cada regla que falla con el mensaje que muestra el navegador;
 - `rowErrors` - por campo de lista, las filas que fallan (consulta [Filas de una lista](list-rows-and-subforms.html));
 - `uploads` - campos de archivo cuya subida no se pudo verificar.
+
+Desde la versión 7.15.0, cada elección (`enum`, `query`, `radio`) debe ser una de las que ofrece el formulario. Se rechaza una opción que su `disabledColumn` muestra atenuada, y también un valor cuyas opciones no se pudieron cargar, salvo que sea el valor predeterminado del propio campo.
 
 Un lanzamiento **sin `rawFormData`** también se rechaza: sus valores no se pueden comprobar.
 

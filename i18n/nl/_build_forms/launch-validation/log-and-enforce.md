@@ -3,7 +3,7 @@ layout: default
 title: "Log en enforce"
 parent: "Launch-validatie"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Log en enforce
@@ -71,6 +71,8 @@ Onder `enforce` wordt een ongeldige start geweigerd, en draait een geldige start
 - `validationErrors` - per veld elke regel die niet slaagt, met de melding die de browser toont;
 - `rowErrors` - per lijstveld de rijen die niet slagen (zie [Lijstrijen](list-rows-and-subforms.html));
 - `uploads` - bestandsvelden waarvan de upload niet geverifieerd kon worden.
+
+Vanaf 7.15.0 moet elke keuze (`enum`, `query`, `radio`) er een zijn die het formulier aanbiedt. Een optie die door haar `disabledColumn` grijs wordt weergegeven, wordt geweigerd, net als een waarde waarvan de opties niet konden worden geladen, tenzij het de eigen standaardwaarde van het veld is.
 
 Een start **zonder `rawFormData`** wordt ook geweigerd: de waarden ervan kunnen niet worden gecontroleerd.
 
