@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
+translated_from: 37abfa974bc07fae01f335f50a8173a4f0575ba2
 ---
 
 # Configuració a git
@@ -32,7 +32,7 @@ El pas **Ús** d'un repositori, al seu assistent i a la pestanya **Ús** de la s
 |---|---|
 | **Dissenyador** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Formularis** (`use_for_forms`), **Inventaris** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Entorns d'execució** (`use_for_rte`, des de la 7.9.0) |
 | **Tasques** | **Programacions** (`use_for_schedules`) |
-| **Sistema** | **General** (`use_for_general`) |
+| **Sistema** | **General** (`use_for_general`, que inclou també la pàgina **Seguretat**) |
 | **Aparença** | **Valors predeterminats** (`use_for_defaults`), **Logotip** (`use_for_logo`), **Icona** (`use_for_icon`), **Nom** (`use_for_name`), **Enllaços** (`use_for_links`), **Etiquetes** (`use_for_labels`), **Anuncis** (`use_for_announcements`) |
 | **Accés** | **Avís legal** (`use_for_disclaimer`), **Usuaris** (`use_for_users`), **Grups** (`use_for_groups`), **Rols** (`use_for_roles`), **Delegacions** (`use_for_delegations`, des de la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connexions** | **Repositoris** (`use_for_repositories`), **Credencials** (`use_for_credentials`), **Magatzems de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, des de la 7.9.0), **Bases de dades** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificacions** (`use_for_notifications`), **Assistent de xat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`), **Traces** (`use_for_tracing`, des de la 7.13.0) |

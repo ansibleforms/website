@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
+translated_from: 37abfa974bc07fae01f335f50a8173a4f0575ba2
 ---
 
 # git 中的配置
@@ -32,7 +32,7 @@ translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
 |---|---|
 | **设计器** | **类别**（`use_for_categories`）、**常量**（`use_for_constants`）、**表单**（`use_for_forms`）、**清单**（`use_for_inventories`）、**Playbook**（`use_for_playbooks`）、**工作流**（`use_for_workflows`）、**执行环境**（`use_for_rte`，自 7.9.0 起） |
 | **作业** | **调度**（`use_for_schedules`） |
-| **系统** | **常规**（`use_for_general`） |
+| **系统** | **常规**（`use_for_general`，也包括 **安全** 页面的设置） |
 | **外观** | **默认值**（`use_for_defaults`）、**徽标**（`use_for_logo`）、**图标**（`use_for_icon`）、**名称**（`use_for_name`）、**链接**（`use_for_links`）、**标签**（`use_for_labels`）、**公告**（`use_for_announcements`） |
 | **访问** | **免责声明**（`use_for_disclaimer`）、**用户**（`use_for_users`）、**组**（`use_for_groups`）、**角色**（`use_for_roles`）、**委托**（`use_for_delegations`，自 7.12.0 起）、**LDAP**（`use_for_ldap`）、**SSO**（`use_for_sso`） |
 | **连接** | **仓库**（`use_for_repositories`）、**凭据**（`use_for_credentials`）、**密钥库**（`use_for_secret_stores`）、**镜像仓库**（`use_for_registries`，自 7.9.0 起）、**数据库**（`use_for_databases`）、**运行器**（`use_for_runners`）、**SSH**（`use_for_ssh`）、**通知**（`use_for_notifications`）、**聊天助手**（`use_for_chat_assistant`）、**MCP**（`use_for_mcp`）、**Syslog**（`use_for_syslog`）、**追踪**（`use_for_tracing`，自 7.13.0 起） |

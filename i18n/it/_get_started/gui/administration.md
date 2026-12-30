@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Amministrazione
@@ -63,8 +63,9 @@ L'istanza stessa: le sue impostazioni, il suo stato di salute e i suoi backup.
 
 | Pagina | A cosa serve |
 |---|---|
-| **Generale** | Le variabili d'ambiente del server, in schede da Server a Registrazione, tranne quelle che si modificano in un'altra pagina (**MCP**, **Assistente chat**, le [attività di sistema](../jobs/system-tasks.html)) o che solo l'ambiente imposta, come `OTEL_*`. Vedi [Variabili d'ambiente](../customization/). |
+| **Generale** | Le variabili d'ambiente del server, in schede da Server a Registrazione, tranne quelle che si modificano in un'altra pagina (**Sicurezza**, **MCP**, **Assistente chat**, le [attività di sistema](../jobs/system-tasks.html)) o che solo l'ambiente imposta, come `OTEL_*`. Vedi [Variabili d'ambiente](../customization/). |
 | **Backup** | Crea, ripristina ed elimina i backup del database e delle cartelle locali del Designer. Vedi [Backup](../production/backups.html). |
+| **Sicurezza** | Dalla 7.14.0, le regole che proteggono l'istanza, in schede: **Accesso**, **Sessioni**, **Web**, **Espressioni**, **Avvii** e **Segreti**. Fino alla 7.13 queste impostazioni erano in **Generale**. Vedi [Variabili di sicurezza](../customization/security.html). |
 
 ![Impostazioni > Generale](../assets/screenshots/settings.jpg)
 

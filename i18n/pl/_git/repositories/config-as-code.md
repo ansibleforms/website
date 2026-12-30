@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
+translated_from: 37abfa974bc07fae01f335f50a8173a4f0575ba2
 ---
 
 # Konfiguracja w git
@@ -32,7 +32,7 @@ Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie*
 |---|---|
 | **Projektant** | **Kategorie** (`use_for_categories`), **Stałe** (`use_for_constants`), **Formularze** (`use_for_forms`), **Inwentarze** (`use_for_inventories`), **Playbooki** (`use_for_playbooks`), **Workflowy** (`use_for_workflows`), **Środowiska wykonawcze** (`use_for_rte`, od 7.9.0) |
 | **Zadania** | **Harmonogramy** (`use_for_schedules`) |
-| **System** | **Ogólne** (`use_for_general`) |
+| **System** | **Ogólne** (`use_for_general`, obejmuje też stronę **Bezpieczeństwo**) |
 | **Wygląd** | **Wartości domyślne** (`use_for_defaults`), **Logo** (`use_for_logo`), **Ikona** (`use_for_icon`), **Nazwa** (`use_for_name`), **Linki** (`use_for_links`), **Etykiety** (`use_for_labels`), **Ogłoszenia** (`use_for_announcements`) |
 | **Dostęp** | **Zastrzeżenie** (`use_for_disclaimer`), **Użytkownicy** (`use_for_users`), **Grupy** (`use_for_groups`), **Role** (`use_for_roles`), **Delegacje** (`use_for_delegations`, od 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Połączenia** | **Repozytoria** (`use_for_repositories`), **Poświadczenia** (`use_for_credentials`), **Magazyny sekretów** (`use_for_secret_stores`), **Rejestry** (`use_for_registries`, od 7.9.0), **Bazy danych** (`use_for_databases`), **Runnery** (`use_for_runners`), **SSH** (`use_for_ssh`), **Powiadomienia** (`use_for_notifications`), **Asystent czatu** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`), **Śledzenie** (`use_for_tracing`, od 7.13.0) |

@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
+translated_from: 37abfa974bc07fae01f335f50a8173a4f0575ba2
 ---
 
 # Configurazione in git
@@ -32,7 +32,7 @@ Il passo **Utilizzo** di un repository, nel suo wizard e nella scheda **Utilizzo
 |---|---|
 | **Designer** | **Categorie** (`use_for_categories`), **Costanti** (`use_for_constants`), **Moduli** (`use_for_forms`), **Inventari** (`use_for_inventories`), **Playbook** (`use_for_playbooks`), **Workflow** (`use_for_workflows`), **Ambienti di esecuzione** (`use_for_rte`, dalla 7.9.0) |
 | **Job** | **Pianificazioni** (`use_for_schedules`) |
-| **Sistema** | **Generale** (`use_for_general`) |
+| **Sistema** | **Generale** (`use_for_general`, di cui fa parte anche la pagina **Sicurezza**) |
 | **Aspetto** | **Valori predefiniti** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icona** (`use_for_icon`), **Nome** (`use_for_name`), **Collegamenti** (`use_for_links`), **Etichette** (`use_for_labels`), **Annunci** (`use_for_announcements`) |
 | **Accesso** | **Disclaimer** (`use_for_disclaimer`), **Utenti** (`use_for_users`), **Gruppi** (`use_for_groups`), **Ruoli** (`use_for_roles`), **Deleghe** (`use_for_delegations`, dalla 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connessioni** | **Repository** (`use_for_repositories`), **Credenziali** (`use_for_credentials`), **Archivi di segreti** (`use_for_secret_stores`), **Registri** (`use_for_registries`, dalla 7.9.0), **Database** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifiche** (`use_for_notifications`), **Assistente chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`), **Tracciamento** (`use_for_tracing`, dalla 7.13.0) |

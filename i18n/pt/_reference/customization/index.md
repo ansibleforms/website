@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 016dcae405c607d6bf3be58529fec77580ec5ed4
+translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
 ---
 
 # Variáveis de ambiente
@@ -31,7 +31,7 @@ O servidor lê cada variável da primeira destas origens que a define, por isso 
 3. **`server/.env.<NODE_ENV>`**, por exemplo `.env.development`. Só é lido quando `NODE_ENV` não é `production` (ou com `FORCE_DOTENV=1`), na prática ao correr [a partir do código-fonte](../installation/from-source.html) em modo de desenvolvimento.
 4. **A predefinição integrada**, mostrada nas tabelas de cada grupo.
 
-As páginas de definições, em **Definições > Sistema > Geral**, mostram o valor em vigor e guardam as alterações em `persistent/.env`. Muitas variáveis aplicam-se assim que são guardadas; as outras são guardadas mas precisam de um reinício, e a página lista-as depois de guardar. Uma variável definida no ambiente do processo não pode ser alterada aí: a página mostra-a como *Definido no ambiente, por isso não pode ser alterado aqui.* Algumas variáveis, como `ENCRYPTION_SECRET` e `ACCESS_TOKEN_SECRET`, nunca podem ser alteradas a partir da página.
+As páginas de definições, em **Definições > Sistema > Geral** e, a partir da 7.14.0, **Segurança**, mostram o valor em vigor e guardam as alterações em `persistent/.env`. Muitas variáveis aplicam-se assim que são guardadas; as outras são guardadas mas precisam de um reinício, e a página lista-as depois de guardar. Uma variável definida no ambiente do processo não pode ser alterada aí: a página mostra-a como *Definido no ambiente, por isso não pode ser alterado aqui.* Algumas variáveis, como `ENCRYPTION_SECRET` e `ACCESS_TOKEN_SECRET`, nunca podem ser alteradas a partir da página.
 
 As variáveis que um [runner](../rte/runner/settings.html) lê, como `RTE_MODE`, `CONTROLLER_URL` ou `RTE_MAX_JOBS`, e `AF_ROLE` para o runner Node, não estão de todo nas páginas de definições: o controlador não as usa, por isso defina-as no ambiente onde o runner corre. As variáveis `RTE_*` que o próprio controlador lê, `RTE_QUEUE_MINUTES` e `RTE_FILES_MAX_MB`, são a exceção e ficam nas páginas. Quatro variáveis do runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` e `RTE_DRAIN_SECONDS`, podem em alternativa ser definidas por runner na sua página, onde um valor prevalece sobre a variável (consulte [O separador Definições](../runners/runner-page.html#the-settings-tab)).
 

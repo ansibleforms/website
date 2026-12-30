@@ -62,8 +62,9 @@ The instance itself: its settings, its health and its backups.
 
 | Page | What it is for |
 |---|---|
-| **General** | The server's environment variables, in tabs from Server to Logging, except those another page changes (**MCP**, **Chat assistant**, the [system tasks](../jobs/system-tasks.html)) or that only the environment sets, such as `OTEL_*`. See [Environment Variables](../customization/). |
+| **General** | The server's environment variables, in tabs from Server to Logging, except those another page changes (**Security**, **MCP**, **Chat assistant**, the [system tasks](../jobs/system-tasks.html)) or that only the environment sets, such as `OTEL_*`. See [Environment Variables](../customization/). |
 | **Backups** | Take, restore and delete backups of the database and the Designer's local folders. See [Backups](../production/backups.html). |
+| **Security** | From 7.14.0, the rules that keep the instance safe, in tabs: **Sign-in**, **Sessions**, **Web**, **Expressions**, **Launches** and **Secrets**. Up to 7.13 these settings were under **General**. See [Security variables](../customization/security.html). |
 
 ![Settings > General](../assets/screenshots/settings.jpg)
 

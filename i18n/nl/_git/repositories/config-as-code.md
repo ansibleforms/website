@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: f3c595dd03dfd7b5b5e86521254b56cc2f093d73
+translated_from: 37abfa974bc07fae01f335f50a8173a4f0575ba2
 ---
 
 # Configuratie in git
@@ -32,7 +32,7 @@ De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik
 |---|---|
 | **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Uitvoeringsomgevingen** (`use_for_rte`, vanaf 7.9.0) |
 | **Jobs** | **Planners** (`use_for_schedules`) |
-| **Systeem** | **Algemeen** (`use_for_general`) |
+| **Systeem** | **Algemeen** (`use_for_general`, waar ook de pagina **Beveiliging** bij hoort) |
 | **Uiterlijk** | **Standaardwaarden** (`use_for_defaults`), **Logo** (`use_for_logo`), **Pictogram** (`use_for_icon`), **Naam** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Aankondigingen** (`use_for_announcements`) |
 | **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Delegaties** (`use_for_delegations`, vanaf 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindingen** | **Repositories** (`use_for_repositories`), **Inloggegevens** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, vanaf 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Meldingen** (`use_for_notifications`), **Chat-assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`), **Tracing** (`use_for_tracing`, vanaf 7.13.0) |

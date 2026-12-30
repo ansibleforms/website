@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Administración
@@ -63,8 +63,9 @@ La propia instancia: su configuración, su estado de salud y sus copias de segur
 
 | Página | Para qué sirve |
 |---|---|
-| **General** | Las variables de entorno del servidor, en pestañas de Servidor a Registro, salvo las que cambia otra página (**MCP**, **Asistente de chat**, las [tareas del sistema](../jobs/system-tasks.html)) o las que solo define el entorno, como `OTEL_*`. Consulta [Variables de entorno](../customization/). |
+| **General** | Las variables de entorno del servidor, en pestañas de Servidor a Registro, salvo las que cambia otra página (**Seguridad**, **MCP**, **Asistente de chat**, las [tareas del sistema](../jobs/system-tasks.html)) o las que solo define el entorno, como `OTEL_*`. Consulta [Variables de entorno](../customization/). |
 | **Copias de seguridad** | Hacer, restaurar y eliminar copias de seguridad de la base de datos y las carpetas locales del Diseñador. Consulta [Copias de seguridad](../production/backups.html). |
+| **Seguridad** | Desde la 7.14.0, las reglas que protegen la instancia, en pestañas: **Inicio de sesión**, **Sesiones**, **Web**, **Expresiones**, **Lanzamientos** y **Secretos**. Hasta la 7.13 estos ajustes estaban en **General**. Consulta [Variables de seguridad](../customization/security.html). |
 
 ![Configuración > General](../assets/screenshots/settings.jpg)
 

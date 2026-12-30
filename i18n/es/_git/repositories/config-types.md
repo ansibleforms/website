@@ -3,7 +3,7 @@ layout: default
 title: "Cada tipo, con un ejemplo"
 parent: "Configuración en git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Cada tipo, con un ejemplo
@@ -98,7 +98,7 @@ Los trabajos "Ejecutar más tarde" que planifican los usuarios se quedan en la a
 
 ## General
 
-Los ajustes de **General** son un mapa, por sus nombres de variable de entorno en minúsculas.
+Los ajustes de **General** son un mapa, por sus nombres de variable de entorno en minúsculas. Los de la página **Seguridad** están entre ellos.
 
 ```yaml
 controller_general:

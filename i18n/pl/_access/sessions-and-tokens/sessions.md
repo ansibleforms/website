@@ -3,7 +3,7 @@ layout: default
 title: "Sesje przeglądarki"
 parent: "Sesje i tokeny"
 nav_order: 1
-translated_from: 12dad4449abffda20e38c4288b068b035c4a9875
+translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
 ---
 
 # Sesje przeglądarki
@@ -41,7 +41,7 @@ Tokeny są przechowywane w local storage przeglądarki: wszystkie karty współd
 
 ## Jak długo trwa
 
-Decydują o tym dwa ustawienia. Zmiana zapisana w **Ustawienia > System > Ogólne** działa bez restartu, dla tokenów wydanych od tej chwili:
+Decydują o tym dwa ustawienia. Zmiana zapisana w **Ustawienia > System > Bezpieczeństwo** (**Ogólne** do wersji 7.13), na karcie **Sesje**, działa bez restartu, dla tokenów wydanych od tej chwili:
 
 | Ustawienie | Domyślnie | O czym decyduje |
 |---|---|---|

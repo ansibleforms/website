@@ -3,7 +3,7 @@ layout: default
 title: "Elk type, met een voorbeeld"
 parent: "Configuratie in git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Elk type, met een voorbeeld
@@ -98,7 +98,7 @@ De jobs die gebruikers met "Later uitvoeren" plannen, blijven in de app. Zie [Ti
 
 ## Algemeen
 
-De instellingen van **Algemeen** zijn één map, op de namen van hun omgevingsvariabelen in kleine letters.
+De instellingen van **Algemeen** zijn één map, op de namen van hun omgevingsvariabelen in kleine letters. Die van de pagina **Beveiliging** horen daar ook bij.
 
 ```yaml
 controller_general:

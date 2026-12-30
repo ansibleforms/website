@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Administracja
@@ -63,8 +63,9 @@ Sama instancja: jej ustawienia, jej stan i jej kopie zapasowe.
 
 | Strona | Do czego służy |
 |---|---|
-| **Ogólne** | Zmienne środowiskowe serwera, w kartach od Serwer do Rejestrowanie, z wyjątkiem tych, które zmienia inna strona (**MCP**, **Asystent czatu**, [zadania systemowe](../jobs/system-tasks.html)) lub które ustawia tylko środowisko, np. `OTEL_*`. Zobacz [Zmienne środowiskowe](../customization/). |
+| **Ogólne** | Zmienne środowiskowe serwera, w kartach od Serwer do Rejestrowanie, z wyjątkiem tych, które zmienia inna strona (**Bezpieczeństwo**, **MCP**, **Asystent czatu**, [zadania systemowe](../jobs/system-tasks.html)) lub które ustawia tylko środowisko, np. `OTEL_*`. Zobacz [Zmienne środowiskowe](../customization/). |
 | **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych i lokalnych folderów Projektanta. Zobacz [Kopie zapasowe](../production/backups.html). |
+| **Bezpieczeństwo** | Od 7.14.0 reguły chroniące instancję, w kartach: **Logowanie**, **Sesje**, **Web**, **Wyrażenia**, **Uruchomienia** i **Sekrety**. Do wersji 7.13 te ustawienia były w **Ogólne**. Zobacz [Zmienne bezpieczeństwa](../customization/security.html). |
 
 ![Ustawienia > Ogólne](../assets/screenshots/settings.jpg)
 

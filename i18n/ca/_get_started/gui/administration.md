@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 263d14a83b0008d610840048514439361942a046
+translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 ---
 
 # Administració
@@ -63,8 +63,9 @@ La mateixa instància: la seva configuració, el seu estat de salut i les seves 
 
 | Pàgina | Per a què serveix |
 |---|---|
-| **General** | Les variables d'entorn del servidor, en pestanyes de Servidor a Registre, excepte les que canvia una altra pàgina (**MCP**, **Assistent de xat**, els [processos del sistema](../jobs/system-tasks.html)) o que només defineix l'entorn, com ara `OTEL_*`. Consulta [Variables d'entorn](../customization/). |
+| **General** | Les variables d'entorn del servidor, en pestanyes de Servidor a Registre, excepte les que canvia una altra pàgina (**Seguretat**, **MCP**, **Assistent de xat**, els [processos del sistema](../jobs/system-tasks.html)) o que només defineix l'entorn, com ara `OTEL_*`. Consulta [Variables d'entorn](../customization/). |
 | **Còpies de seguretat** | Fer, restaurar i suprimir còpies de seguretat de la base de dades i les carpetes locals del Dissenyador. Consulta [Còpies de seguretat](../production/backups.html). |
+| **Seguretat** | Des de la 7.14.0, les regles que protegeixen la instància, en pestanyes: **Inici de sessió**, **Sessions**, **Web**, **Expressions**, **Llançaments** i **Secrets**. Fins a la 7.13 aquests ajustos eren a **General**. Consulta [Variables de seguretat](../customization/security.html). |
 
 ![Configuració > General](../assets/screenshots/settings.jpg)
 

@@ -3,7 +3,7 @@ layout: default
 title: "每种类型及示例"
 parent: "git 中的配置"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # 每种类型及示例
@@ -98,7 +98,7 @@ controller_schedules:
 
 ## 常规
 
-**常规**设置是一个映射，键为其环境变量名的小写形式。
+**常规**设置是一个映射，键为其环境变量名的小写形式。**安全** 页面的设置也包含在内。
 
 ```yaml
 controller_general:

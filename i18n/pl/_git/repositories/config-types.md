@@ -3,7 +3,7 @@ layout: default
 title: "Każdy typ z przykładem"
 parent: "Konfiguracja w git"
 nav_order: 1
-translated_from: 43206d890b2b18625d9b46e386e76c3edbd1134a
+translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
 ---
 
 # Każdy typ z przykładem
@@ -98,7 +98,7 @@ Zadania „Uruchom później” planowane przez użytkowników zostają w aplika
 
 ## Ogólne
 
-Ustawienia **Ogólne** to jedna mapa, według nazw ich zmiennych środowiskowych pisanych małymi literami.
+Ustawienia **Ogólne** to jedna mapa, według nazw ich zmiennych środowiskowych pisanych małymi literami. Należą do nich także ustawienia strony **Bezpieczeństwo**.
 
 ```yaml
 controller_general:
