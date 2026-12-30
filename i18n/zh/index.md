@@ -4,7 +4,7 @@ title: "首页"
 nav_order: 1
 description: "AnsibleForms：为 Ansible 自动化构建动态的、数据驱动的表单"
 permalink: /
-translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
+translated_from: f7424669c06cdb10944dc27399ae47dd91fac264
 ---
 
 <div class="af-hero">
@@ -22,6 +22,7 @@ translated_from: 49ddf103751f4d6a3325297201f064d702dd4511
   </div>
   <div class="af-hero-shot">
     <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
+    <a href="gui/" class="af-hero-tour">浏览界面导览<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </div>
 
