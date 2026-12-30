@@ -3,7 +3,7 @@ layout: default
 title: "Rollenoptionen"
 parent: "Rollen"
 nav_order: 4
-translated_from: facb7a6bc9c3da708779d84d1190f79504ab930c
+translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
 ---
 
 # Rollenoptionen
@@ -49,7 +49,7 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 | `allowVarsFileDesign` | Die Variablendateien im Designer bearbeiten: speichern, erstellen, entfernen und pushen. Ohne sie nur lesen | Ein |
 | `allowRteDesign` | Die [Ausführungsumgebungen](../rte/designer.html) im Designer bearbeiten. Ohne sie nur lesen (ab 7.8.0) | Ein |
 | `allowRteBuild` | Die Ausführungsumgebungen auf einem [Builder](../rte/builder.html) bauen (ab 7.8.0) | Nur Admins |
-| `manageBuilders` | Builder hinzufügen, ändern, freigeben, ablehnen und entfernen (ab 7.8.0). Vor 7.13.1 nahm der Server diese Aktionen nur von einem Admin an | Nur Admins |
+| `manageBuilders` | Builder hinzufügen, ändern, freigeben, ablehnen und entfernen (ab 7.8.0). Vor 7.14.0 nahm der Server diese Aktionen nur von einem Admin an | Nur Admins |
 | **Jobs** | | |
 | `showJobs` | Die Seite Jobs sehen | Ein |
 | `showAllJobLogs` | Die Jobs jedes Benutzers sehen, nicht nur die eigenen | Nur Admins |

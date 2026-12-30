@@ -3,7 +3,7 @@ layout: default
 title: "Opciones de rol"
 parent: "Roles"
 nav_order: 4
-translated_from: facb7a6bc9c3da708779d84d1190f79504ab930c
+translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
 ---
 
 # Opciones de rol
@@ -49,7 +49,7 @@ Las `options` de un rol activan o desactivan funciones para sus miembros. La pá
 | `allowVarsFileDesign` | Editar los archivos de variables en el diseñador: guardarlos, crearlos, quitarlos y hacer push. Sin ella, solo lectura | Activado |
 | `allowRteDesign` | Editar los [entornos de ejecución](../rte/designer.html) en el diseñador. Sin ella, solo lectura (desde la 7.8.0) | Activado |
 | `allowRteBuild` | Construir los entornos de ejecución en un [builder](../rte/builder.html) (desde la 7.8.0) | Solo admins |
-| `manageBuilders` | Añadir, cambiar, aprobar, rechazar y quitar builders (desde la 7.8.0). Antes de la 7.13.1 el servidor solo aceptaba estas acciones de un admin | Solo admins |
+| `manageBuilders` | Añadir, cambiar, aprobar, rechazar y quitar builders (desde la 7.8.0). Antes de la 7.14.0 el servidor solo aceptaba estas acciones de un admin | Solo admins |
 | **Trabajos** | | |
 | `showJobs` | Ver la página de trabajos | Activado |
 | `showAllJobLogs` | Ver los trabajos de todos los usuarios, no solo los suyos | Solo admins |
